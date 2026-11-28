@@ -155,6 +155,13 @@ def consolidation_marker_check() -> None:
     check("3q. AD-17 ADR-0017 present and indexed",
           has("architecture/ADR/ADR-0017-no-event-sourcing.md", "No Event Sourcing") and
           has("architecture/ARCHITECTURE_DECISIONS.md", "ADR-0017"))
+    # PHASE-052 (W-51, dated 2026-11-28): the BUSINESS_WORKFLOWS intake —
+    # the extended count 33 -> 34 declared at the master plan's §5.
+    check("3r. PHASE-052 BUSINESS_WORKFLOWS present with the engine laws",
+          has("accounting/BUSINESS_WORKFLOWS.md", "Ledger-free by design") and
+          has("accounting/BUSINESS_WORKFLOWS.md", "G-67") and
+          has("accounting/BUSINESS_WORKFLOWS.md", "INV-037") and
+          has("accounting/BUSINESS_WORKFLOWS.md", "DR-052-01"))
 
 
 def structure_check() -> None:

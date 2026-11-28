@@ -272,6 +272,28 @@ grant block).
 | `projects.contracting` | 6 المحاسبة | تعاقدات المشاريع / Projects contracting | `projects.contracting` | `projects.contracting.view` | List + Search (§2) — route `/projects/contracting`, order 91: the four tabs on the data-slot shape — certificates (the **BR-093 ceiling card** + retention + change orders with the re-baselined ceilings + subcontracts with the sub مستخلص); the engines' figures VERBATIM, the typed refusals with their FULL payloads; the screen renders for contracting-only sessions (its pool read rides the plane's own key) |
 | `projects.fieldservice` | 6 المحاسبة | لوحة الخدمة الميدانية / Field service board | `projects.fieldservice` | `projects.fieldservice.view` | List + Search (§2) — route `/projects/fieldservice`, order 92: the service orders' visits on one board (the status machine's own stamps + the pause flag + **THE SINGLE CLOCK's evaluation — BR-096**), the W-13 presentation join (the parent order's own number + the technician's own names), and the pause-subtraction golden rendered (6h − 3h = 3h) |
 
+### 1.12 PHASE-052 registry additions (Blueprint v3.0 — Workflow & Approvals)
+
+The workflow surfaces (CR-22; [../product/FEATURE_CATALOG.md](../product/FEATURE_CATALOG.md)
+§32's workflow block): three items — the approvals inbox and the tasks
+lane in the HOME group, the chain editor under settings. Same
+resolution rule as every item — `entitlement(featureKey)` AND
+`permission(user, branch)`; the engine keys are the exact D-04 units
+(`workflow.engine` standing on `platform.branches` — business +
+enterprise, STARTER at the declared neutral zero; a HORIZONTAL
+capability, plan-gated never template-gated), while the permissions
+ride the 0130-seeded keys the routes enforce (matrix §3.30). Mirrors
+`packages/contracts/src/navigation.ts` (orders 125/126/127; the W-48
+step-3 increment + THE HONEST +1 — `trade.drawbacks`, the fourth bound
+detail surface's register, order 26 on the whole-module `trade` flag +
+`trade.view`, the W-39 precedent).
+
+| id | Group | Label (AR / EN) | featureKey | permission | archetype |
+|----|-------|-----------------|------------|------------|-----------|
+| `workflow.approvals` | 3 الرئيسية | الموافقات / Approvals | `workflow.engine` | `workflow.inbox.act` | Dashboard (§1) — route `/workflow/approvals`, order 125: the approval inbox board — the PENDING work with the aging indicators (the DB-clock figures VERBATIM), the delegation lane (the listed set IS the actable set), and the quick actions through the engine's own act path |
+| `workflow.tasks` | 3 الرئيسية | مهامي / My tasks | `workflow.tasks` | — (the self plane — the actor law is the engine's own floor) | List + Search (§2) — route `/workflow/tasks`, order 126: the tasks lane — the TASK steps ARE the step instances (no seventh table), due-first aging, the completion write-back the step's own ACTED stamp |
+| `settings.workflows` | 9 الإعدادات | سير العمل / Workflows | `workflow.definitions` | `workflow.definitions.manage` | List + Create/Edit (§3) — route `/settings/workflows`, order 127: the form-first chain editor — the visual ordering (the order is DATA, never a canvas), the branch conditions (the D-06 tree's structured face), the SLA, the assignee rules, the deactivation dialog |
+
 ## 2. Navigation registry (data model, normative)
 
 Navigation is **data**, not code — a single registry resolved per session:

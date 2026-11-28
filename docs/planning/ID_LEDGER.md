@@ -13,8 +13,8 @@ duplicates their rows, only counts them for the operator:
 
 | Family | Canon document | Row shape | Implemented through |
 |---|---|---|---|
-| Goldens `G-xx` | [../accounting/JOURNAL_RULES.md](../accounting/JOURNAL_RULES.md) §7 | `\| G-xx \| … \| PHASE-0yy \|` | G-01…G-66 (through PHASE-051) |
-| Invariants `INV-xxx` | [../accounting/ACCOUNTING_INVARIANTS.md](../accounting/ACCOUNTING_INVARIANTS.md) | `\| INV-xxx \| … \|` | INV-001…INV-036 (through PHASE-051) |
+| Goldens `G-xx` | [../accounting/JOURNAL_RULES.md](../accounting/JOURNAL_RULES.md) §7 | `\| G-xx \| … \| PHASE-0yy \|` | G-01…G-67 (through PHASE-052) |
+| Invariants `INV-xxx` | [../accounting/ACCOUNTING_INVARIANTS.md](../accounting/ACCOUNTING_INVARIANTS.md) | `\| INV-xxx \| … \|` | INV-001…INV-037 (through PHASE-052) |
 | Business rules `BR-xxx` | [../product/BUSINESS_RULES.md](../product/BUSINESS_RULES.md) §"the register" | `\| BR-xxx \| … \|` | BR-001…BR-108 (through PHASE-051) |
 
 ## 2. Reservations (the coordinated ladder — 2026-11-13)
@@ -46,7 +46,7 @@ corrections never move a slot.)*
 | ~~PHASE-049 (CMMS)~~ **DELIVERED 2026-11-22** — its slots are now IMPLEMENTED (G-59…G-61 · INV-034 · BR-097…BR-100; see §1 — the W-23 canon rows binding at the closure: JOURNAL_RULES notes 19 · ACCOUNTING_INVARIANTS INV-034 · BUSINESS_RULES the BR-097…BR-100 section) and no longer reservations | — | — | — | G-60…G-62 · INV-033 · BR-066…069 (consumed by 040/042); shifted +1 by the 043-completion round's BR-081 (re-coordinated 2026-11-14) |
 | ~~PHASE-050 (QMS)~~ **DELIVERED 2026-11-23** — its slots are now IMPLEMENTED (G-62…G-63 · INV-035 · BR-101…BR-104; see §1 — the W-32 canon rows binding at the closure: JOURNAL_RULES notes 20 · ACCOUNTING_INVARIANTS INV-035 · BUSINESS_RULES the BR-101…BR-104 section) and no longer reservations | — | — | — | G-63…G-64 · INV-034 · BR-070…073 (consumed by 042/044); shifted +1 by the 043-completion round's BR-081 (re-coordinated 2026-11-14) |
 | ~~PHASE-051 (FTL)~~ **DELIVERED 2026-11-26** — its slots are now IMPLEMENTED (G-64…G-66 · INV-036 · BR-105…BR-108; see §1 — the W-42 canon rows binding at the closure: JOURNAL_RULES notes 21 · ACCOUNTING_INVARIANTS INV-036 · BUSINESS_RULES the BR-105…BR-108 section) and no longer reservations | — | — | — | G-65…G-67 · INV-035 · BR-074…077 (consumed by 044); shifted +1 by the 043-completion round's BR-081 (re-coordinated 2026-11-14) |
-| PHASE-052 (Workflow) | G-67 | INV-037 | — | G-68 · INV-036 |
+| ~~PHASE-052 (Workflow)~~ **DELIVERED 2026-11-28** — its slots are now IMPLEMENTED (G-67 · INV-037; NO BR — the 052 row carries none by the phase document §2 own scope; see §1 — the W-51 canon rows binding at the closure: JOURNAL_RULES G-67 + note 22 · ACCOUNTING_INVARIANTS INV-037 · the new BUSINESS_WORKFLOWS.md intake) and no longer reservations | — | — | — | G-68 · INV-036 (consumed by 053) |
 | PHASE-053 (Accounting Depth & Treasury) | G-68…G-70 | INV-038 | — | G-69…G-71 · INV-037 |
 | PHASE-054 (Tax & Corporate Compliance) | G-71…G-72 | INV-039 | — | G-72…G-73 · INV-038 |
 | PHASE-055 (API platform) | — | INV-040 | — | INV-039 |

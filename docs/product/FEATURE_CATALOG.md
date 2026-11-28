@@ -691,3 +691,34 @@ W-42 closure writes the canon rows in the ID_LEDGER's reserved wordings).
 | `trade.lc` | Letters of credit — the LC plane · الاعتمادات المستندية | **IN PROGRESS PHASE-051** (CR-21, D-05/D-09): the LC lifecycle API (issue → amend → the documents checklist → retire) with the **G-64** postings (W-34 — the margin/retirement pair + the amendment adjustments on their own single-use keys, INV-018 ONE ambient transaction) and the **BR-105** `trade-expiry-sweep` (the 30/14/7/1 expiry ladder + the discrepancy alerts, the pg-boss job on the 0111/calibration pattern — the SIXTH standing isolate the wave it ships); the pure folds FIRST (the lifecycle ladder · the checklist states · the amendment windows — the unit-first law); the `/trade/lc` screen at W-39; plan gates: **business + enterprise + wholesale · distribution · electronics** (0122 §5b/§5c; **starter at the DECLARED NEUTRAL ZERO**) | 4 | 051 | `trade.lc.view` · `trade.lc.manage` | `trade` |
 | `trade.customs` | Customs — the customs plane · الجمارك | **IN PROGRESS PHASE-051** (CR-21, D-06/D-07/D-08/D-11): the declarations + lines API with the duty computation into the landed costs (W-37 — **G-65** through the REAL LandedCostsService VERBATIM, sourced from the declaration's own lines; **INV-036**'s completeness refusals with zero residue and the line-level tie), the HS registry extension, the bonded warehouse moves (W-38 — **G-66**'s no-duty in-bond transfers through the REAL movement core + THE SHARED GATE at planIssue blocking the duty-suspended stock from customer issue on every baseline path, the 050 hold-gate's own evidence shape + the release recognizing the duty EXACTLY ONCE per **BR-107**), the drawback claims (W-38 — **BR-108**'s export-evidence gate, no GL entry by design); the duty/VAT line fold a PURE module FIRST (the Decimal math — ADR-0009); the `/trade/customs` screen at W-39; plan gates: **business + enterprise + wholesale · distribution · electronics** (0122 §5b/§5c; **starter at the DECLARED NEUTRAL ZERO**) | 4 | 051 | `trade.customs.view` · `trade.customs.manage` · `trade.bonded.manage` | `trade` |
 | (the four trade reports ride the /reports workspace registry) | Trade reports · تقارير التجارة | **PLANNED PHASE-051** (W-40 — D-18): `trade.lc-register` · `trade.customs-declaration-register` · `trade.shipment-status` · `trade.duty-drawback-status` — every contract reads the engines' outputs VERBATIM (zero parallel computation), the day counts derive from the DATABASE'S OWN CURRENT_DATE inside the statement (the derived-step clock law); registry 122 → 126 at W-40 with ALL pin sites together (the 048-W14 law); all on the module's own read keys (the §12 convention) | 4 | 051 | (reads under `trade.view` / `trade.customs.view` / `trade.shipments.view`) | `trade` |
+
+## 32. Module: workflow (PHASE-052)
+
+The Workflow & Approvals Engine (CR-22, migrations `0127`–`0131`, the approved master plan's
+D-02/D-04): the tenant-configurable multi-step approval chains with conditional branching on
+amount, department, and the PHASE-036 custom fields (the closed FOUR-member trigger registry —
+manual journals · purchase orders · the 048 change orders · the 051 drawback claims; every doc
+type outside keeps its behavior byte-identical), **G-67** the self-approval block through
+delegation (directly or transitively — the typed refusal naming the chain and BOTH endpoints,
+zero residue), **INV-037** the terminal-instance immutability (the frozen approval history —
+PP-17's timeline renders it VERBATIM on every bound document), the delegation plane (the
+absence windows re-routing PENDING steps at act time, the circularity refused at save), the
+escalation plane (the SLA breach → the NOTIFY/REMINDER actions, the structural dedupe at the
+floor, the nightly sweep — the SEVENTH standing isolate), the stateless-HMAC deep links (the
+one-time approve/reject by email/mobile — the link authorizes, the session authenticates),
+the document-linked TASK steps (the tasks ARE the step instances — no seventh table), the
+rules-engine alerts (UX-13 — the bus consumer on the engine's own context assembly), the
+approval inbox with the aging indicators, the `/settings/workflows` form-first chain editor,
+the two report contracts (`workflow.pending-approvals` · `workflow.sla-aging`, the registry
+126 → 128), the `approval_policies` bridge (the four-mode conversion with the completion law
+and the compatibility mode — DR-052-01), and the outbound event bus (the seven lifecycle
+topics — the 055 webhook platform's ingestion surface). **LEDGER-FREE BY DESIGN** (red line
+§6.3: the engine GATES documents, it never posts — zero account purposes, zero CoA markers).
+
+| key | Feature | Phase | Entitlement gate |
+|-----|---------|-------|------------------|
+| `workflow.engine` | The approval engine — the chains, the inbox, the timeline, the deep links | 052 | business + enterprise (STARTER at the declared neutral zero — a HORIZONTAL capability, plan-gated never template-gated) |
+| `workflow.definitions` | The chain editor (`/settings/workflows`) | 052 | business + enterprise |
+| `workflow.delegation` | The absence delegation plane | 052 | business + enterprise |
+| `workflow.escalation` | The SLA escalation plane (the sweep, the reminders) | 052 | business + enterprise |
+| `workflow.tasks` | The tasks lane (the TASK steps) | 052 | business + enterprise |
