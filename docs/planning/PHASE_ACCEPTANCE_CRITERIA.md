@@ -3095,6 +3095,89 @@ golden · the RLS attack matrix A1–A10 over the SIX tables · the OA-06
 EXPLAIN budgets; exit: acceptance #4's golden + #8 green — #1…#9 ALL
 GREEN). NOT production approval — تسليم لا قبول.]**
 
+**[Dated 2026-11-28 (PHASE-052 W-50 THE PROOF PACK DELIVERED —
+**ACCEPTANCE #4's golden + #8 GREEN at the W-50 gate — #1…#9 ALL
+GREEN, only #10 (the W-51 closure) remains**; step 1 + the gate
+increment pushed at their own commits under the standing order «عند
+الانتهاء من أي خطوة ادفعها إلى المستودع»: step 1 `9ff4901` THE THREE
+PROOF SPECS (T-09, the 048-W14/049-W22/050-W31/051-W41 pattern; the DB
+roster 322 → 325, chunk-a 134 → 137): `workflow-goldens.db.spec` 3 arms
+— G-67's golden transcript (the clean two-step chain manager → finance
+on the creator's journal through the REAL JournalService: both acts
+GREEN, the mid-chain shape honest (the awaiting document's own counter
+stays 0 — the chain's step stamp the act's proof), the completion law
+landing the document APPROVED at approval_step 2, the bus's full
+lifecycle sequence, the audit seals, the frozen terminal history) +
+G-67's MANDATORY FAILURE PACK (the DIRECT block — the manager's window
+routing the step straight to the creator, the typed
+WORKFLOW_SELF_APPROVAL_BLOCKED with its FULL PAYLOAD, the chain
+[manager, creator] naming BOTH endpoints · the TRANSITIVE block — the
+routed-back chain [manager, delegate, creator], the creator's AND the
+manager's acts both refused · ZERO RESIDUE on every refusal · THE
+FLIP-AND-RESTORE — the offending window ended through the runtime
+surface (endDelegationWindow), the VERY manager act that was refused
+GREEN through the clean chain) + INV-037's immutability golden (the
+RED/GREEN invariant pair: the service floor's typed
+WORKFLOW_INSTANCE_IMMUTABLE with its full payload (the instance, the
+terminal state, the stamp) · the store guard (the second
+stampInstanceTerminal a NO-OP by the WHERE status = 'ACTIVE' law;
+stampStepActed on the terminal chain's APPROVED step refused by the
+PENDING/DELEGATED guard) · the frozen record rendering VERBATIM · the
+GREEN side (the very same paths on the ACTIVE twin landing — the floor
+blocks ONLY the terminal shape)) · `workflow-rls.db.spec` 10 arms (the
+A1–A10 matrix over the SIX family tables — the victim world through
+the REAL engine + the REAL delegation service + the REAL escalation
+sweep, the attacker the DEDICATED BOUNDARY TENANT WFR-RLS2 empty by
+construction: A1 no-GUC fails closed · A2 the paired witness at BOTH
+floors · A3 forged-tenant INSERTs 42501 zero residue · A4 staged UPDATE
+hijacks 0 rows · A5 DELETEs DENIED on ALL SIX (the grants carry NO
+DELETE by design — the evidence discipline) · A7 id-probes no
+existence + the typed finds' same-not-found · A8 THE COMPOSITE-FK LAW
+(catalog walk + the live 23503 inversion probe) · A9 the FK-chain
+joins confined · A10 UNION ALL + the recursive delegation-edge walk
+confined · THE CENSUS row-for-row) · `workflow-explain-budgets.db.spec`
+4 arms (the OA-06 budgets over the 40-journal REAL-engine corpus with
+ANALYZE, the plans logged verbatim, never a forced plan: P0 the live
+reads · P1 the instances' entity lookup index-driven — the planner's
+legitimate choice logged: the 0128 PARTIAL UNIQUE
+uq_workflow_instances_live_doc, the one-active-chain-per-document law's
+own structural face · P2 the inbox's assignee lookup on the 0128
+anchor ix_workflow_step_instances_tenant_assignee · P3 the sweep's
+breach scan on the migration's declared anchor
+ix_workflow_step_instances_tenant_due). The gate increment (on the
+step-1 head): the exit battery (the evidence
+`audit-evidence/phase052-w50/`): the SEVEN standing isolates standalone
+first (soak 1·1 · fcm 1·8 · email 1·5 · the cmms sweep 1·4 · the
+quality sweep 1·4 · the trade sweep 1·6 · the workflow escalation sweep
+1·9) + the affected folders (the workflow family 10 · 120 — the three
+proof specs the family's eighth/ninth/tenth members · the accounting 4
+· 28 (the goldens' REAL JournalService rides their plane) · the
+inbox/cmms 2 · 40) + the whole standing battery (typecheck 8/8 · lint
+8/8 · unit workspace 8/8 — 2,290 standing (zero delta — the proof pack
+is DB specs) · depcruise clean 2,339 · 17,487 (+3/+49 dated) ·
+ROUTE_PERMISSIONS 1,222 standing + SESSION_ROUTES 32 · permissions 366
+= 366 · i18n 7,748 = 7,748 standing + mobile 371 = 371 standing ·
+manifests 13/13 · docs 33/33 (re-run at the final state) · id-ledger 0
+errors + self-test all-probes OK (probe 7 stands at G-67/PHASE-052,
+claimant PHASE-053 — the flip is W-51's) · history-secrets 0 violations
+(8,295 allowlisted — the window's shift +58; the SIX tag anchors
+walked) · capabilities agree · the shells PASS · boundary-negative
+PASS); the DB roster standing at 325. The exit discharged: #4's golden
++ #8 green — with #1 (W-43) · #2 (W-44) · #3 + #5 (W-45) · #6 (W-47) ·
+#7 (W-48) · #9 (W-46), **#1…#9 ALL GREEN — only #10 (the W-51 closure)
+remains**. NEXT: W-51 DOCS + GATES + CLOSURE (T-15 + T-16 — the canon
+docs in the ID_LEDGER's reserved wordings (JOURNAL_RULES G-67 + note
+22 · ACCOUNTING_INVARIANTS INV-037 — لا كتابة خارجها) +
+BUSINESS_WORKFLOWS.md NEW (docs:validate 33 → 34) + FEATURE_CATALOG +
+NAVIGATION_MODEL + the two decision records (DR-052-01/DR-052-02) + THE
+ID_LEDGER FLIP (implemented G 67 · INV 37; probe-7's eighth move →
+G-68/PHASE-053, claimant PHASE-054) + the full sweep at the final head
++ the completion report + the triple flip + THE ARCHIVE
+`ERP_PLATFORM_PHASE052.zip` (FLAT, the commit-hash first entry,
+additive-only, excluding the EIGHTEEN standing zips) + the tag
+`phase/052` — DELIVERY, never acceptance). NOT production approval —
+تسليم لا قبول.]**
+
 
 ## Verification evidence requirements
 

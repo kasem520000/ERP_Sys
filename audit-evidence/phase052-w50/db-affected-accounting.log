@@ -1,0 +1,127 @@
+
+ RUN  v3.2.7 /tmp/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... 
+ok
+
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+
+Success. You can now start the database server using:
+
+    '/tmp/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-11-28 21:43:03.518 UTC [8207] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-11-28 21:43:03.518 UTC [8207] LOG:  listening on IPv6 address "::1", port 38471
+
+2026-11-28 21:43:03.518 UTC [8207] LOG:  listening on IPv4 address "127.0.0.1", port 38471
+
+2026-11-28 21:43:03.519 UTC [8207] LOG:  listening on Unix socket "/tmp/.s.PGSQL.38471"
+
+2026-11-28 21:43:03.520 UTC [8210] LOG:  database system was shut down at 2026-11-28 21:43:03 UTC
+
+2026-11-28 21:43:03.522 UTC [8207] LOG:  database system is ready to accept connections
+
+{"level":30,"time":1795902198796,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1795902198866,"service":"erp-api","module":"notifications","channel":"fcm","disabled":true,"msg":"fcm channel DISABLED (FCM_CREDENTIALS unset) — pushes are logged + dropped as ok:false"}
+{"level":30,"time":1795902199352,"service":"erp-api","module":"http","correlation_id":"01a2241c-d590-7000-84a8-e8a26fef367c","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":168,"msg":"request completed"}
+{"level":30,"time":1795902199377,"service":"erp-api","module":"http","correlation_id":"01a2241c-d641-7000-acbc-c94fa495111d","action":"request","method":"POST","path":"/api/v1/accounting/projects","status":200,"duration_ms":16,"msg":"request completed"}
+{"level":30,"time":1795902199393,"service":"erp-api","module":"http","correlation_id":"01a2241c-d656-7000-99c8-51ffcc2aafd9","action":"request","method":"POST","path":"/api/v1/accounting/projects","status":200,"duration_ms":11,"msg":"request completed"}
+{"level":30,"time":1795902199405,"service":"erp-api","module":"http","correlation_id":"01a2241c-d663-7000-8c44-813308b0ddaf","action":"request","method":"POST","path":"/api/v1/accounting/projects","status":200,"duration_ms":10,"msg":"request completed"}
+{"level":30,"time":1795902199414,"service":"erp-api","module":"http","correlation_id":"01a2241c-d66f-7000-8e6b-70a4efd3708c","action":"request","method":"POST","path":"/api/v1/accounting/projects","status":422,"duration_ms":7,"msg":"request completed"}
+{"level":30,"time":1795902199429,"service":"erp-api","module":"http","correlation_id":"01a2241c-d678-7000-aa6f-adeaf6a1b721","action":"request","method":"GET","path":"/api/v1/accounting/projects","status":200,"duration_ms":13,"msg":"request completed"}
+2026-11-28 21:43:19.438 UTC [8292] ERROR:  duplicate key value violates unique constraint "uq_projects_tenant_code"
+2026-11-28 21:43:19.438 UTC [8292] STATEMENT:  
+	    INSERT INTO projects (id, tenant_id, code, name, name_ar, parent_id)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4, $5)
+	    RETURNING id, code, name, name_ar AS "nameAr", parent_id AS "parentId", status
+	  
+
+{"level":30,"time":1795902199440,"service":"erp-api","module":"http","correlation_id":"01a2241c-d688-7000-a58c-25c56242f9ee","action":"request","method":"POST","path":"/api/v1/accounting/projects","status":409,"duration_ms":8,"msg":"request completed"}
+{"level":30,"time":1795902199449,"service":"erp-api","module":"http","correlation_id":"01a2241c-d692-7000-a0ff-87f1e3b68f6c","action":"request","method":"PATCH","path":"/api/v1/accounting/projects/11111111-2222-4333-8444-555555555555","status":404,"duration_ms":7,"msg":"request completed"}
+{"level":30,"time":1795902199456,"service":"erp-api","module":"http","correlation_id":"01a2241c-d69b-7000-8774-73162ac3653b","action":"request","method":"PATCH","path":"/api/v1/accounting/projects/01a2241c-d31a-7000-9d5f-05ce3b205349","status":404,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1795902199467,"service":"erp-api","module":"http","correlation_id":"01a2241c-d6a3-7000-8f89-52bd4bcd11e8","action":"request","method":"PATCH","path":"/api/v1/accounting/projects/01a2241c-d65e-7000-b1c3-668566754d07","status":200,"duration_ms":8,"msg":"request completed"}
+{"level":30,"time":1795902199475,"service":"erp-api","module":"http","correlation_id":"01a2241c-d6ac-7000-8456-3cf9e28fa90a","action":"request","method":"PATCH","path":"/api/v1/accounting/projects/01a2241c-d65e-7000-b1c3-668566754d07","status":200,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1795902199484,"service":"erp-api","module":"http","correlation_id":"01a2241c-d6b4-7000-8d74-0278bfee3f28","action":"request","method":"PATCH","path":"/api/v1/accounting/projects/01a2241c-d65e-7000-b1c3-668566754d07","status":200,"duration_ms":8,"msg":"request completed"}
+{"level":30,"time":1795902199643,"service":"erp-api","module":"http","correlation_id":"01a2241c-d753-7000-90bc-a20740726a1e","action":"request","method":"GET","path":"/api/v1/accounting/gl/accounts?projectId=01a2241c-d64e-7000-a47d-b4b139b42767","status":200,"duration_ms":8,"msg":"request completed"}
+{"level":30,"time":1795902199650,"service":"erp-api","module":"http","correlation_id":"01a2241c-d75d-7000-ac66-facc6a4e26b8","action":"request","method":"GET","path":"/api/v1/accounting/gl/accounts/01a2241c-d1be-7000-bf8c-4f4316ec0e00/movements?projectId=01a2241c-d64e-7000-a47d-b4b139b42767","status":200,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1795902199656,"service":"erp-api","module":"http","correlation_id":"01a2241c-d763-7000-9758-ef118d763ebe","action":"request","method":"GET","path":"/api/v1/accounting/gl/journal-register?projectId=01a2241c-d64e-7000-a47d-b4b139b42767","status":200,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1795902199743,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ✓ src/__db__/accounting/projects.spec.ts (7 tests) 1759ms
+{"level":60,"time":1795902200268,"service":"erp-api","module":"posting-service","metric":"erp_posting_invariant_failures_total","code":"ENTRY_NOT_BALANCED","spec":{"docType":"journal_entry","docId":"01a2241c-d9c9-7000-bcd1-081d10350537","operation":"post"},"msg":"POSTING INVARIANT FAILURE: the engine rejected an unbalanced entry (INV-001/002, RISK-009 — zero tolerance, auto-SEV-1) — investigate immediately"}
+ ✓ src/__db__/accounting/golden/golden.spec.ts (8 tests) 487ms
+ ✓ src/__db__/accounting/periods/periods.spec.ts (5 tests) 201ms
+2026-11-28 21:43:20.581 UTC [8311] ERROR:  PERIOD_LOCKED: entry date falls in a LOCKED fiscal period
+2026-11-28 21:43:20.581 UTC [8311] CONTEXT:  PL/pgSQL function erp.journal_entry_period_check() line 9 at RAISE
+2026-11-28 21:43:20.581 UTC [8311] STATEMENT:  COMMIT
+
+2026-11-28 21:43:20.702 UTC [8313] ERROR:  duplicate key value violates unique constraint "uq_number_assignments_scope_number"
+2026-11-28 21:43:20.702 UTC [8313] DETAIL:  Key (tenant_id, doc_type, COALESCE(branch_id, '00000000-0000-0000-0000-000000000000'::uuid), number)=(33333333-3333-3333-3333-333333333333, probe_doc, 00000000-0000-0000-0000-000000000000, PRB-2026-000001) already exists.
+2026-11-28 21:43:20.702 UTC [8313] STATEMENT:  INSERT INTO number_assignments (id, tenant_id, doc_type, period_key, number, value)
+	         VALUES ($1, $2, 'probe_doc', '2026', $3, 999)
+
+ ✓ src/__db__/accounting/invariants/INV-011-022.spec.ts (8 tests) 214ms
+
+ Test Files  4 passed (4)
+      Tests  28 passed (28)
+   Start at  21:43:02
+   Duration  18.29s (transform 5.86s, setup 0ms, collect 10.24s, tests 2.66s, environment 0ms, prepare 56ms)
+
+2026-11-28 21:43:20.756 UTC [8207] LOG:  received fast shutdown request
+
+2026-11-28 21:43:20.756 UTC [8207] LOG:  aborting any active transactions
+2026-11-28 21:43:20.756 UTC [8303] FATAL:  terminating connection due to administrator command
+2026-11-28 21:43:20.759 UTC [8207] LOG:  background worker "logical replication launcher" (PID 8213) exited with exit code 1
+
+2026-11-28 21:43:20.759 UTC [8302] FATAL:  terminating connection due to administrator command
+
+2026-11-28 21:43:20.763 UTC [8208] LOG:  shutting down
+
+2026-11-28 21:43:20.763 UTC [8208] LOG:  checkpoint starting: shutdown immediate
+
+(node:8266) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:8266) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-11-28 21:43:20.791 UTC [8208] LOG:  checkpoint complete: wrote 3726 buffers (22.7%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.018 s, sync=0.010 s, total=0.029 s; sync files=3314, longest=0.001 s, average=0.001 s; distance=33334 kB, estimate=33334 kB; lsn=0/356C380, redo lsn=0/356C380
+
+2026-11-28 21:43:20.799 UTC [8207] LOG:  database system is shut down
+
+VITEST_EXIT=0
