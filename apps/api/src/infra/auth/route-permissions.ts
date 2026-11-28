@@ -6297,7 +6297,6 @@ export const SESSION_ROUTES: readonly { method: string; path: string }[] = [
   // sessions; the 020 device-token path resolves the same plane).
   { method: "GET", path: "/api/v1/sync/status" },
   { method: "GET", path: "/api/v1/sync/pull" },
-  { method: "POST", path: "/api/v1/sync/pull" },
   { method: "POST", path: "/api/v1/sync/push" },
   { method: "POST", path: "/api/v1/sync/pull/ack" },
   { method: "POST", path: "/api/v1/sync/push/ack" },
