@@ -1,0 +1,13 @@
+
+ RUN  v3.2.7 /tmp/ERP_Sys/apps/api
+
+ ✓ src/modules/reporting/__tests__/reporting-unit.spec.ts (42 tests) 85ms
+ ✓ src/modules/consolidation/__tests__/consolidation-contracts.spec.ts (6 tests) 16ms
+ ✓ src/modules/reporting/__tests__/report-pack-wiring.spec.ts (5 tests) 6ms
+
+ Test Files  3 passed (3)
+      Tests  53 passed (53)
+   Start at  20:51:01
+   Duration  7.07s (transform 2.13s, setup 0ms, collect 6.38s, tests 106ms, environment 0ms, prepare 170ms)
+
+VITEST_EXIT=0

@@ -141,6 +141,13 @@ const KNOWN_PERMISSION_KEYS: ReadonlySet<string> = new Set([
   "trade.customs.view",
   "trade.shipments.view",
   "trade.view",
+  // PHASE-052 (0130 §5 seed, matrix §3.30 — W-49, T-14, dated
+  // 2026-11-28): the workflow report keys (the same §12 module-register
+  // convention — the two contracts ride the module's own keys the
+  // /workflow routes ride: pending-approvals on workflow.inbox.act,
+  // sla-aging on workflow.escalation.manage).
+  "workflow.inbox.act",
+  "workflow.escalation.manage",
   // PHASE-027 (0038 seed): the notes/installments report keys
   "notes.notes.view",
   "installments.plans.view",

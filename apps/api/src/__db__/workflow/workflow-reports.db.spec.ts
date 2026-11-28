@@ -109,7 +109,7 @@ describe("PHASE-052 W-49 — the workflow report contracts over the real registe
     });
     // THE LADDER LAW: the future TASK sibling never lists (the pointer
     // is at 1; the TASK type is not the approvals register's own).
-    await freshWorkflowStepInstance(instanceId, {
+    const futureSiblingId = await freshWorkflowStepInstance(instanceId, {
       stepOrder: 2,
       stepType: "TASK",
       assigneeUserId: WF_USER_DELEGATE,
@@ -136,8 +136,10 @@ describe("PHASE-052 W-49 — the workflow report contracts over the real registe
     // document — no purchase_orders row — renders the neutral brief).
     expect(row!.values.documentNo).toBe(documentId.slice(0, 8));
     expect(row!.values.amountBase).toBe("0.0000");
-    // THE LADDER LAW: the future TASK sibling never lists.
-    expect(result.rows.length).toBe(1);
+    // THE LADDER LAW: the future TASK sibling never lists (the register
+    // is tenant-wide — the assertion is the sibling's own absence, never
+    // a total length the shared tenant's prior worlds would move).
+    expect(result.rows.some((r) => r.key === futureSiblingId)).toBe(false);
     // The vocabulary assertion PASSES (the 0127 closed registry).
     const vocab = result.assertions.find((a) => a.id === "pending-approvals-trigger-vocabulary");
     expect(vocab!.status).toBe("PASS");

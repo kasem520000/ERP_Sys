@@ -348,7 +348,7 @@ describe("PHASE-051 W-40 — T-15: the four trade report contracts (the engine-v
 
   it("(g) the registry carries the four rows on the module's own keys (the §12 convention)", () => {
     const snapshot = registrySnapshot([...REPORT_CONTRACTS]);
-    expect(snapshot).toHaveLength(126); // PHASE-051 (W-40, T-15, dated 2026-11-26): 122 → 126 (+4 trade: lc-register, customs-declaration-register, shipment-status, duty-drawback-status)
+    expect(snapshot).toHaveLength(128); // PHASE-052 (W-49, T-14, dated 2026-11-28): 126 → 128 (+2 workflow: pending-approvals, sla-aging); PHASE-051 (W-40, T-15, dated 2026-11-26): 122 → 126 (+4 trade: lc-register, customs-declaration-register, shipment-status, duty-drawback-status)
     const byId = new Map(snapshot.map((row) => [row.id, row]));
     expect(byId.get("trade.lc-register")?.requiredPermission).toBe("trade.lc.view");
     expect(byId.get("trade.customs-declaration-register")?.requiredPermission).toBe("trade.customs.view");

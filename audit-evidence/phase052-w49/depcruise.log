@@ -1,0 +1,8 @@
+
+> erp-platform@0.1.0 lint:depcruise /tmp/ERP_Sys
+> dependency-cruiser apps packages --config .dependency-cruiser.cjs
+
+
+✔ no dependency violations found (2336 modules, 17438 dependencies cruised)
+
+EXIT=0

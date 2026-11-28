@@ -3025,6 +3025,76 @@ pure fold's unit spec) — the full envelope is W-51's. The mobile
 companion affordance stays ONLINE-ONLY (the OFFLINE_CAPABILITIES_
 MATRIX row 16 law). NOT production approval — تسليم لا قبول.]**
 
+**[Dated 2026-11-28 (PHASE-052 W-49 THE REPORTS DELIVERED — the
+reports exit discharged at the W-49 gate; step 1 + the gate increment
+pushed at their own commits under the standing order «عند الانتهاء من
+أي خطوة ادفعها إلى المستودع»: step 1 `9b06403` THE TWO REPORT
+CONTRACTS (T-14, ALL PIN SITES TOGETHER — D-15; the registry 126 → 128:
+`workflow.pending-approvals` on the §12 key workflow.inbox.act — the
+inbox's own figures at the TENANT register's breadth, every CURRENT
+PENDING APPROVAL step on ACTIVE chains, the assignee display names, THE
+AGING FIGURES THE DB'S OWN CLOCK COMPUTES inside the SQL (ageHours +
+overdue — the clock law), the snapshot's own bilingual step names
+(PP-17's frozen source), the document briefs through the engine's own
+per-entity reads (the journal's lines-sum with the journal's own rate ·
+the PO's gross with the rate only when its currency differs from the
+tenant base · the change order's price delta in BASE · the claim's own
+currency) · `workflow.sla-aging` on the §12 key workflow.escalation.manage
+— the escalation plane's own figures: every awaiting step that carries
+an SLA, the hours-over-due at the DB's own clock, the breach verdict,
+the escalation_events' OWN counts (the sweep's stamps read, never
+recomputed — the report is a read, never the alerting act), the aging
+buckets ≤24h · 24–48h · >48h, the W-10 three step types ONLY) + the
+WorkflowReportQueriesService (the 051 trade pattern verbatim — zero
+parallel computation) + the registration (the ReportCategory +
+DataSourceModule unions extended with `workflow` · MODULE_DATA_PHASE
+window 51 → 52 · the registry index · the services locator's lazy
+singleton · the wiring spec 126 → 128 · the reporting fixtures' known
+permissions · REPORT_CATALOG's two §9 rows + the phase-history row) +
+the DB spec 6 arms (the pending-approvals register with the
+engine-verbatim law + the ladder law + the overdue-only filter · the
+SLA-aging register with the REPORT-NEVER-ALERTS law + the buckets · the
+deny paths one per contract · the tenant-isolation floor · the
+registry's own two rows) — the DB roster 321 → 322, the reports spec
+joining chunk-a 133 → 134. The gate increment (on the step-1 head):
+the delivery session's FOUR GATE-PREP REFINEMENTS recovered and
+re-proven (the module's §12 register + the two workflow keys · the
+trade-reports 128 pin · the consolidation 128 pins + the fixture keys ·
+THE LADDER-LAW REFINEMENT — the register is tenant-wide, the arm
+asserts the future sibling's OWN absence, never a total length the
+shared tenant's prior worlds would move) + the exit battery
+(`audit-evidence/phase052-w49/`): the SEVEN standing isolates
+standalone first (soak 1·1 · fcm 1·8 · email 1·5 · the cmms sweep 1·4
+· the quality sweep 1·4 · the trade sweep 1·6 · the workflow escalation
+sweep 1·9) + the affected folders (the workflow family 7 · 103 — the
+reports spec the family's seventh member · the trade-reports DB spec
+1 · 7 · the affected unit specs 3 · 53: reporting-unit 42 +
+consolidation-contracts 6 + report-pack-wiring 5) + the whole standing
+battery (typecheck 8/8 · lint 8/8 · unit workspace 8/8 — 2,290 standing
+(zero net delta — the wave re-pinned the registry-count arms in place)
+· depcruise clean 2,336 · 17,438 (+4/+25 dated) · ROUTE_PERMISSIONS
+1,222 standing + SESSION_ROUTES 32 · permissions 366 = 366 · i18n
+7,748 = 7,748 standing + mobile 371 = 371 standing · manifests 13/13 ·
+docs 33/33 · id-ledger 0 errors + self-test all-probes OK ·
+history-secrets 0 violations (8,237 allowlisted — the window's shift
++58; the SIX tag anchors walked) · capabilities agree · the shells
+PASS · boundary-negative PASS); the DB roster standing at 322. THE
+ENVIRONMENT RESET DISCLOSED (the TENTH): the prior sessions' workspace
+found pruned between sessions (a storage-sync truncation, never a code
+state), this gate re-cloned origin/main at the verified head 9b06403
+and re-provisioned (the chromium-1248 pair re-downloaded — the first
+unit run's honest red on zatca-qr-decode, the environment never the
+code, re-run green · the pnpm-shim law: the DB harness's
+spawnSync("pnpm") needs the ~/.local/bin shim on corepack-only PATHs —
+a candidate platform note). The exit discharged: the catalog↔registry
+reconciliation green (the 128 frozen contracts against the
+known-permission catalog + the wiring + REPORT_CATALOG's rows) and the
+specs green. NEXT: W-50 THE PROOF PACK (T-09 — the G-67 golden
+transcript with the MANDATORY failure pack · the INV-037 immutability
+golden · the RLS attack matrix A1–A10 over the SIX tables · the OA-06
+EXPLAIN budgets; exit: acceptance #4's golden + #8 green — #1…#9 ALL
+GREEN). NOT production approval — تسليم لا قبول.]**
+
 
 ## Verification evidence requirements
 
