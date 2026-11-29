@@ -2450,6 +2450,142 @@ ERP_PLATFORM_PHASE051.zip EXACTLY AS DECLARED + the tag phase/051)
 under the owner's standing order. NOT production approval — تسليم لا
 قبول.]**
 
+### PHASE-053 — Accounting Depth & Treasury (OPENED AT PLAN 2026-11-29 — the owner's review-framework law: the ledger opens with the plan and closes with the closure; every criterion carries its ARMS and its WAVES; the master plan `agent-ctx/PHASE-053-MASTER-PLAN.md` §3/§4 is the binding division; the launch dispatch's standing orders carried verbatim — «عند الانتهاء من أي خطوة ادفعها إلى المستودع» · «تسليم لا قبول»; the 052 completion report §7 handoff is the declared base — the treasury operations (the FX revaluation runs, the netting documents, the intercompany vouchers) gate their posting through the approval chains delivered in 052; the reservations G-68…G-70 · INV-038 — NO BR reservation this phase — لا كتابة خارجها)
+
+1. **Migrations 0132–0142 (the honest slots — the phase doc's 0094…0100
+   stale by its own note, the 048/049/050/051/052 D-02 precedent; ELEVEN
+   slots, the v3.1/CR-46 + v3.2/CR-50 scope growth carried honestly) apply
+   cleanly from zero (re-apply no-op); Drizzle mirror parity; the
+   TWENTY-TWO new tables have ENTITY_CATALOG rows (360 → 382) + the RLS
+   registry rows; the fourteen `accounting.*`/`treasury.*` keys seed with
+   the matrix section (drift 366 → 380, zero-drift from the first
+   increment) + the TWELVE feature flags on business+enterprise at the
+   declared neutral zero (the doc's eight + the four the v3.1/v3.2
+   additions carry); the 0127 trigger registry widens with the §7 (ج)
+   ruled members ONLY.** — *Arms:* the chain spec extended to 142 · the
+   from-zero boot in every run (السلسلة من الصفر مرتين at W-52) · the
+   A-suite's arms over the new tables · the grants block's bilingual
+   descriptions (the 0130 §5 pattern) · **the explicit cross-tenant
+   attack against intercompany vouchers proving ZERO cross-tenant
+   writes**. *Waves:* W-52 (opens) · W-66 (the final sweep closes).
+2. **Dimension completeness (INV-038): posting a journal line missing a
+   required dimension (per the `accounts.required_dimensions`
+   configuration) is rejected by the posting engine — the typed
+   DIMENSION_REQUIRED refusal with zero residue; the hot-dimension
+   queries are EXPLAIN-verified against the OA-06 budgets on seeded
+   volumes; the four platform hot slots (department · region · channel ·
+   employee) stamp through the posting engine's own line assembly, the
+   tenant-defined BAG dimensions ride the jsonb, and the
+   budget-availability option (A-11) enforces per-account when
+   configured.** — *Arms:* the dimension-completeness pure fold FIRST
+   (the typed refusals naming the missing dimension BY PATH) · the
+   dimension-engine DB spec (the RED/GREEN pair — the refusal with zero
+   residue, the same posting GREEN with the dimension stamped) · the
+   EXPLAIN budget spec (the OA-06 assertion law). *Waves:* W-52 (the
+   fold) · W-53 (opens + the RED/GREEN closes) · W-65 (the EXPLAIN
+   budgets).
+3. **Cost-center rollups: a three-level hierarchy aggregates child
+   balances to parents exactly (the recursive test over the
+   transitive-closure table), and the materialized snapshot matches the
+   live computation after refresh.** — *Arms:* the closure/rollup pure
+   fold (the transitive maintenance · the recursive aggregation · the
+   snapshot equivalence) + the dimension-engine spec's rollup arms.
+   *Waves:* W-53 (opens).
+4. **FX revaluation: a seeded multi-currency period produces per-account
+   unrealized gain/loss entries that balance per run (G-68), auto-reverse
+   in the next period, and hedge contracts net into the run; the default
+   remains OFF until a tenant enables it (the G-19 policy preserved —
+   the settings key fail-closed).** — *Arms:* the revaluation pure fold
+   (the per-account currency math · the G-68 balance · the auto-reversal
+   pair computation · the hedge netting) + the revaluation DB spec (the
+   seeded period · the journal through the golden rules · the
+   default-OFF RED arm) + **the G-68 golden with the MANDATORY failure
+   pack at W-65** (the 048-W14/049-W22/050-W31/051-W41/052-W50
+   pattern). *Waves:* W-54 (opens) · W-65 (the golden closes) · W-66
+   (the canon).
+5. **Segment reporting: two branches produce independent P&L statement
+   sets with the segment picker; consolidated totals equal the
+   single-book totals (the tie-out test); the indirect-method cash-flow
+   statement and the one-click period-vs-period comparison render from
+   the dimension engine's own reads.** — *Arms:* the
+   segment/statements DB spec (the tie-out · the picker · the compare).
+   *Waves:* W-55 (opens).
+6. **Netting: a dual-role partner's AR and AP documents offset through a
+   netting document whose applications sum to zero on both subledgers
+   (G-69); partial application and currency cases covered by tests.** —
+   *Arms:* the netting pure fold (the paired-application arithmetic ·
+   the G-69 zero-sum · the partial carry) + the netting DB spec (the
+   period guards · the currency conversion at the document rate with
+   the realized-FX mapping) + **the G-69 golden with the MANDATORY
+   failure pack at W-65**. *Waves:* W-56 (opens) · W-65 (the golden
+   closes) · W-66 (the canon).
+7. **Intercompany: a voucher between two group tenants creates exactly
+   two journals — IC AP in one, IC AR in the other — mirrored and
+   sign-inverted (G-70), both posted through the audited platform-plane
+   reader with no cross-tenant session writes; the IC trade matching
+   (the intercompany-flagged SO proposing/mirroring the PO with the
+   shared correlation key and the tolerance rules as tenant DATA) and
+   the intercompany clearance statement ride the same plane.** —
+   *Arms:* the IC-pairing pure fold + the IC DB spec (the pair CAS ·
+   the attack arm · the matching · the clearance) + **the G-70 golden
+   with the MANDATORY failure pack (the cross-tenant attack) at W-65**.
+   *Waves:* W-57 (opens) · W-65 (the golden closes) · W-66 (the canon).
+8. **Treasury surfaces render with AR/EN parity and RTL: forecast vs
+   actual, the daily cash position with per-account/currency
+   drill-down, the guarantees with expiry alerts (the `treasury`
+   notifications category — the union 20 → 21, WITH the writer), the
+   vault transactions, the multi-currency cash boxes, the banking
+   columns, the inter-account transfers with the in-transit clearing
+   account, the card/gateway reconciliation surfaces, the split payment
+   allocments, the employee custody, the travel/per-diem/mileage/
+   corporate-card family, the dual-book picker on the statements, and
+   the closing checklist driving period close with verification
+   steps.** — *Arms:* the registers/forecasts/spend/closing DB specs
+   (W-59…W-62) + **the guarantees expiry sweep — THE EIGHTH standing
+   isolate from W-60** + the web plane (W-63: every board the DATA-SLOT
+   shape, the engines' figures VERBATIM, NAV_ITEMS + the ⌘K
+   registration, **i18n ~260+ keys BY BOTH COUNTS (7,748 + n = 7,748 +
+   n, mobile 371 standing)**, the RTL verification, the flag/permission
+   gating). *Waves:* W-59…W-63.
+9. **All CR-36 discipline gates green (catalog parity, permissions
+   zero-drift 380 = 380, AR/EN parity, `docs:validate`, RLS tests at
+   382, feature flags, sync-surface N/A recorded); the eight report
+   contracts (registry 128 → 136) with tests and catalog rows.** —
+   *Arms:* the standing battery at every wave · the reports wave (W-64:
+   ALL PIN SITES TOGETHER — the registry + the index + the locator +
+   the wiring + the fixtures + REPORT_CATALOG's rows). *Waves:* W-52
+   onward · W-64 (the reports).
+10. **Completion report `reports/PHASE-053-COMPLETION.md` appended with
+    evidence (the EXPLAIN budget table + the dimension configuration
+    guide + the open-items log transferred explicitly);
+    `IMPLEMENTATION_STATUS.md` row flipped; the archive delivered as
+    `ERP_PLATFORM_PHASE053.zip` (OA-07 — FLAT, the commit-hash first,
+    additive-only, excluding the NINETEEN standing zips) with the tag
+    `phase/053` — DELIVERY, never acceptance.** — *Arms:* the closure
+    wave's own battery + the archive-form acknowledgment executed.
+    *Waves:* W-66.
+
+**[Dated 2026-11-29 (PHASE-053 W-0 THE MASTER PLAN WAVE — the ledger
+OPENED with the plan per the owner's framework law): the master plan
+`agent-ctx/PHASE-053-MASTER-PLAN.md` PROPOSED for review before launch
+(سابقة 049-W0/050-W0/051-W0/052-W0) at the 052 closure head `9f6681c` =
+the tag `phase/052` — the §0a verification first (the SEVEN anchors
+intact · the tree reconciled ZERO-DIFF · the ELEVENTH environment reset
+recovered and disclosed · the PHASE-052 closure verified against the
+artifacts — the dispatch's first clause); the twenty settled design
+decisions D-01…D-20 (the honest slots 0132–0142 + the twenty-two tables
+360 → 382 · the fourteen keys 366 → 380 · the twelve flags · the
+dimension shape with the THREE additive column families · the closure
+hierarchy · the G-68 revaluation engine with the default-OFF policy ·
+the G-69 netting law · the G-70 intercompany plane over the platform
+reader · the approval gating through the 052 chains — the trigger
+registry widening §7 (ج) · the forecast assembly · the treasury
+registers · the employee spend family · the dual-book book-tag layer ·
+the IC trade matching · the statement surfaces · the eight reports ·
+the web plane · the proof pack · the treasury notifications category);
+the implementation waves W-52…W-66 BLOCKED until the owner's approval
+dispatch — إذن إطلاق فقط، وليست موافقة إنتاج — تسليم لا قبول.]**
+
 ### PHASE-052 — Workflow & Approvals Engine (OPENED AT PLAN 2026-11-27 — the owner's review-framework law: the ledger opens with the plan and closes with the closure; every criterion carries its ARMS and its WAVES; the master plan `agent-ctx/PHASE-052-MASTER-PLAN.md` §3/§4 is the binding division; the launch dispatch's standing orders carried verbatim — «عند الانتهاء من أي خطوة ادفعها إلى المستودع» · «تسليم لا قبول»; the 051 completion report §5 handoff is the declared base — the change orders (048) and the duty drawback claims (051) the FIRST documents to bind multi-step chains; the reservations G-67 · INV-037 — NO BR reservation this phase — لا كتابة خارجها)
 
 1. **Migrations 0127–0130 (the honest slots — the phase doc's 0090…0093

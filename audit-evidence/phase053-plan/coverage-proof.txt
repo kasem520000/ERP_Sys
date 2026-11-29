@@ -1,0 +1,19 @@
+# PHASE-053 W-0 (plan wave) coverage proof — 2026-11-29T23:00:24.917063+00:00
+inventory=325 union=325
+missing=0 []
+extra=0 []
+duplicates=0 []
+VERDICT: COVERED
+# the physical-run splits (the amended ceiling law — declared BEFORE the first run; the seventh isolate = workflow-escalation-sweep.db.spec.ts (1·9) — the delegation spec's own standalone run kept as the honest extra db-extra-workflow-delegation-standalone.log):
+# chunk-smoke: 1 run(s) of [3] files
+# chunk-perf-rest: 3 run(s) of [2, 2, 1] files
+# chunk-a: 3 run(s) of [46, 46, 45] files
+# chunk-b-rest: 4 run(s) of [22, 22, 21, 21] files
+# chunk-c: 4 run(s) of [22, 22, 22, 22] files
+# isolate-soak: 1 run(s) of [1] files
+# isolate-fcm: 1 run(s) of [1] files
+# isolate-email: 1 run(s) of [1] files
+# isolate-sweep: 1 run(s) of [1] files
+# isolate-quality-sweep: 1 run(s) of [1] files
+# isolate-trade-sweep: 1 run(s) of [1] files
+# isolate-workflow-sweep: 1 run(s) of [1] files

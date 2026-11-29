@@ -1,0 +1,130 @@
+
+ RUN  v3.2.7 /home/z/my-project/ERP_Sys_clone/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... 
+ok
+
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/my-project/ERP_Sys_clone/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-11-29 23:35:58.646 UTC [18307] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-11-29 23:35:58.646 UTC [18307] LOG:  listening on IPv6 address "::1", port 37297
+2026-11-29 23:35:58.646 UTC [18307] LOG:  listening on IPv4 address "127.0.0.1", port 37297
+
+2026-11-29 23:35:58.646 UTC [18307] LOG:  listening on Unix socket "/tmp/.s.PGSQL.37297"
+
+2026-11-29 23:35:58.648 UTC [18310] LOG:  database system was shut down at 2026-11-29 23:35:58 UTC
+
+2026-11-29 23:35:58.649 UTC [18307] LOG:  database system is ready to accept connections
+
+(node:18366) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/__db__/manufacturing/reservation-hard-review.spec.ts (5 tests) 1966ms
+   ✓ the hard-review regression tests — the negative-stock bypass and the delivery identity hole, both closed > (k) THE NEGATIVE-STOCK POLICY NEVER DISABLES THE PROTECTION: with the policy ON another order's delivery and a manual issue are REJECTED; the free (unreserved) portion still goes negative by policy; the pool floor above zero still binds; the beneficiary still ships  380ms
+   ✓ the hard-review regression tests — the negative-stock bypass and the delivery identity hole, both closed > (l) THE DELIVERY IDENTITY CONTRACT: a foreign order line, an item mismatch, a warehouse mismatch, and duplicate bindings are REJECTED at create AND at post (create bypassed — zero residue); partial and concurrent settlements still settle exactly; a post that fails after its plans leaves ZERO residue  493ms
+ ✓ src/__db__/manufacturing/planning-goldens.spec.ts (13 tests) 609ms
+ ✓ src/__db__/manufacturing/reservation-hard-protection.spec.ts (10 tests) 1354ms
+ ✓ src/__db__/manufacturing/qc.spec.ts (6 tests) 527ms
+ ✓ src/__db__/manufacturing/reservation-basis.spec.ts (6 tests) 238ms
+ ✓ src/__db__/manufacturing/orders.spec.ts (7 tests) 469ms
+ ✓ src/__db__/manufacturing/mto-lifecycle.spec.ts (5 tests) 393ms
+ ✓ src/__db__/manufacturing/mto-cancel-complete-race.spec.ts (5 tests) 412ms
+ ✓ src/__db__/manufacturing/mto-surplus-cancel.spec.ts (5 tests) 779ms
+ ✓ src/__db__/manufacturing/bom.spec.ts (11 tests) 290ms
+ ✓ src/__db__/manufacturing/mrp-coproduct-order.spec.ts (4 tests) 248ms
+ ✓ src/__db__/manufacturing/costing.spec.ts (9 tests) 199ms
+2026-11-29 23:36:12.643 UTC [18398] ERROR:  new row for relation "downtime_records" violates check constraint "ck_downtime_records_duration"
+2026-11-29 23:36:12.643 UTC [18398] STATEMENT:  INSERT INTO downtime_records
+	           (id, tenant_id, work_center_id, reason_code, started_at, ended_at, duration_minutes)
+	         VALUES (gen_random_uuid(), erp.current_tenant_id(), $1, 'OTHER', now(), NULL, 2000)
+
+ ✓ src/__db__/manufacturing/downtime-oee.spec.ts (8 tests) 142ms
+ ✓ src/__db__/manufacturing/mrp-scope-closure.spec.ts (3 tests) 401ms
+ ✓ src/__db__/manufacturing/genealogy.spec.ts (10 tests) 57ms
+ ✓ src/__db__/manufacturing/mto-reservation-page.spec.ts (2 tests) 1294ms
+   ✓ PHASE-043 audit round 3 — the reservation query limits (the settlement sees the WHOLE MTO chain, never a page) > arm (a) — THE 200-RESERVATION PAGE: 201 newer manual reservations push the MTO holder off the newest-200 page; the order's CANCEL still releases it (pre-fix: the holder leaked ACTIVE forever)  701ms
+   ✓ PHASE-043 audit round 3 — the reservation query limits (the settlement sees the WHOLE MTO chain, never a page) > arm (b) — THE 100-MO PAGE: 100 filler DRAFT MOs keep the victim MO off the oldest-100 page; the order's CANCEL still releases its holder (pre-fix: the victim's holder leaked ACTIVE forever)  548ms
+ ✓ src/__db__/manufacturing/atp-ctp-expiry.spec.ts (5 tests) 155ms
+ ✓ src/__db__/manufacturing/planning-explain-budgets.db.spec.ts (4 tests) 76ms
+ ✓ src/__db__/manufacturing/mrp-timing.spec.ts (3 tests) 90ms
+2026-11-29 23:36:14.934 UTC [18390] ERROR:  insert or update on table "mrp_suggestions" violates foreign key constraint "fk_mrp_suggestions_supersede_run"
+2026-11-29 23:36:14.934 UTC [18390] DETAIL:  Key is not present in table "mrp_runs".
+2026-11-29 23:36:14.934 UTC [18390] STATEMENT:  
+	    UPDATE mrp_suggestions SET status = 'SUPERSEDED', superseded_at = now(),
+	                               superseded_by_run_id = $1,
+	                               version = version + 1, updated_at = now()
+	    WHERE status = 'SUGGESTED' AND (item_id, warehouse_id) IN
+	      (($2, $3))
+	    RETURNING id
+	  
+
+ ✓ src/__db__/manufacturing/mrp-conversion-race.spec.ts (3 tests) 69ms
+ ✓ src/__db__/manufacturing/atp-unreserved-promise.spec.ts (1 test) 63ms
+ ✓ src/__db__/manufacturing/explain-budgets.db.spec.ts (3 tests) 28ms
+
+ Test Files  22 passed (22)
+      Tests  128 passed (128)
+   Start at  23:35:57
+   Duration  17.40s (transform 1.69s, setup 0ms, collect 2.94s, tests 9.86s, environment 0ms, prepare 54ms)
+
+2026-11-29 23:36:15.144 UTC [18307] LOG:  received fast shutdown request
+
+2026-11-29 23:36:15.144 UTC [18307] LOG:  aborting any active transactions
+2026-11-29 23:36:15.144 UTC [18390] FATAL:  terminating connection due to administrator command
+2026-11-29 23:36:15.145 UTC [18388] FATAL:  terminating connection due to administrator command
+
+2026-11-29 23:36:15.149 UTC [18307] LOG:  background worker "logical replication launcher" (PID 18313) exited with exit code 1
+
+2026-11-29 23:36:15.177 UTC [18389] FATAL:  terminating connection due to administrator command
+
+(node:18366) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(node:18366) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-11-29 23:36:15.185 UTC [18308] LOG:  shutting down
+2026-11-29 23:36:15.185 UTC [18308] LOG:  checkpoint starting: shutdown immediate
+
+2026-11-29 23:36:15.220 UTC [18308] LOG:  checkpoint complete: wrote 4052 buffers (24.7%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.023 s, sync=0.008 s, total=0.035 s; sync files=2973, longest=0.001 s, average=0.001 s; distance=35587 kB, estimate=35587 kB; lsn=0/379F5E0, redo lsn=0/379F5E0
+
+2026-11-29 23:36:15.228 UTC [18307] LOG:  database system is shut down
+
+VITEST_EXIT=0
