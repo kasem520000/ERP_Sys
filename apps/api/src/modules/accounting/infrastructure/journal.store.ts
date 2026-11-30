@@ -722,14 +722,77 @@ export interface StatementWindowRow {
 }
 
 /**
+ * PHASE-053 (W-55 — T-06, A-06/D-16) — THE SEGMENT CLAUSE: a RESOLVED
+ * dimension filter the statement reads consume. The service layer
+ * (segment-statements.service.ts) resolves the definition code against
+ * the 0132 register and hands the store this closed shape — the store
+ * never re-queries the register (the engine's own read discipline: the
+ * filter is the SLICE KEY, not a discovery surface).
+ *
+ * THE SLICE LAW: a segment statement carries ONLY the journal lines
+ * stamped with that segment's value (the lines unstamped with the
+ * dimension belong to NO segment — the stamped book partitions; the
+ * tie-out's own declared semantics). HOT filters hit the dedicated
+ * 0132 columns (the whitelisted fragment map — the column name is a
+ * closed TS union, never user input; the value rides a bound
+ * parameter); BAG filters hit the jsonb bag's {definitionCode: valueId}
+ * key. ALL figures stay base-currency journal_lines sums — the SAME
+ * statement engine's own reads, never a parallel computation
+ * (FINANCIAL_REPORT_RULES §1). */
+export type SegmentHotColumn = "DEPARTMENT" | "REGION" | "CHANNEL" | "EMPLOYEE";
+
+export interface SegmentClause {
+  readonly kind: "HOT" | "BAG";
+  /** The dimension definition's code — the bag key on BAG filters. */
+  readonly code: string;
+  /** The 0132 hot slot (HOT filters only). */
+  readonly hotColumn: SegmentHotColumn | null;
+  /** The registered value id (the stamp the lines must carry). */
+  readonly valueId: string;
+}
+
+/** The whitelisted HOT-column fragments (the closed union → the safe
+ * identifier seats; the store's own law — user input NEVER names a
+ * column, the service layer's resolution guarantees the union). */
+function segmentHotColumnFragment(column: SegmentHotColumn): ReturnType<typeof sql> {
+  switch (column) {
+    case "DEPARTMENT":
+      return sql`l.department_id`;
+    case "REGION":
+      return sql`l.region_id`;
+    case "CHANNEL":
+      return sql`l.channel_id`;
+    case "EMPLOYEE":
+      return sql`l.employee_id`;
+  }
+}
+
+/** The segment WHERE fragment (empty when no filter — the zero-behavior
+ * change law: the consolidated reads byte-identical to the pre-W-55
+ * queries when the clause is absent). */
+function segmentPredicate(segment: SegmentClause | undefined): ReturnType<typeof sql> {
+  if (segment === undefined) {
+    return sql``;
+  }
+  if (segment.kind === "HOT") {
+    return sql` AND ${segmentHotColumnFragment(segment.hotColumn ?? "DEPARTMENT")} = ${segment.valueId}`;
+  }
+  return sql` AND l.dimensions->>${segment.code} = ${segment.valueId}`;
+}
+
+/**
  * The trial-balance window feed: per postable account, the signed opening
  * balance (before dateFrom), period movement (dateFrom..dateTo), and period
  * debit/credit flows — all under the asOf posted_at cutoff.
+ * PHASE-053 (W-55 — T-06): the optional segment clause slices the LINES
+ * (the stamped book's partition — the segment statements render from
+ * THIS read, never a parallel aggregation).
  */
 export async function statementAccountWindow(input: {
   fromDate: string;
   toDate: string;
   asOf: string | null;
+  segment?: SegmentClause;
 }): Promise<StatementWindowRow[]> {
   const rows = await tenantTx().execute(sql`
     SELECT a.id AS "accountId", a.code, a.name, a.name_ar AS "nameAr", a.type,
@@ -752,6 +815,7 @@ export async function statementAccountWindow(input: {
     LEFT JOIN account_purposes p ON p.account_id = a.id AND p.active_to IS NULL
     WHERE a.is_postable
       AND (${input.asOf}::timestamptz IS NULL OR e.posted_at <= ${input.asOf}::timestamptz)
+      ${segmentPredicate(input.segment)}
     GROUP BY a.id, a.code, a.name, a.name_ar, a.type, parent.code
     HAVING COUNT(l.id) > 0
     ORDER BY a.code
@@ -762,10 +826,14 @@ export async function statementAccountWindow(input: {
 /**
  * Signed balance of every postable account with lines up to an asOf date
  * (balance-sheet / cash-flow delta substrate; two calls = Δ).
+ * PHASE-053 (W-55 — T-06): the optional segment clause slices the LINES —
+ * the segment cash-flow's start/end deltas ride THIS read (the dimension
+ * engine's own reads, never a parallel computation).
  */
 export async function accountBalancesAt(input: {
   asOfDate: string;
   asOf: string | null;
+  segment?: SegmentClause;
 }): Promise<
   {
     accountId: string;
@@ -791,6 +859,7 @@ export async function accountBalancesAt(input: {
     WHERE a.is_postable
       AND e.entry_date <= ${input.asOfDate}
       AND (${input.asOf}::timestamptz IS NULL OR e.posted_at <= ${input.asOf}::timestamptz)
+      ${segmentPredicate(input.segment)}
     GROUP BY a.id, a.code, a.name, a.name_ar, a.type, parent.code
     HAVING COUNT(l.id) > 0
     ORDER BY a.code

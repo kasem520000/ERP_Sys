@@ -271,6 +271,55 @@ export class FxRunG68RefusedError extends DomainError {
   }
 }
 
+// -- segment statements (PHASE-053 W-55 — T-06, A-06/D-16) -----------------------
+
+/**
+ * THE SEGMENT FILTER REFUSALS (all 422-class — a query-INPUT refusal, not
+ * a resource not-found: the A7 not-found law guards resource ids; a
+ * statement's dimension filter key failing to resolve against the 0132
+ * register is a typed validation failure, the same fail-closed class the
+ * completeness fold's resolution failures live in). Every refusal names
+ * the failing code — never a silent consolidated fallback (a filter the
+ * tenant asked for and the register cannot resolve MUST refuse; rendering
+ * the unfiltered statement would be a wrong answer with a 200 face).
+ */
+
+/** The dimension code is not in the tenant's 0132 register. */
+export class SegmentDimensionUnknownError extends DomainError {
+  constructor(code: string) {
+    super(
+      "SEGMENT_DIMENSION_UNKNOWN",
+      `the dimension ${JSON.stringify(code)} is not in the dimension definitions register — the segment filter refuses, never a silent consolidated fallback`,
+      { dimensionCode: code },
+    );
+  }
+}
+
+/** The definition exists but is INACTIVE (deactivated registers cannot
+ * slice statements — the audited-configuration lifecycle's own law). */
+export class SegmentDimensionInactiveError extends DomainError {
+  constructor(code: string) {
+    super(
+      "SEGMENT_DIMENSION_INACTIVE",
+      `the dimension ${JSON.stringify(code)} is INACTIVE — an inactive definition cannot slice statements`,
+      { dimensionCode: code },
+    );
+  }
+}
+
+/** The value is not registered on the definition (or, on the EMPLOYEE
+ * slot, is not an ACTIVE employee — the posting engine's own check
+ * mirrored; no existence disclosure beyond the typed refusal). */
+export class SegmentValueUnknownError extends DomainError {
+  constructor(details: { dimensionCode: string; valueId: string }) {
+    super(
+      "SEGMENT_VALUE_UNKNOWN",
+      `the value ${JSON.stringify(details.valueId)} is not a registered value of dimension ${JSON.stringify(details.dimensionCode)} — the segment filter refuses, never a silent consolidated fallback`,
+      details,
+    );
+  }
+}
+
 // -- numbering (T13) ------------------------------------------------------------
 
 export class NumberingFormatInvalidError extends DomainError {

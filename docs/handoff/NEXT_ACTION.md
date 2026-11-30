@@ -1,32 +1,58 @@
 # Next Action
 
-> **Status:** LIVING DOCUMENT — updated at every phase completion · **Updated:** 2026-11-15 (the 59085a0 review round — the ga-full-load group-run diagnosis: the measured 4.8× shared-context factor on the TB/IS/BS family, the failure path fixed per the contract (the ORIGINAL error always surfaces; the pg-boss worker records the terminal FAILED after the UoW rollback), the 16/16→14/14 self-test corrections dated at five sites, the full suite re-run at the fixed head 227/227 · 3,232 passed | 2 skipped · 0 failed with the standalone 13/13 reported separately; RISK-032 stays open ONLY for the reservation-defense review — its policy stays DECIDED)
+> **Status:** LIVING DOCUMENT — updated at every phase completion · **Updated:** 2026-12-02 (PHASE-053 W-55 THE SEGMENT STATEMENTS + THE COMPARE delivered — acceptance #5 GREEN; the honest catch: the W-54 ledger-flip omission recorded late at W-55, dated, disclosed at the acceptance ledger's W-54 note)
 
 ## The single next action
 
-**PHASE-043's protection review is OPEN at the delivery head** — the
-hard protection (BR-081), its hard-review/joint-review/81f09e9/c537113
-fix rounds, and the evidence ledgers await the owner's independent
-verdict. **The unreserved-demand POLICY IS DECIDED (the owner's
-2026-11-14 directive, reaffirmed by every round since): the unreserved
-portion is ADVISORY ONLY and a BACKORDER STAYS LEGAL — no ATP gate
-exists at issue.** RISK-032 stays open ONLY for the review of the
-reservation-side defenses, never as a policy question; RISK-031 and the
-async/progress deviation stay open.
+**PHASE-053 W-56 — NETTING (T-07) OPENS** on the W-55 delivery head (the
+owner's standing orders carried: «عند الانتهاء من أي خطوة ادفعها إلى
+المستودع» — every completed step pushed at its own commit — and «تسليم لا
+قبول» — delivery, never acceptance): the netting document lifecycle through
+the approval gate (the partner_netting_document trigger — the 0136
+widening's own member, the WorkflowGateway binding) + **the paired
+subledger application on both sides** (the AR document's application row +
+the AP document's application row, ONE transaction — D-08) + **G-69's
+zero-sum** (a netting document's applications sum to ZERO on both
+subledgers — the AR applications' Σ = the AP applications' Σ = the
+document's net figure) + the partial application (the remaining balances
+age on) + **the currency handling** (the netting document carries ONE
+currency — the partner's settlement currency; mixed-currency pairs convert
+at the document rate with the FX difference riding the platform's
+realized-FX account mapping, never a fabricated rate) + the period guards
+(both sides' open items in OPEN periods — the typed PERIOD_CLOSED refusal)
++ the netting statement's report queries (the D-17 contract
+`treasury.netting-statement` itself is W-64's — this wave delivers the
+service-layer queries). **Exit:** acceptance #6 GREEN (the dual-role
+partner's AR/AP offset through the netting document whose applications sum
+to zero on both subledgers; the partial + currency cases covered — the
+G-69 golden with the MANDATORY failure pack stands at W-65 per the
+criterion's own wave map). Read [PHASE-053.md](../implementation/phases/PHASE-053.md)
+§2 items 5 + the master plan `agent-ctx/PHASE-053-MASTER-PLAN.md` §3 W-56
+first. NOT production approval — تسليم لا قبول.
 
-**PHASE-045 (HR Core — Attendance, Leaves & Shifts) is STARTED** per the
-owner's 2026-11-14 parallel directive (its kickoff + implementation carry
-their own evidence and separate commits; the two phases' migrations, ids,
-and shared files are coordinated through the ID_LEDGER — this round took
-BR-081 and shifted every post-043 phase's BR slots +1, dated notes in every
-phase doc; the DB test runs are sequential — the embedded-PG harness shares
-one data dir, so the phases' suites never run concurrently on one machine).
-Starting 045 is NOT closure of 043 and NOT production approval. Its prerequisite (035 ✓) has
-been satisfied since Wave 1; nothing in HR consumes MRP directly (the payroll
-variable-feed discipline mirrors the run-snapshot pattern 043 delivered — the
-PHASE-043.md §8 handoff notes). Read [PHASE-045.md](../implementation/phases/PHASE-045.md)
-first. Any other unblocked wave-2 phase remains eligible in parallel (046 waits
-on 045; 047 on 046; 048 and 053+ per the roadmap).
+## Post-PHASE-053-W-55 context for the next author (2026-12-02)
+
+- **The W-54 ledger-flip omission** (the honest catch this wave): the W-54
+  delivery completed the code + the 5/5 spec + the evidence envelope + the
+  battery, but SKIPPED the acceptance-ledger note, the status row, the
+  phase-header flip, and NEXT_ACTION. Caught at W-55's ledger pass; the
+  W-54 note recorded late (dated, disclosed at the note's own opening);
+  nothing else backfilled. Every wave MUST deliver its ledger flips with
+  its own exit battery — the W-53 step-3 pattern is the standing shape.
+- **The segment slice law** (W-55's declared semantics): a segment
+  statement carries ONLY the lines stamped with that segment's value; the
+  tie-out holds over the STAMPED book (the consolidated = Σ(segments) +
+  the dimensionless remainder). The balance sheet, the trial balance, and
+  the general ledger stay consolidated-only — the criterion's own P&L
+  scope. The EMPLOYEE segment filter's coverage is picker-only this wave
+  (the value-source read mirrors the posting engine's own employees law).
+- **The route family**: `/api/v1/accounting/statements/{segments,
+  segment-pnl, cash-flow, compare}` on the GL-view class —
+  ROUTE_PERMISSIONS 1,244 standing; drift 380 = 380; the chain 142
+  untouched since W-52 (no new migrations in W-53/W-54/W-55).
+- **The environment law stands** (§0a): every wave's first act is the
+  local-vs-remote verification (the fetch, the HEAD comparison, the
+  clean-tree check) — a wave never opens on an unreconciled tree.
 
 ## Post-PHASE-043 context for the next author (2026-11-13)
 

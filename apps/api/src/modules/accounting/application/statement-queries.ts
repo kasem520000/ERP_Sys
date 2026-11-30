@@ -11,11 +11,19 @@
  * balance on an asset account renders on the credit side — never a
  * debit-negative). All money is exact decimal strings (ADR-0009).
  *
- * Branch note (documented reality): journal lines carry no branch
- * dimension in migrations 0001–0020 — statements are consolidated over
- * the tenant's posted book by construction; the reporting contracts
- * declare `fixed-all` accordingly (FINANCIAL_REPORT_RULES §1 branch
- * subsets land with a branch-dimensioned journal substrate).
+ * Branch note (documented reality — UPDATED at PHASE-053 W-55): migrations
+ * 0001–0020 carried no branch dimension, so statements are consolidated
+ * over the tenant's posted book by construction and the reporting
+ * contracts declare `fixed-all` (FINANCIAL_REPORT_RULES §1). The
+ * branch-dimensioned journal substrate landed with 0132 (W-52/W-53) and
+ * THE SEGMENT SLICE with it (W-55 — T-06): the income statement and the
+ * indirect cash-flow accept an optional RESOLVED SegmentClause that
+ * slices the SAME windows to one dimension value's stamped lines (A-06 —
+ * the per-branch P&L; PP-05's comparison composes over it). Absent the
+ * clause every read stays byte-identical to the consolidated behavior;
+ * the trial balance, the general ledger, and the balance sheet remain
+ * consolidated-only (the phase's own declared letter — the tie-out's
+ * P&L scope, disclosed never silently deferred).
  */
 import { Injectable } from "@nestjs/common";
 
@@ -27,6 +35,12 @@ export interface StatementScope {
   readonly toDate: string;
   /** posted_at cutoff — null = "current" (no freeze). */
   readonly asOf: string | null;
+  /** PHASE-053 (W-55 — T-06, A-06/D-16): the optional RESOLVED segment
+   * clause — the dimension engine's own slice over the posted lines (the
+   * segment P&L + the segment cash-flow render through the SAME windows;
+   * absent = the consolidated book, byte-identical to the pre-W-55
+   * behavior). */
+  readonly segment?: journal.SegmentClause;
 }
 
 /** Purpose markers that make a REVENUE account a contra (deduction) line. */
@@ -195,6 +209,10 @@ export class StatementQueries {
       fromDate: scope.fiscalYearStart,
       toDate: scope.toDate,
       asOf: scope.asOf,
+      // PHASE-053 (W-55 — T-06): the segment slices the YTD column too —
+      // the segment P&L's YTD is the SEGMENT's fiscal-year movement, never
+      // the consolidated one.
+      segment: scope.segment,
     });
     const ytdByAccount = new Map(ytdWindow.map((row) => [row.accountId, row]));
 
@@ -379,8 +397,13 @@ export class StatementQueries {
     const start = await journal.accountBalancesAt({
       asOfDate: dayBefore(scope.fromDate),
       asOf: scope.asOf,
+      segment: scope.segment,
     });
-    const end = await journal.accountBalancesAt({ asOfDate: scope.toDate, asOf: scope.asOf });
+    const end = await journal.accountBalancesAt({
+      asOfDate: scope.toDate,
+      asOf: scope.asOf,
+      segment: scope.segment,
+    });
     const startByAccount = new Map(start.map((row) => [row.accountId, row.signedBalance]));
     const cashAccounts = await journal.accountsForPurposes(CASH_PURPOSES);
     const cashIds = new Set(cashAccounts.map((row) => row.accountId));

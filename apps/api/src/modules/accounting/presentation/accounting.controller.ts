@@ -31,6 +31,9 @@ import { DimensionDefinitionsService } from "../application/dimension-definition
 import { CostCenterHierarchyService } from "../application/cost-center-hierarchy.service";
 // PHASE-053 (W-54 — T-05): the FX revaluation run service.
 import { FxRevaluationService } from "../application/fx-revaluation-service";
+// PHASE-053 (W-55 — T-06): the segment statements service (the picker +
+// the per-branch P&L + the indirect cash-flow slice + the PP-05 compare).
+import { SegmentStatementsService } from "../application/segment-statements.service";
 import { ProjectCodeTakenError, ProjectNotFoundError } from "../domain/accounting-errors";
 import {
   attachValues,
@@ -111,6 +114,31 @@ const costCenterPatchSchema = z.object({
   nameAr: z.string().min(1).max(200).nullish(),
   isActive: z.boolean().optional(),
 });
+
+/** PHASE-053 (W-55 — T-06): the statement reads' window — both dates
+ * REQUIRED (the statements are windowed by construction, the GL
+ * controller's passthrough class deliberately NOT repeated here: the
+ * segment statements refuse an unwindowed read at the edge). */
+const STATEMENT_WINDOW = z.object({
+  from: DATE,
+  to: DATE,
+}).refine((window) => window.from <= window.to, {
+  message: "from must not be after to",
+});
+
+/** PHASE-053 (W-55 — T-06): the segment filter's query pair — both keys
+ * come together or neither does (absent = the consolidated book; a lone
+ * key is a 422 at the edge, never a silent half-filter). */
+const SEGMENT_QUERY = z
+  .object({
+    dimensionCode: z.string().min(1).max(40).optional(),
+    valueId: z.string().min(1).max(64).optional(),
+  })
+  .refine(
+    (query) =>
+      (query.dimensionCode === undefined) === (query.valueId === undefined),
+    { message: "dimensionCode and valueId come together (both absent = the consolidated book)" },
+  );
 
 /** PHASE-019 (§8): the projects trio mirrors the cost-center trio — the
  * DB CHECK's code shape is enforced at the edge too, and the lifecycle is
@@ -196,6 +224,8 @@ export class AccountingController {
     @Inject(CostCenterHierarchyService) private readonly hierarchy: CostCenterHierarchyService,
     // PHASE-053 (W-54 — T-05): the FX revaluation run service.
     @Inject(FxRevaluationService) private readonly fxRevaluation: FxRevaluationService,
+    // PHASE-053 (W-55 — T-06): the segment statements service.
+    @Inject(SegmentStatementsService) private readonly segmentStatements: SegmentStatementsService,
   ) {}
 
   // -- CoA -------------------------------------------------------------------
@@ -827,6 +857,98 @@ export class AccountingController {
   async listRuns(@Query("asOf") asOf?: string): Promise<unknown> {
     return envelope(
       await this.reconciliation.latestRuns(asOf ?? new Date().toISOString().slice(0, 10)),
+    );
+  }
+
+  // -- segment statements (PHASE-053 W-55 — T-06, A-06/A-07/D-16, PP-05) ----
+
+  /** THE SEGMENT REPORT PICKER on the financial statements: the ACTIVE
+   * dimension definitions with their registered values (the EMPLOYEE
+   * slot's values ride the employees registry — valueSource declares
+   * the source; the surface binds the employee picker). */
+  @Get("statements/segments")
+  @RequirePermissions("accounting.journal_entries.view")
+  async segmentPicker(): Promise<unknown> {
+    return envelope(await this.segmentStatements.picker());
+  }
+
+  /** The segment (or consolidated) income statement — the per-branch P&L
+   * (A-06): the dimension engine's own windows sliced to the segment's
+   * stamped lines. dimensionCode+valueId absent = the consolidated book
+   * (the picker's own "all" choice). */
+  @Get("statements/segment-pnl")
+  @RequirePermissions("accounting.journal_entries.view")
+  async segmentIncomeStatement(
+    @Query("from") from?: string,
+    @Query("to") to?: string,
+    @Query("asOf") asOf?: string,
+    @Query("dimensionCode") dimensionCode?: string,
+    @Query("valueId") valueId?: string,
+  ): Promise<unknown> {
+    const window = STATEMENT_WINDOW.parse({ from, to });
+    const segment = SEGMENT_QUERY.parse({ dimensionCode, valueId });
+    return envelope(
+      await this.segmentStatements.incomeStatement({
+        fromDate: window.from,
+        toDate: window.to,
+        asOf: asOf ?? null,
+        dimensionCode: segment.dimensionCode,
+        valueId: segment.valueId,
+      }),
+    );
+  }
+
+  /** The segment (or consolidated) indirect-method cash-flow statement
+   * (A-07): the SAME §5 machinery over the dimension slice — net income
+   * ± the working-capital deltas ± the identified adjustments, tied to
+   * the segment's own cash Δ (INV-019). */
+  @Get("statements/cash-flow")
+  @RequirePermissions("accounting.journal_entries.view")
+  async segmentCashFlow(
+    @Query("from") from?: string,
+    @Query("to") to?: string,
+    @Query("asOf") asOf?: string,
+    @Query("dimensionCode") dimensionCode?: string,
+    @Query("valueId") valueId?: string,
+  ): Promise<unknown> {
+    const window = STATEMENT_WINDOW.parse({ from, to });
+    const segment = SEGMENT_QUERY.parse({ dimensionCode, valueId });
+    return envelope(
+      await this.segmentStatements.cashFlow({
+        fromDate: window.from,
+        toDate: window.to,
+        asOf: asOf ?? null,
+        dimensionCode: segment.dimensionCode,
+        valueId: segment.valueId,
+      }),
+    );
+  }
+
+  /** THE ONE-CLICK PERIOD-VS-PERIOD COMPARISON (PP-05): one call — the
+   * current window's P&L + the prior window's P&L + the per-line and
+   * per-total variance, over the same optional segment slice. */
+  @Get("statements/compare")
+  @RequirePermissions("accounting.journal_entries.view")
+  async periodComparison(
+    @Query("from") from?: string,
+    @Query("to") to?: string,
+    @Query("priorFrom") priorFrom?: string,
+    @Query("priorTo") priorTo?: string,
+    @Query("asOf") asOf?: string,
+    @Query("dimensionCode") dimensionCode?: string,
+    @Query("valueId") valueId?: string,
+  ): Promise<unknown> {
+    const window = STATEMENT_WINDOW.parse({ from, to });
+    const prior = STATEMENT_WINDOW.parse({ from: priorFrom, to: priorTo });
+    const segment = SEGMENT_QUERY.parse({ dimensionCode, valueId });
+    return envelope(
+      await this.segmentStatements.periodComparison({
+        current: { fromDate: window.from, toDate: window.to },
+        prior: { fromDate: prior.from, toDate: prior.to },
+        asOf: asOf ?? null,
+        dimensionCode: segment.dimensionCode,
+        valueId: segment.valueId,
+      }),
     );
   }
 }

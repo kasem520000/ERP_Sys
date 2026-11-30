@@ -763,6 +763,31 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/accounting/accounts/:id/required-dimensions",
     permission: "accounting.dimensions.manage",
   },
+  // PHASE-053 (W-55 — T-06, dated 2026-12-02): the segment statements'
+  // family — the picker + the segment P&L + the indirect cash-flow slice
+  // + the PP-05 period comparison, all four on the GL-view class (the
+  // W-53 rollup precedent — statements are reads over the posted book);
+  // zero new keys, the drift stays 380 = 380.
+  {
+    method: "GET",
+    path: "/api/v1/accounting/statements/segments",
+    permission: "accounting.journal_entries.view",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/accounting/statements/segment-pnl",
+    permission: "accounting.journal_entries.view",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/accounting/statements/cash-flow",
+    permission: "accounting.journal_entries.view",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/accounting/statements/compare",
+    permission: "accounting.journal_entries.view",
+  },
   {
     method: "GET",
     path: "/api/v1/accounting/numbering/assignments",

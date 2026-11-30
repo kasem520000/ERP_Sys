@@ -171,3 +171,53 @@ export async function setAccountRequiredDimensions(
     WHERE id = ${accountId}
   `);
 }
+
+/**
+ * PHASE-053 (W-55 — T-06): the EMPLOYEE hot slot's registry read — the
+ * segment filter's value law (the posting engine's own findEmployee shape
+ * mirrored: existence + ACTIVE status verified at the filter face, the
+ * employees table the slot's value source by the 0132 construction).
+ */
+export async function findEmployeeStamp(
+  employeeId: string,
+): Promise<{ id: string; status: string } | undefined> {
+  const rows = await tenantTx().execute(sql`
+    SELECT id, status FROM employees WHERE id = ${employeeId} LIMIT 1
+  `);
+  return (
+    rows.rows as unknown as { id: string; status: string }[]
+  )[0];
+}
+
+/**
+ * PHASE-053 (W-55 — T-06): the SEGMENT PICKER's own read — the ACTIVE
+ * definitions with their bilingual names + the registered values (the
+ * fold's DimensionDefinition shape deliberately stays name-free — the
+ * picker is a PRESENTATION read, its shape its own; ordered by code).
+ */
+export async function listActiveDimensionOptions(): Promise<
+  {
+    id: string;
+    code: string;
+    name: string;
+    nameAr: string;
+    kind: "HOT" | "BAG";
+    hotSlot: string | null;
+    values: DimensionValue[];
+  }[]
+> {
+  const rows = await tenantTx().execute(sql`
+    SELECT ${DEFINITION_COLUMNS} FROM analytic_dimension_definitions
+    WHERE status = 'ACTIVE'
+    ORDER BY code
+  `);
+  return (rows.rows as unknown as DimensionDefinitionSqlRow[]).map((row) => ({
+    id: row.id,
+    code: row.code,
+    name: row.name,
+    nameAr: row.nameAr,
+    kind: row.kind === "BAG" ? ("BAG" as const) : ("HOT" as const),
+    hotSlot: row.hotSlot,
+    values: mapValues(row.values),
+  }));
+}

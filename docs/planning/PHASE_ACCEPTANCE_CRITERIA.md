@@ -2685,6 +2685,106 @@ engine → journal_lines path, the draft-surface exposure is W-63's web
 plane). NEXT: W-54 — FX revaluation + hedges (T-05). NOT production
 approval — تسليم لا قبول.]**
 
+**[Dated 2026-12-02 (PHASE-053 W-54 THE FX REVALUATION + HEDGES — T-05
+delivered at the wave's single push `2f79e1c`; THIS LEDGER NOTE
+RECORDED LATE AT W-55 — the honest F1 disclosure: the W-54 delivery
+completed the code + the spec + the evidence envelope but SKIPPED the
+ledger/header/status/NEXT_ACTION flips the W-53 step-3 pattern carries;
+the omission caught at W-55's own ledger pass, the note added here
+dated, nothing else backfilled): **criterion #4's arms GREEN** — the
+FxRevaluationService (the lifecycle DRAFT → PENDING_APPROVAL → APPROVED
+→ POSTED through the WorkflowGateway binding, the mid-chain shape the
+journal precedent verbatim) + the per-account unrealized computation at
+the period-end rates (the G-19 precedent's own reading — the exposure
+carried by FOREIGN-CURRENCY ENTRIES per (account, currency), both legs,
+fail-closed on a missing rate row) + G-68's balancing journal through
+the REAL posting engine (the source key fx_revaluation:{run}:post) +
+THE AUTO-REVERSAL PAIR in the next period (the reversal_of linkage
+WITHOUT the INV-014 flip — the run table's reversal_entry_id the run's
+own record; the POSTED floor lands the journal + the reversal + the
+period TOGETHER) + the hedge netting (the per-currency offset recorded
+on the run's lines) + the exposure read + the hedge CRUD + the
+one-run-per-period floor typed + THE DEFAULT-OFF GATE on both create
+and post (the G-19 settings key fail-closed — a tenant's enablement is
+tenant DATA, never a seed); the twelve routes on the W-52-seeded
+accounting.revaluation.run key (ROUTE_PERMISSIONS 1,228 → 1,240, the
+dated note, zero-drift 380 = 380) + the typed error set (FX_RUN_NOT_FOUND
+404 · FX_RUN_STATE_INVALID 409 · the 422 family) + THE DB SPEC 5/5 over
+real PG16 through the REAL services on a DEDICATED TENANT (the
+default-OFF RED arm · the seeded multi-currency period 1,000 USD
+@3.75→3.80 — the +50/−50 both legs · the hedge offset 500 · the
+one-run floor · G-68 ΣDR=ΣCR=100 + the September auto-reversal inverted
++ the original stays POSTED · the post gate refuses typed with zero
+residue); the wave's battery (the evidence
+`audit-evidence/phase053-w54/`): typecheck 8/8 · lint 8/8 · depcruise
+clean (2,364 · 17,599) · the accounting family 11 · 112 · 0 failed ·
+docs:validate 34/34 — the chain 142 untouched (no new migrations); the
+G-68 golden with the MANDATORY failure pack stands at W-65 per the
+criterion's own wave map. NEXT (as the wave's own exit line read): W-55
+— Segments + statements + compare (T-06). NOT production approval —
+تسليم لا قبول.]**
+
+**[Dated 2026-12-02 (PHASE-053 W-55 THE SEGMENT STATEMENTS + THE
+COMPARE — T-06 delivered, the wave's push under the standing order
+«عند الانتهاء من أي خطوة ادفعها إلى المستودع»: the SegmentClause
+slice at the journal store's OWN windows (statementAccountWindow +
+accountBalancesAt — the whitelisted hot-column fragments, the BAG
+jsonb path, the value a bound parameter; absent = the consolidated
+book byte-identical to the pre-W-55 behavior) + the
+SegmentStatementsService (the picker — the ACTIVE definitions with
+their registered values, the INACTIVE ABSENT, the EMPLOYEE slot's
+valueSource EMPLOYEES_REGISTRY declared; the typed resolution —
+SEGMENT_DIMENSION_UNKNOWN · SEGMENT_VALUE_UNKNOWN ·
+SEGMENT_DIMENSION_INACTIVE, all 422-class fail-closed, NEVER a silent
+consolidated fallback; the fiscal-year start computed from the window's
+own end) + THE SEGMENT P&L + THE SEGMENT INDIRECT CASH-FLOW through the
+SAME StatementQueries machinery (the segment slices the YTD column too;
+the trial balance / the general ledger / the balance sheet stay
+consolidated-only — the criterion's own P&L scope, disclosed never
+silently deferred) + THE ONE-CLICK PERIOD-VS-PERIOD COMPARISON (PP-05 —
+one call: the current window + the prior window + the per-line and
+per-total variance, exact decimal strings, the same optional segment
+slice) + the four routes on the GL-view class
+(accounting.journal_entries.view — ROUTE_PERMISSIONS 1,240 → 1,244,
+the dated note, zero new keys, zero-drift 380 = 380)): **criterion #5
+GREEN** — the segment-statements DB spec 15/15 over real PG16 through
+the REAL PostingService and the REAL service on a DEDICATED TENANT:
+THE PICKER (the ACTIVE definitions listed, the INACTIVE absent, the
+EMPLOYEE slot's source declared) · **THE TIE-OUT (§6 #5)** (two
+branches' independent P&L sets — North 600/400/200 · South 300/200/100
+— the consolidated single-book 1,700/600/1,100, and the segment sets +
+the dimensionless remainder (the unstamped 100 + the BAG-only 700)
+reconcile the consolidated EXACTLY — the partition law NAMED: a line
+unstamped with the dimension belongs to NO segment) · THE BAG DIMENSION
+ARM (the product-line jsonb filter slices the same windows — retail
+700/0/700) · THE INDIRECT CASH-FLOW (the North segment's own reads:
+netIncome 200 = the segment's cash Δ +200, difference 0.0000 — the
+cfCashTie law on the sliced scope; the consolidated ties identically)
+· THE YTD SEGMENT (September's North P&L: the period column 200, the
+YTD column 400 — the SEGMENT's Aug+Sep movement, never the
+consolidated 1,300) · THE COMPARE (the PP-05 one-click: September vs
+August on North — both windows + the exact per-line and per-total
+variance, delta −100 revenue / −100 expenses / 0 net; the consolidated
+compare −900) · THE REFUSALS (the three typed 422s + the lone-key
+guard). The wave's battery (the evidence
+`audit-evidence/phase053-w55/`, same-session): **the SEVEN standing
+isolates standalone FIRST (1·1 · 1·8 · 1·5 · 1·4 · 1·4 · 1·6 · 1·9 ALL
+GREEN)** · the accounting family re-run with the new spec **12 · 127 ·
+0 failed** · typecheck 8/8 (0 cached) · lint 8/8 (0 cached) · depcruise
+clean (2,366 · 17,618) · **THE 142-CHAIN FROM ZERO TWICE** (both runs
+CHAIN_142_APPLIED → [check-rls] OK — 382 catalog tables →
+SCRATCH_STOPPED exit 0) · ROUTE_PERMISSIONS 1,244 (the tsx recount) ·
+drift 380 = 380 · docs:validate 34/34 · id-ledger 0 errors (implemented
+G 67 · INV 37 · BR 108 — the 053 flip is W-66's) · i18n 7,748 = 7,748
+(an API wave — no delta) · manifests 13/13 · capabilities agree — the
+wave's honest disclosures at the evidence README (the W-54 ledger-flip
+omission recorded late — THIS note's own opening; the balance-sheet/
+trial-balance/GL consolidated-only scope; the EMPLOYEE segment filter's
+picker-only coverage this wave — the value-source read is the posting
+engine's own shared law). NEXT: W-56 — Netting (T-07, the G-69
+zero-sum + the paired subledger applications + the partial carry + the
+currency law). NOT production approval — تسليم لا قبول.]**
+
 ### PHASE-052 — Workflow & Approvals Engine (OPENED AT PLAN 2026-11-27 — the owner's review-framework law: the ledger opens with the plan and closes with the closure; every criterion carries its ARMS and its WAVES; the master plan `agent-ctx/PHASE-052-MASTER-PLAN.md` §3/§4 is the binding division; the launch dispatch's standing orders carried verbatim — «عند الانتهاء من أي خطوة ادفعها إلى المستودع» · «تسليم لا قبول»; the 051 completion report §5 handoff is the declared base — the change orders (048) and the duty drawback claims (051) the FIRST documents to bind multi-step chains; the reservations G-67 · INV-037 — NO BR reservation this phase — لا كتابة خارجها)
 
 1. **Migrations 0127–0130 (the honest slots — the phase doc's 0090…0093
