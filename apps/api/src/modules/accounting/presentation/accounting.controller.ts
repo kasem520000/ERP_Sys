@@ -34,6 +34,9 @@ import { FxRevaluationService } from "../application/fx-revaluation-service";
 // PHASE-053 (W-55 — T-06): the segment statements service (the picker +
 // the per-branch P&L + the indirect cash-flow slice + the PP-05 compare).
 import { SegmentStatementsService } from "../application/segment-statements.service";
+// PHASE-053 (W-56 — T-07): the partner netting service (the AR/AP offset
+// for dual-role partners — the paired applications + G-69 + the gate).
+import { PartnerNettingService } from "../application/partner-netting-service";
 import { ProjectCodeTakenError, ProjectNotFoundError } from "../domain/accounting-errors";
 import {
   attachValues,
@@ -226,6 +229,8 @@ export class AccountingController {
     @Inject(FxRevaluationService) private readonly fxRevaluation: FxRevaluationService,
     // PHASE-053 (W-55 — T-06): the segment statements service.
     @Inject(SegmentStatementsService) private readonly segmentStatements: SegmentStatementsService,
+    // PHASE-053 (W-56 — T-07): the partner netting service.
+    @Inject(PartnerNettingService) private readonly netting: PartnerNettingService,
   ) {}
 
   // -- CoA -------------------------------------------------------------------
@@ -950,5 +955,126 @@ export class AccountingController {
         valueId: segment.valueId,
       }),
     );
+  }
+
+  // -- partner netting (PHASE-053 W-56 — T-07, A-09/D-08, G-69) ----------
+
+  /** The dual-role partner's AR/AP open items (the subledger's own
+   * grouping + the netting register's remaining — the partial carry's
+   * read face). */
+  @Get("netting/open-items")
+  @RequirePermissions("accounting.netting.manage")
+  async nettingOpenItems(@Query("partnerId") partnerId?: string): Promise<unknown> {
+    const partner = z.string().uuid().parse(partnerId);
+    return envelope(await this.netting.listOpenItems(partner));
+  }
+
+  @Post("netting/documents")
+  @RequirePermissions("accounting.netting.manage")
+  @HttpCode(HttpStatus.OK)
+  async createNettingDocument(@Req() request: Request, @Body() body: unknown): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const input = z
+      .object({
+        partnerId: z.string().uuid(),
+        entryDate: DATE,
+        currencyCode: z.string().length(3).optional(),
+        exchangeRate: z.string().regex(/^\d{1,12}(\.\d{1,8})?$/).optional(),
+        description: z.string().min(1).max(2000).nullish(),
+        descriptionAr: z.string().min(1).max(2000).nullish(),
+        pairs: z
+          .array(
+            z.object({
+              ar: z.object({
+                sourceType: z.string().regex(/^[a-z_]{2,40}$/),
+                sourceId: z.string().uuid(),
+                appliedAmount: MONEY,
+              }),
+              ap: z.object({
+                sourceType: z.string().regex(/^[a-z_]{2,40}$/),
+                sourceId: z.string().uuid(),
+                appliedAmount: MONEY,
+              }),
+            }),
+          )
+          .min(1),
+      })
+      .parse(body);
+    return envelope(
+      await this.netting.create(identity.userId, {
+        partnerId: input.partnerId,
+        entryDate: input.entryDate,
+        currencyCode: input.currencyCode?.toUpperCase(),
+        exchangeRate: input.exchangeRate,
+        description: input.description ?? null,
+        descriptionAr: input.descriptionAr ?? null,
+        pairs: input.pairs,
+      }),
+    );
+  }
+
+  @Get("netting/documents")
+  @RequirePermissions("accounting.netting.manage")
+  async listNettingDocuments(
+    @Query("partnerId") partnerId?: string,
+    @Query("status") status?: string,
+  ): Promise<unknown> {
+    return envelope(await this.netting.list({ partnerId, status }));
+  }
+
+  @Get("netting/documents/:id")
+  @RequirePermissions("accounting.netting.manage")
+  async getNettingDocument(@Param("id") id: string): Promise<unknown> {
+    return envelope(await this.netting.get(id));
+  }
+
+  @Post("netting/documents/:id/submit")
+  @RequirePermissions("accounting.netting.manage")
+  @HttpCode(HttpStatus.OK)
+  async submitNettingDocument(@Req() request: Request, @Param("id") id: string): Promise<unknown> {
+    const identity = requireIdentity(request);
+    return envelope(await this.netting.submit(identity.userId, id));
+  }
+
+  @Post("netting/documents/:id/approve")
+  @RequirePermissions("accounting.netting.manage")
+  @HttpCode(HttpStatus.OK)
+  async approveNettingDocument(
+    @Req() request: Request,
+    @Param("id") id: string,
+    @Body() body: unknown,
+  ): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const input = z.object({ comment: z.string().min(1).max(500).nullish() }).parse(body ?? {});
+    return envelope(await this.netting.approve(identity.userId, id, input.comment ?? null));
+  }
+
+  @Post("netting/documents/:id/reject")
+  @RequirePermissions("accounting.netting.manage")
+  @HttpCode(HttpStatus.OK)
+  async rejectNettingDocument(
+    @Req() request: Request,
+    @Param("id") id: string,
+    @Body() body: unknown,
+  ): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const input = z.object({ reason: z.string().min(3).max(500) }).parse(body);
+    return envelope(await this.netting.reject(identity.userId, id, input.reason));
+  }
+
+  @Post("netting/documents/:id/post")
+  @RequirePermissions("accounting.netting.manage")
+  @HttpCode(HttpStatus.OK)
+  async postNettingDocument(@Req() request: Request, @Param("id") id: string): Promise<unknown> {
+    const identity = requireIdentity(request);
+    return envelope(await this.netting.post(identity.userId, id));
+  }
+
+  @Post("netting/documents/:id/cancel")
+  @RequirePermissions("accounting.netting.manage")
+  @HttpCode(HttpStatus.OK)
+  async cancelNettingDocument(@Req() request: Request, @Param("id") id: string): Promise<unknown> {
+    const identity = requireIdentity(request);
+    return envelope(await this.netting.cancel(identity.userId, id));
   }
 }

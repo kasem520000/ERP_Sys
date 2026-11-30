@@ -788,6 +788,55 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/accounting/statements/compare",
     permission: "accounting.journal_entries.view",
   },
+  // PHASE-053 (W-56 — T-07, dated 2026-12-02): the partner netting
+  // family — the open-items read + the document lifecycle's eight
+  // routes, all nine on the W-52-seeded accounting.netting.manage key
+  // (the 0142 §1 grants; zero new keys, the drift stays 380 = 380).
+  {
+    method: "GET",
+    path: "/api/v1/accounting/netting/open-items",
+    permission: "accounting.netting.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/accounting/netting/documents",
+    permission: "accounting.netting.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/accounting/netting/documents",
+    permission: "accounting.netting.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/accounting/netting/documents/:id",
+    permission: "accounting.netting.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/accounting/netting/documents/:id/submit",
+    permission: "accounting.netting.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/accounting/netting/documents/:id/approve",
+    permission: "accounting.netting.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/accounting/netting/documents/:id/reject",
+    permission: "accounting.netting.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/accounting/netting/documents/:id/post",
+    permission: "accounting.netting.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/accounting/netting/documents/:id/cancel",
+    permission: "accounting.netting.manage",
+  },
   {
     method: "GET",
     path: "/api/v1/accounting/numbering/assignments",

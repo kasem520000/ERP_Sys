@@ -432,6 +432,8 @@ import {
   FiscalYearNotFoundError,
   FxRunNotFoundError,
   FxRunStateError,
+  NettingNotFoundError,
+  NettingStateError,
   GlAccountNotFoundError,
   JournalDraftNotFoundError,
   PeriodNotFoundError,
@@ -755,6 +757,9 @@ function domainStatus(error: DomainError): number {
     // PHASE-053 (W-54 — T-05): the revaluation run register — the same
     // A7 parity class.
     error instanceof FxRunNotFoundError ||
+    // PHASE-053 (W-56 — T-07): the netting document register — the same
+    // A7 parity class.
+    error instanceof NettingNotFoundError ||
     error instanceof FiscalYearNotFoundError ||
     error instanceof PeriodNotFoundError ||
     error instanceof JournalDraftNotFoundError ||
@@ -1099,6 +1104,11 @@ function domainStatus(error: DomainError): number {
   // PHASE-053 (W-54 — T-05): the run lifecycle's state conflicts (409 —
   // the lifecycle class).
   if (error instanceof FxRunStateError) {
+    return HttpStatus.CONFLICT;
+  }
+  // PHASE-053 (W-56 — T-07): the netting document lifecycle's state
+  // conflicts (409 — the same lifecycle class).
+  if (error instanceof NettingStateError) {
     return HttpStatus.CONFLICT;
   }
   if (

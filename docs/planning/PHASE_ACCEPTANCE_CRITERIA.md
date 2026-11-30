@@ -2785,6 +2785,62 @@ engine's own shared law). NEXT: W-56 — Netting (T-07, the G-69
 zero-sum + the paired subledger applications + the partial carry + the
 currency law). NOT production approval — تسليم لا قبول.]**
 
+**[Dated 2026-12-02 (PHASE-053 W-56 THE PARTNER NETTING — T-07
+delivered, the wave's push under the standing order «عند الانتهاء من
+أي خطوة ادفعها إلى المستودع»: the netting store — the 0135 register's
+own reads/writes + THE OPEN-ITEMS READ (the partner's own subledger
+grouped per (source_type, source_id), the journal_lines join
+identifying the control side, the prior applications' Σ applied_base
+pre-aggregated, the netting's own subledger rows EXCLUDED — the
+phantom-item catch) + the PartnerNettingService — the dual-role law
+(kind BOTH typed) + the explicit PAIRS (one AR application + its AP
+counterpart sharing the pair key, one transaction, D-08) + the
+per-item over-application floor (the fold's remainingAfterApplication
+on the carried-base axis) + the period guard (the APPLIED items' own
+periods OPEN, typed NETTING_PERIOD_CLOSED) + the per-document duplicate
+floor + G-69 at create AND post (the fold's checkZeroSum +
+checkPairing) + THE APPROVAL GATE (the partner_netting_document
+trigger — the 0136 widening's own member — through the WorkflowGateway
+contract, the FX-run mid-chain shape verbatim) + THE POST (the offset
+journal through the REAL engine at the source key
+partner_netting:{doc}:post — DR AP_CONTROL / CR AR_CONTROL at the
+carried bases, partner-stamped INV-009 rows, the realized FX riding
+the FX_GAIN/FX_LOSS mapping fail-closed) + the POSTED floor; the nine
+routes on the W-52-seeded accounting.netting.manage key
+(ROUTE_PERMISSIONS 1,244 → 1,253, the dated note, zero-drift 380 =
+380) + the typed error set (NETTING_NOT_FOUND 404 ·
+NETTING_STATE_INVALID 409 · the 422 family)): **criterion #6 GREEN**
+— the netting DB spec 11/11 over real PG16 through the REAL
+PostingService and the REAL service on a DEDICATED TENANT: THE SIMPLE
+CASE (the AR 600 / AP 600 offset — G-69's zero-sum + the paired
+applications sharing the pair key + the POSTED journal DR AP 600 / CR
+AR 600 balanced + the partner's open balance net the other items'
+figures EXACT — the subledger-tie proof) · THE PARTIAL CASE (400 of
+1,000 — the remaining 600 ages on) · THE CURRENCY CASE (the USD
+receivable carried at 3.75 netted at the document rate 3.80 against
+the SAR payable — DR AP 3,800 / CR AR 3,750 / CR FX_GAIN 50, the
+realized difference on the platform's mapping) · THE REFUSALS
+(over-application · the G-69 mismatch with the sums named · the
+unknown item · the duplicate in one document · the LOCKED-period
+guard · the non-dual partner); the wave's battery (the evidence
+`audit-evidence/phase053-w56/`, same-session): the SEVEN standing
+isolates standalone FIRST (1·1 · 1·8 · 1·5 · 1·4 · 1·4 · 1·6 · 1·9 ALL
+GREEN) · the accounting family 13 · 138 · 0 failed · typecheck 8/8 (0
+cached, forced) · lint 8/8 (0 cached, forced) · depcruise clean (2,369
+· 17,648) · THE 142-CHAIN FROM ZERO TWICE (both CHAIN_142_APPLIED →
+[check-rls] OK — 382 catalog tables → SCRATCH_STOPPED exit 0) ·
+ROUTE_PERMISSIONS 1,253 (the tsx recount) · drift 380 = 380 ·
+docs:validate 34/34 · id-ledger 0 errors (implemented G 67 · INV 37 ·
+BR 108 — the 053 flip is W-66's) · i18n 7,748 = 7,748 (an API wave —
+no delta) · manifests 13/13 — FIVE HONEST DISCLOSURES at the evidence
+README (the phantom-item exclusion · the GROUP-BY parameter collision
+(drizzle's per-occurrence numbering — the alias fix) · the period
+guard's scope corrected to the APPLIED items · the register's figure
+law declared (the carried-base X-axis + the NET FX figure D = X_ap −
+X_ar) · the treasury.netting-statement contract is W-64's own
+increment). NEXT: W-57 — Intercompany vouchers + IC trade (T-08 + item
+18). NOT production approval — تسليم لا قبول.]**
+
 ### PHASE-052 — Workflow & Approvals Engine (OPENED AT PLAN 2026-11-27 — the owner's review-framework law: the ledger opens with the plan and closes with the closure; every criterion carries its ARMS and its WAVES; the master plan `agent-ctx/PHASE-052-MASTER-PLAN.md` §3/§4 is the binding division; the launch dispatch's standing orders carried verbatim — «عند الانتهاء من أي خطوة ادفعها إلى المستودع» · «تسليم لا قبول»; the 051 completion report §5 handoff is the declared base — the change orders (048) and the duty drawback claims (051) the FIRST documents to bind multi-step chains; the reservations G-67 · INV-037 — NO BR reservation this phase — لا كتابة خارجها)
 
 1. **Migrations 0127–0130 (the honest slots — the phase doc's 0090…0093

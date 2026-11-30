@@ -17,6 +17,7 @@ import { DimensionDefinitionsService } from "./application/dimension-definitions
 import { CostCenterHierarchyService } from "./application/cost-center-hierarchy.service";
 import { FxRevaluationService } from "./application/fx-revaluation-service";
 import { SegmentStatementsService } from "./application/segment-statements.service";
+import { PartnerNettingService } from "./application/partner-netting-service";
 import { AccountingController } from "./presentation/accounting.controller";
 import { JournalsController } from "./presentation/journals.controller";
 import { GlController } from "./presentation/gl.controller";
@@ -57,6 +58,7 @@ import { BUDGET_AVAILABILITY_PORT } from "./application/budget-availability-port
     CostCenterHierarchyService,
     FxRevaluationService,
     SegmentStatementsService,
+    PartnerNettingService,
   ],
   exports: [
     CoaService,
@@ -73,6 +75,7 @@ import { BUDGET_AVAILABILITY_PORT } from "./application/budget-availability-port
     CostCenterHierarchyService,
     FxRevaluationService,
     SegmentStatementsService,
+    PartnerNettingService,
   ],
 })
 export class AccountingModule {}

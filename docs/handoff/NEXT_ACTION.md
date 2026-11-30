@@ -1,34 +1,55 @@
 # Next Action
 
-> **Status:** LIVING DOCUMENT — updated at every phase completion · **Updated:** 2026-12-02 (PHASE-053 W-55 THE SEGMENT STATEMENTS + THE COMPARE delivered — acceptance #5 GREEN; the honest catch: the W-54 ledger-flip omission recorded late at W-55, dated, disclosed at the acceptance ledger's W-54 note)
+> **Status:** LIVING DOCUMENT — updated at every phase completion · **Updated:** 2026-12-02 (PHASE-053 W-56 THE PARTNER NETTING delivered — acceptance #6 GREEN)
 
 ## The single next action
 
-**PHASE-053 W-56 — NETTING (T-07) OPENS** on the W-55 delivery head (the
-owner's standing orders carried: «عند الانتهاء من أي خطوة ادفعها إلى
-المستودع» — every completed step pushed at its own commit — and «تسليم لا
-قبول» — delivery, never acceptance): the netting document lifecycle through
-the approval gate (the partner_netting_document trigger — the 0136
-widening's own member, the WorkflowGateway binding) + **the paired
-subledger application on both sides** (the AR document's application row +
-the AP document's application row, ONE transaction — D-08) + **G-69's
-zero-sum** (a netting document's applications sum to ZERO on both
-subledgers — the AR applications' Σ = the AP applications' Σ = the
-document's net figure) + the partial application (the remaining balances
-age on) + **the currency handling** (the netting document carries ONE
-currency — the partner's settlement currency; mixed-currency pairs convert
-at the document rate with the FX difference riding the platform's
-realized-FX account mapping, never a fabricated rate) + the period guards
-(both sides' open items in OPEN periods — the typed PERIOD_CLOSED refusal)
-+ the netting statement's report queries (the D-17 contract
-`treasury.netting-statement` itself is W-64's — this wave delivers the
-service-layer queries). **Exit:** acceptance #6 GREEN (the dual-role
-partner's AR/AP offset through the netting document whose applications sum
-to zero on both subledgers; the partial + currency cases covered — the
-G-69 golden with the MANDATORY failure pack stands at W-65 per the
-criterion's own wave map). Read [PHASE-053.md](../implementation/phases/PHASE-053.md)
-§2 items 5 + the master plan `agent-ctx/PHASE-053-MASTER-PLAN.md` §3 W-56
+**PHASE-053 W-57 — INTERCOMPANY VOUCHERS + IC TRADE (T-08 + item 18)
+OPENS** on the W-56 delivery head (the owner's standing orders carried:
+«عند الانتهاء من أي خطوة ادفعها إلى المستودع» — every completed step
+pushed at its own commit — and «تسليم لا قبول» — delivery, never
+acceptance): the voucher lifecycle through the approval gate (the
+intercompany_voucher trigger — the 0136 widening's own member) + **the
+paired per-tenant journals through the platform-plane reader** (G-70 —
+IC AP in one tenant, IC AR in the counterparty, mirrored and
+sign-inverted; the legs tenant-local by construction, ZERO cross-tenant
+writes) + **the dedicated cross-tenant attack test** (acceptance #1's
+own arm — the W-65 proof pack stands there too) + the pair CAS (both
+legs atomic at the pair level — one leg never orphans) + the IC trade
+matching (the intercompany-flagged SO proposing/mirroring the PO — the
+shared correlation key, the tolerance rules as tenant DATA, the
+in-transit handling) + **the intercompany clearance statement** (كشف
+مقاصة — the AR↔AP netting between entities over a period) + the
+charged-elimination evidence feed (the consolidation module's own
+surface consumed, never altered). **Exit:** acceptance #7 GREEN (the
+voucher between two group tenants creates exactly two journals — IC AP
+in one, IC AR in the other — mirrored and sign-inverted, both posted
+through the audited reader, no cross-tenant session writes) + the
+IC-trade arms; the G-70 golden with the MANDATORY failure pack (the
+cross-tenant attack) stands at W-65 per the criterion's own wave map.
+Read [PHASE-053.md](../implementation/phases/PHASE-053.md) §2 items 6 +
+18 and the master plan `agent-ctx/PHASE-053-MASTER-PLAN.md` §3 W-57
 first. NOT production approval — تسليم لا قبول.
+
+## Post-PHASE-053-W-56 context for the next author (2026-12-02)
+
+- **The netting register's figure law** (W-56's declared semantics): the
+  applications' `applied_base` is the portion's CARRIED base (the
+  control-line figure — the X-axis); the JOURNAL's FX figure is the NET
+  control imbalance D = X_ap − X_ar (the two-sided settlement nets the
+  per-row document-rate gaps; the per-row Σ alone double-counts). The
+  netting's own subledger rows are EXCLUDED from the open-items read
+  (the offset records, never open items).
+- **The drizzle GROUP-BY law** (the W-56 catch): drizzle numbers every
+  `${}` occurrence separately — a parameterized expression repeated in
+  SELECT and GROUP BY differs textually and Postgres refuses (42803);
+  group on the output alias instead.
+- **The wave discipline stands**: the W-54 ledger-flip omission (caught
+  at W-55) is the standing caution — every wave delivers its ledger
+  flips WITH its own exit battery (the W-53 step-3 pattern).
+- **The route family**: `/api/v1/accounting/netting/{open-items,
+  documents[...]}` on accounting.netting.manage — ROUTE_PERMISSIONS
+  1,253 standing; drift 380 = 380; the chain 142 untouched since W-52.
 
 ## Post-PHASE-053-W-55 context for the next author (2026-12-02)
 

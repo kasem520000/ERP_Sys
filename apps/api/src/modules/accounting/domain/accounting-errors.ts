@@ -320,6 +320,97 @@ export class SegmentValueUnknownError extends DomainError {
   }
 }
 
+// -- partner netting (PHASE-053 W-56 — T-07, A-09/D-08, G-69) --------------------
+
+/** Foreign/unknown netting document — the A7-parity typed 404
+ * (unknown == foreign, no existence disclosure). */
+export class NettingNotFoundError extends DomainError {
+  constructor(id: string) {
+    super("NETTING_NOT_FOUND", `netting document ${id} does not exist in this tenant`);
+  }
+}
+
+/** The lifecycle's state-machine conflicts (409 — the journal-class
+ * vocabulary DRAFT → PENDING_APPROVAL → APPROVED → POSTED, with
+ * CANCELLED the terminal side). */
+export class NettingStateError extends DomainError {
+  constructor(details: { docId: string; from: string; to: string; reason?: string }) {
+    super(
+      "NETTING_STATE_INVALID",
+      `netting document ${details.docId} cannot move ${details.from} → ${details.to}${details.reason ? `: ${details.reason}` : ""}`,
+      details,
+    );
+  }
+}
+
+/** G-69's surfaced refusal (the fold's typed mismatch — the sums named,
+ * never a silent trim, never a fabricated balancing row). */
+export class NettingG69RefusedError extends DomainError {
+  constructor(details: { arSum: string; apSum: string; delta: string }) {
+    super(
+      "NETTING_G69_REFUSED",
+      `the netting applications do not sum to zero on both subledgers (ΣAR ${details.arSum} ≠ ΣAP ${details.apSum}, delta ${details.delta}) — G-69 refuses`,
+      details,
+    );
+  }
+}
+
+/** The pairing law's refusal (D-08: every application is a PAIR — one
+ * AR row + one AP row sharing the pair key). */
+export class NettingPairingError extends DomainError {
+  constructor(details: { reason: string }) {
+    super("NETTING_PAIRING_INVALID", details.reason, details);
+  }
+}
+
+/** The over-application refusal (the partial carry's own floor: the
+ * applied total may never exceed the open item's remaining). */
+export class NettingOverApplicationError extends DomainError {
+  constructor(details: { sourceType: string; sourceId: string; openAmount: string; appliedTotal: string }) {
+    super(
+      "NETTING_OVER_APPLICATION",
+      `the applications against ${details.sourceType}:${details.sourceId} exceed the open item (open ${details.openAmount}, applied ${details.appliedTotal}) — the remaining balances age on, never over-applied`,
+      details,
+    );
+  }
+}
+
+/** The dual-role law (D-08: netting offsets a BOTH-kind partner's AR
+ * and AP — a customer-only or supplier-only partner has no two sides). */
+export class NettingPartnerNotDualRoleError extends DomainError {
+  constructor(details: { partnerId: string; kind: string }) {
+    super(
+      "NETTING_PARTNER_NOT_DUAL_ROLE",
+      `partner ${details.partnerId} is ${details.kind} — netting offsets a dual-role (BOTH) partner's AR and AP`,
+      details,
+    );
+  }
+}
+
+/** The period guard (both sides' open items in OPEN periods — the
+ * typed refusal; SOFT_CLOSED/LOCKED items cannot net). */
+export class NettingPeriodClosedError extends DomainError {
+  constructor(details: { sourceType: string; sourceId: string; periodName: string; periodStatus: string }) {
+    super(
+      "NETTING_PERIOD_CLOSED",
+      `the open item ${details.sourceType}:${details.sourceId} sits in period ${details.periodName} (${details.periodStatus}) — both sides' open items must be in OPEN periods`,
+      details,
+    );
+  }
+}
+
+/** An application naming a source item that is not in the partner's
+ * open set (fail-closed — never a fabricated open item). */
+export class NettingItemUnknownError extends DomainError {
+  constructor(details: { sourceType: string; sourceId: string }) {
+    super(
+      "NETTING_ITEM_UNKNOWN",
+      `the open item ${details.sourceType}:${details.sourceId} is not in this partner's open set`,
+      details,
+    );
+  }
+}
+
 // -- numbering (T13) ------------------------------------------------------------
 
 export class NumberingFormatInvalidError extends DomainError {
