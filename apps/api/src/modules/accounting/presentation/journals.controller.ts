@@ -79,6 +79,10 @@ const draftPatchSchema = z.object({
 
 const postSchema = z.object({
   softCloseReason: z.string().min(3).max(500).optional(),
+  // PHASE-053 (W-58 — item 17): the dual-book tag — a ZAKAT-tagged post
+  // is a tenant-authored reconciling adjusting journal (the ruling (د):
+  // قيود تسوية يكتبها المستأجر فقط — لا إنشاء تلقائي أبداً).
+  book: z.literal("ZAKAT").optional(),
 });
 
 const reverseSchema = z.object({

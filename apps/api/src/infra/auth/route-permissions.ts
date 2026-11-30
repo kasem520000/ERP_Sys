@@ -773,6 +773,20 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/accounting/statements/segments",
     permission: "accounting.journal_entries.view",
   },
+  // PHASE-053 (W-58 — item 17, dated 2026-12-03): the dual-book family —
+  // the book picker + the book-reconciliation report, both on the
+  // statements' own viewing key (zero new keys, the drift stays 380 =
+  // 380).
+  {
+    method: "GET",
+    path: "/api/v1/accounting/statements/books",
+    permission: "accounting.journal_entries.view",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/accounting/statements/book-reconciliation",
+    permission: "accounting.journal_entries.view",
+  },
   {
     method: "GET",
     path: "/api/v1/accounting/statements/segment-pnl",

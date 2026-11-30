@@ -20,6 +20,7 @@ import { SegmentStatementsService } from "./application/segment-statements.servi
 import { PartnerNettingService } from "./application/partner-netting-service";
 import { IntercompanyVoucherService } from "./application/intercompany-voucher-service";
 import { IcTradeService } from "./application/ic-trade-service";
+import { DualBookService } from "./application/dual-book.service";
 import { AccountingController } from "./presentation/accounting.controller";
 import { JournalsController } from "./presentation/journals.controller";
 import { GlController } from "./presentation/gl.controller";
@@ -63,6 +64,7 @@ import { BUDGET_AVAILABILITY_PORT } from "./application/budget-availability-port
     PartnerNettingService,
     IntercompanyVoucherService,
     IcTradeService,
+    DualBookService,
   ],
   exports: [
     CoaService,
@@ -82,6 +84,7 @@ import { BUDGET_AVAILABILITY_PORT } from "./application/budget-availability-port
     PartnerNettingService,
     IntercompanyVoucherService,
     IcTradeService,
+    DualBookService,
   ],
 })
 export class AccountingModule {}

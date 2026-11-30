@@ -76,6 +76,16 @@ export interface JournalSpec {
    * holds `accounting.periods.post_to_soft_closed` and captured a reason.
    */
   softCloseReason?: string;
+  /**
+   * PHASE-053 (W-58 — item 17/R-02/D-14, the ruling (د)): the dual-book
+   * tag — a ZAKAT-tagged entry is a tenant-authored RECONCILING
+   * adjusting journal (the manual `journal_entry` source ONLY — the
+   * engine's own floor refuses every operational posting source; the
+   * 0141 CHECK is the DB backstop). NULL (absent) = the IFRS substrate
+   * — the default base, no tenant act needed to see IFRS statements.
+   * Never auto-created: only the manual journal POST input carries it.
+   */
+  book?: "ZAKAT";
 }
 
 export interface ReversalInput {

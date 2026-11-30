@@ -395,7 +395,14 @@ export class JournalService {
   async post(
     actorId: string,
     id: string,
-    options: { softCloseReason?: string } = {},
+    options: {
+      softCloseReason?: string;
+      /** PHASE-053 (W-58 — item 17/R-02/D-14, the ruling (د)): post
+       * this manual journal as a ZAKAT-book RECONCILING entry — the
+       * tenant authors the reconciling adjustments (never
+       * auto-created); the engine's floor holds the manual class only. */
+      book?: "ZAKAT";
+    } = {},
   ): Promise<{ draft: journal.ManualJournalRow; result: { journalEntryId: string; entryNo: string | null } }> {
     const draft = await this.requireDraft(id);
     if (draft.status === "POSTED" && draft.postedJournalId !== null) {
@@ -412,6 +419,9 @@ export class JournalService {
     const spec = await this.buildSpec(id);
     if (options.softCloseReason !== undefined) {
       spec.softCloseReason = options.softCloseReason;
+    }
+    if (options.book !== undefined) {
+      spec.book = options.book;
     }
     const result = await this.posting.post(spec, { postedBy: actorId });
     const updated = await journal.setManualJournalState(id, {

@@ -41,7 +41,9 @@ export type PostingErrorCode =
   | "DIMENSION_CONFIG_INVALID"
   | "DIMENSION_STAMP_INVALID"
   | "EMPLOYEE_NOT_FOUND"
-  | "EMPLOYEE_INACTIVE";
+  | "EMPLOYEE_INACTIVE"
+  // PHASE-053 (W-58 — item 17/R-02/D-14): the dual-book tag's floor.
+  | "BOOK_TAG_INVALID";
 
 export function entryNotBalanced(details: {
   debit: string;
@@ -52,6 +54,21 @@ export function entryNotBalanced(details: {
   return new PostingError(
     "ENTRY_NOT_BALANCED",
     "journal entry is not balanced (Σdebit must equal Σcredit in document and base currency, 0 tolerance)",
+    details,
+  );
+}
+
+/** PHASE-053 (W-58 — item 17/R-02/D-14, the ruling (د)): a book-tagged
+ * entry is a tenant-authored RECONCILING adjusting journal — the manual
+ * `journal_entry` source ONLY (every operational posting source refused
+ * BY NAME; the 0141 CHECK is the DB backstop). */
+export function bookTagInvalid(details: {
+  book: string;
+  sourceType: string;
+}): PostingError {
+  return new PostingError(
+    "BOOK_TAG_INVALID",
+    `a book-tagged entry is a tenant-authored reconciling adjusting journal — the manual journal_entry source only (got the book ${details.book} on the operational source ${details.sourceType}; never auto-created, never operational)`,
     details,
   );
 }

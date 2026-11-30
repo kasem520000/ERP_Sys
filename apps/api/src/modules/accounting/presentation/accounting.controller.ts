@@ -43,6 +43,9 @@ import { IntercompanyVoucherService } from "../application/intercompany-voucher-
 // PHASE-053 (W-57 — item 18): the IC trade service (the PO↔SO matching +
 // the clearance statement + the elimination evidence feed).
 import { IcTradeService } from "../application/ic-trade-service";
+// PHASE-053 (W-58 — item 17): the dual-book service (the books register +
+// the book-reconciliation report).
+import { DualBookService } from "../application/dual-book.service";
 import { ProjectCodeTakenError, ProjectNotFoundError } from "../domain/accounting-errors";
 import {
   attachValues,
@@ -149,6 +152,15 @@ const SEGMENT_QUERY = z
     { message: "dimensionCode and valueId come together (both absent = the consolidated book)" },
   );
 
+/** PHASE-053 (W-58 — item 17/R-02/D-14, the ruling (د)): THE BOOK
+ * PICKER's edge shape — absent = IFRS, the DEFAULT base (the NULL tag
+ * IS the IFRS pillar, no tenant act needed to see IFRS statements). */
+const BOOK_QUERY = z
+  .object({ book: z.enum(["IFRS", "ZAKAT"]).optional() })
+  .transform((query) =>
+    query.book === undefined ? undefined : { kind: query.book },
+  );
+
 /** PHASE-019 (§8): the projects trio mirrors the cost-center trio — the
  * DB CHECK's code shape is enforced at the edge too, and the lifecycle is
  * a status flip (OPEN|CLOSED; a CLOSED project rejects NEW journal-line
@@ -241,6 +253,8 @@ export class AccountingController {
     @Inject(IntercompanyVoucherService) private readonly intercompany: IntercompanyVoucherService,
     // PHASE-053 (W-57 — item 18): the IC trade service.
     @Inject(IcTradeService) private readonly icTrade: IcTradeService,
+    // PHASE-053 (W-58 — item 17): the dual-book service.
+    @Inject(DualBookService) private readonly dualBook: DualBookService,
   ) {}
 
   // -- CoA -------------------------------------------------------------------
@@ -887,6 +901,36 @@ export class AccountingController {
     return envelope(await this.segmentStatements.picker());
   }
 
+  /** THE BOOK PICKER's data source (PHASE-053 W-58 — item 17/R-02/D-14):
+   * the tenant's two books (IFRS the default + ZAKAT the alternate —
+   * the 0141 register; IFRS THE DEFAULT: the NULL tag IS the IFRS
+   * pillar, no tenant act needed to see IFRS statements). */
+  @Get("statements/books")
+  @RequirePermissions("accounting.journal_entries.view")
+  async bookPicker(): Promise<unknown> {
+    return envelope(await this.dualBook.listBooks());
+  }
+
+  /** THE BOOK-RECONCILIATION REPORT (PHASE-053 W-58 — item 17): every
+   * difference line between the two bases — the ZAKAT-tagged reconciling
+   * entries' lines with the per-account signed deltas. */
+  @Get("statements/book-reconciliation")
+  @RequirePermissions("accounting.journal_entries.view")
+  async bookReconciliation(
+    @Query("from") from?: string,
+    @Query("to") to?: string,
+    @Query("asOf") asOf?: string,
+  ): Promise<unknown> {
+    const window = STATEMENT_WINDOW.parse({ from, to });
+    return envelope(
+      await this.dualBook.reconciliationReport({
+        fromDate: window.from,
+        toDate: window.to,
+        asOf: asOf ?? null,
+      }),
+    );
+  }
+
   /** The segment (or consolidated) income statement — the per-branch P&L
    * (A-06): the dimension engine's own windows sliced to the segment's
    * stamped lines. dimensionCode+valueId absent = the consolidated book
@@ -899,9 +943,11 @@ export class AccountingController {
     @Query("asOf") asOf?: string,
     @Query("dimensionCode") dimensionCode?: string,
     @Query("valueId") valueId?: string,
+    @Query("book") book?: string,
   ): Promise<unknown> {
     const window = STATEMENT_WINDOW.parse({ from, to });
     const segment = SEGMENT_QUERY.parse({ dimensionCode, valueId });
+    const bookClause = BOOK_QUERY.parse({ book });
     return envelope(
       await this.segmentStatements.incomeStatement({
         fromDate: window.from,
@@ -909,6 +955,7 @@ export class AccountingController {
         asOf: asOf ?? null,
         dimensionCode: segment.dimensionCode,
         valueId: segment.valueId,
+        book: bookClause?.kind,
       }),
     );
   }
@@ -925,9 +972,11 @@ export class AccountingController {
     @Query("asOf") asOf?: string,
     @Query("dimensionCode") dimensionCode?: string,
     @Query("valueId") valueId?: string,
+    @Query("book") book?: string,
   ): Promise<unknown> {
     const window = STATEMENT_WINDOW.parse({ from, to });
     const segment = SEGMENT_QUERY.parse({ dimensionCode, valueId });
+    const bookClause = BOOK_QUERY.parse({ book });
     return envelope(
       await this.segmentStatements.cashFlow({
         fromDate: window.from,
@@ -935,6 +984,7 @@ export class AccountingController {
         asOf: asOf ?? null,
         dimensionCode: segment.dimensionCode,
         valueId: segment.valueId,
+        book: bookClause?.kind,
       }),
     );
   }
@@ -952,10 +1002,12 @@ export class AccountingController {
     @Query("asOf") asOf?: string,
     @Query("dimensionCode") dimensionCode?: string,
     @Query("valueId") valueId?: string,
+    @Query("book") book?: string,
   ): Promise<unknown> {
     const window = STATEMENT_WINDOW.parse({ from, to });
     const prior = STATEMENT_WINDOW.parse({ from: priorFrom, to: priorTo });
     const segment = SEGMENT_QUERY.parse({ dimensionCode, valueId });
+    const bookClause = BOOK_QUERY.parse({ book });
     return envelope(
       await this.segmentStatements.periodComparison({
         current: { fromDate: window.from, toDate: window.to },
@@ -963,6 +1015,7 @@ export class AccountingController {
         asOf: asOf ?? null,
         dimensionCode: segment.dimensionCode,
         valueId: segment.valueId,
+        book: bookClause?.kind,
       }),
     );
   }

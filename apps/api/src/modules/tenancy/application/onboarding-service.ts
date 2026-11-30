@@ -28,6 +28,10 @@ import {
   materializeCanonicalHsStarterSet,
   materializeCanonicalIncoterms,
 } from "../../trade/infrastructure/trade-canonical";
+// PHASE-053 (W-58 — item 17): the canonical books set materializes for
+// NEW tenants at this same provisioning site (the 0141 §1b seed's
+// existing-tenant sweep is the same source — one source, both paths).
+import { materializeCanonicalBooks } from "../../accounting/infrastructure/books-canonical";
 
 /**
  * `provisionWorkspace` onboarding backend (PHASE-004 §2.3/T5): produces
@@ -139,6 +143,15 @@ export class OnboardingService {
     // routes, never the reference data — the 0122 §6 shape).
     await materializeCanonicalIncoterms();
     await materializeCanonicalHsStarterSet();
+
+    // 1f. PHASE-053 (W-58 — item 17/R-02/D-14, the ruling (د)) — the
+    // canonical books set: the TWO register rows (IFRS the default +
+    // ZAKAT the alternate), materialized idempotently for the new
+    // tenant (the 0141 §1b seed's existing-tenant sweep is the same
+    // canonical source — books-canonical.ts, one source, both paths;
+    // IFRS THE DEFAULT: the NULL book tag IS the IFRS substrate, no
+    // tenant act needed to see IFRS statements).
+    await materializeCanonicalBooks();
 
     // 2. CoA template instantiation (code-ordered so parents insert first).
     const template = await store.listCoaTemplate();

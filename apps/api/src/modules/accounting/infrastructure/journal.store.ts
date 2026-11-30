@@ -148,12 +148,12 @@ export async function insertPostedEntry(input: {
   const rows = await tenantTx().execute(sql`
     INSERT INTO journal_entries (id, tenant_id, entry_no, entry_date, fiscal_period_id, currency_code,
                                  exchange_rate, status, source_type, source_id, operation,
-                                 reversal_of_id, description, description_ar, post_reason, posted_by)
+                                 reversal_of_id, description, description_ar, post_reason, posted_by, book)
     VALUES (${generateUuidV7()}, erp.current_tenant_id(), ${input.entryNo}, ${spec.entryDate},
             ${input.plan.fiscalPeriodId}, ${spec.currency}, ${input.plan.exchangeRate}, 'POSTED',
             ${spec.source.docType}, ${spec.source.docId}, ${spec.source.operation}, ${input.reversalOfId},
             ${spec.description?.en ?? null}, ${spec.description?.ar ?? null},
-            ${spec.softCloseReason ?? null}, ${input.postedBy})
+            ${spec.softCloseReason ?? null}, ${input.postedBy}, ${spec.book ?? null})
     RETURNING ${ENTRY_COLUMNS}
   `);
   const entry = (rows.rows as unknown as JournalEntryRow[])[0]!;
@@ -781,6 +781,28 @@ function segmentPredicate(segment: SegmentClause | undefined): ReturnType<typeof
 }
 
 /**
+ * PHASE-053 (W-58 — item 17/R-02/D-14, the ruling (د)): THE DUAL-BOOK
+ * CLAUSE — each book's statement set renders from the SAME journal
+ * substrate (the ONE statement machinery, never a parallel ledger):
+ * - IFRS (the default — the NULL tag IS the IFRS pillar, no tenant act
+ *   needed to see IFRS statements): the base entries only
+ *   (`e.book IS NULL`);
+ * - ZAKAT: the base entries + the book's tenant-authored reconciling
+ *   entries (`e.book IS NULL OR e.book = 'ZAKAT'` — the Zakat basis
+ *   ADJUSTS the IFRS base; the reconciling entries never replace it).
+ */
+export interface BookClause {
+  kind: "IFRS" | "ZAKAT";
+}
+
+function bookPredicate(book: BookClause | undefined): ReturnType<typeof sql> {
+  if (book === undefined || book.kind === "IFRS") {
+    return sql` AND e.book IS NULL`;
+  }
+  return sql` AND (e.book IS NULL OR e.book = 'ZAKAT')`;
+}
+
+/**
  * The trial-balance window feed: per postable account, the signed opening
  * balance (before dateFrom), period movement (dateFrom..dateTo), and period
  * debit/credit flows — all under the asOf posted_at cutoff.
@@ -793,6 +815,9 @@ export async function statementAccountWindow(input: {
   toDate: string;
   asOf: string | null;
   segment?: SegmentClause;
+  /** PHASE-053 (W-58): the dual-book clause (absent = IFRS, the
+   * default base — the ruling (د)'s own law). */
+  book?: BookClause;
 }): Promise<StatementWindowRow[]> {
   const rows = await tenantTx().execute(sql`
     SELECT a.id AS "accountId", a.code, a.name, a.name_ar AS "nameAr", a.type,
@@ -816,6 +841,7 @@ export async function statementAccountWindow(input: {
     WHERE a.is_postable
       AND (${input.asOf}::timestamptz IS NULL OR e.posted_at <= ${input.asOf}::timestamptz)
       ${segmentPredicate(input.segment)}
+      ${bookPredicate(input.book)}
     GROUP BY a.id, a.code, a.name, a.name_ar, a.type, parent.code
     HAVING COUNT(l.id) > 0
     ORDER BY a.code

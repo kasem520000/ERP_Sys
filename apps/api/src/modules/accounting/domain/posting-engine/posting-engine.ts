@@ -35,6 +35,7 @@ import {
   projectClosed,
   projectNotFound,
   purposeNotMapped,
+  bookTagInvalid,
 } from "./posting-errors";
 
 /**
@@ -214,6 +215,20 @@ export class PostingEngine {
         sourceId: spec.source.docId ?? "",
         operation: spec.source.operation,
       });
+    }
+
+    // (1b) THE DUAL-BOOK FLOOR (PHASE-053 W-58 — item 17/R-02/D-14, the
+    // ruling (د)): a book-tagged entry is a tenant-authored RECONCILING
+    // adjusting journal — the manual `journal_entry` source ONLY; every
+    // operational posting source refused BY NAME (never auto-created;
+    // the 0141 CHECK is the DB backstop).
+    if (spec.book !== undefined) {
+      if (spec.source.docType !== "journal_entry") {
+        throw bookTagInvalid({ book: spec.book, sourceType: spec.source.docType });
+      }
+      if (spec.book !== "ZAKAT") {
+        throw bookTagInvalid({ book: spec.book, sourceType: spec.source.docType });
+      }
     }
 
     // (2) Schema-level: ≥ 2 lines, ≥ 1 debit, ≥ 1 credit, amounts > 0.

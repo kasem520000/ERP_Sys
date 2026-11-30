@@ -142,6 +142,30 @@ async function expectPostingError(spec: JournalSpec, code: string): Promise<void
   await expect(engine.post(spec, model())).rejects.toMatchObject({ code });
 }
 
+describe("PHASE-053 W-58 — THE DUAL-BOOK FLOOR (item 17/R-02/D-14, the ruling (د))", () => {
+  it("an operational source with a book tag refuses typed BEFORE the balance check (BOOK_TAG_INVALID)", async () => {
+    // The floor runs at (1b) — BEFORE the schema-level check: an
+    // unbalanced operational spec with a book tag names the tag law, not
+    // the balance.
+    const spec = balancedSpec({
+      source: { docType: "sales_invoice", docId: "22222222-2222-4222-8222-222222222222", operation: "post" },
+      lines: [{ accountId: ACCOUNTS.cash.id, direction: "DEBIT", amount: "10.0000" }],
+      book: "ZAKAT",
+    });
+    await expectPostingError(spec, "BOOK_TAG_INVALID");
+  });
+
+  it("a book tag other than ZAKAT refuses typed; the ZAKAT tag on the manual source passes the floor", async () => {
+    const wrongValue = balancedSpec({ book: "IFRS" as never });
+    await expectPostingError(wrongValue, "BOOK_TAG_INVALID");
+    // The ZAKAT tag on the manual journal_entry source passes (1b) and
+    // proceeds (the floor's own green arm — the model's period machinery
+    // carries it to the plan).
+    const manual = balancedSpec({ book: "ZAKAT" });
+    await expect(engine.post(manual, model())).resolves.toMatchObject({ spec: { book: "ZAKAT" } });
+  });
+});
+
 describe("PHASE-007 posting engine — validation pipeline (T6)", () => {
   it("(1) idempotency: existing source key aborts with ALREADY_POSTED before any other check", async () => {
     // Pipeline ORDER proof: an unbalanced spec with an existing source key

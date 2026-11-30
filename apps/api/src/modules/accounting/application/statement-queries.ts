@@ -41,6 +41,13 @@ export interface StatementScope {
    * absent = the consolidated book, byte-identical to the pre-W-55
    * behavior). */
   readonly segment?: journal.SegmentClause;
+  /** PHASE-053 (W-58 — item 17/R-02/D-14, the ruling (د)): the optional
+   * dual-book clause — each book's statement set renders from the SAME
+   * substrate through the ONE statement machinery (absent = IFRS, the
+   * DEFAULT base: the NULL tag IS the IFRS pillar, no tenant act needed
+   * — byte-identical to the pre-W-58 behavior until ZAKAT-tagged
+   * reconciling entries exist). */
+  readonly book?: journal.BookClause;
 }
 
 /** Purpose markers that make a REVENUE account a contra (deduction) line. */
@@ -213,6 +220,9 @@ export class StatementQueries {
       // the segment P&L's YTD is the SEGMENT's fiscal-year movement, never
       // the consolidated one.
       segment: scope.segment,
+      // PHASE-053 (W-58): the dual-book clause slices the YTD column too
+      // — each book's fiscal-year movement, the same substrate.
+      book: scope.book,
     });
     const ytdByAccount = new Map(ytdWindow.map((row) => [row.accountId, row]));
 
@@ -292,7 +302,13 @@ export class StatementQueries {
    * re-derives from posted lines at its own asOf (never a stored snapshot).
    */
   async balanceSheet(
-    scope: { asOfDate: string; asOf: string | null; fiscalYearStart: string },
+    scope: {
+      asOfDate: string;
+      asOf: string | null;
+      fiscalYearStart: string;
+      /** PHASE-053 (W-58): the dual-book clause (absent = IFRS). */
+      book?: journal.BookClause;
+    },
     options: { priorYearComparative?: boolean } = {},
   ): Promise<BalanceSheetResult> {
     const current = await journal.accountBalancesAt({ asOfDate: scope.asOfDate, asOf: scope.asOf });
@@ -311,6 +327,9 @@ export class StatementQueries {
       fromDate: scope.fiscalYearStart,
       toDate: scope.asOfDate,
       asOf: scope.asOf,
+      // PHASE-053 (W-58): the dual-book clause slices this YTD read too
+      // (the equity roll-forward's substrate — each book's own).
+      book: scope.book,
     });
     let ytdNetSigned = "0.0000";
     for (const row of ytdWindow) {

@@ -2,7 +2,7 @@ import { Injectable } from "@nestjs/common";
 
 import { subExact } from "./decimal-strings";
 import { StatementQueries, type IncomeStatementResult } from "./statement-queries";
-import type { SegmentClause } from "../infrastructure/journal.store";
+import type { BookClause, SegmentClause } from "../infrastructure/journal.store";
 import {
   SegmentDimensionInactiveError,
   SegmentDimensionUnknownError,
@@ -71,6 +71,12 @@ export interface SegmentStatementInput {
   readonly dimensionCode?: string;
   /** The registered value (absent with dimensionCode = consolidated). */
   readonly valueId?: string;
+  /** PHASE-053 (W-58 — item 17/R-02/D-14, the ruling (د)): the dual-book
+   * clause — absent = IFRS, the DEFAULT base (the NULL tag IS the IFRS
+   * pillar); 'ZAKAT' = the base + the book's tenant-authored
+   * reconciling entries (the SAME statement machinery, never a parallel
+   * ledger). */
+  readonly book?: "IFRS" | "ZAKAT";
 }
 
 export interface VarianceValue {
@@ -158,6 +164,9 @@ export class SegmentStatementsService {
       asOf: input.asOf ?? null,
       fiscalYearStart: this.statements.fiscalYearStartOf(input.toDate),
       segment,
+      ...(input.book !== undefined
+        ? { book: { kind: input.book } satisfies BookClause }
+        : {}),
     });
   }
 
@@ -173,6 +182,9 @@ export class SegmentStatementsService {
       asOf: input.asOf ?? null,
       fiscalYearStart: this.statements.fiscalYearStartOf(input.toDate),
       segment,
+      ...(input.book !== undefined
+        ? { book: { kind: input.book } satisfies BookClause }
+        : {}),
     });
   }
 
@@ -189,6 +201,9 @@ export class SegmentStatementsService {
     readonly prior: { readonly fromDate: string; readonly toDate: string };
     readonly asOf?: string | null;
     readonly dimensionCode?: string;
+    /** PHASE-053 (W-58): the dual-book clause — both windows slice to
+     * the SAME book (the comparison never crosses bases). */
+    readonly book?: "IFRS" | "ZAKAT";
     readonly valueId?: string;
   }): Promise<PeriodComparisonResult> {
     const segment = await this.resolveSegment(input);
@@ -198,6 +213,9 @@ export class SegmentStatementsService {
       asOf: input.asOf ?? null,
       fiscalYearStart: this.statements.fiscalYearStartOf(input.current.toDate),
       segment,
+      ...(input.book !== undefined
+        ? { book: { kind: input.book } satisfies BookClause }
+        : {}),
     });
     const prior = await this.statements.incomeStatement({
       fromDate: input.prior.fromDate,
@@ -205,6 +223,9 @@ export class SegmentStatementsService {
       asOf: input.asOf ?? null,
       fiscalYearStart: this.statements.fiscalYearStartOf(input.prior.toDate),
       segment,
+      ...(input.book !== undefined
+        ? { book: { kind: input.book } satisfies BookClause }
+        : {}),
     });
     return {
       current,
