@@ -1,35 +1,37 @@
 # Next Action
 
-> **Status:** LIVING DOCUMENT — updated at every phase completion · **Updated:** 2026-12-02 (PHASE-053 W-56 THE PARTNER NETTING delivered — acceptance #6 GREEN)
+> **Status:** LIVING DOCUMENT — updated at every phase completion · **Updated:** 2026-12-03 (PHASE-053 W-57 THE INTERCOMPANY VOUCHERS + THE IC TRADE delivered — acceptance #7 GREEN)
 
 ## The single next action
 
-**PHASE-053 W-57 — INTERCOMPANY VOUCHERS + IC TRADE (T-08 + item 18)
-OPENS** on the W-56 delivery head (the owner's standing orders carried:
+**PHASE-053 W-58 — THE DUAL-BOOK LAYER (item 17/R-02/D-14)
+OPENS** on the W-57 delivery head (the owner's standing orders carried:
 «عند الانتهاء من أي خطوة ادفعها إلى المستودع» — every completed step
 pushed at its own commit — and «تسليم لا قبول» — delivery, never
-acceptance): the voucher lifecycle through the approval gate (the
-intercompany_voucher trigger — the 0136 widening's own member) + **the
-paired per-tenant journals through the platform-plane reader** (G-70 —
-IC AP in one tenant, IC AR in the counterparty, mirrored and
-sign-inverted; the legs tenant-local by construction, ZERO cross-tenant
-writes) + **the dedicated cross-tenant attack test** (acceptance #1's
-own arm — the W-65 proof pack stands there too) + the pair CAS (both
-legs atomic at the pair level — one leg never orphans) + the IC trade
-matching (the intercompany-flagged SO proposing/mirroring the PO — the
-shared correlation key, the tolerance rules as tenant DATA, the
-in-transit handling) + **the intercompany clearance statement** (كشف
-مقاصة — the AR↔AP netting between entities over a period) + the
-charged-elimination evidence feed (the consolidation module's own
-surface consumed, never altered). **Exit:** acceptance #7 GREEN (the
-voucher between two group tenants creates exactly two journals — IC AP
-in one, IC AR in the other — mirrored and sign-inverted, both posted
-through the audited reader, no cross-tenant session writes) + the
-IC-trade arms; the G-70 golden with the MANDATORY failure pack (the
-cross-tenant attack) stands at W-65 per the criterion's own wave map.
-Read [PHASE-053.md](../implementation/phases/PHASE-053.md) §2 items 6 +
-18 and the master plan `agent-ctx/PHASE-053-MASTER-PLAN.md` §3 W-57
-first. NOT production approval — تسليم لا قبول.
+acceptance): the `accounting_books` register + **the
+`journal_entries.book` tag** (the ZAKAT reconciling entries ONLY — the
+0141 CHECK floor: a book-tagged row is an adjusting journal by
+construction, source_type 'journal_entry' ONLY; never auto-created —
+the ruling (د)) + **the dual reporting** (each book's statement set
+from the SAME substrate — the book-tag filter over the ONE statement
+machinery; IFRS THE DEFAULT: the NULL tag IS the IFRS pillar, no
+tenant act needed) + **the book picker on the statement surfaces** +
+**the book-reconciliation report** (every difference line between the
+two bases); the Zakat-base rules' 054 handoff recorded (the
+declaration worksheet definitions — 054's own surface, never
+re-derived here); the future tenants' book rows land with the
+provisioning service's own hook (the 0141 seed covered the EXISTING
+tenants through the migration-plane gate). **Exit:** the dual-book
+arms green (the two books' statement sets render from the same
+substrate; the reconciliation report's difference lines exact; the
+operational-posting CHECK floor refused BY NAME).
+
+The declared follow-ups carried at the wave map: the web plane W-63
+(the voucher UI + the IC-trade boards + the counterparty leg inbox +
+the book picker) · the report contracts W-64 (ALL PIN SITES TOGETHER)
+· the proof pack W-65 (the G-68/G-69/G-70 goldens with the MANDATORY
+failure packs — the cross-tenant attack's proof-pack arm) · the docs
++ gates + closure W-66.
 
 ## Post-PHASE-053-W-56 context for the next author (2026-12-02)
 

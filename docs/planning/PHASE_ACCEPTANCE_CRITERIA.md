@@ -2841,6 +2841,84 @@ X_ar) · the treasury.netting-statement contract is W-64's own
 increment). NEXT: W-57 — Intercompany vouchers + IC trade (T-08 + item
 18). NOT production approval — تسليم لا قبول.]**
 
+**[Dated 2026-12-03 (PHASE-053 W-57 THE INTERCOMPANY VOUCHERS + THE IC
+TRADE — T-08 + item 18 delivered, two pushes under the standing order
+«عند الانتهاء من أي خطوة ادفعها إلى المستودع»: step 1 `893934e` the
+voucher service — the 0136 registers' store + THE PAIR CAS + the
+counterparty resolution through the issuer's OWN group registry (D-09)
++ the approval gate (the intercompany_voucher trigger — the 0136
+widening's own member — through the WorkflowGateway, the mid-chain
+shape) + THE PAIR POST (the G-70 fold BEFORE either journal + THE
+PRE-VALIDATION PASS on both sides with zero writes + each leg its OWN
+tenant-scoped transaction through the REAL engine, idempotent by the
+INV-013 source key + THE CAS LAST — the register's POSTED state the
+pair's completion stamp; the tenant DATA fail-closed: ic_partner_map +
+ic_charge_account) + the eight routes (1,253 → 1,261) + the DB spec
+8/8 + THE GOLDENS RE-PINNED (ALL 37) · step 2 `0055ed4` the IC trade
++ the clearance statement — the 0141 links store + THE PROPOSAL (the
+selling entity's firm SO mirrors the buying entity's DRAFT PO in ONE
+platform UoW — the SKU-matched lines, the supplier/branch defaults
+fail-closed, the mirrored PO a DRAFT the buyer's own workflow
+confirms) + THE MATCH (the tolerance rules as tenant DATA —
+ic_qty/ic_price_tolerance_pct, default 0.00 exact — compared across
+the two planes, beyond → the typed IC_MATCH_TOLERANCE_EXCEEDED with
+the deltas named) + THE TRANSITIONS (MATCHED → IN_TRANSIT → RECEIVED
+per side) + THE CLEARANCE STATEMENT (كشف المقاصة — the per-member
+coordination reads audited per read, the pair matrix AR-vs-AP with
+the difference line + the totals, THE ELIMINATION EVIDENCE FEED —
+the matched SO↔PO document pairs MERGED from the two sides' rows) +
+the seven routes (1,261 → 1,268) + the DB spec 11/11 + THE GOLDENS
+RE-PINNED AGAIN (ALL 37)): **criterion #7 GREEN** — the intercompany
+DB spec 8/8 over real PG16 through the REAL PostingService and the
+REAL service on a DEDICATED three-tenant world: EXACTLY TWO JOURNALS
+(one per tenant — the count query across both tenants) — the
+issuer's DR charge / CR AP_CONTROL partner-stamped (INV-009) and the
+counterparty's DR AR_CONTROL partner-stamped / CR its charge —
+MIRRORED (the same face) and SIGN-INVERTED (the control lines
+opposite), both legs POSTED with their journal refs, the shared
+correlation key · THE CROSS-TENANT ATTACK (the dedicated arm —
+acceptance #1's own proof at the wave level): the issuer's session
+write to the counterparty's leg/register rows REFUSED by RLS 42501,
+the read ZERO rows, ZERO residue · THE PAIR ATOMICITY (the
+counterparty's map cleared → the typed refusal with the voucher STILL
+APPROVED, ZERO journals, ZERO legs — then the map restored and the
+pair completes) · the refusals (the ungrouped counterparty · the
+unmapped partner · the unmapped charge account · the state machine's
+floors · the re-post after POSTED · the foreign id 404); the IC-trade
+arms (the proposal's mirrored DRAFT PO verified in the buying tenant
+· the tolerance match/refusal/admission · the transitions + the
+terminal floor · the clearance statement's AR 500 vs AP 500 net EXACT
+0 + the evidence feed's merged pairs · the refusals); the wave's
+battery (the evidence `audit-evidence/phase053-w57/`, same-session):
+the SEVEN standing isolates standalone FIRST (1·1 · 1·8 · 1·5 · 1·4 ·
+1·4 · 1·6 · 1·9 ALL GREEN) · the accounting family 15 · 157 · 0
+failed · the workflow family 10 · 120 · 0 failed · typecheck 8/8 ·
+lint 8/8 · depcruise clean (2,374 · 17,717) · the api unit battery
+1,248/1,248 · THE 142-CHAIN FROM ZERO TWICE (both CHAIN_142_APPLIED →
+[check-rls] OK — 382 catalog tables → SCRATCH_STOPPED exit 0) ·
+ROUTE_PERMISSIONS 1,268 (the tsx recount) · drift 380 = 380 ·
+docs:validate 34/34 · id-ledger 0 errors (implemented G 67 · INV 37 ·
+BR 108 — the 053 flip is W-66's) · i18n 7,748 = 7,748 (an API wave) ·
+manifests 13/13 — EIGHT HONEST DISCLOSURES at the evidence README
+(THE DEFERRED-TRIGGER DISCOVERY — the journal_entries period check is
+a DEFERRABLE trigger whose period lookup is RLS-scoped to the
+transaction's tenant GUC, so ONE transaction cannot host both
+tenants' entries; the resolution is D-09's own letter — the two
+independent tenant-local postings with the pre-validation pass + the
+idempotent legs + the CAS completion stamp, one leg never orphans
+PERMANENTLY · the counterparty-leg write path (the per-operation
+tenant scoping, audited in its plane) · the base-figure law (the
+counterparty's own rate at its journal — the declared mixed-base
+divergence; the spec's world same-base SAR/SAR) · the clearance
+statement's read path (the per-member coordination reads audited per
+read — the reader seam stays consolidation-internal per RISK-016) ·
+the mirrored PO's MANUAL price source (the 0016 CHECK's vocabulary) ·
+the tolerance simulation (the W-63 web plane's own edit path) · the
+web plane is W-63's (the counterparty inbox included) · the D-17
+report contracts are W-64's (ALL PIN SITES TOGETHER)). NEXT: W-58 —
+The dual-book layer (item 17/R-02/D-14). NOT production approval —
+تسليم لا قبول.]**
+
 ### PHASE-052 — Workflow & Approvals Engine (OPENED AT PLAN 2026-11-27 — the owner's review-framework law: the ledger opens with the plan and closes with the closure; every criterion carries its ARMS and its WAVES; the master plan `agent-ctx/PHASE-052-MASTER-PLAN.md` §3/§4 is the binding division; the launch dispatch's standing orders carried verbatim — «عند الانتهاء من أي خطوة ادفعها إلى المستودع» · «تسليم لا قبول»; the 051 completion report §5 handoff is the declared base — the change orders (048) and the duty drawback claims (051) the FIRST documents to bind multi-step chains; the reservations G-67 · INV-037 — NO BR reservation this phase — لا كتابة خارجها)
 
 1. **Migrations 0127–0130 (the honest slots — the phase doc's 0090…0093
