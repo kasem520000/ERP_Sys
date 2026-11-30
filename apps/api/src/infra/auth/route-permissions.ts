@@ -675,6 +675,69 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/accounting/cost-centers/closure/refresh",
     permission: "accounting.cost_centers.manage",
   },
+  // PHASE-053 (W-54 — T-05, dated 2026-12-02): the FX revaluation family
+  // — the twelve routes bind the W-52-seeded accounting.revaluation.run
+  // key (the 0142 §1 grants; zero new keys, the drift stays 380).
+  {
+    method: "GET",
+    path: "/api/v1/accounting/fx-revaluation/exposure",
+    permission: "accounting.revaluation.run",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/accounting/fx-revaluation/runs",
+    permission: "accounting.revaluation.run",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/accounting/fx-revaluation/runs",
+    permission: "accounting.revaluation.run",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/accounting/fx-revaluation/runs/:id",
+    permission: "accounting.revaluation.run",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/accounting/fx-revaluation/runs/:id/submit",
+    permission: "accounting.revaluation.run",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/accounting/fx-revaluation/runs/:id/approve",
+    permission: "accounting.revaluation.run",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/accounting/fx-revaluation/runs/:id/reject",
+    permission: "accounting.revaluation.run",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/accounting/fx-revaluation/runs/:id/post",
+    permission: "accounting.revaluation.run",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/accounting/fx-revaluation/runs/:id/cancel",
+    permission: "accounting.revaluation.run",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/accounting/fx-revaluation/hedges",
+    permission: "accounting.revaluation.run",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/accounting/fx-revaluation/hedges",
+    permission: "accounting.revaluation.run",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/accounting/fx-revaluation/hedges/:id/cancel",
+    permission: "accounting.revaluation.run",
+  },
   // PHASE-053 (W-53 — T-03, dated 2026-12-02): the analytic dimension
   // definitions' register — the four routes bind the W-52-seeded
   // accounting.dimensions.manage key (the 0142 §1 grants; zero new keys,

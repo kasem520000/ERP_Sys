@@ -214,6 +214,63 @@ export class FxRevaluationError extends DomainError {
   }
 }
 
+/** PHASE-053 (W-54 — T-05): foreign/unknown revaluation run — the A7
+ * parity typed 404 (unknown == foreign, no existence disclosure). */
+export class FxRunNotFoundError extends DomainError {
+  constructor(id: string) {
+    super("FX_RUN_NOT_FOUND", `fx revaluation run ${id} does not exist in this tenant`);
+  }
+}
+
+/** The run lifecycle's state-machine conflicts (409 — the lifecycle
+ * class; the D-10 vocabulary DRAFT → PENDING_APPROVAL → APPROVED →
+ * POSTED, with CANCELLED the terminal side). */
+export class FxRunStateError extends DomainError {
+  constructor(details: { runId: string; from: string; to: string; reason?: string }) {
+    super(
+      "FX_RUN_STATE_INVALID",
+      `fx revaluation run ${details.runId} cannot move ${details.from} → ${details.to}${details.reason ? `: ${details.reason}` : ""}`,
+      details,
+    );
+  }
+}
+
+/** The period-end rate missing from the FX core — fail-closed (never a
+ * fabricated rate, the INV-005 family law). */
+export class FxRunPeriodRateMissingError extends DomainError {
+  constructor(currencyCode: string, asOf: string) {
+    super(
+      "FX_RUN_PERIOD_RATE_MISSING",
+      `no exchange rate exists for ${currencyCode} at the period end (${asOf}) — the revaluation fails closed, never a fabricated rate`,
+      { currencyCode, asOf },
+    );
+  }
+}
+
+/** The NEXT period absent — the auto-reversal has nowhere to land (the
+ * honest floor: a run cannot post without its paired reversal). */
+export class FxRunNoNextPeriodError extends DomainError {
+  constructor(periodEndDate: string) {
+    super(
+      "FX_RUN_NO_NEXT_PERIOD",
+      `no fiscal period follows ${periodEndDate} — the auto-reversal pair has no landing period; create the next year first`,
+      { periodEndDate },
+    );
+  }
+}
+
+/** G-68's surfaced refusal (the fold's typed unbalance — the arithmetic
+ * that cannot balance is a bug, never a posted run). */
+export class FxRunG68RefusedError extends DomainError {
+  constructor(debitTotal: string, creditTotal: string) {
+    super(
+      "FX_RUN_G68_REFUSED",
+      `the run's journal does not balance (ΣDR ${debitTotal} ≠ ΣCR ${creditTotal}) — G-68 refuses, never posted`,
+      { debitTotal, creditTotal },
+    );
+  }
+}
+
 // -- numbering (T13) ------------------------------------------------------------
 
 export class NumberingFormatInvalidError extends DomainError {

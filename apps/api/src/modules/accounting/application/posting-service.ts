@@ -242,7 +242,15 @@ export class PostingService {
    */
   async post(
     spec: JournalSpec,
-    options: { postedBy: string | null; onPosted?: (entryId: string) => Promise<void> } = {
+    options: {
+      postedBy: string | null;
+      onPosted?: (entryId: string) => Promise<void>;
+      /** PHASE-053 (W-54 — T-05): the auto-reversal pair's own linkage —
+       * the run's paired entry carries reversal_of_id WITHOUT flipping
+       * the original (the INV-014 machinery untouched; the run table's
+       * reversal_entry_id is the run's own record). */
+      reversalOfId?: string | null;
+    } = {
       postedBy: null,
     },
   ): Promise<PostingResult> {
@@ -272,7 +280,11 @@ export class PostingService {
 
   private async postUnchecked(
     spec: JournalSpec,
-    options: { postedBy: string | null; onPosted?: (entryId: string) => Promise<void> },
+    options: {
+      postedBy: string | null;
+      onPosted?: (entryId: string) => Promise<void>;
+      reversalOfId?: string | null;
+    },
   ): Promise<PostingResult> {
     const ctx = requireTenantContext();
     // Idempotent replay short-circuit (sequential path).
@@ -356,7 +368,11 @@ export class PostingService {
   private async writePlan(
     ctx: TenantContext,
     plan: Awaited<ReturnType<PostingEngine["post"]>>,
-    options: { postedBy: string | null; onPosted?: (entryId: string) => Promise<void> },
+    options: {
+      postedBy: string | null;
+      onPosted?: (entryId: string) => Promise<void>;
+      reversalOfId?: string | null;
+    },
   ): Promise<{ entry: journal.JournalEntryRow; replay: boolean }> {
     const tx = ctx.tx;
     if (tx === undefined) {
@@ -377,7 +393,7 @@ export class PostingService {
         plan,
         entryNo: acquired.number,
         postedBy: options.postedBy,
-        reversalOfId: null,
+        reversalOfId: options.reversalOfId ?? null,
       });
       await store.bindNumberAssignment("journal_entry", acquired.number, entry.id);
       // Module-owned subledger rows (INV-009): every AR/AP control line gets

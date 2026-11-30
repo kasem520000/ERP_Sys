@@ -15,6 +15,7 @@ import { YearEndService } from "./application/year-end-service";
 import { ReconciliationService } from "./application/reconciliation-service";
 import { DimensionDefinitionsService } from "./application/dimension-definitions-service";
 import { CostCenterHierarchyService } from "./application/cost-center-hierarchy.service";
+import { FxRevaluationService } from "./application/fx-revaluation-service";
 import { AccountingController } from "./presentation/accounting.controller";
 import { JournalsController } from "./presentation/journals.controller";
 import { GlController } from "./presentation/gl.controller";
@@ -53,6 +54,7 @@ import { BUDGET_AVAILABILITY_PORT } from "./application/budget-availability-port
     ReconciliationService,
     DimensionDefinitionsService,
     CostCenterHierarchyService,
+    FxRevaluationService,
   ],
   exports: [
     CoaService,
@@ -67,6 +69,7 @@ import { BUDGET_AVAILABILITY_PORT } from "./application/budget-availability-port
     ReconciliationService,
     DimensionDefinitionsService,
     CostCenterHierarchyService,
+    FxRevaluationService,
   ],
 })
 export class AccountingModule {}

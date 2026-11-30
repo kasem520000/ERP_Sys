@@ -430,6 +430,8 @@ import {
   AccountNotFoundError,
   DimensionDefinitionNotFoundError,
   FiscalYearNotFoundError,
+  FxRunNotFoundError,
+  FxRunStateError,
   GlAccountNotFoundError,
   JournalDraftNotFoundError,
   PeriodNotFoundError,
@@ -750,6 +752,9 @@ function domainStatus(error: DomainError): number {
     // PHASE-053 (W-53 — T-03): the dimension definitions' register — the
     // same A7 parity class.
     error instanceof DimensionDefinitionNotFoundError ||
+    // PHASE-053 (W-54 — T-05): the revaluation run register — the same
+    // A7 parity class.
+    error instanceof FxRunNotFoundError ||
     error instanceof FiscalYearNotFoundError ||
     error instanceof PeriodNotFoundError ||
     error instanceof JournalDraftNotFoundError ||
@@ -1090,6 +1095,11 @@ function domainStatus(error: DomainError): number {
       return HttpStatus.NOT_FOUND;
     }
     return HttpStatus.UNPROCESSABLE_ENTITY;
+  }
+  // PHASE-053 (W-54 — T-05): the run lifecycle's state conflicts (409 —
+  // the lifecycle class).
+  if (error instanceof FxRunStateError) {
+    return HttpStatus.CONFLICT;
   }
   if (
     error instanceof StaleVersionError ||

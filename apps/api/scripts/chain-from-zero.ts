@@ -7,6 +7,7 @@
  */
 import { spawnSync } from "node:child_process";
 import { rmSync } from "node:fs";
+import { createServer } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -15,7 +16,7 @@ import EmbeddedPostgres from "embedded-postgres";
 
 function freePort(): Promise<number> {
   return new Promise((resolve, reject) => {
-    const server = require("node:net").createServer();
+    const server = createServer();
     server.unref();
     server.on("error", reject);
     server.listen(0, "127.0.0.1", () => {

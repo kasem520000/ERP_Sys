@@ -29,6 +29,8 @@ import { ReconciliationService } from "../application/reconciliation-service";
 import { DimensionDefinitionsService } from "../application/dimension-definitions-service";
 // PHASE-053 (W-53 — T-04): the cost-center hierarchy service.
 import { CostCenterHierarchyService } from "../application/cost-center-hierarchy.service";
+// PHASE-053 (W-54 — T-05): the FX revaluation run service.
+import { FxRevaluationService } from "../application/fx-revaluation-service";
 import { ProjectCodeTakenError, ProjectNotFoundError } from "../domain/accounting-errors";
 import {
   attachValues,
@@ -54,6 +56,7 @@ function requireIdentity(request: Request): SessionContext {
 }
 
 const DATE = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "ISO date");
+const MONEY = z.string().regex(/^\d{1,15}(\.\d{1,4})?$/, "decimal string");
 
 const accountCreateSchema = z.object({
   code: z.string().min(1).max(8),
@@ -191,6 +194,8 @@ export class AccountingController {
     // PHASE-053 (W-53 — T-04): the cost-center hierarchy service (the
     // closure maintenance + the rollup + the SNAPSHOT refresh).
     @Inject(CostCenterHierarchyService) private readonly hierarchy: CostCenterHierarchyService,
+    // PHASE-053 (W-54 — T-05): the FX revaluation run service.
+    @Inject(FxRevaluationService) private readonly fxRevaluation: FxRevaluationService,
   ) {}
 
   // -- CoA -------------------------------------------------------------------
@@ -650,6 +655,144 @@ export class AccountingController {
     );
     const { findAccountById } = await import("../infrastructure/accounting.store");
     return envelope(await findAccountById(id));
+  }
+
+  // -- fx revaluation runs (PHASE-053 W-54 — T-05, A-03/D-07, G-68) ------------
+
+  @Post("fx-revaluation/runs")
+  @RequirePermissions("accounting.revaluation.run")
+  @HttpCode(HttpStatus.OK)
+  async createFxRevaluationRun(@Req() request: Request, @Body() body: unknown): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const input = z
+      .object({
+        fiscalPeriodId: z.string().uuid(),
+        description: z.string().min(1).max(2000).nullish(),
+        descriptionAr: z.string().min(1).max(2000).nullish(),
+      })
+      .parse(body);
+    return envelope(
+      await this.fxRevaluation.create(identity.userId, {
+        fiscalPeriodId: input.fiscalPeriodId,
+        description: input.description ?? null,
+        descriptionAr: input.descriptionAr ?? null,
+      }),
+    );
+  }
+
+  @Get("fx-revaluation/runs")
+  @RequirePermissions("accounting.revaluation.run")
+  async listFxRevaluationRuns(): Promise<unknown> {
+    return envelope(await this.fxRevaluation.list());
+  }
+
+  @Get("fx-revaluation/runs/:id")
+  @RequirePermissions("accounting.revaluation.run")
+  async getFxRevaluationRun(@Param("id") id: string): Promise<unknown> {
+    return envelope(await this.fxRevaluation.get(id));
+  }
+
+  @Post("fx-revaluation/runs/:id/submit")
+  @RequirePermissions("accounting.revaluation.run")
+  @HttpCode(HttpStatus.OK)
+  async submitFxRevaluationRun(@Req() request: Request, @Param("id") id: string): Promise<unknown> {
+    const identity = requireIdentity(request);
+    return envelope(await this.fxRevaluation.submit(identity.userId, id));
+  }
+
+  @Post("fx-revaluation/runs/:id/approve")
+  @RequirePermissions("accounting.revaluation.run")
+  @HttpCode(HttpStatus.OK)
+  async approveFxRevaluationRun(
+    @Req() request: Request,
+    @Param("id") id: string,
+    @Body() body: unknown,
+  ): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const input = z.object({ comment: z.string().min(1).max(500).nullish() }).parse(body ?? {});
+    return envelope(await this.fxRevaluation.approve(identity.userId, id, input.comment ?? null));
+  }
+
+  @Post("fx-revaluation/runs/:id/reject")
+  @RequirePermissions("accounting.revaluation.run")
+  @HttpCode(HttpStatus.OK)
+  async rejectFxRevaluationRun(
+    @Req() request: Request,
+    @Param("id") id: string,
+    @Body() body: unknown,
+  ): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const input = z.object({ reason: z.string().min(3).max(500) }).parse(body);
+    return envelope(await this.fxRevaluation.reject(identity.userId, id, input.reason));
+  }
+
+  @Post("fx-revaluation/runs/:id/post")
+  @RequirePermissions("accounting.revaluation.run")
+  @HttpCode(HttpStatus.OK)
+  async postFxRevaluationRun(@Req() request: Request, @Param("id") id: string): Promise<unknown> {
+    const identity = requireIdentity(request);
+    return envelope(await this.fxRevaluation.post(identity.userId, id));
+  }
+
+  @Post("fx-revaluation/runs/:id/cancel")
+  @RequirePermissions("accounting.revaluation.run")
+  @HttpCode(HttpStatus.OK)
+  async cancelFxRevaluationRun(@Req() request: Request, @Param("id") id: string): Promise<unknown> {
+    const identity = requireIdentity(request);
+    return envelope(await this.fxRevaluation.cancel(identity.userId, id));
+  }
+
+  @Get("fx-revaluation/hedges")
+  @RequirePermissions("accounting.revaluation.run")
+  async listFxHedges(): Promise<unknown> {
+    return envelope(await this.fxRevaluation.listHedges());
+  }
+
+  @Post("fx-revaluation/hedges")
+  @RequirePermissions("accounting.revaluation.run")
+  @HttpCode(HttpStatus.OK)
+  async createFxHedge(@Req() request: Request, @Body() body: unknown): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const input = z
+      .object({
+        contractNo: z.string().min(1).max(60),
+        currencyCode: z.string().length(3),
+        notionalAmount: MONEY,
+        notionalBase: MONEY,
+        rate: z.string().regex(/^\d{1,12}(\.\d{1,8})?$/),
+        direction: z.enum(["LONG", "SHORT"]),
+        startDate: DATE,
+        maturityDate: DATE,
+        counterparty: z.string().min(1).max(200).nullish(),
+      })
+      .parse(body);
+    return envelope(
+      await this.fxRevaluation.createHedge(identity.userId, {
+        contractNo: input.contractNo,
+        currencyCode: input.currencyCode.toUpperCase(),
+        notionalAmount: input.notionalAmount,
+        notionalBase: input.notionalBase,
+        rate: input.rate,
+        direction: input.direction,
+        startDate: input.startDate,
+        maturityDate: input.maturityDate,
+        counterparty: input.counterparty ?? null,
+      }),
+    );
+  }
+
+  @Post("fx-revaluation/hedges/:id/cancel")
+  @RequirePermissions("accounting.revaluation.run")
+  @HttpCode(HttpStatus.OK)
+  async cancelFxHedge(@Req() request: Request, @Param("id") id: string): Promise<unknown> {
+    const identity = requireIdentity(request);
+    return envelope(await this.fxRevaluation.cancelHedge(identity.userId, id));
+  }
+
+  @Get("fx-revaluation/exposure")
+  @RequirePermissions("accounting.revaluation.run")
+  async fxExposure(): Promise<unknown> {
+    return envelope(await this.fxRevaluation.exposure());
   }
 
   // -- numbering audit view + reconciliation ----------------------------------------
