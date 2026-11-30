@@ -2629,6 +2629,62 @@ construction, the voucher reference a BARE uuid). Every log at
 same-session wave; the standing push-each-step order honored across the
 wave's three commits.]**
 
+**[Dated 2026-12-02 (PHASE-053 W-53 THE DIMENSION ENGINE + THE HIERARCHY
+— T-03 + T-04 delivered, three pushes under the standing order
+«عند الانتهاء من أي خطوة ادفعها إلى المستودع»: step 1 `36f612e` the
+INV-038 wiring INSIDE the posting engine's verification loop (the 6c
+block: the typed DIMENSION_REQUIRED refusal naming the missing dimension
+BY PATH with zero residue; the flag OFF = the check SILENT — the
+accounting.dimensions entitlement probe, the declared neutral zero; the
+config surface fails closed; the present-stamp registry law; the
+EMPLOYEE slot's employees-registry checks) + the definitions CRUD (the
+four routes bound to the W-52-seeded accounting.dimensions.manage key —
+ROUTE_PERMISSIONS 1,222 → 1,226, zero-drift) + THE A-11
+BUDGET-AVAILABILITY OPTION (the port + the PostingBudgetGuard +
+ENFORCE_POSTING the settings opt-in, per-account only, typed + audited —
+DR-004's dated 2026-12-02 amendment, the pure engine still
+budget-free) · step 2 `eba6e28` the closure maintenance on the
+cost-center writes (the insert WITH its pairs in the same transaction)
++ the recursive rollup aggregation (the closure-based, never a runtime
+walk) + THE SNAPSHOT REFRESH (the triple-key diff, the typed cycle
+refusal) + the two routes (ROUTE_PERMISSIONS 1,226 → 1,228) · step 3
+the wave's exit battery): **criterion #2's RED/GREEN arms GREEN** (the
+dimension-engine.db.spec's INV-038 arms over real PG16 through the REAL
+PostingService: the refusal with zero residue, the SAME posting GREEN
+with the hot column + the jsonb bag stamped by the engine's own line
+assembly, the unregistered value refused typed, the flag-OFF arm
+silent; the A-11 arms: the over-budget posting refused typed with zero
+residue, the within-budget GREEN, the UNBUDGETED account NEVER blocked;
+**the EXPLAIN budgets on the hot-dim indexes stand at W-65 per the
+criterion's own wave map**) · **criterion #3 GREEN** (the three-level
+hierarchy aggregates the children's balances to the parents EXACTLY —
+the leaf 300 + the mid 200 → the rolled-up 500 on both; THE SNAPSHOT
+EQUIVALENCE: the closure-based rollup EQUALS the live recursive
+computation over every node; the drift-repair refresh restores a
+deleted pair to the live figure; the corrupted forest refuses typed
+with the offending node named) — the wave's battery (the evidence
+`audit-evidence/phase053-w53/`, the SIXTY-SIXTH consecutive
+same-session wave): the SEVEN standing isolates standalone FIRST
+(1·1 · 1·8 · 1·5 · 1·4 · 1·4 · 1·6 · 1·9 ALL GREEN) · the affected
+families re-run (the accounting + budgeting 11 · 122 · the accounting +
+workflow 20 · 227 — the dimension-engine spec 12/12) · typecheck 8/8 ·
+lint 8/8 · depcruise clean (2,360 · 17,565) · the unit battery 8/8
+(the posting-engine spec 28/28 — 18 standing + 10 new 6c arms) · THE
+142-CHAIN FROM ZERO TWICE (both CHAIN_142_APPLIED → [check-rls] OK —
+382 catalog tables → SCRATCH_STOPPED exit 0, the chain-from-zero
+script kept at `apps/api/scripts/chain-from-zero.ts`) ·
+ROUTE_PERMISSIONS 1,228 (the tsx recount) · drift 380 = 380 ·
+docs:validate 34/34 · id-ledger 0 errors (the 053 flip is W-66's) ·
+i18n 7,748 = 7,748 (an API wave — no delta) · manifests 13/13 ·
+capabilities agree — FIVE HONEST DISCLOSURES at the evidence README
+(the THIRTEENTH environment reset recovered ZERO-DIFF at `f495b0f` +
+the chromium 1248 pair re-provisioned; the branch-name recovery; the
+budgets' ACTIVE floors; the refresh's audit uuid; the manual-journal
+draft surface keeps its 0011 column set — the stamps ride the spec →
+engine → journal_lines path, the draft-surface exposure is W-63's web
+plane). NEXT: W-54 — FX revaluation + hedges (T-05). NOT production
+approval — تسليم لا قبول.]**
+
 ### PHASE-052 — Workflow & Approvals Engine (OPENED AT PLAN 2026-11-27 — the owner's review-framework law: the ledger opens with the plan and closes with the closure; every criterion carries its ARMS and its WAVES; the master plan `agent-ctx/PHASE-052-MASTER-PLAN.md` §3/§4 is the binding division; the launch dispatch's standing orders carried verbatim — «عند الانتهاء من أي خطوة ادفعها إلى المستودع» · «تسليم لا قبول»; the 051 completion report §5 handoff is the declared base — the change orders (048) and the duty drawback claims (051) the FIRST documents to bind multi-step chains; the reservations G-67 · INV-037 — NO BR reservation this phase — لا كتابة خارجها)
 
 1. **Migrations 0127–0130 (the honest slots — the phase doc's 0090…0093
