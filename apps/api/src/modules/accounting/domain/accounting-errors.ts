@@ -496,6 +496,73 @@ export class IcLegConflictError extends DomainError {
   }
 }
 
+// -- intercompany trade (PHASE-053 W-57 — item 18/R-07/D-15) ---------------------
+
+/** Foreign/unknown IC trade link — the A7-parity typed 404. */
+export class IcTradeLinkNotFoundError extends DomainError {
+  constructor(correlationKey: string) {
+    super(
+      "IC_TRADE_LINK_NOT_FOUND",
+      `no intercompany trade link ${correlationKey} exists in this tenant`,
+    );
+  }
+}
+
+/** The link lifecycle's state-machine conflicts (409 — PROPOSED →
+ * MATCHED → IN_TRANSIT → RECEIVED, with CANCELLED the terminal side). */
+export class IcTradeStateError extends DomainError {
+  constructor(details: { correlationKey: string; from: string; to: string; reason?: string }) {
+    super(
+      "IC_TRADE_STATE_INVALID",
+      `the intercompany trade link ${details.correlationKey} cannot move ${details.from} → ${details.to}${details.reason ? `: ${details.reason}` : ""}`,
+      details,
+    );
+  }
+}
+
+/** The buying tenant's default branch for mirrored POs is unset or
+ * foreign (fail-closed tenant DATA — never a guessed branch). */
+export class IcBranchUnmappedError extends DomainError {
+  constructor(details: { tenantId: string }) {
+    super(
+      "IC_BRANCH_UNMAPPED",
+      `this tenant's accounting.ic_default_branch is unset or not one of its active branches — the mirrored purchase order needs it (fail-closed, no fallback)`,
+      details,
+    );
+  }
+}
+
+/** A selling-side line's item has no SKU match in the buying tenant
+ * (fail-closed — never a fabricated item, never a silent skip). */
+export class IcItemUnmappedError extends DomainError {
+  constructor(details: { sku: string }) {
+    super(
+      "IC_ITEM_UNMAPPED",
+      `no item with SKU ${details.sku} exists in the buying tenant — every mirrored line needs its SKU match (fail-closed)`,
+      details,
+    );
+  }
+}
+
+/** The tolerance law's refusal (D-15: the quantity/price tolerance
+ * rules are tenant DATA — the deltas named on refusal, never a silent
+ * trim). */
+export class IcMatchToleranceExceededError extends DomainError {
+  constructor(details: {
+    correlationKey: string;
+    qtyDeltaPct: string;
+    priceDeltaPct: string;
+    qtyTolerancePct: string;
+    priceTolerancePct: string;
+  }) {
+    super(
+      "IC_MATCH_TOLERANCE_EXCEEDED",
+      `the pair ${details.correlationKey} exceeds the match tolerances (qty Δ ${details.qtyDeltaPct}% > ${details.qtyTolerancePct}%, price Δ ${details.priceDeltaPct}% > ${details.priceTolerancePct}%) — human review, never a silent match`,
+      details,
+    );
+  }
+}
+
 // -- numbering (T13) ------------------------------------------------------------
 
 export class NumberingFormatInvalidError extends DomainError {

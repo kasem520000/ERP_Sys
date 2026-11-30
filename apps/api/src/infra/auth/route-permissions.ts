@@ -881,6 +881,45 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/accounting/intercompany/vouchers/:id/cancel",
     permission: "accounting.intercompany.manage",
   },
+  // PHASE-053 (W-57 — item 18, dated 2026-12-03): the IC trade family —
+  // the proposal + the links' lifecycle + the clearance statement,
+  // all seven on the same accounting.intercompany.manage key (zero new
+  // keys, the drift stays 380 = 380).
+  {
+    method: "POST",
+    path: "/api/v1/accounting/intercompany/trade/propose",
+    permission: "accounting.intercompany.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/accounting/intercompany/trade/links",
+    permission: "accounting.intercompany.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/accounting/intercompany/trade/links/:correlationKey/match",
+    permission: "accounting.intercompany.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/accounting/intercompany/trade/links/:correlationKey/in-transit",
+    permission: "accounting.intercompany.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/accounting/intercompany/trade/links/:correlationKey/received",
+    permission: "accounting.intercompany.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/accounting/intercompany/trade/links/:correlationKey/cancel",
+    permission: "accounting.intercompany.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/accounting/intercompany/trade/clearance",
+    permission: "accounting.intercompany.manage",
+  },
   {
     method: "GET",
     path: "/api/v1/accounting/numbering/assignments",

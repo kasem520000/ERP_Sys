@@ -222,6 +222,29 @@ export const SETTINGS_REGISTRY: Readonly<Record<string, SettingDefinition>> = Ob
     description:
       "PHASE-053 (W-57, D-09): this tenant's own allocation account for intercompany voucher legs — the charged side's allocation DR balances its IC AP control; the charging side's allocation CR balances its IC AR control. The empty string is the UNSET sentinel (fail-closed typed IC_CHARGE_ACCOUNT_UNMAPPED at the voucher's POST; never a fallback account).",
   }),
+  // PHASE-053 (W-57 — item 18/R-07/D-15): the IC trade plane's tenant
+  // DATA — the mirrored-PO defaults + the tolerance rules.
+  "accounting.ic_default_branch": Object.freeze({
+    key: "accounting.ic_default_branch",
+    schema: z.string().uuid().or(z.literal("")),
+    default: "",
+    description:
+      "PHASE-053 (W-57, D-15): the buying tenant's default branch for mirrored intercompany purchase orders. The empty string is the UNSET sentinel (fail-closed typed IC_BRANCH_UNMAPPED at the proposal; never a guessed branch).",
+  }),
+  "accounting.ic_qty_tolerance_pct": Object.freeze({
+    key: "accounting.ic_qty_tolerance_pct",
+    schema: z.string().regex(/^\d+\.\d{2,4}$/, "canonical percent decimal string"),
+    default: "0.00",
+    description:
+      "PHASE-053 (W-57, D-15): the quantity-match tolerance between the SO and its mirrored PO, in percent — 0.00 demands the exact quantity; a delta beyond the tolerance refuses the match typed (IC_MATCH_TOLERANCE_EXCEEDED — human review, never a silent match).",
+  }),
+  "accounting.ic_price_tolerance_pct": Object.freeze({
+    key: "accounting.ic_price_tolerance_pct",
+    schema: z.string().regex(/^\d+\.\d{2,4}$/, "canonical percent decimal string"),
+    default: "0.00",
+    description:
+      "PHASE-053 (W-57, D-15): the price-match tolerance between the SO and its mirrored PO, in percent — 0.00 demands the exact price; a delta beyond the tolerance refuses the match typed (IC_MATCH_TOLERANCE_EXCEEDED — human review, never a silent match).",
+  }),
   // PHASE-008 treasury keys (§2.4/§2.6/§2.7 defaults per BUSINESS_RULES §8).
   // Canonical decimal strings (ADR-0009) — never JS numbers.
   "treasury.petty_cash.single_tx_limit": Object.freeze({

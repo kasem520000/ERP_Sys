@@ -19,6 +19,7 @@ import { FxRevaluationService } from "./application/fx-revaluation-service";
 import { SegmentStatementsService } from "./application/segment-statements.service";
 import { PartnerNettingService } from "./application/partner-netting-service";
 import { IntercompanyVoucherService } from "./application/intercompany-voucher-service";
+import { IcTradeService } from "./application/ic-trade-service";
 import { AccountingController } from "./presentation/accounting.controller";
 import { JournalsController } from "./presentation/journals.controller";
 import { GlController } from "./presentation/gl.controller";
@@ -61,6 +62,7 @@ import { BUDGET_AVAILABILITY_PORT } from "./application/budget-availability-port
     SegmentStatementsService,
     PartnerNettingService,
     IntercompanyVoucherService,
+    IcTradeService,
   ],
   exports: [
     CoaService,
@@ -79,6 +81,7 @@ import { BUDGET_AVAILABILITY_PORT } from "./application/budget-availability-port
     SegmentStatementsService,
     PartnerNettingService,
     IntercompanyVoucherService,
+    IcTradeService,
   ],
 })
 export class AccountingModule {}

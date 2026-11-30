@@ -434,6 +434,8 @@ import {
   FxRunStateError,
   IcVoucherNotFoundError,
   IcVoucherStateError,
+  IcTradeLinkNotFoundError,
+  IcTradeStateError,
   NettingNotFoundError,
   NettingStateError,
   GlAccountNotFoundError,
@@ -501,6 +503,7 @@ import {
 // PHASE-039 (L1-11): the public agency-callback port's typed token
 // rejection — 401-shaped like every credential error (ERROR_MODEL §2).
 import { AgencyTokenInvalidError } from "../../modules/sales/domain/sales-errors";
+import { SalesOrderNotFoundError } from "../../modules/sales/domain/sales-errors";
 
 // PHASE-045 (T-04 — the hr core): the attendance not-found (404; A7
 // parity) + THE DATED T-03 REPAIR (2026-11-15): the T-03 hr error family
@@ -765,6 +768,11 @@ function domainStatus(error: DomainError): number {
     // PHASE-053 (W-57 — T-08): the intercompany voucher register — the
     // same A7 parity class.
     error instanceof IcVoucherNotFoundError ||
+    // PHASE-053 (W-57 — item 18): the IC trade links — the same A7 parity
+    // class (the mirrored PO's proposal source rides the sales module's
+    // own SO not-found class — the same 404 shape).
+    error instanceof IcTradeLinkNotFoundError ||
+    error instanceof SalesOrderNotFoundError ||
     error instanceof FiscalYearNotFoundError ||
     error instanceof PeriodNotFoundError ||
     error instanceof JournalDraftNotFoundError ||
@@ -1119,6 +1127,11 @@ function domainStatus(error: DomainError): number {
   // PHASE-053 (W-57 — T-08): the intercompany voucher lifecycle's state
   // conflicts (409 — the same lifecycle class).
   if (error instanceof IcVoucherStateError) {
+    return HttpStatus.CONFLICT;
+  }
+  // PHASE-053 (W-57 — item 18): the IC trade link lifecycle's state
+  // conflicts (409 — the same lifecycle class).
+  if (error instanceof IcTradeStateError) {
     return HttpStatus.CONFLICT;
   }
   if (

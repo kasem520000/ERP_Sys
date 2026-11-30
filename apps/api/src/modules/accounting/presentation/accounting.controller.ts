@@ -40,6 +40,9 @@ import { PartnerNettingService } from "../application/partner-netting-service";
 // PHASE-053 (W-57 — T-08): the intercompany voucher service (the paired
 // per-tenant journals — G-70, zero cross-tenant writes, the pair CAS).
 import { IntercompanyVoucherService } from "../application/intercompany-voucher-service";
+// PHASE-053 (W-57 — item 18): the IC trade service (the PO↔SO matching +
+// the clearance statement + the elimination evidence feed).
+import { IcTradeService } from "../application/ic-trade-service";
 import { ProjectCodeTakenError, ProjectNotFoundError } from "../domain/accounting-errors";
 import {
   attachValues,
@@ -236,6 +239,8 @@ export class AccountingController {
     @Inject(PartnerNettingService) private readonly netting: PartnerNettingService,
     // PHASE-053 (W-57 — T-08): the intercompany voucher service.
     @Inject(IntercompanyVoucherService) private readonly intercompany: IntercompanyVoucherService,
+    // PHASE-053 (W-57 — item 18): the IC trade service.
+    @Inject(IcTradeService) private readonly icTrade: IcTradeService,
   ) {}
 
   // -- CoA -------------------------------------------------------------------
@@ -1197,5 +1202,108 @@ export class AccountingController {
   ): Promise<unknown> {
     const identity = requireIdentity(request);
     return envelope(await this.intercompany.cancel(identity.userId, id));
+  }
+
+  // -- intercompany trade (PHASE-053 W-57 — item 18/R-07/D-15) ----------
+
+  /**
+   * THE PROPOSAL: the selling entity's sales order mirrors the buying
+   * entity's DRAFT purchase order — one platform UoW, both link rows +
+   * the PO atomically; the mirrored PO is a DRAFT the buying entity's
+   * own workflow confirms.
+   */
+  @Post("intercompany/trade/propose")
+  @RequirePermissions("accounting.intercompany.manage")
+  @HttpCode(HttpStatus.OK)
+  async proposeIcTrade(
+    @Req() request: Request,
+    @Body() body: unknown,
+  ): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const input = z
+      .object({
+        soId: z.string().uuid(),
+        counterpartyTenantId: z.string().uuid(),
+        note: z.string().min(1).max(2000).nullish(),
+      })
+      .parse(body);
+    return envelope(
+      await this.icTrade.propose(identity.userId, {
+        soId: input.soId,
+        counterpartyTenantId: input.counterpartyTenantId,
+        note: input.note ?? null,
+      }),
+    );
+  }
+
+  @Get("intercompany/trade/links")
+  @RequirePermissions("accounting.intercompany.manage")
+  async listIcTradeLinks(@Query("status") status?: string): Promise<unknown> {
+    return envelope(await this.icTrade.listLinks({ status }));
+  }
+
+  /** THE MATCH: the tolerance rules (the acting tenant's DATA) compared
+   * across the two planes; within tolerance → BOTH rows MATCHED. */
+  @Post("intercompany/trade/links/:correlationKey/match")
+  @RequirePermissions("accounting.intercompany.manage")
+  @HttpCode(HttpStatus.OK)
+  async matchIcTradeLink(
+    @Req() request: Request,
+    @Param("correlationKey") correlationKey: string,
+  ): Promise<unknown> {
+    const identity = requireIdentity(request);
+    return envelope(await this.icTrade.match(identity.userId, correlationKey));
+  }
+
+  @Post("intercompany/trade/links/:correlationKey/in-transit")
+  @RequirePermissions("accounting.intercompany.manage")
+  @HttpCode(HttpStatus.OK)
+  async markIcTradeInTransit(
+    @Req() request: Request,
+    @Param("correlationKey") correlationKey: string,
+  ): Promise<unknown> {
+    const identity = requireIdentity(request);
+    return envelope(await this.icTrade.markInTransit(identity.userId, correlationKey));
+  }
+
+  @Post("intercompany/trade/links/:correlationKey/received")
+  @RequirePermissions("accounting.intercompany.manage")
+  @HttpCode(HttpStatus.OK)
+  async markIcTradeReceived(
+    @Req() request: Request,
+    @Param("correlationKey") correlationKey: string,
+  ): Promise<unknown> {
+    const identity = requireIdentity(request);
+    return envelope(await this.icTrade.markReceived(identity.userId, correlationKey));
+  }
+
+  @Post("intercompany/trade/links/:correlationKey/cancel")
+  @RequirePermissions("accounting.intercompany.manage")
+  @HttpCode(HttpStatus.OK)
+  async cancelIcTradeLink(
+    @Req() request: Request,
+    @Param("correlationKey") correlationKey: string,
+  ): Promise<unknown> {
+    const identity = requireIdentity(request);
+    return envelope(await this.icTrade.cancel(identity.userId, correlationKey));
+  }
+
+  /**
+   * THE INTERCOMPANY CLEARANCE STATEMENT (كشف المقاصة): per entity pair
+   * over the posted voucher legs (the AR side netted against the AP
+   * side, the difference line named) + the elimination evidence feed
+   * (the matched SO↔PO document pairs).
+   */
+  @Get("intercompany/trade/clearance")
+  @RequirePermissions("accounting.intercompany.manage")
+  async icClearanceStatement(
+    @Req() request: Request,
+    @Query("groupId") groupId?: string,
+    @Query("asOf") asOf?: string,
+  ): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const group = z.string().uuid().parse(groupId);
+    const date = DATE.parse(asOf);
+    return envelope(await this.icTrade.clearanceStatement(identity.userId, { groupId: group, asOf: date }));
   }
 }
