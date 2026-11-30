@@ -22,13 +22,12 @@ category union · the RLS isolation substrate · the AR/EN i18n discipline · th
 ID_LEDGER's 053 reservations (**G-68…G-70 · INV-038 — NO BR reservation for
 this phase**, re-coordinated 2026-11-13 per the ledger's own note) → this plan.
 
-**Status: PROPOSED FOR REVIEW BEFORE LAUNCH (سابقة 049-W0/050-W0/051-W0/
-052-W0 — the master plan is the FIRST deliverable of the owner's launch
-dispatch «طيب قم الان بالتحقق من ان المرحلة PHASE-052 تم انجازها بدون اي
-اخطا ثم ابدا تنفيذ المرحلة PHASE-053 وعند الانتهاء من اي خطوة ادفعها الى
-المستودع»; NO CODE WAVE opens before the owner's approval of this plan; the
-approval is a launch authorization, NEVER production approval; تسليم لا
-قبول).** This plan's evidence envelope: `audit-evidence/phase053-plan/`
+**Status: APPROVED BY THE OWNER'S DISPATCH 2026-11-30 (recorded at §1a —
+سابقة 046/047/048/049/050/051/052: the plan approved as it stood, the five
+§7 open inputs ruled (أ)…(هـ); the implementation waves W-52…W-66 OPEN on the
+approved base `f9c6fae`; the approval is a launch authorization, NEVER
+production approval; تسليم لا قبول).** This plan's evidence envelope:
+`audit-evidence/phase053-plan/`
 (every log same-session, the SIXTY-FOURTH consecutive wave — the owner's
 standing record counts sixty-three consecutive same-session waves through the
 052 closure: the 052-plan wave the fifty-fourth, W-43…W-51 the fifty-fifth
@@ -449,11 +448,72 @@ stands as the declared base — binding on this plan:**
   law verbatim) at the additive slot landing with the guarantees-expiry
   writer (§3 W-60).
 
-## 1a. THE OWNER'S APPROVAL DISPATCH (reserved — the plan is BLOCKED until it is recorded here)
+## 1a. THE OWNER'S APPROVAL DISPATCH (2026-11-30 — the plan APPROVED as it stood; the launch authorization recorded)
 
-*(Empty at proposal. The 046–052 pattern: the owner's approval dispatch is
-recorded at this section with its rulings on §7's open inputs; the
-implementation waves open only after it.)*
+The owner reviewed the master plan and approved it as placed («راجعت الخطة
+الرئيسية PHASE-053 وأعتمدها كما وُضعت، وسجّل اعتمادي في §1a»), ruling the
+five open inputs of §7 (the ruling verbatim in Arabic, the binding form below):
+
+- **(أ) THE WAVE NUMBERING RULED: W-52…W-66 CONFIRMED** («أثبّت ترقيم الأمواج
+  W-52…W-66») — the global no-collision sequence stands; the fifteen
+  implementation waves open exactly as §3 divides them, the laws binding from
+  the first wave whatever its number.
+- **(ب) THE KEY/FIELD NAMESPACE + THE FLAG SET RULED: the FOURTEEN keys +
+  the TWELVE flags as proposed** («أعتمد المفاتيح الأربعة عشر عبر
+  accounting.* و treasury.* (الانحراف 366 → 380 من أول تزايد) والأعلام
+  الاثني عشر كما اقترحت — أعلام الوثيقة الثمانية + الأربعة الحاملة
+  لإضافات v3.1/v3.2 — على business+enterprise في الصفر المحايد المعلن»):
+  D-03's fourteen keys and D-04's twelve flags stand verbatim — the doc
+  §4's eight flags plus `treasury.travel` · `treasury.cards` ·
+  `accounting.dualbook` · `accounting.ic-trade` — on business+enterprise at
+  the declared neutral zero, STARTER NONE; **the drift 366 → 380,
+  zero-drift from the first increment (W-52)**.
+- **(ج) THE TRIGGER REGISTRY WIDENING RULED: 4 → 7 — THE THREE NEW MEMBERS**
+  («أصرّح بتوسيع سجل المحفزات في 0127 من الأعضاء الأربعة المغلقة إلى
+  السبعة، بإضافة الأعضاء الثلاثة: fx_revaluation_run و
+  partner_netting_document و intercompany_voucher — وهذا تعديل صريح ومؤرخ
+  مني لحكم (ج) في إذن إطلاق 052؛ سجّله كذلك في §1a وفي سجل القرار
+  DR-053-01. كل نوع وثيقة خارج المجموعة المحكومة يبقى بسلوكه الحرفي
+  القائم»): **an explicit, dated amendment BY THE OWNER to the 052 ruling
+  (ج)'s closed four-member set** — D-10's widening stands: the 0127 floor's
+  `ck_workflow_definitions_trigger_entity` CHECK widens at the 0136 slot
+  (additive, dated) with `fx_revaluation_run` · `partner_netting_document` ·
+  `intercompany_voucher`; **the amendment is recorded here at §1a AND in the
+  decision record [DR-053-01](../../docs/decisions/product/DR-053-01-the-trigger-registry-widening.md)**
+  (created at this wave per the owner's order); every document type outside
+  the governed set keeps its existing behavior byte-identical — the legacy
+  approval-policy path stands for them (the bridge's compatibility law).
+- **(د) THE DUAL-BOOK DEFAULT SHAPE RULED: IFRS THE DEFAULT — AS PROPOSED**
+  («أعتمد الشكل المقترح: IFRS هي القاعدة الافتراضية (وسم NULL = ركيزة IFRS
+  — لا فعل من المستأجر لرؤية قوائم IFRS)، وقيود ZAKAT قيود تسوية يكتبها
+  المستأجر فقط (لا إنشاء تلقائي أبداً)، وتقرير مطابقة الكتب سطح الفروق»):
+  D-14 stands verbatim — the NULL book tag is the IFRS substrate (no tenant
+  act needed to see IFRS statements); ZAKAT-book rows are tenant-authored
+  reconciling adjusting journals ONLY, **never auto-created**; the
+  book-reconciliation report is the difference-line surface.
+- **(هـ) THE CARRIED ITEMS + THE RESERVATIONS STAND** («البنود المنقولة
+  قائمة كما نُقلت — دون إعادة صياغة أو طي — والتحفظات G-68…G-70 · INV-038
+  فقط (لا BR هذه المرحلة): لا كتابة خارجها»): §0c(6)'s standing recalls
+  transferred explicitly, never restated, never folded; red line §6.16
+  verbatim — no identifier outside G-68…G-70 · INV-038, no BR at all this
+  phase.
+
+**The boundary — the owner's own words: «هذا إذن إطلاق فقط وليس موافقة إنتاج
+— تسليم لا قبول»** (a launch authorization ONLY, NEVER production approval —
+delivery, never acceptance). **The order: «ابدأ بالموجة W-52 (الأساس:
+الهجرات 0132–0142 + كل المرايا + المفاتيح + الطيات النقية) وسلّم كل خطوة
+عند اكتمالها وفق أمرك القائم» + «عند الانتهاء من اي خطوة ادفعها الى
+المستودع»** — start at W-52 (the foundation: migrations 0132–0142 + all the
+mirrors + the keys + the pure folds); every completed step delivered + pushed
+at its own commit under the standing push-each-step order.
+
+The approval head baselined: the dispatch arrived in-channel with no new
+head; **the approved base is this plan's own delivery head `f9c6fae`** (the
+W-0 commit, remote-verified this session — the TWELFTH environment reset
+recovered before this recording: every `.git` wiped again + the sandbox
+restore dropped 1,858 tracked files, all restored from the remote with ZERO
+local-only content lost, the tree ZERO-DIFF at `f9c6fae` re-proven before
+this §1a edit). W-52 opens on it.
 
 ## 2. Migration inventory (the honest slots — journal ends at `0131`, idx 130; the fingerprint declared by design)
 
@@ -896,5 +956,6 @@ scratch-rls-proof re-run — both logs kept).
   reservations law §6.16 — **NOT production approval: the approval
   dispatch is a launch authorization only.**
 
-*(The plan stands PROPOSED. The implementation waves W-52…W-66 are BLOCKED
-until the owner's approval dispatch is recorded at §1a.)*
+*(The plan stood PROPOSED; **the owner's approval dispatch is RECORDED at
+§1a (2026-11-30) — the implementation waves W-52…W-66 are OPEN**: W-52 first,
+the standing push-each-step order in force from the first step.)*
