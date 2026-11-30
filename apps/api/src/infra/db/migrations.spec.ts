@@ -457,7 +457,33 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // delta (the catalog stays 360) · the drift 366 unchanged ·
     // ROUTE_PERMISSIONS 1,215 standing (the engine core is
     // service-layer, the routes land at W-47+).]
-    expect(files.at(-1)?.tag).toBe("0131_workflow_notifications_category");
+    // [dated 2026-11-30 — PHASE-053 W-52 (the owner's approval
+    // dispatch §1a, the rulings (أ)–(هـ); CR-23 — Accounting Depth &
+    // Treasury, the foundation wave): the chain grows 131 → 142 — the
+    // ELEVEN foundation slots in ONE increment (D-01's honest count,
+    // the v3.1/v3.2 scope growth carried): 0132 analytic dimensions
+    // (the register + the journal_lines four-hot-column + bag
+    // extension + the accounts.required_dimensions INV-038 surface) ·
+    // 0133 the cost-center closure (the transitive pairs, the
+    // materialized snapshot) · 0134 the FX revaluation engine (runs +
+    // lines + hedges — G-68) · 0135 the partner netting (documents +
+    // the PAIRED applications — G-69) · 0136 the intercompany
+    // vouchers (the pair register + the per-tenant legs — G-70) + THE
+    // 0127 TRIGGER-REGISTRY WIDENING 4 → 7 (the ruling (ج)'s dated
+    // amendment, DR-053-01: fx_revaluation_run ·
+    // partner_netting_document · intercompany_voucher — BOTH floors,
+    // the DROP+ADD precedent's class) · 0137 the treasury registers
+    // (guarantees + vaults + vault transactions + custody) · 0138 the
+    // cash-flow forecasts + lines · 0139 the cash_accounts banking
+    // columns + the split-payment allocments · 0140 the employee-spend
+    // family (travel + per-diem + mileage + corporate cards) · 0141
+    // the dual-book layer (accounting_books + the journal_entries.book
+    // ADJUSTING-ONLY floor — the ruling (د)) + the ic_trade links ·
+    // 0142 THE DATA-ONLY GRANTS BLOCK (the FOURTEEN keys 366 → 380
+    // zero-drift + the TWELVE flags at the declared neutral zero — the
+    // ruling (ب)). TWENTY-TWO tenant tables; the catalog 360 → 382;
+    // ROUTE_PERMISSIONS 1,222 UNCHANGED (keys-seed-first).]
+    expect(files.at(-1)?.tag).toBe("0142_treasury_grants");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {

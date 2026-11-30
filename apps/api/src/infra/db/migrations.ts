@@ -815,6 +815,49 @@ export const MIGRATIONS: readonly string[] = [
   "0129_delegations_escalations",
   "0130_approval_policies_bridge",
   "0131_workflow_notifications_category",
+  // [dated 2026-11-30 — PHASE-053 W-52 (the owner's approval dispatch
+  // §1a, the rulings (أ)–(هـ) carried; CR-23 — Accounting Depth &
+  // Treasury, the foundation wave): the chain grows 131 → 142 — the
+  // ELEVEN foundation slots in ONE increment (D-01's honest count: the
+  // phase doc §4's 0094–0100 letter stale by its own note, the
+  // v3.1/CR-46 + v3.2/CR-50 scope growth carried): 0132 the analytic
+  // dimensions (the definitions register + THE journal_lines ADDITIVE
+  // EXTENSION — the four hot uuid columns + the dimensions jsonb bag —
+  // + the accounts.required_dimensions INV-038 config surface) · 0133
+  // the cost-center transitive closure (the materialized snapshot, no
+  // second table) · 0134 the FX revaluation engine (the runs + the
+  // per-account lines + the hedge contracts — G-68's register) · 0135
+  // the partner netting (the documents + the PAIRED applications —
+  // G-69's register) · 0136 the intercompany vouchers (the pair
+  // register + the per-tenant legs — G-70's register) + THE 0127
+  // TRIGGER-REGISTRY WIDENING 4 → 7 (the ruling (ج)'s dated amendment:
+  // fx_revaluation_run · partner_netting_document ·
+  // intercompany_voucher — BOTH CHECK floors, the 0123 DROP+ADD
+  // precedent's class; DR-053-01) · 0137 the treasury registers (the
+  // guarantees + the vaults + the vault transactions + the custody
+  // documents) · 0138 the cash-flow forecasts + lines · 0139 the
+  // cash_accounts banking columns + the split-payment allocments ·
+  // 0140 the employee-spend family (the travel requests + the per-diem
+  // policies + the mileage rates + the corporate cards) · 0141 the
+  // dual-book layer (the accounting_books register + THE
+  // journal_entries.book tag with the ADJUSTING-ONLY floor — the
+  // ruling (د): NULL = the IFRS substrate) + the ic_trade links · 0142
+  // THE DATA-ONLY GRANTS BLOCK (the FOURTEEN accounting.*/treasury.*
+  // keys 366 → 380 zero-drift from the first increment + the TWELVE
+  // feature flags on business+enterprise at the declared neutral zero
+  // — the ruling (ب)). TWENTY-TWO tenant tables; the catalog 360 →
+  // 382; ROUTE_PERMISSIONS 1,222 UNCHANGED (keys-seed-first).]
+  "0132_analytic_dimensions",
+  "0133_cost_center_hierarchies",
+  "0134_fx_revaluation",
+  "0135_partner_netting",
+  "0136_intercompany_vouchers",
+  "0137_treasury_registers",
+  "0138_cash_flow_forecasts",
+  "0139_cash_accounts_banking",
+  "0140_employee_spend",
+  "0141_dualbook_ic_trade",
+  "0142_treasury_grants",
 ];
 
 /**

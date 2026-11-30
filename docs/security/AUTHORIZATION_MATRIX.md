@@ -49,7 +49,7 @@ permissions cannot be granted to `viewer`-derived templates).
 
 ## 3. Permission catalog by module
 
-### 3.1 `accounting` (PHASE-007)
+### 3.1 `accounting` (PHASE-007) <!-- PHASE-053 W-52 (2026-11-30 — the owner's approval dispatch §1a ruling (ب)): the six depth keys appended below; 366 → 380 across §3.1+§3.4 with the 0142 seed, both sides together -->
 
 | Permission | Description EN / AR | Minimal roles | Scope | Risky |
 |------------|---------------------|---------------|-------|-------|
@@ -72,6 +72,12 @@ permissions cannot be granted to `viewer`-derived templates).
 | `accounting.opening_balances.create` | Draft opening balances / إعداد الأرصدة الافتتاحية | accountant, owner | tenant | no |
 | `accounting.opening_balances.post` | Post opening-balance entry / ترحيل الأرصدة الافتتاحية | owner | tenant | **yes** |
 | `accounting.year_end_close.execute` | Generate and post year-end closing entry / تنفيذ إقفال نهاية السنة | owner | tenant | **yes** |
+| `accounting.dimensions.manage` | Manage the analytic dimensions — the definitions register, the HOT/BAG kinds, the value registries (A-01, PHASE-053) / إدارة الأبعاد التحليلية: سجل التعريفات وأنواعها وسجلات القيم | accountant, owner | tenant | no (audited configuration — deactivation via the status flag; the INV-038 completeness enforcement is the posting engine's own check at W-53) |
+| `accounting.revaluation.run` | Run the FX revaluation — the per-period run register, approval-gated, the auto-reversal pair (A-03/G-68, PHASE-053) / تنفيذ إعادة تقييم العملات: سجل الدورات لكل فترة، بموافقة، مع عكس الفترة التالية | accountant, owner | tenant | **yes** (the run posts through the golden journal rules; G-68's balancing is the fold's own proof; the default-OFF policy preserved — the settings key fail-closed; the legacy `treasury.fx_revaluation.run` key stands untouched for the G-19 minimal surface) |
+| `accounting.netting.manage` | Manage the AR/AP netting documents for dual-role partners — the paired applications, the zero-sum (A-09/G-69, PHASE-053) / إدارة مستندات مقاصة الذمم للطرف المزدوج: التطبيقات المزدوجة والمجموع الصفري | accountant, owner | tenant | **yes** (G-69's zero-sum floor at POSTED — the applications sum to zero on both subledgers; the approval gate binds the WorkflowGateway chains) |
+| `accounting.intercompany.manage` | Manage the intercompany vouchers and the IC trade links — the paired per-tenant journals, zero cross-tenant writes (A-10/G-70 + R-07, PHASE-053) / إدارة الإيصالات بين الشركات وروابطها: القيود المزدوجة لكل مستأجر وبلا أي كتابة عابرة | accountant, owner | tenant | **yes** (G-70's pairing — mirrored and sign-inverted per-tenant legs through the audited platform-plane reader; ZERO cross-tenant writes is the phase's own hottest red line, the dedicated attack test's substrate) |
+| `accounting.segments.view` | View the segment P&L statements and the segment picker on the financial statements (A-06, PHASE-053) / عرض قوائم الأرباح المرحلية ومنتقي القطاعات في القوائم المالية | viewer, accountant, owner | tenant | no (read-only over the dimension engine's own reads — never a parallel computation) |
+| `accounting.periods.compare` | The period close/compare plane — the closing checklist console and the one-click period-vs-period comparison (PP-05/PP-09/A-04, PHASE-053) / مستوى الإقفال والمقارنة: وحدة إقفال الفترات ومقارنة الفترة بالفترة بنقرة واحدة | accountant, owner | tenant | no (the checklist drives the period close through the existing period machinery's own laws — INV-020's reopen guard stands; the group orchestration reads through the platform-plane reader, zero cross-tenant writes) |
 
 ### 3.2 `sales` (PHASE-012; POS in PHASE-016; job cards + commissions in PHASE-017)
 
@@ -121,6 +127,14 @@ permissions cannot be granted to `viewer`-derived templates).
 | `treasury.shifts.manage` | Shift floats, closing counts, difference posting / إدارة الورديات | cashier (own shifts), owner | branch | no (differences audited) |
 | `treasury.bank_reconciliation.manage` | Import statements, match, lock periods / التسوية البنكية | accountant, owner | tenant | no |
 | `treasury.fx_revaluation.run` | Run dated FX revaluation / تنفيذ إعادة تقييم العملات | accountant, owner | tenant | **yes** |
+| `treasury.forecasts.manage` | Manage the cash-flow forecasts — the AR/AP aging, recurring, and budget-schedule assembly (A-08, PHASE-053) / إدارة توقعات التدفق النقدي: تجميع أعمار الذمم والقيود المتكررة وجداول الموازنات | accountant, owner | tenant | no (a forecast never posts — the working-document plane; the variance reads are the surface's own aging) |
+| `treasury.position.view` | View the daily cash position — the per-account, per-currency drill-down (T-02, PHASE-053) / عرض المركز النقدي اليومي: التفصيل لكل حساب وعملة | viewer, accountant, owner | tenant | no (read-only dashboard over the cash movements + the open items) |
+| `treasury.guarantees.manage` | Manage the bank guarantees register — issue/expiry/margin with the expiry alerts (T-03, PHASE-053) / إدارة سجل الضمانات البنكية: الإصدار والانتهاء والهامش مع التنبيهات | accountant, owner | tenant | no (audited register; the expiry sweep is the EIGHTH standing isolate from W-60) |
+| `treasury.vaults.manage` | Manage the vault registers and transactions — the multi-currency cash boxes (T-07/T-08, PHASE-053) / إدارة الخزائن وحركاتها: الصناديق متعددة العملات | accountant, owner | tenant | no (the movements ride the cash_movements source widening — never a parallel ledger; INV-019's append-only discipline stands) |
+| `treasury.transfers.clearing` | Manage the inter-account transfer netting with the in-transit clearing account (T-06, PHASE-053) / إدارة مقاصة التحويلات بين الحسابات عبر حساب الأموال في الطريق | accountant, owner | tenant | **yes** (the G-12 transfer machinery extended — the clearing leg posts through the ONE engine; the in-transit account a purpose-mapped CoA slot) |
+| `treasury.card_reconciliation.manage` | Manage the card/gateway settlement reconciliation surfaces — the batches reconciled to receipts and card charges (T-09/T-10, PHASE-053) / إدارة تسوية البطاقات والبوابات: مطابقة الدفعات مع المقبوضات ومصروفات البطاقات | accountant, owner | tenant | no (the reconciliation surfaces read the split allocments + the statement lines; the live gateway event ingestion stays 056's) |
+| `treasury.custody.manage` | Manage the employee custody/advance documents and their settlement against expenses (T-11, PHASE-053) / إدارة مستندات عهد وسلف الموظفين وتسويتها مقابل المصروفات | accountant, owner | tenant | no (the settlement posts through the claims engine; the ceiling law — settled never exceeds issued — is the floor's own) |
+| `treasury.employee_spend.manage` | Manage the employee-spend family — travel requests and advances, per-diem policies, mileage rates, corporate cards (L1-07/08/09, PHASE-053) / إدارة إنفاق الموظفين: طلبات السفر وسلفها وسياسات البدلات وأجور الميل وبطاقات الشركة | accountant, owner | tenant | no (the rate registers are audited tenant DATA with documented sources — BR-055: no fabricated rates; the per-diem settlement's variance handling rides the 038 pattern) |
 
 ### 3.5 `inventory` (PHASE-010)
 

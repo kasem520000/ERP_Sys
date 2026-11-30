@@ -260,7 +260,7 @@ export class WorkflowController {
       throw new WorkflowInputInvalidError({
         field: "entity",
         reason:
-          "the timeline's entity must be one of the bound registry (manual_journal · purchase_order · change_order · duty_drawback_claim)",
+          "the timeline's entity must be one of the bound registry (manual_journal · purchase_order · change_order · duty_drawback_claim · fx_revaluation_run · partner_netting_document · intercompany_voucher)",
       });
     }
     const document = UUID.parse(documentId ?? "");

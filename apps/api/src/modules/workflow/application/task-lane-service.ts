@@ -247,7 +247,10 @@ async function tenantHasTasksPlane(): Promise<boolean> {
   return (rows.rows as unknown as unknown[]).length > 0;
 }
 
-/** The doc detail path (the engine's own routing law — the local copy). */
+/** The doc detail path (the engine's own routing law — the local copy;
+ *  the three treasury documents' surfaces land with their W-54/W-56/
+ *  W-57 engine waves — the interim path is the module root, never a
+ *  fabricated deep link). */
 function docDetailPath(triggerEntity: string, documentId: string): string {
   switch (triggerEntity) {
     case "manual_journal":
@@ -258,6 +261,12 @@ function docDetailPath(triggerEntity: string, documentId: string): string {
       return `/projects/contracting?doc=${documentId}`;
     case "duty_drawback_claim":
       return `/trade/drawbacks?doc=${documentId}`;
+    case "fx_revaluation_run":
+      return `/accounting?doc=${documentId}`;
+    case "partner_netting_document":
+      return `/accounting?doc=${documentId}`;
+    case "intercompany_voucher":
+      return `/consolidation?doc=${documentId}`;
     default:
       return `/`;
   }

@@ -94,6 +94,12 @@ const SEED_PATHS = [
   // the same lesson carried forward (the spec's copy extends in the
   // SAME change).
   join(process.cwd(), "migrations", "0130_approval_policies_bridge.sql"), // PHASE-052 the nine workflow keys (357 → 366)
+  // PHASE-053 (CR-23 — Accounting Depth & Treasury, W-52, 2026-11-30 —
+  // the owner's approval dispatch §1a, the ruling (ب)): 0142 §1 seeds
+  // the FOURTEEN depth keys and joins both lists together (matrix
+  // §3.1/§3.4, 366 → 380) — the same lesson carried forward (the
+  // spec's copy extends in the SAME change).
+  join(process.cwd(), "migrations", "0142_treasury_grants.sql"), // PHASE-053 the fourteen depth keys (366 → 380)
 ] as const;
 
 const matrixMarkdown = readFileSync(MATRIX_PATH, "utf8");

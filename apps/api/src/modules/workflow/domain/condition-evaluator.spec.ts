@@ -26,13 +26,16 @@ const ctx = (overrides: Partial<WorkflowDocumentContext> = {}): WorkflowDocument
   ...overrides,
 });
 
-describe("the closed trigger registry (D-05 — the ruling (ج))", () => {
-  it("exactly the FOUR exemplar surfaces, frozen", () => {
+describe("the trigger registry (D-05 — the 052 ruling (ج), widened 4 → 7 at PHASE-053 W-52 by the owner's dated amendment, DR-053-01)", () => {
+  it("exactly the SEVEN governed surfaces, frozen", () => {
     expect(WORKFLOW_TRIGGER_ENTITIES).toEqual([
       "manual_journal",
       "purchase_order",
       "change_order",
       "duty_drawback_claim",
+      "fx_revaluation_run",
+      "partner_netting_document",
+      "intercompany_voucher",
     ]);
   });
 });

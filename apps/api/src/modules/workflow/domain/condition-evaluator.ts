@@ -44,21 +44,31 @@ import { WorkflowConditionInvalidError } from "./workflow-errors";
  * the condition BY PATH (the JSON-pointer shape `$.all[2].value`).
  */
 
-/** The closed trigger registry (D-05 — the owner's ruling (ج)): the
- * FOUR exemplar surfaces; widenings are dated additive migrations
- * (the 0127/0128 CHECK floors are this vocabulary's own structural
- * faces — the schema spec pins them member by member). */
+/** The trigger registry (D-05 — the 052 ruling (ج)'s closed four,
+ * WIDENED 4 → 7 at PHASE-053 W-52 by the owner's dated amendment —
+ * the ruling (ج) of the 053 approval dispatch 2026-11-30, recorded at
+ * §1a + DR-053-01): the four exemplar surfaces + the THREE
+ * approval-gated treasury documents; widenings are dated additive
+ * migrations (the 0127/0128 CHECK floors — widened at 0136, the
+ * DROP+ADD precedent's class — are this vocabulary's own structural
+ * faces; the schema spec pins them member by member). */
 export type WorkflowTriggerEntity =
   | "manual_journal"
   | "purchase_order"
   | "change_order"
-  | "duty_drawback_claim";
+  | "duty_drawback_claim"
+  | "fx_revaluation_run"
+  | "partner_netting_document"
+  | "intercompany_voucher";
 
 export const WORKFLOW_TRIGGER_ENTITIES: readonly WorkflowTriggerEntity[] = Object.freeze([
   "manual_journal",
   "purchase_order",
   "change_order",
   "duty_drawback_claim",
+  "fx_revaluation_run",
+  "partner_netting_document",
+  "intercompany_voucher",
 ]);
 
 /** The document context the evaluator folds over (assembled ONCE per

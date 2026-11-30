@@ -14,8 +14,22 @@ import { WorkflowConditionInvalidError, WorkflowInputInvalidError } from "./work
  * fail-closed law (every malformed input the typed refusal).
  */
 
-const deriveEvent = (entity: "manual_journal" | "purchase_order" | "change_order" | "duty_drawback_claim") =>
-  entity === "manual_journal" || entity === "purchase_order" ? ("PENDING_APPROVAL" as const) : ("SUBMITTED" as const);
+// PHASE-053 W-52 (the owner's dated amendment, DR-053-01): the registry
+// widened 4 → 7 — the three treasury documents bind the journal-class
+// PENDING_APPROVAL submit transition (the vocabulary mapping law).
+const deriveEvent = (
+  entity:
+    | "manual_journal"
+    | "purchase_order"
+    | "change_order"
+    | "duty_drawback_claim"
+    | "fx_revaluation_run"
+    | "partner_netting_document"
+    | "intercompany_voucher",
+) =>
+  entity === "change_order" || entity === "duty_drawback_claim"
+    ? ("SUBMITTED" as const)
+    : ("PENDING_APPROVAL" as const);
 
 function step(overrides: Partial<DefinitionInput["steps"][number]> = {}): DefinitionInput["steps"][number] {
   return {

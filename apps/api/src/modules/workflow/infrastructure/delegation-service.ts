@@ -35,12 +35,19 @@ import * as store from "./workflow.store";
  */
 
 /** The trigger entity → its owning module (the MODULE scope's map —
- *  the four exemplar surfaces' own homes). */
+ *  the seven governed surfaces' own homes; the three treasury
+ *  documents widened in at PHASE-053 W-52 by the owner's dated
+ *  amendment, DR-053-01 — the revaluation runs and the netting
+ *  documents are accounting-plane, the intercompany vouchers the
+ *  consolidation plane's own module home). */
 const TRIGGER_ENTITY_MODULE: Record<string, string> = {
   manual_journal: "accounting",
   purchase_order: "purchasing",
   change_order: "crm",
   duty_drawback_claim: "trade",
+  fx_revaluation_run: "accounting",
+  partner_netting_document: "accounting",
+  intercompany_voucher: "consolidation",
 };
 
 export type DelegationScopeKind = "ALL" | "MODULE" | "ENTITY";

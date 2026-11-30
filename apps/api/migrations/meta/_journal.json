@@ -917,6 +917,83 @@
       "when": 1799985600000,
       "tag": "0131_workflow_notifications_category",
       "breakpoints": true
+    },
+    {
+      "idx": 131,
+      "version": "7",
+      "when": 1800072000000,
+      "tag": "0132_analytic_dimensions",
+      "breakpoints": true
+    },
+    {
+      "idx": 132,
+      "version": "7",
+      "when": 1800158400000,
+      "tag": "0133_cost_center_hierarchies",
+      "breakpoints": true
+    },
+    {
+      "idx": 133,
+      "version": "7",
+      "when": 1800244800000,
+      "tag": "0134_fx_revaluation",
+      "breakpoints": true
+    },
+    {
+      "idx": 134,
+      "version": "7",
+      "when": 1800331200000,
+      "tag": "0135_partner_netting",
+      "breakpoints": true
+    },
+    {
+      "idx": 135,
+      "version": "7",
+      "when": 1800417600000,
+      "tag": "0136_intercompany_vouchers",
+      "breakpoints": true
+    },
+    {
+      "idx": 136,
+      "version": "7",
+      "when": 1800504000000,
+      "tag": "0137_treasury_registers",
+      "breakpoints": true
+    },
+    {
+      "idx": 137,
+      "version": "7",
+      "when": 1800590400000,
+      "tag": "0138_cash_flow_forecasts",
+      "breakpoints": true
+    },
+    {
+      "idx": 138,
+      "version": "7",
+      "when": 1800676800000,
+      "tag": "0139_cash_accounts_banking",
+      "breakpoints": true
+    },
+    {
+      "idx": 139,
+      "version": "7",
+      "when": 1800763200000,
+      "tag": "0140_employee_spend",
+      "breakpoints": true
+    },
+    {
+      "idx": 140,
+      "version": "7",
+      "when": 1800849600000,
+      "tag": "0141_dualbook_ic_trade",
+      "breakpoints": true
+    },
+    {
+      "idx": 141,
+      "version": "7",
+      "when": 1800936000000,
+      "tag": "0142_treasury_grants",
+      "breakpoints": true
     }
   ],
   "version": "7"

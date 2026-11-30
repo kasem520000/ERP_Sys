@@ -255,6 +255,20 @@ const PERMISSION_SEED_MIGRATIONS: readonly string[] = [
   // (workflow.history.view — the timeline read plane); the
   // operational keys stay owner-only.
   "apps/api/migrations/0130_approval_policies_bridge.sql",
+  // PHASE-053 (CR-23 — Accounting Depth & Treasury, the W-52 foundation
+  // wave, 2026-11-30 — the owner's approval dispatch §1a, the ruling
+  // (ب)): 0142 §1 seeds the FOURTEEN depth keys (matrix §3.1/§3.4;
+  // 366 → 380 — the accounting six: dimensions.manage ·
+  // revaluation.run · netting.manage · intercompany.manage ·
+  // segments.view · periods.compare; the treasury eight:
+  // forecasts.manage · position.view · guarantees.manage ·
+  // vaults.manage · transfers.clearing · card_reconciliation.manage ·
+  // custody.manage · employee_spend.manage). Role grants: the owner
+  // template holds all fourteen; the accountant the finance-plane
+  // fourteen (the accountant is these surfaces' daily user — the
+  // existing treasury.fx_revaluation.run precedent's own class); the
+  // viewer the two pure-read keys (segments.view + position.view).
+  "apps/api/migrations/0142_treasury_grants.sql",
 ];
 
 export async function main(): Promise<void> {

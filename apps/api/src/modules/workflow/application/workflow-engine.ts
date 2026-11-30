@@ -97,13 +97,18 @@ async function tenantHasWorkflowEngine(): Promise<boolean> {
 
 /** The per-entity submit-transition status (the vocabulary mapping
  * law — D-05: each doc type's OWN submit-transition status, never a
- * parallel vocabulary). */
+ * parallel vocabulary; the three treasury documents widened in at
+ * PHASE-053 W-52 — DR-053-01 — bind the journal-class
+ * PENDING_APPROVAL). */
 export function submitTransitionStatusFor(
   triggerEntity: WorkflowTriggerEntity,
 ): "PENDING_APPROVAL" | "SUBMITTED" {
   switch (triggerEntity) {
     case "manual_journal":
     case "purchase_order":
+    case "fx_revaluation_run":
+    case "partner_netting_document":
+    case "intercompany_voucher":
       return "PENDING_APPROVAL";
     case "change_order":
     case "duty_drawback_claim":
@@ -281,6 +286,102 @@ export async function readDocumentFacts(
         native: { claimNo: row.claimNo, currency: row.currency, status: row.status },
       };
     }
+    // PHASE-053 W-52 (the owner's dated amendment, DR-053-01): the
+    // three approval-gated treasury documents' own reads — the runs'
+    // figure is the lines' NET unrealized (Σ direction-signed), the
+    // netting document's the applied net in base, the voucher's its
+    // own base magnitude.
+    case "fx_revaluation_run": {
+      const rows = await tx.execute(sql`
+        SELECT r.run_no AS "runNo", r.status, r.created_by AS "createdBy",
+               r.run_date AS "runDate",
+               COALESCE((SELECT SUM(CASE l.unrealized_direction
+                                    WHEN 'DEBIT' THEN l.unrealized_base
+                                    ELSE -l.unrealized_base END)
+                         FROM fx_revaluation_lines l
+                         WHERE l.run_id = r.id AND l.tenant_id = r.tenant_id), 0)::text AS amount
+        FROM fx_revaluation_runs r
+        WHERE r.id = ${documentId}
+        LIMIT 1
+      `);
+      const row = (rows.rows as unknown as {
+        runNo: string; status: string; createdBy: string | null; runDate: string; amount: string;
+      }[])[0];
+      if (row === undefined) {
+        throw new WorkflowInputInvalidError({
+          field: "documentId",
+          reason: `fx revaluation run ${documentId} not found (the chain trigger needs the document's own row)`,
+        });
+      }
+      return {
+        docNo: row.runNo,
+        amountBase: toCanonical4dp(row.amount),
+        currency: "BASE",
+        status: row.status,
+        createdBy: row.createdBy,
+        native: { runNo: row.runNo, runDate: row.runDate, status: row.status },
+      };
+    }
+    case "partner_netting_document": {
+      const rows = await tx.execute(sql`
+        SELECT n.doc_no AS "docNo", n.currency_code AS currency, n.status,
+               n.created_by AS "createdBy", n.entry_date AS "entryDate",
+               (n.ar_applied * COALESCE(n.exchange_rate, 1))::text AS amount_base,
+               n.ar_applied::text AS "arApplied"
+        FROM partner_netting_documents n
+        WHERE n.id = ${documentId}
+        LIMIT 1
+      `);
+      const row = (rows.rows as unknown as {
+        docNo: string; currency: string; status: string; createdBy: string | null;
+        entryDate: string; amount_base: string; arApplied: string;
+      }[])[0];
+      if (row === undefined) {
+        throw new WorkflowInputInvalidError({
+          field: "documentId",
+          reason: `partner netting document ${documentId} not found (the chain trigger needs the document's own row)`,
+        });
+      }
+      return {
+        docNo: row.docNo,
+        amountBase: toCanonical4dp(row.amount_base),
+        currency: row.currency,
+        status: row.status,
+        createdBy: row.createdBy,
+        native: { docNo: row.docNo, entryDate: row.entryDate, arApplied: row.arApplied, status: row.status },
+      };
+    }
+    case "intercompany_voucher": {
+      const rows = await tx.execute(sql`
+        SELECT v.voucher_no AS "voucherNo", v.currency_code AS currency, v.status,
+               v.created_by AS "createdBy", v.entry_date AS "entryDate",
+               v.amount_base::text AS "amountBase", v.counterparty_tenant_id AS "counterpartyTenantId"
+        FROM intercompany_vouchers v
+        WHERE v.id = ${documentId}
+        LIMIT 1
+      `);
+      const row = (rows.rows as unknown as {
+        voucherNo: string; currency: string; status: string; createdBy: string | null;
+        entryDate: string; amountBase: string; counterpartyTenantId: string;
+      }[])[0];
+      if (row === undefined) {
+        throw new WorkflowInputInvalidError({
+          field: "documentId",
+          reason: `intercompany voucher ${documentId} not found (the chain trigger needs the document's own row)`,
+        });
+      }
+      return {
+        docNo: row.voucherNo,
+        amountBase: toCanonical4dp(row.amountBase),
+        currency: row.currency,
+        status: row.status,
+        createdBy: row.createdBy,
+        native: {
+          voucherNo: row.voucherNo, entryDate: row.entryDate,
+          counterpartyTenantId: row.counterpartyTenantId, status: row.status,
+        },
+      };
+    }
   }
 }
 
@@ -452,6 +553,9 @@ const DOC_LABELS: Record<WorkflowTriggerEntity, { en: string; ar: string }> = {
   purchase_order: { en: "Purchase order", ar: "أمر شراء" },
   change_order: { en: "Change order", ar: "أمر تغيير" },
   duty_drawback_claim: { en: "Duty drawback claim", ar: "طلب استرداد رسوم" },
+  fx_revaluation_run: { en: "FX revaluation run", ar: "دورة إعادة تقييم عملات" },
+  partner_netting_document: { en: "Partner netting document", ar: "مستند مقاصة ذمم" },
+  intercompany_voucher: { en: "Intercompany voucher", ar: "إيصال بين الشركات" },
 };
 
 function docDetailPath(triggerEntity: WorkflowTriggerEntity, documentId: string): string {
@@ -464,6 +568,15 @@ function docDetailPath(triggerEntity: WorkflowTriggerEntity, documentId: string)
       return `/projects/contracting?doc=${documentId}`;
     case "duty_drawback_claim":
       return `/trade/drawbacks?doc=${documentId}`;
+    // PHASE-053 W-52 (DR-053-01): the three treasury documents'
+    // surfaces land with their W-54/W-56/W-57 engine waves — the
+    // interim path is the module root, never a fabricated deep link.
+    case "fx_revaluation_run":
+      return `/accounting?doc=${documentId}`;
+    case "partner_netting_document":
+      return `/accounting?doc=${documentId}`;
+    case "intercompany_voucher":
+      return `/consolidation?doc=${documentId}`;
   }
 }
 

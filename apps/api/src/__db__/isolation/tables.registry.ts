@@ -670,6 +670,49 @@ export const TENANT_TABLES_REGISTRY: readonly RegisteredTenantTable[] = [
   { table: "workflow_step_instances" },
   { table: "delegations" },
   { table: "escalation_events" },
+  // PHASE-053 (CR-23 — Accounting Depth & Treasury; migrations
+  // 0132–0142; the W-52 foundation wave, 2026-11-30 — the owner's
+  // approval dispatch §1a): the depth cluster — TWENTY-TWO tables:
+  // analytic_dimension_definitions (the audited configuration
+  // register — deactivation via the status flag) ·
+  // cost_center_hierarchies (the DERIVED closure cache — DELETE
+  // granted, the rebuild's stale-pair removal; the
+  // entitlements/hs_code_registry precedent) · fx_revaluation_runs /
+  // fx_revaluation_lines / fx_hedge_contracts (G-68's register —
+  // S/I/U only) · partner_netting_documents /
+  // partner_netting_applications (G-69's register) ·
+  // intercompany_vouchers / intercompany_voucher_legs (G-70's
+  // register — the legs are TENANT-LOCAL rows; the cross-tenant
+  // attack test's own substrate) · bank_guarantees · vault_registers
+  // · vault_transactions · custody_documents ·
+  // cash_flow_forecasts / cash_flow_forecast_lines (the
+  // working-document class — DELETE granted, the DRAFT cleanup) ·
+  // split_payment_allocments · travel_requests · per_diem_policies ·
+  // mileage_rates · corporate_cards · accounting_books ·
+  // ic_trade_links (the per-side rows, zero cross-tenant writes).
+  // The auto-generated A-suite extends by +132.
+  { table: "analytic_dimension_definitions" },
+  { table: "cost_center_hierarchies", deleteGranted: true },
+  { table: "fx_revaluation_runs" },
+  { table: "fx_revaluation_lines" },
+  { table: "fx_hedge_contracts" },
+  { table: "partner_netting_documents" },
+  { table: "partner_netting_applications" },
+  { table: "intercompany_vouchers" },
+  { table: "intercompany_voucher_legs" },
+  { table: "bank_guarantees" },
+  { table: "vault_registers" },
+  { table: "vault_transactions" },
+  { table: "custody_documents" },
+  { table: "cash_flow_forecasts", deleteGranted: true },
+  { table: "cash_flow_forecast_lines", deleteGranted: true },
+  { table: "split_payment_allocments" },
+  { table: "travel_requests" },
+  { table: "per_diem_policies" },
+  { table: "mileage_rates" },
+  { table: "corporate_cards" },
+  { table: "accounting_books" },
+  { table: "ic_trade_links" },
 ];
 
 export const TENANT_TABLE_NAMES: readonly string[] = TENANT_TABLES_REGISTRY.map(

@@ -499,6 +499,12 @@ export const accounts = pgTable(
     isPostable: boolean("is_postable").notNull().default(false),
     currencyCode: varchar("currency_code", { length: 3 }),
     status: text("status").notNull().default("ACTIVE"),
+    // PHASE-053 (W-52, migration 0132; A-01/D-05): the per-account
+    // dimension-completeness configuration — the array of dimension
+    // codes the posting engine's INV-038 check enforces on this
+    // account's lines at posting (the budget-availability option rides
+    // the budgeting engine's own reads, never this column).
+    requiredDimensions: jsonb("required_dimensions").notNull().default(sql`'[]'::jsonb`),
   },
   (table) => [
     index("ix_accounts_tenant_parent").on(table.tenantId, table.parentId),
@@ -1392,6 +1398,13 @@ export const journalEntries = pgTable(
     postReason: text("post_reason"),
     postedAt: timestamp("posted_at", { withTimezone: true, mode: "string" }).notNull().defaultNow(),
     postedBy: uuid("posted_by"),
+    // PHASE-053 (W-52, migration 0141; R-02/D-14 — the ruling (د)):
+    // the dual-book tag — NULL = the IFRS substrate (no tenant act
+    // needed to see IFRS statements); 'ZAKAT' tags the Zakat book's
+    // reconciling adjustments (tenant-authored adjusting journals
+    // ONLY — the ADJUSTING-ONLY floor at the SQL side refuses every
+    // operational posting source; never auto-created).
+    book: text("book"),
   },
   (table) => [
     index("ix_journal_entries_tenant_date").on(table.tenantId, table.entryDate),
@@ -1423,6 +1436,18 @@ export const journalLines = pgTable(
     costCenterId: uuid("cost_center_id"),
     taxCodeId: uuid("tax_code_id"),
     projectId: uuid("project_id"),
+    // PHASE-053 (W-52, migration 0132; A-01/D-05): the FOUR platform
+    // hot dimension slots — dedicated indexed uuid columns (the
+    // DEPARTMENT/REGION/CHANNEL definition-bound value registries +
+    // the EMPLOYEE slot on the employees registry) — plus the
+    // `dimensions` jsonb bag for every tenant-defined BAG dimension
+    // ({definitionCode: valueId}). Additive nullable columns only; the
+    // EXPLAIN budgets on the hot indexes are W-65's proof arms.
+    departmentId: uuid("department_id"),
+    regionId: uuid("region_id"),
+    channelId: uuid("channel_id"),
+    employeeId: uuid("employee_id"),
+    dimensions: jsonb("dimensions"),
     memo: text("memo"),
     memoAr: text("memo_ar"),
   },
@@ -1431,6 +1456,10 @@ export const journalLines = pgTable(
     index("ix_journal_lines_tenant_account").on(table.tenantId, table.accountId),
     index("ix_journal_lines_tenant_partner").on(table.tenantId, table.partnerId),
     index("ix_journal_lines_tenant_project").on(table.tenantId, table.projectId),
+    index("ix_journal_lines_tenant_department").on(table.tenantId, table.departmentId),
+    index("ix_journal_lines_tenant_region").on(table.tenantId, table.regionId),
+    index("ix_journal_lines_tenant_channel").on(table.tenantId, table.channelId),
+    index("ix_journal_lines_tenant_employee").on(table.tenantId, table.employeeId),
     uniqueIndex("uq_journal_lines_entry_line").on(table.journalEntryId, table.lineNo),
   ],
 );
@@ -1507,6 +1536,15 @@ export const cashAccounts = pgTable(
     closedAt: timestamp("closed_at", { withTimezone: true, mode: "string" }),
     closedBy: uuid("closed_by"),
     closeReason: text("close_reason"),
+    // PHASE-053 (W-52, migration 0139; T-04): the banking-details
+    // family — IBAN / SWIFT / bank / branch / account number (all
+    // nullable: a petty-cash box carries none; the shapes CHECKed at
+    // the SQL side — the ISO-13616 and BIC floors).
+    iban: text("iban"),
+    swift: text("swift"),
+    bankName: text("bank_name"),
+    branchName: text("branch_name"),
+    bankAccountNo: text("bank_account_no"),
   },
   (table) => [
     uniqueIndex("uq_cash_accounts_tenant_account").on(table.tenantId, table.accountId),
@@ -12377,5 +12415,798 @@ export const escalationEvents = pgTable(
       table.dueDate,
     ),
     index("ix_escalation_events_tenant_step").on(table.tenantId, table.stepInstanceId),
+  ],
+);
+
+// ---------------------------------------------------------------------------
+// PHASE-053 — Accounting Depth & Treasury (CR-23; migrations 0132–0142;
+// the W-52 foundation wave, 2026-11-30 — the owner's approval dispatch
+// §1a): the analytic dimensions + the journal_lines hot-slot extension
+// (A-01) · the cost-center closure (A-02) · the FX revaluation engine
+// (A-03, G-68) · the partner netting (A-09, G-69) · the intercompany
+// vouchers + legs (A-10, G-70) + the IC trade links (R-07) · the
+// treasury registers (guarantees/vaults/custody) · the cash-flow
+// forecasts · the split-payment allocments · the employee-spend family
+// (L1-07/08/09) · the dual-book layer (R-02 — the ruling (د)).
+// ---------------------------------------------------------------------------
+
+/** PHASE-053 (T-01, migration 0132; A-01/D-05): the tenant-defined
+ * analytic dimension register — the HOT/BAG kind (the four platform
+ * hot slots vs the jsonb bag), the values registry list, the bilingual
+ * names. Deactivation via the status flag, never deletion. Evidence
+ * discipline: no DELETE. */
+export const analyticDimensionDefinitions = pgTable(
+  "analytic_dimension_definitions",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    updatedBy: uuid("updated_by"),
+    code: text("code").notNull(),
+    name: text("name").notNull(),
+    nameAr: text("name_ar").notNull(),
+    kind: text("kind").notNull(),
+    hotSlot: text("hot_slot"),
+    values: jsonb("values").notNull().default(sql`'[]'::jsonb`),
+    status: text("status").notNull().default("ACTIVE"),
+  },
+  (table) => [
+    uniqueIndex("uq_analytic_dimension_definitions_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_analytic_dimension_definitions_tenant_code").on(table.tenantId, table.code),
+    index("ix_analytic_dimension_definitions_tenant_kind").on(
+      table.tenantId,
+      table.kind,
+      table.status,
+    ),
+  ],
+);
+
+/** PHASE-053 (T-01, migration 0133; A-02/D-06): the cost-center
+ * transitive closure — the ancestor/descendant/depth pairs maintained
+ * on write over the existing parentId; the closure IS the materialized
+ * snapshot (no second table) the recursive rollup reads. DERIVED
+ * cache: DELETE granted (the rebuild's stale-pair removal). */
+export const costCenterHierarchies = pgTable(
+  "cost_center_hierarchies",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    ancestorId: uuid("ancestor_id").notNull(),
+    descendantId: uuid("descendant_id").notNull(),
+    depth: integer("depth").notNull(),
+  },
+  (table) => [
+    uniqueIndex("uq_cost_center_hierarchies_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_cost_center_hierarchies_pair").on(
+      table.tenantId,
+      table.ancestorId,
+      table.descendantId,
+    ),
+    index("ix_cost_center_hierarchies_tenant_descendant").on(
+      table.tenantId,
+      table.descendantId,
+      table.depth,
+    ),
+    index("ix_cost_center_hierarchies_tenant_ancestor").on(
+      table.tenantId,
+      table.ancestorId,
+      table.depth,
+    ),
+  ],
+);
+
+/** PHASE-053 (T-01, migration 0134; A-03/D-07, G-68): the per-period FX
+ * revaluation run register — approval-gated (the trigger registry
+ * member fx_revaluation_run), the journal through the golden rules,
+ * the auto-reversal pair in the next period; THE DEFAULT-OFF POLICY
+ * PRESERVED (the settings key fail-closed). Evidence discipline: no
+ * DELETE. */
+export const fxRevaluationRuns = pgTable(
+  "fx_revaluation_runs",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    updatedBy: uuid("updated_by"),
+    runNo: text("run_no").notNull(),
+    runDate: date("run_date").notNull(),
+    fiscalPeriodId: uuid("fiscal_period_id").notNull(),
+    reversalPeriodId: uuid("reversal_period_id"),
+    status: text("status").notNull().default("DRAFT"),
+    journalEntryId: uuid("journal_entry_id"),
+    reversalEntryId: uuid("reversal_entry_id"),
+    description: text("description"),
+    descriptionAr: text("description_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_fx_revaluation_runs_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_fx_revaluation_runs_tenant_no").on(table.tenantId, table.runNo),
+    uniqueIndex("uq_fx_revaluation_runs_tenant_period_live")
+      .on(table.tenantId, table.fiscalPeriodId)
+      .where(sql`${table.status} <> 'CANCELLED'`),
+    index("ix_fx_revaluation_runs_tenant_status_date").on(
+      table.tenantId,
+      table.status,
+      table.runDate,
+    ),
+  ],
+);
+
+/** PHASE-053 (T-01, migration 0134; A-03/D-07): the per-account ·
+ * per-currency unrealized figures — the balance, the period-end rate,
+ * the revalued balance, the net magnitude + direction, the signed
+ * hedge offset. Evidence discipline: no DELETE. */
+export const fxRevaluationLines = pgTable(
+  "fx_revaluation_lines",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    runId: uuid("run_id").notNull(),
+    accountId: uuid("account_id").notNull(),
+    currencyCode: varchar("currency_code", { length: 3 }).notNull(),
+    balanceBase: numeric("balance_base", { precision: 19, scale: 4 }).notNull(),
+    rate: numeric("rate", { precision: 19, scale: 8 }).notNull(),
+    revaluedBase: numeric("revalued_base", { precision: 19, scale: 4 }).notNull(),
+    unrealizedBase: numeric("unrealized_base", { precision: 19, scale: 4 }).notNull(),
+    unrealizedDirection: text("unrealized_direction").notNull(),
+    hedgeOffsetBase: numeric("hedge_offset_base", { precision: 19, scale: 4 })
+      .notNull()
+      .default("0"),
+  },
+  (table) => [
+    uniqueIndex("uq_fx_revaluation_lines_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_fx_revaluation_lines_run_account_currency").on(
+      table.tenantId,
+      table.runId,
+      table.accountId,
+      table.currencyCode,
+    ),
+    index("ix_fx_revaluation_lines_tenant_run").on(table.tenantId, table.runId),
+    index("ix_fx_revaluation_lines_tenant_account").on(
+      table.tenantId,
+      table.accountId,
+      table.currencyCode,
+    ),
+  ],
+);
+
+/** PHASE-053 (T-01, migration 0134; S-19/DF-55): the FX hedge positions
+ * — the notional, the contracted rate, the window, the LONG/SHORT
+ * direction — netting into the runs. Evidence discipline: no DELETE. */
+export const fxHedgeContracts = pgTable(
+  "fx_hedge_contracts",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    updatedBy: uuid("updated_by"),
+    contractNo: text("contract_no").notNull(),
+    currencyCode: varchar("currency_code", { length: 3 }).notNull(),
+    notionalAmount: numeric("notional_amount", { precision: 19, scale: 4 }).notNull(),
+    notionalBase: numeric("notional_base", { precision: 19, scale: 4 }).notNull(),
+    rate: numeric("rate", { precision: 19, scale: 8 }).notNull(),
+    direction: text("direction").notNull(),
+    startDate: date("start_date").notNull(),
+    maturityDate: date("maturity_date").notNull(),
+    counterparty: text("counterparty"),
+    status: text("status").notNull().default("ACTIVE"),
+    settledRunId: uuid("settled_run_id"),
+    note: text("note"),
+  },
+  (table) => [
+    uniqueIndex("uq_fx_hedge_contracts_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_fx_hedge_contracts_tenant_no").on(table.tenantId, table.contractNo),
+    index("ix_fx_hedge_contracts_tenant_currency_status").on(
+      table.tenantId,
+      table.currencyCode,
+      table.status,
+      table.maturityDate,
+    ),
+  ],
+);
+
+/** PHASE-053 (T-01, migration 0135; A-09/D-08, G-69): the AR/AP netting
+ * register for dual-role partners — approval-gated (the trigger
+ * registry member partner_netting_document), ONE currency per
+ * document, G-69's zero-sum floor AT POSTED. Evidence discipline: no
+ * DELETE. */
+export const partnerNettingDocuments = pgTable(
+  "partner_netting_documents",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    updatedBy: uuid("updated_by"),
+    docNo: text("doc_no").notNull(),
+    partnerId: uuid("partner_id").notNull(),
+    entryDate: date("entry_date").notNull(),
+    fiscalPeriodId: uuid("fiscal_period_id").notNull(),
+    currencyCode: varchar("currency_code", { length: 3 }).notNull(),
+    exchangeRate: numeric("exchange_rate", { precision: 19, scale: 8 }).notNull().default("1"),
+    status: text("status").notNull().default("DRAFT"),
+    arApplied: numeric("ar_applied", { precision: 19, scale: 4 }).notNull().default("0"),
+    apApplied: numeric("ap_applied", { precision: 19, scale: 4 }).notNull().default("0"),
+    journalEntryId: uuid("journal_entry_id"),
+    description: text("description"),
+    descriptionAr: text("description_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_partner_netting_documents_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_partner_netting_documents_tenant_no").on(table.tenantId, table.docNo),
+    index("ix_partner_netting_documents_tenant_partner_date").on(
+      table.tenantId,
+      table.partnerId,
+      table.entryDate,
+    ),
+    index("ix_partner_netting_documents_tenant_status").on(table.tenantId, table.status),
+  ],
+);
+
+/** PHASE-053 (T-01, migration 0135; A-09/D-08): the PAIRED subledger
+ * applications — the AR row and its AP counterpart share the pair key,
+ * one transaction, both sides; partial application supported (the
+ * remaining balances age on). Evidence discipline: no DELETE. */
+export const partnerNettingApplications = pgTable(
+  "partner_netting_applications",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    nettingDocId: uuid("netting_doc_id").notNull(),
+    side: text("side").notNull(),
+    sourceType: text("source_type").notNull(),
+    sourceId: uuid("source_id").notNull(),
+    appliedAmount: numeric("applied_amount", { precision: 19, scale: 4 }).notNull(),
+    appliedBase: numeric("applied_base", { precision: 19, scale: 4 }).notNull(),
+    exchangeRate: numeric("exchange_rate", { precision: 19, scale: 8 }).notNull().default("1"),
+    pairKey: uuid("pair_key").notNull(),
+  },
+  (table) => [
+    uniqueIndex("uq_partner_netting_applications_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_partner_netting_applications_doc_source").on(
+      table.tenantId,
+      table.nettingDocId,
+      table.side,
+      table.sourceType,
+      table.sourceId,
+    ),
+    index("ix_partner_netting_applications_tenant_doc_side").on(
+      table.tenantId,
+      table.nettingDocId,
+      table.side,
+    ),
+    index("ix_partner_netting_applications_tenant_source").on(
+      table.tenantId,
+      table.sourceType,
+      table.sourceId,
+    ),
+  ],
+);
+
+/** PHASE-053 (T-01, migration 0136; A-10/D-09, G-70): the intercompany
+ * pair register — the issuing tenant's coordination record with the
+ * counterparty reference and the shared correlation key; approval-gated
+ * (the trigger registry member intercompany_voucher); both legs post
+ * atomically at the pair CAS. Evidence discipline: no DELETE. */
+export const intercompanyVouchers = pgTable(
+  "intercompany_vouchers",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    updatedBy: uuid("updated_by"),
+    voucherNo: text("voucher_no").notNull(),
+    counterpartyTenantId: uuid("counterparty_tenant_id").notNull(),
+    correlationKey: uuid("correlation_key").notNull(),
+    entryDate: date("entry_date").notNull(),
+    fiscalPeriodId: uuid("fiscal_period_id").notNull(),
+    currencyCode: varchar("currency_code", { length: 3 }).notNull(),
+    exchangeRate: numeric("exchange_rate", { precision: 19, scale: 8 }).notNull().default("1"),
+    amount: numeric("amount", { precision: 19, scale: 4 }).notNull(),
+    amountBase: numeric("amount_base", { precision: 19, scale: 4 }).notNull(),
+    status: text("status").notNull().default("DRAFT"),
+    description: text("description"),
+    descriptionAr: text("description_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_intercompany_vouchers_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_intercompany_vouchers_tenant_no").on(table.tenantId, table.voucherNo),
+    index("ix_intercompany_vouchers_tenant_counterparty_date").on(
+      table.tenantId,
+      table.counterpartyTenantId,
+      table.entryDate,
+    ),
+    index("ix_intercompany_vouchers_tenant_correlation").on(
+      table.tenantId,
+      table.correlationKey,
+    ),
+  ],
+);
+
+/** PHASE-053 (T-01, migration 0136; A-10/D-09, G-70): the per-tenant
+ * intercompany legs — TENANT-LOCAL rows coordinated by the shared
+ * correlation key, mirrored and sign-inverted (IC AP on the issuer,
+ * IC AR on the counterparty); the voucher reference on the
+ * counterparty's leg is a BARE uuid — ZERO cross-tenant writes.
+ * Evidence discipline: no DELETE. */
+export const intercompanyVoucherLegs = pgTable(
+  "intercompany_voucher_legs",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    updatedBy: uuid("updated_by"),
+    correlationKey: uuid("correlation_key").notNull(),
+    voucherId: uuid("voucher_id").notNull(),
+    role: text("role").notNull(),
+    side: text("side").notNull(),
+    amount: numeric("amount", { precision: 19, scale: 4 }).notNull(),
+    amountBase: numeric("amount_base", { precision: 19, scale: 4 }).notNull(),
+    direction: text("direction").notNull(),
+    status: text("status").notNull().default("PENDING"),
+    journalEntryId: uuid("journal_entry_id"),
+  },
+  (table) => [
+    uniqueIndex("uq_intercompany_voucher_legs_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_intercompany_voucher_legs_tenant_pair_role").on(
+      table.tenantId,
+      table.correlationKey,
+      table.role,
+    ),
+    index("ix_intercompany_voucher_legs_tenant_correlation").on(
+      table.tenantId,
+      table.correlationKey,
+    ),
+    index("ix_intercompany_voucher_legs_tenant_status").on(table.tenantId, table.status),
+  ],
+);
+
+/** PHASE-053 (T-01, migration 0137; T-03/D-12): the bank guarantees —
+ * issue/expiry/margin tracking with the expiry alerts into the
+ * notifications system (the EIGHTH standing isolate sweep from W-60).
+ * Evidence discipline: no DELETE. */
+export const bankGuarantees = pgTable(
+  "bank_guarantees",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    updatedBy: uuid("updated_by"),
+    guaranteeNo: text("guarantee_no").notNull(),
+    kind: text("kind").notNull(),
+    beneficiary: text("beneficiary").notNull(),
+    issuerBank: text("issuer_bank").notNull(),
+    issueDate: date("issue_date").notNull(),
+    expiryDate: date("expiry_date").notNull(),
+    currencyCode: varchar("currency_code", { length: 3 }).notNull(),
+    exchangeRate: numeric("exchange_rate", { precision: 19, scale: 8 }).notNull().default("1"),
+    amount: numeric("amount", { precision: 19, scale: 4 }).notNull(),
+    marginAmount: numeric("margin_amount", { precision: 19, scale: 4 }).notNull().default("0"),
+    status: text("status").notNull().default("ACTIVE"),
+    releasedAt: timestamp("released_at", { withTimezone: true, mode: "string" }),
+    note: text("note"),
+    noteAr: text("note_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_bank_guarantees_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_bank_guarantees_tenant_no").on(table.tenantId, table.guaranteeNo),
+    index("ix_bank_guarantees_tenant_status_expiry").on(
+      table.tenantId,
+      table.status,
+      table.expiryDate,
+    ),
+  ],
+);
+
+/** PHASE-053 (T-01, migration 0137; T-07/D-12): the vault registers —
+ * the safes with custody assignment. Evidence discipline: no DELETE. */
+export const vaultRegisters = pgTable(
+  "vault_registers",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    updatedBy: uuid("updated_by"),
+    code: text("code").notNull(),
+    name: text("name").notNull(),
+    nameAr: text("name_ar").notNull(),
+    location: text("location"),
+    custodianEmployeeId: uuid("custodian_employee_id"),
+    status: text("status").notNull().default("ACTIVE"),
+    note: text("note"),
+  },
+  (table) => [
+    uniqueIndex("uq_vault_registers_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_vault_registers_tenant_code").on(table.tenantId, table.code),
+    index("ix_vault_registers_tenant_status").on(table.tenantId, table.status),
+  ],
+);
+
+/** PHASE-053 (T-01, migration 0137; T-08/D-12): the vault transactions —
+ * the multi-currency cash boxes' IN/OUT movements with the decimal
+ * discipline preserved; the movements ride the cash_movements source
+ * widening at W-60, never a parallel ledger. Evidence discipline: no
+ * DELETE. */
+export const vaultTransactions = pgTable(
+  "vault_transactions",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    vaultId: uuid("vault_id").notNull(),
+    direction: text("direction").notNull(),
+    amount: numeric("amount", { precision: 19, scale: 4 }).notNull(),
+    currencyCode: varchar("currency_code", { length: 3 }).notNull(),
+    exchangeRate: numeric("exchange_rate", { precision: 19, scale: 8 }).notNull().default("1"),
+    baseAmount: numeric("base_amount", { precision: 19, scale: 4 }).notNull(),
+    valueDate: date("value_date").notNull(),
+    sourceType: text("source_type").notNull(),
+    sourceId: uuid("source_id").notNull(),
+    memo: text("memo"),
+    memoAr: text("memo_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_vault_transactions_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_vault_transactions_source_side").on(
+      table.tenantId,
+      table.sourceType,
+      table.sourceId,
+      table.vaultId,
+      table.direction,
+    ),
+    index("ix_vault_transactions_tenant_vault_date").on(
+      table.tenantId,
+      table.vaultId,
+      table.valueDate,
+    ),
+    index("ix_vault_transactions_tenant_source").on(
+      table.tenantId,
+      table.sourceType,
+      table.sourceId,
+    ),
+  ],
+);
+
+/** PHASE-053 (T-01, migration 0137; T-11/D-12): the employee
+ * custody/advance documents — issued from treasury, settled against
+ * the expense documents; the travel advances ride the 038 pattern (the
+ * custody_kind TRAVEL_ADVANCE class). Evidence discipline: no DELETE. */
+export const custodyDocuments = pgTable(
+  "custody_documents",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    updatedBy: uuid("updated_by"),
+    docNo: text("doc_no").notNull(),
+    employeeId: uuid("employee_id").notNull(),
+    custodyKind: text("custody_kind").notNull().default("CUSTODY"),
+    issuedDate: date("issued_date").notNull(),
+    currencyCode: varchar("currency_code", { length: 3 }).notNull(),
+    exchangeRate: numeric("exchange_rate", { precision: 19, scale: 8 }).notNull().default("1"),
+    amount: numeric("amount", { precision: 19, scale: 4 }).notNull(),
+    settledAmount: numeric("settled_amount", { precision: 19, scale: 4 }).notNull().default("0"),
+    status: text("status").notNull().default("OPEN"),
+    journalEntryId: uuid("journal_entry_id"),
+    description: text("description"),
+    descriptionAr: text("description_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_custody_documents_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_custody_documents_tenant_no").on(table.tenantId, table.docNo),
+    index("ix_custody_documents_tenant_employee_date").on(
+      table.tenantId,
+      table.employeeId,
+      table.issuedDate,
+    ),
+    index("ix_custody_documents_tenant_status_kind").on(
+      table.tenantId,
+      table.status,
+      table.custodyKind,
+    ),
+  ],
+);
+
+/** PHASE-053 (T-01, migration 0138; A-08/D-11): the cash-flow forecast
+ * documents — assembled from the AR/AP aging, the recurring entries,
+ * and the budget schedules; a forecast never posts. Working-document
+ * class: DELETE granted (the DRAFT cleanup). */
+export const cashFlowForecasts = pgTable(
+  "cash_flow_forecasts",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    updatedBy: uuid("updated_by"),
+    name: text("name").notNull(),
+    nameAr: text("name_ar"),
+    asOf: date("as_of").notNull(),
+    horizonEnd: date("horizon_end").notNull(),
+    baseCurrency: varchar("base_currency", { length: 3 }).notNull(),
+    status: text("status").notNull().default("DRAFT"),
+    note: text("note"),
+  },
+  (table) => [
+    uniqueIndex("uq_cash_flow_forecasts_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_cash_flow_forecasts_tenant_name").on(table.tenantId, table.name),
+    index("ix_cash_flow_forecasts_tenant_as_of").on(table.tenantId, table.asOf, table.status),
+  ],
+);
+
+/** PHASE-053 (T-01, migration 0138; D-11): the forecast lines — the
+ * bucket-dated assembly substrate across the three feeds with the
+ * per-currency magnitudes. Working-document class: DELETE granted. */
+export const cashFlowForecastLines = pgTable(
+  "cash_flow_forecast_lines",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    forecastId: uuid("forecast_id").notNull(),
+    bucketDate: date("bucket_date").notNull(),
+    sourceKind: text("source_kind").notNull(),
+    sourceRef: text("source_ref"),
+    direction: text("direction").notNull(),
+    amount: numeric("amount", { precision: 19, scale: 4 }).notNull(),
+    currencyCode: varchar("currency_code", { length: 3 }).notNull(),
+    exchangeRate: numeric("exchange_rate", { precision: 19, scale: 8 }).notNull().default("1"),
+    baseAmount: numeric("base_amount", { precision: 19, scale: 4 }).notNull(),
+    note: text("note"),
+  },
+  (table) => [
+    uniqueIndex("uq_cash_flow_forecast_lines_id_tenant").on(table.id, table.tenantId),
+    index("ix_cash_flow_forecast_lines_tenant_forecast_date").on(
+      table.tenantId,
+      table.forecastId,
+      table.bucketDate,
+    ),
+    index("ix_cash_flow_forecast_lines_tenant_kind").on(table.tenantId, table.sourceKind),
+  ],
+);
+
+/** PHASE-053 (T-01, migration 0139; T-13): the split-payment allocments
+ * — the tender allocations across paying documents with the
+ * card/gateway reference the settlement statements reconcile by.
+ * Evidence discipline: no DELETE. */
+export const splitPaymentAllocments = pgTable(
+  "split_payment_allocments",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    sourceType: text("source_type").notNull(),
+    sourceId: uuid("source_id").notNull(),
+    tender: text("tender").notNull(),
+    cashAccountId: uuid("cash_account_id").notNull(),
+    amount: numeric("amount", { precision: 19, scale: 4 }).notNull(),
+    currencyCode: varchar("currency_code", { length: 3 }).notNull(),
+    exchangeRate: numeric("exchange_rate", { precision: 19, scale: 8 }).notNull().default("1"),
+    baseAmount: numeric("base_amount", { precision: 19, scale: 4 }).notNull(),
+    reference: text("reference"),
+    note: text("note"),
+  },
+  (table) => [
+    uniqueIndex("uq_split_payment_allocments_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_split_payment_allocments_doc_tender_account").on(
+      table.tenantId,
+      table.sourceType,
+      table.sourceId,
+      table.tender,
+      table.cashAccountId,
+    ),
+    index("ix_split_payment_allocments_tenant_source").on(
+      table.tenantId,
+      table.sourceType,
+      table.sourceId,
+    ),
+    index("ix_split_payment_allocments_tenant_tender_reference")
+      .on(table.tenantId, table.tender, table.reference)
+      .where(sql`${table.reference} IS NOT NULL`),
+  ],
+);
+
+/** PHASE-053 (T-01, migration 0140; L1-07/D-13): the travel requests —
+ * the trip with its dates and the BR-023 pre-approval (the bridged
+ * path, NOT a trigger-registry member), linked to the treasury-issued
+ * travel advances. Evidence discipline: no DELETE. */
+export const travelRequests = pgTable(
+  "travel_requests",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    updatedBy: uuid("updated_by"),
+    requestNo: text("request_no").notNull(),
+    employeeId: uuid("employee_id").notNull(),
+    destination: text("destination").notNull(),
+    destinationCountry: varchar("destination_country", { length: 2 }),
+    purpose: text("purpose").notNull(),
+    departureDate: date("departure_date").notNull(),
+    returnDate: date("return_date").notNull(),
+    estimatedAmount: numeric("estimated_amount", { precision: 19, scale: 4 }),
+    estimatedCurrency: varchar("estimated_currency", { length: 3 }),
+    status: text("status").notNull().default("DRAFT"),
+    advanceCustodyId: uuid("advance_custody_id"),
+    completedAt: timestamp("completed_at", { withTimezone: true, mode: "string" }),
+    note: text("note"),
+  },
+  (table) => [
+    uniqueIndex("uq_travel_requests_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_travel_requests_tenant_no").on(table.tenantId, table.requestNo),
+    index("ix_travel_requests_tenant_employee_status").on(
+      table.tenantId,
+      table.employeeId,
+      table.status,
+    ),
+    index("ix_travel_requests_tenant_window").on(
+      table.tenantId,
+      table.departureDate,
+      table.returnDate,
+    ),
+  ],
+);
+
+/** PHASE-053 (T-01, migration 0140; L1-07/D-13): the per-diem policies
+ * — destination × grade × day rates, TENANT DATA with documented
+ * sources (BR-055: no fabricated rates — an unresolvable rate is a
+ * typed refusal, fail-closed). Audited configuration: effective
+ * dating, never deletion. Evidence discipline: no DELETE. */
+export const perDiemPolicies = pgTable(
+  "per_diem_policies",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    updatedBy: uuid("updated_by"),
+    destinationCountry: varchar("destination_country", { length: 2 }).notNull(),
+    grade: text("grade").notNull(),
+    dailyRate: numeric("daily_rate", { precision: 19, scale: 4 }).notNull(),
+    currencyCode: varchar("currency_code", { length: 3 }).notNull(),
+    effectiveFrom: date("effective_from").notNull(),
+    effectiveTo: date("effective_to"),
+    sourceDocument: text("source_document").notNull(),
+    note: text("note"),
+  },
+  (table) => [
+    uniqueIndex("uq_per_diem_policies_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_per_diem_policies_tenant_axis").on(
+      table.tenantId,
+      table.destinationCountry,
+      table.grade,
+      table.effectiveFrom,
+    ),
+    index("ix_per_diem_policies_tenant_axis").on(
+      table.tenantId,
+      table.destinationCountry,
+      table.grade,
+      table.effectiveFrom,
+    ),
+  ],
+);
+
+/** PHASE-053 (T-01, migration 0140; L1-08/D-13): the mileage rates — the
+ * effective-dated per-kilometre register with the documented-source
+ * law. Evidence discipline: no DELETE. */
+export const mileageRates = pgTable(
+  "mileage_rates",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    updatedBy: uuid("updated_by"),
+    ratePerKm: numeric("rate_per_km", { precision: 19, scale: 4 }).notNull(),
+    currencyCode: varchar("currency_code", { length: 3 }).notNull(),
+    effectiveFrom: date("effective_from").notNull(),
+    effectiveTo: date("effective_to"),
+    vehicleKind: text("vehicle_kind"),
+    sourceDocument: text("source_document").notNull(),
+    note: text("note"),
+  },
+  (table) => [
+    uniqueIndex("uq_mileage_rates_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_mileage_rates_tenant_axis").on(
+      table.tenantId,
+      table.effectiveFrom,
+      table.vehicleKind,
+    ),
+    index("ix_mileage_rates_tenant_effective").on(table.tenantId, table.effectiveFrom),
+  ],
+);
+
+/** PHASE-053 (T-01, migration 0140; L1-09/D-13): the corporate-card
+ * register — the MASKED number only (never a full PAN — the PCI
+ * floor), the holder, the limit, the linked CARD-type cash account.
+ * Evidence discipline: no DELETE. */
+export const corporateCards = pgTable(
+  "corporate_cards",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    updatedBy: uuid("updated_by"),
+    cardNoMasked: text("card_no_masked").notNull(),
+    holderEmployeeId: uuid("holder_employee_id").notNull(),
+    issuerBank: text("issuer_bank").notNull(),
+    limitAmount: numeric("limit_amount", { precision: 19, scale: 4 }).notNull(),
+    currencyCode: varchar("currency_code", { length: 3 }).notNull(),
+    expiryMonth: text("expiry_month"),
+    cashAccountId: uuid("cash_account_id").notNull(),
+    status: text("status").notNull().default("ACTIVE"),
+    note: text("note"),
+  },
+  (table) => [
+    uniqueIndex("uq_corporate_cards_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_corporate_cards_tenant_masked").on(table.tenantId, table.cardNoMasked),
+    index("ix_corporate_cards_tenant_holder_status").on(
+      table.tenantId,
+      table.holderEmployeeId,
+      table.status,
+    ),
+  ],
+);
+
+/** PHASE-053 (T-01, migration 0141; R-02/D-14 — the ruling (د)): the
+ * accounting-books register — IFRS the default base (the NULL tag =
+ * the IFRS substrate), ZAKAT the alternate whose reconciling entries
+ * the tenant authors only. The two rows platform-seeded per tenant.
+ * Evidence discipline: no DELETE. */
+export const accountingBooks = pgTable(
+  "accounting_books",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    updatedBy: uuid("updated_by"),
+    code: text("code").notNull(),
+    name: text("name").notNull(),
+    nameAr: text("name_ar").notNull(),
+    isDefault: boolean("is_default").notNull().default(false),
+    status: text("status").notNull().default("ACTIVE"),
+    note: text("note"),
+  },
+  (table) => [
+    uniqueIndex("uq_accounting_books_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_accounting_books_tenant_code").on(table.tenantId, table.code),
+    uniqueIndex("uq_accounting_books_tenant_default")
+      .on(table.tenantId)
+      .where(sql`${table.isDefault}`),
+  ],
+);
+
+/** PHASE-053 (T-01, migration 0141; R-07/D-15): the intercompany trade
+ * links — the PO↔SO matched pairs with the shared correlation key,
+ * ONE ROW PER SIDE (tenant-local; zero cross-tenant writes); the
+ * tolerance rules are tenant DATA. Evidence discipline: no DELETE. */
+export const icTradeLinks = pgTable(
+  "ic_trade_links",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    updatedBy: uuid("updated_by"),
+    correlationKey: uuid("correlation_key").notNull(),
+    side: text("side").notNull(),
+    counterpartyTenantId: uuid("counterparty_tenant_id").notNull(),
+    soId: uuid("so_id"),
+    poId: uuid("po_id"),
+    quantity: numeric("quantity", { precision: 19, scale: 4 }).notNull(),
+    price: numeric("price", { precision: 19, scale: 8 }).notNull(),
+    currencyCode: varchar("currency_code", { length: 3 }).notNull(),
+    status: text("status").notNull().default("PROPOSED"),
+    note: text("note"),
+  },
+  (table) => [
+    uniqueIndex("uq_ic_trade_links_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_ic_trade_links_tenant_pair_side").on(
+      table.tenantId,
+      table.correlationKey,
+      table.side,
+    ),
+    uniqueIndex("uq_ic_trade_links_tenant_so")
+      .on(table.tenantId, table.soId)
+      .where(sql`${table.soId} IS NOT NULL`),
+    uniqueIndex("uq_ic_trade_links_tenant_po")
+      .on(table.tenantId, table.poId)
+      .where(sql`${table.poId} IS NOT NULL`),
+    index("ix_ic_trade_links_tenant_correlation").on(table.tenantId, table.correlationKey),
+    index("ix_ic_trade_links_tenant_status").on(table.tenantId, table.status),
   ],
 );
