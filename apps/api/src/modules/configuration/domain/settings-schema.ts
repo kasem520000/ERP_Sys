@@ -204,6 +204,24 @@ export const SETTINGS_REGISTRY: Readonly<Record<string, SettingDefinition>> = Ob
     description:
       "BR-036: optional unrealized FX revaluation run — default OFF; when ON, the dated run posts a self-reversing adjusting pair (G-19).",
   }),
+  // PHASE-053 (W-57 — T-08, A-10/D-09, G-70): the intercompany plane's
+  // tenant DATA — the partner map + the charge account (both fail-closed
+  // typed at the voucher's POST; the voucher register itself records and
+  // gates, the engine posts — the 0136 register's own law).
+  "accounting.ic_partner_map": Object.freeze({
+    key: "accounting.ic_partner_map",
+    schema: z.record(z.string().uuid(), z.string().uuid()),
+    default: {},
+    description:
+      "PHASE-053 (W-57, D-09): the intercompany partner map — counterparty tenant id → this tenant's own partner record for that entity (the partner the IC control lines stamp, INV-009). Fail-closed typed IC_PARTNER_UNMAPPED at the voucher's POST when the counterparty is absent from the map.",
+  }),
+  "accounting.ic_charge_account": Object.freeze({
+    key: "accounting.ic_charge_account",
+    schema: z.string().uuid().or(z.literal("")),
+    default: "",
+    description:
+      "PHASE-053 (W-57, D-09): this tenant's own allocation account for intercompany voucher legs — the charged side's allocation DR balances its IC AP control; the charging side's allocation CR balances its IC AR control. The empty string is the UNSET sentinel (fail-closed typed IC_CHARGE_ACCOUNT_UNMAPPED at the voucher's POST; never a fallback account).",
+  }),
   // PHASE-008 treasury keys (§2.4/§2.6/§2.7 defaults per BUSINESS_RULES §8).
   // Canonical decimal strings (ADR-0009) — never JS numbers.
   "treasury.petty_cash.single_tx_limit": Object.freeze({

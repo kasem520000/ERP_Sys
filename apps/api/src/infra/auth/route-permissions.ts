@@ -837,6 +837,50 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/accounting/netting/documents/:id/cancel",
     permission: "accounting.netting.manage",
   },
+  // PHASE-053 (W-57 — T-08, dated 2026-12-03): the intercompany voucher
+  // family — the document lifecycle's eight routes, all on the
+  // W-52-seeded accounting.intercompany.manage key (the 0142 §1
+  // grants; zero new keys, the drift stays 380 = 380).
+  {
+    method: "POST",
+    path: "/api/v1/accounting/intercompany/vouchers",
+    permission: "accounting.intercompany.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/accounting/intercompany/vouchers",
+    permission: "accounting.intercompany.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/accounting/intercompany/vouchers/:id",
+    permission: "accounting.intercompany.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/accounting/intercompany/vouchers/:id/submit",
+    permission: "accounting.intercompany.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/accounting/intercompany/vouchers/:id/approve",
+    permission: "accounting.intercompany.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/accounting/intercompany/vouchers/:id/reject",
+    permission: "accounting.intercompany.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/accounting/intercompany/vouchers/:id/post",
+    permission: "accounting.intercompany.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/accounting/intercompany/vouchers/:id/cancel",
+    permission: "accounting.intercompany.manage",
+  },
   {
     method: "GET",
     path: "/api/v1/accounting/numbering/assignments",

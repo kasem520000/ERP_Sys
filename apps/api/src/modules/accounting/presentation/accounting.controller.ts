@@ -37,6 +37,9 @@ import { SegmentStatementsService } from "../application/segment-statements.serv
 // PHASE-053 (W-56 — T-07): the partner netting service (the AR/AP offset
 // for dual-role partners — the paired applications + G-69 + the gate).
 import { PartnerNettingService } from "../application/partner-netting-service";
+// PHASE-053 (W-57 — T-08): the intercompany voucher service (the paired
+// per-tenant journals — G-70, zero cross-tenant writes, the pair CAS).
+import { IntercompanyVoucherService } from "../application/intercompany-voucher-service";
 import { ProjectCodeTakenError, ProjectNotFoundError } from "../domain/accounting-errors";
 import {
   attachValues,
@@ -231,6 +234,8 @@ export class AccountingController {
     @Inject(SegmentStatementsService) private readonly segmentStatements: SegmentStatementsService,
     // PHASE-053 (W-56 — T-07): the partner netting service.
     @Inject(PartnerNettingService) private readonly netting: PartnerNettingService,
+    // PHASE-053 (W-57 — T-08): the intercompany voucher service.
+    @Inject(IntercompanyVoucherService) private readonly intercompany: IntercompanyVoucherService,
   ) {}
 
   // -- CoA -------------------------------------------------------------------
@@ -1076,5 +1081,121 @@ export class AccountingController {
   async cancelNettingDocument(@Req() request: Request, @Param("id") id: string): Promise<unknown> {
     const identity = requireIdentity(request);
     return envelope(await this.netting.cancel(identity.userId, id));
+  }
+
+  // -- intercompany vouchers (PHASE-053 W-57 — T-08, A-10/D-09, G-70) ----
+
+  @Post("intercompany/vouchers")
+  @RequirePermissions("accounting.intercompany.manage")
+  @HttpCode(HttpStatus.OK)
+  async createIntercompanyVoucher(
+    @Req() request: Request,
+    @Body() body: unknown,
+  ): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const input = z
+      .object({
+        counterpartyTenantId: z.string().uuid(),
+        entryDate: DATE,
+        currencyCode: z.string().length(3).optional(),
+        exchangeRate: z.string().regex(/^\d{1,12}(\.\d{1,8})?$/).optional(),
+        amount: MONEY,
+        description: z.string().min(1).max(2000).nullish(),
+        descriptionAr: z.string().min(1).max(2000).nullish(),
+      })
+      .parse(body);
+    return envelope(
+      await this.intercompany.create(identity.userId, {
+        counterpartyTenantId: input.counterpartyTenantId,
+        entryDate: input.entryDate,
+        currencyCode: input.currencyCode?.toUpperCase(),
+        exchangeRate: input.exchangeRate,
+        amount: input.amount,
+        description: input.description ?? null,
+        descriptionAr: input.descriptionAr ?? null,
+      }),
+    );
+  }
+
+  @Get("intercompany/vouchers")
+  @RequirePermissions("accounting.intercompany.manage")
+  async listIntercompanyVouchers(
+    @Query("counterpartyTenantId") counterpartyTenantId?: string,
+    @Query("status") status?: string,
+  ): Promise<unknown> {
+    return envelope(
+      await this.intercompany.list({ counterpartyTenantId, status }),
+    );
+  }
+
+  @Get("intercompany/vouchers/:id")
+  @RequirePermissions("accounting.intercompany.manage")
+  async getIntercompanyVoucher(@Param("id") id: string): Promise<unknown> {
+    return envelope(await this.intercompany.get(id));
+  }
+
+  @Post("intercompany/vouchers/:id/submit")
+  @RequirePermissions("accounting.intercompany.manage")
+  @HttpCode(HttpStatus.OK)
+  async submitIntercompanyVoucher(
+    @Req() request: Request,
+    @Param("id") id: string,
+  ): Promise<unknown> {
+    const identity = requireIdentity(request);
+    return envelope(await this.intercompany.submit(identity.userId, id));
+  }
+
+  @Post("intercompany/vouchers/:id/approve")
+  @RequirePermissions("accounting.intercompany.manage")
+  @HttpCode(HttpStatus.OK)
+  async approveIntercompanyVoucher(
+    @Req() request: Request,
+    @Param("id") id: string,
+    @Body() body: unknown,
+  ): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const input = z.object({ comment: z.string().min(1).max(500).nullish() }).parse(body ?? {});
+    return envelope(await this.intercompany.approve(identity.userId, id, input.comment ?? null));
+  }
+
+  @Post("intercompany/vouchers/:id/reject")
+  @RequirePermissions("accounting.intercompany.manage")
+  @HttpCode(HttpStatus.OK)
+  async rejectIntercompanyVoucher(
+    @Req() request: Request,
+    @Param("id") id: string,
+    @Body() body: unknown,
+  ): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const input = z.object({ reason: z.string().min(3).max(500) }).parse(body);
+    return envelope(await this.intercompany.reject(identity.userId, id, input.reason));
+  }
+
+  /**
+   * THE PAIR POST: both legs in one platform-scope UoW coordinated by the
+   * pair record's CAS — the issuer's IC AP journal + the counterparty's
+   * IC AR journal, mirrored and sign-inverted (G-70), zero cross-tenant
+   * session writes.
+   */
+  @Post("intercompany/vouchers/:id/post")
+  @RequirePermissions("accounting.intercompany.manage")
+  @HttpCode(HttpStatus.OK)
+  async postIntercompanyVoucher(
+    @Req() request: Request,
+    @Param("id") id: string,
+  ): Promise<unknown> {
+    const identity = requireIdentity(request);
+    return envelope(await this.intercompany.post(identity.userId, id));
+  }
+
+  @Post("intercompany/vouchers/:id/cancel")
+  @RequirePermissions("accounting.intercompany.manage")
+  @HttpCode(HttpStatus.OK)
+  async cancelIntercompanyVoucher(
+    @Req() request: Request,
+    @Param("id") id: string,
+  ): Promise<unknown> {
+    const identity = requireIdentity(request);
+    return envelope(await this.intercompany.cancel(identity.userId, id));
   }
 }

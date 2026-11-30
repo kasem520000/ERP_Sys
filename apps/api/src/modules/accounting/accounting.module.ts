@@ -18,6 +18,7 @@ import { CostCenterHierarchyService } from "./application/cost-center-hierarchy.
 import { FxRevaluationService } from "./application/fx-revaluation-service";
 import { SegmentStatementsService } from "./application/segment-statements.service";
 import { PartnerNettingService } from "./application/partner-netting-service";
+import { IntercompanyVoucherService } from "./application/intercompany-voucher-service";
 import { AccountingController } from "./presentation/accounting.controller";
 import { JournalsController } from "./presentation/journals.controller";
 import { GlController } from "./presentation/gl.controller";
@@ -59,6 +60,7 @@ import { BUDGET_AVAILABILITY_PORT } from "./application/budget-availability-port
     FxRevaluationService,
     SegmentStatementsService,
     PartnerNettingService,
+    IntercompanyVoucherService,
   ],
   exports: [
     CoaService,
@@ -76,6 +78,7 @@ import { BUDGET_AVAILABILITY_PORT } from "./application/budget-availability-port
     FxRevaluationService,
     SegmentStatementsService,
     PartnerNettingService,
+    IntercompanyVoucherService,
   ],
 })
 export class AccountingModule {}

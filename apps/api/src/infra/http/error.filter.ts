@@ -432,6 +432,8 @@ import {
   FiscalYearNotFoundError,
   FxRunNotFoundError,
   FxRunStateError,
+  IcVoucherNotFoundError,
+  IcVoucherStateError,
   NettingNotFoundError,
   NettingStateError,
   GlAccountNotFoundError,
@@ -760,6 +762,9 @@ function domainStatus(error: DomainError): number {
     // PHASE-053 (W-56 — T-07): the netting document register — the same
     // A7 parity class.
     error instanceof NettingNotFoundError ||
+    // PHASE-053 (W-57 — T-08): the intercompany voucher register — the
+    // same A7 parity class.
+    error instanceof IcVoucherNotFoundError ||
     error instanceof FiscalYearNotFoundError ||
     error instanceof PeriodNotFoundError ||
     error instanceof JournalDraftNotFoundError ||
@@ -1109,6 +1114,11 @@ function domainStatus(error: DomainError): number {
   // PHASE-053 (W-56 — T-07): the netting document lifecycle's state
   // conflicts (409 — the same lifecycle class).
   if (error instanceof NettingStateError) {
+    return HttpStatus.CONFLICT;
+  }
+  // PHASE-053 (W-57 — T-08): the intercompany voucher lifecycle's state
+  // conflicts (409 — the same lifecycle class).
+  if (error instanceof IcVoucherStateError) {
     return HttpStatus.CONFLICT;
   }
   if (

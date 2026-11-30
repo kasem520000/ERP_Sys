@@ -411,6 +411,91 @@ export class NettingItemUnknownError extends DomainError {
   }
 }
 
+// -- intercompany vouchers (PHASE-053 W-57 — T-08, A-10/D-09, G-70) --------------
+
+/** Foreign/unknown intercompany voucher — the A7-parity typed 404
+ * (identical shape for unknown-vs-foreign ids, no existence
+ * disclosure). */
+export class IcVoucherNotFoundError extends DomainError {
+  constructor(id: string) {
+    super("IC_VOUCHER_NOT_FOUND", `intercompany voucher ${id} does not exist in this tenant`);
+  }
+}
+
+/** The lifecycle's state-machine conflicts (409 — the journal-class
+ * vocabulary DRAFT → PENDING_APPROVAL → APPROVED → POSTED, with
+ * CANCELLED the terminal side; the mid-chain shape returns the
+ * current row, never a refusal). */
+export class IcVoucherStateError extends DomainError {
+  constructor(details: { voucherId: string; from: string; to: string; reason?: string }) {
+    super(
+      "IC_VOUCHER_STATE_INVALID",
+      `intercompany voucher ${details.voucherId} cannot move ${details.from} → ${details.to}${details.reason ? `: ${details.reason}` : ""}`,
+      details,
+    );
+  }
+}
+
+/** G-70's surfaced refusal (the fold's typed mismatch — the broken law
+ * named, never a silent repair, never a fabricated balancing leg). */
+export class IcG70RefusedError extends DomainError {
+  constructor(details: { reason: string }) {
+    super("IC_G70_REFUSED", `${details.reason} — G-70 refuses`, details);
+  }
+}
+
+/** The counterparty is not resolvable through the issuer's own
+ * consolidation group registry (D-09: the counterparty resolution
+ * rides the existing multi-entity substrate — an ungrouped pair has
+ * no intercompany plane). */
+export class IcCounterpartyNotGroupedError extends DomainError {
+  constructor(details: { counterpartyTenantId: string }) {
+    super(
+      "IC_COUNTERPARTY_NOT_GROUPED",
+      `tenant ${details.counterpartyTenantId} is not an ACTIVE member of any of this tenant's ACTIVE consolidation groups — the intercompany pair requires a common group`,
+      details,
+    );
+  }
+}
+
+/** The tenant's intercompany partner map has no entry for the
+ * counterparty (fail-closed — the control lines need their partner
+ * stamp, INV-009; never a fabricated partner). */
+export class IcPartnerUnmappedError extends DomainError {
+  constructor(details: { tenantId: string; counterpartyTenantId: string }) {
+    super(
+      "IC_PARTNER_UNMAPPED",
+      `this tenant's accounting.ic_partner_map has no partner for counterparty tenant ${details.counterpartyTenantId} — the IC control lines need their partner stamp (INV-009)`,
+      details,
+    );
+  }
+}
+
+/** The tenant's intercompany charge account is unset or foreign
+ * (fail-closed — the voucher's non-control side balances against it;
+ * never a fallback account). */
+export class IcChargeAccountUnmappedError extends DomainError {
+  constructor(details: { tenantId: string }) {
+    super(
+      "IC_CHARGE_ACCOUNT_UNMAPPED",
+      `this tenant's accounting.ic_charge_account is unset or not one of its accounts — the voucher leg's allocation side needs it (fail-closed, no fallback)`,
+      details,
+    );
+  }
+}
+
+/** A leg already exists for the pair's role in this tenant (the 0136
+ * partial unique's typed face — one leg per role per pair). */
+export class IcLegConflictError extends DomainError {
+  constructor(details: { correlationKey: string; role: string }) {
+    super(
+      "IC_LEG_CONFLICT",
+      `a ${details.role} leg already exists for the intercompany pair ${details.correlationKey} in this tenant`,
+      details,
+    );
+  }
+}
+
 // -- numbering (T13) ------------------------------------------------------------
 
 export class NumberingFormatInvalidError extends DomainError {
