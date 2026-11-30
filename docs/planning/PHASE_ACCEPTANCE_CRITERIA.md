@@ -2919,6 +2919,61 @@ report contracts are W-64's (ALL PIN SITES TOGETHER)). NEXT: W-58 —
 The dual-book layer (item 17/R-02/D-14). NOT production approval —
 تسليم لا قبول.]**
 
+**[Dated 2026-12-03 (PHASE-053 W-58 THE DUAL-BOOK LAYER — item
+17/R-02/D-14 delivered, the wave's push under the standing order
+«عند الانتهاء من أي خطوة ادفعها إلى المستودع»: the engine floor
+(JournalSpec.book + the pure engine's (1b) DUAL-BOOK FLOOR — a
+book-tagged entry is a tenant-authored RECONCILING adjusting journal,
+the manual journal_entry source ONLY, every operational posting source
+refused BY NAME with the typed BOOK_TAG_INVALID; the 0141 CHECK the DB
+backstop; insertPostedEntry writes the tag; the engine spec 28 → 30)
++ THE DUAL REPORTING (the same-substrate law — the ONE statement
+machinery, never a parallel ledger: the BookClause on
+statementAccountWindow — IFRS the default: e.book IS NULL (the NULL
+tag IS the IFRS pillar, no tenant act needed); ZAKAT = the base + the
+book's reconciling entries — threaded through the trial balance /
+income statement (both windows + the YTD) / balance sheet / the
+segment statements (income, cash-flow, BOTH compare windows — the
+comparison never crosses bases) + THE BOOK PICKER at the edge (the
+book query param on the three statement routes — absent = IFRS,
+byte-identical to the pre-W-58 behavior until ZAKAT rows exist)) + the
+manual journal post path (the post input's ZAKAT literal — «قيود
+تسوية يكتبها المستأجر فقط، لا إنشاء تلقائي أبداً») + the register
+surfaces (books.store + the DualBookService — the picker's data
+source + THE BOOK-RECONCILIATION REPORT (the difference lines: the
+ZAKAT-tagged entries' lines with the per-account signed deltas; WHAT
+differs — the Zakat-base RULES are 054's own surface, the handoff
+recorded) + the two routes (1,268 → 1,270)) + THE PROVISIONING HOOK
+(books-canonical.ts — the two rows idempotent per (tenant, code), the
+0141 §1b seed the same canonical source, wired at the onboarding
+site's step 1f)): the dual-book arms GREEN — the dual-book DB spec
+5/5 over real PG16 through the REAL services: the register (the
+provisioning hook idempotent ×2; IFRS carries the default flag
+EXACTLY) · the ZAKAT reconciling entry (the manual journal posted
+WITH the tag lands ZAKAT-tagged, source journal_entry — the tenant's
+own authored adjustment) · the floors (the engine's typed
+BOOK_TAG_INVALID BEFORE the balance check; the 0141 adjusting-only
+CHECK's 23514 on the direct operational row) · the dual reporting
+(the IFRS trial balance EXCLUDES the zakat-only account's delta while
+the rent carries 1,000; the ZAKAT trial balance INCLUDES base +
+reconciling; the reconciliation report's difference lines name the
+deltas EXACTLY — the charge +300 DR, the cash −300 CR); the wave's
+battery (the evidence `audit-evidence/phase053-w58/`, same-session):
+the SEVEN standing isolates standalone FIRST (1·1 · 1·8 · 1·5 · 1·4 ·
+1·4 · 1·6 · 1·9 ALL GREEN) · the accounting family 16 · 162 · 0
+failed · typecheck 8/8 · lint 8/8 · depcruise clean (2,378 · 17,745)
+· the api unit battery 1,250/1,250 · THE 142-CHAIN FROM ZERO TWICE
+(both CHAIN_142_APPLIED → [check-rls] OK — 382 catalog tables →
+SCRATCH_STOPPED exit 0) · ROUTE_PERMISSIONS 1,270 · drift 380 = 380 ·
+docs:validate 34/34 · id-ledger 0 errors · i18n 7,748 = 7,748 ·
+manifests 13/13 — FOUR HONEST DISCLOSURES at the evidence README (the
+0141 seed's scope (the spec's fixture models a provisioned tenant —
+the hook's arms prove the hook) · the report's arithmetic (the
+JS-aggregated account deltas over the DB-computed lines) · the
+registry contract W-64 (ALL PIN SITES TOGETHER) · the web plane's
+picker UI W-63). NEXT: W-59 — Forecasts + position (T-09, D-11's
+three feeds). NOT production approval — تسليم لا قبول.]**
+
 ### PHASE-052 — Workflow & Approvals Engine (OPENED AT PLAN 2026-11-27 — the owner's review-framework law: the ledger opens with the plan and closes with the closure; every criterion carries its ARMS and its WAVES; the master plan `agent-ctx/PHASE-052-MASTER-PLAN.md` §3/§4 is the binding division; the launch dispatch's standing orders carried verbatim — «عند الانتهاء من أي خطوة ادفعها إلى المستودع» · «تسليم لا قبول»; the 051 completion report §5 handoff is the declared base — the change orders (048) and the duty drawback claims (051) the FIRST documents to bind multi-step chains; the reservations G-67 · INV-037 — NO BR reservation this phase — لا كتابة خارجها)
 
 1. **Migrations 0127–0130 (the honest slots — the phase doc's 0090…0093

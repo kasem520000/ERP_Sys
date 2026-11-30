@@ -1,37 +1,24 @@
 # Next Action
 
-> **Status:** LIVING DOCUMENT — updated at every phase completion · **Updated:** 2026-12-03 (PHASE-053 W-57 THE INTERCOMPANY VOUCHERS + THE IC TRADE delivered — acceptance #7 GREEN)
+> **Status:** LIVING DOCUMENT — updated at every phase completion · **Updated:** 2026-12-03 (PHASE-053 W-58 THE DUAL-BOOK LAYER delivered — the dual-book arms GREEN)
 
 ## The single next action
 
-**PHASE-053 W-58 — THE DUAL-BOOK LAYER (item 17/R-02/D-14)
-OPENS** on the W-57 delivery head (the owner's standing orders carried:
+**PHASE-053 W-59 — FORECASTS + POSITION (T-09, D-11's three feeds)
+OPENS** on the W-58 delivery head (the owner's standing orders carried:
 «عند الانتهاء من أي خطوة ادفعها إلى المستودع» — every completed step
 pushed at its own commit — and «تسليم لا قبول» — delivery, never
-acceptance): the `accounting_books` register + **the
-`journal_entries.book` tag** (the ZAKAT reconciling entries ONLY — the
-0141 CHECK floor: a book-tagged row is an adjusting journal by
-construction, source_type 'journal_entry' ONLY; never auto-created —
-the ruling (د)) + **the dual reporting** (each book's statement set
-from the SAME substrate — the book-tag filter over the ONE statement
-machinery; IFRS THE DEFAULT: the NULL tag IS the IFRS pillar, no
-tenant act needed) + **the book picker on the statement surfaces** +
-**the book-reconciliation report** (every difference line between the
-two bases); the Zakat-base rules' 054 handoff recorded (the
-declaration worksheet definitions — 054's own surface, never
-re-derived here); the future tenants' book rows land with the
-provisioning service's own hook (the 0141 seed covered the EXISTING
-tenants through the migration-plane gate). **Exit:** the dual-book
-arms green (the two books' statement sets render from the same
-substrate; the reconciliation report's difference lines exact; the
-operational-posting CHECK floor refused BY NAME).
+acceptance): the forecast document assembly (the AR/AP aging + the
+recurring entries + the budget schedules — D-11's three feeds) + the
+forecast lines + **the daily cash-position computation** (the
+per-account · per-currency figures over the posted + pending planes)
++ the position dashboard's data plane (the W-63 web face declared).
 
 The declared follow-ups carried at the wave map: the web plane W-63
 (the voucher UI + the IC-trade boards + the counterparty leg inbox +
-the book picker) · the report contracts W-64 (ALL PIN SITES TOGETHER)
-· the proof pack W-65 (the G-68/G-69/G-70 goldens with the MANDATORY
-failure packs — the cross-tenant attack's proof-pack arm) · the docs
-+ gates + closure W-66.
+the book picker + the reconciliation report's screen) · the report
+contracts W-64 (ALL PIN SITES TOGETHER) · the proof pack W-65 · the
+docs + gates + closure W-66.
 
 ## Post-PHASE-053-W-56 context for the next author (2026-12-02)
 
