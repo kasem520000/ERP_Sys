@@ -56,6 +56,13 @@ export interface JournalLineRow {
   costCenterId: string | null;
   taxCodeId: string | null;
   projectId: string | null;
+  /** PHASE-053 (W-53 — T-03): the analytic dimension stamps (the 0132
+   * additive columns — the four hot slots + the BAG jsonb). */
+  departmentId: string | null;
+  regionId: string | null;
+  channelId: string | null;
+  employeeId: string | null;
+  dimensions: Record<string, string> | null;
   memo: string | null;
   memoAr: string | null;
 }
@@ -70,7 +77,9 @@ const ENTRY_COLUMNS = sql`id, entry_no AS "entryNo", entry_date AS "entryDate",
 const LINE_COLUMNS = sql`l.id, l.journal_entry_id AS "journalEntryId", l.line_no AS "lineNo",
   l.account_id AS "accountId", a.code AS "accountCode", l.direction, l.amount, l.base_amount AS "baseAmount",
   l.partner_id AS "partnerId", l.item_id AS "itemId", l.cost_center_id AS "costCenterId",
-  l.tax_code_id AS "taxCodeId", l.project_id AS "projectId", l.memo, l.memo_ar AS "memoAr"`;
+  l.tax_code_id AS "taxCodeId", l.project_id AS "projectId",
+  l.department_id AS "departmentId", l.region_id AS "regionId", l.channel_id AS "channelId",
+  l.employee_id AS "employeeId", l.dimensions AS "dimensions", l.memo, l.memo_ar AS "memoAr"`;
 
 export async function findEntryById(id: string): Promise<JournalEntryRow | undefined> {
   const rows = await tenantTx().execute(sql`
@@ -158,18 +167,32 @@ async function insertLine(
   entryId: string,
   line: PostingPlan["lines"][number],
 ): Promise<JournalLineRow> {
+  // PHASE-053 (W-53 — T-03): the dimension stamps land in the SAME insert
+  // (the engine's own line assembly — never a post-hoc rewrite); the bag
+  // travels as a BOUND jsonb parameter (never string interpolation — the
+  // parameterized cast, the 0132 family's own discipline).
+  const bagLiteral =
+    line.dimensions === undefined || line.dimensions === null
+      ? null
+      : JSON.stringify(line.dimensions);
   const rows = await tenantTx().execute(sql`
     INSERT INTO journal_lines (id, tenant_id, journal_entry_id, line_no, account_id, direction,
                                amount, base_amount, partner_id, item_id, cost_center_id, tax_code_id,
-                               project_id, memo, memo_ar)
+                               project_id, department_id, region_id, channel_id, employee_id,
+                               dimensions, memo, memo_ar)
     VALUES (${generateUuidV7()}, erp.current_tenant_id(), ${entryId}, ${line.lineNo}, ${line.accountId},
             ${line.direction}, ${line.amount}, ${line.baseAmount}, ${line.partnerId ?? null},
             ${line.itemId ?? null}, ${line.costCenterId ?? null}, ${line.taxCodeId ?? null},
-            ${line.projectId ?? null}, ${line.memo?.en ?? null}, ${line.memo?.ar ?? null})
+            ${line.projectId ?? null}, ${line.departmentId ?? null}, ${line.regionId ?? null},
+            ${line.channelId ?? null}, ${line.employeeId ?? null},
+            ${bagLiteral}::jsonb,
+            ${line.memo?.en ?? null}, ${line.memo?.ar ?? null})
     RETURNING id, journal_entry_id AS "journalEntryId", line_no AS "lineNo", account_id AS "accountId",
               direction, amount, base_amount AS "baseAmount", partner_id AS "partnerId",
               item_id AS "itemId", cost_center_id AS "costCenterId", tax_code_id AS "taxCodeId",
-              project_id AS "projectId", memo, memo_ar AS "memoAr"
+              project_id AS "projectId", department_id AS "departmentId", region_id AS "regionId",
+              channel_id AS "channelId", employee_id AS "employeeId", dimensions AS "dimensions",
+              memo, memo_ar AS "memoAr"
   `);
   return (rows.rows as unknown as JournalLineRow[])[0]!;
 }

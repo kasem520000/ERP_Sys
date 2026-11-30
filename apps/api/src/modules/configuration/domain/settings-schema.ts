@@ -590,12 +590,17 @@ export const SETTINGS_REGISTRY: Readonly<Record<string, SettingDefinition>> = Ob
   // budget on DRAFT-stage saves; ENFORCE_DRAFT is the explicit tenant
   // opt-in that blocks ONLY the DRAFT save with a typed, audited
   // BUDGET_EXCEEDED reason — never a posted document, never the engine.
+  // PHASE-053 (W-53 — A-11, the owner's approval 2026-11-30; DR-004's
+  // dated amendment): ENFORCE_POSTING extends the opt-in to the posting
+  // plane — per-account only (an account with no ACTIVE budget row is
+  // never blocked), typed + audited (budgeting.posting_block), the PURE
+  // engine still budget-free (the guard lives at the application layer).
   "budgeting.controls.mode": Object.freeze({
     key: "budgeting.controls.mode",
-    schema: z.enum(["ADVISORY", "ENFORCE_DRAFT"]),
+    schema: z.enum(["ADVISORY", "ENFORCE_DRAFT", "ENFORCE_POSTING"]),
     default: "ADVISORY",
     description:
-      "PHASE-028 BR-051: budget controls are advisory by default (over-budget DRAFT saves succeed with a warning); ENFORCE_DRAFT is the explicit hard-block opt-in — it applies only at the DRAFT-stage save/approval step with a typed, visible, audited BUDGET_EXCEEDED reason, never as a posting-engine side-effect.",
+      "PHASE-028 BR-051 (amended PHASE-053 A-11): budget controls are advisory by default (over-budget DRAFT saves succeed with a warning); ENFORCE_DRAFT is the explicit hard-block opt-in at the DRAFT-stage save/approval step with a typed, visible, audited BUDGET_EXCEEDED reason; ENFORCE_POSTING (PHASE-053) additionally enforces the availability at posting time — per-account only (accounts without an ACTIVE budget row are never blocked), never a global ledger gate, the refusal typed and audited / نمط رقابة الموازنة: استشاري افتراضيًا، أو حجب صريح عند حفظ المسودة، أو إلزام متاحية الموازنة عند الترحيل لكل حساب مزوَّد بموازنة نشطة فقط",
   }),
   "budgeting.controls.warn_threshold_percent": Object.freeze({
     key: "budgeting.controls.warn_threshold_percent",

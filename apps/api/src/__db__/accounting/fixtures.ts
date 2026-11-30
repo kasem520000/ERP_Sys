@@ -23,6 +23,7 @@ import { OpeningBalancesPostingService } from "../../modules/accounting/applicat
 import { YearEndService } from "../../modules/accounting/application/year-end-service";
 import { ReconciliationService } from "../../modules/accounting/application/reconciliation-service";
 import { PartnerSubledgerService } from "../../modules/partners/application/subledger-service";
+import { PostingBudgetGuard } from "../../modules/budgeting/application/posting-guard";
 
 /**
  * PHASE-007 accounting db-suite fixtures (ACCOUNTING_TESTS §1): real
@@ -41,7 +42,14 @@ export const ACTOR = "aaaaaaaa-0000-4000-8000-00000000000a";
 export const TENANT_A = "33333333-3333-3333-3333-333333333333";
 
 const audit = new AuditService(new DrizzleAuditStore());
-export const posting = new PostingService(audit, new PartnerSubledgerService());
+// PHASE-053 (W-53 — T-03, A-11): the posting service now carries the
+// budget-availability seam (the PostingBudgetGuard — the composition
+// root's binding, mirrored here for the direct-construction harness).
+export const posting = new PostingService(
+  audit,
+  new PartnerSubledgerService(),
+  new PostingBudgetGuard(audit),
+);
 export const journals = new JournalService(audit, posting);
 export const coa = new CoaService(audit);
 export const periods = new PeriodService(audit);

@@ -1,8 +1,9 @@
-import { Inject, Injectable } from "@nestjs/common";
+import { Inject, Injectable, Optional } from "@nestjs/common";
 import { sql } from "drizzle-orm";
 
 import { AuditService } from "../../audit/api/audit";
 import { requireTenantContext, type TenantContext } from "../../../infra/db/tenant-context";
+import type { TenantDb } from "../../../infra/db/client";
 import { childLogger } from "../../../infra/observability/logger";
 import { processMetrics } from "../../../infra/observability/metrics";
 import { PostingEngine, type PostingReadModel } from "../domain/posting-engine/posting-engine";
@@ -16,6 +17,11 @@ import { publishLedgerEvent } from "./ledger-events";
 import { JournalStateError, PeriodNotFoundError } from "../domain/accounting-errors";
 import * as store from "../infrastructure/accounting.store";
 import * as journal from "../infrastructure/journal.store";
+import * as dimensionStore from "../infrastructure/dimension-store";
+import {
+  BUDGET_AVAILABILITY_PORT,
+  type BudgetAvailabilityPort,
+} from "./budget-availability-port";
 import {
   PARTNER_SUBLEDGER_PORT,
   type PartnerSubledgerEffect,
@@ -35,6 +41,16 @@ import {
 const ENGINE = new PostingEngine();
 
 const log = childLogger({ module: "posting-service" });
+
+/** The ambient tenant transaction (the stores' own helper — the posting
+ * service's read-model probes ride the caller's UoW). */
+function tenantTx(): TenantDb {
+  const context = requireTenantContext();
+  if (context.tx === undefined) {
+    throw new Error("posting requires an ambient tenant transaction");
+  }
+  return context.tx;
+}
 
 /**
  * PHASE-025 T9c wiring — the posting SLO's zero-tolerance leg (MONITORING
@@ -63,12 +79,31 @@ function isUniqueViolation(error: unknown): boolean {
   return false;
 }
 
+/** The silent default (the direct-construction harness sites — ~100
+ * standing spec constructions pass no guard): a no-op that preserves the
+ * pre-PHASE-053 behavior EXACTLY (the guard is the composition root's
+ * binding in production; a directly-constructed service without a guard
+ * never blocks — the only divergence appears in a world that BOTH
+ * constructs directly AND sets the new ENFORCE_POSTING mode, which is
+ * solely the dimension-engine spec's own controlled world). */
+const SILENT_BUDGET_GUARD: BudgetAvailabilityPort = {
+  enforcePostingAvailability: async () => undefined,
+};
+
 @Injectable()
 export class PostingService {
   constructor(
     @Inject(AuditService) private readonly audit: AuditService,
     @Inject(PARTNER_SUBLEDGER_PORT) private readonly subledger: PartnerSubledgerPort,
-  ) {}
+    // PHASE-053 (W-53 — T-03, A-11): the budget-availability seam — the
+    // budgeting module's PostingBudgetGuard (bound at the composition
+    // root; the pure engine stays budget-free — DR-004's letter).
+    @Inject(BUDGET_AVAILABILITY_PORT) @Optional() budgetGuard?: BudgetAvailabilityPort,
+  ) {
+    this.budgetGuard = budgetGuard ?? SILENT_BUDGET_GUARD;
+  }
+
+  private readonly budgetGuard: BudgetAvailabilityPort;
 
   /** SQL-backed read model bound to the ambient transaction. */
   readModel(): PostingReadModel {
@@ -112,6 +147,9 @@ export class PostingService {
               status: account.status as "ACTIVE" | "ARCHIVED",
               isPostable: account.isPostable,
               currencyCode: account.currencyCode,
+              // PHASE-053 (W-53 — T-03): the INV-038 configuration surface
+              // (the raw jsonb — the fold's fail-closed parse at 6c).
+              requiredDimensions: account.requiredDimensions,
             };
       },
       findActivePurposeAccount: async (purposeKey) => {
@@ -156,6 +194,34 @@ export class PostingService {
           }
         }
         return ids;
+      },
+      // PHASE-053 (W-53 — T-03): the definitions register (the fold's
+      // own input — the engine fetches lazily, ONLY when the check is
+      // armed; the zero-overhead law on the flag-OFF path).
+      findDimensionDefinitions: async () => dimensionStore.listDimensionDefinitions(),
+      // PHASE-053 (W-53 — T-03): the accounting.dimensions plan-flag probe
+      // (the workflow engine's entitlement precedent — the flag at the
+      // declared neutral zero means the INV-038 check stays SILENT).
+      isDimensionsCheckEnabled: async () => {
+        const rows = await tenantTx().execute(sql`
+          SELECT 1 FROM entitlements
+          WHERE tenant_id = erp.current_tenant_id()
+            AND feature_key = 'accounting.dimensions'
+            AND (expires_at IS NULL OR expires_at > now())
+          LIMIT 1
+        `);
+        return (rows.rows as unknown as unknown[]).length > 0;
+      },
+      // PHASE-053 (W-53 — T-03): the EMPLOYEE hot slot's registry (the
+      // employees table — the FK-class read the fold delegates here).
+      findEmployee: async (employeeId) => {
+        const rows = await tenantTx().execute<{
+          id: string;
+          status: "ACTIVE" | "SUSPENDED" | "TERMINATED";
+        }>(sql`
+          SELECT id, status FROM employees WHERE id = ${employeeId} LIMIT 1
+        `);
+        return (rows.rows as unknown as { id: string; status: "ACTIVE" | "SUSPENDED" | "TERMINATED" }[])[0];
       },
       baseCurrency: async () => ownTenantBaseCurrencyCached(),
     };
@@ -259,6 +325,24 @@ export class PostingService {
       }
       throw error;
     }
+    // PHASE-053 (W-53 — T-03, A-11): THE BUDGET-AVAILABILITY OPTION — the
+    // per-account enforcement at posting, AFTER the engine's plan and
+    // BEFORE the write phase (the pure engine stays budget-free — DR-004's
+    // letter; the guard is the tenant's explicit ENFORCE_POSTING opt-in,
+    // audited + typed on refusal, zero residue: nothing is written yet).
+    // NEVER on the reversal path (a reversal un-consumes).
+    await this.budgetGuard.enforcePostingAvailability({
+      source: { docType: spec.source.docType, docId: spec.source.docId },
+      fiscalPeriodId: plan.fiscalPeriodId,
+      lines: plan.lines.map((line) => ({
+        accountId: line.accountId,
+        costCenterId: line.costCenterId ?? null,
+        projectId: line.projectId ?? null,
+        branchId: null,
+        direction: line.direction,
+        baseAmount: line.baseAmount,
+      })),
+    });
     const { entry, replay } = await this.writePlan(ctx, plan, options);
     return {
       journalEntryId: entry.id,
@@ -443,6 +527,14 @@ export class PostingService {
         itemId: line.itemId ?? undefined,
         costCenterId: line.costCenterId ?? undefined,
         taxCodeId: line.taxCodeId ?? undefined,
+        // PHASE-053 (W-53 — T-03): the reversal mirrors the original's
+        // dimension stamps (the same business facts, the inverted amounts
+        // — the stamps are facts about the event, not the direction).
+        departmentId: line.departmentId ?? undefined,
+        regionId: line.regionId ?? undefined,
+        channelId: line.channelId ?? undefined,
+        employeeId: line.employeeId ?? undefined,
+        dimensions: line.dimensions ?? undefined,
         memo: { en: line.memo, ar: line.memoAr },
       })),
     };

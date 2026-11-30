@@ -176,77 +176,100 @@ export class ControlGuard {
     fiscalPeriodId: string,
     thresholdPercent: number,
   ): Promise<{ warning: ControlWarning; key: BudgetExceededKey } | undefined> {
-    const lines = await listLines(budget.id);
-    const periodIds = new Set((await listPeriodsOfYear(budget.fiscalYearId)).map((p) => p.id));
-    if (!periodIds.has(fiscalPeriodId)) {
-      return undefined;
-    }
-    const required = scopeDimension(budget.scope);
-    const dimensionMatches =
-      required === null
-        ? line.costCenterId == null && line.projectId == null && line.branchId == null
-        : required === "costCenterId"
-          ? line.costCenterId !== null && line.costCenterId !== undefined
-          : required === "projectId"
-            ? line.projectId !== null && line.projectId !== undefined
-            : line.branchId !== null && line.branchId !== undefined;
-    if (!dimensionMatches) {
-      return undefined;
-    }
-    // The budget side for THIS (account, dimension, period) key.
-    const budgetAmount = lines
-      .filter(
-        (candidate) =>
-          candidate.fiscalPeriodId === fiscalPeriodId &&
-          candidate.accountId === line.accountId &&
-          dimensionKey(budget.scope, candidate) === dimensionKeyOfLine(budget.scope, line),
-      )
-      .reduce((sum, candidate) => addExact(sum, candidate.amount), "0");
-    if (compareExact(budgetAmount, "0") === 0) {
-      return undefined;
-    }
-    // The actual side (GL read-only, dimension-grouped shared query).
-    const account = await findAccount(line.accountId);
-    const actuals = await actualsForPeriods(budget.fiscalYearId, budget.scope);
-    const actualRow = actuals.find(
-      (row) =>
-        row.fiscalPeriodId === fiscalPeriodId &&
-        row.accountId === line.accountId &&
-        (row.dimensionId ?? "") === (dimensionKeyOfLine(budget.scope, line) ?? ""),
-    );
-    const type = account?.type ?? "EXPENSE";
-    const actual =
-      actualRow === undefined ? "0" : naturalDirectionActual(type, actualRow.debit, actualRow.credit);
-    const projected = addExact(actual, line.projectedAmount);
-    const threshold = multiplyExact(budgetAmount, String(thresholdPercent / 100));
-    if (compareExact(projected, threshold) < 0) {
-      return undefined;
-    }
-    const percent = percentOf(budgetAmount, projected);
-    return {
-      warning: {
-        accountId: line.accountId,
-        periodId: fiscalPeriodId,
-        budgetId: budget.id,
-        budgetAmount,
-        actualAmount: actual,
-        projectedAmount: projected,
-        percentUsed: percent,
-      },
-      key: {
-        accountId: line.accountId,
-        periodId: fiscalPeriodId,
-        budgetAmount,
-        actualAmount: actual,
-        projectedAmount: projected,
-        percentUsed: percent,
-      },
-    };
+    // PHASE-053 (W-53 — A-11): the shared evaluation — the free function
+    // below (the posting guard rides the SAME arithmetic, never a parallel
+    // copy that could drift).
+    return evaluateBudgetLine(budget, line, fiscalPeriodId, thresholdPercent);
   }
 }
 
-/** The dimension key of a stored budget line (its scope grouping id). */
-function dimensionKey(
+/**
+ * PHASE-053 (W-53 — A-11, extracted): the shared per-line availability
+ * evaluation (the control guard's own arithmetic, now the posting
+ * guard's too): the budget side for THIS (account, scope dimension,
+ * period) key, the actual side (GL read-only, dimension-grouped shared
+ * query), the caller-signed projected amount, the threshold comparison.
+ * Undefined = within budget / no budget for the key / period outside the
+ * budget's year — never a block.
+ */
+export async function evaluateBudgetLine(
+  budget: BudgetRow,
+  line: ControlLine,
+  fiscalPeriodId: string,
+  thresholdPercent: number,
+): Promise<{ warning: ControlWarning; key: BudgetExceededKey } | undefined> {
+  const lines = await listLines(budget.id);
+  const periodIds = new Set((await listPeriodsOfYear(budget.fiscalYearId)).map((p) => p.id));
+  if (!periodIds.has(fiscalPeriodId)) {
+    return undefined;
+  }
+  const required = scopeDimension(budget.scope);
+  const dimensionMatches =
+    required === null
+      ? line.costCenterId == null && line.projectId == null && line.branchId == null
+      : required === "costCenterId"
+        ? line.costCenterId !== null && line.costCenterId !== undefined
+        : required === "projectId"
+          ? line.projectId !== null && line.projectId !== undefined
+          : line.branchId !== null && line.branchId !== undefined;
+  if (!dimensionMatches) {
+    return undefined;
+  }
+  // The budget side for THIS (account, dimension, period) key.
+  const budgetAmount = lines
+    .filter(
+      (candidate) =>
+        candidate.fiscalPeriodId === fiscalPeriodId &&
+        candidate.accountId === line.accountId &&
+        dimensionKey(budget.scope, candidate) === dimensionKeyOfLine(budget.scope, line),
+    )
+    .reduce((sum, candidate) => addExact(sum, candidate.amount), "0");
+  if (compareExact(budgetAmount, "0") === 0) {
+    return undefined;
+  }
+  // The actual side (GL read-only, dimension-grouped shared query).
+  const account = await findAccount(line.accountId);
+  const actuals = await actualsForPeriods(budget.fiscalYearId, budget.scope);
+  const actualRow = actuals.find(
+    (row) =>
+      row.fiscalPeriodId === fiscalPeriodId &&
+      row.accountId === line.accountId &&
+      (row.dimensionId ?? "") === (dimensionKeyOfLine(budget.scope, line) ?? ""),
+  );
+  const type = account?.type ?? "EXPENSE";
+  const actual =
+    actualRow === undefined ? "0" : naturalDirectionActual(type, actualRow.debit, actualRow.credit);
+  const projected = addExact(actual, line.projectedAmount);
+  const threshold = multiplyExact(budgetAmount, String(thresholdPercent / 100));
+  if (compareExact(projected, threshold) < 0) {
+    return undefined;
+  }
+  const percent = percentOf(budgetAmount, projected);
+  return {
+    warning: {
+      accountId: line.accountId,
+      periodId: fiscalPeriodId,
+      budgetId: budget.id,
+      budgetAmount,
+      actualAmount: actual,
+      projectedAmount: projected,
+      percentUsed: percent,
+    },
+    key: {
+      accountId: line.accountId,
+      periodId: fiscalPeriodId,
+      budgetAmount,
+      actualAmount: actual,
+      projectedAmount: projected,
+      percentUsed: percent,
+    },
+  };
+}
+
+/** The dimension key of a stored budget line (its scope grouping id).
+ * PHASE-053 (W-53 — A-11): exported for the posting guard (the same
+ * matching arithmetic — never a parallel copy that could drift). */
+export function dimensionKey(
   scope: BudgetScope,
   line: { costCenterId: string | null; projectId: string | null; branchId: string | null },
 ): string | null {
@@ -270,8 +293,9 @@ function dimensionKeyOfLine(scope: BudgetScope, line: ControlLine): string | nul
   });
 }
 
-/** The scope whose ACTIVE budget matches this line's dimensions. */
-function matchBudget(budgets: readonly BudgetRow[], line: ControlLine): BudgetRow | undefined {
+/** The scope whose ACTIVE budget matches this line's dimensions.
+ * PHASE-053 (W-53 — A-11): exported for the posting guard. */
+export function matchBudget(budgets: readonly BudgetRow[], line: ControlLine): BudgetRow | undefined {
   return budgets.find((budget) => {
     const required = scopeDimension(budget.scope);
     if (required === null) {

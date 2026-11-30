@@ -428,6 +428,7 @@ import {
 } from "../../modules/fixed_assets/application/lifecycle-errors";
 import {
   AccountNotFoundError,
+  DimensionDefinitionNotFoundError,
   FiscalYearNotFoundError,
   GlAccountNotFoundError,
   JournalDraftNotFoundError,
@@ -746,6 +747,9 @@ function domainStatus(error: DomainError): number {
   // for unknown-vs-foreign ids, no existence disclosure).
   if (
     error instanceof AccountNotFoundError ||
+    // PHASE-053 (W-53 — T-03): the dimension definitions' register — the
+    // same A7 parity class.
+    error instanceof DimensionDefinitionNotFoundError ||
     error instanceof FiscalYearNotFoundError ||
     error instanceof PeriodNotFoundError ||
     error instanceof JournalDraftNotFoundError ||
@@ -1078,7 +1082,10 @@ function domainStatus(error: DomainError): number {
       error.code === "PERIOD_NOT_FOUND" ||
       error.code === "ACCOUNT_NOT_POSTABLE" ||
       error.code === "ACCOUNT_ARCHIVED" ||
-      error.code === "PURPOSE_NOT_MAPPED"
+      error.code === "PURPOSE_NOT_MAPPED" ||
+      // PHASE-053 (W-53 — T-03): the EMPLOYEE hot slot's registry check —
+      // the PROJECT_NOT_FOUND 404-parity class.
+      error.code === "EMPLOYEE_NOT_FOUND"
     ) {
       return HttpStatus.NOT_FOUND;
     }

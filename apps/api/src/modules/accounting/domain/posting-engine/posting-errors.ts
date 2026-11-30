@@ -33,7 +33,15 @@ export type PostingErrorCode =
   | "INVALID_AMOUNT"
   | "PROJECT_NOT_FOUND"
   | "PROJECT_CLOSED"
-  | "PAYROLL_ACCOUNT_ENGINE_ONLY";
+  | "PAYROLL_ACCOUNT_ENGINE_ONLY"
+  // PHASE-053 (W-53 — T-03, INV-038): the analytic-dimension refusals.
+  | "DIMENSION_REQUIRED"
+  | "DIMENSION_VALUE_UNKNOWN"
+  | "DIMENSION_SLOT_MISMATCH"
+  | "DIMENSION_CONFIG_INVALID"
+  | "DIMENSION_STAMP_INVALID"
+  | "EMPLOYEE_NOT_FOUND"
+  | "EMPLOYEE_INACTIVE";
 
 export function entryNotBalanced(details: {
   debit: string;
@@ -182,6 +190,114 @@ export function payrollAccountEngineOnly(details: {
   return new PostingError(
     "PAYROLL_ACCOUNT_ENGINE_ONLY",
     `account ${details.accountId} is a payroll account (${details.purposeKey ?? "explicit id"}) — payroll accounts post only via payroll runs (BR-053; manual journals are rejected)`,
+    details,
+  );
+}
+
+// -- PHASE-053 (W-53 — T-03, INV-038): the analytic-dimension refusals -----
+
+/**
+ * INV-038's own refusal: a journal line missing a REQUIRED dimension
+ * (per the account's `required_dimensions` configuration) — the failure
+ * names the missing dimension BY PATH (the line-addressable shape). Zero
+ * residue: the check runs inside the verification pipeline, before the
+ * write phase.
+ */
+export function dimensionRequired(details: {
+  dimensionCode: string;
+  path: string;
+  lineNo: number;
+}): PostingError {
+  return new PostingError(
+    "DIMENSION_REQUIRED",
+    `journal line ${details.lineNo} is missing the required dimension ${details.dimensionCode} at ${details.path} (INV-038 — the account's required_dimensions configuration)`,
+    details,
+  );
+}
+
+/** A dimension stamp whose value is not in the definition's value
+ * registry (HOT slots DEPARTMENT/REGION/CHANNEL + every BAG dimension). */
+export function dimensionValueUnknown(details: {
+  dimensionCode: string;
+  valueId: string;
+  path: string;
+  lineNo: number;
+}): PostingError {
+  return new PostingError(
+    "DIMENSION_VALUE_UNKNOWN",
+    `journal line ${details.lineNo}: the dimension stamp ${details.valueId} is not a registered value of ${details.dimensionCode} at ${details.path}`,
+    details,
+  );
+}
+
+/** The XOR law's slot mismatch: a HOT dimension's value on the jsonb bag
+ * (or a BAG dimension's value on a hot column's seat by construction). */
+export function dimensionSlotMismatch(details: {
+  dimensionCode: string;
+  path: string;
+  lineNo: number;
+}): PostingError {
+  return new PostingError(
+    "DIMENSION_SLOT_MISMATCH",
+    `journal line ${details.lineNo}: the dimension ${details.dimensionCode} is stamped on the wrong seat at ${details.path} (the HOT/BAG XOR law — D-05)`,
+    details,
+  );
+}
+
+/** The account's required_dimensions configuration fails closed: a
+ * non-array shape, an unknown code, or an INACTIVE definition. */
+export function dimensionConfigInvalid(details: {
+  accountId: string;
+  reason: string;
+  code?: string;
+}): PostingError {
+  return new PostingError(
+    "DIMENSION_CONFIG_INVALID",
+    `account ${details.accountId}: the required_dimensions configuration is invalid — ${details.code ? `${details.code}: ` : ""}${details.reason} (fail-closed; never a silent default)`,
+    details,
+  );
+}
+
+/** A malformed stamp itself (never the completeness law): a hot-slot
+ * stamp that is not a uuid, or a bag that is not a {code: valueId}
+ * string record — validated whenever stamps are present, flag-independent
+ * (the fail-closed face ahead of the column floors). */
+export function dimensionStampInvalid(details: {
+  lineNo: number;
+  path: string;
+  reason: string;
+}): PostingError {
+  return new PostingError(
+    "DIMENSION_STAMP_INVALID",
+    `journal line ${details.lineNo}: the dimension stamp at ${details.path} is malformed — ${details.reason}`,
+    details,
+  );
+}
+
+/** The EMPLOYEE hot slot's registry check (the employees table — the
+ * FK-class verification the fold delegates to the service layer):
+ * unknown id fails closed, 404-parity with PROJECT_NOT_FOUND. */
+export function employeeNotFound(details: {
+  employeeId: string;
+  lineNo: number;
+}): PostingError {
+  return new PostingError(
+    "EMPLOYEE_NOT_FOUND",
+    `employee ${details.employeeId} on journal line ${details.lineNo} does not exist in this tenant — the stamp fails closed (PHASE-053 T-03)`,
+    details,
+  );
+}
+
+/** A SUSPENDED/TERMINATED employee rejects NEW stamps (posted history
+ * stays) — the PROJECT_CLOSED analog on the employees registry. */
+export function employeeInactive(details: {
+  employeeId: string;
+  status: string;
+  lineNo: number;
+}): PostingError {
+  return new PostingError(
+    "EMPLOYEE_INACTIVE",
+    `employee ${details.employeeId} on journal line ${details.lineNo} is ${details.status} — new journal-line stamps are rejected (posted history stays; PHASE-053 T-03)`,
     details,
   );
 }

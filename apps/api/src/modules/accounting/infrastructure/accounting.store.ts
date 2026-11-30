@@ -33,10 +33,14 @@ export interface AccountRow {
   isPostable: boolean;
   currencyCode: string | null;
   status: string;
+  /** PHASE-053 (W-53 — T-03): the INV-038 configuration surface (the
+   * raw jsonb array of dimension codes — the fold's fail-closed parse). */
+  requiredDimensions: unknown;
 }
 
 const ACCOUNT_COLUMNS = sql`id, code, name, name_ar AS "nameAr", type, parent_id AS "parentId",
-  is_postable AS "isPostable", currency_code AS "currencyCode", status`;
+  is_postable AS "isPostable", currency_code AS "currencyCode", status,
+  required_dimensions AS "requiredDimensions"`;
 
 export async function listAccounts(filter?: {
   type?: string;

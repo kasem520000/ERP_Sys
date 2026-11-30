@@ -36,6 +36,19 @@ export interface JournalLineSpec {
   /** PHASE-019 (§8): the projects dimension stamp — validated at the
    * account-resolution stage (PROJECT_NOT_FOUND / PROJECT_CLOSED). */
   projectId?: string;
+  /** PHASE-053 (W-53 — T-03, A-01/D-05): the analytic dimension stamps —
+   * the four platform hot slots (the definition-bound value registries;
+   * employee_id on the employees registry) + the BAG jsonb
+   * {definitionCode: valueId} for every tenant-defined BAG dimension.
+   * The stamps ride the engine's OWN line assembly into journal_lines
+   * (never a post-hoc rewrite); the INV-038 completeness check (6c)
+   * enforces them per the account's required_dimensions when the
+   * accounting.dimensions flag is armed. */
+  departmentId?: string;
+  regionId?: string;
+  channelId?: string;
+  employeeId?: string;
+  dimensions?: Record<string, string>;
   memo?: LocalizedText;
 }
 
@@ -87,6 +100,14 @@ export interface ResolvedLine {
   costCenterId?: string;
   taxCodeId?: string;
   projectId?: string;
+  /** PHASE-053 (W-53 — T-03): the dimension stamps carried through the
+   * engine's line assembly to the write layer (the additive journal_lines
+   * columns — the 0132 extension). */
+  departmentId?: string;
+  regionId?: string;
+  channelId?: string;
+  employeeId?: string;
+  dimensions?: Record<string, string>;
   memo?: LocalizedText;
   /** True when the resolved account is the active AR/AP control mapping. */
   isArApControl: boolean;

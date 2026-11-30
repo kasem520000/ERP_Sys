@@ -15,6 +15,14 @@ export class AccountNotFoundError extends DomainError {
     super("ACCOUNT_NOT_FOUND", `account ${id} does not exist in this tenant`);
   }
 }
+
+/** PHASE-053 (W-53 — T-03): foreign/unknown dimension definition — the
+ * A7-parity typed 404 (unknown == foreign, no existence disclosure). */
+export class DimensionDefinitionNotFoundError extends DomainError {
+  constructor(id: string) {
+    super("DIMENSION_DEFINITION_NOT_FOUND", `dimension definition ${id} does not exist in this tenant`);
+  }
+}
 export class AccountCodeTakenError extends DomainError {
   constructor(code: string) {
     super("ACCOUNT_CODE_TAKEN", `account code ${code} is already in use`);

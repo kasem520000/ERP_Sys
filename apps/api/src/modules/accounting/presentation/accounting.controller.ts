@@ -8,6 +8,7 @@ import {
   Param,
   Patch,
   Post,
+  Put,
   Query,
   Req,
 } from "@nestjs/common";
@@ -24,6 +25,8 @@ import { PeriodService } from "../application/period-service";
 import { FxService } from "../application/fx-service";
 import { NumberingService } from "../application/numbering-service";
 import { ReconciliationService } from "../application/reconciliation-service";
+// PHASE-053 (W-53 — T-03): the analytic dimension definitions' service.
+import { DimensionDefinitionsService } from "../application/dimension-definitions-service";
 import { ProjectCodeTakenError, ProjectNotFoundError } from "../domain/accounting-errors";
 import {
   attachValues,
@@ -127,6 +130,38 @@ const projectPatchSchema = z.object({
   customFields: customFieldsPayloadSchema.optional(),
 });
 
+/** PHASE-053 (W-53 — T-03, A-01/D-05): the analytic dimension definitions'
+ * edge schemas — the 0132 floors surfaced typed (the service layer's
+ * own validation is the primary face; the DB CHECK set the backstop). */
+const dimensionValueSchema = z.object({
+  code: z.string().min(1).max(64),
+  name: z.string().min(1).max(200),
+  nameAr: z.string().min(1).max(200).nullish(),
+});
+
+const dimensionCreateSchema = z.object({
+  code: z.string().regex(/^[a-z_][a-z0-9_]{0,39}$/, "dimension code shape ^[a-z_][a-z0-9_]{0,39}$"),
+  name: z.string().min(1).max(200),
+  nameAr: z.string().min(1).max(200),
+  kind: z.enum(["HOT", "BAG"]),
+  hotSlot: z.enum(["DEPARTMENT", "REGION", "CHANNEL", "EMPLOYEE"]).nullish(),
+  values: z.array(dimensionValueSchema).max(500).default([]),
+});
+
+const dimensionPatchSchema = z.object({
+  name: z.string().min(1).max(200),
+  nameAr: z.string().min(1).max(200),
+  kind: z.enum(["HOT", "BAG"]),
+  hotSlot: z.enum(["DEPARTMENT", "REGION", "CHANNEL", "EMPLOYEE"]).nullish(),
+  values: z.array(dimensionValueSchema).max(500).default([]),
+  status: z.enum(["ACTIVE", "INACTIVE"]),
+  version: z.number().int().positive().optional(),
+});
+
+const requiredDimensionsSchema = z.object({
+  requiredDimensions: z.array(z.string().min(1).max(40)).max(20),
+});
+
 /** uq_projects_tenant_code surfaced typed: the natural-key 23505 (walk the
  * drizzle cause chain — the tier-service pattern). */
 function isUniqueViolation(error: unknown): boolean {
@@ -149,6 +184,8 @@ export class AccountingController {
     @Inject(NumberingService) private readonly numbering: NumberingService,
     @Inject(ReconciliationService) private readonly reconciliation: ReconciliationService,
     @Inject(AuditService) private readonly audit: AuditService,
+    // PHASE-053 (W-53 — T-03): the analytic dimension definitions' service.
+    @Inject(DimensionDefinitionsService) private readonly dimensions: DimensionDefinitionsService,
   ) {}
 
   // -- CoA -------------------------------------------------------------------
@@ -512,6 +549,84 @@ export class AccountingController {
       await persistValues("projects", updated.id, identity.userId, validated);
     }
     return envelope(await attachValues("projects", updated));
+  }
+
+  // -- analytic dimension definitions (PHASE-053 W-53 — T-03, A-01/D-05) --------
+
+  @Get("dimensions")
+  @RequirePermissions("accounting.dimensions.manage")
+  async listDimensionDefinitions(): Promise<unknown> {
+    return envelope(await this.dimensions.list());
+  }
+
+  @Post("dimensions")
+  @RequirePermissions("accounting.dimensions.manage")
+  @HttpCode(HttpStatus.OK)
+  async createDimensionDefinition(
+    @Req() request: Request,
+    @Body() body: unknown,
+  ): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const input = dimensionCreateSchema.parse(body);
+    const created = await this.dimensions.create(identity.userId, {
+      code: input.code,
+      name: input.name,
+      nameAr: input.nameAr,
+      kind: input.kind,
+      hotSlot: input.hotSlot ?? null,
+      values: input.values.map((value) => ({
+        code: value.code,
+        name: value.name,
+        ...(value.nameAr !== undefined && value.nameAr !== null ? { nameAr: value.nameAr } : {}),
+      })),
+    });
+    return envelope(created);
+  }
+
+  @Patch("dimensions/:id")
+  @RequirePermissions("accounting.dimensions.manage")
+  async patchDimensionDefinition(
+    @Req() request: Request,
+    @Param("id") id: string,
+    @Body() body: unknown,
+  ): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const input = dimensionPatchSchema.parse(body);
+    await this.dimensions.update(identity.userId, id, {
+      name: input.name,
+      nameAr: input.nameAr,
+      kind: input.kind,
+      hotSlot: input.hotSlot ?? null,
+      values: input.values.map((value) => ({
+        code: value.code,
+        name: value.name,
+        ...(value.nameAr !== undefined && value.nameAr !== null ? { nameAr: value.nameAr } : {}),
+      })),
+      status: input.status,
+      version: input.version,
+    });
+    return envelope(await this.dimensions.get(id));
+  }
+
+  /** The INV-038 configuration surface: an account's required_dimensions
+   * array (the codes the posting engine enforces at 6c — the W-52 fold's
+   * own resolution law). */
+  @Put("accounts/:id/required-dimensions")
+  @RequirePermissions("accounting.dimensions.manage")
+  async setAccountRequiredDimensions(
+    @Req() request: Request,
+    @Param("id") id: string,
+    @Body() body: unknown,
+  ): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const input = requiredDimensionsSchema.parse(body);
+    await this.dimensions.setAccountRequiredDimensions(
+      identity.userId,
+      id,
+      input.requiredDimensions,
+    );
+    const { findAccountById } = await import("../infrastructure/accounting.store");
+    return envelope(await findAccountById(id));
   }
 
   // -- numbering audit view + reconciliation ----------------------------------------

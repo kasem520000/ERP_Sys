@@ -1,6 +1,6 @@
 # DR-004 — Budgeting: Versioned Statements, Advisory Controls, No Ledger Documents
 
-> **Status:** ACCEPTED · **Owner:** Accounting Domain Architecture · **Updated:** 2026-10-28 ·
+> **Status:** ACCEPTED (amended 2026-12-02 — see Amendments) · **Owner:** Accounting Domain Architecture · **Updated:** 2026-12-02 ·
 > **Date:** opened 2026-10-28, accepted 2026-10-28 ·
 > **Approver:** Product Owner (author: Accounting Domain Architecture) ·
 > **Source:** [ED-04](../../EXPANSION_REGISTER.md) (Blueprint v2.0) ·
@@ -81,3 +81,20 @@ was built to avoid.
 ACCEPTED 2026-10-28 — product owner, under the platform-expansion umbrella record
 ([product/DR-003](../product/DR-003-platform-expansion-v2.md)); the accounting domain
 owner countersigns the "budgets are not ledger documents" boundary as permanent policy.
+
+## Amendments
+
+- **2026-12-02 (PHASE-053 W-53, A-11 — the owner's approved master plan
+  `agent-ctx/PHASE-053-MASTER-PLAN.md` D-05; gap-analysis A-11 «لا اعتماد موازنة
+  قبل الصرف»):** the `budgeting.controls.mode` vocabulary gains the explicit tenant
+  opt-in **`ENFORCE_POSTING`** — BR-051's advisory surface becomes enforceable AT
+  POSTING, **per-account only** (an account with no ACTIVE budget row is NEVER
+  blocked — never a global ledger gate), through the budget-availability port the
+  ACCOUNTING module declares and the BUDGETING module implements
+  (`PostingBudgetGuard`, bound at the composition root — the partner-subledger
+  seam's own class). The decision's standing letter HOLDS in every other respect:
+  the pure `PostingEngine.post` still has NO budget call site (the guard runs at
+  the application layer, between the engine's plan and the write phase), budgets
+  still post no journals, the block is typed (BUDGET_EXCEEDED) + audited
+  (`budgeting.posting_block`) + visible (BR-051's reason law), the default stays
+  ADVISORY, and the reversal path is NEVER blocked (a reversal un-consumes).

@@ -7,10 +7,24 @@ import {
   type JournalLineSpec,
 } from "./journal-spec";
 import {
+  checkDimensionCompleteness,
+  resolveRequiredDimensions,
+  type DimensionDefinition,
+  type DimensionHotSlot,
+  type LineDimensionStamps,
+} from "../dimension-completeness";
+import {
   accountArchived,
   accountNotPostable,
   alreadyPosted,
   currencyMismatch,
+  dimensionConfigInvalid,
+  dimensionRequired,
+  dimensionSlotMismatch,
+  dimensionStampInvalid,
+  dimensionValueUnknown,
+  employeeInactive,
+  employeeNotFound,
   entryNotBalanced,
   invalidAmount,
   missingFxRate,
@@ -64,6 +78,9 @@ export interface PostingReadModel {
         status: "ACTIVE" | "ARCHIVED";
         isPostable: boolean;
         currencyCode: string | null;
+        /** PHASE-053 (W-53 — T-03): the account's required_dimensions
+         * jsonb (the RAW value — the fold's fail-closed parse). */
+        requiredDimensions: unknown;
       }
     | undefined
   >;
@@ -82,6 +99,22 @@ export interface PostingReadModel {
    * payroll purposes — the manual-journal source guard's set. Lazy: the
    * model implementation fetches once per post when asked. */
   findPayrollPurposeAccounts(): Promise<ReadonlySet<string>>;
+  /** PHASE-053 (W-53 — T-03): the analytic dimension definitions register
+   * — the fold's own input (fetched lazily, ONLY when the check is armed;
+   * zero overhead on the flag-OFF path). */
+  findDimensionDefinitions(): Promise<readonly DimensionDefinition[]>;
+  /** PHASE-053 (W-53 — T-03): the accounting.dimensions entitlement probe
+   * (the plan flag — at the declared neutral zero unless the tenant's plan
+   * carries it; the flag OFF = the INV-038 check SILENT, the plan's own
+   * law — fetched once per post). */
+  isDimensionsCheckEnabled(): Promise<boolean>;
+  /** PHASE-053 (W-53 — T-03): the EMPLOYEE hot slot's registry (the
+   * employees table — the FK-class verification the fold delegates to
+   * the service layer; lazy + cached per post like projects). */
+  findEmployee(employeeId: string): Promise<
+    | { id: string; status: "ACTIVE" | "SUSPENDED" | "TERMINATED" }
+    | undefined
+  >;
 }
 
 const MONEY_4DP = { precision: 19, scale: 4 } as const;
@@ -99,6 +132,66 @@ function money(value: Decimal): string {
 /** Round half-up to the stored rate scale (8dp). */
 function rate(value: Decimal): string {
   return value.toDecimalPlaces(RATE_8DP.scale, Decimal.ROUND_HALF_UP).toFixed(8);
+}
+
+/** The uuid shape (the hot-slot stamps' fail-closed face ahead of the
+ * journal_lines column floors — a malformed stamp is a typed refusal,
+ * never a raw 22P02 at INSERT). */
+const UUID_SHAPE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** The stamps of a spec line (the fold's input shape). */
+function stampsOf(line: JournalLineSpec): LineDimensionStamps {
+  return {
+    departmentId: line.departmentId,
+    regionId: line.regionId,
+    channelId: line.channelId,
+    employeeId: line.employeeId,
+    dimensions: line.dimensions,
+  };
+}
+
+/** The shape laws that hold WHENEVER stamps are present (flag-independent:
+ * the fail-closed face of the additive columns themselves — a malformed
+ * stamp never reaches the INSERT). */
+function assertStampShapes(spec: JournalSpec): void {
+  for (let index = 0; index < spec.lines.length; index += 1) {
+    const line = spec.lines[index]!;
+    const lineNo = index + 1;
+    const hotSlots: readonly [DimensionHotSlot, string | undefined][] = [
+      ["DEPARTMENT", line.departmentId],
+      ["REGION", line.regionId],
+      ["CHANNEL", line.channelId],
+      ["EMPLOYEE", line.employeeId],
+    ];
+    for (const [slot, value] of hotSlots) {
+      if (value === undefined || value === null || value === "") continue;
+      if (!UUID_SHAPE.test(value)) {
+        throw dimensionStampInvalid({
+          lineNo,
+          path: `line[${lineNo}].${slot.toLowerCase()}_id`,
+          reason: `the ${slot.toLowerCase()} stamp must be a uuid (got ${JSON.stringify(value)})`,
+        });
+      }
+    }
+    const bag = line.dimensions;
+    if (bag === undefined || bag === null) continue;
+    if (typeof bag !== "object" || Array.isArray(bag)) {
+      throw dimensionStampInvalid({
+        lineNo,
+        path: `line[${lineNo}].dimensions`,
+        reason: "the BAG stamps must be a {definitionCode: valueId} string record",
+      });
+    }
+    for (const [code, value] of Object.entries(bag)) {
+      if (typeof value !== "string" || value.length === 0) {
+        throw dimensionStampInvalid({
+          lineNo,
+          path: `line[${lineNo}].dimensions.${code}`,
+          reason: "the BAG stamp values must be non-empty value ids",
+        });
+      }
+    }
+  }
 }
 
 export class PostingEngine {
@@ -144,6 +237,11 @@ export class PostingEngine {
     if (!hasDebit || !hasCredit) {
       throw entryNotBalanced({ debit: hasDebit ? "1+" : "0", credit: hasCredit ? "1+" : "0" });
     }
+
+    // (2b) PHASE-053 (W-53 — T-03): the dimension stamps' shape laws —
+    //     whenever stamps are present, flag-independent (a malformed
+    //     stamp is a typed refusal, never a raw column-floor crash).
+    assertStampShapes(spec);
 
     // (3) Currency/FX: currency known; rate required and > 0 when ≠ base;
     //     base amounts computed; balance must hold in base currency.
@@ -295,9 +393,136 @@ export class PostingEngine {
         costCenterId: line.costCenterId,
         taxCodeId: line.taxCodeId,
         projectId: line.projectId,
+        // PHASE-053 (W-53 — T-03): the dimension stamps ride the engine's
+        // OWN line assembly (never a post-hoc rewrite) into the write plan.
+        departmentId: line.departmentId,
+        regionId: line.regionId,
+        channelId: line.channelId,
+        employeeId: line.employeeId,
+        dimensions: line.dimensions,
         memo: line.memo,
         isArApControl,
       });
+    }
+
+    // (6c) PHASE-053 (W-53 — T-03, INV-038): THE ANALYTIC-DIMENSION
+    //     COMPLETENESS CHECK — wired INSIDE the posting engine's
+    //     verification loop, gated by the accounting.dimensions plan
+    //     flag (the flag OFF = the check SILENT — the plan's own law).
+    //     Fail-closed on the account's required_dimensions config; the
+    //     typed refusals name the missing dimension BY PATH; zero residue
+    //     (the write phase is step 8 — nothing is written yet).
+    if (await model.isDimensionsCheckEnabled()) {
+      const definitions = await model.findDimensionDefinitions();
+      const byHotSlot = new Map<DimensionHotSlot, DimensionDefinition[]>();
+      for (const definition of definitions) {
+        if (definition.kind !== "HOT" || definition.hotSlot === null) continue;
+        const bucket = byHotSlot.get(definition.hotSlot) ?? [];
+        bucket.push(definition);
+        byHotSlot.set(definition.hotSlot, bucket);
+      }
+      const employeeCache = new Map<
+        string,
+        { id: string; status: "ACTIVE" | "SUSPENDED" | "TERMINATED" } | undefined
+      >();
+      for (let index = 0; index < spec.lines.length; index += 1) {
+        const line = spec.lines[index]!;
+        const resolvedLine = resolved[index]!;
+        const account = accountCache.get(resolvedLine.accountId);
+        const requiredDimensions = account === undefined ? [] : account.requiredDimensions;
+        const stamps = stampsOf(line);
+        // (6c.1) The config surface fails closed (an unknown code, an
+        //        INACTIVE definition, or a non-array shape is a typed
+        //        refusal — never a silent default).
+        const resolution = resolveRequiredDimensions(requiredDimensions, definitions);
+        for (const failure of resolution.failures) {
+          if (failure.kind === "DIMENSION_CONFIG_SHAPE") {
+            throw dimensionConfigInvalid({
+              accountId: resolvedLine.accountId,
+              reason: failure.reason,
+            });
+          }
+          throw dimensionConfigInvalid({
+            accountId: resolvedLine.accountId,
+            reason:
+              failure.kind === "DIMENSION_UNKNOWN"
+                ? "the code is not in the definitions register"
+                : "the definition is INACTIVE",
+            code: failure.code,
+          });
+        }
+        // (6c.2) INV-038's own check: every required dimension stamped on
+        //        its legal seat, every stamp a REGISTERED value.
+        for (const failure of checkDimensionCompleteness(
+          { lineNo: resolvedLine.lineNo, stamps },
+          resolution.required,
+        )) {
+          if (failure.kind === "DIMENSION_REQUIRED") {
+            throw dimensionRequired({
+              dimensionCode: failure.dimensionCode,
+              path: failure.path,
+              lineNo: resolvedLine.lineNo,
+            });
+          }
+          if (failure.kind === "DIMENSION_VALUE_UNKNOWN") {
+            throw dimensionValueUnknown({
+              dimensionCode: failure.dimensionCode,
+              valueId: failure.valueId,
+              path: failure.path,
+              lineNo: resolvedLine.lineNo,
+            });
+          }
+          throw dimensionSlotMismatch({
+            dimensionCode: failure.dimensionCode,
+            path: failure.path,
+            lineNo: resolvedLine.lineNo,
+          });
+        }
+        // (6c.3) The PRESENT-stamp registry laws (beyond the required set —
+        //        a stamp that IS present must be a registered value of its
+        //        slot's ACTIVE definitions; the EMPLOYEE slot's registry is
+        //        the employees table: existence + ACTIVE, the projects
+        //        precedent's own class).
+        const hotPresents: readonly [DimensionHotSlot, string | null | undefined][] = [
+          ["DEPARTMENT", stamps.departmentId],
+          ["REGION", stamps.regionId],
+          ["CHANNEL", stamps.channelId],
+        ];
+        for (const [slot, value] of hotPresents) {
+          if (value === undefined || value === null || value === "") continue;
+          const slotDefinitions = (byHotSlot.get(slot) ?? []).filter(
+            (definition) => definition.status === "ACTIVE",
+          );
+          const registered = slotDefinitions.some((definition) =>
+            definition.values.some((candidate) => candidate.code === value),
+          );
+          if (!registered) {
+            throw dimensionValueUnknown({
+              dimensionCode: slotDefinitions.length > 0 ? slotDefinitions[0]!.code : slot.toLowerCase(),
+              valueId: value,
+              path: `line[${resolvedLine.lineNo}].${slot.toLowerCase()}_id`,
+              lineNo: resolvedLine.lineNo,
+            });
+          }
+        }
+        const employeeStamp = stamps.employeeId;
+        if (employeeStamp !== undefined && employeeStamp !== null && employeeStamp !== "") {
+          if (!employeeCache.has(employeeStamp)) {
+            employeeCache.set(employeeStamp, await model.findEmployee(employeeStamp));
+          }
+          const employee = employeeCache.get(employeeStamp);
+          if (employee === undefined) {
+            throw employeeNotFound({ employeeId: employeeStamp, lineNo: resolvedLine.lineNo });
+          }
+          if (employee.status !== "ACTIVE") {
+            throw employeeInactive({
+              employeeId: employeeStamp,
+              status: employee.status,
+              lineNo: resolvedLine.lineNo,
+            });
+          }
+        }
+      }
     }
 
     // (7) Balanced: Σdebit = Σcredit in document AND base currency, 0
@@ -372,6 +597,11 @@ export function lineOf(partial: Partial<JournalLineSpec> & { direction: Directio
     costCenterId: partial.costCenterId,
     taxCodeId: partial.taxCodeId,
     projectId: partial.projectId,
+    departmentId: partial.departmentId,
+    regionId: partial.regionId,
+    channelId: partial.channelId,
+    employeeId: partial.employeeId,
+    dimensions: partial.dimensions,
     memo: partial.memo,
   };
 }

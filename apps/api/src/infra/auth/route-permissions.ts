@@ -661,6 +661,31 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/accounting/cost-centers/:id",
     permission: "accounting.cost_centers.manage",
   },
+  // PHASE-053 (W-53 — T-03, dated 2026-12-02): the analytic dimension
+  // definitions' register — the four routes bind the W-52-seeded
+  // accounting.dimensions.manage key (the 0142 §1 grants; zero new keys,
+  // the drift stays 380 — the routes ledger's dated note at the landing
+  // wave, the 0116 §1 keys-seed-first precedent).
+  {
+    method: "GET",
+    path: "/api/v1/accounting/dimensions",
+    permission: "accounting.dimensions.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/accounting/dimensions",
+    permission: "accounting.dimensions.manage",
+  },
+  {
+    method: "PATCH",
+    path: "/api/v1/accounting/dimensions/:id",
+    permission: "accounting.dimensions.manage",
+  },
+  {
+    method: "PUT",
+    path: "/api/v1/accounting/accounts/:id/required-dimensions",
+    permission: "accounting.dimensions.manage",
+  },
   {
     method: "GET",
     path: "/api/v1/accounting/numbering/assignments",

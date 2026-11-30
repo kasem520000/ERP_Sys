@@ -2,6 +2,7 @@ import { Module } from "@nestjs/common";
 
 import { AuditModule } from "../audit/audit.module";
 import { PartnerSubledgerService } from "../partners/application/subledger-service";
+import { PostingBudgetGuard } from "../budgeting/application/posting-guard";
 import { CoaService } from "./application/coa-service";
 import { PeriodService } from "./application/period-service";
 import { FxService } from "./application/fx-service";
@@ -12,10 +13,12 @@ import { NumberingService } from "./application/numbering-service";
 import { OpeningBalancesPostingService } from "./application/opening-balances-service";
 import { YearEndService } from "./application/year-end-service";
 import { ReconciliationService } from "./application/reconciliation-service";
+import { DimensionDefinitionsService } from "./application/dimension-definitions-service";
 import { AccountingController } from "./presentation/accounting.controller";
 import { JournalsController } from "./presentation/journals.controller";
 import { GlController } from "./presentation/gl.controller";
 import { PARTNER_SUBLEDGER_PORT } from "./application/partner-subledger-port";
+import { BUDGET_AVAILABILITY_PORT } from "./application/budget-availability-port";
 
 /**
  * Accounting module (PHASE-007): the posting engine + fiscal calendar + GL.
@@ -32,6 +35,11 @@ import { PARTNER_SUBLEDGER_PORT } from "./application/partner-subledger-port";
   controllers: [AccountingController, JournalsController, GlController],
   providers: [
     { provide: PARTNER_SUBLEDGER_PORT, useClass: PartnerSubledgerService },
+    // PHASE-053 (W-53 — T-03, A-11): the budget-availability seam — the
+    // budgeting module's PostingBudgetGuard (the second composition-point
+    // binding, the partner-subledger precedent's own class; DR-004's
+    // letter holds: the PURE engine stays budget-free).
+    { provide: BUDGET_AVAILABILITY_PORT, useClass: PostingBudgetGuard },
     CoaService,
     PeriodService,
     FxService,
@@ -42,6 +50,7 @@ import { PARTNER_SUBLEDGER_PORT } from "./application/partner-subledger-port";
     OpeningBalancesPostingService,
     YearEndService,
     ReconciliationService,
+    DimensionDefinitionsService,
   ],
   exports: [
     CoaService,
@@ -54,6 +63,7 @@ import { PARTNER_SUBLEDGER_PORT } from "./application/partner-subledger-port";
     OpeningBalancesPostingService,
     YearEndService,
     ReconciliationService,
+    DimensionDefinitionsService,
   ],
 })
 export class AccountingModule {}
