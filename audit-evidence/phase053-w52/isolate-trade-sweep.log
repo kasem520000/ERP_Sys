@@ -1,0 +1,83 @@
+
+ RUN  v3.2.7 /home/z/my-project/ERP_Sys_clone/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... 
+ok
+
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/my-project/ERP_Sys_clone/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-11-30 02:07:13.669 UTC [31138] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-11-30 02:07:13.670 UTC [31138] LOG:  listening on IPv6 address "::1", port 42159
+2026-11-30 02:07:13.670 UTC [31138] LOG:  listening on IPv4 address "127.0.0.1", port 42159
+
+2026-11-30 02:07:13.670 UTC [31138] LOG:  listening on Unix socket "/tmp/.s.PGSQL.42159"
+
+2026-11-30 02:07:13.672 UTC [31141] LOG:  database system was shut down at 2026-11-30 02:07:13 UTC
+
+2026-11-30 02:07:13.673 UTC [31138] LOG:  database system is ready to accept connections
+
+ ✓ src/__db__/trade/trade-lc-sweep.db.spec.ts (6 tests) 501ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  02:07:12
+   Duration  7.17s (transform 868ms, setup 0ms, collect 1.66s, tests 501ms, environment 0ms, prepare 56ms)
+
+2026-11-30 02:07:19.843 UTC [31138] LOG:  received fast shutdown request
+2026-11-30 02:07:19.843 UTC [31138] LOG:  aborting any active transactions
+2026-11-30 02:07:19.843 UTC [31219] FATAL:  terminating connection due to administrator command
+2026-11-30 02:07:19.845 UTC [31138] LOG:  background worker "logical replication launcher" (PID 31144) exited with exit code 1
+
+2026-11-30 02:07:19.847 UTC [31139] LOG:  shutting down
+
+2026-11-30 02:07:19.847 UTC [31139] LOG:  checkpoint starting: shutdown immediate
+
+(node:31197) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:31197) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-11-30 02:07:19.873 UTC [31139] LOG:  checkpoint complete: wrote 3261 buffers (19.9%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.016 s, sync=0.010 s, total=0.027 s; sync files=3119, longest=0.001 s, average=0.001 s; distance=31120 kB, estimate=31120 kB; lsn=0/33428D8, redo lsn=0/33428D8
+
+2026-11-30 02:07:19.881 UTC [31138] LOG:  database system is shut down
+

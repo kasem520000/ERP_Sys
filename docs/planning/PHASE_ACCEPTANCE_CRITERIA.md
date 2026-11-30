@@ -2586,6 +2586,49 @@ the web plane · the proof pack · the treasury notifications category);
 the implementation waves W-52…W-66 BLOCKED until the owner's approval
 dispatch — إذن إطلاق فقط، وليست موافقة إنتاج — تسليم لا قبول.]**
 
+**[Dated 2026-11-30 (PHASE-053 W-52 THE FOUNDATION — criterion #1's
+migration arms GREEN + the six pure folds of criteria #2/#3/#4/#6/#7
+delivered; the owner's approval dispatch §1a RECORDED at the plan's §1a
+— the five §7 rulings (أ)…(هـ) binding, the launch authorization ONLY,
+تسليم لا قبول; DR-053-01 created per the ruling (ج)'s own order): the
+§0a verification first (the SEVEN anchors intact · the TWELFTH
+environment reset recovered and disclosed — the sandbox restore dropped
+1,858 tracked files, all restored from the remote, ZERO local-only
+content lost, the tree ZERO-DIFF at `f9c6fae` re-proven) — THE ELEVEN
+SLOTS 0132–0142 + EVERY MIRROR (the chain 131 → 142 · the catalog
+360 → 382 · the drift 366 → 380 zero-drift from the first increment ·
+ROUTE_PERMISSIONS 1,222 standing · THE 0127 TRIGGER-REGISTRY WIDENING
+4 → 7 at BOTH floors — DR-053-01) + THE TS WIDENING COHERENT
+(WORKFLOW_TRIGGER_ENTITIES + submitTransitionStatusFor +
+readDocumentFacts' three own reads + the labels/paths/maps) + THE SIX
+PURE FOLDS (56 unit tests: the INV-038 evaluator with the BY-PATH
+refusals + the XOR law · the closure/rollup with THE
+SNAPSHOT-EQUIVALENCE property · the G-68 balancing + the auto-reversal
+pair + the hedge netting · the G-69 zero-sum + the pairing law + the
+partial carry · the G-70 mirrored/sign-inverted derivation + the pairing
+check · the three feeds' merge + the bucket arithmetic) + THE TWO SCHEMA
+SPECS (43 + 29 arms, every law refused BY NAME, each rejection arm its
+own world — including THE 0142 GRANTS CENSUS) + THE A-SUITE EXTENSION
+(+132 arms over the twenty-two tables) + THE CLOSED-CATALOG REGISTRATION
+(FEATURE_DEPS + the twelve flags with the business+enterprise-internal
+edges + FEATURE_CATALOG's PHASE-053 section — the §5 same-PR law) —
+THE FULL BATTERY: typecheck 8/8 · lint 8/8 · depcruise clean (2,353 ·
+17,510) · unit 8/8 — 2,346 (the standing 2,290 + 56 EXACT) · THE FULL
+DB ENVELOPE 327 spec files · 4,847 tests · 0 failed · 0 skipped (the
+SEVEN standing isolates standalone FIRST) · THE 142-CHAIN FROM ZERO
+TWICE (both [check-rls] OK — 382 catalog tables) · docs:validate 34/34 ·
+i18n 100% both + mobile · manifests 13/13 · id-ledger 0 errors +
+self-test OK · history-secrets 0 (the slices mode, the SEVEN anchors
+walked) · the standing checks ALL PASS — NINE HONEST CATCHES disclosed
+and corrected at the original sites (the README's own record, the
+ic_trade rename the F1 law's own class); the criterion's remaining arm
+— THE CROSS-TENANT ATTACK against the intercompany vouchers — is W-65's
+proof-pack arm (the substrate stands: the legs are tenant-local by
+construction, the voucher reference a BARE uuid). Every log at
+`audit-evidence/phase053-w52/` — the SIXTY-FIFTH consecutive
+same-session wave; the standing push-each-step order honored across the
+wave's three commits.]**
+
 ### PHASE-052 — Workflow & Approvals Engine (OPENED AT PLAN 2026-11-27 — the owner's review-framework law: the ledger opens with the plan and closes with the closure; every criterion carries its ARMS and its WAVES; the master plan `agent-ctx/PHASE-052-MASTER-PLAN.md` §3/§4 is the binding division; the launch dispatch's standing orders carried verbatim — «عند الانتهاء من أي خطوة ادفعها إلى المستودع» · «تسليم لا قبول»; the 051 completion report §5 handoff is the declared base — the change orders (048) and the duty drawback claims (051) the FIRST documents to bind multi-step chains; the reservations G-67 · INV-037 — NO BR reservation this phase — لا كتابة خارجها)
 
 1. **Migrations 0127–0130 (the honest slots — the phase doc's 0090…0093

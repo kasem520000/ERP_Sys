@@ -722,3 +722,29 @@ topics — the 055 webhook platform's ingestion surface). **LEDGER-FREE BY DESIG
 | `workflow.delegation` | The absence delegation plane | 052 | business + enterprise |
 | `workflow.escalation` | The SLA escalation plane (the sweep, the reminders) | 052 | business + enterprise |
 | `workflow.tasks` | The tasks lane (the TASK steps) | 052 | business + enterprise |
+
+## PHASE-053 — the accounting-depth & treasury horizontal pack (the owner's approval dispatch §1a ruling (ب), 2026-11-30)
+
+The twelve depth flags (the doc §4's eight + the four the v3.1/CR-46 + v3.2/CR-50 scope additions
+carry) — seeded at migration 0142 on **business + enterprise** with **STARTER at the declared
+neutral zero** (the 0130 pattern verbatim: a HORIZONTAL capability, plan-gated never
+template-gated — the capabilities matrix carries zero template delta). The closed catalog's
+dependency edges (feature-catalog.ts, the §5 same-PR law): every chain resolves inside the
+business+enterprise grants. The `accounting.ic_trade` spelling is the F1 dated correction — the
+plan's original `ic-trade` hyphen refused by the entitlements key-shape floor (0122's CHECK) at
+W-52's first full-envelope run.
+
+| key | Feature | Phase | Entitlement gate |
+|-----|---------|-------|------------------|
+| `accounting.dimensions` | The analytic dimensions — the definitions register, the HOT slots + the jsonb bag, INV-038's completeness at posting | 053 | business + enterprise |
+| `accounting.revaluation` | The FX revaluation engine — the per-period runs, G-68, the auto-reversal pair, the hedges (default OFF) | 053 | business + enterprise |
+| `accounting.netting` | The AR/AP netting for dual-role partners — G-69's paired applications | 053 | business + enterprise |
+| `accounting.intercompany` | The intercompany vouchers — G-70's mirrored per-tenant legs, zero cross-tenant writes | 053 | business + enterprise |
+| `accounting.dualbook` | The dual-book layer — the ZAKAT reconciling tag on adjusting journals (R-02, the ruling (د)) | 053 | business + enterprise |
+| `accounting.ic_trade` | The IC trade links — the PO↔SO matching + the clearance statement (R-07) | 053 | business + enterprise |
+| `treasury.forecasts` | The cash-flow forecasts — the AR/AP aging + recurring + budget assembly | 053 | business + enterprise |
+| `treasury.position` | The daily cash position — the per-account · per-currency drill-down | 053 | business + enterprise |
+| `treasury.guarantees` | The bank guarantees register with the expiry alerts | 053 | business + enterprise |
+| `treasury.vaults` | The vault registers + the multi-currency boxes | 053 | business + enterprise |
+| `treasury.travel` | The employee-spend family's travel plane — requests, advances, per-diem (L1-07) | 053 | business + enterprise |
+| `treasury.cards` | The corporate-card program — the register + the statement-import riding the bank machinery (L1-09) | 053 | business + enterprise |

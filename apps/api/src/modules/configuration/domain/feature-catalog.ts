@@ -387,6 +387,35 @@ export const FEATURE_DEPS: Readonly<Record<string, readonly string[]>> = Object.
   "workflow.delegation": ["workflow.engine"],
   "workflow.escalation": ["workflow.engine"],
   "workflow.tasks": ["workflow.engine"],
+  // PHASE-053 (W-52 — the owner's approval dispatch §1a ruling (ب),
+  // 2026-11-30): the TWELVE depth flags — the doc §4's eight + the
+  // four the v3.1/CR-46 + v3.2/CR-50 scope additions carry (the F1
+  // dated correction: the plan's original ic-trade hyphen refused by
+  // the entitlements key-shape floor — renamed ic_trade at every
+  // site). The dependency edges keep every chain inside the
+  // business+enterprise grants (the flags land on both plans at 0142
+  // — the 0130 pattern); NO industry-template enablements — the
+  // depth pack is a HORIZONTAL capability, plan-gated never
+  // template-gated (D-04). dimensions stamps the journal lines
+  // (journal_entries); revaluation rides the multi-currency core;
+  // netting applies the AR/AP subledgers (general_ledger);
+  // intercompany posts per-tenant journals; dualbook tags the
+  // adjusting entries; ic_trade composes intercompany with the
+  // order surfaces; the treasury registers stand on the accounts
+  // substrate (travel on the expense-claim machinery, cards on the
+  // bank-reconciliation statement import).
+  "accounting.dimensions": ["accounting.journal_entries"],
+  "accounting.revaluation": ["accounting.multi_currency"],
+  "accounting.netting": ["accounting.general_ledger"],
+  "accounting.intercompany": ["accounting.journal_entries"],
+  "accounting.dualbook": ["accounting.journal_entries"],
+  "accounting.ic_trade": ["accounting.intercompany", "sales.orders", "purchasing.orders"],
+  "treasury.forecasts": ["treasury.accounts"],
+  "treasury.position": ["treasury.accounts"],
+  "treasury.guarantees": ["treasury.accounts"],
+  "treasury.vaults": ["treasury.accounts"],
+  "treasury.travel": ["treasury.expenses"],
+  "treasury.cards": ["treasury.bank_reconciliation"],
   // consolidation
   "consolidation.groups": ["accounting.multi_currency", "accounting.fiscal_calendar"],
   "consolidation.eliminations": ["consolidation.groups"],

@@ -73,16 +73,27 @@ CREATE TABLE IF NOT EXISTS "analytic_dimension_definitions" (
   CONSTRAINT uq_analytic_dimension_definitions_tenant_code UNIQUE ("tenant_id", "code"),
   CONSTRAINT ck_analytic_dimension_definitions_kind
     CHECK ("kind" IN ('HOT', 'BAG')),
-  -- THE HOT/BAG XOR LAW (D-05's own structural face).
+  -- THE HOT/BAG XOR LAW (D-05's own structural face — NULL-SAFE BY
+  -- CONSTRUCTION: the explicit IS NOT NULL arm closes the NULL hole a
+  -- bare IN-list leaves (a NULL comparison inside a CHECK reads as
+  -- UNKNOWN and PASSES — the classic floor a tenant must never slip
+  -- through; a HOT definition without its slot is refused, always).
   CONSTRAINT ck_analytic_dimension_definitions_hot_slot
     CHECK (
-      ("kind" = 'HOT' AND "hot_slot" IN ('DEPARTMENT', 'REGION', 'CHANNEL', 'EMPLOYEE'))
+      ("kind" = 'HOT' AND "hot_slot" IS NOT NULL
+        AND "hot_slot" IN ('DEPARTMENT', 'REGION', 'CHANNEL', 'EMPLOYEE'))
       OR ("kind" = 'BAG' AND "hot_slot" IS NULL)
     ),
   -- THE EMPLOYEE-SLOT LAW: the employees registry is the value source —
-  -- a tenant-defined values list on the EMPLOYEE slot is refused.
+  -- a tenant-defined values list on the EMPLOYEE slot is refused (the
+  -- typeof guard FIRST: jsonb_array_length raises 22023 on a non-array,
+  -- never the clean 23514 refusal — the guard keeps the law a floor,
+  -- not a crash).
   CONSTRAINT ck_analytic_dimension_definitions_employee_slot_values
-    CHECK ("hot_slot" <> 'EMPLOYEE' OR jsonb_array_length("values") = 0),
+    CHECK (
+      "hot_slot" IS DISTINCT FROM 'EMPLOYEE'
+      OR (jsonb_typeof("values") = 'array' AND jsonb_array_length("values") = 0)
+    ),
   CONSTRAINT ck_analytic_dimension_definitions_values_shape
     CHECK (jsonb_typeof("values") = 'array'),
   CONSTRAINT ck_analytic_dimension_definitions_status

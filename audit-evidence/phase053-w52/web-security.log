@@ -1,0 +1,279 @@
+
+> erp-platform@0.1.0 test:web-security /home/z/my-project/ERP_Sys_clone
+> pnpm --filter @erp/web build && pnpm --filter @erp/web exec playwright test -c playwright.probe.config.ts
+
+
+> @erp/web@0.1.0 build /home/z/my-project/ERP_Sys_clone/apps/web
+> next build
+
+▲ Next.js 16.4.3 (Turbopack)
+✓ Running next.config.ts took 147ms
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
+
+
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+  Creating an optimized production build ...
+✓ Compiled successfully in 24.1s
+  Running TypeScript ...
+  Finished TypeScript in 24.7s ...
+  Collecting page data using 1 worker ...
+  Generating static pages using 1 worker (0/381) ...
+  Generating static pages using 1 worker (95/381) 
+  Generating static pages using 1 worker (190/381) 
+  Generating static pages using 1 worker (285/381) 
+✓ Generating static pages using 1 worker (381/381) in 1357ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /_not-found
+├ ƒ /[locale]
+├ ƒ /[locale]/accept-invitation
+├ ƒ /[locale]/accounting/accounts
+├ ƒ /[locale]/accounting/approvals
+├ ƒ /[locale]/accounting/gl
+├ ƒ /[locale]/accounting/journals
+├ ƒ /[locale]/accounting/journals/[id]
+├ ƒ /[locale]/accounting/journals/new
+├ ƒ /[locale]/accounting/periods
+├ ƒ /[locale]/accounting/projects
+├ ƒ /[locale]/accounting/rates
+├ ƒ /[locale]/assets/maintenance
+├ ƒ /[locale]/assets/meters
+├ ƒ /[locale]/assets/scan
+├ ƒ /[locale]/assets/transfers
+├ ƒ /[locale]/audit
+├ ƒ /[locale]/billing
+├ ƒ /[locale]/branches
+├ ƒ /[locale]/budgeting
+├ ƒ /[locale]/budgeting/[id]
+├ ƒ /[locale]/budgeting/import
+├ ƒ /[locale]/budgeting/new
+├ ƒ /[locale]/budgeting/reports
+├ ƒ /[locale]/checkout
+├ ƒ /[locale]/communication/inbox
+├ ƒ /[locale]/consolidation
+├ ƒ /[locale]/consolidation/eliminations
+├ ƒ /[locale]/consolidation/eliminations/new
+├ ƒ /[locale]/consolidation/groups/[id]
+├ ƒ /[locale]/consolidation/runs
+├ ƒ /[locale]/crm/billing
+├ ƒ /[locale]/crm/contracts
+├ ƒ /[locale]/crm/pipeline
+├ ƒ /[locale]/crm/service-orders
+├ ƒ /[locale]/crm/tasks
+├ ƒ /[locale]/crm/time
+├ ƒ /[locale]/dashboard
+├ ƒ /[locale]/distribution/routes
+├ ƒ /[locale]/distribution/settlements
+├ ƒ /[locale]/distribution/tiers
+├ ƒ /[locale]/distribution/van
+├ ƒ /[locale]/fixed-assets
+├ ƒ /[locale]/fixed-assets/[id]
+├ ƒ /[locale]/fixed-assets/[id]/edit
+├ ƒ /[locale]/fixed-assets/categories
+├ ƒ /[locale]/fixed-assets/depreciation
+├ ƒ /[locale]/fixed-assets/disposals
+├ ƒ /[locale]/fixed-assets/new
+├ ƒ /[locale]/fixed-assets/reports
+├   /[locale]/forgot-password
+│ ├ ● /ar/forgot-password
+│ └ ● /en/forgot-password
+├ ƒ /[locale]/hr/attendance
+├ ƒ /[locale]/hr/attendance/import
+├ ƒ /[locale]/hr/leave
+├ ƒ /[locale]/hr/org-structure
+├ ƒ /[locale]/hr/performance
+├ ƒ /[locale]/hr/recruitment
+├ ƒ /[locale]/hr/self
+├ ƒ /[locale]/hr/shifts
+├ ƒ /[locale]/hr/training
+├ ƒ /[locale]/installments
+├ ƒ /[locale]/installments/[id]
+├ ƒ /[locale]/installments/new
+├ ƒ /[locale]/installments/reports
+├ ƒ /[locale]/inventory/abc
+├ ƒ /[locale]/inventory/adjustments
+├ ƒ /[locale]/inventory/batches
+├ ƒ /[locale]/inventory/counting
+├ ƒ /[locale]/inventory/cycle-counts
+├ ƒ /[locale]/inventory/import
+├ ƒ /[locale]/inventory/items
+├ ƒ /[locale]/inventory/items/[id]
+├ ƒ /[locale]/inventory/items/new
+├ ƒ /[locale]/inventory/locations
+├ ƒ /[locale]/inventory/moves
+├ ƒ /[locale]/inventory/pick-waves
+├ ƒ /[locale]/inventory/price-lists
+├ ƒ /[locale]/inventory/quarantine
+├ ƒ /[locale]/inventory/serials
+├ ƒ /[locale]/inventory/stock
+├ ƒ /[locale]/inventory/transfers
+├ ƒ /[locale]/inventory/warehouses
+├ ƒ /[locale]/job-cards
+├ ƒ /[locale]/login
+├ ƒ /[locale]/manufacturing/boms
+├ ƒ /[locale]/manufacturing/downtime
+├ ƒ /[locale]/manufacturing/genealogy
+├ ƒ /[locale]/manufacturing/mps
+├ ƒ /[locale]/manufacturing/mrp
+├ ƒ /[locale]/manufacturing/orders
+├ ƒ /[locale]/manufacturing/qc
+├ ƒ /[locale]/manufacturing/routings
+├ ƒ /[locale]/manufacturing/shopfloor
+├ ƒ /[locale]/manufacturing/standard-costs
+├ ƒ /[locale]/manufacturing/work-centers
+├ ƒ /[locale]/mfa
+├ ƒ /[locale]/notes
+├ ƒ /[locale]/notes/[id]
+├ ƒ /[locale]/notes/calendar
+├ ƒ /[locale]/notes/new
+├ ƒ /[locale]/notes/reports
+├ ƒ /[locale]/notifications
+├   /[locale]/offline
+│ ├ ● /ar/offline
+│ └ ● /en/offline
+├ ƒ /[locale]/onboarding
+├ ƒ /[locale]/opening-balances
+├ ƒ /[locale]/partners
+├ ƒ /[locale]/partners/[id]
+├ ƒ /[locale]/partners/new
+├ ƒ /[locale]/payroll
+├ ƒ /[locale]/payroll/employees/[id]
+├ ƒ /[locale]/payroll/employees/new
+├ ƒ /[locale]/payroll/eosb
+├ ƒ /[locale]/payroll/loans
+├ ƒ /[locale]/payroll/loans/[id]
+├ ƒ /[locale]/payroll/loans/new
+├ ƒ /[locale]/payroll/reports
+├ ƒ /[locale]/payroll/runs
+├ ƒ /[locale]/payroll/runs/[id]
+├ ƒ /[locale]/payroll/runs/new
+├ ƒ /[locale]/payroll/statutory-profiles
+├ ƒ /[locale]/payroll/structures
+├ ƒ /[locale]/payroll/structures/[id]
+├ ƒ /[locale]/platform
+├ ƒ /[locale]/platform/audit
+├ ƒ /[locale]/platform/devices
+├ ƒ /[locale]/platform/einvoicing-funnel
+├ ƒ /[locale]/platform/slo
+├ ƒ /[locale]/platform/sync-health
+├ ƒ /[locale]/platform/sync-reconciliation
+├ ƒ /[locale]/platform/tenants/[id]
+├ ƒ /[locale]/pos
+├ ƒ /[locale]/pos/floor
+├ ƒ /[locale]/pos/reconciliation
+├ ƒ /[locale]/pos/terminals
+├ ƒ /[locale]/pricing
+├ ƒ /[locale]/projects
+├ ƒ /[locale]/projects/contracting
+├ ƒ /[locale]/projects/fieldservice
+├ ƒ /[locale]/purchasing/ap
+├ ƒ /[locale]/purchasing/blanket-orders
+├ ƒ /[locale]/purchasing/capex-requests
+├ ƒ /[locale]/purchasing/debit-notes
+├ ƒ /[locale]/purchasing/invoices
+├ ƒ /[locale]/purchasing/orders
+├ ƒ /[locale]/purchasing/receipts
+├ ƒ /[locale]/purchasing/returns
+├ ƒ /[locale]/purchasing/rfq
+├ ƒ /[locale]/purchasing/supplier-scorecards
+├ ƒ /[locale]/quality/calibration
+├ ƒ /[locale]/quality/capa
+├ ƒ /[locale]/quality/coa
+├ ƒ /[locale]/quality/complaints
+├ ƒ /[locale]/quality/ncr
+├ ƒ /[locale]/quality/spc
+├ ƒ /[locale]/register
+├ ƒ /[locale]/reports
+├ ƒ /[locale]/reports/vat-return
+├ ƒ /[locale]/roles
+├ ƒ /[locale]/sales/ar
+├ ƒ /[locale]/sales/commissions
+├ ƒ /[locale]/sales/credit-notes
+├ ƒ /[locale]/sales/deliveries
+├ ƒ /[locale]/sales/dunning
+├ ƒ /[locale]/sales/invoices
+├ ƒ /[locale]/sales/quotes
+├ ƒ /[locale]/sales/returns
+├   /[locale]/security
+│ ├ ● /ar/security
+│ └ ● /en/security
+├ ƒ /[locale]/sessions
+├ ƒ /[locale]/settings
+├ ƒ /[locale]/settings/communication
+├ ƒ /[locale]/settings/custom-fields
+├ ƒ /[locale]/settings/imports
+├ ƒ /[locale]/settings/password
+├ ƒ /[locale]/settings/tax/codes
+├ ƒ /[locale]/settings/tax/einvoicing
+├ ƒ /[locale]/settings/tax/packs
+├ ƒ /[locale]/settings/tax/registrations
+├ ƒ /[locale]/settings/tax/zatca-devices
+├ ƒ /[locale]/settings/templates
+├ ƒ /[locale]/settings/workflows
+├ ƒ /[locale]/support-sessions
+├ ƒ /[locale]/trade/certificates
+├ ƒ /[locale]/trade/customs
+├ ƒ /[locale]/trade/drawbacks
+├ ƒ /[locale]/trade/incoterms
+├ ƒ /[locale]/trade/lc
+├ ƒ /[locale]/trade/shipments
+├ ƒ /[locale]/treasury/accounts
+├ ƒ /[locale]/treasury/accounts/[id]
+├ ƒ /[locale]/treasury/bank-rec
+├ ƒ /[locale]/treasury/expenses
+├ ƒ /[locale]/treasury/payments
+├ ƒ /[locale]/treasury/payments/[id]
+├ ƒ /[locale]/treasury/payments/new
+├ ƒ /[locale]/treasury/receipts
+├ ƒ /[locale]/treasury/receipts/[id]
+├ ƒ /[locale]/treasury/receipts/new
+├ ƒ /[locale]/treasury/shifts
+├ ƒ /[locale]/treasury/transfers
+├   /[locale]/unlock
+│ ├ ● /ar/unlock
+│ └ ● /en/unlock
+├ ƒ /[locale]/users
+├ ƒ /[locale]/vehicles
+├ ƒ /[locale]/workflow/act
+├ ƒ /[locale]/workflow/approvals
+├ ƒ /[locale]/workflow/tasks
+├ ƒ /api/bff/[...path]
+├ ƒ /api/bff/audit/events/export
+├ ƒ /api/bff/identity/mfa/bootstrap
+├ ƒ /api/bff/session
+├ ƒ /api/bff/session/accept
+└ ƒ /csp-report
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+
+[WebServer] (node:9628) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:9640) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 6 tests using 1 worker
+
+(node:9659) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/security/headers-csp.spec.ts:15:7 › secure headers probe › document routes carry the full §8 header set (263ms)
+  ✓  2 tests/security/headers-csp.spec.ts:37:7 › secure headers probe › per-request nonces rotate and scripts reference them (30ms)
+  ✓  3 tests/security/headers-csp.spec.ts:47:7 › secure headers probe › no third-party assets are referenced (SRI n/a assertion) (15ms)
+  ✓  4 tests/security/headers-csp.spec.ts:55:7 › secure headers probe › nonce'd document actually executes its scripts (CSP not breaking the app) (498ms)
+  ✓  5 tests/security/headers-csp.spec.ts:68:7 › PHASE-024 T9 — BFF header set + M-03 cookie DOM probe › BFF JSON responses carry the fixed security header set (unauthenticated 4xx) (41ms)
+  ✓  6 tests/security/headers-csp.spec.ts:84:7 › PHASE-024 T9 — BFF header set + M-03 cookie DOM probe › M-03: erp_session is httpOnly (JS-blind) while erp_csrf stays readable (354ms)
+
+  6 passed (3.0s)

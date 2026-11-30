@@ -1,0 +1,6 @@
+
+> erp-platform@0.1.0 check:ui-catalog /home/z/my-project/ERP_Sys_clone
+> tsx scripts/check-ui-catalog-coverage.ts
+
+== ui catalog coverage: 39 component exports ↔ 62 catalog rows ==
+export↔row parity green.

@@ -42,7 +42,6 @@ SET ROLE erp_migrate;
 --> statement-breakpoint
 -- ---------------------------------------------------------------------------
 -- 1. The books register (D-14 — IFRS the default + ZAKAT the alternate).
---> statement-breakpoint
 CREATE TABLE IF NOT EXISTS "accounting_books" (
   "id" uuid NOT NULL,
   "tenant_id" uuid NOT NULL REFERENCES "tenants" ("id") ON DELETE RESTRICT,
@@ -76,25 +75,42 @@ CREATE TABLE IF NOT EXISTS "accounting_books" (
 );
 
 --> statement-breakpoint
--- EXACTLY ONE DEFAULT BOOK PER TENANT (the partial unique).
-CREATE UNIQUE INDEX IF NOT EXISTS uq_accounting_books_tenant_default
-  ON "accounting_books" ("tenant_id") WHERE "is_default";
+-- THE ONE-DEFAULT LAW IS THE PAIR BELOW THE TABLE (no dedicated
+-- partial unique: the (tenant, code) uniqueness + the default-shape
+-- CHECK — only IFRS may carry the default — make a second default
+-- row UNREACHABLE; a partial unique would be dead furniture on every
+-- write, and ships nowhere).
 
 --> statement-breakpoint
--- THE PLATFORM SEED (D-14: the two rows platform-seeded): every
--- EXISTING tenant gets the pair (idempotent — the ON CONFLICT skips
--- tenants already carrying a row; the future tenants' rows land with
--- the provisioning hook, W-58's wiring). The seed writes under the
--- migration role — the tenant-scoped DATA plane's own birth act,
--- never an operational write.
+-- ---------------------------------------------------------------------------
+-- 1b. THE PLATFORM SEED (D-14: the two rows platform-seeded for every
+--     EXISTING tenant) — THROUGH THE MIGRATION-PLANE GATE (the 0093/0094
+--     pattern): temporary, self-dropped policies so the seed's reads and
+--     writes pass the FORCE-RLS floors; the FINAL policy set is EXACTLY
+--     the pre-seed set (the RLS checker's world unchanged). Both sides
+--     DROP IF EXISTS: a crashed attempt that left a policy behind
+--     converges when drizzle re-runs this file. The future tenants' rows
+--     land with the provisioning service's own hook (W-58's wiring).
+-- ---------------------------------------------------------------------------
+--> statement-breakpoint
+DROP POLICY IF EXISTS migration_plane_select ON "tenants";
+--> statement-breakpoint
+CREATE POLICY migration_plane_select ON "tenants"
+  FOR SELECT TO erp_migrate USING (true);
+--> statement-breakpoint
+DROP POLICY IF EXISTS migration_plane ON "accounting_books";
+--> statement-breakpoint
+CREATE POLICY migration_plane ON "accounting_books"
+  FOR ALL TO erp_migrate USING (true) WITH CHECK (true);
+
+--> statement-breakpoint
 INSERT INTO "accounting_books"
   ("id", "tenant_id", "code", "name", "name_ar", "is_default", "status")
 SELECT gen_random_uuid(), t."id", 'IFRS', 'IFRS (default base)', 'الأساس الدولي (الافتراضي)', true, 'ACTIVE'
 FROM "tenants" t
 WHERE NOT EXISTS (
   SELECT 1 FROM "accounting_books" b WHERE b."tenant_id" = t."id" AND b."code" = 'IFRS'
-)
-ON CONFLICT DO NOTHING;
+);
 --> statement-breakpoint
 INSERT INTO "accounting_books"
   ("id", "tenant_id", "code", "name", "name_ar", "is_default", "status")
@@ -102,8 +118,13 @@ SELECT gen_random_uuid(), t."id", 'ZAKAT', 'Zakat base (reconciling entries)', '
 FROM "tenants" t
 WHERE NOT EXISTS (
   SELECT 1 FROM "accounting_books" b WHERE b."tenant_id" = t."id" AND b."code" = 'ZAKAT'
-)
-ON CONFLICT DO NOTHING;
+);
+
+--> statement-breakpoint
+-- THE GATE CLOSES.
+DROP POLICY IF EXISTS migration_plane ON "accounting_books";
+--> statement-breakpoint
+DROP POLICY IF EXISTS migration_plane_select ON "tenants";
 
 --> statement-breakpoint
 -- ---------------------------------------------------------------------------

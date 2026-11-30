@@ -16,14 +16,11 @@ The default text search configuration will be set to "english".
 
 Data page checksums are disabled.
 
-creating directory /tmp/erp-api-scratch-rls-5498 ... 
-ok
-
+creating directory /tmp/erp-api-scratch-rls-5498 ... ok
 creating subdirectories ... 
 ok
 
-selecting dynamic shared memory implementation ... 
-posix
+selecting dynamic shared memory implementation ... posix
 selecting default max_connections ... 
 100
 selecting default shared_buffers ... 
@@ -46,16 +43,16 @@ Success. You can now start the database server using:
 
 
 SCRATCH_READY
-2026-11-30 00:48:21.707 UTC [5808] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+2026-11-30 02:07:33.514 UTC [31610] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
 
-2026-11-30 00:48:21.707 UTC [5808] LOG:  listening on IPv6 address "::1", port 5498
-2026-11-30 00:48:21.707 UTC [5808] LOG:  listening on IPv4 address "127.0.0.1", port 5498
+2026-11-30 02:07:33.514 UTC [31610] LOG:  listening on IPv6 address "::1", port 5498
+2026-11-30 02:07:33.514 UTC [31610] LOG:  listening on IPv4 address "127.0.0.1", port 5498
 
-2026-11-30 00:48:21.708 UTC [5808] LOG:  listening on Unix socket "/tmp/.s.PGSQL.5498"
+2026-11-30 02:07:33.515 UTC [31610] LOG:  listening on Unix socket "/tmp/.s.PGSQL.5498"
 
-2026-11-30 00:48:21.709 UTC [5811] LOG:  database system was shut down at 2026-11-30 00:48:21 UTC
+2026-11-30 02:07:33.516 UTC [31613] LOG:  database system was shut down at 2026-11-30 02:07:33 UTC
 
-2026-11-30 00:48:21.711 UTC [5808] LOG:  database system is ready to accept connections
+2026-11-30 02:07:33.518 UTC [31610] LOG:  database system is ready to accept connections
 
 CHAIN_APPLYING
 CHAIN_142_APPLIED
@@ -64,18 +61,18 @@ RLS_CHECK
 
 
 SCRATCH_STOPPING
-2026-11-30 00:48:25.367 UTC [5808] LOG:  received fast shutdown request
+2026-11-30 02:07:36.935 UTC [31610] LOG:  received fast shutdown request
 
-2026-11-30 00:48:25.367 UTC [5808] LOG:  aborting any active transactions
+2026-11-30 02:07:36.935 UTC [31610] LOG:  aborting any active transactions
 
-2026-11-30 00:48:25.369 UTC [5808] LOG:  background worker "logical replication launcher" (PID 5814) exited with exit code 1
+2026-11-30 02:07:36.937 UTC [31610] LOG:  background worker "logical replication launcher" (PID 31616) exited with exit code 1
 
-2026-11-30 00:48:25.369 UTC [5809] LOG:  shutting down
+2026-11-30 02:07:36.938 UTC [31611] LOG:  shutting down
 
-2026-11-30 00:48:25.369 UTC [5809] LOG:  checkpoint starting: shutdown immediate
+2026-11-30 02:07:36.938 UTC [31611] LOG:  checkpoint starting: shutdown immediate
 
-2026-11-30 00:48:25.391 UTC [5809] LOG:  checkpoint complete: wrote 3109 buffers (19.0%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.013 s, sync=0.009 s, total=0.022 s; sync files=3118, longest=0.001 s, average=0.001 s; distance=30936 kB, estimate=30936 kB; lsn=0/3314908, redo lsn=0/3314908
+2026-11-30 02:07:36.960 UTC [31611] LOG:  checkpoint complete: wrote 3116 buffers (19.0%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.013 s, sync=0.009 s, total=0.022 s; sync files=3118, longest=0.001 s, average=0.001 s; distance=30942 kB, estimate=30942 kB; lsn=0/3316278, redo lsn=0/3316278
 
-2026-11-30 00:48:25.399 UTC [5808] LOG:  database system is shut down
+2026-11-30 02:07:36.968 UTC [31610] LOG:  database system is shut down
 
 SCRATCH_STOPPED

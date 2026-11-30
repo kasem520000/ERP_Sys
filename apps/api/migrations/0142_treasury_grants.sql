@@ -43,7 +43,13 @@
 --     treasury.forecasts · treasury.position · treasury.guarantees ·
 --     treasury.vaults) + the four the v3.1/v3.2 scope additions carry
 --     (treasury.travel · treasury.cards · accounting.dualbook ·
---     accounting.ic-trade). STARTER GETS NONE. NO INDUSTRY-TEMPLATE
+--     accounting.ic_trade — [the F1 dated correction, 2026-11-30: the
+--     plan's D-04 letter spelled it ic-trade; the entitlements
+--     key-shape floor (0122's CHECK) admits the platform's underscore
+--     segments ONLY — the hyphen 23514-ed the onboarding provisioning
+--     path at W-52's first full-envelope run; renamed at every site,
+--     the 0122 bare-plan-key widening precedent NOT spent on a
+--     cosmetic hyphen]). STARTER GETS NONE. NO INDUSTRY-TEMPLATE
 --     MANIFEST ENABLEMENTS (the capabilities matrix stays agreeing
 --     with zero delta — plan-gated, never template-gated).
 --   §3 ROUTE_PERMISSIONS STAYS 1,222 (keys-seed-first — the 0116 §1
@@ -137,7 +143,7 @@ UPDATE "plans" SET "feature_keys" = array_cat("feature_keys", ARRAY[
   'accounting.intercompany', 'treasury.forecasts', 'treasury.position',
   'treasury.guarantees', 'treasury.vaults',
   'treasury.travel', 'treasury.cards',
-  'accounting.dualbook', 'accounting.ic-trade'
+  'accounting.dualbook', 'accounting.ic_trade'
 ])
 WHERE "key" IN ('business', 'enterprise')
   AND NOT ('accounting.dimensions' = ANY("feature_keys"));

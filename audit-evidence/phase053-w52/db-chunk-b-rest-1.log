@@ -1,0 +1,117 @@
+
+ RUN  v3.2.7 /home/z/my-project/ERP_Sys_clone/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... 
+ok
+
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/my-project/ERP_Sys_clone/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-11-30 01:45:46.379 UTC [23618] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-11-30 01:45:46.379 UTC [23618] LOG:  listening on IPv6 address "::1", port 37201
+2026-11-30 01:45:46.379 UTC [23618] LOG:  listening on IPv4 address "127.0.0.1", port 37201
+
+2026-11-30 01:45:46.380 UTC [23618] LOG:  listening on Unix socket "/tmp/.s.PGSQL.37201"
+
+2026-11-30 01:45:46.381 UTC [23621] LOG:  database system was shut down at 2026-11-30 01:45:46 UTC
+
+2026-11-30 01:45:46.382 UTC [23618] LOG:  database system is ready to accept connections
+
+{"level":30,"time":1796003151307,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1796003153857,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ✓ src/__db__/jobs.db.spec.ts (4 tests) 2585ms
+   ✓ pg-boss queue infrastructure > test job executes exactly once for duplicate enqueues (dedupe contract, acceptance 5)  2514ms
+2026-11-30 01:45:56.623 UTC [23709] WARNING:  there is no transaction in progress
+
+ ✓ src/__db__/inventory/wms-backfill-races.spec.ts (5 tests) 2259ms
+   ✓ PHASE-044 audit fix wave 2 — the migration-vs-movement race (the advisory lock vs the item_stock row lock) > a binless ISSUE committing while the pass is mid-flight: the plan re-derives FRESH under the position lock (never the stale row.stockQty)  609ms
+   ✓ PHASE-044 audit fix wave 2 — the migration-vs-movement race (the advisory lock vs the item_stock row lock) > a RECEIPT committing while the pass is mid-flight: no spurious rollback — the fold lands exact on the post-receipt position  796ms
+   ✓ PHASE-044 audit fix wave 2 — the migration-vs-movement race (the advisory lock vs the item_stock row lock) > a movement QUEUING behind the pass waits, then issues from the HEALED bins (binless → binned, no drift)  537ms
+ ✓ src/__db__/inventory/wms-core.spec.ts (15 tests) 542ms
+ ✓ src/__db__/inventory/wms-picking.spec.ts (3 tests) 762ms
+   ✓ §2.4 — strategy + wave lifecycle + cluster + scan (PP-11) > NEAREST allocation + the cluster route serves two deliveries on ONE walk; confirms drive the delivery post's bins; INV-029 holds  526ms
+ ✓ src/__db__/inventory/wms-cycle-counts.spec.ts (8 tests) 497ms
+(node:23677) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/__db__/manufacturing/atp-contract.spec.ts (5 tests) 467ms
+ ✓ src/__db__/inventory/wms-quarantine.spec.ts (9 tests) 424ms
+ ✓ src/__db__/inventory/wms-backfill-conflicts.spec.ts (7 tests) 236ms
+ ✓ src/__db__/inventory/wms-backfill-placed-registry.spec.ts (7 tests) 249ms
+ ✓ src/__db__/inventory/wms-inv029.spec.ts (2 tests) 213ms
+ ✓ src/__db__/inventory/wms-backfill-bins-no-ledger.spec.ts (9 tests) 374ms
+ ✓ src/__db__/inventory/wms-alerts-policies.spec.ts (4 tests) 262ms
+ ✓ src/__db__/inventory/wms-tracked-backfill.spec.ts (7 tests) 296ms
+ ✓ src/__db__/inventory/wms-budgets-backfill.spec.ts (5 tests) 212ms
+ ✓ src/__db__/inventory/tracking.spec.ts (6 tests) 142ms
+ ✓ src/__db__/inventory/valuation-ledger.spec.ts (6 tests) 176ms
+ ✓ src/__db__/inventory/wms-putaway.spec.ts (4 tests) 150ms
+ ✓ src/__db__/inventory/reorder-inapp.db.spec.ts (4 tests) 149ms
+ ✓ src/__db__/inventory/wms-kitting.spec.ts (3 tests) 164ms
+ ✓ src/__db__/inventory/wms-serial-ledger.spec.ts (5 tests) 108ms
+ ✓ src/__db__/inventory/wms-consignment.spec.ts (7 tests) 89ms
+ ✓ src/__db__/inventory/reservations-sweep.spec.ts (3 tests) 74ms
+
+ Test Files  22 passed (22)
+      Tests  128 passed (128)
+   Start at  01:45:45
+   Duration  18.27s (transform 1.91s, setup 0ms, collect 3.01s, tests 10.43s, environment 0ms, prepare 56ms)
+
+2026-11-30 01:46:03.741 UTC [23618] LOG:  received fast shutdown request
+
+2026-11-30 01:46:03.741 UTC [23618] LOG:  aborting any active transactions
+2026-11-30 01:46:03.741 UTC [23708] FATAL:  terminating connection due to administrator command
+2026-11-30 01:46:03.741 UTC [23713] FATAL:  terminating connection due to administrator command
+2026-11-30 01:46:03.744 UTC [23707] FATAL:  terminating connection due to administrator command
+2026-11-30 01:46:03.745 UTC [23618] LOG:  background worker "logical replication launcher" (PID 23624) exited with exit code 1
+
+2026-11-30 01:46:03.747 UTC [23619] LOG:  shutting down
+
+2026-11-30 01:46:03.748 UTC [23619] LOG:  checkpoint starting: shutdown immediate
+
+(node:23677) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(node:23677) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-11-30 01:46:03.778 UTC [23619] LOG:  checkpoint complete: wrote 4268 buffers (26.0%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.023 s, sync=0.009 s, total=0.031 s; sync files=3180, longest=0.001 s, average=0.001 s; distance=37061 kB, estimate=37061 kB; lsn=0/390FF00, redo lsn=0/390FF00
+
+2026-11-30 01:46:03.786 UTC [23618] LOG:  database system is shut down
+

@@ -83,8 +83,12 @@ CREATE TABLE IF NOT EXISTS "travel_requests" (
     CHECK (("status" = 'COMPLETED') = ("completed_at" IS NOT NULL)),
   CONSTRAINT ck_travel_requests_no_shape
     CHECK ("request_no" ~ '^[A-Za-z0-9_.:/-]{1,60}$'),
+  -- THE TEXT SHAPES (the 2201B law: PostgreSQL regex repetition
+  -- counts cap at 255 — the 500-bound rides length() with the
+  -- no-newline class, never an invalid {1,500} repetition).
   CONSTRAINT ck_travel_requests_text_shapes
-    CHECK ("destination" ~ '^[^\n\r\t]{1,200}$' AND "purpose" ~ '^[^\n\r\t]{1,500}$'),
+    CHECK ("destination" ~ '^[^\n\r\t]{1,200}$'
+           AND length("purpose") BETWEEN 1 AND 500 AND "purpose" !~ '[\n\r\t]'),
   CONSTRAINT fk_travel_requests_employee
     FOREIGN KEY ("employee_id", "tenant_id")
     REFERENCES "employees" ("id", "tenant_id") ON DELETE RESTRICT,
@@ -142,7 +146,7 @@ CREATE TABLE IF NOT EXISTS "per_diem_policies" (
   CONSTRAINT ck_per_diem_policies_grade_shape
     CHECK ("grade" ~ '^[A-Za-z0-9_. -]{1,60}$'),
   CONSTRAINT ck_per_diem_policies_source_shape
-    CHECK ("source_document" ~ '^[^\n\r\t]{1,500}$')
+    CHECK (length("source_document") BETWEEN 1 AND 500 AND "source_document" !~ '[\n\r\t]')
 );
 
 --> statement-breakpoint
@@ -173,9 +177,12 @@ CREATE TABLE IF NOT EXISTS "mileage_rates" (
   CONSTRAINT pk_mileage_rates PRIMARY KEY ("id"),
   CONSTRAINT uq_mileage_rates_id_tenant UNIQUE ("id", "tenant_id"),
   -- THE EFFECTIVE-DATED REGISTER (the optional vehicle-kind axis: a
-  -- NULL axis row is the default class).
-  CONSTRAINT uq_mileage_rates_tenant_axis
-    UNIQUE ("tenant_id", "effective_from", "vehicle_kind"),
+  -- NULL axis row is the default class — enforced as THE PARTIAL-UNIQUE
+  -- PAIR below (one default-class row per effective date + one row per
+  -- kind per date): the NULLs-are-distinct loophole of a plain
+  -- composite UNIQUE is closed without NULLS NOT DISTINCT — the
+  -- Drizzle-mirror parity law (0.45.4 carries no nullsNotDistinct
+  -- builder; the pair is the platform's own pre-PG15 idiom).
   CONSTRAINT ck_mileage_rates_rate
     CHECK ("rate_per_km" > 0),
   CONSTRAINT ck_mileage_rates_window
@@ -185,12 +192,20 @@ CREATE TABLE IF NOT EXISTS "mileage_rates" (
   CONSTRAINT ck_mileage_rates_vehicle_kind_shape
     CHECK ("vehicle_kind" IS NULL OR "vehicle_kind" ~ '^[A-Za-z0-9_. -]{1,60}$'),
   CONSTRAINT ck_mileage_rates_source_shape
-    CHECK ("source_document" ~ '^[^\n\r\t]{1,500}$')
+    CHECK (length("source_document") BETWEEN 1 AND 500 AND "source_document" !~ '[\n\r\t]')
 );
 
 --> statement-breakpoint
 CREATE INDEX IF NOT EXISTS ix_mileage_rates_tenant_effective
   ON "mileage_rates" ("tenant_id", "effective_from");
+--> statement-breakpoint
+-- THE AXIS PAIR (the partial uniques — the effective-dated register's
+-- own structural face).
+CREATE UNIQUE INDEX IF NOT EXISTS uq_mileage_rates_tenant_date_default
+  ON "mileage_rates" ("tenant_id", "effective_from") WHERE "vehicle_kind" IS NULL;
+--> statement-breakpoint
+CREATE UNIQUE INDEX IF NOT EXISTS uq_mileage_rates_tenant_date_kind
+  ON "mileage_rates" ("tenant_id", "effective_from", "vehicle_kind") WHERE "vehicle_kind" IS NOT NULL;
 
 --> statement-breakpoint
 -- ---------------------------------------------------------------------------

@@ -242,7 +242,7 @@ stands as the declared base — binding on this plan:**
   · `accounting.intercompany` · `treasury.forecasts` · `treasury.position`
   · `treasury.guarantees` · `treasury.vaults`) + the four the v3.1/v3.2
   scope additions carry (`treasury.travel` · `treasury.cards` ·
-  `accounting.dualbook` · `accounting.ic-trade`) — on **business+enterprise
+  `accounting.dualbook` · `accounting.ic_trade` *(the F1 dated correction, 2026-11-30: the plan's original letter spelled `ic-trade`; the entitlements key-shape floor (0122's CHECK) admits underscore segments only — the hyphen 23514-ed the provisioning path at W-52's first full-envelope run; renamed at every site)* — on **business+enterprise
   at the declared neutral zero, STARTER NONE** (the plan-entitlement
   convention; the 0130 pattern).
 - **D-05 THE DIMENSION SHAPE (A-01):** `analytic_dimension_definitions`
@@ -465,7 +465,7 @@ five open inputs of §7 (the ruling verbatim in Arabic, the binding form below):
   لإضافات v3.1/v3.2 — على business+enterprise في الصفر المحايد المعلن»):
   D-03's fourteen keys and D-04's twelve flags stand verbatim — the doc
   §4's eight flags plus `treasury.travel` · `treasury.cards` ·
-  `accounting.dualbook` · `accounting.ic-trade` — on business+enterprise at
+  `accounting.dualbook` · `accounting.ic_trade` *(the F1 dated correction, 2026-11-30: the plan's original letter spelled `ic-trade`; the entitlements key-shape floor (0122's CHECK) admits underscore segments only — the hyphen 23514-ed the provisioning path at W-52's first full-envelope run; renamed at every site)* — on business+enterprise at
   the declared neutral zero, STARTER NONE; **the drift 366 → 380,
   zero-drift from the first increment (W-52)**.
 - **(ج) THE TRIGGER REGISTRY WIDENING RULED: 4 → 7 — THE THREE NEW MEMBERS**
@@ -931,7 +931,7 @@ scratch-rls-proof re-run — both logs kept).
   the 0060 law's shape — the plan proposes the fourteen keys and **the
   TWELVE flags** (the doc's eight + the four the v3.1/v3.2 scope
   additions carry: `treasury.travel` · `treasury.cards` ·
-  `accounting.dualbook` · `accounting.ic-trade` — the doc's flag list
+  `accounting.dualbook` · `accounting.ic_trade` *(the F1 dated correction, 2026-11-30: the plan's original letter spelled `ic-trade`; the entitlements key-shape floor (0122's CHECK) admits underscore segments only — the hyphen 23514-ed the provisioning path at W-52's first full-envelope run; renamed at every site)* — the doc's flag list
   predates the CR-46/CR-50 extensions). The owner may rule the exact names
   at approval — the drift target moves with the ruling either way (366 +
   14 = 380 at the proposed shape).

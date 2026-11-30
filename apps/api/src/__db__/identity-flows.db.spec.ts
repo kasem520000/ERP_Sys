@@ -223,7 +223,10 @@ describe("seeds (acceptance 9)", () => {
     // inbox.act · delegate · history.view · escalation.manage ·
     // tasks.manage · delegations.manage · settings.admin; the drift CLI
     // agrees: matrix 366 = seed 366).
-    expect(result.rows[0]?.n).toBe(366);
+    // + 14 PHASE-053 W-52 keys (0142 seed §1, matrix §3.1/§3.4 — the
+    // owner's approval dispatch §1a ruling (ب): the accounting six +
+    // the treasury eight; the drift CLI agrees: matrix 380 = seed 380).
+    expect(result.rows[0]?.n).toBe(380);
   });
 
   it("nine system templates with template grants; owner carries identity keys", async () => {
@@ -253,8 +256,11 @@ describe("seeds (acceptance 9)", () => {
     // keys (0026 seed §3.8: production_orders.view, genealogy.read,
     // costing.read) + the PHASE-042 OEE read key (0065 seed, matrix §3.20)
     // + the 2 PHASE-044 WMS read keys (0071 seed §2c: inventory.abc +
-    // inventory.tracking.serial_ledger, matrix §3.21) = 49.
-    expect(viewer.grants).toBe(49); // view-class + reports read tier + manufacturing reads + WMS reads
+    // inventory.tracking.serial_ledger, matrix §3.21) = 49
+    // + the 2 PHASE-053 W-52 pure-read keys (0142 seed §1: the viewer
+    // template's segments.view + position.view — the read planes the
+    // viewer role already parallels on the statements and balances) = 51.
+    expect(viewer.grants).toBe(51); // view-class + reports read tier + manufacturing reads + WMS reads + the depth read pair
   });
 });
 

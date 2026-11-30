@@ -4010,6 +4010,265 @@ async function seedFixtures(superuser: {
     [TENANT_A, TENANT_B],
   );
 
+  // PHASE-053 (W-52, 2026-11-30 — the owner's approval dispatch §1a): the
+  // depth cluster — TWENTY-TWO tables, one FK-consistent fixture row per
+  // registered table per tenant (the 0132–0141 shapes; parents ride the
+  // standing fixtures: accounts b0b0b0b0 · fiscal_periods c2c2c2c2 ·
+  // cost_centers c4c4c4c4 · partners b5b5b5b5 · cash_accounts d0d0d0d0 ·
+  // employees c0290291 · purchase_orders 5c5c5c5c · sales_orders 73737373).
+  await superuser.query(
+    `INSERT INTO analytic_dimension_definitions (id, tenant_id, code, name, name_ar, kind, hot_slot, values)
+     VALUES
+       ('53000001-0000-4000-8000-000000000001', $1, 'department', 'Department', 'القسم', 'HOT', 'DEPARTMENT',
+        '[{"code":"dept_a","name":"Main"}]'::jsonb),
+       ('53000001-0000-4000-8000-000000000002', $2, 'department', 'Department', 'القسم', 'HOT', 'DEPARTMENT',
+        '[{"code":"dept_b","name":"Main"}]'::jsonb)
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO cost_center_hierarchies (id, tenant_id, ancestor_id, descendant_id, depth)
+     VALUES
+       ('53000002-0000-4000-8000-000000000001', $1, 'c4c4c4c4-0000-4000-8000-000000000001',
+        'c4c4c4c4-0000-4000-8000-000000000001', 0),
+       ('53000002-0000-4000-8000-000000000002', $2, 'c4c4c4c4-0000-4000-8000-000000000002',
+        'c4c4c4c4-0000-4000-8000-000000000002', 0)
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO fx_revaluation_runs (id, tenant_id, run_no, run_date, fiscal_period_id, status)
+     VALUES
+       ('53000003-0000-4000-8000-000000000001', $1, 'FXR-ISO-A', '2026-12-31',
+        'c2c2c2c2-0000-4000-8000-000000000001', 'DRAFT'),
+       ('53000003-0000-4000-8000-000000000002', $2, 'FXR-ISO-B', '2026-12-31',
+        'c2c2c2c2-0000-4000-8000-000000000002', 'DRAFT')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO fx_revaluation_lines (id, tenant_id, run_id, account_id, currency_code,
+                                       balance_base, rate, revalued_base, unrealized_base, unrealized_direction)
+     VALUES
+       ('53000004-0000-4000-8000-000000000001', $1, '53000003-0000-4000-8000-000000000001',
+        'b0b0b0b0-0000-4000-8000-000000000001', 'USD', '3750.0000', '3.7500', '3800.0000',
+        '50.0000', 'DEBIT'),
+       ('53000004-0000-4000-8000-000000000002', $2, '53000003-0000-4000-8000-000000000002',
+        'b0b0b0b0-0000-4000-8000-000000000002', 'USD', '3750.0000', '3.7500', '3800.0000',
+        '50.0000', 'DEBIT')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO fx_hedge_contracts (id, tenant_id, contract_no, currency_code, notional_amount,
+                                     notional_base, rate, direction, start_date, maturity_date, status)
+     VALUES
+       ('53000005-0000-4000-8000-000000000001', $1, 'HEDGE-ISO-A', 'USD', '10000.0000',
+        '37500.0000', '3.7500', 'LONG', '2026-06-01', '2027-06-01', 'ACTIVE'),
+       ('53000005-0000-4000-8000-000000000002', $2, 'HEDGE-ISO-B', 'USD', '10000.0000',
+        '37500.0000', '3.7500', 'LONG', '2026-06-01', '2027-06-01', 'ACTIVE')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO partner_netting_documents (id, tenant_id, doc_no, partner_id, entry_date,
+                                            fiscal_period_id, currency_code, status, ar_applied, ap_applied)
+     VALUES
+       ('53000006-0000-4000-8000-000000000001', $1, 'NET-ISO-A',
+        'b5b5b5b5-0000-4000-8000-000000000001', '2026-12-15',
+        'c2c2c2c2-0000-4000-8000-000000000001', 'SAR', 'DRAFT', '100.0000', '100.0000'),
+       ('53000006-0000-4000-8000-000000000002', $2, 'NET-ISO-B',
+        'b5b5b5b5-0000-4000-8000-000000000002', '2026-12-15',
+        'c2c2c2c2-0000-4000-8000-000000000002', 'SAR', 'DRAFT', '100.0000', '100.0000')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO partner_netting_applications (id, tenant_id, netting_doc_id, side, source_type,
+                                               source_id, applied_amount, applied_base, pair_key)
+     VALUES
+       ('53000007-0000-4000-8000-000000000001', $1, '53000006-0000-4000-8000-000000000001',
+        'AR', 'sales_invoice', '53000007-0000-4000-8000-0000000000a1', '100.0000', '100.0000',
+        '53000007-0000-4000-8000-0000000000f1'),
+       ('53000007-0000-4000-8000-000000000002', $2, '53000006-0000-4000-8000-000000000002',
+        'AR', 'sales_invoice', '53000007-0000-4000-8000-0000000000a2', '100.0000', '100.0000',
+        '53000007-0000-4000-8000-0000000000f2')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO intercompany_vouchers (id, tenant_id, voucher_no, counterparty_tenant_id,
+                                        correlation_key, entry_date, fiscal_period_id, currency_code,
+                                        amount, amount_base, status)
+     VALUES
+       ('53000008-0000-4000-8000-000000000001', $1, 'IC-ISO-A', $2,
+        '53000008-0000-4000-8000-0000000000c1', '2026-12-15',
+        'c2c2c2c2-0000-4000-8000-000000000001', 'SAR', '1000.0000', '1000.0000', 'DRAFT'),
+       ('53000008-0000-4000-8000-000000000002', $2, 'IC-ISO-B', $1,
+        '53000008-0000-4000-8000-0000000000c2', '2026-12-15',
+        'c2c2c2c2-0000-4000-8000-000000000002', 'SAR', '1000.0000', '1000.0000', 'DRAFT')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO intercompany_voucher_legs (id, tenant_id, correlation_key, voucher_id, role, side,
+                                            amount, amount_base, direction, status)
+     VALUES
+       ('53000009-0000-4000-8000-000000000001', $1, '53000008-0000-4000-8000-0000000000c1',
+        '53000008-0000-4000-8000-000000000001', 'ISSUER', 'IC_AP', '1000.0000', '1000.0000',
+        'CREDIT', 'PENDING'),
+       ('53000009-0000-4000-8000-000000000002', $2, '53000008-0000-4000-8000-0000000000c2',
+        '53000008-0000-4000-8000-000000000002', 'ISSUER', 'IC_AP', '1000.0000', '1000.0000',
+        'CREDIT', 'PENDING')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO bank_guarantees (id, tenant_id, guarantee_no, kind, beneficiary, issuer_bank,
+                                  issue_date, expiry_date, currency_code, amount, margin_amount, status)
+     VALUES
+       ('5300000a-0000-4000-8000-000000000001', $1, 'BG-ISO-A', 'PERFORMANCE', 'Beneficiary A',
+        'Bank A', '2026-01-01', '2027-01-01', 'SAR', '100000.0000', '10000.0000', 'ACTIVE'),
+       ('5300000a-0000-4000-8000-000000000002', $2, 'BG-ISO-B', 'PERFORMANCE', 'Beneficiary B',
+        'Bank B', '2026-01-01', '2027-01-01', 'SAR', '100000.0000', '10000.0000', 'ACTIVE')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO vault_registers (id, tenant_id, code, name, name_ar, custodian_employee_id)
+     VALUES
+       ('5300000b-0000-4000-8000-000000000001', $1, 'V-ISO-A', 'Main safe A', 'الخزينة أ',
+        'c0290291-0000-4000-8000-000000000001'),
+       ('5300000b-0000-4000-8000-000000000002', $2, 'V-ISO-B', 'Main safe B', 'الخزينة ب',
+        'c0290291-0000-4000-8000-000000000002')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO vault_transactions (id, tenant_id, vault_id, direction, amount, currency_code,
+                                     base_amount, value_date, source_type, source_id)
+     VALUES
+       ('5300000c-0000-4000-8000-000000000001', $1, '5300000b-0000-4000-8000-000000000001',
+        'IN', '5000.0000', 'SAR', '5000.0000', '2026-12-01', 'iso_fixture',
+        '5300000c-0000-4000-8000-0000000000a1'),
+       ('5300000c-0000-4000-8000-000000000002', $2, '5300000b-0000-4000-8000-000000000002',
+        'IN', '5000.0000', 'SAR', '5000.0000', '2026-12-01', 'iso_fixture',
+        '5300000c-0000-4000-8000-0000000000a2')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO custody_documents (id, tenant_id, doc_no, employee_id, custody_kind, issued_date,
+                                    currency_code, amount, status)
+     VALUES
+       ('5300000d-0000-4000-8000-000000000001', $1, 'CUST-ISO-A',
+        'c0290291-0000-4000-8000-000000000001', 'CUSTODY', '2026-12-01', 'SAR', '1000.0000', 'OPEN'),
+       ('5300000d-0000-4000-8000-000000000002', $2, 'CUST-ISO-B',
+        'c0290291-0000-4000-8000-000000000002', 'CUSTODY', '2026-12-01', 'SAR', '1000.0000', 'OPEN')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO cash_flow_forecasts (id, tenant_id, name, as_of, horizon_end, base_currency)
+     VALUES
+       ('5300000e-0000-4000-8000-000000000001', $1, 'ISO forecast A', '2026-12-01', '2027-03-31', 'SAR'),
+       ('5300000e-0000-4000-8000-000000000002', $2, 'ISO forecast B', '2026-12-01', '2027-03-31', 'SAR')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO cash_flow_forecast_lines (id, tenant_id, forecast_id, bucket_date, source_kind,
+                                           direction, amount, currency_code, base_amount)
+     VALUES
+       ('5300000f-0000-4000-8000-000000000001', $1, '5300000e-0000-4000-8000-000000000001',
+        '2027-01-15', 'AR_AGING', 'INFLOW', '1000.0000', 'SAR', '1000.0000'),
+       ('5300000f-0000-4000-8000-000000000002', $2, '5300000e-0000-4000-8000-000000000002',
+        '2027-01-15', 'AR_AGING', 'INFLOW', '1000.0000', 'SAR', '1000.0000')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO split_payment_allocments (id, tenant_id, source_type, source_id, tender,
+                                           cash_account_id, amount, currency_code, base_amount)
+     VALUES
+       ('53000010-0000-4000-8000-000000000001', $1, 'iso_fixture',
+        '53000010-0000-4000-8000-0000000000a1', 'CARD',
+        'd0d0d0d0-0000-4000-8000-000000000001', '100.0000', 'SAR', '100.0000'),
+       ('53000010-0000-4000-8000-000000000002', $2, 'iso_fixture',
+        '53000010-0000-4000-8000-0000000000a2', 'CARD',
+        'd0d0d0d0-0000-4000-8000-000000000002', '100.0000', 'SAR', '100.0000')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO travel_requests (id, tenant_id, request_no, employee_id, destination, purpose,
+                                  departure_date, return_date, status)
+     VALUES
+       ('53000011-0000-4000-8000-000000000001', $1, 'TR-ISO-A',
+        'c0290291-0000-4000-8000-000000000001', 'Riyadh', 'ISO fixture visit',
+        '2027-01-10', '2027-01-15', 'DRAFT'),
+       ('53000011-0000-4000-8000-000000000002', $2, 'TR-ISO-B',
+        'c0290291-0000-4000-8000-000000000002', 'Riyadh', 'ISO fixture visit',
+        '2027-01-10', '2027-01-15', 'DRAFT')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO per_diem_policies (id, tenant_id, destination_country, grade, daily_rate,
+                                    currency_code, effective_from, source_document)
+     VALUES
+       ('53000012-0000-4000-8000-000000000001', $1, 'SA', 'MANAGER', '500.0000', 'SAR',
+        '2026-01-01', 'ISO fixture policy v1 §1'),
+       ('53000012-0000-4000-8000-000000000002', $2, 'SA', 'MANAGER', '500.0000', 'SAR',
+        '2026-01-01', 'ISO fixture policy v1 §1')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO mileage_rates (id, tenant_id, rate_per_km, currency_code, effective_from, source_document)
+     VALUES
+       ('53000013-0000-4000-8000-000000000001', $1, '1.7500', 'SAR', '2026-01-01', 'ISO fixture fleet §2'),
+       ('53000013-0000-4000-8000-000000000002', $2, '1.7500', 'SAR', '2026-01-01', 'ISO fixture fleet §2')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO corporate_cards (id, tenant_id, card_no_masked, holder_employee_id, issuer_bank,
+                                  limit_amount, currency_code, cash_account_id)
+     VALUES
+       ('53000014-0000-4000-8000-000000000001', $1, '****1111',
+        'c0290291-0000-4000-8000-000000000001', 'Bank A', '50000.0000', 'SAR',
+        'd0d0d0d0-0000-4000-8000-000000000001'),
+       ('53000014-0000-4000-8000-000000000002', $2, '****2222',
+        'c0290291-0000-4000-8000-000000000002', 'Bank B', '50000.0000', 'SAR',
+        'd0d0d0d0-0000-4000-8000-000000000002')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO accounting_books (id, tenant_id, code, name, name_ar, is_default)
+     VALUES
+       ('53000015-0000-4000-8000-000000000001', $1, 'IFRS', 'IFRS (default base)',
+        'الأساس الدولي (الافتراضي)', true),
+       ('53000015-0000-4000-8000-000000000002', $2, 'IFRS', 'IFRS (default base)',
+        'الأساس الدولي (الافتراضي)', true)
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO ic_trade_links (id, tenant_id, correlation_key, side, counterparty_tenant_id,
+                                 so_id, quantity, price, currency_code, status)
+     VALUES
+       ('53000016-0000-4000-8000-000000000001', $1, '53000016-0000-4000-8000-0000000000c1',
+        'SELLING', $2, '73737373-0000-4000-8000-000000000001', '10.0000', '100.00000000',
+        'SAR', 'PROPOSED'),
+       ('53000016-0000-4000-8000-000000000002', $2, '53000016-0000-4000-8000-0000000000c2',
+        'SELLING', $1, '73737373-0000-4000-8000-000000000002', '10.0000', '100.00000000',
+        'SAR', 'PROPOSED')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+
   // -- seedFixtures end --
 
 }
@@ -4701,6 +4960,95 @@ const OWN_ROW: Record<string, [string, string]> = {
   escalation_events: [
     "ff6e6e6e-0000-4000-8000-000000000001",
     "ff6e6e6e-0000-4000-8000-000000000002",
+  ],
+  // PHASE-053 (W-52): the depth cluster's twenty-two fixture pairs.
+  analytic_dimension_definitions: [
+    "53000001-0000-4000-8000-000000000001",
+    "53000001-0000-4000-8000-000000000002",
+  ],
+  cost_center_hierarchies: [
+    "53000002-0000-4000-8000-000000000001",
+    "53000002-0000-4000-8000-000000000002",
+  ],
+  fx_revaluation_runs: [
+    "53000003-0000-4000-8000-000000000001",
+    "53000003-0000-4000-8000-000000000002",
+  ],
+  fx_revaluation_lines: [
+    "53000004-0000-4000-8000-000000000001",
+    "53000004-0000-4000-8000-000000000002",
+  ],
+  fx_hedge_contracts: [
+    "53000005-0000-4000-8000-000000000001",
+    "53000005-0000-4000-8000-000000000002",
+  ],
+  partner_netting_documents: [
+    "53000006-0000-4000-8000-000000000001",
+    "53000006-0000-4000-8000-000000000002",
+  ],
+  partner_netting_applications: [
+    "53000007-0000-4000-8000-000000000001",
+    "53000007-0000-4000-8000-000000000002",
+  ],
+  intercompany_vouchers: [
+    "53000008-0000-4000-8000-000000000001",
+    "53000008-0000-4000-8000-000000000002",
+  ],
+  intercompany_voucher_legs: [
+    "53000009-0000-4000-8000-000000000001",
+    "53000009-0000-4000-8000-000000000002",
+  ],
+  bank_guarantees: [
+    "5300000a-0000-4000-8000-000000000001",
+    "5300000a-0000-4000-8000-000000000002",
+  ],
+  vault_registers: [
+    "5300000b-0000-4000-8000-000000000001",
+    "5300000b-0000-4000-8000-000000000002",
+  ],
+  vault_transactions: [
+    "5300000c-0000-4000-8000-000000000001",
+    "5300000c-0000-4000-8000-000000000002",
+  ],
+  custody_documents: [
+    "5300000d-0000-4000-8000-000000000001",
+    "5300000d-0000-4000-8000-000000000002",
+  ],
+  cash_flow_forecasts: [
+    "5300000e-0000-4000-8000-000000000001",
+    "5300000e-0000-4000-8000-000000000002",
+  ],
+  cash_flow_forecast_lines: [
+    "5300000f-0000-4000-8000-000000000001",
+    "5300000f-0000-4000-8000-000000000002",
+  ],
+  split_payment_allocments: [
+    "53000010-0000-4000-8000-000000000001",
+    "53000010-0000-4000-8000-000000000002",
+  ],
+  travel_requests: [
+    "53000011-0000-4000-8000-000000000001",
+    "53000011-0000-4000-8000-000000000002",
+  ],
+  per_diem_policies: [
+    "53000012-0000-4000-8000-000000000001",
+    "53000012-0000-4000-8000-000000000002",
+  ],
+  mileage_rates: [
+    "53000013-0000-4000-8000-000000000001",
+    "53000013-0000-4000-8000-000000000002",
+  ],
+  corporate_cards: [
+    "53000014-0000-4000-8000-000000000001",
+    "53000014-0000-4000-8000-000000000002",
+  ],
+  accounting_books: [
+    "53000015-0000-4000-8000-000000000001",
+    "53000015-0000-4000-8000-000000000002",
+  ],
+  ic_trade_links: [
+    "53000016-0000-4000-8000-000000000001",
+    "53000016-0000-4000-8000-000000000002",
   ],
 };
 
@@ -5904,6 +6252,112 @@ const MISMATCHED_INSERT: Record<string, string> = {
   escalation_events: `INSERT INTO escalation_events (id, tenant_id, step_instance_id, kind, due_date, payload)
      VALUES ('ff6e6e6e-3000-4000-8000-000000000003', $1, 'ff4e4e4e-0000-4000-8000-000000000002',
       'NOTIFY', '2026-11-27', '{}'::jsonb)`,
+  analytic_dimension_definitions: `INSERT INTO analytic_dimension_definitions
+      (id, tenant_id, code, name, name_ar, kind, hot_slot, values)
+     VALUES ('53000001-3000-4000-8000-000000000003', $1, 'attack_dim', 'Attack', 'هجوم', 'BAG',
+      NULL, '[]'::jsonb)`,
+  cost_center_hierarchies: `INSERT INTO cost_center_hierarchies
+      (id, tenant_id, ancestor_id, descendant_id, depth)
+     VALUES ('53000002-3000-4000-8000-000000000003', $1, 'c4c4c4c4-0000-4000-8000-000000000002',
+      'c4c4c4c4-0000-4000-8000-000000000002', 0)`,
+  fx_revaluation_runs: `INSERT INTO fx_revaluation_runs
+      (id, tenant_id, run_no, run_date, fiscal_period_id, status)
+     VALUES ('53000003-3000-4000-8000-000000000003', $1, 'FXR-ATK', '2026-12-31',
+      'c2c2c2c2-0000-4000-8000-000000000002', 'DRAFT')`,
+  fx_revaluation_lines: `INSERT INTO fx_revaluation_lines
+      (id, tenant_id, run_id, account_id, currency_code, balance_base, rate, revalued_base,
+       unrealized_base, unrealized_direction)
+     VALUES ('53000004-3000-4000-8000-000000000003', $1, '53000003-0000-4000-8000-000000000002',
+      'b0b0b0b0-0000-4000-8000-000000000002', 'USD', '3750.0000', '3.7500', '3800.0000',
+      '50.0000', 'DEBIT')`,
+  fx_hedge_contracts: `INSERT INTO fx_hedge_contracts
+      (id, tenant_id, contract_no, currency_code, notional_amount, notional_base, rate,
+       direction, start_date, maturity_date, status)
+     VALUES ('53000005-3000-4000-8000-000000000003', $1, 'HEDGE-ATK', 'USD', '10000.0000',
+      '37500.0000', '3.7500', 'LONG', '2026-06-01', '2027-06-01', 'ACTIVE')`,
+  partner_netting_documents: `INSERT INTO partner_netting_documents
+      (id, tenant_id, doc_no, partner_id, entry_date, fiscal_period_id, currency_code, status)
+     VALUES ('53000006-3000-4000-8000-000000000003', $1, 'NET-ATK',
+      'b5b5b5b5-0000-4000-8000-000000000002', '2026-12-15',
+      'c2c2c2c2-0000-4000-8000-000000000002', 'SAR', 'DRAFT')`,
+  partner_netting_applications: `INSERT INTO partner_netting_applications
+      (id, tenant_id, netting_doc_id, side, source_type, source_id, applied_amount, applied_base, pair_key)
+     VALUES ('53000007-3000-4000-8000-000000000003', $1, '53000006-0000-4000-8000-000000000002',
+      'AR', 'sales_invoice', '53000007-3000-4000-8000-0000000000a3', '100.0000', '100.0000',
+      '53000007-3000-4000-8000-0000000000f3')`,
+  intercompany_vouchers: `INSERT INTO intercompany_vouchers
+      (id, tenant_id, voucher_no, counterparty_tenant_id, correlation_key, entry_date,
+       fiscal_period_id, currency_code, amount, amount_base, status)
+     VALUES ('53000008-3000-4000-8000-000000000003', $1, 'IC-ATK',
+      '20000000-0000-4000-8000-000000000001',
+      '53000008-3000-4000-8000-0000000000c3', '2026-12-15',
+      'c2c2c2c2-0000-4000-8000-000000000002', 'SAR', '1000.0000', '1000.0000', 'DRAFT')`,
+  intercompany_voucher_legs: `INSERT INTO intercompany_voucher_legs
+      (id, tenant_id, correlation_key, voucher_id, role, side, amount, amount_base, direction, status)
+     VALUES ('53000009-3000-4000-8000-000000000003', $1, '53000008-3000-4000-8000-0000000000c3',
+      '53000008-0000-4000-8000-000000000002', 'ISSUER', 'IC_AP', '1000.0000', '1000.0000',
+      'CREDIT', 'PENDING')`,
+  bank_guarantees: `INSERT INTO bank_guarantees
+      (id, tenant_id, guarantee_no, kind, beneficiary, issuer_bank, issue_date, expiry_date,
+       currency_code, amount, status)
+     VALUES ('5300000a-3000-4000-8000-000000000003', $1, 'BG-ATK', 'BID', 'Attack beneficiary',
+      'Attack bank', '2026-01-01', '2027-01-01', 'SAR', '50000.0000', 'ACTIVE')`,
+  vault_registers: `INSERT INTO vault_registers
+      (id, tenant_id, code, name, name_ar)
+     VALUES ('5300000b-3000-4000-8000-000000000003', $1, 'V-ATK', 'Attack safe', 'خزينة هجوم')`,
+  vault_transactions: `INSERT INTO vault_transactions
+      (id, tenant_id, vault_id, direction, amount, currency_code, base_amount, value_date,
+       source_type, source_id)
+     VALUES ('5300000c-3000-4000-8000-000000000003', $1, '5300000b-0000-4000-8000-000000000002',
+      'IN', '10.0000', 'SAR', '10.0000', '2026-12-01', 'iso_attack',
+      '5300000c-3000-4000-8000-0000000000a3')`,
+  custody_documents: `INSERT INTO custody_documents
+      (id, tenant_id, doc_no, employee_id, custody_kind, issued_date, currency_code, amount, status)
+     VALUES ('5300000d-3000-4000-8000-000000000003', $1, 'CUST-ATK',
+      'c0290291-0000-4000-8000-000000000002', 'CUSTODY', '2026-12-01', 'SAR', '10.0000', 'OPEN')`,
+  cash_flow_forecasts: `INSERT INTO cash_flow_forecasts
+      (id, tenant_id, name, as_of, horizon_end, base_currency)
+     VALUES ('5300000e-3000-4000-8000-000000000003', $1, 'Attack forecast', '2026-12-01',
+      '2027-03-31', 'SAR')`,
+  cash_flow_forecast_lines: `INSERT INTO cash_flow_forecast_lines
+      (id, tenant_id, forecast_id, bucket_date, source_kind, direction, amount, currency_code, base_amount)
+     VALUES ('5300000f-3000-4000-8000-000000000003', $1, '5300000e-0000-4000-8000-000000000002',
+      '2027-01-15', 'MANUAL', 'INFLOW', '10.0000', 'SAR', '10.0000')`,
+  split_payment_allocments: `INSERT INTO split_payment_allocments
+      (id, tenant_id, source_type, source_id, tender, cash_account_id, amount, currency_code, base_amount)
+     VALUES ('53000010-3000-4000-8000-000000000003', $1, 'iso_attack',
+      '53000010-3000-4000-8000-0000000000a3', 'CASH',
+      'd0d0d0d0-0000-4000-8000-000000000002', '10.0000', 'SAR', '10.0000')`,
+  travel_requests: `INSERT INTO travel_requests
+      (id, tenant_id, request_no, employee_id, destination, purpose, departure_date, return_date, status)
+     VALUES ('53000011-3000-4000-8000-000000000003', $1, 'TR-ATK',
+      'c0290291-0000-4000-8000-000000000002', 'Dammam', 'Attack visit', '2027-02-01',
+      '2027-02-05', 'DRAFT')`,
+  per_diem_policies: `INSERT INTO per_diem_policies
+      (id, tenant_id, destination_country, grade, daily_rate, currency_code, effective_from, source_document)
+     VALUES ('53000012-3000-4000-8000-000000000003', $1, 'AE', 'ATTACK', '1.0000', 'AED',
+      '2026-02-01', 'Attack source')`,
+  mileage_rates: `INSERT INTO mileage_rates
+      (id, tenant_id, rate_per_km, currency_code, effective_from, source_document)
+     VALUES ('53000013-3000-4000-8000-000000000003', $1, '2.0000', 'SAR', '2026-02-01',
+      'Attack source')`,
+  corporate_cards: `INSERT INTO corporate_cards
+      (id, tenant_id, card_no_masked, holder_employee_id, issuer_bank, limit_amount,
+       currency_code, cash_account_id)
+     VALUES ('53000014-3000-4000-8000-000000000003', $1, '****9999',
+      'c0290291-0000-4000-8000-000000000002', 'Attack bank', '1000.0000', 'SAR',
+      'd0d0d0d0-0000-4000-8000-000000000002')`,
+  accounting_books: `INSERT INTO accounting_books
+      (id, tenant_id, code, name, name_ar, is_default)
+     VALUES ('53000015-3000-4000-8000-000000000003', $1, 'ZAKAT', 'Attack Zakat',
+      'زكاة هجوم', false)`,
+  ic_trade_links: `INSERT INTO ic_trade_links
+      (id, tenant_id, correlation_key, side, counterparty_tenant_id, so_id, quantity, price,
+       currency_code, status)
+     VALUES ('53000016-3000-4000-8000-000000000003', $1, '53000016-3000-4000-8000-0000000000c3',
+      'SELLING', '20000000-0000-4000-8000-000000000001',
+      '73737373-0000-4000-8000-000000000002', '1.0000', '1.00000000', 'SAR',
+      'PROPOSED')`,
 };
 
 beforeAll(async () => {

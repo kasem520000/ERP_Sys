@@ -13102,11 +13102,12 @@ export const mileageRates = pgTable(
   },
   (table) => [
     uniqueIndex("uq_mileage_rates_id_tenant").on(table.id, table.tenantId),
-    uniqueIndex("uq_mileage_rates_tenant_axis").on(
-      table.tenantId,
-      table.effectiveFrom,
-      table.vehicleKind,
-    ),
+    uniqueIndex("uq_mileage_rates_tenant_date_default")
+      .on(table.tenantId, table.effectiveFrom)
+      .where(sql`${table.vehicleKind} IS NULL`),
+    uniqueIndex("uq_mileage_rates_tenant_date_kind")
+      .on(table.tenantId, table.effectiveFrom, table.vehicleKind)
+      .where(sql`${table.vehicleKind} IS NOT NULL`),
     index("ix_mileage_rates_tenant_effective").on(table.tenantId, table.effectiveFrom),
   ],
 );
@@ -13165,9 +13166,6 @@ export const accountingBooks = pgTable(
   (table) => [
     uniqueIndex("uq_accounting_books_id_tenant").on(table.id, table.tenantId),
     uniqueIndex("uq_accounting_books_tenant_code").on(table.tenantId, table.code),
-    uniqueIndex("uq_accounting_books_tenant_default")
-      .on(table.tenantId)
-      .where(sql`${table.isDefault}`),
   ],
 );
 
