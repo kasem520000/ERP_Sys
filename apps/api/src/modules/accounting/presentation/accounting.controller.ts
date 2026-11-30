@@ -27,6 +27,8 @@ import { NumberingService } from "../application/numbering-service";
 import { ReconciliationService } from "../application/reconciliation-service";
 // PHASE-053 (W-53 — T-03): the analytic dimension definitions' service.
 import { DimensionDefinitionsService } from "../application/dimension-definitions-service";
+// PHASE-053 (W-53 — T-04): the cost-center hierarchy service.
+import { CostCenterHierarchyService } from "../application/cost-center-hierarchy.service";
 import { ProjectCodeTakenError, ProjectNotFoundError } from "../domain/accounting-errors";
 import {
   attachValues,
@@ -186,6 +188,9 @@ export class AccountingController {
     @Inject(AuditService) private readonly audit: AuditService,
     // PHASE-053 (W-53 — T-03): the analytic dimension definitions' service.
     @Inject(DimensionDefinitionsService) private readonly dimensions: DimensionDefinitionsService,
+    // PHASE-053 (W-53 — T-04): the cost-center hierarchy service (the
+    // closure maintenance + the rollup + the SNAPSHOT refresh).
+    @Inject(CostCenterHierarchyService) private readonly hierarchy: CostCenterHierarchyService,
   ) {}
 
   // -- CoA -------------------------------------------------------------------
@@ -411,19 +416,14 @@ export class AccountingController {
   async createCostCenter(@Req() request: Request, @Body() body: unknown): Promise<unknown> {
     const identity = requireIdentity(request);
     const input = costCenterCreateSchema.parse(body);
-    const { insertCostCenter } = await import("../infrastructure/accounting.store");
-    const created = await insertCostCenter({
+    // PHASE-053 (W-53 — T-04, A-02/D-06): the write routes through the
+    // hierarchy service — the closure's pairs maintained in the SAME
+    // transaction (the 0133 maintenance law, never a post-hoc rebuild).
+    const created = await this.hierarchy.insertCostCenterWithClosure(identity.userId, {
       code: input.code,
       name: input.name,
       nameAr: input.nameAr ?? null,
       parentId: input.parentId ?? null,
-    });
-    await this.audit.record({
-      action: "accounting.cost_center_created",
-      entityType: "cost_center",
-      entityId: created.id,
-      actorId: identity.userId,
-      after: { code: created.code, name: created.name },
     });
     return envelope(created);
   }
@@ -442,6 +442,29 @@ export class AccountingController {
       isActive: input.isActive,
     });
     return envelope(updated);
+  }
+
+  // -- cost-center hierarchy (PHASE-053 W-53 — T-04, A-02/D-06) --------------------
+
+  /** THE ROLLUP READ (the acceptance #3 arm's own surface): per node the
+   * OWN balance + the ROLLED-UP balance through the closure — the
+   * recursive aggregation reads the precomputed pairs, never a runtime
+   * walk. */
+  @Get("cost-centers/rollup")
+  @RequirePermissions("accounting.journal_entries.view")
+  async costCenterRollup(): Promise<unknown> {
+    return envelope(await this.hierarchy.costCenterRollup());
+  }
+
+  /** THE SNAPSHOT REFRESH (the close's own maintenance + the self-heal):
+   * the full rebuild over the parentId forest + the diff applied — a
+   * cycle refuses typed with the offending node named. */
+  @Post("cost-centers/closure/refresh")
+  @RequirePermissions("accounting.cost_centers.manage")
+  @HttpCode(HttpStatus.OK)
+  async refreshCostCenterClosure(@Req() request: Request): Promise<unknown> {
+    const identity = requireIdentity(request);
+    return envelope(await this.hierarchy.refreshCostCenterClosure(identity.userId));
   }
 
   // -- projects (PHASE-019 §8 — the cost-center trio mirror) ----------------------

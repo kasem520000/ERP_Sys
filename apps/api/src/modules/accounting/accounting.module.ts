@@ -14,6 +14,7 @@ import { OpeningBalancesPostingService } from "./application/opening-balances-se
 import { YearEndService } from "./application/year-end-service";
 import { ReconciliationService } from "./application/reconciliation-service";
 import { DimensionDefinitionsService } from "./application/dimension-definitions-service";
+import { CostCenterHierarchyService } from "./application/cost-center-hierarchy.service";
 import { AccountingController } from "./presentation/accounting.controller";
 import { JournalsController } from "./presentation/journals.controller";
 import { GlController } from "./presentation/gl.controller";
@@ -51,6 +52,7 @@ import { BUDGET_AVAILABILITY_PORT } from "./application/budget-availability-port
     YearEndService,
     ReconciliationService,
     DimensionDefinitionsService,
+    CostCenterHierarchyService,
   ],
   exports: [
     CoaService,
@@ -64,6 +66,7 @@ import { BUDGET_AVAILABILITY_PORT } from "./application/budget-availability-port
     YearEndService,
     ReconciliationService,
     DimensionDefinitionsService,
+    CostCenterHierarchyService,
   ],
 })
 export class AccountingModule {}

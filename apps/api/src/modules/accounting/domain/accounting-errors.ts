@@ -23,6 +23,19 @@ export class DimensionDefinitionNotFoundError extends DomainError {
     super("DIMENSION_DEFINITION_NOT_FOUND", `dimension definition ${id} does not exist in this tenant`);
   }
 }
+
+/** PHASE-053 (W-53 — T-04, A-02/D-06): a parentId chain that revisits a
+ * node — the data corruption the closure maintenance refuses typed (the
+ * W-52 closure fold's own law, surfaced at the write/refresh face). */
+export class CostCenterCycleError extends DomainError {
+  constructor(offendingNodeId: string) {
+    super(
+      "COST_CENTER_CYCLE",
+      `the cost-center parent chain revisits node ${offendingNodeId} — a cycle is a corruption the closure maintenance refuses (repair the parent chain first)`,
+      { offendingNodeId },
+    );
+  }
+}
 export class AccountCodeTakenError extends DomainError {
   constructor(code: string) {
     super("ACCOUNT_CODE_TAKEN", `account code ${code} is already in use`);

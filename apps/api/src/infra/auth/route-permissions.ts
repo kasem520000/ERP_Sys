@@ -661,6 +661,20 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/accounting/cost-centers/:id",
     permission: "accounting.cost_centers.manage",
   },
+  // PHASE-053 (W-53 — T-04, dated 2026-12-02): the hierarchy surfaces —
+  // the rollup read (the GL-view class) + the closure refresh (the
+  // cost-center write class); both bind existing keys (zero new keys,
+  // the drift stays 380).
+  {
+    method: "GET",
+    path: "/api/v1/accounting/cost-centers/rollup",
+    permission: "accounting.journal_entries.view",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/accounting/cost-centers/closure/refresh",
+    permission: "accounting.cost_centers.manage",
+  },
   // PHASE-053 (W-53 — T-03, dated 2026-12-02): the analytic dimension
   // definitions' register — the four routes bind the W-52-seeded
   // accounting.dimensions.manage key (the 0142 §1 grants; zero new keys,
