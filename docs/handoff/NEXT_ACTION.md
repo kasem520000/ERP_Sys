@@ -1,32 +1,29 @@
 # Next Action
 
-> **Status:** LIVING DOCUMENT — updated at every phase completion · **Updated:** 2026-12-03 (PHASE-053 W-60 step 2 — THE VAULT REGISTERS + THE VAULT TRANSACTIONS delivered at `73ffed0`; the register arms GREEN; the remaining W-60 registers open)
+> **Status:** LIVING DOCUMENT — updated at every phase completion · **Updated:** 2026-12-03 (PHASE-053 W-60 step 3 — THE BANKING COLUMNS' SURFACES delivered at `b9f1d6d`; the banking arms GREEN; the LAST W-60 register open)
 
 ## The single next action
 
 **PHASE-053 W-60 — THE TREASURY REGISTERS (T-10) CONTINUES** on the
-step-2 head `73ffed0` (step 1 delivered: the bank guarantees register +
-THE EIGHTH standing isolate at `1e4c081`; step 2 delivered: THE VAULT
-REGISTERS + THE VAULT TRANSACTIONS — the safes with custody assignment
-+ the multi-currency cash boxes; the ledger-face law riding
-cash_movements with source 'vault_transaction' WITH ITS JOURNAL
-through the posting engine (INV-019 holds by construction — the spec's
-own probe GREEN) + migration 0144 (the cash-moves source widening,
-the union 15 → 16, WITH THE WRITER) + the seven routes; the battery
-green: THE 144-CHAIN FROM ZERO TWICE · ROUTE_PERMISSIONS 1,291 ·
-drift 380 = 380). THE REMAINING REGISTERS (the owner's standing orders
-carried: «عند الانتهاء من أي خطوة ادفعها إلى المستودع» — every
-completed step pushed at its own commit — and «تسليم لا قبول»): **the
-`cash_accounts` banking columns' family goes live on the surfaces**
-(the 0139 columns: IBAN · SWIFT · bank · branch · account number — the
-AccountService open/update paths + the routes carry the family) + **the
-inter-account transfer netting with the in-transit clearing account**
-(T-06 — the transfer's two legs + the clearing leg through the existing
-G-12 transfer machinery extended; the in-transit account a
-purpose-mapped CoA slot); exit **acceptance #8's register arms green**
-(the banking columns · the transfers with the clearing leg) + the
-wave's closure ledger notes (the acceptance ledger's dated W-60 note ·
-the status flips · the evidence envelope).
+step-3 head `b9f1d6d` (step 1: the bank guarantees + THE EIGHTH
+standing isolate at `1e4c081`; step 2: THE VAULT REGISTERS + THE VAULT
+TRANSACTIONS at `73ffed0` — migration 0144 + the seven routes; step 3:
+THE BANKING COLUMNS' SURFACES — the 0139 family live on the open path
++ the dedicated banking-update path + the read surfaces; the battery
+green: ROUTE_PERMISSIONS 1,292 · drift 380 = 380). THE LAST REGISTER
+(the owner's standing orders carried: «عند الانتهاء من أي خطوة ادفعها
+إلى المستودع» — every completed step pushed at its own commit — and
+«تسليم لا قبول»): **the inter-account transfer netting with the
+in-transit clearing account** (T-06 — the transfer's two legs + the
+clearing leg through the existing G-12 transfer machinery extended;
+the in-transit account a purpose-mapped CoA slot — the
+IN_TRANSIT_CLEARING purpose resolved fail-closed, the two-operation
+posting pair (the dispatch leg at post + the settlement leg at the
+confirm), the outstanding clearing read (Σ the in-transit purpose's
+journal lines per transfer), the routes on treasury.transfers.clearing);
+exit **acceptance #8's register arms green** (the transfers with the
+clearing leg) + the wave's closure ledger notes (the acceptance
+ledger's dated W-60 note · the status flips · the evidence envelope).
 
 The declared follow-ups carried at the wave map: the web plane W-63
 (the forecast boards + the position dashboard + the voucher UI + the
