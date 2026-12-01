@@ -802,6 +802,45 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/accounting/statements/compare",
     permission: "accounting.journal_entries.view",
   },
+  // PHASE-053 (W-62 — T-12, dated 2026-12-04): the closing checklist +
+  // group close family — the period close/compare plane's SEVEN routes,
+  // all on the W-52-seeded accounting.periods.compare key (the 0142 §1
+  // grants; zero new keys, the drift stays 380 = 380).
+  {
+    method: "GET",
+    path: "/api/v1/accounting/periods/:periodId/closing-checklist",
+    permission: "accounting.periods.compare",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/accounting/periods/:periodId/closing-checklist",
+    permission: "accounting.periods.compare",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/accounting/closing-checklist/items",
+    permission: "accounting.periods.compare",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/accounting/closing-checklist/items/:itemId/verify",
+    permission: "accounting.periods.compare",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/accounting/closing-checklist/items/:itemId/waive",
+    permission: "accounting.periods.compare",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/accounting/closing-checklist/:checklistId/close",
+    permission: "accounting.periods.compare",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/accounting/closing/group-status",
+    permission: "accounting.periods.compare",
+  },
   // PHASE-053 (W-56 — T-07, dated 2026-12-02): the partner netting
   // family — the open-items read + the document lifecycle's eight
   // routes, all nine on the W-52-seeded accounting.netting.manage key

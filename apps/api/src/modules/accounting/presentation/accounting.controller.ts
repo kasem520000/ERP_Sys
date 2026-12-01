@@ -46,6 +46,10 @@ import { IcTradeService } from "../application/ic-trade-service";
 // PHASE-053 (W-58 — item 17): the dual-book service (the books register +
 // the book-reconciliation report).
 import { DualBookService } from "../application/dual-book.service";
+// PHASE-053 (W-62 — T-12): the closing checklist + group close service
+// (the persisted close plan driving the standing period machinery + the
+// A-04 orchestration read).
+import { ClosingChecklistService } from "../application/closing-checklist-service";
 import { ProjectCodeTakenError, ProjectNotFoundError } from "../domain/accounting-errors";
 import {
   attachValues,
@@ -161,6 +165,52 @@ const BOOK_QUERY = z
     query.book === undefined ? undefined : { kind: query.book },
   );
 
+/** PHASE-053 (W-62 — T-12, PP-09): the close-plan item's edge shape —
+ * the 0146 kind↔shape law at the edge (a RECONCILIATION item names its
+ * reconciliation kind; the other kinds carry none — a lone or foreign
+ * kind is a 422, never a silent half-shape). */
+const CLOSING_ITEM_KINDS = ["RECONCILIATION", "REPORT", "REVIEW", "CUSTOM"] as const;
+const CLOSING_RECON_KINDS = [
+  "AR",
+  "AP",
+  "CASH",
+  "BANK_REC",
+  "VAT",
+  "INVENTORY",
+  "GRNI",
+  "WIP",
+  "FIXED_ASSETS",
+  "NOTES",
+] as const;
+
+const closingPlanItemSchema = z
+  .object({
+    itemKind: z.enum(CLOSING_ITEM_KINDS),
+    reconKind: z.enum(CLOSING_RECON_KINDS).optional(),
+    title: z.string().min(1).max(300),
+    titleAr: z.string().min(1).max(300).nullish(),
+    detail: z.string().min(1).max(2000).nullish(),
+    isBlocking: z.boolean().optional(),
+  })
+  .refine(
+    (item) =>
+      (item.itemKind === "RECONCILIATION") === (item.reconKind !== undefined),
+    {
+      message:
+        "a RECONCILIATION item names its reconciliation kind; the other kinds carry none (the 0146 kind↔shape law)",
+    },
+  );
+
+const CLOSING_CHECKLIST_CREATE = z.object({
+  description: z.string().min(1).max(2000).nullish(),
+  descriptionAr: z.string().min(1).max(2000).nullish(),
+  items: z.array(closingPlanItemSchema).max(200).optional(),
+});
+
+const CLOSING_ITEM_ADD = closingPlanItemSchema.extend({
+  checklistId: z.string().uuid(),
+});
+
 /** PHASE-019 (§8): the projects trio mirrors the cost-center trio — the
  * DB CHECK's code shape is enforced at the edge too, and the lifecycle is
  * a status flip (OPEN|CLOSED; a CLOSED project rejects NEW journal-line
@@ -255,6 +305,7 @@ export class AccountingController {
     @Inject(IcTradeService) private readonly icTrade: IcTradeService,
     // PHASE-053 (W-58 — item 17): the dual-book service.
     @Inject(DualBookService) private readonly dualBook: DualBookService,
+    @Inject(ClosingChecklistService) private readonly closing: ClosingChecklistService,
   ) {}
 
   // -- CoA -------------------------------------------------------------------
@@ -1358,5 +1409,157 @@ export class AccountingController {
     const group = z.string().uuid().parse(groupId);
     const date = DATE.parse(asOf);
     return envelope(await this.icTrade.clearanceStatement(identity.userId, { groupId: group, asOf: date }));
+  }
+
+  // -- closing checklist + the group close (PHASE-053 W-62 — T-12, PP-09/A-04)
+  // Every route binds the W-52-seeded accounting.periods.compare key (the
+  // period close/compare plane — zero new keys, the drift stays 380 = 380).
+
+  /** The plan's console read: the persisted plan + the LIVE overlay (the
+   * same latest-run read the PC-04 lock gate uses). */
+  @Get("periods/:periodId/closing-checklist")
+  @RequirePermissions("accounting.periods.compare")
+  async getClosingChecklist(@Param("periodId") periodId: string): Promise<unknown> {
+    const period = z.string().uuid().parse(periodId);
+    return envelope(await this.closing.getChecklist(period));
+  }
+
+  /** The plan's create act: ONE close plan per period, seeded from the
+   * template (the live close checklist's own family) or the caller's
+   * own items; refused over a LOCKED period — the plan PRECEDES the
+   * lock. */
+  @Post("periods/:periodId/closing-checklist")
+  @RequirePermissions("accounting.periods.compare")
+  @HttpCode(HttpStatus.OK)
+  async createClosingChecklist(
+    @Req() request: Request,
+    @Param("periodId") periodId: string,
+    @Body() body: unknown,
+  ): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const period = z.string().uuid().parse(periodId);
+    const input = CLOSING_CHECKLIST_CREATE.parse(body ?? {});
+    return envelope(
+      await this.closing.createChecklist(identity.userId, {
+        periodId: period,
+        description: input.description ?? null,
+        descriptionAr: input.descriptionAr ?? null,
+        items: input.items?.map((item) => ({
+          itemKind: item.itemKind,
+          reconKind: item.reconKind ?? null,
+          title: item.title,
+          titleAr: item.titleAr ?? null,
+          detail: item.detail ?? null,
+          isBlocking: item.isBlocking ?? true,
+        })),
+      }),
+    );
+  }
+
+  /** The plan's own task append — the reports to freeze, the accruals to
+   * review, the custom tasks; only while the plan is OPEN. */
+  @Post("closing-checklist/items")
+  @RequirePermissions("accounting.periods.compare")
+  @HttpCode(HttpStatus.OK)
+  async addClosingChecklistItem(
+    @Req() request: Request,
+    @Body() body: unknown,
+  ): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const input = CLOSING_ITEM_ADD.parse(body);
+    return envelope(
+      await this.closing.addItem(identity.userId, {
+        checklistId: input.checklistId,
+        itemKind: input.itemKind,
+        reconKind: input.reconKind ?? null,
+        title: input.title,
+        titleAr: input.titleAr ?? null,
+        detail: input.detail ?? null,
+        isBlocking: input.isBlocking ?? true,
+      }),
+    );
+  }
+
+  /** The verify act: a RECONCILIATION item stamps ONLY over a green live
+   * run (NOT_RUN and BROKEN refuse typed); the other kinds stamp the
+   * actor's attestation. */
+  @Post("closing-checklist/items/:itemId/verify")
+  @RequirePermissions("accounting.periods.compare")
+  @HttpCode(HttpStatus.OK)
+  async verifyClosingChecklistItem(
+    @Req() request: Request,
+    @Param("itemId") itemId: string,
+    @Body() body: unknown,
+  ): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const item = z.string().uuid().parse(itemId);
+    const input = z
+      .object({ note: z.string().max(2000).nullish() })
+      .parse(body ?? {});
+    return envelope(
+      await this.closing.verifyItem(identity.userId, { itemId: item, note: input.note ?? null }),
+    );
+  }
+
+  /** The waive act: the reason is MANDATORY — never a silent pass. */
+  @Post("closing-checklist/items/:itemId/waive")
+  @RequirePermissions("accounting.periods.compare")
+  @HttpCode(HttpStatus.OK)
+  async waiveClosingChecklistItem(
+    @Req() request: Request,
+    @Param("itemId") itemId: string,
+    @Body() body: unknown,
+  ): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const item = z.string().uuid().parse(itemId);
+    const input = z
+      .object({ reason: z.string().min(1).max(2000) })
+      .parse(body);
+    return envelope(
+      await this.closing.waiveItem(identity.userId, { itemId: item, reason: input.reason }),
+    );
+  }
+
+  /** THE CLOSE ACT (PP-09): the ladder refuses over an unverified
+   * blocking item; the LIVE PC-04 gate re-verifies the core checks;
+   * the drive runs through the STANDING fiscal ladder (soft-close then
+   * lock); the plan lands COMPLETED with its stamps. */
+  @Post("closing-checklist/:checklistId/close")
+  @RequirePermissions("accounting.periods.compare")
+  @HttpCode(HttpStatus.OK)
+  async closePeriodThroughChecklist(
+    @Req() request: Request,
+    @Param("checklistId") checklistId: string,
+  ): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const checklist = z.string().uuid().parse(checklistId);
+    return envelope(
+      await this.closing.closePeriod(identity.userId, { checklistId: checklist }),
+    );
+  }
+
+  /** THE GROUP PERIOD-CLOSE ORCHESTRATION READ (A-04): every member's
+   * own close state through the per-member coordination scope (an
+   * audit row per read), the G-70 pairing plane's own reads feeding
+   * the elimination readiness, the subsidiaries-before-the-parent
+   * order — zero cross-tenant writes. */
+  @Get("closing/group-status")
+  @RequirePermissions("accounting.periods.compare")
+  async groupCloseStatus(
+    @Req() request: Request,
+    @Query("groupId") groupId?: string,
+    @Query("from") from?: string,
+    @Query("to") to?: string,
+  ): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const group = z.string().uuid().parse(groupId);
+    const window = STATEMENT_WINDOW.parse({ from, to });
+    return envelope(
+      await this.closing.groupCloseStatus(identity.userId, {
+        groupId: group,
+        windowStart: window.from,
+        windowEnd: window.to,
+      }),
+    );
   }
 }
