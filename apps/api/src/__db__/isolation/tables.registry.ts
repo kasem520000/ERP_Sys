@@ -719,6 +719,12 @@ export const TENANT_TABLES_REGISTRY: readonly RegisteredTenantTable[] = [
   { table: "ic_trade_links" },
   { table: "custody_settlements" },
   { table: "card_charge_splits" },
+  // PHASE-053 (W-62 — T-12, PP-09): the closing checklist (migration
+  // 0146): the tenant's own persisted close plan per period + its
+  // ordered items — both S/I/U only (the evidence discipline, no
+  // DELETE; the stamps are append-once terminal states).
+  { table: "closing_checklists" },
+  { table: "closing_checklist_items" },
 ];
 
 export const TENANT_TABLE_NAMES: readonly string[] = TENANT_TABLES_REGISTRY.map(

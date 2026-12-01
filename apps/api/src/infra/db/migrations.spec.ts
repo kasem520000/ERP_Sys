@@ -506,7 +506,16 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // source widening — the union 16 -> 17, WITH THE WRITER); the drift
     // 380 unchanged — the surface binds the W-52-seeded
     // treasury.custody.manage key).]
-    expect(files.at(-1)?.tag).toBe("0145_employee_spend_surfaces");
+    // [dated 2026-12-04 — PHASE-053 W-62 (T-12, PP-09/A-04): the chain
+    // grows 145 -> 146 — the closing checklist (the tenant's own
+    // persisted close plan per period + its ordered items — the catalog
+    // 384 -> 386, TWO tables); THE GROUP CLOSE RIDES ZERO NEW TABLES BY
+    // DESIGN (the A-04 orchestration is a READ — each member's close
+    // state through the per-member coordination scope, the G-70 voucher
+    // reads feed the elimination readiness); the drift 380 unchanged —
+    // the surface binds the W-52-seeded accounting.periods.compare
+    // key).]
+    expect(files.at(-1)?.tag).toBe("0146_closing_checklists");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {

@@ -21,6 +21,10 @@ import { PartnerNettingService } from "./application/partner-netting-service";
 import { IntercompanyVoucherService } from "./application/intercompany-voucher-service";
 import { IcTradeService } from "./application/ic-trade-service";
 import { DualBookService } from "./application/dual-book.service";
+// PHASE-053 (W-62 — T-12): the closing checklist + group close service
+// (the persisted close plan driving the standing period machinery + the
+// A-04 orchestration read).
+import { ClosingChecklistService } from "./application/closing-checklist-service";
 import { AccountingController } from "./presentation/accounting.controller";
 import { JournalsController } from "./presentation/journals.controller";
 import { GlController } from "./presentation/gl.controller";
@@ -65,6 +69,7 @@ import { BUDGET_AVAILABILITY_PORT } from "./application/budget-availability-port
     IntercompanyVoucherService,
     IcTradeService,
     DualBookService,
+    ClosingChecklistService,
   ],
   exports: [
     CoaService,
@@ -85,6 +90,7 @@ import { BUDGET_AVAILABILITY_PORT } from "./application/budget-availability-port
     IntercompanyVoucherService,
     IcTradeService,
     DualBookService,
+    ClosingChecklistService,
   ],
 })
 export class AccountingModule {}

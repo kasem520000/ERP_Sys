@@ -563,6 +563,78 @@ export class IcMatchToleranceExceededError extends DomainError {
   }
 }
 
+// -- closing checklist + the group close (PHASE-053 W-62 — T-12, PP-09/A-04) ----
+
+/** The plan's 404 family (the A7-parity shape: unknown == foreign). */
+export class ClosingChecklistNotFoundError extends DomainError {
+  constructor(id: string) {
+    super("CLOSING_CHECKLIST_NOT_FOUND", `closing checklist ${id} does not exist in this tenant`);
+  }
+}
+export class ClosingChecklistItemNotFoundError extends DomainError {
+  constructor(id: string) {
+    super("CLOSING_CHECKLIST_ITEM_NOT_FOUND", `closing checklist item ${id} does not exist in this tenant`);
+  }
+}
+
+/** The plan's own ladder (PP-09's state machine): the wrong-state acts
+ * refuse typed — the plan is OPEN while worked, COMPLETED by the close
+ * act alone, and a COMPLETED plan over a LOCKED period never re-arms. */
+export class ClosingChecklistStateError extends DomainError {
+  constructor(message: string) {
+    super("CLOSING_CHECKLIST_STATE", message);
+  }
+}
+
+/** The item's terminal stamps: both VERIFIED and WAIVED are terminal —
+ * the re-verify/re-waive acts refuse typed (the evidence trail is
+ * append-once; a changed world re-closes through a fresh plan). */
+export class ClosingItemStateError extends DomainError {
+  constructor(message: string) {
+    super("CLOSING_ITEM_STATE", message);
+  }
+}
+
+/** The waives carry their reason — a blank reason is the typed refusal
+ * (never a silent pass, the 0146 CHECK floor's own service-side twin). */
+export class ClosingWaiveReasonRequiredError extends DomainError {
+  constructor() {
+    super(
+      "CLOSING_WAIVE_REASON_REQUIRED",
+      "waiving a checklist item requires a reason (the audit trail's own floor — never a silent pass)",
+    );
+  }
+}
+
+/** The RECONCILIATION verify act: the live run read refuses the stamp —
+ * NOT_RUN (no run of the kind as-of the period end) or BROKEN (the run
+ * carries diffs). The actor's path is to fix the diff and re-attempt, or
+ * to waive with the documented reason. */
+export class ClosingVerificationRefusedError extends DomainError {
+  constructor(details: {
+    reconKind: string;
+    runState: "NOT_RUN" | "BROKEN";
+    diffCount?: number;
+  }) {
+    super(
+      "CLOSING_VERIFICATION_REFUSED",
+      `reconciliation ${details.reconKind} is ${details.runState}${
+        details.diffCount !== undefined ? ` (${details.diffCount} diffs)` : ""
+      } as-of the period end — verify a green run or waive with the documented reason`,
+      details,
+    );
+  }
+}
+
+/** The group-close read's 404 (the consolidation group plane — the
+ * A7-parity shape over the owner's own group registry). */
+export class ClosingGroupNotFoundError extends DomainError {
+  constructor(id: string) {
+    super("CLOSING_GROUP_NOT_FOUND", `consolidation group ${id} does not exist for this tenant`);
+  }
+}
+
+
 // -- numbering (T13) ------------------------------------------------------------
 
 export class NumberingFormatInvalidError extends DomainError {

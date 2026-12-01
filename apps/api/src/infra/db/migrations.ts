@@ -875,6 +875,16 @@ export const MIGRATIONS: readonly string[] = [
   // custody_document source widening — the union 16 -> 17, WITH THE
   // WRITER; the same-increment law).
   "0145_employee_spend_surfaces",
+  // PHASE-053 (W-62 — T-12, PP-09/A-04): the closing checklist (the
+  // tenant's own persisted close plan per period — the ordered items,
+  // each VERIFIED with evidence or WAIVED with its mandatory reason;
+  // the ladder refusing the close over an unverified blocking item) +
+  // THE GROUP CLOSE RIDES ZERO NEW TABLES BY DESIGN (the orchestration
+  // is a READ: each member's close state IS its period status through
+  // the platform-plane reader's own member-periods leg; the G-70
+  // voucher reads feed the elimination readiness — zero cross-tenant
+  // writes).
+  "0146_closing_checklists",
 ];
 
 /**

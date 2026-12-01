@@ -1015,6 +1015,13 @@
       "when": 1801195200000,
       "tag": "0145_employee_spend_surfaces",
       "breakpoints": true
+    },
+    {
+      "idx": 145,
+      "version": "7",
+      "when": 1801281600000,
+      "tag": "0146_closing_checklists",
+      "breakpoints": true
     }
   ],
   "version": "7"

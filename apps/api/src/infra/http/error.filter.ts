@@ -454,6 +454,11 @@ import {
   IcTradeStateError,
   NettingNotFoundError,
   NettingStateError,
+  ClosingChecklistNotFoundError,
+  ClosingChecklistItemNotFoundError,
+  ClosingChecklistStateError,
+  ClosingItemStateError,
+  ClosingGroupNotFoundError,
   GlAccountNotFoundError,
   JournalDraftNotFoundError,
   PeriodNotFoundError,
@@ -788,6 +793,11 @@ function domainStatus(error: DomainError): number {
     // class (the mirrored PO's proposal source rides the sales module's
     // own SO not-found class — the same 404 shape).
     error instanceof IcTradeLinkNotFoundError ||
+    // PHASE-053 (W-62 — T-12): the closing checklist register + the
+    // group-close read — the same A7 parity class.
+    error instanceof ClosingChecklistNotFoundError ||
+    error instanceof ClosingChecklistItemNotFoundError ||
+    error instanceof ClosingGroupNotFoundError ||
     error instanceof SalesOrderNotFoundError ||
     error instanceof FiscalYearNotFoundError ||
     error instanceof PeriodNotFoundError ||
@@ -1194,6 +1204,14 @@ function domainStatus(error: DomainError): number {
   // PHASE-053 (W-57 — item 18): the IC trade link lifecycle's state
   // conflicts (409 — the same lifecycle class).
   if (error instanceof IcTradeStateError) {
+    return HttpStatus.CONFLICT;
+  }
+  // PHASE-053 (W-62 — T-12): the closing checklist's own ladder + the
+  // item stamps — the same lifecycle class (409).
+  if (
+    error instanceof ClosingChecklistStateError ||
+    error instanceof ClosingItemStateError
+  ) {
     return HttpStatus.CONFLICT;
   }
   if (
