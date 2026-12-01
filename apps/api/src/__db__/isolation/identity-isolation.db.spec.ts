@@ -4295,6 +4295,32 @@ async function seedFixtures(superuser: {
      ON CONFLICT (id) DO NOTHING`,
     [TENANT_A, TENANT_B],
   );
+  // PHASE-053 (W-62 — T-12, migration 0146): the closing checklist's
+  // fixtures — the per-period close plan + its ordered item (the plan
+  // rides the standing fiscal_periods fixture c2c2c2c2).
+  await superuser.query(
+    `INSERT INTO closing_checklists (id, tenant_id, fiscal_period_id, status)
+     VALUES
+       ('53000019-0000-4000-8000-000000000001', $1, 'c2c2c2c2-0000-4000-8000-000000000001',
+        'OPEN'),
+       ('53000019-0000-4000-8000-000000000002', $2, 'c2c2c2c2-0000-4000-8000-000000000002',
+        'OPEN')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO closing_checklist_items (id, tenant_id, checklist_id, position, item_kind,
+                                           recon_kind, title, is_blocking, status)
+     VALUES
+       ('5300001a-0000-4000-8000-000000000001', $1,
+        '53000019-0000-4000-8000-000000000001', 1, 'RECONCILIATION', 'AR',
+        'ISO fixture AR reconciliation', true, 'PENDING'),
+       ('5300001a-0000-4000-8000-000000000002', $2,
+        '53000019-0000-4000-8000-000000000002', 1, 'RECONCILIATION', 'AR',
+        'ISO fixture AR reconciliation', true, 'PENDING')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
 
   // -- seedFixtures end --
 
@@ -5084,6 +5110,14 @@ const OWN_ROW: Record<string, [string, string]> = {
   card_charge_splits: [
     "53000018-0000-4000-8000-000000000001",
     "53000018-0000-4000-8000-000000000002",
+  ],
+  closing_checklists: [
+    "53000019-0000-4000-8000-000000000001",
+    "53000019-0000-4000-8000-000000000002",
+  ],
+  closing_checklist_items: [
+    "5300001a-0000-4000-8000-000000000001",
+    "5300001a-0000-4000-8000-000000000002",
   ],
 };
 
@@ -6403,6 +6437,15 @@ const MISMATCHED_INSERT: Record<string, string> = {
      VALUES ('53000018-3000-4000-8000-000000000003', $1, 'dbdbdbdb-0000-4000-8000-000000000002',
       '53000014-0000-4000-8000-000000000002', '50.0000', '10.0000', 'SAR', '1', '50.0000',
       '10.0000', 'd7d7d7d7-0000-4000-8000-000000000002')`,
+  closing_checklists: `INSERT INTO closing_checklists
+      (id, tenant_id, fiscal_period_id, status)
+     VALUES ('53000019-3000-4000-8000-000000000003', $1,
+      'c2c2c2c2-0000-4000-8000-000000000002', 'OPEN')`,
+  closing_checklist_items: `INSERT INTO closing_checklist_items
+      (id, tenant_id, checklist_id, position, item_kind, recon_kind, title, is_blocking, status)
+     VALUES ('5300001a-3000-4000-8000-000000000003', $1,
+      '53000019-0000-4000-8000-000000000002', 2, 'RECONCILIATION', 'AP',
+      'attack item', true, 'PENDING')`,
 };
 
 beforeAll(async () => {
