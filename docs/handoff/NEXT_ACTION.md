@@ -1,49 +1,43 @@
 # Next Action
 
-> **Status:** LIVING DOCUMENT — updated at every phase completion · **Updated:** 2026-12-03 (PHASE-053 W-61 IN PROGRESS — step 1 THE EMPLOYEE CUSTODY DOCUMENTS + THE TRAVEL ADVANCES delivered at `53c7df1`: migration 0145 (the CARD type + the custody_document source widening + the custody_settlements ledger + the card_charge_splits + the expenses mileage/travel-link family; the catalog 382 → 384) + the CustodyService (the G-33 issue shape · the travel-advance gate · the 038 application leg adapted · the refund · the INV-014 cancel) + the seven custody routes (treasury.custody.manage; ROUTE_PERMISSIONS 1,294 → 1,301) + the 9/9 spec; the battery at the step's head — the treasury family 14·122 + the accounting family 16·162 + the isolation 2160/2160 + unit 1,250/1,250 all GREEN)
+> **Status:** LIVING DOCUMENT — updated at every phase completion · **Updated:** 2026-12-03 (PHASE-053 W-61 THE EMPLOYEE SPEND + THE RECONCILIATION SURFACES CLOSED — the four steps delivered at `53c7df1` + `6191c1e` + `df86f2c` + `42aeaf6`: migration 0145 + the custody service (the 038 pattern applied to employees) + the travel requests (the BR-023 bridged path) + the per-diem/mileage rate registers + the settlement reconciliation read + the mileage claim kind on the claims engine + the corporate cards + the statement import widening + the split act + the two reconciliation surfaces + the split allocments (T-13); the spend arms GREEN; the wave's closure battery + ledger notes + evidence envelope landed)
 
 ## The single next action
 
-**PHASE-053 W-61 step 2 — THE TRAVEL REQUESTS + THE PER-DIEM + MILEAGE
-REGISTERS (T-11 + items 13–15, D-13)** on the step-1 head (the owner's
+**PHASE-053 W-62 — THE CLOSING CHECKLIST + THE GROUP CLOSE
+(T-12, orchestrator)** opens on the W-61 closure head (the owner's
 standing orders carried: «عند الانتهاء من أي خطوة ادفعها إلى
 المستودع» — every completed step pushed at its own commit — and
-«تسليم لا قبول»): **the travel-requests service** (the BR-023
-BRIDGED path — the approval-policy machinery gates when NO chain
-exists, the 052 bridge's compatibility law: the `approval_policies`
-read on doc_type `travel_request` — a `none` policy approves at
-submit, any other (or NO policy row) routes through
-PENDING_APPROVAL with the SoD-guarded approve/reject acts; NOT a
-trigger-registry member per the phase doc's own letter) + **the
-per-diem policies register** (destination × grade × day rates —
-TENANT DATA with documented sources; NO fabricated rates — the
-BR-055 family law: an unresolvable rate is the typed
-SPEND_RATE_UNRESOLVED refusal, fail-closed) + **the mileage rates
-register** (the effective-dated per-kilometre register with the same
-documented-source law) + **the per-diem settlement reconciliation
-read** (advance ↔ claims ↔ entitlement with the variance handling —
-refund due / additional payout, the 038 pattern's own variance law;
-the claims linked through the step-1 travel_request_id join; the
-entitlement = the trip's calendar days × the resolved policy rate at
-the departure date, the grade caller-declared — the employees
-registry carries no grade, never invented) + the completion act (the
-gate: the advance custody SETTLED or none linked — a request never
-completes over an open advance); the routes on the W-52-seeded
-treasury.employee_spend.manage key (zero new keys, the drift stays
-380 = 380); the spend-registers DB spec (the bridged lifecycle arms +
-the no-fabricated-rate refusals + the settlement arithmetic).
+«تسليم لا قبول»): **the closing checklist per period** (PP-09 — the
+tasks + the verification steps; the checklist drives the period
+close with its own state machine — the tenant's own close plan: the
+ordered checklist items (the reconciliation runs to verify green,
+the reports to freeze, the accruals to review), each item verified
+or waived with its reason, the checklist's own ladder refusing to
+close a period over an unverified blocking item; the existing
+period-close machinery (PC-04's assertCoreChecksGreen + the
+RECONCILIATION runs) consumed VERBATIM — zero parallel computation)
++ **the group period-close orchestration across tenants through the
+platform-plane reader** (A-04 — the reader's own reads, zero
+cross-tenant writes: the consolidation group's members each carry
+their own checklist; the group close reads every member's state and
+orchestrates the order — the subsidiaries close before the parent's
+eliminations; the G-70 pairing plane's own reads feed the
+elimination readiness); the routes on the accounting keys (the
+W-52-seeded accounting.periods.compare or the closing's own
+surface — zero new keys, the drift stays 380 = 380); exit **the
+closing arms green** (the checklist drives the close over the seeded
+fixtures; the group orchestration over the multi-tenant fixtures)
++ the wave's closure ledger notes (the acceptance ledger's dated
+W-62 note · the status flips · the evidence envelope).
 
-The declared follow-ups carried at the wave map: step 3 the mileage
-claim kind on the claims engine (the effective-dated rate lookup at
-the claim date + the odometer law + the vehicles registry evidence)
-· step 4 the corporate cards (the register + the statement import
-riding the bank_statements machinery on the CARD-type accounts + the
-statement-line → claim splitting with the business/personal + VAT
-rules + the card-charge reconciliation surface extending T-09/T-10 +
-the split payment allocments T-13) · the closure (the wave's exit
-battery + the ledger notes + the evidence envelope). Then the web
-plane W-63 · the report contracts W-64 (ALL PIN SITES TOGETHER) ·
-the proof pack W-65 · the docs + gates + closure W-66.
+The declared follow-ups carried at the wave map: the web plane W-63
+(the forecast boards + the position dashboard + the voucher UI + the
+IC-trade boards + the counterparty leg inbox + the book picker + the
+reconciliation report's screen + the spend family's screens) · the
+report contracts W-64 (ALL PIN SITES TOGETHER — the
+`treasury.cash-position` contract included) · the proof pack W-65 ·
+the docs + gates + closure W-66.
 
 ## Post-PHASE-053-W-59 context for the next author (2026-12-03)
 

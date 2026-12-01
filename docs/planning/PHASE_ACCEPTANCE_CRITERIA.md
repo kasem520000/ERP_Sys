@@ -3153,6 +3153,108 @@ settlement (NO fabricated rates) + the mileage kind + the corporate
 cards + the card-charge reconciliation surface extending T-09/T-10).
 NOT production approval — تسليم لا قبول.]**
 
+**[Dated 2026-12-03 (PHASE-053 W-61 THE EMPLOYEE SPEND + THE
+RECONCILIATION SURFACES — T-11 + items 13–15 + T-13, criterion #8's
+spend arms) delivered in FOUR steps under the standing order «عند
+الانتهاء من أي خطوة ادفعها إلى المستودع» — the pushes `53c7df1` +
+`6191c1e` + `df86f2c` + `42aeaf6`): STEP 1 — THE EMPLOYEE CUSTODY
+DOCUMENTS + THE TRAVEL ADVANCES (T-11, D-13): MIGRATION 0145 (the
+cash_accounts CARD-type widening — the union law · the cash_movements
+'custody_document' source widening — the union 16 → 17, WITH THE
+WRITER · the custody_settlements applications ledger — the 038
+supplier-advance pattern applied to employees: the posted claims +
+the refunds settle the custody, ONE application per source · the
+card_charge_splits statement-line → claim splitting evidence · the
+claims engine's mileage + travel-link additive family on expenses
+(claim_kind EXPENSE/MILEAGE with the kind↔evidence shape law + the
+odometer pair law + the vehicles registry evidence); ENTITY_CATALOG
+382 → 384 + the tables.registry + the A-suite fixtures) + THE
+CUSTODY SERVICE (the G-33 disbursement shape — DR the tenant-mapped
+treasury.employee_custody_control_account (fail-closed, never
+fabricated) · CR CASH through the ONE engine + the movement on the
+widening's own member + the pre-generated uuid docId (the journal
+source column law) · THE TRAVEL-ADVANCE GATE (only an APPROVED
+request of the SAME employee, one advance per request — the link
+lands on the request's own advance_custody_id) · THE APPLICATION
+(the 038 application leg adapted to the frozen claims engine: DR the
+claim's own cash account · CR the control — the G-11 payout washes
+back, the net over the pair is DR EXPENSE · CR the control;
+same-currency only, the cross-currency a declared future composition)
+· THE REFUND (the variance's return leg — the custody settles IN
+FULL) · THE CANCEL (INV-014 — only a zero-settlement custody, the
+engine's reversal machinery + the IN movement)) + the seven routes on
+the W-52-seeded treasury.custody.manage; STEP 2 — THE TRAVEL
+REQUESTS + THE PER-DIEM + MILEAGE REGISTERS: THE BR-023 BRIDGED
+LIFECYCLE (the 052 compatibility law: travel_request is NOT a
+trigger-registry member, the approval POLICY gates — the
+approval_policies read on doc_type 'travel_request'; a 'none' policy
+approves at submit; any other mode or NO row at all routes
+PENDING_APPROVAL — the fail-closed default; the SoD-guarded
+approve/reject; the terminal-state floors) + THE COMPLETION GATE (a
+request never completes over an open advance) + THE RATE REGISTERS
+(BR-055's own law: the per-diem upsert with the MANDATORY documented
+source + the effective-dated lookup walking the window; the mileage
+register's default/kind AXIS PAIR) + THE SETTLEMENT RECONCILIATION
+READ (the 038 variance law: advance ↔ claims ↔ entitlement — the
+claims through the 0145 travel_request_id join with the POSTED face
+separate from the in-flight; the entitlement = the trip's calendar
+days (inclusive, pure-integer UTC arithmetic) × the resolved rate at
+the departure date, the grade caller-declared — the employees
+registry carries no grade, never invented; the variance figures:
+claimsVsAdvance / refundDue / entitlementVsClaims, same-currency
+only) + the thirteen routes on treasury.employee_spend.manage; STEP
+3 — THE MILEAGE CLAIM KIND on the claims engine (the amount COMPUTES
+server-side: distance × the tenant's effective rate at the claim
+date — an unresolvable rate the typed SPEND_RATE_UNRESOLVED refusal;
+THE ODOMETER LAW: the pair both-or-neither + the distance MUST equal
+end − start EXACTLY; the rate's own snapshot rides the claim; the
+submit/approve/post acts ride the STANDING G-11 engine unchanged)
++ the POST /expenses/mileage route on the standing
+treasury.expenses.create key; STEP 4 — THE CORPORATE CARDS + THE
+RECONCILIATION SURFACES: the register (the MASKED number only — the
+PCI floor; the linked CARD-type account — a non-CARD account refuses
+typed; the ACTIVE → SUSPENDED/CANCELLED ladder) + THE STATEMENT
+IMPORT WIDENING (the bank_statements machinery rides UNCHANGED — the
+CARD class joins the BANK class at the import floor) + THE SPLIT ACT
+(the business/personal pair MUST sum to the line's own magnitude —
+never a silent remainder; the business share becomes a REAL expense
+claim through the claims engine's G-11 path; ONE split per line) +
+THE CARD-CHARGE RECONCILIATION SURFACE (the spend side: every line
+with its split state + the created claim's status + the unsplit
+outstanding) + THE SETTLEMENT-STATEMENTS RECONCILIATION (T-09/T-10
+extended from acquiring to the spend program: the CARD-tender
+allocments by their gateway reference matched against the settlement
+statement lines — the per-reference variance, never absorbed; the
+live gateway event ingestion stays 056's) + THE SPLIT-PAYMENT
+ALLOCMENTS (T-13: the tender allocations with the card/gateway
+reference the settlement statements reconcile by) + the eleven routes
+on the two W-52-seeded keys (employee_spend + card_reconciliation);
+THE WAVE'S EXIT BATTERY (re-proven at the final head): the SEVEN
+standing isolates standalone + the isolation family 2,160/2160 (the
+A-suite over the two new tables) · the treasury family 15 files ·
+131 + the accounting family 16 · 166 ALL GREEN · typecheck clean ·
+lint clean · depcruise clean (2,399 · 17,988) · the api unit battery
+1,250/1,250 · THE 145-CHAIN FROM ZERO TWICE (both boots
+CHAIN_145_APPLIED — schema_version=145 · journal=145 → [check-rls]
+OK — 384 catalog tables; the chain 144 → 145, the wave's ONE
+migration) · ROUTE_PERMISSIONS 1,326 (the tsx recount: 1,294 + 7 +
+13 + 1 + 11) · drift 380 = 380 (zero new keys — the routes bind the
+W-52-seeded keys) · docs:validate 34/34 · i18n 7,748 = 7,748 (an API
+wave) · manifests 13/13 — THE HONEST DISCLOSURES at the evidence
+README (the cross-currency custody application + the cross-currency
+settlement variance — declared future compositions, the typed
+refusals, never fabricated conversions · the personal share's
+collection surface (the payroll-deduction class) — the split records
+the holder's outstanding, the collection is a future composition ·
+the acquiring-side semantics: the gateway settlement lives on the
+BANK account, the corporate-card SPEND account carries the negative
+charges · the web plane W-63 · the reports contracts W-64). NEXT:
+W-62 — the closing checklist + the group close (T-12: PP-09's tasks
++ verification steps driving the period close + the group period-close
+orchestration across tenants through the platform-plane reader —
+A-04, zero cross-tenant writes). NOT production approval — تسليم لا
+قبول.]**
+
 ### PHASE-052 — Workflow & Approvals Engine (OPENED AT PLAN 2026-11-27 — the owner's review-framework law: the ledger opens with the plan and closes with the closure; every criterion carries its ARMS and its WAVES; the master plan `agent-ctx/PHASE-052-MASTER-PLAN.md` §3/§4 is the binding division; the launch dispatch's standing orders carried verbatim — «عند الانتهاء من أي خطوة ادفعها إلى المستودع» · «تسليم لا قبول»; the 051 completion report §5 handoff is the declared base — the change orders (048) and the duty drawback claims (051) the FIRST documents to bind multi-step chains; the reservations G-67 · INV-037 — NO BR reservation this phase — لا كتابة خارجها)
 
 1. **Migrations 0127–0130 (the honest slots — the phase doc's 0090…0093
