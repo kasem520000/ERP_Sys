@@ -4268,6 +4268,33 @@ async function seedFixtures(superuser: {
      ON CONFLICT (id) DO NOTHING`,
     [TENANT_A, TENANT_B],
   );
+  // PHASE-053 (W-61 — T-11, migration 0145): the employee-spend surfaces'
+  // fixtures — the custody settlements (the 038 applications pattern
+  // applied to employees) + the card-charge splits.
+  await superuser.query(
+    `INSERT INTO custody_settlements (id, tenant_id, custody_id, source_type, source_id, applied_amount)
+     VALUES
+       ('53000017-0000-4000-8000-000000000001', $1, '5300000d-0000-4000-8000-000000000001',
+        'expense', 'd7d7d7d7-0000-4000-8000-000000000001', '500.0000'),
+       ('53000017-0000-4000-8000-000000000002', $2, '5300000d-0000-4000-8000-000000000002',
+        'expense', 'd7d7d7d7-0000-4000-8000-000000000002', '500.0000')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO card_charge_splits (id, tenant_id, statement_line_id, card_id, business_amount,
+                                     personal_amount, currency_code, exchange_rate,
+                                     business_base_amount, personal_base_amount, expense_claim_id)
+     VALUES
+       ('53000018-0000-4000-8000-000000000001', $1, 'dbdbdbdb-0000-4000-8000-000000000001',
+        '53000014-0000-4000-8000-000000000001', '800.0000', '200.0000', 'SAR', '1',
+        '800.0000', '200.0000', 'd7d7d7d7-0000-4000-8000-000000000001'),
+       ('53000018-0000-4000-8000-000000000002', $2, 'dbdbdbdb-0000-4000-8000-000000000002',
+        '53000014-0000-4000-8000-000000000002', '800.0000', '200.0000', 'SAR', '1',
+        '800.0000', '200.0000', 'd7d7d7d7-0000-4000-8000-000000000002')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
 
   // -- seedFixtures end --
 
@@ -5049,6 +5076,14 @@ const OWN_ROW: Record<string, [string, string]> = {
   ic_trade_links: [
     "53000016-0000-4000-8000-000000000001",
     "53000016-0000-4000-8000-000000000002",
+  ],
+  custody_settlements: [
+    "53000017-0000-4000-8000-000000000001",
+    "53000017-0000-4000-8000-000000000002",
+  ],
+  card_charge_splits: [
+    "53000018-0000-4000-8000-000000000001",
+    "53000018-0000-4000-8000-000000000002",
   ],
 };
 
@@ -6358,6 +6393,16 @@ const MISMATCHED_INSERT: Record<string, string> = {
       'SELLING', '20000000-0000-4000-8000-000000000001',
       '73737373-0000-4000-8000-000000000002', '1.0000', '1.00000000', 'SAR',
       'PROPOSED')`,
+  custody_settlements: `INSERT INTO custody_settlements
+      (id, tenant_id, custody_id, source_type, source_id, applied_amount)
+     VALUES ('53000017-3000-4000-8000-000000000003', $1, '5300000d-0000-4000-8000-000000000002',
+      'refund', '53000017-3000-4000-8000-0000000000a3', '100.0000')`,
+  card_charge_splits: `INSERT INTO card_charge_splits
+      (id, tenant_id, statement_line_id, card_id, business_amount, personal_amount, currency_code,
+       exchange_rate, business_base_amount, personal_base_amount, expense_claim_id)
+     VALUES ('53000018-3000-4000-8000-000000000003', $1, 'dbdbdbdb-0000-4000-8000-000000000002',
+      '53000014-0000-4000-8000-000000000002', '50.0000', '10.0000', 'SAR', '1', '50.0000',
+      '10.0000', 'd7d7d7d7-0000-4000-8000-000000000002')`,
 };
 
 beforeAll(async () => {

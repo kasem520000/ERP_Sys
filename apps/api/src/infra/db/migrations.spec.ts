@@ -496,7 +496,17 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // the vault registers' own tables stand at 0137; the drift 380
     // unchanged — the surface binds the W-52-seeded
     // treasury.vaults.manage key).]
-    expect(files.at(-1)?.tag).toBe("0144_vault_source_widening");
+    // [dated 2026-12-03 — PHASE-053 W-61 (T-11, D-13): the chain grows
+    // 144 -> 145 — the employee-spend surfaces (the custody_settlements
+    // applications ledger — the 038 pattern applied to employees · the
+    // card_charge_splits statement-line → claim splitting evidence; the
+    // catalog 382 -> 384, TWO tables) + the additive families (the
+    // claims engine's mileage + travel-link columns on expenses · the
+    // CARD account-type widening · the custody_document cash-moves
+    // source widening — the union 16 -> 17, WITH THE WRITER); the drift
+    // 380 unchanged — the surface binds the W-52-seeded
+    // treasury.custody.manage key).]
+    expect(files.at(-1)?.tag).toBe("0145_employee_spend_surfaces");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {

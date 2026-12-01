@@ -691,6 +691,10 @@ export const TENANT_TABLES_REGISTRY: readonly RegisteredTenantTable[] = [
   // mileage_rates · corporate_cards · accounting_books ·
   // ic_trade_links (the per-side rows, zero cross-tenant writes).
   // The auto-generated A-suite extends by +132.
+  // PHASE-053 (W-61 — T-11, D-13): the employee-spend surfaces (migration
+  // 0145): custody_settlements (the 038 applications pattern applied to
+  // employees) + card_charge_splits (the statement-line → claim splitting
+  // evidence) — both S/I/U only (the evidence discipline, no DELETE).
   { table: "analytic_dimension_definitions" },
   { table: "cost_center_hierarchies", deleteGranted: true },
   { table: "fx_revaluation_runs" },
@@ -713,6 +717,8 @@ export const TENANT_TABLES_REGISTRY: readonly RegisteredTenantTable[] = [
   { table: "corporate_cards" },
   { table: "accounting_books" },
   { table: "ic_trade_links" },
+  { table: "custody_settlements" },
+  { table: "card_charge_splits" },
 ];
 
 export const TENANT_TABLE_NAMES: readonly string[] = TENANT_TABLES_REGISTRY.map(

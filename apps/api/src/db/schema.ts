@@ -1748,10 +1748,26 @@ export const expenses = pgTable(
     cancelledAt: timestamp("cancelled_at", { withTimezone: true, mode: "string" }),
     cancelledBy: uuid("cancelled_by"),
     cancelReason: text("cancel_reason"),
+    // PHASE-053 (W-61 — T-11, migration 0145; D-13): the claims engine's
+    // mileage kind + the travel link — claim_kind EXPENSE (the standing
+    // class, the default keeps every standing row untouched) | MILEAGE (the
+    // distance × rate class with its evidence columns); the travel link is
+    // the per-diem settlement reconciliation's own join.
+    claimKind: text("claim_kind").notNull().default("EXPENSE"),
+    travelRequestId: uuid("travel_request_id"),
+    distanceKm: numeric("distance_km", { precision: 12, scale: 1 }),
+    mileageRateId: uuid("mileage_rate_id"),
+    odometerStart: numeric("odometer_start", { precision: 12, scale: 1 }),
+    odometerEnd: numeric("odometer_end", { precision: 12, scale: 1 }),
+    vehicleId: uuid("vehicle_id"),
+    routeEvidence: text("route_evidence"),
   },
   (table) => [
     index("ix_expenses_tenant_status_date").on(table.tenantId, table.status, table.valueDate),
     index("ix_expenses_tenant_category").on(table.tenantId, table.categoryId),
+    index("ix_expenses_tenant_travel_request")
+      .on(table.tenantId, table.travelRequestId)
+      .where(sql`${table.travelRequestId} IS NOT NULL`),
   ],
 );
 
@@ -13206,5 +13222,84 @@ export const icTradeLinks = pgTable(
       .where(sql`${table.poId} IS NOT NULL`),
     index("ix_ic_trade_links_tenant_correlation").on(table.tenantId, table.correlationKey),
     index("ix_ic_trade_links_tenant_status").on(table.tenantId, table.status),
+  ],
+);
+
+/** PHASE-053 (W-61 — T-11, migration 0145; D-13): the custody
+ * settlements — the 038 supplier-advance applications pattern applied to
+ * employees: the posted claims and the refunds settle the custody, one
+ * application per source, the ceiling law the 0137 floor. Evidence
+ * discipline: no DELETE. */
+export const custodySettlements = pgTable(
+  "custody_settlements",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    custodyId: uuid("custody_id").notNull(),
+    sourceType: text("source_type").notNull(),
+    sourceId: uuid("source_id").notNull(),
+    appliedAmount: numeric("applied_amount", { precision: 19, scale: 4 }).notNull(),
+    journalEntryId: uuid("journal_entry_id"),
+    appliedAt: timestamp("applied_at", { withTimezone: true, mode: "string" })
+      .notNull()
+      .defaultNow(),
+    appliedBy: uuid("applied_by"),
+    note: text("note"),
+  },
+  (table) => [
+    uniqueIndex("uq_custody_settlements_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_custody_settlements_custody_source").on(
+      table.tenantId,
+      table.custodyId,
+      table.sourceType,
+      table.sourceId,
+    ),
+    index("ix_custody_settlements_tenant_custody_date").on(
+      table.tenantId,
+      table.custodyId,
+      table.appliedAt,
+    ),
+    index("ix_custody_settlements_tenant_source").on(
+      table.tenantId,
+      table.sourceType,
+      table.sourceId,
+    ),
+  ],
+);
+
+/** PHASE-053 (W-61 — T-11, migration 0145; D-13): the card-charge splits —
+ * the statement-line → expense-claim splitting evidence with the
+ * business/personal pair and the created claim; ONE split per line.
+ * Evidence discipline: no DELETE. */
+export const cardChargeSplits = pgTable(
+  "card_charge_splits",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    statementLineId: uuid("statement_line_id").notNull(),
+    cardId: uuid("card_id").notNull(),
+    businessAmount: numeric("business_amount", { precision: 19, scale: 4 }).notNull(),
+    personalAmount: numeric("personal_amount", { precision: 19, scale: 4 }).notNull(),
+    currencyCode: varchar("currency_code", { length: 3 }).notNull(),
+    exchangeRate: numeric("exchange_rate", { precision: 19, scale: 8 }).notNull().default("1"),
+    businessBaseAmount: numeric("business_base_amount", { precision: 19, scale: 4 }).notNull(),
+    personalBaseAmount: numeric("personal_base_amount", { precision: 19, scale: 4 }).notNull(),
+    expenseClaimId: uuid("expense_claim_id").notNull(),
+    splitAt: timestamp("split_at", { withTimezone: true, mode: "string" })
+      .notNull()
+      .defaultNow(),
+    note: text("note"),
+  },
+  (table) => [
+    uniqueIndex("uq_card_charge_splits_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_card_charge_splits_tenant_line").on(table.tenantId, table.statementLineId),
+    index("ix_card_charge_splits_tenant_card_date").on(
+      table.tenantId,
+      table.cardId,
+      table.splitAt,
+    ),
+    index("ix_card_charge_splits_tenant_claim").on(table.tenantId, table.expenseClaimId),
   ],
 );

@@ -336,6 +336,14 @@ import {
   VaultStateError,
   VaultInputInvalidError,
   TransferClearingError,
+  CustodyStateError,
+  CustodyInputInvalidError,
+  CustodyAccountUnmappedError,
+  TravelRequestStateError,
+  TravelRequestInputInvalidError,
+  SpendRateUnresolvedError,
+  CorporateCardStateError,
+  CorporateCardInputInvalidError,
 } from "../../modules/treasury/domain/treasury-errors";
 // PHASE-027 (in-phase): the notes error taxonomy (T2 — the phase's doc-sync
 // step completes the action keys for discount/return; the HTTP mapping
@@ -1099,7 +1107,16 @@ function domainStatus(error: DomainError): number {
     // PHASE-053 (W-60 — T-06): the clearing legs' lifecycle refusals
     // (only a POSTED transfer with an OPEN in-transit leg settles —
     // the ledger's own outstanding probe).
-    error instanceof TransferClearingError
+    error instanceof TransferClearingError ||
+    // PHASE-053 (W-61 — T-11): the custody ladder's lifecycle refusals
+    // (only an OPEN custody settles/refunds/cancels — the ceiling law's
+    // own wrong-side acts refuse typed) + the travel-request ladder's
+    // lifecycle refusals (the completion gate — the advance custody
+    // settled or none) + the corporate-card ladder's lifecycle
+    // refusals (a SUSPENDED/CANCELLED card receives no statements).
+    error instanceof CustodyStateError ||
+    error instanceof TravelRequestStateError ||
+    error instanceof CorporateCardStateError
   ) {
     return HttpStatus.CONFLICT;
   }
@@ -1126,7 +1143,17 @@ function domainStatus(error: DomainError): number {
     error instanceof GuaranteeInputInvalidError ||
     // PHASE-053 (W-60 — T-07/T-08): the vaults input floors (the code
     // shape, the bilingual pair, the never-fabricated rate).
-    error instanceof VaultInputInvalidError
+    error instanceof VaultInputInvalidError ||
+    // PHASE-053 (W-61 — T-11): the employee-spend family's input floors
+    // (the custody magnitude/shape laws, the unmapped control account's
+    // fail-closed refusal, the travel-request window/estimate laws, the
+    // BR-055 never-fabricated-rate refusals, the card register's PCI
+    // floors).
+    error instanceof CustodyInputInvalidError ||
+    error instanceof CustodyAccountUnmappedError ||
+    error instanceof TravelRequestInputInvalidError ||
+    error instanceof SpendRateUnresolvedError ||
+    error instanceof CorporateCardInputInvalidError
   ) {
     return HttpStatus.UNPROCESSABLE_ENTITY;
   }

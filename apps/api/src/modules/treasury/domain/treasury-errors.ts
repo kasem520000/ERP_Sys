@@ -316,6 +316,72 @@ export class VaultInputInvalidError extends DomainError {
   }
 }
 
+// -- the employee spend family (PHASE-053 W-61 — T-11, D-13) --------------------
+
+export class CustodyNotFoundError extends DomainError {
+  constructor(id: string) {
+    super("CUSTODY_NOT_FOUND", `custody document ${id} does not exist in this tenant`);
+  }
+}
+export class CustodyStateError extends DomainError {
+  constructor(details: { custodyId: string; reason: string }) {
+    super("CUSTODY_STATE_INVALID", details.reason, details);
+  }
+}
+export class CustodyInputInvalidError extends DomainError {
+  constructor(message: string) {
+    super("CUSTODY_INPUT_INVALID", message);
+  }
+}
+/** The fail-closed unmapped control account (the G-33 supplier-advance
+ * precedent — the tenant maps treasury.employee_custody_control_account
+ * or the custody plane refuses, never a fabricated account). */
+export class CustodyAccountUnmappedError extends DomainError {
+  constructor() {
+    super(
+      "CUSTODY_ACCOUNT_UNMAPPED",
+      "the employee-custody control account is unmapped — set treasury.employee_custody_control_account before issuing custody documents",
+    );
+  }
+}
+export class TravelRequestNotFoundError extends DomainError {
+  constructor(id: string) {
+    super("TRAVEL_REQUEST_NOT_FOUND", `travel request ${id} does not exist in this tenant`);
+  }
+}
+export class TravelRequestStateError extends DomainError {
+  constructor(details: { requestId: string; reason: string }) {
+    super("TRAVEL_REQUEST_STATE_INVALID", details.reason, details);
+  }
+}
+export class TravelRequestInputInvalidError extends DomainError {
+  constructor(message: string) {
+    super("TRAVEL_REQUEST_INPUT_INVALID", message);
+  }
+}
+/** BR-055's own typed refusal: an unresolvable rate is NEVER a fabricated
+ * one (the per-diem/mileage registers' fail-closed law). */
+export class SpendRateUnresolvedError extends DomainError {
+  constructor(details: { kind: "per_diem" | "mileage"; reason: string }) {
+    super("SPEND_RATE_UNRESOLVED", details.reason, details);
+  }
+}
+export class CorporateCardNotFoundError extends DomainError {
+  constructor(id: string) {
+    super("CORPORATE_CARD_NOT_FOUND", `corporate card ${id} does not exist in this tenant`);
+  }
+}
+export class CorporateCardStateError extends DomainError {
+  constructor(details: { cardId: string; reason: string }) {
+    super("CORPORATE_CARD_STATE_INVALID", details.reason, details);
+  }
+}
+export class CorporateCardInputInvalidError extends DomainError {
+  constructor(message: string) {
+    super("CORPORATE_CARD_INPUT_INVALID", message);
+  }
+}
+
 export const TREASURY_NOT_FOUND_ERRORS: readonly (new (...args: never[]) => DomainError)[] = [
   CashAccountNotFoundError,
   ReceiptNotFoundError,
@@ -331,4 +397,7 @@ export const TREASURY_NOT_FOUND_ERRORS: readonly (new (...args: never[]) => Doma
   ForecastNotFoundError,
   GuaranteeNotFoundError,
   VaultNotFoundError,
+  CustodyNotFoundError,
+  TravelRequestNotFoundError,
+  CorporateCardNotFoundError,
 ];

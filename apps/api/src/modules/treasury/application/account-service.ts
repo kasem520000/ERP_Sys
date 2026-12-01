@@ -96,7 +96,9 @@ export class AccountService {
   async open(input: {
     name: string;
     nameAr: string | null;
-    type: "CASH" | "BANK" | "PETTY";
+    /** PHASE-053 (W-61 — T-11): the 0145 CARD widening — the corporate
+     * cards' linked ledger face opens through the same path. */
+    type: "CASH" | "BANK" | "PETTY" | "CARD";
     accountId: string;
     branchId: string | null;
     currencyCode: string;

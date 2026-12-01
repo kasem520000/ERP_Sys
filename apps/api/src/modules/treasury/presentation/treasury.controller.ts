@@ -22,6 +22,7 @@ import { ForecastService, type ManualLineInput } from "../application/forecast-s
 import { CashPositionService } from "../application/position-service";
 import { GuaranteesService } from "../application/guarantees-service";
 import { VaultsService } from "../application/vaults-service";
+import { CustodyService } from "../application/custody-service";
 
 /**
  * Treasury routes (PHASE-008 §4; matrix §3.4): every route is permission-
@@ -49,7 +50,9 @@ const METHOD = z.enum(["CASH", "BANK", "CHEQUE", "CARD", "TRANSFER"]);
 const openAccountSchema = z.object({
   name: z.string().min(1).max(120),
   nameAr: z.string().min(1).max(160).nullable().optional(),
-  type: z.enum(["CASH", "BANK", "PETTY"]),
+  // PHASE-053 (W-61 — T-11): the 0145 CARD widening — the corporate
+  // cards' linked account opens through the same path.
+  type: z.enum(["CASH", "BANK", "PETTY", "CARD"]),
   accountId: UUID,
   branchId: UUID.nullable().optional(),
   currencyCode: z.string().length(3),
@@ -275,6 +278,39 @@ const vaultTransactionSchema = z.object({
   memoAr: z.string().max(500).nullable().optional(),
 });
 
+// PHASE-053 (W-61 — T-11, D-13): the employee custody/advance documents'
+// schemas (the 038 pattern applied to employees).
+const custodyIssueSchema = z.object({
+  docNo: z.string().regex(/^[A-Za-z0-9_.:/-]{1,60}$/),
+  employeeId: UUID,
+  custodyKind: z.enum(["CUSTODY", "TRAVEL_ADVANCE"]),
+  travelRequestId: UUID.nullable().optional(),
+  cashAccountId: UUID,
+  issuedDate: DATE,
+  currencyCode: z.string().length(3).optional(),
+  exchangeRate: RATE,
+  amount: MONEY,
+  description: z.string().min(1).max(2000).nullable().optional(),
+  descriptionAr: z.string().min(1).max(2000).nullable().optional(),
+});
+
+const custodyApplyClaimSchema = z.object({
+  expenseId: UUID,
+  note: z.string().max(500).nullable().optional(),
+});
+
+const custodyRefundSchema = z.object({
+  cashAccountId: UUID,
+  amount: MONEY,
+  valueDate: DATE,
+  note: z.string().max(500).nullable().optional(),
+});
+
+const custodyCancelSchema = z.object({
+  reason: z.string().min(1).max(500),
+  valueDate: DATE,
+});
+
 @Controller("api/v1/treasury")
 export class TreasuryController {
   constructor(
@@ -294,6 +330,7 @@ export class TreasuryController {
     @Inject(CashPositionService) private readonly positions: CashPositionService,
     @Inject(GuaranteesService) private readonly guarantees: GuaranteesService,
     @Inject(VaultsService) private readonly vaults: VaultsService,
+    @Inject(CustodyService) private readonly custody: CustodyService,
   ) {}
 
   // -- cash accounts (§2.1) ------------------------------------------------------
@@ -1339,5 +1376,119 @@ export class TreasuryController {
   @RequirePermissions("treasury.vaults.manage")
   async vaultBalances(@Param("id") id: string): Promise<unknown> {
     return envelope(await this.vaults.balances(id));
+  }
+
+  // -- the employee custody/advance documents (PHASE-053 W-61 — T-11, D-13) ----------------------
+
+  @Post("custody-documents")
+  @RequirePermissions("treasury.custody.manage")
+  async issueCustody(@Req() request: Request, @Body() body: unknown): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const input = custodyIssueSchema.parse(body);
+    return envelope(
+      await this.custody.issue(identity.userId, {
+        docNo: input.docNo,
+        employeeId: input.employeeId,
+        custodyKind: input.custodyKind,
+        travelRequestId: input.travelRequestId ?? null,
+        cashAccountId: input.cashAccountId,
+        issuedDate: input.issuedDate,
+        currencyCode: input.currencyCode,
+        exchangeRate: input.exchangeRate ?? null,
+        amount: input.amount,
+        description: input.description ?? null,
+        descriptionAr: input.descriptionAr ?? null,
+      }),
+    );
+  }
+
+  @Get("custody-documents")
+  @RequirePermissions("treasury.custody.manage")
+  async listCustody(
+    @Query("employeeId") employeeId?: string,
+    @Query("custodyKind") custodyKind?: string,
+    @Query("status") status?: string,
+  ): Promise<unknown> {
+    return envelope(
+      await this.custody.list({
+        employeeId,
+        custodyKind:
+          custodyKind === undefined
+            ? undefined
+            : z.enum(["CUSTODY", "TRAVEL_ADVANCE"]).parse(custodyKind),
+        status:
+          status === undefined
+            ? undefined
+            : z.enum(["OPEN", "SETTLED", "CANCELLED"]).parse(status),
+      }),
+    );
+  }
+
+  @Get("custody-documents/:id")
+  @RequirePermissions("treasury.custody.manage")
+  async getCustody(@Param("id") id: string): Promise<unknown> {
+    return envelope(await this.custody.get(id));
+  }
+
+  @Get("custody-documents/:id/settlements")
+  @RequirePermissions("treasury.custody.manage")
+  async custodySettlements(@Param("id") id: string): Promise<unknown> {
+    return envelope(await this.custody.settlements(id));
+  }
+
+  @Post("custody-documents/:id/apply-claim")
+  @RequirePermissions("treasury.custody.manage")
+  @HttpCode(HttpStatus.OK)
+  async applyClaimToCustody(
+    @Req() request: Request,
+    @Param("id") id: string,
+    @Body() body: unknown,
+  ): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const input = custodyApplyClaimSchema.parse(body);
+    return envelope(
+      await this.custody.applyClaim(identity.userId, id, {
+        expenseId: input.expenseId,
+        note: input.note ?? null,
+      }),
+    );
+  }
+
+  @Post("custody-documents/:id/refund")
+  @RequirePermissions("treasury.custody.manage")
+  @HttpCode(HttpStatus.OK)
+  async refundCustody(
+    @Req() request: Request,
+    @Param("id") id: string,
+    @Body() body: unknown,
+  ): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const input = custodyRefundSchema.parse(body);
+    return envelope(
+      await this.custody.recordRefund(identity.userId, id, {
+        cashAccountId: input.cashAccountId,
+        amount: input.amount,
+        valueDate: input.valueDate,
+        note: input.note ?? null,
+      }),
+    );
+  }
+
+  @Post("custody-documents/:id/cancel")
+  @RequirePermissions("treasury.custody.manage")
+  @HttpCode(HttpStatus.OK)
+  async cancelCustody(
+    @Req() request: Request,
+    @Param("id") id: string,
+    @Body() body: unknown,
+  ): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const input = custodyCancelSchema.parse(body);
+    return envelope(
+      await this.custody.cancel(identity.userId, id, {
+        reason: input.reason,
+        valueDate: input.valueDate,
+      }),
+    );
   }
 }

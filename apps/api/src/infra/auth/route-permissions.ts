@@ -6672,6 +6672,49 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/treasury/cash-transfers/clearing-outstanding",
     permission: "treasury.transfers.clearing",
   },
+  // PHASE-053 (W-61 — T-11, dated 2026-12-03): the employee custody/advance
+  // documents — the 038 supplier-advance pattern applied to employees: the
+  // issue (the G-33 disbursement shape — DR the tenant-mapped control · CR
+  // CASH + the movement on the 0145 'custody_document' source widening) +
+  // the reads + the settlement applications (the posted claims) + the
+  // refunds (the variance's return leg) + the INV-014 cancel, all seven on
+  // the W-52-seeded treasury.custody.manage key (the 0142 §1 grants; zero
+  // new keys, the drift stays 380 = 380; ROUTE_PERMISSIONS 1,294 -> 1,301).
+  {
+    method: "POST",
+    path: "/api/v1/treasury/custody-documents",
+    permission: "treasury.custody.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/treasury/custody-documents",
+    permission: "treasury.custody.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/treasury/custody-documents/:id",
+    permission: "treasury.custody.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/treasury/custody-documents/:id/settlements",
+    permission: "treasury.custody.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/treasury/custody-documents/:id/apply-claim",
+    permission: "treasury.custody.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/treasury/custody-documents/:id/refund",
+    permission: "treasury.custody.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/treasury/custody-documents/:id/cancel",
+    permission: "treasury.custody.manage",
+  },
 ];
 
 /**

@@ -20,6 +20,7 @@ import { ForecastService } from "./application/forecast-service";
 import { CashPositionService } from "./application/position-service";
 import { GuaranteesService } from "./application/guarantees-service";
 import { VaultsService } from "./application/vaults-service";
+import { CustodyService } from "./application/custody-service";
 import { registerGuaranteesJob } from "./infrastructure/guarantees-sweep.job";
 import { getBoss } from "../../infra/jobs/boss";
 import { TreasuryController } from "./presentation/treasury.controller";
@@ -68,6 +69,11 @@ import { TreasuryController } from "./presentation/treasury.controller";
     // multi-currency cash boxes (the ledger face rides cash_movements —
     // the 0144 source widening's writer).
     VaultsService,
+    // PHASE-053 (W-61 — T-11, D-13): the employee custody/advance
+    // documents — the 038 pattern applied to employees (the 0145
+    // settlements ledger + the custody_document source widening's
+    // writer).
+    CustodyService,
   ],
   exports: [
     AccountService,

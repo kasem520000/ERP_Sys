@@ -31,7 +31,9 @@ export interface CashAccountRow {
   id: string;
   name: string;
   nameAr: string | null;
-  type: "CASH" | "BANK" | "PETTY";
+  /** PHASE-053 (W-61 — T-11): the 0145 CARD widening — the corporate
+   * cards' linked ledger face. */
+  type: "CASH" | "BANK" | "PETTY" | "CARD";
   accountId: string;
   accountCode: string;
   branchId: string | null;
@@ -97,7 +99,7 @@ export async function findCashAccountByGLAccountId(accountId: string): Promise<C
 export async function insertCashAccount(input: {
   name: string;
   nameAr: string | null;
-  type: "CASH" | "BANK" | "PETTY";
+  type: "CASH" | "BANK" | "PETTY" | "CARD";
   accountId: string;
   branchId: string | null;
   currencyCode: string;
@@ -243,6 +245,22 @@ export async function insertCashMovement(input: {
 export async function findMovementById(id: string): Promise<CashMovementRow | undefined> {
   const rows = await tenantTx().execute(sql`
     SELECT ${MOVEMENT_COLUMNS} FROM cash_movements WHERE id = ${id} LIMIT 1
+  `);
+  return (rows.rows as unknown as CashMovementRow[])[0];
+}
+
+/** PHASE-053 (W-61 — T-11): a movement by its source pair (the custody
+ * cancel's own probe — the issue movement determines the account the
+ * reversal returns to). */
+export async function findMovementBySource(
+  sourceType: string,
+  sourceId: string,
+): Promise<CashMovementRow | undefined> {
+  const rows = await tenantTx().execute(sql`
+    SELECT ${MOVEMENT_COLUMNS} FROM cash_movements m
+    WHERE m.source_type = ${sourceType} AND m.source_id = ${sourceId}
+    ORDER BY m.value_date, m.id
+    LIMIT 1
   `);
   return (rows.rows as unknown as CashMovementRow[])[0];
 }

@@ -868,6 +868,13 @@ export const MIGRATIONS: readonly string[] = [
   // cash_movements, never a parallel ledger; the 0117/0123
   // same-increment law; the shared-scope union law).
   "0144_vault_source_widening",
+  // PHASE-053 (W-61 — T-11, D-13): the employee-spend surfaces (the
+  // custody settlements ledger — the 038 applications pattern applied to
+  // employees · the card-charge splits · the claims engine's mileage +
+  // travel-link additive family · the CARD account-type widening · the
+  // custody_document source widening — the union 16 -> 17, WITH THE
+  // WRITER; the same-increment law).
+  "0145_employee_spend_surfaces",
 ];
 
 /**
