@@ -330,6 +330,8 @@ import {
   TreasuryDocumentStateError,
   ForecastStateError,
   ForecastInputInvalidError,
+  GuaranteeStateError,
+  GuaranteeInputInvalidError,
 } from "../../modules/treasury/domain/treasury-errors";
 // PHASE-027 (in-phase): the notes error taxonomy (T2 — the phase's doc-sync
 // step completes the action keys for discount/return; the HTTP mapping
@@ -1082,7 +1084,10 @@ function domainStatus(error: DomainError): number {
     error instanceof TreasuryDocumentStateError ||
     // PHASE-053 (W-59 — T-09): the forecast ladder's lifecycle refusals
     // (a FINAL snapshot is frozen — manual lines/removal refused typed).
-    error instanceof ForecastStateError
+    error instanceof ForecastStateError ||
+    // PHASE-053 (W-60 — T-10): the guarantees ladder's lifecycle refusals
+    // (only an ACTIVE guarantee releases/cancels — the stamp law).
+    error instanceof GuaranteeStateError
   ) {
     return HttpStatus.CONFLICT;
   }
@@ -1099,7 +1104,10 @@ function domainStatus(error: DomainError): number {
     error instanceof CashAccountTypeInvalidError ||
     // PHASE-053 (W-59 — T-09): the forecast input floors (the horizon
     // law, the magnitude law, the never-fabricated rate).
-    error instanceof ForecastInputInvalidError
+    error instanceof ForecastInputInvalidError ||
+    // PHASE-053 (W-60 — T-10): the guarantees input floors (the window
+    // law, the magnitude law, the never-fabricated rate).
+    error instanceof GuaranteeInputInvalidError
   ) {
     return HttpStatus.UNPROCESSABLE_ENTITY;
   }

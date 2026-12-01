@@ -1,5 +1,5 @@
 /**
- * PHASE-053 (W-53 — the wave's exit battery): THE 142-CHAIN FROM ZERO
+ * PHASE-053 (W-53 — the wave's exit battery): THE 143-CHAIN FROM ZERO
  * proof — boots an embedded PostgreSQL 16, applies the REAL migration
  * chain from zero (drizzle-kit migrate), asserts the schema-state marker
  * + the journal's entry count, runs the RLS catalog checker, and stops.
@@ -60,7 +60,7 @@ async function main(): Promise<void> {
     const journal = await client.query<{ count: string }>(
       `SELECT count(*)::text AS count FROM drizzle.__drizzle_migrations`,
     );
-    console.log(`[chain-run-${run}] CHAIN_142_APPLIED — schema_version=${version.rows[0]!.value} · journal=${journal.rows[0]!.count}`);
+    console.log(`[chain-run-${run}] CHAIN_143_APPLIED — schema_version=${version.rows[0]!.value} · journal=${journal.rows[0]!.count}`);
     await client.end();
     const rls = spawnSync("pnpm", ["run", "check:rls"], {
       cwd: join(process.cwd(), "..", ".."),

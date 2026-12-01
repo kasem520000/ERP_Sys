@@ -270,6 +270,24 @@ export class ForecastInputInvalidError extends DomainError {
   }
 }
 
+// -- bank guarantees (PHASE-053 W-60 — T-10, D-12) ---------------------------
+
+export class GuaranteeNotFoundError extends DomainError {
+  constructor(id: string) {
+    super("GUARANTEE_NOT_FOUND", `bank guarantee ${id} does not exist in this tenant`);
+  }
+}
+export class GuaranteeStateError extends DomainError {
+  constructor(details: { guaranteeId: string; reason: string }) {
+    super("GUARANTEE_STATE_INVALID", details.reason, details);
+  }
+}
+export class GuaranteeInputInvalidError extends DomainError {
+  constructor(message: string) {
+    super("GUARANTEE_INPUT_INVALID", message);
+  }
+}
+
 export const TREASURY_NOT_FOUND_ERRORS: readonly (new (...args: never[]) => DomainError)[] = [
   CashAccountNotFoundError,
   ReceiptNotFoundError,
@@ -283,4 +301,5 @@ export const TREASURY_NOT_FOUND_ERRORS: readonly (new (...args: never[]) => Doma
   StatementLineNotFoundError,
   MovementNotFoundError,
   ForecastNotFoundError,
+  GuaranteeNotFoundError,
 ];

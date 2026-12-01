@@ -858,6 +858,11 @@ export const MIGRATIONS: readonly string[] = [
   "0140_employee_spend",
   "0141_dualbook_ic_trade",
   "0142_treasury_grants",
+  // PHASE-053 (W-60 — T-10, D-20): the guarantees expiry sweep's
+  // notifications-category widening (the union 20 -> 21, the writer
+  // ordered WITH the constraint — the 0118/0123/0131 same-increment
+  // law; the shared-scope union law re-proven at the cmms-schema arm).
+  "0143_treasury_notifications_category",
 ];
 
 /**

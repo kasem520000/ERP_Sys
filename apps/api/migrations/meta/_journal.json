@@ -994,6 +994,13 @@
       "when": 1800936000000,
       "tag": "0142_treasury_grants",
       "breakpoints": true
+    },
+    {
+      "idx": 142,
+      "version": "7",
+      "when": 1801022400000,
+      "tag": "0143_treasury_notifications_category",
+      "breakpoints": true
     }
   ],
   "version": "7"

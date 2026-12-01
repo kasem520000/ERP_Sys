@@ -974,7 +974,13 @@ describe("PHASE-049 W-19 — THE NOTIFICATIONS-CATEGORY UNION ARM (the shared-sc
     // members — `workflow` joins with 0131 (the engine's
     // step-assignment inbox records, D-10's own dependency — the
     // declared additive slot ordered WITH THE WRITER, the 0118/0123
-    // same-increment law), the same widening pattern carried into 052]):
+    // same-increment law), the same widening pattern carried into 052];
+    // [dated 2026-12-03 — PHASE-053 W-60: the union grows 20 → 21
+    // members — `treasury` joins with 0143 (the guarantees expiry
+    // sweep's inbox records, D-12/D-20's own dependency — the
+    // EIGHTH standing isolate), the same widening pattern carried
+    // into 053 — this arm's own design: the new member goes RED here
+    // first, named, then the enumeration carries it]:
     expect([...union].sort()).toEqual([
       "assets",
       "budgeting",
@@ -994,6 +1000,7 @@ describe("PHASE-049 W-19 — THE NOTIFICATIONS-CATEGORY UNION ARM (the shared-sc
       "subscription",
       "templates",
       "trade",
+      "treasury",
       "warranties",
       "workflow",
     ]);

@@ -94,7 +94,15 @@ export type NotificationCategory =
   // assignee's inbox with the document's number and amount; the
   // escalation reminders join at W-45). The DB domain floor widened by
   // migration 0131 (the 20-member union, the shared-scope union law).
-  | "workflow";
+  | "workflow"
+  // PHASE-053 (W-60 — T-10, 0143 category widening — the declared
+  // additive slot ordered WITH THE WRITER, the 0118/0123/0131
+  // same-increment law): the treasury family — the guarantees expiry
+  // sweep's deduped inbox notifications (D-12/D-20's own notification
+  // surface: the 30/14/7/1 ladder over the ACTIVE guarantees). The DB
+  // domain floor widened by migration 0143 (the 21-member union, the
+  // shared-scope union law).
+  | "treasury";
 
 export type NotificationSeverity = "info" | "warning" | "critical";
 

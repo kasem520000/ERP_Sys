@@ -6563,6 +6563,41 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/treasury/cash-position",
     permission: "treasury.position.view",
   },
+  // PHASE-053 (W-60 — T-10, dated 2026-12-03): the bank-guarantees
+  // register — issue/list/get/release/cancel + the manual sweep run,
+  // all six on the W-52-seeded treasury.guarantees.manage key (the
+  // 0142 §1 grants; zero new keys, the drift stays 380 = 380;
+  // ROUTE_PERMISSIONS 1,278 -> 1,284).
+  {
+    method: "POST",
+    path: "/api/v1/treasury/guarantees",
+    permission: "treasury.guarantees.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/treasury/guarantees",
+    permission: "treasury.guarantees.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/treasury/guarantees/:id",
+    permission: "treasury.guarantees.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/treasury/guarantees/:id/release",
+    permission: "treasury.guarantees.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/treasury/guarantees/:id/cancel",
+    permission: "treasury.guarantees.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/treasury/guarantees/sweep",
+    permission: "treasury.guarantees.manage",
+  },
 ];
 
 /**

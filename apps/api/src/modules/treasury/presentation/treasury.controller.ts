@@ -20,6 +20,7 @@ import { BankRecService } from "../application/bank-rec-service";
 import { TreasuryReconciliationService } from "../application/treasury-reconciliation-service";
 import { ForecastService, type ManualLineInput } from "../application/forecast-service";
 import { CashPositionService } from "../application/position-service";
+import { GuaranteesService } from "../application/guarantees-service";
 
 /**
  * Treasury routes (PHASE-008 §4; matrix §3.4): every route is permission-
@@ -203,6 +204,24 @@ const forecastListSchema = z.object({
   status: z.enum(["DRAFT", "FINAL"]).optional(),
 });
 
+// PHASE-053 (W-60 — T-10, D-12): the guarantees register's schemas.
+const GUARANTEE_KINDS = ["BID", "PERFORMANCE", "ADVANCE_PAYMENT", "CUSTOMS", "WARRANTY", "OTHER"] as const;
+
+const guaranteeIssueSchema = z.object({
+  guaranteeNo: z.string().regex(/^[A-Za-z0-9_.:/-]{1,60}$/),
+  kind: z.enum(GUARANTEE_KINDS),
+  beneficiary: z.string().min(1).max(200),
+  issuerBank: z.string().min(1).max(200),
+  issueDate: DATE,
+  expiryDate: DATE,
+  currencyCode: z.string().length(3).optional(),
+  exchangeRate: RATE,
+  amount: MONEY,
+  marginAmount: z.string().regex(/^\d+(\.\d{1,4})?$/).optional(),
+  note: z.string().max(500).nullable().optional(),
+  noteAr: z.string().max(500).nullable().optional(),
+});
+
 @Controller("api/v1/treasury")
 export class TreasuryController {
   constructor(
@@ -220,6 +239,7 @@ export class TreasuryController {
     private readonly treasuryReconciliation: TreasuryReconciliationService,
     @Inject(ForecastService) private readonly forecasts: ForecastService,
     @Inject(CashPositionService) private readonly positions: CashPositionService,
+    @Inject(GuaranteesService) private readonly guarantees: GuaranteesService,
   ) {}
 
   // -- cash accounts (§2.1) ------------------------------------------------------
@@ -1045,5 +1065,70 @@ export class TreasuryController {
   async cashPosition(@Query("asOf") asOf?: string): Promise<unknown> {
     const parsed = z.object({ asOf: DATE }).parse({ asOf });
     return envelope(await this.positions.cashPosition({ asOf: parsed.asOf }));
+  }
+  // -- bank guarantees (PHASE-053 W-60 — T-10, D-12) ---------------------------------------------
+
+  @Post("guarantees")
+  @RequirePermissions("treasury.guarantees.manage")
+  async issueGuarantee(@Req() request: Request, @Body() body: unknown): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const input = guaranteeIssueSchema.parse(body);
+    return envelope(
+      await this.guarantees.issue(identity.userId, {
+        guaranteeNo: input.guaranteeNo,
+        kind: input.kind,
+        beneficiary: input.beneficiary,
+        issuerBank: input.issuerBank,
+        issueDate: input.issueDate,
+        expiryDate: input.expiryDate,
+        currencyCode: input.currencyCode,
+        exchangeRate: input.exchangeRate ?? undefined,
+        amount: input.amount,
+        marginAmount: input.marginAmount,
+        note: input.note ?? null,
+        noteAr: input.noteAr ?? null,
+      }),
+    );
+  }
+
+  @Get("guarantees")
+  @RequirePermissions("treasury.guarantees.manage")
+  async listGuarantees(
+    @Query("status") status?: string,
+    @Query("kind") kind?: string,
+  ): Promise<unknown> {
+    return envelope(
+      await this.guarantees.list({
+        status: status === undefined ? undefined : z.enum(["ACTIVE", "RELEASED", "EXPIRED", "CANCELLED"]).parse(status),
+        kind: kind === undefined ? undefined : z.enum(GUARANTEE_KINDS).parse(kind),
+      }),
+    );
+  }
+
+  @Get("guarantees/:id")
+  @RequirePermissions("treasury.guarantees.manage")
+  async getGuarantee(@Param("id") id: string): Promise<unknown> {
+    return envelope(await this.guarantees.get(id));
+  }
+
+  @Post("guarantees/:id/release")
+  @RequirePermissions("treasury.guarantees.manage")
+  async releaseGuarantee(@Req() request: Request, @Param("id") id: string): Promise<unknown> {
+    const identity = requireIdentity(request);
+    return envelope(await this.guarantees.release(identity.userId, id));
+  }
+
+  @Post("guarantees/:id/cancel")
+  @RequirePermissions("treasury.guarantees.manage")
+  async cancelGuarantee(@Req() request: Request, @Param("id") id: string): Promise<unknown> {
+    const identity = requireIdentity(request);
+    return envelope(await this.guarantees.cancel(identity.userId, id));
+  }
+
+  @Post("guarantees/sweep")
+  @RequirePermissions("treasury.guarantees.manage")
+  @HttpCode(HttpStatus.OK)
+  async runGuaranteesSweep(): Promise<unknown> {
+    return envelope(await this.guarantees.runSweep());
   }
 }

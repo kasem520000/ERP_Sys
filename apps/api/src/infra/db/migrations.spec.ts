@@ -483,7 +483,13 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // zero-drift + the TWELVE flags at the declared neutral zero — the
     // ruling (ب)). TWENTY-TWO tenant tables; the catalog 360 → 382;
     // ROUTE_PERMISSIONS 1,222 UNCHANGED (keys-seed-first).]
-    expect(files.at(-1)?.tag).toBe("0142_treasury_grants");
+    // [dated 2026-12-03 — PHASE-053 W-60 (T-10, D-20): the chain grows
+    // 142 -> 143 — the treasury notifications-category widening (the
+    // union 20 -> 21, 'treasury' WITH the guarantees expiry sweep's
+    // writer — the 0118/0123/0131 same-increment law; ZERO table
+    // delta — the catalog stays 382; the drift 380 unchanged — the
+    // surface binds the W-52-seeded treasury.guarantees.manage key).]
+    expect(files.at(-1)?.tag).toBe("0143_treasury_notifications_category");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {

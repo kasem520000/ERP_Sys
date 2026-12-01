@@ -1,8 +1,9 @@
-import { Module } from "@nestjs/common";
+import { Module, type OnModuleInit } from "@nestjs/common";
 
 import { AccountingModule } from "../accounting/accounting.module";
 import { AuditModule } from "../audit/audit.module";
 import { TaxModule } from "../tax/tax.module";
+import { NotificationsModule } from "../notifications/notifications.module";
 import { AccountService } from "./application/account-service";
 import { AllocationService } from "./application/allocation-service";
 import { ReceiptService } from "./application/receipt-service";
@@ -17,6 +18,9 @@ import { TreasuryReconciliationService } from "./application/treasury-reconcilia
 import { SettlementCore } from "./application/fx-settlement";
 import { ForecastService } from "./application/forecast-service";
 import { CashPositionService } from "./application/position-service";
+import { GuaranteesService } from "./application/guarantees-service";
+import { registerGuaranteesJob } from "./infrastructure/guarantees-sweep.job";
+import { getBoss } from "../../infra/jobs/boss";
 import { TreasuryController } from "./presentation/treasury.controller";
 
 /**
@@ -35,7 +39,9 @@ import { TreasuryController } from "./presentation/treasury.controller";
 @Module({
   // PHASE-009: + TaxModule (the G-11 expense VAT leg consumes the resolver
   // + posting adapter — the phase doc §4's "consumed by treasury" edge).
-  imports: [AccountingModule, AuditModule, TaxModule],
+  // PHASE-053 (W-60): + NotificationsModule — the guarantees expiry
+  // sweep's inbox writer (the asset-expiry-sweep wiring precedent).
+  imports: [AccountingModule, AuditModule, TaxModule, NotificationsModule],
   controllers: [TreasuryController],
   providers: [
     SettlementCore,
@@ -54,6 +60,9 @@ import { TreasuryController } from "./presentation/treasury.controller";
     // assembly (the three feeds) + the daily cash-position drill-down.
     ForecastService,
     CashPositionService,
+    // PHASE-053 (W-60 — T-10, D-12): the bank-guarantees register + the
+    // expiry sweep (THE EIGHTH standing isolate).
+    GuaranteesService,
   ],
   exports: [
     AccountService,
@@ -66,4 +75,15 @@ import { TreasuryController } from "./presentation/treasury.controller";
     PettyCashGuard,
   ],
 })
-export class TreasuryModule {}
+export class TreasuryModule implements OnModuleInit {
+  constructor(private readonly guarantees: GuaranteesService) {}
+
+  async onModuleInit(): Promise<void> {
+    // THE EIGHTH STANDING ISOLATE (W-60): the guarantees expiry sweep —
+    // the registration is idempotent (the catch-and-continue shape;
+    // the queue + the named schedule never double-register).
+    await registerGuaranteesJob(getBoss(), this.guarantees).catch((error) => {
+      void error;
+    });
+  }
+}
