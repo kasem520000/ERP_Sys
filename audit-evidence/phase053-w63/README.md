@@ -175,6 +175,42 @@ W-63 steps 1–3 DELIVERED — the eight boards stand (the closing
 console · the dimensions admin · the netting UI · the intercompany
 board with the counterparty inbox + the clearance statement · the
 statements board with the segment + book pickers · the forecasts ·
-the position · the guarantees · the vaults). The wave's closure
-battery + the acceptance-#8 arms walk are the closure step's. NOT
+the position · the guarantees · the vaults). NOT production approval —
+تسليم لا قبول
+
+## The wave's closure (the exit battery + the ledger notes)
+
+**THE EXIT BATTERY at the wave's final head** (the standing checks —
+a web wave: zero DB specs, zero migrations):
+
+| check | result | log |
+|---|---|---|
+| depcruise | clean (2,432 modules · 18,260 dependencies) | `depcruise-step3.log` |
+| manifests | 13/13 valid | `manifests-step3.log` |
+| mobile i18n | 371 = 371 standing | `mobile-i18n-step3.log` |
+| mobile tokens | 130/130 + derivations 50/50 | `mobile-tokens-step3.log` |
+| desktop shell | PASS | `desktop-shell-step3.log` |
+| mobile shell | PASS | `mobile-shell-step3.log` |
+| boundary negative | PASS (the violating fixture refused) | `boundary-negative-step3.log` |
+| id-ledger | 0 errors (implemented G 67 · INV 37 · BR 108 — the 053 flip is W-66's) | `id-ledger-step3.log` |
+| token contrast | all §16 pairs pass the AA floor | `token-contrast-step3.log` |
+| docs:validate | 34/34 | `docs-validate-closure.log` |
+
+**THE LEDGER NOTES**: the acceptance ledger's dated W-63 note at
+§PHASE-053 (acceptance #8's SURFACE ARMS GREEN — the four steps'
+deliveries + the battery + the honest disclosures, the W-54 lesson
+honored: the flips delivered WITH the wave's own exit battery) + the
+status row prepended at IMPLEMENTATION_STATUS (W-63 DELIVERED, the
+surface arms GREEN) + NEXT_ACTION flipped to the W-64 directive (the
+EIGHT report contracts, ALL PIN SITES TOGETHER) + this evidence
+envelope.
+
+W-63 CLOSED — the web plane stands: the D-18 screens complete (the
+closing console · the dimensions admin · the netting UI · the IC board
+with the counterparty inbox + the clearance statement · the segment +
+book pickers over the P&L/cash-flow/compare · the forecasts with THE
+FREEZE + THE VARIANCE · the position drill-down · the guarantees with
+the sweep · the vault registers), every board the DATA-SLOT SHAPE on
+the W-52-seeded keys, i18n 8,035 = 8,035 BY BOTH COUNTS, the specs
+44/44, the drift 380 = 380, ROUTE_PERMISSIONS 1,333 standing. NOT
 production approval — تسليم لا قبول

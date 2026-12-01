@@ -1,37 +1,62 @@
 # Next Action
 
-> **Status:** LIVING DOCUMENT — updated at every phase completion · **Updated:** 2026-12-04 (PHASE-053 W-62 THE CLOSING CHECKLIST + THE GROUP CLOSE CLOSED — the three steps delivered at `d270167` + `21ab602` + `6f75b35`: migration 0146 (the per-period close plan register + the ordered items) + the ClosingChecklistService (the template seed · the LIVE overlay · the verify/waive acts with the mandatory reason · THE CLOSE ACT — the ladder + the live PC-04 gate consumed VERBATIM + the drive through the standing soft-close/lock machinery · THE RE-ARM LAW) + the group close read (A-04 — the per-member coordination scope with an audit row per read, the G-70 voucher reads feeding the elimination readiness, the subsidiaries-before-the-parent order, ZERO cross-tenant writes) + the seven routes on the W-52-seeded accounting.periods.compare key + the DB spec 9/9 + the A-suite extension 2,184/2,184; the closing arms GREEN; the wave's closure battery + ledger notes + evidence envelope landed)
+> **Status:** LIVING DOCUMENT — updated at every phase completion · **Updated:** 2026-12-04 (PHASE-053 W-63 THE WEB PLANE CLOSED — the D-18 screens delivered in four steps, `826e5b0` + `27dcd3e` + `2c47852`: the closing checklist console · the dimensions admin + the INV-038 config surface · the netting UI (the open-items read + the pairs builder + the lifecycle) · the intercompany board (the counterparty inbox + the clearance statement) · the statements board (THE SEGMENT PICKER + THE BOOK PICKER over the P&L/cash-flow/compare) · the forecasts (THE FREEZE + THE VARIANCE) · the position drill-down · the guarantees with the sweep · the vault registers; acceptance #8's surface arms GREEN — i18n 8,035 = 8,035 BY BOTH COUNTS, the specs 44/44, the 12 NAV rows on the W-52-seeded keys, the drift 380 = 380; the evidence `audit-evidence/phase053-w63/`)
 
 ## The single next action
 
-**PHASE-053 W-63 — THE WEB PLANE (T-13 + T-14, orchestrator)** opens on
-the W-62 closure head (the owner's standing orders carried: «عند
+**PHASE-053 W-64 — THE REPORTS (T-15, orchestrator)** opens on the
+W-63 closure head (the owner's standing orders carried: «عند
 الانتهاء من أي خطوة ادفعها إلى المستودع» — every completed step
-pushed at its own commit — and «تسليم لا قبول»): **the screens of
-D-18** — `/[locale]/accounting/dimensions` (the dimension admin) ·
-the netting document UI · the intercompany voucher UI · the segment
-report picker · `/[locale]/treasury/forecasts` ·
-`/[locale]/treasury/position` · `/[locale]/treasury/guarantees` · the
-vault register screens · **THE CLOSING CHECKLIST CONSOLE** (this
-wave's own reads — the plan + the LIVE overlay + the verify/waive
-acts + the close act + the group-close orchestration board) · **the
-book picker on the statement surfaces** — every board the DATA-SLOT
-SHAPE (the 045/048/050/051/052 convention); NAV_ITEMS + the ⌘K
-registration (OA-04); **i18n ~260+ keys BY BOTH COUNTS (7,748 + n =
-7,748 + n, mobile 371 standing)** + the RTL verification + the
-flag/permission gating; exit **acceptance #8's surface arms green**
-(AR/EN parity, RTL; the forecast vs actual; the position drill-down;
-the guarantees with the expiry alerts; the vault transactions; the
-multi-currency boxes; the checklist console) + the wave's closure
-ledger notes (the acceptance ledger's dated W-63 note · the status
-flips · the evidence envelope).
+pushed at its own commit — and «تسليم لا قبول»): **THE EIGHT REPORT
+CONTRACTS (registry 128 → 136, ALL PIN SITES TOGETHER — the 051
+D-15 pattern)** — `accounting.segment-pnl` ·
+`accounting.cash-flow-indirect` · `accounting.fx-revaluation` ·
+`accounting.dimension-analysis` · `treasury.cash-flow-forecast` ·
+`treasury.cash-position` · `treasury.guarantees-register` ·
+`treasury.netting-statement`: **the registry + the index + the
+services locator + the wiring + the fixtures + REPORT_CATALOG's rows
+in ONE increment** — the queries services over the engines' own
+reads (zero parallel computation: the segment statements' own
+windows · the revaluation runs' own lines · the dimension engine's
+own stamping · the forecast documents' own buckets/variance · the
+position service's own faces · the guarantees register's own rows ·
+the netting subledger's own applications) + the DB specs in the same
+increments (the reports specs join the standing families).
 
-The declared follow-ups carried at the wave map: the report contracts
-W-64 (ALL PIN SITES TOGETHER — the eight D-17 contracts, the registry
-128 → 136) · the proof pack W-65 (the G-68/G-69/G-70 goldens with
-the MANDATORY failure packs + the INV-038 RED/GREEN pair + the RLS
-matrix A1–A10 over the new tables + the OA-06 EXPLAIN budgets on
-journal_lines) · the docs + gates + closure W-66.
+The declared follow-ups carried at the wave map: the proof pack W-65
+(the G-68/G-69/G-70 goldens with the MANDATORY failure packs + the
+INV-038 RED/GREEN pair + the RLS matrix A1–A10 over the new tables +
+the OA-06 EXPLAIN budgets on journal_lines) · the docs + gates +
+closure W-66 (the canon rows + the ID_LEDGER flip + the completion
+report + the archive `ERP_PLATFORM_PHASE053.zip` + the tag
+`phase/053`).
+
+## Post-PHASE-053-W-63 context for the next author (2026-12-04)
+
+- **The boards' read law** (W-63's declared semantics): every board
+  the DATA-SLOT SHAPE — the page server-fetches; every act rides the
+  bffFetch client path; the engines' figures render VERBATIM (the
+  netting remaining · the IC legs' amountBase · the buckets' net ·
+  the position's expectedBase — zero client-side recomputation
+  anywhere). The guarantees' expiry chips are a PRESENTATIONAL class
+  only — the alerting itself is the sweep's job (the treasury
+  notifications category).
+- **The EMPLOYEE-slot laws**: the dimensions admin's editor HIDES on
+  the EMPLOYEE slot (the employees registry is the value source); the
+  statements board binds the raw employee uuid input for
+  EMPLOYEE-sourced dimensions (the W-55 picker-only law).
+- **The never-fabricated-rate law at the edges**: every rate input
+  posts absent when empty (the IC voucher · the guarantee · the
+  forecast manual line) or "1" where the schema demands a value (the
+  vault transaction) — never a client-invented figure.
+- **The dialog-aria law at the specs**: radix's modal hides the
+  board behind aria-hidden while a dialog is open — the create-act
+  specs index the dialog's own accessible inputs; the pattern is
+  documented at each spec site.
+- **The route family standing**: ROUTE_PERMISSIONS 1,333 +
+  SESSION_ROUTES 31 (zero route-bearing changes at W-63 — the boards
+  ride the W-53…W-62 routes); drift 380 = 380; the chain 146
+  untouched since W-62.
 
 ## Post-PHASE-053-W-59 context for the next author (2026-12-03)
 
@@ -49,10 +74,6 @@ journal_lines) · the docs + gates + closure W-66.
   the lines ride their document) → FINAL (the one-way freeze — the
   variance reads' frozen snapshot). The variance compares per bucket
   date against `cash_movements`' actual net (base currency).
-- **The route family**: `/api/v1/treasury/forecasts/{...}` (seven
-  routes on treasury.forecasts.manage) + `/api/v1/treasury/cash-position`
-  (treasury.position.view) — ROUTE_PERMISSIONS 1,278 standing; drift
-  380 = 380; the chain 142 untouched since W-52.
 - **The pending plane's rate law**: the in-flight money documents'
   base figures use `COALESCE(exchange_rate, 1)` (the base-currency
   rows store NULL — never a NULL-poisoned sum).
@@ -74,8 +95,8 @@ journal_lines) · the docs + gates + closure W-66.
   at W-55) is the standing caution — every wave delivers its ledger
   flips WITH its own exit battery (the W-53 step-3 pattern).
 - **The route family**: `/api/v1/accounting/netting/{open-items,
-  documents[...]}` on accounting.netting.manage — ROUTE_PERMISSIONS
-  1,253 standing; drift 380 = 380; the chain 142 untouched since W-52.
+  documents[...]}` on accounting.netting.manage — the drift
+  380 = 380; the chain 146 untouched since W-62.
 
 ## Post-PHASE-053-W-55 context for the next author (2026-12-02)
 
@@ -93,10 +114,6 @@ journal_lines) · the docs + gates + closure W-66.
   the general ledger stay consolidated-only — the criterion's own P&L
   scope. The EMPLOYEE segment filter's coverage is picker-only this wave
   (the value-source read mirrors the posting engine's own employees law).
-- **The route family**: `/api/v1/accounting/statements/{segments,
-  segment-pnl, cash-flow, compare}` on the GL-view class —
-  ROUTE_PERMISSIONS 1,244 standing; drift 380 = 380; the chain 142
-  untouched since W-52 (no new migrations in W-53/W-54/W-55).
 - **The environment law stands** (§0a): every wave's first act is the
   local-vs-remote verification (the fetch, the HEAD comparison, the
   clean-tree check) — a wave never opens on an unreconciled tree.

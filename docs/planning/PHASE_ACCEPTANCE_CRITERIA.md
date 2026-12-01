@@ -3332,6 +3332,47 @@ closing checklist console included — every board the DATA-SLOT
 shape; NAV_ITEMS + the ⌘K registration; i18n ~260+ BY BOTH COUNTS +
 the RTL verification). NOT production approval — تسليم لا قبول.]**
 
+**[Dated 2026-12-04 (PHASE-053 W-63 THE WEB PLANE — T-13 + T-14
+delivered in four steps under the standing order «عند الانتهاء من
+أي خطوة ادفعها إلى المستودع»: step 1 `826e5b0` THE CLOSING CHECKLIST
+CONSOLE (T-12's web half, PP-09 — the plan + the LIVE overlay + the
+verify/waive acts + THE CLOSE ACT + the group-close orchestration
+board; i18n +50 → 7,798) · step 2 `27dcd3e` THE FOUR ACCOUNTING
+BOARDS (T-13 — the dimensions admin with the INV-038 per-account
+config surface + the W-55-precedent bilingual view read; the netting
+UI with the open-items read + the pairs builder; the intercompany
+board with the counterparty inbox + the clearance statement; the
+statements board with THE SEGMENT PICKER + THE BOOK PICKER over the
+P&L · the indirect cash-flow · the one-click compare; i18n +151 →
+7,949; the api-side additive read extension on the dimensions
+routes) · step 3 `2c47852` THE FOUR TREASURY BOARDS (T-14 — the
+forecasts with THE FREEZE + THE VARIANCE; the position with the
+per-account drill-down + the pending planes; the guarantees with the
+sweep; the vaults with the multi-currency balances + the
+transactions' ledger; i18n +86 → 8,035) — **acceptance #8's SURFACE
+ARMS GREEN**: every board the DATA-SLOT SHAPE (the engines' figures
+VERBATIM, zero client-side recomputation), the AR/EN parity 8,035 =
+8,035 BY BOTH COUNTS, the RTL discipline through the lint's logical
+ms- utilities (zero physical-direction violations), the
+flag/permission gating on the W-52-seeded keys (12 rows: orders
+45–49 accounting + 80–110 treasury; the drift 380 = 380, zero new
+keys), NAV_ITEMS + the ⌘K registration by construction; the specs
+44/44 GREEN (step 2's 24 + step 3's 22 — the boards' figures
+VERBATIM, the exact bodies, the lifecycle paths, the edge laws: the
+EMPLOYEE-slot editor hiding, the never-fabricated rates); the exit
+battery: typecheck web+contracts CLEAN · lint CLEAN · depcruise
+clean (2,432 · 18,260) · the web unit battery 58 files · 322/322 ·
+docs:validate 34/34 · id-ledger 0 errors · capabilities PASS ·
+manifests 13/13 · the shells PASS · boundary-negative PASS ·
+mobile-i18n 371 = 371 standing · tokens 130/130+50/50 ·
+ROUTE_PERMISSIONS 1,333 + SESSION_ROUTES 31 (zero route-bearing
+changes) — the evidence envelope audit-evidence/phase053-w63/ with
+the honest disclosures (the sandbox memory ceiling on the api
+typecheck run; the radix-dialog aria-hidden discipline at the
+specs). NEXT: W-64 — the reports (T-15: the EIGHT contracts,
+registry 128 → 136, ALL PIN SITES TOGETHER). NOT production
+approval — تسليم لا قبول.]**
+
 ### PHASE-052 — Workflow & Approvals Engine (OPENED AT PLAN 2026-11-27 — the owner's review-framework law: the ledger opens with the plan and closes with the closure; every criterion carries its ARMS and its WAVES; the master plan `agent-ctx/PHASE-052-MASTER-PLAN.md` §3/§4 is the binding division; the launch dispatch's standing orders carried verbatim — «عند الانتهاء من أي خطوة ادفعها إلى المستودع» · «تسليم لا قبول»; the 051 completion report §5 handoff is the declared base — the change orders (048) and the duty drawback claims (051) the FIRST documents to bind multi-step chains; the reservations G-67 · INV-037 — NO BR reservation this phase — لا كتابة خارجها)
 
 1. **Migrations 0127–0130 (the honest slots — the phase doc's 0090…0093
