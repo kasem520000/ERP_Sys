@@ -53,6 +53,31 @@ const openAccountSchema = z.object({
   accountId: UUID,
   branchId: UUID.nullable().optional(),
   currencyCode: z.string().length(3),
+  // PHASE-053 (W-60 — T-04): the 0139 banking family rides the open
+  // path (all nullable — a petty-cash box carries none; the shapes
+  // typed at the service BEFORE the migration's CHECKs).
+  banking: z
+    .object({
+      iban: z.string().max(34).nullable().optional(),
+      swift: z.string().max(11).nullable().optional(),
+      bankName: z.string().max(200).nullable().optional(),
+      branchName: z.string().max(200).nullable().optional(),
+      bankAccountNo: z.string().max(60).nullable().optional(),
+    })
+    .nullable()
+    .optional(),
+});
+
+// PHASE-053 (W-60 — T-04): the banking-update path's own schema (the
+// full-family replace — null clears a member).
+const bankingUpdateSchema = z.object({
+  banking: z.object({
+    iban: z.string().max(34).nullable().optional(),
+    swift: z.string().max(11).nullable().optional(),
+    bankName: z.string().max(200).nullable().optional(),
+    branchName: z.string().max(200).nullable().optional(),
+    bankAccountNo: z.string().max(60).nullable().optional(),
+  }),
 });
 
 const moneyDocSchema = z.object({
@@ -296,6 +321,7 @@ export class TreasuryController {
         branchId: input.branchId ?? null,
         currencyCode: input.currencyCode,
         actorId: identity.userId,
+        banking: input.banking ?? undefined,
       }),
     );
   }
@@ -304,6 +330,27 @@ export class TreasuryController {
   @RequirePermissions("treasury.accounts.view")
   async findAccount(@Param("id") id: string): Promise<unknown> {
     return envelope(await this.accounts.find(id));
+  }
+
+  // PHASE-053 (W-60 — T-04): THE BANKING-UPDATE PATH — the 0139 family
+  // maintained on an existing account (treasury.accounts.manage).
+  @Post("cash-accounts/:id/banking")
+  @RequirePermissions("treasury.accounts.manage")
+  @HttpCode(HttpStatus.OK)
+  async updateAccountBanking(
+    @Req() request: Request,
+    @Param("id") id: string,
+    @Body() body: unknown,
+  ): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const input = bankingUpdateSchema.parse(body);
+    return envelope(
+      await this.accounts.updateBanking({
+        id,
+        actorId: identity.userId,
+        banking: input.banking,
+      }),
+    );
   }
 
   @Post("cash-accounts/:id/close")

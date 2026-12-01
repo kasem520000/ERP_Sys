@@ -43,6 +43,11 @@ export class CashAccountTypeInvalidError extends DomainError {
     super("CASH_ACCOUNT_TYPE_INVALID", message);
   }
 }
+export class BankingDetailsInvalidError extends DomainError {
+  constructor(message: string) {
+    super("BANKING_DETAILS_INVALID", message);
+  }
+}
 export class InvalidAmountError extends DomainError {
   constructor(message: string) {
     super("INVALID_AMOUNT", message);

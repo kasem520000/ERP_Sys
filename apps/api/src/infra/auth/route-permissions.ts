@@ -6641,6 +6641,17 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/treasury/vaults/:id/balances",
     permission: "treasury.vaults.manage",
   },
+  // PHASE-053 (W-60 — T-04, dated 2026-12-03): the cash-accounts banking
+  // columns' family goes live on the surfaces — the open path carries
+  // IBAN/SWIFT/bank/branch/account number + the dedicated banking-update
+  // path (the full-family replace on an existing account — the 0139
+  // columns' own maintenance surface; zero new keys, the drift stays
+  // 380 = 380; ROUTE_PERMISSIONS 1,291 -> 1,292).
+  {
+    method: "POST",
+    path: "/api/v1/treasury/cash-accounts/:id/banking",
+    permission: "treasury.accounts.manage",
+  },
 ];
 
 /**

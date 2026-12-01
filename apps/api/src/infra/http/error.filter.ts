@@ -317,6 +317,7 @@ import {
   CashAccountClosedError,
   CashAccountCurrencyMismatchError,
   CashAccountTypeInvalidError,
+  BankingDetailsInvalidError,
   ExpenseCategoryCodeTakenError,
   MovementAlreadyMatchedError,
   PettyCashLimitExceededError,
@@ -1108,6 +1109,10 @@ function domainStatus(error: DomainError): number {
     error instanceof StatementFormatInvalidError ||
     error instanceof CashAccountCurrencyMismatchError ||
     error instanceof CashAccountTypeInvalidError ||
+    // PHASE-053 (W-60 — T-04): the banking family's shape floors (the
+    // IBAN ISO-13616 + the SWIFT BIC shapes typed before the 0139
+    // CHECKs — the migration is the backstop).
+    error instanceof BankingDetailsInvalidError ||
     // PHASE-053 (W-59 — T-09): the forecast input floors (the horizon
     // law, the magnitude law, the never-fabricated rate).
     error instanceof ForecastInputInvalidError ||

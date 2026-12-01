@@ -42,11 +42,20 @@ export interface CashAccountRow {
   closeReason: string | null;
   balance: string;
   movementCount: number;
+  /** PHASE-053 (W-60 — T-04): the 0139 banking family (all nullable — a
+   * petty-cash box carries none; the shapes typed before the CHECKs). */
+  iban: string | null;
+  swift: string | null;
+  bankName: string | null;
+  branchName: string | null;
+  bankAccountNo: string | null;
 }
 
 const ACCOUNT_COLUMNS = sql`c.id, c.name, c.name_ar AS "nameAr", c.type, c.account_id AS "accountId",
   a.code AS "accountCode", c.branch_id AS "branchId", c.currency_code AS "currencyCode",
   c.status, c.opened_at AS "openedAt", c.closed_at AS "closedAt", c.close_reason AS "closeReason",
+  c.iban, c.swift, c.bank_name AS "bankName", c.branch_name AS "branchName",
+  c.bank_account_no AS "bankAccountNo",
   COALESCE(m.balance, '0') AS balance, COALESCE(m.cnt, 0) AS "movementCount"`;
 
 const ACCOUNT_FROM = sql`cash_accounts c
@@ -92,17 +101,57 @@ export async function insertCashAccount(input: {
   accountId: string;
   branchId: string | null;
   currencyCode: string;
+  /** PHASE-053 (W-60 — T-04): the 0139 banking family — optional at the
+   * store floor (a petty-cash box carries none); the AccountService.open
+   * path carries + validates them. */
+  iban?: string | null;
+  swift?: string | null;
+  bankName?: string | null;
+  branchName?: string | null;
+  bankAccountNo?: string | null;
   createdBy: string | null;
 }): Promise<CashAccountRow> {
   const id = generateUuidV7();
   await tenantTx().execute(sql`
-    INSERT INTO cash_accounts (id, tenant_id, name, name_ar, type, account_id, branch_id, currency_code, created_by)
+    INSERT INTO cash_accounts (id, tenant_id, name, name_ar, type, account_id, branch_id, currency_code,
+                               iban, swift, bank_name, branch_name, bank_account_no, created_by)
     VALUES (${id}, erp.current_tenant_id(), ${input.name}, ${input.nameAr}, ${input.type},
-            ${input.accountId}, ${input.branchId}, ${input.currencyCode}, ${input.createdBy})
+            ${input.accountId}, ${input.branchId}, ${input.currencyCode},
+            ${input.iban ?? null}, ${input.swift ?? null}, ${input.bankName ?? null},
+            ${input.branchName ?? null}, ${input.bankAccountNo ?? null}, ${input.createdBy})
   `);
   const row = await findCashAccountById(id);
   if (row === undefined) throw new Error("cash account insert failed");
   return row;
+}
+
+/** PHASE-053 (W-60 — T-04): the banking family's own update surface —
+ * the 0139 columns go live on an existing account (the shapes typed
+ * before the migration's CHECKs; an ACTIVE-or-CLOSED account's banking
+ * identity is maintainable — the history stays, the IBAN/SWIFT change
+ * when the bank relationship changes). */
+export async function updateCashAccountBanking(input: {
+  id: string;
+  iban: string | null;
+  swift: string | null;
+  bankName: string | null;
+  branchName: string | null;
+  bankAccountNo: string | null;
+  actorId: string | null;
+}): Promise<CashAccountRow | undefined> {
+  // NOTE: cash_accounts carries no updated_by column (the 0012 shape,
+  // frozen) — the actor rides the audit record's own face.
+  const rows = await tenantTx().execute(sql`
+    UPDATE cash_accounts SET
+      iban = ${input.iban}, swift = ${input.swift},
+      bank_name = ${input.bankName}, branch_name = ${input.branchName},
+      bank_account_no = ${input.bankAccountNo},
+      version = version + 1, updated_at = now()
+    WHERE id = ${input.id}
+    RETURNING id
+  `);
+  if ((rows.rows as unknown as unknown[]).length === 0) return undefined;
+  return findCashAccountById(input.id);
 }
 
 export async function closeCashAccount(input: {
