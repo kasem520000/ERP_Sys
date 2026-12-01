@@ -71,6 +71,11 @@ export class TransferNotFoundError extends DomainError {
     super("CASH_TRANSFER_NOT_FOUND", `cash transfer ${id} does not exist in this tenant`);
   }
 }
+export class TransferClearingError extends DomainError {
+  constructor(details: { transferId: string; reason: string }) {
+    super("TRANSFER_CLEARING_INVALID", details.reason, details);
+  }
+}
 export class TreasuryDocumentStateError extends DomainError {
   constructor(message: string) {
     super("TREASURY_DOCUMENT_STATE_INVALID", message);

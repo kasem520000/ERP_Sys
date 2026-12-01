@@ -783,6 +783,16 @@ export class TreasuryController {
 
   // -- transfers (§2.5; G-12) ---------------------------------------------------------------
 
+  // PHASE-053 (W-60 — T-06): the in-transit clearing legs (the
+  // purpose-mapped CoA slot's own plane; on treasury.transfers.clearing).
+  // Declared BEFORE the :id routes — the static segment beats the param
+  // (NestJS matches in declaration order).
+  @Get("cash-transfers/clearing-outstanding")
+  @RequirePermissions("treasury.transfers.clearing")
+  async clearingOutstanding(): Promise<unknown> {
+    return envelope(await this.transfers.clearingOutstanding());
+  }
+
   @Get("cash-transfers")
   @RequirePermissions("treasury.transfers.create")
   async listTransfers(
@@ -849,9 +859,32 @@ export class TreasuryController {
   @Post("cash-transfers/:id/post")
   @RequirePermissions("treasury.transfers.approve")
   @HttpCode(HttpStatus.OK)
-  async postTransfer(@Req() request: Request, @Param("id") id: string): Promise<unknown> {
+  async postTransfer(
+    @Req() request: Request,
+    @Param("id") id: string,
+    @Body() body: unknown,
+  ): Promise<unknown> {
+    // PHASE-053 (W-60 -- T-06): the optional viaClearing -- the DISPATCH
+    // leg through the in-transit clearing slot (the settle leg completes
+    // it); absent = the direct G-12 shape, unchanged.
+    const input = z.object({ viaClearing: z.boolean().optional() }).parse(body ?? {});
+    return envelope(await this.transfers.post(id, requireIdentity(request).userId, input));
+  }
+
+  // PHASE-053 (W-60 -- T-06): the settlement leg (the money arrives).
+  @Post("cash-transfers/:id/settle-clearing")
+  @RequirePermissions("treasury.transfers.clearing")
+  @HttpCode(HttpStatus.OK)
+  async settleTransferClearing(
+    @Req() request: Request,
+    @Param("id") id: string,
+    @Body() body: unknown,
+  ): Promise<unknown> {
     const identity = requireIdentity(request);
-    return envelope(await this.transfers.post(id, identity.userId));
+    const input = z.object({ settleDate: DATE }).parse(body ?? {});
+    return envelope(
+      await this.transfers.settleClearing({ id, settleDate: input.settleDate, actorId: identity.userId }),
+    );
   }
 
   @Post("cash-transfers/:id/cancel")

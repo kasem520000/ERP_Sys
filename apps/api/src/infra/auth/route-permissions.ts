@@ -6652,6 +6652,26 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/treasury/cash-accounts/:id/banking",
     permission: "treasury.accounts.manage",
   },
+  // PHASE-053 (W-60 -- T-06, dated 2026-12-03): the inter-account
+  // transfer netting with the in-transit clearing account -- the
+  // settlement leg (the money arrives: the destination's receipt + the
+  // in-transit slot's clearing CR + the fee at arrival) + the
+  // outstanding netting read (the open legs -- the in-transit
+  // account's journal lines per transfer), both on the W-52-seeded
+  // treasury.transfers.clearing key (the 0142 §1 grants; zero new
+  // keys, the drift stays 380 = 380; ROUTE_PERMISSIONS 1,292 -> 1,294;
+  // the dispatch leg rides the EXISTING cash-transfers/:id/post route
+  // via the optional viaClearing body -- its key unchanged).
+  {
+    method: "POST",
+    path: "/api/v1/treasury/cash-transfers/:id/settle-clearing",
+    permission: "treasury.transfers.clearing",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/treasury/cash-transfers/clearing-outstanding",
+    permission: "treasury.transfers.clearing",
+  },
 ];
 
 /**

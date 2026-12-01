@@ -335,6 +335,7 @@ import {
   GuaranteeInputInvalidError,
   VaultStateError,
   VaultInputInvalidError,
+  TransferClearingError,
 } from "../../modules/treasury/domain/treasury-errors";
 // PHASE-027 (in-phase): the notes error taxonomy (T2 — the phase's doc-sync
 // step completes the action keys for discount/return; the HTTP mapping
@@ -1094,7 +1095,11 @@ function domainStatus(error: DomainError): number {
     // PHASE-053 (W-60 — T-07/T-08): the vaults ladder's lifecycle refusals
     // (a CLOSED vault receives no movements — the wrong-side acts
     // refuse typed).
-    error instanceof VaultStateError
+    error instanceof VaultStateError ||
+    // PHASE-053 (W-60 — T-06): the clearing legs' lifecycle refusals
+    // (only a POSTED transfer with an OPEN in-transit leg settles —
+    // the ledger's own outstanding probe).
+    error instanceof TransferClearingError
   ) {
     return HttpStatus.CONFLICT;
   }

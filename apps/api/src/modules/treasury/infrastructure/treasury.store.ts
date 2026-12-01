@@ -932,6 +932,71 @@ export async function listTransfers(filter: {
   return rows.rows as unknown as TransferRow[];
 }
 
+// -- PHASE-053 (W-60 — T-06): the in-transit clearing probes -------------------
+//
+// THE NETTING READ's own substrate: the in-transit purpose account's
+// journal lines across the clearing-mode transfers' journals — the
+// dispatch leg DEBITs the in-transit account at post; the settlement
+// leg CREDITs it at the confirm. The outstanding per transfer =
+// Σ(DR − CR) over its journals' in-transit lines — the LEDGER is the
+// truth, never a stored counter.
+
+export interface ClearingOutstandingRow {
+  transferId: string;
+  transferNo: string;
+  fromName: string;
+  toName: string;
+  currencyCode: string;
+  amount: string;
+  valueDate: string;
+  outstandingBase: string;
+}
+
+/** The open clearing legs — the transfers whose dispatched-in-transit
+ * base is not yet settled (the netting surface's own read). */
+export async function listClearingOutstanding(
+  inTransitAccountId: string,
+): Promise<ClearingOutstandingRow[]> {
+  const rows = await tenantTx().execute(sql`
+    SELECT t.id AS "transferId", COALESCE(t.transfer_no, '') AS "transferNo",
+           f.name AS "fromName", tt.name AS "toName",
+           t.currency_code AS "currencyCode", t.amount::text AS amount,
+           t.value_date AS "valueDate",
+           SUM(CASE WHEN l.direction = 'DEBIT' THEN l.base_amount ELSE -l.base_amount END)::text AS "outstandingBase"
+    FROM cash_transfers t
+    JOIN journal_entries je
+      ON je.tenant_id = t.tenant_id AND je.source_type = 'cash_transfer' AND je.source_id = t.id
+    JOIN journal_lines l
+      ON l.tenant_id = je.tenant_id AND l.journal_entry_id = je.id AND l.account_id = ${inTransitAccountId}
+    JOIN cash_accounts f ON f.id = t.from_account_id AND f.tenant_id = t.tenant_id
+    JOIN cash_accounts tt ON tt.id = t.to_account_id AND tt.tenant_id = t.tenant_id
+    WHERE t.status = 'POSTED'
+    GROUP BY t.id, t.transfer_no, t.currency_code, t.amount, t.value_date, f.name, tt.name
+    HAVING SUM(CASE WHEN l.direction = 'DEBIT' THEN l.base_amount ELSE -l.base_amount END) > 0
+    ORDER BY t.value_date DESC, t.id
+    LIMIT 200
+  `);
+  return rows.rows as unknown as ClearingOutstandingRow[];
+}
+
+/** One transfer's open clearing leg (the settlement's own gate): the
+ * outstanding base over its journals' in-transit lines — zero when the
+ * transfer never dispatched through the clearing or is fully settled. */
+export async function transferClearingOutstanding(
+  transferId: string,
+  inTransitAccountId: string,
+): Promise<string> {
+  const rows = await tenantTx().execute(sql`
+    SELECT COALESCE(SUM(CASE WHEN l.direction = 'DEBIT' THEN l.base_amount ELSE -l.base_amount END), 0)::text AS outstanding
+    FROM journal_entries je
+    JOIN journal_lines l
+      ON l.tenant_id = je.tenant_id AND l.journal_entry_id = je.id AND l.account_id = ${inTransitAccountId}
+    WHERE je.tenant_id = erp.current_tenant_id()
+      AND je.source_type = 'cash_transfer' AND je.source_id = ${transferId}
+  `);
+  return (rows.rows as unknown as { outstanding: string }[])[0]!.outstanding;
+}
+
 export async function updateTransferStatus(input: {
   id: string;
   status: string;
