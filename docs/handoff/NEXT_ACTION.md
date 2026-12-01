@@ -1,29 +1,39 @@
 # Next Action
 
-> **Status:** LIVING DOCUMENT — updated at every phase completion · **Updated:** 2026-12-03 (PHASE-053 W-60 step 3 — THE BANKING COLUMNS' SURFACES delivered at `b9f1d6d`; the banking arms GREEN; the LAST W-60 register open)
+> **Status:** LIVING DOCUMENT — updated at every phase completion · **Updated:** 2026-12-03 (PHASE-053 W-60 THE TREASURY REGISTERS CLOSED — the four registers delivered at `1e4c081` + `73ffed0` + `b9f1d6d` + `19b5680`; the register arms GREEN; the wave's closure battery + ledger notes + evidence envelope landed)
 
 ## The single next action
 
-**PHASE-053 W-60 — THE TREASURY REGISTERS (T-10) CONTINUES** on the
-step-3 head `b9f1d6d` (step 1: the bank guarantees + THE EIGHTH
-standing isolate at `1e4c081`; step 2: THE VAULT REGISTERS + THE VAULT
-TRANSACTIONS at `73ffed0` — migration 0144 + the seven routes; step 3:
-THE BANKING COLUMNS' SURFACES — the 0139 family live on the open path
-+ the dedicated banking-update path + the read surfaces; the battery
-green: ROUTE_PERMISSIONS 1,292 · drift 380 = 380). THE LAST REGISTER
-(the owner's standing orders carried: «عند الانتهاء من أي خطوة ادفعها
-إلى المستودع» — every completed step pushed at its own commit — and
-«تسليم لا قبول»): **the inter-account transfer netting with the
-in-transit clearing account** (T-06 — the transfer's two legs + the
-clearing leg through the existing G-12 transfer machinery extended;
-the in-transit account a purpose-mapped CoA slot — the
-IN_TRANSIT_CLEARING purpose resolved fail-closed, the two-operation
-posting pair (the dispatch leg at post + the settlement leg at the
-confirm), the outstanding clearing read (Σ the in-transit purpose's
-journal lines per transfer), the routes on treasury.transfers.clearing);
-exit **acceptance #8's register arms green** (the transfers with the
-clearing leg) + the wave's closure ledger notes (the acceptance
-ledger's dated W-60 note · the status flips · the evidence envelope).
+**PHASE-053 W-61 — THE EMPLOYEE SPEND + THE RECONCILIATION SURFACES
+(T-11 + items 13–15, D-13)** opens on the W-60 closure head (the
+owner's standing orders carried: «عند الانتهاء من أي خطوة ادفعها إلى
+المستودع» — every completed step pushed at its own commit — and
+«تسليم لا قبول»): **the travel requests** (the trip + the dates +
+the estimates pair, the pre-approval routing through the BR-023
+approval-policy machinery — the doc's own letter, the BRIDGED path:
+the policy gates when NO chain exists, the 052 bridge's compatibility
+law) linked to **the travel advances issued from treasury** (the 038
+supplier-advance accounting pattern applied to employees: the
+custody_documents' TRAVEL_ADVANCE class + the settlement against the
+expense claims) + **the per-diem policies** (destination × grade ×
+day rates — tenant-defined with documented sources; NO fabricated
+rates (the BR-055 family law) + the per-diem settlement
+reconciliation: advance ↔ claims ↔ entitlement with variance handling
+— refund / additional payout, the 038 pattern's own variance law) +
+**the mileage rates** (the effective-dated rate register + the mileage
+expense kind on the claims engine — distance × the tenant rate at the
+claim date; trip purpose + route evidence; odometer start/end where
+platform-tracked) + **the corporate cards** (the card register —
+holder, limit, currency, the linked cash_accounts CARD-type account +
+the card statement import riding the bank_statements machinery + the
+statement-line → expense-claim splitting + the card-charge
+reconciliation surface extending T-09/T-10 from acquiring to the
+spend program — the split_payment_allocments' reference the
+settlement statements reconcile by); the routes on the W-52-seeded
+treasury.custody.manage + treasury.employee_spend.manage keys (zero
+new keys, the drift stays 380 = 380); exit **acceptance #8's spend
+arms green** + the wave's closure ledger notes (the acceptance
+ledger's dated W-61 note · the status flips · the evidence envelope).
 
 The declared follow-ups carried at the wave map: the web plane W-63
 (the forecast boards + the position dashboard + the voucher UI + the

@@ -3053,6 +3053,106 @@ vaults + the multi-currency cash boxes · the banking columns · the
 transfers with the in-transit clearing account. NOT production
 approval — تسليم لا قبول.]**
 
+**[Dated 2026-12-03 (PHASE-053 W-60 THE TREASURY REGISTERS — T-10
+delivered in FOUR steps under the standing order «عند الانتهاء من أي
+خطوة ادفعها إلى المستودع» — the pushes `1e4c081` + `73ffed0` +
+`b9f1d6d` + `19b5680`): STEP 1 — THE BANK GUARANTEES (T-03/D-12): the
+register (the bilingual kind vocabulary · the issue/expiry window law
+· the amount + the never-fabricated rate + the margin · the
+ACTIVE → RELEASED stamp law / CANCELLED with the wrong-side refusals
+typed; ledger-free by design — the register GATES and RECORDS) + THE
+EXPIRY SWEEP — THE EIGHTH STANDING ISOLATE (the 049/051 ladder
+verbatim: the DISJOINT 30/14/7/1 bands · THE DB-CLOCK LAW (every date
+derives from CURRENT_DATE inside the probes' SQL — NO Date.now()+delta
+anywhere) · THE STRUCTURAL DEDUPE (uq_notifications_dedupe — the key
+treasury:{guaranteeId}:{threshold}; re-runs and the raced nightly
+cron all CONVERGE) · the severity ladder (info at 30/14 · warning at
+7/0 · critical at the terminus) · THE TERMINUS (the expired ACTIVE
+rows stamped EXPIRED + alerted once) · THE SEAL (the audit record
+treasury.guarantees_sweep_run — the entityId the tenant id, the W-53
+uuid law — after the whole pass, in the same ambient transaction)) +
+MIGRATION 0143 (the treasury notifications-category widening — the
+union 20 → 21, WITH THE WRITER: the 0118/0123/0131 same-increment
+law; the shared-scope union law re-proven at the cmms-schema arm's
+dated enumeration) + the pg-boss job (queue guarantees-expiry-sweep,
+cron 30 5 * * * UTC — the nightly ladder's free window; the
+entitlement gate on the treasury.guarantees flag) + the six routes on
+the W-52-seeded treasury.guarantees.manage; STEP 2 — THE VAULT
+REGISTERS + THE VAULT TRANSACTIONS (T-07/T-08/D-12): the safes with
+custody assignment (the code uq · the bilingual pair · the custodian
+composite FK · the ACTIVE → CLOSED ladder) + the multi-currency cash
+boxes (the IN/OUT direction law · the per-currency amount + rate +
+base with the decimal discipline preserved (ADR-0009) · the
+never-fabricated rate) + THE LEDGER-FACE LAW («the movements ride the
+cash_movements source widening — never a parallel ledger»): the
+vault transaction is a REAL treasury movement — its ledger face lands
+on cash_movements with source_type 'vault_transaction' (MIGRATION
+0144 — the cash-moves source widening, the union 15 → 16, WITH THE
+WRITER) + source_id the tx's OWN id (the self-sourced pair), WITH ITS
+JOURNAL through the posting engine (the box side + the caller-named
+counter GL account — never a fabricated counter-party; INV-019 holds
+by construction — the spec's own probe GL == Σ movements GREEN) + the
+multi-currency box balances read (per currency per box — Σ IN − Σ
+OUT, never a stored counter) + the seven routes on
+treasury.vaults.manage; STEP 3 — THE BANKING COLUMNS' SURFACES
+(T-04): the 0139 additive family — IBAN (the ISO-13616 shape) ·
+SWIFT (the BIC shape — 8 or 11) · bank · branch · account number —
+LIVE on the open path + the dedicated banking-update path (the
+full-family replace; the actor rides the audit record — cash_accounts
+carries no updated_by, the 0012 shape frozen) + the typed
+BANKING_DETAILS_INVALID 422 + the one route on
+treasury.accounts.manage; STEP 4 — THE INTER-ACCOUNT TRANSFER NETTING
+WITH THE IN-TRANSIT CLEARING ACCOUNT (T-06): the G-12 machinery
+EXTENDED (no schema change — the frozen 0012 shape) — THE DISPATCH
+LEG (post with the optional viaClearing): DR IN_TRANSIT_CLEARING (A)
+· CR CASH(src) A through the PURPOSE-MAPPED CoA SLOT (the tenant maps
+it; the engine resolves fail-closed — PURPOSE_NOT_MAPPED, the
+DR-016-02 precedent); ONE movement (OUT A — INV-019 holds); the
+destination's receipt PENDING + THE SETTLEMENT LEG
+(settle-clearing): DR CASH(dest) (A−F) · [DR BANK_CHARGES F — the fee
+at ARRIVAL] · CR IN_TRANSIT_CLEARING A — the two-operation posting
+pair (the dispatch at 'post' + the settlement at 'clearing_settle' —
+the posting source's own uq is the idempotence) + THE NETTING READ
+(clearing-outstanding — the open legs from the in-transit account's
+journal lines per transfer, Σ(DR − CR) > 0, the LEDGER the truth
+never a stored counter) + the typed TRANSFER_CLEARING_INVALID 409
+(the double-settle · the direct-posted transfer · the DRAFT) + the
+two routes on treasury.transfers.clearing): the register arms GREEN —
+the guarantees spec 5/5 · the vaults spec 6/6 (the register arms +
+the ledger-face tie + the multi-currency balances SAR/USD + the typed
+floors + the state law) · the banking spec 3/3 (the open with the
+family + the update replace + the bad-shape refusals typed on BOTH
+paths) · the clearing spec 4/4 (the dispatch arms + the settlement
+arms with the fee + INV-019 ON BOTH ACCOUNTS end-to-end + the typed
+refusals); the wave's battery (the evidence
+`audit-evidence/phase053-w60/`, same-session): the SEVEN standing
+isolates standalone FIRST (1·1 · 1·8 · 1·5 · 1·4 · 1·4 · 1·6 · 1·9
+ALL GREEN — re-proven at the closure) · the treasury family + the
+cmms arm 13 · 138 · 0 failed (the guarantees + the vaults + the
+banking + the clearing specs join the family 8 → 13 files with the
+cmms standing proof) · the accounting family 16 · 162 · 0 failed ·
+typecheck 8/8 · lint 8/8 · depcruise clean (2,391 · 17,883) · the api
+unit battery 1,250/1,250 · THE 144-CHAIN FROM ZERO TWICE (runs 60g +
+60h: both CHAIN_144_APPLIED → [check-rls] OK — 382 catalog tables →
+SCRATCH_STOPPED exit 0; the chain 142 → 143 → 144 — the category
+widening at 0143 + the source widening at 0144, ZERO table delta over
+the wave) · ROUTE_PERMISSIONS 1,284 → 1,294 (the tsx recount: the
+guarantees six + the vaults seven + the banking one + the clearing
+two) · drift 380 = 380 · docs:validate 34/34 · id-ledger 0 errors
+(the 053 flip is W-66's) · i18n 7,748 = 7,748 (an API wave) ·
+manifests 13/13 — THE HONEST DISCLOSURES at the evidence README (the
+vault movements' DIRECT class this wave — the document-linked
+custody placements are the W-61 plane's own composition · the
+settlement journal id rides the audit plane — cash_transfers carries
+one posted_journal_id, the 0012 shape frozen · the reports contracts
+W-64 · the web plane W-63). NEXT: W-61 — the employee spend + the
+reconciliation surfaces (T-11 + items 13–15: the travel requests with
+the BR-023 pre-approval bridged path + the travel advances from
+treasury (the 038 pattern applied to employees) + the per-diem
+settlement (NO fabricated rates) + the mileage kind + the corporate
+cards + the card-charge reconciliation surface extending T-09/T-10).
+NOT production approval — تسليم لا قبول.]**
+
 ### PHASE-052 — Workflow & Approvals Engine (OPENED AT PLAN 2026-11-27 — the owner's review-framework law: the ledger opens with the plan and closes with the closure; every criterion carries its ARMS and its WAVES; the master plan `agent-ctx/PHASE-052-MASTER-PLAN.md` §3/§4 is the binding division; the launch dispatch's standing orders carried verbatim — «عند الانتهاء من أي خطوة ادفعها إلى المستودع» · «تسليم لا قبول»; the 051 completion report §5 handoff is the declared base — the change orders (048) and the duty drawback claims (051) the FIRST documents to bind multi-step chains; the reservations G-67 · INV-037 — NO BR reservation this phase — لا كتابة خارجها)
 
 1. **Migrations 0127–0130 (the honest slots — the phase doc's 0090…0093
