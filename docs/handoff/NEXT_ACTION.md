@@ -1,24 +1,62 @@
 # Next Action
 
-> **Status:** LIVING DOCUMENT — updated at every phase completion · **Updated:** 2026-12-03 (PHASE-053 W-58 THE DUAL-BOOK LAYER delivered — the dual-book arms GREEN)
+> **Status:** LIVING DOCUMENT — updated at every phase completion · **Updated:** 2026-12-03 (PHASE-053 W-59 THE FORECASTS + THE POSITION delivered — the acceptance #8 forecast arms GREEN)
 
 ## The single next action
 
-**PHASE-053 W-59 — FORECASTS + POSITION (T-09, D-11's three feeds)
-OPENS** on the W-58 delivery head (the owner's standing orders carried:
-«عند الانتهاء من أي خطوة ادفعها إلى المستودع» — every completed step
+**PHASE-053 W-60 — THE TREASURY REGISTERS (T-10) OPENS** on the W-59
+delivery head `2d692be` (the owner's standing orders carried: «عند
+الانتهاء من أي خطوة ادفعها إلى المستودع» — every completed step
 pushed at its own commit — and «تسليم لا قبول» — delivery, never
-acceptance): the forecast document assembly (the AR/AP aging + the
-recurring entries + the budget schedules — D-11's three feeds) + the
-forecast lines + **the daily cash-position computation** (the
-per-account · per-currency figures over the posted + pending planes)
-+ the position dashboard's data plane (the W-63 web face declared).
+acceptance): the guarantees (issue/expiry/margin tracking +
+**the expiry alerts into the notifications system — the `treasury`
+category at the additive slot WITH the writer (D-20, the union
+20 → 21) + THE GUARANTEES EXPIRY SWEEP — THE EIGHTH standing
+isolate from this wave** (the 05:30 cron class + the 30/14/7/1-day
+ladder precedent)) + the vault registers + the vault transactions
+(the safes with custody assignment + the multi-currency cash boxes —
+the balances per currency per box, the decimal discipline preserved;
+the movements ride the cash_movements source widening, never a
+parallel ledger) + **the `cash_accounts` banking columns' family
+goes live on the surfaces** (the 0139 columns: IBAN · SWIFT · bank ·
+branch · account number) + **the inter-account transfer netting with
+the in-transit clearing account** (T-06 — the transfer's two legs +
+the clearing leg through the existing G-12 transfer machinery
+extended; the in-transit account a purpose-mapped CoA slot); exit
+**acceptance #8's register arms green** (the guarantees with the
+expiry alerts · the vault transactions · the multi-currency boxes ·
+the transfers with the clearing leg).
 
 The declared follow-ups carried at the wave map: the web plane W-63
-(the voucher UI + the IC-trade boards + the counterparty leg inbox +
-the book picker + the reconciliation report's screen) · the report
-contracts W-64 (ALL PIN SITES TOGETHER) · the proof pack W-65 · the
-docs + gates + closure W-66.
+(the forecast boards + the position dashboard + the voucher UI + the
+IC-trade boards + the counterparty leg inbox + the book picker + the
+reconciliation report's screen) · the report contracts W-64 (ALL PIN
+SITES TOGETHER — the `treasury.cash-position` contract included) ·
+the proof pack W-65 · the docs + gates + closure W-66.
+
+## Post-PHASE-053-W-59 context for the next author (2026-12-03)
+
+- **The forecast feeds' read law** (W-59's declared semantics): the
+  assembly consumes the platform's own reads ONLY — the AR/AP aging
+  through `arOpenItemsAsOf`/`apOpenItemsAsOf` (the due dates from the
+  source documents' posted_journal_id faces), the recurring schedule
+  at `advanceSchedule`'s own cadence (the FIXED template's CASH legs
+  on ACTIVE cash-linked accounts — an accrual template contributes
+  NOTHING, counted; a RE_ENTER template skipped, counted), the budget
+  through the ACTIVE budgets' activated period grid (the CASH-account
+  lines at the period end dates; the accrual lines never enter the
+  cash forecast).
+- **The forecast ladder**: DRAFT (the working document — removable,
+  the lines ride their document) → FINAL (the one-way freeze — the
+  variance reads' frozen snapshot). The variance compares per bucket
+  date against `cash_movements`' actual net (base currency).
+- **The route family**: `/api/v1/treasury/forecasts/{...}` (seven
+  routes on treasury.forecasts.manage) + `/api/v1/treasury/cash-position`
+  (treasury.position.view) — ROUTE_PERMISSIONS 1,278 standing; drift
+  380 = 380; the chain 142 untouched since W-52.
+- **The pending plane's rate law**: the in-flight money documents'
+  base figures use `COALESCE(exchange_rate, 1)` (the base-currency
+  rows store NULL — never a NULL-poisoned sum).
 
 ## Post-PHASE-053-W-56 context for the next author (2026-12-02)
 

@@ -2974,6 +2974,85 @@ registry contract W-64 (ALL PIN SITES TOGETHER) · the web plane's
 picker UI W-63). NEXT: W-59 — Forecasts + position (T-09, D-11's
 three feeds). NOT production approval — تسليم لا قبول.]**
 
+**[Dated 2026-12-03 (PHASE-053 W-59 THE FORECASTS + THE POSITION —
+T-09/T-02 delivered, the wave's push `2d692be` under the standing
+order «عند الانتهاء من أي خطوة ادفعها إلى المستودع»: THE ASSEMBLY —
+the forecast document (DRAFT → the MANUAL adjustments → FINAL the
+freeze) built from THE THREE FEEDS through the platform's own
+existing reads (never a parallel computation path): the AR/AP AGING
+feeds through the sales/purchasing modules' own arOpenItemsAsOf /
+apOpenItemsAsOf (the settled amounts' outstanding face, the due dates
+from the source documents; the AR an INFLOW at its due date, the AP
+an OUTFLOW; an undated item buckets at the as-of date, the count
+disclosed) + THE RECURRING feed through the recurring-journal
+machinery's own advanceSchedule cadence (the FIXED template's CASH
+legs — the lines on ACTIVE cash-linked GL accounts; a no-cash-legs
+template contributes nothing, counted; a RE_ENTER template skipped
+with the count — never a fabricated figure) + THE BUDGET feed through
+the budgeting module's ACTIVE budgets' period figures (A-15's
+activated version grid, never the 057 what-if scenarios; the
+CASH-account lines the planned net cash movements at the fiscal
+period's END dates; the non-cash lines counted, never in the cash
+forecast) + the W-52 fold's daily bucket walk with the running
+position from the posted opening balance + THE MANUAL CLASS + the
+typed floors (the horizon law · the magnitude law · the
+never-fabricated rate — FORECAST_INPUT_INVALID) + THE FREEZE (FINAL
+one-way — the manual line / the removal / the variance-on-DRAFT
+refusals typed FORECAST_STATE_INVALID; the DRAFT removal works, the
+lines ride their document) + THE VARIANCE (the FINAL snapshot's
+per-date forecast net vs the cash_movements' actual net — the
+per-date variance, the totals, the cumulative walk) + THE POSITION
+(T-02 — the per-account · per-currency drill-down over the posted
+plane (the append-only INV-019 movements) + the pending plane (the
+in-flight money documents split by value date) + the open items' face
+(per currency, base totals)) + the eight routes (seven on the
+W-52-seeded treasury.forecasts.manage + the position on
+treasury.position.view — ROUTE_PERMISSIONS 1,270 → 1,278, zero new
+keys, the drift stays 380 = 380) + the typed error set
+(FORECAST_NOT_FOUND 404 A7-parity · FORECAST_STATE_INVALID 409 ·
+FORECAST_INPUT_INVALID 422)): the forecast arms GREEN — the forecasts
+DB spec 8/8 over real PG16 through the REAL services (the aging
+items seeded through the REAL posting engine with partner stamps +
+the real source-document due-date faces · the recurring through the
+REAL journal service · the budget through the REAL lifecycle
+create/grid/submit/approve(SoD)/activate · the actuals through the
+REAL receipt service): the assembly (the three feeds' lines with
+their kinds/directions/dates EXACT — the SAR 1,000 @12-10 + the USD
+100 @3.75 → base 375 @12-20 + the AP 400 @12-15 + the recurring 200
+@12-01 + the budget 600 @12-31; the bucket walk 200 → 1,200 → 800 →
+1,175 → 1,175 cumulative; the honest counts — the RE_ENTER skip ·
+the non-cash budget skip · zero discards) · the manual class + the
+floors (the MANUAL 50 lands; the out-of-horizon / zero-magnitude /
+un-rated-USD refusals typed) · the freeze (the FINAL one-way arms +
+the DRAFT removal's typed 404) · the variance (the per-date rows +
+the totals EXACT — Σ forecast 1,725 · Σ actual 900 · the variance
+825) · the position (the posted 900 + the pending 300 + the expected
+1,200 + the open items' face SAR 1,000 + USD 375 / SAR 400); the
+wave's battery (the evidence `audit-evidence/phase053-w59/`,
+same-session): the SEVEN standing isolates standalone FIRST (1·1 ·
+1·8 · 1·5 · 1·4 · 1·4 · 1·6 · 1·9 ALL GREEN) · the treasury family
+8 · 88 · 0 failed (the seven standing + the forecasts spec) · the
+accounting family 16 · 162 · 0 failed · the budgeting family 2 · 27
+· 0 failed · typecheck 8/8 · lint 8/8 · depcruise clean (2,382 ·
+17,796) · the api unit battery 1,250/1,250 (the chromium-1248 pair
+provisioned after the reset caught it missing — the dated W-53
+disclosure class) · THE 142-CHAIN FROM ZERO TWICE (runs 59a + 59b:
+both CHAIN_142_APPLIED → [check-rls] OK — 382 catalog tables →
+SCRATCH_STOPPED exit 0; the chain 142 untouched — the wave adds NO
+migrations) · ROUTE_PERMISSIONS 1,278 (the tsx recount) · drift 380
+= 380 · docs:validate 34/34 · id-ledger 0 errors (the 053 flip is
+W-66's) · i18n 7,748 = 7,748 (an API wave) · manifests 13/13 — FOUR
+HONEST DISCLOSURES at the evidence README (the BUDGET feed's
+cash-read law (the accrual lines never enter the cash forecast) ·
+the RE_ENTER templates' honest skip · the treasury.cash-position
+registry contract W-64 (ALL PIN SITES TOGETHER) · the web plane W-63).
+NEXT: W-60 — The treasury registers (T-10): the guarantees with the
+expiry alerts (the `treasury` notifications category — the union 20
+→ 21, WITH the writer — + THE EIGHTH standing isolate sweep) · the
+vaults + the multi-currency cash boxes · the banking columns · the
+transfers with the in-transit clearing account. NOT production
+approval — تسليم لا قبول.]**
+
 ### PHASE-052 — Workflow & Approvals Engine (OPENED AT PLAN 2026-11-27 — the owner's review-framework law: the ledger opens with the plan and closes with the closure; every criterion carries its ARMS and its WAVES; the master plan `agent-ctx/PHASE-052-MASTER-PLAN.md` §3/§4 is the binding division; the launch dispatch's standing orders carried verbatim — «عند الانتهاء من أي خطوة ادفعها إلى المستودع» · «تسليم لا قبول»; the 051 completion report §5 handoff is the declared base — the change orders (048) and the duty drawback claims (051) the FIRST documents to bind multi-step chains; the reservations G-67 · INV-037 — NO BR reservation this phase — لا كتابة خارجها)
 
 1. **Migrations 0127–0130 (the honest slots — the phase doc's 0090…0093
