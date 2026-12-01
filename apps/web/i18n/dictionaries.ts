@@ -556,6 +556,161 @@ export interface Dictionary {
   accountingErrClosingState: string;
   accountingErrClosingVerify: string;
   accountingErrClosingWaiveReason: string;
+  // -- PHASE-053 (W-63 — T-13): the dimensions admin board ---------------------
+  accountingDimensionsTitle: string;
+  accountingDimensionsHeading: string;
+  accountingDimensionsEmpty: string;
+  accountingDimensionsCode: string;
+  accountingDimensionsName: string;
+  accountingDimensionsNameAr: string;
+  accountingDimensionsKind: string;
+  accountingDimensionsKindHot: string;
+  accountingDimensionsKindBag: string;
+  accountingDimensionsHotSlot: string;
+  accountingDimensionsSlotDepartment: string;
+  accountingDimensionsSlotRegion: string;
+  accountingDimensionsSlotChannel: string;
+  accountingDimensionsSlotEmployee: string;
+  accountingDimensionsValues: string;
+  accountingDimensionsValuesEmpty: string;
+  accountingDimensionsValueCode: string;
+  accountingDimensionsValueName: string;
+  accountingDimensionsValueNameAr: string;
+  accountingDimensionsAddValue: string;
+  accountingDimensionsRemoveValue: string;
+  accountingDimensionsCodeHint: string;
+  accountingDimensionsEmployeeLaw: string;
+  accountingDimensionsAdd: string;
+  accountingDimensionsEdit: string;
+  accountingDimensionsDeactivate: string;
+  accountingDimensionsReactivate: string;
+  accountingDimensionsCreated: string;
+  accountingDimensionsUpdated: string;
+  accountingDimensionsVersion: string;
+  accountingDimensionsAccountsHeading: string;
+  accountingDimensionsAccount: string;
+  accountingDimensionsRequired: string;
+  accountingDimensionsRequiredHint: string;
+  accountingDimensionsRequiredSaved: string;
+  accountingErrDimensionShape: string;
+  // -- PHASE-053 (W-63 — T-13): the partner-netting board ----------------------
+  accountingNettingTitle: string;
+  accountingNettingHeading: string;
+  accountingNettingEmpty: string;
+  accountingNettingPickPartner: string;
+  accountingNettingPartnerInput: string;
+  accountingNettingLoadPartner: string;
+  accountingNettingOpenItems: string;
+  accountingNettingArItems: string;
+  accountingNettingApItems: string;
+  accountingNettingSource: string;
+  accountingNettingOpenAmount: string;
+  accountingNettingCarriedBase: string;
+  accountingNettingApplied: string;
+  accountingNettingRemaining: string;
+  accountingNettingLastEntry: string;
+  accountingNettingDocuments: string;
+  accountingNettingDocNo: string;
+  accountingNettingArApplied: string;
+  accountingNettingApApplied: string;
+  accountingNettingCreate: string;
+  accountingNettingEntryDate: string;
+  accountingNettingPairs: string;
+  accountingNettingAddPair: string;
+  accountingNettingArItem: string;
+  accountingNettingApItem: string;
+  accountingNettingAppliedAmount: string;
+  accountingNettingRemovePair: string;
+  accountingNettingDetail: string;
+  accountingNettingApplications: string;
+  accountingNettingJournal: string;
+  accountingNettingCreated: string;
+  accountingErrNettingPartner: string;
+  accountingErrNettingPairing: string;
+  accountingErrNettingOverApplication: string;
+  accountingErrNettingG69: string;
+  // -- PHASE-053 (W-63 — T-13): the intercompany board -------------------------
+  accountingIcTitle: string;
+  accountingIcVouchersHeading: string;
+  accountingIcEmpty: string;
+  accountingIcVoucherNo: string;
+  accountingIcCounterparty: string;
+  accountingIcCorrelationKey: string;
+  accountingIcAmount: string;
+  accountingIcAmountBase: string;
+  accountingIcCreate: string;
+  accountingIcEntryDate: string;
+  accountingIcRate: string;
+  accountingIcCreated: string;
+  accountingIcTradeHeading: string;
+  accountingIcSide: string;
+  accountingIcSideSelling: string;
+  accountingIcSideBuying: string;
+  accountingIcQuantity: string;
+  accountingIcPrice: string;
+  accountingIcSoRef: string;
+  accountingIcPoRef: string;
+  accountingIcPropose: string;
+  accountingIcSoId: string;
+  accountingIcNote: string;
+  accountingIcMatch: string;
+  accountingIcMatchHint: string;
+  accountingIcInTransit: string;
+  accountingIcReceived: string;
+  accountingIcClearanceHeading: string;
+  accountingIcGroup: string;
+  accountingIcAsOf: string;
+  accountingIcLoadClearance: string;
+  accountingIcPairs: string;
+  accountingIcArBase: string;
+  accountingIcApBase: string;
+  accountingIcNet: string;
+  accountingIcEvidence: string;
+  accountingIcTotals: string;
+  accountingErrIcCounterparty: string;
+  accountingErrIcG70: string;
+  accountingErrIcLegConflict: string;
+  accountingErrIcUnmapped: string;
+  accountingErrIcTolerance: string;
+  // -- PHASE-053 (W-63 — T-13 + the book picker): the statements board ---------
+  accountingStatementsTitle: string;
+  accountingStatementsHeading: string;
+  accountingStatementsSegment: string;
+  accountingStatementsSegmentAll: string;
+  accountingStatementsSegmentValue: string;
+  accountingStatementsEmployeeHint: string;
+  accountingStatementsBook: string;
+  accountingStatementsFrom: string;
+  accountingStatementsTo: string;
+  accountingStatementsAsOf: string;
+  accountingStatementsLoad: string;
+  accountingStatementsViewPnl: string;
+  accountingStatementsViewCashFlow: string;
+  accountingStatementsViewCompare: string;
+  accountingStatementsPriorFrom: string;
+  accountingStatementsPriorTo: string;
+  accountingStatementsRevenue: string;
+  accountingStatementsContra: string;
+  accountingStatementsNetRevenue: string;
+  accountingStatementsCogs: string;
+  accountingStatementsGrossProfit: string;
+  accountingStatementsExpenses: string;
+  accountingStatementsExpenseTotal: string;
+  accountingStatementsNetIncome: string;
+  accountingStatementsYtd: string;
+  accountingStatementsOperating: string;
+  accountingStatementsInvesting: string;
+  accountingStatementsFinancing: string;
+  accountingStatementsOther: string;
+  accountingStatementsComputedChange: string;
+  accountingStatementsActualCashDelta: string;
+  accountingStatementsDifference: string;
+  accountingStatementsCurrent: string;
+  accountingStatementsPrior: string;
+  accountingStatementsDelta: string;
+  accountingStatementsTotals: string;
+  accountingStatementsEmpty: string;
+  accountingErrSegmentClause: string;
   accountingYearsTitle: string;
   accountingCreateYear: string;
   accountingYearName: string;
@@ -8806,6 +8961,161 @@ const ar: Dictionary = {
   accountingErrClosingState: "حالة خطة الإقفال لا تسمح بهذا الإجراء",
   accountingErrClosingVerify: "المطابقة ليست خضراء حتى نهاية الفترة — أصلح الفرق أو تنازل بسبب موثق",
   accountingErrClosingWaiveReason: "سبب التنازل مطلوب — لا تجاوز صامت",
+  // -- PHASE-053 (W-63 — T-13): the dimensions admin board ---------------------
+  accountingDimensionsTitle: "الأبعاد التحليلية",
+  accountingDimensionsHeading: "سجل تعريفات الأبعاد",
+  accountingDimensionsEmpty: "لا تعريفات أبعاد بعد",
+  accountingDimensionsCode: "الرمز",
+  accountingDimensionsName: "الاسم (إنجليزي)",
+  accountingDimensionsNameAr: "الاسم (عربي)",
+  accountingDimensionsKind: "النوع",
+  accountingDimensionsKindHot: "عمود ساخن",
+  accountingDimensionsKindBag: "حقيبة مرنة",
+  accountingDimensionsHotSlot: "الخانة الساخنة",
+  accountingDimensionsSlotDepartment: "القسم",
+  accountingDimensionsSlotRegion: "المنطقة",
+  accountingDimensionsSlotChannel: "القناة",
+  accountingDimensionsSlotEmployee: "الموظف",
+  accountingDimensionsValues: "القيم المسجلة",
+  accountingDimensionsValuesEmpty: "لا قيم مسجلة",
+  accountingDimensionsValueCode: "رمز القيمة",
+  accountingDimensionsValueName: "اسم القيمة (إنجليزي)",
+  accountingDimensionsValueNameAr: "اسم القيمة (عربي)",
+  accountingDimensionsAddValue: "إضافة قيمة",
+  accountingDimensionsRemoveValue: "إزالة",
+  accountingDimensionsCodeHint: "أحرف إنجليزية صغيرة وشرطات سفلية فقط (مثال: channel)",
+  accountingDimensionsEmployeeLaw: "قيم خانة الموظف تسكن سجل الموظفين — لا قائمة قيم من المستأجر",
+  accountingDimensionsAdd: "إضافة بعد",
+  accountingDimensionsEdit: "تعديل البعد",
+  accountingDimensionsDeactivate: "تعطيل",
+  accountingDimensionsReactivate: "تنشيط",
+  accountingDimensionsCreated: "أُنشئ تعريف البعد",
+  accountingDimensionsUpdated: "حُدِّث تعريف البعد",
+  accountingDimensionsVersion: "الإصدار",
+  accountingDimensionsAccountsHeading: "أبعاد الإلزام لكل حساب (INV-038)",
+  accountingDimensionsAccount: "الحساب",
+  accountingDimensionsRequired: "الأبعاد المطلوبة",
+  accountingDimensionsRequiredHint: "محرك الترحيل يرفض أي سطر على هذا الحساب ينقصه بُعد من المحددة",
+  accountingDimensionsRequiredSaved: "حُفظت الأبعاد المطلوبة للحساب",
+  accountingErrDimensionShape: "شكل التعريف غير صالح — راجع الرمز والأسماء والنوع والخانة",
+  // -- PHASE-053 (W-63 — T-13): the partner-netting board ----------------------
+  accountingNettingTitle: "مقاصة الذمم",
+  accountingNettingHeading: "مستندات المقاصة",
+  accountingNettingEmpty: "لا مستندات مقاصة",
+  accountingNettingPickPartner: "اختر الطرف المزدوج",
+  accountingNettingPartnerInput: "معرّف الطرف (UUID)",
+  accountingNettingLoadPartner: "تحميل البنود المفتوحة",
+  accountingNettingOpenItems: "البنود المفتوحة",
+  accountingNettingArItems: "بنود مدينة (عملاء)",
+  accountingNettingApItems: "بنود دائنة (موردون)",
+  accountingNettingSource: "المصدر",
+  accountingNettingOpenAmount: "المبلغ المفتوح",
+  accountingNettingCarriedBase: "الأساس المحمَّل",
+  accountingNettingApplied: "المطبَّق سابقًا",
+  accountingNettingRemaining: "المتبقي",
+  accountingNettingLastEntry: "آخر قيد",
+  accountingNettingDocuments: "المستندات",
+  accountingNettingDocNo: "رقم المستند",
+  accountingNettingArApplied: "إجمالي المدين المطبَّق",
+  accountingNettingApApplied: "إجمالي الدائن المطبَّق",
+  accountingNettingCreate: "إنشاء مستند مقاصة",
+  accountingNettingEntryDate: "تاريخ القيد",
+  accountingNettingPairs: "أزواج التطبيق",
+  accountingNettingAddPair: "إضافة زوج",
+  accountingNettingArItem: "بند مدين",
+  accountingNettingApItem: "بند دائن",
+  accountingNettingAppliedAmount: "المبلغ المطبَّق",
+  accountingNettingRemovePair: "إزالة الزوج",
+  accountingNettingDetail: "تفاصيل المستند",
+  accountingNettingApplications: "سطور التطبيق",
+  accountingNettingJournal: "القيد المرحَّل",
+  accountingNettingCreated: "أُنشئ مستند المقاصة",
+  accountingErrNettingPartner: "المقاصة للطرف المزدوجة فقط (عميل ومورد معًا)",
+  accountingErrNettingPairing: "زوج التطبيق غير صالح — كل زوج يطبق بندًا مدينًا وبندًا دائنًا معًا",
+  accountingErrNettingOverApplication: "المبلغ المطبَّق يتجاوز المتاح للبند",
+  accountingErrNettingG69: "مجموع التطبيق غير متوازن على الجانبين (قاعدة G-69)",
+  // -- PHASE-053 (W-63 — T-13): the intercompany board -------------------------
+  accountingIcTitle: "الحسابات بين الشركات",
+  accountingIcVouchersHeading: "إيصالات بين الشركات",
+  accountingIcEmpty: "لا إيصالات",
+  accountingIcVoucherNo: "رقم الإيصال",
+  accountingIcCounterparty: "الشركة المقابلة",
+  accountingIcCorrelationKey: "مفتاح الارتباط",
+  accountingIcAmount: "المبلغ",
+  accountingIcAmountBase: "المبلغ بالأساس",
+  accountingIcCreate: "إنشاء إيصال",
+  accountingIcEntryDate: "تاريخ القيد",
+  accountingIcRate: "سعر الصرف",
+  accountingIcCreated: "أُنشئ الإيصال بين الشركات",
+  accountingIcTradeHeading: "صندوق الطرف المقابل — روابط التجارة",
+  accountingIcSide: "الجانب",
+  accountingIcSideSelling: "البائع",
+  accountingIcSideBuying: "المشتري",
+  accountingIcQuantity: "الكمية",
+  accountingIcPrice: "السعر",
+  accountingIcSoRef: "أمر البيع",
+  accountingIcPoRef: "أمر الشراء",
+  accountingIcPropose: "اقتراح زوج تجارة",
+  accountingIcSoId: "معرّف أمر البيع (UUID)",
+  accountingIcNote: "ملاحظة",
+  accountingIcMatch: "مطابقة",
+  accountingIcMatchHint: "قواعد التسامح بيانات المستأجر نفسه — الكمية والسعر يقارَنان عبر المستويين",
+  accountingIcInTransit: "في الطريق",
+  accountingIcReceived: "استُلم",
+  accountingIcClearanceHeading: "كشف المقاصة",
+  accountingIcGroup: "المجموعة (UUID)",
+  accountingIcAsOf: "حتى تاريخ",
+  accountingIcLoadClearance: "تحميل الكشف",
+  accountingIcPairs: "أزواج الإيصالات",
+  accountingIcArBase: "المدين بالأساس",
+  accountingIcApBase: "الدائن بالأساس",
+  accountingIcNet: "الصافي",
+  accountingIcEvidence: "أدلة الإقصاء (أزواج أوامر البيع/الشراء)",
+  accountingIcTotals: "الإجماليات",
+  accountingErrIcCounterparty: "الشركة المقابلة ليست في مجموعة توحيد نشطة معك",
+  accountingErrIcG70: "الاقتران مرفوض (قاعدة G-70) — الساقان متناظرتان ومتعاكستان بالإشارة",
+  accountingErrIcLegConflict: "تعارض في ساق الإيصال — راجع حالة القيد المقابل",
+  accountingErrIcUnmapped: "خريطة الحساب/الفرع/الصنف للطرف المقابل غير مهيأة",
+  accountingErrIcTolerance: "تجاوز الفرق حدود التسامح المعرّفة لدى المستأجر",
+  // -- PHASE-053 (W-63 — T-13 + the book picker): the statements board ---------
+  accountingStatementsTitle: "القوائم المالية",
+  accountingStatementsHeading: "قوائم القطاعات والكتب",
+  accountingStatementsSegment: "القطاع",
+  accountingStatementsSegmentAll: "المجمّع (كل القطاعات)",
+  accountingStatementsSegmentValue: "قيمة القطاع",
+  accountingStatementsEmployeeHint: "اختر معرّف موظف نشط من سجل الموظفين",
+  accountingStatementsBook: "الكتاب",
+  accountingStatementsFrom: "من تاريخ",
+  accountingStatementsTo: "إلى تاريخ",
+  accountingStatementsAsOf: "حتى تاريخ (اختياري)",
+  accountingStatementsLoad: "تحميل",
+  accountingStatementsViewPnl: "قائمة الدخل",
+  accountingStatementsViewCashFlow: "التدفقات النقدية (غير مباشرة)",
+  accountingStatementsViewCompare: "مقارنة الفترات",
+  accountingStatementsPriorFrom: "الفترة السابقة من",
+  accountingStatementsPriorTo: "الفترة السابقة إلى",
+  accountingStatementsRevenue: "الإيرادات",
+  accountingStatementsContra: "مطروحات الإيرادات",
+  accountingStatementsNetRevenue: "صافي الإيرادات",
+  accountingStatementsCogs: "تكلفة المبيعات",
+  accountingStatementsGrossProfit: "الربح الإجمالي",
+  accountingStatementsExpenses: "المصروفات",
+  accountingStatementsExpenseTotal: "إجمالي المصروفات",
+  accountingStatementsNetIncome: "صافي الربح",
+  accountingStatementsYtd: "من بداية السنة",
+  accountingStatementsOperating: "التشغيلية",
+  accountingStatementsInvesting: "الاستثمارية",
+  accountingStatementsFinancing: "التمويلية",
+  accountingStatementsOther: "أخرى",
+  accountingStatementsComputedChange: "التغير المحسوب",
+  accountingStatementsActualCashDelta: "التغير الفعلي للنقد",
+  accountingStatementsDifference: "الفرق",
+  accountingStatementsCurrent: "الفترة الحالية",
+  accountingStatementsPrior: "الفترة السابقة",
+  accountingStatementsDelta: "الانحراف",
+  accountingStatementsTotals: "الإجماليات",
+  accountingStatementsEmpty: "لا سطور — عدّل النافذة أو القطاع",
+  accountingErrSegmentClause: "بند القطاع غير صالح — البعد أو القيمة غير مسجلين أو البعد معطّل",
   accountingYearsTitle: "السنوات المالية",
   accountingCreateYear: "إنشاء سنة مالية",
   accountingYearName: "اسم السنة",
@@ -17056,6 +17366,161 @@ const en: Dictionary = {
   accountingErrClosingState: "The close plan's state refuses this action",
   accountingErrClosingVerify: "The reconciliation is not green as-of the period end — fix the diff or waive with the documented reason",
   accountingErrClosingWaiveReason: "A waive reason is required — never a silent pass",
+  // -- PHASE-053 (W-63 — T-13): the dimensions admin board ---------------------
+  accountingDimensionsTitle: "Analytic dimensions",
+  accountingDimensionsHeading: "Dimension definitions register",
+  accountingDimensionsEmpty: "No dimension definitions yet",
+  accountingDimensionsCode: "Code",
+  accountingDimensionsName: "Name (EN)",
+  accountingDimensionsNameAr: "Name (AR)",
+  accountingDimensionsKind: "Kind",
+  accountingDimensionsKindHot: "Hot column",
+  accountingDimensionsKindBag: "Flexible bag",
+  accountingDimensionsHotSlot: "Hot slot",
+  accountingDimensionsSlotDepartment: "Department",
+  accountingDimensionsSlotRegion: "Region",
+  accountingDimensionsSlotChannel: "Channel",
+  accountingDimensionsSlotEmployee: "Employee",
+  accountingDimensionsValues: "Registered values",
+  accountingDimensionsValuesEmpty: "No registered values",
+  accountingDimensionsValueCode: "Value code",
+  accountingDimensionsValueName: "Value name (EN)",
+  accountingDimensionsValueNameAr: "Value name (AR)",
+  accountingDimensionsAddValue: "Add value",
+  accountingDimensionsRemoveValue: "Remove",
+  accountingDimensionsCodeHint: "Lowercase letters and underscores only (e.g. channel)",
+  accountingDimensionsEmployeeLaw: "The EMPLOYEE slot's values live in the employees registry — no tenant-defined values list",
+  accountingDimensionsAdd: "Add dimension",
+  accountingDimensionsEdit: "Edit dimension",
+  accountingDimensionsDeactivate: "Deactivate",
+  accountingDimensionsReactivate: "Reactivate",
+  accountingDimensionsCreated: "Dimension definition created",
+  accountingDimensionsUpdated: "Dimension definition updated",
+  accountingDimensionsVersion: "Version",
+  accountingDimensionsAccountsHeading: "Per-account required dimensions (INV-038)",
+  accountingDimensionsAccount: "Account",
+  accountingDimensionsRequired: "Required dimensions",
+  accountingDimensionsRequiredHint: "The posting engine refuses any line on this account missing one of the selected dimensions",
+  accountingDimensionsRequiredSaved: "The account's required dimensions saved",
+  accountingErrDimensionShape: "The definition's shape is invalid — check the code, the names, the kind and the hot slot",
+  // -- PHASE-053 (W-63 — T-13): the partner-netting board ----------------------
+  accountingNettingTitle: "Partner netting",
+  accountingNettingHeading: "Netting documents",
+  accountingNettingEmpty: "No netting documents",
+  accountingNettingPickPartner: "Pick the dual-role partner",
+  accountingNettingPartnerInput: "Partner id (UUID)",
+  accountingNettingLoadPartner: "Load open items",
+  accountingNettingOpenItems: "Open items",
+  accountingNettingArItems: "AR items",
+  accountingNettingApItems: "AP items",
+  accountingNettingSource: "Source",
+  accountingNettingOpenAmount: "Open amount",
+  accountingNettingCarriedBase: "Carried base",
+  accountingNettingApplied: "Previously applied",
+  accountingNettingRemaining: "Remaining",
+  accountingNettingLastEntry: "Last entry",
+  accountingNettingDocuments: "Documents",
+  accountingNettingDocNo: "Document no.",
+  accountingNettingArApplied: "AR applied total",
+  accountingNettingApApplied: "AP applied total",
+  accountingNettingCreate: "Create netting document",
+  accountingNettingEntryDate: "Entry date",
+  accountingNettingPairs: "Application pairs",
+  accountingNettingAddPair: "Add pair",
+  accountingNettingArItem: "AR item",
+  accountingNettingApItem: "AP item",
+  accountingNettingAppliedAmount: "Applied amount",
+  accountingNettingRemovePair: "Remove pair",
+  accountingNettingDetail: "Document detail",
+  accountingNettingApplications: "Application lines",
+  accountingNettingJournal: "Posted journal",
+  accountingNettingCreated: "Netting document created",
+  accountingErrNettingPartner: "Netting is for dual-role partners only (customer and supplier together)",
+  accountingErrNettingPairing: "The application pair is invalid — every pair applies an AR item and an AP item together",
+  accountingErrNettingOverApplication: "The applied amount exceeds the item's available figure",
+  accountingErrNettingG69: "The application total does not balance on both sides (G-69)",
+  // -- PHASE-053 (W-63 — T-13): the intercompany board -------------------------
+  accountingIcTitle: "Intercompany",
+  accountingIcVouchersHeading: "Intercompany vouchers",
+  accountingIcEmpty: "No vouchers",
+  accountingIcVoucherNo: "Voucher no.",
+  accountingIcCounterparty: "Counterparty",
+  accountingIcCorrelationKey: "Correlation key",
+  accountingIcAmount: "Amount",
+  accountingIcAmountBase: "Base amount",
+  accountingIcCreate: "Create voucher",
+  accountingIcEntryDate: "Entry date",
+  accountingIcRate: "Exchange rate",
+  accountingIcCreated: "Intercompany voucher created",
+  accountingIcTradeHeading: "Counterparty inbox — trade links",
+  accountingIcSide: "Side",
+  accountingIcSideSelling: "Selling",
+  accountingIcSideBuying: "Buying",
+  accountingIcQuantity: "Quantity",
+  accountingIcPrice: "Price",
+  accountingIcSoRef: "Sales order",
+  accountingIcPoRef: "Purchase order",
+  accountingIcPropose: "Propose trade pair",
+  accountingIcSoId: "Sales order id (UUID)",
+  accountingIcNote: "Note",
+  accountingIcMatch: "Match",
+  accountingIcMatchHint: "The tolerance rules are the tenant's own DATA — quantity and price compared across the two planes",
+  accountingIcInTransit: "In transit",
+  accountingIcReceived: "Received",
+  accountingIcClearanceHeading: "Clearance statement",
+  accountingIcGroup: "Group (UUID)",
+  accountingIcAsOf: "As of",
+  accountingIcLoadClearance: "Load statement",
+  accountingIcPairs: "Voucher pairs",
+  accountingIcArBase: "AR base",
+  accountingIcApBase: "AP base",
+  accountingIcNet: "Net",
+  accountingIcEvidence: "Elimination evidence (SO/PO pairs)",
+  accountingIcTotals: "Totals",
+  accountingErrIcCounterparty: "The counterparty is not in an active consolidation group with you",
+  accountingErrIcG70: "The pairing is refused (G-70) — the two legs must be mirrored and sign-inverted",
+  accountingErrIcLegConflict: "A voucher leg conflict — check the counterpart journal's state",
+  accountingErrIcUnmapped: "The counterparty's account/branch/item mapping is not configured",
+  accountingErrIcTolerance: "The difference exceeded the tenant's tolerance limits",
+  // -- PHASE-053 (W-63 — T-13 + the book picker): the statements board ---------
+  accountingStatementsTitle: "Financial statements",
+  accountingStatementsHeading: "Segment & book statements",
+  accountingStatementsSegment: "Segment",
+  accountingStatementsSegmentAll: "Consolidated (all segments)",
+  accountingStatementsSegmentValue: "Segment value",
+  accountingStatementsEmployeeHint: "Enter an ACTIVE employee id from the employees registry",
+  accountingStatementsBook: "Book",
+  accountingStatementsFrom: "From date",
+  accountingStatementsTo: "To date",
+  accountingStatementsAsOf: "As of (optional)",
+  accountingStatementsLoad: "Load",
+  accountingStatementsViewPnl: "Income statement",
+  accountingStatementsViewCashFlow: "Cash flow (indirect)",
+  accountingStatementsViewCompare: "Period comparison",
+  accountingStatementsPriorFrom: "Prior period from",
+  accountingStatementsPriorTo: "Prior period to",
+  accountingStatementsRevenue: "Revenue",
+  accountingStatementsContra: "Revenue deductions",
+  accountingStatementsNetRevenue: "Net revenue",
+  accountingStatementsCogs: "Cost of sales",
+  accountingStatementsGrossProfit: "Gross profit",
+  accountingStatementsExpenses: "Expenses",
+  accountingStatementsExpenseTotal: "Total expenses",
+  accountingStatementsNetIncome: "Net income",
+  accountingStatementsYtd: "Year to date",
+  accountingStatementsOperating: "Operating",
+  accountingStatementsInvesting: "Investing",
+  accountingStatementsFinancing: "Financing",
+  accountingStatementsOther: "Other",
+  accountingStatementsComputedChange: "Computed change",
+  accountingStatementsActualCashDelta: "Actual cash delta",
+  accountingStatementsDifference: "Difference",
+  accountingStatementsCurrent: "Current period",
+  accountingStatementsPrior: "Prior period",
+  accountingStatementsDelta: "Variance",
+  accountingStatementsTotals: "Totals",
+  accountingStatementsEmpty: "No lines — adjust the window or the segment",
+  accountingErrSegmentClause: "The segment clause is invalid — the dimension or value is not registered, or the dimension is inactive",
   accountingYearsTitle: "Fiscal years",
   accountingCreateYear: "Create fiscal year",
   accountingYearName: "Year name",

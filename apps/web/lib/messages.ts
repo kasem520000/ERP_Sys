@@ -516,6 +516,57 @@ export function localizedAccountingError(
       return d.accountingErrClosingVerify;
     case "CLOSING_WAIVE_REASON_REQUIRED":
       return d.accountingErrClosingWaiveReason;
+    // -- PHASE-053 (W-63 — T-13): the dimensions admin's typed codes
+    // (the register's own refusals — every code names its law).
+    case "DIMENSION_DEFINITION_NOT_FOUND":
+      return d.errorsNotFound;
+    // -- PHASE-053 (W-63 — T-13): the netting board's typed codes (the
+    // G-69 family — the pairing/over-application refusals + the
+    // lifecycle conflicts; the 404s ride the A7-parity class).
+    case "NETTING_NOT_FOUND":
+      return d.errorsNotFound;
+    case "NETTING_STATE_INVALID":
+    case "NETTING_PERIOD_CLOSED":
+      return d.accountingErrState;
+    case "NETTING_PARTNER_NOT_DUAL_ROLE":
+      return d.accountingErrNettingPartner;
+    case "NETTING_PAIRING_INVALID":
+    case "NETTING_ITEM_UNKNOWN":
+      return d.accountingErrNettingPairing;
+    case "NETTING_OVER_APPLICATION":
+      return d.accountingErrNettingOverApplication;
+    case "NETTING_G69_REFUSED":
+      return d.accountingErrNettingG69;
+    // -- PHASE-053 (W-63 — T-13): the intercompany board's typed codes
+    // (the G-70 family — the pairing refusals + the cross-tenant guards
+    // + the trade matching's tolerance law).
+    case "IC_VOUCHER_NOT_FOUND":
+    case "IC_TRADE_LINK_NOT_FOUND":
+    case "SALES_ORDER_NOT_FOUND":
+    case "ITEM_NOT_FOUND":
+      return d.errorsNotFound;
+    case "IC_VOUCHER_STATE_INVALID":
+    case "IC_TRADE_STATE_INVALID":
+      return d.accountingErrState;
+    case "IC_COUNTERPARTY_NOT_GROUPED":
+      return d.accountingErrIcCounterparty;
+    case "IC_G70_REFUSED":
+      return d.accountingErrIcG70;
+    case "IC_LEG_CONFLICT":
+      return d.accountingErrIcLegConflict;
+    case "IC_ITEM_UNMAPPED":
+    case "IC_PARTNER_UNMAPPED":
+    case "IC_BRANCH_UNMAPPED":
+    case "IC_CHARGE_ACCOUNT_UNMAPPED":
+      return d.accountingErrIcUnmapped;
+    case "IC_MATCH_TOLERANCE_EXCEEDED":
+      return d.accountingErrIcTolerance;
+    // -- PHASE-053 (W-63 — T-13): the statements board's typed codes
+    // (the segment clause resolution's own refusals).
+    case "SEGMENT_DIMENSION_UNKNOWN":
+    case "SEGMENT_DIMENSION_INACTIVE":
+    case "SEGMENT_VALUE_UNKNOWN":
+      return d.accountingErrSegmentClause;
     default:
       return error.message !== "" ? error.message : d.errorsGeneric;
   }

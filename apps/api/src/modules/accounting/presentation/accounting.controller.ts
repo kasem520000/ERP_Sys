@@ -694,7 +694,10 @@ export class AccountingController {
   @Get("dimensions")
   @RequirePermissions("accounting.dimensions.manage")
   async listDimensionDefinitions(): Promise<unknown> {
-    return envelope(await this.dimensions.list());
+    // PHASE-053 (W-63 — T-13): the admin's bilingual read face (the names
+    // + the optimistic version — the W-55 picker precedent's own class;
+    // the fold's name-free registry shape stays the engine's input).
+    return envelope(await this.dimensions.listViews());
   }
 
   @Post("dimensions")
@@ -743,7 +746,7 @@ export class AccountingController {
       status: input.status,
       version: input.version,
     });
-    return envelope(await this.dimensions.get(id));
+    return envelope(await this.dimensions.listView(id));
   }
 
   /** The INV-038 configuration surface: an account's required_dimensions

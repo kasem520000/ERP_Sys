@@ -118,6 +118,25 @@ export class DimensionDefinitionsService {
     return found;
   }
 
+  /**
+   * PHASE-053 (W-63 — T-13): the dimensions ADMIN's bilingual read face —
+   * the names + the optimistic version beside the registry shape (the
+   * W-55 picker precedent: a PRESENTATION read, its shape its own; the
+   * fold's name-free DimensionDefinition stays the posting engine's own
+   * input, untouched).
+   */
+  async listView(id: string) {
+    const found = await dimensionStore.findDimensionDefinitionViewById(id);
+    if (found === undefined) {
+      throw new DimensionDefinitionNotFoundError(id);
+    }
+    return found;
+  }
+
+  async listViews() {
+    return dimensionStore.listDimensionDefinitionViews();
+  }
+
   async create(
     actorId: string | null,
     input: {

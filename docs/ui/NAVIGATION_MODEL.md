@@ -297,20 +297,26 @@ detail surface's register, order 26 on the whole-module `trade` flag +
 ### 1.13 PHASE-053 registry additions (Blueprint v3.0 — Accounting Depth & Treasury, the web plane W-63)
 
 The accounting-depth & treasury surfaces (CR-23; the D-18 web plane):
-the closing checklist console is the FIRST increment (T-12's own web
-half) — the remaining screens (the dimensions admin · the netting UI ·
-the intercompany voucher UI · the segment/book pickers · the forecasts
-· the position · the guarantees · the vaults) join this section with
-their steps. Same resolution rule as every item —
-`entitlement(featureKey)` AND `permission(user, branch)`; the
-permission rides the W-52-seeded period close/compare plane's own key
-(the 0142 §1 grants — zero new keys, the drift stays 380 = 380).
-Mirrors `packages/contracts/src/navigation.ts` (order 45 within the
+the closing checklist console was the FIRST increment (T-12's own web
+half); the T-13 accounting boards join at step 2 — the dimensions
+admin · the netting UI · the intercompany voucher UI (with the
+counterparty inbox) · the financial-statements board (the segment
+picker + the book picker). The remaining screens (the forecasts · the
+position · the guarantees · the vaults) join this section with their
+steps. Same resolution rule as every item —
+`entitlement(featureKey)` AND `permission(user, branch)`; every
+permission rides the W-52-seeded plane's own keys (the 0142 §1 grants
+— zero new keys, the drift stays 380 = 380). Mirrors
+`packages/contracts/src/navigation.ts` (orders 45–49 within the
 accounting group).
 
 | id | Group | Label (AR / EN) | featureKey | permission | archetype |
 |----|-------|-----------------|------------|------------|-----------|
 | `accounting.closing` | 6 المحاسبة | إغلاق الفترات / Period close | `accounting.fiscal_calendar` | `accounting.periods.compare` | List + Search (§2) — route `/accounting/closing`, order 45: THE CLOSING CHECKLIST CONSOLE (PP-09) — the tenant's own persisted close plan per period (the LIVE overlay through the same latest-run read the PC-04 lock gate uses), the verify/waive acts (the reason MANDATORY), THE CLOSE ACT (the ladder + the live PC-04 gate + the drive through the standing machinery), and the group-close orchestration board (A-04 — the advisory read, the readiness chips per step) |
+| `accounting.dimensions` | 6 المحاسبة | الأبعاد التحليلية / Analytic dimensions | `accounting.dimensions` | `accounting.dimensions.manage` | Create-Edit (§2) — route `/accounting/dimensions`, order 46: THE DIMENSION ADMIN (A-01/D-05) — the definitions register (the HOT/BAG XOR law, the EMPLOYEE slot's employees-registry value source, the audited-configuration lifecycle) + THE INV-038 CONFIGURATION SURFACE (the per-account required-dimensions the posting engine enforces at its 6c verification) |
+| `accounting.netting` | 6 المحاسبة | مقاصة الذمم / Partner netting | `accounting.netting` | `accounting.netting.manage` | Transaction-Entry (§3) — route `/accounting/netting`, order 47: THE NETTING DOCUMENT UI (A-09/D-08, G-69) — the dual-role partner's AR/AP open items (the subledger's own grouping + the register's remaining), the pairs builder, and the approval-gated lifecycle (submit → approve → the paired posting) |
+| `accounting.intercompany` | 6 المحاسبة | الحسابات بين الشركات / Intercompany | `accounting.intercompany` | `accounting.intercompany.manage` | Transaction-Entry (§3) — route `/accounting/intercompany`, order 48: THE IC BOARD (A-10/D-09/D-15, G-70) — the paired per-tenant vouchers (zero cross-tenant writes), THE COUNTERPARTY INBOX (the trade links: propose → match → in-transit → received — the acting tenant's own tolerance DATA), and THE CLEARANCE STATEMENT (كشف المقاصة) |
+| `accounting.statements` | 6 المحاسبة | القوائم المالية / Financial statements | `accounting.dualbook` | `accounting.journal_entries.view` | List + Search (§2) — route `/accounting/statements`, order 49: THE STATEMENTS BOARD (A-06/A-07/PP-05/R-02, the ruling (د)) — THE SEGMENT REPORT PICKER + THE BOOK PICKER (IFRS the default — the NULL tag IS the IFRS pillar; ZAKAT = the base + the tenant-authored reconciling entries) over the segment P&L · the indirect cash-flow (INV-019 tie) · the one-click period compare |
 
 ## 2. Navigation registry (data model, normative)
 

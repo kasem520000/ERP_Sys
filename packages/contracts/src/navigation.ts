@@ -826,6 +826,76 @@ export const NAV_ITEMS: readonly NavItem[] = [
     archetype: "list-search",
     order: 45,
   },
+  // PHASE-053 (W-63 — T-13): the analytic-dimensions admin — the
+  // definitions register (the HOT/BAG XOR law, the EMPLOYEE slot's
+  // employees-registry value source) + the INV-038 configuration
+  // surface (the per-account required-dimensions the posting engine
+  // enforces at 6c). The flag/permission are the W-52-seeded plane's
+  // own pair (accounting.dimensions / accounting.dimensions.manage).
+  {
+    id: "accounting.dimensions",
+    parentGroup: "accounting",
+    label: { ar: "الأبعاد التحليلية", en: "Analytic dimensions" },
+    icon: "shapes",
+    route: "/accounting/dimensions",
+    featureKey: "accounting.dimensions",
+    permission: "accounting.dimensions.manage",
+    branchScoped: false,
+    archetype: "create-edit",
+    order: 46,
+  },
+  // PHASE-053 (W-63 — T-13): the partner-netting document UI — the
+  // dual-role partner's AR/AP open items (the subledger's own grouping
+  // + the register's remaining), the pairs builder (the G-69 zero-sum
+  // header figures) and the approval-gated lifecycle (submit → approve
+  // → the paired posting).
+  {
+    id: "accounting.netting",
+    parentGroup: "accounting",
+    label: { ar: "مقاصة الذمم", en: "Partner netting" },
+    icon: "arrow-left-right",
+    route: "/accounting/netting",
+    featureKey: "accounting.netting",
+    permission: "accounting.netting.manage",
+    branchScoped: false,
+    archetype: "transaction-entry",
+    order: 47,
+  },
+  // PHASE-053 (W-63 — T-13): the intercompany voucher UI — the paired
+  // per-tenant vouchers (G-70 — mirrored and sign-inverted, zero
+  // cross-tenant writes) + the counterparty inbox (the trade links:
+  // propose → match (the tenant's own tolerance DATA) → in-transit →
+  // received) + the clearance statement (كشف المقاصة).
+  {
+    id: "accounting.intercompany",
+    parentGroup: "accounting",
+    label: { ar: "الحسابات بين الشركات", en: "Intercompany" },
+    icon: "git-compare-arrows",
+    route: "/accounting/intercompany",
+    featureKey: "accounting.intercompany",
+    permission: "accounting.intercompany.manage",
+    branchScoped: false,
+    archetype: "transaction-entry",
+    order: 48,
+  },
+  // PHASE-053 (W-63 — T-13 + the book picker): the financial-statements
+  // board — the segment picker (the ACTIVE dimensions with their
+  // registered values; the consolidated default) + the book picker
+  // (IFRS the default base — the NULL tag IS the IFRS pillar; ZAKAT =
+  // base + the tenant-authored reconciling entries) over the segment
+  // P&L · the indirect cash-flow · the one-click period compare.
+  {
+    id: "accounting.statements",
+    parentGroup: "accounting",
+    label: { ar: "القوائم المالية", en: "Financial statements" },
+    icon: "bar-chart",
+    route: "/accounting/statements",
+    featureKey: "accounting.dualbook",
+    permission: "accounting.journal_entries.view",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 49,
+  },
   {
     id: "accounting.approvals",
     parentGroup: "accounting",

@@ -96,6 +96,66 @@ export async function findDimensionDefinitionById(
   return row === undefined ? undefined : { ...mapDefinition(row), id: row.id };
 }
 
+/**
+ * PHASE-053 (W-63 — T-13): the dimensions ADMIN's own presentation read —
+ * the bilingual names + the optimistic version beside the fold's registry
+ * shape (the W-55 picker precedent verbatim: the domain's
+ * DimensionDefinition deliberately stays name-free; a PRESENTATION read,
+ * its shape its own). The CRUD list/get routes serve this face.
+ */
+export interface DimensionDefinitionView {
+  id: string;
+  code: string;
+  name: string;
+  nameAr: string;
+  kind: "HOT" | "BAG";
+  hotSlot: string | null;
+  values: DimensionValue[];
+  status: "ACTIVE" | "INACTIVE";
+  version: number;
+}
+
+interface DimensionDefinitionViewSqlRow extends Omit<DimensionDefinitionView, "kind" | "status" | "values"> {
+  kind: string;
+  status: string;
+  values: unknown;
+}
+
+function mapDefinitionView(row: DimensionDefinitionViewSqlRow): DimensionDefinitionView {
+  return {
+    id: row.id,
+    code: row.code,
+    name: row.name,
+    nameAr: row.nameAr,
+    kind: row.kind === "BAG" ? "BAG" : "HOT",
+    hotSlot: row.hotSlot ?? null,
+    values: mapValues(row.values),
+    status: row.status === "INACTIVE" ? "INACTIVE" : "ACTIVE",
+    version: row.version,
+  };
+}
+
+export async function listDimensionDefinitionViews(): Promise<DimensionDefinitionView[]> {
+  const rows = await tenantTx().execute(sql`
+    SELECT id, code, name, name_ar AS "nameAr", kind,
+           hot_slot AS "hotSlot", "values", status, version
+    FROM analytic_dimension_definitions ORDER BY code
+  `);
+  return (rows.rows as unknown as DimensionDefinitionViewSqlRow[]).map(mapDefinitionView);
+}
+
+export async function findDimensionDefinitionViewById(
+  id: string,
+): Promise<DimensionDefinitionView | undefined> {
+  const rows = await tenantTx().execute(sql`
+    SELECT id, code, name, name_ar AS "nameAr", kind,
+           hot_slot AS "hotSlot", "values", status, version
+    FROM analytic_dimension_definitions WHERE id = ${id} LIMIT 1
+  `);
+  const row = (rows.rows as unknown as DimensionDefinitionViewSqlRow[])[0];
+  return row === undefined ? undefined : mapDefinitionView(row);
+}
+
 /** The values rows' sqlb binding (a JSON.stringify'd jsonb literal). */
 function valuesLiteral(values: readonly DimensionValue[]): string {
   return JSON.stringify(values);

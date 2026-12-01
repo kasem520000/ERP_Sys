@@ -1,0 +1,65 @@
+
+ RUN  v3.2.7 /home/z/my-project/ERP_Sys_clone/apps/web
+
+ ✓ components/__tests__/hr-performance-board.test.tsx (8 tests) 783ms
+ ✓ components/__tests__/hr-recruitment-board.test.tsx (7 tests) 794ms
+ ✓ components/__tests__/workflow-definitions-board.test.tsx (5 tests) 736ms
+   ✓ PHASE-052 W-48 — the chain editor (the form-first law) > (b) THE ORDERING LAW — the up/down buttons rewrite the array and the update posts the contiguous 1-based ladder in the new order  391ms
+ ✓ components/__tests__/hr-org-board.test.tsx (8 tests) 663ms
+ ✓ components/__tests__/hr-training-board.test.tsx (5 tests) 565ms
+   ✓ PHASE-047 W-5 T-13 — the training board > the completion patch posts the exact shape (status + attendance + completion + result)  310ms
+ ✓ components/__tests__/projects-contracting-board.test.tsx (11 tests) 513ms
+ ✓ components/__tests__/assets-maintenance-board.test.tsx (8 tests) 488ms
+ ✓ components/__tests__/quality-ncr-board.test.tsx (5 tests) 438ms
+ ✓ components/__tests__/quality-complaints-board.test.tsx (4 tests) 426ms
+ ✓ components/__tests__/trade-customs-board.test.tsx (4 tests) 400ms
+ ✓ components/__tests__/statutory-profiles-board.test.tsx (5 tests) 412ms
+ ✓ components/__tests__/assets-meters-board.test.tsx (5 tests) 432ms
+ ✓ components/__tests__/trade-shipments-board.test.tsx (4 tests) 397ms
+ ✓ components/__tests__/eosb-board.test.tsx (5 tests) 389ms
+ ✓ components/__tests__/quality-calibration-board.test.tsx (4 tests) 412ms
+ ✓ components/__tests__/quality-spc-board.test.tsx (4 tests) 330ms
+ ✓ components/__tests__/assets-transfers-board.test.tsx (5 tests) 332ms
+ ✓ components/__tests__/trade-certificates-board.test.tsx (4 tests) 319ms
+ ✓ components/__tests__/trade-lc-board.test.tsx (4 tests) 336ms
+ ✓ components/__tests__/accounting-netting-board.test.tsx (3 tests) 292ms
+ ✓ components/__tests__/quality-coa-board.test.tsx (3 tests) 282ms
+ ✓ components/__tests__/workflow-inbox-board.test.tsx (5 tests) 294ms
+ ✓ components/__tests__/quality-capa-board.test.tsx (4 tests) 288ms
+ ✓ components/__tests__/accounting-dimensions-admin.test.tsx (4 tests) 280ms
+ ✓ components/__tests__/projects-wbs-board.test.tsx (7 tests) 276ms
+ ✓ components/__tests__/accounting-closing-console.test.tsx (5 tests) 278ms
+ ✓ components/__tests__/trade-drawbacks-board.test.tsx (4 tests) 292ms
+ ✓ components/__tests__/accounting-intercompany-board.test.tsx (4 tests) 326ms
+ ✓ components/__tests__/trade-incoterms-board.test.tsx (4 tests) 254ms
+ ✓ components/__tests__/purchasing-orders-chain.test.tsx (3 tests) 216ms
+ ✓ components/__tests__/accounting-statements-board.test.tsx (5 tests) 264ms
+ ✓ components/__tests__/atp-promise-point.test.tsx (4 tests) 209ms
+ ✓ components/__tests__/projects-fieldservice-board.test.tsx (7 tests) 215ms
+ ✓ components/__tests__/incoterm-selector.test.tsx (5 tests) 207ms
+ ✓ components/__tests__/assets-scan-surface.test.tsx (3 tests) 164ms
+ ✓ components/__tests__/workflow-timeline.test.tsx (4 tests) 152ms
+ ✓ components/__tests__/workflow-act-surface.test.tsx (4 tests) 143ms
+ ✓ components/offline/__tests__/offline-components.test.tsx (19 tests) 143ms
+ ✓ components/__tests__/employee-talent-360.test.tsx (7 tests) 119ms
+ ✓ components/__tests__/duty-suspended-banner.test.tsx (4 tests) 60ms
+ ✓ components/__tests__/batch-hold-banner.test.tsx (3 tests) 57ms
+ ✓ lib/shell/__tests__/sync-mirror.test.ts (14 tests) 43ms
+ ✓ lib/shell/__tests__/bridge.test.tsx (13 tests) 38ms
+ ✓ lib/shell/__tests__/store-client.test.ts (20 tests) 26ms
+ ✓ lib/__tests__/trade-certificate-print.test.ts (4 tests) 15ms
+ ✓ lib/__tests__/assets-print.test.ts (3 tests) 16ms
+ ✓ lib/__tests__/coa-print.test.ts (3 tests) 14ms
+ ✓ __tests__/local-schema-parity.test.ts (7 tests) 5ms
+ ✓ components/__tests__/trade-nav-rows.test.tsx (3 tests) 4ms
+ ✓ components/__tests__/accounting-w63-nav-rows.test.tsx (8 tests) 4ms
+ ✓ components/__tests__/quality-nav-rows.test.tsx (3 tests) 4ms
+ ✓ components/__tests__/workflow-nav-rows.test.tsx (4 tests) 3ms
+ ✓ components/__tests__/accounting-closing-nav-rows.test.tsx (2 tests) 3ms
+
+ Test Files  53 passed (53)
+      Tests  300 passed (300)
+   Start at  05:42:42
+   Duration  55.51s (transform 2.11s, setup 0ms, collect 17.88s, tests 14.15s, environment 14.51s, prepare 2.76s)
+
+EXIT=0

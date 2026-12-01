@@ -1,0 +1,5 @@
+
+> @erp/web@0.1.0 typecheck /home/z/my-project/ERP_Sys_clone/apps/web
+> tsc --noEmit -p tsconfig.json
+
+EXIT=0

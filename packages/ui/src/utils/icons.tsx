@@ -93,6 +93,8 @@ import {
   MapPin,
   Route,
   CalendarCheck,
+  Shapes,
+  GitCompareArrows,
 } from "lucide-react";
 
 import { cn } from "./cn";
@@ -239,6 +241,11 @@ export const ICON_REGISTRY = {
   "map-pin": MapPin,
   "route": Route,
   "calendar-check": CalendarCheck,
+  // PHASE-053 W-63 (one-line registry review entries — non-directional,
+  // never mirror): the analytic-dimensions admin (four slots + the bag)
+  // and the intercompany counterparty board (the paired arrows).
+  "shapes": Shapes,
+  "git-compare-arrows": GitCompareArrows,
 } as const;
 
 export type IconName = keyof typeof ICON_REGISTRY;

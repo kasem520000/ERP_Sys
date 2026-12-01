@@ -872,6 +872,9 @@ export interface AccountRow {
   isPostable: boolean;
   currencyCode: string | null;
   status: string;
+  /** PHASE-053 (0132): the INV-038 configuration surface — the codes the
+   * posting engine enforces at 6c (the W-63 dimensions admin's own editor). */
+  requiredDimensions?: readonly string[] | null;
 }
 
 /** GET /accounting/purposes → rows (active + superseded mappings). */
@@ -8734,4 +8737,277 @@ export interface GroupCloseStatusView {
     ready: boolean;
     detail: string;
   }>;
+}
+
+// -- PHASE-053 (W-63 — T-13): the accounting boards' own views ------------------
+
+/** GET /accounting/dimensions — the admin's bilingual read face (the
+ * names + the optimistic version beside the registry shape; the W-55
+ * picker precedent — a presentation read, its shape its own). */
+export interface DimensionDefinitionAdminRow {
+  id: string;
+  code: string;
+  name: string;
+  nameAr: string;
+  kind: "HOT" | "BAG";
+  hotSlot: "DEPARTMENT" | "REGION" | "CHANNEL" | "EMPLOYEE" | null;
+  values: ReadonlyArray<{ code: string; name: string; nameAr?: string }>;
+  status: "ACTIVE" | "INACTIVE";
+  version: number;
+}
+
+/** GET /accounting/netting/open-items?partnerId= — the dual-role
+ * partner's AR/AP open items (the subledger's own grouping + the
+ * netting register's remaining — the partial carry's read face). */
+export interface NettingOpenItemRow {
+  sourceType: string;
+  sourceId: string;
+  currencyCode: string;
+  side: "AR" | "AP";
+  carriedBase: string;
+  openAmount: string;
+  lastEntryDate: string;
+  appliedBase: string;
+  remainingBase: string;
+}
+
+/** The netting document header (the G-69 header figures the engine
+ * stamps — arApplied/apApplied, rendered VERBATIM). */
+export interface NettingDocumentRow {
+  id: string;
+  docNo: string;
+  partnerId: string;
+  entryDate: string;
+  fiscalPeriodId: string;
+  currencyCode: string;
+  exchangeRate: string;
+  status: string;
+  arApplied: string;
+  apApplied: string;
+  journalEntryId: string | null;
+  description: string | null;
+  descriptionAr: string | null;
+}
+
+/** One paired application row (side AR or AP against its source
+ * document; appliedBase = the portion's CARRIED base — the X-axis). */
+export interface NettingApplicationRow {
+  id: string;
+  nettingDocId: string;
+  side: "AR" | "AP";
+  sourceType: string;
+  sourceId: string;
+  appliedAmount: string;
+  appliedBase: string;
+  exchangeRate: string;
+  pairKey: string;
+}
+
+/** GET /accounting/netting/documents/:id — the detail read. */
+export interface NettingDocumentView {
+  document: NettingDocumentRow;
+  applications: readonly NettingApplicationRow[];
+}
+
+/** The intercompany voucher header (G-70 — the pair's own face:
+ * amount/amountBase the engine stamps; correlationKey the CAS pair). */
+export interface IcVoucherRow {
+  id: string;
+  voucherNo: string;
+  counterpartyTenantId: string;
+  correlationKey: string;
+  entryDate: string;
+  fiscalPeriodId: string;
+  currencyCode: string;
+  exchangeRate: string;
+  amount: string;
+  amountBase: string;
+  status: string;
+  description: string | null;
+  descriptionAr: string | null;
+}
+
+/** One trade link row — the counterparty inbox's own face (each side
+ * sees its own row; the pair shares the correlation key). */
+export interface IcTradeLinkRow {
+  id: string;
+  correlationKey: string;
+  side: "SELLING" | "BUYING";
+  counterpartyTenantId: string;
+  soId: string | null;
+  poId: string | null;
+  quantity: string;
+  price: string;
+  currencyCode: string;
+  status: string;
+  note: string | null;
+}
+
+/** GET /accounting/intercompany/trade/clearance — كشف المقاصة: per
+ * entity pair the posted AR side netted against the AP side + the
+ * elimination evidence feed (the matched SO↔PO document pairs). */
+export interface IcClearanceView {
+  groupId: string;
+  asOf: string;
+  members: readonly string[];
+  pairs: ReadonlyArray<{
+    correlationKey: string;
+    issuerTenantId: string;
+    counterpartyTenantId: string;
+    apBase: string;
+    arBase: string;
+    net: string;
+  }>;
+  totals: { arBase: string; apBase: string; net: string };
+  eliminationEvidence: ReadonlyArray<{
+    correlationKey: string;
+    sellingTenantId: string;
+    buyingTenantId: string;
+    soId: string | null;
+    poId: string | null;
+    quantity: string;
+    price: string;
+    currencyCode: string;
+    status: string;
+  }>;
+}
+
+/** GET /accounting/statements/segments — THE SEGMENT REPORT PICKER's
+ * data (the ACTIVE definitions with their registered values; the
+ * EMPLOYEE slot's values live in the employees registry — valueSource
+ * declares the source). */
+export interface SegmentPickerDefinition {
+  id: string;
+  code: string;
+  name: string;
+  nameAr: string;
+  kind: "HOT" | "BAG";
+  hotSlot: string | null;
+  valueSource: "REGISTER" | "EMPLOYEES_REGISTRY";
+  values: ReadonlyArray<{ code: string; name: string; nameAr?: string }>;
+}
+
+/** GET /accounting/statements/books — THE BOOK PICKER's data source
+ * (the tenant's two books; IFRS the default — the NULL tag IS the
+ * IFRS pillar, no tenant act needed to see IFRS statements). */
+export interface AccountingBookRow {
+  id: string;
+  code: "IFRS" | "ZAKAT";
+  name: string;
+  nameAr: string;
+  isDefault: boolean;
+  status: string;
+  note: string | null;
+}
+
+/** The segment income statement's own line (the presented figure +
+ * the YTD companion — the engine's own arithmetic, never recomputed). */
+export interface IncomeStatementLineView {
+  accountId: string;
+  code: string;
+  name: string;
+  nameAr: string;
+  purposeKeys: readonly string[];
+  presented: string;
+  ytd: string;
+  isContra?: boolean;
+}
+
+/** GET /accounting/statements/segment-pnl — the segment (or
+ * consolidated) income statement. */
+export interface SegmentIncomeStatementView {
+  revenue: readonly IncomeStatementLineView[];
+  cogs: readonly IncomeStatementLineView[];
+  expenses: readonly IncomeStatementLineView[];
+  totals: {
+    grossRevenue: string;
+    contraTotal: string;
+    netRevenue: string;
+    cogsTotal: string;
+    grossProfit: string;
+    expenseTotal: string;
+    netIncome: string;
+    ytdNetIncome: string;
+  };
+  ytdRevenue: string;
+  ytdNet: string;
+}
+
+/** One indirect-method cash-flow adjustment line. */
+export interface CashFlowLineView {
+  accountId: string;
+  code: string;
+  name: string;
+  nameAr: string;
+  type: string;
+  section: "operating" | "investing" | "financing" | "other";
+  delta: string;
+}
+
+/** GET /accounting/statements/cash-flow — the indirect-method
+ * statement (net income ± the sections, tied to the cash Δ — INV-019). */
+export interface SegmentCashFlowView {
+  netIncome: string;
+  operatingAdjustments: readonly CashFlowLineView[];
+  investingAdjustments: readonly CashFlowLineView[];
+  financingAdjustments: readonly CashFlowLineView[];
+  otherAdjustments: readonly CashFlowLineView[];
+  totals: {
+    netIncome: string;
+    operating: string;
+    investing: string;
+    financing: string;
+    other: string;
+    computedChange: string;
+    actualCashDelta: string;
+    difference: string;
+  };
+}
+
+/** GET /accounting/statements/compare — the one-click period compare:
+ * current + prior + the per-line and per-total variance. */
+export interface PeriodComparisonView {
+  current: SegmentIncomeStatementView;
+  prior: SegmentIncomeStatementView;
+  variance: {
+    totals: {
+      grossRevenue: { current: string; prior: string; delta: string };
+      contraTotal: { current: string; prior: string; delta: string };
+      netRevenue: { current: string; prior: string; delta: string };
+      cogsTotal: { current: string; prior: string; delta: string };
+      grossProfit: { current: string; prior: string; delta: string };
+      expenseTotal: { current: string; prior: string; delta: string };
+      netIncome: { current: string; prior: string; delta: string };
+    };
+    revenue: ReadonlyArray<{
+      accountId: string;
+      code: string;
+      name: string;
+      nameAr: string;
+      purposeKeys: readonly string[];
+      current: string;
+      prior: string;
+      delta: string;
+    }>;
+    cogs: ReadonlyArray<{
+      accountId: string;
+      code: string;
+      name: string;
+      nameAr: string;
+      purposeKeys: readonly string[];
+      current: string;
+      prior: string;
+      delta: string;
+    }>;
+    expenses: ReadonlyArray<{
+      accountId: string;
+      code: string;
+      name: string;
+      nameAr: string;
+      purposeKeys: readonly string[];
+      current: string;
+      prior: string;
+      delta: string;
+    }>;
+  };
 }
