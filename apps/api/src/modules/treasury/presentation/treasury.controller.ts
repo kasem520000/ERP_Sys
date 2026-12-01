@@ -1,4 +1,4 @@
-import { Body, Controller, Get, HttpCode, HttpStatus, Inject, Param, Post, Put, Query, Req } from "@nestjs/common";
+import { Body, Controller, Delete, Get, HttpCode, HttpStatus, Inject, Param, Post, Put, Query, Req } from "@nestjs/common";
 import type { Request } from "express";
 import { z } from "zod";
 
@@ -18,6 +18,8 @@ import { StatementImportService } from "../application/statement-import-service"
 import * as parked from "../parsers/parked-lines";
 import { BankRecService } from "../application/bank-rec-service";
 import { TreasuryReconciliationService } from "../application/treasury-reconciliation-service";
+import { ForecastService, type ManualLineInput } from "../application/forecast-service";
+import { CashPositionService } from "../application/position-service";
 
 /**
  * Treasury routes (PHASE-008 §4; matrix §3.4): every route is permission-
@@ -164,6 +166,43 @@ const matchSchema = z.object({
 
 const cashCheckSchema = z.object({ asOf: DATE });
 
+// PHASE-053 (W-59 — T-09/T-02, A-08/D-11): the forecast family's input
+// schemas (the assembly's three feeds ride the platform's own reads; the
+// manual class + the horizon arrive with the create body).
+const forecastAssembleSchema = z.object({
+  name: z.string().min(1).max(200),
+  nameAr: z.string().min(1).max(200).nullable().optional(),
+  asOf: DATE,
+  horizonEnd: DATE,
+  note: z.string().max(2000).nullable().optional(),
+  manual: z
+    .array(
+      z.object({
+        bucketDate: DATE,
+        direction: z.enum(["INFLOW", "OUTFLOW"]),
+        amount: MONEY,
+        currencyCode: z.string().length(3).optional(),
+        exchangeRate: RATE,
+        note: z.string().max(500).nullable().optional(),
+      }),
+    )
+    .max(500)
+    .optional(),
+});
+
+const forecastManualLineSchema = z.object({
+  bucketDate: DATE,
+  direction: z.enum(["INFLOW", "OUTFLOW"]),
+  amount: MONEY,
+  currencyCode: z.string().length(3).optional(),
+  exchangeRate: RATE,
+  note: z.string().max(500).nullable().optional(),
+});
+
+const forecastListSchema = z.object({
+  status: z.enum(["DRAFT", "FINAL"]).optional(),
+});
+
 @Controller("api/v1/treasury")
 export class TreasuryController {
   constructor(
@@ -179,6 +218,8 @@ export class TreasuryController {
     @Inject(BankRecService) private readonly bankRec: BankRecService,
     @Inject(TreasuryReconciliationService)
     private readonly treasuryReconciliation: TreasuryReconciliationService,
+    @Inject(ForecastService) private readonly forecasts: ForecastService,
+    @Inject(CashPositionService) private readonly positions: CashPositionService,
   ) {}
 
   // -- cash accounts (§2.1) ------------------------------------------------------
@@ -931,5 +972,78 @@ export class TreasuryController {
         checkedBy: identity.userId,
       }),
     );
+  }
+  // -- cash-flow forecasts + the daily position (PHASE-053 W-59 — T-09/T-02, A-08/D-11) ------------
+
+  @Post("forecasts")
+  @RequirePermissions("treasury.forecasts.manage")
+  async assembleForecast(@Req() request: Request, @Body() body: unknown): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const input = forecastAssembleSchema.parse(body);
+    return envelope(
+      await this.forecasts.assemble(identity.userId, {
+        name: input.name,
+        nameAr: input.nameAr ?? null,
+        asOf: input.asOf,
+        horizonEnd: input.horizonEnd,
+        note: input.note ?? null,
+        manual: (input.manual ?? []) as readonly ManualLineInput[],
+      }),
+    );
+  }
+
+  @Get("forecasts")
+  @RequirePermissions("treasury.forecasts.manage")
+  async listForecasts(@Query("status") status?: string): Promise<unknown> {
+    const filter = forecastListSchema.parse({ status });
+    return envelope(await this.forecasts.list(filter));
+  }
+
+  @Get("forecasts/:id")
+  @RequirePermissions("treasury.forecasts.manage")
+  async getForecast(@Param("id") id: string): Promise<unknown> {
+    return envelope(await this.forecasts.get(id));
+  }
+
+  @Post("forecasts/:id/manual-lines")
+  @RequirePermissions("treasury.forecasts.manage")
+  async addForecastManualLine(
+    @Req() request: Request,
+    @Param("id") id: string,
+    @Body() body: unknown,
+  ): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const input = forecastManualLineSchema.parse(body);
+    return envelope(
+      await this.forecasts.addManualLine(identity.userId, id, input as ManualLineInput),
+    );
+  }
+
+  @Post("forecasts/:id/finalize")
+  @RequirePermissions("treasury.forecasts.manage")
+  async finalizeForecast(@Req() request: Request, @Param("id") id: string): Promise<unknown> {
+    const identity = requireIdentity(request);
+    return envelope(await this.forecasts.finalize(identity.userId, id));
+  }
+
+  @Delete("forecasts/:id")
+  @RequirePermissions("treasury.forecasts.manage")
+  async removeForecast(@Req() request: Request, @Param("id") id: string): Promise<unknown> {
+    const identity = requireIdentity(request);
+    await this.forecasts.remove(identity.userId, id);
+    return envelope({ removed: true });
+  }
+
+  @Get("forecasts/:id/variance")
+  @RequirePermissions("treasury.forecasts.manage")
+  async forecastVariance(@Param("id") id: string): Promise<unknown> {
+    return envelope(await this.forecasts.variance(id));
+  }
+
+  @Get("cash-position")
+  @RequirePermissions("treasury.position.view")
+  async cashPosition(@Query("asOf") asOf?: string): Promise<unknown> {
+    const parsed = z.object({ asOf: DATE }).parse({ asOf });
+    return envelope(await this.positions.cashPosition({ asOf: parsed.asOf }));
   }
 }

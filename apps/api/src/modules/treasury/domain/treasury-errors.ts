@@ -252,6 +252,24 @@ export class MovementAlreadyMatchedError extends DomainError {
   }
 }
 
+// -- cash-flow forecasts (PHASE-053 W-59 — T-09, A-08/D-11) -----------------------
+
+export class ForecastNotFoundError extends DomainError {
+  constructor(id: string) {
+    super("FORECAST_NOT_FOUND", `cash-flow forecast ${id} does not exist in this tenant`);
+  }
+}
+export class ForecastStateError extends DomainError {
+  constructor(details: { forecastId: string; reason: string }) {
+    super("FORECAST_STATE_INVALID", details.reason, details);
+  }
+}
+export class ForecastInputInvalidError extends DomainError {
+  constructor(message: string) {
+    super("FORECAST_INPUT_INVALID", message);
+  }
+}
+
 export const TREASURY_NOT_FOUND_ERRORS: readonly (new (...args: never[]) => DomainError)[] = [
   CashAccountNotFoundError,
   ReceiptNotFoundError,
@@ -264,4 +282,5 @@ export const TREASURY_NOT_FOUND_ERRORS: readonly (new (...args: never[]) => Doma
   StatementNotFoundError,
   StatementLineNotFoundError,
   MovementNotFoundError,
+  ForecastNotFoundError,
 ];

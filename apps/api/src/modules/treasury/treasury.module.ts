@@ -15,6 +15,8 @@ import { StatementImportService } from "./application/statement-import-service";
 import { BankRecService } from "./application/bank-rec-service";
 import { TreasuryReconciliationService } from "./application/treasury-reconciliation-service";
 import { SettlementCore } from "./application/fx-settlement";
+import { ForecastService } from "./application/forecast-service";
+import { CashPositionService } from "./application/position-service";
 import { TreasuryController } from "./presentation/treasury.controller";
 
 /**
@@ -48,6 +50,10 @@ import { TreasuryController } from "./presentation/treasury.controller";
     StatementImportService,
     BankRecService,
     TreasuryReconciliationService,
+    // PHASE-053 (W-59 — T-09/T-02, A-08/D-11): the cash-flow forecast
+    // assembly (the three feeds) + the daily cash-position drill-down.
+    ForecastService,
+    CashPositionService,
   ],
   exports: [
     AccountService,

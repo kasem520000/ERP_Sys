@@ -6517,6 +6517,52 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/workflow/definitions/:id",
     permission: "workflow.definitions.manage",
   },
+  // PHASE-053 (W-59 — T-09/T-02, dated 2026-12-03): the cash-flow
+  // forecast family (the assembly + the manual lines + the FINAL freeze +
+  // the variance read — seven routes on the W-52-seeded
+  // treasury.forecasts.manage key) + THE DAILY CASH-POSITION drill-down
+  // (one route on treasury.position.view — the 0142 §1 grants; zero new
+  // keys, the drift stays 380 = 380; ROUTE_PERMISSIONS 1,270 -> 1,278).
+  {
+    method: "POST",
+    path: "/api/v1/treasury/forecasts",
+    permission: "treasury.forecasts.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/treasury/forecasts",
+    permission: "treasury.forecasts.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/treasury/forecasts/:id",
+    permission: "treasury.forecasts.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/treasury/forecasts/:id/manual-lines",
+    permission: "treasury.forecasts.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/treasury/forecasts/:id/finalize",
+    permission: "treasury.forecasts.manage",
+  },
+  {
+    method: "DELETE",
+    path: "/api/v1/treasury/forecasts/:id",
+    permission: "treasury.forecasts.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/treasury/forecasts/:id/variance",
+    permission: "treasury.forecasts.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/treasury/cash-position",
+    permission: "treasury.position.view",
+  },
 ];
 
 /**

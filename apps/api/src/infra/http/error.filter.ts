@@ -328,6 +328,8 @@ import {
   StatementFormatInvalidError,
   TREASURY_NOT_FOUND_ERRORS,
   TreasuryDocumentStateError,
+  ForecastStateError,
+  ForecastInputInvalidError,
 } from "../../modules/treasury/domain/treasury-errors";
 // PHASE-027 (in-phase): the notes error taxonomy (T2 — the phase's doc-sync
 // step completes the action keys for discount/return; the HTTP mapping
@@ -1077,7 +1079,10 @@ function domainStatus(error: DomainError): number {
     error instanceof CashAccountClosedError ||
     error instanceof CashAccountNotCloseableError ||
     error instanceof ShiftAlreadyOpenError ||
-    error instanceof TreasuryDocumentStateError
+    error instanceof TreasuryDocumentStateError ||
+    // PHASE-053 (W-59 — T-09): the forecast ladder's lifecycle refusals
+    // (a FINAL snapshot is frozen — manual lines/removal refused typed).
+    error instanceof ForecastStateError
   ) {
     return HttpStatus.CONFLICT;
   }
@@ -1091,7 +1096,10 @@ function domainStatus(error: DomainError): number {
     error instanceof StatementTooLargeError ||
     error instanceof StatementFormatInvalidError ||
     error instanceof CashAccountCurrencyMismatchError ||
-    error instanceof CashAccountTypeInvalidError
+    error instanceof CashAccountTypeInvalidError ||
+    // PHASE-053 (W-59 — T-09): the forecast input floors (the horizon
+    // law, the magnitude law, the never-fabricated rate).
+    error instanceof ForecastInputInvalidError
   ) {
     return HttpStatus.UNPROCESSABLE_ENTITY;
   }
