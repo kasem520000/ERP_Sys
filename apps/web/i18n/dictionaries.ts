@@ -506,6 +506,56 @@ export interface Dictionary {
   accountingGlDrill: string;
   accountingPeriodsTitle: string;
   accountingPeriodsEmpty: string;
+  accountingClosingTitle: string;
+  accountingClosingHeading: string;
+  accountingClosingPickPeriod: string;
+  accountingClosingNoPlan: string;
+  accountingClosingCreatePlan: string;
+  accountingClosingItems: string;
+  accountingClosingPos: string;
+  accountingClosingKind: string;
+  accountingClosingItem: string;
+  accountingClosingBlocking: string;
+  accountingClosingOptional: string;
+  accountingClosingState: string;
+  accountingClosingLive: string;
+  accountingClosingVerify: string;
+  accountingClosingWaive: string;
+  accountingClosingWaiveReason: string;
+  accountingClosingWaiveReasonRequired: string;
+  accountingClosingAddItem: string;
+  accountingClosingAddTitle: string;
+  accountingClosingAddKind: string;
+  accountingClosingAddBlocking: string;
+  accountingClosingCloseAct: string;
+  accountingClosingCloseConfirm: string;
+  accountingClosingCompletedAt: string;
+  accountingClosingEvidence: string;
+  accountingClosingGroupTitle: string;
+  accountingClosingGroupPick: string;
+  accountingClosingGroupWindowFrom: string;
+  accountingClosingGroupWindowTo: string;
+  accountingClosingGroupLoad: string;
+  accountingClosingGroupMembers: string;
+  accountingClosingGroupEliminations: string;
+  accountingClosingGroupParent: string;
+  accountingClosingGroupReady: string;
+  accountingClosingGroupNotReady: string;
+  accountingClosingGroupOpenVouchers: string;
+  accountingClosingGroupBlockers: string;
+  accountingClosingKindReconciliation: string;
+  accountingClosingKindReport: string;
+  accountingClosingKindReview: string;
+  accountingClosingKindCustom: string;
+  accountingClosingStatePending: string;
+  accountingClosingStateVerified: string;
+  accountingClosingStateWaived: string;
+  accountingClosingLiveOk: string;
+  accountingClosingLiveBroken: string;
+  accountingClosingLiveNotRun: string;
+  accountingErrClosingState: string;
+  accountingErrClosingVerify: string;
+  accountingErrClosingWaiveReason: string;
   accountingYearsTitle: string;
   accountingCreateYear: string;
   accountingYearName: string;
@@ -8706,6 +8756,56 @@ const ar: Dictionary = {
   accountingGlDrill: "فتح القيد",
   accountingPeriodsTitle: "الفترات المالية",
   accountingPeriodsEmpty: "لا فترات",
+  accountingClosingTitle: "إغلاق الفترات",
+  accountingClosingHeading: "خطة إقفال الفترة",
+  accountingClosingPickPeriod: "اختر الفترة",
+  accountingClosingNoPlan: "لا توجد خطة إقفال لهذه الفترة",
+  accountingClosingCreatePlan: "إنشاء خطة الإقفال",
+  accountingClosingItems: "بنود خطة الإقفال",
+  accountingClosingPos: "#",
+  accountingClosingKind: "النوع",
+  accountingClosingItem: "البند",
+  accountingClosingBlocking: "مانع",
+  accountingClosingOptional: "اختياري",
+  accountingClosingState: "الحالة",
+  accountingClosingLive: "الحالة الحية",
+  accountingClosingVerify: "تحقق",
+  accountingClosingWaive: "تنازل",
+  accountingClosingWaiveReason: "سبب التنازل (إلزامي)",
+  accountingClosingWaiveReasonRequired: "سبب التنازل مطلوب — لا تجاوز صامت",
+  accountingClosingAddItem: "إضافة بند",
+  accountingClosingAddTitle: "عنوان البند",
+  accountingClosingAddKind: "نوع البند",
+  accountingClosingAddBlocking: "بند مانع",
+  accountingClosingCloseAct: "تنفيذ الإقفال",
+  accountingClosingCloseConfirm: "سيتم التحقق من كل البنود المانعة ثم إقفال الفترة عبر الآلية القائمة (الإغلاق المؤقت ثم الإقفال) — هل تريد المتابعة؟",
+  accountingClosingCompletedAt: "أُكملت الخطة",
+  accountingClosingEvidence: "الدليل",
+  accountingClosingGroupTitle: "الإغلاق الجماعي",
+  accountingClosingGroupPick: "مجموعة التوحيد",
+  accountingClosingGroupWindowFrom: "من بداية",
+  accountingClosingGroupWindowTo: "إلى",
+  accountingClosingGroupLoad: "عرض حالة الإغلاق الجماعي",
+  accountingClosingGroupMembers: "إغلاق الشركات التابعة",
+  accountingClosingGroupEliminations: "تصفية الذمم المتبادلة",
+  accountingClosingGroupParent: "إغلاق الشركة الأم",
+  accountingClosingGroupReady: "جاهز",
+  accountingClosingGroupNotReady: "غير جاهز",
+  accountingClosingGroupOpenVouchers: "إيصالات بين الشركات مفتوحة",
+  accountingClosingGroupBlockers: "الموانع",
+  accountingClosingKindReconciliation: "مطابقة",
+  accountingClosingKindReport: "تقرير",
+  accountingClosingKindReview: "مراجعة",
+  accountingClosingKindCustom: "مخصص",
+  accountingClosingStatePending: "معلق",
+  accountingClosingStateVerified: "مُتحقق",
+  accountingClosingStateWaived: "مُتنازل",
+  accountingClosingLiveOk: "أخضر",
+  accountingClosingLiveBroken: "مكسور",
+  accountingClosingLiveNotRun: "لم يُنفّذ",
+  accountingErrClosingState: "حالة خطة الإقفال لا تسمح بهذا الإجراء",
+  accountingErrClosingVerify: "المطابقة ليست خضراء حتى نهاية الفترة — أصلح الفرق أو تنازل بسبب موثق",
+  accountingErrClosingWaiveReason: "سبب التنازل مطلوب — لا تجاوز صامت",
   accountingYearsTitle: "السنوات المالية",
   accountingCreateYear: "إنشاء سنة مالية",
   accountingYearName: "اسم السنة",
@@ -16906,6 +17006,56 @@ const en: Dictionary = {
   accountingGlDrill: "Open entry",
   accountingPeriodsTitle: "Fiscal periods",
   accountingPeriodsEmpty: "No periods",
+  accountingClosingTitle: "Period close",
+  accountingClosingHeading: "The period's close plan",
+  accountingClosingPickPeriod: "Pick a period",
+  accountingClosingNoPlan: "No close plan exists for this period",
+  accountingClosingCreatePlan: "Create the close plan",
+  accountingClosingItems: "Close-plan items",
+  accountingClosingPos: "#",
+  accountingClosingKind: "Kind",
+  accountingClosingItem: "Item",
+  accountingClosingBlocking: "Blocking",
+  accountingClosingOptional: "Optional",
+  accountingClosingState: "State",
+  accountingClosingLive: "Live state",
+  accountingClosingVerify: "Verify",
+  accountingClosingWaive: "Waive",
+  accountingClosingWaiveReason: "Waive reason (mandatory)",
+  accountingClosingWaiveReasonRequired: "A waive reason is required — never a silent pass",
+  accountingClosingAddItem: "Add item",
+  accountingClosingAddTitle: "Item title",
+  accountingClosingAddKind: "Item kind",
+  accountingClosingAddBlocking: "Blocking item",
+  accountingClosingCloseAct: "Run the close",
+  accountingClosingCloseConfirm: "Every blocking item is verified or waived, then the period closes through the standing machinery (soft-close then lock) — continue?",
+  accountingClosingCompletedAt: "Plan completed",
+  accountingClosingEvidence: "Evidence",
+  accountingClosingGroupTitle: "Group close",
+  accountingClosingGroupPick: "Consolidation group",
+  accountingClosingGroupWindowFrom: "From",
+  accountingClosingGroupWindowTo: "To",
+  accountingClosingGroupLoad: "Show the group-close status",
+  accountingClosingGroupMembers: "Members close",
+  accountingClosingGroupEliminations: "Parent eliminations",
+  accountingClosingGroupParent: "Parent close",
+  accountingClosingGroupReady: "Ready",
+  accountingClosingGroupNotReady: "Not ready",
+  accountingClosingGroupOpenVouchers: "Open IC vouchers",
+  accountingClosingGroupBlockers: "Blockers",
+  accountingClosingKindReconciliation: "Reconciliation",
+  accountingClosingKindReport: "Report",
+  accountingClosingKindReview: "Review",
+  accountingClosingKindCustom: "Custom",
+  accountingClosingStatePending: "Pending",
+  accountingClosingStateVerified: "Verified",
+  accountingClosingStateWaived: "Waived",
+  accountingClosingLiveOk: "OK",
+  accountingClosingLiveBroken: "Broken",
+  accountingClosingLiveNotRun: "Not run",
+  accountingErrClosingState: "The close plan's state refuses this action",
+  accountingErrClosingVerify: "The reconciliation is not green as-of the period end — fix the diff or waive with the documented reason",
+  accountingErrClosingWaiveReason: "A waive reason is required — never a silent pass",
   accountingYearsTitle: "Fiscal years",
   accountingCreateYear: "Create fiscal year",
   accountingYearName: "Year name",

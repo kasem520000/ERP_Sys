@@ -294,6 +294,24 @@ detail surface's register, order 26 on the whole-module `trade` flag +
 | `workflow.tasks` | 3 الرئيسية | مهامي / My tasks | `workflow.tasks` | — (the self plane — the actor law is the engine's own floor) | List + Search (§2) — route `/workflow/tasks`, order 126: the tasks lane — the TASK steps ARE the step instances (no seventh table), due-first aging, the completion write-back the step's own ACTED stamp |
 | `settings.workflows` | 9 الإعدادات | سير العمل / Workflows | `workflow.definitions` | `workflow.definitions.manage` | List + Create/Edit (§3) — route `/settings/workflows`, order 127: the form-first chain editor — the visual ordering (the order is DATA, never a canvas), the branch conditions (the D-06 tree's structured face), the SLA, the assignee rules, the deactivation dialog |
 
+### 1.13 PHASE-053 registry additions (Blueprint v3.0 — Accounting Depth & Treasury, the web plane W-63)
+
+The accounting-depth & treasury surfaces (CR-23; the D-18 web plane):
+the closing checklist console is the FIRST increment (T-12's own web
+half) — the remaining screens (the dimensions admin · the netting UI ·
+the intercompany voucher UI · the segment/book pickers · the forecasts
+· the position · the guarantees · the vaults) join this section with
+their steps. Same resolution rule as every item —
+`entitlement(featureKey)` AND `permission(user, branch)`; the
+permission rides the W-52-seeded period close/compare plane's own key
+(the 0142 §1 grants — zero new keys, the drift stays 380 = 380).
+Mirrors `packages/contracts/src/navigation.ts` (order 45 within the
+accounting group).
+
+| id | Group | Label (AR / EN) | featureKey | permission | archetype |
+|----|-------|-----------------|------------|------------|-----------|
+| `accounting.closing` | 6 المحاسبة | إغلاق الفترات / Period close | `accounting.fiscal_calendar` | `accounting.periods.compare` | List + Search (§2) — route `/accounting/closing`, order 45: THE CLOSING CHECKLIST CONSOLE (PP-09) — the tenant's own persisted close plan per period (the LIVE overlay through the same latest-run read the PC-04 lock gate uses), the verify/waive acts (the reason MANDATORY), THE CLOSE ACT (the ladder + the live PC-04 gate + the drive through the standing machinery), and the group-close orchestration board (A-04 — the advisory read, the readiness chips per step) |
+
 ## 2. Navigation registry (data model, normative)
 
 Navigation is **data**, not code — a single registry resolved per session:

@@ -808,6 +808,24 @@ export const NAV_ITEMS: readonly NavItem[] = [
     archetype: "list-search",
     order: 40,
   },
+  // PHASE-053 (W-63 — T-12's web half, PP-09): the closing checklist
+  // console — the tenant's own persisted close plan per period (the
+  // verify/waive acts + THE CLOSE ACT driving the standing machinery)
+  // + the group-close orchestration board (A-04). The permission is
+  // the W-52-seeded period close/compare plane's own key; the flag is
+  // the fiscal-calendar unit (the close rides the calendar).
+  {
+    id: "accounting.closing",
+    parentGroup: "accounting",
+    label: { ar: "إغلاق الفترات", en: "Period close" },
+    icon: "clipboard-check",
+    route: "/accounting/closing",
+    featureKey: "accounting.fiscal_calendar",
+    permission: "accounting.periods.compare",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 45,
+  },
   {
     id: "accounting.approvals",
     parentGroup: "accounting",

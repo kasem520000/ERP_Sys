@@ -503,6 +503,19 @@ export function localizedAccountingError(
       return d.accountingProjectErrCodeTaken;
     case "PROJECT_CLOSED":
       return d.accountingErrState;
+    // -- PHASE-053 (W-63 — T-12's web half): the closing checklist's
+    // typed codes (the 404s ride the A7-parity errorsNotFound class).
+    case "CLOSING_CHECKLIST_NOT_FOUND":
+    case "CLOSING_CHECKLIST_ITEM_NOT_FOUND":
+    case "CLOSING_GROUP_NOT_FOUND":
+      return d.errorsNotFound;
+    case "CLOSING_CHECKLIST_STATE":
+    case "CLOSING_ITEM_STATE":
+      return d.accountingErrClosingState;
+    case "CLOSING_VERIFICATION_REFUSED":
+      return d.accountingErrClosingVerify;
+    case "CLOSING_WAIVE_REASON_REQUIRED":
+      return d.accountingErrClosingWaiveReason;
     default:
       return error.message !== "" ? error.message : d.errorsGeneric;
   }

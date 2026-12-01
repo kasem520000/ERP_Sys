@@ -8639,3 +8639,99 @@ export interface WorkflowTaskView {
   amountBase: string;
   currency: string;
 }
+
+/** PHASE-053 (W-63 — T-12's web half): the persisted close plan per
+ * period (GET periods/:id/closing-checklist) — the tenant's own plan
+ * with the LIVE overlay (the same latest-run read the PC-04 lock gate
+ * uses, surfaced beside the persisted stamp). */
+export interface ClosingChecklistRow {
+  id: string;
+  fiscalPeriodId: string;
+  status: "OPEN" | "COMPLETED" | "CANCELLED";
+  completedAt: string | null;
+  completedBy: string | null;
+  description: string | null;
+  descriptionAr: string | null;
+}
+
+export type ClosingItemKind = "RECONCILIATION" | "REPORT" | "REVIEW" | "CUSTOM";
+export type ClosingReconKind =
+  | "AR"
+  | "AP"
+  | "CASH"
+  | "BANK_REC"
+  | "VAT"
+  | "INVENTORY"
+  | "GRNI"
+  | "WIP"
+  | "FIXED_ASSETS"
+  | "NOTES";
+
+/** The plan's ordered item — the persisted stamp (VERIFIED with the
+ * evidence bag / WAIVED with the mandatory reason / PENDING) with the
+ * LIVE reconciliation state beside it (RECONCILIATION items only). */
+export interface ClosingChecklistItemView {
+  id: string;
+  checklistId: string;
+  position: number;
+  itemKind: ClosingItemKind;
+  reconKind: ClosingReconKind | null;
+  title: string;
+  titleAr: string | null;
+  detail: string | null;
+  isBlocking: boolean;
+  status: "PENDING" | "VERIFIED" | "WAIVED";
+  verifiedAt: string | null;
+  verifiedBy: string | null;
+  evidence: unknown;
+  waivedAt: string | null;
+  waivedBy: string | null;
+  waiveReason: string | null;
+  liveState?: "OK" | "BROKEN" | "NOT_RUN";
+}
+
+/** GET periods/:id/closing-checklist — the console read's envelope. */
+export interface ClosingChecklistView {
+  period: FiscalPeriodRow;
+  checklist: ClosingChecklistRow;
+  items: readonly ClosingChecklistItemView[];
+}
+
+/** PHASE-053 (W-63 — T-12's web half): GET closing/group-status — the
+ * A-04 orchestration READ (every member's own close state through the
+ * per-member coordination scope, the G-70 voucher reads feeding the
+ * elimination readiness, the subsidiaries-before-the-parent order —
+ * zero cross-tenant writes, advisory only). */
+export interface GroupCloseMemberView {
+  memberTenantId: string;
+  ready: boolean;
+  periods: ReadonlyArray<{ name: string; status: string }>;
+  checklists: ReadonlyArray<{ periodName: string; status: string }>;
+  blockers: readonly string[];
+}
+
+export interface GroupCloseVoucherView {
+  voucherNo: string;
+  status: string;
+  counterpartyTenantId: string;
+  holderTenantId: string;
+}
+
+export interface GroupCloseStatusView {
+  group: { id: string; name: string; status: string; baseCurrency: string };
+  window: { start: string; end: string };
+  members: readonly GroupCloseMemberView[];
+  eliminations: { ready: boolean; openVouchers: readonly GroupCloseVoucherView[] };
+  parent: {
+    ready: boolean;
+    periods: ReadonlyArray<{ name: string; status: string }>;
+    checklists: ReadonlyArray<{ periodName: string; status: string }>;
+    blockers: readonly string[];
+  };
+  orchestration: ReadonlyArray<{
+    step: "MEMBER_CLOSE" | "PARENT_ELIMINATIONS" | "PARENT_CLOSE";
+    memberTenantId?: string;
+    ready: boolean;
+    detail: string;
+  }>;
+}
