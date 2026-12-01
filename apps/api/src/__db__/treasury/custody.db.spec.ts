@@ -41,7 +41,7 @@ import * as treasuryStore from "../../modules/treasury/infrastructure/treasury.s
  *   reversal journal + the IN movement land with the act.
  */
 
-const TENANT_W61C = "53535362-5362-4562-8562-535353545362";
+const TENANT_W61C = "53535371-5371-4571-8571-535353545371";
 
 let suClient: Client;
 let custody: CustodyService;

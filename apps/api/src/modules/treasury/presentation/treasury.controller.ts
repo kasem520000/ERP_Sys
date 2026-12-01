@@ -23,6 +23,7 @@ import { CashPositionService } from "../application/position-service";
 import { GuaranteesService } from "../application/guarantees-service";
 import { VaultsService } from "../application/vaults-service";
 import { CustodyService } from "../application/custody-service";
+import { SpendService } from "../application/spend-service";
 
 /**
  * Treasury routes (PHASE-008 §4; matrix §3.4): every route is permission-
@@ -311,6 +312,46 @@ const custodyCancelSchema = z.object({
   valueDate: DATE,
 });
 
+// PHASE-053 (W-61 — T-11 + items 13–15, D-13): the employee-spend family's
+// schemas (the travel requests' BR-023 bridged path + the rate registers).
+const travelRequestSchema = z.object({
+  requestNo: z.string().regex(/^[A-Za-z0-9_.:/-]{1,60}$/),
+  employeeId: UUID,
+  destination: z.string().min(1).max(200),
+  destinationCountry: z.string().length(2).nullable().optional(),
+  purpose: z.string().min(1).max(500),
+  departureDate: DATE,
+  returnDate: DATE,
+  estimatedAmount: MONEY.nullable().optional(),
+  estimatedCurrency: z.string().length(3).nullable().optional(),
+  note: z.string().max(500).nullable().optional(),
+});
+
+const travelRejectSchema = z.object({
+  reason: z.string().min(1).max(500),
+});
+
+const perDiemUpsertSchema = z.object({
+  destinationCountry: z.string().length(2),
+  grade: z.string().min(1).max(60),
+  dailyRate: MONEY,
+  currencyCode: z.string().length(3),
+  effectiveFrom: DATE,
+  effectiveTo: DATE.nullable().optional(),
+  sourceDocument: z.string().min(1).max(500),
+  note: z.string().max(500).nullable().optional(),
+});
+
+const mileageRateUpsertSchema = z.object({
+  ratePerKm: MONEY,
+  currencyCode: z.string().length(3),
+  effectiveFrom: DATE,
+  effectiveTo: DATE.nullable().optional(),
+  vehicleKind: z.string().min(1).max(60).nullable().optional(),
+  sourceDocument: z.string().min(1).max(500),
+  note: z.string().max(500).nullable().optional(),
+});
+
 @Controller("api/v1/treasury")
 export class TreasuryController {
   constructor(
@@ -331,6 +372,7 @@ export class TreasuryController {
     @Inject(GuaranteesService) private readonly guarantees: GuaranteesService,
     @Inject(VaultsService) private readonly vaults: VaultsService,
     @Inject(CustodyService) private readonly custody: CustodyService,
+    @Inject(SpendService) private readonly spend: SpendService,
   ) {}
 
   // -- cash accounts (§2.1) ------------------------------------------------------
@@ -1490,5 +1532,179 @@ export class TreasuryController {
         valueDate: input.valueDate,
       }),
     );
+  }
+
+  // -- the employee-spend family (PHASE-053 W-61 — T-11 + items 13–15, D-13) -------------------
+
+  @Post("travel-requests")
+  @RequirePermissions("treasury.employee_spend.manage")
+  async createTravelRequest(@Req() request: Request, @Body() body: unknown): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const input = travelRequestSchema.parse(body);
+    return envelope(
+      await this.spend.createTravel(identity.userId, {
+        requestNo: input.requestNo,
+        employeeId: input.employeeId,
+        destination: input.destination,
+        destinationCountry: input.destinationCountry?.toUpperCase() ?? null,
+        purpose: input.purpose,
+        departureDate: input.departureDate,
+        returnDate: input.returnDate,
+        estimatedAmount: input.estimatedAmount ?? null,
+        estimatedCurrency: input.estimatedCurrency ?? null,
+        note: input.note ?? null,
+      }),
+    );
+  }
+
+  @Get("travel-requests")
+  @RequirePermissions("treasury.employee_spend.manage")
+  async listTravelRequests(
+    @Query("employeeId") employeeId?: string,
+    @Query("status") status?: string,
+  ): Promise<unknown> {
+    return envelope(
+      await this.spend.listTravel({
+        employeeId,
+        status:
+          status === undefined
+            ? undefined
+            : z
+                .enum(["DRAFT", "PENDING_APPROVAL", "APPROVED", "REJECTED", "CANCELLED", "COMPLETED"])
+                .parse(status),
+      }),
+    );
+  }
+
+  @Get("travel-requests/:id")
+  @RequirePermissions("treasury.employee_spend.manage")
+  async getTravelRequest(@Param("id") id: string): Promise<unknown> {
+    return envelope(await this.spend.getTravel(id));
+  }
+
+  @Post("travel-requests/:id/submit")
+  @RequirePermissions("treasury.employee_spend.manage")
+  @HttpCode(HttpStatus.OK)
+  async submitTravelRequest(
+    @Req() request: Request,
+    @Param("id") id: string,
+  ): Promise<unknown> {
+    const identity = requireIdentity(request);
+    return envelope(await this.spend.submitTravel(identity.userId, id));
+  }
+
+  @Post("travel-requests/:id/approve")
+  @RequirePermissions("treasury.employee_spend.manage")
+  @HttpCode(HttpStatus.OK)
+  async approveTravelRequest(
+    @Req() request: Request,
+    @Param("id") id: string,
+  ): Promise<unknown> {
+    const identity = requireIdentity(request);
+    return envelope(await this.spend.approveTravel(identity.userId, id));
+  }
+
+  @Post("travel-requests/:id/reject")
+  @RequirePermissions("treasury.employee_spend.manage")
+  @HttpCode(HttpStatus.OK)
+  async rejectTravelRequest(
+    @Req() request: Request,
+    @Param("id") id: string,
+    @Body() body: unknown,
+  ): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const input = travelRejectSchema.parse(body);
+    return envelope(await this.spend.rejectTravel(identity.userId, id, input.reason));
+  }
+
+  @Post("travel-requests/:id/cancel")
+  @RequirePermissions("treasury.employee_spend.manage")
+  @HttpCode(HttpStatus.OK)
+  async cancelTravelRequest(
+    @Req() request: Request,
+    @Param("id") id: string,
+    @Body() body: unknown,
+  ): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const input = travelRejectSchema.parse(body);
+    return envelope(await this.spend.cancelTravel(identity.userId, id, input.reason));
+  }
+
+  @Post("travel-requests/:id/complete")
+  @RequirePermissions("treasury.employee_spend.manage")
+  @HttpCode(HttpStatus.OK)
+  async completeTravelRequest(
+    @Req() request: Request,
+    @Param("id") id: string,
+  ): Promise<unknown> {
+    const identity = requireIdentity(request);
+    return envelope(await this.spend.completeTravel(identity.userId, id));
+  }
+
+  @Get("travel-requests/:id/settlement")
+  @RequirePermissions("treasury.employee_spend.manage")
+  async travelSettlement(
+    @Param("id") id: string,
+    @Query("grade") grade?: string,
+  ): Promise<unknown> {
+    const parsed = z.object({ grade: z.string().min(1).max(60) }).parse({ grade });
+    return envelope(await this.spend.travelSettlement(id, { grade: parsed.grade }));
+  }
+
+  @Post("per-diem-policies")
+  @RequirePermissions("treasury.employee_spend.manage")
+  async upsertPerDiemPolicy(@Req() request: Request, @Body() body: unknown): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const input = perDiemUpsertSchema.parse(body);
+    return envelope(
+      await this.spend.upsertPerDiem(identity.userId, {
+        destinationCountry: input.destinationCountry.toUpperCase(),
+        grade: input.grade,
+        dailyRate: input.dailyRate,
+        currencyCode: input.currencyCode,
+        effectiveFrom: input.effectiveFrom,
+        effectiveTo: input.effectiveTo ?? null,
+        sourceDocument: input.sourceDocument,
+        note: input.note ?? null,
+      }),
+    );
+  }
+
+  @Get("per-diem-policies")
+  @RequirePermissions("treasury.employee_spend.manage")
+  async listPerDiemPolicies(
+    @Query("destinationCountry") destinationCountry?: string,
+    @Query("grade") grade?: string,
+  ): Promise<unknown> {
+    return envelope(
+      await this.spend.listPerDiem({
+        destinationCountry: destinationCountry?.toUpperCase(),
+        grade,
+      }),
+    );
+  }
+
+  @Post("mileage-rates")
+  @RequirePermissions("treasury.employee_spend.manage")
+  async upsertMileageRate(@Req() request: Request, @Body() body: unknown): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const input = mileageRateUpsertSchema.parse(body);
+    return envelope(
+      await this.spend.upsertMileage(identity.userId, {
+        ratePerKm: input.ratePerKm,
+        currencyCode: input.currencyCode,
+        effectiveFrom: input.effectiveFrom,
+        effectiveTo: input.effectiveTo ?? null,
+        vehicleKind: input.vehicleKind ?? null,
+        sourceDocument: input.sourceDocument,
+        note: input.note ?? null,
+      }),
+    );
+  }
+
+  @Get("mileage-rates")
+  @RequirePermissions("treasury.employee_spend.manage")
+  async listMileageRates(): Promise<unknown> {
+    return envelope(await this.spend.listMileage());
   }
 }

@@ -21,6 +21,7 @@ import { CashPositionService } from "./application/position-service";
 import { GuaranteesService } from "./application/guarantees-service";
 import { VaultsService } from "./application/vaults-service";
 import { CustodyService } from "./application/custody-service";
+import { SpendService } from "./application/spend-service";
 import { registerGuaranteesJob } from "./infrastructure/guarantees-sweep.job";
 import { getBoss } from "../../infra/jobs/boss";
 import { TreasuryController } from "./presentation/treasury.controller";
@@ -74,6 +75,11 @@ import { TreasuryController } from "./presentation/treasury.controller";
     // settlements ledger + the custody_document source widening's
     // writer).
     CustodyService,
+    // PHASE-053 (W-61 — T-11 + items 13–15, D-13): the employee-spend
+    // family — the travel requests (the BR-023 bridged path) + the
+    // per-diem/mileage rate registers + the settlement reconciliation
+    // read (ledger-free: the registers gate and record).
+    SpendService,
   ],
   exports: [
     AccountService,

@@ -6715,6 +6715,79 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/treasury/custody-documents/:id/cancel",
     permission: "treasury.custody.manage",
   },
+  // PHASE-053 (W-61 — T-11 + items 13–15, dated 2026-12-03): the
+  // employee-spend family — the travel requests' BR-023 BRIDGED lifecycle
+  // (create/list/get + submit/approve/reject/cancel/complete + the per-diem
+  // settlement reconciliation read) + the per-diem policies register + the
+  // mileage rates register (the effective-dated rate registers with the
+  // documented-source law), all thirteen on the W-52-seeded
+  // treasury.employee_spend.manage key (the 0142 §1 grants; zero new keys,
+  // the drift stays 380 = 380; ROUTE_PERMISSIONS 1,301 -> 1,314).
+  {
+    method: "POST",
+    path: "/api/v1/treasury/travel-requests",
+    permission: "treasury.employee_spend.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/treasury/travel-requests",
+    permission: "treasury.employee_spend.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/treasury/travel-requests/:id",
+    permission: "treasury.employee_spend.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/treasury/travel-requests/:id/submit",
+    permission: "treasury.employee_spend.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/treasury/travel-requests/:id/approve",
+    permission: "treasury.employee_spend.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/treasury/travel-requests/:id/reject",
+    permission: "treasury.employee_spend.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/treasury/travel-requests/:id/cancel",
+    permission: "treasury.employee_spend.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/treasury/travel-requests/:id/complete",
+    permission: "treasury.employee_spend.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/treasury/travel-requests/:id/settlement",
+    permission: "treasury.employee_spend.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/treasury/per-diem-policies",
+    permission: "treasury.employee_spend.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/treasury/per-diem-policies",
+    permission: "treasury.employee_spend.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/treasury/mileage-rates",
+    permission: "treasury.employee_spend.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/treasury/mileage-rates",
+    permission: "treasury.employee_spend.manage",
+  },
 ];
 
 /**
