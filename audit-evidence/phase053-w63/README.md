@@ -1,8 +1,11 @@
-# PHASE-053 — W-63 THE WEB PLANE — step 2's evidence envelope
+# PHASE-053 — W-63 THE WEB PLANE — the wave's evidence envelope
 
-**Delivered 2026-12-04** (T-13's four accounting boards — the D-18
-web plane's second increment, on the W-63 step-1 head `826e5b0` under
-the standing order «عند الانتهاء من أي خطوة ادفعها إلى المستودع»):
+**Step 1 delivered 2026-12-01** (THE CLOSING CHECKLIST CONSOLE at
+`826e5b0` — T-12's web half, PP-09: the console board + the page +
+the i18n +50 keys + the nav row; the specs 5/5 + the nav-rows pins
+2/2). **Steps 2–3 delivered 2026-12-04** (T-13's four accounting
+boards + T-14's four treasury boards, under the standing order «عند
+الانتهاء من أي خطوة ادفعها إلى المستودع»):
 
 - **THE ANALYTIC-DIMENSIONS ADMIN** (`/accounting/dimensions` —
   A-01/D-05): the definitions register board (the DATA-SLOT SHAPE —
@@ -88,22 +91,72 @@ the standing order «عند الانتهاء من أي خطوة ادفعها إ�
   IncomeStatementLineView · SegmentIncomeStatementView ·
   CashFlowLineView · SegmentCashFlowView · PeriodComparisonView.
 
-## The battery at the step's head
+- **THE FORECAST BOARD** (step 3, `/treasury/forecasts` — A-08/D-11):
+  the documents table (the status chips DRAFT/FINAL) · THE ASSEMBLE
+  DIALOG (the exact body; the absent optionals when empty) · THE
+  DETAIL DIALOG (the daily buckets' inflow/outflow/net/cumulative the
+  fold's own walk VERBATIM + the lines table + the opening balance +
+  the discarded count) · THE MANUAL-LINE ACT (the bucket + the
+  direction + the amount + the never-fabricated rate) · THE FREEZE
+  (FINAL one-way, the confirm gate) · THE REMOVE (DRAFT only) · THE
+  VARIANCE (the FINAL snapshot vs the cash_movements actuals — per
+  bucket + the totals + the cumulative walk).
+- **THE DAILY CASH-POSITION BOARD** (step 3, `/treasury/position` —
+  T-02/D-11): the asOf load act (the exact query) · the totals box
+  (posted/pendingIn/pendingOut/expected/upcoming/arOpen/apOpen the
+  position service's own arithmetic VERBATIM) · the accounts table
+  (the per-account face with the pending planes) · the account detail
+  dialog (the per-currency posted balances own/base) · the AR/AP
+  open-items tables.
+- **THE GUARANTEES REGISTER** (step 3, `/treasury/guarantees` —
+  T-10/D-12): the register table (amount/margin/expiry VERBATIM; the
+  expiry-proximity chips a presentational class — the alerting itself
+  is the sweep's job, never recomputed at the board) · THE ISSUE
+  DIALOG (the six kinds + the exact body) · THE SWEEP ACT (the
+  standing expiry sweep — the alerts land in the notifications
+  center) · the release/cancel acts.
+- **THE VAULT REGISTERS** (step 3, `/treasury/vaults` — T-07/T-08,
+  D-12): the vaults table (the bilingual pair + the custody
+  assignment + the status chips) · THE CREATE DIALOG (the exact body)
+  · THE DETAIL DIALOG (the multi-currency balances table — amount /
+  baseAmount / movementCount the store's own SUM walk VERBATIM + the
+  transactions' own ledger) · THE TRANSACTION ACT (the direction ·
+  the cash account — the standing list when the session holds
+  treasury.accounts.view, the raw uuid otherwise · the counter GL
+  account · the amount at its own rate — "1" when empty, never
+  fabricated) · THE CLOSE ACT.
+- **THE TREASURY NAV ROWS** (step 3, orders 80–110 in the treasury
+  group: `treasury.forecasts` · `treasury.position` ·
+  `treasury.guarantees` · `treasury.vaults` — the standing icons; the
+  capabilities matrix re-proven PASS) + NAVIGATION_MODEL §1.13's rows.
+- **THE STEP-3 I18N +86 KEYS BY BOTH COUNTS** (7,949 → 8,035 = 8,035)
+  + the treasury error mapper's new typed codes
+  (FORECAST_INPUT_INVALID · FORECAST_STATE_INVALID ·
+  GUARANTEE_INPUT_INVALID · GUARANTEE_STATE_INVALID ·
+  VAULT_INPUT_INVALID · VAULT_STATE_INVALID; the *_NOT_FOUND family
+  rides the A7-parity errorsNotFound class) + the API types (+10:
+  ForecastRow · ForecastLineRow · ForecastBucketRow ·
+  ForecastDetailView · ForecastVarianceView ·
+  CashPositionAccountView · CashPositionView · GuaranteeRow ·
+  VaultRow · VaultTransactionRow · VaultBalanceRow — and the
+  CashAccountRow's CARD widening carried from the 0145 face).
 
-| check | result | log |
+## The battery at the steps' heads
+
+| check | step 2 | step 3 |
 |---|---|---|
-| web typecheck | CLEAN | `typecheck-web.log` |
-| contracts typecheck | CLEAN | `typecheck-contracts.log` |
-| api typecheck | CLEAN (the sandbox's memory ceiling — the dev server parked for the run, restarted after; the standing command's own result) | `typecheck-api.log` |
-| web lint (full) | CLEAN | `lint-web.log` |
-| contracts lint | CLEAN | `lint-contracts.log` |
-| api lint (accounting + infra/http) | CLEAN | `lint-api.log`, `lint-api-full.log` |
-| docs:validate | 34/34 | `docs-validate.log` |
-| capabilities matrix | rows PASS (the fixture agrees) | `capabilities.log` |
-| permissions drift | 380 = 380 | `permissions-drift.log` |
-| i18n parity | **7,949 = 7,949** (+151 BY BOTH COUNTS) | `i18n-parity.log`, `i18n-count-recount.log` |
-| web unit battery | **53 files · 300/300 GREEN** (48 · 276 standing + 5 files · 24 tests EXACT) | `unit-web.log` |
-| ROUTE_PERMISSIONS recount | 1,333 standing + SESSION_ROUTES 31 (zero route-bearing changes this step) | `route-permissions-recount.log` |
+| web typecheck | CLEAN (`typecheck-web.log`) | CLEAN (`typecheck-web-step3.log`) |
+| contracts typecheck | CLEAN (`typecheck-contracts.log`) | CLEAN (`typecheck-contracts-step3.log`) |
+| api typecheck | CLEAN — the memory-ceiling disclosure below (`typecheck-api.log`) | N/A (step 3 touches zero API code) |
+| web lint (full) | CLEAN (`lint-web.log`) | CLEAN (`lint-web-step3.log`) |
+| contracts lint | CLEAN (`lint-contracts.log`) | N/A (step 3 touches zero contracts lint surface beyond typecheck) |
+| api lint | CLEAN (`lint-api.log`, `lint-api-full.log`) | N/A |
+| docs:validate | 34/34 (`docs-validate.log`) | 34/34 (`docs-validate-step3.log`) |
+| capabilities matrix | rows PASS (`capabilities.log`) | rows PASS (`capabilities-step3.log`) |
+| permissions drift | 380 = 380 (`permissions-drift.log`) | 380 = 380 (`permissions-drift-step3.log`) |
+| i18n parity | **7,949 = 7,949** (+151) (`i18n-parity.log`) | **8,035 = 8,035** (+86) (`i18n-parity-step3.log`) |
+| web unit battery | **53 files · 300/300** (48 · 276 + 5 · 24) (`unit-web.log`) | **58 files · 322/322** (53 · 300 + 5 · 22) (`unit-web-step3.log`) |
+| ROUTE_PERMISSIONS recount | 1,333 + SESSION_ROUTES 31, zero route-bearing changes (`route-permissions-recount.log`) | unchanged (zero API code) |
 
 **Honest disclosures:**
 
@@ -118,9 +171,10 @@ the standing order «عند الانتهاء من أي خطوة ادفعها إ�
    set is the dialog's own); the create-act specs index the dialog's
    inputs accordingly, the pattern documented at each site.
 
-W-63 step 2 DELIVERED — the four accounting boards stand (the
-dimensions admin · the netting UI · the intercompany board with the
-counterparty inbox + the clearance statement · the statements board
-with the segment + book pickers). The wave's remaining screens (T-14's
-treasury boards — the forecasts · the position · the guarantees · the
-vaults) are the next step's. NOT production approval — تسليم لا قبول
+W-63 steps 1–3 DELIVERED — the eight boards stand (the closing
+console · the dimensions admin · the netting UI · the intercompany
+board with the counterparty inbox + the clearance statement · the
+statements board with the segment + book pickers · the forecasts ·
+the position · the guarantees · the vaults). The wave's closure
+battery + the acceptance-#8 arms walk are the closure step's. NOT
+production approval — تسليم لا قبول

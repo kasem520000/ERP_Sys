@@ -1607,6 +1607,70 @@ export const NAV_ITEMS: readonly NavItem[] = [
     archetype: "dashboard",
     order: 46,
   },
+  // PHASE-053 (W-63 — T-14): the cash-flow forecast board — the DRAFT
+  // working documents assembled from the three feeds (AR/AP aging ·
+  // recurring · budget schedules) with the MANUAL adjustments, THE
+  // FREEZE (FINAL one-way) and THE VARIANCE (the frozen snapshot vs
+  // the cash_movements actuals).
+  {
+    id: "treasury.forecasts",
+    parentGroup: "treasury",
+    label: { ar: "توقعات التدفق النقدي", en: "Cash-flow forecasts" },
+    icon: "hourglass",
+    route: "/treasury/forecasts",
+    featureKey: "treasury.forecasts",
+    permission: "treasury.forecasts.manage",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 80,
+  },
+  // PHASE-053 (W-63 — T-14): the daily cash-position board — the
+  // per-account drill-down with the per-currency posted balances + the
+  // pending in/out planes (the in-flight documents' expected base) +
+  // the AR/AP open-items face.
+  {
+    id: "treasury.position",
+    parentGroup: "treasury",
+    label: { ar: "المركز النقدي", en: "Cash position" },
+    icon: "banknote",
+    route: "/treasury/position",
+    featureKey: "treasury.position",
+    permission: "treasury.position.view",
+    branchScoped: false,
+    archetype: "dashboard",
+    order: 90,
+  },
+  // PHASE-053 (W-63 — T-14): the bank-guarantees register —
+  // issue/expiry/margin tracking with the expiry alerts (the treasury
+  // notifications category's own sweep) and the release/cancel acts.
+  {
+    id: "treasury.guarantees",
+    parentGroup: "treasury",
+    label: { ar: "الضمانات البنكية", en: "Bank guarantees" },
+    icon: "file-check",
+    route: "/treasury/guarantees",
+    featureKey: "treasury.guarantees",
+    permission: "treasury.guarantees.manage",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 100,
+  },
+  // PHASE-053 (W-63 — T-14): the vault registers — the safes with the
+  // custody assignment + the multi-currency cash boxes (the balances
+  // per currency per box with the decimal discipline preserved) + the
+  // vault transactions' own ledger.
+  {
+    id: "treasury.vaults",
+    parentGroup: "treasury",
+    label: { ar: "الخزائن والصناديق", en: "Vaults & boxes" },
+    icon: "building",
+    route: "/treasury/vaults",
+    featureKey: "treasury.vaults",
+    permission: "treasury.vaults.manage",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 110,
+  },
   // settings group — PHASE-009 tax surfaces (T15-UI): the tax engine's
   // admin screens. Permission-gated only (no featureKey — the tax engine is
   // core); the codes/registrations managers need their manage keys while the

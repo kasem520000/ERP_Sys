@@ -1096,7 +1096,9 @@ export interface CashAccountRow {
   id: string;
   name: string;
   nameAr: string | null;
-  type: "CASH" | "BANK" | "PETTY";
+  /** PHASE-053 (W-61 — the 0145 CARD widening): the corporate cards'
+   * linked ledger face. */
+  type: "CASH" | "BANK" | "PETTY" | "CARD";
   accountId: string;
   accountCode: string;
   branchId: string | null;
@@ -9010,4 +9012,201 @@ export interface PeriodComparisonView {
       delta: string;
     }>;
   };
+}
+
+// -- PHASE-053 (W-63 — T-14): the treasury boards' own views --------------------
+
+/** The cash-flow forecast document header (DRAFT the working document —
+ * removable; FINAL the one-way freeze — the variance read's frozen
+ * snapshot). */
+export interface ForecastRow {
+  id: string;
+  name: string;
+  nameAr: string | null;
+  asOf: string;
+  horizonEnd: string;
+  baseCurrency: string;
+  status: string;
+  note: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+/** One forecast line (the three feeds + the MANUAL class; baseAmount =
+ * the line's base figure at its own rate). */
+export interface ForecastLineRow {
+  id: string;
+  forecastId: string;
+  bucketDate: string;
+  sourceKind: string;
+  sourceRef: string | null;
+  direction: string;
+  amount: string;
+  currencyCode: string;
+  exchangeRate: string;
+  baseAmount: string;
+  note: string | null;
+}
+
+/** GET /treasury/forecasts/:id — the document with the daily buckets
+ * (the fold's own walk — inflow/outflow/net per bucket date, the
+ * running balance, the discarded count). */
+export interface ForecastBucketRow {
+  bucketDate: string;
+  inflowBase: string;
+  outflowBase: string;
+  netBase: string;
+  cumulativeBase: string;
+}
+
+export interface ForecastDetailView {
+  document: ForecastRow;
+  lines: readonly ForecastLineRow[];
+  buckets: readonly ForecastBucketRow[];
+  discarded: number;
+  openingBase: string;
+}
+
+/** GET /treasury/forecasts/:id/variance — the FINAL snapshot vs the
+ * cash_movements actuals (per bucket + the totals + the cumulative
+ * walk). */
+export interface ForecastVarianceView {
+  document: ForecastRow;
+  rows: ReadonlyArray<{
+    bucketDate: string;
+    forecastInflowBase: string;
+    forecastOutflowBase: string;
+    forecastNetBase: string;
+    actualInBase: string;
+    actualOutBase: string;
+    actualNetBase: string;
+    varianceBase: string;
+  }>;
+  totals: {
+    forecastNetBase: string;
+    actualNetBase: string;
+    varianceBase: string;
+    openingBase: string;
+    forecastCumulativeBase: string;
+    actualCumulativeBase: string;
+  };
+}
+
+/** GET /treasury/cash-position — the daily position drill-down: the
+ * per-account face with the per-currency posted balances + the pending
+ * in/out planes (the in-flight documents' expected base) + the AR/AP
+ * open-items face + the totals. */
+export interface CashPositionAccountView {
+  id: string;
+  name: string;
+  nameAr: string | null;
+  type: string;
+  currencyCode: string;
+  status: string;
+  postedByCurrency: ReadonlyArray<{ currencyCode: string; balance: string; baseBalance: string }>;
+  postedBalance: string;
+  postedBase: string;
+  pendingIn: {
+    plane: "IN";
+    dueByAsOf: string;
+    baseDueByAsOf: string;
+    upcoming: string;
+    baseUpcoming: string;
+    countDueByAsOf: number;
+    countUpcoming: number;
+  } | null;
+  pendingOut: {
+    plane: "OUT";
+    dueByAsOf: string;
+    baseDueByAsOf: string;
+    upcoming: string;
+    baseUpcoming: string;
+    countDueByAsOf: number;
+    countUpcoming: number;
+  } | null;
+  expectedBase: string;
+}
+
+export interface CashPositionView {
+  asOf: string;
+  baseCurrency: string;
+  accounts: readonly CashPositionAccountView[];
+  openItems: {
+    arOpen: ReadonlyArray<{ currencyCode: string; baseTotal: string; itemCount: number }>;
+    apOpen: ReadonlyArray<{ currencyCode: string; baseTotal: string; itemCount: number }>;
+  };
+  totals: {
+    postedBase: string;
+    pendingInBase: string;
+    pendingOutBase: string;
+    expectedBase: string;
+    upcomingInBase: string;
+    upcomingOutBase: string;
+    arOpenBase: string;
+    apOpenBase: string;
+  };
+}
+
+/** The bank-guarantee register row (issue/expiry/margin tracking with
+ * the expiry alerts riding the treasury notifications sweep). */
+export interface GuaranteeRow {
+  id: string;
+  guaranteeNo: string;
+  kind: string;
+  beneficiary: string;
+  issuerBank: string;
+  issueDate: string;
+  expiryDate: string;
+  currencyCode: string;
+  exchangeRate: string;
+  amount: string;
+  marginAmount: string;
+  status: string;
+  releasedAt: string | null;
+  note: string | null;
+  noteAr: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+/** The vault register row (the safes with the custody assignment). */
+export interface VaultRow {
+  id: string;
+  code: string;
+  name: string;
+  nameAr: string;
+  location: string | null;
+  custodianEmployeeId: string | null;
+  status: string;
+  note: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+/** One vault transaction (direction IN/OUT with the multi-currency
+ * decimal discipline preserved — amount/baseAmount exact strings). */
+export interface VaultTransactionRow {
+  id: string;
+  vaultId: string;
+  direction: "IN" | "OUT";
+  amount: string;
+  currencyCode: string;
+  exchangeRate: string;
+  baseAmount: string;
+  valueDate: string;
+  sourceType: string;
+  sourceId: string;
+  cashAccountId: string | null;
+  memo: string | null;
+  memoAr: string | null;
+  createdAt: string;
+}
+
+/** GET /treasury/vaults/:id/balances — the multi-currency cash-box
+ * face (per currency per box: amount · baseAmount · movementCount). */
+export interface VaultBalanceRow {
+  currencyCode: string;
+  amount: string;
+  baseAmount: string;
+  movementCount: number;
 }

@@ -659,6 +659,24 @@ export function localizedTreasuryError(
       return d.treasuryErrPeriodLocked;
     case "MOVEMENT_ALREADY_MATCHED":
       return d.treasuryErrMovementMatched;
+    // -- PHASE-053 (W-63 — T-14): the forecast/guarantee/vault boards'
+    // typed codes (the W-59/W-60 families surfaced for the web plane).
+    case "FORECAST_NOT_FOUND":
+    case "GUARANTEE_NOT_FOUND":
+    case "VAULT_NOT_FOUND":
+      return d.errorsNotFound;
+    case "FORECAST_INPUT_INVALID":
+      return d.treasuryErrForecastInput;
+    case "FORECAST_STATE_INVALID":
+      return d.treasuryErrForecastState;
+    case "GUARANTEE_INPUT_INVALID":
+      return d.treasuryErrGuaranteeInput;
+    case "GUARANTEE_STATE_INVALID":
+      return d.treasuryErrGuaranteeState;
+    case "VAULT_INPUT_INVALID":
+      return d.treasuryErrVaultInput;
+    case "VAULT_STATE_INVALID":
+      return d.treasuryErrVaultState;
     default:
       return error.message !== "" ? error.message : d.errorsGeneric;
   }

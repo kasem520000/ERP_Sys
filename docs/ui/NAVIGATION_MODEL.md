@@ -298,17 +298,17 @@ detail surface's register, order 26 on the whole-module `trade` flag +
 
 The accounting-depth & treasury surfaces (CR-23; the D-18 web plane):
 the closing checklist console was the FIRST increment (T-12's own web
-half); the T-13 accounting boards join at step 2 — the dimensions
+half); the T-13 accounting boards joined at step 2 — the dimensions
 admin · the netting UI · the intercompany voucher UI (with the
 counterparty inbox) · the financial-statements board (the segment
-picker + the book picker). The remaining screens (the forecasts · the
-position · the guarantees · the vaults) join this section with their
-steps. Same resolution rule as every item —
+picker + the book picker); the T-14 treasury boards join at step 3 —
+the forecasts · the position · the guarantees · the vaults. Same
+resolution rule as every item —
 `entitlement(featureKey)` AND `permission(user, branch)`; every
 permission rides the W-52-seeded plane's own keys (the 0142 §1 grants
 — zero new keys, the drift stays 380 = 380). Mirrors
 `packages/contracts/src/navigation.ts` (orders 45–49 within the
-accounting group).
+accounting group; 80–110 within the treasury group).
 
 | id | Group | Label (AR / EN) | featureKey | permission | archetype |
 |----|-------|-----------------|------------|------------|-----------|
@@ -317,6 +317,10 @@ accounting group).
 | `accounting.netting` | 6 المحاسبة | مقاصة الذمم / Partner netting | `accounting.netting` | `accounting.netting.manage` | Transaction-Entry (§3) — route `/accounting/netting`, order 47: THE NETTING DOCUMENT UI (A-09/D-08, G-69) — the dual-role partner's AR/AP open items (the subledger's own grouping + the register's remaining), the pairs builder, and the approval-gated lifecycle (submit → approve → the paired posting) |
 | `accounting.intercompany` | 6 المحاسبة | الحسابات بين الشركات / Intercompany | `accounting.intercompany` | `accounting.intercompany.manage` | Transaction-Entry (§3) — route `/accounting/intercompany`, order 48: THE IC BOARD (A-10/D-09/D-15, G-70) — the paired per-tenant vouchers (zero cross-tenant writes), THE COUNTERPARTY INBOX (the trade links: propose → match → in-transit → received — the acting tenant's own tolerance DATA), and THE CLEARANCE STATEMENT (كشف المقاصة) |
 | `accounting.statements` | 6 المحاسبة | القوائم المالية / Financial statements | `accounting.dualbook` | `accounting.journal_entries.view` | List + Search (§2) — route `/accounting/statements`, order 49: THE STATEMENTS BOARD (A-06/A-07/PP-05/R-02, the ruling (د)) — THE SEGMENT REPORT PICKER + THE BOOK PICKER (IFRS the default — the NULL tag IS the IFRS pillar; ZAKAT = the base + the tenant-authored reconciling entries) over the segment P&L · the indirect cash-flow (INV-019 tie) · the one-click period compare |
+| `treasury.forecasts` | 7 الخزينة | توقعات التدفق النقدي / Cash-flow forecasts | `treasury.forecasts` | `treasury.forecasts.manage` | List + Search (§2) — route `/treasury/forecasts`, order 80: THE FORECAST BOARD (A-08/D-11) — the DRAFT working documents assembled from the three feeds, the MANUAL adjustments, THE FREEZE (FINAL one-way) and THE VARIANCE (the frozen snapshot vs the cash_movements actuals) |
+| `treasury.position` | 7 الخزينة | المركز النقدي / Cash position | `treasury.position` | `treasury.position.view` | Dashboard (§1) — route `/treasury/position`, order 90: THE DAILY CASH-POSITION BOARD (T-02/D-11) — the per-account drill-down with the per-currency posted balances + the pending in/out planes + the AR/AP open-items face |
+| `treasury.guarantees` | 7 الخزينة | الضمانات البنكية / Bank guarantees | `treasury.guarantees` | `treasury.guarantees.manage` | List + Search (§2) — route `/treasury/guarantees`, order 100: THE GUARANTEES REGISTER (T-10/D-12) — issue/expiry/margin tracking with the expiry alerts (the treasury notifications sweep) and the release/cancel acts |
+| `treasury.vaults` | 7 الخزينة | الخزائن والصناديق / Vaults & boxes | `treasury.vaults` | `treasury.vaults.manage` | List + Search (§2) — route `/treasury/vaults`, order 110: THE VAULT REGISTERS (T-07/T-08/D-12) — the safes with the custody assignment + the multi-currency cash boxes + the transactions' own ledger |
 
 ## 2. Navigation registry (data model, normative)
 

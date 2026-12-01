@@ -1066,6 +1066,93 @@ export interface Dictionary {
   treasuryErrStatementReconciled: string;
   treasuryErrPeriodLocked: string;
   treasuryErrMovementMatched: string;
+  // -- PHASE-053 (W-63 — T-14): the treasury boards' keys -----------------------
+  treasuryForecastTitle: string;
+  treasuryForecastHeading: string;
+  treasuryForecastEmpty: string;
+  treasuryForecastName: string;
+  treasuryForecastAsOf: string;
+  treasuryForecastHorizon: string;
+  treasuryForecastAssemble: string;
+  treasuryForecastAssembled: string;
+  treasuryForecastDetail: string;
+  treasuryForecastVariance: string;
+  treasuryForecastAddManual: string;
+  treasuryForecastManualAdded: string;
+  treasuryForecastFinalize: string;
+  treasuryForecastFinalized: string;
+  treasuryForecastFinalizeConfirm: string;
+  treasuryForecastRemoveConfirm: string;
+  treasuryForecastRemoved: string;
+  treasuryForecastBucket: string;
+  treasuryForecastBuckets: string;
+  treasuryForecastInflow: string;
+  treasuryForecastOutflow: string;
+  treasuryForecastCumulative: string;
+  treasuryForecastSource: string;
+  treasuryForecastDirection: string;
+  treasuryForecastLines: string;
+  treasuryForecastOpening: string;
+  treasuryForecastDiscarded: string;
+  treasuryForecastNet: string;
+  treasuryForecastActual: string;
+  treasuryForecastRateHint: string;
+  treasuryPositionTitle: string;
+  treasuryPositionHeading: string;
+  treasuryPositionType: string;
+  treasuryPositionPosted: string;
+  treasuryPositionPostedBase: string;
+  treasuryPositionPendingIn: string;
+  treasuryPositionPendingOut: string;
+  treasuryPositionExpected: string;
+  treasuryPositionUpcoming: string;
+  treasuryPositionArOpen: string;
+  treasuryPositionApOpen: string;
+  treasuryPositionBaseTotal: string;
+  treasuryPositionCount: string;
+  treasuryPositionAccounts: string;
+  treasuryPositionOpenItems: string;
+  treasuryPositionEmpty: string;
+  treasuryPositionDetail: string;
+  treasuryPositionByCurrency: string;
+  treasuryGuaranteeTitle: string;
+  treasuryGuaranteeHeading: string;
+  treasuryGuaranteeEmpty: string;
+  treasuryGuaranteeNo: string;
+  treasuryGuaranteeBeneficiary: string;
+  treasuryGuaranteeBank: string;
+  treasuryGuaranteeMargin: string;
+  treasuryGuaranteeExpiry: string;
+  treasuryGuaranteeIssue: string;
+  treasuryGuaranteeIssued: string;
+  treasuryGuaranteeIssueDate: string;
+  treasuryGuaranteeRelease: string;
+  treasuryGuaranteeSweep: string;
+  treasuryGuaranteeSwept: string;
+  treasuryVaultTitle: string;
+  treasuryVaultHeading: string;
+  treasuryVaultEmpty: string;
+  treasuryVaultLocation: string;
+  treasuryVaultCustodian: string;
+  treasuryVaultCreate: string;
+  treasuryVaultCreated: string;
+  treasuryVaultDetail: string;
+  treasuryVaultBalances: string;
+  treasuryVaultTransactions: string;
+  treasuryVaultAddTx: string;
+  treasuryVaultTxAdded: string;
+  treasuryVaultClose: string;
+  treasuryVaultClosed: string;
+  treasuryVaultCloseConfirm: string;
+  treasuryVaultAmount: string;
+  treasuryVaultCounterAccount: string;
+  treasuryVaultValueDate: string;
+  treasuryErrForecastInput: string;
+  treasuryErrForecastState: string;
+  treasuryErrGuaranteeInput: string;
+  treasuryErrGuaranteeState: string;
+  treasuryErrVaultInput: string;
+  treasuryErrVaultState: string;
 
   // -- P6-T11a: partner directory ------------------------------------------------
   partnersSearchPlaceholder: string;
@@ -9471,6 +9558,93 @@ const ar: Dictionary = {
   treasuryErrStatementReconciled: "الكشف مسوّى مسبقاً — الفترة مقفلة.",
   treasuryErrPeriodLocked: "التاريخ يقع ضمن فترة مسوّاة لهذا الحساب.",
   treasuryErrMovementMatched: "الحركة مطابقة لسطر كشف آخر مسبقاً.",
+  // -- PHASE-053 (W-63 — T-14): the treasury boards' keys -----------------------
+  treasuryForecastTitle: "توقعات التدفق النقدي",
+  treasuryForecastHeading: "مستندات التوقع",
+  treasuryForecastEmpty: "لا مستندات توقع",
+  treasuryForecastName: "اسم المستند",
+  treasuryForecastAsOf: "حتى تاريخ",
+  treasuryForecastHorizon: "نهاية الأفق",
+  treasuryForecastAssemble: "تجميع توقع",
+  treasuryForecastAssembled: "جُمّع مستند التوقع من المصادر الثلاثة",
+  treasuryForecastDetail: "التفاصيل",
+  treasuryForecastVariance: "الانحراف عن الفعلي",
+  treasuryForecastAddManual: "سطر يدوي",
+  treasuryForecastManualAdded: "أُضيف السطر اليدوي",
+  treasuryForecastFinalize: "تثبيت (نهائي)",
+  treasuryForecastFinalized: "ثُبّت المستند — لقطة نهائية للانحراف",
+  treasuryForecastFinalizeConfirm: "التثبيت نهائي باتجاه واحد — لا تعديل بعد التثبيت. أأكّد؟",
+  treasuryForecastRemoveConfirm: "حذف مستند المسودة؟",
+  treasuryForecastRemoved: "حُذف مستند المسودة",
+  treasuryForecastBucket: "اليوم",
+  treasuryForecastBuckets: "الدلاء اليومية",
+  treasuryForecastInflow: "تدفق داخل",
+  treasuryForecastOutflow: "تدفق خارج",
+  treasuryForecastCumulative: "التراكمي",
+  treasuryForecastSource: "المصدر",
+  treasuryForecastDirection: "الاتجاه",
+  treasuryForecastLines: "سطور التوقع",
+  treasuryForecastOpening: "الرصيد الافتتاحي",
+  treasuryForecastDiscarded: "المستبعد",
+  treasuryForecastNet: "الصافي المتوقع",
+  treasuryForecastActual: "الفعلي",
+  treasuryForecastRateHint: "سعر الصرف الفعّال — لا سعر مُختلق أبداً",
+  treasuryPositionTitle: "المركز النقدي",
+  treasuryPositionHeading: "المركز النقدي اليومي",
+  treasuryPositionType: "النوع",
+  treasuryPositionPosted: "المرحّل (عملة الحساب)",
+  treasuryPositionPostedBase: "المرحّل (الأساس)",
+  treasuryPositionPendingIn: "الوارد المستحق",
+  treasuryPositionPendingOut: "الصادر المستحق",
+  treasuryPositionExpected: "المرصود (الأساس)",
+  treasuryPositionUpcoming: "قادم بعد التاريخ",
+  treasuryPositionArOpen: "ذمم العملاء المفتوحة",
+  treasuryPositionApOpen: "ذمم الموردين المفتوحة",
+  treasuryPositionBaseTotal: "الإجمالي (الأساس)",
+  treasuryPositionCount: "العدد",
+  treasuryPositionAccounts: "الحسابات",
+  treasuryPositionOpenItems: "البنود المفتوحة",
+  treasuryPositionEmpty: "لا بيانات",
+  treasuryPositionDetail: "تفاصيل الحساب",
+  treasuryPositionByCurrency: "الأرصدة حسب العملة (المحلي / الأساس)",
+  treasuryGuaranteeTitle: "الضمانات البنكية",
+  treasuryGuaranteeHeading: "سجل الضمانات",
+  treasuryGuaranteeEmpty: "لا ضمانات",
+  treasuryGuaranteeNo: "رقم الضمان",
+  treasuryGuaranteeBeneficiary: "المستفيد",
+  treasuryGuaranteeBank: "البنك المُصدر",
+  treasuryGuaranteeMargin: "هامش التغطية",
+  treasuryGuaranteeExpiry: "تاريخ الانتهاء",
+  treasuryGuaranteeIssue: "إصدار ضمان",
+  treasuryGuaranteeIssued: "أُصدر الضمان",
+  treasuryGuaranteeIssueDate: "تاريخ الإصدار",
+  treasuryGuaranteeRelease: "تحرير",
+  treasuryGuaranteeSweep: "تشغيل مسح الانتهاء",
+  treasuryGuaranteeSwept: "جُرى مسح الانتهاء — التنبيهات في مركز الإشعارات",
+  treasuryVaultTitle: "الخزائن والصناديق",
+  treasuryVaultHeading: "سجل الخزائن",
+  treasuryVaultEmpty: "لا خزائن",
+  treasuryVaultLocation: "الموقع",
+  treasuryVaultCustodian: "أمين الخزنة (معرّف موظف)",
+  treasuryVaultCreate: "إنشاء خزنة",
+  treasuryVaultCreated: "أُنشئت الخزنة",
+  treasuryVaultDetail: "تفاصيل الخزنة",
+  treasuryVaultBalances: "الأرصدة حسب العملة",
+  treasuryVaultTransactions: "حركات الخزنة",
+  treasuryVaultAddTx: "حركة خزنة",
+  treasuryVaultTxAdded: "سُجلت الحركة",
+  treasuryVaultClose: "إغلاق الخزنة",
+  treasuryVaultClosed: "أُغلقت الخزنة",
+  treasuryVaultCloseConfirm: "إغلاق الخزنة؟ لا حركات بعد الإغلاق.",
+  treasuryVaultAmount: "المبلغ",
+  treasuryVaultCounterAccount: "الحساب المقابل (GL)",
+  treasuryVaultValueDate: "تاريخ الحركة",
+  treasuryErrForecastInput: "مدخلات التوقع غير صالحة — راجع الأفق والمبالح والسعر",
+  treasuryErrForecastState: "حالة مستند التوقع لا تسمح بهذا الإجراء (الانحراف يقرأ من اللقطة النهائية فقط)",
+  treasuryErrGuaranteeInput: "مدخلات الضمان غير صالحة — راجع التواريخ والمبلغ والسعر",
+  treasuryErrGuaranteeState: "حالة الضمان لا تسمح بهذا الإجراء",
+  treasuryErrVaultInput: "مدخلات الخزنة غير صالحة — راجع الرمز والاسمين والمبلغ",
+  treasuryErrVaultState: "حالة الخزنة لا تسمح بهذا الإجراء",
 
   // -- P6-T11a: partner directory ------------------------------------------------
   partnersSearchPlaceholder: "ابحث بالاسم أو الرمز أو الرقم الضريبي…",
@@ -17876,6 +18050,93 @@ const en: Dictionary = {
   treasuryErrStatementReconciled: "Statement already reconciled — the period is locked.",
   treasuryErrPeriodLocked: "The date falls in a reconciled statement period for this account.",
   treasuryErrMovementMatched: "The cash movement is already matched to another statement line.",
+  // -- PHASE-053 (W-63 — T-14): the treasury boards' keys -----------------------
+  treasuryForecastTitle: "Cash-flow forecasts",
+  treasuryForecastHeading: "Forecast documents",
+  treasuryForecastEmpty: "No forecast documents",
+  treasuryForecastName: "Document name",
+  treasuryForecastAsOf: "As of",
+  treasuryForecastHorizon: "Horizon end",
+  treasuryForecastAssemble: "Assemble forecast",
+  treasuryForecastAssembled: "Forecast assembled from the three feeds",
+  treasuryForecastDetail: "Detail",
+  treasuryForecastVariance: "Variance vs actual",
+  treasuryForecastAddManual: "Manual line",
+  treasuryForecastManualAdded: "Manual line added",
+  treasuryForecastFinalize: "Finalize",
+  treasuryForecastFinalized: "Finalized — the variance's frozen snapshot",
+  treasuryForecastFinalizeConfirm: "The freeze is one-way FINAL — no edits after. Confirm?",
+  treasuryForecastRemoveConfirm: "Remove the DRAFT document?",
+  treasuryForecastRemoved: "DRAFT document removed",
+  treasuryForecastBucket: "Bucket date",
+  treasuryForecastBuckets: "Daily buckets",
+  treasuryForecastInflow: "Inflow",
+  treasuryForecastOutflow: "Outflow",
+  treasuryForecastCumulative: "Cumulative",
+  treasuryForecastSource: "Source",
+  treasuryForecastDirection: "Direction",
+  treasuryForecastLines: "Forecast lines",
+  treasuryForecastOpening: "Opening balance",
+  treasuryForecastDiscarded: "Discarded",
+  treasuryForecastNet: "Forecast net",
+  treasuryForecastActual: "Actual",
+  treasuryForecastRateHint: "The effective exchange rate — never fabricated",
+  treasuryPositionTitle: "Cash position",
+  treasuryPositionHeading: "Daily cash position",
+  treasuryPositionType: "Type",
+  treasuryPositionPosted: "Posted (own currency)",
+  treasuryPositionPostedBase: "Posted (base)",
+  treasuryPositionPendingIn: "Pending in (due)",
+  treasuryPositionPendingOut: "Pending out (due)",
+  treasuryPositionExpected: "Expected (base)",
+  treasuryPositionUpcoming: "Upcoming",
+  treasuryPositionArOpen: "AR open items",
+  treasuryPositionApOpen: "AP open items",
+  treasuryPositionBaseTotal: "Total (base)",
+  treasuryPositionCount: "Count",
+  treasuryPositionAccounts: "Accounts",
+  treasuryPositionOpenItems: "Open items",
+  treasuryPositionEmpty: "No data",
+  treasuryPositionDetail: "Account detail",
+  treasuryPositionByCurrency: "Balances by currency (own / base)",
+  treasuryGuaranteeTitle: "Bank guarantees",
+  treasuryGuaranteeHeading: "Guarantees register",
+  treasuryGuaranteeEmpty: "No guarantees",
+  treasuryGuaranteeNo: "Guarantee no.",
+  treasuryGuaranteeBeneficiary: "Beneficiary",
+  treasuryGuaranteeBank: "Issuing bank",
+  treasuryGuaranteeMargin: "Margin",
+  treasuryGuaranteeExpiry: "Expiry date",
+  treasuryGuaranteeIssue: "Issue guarantee",
+  treasuryGuaranteeIssued: "Guarantee issued",
+  treasuryGuaranteeIssueDate: "Issue date",
+  treasuryGuaranteeRelease: "Release",
+  treasuryGuaranteeSweep: "Run expiry sweep",
+  treasuryGuaranteeSwept: "Expiry sweep run — alerts land in the notifications center",
+  treasuryVaultTitle: "Vaults & boxes",
+  treasuryVaultHeading: "Vault registers",
+  treasuryVaultEmpty: "No vaults",
+  treasuryVaultLocation: "Location",
+  treasuryVaultCustodian: "Custodian (employee id)",
+  treasuryVaultCreate: "Create vault",
+  treasuryVaultCreated: "Vault created",
+  treasuryVaultDetail: "Vault detail",
+  treasuryVaultBalances: "Balances by currency",
+  treasuryVaultTransactions: "Vault transactions",
+  treasuryVaultAddTx: "Vault movement",
+  treasuryVaultTxAdded: "Movement recorded",
+  treasuryVaultClose: "Close vault",
+  treasuryVaultClosed: "Vault closed",
+  treasuryVaultCloseConfirm: "Close the vault? No movements after closing.",
+  treasuryVaultAmount: "Amount",
+  treasuryVaultCounterAccount: "Counter GL account",
+  treasuryVaultValueDate: "Value date",
+  treasuryErrForecastInput: "The forecast input is invalid — check the horizon, the amounts and the rate",
+  treasuryErrForecastState: "The forecast document's state refuses this action (the variance reads the FINAL snapshot only)",
+  treasuryErrGuaranteeInput: "The guarantee input is invalid — check the dates, the amount and the rate",
+  treasuryErrGuaranteeState: "The guarantee's state refuses this action",
+  treasuryErrVaultInput: "The vault input is invalid — check the code, the bilingual names and the amount",
+  treasuryErrVaultState: "The vault's state refuses this action",
 
   // -- P6-T11a: partner directory ------------------------------------------------
   partnersSearchPlaceholder: "Search by name, code, or tax number…",
