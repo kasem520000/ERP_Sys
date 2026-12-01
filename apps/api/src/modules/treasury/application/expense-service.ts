@@ -9,12 +9,14 @@ import { TaxResolverService } from "../../tax/application/tax-resolver-service";
 import { expenseTaxLeg, recordDocumentTaxSummary } from "../../tax/application/posting-adapter";
 import type { ResolvedLine } from "../../tax/domain/resolver";
 import * as store from "../infrastructure/treasury.store";
+import * as spendStore from "../infrastructure/spend.store";
 import {
   ExpenseCategoryNotFoundError,
   ExpenseCategoryCodeTakenError,
   ExpenseNotFoundError,
   ExpenseReceiptRequiredError,
   ExpenseApprovalRequiredError,
+  SpendRateUnresolvedError,
   TreasuryDocumentStateError,
 } from "../domain/treasury-errors";
 import {
@@ -28,6 +30,7 @@ import {
   resolveDocumentRate,
 } from "./document-support";
 import { PettyCashGuard } from "./petty-cash-service";
+import { Decimal } from "@erp/domain-core";
 
 /**
  * Expense service (PHASE-008 T8; BR-023; G-11): bilingual categories
@@ -116,6 +119,9 @@ export class ExpenseService {
     descriptionAr: string | null;
     actorId: string | null;
     overridePettyLimit?: boolean;
+    /** PHASE-053 (W-61 — T-11, migration 0145): the claims' travel link
+     * (the per-diem settlement reconciliation's own join). */
+    travelRequestId?: string | null;
   }) {
     const amount = requirePositiveAmount(input.amount, "expense amount");
     const category = await store.findExpenseCategoryById(input.categoryId);
@@ -130,6 +136,16 @@ export class ExpenseService {
       currencyCode: input.currencyCode,
       exchangeRate: input.exchangeRate,
     }));
+    // THE TRAVEL LINK (the 0145 join — the request must exist in this
+    // tenant; the settlement reads the link, never guesses it).
+    if (input.travelRequestId !== undefined && input.travelRequestId !== null) {
+      const request = await spendStore.findTravelRequestById(input.travelRequestId);
+      if (request === undefined) {
+        throw new TreasuryDocumentStateError(
+          `travel request ${input.travelRequestId} does not exist in this tenant — the claim's travel link refuses`,
+        );
+      }
+    }
     await this.pettyCash.assertSingleTxCap({
       account,
       amount,
@@ -145,6 +161,159 @@ export class ExpenseService {
       entityId: created.id,
       actorId: input.actorId ?? undefined,
       after: { amount, category: category.code, payee: input.payeeName, valueDate: input.valueDate },
+    });
+    return created;
+  }
+
+  /**
+   * PHASE-053 (W-61 — T-11 + items 13–15, D-13): THE MILEAGE CLAIM KIND —
+   * distance × the tenant's effective rate at the claim date (the 0140
+   * register's own lookup, BR-055: an unresolvable rate is the typed
+   * refusal, never a fabricated one); THE ODOMETER LAW: when the pair is
+   * present the distance MUST equal end − start exactly (the evidence and
+   * the claim agree — the typed refusal otherwise); the vehicles registry
+   * link + the route evidence ride as the claim's own evidence family.
+   * The claim lands DRAFT with its rate snapshot; submit/approve/post
+   * ride the standing G-11 engine unchanged (the posting is identical).
+   */
+  async createMileageClaim(input: {
+    categoryId: string;
+    cashAccountId: string;
+    payeeName: string;
+    exchangeRate: string | null;
+    taxCodeId: string | null;
+    receiptFileId: string | null;
+    valueDate: string;
+    description: string | null;
+    descriptionAr: string | null;
+    actorId: string | null;
+    overridePettyLimit?: boolean;
+    travelRequestId?: string | null;
+    distanceKm: string;
+    vehicleKind?: string | null;
+    odometerStart?: string | null;
+    odometerEnd?: string | null;
+    vehicleId?: string | null;
+    routeEvidence?: string | null;
+  }) {
+    const category = await store.findExpenseCategoryById(input.categoryId);
+    if (category === undefined || !category.isActive) {
+      throw new ExpenseCategoryNotFoundError(input.categoryId);
+    }
+    // THE ODOMETER PAIR LAW: both or neither; end ≥ start.
+    const odometerStart = input.odometerStart ?? null;
+    const odometerEnd = input.odometerEnd ?? null;
+    if ((odometerStart === null) !== (odometerEnd === null)) {
+      throw new TreasuryDocumentStateError(
+        "the odometer pair is both-or-neither (odometerStart ⇔ odometerEnd)",
+      );
+    }
+    const distance = new Decimal(input.distanceKm);
+    if (!distance.isFinite() || distance.lte(0)) {
+      throw new TreasuryDocumentStateError(
+        `the distance must be a positive decimal (1-dp): ${input.distanceKm}`,
+      );
+    }
+    // THE ODOMETER AGREEMENT LAW: when the pair is present, the distance
+    // equals end − start EXACTLY (the evidence and the claim agree).
+    if (odometerStart !== null && odometerEnd !== null) {
+      const derived = new Decimal(odometerEnd).minus(new Decimal(odometerStart));
+      if (derived.lte(0)) {
+        throw new TreasuryDocumentStateError(
+          `odometerEnd ${odometerEnd} must exceed odometerStart ${odometerStart}`,
+        );
+      }
+      if (derived.toDecimalPlaces(1, Decimal.ROUND_HALF_UP).comparedTo(distance) !== 0) {
+        throw new TreasuryDocumentStateError(
+          `the distance ${input.distanceKm} km does not match the odometer pair ` +
+            `(${odometerStart} → ${odometerEnd} = ${derived.toFixed(1)} km) — the evidence and the claim must agree`,
+        );
+      }
+    }
+    // THE EFFECTIVE RATE LOOKUP (the 0140 register's own walk at the
+    // claim date — the vehicle-kind axis when present).
+    const rateRow = await spendStore.resolveMileageRate({
+      atDate: input.valueDate,
+      vehicleKind: input.vehicleKind ?? null,
+    });
+    if (rateRow === undefined) {
+      throw new SpendRateUnresolvedError({
+        kind: "mileage",
+        reason:
+          `no mileage rate resolves at ${input.valueDate}` +
+          (input.vehicleKind !== undefined && input.vehicleKind !== null
+            ? ` for vehicle kind "${input.vehicleKind}"`
+            : " (the default class)") +
+          " — define the tenant rate with its documented source (BR-055: never a fabricated rate)",
+      });
+    }
+    // THE AMOUNT: distance × rate (canonical 4-dp, ADR-0009).
+    const amount = moneyMultiply(input.distanceKm, rateRow.ratePerKm);
+    const account = requireActiveAccountInCurrency(
+      await store.findCashAccountById(input.cashAccountId),
+      rateRow.currencyCode,
+    );
+    void (await resolveDocumentRate({
+      currencyCode: rateRow.currencyCode,
+      exchangeRate: input.exchangeRate,
+    }));
+    if (input.travelRequestId !== undefined && input.travelRequestId !== null) {
+      const request = await spendStore.findTravelRequestById(input.travelRequestId);
+      if (request === undefined) {
+        throw new TreasuryDocumentStateError(
+          `travel request ${input.travelRequestId} does not exist in this tenant — the claim's travel link refuses`,
+        );
+      }
+    }
+    if (
+      input.routeEvidence !== undefined &&
+      input.routeEvidence !== null &&
+      (input.routeEvidence.trim().length < 1 || input.routeEvidence.length > 500)
+    ) {
+      throw new TreasuryDocumentStateError("routeEvidence is 1–500 characters when present");
+    }
+    await this.pettyCash.assertSingleTxCap({
+      account,
+      amount,
+      override: input.overridePettyLimit === true,
+      actorId: input.actorId,
+    });
+    const created = await store.insertExpense({
+      categoryId: input.categoryId,
+      cashAccountId: input.cashAccountId,
+      payeeName: input.payeeName,
+      currencyCode: rateRow.currencyCode,
+      amount,
+      exchangeRate: input.exchangeRate,
+      taxCodeId: input.taxCodeId,
+      receiptFileId: input.receiptFileId,
+      valueDate: input.valueDate,
+      description: input.description,
+      descriptionAr: input.descriptionAr,
+      createdBy: input.actorId,
+      claimKind: "MILEAGE",
+      travelRequestId: input.travelRequestId ?? null,
+      distanceKm: distance.toDecimalPlaces(1, Decimal.ROUND_HALF_UP).toFixed(1),
+      mileageRateId: rateRow.id,
+      odometerStart,
+      odometerEnd,
+      vehicleId: input.vehicleId ?? null,
+      routeEvidence: input.routeEvidence ?? null,
+    });
+    await this.audit.record({
+      action: "treasury.mileage_claim_created",
+      entityType: "expense",
+      entityId: created.id,
+      actorId: input.actorId ?? undefined,
+      after: {
+        distanceKm: created.distanceKm,
+        ratePerKm: rateRow.ratePerKm,
+        rateSource: rateRow.sourceDocument,
+        amount,
+        currencyCode: rateRow.currencyCode,
+        vehicleKind: input.vehicleKind ?? null,
+        travelRequest: input.travelRequestId ?? null,
+      },
     });
     return created;
   }

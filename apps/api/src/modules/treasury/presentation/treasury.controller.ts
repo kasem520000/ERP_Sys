@@ -126,6 +126,32 @@ const expenseSchema = z.object({
   description: z.string().min(1).max(2000).nullable().optional(),
   descriptionAr: z.string().min(1).max(2000).nullable().optional(),
   overridePettyLimit: z.boolean().optional(),
+  // PHASE-053 (W-61 — T-11, migration 0145): the claims' travel link
+  // (the per-diem settlement reconciliation's own join).
+  travelRequestId: UUID.nullable().optional(),
+});
+
+// PHASE-053 (W-61 — T-11 + items 13–15, D-13): the mileage claim kind —
+// distance × the tenant's effective rate at the claim date (the amount
+// COMPUTES server-side; the odometer pair is the evidence law).
+const mileageClaimSchema = z.object({
+  categoryId: UUID,
+  cashAccountId: UUID,
+  payeeName: z.string().min(1).max(160),
+  exchangeRate: RATE,
+  taxCodeId: UUID.nullable().optional(),
+  receiptFileId: UUID.nullable().optional(),
+  valueDate: DATE,
+  description: z.string().min(1).max(2000).nullable().optional(),
+  descriptionAr: z.string().min(1).max(2000).nullable().optional(),
+  overridePettyLimit: z.boolean().optional(),
+  travelRequestId: UUID.nullable().optional(),
+  distanceKm: z.string().regex(/^\d+(\.\d{1})?$/, "distance in km (1-dp)"),
+  vehicleKind: z.string().min(1).max(60).nullable().optional(),
+  odometerStart: z.string().regex(/^\d+(\.\d{1})?$/).nullable().optional(),
+  odometerEnd: z.string().regex(/^\d+(\.\d{1})?$/).nullable().optional(),
+  vehicleId: UUID.nullable().optional(),
+  routeEvidence: z.string().min(1).max(500).nullable().optional(),
 });
 
 const transferSchema = z.object({
@@ -813,6 +839,42 @@ export class TreasuryController {
         descriptionAr: input.descriptionAr ?? null,
         actorId: identity.userId,
         overridePettyLimit: input.overridePettyLimit,
+        // PHASE-053 (W-61 — T-11, migration 0145): the claims' travel link.
+        travelRequestId: input.travelRequestId ?? null,
+      }),
+    );
+  }
+
+  // PHASE-053 (W-61 — T-11 + items 13–15, D-13): THE MILEAGE CLAIM KIND —
+  // distance × the tenant's effective rate at the claim date; the amount
+  // COMPUTES server-side (the rate register's own snapshot rides the
+  // claim); the submit/approve/post acts ride the standing expenses
+  // routes unchanged (the G-11 posting is identical).
+  @Post("expenses/mileage")
+  @RequirePermissions("treasury.expenses.create")
+  async createMileageClaim(@Req() request: Request, @Body() body: unknown): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const input = mileageClaimSchema.parse(body);
+    return envelope(
+      await this.expenses.createMileageClaim({
+        categoryId: input.categoryId,
+        cashAccountId: input.cashAccountId,
+        payeeName: input.payeeName,
+        exchangeRate: input.exchangeRate ?? null,
+        taxCodeId: input.taxCodeId ?? null,
+        receiptFileId: input.receiptFileId ?? null,
+        valueDate: input.valueDate,
+        description: input.description ?? null,
+        descriptionAr: input.descriptionAr ?? null,
+        actorId: identity.userId,
+        overridePettyLimit: input.overridePettyLimit,
+        travelRequestId: input.travelRequestId ?? null,
+        distanceKm: input.distanceKm,
+        vehicleKind: input.vehicleKind ?? null,
+        odometerStart: input.odometerStart ?? null,
+        odometerEnd: input.odometerEnd ?? null,
+        vehicleId: input.vehicleId ?? null,
+        routeEvidence: input.routeEvidence ?? null,
       }),
     );
   }

@@ -6788,6 +6788,19 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/treasury/mileage-rates",
     permission: "treasury.employee_spend.manage",
   },
+  // PHASE-053 (W-61 — T-11 + items 13–15, dated 2026-12-03): THE MILEAGE
+  // CLAIM KIND on the claims engine — distance × the tenant's effective
+  // rate at the claim date (the amount computes server-side; the rate
+  // register's own snapshot rides the claim; the odometer pair is the
+  // evidence law) on the STANDING treasury.expenses.create key (the
+  // submit/approve/post acts ride the existing expenses routes — the
+  // G-11 posting is identical; zero new keys, the drift stays 380 = 380;
+  // ROUTE_PERMISSIONS 1,314 -> 1,315).
+  {
+    method: "POST",
+    path: "/api/v1/treasury/expenses/mileage",
+    permission: "treasury.expenses.create",
+  },
 ];
 
 /**

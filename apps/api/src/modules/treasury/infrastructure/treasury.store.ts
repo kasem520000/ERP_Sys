@@ -791,13 +791,27 @@ export interface ExpenseRow {
   descriptionAr: string | null;
   postedJournalId: string | null;
   createdBy: string | null;
+  /** PHASE-053 (W-61 — T-11, migration 0145): the mileage kind + the
+   * travel link (the per-diem settlement reconciliation's own join). */
+  claimKind: string;
+  travelRequestId: string | null;
+  distanceKm: string | null;
+  mileageRateId: string | null;
+  odometerStart: string | null;
+  odometerEnd: string | null;
+  vehicleId: string | null;
+  routeEvidence: string | null;
 }
 
 const EXPENSE_COLUMNS = sql`e.id, e.status, e.expense_no AS "expenseNo", e.category_id AS "categoryId",
   c.code AS "categoryCode", e.cash_account_id AS "cashAccountId", e.payee_name AS "payeeName",
   e.currency_code AS "currencyCode", e.amount, e.exchange_rate AS "exchangeRate", e.tax_code_id AS "taxCodeId",
   e.receipt_file_id AS "receiptFileId", e.value_date AS "valueDate", e.description,
-  e.description_ar AS "descriptionAr", e.posted_journal_id AS "postedJournalId", e.created_by AS "createdBy"`;
+  e.description_ar AS "descriptionAr", e.posted_journal_id AS "postedJournalId", e.created_by AS "createdBy",
+  e.claim_kind AS "claimKind", e.travel_request_id AS "travelRequestId",
+  e.distance_km::text AS "distanceKm", e.mileage_rate_id AS "mileageRateId",
+  e.odometer_start::text AS "odometerStart", e.odometer_end::text AS "odometerEnd",
+  e.vehicle_id AS "vehicleId", e.route_evidence AS "routeEvidence"`;
 
 export async function insertExpense(input: {
   categoryId: string;
@@ -812,15 +826,30 @@ export async function insertExpense(input: {
   description: string | null;
   descriptionAr: string | null;
   createdBy: string | null;
+  /** PHASE-053 (W-61 — T-11, migration 0145): the mileage kind + the
+   * travel link (all nullable on the EXPENSE class — the standing
+   * rows' shape untouched). */
+  claimKind?: "EXPENSE" | "MILEAGE";
+  travelRequestId?: string | null;
+  distanceKm?: string | null;
+  mileageRateId?: string | null;
+  odometerStart?: string | null;
+  odometerEnd?: string | null;
+  vehicleId?: string | null;
+  routeEvidence?: string | null;
 }): Promise<ExpenseRow> {
   const id = generateUuidV7();
   await tenantTx().execute(sql`
     INSERT INTO expenses (id, tenant_id, category_id, cash_account_id, payee_name, currency_code, amount,
-                          exchange_rate, tax_code_id, receipt_file_id, value_date, description, description_ar, created_by)
+                          exchange_rate, tax_code_id, receipt_file_id, value_date, description, description_ar,
+                          created_by, claim_kind, travel_request_id, distance_km, mileage_rate_id,
+                          odometer_start, odometer_end, vehicle_id, route_evidence)
     VALUES (${id}, erp.current_tenant_id(), ${input.categoryId}, ${input.cashAccountId}, ${input.payeeName},
             ${input.currencyCode}, ${input.amount}, ${input.exchangeRate}, ${input.taxCodeId},
             ${input.receiptFileId}, ${input.valueDate}, ${input.description}, ${input.descriptionAr},
-            ${input.createdBy})
+            ${input.createdBy}, ${input.claimKind ?? "EXPENSE"}, ${input.travelRequestId ?? null},
+            ${input.distanceKm ?? null}, ${input.mileageRateId ?? null}, ${input.odometerStart ?? null},
+            ${input.odometerEnd ?? null}, ${input.vehicleId ?? null}, ${input.routeEvidence ?? null})
   `);
   return findExpenseById(id) as Promise<ExpenseRow>;
 }

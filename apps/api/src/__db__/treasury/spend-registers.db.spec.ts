@@ -18,6 +18,7 @@ import {
   SpendRateUnresolvedError,
   TravelRequestInputInvalidError,
   TravelRequestStateError,
+  TreasuryDocumentStateError,
 } from "../../modules/treasury/domain/treasury-errors";
 import * as treasuryStore from "../../modules/treasury/infrastructure/treasury.store";
 
@@ -454,6 +455,211 @@ describe("PHASE-053 W-61 — THE BR-023 BRIDGED LIFECYCLE (the 052 compatibility
         }),
       ),
     ).rejects.toBeInstanceOf(TravelRequestInputInvalidError);
+  });
+});
+
+describe("PHASE-053 W-61 — THE MILEAGE CLAIM KIND (the claims engine extension)", () => {
+  let requestId = "";
+
+  beforeAll(async () => {
+    // The domestic per-diem policy (the Jeddah trip's own resolution).
+    await withTenant(TENANT_W61S, () =>
+      spend.upsertPerDiem(ACTOR, {
+        destinationCountry: "SA",
+        grade: "EXECUTIVE",
+        dailyRate: "600.0000",
+        currencyCode: "SAR",
+        effectiveFrom: "2026-01-01",
+        effectiveTo: null,
+        sourceDocument: "HR Travel Policy v3.2 §4.3 (domestic)",
+        note: null,
+      }),
+    );
+    const created = await withTenant(TENANT_W61S, () =>
+      spend.createTravel(ACTOR, {
+        requestNo: "W61S-TR-200",
+        employeeId,
+        destination: "Jeddah",
+        destinationCountry: "SA",
+        purpose: "the mileage fixture trip",
+        departureDate: "2026-09-01",
+        returnDate: "2026-09-03",
+        estimatedAmount: null,
+        estimatedCurrency: null,
+        note: null,
+      }),
+    );
+    await withTenant(TENANT_W61S, () => spend.submitTravel(ACTOR, created.id));
+    await withTenant(TENANT_W61S, () => spend.approveTravel(APPROVER, created.id));
+    requestId = created.id;
+  });
+
+  it("computes the amount = distance × the effective rate; the evidence family rides the claim", async () => {
+    const category = await withTenant(TENANT_W61S, async () => {
+      const row = (await treasuryStore.listExpenseCategories(true)).find((r) => r.code === "W61S");
+      if (row === undefined) throw new Error("W61s fixture category missing");
+      return row;
+    });
+    const created = await withTenant(TENANT_W61S, () =>
+      expenses.createMileageClaim({
+        categoryId: category.id,
+        cashAccountId,
+        payeeName: "Site visits",
+        exchangeRate: null,
+        taxCodeId: null,
+        receiptFileId: null,
+        valueDate: "2026-09-02",
+        description: null,
+        descriptionAr: null,
+        actorId: ACTOR,
+        travelRequestId: requestId,
+        distanceKm: "120.5",
+        odometerStart: "45000.0",
+        odometerEnd: "45120.5",
+        routeEvidence: "HQ → Dammam port → HQ",
+      }),
+    );
+    expect(created.claimKind).toBe("MILEAGE");
+    // 120.5 km × 2.5000 SAR/km = 301.2500 (the register's step-2 rate).
+    expect(created.amount).toBe("301.2500");
+    expect(created.currencyCode).toBe("SAR");
+    expect(created.distanceKm).toBe("120.5");
+    expect(created.mileageRateId).not.toBeNull();
+    expect(created.odometerStart).toBe("45000.0");
+    expect(created.odometerEnd).toBe("45120.5");
+    expect(created.travelRequestId).toBe(requestId);
+    expect(created.status).toBe("DRAFT");
+  });
+
+  it("THE ODOMETER AGREEMENT LAW: a mismatched pair refuses typed", async () => {
+    const category = await withTenant(TENANT_W61S, async () => {
+      const row = (await treasuryStore.listExpenseCategories(true)).find((r) => r.code === "W61S");
+      if (row === undefined) throw new Error("W61s fixture category missing");
+      return row;
+    });
+    await expect(
+      withTenant(TENANT_W61S, () =>
+        expenses.createMileageClaim({
+          categoryId: category.id,
+          cashAccountId,
+          payeeName: "Mismatch",
+          exchangeRate: null,
+          taxCodeId: null,
+          receiptFileId: null,
+          valueDate: "2026-09-02",
+          description: null,
+          descriptionAr: null,
+          actorId: ACTOR,
+          distanceKm: "130.0",
+          odometerStart: "45000.0",
+          odometerEnd: "45120.5",
+        }),
+      ),
+    ).rejects.toBeInstanceOf(TreasuryDocumentStateError);
+    // The half-pair refuses too (the both-or-neither law).
+    await expect(
+      withTenant(TENANT_W61S, () =>
+        expenses.createMileageClaim({
+          categoryId: category.id,
+          cashAccountId,
+          payeeName: "Half pair",
+          exchangeRate: null,
+          taxCodeId: null,
+          receiptFileId: null,
+          valueDate: "2026-09-02",
+          description: null,
+          descriptionAr: null,
+          actorId: ACTOR,
+          distanceKm: "10.0",
+          odometerStart: "1000.0",
+        }),
+      ),
+    ).rejects.toBeInstanceOf(TreasuryDocumentStateError);
+  });
+
+  it("THE NO-FABRICATED-RATE REFUSAL: an unresolvable mileage rate refuses typed", async () => {
+    const category = await withTenant(TENANT_W61S, async () => {
+      const row = (await treasuryStore.listExpenseCategories(true)).find((r) => r.code === "W61S");
+      if (row === undefined) throw new Error("W61s fixture category missing");
+      return row;
+    });
+    // The register's rates start 2026-01-01 — a 2025 claim date resolves
+    // nothing (the fail-closed walk).
+    await expect(
+      withTenant(TENANT_W61S, () =>
+        expenses.createMileageClaim({
+          categoryId: category.id,
+          cashAccountId,
+          payeeName: "Too early",
+          exchangeRate: null,
+          taxCodeId: null,
+          receiptFileId: null,
+          valueDate: "2025-06-01",
+          description: null,
+          descriptionAr: null,
+          actorId: ACTOR,
+          distanceKm: "10.0",
+        }),
+      ),
+    ).rejects.toBeInstanceOf(SpendRateUnresolvedError);
+  });
+
+  it("posts through the standing G-11 engine (the submit/approve/post acts unchanged); the settlement reads the mileage face", async () => {
+    const category = await withTenant(TENANT_W61S, async () => {
+      const row = (await treasuryStore.listExpenseCategories(true)).find((r) => r.code === "W61S");
+      if (row === undefined) throw new Error("W61s fixture category missing");
+      return row;
+    });
+    const created = await withTenant(TENANT_W61S, () =>
+      expenses.createMileageClaim({
+        categoryId: category.id,
+        cashAccountId,
+        payeeName: "Client rounds",
+        exchangeRate: null,
+        taxCodeId: null,
+        receiptFileId: null,
+        valueDate: "2026-09-02",
+        description: null,
+        descriptionAr: null,
+        actorId: ACTOR,
+        travelRequestId: requestId,
+        distanceKm: "80.0",
+      }),
+    );
+    // BR-023: the receipt attaches, then submit (the 'none' category
+    // approves) + post through the standing engine.
+    const file = await suClient.query<{ id: string }>(
+      `INSERT INTO file_objects (id, tenant_id, owner_type, owner_id, storage_key, name, size_bytes, content_type)
+       VALUES (gen_random_uuid(), $1, 'EXPENSE', $2, $3, 'r.pdf', 10, 'application/pdf') RETURNING id`,
+      [TENANT_W61S, created.id, `treasury/w61s-m-${created.id.slice(0, 8)}.pdf`],
+    );
+    const withReceipt = await withTenant(TENANT_W61S, () =>
+      expenses.createMileageClaim({
+        categoryId: category.id,
+        cashAccountId,
+        payeeName: "Client rounds",
+        exchangeRate: null,
+        taxCodeId: null,
+        receiptFileId: file.rows[0]!.id,
+        valueDate: "2026-09-02",
+        description: null,
+        descriptionAr: null,
+        actorId: ACTOR,
+        travelRequestId: requestId,
+        distanceKm: "80.0",
+      }),
+    );
+    await withTenant(TENANT_W61S, () => expenses.submit(withReceipt.id, ACTOR));
+    const posted = await withTenant(TENANT_W61S, () => expenses.post(withReceipt.id, ACTOR));
+    expect(posted.expenseNo).toMatch(/^EXP-2026-\d{6}$/);
+
+    // The settlement's claims face separates the mileage total.
+    const statement = await withTenant(TENANT_W61S, () =>
+      spend.travelSettlement(requestId, { grade: "EXECUTIVE" }),
+    );
+    expect(statement.claims.posted.mileageTotal).toBe("200.0000");
+    expect(statement.claims.posted.expenseTotal).toBe("0.0000");
+    expect(statement.claims.posted.count).toBe(1);
   });
 });
 
