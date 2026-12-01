@@ -21,6 +21,7 @@ import { TreasuryReconciliationService } from "../application/treasury-reconcili
 import { ForecastService, type ManualLineInput } from "../application/forecast-service";
 import { CashPositionService } from "../application/position-service";
 import { GuaranteesService } from "../application/guarantees-service";
+import { VaultsService } from "../application/vaults-service";
 
 /**
  * Treasury routes (PHASE-008 §4; matrix §3.4): every route is permission-
@@ -222,6 +223,33 @@ const guaranteeIssueSchema = z.object({
   noteAr: z.string().max(500).nullable().optional(),
 });
 
+// PHASE-053 (W-60 — T-07/T-08, D-12): the vault registers' schemas (the
+// safes with custody assignment + the multi-currency cash boxes).
+const vaultCreateSchema = z.object({
+  code: z.string().regex(/^[A-Za-z0-9_.:/-]{1,60}$/),
+  name: z.string().min(1).max(200),
+  nameAr: z.string().min(1).max(200),
+  location: z.string().max(200).nullable().optional(),
+  custodianEmployeeId: UUID.nullable().optional(),
+  note: z.string().max(500).nullable().optional(),
+});
+
+const vaultCloseSchema = z.object({
+  note: z.string().max(500).nullable().optional(),
+});
+
+const vaultTransactionSchema = z.object({
+  direction: z.enum(["IN", "OUT"]),
+  cashAccountId: UUID,
+  counterAccountId: UUID,
+  amount: MONEY,
+  currencyCode: z.string().length(3).optional(),
+  exchangeRate: RATE,
+  valueDate: DATE,
+  memo: z.string().max(500).nullable().optional(),
+  memoAr: z.string().max(500).nullable().optional(),
+});
+
 @Controller("api/v1/treasury")
 export class TreasuryController {
   constructor(
@@ -240,6 +268,7 @@ export class TreasuryController {
     @Inject(ForecastService) private readonly forecasts: ForecastService,
     @Inject(CashPositionService) private readonly positions: CashPositionService,
     @Inject(GuaranteesService) private readonly guarantees: GuaranteesService,
+    @Inject(VaultsService) private readonly vaults: VaultsService,
   ) {}
 
   // -- cash accounts (§2.1) ------------------------------------------------------
@@ -1130,5 +1159,105 @@ export class TreasuryController {
   @HttpCode(HttpStatus.OK)
   async runGuaranteesSweep(): Promise<unknown> {
     return envelope(await this.guarantees.runSweep());
+  }
+
+  // -- vault registers (PHASE-053 W-60 — T-07/T-08, D-12) ----------------------------------------
+
+  @Post("vaults")
+  @RequirePermissions("treasury.vaults.manage")
+  async createVault(@Req() request: Request, @Body() body: unknown): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const input = vaultCreateSchema.parse(body);
+    return envelope(
+      await this.vaults.create(identity.userId, {
+        code: input.code,
+        name: input.name,
+        nameAr: input.nameAr,
+        location: input.location ?? null,
+        custodianEmployeeId: input.custodianEmployeeId ?? null,
+        note: input.note ?? null,
+      }),
+    );
+  }
+
+  @Get("vaults")
+  @RequirePermissions("treasury.vaults.manage")
+  async listVaults(@Query("status") status?: string): Promise<unknown> {
+    return envelope(
+      await this.vaults.list({
+        status: status === undefined ? undefined : z.enum(["ACTIVE", "CLOSED"]).parse(status),
+      }),
+    );
+  }
+
+  @Get("vaults/:id")
+  @RequirePermissions("treasury.vaults.manage")
+  async getVault(@Param("id") id: string): Promise<unknown> {
+    return envelope(await this.vaults.get(id));
+  }
+
+  @Post("vaults/:id/close")
+  @RequirePermissions("treasury.vaults.manage")
+  @HttpCode(HttpStatus.OK)
+  async closeVault(
+    @Req() request: Request,
+    @Param("id") id: string,
+    @Body() body: unknown,
+  ): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const input = vaultCloseSchema.parse(body ?? {});
+    return envelope(await this.vaults.close(identity.userId, id, input.note ?? null));
+  }
+
+  @Post("vaults/:id/transactions")
+  @RequirePermissions("treasury.vaults.manage")
+  async recordVaultTransaction(
+    @Req() request: Request,
+    @Param("id") id: string,
+    @Body() body: unknown,
+  ): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const input = vaultTransactionSchema.parse(body);
+    return envelope(
+      await this.vaults.recordTransaction(identity.userId, {
+        vaultId: id,
+        direction: input.direction,
+        cashAccountId: input.cashAccountId,
+        counterAccountId: input.counterAccountId,
+        amount: input.amount,
+        currencyCode: input.currencyCode,
+        exchangeRate: input.exchangeRate ?? undefined,
+        valueDate: input.valueDate,
+        memo: input.memo ?? null,
+        memoAr: input.memoAr ?? null,
+      }),
+    );
+  }
+
+  @Get("vaults/:id/transactions")
+  @RequirePermissions("treasury.vaults.manage")
+  async listVaultTransactions(
+    @Param("id") id: string,
+    @Query("from") from?: string,
+    @Query("to") to?: string,
+    @Query("direction") direction?: string,
+    @Query("limit") limit?: string,
+  ): Promise<unknown> {
+    return envelope(
+      await this.vaults.transactions({
+        vaultId: id,
+        fromDate: from,
+        toDate: to,
+        direction:
+          direction === undefined ? undefined : z.enum(["IN", "OUT"]).parse(direction),
+        limit: LIMIT.parse(limit ?? undefined),
+      }),
+    );
+  }
+
+  @Get("vaults/:id/balances")
+  @RequirePermissions("treasury.vaults.manage")
+  async vaultBalances(@Param("id") id: string): Promise<unknown> {
+    return envelope(await this.vaults.balances(id));
   }
 }

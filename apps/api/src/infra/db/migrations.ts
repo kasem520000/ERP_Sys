@@ -863,6 +863,11 @@ export const MIGRATIONS: readonly string[] = [
   // ordered WITH the constraint — the 0118/0123/0131 same-increment
   // law; the shared-scope union law re-proven at the cmms-schema arm).
   "0143_treasury_notifications_category",
+  // PHASE-053 (W-60 — T-10, D-12): the cash-moves source widening (the
+  // union 15 -> 16, 'vault_transaction' — the vaults' ledger face rides
+  // cash_movements, never a parallel ledger; the 0117/0123
+  // same-increment law; the shared-scope union law).
+  "0144_vault_source_widening",
 ];
 
 /**

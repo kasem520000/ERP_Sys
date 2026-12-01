@@ -489,7 +489,14 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // writer — the 0118/0123/0131 same-increment law; ZERO table
     // delta — the catalog stays 382; the drift 380 unchanged — the
     // surface binds the W-52-seeded treasury.guarantees.manage key).]
-    expect(files.at(-1)?.tag).toBe("0143_treasury_notifications_category");
+    // [dated 2026-12-03 — PHASE-053 W-60 (T-07/T-08, D-12): the chain
+    // grows 143 -> 144 — the cash-moves source widening (the union
+    // 15 -> 16, 'vault_transaction' WITH the vaults' ledger-face
+    // writer — the 0117/0123 same-increment law; ZERO table delta —
+    // the vault registers' own tables stand at 0137; the drift 380
+    // unchanged — the surface binds the W-52-seeded
+    // treasury.vaults.manage key).]
+    expect(files.at(-1)?.tag).toBe("0144_vault_source_widening");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {

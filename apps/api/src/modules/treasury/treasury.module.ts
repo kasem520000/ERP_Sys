@@ -19,6 +19,7 @@ import { SettlementCore } from "./application/fx-settlement";
 import { ForecastService } from "./application/forecast-service";
 import { CashPositionService } from "./application/position-service";
 import { GuaranteesService } from "./application/guarantees-service";
+import { VaultsService } from "./application/vaults-service";
 import { registerGuaranteesJob } from "./infrastructure/guarantees-sweep.job";
 import { getBoss } from "../../infra/jobs/boss";
 import { TreasuryController } from "./presentation/treasury.controller";
@@ -63,6 +64,10 @@ import { TreasuryController } from "./presentation/treasury.controller";
     // PHASE-053 (W-60 — T-10, D-12): the bank-guarantees register + the
     // expiry sweep (THE EIGHTH standing isolate).
     GuaranteesService,
+    // PHASE-053 (W-60 — T-07/T-08, D-12): the vault registers + the
+    // multi-currency cash boxes (the ledger face rides cash_movements —
+    // the 0144 source widening's writer).
+    VaultsService,
   ],
   exports: [
     AccountService,

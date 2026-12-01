@@ -288,6 +288,24 @@ export class GuaranteeInputInvalidError extends DomainError {
   }
 }
 
+// -- vault registers (PHASE-053 W-60 — T-07/T-08, D-12) -----------------------
+
+export class VaultNotFoundError extends DomainError {
+  constructor(id: string) {
+    super("VAULT_NOT_FOUND", `vault register ${id} does not exist in this tenant`);
+  }
+}
+export class VaultStateError extends DomainError {
+  constructor(details: { vaultId: string; reason: string }) {
+    super("VAULT_STATE_INVALID", details.reason, details);
+  }
+}
+export class VaultInputInvalidError extends DomainError {
+  constructor(message: string) {
+    super("VAULT_INPUT_INVALID", message);
+  }
+}
+
 export const TREASURY_NOT_FOUND_ERRORS: readonly (new (...args: never[]) => DomainError)[] = [
   CashAccountNotFoundError,
   ReceiptNotFoundError,
@@ -302,4 +320,5 @@ export const TREASURY_NOT_FOUND_ERRORS: readonly (new (...args: never[]) => Doma
   MovementNotFoundError,
   ForecastNotFoundError,
   GuaranteeNotFoundError,
+  VaultNotFoundError,
 ];

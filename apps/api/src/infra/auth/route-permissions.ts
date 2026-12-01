@@ -6598,6 +6598,49 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/treasury/guarantees/sweep",
     permission: "treasury.guarantees.manage",
   },
+  // PHASE-053 (W-60 — T-07/T-08, dated 2026-12-03): the vault registers
+  // — the safes with custody assignment + the multi-currency cash
+  // boxes: create/list/get/close + the transactions (record with the
+  // ledger face on cash_movements — the 0144 'vault_transaction'
+  // source widening's writer) + the per-box per-currency balances
+  // read, all seven on the W-52-seeded treasury.vaults.manage key (the
+  // 0142 §1 grants; zero new keys, the drift stays 380 = 380;
+  // ROUTE_PERMISSIONS 1,284 -> 1,291).
+  {
+    method: "POST",
+    path: "/api/v1/treasury/vaults",
+    permission: "treasury.vaults.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/treasury/vaults",
+    permission: "treasury.vaults.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/treasury/vaults/:id",
+    permission: "treasury.vaults.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/treasury/vaults/:id/close",
+    permission: "treasury.vaults.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/treasury/vaults/:id/transactions",
+    permission: "treasury.vaults.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/treasury/vaults/:id/transactions",
+    permission: "treasury.vaults.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/treasury/vaults/:id/balances",
+    permission: "treasury.vaults.manage",
+  },
 ];
 
 /**

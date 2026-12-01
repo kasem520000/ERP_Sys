@@ -1001,6 +1001,13 @@
       "when": 1801022400000,
       "tag": "0143_treasury_notifications_category",
       "breakpoints": true
+    },
+    {
+      "idx": 143,
+      "version": "7",
+      "when": 1801108800000,
+      "tag": "0144_vault_source_widening",
+      "breakpoints": true
     }
   ],
   "version": "7"
