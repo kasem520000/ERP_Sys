@@ -1,31 +1,34 @@
 # Next Action
 
-> **Status:** LIVING DOCUMENT — updated at every phase completion · **Updated:** 2026-12-03 (PHASE-053 W-59 THE FORECASTS + THE POSITION delivered — the acceptance #8 forecast arms GREEN)
+> **Status:** LIVING DOCUMENT — updated at every phase completion · **Updated:** 2026-12-03 (PHASE-053 W-60 step 1 — THE BANK GUARANTEES + THE EIGHTH STANDING ISOLATE delivered at `1e4c081`; the register arms GREEN; the remaining W-60 registers open)
 
 ## The single next action
 
-**PHASE-053 W-60 — THE TREASURY REGISTERS (T-10) OPENS** on the W-59
-delivery head `2d692be` (the owner's standing orders carried: «عند
+**PHASE-053 W-60 — THE TREASURY REGISTERS (T-10) CONTINUES** on the
+step-1 head `1e4c081` (step 1 delivered: the bank guarantees register +
+THE EIGHTH standing isolate — the disjoint 30/14/7/1 ladder + the
+DB-clock law + the structural dedupe + the terminus + the seal + the
+`treasury` notifications category at migration 0143 (the union 20 → 21,
+WITH the writer) + the six routes; the battery green: the 143-chain
+from zero twice · ROUTE_PERMISSIONS 1,284 · drift 380 = 380). THE
+REMAINING REGISTERS (the owner's standing orders carried: «عند
 الانتهاء من أي خطوة ادفعها إلى المستودع» — every completed step
-pushed at its own commit — and «تسليم لا قبول» — delivery, never
-acceptance): the guarantees (issue/expiry/margin tracking +
-**the expiry alerts into the notifications system — the `treasury`
-category at the additive slot WITH the writer (D-20, the union
-20 → 21) + THE GUARANTEES EXPIRY SWEEP — THE EIGHTH standing
-isolate from this wave** (the 05:30 cron class + the 30/14/7/1-day
-ladder precedent)) + the vault registers + the vault transactions
-(the safes with custody assignment + the multi-currency cash boxes —
-the balances per currency per box, the decimal discipline preserved;
-the movements ride the cash_movements source widening, never a
-parallel ledger) + **the `cash_accounts` banking columns' family
+pushed at its own commit — and «تسليم لا قبول»): the vault registers +
+the vault transactions (the safes with custody assignment + the
+multi-currency cash boxes — the balances per currency per box, the
+decimal discipline preserved; the movements ride the cash_movements
+source widening — 'vault_transaction' joins the source vocabulary —
+never a parallel ledger) + **the `cash_accounts` banking columns' family
 goes live on the surfaces** (the 0139 columns: IBAN · SWIFT · bank ·
-branch · account number) + **the inter-account transfer netting with
-the in-transit clearing account** (T-06 — the transfer's two legs +
-the clearing leg through the existing G-12 transfer machinery
-extended; the in-transit account a purpose-mapped CoA slot); exit
-**acceptance #8's register arms green** (the guarantees with the
-expiry alerts · the vault transactions · the multi-currency boxes ·
-the transfers with the clearing leg).
+branch · account number — the AccountService open/update paths + the
+routes carry the family) + **the inter-account transfer netting with
+the in-transit clearing account** (T-06 — the transfer's two legs + the
+clearing leg through the existing G-12 transfer machinery extended; the
+in-transit account a purpose-mapped CoA slot); exit **acceptance #8's
+register arms green** (the vault transactions · the multi-currency
+boxes · the transfers with the clearing leg) + the wave's closure
+ledger notes (the acceptance ledger's dated W-60 note · the status
+flips · the evidence envelope).
 
 The declared follow-ups carried at the wave map: the web plane W-63
 (the forecast boards + the position dashboard + the voucher UI + the
