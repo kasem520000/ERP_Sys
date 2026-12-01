@@ -361,7 +361,299 @@ export async function upsertMileageRate(input: {
   return (rows.rows as unknown as MileageRateRow[])[0]!;
 }
 
-// -- the claims linked to a travel request (the settlement's own join) ------
+// -- the corporate cards (L1-09 — the register + the splits) ----------------
+
+export interface CorporateCardRow {
+  id: string;
+  cardNoMasked: string;
+  holderEmployeeId: string;
+  issuerBank: string;
+  limitAmount: string;
+  currencyCode: string;
+  expiryMonth: string | null;
+  cashAccountId: string;
+  status: string;
+  note: string | null;
+}
+
+const CARD_COLUMNS = sql`id, card_no_masked AS "cardNoMasked", holder_employee_id AS "holderEmployeeId",
+  issuer_bank AS "issuerBank", limit_amount::text AS "limitAmount", currency_code AS "currencyCode",
+  expiry_month AS "expiryMonth", cash_account_id AS "cashAccountId", status, note`;
+
+export async function listCorporateCards(filter: {
+  holderEmployeeId?: string;
+  status?: string;
+}): Promise<CorporateCardRow[]> {
+  const rows = await tenantTx().execute(sql`
+    SELECT ${CARD_COLUMNS} FROM corporate_cards
+    WHERE (${filter.holderEmployeeId ?? null}::uuid IS NULL
+             OR holder_employee_id = ${filter.holderEmployeeId ?? null})
+      AND (${filter.status ?? null}::text IS NULL OR status = ${filter.status ?? null})
+    ORDER BY card_no_masked
+    LIMIT 500
+  `);
+  return rows.rows as unknown as CorporateCardRow[];
+}
+
+export async function findCorporateCardById(id: string): Promise<CorporateCardRow | undefined> {
+  const rows = await tenantTx().execute(sql`
+    SELECT ${CARD_COLUMNS} FROM corporate_cards WHERE id = ${id} LIMIT 1
+  `);
+  return (rows.rows as unknown as CorporateCardRow[])[0];
+}
+
+export async function insertCorporateCard(input: {
+  cardNoMasked: string;
+  holderEmployeeId: string;
+  issuerBank: string;
+  limitAmount: string;
+  currencyCode: string;
+  expiryMonth: string | null;
+  cashAccountId: string;
+  note: string | null;
+  createdBy: string | null;
+}): Promise<CorporateCardRow> {
+  const rows = await tenantTx().execute(sql`
+    INSERT INTO corporate_cards (id, tenant_id, card_no_masked, holder_employee_id, issuer_bank,
+                                 limit_amount, currency_code, expiry_month, cash_account_id,
+                                 status, note, created_by, updated_by)
+    VALUES (${generateUuidV7()}, erp.current_tenant_id(), ${input.cardNoMasked},
+            ${input.holderEmployeeId}, ${input.issuerBank}, ${input.limitAmount}, ${input.currencyCode},
+            ${input.expiryMonth}, ${input.cashAccountId}, 'ACTIVE', ${input.note},
+            ${input.createdBy}, ${input.createdBy})
+    RETURNING ${CARD_COLUMNS}
+  `);
+  return (rows.rows as unknown as CorporateCardRow[])[0]!;
+}
+
+export async function updateCorporateCardStatus(
+  input: { id: string; status: "ACTIVE" | "SUSPENDED" | "CANCELLED"; actorId: string | null },
+): Promise<CorporateCardRow | undefined> {
+  const rows = await tenantTx().execute(sql`
+    UPDATE corporate_cards SET
+      status = ${input.status},
+      version = version + 1, updated_at = now(), updated_by = ${input.actorId}
+    WHERE id = ${input.id}
+    RETURNING ${CARD_COLUMNS}
+  `);
+  return (rows.rows as unknown as CorporateCardRow[])[0];
+}
+
+// -- the card-charge splits (the 0145 evidence table) ------------------------
+
+export interface CardChargeSplitRow {
+  id: string;
+  statementLineId: string;
+  cardId: string;
+  businessAmount: string;
+  personalAmount: string;
+  currencyCode: string;
+  exchangeRate: string;
+  businessBaseAmount: string;
+  personalBaseAmount: string;
+  expenseClaimId: string;
+  splitAt: string;
+  note: string | null;
+}
+
+const SPLIT_COLUMNS = sql`id, statement_line_id AS "statementLineId", card_id AS "cardId",
+  business_amount::text AS "businessAmount", personal_amount::text AS "personalAmount",
+  currency_code AS "currencyCode", exchange_rate::text AS "exchangeRate",
+  business_base_amount::text AS "businessBaseAmount", personal_base_amount::text AS "personalBaseAmount",
+  expense_claim_id AS "expenseClaimId", split_at AS "splitAt", note`;
+
+export async function findCardChargeSplitByLine(
+  statementLineId: string,
+): Promise<CardChargeSplitRow | undefined> {
+  const rows = await tenantTx().execute(sql`
+    SELECT ${SPLIT_COLUMNS} FROM card_charge_splits WHERE statement_line_id = ${statementLineId} LIMIT 1
+  `);
+  return (rows.rows as unknown as CardChargeSplitRow[])[0];
+}
+
+export async function insertCardChargeSplit(input: {
+  statementLineId: string;
+  cardId: string;
+  businessAmount: string;
+  personalAmount: string;
+  currencyCode: string;
+  exchangeRate: string;
+  businessBaseAmount: string;
+  personalBaseAmount: string;
+  expenseClaimId: string;
+  note: string | null;
+  createdBy: string | null;
+}): Promise<CardChargeSplitRow> {
+  const rows = await tenantTx().execute(sql`
+    INSERT INTO card_charge_splits (id, tenant_id, statement_line_id, card_id, business_amount,
+                                    personal_amount, currency_code, exchange_rate,
+                                    business_base_amount, personal_base_amount, expense_claim_id,
+                                    note, created_by)
+    VALUES (${generateUuidV7()}, erp.current_tenant_id(), ${input.statementLineId}, ${input.cardId},
+            ${input.businessAmount}, ${input.personalAmount}, ${input.currencyCode},
+            ${input.exchangeRate}, ${input.businessBaseAmount}, ${input.personalBaseAmount},
+            ${input.expenseClaimId}, ${input.note}, ${input.createdBy})
+    RETURNING ${SPLIT_COLUMNS}
+  `);
+  return (rows.rows as unknown as CardChargeSplitRow[])[0]!;
+}
+
+// -- the card-charge reconciliation surface (the spend-side read) -------------
+
+export interface CardLineReconRow {
+  lineId: string;
+  statementId: string;
+  lineNo: number;
+  lineDate: string;
+  amount: string;
+  reference: string | null;
+  description: string | null;
+  splitBusiness: string | null;
+  splitPersonal: string | null;
+  claimId: string | null;
+  claimStatus: string | null;
+}
+
+/** The per-account card-charge reconciliation: every statement line with its
+ * split state (the business/personal pair + the created claim's status) —
+ * the unsplit lines are the surface's own outstanding work list. */
+export async function cardLinesReconciliation(
+  cashAccountId: string,
+): Promise<CardLineReconRow[]> {
+  const rows = await tenantTx().execute(sql`
+    SELECT l.id AS "lineId", l.bank_statement_id AS "statementId", l.line_no AS "lineNo",
+           l.line_date AS "lineDate", l.amount::text AS amount, l.reference, l.description,
+           s.business_amount::text AS "splitBusiness", s.personal_amount::text AS "splitPersonal",
+           s.expense_claim_id AS "claimId", e.status AS "claimStatus"
+    FROM bank_statement_lines l
+    JOIN bank_statements st ON st.id = l.bank_statement_id AND st.tenant_id = l.tenant_id
+    LEFT JOIN card_charge_splits s ON s.statement_line_id = l.id AND s.tenant_id = l.tenant_id
+    LEFT JOIN expenses e ON e.id = s.expense_claim_id AND e.tenant_id = s.tenant_id
+    WHERE st.cash_account_id = ${cashAccountId}
+    ORDER BY l.line_date, l.line_no
+    LIMIT 500
+  `);
+  return rows.rows as unknown as CardLineReconRow[];
+}
+
+// -- the split-payment allocments (T-13 — the tender allocations) -------------
+
+export interface AllocmentRow {
+  id: string;
+  sourceType: string;
+  sourceId: string;
+  tender: string;
+  cashAccountId: string;
+  amount: string;
+  currencyCode: string;
+  exchangeRate: string;
+  baseAmount: string;
+  reference: string | null;
+  note: string | null;
+}
+
+const ALLOCMENT_COLUMNS = sql`id, source_type AS "sourceType", source_id AS "sourceId", tender,
+  cash_account_id AS "cashAccountId", amount::text AS amount, currency_code AS "currencyCode",
+  exchange_rate::text AS "exchangeRate", base_amount::text AS "baseAmount", reference, note`;
+
+export async function insertAllocment(input: {
+  sourceType: string;
+  sourceId: string;
+  tender: string;
+  cashAccountId: string;
+  amount: string;
+  currencyCode: string;
+  exchangeRate: string;
+  baseAmount: string;
+  reference: string | null;
+  note: string | null;
+  createdBy: string | null;
+}): Promise<AllocmentRow> {
+  const rows = await tenantTx().execute(sql`
+    INSERT INTO split_payment_allocments (id, tenant_id, source_type, source_id, tender,
+                                           cash_account_id, amount, currency_code, exchange_rate,
+                                           base_amount, reference, note, created_by)
+    VALUES (${generateUuidV7()}, erp.current_tenant_id(), ${input.sourceType}, ${input.sourceId},
+            ${input.tender}, ${input.cashAccountId}, ${input.amount}, ${input.currencyCode},
+            ${input.exchangeRate}, ${input.baseAmount}, ${input.reference}, ${input.note},
+            ${input.createdBy})
+    RETURNING ${ALLOCMENT_COLUMNS}
+  `);
+  return (rows.rows as unknown as AllocmentRow[])[0]!;
+}
+
+export async function listAllocments(filter: {
+  sourceType?: string;
+  sourceId?: string;
+}): Promise<AllocmentRow[]> {
+  const rows = await tenantTx().execute(sql`
+    SELECT ${ALLOCMENT_COLUMNS} FROM split_payment_allocments
+    WHERE (${filter.sourceType ?? null}::text IS NULL OR source_type = ${filter.sourceType ?? null})
+      AND (${filter.sourceId ?? null}::uuid IS NULL OR source_id = ${filter.sourceId ?? null})
+    ORDER BY created_at DESC
+    LIMIT 500
+  `);
+  return rows.rows as unknown as AllocmentRow[];
+}
+
+export async function listAllocmentsByReference(filter: {
+  tender?: string;
+  reference?: string;
+}): Promise<AllocmentRow[]> {
+  const rows = await tenantTx().execute(sql`
+    SELECT ${ALLOCMENT_COLUMNS} FROM split_payment_allocments
+    WHERE (${filter.tender ?? null}::text IS NULL OR tender = ${filter.tender ?? null})
+      AND (${filter.reference ?? null}::text IS NULL OR reference = ${filter.reference ?? null})
+    ORDER BY created_at DESC
+    LIMIT 500
+  `);
+  return rows.rows as unknown as AllocmentRow[];
+}
+
+// -- the settlement-statements reconciliation (T-09/T-10 — the acquiring side) -
+
+export interface SettlementMatchRow {
+  reference: string;
+  allocmentTotal: string;
+  allocmentCount: number;
+  statementTotal: string;
+  statementLineCount: number;
+  variance: string;
+}
+
+/** The acquiring-side reconciliation: the CARD-tender allocments on the
+ * account grouped by their gateway reference, matched against the
+ * statement lines carrying the same reference — the per-reference totals
+ * with the variance (never absorbed, always explainable — the BR-022
+ * law's own class). */
+export async function settlementReferenceMatches(
+  cashAccountId: string,
+): Promise<SettlementMatchRow[]> {
+  const rows = await tenantTx().execute(sql`
+    WITH alloc AS (
+      SELECT a.reference, SUM(a.amount)::numeric(19,4)::text AS total, COUNT(*)::int AS cnt
+      FROM split_payment_allocments a
+      WHERE a.cash_account_id = ${cashAccountId} AND a.tender = 'CARD' AND a.reference IS NOT NULL
+      GROUP BY a.reference
+    ), stmt AS (
+      SELECT l.reference, SUM(l.amount)::numeric(19,4)::text AS total, COUNT(*)::int AS cnt
+      FROM bank_statement_lines l
+      JOIN bank_statements st ON st.id = l.bank_statement_id AND st.tenant_id = l.tenant_id
+      WHERE st.cash_account_id = ${cashAccountId} AND l.reference IS NOT NULL
+      GROUP BY l.reference
+    )
+    SELECT COALESCE(alloc.reference, stmt.reference) AS reference,
+           COALESCE(alloc.total, '0.0000') AS "allocmentTotal",
+           COALESCE(alloc.cnt, 0) AS "allocmentCount",
+           COALESCE(stmt.total, '0.0000') AS "statementTotal",
+           COALESCE(stmt.cnt, 0) AS "statementLineCount",
+           (COALESCE(alloc.total, '0.0000')::numeric - COALESCE(stmt.total, '0.0000')::numeric)::numeric(19,4)::text AS variance
+    FROM alloc FULL OUTER JOIN stmt ON stmt.reference = alloc.reference
+    ORDER BY reference
+    LIMIT 500
+  `);
+  return rows.rows as unknown as SettlementMatchRow[];
+}
 
 export interface TravelClaimsTotalRow {
   total: string;

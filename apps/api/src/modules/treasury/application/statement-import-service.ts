@@ -78,9 +78,12 @@ export class StatementImportService {
   }): Promise<{ statement: store.StatementRow; idempotentReplay: boolean }> {
     const accountRow = await store.findCashAccountById(input.cashAccountId);
     const account = requireActiveAccount(accountRow);
-    if (account.type !== "BANK") {
+    // PHASE-053 (W-61 — T-11): the card statements ride the SAME machinery
+    // — the CARD-type account (the 0145 widening's own class) joins the
+    // BANK class at the import floor.
+    if (account.type !== "BANK" && account.type !== "CARD") {
       throw new CashAccountTypeInvalidError(
-        `statements import into BANK accounts — ${account.name} is ${account.type}`,
+        `statements import into BANK/CARD accounts — ${account.name} is ${account.type}`,
       );
     }
     const content = Buffer.from(input.contentBase64, "base64");

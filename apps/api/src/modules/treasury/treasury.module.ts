@@ -22,6 +22,7 @@ import { GuaranteesService } from "./application/guarantees-service";
 import { VaultsService } from "./application/vaults-service";
 import { CustodyService } from "./application/custody-service";
 import { SpendService } from "./application/spend-service";
+import { CardsService } from "./application/cards-service";
 import { registerGuaranteesJob } from "./infrastructure/guarantees-sweep.job";
 import { getBoss } from "../../infra/jobs/boss";
 import { TreasuryController } from "./presentation/treasury.controller";
@@ -80,6 +81,10 @@ import { TreasuryController } from "./presentation/treasury.controller";
     // per-diem/mileage rate registers + the settlement reconciliation
     // read (ledger-free: the registers gate and record).
     SpendService,
+    // PHASE-053 (W-61 — T-11 + items 13–15, D-13): the corporate cards —
+    // the register + the statement-line → claim splitting + the
+    // reconciliation surfaces + the split-payment allocments (T-13).
+    CardsService,
   ],
   exports: [
     AccountService,

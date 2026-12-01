@@ -6801,6 +6801,73 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/treasury/expenses/mileage",
     permission: "treasury.expenses.create",
   },
+  // PHASE-053 (W-61 — T-11 + items 13–15, dated 2026-12-03): the corporate
+  // cards — the register (the masked-number PCI floor, the linked CARD-type
+  // account) + the suspend/cancel ladder + the statement-line → claim
+  // splitting (the business/personal pair summing to the line's own
+  // magnitude) on the W-52-seeded treasury.employee_spend.manage key; the
+  // card-charge reconciliation surface (the spend side) + the settlement
+  // statements reconciliation (T-09/T-10 extended from acquiring to the
+  // spend program) + the split-payment allocments (T-13 — the recording +
+  // the reads, the card/gateway reference the settlement statements
+  // reconcile by) on the W-52-seeded treasury.card_reconciliation.manage
+  // key (the 0142 §1 grants; zero new keys, the drift stays 380 = 380;
+  // ROUTE_PERMISSIONS 1,315 -> 1,326).
+  {
+    method: "POST",
+    path: "/api/v1/treasury/cards",
+    permission: "treasury.employee_spend.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/treasury/cards/reconciliation",
+    permission: "treasury.card_reconciliation.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/treasury/cards",
+    permission: "treasury.employee_spend.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/treasury/cards/:id",
+    permission: "treasury.employee_spend.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/treasury/cards/:id/suspend",
+    permission: "treasury.employee_spend.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/treasury/cards/:id/cancel",
+    permission: "treasury.employee_spend.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/treasury/cards/statement-lines/:lineId/split",
+    permission: "treasury.employee_spend.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/treasury/card-reconciliation/settlements",
+    permission: "treasury.card_reconciliation.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/treasury/allocments",
+    permission: "treasury.card_reconciliation.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/treasury/allocments",
+    permission: "treasury.card_reconciliation.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/treasury/allocments/by-reference",
+    permission: "treasury.card_reconciliation.manage",
+  },
 ];
 
 /**

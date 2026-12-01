@@ -24,6 +24,7 @@ import { GuaranteesService } from "../application/guarantees-service";
 import { VaultsService } from "../application/vaults-service";
 import { CustodyService } from "../application/custody-service";
 import { SpendService } from "../application/spend-service";
+import { CardsService } from "../application/cards-service";
 
 /**
  * Treasury routes (PHASE-008 §4; matrix §3.4): every route is permission-
@@ -378,6 +379,50 @@ const mileageRateUpsertSchema = z.object({
   note: z.string().max(500).nullable().optional(),
 });
 
+// PHASE-053 (W-61 — T-11 + items 13–15, D-13): the corporate cards' schemas
+// (the register + the split act + the allocments).
+const cardRegisterSchema = z.object({
+  cardNoMasked: z.string().regex(/^[*Xx]{3,}[0-9]{4}$/),
+  holderEmployeeId: UUID,
+  issuerBank: z.string().min(1).max(200),
+  limitAmount: MONEY,
+  currencyCode: z.string().length(3).optional(),
+  expiryMonth: z
+    .string()
+    .regex(/^2[0-9]{3}-(0[1-9]|1[0-2])$/)
+    .nullable()
+    .optional(),
+  cashAccountId: UUID,
+  note: z.string().max(500).nullable().optional(),
+});
+
+const cardSplitSchema = z.object({
+  businessAmount: z.string().regex(/^\d+(\.\d{1,4})?$/),
+  personalAmount: z.string().regex(/^\d+(\.\d{1,4})?$/),
+  categoryId: UUID,
+  taxCodeId: UUID.nullable().optional(),
+  receiptFileId: UUID.nullable().optional(),
+  description: z.string().min(1).max(2000).nullable().optional(),
+  descriptionAr: z.string().min(1).max(2000).nullable().optional(),
+  note: z.string().max(500).nullable().optional(),
+});
+
+const allocmentSchema = z.object({
+  sourceType: z.string().regex(/^[a-z_]{2,40}$/),
+  sourceId: UUID,
+  tender: z.enum(["CASH", "CARD", "BANK_TRANSFER", "CHEQUE", "DIGITAL_WALLET", "OTHER"]),
+  cashAccountId: UUID,
+  amount: MONEY,
+  currencyCode: z.string().length(3).optional(),
+  exchangeRate: RATE,
+  reference: z
+    .string()
+    .regex(/^[A-Za-z0-9_.:/-]{1,120}$/)
+    .nullable()
+    .optional(),
+  note: z.string().max(500).nullable().optional(),
+});
+
 @Controller("api/v1/treasury")
 export class TreasuryController {
   constructor(
@@ -399,6 +444,7 @@ export class TreasuryController {
     @Inject(VaultsService) private readonly vaults: VaultsService,
     @Inject(CustodyService) private readonly custody: CustodyService,
     @Inject(SpendService) private readonly spend: SpendService,
+    @Inject(CardsService) private readonly cards: CardsService,
   ) {}
 
   // -- cash accounts (§2.1) ------------------------------------------------------
@@ -1768,5 +1814,148 @@ export class TreasuryController {
   @RequirePermissions("treasury.employee_spend.manage")
   async listMileageRates(): Promise<unknown> {
     return envelope(await this.spend.listMileage());
+  }
+
+  // -- the corporate cards (PHASE-053 W-61 — T-11 + items 13–15, D-13) -------------------------
+
+  @Post("cards")
+  @RequirePermissions("treasury.employee_spend.manage")
+  async registerCard(@Req() request: Request, @Body() body: unknown): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const input = cardRegisterSchema.parse(body);
+    return envelope(
+      await this.cards.register(identity.userId, {
+        cardNoMasked: input.cardNoMasked,
+        holderEmployeeId: input.holderEmployeeId,
+        issuerBank: input.issuerBank,
+        limitAmount: input.limitAmount,
+        currencyCode: input.currencyCode,
+        expiryMonth: input.expiryMonth ?? null,
+        cashAccountId: input.cashAccountId,
+        note: input.note ?? null,
+      }),
+    );
+  }
+
+  // THE RECONCILIATION SURFACES (declared BEFORE the :id routes — the
+  // path-order law).
+  @Get("cards/reconciliation")
+  @RequirePermissions("treasury.card_reconciliation.manage")
+  async cardReconciliation(@Query("cashAccountId") cashAccountId: string): Promise<unknown> {
+    const parsed = z.object({ cashAccountId: UUID }).parse({ cashAccountId });
+    return envelope(await this.cards.cardReconciliation(parsed.cashAccountId));
+  }
+
+  @Get("cards")
+  @RequirePermissions("treasury.employee_spend.manage")
+  async listCards(
+    @Query("holderEmployeeId") holderEmployeeId?: string,
+    @Query("status") status?: string,
+  ): Promise<unknown> {
+    return envelope(
+      await this.cards.list({
+        holderEmployeeId,
+        status:
+          status === undefined
+            ? undefined
+            : z.enum(["ACTIVE", "SUSPENDED", "CANCELLED"]).parse(status),
+      }),
+    );
+  }
+
+  @Get("cards/:id")
+  @RequirePermissions("treasury.employee_spend.manage")
+  async getCard(@Param("id") id: string): Promise<unknown> {
+    return envelope(await this.cards.get(id));
+  }
+
+  @Post("cards/:id/suspend")
+  @RequirePermissions("treasury.employee_spend.manage")
+  @HttpCode(HttpStatus.OK)
+  async suspendCard(@Req() request: Request, @Param("id") id: string): Promise<unknown> {
+    const identity = requireIdentity(request);
+    return envelope(await this.cards.suspend(identity.userId, id));
+  }
+
+  @Post("cards/:id/cancel")
+  @RequirePermissions("treasury.employee_spend.manage")
+  @HttpCode(HttpStatus.OK)
+  async cancelCard(@Req() request: Request, @Param("id") id: string): Promise<unknown> {
+    const identity = requireIdentity(request);
+    return envelope(await this.cards.cancel(identity.userId, id));
+  }
+
+  @Post("cards/statement-lines/:lineId/split")
+  @RequirePermissions("treasury.employee_spend.manage")
+  @HttpCode(HttpStatus.OK)
+  async splitCardCharge(
+    @Req() request: Request,
+    @Param("lineId") lineId: string,
+    @Body() body: unknown,
+  ): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const input = cardSplitSchema.parse(body);
+    return envelope(
+      await this.cards.splitStatementLine(identity.userId, {
+        lineId,
+        businessAmount: input.businessAmount,
+        personalAmount: input.personalAmount,
+        categoryId: input.categoryId,
+        taxCodeId: input.taxCodeId ?? null,
+        receiptFileId: input.receiptFileId ?? null,
+        description: input.description ?? null,
+        descriptionAr: input.descriptionAr ?? null,
+        note: input.note ?? null,
+      }),
+    );
+  }
+
+  // -- the card/gateway settlement reconciliation (T-09/T-10 — the acquiring side) ---------------
+
+  @Get("card-reconciliation/settlements")
+  @RequirePermissions("treasury.card_reconciliation.manage")
+  async settlementMatches(@Query("cashAccountId") cashAccountId: string): Promise<unknown> {
+    const parsed = z.object({ cashAccountId: UUID }).parse({ cashAccountId });
+    return envelope(await this.cards.settlementMatches(parsed.cashAccountId));
+  }
+
+  // -- the split-payment allocments (T-13) ------------------------------------------------------
+
+  @Post("allocments")
+  @RequirePermissions("treasury.card_reconciliation.manage")
+  async recordAllocment(@Req() request: Request, @Body() body: unknown): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const input = allocmentSchema.parse(body);
+    return envelope(
+      await this.cards.recordAllocment(identity.userId, {
+        sourceType: input.sourceType,
+        sourceId: input.sourceId,
+        tender: input.tender,
+        cashAccountId: input.cashAccountId,
+        amount: input.amount,
+        currencyCode: input.currencyCode,
+        exchangeRate: input.exchangeRate ?? null,
+        reference: input.reference ?? null,
+        note: input.note ?? null,
+      }),
+    );
+  }
+
+  @Get("allocments")
+  @RequirePermissions("treasury.card_reconciliation.manage")
+  async listAllocments(
+    @Query("sourceType") sourceType?: string,
+    @Query("sourceId") sourceId?: string,
+  ): Promise<unknown> {
+    return envelope(await this.cards.listAllocments({ sourceType, sourceId }));
+  }
+
+  @Get("allocments/by-reference")
+  @RequirePermissions("treasury.card_reconciliation.manage")
+  async listAllocmentsByReference(
+    @Query("tender") tender?: string,
+    @Query("reference") reference?: string,
+  ): Promise<unknown> {
+    return envelope(await this.cards.listAllocmentsByReference({ tender, reference }));
   }
 }
