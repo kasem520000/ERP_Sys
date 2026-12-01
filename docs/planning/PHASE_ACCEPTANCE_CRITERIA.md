@@ -3255,6 +3255,83 @@ orchestration across tenants through the platform-plane reader —
 A-04, zero cross-tenant writes). NOT production approval — تسليم لا
 قبول.]**
 
+**[Dated 2026-12-04 (PHASE-053 W-62 THE CLOSING CHECKLIST + THE GROUP
+CLOSE — T-12, criterion #8's closing arms + PP-09/A-04) delivered in
+THREE steps under the standing order «عند الانتهاء من أي خطوة ادفعها
+إلى المستودع» — the pushes `d270167` + `21ab602` + `6f75b35`):
+STEP 1 — THE REGISTER + THE SERVICE: MIGRATION 0146 (closing_checklists
+— the tenant's own persisted close plan per period, ONE per (tenant,
+fiscal period), the ladder OPEN → COMPLETED + CANCELLED with the
+completion-stamp shape floor · closing_checklist_items — the ordered
+tasks with the kind vocabulary RECONCILIATION/REPORT/REVIEW/CUSTOM,
+the kind↔shape law (RECONCILIATION ⇔ recon_kind — the ten-member
+reconciliation_runs family), the terminal stamps VERIFIED (the
+evidence bag) / WAIVED (the mandatory reason 1–2000) with the three
+stamp-shape CHECK floors, the blocking flag, the position ordering;
+ENTITY_CATALOG 384 → 386, the tables.registry + the auto-extended
+A-suite; THE GROUP CLOSE RIDES ZERO NEW TABLES BY DESIGN — the A-04
+orchestration is a READ) + THE STORE + THE SERVICE (ClosingChecklistService:
+THE CREATE ACT — one plan per period, refused over a LOCKED period
+(the plan PRECEDES the lock), seeded from the CLOSE_PLAN_TEMPLATE —
+the live close checklist's own family carried verbatim (the ten
+reconciliation kinds + the three process reviews), all blocking with
+the waive path for the not-applicable · THE CONSOLE READ — the
+persisted plan + the LIVE overlay through reconciliation.latestRuns
+(THE SAME latest-run read the PC-04 lock gate uses — zero parallel
+computation) · THE VERIFY ACT — a RECONCILIATION item stamps ONLY
+over a green live run (NOT_RUN and BROKEN refuse typed; the actor's
+path: fix-and-re-attempt or waive-with-reason), the other kinds stamp
+the actor's attestation · THE WAIVE ACT — the reason MANDATORY · THE
+CLOSE ACT — the ladder refuses over an unverified blocking item
+(CHECKLIST_NOT_SATISFIED naming the first offender) · the LIVE PC-04
+gate consumed VERBATIM (assertCoreChecksGreen) · the drive through
+the STANDING fiscal ladder (PeriodService.softClose + lock — the
+frozen machinery) · the plan lands COMPLETED · THE RE-ARM LAW (a
+COMPLETED plan over a REOPENED period re-arms and re-runs; over a
+LOCKED period it never re-arms) · THE GROUP CLOSE READ (A-04 —
+groupCloseStatus: every member's own close state (its window periods
++ its own close plan) through the W-57 per-member coordination scope
+WITH AN AUDIT ROW PER READ (accounting.closing_group_member_read —
+the reader's read-audit discipline carried to the group-close plane;
+THE READER SEAM ITSELF STAYS CONSOLIDATION-INTERNAL per RISK-016),
+the G-70 pairing plane's own voucher reads (the members' + the
+parent's registers) feeding the elimination readiness, the
+subsidiaries-before-the-parent orchestration order: MEMBER_CLOSE →
+PARENT_ELIMINATIONS (ready iff every member closed AND every IC pair
+POSTED) → PARENT_CLOSE — ZERO cross-tenant writes) + THE TYPED
+ERRORS (the 404/409 classes) + THE MODULE WIRING; STEP 2 — THE
+SEVEN ROUTES on the W-52-seeded accounting.periods.compare key (the
+period close/compare plane's own key — ZERO new keys, the drift
+stays 380 = 380; the 0146 kind↔shape law at the zod edge — a lone
+or foreign recon_kind is a 422, never a silent half-shape;
+ROUTE_PERMISSIONS 1,326 → 1,333); STEP 3 — THE DB SPEC 9/9 GREEN
+over real PG16 (the DB roster 342 → 343) + THE A-SUITE EXTENSION
+(the isolation family 2,160 → 2,184/2,184 — the two 0146 tables, +24
+auto-generated arms). THE WAVE'S EXIT BATTERY at the closure head:
+THE EIGHT standing isolates standalone FIRST (ALL GREEN — the seven
++ the W-60 guarantees expiry sweep; 8 · 42 · 0) · the isolation
+family 2,184/2,184 · the accounting family 17 · 171 · 0 failed (the
+baseline re-proven 16 · 162 — THE W-61 README'S OWN '166' A
+TRANSCRIPTION SLIP, corrected here by the dated re-run) · typecheck
+8/8 · lint 8/8 · depcruise clean (2,402 · 18,020) · the api unit
+battery 1,250/1,250 · THE 146-CHAIN FROM ZERO TWICE (both boots
+CHAIN_APPLIED — journal entries = 146 · schema_version = 146 →
+[check-rls] OK — 386 catalog tables; the chain 145 → 146, the wave's
+ONE migration) · ROUTE_PERMISSIONS 1,333 (the tsx recount) · drift
+380 = 380 · docs:validate 34/34 · id-ledger 0 errors (implemented G
+67 · INV 37 · BR 108 — the 053 flip is W-66's) · i18n 7,748 = 7,748
++ mobile 371 = 371 (an API wave) · manifests 13/13 — THE HONEST
+DISCLOSURES at the evidence README (the reader seam stays
+consolidation-internal per RISK-016 — the group close's member reads
+ride the W-57 per-member coordination scope with an audit row per
+read, the reader's own read-audit discipline carried to the
+group-close plane · the web plane W-63 (the closing checklist
+console) · the reports contracts W-64). NEXT: W-63 — the web plane
+(T-13 + T-14: the screens of D-18 over this wave's reads — the
+closing checklist console included — every board the DATA-SLOT
+shape; NAV_ITEMS + the ⌘K registration; i18n ~260+ BY BOTH COUNTS +
+the RTL verification). NOT production approval — تسليم لا قبول.]**
+
 ### PHASE-052 — Workflow & Approvals Engine (OPENED AT PLAN 2026-11-27 — the owner's review-framework law: the ledger opens with the plan and closes with the closure; every criterion carries its ARMS and its WAVES; the master plan `agent-ctx/PHASE-052-MASTER-PLAN.md` §3/§4 is the binding division; the launch dispatch's standing orders carried verbatim — «عند الانتهاء من أي خطوة ادفعها إلى المستودع» · «تسليم لا قبول»; the 051 completion report §5 handoff is the declared base — the change orders (048) and the duty drawback claims (051) the FIRST documents to bind multi-step chains; the reservations G-67 · INV-037 — NO BR reservation this phase — لا كتابة خارجها)
 
 1. **Migrations 0127–0130 (the honest slots — the phase doc's 0090…0093

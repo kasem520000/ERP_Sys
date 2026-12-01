@@ -1,43 +1,37 @@
 # Next Action
 
-> **Status:** LIVING DOCUMENT — updated at every phase completion · **Updated:** 2026-12-03 (PHASE-053 W-61 THE EMPLOYEE SPEND + THE RECONCILIATION SURFACES CLOSED — the four steps delivered at `53c7df1` + `6191c1e` + `df86f2c` + `42aeaf6`: migration 0145 + the custody service (the 038 pattern applied to employees) + the travel requests (the BR-023 bridged path) + the per-diem/mileage rate registers + the settlement reconciliation read + the mileage claim kind on the claims engine + the corporate cards + the statement import widening + the split act + the two reconciliation surfaces + the split allocments (T-13); the spend arms GREEN; the wave's closure battery + ledger notes + evidence envelope landed)
+> **Status:** LIVING DOCUMENT — updated at every phase completion · **Updated:** 2026-12-04 (PHASE-053 W-62 THE CLOSING CHECKLIST + THE GROUP CLOSE CLOSED — the three steps delivered at `d270167` + `21ab602` + `6f75b35`: migration 0146 (the per-period close plan register + the ordered items) + the ClosingChecklistService (the template seed · the LIVE overlay · the verify/waive acts with the mandatory reason · THE CLOSE ACT — the ladder + the live PC-04 gate consumed VERBATIM + the drive through the standing soft-close/lock machinery · THE RE-ARM LAW) + the group close read (A-04 — the per-member coordination scope with an audit row per read, the G-70 voucher reads feeding the elimination readiness, the subsidiaries-before-the-parent order, ZERO cross-tenant writes) + the seven routes on the W-52-seeded accounting.periods.compare key + the DB spec 9/9 + the A-suite extension 2,184/2,184; the closing arms GREEN; the wave's closure battery + ledger notes + evidence envelope landed)
 
 ## The single next action
 
-**PHASE-053 W-62 — THE CLOSING CHECKLIST + THE GROUP CLOSE
-(T-12, orchestrator)** opens on the W-61 closure head (the owner's
-standing orders carried: «عند الانتهاء من أي خطوة ادفعها إلى
-المستودع» — every completed step pushed at its own commit — and
-«تسليم لا قبول»): **the closing checklist per period** (PP-09 — the
-tasks + the verification steps; the checklist drives the period
-close with its own state machine — the tenant's own close plan: the
-ordered checklist items (the reconciliation runs to verify green,
-the reports to freeze, the accruals to review), each item verified
-or waived with its reason, the checklist's own ladder refusing to
-close a period over an unverified blocking item; the existing
-period-close machinery (PC-04's assertCoreChecksGreen + the
-RECONCILIATION runs) consumed VERBATIM — zero parallel computation)
-+ **the group period-close orchestration across tenants through the
-platform-plane reader** (A-04 — the reader's own reads, zero
-cross-tenant writes: the consolidation group's members each carry
-their own checklist; the group close reads every member's state and
-orchestrates the order — the subsidiaries close before the parent's
-eliminations; the G-70 pairing plane's own reads feed the
-elimination readiness); the routes on the accounting keys (the
-W-52-seeded accounting.periods.compare or the closing's own
-surface — zero new keys, the drift stays 380 = 380); exit **the
-closing arms green** (the checklist drives the close over the seeded
-fixtures; the group orchestration over the multi-tenant fixtures)
-+ the wave's closure ledger notes (the acceptance ledger's dated
-W-62 note · the status flips · the evidence envelope).
+**PHASE-053 W-63 — THE WEB PLANE (T-13 + T-14, orchestrator)** opens on
+the W-62 closure head (the owner's standing orders carried: «عند
+الانتهاء من أي خطوة ادفعها إلى المستودع» — every completed step
+pushed at its own commit — and «تسليم لا قبول»): **the screens of
+D-18** — `/[locale]/accounting/dimensions` (the dimension admin) ·
+the netting document UI · the intercompany voucher UI · the segment
+report picker · `/[locale]/treasury/forecasts` ·
+`/[locale]/treasury/position` · `/[locale]/treasury/guarantees` · the
+vault register screens · **THE CLOSING CHECKLIST CONSOLE** (this
+wave's own reads — the plan + the LIVE overlay + the verify/waive
+acts + the close act + the group-close orchestration board) · **the
+book picker on the statement surfaces** — every board the DATA-SLOT
+SHAPE (the 045/048/050/051/052 convention); NAV_ITEMS + the ⌘K
+registration (OA-04); **i18n ~260+ keys BY BOTH COUNTS (7,748 + n =
+7,748 + n, mobile 371 standing)** + the RTL verification + the
+flag/permission gating; exit **acceptance #8's surface arms green**
+(AR/EN parity, RTL; the forecast vs actual; the position drill-down;
+the guarantees with the expiry alerts; the vault transactions; the
+multi-currency boxes; the checklist console) + the wave's closure
+ledger notes (the acceptance ledger's dated W-63 note · the status
+flips · the evidence envelope).
 
-The declared follow-ups carried at the wave map: the web plane W-63
-(the forecast boards + the position dashboard + the voucher UI + the
-IC-trade boards + the counterparty leg inbox + the book picker + the
-reconciliation report's screen + the spend family's screens) · the
-report contracts W-64 (ALL PIN SITES TOGETHER — the
-`treasury.cash-position` contract included) · the proof pack W-65 ·
-the docs + gates + closure W-66.
+The declared follow-ups carried at the wave map: the report contracts
+W-64 (ALL PIN SITES TOGETHER — the eight D-17 contracts, the registry
+128 → 136) · the proof pack W-65 (the G-68/G-69/G-70 goldens with
+the MANDATORY failure packs + the INV-038 RED/GREEN pair + the RLS
+matrix A1–A10 over the new tables + the OA-06 EXPLAIN budgets on
+journal_lines) · the docs + gates + closure W-66.
 
 ## Post-PHASE-053-W-59 context for the next author (2026-12-03)
 
