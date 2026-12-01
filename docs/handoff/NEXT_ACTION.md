@@ -1,45 +1,48 @@
 # Next Action
 
-> **Status:** LIVING DOCUMENT — updated at every phase completion · **Updated:** 2026-12-03 (PHASE-053 W-60 THE TREASURY REGISTERS CLOSED — the four registers delivered at `1e4c081` + `73ffed0` + `b9f1d6d` + `19b5680`; the register arms GREEN; the wave's closure battery + ledger notes + evidence envelope landed)
+> **Status:** LIVING DOCUMENT — updated at every phase completion · **Updated:** 2026-12-03 (PHASE-053 W-61 IN PROGRESS — step 1 THE EMPLOYEE CUSTODY DOCUMENTS + THE TRAVEL ADVANCES delivered at `53c7df1`: migration 0145 (the CARD type + the custody_document source widening + the custody_settlements ledger + the card_charge_splits + the expenses mileage/travel-link family; the catalog 382 → 384) + the CustodyService (the G-33 issue shape · the travel-advance gate · the 038 application leg adapted · the refund · the INV-014 cancel) + the seven custody routes (treasury.custody.manage; ROUTE_PERMISSIONS 1,294 → 1,301) + the 9/9 spec; the battery at the step's head — the treasury family 14·122 + the accounting family 16·162 + the isolation 2160/2160 + unit 1,250/1,250 all GREEN)
 
 ## The single next action
 
-**PHASE-053 W-61 — THE EMPLOYEE SPEND + THE RECONCILIATION SURFACES
-(T-11 + items 13–15, D-13)** opens on the W-60 closure head (the
-owner's standing orders carried: «عند الانتهاء من أي خطوة ادفعها إلى
+**PHASE-053 W-61 step 2 — THE TRAVEL REQUESTS + THE PER-DIEM + MILEAGE
+REGISTERS (T-11 + items 13–15, D-13)** on the step-1 head (the owner's
+standing orders carried: «عند الانتهاء من أي خطوة ادفعها إلى
 المستودع» — every completed step pushed at its own commit — and
-«تسليم لا قبول»): **the travel requests** (the trip + the dates +
-the estimates pair, the pre-approval routing through the BR-023
-approval-policy machinery — the doc's own letter, the BRIDGED path:
-the policy gates when NO chain exists, the 052 bridge's compatibility
-law) linked to **the travel advances issued from treasury** (the 038
-supplier-advance accounting pattern applied to employees: the
-custody_documents' TRAVEL_ADVANCE class + the settlement against the
-expense claims) + **the per-diem policies** (destination × grade ×
-day rates — tenant-defined with documented sources; NO fabricated
-rates (the BR-055 family law) + the per-diem settlement
-reconciliation: advance ↔ claims ↔ entitlement with variance handling
-— refund / additional payout, the 038 pattern's own variance law) +
-**the mileage rates** (the effective-dated rate register + the mileage
-expense kind on the claims engine — distance × the tenant rate at the
-claim date; trip purpose + route evidence; odometer start/end where
-platform-tracked) + **the corporate cards** (the card register —
-holder, limit, currency, the linked cash_accounts CARD-type account +
-the card statement import riding the bank_statements machinery + the
-statement-line → expense-claim splitting + the card-charge
-reconciliation surface extending T-09/T-10 from acquiring to the
-spend program — the split_payment_allocments' reference the
-settlement statements reconcile by); the routes on the W-52-seeded
-treasury.custody.manage + treasury.employee_spend.manage keys (zero
-new keys, the drift stays 380 = 380); exit **acceptance #8's spend
-arms green** + the wave's closure ledger notes (the acceptance
-ledger's dated W-61 note · the status flips · the evidence envelope).
+«تسليم لا قبول»): **the travel-requests service** (the BR-023
+BRIDGED path — the approval-policy machinery gates when NO chain
+exists, the 052 bridge's compatibility law: the `approval_policies`
+read on doc_type `travel_request` — a `none` policy approves at
+submit, any other (or NO policy row) routes through
+PENDING_APPROVAL with the SoD-guarded approve/reject acts; NOT a
+trigger-registry member per the phase doc's own letter) + **the
+per-diem policies register** (destination × grade × day rates —
+TENANT DATA with documented sources; NO fabricated rates — the
+BR-055 family law: an unresolvable rate is the typed
+SPEND_RATE_UNRESOLVED refusal, fail-closed) + **the mileage rates
+register** (the effective-dated per-kilometre register with the same
+documented-source law) + **the per-diem settlement reconciliation
+read** (advance ↔ claims ↔ entitlement with the variance handling —
+refund due / additional payout, the 038 pattern's own variance law;
+the claims linked through the step-1 travel_request_id join; the
+entitlement = the trip's calendar days × the resolved policy rate at
+the departure date, the grade caller-declared — the employees
+registry carries no grade, never invented) + the completion act (the
+gate: the advance custody SETTLED or none linked — a request never
+completes over an open advance); the routes on the W-52-seeded
+treasury.employee_spend.manage key (zero new keys, the drift stays
+380 = 380); the spend-registers DB spec (the bridged lifecycle arms +
+the no-fabricated-rate refusals + the settlement arithmetic).
 
-The declared follow-ups carried at the wave map: the web plane W-63
-(the forecast boards + the position dashboard + the voucher UI + the
-IC-trade boards + the counterparty leg inbox + the book picker + the
-reconciliation report's screen) · the report contracts W-64 (ALL PIN
-SITES TOGETHER — the `treasury.cash-position` contract included) ·
+The declared follow-ups carried at the wave map: step 3 the mileage
+claim kind on the claims engine (the effective-dated rate lookup at
+the claim date + the odometer law + the vehicles registry evidence)
+· step 4 the corporate cards (the register + the statement import
+riding the bank_statements machinery on the CARD-type accounts + the
+statement-line → claim splitting with the business/personal + VAT
+rules + the card-charge reconciliation surface extending T-09/T-10 +
+the split payment allocments T-13) · the closure (the wave's exit
+battery + the ledger notes + the evidence envelope). Then the web
+plane W-63 · the report contracts W-64 (ALL PIN SITES TOGETHER) ·
 the proof pack W-65 · the docs + gates + closure W-66.
 
 ## Post-PHASE-053-W-59 context for the next author (2026-12-03)
