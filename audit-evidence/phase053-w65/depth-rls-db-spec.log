@@ -1,0 +1,364 @@
+
+ RUN  v3.2.7 /home/z/my-project/ERP_Sys_clone/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... ok
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/my-project/ERP_Sys_clone/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-02 00:55:01.579 UTC [21845] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-02 00:55:01.579 UTC [21845] LOG:  listening on IPv6 address "::1", port 36761
+2026-12-02 00:55:01.579 UTC [21845] LOG:  listening on IPv4 address "127.0.0.1", port 36761
+
+2026-12-02 00:55:01.580 UTC [21845] LOG:  listening on Unix socket "/tmp/.s.PGSQL.36761"
+
+2026-12-02 00:55:01.581 UTC [21848] LOG:  database system was shut down at 2026-12-02 00:55:01 UTC
+
+2026-12-02 00:55:01.583 UTC [21845] LOG:  database system is ready to accept connections
+
+2026-12-02 00:55:06.693 UTC [21954] ERROR:  new row violates row-level security policy for table "analytic_dimension_definitions"
+2026-12-02 00:55:06.693 UTC [21954] STATEMENT:  INSERT INTO analytic_dimension_definitions
+	       (id, tenant_id, code, name, name_ar, kind, hot_slot, "values", status)
+	     VALUES (gen_random_uuid(), $1, 'rlsdept', 'RLS Dept', 'قسم الفصل', 'HOT', 'DEPARTMENT',
+	             $2::jsonb, 'ACTIVE') RETURNING id
+
+2026-12-02 00:55:06.700 UTC [21955] ERROR:  new row violates row-level security policy for table "cost_center_hierarchies"
+2026-12-02 00:55:06.700 UTC [21955] STATEMENT:  INSERT INTO cost_center_hierarchies (id, tenant_id, ancestor_id, descendant_id, depth)
+	     VALUES (gen_random_uuid(), $1, $2, $3, 1) RETURNING id
+
+2026-12-02 00:55:06.706 UTC [21956] ERROR:  new row violates row-level security policy for table "fx_revaluation_runs"
+2026-12-02 00:55:06.706 UTC [21956] STATEMENT:  INSERT INTO fx_revaluation_runs
+	       (id, tenant_id, run_no, run_date, fiscal_period_id, description, description_ar, created_by)
+	     VALUES (gen_random_uuid(), $1, 'FXR-2026-9001', '2026-08-31', $2, 'RLS run', 'دورة الفصل', NULL)
+	     RETURNING id
+
+2026-12-02 00:55:06.712 UTC [21957] ERROR:  new row violates row-level security policy for table "fx_revaluation_lines"
+2026-12-02 00:55:06.712 UTC [21957] STATEMENT:  INSERT INTO fx_revaluation_lines
+	       (id, tenant_id, run_id, account_id, currency_code, balance_base, rate, revalued_base,
+	        unrealized_base, unrealized_direction, hedge_offset_base)
+	     VALUES (gen_random_uuid(), $1, $2, $3, 'USD', 3750, 3.80000000, 3800, 50, 'DEBIT', 0)
+	     RETURNING id
+
+2026-12-02 00:55:06.718 UTC [21958] ERROR:  new row violates row-level security policy for table "fx_hedge_contracts"
+2026-12-02 00:55:06.718 UTC [21958] STATEMENT:  INSERT INTO fx_hedge_contracts
+	       (id, tenant_id, contract_no, currency_code, notional_amount, notional_base, rate,
+	        direction, start_date, maturity_date, counterparty, status)
+	     VALUES (gen_random_uuid(), $1, 'W65R-H1', 'USD', 10000, 37500, 3.75000000,
+	             'LONG', '2026-08-01', '2026-12-31', 'W65R Bank', 'ACTIVE') RETURNING id
+
+2026-12-02 00:55:06.725 UTC [21959] ERROR:  new row violates row-level security policy for table "partner_netting_documents"
+2026-12-02 00:55:06.725 UTC [21959] STATEMENT:  INSERT INTO partner_netting_documents
+	       (id, tenant_id, doc_no, partner_id, entry_date, fiscal_period_id, currency_code,
+	        exchange_rate, status, ar_applied, ap_applied, description, description_ar, created_by)
+	     VALUES (gen_random_uuid(), $1, 'NTG-2026-9001', $2, '2026-08-18', $3, 'SAR', 1,
+	             'DRAFT', 100, 100, 'RLS doc', 'مستند الفصل', NULL)
+	     RETURNING id
+
+2026-12-02 00:55:06.731 UTC [21960] ERROR:  new row violates row-level security policy for table "partner_netting_applications"
+2026-12-02 00:55:06.731 UTC [21960] STATEMENT:  INSERT INTO partner_netting_applications
+	       (id, tenant_id, netting_doc_id, side, source_type, source_id, applied_amount,
+	        applied_base, exchange_rate, pair_key)
+	     VALUES (gen_random_uuid(), $1, $2, 'AR', 'sales_invoice', gen_random_uuid(), 100, 100, 1,
+	             gen_random_uuid())
+	     RETURNING id
+
+2026-12-02 00:55:06.737 UTC [21961] ERROR:  new row violates row-level security policy for table "intercompany_vouchers"
+2026-12-02 00:55:06.737 UTC [21961] STATEMENT:  INSERT INTO intercompany_vouchers
+	       (id, tenant_id, voucher_no, counterparty_tenant_id, correlation_key, entry_date,
+	        fiscal_period_id, currency_code, exchange_rate, amount, amount_base, status)
+	     VALUES (gen_random_uuid(), $1, 'ICV-2026-9001', $2, $3, '2026-08-20', $4, 'SAR', 1,
+	             500, 500, 'DRAFT')
+	     RETURNING id
+
+2026-12-02 00:55:06.743 UTC [21962] ERROR:  new row violates row-level security policy for table "intercompany_voucher_legs"
+2026-12-02 00:55:06.743 UTC [21962] STATEMENT:  INSERT INTO intercompany_voucher_legs
+	       (id, tenant_id, correlation_key, voucher_id, role, side, amount, amount_base,
+	        direction, status)
+	     VALUES (gen_random_uuid(), $1, $2, $3, 'ISSUER', 'IC_AP', 500, 500, 'CREDIT', 'PENDING')
+	     RETURNING id
+
+2026-12-02 00:55:06.749 UTC [21963] ERROR:  new row violates row-level security policy for table "bank_guarantees"
+2026-12-02 00:55:06.749 UTC [21963] STATEMENT:  INSERT INTO bank_guarantees
+	       (id, tenant_id, guarantee_no, kind, beneficiary, issuer_bank, issue_date, expiry_date,
+	        currency_code, exchange_rate, amount, margin_amount, status, created_by)
+	     VALUES (gen_random_uuid(), $1, 'BG-W65R-1', 'PERFORMANCE', 'W65R Beneficiary', 'W65R Bank',
+	             '2026-08-01', '2027-08-01', 'SAR', 1, 250000, 25000, 'ACTIVE', NULL)
+	     RETURNING id
+
+2026-12-02 00:55:06.755 UTC [21964] ERROR:  new row violates row-level security policy for table "vault_registers"
+2026-12-02 00:55:06.755 UTC [21964] STATEMENT:  INSERT INTO vault_registers
+	       (id, tenant_id, code, name, name_ar, location, custodian_employee_id, status)
+	     VALUES (gen_random_uuid(), $1, 'W65R-V', 'RLS Vault', 'خزنة الفصل', 'HQ', NULL, 'ACTIVE')
+	     RETURNING id
+
+2026-12-02 00:55:06.761 UTC [21965] ERROR:  new row violates row-level security policy for table "vault_transactions"
+2026-12-02 00:55:06.761 UTC [21965] STATEMENT:  INSERT INTO vault_transactions
+	       (id, tenant_id, vault_id, direction, amount, currency_code, exchange_rate, base_amount,
+	        value_date, source_type, source_id)
+	     VALUES (gen_random_uuid(), $1, $2, 'IN', 100, 'SAR', 1, 100, '2026-08-01', 'rls_probe',
+	             gen_random_uuid())
+	     RETURNING id
+
+2026-12-02 00:55:06.767 UTC [21966] ERROR:  new row violates row-level security policy for table "custody_documents"
+2026-12-02 00:55:06.767 UTC [21966] STATEMENT:  INSERT INTO custody_documents
+	       (id, tenant_id, doc_no, employee_id, custody_kind, issued_date, currency_code,
+	        exchange_rate, amount, settled_amount, status)
+	     VALUES (gen_random_uuid(), $1, 'CUST-W65R-1', $2, 'CUSTODY', '2026-08-01', 'SAR', 1, 500, 0,
+	             'OPEN')
+	     RETURNING id
+
+2026-12-02 00:55:06.774 UTC [21967] ERROR:  new row violates row-level security policy for table "cash_flow_forecasts"
+2026-12-02 00:55:06.774 UTC [21967] STATEMENT:  INSERT INTO cash_flow_forecasts
+	       (id, tenant_id, name, name_ar, as_of, horizon_end, base_currency, status)
+	     VALUES (gen_random_uuid(), $1, 'RLS forecast', 'توقع الفصل', '2026-08-01', '2026-08-31',
+	             'SAR', 'DRAFT')
+	     RETURNING id
+
+2026-12-02 00:55:06.780 UTC [21968] ERROR:  new row violates row-level security policy for table "cash_flow_forecast_lines"
+2026-12-02 00:55:06.780 UTC [21968] STATEMENT:  INSERT INTO cash_flow_forecast_lines
+	       (id, tenant_id, forecast_id, bucket_date, source_kind, source_ref, direction, amount,
+	        currency_code, exchange_rate, base_amount)
+	     VALUES (gen_random_uuid(), $1, $2, '2026-08-20', 'MANUAL', 'rls', 'INFLOW', 100, 'SAR', 1, 100)
+	     RETURNING id
+
+2026-12-02 00:55:06.786 UTC [21969] ERROR:  new row violates row-level security policy for table "split_payment_allocments"
+2026-12-02 00:55:06.786 UTC [21969] STATEMENT:  INSERT INTO split_payment_allocments
+	       (id, tenant_id, source_type, source_id, tender, cash_account_id, amount, currency_code,
+	        exchange_rate, base_amount, reference)
+	     VALUES (gen_random_uuid(), $1, 'sales_invoice', gen_random_uuid(), 'CARD', $2, 100, 'SAR',
+	             1, 100, 'W65R-1')
+	     RETURNING id
+
+2026-12-02 00:55:06.792 UTC [21970] ERROR:  new row violates row-level security policy for table "travel_requests"
+2026-12-02 00:55:06.792 UTC [21970] STATEMENT:  INSERT INTO travel_requests
+	       (id, tenant_id, request_no, employee_id, destination, destination_country, purpose,
+	        departure_date, return_date, estimated_amount, estimated_currency, status)
+	     VALUES (gen_random_uuid(), $1, 'TRV-W65R-1', $2, 'Riyadh', 'SA', 'RLS visit', '2026-09-01',
+	             '2026-09-05', 500, 'SAR', 'DRAFT')
+	     RETURNING id
+
+2026-12-02 00:55:06.798 UTC [21971] ERROR:  new row violates row-level security policy for table "per_diem_policies"
+2026-12-02 00:55:06.798 UTC [21971] STATEMENT:  INSERT INTO per_diem_policies
+	       (id, tenant_id, destination_country, grade, daily_rate, currency_code, effective_from,
+	        source_document)
+	     VALUES (gen_random_uuid(), $1, 'SA', 'A', 100, 'SAR', '2026-01-01', 'W65R policy source')
+	     RETURNING id
+
+2026-12-02 00:55:06.803 UTC [21972] ERROR:  new row violates row-level security policy for table "mileage_rates"
+2026-12-02 00:55:06.803 UTC [21972] STATEMENT:  INSERT INTO mileage_rates
+	       (id, tenant_id, rate_per_km, currency_code, effective_from, vehicle_kind, source_document)
+	     VALUES (gen_random_uuid(), $1, 2, 'SAR', '2026-01-01', 'CAR', 'W65R mileage source')
+	     RETURNING id
+
+2026-12-02 00:55:06.810 UTC [21973] ERROR:  new row violates row-level security policy for table "corporate_cards"
+2026-12-02 00:55:06.810 UTC [21973] STATEMENT:  INSERT INTO corporate_cards
+	       (id, tenant_id, card_no_masked, holder_employee_id, issuer_bank, limit_amount,
+	        currency_code, cash_account_id, status)
+	     VALUES (gen_random_uuid(), $1, 'XXXX1234', $2, 'W65R Bank', 10000, 'SAR', $3, 'ACTIVE')
+	     RETURNING id
+
+2026-12-02 00:55:06.816 UTC [21974] ERROR:  new row violates row-level security policy for table "accounting_books"
+2026-12-02 00:55:06.816 UTC [21974] STATEMENT:  INSERT INTO accounting_books
+	       (id, tenant_id, code, name, name_ar, is_default, status)
+	     VALUES (gen_random_uuid(), $1, 'IFRS', 'RLS IFRS book', 'دفتر الفصل', true, 'ACTIVE')
+	     RETURNING id
+
+2026-12-02 00:55:06.822 UTC [21975] ERROR:  new row violates row-level security policy for table "ic_trade_links"
+2026-12-02 00:55:06.822 UTC [21975] STATEMENT:  INSERT INTO ic_trade_links
+	       (id, tenant_id, correlation_key, side, counterparty_tenant_id, so_id, po_id, quantity,
+	        price, currency_code, status)
+	     VALUES (gen_random_uuid(), $1, gen_random_uuid(), 'SELLING', $2, $3, NULL, 10, 100, 'SAR',
+	             'PROPOSED')
+	     RETURNING id
+
+2026-12-02 00:55:06.828 UTC [21976] ERROR:  new row violates row-level security policy for table "custody_settlements"
+2026-12-02 00:55:06.828 UTC [21976] STATEMENT:  INSERT INTO custody_settlements
+	       (id, tenant_id, custody_id, source_type, source_id, applied_amount)
+	     VALUES (gen_random_uuid(), $1, $2, 'expense', gen_random_uuid(), 100)
+	     RETURNING id
+
+2026-12-02 00:55:06.834 UTC [21977] ERROR:  new row violates row-level security policy for table "card_charge_splits"
+2026-12-02 00:55:06.834 UTC [21977] STATEMENT:  INSERT INTO card_charge_splits
+	       (id, tenant_id, statement_line_id, card_id, business_amount, personal_amount,
+	        currency_code, exchange_rate, business_base_amount, personal_base_amount,
+	        expense_claim_id)
+	     VALUES (gen_random_uuid(), $1, $2, $3, 60, 40, 'SAR', 1, 60, 40, $4)
+	     RETURNING id
+
+2026-12-02 00:55:06.840 UTC [21978] ERROR:  new row violates row-level security policy for table "closing_checklists"
+2026-12-02 00:55:06.840 UTC [21978] STATEMENT:  INSERT INTO closing_checklists (id, tenant_id, fiscal_period_id, status)
+	     VALUES (gen_random_uuid(), $1, $2, 'OPEN') RETURNING id
+
+2026-12-02 00:55:06.846 UTC [21979] ERROR:  new row violates row-level security policy for table "closing_checklist_items"
+2026-12-02 00:55:06.846 UTC [21979] STATEMENT:  INSERT INTO closing_checklist_items
+	       (id, tenant_id, checklist_id, position, item_kind, title, title_ar, is_blocking, status)
+	     VALUES (gen_random_uuid(), $1, $2, 1, 'REVIEW', 'RLS review', 'مراجعة الفصل', true,
+	             'PENDING')
+	     RETURNING id
+
+2026-12-02 00:55:06.894 UTC [21982] ERROR:  permission denied for table analytic_dimension_definitions
+2026-12-02 00:55:06.894 UTC [21982] STATEMENT:  WITH deleted AS (DELETE FROM analytic_dimension_definitions WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-02 00:55:06.907 UTC [21984] ERROR:  permission denied for table fx_revaluation_runs
+2026-12-02 00:55:06.907 UTC [21984] STATEMENT:  WITH deleted AS (DELETE FROM fx_revaluation_runs WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-02 00:55:06.913 UTC [21985] ERROR:  permission denied for table fx_revaluation_lines
+2026-12-02 00:55:06.913 UTC [21985] STATEMENT:  WITH deleted AS (DELETE FROM fx_revaluation_lines WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-02 00:55:06.920 UTC [21986] ERROR:  permission denied for table fx_hedge_contracts
+2026-12-02 00:55:06.920 UTC [21986] STATEMENT:  WITH deleted AS (DELETE FROM fx_hedge_contracts WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-02 00:55:06.926 UTC [21987] ERROR:  permission denied for table partner_netting_documents
+2026-12-02 00:55:06.926 UTC [21987] STATEMENT:  WITH deleted AS (DELETE FROM partner_netting_documents WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-02 00:55:06.932 UTC [21988] ERROR:  permission denied for table partner_netting_applications
+2026-12-02 00:55:06.932 UTC [21988] STATEMENT:  WITH deleted AS (DELETE FROM partner_netting_applications WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-02 00:55:06.938 UTC [21989] ERROR:  permission denied for table intercompany_vouchers
+2026-12-02 00:55:06.938 UTC [21989] STATEMENT:  WITH deleted AS (DELETE FROM intercompany_vouchers WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-02 00:55:06.945 UTC [21990] ERROR:  permission denied for table intercompany_voucher_legs
+2026-12-02 00:55:06.945 UTC [21990] STATEMENT:  WITH deleted AS (DELETE FROM intercompany_voucher_legs WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-02 00:55:06.952 UTC [21991] ERROR:  permission denied for table bank_guarantees
+2026-12-02 00:55:06.952 UTC [21991] STATEMENT:  WITH deleted AS (DELETE FROM bank_guarantees WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-02 00:55:06.958 UTC [21992] ERROR:  permission denied for table vault_registers
+2026-12-02 00:55:06.958 UTC [21992] STATEMENT:  WITH deleted AS (DELETE FROM vault_registers WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-02 00:55:06.964 UTC [21993] ERROR:  permission denied for table vault_transactions
+2026-12-02 00:55:06.964 UTC [21993] STATEMENT:  WITH deleted AS (DELETE FROM vault_transactions WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-02 00:55:06.970 UTC [21994] ERROR:  permission denied for table custody_documents
+2026-12-02 00:55:06.970 UTC [21994] STATEMENT:  WITH deleted AS (DELETE FROM custody_documents WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-02 00:55:06.989 UTC [21997] ERROR:  permission denied for table split_payment_allocments
+2026-12-02 00:55:06.989 UTC [21997] STATEMENT:  WITH deleted AS (DELETE FROM split_payment_allocments WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-02 00:55:06.995 UTC [21998] ERROR:  permission denied for table travel_requests
+2026-12-02 00:55:06.995 UTC [21998] STATEMENT:  WITH deleted AS (DELETE FROM travel_requests WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-02 00:55:07.002 UTC [21999] ERROR:  permission denied for table per_diem_policies
+2026-12-02 00:55:07.002 UTC [21999] STATEMENT:  WITH deleted AS (DELETE FROM per_diem_policies WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-02 00:55:07.008 UTC [22000] ERROR:  permission denied for table mileage_rates
+2026-12-02 00:55:07.008 UTC [22000] STATEMENT:  WITH deleted AS (DELETE FROM mileage_rates WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-02 00:55:07.014 UTC [22001] ERROR:  permission denied for table corporate_cards
+2026-12-02 00:55:07.014 UTC [22001] STATEMENT:  WITH deleted AS (DELETE FROM corporate_cards WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-02 00:55:07.020 UTC [22002] ERROR:  permission denied for table accounting_books
+2026-12-02 00:55:07.020 UTC [22002] STATEMENT:  WITH deleted AS (DELETE FROM accounting_books WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-02 00:55:07.027 UTC [22003] ERROR:  permission denied for table ic_trade_links
+2026-12-02 00:55:07.027 UTC [22003] STATEMENT:  WITH deleted AS (DELETE FROM ic_trade_links WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-02 00:55:07.033 UTC [22004] ERROR:  permission denied for table custody_settlements
+2026-12-02 00:55:07.033 UTC [22004] STATEMENT:  WITH deleted AS (DELETE FROM custody_settlements WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-02 00:55:07.039 UTC [22005] ERROR:  permission denied for table card_charge_splits
+2026-12-02 00:55:07.039 UTC [22005] STATEMENT:  WITH deleted AS (DELETE FROM card_charge_splits WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-02 00:55:07.045 UTC [22006] ERROR:  permission denied for table closing_checklists
+2026-12-02 00:55:07.045 UTC [22006] STATEMENT:  WITH deleted AS (DELETE FROM closing_checklists WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-02 00:55:07.051 UTC [22007] ERROR:  permission denied for table closing_checklist_items
+2026-12-02 00:55:07.051 UTC [22007] STATEMENT:  WITH deleted AS (DELETE FROM closing_checklist_items WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-02 00:55:07.115 UTC [22010] ERROR:  insert or update on table "fx_revaluation_lines" violates foreign key constraint "fk_fx_revaluation_lines_run"
+2026-12-02 00:55:07.115 UTC [22010] DETAIL:  Key (run_id, tenant_id)=(ed20c2fa-ea77-4db4-8f25-47794414c2fa, 53535365-5365-4565-8565-535353645373) is not present in table "fx_revaluation_runs".
+2026-12-02 00:55:07.115 UTC [22010] STATEMENT:  INSERT INTO fx_revaluation_lines
+	           (id, tenant_id, run_id, account_id, currency_code, balance_base, rate, revalued_base,
+	            unrealized_base, unrealized_direction, hedge_offset_base)
+	         VALUES (gen_random_uuid(), $1, $2, $3, 'USD', 3750, 3.80000000, 3800, 50, 'DEBIT', 0)
+
+2026-12-02 00:55:07.154 UTC [22011] ERROR:  new row violates row-level security policy for table "intercompany_voucher_legs"
+2026-12-02 00:55:07.154 UTC [22011] STATEMENT:  INSERT INTO intercompany_voucher_legs
+	         (id, tenant_id, correlation_key, voucher_id, role, side, amount, amount_base,
+	          direction, status)
+	       VALUES (gen_random_uuid(), $1, $2, $3, 'COUNTERPARTY', 'IC_AR', 500, 500, 'DEBIT', 'PENDING')
+
+ ✓ src/__db__/accounting/depth-rls.db.spec.ts (11 tests) 829ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  00:55:00
+   Duration  6.57s (transform 495ms, setup 0ms, collect 1.02s, tests 829ms, environment 0ms, prepare 50ms)
+
+2026-12-02 00:55:07.205 UTC [21845] LOG:  received fast shutdown request
+2026-12-02 00:55:07.205 UTC [21845] LOG:  aborting any active transactions
+2026-12-02 00:55:07.207 UTC [21953] FATAL:  terminating connection due to administrator command
+2026-12-02 00:55:07.207 UTC [21845] LOG:  background worker "logical replication launcher" (PID 21851) exited with exit code 1
+2026-12-02 00:55:07.208 UTC [21846] LOG:  shutting down
+2026-12-02 00:55:07.208 UTC [21846] LOG:  checkpoint starting: shutdown immediate
+
+(node:21904) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:21904) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-12-02 00:55:07.236 UTC [21846] LOG:  checkpoint complete: wrote 3544 buffers (21.6%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.019 s, sync=0.009 s, total=0.028 s; sync files=3150, longest=0.001 s, average=0.001 s; distance=31299 kB, estimate=31299 kB; lsn=0/336F500, redo lsn=0/336F500
+
+2026-12-02 00:55:07.243 UTC [21845] LOG:  database system is shut down
+
