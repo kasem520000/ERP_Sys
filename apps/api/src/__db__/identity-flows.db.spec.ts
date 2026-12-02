@@ -808,6 +808,14 @@ describe("route × role permission checklist (acceptance 5)", () => {
       // PHASE-042 (matrix §3.20): the viewer-tier OEE read key (the
       // utilization + downtime-analysis report surface).
       "manufacturing.oee.read",
+      // PHASE-053 (matrix §3.4 — the 0142 §1 seed, the W-52 ruling (ب)):
+      // the viewer-tier treasury pure-read key (the position drill-down
+      // route binds it at W-59; the segments twin rides the report
+      // contracts, never a route — the drift policy's own record:
+      // «the viewer the two pure-read keys (segments.view +
+      // position.view)» — the checklist floor aligned with the seed
+      // floor at the W-66 full sweep, the F1 law's own class).
+      "treasury.position.view",
     ]);
     for (const rule of ROUTE_PERMISSIONS) {
       const isPlatformRoute = rule.permission.startsWith("platform.");

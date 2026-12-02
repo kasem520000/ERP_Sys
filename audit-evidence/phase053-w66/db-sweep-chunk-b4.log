@@ -1,0 +1,331 @@
+
+ RUN  v3.2.7 /home/z/erp-work/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... ok
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/erp-work/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-02 04:56:04.380 UTC [18255] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-02 04:56:04.380 UTC [18255] LOG:  listening on IPv6 address "::1", port 39427
+2026-12-02 04:56:04.380 UTC [18255] LOG:  listening on IPv4 address "127.0.0.1", port 39427
+2026-12-02 04:56:04.380 UTC [18255] LOG:  listening on Unix socket "/tmp/.s.PGSQL.39427"
+
+2026-12-02 04:56:04.381 UTC [18258] LOG:  database system was shut down at 2026-12-02 04:56:04 UTC
+
+2026-12-02 04:56:04.383 UTC [18255] LOG:  database system is ready to accept connections
+
+{"level":30,"time":1796187382103,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1796187382227,"service":"erp-api","module":"notifications","channel":"fcm","disabled":true,"msg":"fcm channel DISABLED (FCM_CREDENTIALS unset) — pushes are logged + dropped as ok:false"}
+{"level":30,"time":1796187382763,"service":"erp-api","module":"http","correlation_id":"01a2351c-6336-7000-b991-41ae6deeefb5","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":181,"msg":"request completed"}
+{"level":30,"time":1796187382922,"service":"erp-api","module":"http","correlation_id":"01a2351c-63f3-7000-8a7e-23bbd7aff86c","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":151,"msg":"request completed"}
+{"level":30,"time":1796187382953,"service":"erp-api","module":"http","correlation_id":"01a2351c-6498-7000-9172-7d7072448ade","action":"request","method":"POST","path":"/api/v1/payroll/statutory/profiles/7dd015a0-9970-4414-a3d2-668463a91939/verify","status":401,"duration_ms":17,"msg":"request completed"}
+{"level":30,"time":1796187382970,"service":"erp-api","module":"http","correlation_id":"01a2351c-64ab-7000-a3e2-cc9110da75be","action":"request","method":"POST","path":"/api/v1/payroll/statutory/profiles/7dd015a0-9970-4414-a3d2-668463a91939/verify","status":403,"duration_ms":15,"msg":"request completed"}
+{"level":30,"time":1796187383000,"service":"erp-api","module":"http","correlation_id":"01a2351c-64ce-7000-9a74-5221e25336d5","action":"request","method":"POST","path":"/api/v1/payroll/statutory/profiles/3647d808-46d0-49d0-b7fb-f46468e9ba85/verify","status":200,"duration_ms":10,"msg":"request completed"}
+{"level":30,"time":1796187383035,"service":"erp-api","module":"http","correlation_id":"01a2351c-64f2-7000-8b60-cca9b3ea0a78","action":"request","method":"POST","path":"/api/v1/payroll/statutory/profiles/fcd7c81c-23dc-4d28-b6e1-3087581555a8/verify","status":409,"duration_ms":9,"msg":"request completed"}
+{"level":30,"time":1796187383069,"service":"erp-api","module":"http","correlation_id":"01a2351c-6514-7000-8760-3b81f5cd86dc","action":"request","method":"POST","path":"/api/v1/payroll/statutory/profiles/145be327-5ab0-4daa-a47d-583137d72c2d/verify","status":200,"duration_ms":8,"msg":"request completed"}
+{"level":30,"time":1796187383079,"service":"erp-api","module":"http","correlation_id":"01a2351c-651f-7000-9c96-752885cfb24c","action":"request","method":"POST","path":"/api/v1/payroll/statutory/profiles/145be327-5ab0-4daa-a47d-583137d72c2d/verify","status":409,"duration_ms":8,"msg":"request completed"}
+{"level":30,"time":1796187383110,"service":"erp-api","module":"http","correlation_id":"01a2351c-653a-7000-b4bb-56da9ae11d6c","action":"request","method":"POST","path":"/api/v1/payroll/statutory/profiles/cf58445a-359f-4efc-9157-8e9d8b585abf/verify","status":200,"duration_ms":12,"msg":"request completed"}
+{"level":30,"time":1796187383112,"service":"erp-api","module":"http","correlation_id":"01a2351c-653b-7000-8619-f24915da17b8","action":"request","method":"POST","path":"/api/v1/payroll/statutory/profiles/cf58445a-359f-4efc-9157-8e9d8b585abf/verify","status":409,"duration_ms":13,"msg":"request completed"}
+{"level":30,"time":1796187383137,"service":"erp-api","module":"http","correlation_id":"01a2351c-6559-7000-b6c9-e7d375afd6b0","action":"request","method":"POST","path":"/api/v1/payroll/statutory/profiles/00000000-0000-4000-8000-00000000dea1/verify","status":404,"duration_ms":8,"msg":"request completed"}
+{"level":30,"time":1796187383145,"service":"erp-api","module":"http","correlation_id":"01a2351c-6563-7000-bd98-2a1100253d8a","action":"request","method":"GET","path":"/api/v1/payroll/runs/01a2351c-5feb-7000-97f0-85ad19cf287b/remittance-export","status":403,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1796187383147,"service":"erp-api","module":"http","correlation_id":"01a2351c-656a-7000-8fee-dda933ae6b7d","action":"request","method":"GET","path":"/api/v1/payroll/runs/01a2351c-5feb-7000-97f0-85ad19cf287b/remittance-export","status":401,"duration_ms":1,"msg":"request completed"}
+{"level":30,"time":1796187383158,"service":"erp-api","module":"http","correlation_id":"01a2351c-656c-7000-a232-276d6ab362ad","action":"request","method":"GET","path":"/api/v1/payroll/runs/01a2351c-6046-7000-9113-df5ad9e0a4d0/remittance-export","status":409,"duration_ms":10,"msg":"request completed"}
+{"level":30,"time":1796187383167,"service":"erp-api","module":"http","correlation_id":"01a2351c-6577-7000-96cc-3df7008cb833","action":"request","method":"GET","path":"/api/v1/payroll/runs/00000000-0000-4000-8000-00000000dea2/remittance-export","status":404,"duration_ms":8,"msg":"request completed"}
+(node:18314) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+{"level":30,"time":1796187383214,"service":"erp-api","module":"http","correlation_id":"01a2351c-6581-7000-8524-90ed9906a22a","action":"request","method":"GET","path":"/api/v1/payroll/runs/01a2351c-5feb-7000-97f0-85ad19cf287b/remittance-export?format=xlsx&locale=ar","status":200,"duration_ms":45,"msg":"request completed"}
+{"level":30,"time":1796187383275,"service":"erp-api","module":"http","correlation_id":"01a2351c-65d0-7000-83f9-0cf12d3fab72","action":"request","method":"GET","path":"/api/v1/payroll/runs/01a2351c-5feb-7000-97f0-85ad19cf287b/remittance-export?format=csv&locale=en","status":200,"duration_ms":27,"msg":"request completed"}
+{"level":30,"time":1796187383323,"service":"erp-api","module":"http","correlation_id":"01a2351c-65ed-7000-95c3-2a7c256bca22","action":"request","method":"GET","path":"/api/v1/payroll/runs/01a2351c-5feb-7000-97f0-85ad19cf287b/remittance-export?format=xlsx&locale=en","status":200,"duration_ms":46,"msg":"request completed"}
+{"level":30,"time":1796187383450,"service":"erp-api","module":"http","correlation_id":"01a2351c-668c-7000-bc18-f61863aed6ba","action":"request","method":"GET","path":"/api/v1/payroll/runs/01a2351c-5feb-7000-97f0-85ad19cf287b/remittance-export?format=csv&locale=en","status":200,"duration_ms":14,"msg":"request completed"}
+{"level":30,"time":1796187383475,"service":"erp-api","module":"http","correlation_id":"01a2351c-66b2-7000-9406-831744b5cde4","action":"request","method":"GET","path":"/api/v1/payroll/statutory/profiles","status":401,"duration_ms":1,"msg":"request completed"}
+{"level":30,"time":1796187383482,"service":"erp-api","module":"http","correlation_id":"01a2351c-66b4-7000-933b-2883cc066f2b","action":"request","method":"GET","path":"/api/v1/payroll/statutory/profiles","status":403,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1796187383484,"service":"erp-api","module":"http","correlation_id":"01a2351c-66bb-7000-8492-22735ebdb8e6","action":"request","method":"GET","path":"/api/v1/payroll/statutory/brackets","status":401,"duration_ms":1,"msg":"request completed"}
+{"level":30,"time":1796187383490,"service":"erp-api","module":"http","correlation_id":"01a2351c-66bd-7000-9cc9-41e240b2833b","action":"request","method":"GET","path":"/api/v1/payroll/statutory/brackets","status":403,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1796187383493,"service":"erp-api","module":"http","correlation_id":"01a2351c-66c4-7000-a249-82127fdab1fb","action":"request","method":"GET","path":"/api/v1/payroll/statutory/eosb-rules","status":401,"duration_ms":1,"msg":"request completed"}
+{"level":30,"time":1796187383498,"service":"erp-api","module":"http","correlation_id":"01a2351c-66c6-7000-9ef3-a999ea55f81a","action":"request","method":"GET","path":"/api/v1/payroll/statutory/eosb-rules","status":403,"duration_ms":4,"msg":"request completed"}
+{"level":30,"time":1796187383506,"service":"erp-api","module":"http","correlation_id":"01a2351c-66cb-7000-81be-2d017fea3aac","action":"request","method":"GET","path":"/api/v1/payroll/statutory/profiles","status":200,"duration_ms":7,"msg":"request completed"}
+{"level":30,"time":1796187383513,"service":"erp-api","module":"http","correlation_id":"01a2351c-66d4-7000-aa66-699b9b1f0591","action":"request","method":"GET","path":"/api/v1/payroll/statutory/profiles?jurisdiction=SA","status":200,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1796187383521,"service":"erp-api","module":"http","correlation_id":"01a2351c-66db-7000-91a2-916b77566518","action":"request","method":"GET","path":"/api/v1/payroll/statutory/brackets","status":200,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1796187383529,"service":"erp-api","module":"http","correlation_id":"01a2351c-66e2-7000-8b39-8f8a5de086d6","action":"request","method":"GET","path":"/api/v1/payroll/statutory/eosb-rules","status":200,"duration_ms":7,"msg":"request completed"}
+{"level":30,"time":1796187383531,"service":"erp-api","module":"http","correlation_id":"01a2351c-66ea-7000-8811-bafb9020ed2c","action":"request","method":"GET","path":"/api/v1/payroll/eosb/calculations","status":401,"duration_ms":0,"msg":"request completed"}
+{"level":30,"time":1796187383538,"service":"erp-api","module":"http","correlation_id":"01a2351c-66ec-7000-9da1-6a8d268ee59a","action":"request","method":"GET","path":"/api/v1/payroll/eosb/calculations","status":403,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1796187383540,"service":"erp-api","module":"http","correlation_id":"01a2351c-66f3-7000-babe-c508998037b1","action":"request","method":"GET","path":"/api/v1/payroll/eosb/reconciliation","status":401,"duration_ms":1,"msg":"request completed"}
+{"level":30,"time":1796187383546,"service":"erp-api","module":"http","correlation_id":"01a2351c-66f5-7000-ad5b-d031d44d4f26","action":"request","method":"GET","path":"/api/v1/payroll/eosb/reconciliation","status":403,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1796187383553,"service":"erp-api","module":"http","correlation_id":"01a2351c-66fb-7000-b891-98287c37a3e3","action":"request","method":"GET","path":"/api/v1/payroll/eosb/calculations","status":200,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1796187383559,"service":"erp-api","module":"http","correlation_id":"01a2351c-6702-7000-854c-8f069e0fb712","action":"request","method":"GET","path":"/api/v1/payroll/eosb/reconciliation","status":200,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1796187383867,"service":"erp-api","module":"http","correlation_id":"01a2351c-67a4-7000-a45d-40bfc3d1e5d6","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":151,"msg":"request completed"}
+{"level":30,"time":1796187383873,"service":"erp-api","module":"http","correlation_id":"01a2351c-683c-7000-a47e-b4bff77334d3","action":"request","method":"GET","path":"/api/v1/payroll/eosb/reconciliation","status":200,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1796187383882,"service":"erp-api","module":"http","correlation_id":"01a2351c-6845-7000-8976-ab8e5cce55f9","action":"request","method":"POST","path":"/api/v1/payroll/eosb/true-up","status":403,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1796187383927,"service":"erp-api","module":"http","correlation_id":"01a2351c-6855-7000-9a94-4fd97208348a","action":"request","method":"POST","path":"/api/v1/payroll/eosb/true-up","status":200,"duration_ms":34,"msg":"request completed"}
+{"level":30,"time":1796187383949,"service":"erp-api","module":"http","correlation_id":"01a2351c-6888-7000-b6a1-ca65d4f3b137","action":"request","method":"GET","path":"/api/v1/payroll/eosb/calculations","status":200,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1796187383958,"service":"erp-api","module":"http","correlation_id":"01a2351c-688e-7000-8030-26796045bf06","action":"request","method":"GET","path":"/api/v1/payroll/eosb/reconciliation?employeeId=01a2351c-5fe6-7000-ac36-d1f8f7cba355","status":200,"duration_ms":8,"msg":"request completed"}
+{"level":30,"time":1796187383962,"service":"erp-api","module":"http","correlation_id":"01a2351c-6899-7000-8fb8-f5fb6fcd3c03","action":"request","method":"POST","path":"/api/v1/payroll/eosb/true-up","status":401,"duration_ms":1,"msg":"request completed"}
+{"level":30,"time":1796187383971,"service":"erp-api","module":"http","correlation_id":"01a2351c-689b-7000-a5b2-0b76d2701316","action":"request","method":"POST","path":"/api/v1/payroll/eosb/true-up","status":422,"duration_ms":8,"msg":"request completed"}
+{"level":30,"time":1796187383995,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ✓ src/__db__/payroll/statutory-routes.spec.ts (16 tests) 3004ms
+   ✓ PHASE-046 W-5 T-10/T-11 — the compliance lists + the EOSB views + the true-up trigger > (c) THE TRUE-UP KEY LAW: the management key does NOT carry the posting act — a statutory manager (both management keys, no ledger key) reads the views but takes the 403 naming payroll.runs.post  331ms
+ ✓ src/__db__/projects/projects-fieldservice.db.spec.ts (21 tests) 934ms
+2026-12-02 04:56:25.106 UTC [18411] ERROR:  duplicate key value violates unique constraint "uq_subcontractor_agreements_tenant_project_no"
+2026-12-02 04:56:25.106 UTC [18411] STATEMENT:  
+	    INSERT INTO subcontractor_agreements (id, tenant_id, created_by, project_id, partner_id,
+	                                           agreement_no, title, title_ar, scope, agreement_value,
+	                                           currency_code, retention_percent, start_date, end_date,
+	                                           note, note_ar)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4,
+	            $5, $6, $7, $8,
+	            $9, $10, $11,
+	            $12, $13, $14, $15)
+	  
+
+ ✓ src/__db__/projects/projects-contracting.db.spec.ts (11 tests) 448ms
+ ✓ src/__db__/projects/projects-goldens.db.spec.ts (7 tests) 407ms
+2026-12-02 04:56:26.268 UTC [18461] ERROR:  new row violates row-level security policy for table "project_wbs_tasks"
+2026-12-02 04:56:26.268 UTC [18461] STATEMENT:  INSERT INTO project_wbs_tasks (id, tenant_id, project_id, wbs_code, name, is_milestone, percent_complete)
+	         VALUES (gen_random_uuid(), $1, $2, 'X', 'forged', false, 0)
+
+2026-12-02 04:56:26.275 UTC [18462] ERROR:  new row violates row-level security policy for table "project_budgets"
+2026-12-02 04:56:26.275 UTC [18462] STATEMENT:  INSERT INTO project_budgets (id, tenant_id, project_id, name, status, approved_at)
+	         VALUES (gen_random_uuid(), $1, $2, 'PB-FORGE', 'APPROVED', now())
+
+2026-12-02 04:56:26.282 UTC [18463] ERROR:  new row violates row-level security policy for table "project_budget_lines"
+2026-12-02 04:56:26.282 UTC [18463] STATEMENT:  INSERT INTO project_budget_lines (id, tenant_id, budget_id, cost_type, period_start, period_end, planned_amount)
+	         VALUES (gen_random_uuid(), $1, $2, 'LABOR', '2026-02-01', '2026-02-28', 100)
+
+2026-12-02 04:56:26.289 UTC [18464] ERROR:  new row violates row-level security policy for table "project_resource_allocations"
+2026-12-02 04:56:26.289 UTC [18464] STATEMENT:  INSERT INTO project_resource_allocations (id, tenant_id, project_id, resource_kind, employee_id, start_date, end_date, allocation_percent)
+	         VALUES (gen_random_uuid(), $1, $2, 'EMPLOYEE', $3, '2026-02-01', '2026-02-28', 10)
+
+2026-12-02 04:56:26.297 UTC [18465] ERROR:  new row violates row-level security policy for table "change_orders"
+2026-12-02 04:56:26.297 UTC [18465] STATEMENT:  INSERT INTO change_orders (id, tenant_id, project_id, co_no, title, price_delta, status)
+	         VALUES (gen_random_uuid(), $1, $2, 'CO-FORGE', 'forged', 100, 'DRAFT')
+
+2026-12-02 04:56:26.304 UTC [18466] ERROR:  new row violates row-level security policy for table "subcontractor_agreements"
+2026-12-02 04:56:26.304 UTC [18466] STATEMENT:  INSERT INTO subcontractor_agreements (id, tenant_id, project_id, partner_id, agreement_no, title, agreement_value, currency_code, retention_percent, status)
+	         VALUES (gen_random_uuid(), $1, $2, $3, 'SA-FORGE', 'forged', 1000, 'SAR', 10, 'DRAFT')
+
+2026-12-02 04:56:26.311 UTC [18467] ERROR:  new row violates row-level security policy for table "subcontractor_certificates"
+2026-12-02 04:56:26.311 UTC [18467] STATEMENT:  INSERT INTO subcontractor_certificates (id, tenant_id, agreement_id, certificate_date, progress_percent, gross_value, retention_withheld, net_payable, status)
+	         VALUES (gen_random_uuid(), $1, $2, '2026-03-02', 10, 100, 10, 90, 'DRAFT')
+
+2026-12-02 04:56:26.318 UTC [18468] ERROR:  new row violates row-level security policy for table "retention_accounts"
+2026-12-02 04:56:26.318 UTC [18468] STATEMENT:  INSERT INTO retention_accounts (id, tenant_id, project_id, kind, contract_value, currency_code, hold_percent, status)
+	         VALUES (gen_random_uuid(), $1, $2, 'CUSTOMER', 1000, 'SAR', 10, 'ACTIVE')
+
+2026-12-02 04:56:26.325 UTC [18469] ERROR:  new row violates row-level security policy for table "progress_certificates"
+2026-12-02 04:56:26.325 UTC [18469] STATEMENT:  INSERT INTO progress_certificates (id, tenant_id, project_id, certificate_date, kind, cumulative_percent, gross_value, retention_amount, net_value, currency_code, status)
+	         VALUES (gen_random_uuid(), $1, $2, '2026-04-02', 'PROGRESS', 10, 100, 10, 90, 'SAR', 'DRAFT')
+
+2026-12-02 04:56:26.332 UTC [18470] ERROR:  new row violates row-level security policy for table "service_visits"
+2026-12-02 04:56:26.332 UTC [18470] STATEMENT:  INSERT INTO service_visits (id, tenant_id, service_order_id, scheduled_start, scheduled_end, status)
+	         VALUES (gen_random_uuid(), $1, $2, '2026-11-22T08:00:00Z', '2026-11-22T12:00:00Z', 'NEW')
+
+2026-12-02 04:56:26.338 UTC [18471] ERROR:  new row violates row-level security policy for table "ias23_capitalizations"
+2026-12-02 04:56:26.338 UTC [18471] STATEMENT:  INSERT INTO ias23_capitalizations (id, tenant_id, project_id, budget_line_id, window_start, window_end, expenditures_amount, capitalized_amount, expensed_amount, rate_snapshot, status)
+	         VALUES (gen_random_uuid(), $1, $2, $3, '2026-02-01', '2026-02-28', 100, 5, 95, '0.050000', 'POSTED')
+
+2026-12-02 04:56:26.448 UTC [18486] ERROR:  permission denied for table project_budgets
+2026-12-02 04:56:26.448 UTC [18486] STATEMENT:  WITH deleted AS (DELETE FROM project_budgets WHERE tenant_id = $1 RETURNING 1) SELECT count(*)::int AS n FROM deleted
+
+2026-12-02 04:56:26.467 UTC [18489] ERROR:  permission denied for table change_orders
+2026-12-02 04:56:26.467 UTC [18489] STATEMENT:  WITH deleted AS (DELETE FROM change_orders WHERE tenant_id = $1 RETURNING 1) SELECT count(*)::int AS n FROM deleted
+
+2026-12-02 04:56:26.480 UTC [18491] ERROR:  permission denied for table subcontractor_certificates
+2026-12-02 04:56:26.480 UTC [18491] STATEMENT:  WITH deleted AS (DELETE FROM subcontractor_certificates WHERE tenant_id = $1 RETURNING 1) SELECT count(*)::int AS n FROM deleted
+
+2026-12-02 04:56:26.486 UTC [18492] ERROR:  permission denied for table retention_accounts
+2026-12-02 04:56:26.486 UTC [18492] STATEMENT:  WITH deleted AS (DELETE FROM retention_accounts WHERE tenant_id = $1 RETURNING 1) SELECT count(*)::int AS n FROM deleted
+
+2026-12-02 04:56:26.492 UTC [18493] ERROR:  permission denied for table progress_certificates
+2026-12-02 04:56:26.492 UTC [18493] STATEMENT:  WITH deleted AS (DELETE FROM progress_certificates WHERE tenant_id = $1 RETURNING 1) SELECT count(*)::int AS n FROM deleted
+
+2026-12-02 04:56:26.498 UTC [18494] ERROR:  permission denied for table service_visits
+2026-12-02 04:56:26.498 UTC [18494] STATEMENT:  WITH deleted AS (DELETE FROM service_visits WHERE tenant_id = $1 RETURNING 1) SELECT count(*)::int AS n FROM deleted
+
+2026-12-02 04:56:26.504 UTC [18495] ERROR:  permission denied for table ias23_capitalizations
+2026-12-02 04:56:26.504 UTC [18495] STATEMENT:  WITH deleted AS (DELETE FROM ias23_capitalizations WHERE tenant_id = $1 RETURNING 1) SELECT count(*)::int AS n FROM deleted
+
+2026-12-02 04:56:26.575 UTC [18504] ERROR:  insert or update on table "project_budget_lines" violates foreign key constraint "fk_project_budget_lines_budget"
+2026-12-02 04:56:26.575 UTC [18504] DETAIL:  Key (budget_id, tenant_id)=(6cf24476-9aea-48eb-91ea-1f510543bf32, 6b6b6b6b-0000-4000-8000-00000000611b) is not present in table "project_budgets".
+2026-12-02 04:56:26.575 UTC [18504] STATEMENT:  INSERT INTO project_budget_lines (id, tenant_id, budget_id, cost_type, period_start, period_end, planned_amount)
+	         VALUES (gen_random_uuid(), $1, $2, 'LABOR', '2026-03-01', '2026-03-31', 100)
+
+ ✓ src/__db__/projects/projects-rls.db.spec.ts (10 tests) 679ms
+2026-12-02 04:56:26.987 UTC [18515] ERROR:  new row for relation "eosb_calculations" violates check constraint "ck_eosb_calculations_delta"
+2026-12-02 04:56:26.987 UTC [18515] DETAIL:  Failing row contains (fd7e8fde-608b-49dd-b753-886a94e1dad0, 9d9d9d9d-9d9d-9d9d-9d9d-9d9d9d9d9d9d, 2026-12-02 04:56:26.986232+00, 2026-12-02 04:56:26.986232+00, 1, bcabcbcb-0000-4000-8000-0000000000ea, 01a2351c-739e-7000-b1c0-bc88eb843e48, PERIOD_TRUE_UP, 7.00, [], {}, 40500.0000, 0.0000, 99999.0000, null, COMPUTED, null, null, 2026-06-04, null).
+2026-12-02 04:56:26.987 UTC [18515] STATEMENT:  INSERT INTO eosb_calculations
+	           (id, tenant_id, employee_id, kind, service_years, tier_breakdown, wage_base_snapshot,
+	            entitlement_amount, provision_balance, delta, status, entry_date, created_by)
+	         VALUES (gen_random_uuid(), $1, $2, 'PERIOD_TRUE_UP', 7.00, '[]'::jsonb, '{}'::jsonb,
+	                 40500.0000, 0.0000, 99999.0000, 'COMPUTED', DATE '2026-06-04', $3)
+
+ ✓ src/__db__/payroll/statutory-goldens.spec.ts (5 tests) 320ms
+ ✓ src/__db__/projects/projects-reports.db.spec.ts (8 tests) 263ms
+ ✓ src/__db__/payroll/run-statutory.spec.ts (7 tests) 316ms
+2026-12-02 04:56:27.793 UTC [18411] ERROR:  duplicate key value violates unique constraint "uq_project_budget_lines_cell_project"
+2026-12-02 04:56:27.793 UTC [18411] STATEMENT:  
+	      INSERT INTO project_budget_lines (id, tenant_id, budget_id, cost_type, wbs_task_id,
+	                                        period_start, period_end, planned_amount, note)
+	      VALUES ($1, erp.current_tenant_id(), $2, $3,
+	              $4, $5, $6, $7,
+	              $8)
+	    
+
+ ✓ src/__db__/projects/projects-budgets-actuals.db.spec.ts (13 tests) 132ms
+ ✓ src/__db__/payroll/variable-lines.spec.ts (5 tests) 299ms
+{"level":30,"time":1796187388417,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2351c-79ba-7000-9a22-aaff75ec6790","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1796187388631,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2351c-7a94-7000-8e20-4b7e79a3fd01","country":"YE","msg":"tenant registered via public flow"}
+{"level":40,"time":1796187388669,"service":"erp-api","module":"tenancy-lifecycle","tenant_id":"01a2351c-79ba-7000-9a22-aaff75ec6790","killed_sessions":1,"msg":"tenant suspended"}
+{"level":40,"time":1796187388713,"service":"erp-api","module":"tenancy-lifecycle","tenant_id":"01a2351c-79ba-7000-9a22-aaff75ec6790","killed_sessions":0,"msg":"tenant suspended"}
+{"level":40,"time":1796187388871,"service":"erp-api","module":"tenancy-lifecycle","tenant_id":"01a2351c-7a94-7000-8e20-4b7e79a3fd01","killed_sessions":0,"msg":"tenant suspended"}
+ ✓ src/__db__/platform-lifecycle.db.spec.ts (16 tests) 685ms
+2026-12-02 04:56:29.028 UTC [18411] ERROR:  duplicate key value violates unique constraint "uq_change_orders_tenant_project_no"
+2026-12-02 04:56:29.028 UTC [18411] STATEMENT:  
+	    INSERT INTO change_orders (id, tenant_id, created_by, project_id, co_no, title, title_ar,
+	                               scope_delta, scope_delta_ar, price_delta, schedule_delta_days,
+	                               note, note_ar)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4,
+	            $5, $6, $7, $8,
+	            $9, $10, $11, $12)
+	  
+
+ ✓ src/__db__/projects/projects-change-orders.db.spec.ts (9 tests) 126ms
+ ✓ src/__db__/projects/projects-ias23.db.spec.ts (10 tests) 113ms
+ ✓ src/__db__/projects/projects-evm.db.spec.ts (7 tests) 134ms
+ ✓ src/__db__/pos/golden.spec.ts (5 tests) 497ms
+2026-12-02 04:56:29.968 UTC [18411] ERROR:  duplicate key value violates unique constraint "uq_project_wbs_tasks_tenant_project_code"
+2026-12-02 04:56:29.968 UTC [18411] STATEMENT:  
+	    INSERT INTO project_wbs_tasks (id, tenant_id, created_by, project_id, parent_task_id,
+	                                   predecessor_task_id, wbs_code, name, name_ar, is_milestone,
+	                                   start_date, end_date, weight, percent_complete, note, note_ar)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3,
+	            $4, $5, $6, $7,
+	            $8, $9, $10, $11,
+	            $12, $13, $14, $15)
+	  
+
+ ✓ src/__db__/projects/projects-wbs.db.spec.ts (15 tests) 95ms
+ ✓ src/__db__/payroll/statutory.spec.ts (7 tests) 123ms
+[projects-explain-budgets] P1 the WBS rollup read:
+Sort  (cost=19.40..19.64 rows=93 width=104)
+  Sort Key: wbs_code
+  ->  Bitmap Heap Scan on project_wbs_tasks  (cost=9.11..16.36 rows=93 width=104)
+        Recheck Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (project_id = 'c56ef45e-59f7-42d4-a65a-65673db9a00d'::uuid))
+        ->  Bitmap Index Scan on ix_project_wbs_tasks_tenant_parent  (cost=0.00..9.08 rows=93 width=0)
+              Index Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (project_id = 'c56ef45e-59f7-42d4-a65a-65673db9a00d'::uuid))
+[projects-explain-budgets] P2 the dispatch board read:
+Limit  (cost=46.91..47.41 rows=200 width=98)
+  ->  Sort  (cost=46.91..47.51 rows=240 width=98)
+        Sort Key: sv.scheduled_start, sv.id
+        ->  Nested Loop Left Join  (cost=18.37..37.42 rows=240 width=98)
+              ->  Hash Left Join  (cost=18.23..30.34 rows=240 width=64)
+                    Hash Cond: (sv.service_order_id = so.id)
+                    ->  Bitmap Heap Scan on service_visits sv  (cost=10.02..21.42 rows=240 width=66)
+                          Recheck Cond: (tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid)
+                          ->  Bitmap Index Scan on ix_service_visits_tenant_order  (cost=0.00..9.96 rows=240 width=0)
+                                Index Cond: (tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid)
+                    ->  Hash  (cost=8.18..8.18 rows=2 width=30)
+                          ->  Index Scan using ix_service_orders_tenant_partner on service_orders so  (cost=0.15..8.18 rows=2 width=30)
+                                Index Cond: (tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid)
+              ->  Memoize  (cost=0.15..0.23 rows=1 width=66)
+                    Cache Key: sv.technician_employee_id
+                    Cache Mode: logical
+                    ->  Index Scan using pk_employees on employees emp  (cost=0.14..0.22 rows=1 width=66)
+                          Index Cond: (id = sv.technician_employee_id)
+                          Filter: (tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid)
+[projects-explain-budgets] P3 the technician-filtered board:
+Limit  (cost=28.75..29.16 rows=162 width=66)
+  ->  Sort  (cost=28.75..29.16 rows=162 width=66)
+        Sort Key: scheduled_start, id
+        ->  Bitmap Heap Scan on service_visits sv  (cost=10.00..22.81 rows=162 width=66)
+              Recheck Cond: (tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid)
+              Filter: (technician_employee_id = 'bc34c50f-1ad6-4c48-bf35-1daaf608da5e'::uuid)
+              ->  Bitmap Index Scan on ix_service_visits_tenant_order  (cost=0.00..9.96 rows=240 width=0)
+                    Index Cond: (tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid)
+[projects-explain-budgets] P4 the order-filtered board:
+Limit  (cost=12.02..12.09 rows=27 width=66)
+  ->  Sort  (cost=12.02..12.09 rows=27 width=66)
+        Sort Key: scheduled_start, id
+        ->  Bitmap Heap Scan on service_visits sv  (cost=4.50..11.38 rows=27 width=66)
+              Recheck Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (service_order_id = '36b97952-98ab-40da-b7d2-89c16f432dd3'::uuid) AND (status = 'DISPATCHED'::text))
+              ->  Bitmap Index Scan on ix_service_visits_tenant_order  (cost=0.00..4.50 rows=27 width=0)
+                    Index Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (service_order_id = '36b97952-98ab-40da-b7d2-89c16f432dd3'::uuid) AND (status = 'DISPATCHED'::text))
+ ✓ src/__db__/projects/projects-explain-budgets.db.spec.ts (4 tests) 40ms
+ ✓ src/__db__/payroll/pit.spec.ts (6 tests) 30ms
+ ✓ src/__db__/projects/projects-print-render.db.spec.ts (3 tests) 1505ms
+   ✓ PHASE-048 W-13 — the contracting prints in the REAL browser (both directions, long tables) > the progress certificate: 60-row history paginates across ≥2 pages with the repeating thead (AR + EN)  377ms
+   ✓ PHASE-048 W-13 — the contracting prints in the REAL browser (both directions, long tables) > the subcontractor certificate: the 60-row sub history paginates (AR + EN)  318ms
+   ✓ PHASE-048 W-13 — the contracting prints in the REAL browser (both directions, long tables) > the retention statement: the 60-row ledger paginates (AR + EN)  318ms
+ ✓ src/__db__/payroll/spoof.spec.ts (5 tests) 30ms
+
+ Test Files  21 passed (21)
+      Tests  190 passed (190)
+   Start at  04:56:03
+   Duration  28.30s (transform 6.86s, setup 0ms, collect 12.18s, tests 10.18s, environment 0ms, prepare 58ms)
+
+2026-12-02 04:56:31.848 UTC [18255] LOG:  received fast shutdown request
+
+2026-12-02 04:56:31.848 UTC [18255] LOG:  aborting any active transactions
+2026-12-02 04:56:31.849 UTC [18494] FATAL:  terminating connection due to administrator command
+2026-12-02 04:56:31.849 UTC [18546] FATAL:  terminating connection due to administrator command
+2026-12-02 04:56:31.850 UTC [18413] FATAL:  terminating connection due to administrator command
+2026-12-02 04:56:31.850 UTC [18493] FATAL:  terminating connection due to administrator command
+2026-12-02 04:56:31.852 UTC [18491] FATAL:  terminating connection due to administrator command
+2026-12-02 04:56:31.852 UTC [18492] FATAL:  terminating connection due to administrator command
+2026-12-02 04:56:31.852 UTC [18489] FATAL:  terminating connection due to administrator command
+
+2026-12-02 04:56:31.855 UTC [18495] FATAL:  terminating connection due to administrator command
+
+2026-12-02 04:56:31.856 UTC [18486] FATAL:  terminating connection due to administrator command
+2026-12-02 04:56:31.859 UTC [18255] LOG:  background worker "logical replication launcher" (PID 18261) exited with exit code 1
+2026-12-02 04:56:31.860 UTC [18411] FATAL:  terminating connection due to administrator command
+
+2026-12-02 04:56:31.865 UTC [18256] LOG:  shutting down
+2026-12-02 04:56:31.865 UTC [18256] LOG:  checkpoint starting: shutdown immediate
+
+(node:18314) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(node:18314) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-12-02 04:56:31.901 UTC [18256] LOG:  checkpoint complete: wrote 4374 buffers (26.7%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.025 s, sync=0.011 s, total=0.036 s; sync files=3536, longest=0.001 s, average=0.001 s; distance=37697 kB, estimate=37697 kB; lsn=0/39AECE8, redo lsn=0/39AECE8
+
+2026-12-02 04:56:31.911 UTC [18255] LOG:  database system is shut down
+
+VITEST_EXIT=0

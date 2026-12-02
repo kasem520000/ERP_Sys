@@ -241,6 +241,33 @@ export async function ensureTradeLcPostingWorld(): Promise<TradeLcPostingWorld> 
          WHERE fp.tenant_id = $1 AND fp.fiscal_year_id = fy.id AND fp.name = '2026-11')`,
     [TENANT_TRADE],
   );
+  // PHASE-053 (W-66 — the full sweep's honest catch, the F1 law's own
+  // class): the trade services' acts post at the MACHINE'S OWN CLOCK (the
+  // entry date the posting engine resolves a REGULAR OPEN period for),
+  // while the single seeded 2026-11 window covered November only — the
+  // machine crossed into 2026-12 between the 052 sweep (GREEN on
+  // 2026-11-28) and this one, and every clock-dated post went
+  // PERIOD_NOT_FOUND. THE DB-CLOCK LAW (the W-60 guarantees-sweep
+  // precedent verbatim): the current-month OPEN REGULAR window is derived
+  // from CURRENT_DATE INSIDE the SQL — never Date.now()+delta — ensured
+  // idempotently by its own YYYY-MM name, so the seed always covers the
+  // machine's own today (the fixed November window stays for the
+  // fixed-dated acts).
+  await su.query(
+    `INSERT INTO fiscal_periods (id, tenant_id, fiscal_year_id, name, kind, start_date, end_date, status)
+     SELECT gen_random_uuid(), $1, fy.id, to_char(CURRENT_DATE, 'YYYY-MM'), 'REGULAR',
+            date_trunc('month', CURRENT_DATE)::date,
+            (date_trunc('month', CURRENT_DATE) + INTERVAL '1 month - 1 day')::date,
+            'OPEN'
+     FROM fiscal_years fy
+     WHERE fy.tenant_id = $1 AND fy.name = 'FY-TR-FIX'
+       AND NOT EXISTS (
+         SELECT 1 FROM fiscal_periods fp
+         WHERE fp.tenant_id = $1
+           AND fp.fiscal_year_id = fy.id
+           AND fp.name = to_char(CURRENT_DATE, 'YYYY-MM'))`,
+    [TENANT_TRADE],
+  );
   await su.end();
   // The bank accounts through the treasury store's own surface — the
   // template owns ONE bank GL (1121) and uq_cash_accounts_tenant_account

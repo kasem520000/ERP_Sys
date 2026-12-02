@@ -1,0 +1,346 @@
+
+ RUN  v3.2.7 /home/z/erp-work/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... ok
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/erp-work/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-02 04:58:47.427 UTC [20282] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-02 04:58:47.428 UTC [20282] LOG:  listening on IPv6 address "::1", port 33059
+2026-12-02 04:58:47.428 UTC [20282] LOG:  listening on IPv4 address "127.0.0.1", port 33059
+
+2026-12-02 04:58:47.428 UTC [20282] LOG:  listening on Unix socket "/tmp/.s.PGSQL.33059"
+
+2026-12-02 04:58:47.429 UTC [20285] LOG:  database system was shut down at 2026-12-02 04:58:47 UTC
+
+2026-12-02 04:58:47.432 UTC [20282] LOG:  database system is ready to accept connections
+
+ ✓ src/__db__/treasury/golden.spec.ts (14 tests) 855ms
+ ✓ src/__db__/treasury/spend-registers.db.spec.ts (14 tests) 389ms
+ ✓ src/__db__/tax/zatca-phase1.spec.ts (11 tests) 664ms
+(node:20341) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/__db__/treasury/forecasts.db.spec.ts (8 tests) 271ms
+{"level":30,"time":1796187546191,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1796187546318,"service":"erp-api","module":"notifications","channel":"fcm","disabled":true,"msg":"fcm channel DISABLED (FCM_CREDENTIALS unset) — pushes are logged + dropped as ok:false"}
+{"level":30,"time":1796187546648,"service":"erp-api","module":"http","correlation_id":"01a2351e-e407-7000-93a0-cfd72c1746ce","action":"request","method":"GET","path":"/api/v1/platform/register/options","status":200,"duration_ms":17,"msg":"request completed"}
+{"level":30,"time":1796187546919,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2351e-e4c4-7000-94ea-aae23cb6a48c","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1796187546920,"service":"erp-api","module":"http","correlation_id":"01a2351e-e429-7000-a2be-b1a809529595","action":"request","method":"POST","path":"/api/v1/platform/register","status":200,"duration_ms":255,"msg":"request completed"}
+{"level":30,"time":1796187547149,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2351e-e5bd-7000-a010-7655fcde3f33","country":"YE","msg":"tenant registered via public flow"}
+{"level":30,"time":1796187547150,"service":"erp-api","module":"http","correlation_id":"01a2351e-e52b-7000-9e96-afc94075f2f3","action":"request","method":"POST","path":"/api/v1/platform/register","status":200,"duration_ms":227,"msg":"request completed"}
+{"level":30,"time":1796187547400,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2351e-e6ab-7000-9e6a-783278665821","country":"YE","msg":"tenant registered via public flow"}
+{"level":30,"time":1796187547401,"service":"erp-api","module":"http","correlation_id":"01a2351e-e611-7000-b5a1-0ca1ec55ff9d","action":"request","method":"POST","path":"/api/v1/platform/register","status":200,"duration_ms":248,"msg":"request completed"}
+{"level":30,"time":1796187547624,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2351e-e7a1-7000-9454-5070395e3d41","country":"YE","msg":"tenant registered via public flow"}
+{"level":30,"time":1796187547624,"service":"erp-api","module":"http","correlation_id":"01a2351e-e70b-7000-b40f-d93f0a7fd3fd","action":"request","method":"POST","path":"/api/v1/platform/register","status":200,"duration_ms":221,"msg":"request completed"}
+{"level":30,"time":1796187547842,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2351e-e885-7000-ab84-625abfcd2e35","country":"YE","msg":"tenant registered via public flow"}
+{"level":30,"time":1796187547843,"service":"erp-api","module":"http","correlation_id":"01a2351e-e7eb-7000-9f2c-c502bc3edece","action":"request","method":"POST","path":"/api/v1/platform/register","status":200,"duration_ms":216,"msg":"request completed"}
+{"level":30,"time":1796187547848,"service":"erp-api","module":"http","correlation_id":"01a2351e-e8c5-7000-bab9-467a92b58d67","action":"request","method":"POST","path":"/api/v1/platform/register","status":429,"duration_ms":3,"msg":"request completed"}
+{"level":30,"time":1796187548010,"service":"erp-api","module":"http","correlation_id":"01a2351e-e8ca-7000-896e-4f9b91c71cfa","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":160,"msg":"request completed"}
+{"level":30,"time":1796187548137,"service":"erp-api","module":"http","correlation_id":"01a2351e-e96e-7000-98c3-38d1cb68ad52","action":"request","method":"POST","path":"/api/v1/tenancy/onboarding/provision","status":200,"duration_ms":123,"msg":"request completed"}
+{"level":30,"time":1796187548203,"service":"erp-api","module":"http","correlation_id":"01a2351e-e9ee-7000-8ccf-deaf3e6ef45f","action":"request","method":"POST","path":"/api/v1/tenancy/onboarding/provision","status":200,"duration_ms":61,"msg":"request completed"}
+{"level":30,"time":1796187548320,"service":"erp-api","module":"notifications","template":"registration_welcome","correlation_id":"01a2351e-e429-7000-a2be-b1a809529595","msg":"email delivered"}
+{"level":30,"time":1796187548512,"service":"erp-api","module":"http","correlation_id":"01a2351e-eaca-7000-b5f2-b6cdccbf958f","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":150,"msg":"request completed"}
+{"level":30,"time":1796187548527,"service":"erp-api","module":"http","correlation_id":"01a2351e-eb63-7000-a064-59b1a38190b1","action":"request","method":"POST","path":"/api/v1/tenancy/branches","status":200,"duration_ms":12,"msg":"request completed"}
+{"level":30,"time":1796187548534,"service":"erp-api","module":"http","correlation_id":"01a2351e-eb70-7000-8427-ca73e7f561b5","action":"request","method":"POST","path":"/api/v1/tenancy/branches","status":403,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1796187548544,"service":"erp-api","module":"http","correlation_id":"01a2351e-eb77-7001-aba7-4fe36610a306","action":"request","method":"PATCH","path":"/api/v1/tenancy/branches/01a2351e-eb6d-7000-b55b-57e54a3facfb","status":200,"duration_ms":9,"msg":"request completed"}
+{"level":30,"time":1796187548553,"service":"erp-api","module":"http","correlation_id":"01a2351e-eb81-7000-afda-92196ece99b0","action":"request","method":"POST","path":"/api/v1/tenancy/branches","status":409,"duration_ms":7,"msg":"request completed"}
+{"level":30,"time":1796187548562,"service":"erp-api","module":"http","correlation_id":"01a2351e-eb8b-7000-8f4c-071e5b97d2c9","action":"request","method":"GET","path":"/api/v1/tenancy/settings","status":200,"duration_ms":7,"msg":"request completed"}
+{"level":30,"time":1796187548572,"service":"erp-api","module":"http","correlation_id":"01a2351e-eb94-7000-a392-8f69d508a2be","action":"request","method":"PUT","path":"/api/v1/tenancy/settings/general.numeral_system","status":200,"duration_ms":8,"msg":"request completed"}
+{"level":30,"time":1796187548580,"service":"erp-api","module":"http","correlation_id":"01a2351e-eb9d-7000-91b9-b23448d24af1","action":"request","method":"PUT","path":"/api/v1/tenancy/settings/does.not_exist","status":422,"duration_ms":7,"msg":"request completed"}
+{"level":30,"time":1796187548588,"service":"erp-api","module":"http","correlation_id":"01a2351e-eba6-7000-867c-a12b374d7571","action":"request","method":"PUT","path":"/api/v1/tenancy/settings/general.default_locale","status":422,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1796187548596,"service":"erp-api","module":"http","correlation_id":"01a2351e-ebae-7000-9c27-2f160de75a65","action":"request","method":"GET","path":"/api/v1/tenancy/entitlements","status":200,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1796187548749,"service":"erp-api","module":"http","correlation_id":"01a2351e-ebb7-7000-8cf4-8a9c0ec9510a","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":150,"msg":"request completed"}
+{"level":30,"time":1796187548758,"service":"erp-api","module":"http","correlation_id":"01a2351e-ec4e-7000-8006-84ca28fcab52","action":"request","method":"GET","path":"/api/v1/platform/tenants?limit=200","status":200,"duration_ms":8,"msg":"request completed"}
+{"level":30,"time":1796187548765,"service":"erp-api","module":"http","correlation_id":"01a2351e-ec58-7000-8a7a-66ba79be7d6a","action":"request","method":"GET","path":"/api/v1/platform/tenants","status":403,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1796187548778,"service":"erp-api","module":"http","correlation_id":"01a2351e-ec5f-7000-b1cc-91587a2b2763","action":"request","method":"GET","path":"/api/v1/platform/tenants/01a2351e-e4c4-7000-94ea-aae23cb6a48c","status":200,"duration_ms":11,"msg":"request completed"}
+{"level":30,"time":1796187548807,"service":"erp-api","module":"http","correlation_id":"01a2351e-ec6c-7000-9694-3019e4a9bd4c","action":"request","method":"POST","path":"/api/v1/platform/tenants/01a2351e-e4c4-7000-94ea-aae23cb6a48c/plan","status":200,"duration_ms":27,"msg":"request completed"}
+{"level":30,"time":1796187548816,"service":"erp-api","module":"http","correlation_id":"01a2351e-ec89-7000-ace9-d50f2cdd465a","action":"request","method":"POST","path":"/api/v1/platform/tenants/01a2351e-e4c4-7000-94ea-aae23cb6a48c/entitlements","status":200,"duration_ms":7,"msg":"request completed"}
+{"level":30,"time":1796187548823,"service":"erp-api","module":"http","correlation_id":"01a2351e-ec92-7000-9691-4f0151dd884d","action":"request","method":"POST","path":"/api/v1/platform/tenants/01a2351e-e4c4-7000-94ea-aae23cb6a48c/entitlements","status":422,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1796187548832,"service":"erp-api","module":"http","correlation_id":"01a2351e-ec99-7000-8f2f-775eb034a0cc","action":"request","method":"DELETE","path":"/api/v1/platform/tenants/01a2351e-e4c4-7000-94ea-aae23cb6a48c/entitlements/accounting.recurring_journals?reason=cleanup","status":200,"duration_ms":7,"msg":"request completed"}
+{"level":30,"time":1796187548840,"service":"erp-api","module":"http","correlation_id":"01a2351e-eca1-7000-af64-1853e0a60732","action":"request","method":"GET","path":"/api/v1/platform/audit/events?platformOnly=true&limit=200","status":200,"duration_ms":7,"msg":"request completed"}
+{"level":40,"time":1796187548872,"service":"erp-api","module":"tenancy-lifecycle","tenant_id":"01a2351e-e4c4-7000-94ea-aae23cb6a48c","killed_sessions":2,"msg":"tenant suspended"}
+{"level":30,"time":1796187548872,"service":"erp-api","module":"http","correlation_id":"01a2351e-ecaa-7000-b7aa-a1da553ad436","action":"request","method":"POST","path":"/api/v1/platform/tenants/01a2351e-e4c4-7000-94ea-aae23cb6a48c/suspend","status":200,"duration_ms":30,"msg":"request completed"}
+{"level":30,"time":1796187548875,"service":"erp-api","module":"http","correlation_id":"01a2351e-ecca-7000-9da1-be2a6ab3ca3b","action":"request","method":"GET","path":"/api/v1/tenancy/profile","status":401,"duration_ms":1,"msg":"request completed"}
+{"level":40,"time":1796187549027,"service":"erp-api","module":"identity","user_id":"01a2351e-e4c9-7001-8515-3ed45b31bec7","msg":"authenticated user has no active membership"}
+{"level":30,"time":1796187549028,"service":"erp-api","module":"http","correlation_id":"01a2351e-eccd-7000-9d9e-f171d086f6cc","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":401,"duration_ms":151,"msg":"request completed"}
+{"level":30,"time":1796187549038,"service":"erp-api","module":"http","correlation_id":"01a2351e-ed66-7000-bd93-ac41827e85af","action":"request","method":"GET","path":"/api/v1/platform/tenants/01a2351e-e4c4-7000-94ea-aae23cb6a48c","status":200,"duration_ms":8,"msg":"request completed"}
+{"level":30,"time":1796187549047,"service":"erp-api","module":"http","correlation_id":"01a2351e-ed71-7000-82a6-57503041538b","action":"request","method":"POST","path":"/api/v1/platform/tenants/01a2351e-e4c4-7000-94ea-aae23cb6a48c/restore","status":200,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1796187549200,"service":"erp-api","module":"http","correlation_id":"01a2351e-ed79-7000-b445-26da6d74bde7","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":151,"msg":"request completed"}
+{"level":30,"time":1796187549207,"service":"erp-api","module":"http","correlation_id":"01a2351e-ee11-7001-8838-c1b9fe2c9592","action":"request","method":"GET","path":"/api/v1/tenancy/profile","status":200,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1796187549216,"service":"erp-api","module":"http","correlation_id":"01a2351e-ee1a-7000-a3d5-79db2f5d10e9","action":"request","method":"PUT","path":"/api/v1/tenancy/settings/platform.support.opt_in","status":200,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1796187549226,"service":"erp-api","module":"http","correlation_id":"01a2351e-ee22-7000-804c-c60cf81bb05d","action":"request","method":"POST","path":"/api/v1/platform/tenants/01a2351e-e4c4-7000-94ea-aae23cb6a48c/support-sessions","status":200,"duration_ms":8,"msg":"request completed"}
+{"level":30,"time":1796187549235,"service":"erp-api","module":"http","correlation_id":"01a2351e-ee2b-7001-94df-47a8d09949be","action":"request","method":"GET","path":"/api/v1/platform/tenants/01a2351e-e4c4-7000-94ea-aae23cb6a48c/support-sessions/01a2351e-ee28-7000-93fa-c1d866a79028/tenant-data/users","status":200,"duration_ms":8,"msg":"request completed"}
+{"level":30,"time":1796187549241,"service":"erp-api","module":"http","correlation_id":"01a2351e-ee35-7000-90b0-ee6414061633","action":"request","method":"GET","path":"/api/v1/tenancy/support-sessions","status":200,"duration_ms":4,"msg":"request completed"}
+{"level":30,"time":1796187549248,"service":"erp-api","module":"http","correlation_id":"01a2351e-ee3a-7000-bf70-a105a8a844ea","action":"request","method":"DELETE","path":"/api/v1/tenancy/support-sessions/01a2351e-ee28-7000-93fa-c1d866a79028","status":200,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1796187549263,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ✓ src/__db__/tenancy-http.db.spec.ts (16 tests) 3476ms
+   ✓ public registration (anonymous, rate-limited) > per-IP rate limit caps anonymous registrations (429 + Retry-After)  928ms
+   ✓ owner journey: login → onboarding → branches → settings > the viewer joins on the instantiated viewer role (provision made it exist)  309ms
+2026-12-02 04:59:09.328 UTC [20411] ERROR:  new row for relation "bank_guarantees" violates check constraint "ck_bank_guarantees_kind"
+2026-12-02 04:59:09.328 UTC [20411] DETAIL:  Failing row contains (fec76738-2379-4fca-9ff0-1f6ba84c4df1, 54545454-5454-4454-8454-545454545454, 2026-12-02 04:59:09.32851+00, 2026-12-02 04:59:09.32851+00, 1, 54545454-0000-4000-8000-000000000071, null, BG-0002, MYSTERY, Beneficiary, Bank, 2026-01-01, 2027-01-01, SAR, 1.00000000, 100000.0000, 10000.0000, ACTIVE, null, null, null).
+2026-12-02 04:59:09.328 UTC [20411] STATEMENT:  INSERT INTO bank_guarantees
+	         (id, tenant_id, guarantee_no, kind, beneficiary, issuer_bank, issue_date, expiry_date,
+	          currency_code, amount, margin_amount, status, created_by)
+	       VALUES (gen_random_uuid(), $1, $2, $3, 'Beneficiary', 'Bank', '2026-01-01', $4, 'SAR', $5, $6, $7, $8)
+
+2026-12-02 04:59:09.329 UTC [20411] ERROR:  new row for relation "bank_guarantees" violates check constraint "ck_bank_guarantees_window"
+2026-12-02 04:59:09.329 UTC [20411] DETAIL:  Failing row contains (571dcb7d-6b56-4403-8f59-410c552c12dc, 54545454-5454-4454-8454-545454545454, 2026-12-02 04:59:09.329507+00, 2026-12-02 04:59:09.329507+00, 1, 54545454-0000-4000-8000-000000000071, null, BG-0003, PERFORMANCE, Beneficiary, Bank, 2026-01-01, 2025-12-31, SAR, 1.00000000, 100000.0000, 10000.0000, ACTIVE, null, null, null).
+2026-12-02 04:59:09.329 UTC [20411] STATEMENT:  INSERT INTO bank_guarantees
+	         (id, tenant_id, guarantee_no, kind, beneficiary, issuer_bank, issue_date, expiry_date,
+	          currency_code, amount, margin_amount, status, created_by)
+	       VALUES (gen_random_uuid(), $1, $2, $3, 'Beneficiary', 'Bank', '2026-01-01', $4, 'SAR', $5, $6, $7, $8)
+
+2026-12-02 04:59:09.330 UTC [20411] ERROR:  new row for relation "bank_guarantees" violates check constraint "ck_bank_guarantees_released_shape"
+2026-12-02 04:59:09.330 UTC [20411] DETAIL:  Failing row contains (ce5990eb-bf44-49a4-a6fa-97fbebc2803a, 54545454-5454-4454-8454-545454545454, 2026-12-02 04:59:09.330255+00, 2026-12-02 04:59:09.330255+00, 1, 54545454-0000-4000-8000-000000000071, null, BG-0004, BID, B, Bank, 2026-01-01, 2027-01-01, SAR, 1.00000000, 50000.0000, 0.0000, ACTIVE, 2026-12-02 04:59:09.330255+00, null, null).
+2026-12-02 04:59:09.330 UTC [20411] STATEMENT:  INSERT INTO bank_guarantees
+	             (id, tenant_id, guarantee_no, kind, beneficiary, issuer_bank, issue_date, expiry_date,
+	              currency_code, amount, status, released_at, created_by)
+	           VALUES (gen_random_uuid(), $1, 'BG-0004', 'BID', 'B', 'Bank', '2026-01-01', '2027-01-01',
+	                   'SAR', '50000.0000', 'ACTIVE', now(), $2)
+
+2026-12-02 04:59:09.331 UTC [20411] ERROR:  new row for relation "bank_guarantees" violates check constraint "ck_bank_guarantees_amounts"
+2026-12-02 04:59:09.331 UTC [20411] DETAIL:  Failing row contains (f0e571dc-3365-42f7-a6e7-2fc3773b74f8, 54545454-5454-4454-8454-545454545454, 2026-12-02 04:59:09.330993+00, 2026-12-02 04:59:09.330993+00, 1, 54545454-0000-4000-8000-000000000071, null, BG-0005, PERFORMANCE, Beneficiary, Bank, 2026-01-01, 2027-01-01, SAR, 1.00000000, 100000.0000, -1.0000, ACTIVE, null, null, null).
+2026-12-02 04:59:09.331 UTC [20411] STATEMENT:  INSERT INTO bank_guarantees
+	         (id, tenant_id, guarantee_no, kind, beneficiary, issuer_bank, issue_date, expiry_date,
+	          currency_code, amount, margin_amount, status, created_by)
+	       VALUES (gen_random_uuid(), $1, $2, $3, 'Beneficiary', 'Bank', '2026-01-01', $4, 'SAR', $5, $6, $7, $8)
+
+2026-12-02 04:59:09.333 UTC [20411] ERROR:  new row for relation "vault_registers" violates check constraint "ck_vault_registers_status"
+2026-12-02 04:59:09.333 UTC [20411] DETAIL:  Failing row contains (4434db1b-677d-4018-b313-7c058231f3bd, 54545454-5454-4454-8454-545454545454, 2026-12-02 04:59:09.333206+00, 2026-12-02 04:59:09.333206+00, 1, null, null, V-002, x, س, null, null, WELDED, null).
+2026-12-02 04:59:09.333 UTC [20411] STATEMENT:  INSERT INTO vault_registers (id, tenant_id, code, name, name_ar, status)
+	           VALUES (gen_random_uuid(), $1, 'V-002', 'x', 'س', 'WELDED')
+
+2026-12-02 04:59:09.335 UTC [20411] ERROR:  new row for relation "vault_transactions" violates check constraint "ck_vault_transactions_direction"
+2026-12-02 04:59:09.335 UTC [20411] DETAIL:  Failing row contains (f4bfd9cc-0d2f-4cee-b91c-0cd387f26aff, 54545454-5454-4454-8454-545454545454, 2026-12-02 04:59:09.335047+00, 2026-12-02 04:59:09.335047+00, 1, 54545454-0000-4000-8000-000000000071, 6d57eed5-4ec8-48db-a4de-4c81782595cb, SIDEWAYS, 1.0000, SAR, 1.00000000, 1.0000, 2026-12-01, custody_document, 11111111-1111-4111-8111-111111111111, null, null).
+2026-12-02 04:59:09.335 UTC [20411] STATEMENT:  INSERT INTO vault_transactions
+	           (id, tenant_id, vault_id, direction, amount, currency_code, base_amount, value_date,
+	            source_type, source_id, created_by)
+	         VALUES (gen_random_uuid(), $1, $2, $3, $4, 'SAR', $4, '2026-12-01', 'custody_document', $5, $6)
+
+2026-12-02 04:59:09.335 UTC [20411] ERROR:  new row for relation "vault_transactions" violates check constraint "ck_vault_transactions_amount"
+2026-12-02 04:59:09.335 UTC [20411] DETAIL:  Failing row contains (e1bcf68a-d791-4c94-8712-baf7ff6c3f43, 54545454-5454-4454-8454-545454545454, 2026-12-02 04:59:09.335547+00, 2026-12-02 04:59:09.335547+00, 1, 54545454-0000-4000-8000-000000000071, 6d57eed5-4ec8-48db-a4de-4c81782595cb, OUT, 0.0000, SAR, 1.00000000, 0.0000, 2026-12-01, custody_document, 11111111-1111-4111-8111-111111111112, null, null).
+2026-12-02 04:59:09.335 UTC [20411] STATEMENT:  INSERT INTO vault_transactions
+	           (id, tenant_id, vault_id, direction, amount, currency_code, base_amount, value_date,
+	            source_type, source_id, created_by)
+	         VALUES (gen_random_uuid(), $1, $2, $3, $4, 'SAR', $4, '2026-12-01', 'custody_document', $5, $6)
+
+2026-12-02 04:59:09.336 UTC [20411] ERROR:  duplicate key value violates unique constraint "uq_vault_transactions_source_side"
+2026-12-02 04:59:09.336 UTC [20411] DETAIL:  Key (tenant_id, source_type, source_id, vault_id, direction)=(54545454-5454-4454-8454-545454545454, custody_document, 12345678-1234-4123-8123-1234567890bc, 6d57eed5-4ec8-48db-a4de-4c81782595cb, IN) already exists.
+2026-12-02 04:59:09.336 UTC [20411] STATEMENT:  INSERT INTO vault_transactions
+	           (id, tenant_id, vault_id, direction, amount, currency_code, base_amount, value_date,
+	            source_type, source_id, created_by)
+	         VALUES (gen_random_uuid(), $1, $2, $3, $4, 'SAR', $4, '2026-12-01', 'custody_document', $5, $6)
+
+2026-12-02 04:59:09.337 UTC [20411] ERROR:  new row for relation "custody_documents" violates check constraint "ck_custody_documents_kind"
+2026-12-02 04:59:09.337 UTC [20411] DETAIL:  Failing row contains (b40d2d34-a04f-42f1-80a3-36d136391782, 54545454-5454-4454-8454-545454545454, 2026-12-02 04:59:09.337536+00, 2026-12-02 04:59:09.337536+00, 1, 54545454-0000-4000-8000-000000000071, null, CUST-0002, c9e359ec-f497-4920-a5c6-9d37f8a0eb10, PETTY, 2026-12-01, SAR, 1.00000000, 1000.0000, 0.0000, OPEN, null, null, null).
+2026-12-02 04:59:09.337 UTC [20411] STATEMENT:  INSERT INTO custody_documents
+	         (id, tenant_id, doc_no, employee_id, custody_kind, issued_date, currency_code, amount,
+	          settled_amount, status, journal_entry_id, created_by)
+	       VALUES (gen_random_uuid(), $1, $2, $3, $4, '2026-12-01', 'SAR', $5, $6, $7, NULL, $8)
+
+2026-12-02 04:59:09.338 UTC [20411] ERROR:  new row for relation "custody_documents" violates check constraint "ck_custody_documents_settled_ceiling"
+2026-12-02 04:59:09.338 UTC [20411] DETAIL:  Failing row contains (231fc184-50e8-44fe-8165-0c3f4f21836f, 54545454-5454-4454-8454-545454545454, 2026-12-02 04:59:09.338287+00, 2026-12-02 04:59:09.338287+00, 1, 54545454-0000-4000-8000-000000000071, null, CUST-0003, c9e359ec-f497-4920-a5c6-9d37f8a0eb10, CUSTODY, 2026-12-01, SAR, 1.00000000, 1000.0000, 1000.0001, OPEN, null, null, null).
+2026-12-02 04:59:09.338 UTC [20411] STATEMENT:  INSERT INTO custody_documents
+	         (id, tenant_id, doc_no, employee_id, custody_kind, issued_date, currency_code, amount,
+	          settled_amount, status, journal_entry_id, created_by)
+	       VALUES (gen_random_uuid(), $1, $2, $3, $4, '2026-12-01', 'SAR', $5, $6, $7, NULL, $8)
+
+2026-12-02 04:59:09.339 UTC [20411] ERROR:  new row for relation "custody_documents" violates check constraint "ck_custody_documents_settled_shape"
+2026-12-02 04:59:09.339 UTC [20411] DETAIL:  Failing row contains (a659a151-4bae-4eee-ba27-6b3b3120a524, 54545454-5454-4454-8454-545454545454, 2026-12-02 04:59:09.339021+00, 2026-12-02 04:59:09.339021+00, 1, 54545454-0000-4000-8000-000000000071, null, CUST-0004, c9e359ec-f497-4920-a5c6-9d37f8a0eb10, CUSTODY, 2026-12-01, SAR, 1.00000000, 1000.0000, 500.0000, SETTLED, null, null, null).
+2026-12-02 04:59:09.339 UTC [20411] STATEMENT:  INSERT INTO custody_documents
+	         (id, tenant_id, doc_no, employee_id, custody_kind, issued_date, currency_code, amount,
+	          settled_amount, status, journal_entry_id, created_by)
+	       VALUES (gen_random_uuid(), $1, $2, $3, $4, '2026-12-01', 'SAR', $5, $6, $7, NULL, $8)
+
+2026-12-02 04:59:09.339 UTC [20411] ERROR:  new row for relation "cash_flow_forecasts" violates check constraint "ck_cash_flow_forecasts_horizon"
+2026-12-02 04:59:09.339 UTC [20411] DETAIL:  Failing row contains (2f8c738f-d163-471a-ab8a-06687dd00baa, 54545454-5454-4454-8454-545454545454, 2026-12-02 04:59:09.339709+00, 2026-12-02 04:59:09.339709+00, 1, 54545454-0000-4000-8000-000000000071, null, Inverted, null, 2026-12-31, 2026-12-01, SAR, DRAFT, null).
+2026-12-02 04:59:09.339 UTC [20411] STATEMENT:  INSERT INTO cash_flow_forecasts (id, tenant_id, name, as_of, horizon_end, base_currency, created_by)
+	           VALUES (gen_random_uuid(), $1, 'Inverted', '2026-12-31', '2026-12-01', 'SAR', $2)
+
+2026-12-02 04:59:09.341 UTC [20411] ERROR:  new row for relation "cash_flow_forecast_lines" violates check constraint "ck_cash_flow_forecast_lines_source_kind"
+2026-12-02 04:59:09.341 UTC [20411] DETAIL:  Failing row contains (3dd39cdb-6685-4510-bb82-89a7d3d3a090, 54545454-5454-4454-8454-545454545454, 2026-12-02 04:59:09.341675+00, 2026-12-02 04:59:09.341675+00, 1, 434ea08b-23da-4b0d-9b37-1d8d090497be, 2027-01-15, WHAT_IF, null, INFLOW, 1.0000, SAR, 1.00000000, 1.0000, null).
+2026-12-02 04:59:09.341 UTC [20411] STATEMENT:  INSERT INTO cash_flow_forecast_lines
+	           (id, tenant_id, forecast_id, bucket_date, source_kind, direction, amount, currency_code, base_amount)
+	         VALUES (gen_random_uuid(), $1, $2, '2027-01-15', $3, $4, $5, 'SAR', $5)
+
+2026-12-02 04:59:09.342 UTC [20411] ERROR:  new row for relation "cash_flow_forecast_lines" violates check constraint "ck_cash_flow_forecast_lines_direction"
+2026-12-02 04:59:09.342 UTC [20411] DETAIL:  Failing row contains (78e2aa11-bf26-49c0-993d-eab698847a97, 54545454-5454-4454-8454-545454545454, 2026-12-02 04:59:09.342153+00, 2026-12-02 04:59:09.342153+00, 1, 434ea08b-23da-4b0d-9b37-1d8d090497be, 2027-01-15, BUDGET, null, SIDEWAYS, 1.0000, SAR, 1.00000000, 1.0000, null).
+2026-12-02 04:59:09.342 UTC [20411] STATEMENT:  INSERT INTO cash_flow_forecast_lines
+	           (id, tenant_id, forecast_id, bucket_date, source_kind, direction, amount, currency_code, base_amount)
+	         VALUES (gen_random_uuid(), $1, $2, '2027-01-15', $3, $4, $5, 'SAR', $5)
+
+2026-12-02 04:59:09.342 UTC [20411] ERROR:  new row for relation "cash_flow_forecast_lines" violates check constraint "ck_cash_flow_forecast_lines_amount"
+2026-12-02 04:59:09.342 UTC [20411] DETAIL:  Failing row contains (7cdfdcd3-36c9-42fa-a953-68ac0d861c14, 54545454-5454-4454-8454-545454545454, 2026-12-02 04:59:09.342501+00, 2026-12-02 04:59:09.342501+00, 1, 434ea08b-23da-4b0d-9b37-1d8d090497be, 2027-01-15, BUDGET, null, OUTFLOW, 0.0000, SAR, 1.00000000, 0.0000, null).
+2026-12-02 04:59:09.342 UTC [20411] STATEMENT:  INSERT INTO cash_flow_forecast_lines
+	           (id, tenant_id, forecast_id, bucket_date, source_kind, direction, amount, currency_code, base_amount)
+	         VALUES (gen_random_uuid(), $1, $2, '2027-01-15', $3, $4, $5, 'SAR', $5)
+
+2026-12-02 04:59:09.343 UTC [20411] ERROR:  new row for relation "cash_accounts" violates check constraint "ck_cash_accounts_iban_shape"
+2026-12-02 04:59:09.343 UTC [20411] DETAIL:  Failing row contains (b97f8103-9be6-45bd-8a74-73d359aa0196, 54545454-5454-4454-8454-545454545454, 2026-12-02 04:59:09.325819+00, 2026-12-02 04:59:09.325819+00, 1, 54545454-0000-4000-8000-000000000071, Card clearing account, null, BANK, 20bc1f3e-bc5a-428e-9e37-b502398c036a, null, SAR, ACTIVE, 2026-12-02 04:59:09.325819+00, null, null, null, 123, null, null, null, null).
+2026-12-02 04:59:09.343 UTC [20411] STATEMENT:  UPDATE cash_accounts SET iban = '123' WHERE tenant_id = $1
+
+2026-12-02 04:59:09.344 UTC [20411] ERROR:  new row for relation "cash_accounts" violates check constraint "ck_cash_accounts_swift_shape"
+2026-12-02 04:59:09.344 UTC [20411] DETAIL:  Failing row contains (b97f8103-9be6-45bd-8a74-73d359aa0196, 54545454-5454-4454-8454-545454545454, 2026-12-02 04:59:09.325819+00, 2026-12-02 04:59:09.325819+00, 1, 54545454-0000-4000-8000-000000000071, Card clearing account, null, BANK, 20bc1f3e-bc5a-428e-9e37-b502398c036a, null, SAR, ACTIVE, 2026-12-02 04:59:09.325819+00, null, null, null, SA0380000000608010167519, NCB, null, null, null).
+2026-12-02 04:59:09.344 UTC [20411] STATEMENT:  UPDATE cash_accounts SET swift = 'NCB' WHERE tenant_id = $1
+
+2026-12-02 04:59:09.347 UTC [20411] ERROR:  new row for relation "split_payment_allocments" violates check constraint "ck_split_payment_allocments_tender"
+2026-12-02 04:59:09.347 UTC [20411] DETAIL:  Failing row contains (f35dfc57-3ba7-42c2-a2da-1e334b86aa35, 54545454-5454-4454-8454-545454545454, 2026-12-02 04:59:09.346846+00, 2026-12-02 04:59:09.346846+00, 1, 54545454-0000-4000-8000-000000000071, receipt, 22222222-2222-4222-8222-222222222222, CRYPTO, b97f8103-9be6-45bd-8a74-73d359aa0196, 100.0000, SAR, 1.00000000, 100.0000, batch-1, null).
+2026-12-02 04:59:09.347 UTC [20411] STATEMENT:  INSERT INTO split_payment_allocments
+	         (id, tenant_id, source_type, source_id, tender, cash_account_id, amount, currency_code,
+	          base_amount, reference, created_by)
+	       VALUES (gen_random_uuid(), $1, 'receipt', $2, $3, $4, '100.0000', 'SAR', '100.0000', 'batch-1', $5)
+
+2026-12-02 04:59:09.347 UTC [20411] ERROR:  duplicate key value violates unique constraint "uq_split_payment_allocments_doc_tender_account"
+2026-12-02 04:59:09.347 UTC [20411] DETAIL:  Key (tenant_id, source_type, source_id, tender, cash_account_id)=(54545454-5454-4454-8454-545454545454, receipt, 22222222-2222-4222-8222-222222222221, CARD, b97f8103-9be6-45bd-8a74-73d359aa0196) already exists.
+2026-12-02 04:59:09.347 UTC [20411] STATEMENT:  INSERT INTO split_payment_allocments
+	         (id, tenant_id, source_type, source_id, tender, cash_account_id, amount, currency_code,
+	          base_amount, reference, created_by)
+	       VALUES (gen_random_uuid(), $1, 'receipt', $2, $3, $4, '100.0000', 'SAR', '100.0000', 'batch-1', $5)
+
+2026-12-02 04:59:09.349 UTC [20411] ERROR:  new row for relation "travel_requests" violates check constraint "ck_travel_requests_window"
+2026-12-02 04:59:09.349 UTC [20411] DETAIL:  Failing row contains (f3e1f8e5-62b9-459d-9b6c-df03335aec26, 54545454-5454-4454-8454-545454545454, 2026-12-02 04:59:09.349208+00, 2026-12-02 04:59:09.349208+00, 1, 54545454-0000-4000-8000-000000000071, null, TR-0002, c9e359ec-f497-4920-a5c6-9d37f8a0eb10, Riyadh, null, Client visit, 2027-01-10, 2027-01-05, null, null, DRAFT, null, null, null).
+2026-12-02 04:59:09.349 UTC [20411] STATEMENT:  INSERT INTO travel_requests
+	         (id, tenant_id, request_no, employee_id, destination, purpose, departure_date, return_date,
+	          estimated_amount, estimated_currency, status, created_by)
+	       VALUES (gen_random_uuid(), $1, $2, $3, 'Riyadh', 'Client visit', '2027-01-10', $4, $5, $6, 'DRAFT', $7)
+
+2026-12-02 04:59:09.350 UTC [20411] ERROR:  new row for relation "travel_requests" violates check constraint "ck_travel_requests_estimate_shape"
+2026-12-02 04:59:09.350 UTC [20411] DETAIL:  Failing row contains (60d2126c-c0ff-4979-8df9-0eb69325fb35, 54545454-5454-4454-8454-545454545454, 2026-12-02 04:59:09.349922+00, 2026-12-02 04:59:09.349922+00, 1, 54545454-0000-4000-8000-000000000071, null, TR-0003, c9e359ec-f497-4920-a5c6-9d37f8a0eb10, Riyadh, null, Client visit, 2027-01-10, 2027-01-15, 1000.0000, null, DRAFT, null, null, null).
+2026-12-02 04:59:09.350 UTC [20411] STATEMENT:  INSERT INTO travel_requests
+	         (id, tenant_id, request_no, employee_id, destination, purpose, departure_date, return_date,
+	          estimated_amount, estimated_currency, status, created_by)
+	       VALUES (gen_random_uuid(), $1, $2, $3, 'Riyadh', 'Client visit', '2027-01-10', $4, $5, $6, 'DRAFT', $7)
+
+2026-12-02 04:59:09.351 UTC [20411] ERROR:  duplicate key value violates unique constraint "uq_per_diem_policies_tenant_axis"
+2026-12-02 04:59:09.351 UTC [20411] DETAIL:  Key (tenant_id, destination_country, grade, effective_from)=(54545454-5454-4454-8454-545454545454, AE, MANAGER, 2026-01-01) already exists.
+2026-12-02 04:59:09.351 UTC [20411] STATEMENT:  INSERT INTO per_diem_policies
+	             (id, tenant_id, destination_country, grade, daily_rate, currency_code, effective_from,
+	              source_document, created_by)
+	           VALUES (gen_random_uuid(), $1, 'AE', 'MANAGER', '600.0000', 'AED', '2026-01-01', 'Dup', $2)
+
+2026-12-02 04:59:09.352 UTC [20411] ERROR:  new row for relation "per_diem_policies" violates check constraint "ck_per_diem_policies_rate"
+2026-12-02 04:59:09.352 UTC [20411] DETAIL:  Failing row contains (fd296f72-a896-4d23-947e-784c66bf7b05, 54545454-5454-4454-8454-545454545454, 2026-12-02 04:59:09.351891+00, 2026-12-02 04:59:09.351891+00, 1, 54545454-0000-4000-8000-000000000071, null, BH, STAFF, 0.0000, BHD, 2026-01-01, null, No, null).
+2026-12-02 04:59:09.352 UTC [20411] STATEMENT:  INSERT INTO per_diem_policies
+	             (id, tenant_id, destination_country, grade, daily_rate, currency_code, effective_from,
+	              source_document, created_by)
+	           VALUES (gen_random_uuid(), $1, 'BH', 'STAFF', '0.0000', 'BHD', '2026-01-01', 'No', $2)
+
+2026-12-02 04:59:09.353 UTC [20411] ERROR:  duplicate key value violates unique constraint "uq_mileage_rates_tenant_date_default"
+2026-12-02 04:59:09.353 UTC [20411] DETAIL:  Key (tenant_id, effective_from)=(54545454-5454-4454-8454-545454545454, 2026-01-01) already exists.
+2026-12-02 04:59:09.353 UTC [20411] STATEMENT:  INSERT INTO mileage_rates (id, tenant_id, rate_per_km, currency_code, effective_from, source_document, created_by)
+	           VALUES (gen_random_uuid(), $1, '2.0000', 'SAR', '2026-01-01', 'Dup', $2)
+
+2026-12-02 04:59:09.354 UTC [20411] ERROR:  new row for relation "corporate_cards" violates check constraint "ck_corporate_cards_masked_shape"
+2026-12-02 04:59:09.354 UTC [20411] DETAIL:  Failing row contains (ae66bf9a-5b1f-4f37-af46-91a768e45d96, 54545454-5454-4454-8454-545454545454, 2026-12-02 04:59:09.35469+00, 2026-12-02 04:59:09.35469+00, 1, 54545454-0000-4000-8000-000000000071, null, 4111111111111111, c9e359ec-f497-4920-a5c6-9d37f8a0eb10, Bank, 50000.0000, SAR, null, b97f8103-9be6-45bd-8a74-73d359aa0196, ACTIVE, null).
+2026-12-02 04:59:09.354 UTC [20411] STATEMENT:  INSERT INTO corporate_cards
+	             (id, tenant_id, card_no_masked, holder_employee_id, issuer_bank, limit_amount,
+	              currency_code, cash_account_id, created_by)
+	           VALUES (gen_random_uuid(), $1, '4111111111111111', $2, 'Bank', '50000.0000', 'SAR', $3, $4)
+
+2026-12-02 04:59:09.355 UTC [20411] ERROR:  new row for relation "corporate_cards" violates check constraint "ck_corporate_cards_limit"
+2026-12-02 04:59:09.355 UTC [20411] DETAIL:  Failing row contains (dc1d1a2c-ea24-48a4-90f3-d4f3add2e7e7, 54545454-5454-4454-8454-545454545454, 2026-12-02 04:59:09.355159+00, 2026-12-02 04:59:09.355159+00, 1, 54545454-0000-4000-8000-000000000071, null, ****5678, c9e359ec-f497-4920-a5c6-9d37f8a0eb10, Bank, 0.0000, SAR, null, b97f8103-9be6-45bd-8a74-73d359aa0196, ACTIVE, null).
+2026-12-02 04:59:09.355 UTC [20411] STATEMENT:  INSERT INTO corporate_cards
+	             (id, tenant_id, card_no_masked, holder_employee_id, issuer_bank, limit_amount,
+	              currency_code, cash_account_id, created_by)
+	           VALUES (gen_random_uuid(), $1, '****5678', $2, 'Bank', '0.0000', 'SAR', $3, $4)
+
+ ✓ src/__db__/treasury/depth-registers-schema.db.spec.ts (29 tests) 57ms
+2026-12-02 04:59:09.775 UTC [20422] ERROR:  permission denied for table cash_movements
+2026-12-02 04:59:09.775 UTC [20422] STATEMENT:  UPDATE cash_movements SET amount = 999 WHERE id = $1
+
+2026-12-02 04:59:09.775 UTC [20422] ERROR:  permission denied for table cash_movements
+2026-12-02 04:59:09.775 UTC [20422] STATEMENT:  DELETE FROM cash_movements WHERE id = $1
+
+2026-12-02 04:59:09.784 UTC [20423] ERROR:  cash_movements are append-only (INV-019): UPDATE on row 01a2351e-efe1-7000-9940-1a1923d84f27 is forbidden
+2026-12-02 04:59:09.784 UTC [20423] CONTEXT:  PL/pgSQL function erp.cash_movements_guard() line 3 at RAISE
+2026-12-02 04:59:09.784 UTC [20423] STATEMENT:  UPDATE cash_movements SET amount = 999 WHERE id = $1
+
+ ✓ src/__db__/treasury/invariants.spec.ts (7 tests) 400ms
+ ✓ src/__db__/treasury/custody.db.spec.ts (9 tests) 313ms
+{"level":30,"time":1796187550401,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2351e-f26a-7000-bc6e-98cdcab10521","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1796187550682,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2351e-f39c-7000-b3b6-f129a6fa5c46","country":"YE","msg":"tenant registered via public flow"}
+{"level":30,"time":1796187550945,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2351e-f490-7000-ac94-1db5d2b0da16","country":"SA","msg":"tenant registered via public flow"}
+ ✓ src/__db__/tenancy-provisioning.db.spec.ts (4 tests) 960ms
+   ✓ public registration (acceptance 1) > creates tenant + owner + membership + trial subscription + entitlements + audit, atomically  310ms
+   ✓ provisionWorkspace (acceptance 2) > instantiates CoA (64 accounts, 41 markers) + 8 system roles + defaults — idempotently  407ms
+ ✓ src/__db__/treasury/treasury-rules.spec.ts (7 tests) 225ms
+ ✓ src/__db__/treasury/cards.db.spec.ts (6 tests) 191ms
+ ✓ src/__db__/treasury/bank-rec.spec.ts (11 tests) 160ms
+ ✓ src/__db__/treasury/transfers-clearing.db.spec.ts (4 tests) 195ms
+ ✓ src/__db__/treasury/vaults.db.spec.ts (6 tests) 198ms
+ ✓ src/__db__/treasury/banking-columns.db.spec.ts (3 tests) 152ms
+ ✓ src/__db__/treasury/guarantees.db.spec.ts (5 tests) 82ms
+ ✓ src/__db__/treasury/parsers.spec.ts (7 tests) 51ms
+ ✓ src/__db__/treasury/spoof.spec.ts (5 tests) 30ms
+ ✓ src/__db__/tenant-context.db.spec.ts (4 tests) 18ms
+
+ Test Files  19 passed (19)
+      Tests  170 passed (170)
+   Start at  04:58:46
+   Duration  26.07s (transform 6.62s, setup 0ms, collect 11.60s, tests 8.69s, environment 0ms, prepare 54ms)
+
+2026-12-02 04:59:12.668 UTC [20282] LOG:  received fast shutdown request
+
+2026-12-02 04:59:12.668 UTC [20282] LOG:  aborting any active transactions
+2026-12-02 04:59:12.668 UTC [20457] FATAL:  terminating connection due to administrator command
+2026-12-02 04:59:12.668 UTC [20459] FATAL:  terminating connection due to administrator command
+2026-12-02 04:59:12.670 UTC [20455] FATAL:  terminating connection due to administrator command
+2026-12-02 04:59:12.670 UTC [20453] FATAL:  terminating connection due to administrator command
+2026-12-02 04:59:12.672 UTC [20412] FATAL:  terminating connection due to administrator command
+2026-12-02 04:59:12.672 UTC [20425] FATAL:  terminating connection due to administrator command
+2026-12-02 04:59:12.674 UTC [20374] FATAL:  terminating connection due to administrator command
+2026-12-02 04:59:12.674 UTC [20401] FATAL:  terminating connection due to administrator command
+2026-12-02 04:59:12.677 UTC [20411] FATAL:  terminating connection due to administrator command
+2026-12-02 04:59:12.677 UTC [20416] FATAL:  terminating connection due to administrator command
+2026-12-02 04:59:12.678 UTC [20282] LOG:  background worker "logical replication launcher" (PID 20288) exited with exit code 1
+2026-12-02 04:59:12.683 UTC [20283] LOG:  shutting down
+2026-12-02 04:59:12.683 UTC [20283] LOG:  checkpoint starting: shutdown immediate
+
+(node:20341) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(node:20341) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-12-02 04:59:12.719 UTC [20283] LOG:  checkpoint complete: wrote 4330 buffers (26.4%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.025 s, sync=0.011 s, total=0.036 s; sync files=3535, longest=0.001 s, average=0.001 s; distance=39378 kB, estimate=39378 kB; lsn=0/3B532A0, redo lsn=0/3B532A0
+
+2026-12-02 04:59:12.729 UTC [20282] LOG:  database system is shut down
+
+VITEST_EXIT=0

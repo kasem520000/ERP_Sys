@@ -1,0 +1,120 @@
+
+ RUN  v3.2.7 /home/z/erp-work/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... ok
+creating subdirectories ... 
+ok
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/erp-work/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-02 04:58:27.320 UTC [20023] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-02 04:58:27.320 UTC [20023] LOG:  listening on IPv6 address "::1", port 41771
+2026-12-02 04:58:27.320 UTC [20023] LOG:  listening on IPv4 address "127.0.0.1", port 41771
+
+2026-12-02 04:58:27.320 UTC [20023] LOG:  listening on Unix socket "/tmp/.s.PGSQL.41771"
+
+2026-12-02 04:58:27.321 UTC [20026] LOG:  database system was shut down at 2026-12-02 04:58:27 UTC
+
+2026-12-02 04:58:27.323 UTC [20023] LOG:  database system is ready to accept connections
+
+ ✓ src/__db__/sync/push.spec.ts (9 tests) 1970ms
+   ✓ PHASE-020 push (T-P20-2b): unified flow > 6. rate limit: burst past the bucket → DEFERRED RATE_LIMITED, nothing executed, nothing in the inbox  978ms
+2026-12-02 04:58:37.209 UTC [20121] ERROR:  permission denied for table tax_document_summaries
+2026-12-02 04:58:37.209 UTC [20121] STATEMENT:  UPDATE tax_document_summaries SET tax_amount = 28 WHERE tenant_id = $1
+
+2026-12-02 04:58:37.312 UTC [20126] ERROR:  permission denied for table jurisdictions
+2026-12-02 04:58:37.312 UTC [20126] STATEMENT:  INSERT INTO jurisdictions (id, country_code, country_name, country_name_ar, currency_code, minor_units, vat_status, pack_version, descriptor, source_ref)
+	       VALUES ('99999999-0000-4000-8000-000000000001', 'ZZ', 'X', 'س', 'SAR', 2, 'NO_VAT', '1', '{}', 'x')
+
+2026-12-02 04:58:37.313 UTC [20126] ERROR:  permission denied for table jurisdictions
+2026-12-02 04:58:37.313 UTC [20126] STATEMENT:  UPDATE jurisdictions SET pack_version = '9' WHERE country_code = 'SA'
+
+2026-12-02 04:58:37.314 UTC [20126] ERROR:  permission denied for table jurisdiction_tax_rates
+2026-12-02 04:58:37.314 UTC [20126] STATEMENT:  DELETE FROM jurisdiction_tax_rates WHERE rate = 15
+
+2026-12-02 04:58:37.315 UTC [20126] ERROR:  permission denied for table tax_treatments
+2026-12-02 04:58:37.315 UTC [20126] STATEMENT:  UPDATE tax_treatments SET name = 'X' WHERE key = 'EXEMPT'
+
+2026-12-02 04:58:37.315 UTC [20126] ERROR:  permission denied for table tax_treatments
+2026-12-02 04:58:37.315 UTC [20126] STATEMENT:  INSERT INTO tax_treatments (key, name, name_ar, taxable, sort_order) VALUES ('X', 'X', 'س', true, 9)
+
+ ✓ src/__db__/tax/vat-return.spec.ts (13 tests) 435ms
+ ✓ src/__db__/sync/push-isolation.spec.ts (4 tests) 360ms
+ ✓ src/__db__/sync/register-partner-link.spec.ts (6 tests) 427ms
+ ✓ src/__db__/sync/wms-tasks.spec.ts (5 tests) 314ms
+ ✓ src/__db__/tax/submissions-registry.spec.ts (13 tests) 70ms
+ ✓ src/__db__/tax/fake-authority.spec.ts (6 tests) 239ms
+ ✓ src/__db__/tax/certificates.spec.ts (9 tests) 99ms
+ ✓ src/__db__/tax/spoof.spec.ts (5 tests) 167ms
+ ✓ src/__db__/tax/pack-bh.spec.ts (10 tests) 294ms
+ ✓ src/__db__/tax/pack-jo.spec.ts (10 tests) 269ms
+ ✓ src/__db__/tax/pack-eg.spec.ts (10 tests) 307ms
+ ✓ src/__db__/tax/pack-om.spec.ts (10 tests) 290ms
+ ✓ src/__db__/tax/pack-sa.spec.ts (10 tests) 154ms
+ ✓ src/__db__/tax/pack-ae.spec.ts (10 tests) 144ms
+ ✓ src/__db__/tax/pack-qa.spec.ts (3 tests) 152ms
+ ✓ src/__db__/tax/pack-iq.spec.ts (3 tests) 139ms
+ ✓ src/__db__/tax/pack-kw.spec.ts (3 tests) 138ms
+ ✓ src/__db__/tax/pack-ye.spec.ts (3 tests) 118ms
+
+ Test Files  19 passed (19)
+      Tests  142 passed (142)
+   Start at  04:58:26
+   Duration  15.10s (transform 1.73s, setup 0ms, collect 3.18s, tests 6.09s, environment 0ms, prepare 58ms)
+
+2026-12-02 04:58:41.639 UTC [20023] LOG:  received fast shutdown request
+2026-12-02 04:58:41.639 UTC [20023] LOG:  aborting any active transactions
+2026-12-02 04:58:41.639 UTC [20156] FATAL:  terminating connection due to administrator command
+2026-12-02 04:58:41.642 UTC [20023] LOG:  background worker "logical replication launcher" (PID 20029) exited with exit code 1
+
+2026-12-02 04:58:41.643 UTC [20152] FATAL:  terminating connection due to administrator command
+
+2026-12-02 04:58:41.646 UTC [20024] LOG:  shutting down
+2026-12-02 04:58:41.646 UTC [20024] LOG:  checkpoint starting: shutdown immediate
+
+(node:20082) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:20082) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-12-02 04:58:41.692 UTC [20024] LOG:  checkpoint complete: wrote 3896 buffers (23.8%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.036 s, sync=0.010 s, total=0.046 s; sync files=3169, longest=0.001 s, average=0.001 s; distance=34904 kB, estimate=34904 kB; lsn=0/36F4B90, redo lsn=0/36F4B90
+
+2026-12-02 04:58:41.702 UTC [20023] LOG:  database system is shut down
+
+VITEST_EXIT=0
