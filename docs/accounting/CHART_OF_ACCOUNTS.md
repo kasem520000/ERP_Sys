@@ -140,6 +140,28 @@ only (after any posting, codes are frozen for posted accounts to keep statements
 
 ## 4. Validation rules
 
+## The PHASE-053 purpose additions (the treasury registers + the intercompany plane)
+
+The 0137/0139/0141 purpose guidance (all tenant-configured through the
+same account-purpose surface; fail-closed, never seeded defaults):
+
+- **The in-transit clearing purpose** (`accounting.transfers` — the
+  inter-account transfers with the in-transit clearing account, W-60):
+  the clearing account holds the in-flight leg between two cash
+  accounts; the transfer posts DEBIT the receiving account + CREDIT the
+  clearing account at dispatch, then DEBIT the clearing + CREDIT the
+  source at arrival — the clearing balance is exactly the in-flight
+  set.
+- **The IC AP / IC AR guidance (G-70, W-57)**: the intercompany
+  voucher's PAIR posts as TWO independent tenant-local journals — the
+  issuer's leg on its own IC AP control surface (CREDIT), the
+  counterparty's leg on its own IC AR control surface (DEBIT),
+  mirrored and sign-inverted, coordinated by the voucher's pair
+  record with ZERO cross-tenant writes; each tenant maps its OWN
+  purposes through its own `accounting.ic_partner_map` +
+  `accounting.ic_charge_account` settings (the per-tenant planes,
+  never a cross-tenant mapping).
+
 - V1: purpose mappings are 1:1 per tenant per purpose (unique constraint, active).
 - V2: account type cannot change once postings exist.
 - V3: parent/child type must match (tree stays homogeneous).

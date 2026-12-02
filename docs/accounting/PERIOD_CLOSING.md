@@ -37,6 +37,29 @@ audit adjustments) set `LOCKED`. The period may be re-opened only by
 `accounting.periods.reopen` with reason + audit, and the reopen window is monitored
 (alert on reopen of a period older than 2 months — anti-fraud control).
 
+### 2a. The tenant's persisted close plan (PHASE-053 W-62 — the closing checklist + the group close)
+
+The live checklist above renders as the tenant's own PERSISTED close
+plan per period (`closing_checklists` + `closing_checklist_items`, the
+0146 registers — ONE plan per (tenant, fiscal period)): seeded from
+the close-plan template (the ten reconciliation kinds + the three
+process reviews, all blocking), the console overlays the LIVE state
+(the same `reconciliation.latestRuns` read the PC-04 lock gate uses —
+zero parallel computation), the VERIFY act stamps a reconciliation
+item ONLY over a green live run (the typed refusals
+`CLOSING_VERIFICATION_REFUSED` / `RECONCILIATION_BROKEN` carrying the
+diffCount), the WAIVE act demands its reason (1–2000), and THE CLOSE
+ACT refuses over an unverified blocking item
+(`CHECKLIST_NOT_SATISFIED` naming the offender) then drives the
+STANDING ladder (soft-close → lock — the frozen machinery) and lands
+the plan COMPLETED. A reopened period RE-ARMS the completed plan (the
+audit trail's `closing_checklist_rearmed` row); a LOCKED period never
+re-arms. **The group close (A-04)** orchestrates read-only across the
+consolidation group's members (MEMBER_CLOSE → PARENT_ELIMINATIONS →
+PARENT_CLOSE, the readiness chips + the open G-70 vouchers named — an
+advisory read with an audit row per cross-tenant read, ZERO
+cross-tenant writes by construction).
+
 ## 3. Year-end close
 
 1. Precondition: all periods of the year `LOCKED` except the optional `CLOSING` period.
