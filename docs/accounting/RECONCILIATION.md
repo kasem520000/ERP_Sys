@@ -1,6 +1,6 @@
 # Reconciliation
 
-> **Status:** STABLE · **Owner:** Accounting Domain Architecture · **Updated:** 2026-11-07
+> **Status:** STABLE · **Owner:** Accounting Domain Architecture · **Updated:** 2026-11-07 · 2026-12-04 (PHASE-053 — the netting + card surfaces)
 
 What must reconcile to what, how it is verified, and what happens on drift. Every check
 below is (a) a scheduled job producing a reconciliation record, (b) part of period close
@@ -21,6 +21,8 @@ checklist, and (c) backed by an automated test with seeded drift scenarios.
 | 9 | Payroll/salary accruals (if used) | Accrued liability account | deferred |
 | 10 | Fixed assets register → depreciation (RC-10, `FIXED_ASSETS` kind) | Per category account: Σ gross current value = `FIXED_ASSET` balance; Σ accumulated = `ACCUM_DEPRECIATION` balance (INV-023) | PHASE-026 |
 | 11 | Notes register → custody (RC-11, `NOTES` kind, PHASE-027 — migration 0038) | Per purpose side: Σ live received notes (amount × the note's stored rate, INV-008) = `NOTES_RECEIVABLE` balance; issued mirror on `NOTES_PAYABLE` (credit-positive read — the GRNI convention); resolved notes contribute zero (INV-024); a GL balance with no live register (external journals on a notes-purpose account) is surfaced per key | INV-024 |
+| 12 | Partner netting applications (PHASE-053, migrations 0134–0135 — the AR/AP offset registers) | Every netting document's applications sum to ZERO on BOTH subledgers — the AR applications' Σ = the AP applications' Σ = the document's net figure (the header figures `arApplied`/`apApplied` the engine stamps); every application a PAIRED AR+AP row sharing the pair key in ONE transaction (G-69 — the zero-sum re-checked at create AND at post, the typed `NETTING_G69_REFUSED` naming the sums on a one-sided/tampered set); the POST journal is the balanced OFFSET (AP control DR + AR control CR + the realized-FX line absorbing the net control imbalance D = X_ap − X_ar); the netting's own subledger rows are the offset records, never open items | G-69 |
+| 13 | Card/gateway reconciliation surfaces (PHASE-053, migrations 0144–0145 — the corporate-card family) | The card statements ride the SAME bank_statements machinery (the CARD-type cash accounts — the 0145 widening); every statement line's charge splits against the posted expense claims through the `card_charge_splits` evidence ledger (`Σ splits per line = the line's amount`, the statement-line → claim splitting); the employee custody settles through the `custody_settlements` applications ledger (ONE application per source — the posted claims + the refunds settle the custody) | — |
 
 ## 2. Verification mechanics
 

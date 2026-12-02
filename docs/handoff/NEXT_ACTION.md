@@ -1,51 +1,76 @@
 # Next Action
 
-> **Status:** LIVING DOCUMENT — updated at every phase completion · **Updated:** 2026-12-04 (PHASE-053 W-65 THE PROOF PACK CLOSED — three steps, `051f12c` + `3923a9f` + `fc9459e`: the goldens (the G-68/G-69/G-70 golden transcripts + the MANDATORY failure packs + the INV-038 RED/GREEN pair, 6/6) · the RLS matrix (the A1–A10 attack matrix over the twenty-six 053 family tables + the dedicated cross-tenant IC attack, 11/11) · the OA-06 EXPLAIN budgets (the four hot-slot dimension indexes on journal_lines EXPLAIN-verified on seeded volumes, 5/5) — acceptance #9's proof arms GREEN — **#1…#9 ALL GREEN** (only #10, the W-66 closure, remains); the evidence `audit-evidence/phase053-w65/`)
+> **Status:** LIVING DOCUMENT — updated at every phase completion · **Updated:** 2026-12-04 (**PHASE-053 CLOSED AS DELIVERY — W-66 THE CLOSURE: steps 1–2 delivered** (`8916f28` THE CANON ROWS + THE ID_LEDGER FLIP — JOURNAL_RULES G-68…G-70 + note 23 · ACCOUNTING_INVARIANTS INV-038 · the canon docs PERIOD_CLOSING + CHART_OF_ACCOUNTS · DR-053-01/02 · **implemented G 70 · INV 38 · BR 108**, the probe (7)'s NINTH move → G-71/PHASE-054 claimant PHASE-056 · this step THE REMAINING CANON DOCS (ACCOUNTING_ENGINE_SPECIFICATION + RECONCILIATION) + THE COMPLETION REPORT `reports/PHASE-053-COMPLETION.md` + THE TRIPLE FLIP; the step's gates: unit 8/8 — 2,412 standing · typecheck 8/8 · lint 8/8 · docs:validate 34/34 · id-ledger 0 errors + the self-test ALL-PROBES OK) — **the ten criteria #1…#10 ALL CLOSED**; the remaining closure acts (the full DB sweep at the final head + the archive `ERP_PLATFORM_PHASE053.zip` + the tag `phase/053`) follow as the same closure's next steps — DELIVERY, never acceptance · the evidence `audit-evidence/phase053-w66/`)**
 
 ## The single next action
 
-**PHASE-053 W-66 — DOCS + GATES + CLOSURE (T-16 + T-17,
-orchestrator — the master plan §3's closure wave)** opens on
-the W-65 closure head (the owner's standing orders carried:
-«عند الانتهاء من أي خطوة ادفعها إلى المستودع» — every completed
-step pushed at its own commit — and «تسليم لا قبول»):
+**PHASE-053 W-66 (the closure) — THE REMAINING ACTS**, each pushed
+at its own commit under the owner's standing orders
+(«عند الانتهاء من أي خطوة ادفعها إلى المستودع» · «تسليم لا قبول»):
 
-1. **THE CANON ROWS in the ID_LEDGER's reserved wordings —
-   لا كتابة خارجها**: JOURNAL_RULES **G-68…G-70 + the note** (the
-   revaluation balancing + the auto-reversal pair · the netting
-   zero-sum on both sides · the IC pairing mirrored and
-   sign-inverted with zero cross-tenant writes) ·
-   ACCOUNTING_INVARIANTS **INV-038** (the dimension completeness at
-   posting — the RED/GREEN pair's own wording) + the canon doc
-   updates (ACCOUNTING_ENGINE_SPEC · CHART_OF_ACCOUNTS (the IC AP/IC
-   AR guidance + the in-transit clearing purpose) · PERIOD_CLOSING
-   (the checklist) · RECONCILIATION (the netting + the card
-   surfaces) · ENTITY_CATALOG · REPORT_CATALOG · FEATURE_CATALOG ·
-   NAVIGATION_MODEL) + the decision records (DR-053-01 the
-   trigger-registry widening · DR-053-02 the dual-book book-tag
-   shape);
-2. **THE ID_LEDGER FLIP** (atomic with the canon rows — implemented
-   **G 70 · INV 38**; the checker's self-test probe (7)'s NINTH
-   move → **G-71/PHASE-054, claimant PHASE-056** — verified against
-   the tool at the flip, the W-15 precedent);
-3. **THE COMPLETION REPORT** (`reports/PHASE-053-COMPLETION.md` — the
-   cumulative wave ledger with every commit, the ten criteria
-   CLOSED, the battery scope map + the FULL unit-package table + the
-   EXPLAIN budget table + the dimension configuration guide + the
-   open-items log transferred explicitly);
-4. **THE TRIPLE FLIP** (the phase doc header → COMPLETE — DELIVERED ·
-   the IMPLEMENTATION_STATUS row → COMPLETE + the dated closure
-   header · this NEXT_ACTION) + **THE FULL DB SWEEP at the final
-   head** (the isolates first — the EIGHTH standing from W-60; the
-   amended ceiling law) + **THE ARCHIVE
-   `ERP_PLATFORM_PHASE053.zip` EXACTLY AS DECLARED (§5 — the
-   archive-form acknowledgment executed: FLAT, the commit-hash first
-   entry, additive-only, excluding the NINETEEN standing zips) +
-   **THE TAG `phase/053`** (DELIVERY, never acceptance — the §1a (a)
-   ruling).
+1. **THE FULL DB SWEEP at the final head** (T-16's own share, on this
+   step-2 head): **the EIGHT standing isolates standalone FIRST** (the
+   EIGHTH standing from W-60) + **THE FULL DB SUITE at 347** (the
+   migration-wave law — W-52 and W-66 run it; every part INSIDE the
+   amended 570s ceiling, the declaration at the claim site before the
+   run) + **THE 146-CHAIN FROM ZERO TWICE** (both
+   `CHAIN_146_APPLIED` → `[check-rls] OK — 382 catalog tables`) + the
+   standing battery (typecheck 8/8 · lint 8/8 · depcruise clean 2,446 ·
+   18,360 · unit 8/8 — **2,412 standing** · ROUTE_PERMISSIONS 1,333 +
+   SESSION_ROUTES 31 · drift 380 = 380 · i18n 8,035 = 8,035 + mobile
+   371 = 371 · tokens 130/130 + derivations 50/50 · manifests 13/13 ·
+   docs:validate 34/34 · id-ledger 0 errors + the self-test
+   ALL-PROBES OK · history-secrets 0 violations (the SEVEN tag anchors
+   walked) · capabilities · the shells · boundary · **check:rls clean
+   at 382**) — every log through the guarded wrapper (the vitest
+   summary guard — judge by the SUMMARY LINES, never the raw exit
+   code), the evidence envelope `audit-evidence/phase053-w66/`;
+2. **THE ARCHIVE `ERP_PLATFORM_PHASE053.zip` EXACTLY AS DECLARED**
+   (§5 — the archive-form acknowledgment executed: **FLAT** — zero
+   directory entries, the commit-hash as the zip's FIRST ENTRY,
+   **additive-only** — every member byte-verified against the git blob
+   at the closure head, **excluding the NINETEEN standing zips**
+   034_FINAL…052 — أرشفة الأرشيف ممنوعة) + **THE TAG `phase/053`**
+   (DELIVERY, never acceptance — the §1a (a) ruling) — the same
+   closure's last step.
 
-**Exit:** acceptance #10 green; the phase closed at the delivery
-head.
+**Then: PHASE-054 (Tax & Corporate Compliance — CR-24,
+الضرائب والامتثال المؤسسي) is the next eligible phase** — the owner
+continues with «ابدأ تنفيذ المرحلة PHASE-054» — NOT production
+approval — تسليم لا قبول.
+
+## Post-PHASE-053 context for the next author (2026-12-04)
+
+- **The closure's own laws** (W-66's declared semantics): the canon
+  rows bind in the ID_LEDGER's reserved wordings — G-68 (the
+  revaluation balancing BY CONSTRUCTION + the next-period
+  auto-reversal pair, the original staying POSTED) · G-69 (the paired
+  AR+AP applications sharing the pair key in ONE transaction, the
+  header figures the engine stamps) · G-70 (MIRRORED and
+  SIGN-INVERTED pair, ZERO cross-tenant writes — the RLS wall + the
+  bare-uuid pointer + the tenant-scoped pair unique) · INV-038 (the
+  dimension completeness BY PATH, the flag-gated neutral zero, the
+  EMPLOYEE registry law) — implemented **G 70 · INV 38 · BR 108**,
+  NO BR this phase; the checker's self-test probe (7) stands at
+  **G-71/PHASE-054, claimant PHASE-056** (the NINTH move — the 054
+  flip is W-66's successor at that phase's own closure);
+- **The canon docs' final shape**: ACCOUNTING_ENGINE_SPECIFICATION
+  carries the INV-038 wiring at §2 (6), the 38-invariant count at §3,
+  the G-68 revaluation at §6, and the depth-engines section at §11;
+  RECONCILIATION carries rows 12 (the netting zero-sum) + 13 (the
+  card/gateway surfaces) — the map now thirteen checks deep;
+- **The unit ledger's final count is 2,412** (api 1,250 · web 322 ·
+  mobile 393 · desktop 274 · ui 43 · contracts 56 · domain-core 38 ·
+  sync-core 36) — the first full 8/8 count since W-52 (the mid-waves
+  ran the affected packages only); the DB roster stands at **347**;
+- **The background-run reaping class re-encountered at this closure**:
+  the detached background unit run was reaped mid-run by the sandbox
+  (the W-20 environmental class, disclosed at the W-0 record) — the
+  recovery is the FOREGROUND re-run (the GREEN re-run is the evidence
+  of record); never trust a detached battery run in this sandbox;
+- **The environment law stands** (§0a): every wave's first act is the
+  local-vs-remote verification (the fetch, the HEAD comparison, the
+  clean-tree check) — a wave never opens on an unreconciled tree.
 
 ## Post-PHASE-053-W-65 context for the next author (2026-12-04)
 

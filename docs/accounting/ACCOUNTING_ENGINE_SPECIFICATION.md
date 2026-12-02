@@ -1,6 +1,6 @@
 # ACCOUNTING_ENGINE_SPECIFICATION — Double-Entry Core, Posting, and Financial Integrity
 
-> **Status:** STABLE · **Owner:** Accounting Architecture · **Updated:** 2026-10-28 (consolidation pass)
+> **Status:** STABLE · **Owner:** Accounting Architecture · **Updated:** 2026-10-28 (consolidation pass) · 2026-12-04 (PHASE-053 depth pass: INV-038 dimensions · G-68 revaluation · the depth engines' journal laws)
 > **Authority:** Consolidates the accounting rules. Normative detail remains in
 > [ACCOUNTING_PRINCIPLES.md](ACCOUNTING_PRINCIPLES.md), [POSTING_ENGINE.md](POSTING_ENGINE.md),
 > [ACCOUNTING_INVARIANTS.md](ACCOUNTING_INVARIANTS.md), [JOURNAL_RULES.md](JOURNAL_RULES.md),
@@ -41,14 +41,28 @@ Contract, 8-step validation pipeline, typed error taxonomy, canonical 20-operati
 5. **Effect-matrix gate (adopted from Folder 1):** every NEW operation must complete a
    seven-way effect matrix row — doc state, inventory, AR/AP, cash/bank, GL, tax, audit —
    before implementation approval ([POSTING_ENGINE.md](POSTING_ENGINE.md) §4 extension gate).
+6. **Analytic-dimension completeness (INV-038, PHASE-053):** every line may carry dimension
+   stamps — the FOUR platform hot slots through dedicated `journal_lines` columns
+   (`department_id`/`region_id`/`channel_id`/`employee_id`) and the tenant-defined bag
+   through the `dimensions` jsonb; an account whose `required_dimensions` array names a
+   dimension REFUSES a line missing it — the typed `DIMENSION_REQUIRED` naming the missing
+   dimension BY PATH (`line[n].department_id` / `line[n].dimensions.{code}`), zero residue;
+   the check is flag-gated at the declared neutral zero (the `accounting.dimensions`
+   entitlement — the entitlement precedent; tenant DATA, never a seed) and the
+   budget-availability option (A-11) enforces per-account when configured; the EMPLOYEE
+   slot's value source is the employees registry, never a tenant list.
 
 ## 3. Invariants
 
-22 numbered invariants INV-001…INV-022 with per-invariant enforcement layers and named
+38 numbered invariants INV-001…INV-038 with per-invariant enforcement layers and named
 tests: [ACCOUNTING_INVARIANTS.md](ACCOUNTING_INVARIANTS.md). Notable:
 
 - **INV-022 (configuration cannot override accounting):** the config-fuzz suite runs 50
   entitlement/template/flag permutations and requires byte-identical journals.
+- **INV-038 (dimension completeness at posting, PHASE-053):** the missing-required-
+  dimension posting refused typed BY PATH with zero residue (the RED side); the very same
+  posting with the dimension stamped lands POSTED through the engine's own line assembly
+  (the GREEN side) — never a post-hoc rewrite.
 - Subledger ties: AR/AP partner sums == control accounts (INV-009 class), inventory
   layers == inventory control (INV-010 class) — continuously reconciled, drift = SEV-1
   ([../security/INCIDENT_RESPONSE.md](../security/INCIDENT_RESPONSE.md) §1).
@@ -83,6 +97,16 @@ older than 2 months ([PERIOD_CLOSING.md](PERIOD_CLOSING.md)).
   purposes — **never dropped**. Worked examples W-1/W-2/W-3
   ([../testing/ACCOUNTING_TESTS.md](../testing/ACCOUNTING_TESTS.md) §3) are the canonical
   numeric reference, including the explicit FX residual line.
+- **FX revaluation runs (G-68, PHASE-053):** the period-end unrealized engine computes
+  per-account unrealized by currency at the period-end rates (the delivered FX core's
+  own rate rows — fail-closed on a missing rate, never a fabricated one), with the hedge
+  contracts netting in per currency; every run's journal balances EXACTLY on the source
+  key `fx_revaluation:{run}:post` (each per-account leg carries its own counterpart) and
+  **auto-reverses in the next period** on the `reversal_of` linkage (the paired inverted
+  journal — the original stays POSTED); the run lifecycle gates through the approval
+  chains (`DRAFT → PENDING_APPROVAL → POSTED`); **the default stays OFF** — the settings
+  key `accounting.fx_revaluation_enabled` fail-closed false (the G-19 policy preserved;
+  a tenant's enablement is tenant DATA, never a seed).
 
 ## 7. Inventory costing
 
@@ -115,6 +139,52 @@ are SEV-1 incidents with a defined investigation workflow
 Jurisdiction-dependent treatments (e.g., VAT on returns) are pack configuration, never
 engine hard-coding — unknown cases fail closed and are escalated, never guessed
 ([../localization/TAX_ENGINE.md](../localization/TAX_ENGINE.md)).
+
+## 10. Opening balances and historical migration
+
+Opening-balance drafts post against the OPENING period with per-partner/per-item detail
+(subledgers and stock layers populated from entry #1 — INV-009/010 class hold from the
+first entry); the balancing line targets `OPENING_EQUITY` (purpose added by DEF-006).
+Bulk historical-migration tooling is a PHASE-006 import concern with its own acceptance
+tests; migrated data is never marked POSTED without passing the invariant battery.
+
+## 11. Analytic depth and the depth engines (PHASE-053)
+
+The 053 depth layer rides the ONE engine — no parallel ledger, no second posting path:
+
+- **The segment slice:** the `SegmentClause` threads the dimension engine's own reads
+  (`statementAccountWindow`/`accountBalancesAt`) — the whitelisted hot-column fragments
+  for the four 0132 slots and the BAG jsonb path, the value a bound parameter, the clause
+  ABSENT = the consolidated book byte-identical to the pre-053 behavior. Segment P&L
+  statements carry ONLY the lines stamped with the segment's value; the tie-out holds
+  over the STAMPED book (consolidated = Σ(segments) + the dimensionless remainder); the
+  balance sheet, trial balance, and GL stay consolidated-only.
+- **Cost-center rollups:** the recursive aggregation is a READ over the existing
+  `cost_centers.parentId` substrate (the transitive closure maintained on writes; the
+  materialized snapshot rebuildable and equivalent to the live computation).
+- **The dual-book layer:** the optional `book` tag on entries — IFRS the default (the NULL
+  tag IS the IFRS pillar); a book-tagged entry is a tenant-authored RECONCILING adjusting
+  journal (the manual `journal_entry` source ONLY — operational posting sources refused
+  BY NAME with the typed `BOOK_TAG_INVALID`); the ZAKAT rows are tenant-authored
+  reconciling entries only, never auto-created — never a parallel ledger copy.
+- **The netting offset journal (G-69):** every application a PAIRED AR+AP subledger row
+  sharing the pair key in ONE transaction; a netting document's applications sum to
+  ZERO on both subledgers (the header figures the engine stamps); the POST journal is
+  the balanced OFFSET (AP control DR + AR control CR + the realized-FX line absorbing
+  the net control imbalance D = X_ap − X_ar); partial application carries the remaining
+  balances on — the over-application floor typed.
+- **The intercompany pair (G-70):** a voucher between two group tenants creates exactly
+  TWO independent tenant-local journals — IC AP (CREDIT) in the issuer and IC AR (DEBIT)
+  in the counterparty — MIRRORED and SIGN-INVERTED, coordinated by the voucher's pair
+  record with the CAS completion stamp, **ZERO cross-tenant writes** (the RLS wall, the
+  bare-uuid pointer, the tenant-scoped pair unique); approval-gated before either leg
+  posts; the counterparty resolution rides the issuer's own consolidation group
+  registry (the multi-entity substrate — the platform-plane reader UNCHANGED).
+- **The treasury depth surfaces** (the forecasts from the three feeds — AR/AP aging,
+  recurring cash legs, budget schedules — the daily position, the registers, the
+  employee spend family, the closing checklist + the group close) never post on their
+  own: the registers GATE and RECORD; the ledger surfaces are the depth engines' own
+  journals ([JOURNAL_RULES.md](JOURNAL_RULES.md) §7 G-68…G-70 + note 23).
 
 ## 10. Opening balances and historical migration
 
