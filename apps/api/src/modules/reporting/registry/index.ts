@@ -237,6 +237,31 @@ import { tradeDutyDrawbackStatusContract } from "./trade/duty-drawback-status.co
 import { workflowPendingApprovalsContract } from "./workflow/pending-approvals.contract";
 import { workflowSlaAgingContract } from "./workflow/sla-aging.contract";
 
+// PHASE-053 (W-64 — T-15, dated 2026-12-04) · the accounting-depth set
+// (REPORT_CATALOG's PHASE-053 rows — the four accounting contracts over
+// the W-53…W-58 engines' own reads, zero parallel computation: the
+// segment machinery's own windows through the W-55 engine + the W-58
+// BookClause; the dimension engine's own stamping folded inside the
+// SQL; the fx runs register with the runs' own lines; the netting
+// register's own applications with the G-69 header figures) + the
+// treasury-depth set (the four treasury contracts over the W-56…W-61
+// engines' own reads: the forecast assembly's own buckets; the
+// position service's own faces; the guarantees register's own rows;
+// the netting applications through the accounting-depth surface) —
+// registry 128 → 136, ALL PIN SITES TOGETHER per D-15/D-17, riding the
+// modules' own keys (the §12 convention — accounting.journal_entries.view
+// · accounting.revaluation.run · accounting.netting.manage ·
+// treasury.forecasts.manage · treasury.position.view ·
+// treasury.guarantees.manage).
+import { accountingSegmentPnlContract } from "./accounting-depth/segment-pnl.contract";
+import { accountingCashFlowIndirectContract } from "./accounting-depth/cash-flow-indirect.contract";
+import { accountingFxRevaluationContract } from "./accounting-depth/fx-revaluation.contract";
+import { accountingDimensionAnalysisContract } from "./accounting-depth/dimension-analysis.contract";
+import { treasuryCashFlowForecastContract } from "./treasury-depth/cash-flow-forecast.contract";
+import { treasuryCashPositionContract } from "./treasury-depth/cash-position.contract";
+import { treasuryGuaranteesRegisterContract } from "./treasury-depth/guarantees-register.contract";
+import { treasuryNettingStatementContract } from "./treasury-depth/netting-statement.contract";
+
 export const REPORT_CONTRACTS: readonly ReportContract[] = Object.freeze([
   // §1 financial statements
   trialBalanceContract,
@@ -486,6 +511,19 @@ export const REPORT_CONTRACTS: readonly ReportContract[] = Object.freeze([
   // PHASE-052 (W-49 — T-15's canon numbering, dated 2026-11-28): the workflow pair
   workflowPendingApprovalsContract,
   workflowSlaAgingContract,
+  // PHASE-053 (W-64 — T-15, dated 2026-12-04): the accounting-depth +
+  // treasury-depth sets (REPORT_CATALOG's PHASE-053 rows; registry
+  // 128 → 136 — ALL PIN SITES TOGETHER, the D-15 pattern): every figure
+  // the engines' own reads (zero parallel computation) + the block-on-fail
+  // ties (cashflow-inv019-tie · fx-g68-zero-sum · netting-g69-zero-sum).
+  accountingSegmentPnlContract,
+  accountingCashFlowIndirectContract,
+  accountingFxRevaluationContract,
+  accountingDimensionAnalysisContract,
+  treasuryCashFlowForecastContract,
+  treasuryCashPositionContract,
+  treasuryGuaranteesRegisterContract,
+  treasuryNettingStatementContract,
 ]);
 
 export { validateRegistry, registrySnapshot } from "./runtime";

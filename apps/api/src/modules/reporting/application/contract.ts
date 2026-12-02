@@ -216,6 +216,17 @@ export interface ReportParams {
   readonly fiscalYearId?: string;
   readonly jurisdiction?: string;
   readonly currency?: "base" | "document";
+  /** PHASE-053 (W-64 — T-15, dated 2026-12-04): the segment clause of the
+   * segment P&L / the indirect cash-flow (dimensionCode+valueId together —
+   * both absent = the consolidated book). */
+  readonly dimensionCode?: string;
+  readonly valueId?: string;
+  /** PHASE-053 (W-64 — T-15, dated 2026-12-04): the dual-book clause
+   * (absent = IFRS, the ruling (د) — the NULL tag IS the IFRS pillar). */
+  readonly book?: "IFRS" | "ZAKAT";
+  /** PHASE-053 (W-64 — T-15, dated 2026-12-04): the forecast document of
+   * `treasury.cash-flow-forecast`. */
+  readonly forecastId?: string;
   readonly locale: "ar" | "en";
   readonly grouping?: string;
   readonly zeroSuppression?: boolean;

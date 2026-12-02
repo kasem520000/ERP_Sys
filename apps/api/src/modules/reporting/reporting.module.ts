@@ -148,6 +148,23 @@ const KNOWN_PERMISSION_KEYS: ReadonlySet<string> = new Set([
   // sla-aging on workflow.escalation.manage).
   "workflow.inbox.act",
   "workflow.escalation.manage",
+  // PHASE-053 (0142 §1 seed, matrix §3.30 — W-64, T-15, dated
+  // 2026-12-04): the accounting-depth + treasury-depth report keys
+  // (the same §12 module-register convention — the eight contracts
+  // ride the modules' own keys the routes ride: segment-pnl +
+  // cash-flow-indirect + dimension-analysis on
+  // accounting.journal_entries.view, fx-revaluation on
+  // accounting.revaluation.run, netting-statement on
+  // accounting.netting.manage, cash-flow-forecast on
+  // treasury.forecasts.manage, cash-position on
+  // treasury.position.view, guarantees-register on
+  // treasury.guarantees.manage).
+  "accounting.journal_entries.view",
+  "accounting.revaluation.run",
+  "accounting.netting.manage",
+  "treasury.forecasts.manage",
+  "treasury.position.view",
+  "treasury.guarantees.manage",
   // PHASE-027 (0038 seed): the notes/installments report keys
   "notes.notes.view",
   "installments.plans.view",

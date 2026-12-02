@@ -45,6 +45,9 @@ import { WmsQueriesService } from "./operational/wms-queries";
 import { QualityReportQueriesService } from "./quality/quality-queries";
 import { TradeReportQueriesService } from "./trade/trade-queries";
 import { WorkflowReportQueriesService } from "./workflow/workflow-queries";
+import { SegmentStatementsService } from "../../accounting/application/segment-statements.service";
+import { ForecastService } from "../../treasury/application/forecast-service";
+import { CashPositionService } from "../../treasury/application/position-service";
 import { PartnerQueriesService } from "../../partners/application/partner-queries";
 import { TaxQueriesService } from "../../tax/application/tax-queries";
 import { UserQueriesService } from "../../identity/application/user-queries";
@@ -162,6 +165,21 @@ export interface ReportingServices {
    * escalation_events counts (the registry query-service convention,
    * the 051 trade pattern verbatim). */
   workflowQueries: WorkflowReportQueriesService;
+  /** PHASE-053 (W-64 — T-15, dated 2026-12-04) · the accounting-depth
+   * query surface — the segment statements machinery (the W-55
+   * engine the two segment contracts read VERBATIM, zero parallel
+   * computation; stateless, zero injected dependencies) + the
+   * dimension stamping fold + the fx runs register's own lines + the
+   * netting register's own applications (the registry query-service
+   * convention, the 052 workflow pattern verbatim). */
+  segmentStatements: SegmentStatementsService;
+  /** PHASE-053 (W-64 — T-15, dated 2026-12-04) · the treasury-depth
+   * query surfaces — the forecast assembly's own buckets (the W-59
+   * service's own fold) + the position service's own faces + the
+   * guarantees register's own rows; stateless readers (the same
+   * direct-construction graph the __db__ fixtures build). */
+  forecasts: ForecastService;
+  positions: CashPositionService;
 }
 
 let bundle: ReportingServices | undefined;
@@ -247,6 +265,13 @@ export function reportingServices(): ReportingServices {
       // PHASE-052 (W-49 — T-14): the workflow reads' own reader (the same
       // direct-construction graph the __db__/workflow fixtures build).
       workflowQueries: new WorkflowReportQueriesService(),
+      // PHASE-053 (W-64 — T-15, dated 2026-12-04): the depth surfaces —
+      // the same direct-construction graph the __db__ fixtures build
+      // (the forecast service carries the audit; the position + segment
+      // statements services are stateless).
+      segmentStatements: new SegmentStatementsService(),
+      forecasts: new ForecastService(new AuditService(new DrizzleAuditStore())),
+      positions: new CashPositionService(),
     };
   }
   return bundle;

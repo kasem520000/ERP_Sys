@@ -1,0 +1,147 @@
+
+ RUN  v3.2.7 /home/z/my-project/ERP_Sys_clone/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... ok
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/my-project/ERP_Sys_clone/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-02 00:10:50.562 UTC [11920] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-02 00:10:50.562 UTC [11920] LOG:  listening on IPv6 address "::1", port 44799
+2026-12-02 00:10:50.562 UTC [11920] LOG:  listening on IPv4 address "127.0.0.1", port 44799
+
+2026-12-02 00:10:50.563 UTC [11920] LOG:  listening on Unix socket "/tmp/.s.PGSQL.44799"
+
+2026-12-02 00:10:50.564 UTC [11923] LOG:  database system was shut down at 2026-12-02 00:10:50 UTC
+
+2026-12-02 00:10:50.566 UTC [11920] LOG:  database system is ready to accept connections
+
+ ✓ src/__db__/reporting/render.spec.ts (2 tests) 822ms
+ ✓ src/__db__/reporting/asof.spec.ts (2 tests) 1608ms
+   ✓ as-of freeze (posted_at cutoff) > entries posted AFTER the freeze never leak into the as-of snapshot  1251ms
+(node:11979) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/__db__/reporting/industry-017.spec.ts (10 tests) 691ms
+ ✓ src/__db__/reporting/payroll-compliance-reports.spec.ts (12 tests) 844ms
+ ✓ src/__db__/reporting/industry-019.spec.ts (11 tests) 563ms
+ ✓ src/__db__/reporting/mrp-planning.spec.ts (5 tests) 462ms
+ ✓ src/__db__/reporting/industry-018.spec.ts (11 tests) 454ms
+ ✓ src/__db__/reporting/manufacturing-reports.spec.ts (9 tests) 282ms
+ ✓ src/__db__/reporting/industry.spec.ts (8 tests) 346ms
+ ✓ src/__db__/cmms/cmms-reports.db.spec.ts (8 tests) 278ms
+ ✓ src/__db__/reporting/wms-reports.spec.ts (9 tests) 267ms
+ ✓ src/__db__/reporting/exports.spec.ts (4 tests) 142ms
+ ✓ src/__db__/quality/quality-reviews-hazards.db.spec.ts (8 tests) 188ms
+2026-12-02 00:11:07.394 UTC [12095] ERROR:  division by zero
+2026-12-02 00:11:07.394 UTC [12095] STATEMENT:  SELECT 1/0
+
+2026-12-02 00:11:07.395 UTC [12095] ERROR:  current transaction is aborted, commands ignored until end of transaction block
+2026-12-02 00:11:07.395 UTC [12095] STATEMENT:  
+	    UPDATE report_runs SET
+	      status = 'FAILED',
+	      stage = 'failed',
+	      -- PHASE-013 fix (T-TESTS): a pre-execution failure (FORBIDDEN_AT_RUN)
+	      -- hits a QUEUED row whose started_at is still NULL; the
+	      -- ck_report_runs_finished_requires_started check then rejected the
+	      -- finished_at write, so the typed error never surfaced. Start the
+	      -- attempt at the failure moment when nothing ran before it.
+	      started_at = COALESCE(started_at, now()),
+	      finished_at = now(),
+	      duration_ms = $1,
+	      error_code = $2,
+	      error_detail = $3::jsonb,
+	      artifacts = NULL
+	    WHERE id = $4
+	  
+
+2026-12-02 00:11:07.411 UTC [12095] ERROR:  division by zero
+2026-12-02 00:11:07.411 UTC [12095] STATEMENT:  SELECT 1/0
+
+2026-12-02 00:11:07.411 UTC [12095] ERROR:  current transaction is aborted, commands ignored until end of transaction block
+2026-12-02 00:11:07.411 UTC [12095] STATEMENT:  
+	    UPDATE report_runs SET
+	      status = 'FAILED',
+	      stage = 'failed',
+	      -- PHASE-013 fix (T-TESTS): a pre-execution failure (FORBIDDEN_AT_RUN)
+	      -- hits a QUEUED row whose started_at is still NULL; the
+	      -- ck_report_runs_finished_requires_started check then rejected the
+	      -- finished_at write, so the typed error never surfaced. Start the
+	      -- attempt at the failure moment when nothing ran before it.
+	      started_at = COALESCE(started_at, now()),
+	      finished_at = now(),
+	      duration_ms = $1,
+	      error_code = $2,
+	      error_detail = $3::jsonb,
+	      artifacts = NULL
+	    WHERE id = $4
+	  
+
+ ✓ src/__db__/reporting/runs.spec.ts (7 tests) 120ms
+ ✓ src/__db__/trade/trade-reports.db.spec.ts (7 tests) 118ms
+ ✓ src/__db__/reporting/talent-reports.spec.ts (12 tests) 78ms
+ ✓ src/__db__/reporting/dashboard.db.spec.ts (7 tests) 58ms
+ ✓ src/__db__/reporting/golden.spec.ts (6 tests) 60ms
+ ✓ src/__db__/reporting/hr-reports.spec.ts (9 tests) 50ms
+ ✓ src/__db__/reporting/outbound-delivery-log.spec.ts (6 tests) 26ms
+ ✓ src/__db__/reporting/einvoicing-log.spec.ts (4 tests) 25ms
+
+ Test Files  21 passed (21)
+      Tests  157 passed (157)
+   Start at  00:10:49
+   Duration  18.33s (transform 3.40s, setup 0ms, collect 5.84s, tests 7.48s, environment 0ms, prepare 54ms)
+
+2026-12-02 00:11:07.968 UTC [11920] LOG:  received fast shutdown request
+2026-12-02 00:11:07.968 UTC [11920] LOG:  aborting any active transactions
+
+2026-12-02 00:11:07.969 UTC [12163] FATAL:  terminating connection due to administrator command
+2026-12-02 00:11:07.969 UTC [11920] LOG:  background worker "logical replication launcher" (PID 11926) exited with exit code 1
+
+2026-12-02 00:11:07.972 UTC [11921] LOG:  shutting down
+2026-12-02 00:11:07.972 UTC [11921] LOG:  checkpoint starting: shutdown immediate
+
+(node:11979) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(node:11979) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-12-02 00:11:08.006 UTC [11921] LOG:  checkpoint complete: wrote 4700 buffers (28.7%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.025 s, sync=0.009 s, total=0.034 s; sync files=3165, longest=0.001 s, average=0.001 s; distance=34740 kB, estimate=34740 kB; lsn=0/36CB9A8, redo lsn=0/36CB9A8
+
+2026-12-02 00:11:08.015 UTC [11920] LOG:  database system is shut down
+

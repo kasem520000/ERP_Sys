@@ -221,6 +221,16 @@ export const ALL_KNOWN_PERMISSIONS: ReadonlySet<string> = new Set([
   // ride; the grants the fullContext actor needs to run them).
   "workflow.inbox.act",
   "workflow.escalation.manage",
+  // PHASE-053 (0142 §1 seed, matrix §3.30 — W-64, T-15, dated
+  // 2026-12-04): the accounting-depth + treasury-depth report keys
+  // (the same §12 convention — the eight contracts ride the modules'
+  // own keys the routes ride).
+  "accounting.journal_entries.view",
+  "accounting.revaluation.run",
+  "accounting.netting.manage",
+  "treasury.forecasts.manage",
+  "treasury.position.view",
+  "treasury.guarantees.manage",
 ]);
 
 /** A full-grants RunContext (override permissions for the deny paths). */
