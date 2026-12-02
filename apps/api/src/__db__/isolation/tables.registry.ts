@@ -725,6 +725,32 @@ export const TENANT_TABLES_REGISTRY: readonly RegisteredTenantTable[] = [
   // DELETE; the stamps are append-once terminal states).
   { table: "closing_checklists" },
   { table: "closing_checklist_items" },
+  // PHASE-054 (W-67 — T-01/T-02, the foundation wave; migrations
+  // 0147–0151): the tax & corporate-compliance cluster — FOURTEEN
+  // tables. The CIT provisions (runs + the GL-derived lines) · the
+  // non-VAT declarations with INV-039's immutability once filed · the
+  // WHT rules + certificates (G-72) · the excise positions · the stamp
+  // duty registers · the tax calendar + the obligation events (G-08) ·
+  // the ZATCA Phase-2 registers (the CSID certificates with the
+  // secrets-managed key + the clearance/reporting submissions with the
+  // one-live-submission hardening) · the ETA mirror · the impairment
+  // interface stub (the PHASE-066 landing) · the equity share movements
+  // (the IAS 33 register) — all S/I/U only (the evidence discipline,
+  // no DELETE; the submissions are append-once history).
+  { table: "tax_provision_runs" },
+  { table: "tax_provision_lines" },
+  { table: "tax_declarations" },
+  { table: "withholding_tax_rules" },
+  { table: "withholding_certificates" },
+  { table: "excise_positions" },
+  { table: "stamp_duty_registers" },
+  { table: "tax_calendar" },
+  { table: "tax_obligations" },
+  { table: "zatca_certificates" },
+  { table: "zatca_submissions" },
+  { table: "eta_submissions" },
+  { table: "asset_impairments" },
+  { table: "equity_share_movements" },
 ];
 
 export const TENANT_TABLE_NAMES: readonly string[] = TENANT_TABLES_REGISTRY.map(

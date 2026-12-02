@@ -515,7 +515,31 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // reads feed the elimination readiness); the drift 380 unchanged —
     // the surface binds the W-52-seeded accounting.periods.compare
     // key).]
-    expect(files.at(-1)?.tag).toBe("0146_closing_checklists");
+    // [dated 2026-12-02 — PHASE-054 W-67 (T-01+T-02, the foundation
+    // wave; CR-24 — Tax & Corporate Compliance, the launch dispatch §1a):
+    // the chain grows 146 -> 152 — the SIX foundation slots in ONE
+    // increment (D-01's honest count, the v3.1/v3.2 scope additions
+    // carried): 0147 the tax provisions + the non-VAT declarations (the
+    // CIT runs with the rate-honesty floor — the worksheet mode + the
+    // GL-derived lines + the declaration family with INV-039's
+    // immutability, THREE tables) · 0148 the WHT rules + certificates +
+    // the excise positions + the stamp duty registers (FOUR tables) ·
+    // 0149 the tax calendar + the obligation events (TWO tables; the
+    // `tax` notifications category lands at W-71 WITH its writer — the
+    // same-increment law) · 0150 the ZATCA Phase-2 registers (the CSID
+    // certificates + the clearance/reporting submissions with the
+    // one-live + idempotent-counter hardening + the ETA mirror, THREE
+    // tables) · 0151 the INTANGIBLE class family on asset_categories
+    // + the impairment interface stub + the equity share movements
+    // (TWO new tables + ONE additive column family) · 0152 THE
+    // DATA-ONLY GRANTS BLOCK (the FOURTEEN tax.* keys 380 -> 394
+    // zero-drift — the honest count: the doc §4's eleven families carry
+    // the matrix conventions' splits to fourteen + the SIX flags on
+    // business+enterprise at the declared neutral zero — the underscore
+    // shape, the F1 law). FOURTEEN new tenant tables; the catalog
+    // 386 -> 400; ROUTE_PERMISSIONS 1,333 UNCHANGED (keys-seed-first —
+    // the routes land with the service waves).]
+    expect(files.at(-1)?.tag).toBe("0152_tax_grants");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {

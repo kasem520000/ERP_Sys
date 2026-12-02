@@ -13303,3 +13303,476 @@ export const cardChargeSplits = pgTable(
     index("ix_card_charge_splits_tenant_claim").on(table.tenantId, table.expenseClaimId),
   ],
 );
+
+/** PHASE-054 (W-67 — T-01, migration 0147; T-03/D-06): the CIT provision
+ * runs — the jurisdiction profiles with the rate-honesty floor (the
+ * worksheet mode for unverified profiles; the G-71 posting refused at
+ * RATE_UNVERIFIED). Evidence discipline: no DELETE. */
+export const taxProvisionRuns = pgTable(
+  "tax_provision_runs",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    updatedBy: uuid("updated_by"),
+    runNo: text("run_no").notNull(),
+    fiscalPeriodId: uuid("fiscal_period_id").notNull(),
+    jurisdiction: varchar("jurisdiction", { length: 2 }).notNull(),
+    rate: numeric("rate", { precision: 7, scale: 4 }).notNull(),
+    rateSource: text("rate_source").notNull(),
+    verificationStatus: text("verification_status").notNull().default("REQUIRES_VERIFICATION"),
+    verifiedAt: timestamp("verified_at", { withTimezone: true, mode: "string" }),
+    verifiedBy: uuid("verified_by"),
+    verificationEvidence: text("verification_evidence"),
+    computedBase: numeric("computed_base", { precision: 19, scale: 4 }).notNull().default("0"),
+    provisionAmount: numeric("provision_amount", { precision: 19, scale: 4 })
+      .notNull()
+      .default("0"),
+    status: text("status").notNull().default("DRAFT"),
+    journalEntryId: uuid("journal_entry_id"),
+    postedAt: timestamp("posted_at", { withTimezone: true, mode: "string" }),
+    postedBy: uuid("posted_by"),
+    description: text("description"),
+    descriptionAr: text("description_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_tax_provision_runs_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_tax_provision_runs_tenant_no").on(table.tenantId, table.runNo),
+    index("ix_tax_provision_runs_tenant_status_period").on(
+      table.tenantId,
+      table.status,
+      table.fiscalPeriodId,
+    ),
+  ],
+);
+
+/** PHASE-054 (W-67 — T-01, migration 0147; T-03/D-06): the provision
+ * lines — the GL-derived base components over the posting engine's own
+ * reads. Evidence discipline: no DELETE. */
+export const taxProvisionLines = pgTable(
+  "tax_provision_lines",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    updatedBy: uuid("updated_by"),
+    runId: uuid("run_id").notNull(),
+    lineNo: integer("line_no").notNull(),
+    component: text("component").notNull(),
+    accountId: uuid("account_id").notNull(),
+    description: text("description"),
+    descriptionAr: text("description_ar"),
+    amount: numeric("amount", { precision: 19, scale: 4 }).notNull(),
+  },
+  (table) => [
+    uniqueIndex("uq_tax_provision_lines_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_tax_provision_lines_run_line").on(table.runId, table.lineNo),
+    index("ix_tax_provision_lines_tenant_run").on(table.tenantId, table.runId, table.lineNo),
+  ],
+);
+
+/** PHASE-054 (W-67 — T-01, migration 0147; T-04/D-07): the non-VAT
+ * declarations (CIT/ZAKAT/WHT/EXCISE/STAMP) with the filing workflow and
+ * INV-039's immutability once filed. Evidence discipline: no DELETE. */
+export const taxDeclarations = pgTable(
+  "tax_declarations",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    updatedBy: uuid("updated_by"),
+    declarationNo: text("declaration_no").notNull(),
+    taxKind: text("tax_kind").notNull(),
+    jurisdiction: varchar("jurisdiction", { length: 2 }).notNull(),
+    fiscalPeriodId: uuid("fiscal_period_id").notNull(),
+    baseAmount: numeric("base_amount", { precision: 19, scale: 4 }).notNull().default("0"),
+    adjustmentsAmount: numeric("adjustments_amount", { precision: 19, scale: 4 })
+      .notNull()
+      .default("0"),
+    finalBaseAmount: numeric("final_base_amount", { precision: 19, scale: 4 })
+      .notNull()
+      .default("0"),
+    provisionRunId: uuid("provision_run_id"),
+    status: text("status").notNull().default("DRAFT"),
+    filedAt: timestamp("filed_at", { withTimezone: true, mode: "string" }),
+    filedBy: uuid("filed_by"),
+    filingReference: text("filing_reference"),
+    archivedAt: timestamp("archived_at", { withTimezone: true, mode: "string" }),
+    archivedBy: uuid("archived_by"),
+    description: text("description"),
+    descriptionAr: text("description_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_tax_declarations_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_tax_declarations_tenant_no").on(table.tenantId, table.declarationNo),
+    index("ix_tax_declarations_tenant_status_kind").on(
+      table.tenantId,
+      table.status,
+      table.taxKind,
+    ),
+  ],
+);
+
+/** PHASE-054 (W-67 — T-01, migration 0148; T-05/D-08): the WHT rules —
+ * the rate per partner/jurisdiction/nature, the most-specific rule wins.
+ * Evidence discipline: no DELETE. */
+export const withholdingTaxRules = pgTable(
+  "withholding_tax_rules",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    updatedBy: uuid("updated_by"),
+    ruleNo: text("rule_no").notNull(),
+    jurisdiction: varchar("jurisdiction", { length: 2 }).notNull(),
+    nature: text("nature").notNull(),
+    partnerId: uuid("partner_id"),
+    rate: numeric("rate", { precision: 7, scale: 4 }).notNull(),
+    effectiveFrom: date("effective_from").notNull(),
+    effectiveTo: date("effective_to"),
+    accountId: uuid("account_id").notNull(),
+    status: text("status").notNull().default("ACTIVE"),
+    description: text("description"),
+    descriptionAr: text("description_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_withholding_tax_rules_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_withholding_tax_rules_tenant_no").on(table.tenantId, table.ruleNo),
+    index("ix_withholding_tax_rules_tenant_lookup").on(
+      table.tenantId,
+      table.jurisdiction,
+      table.nature,
+      table.status,
+    ),
+    index("ix_withholding_tax_rules_tenant_partner").on(table.tenantId, table.partnerId, table.status),
+  ],
+);
+
+/** PHASE-054 (W-67 — T-01, migration 0148; T-05/D-08): the WHT
+ * certificates — one per deduction (G-72's evidence document).
+ * Evidence discipline: no DELETE. */
+export const withholdingCertificates = pgTable(
+  "withholding_certificates",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    certificateNo: text("certificate_no").notNull(),
+    ruleId: uuid("rule_id").notNull(),
+    partnerId: uuid("partner_id").notNull(),
+    sourceType: text("source_type").notNull(),
+    sourceId: uuid("source_id").notNull(),
+    certificateDate: date("certificate_date").notNull(),
+    currencyCode: varchar("currency_code", { length: 3 }).notNull(),
+    amountDeducted: numeric("amount_deducted", { precision: 19, scale: 4 }).notNull(),
+    journalEntryId: uuid("journal_entry_id"),
+    status: text("status").notNull().default("ISSUED"),
+    description: text("description"),
+    descriptionAr: text("description_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_withholding_certificates_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_withholding_certificates_tenant_no").on(table.tenantId, table.certificateNo),
+    index("ix_withholding_certificates_tenant_partner_date").on(
+      table.tenantId,
+      table.partnerId,
+      table.certificateDate,
+    ),
+    index("ix_withholding_certificates_tenant_source").on(
+      table.tenantId,
+      table.sourceType,
+      table.sourceId,
+    ),
+  ],
+);
+
+/** PHASE-054 (W-67 — T-01, migration 0148; T-06/D-08): the excise
+ * positions — the excise-tagged items' register. Evidence discipline:
+ * no DELETE. */
+export const excisePositions = pgTable(
+  "excise_positions",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    positionNo: text("position_no").notNull(),
+    itemId: uuid("item_id").notNull(),
+    jurisdiction: varchar("jurisdiction", { length: 2 }).notNull(),
+    rate: numeric("rate", { precision: 7, scale: 4 }).notNull(),
+    effectiveFrom: date("effective_from").notNull(),
+    effectiveTo: date("effective_to"),
+    status: text("status").notNull().default("ACTIVE"),
+    description: text("description"),
+    descriptionAr: text("description_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_excise_positions_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_excise_positions_tenant_no").on(table.tenantId, table.positionNo),
+    index("ix_excise_positions_tenant_status").on(
+      table.tenantId,
+      table.status,
+      table.effectiveFrom,
+    ),
+  ],
+);
+
+/** PHASE-054 (W-67 — T-01, migration 0148; T-06/D-08): the stamp duty
+ * registers — the stamped-document classes with the ad-valorem/fixed
+ * XOR shape. Evidence discipline: no DELETE. */
+export const stampDutyRegisters = pgTable(
+  "stamp_duty_registers",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    registerNo: text("register_no").notNull(),
+    documentKind: text("document_kind").notNull(),
+    jurisdiction: varchar("jurisdiction", { length: 2 }).notNull(),
+    rate: numeric("rate", { precision: 7, scale: 4 }),
+    fixedAmount: numeric("fixed_amount", { precision: 19, scale: 4 }),
+    effectiveFrom: date("effective_from").notNull(),
+    effectiveTo: date("effective_to"),
+    status: text("status").notNull().default("ACTIVE"),
+    description: text("description"),
+    descriptionAr: text("description_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_stamp_duty_registers_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_stamp_duty_registers_tenant_no").on(table.tenantId, table.registerNo),
+    index("ix_stamp_duty_registers_tenant_status").on(
+      table.tenantId,
+      table.status,
+      table.effectiveFrom,
+    ),
+  ],
+);
+
+/** PHASE-054 (W-67 — T-01, migration 0149; T-07/D-09): the tax calendar
+ * — the obligation definitions (returns/renewals/instalments).
+ * Evidence discipline: no DELETE. */
+export const taxCalendar = pgTable(
+  "tax_calendar",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    updatedBy: uuid("updated_by"),
+    code: text("code").notNull(),
+    jurisdiction: varchar("jurisdiction", { length: 2 }).notNull(),
+    taxKind: text("tax_kind").notNull(),
+    obligationKind: text("obligation_kind").notNull(),
+    title: text("title").notNull(),
+    titleAr: text("title_ar").notNull(),
+    dueDay: integer("due_day").notNull(),
+    monthsAfterPeriodEnd: integer("months_after_period_end").notNull().default(1),
+    reminderLeadDays: integer("reminder_lead_days").notNull().default(30),
+    status: text("status").notNull().default("ACTIVE"),
+    description: text("description"),
+    descriptionAr: text("description_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_tax_calendar_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_tax_calendar_tenant_code").on(table.tenantId, table.code),
+    index("ix_tax_calendar_tenant_status").on(table.tenantId, table.status),
+  ],
+);
+
+/** PHASE-054 (W-67 — T-01, migration 0149; T-07/D-09): the obligation
+ * events — the materialized tracker with the completion state per
+ * obligation (G-08). Evidence discipline: no DELETE. */
+export const taxObligations = pgTable(
+  "tax_obligations",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    updatedBy: uuid("updated_by"),
+    calendarId: uuid("calendar_id").notNull(),
+    fiscalPeriodId: uuid("fiscal_period_id").notNull(),
+    periodLabel: text("period_label").notNull(),
+    dueDate: date("due_date").notNull(),
+    status: text("status").notNull().default("PENDING"),
+    completedAt: timestamp("completed_at", { withTimezone: true, mode: "string" }),
+    completedBy: uuid("completed_by"),
+    declarationId: uuid("declaration_id"),
+    completionNote: text("completion_note"),
+    description: text("description"),
+    descriptionAr: text("description_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_tax_obligations_id_tenant").on(table.id, table.tenantId),
+    index("ix_tax_obligations_tenant_due_status").on(
+      table.tenantId,
+      table.dueDate,
+      table.status,
+    ),
+  ],
+);
+
+/** PHASE-054 (W-67 — T-01, migration 0150; T-11/D-14): the ZATCA CSID
+ * certificates — the EIAS enrollment/renewal/status lifecycle; the
+ * private key NEVER a column (the secrets-managed reference).
+ * Evidence discipline: no DELETE. */
+export const zatcaCertificates = pgTable(
+  "zatca_certificates",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    serialNo: text("serial_no").notNull(),
+    environment: text("environment").notNull().default("SIMULATION"),
+    notBefore: timestamp("not_before", { withTimezone: true, mode: "string" }).notNull(),
+    notAfter: timestamp("not_after", { withTimezone: true, mode: "string" }).notNull(),
+    certificatePem: text("certificate_pem").notNull(),
+    secretKeyRef: text("secret_key_ref").notNull(),
+    enrollmentRequest: jsonb("enrollment_request").notNull().default({}),
+    enrollmentResponse: jsonb("enrollment_response").notNull().default({}),
+    renewedFrom: uuid("renewed_from"),
+    status: text("status").notNull().default("ENROLLING"),
+    activatedAt: timestamp("activated_at", { withTimezone: true, mode: "string" }),
+    revokedAt: timestamp("revoked_at", { withTimezone: true, mode: "string" }),
+    description: text("description"),
+    descriptionAr: text("description_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_zatca_certificates_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_zatca_certificates_tenant_serial").on(table.tenantId, table.serialNo),
+    index("ix_zatca_certificates_tenant_status_window").on(
+      table.tenantId,
+      table.status,
+      table.notAfter,
+    ),
+  ],
+);
+
+/** PHASE-054 (W-67 — T-01, migration 0150; T-12/D-14): the ZATCA
+ * clearance/reporting submissions — the Phase-1 PIH/ICV stamps, the UBL
+ * artifact, the structured rejection + the resubmission chain, the
+ * concurrent-submission hardening. Evidence discipline: no DELETE (the
+ * submissions are append-once history). */
+export const zatcaSubmissions = pgTable(
+  "zatca_submissions",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    submissionNo: text("submission_no").notNull(),
+    sourceType: text("source_type").notNull(),
+    sourceId: uuid("source_id").notNull(),
+    invoiceNo: text("invoice_no").notNull(),
+    certificateId: uuid("certificate_id").notNull(),
+    invoiceCounter: integer("invoice_counter").notNull(),
+    previousInvoiceHash: text("previous_invoice_hash"),
+    ublDigest: text("ubl_digest").notNull(),
+    ublArtifactUri: text("ubl_artifact_uri").notNull(),
+    authorityUuid: text("authority_uuid"),
+    status: text("status").notNull().default("SUBMITTED"),
+    clearedAt: timestamp("cleared_at", { withTimezone: true, mode: "string" }),
+    reportedAt: timestamp("reported_at", { withTimezone: true, mode: "string" }),
+    rejection: jsonb("rejection"),
+    warnings: jsonb("warnings"),
+    responseBag: jsonb("response_bag").notNull().default({}),
+    retryOfSubmissionId: uuid("retry_of_submission_id"),
+    description: text("description"),
+    descriptionAr: text("description_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_zatca_submissions_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_zatca_submissions_tenant_no").on(table.tenantId, table.submissionNo),
+    index("ix_zatca_submissions_tenant_status_created").on(
+      table.tenantId,
+      table.status,
+      table.createdAt,
+    ),
+  ],
+);
+
+/** PHASE-054 (W-67 — T-01, migration 0150; T-13/D-15): the Egypt ETA
+ * submissions — the ZATCA shape mirrored (the provider swap); the GATE
+ * discipline holds until verification (DR-003). Evidence discipline:
+ * no DELETE. */
+export const etaSubmissions = pgTable(
+  "eta_submissions",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    submissionNo: text("submission_no").notNull(),
+    sourceType: text("source_type").notNull(),
+    sourceId: uuid("source_id").notNull(),
+    invoiceNo: text("invoice_no").notNull(),
+    documentDigest: text("document_digest").notNull(),
+    documentArtifactUri: text("document_artifact_uri").notNull(),
+    authorityUuid: text("authority_uuid"),
+    status: text("status").notNull().default("SUBMITTED"),
+    acceptedAt: timestamp("accepted_at", { withTimezone: true, mode: "string" }),
+    rejection: jsonb("rejection"),
+    responseBag: jsonb("response_bag").notNull().default({}),
+    retryOfSubmissionId: uuid("retry_of_submission_id"),
+    description: text("description"),
+    descriptionAr: text("description_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_eta_submissions_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_eta_submissions_tenant_no").on(table.tenantId, table.submissionNo),
+    index("ix_eta_submissions_tenant_status_created").on(
+      table.tenantId,
+      table.status,
+      table.createdAt,
+    ),
+  ],
+);
+
+/** PHASE-054 (W-67 — T-01, migration 0151; D-12/L1-22): the impairment
+ * interface stub — the register's evidence rows; the posting + the
+ * testing land at PHASE-066 (L2-13). Evidence discipline: no DELETE. */
+export const assetImpairments = pgTable(
+  "asset_impairments",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    updatedBy: uuid("updated_by"),
+    impairmentNo: text("impairment_no").notNull(),
+    assetId: uuid("asset_id").notNull(),
+    fiscalPeriodId: uuid("fiscal_period_id").notNull(),
+    carryingAmount: numeric("carrying_amount", { precision: 19, scale: 4 }).notNull(),
+    recoverableAmount: numeric("recoverable_amount", { precision: 19, scale: 4 }).notNull(),
+    impairmentAmount: numeric("impairment_amount", { precision: 19, scale: 4 }).notNull(),
+    currencyCode: varchar("currency_code", { length: 3 }).notNull(),
+    status: text("status").notNull().default("DRAFT"),
+    description: text("description"),
+    descriptionAr: text("description_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_asset_impairments_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_asset_impairments_tenant_no").on(table.tenantId, table.impairmentNo),
+    index("ix_asset_impairments_tenant_status").on(table.tenantId, table.status),
+  ],
+);
+
+/** PHASE-054 (W-67 — T-01, migration 0151; D-13/R-05): the equity share
+ * movements — the IAS 33 weighted-average register (tenant-entered with
+ * source evidence). Evidence discipline: no DELETE. */
+export const equityShareMovements = pgTable(
+  "equity_share_movements",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    movementNo: text("movement_no").notNull(),
+    movementDate: date("movement_date").notNull(),
+    movementKind: text("movement_kind").notNull(),
+    quantity: numeric("quantity", { precision: 19, scale: 4 }).notNull(),
+    consideration: numeric("consideration", { precision: 19, scale: 4 }),
+    currencyCode: varchar("currency_code", { length: 3 }).notNull(),
+    sourceRef: text("source_ref").notNull(),
+    description: text("description"),
+    descriptionAr: text("description_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_equity_share_movements_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_equity_share_movements_tenant_no").on(table.tenantId, table.movementNo),
+    index("ix_equity_share_movements_tenant_date").on(table.tenantId, table.movementDate),
+  ],
+);

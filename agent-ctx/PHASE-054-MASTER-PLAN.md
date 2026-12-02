@@ -440,20 +440,24 @@ any amendment only by the owner's dated dispatch).
 
 ## 2. Migration inventory (the honest slots — journal ends at `0146`, idx 145; the fingerprint declared by design)
 
+**[THE F1 DATED CORRECTION, 2026-12-02 — recorded at the W-67 implementation, before the first push of the slot's code: this section's original letter declared FIVE slots (0147–0151) with the `tax` category widening riding 0149 and the grants riding inside the five. The honest implementation follows the 053 W-52 precedent's own shape: the data-only grants block is its OWN slot (the 0098/0103/0108/0116/0122/0130/0142 pattern — **SIX slots 0147–0152**), and the `tax` notifications category widening lands at W-71 WITH its writer as its own in-flight additive slot (the same-increment law — the 0118/0123/0131/0143 precedent; the 0149 row's original letter violated that law by separating the widening from its writer). The D-03 count is pinned at the wave: FOURTEEN keys (the doc §4's eleven families carry the matrix conventions' splits to fourteen — the honest count, disclosed inside the 0152 grants block itself). No other letter changes.]**
+
 | Slot | File | The delivery |
 |---|---|---|
 | 0147 | `0147_tax_provisions.sql` | `tax_provision_runs` + `tax_provision_lines` + `tax_declarations` (+ the kind CHECK family CIT/ZAKAT/WHT/EXCISE/STAMP + the INV-039 status ladder floor) |
 | 0148 | `0148_withholding_excise_stamp.sql` | `withholding_tax_rules` + `withholding_certificates` + `excise_positions` + `stamp_duty_registers` |
-| 0149 | `0149_tax_calendar.sql` | `tax_calendar` + `tax_obligations` + **the `tax` notifications category widening (the 22nd member, union 21 → 22 — WITH the writer, the same-increment law)** |
+| 0149 | `0149_tax_calendar.sql` | `tax_calendar` + `tax_obligations` (the `tax` notifications category widening lands at W-71 WITH the reminder writer — the same-increment law, the 0143 precedent's own in-flight slot) |
 | 0150 | `0150_zatca_phase2.sql` | `zatca_certificates` + `zatca_submissions` + `eta_submissions` (+ the PIH/ICV hardening keys) |
 | 0151 | `0151_intangibles_eps.sql` | the INTANGIBLE class family on `asset_categories`/`assets` (the class column + the finite/indefinite flag + the impairment stub) + `asset_impairments` + `equity_share_movements` |
+| 0152 | `0152_tax_grants.sql` | **THE DATA-ONLY GRANTS BLOCK** (the 0142 §5 pattern): the FOURTEEN `tax.*` permission keys + the SIX feature flags on business+enterprise at the declared neutral zero |
 
-The fingerprint at W-67's close: **the chain 146 → 151 · the catalog 386 →
-400 · the RLS registry 382 → 396 · the drift 380 → the D-03 pinned count
-(391 + the honest additions) · the flags +6 · ROUTE_PERMISSIONS 1,333 + the
-wave's route count** — every slot in the journal + the Drizzle mirror +
-`migrations.ts/spec` + the A-suite, the chain from zero re-proven TWICE at
-the wave's exit.
+The fingerprint at W-67's close: **the chain 146 → 152 · the catalog 386 → 400 · the RLS
+registry 382 → 396 · the drift 380 → 394 (the +14 keys, D-03's pinned count —
+zero-drift from the first increment, both sides together) · the flags +6 ·
+ROUTE_PERMISSIONS 1,333 unchanged (keys-seed-first — the routes land with the
+service waves)** — every slot in the journal + the Drizzle mirror +
+`migrations.ts/spec` + the A-suite, the chain from zero re-proven TWICE at the
+wave's exit.
 
 ## 3. Task waves (the canon T-01…T-17 + the scope additions; the wave numbering — the 053 succession W-52…W-66 → **W-67…W-81**)
 

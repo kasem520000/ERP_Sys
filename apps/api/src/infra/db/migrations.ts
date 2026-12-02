@@ -885,6 +885,58 @@ export const MIGRATIONS: readonly string[] = [
   // voucher reads feed the elimination readiness — zero cross-tenant
   // writes).
   "0146_closing_checklists",
+  // PHASE-054 (W-67 — T-01, X-01/X-06/X-07): the CIT provisions + the
+  // non-VAT declarations (the jurisdiction rate profiles with the
+  // rate-honesty floor — the worksheet mode refusing to post an
+  // unverified profile (REQUIRES_VERIFICATION honored, zero fabricated
+  // rates); the GL-derived base lines over the posting engine's own
+  // reads; the declaration family CIT/ZAKAT/WHT/EXCISE/STAMP with the
+  // filing workflow prepare → verify → file → archive and INV-039's
+  // immutability once filed).
+  "0147_tax_provisions",
+  // PHASE-054 (W-67 — T-01, X-03/X-04/X-05): the WHT rules + certificates
+  // (the rule-matched deduction at invoice posting — the most-specific
+  // rule wins, G-72's payable liability always balancing the deducted
+  // amounts) + the excise positions + the stamp duty registers (the
+  // ad-valorem/fixed XOR shape) — both feeding their declarations.
+  "0148_withholding_excise_stamp",
+  // PHASE-054 (W-67 — T-01, X-11/G-08): the tax calendar (the
+  // jurisdiction-aware obligation definitions — returns/renewals/
+  // instalments with the due rules + the reminder leads) + the
+  // obligation events (the materialized tracker with the completion
+  // state per obligation + the filed-declaration link); the `tax`
+  // notifications category lands at W-71 WITH its writer (the
+  // same-increment law — the 0118/0123/0131/0143 precedent).
+  "0149_tax_calendar",
+  // PHASE-054 (W-67 — T-01, X-08/X-09): the ZATCA Phase-2 registers —
+  // the CSID certificates (the EIAS enrollment/renewal/status lifecycle,
+  // the secrets-managed key reference, never a column) + the
+  // clearance/reporting submissions (the Phase-1 PIH/ICV stamps, the
+  // UBL artifact, the structured rejection + the resubmission chain,
+  // the one-live-submission hardening + the idempotent counter key) +
+  // the Egypt ETA mirror (the provider swap; the GATE discipline —
+  // the stub refuses live submission until verification, DR-003).
+  "0150_zatca_phase2",
+  // PHASE-054 (W-67 — T-01, L1-22/R-05 — the v3.1/CR-46 + v3.2/CR-50
+  // additions): the INTANGIBLE class family on asset_categories (the
+  // class TANGIBLE|INTANGIBLE + the finite/indefinite-life flag —
+  // indefinite = no amortization, impairment-tested only) + the
+  // impairment interface stub (the PHASE-066 L2-13 landing's write
+  // path; the testing itself NOT this phase's scope) + the equity
+  // share movements register (the IAS 33 weighted-average read —
+  // tenant-entered with source evidence, never a seed).
+  "0151_intangibles_eps",
+  // PHASE-054 (W-67 — T-01, D-03/D-04 — the 0142 §5 pattern): the
+  // data-only grants block — the FOURTEEN tax.* permission keys (the
+  // drift 380 → 394, zero-drift from the first increment — the honest
+  // count: the doc §4's eleven families carry the matrix conventions'
+  // view/run + view/file + view/manage splits to fourteen keys) + the
+  // SIX feature flags on business+enterprise at the declared neutral
+  // zero (tax.corporate · tax.withholding · tax.calendar ·
+  // tax.audit_file · tax.zatca_phase2 · tax.eta — the underscore
+  // shape, the F1 law's own 0142 ic_trade precedent class); ZERO
+  // table delta; ROUTE_PERMISSIONS 1,333 unchanged (keys-seed-first).
+  "0152_tax_grants",
 ];
 
 /**

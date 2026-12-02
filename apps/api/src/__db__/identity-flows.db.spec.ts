@@ -226,7 +226,14 @@ describe("seeds (acceptance 9)", () => {
     // + 14 PHASE-053 W-52 keys (0142 seed §1, matrix §3.1/§3.4 — the
     // owner's approval dispatch §1a ruling (ب): the accounting six +
     // the treasury eight; the drift CLI agrees: matrix 380 = seed 380).
-    expect(result.rows[0]?.n).toBe(380);
+    // + 14 PHASE-054 W-67 keys (0152 seed §1, matrix §3.7 — the launch
+    // dispatch §1a; the honest count: the doc §4's eleven families
+    // carry the matrix conventions' view/run + view/file + view/manage
+    // splits to fourteen — the provisions pair · the declarations pair
+    // · the WHT · the excise · the stamp · the calendar pair · the
+    // audit-file export · the TP view · the ZATCA pair · the ETA; the
+    // drift CLI agrees: matrix 394 = seed 394).
+    expect(result.rows[0]?.n).toBe(394);
   });
 
   it("nine system templates with template grants; owner carries identity keys", async () => {

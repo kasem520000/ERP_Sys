@@ -165,7 +165,7 @@ permissions cannot be granted to `viewer`-derived templates).
 | `items.price_lists.manage` | Price lists and discounts / إدارة قوائم الأسعار والخصومات | owner (sales with limits) | tenant | no (audited) |
 | `items.import.run` | Bulk import (partners/items) with preview / استيراد جماعي | accountant, owner | tenant | no (preview-gated) |
 
-### 3.7 `tax` (PHASE-009; e-invoicing PHASE-023)
+### 3.7 `tax` (PHASE-009; e-invoicing PHASE-023) <!-- PHASE-054 W-67 (2026-12-02 — the launch dispatch §1a; CR-24): the FOURTEEN compliance keys appended below (the honest count — the phase doc §4's eleven families carry the matrix conventions' view/run + view/file + view/manage splits to fourteen); 380 → 394 across §3.7 with the 0152 seed, both sides together -->
 
 | Permission | Description EN / AR | Minimal roles | Scope | Risky |
 |------------|---------------------|---------------|-------|-------|
@@ -175,6 +175,17 @@ permissions cannot be granted to `viewer`-derived templates).
 | `tax.returns.mark_filed` | Mark return as filed by the human accountant / تعليم الإقرار كمُقدَّم | owner | tenant | **yes** (audited; platform never files) |
 | `tax.einvoicing.manage` | Enroll devices/certificates, monitor submissions / إدارة الفوترة الإلكترونية | owner | tenant | **yes** (certificate handling per [SECRETS_MANAGEMENT.md](SECRETS_MANAGEMENT.md) §6) |
 | `tax.einvoicing.devices.manage` | Manage ZATCA EIAS devices and view their chain status (PHASE-037 — registration stays the NOT_REGISTERED placeholder until PHASE-054) / إدارة أجهزة الفوترة الإلكترونية وعرض حالة السلسلة | accountant, owner | tenant | no (audited; registration writes are Phase-2) |
+| `tax.provisions.view` / `.run` | CIT provision runs — the jurisdiction profiles with the rate-honesty floor (the worksheet mode refusing to post an unverified profile), G-71's balanced accrual journals (PHASE-054 X-01) / دورات احتياطي ضريبة أرباح الشركات: الملفات ووضع ورقة العمل قبل التحقق | `.view` accountant, owner; `.run` owner | tenant | `.run` **yes** (G-71 journal; audited) |
+| `tax.declarations.view` / `.file` | The non-VAT declarations (CIT/ZAKAT/WHT/EXCISE/STAMP) with the filing workflow and INV-039's immutability once filed (PHASE-054 X-06/X-07) / الإقرارات غير المتعلقة بالقيمة المضافة ودورة إيداعها | `.view` accountant, owner; `.file` owner | tenant | `.file` **yes** (audited; the platform records, humans file) |
+| `tax.withholding.manage` | The WHT rules and certificates — the rule-matched deduction at posting, G-72's payable balance (PHASE-054 X-03) / قواعد الاستقطاع وشهاداته | accountant, owner | tenant | no (audited) |
+| `tax.excise.manage` | The excise positions register feeding the excise declarations (PHASE-054 X-04) / مراكز الضريبة الانتقائية | accountant, owner | tenant | no |
+| `tax.stamp.manage` | The stamp duty registers feeding the stamp declarations (PHASE-054 X-05) / سجلات رسوم الدمغة | accountant, owner | tenant | no |
+| `tax.calendar.view` / `.manage` | The tax calendar and the obligation tracker — the upcoming dues and the completion states (PHASE-054 X-11/G-08) / تقويم الضرائب ومتتبع الالتزامات | `.view` accountant, owner; `.manage` accountant, owner | tenant | no |
+| `tax.audit_file.export` | The SAF-T-style audit file export wizard (PHASE-054 X-12) / معالج تصدير ملف التدقيق | accountant, owner | tenant | no (audited export) |
+| `tax.transfer_pricing.view` | The transfer-pricing disclosure extracts — the related-party transaction extracts (PHASE-054 X-13) / مستخرجات تسعير التحويل | accountant, owner | tenant | no |
+| `tax.zatca.manage` | The ZATCA Phase-2 CSID certificates — the EIAS enrollment/renewal/status lifecycle (PHASE-054 X-08) / شهادات CSID ودورة حياتها | owner | tenant | **yes** (certificate handling per [SECRETS_MANAGEMENT.md](SECRETS_MANAGEMENT.md) §6) |
+| `tax.zatca.submit` | Submit the standard invoices on the ZATCA clearance/reporting pipeline — the rejection triage and resubmission (PHASE-054 X-08) / إرسال الفواتير عبر مسار المخالصة والإبلاغ | owner | tenant | **yes** (authority-facing; audited) |
+| `tax.eta.manage` | The Egypt ETA adapter surface — the documented stub refusing live submission until verification (PHASE-054 X-09, DR-003) / واجهة هيئة الضرائب المصرية | owner | tenant | **yes** (certificate handling; the GATE discipline) |
 
 ### 3.8 `reporting`, `files`, `audit`, `configuration`, `industry`, `sync`, `crm`, `manufacturing`, `distribution`, `pos` (PHASE-016; distribution in PHASE-017; manufacturing keys completed in PHASE-018)
 

@@ -100,6 +100,10 @@ const SEED_PATHS = [
   // §3.1/§3.4, 366 → 380) — the same lesson carried forward (the
   // spec's copy extends in the SAME change).
   join(process.cwd(), "migrations", "0142_treasury_grants.sql"), // PHASE-053 the fourteen depth keys (366 → 380)
+  // PHASE-054 (CR-24, W-67): 0152 seeds the fourteen compliance keys and
+  // joins both lists together (matrix §3.7, 380 → 394) — the 0086/0092
+  // lesson carried: the spec's copy extends in the SAME change.
+  join(process.cwd(), "migrations", "0152_tax_grants.sql"), // PHASE-054 the fourteen compliance keys (380 → 394)
 ] as const;
 
 const matrixMarkdown = readFileSync(MATRIX_PATH, "utf8");

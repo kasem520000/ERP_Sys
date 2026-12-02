@@ -269,6 +269,10 @@ const PERMISSION_SEED_MIGRATIONS: readonly string[] = [
   // existing treasury.fx_revaluation.run precedent's own class); the
   // viewer the two pure-read keys (segments.view + position.view).
   "apps/api/migrations/0142_treasury_grants.sql",
+  // PHASE-054 (CR-24, W-67): the fourteen compliance keys (matrix §3.7,
+  // 380 → 394) — the 0086/0092 lesson carried: the CLI's copy extends in
+  // the SAME change.
+  "apps/api/migrations/0152_tax_grants.sql",
 ];
 
 export async function main(): Promise<void> {
