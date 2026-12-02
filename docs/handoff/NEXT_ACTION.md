@@ -1,35 +1,66 @@
 # Next Action
 
-> **Status:** LIVING DOCUMENT — updated at every phase completion · **Updated:** 2026-12-04 (PHASE-053 W-63 THE WEB PLANE CLOSED — the D-18 screens delivered in four steps, `826e5b0` + `27dcd3e` + `2c47852`: the closing checklist console · the dimensions admin + the INV-038 config surface · the netting UI (the open-items read + the pairs builder + the lifecycle) · the intercompany board (the counterparty inbox + the clearance statement) · the statements board (THE SEGMENT PICKER + THE BOOK PICKER over the P&L/cash-flow/compare) · the forecasts (THE FREEZE + THE VARIANCE) · the position drill-down · the guarantees with the sweep · the vault registers; acceptance #8's surface arms GREEN — i18n 8,035 = 8,035 BY BOTH COUNTS, the specs 44/44, the 12 NAV rows on the W-52-seeded keys, the drift 380 = 380; the evidence `audit-evidence/phase053-w63/`)
+> **Status:** LIVING DOCUMENT — updated at every phase completion · **Updated:** 2026-12-04 (PHASE-053 W-64 THE REPORTS CLOSED — the eight depth contracts delivered in one implementation increment, `2d4fb87`: `accounting.segment-pnl` · `accounting.cash-flow-indirect` · `accounting.fx-revaluation` · `accounting.dimension-analysis` · `treasury.cash-flow-forecast` · `treasury.cash-position` · `treasury.guarantees-register` · `treasury.netting-statement` — registry 128 → 136 ALL PIN SITES TOGETHER over the engines' own reads (zero parallel computation); acceptance #9's REPORTS arms GREEN — the depth-reports DB spec 10/10 over real PG16 (the three block-on-fail ties: cashflow-inv019-tie · fx-g68-zero-sum · netting-g69-zero-sum; the deny paths one per contract), drift 380 = 380 (the six §12 keys are the 0142 seed's own), i18n 8,035 = 8,035 + mobile 371, ROUTE_PERMISSIONS 1,333 (zero route-bearing changes); the evidence `audit-evidence/phase053-w64/`)
 
 ## The single next action
 
-**PHASE-053 W-64 — THE REPORTS (T-15, orchestrator)** opens on the
-W-63 closure head (the owner's standing orders carried: «عند
-الانتهاء من أي خطوة ادفعها إلى المستودع» — every completed step
-pushed at its own commit — and «تسليم لا قبول»): **THE EIGHT REPORT
-CONTRACTS (registry 128 → 136, ALL PIN SITES TOGETHER — the 051
-D-15 pattern)** — `accounting.segment-pnl` ·
-`accounting.cash-flow-indirect` · `accounting.fx-revaluation` ·
-`accounting.dimension-analysis` · `treasury.cash-flow-forecast` ·
-`treasury.cash-position` · `treasury.guarantees-register` ·
-`treasury.netting-statement`: **the registry + the index + the
-services locator + the wiring + the fixtures + REPORT_CATALOG's rows
-in ONE increment** — the queries services over the engines' own
-reads (zero parallel computation: the segment statements' own
-windows · the revaluation runs' own lines · the dimension engine's
-own stamping · the forecast documents' own buckets/variance · the
-position service's own faces · the guarantees register's own rows ·
-the netting subledger's own applications) + the DB specs in the same
-increments (the reports specs join the standing families).
+**PHASE-053 W-65 — THE PROOF PACK (T-16's golden share, orchestrator)**
+opens on the W-64 closure head (the owner's standing orders carried:
+«عند الانتهاء من أي خطوة ادفعها إلى المستودع» — every completed
+step pushed at its own commit — and «تسليم لا قبول»): **THE
+G-68/G-69/G-70 GOLDENS with the MANDATORY FAILURE PACKS** (the
+048-W14/049-W22/050-W31/051-W41/052-W50 pattern) + **the INV-038
+immutability-of-posting RED/GREEN pair** (the dimension completeness
+at posting — the service floor's typed refusal naming the missing
+dimension BY PATH + the store guard's no-op stamps + the very same
+paths GREEN on the compliant shape) + **the RLS matrix A1–A10 over
+the new tables (including the cross-tenant IC attack)** + **the
+OA-06 EXPLAIN budgets on `journal_lines`** (the hottest table —
+the dimension indexes' plans on seeded volumes).
 
-The declared follow-ups carried at the wave map: the proof pack W-65
-(the G-68/G-69/G-70 goldens with the MANDATORY failure packs + the
-INV-038 RED/GREEN pair + the RLS matrix A1–A10 over the new tables +
-the OA-06 EXPLAIN budgets on journal_lines) · the docs + gates +
-closure W-66 (the canon rows + the ID_LEDGER flip + the completion
-report + the archive `ERP_PLATFORM_PHASE053.zip` + the tag
+The declared follow-up carried at the wave map: the docs + gates +
+closure W-66 (the canon rows in the ID_LEDGER's reserved wordings
+G-68…G-70 + the note · INV-038 · the canon doc updates + the decision
+records DR-053-01/02 + the ID_LEDGER flip + the completion report +
+the triple flip + the archive `ERP_PLATFORM_PHASE053.zip` + the tag
 `phase/053`).
+
+**Exit:** acceptance #9's proof arms green — **#1…#9 ALL GREEN**
+(only #10, the W-66 closure, remains).
+
+## Post-PHASE-053-W-64 context for the next author (2026-12-04)
+
+- **The reports' read law** (W-64's declared semantics): every depth
+  contract's `run` composes the ENGINES' OWN READS — the W-55 segment
+  machinery (via the locator's `segmentStatements`), the dimension
+  engine's stamping fold (HOT through the dedicated columns, BAG
+  through the jsonb bag at the definition's own code — the count +
+  base Σ computed INSIDE the SQL), the W-54 fx runs register's own
+  lines, the W-59 forecast + position services, the W-60 guarantees
+  register, the W-56 netting applications — zero parallel
+  computation anywhere; the three block-on-fail ties
+  (`cashflow-inv019-tie` · `fx-g68-zero-sum` · `netting-g69-zero-sum`)
+  compute INSIDE the run and block the export on a difference.
+- **The §12 key-reuse law for reports**: the eight contracts ride the
+  modules' OWN route keys (the six-key set at
+  `reporting.module.ts` KNOWN_PERMISSION_KEYS — the boot-time
+  validation enforces it; the same six at the unit spec's catalog, the
+  consolidation spec's catalog, and the __db__ fixtures' full-grant
+  set — ALL FIVE sites widened together in the wave's ONE increment).
+- **The stamped-LINES counting law**: the dimension-analysis fold
+  counts STAMPED LINES, not entries (a two-line entry carries the
+  stamp on both lines) — the counting law is documented at the spec's
+  arm.
+- **The su-client visibility law** (the W-64 catch): a raw su client
+  CANNOT see the still-open tenant transaction's uncommitted rows —
+  world seeding that needs the periods reads them through the
+  engine's own `findPeriodForDate` ON the ambient transaction (the
+  W-54 spec commits its withTenant first, then reads).
+- **The route family standing**: ROUTE_PERMISSIONS 1,333 +
+  SESSION_ROUTES 31 (zero route-bearing changes at W-64 — the
+  contracts ride the W-53…W-62 routes' own keys); drift 380 = 380;
+  the chain 146 untouched since W-62; the DB roster 344 standing
+  (W-62's 343 + the depth-reports spec).
 
 ## Post-PHASE-053-W-63 context for the next author (2026-12-04)
 

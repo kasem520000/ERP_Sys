@@ -3373,6 +3373,60 @@ specs). NEXT: W-64 — the reports (T-15: the EIGHT contracts,
 registry 128 → 136, ALL PIN SITES TOGETHER). NOT production
 approval — تسليم لا قبول.]**
 
+**[Dated 2026-12-04 (PHASE-053 W-64 THE REPORTS — T-15 delivered in
+one implementation increment under the standing order «عند
+الانتهاء من أي خطوة ادفعها إلى المستودع»: the step's push
+`2d4fb87` — the EIGHT depth contracts (registry 128 → 136, ALL PIN
+SITES TOGETHER — the 051 D-15 pattern verbatim):
+`accounting.segment-pnl` (the W-55 machinery's own windows over the
+segment's stamped lines, the dual-book clause absent = IFRS the
+ruling (د)) · `accounting.cash-flow-indirect` (the indirect method
+over the same slice, the `cashflow-inv019-tie` BLOCK-ON-FAIL) ·
+`accounting.fx-revaluation` (the W-54 runs register with the runs'
+own lines, the `fx-g68-zero-sum` tie) ·
+`accounting.dimension-analysis` (the dimension engine's own
+stamping folded per registered value — the count + base Σ INSIDE
+the SQL) · `treasury.cash-flow-forecast` (the W-59 assembly's own
+buckets + the FINAL snapshot variance) · `treasury.cash-position`
+(the W-59 position fold's own faces) ·
+`treasury.guarantees-register` (the W-60 register's own rows — a
+read, never the sweep act) · `treasury.netting-statement` (the W-56
+register's own applications + the G-69 header figures, the
+`netting-g69-zero-sum` tie); the pin sites together (the registry
+index + the services locator + the wiring + the fixtures +
+REPORT_CATALOG's rows + the nine standing pins 128 → 136 + the
+module's boot-time known-permission set + ReportParams' four
+additive params) — **acceptance #9's REPORTS ARMS GREEN**: the
+depth-reports DB spec 10/10 over real PG16 through the REAL
+RunService on a dedicated tenant (the engine-verbatim figures
+re-checked, the three block-on-fail ties PASS, the deny paths one
+per contract, the registry 136 + the eight ids — the DB roster
+343 → 344) + the catalog↔registry reconciliation (the wiring
+spec's live-keys pin + the boot-time validation + docs:validate
+34/34) + the discipline gates standing (drift 380 = 380 with
+zero new keys — the six §12 keys are the 0142 W-52 seed's own ·
+AR/EN parity 8,035 = 8,035 + mobile 371 = 371 · ROUTE_PERMISSIONS
+1,333 + SESSION_ROUTES 31 — zero route-bearing changes); the exit
+battery: typecheck 8/8 · lint 8/8 · depcruise clean (2,443 ·
+18,317) · THE EIGHT standing isolates standalone FIRST (8 · 42 ·
+0) · the accounting family 18 files · 181 tests · 0 failed · the
+reporting family + the three pin-flipped registers 21 files · 157
+GREEN · the api unit battery 1,250/1,250 · the chain 146 untouched
+(zero migrations) — the evidence envelope
+audit-evidence/phase053-w64/ with the honest disclosures (the
+thirteenth environment reset recovered — the remote verified at
+the W-63 head, the tree reconciled, the previous session's in-flight
+W-64 working set recovered intact; the WIP's three spec bugs
+caught at the first run — the su-client period fetch blind to the
+open transaction, the FK's real-partner demand, the uuid pair key;
+the line-count expectation corrected to the stamped-LINES law; the
+module-level known-permission set caught by the app-boot spec).
+NEXT: W-65 — the proof pack (T-16's golden share: the G-68/G-69/G-70
+goldens with the MANDATORY failure packs + the INV-038 RED/GREEN
+pair + the RLS matrix A1–A10 over the new tables + the OA-06 EXPLAIN
+budgets on journal_lines) — #9's proof arms, then #1…#9 ALL GREEN.
+NOT production approval — تسليم لا قبول.]**
+
 ### PHASE-052 — Workflow & Approvals Engine (OPENED AT PLAN 2026-11-27 — the owner's review-framework law: the ledger opens with the plan and closes with the closure; every criterion carries its ARMS and its WAVES; the master plan `agent-ctx/PHASE-052-MASTER-PLAN.md` §3/§4 is the binding division; the launch dispatch's standing orders carried verbatim — «عند الانتهاء من أي خطوة ادفعها إلى المستودع» · «تسليم لا قبول»; the 051 completion report §5 handoff is the declared base — the change orders (048) and the duty drawback claims (051) the FIRST documents to bind multi-step chains; the reservations G-67 · INV-037 — NO BR reservation this phase — لا كتابة خارجها)
 
 1. **Migrations 0127–0130 (the honest slots — the phase doc's 0090…0093
