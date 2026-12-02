@@ -1,32 +1,81 @@
 # Next Action
 
-> **Status:** LIVING DOCUMENT — updated at every phase completion · **Updated:** 2026-12-04 (PHASE-053 W-64 THE REPORTS CLOSED — the eight depth contracts delivered in one implementation increment, `2d4fb87`: `accounting.segment-pnl` · `accounting.cash-flow-indirect` · `accounting.fx-revaluation` · `accounting.dimension-analysis` · `treasury.cash-flow-forecast` · `treasury.cash-position` · `treasury.guarantees-register` · `treasury.netting-statement` — registry 128 → 136 ALL PIN SITES TOGETHER over the engines' own reads (zero parallel computation); acceptance #9's REPORTS arms GREEN — the depth-reports DB spec 10/10 over real PG16 (the three block-on-fail ties: cashflow-inv019-tie · fx-g68-zero-sum · netting-g69-zero-sum; the deny paths one per contract), drift 380 = 380 (the six §12 keys are the 0142 seed's own), i18n 8,035 = 8,035 + mobile 371, ROUTE_PERMISSIONS 1,333 (zero route-bearing changes); the evidence `audit-evidence/phase053-w64/`)
+> **Status:** LIVING DOCUMENT — updated at every phase completion · **Updated:** 2026-12-04 (PHASE-053 W-65 THE PROOF PACK CLOSED — three steps, `051f12c` + `3923a9f` + `fc9459e`: the goldens (the G-68/G-69/G-70 golden transcripts + the MANDATORY failure packs + the INV-038 RED/GREEN pair, 6/6) · the RLS matrix (the A1–A10 attack matrix over the twenty-six 053 family tables + the dedicated cross-tenant IC attack, 11/11) · the OA-06 EXPLAIN budgets (the four hot-slot dimension indexes on journal_lines EXPLAIN-verified on seeded volumes, 5/5) — acceptance #9's proof arms GREEN — **#1…#9 ALL GREEN** (only #10, the W-66 closure, remains); the evidence `audit-evidence/phase053-w65/`)
 
 ## The single next action
 
-**PHASE-053 W-65 — THE PROOF PACK (T-16's golden share, orchestrator)**
-opens on the W-64 closure head (the owner's standing orders carried:
+**PHASE-053 W-66 — DOCS + GATES + CLOSURE (T-16 + T-17,
+orchestrator — the master plan §3's closure wave)** opens on
+the W-65 closure head (the owner's standing orders carried:
 «عند الانتهاء من أي خطوة ادفعها إلى المستودع» — every completed
-step pushed at its own commit — and «تسليم لا قبول»): **THE
-G-68/G-69/G-70 GOLDENS with the MANDATORY FAILURE PACKS** (the
-048-W14/049-W22/050-W31/051-W41/052-W50 pattern) + **the INV-038
-immutability-of-posting RED/GREEN pair** (the dimension completeness
-at posting — the service floor's typed refusal naming the missing
-dimension BY PATH + the store guard's no-op stamps + the very same
-paths GREEN on the compliant shape) + **the RLS matrix A1–A10 over
-the new tables (including the cross-tenant IC attack)** + **the
-OA-06 EXPLAIN budgets on `journal_lines`** (the hottest table —
-the dimension indexes' plans on seeded volumes).
+step pushed at its own commit — and «تسليم لا قبول»):
 
-The declared follow-up carried at the wave map: the docs + gates +
-closure W-66 (the canon rows in the ID_LEDGER's reserved wordings
-G-68…G-70 + the note · INV-038 · the canon doc updates + the decision
-records DR-053-01/02 + the ID_LEDGER flip + the completion report +
-the triple flip + the archive `ERP_PLATFORM_PHASE053.zip` + the tag
-`phase/053`).
+1. **THE CANON ROWS in the ID_LEDGER's reserved wordings —
+   لا كتابة خارجها**: JOURNAL_RULES **G-68…G-70 + the note** (the
+   revaluation balancing + the auto-reversal pair · the netting
+   zero-sum on both sides · the IC pairing mirrored and
+   sign-inverted with zero cross-tenant writes) ·
+   ACCOUNTING_INVARIANTS **INV-038** (the dimension completeness at
+   posting — the RED/GREEN pair's own wording) + the canon doc
+   updates (ACCOUNTING_ENGINE_SPEC · CHART_OF_ACCOUNTS (the IC AP/IC
+   AR guidance + the in-transit clearing purpose) · PERIOD_CLOSING
+   (the checklist) · RECONCILIATION (the netting + the card
+   surfaces) · ENTITY_CATALOG · REPORT_CATALOG · FEATURE_CATALOG ·
+   NAVIGATION_MODEL) + the decision records (DR-053-01 the
+   trigger-registry widening · DR-053-02 the dual-book book-tag
+   shape);
+2. **THE ID_LEDGER FLIP** (atomic with the canon rows — implemented
+   **G 70 · INV 38**; the checker's self-test probe (7)'s NINTH
+   move → **G-71/PHASE-054, claimant PHASE-056** — verified against
+   the tool at the flip, the W-15 precedent);
+3. **THE COMPLETION REPORT** (`reports/PHASE-053-COMPLETION.md` — the
+   cumulative wave ledger with every commit, the ten criteria
+   CLOSED, the battery scope map + the FULL unit-package table + the
+   EXPLAIN budget table + the dimension configuration guide + the
+   open-items log transferred explicitly);
+4. **THE TRIPLE FLIP** (the phase doc header → COMPLETE — DELIVERED ·
+   the IMPLEMENTATION_STATUS row → COMPLETE + the dated closure
+   header · this NEXT_ACTION) + **THE FULL DB SWEEP at the final
+   head** (the isolates first — the EIGHTH standing from W-60; the
+   amended ceiling law) + **THE ARCHIVE
+   `ERP_PLATFORM_PHASE053.zip` EXACTLY AS DECLARED (§5 — the
+   archive-form acknowledgment executed: FLAT, the commit-hash first
+   entry, additive-only, excluding the NINETEEN standing zips) +
+   **THE TAG `phase/053`** (DELIVERY, never acceptance — the §1a (a)
+   ruling).
 
-**Exit:** acceptance #9's proof arms green — **#1…#9 ALL GREEN**
-(only #10, the W-66 closure, remains).
+**Exit:** acceptance #10 green; the phase closed at the delivery
+head.
+
+## Post-PHASE-053-W-65 context for the next author (2026-12-04)
+
+- **The proof pack's own laws** (W-65's declared semantics): the G-68
+  fold's journal balances BY CONSTRUCTION (every per-account leg its
+  own counterpart) — the FX_RUN_G68_REFUSED floor fires only on a
+  sub-4dp rounding divergence, which the 0134 storage CHECK
+  (`numeric(19,4)` CHECK `("unrealized_base" > 0)`) makes
+  unreachable through data (the live 23514 proof) — the defense in
+  depth is the honest shape of that failure pack;
+- **The lazy-params law for seeding loops**: a params array built
+  eagerly captures `undefined` FK ids before the loop runs — the
+  RLS matrix's INSERT_BUILDERS resolve lazily (each insert feeding
+  the next), the pattern for any multi-table seed;
+- **The IC counterparty pointer is a root allowance**: the A8
+  composite-FK walk allows FKs into the TENANTS registry itself
+  (both `tenant_id` and the IC design's `counterparty_tenant_id` — a
+  cross-tenant POINTER names a tenant, never tenant data) + the TWO
+  0145-declared single-column exceptions (card_charge_splits →
+  bank_statement_lines + → expenses);
+- **The su-client visibility law stands** (the W-64 catch, honored
+  this wave after catching it at the goldens' first run): world
+  seeding that needs the periods reads them through the engine's
+  own `findPeriodForDate` ON the ambient transaction;
+- **The constants standing at W-66's opening**: the DB roster 347
+  (W-62's 343 + W-64's depth-reports + W-65's three proof specs) ·
+  the accounting family 21 files · 203 tests · the api unit battery
+  1,250 · i18n 8,035 + mobile 371 · drift 380 = 380 ·
+  ROUTE_PERMISSIONS 1,333 + SESSION_ROUTES 31 · the chain 146 · the
+  report registry 136 · depcruise 2,446 · 18,360.
 
 ## Post-PHASE-053-W-64 context for the next author (2026-12-04)
 

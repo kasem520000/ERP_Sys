@@ -3427,6 +3427,60 @@ pair + the RLS matrix A1–A10 over the new tables + the OA-06 EXPLAIN
 budgets on journal_lines) — #9's proof arms, then #1…#9 ALL GREEN.
 NOT production approval — تسليم لا قبول.]**
 
+**[Dated 2026-12-04 (PHASE-053 W-65 THE PROOF PACK — T-16's golden
+share delivered in three steps under the standing order «عند
+الانتهاء من أي خطوة ادفعها إلى المستودع»: step 1 `051f12c` THE
+GOLDENS (`depth-goldens.db.spec` 6/6 — the G-68/G-69/G-70 golden
+transcripts through the REAL engines + the MANDATORY failure packs +
+the INV-038 RED/GREEN pair) · step 2 `3923a9f` THE RLS MATRIX
+(`depth-rls.db.spec` 11/11 — the A1–A10 attack matrix over the
+TWENTY-SIX 053 family tables + THE DEDICATED CROSS-TENANT IC ATTACK,
+G-70's own arm) · step 3 `fc9459e` THE OA-06 EXPLAIN BUDGETS
+(`depth-explain-budgets.db.spec` 5/5 — the four hot-slot dimension
+indexes on journal_lines EXPLAIN-verified on seeded volumes of 72
+entries × 2 lines through the REAL engine, exactly as the 0132
+migration declared) — **acceptance #9's PROOF ARMS GREEN — #1…#9 ALL
+GREEN** (only #10, the W-66 closure, remains): the goldens + the
+failure packs (the fold's refusal floor with the defense-in-depth
+disclosure — the 0134 storage CHECK makes the sub-4dp divergence
+unreachable through data, proven LIVE at 23514 · the default-OFF RED
+arm · the one-sided tamper + the over-application · the cross-tenant
+attack proving ZERO cross-tenant writes) + the INV-038 pair (typed
+BY-PATH refusal with zero residue, the same posting GREEN with the
+stamp) + the RLS matrix (A1 no-GUC · A2 the paired witness · A3
+forged INSERTs with the lazy-builder law · A4 hijacks · A5 DELETEs
+denied · A7 id-probes + the typed finds · A8 the composite-FK law
+with the root allowance covering the IC counterparty pointer + the
+TWO 0145-declared exceptions + the live 23503 inversion probe · A9
+the FK-chain joins with the IC pair's correlation join · A10 UNION
+ALL + the closure CTE) + the EXPLAIN budgets (P1–P4 no seq-scan; the
+BAG the cold path by design, disclosed) — the exit battery: THE EIGHT
+standing isolates 8 · 42 · 0 · the accounting family 21 files · 203
+tests · 0 failed (W-64's 18 · 181 + the three proof specs' 22 — the
+arithmetic EXACT; the DB roster 344 → 347) · the api unit battery
+1,250/1,250 · typecheck 8/8 · lint 8/8 · depcruise clean (2,446 ·
+18,360) · ROUTE_PERMISSIONS 1,333 + SESSION_ROUTES 31 · drift
+380 = 380 · docs:validate 34/34 · id-ledger 0 errors + the self-test
+all-probes OK · i18n 8,035 = 8,035 + mobile 371 = 371 + tokens
+130/130 + derivations 50/50 · manifests 13/13 · capabilities PASS ·
+the shells PASS · the chain 146 untouched — the evidence envelope
+audit-evidence/phase053-w65/ with FOUR HONEST DISCLOSURES (the G-68
+failure-pack redesign — the fold balances BY CONSTRUCTION, the
+tamper posts a balanced journal; the honest floor: the sub-4dp
+divergence at the exported API + the storage-CHECK
+defense-in-depth · the goldens' own catches — the su-client
+visibility law at this spec's own hand, the two-partner pattern, the
+fresh item sets · the RLS matrix's catches — the hash shape, the
+lazy-params law, the source_documents, the card mask, the root
+allowance · the BAG cold-path disclosure). NEXT: W-66 — the docs +
+gates + closure (T-16 + T-17: the canon rows in the ID_LEDGER's
+reserved wordings — JOURNAL_RULES G-68…G-70 + the note ·
+ACCOUNTING_INVARIANTS INV-038 — لا كتابة خارجها · the canon doc
+updates + the decision records DR-053-01/02 + THE ID_LEDGER FLIP
+(implemented G 70 · INV 38) + the completion report + the triple
+flip + the archive `ERP_PLATFORM_PHASE053.zip` + the tag `phase/053`
+— acceptance #10). NOT production approval — تسليم لا قبول.]**
+
 ### PHASE-052 — Workflow & Approvals Engine (OPENED AT PLAN 2026-11-27 — the owner's review-framework law: the ledger opens with the plan and closes with the closure; every criterion carries its ARMS and its WAVES; the master plan `agent-ctx/PHASE-052-MASTER-PLAN.md` §3/§4 is the binding division; the launch dispatch's standing orders carried verbatim — «عند الانتهاء من أي خطوة ادفعها إلى المستودع» · «تسليم لا قبول»; the 051 completion report §5 handoff is the declared base — the change orders (048) and the duty drawback claims (051) the FIRST documents to bind multi-step chains; the reservations G-67 · INV-037 — NO BR reservation this phase — لا كتابة خارجها)
 
 1. **Migrations 0127–0130 (the honest slots — the phase doc's 0090…0093
