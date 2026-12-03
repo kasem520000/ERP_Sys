@@ -18,6 +18,8 @@ import { WorkflowConditionInvalidError, WorkflowInputInvalidError } from "./work
 // widened 4 → 7 — the three treasury documents bind the journal-class
 // PENDING_APPROVAL submit transition (the vocabulary mapping law).
 const deriveEvent = (
+  // PHASE-054 (W-69 — the 0154 widening): the vocabulary carries the
+  // EIGHTH member — the declaration family's filing workflow.
   entity:
     | "manual_journal"
     | "purchase_order"
@@ -25,7 +27,8 @@ const deriveEvent = (
     | "duty_drawback_claim"
     | "fx_revaluation_run"
     | "partner_netting_document"
-    | "intercompany_voucher",
+    | "intercompany_voucher"
+    | "tax_declaration",
 ) =>
   entity === "change_order" || entity === "duty_drawback_claim"
     ? ("SUBMITTED" as const)

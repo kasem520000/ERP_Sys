@@ -282,9 +282,15 @@ export class TaxProvisionService {
     }
     // THE GL-DERIVED FIGURES — the posting engine's own trial-balance
     // read for the period's window (the delivered GL's own surface).
+    // PHASE-054 (W-69, the in-flight refinement disclosed in the wave's
+    // envelope): the statutory CIT basis is the IFRS book EXPLICITLY
+    // (the 053 W-58 ruling (د)'s own convention — the ZAKAT book's
+    // tenant-authored reconciling entries belong to the Zakat basis,
+    // never the statutory CIT base; identical on a ZAKAT-free world).
     const figures = await journal.trialBalances({
       fromDate: period.startDate,
       toDate: period.endDate,
+      book: { kind: "IFRS" },
     });
     const base = buildProvisionBase(
       figures.map((figure) => ({

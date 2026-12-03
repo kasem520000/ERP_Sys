@@ -348,6 +348,12 @@ export async function trialBalances(input: {
    * — project-filtered totals equal the unfiltered slice sums by
    * construction (the same journal_lines rows, sliced). */
   projectId?: string;
+  /** PHASE-054 (W-69 — T-04): the dual-book clause (absent = IFRS, the
+   * default base — the 053 W-58 ruling (د)'s own law extended to the
+   * worksheet's own read): ZAKAT = the base entries + the book's
+   * tenant-authored reconciling entries — the Zakat worksheet's own
+   * basis reads through THIS read, never a parallel aggregation. */
+  book?: BookClause;
 }): Promise<AccountBalanceRow[]> {
   const rows = await tenantTx().execute(sql`
     SELECT a.id AS "accountId", a.code, a.name, a.name_ar AS "nameAr", a.type,
@@ -361,6 +367,7 @@ export async function trialBalances(input: {
         WHERE e.id = l.journal_entry_id
           AND (${input.fromDate ?? null}::date IS NULL OR e.entry_date >= ${input.fromDate ?? null})
           AND (${input.toDate ?? null}::date IS NULL OR e.entry_date <= ${input.toDate ?? null})
+          ${input.book === undefined ? sql`` : bookPredicate(input.book)}
       )
     WHERE a.is_postable
     GROUP BY a.id, a.code, a.name, a.name_ar, a.type

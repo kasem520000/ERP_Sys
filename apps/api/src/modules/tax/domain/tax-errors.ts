@@ -250,3 +250,72 @@ export class TaxProvisionAdjustmentError extends DomainError {
     super("TAX_PROVISION_ADJUSTMENT_INVALID", message);
   }
 }
+
+// -- tax declarations (PHASE-054 W-69 — T-04/T-06, X-06/X-07/INV-039) ---------------
+
+/** The typed not-found (A7: unknown == foreign — identical shape). */
+export class TaxDeclarationNotFoundError extends DomainError {
+  constructor(id: string) {
+    super("TAX_DECLARATION_NOT_FOUND", `tax declaration ${id} does not exist in this tenant`);
+  }
+}
+
+/** The filing ladder's own floor (DRAFT → PREPARED → VERIFIED → FILED → ARCHIVED). */
+export class TaxDeclarationStateError extends DomainError {
+  constructor(details: { declarationId: string; from: string; to: string; reason?: string }) {
+    super(
+      "TAX_DECLARATION_STATE_INVALID",
+      `the declaration ${details.declarationId} cannot move ${details.from} → ${details.to}${details.reason ? ` — ${details.reason}` : ""}`,
+      details,
+    );
+  }
+}
+
+/**
+ * THE INV-039 IMMUTABILITY FLOOR (the service face): once FILED (or
+ * ARCHIVED), a declaration is IMMUTABLE — the DB store-guard WHERE law
+ * is the second floor (the invariant test proves BOTH).
+ */
+export class TaxDeclarationImmutableError extends DomainError {
+  constructor(details: { declarationId: string; status: string }) {
+    super(
+      "TAX_DECLARATION_IMMUTABLE",
+      `the declaration ${details.declarationId} is ${details.status} and immutable (INV-039 — the filed record never changes)`,
+      details,
+    );
+  }
+}
+
+/** The Zakat worksheet's jurisdiction floor (the KSA worksheet — X-06). */
+export class ZakatJurisdictionError extends DomainError {
+  constructor(jurisdiction: string) {
+    super(
+      "ZAKAT_JURISDICTION_INVALID",
+      `the Zakat worksheet is the KSA declaration (X-06) — jurisdiction ${jurisdiction} is out of the worksheet's scope`,
+      { jurisdiction },
+    );
+  }
+}
+
+/** The CIT declaration's run-link law (the CIT⇔run link — 0147's own floor). */
+export class CitRunLinkError extends DomainError {
+  constructor(details: { runId: string; runStatus: string }) {
+    super(
+      "CIT_RUN_LINK_INVALID",
+      `the CIT declaration requires a POSTED provision run — run ${details.runId} is ${details.runStatus}`,
+      details,
+    );
+  }
+}
+
+/** The excise/stamp register shapes' own floors (X-04/X-05). */
+export class ExcisePositionError extends DomainError {
+  constructor(message: string) {
+    super("EXCISE_POSITION_INVALID", message);
+  }
+}
+export class StampRegisterError extends DomainError {
+  constructor(message: string) {
+    super("STAMP_REGISTER_INVALID", message);
+  }
+}

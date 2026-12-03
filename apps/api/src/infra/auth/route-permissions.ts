@@ -1653,6 +1653,101 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/tax/provisions/:id/post",
     permission: "tax.provisions.run",
   },
+  // -- PHASE-054 (W-69 — T-04/T-06, dated 2026-12-03; matrix §3.7): the
+  // declaration family's seventeen routes — the non-VAT declarations
+  // (ZAKAT/CIT/EXCISE/STAMP worksheet + filing workflow prepare → verify
+  // → file → archive through the WorkflowGateway, the 0154 trigger) on
+  // tax.declarations.view/file + the excise positions + the stamp duty
+  // registers feeds on tax.excise.manage/tax.stamp.manage (the
+  // 0152-seeded keys, both sides together; ROUTE_PERMISSIONS 1,339 →
+  // 1,356 (+17), zero new keys — the drift stays 394). INV-039: once
+  // FILED the declaration is immutable (the store-guard WHERE law + the
+  // typed TAX_DECLARATION_IMMUTABLE refusal).
+  {
+    method: "POST",
+    path: "/api/v1/tax/declarations/zakat-worksheet",
+    permission: "tax.declarations.file",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/tax/declarations/cit",
+    permission: "tax.declarations.file",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/tax/declarations/excise",
+    permission: "tax.declarations.file",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/tax/declarations/stamp",
+    permission: "tax.declarations.file",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/tax/declarations",
+    permission: "tax.declarations.view",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/tax/declarations/:id",
+    permission: "tax.declarations.view",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/tax/declarations/:id/prepare",
+    permission: "tax.declarations.file",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/tax/declarations/:id/verify",
+    permission: "tax.declarations.file",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/tax/declarations/:id/reject",
+    permission: "tax.declarations.file",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/tax/declarations/:id/file",
+    permission: "tax.declarations.file",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/tax/declarations/:id/archive",
+    permission: "tax.declarations.file",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/tax/excise/positions",
+    permission: "tax.excise.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/tax/excise/positions",
+    permission: "tax.excise.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/tax/excise/positions/:id/deactivate",
+    permission: "tax.excise.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/tax/stamp/registers",
+    permission: "tax.stamp.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/tax/stamp/registers",
+    permission: "tax.stamp.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/tax/stamp/registers/:id/deactivate",
+    permission: "tax.stamp.manage",
+  },
   // -- PHASE-038 (Blueprint v3.0 · CR-08; matrix §3.16): the procurement
   // sourcing + supplier-collaboration surfaces — the RFQ negotiation loop
   // (H-11/P-01), quotes (P-02), comparison/award with the 3-bid floor

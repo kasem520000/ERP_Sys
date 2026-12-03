@@ -113,6 +113,10 @@ export function submitTransitionStatusFor(
     case "change_order":
     case "duty_drawback_claim":
       return "SUBMITTED";
+    // PHASE-054 (W-69 — T-04, the 0154 widening): the declaration
+    // family's filing ladder — the PREPARED hop is the submit face.
+    case "tax_declaration":
+      return "PENDING_APPROVAL";
   }
 }
 
@@ -382,6 +386,41 @@ export async function readDocumentFacts(
         },
       };
     }
+    // PHASE-054 (W-69 — T-04, the 0154 widening): the declaration
+    // family's facts (the filing workflow's own payload — the final
+    // base figure + the jurisdiction + the kind).
+    case "tax_declaration": {
+      const rows = await tx.execute(sql`
+        SELECT d.declaration_no AS "declarationNo", d.tax_kind AS "taxKind",
+               d.jurisdiction, d.status, d.created_by AS "createdBy",
+               d.final_base_amount::text AS "finalBaseAmount"
+        FROM tax_declarations d
+        WHERE d.id = ${documentId}
+        LIMIT 1
+      `);
+      const row = (rows.rows as unknown as {
+        declarationNo: string; taxKind: string; jurisdiction: string;
+        status: string; createdBy: string | null; finalBaseAmount: string;
+      }[])[0];
+      if (row === undefined) {
+        throw new WorkflowInputInvalidError({
+          field: "documentId",
+          reason: `tax declaration ${documentId} not found (the chain trigger needs the document's own row)`,
+        });
+      }
+      const { ownTenantBaseCurrency } = await import("../../../infra/settings/setting-reader");
+      return {
+        docNo: row.declarationNo,
+        amountBase: toCanonical4dp(row.finalBaseAmount),
+        currency: await ownTenantBaseCurrency(),
+        status: row.status,
+        createdBy: row.createdBy,
+        native: {
+          declarationNo: row.declarationNo, taxKind: row.taxKind,
+          jurisdiction: row.jurisdiction, status: row.status,
+        },
+      };
+    }
   }
 }
 
@@ -556,6 +595,8 @@ const DOC_LABELS: Record<WorkflowTriggerEntity, { en: string; ar: string }> = {
   fx_revaluation_run: { en: "FX revaluation run", ar: "دورة إعادة تقييم عملات" },
   partner_netting_document: { en: "Partner netting document", ar: "مستند مقاصة ذمم" },
   intercompany_voucher: { en: "Intercompany voucher", ar: "إيصال بين الشركات" },
+  // PHASE-054 (W-69 — T-04, the 0154 widening): the declaration family.
+  tax_declaration: { en: "Tax declaration", ar: "إقرار ضريبي" },
 };
 
 function docDetailPath(triggerEntity: WorkflowTriggerEntity, documentId: string): string {
@@ -577,6 +618,11 @@ function docDetailPath(triggerEntity: WorkflowTriggerEntity, documentId: string)
       return `/accounting?doc=${documentId}`;
     case "intercompany_voucher":
       return `/consolidation?doc=${documentId}`;
+    // PHASE-054 (W-69): the declarations screen lands with the W-79 web
+    // plane — the interim path is the module root, never a fabricated
+    // deep link (the W-52 precedent's own law).
+    case "tax_declaration":
+      return `/tax?doc=${documentId}`;
   }
 }
 

@@ -11,6 +11,7 @@ import { RegistrationService } from "../application/registration-service";
 import { TaxResolverService } from "../application/tax-resolver-service";
 import { VatReturnService } from "../application/vat-return-service";
 import { TaxProvisionService } from "../application/tax-provision-service";
+import { TaxDeclarationService } from "../application/tax-declaration-service";
 import { PackService } from "../application/pack-service";
 import { EInvoicingService } from "../application/einvoicing-service";
 import { TaxReconciliationService } from "../application/tax-reconciliation-service";
@@ -134,6 +135,54 @@ const taxProvisionVerifySchema = z.object({
   evidence: z.string().min(3).max(2000),
 });
 
+// PHASE-054 (W-69 — T-04/T-06): the declaration family's schemas (the
+// filing workflow prepare → verify → file → archive through the
+// WorkflowGateway — the 0154 trigger; INV-039's immutability once FILED).
+const zakatWorksheetSchema = z.object({
+  fiscalPeriodId: UUID,
+  adjustments: z
+    .array(
+      z.object({
+        amount: z.string().regex(/^-?\d+(\.\d{1,4})?$/, "signed decimal string"),
+        description: z.string().min(1).max(2000).nullish(),
+      }),
+    )
+    .max(100)
+    .optional(),
+});
+const citDeclarationSchema = z.object({
+  provisionRunId: UUID,
+  description: z.string().min(1).max(2000).nullish(),
+});
+const jurisdictionPeriodSchema = z.object({
+  fiscalPeriodId: UUID,
+  jurisdiction: COUNTRY,
+});
+const declarationCommentSchema = z.object({ comment: z.string().min(1).max(2000).nullish() });
+const declarationReasonSchema = z.object({ reason: z.string().min(1).max(2000) });
+const declarationFileSchema = z.object({
+  filingReference: z.string().min(1).max(80),
+});
+const excisePositionSchema = z.object({
+  itemId: UUID,
+  jurisdiction: COUNTRY,
+  rate: PERCENTAGE,
+  effectiveFrom: DATE,
+  effectiveTo: DATE.nullish(),
+  description: z.string().min(1).max(2000).nullish(),
+  descriptionAr: z.string().min(1).max(2000).nullish(),
+});
+const stampRegisterSchema = z.object({
+  documentKind: z.string().min(1).max(80),
+  jurisdiction: COUNTRY,
+  rate: PERCENTAGE.nullish(),
+  fixedAmount: z.string().regex(/^\d+(\.\d{1,4})?$/, "decimal string").nullish(),
+  effectiveFrom: DATE,
+  effectiveTo: DATE.nullish(),
+  description: z.string().min(1).max(2000).nullish(),
+  descriptionAr: z.string().min(1).max(2000).nullish(),
+});
+
 const einvoicingSubmitSchema = z.object({
   countryCode: COUNTRY,
   sourceType: z.string().min(3).max(40),
@@ -200,6 +249,7 @@ export class TaxController {
     @Inject(FilesService) private readonly files: FilesService,
     @Inject(ZatcaPhase1Service) private readonly zatca: ZatcaPhase1Service,
     @Inject(TaxProvisionService) private readonly taxProvisions: TaxProvisionService,
+    @Inject(TaxDeclarationService) private readonly taxDeclarations: TaxDeclarationService,
   ) {}
 
   // -- reference data (read-only packs + treatments) ------------------------------
@@ -477,6 +527,171 @@ export class TaxController {
   async postProvisionRun(@Req() request: Request, @Param("id") id: string): Promise<unknown> {
     const identity = requireIdentity(request);
     return envelope(await this.taxProvisions.post(identity.userId, id));
+  }
+
+  // -- tax declarations (PHASE-054 W-69 — X-06/X-07 + X-04/X-05; matrix §3.7 — the 0152-seeded keys) --
+
+  @Post("declarations/zakat-worksheet")
+  @RequirePermissions("tax.declarations.file")
+  @HttpCode(HttpStatus.OK)
+  async createZakatWorksheet(@Req() request: Request, @Body() body: unknown): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const input = zakatWorksheetSchema.parse(body);
+    return envelope(await this.taxDeclarations.createZakatWorksheet(identity.userId, input));
+  }
+
+  @Post("declarations/cit")
+  @RequirePermissions("tax.declarations.file")
+  @HttpCode(HttpStatus.OK)
+  async createCitDeclaration(@Req() request: Request, @Body() body: unknown): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const input = citDeclarationSchema.parse(body);
+    return envelope(
+      await this.taxDeclarations.createCitDeclaration(identity.userId, {
+        provisionRunId: input.provisionRunId,
+        description: input.description ?? null,
+      }),
+    );
+  }
+
+  @Post("declarations/excise")
+  @RequirePermissions("tax.declarations.file")
+  @HttpCode(HttpStatus.OK)
+  async createExciseDeclaration(@Req() request: Request, @Body() body: unknown): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const input = jurisdictionPeriodSchema.parse(body);
+    return envelope(await this.taxDeclarations.createExciseDeclaration(identity.userId, input));
+  }
+
+  @Post("declarations/stamp")
+  @RequirePermissions("tax.declarations.file")
+  @HttpCode(HttpStatus.OK)
+  async createStampDeclaration(@Req() request: Request, @Body() body: unknown): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const input = jurisdictionPeriodSchema.parse(body);
+    return envelope(await this.taxDeclarations.createStampDeclaration(identity.userId, input));
+  }
+
+  @Get("declarations")
+  @RequirePermissions("tax.declarations.view")
+  async listDeclarations(
+    @Query("kind") kind?: string,
+    @Query("status") status?: string,
+  ): Promise<unknown> {
+    return envelope(await this.taxDeclarations.list({ taxKind: kind, status }));
+  }
+
+  @Get("declarations/:id")
+  @RequirePermissions("tax.declarations.view")
+  async findDeclaration(@Param("id") id: string): Promise<unknown> {
+    return envelope(await this.taxDeclarations.get(id));
+  }
+
+  @Post("declarations/:id/prepare")
+  @RequirePermissions("tax.declarations.file")
+  @HttpCode(HttpStatus.OK)
+  async prepareDeclaration(@Req() request: Request, @Param("id") id: string): Promise<unknown> {
+    const identity = requireIdentity(request);
+    return envelope(await this.taxDeclarations.prepare(identity.userId, id));
+  }
+
+  @Post("declarations/:id/verify")
+  @RequirePermissions("tax.declarations.file")
+  @HttpCode(HttpStatus.OK)
+  async verifyDeclaration(
+    @Req() request: Request,
+    @Param("id") id: string,
+    @Body() body: unknown,
+  ): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const input = declarationCommentSchema.parse(body);
+    return envelope(await this.taxDeclarations.verify(identity.userId, id, input.comment ?? null));
+  }
+
+  @Post("declarations/:id/reject")
+  @RequirePermissions("tax.declarations.file")
+  @HttpCode(HttpStatus.OK)
+  async rejectDeclaration(
+    @Req() request: Request,
+    @Param("id") id: string,
+    @Body() body: unknown,
+  ): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const input = declarationReasonSchema.parse(body);
+    return envelope(await this.taxDeclarations.reject(identity.userId, id, input.reason));
+  }
+
+  @Post("declarations/:id/file")
+  @RequirePermissions("tax.declarations.file")
+  @HttpCode(HttpStatus.OK)
+  async fileDeclaration(
+    @Req() request: Request,
+    @Param("id") id: string,
+    @Body() body: unknown,
+  ): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const input = declarationFileSchema.parse(body);
+    return envelope(
+      await this.taxDeclarations.file(identity.userId, id, { filingReference: input.filingReference }),
+    );
+  }
+
+  @Post("declarations/:id/archive")
+  @RequirePermissions("tax.declarations.file")
+  @HttpCode(HttpStatus.OK)
+  async archiveDeclaration(@Req() request: Request, @Param("id") id: string): Promise<unknown> {
+    const identity = requireIdentity(request);
+    return envelope(await this.taxDeclarations.archive(identity.userId, id));
+  }
+
+  @Get("excise/positions")
+  @RequirePermissions("tax.excise.manage")
+  async listExcisePositions(): Promise<unknown> {
+    return envelope(await this.taxDeclarations.listExcisePositions());
+  }
+
+  @Post("excise/positions")
+  @RequirePermissions("tax.excise.manage")
+  async registerExcisePosition(@Req() request: Request, @Body() body: unknown): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const input = excisePositionSchema.parse(body);
+    return envelope(await this.taxDeclarations.registerExcisePosition(identity.userId, input));
+  }
+
+  @Post("excise/positions/:id/deactivate")
+  @RequirePermissions("tax.excise.manage")
+  @HttpCode(HttpStatus.OK)
+  async deactivateExcisePosition(
+    @Req() request: Request,
+    @Param("id") id: string,
+  ): Promise<unknown> {
+    const identity = requireIdentity(request);
+    return envelope(await this.taxDeclarations.deactivateExcisePosition(identity.userId, id));
+  }
+
+  @Get("stamp/registers")
+  @RequirePermissions("tax.stamp.manage")
+  async listStampRegisters(): Promise<unknown> {
+    return envelope(await this.taxDeclarations.listStampRegisters());
+  }
+
+  @Post("stamp/registers")
+  @RequirePermissions("tax.stamp.manage")
+  async registerStampDuty(@Req() request: Request, @Body() body: unknown): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const input = stampRegisterSchema.parse(body);
+    return envelope(await this.taxDeclarations.registerStampDuty(identity.userId, input));
+  }
+
+  @Post("stamp/registers/:id/deactivate")
+  @RequirePermissions("tax.stamp.manage")
+  @HttpCode(HttpStatus.OK)
+  async deactivateStampRegister(
+    @Req() request: Request,
+    @Param("id") id: string,
+  ): Promise<unknown> {
+    const identity = requireIdentity(request);
+    return envelope(await this.taxDeclarations.deactivateStampRegister(identity.userId, id));
   }
 
   // -- INV-012 reconciliation (T11 — the framework registration) -----------------------

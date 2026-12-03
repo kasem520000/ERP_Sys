@@ -26,8 +26,8 @@ const ctx = (overrides: Partial<WorkflowDocumentContext> = {}): WorkflowDocument
   ...overrides,
 });
 
-describe("the trigger registry (D-05 — the 052 ruling (ج), widened 4 → 7 at PHASE-053 W-52 by the owner's dated amendment, DR-053-01)", () => {
-  it("exactly the SEVEN governed surfaces, frozen", () => {
+describe("the trigger registry (D-05 — the 052 ruling (ج), widened 4 → 7 at PHASE-053 W-52 by the owner's dated amendment, DR-053-01; 7 → 8 at PHASE-054 W-69 by the 0154 widening — the declaration family's filing workflow)", () => {
+  it("exactly the EIGHT governed surfaces, frozen", () => {
     expect(WORKFLOW_TRIGGER_ENTITIES).toEqual([
       "manual_journal",
       "purchase_order",
@@ -36,6 +36,7 @@ describe("the trigger registry (D-05 — the 052 ruling (ج), widened 4 → 7 at
       "fx_revaluation_run",
       "partner_netting_document",
       "intercompany_voucher",
+      "tax_declaration",
     ]);
   });
 });

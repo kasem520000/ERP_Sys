@@ -544,8 +544,13 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // in-flight addition law's own dated slot — the 0043 §V precedent):
     // TAX_PROVISION_EXPENSE (5970) + TAX_PROVISION_LIABILITY (2155), zero
     // table delta (the catalog stays 400), zero rates (D-05), the chain
-    // 152 -> 153.]
-    expect(files.at(-1)?.tag).toBe("0153_tax_provision_purposes");
+    // 152 -> 153.
+    // PHASE-054 (W-69 — T-04, dated 2026-12-03): 0154_tax_declaration_workflow
+    // — the workflow trigger-registry widening (the 0136 DROP+ADD precedent):
+    // `tax_declaration` the EIGHTH member (the declaration family's filing
+    // workflow binds the approval gate before the FILED hop); zero table
+    // delta; the vocabulary 7 -> 8; the chain 153 -> 154.]
+    expect(files.at(-1)?.tag).toBe("0154_tax_declaration_workflow");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {

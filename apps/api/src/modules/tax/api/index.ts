@@ -28,6 +28,11 @@ export { VatReturnService } from "../application/vat-return-service";
 // base + G-71's balanced accrual posting (the domain errors ride the
 // tax-errors export below).
 export { TaxProvisionService } from "../application/tax-provision-service";
+// PHASE-054 (W-69 — T-04/T-06, X-06/X-07 + X-04/X-05): the non-VAT
+// declaration family — the Zakat worksheet + the filing workflow through
+// the WorkflowGateway + INV-039's immutability floors (the domain errors
+// ride the tax-errors export below).
+export { TaxDeclarationService } from "../application/tax-declaration-service";
 export { PackService } from "../application/pack-service";
 export { EInvoicingService } from "../application/einvoicing-service";
 export { TaxReconciliationService } from "../application/tax-reconciliation-service";

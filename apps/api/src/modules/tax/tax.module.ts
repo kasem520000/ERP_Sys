@@ -8,6 +8,7 @@ import { RegistrationService } from "./application/registration-service";
 import { TaxResolverService } from "./application/tax-resolver-service";
 import { VatReturnService } from "./application/vat-return-service";
 import { TaxProvisionService } from "./application/tax-provision-service";
+import { TaxDeclarationService } from "./application/tax-declaration-service";
 import { PackService } from "./application/pack-service";
 import { EInvoicingService } from "./application/einvoicing-service";
 import { TaxReconciliationService } from "./application/tax-reconciliation-service";
@@ -71,6 +72,12 @@ import { TaxController } from "./presentation/tax.controller";
     // engine (the exported PostingService — the 053 purpose-mapping
     // machinery, never a new posting path).
     TaxProvisionService,
+    // PHASE-054 (W-69 — T-04/T-06, X-06/X-07 + X-04/X-05): the non-VAT
+    // declaration family — the Zakat worksheet (the dual-book ZAKAT
+    // register's own reads) + the CIT⇔run-link declarations + the
+    // excise/stamp feeds + the filing workflow through the WorkflowGateway
+    // (the 0154 trigger) + INV-039's immutability floors.
+    TaxDeclarationService,
   ],
   exports: [
     TaxResolverService,
@@ -83,6 +90,7 @@ import { TaxController } from "./presentation/tax.controller";
     SubmissionRegistryService,
     ZatcaPhase1Service,
     TaxProvisionService,
+    TaxDeclarationService,
   ],
 })
 export class TaxModule implements OnModuleInit {

@@ -947,6 +947,13 @@ export const MIGRATIONS: readonly string[] = [
   // tenant data on the run row); ROUTE_PERMISSIONS 1,333 → 1,339 (the +6
   // provision routes this wave's increment, the 0152-seeded keys).
   "0153_tax_provision_purposes",
+  // PHASE-054 (W-69 — T-04, the declaration filing workflow's trigger
+  // widening — the 0136 DROP+ADD precedent): `tax_declaration` joins
+  // the workflow registry as the EIGHTH member (the declaration
+  // family's prepare → verify → file → archive binds the approval gate
+  // BEFORE the FILED hop); ZERO table delta; the vocabulary 7 → 8 with
+  // the engine's own switches in the same increment.
+  "0154_tax_declaration_workflow",
 ];
 
 /**

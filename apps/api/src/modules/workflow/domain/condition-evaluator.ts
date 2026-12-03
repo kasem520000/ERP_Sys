@@ -59,7 +59,8 @@ export type WorkflowTriggerEntity =
   | "duty_drawback_claim"
   | "fx_revaluation_run"
   | "partner_netting_document"
-  | "intercompany_voucher";
+  | "intercompany_voucher"
+  | "tax_declaration";
 
 export const WORKFLOW_TRIGGER_ENTITIES: readonly WorkflowTriggerEntity[] = Object.freeze([
   "manual_journal",
@@ -69,6 +70,7 @@ export const WORKFLOW_TRIGGER_ENTITIES: readonly WorkflowTriggerEntity[] = Objec
   "fx_revaluation_run",
   "partner_netting_document",
   "intercompany_voucher",
+  "tax_declaration",
 ]);
 
 /** The document context the evaluator folds over (assembled ONCE per
