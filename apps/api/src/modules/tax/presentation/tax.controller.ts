@@ -12,6 +12,7 @@ import { TaxResolverService } from "../application/tax-resolver-service";
 import { VatReturnService } from "../application/vat-return-service";
 import { TaxProvisionService } from "../application/tax-provision-service";
 import { TaxDeclarationService } from "../application/tax-declaration-service";
+import { WithholdingService } from "../application/withholding-service";
 import { PackService } from "../application/pack-service";
 import { EInvoicingService } from "../application/einvoicing-service";
 import { TaxReconciliationService } from "../application/tax-reconciliation-service";
@@ -183,6 +184,23 @@ const stampRegisterSchema = z.object({
   descriptionAr: z.string().min(1).max(2000).nullish(),
 });
 
+// PHASE-054 (W-70 — T-05): the WHT rule schemas (matrix §3.7 — the
+// 0152-seeded tax.withholding.manage key; the rate lands as tenant data
+// with its own source on the description, D-05's own wire shape — never
+// a shipped fact).
+const whtRuleCreateSchema = z.object({
+  ruleNo: z.string().min(1).max(60),
+  jurisdiction: COUNTRY,
+  nature: z.string().regex(/^[A-Z_]{1,60}$/, "UPPERCASE_SNAKE nature"),
+  partnerId: UUID.nullish(),
+  rate: PERCENTAGE,
+  accountId: UUID,
+  effectiveFrom: DATE,
+  effectiveTo: DATE.nullish(),
+  description: z.string().min(1).max(2000).nullish(),
+  descriptionAr: z.string().min(1).max(2000).nullish(),
+});
+
 const einvoicingSubmitSchema = z.object({
   countryCode: COUNTRY,
   sourceType: z.string().min(3).max(40),
@@ -250,6 +268,7 @@ export class TaxController {
     @Inject(ZatcaPhase1Service) private readonly zatca: ZatcaPhase1Service,
     @Inject(TaxProvisionService) private readonly taxProvisions: TaxProvisionService,
     @Inject(TaxDeclarationService) private readonly taxDeclarations: TaxDeclarationService,
+    @Inject(WithholdingService) private readonly withholding: WithholdingService,
   ) {}
 
   // -- reference data (read-only packs + treatments) ------------------------------
@@ -692,6 +711,62 @@ export class TaxController {
   ): Promise<unknown> {
     const identity = requireIdentity(request);
     return envelope(await this.taxDeclarations.deactivateStampRegister(identity.userId, id));
+  }
+
+  // -- the WHT rules engine (PHASE-054 W-70 — X-03/G-72; matrix §3.7 — the 0152-seeded key) --
+
+  @Get("withholding/rules")
+  @RequirePermissions("tax.withholding.manage")
+  async listWithholdingRules(): Promise<unknown> {
+    return envelope(await this.withholding.listRules());
+  }
+
+  @Post("withholding/rules")
+  @RequirePermissions("tax.withholding.manage")
+  async registerWithholdingRule(@Req() request: Request, @Body() body: unknown): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const input = whtRuleCreateSchema.parse(body);
+    return envelope(
+      await this.withholding.registerRule(identity.userId, {
+        ruleNo: input.ruleNo,
+        jurisdiction: input.jurisdiction,
+        nature: input.nature,
+        partnerId: input.partnerId ?? null,
+        rate: input.rate,
+        accountId: input.accountId,
+        effectiveFrom: input.effectiveFrom,
+        effectiveTo: input.effectiveTo ?? null,
+        description: input.description ?? null,
+        descriptionAr: input.descriptionAr ?? null,
+      }),
+    );
+  }
+
+  @Post("withholding/rules/:id/deactivate")
+  @RequirePermissions("tax.withholding.manage")
+  @HttpCode(HttpStatus.OK)
+  async deactivateWithholdingRule(
+    @Req() request: Request,
+    @Param("id") id: string,
+  ): Promise<unknown> {
+    const identity = requireIdentity(request);
+    return envelope(await this.withholding.deactivateRule(identity.userId, id));
+  }
+
+  @Get("withholding/certificates")
+  @RequirePermissions("tax.withholding.manage")
+  async listWithholdingCertificates(
+    @Query("partnerId") partnerId?: string,
+    @Query("sourceType") sourceType?: string,
+    @Query("sourceId") sourceId?: string,
+  ): Promise<unknown> {
+    return envelope(
+      await this.withholding.listCertificates({
+        partnerId,
+        sourceType,
+        sourceId,
+      }),
+    );
   }
 
   // -- INV-012 reconciliation (T11 — the framework registration) -----------------------

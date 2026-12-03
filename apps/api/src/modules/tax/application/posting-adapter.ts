@@ -187,3 +187,32 @@ export function outputTaxLines(summary: { groups: readonly SummaryGroup[] }): Jo
   }
   return lines;
 }
+
+/**
+ * PHASE-054 (W-70 — T-05, X-03/G-72, D-08): THE WHT DEDUCTION LEG — the
+ * posting adapter's OWN withholding extension (never a parallel hook):
+ * the CR line on the matched rule's WHT payable account. The AP credit
+ * reduces by the SAME amount at the caller's side (the partner's
+ * subledger open item carries the NET payable) — ΣDR = ΣCR holds by
+ * construction, and G-72's payable balance rides the REAL posting
+ * engine's own line (the linked entry's liability face the certificate
+ * issuance validates against).
+ */
+export function withholdingLeg(input: {
+  readonly ruleNo: string;
+  readonly jurisdiction: string;
+  readonly nature: string;
+  readonly accountId: string;
+  readonly amount: string;
+  readonly sourceRef: string;
+}): JournalLineSpec {
+  return {
+    accountId: input.accountId,
+    direction: "CREDIT",
+    amount: input.amount,
+    memo: {
+      en: `Withholding ${input.jurisdiction}/${input.nature} (${input.ruleNo}) — ${input.sourceRef}`,
+      ar: `استقطاع ${input.jurisdiction}/${input.nature} (${input.ruleNo}) — ${input.sourceRef}`,
+    },
+  };
+}

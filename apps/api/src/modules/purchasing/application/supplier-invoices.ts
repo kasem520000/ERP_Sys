@@ -7,7 +7,8 @@ import { PostingService } from "../../accounting/application/posting-service";
 import { SelfApprovalBlockedError } from "../../accounting/domain/accounting-errors";
 import type { JournalLineSpec, JournalSpec } from "../../accounting/domain/posting-engine/journal-spec";
 import { TaxResolverService } from "../../tax/application/tax-resolver-service";
-import { recordDocumentTaxSummary } from "../../tax/application/posting-adapter";
+import { recordDocumentTaxSummary, withholdingLeg } from "../../tax/application/posting-adapter";
+import { WithholdingService } from "../../tax/application/withholding-service";
 import { ownTenantBaseCurrency } from "../../../infra/settings/setting-reader";
 import * as store from "../infrastructure/purchasing.store";
 import {
@@ -69,6 +70,10 @@ export class SupplierInvoiceService {
     private readonly numbering: NumberingService,
     private readonly resolver: TaxResolverService,
     private readonly matching: MatchingService,
+    // PHASE-054 (W-70 — T-05, X-03/G-72, D-08): the rule-matched WHT
+    // deduction rides this posting's own seam (the posting adapter's
+    // WHT extension + the certificate per deduction).
+    private readonly withholding: WithholdingService,
   ) {}
 
   async list(filter: { status?: string; supplierId?: string; limit: number }) {
@@ -521,18 +526,47 @@ export class SupplierInvoiceService {
       });
     }
     journalLines.push(...vatLines);
-    const apTotal = new Decimal(invoice.totalGross);
+    // PHASE-054 (W-70 — T-05, X-03/G-72, D-08): THE RULE-MATCHED WHT
+    // DEDUCTION at this posting's own seam (the posting adapter's WHT
+    // extension — never a parallel hook). The most-specific rule for
+    // (supplier, date) resolves; the deduction applies to the NET
+    // (taxFromNet's own convention); the AP credit reduces by the SAME
+    // amount (the partner's subledger open item carries the NET payable)
+    // and the WHT payable account credits the deducted figure (G-72's
+    // liability face rides the REAL posting engine). A rule-less partner
+    // deducts NOTHING (the honest absence — the full AP credit stands);
+    // an ambiguous rule set REFUSES the posting typed (fail-closed, never
+    // a guessed rate — a silent under-deduction is a compliance failure).
+    const whtPlan = await this.withholding.resolveForPayment({
+      partnerId: invoice.supplierId,
+      documentDate: invoice.invoiceDate,
+      netAmount: invoice.totalNet,
+    });
+    const whtDeduction = whtPlan === null ? new Decimal(0) : new Decimal(whtPlan.deductionAmount);
+    const apTotal = new Decimal(invoice.totalGross).minus(whtDeduction);
     if (apTotal.gt(0)) {
       journalLines.push({
         purpose: "AP_CONTROL",
         direction: "CREDIT",
-        amount: invoice.totalGross,
+        amount: apTotal.toDecimalPlaces(4, Decimal.ROUND_HALF_UP).toFixed(4),
         partnerId: invoice.supplierId,
         memo: {
           en: `Supplier invoice ${invoice.invoiceNo}`,
           ar: `فاتورة مورد ${invoice.invoiceNo}`,
         },
       });
+    }
+    if (whtPlan !== null) {
+      journalLines.push(
+        withholdingLeg({
+          ruleNo: whtPlan.rule.ruleNo,
+          jurisdiction: whtPlan.rule.jurisdiction,
+          nature: whtPlan.rule.nature,
+          accountId: whtPlan.rule.accountId,
+          amount: whtPlan.deductionAmount,
+          sourceRef: `supplier invoice ${invoice.invoiceNo}`,
+        }),
+      );
     }
     const grniTotalS = grniClearedTotal.toDecimalPlaces(4, Decimal.ROUND_HALF_UP).toFixed(4);
     if (grniTotalS !== "0.0000") {
@@ -582,6 +616,30 @@ export class SupplierInvoiceService {
       direction: "INPUT",
       lines: taxableLines.map((line) => taxLinesByNo.get(line.lineNo)!.resolved),
     });
+
+    // PHASE-054 (W-70 — T-05, X-03/G-72): THE CERTIFICATE PER DEDUCTION
+    // — same transaction. The issuance validates the linked entry's OWN
+    // liability line (the one-sided tamper floor) + the one-certificate-
+    // per-source+rule idempotence floor. The replay path already
+    // carries its certificate (the posting is INV-013-idempotent — the
+    // second call resolves nothing new).
+    if (whtPlan !== null) {
+      const alreadyIssued = await this.withholding
+        .listCertificates({ sourceType: "supplier_invoice", sourceId: id })
+        .then((rows) => rows.find((row) => row.ruleId === whtPlan.rule.id));
+      if (alreadyIssued === undefined) {
+        await this.withholding.issueCertificate(actorId, {
+          ruleId: whtPlan.rule.id,
+          partnerId: invoice.supplierId,
+          sourceType: "supplier_invoice",
+          sourceId: id,
+          certificateDate: invoice.invoiceDate,
+          currencyCode: invoice.currencyCode,
+          journalEntryId: result.journalEntryId,
+          expectedAmount: whtPlan.deductionAmount,
+        });
+      }
+    }
 
     // Stock revaluation moves (the method-switch pattern): the delta
     // (invoiced net − provisional) joins the INV-010 trail via adjust move

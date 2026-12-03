@@ -9,6 +9,7 @@ import { TaxResolverService } from "./application/tax-resolver-service";
 import { VatReturnService } from "./application/vat-return-service";
 import { TaxProvisionService } from "./application/tax-provision-service";
 import { TaxDeclarationService } from "./application/tax-declaration-service";
+import { WithholdingService } from "./application/withholding-service";
 import { PackService } from "./application/pack-service";
 import { EInvoicingService } from "./application/einvoicing-service";
 import { TaxReconciliationService } from "./application/tax-reconciliation-service";
@@ -78,6 +79,13 @@ import { TaxController } from "./presentation/tax.controller";
     // excise/stamp feeds + the filing workflow through the WorkflowGateway
     // (the 0154 trigger) + INV-039's immutability floors.
     TaxDeclarationService,
+    // PHASE-054 (W-70 — T-05, X-03/G-72, D-08): the WHT rules engine —
+    // the rule-matched deduction at the supplier-invoice posting's own
+    // seam (the posting adapter's WHT extension, exported for the
+    // purchasing module's constructor wiring) + the certificate issuance
+    // per deduction with G-72's two floors (the one-sided tamper + the
+    // over-application refusals).
+    WithholdingService,
   ],
   exports: [
     TaxResolverService,
@@ -91,6 +99,7 @@ import { TaxController } from "./presentation/tax.controller";
     ZatcaPhase1Service,
     TaxProvisionService,
     TaxDeclarationService,
+    WithholdingService,
   ],
 })
 export class TaxModule implements OnModuleInit {

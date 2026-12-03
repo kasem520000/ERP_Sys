@@ -1,0 +1,142 @@
+
+ RUN  v3.2.7 /home/z/my-project/ERP_Sys_clone/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... ok
+creating subdirectories ... 
+ok
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/my-project/ERP_Sys_clone/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-03 04:18:49.337 UTC [13656] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-03 04:18:49.337 UTC [13656] LOG:  listening on IPv6 address "::1", port 36947
+2026-12-03 04:18:49.337 UTC [13656] LOG:  listening on IPv4 address "127.0.0.1", port 36947
+
+2026-12-03 04:18:49.337 UTC [13656] LOG:  listening on Unix socket "/tmp/.s.PGSQL.36947"
+
+2026-12-03 04:18:49.339 UTC [13659] LOG:  database system was shut down at 2026-12-03 04:18:49 UTC
+
+2026-12-03 04:18:49.340 UTC [13656] LOG:  database system is ready to accept connections
+
+ ✓ src/__db__/purchasing/sourcing.spec.ts (19 tests) 1232ms
+ ✓ src/__db__/purchasing/golden.spec.ts (10 tests) 552ms
+ ✓ src/__db__/tax/zatca-phase1.spec.ts (11 tests) 638ms
+ ✓ src/__db__/purchasing/ap.spec.ts (12 tests) 767ms
+   ✓ RC-02/RC-03 — AP subledger = AP_CONTROL exact, drift detected > RC-02: 20 randomized AP operations reconcile exactly (OK run)  441ms
+ ✓ src/__db__/tax/withholding.db.spec.ts (5 tests) 350ms
+2026-12-03 04:19:02.549 UTC [13812] ERROR:  permission denied for table tax_document_summaries
+2026-12-03 04:19:02.549 UTC [13812] STATEMENT:  UPDATE tax_document_summaries SET tax_amount = 28 WHERE tenant_id = $1
+
+2026-12-03 04:19:02.629 UTC [13817] ERROR:  permission denied for table jurisdictions
+2026-12-03 04:19:02.629 UTC [13817] STATEMENT:  INSERT INTO jurisdictions (id, country_code, country_name, country_name_ar, currency_code, minor_units, vat_status, pack_version, descriptor, source_ref)
+	       VALUES ('99999999-0000-4000-8000-000000000001', 'ZZ', 'X', 'س', 'SAR', 2, 'NO_VAT', '1', '{}', 'x')
+
+2026-12-03 04:19:02.630 UTC [13817] ERROR:  permission denied for table jurisdictions
+2026-12-03 04:19:02.630 UTC [13817] STATEMENT:  UPDATE jurisdictions SET pack_version = '9' WHERE country_code = 'SA'
+
+2026-12-03 04:19:02.631 UTC [13817] ERROR:  permission denied for table jurisdiction_tax_rates
+2026-12-03 04:19:02.631 UTC [13817] STATEMENT:  DELETE FROM jurisdiction_tax_rates WHERE rate = 15
+
+2026-12-03 04:19:02.632 UTC [13817] ERROR:  permission denied for table tax_treatments
+2026-12-03 04:19:02.632 UTC [13817] STATEMENT:  UPDATE tax_treatments SET name = 'X' WHERE key = 'EXEMPT'
+
+2026-12-03 04:19:02.632 UTC [13817] ERROR:  permission denied for table tax_treatments
+2026-12-03 04:19:02.632 UTC [13817] STATEMENT:  INSERT INTO tax_treatments (key, name, name_ar, taxable, sort_order) VALUES ('X', 'X', 'س', true, 9)
+
+ ✓ src/__db__/tax/vat-return.spec.ts (13 tests) 435ms
+ ✓ src/__db__/purchasing/landed-costs.spec.ts (6 tests) 488ms
+ ✓ src/__db__/purchasing/supplier-returns.db.spec.ts (2 tests) 313ms
+2026-12-03 04:19:03.698 UTC [13807] ERROR:  duplicate key value violates unique constraint "uq_journal_entries_tenant_source_op"
+2026-12-03 04:19:03.698 UTC [13807] STATEMENT:  
+	    INSERT INTO journal_entries (id, tenant_id, entry_no, entry_date, fiscal_period_id, currency_code,
+	                                 exchange_rate, status, source_type, source_id, operation,
+	                                 reversal_of_id, description, description_ar, post_reason, posted_by, book)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3,
+	            $4, $5, $6, 'POSTED',
+	            $7, $8, $9, $10,
+	            $11, $12,
+	            $13, $14, $15)
+	    RETURNING id, entry_no AS "entryNo", entry_date AS "entryDate",
+	  fiscal_period_id AS "fiscalPeriodId", currency_code AS "currencyCode", exchange_rate AS "exchangeRate",
+	  status, source_type AS "sourceType", source_id AS "sourceId", operation,
+	  reversal_of_id AS "reversalOfId", reversed_by_id AS "reversedById",
+	  description, description_ar AS "descriptionAr", post_reason AS "postReason",
+	  posted_at AS "postedAt", posted_by AS "postedBy"
+	  
+
+ ✓ src/__db__/purchasing/operations.spec.ts (9 tests) 156ms
+ ✓ src/__db__/purchasing/matching.spec.ts (7 tests) 272ms
+ ✓ src/__db__/tax/tax-declaration.db.spec.ts (5 tests) 245ms
+ ✓ src/__db__/tax/pack-bh.spec.ts (10 tests) 283ms
+ ✓ src/__db__/tax/pack-eg.spec.ts (10 tests) 254ms
+ ✓ src/__db__/tax/pack-om.spec.ts (10 tests) 228ms
+ ✓ src/__db__/tax/pack-jo.spec.ts (10 tests) 245ms
+ ✓ src/__db__/tax/fake-authority.spec.ts (6 tests) 219ms
+ ✓ src/__db__/tax/tax-provision.db.spec.ts (7 tests) 214ms
+ ✓ src/__db__/tax/pack-ae.spec.ts (10 tests) 283ms
+ ✓ src/__db__/tax/spoof.spec.ts (5 tests) 42ms
+ ✓ src/__db__/tax/pack-kw.spec.ts (3 tests) 131ms
+ ✓ src/__db__/tax/pack-qa.spec.ts (3 tests) 148ms
+ ✓ src/__db__/tax/pack-sa.spec.ts (10 tests) 135ms
+ ✓ src/__db__/tax/pack-ye.spec.ts (3 tests) 177ms
+ ✓ src/__db__/tax/pack-iq.spec.ts (3 tests) 125ms
+ ✓ src/__db__/tax/certificates.spec.ts (9 tests) 86ms
+ ✓ src/__db__/tax/submissions-registry.spec.ts (13 tests) 36ms
+
+ Test Files  26 passed (26)
+      Tests  211 passed (211)
+   Start at  04:18:48
+   Duration  18.76s (transform 3.03s, setup 0ms, collect 5.52s, tests 8.06s, environment 0ms, prepare 55ms)
+
+2026-12-03 04:19:07.238 UTC [13656] LOG:  received fast shutdown request
+2026-12-03 04:19:07.238 UTC [13656] LOG:  aborting any active transactions
+2026-12-03 04:19:07.238 UTC [13858] FATAL:  terminating connection due to administrator command
+2026-12-03 04:19:07.240 UTC [13857] FATAL:  terminating connection due to administrator command
+2026-12-03 04:19:07.240 UTC [13656] LOG:  background worker "logical replication launcher" (PID 13662) exited with exit code 1
+
+2026-12-03 04:19:07.245 UTC [13657] LOG:  shutting down
+2026-12-03 04:19:07.245 UTC [13657] LOG:  checkpoint starting: shutdown immediate
+
+(node:13725) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:13725) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-12-03 04:19:07.290 UTC [13657] LOG:  checkpoint complete: wrote 4419 buffers (27.0%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.036 s, sync=0.010 s, total=0.045 s; sync files=3278, longest=0.001 s, average=0.001 s; distance=36817 kB, estimate=36817 kB; lsn=0/38D3038, redo lsn=0/38D3038
+
+2026-12-03 04:19:07.300 UTC [13656] LOG:  database system is shut down
+

@@ -24,6 +24,7 @@ import { AllocationService } from "../../modules/treasury/application/allocation
 import { SettlementCore } from "../../modules/treasury/application/fx-settlement";
 import { PettyCashGuard } from "../../modules/treasury/application/petty-cash-service";
 import { TaxResolverService } from "../../modules/tax/application/tax-resolver-service";
+import { WithholdingService } from "../../modules/tax/application/withholding-service";
 import { SupplierInvoiceService } from "../../modules/purchasing/application/supplier-invoices";
 import { MatchingService } from "../../modules/purchasing/application/matching";
 import { PurchaseOrderService } from "../../modules/purchasing/application/orders";
@@ -88,7 +89,7 @@ const scorecardService = new ScorecardService(audit);
 const capexService = new CapexService(audit, new ControlGuard(audit, inbox), numbering);
 const advancesService = new SupplierAdvancesService(audit, posting, numbering);
 const tenderService = new TenderIntakeService(audit, numbering);
-const supplierInvoices = new SupplierInvoiceService(audit, posting, numbering, resolver, matching);
+const supplierInvoices = new SupplierInvoiceService(audit, posting, numbering, resolver, matching, new WithholdingService(audit));
 const payments = new PaymentService(audit, new SettlementCore(audit, posting, numbering), new PettyCashGuard(audit));
 const allocations = new AllocationService(audit);
 

@@ -319,3 +319,68 @@ export class StampRegisterError extends DomainError {
     super("STAMP_REGISTER_INVALID", message);
   }
 }
+
+// -- WHT rules engine (PHASE-054 W-70 — T-05, X-03/G-72) ------------------------------
+
+/** The register's own shape floor (the rule's jurisdictions/natures/rates/windows/accounts). */
+export class WithholdingRuleError extends DomainError {
+  constructor(message: string) {
+    super("WHT_RULE_INVALID", message);
+  }
+}
+
+/** The typed not-found (A7: unknown == foreign — identical shape). */
+export class WithholdingRuleNotFoundError extends DomainError {
+  constructor(id: string) {
+    super("WHT_RULE_NOT_FOUND", `withholding rule ${id} does not exist in this tenant`);
+  }
+}
+
+/**
+ * THE AMBIGUITY FLOOR (fail-closed, never a guessed rate): multiple
+ * live rules match the partner at the document date at the same
+ * specificity — the tenant's overlapping windows. The posting refuses
+ * too (a silent under-deduction is a compliance failure).
+ */
+export class WithholdingRuleAmbiguousError extends DomainError {
+  constructor(details: { partnerId: string; documentDate: string; ruleNos: readonly string[] }) {
+    super(
+      "WHT_RULE_AMBIGUOUS",
+      `multiple live WHT rules (${details.ruleNos.join(", ")}) match the partner ${details.partnerId} at ${details.documentDate} at the same specificity — the deduction refuses to guess (fix the overlapping windows or the per-partner overrides)`,
+      details,
+    );
+  }
+}
+
+/**
+ * THE OVER-APPLICATION FLOOR (the 0148 idempotence floor's own twin —
+ * uq_withholding_certificates_source_rule: one certificate per
+ * source+rule): the same source document never deducts twice through
+ * the same rule.
+ */
+export class WhtAlreadyDeductedError extends DomainError {
+  constructor(details: { sourceType: string; sourceId: string; ruleId: string; certificateNo: string }) {
+    super(
+      "WHT_ALREADY_DEDUCTED",
+      `the source ${details.sourceType}:${details.sourceId} already carries a WHT certificate (${details.certificateNo}) through rule ${details.ruleId} — the deduction applies once per source+rule (G-72's own floor)`,
+      details,
+    );
+  }
+}
+
+/**
+ * THE ONE-SIDED TAMPER FLOOR (G-72's two faces — the certificate
+ * WITHOUT the liability entry is refused): the certificate's issuance
+ * requires the linked journal entry's OWN credit line on the rule's
+ * WHT account carrying the exact deducted figure. The certificate
+ * never stands alone (the payable ALWAYS balances the deductions).
+ */
+export class WhtJournalLinkInvalidError extends DomainError {
+  constructor(details: { journalEntryId: string; ruleId: string; accountId: string }) {
+    super(
+      "WHT_JOURNAL_LINK_INVALID",
+      `the journal entry ${details.journalEntryId} carries no credit line on the rule ${details.ruleId}'s WHT account ${details.accountId} matching the deducted amount — a certificate never stands without its liability face (G-72)`,
+      details,
+    );
+  }
+}

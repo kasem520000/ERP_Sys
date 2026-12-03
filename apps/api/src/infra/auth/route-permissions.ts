@@ -1748,6 +1748,34 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/tax/stamp/registers/:id/deactivate",
     permission: "tax.stamp.manage",
   },
+  // -- PHASE-054 (W-70 — T-05, dated 2026-12-03; matrix §3.7): the WHT
+  // rules engine's four routes — the rule register (list/register/
+  // deactivate) + the certificates' own read on the 0152-seeded
+  // tax.withholding.manage key (the deduction itself rides the supplier
+  // invoice posting's own seam, never a route; ROUTE_PERMISSIONS
+  // 1,356 → 1,360 (+4), zero new keys — the drift stays 394). G-72: the
+  // WHT payable liability ALWAYS balances the deducted amounts (the
+  // golden + the one-sided tamper + the over-application refusals).
+  {
+    method: "GET",
+    path: "/api/v1/tax/withholding/rules",
+    permission: "tax.withholding.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/tax/withholding/rules",
+    permission: "tax.withholding.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/tax/withholding/rules/:id/deactivate",
+    permission: "tax.withholding.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/tax/withholding/certificates",
+    permission: "tax.withholding.manage",
+  },
   // -- PHASE-038 (Blueprint v3.0 · CR-08; matrix §3.16): the procurement
   // sourcing + supplier-collaboration surfaces — the RFQ negotiation loop
   // (H-11/P-01), quotes (P-02), comparison/award with the 3-bid floor

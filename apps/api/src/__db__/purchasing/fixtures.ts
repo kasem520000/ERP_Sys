@@ -18,6 +18,7 @@ import { WarehouseService } from "../../modules/inventory/application/warehouse-
 import { TaxResolverService } from "../../modules/tax/application/tax-resolver-service";
 import { TaxCodesService } from "../../modules/tax/application/codes-service";
 import { RegistrationService } from "../../modules/tax/application/registration-service";
+import { WithholdingService } from "../../modules/tax/application/withholding-service";
 import { AccountService } from "../../modules/treasury/application/account-service";
 import { PaymentService } from "../../modules/treasury/application/payment-service";
 import { SettlementCore } from "../../modules/treasury/application/fx-settlement";
@@ -64,7 +65,7 @@ const matching = new MatchingService();
 export const purchaseRequests = new PurchaseRequestService(audit, numbering);
 export const purchaseOrders = new PurchaseOrderService(audit, numbering);
 export const goodsReceipts = new GoodsReceiptService(audit, posting, numbering, new PutawayService(audit));
-export const supplierInvoices = new SupplierInvoiceService(audit, posting, numbering, resolver, matching);
+export const supplierInvoices = new SupplierInvoiceService(audit, posting, numbering, resolver, matching, new WithholdingService(audit));
 export const debitNotes = new DebitNoteService(audit, posting, numbering, resolver);
 export const reallocations = new ReallocationService(audit, numbering);
 export const apQueries = new ApQueriesService();
