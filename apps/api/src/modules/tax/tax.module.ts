@@ -10,6 +10,7 @@ import { VatReturnService } from "./application/vat-return-service";
 import { TaxProvisionService } from "./application/tax-provision-service";
 import { TaxDeclarationService } from "./application/tax-declaration-service";
 import { WithholdingService } from "./application/withholding-service";
+import { TaxCalendarService } from "./application/tax-calendar-service";
 import { PackService } from "./application/pack-service";
 import { EInvoicingService } from "./application/einvoicing-service";
 import { TaxReconciliationService } from "./application/tax-reconciliation-service";
@@ -86,6 +87,13 @@ import { TaxController } from "./presentation/tax.controller";
     // per deduction with G-72's two floors (the one-sided tamper + the
     // over-application refusals).
     WithholdingService,
+    // PHASE-054 (W-71 — T-07, X-11/G-08, D-09/D-17): the tax calendar —
+    // the obligation definitions + the materialized tracker (the
+    // completion states + the filed-declaration link) + the reminder
+    // ladder sweep through the `tax` notifications category (the
+    // 22nd member — the 0155 widening's own writer, the same-increment
+    // law; the candidate NINTH standing isolate).
+    TaxCalendarService,
   ],
   exports: [
     TaxResolverService,
@@ -100,6 +108,7 @@ import { TaxController } from "./presentation/tax.controller";
     TaxProvisionService,
     TaxDeclarationService,
     WithholdingService,
+    TaxCalendarService,
   ],
 })
 export class TaxModule implements OnModuleInit {

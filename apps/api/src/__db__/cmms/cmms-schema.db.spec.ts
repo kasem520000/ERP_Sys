@@ -980,7 +980,13 @@ describe("PHASE-049 W-19 — THE NOTIFICATIONS-CATEGORY UNION ARM (the shared-sc
     // sweep's inbox records, D-12/D-20's own dependency — the
     // EIGHTH standing isolate), the same widening pattern carried
     // into 053 — this arm's own design: the new member goes RED here
-    // first, named, then the enumeration carries it]:
+    // first, named, then the enumeration carries it];
+    // [dated 2026-12-03 — PHASE-054 W-71: the union grows 21 → 22
+    // members — `tax` joins with 0155 (the calendar reminder ladder
+    // sweep's inbox records, D-09/D-17's own dependency — the
+    // candidate NINTH standing isolate), the same widening pattern
+    // carried into 054 — the new member went RED here first, named,
+    // then the enumeration carried it]:
     expect([...union].sort()).toEqual([
       "assets",
       "budgeting",
@@ -998,6 +1004,7 @@ describe("PHASE-049 W-19 — THE NOTIFICATIONS-CATEGORY UNION ARM (the shared-sc
       "reconciliation",
       "stock",
       "subscription",
+      "tax",
       "templates",
       "trade",
       "treasury",

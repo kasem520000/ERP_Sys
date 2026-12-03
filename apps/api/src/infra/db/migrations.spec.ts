@@ -549,8 +549,14 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // — the workflow trigger-registry widening (the 0136 DROP+ADD precedent):
     // `tax_declaration` the EIGHTH member (the declaration family's filing
     // workflow binds the approval gate before the FILED hop); zero table
-    // delta; the vocabulary 7 -> 8; the chain 153 -> 154.]
-    expect(files.at(-1)?.tag).toBe("0154_tax_declaration_workflow");
+    // delta; the vocabulary 7 -> 8; the chain 153 -> 154.
+    // PHASE-054 (W-71 — T-07, dated 2026-12-03): 0155_tax_notifications_category
+    // — the tax notifications category (the 22nd member, the same-increment
+    // law's own declared additive slot — the 0118/0123/0131/0143 precedent):
+    // BOTH CHECKs widened WITH this wave's calendar reminder writer (the
+    // 30/7/1 ladder's deduped inbox records); zero table delta; the chain
+    // 154 -> 155.]
+    expect(files.at(-1)?.tag).toBe("0155_tax_notifications_category");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {

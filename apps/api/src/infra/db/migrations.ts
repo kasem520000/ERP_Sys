@@ -954,6 +954,13 @@ export const MIGRATIONS: readonly string[] = [
   // BEFORE the FILED hop); ZERO table delta; the vocabulary 7 → 8 with
   // the engine's own switches in the same increment.
   "0154_tax_declaration_workflow",
+  // PHASE-054 (W-71 — T-07, the tax notifications category — the 22nd
+  // member, the same-increment law's own declared additive slot, the
+  // 0118/0123/0131/0143 precedent): BOTH CHECKs widened (notifications +
+  // notification_prefs) WITH this wave's calendar reminder writer (the
+  // 30/7/1 ladder's deduped inbox records — the dedupe axes: obligation +
+  // window + due-date); ZERO table delta (the catalog stays 400).
+  "0155_tax_notifications_category",
 ];
 
 /**

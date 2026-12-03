@@ -1078,6 +1078,13 @@
       "when": 1796253588943,
       "tag": "0154_tax_declaration_workflow",
       "breakpoints": true
+    },
+    {
+      "idx": 154,
+      "version": "7",
+      "when": 1796253588943,
+      "tag": "0155_tax_notifications_category",
+      "breakpoints": true
     }
   ],
   "version": "7"

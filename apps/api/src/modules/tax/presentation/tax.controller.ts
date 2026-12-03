@@ -13,6 +13,7 @@ import { VatReturnService } from "../application/vat-return-service";
 import { TaxProvisionService } from "../application/tax-provision-service";
 import { TaxDeclarationService } from "../application/tax-declaration-service";
 import { WithholdingService } from "../application/withholding-service";
+import { TaxCalendarService } from "../application/tax-calendar-service";
 import { PackService } from "../application/pack-service";
 import { EInvoicingService } from "../application/einvoicing-service";
 import { TaxReconciliationService } from "../application/tax-reconciliation-service";
@@ -201,6 +202,33 @@ const whtRuleCreateSchema = z.object({
   descriptionAr: z.string().min(1).max(2000).nullish(),
 });
 
+// PHASE-054 (W-71 — T-07): the tax calendar schemas (matrix §3.7 — the
+// 0152-seeded tax.calendar.view/manage keys; the due rule + the reminder
+// lead as tenant data, never shipped facts).
+const TAX_KINDS = ["CIT", "ZAKAT", "WHT", "EXCISE", "STAMP", "VAT"] as const;
+const OBLIGATION_KINDS = ["RETURN", "RENEWAL", "INSTALMENT"] as const;
+const taxCalendarCreateSchema = z.object({
+  code: z.string().min(1).max(60),
+  jurisdiction: COUNTRY,
+  taxKind: z.enum(TAX_KINDS),
+  obligationKind: z.enum(OBLIGATION_KINDS),
+  title: z.string().min(1).max(300),
+  titleAr: z.string().min(1).max(300),
+  dueDay: z.number().int().min(1).max(28),
+  monthsAfterPeriodEnd: z.number().int().min(0).max(12).nullish(),
+  reminderLeadDays: z.number().int().min(1).max(120).nullish(),
+  description: z.string().min(1).max(2000).nullish(),
+  descriptionAr: z.string().min(1).max(2000).nullish(),
+});
+const obligationMaterializeSchema = z.object({
+  calendarId: UUID,
+  fiscalPeriodId: UUID,
+});
+const obligationCompleteSchema = z.object({
+  declarationId: UUID.nullish(),
+  completionNote: z.string().min(1).max(2000).nullish(),
+});
+
 const einvoicingSubmitSchema = z.object({
   countryCode: COUNTRY,
   sourceType: z.string().min(3).max(40),
@@ -269,6 +297,7 @@ export class TaxController {
     @Inject(TaxProvisionService) private readonly taxProvisions: TaxProvisionService,
     @Inject(TaxDeclarationService) private readonly taxDeclarations: TaxDeclarationService,
     @Inject(WithholdingService) private readonly withholding: WithholdingService,
+    @Inject(TaxCalendarService) private readonly taxCalendar: TaxCalendarService,
   ) {}
 
   // -- reference data (read-only packs + treatments) ------------------------------
@@ -767,6 +796,92 @@ export class TaxController {
         sourceId,
       }),
     );
+  }
+
+  // -- the tax calendar + the obligations tracker (PHASE-054 W-71 — X-11/G-08; matrix §3.7 — the 0152-seeded keys) --
+
+  @Get("calendar/definitions")
+  @RequirePermissions("tax.calendar.view")
+  async listCalendarDefinitions(): Promise<unknown> {
+    return envelope(await this.taxCalendar.listDefinitions());
+  }
+
+  @Post("calendar/definitions")
+  @RequirePermissions("tax.calendar.manage")
+  async registerCalendarDefinition(@Req() request: Request, @Body() body: unknown): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const input = taxCalendarCreateSchema.parse(body);
+    return envelope(
+      await this.taxCalendar.registerDefinition(identity.userId, {
+        code: input.code,
+        jurisdiction: input.jurisdiction,
+        taxKind: input.taxKind,
+        obligationKind: input.obligationKind,
+        title: input.title,
+        titleAr: input.titleAr,
+        dueDay: input.dueDay,
+        monthsAfterPeriodEnd: input.monthsAfterPeriodEnd ?? null,
+        reminderLeadDays: input.reminderLeadDays ?? null,
+        description: input.description ?? null,
+        descriptionAr: input.descriptionAr ?? null,
+      }),
+    );
+  }
+
+  @Post("calendar/definitions/:id/deactivate")
+  @RequirePermissions("tax.calendar.manage")
+  @HttpCode(HttpStatus.OK)
+  async deactivateCalendarDefinition(
+    @Req() request: Request,
+    @Param("id") id: string,
+  ): Promise<unknown> {
+    const identity = requireIdentity(request);
+    return envelope(await this.taxCalendar.deactivateDefinition(identity.userId, id));
+  }
+
+  @Get("calendar/obligations")
+  @RequirePermissions("tax.calendar.view")
+  async listObligations(
+    @Query("calendarId") calendarId?: string,
+    @Query("status") status?: string,
+  ): Promise<unknown> {
+    return envelope(await this.taxCalendar.listObligations({ calendarId, status }));
+  }
+
+  @Post("calendar/obligations/materialize")
+  @RequirePermissions("tax.calendar.manage")
+  async materializeObligation(@Req() request: Request, @Body() body: unknown): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const input = obligationMaterializeSchema.parse(body);
+    return envelope(
+      await this.taxCalendar.materializeObligation(identity.userId, input),
+    );
+  }
+
+  @Post("calendar/obligations/:id/complete")
+  @RequirePermissions("tax.calendar.manage")
+  @HttpCode(HttpStatus.OK)
+  async completeObligation(
+    @Req() request: Request,
+    @Param("id") id: string,
+    @Body() body: unknown,
+  ): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const input = obligationCompleteSchema.parse(body);
+    return envelope(
+      await this.taxCalendar.completeObligation(identity.userId, id, {
+        declarationId: input.declarationId ?? null,
+        completionNote: input.completionNote ?? null,
+      }),
+    );
+  }
+
+  @Post("calendar/obligations/:id/cancel")
+  @RequirePermissions("tax.calendar.manage")
+  @HttpCode(HttpStatus.OK)
+  async cancelObligation(@Req() request: Request, @Param("id") id: string): Promise<unknown> {
+    const identity = requireIdentity(request);
+    return envelope(await this.taxCalendar.cancelObligation(identity.userId, id));
   }
 
   // -- INV-012 reconciliation (T11 — the framework registration) -----------------------

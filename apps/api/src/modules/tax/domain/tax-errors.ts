@@ -384,3 +384,23 @@ export class WhtJournalLinkInvalidError extends DomainError {
     );
   }
 }
+
+// -- the tax calendar + obligations tracker (PHASE-054 W-71 — T-07, X-11/G-08) ---------
+
+/** The definition register's own shape floor (the jurisdictions/kinds/due rules/leads). */
+export class TaxCalendarError extends DomainError {
+  constructor(message: string) {
+    super("TAX_CALENDAR_INVALID", message);
+  }
+}
+
+/** The completion ladder's own floor (PENDING → COMPLETED/CANCELLED; the terminal immutable). */
+export class TaxObligationStateError extends DomainError {
+  constructor(details: { obligationId: string; from: string; to: string; reason?: string }) {
+    super(
+      "TAX_OBLIGATION_STATE_INVALID",
+      `the obligation ${details.obligationId} cannot move ${details.from} → ${details.to}${details.reason ? ` — ${details.reason}` : ""}`,
+      details,
+    );
+  }
+}

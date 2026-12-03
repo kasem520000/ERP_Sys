@@ -1776,6 +1776,49 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/tax/withholding/certificates",
     permission: "tax.withholding.manage",
   },
+  // -- PHASE-054 (W-71 — T-07, dated 2026-12-03; matrix §3.7): the tax
+  // calendar's seven routes — the obligation definitions (list/register/
+  // deactivate) + the obligations board + the materialization + the
+  // completion/cancellation acts on the 0152-seeded tax.calendar.view/manage
+  // keys (the reminder sweep rides the notifications writer — the `tax`
+  // category's 22nd-member widening at 0155, never a route;
+  // ROUTE_PERMISSIONS 1,360 → 1,367 (+7), zero new keys — the drift stays
+  // 394). G-08: the completion tracking face (the filed-declaration link).
+  {
+    method: "GET",
+    path: "/api/v1/tax/calendar/definitions",
+    permission: "tax.calendar.view",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/tax/calendar/definitions",
+    permission: "tax.calendar.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/tax/calendar/definitions/:id/deactivate",
+    permission: "tax.calendar.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/tax/calendar/obligations",
+    permission: "tax.calendar.view",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/tax/calendar/obligations/materialize",
+    permission: "tax.calendar.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/tax/calendar/obligations/:id/complete",
+    permission: "tax.calendar.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/tax/calendar/obligations/:id/cancel",
+    permission: "tax.calendar.manage",
+  },
   // -- PHASE-038 (Blueprint v3.0 · CR-08; matrix §3.16): the procurement
   // sourcing + supplier-collaboration surfaces — the RFQ negotiation loop
   // (H-11/P-01), quotes (P-02), comparison/award with the 3-bid floor

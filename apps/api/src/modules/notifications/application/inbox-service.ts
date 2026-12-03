@@ -102,7 +102,16 @@ export type NotificationCategory =
   // surface: the 30/14/7/1 ladder over the ACTIVE guarantees). The DB
   // domain floor widened by migration 0143 (the 21-member union, the
   // shared-scope union law).
-  | "treasury";
+  | "treasury"
+  // PHASE-054 (W-71 — T-07, 0155 category widening — the declared
+  // additive slot ordered WITH THE WRITER, the 0118/0123/0131/0143
+  // same-increment law): the tax family — the calendar reminder ladder
+  // sweep's deduped inbox notifications (D-09/D-17's own dedupe axes:
+  // obligation + window + due-date, the 30/7/1 ladder over the PENDING
+  // obligations within the definition's reminder lead). The DB domain
+  // floor widened by migration 0155 (the 22-member union, the
+  // shared-scope union law).
+  | "tax";
 
 export type NotificationSeverity = "info" | "warning" | "critical";
 
