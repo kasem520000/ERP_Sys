@@ -10,6 +10,7 @@ import { TaxCodesService } from "../application/codes-service";
 import { RegistrationService } from "../application/registration-service";
 import { TaxResolverService } from "../application/tax-resolver-service";
 import { VatReturnService } from "../application/vat-return-service";
+import { TaxProvisionService } from "../application/tax-provision-service";
 import { PackService } from "../application/pack-service";
 import { EInvoicingService } from "../application/einvoicing-service";
 import { TaxReconciliationService } from "../application/tax-reconciliation-service";
@@ -103,6 +104,36 @@ const markFiledSchema = z.object({
 
 const packApplySchema = z.object({ packVersion: z.string().min(1).max(40) });
 
+// PHASE-054 (W-68 — T-03): the CIT provision schemas (matrix §3.7 — the
+// 0152-seeded keys; the rate lands as tenant data with its source
+// citation, D-05's own wire shape — never a shipped fact).
+const PERCENTAGE = z.string().regex(/^\d+(\.\d{1,4})?$/, "percentage decimal string");
+const taxProvisionCreateSchema = z.object({
+  fiscalPeriodId: UUID,
+  jurisdiction: COUNTRY,
+  rate: PERCENTAGE,
+  rateSource: z.string().min(3).max(2000),
+  description: z.string().min(1).max(2000).nullish(),
+  descriptionAr: z.string().min(1).max(2000).nullish(),
+});
+const taxProvisionComputeSchema = z.object({
+  adjustments: z
+    .array(
+      z.object({
+        component: z.enum(["DEDUCTION", "ADJUSTMENT"]),
+        accountId: UUID,
+        amount: z.string().regex(/^-?\d+(\.\d{1,4})?$/, "signed decimal string"),
+        description: z.string().min(1).max(2000).nullish(),
+        descriptionAr: z.string().min(1).max(2000).nullish(),
+      }),
+    )
+    .max(100)
+    .optional(),
+});
+const taxProvisionVerifySchema = z.object({
+  evidence: z.string().min(3).max(2000),
+});
+
 const einvoicingSubmitSchema = z.object({
   countryCode: COUNTRY,
   sourceType: z.string().min(3).max(40),
@@ -168,6 +199,7 @@ export class TaxController {
     @Inject(SubmissionRegistryService) private readonly submissionRegistry: SubmissionRegistryService,
     @Inject(FilesService) private readonly files: FilesService,
     @Inject(ZatcaPhase1Service) private readonly zatca: ZatcaPhase1Service,
+    @Inject(TaxProvisionService) private readonly taxProvisions: TaxProvisionService,
   ) {}
 
   // -- reference data (read-only packs + treatments) ------------------------------
@@ -372,6 +404,79 @@ export class TaxController {
     const identity = requireIdentity(request);
     const resolved = format === "XLSX" ? "XLSX" : "CSV";
     return envelope(await this.vatReturns.export({ id, format: resolved, actorId: identity.userId }));
+  }
+
+  // -- CIT provisions (PHASE-054 W-68 — X-01/G-71; matrix §3.7 — the 0152-seeded keys) ------
+
+  @Get("provisions")
+  @RequirePermissions("tax.provisions.view")
+  async listProvisionRuns(
+    @Query("periodId") periodId?: string,
+    @Query("jurisdiction") jurisdiction?: string,
+  ): Promise<unknown> {
+    return envelope(
+      await this.taxProvisions.list({
+        fiscalPeriodId: periodId,
+        jurisdiction: jurisdiction?.toUpperCase(),
+      }),
+    );
+  }
+
+  @Post("provisions")
+  @RequirePermissions("tax.provisions.run")
+  async createProvisionRun(@Req() request: Request, @Body() body: unknown): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const input = taxProvisionCreateSchema.parse(body);
+    return envelope(
+      await this.taxProvisions.create(identity.userId, {
+        fiscalPeriodId: input.fiscalPeriodId,
+        jurisdiction: input.jurisdiction,
+        rate: input.rate,
+        rateSource: input.rateSource,
+        description: input.description ?? null,
+        descriptionAr: input.descriptionAr ?? null,
+      }),
+    );
+  }
+
+  @Get("provisions/:id")
+  @RequirePermissions("tax.provisions.view")
+  async findProvisionRun(@Param("id") id: string): Promise<unknown> {
+    return envelope(await this.taxProvisions.get(id));
+  }
+
+  @Post("provisions/:id/compute")
+  @RequirePermissions("tax.provisions.run")
+  @HttpCode(HttpStatus.OK)
+  async computeProvisionRun(
+    @Req() request: Request,
+    @Param("id") id: string,
+    @Body() body: unknown,
+  ): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const input = taxProvisionComputeSchema.parse(body);
+    return envelope(await this.taxProvisions.compute(identity.userId, id, input));
+  }
+
+  @Post("provisions/:id/verify")
+  @RequirePermissions("tax.provisions.run")
+  @HttpCode(HttpStatus.OK)
+  async verifyProvisionRun(
+    @Req() request: Request,
+    @Param("id") id: string,
+    @Body() body: unknown,
+  ): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const input = taxProvisionVerifySchema.parse(body);
+    return envelope(await this.taxProvisions.recordVerification(identity.userId, id, input));
+  }
+
+  @Post("provisions/:id/post")
+  @RequirePermissions("tax.provisions.run")
+  @HttpCode(HttpStatus.OK)
+  async postProvisionRun(@Req() request: Request, @Param("id") id: string): Promise<unknown> {
+    const identity = requireIdentity(request);
+    return envelope(await this.taxProvisions.post(identity.userId, id));
   }
 
   // -- INV-012 reconciliation (T11 — the framework registration) -----------------------

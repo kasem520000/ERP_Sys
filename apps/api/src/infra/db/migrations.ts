@@ -937,6 +937,16 @@ export const MIGRATIONS: readonly string[] = [
   // shape, the F1 law's own 0142 ic_trade precedent class); ZERO
   // table delta; ROUTE_PERMISSIONS 1,333 unchanged (keys-seed-first).
   "0152_tax_grants",
+  // PHASE-054 (W-68 — T-03, the G-71 purpose pair — the master plan §2
+  // D-01 in-flight addition law: its own dated slot): the CoA template
+  // marker rows TAX_PROVISION_EXPENSE (5970) + TAX_PROVISION_LIABILITY
+  // (2155) — the 0043 §V payroll precedent verbatim, so every provisioned
+  // tenant resolves the G-71 accrual pair from day one; existing tenants
+  // map via account_purposes (fail-closed, PURPOSE_NOT_MAPPED). ZERO
+  // table delta (the catalog stays 400); ZERO rates (D-05 — the rate is
+  // tenant data on the run row); ROUTE_PERMISSIONS 1,333 → 1,339 (the +6
+  // provision routes this wave's increment, the 0152-seeded keys).
+  "0153_tax_provision_purposes",
 ];
 
 /**

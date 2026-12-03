@@ -538,8 +538,14 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // business+enterprise at the declared neutral zero — the underscore
     // shape, the F1 law). FOURTEEN new tenant tables; the catalog
     // 386 -> 400; ROUTE_PERMISSIONS 1,333 UNCHANGED (keys-seed-first —
-    // the routes land with the service waves).]
-    expect(files.at(-1)?.tag).toBe("0152_tax_grants");
+    // the routes land with the service waves).
+    // PHASE-054 (W-68 — T-03, dated 2026-12-02): 0153_tax_provision_purposes
+    // — the G-71 purpose-pair CoA template marker (the master plan §2 D-01
+    // in-flight addition law's own dated slot — the 0043 §V precedent):
+    // TAX_PROVISION_EXPENSE (5970) + TAX_PROVISION_LIABILITY (2155), zero
+    // table delta (the catalog stays 400), zero rates (D-05), the chain
+    // 152 -> 153.]
+    expect(files.at(-1)?.tag).toBe("0153_tax_provision_purposes");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {

@@ -7,6 +7,7 @@ import { TaxCodesService } from "./application/codes-service";
 import { RegistrationService } from "./application/registration-service";
 import { TaxResolverService } from "./application/tax-resolver-service";
 import { VatReturnService } from "./application/vat-return-service";
+import { TaxProvisionService } from "./application/tax-provision-service";
 import { PackService } from "./application/pack-service";
 import { EInvoicingService } from "./application/einvoicing-service";
 import { TaxReconciliationService } from "./application/tax-reconciliation-service";
@@ -63,6 +64,13 @@ import { TaxController } from "./presentation/tax.controller";
     // stamping + verification + backfill) — exported for the sales module
     // (the invoice post stamps through it) and the controller routes.
     ZatcaPhase1Service,
+    // PHASE-054 (W-68 — T-03, X-01/G-71): the CIT provision service —
+    // the jurisdiction rate profiles (D-05's rate-honesty floor: the
+    // worksheet mode + the typed RATE_UNVERIFIED refusal) + the GL-
+    // derived base + G-71's balanced accrual posting through the REAL
+    // engine (the exported PostingService — the 053 purpose-mapping
+    // machinery, never a new posting path).
+    TaxProvisionService,
   ],
   exports: [
     TaxResolverService,
@@ -74,6 +82,7 @@ import { TaxController } from "./presentation/tax.controller";
     TaxReconciliationService,
     SubmissionRegistryService,
     ZatcaPhase1Service,
+    TaxProvisionService,
   ],
 })
 export class TaxModule implements OnModuleInit {

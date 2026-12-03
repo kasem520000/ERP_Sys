@@ -1612,6 +1612,47 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/tax/zatca/devices/:id/backfill",
     permission: "tax.einvoicing.devices.manage",
   },
+  // -- PHASE-054 (W-68 — T-03, dated 2026-12-02; matrix §3.7): the CIT
+  // provision engine's six routes — the runs' listing/read plane on
+  // tax.provisions.view + the worksheet's create/compute/verify/post
+  // plane on tax.provisions.run (the 0152-seeded keys, both sides
+  // together per the same-increment law; ROUTE_PERMISSIONS 1,333 →
+  // 1,339, zero new keys — the drift stays 394). D-05: the verify route
+  // is the compliance-matrix README §4 verification protocol's own
+  // product surface — the rate profile's VERIFIED flip with its archived
+  // official-source evidence (G-71's balanced accrual journals refuse
+  // typed RATE_UNVERIFIED until then; the worksheet mode is the only
+  // mode an unverified jurisdiction runs).
+  {
+    method: "GET",
+    path: "/api/v1/tax/provisions",
+    permission: "tax.provisions.view",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/tax/provisions",
+    permission: "tax.provisions.run",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/tax/provisions/:id",
+    permission: "tax.provisions.view",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/tax/provisions/:id/compute",
+    permission: "tax.provisions.run",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/tax/provisions/:id/verify",
+    permission: "tax.provisions.run",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/tax/provisions/:id/post",
+    permission: "tax.provisions.run",
+  },
   // -- PHASE-038 (Blueprint v3.0 · CR-08; matrix §3.16): the procurement
   // sourcing + supplier-collaboration surfaces — the RFQ negotiation loop
   // (H-11/P-01), quotes (P-02), comparison/award with the 3-bid floor

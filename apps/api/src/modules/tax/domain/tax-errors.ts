@@ -174,3 +174,79 @@ export class AdapterNotFoundError extends DomainError {
     super("ADAPTER_NOT_FOUND", `no e-invoicing adapter registered under id ${adapterId}`);
   }
 }
+
+// -- CIT provisions (PHASE-054 W-68 — T-03, X-01/G-71) ------------------------------
+
+/** The typed not-found (A7: unknown == foreign — identical shape, no disclosure). */
+export class TaxProvisionRunNotFoundError extends DomainError {
+  constructor(id: string) {
+    super("TAX_PROVISION_RUN_NOT_FOUND", `tax provision run ${id} does not exist in this tenant`);
+  }
+}
+
+/** The ladder's own floor (DRAFT → COMPUTED → POSTED; each hop typed). */
+export class TaxProvisionStateError extends DomainError {
+  constructor(details: {
+    runId: string;
+    from: string;
+    to: string;
+    reason?: string;
+  }) {
+    super(
+      "TAX_PROVISION_STATE_INVALID",
+      `the provision run ${details.runId} cannot move ${details.from} → ${details.to}${details.reason ? ` — ${details.reason}` : ""}`,
+      details,
+    );
+  }
+}
+
+/**
+ * THE D-05 RATE-HONESTY FLOOR (the phase's headline law): an unverified
+ * jurisdiction profile REFUSES the G-71 posting — the worksheet mode is
+ * its only mode (the run computes to COMPUTED, never posts). The error
+ * names the jurisdiction + its verification state + the unmet items —
+ * never a guess, never a fabricated rate.
+ */
+export class RateUnverifiedError extends DomainError {
+  constructor(details: {
+    runId: string;
+    jurisdiction: string;
+    verificationStatus: string;
+    unmetItems: readonly string[];
+  }) {
+    super(
+      "RATE_UNVERIFIED",
+      `the G-71 posting is refused: the ${details.jurisdiction} rate profile is ${details.verificationStatus} — the run stays in worksheet mode until the compliance-matrix verification protocol completes (${details.unmetItems.join("; ")})`,
+      details,
+    );
+  }
+}
+
+/** The 0147 DB floor's own service twin: the base is never negative. */
+export class TaxProvisionBaseNegativeError extends DomainError {
+  constructor(details: { runId: string; computedBase: string }) {
+    super(
+      "TAX_PROVISION_BASE_NEGATIVE",
+      `the computed base is negative (${details.computedBase}) — a loss period carries no provision base (the run stays un-computed; the 0147 floor refuses the stamp)`,
+      details,
+    );
+  }
+}
+
+/** The honest omission: nothing to accrue (a zero provision posts no journal). */
+export class TaxProvisionNothingToPostError extends DomainError {
+  constructor(details: { runId: string; provisionAmount: string }) {
+    super(
+      "TAX_PROVISION_NOTHING_TO_POST",
+      `the computed provision is ${details.provisionAmount} — nothing to accrue (the posting refuses a zero-amount journal by the engine's own floor)`,
+      details,
+    );
+  }
+}
+
+/** The worksheet adjustment's own shape floor (components + accounts). */
+export class TaxProvisionAdjustmentError extends DomainError {
+  constructor(message: string) {
+    super("TAX_PROVISION_ADJUSTMENT_INVALID", message);
+  }
+}

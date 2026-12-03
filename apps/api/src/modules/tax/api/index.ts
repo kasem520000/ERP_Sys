@@ -23,6 +23,11 @@ export { TaxResolverService } from "../application/tax-resolver-service";
 export { TaxCodesService } from "../application/codes-service";
 export { RegistrationService } from "../application/registration-service";
 export { VatReturnService } from "../application/vat-return-service";
+// PHASE-054 (W-68 — T-03, X-01/G-71): the CIT provision service — the
+// jurisdiction rate profiles (D-05's rate-honesty floor) + the GL-derived
+// base + G-71's balanced accrual posting (the domain errors ride the
+// tax-errors export below).
+export { TaxProvisionService } from "../application/tax-provision-service";
 export { PackService } from "../application/pack-service";
 export { EInvoicingService } from "../application/einvoicing-service";
 export { TaxReconciliationService } from "../application/tax-reconciliation-service";
