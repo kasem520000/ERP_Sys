@@ -33,6 +33,16 @@ export { VatReturnService } from "../application/vat-return-service";
 // (the PHASE-067 instruments interface — computed when present, never
 // a guess).
 export { EpsService } from "../application/eps-service";
+// PHASE-054 (W-75 — T-10, X-08/D-14): the UBL 2.1 assembly service — the
+// standard-invoice generation over the REAL read model (the Phase-1
+// QR/ICV/PIH carried INTACT on the artifact; the pure builder the W-77
+// clearance/reporting pipeline consumes).
+export { UblService } from "../application/zatca/ubl-service";
+export {
+  generateUblInvoice,
+  type UblInvoiceLine,
+  type UblInvoiceSource,
+} from "../application/zatca/ubl-generator";
 export { TaxProvisionService } from "../application/tax-provision-service";
 // PHASE-054 (W-69 — T-04/T-06, X-06/X-07 + X-04/X-05): the non-VAT
 // declaration family — the Zakat worksheet + the filing workflow through

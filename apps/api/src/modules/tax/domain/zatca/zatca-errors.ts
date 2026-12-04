@@ -76,3 +76,18 @@ export class ZatcaBackfillStateError extends DomainError {
     super("ZATCA_BACKFILL_STATE_INVALID", message);
   }
 }
+
+/**
+ * PHASE-054 (W-75 — T-10, D-14): the UBL 2.1 generation's own shape
+ * floors — only a POSTED, STAMPED (an enrolled device's Phase-1 chain
+ * columns), STANDARD-classification invoice generates; the seller's SA
+ * VAT registration must resolve (the same BR-060 honesty: an
+ * authority-bound document never carries a guessed identification);
+ * the SIMPLIFIED reporting profile refuses typed until W-77's
+ * reporting flow.
+ */
+export class UblGenerationInvalidError extends DomainError {
+  constructor(message: string, details?: Readonly<Record<string, unknown>>) {
+    super("UBL_GENERATION_INVALID", message, details);
+  }
+}

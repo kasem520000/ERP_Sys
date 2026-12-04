@@ -18,6 +18,10 @@ import { SaftExportService } from "./application/saft-export-service";
 // basic-EPS fold + the cleanly-omitted diluted layer (the PHASE-067
 // instruments interface).
 import { EpsService } from "./application/eps-service";
+// PHASE-054 (W-75 — T-10, X-08/D-14): the UBL 2.1 assembly service — the
+// standard-invoice source assembly over the REAL read model into the
+// pure generator (the Phase-1 stamp carried INTACT on the artifact).
+import { UblService } from "./application/zatca/ubl-service";
 import { StatementQueries } from "../accounting/application/statement-queries";
 import { PackService } from "./application/pack-service";
 import { EInvoicingService } from "./application/einvoicing-service";
@@ -129,6 +133,12 @@ import { TaxController } from "./presentation/tax.controller";
     // computation; the EPS is a statement computation, NEVER a posting).
     { provide: StatementQueries, useValue: new StatementQueries() },
     EpsService,
+    // PHASE-054 (W-75 — T-10, X-08/D-14): the UBL 2.1 assembly service —
+    // the pure generation the W-77 clearance/reporting pipeline consumes
+    // (the Phase-1 QR/ICV/PIH carried INTACT on the generated artifact;
+    // the rate-honesty law: every line's category percent reads the
+    // line's OWN stamped taxSnapshot).
+    UblService,
   ],
   exports: [
     TaxResolverService,
@@ -147,6 +157,7 @@ import { TaxController } from "./presentation/tax.controller";
     TaxStatementsService,
     SaftExportService,
     EpsService,
+    UblService,
   ],
 })
 export class TaxModule implements OnModuleInit {
