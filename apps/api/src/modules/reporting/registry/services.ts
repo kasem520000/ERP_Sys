@@ -36,6 +36,7 @@ import { SalesInvoiceService } from "../../sales/application/invoices";
 import { ReservationService } from "../../inventory/application/reservation-service";
 import { InboxService } from "../../notifications/application/inbox-service";
 import { TaxResolverService } from "../../tax/application/tax-resolver-service";
+import { TaxStatementsService } from "../../tax/application/tax-statements-service";
 import { NumberingService } from "../../accounting/application/numbering-service";
 import { PostingService } from "../../accounting/application/posting-service";
 import { PartnerSubledgerService } from "../../partners/application/subledger-service";
@@ -125,6 +126,16 @@ export interface ReportingServices {
   treasury: TreasuryQueriesService;
   partners: PartnerQueriesService;
   tax: TaxQueriesService;
+  /** PHASE-054 (W-72 — T-08, dated 2026-12-03) · the tax statements query
+   * surface — the multi-year tax position folds (the POSTED CIT runs ·
+   * the FILED/ARCHIVED declarations · the WHT certificates, per fiscal
+   * year inside the SQL) + the transfer-pricing disclosure extracts (the
+   * per-counterparty/value-band fold over the 053 dimension filters riding
+   * the segment book picker law) — the reads the W-80 report contracts
+   * consume (the DATA-SLOT law; stateless reader over the ambient tenant
+   * transaction, the same direct-construction graph the 053 depth surface
+   * builds). */
+  taxStatements: TaxStatementsService;
   users: UserQueriesService;
   audit: AuditService;
   /** PHASE-048 (W-14 — T-17, dated 2026-11-22) · the projects query
@@ -221,6 +232,9 @@ export function reportingServices(): ReportingServices {
       treasury: new TreasuryQueriesService(),
       partners: new PartnerQueriesService(),
       tax: new TaxQueriesService(),
+      // PHASE-054 (W-72 — T-08): the tax statements surface — stateless,
+      // zero injected dependencies (the 053 depth pattern verbatim).
+      taxStatements: new TaxStatementsService(),
       users: new UserQueriesService(),
       audit: new AuditService(new DrizzleAuditStore()),
       // PHASE-048 (W-14 — T-17, dated 2026-11-22): the projects engines —

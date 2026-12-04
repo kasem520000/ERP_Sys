@@ -404,3 +404,27 @@ export class TaxObligationStateError extends DomainError {
     );
   }
 }
+
+// -- the multi-year statements + the TP extracts (PHASE-054 W-72 — T-08, X-10/X-13) ----
+
+/** The statements' own shape floor (the window: ISO dates, from ≤ to; the
+ * jurisdiction: the char(2) shape) — never a silently-defaulted window. */
+export class TaxStatementInvalidError extends DomainError {
+  constructor(message: string) {
+    super("TAX_STATEMENT_INVALID", message);
+  }
+}
+
+/** The TP extract's own band-ladder floor: the thresholds are TENANT DATA
+ * (D-05's own law — never a shipped ladder): 1..4 entries, each strictly
+ * positive, strictly ascending (a non-ascending or empty-armed ladder is a
+ * wrong grouping, not a defaulted one — it refuses typed). */
+export class TpBandsInvalidError extends DomainError {
+  constructor(details: { reason: string; thresholds: readonly string[] }) {
+    super(
+      "TP_BANDS_INVALID",
+      `the transfer-pricing band ladder is invalid (${details.reason}) — the thresholds are tenant data: 1..4 strictly-positive strictly-ascending amounts`,
+      details,
+    );
+  }
+}

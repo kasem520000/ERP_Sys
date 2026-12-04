@@ -11,6 +11,7 @@ import { TaxProvisionService } from "./application/tax-provision-service";
 import { TaxDeclarationService } from "./application/tax-declaration-service";
 import { WithholdingService } from "./application/withholding-service";
 import { TaxCalendarService } from "./application/tax-calendar-service";
+import { TaxStatementsService } from "./application/tax-statements-service";
 import { PackService } from "./application/pack-service";
 import { EInvoicingService } from "./application/einvoicing-service";
 import { TaxReconciliationService } from "./application/tax-reconciliation-service";
@@ -94,6 +95,15 @@ import { TaxController } from "./presentation/tax.controller";
     // 22nd member — the 0155 widening's own writer, the same-increment
     // law; the candidate NINTH standing isolate).
     TaxCalendarService,
+    // PHASE-054 (W-72 — T-08, X-10/X-13, D-10): the multi-year tax
+    // statements + the transfer-pricing disclosure extracts — the
+    // engines' own reads (the POSTED runs · the FILED/ARCHIVED
+    // declarations · the WHT certificates folded per fiscal year inside
+    // the SQL + the per-counterparty fold over the 053 dimension filters
+    // riding the segment book picker law) — the query surface the two
+    // report contracts read at W-80 (the DATA-SLOT law; zero client-side
+    // recomputation).
+    TaxStatementsService,
   ],
   exports: [
     TaxResolverService,
@@ -109,6 +119,7 @@ import { TaxController } from "./presentation/tax.controller";
     TaxDeclarationService,
     WithholdingService,
     TaxCalendarService,
+    TaxStatementsService,
   ],
 })
 export class TaxModule implements OnModuleInit {

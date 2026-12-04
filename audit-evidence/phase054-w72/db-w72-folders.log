@@ -1,0 +1,188 @@
+
+ RUN  v3.2.7 /home/z/my-project/ERP_Sys_clone/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... ok
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/my-project/ERP_Sys_clone/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-04 00:02:06.608 UTC [10005] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-04 00:02:06.608 UTC [10005] LOG:  listening on IPv6 address "::1", port 38737
+2026-12-04 00:02:06.608 UTC [10005] LOG:  listening on IPv4 address "127.0.0.1", port 38737
+
+2026-12-04 00:02:06.609 UTC [10005] LOG:  listening on Unix socket "/tmp/.s.PGSQL.38737"
+
+2026-12-04 00:02:06.610 UTC [10008] LOG:  database system was shut down at 2026-12-04 00:02:06 UTC
+
+2026-12-04 00:02:06.611 UTC [10005] LOG:  database system is ready to accept connections
+
+ ✓ src/__db__/reporting/asof.spec.ts (2 tests) 1504ms
+   ✓ as-of freeze (posted_at cutoff) > entries posted AFTER the freeze never leak into the as-of snapshot  1253ms
+ ✓ src/__db__/reporting/payroll-compliance-reports.spec.ts (12 tests) 865ms
+ ✓ src/__db__/tax/zatca-phase1.spec.ts (11 tests) 628ms
+(node:10064) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/__db__/reporting/industry-017.spec.ts (10 tests) 583ms
+ ✓ src/__db__/reporting/industry-019.spec.ts (11 tests) 521ms
+ ✓ src/__db__/tax/tax-statements.db.spec.ts (6 tests) 464ms
+ ✓ src/__db__/reporting/industry-018.spec.ts (11 tests) 511ms
+ ✓ src/__db__/reporting/mrp-planning.spec.ts (5 tests) 442ms
+ ✓ src/__db__/reporting/manufacturing-reports.spec.ts (9 tests) 292ms
+2026-12-04 00:02:22.423 UTC [10145] ERROR:  permission denied for table tax_document_summaries
+2026-12-04 00:02:22.423 UTC [10145] STATEMENT:  UPDATE tax_document_summaries SET tax_amount = 28 WHERE tenant_id = $1
+
+2026-12-04 00:02:22.506 UTC [10150] ERROR:  permission denied for table jurisdictions
+2026-12-04 00:02:22.506 UTC [10150] STATEMENT:  INSERT INTO jurisdictions (id, country_code, country_name, country_name_ar, currency_code, minor_units, vat_status, pack_version, descriptor, source_ref)
+	       VALUES ('99999999-0000-4000-8000-000000000001', 'ZZ', 'X', 'س', 'SAR', 2, 'NO_VAT', '1', '{}', 'x')
+
+2026-12-04 00:02:22.507 UTC [10150] ERROR:  permission denied for table jurisdictions
+2026-12-04 00:02:22.507 UTC [10150] STATEMENT:  UPDATE jurisdictions SET pack_version = '9' WHERE country_code = 'SA'
+
+2026-12-04 00:02:22.508 UTC [10150] ERROR:  permission denied for table jurisdiction_tax_rates
+2026-12-04 00:02:22.508 UTC [10150] STATEMENT:  DELETE FROM jurisdiction_tax_rates WHERE rate = 15
+
+2026-12-04 00:02:22.508 UTC [10150] ERROR:  permission denied for table tax_treatments
+2026-12-04 00:02:22.508 UTC [10150] STATEMENT:  UPDATE tax_treatments SET name = 'X' WHERE key = 'EXEMPT'
+
+2026-12-04 00:02:22.509 UTC [10150] ERROR:  permission denied for table tax_treatments
+2026-12-04 00:02:22.509 UTC [10150] STATEMENT:  INSERT INTO tax_treatments (key, name, name_ar, taxable, sort_order) VALUES ('X', 'X', 'س', true, 9)
+
+ ✓ src/__db__/tax/vat-return.spec.ts (13 tests) 418ms
+ ✓ src/__db__/reporting/industry.spec.ts (8 tests) 335ms
+ ✓ src/__db__/reporting/wms-reports.spec.ts (9 tests) 265ms
+ ✓ src/__db__/reporting/render.spec.ts (2 tests) 1501ms
+ ✓ src/__db__/tax/pack-eg.spec.ts (10 tests) 237ms
+ ✓ src/__db__/tax/pack-om.spec.ts (10 tests) 245ms
+ ✓ src/__db__/accounting/segment-statements.db.spec.ts (15 tests) 277ms
+ ✓ src/__db__/tax/withholding.db.spec.ts (5 tests) 257ms
+ ✓ src/__db__/tax/pack-jo.spec.ts (10 tests) 281ms
+ ✓ src/__db__/tax/pack-ae.spec.ts (10 tests) 240ms
+ ✓ src/__db__/tax/pack-bh.spec.ts (10 tests) 236ms
+ ✓ src/__db__/tax/fake-authority.spec.ts (6 tests) 209ms
+ ✓ src/__db__/tax/tax-declaration.db.spec.ts (5 tests) 204ms
+ ✓ src/__db__/accounting/dimension-engine.db.spec.ts (12 tests) 237ms
+ ✓ src/__db__/tax/tax-calendar.db.spec.ts (4 tests) 201ms
+ ✓ src/__db__/tax/tax-provision.db.spec.ts (7 tests) 193ms
+ ✓ src/__db__/tax/pack-iq.spec.ts (3 tests) 155ms
+ ✓ src/__db__/reporting/exports.spec.ts (4 tests) 162ms
+ ✓ src/__db__/tax/pack-sa.spec.ts (10 tests) 128ms
+ ✓ src/__db__/tax/pack-ye.spec.ts (3 tests) 116ms
+ ✓ src/__db__/tax/pack-kw.spec.ts (3 tests) 117ms
+2026-12-04 00:02:28.787 UTC [10305] ERROR:  division by zero
+2026-12-04 00:02:28.787 UTC [10305] STATEMENT:  SELECT 1/0
+
+2026-12-04 00:02:28.788 UTC [10305] ERROR:  current transaction is aborted, commands ignored until end of transaction block
+2026-12-04 00:02:28.788 UTC [10305] STATEMENT:  
+	    UPDATE report_runs SET
+	      status = 'FAILED',
+	      stage = 'failed',
+	      -- PHASE-013 fix (T-TESTS): a pre-execution failure (FORBIDDEN_AT_RUN)
+	      -- hits a QUEUED row whose started_at is still NULL; the
+	      -- ck_report_runs_finished_requires_started check then rejected the
+	      -- finished_at write, so the typed error never surfaced. Start the
+	      -- attempt at the failure moment when nothing ran before it.
+	      started_at = COALESCE(started_at, now()),
+	      finished_at = now(),
+	      duration_ms = $1,
+	      error_code = $2,
+	      error_detail = $3::jsonb,
+	      artifacts = NULL
+	    WHERE id = $4
+	  
+
+2026-12-04 00:02:28.803 UTC [10305] ERROR:  division by zero
+2026-12-04 00:02:28.803 UTC [10305] STATEMENT:  SELECT 1/0
+
+2026-12-04 00:02:28.803 UTC [10305] ERROR:  current transaction is aborted, commands ignored until end of transaction block
+2026-12-04 00:02:28.803 UTC [10305] STATEMENT:  
+	    UPDATE report_runs SET
+	      status = 'FAILED',
+	      stage = 'failed',
+	      -- PHASE-013 fix (T-TESTS): a pre-execution failure (FORBIDDEN_AT_RUN)
+	      -- hits a QUEUED row whose started_at is still NULL; the
+	      -- ck_report_runs_finished_requires_started check then rejected the
+	      -- finished_at write, so the typed error never surfaced. Start the
+	      -- attempt at the failure moment when nothing ran before it.
+	      started_at = COALESCE(started_at, now()),
+	      finished_at = now(),
+	      duration_ms = $1,
+	      error_code = $2,
+	      error_detail = $3::jsonb,
+	      artifacts = NULL
+	    WHERE id = $4
+	  
+
+ ✓ src/__db__/reporting/runs.spec.ts (7 tests) 113ms
+ ✓ src/__db__/tax/pack-qa.spec.ts (3 tests) 112ms
+ ✓ src/__db__/tax/certificates.spec.ts (9 tests) 87ms
+ ✓ src/__db__/reporting/talent-reports.spec.ts (12 tests) 76ms
+ ✓ src/__db__/reporting/golden.spec.ts (6 tests) 64ms
+ ✓ src/__db__/reporting/hr-reports.spec.ts (9 tests) 54ms
+ ✓ src/__db__/tax/spoof.spec.ts (5 tests) 27ms
+ ✓ src/__db__/reporting/dashboard.db.spec.ts (7 tests) 50ms
+ ✓ src/__db__/tax/submissions-registry.spec.ts (13 tests) 52ms
+ ✓ src/__db__/reporting/outbound-delivery-log.spec.ts (6 tests) 26ms
+ ✓ src/__db__/reporting/einvoicing-log.spec.ts (4 tests) 20ms
+
+ Test Files  41 passed (41)
+      Tests  317 passed (317)
+   Start at  00:02:05
+   Duration  23.89s (transform 3.63s, setup 0ms, collect 6.23s, tests 12.51s, environment 0ms, prepare 53ms)
+
+2026-12-04 00:02:29.577 UTC [10005] LOG:  received fast shutdown request
+2026-12-04 00:02:29.577 UTC [10005] LOG:  aborting any active transactions
+2026-12-04 00:02:29.577 UTC [10283] FATAL:  terminating connection due to administrator command
+
+2026-12-04 00:02:29.578 UTC [10341] FATAL:  terminating connection due to administrator command
+
+2026-12-04 00:02:29.580 UTC [10005] LOG:  background worker "logical replication launcher" (PID 10011) exited with exit code 1
+
+2026-12-04 00:02:29.581 UTC [10006] LOG:  shutting down
+2026-12-04 00:02:29.581 UTC [10006] LOG:  checkpoint starting: shutdown immediate
+
+(node:10064) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(node:10064) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-12-04 00:02:29.617 UTC [10006] LOG:  checkpoint complete: wrote 4994 buffers (30.5%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.027 s, sync=0.010 s, total=0.037 s; sync files=3283, longest=0.001 s, average=0.001 s; distance=38548 kB, estimate=38548 kB; lsn=0/3A83968, redo lsn=0/3A83968
+
+2026-12-04 00:02:29.626 UTC [10005] LOG:  database system is shut down
+

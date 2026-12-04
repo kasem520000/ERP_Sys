@@ -116,6 +116,71 @@ export interface PeriodComparisonResult {
   };
 }
 
+/**
+ * PHASE-054 (W-72 — T-08, dated 2026-12-03): the segment-filter resolution
+ * EXPORTED for the tax statements' TP extract read — the SAME fail-closed
+ * resolution law (the definition code against the 0132 register + the value
+ * against its source), never a parallel re-implementation. The class's own
+ * private resolution delegates here (zero behavior change — the 053 specs
+ * stay byte-identical).
+ */
+export async function resolveSegmentClause(input: {
+  readonly dimensionCode?: string;
+  readonly valueId?: string;
+}): Promise<SegmentClause | undefined> {
+  const hasCode = input.dimensionCode !== undefined && input.dimensionCode !== "";
+  const hasValue = input.valueId !== undefined && input.valueId !== "";
+  if (!hasCode && !hasValue) {
+    return undefined; // the consolidated book
+  }
+  if (hasCode !== hasValue) {
+    throw new SegmentValueUnknownError({
+      dimensionCode: input.dimensionCode ?? "<missing>",
+      valueId: input.valueId ?? "<missing>",
+    });
+  }
+  const definitions = await dimensionStore.listDimensionDefinitions();
+  const definition = definitions.find((row) => row.code === input.dimensionCode);
+  if (definition === undefined) {
+    throw new SegmentDimensionUnknownError(input.dimensionCode!);
+  }
+  if (definition.status !== "ACTIVE") {
+    throw new SegmentDimensionInactiveError(definition.code);
+  }
+  if (definition.kind === "HOT") {
+    const hotColumn = definition.hotSlot ?? "DEPARTMENT";
+    if (hotColumn === "EMPLOYEE") {
+      const employee = await dimensionStore.findEmployeeStamp(input.valueId!);
+      if (employee === undefined || employee.status !== "ACTIVE") {
+        throw new SegmentValueUnknownError({
+          dimensionCode: definition.code,
+          valueId: input.valueId!,
+        });
+      }
+    } else if (
+      !definition.values.some((value) => value.code === input.valueId)
+    ) {
+      throw new SegmentValueUnknownError({
+        dimensionCode: definition.code,
+        valueId: input.valueId!,
+      });
+    }
+    return {
+      kind: "HOT",
+      code: definition.code,
+      hotColumn,
+      valueId: input.valueId!,
+    };
+  }
+  if (!definition.values.some((value) => value.code === input.valueId)) {
+    throw new SegmentValueUnknownError({
+      dimensionCode: definition.code,
+      valueId: input.valueId!,
+    });
+  }
+  return { kind: "BAG", code: definition.code, hotColumn: null, valueId: input.valueId! };
+}
+
 @Injectable()
 export class SegmentStatementsService {
   /** The ONE statement machinery (the reporting locator's own
@@ -259,62 +324,17 @@ export class SegmentStatementsService {
    * a silent consolidated fallback (a filter the register cannot resolve
    * is a wrong-answer-with-200-face if it falls back; it refuses instead).
    * Absent BOTH code and value → undefined (the consolidated book).
+   *
+   * PHASE-054 (W-72 — T-08): the law's body now lives in the exported
+   * `resolveSegmentClause` (the tax statements' TP extract reads through
+   * the SAME law) — this private member delegates to it (zero behavior
+   * change, zero duplication).
    */
-  private async resolveSegment(input: {
+  private resolveSegment(input: {
     readonly dimensionCode?: string;
     readonly valueId?: string;
   }): Promise<SegmentClause | undefined> {
-    const hasCode = input.dimensionCode !== undefined && input.dimensionCode !== "";
-    const hasValue = input.valueId !== undefined && input.valueId !== "";
-    if (!hasCode && !hasValue) {
-      return undefined; // the consolidated book
-    }
-    if (hasCode !== hasValue) {
-      throw new SegmentValueUnknownError({
-        dimensionCode: input.dimensionCode ?? "<missing>",
-        valueId: input.valueId ?? "<missing>",
-      });
-    }
-    const definitions = await dimensionStore.listDimensionDefinitions();
-    const definition = definitions.find((row) => row.code === input.dimensionCode);
-    if (definition === undefined) {
-      throw new SegmentDimensionUnknownError(input.dimensionCode!);
-    }
-    if (definition.status !== "ACTIVE") {
-      throw new SegmentDimensionInactiveError(definition.code);
-    }
-    if (definition.kind === "HOT") {
-      const hotColumn = definition.hotSlot ?? "DEPARTMENT";
-      if (hotColumn === "EMPLOYEE") {
-        const employee = await dimensionStore.findEmployeeStamp(input.valueId!);
-        if (employee === undefined || employee.status !== "ACTIVE") {
-          throw new SegmentValueUnknownError({
-            dimensionCode: definition.code,
-            valueId: input.valueId!,
-          });
-        }
-      } else if (
-        !definition.values.some((value) => value.code === input.valueId)
-      ) {
-        throw new SegmentValueUnknownError({
-          dimensionCode: definition.code,
-          valueId: input.valueId!,
-        });
-      }
-      return {
-        kind: "HOT",
-        code: definition.code,
-        hotColumn,
-        valueId: input.valueId!,
-      };
-    }
-    if (!definition.values.some((value) => value.code === input.valueId)) {
-      throw new SegmentValueUnknownError({
-        dimensionCode: definition.code,
-        valueId: input.valueId!,
-      });
-    }
-    return { kind: "BAG", code: definition.code, hotColumn: null, valueId: input.valueId! };
+    return resolveSegmentClause(input);
   }
 }
 

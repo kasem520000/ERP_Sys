@@ -776,8 +776,14 @@ function segmentHotColumnFragment(column: SegmentHotColumn): ReturnType<typeof s
 
 /** The segment WHERE fragment (empty when no filter — the zero-behavior
  * change law: the consolidated reads byte-identical to the pre-W-55
- * queries when the clause is absent). */
-function segmentPredicate(segment: SegmentClause | undefined): ReturnType<typeof sql> {
+ * queries when the clause is absent).
+ *
+ * PHASE-054 (W-72 — T-08, dated 2026-12-03): EXPORTED for the tax
+ * statements' TP extract read — the SAME predicate fragment the tax-side
+ * per-counterparty fold interpolates (the segment book picker law, D-10:
+ * the 053 dimension filters ride the EXISTING predicate, never a parallel
+ * re-implementation of the law). */
+export function segmentPredicate(segment: SegmentClause | undefined): ReturnType<typeof sql> {
   if (segment === undefined) {
     return sql``;
   }
@@ -802,7 +808,11 @@ export interface BookClause {
   kind: "IFRS" | "ZAKAT";
 }
 
-function bookPredicate(book: BookClause | undefined): ReturnType<typeof sql> {
+/** PHASE-054 (W-72 — T-08, dated 2026-12-03): EXPORTED for the tax
+ * statements' TP extract read — the SAME dual-book predicate fragment
+ * the tax-side per-counterparty fold interpolates (the segment book
+ * picker law, D-10 — the ruling (د)'s own law reused, never re-written). */
+export function bookPredicate(book: BookClause | undefined): ReturnType<typeof sql> {
   if (book === undefined || book.kind === "IFRS") {
     return sql` AND e.book IS NULL`;
   }
