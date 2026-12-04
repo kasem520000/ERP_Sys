@@ -184,6 +184,23 @@ export const FEATURE_DEPS: Readonly<Record<string, readonly string[]>> = Object.
   "tax.einvoicing_framework": ["tax.engine", "sales.invoices"],
   "tax.einvoicing_zatca": ["tax.einvoicing_framework"],
   "tax.einvoicing_eta": ["tax.einvoicing_framework"],
+  // PHASE-054 (W-73 — T-09, dated 2026-12-03 — THE HONEST CATCH): the six
+  // compliance-pack flags the 0152 plan grants (business + enterprise)
+  // landed WITHOUT this closed-catalog registration — the BR-040 closure
+  // reports unknown keys as missing themselves, so every business-plan
+  // tenant's merged validation failed from W-67 until the W-73 battery's
+  // import-toolkit arm caught it. Registered NOW with the closure-safe
+  // honest edges (every dependency inside BOTH plans' seed sets: the
+  // einvoicing_framework edge is impossible — business does not carry it;
+  // the per-tenant ZATCA/ETA e-invoicing entitlements stay composable,
+  // and the Phase-2 flag's own CSID-enrollment gate is a runtime state,
+  // never a catalog edge — the phase doc §4's own letter).
+  "tax.corporate": ["tax.engine"],
+  "tax.withholding": ["tax.engine"],
+  "tax.calendar": ["tax.engine"],
+  "tax.audit_file": ["tax.engine", "accounting.general_ledger"],
+  "tax.zatca_phase2": ["tax.engine"],
+  "tax.eta": ["tax.engine"],
   // reporting
   "reporting.engine": ["accounting.general_ledger"],
   "reporting.financial_statements": ["reporting.engine"],

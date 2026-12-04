@@ -14,6 +14,7 @@ import { TaxProvisionService } from "../application/tax-provision-service";
 import { TaxDeclarationService } from "../application/tax-declaration-service";
 import { WithholdingService } from "../application/withholding-service";
 import { TaxCalendarService } from "../application/tax-calendar-service";
+import { SaftExportService } from "../application/saft-export-service";
 import { PackService } from "../application/pack-service";
 import { EInvoicingService } from "../application/einvoicing-service";
 import { TaxReconciliationService } from "../application/tax-reconciliation-service";
@@ -298,6 +299,7 @@ export class TaxController {
     @Inject(TaxDeclarationService) private readonly taxDeclarations: TaxDeclarationService,
     @Inject(WithholdingService) private readonly withholding: WithholdingService,
     @Inject(TaxCalendarService) private readonly taxCalendar: TaxCalendarService,
+    @Inject(SaftExportService) private readonly saftExport: SaftExportService,
   ) {}
 
   // -- reference data (read-only packs + treatments) ------------------------------
@@ -882,6 +884,27 @@ export class TaxController {
   async cancelObligation(@Req() request: Request, @Param("id") id: string): Promise<unknown> {
     const identity = requireIdentity(request);
     return envelope(await this.taxCalendar.cancelObligation(identity.userId, id));
+  }
+
+  // -- the SAF-T-style audit-file export wizard (PHASE-054 W-73 — X-12/D-11; matrix §3.7 — the 0152-seeded key) --
+
+  @Post("audit-file/exports")
+  @RequirePermissions("tax.audit_file.export")
+  @HttpCode(HttpStatus.OK)
+  async exportAuditFile(@Req() request: Request, @Body() body: unknown): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const input = z.object({ fromDate: DATE, toDate: DATE }).parse(body);
+    const result = await this.saftExport.exportAuditFile(identity.userId, {
+      fromDate: input.fromDate,
+      toDate: input.toDate,
+    });
+    return envelope({
+      schemaVersion: result.schemaVersion,
+      url: result.url,
+      expiresInSeconds: result.expiresInSeconds,
+      sha256: result.sha256,
+      bytes: result.bytes,
+    });
   }
 
   // -- INV-012 reconciliation (T11 — the framework registration) -----------------------

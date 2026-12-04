@@ -61,13 +61,19 @@ export class CrossTenantObjectAccessError extends DomainError {
   }
 }
 
-/** Upload allow-list (§2.7 constraints): attachments the platform accepts. */
+/** Upload allow-list (§2.7 constraints): attachments the platform accepts.
+ *
+ * PHASE-054 (W-73 — T-09, dated 2026-12-03): `application/xml` joins the
+ * list — the SAF-T-style audit-file export's own file face (the export
+ * writes ride the same content-type gate; the platform's attachments gain
+ * XML documents, disclosed at the wave) — the X-12 wizard's own need. */
 export const ALLOWED_CONTENT_TYPES: ReadonlySet<string> = new Set([
   "application/pdf",
   "image/png",
   "image/jpeg",
   "image/webp",
   "text/csv",
+  "application/xml",
   "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
 ]);
 

@@ -1819,6 +1819,13 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/tax/calendar/obligations/:id/cancel",
     permission: "tax.calendar.manage",
   },
+  // PHASE-054 (W-73 — T-09, X-12/D-11; matrix §3.7): the SAF-T-style
+  // audit-file export wizard's own act on the 0152-seeded key.
+  {
+    method: "POST",
+    path: "/api/v1/tax/audit-file/exports",
+    permission: "tax.audit_file.export",
+  },
   // -- PHASE-038 (Blueprint v3.0 · CR-08; matrix §3.16): the procurement
   // sourcing + supplier-collaboration surfaces — the RFQ negotiation loop
   // (H-11/P-01), quotes (P-02), comparison/award with the 3-bid floor

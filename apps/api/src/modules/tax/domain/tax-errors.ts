@@ -428,3 +428,12 @@ export class TpBandsInvalidError extends DomainError {
     );
   }
 }
+
+/** The SAF-T audit-file export's own shape floor (the window: REAL ISO
+ * calendar dates by the round-trip law, from ≤ to — the W-72 statements'
+ * precedent verbatim). */
+export class SaftExportError extends DomainError {
+  constructor(message: string) {
+    super("SAFT_EXPORT_INVALID", message);
+  }
+}

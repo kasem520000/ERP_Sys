@@ -12,6 +12,7 @@ import { TaxDeclarationService } from "./application/tax-declaration-service";
 import { WithholdingService } from "./application/withholding-service";
 import { TaxCalendarService } from "./application/tax-calendar-service";
 import { TaxStatementsService } from "./application/tax-statements-service";
+import { SaftExportService } from "./application/saft-export-service";
 import { PackService } from "./application/pack-service";
 import { EInvoicingService } from "./application/einvoicing-service";
 import { TaxReconciliationService } from "./application/tax-reconciliation-service";
@@ -104,6 +105,13 @@ import { TaxController } from "./presentation/tax.controller";
     // report contracts read at W-80 (the DATA-SLOT law; zero client-side
     // recomputation).
     TaxStatementsService,
+    // PHASE-054 (W-73 — T-09, X-12, D-11): the SAF-T-style audit-file
+    // export wizard's own engine — the structured XML generation per the
+    // documented schema map (docs/localization/SAF-T-SCHEMA.md) over the
+    // reporting engine's document-generation pattern (the file face:
+    // stored through the files module + the signed URL + the audited
+    // issuance; the schema validation IN the test suite).
+    SaftExportService,
   ],
   exports: [
     TaxResolverService,
@@ -120,6 +128,7 @@ import { TaxController } from "./presentation/tax.controller";
     WithholdingService,
     TaxCalendarService,
     TaxStatementsService,
+    SaftExportService,
   ],
 })
 export class TaxModule implements OnModuleInit {
