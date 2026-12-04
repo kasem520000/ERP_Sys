@@ -56,6 +56,20 @@ export {
   type Zatca2Transport,
 } from "../application/zatca/clearance-client";
 export { ZatcaSubmissionService } from "../application/zatca/submission-service";
+// PHASE-054 (W-78 — T-13, X-09/D-15): the Egypt ETA submission client
+// (the gated live-call boundary over the documented stub — DR-003
+// standing) + the pipeline (the eta_submissions mirror state machine —
+// the provider-swap law's own shape).
+export {
+  EtaSubmissionClient,
+  ETA2_UNMET_GATE_ITEMS,
+  type Eta2Transport,
+} from "../application/eta/eta-client";
+export {
+  EtaSubmissionService,
+  canonicalSubmissionJson,
+  type EtaSubmissionDocument,
+} from "../application/eta/eta-submission-service";
 export {
   generateUblInvoice,
   type UblInvoiceLine,

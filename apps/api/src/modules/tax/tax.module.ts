@@ -36,6 +36,17 @@ import { CsidService } from "./application/zatca/csid-service";
 import { ZatcaSubmissionService } from "./application/zatca/submission-service";
 import { ZatcaClearanceClient } from "./application/zatca/clearance-client";
 import { ZatcaGenerationAdapter } from "./adapters/zatca/zatca-stub";
+// PHASE-054 (W-78 — T-13, X-09/D-15): the Egypt ETA submission pipeline —
+// the 0150 eta_submissions MIRROR register's write path (the provider-swap
+// law: the same pipeline shape over the mirror — the status ladder
+// SUBMITTED → ACCEPTED/REJECTED/FAILED + the retry chain + the one-live +
+// re-drive laws) under the regimeVerified-gated client over the
+// DOCUMENTED STUB (the live submission refuses with the explicit
+// UNVERIFIED error naming DR-003's unmet gate items until the
+// verification log's ETA rows turn VERIFIED — DR-003 standing).
+import { EtaSubmissionService } from "./application/eta/eta-submission-service";
+import { EtaSubmissionClient } from "./application/eta/eta-client";
+import { EtaStubAdapter } from "./adapters/eta/eta-stub";
 import { StatementQueries } from "../accounting/application/statement-queries";
 import { PackService } from "./application/pack-service";
 import { EInvoicingService } from "./application/einvoicing-service";
@@ -171,6 +182,19 @@ import { TaxController } from "./presentation/tax.controller";
     // pipeline — the zatca_submissions state machine over the pure
     // generation + the REAL crypto artifacts.
     ZatcaSubmissionService,
+    // PHASE-054 (W-78 — T-13, X-09/D-15): THE GATED CLIENT — the mirror
+    // of the W-77 seam. The production transport is the DOCUMENTED
+    // STUB (regimeVerified = false — DR-003's DEFERRED recommendation
+    // stands; the gate refuses every live submission with the explicit
+    // UNVERIFIED error naming the unmet gate items until the
+    // verification log's ETA rows turn VERIFIED; the fake-eta harness
+    // rides the same seam in tests); a future verified wire adapter
+    // (after DR-003's gates close) is a TRANSPORT SWAP at this injection
+    // — never a pipeline rework (the provider-swap law).
+    { provide: EtaSubmissionClient, useValue: new EtaSubmissionClient(new EtaStubAdapter()) },
+    // PHASE-054 (W-78 — T-13, X-09/D-15): the eta_submissions state
+    // machine — the ZATCA pipeline shape over the 0150 mirror register.
+    EtaSubmissionService,
   ],
   exports: [
     TaxResolverService,
@@ -192,6 +216,7 @@ import { TaxController } from "./presentation/tax.controller";
     UblService,
     CsidService,
     ZatcaSubmissionService,
+    EtaSubmissionService,
   ],
 })
 export class TaxModule implements OnModuleInit {

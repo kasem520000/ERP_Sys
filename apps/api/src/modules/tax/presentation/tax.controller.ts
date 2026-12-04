@@ -25,6 +25,10 @@ import { CsidService } from "../application/zatca/csid-service";
 // PHASE-054 (W-77 — T-12, X-08/D-14): the clearance/reporting pipeline
 // (the zatca_submissions state machine under the gated client).
 import { ZatcaSubmissionService } from "../application/zatca/submission-service";
+// PHASE-054 (W-78 — T-13, X-09/D-15): the Egypt ETA submission pipeline
+// (the eta_submissions mirror state machine under the gated client over
+// the documented stub — DR-003 standing).
+import { EtaSubmissionService } from "../application/eta/eta-submission-service";
 import { PackService } from "../application/pack-service";
 import { EInvoicingService } from "../application/einvoicing-service";
 import { TaxReconciliationService } from "../application/tax-reconciliation-service";
@@ -188,6 +192,15 @@ const csidRecordSchema = z.object({
 const zatcaSubmitSchema = z.object({
   invoiceId: UUID,
   environment: z.enum(["SIMULATION", "PRODUCTION"]).optional(),
+  retryOf: UUID.nullish(),
+});
+
+// PHASE-054 (W-78 — T-13, X-09/D-15): the Egypt ETA submission schema —
+// the invoice + the resubmission chain link (a NEW row chained to a
+// REJECTED parent via retry_of; history append-only — the mirror's own
+// shape; NO environment enum: the mirror carries no CSID enrollment).
+const etaSubmitSchema = z.object({
+  invoiceId: UUID,
   retryOf: UUID.nullish(),
 });
 
@@ -363,6 +376,11 @@ export class TaxController {
     // pipeline (the zatca_submissions state machine under the gated
     // client).
     @Inject(ZatcaSubmissionService) private readonly zatcaSubmissions: ZatcaSubmissionService,
+    // PHASE-054 (W-78 — T-13, X-09/D-15): the Egypt ETA submission
+    // pipeline (the eta_submissions mirror state machine under the
+    // gated client over the documented stub — the live submission
+    // refuses until the verification log's ETA rows turn VERIFIED).
+    @Inject(EtaSubmissionService) private readonly etaSubmissions: EtaSubmissionService,
   ) {}
 
   // -- reference data (read-only packs + treatments) ------------------------------
@@ -1135,6 +1153,48 @@ export class TaxController {
   @RequirePermissions("tax.zatca.submit")
   async findZatcaSubmission(@Param("id") id: string): Promise<unknown> {
     return envelope(await this.zatcaSubmissions.find(id));
+  }
+
+  // -- the Egypt ETA submission pipeline (PHASE-054 W-78 — T-13, X-09/D-15; matrix §3.7 — the 0152-seeded key) --
+
+  /**
+   * THE SUBMISSION ACT (the mirror): the POSTED EG invoice → the gated
+   * client (the documented stub refuses the live submission with the
+   * explicit UNVERIFIED error naming DR-003's unmet gate items while the
+   * regime stays unverified — zero residue) → the ADAPTER-NEUTRAL
+   * artifact (the canonical submission document, SEALED at rest — NO
+   * ETA wire format is fabricated) → the eta_submissions row (SUBMITTED
+   * → ACCEPTED · REJECTED with the structured triage · FAILED
+   * re-drivable on the same row).
+   */
+  @Post("eta/submissions")
+  @RequirePermissions("tax.eta.manage")
+  @HttpCode(HttpStatus.CREATED)
+  async submitEta(@Req() request: Request, @Body() body: unknown): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const input = etaSubmitSchema.parse(body);
+    return envelope(
+      await this.etaSubmissions.submit({
+        invoiceId: input.invoiceId,
+        retryOf: input.retryOf ?? null,
+        actorId: identity.userId,
+      }),
+    );
+  }
+
+  @Get("eta/submissions")
+  @RequirePermissions("tax.eta.manage")
+  async listEtaSubmissions(@Query("status") status?: string): Promise<unknown> {
+    const statusEnum = z
+      .enum(["SUBMITTED", "ACCEPTED", "REJECTED", "FAILED"])
+      .optional();
+    return envelope(await this.etaSubmissions.list({ status: statusEnum.parse(status) }));
+  }
+
+  @Get("eta/submissions/:id")
+  @RequirePermissions("tax.eta.manage")
+  async findEtaSubmission(@Param("id") id: string): Promise<unknown> {
+    return envelope(await this.etaSubmissions.find(id));
   }
 
   // -- INV-012 reconciliation (T11 — the framework registration) -----------------------

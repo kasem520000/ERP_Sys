@@ -1902,6 +1902,26 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/tax/zatca/submissions/:id",
     permission: "tax.zatca.submit",
   },
+  // PHASE-054 (W-78 — T-13, X-09/D-15; matrix §3.7): the Egypt ETA
+  // submission pipeline's three routes — the mirror of the W-77 surface
+  // (the submission act under the gated client over the documented stub
+  // + the reads) on the 0152-seeded key (zero new keys — the drift
+  // stays 394; ROUTE_PERMISSIONS 1,380 → 1,383).
+  {
+    method: "POST",
+    path: "/api/v1/tax/eta/submissions",
+    permission: "tax.eta.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/tax/eta/submissions",
+    permission: "tax.eta.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/tax/eta/submissions/:id",
+    permission: "tax.eta.manage",
+  },
   // -- PHASE-038 (Blueprint v3.0 · CR-08; matrix §3.16): the procurement
   // sourcing + supplier-collaboration surfaces — the RFQ negotiation loop
   // (H-11/P-01), quotes (P-02), comparison/award with the 3-bid floor

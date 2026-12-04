@@ -1,0 +1,180 @@
+
+> @erp/api@0.1.0 test:db /home/z/my-project/ERP_Sys_clone/apps/api
+> vitest run --config vitest.db.config.ts src/__db__/tax/ src/__db__/files.db.spec.ts src/__db__/identity-flows.db.spec.ts
+
+
+ RUN  v3.2.7 /home/z/my-project/ERP_Sys_clone/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... ok
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/my-project/ERP_Sys_clone/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-04 23:12:06.873 UTC [17983] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-04 23:12:06.873 UTC [17983] LOG:  listening on IPv6 address "::1", port 45607
+2026-12-04 23:12:06.873 UTC [17983] LOG:  listening on IPv4 address "127.0.0.1", port 45607
+
+2026-12-04 23:12:06.874 UTC [17983] LOG:  listening on Unix socket "/tmp/.s.PGSQL.45607"
+
+2026-12-04 23:12:06.875 UTC [17986] LOG:  database system was shut down at 2026-12-04 23:12:06 UTC
+
+2026-12-04 23:12:06.877 UTC [17983] LOG:  database system is ready to accept connections
+
+{"level":40,"time":1796425933869,"service":"erp-api","module":"identity","user_id":"01a24354-6161-7000-91a5-589254e4ca7b","msg":"temporary lockout engaged (R-01)"}
+{"level":40,"time":1796425934024,"service":"erp-api","module":"identity","email_hash":"405489a6a8e8","msg":"login attempt for unknown email"}
+{"level":40,"time":1796425934328,"service":"erp-api","module":"identity","email_hash":"fe90e9be6563","msg":"login attempt for unknown email"}
+{"level":40,"time":1796425934329,"service":"erp-api","module":"identity","email_hash":"236f1b9d195a","msg":"login attempt for unknown email"}
+{"level":40,"time":1796425934330,"service":"erp-api","module":"identity","email_hash":"0b62835181c6","msg":"login attempt for unknown email"}
+{"level":40,"time":1796425934331,"service":"erp-api","module":"identity","email_hash":"1c3ae17b41ed","msg":"login attempt for unknown email"}
+{"level":40,"time":1796425934332,"service":"erp-api","module":"identity","email_hash":"f794a635dbba","msg":"login attempt for unknown email"}
+{"level":40,"time":1796425934332,"service":"erp-api","module":"identity","email_hash":"a0a18e76e0be","msg":"login attempt for unknown email"}
+{"level":40,"time":1796425934333,"service":"erp-api","module":"identity","email_hash":"6411faf0d2b7","msg":"login attempt for unknown email"}
+{"level":40,"time":1796425934334,"service":"erp-api","module":"identity","email_hash":"3bea867b9b16","msg":"login attempt for unknown email"}
+{"level":40,"time":1796425934334,"service":"erp-api","module":"identity","email_hash":"3b789b5ed688","msg":"login attempt for unknown email"}
+{"level":40,"time":1796425934335,"service":"erp-api","module":"identity","email_hash":"2b71691224f2","msg":"login attempt for unknown email"}
+{"level":30,"time":1796425935452,"service":"erp-api","module":"identity","user_id":"01a24354-69c6-7000-a3a8-b4a98d111338","msg":"password reset consumed; all sessions revoked"}
+ ✓ src/__db__/identity-flows.db.spec.ts (21 tests) 5150ms
+   ✓ login + progressive lockout (R-01, R-02, acceptance 1/2) > argon2id-verified login issues a rotating session and records user.login  382ms
+   ✓ login + progressive lockout (R-01, R-02, acceptance 1/2) > progressive lockout: N failures → temporary lock, never permanent; counters reset on success (R-01)  1025ms
+   ✓ session windows + rotation (M-01, M-02, M-04, M-10) > owner revokes another user's session — dead immediately (M-10)  302ms
+   ✓ session windows + rotation (M-01, M-02, M-04, M-10) > password reset consume revokes every session (M-08 + AUTHENTICATION §4)  304ms
+   ✓ TOTP MFA (M-06, M-07, acceptance 3) > enroll → verify confirms; same-code replay rejected; recovery codes single-use  604ms
+   ✓ invitations (acceptance flow; single-use/expiry/revocation) > issue → accept creates membership + PENDING user path with password; token single-use  349ms
+   ✓ route × role permission checklist (acceptance 5) > every protected route: owner template grants it, viewer template does not (identity/audit plane)  367ms
+2026-12-04 23:12:19.077 UTC [18073] ERROR:  duplicate key value violates unique constraint "uq_eta_submissions_tenant_no"
+2026-12-04 23:12:19.077 UTC [18073] STATEMENT:  
+	        INSERT INTO eta_submissions (id, tenant_id, created_by, submission_no, source_type,
+	          source_id, invoice_no, document_digest, document_artifact_uri, status,
+	          response_bag, retry_of_submission_id)
+	        VALUES ($1, erp.current_tenant_id(), $2, $3,
+	          $4, $5, $6,
+	          $7, $8, 'SUBMITTED', '{}'::jsonb,
+	          $9)
+	      
+
+ ✓ src/__db__/tax/eta-submission.db.spec.ts (6 tests) 644ms
+2026-12-04 23:12:19.878 UTC [18126] ERROR:  duplicate key value violates unique constraint "uq_zatca_submissions_tenant_no"
+2026-12-04 23:12:19.878 UTC [18126] STATEMENT:  
+	        INSERT INTO zatca_submissions (id, tenant_id, created_by, submission_no, source_type,
+	          source_id, invoice_no, certificate_id, invoice_counter, previous_invoice_hash,
+	          ubl_digest, ubl_artifact_uri, status, response_bag, retry_of_submission_id)
+	        VALUES ($1, erp.current_tenant_id(), $2, $3,
+	          $4, $5, $6, $7,
+	          $8, $9,
+	          $10, $11, 'SUBMITTED', '{}'::jsonb,
+	          $12)
+	      
+
+ ✓ src/__db__/tax/zatca-clearance.db.spec.ts (6 tests) 712ms
+ ✓ src/__db__/tax/zatca-phase1.spec.ts (11 tests) 672ms
+ ✓ src/__db__/tax/zatca-ubl.db.spec.ts (5 tests) 594ms
+ ✓ src/__db__/tax/tax-statements.db.spec.ts (6 tests) 521ms
+2026-12-04 23:12:22.867 UTC [18174] ERROR:  permission denied for table tax_document_summaries
+2026-12-04 23:12:22.867 UTC [18174] STATEMENT:  UPDATE tax_document_summaries SET tax_amount = 28 WHERE tenant_id = $1
+
+2026-12-04 23:12:22.938 UTC [18179] ERROR:  permission denied for table jurisdictions
+2026-12-04 23:12:22.938 UTC [18179] STATEMENT:  INSERT INTO jurisdictions (id, country_code, country_name, country_name_ar, currency_code, minor_units, vat_status, pack_version, descriptor, source_ref)
+	       VALUES ('99999999-0000-4000-8000-000000000001', 'ZZ', 'X', 'س', 'SAR', 2, 'NO_VAT', '1', '{}', 'x')
+
+2026-12-04 23:12:22.939 UTC [18179] ERROR:  permission denied for table jurisdictions
+2026-12-04 23:12:22.939 UTC [18179] STATEMENT:  UPDATE jurisdictions SET pack_version = '9' WHERE country_code = 'SA'
+
+2026-12-04 23:12:22.940 UTC [18179] ERROR:  permission denied for table jurisdiction_tax_rates
+2026-12-04 23:12:22.940 UTC [18179] STATEMENT:  DELETE FROM jurisdiction_tax_rates WHERE rate = 15
+
+2026-12-04 23:12:22.940 UTC [18179] ERROR:  permission denied for table tax_treatments
+2026-12-04 23:12:22.940 UTC [18179] STATEMENT:  UPDATE tax_treatments SET name = 'X' WHERE key = 'EXEMPT'
+
+2026-12-04 23:12:22.941 UTC [18179] ERROR:  permission denied for table tax_treatments
+2026-12-04 23:12:22.941 UTC [18179] STATEMENT:  INSERT INTO tax_treatments (key, name, name_ar, taxable, sort_order) VALUES ('X', 'X', 'س', true, 9)
+
+ ✓ src/__db__/tax/vat-return.spec.ts (13 tests) 360ms
+2026-12-04 23:12:25.186 UTC [18185] ERROR:  new row for relation "asset_categories" violates check constraint "ck_asset_categories_indefinite_class"
+2026-12-04 23:12:25.186 UTC [18185] DETAIL:  Failing row contains (a31f4794-e630-4a5c-9ae7-00195820d108, 75757575-7575-4575-8575-757575757575, 2026-12-04 23:12:25.185862+00, 2026-12-04 23:12:25.185862+00, 1, null, W74-DB-CHECK, db check, فحص, 12, STRAIGHT_LINE, FIXED_ASSET, ACCUM_DEPRECIATION, DEPRECIATION_EXPENSE, t, null, null, TANGIBLE, t).
+2026-12-04 23:12:25.186 UTC [18185] STATEMENT:  INSERT INTO asset_categories (id, tenant_id, code, name, name_ar,
+	           useful_life_months_default, depreciation_method_default, asset_purpose_key,
+	           accum_depreciation_purpose_key, expense_purpose_key, asset_class, indefinite_life)
+	         VALUES (gen_random_uuid(), $1, 'W74-DB-CHECK', 'db check', 'فحص', 12, 'STRAIGHT_LINE',
+	           'FIXED_ASSET', 'ACCUM_DEPRECIATION', 'DEPRECIATION_EXPENSE', 'TANGIBLE', true)
+
+ ✓ src/__db__/tax/intangibles-eps.db.spec.ts (9 tests) 267ms
+ ✓ src/__db__/tax/withholding.db.spec.ts (5 tests) 289ms
+ ✓ src/__db__/tax/pack-bh.spec.ts (10 tests) 272ms
+ ✓ src/__db__/tax/pack-jo.spec.ts (10 tests) 236ms
+ ✓ src/__db__/tax/saft-export.db.spec.ts (5 tests) 238ms
+ ✓ src/__db__/tax/tax-calendar.db.spec.ts (4 tests) 253ms
+ ✓ src/__db__/tax/pack-om.spec.ts (10 tests) 338ms
+ ✓ src/__db__/tax/tax-provision.db.spec.ts (7 tests) 185ms
+ ✓ src/__db__/tax/pack-eg.spec.ts (10 tests) 284ms
+ ✓ src/__db__/tax/tax-declaration.db.spec.ts (5 tests) 219ms
+ ✓ src/__db__/tax/fake-authority.spec.ts (6 tests) 204ms
+ ✓ src/__db__/tax/spoof.spec.ts (5 tests) 154ms
+ ✓ src/__db__/tax/pack-ae.spec.ts (10 tests) 140ms
+ ✓ src/__db__/tax/pack-kw.spec.ts (3 tests) 144ms
+ ✓ src/__db__/tax/pack-sa.spec.ts (10 tests) 135ms
+ ✓ src/__db__/tax/pack-qa.spec.ts (3 tests) 153ms
+ ✓ src/__db__/tax/pack-iq.spec.ts (3 tests) 118ms
+ ✓ src/__db__/tax/pack-ye.spec.ts (3 tests) 121ms
+ ✓ src/__db__/tax/certificates.spec.ts (9 tests) 87ms
+ ✓ src/__db__/tax/zatca-csid-signing.db.spec.ts (3 tests) 66ms
+ ✓ src/__db__/tax/submissions-registry.spec.ts (13 tests) 58ms
+ ✓ src/__db__/files.db.spec.ts (4 tests) 25ms
+
+ Test Files  29 passed (29)
+      Tests  215 passed (215)
+   Start at  23:12:06
+   Duration  23.45s (transform 3.16s, setup 0ms, collect 5.45s, tests 12.64s, environment 0ms, prepare 55ms)
+
+2026-12-04 23:12:29.469 UTC [17983] LOG:  received fast shutdown request
+2026-12-04 23:12:29.469 UTC [17983] LOG:  aborting any active transactions
+2026-12-04 23:12:29.470 UTC [18263] FATAL:  terminating connection due to administrator command
+2026-12-04 23:12:29.471 UTC [17983] LOG:  background worker "logical replication launcher" (PID 17989) exited with exit code 1
+2026-12-04 23:12:29.473 UTC [17984] LOG:  shutting down
+2026-12-04 23:12:29.473 UTC [17984] LOG:  checkpoint starting: shutdown immediate
+
+(node:18042) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:18042) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-12-04 23:12:29.509 UTC [17984] LOG:  checkpoint complete: wrote 4298 buffers (26.2%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.027 s, sync=0.009 s, total=0.036 s; sync files=3279, longest=0.001 s, average=0.001 s; distance=39569 kB, estimate=39569 kB; lsn=0/3B82CF8, redo lsn=0/3B82CF8
+
+2026-12-04 23:12:29.518 UTC [17983] LOG:  database system is shut down
+
