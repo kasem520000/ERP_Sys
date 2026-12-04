@@ -19,13 +19,19 @@ import {
  *
  * - THE SHAPE FLOORS (the typed family): only a POSTED, STAMPED
  *   (an enrolled device's Phase-1 chain columns — qrPayload + icv +
- *   the hashes, all four together per the 0050 stamp shape), STANDARD-
- *   classification invoice generates (the SIMPLIFIED reporting profile
- *   refuses typed — it lands with W-77's reporting flow); the seller's
+ *   the hashes, all four together per the 0050 stamp shape) invoice
+ *   generates; the seller's
  *   SA VAT registration must resolve (an authority-bound document never
  *   carries a guessed identification — the BR-060 honesty); the buyer
  *   renders the register's own facts (the CompanyID only when the
  *   partner carries a tax number — never a placeholder).
+ *
+ * - THE CHANNEL ROUTING (W-77 — T-12): the classification binds the
+ *   document to its ZATCA-2 channel — the STANDARD B2B invoice rides
+ *   the CLEARANCE profile, the SIMPLIFIED B2C invoice rides the
+ *   REPORTING profile (the W-75 promise "the SIMPLIFIED reporting
+ *   profile lands with the reporting flow (W-77)" — delivered); an
+ *   unset classification refuses typed.
  *
  * - THE RATE-HONESTY LAW (D-05): every line's tax category percent
  *   reads the line's OWN stamped taxSnapshot (the resolver's snapshot —
@@ -44,6 +50,17 @@ export interface UblGenerationResult {
   readonly invoiceNo: string;
   readonly xml: string;
   readonly bytes: number;
+  /** The ZATCA-2 channel the classification bound the document to
+   * (W-77: the pipeline maps ACCEPTED → CLEARED (clearance) · REPORTED
+   * (reporting) on this flag — the artifact's own channel). */
+  readonly mode: "clearance" | "reporting";
+  /** THE PHASE-1 STAMPS carried verbatim (W-77: the pipeline's own
+   * columns — the hardened PIH/ICV counters read the SAME stamp). */
+  readonly stamp: {
+    readonly icv: number;
+    readonly previousInvoiceHash: string;
+    readonly invoiceHash: string;
+  };
 }
 
 @Injectable()
@@ -78,12 +95,20 @@ export class UblService {
         { invoiceId, status: invoice.status },
       );
     }
-    if (invoice.classification !== "STANDARD") {
+    // THE CHANNEL ROUTING (W-77 — T-12): the classification binds the
+    // document to its ZATCA-2 channel — the STANDARD B2B invoice rides
+    // the CLEARANCE profile, the SIMPLIFIED B2C invoice rides the
+    // REPORTING profile (the W-75 promise delivered); an unset
+    // classification refuses typed (the honest vocabulary — never a
+    // guessed channel).
+    if (invoice.classification !== "STANDARD" && invoice.classification !== "SIMPLIFIED") {
       throw new UblGenerationInvalidError(
-        `invoice ${invoiceId} carries the ${invoice.classification ?? "unset"} classification — this generator is the STANDARD B2B clearance shape; the SIMPLIFIED reporting profile lands with the reporting flow (W-77)`,
+        `invoice ${invoiceId} carries the ${invoice.classification ?? "unset"} classification — the document's ZATCA-2 channel binds by classification (STANDARD → clearance · SIMPLIFIED → reporting); an unset classification never generates`,
         { invoiceId, classification: invoice.classification },
       );
     }
+    const mode: "clearance" | "reporting" =
+      invoice.classification === "STANDARD" ? "clearance" : "reporting";
     // THE PHASE-1 STAMP FLOOR: all four stamp columns together (the 0050
     // ck_sales_invoices_zatca_stamp_shape law — an unenrolled tenant's
     // unstamped POSTED invoice refuses typed).
@@ -160,6 +185,7 @@ export class UblService {
       totalNet: invoice.totalNet,
       totalTax: invoice.totalTax,
       totalGross: invoice.totalGross,
+      flow: mode,
       stamp: {
         icv: invoice.icv,
         previousInvoiceHash: invoice.previousInvoiceHash,
@@ -167,6 +193,17 @@ export class UblService {
         qrPayload: invoice.qrPayload,
       },
     });
-    return { invoiceId: invoice.id, invoiceNo: invoice.invoiceNo, xml, bytes: Buffer.byteLength(xml, "utf8") };
+    return {
+      invoiceId: invoice.id,
+      invoiceNo: invoice.invoiceNo,
+      xml,
+      bytes: Buffer.byteLength(xml, "utf8"),
+      mode,
+      stamp: {
+        icv: invoice.icv,
+        previousInvoiceHash: invoice.previousInvoiceHash,
+        invoiceHash: invoice.invoiceHash,
+      },
+    };
   }
 }

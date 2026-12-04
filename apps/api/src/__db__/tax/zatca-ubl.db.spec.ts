@@ -42,10 +42,11 @@ import { UblService } from "../../modules/tax/application/zatca/ubl-service";
  * - THE CORPUS-FOLD ARM: a multi-line corpus — the document totals =
  *   the invoice's own totalNet/totalTax/totalGross;
  *
- * - THE REFUSALS ARM: the unposted invoice · the SIMPLIFIED
- *   classification · the unstamped (unenrolled tenant) invoice · the
- *   seller's missing SA registration — all refuse typed
- *   UBL_GENERATION_INVALID, zero residue.
+ * - THE REFUSALS ARM: the unposted invoice · the unstamped (unenrolled
+ *   tenant) invoice · the seller's missing SA registration — all refuse
+ *   typed UBL_GENERATION_INVALID, zero residue. (The SIMPLIFIED arm was
+ *   a W-75 refusal until W-77's channel routing landed — the dated note
+ *   at the arm: the reporting profile generates.)
  */
 
 const W75_TENANT = "78787878-7878-4878-8878-787878787878";
@@ -396,19 +397,29 @@ describe("PHASE-054 W-75 — the UBL 2.1 generation (T-10 — the fixture corpus
       code: "UBL_GENERATION_INVALID",
       details: { status: "APPROVED" },
     });
-    // THE SIMPLIFIED: the reporting profile refuses typed (W-77's flow).
+    // THE SIMPLIFIED: the reporting profile (W-77's flow — DELIVERED; this
+    // arm was the W-75 refusal until W-77's channel routing landed: the
+    // dated note — the SIMPLIFIED B2C invoice now generates the REPORTING
+    // document: the reporting profile literal + the 02… subtype name, the
+    // stamp carried INTACT on the reported artifact).
     const simplified = await postInvoice({
       tenant: W75_TENANT,
       fx: fix,
       classification: "SIMPLIFIED",
       amount: "20.000000",
     });
-    await expect(
-      withTenant(W75_TENANT, () => ubl.generateForInvoice(simplified.id)),
-    ).rejects.toMatchObject({
-      code: "UBL_GENERATION_INVALID",
-      details: { classification: "SIMPLIFIED" },
-    });
+    const reported = await withTenant(W75_TENANT, () =>
+      ubl.generateForInvoice(simplified.id),
+    );
+    expect(reported.mode).toBe("reporting");
+    expect(reported.xml).toContain("<cbc:ProfileID>reporting:1.0</cbc:ProfileID>");
+    expect(reported.xml).toContain('name="0200000"');
+    expect(reported.xml).not.toContain('name="0100000"');
+    // THE PHASE-1 STAMP — INTACT on the reporting artifact too.
+    expect(reported.xml).toContain("<cbc:ID>QR</cbc:ID>");
+    expect(reported.xml).toContain("<cbc:ID>PIH</cbc:ID>");
+    expect(reported.xml).toContain(`<cbc:ID>${simplified.invoiceNo}</cbc:ID>`);
+    expect(reported.stamp.icv).toBeGreaterThan(0);
     // THE UNSTAMPED: the unenrolled tenant (no EIAS device) posts unstamped.
     const unstamped = await postInvoice({ tenant: W75B_TENANT, fx: w75bFix, amount: "30.000000" });
     await expect(

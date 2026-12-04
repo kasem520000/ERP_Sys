@@ -26,6 +26,16 @@ import { UblService } from "./application/zatca/ubl-service";
 // 0150 register's write path — the private key sealed through the
 // AES-256-GCM artifact envelope + the files module, never a column).
 import { CsidService } from "./application/zatca/csid-service";
+// PHASE-054 (W-77 — T-12, X-08/D-14): the ZATCA-2 clearance/reporting
+// pipeline — the 0150 zatca_submissions register's write path (the
+// status pipeline SUBMITTED → CLEARED/REPORTED + the structured
+// rejection triage + the resubmission chaining + the hardened
+// PIH/ICV counters) over the W-74…W-76 artifacts, under the
+// regimeVerified-gated client (the live call refuses with the
+// explicit UNVERIFIED error naming the unmet gate items).
+import { ZatcaSubmissionService } from "./application/zatca/submission-service";
+import { ZatcaClearanceClient } from "./application/zatca/clearance-client";
+import { ZatcaGenerationAdapter } from "./adapters/zatca/zatca-stub";
 import { StatementQueries } from "../accounting/application/statement-queries";
 import { PackService } from "./application/pack-service";
 import { EInvoicingService } from "./application/einvoicing-service";
@@ -148,6 +158,19 @@ import { TaxController } from "./presentation/tax.controller";
     // enrollment surface under the GATE law: the live EIAS API calls
     // ride W-77's regimeVerified-gated client, never here).
     CsidService,
+    // PHASE-054 (W-77 — T-12, X-08/D-14): THE GATED CLIENT — the
+    // live-call boundary over the versioned adapter port. The
+    // production transport is the honest declared-unverified stub
+    // (regimeVerified = false — the gate refuses every live call with
+    // the explicit UNVERIFIED error naming the unmet gate items; the
+    // fake-authority harness rides the same seam in tests); a future
+    // verified wire adapter is a TRANSPORT SWAP at this injection —
+    // never a pipeline rework.
+    { provide: ZatcaClearanceClient, useValue: new ZatcaClearanceClient(new ZatcaGenerationAdapter()) },
+    // PHASE-054 (W-77 — T-12, X-08/D-14): the clearance/reporting
+    // pipeline — the zatca_submissions state machine over the pure
+    // generation + the REAL crypto artifacts.
+    ZatcaSubmissionService,
   ],
   exports: [
     TaxResolverService,
@@ -168,6 +191,7 @@ import { TaxController } from "./presentation/tax.controller";
     EpsService,
     UblService,
     CsidService,
+    ZatcaSubmissionService,
   ],
 })
 export class TaxModule implements OnModuleInit {

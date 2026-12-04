@@ -22,6 +22,9 @@ import { EpsService } from "../application/eps-service";
 // PHASE-054 (W-76 — T-11, X-08/D-14): the CSID lifecycle service (the
 // EIAS enrollment/renewal/status register — the private key sealed).
 import { CsidService } from "../application/zatca/csid-service";
+// PHASE-054 (W-77 — T-12, X-08/D-14): the clearance/reporting pipeline
+// (the zatca_submissions state machine under the gated client).
+import { ZatcaSubmissionService } from "../application/zatca/submission-service";
 import { PackService } from "../application/pack-service";
 import { EInvoicingService } from "../application/einvoicing-service";
 import { TaxReconciliationService } from "../application/tax-reconciliation-service";
@@ -177,6 +180,15 @@ const csidRecordSchema = z.object({
   renewedFrom: UUID.nullish(),
   description: z.string().min(1).max(2000).nullish(),
   descriptionAr: z.string().min(1).max(2000).nullish(),
+});
+
+// PHASE-054 (W-77 — T-12): the clearance/reporting submission schema —
+// the invoice + the environment + the resubmission chain link (a NEW
+// row chained to a REJECTED parent via retry_of; history append-only).
+const zatcaSubmitSchema = z.object({
+  invoiceId: UUID,
+  environment: z.enum(["SIMULATION", "PRODUCTION"]).optional(),
+  retryOf: UUID.nullish(),
 });
 
 // PHASE-054 (W-69 — T-04/T-06): the declaration family's schemas (the
@@ -347,6 +359,10 @@ export class TaxController {
     @Inject(EpsService) private readonly eps: EpsService,
     // PHASE-054 (W-76 — T-11, X-08/D-14): the CSID lifecycle service.
     @Inject(CsidService) private readonly csid: CsidService,
+    // PHASE-054 (W-77 — T-12, X-08/D-14): the clearance/reporting
+    // pipeline (the zatca_submissions state machine under the gated
+    // client).
+    @Inject(ZatcaSubmissionService) private readonly zatcaSubmissions: ZatcaSubmissionService,
   ) {}
 
   // -- reference data (read-only packs + treatments) ------------------------------
@@ -1077,6 +1093,48 @@ export class TaxController {
     const identity = requireIdentity(request);
     const input = z.object({ reason: z.string().min(1).max(2000) }).parse(body);
     return envelope(await this.csid.revoke(identity.userId, id, input.reason));
+  }
+
+  // -- the ZATCA-2 clearance/reporting pipeline (PHASE-054 W-77 — T-12, X-08/D-14; matrix §3.7 — the 0152-seeded key) --
+
+  /**
+   * THE SUBMISSION ACT: the invoice → the gated client → the REAL
+   * artifacts (the XAdES-EPES signature over the UBL document, SEALED
+   * at rest) → the zatca_submissions row (SUBMITTED → CLEARED ·
+   * REPORTED · REJECTED with the structured triage · FAILED
+   * re-drivable). The live call refuses with the explicit UNVERIFIED
+   * error naming the unmet gate items while the regime stays
+   * unverified (zero residue — no row, no counter consumed).
+   */
+  @Post("zatca/submissions")
+  @RequirePermissions("tax.zatca.submit")
+  @HttpCode(HttpStatus.CREATED)
+  async submitZatca(@Req() request: Request, @Body() body: unknown): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const input = zatcaSubmitSchema.parse(body);
+    return envelope(
+      await this.zatcaSubmissions.submit({
+        invoiceId: input.invoiceId,
+        environment: input.environment,
+        retryOf: input.retryOf ?? null,
+        actorId: identity.userId,
+      }),
+    );
+  }
+
+  @Get("zatca/submissions")
+  @RequirePermissions("tax.zatca.submit")
+  async listZatcaSubmissions(@Query("status") status?: string): Promise<unknown> {
+    const statusEnum = z
+      .enum(["SUBMITTED", "CLEARED", "REPORTED", "REJECTED", "FAILED"])
+      .optional();
+    return envelope(await this.zatcaSubmissions.list({ status: statusEnum.parse(status) }));
+  }
+
+  @Get("zatca/submissions/:id")
+  @RequirePermissions("tax.zatca.submit")
+  async findZatcaSubmission(@Param("id") id: string): Promise<unknown> {
+    return envelope(await this.zatcaSubmissions.find(id));
   }
 
   // -- INV-012 reconciliation (T11 — the framework registration) -----------------------

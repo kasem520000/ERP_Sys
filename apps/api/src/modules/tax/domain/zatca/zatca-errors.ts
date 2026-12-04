@@ -103,3 +103,38 @@ export class CsidStateError extends DomainError {
     super("ZATCA_CSID_STATE_INVALID", message, details);
   }
 }
+
+/**
+ * PHASE-054 (W-77 — T-12, D-14): THE GATE — the clearance/reporting
+ * client's explicit UNVERIFIED refusal naming the unmet gate items (the
+ * GATE-1…GATE-4 checklist carried verbatim from the Phase-1 stub's own
+ * record — RISK-005/DR-001 OPEN). The live wire call is NEVER attempted
+ * while the regime stays unverified: never a partial submission, never a
+ * guessed wire format, never a fabricated acceptance.
+ */
+export class ZatcaRegimeUnverifiedError extends DomainError {
+  constructor(details: { unmetGateItems: readonly string[]; mode: string }) {
+    super(
+      "ZATCA_REGIME_UNVERIFIED",
+      `the ZATCA-2 ${details.mode} call is refused: the regime's verification gate is NOT passed — the unmet items are ${details.unmetGateItems.join("; ")} (RISK-005; DR-001 OPEN — the live wire never fires, never a partial submission)`,
+      { unmetGateItems: details.unmetGateItems, mode: details.mode },
+    );
+  }
+}
+
+/**
+ * PHASE-054 (W-77 — T-12, D-14): the clearance/reporting pipeline's own
+ * floors — the shape floors (the environment enum · the submission_no
+ * derivation) + the ladder refusals (only a REJECTED row chains a
+ * resubmission via retry_of; a live row never re-submits; a REJECTED row
+ * is terminal for its row) + the hardened PIH/ICV counters (the one-live
+ * law + the idempotent counter law — a FAILED row is RE-DRIVEN on the
+ * SAME row, the counter never consumed twice) + the CSID enrollment
+ * floor (the flag AND the state, both required) + the not-found (A7:
+ * unknown == foreign, typed identically).
+ */
+export class ZatcaSubmissionStateError extends DomainError {
+  constructor(message: string, details?: Readonly<Record<string, unknown>>) {
+    super("ZATCA_SUBMISSION_STATE_INVALID", message, details);
+  }
+}

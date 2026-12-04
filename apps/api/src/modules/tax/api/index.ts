@@ -46,6 +46,16 @@ export {
   type XadesSignInput,
   type XadesSignResult,
 } from "../application/zatca/xades-signer";
+// PHASE-054 (W-77 — T-12, X-08/D-14): the clearance/reporting client
+// (the regimeVerified-gated live-call boundary) + the pipeline (the
+// zatca_submissions state machine — the structured rejection triage,
+// the resubmission chaining, the hardened PIH/ICV counters).
+export {
+  ZatcaClearanceClient,
+  ZATCA2_UNMET_GATE_ITEMS,
+  type Zatca2Transport,
+} from "../application/zatca/clearance-client";
+export { ZatcaSubmissionService } from "../application/zatca/submission-service";
 export {
   generateUblInvoice,
   type UblInvoiceLine,

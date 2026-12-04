@@ -1,9 +1,11 @@
 /**
  * PHASE-054 (W-75 — T-10, X-08/D-14): THE UBL 2.1 INVOICE GENERATOR —
- * the standard-invoice XML document over the PUBLIC OASIS UBL 2.1
- * Invoice element model + the ZATCA-documented attachment points
- * (the QR payload / the ICV / the PIH — the Phase-1 stamp carried
- * INTACT on the generated artifact).
+ * the invoice XML document over the PUBLIC OASIS UBL 2.1 Invoice element
+ * model + the ZATCA-documented attachment points (the QR payload / the
+ * ICV / the PIH — the Phase-1 stamp carried INTACT on the generated
+ * artifact). W-77 (T-12) binds the document to its ZATCA-2 channel: the
+ * STANDARD B2B invoice rides the clearance profile, the SIMPLIFIED B2C
+ * invoice rides the reporting profile (the W-75 promise delivered).
  *
  * - THE HONEST SCOPE (the GATE discipline — the same law the SAF-T map
  *   carries): this generator produces the UBL 2.1 STRUCTURE per the
@@ -52,7 +54,17 @@ export interface UblInvoiceLine {
   } | null;
 }
 
-/** The full source for one standard invoice's UBL 2.1 document. */
+/**
+ * The full source for one invoice's UBL 2.1 document.
+ *
+ * PHASE-054 (W-77 — T-12): `flow` binds the document to its ZATCA-2
+ * channel — the STANDARD B2B invoice rides the CLEARANCE profile,
+ * the SIMPLIFIED B2C invoice rides the REPORTING profile (the W-75
+ * promise: "the SIMPLIFIED reporting profile lands with the reporting
+ * flow (W-77)"); the profile literals + the subtype names follow the
+ * PUBLISHED ZATCA documentation and stay subject to the verification
+ * protocol (the live wire gated at W-77's client, never claimed here).
+ */
 export interface UblInvoiceSource {
   readonly invoiceNo: string;
   readonly issueDate: string;
@@ -67,6 +79,8 @@ export interface UblInvoiceSource {
   readonly totalNet: string;
   readonly totalTax: string;
   readonly totalGross: string;
+  /** The ZATCA-2 channel: clearance (B2B STANDARD) · reporting (B2C SIMPLIFIED). */
+  readonly flow: "clearance" | "reporting";
   /** THE PHASE-1 STAMP (carried INTACT — D-14's letter). */
   readonly stamp: {
     readonly icv: number;
@@ -104,12 +118,25 @@ function close(tag: string, depth: number): string {
 }
 
 /**
- * The UBL 2.1 subtype name for a standard-rated sales invoice (the
- * published ZATCA subtype encoding — a STANDARD B2B invoice: 01
- * standard invoice, the rest zeros; the GATE law above: the literal
- * follows the published documentation, verified with the wire at W-77).
+ * The ZATCA-2 channel profile literals (the PUBLISHED documentation's
+ * own): the B2B clearance profile + the B2C reporting profile — the
+ * GATE law above: the literals follow the published documentation,
+ * verified with the wire at the client's gate (W-77), never claimed.
  */
-const STANDARD_INVOICE_SUBTYPE = ' name="0100000"';
+const FLOW_PROFILE: Readonly<Record<"clearance" | "reporting", string>> = {
+  clearance: "clearance:1.0",
+  reporting: "reporting:1.0",
+};
+
+/**
+ * The ZATCA-2 invoice subtype names (the published encoding): 01… the
+ * STANDARD B2B invoice, 02… the SIMPLIFIED B2C invoice — the same GATE
+ * law as the profile literals.
+ */
+const FLOW_SUBTYPE: Readonly<Record<"clearance" | "reporting", string>> = {
+  clearance: ' name="0100000"',
+  reporting: ' name="0200000"',
+};
 
 /** The standard sales invoice type code (UBL 2.1's own — 388). */
 const SALES_INVOICE_TYPE_CODE = "388";
@@ -128,14 +155,15 @@ export function generateUblInvoice(source: UblInvoiceSource): string {
     `         xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">`,
   );
   // -- the document head (the UBL 2.1 main sequence order) -------------------------
-  // The standard-invoice clearance profile literal (the published ZATCA
-  // profile — W-77's pipeline binds it to the clearance flow; the
-  // SIMPLIFIED reporting profile refuses at the assembler's floor).
-  parts.push(el("cbc:ProfileID", "clearance:1.0", 1));
+  // The channel profile literal (the published ZATCA profile — W-77's
+  // pipeline binds the flow: STANDARD → clearance, SIMPLIFIED → reporting).
+  parts.push(el("cbc:ProfileID", FLOW_PROFILE[source.flow], 1));
   parts.push(el("cbc:ID", source.invoiceNo, 1));
   parts.push(el("cbc:IssueDate", source.issueDate, 1));
   parts.push(el("cbc:IssueTime", `${source.issueInstant.slice(11, 19)}Z`, 1));
-  parts.push(el("cbc:InvoiceTypeCode", SALES_INVOICE_TYPE_CODE, 1, STANDARD_INVOICE_SUBTYPE));
+  parts.push(
+    el("cbc:InvoiceTypeCode", SALES_INVOICE_TYPE_CODE, 1, FLOW_SUBTYPE[source.flow]),
+  );
   parts.push(el("cbc:DocumentCurrencyCode", source.currencyCode, 1));
 
   // -- THE PHASE-1 STAMP (D-14's letter — carried INTACT) --------------------------
