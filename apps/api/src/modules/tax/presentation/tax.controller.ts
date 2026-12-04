@@ -15,6 +15,10 @@ import { TaxDeclarationService } from "../application/tax-declaration-service";
 import { WithholdingService } from "../application/withholding-service";
 import { TaxCalendarService } from "../application/tax-calendar-service";
 import { SaftExportService } from "../application/saft-export-service";
+// PHASE-054 (W-74 — R-05/IAS 33): the EPS service — the equity share
+// register's write path + the weighted-average/basic-EPS fold (the
+// diluted layer CLEANLY OMITTED until PHASE-067's instruments).
+import { EpsService } from "../application/eps-service";
 import { PackService } from "../application/pack-service";
 import { EInvoicingService } from "../application/einvoicing-service";
 import { TaxReconciliationService } from "../application/tax-reconciliation-service";
@@ -136,6 +140,24 @@ const taxProvisionComputeSchema = z.object({
 });
 const taxProvisionVerifySchema = z.object({
   evidence: z.string().min(3).max(2000),
+});
+
+// PHASE-054 (W-74 — R-05/IAS 33): the equity share register's write
+// schema (the tenant-entered movements with source evidence — the
+// REQUIRES_VERIFICATION law: the share data is tenant data, never a
+// seed; the signed quantity rides the kind — the direction law).
+const shareMovementCreateSchema = z.object({
+  movementNo: z.string().regex(/^[A-Za-z0-9_.:/-]{1,60}$/, "movement number shape"),
+  movementDate: DATE,
+  movementKind: z.enum(["ISSUE", "BUYBACK", "CONVERSION", "OTHER"]),
+  quantity: z.string().regex(/^-?\d+(\.\d{1,4})?$/, "signed decimal string (≤ 4dp)"),
+  consideration: z
+    .string()
+    .regex(/^\d+(\.\d{1,4})?$/, "non-negative decimal string (≤ 4dp)")
+    .nullish(),
+  sourceRef: z.string().min(1).max(200),
+  description: z.string().min(1).max(2000).nullish(),
+  descriptionAr: z.string().min(1).max(2000).nullish(),
 });
 
 // PHASE-054 (W-69 — T-04/T-06): the declaration family's schemas (the
@@ -300,6 +322,10 @@ export class TaxController {
     @Inject(WithholdingService) private readonly withholding: WithholdingService,
     @Inject(TaxCalendarService) private readonly taxCalendar: TaxCalendarService,
     @Inject(SaftExportService) private readonly saftExport: SaftExportService,
+    // PHASE-054 (W-74 — R-05/IAS 33): the EPS service — the share
+    // register's write path + the weighted-average/basic-EPS fold (the
+    // diluted layer CLEANLY OMITTED until PHASE-067's instruments).
+    @Inject(EpsService) private readonly eps: EpsService,
   ) {}
 
   // -- reference data (read-only packs + treatments) ------------------------------
@@ -905,6 +931,57 @@ export class TaxController {
       sha256: result.sha256,
       bytes: result.bytes,
     });
+  }
+
+  // -- the equity share register + the EPS (PHASE-054 W-74 — R-05/IAS 33, the v3.2/CR-50 addition; matrix §3.7 — the 0152-seeded keys, zero new keys) --
+
+  @Get("equity/share-movements")
+  @RequirePermissions("tax.provisions.view")
+  async listShareMovements(
+    @Query("fromDate") fromDate?: string,
+    @Query("toDate") toDate?: string,
+  ): Promise<unknown> {
+    const from = fromDate !== undefined ? DATE.parse(fromDate) : undefined;
+    const to = toDate !== undefined ? DATE.parse(toDate) : undefined;
+    return envelope(await this.eps.listMovements({ fromDate: from, toDate: to }));
+  }
+
+  @Post("equity/share-movements")
+  @RequirePermissions("tax.provisions.run")
+  @HttpCode(HttpStatus.CREATED)
+  async recordShareMovement(@Req() request: Request, @Body() body: unknown): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const input = shareMovementCreateSchema.parse(body);
+    return envelope(
+      await this.eps.recordMovement(identity.userId, {
+        movementNo: input.movementNo,
+        movementDate: input.movementDate,
+        movementKind: input.movementKind,
+        quantity: input.quantity,
+        consideration: input.consideration ?? null,
+        sourceRef: input.sourceRef,
+        description: input.description ?? null,
+        descriptionAr: input.descriptionAr ?? null,
+      }),
+    );
+  }
+
+  @Get("equity/share-movements/:id")
+  @RequirePermissions("tax.provisions.view")
+  async findShareMovement(@Param("id") id: string): Promise<unknown> {
+    return envelope(await this.eps.getMovement(id));
+  }
+
+  /** THE EPS READ (IAS 33): the weighted-average shares from the
+   * register + the window's net income from the statements' own read —
+   * the basic figure + the CLEANLY-OMITTED diluted layer (the PHASE-067
+   * instruments interface). An empty register is omitted honestly
+   * (computed: false), never a zero-share guess. */
+  @Get("equity/eps")
+  @RequirePermissions("tax.provisions.view")
+  async readEps(@Query("fromDate") fromDate: string, @Query("toDate") toDate: string) {
+    const window = z.object({ fromDate: DATE, toDate: DATE }).parse({ fromDate, toDate });
+    return envelope(await this.eps.eps({ dateFrom: window.fromDate, dateTo: window.toDate }));
   }
 
   // -- INV-012 reconciliation (T11 — the framework registration) -----------------------

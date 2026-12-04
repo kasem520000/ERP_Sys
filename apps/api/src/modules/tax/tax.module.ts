@@ -13,6 +13,12 @@ import { WithholdingService } from "./application/withholding-service";
 import { TaxCalendarService } from "./application/tax-calendar-service";
 import { TaxStatementsService } from "./application/tax-statements-service";
 import { SaftExportService } from "./application/saft-export-service";
+// PHASE-054 (W-74 — R-05/IAS 33, the v3.2/CR-50 addition): the EPS
+// service — the equity share register's write path + the weighted-average
+// basic-EPS fold + the cleanly-omitted diluted layer (the PHASE-067
+// instruments interface).
+import { EpsService } from "./application/eps-service";
+import { StatementQueries } from "../accounting/application/statement-queries";
 import { PackService } from "./application/pack-service";
 import { EInvoicingService } from "./application/einvoicing-service";
 import { TaxReconciliationService } from "./application/tax-reconciliation-service";
@@ -112,6 +118,17 @@ import { TaxController } from "./presentation/tax.controller";
     // stored through the files module + the signed URL + the audited
     // issuance; the schema validation IN the test suite).
     SaftExportService,
+    // PHASE-054 (W-74 — R-05/IAS 33): the EPS service — the equity share
+    // register (tenant-entered with source evidence — the
+    // REQUIRES_VERIFICATION law: the share data is tenant data, never a
+    // seed) + the IAS 33 weighted-average/basic-EPS fold + the
+    // CLEANLY-OMITTED diluted layer (the PHASE-067 instruments interface
+    // — computed when present, never a guess); the net income rides the
+    // statements' existing reads (StatementQueries.incomeStatement — the
+    // registry's own stateless news-up shape; never a parallel
+    // computation; the EPS is a statement computation, NEVER a posting).
+    { provide: StatementQueries, useValue: new StatementQueries() },
+    EpsService,
   ],
   exports: [
     TaxResolverService,
@@ -129,6 +146,7 @@ import { TaxController } from "./presentation/tax.controller";
     TaxCalendarService,
     TaxStatementsService,
     SaftExportService,
+    EpsService,
   ],
 })
 export class TaxModule implements OnModuleInit {

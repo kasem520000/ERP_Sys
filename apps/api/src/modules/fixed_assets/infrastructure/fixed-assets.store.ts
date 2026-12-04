@@ -37,6 +37,13 @@ export interface AssetCategoryRow {
   assetPurposeKey: string;
   accumDepreciationPurposeKey: string;
   expensePurposeKey: string;
+  /** PHASE-054 (W-67, migration 0151 — L1-22): the class family —
+   * TANGIBLE (the default) | INTANGIBLE (amortization-replaces-depreciation). */
+  assetClass: "TANGIBLE" | "INTANGIBLE";
+  /** PHASE-054 (W-67, L1-22): indefinite-life flag — only the INTANGIBLE
+   * class may carry it (the ck_asset_categories_indefinite_class floor);
+   * indefinite = NO amortization (the runs skip the members). */
+  indefiniteLife: boolean;
   active: boolean;
   note: string | null;
   noteAr: string | null;
@@ -52,7 +59,9 @@ const CATEGORY_SELECT = sql`
     depreciation_method_default AS "depreciationMethodDefault",
     asset_purpose_key AS "assetPurposeKey",
     accum_depreciation_purpose_key AS "accumDepreciationPurposeKey",
-    expense_purpose_key AS "expensePurposeKey", active, note, note_ar AS "noteAr",
+    expense_purpose_key AS "expensePurposeKey",
+    asset_class AS "assetClass", indefinite_life AS "indefiniteLife",
+    active, note, note_ar AS "noteAr",
     created_by AS "createdBy", created_at AS "createdAt", updated_at AS "updatedAt", version
   FROM asset_categories`;
 
@@ -65,6 +74,8 @@ export async function insertAssetCategory(input: {
   assetPurposeKey: string;
   accumDepreciationPurposeKey: string;
   expensePurposeKey: string;
+  assetClass?: "TANGIBLE" | "INTANGIBLE";
+  indefiniteLife?: boolean;
   note?: string | null;
   noteAr?: string | null;
   createdBy: string | null;
@@ -73,18 +84,22 @@ export async function insertAssetCategory(input: {
   const rows = await tenantTx().execute(sql`
     INSERT INTO asset_categories (id, tenant_id, created_by, code, name, name_ar,
       useful_life_months_default, depreciation_method_default, asset_purpose_key,
-      accum_depreciation_purpose_key, expense_purpose_key, note, note_ar)
+      accum_depreciation_purpose_key, expense_purpose_key, asset_class, indefinite_life,
+      note, note_ar)
     VALUES (${id}, ${requireTenantContext().tenantId}, ${input.createdBy}, ${input.code},
       ${input.name}, ${input.nameAr}, ${input.usefulLifeMonthsDefault},
       ${input.depreciationMethodDefault}, ${input.assetPurposeKey},
       ${input.accumDepreciationPurposeKey}, ${input.expensePurposeKey},
+      ${input.assetClass ?? "TANGIBLE"}, ${input.indefiniteLife ?? false},
       ${input.note ?? null}, ${input.noteAr ?? null})
     RETURNING id, code, name, name_ar AS "nameAr",
       useful_life_months_default AS "usefulLifeMonthsDefault",
       depreciation_method_default AS "depreciationMethodDefault",
       asset_purpose_key AS "assetPurposeKey",
       accum_depreciation_purpose_key AS "accumDepreciationPurposeKey",
-      expense_purpose_key AS "expensePurposeKey", active, note, note_ar AS "noteAr",
+      expense_purpose_key AS "expensePurposeKey",
+      asset_class AS "assetClass", indefinite_life AS "indefiniteLife",
+      active, note, note_ar AS "noteAr",
       created_by AS "createdBy", created_at AS "createdAt", updated_at AS "updatedAt", version
   `);
   return (rows.rows as unknown as AssetCategoryRow[])[0]!;
@@ -121,6 +136,8 @@ export async function updateAssetCategory(
     assetPurposeKey?: string;
     accumDepreciationPurposeKey?: string;
     expensePurposeKey?: string;
+    assetClass?: "TANGIBLE" | "INTANGIBLE";
+    indefiniteLife?: boolean;
     active?: boolean;
     note?: string | null;
     noteAr?: string | null;
@@ -137,6 +154,11 @@ export async function updateAssetCategory(
     accumDepreciationPurposeKey:
       patch.accumDepreciationPurposeKey ?? current.accumDepreciationPurposeKey,
     expensePurposeKey: patch.expensePurposeKey ?? current.expensePurposeKey,
+    // PHASE-054 (W-67, L1-22): the class family rides the same patch — the
+    // indefinite-only-on-INTANGIBLE floor is the service's typed refusal +
+    // the 0151 ck_asset_categories_indefinite_class backstop.
+    assetClass: patch.assetClass ?? current.assetClass,
+    indefiniteLife: patch.indefiniteLife ?? current.indefiniteLife,
     active: patch.active ?? current.active,
     note: patch.note !== undefined ? patch.note : current.note,
     noteAr: patch.noteAr !== undefined ? patch.noteAr : current.noteAr,
@@ -147,7 +169,9 @@ export async function updateAssetCategory(
       depreciation_method_default = ${next.depreciationMethodDefault},
       asset_purpose_key = ${next.assetPurposeKey},
       accum_depreciation_purpose_key = ${next.accumDepreciationPurposeKey},
-      expense_purpose_key = ${next.expensePurposeKey}, active = ${next.active},
+      expense_purpose_key = ${next.expensePurposeKey},
+      asset_class = ${next.assetClass}, indefinite_life = ${next.indefiniteLife},
+      active = ${next.active},
       note = ${next.note}, note_ar = ${next.noteAr},
       updated_at = now(), version = version + 1
     WHERE id = ${id}
@@ -156,7 +180,9 @@ export async function updateAssetCategory(
       depreciation_method_default AS "depreciationMethodDefault",
       asset_purpose_key AS "assetPurposeKey",
       accum_depreciation_purpose_key AS "accumDepreciationPurposeKey",
-      expense_purpose_key AS "expensePurposeKey", active, note, note_ar AS "noteAr",
+      expense_purpose_key AS "expensePurposeKey",
+      asset_class AS "assetClass", indefinite_life AS "indefiniteLife",
+      active, note, note_ar AS "noteAr",
       created_by AS "createdBy", created_at AS "createdAt", updated_at AS "updatedAt", version
   `);
   return (rows.rows as unknown as AssetCategoryRow[])[0];
@@ -880,4 +906,207 @@ export async function updateAssetRevaluation(
       created_at AS "createdAt", updated_at AS "updatedAt", version
   `);
   return (rows.rows as unknown as AssetRevaluationRow[])[0];
+}
+
+// -- asset impairments (PHASE-054 W-74 — L1-22, the interface stub) -------------------
+
+/** PHASE-054 (W-67, migration 0151 — L1-22): the impairment interface
+ * stub's register row — the test's own measures (the carrying amount at
+ * the test date + the recoverable amount + the derived loss); the DRAFT-
+ * only ladder this phase (the POSTED hop + the testing land at PHASE-066
+ * L2-13 — the interface declared, the write path delivered). Evidence
+ * discipline: no DELETE — the register is append-only. */
+export interface AssetImpairmentRow {
+  id: string;
+  impairmentNo: string;
+  assetId: string;
+  fiscalPeriodId: string;
+  carryingAmount: string;
+  recoverableAmount: string;
+  impairmentAmount: string;
+  currencyCode: string;
+  status: string;
+  description: string | null;
+  descriptionAr: string | null;
+  createdBy: string | null;
+  createdAt: string;
+  updatedAt: string;
+  version: number;
+}
+
+const IMPAIRMENT_SELECT = sql`
+  SELECT id, impairment_no AS "impairmentNo", asset_id AS "assetId",
+    fiscal_period_id AS "fiscalPeriodId",
+    carrying_amount AS "carryingAmount", recoverable_amount AS "recoverableAmount",
+    impairment_amount AS "impairmentAmount", currency_code AS "currencyCode",
+    status, description, description_ar AS "descriptionAr",
+    created_by AS "createdBy", created_at AS "createdAt", updated_at AS "updatedAt", version
+  FROM asset_impairments`;
+
+export async function insertAssetImpairment(input: {
+  impairmentNo: string;
+  assetId: string;
+  fiscalPeriodId: string;
+  carryingAmount: string;
+  recoverableAmount: string;
+  impairmentAmount: string;
+  currencyCode: string;
+  description?: string | null;
+  descriptionAr?: string | null;
+  createdBy: string | null;
+}): Promise<AssetImpairmentRow> {
+  const id = generateUuidV7();
+  const rows = await tenantTx().execute(sql`
+    INSERT INTO asset_impairments (id, tenant_id, created_by, impairment_no, asset_id,
+      fiscal_period_id, carrying_amount, recoverable_amount, impairment_amount,
+      currency_code, status, description, description_ar)
+    VALUES (${id}, ${requireTenantContext().tenantId}, ${input.createdBy},
+      ${input.impairmentNo}, ${input.assetId}, ${input.fiscalPeriodId},
+      ${input.carryingAmount}, ${input.recoverableAmount}, ${input.impairmentAmount},
+      ${input.currencyCode}, 'DRAFT', ${input.description ?? null}, ${input.descriptionAr ?? null})
+    RETURNING id, impairment_no AS "impairmentNo", asset_id AS "assetId",
+      fiscal_period_id AS "fiscalPeriodId",
+      carrying_amount AS "carryingAmount", recoverable_amount AS "recoverableAmount",
+      impairment_amount AS "impairmentAmount", currency_code AS "currencyCode",
+      status, description, description_ar AS "descriptionAr",
+      created_by AS "createdBy", created_at AS "createdAt", updated_at AS "updatedAt", version
+  `);
+  return (rows.rows as unknown as AssetImpairmentRow[])[0]!;
+}
+
+export async function findAssetImpairmentById(id: string): Promise<AssetImpairmentRow | undefined> {
+  const rows = await tenantTx().execute(sql`${IMPAIRMENT_SELECT} WHERE id = ${id} LIMIT 1`);
+  return (rows.rows as unknown as AssetImpairmentRow[])[0];
+}
+
+export async function listAssetImpairments(filter: {
+  assetId?: string;
+  status?: string;
+}): Promise<AssetImpairmentRow[]> {
+  const clauses = [sql`TRUE`];
+  if (filter.assetId !== undefined) clauses.push(sql`asset_id = ${filter.assetId}`);
+  if (filter.status !== undefined) clauses.push(sql`status = ${filter.status}`);
+  const rows = await tenantTx().execute(sql`
+    ${IMPAIRMENT_SELECT} WHERE ${sql.join(clauses, sql` AND `)}
+    ORDER BY created_at, impairment_no
+  `);
+  return rows.rows as unknown as AssetImpairmentRow[];
+}
+
+/** The one-live-test floor (the 0151 partial unique's own read): a live
+ * (non-POSTED) test already stands on the (asset, period) pair. */
+export async function findLiveAssetImpairmentForPeriod(
+  assetId: string,
+  fiscalPeriodId: string,
+): Promise<AssetImpairmentRow | undefined> {
+  const rows = await tenantTx().execute(sql`
+    ${IMPAIRMENT_SELECT}
+    WHERE asset_id = ${assetId} AND fiscal_period_id = ${fiscalPeriodId} AND status = 'DRAFT'
+    LIMIT 1
+  `);
+  return (rows.rows as unknown as AssetImpairmentRow[])[0];
+}
+
+// -- the class-aware period read (PHASE-054 W-74 — the F-10 consumed-from law) --------
+
+/**
+ * PHASE-054 (W-74 — L1-22): the class-aware fold of a fiscal period's
+ * POSTED, non-reversed depreciation-run lines, joined with the register's
+ * own class family — the fixed-asset surface the CIT provision worksheet
+ * consumes (the tax-amortization profile feed; the consumed-from law —
+ * the tax module never re-implements these reads). TANGIBLE members carry
+ * the DEPRECIATION label, INTANGIBLE members AMORTIZATION (the
+ * amortization-replaces-depreciation law — the same runs machinery, the
+ * class's own label); indefinite-life members never appear (the runs skip
+ * them — impairment-tested only).
+ */
+export async function listPostedRunLinesForPeriod(
+  fiscalPeriodId: string,
+): Promise<
+  Array<{
+    assetId: string;
+    assetCode: string;
+    assetName: string;
+    assetNameAr: string;
+    categoryId: string;
+    categoryCode: string;
+    categoryName: string;
+    assetClass: "TANGIBLE" | "INTANGIBLE";
+    expensePurposeKey: string;
+    periodAmount: string;
+    accumulatedAmount: string;
+  }>
+> {
+  const rows = await tenantTx().execute(sql`
+    SELECT a.id AS "assetId", a.code AS "assetCode", a.name AS "assetName",
+      a.name_ar AS "assetNameAr",
+      c.id AS "categoryId", c.code AS "categoryCode", c.name AS "categoryName",
+      c.asset_class AS "assetClass", c.expense_purpose_key AS "expensePurposeKey",
+      dl.period_amount AS "periodAmount", dl.accumulated_amount AS "accumulatedAmount"
+    FROM depreciation_lines dl
+    JOIN depreciation_runs r ON r.id = dl.run_id
+    JOIN assets a ON a.id = dl.asset_id
+    JOIN asset_categories c ON c.id = a.category_id
+    WHERE r.fiscal_period_id = ${fiscalPeriodId}
+      AND r.status = 'POSTED' AND r.reversed_at IS NULL
+    ORDER BY c.code, a.code
+  `);
+  return rows.rows as unknown as Array<{
+    assetId: string;
+    assetCode: string;
+    assetName: string;
+    assetNameAr: string;
+    categoryId: string;
+    categoryCode: string;
+    categoryName: string;
+    assetClass: "TANGIBLE" | "INTANGIBLE";
+    expensePurposeKey: string;
+    periodAmount: string;
+    accumulatedAmount: string;
+  }>;
+}
+
+/**
+ * PHASE-054 (W-74 — L1-22): the impairment-tested members — the ACTIVE
+ * assets whose categories carry the INTANGIBLE class + the indefinite-life
+ * flag (NO amortization; the register's own evidence surface, listed for
+ * the extract's disclosure — the recoverable-amount testing lands at
+ * PHASE-066 L2-13).
+ */
+export async function listIndefiniteLifeAssetsForPeriod(
+  fiscalPeriodId: string,
+): Promise<
+  Array<{
+    assetId: string;
+    assetCode: string;
+    assetName: string;
+    assetNameAr: string;
+    categoryCode: string;
+    categoryName: string;
+    cost: string;
+    salvageValue: string;
+  }>
+> {
+  const rows = await tenantTx().execute(sql`
+    SELECT a.id AS "assetId", a.code AS "assetCode", a.name AS "assetName",
+      a.name_ar AS "assetNameAr",
+      c.code AS "categoryCode", c.name AS "categoryName",
+      a.cost, a.salvage_value AS "salvageValue"
+    FROM assets a
+    JOIN asset_categories c ON c.id = a.category_id
+    WHERE c.asset_class = 'INTANGIBLE' AND c.indefinite_life = true
+      AND a.status = 'ACTIVE'
+      AND a.acquisition_date <= (SELECT end_date FROM fiscal_periods WHERE id = ${fiscalPeriodId})
+    ORDER BY c.code, a.code
+  `);
+  return rows.rows as unknown as Array<{
+    assetId: string;
+    assetCode: string;
+    assetName: string;
+    assetNameAr: string;
+    categoryCode: string;
+    categoryName: string;
+    cost: string;
+    salvageValue: string;
+  }>;
 }

@@ -369,7 +369,11 @@ export interface ExcludedAsset {
     | "BEFORE_ACQUISITION" // monthIndex < 0 — period predates the asset
     | "STATUS_NOT_ACTIVE" // FULLY_DEPRECIATED / DISPOSED / WRITTEN_OFF
     | "AT_FLOOR" // accumulated ≥ cost − salvage (INV-023 floor)
-    | "ZERO_AMOUNT"; // computes to 0.0000 (e.g. UoP with 0 usage) — no line
+    | "ZERO_AMOUNT" // computes to 0.0000 (e.g. UoP with 0 usage) — no line
+    // PHASE-054 (W-74, L1-22): the indefinite-life INTANGIBLE class member
+    // — NO amortization (impairment-tested only; the 0151 law); the runs
+    // skip the class's members, the register's own evidence surface.
+    | "INDEFINITE_LIFE";
   detail?: string;
 }
 
@@ -576,6 +580,23 @@ export class DepreciationService {
             assetId: asset.id,
             code: "CATEGORY_NOT_USABLE",
             reason: `category ${category.code} is deactivated (BR-041) — reactivate it or dispose the asset before running depreciation`,
+          });
+          continue;
+        }
+        // PHASE-054 (W-74, L1-22 — the 0151 law): an INTANGIBLE-class member
+        // whose category carries the indefinite-life flag does NOT amortize
+        // — impairment-tested only. The runs skip the member (excluded with
+        // the typed reason, never silently); the impairment register is its
+        // own evidence surface (the asset_impairments stub — PHASE-066
+        // L2-13's landing).
+        if (category.assetClass === "INTANGIBLE" && category.indefiniteLife) {
+          excluded.push({
+            assetId: asset.id,
+            code: asset.code,
+            reason: "INDEFINITE_LIFE",
+            detail:
+              `category ${category.code} carries the indefinite-life flag (INTANGIBLE) — ` +
+              "no amortization: impairment-tested only (the 0151 law; the asset_impairments register is its evidence surface)",
           });
           continue;
         }

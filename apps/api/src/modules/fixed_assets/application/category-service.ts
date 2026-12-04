@@ -123,6 +123,20 @@ export async function categoryMissingPurposes(
   return missing;
 }
 
+/** PHASE-054 (W-67, migration 0151 — L1-22): the asset class family
+ * (the 0151 ck_asset_categories_class floor's own vocabulary). */
+export const ASSET_CLASSES = ["TANGIBLE", "INTANGIBLE"] as const;
+export type AssetClass = (typeof ASSET_CLASSES)[number];
+
+function assertAssetClass(value: string, field: string): asserts value is AssetClass {
+  if (!(ASSET_CLASSES as readonly string[]).includes(value)) {
+    throw new InvalidAssetInputError(
+      `${field} must be one of ${ASSET_CLASSES.join(" | ")} (the 0151 class family — PHASE-054 L1-22)`,
+      { field, value },
+    );
+  }
+}
+
 export interface CategoryInput {
   code: string;
   name: string;
@@ -132,6 +146,12 @@ export interface CategoryInput {
   assetPurposeKey: string;
   accumDepreciationPurposeKey: string;
   expensePurposeKey: string;
+  /** PHASE-054 (W-67, L1-22): the class family — TANGIBLE default. */
+  assetClass?: AssetClass;
+  /** PHASE-054 (W-67, L1-22): indefinite-life — only the INTANGIBLE class
+   * may carry it (a tangible asset is always finite-life; indefinite =
+   * NO amortization, impairment-tested only). */
+  indefiniteLife?: boolean;
   note?: string | null;
   noteAr?: string | null;
   actorId: string | null;
@@ -163,6 +183,18 @@ export class CategoryService {
     assertPurposeKeyShape(input.assetPurposeKey, "assetPurposeKey");
     assertPurposeKeyShape(input.accumDepreciationPurposeKey, "accumDepreciationPurposeKey");
     assertPurposeKeyShape(input.expensePurposeKey, "expensePurposeKey");
+    // PHASE-054 (W-67, L1-22): the class family's own typed floor — the
+    // indefinite-life flag rides ONLY the INTANGIBLE class (a tangible
+    // asset is always finite-life; the 0151 DB CHECK is the backstop).
+    const assetClass = input.assetClass ?? "TANGIBLE";
+    assertAssetClass(assetClass, "assetClass");
+    const indefiniteLife = input.indefiniteLife ?? false;
+    if (indefiniteLife && assetClass !== "INTANGIBLE") {
+      throw new InvalidAssetInputError(
+        "indefiniteLife may only be set on the INTANGIBLE class (a tangible asset is always finite-life — the 0151 ck_asset_categories_indefinite_class floor)",
+        { field: "indefiniteLife", assetClass },
+      );
+    }
 
     const existing = await store.findAssetCategoryByCode(code);
     if (existing !== undefined) {
@@ -178,6 +210,8 @@ export class CategoryService {
       assetPurposeKey: input.assetPurposeKey,
       accumDepreciationPurposeKey: input.accumDepreciationPurposeKey,
       expensePurposeKey: input.expensePurposeKey,
+      assetClass,
+      indefiniteLife,
       note: input.note ?? null,
       noteAr: input.noteAr ?? null,
       createdBy: input.actorId,
@@ -194,6 +228,8 @@ export class CategoryService {
         assetPurposeKey: created.assetPurposeKey,
         accumDepreciationPurposeKey: created.accumDepreciationPurposeKey,
         expensePurposeKey: created.expensePurposeKey,
+        assetClass: created.assetClass,
+        indefiniteLife: created.indefiniteLife,
       },
     });
     return created;
@@ -220,6 +256,8 @@ export class CategoryService {
       assetPurposeKey?: string;
       accumDepreciationPurposeKey?: string;
       expensePurposeKey?: string;
+      assetClass?: AssetClass;
+      indefiniteLife?: boolean;
       active?: boolean;
       note?: string | null;
       noteAr?: string | null;
@@ -243,6 +281,18 @@ export class CategoryService {
     }
     if (patch.expensePurposeKey !== undefined) {
       assertPurposeKeyShape(patch.expensePurposeKey, "expensePurposeKey");
+    }
+    // PHASE-054 (W-67, L1-22): the class family's own typed floor — the
+    // NEXT effective (class, indefinite) pair must carry the
+    // indefinite-only-on-INTANGIBLE law (the 0151 DB CHECK backstop).
+    if (patch.assetClass !== undefined) assertAssetClass(patch.assetClass, "assetClass");
+    const nextClass = patch.assetClass ?? current.assetClass;
+    const nextIndefinite = patch.indefiniteLife ?? current.indefiniteLife;
+    if (nextIndefinite && nextClass !== "INTANGIBLE") {
+      throw new InvalidAssetInputError(
+        "indefiniteLife may only be set on the INTANGIBLE class (a tangible asset is always finite-life — the 0151 ck_asset_categories_indefinite_class floor)",
+        { field: "indefiniteLife", assetClass: nextClass },
+      );
     }
 
     const purposeKeysChange =
@@ -283,6 +333,8 @@ export class CategoryService {
       assetPurposeKey: patch.assetPurposeKey,
       accumDepreciationPurposeKey: patch.accumDepreciationPurposeKey,
       expensePurposeKey: patch.expensePurposeKey,
+      assetClass: patch.assetClass,
+      indefiniteLife: patch.indefiniteLife,
       active: patch.active,
       note: patch.note,
       noteAr: patch.noteAr,
@@ -312,6 +364,8 @@ export class CategoryService {
         accumDepreciationPurposeKey: updated.accumDepreciationPurposeKey,
         expensePurposeKey: updated.expensePurposeKey,
         active: updated.active,
+        assetClass: updated.assetClass,
+        indefiniteLife: updated.indefiniteLife,
       },
     });
     return updated;

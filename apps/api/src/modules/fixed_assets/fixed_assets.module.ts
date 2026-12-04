@@ -13,6 +13,10 @@ import { PurchaseCapitalizationService } from "./application/purchase-capitaliza
 // G-22 post/reverse service, and the bounded pg-boss assembly job.
 import { DepreciationService } from "./application/depreciation-service";
 import { RunService } from "./application/run-service";
+// PHASE-054 (W-74 — L1-22): the impairment interface stub (the 0151
+// register's DRAFT-only write path — the POSTED hop + the testing land at
+// PHASE-066 L2-13).
+import { ImpairmentService } from "./application/impairment-service";
 // P26-C (T8/T9/T10 — lifecycle tail): revaluation (BR-044), disposal
 // (G-23 + SoD approval + asset lock), and the RC-10 register↔GL check.
 import { RevaluationService } from "./application/revaluation-service";
@@ -100,6 +104,11 @@ import {
     // P26-B (T6/T7): depreciation assembly + run post/reverse.
     DepreciationService,
     RunService,
+    // PHASE-054 (W-74 — L1-22): the impairment interface stub — the 0151
+    // register's write path (DRAFT evidence rows only; the POSTED hop +
+    // the impairment testing land at PHASE-066 L2-13 — the consumer
+    // interface declared).
+    ImpairmentService,
     // P26-C (T8/T9/T10): revaluation, disposal, RC-10 reconciliation.
     RevaluationService,
     DisposalService,

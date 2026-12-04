@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import type { ReportContent, ReportParams } from "../../application/contract";
+import type { Bilingual, ReportContent, ReportParams, ReportTotal } from "../../application/contract";
 import {
   bsCurrentYearOnce,
   bsTbTie,
@@ -451,6 +451,68 @@ export const incomeStatementContract = defineReport({
     for (const line of is.expenses) {
       pushLine("expenses", line.code, line.name, line.nameAr, line.presented);
     }
+    // PHASE-054 (W-74 — R-05/IAS 33, the v3.2/CR-50 addition): THE EPS
+    // LINES — computed when the equity share register carries movements
+    // on/before the window's end (the statement's OWN net-income figure
+    // rides the fold verbatim — zero recomputation), CLEANLY OMITTED
+    // when the register is empty (no trace), and disclosed by note when
+    // the register's weighted average is non-positive (IAS 33's own
+    // treatment — a non-positive weighted average is not a per-share
+    // figure). The diluted layer is CLEANLY OMITTED on the delivered
+    // tree (the PHASE-067 instruments interface — the note carries the
+    // omission, never a guessed layer).
+    const eps = await reportingServices().eps.epsForStatement(
+      { dateFrom: params.dateFrom!, dateTo: params.dateTo! },
+      is.totals.netIncome,
+    );
+    const totals: ReportTotal[] = [
+      {
+        id: "netRevenue",
+        label: bilingual("صافي الإيرادات", "Net revenue"),
+        amount: is.totals.netRevenue,
+        kind: "sum",
+      },
+      {
+        id: "grossProfit",
+        label: bilingual("مجمل الربح", "Gross profit"),
+        amount: is.totals.grossProfit,
+        kind: "sum",
+      },
+      {
+        id: "netIncome",
+        label: bilingual("صافي الدخل", "Net income"),
+        amount: is.totals.netIncome,
+        kind: "check",
+      },
+      {
+        id: "ytdNetIncome",
+        label: bilingual("صافي الدخل من بداية السنة", "YTD net income"),
+        amount: is.totals.ytdNetIncome,
+        kind: "sum",
+      },
+    ];
+    const notes: Bilingual[] = [];
+    if (eps.computed) {
+      totals.push({
+        id: "basicEps",
+        label: bilingual("ربحية السهم الأساسية", "Basic earnings per share"),
+        amount: eps.basicEps,
+        kind: "sum",
+      });
+      notes.push(
+        bilingual(
+          `الإفصاح وفق IAS 33: ربحية السهم الأساسية ${eps.basicEps} محتسبة على المتوسط المرجح لعدد الأسهم ${eps.weightedAverageShares} (المتوسط الزمني لسجل حركات الأسهم على مدار ${String(eps.days)} يوماً)؛ وربحية السهم المخففة غير معروضة — سجلات أدوات التحويل لم تُطلق بعد (واجهة المرحلة 067).`,
+          `IAS 33 disclosure: basic earnings per share ${eps.basicEps} over the weighted-average share count ${eps.weightedAverageShares} (the share-movement register's time-weighted average over ${String(eps.days)} days); the diluted EPS is not presented — the convertible/equity-instrument registers are not shipped (the PHASE-067 interface).`,
+        ),
+      );
+    } else if (eps.reason === "WEIGHTED_SHARES_NON_POSITIVE") {
+      notes.push(
+        bilingual(
+          `الإفصاح وفق IAS 33: ربحية السهم غير معروضة — المتوسط المرجح لعدد الأسهم على مدار الفترة غير موجب (${eps.weightedAverageShares})؛ شكل السجل مسؤوليته على المستأجر لا على القائمة.`,
+          `IAS 33 disclosure: the EPS is not presented — the weighted-average share count over the window is non-positive (${eps.weightedAverageShares}); the register's own shape, never the statement's.`,
+        ),
+      );
+    }
     return {
       columns: [
         col("accountCode", "الرمز", "Code"),
@@ -464,32 +526,8 @@ export const incomeStatementContract = defineReport({
         { key: "expenses", label: bilingual("المصروفات", "Expenses") },
       ],
       rows,
-      totals: [
-        {
-          id: "netRevenue",
-          label: bilingual("صافي الإيرادات", "Net revenue"),
-          amount: is.totals.netRevenue,
-          kind: "sum",
-        },
-        {
-          id: "grossProfit",
-          label: bilingual("مجمل الربح", "Gross profit"),
-          amount: is.totals.grossProfit,
-          kind: "sum",
-        },
-        {
-          id: "netIncome",
-          label: bilingual("صافي الدخل", "Net income"),
-          amount: is.totals.netIncome,
-          kind: "check",
-        },
-        {
-          id: "ytdNetIncome",
-          label: bilingual("صافي الدخل من بداية السنة", "YTD net income"),
-          amount: is.totals.ytdNetIncome,
-          kind: "sum",
-        },
-      ],
+      totals,
+      ...(notes.length > 0 ? { notes } : {}),
       assertionResults: [
         isTbTie(
           [

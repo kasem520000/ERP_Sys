@@ -123,3 +123,18 @@ export class AlreadyCapitalizedError extends DomainError {
     );
   }
 }
+
+// -- asset impairments (PHASE-054 W-74 — L1-22, the interface stub) ------------------
+
+/**
+ * PHASE-054 (W-74, L1-22): the impairment interface stub's own lifecycle
+ * floors — the one-live-test floor (one live DRAFT test per (asset,
+ * period), the 0151 partial unique's typed twin) + the disposed-asset
+ * refusal (a disposed asset never tests). The POSTED hop itself lands at
+ * PHASE-066 (L2-13) — no posting act exists on the stub this phase.
+ */
+export class AssetImpairmentStateError extends DomainError {
+  constructor(message: string, details?: Readonly<Record<string, unknown>>) {
+    super("ASSET_IMPAIRMENT_STATE_INVALID", message, details);
+  }
+}

@@ -14,6 +14,10 @@ import { PurchaseCapitalizationService } from "../application/purchase-capitaliz
 // job's controller-facing entry (startAssembly = create-or-reuse + enqueue).
 import { DepreciationService } from "../application/depreciation-service";
 import { RunService } from "../application/run-service";
+// PHASE-054 (W-74 — L1-22): the impairment interface stub's write path
+// (the 0151 register — DRAFT evidence rows only this phase; the POSTED
+// hop + the testing land at PHASE-066 L2-13).
+import { ImpairmentService } from "../application/impairment-service";
 import { cancelAssembly, startAssembly } from "../infrastructure/depreciation-assembly.job";
 
 /**
@@ -54,6 +58,12 @@ const TEXT = z.string().min(1).max(500).nullable().optional();
 
 // -- categories (T2 — settings archetype §8) --------------------------------------
 
+// PHASE-054 (W-67, L1-22): the class family on the category surface —
+// TANGIBLE | INTANGIBLE with the indefinite-life flag (only the
+// INTANGIBLE class may carry it; the service's typed floor + the 0151
+// DB CHECK backstop).
+const ASSET_CLASS = z.enum(["TANGIBLE", "INTANGIBLE"]);
+
 const createCategorySchema = z.object({
   code: CODE,
   name: z.string().min(1).max(200),
@@ -63,6 +73,8 @@ const createCategorySchema = z.object({
   assetPurposeKey: PURPOSE_KEY,
   accumDepreciationPurposeKey: PURPOSE_KEY,
   expensePurposeKey: PURPOSE_KEY,
+  assetClass: ASSET_CLASS.optional(),
+  indefiniteLife: z.boolean().optional(),
   note: TEXT,
   noteAr: TEXT,
 });
@@ -76,6 +88,8 @@ const updateCategorySchema = z
     assetPurposeKey: PURPOSE_KEY.optional(),
     accumDepreciationPurposeKey: PURPOSE_KEY.optional(),
     expensePurposeKey: PURPOSE_KEY.optional(),
+    assetClass: ASSET_CLASS.optional(),
+    indefiniteLife: z.boolean().optional(),
     active: z.boolean().optional(),
     note: TEXT,
     noteAr: TEXT,
@@ -182,6 +196,17 @@ const recomputeLineUnitsSchema = z.object({
   periodUnits: UNITS,
 });
 
+// -- asset impairments (PHASE-054 W-74 — L1-22, the 0151 register's write path) --------
+
+const recordImpairmentSchema = z.object({
+  assetId: UUID,
+  fiscalPeriodId: UUID,
+  carryingAmount: MONEY,
+  recoverableAmount: MONEY,
+  description: TEXT,
+  descriptionAr: TEXT,
+});
+
 @Controller("/api/v1/fixed-assets")
 export class FixedAssetsController {
   constructor(
@@ -192,6 +217,9 @@ export class FixedAssetsController {
     // P26-B (T6/T7).
     @Inject(DepreciationService) private readonly depreciation: DepreciationService,
     @Inject(RunService) private readonly runs: RunService,
+    // PHASE-054 (W-74 — L1-22): the impairment interface stub (DRAFT
+    // evidence rows only — the POSTED hop lands at PHASE-066 L2-13).
+    @Inject(ImpairmentService) private readonly impairments: ImpairmentService,
   ) {}
 
   // -- categories (T2 — BR-041 purpose links; Settings screen §8) ------------------
@@ -472,6 +500,55 @@ export class FixedAssetsController {
 
   // -- revaluations (P26-C: /revaluations[/{id}/post] appends here —
   //    fixed_assets.revaluations.*) ----------------------------------------------------
+
+  // -- asset impairments (PHASE-054 W-74 — L1-22, the interface stub; matrix §3.11 —
+  //    the existing register keys, zero new keys — the drift stays 394) -----------------
+
+  /**
+   * THE IMPAIRMENT INTERFACE STUB (PHASE-054 W-74, L1-22 — the 0151
+   * register's write path): record a DRAFT evidence row — the test's own
+   * measures (carrying + recoverable → the derived loss). The POSTED hop +
+   * the impairment testing itself land at PHASE-066 (L2-13 — the consumer
+   * interface this stub declares); no posting act exists here by design.
+   */
+  @Post("impairments")
+  @HttpCode(HttpStatus.CREATED)
+  @RequirePermissions("fixed_assets.assets.manage")
+  async recordImpairment(@Req() request: Request, @Body() body: unknown) {
+    const identity = requireIdentity(request);
+    const input = recordImpairmentSchema.parse(body);
+    return envelope(
+      await this.impairments.record(identity.userId, {
+        assetId: input.assetId,
+        fiscalPeriodId: input.fiscalPeriodId,
+        carryingAmount: input.carryingAmount,
+        recoverableAmount: input.recoverableAmount,
+        description: input.description ?? null,
+        descriptionAr: input.descriptionAr ?? null,
+      }),
+    );
+  }
+
+  @Get("impairments")
+  @RequirePermissions("fixed_assets.assets.view")
+  listImpairments(
+    @Query("assetId") assetId?: string,
+    @Query("status") status?: string,
+  ) {
+    const statusEnum = z.enum(["DRAFT", "POSTED"]).optional();
+    return envelope(
+      this.impairments.list({
+        assetId: UUID.optional().parse(assetId),
+        status: statusEnum.parse(status),
+      }),
+    );
+  }
+
+  @Get("impairments/:id")
+  @RequirePermissions("fixed_assets.assets.view")
+  async findImpairment(@Param("id") id: string) {
+    return envelope(await this.impairments.get(id));
+  }
 
   // -- disposals (P26-C: /disposals[/{id}/approve|/post] appends here —
   //    fixed_assets.disposals.*, SoD second-user approve) -------------------------------

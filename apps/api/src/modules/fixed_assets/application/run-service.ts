@@ -91,6 +91,11 @@ export interface RunLineView {
   assetNameAr: string;
   categoryCode: string;
   categoryName: string;
+  /** PHASE-054 (W-74, L1-22 — the amortization-replaces-depreciation law):
+   * the register's own class family on the line view — an INTANGIBLE
+   * member's line is the AMORTIZATION schedule's own row (the same runs
+   * machinery, re-labeled per the class; the surfaces render the label). */
+  assetClass: "TANGIBLE" | "INTANGIBLE";
   method: string;
   periodUnits: string | null;
   periodAmount: string;
@@ -215,6 +220,9 @@ export class RunService {
         assetNameAr: asset.nameAr,
         categoryCode: category?.code ?? "?",
         categoryName: category?.name ?? "?",
+        // PHASE-054 (W-74, L1-22): the class family on the line view — the
+        // amortization-replaces-depreciation law's own label carrier.
+        assetClass: category?.assetClass ?? "TANGIBLE",
         method: asset.depreciationMethod,
         periodUnits: line.periodUnits,
         periodAmount: line.periodAmount,

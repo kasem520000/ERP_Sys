@@ -37,6 +37,9 @@ import { ReservationService } from "../../inventory/application/reservation-serv
 import { InboxService } from "../../notifications/application/inbox-service";
 import { TaxResolverService } from "../../tax/application/tax-resolver-service";
 import { TaxStatementsService } from "../../tax/application/tax-statements-service";
+// PHASE-054 (W-74 — R-05/IAS 33): the EPS query surface — the IAS 33
+// weighted-average fold over the equity share register.
+import { EpsService } from "../../tax/application/eps-service";
 import { NumberingService } from "../../accounting/application/numbering-service";
 import { PostingService } from "../../accounting/application/posting-service";
 import { PartnerSubledgerService } from "../../partners/application/subledger-service";
@@ -136,6 +139,15 @@ export interface ReportingServices {
    * transaction, the same direct-construction graph the 053 depth surface
    * builds). */
   taxStatements: TaxStatementsService;
+  /** PHASE-054 (W-74 — R-05/IAS 33, dated 2026-12-04) · the EPS query
+   * surface — the equity share register's own fold (the IAS 33
+   * weighted-average computation over the tenant-entered movements — the
+   * income-statement contract consumes epsForStatement with the
+   * statement's OWN net-income figure verbatim, zero parallel
+   * computation; stateless reader over the ambient tenant transaction,
+   * the same direct-construction graph the tax statements surface
+   * builds). */
+  eps: EpsService;
   users: UserQueriesService;
   audit: AuditService;
   /** PHASE-048 (W-14 — T-17, dated 2026-11-22) · the projects query
@@ -235,6 +247,11 @@ export function reportingServices(): ReportingServices {
       // PHASE-054 (W-72 — T-08): the tax statements surface — stateless,
       // zero injected dependencies (the 053 depth pattern verbatim).
       taxStatements: new TaxStatementsService(),
+      // PHASE-054 (W-74 — R-05/IAS 33): the EPS surface — the IAS 33
+      // weighted-average fold over the equity share register (the
+      // statement's own net-income figure rides in verbatim; stateless,
+      // zero injected dependencies — the W-72 tax pattern verbatim).
+      eps: new EpsService(new AuditService(new DrizzleAuditStore()), new StatementQueries()),
       users: new UserQueriesService(),
       audit: new AuditService(new DrizzleAuditStore()),
       // PHASE-048 (W-14 — T-17, dated 2026-11-22): the projects engines —

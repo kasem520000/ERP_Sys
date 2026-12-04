@@ -27,6 +27,12 @@ export { VatReturnService } from "../application/vat-return-service";
 // jurisdiction rate profiles (D-05's rate-honesty floor) + the GL-derived
 // base + G-71's balanced accrual posting (the domain errors ride the
 // tax-errors export below).
+// PHASE-054 (W-74 — R-05/IAS 33, the v3.2/CR-50 addition): the EPS
+// service — the equity share register's write path + the IAS 33
+// weighted-average/basic-EPS fold + the CLEANLY-OMITTED diluted layer
+// (the PHASE-067 instruments interface — computed when present, never
+// a guess).
+export { EpsService } from "../application/eps-service";
 export { TaxProvisionService } from "../application/tax-provision-service";
 // PHASE-054 (W-69 — T-04/T-06, X-06/X-07 + X-04/X-05): the non-VAT
 // declaration family — the Zakat worksheet + the filing workflow through

@@ -60,7 +60,10 @@ async function main(): Promise<void> {
     const journal = await client.query<{ count: string }>(
       `SELECT count(*)::text AS count FROM drizzle.__drizzle_migrations`,
     );
-    console.log(`[chain-run-${run}] CHAIN_144_APPLIED — schema_version=${version.rows[0]!.value} · journal=${journal.rows[0]!.count}`);
+    // PHASE-054 (W-74 — the dated note): the label derives from the
+    // marker the chain itself writes (the W-53-era hardcoded CHAIN_144
+    // prefix went stale at 145+ — the honest label is the version read).
+    console.log(`[chain-run-${run}] CHAIN_${version.rows[0]!.value}_APPLIED — schema_version=${version.rows[0]!.value} · journal=${journal.rows[0]!.count}`);
     await client.end();
     const rls = spawnSync("pnpm", ["run", "check:rls"], {
       cwd: join(process.cwd(), "..", ".."),

@@ -1826,6 +1826,32 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/tax/audit-file/exports",
     permission: "tax.audit_file.export",
   },
+  // PHASE-054 (W-74 — R-05/IAS 33, the v3.2/CR-50 addition; matrix §3.7):
+  // the equity share register + the EPS read — the IAS 33 weighted-
+  // average computation's own evidence register (tenant-entered with
+  // source evidence) on the provisions family's existing keys (the
+  // statutory computation siblings on the corporate-compliance board;
+  // zero new keys — the drift stays 394; ROUTE_PERMISSIONS 1,368 → 1,372).
+  {
+    method: "GET",
+    path: "/api/v1/tax/equity/share-movements",
+    permission: "tax.provisions.view",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/tax/equity/share-movements",
+    permission: "tax.provisions.run",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/tax/equity/share-movements/:id",
+    permission: "tax.provisions.view",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/tax/equity/eps",
+    permission: "tax.provisions.view",
+  },
   // -- PHASE-038 (Blueprint v3.0 · CR-08; matrix §3.16): the procurement
   // sourcing + supplier-collaboration surfaces — the RFQ negotiation loop
   // (H-11/P-01), quotes (P-02), comparison/award with the 3-bid floor

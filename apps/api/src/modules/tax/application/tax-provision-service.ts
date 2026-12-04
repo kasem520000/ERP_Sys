@@ -20,6 +20,10 @@ import {
   provisionFor,
   type WorksheetAdjustment,
 } from "../domain/tax-provision-math";
+import {
+  fixedAssetTaxExtract,
+  type FixedAssetTaxExtract,
+} from "../../fixed_assets/application/fixed-asset-tax-extract";
 import * as store from "../infrastructure/tax.store";
 import * as provisionStore from "../infrastructure/tax-provision.store";
 
@@ -160,9 +164,21 @@ export class TaxProvisionService {
 
   async get(
     id: string,
-  ): Promise<{ run: provisionStore.TaxProvisionRunRow; lines: provisionStore.TaxProvisionLineRow[] }> {
+  ): Promise<{
+    run: provisionStore.TaxProvisionRunRow;
+    lines: provisionStore.TaxProvisionLineRow[];
+    /** PHASE-054 (W-74 — L1-22, the F-10 consumed-from law): the class-
+     * aware fixed-asset tax extract over the run's period (the
+     * depreciation/amortization fold per category + the indefinite-life
+     * impairment-tested members) — CONSUMED FROM the fixed-asset
+     * surfaces (never re-implemented here): the worksheet's own evidence
+     * section the DEDUCTION/ADJUSTMENT lines draw on. */
+    fixedAssetExtract: FixedAssetTaxExtract;
+  }> {
     const run = await this.requireRun(id);
-    return { run, lines: await provisionStore.listRunLines(run.id) };
+    const lines = await provisionStore.listRunLines(run.id);
+    const fixedAssetExtract = await fixedAssetTaxExtract(run.fiscalPeriodId);
+    return { run, lines, fixedAssetExtract };
   }
 
   async list(filter?: {

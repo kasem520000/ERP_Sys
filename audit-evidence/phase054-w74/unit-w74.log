@@ -1,0 +1,618 @@
+
+> erp-platform@0.1.0 test /home/z/my-project/ERP_Sys_clone
+> turbo run test
+
+
+   • turbo 2.11.10
+   • Packages in scope: @erp/api, @erp/config, @erp/contracts, @erp/desktop, @erp/domain-core, @erp/mobile, @erp/sync-core, @erp/ui, @erp/web
+   • Running test in 9 packages
+   • Remote caching disabled
+
+@erp/ui:test: cache hit, replaying logs 15fbd2a8e49c3c29
+@erp/ui:test: 
+@erp/ui:test: > @erp/ui@1.0.0 test /home/z/my-project/ERP_Sys_clone/packages/ui
+@erp/ui:test: > vitest run
+@erp/ui:test: 
+@erp/ui:test: 
+@erp/ui:test:  RUN  v3.2.7 /home/z/my-project/ERP_Sys_clone/packages/ui
+@erp/ui:test: 
+@erp/ui:test:  ✓ src/utils/__tests__/behavior.test.ts (22 tests) 155ms
+@erp/ui:test:  ✓ src/tokens/__tests__/tokens.test.ts (4 tests) 51ms
+@erp/ui:test:  ✓ src/utils/__tests__/components.test.tsx (17 tests) 1478ms
+@erp/ui:test:    ✓ Button (catalog §1) > keeps the label and sets aria-busy while loading  368ms
+@erp/ui:test: 
+@erp/ui:test:  Test Files  3 passed (3)
+@erp/ui:test:       Tests  43 passed (43)
+@erp/ui:test:    Start at  03:29:33
+@erp/ui:test:    Duration  19.39s (transform 1.74s, setup 0ms, collect 4.21s, tests 1.68s, environment 9.45s, prepare 1.30s)
+@erp/ui:test: 
+@erp/web:test: cache hit, replaying logs 43fa64697d702974
+@erp/web:test: 
+@erp/web:test: > @erp/web@0.1.0 test /home/z/my-project/ERP_Sys_clone/apps/web
+@erp/web:test: > vitest run
+@erp/web:test: 
+@erp/web:test: 
+@erp/web:test:  RUN  v3.2.7 /home/z/my-project/ERP_Sys_clone/apps/web
+@erp/web:test: 
+@erp/web:test:  ✓ components/__tests__/projects-contracting-board.test.tsx (11 tests) 3168ms
+@erp/web:test:    ✓ PHASE-048 W-13 — the projects contracting board > (a) the ceiling card renders the billing engine's BR-093 figures verbatim (display-only rounding, the exact string in the title)  772ms
+@erp/web:test:    ✓ PHASE-048 W-13 — the projects contracting board > (c) THE TABS NO-AGGRAVATION PROOF — all four panes render after switching (the data-slot shape)  829ms
+@erp/web:test:  ✓ components/__tests__/assets-maintenance-board.test.tsx (8 tests) 2245ms
+@erp/web:test:    ✓ PHASE-049 W-20 — the maintenance board > (c) the workspace composes the THREE reads and renders the engine's own totals verbatim  369ms
+@erp/web:test:    ✓ PHASE-049 W-20 — the maintenance board > (d) the lifecycle bar rides the machine's own ladder (the plan transition's endpoint)  374ms
+@erp/web:test:    ✓ PHASE-049 W-20 — the maintenance board > (e) THE COMPLETION renders the engine's OWN INV-034 verdict (the reconciliation figures exactly as returned)  562ms
+@erp/web:test:    ✓ PHASE-049 W-20 — the maintenance board > (h) the plans pane surfaces the engine's NAMED skips (BR-097's own report rows)  396ms
+@erp/web:test:  ✓ lib/shell/__tests__/store-client.test.ts (20 tests) 163ms
+@erp/web:test:  ✓ components/__tests__/atp-promise-point.test.tsx (4 tests) 859ms
+@erp/web:test:    ✓ AtpPromisePoint — the line's stamp refreshes after the check (the 81f09e9 review fix) > renders the stale OK stamp with the loaded line, then the check's SHORT verdict REPLACES the stamp — the badge reads what the check just recorded, not what the order load carried  381ms
+@erp/web:test:    ✓ AtpPromisePoint — the c537113 round: the five quantities under their labels, the three protection standings, still no gate > renders ALL THREE protection standings at the promise point — UNPROTECTED, PARTIALLY_PROTECTED, FULLY_PROTECTED, each on its own line with its own quantities  365ms
+@erp/web:test:  ✓ components/__tests__/hr-performance-board.test.tsx (8 tests) 2143ms
+@erp/web:test:    ✓ PHASE-047 W-5 T-11 — the performance board > the cycle create dialog posts the exact shape (scope empty = the whole workforce)  386ms
+@erp/web:test:    ✓ PHASE-047 W-5 T-11 — the performance board > the 360-kind score law: a SELF input without an overall score refuses locally (zero requests)  578ms
+@erp/web:test:    ✓ PHASE-047 W-5 T-11 — the performance board > the goals tab renders the own-goals triage row and the BR-089 check's verdict badge  392ms
+@erp/web:test:  ✓ components/__tests__/assets-meters-board.test.tsx (5 tests) 1066ms
+@erp/web:test:    ✓ PHASE-049 W-21 — the meters board > (c) THE RECORD ACT posts the exact body and renders the evaluation's NAMED skip  617ms
+@erp/web:test:  ✓ components/__tests__/accounting-closing-console.test.tsx (5 tests) 1125ms
+@erp/web:test:    ✓ PHASE-053 W-63 — the closing checklist console > the waive law: the blank reason refuses client-side (never a silent pass); the documented waiver posts the trimmed body  483ms
+@erp/web:test:  ✓ components/__tests__/projects-wbs-board.test.tsx (7 tests) 851ms
+@erp/web:test:    ✓ PHASE-048 W-12 — the projects WBS board > (a) the tree renders the engine's own figures verbatim (the rollup badge + the dependency code + the milestone)  305ms
+@erp/web:test:    ✓ PHASE-048 W-12 — the projects WBS board > (c) THE TABS NO-AGGRAVATION PROOF — all three panes render after switching (the data-slot shape)  305ms
+@erp/web:test:  ✓ components/__tests__/hr-org-board.test.tsx (8 tests) 1895ms
+@erp/web:test:    ✓ PHASE-047 W-5 T-13/T-14 — the org-structure board > the move dialog posts the tri-state parent shape (root = null) and re-reads the tree  709ms
+@erp/web:test:  ✓ components/__tests__/assets-transfers-board.test.tsx (5 tests) 1096ms
+@erp/web:test:    ✓ PHASE-049 W-21 — the transfers board > (a) the listing renders the engine's own shapes verbatim (the joins + the ladder's own stamps)  303ms
+@erp/web:test:    ✓ PHASE-049 W-21 — the transfers board > (d) THE APPROVAL renders the G-61 verdict's own figures (nbv + journal + both accounts) verbatim  322ms
+@erp/web:test:  ✓ components/offline/__tests__/offline-components.test.tsx (19 tests) 403ms
+@erp/web:test:  ✓ __tests__/local-schema-parity.test.ts (7 tests) 5ms
+@erp/web:test:  ✓ components/__tests__/quality-ncr-board.test.tsx (5 tests) 1493ms
+@erp/web:test:    ✓ PHASE-050 W-29 — the NCR board > (a) the listing renders the engine's own shapes verbatim (the mono figures + the vocabularies)  457ms
+@erp/web:test:    ✓ PHASE-050 W-29 — the NCR board > (c) THE DISPOSITION ACT posts the exact body and the row refetches (the write-off figures via the row's own fields)  583ms
+@erp/web:test:  ✓ components/__tests__/projects-fieldservice-board.test.tsx (7 tests) 715ms
+@erp/web:test:  ✓ components/__tests__/hr-recruitment-board.test.tsx (7 tests) 1960ms
+@erp/web:test:    ✓ PHASE-047 W-5 T-12 — the recruitment board > renders the three tabs; the vacancy register shows the row, the OPEN badge, and the state-gated lifecycle buttons  308ms
+@erp/web:test:    ✓ PHASE-047 W-5 T-12 — the recruitment board > the applicant pipeline renders the stage badges and the stage-appropriate acts (advance vs hire vs reopen)  370ms
+@erp/web:test:    ✓ PHASE-047 W-5 T-12 — the recruitment board > the advance dialog posts the exact { to } shape  418ms
+@erp/web:test:    ✓ PHASE-047 W-5 T-12 — the recruitment board > the hire dialog posts the employee link (the written-once act)  315ms
+@erp/web:test:  ✓ components/__tests__/trade-customs-board.test.tsx (4 tests) 1506ms
+@erp/web:test:    ✓ PHASE-051 W-39 — the customs board > (a) the declarations register renders the engine's own shapes VERBATIM  379ms
+@erp/web:test:    ✓ PHASE-051 W-39 — the customs board > (b) THE CREATE ACT posts the exact body (the lines editor's own shape)  655ms
+@erp/web:test:    ✓ PHASE-051 W-39 — the customs board > (c) THE DETAIL CHAIN — the find's own output (the lines + the fold's totals from the LINES)  430ms
+@erp/web:test:  ✓ components/__tests__/quality-complaints-board.test.tsx (4 tests) 1403ms
+@erp/web:test:    ✓ PHASE-050 W-29 — the complaints board > (a) the listing renders the engine's own shapes verbatim (the mono figures + the vocabularies)  305ms
+@erp/web:test:    ✓ PHASE-050 W-29 — the complaints board > (b) THE TRIAGE ACT posts the exact body carrying the NCR link  659ms
+@erp/web:test:    ✓ PHASE-050 W-29 — the complaints board > (c) THE RESOLVE ACT posts the exact body {resolution} (the 0114 pair)  355ms
+@erp/web:test:  ✓ components/__tests__/quality-spc-board.test.tsx (4 tests) 1219ms
+@erp/web:test:    ✓ PHASE-050 W-29 — the SPC board > (a) the measurements listing renders the store's own rows verbatim  383ms
+@erp/web:test:    ✓ PHASE-050 W-29 — the SPC board > (b) THE CHART READ renders the pinned figures VERBATIM as strings (incl. the out-of-control chip + the subgroups table)  427ms
+@erp/web:test:  ✓ components/__tests__/workflow-definitions-board.test.tsx (5 tests) 1907ms
+@erp/web:test:    ✓ PHASE-052 W-48 — the chain editor (the form-first law) > (b) THE ORDERING LAW — the up/down buttons rewrite the array and the update posts the contiguous 1-based ladder in the new order  1004ms
+@erp/web:test:    ✓ PHASE-052 W-48 — the chain editor (the form-first law) > (c) THE EXACT CREATE BODY — the trigger event NEVER sent (the mapping law), the conditions in the D-06 operand shape, the SLA whole-hours or null  350ms
+@erp/web:test:    ✓ PHASE-052 W-48 — the chain editor (the form-first law) > (d) the typed refusal renders the validation fold's own payload (the condition named BY PATH)  309ms
+@erp/web:test:  ✓ components/__tests__/quality-calibration-board.test.tsx (4 tests) 1305ms
+@erp/web:test:    ✓ PHASE-050 W-29 — the calibration board > (d) THE RECORD ACT posts the exact body (the engine's own floor)  663ms
+@erp/web:test:  ✓ lib/shell/__tests__/sync-mirror.test.ts (14 tests) 211ms
+@erp/web:test:  ✓ components/__tests__/accounting-statements-board.test.tsx (5 tests) 755ms
+@erp/web:test:    ✓ PHASE-053 W-63 — the financial-statements board > (a) THE LOAD ACT omits the segment clause at the consolidated default and posts the exact window  365ms
+@erp/web:test:  ✓ components/__tests__/employee-talent-360.test.tsx (7 tests) 228ms
+@erp/web:test:  ✓ components/__tests__/trade-lc-board.test.tsx (4 tests) 693ms
+@erp/web:test:  ✓ components/__tests__/workflow-inbox-board.test.tsx (5 tests) 579ms
+@erp/web:test:  ✓ lib/__tests__/trade-certificate-print.test.ts (4 tests) 42ms
+@erp/web:test:  ✓ components/__tests__/trade-certificates-board.test.tsx (4 tests) 650ms
+@erp/web:test:    ✓ PHASE-051 W-39 — the certificates board > (b) THE ISSUE ACT posts the exact body (the goods lines + the parties + the links)  316ms
+@erp/web:test:  ✓ components/__tests__/trade-shipments-board.test.tsx (4 tests) 661ms
+@erp/web:test:  ✓ components/__tests__/statutory-profiles-board.test.tsx (5 tests) 838ms
+@erp/web:test:  ✓ components/__tests__/quality-coa-board.test.tsx (3 tests) 548ms
+@erp/web:test:  ✓ components/__tests__/accounting-dimensions-admin.test.tsx (4 tests) 637ms
+@erp/web:test:    ✓ PHASE-053 W-63 — the analytic-dimensions admin board > (b) THE EMPLOYEE-SLOT LAW at the edge: choosing the employees-registry slot HIDES the values editor (the registry is the value source)  328ms
+@erp/web:test:  ✓ components/__tests__/assets-scan-surface.test.tsx (3 tests) 287ms
+@erp/web:test:  ✓ components/__tests__/hr-training-board.test.tsx (5 tests) 1153ms
+@erp/web:test:    ✓ PHASE-047 W-5 T-13 — the training board > the completion patch posts the exact shape (status + attendance + completion + result)  716ms
+@erp/web:test:  ✓ components/__tests__/treasury-vaults-board.test.tsx (4 tests) 684ms
+@erp/web:test:  ✓ components/__tests__/accounting-netting-board.test.tsx (3 tests) 302ms
+@erp/web:test:  ✓ lib/__tests__/coa-print.test.ts (3 tests) 18ms
+@erp/web:test:  ✓ components/__tests__/quality-capa-board.test.tsx (4 tests) 366ms
+@erp/web:test:  ✓ components/__tests__/accounting-intercompany-board.test.tsx (4 tests) 322ms
+@erp/web:test:  ✓ components/__tests__/treasury-forecasts-board.test.tsx (4 tests) 390ms
+@erp/web:test:  ✓ components/__tests__/trade-drawbacks-board.test.tsx (4 tests) 328ms
+@erp/web:test:  ✓ components/__tests__/eosb-board.test.tsx (5 tests) 454ms
+@erp/web:test:  ✓ components/__tests__/workflow-timeline.test.tsx (4 tests) 164ms
+@erp/web:test:  ✓ components/__tests__/trade-incoterms-board.test.tsx (4 tests) 288ms
+@erp/web:test:  ✓ components/__tests__/incoterm-selector.test.tsx (5 tests) 225ms
+@erp/web:test:  ✓ components/__tests__/purchasing-orders-chain.test.tsx (3 tests) 230ms
+@erp/web:test:  ✓ lib/__tests__/assets-print.test.ts (3 tests) 18ms
+@erp/web:test:  ✓ lib/shell/__tests__/bridge.test.tsx (13 tests) 43ms
+@erp/web:test:  ✓ components/__tests__/workflow-act-surface.test.tsx (4 tests) 137ms
+@erp/web:test:  ✓ components/__tests__/treasury-guarantees-board.test.tsx (3 tests) 230ms
+@erp/web:test:  ✓ components/__tests__/treasury-position-board.test.tsx (3 tests) 185ms
+@erp/web:test:  ✓ components/__tests__/trade-nav-rows.test.tsx (3 tests) 4ms
+@erp/web:test:  ✓ components/__tests__/quality-nav-rows.test.tsx (3 tests) 4ms
+@erp/web:test:  ✓ components/__tests__/duty-suspended-banner.test.tsx (4 tests) 58ms
+@erp/web:test:  ✓ components/__tests__/workflow-nav-rows.test.tsx (4 tests) 3ms
+@erp/web:test:  ✓ components/__tests__/batch-hold-banner.test.tsx (3 tests) 59ms
+@erp/web:test:  ✓ components/__tests__/accounting-w63-nav-rows.test.tsx (8 tests) 4ms
+@erp/web:test:  ✓ components/__tests__/treasury-w63-nav-rows.test.tsx (8 tests) 4ms
+@erp/web:test:  ✓ components/__tests__/accounting-closing-nav-rows.test.tsx (2 tests) 3ms
+@erp/web:test: 
+@erp/web:test:  Test Files  58 passed (58)
+@erp/web:test:       Tests  322 passed (322)
+@erp/web:test:    Start at  03:29:33
+@erp/web:test:    Duration  139.59s (transform 7.27s, setup 0ms, collect 43.63s, tests 38.33s, environment 35.83s, prepare 6.75s)
+@erp/web:test: 
+@erp/api:test: cache miss, executing 28110307b016faa6
+@erp/mobile:test: cache hit, replaying logs 43d43ae7bf3a57a8
+@erp/mobile:test: 
+@erp/mobile:test: > @erp/mobile@0.1.0 test /home/z/my-project/ERP_Sys_clone/apps/mobile
+@erp/mobile:test: > vitest run
+@erp/mobile:test: 
+@erp/mobile:test: 
+@erp/mobile:test:  RUN  v3.2.7 /home/z/my-project/ERP_Sys_clone/apps/mobile
+@erp/mobile:test: 
+@erp/mobile:test:  ✓ __tests__/sync-host.test.ts (19 tests) 1244ms
+@erp/mobile:test:  ✓ __tests__/auth.test.ts (18 tests) 296ms
+@erp/mobile:test:  ✓ __tests__/flows.test.ts (27 tests) 234ms
+@erp/mobile:test:  ✓ __tests__/flows-documents.test.ts (26 tests) 307ms
+@erp/mobile:test: (node:8472) Warning: Accessing non-existent property 'Symbol(@babel/core@7 - ConfigItem)' of module exports inside circular dependency
+@erp/mobile:test: (Use `node --trace-warnings ...` to show where the warning was created)
+@erp/mobile:test: (node:8472) Warning: Accessing non-existent property 'then' of module exports inside circular dependency
+@erp/mobile:test: (node:8472) Warning: Accessing non-existent property 'browserslistConfigFile' of module exports inside circular dependency
+@erp/mobile:test: (node:8472) Warning: Accessing non-existent property 'test' of module exports inside circular dependency
+@erp/mobile:test: (node:8472) Warning: Accessing non-existent property 'include' of module exports inside circular dependency
+@erp/mobile:test: (node:8472) Warning: Accessing non-existent property 'exclude' of module exports inside circular dependency
+@erp/mobile:test: (node:8472) Warning: Accessing non-existent property 'env' of module exports inside circular dependency
+@erp/mobile:test: (node:8472) Warning: Accessing non-existent property 'overrides' of module exports inside circular dependency
+@erp/mobile:test: (node:8472) Warning: Accessing non-existent property 'ignore' of module exports inside circular dependency
+@erp/mobile:test: (node:8472) Warning: Accessing non-existent property 'only' of module exports inside circular dependency
+@erp/mobile:test: (node:8472) Warning: Accessing non-existent property 'extends' of module exports inside circular dependency
+@erp/mobile:test: (node:8472) Warning: Accessing non-existent property 'plugins' of module exports inside circular dependency
+@erp/mobile:test: (node:8472) Warning: Accessing non-existent property 'presets' of module exports inside circular dependency
+@erp/mobile:test: (node:8472) Warning: Accessing non-existent property 'passPerPreset' of module exports inside circular dependency
+@erp/mobile:test: (node:8472) Warning: Accessing non-existent property 'Symbol(@babel/core@7 - ConfigItem)' of module exports inside circular dependency
+@erp/mobile:test: (node:8472) Warning: Accessing non-existent property 'test' of module exports inside circular dependency
+@erp/mobile:test: (node:8472) Warning: Accessing non-existent property 'include' of module exports inside circular dependency
+@erp/mobile:test: (node:8472) Warning: Accessing non-existent property 'exclude' of module exports inside circular dependency
+@erp/mobile:test: (node:8472) Warning: Accessing non-existent property 'overrides' of module exports inside circular dependency
+@erp/mobile:test: (node:8472) Warning: Accessing non-existent property 'ignore' of module exports inside circular dependency
+@erp/mobile:test: (node:8472) Warning: Accessing non-existent property 'only' of module exports inside circular dependency
+@erp/mobile:test: (node:8472) Warning: Accessing non-existent property 'extends' of module exports inside circular dependency
+@erp/mobile:test: (node:8472) Warning: Accessing non-existent property 'Symbol(@babel/core@7 - ConfigItem)' of module exports inside circular dependency
+@erp/mobile:test: (node:8472) Warning: Accessing non-existent property 'test' of module exports inside circular dependency
+@erp/mobile:test: (node:8472) Warning: Accessing non-existent property 'include' of module exports inside circular dependency
+@erp/mobile:test: (node:8472) Warning: Accessing non-existent property 'exclude' of module exports inside circular dependency
+@erp/mobile:test: (node:8472) Warning: Accessing non-existent property 'overrides' of module exports inside circular dependency
+@erp/mobile:test: (node:8472) Warning: Accessing non-existent property 'ignore' of module exports inside circular dependency
+@erp/mobile:test: (node:8472) Warning: Accessing non-existent property 'only' of module exports inside circular dependency
+@erp/mobile:test: (node:8472) Warning: Accessing non-existent property 'extends' of module exports inside circular dependency
+@erp/mobile:test: (node:8472) Warning: Accessing non-existent property 'Symbol(@babel/core@7 - ConfigItem)' of module exports inside circular dependency
+@erp/mobile:test: (node:8472) Warning: Accessing non-existent property 'test' of module exports inside circular dependency
+@erp/mobile:test: (node:8472) Warning: Accessing non-existent property 'include' of module exports inside circular dependency
+@erp/mobile:test: (node:8472) Warning: Accessing non-existent property 'exclude' of module exports inside circular dependency
+@erp/mobile:test: (node:8472) Warning: Accessing non-existent property 'overrides' of module exports inside circular dependency
+@erp/mobile:test: (node:8472) Warning: Accessing non-existent property 'ignore' of module exports inside circular dependency
+@erp/mobile:test: (node:8472) Warning: Accessing non-existent property 'only' of module exports inside circular dependency
+@erp/mobile:test: (node:8472) Warning: Accessing non-existent property 'extends' of module exports inside circular dependency
+@erp/mobile:test: (node:8472) Warning: Accessing non-existent property 'then' of module exports inside circular dependency
+@erp/mobile:test:  ✓ __tests__/screens.test.tsx (24 tests) 10321ms
+@erp/mobile:test:    ✓ PHASE-022 2-e · the field screens render AR + EN > RouteVisits renders the localized title + intro in BOTH locales (t() keys present for every string)  9597ms
+@erp/mobile:test: (node:9021) Warning: Accessing non-existent property 'Symbol(@babel/core@7 - ConfigItem)' of module exports inside circular dependency
+@erp/mobile:test: (Use `node --trace-warnings ...` to show where the warning was created)
+@erp/mobile:test: (node:9021) Warning: Accessing non-existent property 'then' of module exports inside circular dependency
+@erp/mobile:test: (node:9021) Warning: Accessing non-existent property 'browserslistConfigFile' of module exports inside circular dependency
+@erp/mobile:test: (node:9021) Warning: Accessing non-existent property 'test' of module exports inside circular dependency
+@erp/mobile:test: (node:9021) Warning: Accessing non-existent property 'include' of module exports inside circular dependency
+@erp/mobile:test: (node:9021) Warning: Accessing non-existent property 'exclude' of module exports inside circular dependency
+@erp/mobile:test: (node:9021) Warning: Accessing non-existent property 'env' of module exports inside circular dependency
+@erp/mobile:test: (node:9021) Warning: Accessing non-existent property 'overrides' of module exports inside circular dependency
+@erp/mobile:test: (node:9021) Warning: Accessing non-existent property 'ignore' of module exports inside circular dependency
+@erp/mobile:test: (node:9021) Warning: Accessing non-existent property 'only' of module exports inside circular dependency
+@erp/mobile:test: (node:9021) Warning: Accessing non-existent property 'extends' of module exports inside circular dependency
+@erp/mobile:test: (node:9021) Warning: Accessing non-existent property 'plugins' of module exports inside circular dependency
+@erp/mobile:test: (node:9021) Warning: Accessing non-existent property 'presets' of module exports inside circular dependency
+@erp/mobile:test: (node:9021) Warning: Accessing non-existent property 'passPerPreset' of module exports inside circular dependency
+@erp/mobile:test: (node:9021) Warning: Accessing non-existent property 'Symbol(@babel/core@7 - ConfigItem)' of module exports inside circular dependency
+@erp/mobile:test: (node:9021) Warning: Accessing non-existent property 'test' of module exports inside circular dependency
+@erp/mobile:test: (node:9021) Warning: Accessing non-existent property 'include' of module exports inside circular dependency
+@erp/mobile:test: (node:9021) Warning: Accessing non-existent property 'exclude' of module exports inside circular dependency
+@erp/mobile:test: (node:9021) Warning: Accessing non-existent property 'overrides' of module exports inside circular dependency
+@erp/mobile:test: (node:9021) Warning: Accessing non-existent property 'ignore' of module exports inside circular dependency
+@erp/mobile:test: (node:9021) Warning: Accessing non-existent property 'only' of module exports inside circular dependency
+@erp/mobile:test: (node:9021) Warning: Accessing non-existent property 'extends' of module exports inside circular dependency
+@erp/mobile:test: (node:9021) Warning: Accessing non-existent property 'Symbol(@babel/core@7 - ConfigItem)' of module exports inside circular dependency
+@erp/mobile:test: (node:9021) Warning: Accessing non-existent property 'test' of module exports inside circular dependency
+@erp/mobile:test: (node:9021) Warning: Accessing non-existent property 'include' of module exports inside circular dependency
+@erp/mobile:test: (node:9021) Warning: Accessing non-existent property 'exclude' of module exports inside circular dependency
+@erp/mobile:test: (node:9021) Warning: Accessing non-existent property 'overrides' of module exports inside circular dependency
+@erp/mobile:test: (node:9021) Warning: Accessing non-existent property 'ignore' of module exports inside circular dependency
+@erp/mobile:test: (node:9021) Warning: Accessing non-existent property 'only' of module exports inside circular dependency
+@erp/mobile:test: (node:9021) Warning: Accessing non-existent property 'extends' of module exports inside circular dependency
+@erp/mobile:test: (node:9021) Warning: Accessing non-existent property 'Symbol(@babel/core@7 - ConfigItem)' of module exports inside circular dependency
+@erp/mobile:test: (node:9021) Warning: Accessing non-existent property 'test' of module exports inside circular dependency
+@erp/mobile:test: (node:9021) Warning: Accessing non-existent property 'include' of module exports inside circular dependency
+@erp/mobile:test: (node:9021) Warning: Accessing non-existent property 'exclude' of module exports inside circular dependency
+@erp/mobile:test: (node:9021) Warning: Accessing non-existent property 'overrides' of module exports inside circular dependency
+@erp/mobile:test: (node:9021) Warning: Accessing non-existent property 'ignore' of module exports inside circular dependency
+@erp/mobile:test: (node:9021) Warning: Accessing non-existent property 'only' of module exports inside circular dependency
+@erp/mobile:test: (node:9021) Warning: Accessing non-existent property 'extends' of module exports inside circular dependency
+@erp/mobile:test: (node:9021) Warning: Accessing non-existent property 'then' of module exports inside circular dependency
+@erp/mobile:test:  ✓ __tests__/screens-cpr.test.tsx (10 tests) 6493ms
+@erp/mobile:test:    ✓ PHASE-022 T-P22-3-b · the companion screens render AR + EN (READ-CACHED, as-of labeled) > Dashboard: today's metrics + van stock + parked tile + the OFFLINE approvals affordance + master-data search  6225ms
+@erp/mobile:test:  ✓ __tests__/sync-triggers.test.ts (11 tests) 231ms
+@erp/mobile:test: (node:9341) Warning: Accessing non-existent property 'Symbol(@babel/core@7 - ConfigItem)' of module exports inside circular dependency
+@erp/mobile:test: (Use `node --trace-warnings ...` to show where the warning was created)
+@erp/mobile:test: (node:9341) Warning: Accessing non-existent property 'then' of module exports inside circular dependency
+@erp/mobile:test: (node:9341) Warning: Accessing non-existent property 'browserslistConfigFile' of module exports inside circular dependency
+@erp/mobile:test: (node:9341) Warning: Accessing non-existent property 'test' of module exports inside circular dependency
+@erp/mobile:test: (node:9341) Warning: Accessing non-existent property 'include' of module exports inside circular dependency
+@erp/mobile:test: (node:9341) Warning: Accessing non-existent property 'exclude' of module exports inside circular dependency
+@erp/mobile:test: (node:9341) Warning: Accessing non-existent property 'env' of module exports inside circular dependency
+@erp/mobile:test: (node:9341) Warning: Accessing non-existent property 'overrides' of module exports inside circular dependency
+@erp/mobile:test: (node:9341) Warning: Accessing non-existent property 'ignore' of module exports inside circular dependency
+@erp/mobile:test: (node:9341) Warning: Accessing non-existent property 'only' of module exports inside circular dependency
+@erp/mobile:test: (node:9341) Warning: Accessing non-existent property 'extends' of module exports inside circular dependency
+@erp/mobile:test: (node:9341) Warning: Accessing non-existent property 'plugins' of module exports inside circular dependency
+@erp/mobile:test: (node:9341) Warning: Accessing non-existent property 'presets' of module exports inside circular dependency
+@erp/mobile:test: (node:9341) Warning: Accessing non-existent property 'passPerPreset' of module exports inside circular dependency
+@erp/mobile:test: (node:9341) Warning: Accessing non-existent property 'Symbol(@babel/core@7 - ConfigItem)' of module exports inside circular dependency
+@erp/mobile:test: (node:9341) Warning: Accessing non-existent property 'test' of module exports inside circular dependency
+@erp/mobile:test: (node:9341) Warning: Accessing non-existent property 'include' of module exports inside circular dependency
+@erp/mobile:test: (node:9341) Warning: Accessing non-existent property 'exclude' of module exports inside circular dependency
+@erp/mobile:test: (node:9341) Warning: Accessing non-existent property 'overrides' of module exports inside circular dependency
+@erp/mobile:test: (node:9341) Warning: Accessing non-existent property 'ignore' of module exports inside circular dependency
+@erp/mobile:test: (node:9341) Warning: Accessing non-existent property 'only' of module exports inside circular dependency
+@erp/mobile:test: (node:9341) Warning: Accessing non-existent property 'extends' of module exports inside circular dependency
+@erp/mobile:test: (node:9341) Warning: Accessing non-existent property 'Symbol(@babel/core@7 - ConfigItem)' of module exports inside circular dependency
+@erp/mobile:test: (node:9341) Warning: Accessing non-existent property 'test' of module exports inside circular dependency
+@erp/mobile:test: (node:9341) Warning: Accessing non-existent property 'include' of module exports inside circular dependency
+@erp/mobile:test: (node:9341) Warning: Accessing non-existent property 'exclude' of module exports inside circular dependency
+@erp/mobile:test: (node:9341) Warning: Accessing non-existent property 'overrides' of module exports inside circular dependency
+@erp/mobile:test: (node:9341) Warning: Accessing non-existent property 'ignore' of module exports inside circular dependency
+@erp/mobile:test: (node:9341) Warning: Accessing non-existent property 'only' of module exports inside circular dependency
+@erp/mobile:test: (node:9341) Warning: Accessing non-existent property 'extends' of module exports inside circular dependency
+@erp/mobile:test: (node:9341) Warning: Accessing non-existent property 'Symbol(@babel/core@7 - ConfigItem)' of module exports inside circular dependency
+@erp/mobile:test: (node:9341) Warning: Accessing non-existent property 'test' of module exports inside circular dependency
+@erp/mobile:test: (node:9341) Warning: Accessing non-existent property 'include' of module exports inside circular dependency
+@erp/mobile:test: (node:9341) Warning: Accessing non-existent property 'exclude' of module exports inside circular dependency
+@erp/mobile:test: (node:9341) Warning: Accessing non-existent property 'overrides' of module exports inside circular dependency
+@erp/mobile:test: (node:9341) Warning: Accessing non-existent property 'ignore' of module exports inside circular dependency
+@erp/mobile:test: (node:9341) Warning: Accessing non-existent property 'only' of module exports inside circular dependency
+@erp/mobile:test: (node:9341) Warning: Accessing non-existent property 'extends' of module exports inside circular dependency
+@erp/mobile:test: (node:9341) Warning: Accessing non-existent property 'then' of module exports inside circular dependency
+@erp/mobile:test:  ✓ __tests__/primitives.test.tsx (26 tests) 7100ms
+@erp/mobile:test:    ✓ PHASE-022 primitives — render + a11y (MASTER-PLAN §4) > Button renders with the button role and its label  6907ms
+@erp/mobile:test:  ✓ __tests__/store.test.ts (14 tests) 127ms
+@erp/mobile:test:  ✓ __tests__/companion-personal.test.ts (14 tests) 72ms
+@erp/mobile:test:  ✓ __tests__/sync-transport.test.ts (23 tests) 55ms
+@erp/mobile:test: (node:9808) Warning: Accessing non-existent property 'Symbol(@babel/core@7 - ConfigItem)' of module exports inside circular dependency
+@erp/mobile:test: (Use `node --trace-warnings ...` to show where the warning was created)
+@erp/mobile:test: (node:9808) Warning: Accessing non-existent property 'then' of module exports inside circular dependency
+@erp/mobile:test: (node:9808) Warning: Accessing non-existent property 'browserslistConfigFile' of module exports inside circular dependency
+@erp/mobile:test: (node:9808) Warning: Accessing non-existent property 'test' of module exports inside circular dependency
+@erp/mobile:test: (node:9808) Warning: Accessing non-existent property 'include' of module exports inside circular dependency
+@erp/mobile:test: (node:9808) Warning: Accessing non-existent property 'exclude' of module exports inside circular dependency
+@erp/mobile:test: (node:9808) Warning: Accessing non-existent property 'env' of module exports inside circular dependency
+@erp/mobile:test: (node:9808) Warning: Accessing non-existent property 'overrides' of module exports inside circular dependency
+@erp/mobile:test: (node:9808) Warning: Accessing non-existent property 'ignore' of module exports inside circular dependency
+@erp/mobile:test: (node:9808) Warning: Accessing non-existent property 'only' of module exports inside circular dependency
+@erp/mobile:test: (node:9808) Warning: Accessing non-existent property 'extends' of module exports inside circular dependency
+@erp/mobile:test: (node:9808) Warning: Accessing non-existent property 'plugins' of module exports inside circular dependency
+@erp/mobile:test: (node:9808) Warning: Accessing non-existent property 'presets' of module exports inside circular dependency
+@erp/mobile:test: (node:9808) Warning: Accessing non-existent property 'passPerPreset' of module exports inside circular dependency
+@erp/mobile:test: (node:9808) Warning: Accessing non-existent property 'Symbol(@babel/core@7 - ConfigItem)' of module exports inside circular dependency
+@erp/mobile:test: (node:9808) Warning: Accessing non-existent property 'test' of module exports inside circular dependency
+@erp/mobile:test: (node:9808) Warning: Accessing non-existent property 'include' of module exports inside circular dependency
+@erp/mobile:test: (node:9808) Warning: Accessing non-existent property 'exclude' of module exports inside circular dependency
+@erp/mobile:test: (node:9808) Warning: Accessing non-existent property 'overrides' of module exports inside circular dependency
+@erp/mobile:test: (node:9808) Warning: Accessing non-existent property 'ignore' of module exports inside circular dependency
+@erp/mobile:test: (node:9808) Warning: Accessing non-existent property 'only' of module exports inside circular dependency
+@erp/mobile:test: (node:9808) Warning: Accessing non-existent property 'extends' of module exports inside circular dependency
+@erp/mobile:test: (node:9808) Warning: Accessing non-existent property 'Symbol(@babel/core@7 - ConfigItem)' of module exports inside circular dependency
+@erp/mobile:test: (node:9808) Warning: Accessing non-existent property 'test' of module exports inside circular dependency
+@erp/mobile:test: (node:9808) Warning: Accessing non-existent property 'include' of module exports inside circular dependency
+@erp/mobile:test: (node:9808) Warning: Accessing non-existent property 'exclude' of module exports inside circular dependency
+@erp/mobile:test: (node:9808) Warning: Accessing non-existent property 'overrides' of module exports inside circular dependency
+@erp/mobile:test: (node:9808) Warning: Accessing non-existent property 'ignore' of module exports inside circular dependency
+@erp/mobile:test: (node:9808) Warning: Accessing non-existent property 'only' of module exports inside circular dependency
+@erp/mobile:test: (node:9808) Warning: Accessing non-existent property 'extends' of module exports inside circular dependency
+@erp/mobile:test: (node:9808) Warning: Accessing non-existent property 'Symbol(@babel/core@7 - ConfigItem)' of module exports inside circular dependency
+@erp/mobile:test: (node:9808) Warning: Accessing non-existent property 'test' of module exports inside circular dependency
+@erp/mobile:test: (node:9808) Warning: Accessing non-existent property 'include' of module exports inside circular dependency
+@erp/mobile:test: (node:9808) Warning: Accessing non-existent property 'exclude' of module exports inside circular dependency
+@erp/mobile:test: (node:9808) Warning: Accessing non-existent property 'overrides' of module exports inside circular dependency
+@erp/mobile:test: (node:9808) Warning: Accessing non-existent property 'ignore' of module exports inside circular dependency
+@erp/mobile:test: (node:9808) Warning: Accessing non-existent property 'only' of module exports inside circular dependency
+@erp/mobile:test: (node:9808) Warning: Accessing non-existent property 'extends' of module exports inside circular dependency
+@erp/mobile:test: (node:9808) Warning: Accessing non-existent property 'then' of module exports inside circular dependency
+@erp/mobile:test:  ✓ __tests__/i18n.test.ts (47 tests) 84ms
+@erp/mobile:test:  ✓ __tests__/store-prune.test.ts (10 tests) 205ms
+@erp/mobile:test:  ✓ __tests__/rejection-actions.test.ts (14 tests) 106ms
+@erp/mobile:test:  ✓ __tests__/sync-revocation.test.ts (6 tests) 94ms
+@erp/mobile:test:  ✓ __tests__/store-corruption.test.ts (8 tests) 227ms
+@erp/mobile:test:  ✓ __tests__/device-registration.test.ts (5 tests) 93ms
+@erp/mobile:test:  ✓ __tests__/theme-parity.test.ts (17 tests) 25ms
+@erp/mobile:test:  ✓ __tests__/flows-route-visits.test.ts (8 tests) 90ms
+@erp/mobile:test:  ✓ __tests__/mobile-release-ci.test.ts (12 tests) 45ms
+@erp/mobile:test:  ✓ __tests__/device-trust.test.ts (8 tests) 7ms
+@erp/mobile:test:  ✓ __tests__/release-policy.test.ts (17 tests) 15ms
+@erp/mobile:test:  ✓ __tests__/rollout.test.ts (15 tests) 18ms
+@erp/mobile:test:  ✓ __tests__/device-watermark.test.ts (4 tests) 47ms
+@erp/mobile:test:  ✓ __tests__/secure-screen.test.ts (3 tests) 7ms
+@erp/mobile:test: (node:10581) Warning: Accessing non-existent property 'Symbol(@babel/core@7 - ConfigItem)' of module exports inside circular dependency
+@erp/mobile:test: (Use `node --trace-warnings ...` to show where the warning was created)
+@erp/mobile:test: (node:10581) Warning: Accessing non-existent property 'then' of module exports inside circular dependency
+@erp/mobile:test: (node:10581) Warning: Accessing non-existent property 'browserslistConfigFile' of module exports inside circular dependency
+@erp/mobile:test: (node:10581) Warning: Accessing non-existent property 'test' of module exports inside circular dependency
+@erp/mobile:test: (node:10581) Warning: Accessing non-existent property 'include' of module exports inside circular dependency
+@erp/mobile:test: (node:10581) Warning: Accessing non-existent property 'exclude' of module exports inside circular dependency
+@erp/mobile:test: (node:10581) Warning: Accessing non-existent property 'env' of module exports inside circular dependency
+@erp/mobile:test: (node:10581) Warning: Accessing non-existent property 'overrides' of module exports inside circular dependency
+@erp/mobile:test: (node:10581) Warning: Accessing non-existent property 'ignore' of module exports inside circular dependency
+@erp/mobile:test: (node:10581) Warning: Accessing non-existent property 'only' of module exports inside circular dependency
+@erp/mobile:test: (node:10581) Warning: Accessing non-existent property 'extends' of module exports inside circular dependency
+@erp/mobile:test: (node:10581) Warning: Accessing non-existent property 'plugins' of module exports inside circular dependency
+@erp/mobile:test: (node:10581) Warning: Accessing non-existent property 'presets' of module exports inside circular dependency
+@erp/mobile:test: (node:10581) Warning: Accessing non-existent property 'passPerPreset' of module exports inside circular dependency
+@erp/mobile:test: (node:10581) Warning: Accessing non-existent property 'Symbol(@babel/core@7 - ConfigItem)' of module exports inside circular dependency
+@erp/mobile:test: (node:10581) Warning: Accessing non-existent property 'test' of module exports inside circular dependency
+@erp/mobile:test: (node:10581) Warning: Accessing non-existent property 'include' of module exports inside circular dependency
+@erp/mobile:test: (node:10581) Warning: Accessing non-existent property 'exclude' of module exports inside circular dependency
+@erp/mobile:test: (node:10581) Warning: Accessing non-existent property 'overrides' of module exports inside circular dependency
+@erp/mobile:test: (node:10581) Warning: Accessing non-existent property 'ignore' of module exports inside circular dependency
+@erp/mobile:test: (node:10581) Warning: Accessing non-existent property 'only' of module exports inside circular dependency
+@erp/mobile:test: (node:10581) Warning: Accessing non-existent property 'extends' of module exports inside circular dependency
+@erp/mobile:test: (node:10581) Warning: Accessing non-existent property 'Symbol(@babel/core@7 - ConfigItem)' of module exports inside circular dependency
+@erp/mobile:test: (node:10581) Warning: Accessing non-existent property 'test' of module exports inside circular dependency
+@erp/mobile:test: (node:10581) Warning: Accessing non-existent property 'include' of module exports inside circular dependency
+@erp/mobile:test: (node:10581) Warning: Accessing non-existent property 'exclude' of module exports inside circular dependency
+@erp/mobile:test: (node:10581) Warning: Accessing non-existent property 'overrides' of module exports inside circular dependency
+@erp/mobile:test: (node:10581) Warning: Accessing non-existent property 'ignore' of module exports inside circular dependency
+@erp/mobile:test: (node:10581) Warning: Accessing non-existent property 'only' of module exports inside circular dependency
+@erp/mobile:test: (node:10581) Warning: Accessing non-existent property 'extends' of module exports inside circular dependency
+@erp/mobile:test: (node:10581) Warning: Accessing non-existent property 'Symbol(@babel/core@7 - ConfigItem)' of module exports inside circular dependency
+@erp/mobile:test: (node:10581) Warning: Accessing non-existent property 'test' of module exports inside circular dependency
+@erp/mobile:test: (node:10581) Warning: Accessing non-existent property 'include' of module exports inside circular dependency
+@erp/mobile:test: (node:10581) Warning: Accessing non-existent property 'exclude' of module exports inside circular dependency
+@erp/mobile:test: (node:10581) Warning: Accessing non-existent property 'overrides' of module exports inside circular dependency
+@erp/mobile:test: (node:10581) Warning: Accessing non-existent property 'ignore' of module exports inside circular dependency
+@erp/mobile:test: (node:10581) Warning: Accessing non-existent property 'only' of module exports inside circular dependency
+@erp/mobile:test: (node:10581) Warning: Accessing non-existent property 'extends' of module exports inside circular dependency
+@erp/mobile:test: (node:10581) Warning: Accessing non-existent property 'then' of module exports inside circular dependency
+@erp/mobile:test:  ✓ __tests__/scaffold.test.ts (6 tests) 12ms
+@erp/mobile:test:  ✓ __tests__/scaffold-jsx.test.tsx (1 test) 47ms
+@erp/mobile:test: 
+@erp/mobile:test:  Test Files  27 passed (27)
+@erp/mobile:test:       Tests  393 passed (393)
+@erp/mobile:test:    Start at  03:29:33
+@erp/mobile:test:    Duration  94.07s (transform 3.44s, setup 1.20s, collect 47.70s, tests 27.60s, environment 4ms, prepare 5.63s)
+@erp/mobile:test: 
+@erp/sync-core:test: cache hit, replaying logs 6b48aabc7860cdd0
+@erp/sync-core:test: 
+@erp/sync-core:test: > @erp/sync-core@0.1.0 test /home/z/my-project/ERP_Sys_clone/packages/sync-core
+@erp/sync-core:test: > vitest run
+@erp/sync-core:test: 
+@erp/sync-core:test: 
+@erp/sync-core:test:  RUN  v3.2.7 /home/z/my-project/ERP_Sys_clone/packages/sync-core
+@erp/sync-core:test: 
+@erp/sync-core:test:  ✓ __tests__/recovery-pruning.test.ts (9 tests) 821ms
+@erp/sync-core:test:    ✓ pruneStore (LOCAL_DATABASE §5 — row-budget approximation) > honors the real per-class budgets (android-personal 10k rows)  577ms
+@erp/sync-core:test:  ✓ __tests__/cycle.test.ts (6 tests) 168ms
+@erp/sync-core:test:  ✓ __tests__/chaos-slice.test.ts (8 tests) 150ms
+@erp/sync-core:test:  ✓ __tests__/watermark-tombstone.test.ts (6 tests) 120ms
+@erp/sync-core:test:  ✓ __tests__/retry.test.ts (7 tests) 106ms
+@erp/sync-core:test: 
+@erp/sync-core:test:  Test Files  5 passed (5)
+@erp/sync-core:test:       Tests  36 passed (36)
+@erp/sync-core:test:    Start at  03:29:33
+@erp/sync-core:test:    Duration  14.76s (transform 2.39s, setup 0ms, collect 7.06s, tests 1.37s, environment 6ms, prepare 1.95s)
+@erp/sync-core:test: 
+@erp/desktop:test: cache hit, replaying logs c6f9ebfa30e69193
+@erp/desktop:test: 
+@erp/desktop:test: > @erp/desktop@0.1.0 test /home/z/my-project/ERP_Sys_clone/apps/desktop
+@erp/desktop:test: > vitest run
+@erp/desktop:test: 
+@erp/desktop:test: 
+@erp/desktop:test:  RUN  v3.2.7 /home/z/my-project/ERP_Sys_clone/apps/desktop
+@erp/desktop:test: 
+@erp/desktop:test:  ✓ __tests__/sync-host.test.ts (12 tests) 706ms
+@erp/desktop:test:  ✓ __tests__/updater.test.ts (75 tests) 392ms
+@erp/desktop:test:  ✓ __tests__/auth.test.ts (13 tests) 135ms
+@erp/desktop:test:  ✓ __tests__/sync-triggers.test.ts (6 tests) 342ms
+@erp/desktop:test:  ✓ __tests__/sync-transport.test.ts (18 tests) 92ms
+@erp/desktop:test:  ✓ __tests__/store-prune.test.ts (9 tests) 351ms
+@erp/desktop:test:  ✓ __tests__/print.test.ts (20 tests) 74ms
+@erp/desktop:test:  ✓ __tests__/store.test.ts (11 tests) 104ms
+@erp/desktop:test:  ✓ __tests__/store-corruption.test.ts (7 tests) 279ms
+@erp/desktop:test:  ✓ __tests__/minisign.test.ts (24 tests) 79ms
+@erp/desktop:test:  ✓ __tests__/sync-revocation.test.ts (4 tests) 124ms
+@erp/desktop:test:  ✓ __tests__/telemetry.test.ts (19 tests) 26ms
+@erp/desktop:test: stdout | __tests__/updater-manifest.test.ts > sign CLI — manifest mode + bundle mode round-trips > signs the canonical manifest JSON and round-trip verifies (file-based, real key)
+@erp/desktop:test: signed /tmp/updater-manifest-test-MLrGrm/manifest.json (mode manifest, key 772d410e41220aa6)
+@erp/desktop:test: 
+@erp/desktop:test: stdout | __tests__/updater-manifest.test.ts > sign CLI — manifest mode + bundle mode round-trips > signs the BUNDLE bytes (Tauri shape) and the round-trip verifies against the same bytes
+@erp/desktop:test: signed /tmp/updater-manifest-test-L89o7Q/manifest.json (mode bundle, key 7085bba074779a83)
+@erp/desktop:test: 
+@erp/desktop:test: stdout | __tests__/updater-manifest.test.ts > publish CLI — the hosting layout (deploy/updater/README.md) > writes the immutable versioned dir + the mutable latest.json and copies artifacts
+@erp/desktop:test: signed /tmp/updater-manifest-test-sMQglh/artifacts/manifest.json (mode manifest, key bb7073b289af54a7)
+@erp/desktop:test: verified manifest signature (mode manifest, key bb7073b289af54a7)
+@erp/desktop:test: published layout under /tmp/updater-manifest-test-sMQglh/out/stable/3.0.0 (2 artifact(s) copied)
+@erp/desktop:test: 
+@erp/desktop:test: Runbook — finish the release (deploy/updater/README.md):
+@erp/desktop:test:   1. Upload stable/3.0.0/ (manifest + artifacts) to the CDN — IMMUTABLE (never overwrite a versioned dir).
+@erp/desktop:test:   2. Point stable/latest.json at this release (the file above) — this is the ONLY mutable object.
+@erp/desktop:test:   3. Verify: curl https://updates.erp.example/stable/{{target}}/{{current_version}} returns the manifest (the updater endpoint template).
+@erp/desktop:test:   4. Rollout: keep rollout.stagePercent from the manifest (10 → 50 → 100, crash-free gates; stable channel).
+@erp/desktop:test:   5. HALT path (crash-free < 98.5%): publish a latest.json with minVersion = 3.0.0 (force-update remedy, DR-P21-05).
+@erp/desktop:test: 
+@erp/desktop:test: 
+@erp/desktop:test:  ✓ __tests__/updater-manifest.test.ts (7 tests) 132ms
+@erp/desktop:test:  ✓ __tests__/desktop-release-ci.test.ts (8 tests) 21ms
+@erp/desktop:test:  ✓ __tests__/webview2.test.ts (22 tests) 38ms
+@erp/desktop:test:  ✓ __tests__/bridge.test.ts (19 tests) 14ms
+@erp/desktop:test: 
+@erp/desktop:test:  Test Files  16 passed (16)
+@erp/desktop:test:       Tests  274 passed (274)
+@erp/desktop:test:    Start at  03:29:33
+@erp/desktop:test:    Duration  31.24s (transform 3.21s, setup 0ms, collect 13.78s, tests 2.91s, environment 4ms, prepare 5.00s)
+@erp/desktop:test: 
+@erp/contracts:test: cache hit, replaying logs 2a26ddec7d5f91c9
+@erp/contracts:test: 
+@erp/contracts:test: > @erp/contracts@0.1.0 test /home/z/my-project/ERP_Sys_clone/packages/contracts
+@erp/contracts:test: > vitest run
+@erp/contracts:test: 
+@erp/contracts:test: 
+@erp/contracts:test:  RUN  v3.2.7 /home/z/my-project/ERP_Sys_clone/packages/contracts
+@erp/contracts:test: 
+@erp/contracts:test:  ✓ src/__tests__/industry-manifests.test.ts (45 tests) 1124ms
+@erp/contracts:test:    ✓ shipped industry template manifests (v1.0.0 — retail / grocery / restaurant / automotive / distribution / food_manufacturing / professional_services / education / agriculture / wholesale / electronics / healthcare / rental_logistics) > all thirteen parse against the §3 schema and round-trip identically  356ms
+@erp/contracts:test:  ✓ src/__tests__/contracts.test.ts (11 tests) 34ms
+@erp/contracts:test: 
+@erp/contracts:test:  Test Files  2 passed (2)
+@erp/contracts:test:       Tests  56 passed (56)
+@erp/contracts:test:    Start at  03:29:33
+@erp/contracts:test:    Duration  8.07s (transform 1.63s, setup 0ms, collect 3.82s, tests 1.16s, environment 0ms, prepare 1.08s)
+@erp/contracts:test: 
+@erp/domain-core:test: cache hit, replaying logs b7d96b7550287c90
+@erp/domain-core:test: 
+@erp/domain-core:test: > @erp/domain-core@0.1.0 test /home/z/my-project/ERP_Sys_clone/packages/domain-core
+@erp/domain-core:test: > vitest run
+@erp/domain-core:test: 
+@erp/domain-core:test: 
+@erp/domain-core:test:  RUN  v3.2.7 /home/z/my-project/ERP_Sys_clone/packages/domain-core
+@erp/domain-core:test: 
+@erp/domain-core:test:  ✓ src/__tests__/money.test.ts (11 tests) 67ms
+@erp/domain-core:test:  ✓ src/__tests__/property.test.ts (6 tests) 607ms
+@erp/domain-core:test:  ✓ src/__tests__/quantity-rate.test.ts (7 tests) 64ms
+@erp/domain-core:test:  ✓ src/__tests__/calendar-date.test.ts (6 tests) 254ms
+@erp/domain-core:test:  ✓ src/__tests__/uuidv7.test.ts (4 tests) 304ms
+@erp/domain-core:test:  ✓ src/__tests__/result-errors.test.ts (4 tests) 25ms
+@erp/domain-core:test: 
+@erp/domain-core:test:  Test Files  6 passed (6)
+@erp/domain-core:test:       Tests  38 passed (38)
+@erp/domain-core:test:    Start at  03:29:33
+@erp/domain-core:test:    Duration  12.58s (transform 642ms, setup 0ms, collect 2.70s, tests 1.32s, environment 1ms, prepare 2.87s)
+@erp/domain-core:test: 
+@erp/api:test: 
+@erp/api:test: > @erp/api@0.1.0 test /home/z/my-project/ERP_Sys_clone/apps/api
+@erp/api:test: > vitest run
+@erp/api:test: 
+@erp/api:test: 
+@erp/api:test:  RUN  v3.2.7 /home/z/my-project/ERP_Sys_clone/apps/api
+@erp/api:test: 
+@erp/api:test:  ✓ src/modules/fixed_assets/application/depreciation-math.spec.ts (17 tests) 1447ms
+@erp/api:test:    ✓ INV-023 — STRAIGHT_LINE: Σ over the life = cost − salvage EXACTLY > absorbs the final-period residual across randomized (cost, salvage, life) tuples  677ms
+@erp/api:test:    ✓ INV-023 — DECLINING_BALANCE: floor-capped decay, residual absorbed > rate = 12 / useful_life_months on opening NBV (DR-002 default); Σ = base exactly  710ms
+@erp/api:test:  ✓ src/modules/configuration/__tests__/config-resolution.spec.ts (47 tests) 622ms
+@erp/api:test:    ✓ determinism: identical inputs ⇒ identical config + stable hash > property: randomized layer combinations resolve identically across runs  316ms
+@erp/api:test:  ✓ src/modules/configuration/__tests__/golden-effective-configs.spec.ts (41 tests) 191ms
+@erp/api:test:  ✓ src/modules/tax/__tests__/zatca-qr-decode.spec.ts (3 tests) 432ms
+@erp/api:test:  ✓ src/modules/manufacturing/domain/mrp/netting.spec.ts (23 tests) 157ms
+@erp/api:test:  ✓ src/modules/payroll/__tests__/statutory-properties.spec.ts (6 tests) 159ms
+@erp/api:test:  ✓ src/modules/reporting/__tests__/reporting-unit.spec.ts (42 tests) 105ms
+@erp/api:test:  ✓ src/modules/inventory/domain/valuation/valuation.spec.ts (12 tests) 101ms
+@erp/api:test:  ✓ src/modules/configuration/__tests__/template-prerequisites.spec.ts (37 tests) 38ms
+@erp/api:test:  ✓ src/modules/communication/__tests__/adapter-contract.spec.ts (26 tests) 110ms
+@erp/api:test:  ✓ src/modules/accounting/domain/property.spec.ts (5 tests) 84ms
+@erp/api:test:  ✓ src/modules/quality/domain/spc-statistics.spec.ts (13 tests) 45ms
+@erp/api:test:  ✓ src/infra/db/migrations.spec.ts (4 tests) 36ms
+@erp/api:test:  ✓ src/modules/quality/domain/supplier-score.spec.ts (10 tests) 35ms
+@erp/api:test:  ✓ src/infra/observability/slo.burn.spec.ts (24 tests) 32ms
+@erp/api:test:  ✓ src/modules/accounting/domain/posting-engine/posting-engine.spec.ts (30 tests) 17ms
+@erp/api:test:  ✓ src/modules/workflow/domain/definition-input.spec.ts (18 tests) 11ms
+@erp/api:test:  ✓ src/modules/trade/domain/incoterm-matrix.spec.ts (10 tests) 17ms
+@erp/api:test:  ✓ src/modules/payroll/__tests__/variable-lines.spec.ts (9 tests) 8ms
+@erp/api:test:  ✓ src/modules/fixed_assets/domain/cmms-plan-math.spec.ts (23 tests) 9ms
+@erp/api:test:  ✓ src/modules/trade/domain/tracking-fold.spec.ts (10 tests) 9ms
+@erp/api:test:  ✓ src/modules/consolidation/__tests__/snapshot.spec.ts (12 tests) 8ms
+@erp/api:test:  ✓ src/modules/configuration/__tests__/healthcare-no-clinical-surfaces.spec.ts (7 tests) 14ms
+@erp/api:test:  ✓ src/modules/crm/__tests__/contracting-math.spec.ts (16 tests) 7ms
+@erp/api:test:  ✓ src/modules/workflow/domain/instance-state-machine.spec.ts (17 tests) 5ms
+@erp/api:test:  ✓ src/modules/consolidation/__tests__/consolidation-contracts.spec.ts (6 tests) 16ms
+@erp/api:test:  ✓ src/modules/items/__tests__/composites.spec.ts (19 tests) 26ms
+@erp/api:test:  ✓ src/modules/consolidation/__tests__/fx-translation.spec.ts (14 tests) 7ms
+@erp/api:test:  ✓ src/modules/configuration/__tests__/activity-mapping.spec.ts (5 tests) 5ms
+@erp/api:test:  ✓ src/modules/trade/domain/drawback-fold.spec.ts (11 tests) 7ms
+@erp/api:test:  ✓ src/modules/identity/infrastructure/permissions-drift.spec.ts (5 tests) 24ms
+@erp/api:test:  ✓ src/modules/tenancy/__tests__/webhook-rotation.spec.ts (7 tests) 7ms
+@erp/api:test:  ✓ src/modules/reporting/__tests__/contracting-print-templates.spec.ts (6 tests) 26ms
+@erp/api:test:  ✓ src/modules/trade/domain/bonded-fold.spec.ts (21 tests) 10ms
+@erp/api:test:  ✓ src/modules/configuration/__tests__/template-drift.spec.ts (3 tests) 3ms
+@erp/api:test:  ✓ src/modules/reporting/__tests__/print-templates.spec.ts (8 tests) 11ms
+@erp/api:test:  ✓ src/modules/quality/domain/calibration-sweep-math.spec.ts (11 tests) 7ms
+@erp/api:test:  ✓ src/modules/accounting/domain/fx-revaluation-math.spec.ts (12 tests) 6ms
+@erp/api:test:  ✓ src/modules/communication/__tests__/template-service.spec.ts (10 tests) 8ms
+@erp/api:test:  ✓ src/modules/fixed_assets/application/disposal-math.spec.ts (19 tests) 10ms
+@erp/api:test:  ✓ src/modules/quality/domain/capa-lifecycle.spec.ts (16 tests) 7ms
+@erp/api:test: {"level":40,"time":1796355339735,"service":"erp-api","module":"identity","account_hash":"bd7662a5eeb41614e720d477abfcb2272e19a8a70a93b7e3bc8560d44ad326e9","msg":"reset email suppressed (per-account flood limit R-05)"}
+@erp/api:test: {"level":30,"time":1796355339736,"service":"erp-api","module":"identity","email_domain":"example.com","msg":"reset requested for unknown email"}
+@erp/api:test: {"level":40,"time":1796355339737,"service":"erp-api","module":"identity","account_hash":"b454f82c5857ebabf342b7258e5cf7def78b7cd975814119462973de9a38df10","msg":"reset email suppressed (per-account flood limit R-05)"}
+@erp/api:test: {"level":40,"time":1796355339738,"service":"erp-api","module":"identity","account_hash":"bd7662a5eeb41614e720d477abfcb2272e19a8a70a93b7e3bc8560d44ad326e9","msg":"reset email suppressed (per-account flood limit R-05)"}
+@erp/api:test:  ✓ src/modules/identity/application/recovery-flood.spec.ts (5 tests) 8ms
+@erp/api:test:  ✓ src/modules/fixed_assets/domain/cmms-tag-code.spec.ts (8 tests) 21ms
+@erp/api:test:  ✓ src/modules/hr/__tests__/talent-bridge.spec.ts (19 tests) 8ms
+@erp/api:test:  ✓ src/modules/accounting/domain/cost-center-closure.spec.ts (7 tests) 16ms
+@erp/api:test:  ✓ src/modules/consolidation/__tests__/consolidation-math.spec.ts (7 tests) 5ms
+@erp/api:test:  ✓ src/modules/purchasing/__tests__/sourcing-math.spec.ts (16 tests) 7ms
+@erp/api:test:  ✓ src/modules/reporting/__tests__/report-pack-wiring.spec.ts (5 tests) 6ms
+@erp/api:test:  ✓ src/modules/identity/infrastructure/secret-envelope-rotation.spec.ts (8 tests) 8ms
+@erp/api:test:  ✓ src/infra/http/tenant-rate-limit.spec.ts (7 tests) 7ms
+@erp/api:test:  ✓ src/modules/manufacturing/domain/mrp/explosion.spec.ts (17 tests) 8ms
+@erp/api:test:  ✓ src/modules/workflow/domain/delegation-graph.spec.ts (16 tests) 6ms
+@erp/api:test:  ✓ src/modules/notifications/application/fcm-templates.spec.ts (6 tests) 4ms
+@erp/api:test:  ✓ src/modules/crm/__tests__/projects-math.spec.ts (27 tests) 7ms
+@erp/api:test:  ✓ src/modules/configuration/__tests__/capability-matrix-reconciliation.spec.ts (6 tests) 6ms
+@erp/api:test:  ✓ src/modules/workflow/domain/action-token.spec.ts (13 tests) 7ms
+@erp/api:test:  ✓ src/modules/trade/domain/collections-lifecycle.spec.ts (11 tests) 9ms
+@erp/api:test:  ✓ src/modules/notifications/application/templates.spec.ts (10 tests) 6ms
+@erp/api:test:  ✓ src/modules/inventory/__tests__/reservation-sweep.spec.ts (5 tests) 7ms
+@erp/api:test:  ✓ src/modules/trade/domain/lc-lifecycle.spec.ts (18 tests) 8ms
+@erp/api:test:  ✓ src/health/health.controller.spec.ts (4 tests) 10ms
+@erp/api:test:  ✓ src/modules/accounting/domain/dimension-completeness.spec.ts (13 tests) 5ms
+@erp/api:test:  ✓ src/modules/payroll/__tests__/statutory-math.spec.ts (26 tests) 12ms
+@erp/api:test:  ✓ src/modules/sales/__tests__/dunning-ladder.spec.ts (15 tests) 7ms
+@erp/api:test:  ✓ src/modules/tax/__tests__/zatca-phase1.unit.spec.ts (9 tests) 7ms
+@erp/api:test:  ✓ src/modules/consolidation/__tests__/elimination-lines.spec.ts (11 tests) 6ms
+@erp/api:test:  ✓ src/modules/crm/__tests__/evm-math.spec.ts (37 tests) 8ms
+@erp/api:test:  ✓ src/modules/quality/domain/complaint-lifecycle.spec.ts (12 tests) 6ms
+@erp/api:test:  ✓ src/modules/trade/domain/lc-sweep-math.spec.ts (13 tests) 7ms
+@erp/api:test:  ✓ src/modules/trade/domain/duty-vat-fold.spec.ts (11 tests) 8ms
+@erp/api:test:  ✓ src/modules/workflow/domain/condition-evaluator.spec.ts (20 tests) 7ms
+@erp/api:test:  ✓ src/modules/communication/__tests__/provider-config.spec.ts (10 tests) 8ms
+@erp/api:test:  ✓ src/modules/quality/domain/hold-blocking.spec.ts (10 tests) 7ms
+@erp/api:test:  ✓ src/modules/quality/domain/coa-gate.spec.ts (11 tests) 5ms
+@erp/api:test:  ✓ src/modules/communication/__tests__/calendar-matching.spec.ts (6 tests) 5ms
+@erp/api:test:  ✓ src/modules/identity/domain/identity-unit.spec.ts (9 tests) 7ms
+@erp/api:test:  ✓ src/modules/fixed_assets/domain/cmms-sweep-math.spec.ts (10 tests) 6ms
+@erp/api:test:  ✓ src/modules/tenancy/__tests__/billing-unit.spec.ts (11 tests) 6ms
+@erp/api:test:  ✓ src/modules/hr/__tests__/talent-math.spec.ts (26 tests) 7ms
+@erp/api:test:  ✓ src/modules/quality/domain/recall-scope.spec.ts (10 tests) 7ms
+@erp/api:test:  ✓ src/modules/treasury/domain/forecast-assembly.spec.ts (5 tests) 5ms
+@erp/api:test:  ✓ src/modules/accounting/domain/netting-math.spec.ts (12 tests) 6ms
+@erp/api:test:  ✓ src/modules/quality/domain/ncr-lifecycle.spec.ts (12 tests) 5ms
+@erp/api:test:  ✓ src/modules/hr/__tests__/rotation-schema.spec.ts (5 tests) 5ms
+@erp/api:test:  ✓ src/modules/audit/application/audit.service.spec.ts (4 tests) 5ms
+@erp/api:test:  ✓ src/config/env.spec.ts (3 tests) 6ms
+@erp/api:test:  ✓ src/modules/files/application/files.service.spec.ts (5 tests) 7ms
+@erp/api:test:  ✓ src/modules/crm/__tests__/fieldservice-math.spec.ts (18 tests) 6ms
+@erp/api:test:  ✓ src/modules/quality/domain/spec-tolerance.spec.ts (14 tests) 4ms
+@erp/api:test:  ✓ src/modules/workflow/domain/sla-fold.spec.ts (9 tests) 6ms
+@erp/api:test: {"level":30,"time":1796355356959,"service":"erp-api","module":"http","correlation_id":"01a23f1f-791e-7000-ac85-a478f8044723","action":"request","method":"GET","path":"/health/live","status":200,"duration_ms":0,"msg":"request completed"}
+@erp/api:test: {"level":30,"time":1796355356961,"service":"erp-api","module":"http","correlation_id":"aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee","action":"request","method":"GET","path":"/health/live","status":200,"duration_ms":0,"msg":"request completed"}
+@erp/api:test: {"level":30,"time":1796355356961,"service":"erp-api","module":"http","correlation_id":"01a23f1f-7921-7000-afc6-289833fd58e6","action":"request","method":"GET","path":"/health/live","status":200,"duration_ms":0,"msg":"request completed"}
+@erp/api:test:  ✓ src/infra/observability/request-id.middleware.spec.ts (3 tests) 5ms
+@erp/api:test:  ✓ src/infra/observability/request-context.spec.ts (3 tests) 3ms
+@erp/api:test:  ✓ src/modules/identity/domain/totp.spec.ts (7 tests) 6ms
+@erp/api:test:  ✓ src/modules/sales/__tests__/rma-bounding.spec.ts (7 tests) 3ms
+@erp/api:test:  ✓ src/infra/db/tenant-context.spec.ts (3 tests) 5ms
+@erp/api:test:  ✓ src/modules/workflow/domain/alert-rules.spec.ts (5 tests) 3ms
+@erp/api:test:  ✓ src/infra/http/security-headers.spec.ts (3 tests) 3ms
+@erp/api:test:  ✓ src/modules/accounting/domain/intercompany-pairing.spec.ts (7 tests) 4ms
+@erp/api:test:  ✓ src/modules/hr/__tests__/attendance-classification.spec.ts (5 tests) 3ms
+@erp/api:test: 
+@erp/api:test:  Test Files  99 passed (99)
+@erp/api:test:       Tests  1250 passed (1250)
+@erp/api:test:    Start at  03:35:13
+@erp/api:test:    Duration  46.71s (transform 3.80s, setup 0ms, collect 24.79s, tests 4.26s, environment 15ms, prepare 5.63s)
+@erp/api:test: 
+
+ Tasks:    8 successful, 8 total
+Cached:    7 cached, 8 total
+  Time:    47.652s 
+

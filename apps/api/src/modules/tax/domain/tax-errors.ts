@@ -437,3 +437,47 @@ export class SaftExportError extends DomainError {
     super("SAFT_EXPORT_INVALID", message);
   }
 }
+
+// -- equity EPS (PHASE-054 W-74 — R-05/IAS 33, the v3.2/CR-50 addition) ----------------
+
+/**
+ * PHASE-054 (W-74, R-05): the share-movement register's own shape floor —
+ * the movement's signed quantity must ride its kind (the 0151
+ * ck_equity_share_movements_direction law's typed twin: +ISSUE −BUYBACK),
+ * the date a real ISO calendar date, the source evidence cited.
+ */
+export class ShareMovementInvalidError extends DomainError {
+  constructor(message: string, details?: Readonly<Record<string, unknown>>) {
+    super("SHARE_MOVEMENT_INVALID", message, details);
+  }
+}
+
+export class ShareMovementNotFoundError extends DomainError {
+  constructor(id: string) {
+    super("SHARE_MOVEMENT_NOT_FOUND", `share movement ${id} does not exist in this tenant`);
+  }
+}
+
+/**
+ * PHASE-054 (W-74, R-05): the EPS computation's own floors — a window
+ * with a non-positive weighted-average share count never computes (a
+ * zero-share company has no per-share figure; a register whose
+ * movements net to zero refuses typed, never a silent divide).
+ */
+export class EpsWeightedSharesInvalidError extends DomainError {
+  constructor(details: { dateFrom: string; dateTo: string; weightedAverageShares: string }) {
+    super(
+      "EPS_WEIGHTED_SHARES_INVALID",
+      `the weighted-average share count over ${details.dateFrom}..${details.dateTo} is ${details.weightedAverageShares} — the EPS never computes over a non-positive weighted average (a full buyback is the register's own shape, never a per-share figure)`,
+      details,
+    );
+  }
+}
+
+/** The EPS window's own shape floor (REAL ISO calendar dates, from ≤ to —
+ * the round-trip calendar law, the W-72/W-73 precedent verbatim). */
+export class EpsWindowInvalidError extends DomainError {
+  constructor(message: string, details?: Readonly<Record<string, unknown>>) {
+    super("EPS_WINDOW_INVALID", message, details);
+  }
+}
