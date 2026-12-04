@@ -22,6 +22,10 @@ import { EpsService } from "./application/eps-service";
 // standard-invoice source assembly over the REAL read model into the
 // pure generator (the Phase-1 stamp carried INTACT on the artifact).
 import { UblService } from "./application/zatca/ubl-service";
+// PHASE-054 (W-76 — T-11, X-08/D-14): the CSID lifecycle service (the
+// 0150 register's write path — the private key sealed through the
+// AES-256-GCM artifact envelope + the files module, never a column).
+import { CsidService } from "./application/zatca/csid-service";
 import { StatementQueries } from "../accounting/application/statement-queries";
 import { PackService } from "./application/pack-service";
 import { EInvoicingService } from "./application/einvoicing-service";
@@ -139,6 +143,11 @@ import { TaxController } from "./presentation/tax.controller";
     // the rate-honesty law: every line's category percent reads the
     // line's OWN stamped taxSnapshot).
     UblService,
+    // PHASE-054 (W-76 — T-11, X-08/D-14): the CSID lifecycle service —
+    // the EIAS enrollment/renewal/status register (the recorded-
+    // enrollment surface under the GATE law: the live EIAS API calls
+    // ride W-77's regimeVerified-gated client, never here).
+    CsidService,
   ],
   exports: [
     TaxResolverService,
@@ -158,6 +167,7 @@ import { TaxController } from "./presentation/tax.controller";
     SaftExportService,
     EpsService,
     UblService,
+    CsidService,
   ],
 })
 export class TaxModule implements OnModuleInit {

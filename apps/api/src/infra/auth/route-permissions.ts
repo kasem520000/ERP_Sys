@@ -1852,6 +1852,36 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/tax/equity/eps",
     permission: "tax.provisions.view",
   },
+  // PHASE-054 (W-76 — T-11, X-08/D-14; matrix §3.7): the ZATCA-2 CSID
+  // lifecycle's five routes — the recorded-enrollment surface (the
+  // portal-issued material; the private key SEALED through the artifact
+  // envelope + the files module) on the 0152-seeded key (zero new keys
+  // — the drift stays 394; ROUTE_PERMISSIONS 1,372 → 1,377).
+  {
+    method: "POST",
+    path: "/api/v1/tax/zatca/csid",
+    permission: "tax.zatca.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/tax/zatca/csid",
+    permission: "tax.zatca.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/tax/zatca/csid/:id",
+    permission: "tax.zatca.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/tax/zatca/csid/:id/activate",
+    permission: "tax.zatca.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/tax/zatca/csid/:id/revoke",
+    permission: "tax.zatca.manage",
+  },
   // -- PHASE-038 (Blueprint v3.0 · CR-08; matrix §3.16): the procurement
   // sourcing + supplier-collaboration surfaces — the RFQ negotiation loop
   // (H-11/P-01), quotes (P-02), comparison/award with the 3-bid floor

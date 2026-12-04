@@ -91,3 +91,15 @@ export class UblGenerationInvalidError extends DomainError {
     super("UBL_GENERATION_INVALID", message, details);
   }
 }
+
+/**
+ * PHASE-054 (W-76 — T-11, D-14): the CSID lifecycle's own floors — the
+ * shape floors (the serial/PEM/window laws) + the ladder refusals (only
+ * an ENROLLING row activates; only an ACTIVE row revokes) + the
+ * not-found (A7: unknown == foreign, typed identically).
+ */
+export class CsidStateError extends DomainError {
+  constructor(message: string, details?: Readonly<Record<string, unknown>>) {
+    super("ZATCA_CSID_STATE_INVALID", message, details);
+  }
+}

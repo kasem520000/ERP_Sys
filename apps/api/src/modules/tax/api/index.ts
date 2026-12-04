@@ -38,6 +38,14 @@ export { EpsService } from "../application/eps-service";
 // QR/ICV/PIH carried INTACT on the artifact; the pure builder the W-77
 // clearance/reporting pipeline consumes).
 export { UblService } from "../application/zatca/ubl-service";
+// PHASE-054 (W-76 — T-11, X-08/D-14): the CSID lifecycle service + the
+// XAdES-EPES signing module (the pure crypto boundary).
+export { CsidService } from "../application/zatca/csid-service";
+export {
+  signUblDocument,
+  type XadesSignInput,
+  type XadesSignResult,
+} from "../application/zatca/xades-signer";
 export {
   generateUblInvoice,
   type UblInvoiceLine,

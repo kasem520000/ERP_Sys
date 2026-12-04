@@ -19,6 +19,9 @@ import { SaftExportService } from "../application/saft-export-service";
 // register's write path + the weighted-average/basic-EPS fold (the
 // diluted layer CLEANLY OMITTED until PHASE-067's instruments).
 import { EpsService } from "../application/eps-service";
+// PHASE-054 (W-76 — T-11, X-08/D-14): the CSID lifecycle service (the
+// EIAS enrollment/renewal/status register — the private key sealed).
+import { CsidService } from "../application/zatca/csid-service";
 import { PackService } from "../application/pack-service";
 import { EInvoicingService } from "../application/einvoicing-service";
 import { TaxReconciliationService } from "../application/tax-reconciliation-service";
@@ -156,6 +159,22 @@ const shareMovementCreateSchema = z.object({
     .regex(/^\d+(\.\d{1,4})?$/, "non-negative decimal string (≤ 4dp)")
     .nullish(),
   sourceRef: z.string().min(1).max(200),
+  description: z.string().min(1).max(2000).nullish(),
+  descriptionAr: z.string().min(1).max(2000).nullish(),
+});
+
+// PHASE-054 (W-76 — T-11): the CSID record schema (the recorded-enrollment
+// surface — the portal-issued material with source evidence).
+const csidRecordSchema = z.object({
+  serialNo: z.string().regex(/^[A-Za-z0-9_.:/-]{1,120}$/, "serial number shape"),
+  environment: z.enum(["SIMULATION", "PRODUCTION"]),
+  notBefore: z.string().datetime(),
+  notAfter: z.string().datetime(),
+  certificatePem: z.string().startsWith("-----BEGIN"),
+  privateKeyPem: z.string().startsWith("-----BEGIN"),
+  enrollmentRequest: z.record(z.string(), z.unknown()).optional(),
+  enrollmentResponse: z.record(z.string(), z.unknown()).optional(),
+  renewedFrom: UUID.nullish(),
   description: z.string().min(1).max(2000).nullish(),
   descriptionAr: z.string().min(1).max(2000).nullish(),
 });
@@ -326,6 +345,8 @@ export class TaxController {
     // register's write path + the weighted-average/basic-EPS fold (the
     // diluted layer CLEANLY OMITTED until PHASE-067's instruments).
     @Inject(EpsService) private readonly eps: EpsService,
+    // PHASE-054 (W-76 — T-11, X-08/D-14): the CSID lifecycle service.
+    @Inject(CsidService) private readonly csid: CsidService,
   ) {}
 
   // -- reference data (read-only packs + treatments) ------------------------------
@@ -982,6 +1003,80 @@ export class TaxController {
   async readEps(@Query("fromDate") fromDate: string, @Query("toDate") toDate: string) {
     const window = z.object({ fromDate: DATE, toDate: DATE }).parse({ fromDate, toDate });
     return envelope(await this.eps.eps({ dateFrom: window.fromDate, dateTo: window.toDate }));
+  }
+
+  // -- the ZATCA-2 CSID lifecycle (PHASE-054 W-76 — T-11, X-08/D-14; matrix §3.7 — the 0152-seeded key) --
+
+  /** RECORD (ENROLLING): the portal-issued CSID material with source
+   * evidence (the recorded-enrollment surface under the GATE law — the
+   * live EIAS API enrollment rides W-77's regimeVerified-gated client,
+   * never here). The private key is SEALED at rest (the secrets
+   * baseline) — never a column, never a log. */
+  @Post("zatca/csid")
+  @RequirePermissions("tax.zatca.manage")
+  @HttpCode(HttpStatus.CREATED)
+  async recordCsid(@Req() request: Request, @Body() body: unknown): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const input = csidRecordSchema.parse(body);
+    return envelope(
+      await this.csid.record(this.files, {
+        serialNo: input.serialNo,
+        environment: input.environment,
+        notBefore: input.notBefore,
+        notAfter: input.notAfter,
+        certificatePem: input.certificatePem,
+        privateKeyPem: input.privateKeyPem,
+        enrollmentRequest: input.enrollmentRequest ?? {},
+        enrollmentResponse: input.enrollmentResponse ?? {},
+        renewedFrom: input.renewedFrom ?? null,
+        description: input.description ?? null,
+        descriptionAr: input.descriptionAr ?? null,
+        actorId: identity.userId,
+      }),
+    );
+  }
+
+  @Get("zatca/csid")
+  @RequirePermissions("tax.zatca.manage")
+  async listCsid(
+    @Query("environment") environment?: string,
+    @Query("status") status?: string,
+  ): Promise<unknown> {
+    const envEnum = z.enum(["SIMULATION", "PRODUCTION"]).optional();
+    const statusEnum = z.enum(["ENROLLING", "ACTIVE", "EXPIRED", "REVOKED"]).optional();
+    return envelope(
+      await this.csid.list({
+        environment: envEnum.parse(environment),
+        status: statusEnum.parse(status),
+      }),
+    );
+  }
+
+  @Get("zatca/csid/:id")
+  @RequirePermissions("tax.zatca.manage")
+  async findCsid(@Param("id") id: string): Promise<unknown> {
+    return envelope(await this.csid.find(id));
+  }
+
+  @Post("zatca/csid/:id/activate")
+  @RequirePermissions("tax.zatca.manage")
+  @HttpCode(HttpStatus.OK)
+  async activateCsid(@Req() request: Request, @Param("id") id: string): Promise<unknown> {
+    const identity = requireIdentity(request);
+    return envelope(await this.csid.activate(identity.userId, id));
+  }
+
+  @Post("zatca/csid/:id/revoke")
+  @RequirePermissions("tax.zatca.manage")
+  @HttpCode(HttpStatus.OK)
+  async revokeCsid(
+    @Req() request: Request,
+    @Param("id") id: string,
+    @Body() body: unknown,
+  ): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const input = z.object({ reason: z.string().min(1).max(2000) }).parse(body);
+    return envelope(await this.csid.revoke(identity.userId, id, input.reason));
   }
 
   // -- INV-012 reconciliation (T11 — the framework registration) -----------------------
