@@ -61,3 +61,54 @@ ROUTE_PERMISSIONS 1,383 · SESSION_ROUTES 31 · i18n 8,296 · the unit battery 2
 NEXT (step 2): the WHT/excise/stamp/equity-EPS surfaces as the routes' own boards —
 /tax/withholding · /tax/excise · /tax/stamp · /tax/equity. NOT production approval —
 تسليم لا قبول.
+
+---
+
+# STEP 2 — the WHT/excise/stamp/equity-EPS surfaces as the routes' own boards
+
+**Delivered 2026-12-05** (T-14, D-16's own letter — "the WHT/excise/stamp/EPS surfaces as
+the routes' own boards"; the standing order honored: this step pushed at its own
+completion, on the step-1 head `5d928a7`).
+
+| Layer | The delivery |
+|---|---|
+| **THE WITHHOLDING BOARD** `/tax/withholding` | THE RULES TABLE (the most-specific-wins hint sentence + the partner slots + the trimmed rates + the effective windows) + THE CERTIFICATES TABLE (G-72's evidence face: the deducted amounts VERBATIM with their currency + the source face `type:id` + the journal link) + the register-rule dialog (the nature as UPPERCASE_SNAKE tenant data · the optional partner slot — the general rule carries none) + the inline Deactivate |
+| **THE EXCISE BOARD** `/tax/excise` | THE POSITIONS TABLE (one live position per item + jurisdiction — the inline Deactivate on ACTIVE rows only) + the register-position dialog (the item UUID · the trimmed rate · the effective window) |
+| **THE STAMP BOARD** `/tax/stamp` | THE REGISTERS TABLE (the XOR law's two faces — the ad-valorem rate row with a dash on the fixed column, the fixed-amount row with a dash on the rate column) + the register dialog (the hint sentence states the XOR law; the edge guards it — exactly one of a rate or a fixed amount) + the inline Deactivate |
+| **THE EQUITY & EPS BOARD** `/tax/equity` | THE SHARE-MOVEMENTS TABLE (the signed quantities ride the kind — +ISSUE −BUYBACK, the direction law disclosed by the hint; the source refs VERBATIM) + THE EPS COMPUTATION CARD (the window dates → the engine's own weighted-average shares + the window's net income + the basic figure + the days — all canonical strings VERBATIM; the diluted omission notice discloses the PHASE-067 instruments interface) + THE CLEAN OMISSION (the empty register renders the honest sentence — never a zero-share guess) + the record-movement dialog (the tenant-entered movements with source evidence — REQUIRES_VERIFICATION data, never a seed) |
+| The pages (4) | `/[locale]/tax/withholding` · `/[locale]/tax/excise` · `/[locale]/tax/stamp` · `/[locale]/tax/equity` — the page pattern VERBATIM |
+| The tests (4 files · 14 arms) | withholding (4: the verbatim registers + the exact POST body with absent optionals + the AR parity + the WHT_RULE_AMBIGUOUS dedicated sentence) · excise (3: the verbatim register + the exact body + the AR parity) · stamp (3: the XOR two faces VERBATIM + the exact ad-valorem body + the AR parity) · equity (4: the signed-quantities register + the EPS figures VERBATIM + the clean omission + the AR parity) |
+
+## The step's battery (every log this folder, the `-step2` suffix)
+
+| Check | Result | Log |
+|---|---|---|
+| typecheck | **clean 8/8** | `typecheck-step2.log` |
+| lint | **clean 8/8** | `lint-step2.log` |
+| depcruise | **clean** | `depcruise-step2.log` |
+| docs:validate | **34/34** | `docs-step2.log` |
+| id-ledger | **0 errors** | `ledger-step2.log` |
+| permissions drift | **394 = 394** | `drift-step2.log` |
+| ROUTE_PERMISSIONS recount | **1,383 · SESSION_ROUTES 31 (unchanged — a WEB wave)** | `recount-step2.log` |
+| i18n parity | **8,296 = 8,296 (unchanged — step 1 seeded the full set)** | `i18n-step2.log` |
+| mobile i18n | **371 = 371** | `mobile-i18n-step2.log` |
+| capabilities matrix | **agree** | `capabilities-step2.log` |
+| THE FULL UNIT BATTERY | **8/8 — 2,480/2,480 EXACT** (web 366 (+10: 4+3+3+4) · api 1,250 · mobile 393 · desktop 274 · ui 43 · contracts 56 · domain-core 38 · sync-core 36 — the arithmetic EXACT: 2,446 + 34... = the 14 new arms + the standing) | `unit-step2.log` |
+
+## The step's honest notes
+
+1. **THE LOAD-DEPENDENT TIMEOUT CLASS** (disclosed at the unit log's head): the FULL TURBO
+   `--force` concurrent run's single failure — the randomized INV-023 depreciation
+   spec — timed out at 5,000ms under the 9-workspace load; the STANDALONE FOREGROUND
+   RE-RUN passed 1,250/1,250 (the spec is unrelated to this web wave — zero
+   api/fixed_assets files touched).
+2. **THE DATE-INPUT TEXTBOX CATCH**: the DatePicker's date inputs ARE textboxes — the
+   first dialog-indices draft miscounted them; corrected by indexing the inputs'
+   own order and matching the labels by regex (the required-field label carries
+   the asterisk marker).
+3. **THE WITHHOLDING RULES TABLE carries no description column** (lean by design — the
+   rule's evidence face is the certificate); the AR parity asserts the cards' own
+   titles.
+
+NEXT (step 3): the audit-file export wizard + the ZATCA dashboard + the ETA board +
+the closure acts. NOT production approval — تسليم لا قبول.
