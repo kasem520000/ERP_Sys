@@ -236,8 +236,10 @@ describe("api key lifecycle (T-03 — INV-040's first proof arms)", () => {
 
   it("the matrix membership source: the seeded permissions table IS the catalog (the resolution's own floor)", async () => {
     const matrix = await withTenant(TENANT_A, (tx) => store.listMatrixKeys(tx));
-    // The 401-key catalog (the drift CLI's own count, both sides equal).
-    expect(matrix.length).toBe(401);
+    // The 402-key catalog (the drift CLI's own count, both sides
+    // equal — the 0158 seven landed 394 → 401 at W-82; the bi.read
+    // scope class landed 401 → 402 at W-90, the same both-sides law).
+    expect(matrix.length).toBe(402);
     expect(matrix).toContain("api.keys.manage");
     expect(matrix).not.toContain("not.a.real.scope");
     expect(matrix).not.toContain("platform.api.keys.manage"); // the 0060 law — renamed away

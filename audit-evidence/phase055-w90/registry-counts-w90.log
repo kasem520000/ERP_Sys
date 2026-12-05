@@ -1,0 +1,8 @@
+ROUTE_PERMISSIONS: 1402
+SESSION_ROUTES: 31
+PUBLIC_ROUTES: 16
+openapi.json row: {"method":"GET","path":"/api/public/v1/openapi.json"}
+PUBLIC_ROUTE_TABLE: 1323
+openapi: 3.1.0 paths: 1069 operations: 1323
+parity: OK
+EXIT: 0

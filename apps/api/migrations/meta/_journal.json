@@ -1134,6 +1134,13 @@
       "when": 1796506271993,
       "tag": "0162_webhook_constraint_shapes",
       "breakpoints": true
+    },
+    {
+      "idx": 162,
+      "version": "7",
+      "when": 1796508452249,
+      "tag": "0163_bi_read_permission",
+      "breakpoints": true
     }
   ],
   "version": "7"

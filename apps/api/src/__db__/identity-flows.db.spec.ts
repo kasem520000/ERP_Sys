@@ -239,8 +239,10 @@ describe("seeds (acceptance 9)", () => {
     // deliveries.view) · the usage view · the scope picker; the
     // `platform.` prefix is the API-platform MODULE namespace, never
     // the platform-staff plane — the matrix §3.23 header's own record;
-    // the drift CLI agrees: matrix 401 = seed 401).
-    expect(result.rows[0]?.n).toBe(401);
+    // the drift CLI agrees: matrix 402 = seed 402 — the 0158 seven
+    // landed 394 → 401 at PHASE-055 W-82; the bi.read scope class
+    // landed 401 → 402 at W-90, the same both-sides law).
+    expect(result.rows[0]?.n).toBe(402);
   });
 
   it("nine system templates with template grants; owner carries identity keys", async () => {

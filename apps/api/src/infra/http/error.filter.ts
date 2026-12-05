@@ -68,6 +68,10 @@ import {
   StreamEndpointRequiredError,
   StreamEndpointNotFoundError,
 } from "../../modules/api_platform/domain/api-platform-errors";
+// PHASE-055 (W-90 — T-10): the BI feed's own typed refusal (the honest
+// subset floor — an out-of-subset query refuses, never silently
+// ignores).
+import { BiFeedInvalidError } from "../../modules/api_platform/application/bi-feed";
 import { InvalidAuditEventError } from "../../modules/audit/api/audit";
 import { WeakPasswordError } from "../../modules/identity/domain/password-policy";
 import {
@@ -1264,6 +1268,9 @@ function domainStatus(error: DomainError): number {
   }
   if (error instanceof StreamEndpointNotFoundError) {
     return HttpStatus.NOT_FOUND;
+  }
+  if (error instanceof BiFeedInvalidError) {
+    return HttpStatus.UNPROCESSABLE_ENTITY;
   }
   // Posting-engine taxonomy (POSTING_ENGINE §3; ERROR_MODEL §2): stable
   // codes with their documented statuses.

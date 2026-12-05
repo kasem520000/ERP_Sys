@@ -590,7 +590,11 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // law applied to 0157's two latent violations ({4,500} + {16,1024} —
     // both above PG's 255 repetition cap; the open {n,} + char_length()
     // shape); zero table delta; the chain 161 -> 162.]
-    expect(files.at(-1)?.tag).toBe("0162_webhook_constraint_shapes");
+    // PHASE-055 (W-90 — T-10): 0163_bi_read_permission — the BI-read
+    // scope class (bi.read — the feed surface's own matrix key, the
+    // drift 401 -> 402 both sides); zero table delta; the chain
+    // 162 -> 163.]
+    expect(files.at(-1)?.tag).toBe("0163_bi_read_permission");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {

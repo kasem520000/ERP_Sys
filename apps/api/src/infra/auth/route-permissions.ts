@@ -7348,6 +7348,20 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/streams/:entity",
     permission: "api.deliveries.view",
   },
+  // PHASE-055 (W-90 — T-10, D-14, dated 2026-12-05): THE BI FEEDS — the
+  // read-only OData-subset + CSV dual face over the whitelisted
+  // entities (partners · items · invoices · journal lines), GET ONLY
+  // (the acceptance #7 arm — the write verbs absent from the surface
+  // by construction). The scope class is bi.read (migration 0163 —
+  // the feed surface's OWN matrix key, the drift 401 → 402); the bi.*
+  // namespace rides the public mirror by the D-09 filter's own letter
+  // (NOT excluded — no carve-out needed, the clean case).
+  // ROUTE_PERMISSIONS 1,401 → 1,402.
+  {
+    method: "GET",
+    path: "/api/v1/bi/:entity",
+    permission: "bi.read",
+  },
 ];
 
 /**

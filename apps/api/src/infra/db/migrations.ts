@@ -1014,6 +1014,12 @@ export const MIGRATIONS: readonly string[] = [
   // `{n,}` repetition + char_length() carries the upper bound. ZERO
   // table delta (the catalog stays 405); the chain 161 → 162.
   "0162_webhook_constraint_shapes",
+  // PHASE-055 (W-90 — T-10, D-14): the BI-read scope class — the feed
+  // surface's own matrix key (bi.read: the read-only OData-subset + CSV
+  // entity exports, GET only — the scoped-key class for the Power BI /
+  // Tableau extract clients); the drift 401 → 402 both sides together;
+  // ZERO table delta (the catalog stays 405); the chain 162 → 163.
+  "0163_bi_read_permission",
 ];
 
 /**
