@@ -73,6 +73,13 @@ const KNOWN_PERMISSIONS: ReadonlySet<string> = new Set([
   // PHASE-035 T-06: the tax.e-invoicing-log permission (module-register
   // convention — the seeded key every e-invoicing route uses).
   "tax.einvoicing.manage",
+  // PHASE-054 (W-80 step 1, T-16, dated 2026-12-05): the five tax-compliance
+  // report contracts' permissions (the 0152-seeded keys — the W-81 closure
+  // sweep's honest catch of this local copy's lag, fixed at the claim site).
+  "tax.provisions.view",
+  "tax.withholding.manage",
+  "tax.calendar.view",
+  "tax.transfer_pricing.view",
   "platform.audit.read",
   "platform.users.read",
   "platform.reporting.read",
@@ -169,12 +176,12 @@ describe("PHASE-034 · the consolidation report contracts (REPORT_CATALOG §10)"
   it("the 86-contract registry validates against the known-permission catalog", () => {
     const result = validateRegistry([...REPORT_CONTRACTS], { knownPermissions: KNOWN_PERMISSIONS });
     expect(result.errors).toEqual([]);
-    expect(result.count).toBe(136); // PHASE-053 (W-64, T-15, dated 2026-12-04): 128 → 136 (+8 accounting/treasury depth: segment-pnl, cash-flow-indirect, fx-revaluation, dimension-analysis, cash-flow-forecast, cash-position, guarantees-register, netting-statement); PHASE-052 (W-49, T-14, dated 2026-11-28): 126 → 128 (+2 workflow: pending-approvals, sla-aging); PHASE-051 (W-40, T-15, dated 2026-11-26): 122 → 126 (+4 trade: lc-register, customs-declaration-register, shipment-status, duty-drawback-status); PHASE-050 (W-30, T-17, dated 2026-11-23): 118 → 122 (+4 quality: ncr-register, capa-status, calibration-due, complaints-summary); PHASE-049 (W-22, T-16, dated 2026-11-22): 114 → 118 (+4 cmms: maintenance-costs, maintenance-backlog, meter-readings, expiry-register); PHASE-048 (W-14, T-17, dated 2026-11-22): 110 → 114 (+4 projects)
+    expect(result.count).toBe(141); // PHASE-054 (W-80 step 1, dated 2026-12-05): 136 → 141 (+5 tax-compliance) — the W-81 closure sweep's honest catch of this pin's lag, fixed at the claim site; PHASE-053 (W-64, T-15, dated 2026-12-04): 128 → 136 (+8 accounting/treasury depth: segment-pnl, cash-flow-indirect, fx-revaluation, dimension-analysis, cash-flow-forecast, cash-position, guarantees-register, netting-statement); PHASE-052 (W-49, T-14, dated 2026-11-28): 126 → 128 (+2 workflow: pending-approvals, sla-aging); PHASE-051 (W-40, T-15, dated 2026-11-26): 122 → 126 (+4 trade: lc-register, customs-declaration-register, shipment-status, duty-drawback-status); PHASE-050 (W-30, T-17, dated 2026-11-23): 118 → 122 (+4 quality: ncr-register, capa-status, calibration-due, complaints-summary); PHASE-049 (W-22, T-16, dated 2026-11-22): 114 → 118 (+4 cmms: maintenance-costs, maintenance-backlog, meter-readings, expiry-register); PHASE-048 (W-14, T-17, dated 2026-11-22): 110 → 114 (+4 projects)
   });
 
   it("the four §10 keys are registered verbatim with consolidation.reports.view", () => {
     const snapshot = registrySnapshot(REPORT_CONTRACTS);
-    expect(snapshot).toHaveLength(136); // PHASE-053 (W-64, T-15, dated 2026-12-04): 128 → 136 (+8 accounting/treasury depth: segment-pnl, cash-flow-indirect, fx-revaluation, dimension-analysis, cash-flow-forecast, cash-position, guarantees-register, netting-statement); PHASE-052 (W-49, T-14, dated 2026-11-28): 126 → 128 (+2 workflow: pending-approvals, sla-aging); PHASE-051 (W-40, T-15, dated 2026-11-26): 122 → 126 (+4 trade: lc-register, customs-declaration-register, shipment-status, duty-drawback-status); PHASE-050 (W-30, T-17, dated 2026-11-23): 118 → 122 (+4 quality: ncr-register, capa-status, calibration-due, complaints-summary); PHASE-049 (W-22, T-16, dated 2026-11-22): 114 → 118 (+4 cmms: maintenance-costs, maintenance-backlog, meter-readings, expiry-register)
+    expect(snapshot).toHaveLength(141); // PHASE-054 (W-80 step 1, T-16, dated 2026-12-05): 136 → 141 (+5 tax-compliance: provision-summary, withholding-statement, calendar-obligations, multi-year-statement, transfer-pricing-extract) — the W-81 closure sweep's honest catch of this pin's lag, fixed at the claim site; PHASE-053 (W-64, T-15, dated 2026-12-04): 128 → 136 (+8 accounting/treasury depth: segment-pnl, cash-flow-indirect, fx-revaluation, dimension-analysis, cash-flow-forecast, cash-position, guarantees-register, netting-statement); PHASE-052 (W-49, T-14, dated 2026-11-28): 126 → 128 (+2 workflow: pending-approvals, sla-aging); PHASE-051 (W-40, T-15, dated 2026-11-26): 122 → 126 (+4 trade: lc-register, customs-declaration-register, shipment-status, duty-drawback-status); PHASE-050 (W-30, T-17, dated 2026-11-23): 118 → 122 (+4 quality: ncr-register, capa-status, calibration-due, complaints-summary); PHASE-049 (W-22, T-16, dated 2026-11-22): 114 → 118 (+4 cmms: maintenance-costs, maintenance-backlog, meter-readings, expiry-register)
     for (const id of CONSOLIDATION_IDS) {
       const row = snapshot.find((entry) => entry.id === id);
       expect(row, `${id} must be registered`).toBeDefined();

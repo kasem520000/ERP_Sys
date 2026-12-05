@@ -1,0 +1,322 @@
+
+ RUN  v3.2.7 /home/z/my-project/ERP_Sys_clone/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... 
+ok
+
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/my-project/ERP_Sys_clone/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-05 01:54:49.438 UTC [6041] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-05 01:54:49.438 UTC [6041] LOG:  listening on IPv6 address "::1", port 41139
+2026-12-05 01:54:49.438 UTC [6041] LOG:  listening on IPv4 address "127.0.0.1", port 41139
+
+2026-12-05 01:54:49.439 UTC [6041] LOG:  listening on Unix socket "/tmp/.s.PGSQL.41139"
+
+2026-12-05 01:54:49.440 UTC [6044] LOG:  database system was shut down at 2026-12-05 01:54:49 UTC
+
+2026-12-05 01:54:49.441 UTC [6041] LOG:  database system is ready to accept connections
+
+2026-12-05 01:54:56.478 UTC [6125] ERROR:  duplicate key value violates unique constraint "uq_zatca_submissions_tenant_no"
+2026-12-05 01:54:56.478 UTC [6125] STATEMENT:  
+	        INSERT INTO zatca_submissions (id, tenant_id, created_by, submission_no, source_type,
+	          source_id, invoice_no, certificate_id, invoice_counter, previous_invoice_hash,
+	          ubl_digest, ubl_artifact_uri, status, response_bag, retry_of_submission_id)
+	        VALUES ($1, erp.current_tenant_id(), $2, $3,
+	          $4, $5, $6, $7,
+	          $8, $9,
+	          $10, $11, 'SUBMITTED', '{}'::jsonb,
+	          $12)
+	      
+
+ ✓ src/__db__/tax/zatca-clearance.db.spec.ts (6 tests) 977ms
+ ✓ src/__db__/tax/zatca-phase1.spec.ts (11 tests) 762ms
+2026-12-05 01:54:58.221 UTC [6138] ERROR:  duplicate key value violates unique constraint "uq_eta_submissions_tenant_no"
+2026-12-05 01:54:58.221 UTC [6138] STATEMENT:  
+	        INSERT INTO eta_submissions (id, tenant_id, created_by, submission_no, source_type,
+	          source_id, invoice_no, document_digest, document_artifact_uri, status,
+	          response_bag, retry_of_submission_id)
+	        VALUES ($1, erp.current_tenant_id(), $2, $3,
+	          $4, $5, $6,
+	          $7, $8, 'SUBMITTED', '{}'::jsonb,
+	          $9)
+	      
+
+ ✓ src/__db__/tax/eta-submission.db.spec.ts (6 tests) 541ms
+ ✓ src/__db__/tax/zatca-ubl.db.spec.ts (5 tests) 491ms
+2026-12-05 01:54:59.004 UTC [6190] ERROR:  new row violates row-level security policy for table "tax_provision_runs"
+2026-12-05 01:54:59.004 UTC [6190] STATEMENT:  INSERT INTO tax_provision_runs
+	       (id, tenant_id, run_no, fiscal_period_id, jurisdiction, rate, rate_source,
+	        computed_base, provision_amount, status)
+	     VALUES (gen_random_uuid(), $1, 'TPR-2026-9001', $2, 'SA', 20.0000,
+	             'W80R rls probe rate source citation', 1400, 280, 'COMPUTED') RETURNING id
+
+2026-12-05 01:54:59.010 UTC [6191] ERROR:  new row violates row-level security policy for table "tax_provision_lines"
+2026-12-05 01:54:59.010 UTC [6191] STATEMENT:  INSERT INTO tax_provision_lines
+	       (id, tenant_id, run_id, line_no, component, account_id, amount)
+	     VALUES (gen_random_uuid(), $1, $2, 1, 'REVENUE', $3, 1400) RETURNING id
+
+2026-12-05 01:54:59.016 UTC [6192] ERROR:  new row violates row-level security policy for table "tax_declarations"
+2026-12-05 01:54:59.016 UTC [6192] STATEMENT:  INSERT INTO tax_declarations
+	       (id, tenant_id, declaration_no, tax_kind, jurisdiction, fiscal_period_id,
+	        base_amount, adjustments_amount, final_base_amount, status)
+	     VALUES (gen_random_uuid(), $1, 'W80R-DEC-1', 'WHT', 'SA', $2, 150, 0, 150, 'DRAFT')
+	     RETURNING id
+
+2026-12-05 01:54:59.022 UTC [6193] ERROR:  new row violates row-level security policy for table "withholding_tax_rules"
+2026-12-05 01:54:59.022 UTC [6193] STATEMENT:  INSERT INTO withholding_tax_rules
+	       (id, tenant_id, rule_no, jurisdiction, nature, partner_id, rate, effective_from,
+	        account_id, status)
+	     VALUES (gen_random_uuid(), $1, 'W80R-WHT-1', 'SA', 'SERVICES', NULL, 5, '2026-01-01',
+	             $2, 'ACTIVE') RETURNING id
+
+2026-12-05 01:54:59.028 UTC [6194] ERROR:  new row violates row-level security policy for table "withholding_certificates"
+2026-12-05 01:54:59.028 UTC [6194] STATEMENT:  INSERT INTO withholding_certificates
+	       (id, tenant_id, certificate_no, rule_id, partner_id, source_type, source_id,
+	        certificate_date, currency_code, amount_deducted, status)
+	     VALUES (gen_random_uuid(), $1, 'W80R-WHTC-1', $2, $3, 'supplier_invoice',
+	             gen_random_uuid(), '2026-08-10', 'SAR', 50, 'ISSUED') RETURNING id
+
+2026-12-05 01:54:59.034 UTC [6195] ERROR:  new row violates row-level security policy for table "excise_positions"
+2026-12-05 01:54:59.034 UTC [6195] STATEMENT:  INSERT INTO excise_positions
+	       (id, tenant_id, position_no, item_id, jurisdiction, rate, effective_from, status)
+	     VALUES (gen_random_uuid(), $1, 'W80R-EXC-1', $2, 'SA', 50, '2026-01-01', 'ACTIVE')
+	     RETURNING id
+
+2026-12-05 01:54:59.040 UTC [6196] ERROR:  new row violates row-level security policy for table "stamp_duty_registers"
+2026-12-05 01:54:59.040 UTC [6196] STATEMENT:  INSERT INTO stamp_duty_registers
+	       (id, tenant_id, register_no, document_kind, jurisdiction, rate, effective_from, status)
+	     VALUES (gen_random_uuid(), $1, 'W80R-STP-1', 'CONTRACT', 'SA', 0.4000, '2026-01-01',
+	             'ACTIVE') RETURNING id
+
+2026-12-05 01:54:59.046 UTC [6197] ERROR:  new row violates row-level security policy for table "tax_calendar"
+2026-12-05 01:54:59.046 UTC [6197] STATEMENT:  INSERT INTO tax_calendar
+	       (id, tenant_id, code, jurisdiction, tax_kind, obligation_kind, title, title_ar,
+	        due_day, months_after_period_end, reminder_lead_days, status)
+	     VALUES (gen_random_uuid(), $1, 'W80R-CAL-1', 'SA', 'VAT', 'RETURN', 'RLS VAT return',
+	             'إقرار القيمة المضافة للفصل', 15, 1, 30, 'ACTIVE') RETURNING id
+
+2026-12-05 01:54:59.052 UTC [6198] ERROR:  new row violates row-level security policy for table "tax_obligations"
+2026-12-05 01:54:59.052 UTC [6198] STATEMENT:  INSERT INTO tax_obligations
+	       (id, tenant_id, calendar_id, fiscal_period_id, period_label, due_date, status)
+	     VALUES (gen_random_uuid(), $1, $2, $3, '2026-08', '2026-09-15', 'PENDING') RETURNING id
+
+2026-12-05 01:54:59.057 UTC [6199] ERROR:  new row violates row-level security policy for table "zatca_certificates"
+2026-12-05 01:54:59.057 UTC [6199] STATEMENT:  INSERT INTO zatca_certificates
+	       (id, tenant_id, serial_no, environment, not_before, not_after, certificate_pem,
+	        secret_key_ref, status)
+	     VALUES (gen_random_uuid(), $1, 'W80R-ZC-1', 'SIMULATION', '2026-01-01T00:00:00Z',
+	             '2027-01-01T00:00:00Z', '-----BEGIN CERTIFICATE-----W80R-----END CERTIFICATE-----',
+	             'secrets://w80r/zc/1', 'ENROLLING') RETURNING id
+
+2026-12-05 01:54:59.063 UTC [6200] ERROR:  new row violates row-level security policy for table "zatca_submissions"
+2026-12-05 01:54:59.063 UTC [6200] STATEMENT:  INSERT INTO zatca_submissions
+	       (id, tenant_id, submission_no, source_type, source_id, invoice_no, certificate_id,
+	        invoice_counter, ubl_digest, ubl_artifact_uri, status)
+	     VALUES (gen_random_uuid(), $1, 'W80R-ZSUB-1', 'sales_invoice', gen_random_uuid(),
+	             'W80R-INV-1', $2, 1,
+	             'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+	             's3://w80r/zsub/1', 'SUBMITTED') RETURNING id
+
+2026-12-05 01:54:59.069 UTC [6201] ERROR:  new row violates row-level security policy for table "eta_submissions"
+2026-12-05 01:54:59.069 UTC [6201] STATEMENT:  INSERT INTO eta_submissions
+	       (id, tenant_id, submission_no, source_type, source_id, invoice_no, document_digest,
+	        document_artifact_uri, status)
+	     VALUES (gen_random_uuid(), $1, 'W80R-ESUB-1', 'sales_invoice', gen_random_uuid(),
+	             'W80R-INV-1',
+	             'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb',
+	             's3://w80r/esub/1', 'SUBMITTED') RETURNING id
+
+2026-12-05 01:54:59.075 UTC [6202] ERROR:  new row violates row-level security policy for table "asset_impairments"
+2026-12-05 01:54:59.075 UTC [6202] STATEMENT:  INSERT INTO asset_impairments
+	       (id, tenant_id, impairment_no, asset_id, fiscal_period_id, carrying_amount,
+	        recoverable_amount, impairment_amount, currency_code, status)
+	     VALUES (gen_random_uuid(), $1, 'W80R-AIM-1', $2, $3, 5000, 3000, 2000, 'SAR', 'DRAFT')
+	     RETURNING id
+
+2026-12-05 01:54:59.081 UTC [6203] ERROR:  new row violates row-level security policy for table "equity_share_movements"
+2026-12-05 01:54:59.081 UTC [6203] STATEMENT:  INSERT INTO equity_share_movements
+	       (id, tenant_id, movement_no, movement_date, movement_kind, quantity, consideration,
+	        currency_code, source_ref)
+	     VALUES (gen_random_uuid(), $1, 'W80R-EQM-1', '2026-06-16', 'ISSUE', 300, 30000, 'SAR',
+	             'W80R rls source evidence 2026-06-16') RETURNING id
+
+2026-12-05 01:54:59.117 UTC [6206] ERROR:  permission denied for table tax_provision_runs
+2026-12-05 01:54:59.117 UTC [6206] STATEMENT:  WITH deleted AS (DELETE FROM tax_provision_runs WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-05 01:54:59.123 UTC [6207] ERROR:  permission denied for table tax_provision_lines
+2026-12-05 01:54:59.123 UTC [6207] STATEMENT:  WITH deleted AS (DELETE FROM tax_provision_lines WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-05 01:54:59.129 UTC [6208] ERROR:  permission denied for table tax_declarations
+2026-12-05 01:54:59.129 UTC [6208] STATEMENT:  WITH deleted AS (DELETE FROM tax_declarations WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-05 01:54:59.135 UTC [6209] ERROR:  permission denied for table withholding_tax_rules
+2026-12-05 01:54:59.135 UTC [6209] STATEMENT:  WITH deleted AS (DELETE FROM withholding_tax_rules WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-05 01:54:59.141 UTC [6210] ERROR:  permission denied for table withholding_certificates
+2026-12-05 01:54:59.141 UTC [6210] STATEMENT:  WITH deleted AS (DELETE FROM withholding_certificates WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-05 01:54:59.148 UTC [6211] ERROR:  permission denied for table excise_positions
+2026-12-05 01:54:59.148 UTC [6211] STATEMENT:  WITH deleted AS (DELETE FROM excise_positions WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-05 01:54:59.154 UTC [6212] ERROR:  permission denied for table stamp_duty_registers
+2026-12-05 01:54:59.154 UTC [6212] STATEMENT:  WITH deleted AS (DELETE FROM stamp_duty_registers WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-05 01:54:59.160 UTC [6213] ERROR:  permission denied for table tax_calendar
+2026-12-05 01:54:59.160 UTC [6213] STATEMENT:  WITH deleted AS (DELETE FROM tax_calendar WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-05 01:54:59.166 UTC [6214] ERROR:  permission denied for table tax_obligations
+2026-12-05 01:54:59.166 UTC [6214] STATEMENT:  WITH deleted AS (DELETE FROM tax_obligations WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-05 01:54:59.172 UTC [6215] ERROR:  permission denied for table zatca_certificates
+2026-12-05 01:54:59.172 UTC [6215] STATEMENT:  WITH deleted AS (DELETE FROM zatca_certificates WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-05 01:54:59.178 UTC [6216] ERROR:  permission denied for table zatca_submissions
+2026-12-05 01:54:59.178 UTC [6216] STATEMENT:  WITH deleted AS (DELETE FROM zatca_submissions WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-05 01:54:59.184 UTC [6217] ERROR:  permission denied for table eta_submissions
+2026-12-05 01:54:59.184 UTC [6217] STATEMENT:  WITH deleted AS (DELETE FROM eta_submissions WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-05 01:54:59.191 UTC [6218] ERROR:  permission denied for table asset_impairments
+2026-12-05 01:54:59.191 UTC [6218] STATEMENT:  WITH deleted AS (DELETE FROM asset_impairments WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-05 01:54:59.197 UTC [6219] ERROR:  permission denied for table equity_share_movements
+2026-12-05 01:54:59.197 UTC [6219] STATEMENT:  WITH deleted AS (DELETE FROM equity_share_movements WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-05 01:54:59.240 UTC [6222] ERROR:  insert or update on table "tax_provision_lines" violates foreign key constraint "fk_tax_provision_lines_run"
+2026-12-05 01:54:59.240 UTC [6222] DETAIL:  Key (run_id, tenant_id)=(86b057ce-8ba1-407d-bfbf-d9a7d5f8a56e, 80808080-8080-4808-8808-808080808281) is not present in table "tax_provision_runs".
+2026-12-05 01:54:59.240 UTC [6222] STATEMENT:  INSERT INTO tax_provision_lines
+	           (id, tenant_id, run_id, line_no, component, account_id, amount)
+	         VALUES (gen_random_uuid(), $1, $2, 2, 'REVENUE', $3, 1400)
+
+ ✓ src/__db__/tax/tax-rls.db.spec.ts (9 tests) 443ms
+ ✓ src/__db__/tax/tax-statements.db.spec.ts (6 tests) 500ms
+ ✓ src/__db__/tax/tax-goldens.db.spec.ts (5 tests) 358ms
+2026-12-05 01:55:01.084 UTC [6239] ERROR:  permission denied for table tax_document_summaries
+2026-12-05 01:55:01.084 UTC [6239] STATEMENT:  UPDATE tax_document_summaries SET tax_amount = 28 WHERE tenant_id = $1
+
+2026-12-05 01:55:01.159 UTC [6244] ERROR:  permission denied for table jurisdictions
+2026-12-05 01:55:01.159 UTC [6244] STATEMENT:  INSERT INTO jurisdictions (id, country_code, country_name, country_name_ar, currency_code, minor_units, vat_status, pack_version, descriptor, source_ref)
+	       VALUES ('99999999-0000-4000-8000-000000000001', 'ZZ', 'X', 'س', 'SAR', 2, 'NO_VAT', '1', '{}', 'x')
+
+2026-12-05 01:55:01.160 UTC [6244] ERROR:  permission denied for table jurisdictions
+2026-12-05 01:55:01.160 UTC [6244] STATEMENT:  UPDATE jurisdictions SET pack_version = '9' WHERE country_code = 'SA'
+
+2026-12-05 01:55:01.161 UTC [6244] ERROR:  permission denied for table jurisdiction_tax_rates
+2026-12-05 01:55:01.161 UTC [6244] STATEMENT:  DELETE FROM jurisdiction_tax_rates WHERE rate = 15
+
+2026-12-05 01:55:01.161 UTC [6244] ERROR:  permission denied for table tax_treatments
+2026-12-05 01:55:01.161 UTC [6244] STATEMENT:  UPDATE tax_treatments SET name = 'X' WHERE key = 'EXEMPT'
+
+2026-12-05 01:55:01.161 UTC [6244] ERROR:  permission denied for table tax_treatments
+2026-12-05 01:55:01.161 UTC [6244] STATEMENT:  INSERT INTO tax_treatments (key, name, name_ar, taxable, sort_order) VALUES ('X', 'X', 'س', true, 9)
+
+ ✓ src/__db__/tax/vat-return.spec.ts (13 tests) 359ms
+2026-12-05 01:55:03.467 UTC [6250] ERROR:  new row for relation "asset_categories" violates check constraint "ck_asset_categories_indefinite_class"
+2026-12-05 01:55:03.467 UTC [6250] DETAIL:  Failing row contains (2199a09f-fb1d-4348-99fd-d70ad3915161, 75757575-7575-4575-8575-757575757575, 2026-12-05 01:55:03.466536+00, 2026-12-05 01:55:03.466536+00, 1, null, W74-DB-CHECK, db check, فحص, 12, STRAIGHT_LINE, FIXED_ASSET, ACCUM_DEPRECIATION, DEPRECIATION_EXPENSE, t, null, null, TANGIBLE, t).
+2026-12-05 01:55:03.467 UTC [6250] STATEMENT:  INSERT INTO asset_categories (id, tenant_id, code, name, name_ar,
+	           useful_life_months_default, depreciation_method_default, asset_purpose_key,
+	           accum_depreciation_purpose_key, expense_purpose_key, asset_class, indefinite_life)
+	         VALUES (gen_random_uuid(), $1, 'W74-DB-CHECK', 'db check', 'فحص', 12, 'STRAIGHT_LINE',
+	           'FIXED_ASSET', 'ACCUM_DEPRECIATION', 'DEPRECIATION_EXPENSE', 'TANGIBLE', true)
+
+ ✓ src/__db__/tax/intangibles-eps.db.spec.ts (9 tests) 256ms
+ ✓ src/__db__/tax/pack-eg.spec.ts (10 tests) 317ms
+ ✓ src/__db__/tax/pack-jo.spec.ts (10 tests) 233ms
+ ✓ src/__db__/tax/pack-bh.spec.ts (10 tests) 239ms
+ ✓ src/__db__/tax/pack-om.spec.ts (10 tests) 234ms
+ ✓ src/__db__/tax/withholding.db.spec.ts (5 tests) 271ms
+ ✓ src/__db__/tax/fake-authority.spec.ts (6 tests) 205ms
+ ✓ src/__db__/tax/saft-export.db.spec.ts (5 tests) 201ms
+ ✓ src/__db__/tax/tax-declaration.db.spec.ts (5 tests) 244ms
+ ✓ src/__db__/tax/tax-provision.db.spec.ts (7 tests) 184ms
+ ✓ src/__db__/tax/pack-kw.spec.ts (3 tests) 142ms
+ ✓ src/__db__/tax/pack-ye.spec.ts (3 tests) 134ms
+ ✓ src/__db__/tax/spoof.spec.ts (5 tests) 137ms
+ ✓ src/__db__/tax/pack-ae.spec.ts (10 tests) 134ms
+ ✓ src/__db__/tax/pack-sa.spec.ts (10 tests) 130ms
+ ✓ src/__db__/tax/pack-qa.spec.ts (3 tests) 119ms
+ ✓ src/__db__/tax/pack-iq.spec.ts (3 tests) 136ms
+ ✓ src/__db__/tax/certificates.spec.ts (9 tests) 90ms
+ ✓ src/__db__/tax/zatca-csid-signing.db.spec.ts (3 tests) 64ms
+ ✓ src/__db__/tax/submissions-registry.spec.ts (13 tests) 55ms
+
+ Test Files  28 passed (28)
+      Tests  200 passed (200)
+   Start at  01:54:48
+   Duration  18.67s (transform 3.18s, setup 0ms, collect 5.52s, tests 7.96s, environment 0ms, prepare 57ms)
+
+2026-12-05 01:55:07.147 UTC [6041] LOG:  received fast shutdown request
+2026-12-05 01:55:07.147 UTC [6041] LOG:  aborting any active transactions
+
+2026-12-05 01:55:07.148 UTC [6317] FATAL:  terminating connection due to administrator command
+
+2026-12-05 01:55:07.150 UTC [6041] LOG:  background worker "logical replication launcher" (PID 6047) exited with exit code 1
+
+2026-12-05 01:55:07.150 UTC [6042] LOG:  shutting down
+
+2026-12-05 01:55:07.150 UTC [6042] LOG:  checkpoint starting: shutdown immediate
+
+(node:6100) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:6100) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-12-05 01:55:07.178 UTC [6042] LOG:  checkpoint complete: wrote 4097 buffers (25.0%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.018 s, sync=0.009 s, total=0.028 s; sync files=3279, longest=0.001 s, average=0.001 s; distance=36722 kB, estimate=36722 kB; lsn=0/38BB170, redo lsn=0/38BB170
+
+2026-12-05 01:55:07.186 UTC [6041] LOG:  database system is shut down
+
+VITEST_EXIT=0

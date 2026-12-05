@@ -388,8 +388,8 @@ describe("PHASE-053 W-64 — the depth report contracts over the real registers"
     }
   });
 
-  it("(j) THE REGISTRY — the eight rows registered (128 → 136)", () => {
-    expect(REPORT_CONTRACTS).toHaveLength(136);
+  it("(j) THE REGISTRY — the eight rows registered (128 → 136 → 141 — PHASE-054 W-80's five tax-compliance contracts, dated 2026-12-05)", () => {
+    expect(REPORT_CONTRACTS).toHaveLength(141); // PHASE-054 (W-80 step 1, dated 2026-12-05): 136 → 141 (+5 tax-compliance: provision-summary, withholding-statement, calendar-obligations, multi-year-statement, transfer-pricing-extract) — ALL PIN SITES TOGETHER, the closure sweep's honest catch of this pin's lag disclosed at the claim site
     const ids = new Set(registrySnapshot(REPORT_CONTRACTS).map((row) => row.id));
     for (const id of [
       "accounting.segment-pnl",

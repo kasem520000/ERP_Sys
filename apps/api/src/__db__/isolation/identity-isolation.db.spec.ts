@@ -4321,6 +4321,196 @@ async function seedFixtures(superuser: {
      ON CONFLICT (id) DO NOTHING`,
     [TENANT_A, TENANT_B],
   );
+  // PHASE-054 (W-67, migrations 0147–0151): the tax & corporate compliance
+  // fixtures — the fourteen family tables (period refs the standing
+  // fiscal_periods fixture c2c2c2c2, account refs b0b0b0b0, partner refs
+  // b5b5b5b5, item refs babababa, asset refs fa1a1a1a — the composite FKs
+  // stay satisfied inside each tenant's own substrate; the 054-marked id
+  // block 5400000N × tenant 1/2, the 053 precedent's own shape).
+  await superuser.query(
+    `INSERT INTO tax_provision_runs
+       (id, tenant_id, run_no, fiscal_period_id, jurisdiction, rate, rate_source,
+        computed_base, provision_amount, status)
+     VALUES
+       ('54000001-0000-4000-8000-000000000001', $1, 'TPR-2026-ISO-1',
+        'c2c2c2c2-0000-4000-8000-000000000001', 'SA', 20.0000, 'ISO fixture rate source', 100, 20, 'COMPUTED'),
+       ('54000001-0000-4000-8000-000000000002', $2, 'TPR-2026-ISO-2',
+        'c2c2c2c2-0000-4000-8000-000000000002', 'SA', 20.0000, 'ISO fixture rate source', 100, 20, 'COMPUTED')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO tax_provision_lines
+       (id, tenant_id, run_id, line_no, component, account_id, amount)
+     VALUES
+       ('54000002-0000-4000-8000-000000000001', $1,
+        '54000001-0000-4000-8000-000000000001', 1, 'REVENUE',
+        'b0b0b0b0-0000-4000-8000-000000000001', 100),
+       ('54000002-0000-4000-8000-000000000002', $2,
+        '54000001-0000-4000-8000-000000000002', 1, 'REVENUE',
+        'b0b0b0b0-0000-4000-8000-000000000002', 100)
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO tax_declarations
+       (id, tenant_id, declaration_no, tax_kind, jurisdiction, fiscal_period_id,
+        base_amount, adjustments_amount, final_base_amount, status)
+     VALUES
+       ('54000003-0000-4000-8000-000000000001', $1, 'ZKT-2026-ISO-1', 'ZAKAT', 'SA',
+        'c2c2c2c2-0000-4000-8000-000000000001', 80, 0, 80, 'DRAFT'),
+       ('54000003-0000-4000-8000-000000000002', $2, 'ZKT-2026-ISO-2', 'ZAKAT', 'SA',
+        'c2c2c2c2-0000-4000-8000-000000000002', 80, 0, 80, 'DRAFT')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO withholding_tax_rules
+       (id, tenant_id, rule_no, jurisdiction, nature, partner_id, rate, effective_from,
+        account_id, status)
+     VALUES
+       ('54000004-0000-4000-8000-000000000001', $1, 'WHT-ISO-1', 'SA', 'SERVICES', NULL, 5,
+        '2026-01-01', 'b0b0b0b0-0000-4000-8000-000000000001', 'ACTIVE'),
+       ('54000004-0000-4000-8000-000000000002', $2, 'WHT-ISO-2', 'SA', 'SERVICES', NULL, 5,
+        '2026-01-01', 'b0b0b0b0-0000-4000-8000-000000000002', 'ACTIVE')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO withholding_certificates
+       (id, tenant_id, certificate_no, rule_id, partner_id, source_type, source_id,
+        certificate_date, currency_code, amount_deducted, status)
+     VALUES
+       ('54000005-0000-4000-8000-000000000001', $1, 'WHTC-2026-ISO-1',
+        '54000004-0000-4000-8000-000000000001', 'b5b5b5b5-0000-4000-8000-000000000001',
+        'supplier_invoice', '54000005-0000-4000-8000-0000000000a1', '2026-08-10', 'SAR', 5, 'ISSUED'),
+       ('54000005-0000-4000-8000-000000000002', $2, 'WHTC-2026-ISO-2',
+        '54000004-0000-4000-8000-000000000002', 'b5b5b5b5-0000-4000-8000-000000000002',
+        'supplier_invoice', '54000005-0000-4000-8000-0000000000a2', '2026-08-10', 'SAR', 5, 'ISSUED')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO excise_positions
+       (id, tenant_id, position_no, item_id, jurisdiction, rate, effective_from, status)
+     VALUES
+       ('54000006-0000-4000-8000-000000000001', $1, 'EXC-2026-ISO-1',
+        'babababa-0000-4000-8000-000000000001', 'SA', 50, '2026-01-01', 'ACTIVE'),
+       ('54000006-0000-4000-8000-000000000002', $2, 'EXC-2026-ISO-2',
+        'babababa-0000-4000-8000-000000000002', 'SA', 50, '2026-01-01', 'ACTIVE')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO stamp_duty_registers
+       (id, tenant_id, register_no, document_kind, jurisdiction, rate, effective_from, status)
+     VALUES
+       ('54000007-0000-4000-8000-000000000001', $1, 'STP-2026-ISO-1', 'CONTRACT', 'SA', 0.4,
+        '2026-01-01', 'ACTIVE'),
+       ('54000007-0000-4000-8000-000000000002', $2, 'STP-2026-ISO-2', 'CONTRACT', 'SA', 0.4,
+        '2026-01-01', 'ACTIVE')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO tax_calendar
+       (id, tenant_id, code, jurisdiction, tax_kind, obligation_kind, title, title_ar,
+        due_day, months_after_period_end, reminder_lead_days, status)
+     VALUES
+       ('54000008-0000-4000-8000-000000000001', $1, 'CAL-ISO-1', 'SA', 'VAT', 'RETURN',
+        'ISO VAT return', 'إقرار الفصل', 15, 1, 30, 'ACTIVE'),
+       ('54000008-0000-4000-8000-000000000002', $2, 'CAL-ISO-2', 'SA', 'VAT', 'RETURN',
+        'ISO VAT return', 'إقرار الفصل', 15, 1, 30, 'ACTIVE')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO tax_obligations
+       (id, tenant_id, calendar_id, fiscal_period_id, period_label, due_date, status)
+     VALUES
+       ('54000009-0000-4000-8000-000000000001', $1,
+        '54000008-0000-4000-8000-000000000001', 'c2c2c2c2-0000-4000-8000-000000000001',
+        '2026-08', '2026-09-15', 'PENDING'),
+       ('54000009-0000-4000-8000-000000000002', $2,
+        '54000008-0000-4000-8000-000000000002', 'c2c2c2c2-0000-4000-8000-000000000002',
+        '2026-08', '2026-09-15', 'PENDING')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO zatca_certificates
+       (id, tenant_id, serial_no, environment, not_before, not_after, certificate_pem,
+        secret_key_ref, status)
+     VALUES
+       ('5400000a-0000-4000-8000-000000000001', $1, 'ZC-ISO-1', 'SIMULATION',
+        '2026-01-01T00:00:00Z', '2027-01-01T00:00:00Z',
+        '-----BEGIN CERTIFICATE-----ISO-----END CERTIFICATE-----', 'secrets://iso/zc/1', 'ENROLLING'),
+       ('5400000a-0000-4000-8000-000000000002', $2, 'ZC-ISO-2', 'SIMULATION',
+        '2026-01-01T00:00:00Z', '2027-01-01T00:00:00Z',
+        '-----BEGIN CERTIFICATE-----ISO-----END CERTIFICATE-----', 'secrets://iso/zc/2', 'ENROLLING')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO zatca_submissions
+       (id, tenant_id, submission_no, source_type, source_id, invoice_no, certificate_id,
+        invoice_counter, ubl_digest, ubl_artifact_uri, status)
+     VALUES
+       ('5400000b-0000-4000-8000-000000000001', $1, 'ZSUB-ISO-1', 'sales_invoice',
+        '5400000b-0000-4000-8000-0000000000a1', 'ISO-INV-1',
+        '5400000a-0000-4000-8000-000000000001', 1,
+        'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', 's3://iso/zsub/1',
+        'SUBMITTED'),
+       ('5400000b-0000-4000-8000-000000000002', $2, 'ZSUB-ISO-2', 'sales_invoice',
+        '5400000b-0000-4000-8000-0000000000a2', 'ISO-INV-2',
+        '5400000a-0000-4000-8000-000000000002', 1,
+        'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', 's3://iso/zsub/2',
+        'SUBMITTED')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO eta_submissions
+       (id, tenant_id, submission_no, source_type, source_id, invoice_no, document_digest,
+        document_artifact_uri, status)
+     VALUES
+       ('5400000c-0000-4000-8000-000000000001', $1, 'ESUB-ISO-1', 'sales_invoice',
+        '5400000c-0000-4000-8000-0000000000a1', 'ISO-INV-1',
+        'cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc', 's3://iso/esub/1',
+        'SUBMITTED'),
+       ('5400000c-0000-4000-8000-000000000002', $2, 'ESUB-ISO-2', 'sales_invoice',
+        '5400000c-0000-4000-8000-0000000000a2', 'ISO-INV-2',
+        'dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd', 's3://iso/esub/2',
+        'SUBMITTED')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO asset_impairments
+       (id, tenant_id, impairment_no, asset_id, fiscal_period_id, carrying_amount,
+        recoverable_amount, impairment_amount, currency_code, status)
+     VALUES
+       ('5400000d-0000-4000-8000-000000000001', $1, 'AIM-2026-ISO-1',
+        'fa1a1a1a-0000-4000-8000-000000000001', 'c2c2c2c2-0000-4000-8000-000000000001',
+        5000, 3000, 2000, 'SAR', 'DRAFT'),
+       ('5400000d-0000-4000-8000-000000000002', $2, 'AIM-2026-ISO-2',
+        'fa1a1a1a-0000-4000-8000-000000000002', 'c2c2c2c2-0000-4000-8000-000000000002',
+        5000, 3000, 2000, 'SAR', 'DRAFT')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO equity_share_movements
+       (id, tenant_id, movement_no, movement_date, movement_kind, quantity, consideration,
+        currency_code, source_ref)
+     VALUES
+       ('5400000e-0000-4000-8000-000000000001', $1, 'EQM-2026-ISO-1', '2026-06-16', 'ISSUE',
+        300, 30000, 'SAR', 'ISO fixture share evidence 2026-06-16'),
+       ('5400000e-0000-4000-8000-000000000002', $2, 'EQM-2026-ISO-2', '2026-06-16', 'ISSUE',
+        300, 30000, 'SAR', 'ISO fixture share evidence 2026-06-16')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
 
   // -- seedFixtures end --
 
@@ -5118,6 +5308,66 @@ const OWN_ROW: Record<string, [string, string]> = {
   closing_checklist_items: [
     "5300001a-0000-4000-8000-000000000001",
     "5300001a-0000-4000-8000-000000000002",
+  ],
+  // PHASE-054 (W-67, migrations 0147–0151) — the tax & corporate
+  // compliance family (the closure sweep's honest catch: the registry
+  // carried the fourteen from W-67 but the OWN_ROW/seed/attack triple
+  // lagged — the full-suite law caught it at W-81's closure sweep).
+  tax_provision_runs: [
+    "54000001-0000-4000-8000-000000000001",
+    "54000001-0000-4000-8000-000000000002",
+  ],
+  tax_provision_lines: [
+    "54000002-0000-4000-8000-000000000001",
+    "54000002-0000-4000-8000-000000000002",
+  ],
+  tax_declarations: [
+    "54000003-0000-4000-8000-000000000001",
+    "54000003-0000-4000-8000-000000000002",
+  ],
+  withholding_tax_rules: [
+    "54000004-0000-4000-8000-000000000001",
+    "54000004-0000-4000-8000-000000000002",
+  ],
+  withholding_certificates: [
+    "54000005-0000-4000-8000-000000000001",
+    "54000005-0000-4000-8000-000000000002",
+  ],
+  excise_positions: [
+    "54000006-0000-4000-8000-000000000001",
+    "54000006-0000-4000-8000-000000000002",
+  ],
+  stamp_duty_registers: [
+    "54000007-0000-4000-8000-000000000001",
+    "54000007-0000-4000-8000-000000000002",
+  ],
+  tax_calendar: [
+    "54000008-0000-4000-8000-000000000001",
+    "54000008-0000-4000-8000-000000000002",
+  ],
+  tax_obligations: [
+    "54000009-0000-4000-8000-000000000001",
+    "54000009-0000-4000-8000-000000000002",
+  ],
+  zatca_certificates: [
+    "5400000a-0000-4000-8000-000000000001",
+    "5400000a-0000-4000-8000-000000000002",
+  ],
+  zatca_submissions: [
+    "5400000b-0000-4000-8000-000000000001",
+    "5400000b-0000-4000-8000-000000000002",
+  ],
+  eta_submissions: [
+    "5400000c-0000-4000-8000-000000000001",
+    "5400000c-0000-4000-8000-000000000002",
+  ],
+  asset_impairments: [
+    "5400000d-0000-4000-8000-000000000001",
+    "5400000d-0000-4000-8000-000000000002",
+  ],
+  equity_share_movements: [
+    "5400000e-0000-4000-8000-000000000001",
+    "5400000e-0000-4000-8000-000000000002",
   ],
 };
 
@@ -6446,6 +6696,84 @@ const MISMATCHED_INSERT: Record<string, string> = {
      VALUES ('5300001a-3000-4000-8000-000000000003', $1,
       '53000019-0000-4000-8000-000000000002', 2, 'RECONCILIATION', 'AP',
       'attack item', true, 'PENDING')`,
+  // PHASE-054 (W-67, migrations 0147–0151) — the tax & corporate
+  // compliance family's A3 attack shapes (FK refs point at the FOREIGN
+  // tenant's own -02 substrate rows so the composite FKs resolve and the
+  // RLS WITH CHECK is the constraint that fires).
+  tax_provision_runs: `INSERT INTO tax_provision_runs
+      (id, tenant_id, run_no, fiscal_period_id, jurisdiction, rate, rate_source,
+       computed_base, provision_amount, status)
+     VALUES ('54000001-3000-4000-8000-000000000003', $1, 'TPR-2026-ATK',
+      'c2c2c2c2-0000-4000-8000-000000000002', 'SA', 20.0000, 'attack rate source', 100, 20, 'COMPUTED')`,
+  tax_provision_lines: `INSERT INTO tax_provision_lines
+      (id, tenant_id, run_id, line_no, component, account_id, amount)
+     VALUES ('54000002-3000-4000-8000-000000000003', $1,
+      '54000001-0000-4000-8000-000000000002', 2, 'REVENUE',
+      'b0b0b0b0-0000-4000-8000-000000000002', 100)`,
+  tax_declarations: `INSERT INTO tax_declarations
+      (id, tenant_id, declaration_no, tax_kind, jurisdiction, fiscal_period_id,
+       base_amount, adjustments_amount, final_base_amount, status)
+     VALUES ('54000003-3000-4000-8000-000000000003', $1, 'ZKT-2026-ATK', 'ZAKAT', 'SA',
+      'c2c2c2c2-0000-4000-8000-000000000002', 80, 0, 80, 'DRAFT')`,
+  withholding_tax_rules: `INSERT INTO withholding_tax_rules
+      (id, tenant_id, rule_no, jurisdiction, nature, partner_id, rate, effective_from,
+       account_id, status)
+     VALUES ('54000004-3000-4000-8000-000000000003', $1, 'WHT-ATK', 'SA', 'SERVICES', NULL, 5,
+      '2026-01-01', 'b0b0b0b0-0000-4000-8000-000000000002', 'ACTIVE')`,
+  withholding_certificates: `INSERT INTO withholding_certificates
+      (id, tenant_id, certificate_no, rule_id, partner_id, source_type, source_id,
+       certificate_date, currency_code, amount_deducted, status)
+     VALUES ('54000005-3000-4000-8000-000000000003', $1, 'WHTC-2026-ATK',
+      '54000004-0000-4000-8000-000000000002', 'b5b5b5b5-0000-4000-8000-000000000002',
+      'supplier_invoice', '54000005-3000-4000-8000-0000000000b3', '2026-08-10', 'SAR', 5, 'ISSUED')`,
+  excise_positions: `INSERT INTO excise_positions
+      (id, tenant_id, position_no, item_id, jurisdiction, rate, effective_from, status)
+     VALUES ('54000006-3000-4000-8000-000000000003', $1, 'EXC-2026-ATK',
+      'babababa-0000-4000-8000-000000000002', 'SA', 50, '2026-01-01', 'ACTIVE')`,
+  stamp_duty_registers: `INSERT INTO stamp_duty_registers
+      (id, tenant_id, register_no, document_kind, jurisdiction, rate, effective_from, status)
+     VALUES ('54000007-3000-4000-8000-000000000003', $1, 'STP-2026-ATK', 'CONTRACT', 'SA', 0.4,
+      '2026-01-01', 'ACTIVE')`,
+  tax_calendar: `INSERT INTO tax_calendar
+      (id, tenant_id, code, jurisdiction, tax_kind, obligation_kind, title, title_ar,
+       due_day, months_after_period_end, reminder_lead_days, status)
+     VALUES ('54000008-3000-4000-8000-000000000003', $1, 'CAL-ATK', 'SA', 'VAT', 'RETURN',
+      'attack VAT return', 'إقرار الهجوم', 15, 1, 30, 'ACTIVE')`,
+  tax_obligations: `INSERT INTO tax_obligations
+      (id, tenant_id, calendar_id, fiscal_period_id, period_label, due_date, status)
+     VALUES ('54000009-3000-4000-8000-000000000003', $1,
+      '54000008-0000-4000-8000-000000000002', 'c2c2c2c2-0000-4000-8000-000000000002',
+      '2026-08', '2026-09-15', 'PENDING')`,
+  zatca_certificates: `INSERT INTO zatca_certificates
+      (id, tenant_id, serial_no, environment, not_before, not_after, certificate_pem,
+       secret_key_ref, status)
+     VALUES ('5400000a-3000-4000-8000-000000000003', $1, 'ZC-ATK', 'SIMULATION',
+      '2026-01-01T00:00:00Z', '2027-01-01T00:00:00Z',
+      '-----BEGIN CERTIFICATE-----ATK-----END CERTIFICATE-----', 'secrets://atk/zc', 'ENROLLING')`,
+  zatca_submissions: `INSERT INTO zatca_submissions
+      (id, tenant_id, submission_no, source_type, source_id, invoice_no, certificate_id,
+       invoice_counter, ubl_digest, ubl_artifact_uri, status)
+     VALUES ('5400000b-3000-4000-8000-000000000003', $1, 'ZSUB-ATK', 'sales_invoice',
+      '5400000b-3000-4000-8000-0000000000b3', 'ATK-INV',
+      '5400000a-0000-4000-8000-000000000002', 2,
+      'eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee', 's3://atk/zsub', 'SUBMITTED')`,
+  eta_submissions: `INSERT INTO eta_submissions
+      (id, tenant_id, submission_no, source_type, source_id, invoice_no, document_digest,
+       document_artifact_uri, status)
+     VALUES ('5400000c-3000-4000-8000-000000000003', $1, 'ESUB-ATK', 'sales_invoice',
+      '5400000c-3000-4000-8000-0000000000b3', 'ATK-INV',
+      'ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff', 's3://atk/esub', 'SUBMITTED')`,
+  asset_impairments: `INSERT INTO asset_impairments
+      (id, tenant_id, impairment_no, asset_id, fiscal_period_id, carrying_amount,
+       recoverable_amount, impairment_amount, currency_code, status)
+     VALUES ('5400000d-3000-4000-8000-000000000003', $1, 'AIM-2026-ATK',
+      'fa1a1a1a-0000-4000-8000-000000000002', 'c2c2c2c2-0000-4000-8000-000000000002',
+      5000, 3000, 2000, 'SAR', 'DRAFT')`,
+  equity_share_movements: `INSERT INTO equity_share_movements
+      (id, tenant_id, movement_no, movement_date, movement_kind, quantity, consideration,
+       currency_code, source_ref)
+     VALUES ('5400000e-3000-4000-8000-000000000003', $1, 'EQM-2026-ATK', '2026-06-16', 'ISSUE',
+      300, 30000, 'SAR', 'attack share evidence 2026-06-16')`,
 };
 
 beforeAll(async () => {

@@ -1,0 +1,303 @@
+
+ RUN  v3.2.7 /home/z/my-project/ERP_Sys_clone/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... 
+ok
+
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/my-project/ERP_Sys_clone/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-05 01:52:02.033 UTC [3451] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-05 01:52:02.033 UTC [3451] LOG:  listening on IPv6 address "::1", port 39515
+2026-12-05 01:52:02.033 UTC [3451] LOG:  listening on IPv4 address "127.0.0.1", port 39515
+
+2026-12-05 01:52:02.034 UTC [3451] LOG:  listening on Unix socket "/tmp/.s.PGSQL.39515"
+
+2026-12-05 01:52:02.035 UTC [3454] LOG:  database system was shut down at 2026-12-05 01:52:02 UTC
+
+2026-12-05 01:52:02.036 UTC [3451] LOG:  database system is ready to accept connections
+
+{"level":30,"time":1796435538027,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1796435538096,"service":"erp-api","module":"notifications","channel":"fcm","disabled":true,"msg":"fcm channel DISABLED (FCM_CREDENTIALS unset) — pushes are logged + dropped as ok:false"}
+{"level":30,"time":1796435538559,"service":"erp-api","module":"http","correlation_id":"01a243e6-f1c3-7000-837f-22d58effa4ff","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":188,"msg":"request completed"}
+{"level":30,"time":1796435538708,"service":"erp-api","module":"http","correlation_id":"01a243e6-f286-7000-9cfc-462e2a3976fc","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":142,"msg":"request completed"}
+{"level":30,"time":1796435538736,"service":"erp-api","module":"http","correlation_id":"01a243e6-f320-7000-9990-fbbd8fe40bbe","action":"request","method":"POST","path":"/api/v1/payroll/statutory/profiles/5dabb807-3afc-4a17-ba7a-68300f093fbb/verify","status":401,"duration_ms":16,"msg":"request completed"}
+{"level":30,"time":1796435538751,"service":"erp-api","module":"http","correlation_id":"01a243e6-f333-7000-8beb-b318df46e2d8","action":"request","method":"POST","path":"/api/v1/payroll/statutory/profiles/5dabb807-3afc-4a17-ba7a-68300f093fbb/verify","status":403,"duration_ms":12,"msg":"request completed"}
+{"level":30,"time":1796435538777,"service":"erp-api","module":"http","correlation_id":"01a243e6-f34f-7000-9da4-b93ec119d32b","action":"request","method":"POST","path":"/api/v1/payroll/statutory/profiles/650f3c65-cc47-43ee-a52b-04b7b325f318/verify","status":200,"duration_ms":10,"msg":"request completed"}
+{"level":30,"time":1796435538807,"service":"erp-api","module":"http","correlation_id":"01a243e6-f36f-7000-bb3e-6f1e85980efe","action":"request","method":"POST","path":"/api/v1/payroll/statutory/profiles/7d8354b7-e83b-4073-8058-b7d3bec3ee7b/verify","status":409,"duration_ms":8,"msg":"request completed"}
+{"level":30,"time":1796435538835,"service":"erp-api","module":"http","correlation_id":"01a243e6-f38b-7000-ab7a-e01e5e033d12","action":"request","method":"POST","path":"/api/v1/payroll/statutory/profiles/289d20eb-892b-4d9b-a3f5-9f15216f60b4/verify","status":200,"duration_ms":8,"msg":"request completed"}
+{"level":30,"time":1796435538842,"service":"erp-api","module":"http","correlation_id":"01a243e6-f395-7000-988b-60bf4f18130e","action":"request","method":"POST","path":"/api/v1/payroll/statutory/profiles/289d20eb-892b-4d9b-a3f5-9f15216f60b4/verify","status":409,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1796435538869,"service":"erp-api","module":"http","correlation_id":"01a243e6-f3ab-7000-b378-c47e7d5c68be","action":"request","method":"POST","path":"/api/v1/payroll/statutory/profiles/d7733cbd-173a-45af-9c60-9a034e44ecdc/verify","status":200,"duration_ms":10,"msg":"request completed"}
+{"level":30,"time":1796435538871,"service":"erp-api","module":"http","correlation_id":"01a243e6-f3ac-7000-b040-0374b497774d","action":"request","method":"POST","path":"/api/v1/payroll/statutory/profiles/d7733cbd-173a-45af-9c60-9a034e44ecdc/verify","status":409,"duration_ms":11,"msg":"request completed"}
+{"level":30,"time":1796435538892,"service":"erp-api","module":"http","correlation_id":"01a243e6-f3c5-7000-b5bc-c342ef648daf","action":"request","method":"POST","path":"/api/v1/payroll/statutory/profiles/00000000-0000-4000-8000-00000000dea1/verify","status":404,"duration_ms":7,"msg":"request completed"}
+{"level":30,"time":1796435538898,"service":"erp-api","module":"http","correlation_id":"01a243e6-f3ce-7000-a597-90709d5656b0","action":"request","method":"GET","path":"/api/v1/payroll/runs/01a243e6-ef35-7000-90bb-c067e88a64de/remittance-export","status":403,"duration_ms":4,"msg":"request completed"}
+{"level":30,"time":1796435538900,"service":"erp-api","module":"http","correlation_id":"01a243e6-f3d3-7000-bfa9-99f05fef3789","action":"request","method":"GET","path":"/api/v1/payroll/runs/01a243e6-ef35-7000-90bb-c067e88a64de/remittance-export","status":401,"duration_ms":1,"msg":"request completed"}
+{"level":30,"time":1796435538909,"service":"erp-api","module":"http","correlation_id":"01a243e6-f3d5-7000-987e-773a2608892d","action":"request","method":"GET","path":"/api/v1/payroll/runs/01a243e6-ef72-7000-b0bf-ddeef6c9d2a4/remittance-export","status":409,"duration_ms":8,"msg":"request completed"}
+{"level":30,"time":1796435538916,"service":"erp-api","module":"http","correlation_id":"01a243e6-f3de-7000-b475-980e2dc102a3","action":"request","method":"GET","path":"/api/v1/payroll/runs/00000000-0000-4000-8000-00000000dea2/remittance-export","status":404,"duration_ms":6,"msg":"request completed"}
+(node:3510) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+{"level":30,"time":1796435538978,"service":"erp-api","module":"http","correlation_id":"01a243e6-f3e5-7000-9482-cac79e4aa823","action":"request","method":"GET","path":"/api/v1/payroll/runs/01a243e6-ef35-7000-90bb-c067e88a64de/remittance-export?format=xlsx&locale=ar","status":200,"duration_ms":61,"msg":"request completed"}
+{"level":30,"time":1796435539051,"service":"erp-api","module":"http","correlation_id":"01a243e6-f441-7000-8e03-656ad7d78944","action":"request","method":"GET","path":"/api/v1/payroll/runs/01a243e6-ef35-7000-90bb-c067e88a64de/remittance-export?format=csv&locale=en","status":200,"duration_ms":42,"msg":"request completed"}
+{"level":30,"time":1796435539117,"service":"erp-api","module":"http","correlation_id":"01a243e6-f46c-7000-9532-228778fe3d35","action":"request","method":"GET","path":"/api/v1/payroll/runs/01a243e6-ef35-7000-90bb-c067e88a64de/remittance-export?format=xlsx&locale=en","status":200,"duration_ms":65,"msg":"request completed"}
+{"level":30,"time":1796435539173,"service":"erp-api","module":"http","correlation_id":"01a243e6-f4da-7000-bfe6-0142fa479c17","action":"request","method":"GET","path":"/api/v1/payroll/runs/01a243e6-ef35-7000-90bb-c067e88a64de/remittance-export?format=csv&locale=en","status":200,"duration_ms":11,"msg":"request completed"}
+{"level":30,"time":1796435539189,"service":"erp-api","module":"http","correlation_id":"01a243e6-f4f4-7000-85dc-bf95605feac6","action":"request","method":"GET","path":"/api/v1/payroll/statutory/profiles","status":401,"duration_ms":1,"msg":"request completed"}
+{"level":30,"time":1796435539194,"service":"erp-api","module":"http","correlation_id":"01a243e6-f4f6-7000-bb67-7df3d049be36","action":"request","method":"GET","path":"/api/v1/payroll/statutory/profiles","status":403,"duration_ms":4,"msg":"request completed"}
+{"level":30,"time":1796435539196,"service":"erp-api","module":"http","correlation_id":"01a243e6-f4fb-7000-83c7-27247a060e03","action":"request","method":"GET","path":"/api/v1/payroll/statutory/brackets","status":401,"duration_ms":1,"msg":"request completed"}
+{"level":30,"time":1796435539201,"service":"erp-api","module":"http","correlation_id":"01a243e6-f4fd-7000-b887-efcc0406c5ce","action":"request","method":"GET","path":"/api/v1/payroll/statutory/brackets","status":403,"duration_ms":4,"msg":"request completed"}
+{"level":30,"time":1796435539203,"service":"erp-api","module":"http","correlation_id":"01a243e6-f502-7000-93a9-c2ac165e3a6e","action":"request","method":"GET","path":"/api/v1/payroll/statutory/eosb-rules","status":401,"duration_ms":1,"msg":"request completed"}
+{"level":30,"time":1796435539207,"service":"erp-api","module":"http","correlation_id":"01a243e6-f504-7000-bde1-f4e611fe7fb8","action":"request","method":"GET","path":"/api/v1/payroll/statutory/eosb-rules","status":403,"duration_ms":3,"msg":"request completed"}
+{"level":30,"time":1796435539214,"service":"erp-api","module":"http","correlation_id":"01a243e6-f508-7000-9f60-61132b3bea6e","action":"request","method":"GET","path":"/api/v1/payroll/statutory/profiles","status":200,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1796435539221,"service":"erp-api","module":"http","correlation_id":"01a243e6-f510-7000-bd1c-ea73cedbce80","action":"request","method":"GET","path":"/api/v1/payroll/statutory/profiles?jurisdiction=SA","status":200,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1796435539228,"service":"erp-api","module":"http","correlation_id":"01a243e6-f516-7000-9c3e-2673a6f078e4","action":"request","method":"GET","path":"/api/v1/payroll/statutory/brackets","status":200,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1796435539235,"service":"erp-api","module":"http","correlation_id":"01a243e6-f51d-7000-a10d-bd1b694cd4e8","action":"request","method":"GET","path":"/api/v1/payroll/statutory/eosb-rules","status":200,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1796435539237,"service":"erp-api","module":"http","correlation_id":"01a243e6-f524-7000-92f2-6b5c8afcb05d","action":"request","method":"GET","path":"/api/v1/payroll/eosb/calculations","status":401,"duration_ms":1,"msg":"request completed"}
+{"level":30,"time":1796435539243,"service":"erp-api","module":"http","correlation_id":"01a243e6-f526-7000-9a13-9b830b64bd53","action":"request","method":"GET","path":"/api/v1/payroll/eosb/calculations","status":403,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1796435539244,"service":"erp-api","module":"http","correlation_id":"01a243e6-f52c-7000-b471-7c4edac8781c","action":"request","method":"GET","path":"/api/v1/payroll/eosb/reconciliation","status":401,"duration_ms":0,"msg":"request completed"}
+{"level":30,"time":1796435539249,"service":"erp-api","module":"http","correlation_id":"01a243e6-f52d-7000-b22d-ccc6b4456497","action":"request","method":"GET","path":"/api/v1/payroll/eosb/reconciliation","status":403,"duration_ms":4,"msg":"request completed"}
+{"level":30,"time":1796435539255,"service":"erp-api","module":"http","correlation_id":"01a243e6-f532-7000-ad34-1b5e619ddd93","action":"request","method":"GET","path":"/api/v1/payroll/eosb/calculations","status":200,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1796435539260,"service":"erp-api","module":"http","correlation_id":"01a243e6-f538-7000-8cf3-d142ed2b9c7b","action":"request","method":"GET","path":"/api/v1/payroll/eosb/reconciliation","status":200,"duration_ms":4,"msg":"request completed"}
+{"level":30,"time":1796435539541,"service":"erp-api","module":"http","correlation_id":"01a243e6-f5ca-7000-a371-e3c936c32cbe","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":139,"msg":"request completed"}
+{"level":30,"time":1796435539546,"service":"erp-api","module":"http","correlation_id":"01a243e6-f656-7000-add1-91c2db8ce9b6","action":"request","method":"GET","path":"/api/v1/payroll/eosb/reconciliation","status":200,"duration_ms":4,"msg":"request completed"}
+{"level":30,"time":1796435539554,"service":"erp-api","module":"http","correlation_id":"01a243e6-f65d-7000-986f-6f06c5ef5d0f","action":"request","method":"POST","path":"/api/v1/payroll/eosb/true-up","status":403,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1796435539588,"service":"erp-api","module":"http","correlation_id":"01a243e6-f66b-7000-bd70-e67cb72e87b6","action":"request","method":"POST","path":"/api/v1/payroll/eosb/true-up","status":200,"duration_ms":25,"msg":"request completed"}
+{"level":30,"time":1796435539609,"service":"erp-api","module":"http","correlation_id":"01a243e6-f694-7000-96b5-9bcebfeed6e2","action":"request","method":"GET","path":"/api/v1/payroll/eosb/calculations","status":200,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1796435539615,"service":"erp-api","module":"http","correlation_id":"01a243e6-f69a-7000-b4c4-f04f6653a880","action":"request","method":"GET","path":"/api/v1/payroll/eosb/reconciliation?employeeId=01a243e6-ef31-7000-afb7-4a27b2335769","status":200,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1796435539619,"service":"erp-api","module":"http","correlation_id":"01a243e6-f6a2-7000-a592-f733d82333f7","action":"request","method":"POST","path":"/api/v1/payroll/eosb/true-up","status":401,"duration_ms":1,"msg":"request completed"}
+{"level":30,"time":1796435539627,"service":"erp-api","module":"http","correlation_id":"01a243e6-f6a4-7000-a19b-3c522bf0a761","action":"request","method":"POST","path":"/api/v1/payroll/eosb/true-up","status":422,"duration_ms":7,"msg":"request completed"}
+{"level":30,"time":1796435539647,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ✓ src/__db__/payroll/statutory-routes.spec.ts (16 tests) 2657ms
+ ✓ src/__db__/notes/notes-rules.spec.ts (25 tests) 1357ms
+2026-12-05 01:52:21.150 UTC [3604] ERROR:  permission denied for table payroll_run_lines
+2026-12-05 01:52:21.150 UTC [3604] STATEMENT:  UPDATE payroll_run_lines SET net_amount = 99999 WHERE run_id = $1
+
+ ✓ src/__db__/payroll/payroll-rules.spec.ts (14 tests) 522ms
+ ✓ src/__db__/payroll/payroll-writer-races.spec.ts (10 tests) 773ms
+2026-12-05 01:52:22.823 UTC [3638] ERROR:  new row for relation "eosb_calculations" violates check constraint "ck_eosb_calculations_delta"
+2026-12-05 01:52:22.823 UTC [3638] DETAIL:  Failing row contains (ac908460-c57c-4130-ba61-8deec92e4dac, 9d9d9d9d-9d9d-9d9d-9d9d-9d9d9d9d9d9d, 2026-12-05 01:52:22.822912+00, 2026-12-05 01:52:22.822912+00, 1, bcabcbcb-0000-4000-8000-0000000000ea, 01a243e7-0283-7000-8f0b-464fd5a8df5f, PERIOD_TRUE_UP, 7.00, [], {}, 40500.0000, 0.0000, 99999.0000, null, COMPUTED, null, null, 2026-06-04, null).
+2026-12-05 01:52:22.823 UTC [3638] STATEMENT:  INSERT INTO eosb_calculations
+	           (id, tenant_id, employee_id, kind, service_years, tier_breakdown, wage_base_snapshot,
+	            entitlement_amount, provision_balance, delta, status, entry_date, created_by)
+	         VALUES (gen_random_uuid(), $1, $2, 'PERIOD_TRUE_UP', 7.00, '[]'::jsonb, '{}'::jsonb,
+	                 40500.0000, 0.0000, 99999.0000, 'COMPUTED', DATE '2026-06-04', $3)
+
+ ✓ src/__db__/payroll/statutory-goldens.spec.ts (5 tests) 304ms
+ ✓ src/__db__/payroll/run-statutory.spec.ts (7 tests) 304ms
+ ✓ src/__db__/master-data-flows.db.spec.ts (14 tests) 132ms
+ ✓ src/__db__/payroll/variable-lines.spec.ts (5 tests) 299ms
+{"level":30,"time":1796435543901,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a243e7-071b-7000-ae6d-a49f33aa7b7a","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1796435544112,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a243e7-07ed-7000-8968-f0a3a3cd38d9","country":"YE","msg":"tenant registered via public flow"}
+{"level":40,"time":1796435544138,"service":"erp-api","module":"tenancy-lifecycle","tenant_id":"01a243e7-071b-7000-ae6d-a49f33aa7b7a","killed_sessions":1,"msg":"tenant suspended"}
+{"level":40,"time":1796435544184,"service":"erp-api","module":"tenancy-lifecycle","tenant_id":"01a243e7-071b-7000-ae6d-a49f33aa7b7a","killed_sessions":0,"msg":"tenant suspended"}
+{"level":40,"time":1796435544320,"service":"erp-api","module":"tenancy-lifecycle","tenant_id":"01a243e7-07ed-7000-8968-f0a3a3cd38d9","killed_sessions":0,"msg":"tenant suspended"}
+ ✓ src/__db__/platform-lifecycle.db.spec.ts (16 tests) 641ms
+[oa06-budgets] P1 bracket-set resolution:
+Incremental Sort  (cost=8.18..8.23 rows=2 width=68)
+  Sort Key: code, sort
+  Presorted Key: code
+  ->  Index Scan using uq_payroll_tax_brackets_set_sort on payroll_tax_brackets  (cost=0.15..8.17 rows=1 width=68)
+        Index Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (jurisdiction_code = 'SA'::text) AND (effective_from <= '2026-03-31'::date))
+        Filter: ((effective_to IS NULL) OR (effective_to >= '2026-03-31'::date))
+[oa06-budgets] P2a the EOSB tier resolution:
+Sort  (cost=8.19..8.19 rows=1 width=53)
+  Sort Key: from_years
+  ->  Index Scan using ix_eosb_rules_tenant_jurisdiction_effective on eosb_rules  (cost=0.15..8.18 rows=1 width=53)
+        Index Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (jurisdiction_code = 'SA'::text) AND (effective_from <= '2026-06-30'::date))
+        Filter: (((effective_to IS NULL) OR (effective_to >= '2026-06-30'::date)) AND ((contract_type IS NULL) OR (contract_type = 'FULL_TIME'::text)))
+[oa06-budgets] P2b the per-employee calculations walk:
+Limit  (cost=7.33..7.34 rows=2 width=67)
+  ->  Sort  (cost=7.33..7.34 rows=2 width=67)
+        Sort Key: created_at DESC, id DESC
+        ->  Bitmap Heap Scan on eosb_calculations  (cost=4.17..7.32 rows=2 width=67)
+              Recheck Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (employee_id = 'b4eb4152-3857-4780-96ef-03c3f6a8e30d'::uuid))
+              ->  Bitmap Index Scan on ix_eosb_calculations_tenant_employee_kind  (cost=0.00..4.17 rows=2 width=0)
+                    Index Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (employee_id = 'b4eb4152-3857-4780-96ef-03c3f6a8e30d'::uuid))
+[oa06-budgets] P3 the statutory-summary walk:
+Sort  (cost=65.15..65.16 rows=3 width=106)
+  Sort Key: p.name, ((entry.value ->> 'code'::text))
+  ->  HashAggregate  (cost=65.03..65.13 rows=3 width=106)
+        Group Key: p.name, (entry.value ->> 'code'::text)
+        ->  Nested Loop  (cost=10.61..63.03 rows=80 width=74)
+              ->  Nested Loop  (cost=10.60..48.95 rows=80 width=510)
+                    ->  Nested Loop  (cost=8.38..14.83 rows=2 width=26)
+                          Join Filter: (p.id = r.fiscal_period_id)
+                          ->  Bitmap Heap Scan on payroll_runs r  (cost=4.18..7.28 rows=4 width=32)
+                                Recheck Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (status = ANY ('{PENDING_APPROVAL,POSTED}'::text[])))
+                                Filter: (status = 'POSTED'::text)
+                                ->  Bitmap Index Scan on uq_payroll_runs_one_live  (cost=0.00..4.18 rows=4 width=0)
+                                      Index Cond: (tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid)
+                          ->  Materialize  (cost=4.20..7.38 rows=3 width=26)
+                                ->  Bitmap Heap Scan on fiscal_periods p  (cost=4.20..7.36 rows=3 width=26)
+                                      Recheck Cond: (tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid)
+                                      Filter: ((start_date >= '2026-01-01'::date) AND (start_date <= '2026-06-30'::date))
+                                      ->  Bitmap Index Scan on ix_fiscal_periods_tenant_year  (cost=0.00..4.20 rows=6 width=0)
+                                            Index Cond: (tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid)
+                    ->  Bitmap Heap Scan on payroll_run_lines l  (cost=2.22..17.00 rows=6 width=516)
+                          Recheck Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (run_id = r.id))
+                          ->  Bitmap Index Scan on ix_payroll_run_lines_tenant_run  (cost=0.00..2.22 rows=6 width=0)
+                                Index Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (run_id = r.id))
+              ->  Memoize  (cost=0.01..1.51 rows=1 width=32)
+                    Cache Key: l.statutory_breakdown
+                    Cache Mode: binary
+                    ->  Function Scan on jsonb_array_elements entry  (cost=0.00..1.50 rows=1 width=32)
+                          Filter: ((value ->> 'kind'::text) = 'CONTRIBUTION'::text)
+[oa06-budgets] P4 the remittance liability read:
+Limit  (cost=4.20..7.35 rows=1 width=262)
+  ->  Bitmap Heap Scan on payroll_runs  (cost=4.20..7.35 rows=1 width=262)
+        Recheck Cond: (tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid)
+        Filter: (id = 'cda1b83c-3b82-41b9-8d3f-77f7466b7b5e'::uuid)
+        ->  Bitmap Index Scan on ix_payroll_runs_tenant_period_status  (cost=0.00..4.19 rows=6 width=0)
+              Index Cond: (tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid)
+ ✓ src/__db__/payroll/oa06-budgets.spec.ts (4 tests) 52ms
+ ✓ src/__db__/payroll/eosb.spec.ts (9 tests) 284ms
+{"level":30,"time":1796435544752,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1796435545143,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1796435545164,"service":"erp-api","module":"notifications","channel":"fcm","disabled":true,"msg":"fcm channel DISABLED (FCM_CREDENTIALS unset) — pushes are logged + dropped as ok:false"}
+{"level":30,"time":1796435545168,"service":"erp-api","module":"notifications","template":"login_notification","correlation_id":"01a243e6-f1c3-7000-837f-22d58effa4ff","msg":"email delivered"}
+{"level":30,"time":1796435545381,"service":"erp-api","module":"http","correlation_id":"01a243e7-0c8d-7000-bf65-462b2618f0ab","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":152,"msg":"request completed"}
+{"level":30,"time":1796435545529,"service":"erp-api","module":"http","correlation_id":"01a243e7-0d27-7000-ad27-c47d2d0b48ba","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":146,"msg":"request completed"}
+{"level":30,"time":1796435545559,"service":"erp-api","module":"http","correlation_id":"01a243e7-0dd3-7000-b850-b68dcd817362","action":"request","method":"GET","path":"/api/v1/notifications/unread-count","status":200,"duration_ms":4,"msg":"request completed"}
+{"level":30,"time":1796435545563,"service":"erp-api","module":"http","correlation_id":"01a243e7-0dd8-7000-96b2-a2274901163f","action":"request","method":"GET","path":"/api/v1/notifications?limit=50","status":200,"duration_ms":3,"msg":"request completed"}
+{"level":30,"time":1796435545568,"service":"erp-api","module":"http","correlation_id":"01a243e7-0ddd-7000-b590-d8b34515be2f","action":"request","method":"PATCH","path":"/api/v1/notifications/01a243e7-0dbe-7000-8ac8-0a6a7d53cc97/read","status":200,"duration_ms":3,"msg":"request completed"}
+{"level":30,"time":1796435545573,"service":"erp-api","module":"http","correlation_id":"01a243e7-0de1-7000-b6be-90c463d5c6ae","action":"request","method":"GET","path":"/api/v1/notifications/unread-count","status":200,"duration_ms":4,"msg":"request completed"}
+{"level":30,"time":1796435545579,"service":"erp-api","module":"http","correlation_id":"01a243e7-0de6-7001-9186-42ad4af96920","action":"request","method":"PATCH","path":"/api/v1/notifications/01a243e7-0dbe-7000-8ac8-0a6a7d53cc97/read","status":200,"duration_ms":4,"msg":"request completed"}
+{"level":30,"time":1796435545584,"service":"erp-api","module":"http","correlation_id":"01a243e7-0dec-7001-8e53-460b368ca153","action":"request","method":"PUT","path":"/api/v1/notifications/preferences","status":200,"duration_ms":4,"msg":"request completed"}
+{"level":30,"time":1796435545589,"service":"erp-api","module":"http","correlation_id":"01a243e7-0df1-7000-ae54-e40d91ffec1d","action":"request","method":"GET","path":"/api/v1/notifications/preferences","status":200,"duration_ms":4,"msg":"request completed"}
+{"level":30,"time":1796435545595,"service":"erp-api","module":"http","correlation_id":"01a243e7-0df8-7000-96a8-7f401a6fd454","action":"request","method":"GET","path":"/api/v1/notifications?limit=50","status":200,"duration_ms":3,"msg":"request completed"}
+{"level":30,"time":1796435545599,"service":"erp-api","module":"http","correlation_id":"01a243e7-0dfc-7000-9456-01e98a39d08a","action":"request","method":"GET","path":"/api/v1/notifications/unread-count","status":200,"duration_ms":3,"msg":"request completed"}
+{"level":30,"time":1796435545603,"service":"erp-api","module":"http","correlation_id":"01a243e7-0e00-7000-8490-afafd5a38e2c","action":"request","method":"GET","path":"/api/v1/notifications?unread=true&limit=50","status":200,"duration_ms":3,"msg":"request completed"}
+{"level":30,"time":1796435545615,"service":"erp-api","module":"http","correlation_id":"01a243e7-0e0c-7000-8df7-84d68b2fe4aa","action":"request","method":"PUT","path":"/api/v1/notifications/preferences","status":200,"duration_ms":3,"msg":"request completed"}
+{"level":30,"time":1796435545619,"service":"erp-api","module":"http","correlation_id":"01a243e7-0e10-7000-84a2-bbaf7dbd2a37","action":"request","method":"GET","path":"/api/v1/notifications/preferences","status":200,"duration_ms":3,"msg":"request completed"}
+{"level":30,"time":1796435545627,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ✓ src/__db__/notifications/inbox.db.spec.ts (8 tests) 893ms
+{"level":30,"time":1796435546069,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1796435546092,"service":"erp-api","module":"notifications","channel":"fcm","disabled":true,"msg":"fcm channel DISABLED (FCM_CREDENTIALS unset) — pushes are logged + dropped as ok:false"}
+{"level":30,"time":1796435546094,"service":"erp-api","module":"notifications","template":"login_notification","correlation_id":"01a243e6-f286-7000-9cfc-462e2a3976fc","msg":"email delivered"}
+{"level":30,"time":1796435546468,"service":"erp-api","module":"identity","user_id":"01a243e7-0edb-7000-b6d7-ba5f95acf723","msg":"login refused: policy-mandated mfa enrollment required"}
+{"level":30,"time":1796435547047,"service":"erp-api","module":"identity","user_id":"01a243e7-0edb-7000-b6d7-ba5f95acf723","msg":"mfa enrollment bootstrap session issued"}
+{"level":40,"time":1796435547832,"service":"erp-api","module":"identity","admin_id":"01a243e7-0edb-7000-b6d7-ba5f95acf723","target_user_id":"01a243e7-0edb-7000-b6d7-ba5f95acf723","factors_removed":1,"msg":"admin-assisted mfa reset"}
+{"level":30,"time":1796435547985,"service":"erp-api","module":"identity","user_id":"01a243e7-0edb-7000-b6d7-ba5f95acf723","msg":"login refused: policy-mandated mfa enrollment required"}
+{"level":30,"time":1796435548094,"service":"erp-api","module":"notifications","template":"login_notification","correlation_id":"01a243e6-f5ca-7000-a371-e3c936c32cbe","msg":"email delivered"}
+{"level":30,"time":1796435548136,"service":"erp-api","module":"identity","user_id":"01a243e7-0edb-7000-b6d7-ba5f95acf723","msg":"login refused: policy-mandated mfa enrollment required"}
+{"level":30,"time":1796435548137,"service":"erp-api","module":"http","correlation_id":"01a243e7-1754-7000-bdb6-793176b17119","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":423,"duration_ms":149,"msg":"request completed"}
+{"level":30,"time":1796435548290,"service":"erp-api","module":"identity","user_id":"01a243e7-0edb-7000-b6d7-ba5f95acf723","msg":"mfa enrollment bootstrap session issued"}
+{"level":30,"time":1796435548291,"service":"erp-api","module":"http","correlation_id":"01a243e7-17eb-7000-bc48-552f94048139","action":"request","method":"POST","path":"/api/v1/identity/mfa/bootstrap","status":200,"duration_ms":152,"msg":"request completed"}
+{"level":30,"time":1796435548294,"service":"erp-api","module":"http","correlation_id":"01a243e7-1884-7000-84f8-2d2acd7b806e","action":"request","method":"GET","path":"/api/v1/tenancy/entitlements","status":423,"duration_ms":2,"msg":"request completed"}
+{"level":30,"time":1796435548300,"service":"erp-api","module":"http","correlation_id":"01a243e7-1887-7000-b758-d15176de4f3b","action":"request","method":"GET","path":"/api/v1/identity/sessions/current","status":200,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1796435548307,"service":"erp-api","module":"http","correlation_id":"01a243e7-188d-7001-a92c-8ab0de01689b","action":"request","method":"POST","path":"/api/v1/identity/mfa/totp/enroll","status":200,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1796435548315,"service":"erp-api","module":"http","correlation_id":"01a243e7-1894-7000-bdd1-1a76066c81f3","action":"request","method":"POST","path":"/api/v1/identity/mfa/totp/verify","status":200,"duration_ms":7,"msg":"request completed"}
+{"level":30,"time":1796435548321,"service":"erp-api","module":"http","correlation_id":"01a243e7-189c-7000-b3ba-60ce624da548","action":"request","method":"GET","path":"/api/v1/tenancy/entitlements","status":200,"duration_ms":5,"msg":"request completed"}
+ ✓ src/__db__/mfa-policy.db.spec.ts (9 tests) 2658ms
+   ✓ MFA enforcement matrix (PHASE-024 T4; ADR-0015 §4) > bootstrap → gated session → enroll+verify → gate flips → code login works  489ms
+   ✓ MFA enforcement at the HTTP surface (the golden path) > 423 MFA_REQUIRED carries details.enrollmentRequired; bootstrap issues the gated session; the route gate holds; verify unlocks  336ms
+{"level":30,"time":1796435548326,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ✓ src/__db__/partners/vehicles.spec.ts (13 tests) 283ms
+{"level":30,"time":1796435548950,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1796435548977,"service":"erp-api","module":"notifications","channel":"fcm","disabled":true,"msg":"fcm channel DISABLED (FCM_CREDENTIALS unset) — pushes are logged + dropped as ok:false"}
+{"level":30,"time":1796435548981,"service":"erp-api","module":"notifications","template":"login_notification","correlation_id":"01a243e7-0c8d-7000-bf65-462b2618f0ab","msg":"email delivered"}
+{"level":30,"time":1796435549190,"service":"erp-api","module":"http","correlation_id":"01a243e7-1b69-7000-bd83-2867e3b047ee","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":157,"msg":"request completed"}
+{"level":30,"time":1796435549343,"service":"erp-api","module":"http","correlation_id":"01a243e7-1c08-7000-b475-9719eaf8e41f","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":151,"msg":"request completed"}
+{"level":30,"time":1796435549354,"service":"erp-api","module":"http","correlation_id":"01a243e7-1ca1-7000-9f5c-7d0db1313788","action":"request","method":"POST","path":"/api/v1/partners/partners","status":200,"duration_ms":9,"msg":"request completed"}
+{"level":30,"time":1796435549373,"service":"erp-api","module":"http","correlation_id":"01a243e7-1cab-7000-b70e-aa939b180a5a","action":"request","method":"GET","path":"/api/v1/partners/partners","status":200,"duration_ms":18,"msg":"request completed"}
+{"level":30,"time":1796435549378,"service":"erp-api","module":"http","correlation_id":"01a243e7-1cbf-7000-aa03-a54c34ec2932","action":"request","method":"POST","path":"/api/v1/partners/partners","status":403,"duration_ms":3,"msg":"request completed"}
+{"level":30,"time":1796435549382,"service":"erp-api","module":"http","correlation_id":"01a243e7-1cc3-7001-9014-4df618a1be58","action":"request","method":"POST","path":"/api/v1/items/import-jobs","status":403,"duration_ms":3,"msg":"request completed"}
+{"level":30,"time":1796435549386,"service":"erp-api","module":"http","correlation_id":"01a243e7-1cc8-7000-9c28-7efcde5a5229","action":"request","method":"POST","path":"/api/v1/partners/partners","status":422,"duration_ms":2,"msg":"request completed"}
+{"level":30,"time":1796435549399,"service":"erp-api","module":"http","correlation_id":"01a243e7-1cd2-7000-8837-ef4ff1f980df","action":"request","method":"POST","path":"/api/v1/partners/partners","status":404,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1796435549423,"service":"erp-api","module":"http","correlation_id":"01a243e7-1ce9-7000-ab4e-1967a8e1163b","action":"request","method":"PATCH","path":"/api/v1/partners/partners/01a243e7-1ca8-7000-b0ee-7ef80349efaa","status":404,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1796435549435,"service":"erp-api","module":"http","correlation_id":"01a243e7-1cf6-7001-9924-8069b9f68ed8","action":"request","method":"GET","path":"/api/v1/partners/partners/01a243e7-1cf6-7000-b55e-8b98f3933874","status":404,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1796435549440,"service":"erp-api","module":"http","correlation_id":"01a243e7-1cfc-7000-8fe6-49c6c8b0c03c","action":"request","method":"GET","path":"/api/v1/partners/partners/01a243e7-1a21-7000-9124-d8429305f4c9","status":404,"duration_ms":4,"msg":"request completed"}
+{"level":30,"time":1796435549446,"service":"erp-api","module":"http","correlation_id":"01a243e7-1d01-7000-95c3-6a2141412f17","action":"request","method":"GET","path":"/api/v1/partners/partners","status":200,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1796435549451,"service":"erp-api","module":"http","correlation_id":"01a243e7-1d06-7000-a1b9-6efed0c193a9","action":"request","method":"GET","path":"/api/v1/items/uoms","status":200,"duration_ms":4,"msg":"request completed"}
+{"level":30,"time":1796435549456,"service":"erp-api","module":"http","correlation_id":"01a243e7-1d0c-7000-ba67-315551199477","action":"request","method":"GET","path":"/api/v1/partners/credit-terms","status":200,"duration_ms":4,"msg":"request completed"}
+{"level":30,"time":1796435549463,"service":"erp-api","module":"http","correlation_id":"01a243e7-1d11-7001-b6ef-a7323fda6db3","action":"request","method":"POST","path":"/api/v1/partners/partners","status":200,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1796435549470,"service":"erp-api","module":"http","correlation_id":"01a243e7-1d18-7001-8035-5372890b64b3","action":"request","method":"POST","path":"/api/v1/partners/partners","status":200,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1796435549477,"service":"erp-api","module":"http","correlation_id":"01a243e7-1d1f-7000-a6d9-e72c4424df8c","action":"request","method":"POST","path":"/api/v1/partners/partners","status":200,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1796435549483,"service":"erp-api","module":"http","correlation_id":"01a243e7-1d26-7000-8a23-b6e047b94a2a","action":"request","method":"POST","path":"/api/v1/partners/partners","status":200,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1796435549495,"service":"erp-api","module":"http","correlation_id":"01a243e7-1d2c-7001-8984-36e3cedffc68","action":"request","method":"POST","path":"/api/v1/partners/partners","status":200,"duration_ms":11,"msg":"request completed"}
+{"level":30,"time":1796435549500,"service":"erp-api","module":"http","correlation_id":"01a243e7-1d38-7000-b76d-5a39f2677ab3","action":"request","method":"GET","path":"/api/v1/partners/partners?limit=3","status":200,"duration_ms":4,"msg":"request completed"}
+{"level":30,"time":1796435549506,"service":"erp-api","module":"http","correlation_id":"01a243e7-1d3d-7000-88e6-17ce3c1f07a9","action":"request","method":"GET","path":"/api/v1/partners/partners?limit=3&cursor=eyJvZmZzZXQiOjN9","status":200,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1796435549512,"service":"erp-api","module":"http","correlation_id":"01a243e7-1d43-7000-ac64-95d105f3d40a","action":"request","method":"GET","path":"/api/v1/partners/search?q=%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85%D9%8A%D8%A9","status":200,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1796435549529,"service":"erp-api","module":"http","correlation_id":"01a243e7-1d4f-7001-b0bf-68318134079c","action":"request","method":"POST","path":"/api/v1/items/items","status":200,"duration_ms":10,"msg":"request completed"}
+{"level":30,"time":1796435549536,"service":"erp-api","module":"http","correlation_id":"01a243e7-1d5a-7001-91ee-e799c5464be2","action":"request","method":"POST","path":"/api/v1/items/resolve-price","status":200,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1796435549550,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ✓ src/__db__/master-data-http.db.spec.ts (10 tests) 862ms
+{"level":40,"time":1796435549947,"service":"erp-api","module":"tenancy-lifecycle","tenant_id":"01a243e7-1d9d-7000-8db4-483103a9c982","killed_sessions":0,"msg":"tenant suspended"}
+{"level":40,"time":1796435550322,"service":"erp-api","module":"tenancy-lifecycle","tenant_id":"01a243e7-1fc5-7000-9d81-922885ea2832","killed_sessions":0,"msg":"tenant suspended"}
+{"level":40,"time":1796435550588,"service":"erp-api","module":"files","action":"delete-objects","count":11,"msg":"storage objects deleted (purge)"}
+{"level":40,"time":1796435550630,"service":"erp-api","module":"offboarding-purge","tenant_id":"01a243e7-1d9d-7000-8db4-483103a9c982","tables":6,"rows":6,"storage_objects":11,"audit_rows_anonymized":3,"msg":"tenant purged (deletion certificate written)"}
+{"level":40,"time":1796435550638,"service":"erp-api","module":"offboarding-purge","tenant_id":"01a243e7-1fc5-7000-9d81-922885ea2832","msg":"purge blocked by legal hold (audited)"}
+{"level":40,"time":1796435550921,"service":"erp-api","module":"identity","user_id":"01a243e7-1e37-7000-a902-1dc41e79c428","msg":"authenticated user has no active membership"}
+{"level":40,"time":1796435550929,"service":"erp-api","module":"offboarding-purge","tenant_id":"01a243e7-1fc5-7000-9d81-922885ea2832","msg":"purge blocked by legal hold (audited)"}
+ ✓ src/__db__/offboarding-purge.db.spec.ts (7 tests) 1338ms
+   ✓ Journey H — offboarding end-to-end (the staging drill) > H5: the purge sweep — verification, certificate, anonymization, restore impossible  589ms
+ ✓ src/__db__/payroll/statutory.spec.ts (7 tests) 101ms
+ ✓ src/__db__/notes/rc-11.spec.ts (2 tests) 206ms
+ ✓ src/__db__/notes/inv-024.spec.ts (2 tests) 177ms
+ ✓ src/__db__/notes/pdc-calendar.spec.ts (7 tests) 414ms
+ ✓ src/__db__/notes/spoof.spec.ts (5 tests) 97ms
+ ✓ src/__db__/payroll/pit.spec.ts (6 tests) 26ms
+ ✓ src/__db__/payroll/spoof.spec.ts (5 tests) 24ms
+ ✓ src/__db__/notes/pdc-calendar-perf.db.spec.ts (1 test) 8160ms
+   ✓ PDC calendar volume bound (100k notes, p95 < 30 s) > computePdcCalendar folds 100k notes with p95 < 30 s  4798ms
+
+ Test Files  24 passed (24)
+      Tests  207 passed (207)
+   Start at  01:52:01
+   Duration  39.28s (transform 6.35s, setup 0ms, collect 11.50s, tests 22.56s, environment 0ms, prepare 57ms)
+
+2026-12-05 01:52:40.338 UTC [3451] LOG:  received fast shutdown request
+
+2026-12-05 01:52:40.338 UTC [3451] LOG:  aborting any active transactions
+2026-12-05 01:52:40.338 UTC [3743] FATAL:  terminating connection due to administrator command
+2026-12-05 01:52:40.338 UTC [3737] FATAL:  terminating connection due to administrator command
+2026-12-05 01:52:40.340 UTC [3451] LOG:  background worker "logical replication launcher" (PID 3457) exited with exit code 1
+2026-12-05 01:52:40.343 UTC [3452] LOG:  shutting down
+2026-12-05 01:52:40.343 UTC [3452] LOG:  checkpoint starting: shutdown immediate
+
+(node:3510) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(node:3510) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-12-05 01:52:40.390 UTC [3452] LOG:  checkpoint complete: wrote 8390 buffers (51.2%); 0 WAL file(s) added, 0 removed, 7 recycled; write=0.037 s, sync=0.010 s, total=0.047 s; sync files=3651, longest=0.001 s, average=0.001 s; distance=122766 kB, estimate=122766 kB; lsn=0/8CC2450, redo lsn=0/8CC2450
+
+2026-12-05 01:52:40.404 UTC [3451] LOG:  database system is shut down
+
+VITEST_EXIT=0

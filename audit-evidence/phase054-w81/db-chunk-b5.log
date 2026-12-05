@@ -1,0 +1,133 @@
+
+ RUN  v3.2.7 /home/z/my-project/ERP_Sys_clone/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... 
+ok
+
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/my-project/ERP_Sys_clone/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-05 01:53:40.738 UTC [5170] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-05 01:53:40.739 UTC [5170] LOG:  listening on IPv6 address "::1", port 34277
+2026-12-05 01:53:40.739 UTC [5170] LOG:  listening on IPv4 address "127.0.0.1", port 34277
+
+2026-12-05 01:53:40.739 UTC [5170] LOG:  listening on Unix socket "/tmp/.s.PGSQL.34277"
+
+2026-12-05 01:53:40.740 UTC [5173] LOG:  database system was shut down at 2026-12-05 01:53:40 UTC
+
+2026-12-05 01:53:40.742 UTC [5170] LOG:  database system is ready to accept connections
+
+{"level":30,"time":1796435628335,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a243e8-50b7-7000-b157-ca679a3df81a","country":"SA","msg":"tenant registered via public flow"}
+ ✓ src/__db__/sales/healthcare-claim-lifecycle.spec.ts (10 tests) 1052ms
+2026-12-05 01:53:51.119 UTC [5275] ERROR:  permission denied for table sales_reallocations
+2026-12-05 01:53:51.119 UTC [5275] STATEMENT:  UPDATE sales_reallocations SET reason = 'tamper' WHERE id = $1
+
+ ✓ src/__db__/sales/operations.spec.ts (17 tests) 3791ms
+   ✓ RC-01/RC-03 — AR subledger = AR_CONTROL exact, drift detected > RC-01: 20 randomized AR operations reconcile exactly (OK run)  746ms
+   ✓ CC-03 / INV-021 — 50 parallel posts → 50 unique official numbers > consumes 50 distinct contiguous SAL numbers with no gaps or collisions  2084ms
+2026-12-05 01:53:53.705 UTC [5282] ERROR:  new row for relation "dunning_policies" violates check constraint "ck_dunning_policies_late_fee_shape"
+2026-12-05 01:53:53.705 UTC [5282] STATEMENT:  insert into "dunning_policies" ("id", "created_at", "updated_at", "version", "created_by", "tenant_id", "name", "name_ar", "status", "partner_tier_ids", "is_default", "steps", "late_fee_mode", "late_fee_rate_pct", "late_fee_grace_days", "late_fee_max_amount", "late_fee_source", "note", "note_ar") values ($1, default, default, default, $2, erp.current_tenant_id(), $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15)
+
+ ✓ src/__db__/sales/dunning.db.spec.ts (8 tests) 447ms
+2026-12-05 01:53:54.674 UTC [5282] ERROR:  duplicate key value violates unique constraint "uq_journal_entries_tenant_source_op"
+2026-12-05 01:53:54.674 UTC [5282] STATEMENT:  
+	    INSERT INTO journal_entries (id, tenant_id, entry_no, entry_date, fiscal_period_id, currency_code,
+	                                 exchange_rate, status, source_type, source_id, operation,
+	                                 reversal_of_id, description, description_ar, post_reason, posted_by, book)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3,
+	            $4, $5, $6, 'POSTED',
+	            $7, $8, $9, $10,
+	            $11, $12,
+	            $13, $14, $15)
+	    RETURNING id, entry_no AS "entryNo", entry_date AS "entryDate",
+	  fiscal_period_id AS "fiscalPeriodId", currency_code AS "currencyCode", exchange_rate AS "exchangeRate",
+	  status, source_type AS "sourceType", source_id AS "sourceId", operation,
+	  reversal_of_id AS "reversalOfId", reversed_by_id AS "reversedById",
+	  description, description_ar AS "descriptionAr", post_reason AS "postReason",
+	  posted_at AS "postedAt", posted_by AS "postedBy"
+	  
+
+ ✓ src/__db__/sales/golden.spec.ts (10 tests) 776ms
+ ✓ src/__db__/sales/job-card-posting.spec.ts (5 tests) 439ms
+ ✓ src/__db__/sales/returns.db.spec.ts (5 tests) 703ms
+ ✓ src/__db__/sales/commissions.spec.ts (11 tests) 420ms
+ ✓ src/__db__/sales/job-cards.spec.ts (5 tests) 149ms
+2026-12-05 01:53:56.873 UTC [5312] FATAL:  password authentication failed for user "erp_app"
+2026-12-05 01:53:56.873 UTC [5312] DETAIL:  Password does not match for user "erp_app".
+	Connection matched file "/tmp/erp-api-testdb/pg_hba.conf" line 115: "host    all             all             127.0.0.1/32            password"
+
+stdout | src/__db__/secrets-rotation.db.spec.ts
+[secrets-rotation-drill] timings (ms): {"s01-db-app-credentials":32,"s03-identity-envelope":2,"s11-webhook-signer":1,"s10-certificate-rotation":177}
+
+ ✓ src/__db__/secrets-rotation.db.spec.ts (5 tests) 214ms
+{"level":30,"time":1796435644133,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1796435644232,"service":"erp-api","module":"notifications","channel":"fcm","disabled":true,"msg":"fcm channel DISABLED (FCM_CREDENTIALS unset) — pushes are logged + dropped as ok:false"}
+{"level":30,"time":1796435644802,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a243e8-9131-7000-90d7-a6e6e64abc32","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1796435646156,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ✓ src/__db__/sandbox-isolation.db.spec.ts (7 tests) 2273ms
+   ✓ acceptance 9 — sandbox provisioning & isolation (OA-05) > provisions a time-boxed, quota-capped SANDBOX tenant with the full demo seed  860ms
+ ✓ src/__db__/sales/composites-golden.spec.ts (4 tests) 220ms
+ ✓ src/__db__/support-review-rls-canary.db.spec.ts (2 tests) 192ms
+ ✓ src/__db__/sales/commerce.spec.ts (5 tests) 28ms
+
+ Test Files  13 passed (13)
+      Tests  94 passed (94)
+   Start at  01:53:39
+   Duration  26.84s (transform 6.47s, setup 0ms, collect 11.37s, tests 10.70s, environment 0ms, prepare 69ms)
+
+2026-12-05 01:54:06.694 UTC [5170] LOG:  received fast shutdown request
+2026-12-05 01:54:06.694 UTC [5170] LOG:  aborting any active transactions
+2026-12-05 01:54:06.695 UTC [5170] LOG:  background worker "logical replication launcher" (PID 5176) exited with exit code 1
+2026-12-05 01:54:06.695 UTC [5330] FATAL:  terminating connection due to administrator command
+2026-12-05 01:54:06.698 UTC [5171] LOG:  shutting down
+2026-12-05 01:54:06.698 UTC [5171] LOG:  checkpoint starting: shutdown immediate
+
+(node:5229) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:5229) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-12-05 01:54:06.739 UTC [5171] LOG:  checkpoint complete: wrote 4636 buffers (28.3%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.030 s, sync=0.011 s, total=0.041 s; sync files=3646, longest=0.001 s, average=0.001 s; distance=40288 kB, estimate=40288 kB; lsn=0/3C36B10, redo lsn=0/3C36B10
+
+2026-12-05 01:54:06.749 UTC [5170] LOG:  database system is shut down
+
+VITEST_EXIT=0

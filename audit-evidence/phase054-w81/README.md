@@ -61,3 +61,57 @@ NEXT (step 3 — the completion report + the status flips): the
 ten acceptance criteria CLOSED with the evidence) + the phase doc header flip →
 COMPLETE — DELIVERED + the IMPLEMENTATION_STATUS row + both NEXT_ACTION copies → the
 PHASE-055 handoff. NOT production approval — تسليم لا قبول.
+
+---
+
+# W-81 step 4 — THE FULL DB SWEEP + THE FULL BATTERY at the final head (T-17)
+
+**Delivered 2026-12-05** (the standing order honored: this step pushed at its own
+completion, on the step-3 head `29ea5ca`).
+
+## The step's delivery — the full-suite sweep caught and fixed FOUR LATENT DEFECT CLASSES
+
+The scope-label law (the affected folders per wave) left cross-family pin copies
+unexercised since their waves — the closure's full-suite sweep exists to catch exactly
+this, and it did. **Every catch self-caught, every fix in the same increment, every
+claim site carrying the dated note:**
+
+| The catch | The defect | The fix |
+|---|---|---|
+| **THE IDENTITY-ISOLATION LAG** | The W-67 registry widening (+14 tables to `tables.registry.ts`) updated the generated `a-suite.db.spec` but NOT the PHASE-003 full attack suite's OWN_ROW/seedFixtures/MISMATCHED_INSERT triple — the suite's A-walk crashed at the first unregistered table | The 054 family's fourteen tables ride the full A1–A10 family: the seeding (the 5400000N id block over the standing fixtures — periods c2c2c2c2 · accounts b0b0b0b0 · partners b5b5b5b5 · items babababa · assets fa1a1a1a) + the OWN_ROW pair + the A3 attack shapes — **2,256/2,256 GREEN** |
+| **THE REGISTRY-PIN LAG ×7** | The W-80 registry widening (136 → 141) moved ALL the pin sites it knew but the cross-family DB + unit copies lagged: `depth-reports` (the a1 first-red) · `cmms-reports` (the a2 first-red) · `quality-reviews-hazards` · `industry-018` · `industry-019` · `trade-reports` · `consolidation-contracts` (×2 pins + its local KNOWN_PERMISSIONS catalog missing the +5 keys) | Every pin moved to 141 + the consolidation spec's local catalog carrying the five `tax.*` keys — each claim site carrying the dated W-80 note with the closure-catch disclosure |
+| **THE TENANCY MARKER LAG ×7** | The W-68 0153 template markers (+2 accounts 2155/5970 + 2 purposes — the G-71 pair) updated the template but the tenancy provisioning pins lagged: `tenancy-provisioning` (×5 pins) + `tenancy-http` (×2 pins) | 82 → 84 accounts · 59 → 61 purposes across all seven pins, each with the dated W-68 note |
+| **THE RE-RUN LAW** | The b8 chunk needed three passes (the tenancy pins surface one per run — the assertion order) + the smoke chunk re-run after the isolation fix + the unit battery re-run after the consolidation fix | Every re-run's RED log superseded by the GREEN log at the same path (the wrapper's own stamp the truth); the honest sequence disclosed here |
+
+## The full-suite sweep (every log this folder — the chunking plan `parts.json`, every part's file count verified)
+
+| Part | Files · Tests | Part | Files · Tests |
+|---|---|---|---|
+| chunk-smoke (the isolation pair + migrations) | 3 · 2,275 | chunk-a1…a9 (the accounting/communication/cmms/configuration/files/partners/payroll/purchasing/quality/reporting families) | 159 · 1,210 |
+| chunk-b1…b9 (the sales/sync/tax/treasury/workflow/hr + tenancy families) | 184 · 1,638 | chunk-perf (the performance family + master-data) | 5 · 23 |
+| THE NINE STANDING ISOLATES (soak · fcm · email · cmms · quality · trade · workflow · guarantees · **the NINTH: the tax reminder sweep**) | 9 · 46 | **THE FULL DB SWEEP** | **360 files · 5,192/5,192 GREEN** |
+
+## The step's battery (every log this folder)
+
+| Check | Result | Log |
+|---|---|---|
+| **THE 155-CHAIN FROM ZERO TWICE** | `schema_version=155 · journal=155` → `[check-rls] OK — 400 catalog tables` → `SCRATCH_STOPPED exit=0` (BOTH runs) | `chain-w81-1.log` + `chain-w81-2.log` |
+| **THE FULL UNIT BATTERY (8/8)** | **2,472/2,472 GREEN** (api 99·1,250 · web 69·382 · mobile 27·393 · desktop 16·274 · ui 3·43 · contracts 2·56 · domain-core 6·38 · sync-core 5·36 — the consolidation repair re-proven api-alone: `unit-api-repair.log`) | `unit-battery.log` |
+| typecheck | **clean 8/8** | `typecheck-sweep.log` |
+| lint | **clean 8/8** | `lint-sweep.log` |
+| depcruise | **clean — 2,522 modules · 19,075 dependencies** | `depcruise-sweep.log` |
+| i18n AR/EN parity + mobile | **8,296 = 8,296 · mobile 100%** | `i18n-parity.log` + `mobile-i18n.log` |
+| tokens + manifests | **OK · 13/13 valid** | `mobile-tokens.log` + `manifests.log` |
+| docs:validate | **34/34** | `docs-validate-sweep.log` |
+| id-ledger + the self-test | **0 errors (implemented G 72 · INV 39 · BR 108) · ALL-PROBES OK (14 ✓)** | `id-ledger-sweep.log` + `id-ledger-selftest-sweep.log` |
+| permissions drift | **394 = 394** | `drift-sweep.log` |
+| ROUTE_PERMISSIONS | **1,383 · SESSION_ROUTES 31** | `recount-sweep.log` |
+| history-secrets | **0 violations · 10,707 allowlisted hits (the EIGHT tag anchors walked intact)** | `history-secrets.log` |
+| capabilities | **agree** | `capabilities.log` |
+| the shells + the boundary | **PASS · PASS** | `desktop-shell.log` + `mobile-shell.log` + `boundary-negative.log` |
+| the no-fabricated-rates check | **OK — 63 files · 16,140 lines · zero numeric rate literals** | `no-fabricated-rates-sweep.log` |
+
+NEXT (step 5 — the closure's last step): the archive `ERP_PLATFORM_PHASE054.zip`
+(OA-07 — FLAT, the commit-hash first, additive-only, excluding every standing zip —
+أرشفة الأرشيف ممنوعة) + the tag `phase/054` (DELIVERY, never acceptance). NOT
+production approval — تسليم لا قبول.

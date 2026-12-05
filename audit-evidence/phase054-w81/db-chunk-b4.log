@@ -1,0 +1,177 @@
+
+ RUN  v3.2.7 /home/z/my-project/ERP_Sys_clone/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... 
+ok
+
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/my-project/ERP_Sys_clone/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-05 01:53:18.729 UTC [4848] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-05 01:53:18.729 UTC [4848] LOG:  listening on IPv6 address "::1", port 44783
+2026-12-05 01:53:18.729 UTC [4848] LOG:  listening on IPv4 address "127.0.0.1", port 44783
+
+2026-12-05 01:53:18.730 UTC [4848] LOG:  listening on Unix socket "/tmp/.s.PGSQL.44783"
+
+2026-12-05 01:53:18.731 UTC [4851] LOG:  database system was shut down at 2026-12-05 01:53:18 UTC
+
+2026-12-05 01:53:18.732 UTC [4848] LOG:  database system is ready to accept connections
+
+(node:4907) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/__db__/reporting/industry-017.spec.ts (10 tests) 788ms
+ ✓ src/__db__/reporting/industry-018.spec.ts (11 tests) 502ms
+ ✓ src/__db__/reporting/industry-019.spec.ts (11 tests) 521ms
+ ✓ src/__db__/reporting/payroll-compliance-reports.spec.ts (12 tests) 797ms
+ ✓ src/__db__/reporting/talent-reports.spec.ts (12 tests) 81ms
+ ✓ src/__db__/reporting/manufacturing-reports.spec.ts (9 tests) 358ms
+ ✓ src/__db__/reporting/industry.spec.ts (8 tests) 313ms
+ ✓ src/__db__/reporting/hr-reports.spec.ts (9 tests) 45ms
+ ✓ src/__db__/reporting/wms-reports.spec.ts (9 tests) 259ms
+2026-12-05 01:53:32.282 UTC [4929] ERROR:  division by zero
+2026-12-05 01:53:32.282 UTC [4929] STATEMENT:  SELECT 1/0
+
+2026-12-05 01:53:32.283 UTC [4929] ERROR:  current transaction is aborted, commands ignored until end of transaction block
+2026-12-05 01:53:32.283 UTC [4929] STATEMENT:  
+	    UPDATE report_runs SET
+	      status = 'FAILED',
+	      stage = 'failed',
+	      -- PHASE-013 fix (T-TESTS): a pre-execution failure (FORBIDDEN_AT_RUN)
+	      -- hits a QUEUED row whose started_at is still NULL; the
+	      -- ck_report_runs_finished_requires_started check then rejected the
+	      -- finished_at write, so the typed error never surfaced. Start the
+	      -- attempt at the failure moment when nothing ran before it.
+	      started_at = COALESCE(started_at, now()),
+	      finished_at = now(),
+	      duration_ms = $1,
+	      error_code = $2,
+	      error_detail = $3::jsonb,
+	      artifacts = NULL
+	    WHERE id = $4
+	  
+
+2026-12-05 01:53:32.298 UTC [4929] ERROR:  division by zero
+2026-12-05 01:53:32.298 UTC [4929] STATEMENT:  SELECT 1/0
+
+2026-12-05 01:53:32.299 UTC [4929] ERROR:  current transaction is aborted, commands ignored until end of transaction block
+2026-12-05 01:53:32.299 UTC [4929] STATEMENT:  
+	    UPDATE report_runs SET
+	      status = 'FAILED',
+	      stage = 'failed',
+	      -- PHASE-013 fix (T-TESTS): a pre-execution failure (FORBIDDEN_AT_RUN)
+	      -- hits a QUEUED row whose started_at is still NULL; the
+	      -- ck_report_runs_finished_requires_started check then rejected the
+	      -- finished_at write, so the typed error never surfaced. Start the
+	      -- attempt at the failure moment when nothing ran before it.
+	      started_at = COALESCE(started_at, now()),
+	      finished_at = now(),
+	      duration_ms = $1,
+	      error_code = $2,
+	      error_detail = $3::jsonb,
+	      artifacts = NULL
+	    WHERE id = $4
+	  
+
+ ✓ src/__db__/reporting/runs.spec.ts (7 tests) 138ms
+ ✓ src/__db__/reporting/exports.spec.ts (4 tests) 156ms
+ ✓ src/__db__/reporting/dashboard.db.spec.ts (7 tests) 62ms
+ ✓ src/__db__/reporting/mrp-planning.spec.ts (5 tests) 500ms
+ ✓ src/__db__/reporting/golden.spec.ts (6 tests) 39ms
+2026-12-05 01:53:33.309 UTC [4985] ERROR:  new row violates row-level security policy for table "audit_events"
+2026-12-05 01:53:33.309 UTC [4985] STATEMENT:  INSERT INTO audit_events (id, tenant_id, action, entity_type, entity_id)
+	         VALUES ('aaaaaaaa-3333-4333-8333-333333333333', $1, 'forged.created', 'x', $1)
+
+2026-12-05 01:53:33.322 UTC [4987] ERROR:  permission denied for table audit_events
+2026-12-05 01:53:33.322 UTC [4987] STATEMENT:  DELETE FROM audit_events WHERE id = $1
+
+2026-12-05 01:53:33.336 UTC [4989] ERROR:  permission denied for table audit_events
+2026-12-05 01:53:33.336 UTC [4989] STATEMENT:  UPDATE audit_events SET action = 'hacked' WHERE id = $1
+
+2026-12-05 01:53:33.336 UTC [4989] ERROR:  permission denied for table audit_events
+2026-12-05 01:53:33.336 UTC [4989] STATEMENT:  DELETE FROM audit_events WHERE id = $1
+
+2026-12-05 01:53:33.342 UTC [4990] ERROR:  audit_events are append-only (INV-003 substrate): UPDATE prohibited
+2026-12-05 01:53:33.342 UTC [4990] CONTEXT:  PL/pgSQL function erp.audit_events_guard() line 6 at RAISE
+2026-12-05 01:53:33.342 UTC [4990] STATEMENT:  UPDATE audit_events SET action = 'hacked' WHERE id = $1
+
+2026-12-05 01:53:33.343 UTC [4990] ERROR:  audit_events are append-only (INV-003 substrate): DELETE prohibited
+2026-12-05 01:53:33.343 UTC [4990] CONTEXT:  PL/pgSQL function erp.audit_events_guard() line 6 at RAISE
+2026-12-05 01:53:33.343 UTC [4990] STATEMENT:  DELETE FROM audit_events WHERE id = $1
+
+2026-12-05 01:53:33.362 UTC [4992] ERROR:  insert or update on table "_infra_probe_child" violates foreign key constraint "fk__infra_probe_tenant"
+2026-12-05 01:53:33.362 UTC [4992] DETAIL:  Key (probe_id, tenant_id)=(bbbbbbbb-1111-4111-8111-111111111111, 22222222-2222-2222-2222-222222222222) is not present in table "_infra_probe".
+2026-12-05 01:53:33.362 UTC [4992] STATEMENT:  INSERT INTO _infra_probe_child (id, probe_id, tenant_id)
+	         VALUES ('cccccccc-2222-4222-8222-222222222222', $1, $2)
+
+ ✓ src/__db__/rls-attacks.db.spec.ts (9 tests) 90ms
+ ✓ src/__db__/reporting/outbound-delivery-log.spec.ts (6 tests) 24ms
+ ✓ src/__db__/reporting/einvoicing-log.spec.ts (4 tests) 19ms
+ ✓ src/__db__/reporting/asof.spec.ts (2 tests) 1330ms
+   ✓ as-of freeze (posted_at cutoff) > entries posted AFTER the freeze never leak into the as-of snapshot  1231ms
+ ✓ src/__db__/reporting/render.spec.ts (2 tests) 884ms
+
+ Test Files  19 passed (19)
+      Tests  143 passed (143)
+   Start at  01:53:17
+   Duration  17.86s (transform 3.24s, setup 0ms, collect 5.91s, tests 6.91s, environment 0ms, prepare 68ms)
+
+2026-12-05 01:53:35.687 UTC [4848] LOG:  received fast shutdown request
+
+2026-12-05 01:53:35.687 UTC [4848] LOG:  aborting any active transactions
+2026-12-05 01:53:35.687 UTC [4981] FATAL:  terminating connection due to administrator command
+
+2026-12-05 01:53:35.689 UTC [4979] FATAL:  terminating connection due to administrator command
+2026-12-05 01:53:35.689 UTC [4980] FATAL:  terminating connection due to administrator command
+2026-12-05 01:53:35.691 UTC [4848] LOG:  background worker "logical replication launcher" (PID 4854) exited with exit code 1
+
+2026-12-05 01:53:35.696 UTC [4849] LOG:  shutting down
+2026-12-05 01:53:35.696 UTC [4849] LOG:  checkpoint starting: shutdown immediate
+
+(node:4907) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(node:4907) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-12-05 01:53:35.726 UTC [4849] LOG:  checkpoint complete: wrote 4518 buffers (27.6%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.021 s, sync=0.009 s, total=0.030 s; sync files=3278, longest=0.001 s, average=0.001 s; distance=35375 kB, estimate=35375 kB; lsn=0/376A5F8, redo lsn=0/376A5F8
+
+2026-12-05 01:53:35.734 UTC [4848] LOG:  database system is shut down
+
+VITEST_EXIT=0

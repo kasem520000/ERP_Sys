@@ -1,0 +1,110 @@
+
+ RUN  v3.2.7 /home/z/my-project/ERP_Sys_clone/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... 
+ok
+
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/my-project/ERP_Sys_clone/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-05 01:50:05.892 UTC [2652] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-05 01:50:05.893 UTC [2652] LOG:  listening on IPv6 address "::1", port 39523
+
+2026-12-05 01:50:05.893 UTC [2652] LOG:  listening on IPv4 address "127.0.0.1", port 39523
+
+2026-12-05 01:50:05.893 UTC [2652] LOG:  listening on Unix socket "/tmp/.s.PGSQL.39523"
+
+2026-12-05 01:50:05.894 UTC [2655] LOG:  database system was shut down at 2026-12-05 01:50:05 UTC
+
+2026-12-05 01:50:05.896 UTC [2652] LOG:  database system is ready to accept connections
+
+{"level":30,"time":1796435419970,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1796435420032,"service":"erp-api","module":"notifications","channel":"fcm","disabled":true,"msg":"fcm channel DISABLED (FCM_CREDENTIALS unset) — pushes are logged + dropped as ok:false"}
+{"level":30,"time":1796435420584,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a243e5-2523-7000-966c-35efc7b62ae0","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1796435422034,"service":"erp-api","module":"notifications","template":"registration_welcome","msg":"email delivered"}
+(node:2711) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+stderr | src/__db__/import-toolkit.db.spec.ts > acceptance 6 — BR-066 atomicity (interrupted commit → zero partial state → re-run converges) > a mid-run applier failure rolls everything back; the re-run converges
+[commitAndAwait] the worker rolled back: injected mid-run failure (the atomicity probe)
+
+{"level":30,"time":1796435446270,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ✓ src/__db__/import-toolkit.db.spec.ts (12 tests) 26617ms
+   ✓ acceptance 2 — the seven-kind round-trips (map → dry-run → errors → fix → commit) > COA: dry-run zero-write proof → typed AR+EN errors → fix → commit → accounts verified  1488ms
+   ✓ acceptance 2 — the seven-kind round-trips (map → dry-run → errors → fix → commit) > ACCOUNT_OPENING_BALANCES: balanced-by-nature file check → opening engine post (acceptance 3)  2240ms
+   ✓ acceptance 2 — the seven-kind round-trips (map → dry-run → errors → fix → commit) > FIXED_ASSETS: rows land in the asset register with acquisition fields  1960ms
+   ✓ acceptance 2 — the seven-kind round-trips (map → dry-run → errors → fix → commit) > EMPLOYEES: payroll register rows with bilingual names + bank PII  1882ms
+   ✓ acceptance 2 — the seven-kind round-trips (map → dry-run → errors → fix → commit) > PRICE_LISTS: list-per-code creation + item rows land  2174ms
+   ✓ acceptance 2 — the seven-kind round-trips (map → dry-run → errors → fix → commit) > CONTRACTS: CRM contracts land against the imported partner  1861ms
+   ✓ acceptance 2 — the seven-kind round-trips (map → dry-run → errors → fix → commit) > BUDGETS: the PHASE-028 grid replaces a DRAFT budget whole  1917ms
+   ✓ acceptance 4 — saved mappings reuse (zero re-mapping on the second file) > a mapping created for one COA file applies to a second file of the same shape  3983ms
+   ✓ acceptance 5 — adapter evidence (the documented mappings are the contract) > the QuickBooks trial-balance fixture imports through its documented columns  2154ms
+   ✓ acceptance 5 — adapter evidence (the documented mappings are the contract) > the Odoo chart-of-accounts fixture imports through its documented columns  1851ms
+   ✓ acceptance 6 — BR-066 atomicity (interrupted commit → zero partial state → re-run converges) > a mid-run applier failure rolls everything back; the re-run converges  3980ms
+ ✓ src/__db__/installments/installments-rules.spec.ts (7 tests) 673ms
+ ✓ src/__db__/installments/overdue-job.spec.ts (4 tests) 324ms
+ ✓ src/__db__/installments/spoof.spec.ts (5 tests) 97ms
+
+ Test Files  4 passed (4)
+      Tests  28 passed (28)
+   Start at  01:50:05
+   Duration  42.48s (transform 6.03s, setup 0ms, collect 10.14s, tests 27.71s, environment 0ms, prepare 53ms)
+
+2026-12-05 01:50:47.512 UTC [2652] LOG:  received fast shutdown request
+2026-12-05 01:50:47.512 UTC [2652] LOG:  aborting any active transactions
+
+2026-12-05 01:50:47.512 UTC [2794] FATAL:  terminating connection due to administrator command
+
+2026-12-05 01:50:47.514 UTC [2793] FATAL:  terminating connection due to administrator command
+2026-12-05 01:50:47.521 UTC [2652] LOG:  background worker "logical replication launcher" (PID 2658) exited with exit code 1
+
+(node:2711) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(node:2711) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-12-05 01:50:47.523 UTC [2653] LOG:  shutting down
+2026-12-05 01:50:47.523 UTC [2653] LOG:  checkpoint starting: shutdown immediate
+
+2026-12-05 01:50:47.551 UTC [2653] LOG:  checkpoint complete: wrote 3968 buffers (24.2%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.018 s, sync=0.011 s, total=0.029 s; sync files=3648, longest=0.001 s, average=0.001 s; distance=36832 kB, estimate=36832 kB; lsn=0/38D6898, redo lsn=0/38D6898
+
+2026-12-05 01:50:47.560 UTC [2652] LOG:  database system is shut down
+
+VITEST_EXIT=0
