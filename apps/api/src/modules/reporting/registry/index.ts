@@ -79,6 +79,14 @@ import {
   platformReportRunsContract,
   platformSubscriptionUsageContract,
 } from "./operational/treasury-tax-platform";
+// PHASE-054 (W-80 — T-16, dated 2026-12-05) · the tax-compliance
+// contracts (the registry's tax-compliance folder): the five compliance
+// report contracts over the 0152-seeded keys.
+import { taxProvisionSummaryContract } from "./tax-compliance/provision-summary.contract";
+import { taxWithholdingStatementContract } from "./tax-compliance/withholding-statement.contract";
+import { taxCalendarObligationsContract } from "./tax-compliance/calendar-obligations.contract";
+import { taxMultiYearStatementContract } from "./tax-compliance/multi-year-statement.contract";
+import { taxTransferPricingExtractContract } from "./tax-compliance/transfer-pricing-extract.contract";
 import {
   inventoryExpiryListContract,
   groceryExpiryWriteoffContract,
@@ -324,6 +332,13 @@ export const REPORT_CONTRACTS: readonly ReportContract[] = Object.freeze([
   // §6 tax — PHASE-035 T-06 (audit EVAL-F-6): the documented-but-missing
   // 86th contract, registry 85 → 86.
   taxEInvoicingLogContract,
+  // §6 tax — PHASE-054 (W-80 — T-16, dated 2026-12-05): the compliance
+  // pack's five contracts, registry 136 → 141.
+  taxProvisionSummaryContract,
+  taxWithholdingStatementContract,
+  taxCalendarObligationsContract,
+  taxMultiYearStatementContract,
+  taxTransferPricingExtractContract,
   // §7 platform
   platformAuditTrailContract,
   platformUserActivityContract,

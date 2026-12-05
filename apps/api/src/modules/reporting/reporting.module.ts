@@ -165,6 +165,17 @@ const KNOWN_PERMISSION_KEYS: ReadonlySet<string> = new Set([
   "treasury.forecasts.manage",
   "treasury.position.view",
   "treasury.guarantees.manage",
+  // PHASE-054 (0152 §1 seed, matrix §3.7 — W-80, T-16, dated
+  // 2026-12-05): the tax-compliance report keys (the same §12
+  // module-register convention — the contracts ride the modules' own
+  // keys the routes ride: provision-summary + multi-year-statement on
+  // tax.provisions.view, withholding-statement on tax.withholding.manage,
+  // calendar-obligations on tax.calendar.view, transfer-pricing-extract
+  // on tax.transfer_pricing.view).
+  "tax.provisions.view",
+  "tax.withholding.manage",
+  "tax.calendar.view",
+  "tax.transfer_pricing.view",
   // PHASE-027 (0038 seed): the notes/installments report keys
   "notes.notes.view",
   "installments.plans.view",

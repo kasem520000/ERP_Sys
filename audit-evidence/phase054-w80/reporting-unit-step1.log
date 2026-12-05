@@ -1,0 +1,13 @@
+
+ RUN  v3.2.7 /home/z/my-project/ERP_Sys_clone/apps/api
+
+ ✓ src/modules/reporting/__tests__/reporting-unit.spec.ts (42 tests) 84ms
+ ✓ src/modules/reporting/__tests__/contracting-print-templates.spec.ts (6 tests) 25ms
+ ✓ src/modules/reporting/__tests__/report-pack-wiring.spec.ts (5 tests) 6ms
+ ✓ src/modules/reporting/__tests__/print-templates.spec.ts (8 tests) 10ms
+
+ Test Files  4 passed (4)
+      Tests  61 passed (61)
+   Start at  00:37:39
+   Duration  6.40s (transform 2.44s, setup 0ms, collect 5.60s, tests 124ms, environment 1ms, prepare 209ms)
+
