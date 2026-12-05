@@ -7257,6 +7257,26 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/platform/api-keys/:id/scopes",
     permission: "api.scopes.manage",
   },
+  // PHASE-055 (W-85 — T-05, D-10, dated 2026-12-05): the allowlist editor
+  // + the usage panel — the per-key management family (the exact-match
+  // law: the empty list = allow-all, CIDR deliberately not shipped; the
+  // counters' DATA-SLOT read the console renders verbatim).
+  // ROUTE_PERMISSIONS 1,388 → 1,391.
+  {
+    method: "GET",
+    path: "/api/v1/platform/api-keys/:id/allowlist",
+    permission: "api.allowlists.manage",
+  },
+  {
+    method: "PUT",
+    path: "/api/v1/platform/api-keys/:id/allowlist",
+    permission: "api.allowlists.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/platform/api-keys/:id/usage",
+    permission: "api.usage.view",
+  },
 ];
 
 /**

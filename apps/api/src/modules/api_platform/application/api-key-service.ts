@@ -5,6 +5,8 @@ import { Inject, Injectable } from "@nestjs/common";
 import { AuditService } from "../../audit/api/audit";
 import type { TenantDb } from "../../../infra/db/client";
 import { withTenant } from "../../../infra/db/tenant-context";
+import { readEffectiveSetting } from "../../../infra/settings/setting-reader";
+import { parseSettingValue } from "../../configuration/domain/settings-schema";
 import {
   ApiKeyExpiredError,
   ApiKeyInvalidError,
@@ -16,6 +18,7 @@ import {
   ApiScopePrivilegeFloorError,
   ApiScopeUnknownError,
 } from "../domain/api-platform-errors";
+import { type RateLimitWindows, tierWindowsOf } from "./api-rate-limiter";
 import * as store from "../infrastructure/api-key.store";
 
 /**
@@ -281,5 +284,83 @@ export class ApiKeyService {
       throw new ApiKeyExpiredError(resolved.id, resolved.expiresAt);
     }
     return resolved;
+  }
+
+  /**
+   * PHASE-055 (W-85 — T-05): THE ALLOWLIST READ — the per-key exact-IP
+   * entries verbatim (the empty list = allow-all — the exact-match law's
+   * own shape, never a null-vs-empty distinction at the surface).
+   */
+  async getAllowlist(tenantId: string, keyId: string): Promise<readonly string[]> {
+    return withTenant(tenantId, (tx) => store.listAllowlistIps(tx, keyId));
+  }
+
+  /**
+   * PHASE-055 (W-85 — T-05): THE ALLOWLIST REPLACEMENT (PUT — the whole
+   * list in ONE transaction, the before/after pair audited): the entries
+   * are exact IP literals (validated at the controller's zod floor —
+   * IPv4/IPv6, CIDR deliberately NOT shipped — the exact-match law). An
+   * unknown key refuses typed (A7 parity: unknown-vs-foreign render
+   * identically).
+   */
+  async replaceAllowlist(
+    actorId: string | null,
+    tenantId: string,
+    keyId: string,
+    ips: readonly string[],
+  ): Promise<readonly string[]> {
+    return withTenant(tenantId, async (tx) => {
+      const current = await store.findKeyById(keyId);
+      if (current === undefined) {
+        throw new ApiKeyNotFoundError(keyId);
+      }
+      const before = await store.listAllowlistIps(tx, keyId);
+      await store.replaceAllowlist(tx, keyId, ips);
+      await this.audit.record({
+        action: "api_key.allowlist_replaced",
+        entityType: "api_key",
+        entityId: keyId,
+        actorId: actorId ?? undefined,
+        before: { ips: before },
+        after: { ips },
+      });
+      return store.listAllowlistIps(tx, keyId);
+    });
+  }
+
+  /**
+   * PHASE-055 (W-85 — T-05): THE USAGE READ — the recent windows'
+   * counters VERBATIM (the DATA-SLOT law: the very rows the limiter
+   * bumps — zero client-side recomputation) + the key's tier and the
+   * tier's effective window pair (settings-plane product data read
+   * through the same merge the limiter reads — the console renders the
+   * tier consumption against the same numbers the enforcement used).
+   */
+  async getUsage(
+    tenantId: string,
+    keyId: string,
+  ): Promise<{
+    keyId: string;
+    tier: store.ApiKeyRow["rateLimitTier"];
+    limits: { perMinute: number; perHour: number };
+    windows: readonly store.UsageWindowRow[];
+  }> {
+    return withTenant(tenantId, async () => {
+      const current = await store.findKeyById(keyId);
+      if (current === undefined) {
+        throw new ApiKeyNotFoundError(keyId);
+      }
+      const windows = parseSettingValue(
+        "api.rate_limit_windows",
+        await readEffectiveSetting("api.rate_limit_windows"),
+      ) as RateLimitWindows;
+      const tier = tierWindowsOf(windows, current.rateLimitTier);
+      return {
+        keyId,
+        tier: current.rateLimitTier,
+        limits: { perMinute: tier.perMinute, perHour: tier.perHour },
+        windows: await store.listUsageWindows(keyId),
+      };
+    });
   }
 }

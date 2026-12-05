@@ -37,6 +37,19 @@ const rotateSchema = z.object({
   expiresAt: z.string().datetime().nullable().optional(),
 });
 
+/**
+ * PHASE-055 (W-85 — T-05, the exact-match law): the allowlist PUT's input
+ * floor — exact IP literals ONLY (IPv4 or IPv6; zod's own ip validation —
+ * CIDR deliberately NOT shipped, never a silent parse). The 100-entry cap
+ * is the editor's input-shape floor (an editor list, never a product
+ * quota — the DB itself carries no cap).
+ */
+const allowlistSchema = z.object({
+  // The exact IP literals — IPv4 or IPv6 (zod's own format pair; CIDR
+  // deliberately not shipped — the exact-match law, never a silent parse).
+  ips: z.array(z.union([z.ipv4(), z.ipv6()])).max(100),
+});
+
 /** The active-tenant-narrowed session (the UnauthenticatedError floor for
  * the anonymous + the tenant-less shapes — same as the module twins). */
 function sessionOf(request: Request): SessionContext & { activeTenantId: string } {
@@ -139,5 +152,41 @@ export class ApiKeysController {
     const identity = sessionOf(request);
     await this.keys.revoke(identity.userId, identity.activeTenantId, id);
     return envelope({ revoked: id });
+  }
+
+  // PHASE-055 (W-85 — T-05, D-10): the allowlist editor + the usage panel —
+  // the per-key management family (the exact-match law + the counters'
+  // DATA-SLOT read).
+
+  @Get(":id/allowlist")
+  @RequirePermissions("api.allowlists.manage")
+  async getAllowlist(@Req() request: Request, @Param("id") id: string): Promise<unknown> {
+    const identity = sessionOf(request);
+    return envelope({ keyId: id, ips: await this.keys.getAllowlist(identity.activeTenantId, id) });
+  }
+
+  @Put(":id/allowlist")
+  @RequirePermissions("api.allowlists.manage")
+  async replaceAllowlist(
+    @Req() request: Request,
+    @Param("id") id: string,
+    @Body() body: unknown,
+  ): Promise<unknown> {
+    const identity = sessionOf(request);
+    const input = allowlistSchema.parse(body);
+    const ips = await this.keys.replaceAllowlist(
+      identity.userId,
+      identity.activeTenantId,
+      id,
+      input.ips,
+    );
+    return envelope({ keyId: id, ips });
+  }
+
+  @Get(":id/usage")
+  @RequirePermissions("api.usage.view")
+  async getUsage(@Req() request: Request, @Param("id") id: string): Promise<unknown> {
+    const identity = sessionOf(request);
+    return envelope(await this.keys.getUsage(identity.activeTenantId, id));
   }
 }

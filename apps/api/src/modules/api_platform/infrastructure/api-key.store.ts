@@ -213,3 +213,84 @@ export async function updateScopes(id: string, scopes: readonly string[]): Promi
     WHERE "id" = ${id}
   `);
 }
+
+/** PHASE-055 (W-85 — T-05): the per-key allowlist entries (the
+ * exact-match law's own read — the empty list = allow-all; a non-empty
+ * list requires the source IP to match one entry EXACTLY). */
+export async function listAllowlistIps(tx: TenantDb, keyId: string): Promise<readonly string[]> {
+  const rows = await tx.execute<{ ip_address: string }>(
+    sql`SELECT "ip_address" FROM "api_ip_allowlists" WHERE "api_key_id" = ${keyId}
+      ORDER BY "created_at", "ip_address"`,
+  );
+  return rows.rows.map((row) => row.ip_address);
+}
+
+/** PHASE-055 (W-85 — T-05): the allowlist replacement (PUT — the whole
+ * list in ONE transaction: delete-then-insert inside the caller's UoW;
+ * audited by the service with the before/after pair). */
+export async function replaceAllowlist(
+  tx: TenantDb,
+  keyId: string,
+  ips: readonly string[],
+): Promise<void> {
+  await tx.execute(sql`DELETE FROM "api_ip_allowlists" WHERE "api_key_id" = ${keyId}`);
+  if (ips.length === 0) {
+    return;
+  }
+  const rows = sql.join(
+    ips.map(
+      (ip) => sql`(${generateUuidV7()}, ${requireTenantContext().tenantId}, ${keyId}, ${ip})`,
+    ),
+    sql`, `,
+  );
+  await tx.execute(sql`
+    INSERT INTO "api_ip_allowlists" ("id", "tenant_id", "api_key_id", "ip_address")
+    VALUES ${rows}
+  `);
+}
+
+/** PHASE-055 (W-85 — T-05, IN-20): the sliding-window bump — ONE atomic
+ * upsert-increment returning the new count (the limiter's own read; the
+ * usage surfaces read the same rows verbatim — the DATA-SLOT law). The
+ * refused calls bump too: the counters reflect the CALLS, never only the
+ * successes (the 429 arm's own count). */
+export async function bumpUsageCounter(
+  tx: TenantDb,
+  keyId: string,
+  windowStart: string,
+  windowSeconds: number,
+): Promise<number> {
+  const rows = await tx.execute<{ call_count: number }>(sql`
+    INSERT INTO "api_usage_counters" ("id", "tenant_id", "api_key_id",
+      "window_start", "window_seconds", "call_count")
+    VALUES (${generateUuidV7()}, ${requireTenantContext().tenantId}, ${keyId},
+      ${windowStart}, ${windowSeconds}, 1)
+    ON CONFLICT ("api_key_id", "window_start", "window_seconds")
+    DO UPDATE SET "call_count" = "api_usage_counters"."call_count" + 1,
+      "updated_at" = now()
+    RETURNING "call_count"
+  `);
+  return rows.rows[0]?.call_count ?? 1;
+}
+
+/** PHASE-055 (W-85 — T-05): the usage surfaces' own read — the recent
+ * windows' counters VERBATIM (zero client-side recomputation — the
+ * DATA-SLOT law; the usage route + the W-93 report contract both read
+ * these rows, never a parallel aggregate). */
+export type UsageWindowRow = {
+  readonly windowStart: string;
+  readonly windowSeconds: number;
+  readonly callCount: number;
+};
+
+export async function listUsageWindows(keyId: string): Promise<readonly UsageWindowRow[]> {
+  const rows = await tenantTx().execute<UsageWindowRow>(sql`
+    SELECT window_start AS "windowStart", window_seconds AS "windowSeconds",
+      call_count AS "callCount"
+    FROM "api_usage_counters"
+    WHERE "api_key_id" = ${keyId}
+    ORDER BY "window_start" DESC, "window_seconds"
+    LIMIT 120
+  `);
+  return rows.rows;
+}

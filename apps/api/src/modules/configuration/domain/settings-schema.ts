@@ -34,6 +34,43 @@ export interface SettingDefinition {
 }
 
 export const SETTINGS_REGISTRY: Readonly<Record<string, SettingDefinition>> = Object.freeze({
+  // PHASE-055 (W-85 — T-05, D-10, dated 2026-12-05): THE API RATE-LIMIT
+  // WINDOWS — the plan-tiered per-key windows, SETTINGS-PLANE PRODUCT
+  // DATA (never scattered literals; the tenant-tunable plane — the write
+  // path validates through this very schema, and the limiter's own read
+  // re-validates through parseSettingValue: FAIL-CLOSED on a malformed
+  // stored row, the typed refusal — never an unbounded pass). The
+  // per-minute window is the primary limiter (the 429's Retry-After
+  // carries the seconds to its reset); the per-hour window is the
+  // sustained-usage bound. The documented defaults — STARTER 60/min +
+  // 1,000/hour · BUSINESS 300/min + 5,000/hour · ENTERPRISE 1,200/min +
+  // 20,000/hour — are declared product decisions (not tax rates: the
+  // no-fabricated-rates law is the TAX plane's own, D-05 — these are the
+  // platform's own quotas).
+  "api.rate_limit_windows": Object.freeze({
+    key: "api.rate_limit_windows",
+    schema: z.object({
+      STARTER: z.object({
+        perMinute: z.number().int().min(1).max(1_000_000),
+        perHour: z.number().int().min(1).max(10_000_000),
+      }),
+      BUSINESS: z.object({
+        perMinute: z.number().int().min(1).max(1_000_000),
+        perHour: z.number().int().min(1).max(10_000_000),
+      }),
+      ENTERPRISE: z.object({
+        perMinute: z.number().int().min(1).max(1_000_000),
+        perHour: z.number().int().min(1).max(10_000_000),
+      }),
+    }),
+    default: {
+      STARTER: { perMinute: 60, perHour: 1_000 },
+      BUSINESS: { perMinute: 300, perHour: 5_000 },
+      ENTERPRISE: { perMinute: 1_200, perHour: 20_000 },
+    },
+    description:
+      "PHASE-055 (W-85, T-05/D-10): the per-key rate-limit windows by tier — the sliding-window counters' limits (the minute/hour pair; the 429's Retry-After carries the seconds to the minute window's reset; the usage surfaces render the same rows verbatim — the DATA-SLOT law).",
+  }),
   "general.default_locale": Object.freeze({
     key: "general.default_locale",
     schema: z.enum(["ar", "en"]),

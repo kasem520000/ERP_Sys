@@ -49,6 +49,8 @@ import {
   ApiKeyNotFoundError,
   ApiKeyRouteNotPublicError,
   ApiKeyRotationPairError,
+  ApiKeyRateLimitedError,
+  ApiKeyIpNotAllowedError,
 } from "../../modules/api_platform/domain/api-platform-errors";
 import { InvalidAuditEventError } from "../../modules/audit/api/audit";
 import { WeakPasswordError } from "../../modules/identity/domain/password-policy";
@@ -1188,6 +1190,11 @@ function domainStatus(error: DomainError): number {
   // public eligibility (404, A7 parity), the rotation-pair conflict (409);
   // the validation floors (the scope shape, the name) fall to the 422
   // default.
+  // PHASE-055 (W-85 — T-05, D-10): the per-key floors — the exact-match
+  // allowlist refusal joins the 403 family (a credential-plane
+  // authorization refusal, the scope floor's own class); the rate-limit
+  // floor rides the 429 family with the window-reset Retry-After header
+  // (retryAfterOf below).
   if (
     error instanceof ApiKeyRequiredError ||
     error instanceof ApiKeyInvalidError
@@ -1198,6 +1205,7 @@ function domainStatus(error: DomainError): number {
     error instanceof ApiKeyRevokedError ||
     error instanceof ApiKeyExpiredError ||
     error instanceof ApiKeyScopeRequiredError ||
+    error instanceof ApiKeyIpNotAllowedError ||
     error instanceof ApiScopePrivilegeFloorError
   ) {
     return HttpStatus.FORBIDDEN;
@@ -1210,6 +1218,9 @@ function domainStatus(error: DomainError): number {
   }
   if (error instanceof ApiKeyRotationPairError) {
     return HttpStatus.CONFLICT;
+  }
+  if (error instanceof ApiKeyRateLimitedError) {
+    return HttpStatus.TOO_MANY_REQUESTS;
   }
   // Posting-engine taxonomy (POSTING_ENGINE §3; ERROR_MODEL §2): stable
   // codes with their documented statuses.
@@ -1842,6 +1853,13 @@ function retryAfterOf(error: DomainError): number | undefined {
   }
   if (error instanceof AccountLockedError) {
     return error.retryAfterSeconds; // header only — body stays uniform (§5.2)
+  }
+  // PHASE-055 (W-85 — T-05, D-10): the per-key rate-limit floor — the
+  // window-reset semantics (the seconds to the CURRENT bucket's end, never
+  // below 1 — the RATE_LIMITED precedent's own arithmetic, computed at
+  // the limiter).
+  if (error instanceof ApiKeyRateLimitedError) {
+    return error.retryAfterSeconds;
   }
   return undefined;
 }

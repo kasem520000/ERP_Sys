@@ -56,6 +56,37 @@ export class ApiKeyScopeRequiredError extends DomainError {
   }
 }
 
+/** PHASE-055 (W-85 — T-05, D-10): the rate-limit floor — the 429 typed
+ * envelope with the window-reset semantics: the retryAfterSeconds carried
+ * in the details AND as the property (the Retry-After header rides the
+ * error filter's retryAfterOf mapping — the RATE_LIMITED precedent). */
+export class ApiKeyRateLimitedError extends DomainError {
+  constructor(
+    readonly keyId: string,
+    readonly retryAfterSeconds: number,
+  ) {
+    super(
+      "API_KEY_RATE_LIMITED",
+      `the presented api key exceeded its rate-limit window — retry after ${retryAfterSeconds} seconds`,
+      { keyId, retryAfterSeconds },
+    );
+  }
+}
+
+/** PHASE-055 (W-85 — T-05, D-10 — the exact-match law): the IP allowlist
+ * floor — the empty list = allow-all; a non-empty list requires the
+ * source IP to match one entry EXACTLY (CIDR deliberately not shipped —
+ * the exact-match law, never a silent parse). */
+export class ApiKeyIpNotAllowedError extends DomainError {
+  constructor(keyId: string) {
+    super(
+      "API_KEY_IP_NOT_ALLOWED",
+      "the request's source address is not on the presented key's ip allowlist",
+      { keyId },
+    );
+  }
+}
+
 export class ApiKeyRevokedError extends DomainError {
   constructor(id: string) {
     super("API_KEY_REVOKED", `api key ${id} is revoked — the credential is refused`, { id });

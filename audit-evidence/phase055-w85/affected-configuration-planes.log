@@ -1,0 +1,147 @@
+
+ RUN  v3.2.7 /home/z/my-project/ERP_Sys_clone/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... ok
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/my-project/ERP_Sys_clone/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-05 04:36:24.089 UTC [6939] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-05 04:36:24.090 UTC [6939] LOG:  listening on IPv6 address "::1", port 37305
+2026-12-05 04:36:24.090 UTC [6939] LOG:  listening on IPv4 address "127.0.0.1", port 37305
+
+2026-12-05 04:36:24.090 UTC [6939] LOG:  listening on Unix socket "/tmp/.s.PGSQL.37305"
+
+2026-12-05 04:36:24.091 UTC [6942] LOG:  database system was shut down at 2026-12-05 04:36:24 UTC
+
+2026-12-05 04:36:24.093 UTC [6939] LOG:  database system is ready to accept connections
+
+{"level":30,"time":1796445391022,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2447d-47fa-7000-8342-da6c7299de70","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1796445391424,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2447d-4976-7000-9b98-8bbe63af804f","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1796445391667,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2447d-4ae6-7000-ba81-db3b91858f80","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1796445392115,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2447d-4cac-7000-b04b-e7885cd98b06","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1796445392524,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2447d-4e4c-7000-8bc9-f6de82adec19","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1796445392751,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2447d-4f25-7000-bc31-d4bc80d40e3d","country":"SA","msg":"tenant registered via public flow"}
+(node:6998) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/__db__/configuration/templates-030.spec.ts (8 tests) 2797ms
+{"level":30,"time":1796445393624,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2447d-5298-7000-b1c3-ae92684fca12","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1796445393835,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2447d-5367-7000-abeb-5bdccc1ab2a1","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1796445394189,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2447d-54c9-7000-98b0-6ab80c09c28b","country":"SA","msg":"tenant registered via public flow"}
+ ✓ src/__db__/configuration/templates-031.spec.ts (7 tests) 1283ms
+{"level":30,"time":1796445394934,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2447d-57c0-7000-86b5-f25f4c41ae54","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1796445395126,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2447d-587f-7000-b5e4-13561d2b00aa","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1796445395637,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2447d-5a7a-7000-8fc4-178106b653cc","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1796445395846,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2447d-5b49-7000-80c0-7e52db900fa4","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1796445396138,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2447d-5c71-7000-b6dd-ff6dc5994927","country":"SA","msg":"tenant registered via public flow"}
+ ✓ src/__db__/configuration/templates-018.spec.ts (7 tests) 1647ms
+{"level":30,"time":1796445396593,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2447d-5e3b-7000-81c8-40ebbd7ec685","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1796445396785,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2447d-5efa-7000-8111-07ff3b1560f8","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1796445397104,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2447d-603b-7000-aa06-c08331d11ae8","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1796445397303,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2447d-6100-7000-abc9-c8ae86043dde","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1796445397524,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2447d-61df-7000-9710-64e0e5bc12a2","country":"SA","msg":"tenant registered via public flow"}
+ ✓ src/__db__/configuration/templates-019.spec.ts (7 tests) 1354ms
+{"level":30,"time":1796445397969,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2447d-6390-7000-83f5-9d3fc48edb33","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1796445398158,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2447d-6458-7000-958d-37d92d1597ef","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1796445398347,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2447d-6515-7000-b78a-59aab94591a6","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1796445398687,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2447d-664a-7000-a3aa-769d7a970020","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1796445398905,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2447d-6732-7000-81f5-1dd2d61e9f9b","country":"SA","msg":"tenant registered via public flow"}
+ ✓ src/__db__/configuration/templates-017.spec.ts (6 tests) 1329ms
+2026-12-05 04:36:39.204 UTC [7023] ERROR:  new row for relation "custom_field_values" violates check constraint "ck_custom_field_values_one_typed_value"
+2026-12-05 04:36:39.204 UTC [7023] STATEMENT:  
+	          INSERT INTO custom_field_values
+	            (id, tenant_id, entity_type, entity_id, field_id, value_text, value_boolean)
+	          VALUES ($1, erp.current_tenant_id(), 'partners', $2,
+	                  $3, 'text', true)
+	        
+
+2026-12-05 04:36:39.208 UTC [7023] ERROR:  new row for relation "custom_field_values" violates check constraint "ck_custom_field_values_multiselect_shape"
+2026-12-05 04:36:39.208 UTC [7023] STATEMENT:  
+	          INSERT INTO custom_field_values
+	            (id, tenant_id, entity_type, entity_id, field_id, value_json)
+	          VALUES ($1, erp.current_tenant_id(), 'partners', $2,
+	                  $3, '{"not":"an array"}'::jsonb)
+	        
+
+ ✓ src/__db__/configuration/custom-fields.db.spec.ts (14 tests) 97ms
+{"level":30,"time":1796445399484,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2447d-6961-7000-9d0d-5fcd257e5f7f","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1796445399685,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2447d-6a46-7000-9b69-e0edbd5d7f66","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1796445399880,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2447d-6b10-7000-b751-c82129d870aa","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1796445400202,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2447d-6c4d-7000-ac25-230d6ece938d","country":"SA","msg":"tenant registered via public flow"}
+ ✓ src/__db__/configuration/template-apply.spec.ts (6 tests) 1133ms
+   ✓ template-apply — golden onboarding fixtures (README §8 #3) > apply on a tenant WITH existing data changes NOTHING existing (R3/INV-022)  363ms
+{"level":30,"time":1796445400606,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2447d-6de1-7000-ab6f-01bd0b0ea007","country":"SA","msg":"tenant registered via public flow"}
+ ✓ src/__db__/configuration/template-switch.spec.ts (7 tests) 508ms
+{"level":30,"time":1796445401127,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2447d-6ff0-7000-bd0f-5e9b7160aabd","country":"SA","msg":"tenant registered via public flow"}
+ ✓ src/__db__/configuration/engine.db.spec.ts (5 tests) 275ms
+{"level":30,"time":1796445401464,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2447d-7132-7000-8c58-4b2eb115a7e3","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1796445401703,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2447d-7218-7000-9041-2a1e02d10b1c","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1796445401902,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2447d-72f8-7000-88b9-ab6033e1bd5a","country":"SA","msg":"tenant registered via public flow"}
+ ✓ src/__db__/configuration/degraded-entitlement.spec.ts (3 tests) 863ms
+{"level":30,"time":1796445402277,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2447d-7470-7000-af8c-176219840939","country":"SA","msg":"tenant registered via public flow"}
+ ✓ src/__db__/configuration/dependency-closure.spec.ts (3 tests) 226ms
+
+ Test Files  11 passed (11)
+      Tests  73 passed (73)
+   Start at  04:36:23
+   Duration  19.08s (transform 1.55s, setup 0ms, collect 2.74s, tests 11.51s, environment 0ms, prepare 57ms)
+
+2026-12-05 04:36:42.319 UTC [6939] LOG:  received fast shutdown request
+
+2026-12-05 04:36:42.319 UTC [6939] LOG:  aborting any active transactions
+2026-12-05 04:36:42.319 UTC [7042] FATAL:  terminating connection due to administrator command
+2026-12-05 04:36:42.319 UTC [7041] FATAL:  terminating connection due to administrator command
+2026-12-05 04:36:42.320 UTC [7028] FATAL:  terminating connection due to administrator command
+2026-12-05 04:36:42.322 UTC [6939] LOG:  background worker "logical replication launcher" (PID 6945) exited with exit code 1
+
+2026-12-05 04:36:42.323 UTC [7023] FATAL:  terminating connection due to administrator command
+
+2026-12-05 04:36:42.330 UTC [6940] LOG:  shutting down
+2026-12-05 04:36:42.330 UTC [6940] LOG:  checkpoint starting: shutdown immediate
+
+(node:6998) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(node:6998) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-12-05 04:36:42.365 UTC [6940] LOG:  checkpoint complete: wrote 4380 buffers (26.7%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.026 s, sync=0.009 s, total=0.035 s; sync files=3308, longest=0.001 s, average=0.001 s; distance=44103 kB, estimate=44103 kB; lsn=0/3FF0790, redo lsn=0/3FF0790
+
+2026-12-05 04:36:42.373 UTC [6939] LOG:  database system is shut down
+

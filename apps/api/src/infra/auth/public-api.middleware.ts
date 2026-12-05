@@ -3,6 +3,7 @@ import type { NextFunction, Request, Response } from "express";
 
 import { setIdentity } from "../context/session-context";
 import { findPublicRoute } from "../../modules/api_platform/application/public-route-table";
+import { clientIpOf, enforceKeyFloors } from "../../modules/api_platform/application/api-rate-limiter";
 import { ApiKeyService } from "../../modules/api_platform/application/api-key-service";
 import {
   ApiKeyRequiredError,
@@ -22,20 +23,27 @@ import {
  *    projection (W-83's resolveActive face) — the typed refusals
  *    (API_KEY_INVALID generic / API_KEY_REVOKED / API_KEY_EXPIRED) ride
  *    the standing ERROR_MODEL filter.
- * 3. THE SYNTHETIC KEY-PRINCIPAL on the SAME SessionContext shape (D-08):
+ * 3. PHASE-055 (W-85 — T-05, D-10): THE PER-KEY FLOORS — the IP
+ *    allowlist's exact-match law + the plan-tiered sliding-window rate
+ *    limits (the 429 typed envelope with the window-reset Retry-After)
+ *    + the throttled `last_used` touch, all in ONE short tenant UoW
+ *    BEFORE the route/scope checks (the guard's own step, never
+ *    controller logic — a flooding key gets its 429s even on unknown
+ *    routes; the counters reflect the CALLS, refused ones included).
+ * 4. THE SYNTHETIC KEY-PRINCIPAL on the SAME SessionContext shape (D-08):
  *    activeTenantId = the key's tenant (the tenant resolved FROM the key —
  *    never a client claim), permissions = the key's scope set (the
  *    PermissionsGuard's lazy resolution never runs for a key principal —
  *    the scopes ARE the permission set), userId = the key's id (the audit
  *    trails on the public plane carry the KEY, never a user).
- * 4. THE SCOPE PRE-CHECK (the typed floor, acceptance #2's arm): the
+ * 5. THE SCOPE PRE-CHECK (the typed floor, acceptance #2's arm): the
  *    rewritten path's registry row must exist in the public mirror table
  *    (the D-09 eligibility filter — else typed API_KEY_ROUTE_NOT_PUBLIC)
  *    AND the row's permission must be in the key's scope set — else typed
  *    API_KEY_SCOPE_REQUIRED with the missing scope named. The standing
  *    PermissionsGuard is the second floor behind this one (defense in
  *    depth — it re-enforces the same permission from the identity's set).
- * 5. THE URL REWRITE: `/api/public/v1/...` → `/api/v1/...` — the SAME
+ * 6. THE URL REWRITE: `/api/public/v1/...` → `/api/v1/...` — the SAME
  *    handlers (the ordinary controller stack: the envelope, the
  *    idempotency law, the ERROR_MODEL filter, the RLS-tenant GUC through
  *    the services' own withTenant).
@@ -60,6 +68,13 @@ export class PublicApiMiddleware implements NestMiddleware {
       throw new ApiKeyRequiredError();
     }
     const resolved = await this.keys.resolveActive(rawKey);
+    // PHASE-055 (W-85 — T-05, D-10): the per-key floors BEFORE the
+    // route/scope checks — the allowlist's exact-match law, the
+    // plan-tiered sliding windows (the 429 + the Retry-After), the
+    // throttled `last_used`. The floors run inside the resolution's own
+    // tenant UoW (RLS on every tenant-owned touch) and commit before the
+    // controller (the refused calls' counter bumps persist).
+    await enforceKeyFloors(resolved, clientIpOf(request));
     const publicPath = url;
     const rule = findPublicRoute(request.method, publicPath);
     if (rule === undefined) {
