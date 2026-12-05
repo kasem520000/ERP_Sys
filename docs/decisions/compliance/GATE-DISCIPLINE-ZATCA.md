@@ -77,5 +77,16 @@ that claim is exactly this record plus the refusal pack's live state.
   ([../../tax/GCC_EINVOICING_READINESS.md](../../tax/GCC_EINVOICING_READINESS.md) tracks
   the jurisdiction matrix).
 
+**PHASE-054's delivery record (W-77, dated 2026-12-04 — the discipline HONORED, the
+gates UNCHANGED):** the clearance/reporting integration shipped as the GATED PIPELINE
+— the UBL 2.1 generation + the XAdES-EPES signing + the CSID lifecycle + the
+`zatca_submissions` pipeline with the hardened PIH/ICV counters are REAL and
+exercised through the fake-zatca harness (the same transport seam with the flag
+flipped), while the production client (the declared-unverified stub transport)
+REFUSES every live call with the explicit `ZATCA_REGIME_UNVERIFIED` error naming
+GATE-1…GATE-4 — zero residue (no row, no artifact, no counter consumed). The gates
+stand NOT_VERIFIED exactly as recorded; the submission claim stays unmade; the
+`GATE-DISCIPLINE-ZATCA` law held through the phase that could have broken it.
+
 **Rule of thumb:** *compute freely, claim nothing.* The gates gate claims, not
 arithmetic.

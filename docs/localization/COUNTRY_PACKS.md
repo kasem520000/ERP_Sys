@@ -200,7 +200,7 @@ AUTHOR (research + compliance file)
 
 | Module | Reads | Effect |
 |--------|-------|--------|
-| `tax` | `vat_status`, `tax_rates[]`, verification flags | Applicability gate, rate resolution at document date, `NOT_SUBJECT` path for NO_VAT |
+| `tax` | `vat_status`, `tax_rates[]`, verification flags | Applicability gate, rate resolution at document date, `NOT_SUBJECT` path for NO_VAT; **PHASE-054**: the corporate compliance engines validate their jurisdiction against the SEEDED pack registry (the CIT provision run refuses typed `JURISDICTION_NOT_FOUND` for an unseeded jurisdiction — never a silent default) while the pack rows NEVER carry the corporate rates themselves — every CIT/WHT/excise/stamp rate is TENANT DATA on the tenant's own registers with its cited source ([TAX_ENGINE.md](TAX_ENGINE.md) §7, D-05's rate-honesty floor) |
 | `sales` / `purchasing` | `invoice_requirements`, `vat_status` | Document field sets, VAT sections on/off, bilingual field enforcement |
 | `print` | `invoice_requirements`, `bilingual_requirements`, formats | Template direction/locale, mandatory print fields ([RTL_AND_LTR.md](RTL_AND_LTR.md) §2) |
 | `treasury` | `currency`, `minor_units` | Accounts, rounding ([CURRENCY_AND_PRECISION.md](CURRENCY_AND_PRECISION.md)) |

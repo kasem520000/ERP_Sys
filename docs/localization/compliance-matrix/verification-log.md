@@ -1,6 +1,6 @@
 # E-Invoicing Verification Log
 
-> **Status:** STABLE (append-only log) · **Owner:** Tax & Compliance Architecture · **Updated:** 2026-11-05
+> **Status:** STABLE (append-only log) · **Owner:** Tax & Compliance Architecture · **Updated:** 2026-12-05 (the PHASE-054 ETA gate rows)
 
 The verification log for **e-invoicing adapter gate items** — the checklist
 [E_INVOICING_ARCHITECTURE.md](../E_INVOICING_ARCHITECTURE.md) §3 requires to be satisfied
@@ -36,13 +36,19 @@ Nothing is ever guessed (RISK-005).
 | 2026-11-05 | ZATCA (SA) — sandbox environment exercised | Sandbox access/submission log with request + response evidence, archived | NOT_VERIFIED | none — no external access in the delivery environment; no source archived; nothing fabricated | — (no verifier: item not attempted) |
 | 2026-11-05 | ZATCA (SA) — sample invoices validated | Sample-invoice validation runs against the official validator, outputs archived | NOT_VERIFIED | none — no external access in the delivery environment; no source archived; nothing fabricated | — (no verifier: item not attempted) |
 | 2026-11-05 | ZATCA (SA) — legal review of invoice-content requirements | Legal content review per current official docs, sign-off recorded | NOT_VERIFIED | none — no external access in the delivery environment; no source archived; nothing fabricated | — (no verifier: item not attempted) |
+| 2026-12-05 | Egypt ETA (EG) — official API documentation review archived (the evaluation pack — [eg.md](eg.md) §9) | Official ETA API documentation review, archived from eta.gov.eg (the EG row in [../official-sources/README.md](../official-sources/README.md) §1) | NOT_VERIFIED | none — no external access in the delivery environment; no source archived; nothing fabricated (the W-78 documented stub's GATE-1 item, named in every refusal) | — (no verifier: item not attempted) |
+| 2026-12-05 | Egypt ETA (EG) — certificate-enrollment process confirmation (the ETA portal taxpayer credentials — [eg.md](eg.md) §6) | Certificate-enrollment process confirmed with archived evidence (the taxpayer-credential enrollment flow) | NOT_VERIFIED | none — no external access in the delivery environment; no source archived; nothing fabricated (the W-78 documented stub's GATE-2 item, named in every refusal) | — (no verifier: item not attempted) |
+| 2026-12-05 | Egypt ETA (EG) — the scope-approving decision record ([DR-003](../../decisions/compliance/DR-003-egypt-eta-scope.md) OPEN — the e-invoice vs e-receipt split stays decided by record, never by assumption) | The DR-003 decision record turned from the DEFERRED recommendation to the approved scope, with the record's own evidence | NOT_VERIFIED | DR-003 stands OPEN with the DEFERRED recommendation (PHASE-023 T9); the W-78 pipeline rides the mirror register behind the gate — the e-invoice vs e-receipt split stays the record's own ruling, never a guessed channel | — (no verifier: item not attempted) |
+| 2026-12-05 | Egypt ETA (EG) — the verification log's ETA rows turned VERIFIED (this log's own ETA rows) | The four ETA rows above each carry archived official-source evidence and a verifier | NOT_VERIFIED | this row itself — the self-referential fourth gate item (the W-78 documented stub's GATE-4 item, named in every refusal); turns VERIFIED only together with the three rows above | — (no verifier: item not attempted) |
 
 ## 2. Pending rows
 
-Egypt ETA gate rows (official API documentation review + certificate-enrollment process
-confirmation, [E_INVOICING_ARCHITECTURE.md](../E_INVOICING_ARCHITECTURE.md) §4) will be
-appended when the evaluation pack runs —
-[DR-003](../../decisions/compliance/DR-003-egypt-eta-scope.md) (draft, DEFERRED
-recommendation, PHASE-023 T9) records why it could not run in this environment. Until
-then the ETA adapter stays NOT_STARTED ([eg.md](eg.md) §9) and no ETA integration claim
-is made anywhere.
+The ZATCA-2 (Phase-2 FCA) pipeline (W-75…W-77, PHASE-054) rides the SAME four ZATCA
+gate rows above (the 2026-11-05 checklist carried verbatim in every refusal — the
+Phase-1 stub's own record); the Egypt ETA pipeline (W-78, PHASE-054) rides the four ETA
+rows above ([DR-003](../../decisions/compliance/DR-003-egypt-eta-scope.md) OPEN — the
+DEFERRED recommendation stands). Until the rows turn VERIFIED, both production
+pipelines ship as the gated clients whose live calls refuse with the explicit
+`UNVERIFIED` error naming the unmet items — zero residue, no wire format fabricated
+(the fake-authority harnesses ride the same seams with the flags flipped to prove the
+outcome matrices).
