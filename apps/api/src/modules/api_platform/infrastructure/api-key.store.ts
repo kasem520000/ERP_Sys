@@ -178,6 +178,12 @@ export interface ResolvedApiKey {
   readonly status: "ACTIVE" | "REVOKED";
   readonly revokedAt: string | null;
   readonly rotatedTo: string | null;
+  /** PHASE-055 (W-84, migration 0160): the tenant's live state — the
+   * TenantContextInterceptor's key-principal branch consumes it (the
+   * SUSPENDED/SANDBOX floors ride the SAME single pre-GUC query). */
+  readonly tenantStatus: "ACTIVE" | "SUSPENDED";
+  readonly tenantKind: "STANDARD" | "SANDBOX";
+  readonly sandboxExpired: boolean;
 }
 
 /**
@@ -191,4 +197,19 @@ export interface ResolvedApiKey {
 export async function resolveKeyByHash(keyHash: string): Promise<ResolvedApiKey | undefined> {
   const rows = await getDb().execute(sql`SELECT * FROM erp.api_key_by_hash(${keyHash})`);
   return (rows.rows as unknown as ResolvedApiKey[])[0];
+}
+
+/** The scope-set update (T-04's management face — the same validation
+ * floor as issuance: ⊆ the matrix AND ⊆ the issuer's own set, enforced at
+ * the service before this write). */
+export async function updateScopes(id: string, scopes: readonly string[]): Promise<void> {
+  const scopesArray = sql`ARRAY[${sql.join(
+    scopes.map((scope) => sql`${scope}`),
+    sql`, `,
+  )}]::text[]`;
+  await tenantTx().execute(sql`
+    UPDATE "api_keys" SET "scopes" = ${scopesArray},
+      "updated_at" = now(), "version" = "version" + 1
+    WHERE "id" = ${id}
+  `);
 }

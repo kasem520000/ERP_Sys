@@ -76,6 +76,41 @@ export class TenantContextInterceptor implements NestInterceptor {
       // surfaces are guarded by RequirePermissions (which requires one).
       return next.handle();
     }
+    // PHASE-055 (W-84 — T-04, D-08): the SYNTHETIC KEY-PRINCIPAL branch —
+    // the public auth guard's principal (principalKind "api_key"). There
+    // is no user and no membership; the tenant state arrives from the
+    // resolution itself (migration 0160's tenants join — the SAME single
+    // pre-GUC query the guard ran) and the SAME floors apply: a
+    // suspended tenant's keys refuse, an expired sandbox tenant's keys
+    // refuse, and the write-plane read-only grace law rides the same
+    // projection. The membership lookup is REPLACED by the resolution's
+    // state — never skipped: the floors below read the same fields.
+    if (identity.principalKind === "api_key") {
+      const resolved = identity.activeTenant;
+      if (resolved === undefined || resolved.tenantStatus === "SUSPENDED") {
+        // S-02: a suspended tenant keeps ONLY the admin console — its
+        // keys are credentials of the suspended plane, refused closed.
+        throw new TenantContextRequiredError();
+      }
+      if (resolved.sandboxExpired) {
+        throw new SandboxTenantExpiredError();
+      }
+      if (STATE_CHANGING_METHODS.has(request.method) && !isReadOnlyExempt(request.path)) {
+        const cached = identity as IdentityWithReadOnly;
+        const state =
+          cached.subscriptionStateCached ??
+          (cached.subscriptionStateCached =
+            (await billingStore.subscriptionStateProjection(identity.activeTenantId)) ?? null);
+        if (state !== null && state.status === "GRACE_READ_ONLY") {
+          throw new SubscriptionReadOnlyError({
+            status: state.status,
+            graceEndsAt: state.graceEndsAt,
+            resolvingAction: RESOLVING_ACTIONS.readOnly,
+          });
+        }
+      }
+      return this.enterTenantScope(identity.activeTenantId, identity, next, request);
+    }
     const options =
       identity.memberships ?? (identity.memberships = await membershipOptions(identity.userId));
     const active = options.find(
@@ -128,26 +163,48 @@ export class TenantContextInterceptor implements NestInterceptor {
     // the same UoW). A business-tenant session on a platform route is
     // rejected by the permission guard BEFORE this interceptor commits
     // any scope — no cross-tenant envelope is ever handed to a tenant.
+    if (platformRoute) {
+      return this.enterPlatformScope(next);
+    }
+    return this.enterTenantScope(active.tenantId, identity, next, request);
+  }
+
+  /** The tenant UoW (the shared user/key entry — PHASE-055 W-84: the
+   * key principal rides the SAME envelope: RLS on every tenant-owned
+   * touch, audit in the same UoW). */
+  private enterTenantScope(
+    tenantId: string,
+    identity: SessionContext,
+    next: CallHandler,
+    request: Request,
+  ): Observable<unknown> {
+    void identity;
+    void request;
     return new Observable<unknown>((subscriber) => {
-      void (platformRoute
-        ? withPlatformScope(async () => {
-            try {
-              const result = await lastValueFrom(next.handle());
-              subscriber.next(result);
-              subscriber.complete();
-            } catch (error) {
-              subscriber.error(error);
-            }
-          })
-        : withTenant(active.tenantId, async () => {
-            try {
-              const result = await lastValueFrom(next.handle());
-              subscriber.next(result);
-              subscriber.complete();
-            } catch (error) {
-              subscriber.error(error);
-            }
-          }));
+      void withTenant(tenantId, async () => {
+        try {
+          const result = await lastValueFrom(next.handle());
+          subscriber.next(result);
+          subscriber.complete();
+        } catch (error) {
+          subscriber.error(error);
+        }
+      });
+    });
+  }
+
+  /** The platform UoW (the user-principal platform path, unchanged). */
+  private enterPlatformScope(next: CallHandler): Observable<unknown> {
+    return new Observable<unknown>((subscriber) => {
+      void withPlatformScope(async () => {
+        try {
+          const result = await lastValueFrom(next.handle());
+          subscriber.next(result);
+          subscriber.complete();
+        } catch (error) {
+          subscriber.error(error);
+        }
+      });
     });
   }
 }

@@ -227,6 +227,41 @@ export class ApiKeyService {
   }
 
   /**
+   * THE SCOPE-SET UPDATE (T-04 — platform.api.scopes.manage's act): the
+   * same validation floor as issuance (⊆ the matrix, ⊆ the issuer's own
+   * set — the privilege floor holds on every edit, never only the first).
+   */
+  async updateScopes(
+    actorId: string | null,
+    tenantId: string,
+    issuerPermissions: ReadonlySet<string>,
+    keyId: string,
+    scopes: readonly string[],
+  ): Promise<store.ApiKeyRow> {
+    return withTenant(tenantId, async (tx) => {
+      const current = await store.findKeyById(keyId);
+      if (current === undefined) {
+        throw new ApiKeyNotFoundError(keyId);
+      }
+      await this.assertScopes(tx, scopes, issuerPermissions);
+      await store.updateScopes(keyId, scopes);
+      await this.audit.record({
+        action: "api_key.scopes_updated",
+        entityType: "api_key",
+        entityId: keyId,
+        actorId: actorId ?? undefined,
+        before: { scopes: current.scopes },
+        after: { scopes },
+      });
+      const updated = await store.findKeyById(keyId);
+      if (updated === undefined) {
+        throw new ApiKeyNotFoundError(keyId);
+      }
+      return updated;
+    });
+  }
+
+  /**
    * THE ACTIVE RESOLUTION (the W-84 public auth guard's face, proven at
    * W-83): the raw key resolves through the exact-hash projection; the
    * status/expiry floors refuse typed (a revoked key NEVER resolves

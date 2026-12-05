@@ -579,7 +579,14 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // DEFINER projection (the 0003 invitation_by_token precedent); zero
     // table delta; the chain 158 -> 159; ROUTE_PERMISSIONS 1,383 -> 1,387
     // (the key-management family landing with this wave).]
-    expect(files.at(-1)?.tag).toBe("0159_api_key_resolution");
+    // PHASE-055 (W-84 — T-04, the in-flight addition law's own dated slot):
+    // 0160_api_key_tenant_state — the resolution's tenants-join extension
+    // (the tenant state the interceptor's key branch consumes); zero
+    // table delta; the chain 159 -> 160.]
+    // PHASE-055 (W-84 — T-04): 0161_api_key_namespace — the seven settings
+    // keys' rename companion (api.* — the 0060 law; 0158 amended); zero
+    // table delta; the chain 160 -> 161.]
+    expect(files.at(-1)?.tag).toBe("0161_api_key_namespace");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {

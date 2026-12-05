@@ -991,6 +991,19 @@ export const MIGRATIONS: readonly string[] = [
   // tenant is the resolution's OUTPUT); ZERO table delta (the catalog
   // stays 405); the chain 158 → 159.
   "0159_api_key_resolution",
+  // PHASE-055 (W-84 — T-04, the in-flight addition law's own dated slot):
+  // the resolution's tenant-state extension (the tenants join — the
+  // TenantContextInterceptor's floors apply to the KEY principal exactly
+  // as to the user principal: the SUSPENDED/SANDBOX refusals ride the
+  // SAME single pre-GUC query); ZERO table delta; the chain 159 → 160.
+  "0160_api_key_tenant_state",
+  // PHASE-055 (W-84 — T-04, the 0060 law's rename companion): the seven
+  // settings keys ship as api.* (platform.* is never tenant-assignable —
+  // the 052 W-43 ruling (ب) precedent verbatim; 0158's amended letter +
+  // this convergence slot for any DB that applied the one-wave earlier
+  // platform.api.* spelling); the route paths + the feature flags keep
+  // their shapes; zero table delta; the chain 160 → 161.
+  "0161_api_key_namespace",
 ];
 
 /**

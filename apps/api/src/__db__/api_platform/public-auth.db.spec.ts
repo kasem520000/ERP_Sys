@@ -1,0 +1,187 @@
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+
+import { ensureTestDb, seedTenants, superuserClient, TENANT_A } from "../test-db";
+import { reloadEnv } from "../../config/env";
+import { AppModule } from "../../app.module";
+import { closeDb } from "../../infra/db/client";
+import { stopBoss } from "../../infra/jobs/boss";
+import { AuditService } from "../../modules/audit/api/audit";
+import { DrizzleAuditStore } from "../../modules/audit/infrastructure/drizzle-audit.store";
+import { ApiKeyService } from "../../modules/api_platform/application/api-key-service";
+import { PUBLIC_ROUTE_TABLE } from "../../modules/api_platform/application/public-route-table";
+
+/**
+ * PHASE-055 (W-84 — T-04, dated 2026-12-05) · `public-auth.db.spec` — THE
+ * PUBLIC AUTH GUARD over the full Nest pipeline (middleware → guards →
+ * controllers → the ERROR_MODEL filter) against the real PostgreSQL stack
+ * (the identity-http harness precedent):
+ *
+ * - THE SAME-HANDLER PROOF: a key-authenticated request on a public twin
+ *   reaches the ORDINARY controller (the sales invoices listing) — the
+ *   URL rewrite + the synthetic key-principal + the PermissionsGuard's
+ *   second floor all ride.
+ * - THE SCOPE ENFORCEMENT FLOOR (acceptance #2's arm): a NARROW-scope key
+ *   (partners.view only) invoking an out-of-scope route (the sales
+ *   invoices twin) refuses typed `API_KEY_SCOPE_REQUIRED` with the
+ *   missing scope NAMED in the payload.
+ * - THE ELIGIBILITY FILTER (D-09): a public twin of an EXCLUDED plane
+ *   (the platform key-management route itself) refuses typed
+ *   `API_KEY_ROUTE_NOT_PUBLIC` — a key can never manage keys.
+ * - THE PRESENTATION FLOOR: no key on the request refuses typed
+ *   `API_KEY_REQUIRED`; an unknown key refuses the generic
+ *   `API_KEY_INVALID` (no existence disclosure).
+ * - THE DERIVATION: the public mirror table derives from
+ *   ROUTE_PERMISSIONS with the documented exclusion filter — every row's
+ *   twin is verbatim (the same permission) and NO excluded-namespace
+ *   row rides the table (the W-87 parity test's substrate).
+ */
+
+const audit = new AuditService(new DrizzleAuditStore());
+const keys = new ApiKeyService(audit);
+
+/** The tenant-plane issuer: the narrow read pair the arms ride on. */
+const ISSUER = new Set(["sales.invoices.view", "partners.view", "api.keys.manage", "api.scopes.manage"]);
+
+let httpBase: string;
+let shutdown: (() => Promise<void>) | undefined;
+let suKey: Awaited<ReturnType<typeof superuserClient>>;
+
+/** A fixture user for the actor (the audit floor). */
+const ACTOR = "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeee0001";
+
+beforeAll(async () => {
+  ensureTestDb();
+  reloadEnv();
+  suKey = await superuserClient();
+  await seedTenants(suKey);
+  await suKey.query(
+    `INSERT INTO users (id, email, full_name, password_hash, status) VALUES
+       ($1, 'publicauth-actor@fixture.test', 'Public Auth Actor', 'x', 'ACTIVE')
+     ON CONFLICT (id) DO NOTHING`,
+    [ACTOR],
+  );
+
+  const { NestFactory } = await import("@nestjs/core");
+  const server = await NestFactory.create(AppModule, { logger: false });
+  await server.listen(0);
+  const httpServer = server.getHttpServer() as import("node:http").Server;
+  const port = (httpServer.address() as import("node:net").AddressInfo).port;
+  httpBase = `http://127.0.0.1:${port}`;
+  shutdown = async () => {
+    await server.close();
+  };
+}, 120_000);
+
+afterAll(async () => {
+  if (shutdown !== undefined) {
+    await shutdown();
+  }
+  await stopBoss();
+  await closeDb();
+  await suKey.end();
+});
+
+async function get(
+  path: string,
+  headers: Record<string, string>,
+): Promise<{ status: number; body: Record<string, unknown> }> {
+  const response = await fetch(`${httpBase}${path}`, { headers });
+  const body = (await response.json()) as Record<string, unknown>;
+  return { status: response.status, body };
+}
+
+async function issueKey(name: string, scopes: readonly string[]): Promise<string> {
+  const issued = await keys.issue(ACTOR, TENANT_A, ISSUER, {
+    name,
+    nameAr: null,
+    scopes,
+    rateLimitTier: "BUSINESS",
+    expiresAt: null,
+    description: null,
+    descriptionAr: null,
+  });
+  return issued.rawKey;
+}
+
+describe("the public auth guard (T-04 — acceptance #2's arm at the HTTP level)", () => {
+  it("the same-handler proof: a key-authenticated request reaches the ordinary controller through the public twin", async () => {
+    const rawKey = await issueKey("Same-handler probe", ["sales.invoices.view"]);
+    // The sales invoices twin: the ordinary controller behind the public
+    // mirror (the rewritten path is /api/v1/sales/invoices).
+    const result = await get("/api/public/v1/sales/sales-invoices", {
+      authorization: `Bearer ${rawKey}`,
+    });
+    // The controller answers (200 with the listing envelope — OR the
+    // module's own business refusal if the tenant has no data; BOTH prove
+    // the rewrite reached the handler: not 401, not 403, not 404).
+    expect([200, 400, 422].map(String)).toContain(String(result.status));
+    const code = (result.body.error as { code?: string } | undefined)?.code;
+    expect(code).not.toBe("API_KEY_REQUIRED");
+    expect(code).not.toBe("API_KEY_SCOPE_REQUIRED");
+    expect(code).not.toBe("API_KEY_ROUTE_NOT_PUBLIC");
+  });
+
+  it("the scope enforcement floor: the narrow-scope key refuses typed with the missing scope named", async () => {
+    const rawKey = await issueKey("Narrow probe", ["partners.view"]);
+    const result = await get("/api/public/v1/sales/sales-invoices", {
+      authorization: `Bearer ${rawKey}`,
+    });
+    expect(String(result.status)).toBe("403");
+    const error = result.body.error as
+      | { code?: string; details?: { requiredScope?: string } }
+      | undefined;
+    expect(error?.code).toBe("API_KEY_SCOPE_REQUIRED");
+    expect(error?.details?.requiredScope).toBe("sales.invoices.view");
+  });
+
+  it("the eligibility filter: the excluded plane refuses typed — a key can never manage keys", async () => {
+    const rawKey = await issueKey("Eligibility probe", ["api.keys.manage", "api.scopes.manage"]);
+    const result = await get("/api/public/v1/platform/api-keys", {
+      authorization: `Bearer ${rawKey}`,
+    });
+    expect(String(result.status)).toBe("404");
+    const error = result.body.error as { code?: string } | undefined;
+    expect(error?.code).toBe("API_KEY_ROUTE_NOT_PUBLIC");
+  });
+
+  it("the presentation floor: no key refuses typed; the unknown key refuses the generic invalid", async () => {
+    const missing = await get("/api/public/v1/sales/sales-invoices", {});
+    expect(String(missing.status)).toBe("401");
+    expect((missing.body.error as { code?: string }).code).toBe("API_KEY_REQUIRED");
+
+    const unknown = await get("/api/public/v1/sales/sales-invoices", {
+      "x-api-key": `erp_live_${"x".repeat(43)}`,
+    });
+    expect(String(unknown.status)).toBe("401");
+    expect((unknown.body.error as { code?: string }).code).toBe("API_KEY_INVALID");
+  });
+
+  it("the X-API-Key presentation form rides the same floors", async () => {
+    const rawKey = await issueKey("Header-form probe", ["partners.view"]);
+    const result = await get("/api/public/v1/partners/partners", {
+      "x-api-key": rawKey,
+    });
+    expect([200, 400, 422].map(String)).toContain(String(result.status));
+  });
+
+  it("the derivation: the public mirror table excludes the documented namespaces and mirrors verbatim", async () => {
+    expect(PUBLIC_ROUTE_TABLE.length).toBeGreaterThan(0);
+    for (const rule of PUBLIC_ROUTE_TABLE) {
+      // Verbatim twins: the same permission, the versioned public prefix.
+      expect(rule.publicPath).toBe(rule.sessionPath.replace(/^\/api\//, "/api/public/"));
+      expect(rule.permission).not.toMatch(/^(platform|identity|tenancy)\./);
+    }
+    // The excluded planes never ride the table.
+    const namespaces = new Set(PUBLIC_ROUTE_TABLE.map((rule) => rule.permission.split(".")[0]));
+    expect(namespaces.has("platform")).toBe(false);
+    expect(namespaces.has("identity")).toBe(false);
+    expect(namespaces.has("tenancy")).toBe(false);
+    // The sales invoices twin IS public-eligible (the same-handler arm's own).
+    expect(
+      PUBLIC_ROUTE_TABLE.some(
+        (rule) =>
+          rule.sessionPath === "/api/v1/sales/sales-invoices" && rule.permission === "sales.invoices.view",
+      ),
+    ).toBe(true);
+  });
+});

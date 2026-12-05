@@ -7223,30 +7223,39 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
   // matrix §3.31 naming disclosure — TENANT-plane routes behind the
   // ordinary session + permission guards, never the platform-staff
   // plane). The lifecycle family: list/issue/revoke on
-  // platform.api.keys.manage (key issuance creates non-user credentials —
+  // api.keys.manage (key issuance creates non-user credentials —
   // the riskiest act on the plane) + the rotation on
-  // platform.api.keys.rotate (the successor pair law). The scopes,
+  // api.keys.rotate (the successor pair law). The scopes,
   // allowlists, usage, webhooks, and deliveries families land with the
   // W-84/W-85/W-88 service waves. ROUTE_PERMISSIONS 1,383 → 1,387.
   {
     method: "GET",
     path: "/api/v1/platform/api-keys",
-    permission: "platform.api.keys.manage",
+    permission: "api.keys.manage",
   },
   {
     method: "POST",
     path: "/api/v1/platform/api-keys",
-    permission: "platform.api.keys.manage",
+    permission: "api.keys.manage",
   },
   {
     method: "POST",
     path: "/api/v1/platform/api-keys/:id/revoke",
-    permission: "platform.api.keys.manage",
+    permission: "api.keys.manage",
   },
   {
     method: "POST",
     path: "/api/v1/platform/api-keys/:id/rotate",
-    permission: "platform.api.keys.rotate",
+    permission: "api.keys.rotate",
+  },
+  // PHASE-055 (W-84 — T-04, dated 2026-12-05; the W-84 dated rename —
+  // the 0060 law): the scope-set update — the same validation floor as
+  // issuance (⊆ the matrix, ⊆ the issuer's own set — the privilege floor
+  // holds on every edit). ROUTE_PERMISSIONS 1,387 → 1,388.
+  {
+    method: "PUT",
+    path: "/api/v1/platform/api-keys/:id/scopes",
+    permission: "api.scopes.manage",
   },
 ];
 

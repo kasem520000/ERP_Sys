@@ -1,25 +1,44 @@
--- PHASE-055 (W-82 — T-01, dated 2026-12-05) ·
+-- PHASE-055 (W-82 — T-01, dated 2026-12-05; **THE F1-STYLE DATED
+-- CORRECTION at W-84, 2026-12-05 — the key namespace rename, recorded
+-- in the same increment as its discovery**: the identity-flows checklist
+-- caught the naming collision — `platform.*` is the NEVER-TENANT-
+-- ASSIGNABLE namespace (matrix §3.10 + the checklist's own law), and
+-- these are TENANT-plane settings keys — THE 0060 LAW, the PHASE-052
+-- W-43 ruling (ب) precedent VERBATIM: «the nine keys ship as workflow.*,
+-- NOT platform.workflow.* — platform.* is the never-tenant-assignable
+-- namespace». The seven keys therefore ship as **api.\*** (the
+-- module-namespace twin of the ruling); the ROUTE PATHS keep their
+-- `/api/v1/platform/api-keys` settings-plane grouping (paths are not
+-- keys); the FOUR FEATURE FLAGS keep their platform.api.* shape (the
+-- ENTITLEMENT plane — plans.feature_keys — a different namespace with
+-- its own catalog, where platform.* flags already live). The committed
+-- 0158 letter seeded platform.api.* for one wave; the rename companion
+-- **0161** converges any DB that applied the earlier letter (idempotent:
+-- DELETE the seven platform.api.* rows + re-INSERT as api.* + re-grant
+-- the owner template); the from-zero chain applies THIS amended letter
+-- directly. The feature flags are UNTOUCHED by the correction.) ·
 -- migration 0158 · THE DATA-ONLY GRANTS BLOCK (the 0152 §5 pattern — the
--- 0098/0103/0108/0116/0122/0130/0142/0152 precedent): the SEVEN
--- platform.api.* permission keys + the FOUR feature flags.
+-- 0098/0103/0108/0116/0122/0130/0142/0152 precedent): the SEVEN api.*
+-- permission keys + the FOUR feature flags.
 --
 --   §1 THE SEVEN KEYS (D-03 — the drift 394 → 401, zero-drift from
---     the first increment, seed = mirror; the matrix §3.23 rows land in
+--     the first increment, seed = mirror; the matrix §3.31 rows land in
 --     the SAME increment — both sides together): the key pair —
---     platform.api.keys.manage (issue/list/revoke) +
---     platform.api.keys.rotate (the rotation pair's own act) · the
---     allowlist — platform.api.allowlists.manage · the webhook pair —
---     platform.api.webhooks.manage (the endpoints CRUD + enable/disable
---     + the secret rotation + the manual resend — the endpoint's own
---     management surface) + platform.api.deliveries.view (the console
---     read + the payload viewer) · the usage —
---     platform.api.usage.view · the scope picker —
---     platform.api.scopes.manage. [THE NAMING DISCLOSURE: the
---     `platform.` prefix here is the API-platform MODULE namespace
---     (the phase doc §4's own letter), NEVER the platform-staff plane
---     of matrix §3.10 — these are TENANT-plane keys (the settings
---     surfaces), the matrix §3.23 section's own dated header records
---     the distinction.] Role grants: the owner template holds all
+--     api.keys.manage (issue/list/revoke) + api.keys.rotate (the
+--     rotation pair's own act) · the allowlist —
+--     api.allowlists.manage · the webhook pair — api.webhooks.manage
+--     (the endpoints CRUD + enable/disable + the secret rotation + the
+--     manual resend — the endpoint's own management surface) +
+--     api.deliveries.view (the console read + the payload viewer) ·
+--     the usage — api.usage.view · the scope picker —
+--     api.scopes.manage. [THE 0060 LAW (the W-84 dated correction —
+--     the PHASE-052 W-43 ruling (ب) precedent verbatim): platform.* is
+--     the never-tenant-assignable namespace (matrix §3.10 + the
+--     identity-flows checklist's own law), and these are TENANT-plane
+--     settings keys — hence api.*, NOT platform.api.* (the phase doc
+--     §4's letter). The ROUTE PATHS keep the /api/v1/platform/api-keys
+--     settings-plane grouping (paths are not keys); the FEATURE FLAGS
+--     keep platform.api.* (the entitlement plane's own namespace).] Role grants: the owner template holds all
 --     seven (the integration-admin class — the 0152 ZATCA/ETA trio's
 --     own precedent: key issuance creates non-user credentials, the
 --     riskiest act on the plane); the accountant + the viewer get
@@ -71,13 +90,13 @@ SET ROLE erp_migrate;
 --    the drift 394 → 401 — zero-drift from the first increment).
 --> statement-breakpoint
 INSERT INTO "permissions" ("key", "module", "description") VALUES
-('platform.api.keys.manage', 'platform', 'Issue, list, and revoke the tenant API keys — INV-040''s show-once raw, the SHA-256 at rest (T-03) / إصدار مفاتيح API للمستأجر وعرضها وإلغاؤها: المفتاح الخام يُعرض مرة واحدة والهاش هو المخزن'),
-('platform.api.keys.rotate', 'platform', 'Rotate a key — the successor pair law: the successor issued and the old key revoked in one transaction (T-03) / تدوير المفتاح: إصدار البديل وإلغاء القديم في معاملة واحدة'),
-('platform.api.allowlists.manage', 'platform', 'Manage the per-key IP allowlists — the exact-match law, the empty list = allow-all (T-05) / إدارة قوائم IP المسموحة للمفتاح: التطابق التام والقائمة الفارغة تسمح بالكل'),
-('platform.api.webhooks.manage', 'platform', 'Manage the outbound webhook endpoints — the CRUD, the enable/disable, the sealed secret rotation, and the manual resend (T-08/T-11) / إدارة نقاط الويب-هوكس الصادرة: الإنشاء والتعطيل وتدوير السر المختوم وإعادة الإرسال اليدوي'),
-('platform.api.deliveries.view', 'platform', 'View the webhook delivery console — the per-endpoint history and the payload viewer (UX-09) / عرض سجل التسليم: تاريخ كل نقطة وعارض الحمولة'),
-('platform.api.usage.view', 'platform', 'View the API usage surfaces — the per-key window counters and the tier consumption (T-05) / عرض استخدام الـ API: عدادات النوافذ لكل مفتاح واستهلاك الطبقة'),
-('platform.api.scopes.manage', 'platform', 'Pick a key''s scope set at issuance — ⊆ the issuing principal''s own permissions, mirroring the matrix (T-04) / اختيار نطاقات المفتاح عند الإصدار: ضمن صلاحيات المُصدر نفسه مرآةً للمصفوفة')
+('api.keys.manage', 'api', 'Issue, list, and revoke the tenant API keys — INV-040''s show-once raw, the SHA-256 at rest (T-03) / إصدار مفاتيح API للمستأجر وعرضها وإلغاؤها: المفتاح الخام يُعرض مرة واحدة والهاش هو المخزن'),
+('api.keys.rotate', 'api', 'Rotate a key — the successor pair law: the successor issued and the old key revoked in one transaction (T-03) / تدوير المفتاح: إصدار البديل وإلغاء القديم في معاملة واحدة'),
+('api.allowlists.manage', 'api', 'Manage the per-key IP allowlists — the exact-match law, the empty list = allow-all (T-05) / إدارة قوائم IP المسموحة للمفتاح: التطابق التام والقائمة الفارغة تسمح بالكل'),
+('api.webhooks.manage', 'api', 'Manage the outbound webhook endpoints — the CRUD, the enable/disable, the sealed secret rotation, and the manual resend (T-08/T-11) / إدارة نقاط الويب-هوكس الصادرة: الإنشاء والتعطيل وتدوير السر المختوم وإعادة الإرسال اليدوي'),
+('api.deliveries.view', 'api', 'View the webhook delivery console — the per-endpoint history and the payload viewer (UX-09) / عرض سجل التسليم: تاريخ كل نقطة وعارض الحمولة'),
+('api.usage.view', 'api', 'View the API usage surfaces — the per-key window counters and the tier consumption (T-05) / عرض استخدام الـ API: عدادات النوافذ لكل مفتاح واستهلاك الطبقة'),
+('api.scopes.manage', 'api', 'Pick a key''s scope set at issuance — ⊆ the issuing principal''s own permissions, mirroring the matrix (T-04) / اختيار نطاقات المفتاح عند الإصدار: ضمن صلاحيات المُصدر نفسه مرآةً للمصفوفة')
 ON CONFLICT ("key") DO UPDATE
   SET "module" = EXCLUDED."module", "description" = EXCLUDED."description";
 --> statement-breakpoint
@@ -87,10 +106,10 @@ ON CONFLICT ("key") DO UPDATE
 INSERT INTO "role_permissions" ("role_id", "tenant_id", "permission_id")
 SELECT r."id", NULL, p."key"
 FROM "roles" r JOIN "permissions" p ON p."key" IN (
-  'platform.api.keys.manage', 'platform.api.keys.rotate',
-  'platform.api.allowlists.manage',
-  'platform.api.webhooks.manage', 'platform.api.deliveries.view',
-  'platform.api.usage.view', 'platform.api.scopes.manage'
+  'api.keys.manage', 'api.keys.rotate',
+  'api.allowlists.manage',
+  'api.webhooks.manage', 'api.deliveries.view',
+  'api.usage.view', 'api.scopes.manage'
 )
 WHERE r."key" = 'owner' AND r."tenant_id" IS NULL
 ON CONFLICT ("role_id", "permission_id") DO NOTHING;

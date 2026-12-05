@@ -238,7 +238,8 @@ describe("api key lifecycle (T-03 — INV-040's first proof arms)", () => {
     const matrix = await withTenant(TENANT_A, (tx) => store.listMatrixKeys(tx));
     // The 401-key catalog (the drift CLI's own count, both sides equal).
     expect(matrix.length).toBe(401);
-    expect(matrix).toContain("platform.api.keys.manage");
+    expect(matrix).toContain("api.keys.manage");
     expect(matrix).not.toContain("not.a.real.scope");
+    expect(matrix).not.toContain("platform.api.keys.manage"); // the 0060 law — renamed away
   });
 });

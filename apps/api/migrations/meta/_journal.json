@@ -1113,6 +1113,20 @@
       "when": 1796440549209,
       "tag": "0159_api_key_resolution",
       "breakpoints": true
+    },
+    {
+      "idx": 159,
+      "version": "7",
+      "when": 1796442648535,
+      "tag": "0160_api_key_tenant_state",
+      "breakpoints": true
+    },
+    {
+      "idx": 160,
+      "version": "7",
+      "when": 1796443177813,
+      "tag": "0161_api_key_namespace",
+      "breakpoints": true
     }
   ],
   "version": "7"

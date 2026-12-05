@@ -24,6 +24,38 @@ export class ApiKeyInvalidError extends DomainError {
   }
 }
 
+/** The public plane's presentation refusal — no key on the request. */
+export class ApiKeyRequiredError extends DomainError {
+  constructor() {
+    super("API_KEY_REQUIRED", "the /api/public plane requires an api key (Authorization: Bearer erp_… or X-API-Key)");
+  }
+}
+
+/** The public plane's eligibility refusal — the path has no public twin
+ * (the D-09 filter: the platform/identity/tenancy planes are excluded). */
+export class ApiKeyRouteNotPublicError extends DomainError {
+  constructor(publicPath: string) {
+    super(
+      "API_KEY_ROUTE_NOT_PUBLIC",
+      `the route ${publicPath} is not part of the public api surface`,
+      { publicPath },
+    );
+  }
+}
+
+/** The scope enforcement floor (INV-040's second face, acceptance #2):
+ * the route's permission is named in the payload — the key's scopes never
+ * reach it. */
+export class ApiKeyScopeRequiredError extends DomainError {
+  constructor(keyId: string, requiredScope: string) {
+    super(
+      "API_KEY_SCOPE_REQUIRED",
+      `this route requires the scope ${requiredScope} — the presented key does not carry it`,
+      { keyId, requiredScope },
+    );
+  }
+}
+
 export class ApiKeyRevokedError extends DomainError {
   constructor(id: string) {
     super("API_KEY_REVOKED", `api key ${id} is revoked — the credential is refused`, { id });

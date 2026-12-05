@@ -13,6 +13,17 @@ import type { MembershipOption } from "../../modules/identity/infrastructure/ide
 export interface SessionContext {
   sessionId: string;
   userId: string;
+  /**
+   * PHASE-055 (W-84 — T-04, D-08): "api_key" marks the SYNTHETIC
+   * key-principal the public auth guard constructs (the tenant resolved
+   * from the presented api key; permissions = the key's scope set). The
+   * user-principal paths (session middleware, tenant-context interceptor)
+   * treat it as a first-class principal: the tenant floors apply exactly
+   * as to a user (the suspended/sandbox refusals), the membership lookup
+   * is replaced by the resolution's own tenant state, and the audit
+   * trails carry the KEY's id — never a fabricated user.
+   */
+  principalKind?: "user" | "api_key";
   user: { email: string; fullName: string; locale: string; status: string };
   activeTenantId: string | null;
   /** Resolved by PermissionsGuard (definer projection — pre-GUC). */

@@ -34,6 +34,22 @@ import {
   TenantSuspendedError,
   UnauthenticatedError,
 } from "../../modules/identity/domain/identity-errors";
+// PHASE-055 (W-84 — T-03/T-04): the API-platform typed refusals — the
+// credential plane (401: the missing presentation + the generic invalid),
+// the scope/privilege floors (403), the not-found + the public-surface
+// eligibility (404: A7 parity — unknown == foreign), the rotation-pair
+// lifecycle conflict (409); the validation floors fall to the 422 default.
+import {
+  ApiKeyRequiredError,
+  ApiKeyInvalidError,
+  ApiKeyRevokedError,
+  ApiKeyExpiredError,
+  ApiKeyScopeRequiredError,
+  ApiScopePrivilegeFloorError,
+  ApiKeyNotFoundError,
+  ApiKeyRouteNotPublicError,
+  ApiKeyRotationPairError,
+} from "../../modules/api_platform/domain/api-platform-errors";
 import { InvalidAuditEventError } from "../../modules/audit/api/audit";
 import { WeakPasswordError } from "../../modules/identity/domain/password-policy";
 import {
@@ -1166,6 +1182,34 @@ function domainStatus(error: DomainError): number {
     error instanceof CorporateCardInputInvalidError
   ) {
     return HttpStatus.UNPROCESSABLE_ENTITY;
+  }
+  // PHASE-055 (W-84 — T-03/T-04): the API-platform family — the credential
+  // plane (401), the scope/privilege floors (403), the not-found + the
+  // public eligibility (404, A7 parity), the rotation-pair conflict (409);
+  // the validation floors (the scope shape, the name) fall to the 422
+  // default.
+  if (
+    error instanceof ApiKeyRequiredError ||
+    error instanceof ApiKeyInvalidError
+  ) {
+    return HttpStatus.UNAUTHORIZED;
+  }
+  if (
+    error instanceof ApiKeyRevokedError ||
+    error instanceof ApiKeyExpiredError ||
+    error instanceof ApiKeyScopeRequiredError ||
+    error instanceof ApiScopePrivilegeFloorError
+  ) {
+    return HttpStatus.FORBIDDEN;
+  }
+  if (
+    error instanceof ApiKeyNotFoundError ||
+    error instanceof ApiKeyRouteNotPublicError
+  ) {
+    return HttpStatus.NOT_FOUND;
+  }
+  if (error instanceof ApiKeyRotationPairError) {
+    return HttpStatus.CONFLICT;
   }
   // Posting-engine taxonomy (POSTING_ENGINE §3; ERROR_MODEL §2): stable
   // codes with their documented statuses.

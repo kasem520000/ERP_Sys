@@ -1,4 +1,4 @@
-import { Body, Controller, Get, HttpCode, HttpStatus, Inject, Param, Post, Req } from "@nestjs/common";
+import { Body, Controller, Get, HttpCode, HttpStatus, Inject, Param, Post, Put, Req } from "@nestjs/common";
 import type { Request } from "express";
 import { z } from "zod";
 
@@ -52,7 +52,7 @@ export class ApiKeysController {
   constructor(@Inject(ApiKeyService) private readonly keys: ApiKeyService) {}
 
   @Get()
-  @RequirePermissions("platform.api.keys.manage")
+  @RequirePermissions("api.keys.manage")
   async list(@Req() request: Request): Promise<unknown> {
     const identity = sessionOf(request);
     return envelope(
@@ -67,7 +67,7 @@ export class ApiKeysController {
 
   @Post()
   @HttpCode(HttpStatus.CREATED)
-  @RequirePermissions("platform.api.keys.manage")
+  @RequirePermissions("api.keys.manage")
   async issue(@Req() request: Request, @Body() body: unknown): Promise<unknown> {
     const identity = sessionOf(request);
     const input = createSchema.parse(body);
@@ -93,7 +93,7 @@ export class ApiKeysController {
   }
 
   @Post(":id/rotate")
-  @RequirePermissions("platform.api.keys.rotate")
+  @RequirePermissions("api.keys.rotate")
   async rotate(@Req() request: Request, @Param("id") id: string, @Body() body: unknown): Promise<unknown> {
     const identity = sessionOf(request);
     const input = rotateSchema.parse(body ?? {});
@@ -114,8 +114,27 @@ export class ApiKeysController {
     });
   }
 
+  @Put(":id/scopes")
+  @RequirePermissions("api.scopes.manage")
+  async updateScopes(
+    @Req() request: Request,
+    @Param("id") id: string,
+    @Body() body: unknown,
+  ): Promise<unknown> {
+    const identity = sessionOf(request);
+    const input = z.object({ scopes: z.array(z.string().min(1).max(100)).min(1).max(394) }).parse(body);
+    const row = await this.keys.updateScopes(
+      identity.userId,
+      identity.activeTenantId,
+      new Set(identity.permissions ?? []),
+      id,
+      input.scopes,
+    );
+    return envelope({ ...row, keyHash: undefined });
+  }
+
   @Post(":id/revoke")
-  @RequirePermissions("platform.api.keys.manage")
+  @RequirePermissions("api.keys.manage")
   async revoke(@Req() request: Request, @Param("id") id: string): Promise<unknown> {
     const identity = sessionOf(request);
     await this.keys.revoke(identity.userId, identity.activeTenantId, id);
