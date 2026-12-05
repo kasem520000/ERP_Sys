@@ -1,0 +1,120 @@
+
+ RUN  v3.2.7 /home/z/my-project/ERP_Sys_clone/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... ok
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/my-project/ERP_Sys_clone/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-05 04:42:14.472 UTC [7771] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-05 04:42:14.473 UTC [7771] LOG:  listening on IPv6 address "::1", port 44943
+2026-12-05 04:42:14.473 UTC [7771] LOG:  listening on IPv4 address "127.0.0.1", port 44943
+
+2026-12-05 04:42:14.473 UTC [7771] LOG:  listening on Unix socket "/tmp/.s.PGSQL.44943"
+
+2026-12-05 04:42:14.474 UTC [7774] LOG:  database system was shut down at 2026-12-05 04:42:14 UTC
+
+2026-12-05 04:42:14.476 UTC [7771] LOG:  database system is ready to accept connections
+
+{"level":30,"time":1796445749711,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1796445749778,"service":"erp-api","module":"notifications","channel":"fcm","disabled":true,"msg":"fcm channel DISABLED (FCM_CREDENTIALS unset) — pushes are logged + dropped as ok:false"}
+{"level":30,"time":1796445750252,"service":"erp-api","module":"http","correlation_id":"01a24482-c334-7000-bbbc-c8f72dc0711e","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":184,"msg":"request completed"}
+{"level":30,"time":1796445750296,"service":"erp-api","module":"http","correlation_id":"01a24482-c3f6-7000-bc7f-e70d84de785d","action":"request","method":"POST","path":"/api/v1/platform/api-keys","status":201,"duration_ms":34,"msg":"request completed"}
+{"level":30,"time":1796445750325,"service":"erp-api","module":"http","correlation_id":"01a24482-c426-7000-82bf-5be0a36afdc3","action":"request","method":"GET","path":"/api/public/v1/sales/sales-invoices","status":200,"duration_ms":15,"msg":"request completed"}
+{"level":30,"time":1796445750337,"service":"erp-api","module":"http","correlation_id":"01a24482-c43c-7000-9e85-358f954ed190","action":"request","method":"GET","path":"/api/public/v1/sales/sales-invoices","status":200,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1796445750353,"service":"erp-api","module":"http","correlation_id":"01a24482-c446-7000-84e7-de1c0a23c50b","action":"request","method":"GET","path":"/api/public/v1/sales/sales-invoices","status":200,"duration_ms":11,"msg":"request completed"}
+{"level":30,"time":1796445750379,"service":"erp-api","module":"http","correlation_id":"01a24482-c45f-7000-9aa3-e404e0bd287b","action":"request","method":"POST","path":"/api/v1/platform/api-keys","status":201,"duration_ms":12,"msg":"request completed"}
+{"level":30,"time":1796445750388,"service":"erp-api","module":"http","correlation_id":"01a24482-c471-7000-9834-3441361cbd40","action":"request","method":"GET","path":"/api/public/v1/sales/sales-invoices","status":200,"duration_ms":3,"msg":"request completed"}
+{"level":30,"time":1796445750395,"service":"erp-api","module":"http","correlation_id":"01a24482-c478-7001-a63a-9607eb182a9e","action":"request","method":"GET","path":"/api/public/v1/sales/sales-invoices","status":200,"duration_ms":3,"msg":"request completed"}
+{"level":30,"time":1796445750415,"service":"erp-api","module":"http","correlation_id":"01a24482-c48a-7000-9c48-104a01f2ada3","action":"request","method":"GET","path":"/api/public/v1/sales/sales-invoices","status":200,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1796445750436,"service":"erp-api","module":"http","correlation_id":"01a24482-c498-7000-8cc8-3ce1cc77eaa5","action":"request","method":"GET","path":"/api/v1/platform/api-keys/01a24482-c467-7000-8560-f457d8211bb8/usage","status":200,"duration_ms":12,"msg":"request completed"}
+{"level":30,"time":1796445750447,"service":"erp-api","module":"http","correlation_id":"01a24482-c4a6-7000-b407-3624998a199a","action":"request","method":"POST","path":"/api/v1/platform/api-keys","status":201,"duration_ms":9,"msg":"request completed"}
+{"level":30,"time":1796445750456,"service":"erp-api","module":"http","correlation_id":"01a24482-c4b0-7000-ab48-527db36d0aa2","action":"request","method":"GET","path":"/api/v1/platform/api-keys/01a24482-c4ad-7000-a906-c1456b66852c/allowlist","status":200,"duration_ms":8,"msg":"request completed"}
+{"level":30,"time":1796445750464,"service":"erp-api","module":"http","correlation_id":"01a24482-c4bd-7000-ad43-a1a02c6aff04","action":"request","method":"GET","path":"/api/public/v1/sales/sales-invoices","status":200,"duration_ms":3,"msg":"request completed"}
+{"level":30,"time":1796445750475,"service":"erp-api","module":"http","correlation_id":"01a24482-c4c1-7000-88e6-a5c090dcab7a","action":"request","method":"PUT","path":"/api/v1/platform/api-keys/01a24482-c4ad-7000-a906-c1456b66852c/allowlist","status":200,"duration_ms":10,"msg":"request completed"}
+{"level":30,"time":1796445750492,"service":"erp-api","module":"http","correlation_id":"01a24482-c4d1-7000-ba51-a9cabd1b0040","action":"request","method":"PUT","path":"/api/v1/platform/api-keys/01a24482-c4ad-7000-a906-c1456b66852c/allowlist","status":200,"duration_ms":11,"msg":"request completed"}
+{"level":30,"time":1796445750499,"service":"erp-api","module":"http","correlation_id":"01a24482-c4e0-7000-9114-416fb2e81ee8","action":"request","method":"GET","path":"/api/public/v1/sales/sales-invoices","status":200,"duration_ms":3,"msg":"request completed"}
+{"level":30,"time":1796445750511,"service":"erp-api","module":"http","correlation_id":"01a24482-c4e4-7000-bb7b-eeb7c82e66fc","action":"request","method":"PUT","path":"/api/v1/platform/api-keys/01a24482-c4ad-7000-a906-c1456b66852c/allowlist","status":200,"duration_ms":11,"msg":"request completed"}
+{"level":30,"time":1796445750531,"service":"erp-api","module":"http","correlation_id":"01a24482-c4f3-7000-bdac-009c7ec56d69","action":"request","method":"GET","path":"/api/public/v1/sales/sales-invoices","status":200,"duration_ms":16,"msg":"request completed"}
+{"level":30,"time":1796445750541,"service":"erp-api","module":"http","correlation_id":"01a24482-c505-7000-89eb-b53a07b348bb","action":"request","method":"POST","path":"/api/v1/platform/api-keys","status":201,"duration_ms":8,"msg":"request completed"}
+{"level":30,"time":1796445750561,"service":"erp-api","module":"http","correlation_id":"01a24482-c50f-7000-b56c-f5550c1130aa","action":"request","method":"PUT","path":"/api/v1/platform/api-keys/01a24482-c50b-7000-a6ac-ca9fa82e282c/allowlist","status":422,"duration_ms":18,"msg":"request completed"}
+{"level":30,"time":1796445750572,"service":"erp-api","module":"http","correlation_id":"01a24482-c523-7000-8045-4ed13329150f","action":"request","method":"POST","path":"/api/v1/platform/api-keys","status":201,"duration_ms":9,"msg":"request completed"}
+{"level":30,"time":1796445750579,"service":"erp-api","module":"http","correlation_id":"01a24482-c531-7000-8efd-b43dd3dc4f8c","action":"request","method":"GET","path":"/api/public/v1/sales/sales-invoices","status":200,"duration_ms":2,"msg":"request completed"}
+{"level":30,"time":1796445750589,"service":"erp-api","module":"http","correlation_id":"01a24482-c534-7000-9528-2139526630b4","action":"request","method":"GET","path":"/api/v1/platform/api-keys","status":200,"duration_ms":9,"msg":"request completed"}
+{"level":30,"time":1796445750606,"service":"erp-api","module":"http","correlation_id":"01a24482-c53f-7000-b539-c8d0f4bd9567","action":"request","method":"POST","path":"/api/v1/platform/api-keys","status":201,"duration_ms":15,"msg":"request completed"}
+{"level":30,"time":1796445750620,"service":"erp-api","module":"http","correlation_id":"01a24482-c55a-7000-8e29-f9025bd8fa12","action":"request","method":"GET","path":"/api/public/v1/sales/sales-invoices","status":200,"duration_ms":2,"msg":"request completed"}
+{"level":30,"time":1796445750629,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ✓ src/__db__/api_platform/rate-limits.db.spec.ts (6 tests) 1405ms
+{"level":30,"time":1796445750797,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1796445750829,"service":"erp-api","module":"notifications","channel":"fcm","disabled":true,"msg":"fcm channel DISABLED (FCM_CREDENTIALS unset) — pushes are logged + dropped as ok:false"}
+{"level":30,"time":1796445750833,"service":"erp-api","module":"notifications","template":"login_notification","correlation_id":"01a24482-c334-7000-bbbc-c8f72dc0711e","msg":"email delivered"}
+{"level":30,"time":1796445750922,"service":"erp-api","module":"http","correlation_id":"01a24482-c685-7000-9ecf-e13f0a195416","action":"request","method":"GET","path":"/api/public/v1/sales/sales-invoices","status":200,"duration_ms":4,"msg":"request completed"}
+{"level":30,"time":1796445750965,"service":"erp-api","module":"http","correlation_id":"01a24482-c6b1-7001-b285-a0467580d541","action":"request","method":"GET","path":"/api/public/v1/partners/partners","status":200,"duration_ms":4,"msg":"request completed"}
+{"level":30,"time":1796445751010,"service":"erp-api","module":"http","correlation_id":"01a24482-c6df-7000-aaa4-f5b586fa2410","action":"request","method":"GET","path":"/api/public/v1/partners/partners?q=XT-01A24482","status":200,"duration_ms":3,"msg":"request completed"}
+{"level":30,"time":1796445751020,"service":"erp-api","module":"http","correlation_id":"01a24482-c6e9-7000-a511-fd0b12ed25c4","action":"request","method":"GET","path":"/api/public/v1/partners/partners?q=XT-01A24482","status":200,"duration_ms":3,"msg":"request completed"}
+{"level":30,"time":1796445751023,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ✓ src/__db__/api_platform/public-auth.db.spec.ts (7 tests) 357ms
+ ✓ src/__db__/api_platform/api-key-lifecycle.db.spec.ts (6 tests) 67ms
+
+ Test Files  3 passed (3)
+      Tests  19 passed (19)
+   Start at  04:42:13
+   Duration  17.48s (transform 6.22s, setup 0ms, collect 10.85s, tests 1.83s, environment 0ms, prepare 54ms)
+
+2026-12-05 04:42:31.136 UTC [7771] LOG:  received fast shutdown request
+
+2026-12-05 04:42:31.136 UTC [7771] LOG:  aborting any active transactions
+2026-12-05 04:42:31.137 UTC [7771] LOG:  background worker "logical replication launcher" (PID 7777) exited with exit code 1
+
+2026-12-05 04:42:31.137 UTC [7869] FATAL:  terminating connection due to administrator command
+
+2026-12-05 04:42:31.140 UTC [7772] LOG:  shutting down
+2026-12-05 04:42:31.140 UTC [7772] LOG:  checkpoint starting: shutdown immediate
+
+(node:7830) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:7830) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-12-05 04:42:31.171 UTC [7772] LOG:  checkpoint complete: wrote 3598 buffers (22.0%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.017 s, sync=0.012 s, total=0.032 s; sync files=3666, longest=0.001 s, average=0.001 s; distance=36021 kB, estimate=36021 kB; lsn=0/380BF00, redo lsn=0/380BF00
+
+2026-12-05 04:42:31.180 UTC [7771] LOG:  database system is shut down
+

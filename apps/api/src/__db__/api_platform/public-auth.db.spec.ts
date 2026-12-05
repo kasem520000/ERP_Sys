@@ -1,6 +1,8 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-import { ensureTestDb, seedTenants, superuserClient, TENANT_A } from "../test-db";
+import { generateUuidV7 } from "@erp/domain-core";
+
+import { ensureTestDb, seedTenants, superuserClient, TENANT_A, TENANT_B } from "../test-db";
 import { reloadEnv } from "../../config/env";
 import { AppModule } from "../../app.module";
 import { closeDb } from "../../infra/db/client";
@@ -34,6 +36,14 @@ import { PUBLIC_ROUTE_TABLE } from "../../modules/api_platform/application/publi
  *   ROUTE_PERMISSIONS with the documented exclusion filter — every row's
  *   twin is verbatim (the same permission) and NO excluded-namespace
  *   row rides the table (the W-87 parity test's substrate).
+ *
+ * PHASE-055 (W-86 — T-06, dated 2026-12-05) — THE CROSS-TENANT ATTACK
+ * (acceptance #1's arm at the HTTP level, the wave's own exit bar): one
+ * tenant's key can never reach another tenant's data — the synthetic
+ * principal's tenant GUC confines the ordinary controller's reads to the
+ * KEY's OWN tenant (RLS preserved on public paths; the positive control
+ * proves the fixture is visible to its own tenant's key, so the
+ * invisibility is the RLS floor, never absence).
  */
 
 const audit = new AuditService(new DrizzleAuditStore());
@@ -90,8 +100,12 @@ async function get(
   return { status: response.status, body };
 }
 
-async function issueKey(name: string, scopes: readonly string[]): Promise<string> {
-  const issued = await keys.issue(ACTOR, TENANT_A, ISSUER, {
+async function issueKey(
+  name: string,
+  scopes: readonly string[],
+  tenantId: string = TENANT_A,
+): Promise<string> {
+  const issued = await keys.issue(ACTOR, tenantId, ISSUER, {
     name,
     nameAr: null,
     scopes,
@@ -183,5 +197,36 @@ describe("the public auth guard (T-04 — acceptance #2's arm at the HTTP level)
           rule.sessionPath === "/api/v1/sales/sales-invoices" && rule.permission === "sales.invoices.view",
       ),
     ).toBe(true);
+  });
+
+  // PHASE-055 (W-86 — T-06): the wave's own exit bar — the cross-tenant
+  // attack refused at the RLS floor (acceptance #1's arm at the HTTP
+  // level, on the SAME ordinary controller the same-handler proof rides).
+  it("the cross-tenant attack: one tenant's key can never reach another tenant's data (RLS confines the synthetic principal)", async () => {
+    // The A-side fixture: a partner ONLY tenant A holds (a unique fragment
+    // in the name — the listing's own q filter isolates the row, so the
+    // page never hides the proof behind pagination).
+    const crossCode = `XT-${generateUuidV7().slice(0, 8).toUpperCase()}`;
+    await suKey.query(
+      `INSERT INTO partners (id, tenant_id, kind, code, name) VALUES ($1, $2, 'CUSTOMER', $3, $4)`,
+      [generateUuidV7(), TENANT_A, crossCode, `Cross Tenant Fixture ${crossCode}`],
+    );
+    // THE POSITIVE CONTROL: A's own key sees the fixture (the invisibility
+    // below is the RLS floor, never absence).
+    const aKey = await issueKey("Cross-tenant A probe", ["partners.view"]);
+    const aList = await get(`/api/public/v1/partners/partners?q=${crossCode}`, {
+      authorization: `Bearer ${aKey}`,
+    });
+    expect(String(aList.status)).toBe("200");
+    expect(JSON.stringify(aList.body)).toContain(crossCode);
+    // THE ATTACK: B's key reads the SAME filtered listing — A's fixture is
+    // INVISIBLE (the tenant GUC is the KEY's own tenant; the ordinary
+    // controller's reads never cross the RLS floor).
+    const bKey = await issueKey("Cross-tenant B probe", ["partners.view"], TENANT_B);
+    const bList = await get(`/api/public/v1/partners/partners?q=${crossCode}`, {
+      authorization: `Bearer ${bKey}`,
+    });
+    expect(String(bList.status)).toBe("200");
+    expect(JSON.stringify(bList.body)).not.toContain(crossCode);
   });
 });

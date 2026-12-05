@@ -1,0 +1,4 @@
+
+> @erp/api@0.1.0 typecheck /home/z/my-project/ERP_Sys_clone/apps/api
+> tsc --noEmit -p tsconfig.json
+
