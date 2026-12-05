@@ -112,3 +112,90 @@ completion, on the step-1 head `5d928a7`).
 
 NEXT (step 3): the audit-file export wizard + the ZATCA dashboard + the ETA board +
 the closure acts. NOT production approval — تسليم لا قبول.
+
+---
+
+# STEP 3 — the audit-file wizard + the ZATCA dashboard + the ETA board + the wave's closure
+
+**Delivered 2026-12-05** (T-15, D-16; the standing order honored: this step pushed at its
+own completion, on the step-2 head `b9bc6d3`).
+
+| Layer | The delivery |
+|---|---|
+| **THE SAF-T-STYLE AUDIT-FILE WIZARD** `/tax/audit-file` | THE WINDOW STEP (from/to — both required by the export's own law) + THE EXPORT ACT + THE RESULT CARD (the file face rendered VERBATIM: the schema version · the sha256 digest · the byte size · the expiry) + THE DOWNLOAD LINK (the signed URL) + the intro sentence stating the honesty — a SAF-T-STYLE map per the documented schema, never a national-conformance claim (the GATE discipline) |
+| **THE ZATCA PHASE-2 DASHBOARD** `/tax/zatca` | THE SUBMISSIONS TABLE (the clearance/reporting pipeline — the ICV counters + the PIH stamps truncated + the status badges + the cleared/reported stamps, all VERBATIM) + THE SUBMIT DIALOG (the invoice + the environment select: SIMULATION/PRODUCTION) + **THE REJECTION TRIAGE DIALOG** (the authority's reason codes joined + the note — the structured triage) + **THE RESUBMISSION CHAINING** (a REJECTED row's retry posts the NEW-row body: the invoiceId + retryOf the rejected parent — history append-only) + THE CSID LIFECYCLE TABLE (ENROLLING → ACTIVATE → ACTIVE → REVOKE; the recorded-enrollment surface under the GATE law — the private key NEVER renders: the secrets floor, the `secretKeyRef` is server-side only) + THE TYPED-REFUSAL SURFACE (the ZATCA_REGIME_UNVERIFIED dedicated sentence — the GATE discipline rendered through localizedTaxError, never a generic validation) |
+| **THE ETA MIRROR BOARD** `/tax/eta` | THE SUBMISSIONS TABLE (SUBMITTED → ACCEPTED with the document digests truncated + the acceptance stamps) + THE SUBMIT DIALOG + THE REJECTION CODES DIALOG + the retry chaining (the same NEW-row law) + **THE GATE NOTE rendered on the board** (the documented stub's own refusal sentence — DR-003's DEFERRED record stands) |
+| The pages (3) | `/[locale]/tax/audit-file` (a pure act surface — the session read gates the honest forbidden state) · `/[locale]/tax/zatca` (the CSID fetch degrades honestly on its own key — both keys owner-only by the 0152 role grants) · `/[locale]/tax/eta` — the page pattern VERBATIM |
+| The tests (3 files · 12 arms) | audit-file (3: the exact export body + the file face VERBATIM + the download link + the AR parity) · zatca (5: the pipeline VERBATIM incl. the counters + the secrets floor (the private key NEVER renders) + the exact submit body + the rejection triage + the ZATCA_REGIME_UNVERIFIED dedicated sentence + the AR parity) · eta (4: the mirror VERBATIM + the gate note + the exact submit body + the ETA_REGIME_UNVERIFIED dedicated sentence + the AR parity) |
+
+## THE F1 DATED CORRECTION (2026-12-05, at step 3 — the step-2 battery row's arithmetic error, self-caught):
+
+The step-2 README row (above) claimed "**2,480/2,480 EXACT (web 366)**" — the arithmetic
+was WRONG: the honest step-2 count is **2,460/2,460 (web 370 = 356 + the 14 new arms:
+4+3+3+4)**. The step-2 TURBO `--force` run's api task failed (the disclosed load-dependent
+INV-023 timeout) and turbo KILLED the still-running web task mid-run — its summary never
+printed in `unit-step2.log`; the numbers in the row were drafted before the log's own
+arithmetic was re-verified, the exact class the repo's F1 law exists to correct. THE
+STANDING EVIDENCE: the step-2 log's own per-suite lines (api 1,250 standalone re-run ·
+mobile 393 · desktop 274 · ui 43 · contracts 56 · domain-core 38 · sync-core 36) + the
+four step-2 test files green standalone (14/14). THE FULL RE-PROOF AT STEP 3 (this
+section's battery, 0 cached): **2,472/2,472 EXACT** — the arithmetic now proven end-to-end
+(api 1,250 · web 382 (= 356 + 14 + 12) · mobile 393 · desktop 274 · ui 43 · contracts 56 ·
+domain-core 38 · sync-core 36 = **2,472 = 2,412 standing + 60 new** (34 step-1 + 14 step-2
++ 12 step-3)).
+
+## The step's battery (every log this folder, the `-step3` suffix — 0 cached, foreground)
+
+| Check | Result | Log |
+|---|---|---|
+| typecheck | **clean 8/8** | `typecheck-step3.log` |
+| lint | **clean 8/8** | `lint-step3.log` |
+| depcruise | **clean** | `depcruise-step3.log` |
+| docs:validate | **34/34** | `docs-step3.log` |
+| id-ledger | **0 errors — implemented G 70 · INV 38 · BR 108** | `ledger-step3.log` |
+| permissions drift | **394 = 394** | `drift-step3.log` |
+| ROUTE_PERMISSIONS recount | **1,383 · SESSION_ROUTES 31 (unchanged — a WEB wave)** | `recount-step3.log` |
+| i18n parity | **8,296 = 8,296** | `i18n-step3.log` |
+| mobile i18n | **371 = 371** | `mobile-i18n-step3.log` |
+| capabilities matrix | **agree** | `capabilities-step3.log` |
+| THE FULL UNIT BATTERY | **8/8 — 2,472/2,472 EXACT (0 cached)** | `unit-step3.log` |
+
+## The wave's own honest notes (the step's)
+
+1. **THE SECRETS FLOOR pinned in the spec**: the CSID table's private key NEVER renders —
+   the `secretKeyRef` is a server-side path only; the spec asserts
+   `queryByText("/secrets/...")` is null.
+2. **THE DOUBLE-BUTTON CATCH** (the dialog pattern): the submit dialog's own button
+   shares its name with the card action that opens it — the tests click the LAST of the
+   getAllByRole pair (the same-increment fix the earlier board tests established).
+3. **THE REGIME-GATE RENDERING LAW**: the gate surfaces through the typed refusal (the
+   dedicated ZATCA/ETA_UNVERIFIED sentences via localizedTaxError) when an act refuses —
+   never a pre-emptive claim for viewers without the act permission (the first draft's
+   misleading conditional removed in the same increment); the ETA board's standing gate
+   NOTE is the documented stub's own sentence (the DR-003 record), rendered on the board
+   itself.
+
+## W-79's wave closure (the three steps, every one pushed at its own completion)
+
+- Step 1 `5d928a7` — the foundations + the three named boards (provisions · calendar ·
+  declarations) + the nav group + the 261 keys + the four test files (34 arms).
+- Step 2 `b9bc6d3` — the WHT/excise/stamp/equity-EPS surfaces as the routes' own boards
+  + the four test files (14 arms).
+- Step 3 (this commit) — the audit-file wizard + the ZATCA dashboard + the ETA board +
+  the three test files (12 arms) + the F1 dated correction + the closure evidence.
+
+THE WAVE'S EXIT (the master plan's own letter — "Exit: acceptance arms for the surfaces
+green"): the D-16 screens ALL DELIVERED — the ten surfaces over the ten route families,
+the DATA-SLOT law pinned per board (the verbatim listings · the exact POST bodies with
+absent optionals · the AR parities · the typed-refusal dedicated sentences), the NAV
+registry + the ⌘K palette + the FALLBACK_CRUMBS riding the same rows, the AR/EN parity
+BY BOTH COUNTS (8,296 = 8,296), the RTL verification (the money/digest LTR-isolated
+cells inside the RTL flow). THE CONSTANTS: the chain 155 unchanged (a WEB wave — no
+migration) · the catalog 400 · the drift 394 · ROUTE_PERMISSIONS 1,383 · SESSION_ROUTES
+31 · i18n 8,296 · mobile 371 · the unit battery 2,412 → 2,472 (+60).
+
+NEXT: W-80 — the reports + the proof pack (T-16's golden share: the FIVE tax report
+contracts — the registry 136 → 141 ALL PIN SITES TOGETHER — + the goldens G-71/G-72 +
+the INV-039 invariant + the RLS matrix A1–A10 over the new tables + the cross-phase
+failure packs + the grep-based no-fabricated-rates check). NOT production approval —
+تسليم لا قبول.
