@@ -1182,6 +1182,66 @@ are tenant-granted beyond the baseline).
 > whole-module bare key; the two-key exception quality/trade stands untouched). Ledger-free by
 > design: zero CoA markers, zero account purposes — the engine gates, it never posts.
 
+### §3.31 Platform — public API & webhooks (PHASE-055; catalog 394 → 401 at W-82)
+
+The Public API & Webhooks Platform (CR-25, the approved master plan's D-03 — the owner's 2026-12-05
+launch dispatch §1a): the tenant API keys (INV-040 — hashed storage, the raw shown exactly once),
+the scopes mirroring the matrix verbatim, the outbound webhooks with the delivery console (UX-09),
+and the read-only BI feeds. **The NAMING DISCLOSURE (D-03's own record): the `platform.` prefix
+here is the API-platform MODULE namespace — NEVER the platform-staff plane of §3.10; these are
+TENANT-plane keys (the tenant's own settings surfaces), exactly as the phase doc §4 spells
+them.** **All seven keys seed in migration `0158` §1 (the W-82 foundation wave, 2026-12-05 — the
+permission catalog extends 394 → 401; seed = mirror, zero drift from the first increment).** The
+entitlement/authorization divergence (the §3.23–§3.30 precedent, deliberate): the FOUR FEATURE
+FLAGS — `platform.api.keys` (the key management + the key-authenticated plane's base) ·
+`platform.api.public` (the versioned `/api/public/v1/*` mirror) · `platform.api.webhooks` (the
+outbound engine + the console) · `platform.api.bi_feeds` (the read-only OData-subset/CSV feeds) —
+are the ENTITLEMENT keys: **per the phase doc §4's own explicit sentence ("the public API flag
+defaults on for enterprise-tier templates only"), `platform.api.public` grants to the ENTERPRISE
+plan row ONLY; the other three grant to business + enterprise (0158 §2). STARTER GETS NONE — the
+declared neutral zero. NO industry-template manifest enablements (D-04: plan-gated, never
+template-gated — the capabilities matrix stays agreeing with zero delta).** The seven keys below
+are the AUTHORIZATION surface and ride ROLES (0158 §1) — never the plans. **The PUBLIC API SURFACE
+ITSELF ADDS NO USER PERMISSIONS (the doc §4's own letter): it mirrors the EXISTING matrix through
+key scopes — a key's scope set is a subset of the matrix keys, and the public routes require the
+same permission their session-plane twins do (D-07/D-09). Ledger-free by design (red line §6.3):
+the API platform records credentials and deliveries; it never posts — INV-040 is the phase's
+ONLY reserved id (NO G, NO BR).**
+
+| Permission | Description EN / AR | Minimal roles | Scope | Risky |
+|------------|---------------------|---------------|-------|-------|
+| `platform.api.keys.manage` | Issue, list, and revoke the tenant API keys — INV-040's show-once raw, the SHA-256 at rest / إصدار مفاتيح API للمستأجر وعرضها وإلغاؤها | owner | tenant | **yes** (key issuance creates NON-USER credentials — the riskiest act on the plane; the raw key is shown exactly ONCE at creation and NEVER persisted, never logged (INV-040 — the closure grep + integration proof); revocation is immediate and the revoked key is frozen evidence) |
+| `platform.api.keys.rotate` | Rotate a key — the successor pair law (the successor issued and the old key revoked in ONE transaction; the raw successor shown once) / تدوير المفتاح: إصدار البديل وإلغاء القديم في معاملة واحدة | owner | tenant | **yes** (the rotation pair is one transaction — a rotated key can never stay live beside its successor; the audit trail carries both ids) |
+| `platform.api.allowlists.manage` | Manage the per-key IP allowlists — the exact-match law (the empty list = allow-all) / إدارة قوائم IP المسموحة للمفتاح: التطابق التام | owner | tenant | no (audited master data — but an allowlist edit changes who can present the key from where; the exact-match law, CIDR deliberately not shipped) |
+| `platform.api.webhooks.manage` | Manage the outbound webhook endpoints — the CRUD, enable/disable, the sealed secret rotation, and the manual resend / إدارة نقاط الويب-هوكس الصادرة | owner | tenant | **yes** (the endpoints receive the event-carried state export — a mistyped URL leaks data off-platform; the signing secret is SEALED at rest (the AES-256-GCM envelope), shown once at creation and rotation; the manual resend re-runs a delivered event under the same laws) |
+| `platform.api.deliveries.view` | View the webhook delivery console — the per-endpoint history and the payload viewer (UX-09) / عرض سجل التسليم لكل نقطة وعارض الحمولة | owner | tenant | no (read-only over the append-only delivery ledger — the payload viewer renders the recorded payload VERBATIM, never a re-fetch) |
+| `platform.api.usage.view` | View the API usage surfaces — the per-key window counters and the tier consumption / عرض استخدام الـ API وعدادات النوافذ | owner | tenant | no (read-only over the sliding-window counters — the DATA-SLOT law: the figures are the limiter's own reads, zero client-side recomputation) |
+| `platform.api.scopes.manage` | Pick a key's scope set at issuance — ⊆ the issuing principal's own permissions, mirroring the matrix / اختيار نطاقات المفتاح عند الإصدار | owner | tenant | **yes** (the privilege floor: a key can never hold a scope its issuer lacks; the offered set IS the issuing principal's own permission set — the matrix verbatim, never a parallel catalog) |
+
+**Guarded routes** (ROUTE_PERMISSIONS — the keys-seed-first discipline, the §3.23–§3.30 precedent):
+the `/api/v1/platform/api-keys/*` and `/api/v1/platform/webhooks/*` session-plane families land
+with the W-83/W-84/W-88 service waves, each route on the exact keys above; the web plane (W-91)
+on the same keys; the reports (W-93) ride the module's own read keys per the §12 module-register
+reuse convention. Role grants per 0158 §1: the owner template holds all seven (the
+integration-admin class — the 0152 ZATCA/ETA trio precedent: key issuance creates non-user
+credentials); the accountant and the viewer get NONE (no route-bearing keys on those templates —
+the W-66 whitelist drift class avoided by design).
+
+> **[Dated 2026-12-05 (PHASE-055 W-82 — T-01, the foundation wave; the owner's launch dispatch
+> §1a): the seven keys seeded; ROUTE_PERMISSIONS stays 1,383 = 1,383.]** Migration 0158 §1 seeds
+> the catalog 394 → 401 with ZERO route rows added — the keys land first and the
+> `/api/v1/platform/api-keys/*` + `/api/v1/platform/webhooks/*` families bind them as the
+> W-83/W-84/W-88 service waves ship (the §3.23–§3.30 keys-seed-first precedent; every future
+> route-row addition carries its own dated note here, the 1,383 ledger discipline). The FOUR
+> FEATURE FLAGS (`platform.api.keys` · `platform.api.public` · `platform.api.webhooks` ·
+> `platform.api.bi_feeds`) grant per 0158 §2 — public on ENTERPRISE only (the doc §4's own
+> letter), the other three on business + enterprise, starter at the DECLARED NEUTRAL ZERO — with
+> NO industry-template manifest enablements (D-04) and the closed-catalog registration riding the
+> SAME increment at feature-catalog.ts (the W-73 honest-catch lesson). The public surface itself
+> adds ZERO user permissions: the `/api/public/v1/*` mirror enforces the SAME permission keys
+> this matrix already catalogues, resolved through key scopes (D-07/D-09 — the parity contract
+> test proves it). Ledger-free by design: zero CoA markers, zero account purposes.
+
 ## 4. Segregation of duties & approval limits
 
 1. **Creator ≠ approver** for every approval-separated action, unless the tenant enables

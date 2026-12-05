@@ -13776,3 +13776,160 @@ export const equityShareMovements = pgTable(
     index("ix_equity_share_movements_tenant_date").on(table.tenantId, table.movementDate),
   ],
 );
+
+/** PHASE-055 (W-82 — T-01, migration 0156; H-21/N-10, INV-040): the tenant
+ * API key register — the raw key is shown exactly ONCE at creation and NEVER
+ * persisted (the SHA-256 `keyHash` the only stored credential form, the
+ * `keyPrefix` a non-secret display fragment); the scopes mirror the
+ * permissions matrix (the membership validated at the service); the rotation
+ * pair law (a rotation issues the successor + revokes the old key in one
+ * transaction). Evidence discipline: no DELETE. */
+export const apiKeys = pgTable(
+  "api_keys",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    updatedBy: uuid("updated_by"),
+    keyNo: text("key_no").notNull(),
+    keyPrefix: text("key_prefix").notNull(),
+    keyHash: text("key_hash").notNull(),
+    name: text("name").notNull(),
+    nameAr: text("name_ar"),
+    scopes: text("scopes").array().notNull(),
+    rateLimitTier: text("rate_limit_tier").notNull().default("BUSINESS"),
+    expiresAt: timestamp("expires_at", { withTimezone: true, mode: "string" }),
+    lastUsedAt: timestamp("last_used_at", { withTimezone: true, mode: "string" }),
+    status: text("status").notNull().default("ACTIVE"),
+    revokedAt: timestamp("revoked_at", { withTimezone: true, mode: "string" }),
+    revokedBy: uuid("revoked_by"),
+    rotatedTo: uuid("rotated_to"),
+    description: text("description"),
+    descriptionAr: text("description_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_api_keys_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_api_keys_tenant_no").on(table.tenantId, table.keyNo),
+    uniqueIndex("uq_api_keys_hash").on(table.keyHash),
+    index("ix_api_keys_tenant_status_created").on(table.tenantId, table.status, table.createdAt),
+    index("ix_api_keys_tenant_last_used").on(table.tenantId, table.lastUsedAt),
+  ],
+);
+
+/** PHASE-055 (W-82 — T-01, migration 0156; T-05): the per-key IP allowlist —
+ * the exact-match law (the empty list = allow-all; a non-empty list
+ * requires the source IP to match exactly; CIDR deliberately not shipped). */
+export const apiIpAllowlists = pgTable(
+  "api_ip_allowlists",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    updatedBy: uuid("updated_by"),
+    apiKeyId: uuid("api_key_id").notNull(),
+    ipAddress: text("ip_address").notNull(),
+    description: text("description"),
+    descriptionAr: text("description_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_api_ip_allowlists_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_api_ip_allowlists_key_ip").on(table.apiKeyId, table.ipAddress),
+    index("ix_api_ip_allowlists_tenant_key").on(table.tenantId, table.apiKeyId),
+  ],
+);
+
+/** PHASE-055 (W-82 — T-01, migration 0156; T-05, IN-20): the per-key
+ * sliding-window usage ledger — the limiter's own buckets (the minute/hour
+ * pair) and the usage surfaces' data source (the DATA-SLOT law). */
+export const apiUsageCounters = pgTable(
+  "api_usage_counters",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    apiKeyId: uuid("api_key_id").notNull(),
+    windowStart: timestamp("window_start", { withTimezone: true, mode: "string" }).notNull(),
+    windowSeconds: integer("window_seconds").notNull(),
+    callCount: integer("call_count").notNull().default(0),
+  },
+  (table) => [
+    uniqueIndex("uq_api_usage_counters_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_api_usage_counters_key_window")
+      .on(table.apiKeyId, table.windowStart, table.windowSeconds),
+    index("ix_api_usage_counters_tenant_key_window")
+      .on(table.tenantId, table.apiKeyId, table.windowStart),
+  ],
+);
+
+/** PHASE-055 (W-82 — T-01, migration 0157; IN-21/T-08): the outbound webhook
+ * subscription register — the https target, the subscribed event types (the
+ * PHASE-052 bus topics + the CDC entity events), and the SEALED signing
+ * secret (the AES-256-GCM envelope's ciphertext+iv+tag — shown once at
+ * creation and at rotation, the INV-040 show-once discipline's own class).
+ * Evidence discipline: no DELETE (a disabled endpoint is a state, never a
+ * removal). */
+export const webhookEndpoints = pgTable(
+  "webhook_endpoints",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    updatedBy: uuid("updated_by"),
+    endpointNo: text("endpoint_no").notNull(),
+    url: text("url").notNull(),
+    eventTypes: text("event_types").array().notNull(),
+    secretCiphertext: text("secret_ciphertext").notNull(),
+    secretIv: text("secret_iv").notNull(),
+    secretTag: text("secret_tag").notNull(),
+    secretRotatedAt: timestamp("secret_rotated_at", { withTimezone: true, mode: "string" }),
+    status: text("status").notNull().default("ACTIVE"),
+    disabledAt: timestamp("disabled_at", { withTimezone: true, mode: "string" }),
+    disabledReason: text("disabled_reason"),
+    lastSuccessAt: timestamp("last_success_at", { withTimezone: true, mode: "string" }),
+    lastFailureAt: timestamp("last_failure_at", { withTimezone: true, mode: "string" }),
+    description: text("description"),
+    descriptionAr: text("description_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_webhook_endpoints_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_webhook_endpoints_tenant_no").on(table.tenantId, table.endpointNo),
+    index("ix_webhook_endpoints_tenant_status_created")
+      .on(table.tenantId, table.status, table.createdAt),
+  ],
+);
+
+/** PHASE-055 (W-82 — T-01, migration 0157; IN-21/IN-25, T-08+T-09): the
+ * append-only outbound delivery ledger — the per-endpoint monotonic `seq`
+ * (the CDC cursor replay's own floor: ONE delivery row per (endpoint, seq)),
+ * the event-carried payload, the exponential-backoff retry ladder, and the
+ * outcome ladder PENDING → DELIVERED/EXHAUSTED feeding the auto-disable.
+ * Evidence discipline: no DELETE (append-once history). */
+export const webhookDeliveries = pgTable(
+  "webhook_deliveries",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    endpointId: uuid("endpoint_id").notNull(),
+    seq: bigint("seq", { mode: "number" }).notNull(),
+    eventType: text("event_type").notNull(),
+    entityType: text("entity_type").notNull(),
+    entityId: uuid("entity_id").notNull(),
+    payload: jsonb("payload").notNull(),
+    attempts: integer("attempts").notNull().default(0),
+    nextRetryAt: timestamp("next_retry_at", { withTimezone: true, mode: "string" }),
+    lastAttemptAt: timestamp("last_attempt_at", { withTimezone: true, mode: "string" }),
+    status: text("status").notNull().default("PENDING"),
+    deliveredAt: timestamp("delivered_at", { withTimezone: true, mode: "string" }),
+    httpStatus: integer("http_status"),
+    responseDigest: text("response_digest"),
+    description: text("description"),
+    descriptionAr: text("description_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_webhook_deliveries_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_webhook_deliveries_endpoint_seq").on(table.endpointId, table.seq),
+    index("ix_webhook_deliveries_tenant_entity_seq")
+      .on(table.tenantId, table.entityType, table.endpointId, table.seq),
+    index("ix_webhook_deliveries_tenant_status_retry")
+      .on(table.tenantId, table.status, table.nextRetryAt),
+  ],
+);

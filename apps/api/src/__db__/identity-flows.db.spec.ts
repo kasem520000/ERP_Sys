@@ -233,7 +233,14 @@ describe("seeds (acceptance 9)", () => {
     // · the WHT · the excise · the stamp · the calendar pair · the
     // audit-file export · the TP view · the ZATCA pair · the ETA; the
     // drift CLI agrees: matrix 394 = seed 394).
-    expect(result.rows[0]?.n).toBe(394);
+    // + 7 PHASE-055 W-82 keys (0158 seed §1, matrix §3.23 — the launch
+    // dispatch §1a; the API-platform management plane: the key pair
+    // (manage + rotate) · the allowlist · the webhook pair (manage +
+    // deliveries.view) · the usage view · the scope picker; the
+    // `platform.` prefix is the API-platform MODULE namespace, never
+    // the platform-staff plane — the matrix §3.23 header's own record;
+    // the drift CLI agrees: matrix 401 = seed 401).
+    expect(result.rows[0]?.n).toBe(401);
   });
 
   it("nine system templates with template grants; owner carries identity keys", async () => {

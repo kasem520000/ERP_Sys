@@ -104,6 +104,10 @@ const SEED_PATHS = [
   // joins both lists together (matrix §3.7, 380 → 394) — the 0086/0092
   // lesson carried: the spec's copy extends in the SAME change.
   join(process.cwd(), "migrations", "0152_tax_grants.sql"), // PHASE-054 the fourteen compliance keys (380 → 394)
+  // PHASE-055 (CR-25, W-82): 0158 seeds the seven API-platform keys and
+  // joins both lists together (matrix §3.31, 394 → 401) — the standing
+  // lesson carried: the spec's copy extends in the SAME change.
+  join(process.cwd(), "migrations", "0158_api_platform_grants.sql"), // PHASE-055 the seven API-platform keys (394 → 401)
 ] as const;
 
 const matrixMarkdown = readFileSync(MATRIX_PATH, "utf8");

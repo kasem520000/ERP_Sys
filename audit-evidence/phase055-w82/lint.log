@@ -1,0 +1,55 @@
+
+> erp-platform@0.1.0 lint /home/z/my-project/ERP_Sys_clone
+> turbo run lint --force
+
+
+   • turbo 2.11.10
+   • Packages in scope: @erp/api, @erp/config, @erp/contracts, @erp/desktop, @erp/domain-core, @erp/mobile, @erp/sync-core, @erp/ui, @erp/web
+   • Running lint in 9 packages
+   • Remote caching disabled
+
+@erp/contracts:lint: cache bypass, force executing f895c815727fe81e
+@erp/mobile:lint: cache bypass, force executing a57272d3e04c7177
+@erp/web:lint: cache bypass, force executing 804c2b0751e56b82
+@erp/desktop:lint: cache bypass, force executing 46f8dbae274a1ca9
+@erp/domain-core:lint: cache bypass, force executing d9052e55fa3c8c56
+@erp/ui:lint: cache bypass, force executing 1e757494cd380b6c
+@erp/sync-core:lint: cache bypass, force executing ad4d573c0598ca6c
+@erp/api:lint: cache bypass, force executing 14ed15c0c944b520
+@erp/mobile:lint: 
+@erp/mobile:lint: > @erp/mobile@0.1.0 lint /home/z/my-project/ERP_Sys_clone/apps/mobile
+@erp/mobile:lint: > eslint .
+@erp/mobile:lint: 
+@erp/contracts:lint: 
+@erp/contracts:lint: > @erp/contracts@0.1.0 lint /home/z/my-project/ERP_Sys_clone/packages/contracts
+@erp/contracts:lint: > eslint .
+@erp/contracts:lint: 
+@erp/web:lint: 
+@erp/web:lint: > @erp/web@0.1.0 lint /home/z/my-project/ERP_Sys_clone/apps/web
+@erp/web:lint: > eslint .
+@erp/web:lint: 
+@erp/api:lint: 
+@erp/api:lint: > @erp/api@0.1.0 lint /home/z/my-project/ERP_Sys_clone/apps/api
+@erp/api:lint: > eslint .
+@erp/api:lint: 
+@erp/domain-core:lint: 
+@erp/domain-core:lint: > @erp/domain-core@0.1.0 lint /home/z/my-project/ERP_Sys_clone/packages/domain-core
+@erp/domain-core:lint: > eslint .
+@erp/domain-core:lint: 
+@erp/desktop:lint: 
+@erp/desktop:lint: > @erp/desktop@0.1.0 lint /home/z/my-project/ERP_Sys_clone/apps/desktop
+@erp/desktop:lint: > eslint .
+@erp/desktop:lint: 
+@erp/sync-core:lint: 
+@erp/sync-core:lint: > @erp/sync-core@0.1.0 lint /home/z/my-project/ERP_Sys_clone/packages/sync-core
+@erp/sync-core:lint: > eslint .
+@erp/sync-core:lint: 
+@erp/ui:lint: 
+@erp/ui:lint: > @erp/ui@1.0.0 lint /home/z/my-project/ERP_Sys_clone/packages/ui
+@erp/ui:lint: > eslint .
+@erp/ui:lint: 
+
+ Tasks:    8 successful, 8 total
+Cached:    0 cached, 8 total
+  Time:    52.443s 
+

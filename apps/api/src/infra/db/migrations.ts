@@ -961,6 +961,29 @@ export const MIGRATIONS: readonly string[] = [
   // 30/7/1 ladder's deduped inbox records — the dedupe axes: obligation +
   // window + due-date); ZERO table delta (the catalog stays 400).
   "0155_tax_notifications_category",
+  // PHASE-055 (W-82 — T-01, the launch dispatch §1a, 2026-12-05): the
+  // API-key registers (T-03's substrate — INV-040: the raw key never
+  // persisted, the SHA-256 hash the only stored form; +3 tables:
+  // api_keys + api_ip_allowlists + api_usage_counters; the catalog
+  // 400 → 405 across the three slots).
+  "0156_api_keys",
+  // PHASE-055 (W-82 — T-01): the outbound webhook registers (T-08/T-09's
+  // ledger — the sealed-secret endpoints + the append-only delivery
+  // ledger with the per-endpoint monotonic seq, the CDC replay's own
+  // floor; +2 tables; NO sixth table by design — the streams ride the
+  // deliveries).
+  "0157_webhooks",
+  // PHASE-055 (W-82 — T-01): THE DATA-ONLY GRANTS BLOCK (the 0152 §5
+  // precedent): the SEVEN platform.api.* keys (the drift 394 → 401
+  // zero-drift from the first increment — the honest count: the doc
+  // §4's seven families carried verbatim; the `platform.` prefix is
+  // the API-platform MODULE namespace, never the platform-staff plane)
+  // + the FOUR feature flags (platform.api.keys · platform.api.webhooks
+  // · platform.api.bi_feeds — the F1 underscore law; platform.api.public
+  // on the ENTERPRISE row only, the doc §4's own letter; the closed
+  // catalog registration rides the same increment at feature-catalog.ts
+  // — the W-73 honest-catch lesson); ZERO table delta.
+  "0158_api_platform_grants",
 ];
 
 /**

@@ -273,6 +273,10 @@ const PERMISSION_SEED_MIGRATIONS: readonly string[] = [
   // 380 → 394) — the 0086/0092 lesson carried: the CLI's copy extends in
   // the SAME change.
   "apps/api/migrations/0152_tax_grants.sql",
+  // PHASE-055 (CR-25, W-82): the seven API-platform keys (matrix §3.23,
+  // 394 → 401) — the CLI's copy extends in the SAME change (the standing
+  // lesson carried).
+  "apps/api/migrations/0158_api_platform_grants.sql",
 ];
 
 export async function main(): Promise<void> {

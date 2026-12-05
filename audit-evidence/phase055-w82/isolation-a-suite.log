@@ -1,0 +1,90 @@
+
+ RUN  v3.2.7 /home/z/my-project/ERP_Sys_clone/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... 
+ok
+
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/my-project/ERP_Sys_clone/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-05 03:05:45.859 UTC [10507] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-05 03:05:45.860 UTC [10507] LOG:  listening on IPv6 address "::1", port 41949
+2026-12-05 03:05:45.860 UTC [10507] LOG:  listening on IPv4 address "127.0.0.1", port 41949
+
+2026-12-05 03:05:45.860 UTC [10507] LOG:  listening on Unix socket "/tmp/.s.PGSQL.41949"
+
+2026-12-05 03:05:45.861 UTC [10510] LOG:  database system was shut down at 2026-12-05 03:05:45 UTC
+
+2026-12-05 03:05:45.863 UTC [10507] LOG:  database system is ready to accept connections
+
+2026-12-05 03:05:49.955 UTC [10592] ERROR:  new row violates row-level security policy for table "audit_events"
+2026-12-05 03:05:49.955 UTC [10592] STATEMENT:  INSERT INTO audit_events (id, tenant_id, action, entity_type, entity_id, via_platform_admin)
+	         VALUES ('cccccccc-9000-4000-8000-000000000009', $1, 'forge.tenant', 'tenant', $1, true)
+
+2026-12-05 03:05:49.963 UTC [10593] ERROR:  new row violates row-level security policy for table "audit_events"
+2026-12-05 03:05:49.963 UTC [10593] STATEMENT:  INSERT INTO audit_events (id, tenant_id, action, entity_type, entity_id, via_platform_admin)
+	         VALUES ('cccccccc-9000-4000-8000-00000000000a', NULL, 'forge.platform', 'tenant', $1, true)
+
+2026-12-05 03:05:49.971 UTC [10594] ERROR:  new row violates row-level security policy for table "plans"
+2026-12-05 03:05:49.971 UTC [10594] STATEMENT:  INSERT INTO plans (id, key, name, name_ar, price_amount, currency_code, limits, feature_keys)
+	         VALUES ('31111111-0000-4000-8000-00000000000f', 'rogue', 'Rogue', 'م rogue', 0, 'SAR',
+	                 '{}'::jsonb, ARRAY['platform.registration'])
+
+ ✓ src/__db__/isolation/platform-isolation.db.spec.ts (12 tests) 114ms
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  03:05:44
+   Duration  5.06s (transform 75ms, setup 0ms, collect 94ms, tests 114ms, environment 0ms, prepare 53ms)
+
+2026-12-05 03:05:50.012 UTC [10507] LOG:  received fast shutdown request
+2026-12-05 03:05:50.012 UTC [10507] LOG:  aborting any active transactions
+2026-12-05 03:05:50.014 UTC [10507] LOG:  background worker "logical replication launcher" (PID 10513) exited with exit code 1
+2026-12-05 03:05:50.014 UTC [10508] LOG:  shutting down
+2026-12-05 03:05:50.014 UTC [10508] LOG:  checkpoint starting: shutdown immediate
+
+2026-12-05 03:05:50.039 UTC [10508] LOG:  checkpoint complete: wrote 3262 buffers (19.9%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.015 s, sync=0.010 s, total=0.025 s; sync files=3296, longest=0.001 s, average=0.001 s; distance=32632 kB, estimate=32632 kB; lsn=0/34BCA80, redo lsn=0/34BCA80
+
+2026-12-05 03:05:50.047 UTC [10507] LOG:  database system is shut down
+

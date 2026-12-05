@@ -555,8 +555,26 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // law's own declared additive slot — the 0118/0123/0131/0143 precedent):
     // BOTH CHECKs widened WITH this wave's calendar reminder writer (the
     // 30/7/1 ladder's deduped inbox records); zero table delta; the chain
-    // 154 -> 155.]
-    expect(files.at(-1)?.tag).toBe("0155_tax_notifications_category");
+    // 154 -> 155.
+    // PHASE-055 (W-82 — T-01, dated 2026-12-05): the chain grows 155 -> 158 —
+    // the THREE foundation slots in ONE increment (the plan §2 D-01's honest
+    // count: the doc §4's own two + the data-only grants block its own slot
+    // per the 0152 precedent): 0156 the API-key registers (INV-040's
+    // substrate — the raw never persisted, the SHA-256 hash the only stored
+    // form, the exact-match allowlists, the sliding-window counters; THREE
+    // tables) · 0157 the outbound webhook registers (the sealed-secret
+    // endpoints + the append-only delivery ledger with the per-endpoint
+    // monotonic seq — the CDC replay's own floor, NO sixth table by design;
+    // TWO tables) · 0158 THE DATA-ONLY GRANTS BLOCK (the SEVEN
+    // platform.api.* keys 394 -> 401 zero-drift from the first increment +
+    // the FOUR feature flags — platform.api.public on the enterprise row
+    // only per the doc §4's own letter, the underscore shape per the F1
+    // law; the closed-catalog registration rides the same increment at
+    // feature-catalog.ts — the W-73 honest-catch lesson; ZERO table
+    // delta). FIVE new tenant tables; the catalog 400 -> 405;
+    // ROUTE_PERMISSIONS 1,383 UNCHANGED (keys-seed-first — the routes
+    // land with the service waves).]
+    expect(files.at(-1)?.tag).toBe("0158_api_platform_grants");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {

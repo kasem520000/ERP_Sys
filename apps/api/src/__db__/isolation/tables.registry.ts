@@ -751,6 +751,20 @@ export const TENANT_TABLES_REGISTRY: readonly RegisteredTenantTable[] = [
   { table: "eta_submissions" },
   { table: "asset_impairments" },
   { table: "equity_share_movements" },
+  // PHASE-055 (W-82, migrations 0156–0157 — T-01): the public API &
+  // webhooks cluster — FIVE tables. The tenant API keys (INV-040: the
+  // raw key never persisted, the SHA-256 hash the only stored form) ·
+  // the per-key exact-IP allowlists (the only DELETE-bearing member —
+  // an allowlist entry is removable data, never frozen evidence) · the
+  // sliding-window usage counters · the outbound webhook endpoints
+  // (the sealed-secret subscription register — a disabled endpoint is
+  // a state, never a removal) · the append-only delivery ledger with
+  // the per-endpoint monotonic seq (the CDC replay's own floor).
+  { table: "api_keys" },
+  { table: "api_ip_allowlists", deleteGranted: true },
+  { table: "api_usage_counters" },
+  { table: "webhook_endpoints" },
+  { table: "webhook_deliveries" },
 ];
 
 export const TENANT_TABLE_NAMES: readonly string[] = TENANT_TABLES_REGISTRY.map(

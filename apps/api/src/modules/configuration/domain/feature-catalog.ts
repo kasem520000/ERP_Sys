@@ -201,6 +201,20 @@ export const FEATURE_DEPS: Readonly<Record<string, readonly string[]>> = Object.
   "tax.audit_file": ["tax.engine", "accounting.general_ledger"],
   "tax.zatca_phase2": ["tax.engine"],
   "tax.eta": ["tax.engine"],
+  // PHASE-055 (W-82 — T-01, dated 2026-12-05): the four API-platform
+  // flags registered IN THE SAME INCREMENT as the 0158 plan grants (the
+  // W-73 honest-catch lesson — the BR-040 closure reports unknown keys
+  // as missing themselves; the registration never lags the grants).
+  // The closure-safe honest edges: keys is the base (a key-authenticated
+  // surface needs keys); public + bi_feeds ride the key-authenticated
+  // plane (their dependency edge); webhooks is the session-plane
+  // managed engine (no key dependency — the console manages it).
+  // Per the doc §4's own letter, platform.api.public lands on the
+  // ENTERPRISE plan row only (the 0158 grants block's own dated note).
+  "platform.api.keys": [],
+  "platform.api.public": ["platform.api.keys"],
+  "platform.api.webhooks": [],
+  "platform.api.bi_feeds": ["platform.api.keys"],
   // reporting
   "reporting.engine": ["accounting.general_ledger"],
   "reporting.financial_statements": ["reporting.engine"],
