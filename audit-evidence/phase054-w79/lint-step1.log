@@ -1,0 +1,55 @@
+
+> erp-platform@0.1.0 lint /home/z/my-project/ERP_Sys_clone
+> turbo run lint
+
+
+   • turbo 2.11.10
+   • Packages in scope: @erp/api, @erp/config, @erp/contracts, @erp/desktop, @erp/domain-core, @erp/mobile, @erp/sync-core, @erp/ui, @erp/web
+   • Running lint in 9 packages
+   • Remote caching disabled
+
+@erp/api:lint: cache hit, replaying logs 89c3df4fa29dd479
+@erp/api:lint: 
+@erp/api:lint: > @erp/api@0.1.0 lint /home/z/my-project/ERP_Sys_clone/apps/api
+@erp/api:lint: > eslint .
+@erp/api:lint: 
+@erp/sync-core:lint: cache hit, replaying logs ad4d573c0598ca6c
+@erp/sync-core:lint: 
+@erp/sync-core:lint: > @erp/sync-core@0.1.0 lint /home/z/my-project/ERP_Sys_clone/packages/sync-core
+@erp/sync-core:lint: > eslint .
+@erp/sync-core:lint: 
+@erp/domain-core:lint: cache hit, replaying logs d9052e55fa3c8c56
+@erp/domain-core:lint: 
+@erp/domain-core:lint: > @erp/domain-core@0.1.0 lint /home/z/my-project/ERP_Sys_clone/packages/domain-core
+@erp/domain-core:lint: > eslint .
+@erp/domain-core:lint: 
+@erp/web:lint: cache hit, replaying logs aecc3e746eecb4f3
+@erp/web:lint: 
+@erp/web:lint: > @erp/web@0.1.0 lint /home/z/my-project/ERP_Sys_clone/apps/web
+@erp/web:lint: > eslint .
+@erp/web:lint: 
+@erp/contracts:lint: cache hit, replaying logs f895c815727fe81e
+@erp/contracts:lint: 
+@erp/contracts:lint: > @erp/contracts@0.1.0 lint /home/z/my-project/ERP_Sys_clone/packages/contracts
+@erp/contracts:lint: > eslint .
+@erp/contracts:lint: 
+@erp/ui:lint: cache hit, replaying logs 1e757494cd380b6c
+@erp/ui:lint: 
+@erp/ui:lint: > @erp/ui@1.0.0 lint /home/z/my-project/ERP_Sys_clone/packages/ui
+@erp/ui:lint: > eslint .
+@erp/ui:lint: 
+@erp/desktop:lint: cache hit, replaying logs 46f8dbae274a1ca9
+@erp/desktop:lint: 
+@erp/desktop:lint: > @erp/desktop@0.1.0 lint /home/z/my-project/ERP_Sys_clone/apps/desktop
+@erp/desktop:lint: > eslint .
+@erp/desktop:lint: 
+@erp/mobile:lint: cache hit, replaying logs a57272d3e04c7177
+@erp/mobile:lint: 
+@erp/mobile:lint: > @erp/mobile@0.1.0 lint /home/z/my-project/ERP_Sys_clone/apps/mobile
+@erp/mobile:lint: > eslint .
+@erp/mobile:lint: 
+
+ Tasks:    8 successful, 8 total
+Cached:    8 cached, 8 total
+  Time:    37ms >>> FULL TURBO
+

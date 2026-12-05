@@ -330,6 +330,22 @@ const FALLBACK_CRUMBS: Record<string, { group?: keyof Dictionary; label: keyof D
   "hr/recruitment": { group: "navHr", label: "hrRecruitmentTitle" },
   "hr/training": { group: "navHr", label: "hrTrainingTitle" },
   "hr/org-structure": { group: "navHr", label: "hrOrgStructureTitle" },
+  // -- PHASE-054 (W-79 — T-14/T-15, D-16): the tax & compliance web plane's
+  // TEN surfaces. The registry rows tax.provisions / tax.declarations /
+  // tax.equity / tax.withholding / tax.excise / tax.stamp / tax.calendar /
+  // tax.audit_file / tax.zatca / tax.eta (contracts NAV_ITEMS, the new tax
+  // group) drive the sidebar + ⌘K; these fallbacks cover nav-fetch failure
+  // (the support-sessions rule — crumbs only).
+  "tax/provisions": { group: "navTax", label: "taxProvisionsTitle" },
+  "tax/declarations": { group: "navTax", label: "taxDeclarationsTitle" },
+  "tax/equity": { group: "navTax", label: "taxEquityTitle" },
+  "tax/withholding": { group: "navTax", label: "taxWithholdingTitle" },
+  "tax/excise": { group: "navTax", label: "taxExciseTitle" },
+  "tax/stamp": { group: "navTax", label: "taxStampTitle" },
+  "tax/calendar": { group: "navTax", label: "taxCalendarTitle" },
+  "tax/audit-file": { group: "navTax", label: "taxAuditFileTitle" },
+  "tax/zatca": { group: "navTax", label: "taxZatcaTitle" },
+  "tax/eta": { group: "navTax", label: "taxEtaTitle" },
 };
 
 /**

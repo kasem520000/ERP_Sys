@@ -1732,6 +1732,282 @@ export interface Dictionary {
   taxErrState: string;
   taxErrAlreadyFiled: string;
   taxErrPackBinding: string;
+  // -- PHASE-054 (W-79 — T-14/T-15): the compliance pack's stable codes ------
+  taxErrRateUnverified: string;
+  taxErrDeclarationImmutable: string;
+  taxErrWhtAmbiguous: string;
+  taxErrWhtAlreadyDeducted: string;
+  taxErrZatcaRegimeUnverified: string;
+  taxErrEtaRegimeUnverified: string;
+
+  // -- PHASE-054 (W-79 — T-14/T-15, D-16): the tax & compliance boards' keys -----
+  // navigation (the tax group + the ten surfaces)
+  navTax: string;
+  // the shared tax vocabulary (kinds, columns, statuses)
+  taxKindCit: string;
+  taxKindZakat: string;
+  taxKindWht: string;
+  taxKindExcise: string;
+  taxKindStamp: string;
+  taxKindVat: string;
+  taxColJurisdiction: string;
+  taxColRate: string;
+  taxColEffectiveFrom: string;
+  taxColEffectiveTo: string;
+  taxStatusSubmitted: string;
+  taxStatusCleared: string;
+  taxStatusReported: string;
+  taxStatusFailed: string;
+  // /tax/provisions — the CIT provision runs board
+  taxProvisionsTitle: string;
+  taxProvisionsEmpty: string;
+  taxProvisionsColRunNo: string;
+  taxProvisionsColVerification: string;
+  taxProvisionsVerificationRequires: string;
+  taxProvisionsVerificationVerified: string;
+  taxProvisionsStatusComputed: string;
+  taxProvisionsCreateTitle: string;
+  taxProvisionsPeriod: string;
+  taxProvisionsPeriodYear: string;
+  taxProvisionsJurisdiction: string;
+  taxProvisionsRate: string;
+  taxProvisionsRateSource: string;
+  taxProvisionsRateHint: string;
+  taxProvisionsCreatedToast: string;
+  taxProvisionsDetailTitle: string;
+  taxProvisionsLinesTitle: string;
+  taxProvisionsColLine: string;
+  taxProvisionsColComponent: string;
+  taxProvisionsColAccount: string;
+  taxProvisionsComponentRevenue: string;
+  taxProvisionsComponentExpense: string;
+  taxProvisionsComponentDeduction: string;
+  taxProvisionsComponentAdjustment: string;
+  taxProvisionsAssetExtractTitle: string;
+  taxProvisionsColCategory: string;
+  taxProvisionsColClass: string;
+  taxProvisionsColLines: string;
+  taxProvisionsColPeriodAmount: string;
+  taxProvisionsTotalsDepreciation: string;
+  taxProvisionsTotalsAmortization: string;
+  taxProvisionsImpairmentTested: string;
+  taxProvisionsColAsset: string;
+  taxProvisionsColCost: string;
+  taxProvisionsCompute: string;
+  taxProvisionsComputedToast: string;
+  taxProvisionsVerify: string;
+  taxProvisionsVerifyEvidence: string;
+  taxProvisionsVerifiedToast: string;
+  taxProvisionsPost: string;
+  taxProvisionsPostConfirm: string;
+  taxProvisionsPostedToast: string;
+  taxProvisionsG71Journal: string;
+  // /tax/declarations — the non-VAT declaration family board
+  taxDeclarationsTitle: string;
+  taxDeclarationsEmpty: string;
+  taxDeclarationsFiledImmutable: string;
+  taxDeclarationsColDeclarationNo: string;
+  taxDeclarationsColKind: string;
+  taxDeclarationsColBase: string;
+  taxDeclarationsColAdjustments: string;
+  taxDeclarationsColFinalBase: string;
+  taxDeclarationsColFilingReference: string;
+  taxDeclarationsStatusPrepared: string;
+  taxDeclarationsStatusVerified: string;
+  taxDeclarationsStatusFiled: string;
+  taxDeclarationsCreateTitle: string;
+  taxDeclarationsCreateZakat: string;
+  taxDeclarationsCreateCit: string;
+  taxDeclarationsCreateExcise: string;
+  taxDeclarationsCreateStamp: string;
+  taxDeclarationsPeriod: string;
+  taxDeclarationsJurisdiction: string;
+  taxDeclarationsProvisionRun: string;
+  taxDeclarationsCreatedToast: string;
+  taxDeclarationsPrepare: string;
+  taxDeclarationsPreparedToast: string;
+  taxDeclarationsVerify: string;
+  taxDeclarationsVerifiedToast: string;
+  taxDeclarationsReject: string;
+  taxDeclarationsRejectReason: string;
+  taxDeclarationsRejectedToast: string;
+  taxDeclarationsFile: string;
+  taxDeclarationsFilingReference: string;
+  taxDeclarationsFiledToast: string;
+  taxDeclarationsArchive: string;
+  taxDeclarationsArchivedToast: string;
+  // /tax/calendar — the obligations board
+  taxCalendarTitle: string;
+  taxCalendarEmpty: string;
+  taxCalendarObligationsTitle: string;
+  taxCalendarDefinitionsTitle: string;
+  taxCalendarColTitle: string;
+  taxCalendarColObligation: string;
+  taxCalendarColDueDay: string;
+  taxCalendarColReminder: string;
+  taxCalendarColPeriod: string;
+  taxCalendarColDueDate: string;
+  taxCalendarColCompletedAt: string;
+  taxCalendarColDeclaration: string;
+  taxCalendarObligationReturn: string;
+  taxCalendarObligationRenewal: string;
+  taxCalendarObligationInstalment: string;
+  taxCalendarStatusCompleted: string;
+  taxCalendarMaterialize: string;
+  taxCalendarMaterializeToast: string;
+  taxCalendarComplete: string;
+  taxCalendarCompleteNote: string;
+  taxCalendarCompletedToast: string;
+  taxCalendarCancel: string;
+  taxCalendarCancelConfirm: string;
+  taxCalendarCancelledToast: string;
+  taxCalendarCreateTitle: string;
+  taxCalendarCode: string;
+  taxCalendarTitleLabel: string;
+  taxCalendarTitleArLabel: string;
+  taxCalendarDueDay: string;
+  taxCalendarMonthsAfter: string;
+  taxCalendarReminderLead: string;
+  taxCalendarCreatedToast: string;
+  taxCalendarDeactivate: string;
+  taxCalendarDeactivatedToast: string;
+  // /tax/withholding — the WHT rules + certificates board
+  taxWithholdingTitle: string;
+  taxWithholdingRulesTitle: string;
+  taxWithholdingRulesEmpty: string;
+  taxWithholdingCertificatesTitle: string;
+  taxWithholdingCertificatesEmpty: string;
+  taxWithholdingColRuleNo: string;
+  taxWithholdingColNature: string;
+  taxWithholdingColPartner: string;
+  taxWithholdingColCertificateNo: string;
+  taxWithholdingColSource: string;
+  taxWithholdingColDate: string;
+  taxWithholdingColAmount: string;
+  taxWithholdingColJournal: string;
+  taxWithholdingCreateTitle: string;
+  taxWithholdingRuleNo: string;
+  taxWithholdingNature: string;
+  taxWithholdingNatureHint: string;
+  taxWithholdingPartnerId: string;
+  taxWithholdingAccountId: string;
+  taxWithholdingCreatedToast: string;
+  taxWithholdingDeactivate: string;
+  taxWithholdingDeactivatedToast: string;
+  // /tax/excise — the excise positions board
+  taxExciseTitle: string;
+  taxExciseEmpty: string;
+  taxExciseColPositionNo: string;
+  taxExciseColItem: string;
+  taxExciseCreateTitle: string;
+  taxExciseItemId: string;
+  taxExciseCreatedToast: string;
+  taxExciseDeactivate: string;
+  taxExciseDeactivatedToast: string;
+  // /tax/stamp — the stamp duty registers board
+  taxStampTitle: string;
+  taxStampEmpty: string;
+  taxStampColRegisterNo: string;
+  taxStampColDocumentKind: string;
+  taxStampColFixedAmount: string;
+  taxStampCreateTitle: string;
+  taxStampDocumentKind: string;
+  taxStampRate: string;
+  taxStampFixedAmount: string;
+  taxStampRateOrFixedHint: string;
+  taxStampCreatedToast: string;
+  taxStampDeactivate: string;
+  taxStampDeactivatedToast: string;
+  // /tax/equity — the share register + the EPS board
+  taxEquityTitle: string;
+  taxEquityEmpty: string;
+  taxEquityColMovementNo: string;
+  taxEquityColDate: string;
+  taxEquityColKind: string;
+  taxEquityColQuantity: string;
+  taxEquityColConsideration: string;
+  taxEquityColSource: string;
+  taxEquityKindIssue: string;
+  taxEquityKindBuyback: string;
+  taxEquityKindConversion: string;
+  taxEquityKindOther: string;
+  taxEquityCreateTitle: string;
+  taxEquityMovementNo: string;
+  taxEquityMovementDate: string;
+  taxEquityQuantity: string;
+  taxEquityQuantityHint: string;
+  taxEquityConsideration: string;
+  taxEquitySourceRef: string;
+  taxEquityCreatedToast: string;
+  taxEquityEpsTitle: string;
+  taxEquityEpsCompute: string;
+  taxEquityEpsDays: string;
+  taxEquityEpsOpening: string;
+  taxEquityEpsWeighted: string;
+  taxEquityEpsNetIncome: string;
+  taxEquityEpsBasic: string;
+  taxEquityEpsOmitted: string;
+  taxEquityEpsDilutedNote: string;
+  // /tax/audit-file — the SAF-T-style export wizard
+  taxAuditFileTitle: string;
+  taxAuditFileIntro: string;
+  taxAuditFileExport: string;
+  taxAuditFileExportedToast: string;
+  taxAuditFileResultTitle: string;
+  taxAuditFileSchemaVersion: string;
+  taxAuditFileSha256: string;
+  taxAuditFileBytes: string;
+  taxAuditFileExpiresIn: string;
+  taxAuditFileDownload: string;
+  // /tax/zatca — the ZATCA Phase-2 dashboard
+  taxZatcaTitle: string;
+  taxZatcaSubmissionsTitle: string;
+  taxZatcaSubmissionsEmpty: string;
+  taxZatcaCsidTitle: string;
+  taxZatcaCsidEmpty: string;
+  taxZatcaColSubmissionNo: string;
+  taxZatcaColInvoiceNo: string;
+  taxZatcaColCounter: string;
+  taxZatcaColPih: string;
+  taxZatcaColClearedAt: string;
+  taxZatcaColReportedAt: string;
+  taxZatcaColSerialNo: string;
+  taxZatcaColNotBefore: string;
+  taxZatcaColNotAfter: string;
+  taxZatcaSubmitTitle: string;
+  taxZatcaInvoiceId: string;
+  taxZatcaEnvironment: string;
+  taxZatcaEnvSimulation: string;
+  taxZatcaEnvProduction: string;
+  taxZatcaSubmittedToast: string;
+  taxZatcaRetry: string;
+  taxZatcaRejectionTitle: string;
+  taxZatcaRejectionCodes: string;
+  taxZatcaRejectionNote: string;
+  taxZatcaCsidRecord: string;
+  taxZatcaCsidSerialNo: string;
+  taxZatcaCsidNotBefore: string;
+  taxZatcaCsidNotAfter: string;
+  taxZatcaCsidCertificate: string;
+  taxZatcaCsidPrivateKey: string;
+  taxZatcaCsidActivate: string;
+  taxZatcaCsidActivatedToast: string;
+  taxZatcaCsidRevoke: string;
+  taxZatcaCsidRevokeReason: string;
+  taxZatcaCsidRevokedToast: string;
+  taxZatcaCsidStatusEnrolling: string;
+  // /tax/eta — the Egypt ETA mirror board
+  taxEtaTitle: string;
+  taxEtaEmpty: string;
+  taxEtaColSubmissionNo: string;
+  taxEtaColInvoiceNo: string;
+  taxEtaColDigest: string;
+  taxEtaSubmitTitle: string;
+  taxEtaInvoiceId: string;
+  taxEtaSubmittedToast: string;
+  taxEtaRetry: string;
+  taxEtaRejectionCodes: string;
+  taxEtaGateNote: string;
 
   // -- T14-UI (PHASE-010): inventory & warehousing ---------------------------------
   // navigation
@@ -10223,6 +10499,281 @@ const ar: Dictionary = {
   taxErrState: "حالة الإقرار الضريبي لا تسمح بهذا الإجراء.",
   taxErrAlreadyFiled: "الإقرار الضريبي مقدَّم ولا يمكن تعديله.",
   taxErrPackBinding: "إصدار الحزمة غير مزروع — تُطبَّق الترقيات عبر بذور الهجرات فقط.",
+  // -- PHASE-054 (W-79 — T-14/T-15): the compliance pack's stable codes --
+  taxErrRateUnverified: "النسبة غير مُتحقَّقة — وضع ورقة العمل فقط؛ لا ترحيل بنسبة غير موثقة من مصدر معتمد.",
+  taxErrDeclarationImmutable: "الإقرار مُودَع — ثابت وغير قابل للتعديل (INV-039).",
+  taxErrWhtAmbiguous: "قاعدتان متطابقتان بالتحديد الأدق — حدِّد القاعدة بلا غموض.",
+  taxErrWhtAlreadyDeducted: "سبق استقطاع الضريبة عن هذا المستند — لا تكرار.",
+  taxErrZatcaRegimeUnverified: "بوابة ZATCA غير مُتحقَّقة — تُرفَض الإرسالات الفعلية حتى إتمام بوابات التحقق الأربع.",
+  taxErrEtaRegimeUnverified: "بوابة هيئة الضرائب المصرية غير مُتحقَّقة — الرفض الموثق قائم حتى إتمام التحقق.",
+  // -- PHASE-054 (W-79 — T-14/T-15, D-16): the tax & compliance boards' keys -----
+  // navigation (the tax group + the ten surfaces)
+  navTax: "الضرائب والامتثال",
+  // the shared tax vocabulary (kinds, columns, statuses)
+  taxKindCit: "ضريبة أرباح الشركات",
+  taxKindZakat: "الزكاة",
+  taxKindWht: "ضريبة الاستقطاع",
+  taxKindExcise: "الضريبة الانتقائية",
+  taxKindStamp: "رسوم الدمغة",
+  taxKindVat: "ضريبة القيمة المضافة",
+  taxColJurisdiction: "الولاية القضائية",
+  taxColRate: "النسبة",
+  taxColEffectiveFrom: "سارٍ من",
+  taxColEffectiveTo: "سارٍ إلى",
+  taxStatusSubmitted: "مُرسَل",
+  taxStatusCleared: "مُخالَص",
+  taxStatusReported: "مُبلَّغ",
+  taxStatusFailed: "فاشل",
+  // /tax/provisions — the CIT provision runs board
+  taxProvisionsTitle: "الاحتياطي الضريبي",
+  taxProvisionsEmpty: "لا توجد دورات احتياطي بعد",
+  taxProvisionsColRunNo: "رقم الدورة",
+  taxProvisionsColVerification: "التحقق",
+  taxProvisionsVerificationRequires: "يتطلب تحققًا",
+  taxProvisionsVerificationVerified: "مُتحقَّق",
+  taxProvisionsStatusComputed: "محسوب",
+  taxProvisionsCreateTitle: "إنشاء دورة احتياطي",
+  taxProvisionsPeriod: "الفترة المالية",
+  taxProvisionsPeriodYear: "السنة المالية",
+  taxProvisionsJurisdiction: "الولاية القضائية",
+  taxProvisionsRate: "النسبة (%)",
+  taxProvisionsRateSource: "مصدر النسبة",
+  taxProvisionsRateHint: "النسبة بيانات مستأجر مع مصدر موثق — لا نسبة مُختلقة أبدًا",
+  taxProvisionsCreatedToast: "أُنشئت دورة الاحتياطي",
+  taxProvisionsDetailTitle: "تفاصيل الدورة",
+  taxProvisionsLinesTitle: "بنيات الوعاء المحتسب",
+  taxProvisionsColLine: "السطر",
+  taxProvisionsColComponent: "المكوّن",
+  taxProvisionsColAccount: "الحساب",
+  taxProvisionsComponentRevenue: "إيرادات",
+  taxProvisionsComponentExpense: "مصروفات",
+  taxProvisionsComponentDeduction: "خصم",
+  taxProvisionsComponentAdjustment: "تسوية",
+  taxProvisionsAssetExtractTitle: "مستخرج الأصول الضريبي",
+  taxProvisionsColCategory: "الفئة",
+  taxProvisionsColClass: "الصنف",
+  taxProvisionsColLines: "عدد الأسطر",
+  taxProvisionsColPeriodAmount: "مبلغ الفترة",
+  taxProvisionsTotalsDepreciation: "إجمالي الإهلاك",
+  taxProvisionsTotalsAmortization: "إجمالي الاستنفاد",
+  taxProvisionsImpairmentTested: "الأصول غير المحددة العمر — خاضعة لاختبار الانخفاض فقط",
+  taxProvisionsColAsset: "الأصل",
+  taxProvisionsColCost: "التكلفة",
+  taxProvisionsCompute: "احتساب",
+  taxProvisionsComputedToast: "احتُسب الوعاء",
+  taxProvisionsVerify: "توثيق النسبة",
+  taxProvisionsVerifyEvidence: "دليل المصدر",
+  taxProvisionsVerifiedToast: "وُثّقت النسبة",
+  taxProvisionsPost: "ترحيل القيد (G-71)",
+  taxProvisionsPostConfirm: "الترحيل قيد استحقاق متوازن أحادي الاتجاه. أأكّد؟",
+  taxProvisionsPostedToast: "رُحِّل قيد الاحتياطي",
+  taxProvisionsG71Journal: "قيد اليومية (G-71)",
+  // /tax/declarations — the non-VAT declaration family board
+  taxDeclarationsTitle: "الإقرارات الضريبية",
+  taxDeclarationsEmpty: "لا توجد إقرارات بعد",
+  taxDeclarationsFiledImmutable: "الإقرار المُودَع ثابت — لا تعديل بعد الإيداع (INV-039)",
+  taxDeclarationsColDeclarationNo: "رقم الإقرار",
+  taxDeclarationsColKind: "النوع",
+  taxDeclarationsColBase: "الوعاء",
+  taxDeclarationsColAdjustments: "التسويات",
+  taxDeclarationsColFinalBase: "الوعاء النهائي",
+  taxDeclarationsColFilingReference: "مرجع الإيداع",
+  taxDeclarationsStatusPrepared: "مُعدّ",
+  taxDeclarationsStatusVerified: "مُدقَق",
+  taxDeclarationsStatusFiled: "مُودَع",
+  taxDeclarationsCreateTitle: "إنشاء إقرار",
+  taxDeclarationsCreateZakat: "ورقة إقرار الزكاة",
+  taxDeclarationsCreateCit: "إقرار ضريبة أرباح الشركات",
+  taxDeclarationsCreateExcise: "إقرار الضريبة الانتقائية",
+  taxDeclarationsCreateStamp: "إقرار رسوم الدمغة",
+  taxDeclarationsPeriod: "الفترة المالية",
+  taxDeclarationsJurisdiction: "الولاية القضائية",
+  taxDeclarationsProvisionRun: "دورة الاحتياطي (UUID)",
+  taxDeclarationsCreatedToast: "أُنشئ الإقرار",
+  taxDeclarationsPrepare: "تجهيز",
+  taxDeclarationsPreparedToast: "جُهّز الإقرار",
+  taxDeclarationsVerify: "تدقيق",
+  taxDeclarationsVerifiedToast: "دُوِّن الإقرار",
+  taxDeclarationsReject: "رفض",
+  taxDeclarationsRejectReason: "سبب الرفض",
+  taxDeclarationsRejectedToast: "رُفض الإقرار",
+  taxDeclarationsFile: "إيداع",
+  taxDeclarationsFilingReference: "مرجع الإيداع لدى الجهة",
+  taxDeclarationsFiledToast: "أُودع الإقرار",
+  taxDeclarationsArchive: "أرشفة",
+  taxDeclarationsArchivedToast: "أُرشف الإقرار",
+  // /tax/calendar — the obligations board
+  taxCalendarTitle: "التقويم الضريبي",
+  taxCalendarEmpty: "لا توجد التزامات بعد",
+  taxCalendarObligationsTitle: "الالتزامات",
+  taxCalendarDefinitionsTitle: "تعريفات الالتزامات",
+  taxCalendarColTitle: "العنوان",
+  taxCalendarColObligation: "نوع الالتزام",
+  taxCalendarColDueDay: "يوم الاستحقاق",
+  taxCalendarColReminder: "التذكير قبل (يوم)",
+  taxCalendarColPeriod: "الفترة",
+  taxCalendarColDueDate: "تاريخ الاستحقاق",
+  taxCalendarColCompletedAt: "أُنجز في",
+  taxCalendarColDeclaration: "الإقرار المرتبط",
+  taxCalendarObligationReturn: "إقرار",
+  taxCalendarObligationRenewal: "تجديد",
+  taxCalendarObligationInstalment: "قسط",
+  taxCalendarStatusCompleted: "مُنجز",
+  taxCalendarMaterialize: "توليد التزام",
+  taxCalendarMaterializeToast: "وُلِّد الالتزام",
+  taxCalendarComplete: "إنجاز",
+  taxCalendarCompleteNote: "ملاحظة الإنجاز",
+  taxCalendarCompletedToast: "أُنجز الالتزام",
+  taxCalendarCancel: "إلغاء",
+  taxCalendarCancelConfirm: "إلغاء الالتزام؟ لا يمكن استعادته.",
+  taxCalendarCancelledToast: "أُلغي الالتزام",
+  taxCalendarCreateTitle: "تسجيل تعريف التزام",
+  taxCalendarCode: "الرمز",
+  taxCalendarTitleLabel: "العنوان (إنجليزي)",
+  taxCalendarTitleArLabel: "العنوان (عربي)",
+  taxCalendarDueDay: "يوم الاستحقاق (1–28)",
+  taxCalendarMonthsAfter: "أشهر بعد نهاية الفترة",
+  taxCalendarReminderLead: "التذكير قبل الاستحقاق (يوم)",
+  taxCalendarCreatedToast: "سُجّل التعريف",
+  taxCalendarDeactivate: "تعطيل",
+  taxCalendarDeactivatedToast: "عُطّل التعريف",
+  // /tax/withholding — the WHT rules + certificates board
+  taxWithholdingTitle: "ضريبة الاستقطاع",
+  taxWithholdingRulesTitle: "قواعد الاستقطاع",
+  taxWithholdingRulesEmpty: "لا توجد قواعد بعد",
+  taxWithholdingCertificatesTitle: "شهادات الاستقطاع",
+  taxWithholdingCertificatesEmpty: "لا توجد شهادات بعد",
+  taxWithholdingColRuleNo: "رقم القاعدة",
+  taxWithholdingColNature: "الطبيعة",
+  taxWithholdingColPartner: "الشريك",
+  taxWithholdingColCertificateNo: "رقم الشهادة",
+  taxWithholdingColSource: "المصدر",
+  taxWithholdingColDate: "التاريخ",
+  taxWithholdingColAmount: "المبلغ المستقطع",
+  taxWithholdingColJournal: "قيد اليومية",
+  taxWithholdingCreateTitle: "تسجيل قاعدة استقطاع",
+  taxWithholdingRuleNo: "رقم القاعدة",
+  taxWithholdingNature: "الطبيعة (UPPERCASE_SNAKE)",
+  taxWithholdingNatureHint: "أدق قاعدة تفوز — القاعدة الخاصة بالشريك تغلب العامة",
+  taxWithholdingPartnerId: "الشريك (UUID — اختياري)",
+  taxWithholdingAccountId: "حساب المطلوب (UUID)",
+  taxWithholdingCreatedToast: "سُجّلت القاعدة",
+  taxWithholdingDeactivate: "تعطيل",
+  taxWithholdingDeactivatedToast: "عُطّلت القاعدة",
+  // /tax/excise — the excise positions board
+  taxExciseTitle: "الضريبة الانتقائية",
+  taxExciseEmpty: "لا توجد مراكز بعد",
+  taxExciseColPositionNo: "رقم المركز",
+  taxExciseColItem: "الصنف (UUID)",
+  taxExciseCreateTitle: "تسجيل مركز انتقائي",
+  taxExciseItemId: "الصنف (UUID)",
+  taxExciseCreatedToast: "سُجّل المركز",
+  taxExciseDeactivate: "تعطيل",
+  taxExciseDeactivatedToast: "عُطّل المركز",
+  // /tax/stamp — the stamp duty registers board
+  taxStampTitle: "رسوم الدمغة",
+  taxStampEmpty: "لا توجد سجلات بعد",
+  taxStampColRegisterNo: "رقم السجل",
+  taxStampColDocumentKind: "نوع المستند",
+  taxStampColFixedAmount: "المبلغ الثابت",
+  taxStampCreateTitle: "تسجيل سجل دمغة",
+  taxStampDocumentKind: "نوع المستند الموسوم",
+  taxStampRate: "النسبة (%) — اختيارية",
+  taxStampFixedAmount: "المبلغ الثابت — اختياري",
+  taxStampRateOrFixedHint: "نسبة أو مبلغ ثابت — أحدهما فقط (قانون XOR)",
+  taxStampCreatedToast: "سُجّل السجل",
+  taxStampDeactivate: "تعطيل",
+  taxStampDeactivatedToast: "عُطّل السجل",
+  // /tax/equity — the share register + the EPS board
+  taxEquityTitle: "رأس المال وربح السهم",
+  taxEquityEmpty: "لا توجد حركات بعد",
+  taxEquityColMovementNo: "رقم الحركة",
+  taxEquityColDate: "التاريخ",
+  taxEquityColKind: "النوع",
+  taxEquityColQuantity: "الكمية",
+  taxEquityColConsideration: "المقابل",
+  taxEquityColSource: "المصدر",
+  taxEquityKindIssue: "إصدار",
+  taxEquityKindBuyback: "شراء عكسي",
+  taxEquityKindConversion: "تحويل",
+  taxEquityKindOther: "أخرى",
+  taxEquityCreateTitle: "تسجيل حركة أسهم",
+  taxEquityMovementNo: "رقم الحركة",
+  taxEquityMovementDate: "تاريخ الحركة",
+  taxEquityQuantity: "الكمية (موقّعة)",
+  taxEquityQuantityHint: "+ للإصدار − للشراء العكسي — الاتجاه يحمله النوع",
+  taxEquityConsideration: "المقابل",
+  taxEquitySourceRef: "مرجع المصدر",
+  taxEquityCreatedToast: "سُجّلت الحركة",
+  taxEquityEpsTitle: "ربحية السهم (IAS 33)",
+  taxEquityEpsCompute: "احتساب ربحية السهم",
+  taxEquityEpsDays: "أيام النافذة",
+  taxEquityEpsOpening: "الأسهم الافتتاحية",
+  taxEquityEpsWeighted: "المتوسط المرجّح للأسهم",
+  taxEquityEpsNetIncome: "صافي الربح",
+  taxEquityEpsBasic: "ربحية السهم الأساسية",
+  taxEquityEpsOmitted: "لا تُحتسب — سجل الأسهم فارغ، ولا تُخمَّن حصص بصفر",
+  taxEquityEpsDilutedNote: "الطبقة المخففة غير متاحة بعد — واجهة الأدوات تُسلَّم في مرحلة لاحقة",
+  // /tax/audit-file — the SAF-T-style export wizard
+  taxAuditFileTitle: "ملف التدقيق (بنمط SAF-T)",
+  taxAuditFileIntro: "تصدير منظم بصيغة XML وفق مخطط الخريطة الموثق — ملف بنمط SAF-T، وليس ادعاء مطابقة وطنية",
+  taxAuditFileExport: "توليد الملف",
+  taxAuditFileExportedToast: "وُلِّد ملف التدقيق",
+  taxAuditFileResultTitle: "نتيجة التصدير",
+  taxAuditFileSchemaVersion: "إصدار المخطط",
+  taxAuditFileSha256: "بصمة SHA-256",
+  taxAuditFileBytes: "الحجم (بايت)",
+  taxAuditFileExpiresIn: "تنتهي الوصلة بعد (ثانية)",
+  taxAuditFileDownload: "تنزيل الملف",
+  // /tax/zatca — the ZATCA Phase-2 dashboard
+  taxZatcaTitle: "فوترة ZATCA — المرحلة الثانية",
+  taxZatcaSubmissionsTitle: "الإرسالات (المخالصة/الإبلاغ)",
+  taxZatcaSubmissionsEmpty: "لا توجد إرسالات بعد",
+  taxZatcaCsidTitle: "شهادات CSID",
+  taxZatcaCsidEmpty: "لا توجد شهادات بعد",
+  taxZatcaColSubmissionNo: "رقم الإرسال",
+  taxZatcaColInvoiceNo: "رقم الفاتورة",
+  taxZatcaColCounter: "العدّاد (ICV)",
+  taxZatcaColPih: "هاش الفاتورة السابقة (PIH)",
+  taxZatcaColClearedAt: "وقت المخالصة",
+  taxZatcaColReportedAt: "وقت الإبلاغ",
+  taxZatcaColSerialNo: "الرقم التسلسلي",
+  taxZatcaColNotBefore: "سارٍ من",
+  taxZatcaColNotAfter: "سارٍ إلى",
+  taxZatcaSubmitTitle: "إرسال فاتورة معيارية",
+  taxZatcaInvoiceId: "معرّف الفاتورة (UUID)",
+  taxZatcaEnvironment: "البيئة",
+  taxZatcaEnvSimulation: "محاكاة",
+  taxZatcaEnvProduction: "إنتاج",
+  taxZatcaSubmittedToast: "أُرسلت الفاتورة",
+  taxZatcaRetry: "إعادة إرسال (صف جديد)",
+  taxZatcaRejectionTitle: "فرز الرفض",
+  taxZatcaRejectionCodes: "رموز الرفض",
+  taxZatcaRejectionNote: "ملاحظة الجهة",
+  taxZatcaCsidRecord: "تسجيل شهادة CSID",
+  taxZatcaCsidSerialNo: "الرقم التسلسلي",
+  taxZatcaCsidNotBefore: "سارٍ من (ISO)",
+  taxZatcaCsidNotAfter: "سارٍ إلى (ISO)",
+  taxZatcaCsidCertificate: "الشهادة (PEM)",
+  taxZatcaCsidPrivateKey: "المفتاح الخاص (PEM)",
+  taxZatcaCsidActivate: "تنشيط",
+  taxZatcaCsidActivatedToast: "نُشّطت الشهادة",
+  taxZatcaCsidRevoke: "إبطال",
+  taxZatcaCsidRevokeReason: "سبب الإبطال",
+  taxZatcaCsidRevokedToast: "أُبطلت الشهادة",
+  taxZatcaCsidStatusEnrolling: "قيد التسجيل",
+  // /tax/eta — the Egypt ETA mirror board
+  taxEtaTitle: "هيئة الضرائب المصرية",
+  taxEtaEmpty: "لا توجد إرسالات بعد",
+  taxEtaColSubmissionNo: "رقم الإرسال",
+  taxEtaColInvoiceNo: "رقم الفاتورة",
+  taxEtaColDigest: "بصمة المستند",
+  taxEtaSubmitTitle: "إرسال فاتورة مصرية",
+  taxEtaInvoiceId: "معرّف الفاتورة (UUID)",
+  taxEtaSubmittedToast: "أُرسلت الفاتورة",
+  taxEtaRetry: "إعادة إرسال (صف جديد)",
+  taxEtaRejectionCodes: "رموز الرفض",
+  taxEtaGateNote: "المحوّل كـ stub موثّق — يرفض الإرسال الفعلي حتى إتمام بوابات التحقق",
 
   // -- T14-UI (PHASE-010): inventory & warehousing (AR canonical per GLOSSARY) ----
   navInventoryWarehouses: "المستودعات",
@@ -18716,6 +19267,281 @@ const en: Dictionary = {
   taxErrState: "The VAT return's state does not allow this action.",
   taxErrAlreadyFiled: "The VAT return is filed and immutable.",
   taxErrPackBinding: "That pack version is not seeded — upgrades ship as seed migrations only.",
+  // -- PHASE-054 (W-79 — T-14/T-15): the compliance pack's stable codes --
+  taxErrRateUnverified: "The rate is unverified — worksheet mode only; nothing posts without a source-verified rate.",
+  taxErrDeclarationImmutable: "The declaration is filed — immutable (INV-039).",
+  taxErrWhtAmbiguous: "Two rules match at the same specificity — disambiguate the rule set.",
+  taxErrWhtAlreadyDeducted: "Withholding was already deducted for this document — never twice.",
+  taxErrZatcaRegimeUnverified: "The ZATCA regime is unverified — live submissions refused until all four verification gates close.",
+  taxErrEtaRegimeUnverified: "The Egypt ETA regime is unverified — the documented refusal stands until verification completes.",
+  // -- PHASE-054 (W-79 — T-14/T-15, D-16): the tax & compliance boards' keys -----
+  // navigation (the tax group + the ten surfaces)
+  navTax: "Tax & compliance",
+  // the shared tax vocabulary (kinds, columns, statuses)
+  taxKindCit: "Corporate income tax",
+  taxKindZakat: "Zakat",
+  taxKindWht: "Withholding tax",
+  taxKindExcise: "Excise",
+  taxKindStamp: "Stamp duty",
+  taxKindVat: "VAT",
+  taxColJurisdiction: "Jurisdiction",
+  taxColRate: "Rate",
+  taxColEffectiveFrom: "Effective from",
+  taxColEffectiveTo: "Effective to",
+  taxStatusSubmitted: "Submitted",
+  taxStatusCleared: "Cleared",
+  taxStatusReported: "Reported",
+  taxStatusFailed: "Failed",
+  // /tax/provisions — the CIT provision runs board
+  taxProvisionsTitle: "Tax provisions",
+  taxProvisionsEmpty: "No provision runs yet",
+  taxProvisionsColRunNo: "Run no.",
+  taxProvisionsColVerification: "Verification",
+  taxProvisionsVerificationRequires: "Requires verification",
+  taxProvisionsVerificationVerified: "Verified",
+  taxProvisionsStatusComputed: "Computed",
+  taxProvisionsCreateTitle: "Create a provision run",
+  taxProvisionsPeriod: "Fiscal period",
+  taxProvisionsPeriodYear: "Fiscal year",
+  taxProvisionsJurisdiction: "Jurisdiction",
+  taxProvisionsRate: "Rate (%)",
+  taxProvisionsRateSource: "Rate source",
+  taxProvisionsRateHint: "The rate is tenant data with its source citation — never fabricated",
+  taxProvisionsCreatedToast: "Provision run created",
+  taxProvisionsDetailTitle: "Run detail",
+  taxProvisionsLinesTitle: "Computed base lines",
+  taxProvisionsColLine: "Line",
+  taxProvisionsColComponent: "Component",
+  taxProvisionsColAccount: "Account",
+  taxProvisionsComponentRevenue: "Revenue",
+  taxProvisionsComponentExpense: "Expense",
+  taxProvisionsComponentDeduction: "Deduction",
+  taxProvisionsComponentAdjustment: "Adjustment",
+  taxProvisionsAssetExtractTitle: "Fixed-asset tax extract",
+  taxProvisionsColCategory: "Category",
+  taxProvisionsColClass: "Class",
+  taxProvisionsColLines: "Lines",
+  taxProvisionsColPeriodAmount: "Period amount",
+  taxProvisionsTotalsDepreciation: "Depreciation total",
+  taxProvisionsTotalsAmortization: "Amortization total",
+  taxProvisionsImpairmentTested: "Indefinite-life members — impairment-tested only",
+  taxProvisionsColAsset: "Asset",
+  taxProvisionsColCost: "Cost",
+  taxProvisionsCompute: "Compute",
+  taxProvisionsComputedToast: "Base computed",
+  taxProvisionsVerify: "Verify the rate",
+  taxProvisionsVerifyEvidence: "Source evidence",
+  taxProvisionsVerifiedToast: "Rate verified",
+  taxProvisionsPost: "Post the journal (G-71)",
+  taxProvisionsPostConfirm: "The posting is a one-way balanced accrual journal. Confirm?",
+  taxProvisionsPostedToast: "Provision journal posted",
+  taxProvisionsG71Journal: "Journal entry (G-71)",
+  // /tax/declarations — the non-VAT declaration family board
+  taxDeclarationsTitle: "Tax declarations",
+  taxDeclarationsEmpty: "No declarations yet",
+  taxDeclarationsFiledImmutable: "A filed declaration is immutable — no edits after filing (INV-039)",
+  taxDeclarationsColDeclarationNo: "Declaration no.",
+  taxDeclarationsColKind: "Kind",
+  taxDeclarationsColBase: "Base",
+  taxDeclarationsColAdjustments: "Adjustments",
+  taxDeclarationsColFinalBase: "Final base",
+  taxDeclarationsColFilingReference: "Filing reference",
+  taxDeclarationsStatusPrepared: "Prepared",
+  taxDeclarationsStatusVerified: "Verified",
+  taxDeclarationsStatusFiled: "Filed",
+  taxDeclarationsCreateTitle: "Create a declaration",
+  taxDeclarationsCreateZakat: "Zakat worksheet",
+  taxDeclarationsCreateCit: "CIT declaration",
+  taxDeclarationsCreateExcise: "Excise declaration",
+  taxDeclarationsCreateStamp: "Stamp declaration",
+  taxDeclarationsPeriod: "Fiscal period",
+  taxDeclarationsJurisdiction: "Jurisdiction",
+  taxDeclarationsProvisionRun: "Provision run (UUID)",
+  taxDeclarationsCreatedToast: "Declaration created",
+  taxDeclarationsPrepare: "Prepare",
+  taxDeclarationsPreparedToast: "Declaration prepared",
+  taxDeclarationsVerify: "Verify",
+  taxDeclarationsVerifiedToast: "Declaration verified",
+  taxDeclarationsReject: "Reject",
+  taxDeclarationsRejectReason: "Rejection reason",
+  taxDeclarationsRejectedToast: "Declaration rejected",
+  taxDeclarationsFile: "File",
+  taxDeclarationsFilingReference: "Authority filing reference",
+  taxDeclarationsFiledToast: "Declaration filed",
+  taxDeclarationsArchive: "Archive",
+  taxDeclarationsArchivedToast: "Declaration archived",
+  // /tax/calendar — the obligations board
+  taxCalendarTitle: "Tax calendar",
+  taxCalendarEmpty: "No obligations yet",
+  taxCalendarObligationsTitle: "Obligations",
+  taxCalendarDefinitionsTitle: "Obligation definitions",
+  taxCalendarColTitle: "Title",
+  taxCalendarColObligation: "Obligation",
+  taxCalendarColDueDay: "Due day",
+  taxCalendarColReminder: "Reminder lead (days)",
+  taxCalendarColPeriod: "Period",
+  taxCalendarColDueDate: "Due date",
+  taxCalendarColCompletedAt: "Completed at",
+  taxCalendarColDeclaration: "Linked declaration",
+  taxCalendarObligationReturn: "Return",
+  taxCalendarObligationRenewal: "Renewal",
+  taxCalendarObligationInstalment: "Instalment",
+  taxCalendarStatusCompleted: "Completed",
+  taxCalendarMaterialize: "Materialize obligation",
+  taxCalendarMaterializeToast: "Obligation materialized",
+  taxCalendarComplete: "Complete",
+  taxCalendarCompleteNote: "Completion note",
+  taxCalendarCompletedToast: "Obligation completed",
+  taxCalendarCancel: "Cancel",
+  taxCalendarCancelConfirm: "Cancel this obligation? It cannot be restored.",
+  taxCalendarCancelledToast: "Obligation cancelled",
+  taxCalendarCreateTitle: "Register an obligation definition",
+  taxCalendarCode: "Code",
+  taxCalendarTitleLabel: "Title (English)",
+  taxCalendarTitleArLabel: "Title (Arabic)",
+  taxCalendarDueDay: "Due day (1–28)",
+  taxCalendarMonthsAfter: "Months after period end",
+  taxCalendarReminderLead: "Reminder lead (days)",
+  taxCalendarCreatedToast: "Definition registered",
+  taxCalendarDeactivate: "Deactivate",
+  taxCalendarDeactivatedToast: "Definition deactivated",
+  // /tax/withholding — the WHT rules + certificates board
+  taxWithholdingTitle: "Withholding tax",
+  taxWithholdingRulesTitle: "WHT rules",
+  taxWithholdingRulesEmpty: "No rules yet",
+  taxWithholdingCertificatesTitle: "WHT certificates",
+  taxWithholdingCertificatesEmpty: "No certificates yet",
+  taxWithholdingColRuleNo: "Rule no.",
+  taxWithholdingColNature: "Nature",
+  taxWithholdingColPartner: "Partner",
+  taxWithholdingColCertificateNo: "Certificate no.",
+  taxWithholdingColSource: "Source",
+  taxWithholdingColDate: "Date",
+  taxWithholdingColAmount: "Amount deducted",
+  taxWithholdingColJournal: "Journal entry",
+  taxWithholdingCreateTitle: "Register a WHT rule",
+  taxWithholdingRuleNo: "Rule no.",
+  taxWithholdingNature: "Nature (UPPERCASE_SNAKE)",
+  taxWithholdingNatureHint: "The most specific rule wins — a partner rule beats the general one",
+  taxWithholdingPartnerId: "Partner (UUID — optional)",
+  taxWithholdingAccountId: "Payable account (UUID)",
+  taxWithholdingCreatedToast: "Rule registered",
+  taxWithholdingDeactivate: "Deactivate",
+  taxWithholdingDeactivatedToast: "Rule deactivated",
+  // /tax/excise — the excise positions board
+  taxExciseTitle: "Excise",
+  taxExciseEmpty: "No positions yet",
+  taxExciseColPositionNo: "Position no.",
+  taxExciseColItem: "Item (UUID)",
+  taxExciseCreateTitle: "Register an excise position",
+  taxExciseItemId: "Item (UUID)",
+  taxExciseCreatedToast: "Position registered",
+  taxExciseDeactivate: "Deactivate",
+  taxExciseDeactivatedToast: "Position deactivated",
+  // /tax/stamp — the stamp duty registers board
+  taxStampTitle: "Stamp duty",
+  taxStampEmpty: "No registers yet",
+  taxStampColRegisterNo: "Register no.",
+  taxStampColDocumentKind: "Document kind",
+  taxStampColFixedAmount: "Fixed amount",
+  taxStampCreateTitle: "Register a stamp duty",
+  taxStampDocumentKind: "Stamped document kind",
+  taxStampRate: "Rate (%) — optional",
+  taxStampFixedAmount: "Fixed amount — optional",
+  taxStampRateOrFixedHint: "A rate or a fixed amount — exactly one (the XOR law)",
+  taxStampCreatedToast: "Register created",
+  taxStampDeactivate: "Deactivate",
+  taxStampDeactivatedToast: "Register deactivated",
+  // /tax/equity — the share register + the EPS board
+  taxEquityTitle: "Equity & EPS",
+  taxEquityEmpty: "No movements yet",
+  taxEquityColMovementNo: "Movement no.",
+  taxEquityColDate: "Date",
+  taxEquityColKind: "Kind",
+  taxEquityColQuantity: "Quantity",
+  taxEquityColConsideration: "Consideration",
+  taxEquityColSource: "Source",
+  taxEquityKindIssue: "Issue",
+  taxEquityKindBuyback: "Buyback",
+  taxEquityKindConversion: "Conversion",
+  taxEquityKindOther: "Other",
+  taxEquityCreateTitle: "Record a share movement",
+  taxEquityMovementNo: "Movement no.",
+  taxEquityMovementDate: "Movement date",
+  taxEquityQuantity: "Quantity (signed)",
+  taxEquityQuantityHint: "+ for issues − for buybacks — the direction rides the kind",
+  taxEquityConsideration: "Consideration",
+  taxEquitySourceRef: "Source reference",
+  taxEquityCreatedToast: "Movement recorded",
+  taxEquityEpsTitle: "Earnings per share (IAS 33)",
+  taxEquityEpsCompute: "Compute EPS",
+  taxEquityEpsDays: "Window days",
+  taxEquityEpsOpening: "Opening shares",
+  taxEquityEpsWeighted: "Weighted-average shares",
+  taxEquityEpsNetIncome: "Net income",
+  taxEquityEpsBasic: "Basic EPS",
+  taxEquityEpsOmitted: "Omitted — the share register is empty; shares are never guessed at zero",
+  taxEquityEpsDilutedNote: "The diluted layer is not available yet — the instruments interface lands later",
+  // /tax/audit-file — the SAF-T-style export wizard
+  taxAuditFileTitle: "Audit file (SAF-T style)",
+  taxAuditFileIntro: "A structured XML export per the documented schema map — SAF-T-style, never a national-conformance claim",
+  taxAuditFileExport: "Generate the file",
+  taxAuditFileExportedToast: "Audit file generated",
+  taxAuditFileResultTitle: "Export result",
+  taxAuditFileSchemaVersion: "Schema version",
+  taxAuditFileSha256: "SHA-256 digest",
+  taxAuditFileBytes: "Size (bytes)",
+  taxAuditFileExpiresIn: "Link expires in (seconds)",
+  taxAuditFileDownload: "Download the file",
+  // /tax/zatca — the ZATCA Phase-2 dashboard
+  taxZatcaTitle: "ZATCA Phase-2 (FCA)",
+  taxZatcaSubmissionsTitle: "Submissions (clearance/reporting)",
+  taxZatcaSubmissionsEmpty: "No submissions yet",
+  taxZatcaCsidTitle: "CSID certificates",
+  taxZatcaCsidEmpty: "No certificates yet",
+  taxZatcaColSubmissionNo: "Submission no.",
+  taxZatcaColInvoiceNo: "Invoice no.",
+  taxZatcaColCounter: "Counter (ICV)",
+  taxZatcaColPih: "Previous invoice hash (PIH)",
+  taxZatcaColClearedAt: "Cleared at",
+  taxZatcaColReportedAt: "Reported at",
+  taxZatcaColSerialNo: "Serial no.",
+  taxZatcaColNotBefore: "Valid from",
+  taxZatcaColNotAfter: "Valid to",
+  taxZatcaSubmitTitle: "Submit a standard invoice",
+  taxZatcaInvoiceId: "Invoice id (UUID)",
+  taxZatcaEnvironment: "Environment",
+  taxZatcaEnvSimulation: "Simulation",
+  taxZatcaEnvProduction: "Production",
+  taxZatcaSubmittedToast: "Invoice submitted",
+  taxZatcaRetry: "Resubmit (a new row)",
+  taxZatcaRejectionTitle: "Rejection triage",
+  taxZatcaRejectionCodes: "Rejection codes",
+  taxZatcaRejectionNote: "Authority note",
+  taxZatcaCsidRecord: "Record a CSID certificate",
+  taxZatcaCsidSerialNo: "Serial no.",
+  taxZatcaCsidNotBefore: "Valid from (ISO)",
+  taxZatcaCsidNotAfter: "Valid to (ISO)",
+  taxZatcaCsidCertificate: "Certificate (PEM)",
+  taxZatcaCsidPrivateKey: "Private key (PEM)",
+  taxZatcaCsidActivate: "Activate",
+  taxZatcaCsidActivatedToast: "Certificate activated",
+  taxZatcaCsidRevoke: "Revoke",
+  taxZatcaCsidRevokeReason: "Revocation reason",
+  taxZatcaCsidRevokedToast: "Certificate revoked",
+  taxZatcaCsidStatusEnrolling: "Enrolling",
+  // /tax/eta — the Egypt ETA mirror board
+  taxEtaTitle: "Egypt ETA",
+  taxEtaEmpty: "No submissions yet",
+  taxEtaColSubmissionNo: "Submission no.",
+  taxEtaColInvoiceNo: "Invoice no.",
+  taxEtaColDigest: "Document digest",
+  taxEtaSubmitTitle: "Submit an Egyptian invoice",
+  taxEtaInvoiceId: "Invoice id (UUID)",
+  taxEtaSubmittedToast: "Invoice submitted",
+  taxEtaRetry: "Resubmit (a new row)",
+  taxEtaRejectionCodes: "Rejection codes",
+  taxEtaGateNote: "The adapter is a documented stub — live submission is refused until the verification gates close",
 
   // -- T14-UI (PHASE-010): inventory & warehousing --------------------------------
   navInventoryWarehouses: "Warehouses",

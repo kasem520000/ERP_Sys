@@ -95,6 +95,18 @@ import {
   CalendarCheck,
   Shapes,
   GitCompareArrows,
+  // PHASE-054 (W-79 — T-14/T-15) nav icons (one-line registry review entry
+  // each; non-directional — a provisions calculator, an equity pie, the
+  // WHT scissors, an excise flask, a stamp, a calendar-days board, the
+  // audit-file output folder, a verified shield, and the Egypt pyramid).
+  Calculator,
+  ChartPie,
+  Scissors,
+  FlaskConical,
+  Stamp,
+  CalendarDays,
+  FolderOutput,
+  Pyramid,
 } from "lucide-react";
 
 import { cn } from "./cn";
@@ -246,6 +258,17 @@ export const ICON_REGISTRY = {
   // and the intercompany counterparty board (the paired arrows).
   "shapes": Shapes,
   "git-compare-arrows": GitCompareArrows,
+  // PHASE-054 W-79 (one-line registry review entries — non-directional,
+  // never mirror): the tax & compliance group's surfaces.
+  "calculator": Calculator,
+  "pie-chart": ChartPie,
+  "scissors": Scissors,
+  "flask-conical": FlaskConical,
+  "stamp": Stamp,
+  "calendar-days": CalendarDays,
+  "folder-output": FolderOutput,
+  "shield-check": ShieldCheck,
+  "pyramid": Pyramid,
 } as const;
 
 export type IconName = keyof typeof ICON_REGISTRY;

@@ -1,0 +1,113 @@
+/**
+ * PHASE-054 (W-79 — T-14/T-15) THE TAX & COMPLIANCE BOARDS' navigation
+ * row pins (the treasury-w63-nav-rows pattern: the NAV_ITEMS contract
+ * is BINDING data — the sidebar, the command menu (⌘K — OA-04) and the
+ * mobile tabs all consume it): every declared row carries the exact
+ * id, route, feature key (the SIX 0152-seeded flags) and the
+ * 0152-seeded permission key, and BOTH label sides present (real
+ * Arabic on the ar side — Arabic-first). The tax group itself rides
+ * NAV_GROUPS (the structural proof in behavior.test.ts).
+ */
+import { describe, expect, it } from "vitest";
+
+import { NAV_GROUPS, NAV_ITEMS } from "@erp/contracts";
+
+function rowByRoute(route: string) {
+  return NAV_ITEMS.find((item) => item.route === route);
+}
+
+const ROWS: ReadonlyArray<{
+  route: string;
+  id: string;
+  featureKey: string;
+  permission: string;
+}> = [
+  {
+    route: "/tax/provisions",
+    id: "tax.provisions",
+    featureKey: "tax.corporate",
+    permission: "tax.provisions.view",
+  },
+  {
+    route: "/tax/declarations",
+    id: "tax.declarations",
+    featureKey: "tax.corporate",
+    permission: "tax.declarations.view",
+  },
+  {
+    route: "/tax/equity",
+    id: "tax.equity",
+    featureKey: "tax.corporate",
+    permission: "tax.provisions.view",
+  },
+  {
+    route: "/tax/withholding",
+    id: "tax.withholding",
+    featureKey: "tax.withholding",
+    permission: "tax.withholding.manage",
+  },
+  {
+    route: "/tax/excise",
+    id: "tax.excise",
+    featureKey: "tax.corporate",
+    permission: "tax.excise.manage",
+  },
+  {
+    route: "/tax/stamp",
+    id: "tax.stamp",
+    featureKey: "tax.corporate",
+    permission: "tax.stamp.manage",
+  },
+  {
+    route: "/tax/calendar",
+    id: "tax.calendar",
+    featureKey: "tax.calendar",
+    permission: "tax.calendar.view",
+  },
+  {
+    route: "/tax/audit-file",
+    id: "tax.audit_file",
+    featureKey: "tax.audit_file",
+    permission: "tax.audit_file.export",
+  },
+  {
+    route: "/tax/zatca",
+    id: "tax.zatca",
+    featureKey: "tax.zatca_phase2",
+    permission: "tax.zatca.submit",
+  },
+  {
+    route: "/tax/eta",
+    id: "tax.eta",
+    featureKey: "tax.eta",
+    permission: "tax.eta.manage",
+  },
+];
+
+describe("PHASE-054 W-79 — the tax & compliance boards' navigation rows (NAV_ITEMS)", () => {
+  it("the tax group ships in the binding group order (after treasury, before reports)", () => {
+    const order = NAV_GROUPS.map((group) => group.id);
+    expect(order.indexOf("tax")).toBe(order.indexOf("treasury") + 1);
+    expect(order.indexOf("tax")).toBe(order.indexOf("reports") - 1);
+    expect(NAV_GROUPS.length).toBe(12);
+  });
+
+  for (const row of ROWS) {
+    it(`(${row.id}) the declared row carries the exact id, route, feature key and the 0152-seeded permission`, () => {
+      expect(rowByRoute(row.route)).toMatchObject({
+        id: row.id,
+        featureKey: row.featureKey,
+        permission: row.permission,
+        route: row.route,
+        parentGroup: "tax",
+      });
+    });
+
+    it(`(${row.id}) BOTH label sides present (real Arabic on the ar side — Arabic-first)`, () => {
+      const navRow = rowByRoute(row.route);
+      expect(navRow?.label.ar.length).toBeGreaterThan(3);
+      expect(navRow?.label.en.length).toBeGreaterThan(3);
+      expect(navRow?.label.ar).not.toBe(navRow?.label.en);
+    });
+  }
+});

@@ -1460,6 +1460,310 @@ export interface VatReturnExportResult {
   expiresInSeconds: number;
 }
 
+// -- PHASE-054 (W-79 — T-14/T-15, D-16): the tax & compliance boards -----------
+// Row shapes mirror apps/api/src/modules/tax/infrastructure/*.ts store rows and
+// the presentation controller's zod schemas (apps/api/src/modules/tax/
+// presentation/tax.controller.ts) — the DATA-SLOT law: every figure is the
+// engine's own canonical string, rendered verbatim.
+
+/** GET /tax/provisions → rows (the CIT provision runs). */
+export interface TaxProvisionRunRow {
+  id: string;
+  runNo: string;
+  fiscalPeriodId: string;
+  jurisdiction: string;
+  rate: string;
+  rateSource: string;
+  verificationStatus: "REQUIRES_VERIFICATION" | "VERIFIED";
+  verifiedAt: string | null;
+  verifiedBy: string | null;
+  verificationEvidence: string | null;
+  computedBase: string;
+  provisionAmount: string;
+  status: "DRAFT" | "COMPUTED" | "POSTED";
+  journalEntryId: string | null;
+  postedAt: string | null;
+  postedBy: string | null;
+  description: string | null;
+  descriptionAr: string | null;
+}
+
+/** GET /tax/provisions/:id → the run detail's provision lines. */
+export interface TaxProvisionLineRow {
+  id: string;
+  runId: string;
+  lineNo: number;
+  component: "REVENUE" | "EXPENSE" | "DEDUCTION" | "ADJUSTMENT";
+  accountId: string;
+  description: string | null;
+  descriptionAr: string | null;
+  amount: string;
+}
+
+/** The F-10/F-14/F-15 + L1-22 tax-extract feed inside a provision detail
+ * (W-68/W-74 — the fixed-asset module's own fold, rendered verbatim). */
+export interface TaxProvisionFixedAssetExtract {
+  fiscalPeriodId: string;
+  periodName: string;
+  periodStart: string;
+  periodEnd: string;
+  categories: readonly {
+    categoryId: string;
+    categoryCode: string;
+    categoryName: string;
+    assetClass: "TANGIBLE" | "INTANGIBLE";
+    label: "DEPRECIATION" | "AMORTIZATION";
+    expensePurposeKey: string;
+    lineCount: number;
+    periodAmount: string;
+  }[];
+  totals: { depreciation: string; amortization: string };
+  /** The indefinite-life members — NO amortization (impairment-tested only). */
+  impairmentTestedMembers: readonly {
+    assetId: string;
+    assetCode: string;
+    assetName: string;
+    assetNameAr: string;
+    categoryCode: string;
+    categoryName: string;
+    cost: string;
+  }[];
+}
+
+/** GET /tax/provisions/:id → data (run + lines + the asset extract). */
+export interface TaxProvisionDetail {
+  run: TaxProvisionRunRow;
+  lines: readonly TaxProvisionLineRow[];
+  fixedAssetExtract: TaxProvisionFixedAssetExtract;
+}
+
+/** GET /tax/declarations → rows (the non-VAT declaration family). */
+export interface TaxDeclarationRow {
+  id: string;
+  declarationNo: string;
+  taxKind: "CIT" | "ZAKAT" | "WHT" | "EXCISE" | "STAMP";
+  jurisdiction: string;
+  fiscalPeriodId: string;
+  baseAmount: string;
+  adjustmentsAmount: string;
+  finalBaseAmount: string;
+  provisionRunId: string | null;
+  status: "DRAFT" | "PREPARED" | "VERIFIED" | "FILED" | "ARCHIVED";
+  filedAt: string | null;
+  filedBy: string | null;
+  filingReference: string | null;
+  archivedAt: string | null;
+  archivedBy: string | null;
+  description: string | null;
+  descriptionAr: string | null;
+}
+
+/** GET /tax/excise/positions → rows (the excise-tagged items register). */
+export interface ExcisePositionRow {
+  id: string;
+  positionNo: string;
+  itemId: string;
+  jurisdiction: string;
+  rate: string;
+  effectiveFrom: string;
+  effectiveTo: string | null;
+  status: "ACTIVE" | "INACTIVE";
+  description: string | null;
+  descriptionAr: string | null;
+}
+
+/** GET /tax/stamp/registers → rows (the stamped-document classes). */
+export interface StampRegisterRow {
+  id: string;
+  registerNo: string;
+  documentKind: string;
+  jurisdiction: string;
+  rate: string | null;
+  fixedAmount: string | null;
+  effectiveFrom: string;
+  effectiveTo: string | null;
+  status: "ACTIVE" | "INACTIVE";
+  description: string | null;
+  descriptionAr: string | null;
+}
+
+/** GET /tax/withholding/rules → rows (the WHT rule register). */
+export interface WithholdingRuleRow {
+  id: string;
+  ruleNo: string;
+  jurisdiction: string;
+  nature: string;
+  partnerId: string | null;
+  rate: string;
+  accountId: string;
+  effectiveFrom: string;
+  effectiveTo: string | null;
+  status: "ACTIVE" | "INACTIVE";
+  description: string | null;
+  descriptionAr: string | null;
+}
+
+/** GET /tax/withholding/certificates → rows (the issued certificates). */
+export interface WithholdingCertificateRow {
+  id: string;
+  certificateNo: string;
+  ruleId: string;
+  partnerId: string;
+  sourceType: string;
+  sourceId: string;
+  certificateDate: string;
+  currencyCode: string;
+  amountDeducted: string;
+  journalEntryId: string | null;
+  status: "ISSUED" | "VOID";
+  description: string | null;
+  descriptionAr: string | null;
+}
+
+/** GET /tax/calendar/definitions → rows (the obligation definitions). */
+export interface TaxCalendarRow {
+  id: string;
+  code: string;
+  jurisdiction: string;
+  taxKind: "CIT" | "ZAKAT" | "WHT" | "EXCISE" | "STAMP" | "VAT";
+  obligationKind: "RETURN" | "RENEWAL" | "INSTALMENT";
+  title: string;
+  titleAr: string;
+  dueDay: number;
+  monthsAfterPeriodEnd: number;
+  reminderLeadDays: number;
+  status: "ACTIVE" | "INACTIVE";
+  description: string | null;
+  descriptionAr: string | null;
+}
+
+/** GET /tax/calendar/obligations → rows (the materialized obligations). */
+export interface TaxObligationRow {
+  id: string;
+  calendarId: string;
+  fiscalPeriodId: string;
+  periodLabel: string;
+  dueDate: string;
+  status: "PENDING" | "COMPLETED" | "CANCELLED";
+  completedAt: string | null;
+  completedBy: string | null;
+  declarationId: string | null;
+  completionNote: string | null;
+  description: string | null;
+  descriptionAr: string | null;
+}
+
+/** POST /tax/audit-file/exports → data (the SAF-T-style file face). */
+export interface SaftExportResultRow {
+  schemaVersion: string;
+  url: string;
+  expiresInSeconds: number;
+  sha256: string;
+  bytes: number;
+}
+
+/** GET /tax/equity/share-movements → rows (the share register). */
+export interface EquityShareMovementRow {
+  id: string;
+  movementNo: string;
+  movementDate: string;
+  movementKind: "ISSUE" | "BUYBACK" | "CONVERSION" | "OTHER";
+  quantity: string;
+  consideration: string | null;
+  currencyCode: string;
+  sourceRef: string;
+  description: string | null;
+  descriptionAr: string | null;
+  createdBy: string | null;
+  createdAt: string;
+  updatedAt: string;
+  version: number;
+}
+
+/** GET /tax/equity/eps → data (IAS 33 — the basic EPS figure). */
+export interface EpsResultRow {
+  computed: boolean;
+  reason?: "SHARE_REGISTER_EMPTY" | "WEIGHTED_SHARES_NON_POSITIVE";
+  dateFrom: string;
+  dateTo: string;
+  days: number;
+  openingShares: string;
+  weightedAverageShares: string;
+  netIncome: string;
+  basicEps: string;
+  /** CLEANLY OMITTED on the delivered tree (the PHASE-067 instruments interface). */
+  diluted: null;
+  dilutedOmissionReason: string;
+}
+
+/** GET /tax/zatca/csid → rows (the CSID lifecycle register). */
+export interface ZatcaCsidRow {
+  id: string;
+  serialNo: string;
+  environment: "SIMULATION" | "PRODUCTION";
+  notBefore: string;
+  notAfter: string;
+  certificatePem: string;
+  secretKeyRef: string;
+  enrollmentRequest: Record<string, unknown> | null;
+  enrollmentResponse: Record<string, unknown> | null;
+  renewedFrom: string | null;
+  status: "ENROLLING" | "ACTIVE" | "EXPIRED" | "REVOKED";
+  activatedAt: string | null;
+  revokedAt: string | null;
+  description: string | null;
+  descriptionAr: string | null;
+  createdAt: string;
+  version: number;
+}
+
+/** GET /tax/zatca/submissions → rows (the clearance/reporting pipeline). */
+export interface ZatcaSubmissionRow {
+  id: string;
+  submissionNo: string;
+  sourceType: string;
+  sourceId: string;
+  invoiceNo: string;
+  certificateId: string;
+  invoiceCounter: number;
+  previousInvoiceHash: string | null;
+  ublDigest: string;
+  ublArtifactUri: string;
+  authorityUuid: string | null;
+  status: "SUBMITTED" | "CLEARED" | "REPORTED" | "REJECTED" | "FAILED";
+  clearedAt: string | null;
+  reportedAt: string | null;
+  rejection: { codes: readonly string[]; note: string; receivedAt: string } | null;
+  warnings: Record<string, unknown> | null;
+  responseBag: Record<string, unknown>;
+  retryOfSubmissionId: string | null;
+  description: string | null;
+  descriptionAr: string | null;
+  createdAt: string;
+  version: number;
+}
+
+/** GET /tax/eta/submissions → rows (the mirror pipeline — the same shape). */
+export interface EtaSubmissionRow {
+  id: string;
+  submissionNo: string;
+  sourceType: string;
+  sourceId: string;
+  invoiceNo: string;
+  documentDigest: string;
+  documentArtifactUri: string;
+  authorityUuid: string | null;
+  status: "SUBMITTED" | "ACCEPTED" | "REJECTED" | "FAILED";
+  acceptedAt: string | null;
+  rejection: { codes: readonly string[]; note: string; receivedAt: string } | null;
+  responseBag: Record<string, unknown>;
+  retryOfSubmissionId: string | null;
+  description: string | null;
+  descriptionAr: string | null;
+  createdAt: string;
+  version: number;
+}
+
 // -- WEB-036 (PHASE-036): custom fields extensibility core ----------------------
 // Row shapes mirror apps/api/src/modules/configuration (custom-fields-schema.ts
 // + custom-field-service.ts / picklist-service.ts / form-layout-service.ts).

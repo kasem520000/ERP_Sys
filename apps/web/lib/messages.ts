@@ -809,6 +809,51 @@ export function localizedTaxError(
       return d.taxErrAlreadyFiled;
     case "PACK_BINDING_INVALID":
       return d.taxErrPackBinding;
+    // -- PHASE-054 (W-79 — T-14/T-15): the compliance pack's stable codes --
+    // A7-sensitive not-founds render identically (no existence disclosure).
+    case "TAX_PROVISION_RUN_NOT_FOUND":
+    case "TAX_DECLARATION_NOT_FOUND":
+    case "WHT_RULE_NOT_FOUND":
+    case "SHARE_MOVEMENT_NOT_FOUND":
+      return d.errorsNotFound;
+    // THE HONESTY HEADLINES — dedicated sentences, never generic validation.
+    case "RATE_UNVERIFIED":
+      return d.taxErrRateUnverified;
+    case "TAX_DECLARATION_IMMUTABLE":
+      return d.taxErrDeclarationImmutable;
+    case "WHT_RULE_AMBIGUOUS":
+      return d.taxErrWhtAmbiguous;
+    case "WHT_ALREADY_DEDUCTED":
+      return d.taxErrWhtAlreadyDeducted;
+    case "ZATCA_REGIME_UNVERIFIED":
+      return d.taxErrZatcaRegimeUnverified;
+    case "ETA_REGIME_UNVERIFIED":
+      return d.taxErrEtaRegimeUnverified;
+    // The state/shape refusals — the typed family, one honest class.
+    case "TAX_PROVISION_STATE_INVALID":
+    case "TAX_PROVISION_BASE_NEGATIVE":
+    case "TAX_PROVISION_NOTHING_TO_POST":
+    case "TAX_PROVISION_ADJUSTMENT_INVALID":
+    case "TAX_DECLARATION_STATE_INVALID":
+    case "ZAKAT_JURISDICTION_INVALID":
+    case "CIT_RUN_LINK_INVALID":
+    case "EXCISE_POSITION_INVALID":
+    case "STAMP_REGISTER_INVALID":
+    case "WHT_RULE_INVALID":
+    case "WHT_JOURNAL_LINK_INVALID":
+    case "TAX_CALENDAR_INVALID":
+    case "TAX_OBLIGATION_STATE_INVALID":
+    case "TAX_STATEMENT_INVALID":
+    case "TP_BANDS_INVALID":
+    case "SAFT_EXPORT_INVALID":
+    case "SHARE_MOVEMENT_INVALID":
+    case "EPS_WEIGHTED_SHARES_INVALID":
+    case "EPS_WINDOW_INVALID":
+    case "ZATCA_CSID_STATE_INVALID":
+    case "ZATCA_SUBMISSION_STATE_INVALID":
+    case "UBL_GENERATION_INVALID":
+    case "ETA_SUBMISSION_STATE_INVALID":
+      return d.errorsValidation;
     default:
       return error.message !== "" ? error.message : d.errorsGeneric;
   }

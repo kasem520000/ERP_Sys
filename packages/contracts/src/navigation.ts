@@ -30,6 +30,7 @@ export type NavGroupId =
   | "manufacturing"
   | "accounting"
   | "treasury"
+  | "tax"
   | "reports"
   | "partners"
   | "settings"
@@ -70,6 +71,7 @@ export const NAV_GROUP_IDS: readonly NavGroupId[] = [
   "manufacturing",
   "accounting",
   "treasury",
+  "tax",
   "reports",
   "partners",
   "settings",
@@ -123,7 +125,10 @@ export interface ResolvedNavigation {
 
 /** Sidebar groups — BINDING order (NAVIGATION_MODEL §1, v2.0 10-group set;
  * PHASE-042 T-13 adds the manufacturing execution group after inventory —
- * production consumes what inventory stocks). */
+ * production consumes what inventory stocks; PHASE-054 W-79 (D-16) adds
+ * the tax & compliance group after treasury — the compliance surfaces
+ * consume what the ledgers post, the same producer → consumer adjacency
+ * the 042 insertion pinned). */
 export const NAV_GROUPS: readonly NavGroup[] = [
   { id: "home", label: { ar: "الرئيسية", en: "Home" }, icon: "home" },
   { id: "sales", label: { ar: "المبيعات", en: "Sales" }, icon: "receipt" },
@@ -136,6 +141,7 @@ export const NAV_GROUPS: readonly NavGroup[] = [
   },
   { id: "accounting", label: { ar: "المحاسبة", en: "Accounting" }, icon: "ledger" },
   { id: "treasury", label: { ar: "الخزينة", en: "Treasury" }, icon: "banknote" },
+  { id: "tax", label: { ar: "الضرائب والامتثال", en: "Tax & compliance" }, icon: "landmark" },
   { id: "reports", label: { ar: "التقارير", en: "Reports" }, icon: "bar-chart" },
   { id: "partners", label: { ar: "الجهات", en: "Partners" }, icon: "users" },
   { id: "settings", label: { ar: "الإعدادات", en: "Settings" }, icon: "settings" },
@@ -2099,6 +2105,138 @@ export const NAV_ITEMS: readonly NavItem[] = [
     branchScoped: false,
     archetype: "settings",
     order: 140,
+  },
+  // PHASE-054 (W-79 — T-14/T-15, D-16): the tax & compliance web plane's
+  // TEN surfaces — the corporate pack (provisions · declarations · equity
+  // EPS · excise · stamp), the WHT rules engine, the obligations calendar,
+  // the SAF-T-style audit-file wizard, and the gated e-invoicing rails
+  // (ZATCA Phase-2 + Egypt ETA). featureKeys the SIX 0152-seeded flags
+  // (tax.corporate · tax.withholding · tax.calendar · tax.audit_file ·
+  // tax.zatca_phase2 · tax.eta — business + enterprise, starter none);
+  // permissions the exact 0152-seeded matrix keys (§3.7 — the view keys
+  // gate the rows, the run/file/manage keys gate the acts in-page; the
+  // ZATCA/ETA trio stays owner-only). The transfer-pricing extracts ride
+  // W-80's report contracts — no route yet, no row (the honest pin
+  // against the route table).
+  {
+    id: "tax.provisions",
+    parentGroup: "tax",
+    label: { ar: "الاحتياطي الضريبي", en: "Tax provisions" },
+    icon: "calculator",
+    route: "/tax/provisions",
+    featureKey: "tax.corporate",
+    permission: "tax.provisions.view",
+    branchScoped: false,
+    archetype: "transaction-entry",
+    order: 10,
+  },
+  {
+    id: "tax.declarations",
+    parentGroup: "tax",
+    label: { ar: "الإقرارات الضريبية", en: "Tax declarations" },
+    icon: "file-check",
+    route: "/tax/declarations",
+    featureKey: "tax.corporate",
+    permission: "tax.declarations.view",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 20,
+  },
+  {
+    id: "tax.equity",
+    parentGroup: "tax",
+    label: { ar: "رأس المال وربح السهم", en: "Equity & EPS" },
+    icon: "pie-chart",
+    route: "/tax/equity",
+    featureKey: "tax.corporate",
+    permission: "tax.provisions.view",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 30,
+  },
+  {
+    id: "tax.withholding",
+    parentGroup: "tax",
+    label: { ar: "ضريبة الاستقطاع", en: "Withholding tax" },
+    icon: "scissors",
+    route: "/tax/withholding",
+    featureKey: "tax.withholding",
+    permission: "tax.withholding.manage",
+    branchScoped: false,
+    archetype: "settings",
+    order: 40,
+  },
+  {
+    id: "tax.excise",
+    parentGroup: "tax",
+    label: { ar: "الضريبة الانتقائية", en: "Excise" },
+    icon: "flask-conical",
+    route: "/tax/excise",
+    featureKey: "tax.corporate",
+    permission: "tax.excise.manage",
+    branchScoped: false,
+    archetype: "settings",
+    order: 50,
+  },
+  {
+    id: "tax.stamp",
+    parentGroup: "tax",
+    label: { ar: "رسوم الدمغة", en: "Stamp duty" },
+    icon: "stamp",
+    route: "/tax/stamp",
+    featureKey: "tax.corporate",
+    permission: "tax.stamp.manage",
+    branchScoped: false,
+    archetype: "settings",
+    order: 60,
+  },
+  {
+    id: "tax.calendar",
+    parentGroup: "tax",
+    label: { ar: "التقويم الضريبي", en: "Tax calendar" },
+    icon: "calendar-days",
+    route: "/tax/calendar",
+    featureKey: "tax.calendar",
+    permission: "tax.calendar.view",
+    branchScoped: false,
+    archetype: "dashboard",
+    order: 70,
+  },
+  {
+    id: "tax.audit_file",
+    parentGroup: "tax",
+    label: { ar: "ملف التدقيق", en: "Audit file (SAF-T)" },
+    icon: "folder-output",
+    route: "/tax/audit-file",
+    featureKey: "tax.audit_file",
+    permission: "tax.audit_file.export",
+    branchScoped: false,
+    archetype: "wizard",
+    order: 80,
+  },
+  {
+    id: "tax.zatca",
+    parentGroup: "tax",
+    label: { ar: "فوترة ZATCA — المرحلة الثانية", en: "ZATCA Phase-2" },
+    icon: "shield-check",
+    route: "/tax/zatca",
+    featureKey: "tax.zatca_phase2",
+    permission: "tax.zatca.submit",
+    branchScoped: false,
+    archetype: "dashboard",
+    order: 90,
+  },
+  {
+    id: "tax.eta",
+    parentGroup: "tax",
+    label: { ar: "هيئة الضرائب المصرية", en: "Egypt ETA" },
+    icon: "pyramid",
+    route: "/tax/eta",
+    featureKey: "tax.eta",
+    permission: "tax.eta.manage",
+    branchScoped: false,
+    archetype: "dashboard",
+    order: 100,
   },
 ];
 
