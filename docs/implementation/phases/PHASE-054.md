@@ -1,6 +1,9 @@
 # PHASE-054 — Tax & Corporate Compliance
 
-> **Status:** NOT_STARTED — PLANNED (Blueprint v3.0, scope extended by v3.1/CR-46 and v3.2/CR-50) · **Wave:** 3 / Stage 14 · **Register:** [CR-24](../../planning/COMPLETENESS_REGISTER.md)
+> **Status:** COMPLETE — DELIVERED 2026-12-05 (W-67…W-81, the tag `phase/054` pending the
+> archive step; the completion report
+> [reports/PHASE-054-COMPLETION.md](reports/PHASE-054-COMPLETION.md) — #1…#10 ALL GREEN) ·
+> **Wave:** 3 / Stage 14 · **Register:** [CR-24](../../planning/COMPLETENESS_REGISTER.md)
 > **Evidence base:** [gap-analysis/ERP_FULL_GAP_ANALYSIS.md](../../planning/gap-analysis/ERP_FULL_GAP_ANALYSIS.md) §2 H-16 · §13 X-01…X-13 · §17 N-02 · §19 G-08 · [gap-analysis/ERP_COMPLETENESS_GAP_REPORT.md](../../planning/gap-analysis/ERP_COMPLETENESS_GAP_REPORT.md) §5 ZATCA-stub honesty row · [gap-analysis/GAP_ANALYSIS_LAYER1_23_GAPS.md](../../planning/gap-analysis/GAP_ANALYSIS_LAYER1_23_GAPS.md) (L1-22 intangible assets — the v3.1 scope extension) · [gap-analysis/GAP_ANALYSIS_LAYER3_RESIDUAL.md](../../planning/gap-analysis/GAP_ANALYSIS_LAYER3_RESIDUAL.md) (R-05 EPS — the v3.2 scope extension · R-06 IAS 34 shipped-by-design binding) · [COMPLETENESS_ROADMAP.md](../../planning/COMPLETENESS_ROADMAP.md) §6.1/§6.2/§6.5
 
 ## 1. Phase Overview
