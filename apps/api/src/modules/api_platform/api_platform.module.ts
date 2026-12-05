@@ -5,6 +5,7 @@ import { ApiKeyService } from "./application/api-key-service";
 import { ApiKeysController } from "./presentation/api-keys.controller";
 import { PublicOpenApiController } from "./presentation/public-openapi.controller";
 import { WebhooksController } from "./presentation/webhooks.controller";
+import { StreamsController } from "./presentation/streams.controller";
 import { PublicApiMiddleware } from "../../infra/auth/public-api.middleware";
 import {
   PublicApiGuardLifetime,
@@ -46,7 +47,7 @@ import { WebhookJobs } from "./application/webhook-jobs";
  */
 @Module({
   imports: [AuditModule],
-  controllers: [ApiKeysController, PublicOpenApiController, WebhooksController],
+  controllers: [ApiKeysController, PublicOpenApiController, WebhooksController, StreamsController],
   providers: [
     ApiKeyService,
     PublicApiMiddleware,

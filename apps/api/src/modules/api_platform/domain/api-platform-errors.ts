@@ -197,3 +197,31 @@ export class WebhookDeliveryNotFoundError extends DomainError {
     super("WEBHOOK_DELIVERY_NOT_FOUND", `webhook delivery ${id} does not exist for this endpoint`);
   }
 }
+
+/** PHASE-055 (W-89 — T-09, D-13): the CDC change streams' typed family. */
+
+export class StreamEntityUnknownError extends DomainError {
+  constructor(entity: string) {
+    super(
+      "STREAM_ENTITY_UNKNOWN",
+      `the entity ${entity} is not a whitelisted CDC stream (the three: invoice · payment · partner — D-13's own whitelist, never a silent stream)`,
+      { entity },
+    );
+  }
+}
+
+export class StreamEndpointRequiredError extends DomainError {
+  constructor() {
+    super(
+      "STREAM_ENDPOINT_REQUIRED",
+      "the stream replay requires the endpoint query parameter (the delivery ledger's own replay source is an endpoint's own sequence — never an implicit cross-endpoint merge)",
+    );
+  }
+}
+
+export class StreamEndpointNotFoundError extends DomainError {
+  constructor(id: string) {
+    // A7 discipline: identical wording for unknown vs foreign ids.
+    super("STREAM_ENDPOINT_NOT_FOUND", `stream endpoint ${id} does not exist in this tenant`);
+  }
+}

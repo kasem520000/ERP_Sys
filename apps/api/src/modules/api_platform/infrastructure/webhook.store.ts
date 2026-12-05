@@ -388,3 +388,43 @@ export async function findDueDeliveryById(deliveryId: string): Promise<WebhookDe
         AND (next_retry_at IS NULL OR next_retry_at <= now())`);
   return (rows.rows as unknown as WebhookDeliveryRow[])[0];
 }
+
+/** PHASE-055 (W-89 — T-09, D-13): THE CDC STREAM READ — the delivery
+ * ledger's own replay: an endpoint's entity events AFTER the cursor, in
+ * seq order, the per-endpoint monotonic seq the cursor's own axis (the
+ * 0157 letter: «the cursor reads ride THIS ledger» — no sixth table).
+ * The no-gaps/no-duplicates floor is STRUCTURAL: the seq is assigned
+ * gap-free at the row's creation (the W-88 endpoint-row lock + the uq
+ * backstop), so the replay over a quiescent sequence is exactly
+ * contiguous — every event exactly once. */
+export interface StreamEventRow {
+  readonly id: string;
+  readonly seq: number;
+  readonly eventType: string;
+  readonly entityId: string;
+  readonly occurredAt: string;
+  readonly payload: Record<string, unknown>;
+}
+
+export async function listStreamEvents(
+  endpointId: string,
+  entityType: string,
+  afterSeq: number,
+  limit: number,
+): Promise<readonly StreamEventRow[]> {
+  const rows = await tenantTx().execute(sql`SELECT id, seq::int AS seq, event_type AS "eventType",
+      entity_id AS "entityId", created_at AS "occurredAt", payload
+    FROM "webhook_deliveries"
+    WHERE endpoint_id = ${endpointId} AND entity_type = ${entityType} AND seq > ${afterSeq}
+    ORDER BY seq LIMIT ${limit}`);
+  return rows.rows as unknown as StreamEventRow[];
+}
+
+/** The endpoint's own existence check (the A7 floor: unknown == foreign
+ * — RLS renders both invisible, the message never distinguishes). */
+export async function streamEndpointExists(endpointId: string): Promise<boolean> {
+  const rows = await tenantTx().execute<{ n: number }>(
+    sql`SELECT count(*)::int AS n FROM "webhook_endpoints" WHERE id = ${endpointId}`,
+  );
+  return (rows.rows[0]?.n ?? 0) > 0;
+}

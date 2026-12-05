@@ -7333,6 +7333,21 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/platform/webhooks/:id/deliveries/:deliveryId/resend",
     permission: "api.webhooks.manage",
   },
+  // PHASE-055 (W-89 — T-09, D-13, dated 2026-12-05): THE CDC CHANGE
+  // STREAMS — the delivery ledger's own replay (the session twin; the
+  // public twin /api/public/v1/streams/:entity rides the SAME handler
+  // through the public auth guard — the subscriber replays with a key
+  // holding the delivery-read scope). The read class is the existing
+  // api.deliveries.view matrix key — the public surface adds NO new
+  // permissions (the phase doc §4's own law; the streams twin is the
+  // api.* namespace's ONE documented public-eligible exception — the
+  // D-09 carve-out at public-route-table.ts, the management floor
+  // never the data-read floor). ROUTE_PERMISSIONS 1,400 → 1,401.
+  {
+    method: "GET",
+    path: "/api/v1/streams/:entity",
+    permission: "api.deliveries.view",
+  },
 ];
 
 /**
@@ -7482,7 +7497,11 @@ export function isPublicRoute(method: string, path: string): boolean {
   return PUBLIC_ROUTES.some((route) => route.method === method && pathMatches(route.path, path));
 }
 
-function pathMatches(pattern: string, path: string): boolean {
+/** PHASE-055 (W-89 — T-09): exported for the public mirror's own
+ * resolver — the `:param` segment law shared by the guard + the
+ * public twin matching (never a second matcher).
+ */
+export function pathMatches(pattern: string, path: string): boolean {
   const patternParts = pattern.split("/").filter(Boolean);
   const pathParts = path.split("/").filter(Boolean);
   if (patternParts.length !== pathParts.length) {

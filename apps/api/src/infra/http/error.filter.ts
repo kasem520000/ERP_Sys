@@ -61,6 +61,12 @@ import {
   WebhookNotFoundError,
   WebhookDeliveryNotFoundError,
   WebhookEndpointDisabledError,
+  // PHASE-055 (W-89 — T-09): the CDC streams' typed family — the
+  // whitelist + the endpoint-required floors (422), the not-found
+  // (404: A7 parity — the unknown and the foreign render identically).
+  StreamEntityUnknownError,
+  StreamEndpointRequiredError,
+  StreamEndpointNotFoundError,
 } from "../../modules/api_platform/domain/api-platform-errors";
 import { InvalidAuditEventError } from "../../modules/audit/api/audit";
 import { WeakPasswordError } from "../../modules/identity/domain/password-policy";
@@ -1248,6 +1254,16 @@ function domainStatus(error: DomainError): number {
   }
   if (error instanceof WebhookEndpointDisabledError) {
     return HttpStatus.CONFLICT;
+  }
+  // PHASE-055 (W-89 — T-09): the CDC streams' typed statuses.
+  if (
+    error instanceof StreamEntityUnknownError ||
+    error instanceof StreamEndpointRequiredError
+  ) {
+    return HttpStatus.UNPROCESSABLE_ENTITY;
+  }
+  if (error instanceof StreamEndpointNotFoundError) {
+    return HttpStatus.NOT_FOUND;
   }
   // Posting-engine taxonomy (POSTING_ENGINE §3; ERROR_MODEL §2): stable
   // codes with their documented statuses.

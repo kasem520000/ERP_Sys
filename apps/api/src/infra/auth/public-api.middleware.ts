@@ -129,8 +129,15 @@ export class PublicApiMiddleware implements NestMiddleware {
     // THE URL REWRITE — the same handlers behind the public mirror (the
     // raw pathless layer neither strips nor restores — the rewrite
     // propagates to the router, proven at this wave's probe).
+    // PHASE-055 (W-89 — T-09, THE SECOND HONEST CATCH, disclosed): the
+    // rewrite maps the ACTUAL request path — never the rule's PATTERN
+    // twin (the W-84 shape rewrote `:param` segments literally: the
+    // streams route `:entity` — the first parameterized twin exercised
+    // on the public plane — surfaced it; the structural prefix replace
+    // is the exact reverse of D-09's toPublicPath, every parameterized
+    // segment riding through verbatim).
     const query = request.originalUrl.includes("?") ? `?${request.originalUrl.split("?")[1]}` : "";
-    request.url = `${rule.sessionPath}${query}`;
+    request.url = `${url.replace(/^\/api\/public\//, "/api/")}${query}`;
     next();
   }
 

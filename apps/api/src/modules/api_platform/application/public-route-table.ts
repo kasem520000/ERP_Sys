@@ -1,4 +1,9 @@
-import { ROUTE_PERMISSIONS, routeMatches, type RoutePermissionRule } from "../../../infra/auth/route-permissions";
+import {
+  ROUTE_PERMISSIONS,
+  routeMatches,
+  pathMatches,
+  type RoutePermissionRule,
+} from "../../../infra/auth/route-permissions";
 
 /**
  * PHASE-055 (W-84 — T-04, D-09, dated 2026-12-05): THE GENERATED PUBLIC
@@ -28,8 +33,18 @@ import { ROUTE_PERMISSIONS, routeMatches, type RoutePermissionRule } from "../..
 /** PHASE-055 (W-84 — the dated amendment riding the rename): `api` joins
  * the exclusions — the API-platform MANAGEMENT plane (the key/webhook
  * console routes) is session-plane by design: a key can never manage
- * keys (the privilege-escalation floor, the acceptance #2 class). */
+ * keys (the privilege-escalation floor, the acceptance #2 class).
+ *
+ * PHASE-055 (W-89 — T-09, D-13): THE STREAMS CARVE-OUT — the api.*
+ * namespace's exclusion is the MANAGEMENT floor, never the data-read
+ * floor: the CDC streams twin — the delivery ledger's own DATA read,
+ * 0157's designed replay source («the cursor reads ride THIS ledger»)
+ * — rides the mirror by EXPLICIT route exception. The carve-out is
+ * path-pinned (never a blanket namespace pass) + disclosed at the
+ * derivation + structurally pinned by the parity test (the spec's
+ * paths derive from THIS table — any drift fails the build). */
 const EXCLUDED_NAMESPACES = new Set(["platform", "identity", "tenancy", "api"]);
+const PUBLIC_ELIGIBLE_API_ROUTES = new Set(["/api/v1/streams/:entity"]);
 
 function namespaceOf(permission: string): string {
   return permission.split(".")[0] ?? "";
@@ -55,14 +70,18 @@ export function toPublicPath(sessionPath: string): string {
 }
 
 export function buildPublicRouteTable(): readonly PublicRouteRule[] {
-  return ROUTE_PERMISSIONS.filter((rule) => !EXCLUDED_NAMESPACES.has(namespaceOf(rule.permission))).map(
-    (rule) => ({
-      method: rule.method,
-      publicPath: toPublicPath(rule.path),
-      sessionPath: rule.path,
-      permission: rule.permission,
-    }),
-  );
+  return ROUTE_PERMISSIONS.filter(
+    (rule) =>
+      !EXCLUDED_NAMESPACES.has(namespaceOf(rule.permission)) ||
+      // W-89's carve-out: the api.* namespace's ONE public-eligible
+      // data-read route (the management floor, never the data floor).
+      (namespaceOf(rule.permission) === "api" && PUBLIC_ELIGIBLE_API_ROUTES.has(rule.path)),
+  ).map((rule) => ({
+    method: rule.method,
+    publicPath: toPublicPath(rule.path),
+    sessionPath: rule.path,
+    permission: rule.permission,
+  }));
 }
 
 /** The derivation count — pinned honestly for the parity test + the docs
@@ -70,13 +89,22 @@ export function buildPublicRouteTable(): readonly PublicRouteRule[] {
  * honest current count derives from the registry at load). */
 export const PUBLIC_ROUTE_TABLE: readonly PublicRouteRule[] = buildPublicRouteTable();
 
-/** Resolve the public-eligible twin for an incoming public request. */
+/** Resolve the public-eligible twin for an incoming public request.
+ *
+ * PHASE-055 (W-89 — T-09, THE HONEST CATCH, disclosed): the resolver's
+ * own path matching now carries the registry's `:param` segments — the
+ * W-84 exact-match twin NEVER matched a parameterized path (the
+ * latent defect surfaced by the streams route `:entity`, the first
+ * param twin exercised on the public plane; the W-84/W-86 same-handler
+ * proofs rode static listing paths only). The fix: the SAME segment
+ * matcher the registry's own guard rides (`pathMatches` — never a
+ * second matcher, never a divergent law). */
 export function findPublicRoute(
   method: string,
   publicPath: string,
 ): PublicRouteRule | undefined {
   return PUBLIC_ROUTE_TABLE.find(
-    (rule) => rule.method === method && rule.publicPath === publicPath,
+    (rule) => rule.method === method && pathMatches(rule.publicPath, publicPath),
   );
 }
 
