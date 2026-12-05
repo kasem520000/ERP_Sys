@@ -8785,6 +8785,149 @@ export interface Dictionary {
   tradeDrawbackDoneToast: string;
   tradeDrawbackDetailTitle: string;
   tradeDrawbackNoAccess: string;
+  // -- PHASE-055 (W-91 — T-11, D-15): the public API platform's two settings
+  // screens (the API-key manager + the webhooks console) — AR/EN parity by
+  // both counts, the RTL verification riding the standing discipline.
+  apiKeysSettingsTitle: string;
+  apiKeysSubtitle: string;
+  apiKeysColKeyNo: string;
+  apiKeysColName: string;
+  apiKeysColPrefix: string;
+  apiKeysColTier: string;
+  apiKeysColScopes: string;
+  apiKeysColStatus: string;
+  apiKeysColExpiresAt: string;
+  apiKeysColLastUsedAt: string;
+  apiKeysColCreatedAt: string;
+  apiKeysStatusActive: string;
+  apiKeysStatusRevoked: string;
+  apiKeysTierStarter: string;
+  apiKeysTierBusiness: string;
+  apiKeysTierEnterprise: string;
+  apiKeysExpiresNever: string;
+  apiKeysIssueButton: string;
+  apiKeysIssueTitle: string;
+  apiKeysFieldName: string;
+  apiKeysFieldNameAr: string;
+  apiKeysFieldDescription: string;
+  apiKeysFieldDescriptionAr: string;
+  apiKeysFieldTier: string;
+  apiKeysFieldExpiresAt: string;
+  apiKeysFieldScopes: string;
+  apiKeysScopesHint: string;
+  apiKeysIssueConfirm: string;
+  apiKeysShowOnceTitle: string;
+  apiKeysShowOnceBody: string;
+  apiKeysCopyAction: string;
+  apiKeysCopyDone: string;
+  apiKeysShowOnceDismiss: string;
+  apiKeysRotateButton: string;
+  apiKeysRotateTitle: string;
+  apiKeysRotateBody: string;
+  apiKeysRotateConfirm: string;
+  apiKeysRevokeButton: string;
+  apiKeysRevokeTitle: string;
+  apiKeysRevokeBody: string;
+  apiKeysRevokeConfirm: string;
+  apiKeysAllowlistButton: string;
+  apiKeysAllowlistTitle: string;
+  apiKeysAllowlistHint: string;
+  apiKeysAllowlistField: string;
+  apiKeysAllowlistConfirm: string;
+  apiKeysUsageButton: string;
+  apiKeysUsageTitle: string;
+  apiKeysUsageLimits: string;
+  apiKeysUsagePerMinute: string;
+  apiKeysUsagePerHour: string;
+  apiKeysUsageColWindowStart: string;
+  apiKeysUsageColWindowSeconds: string;
+  apiKeysUsageColCalls: string;
+  apiKeysScopesButton: string;
+  apiKeysScopesTitle: string;
+  apiKeysScopesSave: string;
+  apiKeysIssueToast: string;
+  apiKeysRotateToast: string;
+  apiKeysRevokeToast: string;
+  apiKeysAllowlistToast: string;
+  apiKeysScopesToast: string;
+  apiKeysErrNameRequired: string;
+  apiKeysErrScopesRequired: string;
+  apiKeysErrScopeUnknown: string;
+  apiKeysErrPrivilegeFloor: string;
+  apiKeysErrRotationPair: string;
+  apiKeysEmptyTitle: string;
+  apiKeysEmptyDescription: string;
+  webhooksSettingsTitle: string;
+  webhooksSubtitle: string;
+  webhooksColEndpointNo: string;
+  webhooksColUrl: string;
+  webhooksColEventTypes: string;
+  webhooksColStatus: string;
+  webhooksColLastSuccess: string;
+  webhooksColLastFailure: string;
+  webhooksColCreatedAt: string;
+  webhooksStatusActive: string;
+  webhooksStatusDisabled: string;
+  webhooksDisabledReasonLabel: string;
+  webhooksSecretRotatedLabel: string;
+  webhooksCreateButton: string;
+  webhooksCreateTitle: string;
+  webhooksFieldUrl: string;
+  webhooksFieldDescription: string;
+  webhooksFieldDescriptionAr: string;
+  webhooksFieldEventTypes: string;
+  webhooksEventTypesHint: string;
+  webhooksCreateConfirm: string;
+  webhooksSecretShowOnceTitle: string;
+  webhooksSecretShowOnceBody: string;
+  webhooksCopyAction: string;
+  webhooksCopyDone: string;
+  webhooksShowOnceDismiss: string;
+  webhooksEditButton: string;
+  webhooksEditTitle: string;
+  webhooksEditConfirm: string;
+  webhooksDisableButton: string;
+  webhooksEnableButton: string;
+  webhooksRotateSecretButton: string;
+  webhooksRotateSecretTitle: string;
+  webhooksRotateSecretBody: string;
+  webhooksRotateSecretConfirm: string;
+  webhooksDeliveriesButton: string;
+  webhooksDeliveriesTitle: string;
+  webhooksColSeq: string;
+  webhooksColEventType: string;
+  webhooksColAttempts: string;
+  webhooksColHttpStatus: string;
+  webhooksColDeliveredAt: string;
+  webhooksColNextRetryAt: string;
+  webhooksDeliveryStatusPending: string;
+  webhooksDeliveryStatusDelivered: string;
+  webhooksDeliveryStatusExhausted: string;
+  webhooksPayloadButton: string;
+  webhooksPayloadTitle: string;
+  webhooksPayloadSeq: string;
+  webhooksPayloadEventType: string;
+  webhooksPayloadEntity: string;
+  webhooksPayloadBody: string;
+  webhooksPayloadResponseDigest: string;
+  webhooksResendButton: string;
+  webhooksResendTitle: string;
+  webhooksResendBody: string;
+  webhooksResendConfirm: string;
+  webhooksCreateToast: string;
+  webhooksUpdateToast: string;
+  webhooksDisableToast: string;
+  webhooksEnableToast: string;
+  webhooksRotateSecretToast: string;
+  webhooksResendToast: string;
+  webhooksErrUrl: string;
+  webhooksErrEventTypesRequired: string;
+  webhooksErrEventTypeUnknown: string;
+  webhooksErrEndpointDisabled: string;
+  webhooksEmptyTitle: string;
+  webhooksEmptyDescription: string;
+  webhooksEventsGroupWorkflow: string;
+  webhooksEventsGroupCdc: string;
 }
 
 const ar: Dictionary = {
@@ -17550,6 +17693,147 @@ const ar: Dictionary = {
   tradeDrawbackDoneToast: "نُفِّذ الإجراء.",
   tradeDrawbackDetailTitle: "تفاصيل الطلب",
   tradeDrawbackNoAccess: "لا تملك صلاحية عرض طلبات استرداد الرسوم.",
+  // -- PHASE-055 (W-91 — T-11, D-15): منصة الـ API العامة — الشاشتان.
+  apiKeysSettingsTitle: "مفاتيح الـ API",
+  apiKeysSubtitle: "مفاتيح الدخول البرمجية للواجهة العامة — المفتاح الخام يُعرض مرة واحدة عند الإصدار أو التدوير فقط، ويُخزَّن مُعمّى بSHA-256 (INV-040).",
+  apiKeysColKeyNo: "الرقم",
+  apiKeysColName: "الاسم",
+  apiKeysColPrefix: "البادئة",
+  apiKeysColTier: "الخطة",
+  apiKeysColScopes: "النطاقات",
+  apiKeysColStatus: "الحالة",
+  apiKeysColExpiresAt: "ينتهي في",
+  apiKeysColLastUsedAt: "آخر استخدام",
+  apiKeysColCreatedAt: "أُنشئ في",
+  apiKeysStatusActive: "نشط",
+  apiKeysStatusRevoked: "ملغى",
+  apiKeysTierStarter: "المبتدئة",
+  apiKeysTierBusiness: "الأعمال",
+  apiKeysTierEnterprise: "المؤسسات",
+  apiKeysExpiresNever: "أبداً",
+  apiKeysIssueButton: "إصدار مفتاح",
+  apiKeysIssueTitle: "إصدار مفتاح API",
+  apiKeysFieldName: "الاسم",
+  apiKeysFieldNameAr: "الاسم (عربي، اختياري)",
+  apiKeysFieldDescription: "الوصف (اختياري)",
+  apiKeysFieldDescriptionAr: "الوصف بالعربية (اختياري)",
+  apiKeysFieldTier: "خطة حد الاستخدام",
+  apiKeysFieldExpiresAt: "تاريخ الانتهاء (اختياري — بصيغة ISO مثل 2027-12-31T23:59:59Z)",
+  apiKeysFieldScopes: "النطاقات",
+  apiKeysScopesHint: "لا يمكن أن يحمل المفتاح نطاقاً لا يملكه المُصدِر — أرضية الامتياز (D-07).",
+  apiKeysIssueConfirm: "إصدار",
+  apiKeysShowOnceTitle: "احفظ المفتاح الآن — لن يُعرض مرة أخرى",
+  apiKeysShowOnceBody: "هذه هي المرة الوحيدة التي يظهر فيها المفتاح الخام. انسخه واحفظه في مكان آمن.",
+  apiKeysCopyAction: "نسخ",
+  apiKeysCopyDone: "تم النسخ",
+  apiKeysShowOnceDismiss: "حفظته",
+  apiKeysRotateButton: "تدوير",
+  apiKeysRotateTitle: "تدوير المفتاح",
+  apiKeysRotateBody: "يُصدر مفتاحاً خليفاً ويُلغى المفتاح الحالي في معاملة واحدة — قانون الزوج الخليف (D-06).",
+  apiKeysRotateConfirm: "تدوير الآن",
+  apiKeysRevokeButton: "إلغاء",
+  apiKeysRevokeTitle: "إلغاء المفتاح",
+  apiKeysRevokeBody: "الإلغاء فوري — المفتاح المُلغى يُرفض دائماً.",
+  apiKeysRevokeConfirm: "إلغاء نهائي",
+  apiKeysAllowlistButton: "قائمة الـ IP",
+  apiKeysAllowlistTitle: "قائمة عناوين IP المسموحة",
+  apiKeysAllowlistHint: "القائمة الفارغة تعني السماح للجميع؛ ويجب أن يطابق عنوان المصدر أحد المدخلات تماماً — بلا CIDR (D-10).",
+  apiKeysAllowlistField: "العناوين (سطر لكل IP)",
+  apiKeysAllowlistConfirm: "حفظ القائمة",
+  apiKeysUsageButton: "الاستخدام",
+  apiKeysUsageTitle: "استخدام المفتاح",
+  apiKeysUsageLimits: "حدود النافذة الفعلية",
+  apiKeysUsagePerMinute: "بالدقيقة",
+  apiKeysUsagePerHour: "بالساعة",
+  apiKeysUsageColWindowStart: "بداية النافذة",
+  apiKeysUsageColWindowSeconds: "طول النافذة (ث)",
+  apiKeysUsageColCalls: "النداءات",
+  apiKeysScopesButton: "تعديل النطاقات",
+  apiKeysScopesTitle: "نطاقات المفتاح",
+  apiKeysScopesSave: "حفظ النطاقات",
+  apiKeysIssueToast: "تم إصدار المفتاح",
+  apiKeysRotateToast: "تم تدوير المفتاح — المفتاح الخام معروض مرة واحدة",
+  apiKeysRevokeToast: "تم إلغاء المفتاح",
+  apiKeysAllowlistToast: "تم حفظ قائمة العناوين",
+  apiKeysScopesToast: "تم حفظ النطاقات",
+  apiKeysErrNameRequired: "الاسم مطلوب",
+  apiKeysErrScopesRequired: "يجب اختيار نطاق واحد على الأقل",
+  apiKeysErrScopeUnknown: "نطاق خارج مصفوفة الصلاحيات",
+  apiKeysErrPrivilegeFloor: "النطاق يتجاوز صلاحيات المُصدِر",
+  apiKeysErrRotationPair: "هذا المفتاح ليس في شكل زوج التدوير",
+  apiKeysEmptyTitle: "لا مفاتيح بعد",
+  apiKeysEmptyDescription: "أصدر أول مفتاح API للمنشأة.",
+  webhooksSettingsTitle: "الويب هوكس",
+  webhooksSubtitle: "نقاط استلام الأحداث الصادرة — سر التوقيع مختوم في المخزن، ويُعرض مرة واحدة عند الإنشاء أو التدوير فقط (INV-040).",
+  webhooksColEndpointNo: "الرقم",
+  webhooksColUrl: "العنوان",
+  webhooksColEventTypes: "الأحداث",
+  webhooksColStatus: "الحالة",
+  webhooksColLastSuccess: "آخر نجاح",
+  webhooksColLastFailure: "آخر فشل",
+  webhooksColCreatedAt: "أُنشئ في",
+  webhooksStatusActive: "نشط",
+  webhooksStatusDisabled: "معطّل",
+  webhooksDisabledReasonLabel: "سبب التعطيل",
+  webhooksSecretRotatedLabel: "آخر تدوير للسر",
+  webhooksCreateButton: "إضافة نقطة استلام",
+  webhooksCreateTitle: "إضافة نقطة استلام ويب هوك",
+  webhooksFieldUrl: "العنوان (HTTPS فقط)",
+  webhooksFieldDescription: "الوصف (اختياري)",
+  webhooksFieldDescriptionAr: "الوصف بالعربية (اختياري)",
+  webhooksFieldEventTypes: "أنواع الأحداث",
+  webhooksEventTypesHint: "الأنواع المعلنة فقط: موضوعات سير العمل الثمانية + أحداث المزامنة الثلاثة (D-12).",
+  webhooksCreateConfirm: "إضافة",
+  webhooksSecretShowOnceTitle: "احفظ سر التوقيع الآن — لن يُعرض مرة أخرى",
+  webhooksSecretShowOnceBody: "هذه هي المرة الوحيدة التي يظهر فيها السر الخام. انسخه واحفظه في مكان آمن.",
+  webhooksCopyAction: "نسخ",
+  webhooksCopyDone: "تم النسخ",
+  webhooksShowOnceDismiss: "حفظته",
+  webhooksEditButton: "تعديل",
+  webhooksEditTitle: "تعديل نقطة الاستلام",
+  webhooksEditConfirm: "حفظ",
+  webhooksDisableButton: "تعطيل",
+  webhooksEnableButton: "تفعيل",
+  webhooksRotateSecretButton: "تدوير السر",
+  webhooksRotateSecretTitle: "تدوير سر التوقيع",
+  webhooksRotateSecretBody: "يُولَّد سر جديد ويُختَم في المخزن — السر القديم يتوقف عن العمل فوراً.",
+  webhooksRotateSecretConfirm: "تدوير الآن",
+  webhooksDeliveriesButton: "سجل التسليم",
+  webhooksDeliveriesTitle: "سجل تسليم النقطة",
+  webhooksColSeq: "التسلسل",
+  webhooksColEventType: "نوع الحدث",
+  webhooksColAttempts: "المحاولات",
+  webhooksColHttpStatus: "HTTP",
+  webhooksColDeliveredAt: "سُلّم في",
+  webhooksColNextRetryAt: "إعادة المحاولة",
+  webhooksDeliveryStatusPending: "قيد التسليم",
+  webhooksDeliveryStatusDelivered: "سُلّم",
+  webhooksDeliveryStatusExhausted: "استُنفد",
+  webhooksPayloadButton: "الحمولة",
+  webhooksPayloadTitle: "حمولة التسليم",
+  webhooksPayloadSeq: "التسلسل",
+  webhooksPayloadEventType: "نوع الحدث",
+  webhooksPayloadEntity: "الكيان",
+  webhooksPayloadBody: "الحمولة (JSON)",
+  webhooksPayloadResponseDigest: "ملخص الاستجابة",
+  webhooksResendButton: "إعادة إرسال",
+  webhooksResendTitle: "إعادة إرسال التسليم",
+  webhooksResendBody: "يُعاد إطلاق الصف نفسه — يُصفَّر سُلَّم المحاولات ولا يتحرك التسلسل أبداً.",
+  webhooksResendConfirm: "إعادة الإرسال",
+  webhooksCreateToast: "تمت إضافة النقطة — السر الخام معروض مرة واحدة",
+  webhooksUpdateToast: "تم حفظ التعديلات",
+  webhooksDisableToast: "تم تعطيل النقطة",
+  webhooksEnableToast: "تم تفعيل النقطة",
+  webhooksRotateSecretToast: "تم تدوير السر — السر الخام معروض مرة واحدة",
+  webhooksResendToast: "أُعيد إطلاق التسليم",
+  webhooksErrUrl: "يجب أن يكون العنوان HTTPS",
+  webhooksErrEventTypesRequired: "يجب اختيار نوع حدث واحد على الأقل",
+  webhooksErrEventTypeUnknown: "نوع حدث غير معلن",
+  webhooksErrEndpointDisabled: "النقطة معطلة — فعّلها أولاً",
+  webhooksEmptyTitle: "لا نقاط استلام بعد",
+  webhooksEmptyDescription: "أضف أول نقطة استلام لتلقي الأحداث الصادرة.",
+  webhooksEventsGroupWorkflow: "مواضيع سير العمل",
+  webhooksEventsGroupCdc: "أحداث مزامنة الكيانات",
 };
 
 const en: Dictionary = {
@@ -26331,6 +26615,148 @@ const en: Dictionary = {
   tradeDrawbackDoneToast: "The act landed.",
   tradeDrawbackDetailTitle: "Claim detail",
   tradeDrawbackNoAccess: "You lack the permission to view the drawback claims.",
+  // -- PHASE-055 (W-91 — T-11, D-15): the public API platform's two settings
+  // screens (the API-key manager + the webhooks console).
+  apiKeysSettingsTitle: "API keys",
+  apiKeysSubtitle: "Programmatic credentials for the public API — the raw key is shown exactly once at issuance or rotation, and stored as its SHA-256 hash only (INV-040).",
+  apiKeysColKeyNo: "No.",
+  apiKeysColName: "Name",
+  apiKeysColPrefix: "Prefix",
+  apiKeysColTier: "Tier",
+  apiKeysColScopes: "Scopes",
+  apiKeysColStatus: "Status",
+  apiKeysColExpiresAt: "Expires at",
+  apiKeysColLastUsedAt: "Last used",
+  apiKeysColCreatedAt: "Created",
+  apiKeysStatusActive: "Active",
+  apiKeysStatusRevoked: "Revoked",
+  apiKeysTierStarter: "Starter",
+  apiKeysTierBusiness: "Business",
+  apiKeysTierEnterprise: "Enterprise",
+  apiKeysExpiresNever: "Never",
+  apiKeysIssueButton: "Issue a key",
+  apiKeysIssueTitle: "Issue an API key",
+  apiKeysFieldName: "Name",
+  apiKeysFieldNameAr: "Name (Arabic, optional)",
+  apiKeysFieldDescription: "Description (optional)",
+  apiKeysFieldDescriptionAr: "Description in Arabic (optional)",
+  apiKeysFieldTier: "Rate-limit tier",
+  apiKeysFieldExpiresAt: "Expiry (optional — ISO form like 2027-12-31T23:59:59Z)",
+  apiKeysFieldScopes: "Scopes",
+  apiKeysScopesHint: "A key can never hold a scope its issuer lacks — the privilege floor (D-07).",
+  apiKeysIssueConfirm: "Issue",
+  apiKeysShowOnceTitle: "Store the key now — it will never be shown again",
+  apiKeysShowOnceBody: "This is the only time the raw key is shown. Copy it and store it safely.",
+  apiKeysCopyAction: "Copy",
+  apiKeysCopyDone: "Copied",
+  apiKeysShowOnceDismiss: "I stored it",
+  apiKeysRotateButton: "Rotate",
+  apiKeysRotateTitle: "Rotate the key",
+  apiKeysRotateBody: "Issues a successor key and revokes the current one in ONE transaction — the successor pair law (D-06).",
+  apiKeysRotateConfirm: "Rotate now",
+  apiKeysRevokeButton: "Revoke",
+  apiKeysRevokeTitle: "Revoke the key",
+  apiKeysRevokeBody: "Revocation is immediate — a revoked key is always refused.",
+  apiKeysRevokeConfirm: "Revoke permanently",
+  apiKeysAllowlistButton: "IP allowlist",
+  apiKeysAllowlistTitle: "Allowed IP addresses",
+  apiKeysAllowlistHint: "An empty list allows all sources; a non-empty list requires the source address to match one entry EXACTLY — no CIDR (D-10).",
+  apiKeysAllowlistField: "Addresses (one IP per line)",
+  apiKeysAllowlistConfirm: "Save the list",
+  apiKeysUsageButton: "Usage",
+  apiKeysUsageTitle: "Key usage",
+  apiKeysUsageLimits: "Effective window limits",
+  apiKeysUsagePerMinute: "Per minute",
+  apiKeysUsagePerHour: "Per hour",
+  apiKeysUsageColWindowStart: "Window start",
+  apiKeysUsageColWindowSeconds: "Window length (s)",
+  apiKeysUsageColCalls: "Calls",
+  apiKeysScopesButton: "Edit scopes",
+  apiKeysScopesTitle: "Key scopes",
+  apiKeysScopesSave: "Save scopes",
+  apiKeysIssueToast: "The key is issued.",
+  apiKeysRotateToast: "The key is rotated — the raw successor is shown once",
+  apiKeysRevokeToast: "The key is revoked.",
+  apiKeysAllowlistToast: "The allowlist is saved.",
+  apiKeysScopesToast: "The scopes are saved.",
+  apiKeysErrNameRequired: "A display name is required.",
+  apiKeysErrScopesRequired: "At least one scope must be picked.",
+  apiKeysErrScopeUnknown: "A scope outside the permissions matrix.",
+  apiKeysErrPrivilegeFloor: "The scope exceeds the issuing principal's own permissions.",
+  apiKeysErrRotationPair: "This key is not in the rotation-pair shape.",
+  apiKeysEmptyTitle: "No keys yet",
+  apiKeysEmptyDescription: "Issue the tenant's first API key.",
+  webhooksSettingsTitle: "Webhooks",
+  webhooksSubtitle: "Outbound event endpoints — the signing secret is sealed at rest and shown exactly once at creation or rotation (INV-040).",
+  webhooksColEndpointNo: "No.",
+  webhooksColUrl: "URL",
+  webhooksColEventTypes: "Events",
+  webhooksColStatus: "Status",
+  webhooksColLastSuccess: "Last success",
+  webhooksColLastFailure: "Last failure",
+  webhooksColCreatedAt: "Created",
+  webhooksStatusActive: "Active",
+  webhooksStatusDisabled: "Disabled",
+  webhooksDisabledReasonLabel: "Disable reason",
+  webhooksSecretRotatedLabel: "Secret rotated",
+  webhooksCreateButton: "Add an endpoint",
+  webhooksCreateTitle: "Add a webhook endpoint",
+  webhooksFieldUrl: "URL (HTTPS only)",
+  webhooksFieldDescription: "Description (optional)",
+  webhooksFieldDescriptionAr: "Description in Arabic (optional)",
+  webhooksFieldEventTypes: "Event types",
+  webhooksEventTypesHint: "Only the declared types: the eight workflow topics + the three CDC entity events (D-12).",
+  webhooksCreateConfirm: "Add",
+  webhooksSecretShowOnceTitle: "Store the signing secret now — it will never be shown again",
+  webhooksSecretShowOnceBody: "This is the only time the raw secret is shown. Copy it and store it safely.",
+  webhooksCopyAction: "Copy",
+  webhooksCopyDone: "Copied",
+  webhooksShowOnceDismiss: "I stored it",
+  webhooksEditButton: "Edit",
+  webhooksEditTitle: "Edit the endpoint",
+  webhooksEditConfirm: "Save",
+  webhooksDisableButton: "Disable",
+  webhooksEnableButton: "Enable",
+  webhooksRotateSecretButton: "Rotate secret",
+  webhooksRotateSecretTitle: "Rotate the signing secret",
+  webhooksRotateSecretBody: "A new secret is generated and sealed at rest — the old one stops working immediately.",
+  webhooksRotateSecretConfirm: "Rotate now",
+  webhooksDeliveriesButton: "Delivery log",
+  webhooksDeliveriesTitle: "Endpoint delivery log",
+  webhooksColSeq: "Seq",
+  webhooksColEventType: "Event type",
+  webhooksColAttempts: "Attempts",
+  webhooksColHttpStatus: "HTTP",
+  webhooksColDeliveredAt: "Delivered at",
+  webhooksColNextRetryAt: "Next retry",
+  webhooksDeliveryStatusPending: "Pending",
+  webhooksDeliveryStatusDelivered: "Delivered",
+  webhooksDeliveryStatusExhausted: "Exhausted",
+  webhooksPayloadButton: "Payload",
+  webhooksPayloadTitle: "Delivery payload",
+  webhooksPayloadSeq: "Sequence",
+  webhooksPayloadEventType: "Event type",
+  webhooksPayloadEntity: "Entity",
+  webhooksPayloadBody: "Payload (JSON)",
+  webhooksPayloadResponseDigest: "Response digest",
+  webhooksResendButton: "Resend",
+  webhooksResendTitle: "Resend the delivery",
+  webhooksResendBody: "The SAME row re-fires — the attempts ladder resets and the seq never moves.",
+  webhooksResendConfirm: "Resend",
+  webhooksCreateToast: "The endpoint is added — the raw secret is shown once",
+  webhooksUpdateToast: "The changes are saved.",
+  webhooksDisableToast: "The endpoint is disabled.",
+  webhooksEnableToast: "The endpoint is enabled.",
+  webhooksRotateSecretToast: "The secret is rotated — the raw secret is shown once",
+  webhooksResendToast: "The delivery is re-fired.",
+  webhooksErrUrl: "The URL must be an https endpoint.",
+  webhooksErrEventTypesRequired: "At least one event type must be picked.",
+  webhooksErrEventTypeUnknown: "An undeclared event type.",
+  webhooksErrEndpointDisabled: "The endpoint is disabled — enable it first.",
+  webhooksEmptyTitle: "No endpoints yet",
+  webhooksEmptyDescription: "Add the first endpoint to receive outbound events.",
+  webhooksEventsGroupWorkflow: "Workflow topics",
+  webhooksEventsGroupCdc: "CDC entity events",
 };
 
 const dictionaries: Record<Locale, Dictionary> = { ar, en };

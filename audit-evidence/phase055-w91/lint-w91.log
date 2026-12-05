@@ -1,0 +1,8 @@
+@erp/api:lint: > @erp/api@0.1.0 lint /home/z/my-project/ERP_Sys_clone/apps/api
+@erp/api:lint: > eslint .
+@erp/api:lint: 
+
+ Tasks:    8 successful, 8 total
+Cached:    0 cached, 8 total
+  Time:    54.076s 
+

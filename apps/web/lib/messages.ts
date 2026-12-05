@@ -3888,3 +3888,64 @@ export function localizedWorkflowError(
       return localizedApiError(d, error, retryAfterSeconds);
   }
 }
+
+// -- PHASE-055 (W-91 — T-11, D-15): the public API platform's typed error
+// localizer (the api-platform module's ERROR_MODEL codes; the A7-parity
+// class — the not-founds render the one shared wording, no existence
+// disclosure) + the register status vocabularies.
+
+/** The key register's status ladder (INV-040's display face). */
+export function localizedApiKeyStatus(d: Dictionary, status: string): string {
+  if (status === "ACTIVE") return d.apiKeysStatusActive;
+  if (status === "REVOKED") return d.apiKeysStatusRevoked;
+  return status;
+}
+
+/** The endpoint register's ladder (the auto-disable state included). */
+export function localizedWebhookStatus(d: Dictionary, status: string): string {
+  if (status === "ACTIVE") return d.webhooksStatusActive;
+  if (status === "DISABLED") return d.webhooksStatusDisabled;
+  return status;
+}
+
+/** The delivery ledger's ladder (EXHAUSTED — never FAILED: the auto-disable
+ * at the attempt cap, W-88's own naming law). */
+export function localizedDeliveryStatus(d: Dictionary, status: string): string {
+  if (status === "PENDING") return d.webhooksDeliveryStatusPending;
+  if (status === "DELIVERED") return d.webhooksDeliveryStatusDelivered;
+  if (status === "EXHAUSTED") return d.webhooksDeliveryStatusExhausted;
+  return status;
+}
+
+export function localizedApiPlatformError(
+  d: Dictionary,
+  error: ApiErrorBody,
+  retryAfterSeconds?: number,
+): string {
+  switch (error.code) {
+    case "API_KEY_NOT_FOUND":
+    case "WEBHOOK_NOT_FOUND":
+    case "WEBHOOK_DELIVERY_NOT_FOUND":
+      return d.errorsNotFound;
+    case "API_KEY_NAME_REQUIRED":
+      return d.apiKeysErrNameRequired;
+    case "API_KEY_SCOPES_REQUIRED":
+      return d.apiKeysErrScopesRequired;
+    case "API_SCOPE_UNKNOWN":
+      return d.apiKeysErrScopeUnknown;
+    case "API_SCOPE_PRIVILEGE_FLOOR":
+      return d.apiKeysErrPrivilegeFloor;
+    case "API_KEY_ROTATION_PAIR_INVALID":
+      return d.apiKeysErrRotationPair;
+    case "WEBHOOK_URL_INVALID":
+      return d.webhooksErrUrl;
+    case "WEBHOOK_EVENT_TYPES_REQUIRED":
+      return d.webhooksErrEventTypesRequired;
+    case "WEBHOOK_EVENT_TYPE_UNKNOWN":
+      return d.webhooksErrEventTypeUnknown;
+    case "WEBHOOK_ENDPOINT_DISABLED":
+      return d.webhooksErrEndpointDisabled;
+    default:
+      return localizedApiError(d, error, retryAfterSeconds);
+  }
+}

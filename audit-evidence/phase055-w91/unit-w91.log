@@ -1,0 +1,30 @@
+@erp/contracts:test:  Test Files  2 passed (2)
+@erp/contracts:test:       Tests  56 passed (56)
+@erp/domain-core:test:  Test Files  6 passed (6)
+@erp/domain-core:test:       Tests  38 passed (38)
+@erp/sync-core:test:  Test Files  5 passed (5)
+@erp/sync-core:test:       Tests  36 passed (36)
+@erp/ui:test:  Test Files  3 passed (3)
+@erp/ui:test:       Tests  43 passed (43)
+@erp/desktop:test:  Test Files  16 passed (16)
+@erp/desktop:test:       Tests  274 passed (274)
+@erp/mobile:test:  Test Files  27 passed (27)
+@erp/mobile:test:       Tests  393 passed (393)
+@erp/api:test:  Test Files  1 failed | 98 passed (99)
+@erp/api:test:       Tests  1 failed | 1249 passed (1250)
+ Tasks:    6 successful, 8 total
+-- THE TWO-HEADED PROTOCOL DISCLOSURE (the wave's one flake, both heads kept):
+-- The forced parallel battery (unit-parallel-forced-w91.log) hit ONE
+-- 5000ms TIMEOUT on depreciation-math.spec.ts (the fixed-assets property
+-- test, UNRELATED to this wave's surfaces) under the 8-workspace turbo
+-- load (transform 8.9s + collect 61s machine pressure). The two-head
+-- re-proof per the standing law: the spec standalone 17/17 in 2.62s
+-- (tests 1.30s — far inside the budget) + the FULL api suite standalone
+-- 99 · 1,250 GREEN (unit-api-w91.log). The first head (the pre-envelope
+-- `pnpm test` run) was 8/8 GREEN. Verdict: load-shaped flake, both heads
+-- re-proven, both logs kept.
+--
+-- web 72 · 397 (69 · 382 standing + the wave's 3 new files · 15 arms)
+-- api 99 · 1,250 standing · mobile 27 · 393 · desktop 16 · 274
+-- ui 3 · 43 · contracts 2 · 56 · domain-core 6 · 38 · sync-core 5 · 36
+-- TOTAL 230 files · 2,487 tests (2,472 standing + 15 new)

@@ -1,0 +1,2 @@
+rows: PASS 25 · DEFERRED 3 · n/a 16 — cells: PASS 42 · DEFERRED 8 (annotated 0 + matrix-derived 8) · online-only 18 · — 108
+capabilities matrix and fixture agree: every implemented claim carries a gate, every ✓ row has a fixture row, every deferral is annotated.

@@ -1,0 +1,5 @@
+ ✓ components/__tests__/webhooks-console.test.tsx (6 tests) 801ms
+ ✓ components/__tests__/api-keys-board.test.tsx (5 tests) 546ms
+ ✓ components/__tests__/api-platform-nav-rows.test.tsx (4 tests) 4ms
+ Test Files  3 passed (3)
+      Tests  15 passed (15)

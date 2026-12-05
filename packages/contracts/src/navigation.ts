@@ -1750,6 +1750,40 @@ export const NAV_ITEMS: readonly NavItem[] = [
     archetype: "settings",
     order: 127,
   },
+  // settings group — PHASE-055 (W-91 — T-11, D-15, dated 2026-12-05): the
+  // public API platform's two settings screens — the API-key manager (the
+  // issue dialog with the show-once reveal, the rotation pair, the
+  // revocation, the scope picker, the allowlist editor, the usage panel)
+  // and the webhooks console (the endpoints board + the delivery console:
+  // the per-endpoint history, the payload viewer, the manual resend, the
+  // secret rotation). The feature keys are the 0158-seeded flags
+  // (platform.api.keys / platform.api.webhooks — D-04's four-flag family);
+  // the permissions are the 0158-seeded matrix rows (api.keys.manage /
+  // api.webhooks.manage — the W-84 namespace law: the keys ship as api.*).
+  {
+    id: "settings.api_keys",
+    parentGroup: "settings",
+    label: { ar: "مفاتيح الـ API", en: "API keys" },
+    icon: "lock",
+    route: "/settings/api-keys",
+    featureKey: "platform.api.keys",
+    permission: "api.keys.manage",
+    branchScoped: false,
+    archetype: "settings",
+    order: 128,
+  },
+  {
+    id: "settings.webhooks",
+    parentGroup: "settings",
+    label: { ar: "الويب هوكس", en: "Webhooks" },
+    icon: "send",
+    route: "/settings/webhooks",
+    featureKey: "platform.api.webhooks",
+    permission: "api.webhooks.manage",
+    branchScoped: false,
+    archetype: "settings",
+    order: 129,
+  },
   // settings group — T19-WEB (PHASE-014): the owner billing home (plan card,
   // usage meters, billing history, trial countdown). NAVIGATION_MODEL §1 lists
   // "subscription" under settings; NO featureKey on purpose — billing must

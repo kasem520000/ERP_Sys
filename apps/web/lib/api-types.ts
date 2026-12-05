@@ -9514,3 +9514,108 @@ export interface VaultBalanceRow {
   baseAmount: string;
   movementCount: number;
 }
+
+// -- PHASE-055 (W-91 — T-11, D-15): the public API platform's two settings
+// screens' view types (the register rows the boards render VERBATIM — the
+// DATA-SLOT law; the sealed/hash columns never leave the server, so these
+// shapes are the display faces only).
+
+/** GET /platform/api-keys — the key register row (INV-040: keyHash stripped
+ * at the controller; the prefix alone is the display credential). */
+export interface ApiKeyRegisterRow {
+  id: string;
+  keyNo: string;
+  keyPrefix: string;
+  name: string;
+  nameAr: string | null;
+  scopes: readonly string[];
+  rateLimitTier: "STARTER" | "BUSINESS" | "ENTERPRISE";
+  expiresAt: string | null;
+  lastUsedAt: string | null;
+  status: "ACTIVE" | "REVOKED";
+  revokedAt: string | null;
+  revokedBy: string | null;
+  rotatedTo: string | null;
+  description: string | null;
+  descriptionAr: string | null;
+  createdAt: string;
+}
+
+/** POST /platform/api-keys · POST /platform/api-keys/:id/rotate — the
+ * SHOW-ONCE result: the raw key/secret exists exactly once, HERE (INV-040 —
+ * never persisted, never re-displayed; the board's one-time reveal panel). */
+export interface ApiKeyShowOnceResult {
+  rawKey: string;
+  key: ApiKeyRegisterRow;
+}
+
+/** GET /platform/api-keys/:id/usage — the counters' DATA-SLOT read (the
+ * tier's effective window pair + the ledger windows, verbatim). */
+export interface ApiKeyUsageView {
+  keyId: string;
+  tier: "STARTER" | "BUSINESS" | "ENTERPRISE";
+  limits: { perMinute: number; perHour: number };
+  windows: readonly {
+    windowStart: string;
+    windowSeconds: number;
+    callCount: number;
+  }[];
+}
+
+/** GET /platform/api-keys/:id/allowlist — the exact-IP editor's read. */
+export interface ApiKeyAllowlistView {
+  keyId: string;
+  ips: readonly string[];
+}
+
+/** GET /platform/webhooks — the endpoint register row (the sealed triple
+ * stripped at the controller; secretRotatedAt alone is the display state). */
+export interface WebhookEndpointView {
+  id: string;
+  endpointNo: string;
+  url: string;
+  eventTypes: readonly string[];
+  status: "ACTIVE" | "DISABLED";
+  disabledAt: string | null;
+  disabledReason: string | null;
+  secretRotatedAt: string | null;
+  lastSuccessAt: string | null;
+  lastFailureAt: string | null;
+  description: string | null;
+  descriptionAr: string | null;
+  createdAt: string;
+}
+
+/** POST /platform/webhooks · POST /platform/webhooks/:id/rotate-secret —
+ * the SHOW-ONCE signing-secret result (INV-040's own class). */
+export interface WebhookSecretShowOnceResult {
+  rawSecret: string;
+  endpoint: WebhookEndpointView;
+}
+
+/** GET /platform/webhooks/:id/deliveries — the delivery-ledger row (the
+ * per-endpoint console's history + the payload viewer's own shape). */
+export interface WebhookDeliveryRow {
+  id: string;
+  endpointId: string;
+  seq: number;
+  eventType: string;
+  entityType: string;
+  entityId: string;
+  payload: Record<string, unknown>;
+  attempts: number;
+  nextRetryAt: string | null;
+  lastAttemptAt: string | null;
+  status: "PENDING" | "DELIVERED" | "EXHAUSTED";
+  deliveredAt: string | null;
+  httpStatus: number | null;
+  responseDigest: string | null;
+  createdAt: string;
+}
+
+/** POST /platform/webhooks/:id/deliveries/:deliveryId/resend — the same
+ * row re-fired (the attempts ladder resets; the seq never moves). */
+export interface WebhookResendResult {
+  resent: string;
+  seq: number;
+}

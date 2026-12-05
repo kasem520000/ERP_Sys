@@ -1,0 +1,4 @@
+PASS: ESLint exited 1 on the violating fixture (expected failure).
+      Boundary enforcement is active (DEPENDENCY_RULES.md §3).
+NEGATIVE-I18N: parity checker fails its drifting fixture (proof complete)
+NEGATIVE-UI-RULES: all four rules fail their fixtures (proof complete)

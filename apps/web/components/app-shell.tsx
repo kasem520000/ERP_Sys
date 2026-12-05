@@ -346,6 +346,13 @@ const FALLBACK_CRUMBS: Record<string, { group?: keyof Dictionary; label: keyof D
   "tax/audit-file": { group: "navTax", label: "taxAuditFileTitle" },
   "tax/zatca": { group: "navTax", label: "taxZatcaTitle" },
   "tax/eta": { group: "navTax", label: "taxEtaTitle" },
+  // -- PHASE-055 (W-91 — T-11, D-15): the public API platform's two settings
+  // screens. The registry rows settings.api_keys / settings.webhooks
+  // (contracts NAV_ITEMS, the settings group) drive the sidebar + ⌘K; these
+  // fallbacks cover nav-fetch failure (the support-sessions rule — crumbs
+  // only; the sidebar stays registry-driven).
+  "settings/api-keys": { group: "navSettings", label: "apiKeysSettingsTitle" },
+  "settings/webhooks": { group: "navSettings", label: "webhooksSettingsTitle" },
 };
 
 /**

@@ -1,0 +1,6 @@
+ROUTE_PERMISSIONS: 1402
+SESSION_ROUTES: 31
+PUBLIC_ROUTES: 16
+NAV_ITEMS: 147
+settings.api_keys row: {"id":"settings.api_keys","parentGroup":"settings","label":{"ar":"مفاتيح الـ API","en":"API keys"},"icon":"lock","route":"/settings/api-keys","featureKey":"platform.api.keys","permission":"api.keys.manage","branchScoped":false,"archetype":"settings","order":128}
+settings.webhooks row: {"id":"settings.webhooks","parentGroup":"settings","label":{"ar":"الويب هوكس","en":"Webhooks"},"icon":"send","route":"/settings/webhooks","featureKey":"platform.api.webhooks","permission":"api.webhooks.manage","branchScoped":false,"archetype":"settings","order":129}
