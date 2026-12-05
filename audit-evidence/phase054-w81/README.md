@@ -115,3 +115,48 @@ NEXT (step 5 — the closure's last step): the archive `ERP_PLATFORM_PHASE054.zi
 (OA-07 — FLAT, the commit-hash first, additive-only, excluding every standing zip —
 أرشفة الأرشيف ممنوعة) + the tag `phase/054` (DELIVERY, never acceptance). NOT
 production approval — تسليم لا قبول.
+
+---
+
+# W-81 step 5 — THE ARCHIVE + THE TAG (the closure's last step)
+
+**Delivered 2026-12-05** (the standing order honored: this step pushed at its own
+completion, on the step-4 head `7f73e89`).
+
+## The archive — `ERP_PLATFORM_PHASE054.zip` (OA-07, the physical shape of 049…053)
+
+- **The git-tracked tree at the closure head `7f73e89`** (5,854 files) + the
+  **COMMIT_HASH file FIRST** (the closure head's full hash as the first entry) =
+  **5,855 entries, zero directory entries — FLAT, no zip comment**;
+- **THE ADDITIVE-ONLY LAW**: every member byte-verified against the git blob at the
+  closure head — **5,854 of 5,854 ALL BYTE-IDENTICAL, verified from the zip side**;
+- **EXCLUDING every standing platform zip** (أرشفة الأرشيف ممنوعة — the zip never
+  contains another zip; the TWENTY standing zips 034_FINAL…053 verified untouched
+  20/20).
+
+## The tag
+
+`phase/054` — DELIVERY, never acceptance (the standing ruling).
+
+## THE PHASE CLOSED
+
+W-67 the foundation (the six slots 0147–0152 + every mirror — the drift 380 → 394
+zero-drift from the first increment) · W-68 the CIT provision engine (G-71, the
+REQUIRES_VERIFICATION discipline) · W-69 the Zakat worksheet + the declarations +
+excise/stamp (INV-039) · W-70 the WHT rules engine (G-72) · W-71 the tax calendar +
+the obligations (G-08, the NINTH standing isolate) · W-72 the multi-year statements +
+the TP extracts · W-73 the SAF-T-style audit file wizard · W-74 the intangibles +
+the EPS (L1-22 + R-05) · W-75 the ZATCA-2 UBL 2.1 generation · W-76 the ZATCA-2
+crypto + the CSID lifecycle · W-77 the ZATCA-2 clearance/reporting client + the
+pipeline (the hardened PIH/ICV counters) · W-78 the Egypt ETA mirror pipeline (the
+GATE discipline — DR-003 standing) · W-79 the web plane (the ten D-16 data-slot
+boards — i18n 8,296 BY BOTH COUNTS; the unit battery 2,412 → 2,472) · W-80 the
+reports (registry 136 → 141) + the proof pack (the G-71/G-72 goldens + the failure
+packs + the INV-039 RED/GREEN pair + the RLS A1–A10 × 14 + the cross-phase gate
+pack + the no-fabricated-rates check) · W-81 the closure (the canon rows + the
+ID_LEDGER flip — implemented G 72 · INV 39 · BR 108, the probe (7)'s TENTH move →
+G-73/PHASE-056 — + the canon docs + the completion report + the triple flip + THE
+FULL SWEEP at the final head: 360 files · 5,192 tests · 0 failed, the four latent
+defect classes caught and fixed with the dated notes + this archive + the tag).
+
+**The ten criteria #1…#10 ALL CLOSED. تسليم لا قبول — NOT production approval.**
