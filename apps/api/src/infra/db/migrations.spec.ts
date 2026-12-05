@@ -586,7 +586,11 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // PHASE-055 (W-84 — T-04): 0161_api_key_namespace — the seven settings
     // keys' rename companion (api.* — the 0060 law; 0158 amended); zero
     // table delta; the chain 160 -> 161.]
-    expect(files.at(-1)?.tag).toBe("0161_api_key_namespace");
+    // PHASE-055 (W-88 — T-08): 0162_webhook_constraint_shapes — the 2201B
+    // law applied to 0157's two latent violations ({4,500} + {16,1024} —
+    // both above PG's 255 repetition cap; the open {n,} + char_length()
+    // shape); zero table delta; the chain 161 -> 162.]
+    expect(files.at(-1)?.tag).toBe("0162_webhook_constraint_shapes");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {

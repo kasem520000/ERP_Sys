@@ -2,6 +2,10 @@ import { Inject, Injectable } from "@nestjs/common";
 
 import { AuditService } from "../../audit/api/audit";
 import * as store from "../infrastructure/partners.store";
+// PHASE-055 (W-88 — T-08, D-13): the CDC emitter at the partner
+// write seams (the three-entity whitelist: sales invoices · payments ·
+// partners).
+import { emitCdcEvent } from "../../api_platform/application/webhook-engine";
 import { TierNotFoundError } from "../../distribution/domain/distribution-errors";
 import {
   CreditTermsNotFoundError,
@@ -30,6 +34,23 @@ export interface CreatePartnerInput {
   creditLimit: string | null;
   creditTermsId: string | null;
   priceListId: string | null;
+}
+
+
+/** PHASE-055 (W-88 — T-08, D-13): the partner CDC event-carried state
+ * export — the current state the partner-updated flow consumers sync
+ * against (the entity id is the reconciliation key). */
+function partnerCdcPayload(partner: store.PartnerRow): Record<string, unknown> {
+  return {
+    partnerId: partner.id,
+    code: partner.code,
+    kind: partner.kind,
+    name: partner.name,
+    nameAr: partner.nameAr,
+    taxNumber: partner.taxNumber,
+    status: partner.status,
+    creditLimit: partner.creditLimit,
+  };
 }
 
 @Injectable()
@@ -88,6 +109,19 @@ export class PartnerService {
       entityId: partner.id,
       actorId,
       after: { code: partner.code, name: partner.name, kind: partner.kind },
+    });
+    // PHASE-055 (W-88 — T-08, D-13, dated 2026-12-05): THE CDC EMITTER AT
+    // THE PARTNER CREATE SEAM — the partner-updated flow's own event (a
+    // create IS the entity's first state export; the consumer reconciles
+    // by the entity id — the event-carried state export, never
+    // bidirectional sync). Best-effort inside the SAME tenant UoW (the
+    // emitter's own catch-and-continue — a webhook failure never blocks
+    // the partner act).
+    await emitCdcEvent({
+      eventType: "partner.updated",
+      entityType: "partner",
+      entityId: partner.id,
+      payload: partnerCdcPayload(partner),
     });
     return partner;
   }
@@ -165,6 +199,16 @@ export class PartnerService {
         customer_tier_id: updated.customerTierId,
         status: updated.status,
       },
+    });
+    // PHASE-055 (W-88 — T-08, D-13, dated 2026-12-05): THE CDC EMITTER AT
+    // THE PARTNER UPDATE SEAM — the same partner-updated event as at
+    // the create seam (the consumer reconciles by the entity id; the
+    // event-carried state export carries the CURRENT state).
+    await emitCdcEvent({
+      eventType: "partner.updated",
+      entityType: "partner",
+      entityId: partnerId,
+      payload: partnerCdcPayload(updated),
     });
     return updated;
   }

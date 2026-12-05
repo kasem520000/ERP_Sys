@@ -7277,6 +7277,62 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/platform/api-keys/:id/usage",
     permission: "api.usage.view",
   },
+  // PHASE-055 (W-88 — T-08, D-12, dated 2026-12-05): the OUTBOUND
+  // webhook-management surface (session plane — the tenant's own
+  // /settings/webhooks console's own API; the `platform.` path segment
+  // is the API-platform MODULE namespace, the matrix §3.31 naming
+  // disclosure — TENANT-plane routes behind the ordinary session +
+  // permission guards, never the platform-staff plane). The endpoints
+  // family (list/create/update + the enable/disable ladder + the
+  // sealed-secret rotation) on api.webhooks.manage · the console's
+  // read family (the per-endpoint history + the payload viewer) on
+  // api.deliveries.view · the manual resend (the console's own act)
+  // on api.webhooks.manage. ROUTE_PERMISSIONS 1,391 → 1,400.
+  {
+    method: "GET",
+    path: "/api/v1/platform/webhooks",
+    permission: "api.webhooks.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/platform/webhooks",
+    permission: "api.webhooks.manage",
+  },
+  {
+    method: "PUT",
+    path: "/api/v1/platform/webhooks/:id",
+    permission: "api.webhooks.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/platform/webhooks/:id/disable",
+    permission: "api.webhooks.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/platform/webhooks/:id/enable",
+    permission: "api.webhooks.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/platform/webhooks/:id/rotate-secret",
+    permission: "api.webhooks.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/platform/webhooks/:id/deliveries",
+    permission: "api.deliveries.view",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/platform/webhooks/:id/deliveries/:deliveryId",
+    permission: "api.deliveries.view",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/platform/webhooks/:id/deliveries/:deliveryId/resend",
+    permission: "api.webhooks.manage",
+  },
 ];
 
 /**

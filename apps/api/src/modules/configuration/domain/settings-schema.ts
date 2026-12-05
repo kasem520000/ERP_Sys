@@ -71,6 +71,24 @@ export const SETTINGS_REGISTRY: Readonly<Record<string, SettingDefinition>> = Ob
     description:
       "PHASE-055 (W-85, T-05/D-10): the per-key rate-limit windows by tier — the sliding-window counters' limits (the minute/hour pair; the 429's Retry-After carries the seconds to the minute window's reset; the usage surfaces render the same rows verbatim — the DATA-SLOT law).",
   }),
+  // PHASE-055 (W-88 — T-08, D-12, dated 2026-12-05): THE WEBHOOK
+  // DELIVERY QUOTA — the per-endpoint trailing-hour delivery budget,
+  // SETTINGS-PLANE PRODUCT DATA (never scattered literals; the storm
+  // guard D-12's own knob). Counted from the delivery ledger's rows (no
+  // quota column by design — the budget IS the ledger read); the
+  // fan-out reads it through the standing effective-setting merge and
+  // re-validates through parseSettingValue: FAIL-CLOSED on a malformed
+  // stored row (the W-85 law — never an unbounded pass; the typed
+  // refusal degrades the feature, never the platform).
+  "api.webhook_quota": Object.freeze({
+    key: "api.webhook_quota",
+    schema: z.object({
+      perEndpointPerHour: z.number().int().min(1).max(1_000_000),
+    }),
+    default: { perEndpointPerHour: 1000 },
+    description:
+      "PHASE-055 (W-88, T-08/D-12): the per-endpoint webhook delivery budget — the trailing-hour delivery count an endpoint's fan-out may create before the storm guard skips it (counted from the delivery ledger; fail-closed on a malformed row).",
+  }),
   "general.default_locale": Object.freeze({
     key: "general.default_locale",
     schema: z.enum(["ar", "en"]),

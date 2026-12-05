@@ -4,11 +4,14 @@ import { AuditModule } from "../audit/audit.module";
 import { ApiKeyService } from "./application/api-key-service";
 import { ApiKeysController } from "./presentation/api-keys.controller";
 import { PublicOpenApiController } from "./presentation/public-openapi.controller";
+import { WebhooksController } from "./presentation/webhooks.controller";
 import { PublicApiMiddleware } from "../../infra/auth/public-api.middleware";
 import {
   PublicApiGuardLifetime,
   PublicApiGuardRegistrar,
 } from "./application/public-api-guard-registrar";
+import { WebhookBusConsumer } from "./application/webhook-engine";
+import { WebhookJobs } from "./application/webhook-jobs";
 
 /**
  * PHASE-055 (W-83 — T-03): the Public API & Webhooks Platform module —
@@ -30,11 +33,28 @@ import {
  * /api/public/v1/openapi.json route; the document generated from the same
  * registry walk as the enforcement table, the parity contract pinning the
  * served surface to the enforced surface).
+ *
+ * PHASE-055 (W-88 — T-08, D-12): the OUTBOUND webhook engine — the 052
+ * bus consumer (application/webhook-engine.ts `WebhookBusConsumer` —
+ * the eight workflow.* topics' own subscription, the alert-adapter
+ * envelope law verbatim) + the worker transport (application/
+ * webhook-jobs.ts `WebhookJobs` — the pg-boss fast lane + the standby
+ * sweep, the candidate TENTH standing isolate) + the session-plane
+ * management surface (presentation/webhooks.controller.ts — the
+ * endpoints board, the deliveries console, the payload viewer, the
+ * manual resend, the sealed rotation).
  */
 @Module({
   imports: [AuditModule],
-  controllers: [ApiKeysController, PublicOpenApiController],
-  providers: [ApiKeyService, PublicApiMiddleware, PublicApiGuardRegistrar, PublicApiGuardLifetime],
+  controllers: [ApiKeysController, PublicOpenApiController, WebhooksController],
+  providers: [
+    ApiKeyService,
+    PublicApiMiddleware,
+    PublicApiGuardRegistrar,
+    PublicApiGuardLifetime,
+    WebhookBusConsumer,
+    WebhookJobs,
+  ],
   exports: [ApiKeyService],
 })
 export class ApiPlatformModule {}

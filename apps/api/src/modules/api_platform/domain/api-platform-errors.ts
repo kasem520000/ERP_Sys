@@ -143,3 +143,57 @@ export class ApiKeyNameRequiredError extends DomainError {
     super("API_KEY_NAME_REQUIRED", "an api key must carry a display name");
   }
 }
+
+/** PHASE-055 (W-88 — T-08, D-12): the webhook engine's typed family.
+ * Codes are stable API contracts (ERROR_MODEL §4) — the A7 discipline
+ * holds: not-found renders identically for unknown-vs-foreign ids. */
+
+export class WebhookUrlError extends DomainError {
+  constructor(url: string) {
+    super(
+      "WEBHOOK_URL_INVALID",
+      `the webhook url ${url} is not an https endpoint (the transport floor — http is never shipped)`,
+      { url },
+    );
+  }
+}
+
+export class WebhookEventTypesRequiredError extends DomainError {
+  constructor() {
+    super("WEBHOOK_EVENT_TYPES_REQUIRED", "a webhook endpoint must subscribe to at least one event type");
+  }
+}
+
+export class WebhookEventTypeUnknownError extends DomainError {
+  constructor(eventType: string) {
+    super(
+      "WEBHOOK_EVENT_TYPE_UNKNOWN",
+      `event type ${eventType} is not a declared platform event (the eight workflow.* topics + the CDC entity events — the eligibility floor, never a silent subscription)`,
+      { eventType },
+    );
+  }
+}
+
+export class WebhookNotFoundError extends DomainError {
+  constructor(id: string) {
+    // A7 discipline: identical wording for unknown vs foreign ids.
+    super("WEBHOOK_NOT_FOUND", `webhook endpoint ${id} does not exist in this tenant`);
+  }
+}
+
+export class WebhookEndpointDisabledError extends DomainError {
+  constructor(id: string) {
+    super(
+      "WEBHOOK_ENDPOINT_DISABLED",
+      `webhook endpoint ${id} is DISABLED — re-enable it before this act (the resend never fires a disabled endpoint)`,
+      { id },
+    );
+  }
+}
+
+export class WebhookDeliveryNotFoundError extends DomainError {
+  constructor(id: string) {
+    // A7 discipline: identical wording for unknown vs foreign ids.
+    super("WEBHOOK_DELIVERY_NOT_FOUND", `webhook delivery ${id} does not exist for this endpoint`);
+  }
+}

@@ -3,6 +3,9 @@ import { Inject, Injectable } from "@nestjs/common";
 import { AuditService } from "../../audit/api/audit";
 import { PartnerNotFoundError } from "../../partners/domain/partner-errors";
 import * as store from "../infrastructure/treasury.store";
+// PHASE-055 (W-88 — T-08, D-13): the CDC emitter at the receipt POSTED
+// seam (the three-entity whitelist: sales invoices · payments · partners).
+import { emitCdcEvent } from "../../api_platform/application/webhook-engine";
 import { ReceiptNotFoundError, TreasuryDocumentStateError } from "../domain/treasury-errors";
 import { requireActiveAccount, requirePositiveAmount, resolveDocumentRate } from "./document-support";
 import { SettlementCore } from "./fx-settlement";
@@ -118,7 +121,35 @@ export class ReceiptService {
   async post(id: string, actorId: string | null) {
     const receipt = await this.find(id);
     const account = requireActiveAccount(await store.findCashAccountById(receipt.cashAccountId));
-    return this.settlement.postSettlement({ docType: "receipt", doc: receipt, account, actorId });
+    const result = await this.settlement.postSettlement({ docType: "receipt", doc: receipt, account, actorId });
+    // PHASE-055 (W-88 — T-08, D-13, dated 2026-12-05): THE CDC EMITTER
+    // AT THE RECEIPT POSTED SEAM — the customer's money-in event (the
+    // iPaaS recipes' own payment-received flow), the application-layer
+    // emitter at the module's own posting seam (never a DB trigger, the
+    // audited-adapter law), best-effort inside the SAME tenant UoW: the
+    // delivery rows ride the post's own transaction, and a webhook
+    // failure never blocks the post (the emitter's own
+    // catch-and-continue). The idempotent replay never re-emits (the
+    // settlement's own replay flag is the guard).
+    if (result.idempotentReplay === false) {
+      await emitCdcEvent({
+        eventType: "payment.received",
+        entityType: "payment",
+        entityId: id,
+        payload: {
+          paymentId: receipt.id,
+          docNo: result.docNo,
+          partnerId: receipt.partnerId,
+          method: receipt.method,
+          currencyCode: receipt.currencyCode,
+          amount: receipt.amount,
+          valueDate: receipt.valueDate,
+          reference: receipt.reference,
+          status: "POSTED",
+        },
+      });
+    }
+    return result;
   }
 
   async reverse(input: { id: string; entryDate: string; reason: string; actorId: string | null }) {

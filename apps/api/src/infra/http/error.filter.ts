@@ -51,6 +51,16 @@ import {
   ApiKeyRotationPairError,
   ApiKeyRateLimitedError,
   ApiKeyIpNotAllowedError,
+  // PHASE-055 (W-88 — T-08): the webhook engine's typed family — the
+  // validation floors (422: the transport floor + the eligibility
+  // floor + the required set), the not-found pair (404: A7 parity —
+  // unknown == foreign), the disabled-endpoint lifecycle conflict (409).
+  WebhookUrlError,
+  WebhookEventTypesRequiredError,
+  WebhookEventTypeUnknownError,
+  WebhookNotFoundError,
+  WebhookDeliveryNotFoundError,
+  WebhookEndpointDisabledError,
 } from "../../modules/api_platform/domain/api-platform-errors";
 import { InvalidAuditEventError } from "../../modules/audit/api/audit";
 import { WeakPasswordError } from "../../modules/identity/domain/password-policy";
@@ -1221,6 +1231,23 @@ function domainStatus(error: DomainError): number {
   }
   if (error instanceof ApiKeyRateLimitedError) {
     return HttpStatus.TOO_MANY_REQUESTS;
+  }
+  // PHASE-055 (W-88 — T-08): the webhook engine's typed statuses — the
+  // validation floors (422), the not-found pair (404: A7 parity — the
+  // unknown and the foreign render identically), the disabled-endpoint
+  // lifecycle conflict (409).
+  if (
+    error instanceof WebhookUrlError ||
+    error instanceof WebhookEventTypesRequiredError ||
+    error instanceof WebhookEventTypeUnknownError
+  ) {
+    return HttpStatus.UNPROCESSABLE_ENTITY;
+  }
+  if (error instanceof WebhookNotFoundError || error instanceof WebhookDeliveryNotFoundError) {
+    return HttpStatus.NOT_FOUND;
+  }
+  if (error instanceof WebhookEndpointDisabledError) {
+    return HttpStatus.CONFLICT;
   }
   // Posting-engine taxonomy (POSTING_ENGINE §3; ERROR_MODEL §2): stable
   // codes with their documented statuses.

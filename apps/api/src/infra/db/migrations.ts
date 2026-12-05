@@ -1004,6 +1004,16 @@ export const MIGRATIONS: readonly string[] = [
   // platform.api.* spelling); the route paths + the feature flags keep
   // their shapes; zero table delta; the chain 160 → 161.
   "0161_api_key_namespace",
+  // PHASE-055 (W-88 — T-08, the 2201B law's own dated fix slot): the
+  // webhook register's two latent constraint violations repaired —
+  // 0157's `ck_webhook_endpoints_url_shape` carried `{4,500}` and the
+  // secret triple's ciphertext arm carried `{16,1024}`, BOTH above
+  // PG's 255 repetition cap (the DDL succeeds — PG compiles a CHECK's
+  // regex lazily at EVALUATION time; the first INSERT surfaces the
+  // loaded refusal). The 2201B shape (the 0140 precedent): the open
+  // `{n,}` repetition + char_length() carries the upper bound. ZERO
+  // table delta (the catalog stays 405); the chain 161 → 162.
+  "0162_webhook_constraint_shapes",
 ];
 
 /**

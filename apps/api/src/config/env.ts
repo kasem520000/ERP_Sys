@@ -97,6 +97,11 @@ const envSchema = z.object({
    */
   EINVOICING_SECRET_KEY: z.string().optional(),
   EINVOICING_SECRET_KEY_ID: z.string().max(8).optional(),
+  // PHASE-055 (W-88 — T-08, D-12): the webhook signing secrets' own seal
+  // key (the AES-256-GCM envelope — the sealed-credential pattern; the
+  // identity fallback holds when unset, the einvoicing precedent).
+  WEBHOOK_SECRET_KEY: z.string().optional(),
+  WEBHOOK_SECRET_KEY_ID: z.string().max(8).optional(),
 });
 
 export type Env = z.infer<typeof envSchema>;

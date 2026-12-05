@@ -18,6 +18,9 @@ import {
   type IssuePlan,
 } from "../../inventory/application/movement-core";
 import { ownTenantBaseCurrency, ownTenantName } from "../../../infra/settings/setting-reader";
+// PHASE-055 (W-88 — T-08, D-13): the CDC emitter at the invoice POSTED
+// seam (the three-entity whitelist: sales invoices · payments · partners).
+import { emitCdcEvent } from "../../api_platform/application/webhook-engine";
 import * as store from "../infrastructure/sales.store";
 import {
   DeliveryAlreadyInvoicedError,
@@ -1289,8 +1292,37 @@ export class SalesInvoiceService {
             }),
       },
     });
+    // PHASE-055 (W-88 — T-08, D-13, dated 2026-12-05): THE CDC EMITTER
+    // AT THE INVOICE POSTED SEAM — the application-layer emitter at the
+    // module's own posting seam (never a DB trigger, the audited-adapter
+    // law), best-effort inside the SAME tenant UoW: the delivery rows
+    // ride the post's own transaction (a rolled-back post leaves no
+    // event behind), and a webhook failure never blocks the post (the
+    // emitter's own catch-and-continue — the einvoicing precedent). The
+    // event-carried state export: the posted row's own read — never
+    // bidirectional sync (the phase doc's boundary).
+    const posted = await this.find(id);
+    await emitCdcEvent({
+      eventType: "invoice.created",
+      entityType: "invoice",
+      entityId: id,
+      payload: {
+        invoiceId: posted.id,
+        invoiceNo: posted.invoiceNo,
+        status: posted.status,
+        kind: posted.kind,
+        invoiceDate: posted.invoiceDate,
+        dueDate: posted.dueDate,
+        customerId: posted.customerId,
+        branchId: posted.branchId,
+        currencyCode: posted.currencyCode,
+        totalNet: posted.totalNet,
+        totalTax: posted.totalTax,
+        totalGross: posted.totalGross,
+      },
+    });
     return {
-      invoice: await this.find(id),
+      invoice: posted,
       journalEntryId: result.journalEntryId,
       cogsJournalEntryId: cogsJournalId,
       invoiceNo: acquired.number,
