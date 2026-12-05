@@ -7399,6 +7399,14 @@ export const PUBLIC_ROUTES: readonly { method: string; path: string }[] = [
   // re-validates under RLS). Fixed-window rate-limited (10/min per token
   // hash) + audited by the controller.
   { method: "POST", path: "/api/v1/portal/collection-agencies/callback" },
+  // PHASE-055 (W-87 — T-07, D-11, dated 2026-12-05): the OpenAPI
+  // document's own serving route — PRE-AUTH read-only by design (the
+  // discovery document is public: the routes it DESCRIBES still require
+  // a key, the document itself carries no tenant data; the public auth
+  // guard exempts this exact path before the key requirement). Declared
+  // explicitly here — never an implicit exemption (the pre-auth surface
+  // is registry-declared, the same discipline as every pre-auth row).
+  { method: "GET", path: "/api/public/v1/openapi.json" },
 ];
 
 /** Routes whose POSTs require an Idempotency-Key header (IDEMPOTENCY §1). */

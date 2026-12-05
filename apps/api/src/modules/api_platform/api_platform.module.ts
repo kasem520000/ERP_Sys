@@ -3,6 +3,7 @@ import { Module } from "@nestjs/common";
 import { AuditModule } from "../audit/audit.module";
 import { ApiKeyService } from "./application/api-key-service";
 import { ApiKeysController } from "./presentation/api-keys.controller";
+import { PublicOpenApiController } from "./presentation/public-openapi.controller";
 import { PublicApiMiddleware } from "../../infra/auth/public-api.middleware";
 import {
   PublicApiGuardLifetime,
@@ -23,10 +24,16 @@ import {
  * see application/public-api-guard-registrar.ts (the /api/public/* plane's
  * pathless raw middleware, registered ahead of the routes; the consumer's
  * forRoutes path-bound layers cannot carry a URL rewrite under express 5).
+ *
+ * PHASE-055 (W-87 — T-07, D-11): the served OpenAPI document —
+ * presentation/public-openapi.controller.ts (the pre-auth read-only
+ * /api/public/v1/openapi.json route; the document generated from the same
+ * registry walk as the enforcement table, the parity contract pinning the
+ * served surface to the enforced surface).
  */
 @Module({
   imports: [AuditModule],
-  controllers: [ApiKeysController],
+  controllers: [ApiKeysController, PublicOpenApiController],
   providers: [ApiKeyService, PublicApiMiddleware, PublicApiGuardRegistrar, PublicApiGuardLifetime],
   exports: [ApiKeyService],
 })

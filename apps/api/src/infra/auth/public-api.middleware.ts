@@ -63,6 +63,15 @@ export class PublicApiMiddleware implements NestMiddleware {
     if (!url.startsWith("/api/public/")) {
       return next();
     }
+    // PHASE-055 (W-87 — T-07, D-11): the OpenAPI document's own route is
+    // PRE-AUTH by design (the discovery document is public — the routes
+    // it DESCRIBES still require a key; the document itself carries no
+    // tenant data). The exemption rides BEFORE the key requirement and
+    // BEFORE the URL rewrite (the document's controller lives at its own
+    // public path — there is no /api/v1/openapi.json session twin).
+    if (request.method === "GET" && url === "/api/public/v1/openapi.json") {
+      return next();
+    }
     const rawKey = this.extractKey(request);
     if (rawKey === undefined) {
       throw new ApiKeyRequiredError();
