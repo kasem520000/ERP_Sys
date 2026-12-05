@@ -7217,6 +7217,37 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/treasury/allocments/by-reference",
     permission: "treasury.card_reconciliation.manage",
   },
+  // PHASE-055 (W-83 — T-03, dated 2026-12-05): the API-key management
+  // surface (session plane — the tenant's own settings screens; the
+  // `platform.` path segment is the API-platform MODULE namespace, the
+  // matrix §3.31 naming disclosure — TENANT-plane routes behind the
+  // ordinary session + permission guards, never the platform-staff
+  // plane). The lifecycle family: list/issue/revoke on
+  // platform.api.keys.manage (key issuance creates non-user credentials —
+  // the riskiest act on the plane) + the rotation on
+  // platform.api.keys.rotate (the successor pair law). The scopes,
+  // allowlists, usage, webhooks, and deliveries families land with the
+  // W-84/W-85/W-88 service waves. ROUTE_PERMISSIONS 1,383 → 1,387.
+  {
+    method: "GET",
+    path: "/api/v1/platform/api-keys",
+    permission: "platform.api.keys.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/platform/api-keys",
+    permission: "platform.api.keys.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/platform/api-keys/:id/revoke",
+    permission: "platform.api.keys.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/platform/api-keys/:id/rotate",
+    permission: "platform.api.keys.rotate",
+  },
 ];
 
 /**

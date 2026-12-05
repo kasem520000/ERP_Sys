@@ -1,0 +1,244 @@
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import type { Client } from "pg";
+
+import { ensureTestDb, seedTenants, superuserClient, TENANT_A } from "../test-db";
+import { withTenant } from "../../infra/db/tenant-context";
+import { AuditService } from "../../modules/audit/api/audit";
+import { DrizzleAuditStore } from "../../modules/audit/infrastructure/drizzle-audit.store";
+import { ApiKeyService, sha256Hex } from "../../modules/api_platform/application/api-key-service";
+import * as store from "../../modules/api_platform/infrastructure/api-key.store";
+import {
+  ApiKeyInvalidError,
+  ApiKeyRevokedError,
+  ApiKeyRotationPairError,
+  ApiKeyExpiredError,
+  ApiScopePrivilegeFloorError,
+  ApiScopeUnknownError,
+} from "../../modules/api_platform/domain/api-platform-errors";
+
+/**
+ * PHASE-055 (W-83 — T-03, dated 2026-12-05) · `api-key-lifecycle.db.spec`
+ * — THE KEY LIFECYCLE over real PG16 (the whole chain 159 applied from
+ * zero by the suite's own boot): the lifecycle ladder with INV-040's
+ * first proof arms —
+ *
+ * - THE HASHED-ONLY CREATION (INV-040's first floor): the raw key is
+ *   returned EXACTLY ONCE (the erp_live_ shape, 52 chars), the row
+ *   stores ONLY its SHA-256 (the hash column verified against the
+ *   service's own digest), and the raw material appears in NO column of
+ *   the row — proven by the whole-row scan, not by eye.
+ * - THE RESOLUTION: the exact-hash definer projection resolves the row
+ *   with its tenant (the pre-auth face — the 0003 invitation_by_token
+ *   precedent); an unknown key refuses the GENERIC invalid-credential
+ *   error (no existence disclosure).
+ * - THE SCOPE FLOOR (D-07): a scope outside the seeded matrix refuses
+ *   typed API_SCOPE_UNKNOWN; a real matrix key outside the issuing
+ *   principal's own set refuses typed API_SCOPE_PRIVILEGE_FLOOR (the
+ *   privilege floor — a key never exceeds its issuer).
+ * - THE ROTATION PAIR LAW (D-06): one rotation = the successor ACTIVE +
+ *   the old key REVOKED with rotated_to linked — BOTH in the same
+ *   transaction; rotating a revoked key refuses typed
+ *   API_KEY_ROTATION_PAIR_INVALID (zero residue: no second successor).
+ * - THE REVOCATION + THE EXPIRY: the revoked key refuses typed
+ *   API_KEY_REVOKED at the resolution face; the lapsed expiry refuses
+ *   typed API_KEY_EXPIRED likewise; the throttled last_used write lands.
+ */
+
+const audit = new AuditService(new DrizzleAuditStore());
+const keys = new ApiKeyService(audit);
+
+/** A synthetic issuing principal holding a real matrix read key (the
+ * seeded permissions table is the catalog — the drift CLI's own side). */
+const ISSUER = new Set(["sales.invoices.view", "partners.view"]);
+
+/** A real fixture user (the audit + revocation FK floors demand a real
+ * actor — the controller always passes a session userId; the spec seeds
+ * the same shape the workflow goldens do). */
+const ACTOR = "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeee0001";
+
+let su: Client;
+
+beforeAll(async () => {
+  ensureTestDb();
+  su = await superuserClient();
+  await seedTenants(su);
+  await su.query(
+    `INSERT INTO users (id, email, full_name, password_hash, status) VALUES
+       ($1, 'apikey-actor@fixture.test', 'API Key Actor', 'x', 'ACTIVE')
+     ON CONFLICT (id) DO NOTHING`,
+    [ACTOR],
+  );
+});
+
+afterAll(async () => {
+  await su.end();
+});
+
+async function rawColumnScan(rawKey: string): Promise<boolean> {
+  // THE INV-040 WHOLE-ROW SCAN: does the raw material appear in ANY
+  // text-ish column of ANY api_keys row? (Proven at the DB itself — the
+  // closure grep walks the source; this arm walks the data.)
+  const result = await su.query<{ n: number }>(
+    `SELECT count(*)::int AS n FROM api_keys
+     WHERE row_to_json(api_keys)::text LIKE $1`,
+    [`%${rawKey}%`],
+  );
+  return (result.rows[0]?.n ?? 0) > 0;
+}
+
+describe("api key lifecycle (T-03 — INV-040's first proof arms)", () => {
+  it("the hashed-only creation: the raw returned once, the SHA-256 the only stored form, the whole-row scan clean", async () => {
+    const issued = await keys.issue(ACTOR, TENANT_A, ISSUER, {
+      name: "Integration key",
+      nameAr: "مفتاح التكامل",
+      scopes: ["sales.invoices.view"],
+      rateLimitTier: "ENTERPRISE",
+      expiresAt: null,
+      description: null,
+      descriptionAr: null,
+    });
+
+    // THE SHOW-ONCE RAW: the erp_live_ shape, 52 chars, 256 bits entropy.
+    expect(issued.rawKey).toMatch(/^erp_live_[A-Za-z0-9_-]{43}$/);
+    // The stored hash IS the raw's SHA-256 (verified against the row).
+    const row = await withTenant(TENANT_A, () => store.findKeyById(issued.row.id));
+    expect(row?.keyHash).toBe(sha256Hex(issued.rawKey));
+    expect(row?.status).toBe("ACTIVE");
+    expect(row?.keyNo).toMatch(/^AK-\d{5}$/);
+    // INV-040: the raw material appears in NO column of ANY row.
+    expect(await rawColumnScan(issued.rawKey)).toBe(false);
+  });
+
+  it("the resolution: the exact-hash projection resolves the tenant; the unknown key refuses the generic invalid", async () => {
+    const issued = await keys.issue(ACTOR, TENANT_A, ISSUER, {
+      name: "Resolution probe",
+      nameAr: null,
+      scopes: ["sales.invoices.view"],
+      rateLimitTier: "BUSINESS",
+      expiresAt: null,
+      description: null,
+      descriptionAr: null,
+    });
+    const resolved = await keys.resolveActive(issued.rawKey);
+    expect(resolved.tenantId).toBe(TENANT_A);
+    expect(resolved.scopes).toEqual(["sales.invoices.view"]);
+
+    await expect(keys.resolveActive("erp_live_nope-not-a-real-key-0000000000000")).rejects.toBeInstanceOf(
+      ApiKeyInvalidError,
+    );
+  });
+
+  it("the scope floor: outside the matrix refused typed; inside the matrix but outside the issuer refused typed", async () => {
+    await expect(
+      keys.issue(ACTOR, TENANT_A, ISSUER, {
+        name: "Bad scope",
+        nameAr: null,
+        scopes: ["not.a.real.scope"],
+        rateLimitTier: "BUSINESS",
+        expiresAt: null,
+        description: null,
+        descriptionAr: null,
+      }),
+    ).rejects.toBeInstanceOf(ApiScopeUnknownError);
+
+    // A REAL matrix key the issuer does not hold (the privilege floor).
+    await expect(
+      keys.issue(ACTOR, TENANT_A, ISSUER, {
+        name: "Privilege probe",
+        nameAr: null,
+        scopes: ["accounting.journal_entries.post"],
+        rateLimitTier: "BUSINESS",
+        expiresAt: null,
+        description: null,
+        descriptionAr: null,
+      }),
+    ).rejects.toBeInstanceOf(ApiScopePrivilegeFloorError);
+  });
+
+  it("the rotation pair law: the successor ACTIVE + the old key REVOKED with the link, one transaction; a revoked key never rotates again", async () => {
+    const first = await keys.issue(ACTOR, TENANT_A, ISSUER, {
+      name: "Rotation probe",
+      nameAr: null,
+      scopes: ["sales.invoices.view"],
+      rateLimitTier: "BUSINESS",
+      expiresAt: null,
+      description: null,
+      descriptionAr: null,
+    });
+
+    const rotated = await keys.rotate(ACTOR, TENANT_A, ISSUER, first.row.id, {
+      name: null,
+      scopes: null,
+      expiresAt: null,
+    });
+
+    // THE PAIR: the successor ACTIVE + the old key REVOKED with the link.
+    expect(rotated.rawKey).toMatch(/^erp_live_[A-Za-z0-9_-]{43}$/);
+    const oldRow = await withTenant(TENANT_A, () => store.findKeyById(first.row.id));
+    const newRow = await withTenant(TENANT_A, () => store.findKeyById(rotated.row.id));
+    expect(oldRow?.status).toBe("REVOKED");
+    expect(oldRow?.rotatedTo).toBe(rotated.row.id);
+    expect(newRow?.status).toBe("ACTIVE");
+    // The old raw NEVER resolves active again (frozen evidence).
+    await expect(keys.resolveActive(first.rawKey)).rejects.toBeInstanceOf(ApiKeyRevokedError);
+    // The successor's raw resolves.
+    const resolved = await keys.resolveActive(rotated.rawKey);
+    expect(resolved.id).toBe(rotated.row.id);
+
+    // ZERO RESIDUE: rotating the already-revoked key refuses typed.
+    await expect(
+      keys.rotate(ACTOR, TENANT_A, ISSUER, first.row.id, { name: null, scopes: null, expiresAt: null }),
+    ).rejects.toBeInstanceOf(ApiKeyRotationPairError);
+  });
+
+  it("the revocation + the expiry + the throttled last_used write", async () => {
+    const issued = await keys.issue(ACTOR, TENANT_A, ISSUER, {
+      name: "Revoke probe",
+      nameAr: null,
+      scopes: ["sales.invoices.view"],
+      rateLimitTier: "BUSINESS",
+      expiresAt: null,
+      description: null,
+      descriptionAr: null,
+    });
+    await keys.revoke(ACTOR, TENANT_A, issued.row.id);
+    const revoked = await keys.resolveActive(issued.rawKey).catch((error: unknown) => error);
+    expect(revoked).toBeInstanceOf(ApiKeyRevokedError);
+
+    // The lapsed expiry refuses typed at the same face.
+    const expiring = await keys.issue(ACTOR, TENANT_A, ISSUER, {
+      name: "Expiry probe",
+      nameAr: null,
+      scopes: ["sales.invoices.view"],
+      rateLimitTier: "BUSINESS",
+      expiresAt: new Date(Date.now() - 60_000).toISOString(),
+      description: null,
+      descriptionAr: null,
+    });
+    await expect(keys.resolveActive(expiring.rawKey)).rejects.toBeInstanceOf(ApiKeyExpiredError);
+
+    // The throttled last_used write lands on the active key.
+    const active = await keys.issue(ACTOR, TENANT_A, ISSUER, {
+      name: "Touch probe",
+      nameAr: null,
+      scopes: ["sales.invoices.view"],
+      rateLimitTier: "BUSINESS",
+      expiresAt: null,
+      description: null,
+      descriptionAr: null,
+    });
+    await withTenant(TENANT_A, async (tx) => {
+      await store.touchLastUsed(tx, active.row.id);
+    });
+    const touched = await withTenant(TENANT_A, () => store.findKeyById(active.row.id));
+    expect(touched?.lastUsedAt).not.toBeNull();
+  });
+
+  it("the matrix membership source: the seeded permissions table IS the catalog (the resolution's own floor)", async () => {
+    const matrix = await withTenant(TENANT_A, (tx) => store.listMatrixKeys(tx));
+    // The 401-key catalog (the drift CLI's own count, both sides equal).
+    expect(matrix.length).toBe(401);
+    expect(matrix).toContain("platform.api.keys.manage");
+    expect(matrix).not.toContain("not.a.real.scope");
+  });
+});

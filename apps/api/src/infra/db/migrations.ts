@@ -984,6 +984,13 @@ export const MIGRATIONS: readonly string[] = [
   // catalog registration rides the same increment at feature-catalog.ts
   // — the W-73 honest-catch lesson); ZERO table delta.
   "0158_api_platform_grants",
+  // PHASE-055 (W-83 — T-03, the D-01 in-flight addition law's own dated
+  // slot): the pre-auth API key resolution — the exact-hash SECURITY
+  // DEFINER projection (the 0003 invitation_by_token precedent:
+  // unenumerable, revocable; RLS cannot serve the lookup because the
+  // tenant is the resolution's OUTPUT); ZERO table delta (the catalog
+  // stays 405); the chain 158 → 159.
+  "0159_api_key_resolution",
 ];
 
 /**

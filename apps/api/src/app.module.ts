@@ -38,6 +38,10 @@ import { TradeModule } from "./modules/trade/trade.module";
 // engine core: the gateway binding + the assignee-notification email
 // leg; no controllers yet — the routes land at W-47+).
 import { WorkflowModule } from "./modules/workflow/workflow.module";
+// PHASE-055 (W-83 — T-03): the Public API & Webhooks Platform module — the
+// tenant API keys (INV-040), the scopes, the rate limits, the OUTBOUND
+// webhook engine, the CDC change streams, and the BI feeds.
+import { ApiPlatformModule } from "./modules/api_platform/api_platform.module";
 import { NotesModule } from "./modules/notes/notes.module";
 import { InstallmentsModule } from "./modules/installments/installments.module";
 // PHASE-028/029 (restored lineage): the budgeting + payroll modules.
@@ -99,6 +103,7 @@ import { UsageLimitGuard } from "./infra/auth/usage-limit.guard";
     // PHASE-052 (W-44): the workflow module (the engine core + the
     // gateway binding) — after the trade module, the phase's own order.
     WorkflowModule,
+    ApiPlatformModule,
     NotesModule,
     InstallmentsModule,
     BudgetingModule,

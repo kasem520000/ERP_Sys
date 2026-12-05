@@ -573,8 +573,13 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // feature-catalog.ts — the W-73 honest-catch lesson; ZERO table
     // delta). FIVE new tenant tables; the catalog 400 -> 405;
     // ROUTE_PERMISSIONS 1,383 UNCHANGED (keys-seed-first — the routes
-    // land with the service waves).]
-    expect(files.at(-1)?.tag).toBe("0158_api_platform_grants");
+    // land with the service waves).
+    // PHASE-055 (W-83 — T-03, the in-flight addition law's own dated
+    // slot): 0159_api_key_resolution — the pre-auth exact-hash SECURITY
+    // DEFINER projection (the 0003 invitation_by_token precedent); zero
+    // table delta; the chain 158 -> 159; ROUTE_PERMISSIONS 1,383 -> 1,387
+    // (the key-management family landing with this wave).]
+    expect(files.at(-1)?.tag).toBe("0159_api_key_resolution");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {
