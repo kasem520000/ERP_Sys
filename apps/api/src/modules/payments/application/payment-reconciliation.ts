@@ -45,9 +45,14 @@ import { AuditService } from "../../audit/api/audit";
 import { AllocationService } from "../../treasury/application/allocation-service";
 import { ReceiptService } from "../../treasury/application/receipt-service";
 import { readEffectiveSetting } from "../../../infra/settings/setting-reader";
-import { moneyCompare, moneySub } from "../../treasury/application/document-support";
+import { moneyCompare, moneyMultiply, moneySub, baseCurrency } from "../../treasury/application/document-support";
 import { withTenant } from "../../../infra/db/tenant-context";
+import { PostingService } from "../../accounting/application/posting-service";
+import type { JournalLineSpec, JournalSpec } from "../../accounting/domain/posting-engine/journal-spec";
+import { tenantActiveEntitlements } from "../../tenancy/infrastructure/tenancy.store";
+import * as treasuryStore from "../../treasury/infrastructure/treasury.store";
 import type { PaymentsProviderId, PaymentsProviderPort } from "../domain/payments-port";
+import { fromMinorUnits } from "../domain/payments-port";
 import {
   parsePaymentsWebhook,
   verifyPaymentsWebhookWithRotation,
@@ -77,6 +82,7 @@ export class PaymentReconciliationService {
     private readonly receipts: ReceiptService,
     private readonly allocations: AllocationService,
     private readonly audit: AuditService,
+    private readonly posting: PostingService,
   ) {}
 
   /**
@@ -258,6 +264,93 @@ export class PaymentReconciliationService {
         await links.setProviderPaymentRef(resolved.link_id, payload.data.payment_ref);
       }
       await events.markEventProcessed(recorded.id, receipt.id);
+
+      // (6) THE BNPL SEAM (W-103 — T-08, D-08/G-74): the envelope carried
+      // the provider's BNPL plan (the Tamara/Tabby-style capture — the
+      // provider's payment response, never a claimed tariff). The
+      // entitled tenant (billing.bnpl — the 0169 seeded flag) posts
+      // G-74's fee entry through the ONE posting engine on its OWN source
+      // key + the compensating cash movement OUT (INV-019 — the
+      // settlement account's net = the settlement statement's net);
+      // the flag-off tenant processes the plain payment (the receipt +
+      // the paid reflection stand — the money arrived; the fee entry
+      // skips, the payload preserves the plan, the audit discloses).
+      let bnplFeePosted = false;
+      if (payload.data.bnpl !== undefined) {
+        const bnpl = payload.data.bnpl;
+        const entitled = (
+          await tenantActiveEntitlements(resolved.tenant_id)
+        ).some((row) => row.featureKey === "billing.bnpl");
+        const feeMajor = fromMinorUnits(bnpl.fee_amount, resolved.currency_code);
+        if (entitled && moneyCompare(feeMajor, "0.0000") > 0) {
+          const anchor = await links.findLinkReceiptAnchor(resolved.link_id);
+          if (anchor !== undefined) {
+            const rate = anchor.exchangeRate;
+            const feeBase = moneyMultiply(feeMajor, rate);
+            const base = await baseCurrency();
+            const feeLine: JournalLineSpec = {
+              purpose: "BANK_CHARGES",
+              direction: "DEBIT",
+              amount: feeBase,
+              memo: {
+                en: `BNPL provider fee ${feeMajor} ${resolved.currency_code} @ ${rate} (plan ${bnpl.installments}×${bnpl.frequency})`,
+                ar: `رسوم مزوّد التقسيط ${feeMajor} ${resolved.currency_code} @ ${rate} (خطة ${bnpl.installments}×${bnpl.frequency})`,
+              },
+            };
+            const cashLine: JournalLineSpec = {
+              accountId: anchor.glAccountId,
+              direction: "CREDIT",
+              amount: feeBase,
+              memo: {
+                en: `BNPL settlement fee deduction (link ${resolved.link_no})`,
+                ar: `خصم رسوم تسوية التقسيط (الرابط ${resolved.link_no})`,
+              },
+            };
+            const spec: JournalSpec = {
+              source: { docType: "payment_bnpl_fee", docId: recorded.id, operation: "post" },
+              entryDate: new Date().toISOString().slice(0, 10),
+              description: {
+                en: `BNPL provider fee — link ${resolved.link_no} — event ${payload.id}`,
+                ar: `رسوم مزوّد التقسيط — الرابط ${resolved.link_no} — الحدث ${payload.id}`,
+              },
+              reference: payload.id,
+              currency: base,
+              lines: [feeLine, cashLine],
+            };
+            await this.posting.post(spec, { postedBy: null });
+            await treasuryStore.insertCashMovement({
+              cashAccountId: anchor.cashAccountId,
+              direction: "OUT",
+              amount: feeMajor,
+              currencyCode: resolved.currency_code,
+              exchangeRate: rate,
+              baseAmount: feeBase,
+              sourceType: "payment_bnpl_fee",
+              sourceId: recorded.id,
+              valueDate: spec.entryDate,
+              memo: `bnpl fee: payment link ${resolved.link_no} (${payload.id})`,
+              memoAr: `رسوم تقسيط: رابط الدفع ${resolved.link_no} (${payload.id})`,
+            });
+            bnplFeePosted = true;
+          }
+        }
+        await this.audit.record({
+          action: "payments.payment_bnpl_captured",
+          entityType: "payment_provider_events",
+          entityId: recorded.id,
+          after: {
+            providerId: input.providerId,
+            providerEventId: payload.id,
+            linkId: resolved.link_id,
+            installments: bnpl.installments,
+            frequency: bnpl.frequency,
+            providerFee: feeMajor,
+            currencyCode: resolved.currency_code,
+            feeEntryPosted: bnplFeePosted,
+            entitled,
+          },
+        });
+      }
       await this.audit.record({
         action: "payments.provider_event_processed",
         entityType: "payment_provider_events",

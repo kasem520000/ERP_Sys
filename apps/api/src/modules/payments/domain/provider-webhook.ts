@@ -124,10 +124,26 @@ export interface PaymentsWebhookPayload {
      * W-102 — the refund rail's own join key, recorded at the paid event's
      * processing seam; absent = the callback carried none). */
     readonly payment_ref?: string;
+    /** The provider's BNPL plan when the checkout is BNPL-mode (PHASE-056
+     * W-103 — the Tamara/Tabby-style capture: the provider's payment
+     * response carrying the installment plan + its own fee figure; the
+     * honesty floor: the fee exists ONLY as the provider's response or a
+     * documented fixture — never a claimed tariff). */
+    readonly bnpl?: PaymentsWebhookBnpl;
     readonly status: string;
     readonly amount: number;
     readonly currency: string;
   };
+}
+
+/** The provider's BNPL plan block (the Tamara/Tabby style). */
+export interface PaymentsWebhookBnpl {
+  /** The plan's installment count. */
+  readonly installments: number;
+  /** The plan's frequency (the platform's own installment vocabulary). */
+  readonly frequency: "WEEKLY" | "BIWEEKLY" | "MONTHLY" | "QUARTERLY";
+  /** The provider's own fee in the smallest currency unit (750 = 7.50 SAR). */
+  readonly fee_amount: number;
 }
 
 export type PaymentsWebhookParse =
@@ -191,6 +207,38 @@ export function parsePaymentsWebhook(rawBody: string): PaymentsWebhookParse {
     typeof paymentRefUnknown === "string" && paymentRefUnknown.length >= 1
       ? paymentRefUnknown
       : undefined;
+  // PHASE-056 (W-103 — T-08): the OPTIONAL bnpl block — the provider's
+  // payment response carrying the Tamara/Tabby-style installment plan
+  // when the checkout is BNPL-mode (the honesty floor: the fee exists ONLY
+  // as the provider's response or a documented fixture, never a claimed
+  // tariff; fail-closed parse — no partial parse on the optional block).
+  const bnplUnknown = payload.bnpl;
+  let bnpl: PaymentsWebhookBnpl | undefined;
+  if (bnplUnknown !== undefined && bnplUnknown !== null) {
+    if (typeof bnplUnknown !== "object") {
+      return { ok: false, reason: "shape" };
+    }
+    const candidate = bnplUnknown as Record<string, unknown>;
+    const { installments, frequency, fee_amount } = candidate;
+    if (
+      typeof installments !== "number" ||
+      !Number.isInteger(installments) ||
+      installments < 1 ||
+      installments > 120 ||
+      typeof frequency !== "string" ||
+      !["WEEKLY", "BIWEEKLY", "MONTHLY", "QUARTERLY"].includes(frequency) ||
+      typeof fee_amount !== "number" ||
+      !Number.isFinite(fee_amount) ||
+      fee_amount < 0
+    ) {
+      return { ok: false, reason: "shape" };
+    }
+    bnpl = {
+      installments,
+      frequency: frequency as PaymentsWebhookBnpl["frequency"],
+      fee_amount,
+    };
+  }
   return {
     ok: true,
     payload: {
@@ -200,6 +248,7 @@ export function parsePaymentsWebhook(rawBody: string): PaymentsWebhookParse {
       data: {
         provider_ref: payload.provider_ref,
         ...(paymentRef === undefined ? {} : { payment_ref: paymentRef }),
+        ...(bnpl === undefined ? {} : { bnpl }),
         status: payload.status,
         amount: payload.amount,
         currency: payload.currency,

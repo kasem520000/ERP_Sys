@@ -262,16 +262,24 @@ beforeAll(async () => {
   ensureTestDb();
   fixture = await setupPaymentsFixture();
   const su = await superuserClient();
+  // PHASE-056 (W-103's honest catch, fixed for the whole family in the
+  // same increment): the settlement bank must NEVER open on a
+  // PURPOSE-MAPPED control account — with multiple specs' banks sharing
+  // one world, the plain '11%' pick walks onto 1130 (the AR control) and
+  // INV-009 refuses the cash line. The robust pick: any postable free
+  // ASSET GL without an active purpose mapping.
   const free = await su.query<{ id: string }>(
     `SELECT a.id FROM accounts a
-     WHERE a.tenant_id = $1 AND a.code LIKE '11%'
+     WHERE a.tenant_id = $1 AND a.type = 'ASSET'
        AND a.status = 'ACTIVE' AND a.is_postable = true
        AND NOT EXISTS (SELECT 1 FROM cash_accounts c WHERE c.account_id = a.id)
+       AND NOT EXISTS (SELECT 1 FROM account_purposes p
+                       WHERE p.account_id = a.id AND p.active_to IS NULL)
      ORDER BY a.code LIMIT 1`,
     [TENANT_S],
   );
   const glId = free.rows[0]?.id;
-  if (glId === undefined) throw new Error("no free 11xx GL on tenant S for the settlement bank");
+  if (glId === undefined) throw new Error("no free postable GL on tenant S for the settlement bank");
   await su.end();
   const { AccountService } = await import("../../modules/treasury/application/account-service");
   const { DrizzleAuditStore } = await import("../../modules/audit/infrastructure/drizzle-audit.store");

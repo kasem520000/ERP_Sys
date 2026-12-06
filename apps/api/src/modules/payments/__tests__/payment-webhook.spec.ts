@@ -187,4 +187,67 @@ describe("PHASE-056 W-101: the payload envelope's parse contract (fail-closed)",
       ),
     ).toEqual({ ok: false, reason: "shape" });
   });
+
+  it("the OPTIONAL bnpl block (PHASE-056 W-103 — the Tamara/Tabby-style plan): present, absent, and malformed", () => {
+    // present: the provider's payment response carrying the plan (4
+    // monthly installments, the provider's own 7.50 SAR fee in minor units).
+    const withBnpl = samplePayload();
+    const parsed = parsePaymentsWebhook(
+      JSON.stringify({
+        ...withBnpl,
+        data: { ...withBnpl.data, bnpl: { installments: 4, frequency: "MONTHLY", fee_amount: 750 } },
+      }),
+    );
+    expect(parsed.ok).toBe(true);
+    if (parsed.ok) {
+      expect(parsed.payload.data.bnpl).toEqual({
+        installments: 4,
+        frequency: "MONTHLY",
+        fee_amount: 750,
+      });
+    }
+    // absent: a plain payment envelope (no BNPL block).
+    const parsedBare = parsePaymentsWebhook(JSON.stringify(samplePayload()));
+    expect(parsedBare.ok).toBe(true);
+    if (parsedBare.ok) {
+      expect(parsedBare.payload.data.bnpl).toBeUndefined();
+    }
+    // malformed: the count out of bounds, the frequency off the
+    // platform's vocabulary, a negative fee, or a non-object — each
+    // refuses (no partial parse; the honesty floor — the fee exists only
+    // as the provider's response, never a claimed tariff).
+    const withCount = samplePayload();
+    expect(
+      parsePaymentsWebhook(
+        JSON.stringify({
+          ...withCount,
+          data: { ...withCount.data, bnpl: { installments: 0, frequency: "MONTHLY", fee_amount: 750 } },
+        }),
+      ),
+    ).toEqual({ ok: false, reason: "shape" });
+    const withFrequency = samplePayload();
+    expect(
+      parsePaymentsWebhook(
+        JSON.stringify({
+          ...withFrequency,
+          data: { ...withFrequency.data, bnpl: { installments: 4, frequency: "ANNUALLY", fee_amount: 750 } },
+        }),
+      ),
+    ).toEqual({ ok: false, reason: "shape" });
+    const withNegativeFee = samplePayload();
+    expect(
+      parsePaymentsWebhook(
+        JSON.stringify({
+          ...withNegativeFee,
+          data: { ...withNegativeFee.data, bnpl: { installments: 4, frequency: "MONTHLY", fee_amount: -1 } },
+        }),
+      ),
+    ).toEqual({ ok: false, reason: "shape" });
+    const withNonObject = samplePayload();
+    expect(
+      parsePaymentsWebhook(
+        JSON.stringify({ ...withNonObject, data: { ...withNonObject.data, bnpl: "tamara" } }),
+      ),
+    ).toEqual({ ok: false, reason: "shape" });
+  });
 });

@@ -77,7 +77,9 @@ export function buildPaymentReconciliationService(): PaymentReconciliationServic
   const registry = new Map<PaymentsProviderId, PaymentsProviderPort>([
     ["sandbox", fakeProvider],
   ]);
-  return new PaymentReconciliationService(registry, receipts, allocations, audit);
+  // W-103: the BNPL seam rides the REAL posting service (G-74's fee entry
+  // through the ONE engine, never a parallel posting path).
+  return new PaymentReconciliationService(registry, receipts, allocations, audit, posting);
 }
 
 /**

@@ -628,16 +628,15 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // 0162 constraint-re-expression precedent class); zero table delta
     // (the catalog stays 412); zero permission delta; the chain
     // 169 -> 170.]
-    // PHASE-056 (W-102 — T-07, the refunds; the in-flight addition law's
-    // own dated slot, the 0159/0170/0171 precedent verbatim; the 0162
-    // constraint-re-expression class for the status ladder):
-    // 0172_payment_link_refunds — the payment-link refund shape
-    // (provider_payment_ref the refund call's join key recorded at the
-    // paid seam + refunded_at/refunded_amount the never-over-refund
-    // cumulative bounds at the schema itself + the status ladder's
-    // REFUNDED terminal for the full remainder); zero new tables (the
-    // catalog stays 412); zero permission delta; the chain 171 -> 172.]
-    expect(files.at(-1)?.tag).toBe("0172_payment_link_refunds");
+    // PHASE-056 (W-103 — T-08, the BNPL capture; the in-flight addition
+    // law's own dated slot; the 0162 constraint-re-expression class — the
+    // third application this phase): 0173_payment_bnpl_fee_movement — the
+    // BNPL provider-fee movement's own provenance (the cash_movements
+    // source vocabulary gains 'payment_bnpl_fee' — INV-019's substrate:
+    // the receipt IN + the fee OUT = the settlement statement's NET,
+    // G-74's own tie); zero new tables (the catalog stays 412); zero
+    // permission delta; zero routes; the chain 172 -> 173.]
+    expect(files.at(-1)?.tag).toBe("0173_payment_bnpl_fee_movement");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {

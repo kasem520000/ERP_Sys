@@ -1090,6 +1090,18 @@ export const MIGRATIONS: readonly string[] = [
   // ZERO new tables (the catalog stays 412); zero permission delta; the
   // chain 171 → 172.
   "0172_payment_link_refunds",
+  // PHASE-056 (W-103 — T-08, the BNPL capture; the in-flight addition
+  // law's own dated slot; the 0162 constraint-re-expression class — the
+  // third application this phase, the W-100 outbound source_type + the
+  // W-102 refund movement's own twins): 0173 — the BNPL provider-fee
+  // movement's own provenance (cash_movements source vocabulary gains
+  // 'payment_bnpl_fee' — INV-019's substrate: the settlement account's
+  // movements sum = its GL balance, the receipt IN + the fee OUT = the
+  // settlement statement's NET, G-74's own tie).
+  // ZERO new tables (the catalog stays 412); zero permission delta; zero
+  // routes (the BNPL capture is the provider webhook's own act — the
+  // console plane is W-110); the chain 172 → 173.
+  "0173_payment_bnpl_fee_movement",
 ];
 
 /**
