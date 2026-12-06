@@ -636,7 +636,18 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // the receipt IN + the fee OUT = the settlement statement's NET,
     // G-74's own tie); zero new tables (the catalog stays 412); zero
     // permission delta; zero routes; the chain 172 -> 173.]
-    expect(files.at(-1)?.tag).toBe("0173_payment_bnpl_fee_movement");
+    // PHASE-056 (W-108 — T-13, the carriers; the in-flight addition law's
+    // own dated slot, the 0170 precedent verbatim): 0174_carrier_shipment_source
+    // — the outbound source-type vocabulary gains 'CARRIER_SHIPMENT' (the
+    // milestone notifications' delivery-evidence seam — S-13's own law:
+    // every carrier-milestone notification through the 041 channels carries
+    // (source_type, source_id) = ('CARRIER_SHIPMENT', the shipment's id),
+    // the notified_at stamp and the outbox ledger row joining one-to-one);
+    // the CHECK re-expressed ADDITIVELY (the 0162/0170 class); zero new
+    // tables (the catalog stays 412); zero permission delta (the four
+    // carrier-management routes bind the 0169 seeded carriers key); the
+    // chain 173 -> 174.]
+    expect(files.at(-1)?.tag).toBe("0174_carrier_shipment_source");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {

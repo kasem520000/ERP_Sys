@@ -7516,6 +7516,38 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/integrations/staging/:id/fulfillment-writeback",
     permission: "integrations.staging.manage",
   },
+  // PHASE-056 (W-108 — T-13, D-12, dated 2026-12-06): THE CARRIERS — S-13's
+  // own rail: the invoice's rate quote (the tariff floor: the carrier API's
+  // response or a documented fixture — never a fabricated tariff) → the CS-
+  // shipment register; the label creation (the tracking number + the label
+  // artifact) → LABEL_CREATED; the milestone poll (the append-only ledger +
+  // the status transitions + the milestone notifications through the 041
+  // channels — the "where is my order" answer); the invoice shipment panel
+  // (the shipments + the milestone history). The permission is the 0169
+  // seeded carriers' key per D-03's one-key-per-area letter
+  // (integrations.carriers.manage — owner-only per the 0158
+  // integration-admin class); the feature gate is integrations.carriers
+  // (the 0169 seeded flag). ROUTE_PERMISSIONS 1,420 → 1,424.
+  {
+    method: "POST",
+    path: "/api/v1/integrations/carriers/quotes",
+    permission: "integrations.carriers.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/integrations/carriers/shipments/:id/create-label",
+    permission: "integrations.carriers.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/integrations/carriers/shipments/:id/track",
+    permission: "integrations.carriers.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/integrations/carriers/shipments",
+    permission: "integrations.carriers.manage",
+  },
 ];
 
 /**

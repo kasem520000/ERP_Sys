@@ -179,6 +179,14 @@ const envSchema = z.object({
   INTEGRATION_SHOPIFY_API_VERSION: z.string().default("2025-01"),
   INTEGRATION_SHOPIFY_CLIENT_ID: z.string().optional(),
   INTEGRATION_SHOPIFY_CLIENT_SECRET: z.string().optional(),
+  /**
+   * PHASE-056 (W-108 — T-13, D-12): the DHL carrier adapter — the documented
+   * Express REST surface (the production base PROBE-VERIFIED responding; the
+   * mock sandbox the documented test base). An adapter whose key is unset is
+   * NOT registered (the typed quote refusal discloses the env gap).
+   */
+  INTEGRATION_DHL_API_BASE_URL: z.string().default("https://api.dhl.com"),
+  INTEGRATION_DHL_API_KEY: z.string().optional(),
 });
 
 export type Env = z.infer<typeof envSchema>;

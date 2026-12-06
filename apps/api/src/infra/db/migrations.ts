@@ -1102,6 +1102,7 @@ export const MIGRATIONS: readonly string[] = [
   // routes (the BNPL capture is the provider webhook's own act — the
   // console plane is W-110); the chain 172 → 173.
   "0173_payment_bnpl_fee_movement",
+  "0174_carrier_shipment_source",
 ];
 
 /**

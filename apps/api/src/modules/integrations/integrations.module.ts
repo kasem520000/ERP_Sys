@@ -22,15 +22,28 @@ import {
   ZidCommerceAdapter,
   type CommerceAdapter,
 } from "./adapters/commerce-adapters";
+import {
+  AramexCarrierAdapter,
+  DhlCarrierAdapter,
+  SmsaCarrierAdapter,
+  type CarrierId,
+  type ShippingCarrierPort,
+} from "./adapters/carrier-adapters";
 import type { CommercePlatform } from "./domain/commerce-oauth";
 import { CommerceConnectionsService } from "./application/commerce-connections";
 import { StoreOrderStagingService } from "./application/store-order-staging";
 import { FulfillmentWriteBackService } from "./application/fulfillment-writeback";
+import { CarrierShipmentsService } from "./application/carrier-shipments";
 import { registerCommercePushJob } from "./infrastructure/commerce-push.job";
 import { SalesInvoiceService } from "../sales/application/invoices";
+import { NumberingService } from "../accounting/application/numbering-service";
 import { AuditService } from "../audit/api/audit";
+import { OutboxService } from "../communication/application/outbox/outbox-service";
+import { TemplateService } from "../communication/application/template-service";
+import { CommunicationModule } from "../communication/communication.module";
 import { CommerceConnectionsController } from "./presentation/commerce-connections.controller";
 import { StoreOrderStagingController } from "./presentation/store-order-staging.controller";
+import { CarrierShipmentsController } from "./presentation/carrier-shipments.controller";
 
 /**
  * The adapter registry (the four the canon names): built from the env
@@ -80,9 +93,36 @@ export function buildCommerceAdapters(): ReadonlyMap<CommercePlatform, CommerceA
   return adapters;
 }
 
+/**
+ * The carrier registry (the three the canon names): DHL's documented REST
+ * adapter (the env-gated base + the API key) + the Aramex/SMSA honest-limit
+ * adapters (the typed wire-not-validated refusals until the pre-production
+ * checklist validates the wires). The documented-shape harness fake is
+ * TEST-ONLY (never registered here — W-99's law).
+ */
+export function buildCarrierAdapters(): ReadonlyMap<CarrierId, ShippingCarrierPort> {
+  const carriers = new Map<CarrierId, ShippingCarrierPort>();
+  if (env.INTEGRATION_DHL_API_KEY !== undefined) {
+    carriers.set(
+      "dhl",
+      new DhlCarrierAdapter({
+        baseUrl: env.INTEGRATION_DHL_API_BASE_URL,
+        apiKey: env.INTEGRATION_DHL_API_KEY,
+      }),
+    );
+  }
+  carriers.set("aramex", new AramexCarrierAdapter());
+  carriers.set("smsa", new SmsaCarrierAdapter());
+  return carriers;
+}
+
 @Module({
-  imports: [AccountingModule, AuditModule, SalesModule],
-  controllers: [CommerceConnectionsController, StoreOrderStagingController],
+  imports: [AccountingModule, AuditModule, SalesModule, CommunicationModule],
+  controllers: [
+    CommerceConnectionsController,
+    StoreOrderStagingController,
+    CarrierShipmentsController,
+  ],
   providers: [
     {
       provide: "COMMERCE_ADAPTER_REGISTRY",
@@ -112,6 +152,32 @@ export function buildCommerceAdapters(): ReadonlyMap<CommercePlatform, CommerceA
         audit: AuditService,
       ) => new FulfillmentWriteBackService(adapters, audit),
       inject: ["COMMERCE_ADAPTER_REGISTRY", AuditService],
+    },
+    // The carrier registry (W-108 — T-13): DHL's documented REST adapter +
+    // the honest-limit pair.
+    {
+      provide: "CARRIER_ADAPTER_REGISTRY",
+      useFactory: buildCarrierAdapters,
+    },
+    // The carrier shipments service (W-108 — T-13): the carrier registry +
+    // the numbering + the outbox + the template services (the milestone
+    // notifications through the 041 channels) + the audit service.
+    {
+      provide: CarrierShipmentsService,
+      useFactory: (
+        carriers: ReadonlyMap<CarrierId, ShippingCarrierPort>,
+        numbering: NumberingService,
+        outbox: OutboxService,
+        templates: TemplateService,
+        audit: AuditService,
+      ) => new CarrierShipmentsService(carriers, numbering, outbox, templates, audit),
+      inject: [
+        "CARRIER_ADAPTER_REGISTRY",
+        NumberingService,
+        OutboxService,
+        TemplateService,
+        AuditService,
+      ],
     },
   ],
   exports: [

@@ -76,7 +76,13 @@ export type OutboxSourceType =
   // channels carries (source_type, source_id) = ('PAYMENT_LINK', the link's
   // id); the outbox row IS the delivery evidence, the link row's
   // last_delivery_channel the last channel that carried it.
-  | "PAYMENT_LINK";
+  | "PAYMENT_LINK"
+  // PHASE-056 (W-108 — T-13, migration 0174): the carrier-milestone
+  // delivery-evidence seam (S-13's own law) — every carrier-milestone
+  // notification through the 041 channels carries (source_type, source_id)
+  // = ('CARRIER_SHIPMENT', the shipment's id); the shipment event row's
+  // notified_at stamp and the outbox ledger row join one-to-one.
+  | "CARRIER_SHIPMENT";
 
 /** The enqueue input: everything RESOLVED (the caller renders templates). */
 export interface OutboxEnqueueInput {

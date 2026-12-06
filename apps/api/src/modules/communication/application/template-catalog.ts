@@ -150,6 +150,93 @@ function paymentLinkTemplates(): BuiltinTemplate[] {
   ];
 }
 
+/**
+ * PHASE-056 (W-108 — T-13, D-12, S-13): the carrier-milestone notification
+ * templates — the "where is my order" answer delivered through the 041
+ * channels (the invoice shipment panel's own message pair). The body
+ * carries the invoice number + the tracking number + the milestone
+ * description + the customer's name.
+ */
+const TRACKING_NUMBER: TemplateVariable = {
+  name: "tracking_number",
+  required: true,
+  description: "The carrier's tracking number / رقم تتبع الشحنة",
+};
+const MILESTONE_DESCRIPTION: TemplateVariable = {
+  name: "milestone_description",
+  required: true,
+  description: "The milestone's own description (the carrier's event) / وصف المرحلة",
+};
+
+function shipmentMilestoneTemplates(): BuiltinTemplate[] {
+  return [
+    {
+      key: "shipments.milestone",
+      channel: "EMAIL",
+      locale: "ar",
+      module: "integrations",
+      subject: `تحديث حالة الشحنة للفاتورة {{invoice_number}} — {{milestone_description}}`,
+      body:
+        `عزيزي/عزيزتي {{customer_name}}،\n\n` +
+        `نودعكم علماً بأن حالة شحنتكم المتعلقة بالفاتورة رقم {{invoice_number}} قد تحدّثت:\n` +
+        `المرحلة: {{milestone_description}}\n\n` +
+        `يمكنكم تتبع الشحنة عبر رقم التتبع: {{tracking_number}}\n\n` +
+        `مع خالص التقدير،\nإدارة الشحن`,
+      variables: [CUSTOMER_NAME, INVOICE_NUMBER, TRACKING_NUMBER, MILESTONE_DESCRIPTION],
+    },
+    {
+      key: "shipments.milestone",
+      channel: "EMAIL",
+      locale: "en",
+      module: "integrations",
+      subject: `Shipment update — invoice {{invoice_number}}: {{milestone_description}}`,
+      body:
+        `Dear {{customer_name}},\n\n` +
+        `The status of your shipment for invoice {{invoice_number}} has been updated:\n` +
+        `Milestone: {{milestone_description}}\n\n` +
+        `You can track your shipment with tracking number: {{tracking_number}}\n\n` +
+        `Kind regards,\nShipping Desk`,
+      variables: [CUSTOMER_NAME, INVOICE_NUMBER, TRACKING_NUMBER, MILESTONE_DESCRIPTION],
+    },
+    {
+      key: "shipments.milestone",
+      channel: "WHATSAPP",
+      locale: "ar",
+      module: "integrations",
+      body:
+        `مرحباً {{customer_name}}، تحديث الشحنة للفاتورة {{invoice_number}}: ` +
+        `{{milestone_description}} (رقم التتبع: {{tracking_number}})`,
+      variables: [CUSTOMER_NAME, INVOICE_NUMBER, MILESTONE_DESCRIPTION, TRACKING_NUMBER],
+    },
+    {
+      key: "shipments.milestone",
+      channel: "WHATSAPP",
+      locale: "en",
+      module: "integrations",
+      body:
+        `Hello {{customer_name}}, shipment update for invoice {{invoice_number}}: ` +
+        `{{milestone_description}} (tracking number: {{tracking_number}})`,
+      variables: [CUSTOMER_NAME, INVOICE_NUMBER, MILESTONE_DESCRIPTION, TRACKING_NUMBER],
+    },
+    {
+      key: "shipments.milestone",
+      channel: "SMS",
+      locale: "ar",
+      module: "integrations",
+      body: `تحديث الشحنة للفاتورة {{invoice_number}}: {{milestone_description}} (التتبع: {{tracking_number}})`,
+      variables: [INVOICE_NUMBER, MILESTONE_DESCRIPTION, TRACKING_NUMBER],
+    },
+    {
+      key: "shipments.milestone",
+      channel: "SMS",
+      locale: "en",
+      module: "integrations",
+      body: `Shipment update for invoice {{invoice_number}}: {{milestone_description}} (tracking: {{tracking_number}})`,
+      variables: [INVOICE_NUMBER, MILESTONE_DESCRIPTION, TRACKING_NUMBER],
+    },
+  ];
+}
+
 function dunningTemplates(): BuiltinTemplate[] {
   const steps: { key: string; days: string; arDays: string; escalate: boolean }[] = [
     { key: "dunning.step1", days: "7", arDays: "٧", escalate: false },
@@ -416,6 +503,7 @@ export const BUILTIN_TEMPLATES: readonly BuiltinTemplate[] = Object.freeze([
   ...digestTemplates(),
   ...nudgeTemplates(),
   ...paymentLinkTemplates(),
+  ...shipmentMilestoneTemplates(),
 ]);
 
 const BUILTIN_INDEX = new Map(

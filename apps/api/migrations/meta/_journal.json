@@ -1211,6 +1211,13 @@
       "when": 1796556600000,
       "tag": "0173_payment_bnpl_fee_movement",
       "breakpoints": true
+    },
+    {
+      "idx": 173,
+      "version": "7",
+      "when": 1796559600000,
+      "tag": "0174_carrier_shipment_source",
+      "breakpoints": true
     }
   ],
   "version": "7"
