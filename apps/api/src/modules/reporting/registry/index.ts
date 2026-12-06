@@ -244,6 +244,8 @@ import { tradeDutyDrawbackStatusContract } from "./trade/duty-drawback-status.co
 // workflow.escalation.manage).
 import { workflowPendingApprovalsContract } from "./workflow/pending-approvals.contract";
 import { workflowSlaAgingContract } from "./workflow/sla-aging.contract";
+import { platformApiUsageContract } from "./api_platform/api-usage.contract";
+import { platformWebhookDeliveriesContract } from "./api_platform/webhook-deliveries.contract";
 
 // PHASE-053 (W-64 — T-15, dated 2026-12-04) · the accounting-depth set
 // (REPORT_CATALOG's PHASE-053 rows — the four accounting contracts over
@@ -526,6 +528,13 @@ export const REPORT_CONTRACTS: readonly ReportContract[] = Object.freeze([
   // PHASE-052 (W-49 — T-15's canon numbering, dated 2026-11-28): the workflow pair
   workflowPendingApprovalsContract,
   workflowSlaAgingContract,
+  // PHASE-055 (W-93 — D-16, dated 2026-12-06): the api-platform pair
+  // (REPORT_CATALOG's PHASE-055 rows; registry 141 → 143 — ALL PIN SITES
+  // TOGETHER): the W-85 counters' ledger windows + the W-88 delivery
+  // ledger's outcome register — every figure the ledgers' own read,
+  // zero parallel computation.
+  platformApiUsageContract,
+  platformWebhookDeliveriesContract,
   // PHASE-053 (W-64 — T-15, dated 2026-12-04): the accounting-depth +
   // treasury-depth sets (REPORT_CATALOG's PHASE-053 rows; registry
   // 128 → 136 — ALL PIN SITES TOGETHER, the D-15 pattern): every figure

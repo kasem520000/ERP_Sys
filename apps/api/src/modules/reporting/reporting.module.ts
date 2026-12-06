@@ -243,6 +243,12 @@ const KNOWN_PERMISSION_KEYS: ReadonlySet<string> = new Set([
   "projects.evm.view",
   "projects.contracting.view",
   "projects.fieldservice.view",
+  // PHASE-055 (W-93 — D-16, dated 2026-12-06): the api-platform report keys
+  // (the same §12 module-register convention — the two contracts ride the
+  // module's own keys the routes ride: api-usage on api.usage.view, the
+  // webhook-deliveries register on api.deliveries.view).
+  "api.usage.view",
+  "api.deliveries.view",
 ]);
 
 @Module({

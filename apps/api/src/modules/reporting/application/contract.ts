@@ -54,7 +54,8 @@ export type DataSourceModule =
   | "projects" // PHASE-048 (W-14 — T-17, dated 2026-11-22): the projects query surface — the W-9…W-12 engines (WBS rollup · budgets/actuals + INV-033 · EVM · change orders · contracting registers · field service) read verbatim by the four projects contracts
   | "quality" // PHASE-050 (W-30 — T-17, dated 2026-11-23): the quality module's own registers (NCR/CAPA/complaints/calibration) read verbatim by the four quality contracts
   | "trade" // PHASE-051 (W-40 — T-15, dated 2026-11-26): the trade module's own registers (the LCs · the declarations + lines · the B/Ls + events · the drawback claims) read verbatim by the four trade contracts
-  | "workflow"; // PHASE-052 (W-49 — T-14, dated 2026-11-28): the workflow module's own reads (the inbox's pointer-step APPROVAL query · the escalation plane's awaiting-steps + events) read verbatim by the two workflow contracts
+  | "workflow" // PHASE-052 (W-49 — T-14, dated 2026-11-28): the workflow module's own reads (the inbox's pointer-step APPROVAL query · the escalation plane's awaiting-steps + events) read verbatim by the two workflow contracts
+  | "api_platform"; // PHASE-055 (W-93 — D-16, dated 2026-12-06): the api-platform module's own ledger reads (the W-85 usage counters' windows · the W-88 delivery ledger's outcome register) read verbatim by the two platform contracts
 
 export interface DataSourceDecl {
   readonly module: DataSourceModule;

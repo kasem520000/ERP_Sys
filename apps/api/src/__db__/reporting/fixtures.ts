@@ -221,6 +221,11 @@ export const ALL_KNOWN_PERMISSIONS: ReadonlySet<string> = new Set([
   // ride; the grants the fullContext actor needs to run them).
   "workflow.inbox.act",
   "workflow.escalation.manage",
+  // PHASE-055 (W-93 — D-16, dated 2026-12-06): the api-platform report
+  // keys (the same §12 convention — the two contracts ride the module's
+  // own keys the /settings api-platform planes ride).
+  "api.usage.view",
+  "api.deliveries.view",
   // PHASE-053 (0142 §1 seed, matrix §3.30 — W-64, T-15, dated
   // 2026-12-04): the accounting-depth + treasury-depth report keys
   // (the same §12 convention — the eight contracts ride the modules'

@@ -75,6 +75,7 @@ const SOURCE_MODULES: readonly DataSourceModule[] = [
   "quality", // PHASE-050 (W-30 — T-17, dated 2026-11-23): the quality query surface (the quality module's own registers the four quality contracts read verbatim — NCR · CAPA · calibration due · complaints)
   "trade", // PHASE-051 (W-40 — T-15, dated 2026-11-26): the trade query surface (the trade module's own registers the four trade contracts read verbatim — the LCs · the declarations + lines · the B/Ls + events · the drawback claims)
   "workflow", // PHASE-052 (W-49 — T-14, dated 2026-11-28): the workflow query surface (the workflow module's own reads the two workflow contracts read verbatim — the inbox's pointer-step APPROVAL query · the escalation plane's awaiting-steps + events)
+  "api_platform", // PHASE-055 (W-93 — D-16, dated 2026-12-06): the api-platform ledger reads (the usage counters' windows · the webhook delivery outcomes — the surfaces the two platform contracts read verbatim)
 ];
 
 const dataSourceSchema = z.object({
@@ -213,9 +214,10 @@ const MODULE_DATA_PHASE: Readonly<Record<DataSourceModule, number>> = Object.fre
   quality: 50, // PHASE-050 (W-30 — T-17, dated 2026-11-23): the quality module's own registers (NCR/CAPA/complaints/calibration — the query surfaces the four quality contracts read verbatim)
   trade: 51, // PHASE-051 (W-40 — T-15, dated 2026-11-26): the trade module's own registers (the LCs · the declarations + lines · the B/Ls + events · the drawback claims — the query surfaces the four trade contracts read verbatim)
   workflow: 52, // PHASE-052 (W-49 — T-14, dated 2026-11-28): the workflow module's own reads (the inbox's pointer-step APPROVAL query · the escalation plane's awaiting-steps + events — the query surfaces the two workflow contracts read verbatim)
+  api_platform: 55, // PHASE-055 (W-93 — D-16, dated 2026-12-06): the api-platform module's own ledger reads (the W-85 usage counters' windows · the W-88 delivery ledger's outcome register — the query surfaces the two platform contracts read verbatim)
 });
 
-const REGISTERED_PHASE_WINDOW = 52; // PHASE-013 window, widened by the
+const REGISTERED_PHASE_WINDOW = 55; // PHASE-013 window, widened by the
 // delivering phases that registered contracts over real query surfaces:
 // 15 (industry reports) + 16 (the POS set) + 17 (distribution) + 18
 // (manufacturing) + 19 (CRM) + 26 (fixed assets) + 27 (notes/installments) +
@@ -229,7 +231,10 @@ const REGISTERED_PHASE_WINDOW = 52; // PHASE-013 window, widened by the
 // quality contracts register over the PHASE-050 QMS registers —
 // declared, never silent) + 51 (trade — see MODULE_DATA_PHASE; the W-40
 // widening, dated 2026-11-26: the four trade contracts register over
-// the PHASE-051 foreign-trade registers — declared, never silent).
+// the PHASE-051 foreign-trade registers — declared, never silent) + 55
+// (api_platform — see MODULE_DATA_PHASE; the W-93 widening, dated
+// 2026-12-06: the two platform contracts register over the PHASE-055
+// api-platform ledger reads — declared, never silent).
 
 /** Financial reports must carry the §11 minimum assertion set (§16 checklist). */
 const FINANCIAL_MINIMUM_ASSERTIONS: Readonly<Record<string, readonly string[]>> = Object.freeze({
