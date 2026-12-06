@@ -102,6 +102,23 @@ const envSchema = z.object({
   // identity fallback holds when unset, the einvoicing precedent).
   WEBHOOK_SECRET_KEY: z.string().optional(),
   WEBHOOK_SECRET_KEY_ID: z.string().max(8).optional(),
+  // PHASE-056 (W-99 — T-04, DR-002 RESOLVED): the payments provider
+  // adapters' configuration — the production candidate (Moyasar: the
+  // documented default base) + the sandboxed candidates (Tap: the
+  // documented default base, the sk_test key IS the sandbox) + the
+  // configured-base pair (HyperPay/PayTabs: NO guessed default — the
+  // placeholder-port law, the exact wire validation rides the DR-002
+  // pre-production checklist item 1 with the owner's account
+  // credentials). The secrets ride the env baseline (never a plain
+  // column, never a log).
+  PAYMENTS_MOYASAR_BASE_URL: z.string().default("https://api.moyasar.com"),
+  PAYMENTS_MOYASAR_SECRET_KEY: z.string().optional(),
+  PAYMENTS_TAP_BASE_URL: z.string().default("https://api.tap.company"),
+  PAYMENTS_TAP_SECRET_KEY: z.string().optional(),
+  PAYMENTS_HYPERPAY_BASE_URL: z.string().default(""),
+  PAYMENTS_HYPERPAY_SECRET_KEY: z.string().optional(),
+  PAYMENTS_PAYTABS_BASE_URL: z.string().default(""),
+  PAYMENTS_PAYTABS_SECRET_KEY: z.string().optional(),
 });
 
 export type Env = z.infer<typeof envSchema>;

@@ -42,6 +42,10 @@ import { WorkflowModule } from "./modules/workflow/workflow.module";
 // tenant API keys (INV-040), the scopes, the rate limits, the OUTBOUND
 // webhook engine, the CDC change streams, and the BI feeds.
 import { ApiPlatformModule } from "./modules/api_platform/api_platform.module";
+// PHASE-056 (W-99 — T-04, DR-002 RESOLVED): the payments module — the
+// payment-links rail's adapter set behind the payments port (Moyasar the
+// production candidate + the sandboxed candidates).
+import { PaymentsModule } from "./modules/payments/payments.module";
 import { NotesModule } from "./modules/notes/notes.module";
 import { InstallmentsModule } from "./modules/installments/installments.module";
 // PHASE-028/029 (restored lineage): the budgeting + payroll modules.
@@ -104,6 +108,8 @@ import { UsageLimitGuard } from "./infra/auth/usage-limit.guard";
     // gateway binding) — after the trade module, the phase's own order.
     WorkflowModule,
     ApiPlatformModule,
+    // PHASE-056 (W-99): the payments adapters registry (the DR-002 set).
+    PaymentsModule,
     NotesModule,
     InstallmentsModule,
     BudgetingModule,
