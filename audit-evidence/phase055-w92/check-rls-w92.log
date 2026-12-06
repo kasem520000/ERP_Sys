@@ -1,0 +1,5 @@
+(the check rides a fresh embedded PostgreSQL boot + the full 164-chain from
+zero via drizzle-kit migrate, then scripts/check-rls.ts against the migrated
+schema — the standalone runner, the same checks the DB suite imports)
+
+[check-rls] OK — 405 catalog tables

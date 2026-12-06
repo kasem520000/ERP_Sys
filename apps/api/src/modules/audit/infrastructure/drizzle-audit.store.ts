@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, gte, isNull, lt, lte, or } from "drizzle-orm";
+import { and, asc, desc, eq, gte, isNull, lt, lte, or, sql } from "drizzle-orm";
 import { generateUuidV7 } from "@erp/domain-core";
 
 import type { TenantDb } from "../../../infra/db/client";
@@ -27,10 +27,35 @@ import {
 export class DrizzleAuditStore extends AuditStore {
   async append(context: TenantContext, event: AuditEventInput): Promise<void> {
     const tx = this.requireTx(context.tx);
+    // PHASE-055 (W-92 — migration 0164): THE KEY-ACTOR AUDIT RESOLUTION —
+    // the wave's own honest catch (the CRM recipe's tested lead-intake
+    // arm, the FIRST public-plane audited write ever exercised): the W-84
+    // synthetic key-principal's userId is the KEY's id («the audit
+    // trails on the public plane carry the KEY, never a user»), but
+    // actor_id FKs users(id) — the pre-fix write 500'd on the FK. The
+    // resolution rides the SAME single INSERT (the supplier-returns
+    // sql-in-values precedent): a USER uuid rides actor_id (the FK
+    // holds); a non-user uuid rides actor_api_key_id (the key's OWN
+    // composite FK holds for the ambient tenant's key, and GARBAGE keeps
+    // riding it so the FK still refuses — the floor never silently
+    // drops an actor).
+    const actor = event.actorId ?? null;
     await tx.insert(auditEvents).values({
       id: generateUuidV7(),
       tenantId: context.tenantId,
-      actorId: event.actorId ?? null,
+      // The uuid casts are LOAD-BEARING (the first run's honest catch):
+      // drizzle binds the actor parameter as text — PG's CASE would
+      // infer text and refuse the uuid column («column "actor_id" is of
+      // type uuid but expression is of type text"); the explicit ::uuid
+      // casts both the comparison and the branch result.
+      actorId:
+        actor === null
+          ? null
+          : sql`(SELECT CASE WHEN EXISTS (SELECT 1 FROM "users" u WHERE u."id" = ${actor}::uuid) THEN ${actor}::uuid ELSE NULL END)`,
+      actorApiKeyId:
+        actor === null
+          ? null
+          : sql`(SELECT CASE WHEN EXISTS (SELECT 1 FROM "users" u WHERE u."id" = ${actor}::uuid) THEN NULL ELSE ${actor}::uuid END)`,
       action: event.action,
       entityType: event.entityType,
       entityId: event.entityId,
@@ -141,6 +166,10 @@ function toRow(row: typeof auditEvents.$inferSelect): AuditEventRow {
     id: row.id,
     tenantId: row.tenantId,
     actorId: row.actorId,
+    // PHASE-055 (W-92 — migration 0164): the key-actor axis rides the
+    // row (the console's per-key trail — actor_id NULL + this set is a
+    // key-principal write's own shape).
+    actorApiKeyId: row.actorApiKeyId,
     action: row.action,
     entityType: row.entityType,
     entityId: row.entityId,

@@ -1,0 +1,9 @@
+ROUTE_PERMISSIONS: 1402
+SESSION_ROUTES: 31
+PUBLIC_ROUTES: 16
+PUBLIC_ROUTE_TABLE: 1323
+NAV_ITEMS: 147
+(the api-plane counts from the registry modules' own load; NAV_ITEMS counted
+from packages/contracts/src/navigation.ts — a docs+spec wave: ZERO route
+delta, ZERO nav delta, the openapi parity untouched — PUBLIC_ROUTE_TABLE
+1,323 unchanged, the family's openapi-parity spec green in this envelope)

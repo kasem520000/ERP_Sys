@@ -32,6 +32,9 @@ class RecordingStore extends AuditStore {
       id: "00000000-0000-4000-8000-000000000001",
       tenantId: "11111111-1111-4111-8111-111111111111",
       actorId: null,
+      // PHASE-055 (W-92 — migration 0164): the key-actor axis rides the
+      // row shape (NULL on ordinary user/system rows).
+      actorApiKeyId: null,
       action: "x.created",
       entityType: "x",
       entityId: "00000000-0000-4000-8000-000000000002",

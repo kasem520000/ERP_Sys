@@ -38,6 +38,9 @@ export interface AuditEventRow {
   /** NULL for platform-scope rows (PHASE-004 widening). */
   tenantId: string | null;
   actorId: string | null;
+  /** PHASE-055 (W-92 — migration 0164): the KEY-actor axis — set (with
+   * actor_id NULL) when the write rode a public-plane key principal. */
+  actorApiKeyId: string | null;
   action: string;
   entityType: string;
   entityId: string;

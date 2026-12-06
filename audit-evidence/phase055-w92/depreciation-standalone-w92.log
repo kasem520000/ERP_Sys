@@ -1,0 +1,12 @@
+
+ RUN  v3.2.7 /home/z/my-project/ERP_Sys_clone/apps/api
+
+ ✓ src/modules/fixed_assets/application/depreciation-math.spec.ts (17 tests) 1427ms
+   ✓ INV-023 — STRAIGHT_LINE: Σ over the life = cost − salvage EXACTLY > absorbs the final-period residual across randomized (cost, salvage, life) tuples  711ms
+   ✓ INV-023 — DECLINING_BALANCE: floor-capped decay, residual absorbed > rate = 12 / useful_life_months on opening NBV (DR-002 default); Σ = base exactly  666ms
+
+ Test Files  1 passed (1)
+      Tests  17 passed (17)
+   Start at  00:17:24
+   Duration  2.87s (transform 529ms, setup 0ms, collect 1.24s, tests 1.43s, environment 0ms, prepare 62ms)
+

@@ -1020,6 +1020,21 @@ export const MIGRATIONS: readonly string[] = [
   // Tableau extract clients); the drift 401 → 402 both sides together;
   // ZERO table delta (the catalog stays 405); the chain 162 → 163.
   "0163_bi_read_permission",
+  // PHASE-055 (W-92 — T-12, the wave's own honest-catch slot): the
+  // key-actor audit floor — the CRM recipe's tested lead-intake arm (the
+  // FIRST public-plane audited write ever exercised) surfaced the W-84
+  // defect: the synthetic key-principal's userId (the key's id — «the
+  // audit trails on the public plane carry the KEY, never a user»)
+  // violated audit_events.actor_id's users FK — every audited
+  // public-plane write 500'd. audit_events gains its OWN key-actor axis
+  // (actor_api_key_id + the composite (id, tenant_id) FK — the
+  // fk_leads_partner precedent; the store's ONE append statement
+  // resolves the actor: a user uuid rides actor_id, a key uuid rides
+  // actor_api_key_id, garbage keeps riding actor_api_key_id so the FK
+  // still refuses). ZERO table delta (an ALTER, not a CREATE — the
+  // catalog stays 405); ZERO permission delta (the drift stays 402 =
+  // 402); the chain 163 → 164.
+  "0164_key_actor_audit",
 ];
 
 /**

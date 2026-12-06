@@ -594,7 +594,16 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // scope class (bi.read — the feed surface's own matrix key, the
     // drift 401 -> 402 both sides); zero table delta; the chain
     // 162 -> 163.]
-    expect(files.at(-1)?.tag).toBe("0163_bi_read_permission");
+    // PHASE-055 (W-92 — T-12, the wave's own honest-catch slot):
+    // 0164_key_actor_audit — the key-actor audit floor (the CRM recipe's
+    // tested lead-intake arm — the FIRST public-plane audited write ever
+    // exercised — surfaced the W-84 defect: the synthetic key-principal's
+    // userId is the KEY's id but actor_id FKs users, every audited
+    // public-plane write 500'd; audit_events gains its OWN key-actor
+    // axis actor_api_key_id + the composite FK, the store's ONE append
+    // statement resolves the actor); zero table delta (an ALTER — the
+    // catalog stays 405); zero permission delta; the chain 163 -> 164.]
+    expect(files.at(-1)?.tag).toBe("0164_key_actor_audit");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {

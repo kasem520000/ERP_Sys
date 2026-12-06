@@ -1,0 +1,144 @@
+
+ RUN  v3.2.7 /home/z/my-project/ERP_Sys_clone/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... ok
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/my-project/ERP_Sys_clone/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-06 00:09:33.300 UTC [6488] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-06 00:09:33.300 UTC [6488] LOG:  listening on IPv6 address "::1", port 32959
+
+2026-12-06 00:09:33.300 UTC [6488] LOG:  listening on IPv4 address "127.0.0.1", port 32959
+
+2026-12-06 00:09:33.300 UTC [6488] LOG:  listening on Unix socket "/tmp/.s.PGSQL.32959"
+
+2026-12-06 00:09:33.302 UTC [6491] LOG:  database system was shut down at 2026-12-06 00:09:33 UTC
+
+2026-12-06 00:09:33.303 UTC [6488] LOG:  database system is ready to accept connections
+
+{"level":30,"time":1796515789672,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1796515789738,"service":"erp-api","module":"notifications","channel":"fcm","disabled":true,"msg":"fcm channel DISABLED (FCM_CREDENTIALS unset) — pushes are logged + dropped as ok:false"}
+{"level":30,"time":1796515790202,"service":"erp-api","module":"http","correlation_id":"01a248af-7cc3-7000-b629-8362d7d4668b","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":183,"msg":"request completed"}
+{"level":30,"time":1796515790358,"service":"erp-api","module":"http","correlation_id":"01a248af-7d83-7000-b87a-917bc6052a80","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":401,"duration_ms":147,"msg":"request completed"}
+{"level":40,"time":1796515790363,"service":"erp-api","module":"identity","email_hash":"63bc7e40b1ca","msg":"login attempt for unknown email"}
+{"level":30,"time":1796515790363,"service":"erp-api","module":"http","correlation_id":"01a248af-7e19-7000-826d-690f6c945408","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":401,"duration_ms":2,"msg":"request completed"}
+{"level":30,"time":1796515790515,"service":"erp-api","module":"http","correlation_id":"01a248af-7e1e-7000-b2dd-107636829511","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":147,"msg":"request completed"}
+{"level":30,"time":1796515790519,"service":"erp-api","module":"http","correlation_id":"01a248af-7eb5-7000-b072-8fcfb5639f49","action":"request","method":"GET","path":"/api/v1/identity/users","status":401,"duration_ms":2,"msg":"request completed"}
+{"level":30,"time":1796515790536,"service":"erp-api","module":"http","correlation_id":"01a248af-7ec0-7000-b684-75e5942da8d4","action":"request","method":"GET","path":"/api/v1/identity/users","status":403,"duration_ms":8,"msg":"request completed"}
+{"level":30,"time":1796515790554,"service":"erp-api","module":"http","correlation_id":"01a248af-7ed1-7000-93c2-9bd0bdc93fa6","action":"request","method":"GET","path":"/api/v1/identity/users","status":200,"duration_ms":9,"msg":"request completed"}
+{"level":30,"time":1796515790565,"service":"erp-api","module":"http","correlation_id":"01a248af-7edc-7000-b85e-3c0d4d4b7215","action":"request","method":"GET","path":"/api/v1/identity/sessions/current","status":200,"duration_ms":9,"msg":"request completed"}
+{"level":30,"time":1796515790574,"service":"erp-api","module":"http","correlation_id":"01a248af-7ee7-7000-84c0-ac2534de026f","action":"request","method":"POST","path":"/api/v1/identity/sessions/switch-tenant","status":404,"duration_ms":7,"msg":"request completed"}
+{"level":30,"time":1796515790585,"service":"erp-api","module":"http","correlation_id":"01a248af-7ef0-7000-b2b4-1f2241d06eeb","action":"request","method":"GET","path":"/api/v1/audit/events","status":200,"duration_ms":9,"msg":"request completed"}
+{"level":30,"time":1796515790593,"service":"erp-api","module":"http","correlation_id":"01a248af-7efa-7000-9b29-74152fb3a2d4","action":"request","method":"GET","path":"/api/v1/audit/events","status":403,"duration_ms":7,"msg":"request completed"}
+{"level":30,"time":1796515790598,"service":"erp-api","module":"http","correlation_id":"01a248af-7f03-7000-9bfc-cc1fc7070eb1","action":"request","method":"POST","path":"/api/v1/identity/invitations","status":422,"duration_ms":3,"msg":"request completed"}
+{"level":30,"time":1796515790743,"service":"erp-api","module":"http","correlation_id":"01a248af-7f08-7000-a4e1-3defd679123d","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":143,"msg":"request completed"}
+{"level":30,"time":1796515790753,"service":"erp-api","module":"http","correlation_id":"01a248af-7f98-7000-aeaf-8151e8c47b58","action":"request","method":"DELETE","path":"/api/v1/identity/sessions/current","status":200,"duration_ms":9,"msg":"request completed"}
+{"level":30,"time":1796515790756,"service":"erp-api","module":"http","correlation_id":"01a248af-7fa2-7000-8711-8bcddb8ab4fe","action":"request","method":"GET","path":"/api/v1/identity/sessions/current","status":401,"duration_ms":2,"msg":"request completed"}
+{"level":30,"time":1796515790766,"service":"erp-api","module":"http","correlation_id":"01a248af-7fa6-7000-8abc-e7f22578b0c1","action":"request","method":"POST","path":"/api/v1/identity/mfa/totp/enroll","status":200,"duration_ms":8,"msg":"request completed"}
+{"level":30,"time":1796515790778,"service":"erp-api","module":"http","correlation_id":"01a248af-7fb1-7000-b48d-560668b72d91","action":"request","method":"POST","path":"/api/v1/identity/mfa/totp/verify","status":200,"duration_ms":9,"msg":"request completed"}
+{"level":30,"time":1796515790921,"service":"erp-api","module":"http","correlation_id":"01a248af-7fbb-7000-b2e0-8c1a53d5ca00","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":423,"duration_ms":142,"msg":"request completed"}
+{"level":30,"time":1796515790929,"service":"erp-api","module":"http","correlation_id":"01a248af-804b-7000-9504-dc1acb6efb9f","action":"request","method":"POST","path":"/api/v1/identity/password-resets","status":200,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1796515790931,"service":"erp-api","module":"identity","email_domain":"exist.test","msg":"reset requested for unknown email"}
+{"level":30,"time":1796515790932,"service":"erp-api","module":"http","correlation_id":"01a248af-8052-7000-a06e-bbf32182eb18","action":"request","method":"POST","path":"/api/v1/identity/password-resets","status":200,"duration_ms":2,"msg":"request completed"}
+{"level":30,"time":1796515790966,"service":"erp-api","module":"http","correlation_id":"01a248af-8060-7000-a1cd-b90858d327ed","action":"request","method":"GET","path":"/api/v1/hr/self/summary","status":200,"duration_ms":22,"msg":"request completed"}
+{"level":30,"time":1796515790981,"service":"erp-api","module":"http","correlation_id":"01a248af-8078-7000-992b-5784c6d562e3","action":"request","method":"GET","path":"/api/v1/hr/self/summary","status":200,"duration_ms":13,"msg":"request completed"}
+{"level":30,"time":1796515791005,"service":"erp-api","module":"http","correlation_id":"01a248af-8086-7000-985d-fb7e1cdfa4c4","action":"request","method":"GET","path":"/api/v1/hr/leave/types","status":200,"duration_ms":23,"msg":"request completed"}
+{"level":30,"time":1796515791017,"service":"erp-api","module":"http","correlation_id":"01a248af-809f-7000-a517-2abec78457c7","action":"request","method":"POST","path":"/api/v1/hr/shifts","status":201,"duration_ms":10,"msg":"request completed"}
+{"level":30,"time":1796515791024,"service":"erp-api","module":"http","correlation_id":"01a248af-80aa-7000-9365-86a280a00016","action":"request","method":"GET","path":"/api/v1/hr/shifts/00000000-0000-4000-8000-0000000005ff","status":404,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1796515791027,"service":"erp-api","module":"http","correlation_id":"01a248af-80b2-7000-8344-fa8bdac4da59","action":"request","method":"GET","path":"/api/v1/hr/self/summary","status":401,"duration_ms":1,"msg":"request completed"}
+{"level":30,"time":1796515791037,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ✓ src/__db__/identity-http.db.spec.ts (14 tests) 1977ms
+   ✓ login surface (public) > issues a session token with the data envelope; wrong password is a uniform 401  366ms
+ ✓ src/__db__/partners/vehicles.spec.ts (13 tests) 372ms
+2026-12-06 00:09:51.508 UTC [6590] ERROR:  new row violates row-level security policy for table "audit_events"
+2026-12-06 00:09:51.508 UTC [6590] STATEMENT:  INSERT INTO audit_events (id, tenant_id, action, entity_type, entity_id)
+	         VALUES ('aaaaaaaa-3333-4333-8333-333333333333', $1, 'forged.created', 'x', $1)
+
+2026-12-06 00:09:51.523 UTC [6592] ERROR:  permission denied for table audit_events
+2026-12-06 00:09:51.523 UTC [6592] STATEMENT:  DELETE FROM audit_events WHERE id = $1
+
+2026-12-06 00:09:51.538 UTC [6594] ERROR:  permission denied for table audit_events
+2026-12-06 00:09:51.538 UTC [6594] STATEMENT:  UPDATE audit_events SET action = 'hacked' WHERE id = $1
+
+2026-12-06 00:09:51.539 UTC [6594] ERROR:  permission denied for table audit_events
+2026-12-06 00:09:51.539 UTC [6594] STATEMENT:  DELETE FROM audit_events WHERE id = $1
+
+2026-12-06 00:09:51.546 UTC [6595] ERROR:  audit_events are append-only (INV-003 substrate): UPDATE prohibited
+2026-12-06 00:09:51.546 UTC [6595] CONTEXT:  PL/pgSQL function erp.audit_events_guard() line 6 at RAISE
+2026-12-06 00:09:51.546 UTC [6595] STATEMENT:  UPDATE audit_events SET action = 'hacked' WHERE id = $1
+
+2026-12-06 00:09:51.546 UTC [6595] ERROR:  audit_events are append-only (INV-003 substrate): DELETE prohibited
+2026-12-06 00:09:51.546 UTC [6595] CONTEXT:  PL/pgSQL function erp.audit_events_guard() line 6 at RAISE
+2026-12-06 00:09:51.546 UTC [6595] STATEMENT:  DELETE FROM audit_events WHERE id = $1
+
+2026-12-06 00:09:51.567 UTC [6597] ERROR:  insert or update on table "_infra_probe_child" violates foreign key constraint "fk__infra_probe_tenant"
+2026-12-06 00:09:51.567 UTC [6597] DETAIL:  Key (probe_id, tenant_id)=(bbbbbbbb-1111-4111-8111-111111111111, 22222222-2222-2222-2222-222222222222) is not present in table "_infra_probe".
+2026-12-06 00:09:51.567 UTC [6597] STATEMENT:  INSERT INTO _infra_probe_child (id, probe_id, tenant_id)
+	         VALUES ('cccccccc-2222-4222-8222-222222222222', $1, $2)
+
+ ✓ src/__db__/rls-attacks.db.spec.ts (9 tests) 97ms
+
+ Test Files  3 passed (3)
+      Tests  36 passed (36)
+   Start at  00:09:32
+   Duration  19.19s (transform 6.54s, setup 0ms, collect 11.35s, tests 2.45s, environment 0ms, prepare 58ms)
+
+2026-12-06 00:09:51.583 UTC [6488] LOG:  received fast shutdown request
+
+2026-12-06 00:09:51.583 UTC [6488] LOG:  aborting any active transactions
+2026-12-06 00:09:51.583 UTC [6584] FATAL:  terminating connection due to administrator command
+2026-12-06 00:09:51.584 UTC [6583] FATAL:  terminating connection due to administrator command
+2026-12-06 00:09:51.587 UTC [6488] LOG:  background worker "logical replication launcher" (PID 6494) exited with exit code 1
+
+2026-12-06 00:09:51.591 UTC [6489] LOG:  shutting down
+
+2026-12-06 00:09:51.591 UTC [6489] LOG:  checkpoint starting: shutdown immediate
+
+(node:6547) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:6547) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-12-06 00:09:51.633 UTC [6489] LOG:  checkpoint complete: wrote 3949 buffers (24.1%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.031 s, sync=0.011 s, total=0.042 s; sync files=3691, longest=0.001 s, average=0.001 s; distance=36394 kB, estimate=36394 kB; lsn=0/3869098, redo lsn=0/3869098
+
+2026-12-06 00:09:51.641 UTC [6488] LOG:  database system is shut down
+

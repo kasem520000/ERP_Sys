@@ -97,6 +97,10 @@ export const auditEvents = pgTable(
     // PHASE-004: NULL carries platform-scope rows (migration 0006 widening).
     tenantId: uuid("tenant_id"),
     actorId: uuid("actor_id"),
+    // PHASE-055 (W-92 — migration 0164): the KEY-actor axis — a
+    // key-principal write's trail names the KEY (the composite FK to
+    // api_keys; actor_id stays the USER axis, the users FK holds).
+    actorApiKeyId: uuid("actor_api_key_id"),
     action: text("action").notNull(),
     entityType: text("entity_type").notNull(),
     entityId: uuid("entity_id").notNull(),
@@ -114,6 +118,11 @@ export const auditEvents = pgTable(
       table.tenantId,
       table.entityType,
       table.entityId,
+      table.at,
+    ),
+    index("ix_audit_events_tenant_key_actor_at").on(
+      table.tenantId,
+      table.actorApiKeyId,
       table.at,
     ),
   ],

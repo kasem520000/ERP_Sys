@@ -1,6 +1,9 @@
 # External Integrations — Adapter Catalog & Authoring Guide
 
-> **Status:** STABLE · **Owner:** Offline & API Architecture · **Updated:** 2026-11-19
+> **Status:** STABLE · **Owner:** Offline & API Architecture · **Updated:** 2026-12-05
+>
+> **[Dated 2026-12-05 (PHASE-055 W-92 — T-12):** the integration recipes joined as
+> §5 — the TESTED Zapier/Make/n8n/CRM recipes.**]**
 >
 > **[Dated 2026-11-19 (PHASE-047 W-4 — T-10):** the HR export/import bridges joined as
 > **§3.10** — the documented file-contract surface (DF-51/N-14): three export contracts +
@@ -276,3 +279,16 @@ directions.
 3. The platform never claims external acceptance (authority certification, provider
    approval) from local state: acceptance is exactly what the provider/authority said,
    recorded in the registry — nothing else.
+
+## 5. The integration recipes (PHASE-055 — W-92, IN-22/N-12/N-15)
+
+**[Dated 2026-12-05 (PHASE-055 W-92 — T-12):** the integration recipes joined as
+**[recipes/](recipes/README.md)** — the documented, TESTED connection recipes for
+Zapier · Make · n8n (the invoice-created · payment-received · partner-updated
+flows) + the CRM sync recipe pattern riding the public API. Every recipe's
+platform-side steps are asserted by
+[`ipaas-recipes.db.spec.ts`](../../../apps/api/src/__db__/api_platform/ipaas-recipes.db.spec.ts)
+against the fake delivery harness — the vendor-side steps are the platforms'
+definitional webhook/HTTP capabilities, never a fabricated vendor API surface
+(§4's rule governs).**]
+
