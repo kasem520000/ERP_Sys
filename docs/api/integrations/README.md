@@ -10,6 +10,12 @@
 > two import paths over the existing machinery, **no live connectors** (the PHASE-055
 > public API platform is the live-connector substrate). The registry table below carries
 > the row.**]
+>
+> **[Dated 2026-12-06 (PHASE-056 W-107 — T-12, IN-08):** the marketplace SP-API
+> documented paths joined as **§3.11** — the Amazon SP-API + Noon partner-API
+> connection models, order-ingestion paths, and limitation notes (D-14's documented
+> paths; the placeholder-port law until verified partner credentials exist — no live
+> connectors, no fabricated endpoints). The registry table below carries the row.**]
 
 The registry of external integration adapters and the rules for authoring them. An
 **adapter** is a versioned implementation of a **port** (a module-owned interface),
@@ -59,6 +65,7 @@ implemented against unverified assumptions (§4, the NO-FABRICATION rule).
 | **E-commerce platform** adapters (order/channel import) | Pull orders, push stock/prices | PHASE-023+ | PLANNED | `CommerceChannelPort` · sales module |
 | **Shipping providers** | Rate quotes, label printing, tracking | post-MVP | PLANNED (not scheduled) | `ShippingPort` · sales module |
 | **HR export/import bridges** (employee master, employment + org snapshot, appraisal results; appraisal + training-completions imports) | The external-HR data exchange (DF-51/N-14): documented CSV/JSON file contracts with row-level validation reports — **NOT live connectors** | PHASE-047 | **DELIVERED (W-4, 2026-11-19)** | `TalentBridgesService` · hr module (§3.10) |
+| **Marketplace SP-API paths** (Amazon Selling Partner API · Noon partner API) | The marketplace order ingestion's documented paths (IN-08): the connection models + the order-ingestion paths + the limitation notes — **documented paths only, no live connectors** (the ingestion follows the staging pipeline where the API permits, gated on the owner's partner credentials) | PHASE-056 | **DOCUMENTED (W-107, 2026-12-06)** | docs only (§3.11; the placeholder-port law) |
 | **Barcode / scale device interfaces** (POS) | Scanner/scale input at the terminal | PHASE-016 | PLANNED | device-side (not a server port — see note §3.9) |
 
 ## 3. Per-adapter contracts (sketch + rules)
@@ -266,6 +273,93 @@ with the reviewer resolved from their manager field; an external training-comple
 export maps to `{programCode, employeeCode, result, completionPct}` with the program code
 the integrator's own stable key. The row-level report is the reconciliation artifact both
 directions.
+
+### 3.11 Marketplace SP-API documented paths (PHASE-056 W-107, IN-08 — no live connector)
+
+The marketplace ingestion paths are **documented integration guides** (D-14): the
+connection model, the order ingestion, and the limitation notes for the two the canon
+names (Amazon SP-API · Noon partner API). **No live connector ships this wave** — the
+placeholder-port law (the AS2/SFTP precedent): a marketplace connector ships only
+when the owner's partner credentials exist and the wire is validated against the
+provider's sandbox, through the SAME staging pipeline the commerce connectors ride
+(§3.7 — the `store_order_staging` rail: the natural-key upsert, the item match
+rules, the never-auto-post review queue).
+
+#### 3.11.1 Amazon Selling Partner API — the documented connection model
+
+Evidence base (cited per §4): the SP-API developer documentation
+(`developer-docs.amazon.com/sp-api/docs/registering-your-application` — fetched
+2026-12-06, the LWA credential model) + the Orders v0 reference
+(`developer-docs.amazon.com/sp-api/docs/orders-api-v0-reference` — fetched
+2026-12-06, the operations list).
+
+- **Authorization**: Login with Amazon (LWA) — the seller authorizes the
+  developer app in Seller Central; the app exchanges the authorization code for
+  the LWA access + refresh tokens (`grant_type=authorization_code`, later
+  `grant_type=refresh_token`; the tokens are the connection's sealed credential
+  — the same AES-256-GCM envelope law as §3.7's commerce connections).
+- **Credential set**: the LWA client id + client secret (the developer app) +
+  the per-seller refresh token + the AWS IAM credentials (the SP-API request
+  signing — the SigV4 class) + the marketplace ids (the seller's marketplaces).
+- **Rate limits**: the SP-API's own per-operation rate plans (the
+  `x-amzn-RateLimit-Limit` response headers + the 429/quota discipline) — the
+  connector's backoff MUST respect the provider's own plan (the §1 rule 4
+  law; a refused pull surfaces on the connection health floor, the same
+  D-10 law as the commerce connections).
+
+#### 3.11.2 Amazon SP-API — the order ingestion path
+
+The Orders v0 reference (fetched 2026-12-06) documents the operations the
+connector maps onto the staging pipeline:
+
+| The staging pipeline's step | The documented SP-API operation |
+|---|---|
+| The pull (the connection's cursor) | `getOrders` (Orders v0 — the paginated order list, the created-after window the cursor carries) |
+| The order detail | `getOrder` (the single order's status + totals) |
+| The buyer surface (the customer name) | `getOrderBuyerInfo` (the PII-restricted surface — the connector requests the PII role) |
+| The line items (the item match rules' input) | `getOrderItems` (the SKU + quantity + price per line) |
+
+The mapping onto `store_order_staging`: the Amazon order id is the channel order
+id (the natural key); the `getOrderItems` lines carry the seller SKUs (the D-11
+SKU-exact match rule's direct input); the marketplace's currency + totals map to
+the staging row's financial shape; the item-match review queue + the
+never-auto-post law apply verbatim (a marketplace order NEVER auto-posts).
+
+#### 3.11.3 Noon partner API — the connection model + the honest-limit record
+
+**The honest limit (§4's rule 2 class):** Noon's partner/seller API portals are
+not statically fetchable (the seller portal blocks unauthenticated probes; the
+developer portals return no static surface — probed 2026-12-06, the wave's own
+evidence file `audit-evidence/phase056-w107/marketplaces-probe-evidence.md`).
+The connection model is documented at the pattern level — the seller-partner
+authorization (the partner account's API credentials through Noon's partner
+portal) + the order ingestion (the seller's order list surface) — and the
+exact wire validation rides the owner's partner credentials (the DR-002
+pre-production checklist class): **no Noon endpoint is committed as verified,
+and no fabricated wire ships** (the AS2/SFTP placeholder-port law verbatim).
+
+Where the API permits, the Noon ingestion follows the SAME staging pipeline
+(the natural-key upsert on the Noon order id, the item match rules, the review
+queue, the never-auto-post law).
+
+#### 3.11.4 The marketplace limitation notes (binding)
+
+1. **No live connector ships this wave** — the registry row stays
+   `DOCUMENTED` until the owner's partner credentials exist and the wire is
+   sandbox-validated (§4's rule 1: the decision record cites the official
+   source + the sandbox evidence BEFORE any implementation).
+2. **The PII roles**: Amazon's buyer-info surfaces are PII-role-gated (the
+   connector's role grant is a pre-production checklist item; without it the
+   customer name stays null — the staging row's nullable column, never a
+   fabricated buyer).
+3. **The rate plans**: both marketplaces throttle (Amazon's per-operation
+   rate plans + Noon's partner quotas) — the connector's backoff respects the
+   provider's own plan, never an aggressive polling loop (the §1 rule 4 law).
+4. **The fulfillment write-back**: the marketplaces' own shipment-update
+   surfaces (Amazon's `updateShipmentStatus` class · Noon's shipment
+   confirmation) ride the SAME write-back discipline as §3.7's connections
+   (the REAL outcome on the connection health floor) — again gated on the
+   partner credentials.
 
 ## 4. NO-FABRICATION rule (binding)
 
