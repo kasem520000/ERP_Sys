@@ -4590,12 +4590,161 @@ async function seedFixtures(superuser: {
     [TENANT_A, TENANT_B],
   );
 
+  // PHASE-056 (W-97, dated 2026-12-06 — the 055 W-95 catch's own lesson
+  // honored: the registry widening and the attack suite travel in the SAME
+  // increment, never a lag): the payments & commerce family's SEVEN tables
+  // (migrations 0165–0168). The 5600000N id block, the 053/054/055
+  // precedent's own shape (the composite FK refs point at each tenant's
+  // own invoice/connection/shipment fixtures so the FKs resolve inside
+  // each tenant's substrate; the sealed-token triples carry
+  // base64url-shaped literals, never a plain credential).
+  await superuser.query(
+    `INSERT INTO payment_links
+       (id, tenant_id, link_no, invoice_id, provider_id, provider_ref, url,
+        link_token, amount, currency_code, status, expires_at)
+     VALUES
+       ('56000001-0000-4000-8000-000000000001', $1, 'PL-2026-000001',
+        '77777777-0000-4000-8000-000000000001', 'moyasar', 'pay_iso_1',
+        'https://checkout.example.test/iso-1',
+        'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1111',
+        250.0000, 'SAR', 'ISSUED', '2027-06-01T00:00:00Z'),
+       ('56000001-0000-4000-8000-000000000002', $2, 'PL-2026-000002',
+        '77777777-0000-4000-8000-000000000002', 'moyasar', 'pay_iso_2',
+        'https://checkout.example.test/iso-2',
+        'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb2222',
+        250.0000, 'SAR', 'ISSUED', '2027-06-01T00:00:00Z')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO payment_provider_events
+       (id, tenant_id, provider_id, provider_event_id, link_id, event_type,
+        payload, signature_valid, status)
+     VALUES
+       ('56000002-0000-4000-8000-000000000001', $1, 'moyasar', 'evt_iso_1',
+        '56000001-0000-4000-8000-000000000001', 'payment.succeeded',
+        '{}', true, 'RECEIVED'),
+       ('56000002-0000-4000-8000-000000000002', $2, 'moyasar', 'evt_iso_2',
+        '56000001-0000-4000-8000-000000000002', 'payment.succeeded',
+        '{}', true, 'RECEIVED')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO commerce_channel_connections
+       (id, tenant_id, connection_no, platform, store_name,
+        access_token_ciphertext, access_token_iv, access_token_tag, status)
+     VALUES
+       ('56000003-0000-4000-8000-000000000001', $1, 'CC-2026-000001', 'salla',
+        'ISO Store A',
+        'aXNvZml4dHVyZWNpcGhlcnRleHRhMQ', 'aXNvZml4dHVyZWNpcGhlcnRpdg',
+        'aXNvZml4dHVyZWNpcGhlcnR0YWcx', 'CONNECTED'),
+       ('56000003-0000-4000-8000-000000000002', $2, 'CC-2026-000002', 'salla',
+        'ISO Store B',
+        'aXNvZml4dHVyZWNpcGhlcnRleHRhMg', 'aXNvZml4dHVyZWNpcGhlcnRpdi',
+        'aXNvZml4dHVyZWNpcGhlcnR0YWcy', 'CONNECTED')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO store_order_staging
+       (id, tenant_id, connection_id, channel_order_id, order_date,
+        currency_code, total_amount, customer_name, raw, match_status,
+        idempotency_key)
+     VALUES
+       ('56000004-0000-4000-8000-000000000001', $1,
+        '56000003-0000-4000-8000-000000000001', 'ord-iso-1',
+        '2027-02-10T10:00:00Z', 'SAR', 120.0000, 'ISO Customer A', '{}',
+        'PENDING', 'batch-iso-1'),
+       ('56000004-0000-4000-8000-000000000002', $2,
+        '56000003-0000-4000-8000-000000000002', 'ord-iso-2',
+        '2027-02-10T10:00:00Z', 'SAR', 120.0000, 'ISO Customer B', '{}',
+        'PENDING', 'batch-iso-2')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO carrier_shipments
+       (id, tenant_id, shipment_no, carrier, invoice_id, rate_quote,
+        rate_amount, rate_currency, service_name, weight_grams,
+        destination_country, status)
+     VALUES
+       ('56000005-0000-4000-8000-000000000001', $1, 'CS-2026-000001', 'aramex',
+        '77777777-0000-4000-8000-000000000001', '{}',
+        45.0000, 'SAR', 'ISO-STANDARD', 1500, 'SA', 'QUOTED'),
+       ('56000005-0000-4000-8000-000000000002', $2, 'CS-2026-000002', 'aramex',
+        '77777777-0000-4000-8000-000000000002', '{}',
+        45.0000, 'SAR', 'ISO-STANDARD', 1500, 'SA', 'QUOTED')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO carrier_shipment_events
+       (id, tenant_id, shipment_id, milestone, occurred_at, raw)
+     VALUES
+       ('56000006-0000-4000-8000-000000000001', $1,
+        '56000005-0000-4000-8000-000000000001', 'picked_up',
+        '2027-02-11T09:00:00Z', '{}'),
+       ('56000006-0000-4000-8000-000000000002', $2,
+        '56000005-0000-4000-8000-000000000002', 'picked_up',
+        '2027-02-11T09:00:00Z', '{}')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO bank_feed_imports
+       (id, tenant_id, import_no, source, cash_account_id, period_start,
+        period_end, file_name, file_hash, format, status)
+     VALUES
+       ('56000007-0000-4000-8000-000000000001', $1, 'BF-2026-000001',
+        'generic-aggregator', 'd1d1d1d1-0000-4000-8000-000000000001',
+        '2027-01-01', '2027-01-31', 'feed-iso-a.csv',
+        'c' || repeat('1', 63), 'generic-csv', 'FETCHING'),
+       ('56000007-0000-4000-8000-000000000002', $2, 'BF-2026-000002',
+        'generic-aggregator', 'd1d1d1d1-0000-4000-8000-000000000002',
+        '2027-01-01', '2027-01-31', 'feed-iso-b.csv',
+        'd' || repeat('2', 63), 'generic-csv', 'FETCHING')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+
   // -- seedFixtures end --
 
 }
 
 /** Where each table's tenant-owned row id lives, per table. */
 const OWN_ROW: Record<string, [string, string]> = {
+  // PHASE-056 (W-97, dated 2026-12-06 — same increment as the registry
+  // widening, the 055 W-95 catch's own lesson honored): the payments &
+  // commerce family's SEVEN tables' own-row pair (the 5600000N id block).
+  bank_feed_imports: [
+    "56000007-0000-4000-8000-000000000001",
+    "56000007-0000-4000-8000-000000000002",
+  ],
+  carrier_shipment_events: [
+    "56000006-0000-4000-8000-000000000001",
+    "56000006-0000-4000-8000-000000000002",
+  ],
+  carrier_shipments: [
+    "56000005-0000-4000-8000-000000000001",
+    "56000005-0000-4000-8000-000000000002",
+  ],
+  commerce_channel_connections: [
+    "56000003-0000-4000-8000-000000000001",
+    "56000003-0000-4000-8000-000000000002",
+  ],
+  payment_links: [
+    "56000001-0000-4000-8000-000000000001",
+    "56000001-0000-4000-8000-000000000002",
+  ],
+  payment_provider_events: [
+    "56000002-0000-4000-8000-000000000001",
+    "56000002-0000-4000-8000-000000000002",
+  ],
+  store_order_staging: [
+    "56000004-0000-4000-8000-000000000001",
+    "56000004-0000-4000-8000-000000000002",
+  ],
   // PHASE-055 (W-95, dated 2026-12-06 — the full-sweep catch, the 054
   // identity-isolation-lag class): the public API & webhooks family's
   // FIVE tables' own-row pair (the 5500000N id block).
@@ -6906,6 +7055,59 @@ const MISMATCHED_INSERT: Record<string, string> = {
      VALUES ('55000005-3000-4000-8000-000000000003', $1,
       '55000004-0000-4000-8000-000000000002', 2, 'invoice.created', 'invoice',
       'b5b5b5b5-0000-4000-8000-000000000002', '{}', 0, 'PENDING')`,
+  // PHASE-056 (W-97, dated 2026-12-06 — same increment as the registry
+  // widening): the payments & commerce family's A3 attack shapes — FK
+  // refs point at the FOREIGN tenant's own -0002 substrate rows so the
+  // composite FKs resolve and the RLS WITH CHECK is the constraint that
+  // fires (the 054/055 class precedent).
+  payment_links: `INSERT INTO payment_links
+      (id, tenant_id, link_no, invoice_id, provider_id, provider_ref, url,
+       link_token, amount, currency_code, status, expires_at)
+     VALUES ('56000001-3000-4000-8000-000000000003', $1, 'PL-2026-000003',
+      '77777777-0000-4000-8000-000000000002', 'moyasar', 'pay_atk_1',
+      'https://attack.example.test/atk',
+      'cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc3333',
+      99.0000, 'SAR', 'ISSUED', '2027-06-01T00:00:00Z')`,
+  payment_provider_events: `INSERT INTO payment_provider_events
+      (id, tenant_id, provider_id, provider_event_id, link_id, event_type,
+       payload, signature_valid, status)
+     VALUES ('56000002-3000-4000-8000-000000000003', $1, 'moyasar', 'evt_atk_1',
+      '56000001-0000-4000-8000-000000000002', 'payment.succeeded',
+      '{}', true, 'RECEIVED')`,
+  commerce_channel_connections: `INSERT INTO commerce_channel_connections
+      (id, tenant_id, connection_no, platform, store_name,
+       access_token_ciphertext, access_token_iv, access_token_tag, status)
+     VALUES ('56000003-3000-4000-8000-000000000003', $1, 'CC-2026-000003', 'zid',
+      'attack store',
+      'YXR0YWNrY2lwaGVydGV4dGNpcGhlcnRleHRh', 'YXR0YWNrY2lwaGVydGV2aXY',
+      'YXR0YWNrY2lwaGVydGV2YWcx', 'CONNECTED')`,
+  store_order_staging: `INSERT INTO store_order_staging
+      (id, tenant_id, connection_id, channel_order_id, order_date,
+       currency_code, total_amount, customer_name, raw, match_status,
+       idempotency_key)
+     VALUES ('56000004-3000-4000-8000-000000000003', $1,
+      '56000003-0000-4000-8000-000000000002', 'ord-atk-1',
+      '2027-02-10T10:00:00Z', 'SAR', 55.0000, 'attack customer', '{}',
+      'PENDING', 'batch-atk-1')`,
+  carrier_shipments: `INSERT INTO carrier_shipments
+      (id, tenant_id, shipment_no, carrier, invoice_id, rate_quote,
+       rate_amount, rate_currency, service_name, weight_grams,
+       destination_country, status)
+     VALUES ('56000005-3000-4000-8000-000000000003', $1, 'CS-2026-000003', 'dhl',
+      '77777777-0000-4000-8000-000000000002', '{}',
+      30.0000, 'SAR', 'ATTACK-EXPRESS', 900, 'AE', 'QUOTED')`,
+  carrier_shipment_events: `INSERT INTO carrier_shipment_events
+      (id, tenant_id, shipment_id, milestone, occurred_at, raw)
+     VALUES ('56000006-3000-4000-8000-000000000003', $1,
+      '56000005-0000-4000-8000-000000000002', 'in_transit',
+      '2027-02-12T09:00:00Z', '{}')`,
+  bank_feed_imports: `INSERT INTO bank_feed_imports
+      (id, tenant_id, import_no, source, cash_account_id, period_start,
+       period_end, file_name, file_hash, format, status)
+     VALUES ('56000007-3000-4000-8000-000000000003', $1, 'BF-2026-000003',
+      'generic-aggregator', 'd1d1d1d1-0000-4000-8000-000000000002',
+      '2027-02-01', '2027-02-28', 'feed-atk.csv',
+      'e' || repeat('3', 63), 'generic-csv', 'FETCHING')`,
 };
 
 beforeAll(async () => {

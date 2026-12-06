@@ -13942,3 +13942,264 @@ export const webhookDeliveries = pgTable(
       .on(table.tenantId, table.status, table.nextRetryAt),
   ],
 );
+
+/**
+ * PHASE-056 (W-97 — T-01, migration 0165; T-05, IN-03/N-03): the invoice
+ * payment-link register — the hosted-checkout rail (the provider's page,
+ * the PCI scope out), the link token its own globally-unique secret
+ * (64-hex, never a guessable sequence), the lifecycle ISSUED → PAID |
+ * EXPIRED | CANCELLED (PAID is the provider event's reflection — INV-041's
+ * posting discipline at the event seam). Evidence discipline: no DELETE
+ * (a link is a money-rail artifact). */
+export const paymentLinks = pgTable(
+  "payment_links",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    updatedBy: uuid("updated_by"),
+    linkNo: text("link_no").notNull(),
+    invoiceId: uuid("invoice_id").notNull(),
+    providerId: text("provider_id").notNull(),
+    providerRef: text("provider_ref").notNull(),
+    url: text("url").notNull(),
+    linkToken: text("link_token").notNull(),
+    amount: numeric("amount", { precision: 20, scale: 4 }).notNull(),
+    currencyCode: text("currency_code").notNull(),
+    status: text("status").notNull().default("ISSUED"),
+    expiresAt: timestamp("expires_at", { withTimezone: true, mode: "string" }).notNull(),
+    paidAt: timestamp("paid_at", { withTimezone: true, mode: "string" }),
+    cancelledAt: timestamp("cancelled_at", { withTimezone: true, mode: "string" }),
+    cancelledBy: uuid("cancelled_by"),
+    lastDeliveryChannel: text("last_delivery_channel"),
+    description: text("description"),
+    descriptionAr: text("description_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_payment_links_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_payment_links_tenant_no").on(table.tenantId, table.linkNo),
+    uniqueIndex("uq_payment_links_token").on(table.linkToken),
+    index("ix_payment_links_tenant_invoice").on(table.tenantId, table.invoiceId),
+    index("ix_payment_links_tenant_status_created")
+      .on(table.tenantId, table.status, table.createdAt),
+  ],
+);
+
+/** PHASE-056 (W-97 — T-01, migration 0165; T-06, IN-02 — INV-041's own
+ * substrate): the idempotent provider-event ingestion ledger — EVERY
+ * provider callback recorded by (provider_id, provider_event_id) UNIQUE
+ * BEFORE processing; a re-delivery hits the unique and re-reads the
+ * recorded outcome — never double-post. Evidence discipline: no DELETE
+ * (a delivery fact is frozen evidence). */
+export const paymentProviderEvents = pgTable(
+  "payment_provider_events",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    providerId: text("provider_id").notNull(),
+    providerEventId: text("provider_event_id").notNull(),
+    linkId: uuid("link_id"),
+    eventType: text("event_type").notNull(),
+    payload: jsonb("payload").notNull(),
+    signatureValid: boolean("signature_valid").notNull().default(false),
+    status: text("status").notNull().default("RECEIVED"),
+    processedAt: timestamp("processed_at", { withTimezone: true, mode: "string" }),
+    receiptId: uuid("receipt_id"),
+    errorDetail: text("error_detail"),
+  },
+  (table) => [
+    uniqueIndex("uq_payment_provider_events_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_payment_provider_events_provider_event")
+      .on(table.providerId, table.providerEventId),
+    index("ix_payment_provider_events_tenant_status_created")
+      .on(table.tenantId, table.status, table.createdAt),
+    index("ix_payment_provider_events_tenant_link").on(table.tenantId, table.linkId),
+  ],
+);
+
+/** PHASE-056 (W-97 — T-01, migration 0166; T-09, N-04/IN-07): the commerce
+ * channel connection register — the OAuth tokens SEALED at rest (the 055
+ * AES-256-GCM envelope pattern — never a plain credential column), the
+ * connection-health floor reflecting the REAL last-call outcome (D-10's
+ * law), the four platforms Salla/Zid/Shopify/WooCommerce. Evidence
+ * discipline: no DELETE (DISCONNECTED is a state, never a removal). */
+export const commerceChannelConnections = pgTable(
+  "commerce_channel_connections",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    updatedBy: uuid("updated_by"),
+    connectionNo: text("connection_no").notNull(),
+    platform: text("platform").notNull(),
+    storeName: text("store_name").notNull(),
+    storeUrl: text("store_url"),
+    accessTokenCiphertext: text("access_token_ciphertext").notNull(),
+    accessTokenIv: text("access_token_iv").notNull(),
+    accessTokenTag: text("access_token_tag").notNull(),
+    refreshTokenCiphertext: text("refresh_token_ciphertext"),
+    refreshTokenIv: text("refresh_token_iv"),
+    refreshTokenTag: text("refresh_token_tag"),
+    grantedScopes: text("granted_scopes").array(),
+    tokenExpiresAt: timestamp("token_expires_at", { withTimezone: true, mode: "string" }),
+    tokenRotatedAt: timestamp("token_rotated_at", { withTimezone: true, mode: "string" }),
+    status: text("status").notNull().default("CONNECTED"),
+    disconnectedAt: timestamp("disconnected_at", { withTimezone: true, mode: "string" }),
+    disconnectedBy: uuid("disconnected_by"),
+    lastCallOk: boolean("last_call_ok").notNull().default(true),
+    lastCallAt: timestamp("last_call_at", { withTimezone: true, mode: "string" }),
+    lastError: text("last_error"),
+    lastSyncAt: timestamp("last_sync_at", { withTimezone: true, mode: "string" }),
+    lastSyncCursor: jsonb("last_sync_cursor"),
+    description: text("description"),
+    descriptionAr: text("description_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_commerce_channel_connections_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_commerce_channel_connections_tenant_no")
+      .on(table.tenantId, table.connectionNo),
+    index("ix_commerce_channel_connections_tenant_platform")
+      .on(table.tenantId, table.platform, table.status),
+  ],
+);
+
+/** PHASE-056 (W-97 — T-01, migration 0166; T-10): the store order staging
+ * register — the natural-key upsert ((connection, channel order id)
+ * unique — the PHASE-023 T8 discipline carried), the confidence-scored
+ * match rules (SKU → barcode → name+price fallback), the review queue
+ * where an unmatched SKU NEVER auto-posts (D-11's law), the
+ * SERVER-DECISION conflict policy (ADR-0012 — the previous payload
+ * preserved in conflict_detail). Evidence discipline: no DELETE. */
+export const storeOrderStaging = pgTable(
+  "store_order_staging",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    connectionId: uuid("connection_id").notNull(),
+    channelOrderId: text("channel_order_id").notNull(),
+    orderDate: timestamp("order_date", { withTimezone: true, mode: "string" }).notNull(),
+    currencyCode: text("currency_code").notNull(),
+    totalAmount: numeric("total_amount", { precision: 20, scale: 4 }).notNull(),
+    customerName: text("customer_name"),
+    raw: jsonb("raw").notNull(),
+    matchStatus: text("match_status").notNull().default("PENDING"),
+    matchSummary: jsonb("match_summary"),
+    conflictDetail: jsonb("conflict_detail"),
+    draftInvoiceId: uuid("draft_invoice_id"),
+    idempotencyKey: text("idempotency_key").notNull(),
+    reviewedBy: uuid("reviewed_by"),
+    reviewedAt: timestamp("reviewed_at", { withTimezone: true, mode: "string" }),
+    description: text("description"),
+    descriptionAr: text("description_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_store_order_staging_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_store_order_staging_connection_order")
+      .on(table.connectionId, table.channelOrderId),
+    index("ix_store_order_staging_tenant_status_created")
+      .on(table.tenantId, table.matchStatus, table.createdAt),
+    index("ix_store_order_staging_tenant_connection_date")
+      .on(table.tenantId, table.connectionId, table.orderDate),
+  ],
+);
+
+/** PHASE-056 (W-97 — T-01, migration 0167; T-13, S-13/IN-09/IN-10/N-05):
+ * the carrier shipment register — the rate quote preserved as the
+ * carrier's own response (never a fabricated tariff — D-12's floor), the
+ * label artifact, the tracking number, the status ladder attached to the
+ * invoice. Evidence discipline: no DELETE (CANCELLED is a state). */
+export const carrierShipments = pgTable(
+  "carrier_shipments",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    updatedBy: uuid("updated_by"),
+    shipmentNo: text("shipment_no").notNull(),
+    carrier: text("carrier").notNull(),
+    invoiceId: uuid("invoice_id").notNull(),
+    rateQuote: jsonb("rate_quote").notNull(),
+    rateAmount: numeric("rate_amount", { precision: 20, scale: 4 }).notNull(),
+    rateCurrency: text("rate_currency").notNull(),
+    serviceName: text("service_name").notNull(),
+    weightGrams: integer("weight_grams").notNull(),
+    destinationCountry: text("destination_country"),
+    trackingNumber: text("tracking_number"),
+    labelUri: text("label_uri"),
+    status: text("status").notNull().default("QUOTED"),
+    deliveredAt: timestamp("delivered_at", { withTimezone: true, mode: "string" }),
+    description: text("description"),
+    descriptionAr: text("description_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_carrier_shipments_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_carrier_shipments_tenant_no").on(table.tenantId, table.shipmentNo),
+    index("ix_carrier_shipments_tenant_invoice").on(table.tenantId, table.invoiceId),
+    index("ix_carrier_shipments_tenant_status_created")
+      .on(table.tenantId, table.status, table.createdAt),
+  ],
+);
+
+/** PHASE-056 (W-97 — T-01, migration 0167; T-13): the append-only carrier
+ * milestone ledger — the carrier's tracking events with the 041-channel
+ * notification stamp (the where-is-my-order answer on the invoice).
+ * Evidence discipline: no DELETE (append-once history — the 055
+ * delivery-ledger class). */
+export const carrierShipmentEvents = pgTable(
+  "carrier_shipment_events",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    shipmentId: uuid("shipment_id").notNull(),
+    milestone: text("milestone").notNull(),
+    milestoneDescription: text("milestone_description"),
+    occurredAt: timestamp("occurred_at", { withTimezone: true, mode: "string" }).notNull(),
+    raw: jsonb("raw"),
+    notifiedAt: timestamp("notified_at", { withTimezone: true, mode: "string" }),
+  },
+  (table) => [
+    uniqueIndex("uq_carrier_shipment_events_id_tenant").on(table.id, table.tenantId),
+    index("ix_carrier_shipment_events_tenant_shipment_occurred")
+      .on(table.tenantId, table.shipmentId, table.occurredAt),
+  ],
+);
+
+/** PHASE-056 (W-97 — T-01, migration 0168; T-14, IN-01/N-09): the
+ * aggregator bank-feed import register — the fetch record; the statement
+ * lines land in the EXISTING bank_statements/bank_statement_lines through
+ * the existing parser surfaces (NO new reconciliation engine — D-13's
+ * law); the file_hash dedup the standing law (the SAME file re-fetched is
+ * inert). Evidence discipline: no DELETE (a fetch record is the
+ * statement's provenance). */
+export const bankFeedImports = pgTable(
+  "bank_feed_imports",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    updatedBy: uuid("updated_by"),
+    importNo: text("import_no").notNull(),
+    source: text("source").notNull(),
+    cashAccountId: uuid("cash_account_id").notNull(),
+    periodStart: date("period_start").notNull(),
+    periodEnd: date("period_end").notNull(),
+    fileName: text("file_name").notNull(),
+    fileHash: text("file_hash").notNull(),
+    format: text("format").notNull(),
+    statementId: uuid("statement_id"),
+    lineCount: integer("line_count").notNull().default(0),
+    status: text("status").notNull().default("FETCHING"),
+    errorDetail: text("error_detail"),
+    description: text("description"),
+    descriptionAr: text("description_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_bank_feed_imports_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_bank_feed_imports_tenant_no").on(table.tenantId, table.importNo),
+    uniqueIndex("uq_bank_feed_imports_tenant_hash").on(table.tenantId, table.fileHash),
+    index("ix_bank_feed_imports_tenant_account_period")
+      .on(table.tenantId, table.cashAccountId, table.periodStart, table.periodEnd),
+    index("ix_bank_feed_imports_tenant_status_created")
+      .on(table.tenantId, table.status, table.createdAt),
+  ],
+);

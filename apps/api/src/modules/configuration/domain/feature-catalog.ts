@@ -215,6 +215,24 @@ export const FEATURE_DEPS: Readonly<Record<string, readonly string[]>> = Object.
   "platform.api.public": ["platform.api.keys"],
   "platform.api.webhooks": [],
   "platform.api.bi_feeds": ["platform.api.keys"],
+  // PHASE-056 (W-97 — migration 0169, the same-increment registration):
+  // the payments & commerce flags (D-04 — business+enterprise per the
+  // plan grants; the doc §4's "template-composable" letter recorded:
+  // composable into industry templates, no manifest enablement this
+  // wave). The closure-safe honest edges: payment_links rides the
+  // sales-invoice substrate; bnpl rides payment_links (the BNPL capture
+  // is a payment-link face); the commerce connectors implement the
+  // PHASE-023 staging import surface (sales.commerce_channels — its
+  // foundation); marketplaces ride the same staging pipeline
+  // (integrations.commerce); carriers attach to invoices
+  // (sales.invoices); bank_feeds land in the standing treasury
+  // reconciliation (always-on core — no flag edge).
+  "billing.payment_links": ["sales.invoices"],
+  "billing.bnpl": ["billing.payment_links"],
+  "integrations.commerce": ["sales.commerce_channels"],
+  "integrations.carriers": ["sales.invoices"],
+  "integrations.marketplaces": ["integrations.commerce"],
+  "integrations.bank_feeds": [],
   // reporting
   "reporting.engine": ["accounting.general_ledger"],
   "reporting.financial_statements": ["reporting.engine"],

@@ -280,6 +280,10 @@ const PERMISSION_SEED_MIGRATIONS: readonly string[] = [
   // PHASE-055 (W-90 — D-14): the BI-read scope class (bi.read — the
   // feed surface's own matrix key, 401 → 402) — the same both-sides law.
   "apps/api/migrations/0163_bi_read_permission.sql",
+  // PHASE-056 (CR-26, W-97): the eight payments & commerce keys
+  // (matrix §3.32, 402 → 410) — the CLI's copy extends in the SAME
+  // change (the standing lesson carried).
+  "apps/api/migrations/0169_integration_grants.sql",
 ];
 
 export async function main(): Promise<void> {

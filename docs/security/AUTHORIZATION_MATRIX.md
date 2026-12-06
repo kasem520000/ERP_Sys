@@ -1251,6 +1251,67 @@ the W-66 whitelist drift class avoided by design).
 > this matrix already catalogues, resolved through key scopes (D-07/D-09 — the parity contract
 > test proves it). Ledger-free by design: zero CoA markers, zero account purposes.
 
+### §3.32 `billing` + `integrations` — payments & commerce integrations (PHASE-056; catalog 402 → 410 at W-97)
+
+The Payments & Commerce Integrations phase (CR-26, the approved master plan's D-03 — the owner's
+2026-12-06 launch dispatch §1a): the invoice payment links (the hosted-checkout rail — the
+provider's page, the PCI scope out), the refunds with their reversal journals, the BNPL capture
+with G-74's fee/installment cost entries, the commerce channel connections (Salla/Zid/Shopify/
+WooCommerce over the PHASE-023 port), the store order staging with its never-auto-post match
+ladder, the carrier shipments (Aramex/SMSA/DHL — S-13), the aggregator bank feeds into the
+EXISTING bank reconciliation, and the marketplace SP-API documented paths. **All eight keys seed
+in migration `0169` §1 (the W-97 foundation wave, 2026-12-06 — the permission catalog extends
+402 → 410; seed = mirror, zero drift from the first increment).** Role grants per 0169 §1: the
+owner template holds ALL EIGHT (the integration-admin class — the 0158 precedent: the connectors
+create non-user credentials and money rails); **the accountant template the FOUR FINANCE KEYS**
+(the 0142 precedent's finance-plane class: the money rails — payment links, refunds, BNPL, bank
+feeds — are the accountant's own plane; the four integration-admin keys — channels, staging,
+carriers, marketplaces — stay OWNER-ONLY); the viewer + the cashier get NONE. The
+entitlement/authorization divergence (the §3.31 precedent, deliberate): the SIX FEATURE FLAGS —
+`billing.payment_links` · `billing.bnpl` · `integrations.commerce` · `integrations.carriers` ·
+`integrations.marketplaces` · `integrations.bank_feeds` (the doc §4's own two-segment underscore
+shape, the F1 law) — are the ENTITLEMENT keys: business + enterprise (0169 §2; STARTER gets
+none — the payments & commerce segment is the business-tier sellable-foundation promise this
+wave completes). The doc §4's own "template-composable grants" letter recorded: the flags are
+composable into industry templates (the manifest feature structure may enable them); NO
+industry-template manifest enablement lands this wave — the capabilities matrix stays agreeing
+with zero delta. The eight keys below are the AUTHORIZATION surface and ride ROLES — never the
+plans.
+
+| Key | Description / الوصف | Template grants | Scope | Notes |
+|---|---|---|---|---|
+| `billing.payment_links.manage` | Manage the invoice payment links — issue, list, cancel, and resend; the hosted-checkout rail (INV-041's posting rides the provider-event ledger, never this key's concern) / إدارة روابط دفع الفواتير: الإصدار والإلغاء وإعادة الإرسال عبر مسار الدفع المستضاف | owner, accountant | tenant | yes (the link lifecycle acts are the operator's own; the PAID state is the provider event's reflection — never a client act) |
+| `billing.refunds.manage` | Manage the refunds against paid invoices — full and partial, posting the reversal journals / إدارة المرتجعات المالية للفواتير المدفوعة: كليّة أو جزئية بقيد عكسي | owner, accountant | tenant | yes (the refund posts a reversal journal through the ONE posting engine on its own source key; a refund webhook replay is inert by the provider-event dedup) |
+| `billing.bnpl.manage` | Manage the BNPL capture — the Tamara/Tabby-style installment plans with G-74's fee and installment cost entries / إدارة التقاط التمويل بالتقسيط: خطط الأقساط بمحاسبة الرسوم وتكلفة التقسيط | owner, accountant | tenant | yes (the BNPL fees exist only as the provider's response or a documented fixture — never a fabricated tariff) |
+| `integrations.channels.manage` | Manage the commerce channel connections — the OAuth connect, the token refresh, the disconnect, and the health surfaces (Salla/Zid/Shopify/WooCommerce) / إدارة اتصالات قنوات التجارة: الربط وتدوير الرموز والفصل وحالة الاتصال | owner | tenant | yes (the OAuth tokens are SEALED at rest — the 055 envelope pattern; the health floor reflects the REAL last-call outcome, never a fabricated healthy face) |
+| `integrations.staging.manage` | Manage the store order staging — the import batches, the item match review queue, and the never-auto-post mapping to invoice drafts / إدارة استيعاب طلبات المتاجر: دفعات الاستيراد وقائمة مراجعة المطابقة والترحيل اليدوي لمسودات الفواتير | owner | tenant | **yes (the never-auto-post law: an unmatched SKU lands in the review queue and the mapping REFUSES until a human decides — D-11's floor)** |
+| `integrations.carriers.manage` | Manage the carrier shipments — the rate quotes, the label generation, and the tracking milestones on the invoice (Aramex/SMSA/DHL) / إدارة شحنات الناقلين: عروض الأسعار وإنشاء الملصقات ومراحل التتبع على الفاتورة | owner | tenant | yes (the rate quotes are the carrier API's own response preserved verbatim — never a fabricated tariff; S-13's milestone notifications ride the 041 hub) |
+| `integrations.bank_feeds.manage` | Manage the aggregator bank-feed imports into the existing bank reconciliation / إدارة استيراد كشوف البنوك عبر المجمّع إلى التسوية المصرفية القائمة | owner, accountant | tenant | yes (the statement lines land in the EXISTING bank_statements/bank_statement_lines — NO new reconciliation engine; the file_hash dedup the standing law) |
+| `integrations.marketplaces.manage` | Manage the marketplace integration paths — the SP-API connection model and the ingestion configuration (Amazon/Noon) / إدارة مسارات تكامل الأسواق: نموذج الاتصال وإعدادات الاستيعاب | owner | tenant | no (the documented-paths surface: the Amazon/Noon SP-API guides + the ingestion configuration where the API permits — the placeholder-port law until verified credentials exist, no fabricated endpoints) |
+
+**Guarded routes** (ROUTE_PERMISSIONS — the keys-seed-first discipline, the §3.23–§3.31
+precedent): the `/api/v1/billing/payment-links/*` + `/api/v1/integrations/*` session-plane
+families land with the W-100…W-109 service waves, each route on the exact keys above; the web
+plane (W-110) on the same keys; the reports (W-111) ride the module's own manage keys per the
+§12 module-register reuse convention; the INBOUND payment webhook route joins the signature-
+verified PUBLIC_ROUTES set at W-101 (the PHASE-014 billing webhook precedent — pre-auth,
+HMAC-verified, never a session key).
+
+> **[Dated 2026-12-06 (PHASE-056 W-97 — T-01, the foundation wave; the owner's launch dispatch
+> §1a): the eight keys seeded; ROUTE_PERMISSIONS stays 1,402 = 1,402.]** Migration 0169 §1 seeds
+> the catalog 402 → 410 with ZERO route rows added — the keys land first and the
+> `/api/v1/billing/payment-links/*` + `/api/v1/integrations/*` families bind them as the
+> W-100…W-109 service waves ship (the §3.23–§3.31 keys-seed-first precedent; every future
+> route-row addition carries its own dated note here, the 1,402 ledger discipline). The SIX
+> FEATURE FLAGS (the ENTITLEMENT plane, its own namespace) grant business + enterprise per
+> 0169 §2 — starter at the DECLARED NEUTRAL ZERO — with the template-composable letter
+> recorded (NO manifest enablement this wave) and the closed-catalog registration riding the
+> SAME increment at feature-catalog.ts (the W-73 honest-catch lesson). Ledger-bearing by design
+> THROUGH THE EXISTING SEAM ONLY: the payment rail posts receipts through the standing treasury
+> receipt service at the event's processing seam (G-73's tie — INV-041's one-event-one-receipt
+> floor), the refunds post reversal journals through the ONE posting engine — zero parallel
+> posting paths, zero CoA markers, zero account purposes.
+
 ## 4. Segregation of duties & approval limits
 
 1. **Creator ≠ approver** for every approval-separated action, unless the tenant enables

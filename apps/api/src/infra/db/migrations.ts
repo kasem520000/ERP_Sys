@@ -1035,6 +1035,27 @@ export const MIGRATIONS: readonly string[] = [
   // catalog stays 405); ZERO permission delta (the drift stays 402 =
   // 402); the chain 163 → 164.
   "0164_key_actor_audit",
+  // PHASE-056 (W-97 — T-01, the foundation wave; the owner's launch dispatch
+  // §1a): the payments & commerce cluster — the FIVE honest slots per D-01
+  // (the grants block its OWN slot, the F1 law). 0165: the payment links +
+  // the idempotent provider-event ledger (INV-041's own substrate — the
+  // (provider_id, provider_event_id) unique BEFORE processing); +2 tables,
+  // the catalog 405 → 407. 0166: the commerce channel connections (the
+  // sealed-token OAuth store) + the store order staging (the never-auto-post
+  // match ladder); +2 tables, the catalog 407 → 409. 0167: the carrier
+  // shipments + the append-only milestone events (S-13); +2 tables, the
+  // catalog 409 → 411. 0168: the bank feed imports (into the EXISTING bank
+  // reconciliation — no new engine); +1 table, the catalog 411 → 412.
+  // 0169: the data-only grants block — the EIGHT billing.*/integrations.*
+  // keys (the drift 402 → 410, zero-drift from the first increment, both
+  // sides together) + the SIX feature flags (business+enterprise per D-04);
+  // ZERO table delta. ROUTE_PERMISSIONS 1,402 unchanged (keys-seed-first —
+  // the routes land with the service waves); the chain 164 → 169.
+  "0165_payment_links",
+  "0166_commerce_channels",
+  "0167_carriers",
+  "0168_bank_feeds",
+  "0169_integration_grants",
 ];
 
 /**

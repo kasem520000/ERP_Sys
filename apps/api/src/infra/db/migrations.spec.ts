@@ -603,7 +603,22 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // axis actor_api_key_id + the composite FK, the store's ONE append
     // statement resolves the actor); zero table delta (an ALTER — the
     // catalog stays 405); zero permission delta; the chain 163 -> 164.]
-    expect(files.at(-1)?.tag).toBe("0164_key_actor_audit");
+    // PHASE-056 (W-97 — T-01, the foundation wave): 0165_payment_links —
+    // the payment links + the idempotent provider-event ledger (INV-041's
+    // (provider_id, provider_event_id) unique BEFORE processing); +2
+    // tables (the catalog 405 -> 407). 0166_commerce_channels — the
+    // sealed-token OAuth connection store + the store order staging (the
+    // never-auto-post match ladder); +2 tables (407 -> 409).
+    // 0167_carriers — the carrier shipments + the append-only milestone
+    // events (S-13); +2 tables (409 -> 411). 0168_bank_feeds — the
+    // aggregator bank-feed imports into the EXISTING bank reconciliation
+    // (no new engine, D-13); +1 table (411 -> 412).
+    // 0169_integration_grants — the data-only grants block (the 0152 §5/
+    // 0158 pattern): the EIGHT billing.*/integrations.* keys (the drift
+    // 402 -> 410, zero-drift from the first increment, both sides
+    // together) + the SIX feature flags (business+enterprise per D-04);
+    // zero table delta (the catalog stays 412); the chain 164 -> 169.]
+    expect(files.at(-1)?.tag).toBe("0169_integration_grants");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {

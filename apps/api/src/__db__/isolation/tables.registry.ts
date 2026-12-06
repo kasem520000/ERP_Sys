@@ -765,6 +765,25 @@ export const TENANT_TABLES_REGISTRY: readonly RegisteredTenantTable[] = [
   { table: "api_usage_counters" },
   { table: "webhook_endpoints" },
   { table: "webhook_deliveries" },
+  // PHASE-056 (W-97, migrations 0165–0168 — T-01): the payments &
+  // commerce cluster — SEVEN tables, the identity-isolation triple
+  // updated IN THE SAME INCREMENT (the 055 W-95 catch's own lesson —
+  // the registry widening and the attack suite travel together now).
+  // The payment links (the hosted-checkout rail — the link token its
+  // own globally-unique secret) · the idempotent provider-event ledger
+  // (INV-041's (provider, event) dedup axis) · the commerce channel
+  // connections (the sealed-token OAuth store) · the store order
+  // staging (the never-auto-post match ladder) · the carrier shipments
+  // (the rate/label/tracking register) · the append-only carrier
+  // milestone events · the bank feed imports (into the EXISTING bank
+  // reconciliation).
+  { table: "payment_links" },
+  { table: "payment_provider_events" },
+  { table: "commerce_channel_connections" },
+  { table: "store_order_staging" },
+  { table: "carrier_shipments" },
+  { table: "carrier_shipment_events" },
+  { table: "bank_feed_imports" },
 ];
 
 export const TENANT_TABLE_NAMES: readonly string[] = TENANT_TABLES_REGISTRY.map(

@@ -242,7 +242,13 @@ describe("seeds (acceptance 9)", () => {
     // the drift CLI agrees: matrix 402 = seed 402 — the 0158 seven
     // landed 394 → 401 at PHASE-055 W-82; the bi.read scope class
     // landed 401 → 402 at W-90, the same both-sides law).
-    expect(result.rows[0]?.n).toBe(402);
+    // + 8 PHASE-056 W-97 keys (0169 seed §1, matrix §3.32 — the launch
+    // dispatch §1a; the payments & commerce plane: the billing triple
+    // (payment links · refunds · BNPL) + the integrations quintuple
+    // (channels · staging · carriers · bank feeds · marketplaces);
+    // the drift CLI agrees: matrix 410 = seed 410 — the 0169 eight
+    // landed 402 → 410, the same both-sides law).
+    expect(result.rows[0]?.n).toBe(410);
   });
 
   it("nine system templates with template grants; owner carries identity keys", async () => {
