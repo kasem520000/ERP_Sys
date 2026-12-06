@@ -7503,6 +7503,19 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/integrations/staging/:id/map-draft",
     permission: "integrations.staging.manage",
   },
+  // PHASE-056 (W-106 — T-11, dated 2026-12-06): THE FULFILLMENT WRITE-BACK
+  // — the outbound half of the commerce round-trip: the staged order's
+  // linked invoice must be POSTED (the human already posted it — the
+  // fulfillment is real, never a fabricated shipment); the write-back rides
+  // the platform's own documented fulfillment surface; the REAL outcome
+  // lands on the connection's health floor. The permission + the feature
+  // gate ride the staging key (the 0169 seeded integrations.staging.manage
+  // + the integrations.commerce flag). ROUTE_PERMISSIONS 1,419 → 1,420.
+  {
+    method: "POST",
+    path: "/api/v1/integrations/staging/:id/fulfillment-writeback",
+    permission: "integrations.staging.manage",
+  },
 ];
 
 /**

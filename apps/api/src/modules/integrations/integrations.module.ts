@@ -7,9 +7,11 @@
  * carriers (W-108) + the bank feeds (W-109) wire into this module's
  * boundary per the phase's own plan.
  */
-import { Module } from "@nestjs/common";
+import { Module, type OnModuleInit } from "@nestjs/common";
+import { Inject } from "@nestjs/common";
 
 import { env } from "../../config/env";
+import { getBoss } from "../../infra/jobs/boss";
 import { AccountingModule } from "../accounting/accounting.module";
 import { AuditModule } from "../audit/audit.module";
 import { SalesModule } from "../sales/sales.module";
@@ -23,6 +25,8 @@ import {
 import type { CommercePlatform } from "./domain/commerce-oauth";
 import { CommerceConnectionsService } from "./application/commerce-connections";
 import { StoreOrderStagingService } from "./application/store-order-staging";
+import { FulfillmentWriteBackService } from "./application/fulfillment-writeback";
+import { registerCommercePushJob } from "./infrastructure/commerce-push.job";
 import { SalesInvoiceService } from "../sales/application/invoices";
 import { AuditService } from "../audit/api/audit";
 import { CommerceConnectionsController } from "./presentation/commerce-connections.controller";
@@ -99,7 +103,38 @@ export function buildCommerceAdapters(): ReadonlyMap<CommercePlatform, CommerceA
       ) => new StoreOrderStagingService(adapters, salesInvoices, audit),
       inject: ["COMMERCE_ADAPTER_REGISTRY", SalesInvoiceService, AuditService],
     },
+    // The fulfillment write-back service (W-106 — T-11): the registry +
+    // the audit service.
+    {
+      provide: FulfillmentWriteBackService,
+      useFactory: (
+        adapters: ReadonlyMap<CommercePlatform, CommerceAdapter>,
+        audit: AuditService,
+      ) => new FulfillmentWriteBackService(adapters, audit),
+      inject: ["COMMERCE_ADAPTER_REGISTRY", AuditService],
+    },
   ],
-  exports: ["COMMERCE_ADAPTER_REGISTRY", CommerceConnectionsService, StoreOrderStagingService],
+  exports: [
+    "COMMERCE_ADAPTER_REGISTRY",
+    CommerceConnectionsService,
+    StoreOrderStagingService,
+    FulfillmentWriteBackService,
+  ],
 })
-export class IntegrationsModule {}
+export class IntegrationsModule implements OnModuleInit {
+  constructor(
+    @Inject("COMMERCE_ADAPTER_REGISTRY")
+    private readonly adapters: ReadonlyMap<CommercePlatform, CommerceAdapter>,
+    @Inject(AuditService) private readonly audit: AuditService,
+  ) {}
+
+  async onModuleInit(): Promise<void> {
+    // PHASE-056 (W-106 — T-11): the product/stock push job (03:15 UTC —
+    // after the dunning 02:45 + warranty 02:50 sweeps) — the degraded-boot
+    // discipline verbatim (a registration failure never takes the module
+    // down; the schedule is an idempotent replace).
+    await registerCommercePushJob(getBoss(), this.adapters, this.audit).catch(
+      () => undefined,
+    );
+  }
+}

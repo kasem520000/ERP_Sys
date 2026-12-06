@@ -1,0 +1,91 @@
+
+ RUN  v3.2.7 /home/z/my-project/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... ok
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/my-project/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-06 23:00:00.551 UTC [1909] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-06 23:00:00.551 UTC [1909] LOG:  listening on IPv6 address "::1", port 33455
+2026-12-06 23:00:00.552 UTC [1909] LOG:  listening on IPv4 address "127.0.0.1", port 33455
+
+2026-12-06 23:00:00.552 UTC [1909] LOG:  listening on Unix socket "/tmp/.s.PGSQL.33455"
+
+2026-12-06 23:00:00.554 UTC [1912] LOG:  database system was shut down at 2026-12-06 23:00:00 UTC
+
+2026-12-06 23:00:00.555 UTC [1909] LOG:  database system is ready to accept connections
+
+{"level":30,"time":1796598017539,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1796598017625,"service":"erp-api","module":"notifications","channel":"fcm","disabled":true,"msg":"fcm channel DISABLED (FCM_CREDENTIALS unset) — pushes are logged + dropped as ok:false"}
+{"level":30,"time":1796598018028,"service":"erp-api","module":"http","correlation_id":"01a24d96-2fcb-7000-8835-b2bd3d3030d9","action":"request","method":"GET","path":"/api/public/v1/streams/partner?endpoint=01a24d96-2c88-7000-8b02-eb9cc7f21e35&cursor=0&limit=25","status":200,"duration_ms":33,"msg":"request completed"}
+{"level":30,"time":1796598018053,"service":"erp-api","module":"http","correlation_id":"01a24d96-2ffa-7000-a445-6bdc806a8caa","action":"request","method":"GET","path":"/api/public/v1/streams/partner?endpoint=01a24d96-2c88-7000-8b02-eb9cc7f21e35&cursor=25&limit=25","status":200,"duration_ms":11,"msg":"request completed"}
+{"level":30,"time":1796598018087,"service":"erp-api","module":"http","correlation_id":"01a24d96-300d-7000-b1aa-f5603efe2dee","action":"request","method":"GET","path":"/api/public/v1/streams/partner?endpoint=01a24d96-2c88-7000-8b02-eb9cc7f21e35&cursor=50&limit=25","status":200,"duration_ms":26,"msg":"request completed"}
+{"level":30,"time":1796598018098,"service":"erp-api","module":"http","correlation_id":"01a24d96-302e-7000-a95d-dfe56cfb3f3b","action":"request","method":"GET","path":"/api/public/v1/streams/partner?endpoint=01a24d96-2c88-7000-8b02-eb9cc7f21e35&cursor=60&limit=25","status":200,"duration_ms":4,"msg":"request completed"}
+{"level":30,"time":1796598018111,"service":"erp-api","module":"http","correlation_id":"01a24d96-303a-7000-a359-f2827d7e81ca","action":"request","method":"GET","path":"/api/public/v1/streams/partner?endpoint=01a24d96-2c88-7000-8b02-eb9cc7f21e35&cursor=50&limit=50","status":200,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1796598018120,"service":"erp-api","module":"http","correlation_id":"01a24d96-3045-7000-88b5-cac03ab549b2","action":"request","method":"GET","path":"/api/public/v1/streams/partner?endpoint=01a24d96-2c88-7000-8b02-eb9cc7f21e35&cursor=60","status":200,"duration_ms":3,"msg":"request completed"}
+{"level":30,"time":1796598018130,"service":"erp-api","module":"http","correlation_id":"01a24d96-304d-7001-8c62-cf564a7d735f","action":"request","method":"GET","path":"/api/public/v1/streams/ledger-entry?endpoint=01a24d96-2c88-7000-8b02-eb9cc7f21e35","status":422,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1796598018137,"service":"erp-api","module":"http","correlation_id":"01a24d96-3057-7000-8475-38b2a97aca2a","action":"request","method":"GET","path":"/api/public/v1/streams/partner?cursor=0","status":422,"duration_ms":2,"msg":"request completed"}
+{"level":30,"time":1796598018145,"service":"erp-api","module":"http","correlation_id":"01a24d96-305e-7000-9f46-13b14ffef7f0","action":"request","method":"GET","path":"/api/public/v1/streams/partner?endpoint=01a24d96-305a-7000-8bd9-bd0e9fb24671","status":404,"duration_ms":3,"msg":"request completed"}
+{"level":30,"time":1796598018191,"service":"erp-api","module":"http","correlation_id":"01a24d96-308b-7000-84db-786e7367aa78","action":"request","method":"GET","path":"/api/public/v1/streams/partner?endpoint=01a24d96-2c88-7000-8b02-eb9cc7f21e35&cursor=0&limit=200","status":200,"duration_ms":4,"msg":"request completed"}
+{"level":30,"time":1796598018204,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ✓ src/__db__/api_platform/cdc-streams.db.spec.ts (6 tests) 1096ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  22:59:59
+   Duration  18.51s (transform 6.68s, setup 0ms, collect 11.91s, tests 1.10s, environment 0ms, prepare 52ms)
+
+2026-12-06 23:00:18.221 UTC [1909] LOG:  received fast shutdown request
+
+2026-12-06 23:00:18.221 UTC [1909] LOG:  aborting any active transactions
+2026-12-06 23:00:18.223 UTC [1909] LOG:  background worker "logical replication launcher" (PID 1915) exited with exit code 1
+
+2026-12-06 23:00:18.223 UTC [1910] LOG:  shutting down
+
+2026-12-06 23:00:18.223 UTC [1910] LOG:  checkpoint starting: shutdown immediate
+
+2026-12-06 23:00:18.253 UTC [1910] LOG:  checkpoint complete: wrote 3624 buffers (22.1%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.017 s, sync=0.013 s, total=0.031 s; sync files=3743, longest=0.001 s, average=0.001 s; distance=36605 kB, estimate=36605 kB; lsn=0/389DF68, redo lsn=0/389DF68
+
+2026-12-06 23:00:18.261 UTC [1909] LOG:  database system is shut down
+

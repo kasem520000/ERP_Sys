@@ -66,6 +66,13 @@ export interface CommerceHealthOutcome {
   readonly error?: string;
 }
 
+/** The fulfillment write-back's honest outcome (never a fabricated success). */
+export interface FulfillmentWriteResult {
+  readonly accepted: boolean;
+  /** The honest-limit reason when the wire is not checklist-validated. */
+  readonly reason?: string;
+}
+
 /** The one-connection adapter surface (the port + the OAuth + the health). */
 export interface CommerceAdapter {
   readonly platform: CommercePlatform;
@@ -89,6 +96,18 @@ export interface CommerceAdapter {
     readonly accessToken: string;
     readonly storeUrl: string | null;
   }): CommerceChannelPort;
+  /**
+   * THE FULFILLMENT WRITE-BACK (W-106 — T-11): the platform's own
+   * documented fulfillment surface. The honest limit: a platform whose
+   * write-back wire is not statically verifiable returns accepted=false
+   * with its reason — NEVER a fabricated success.
+   */
+  writeFulfillment(input: {
+    readonly accessToken: string;
+    readonly storeUrl: string | null;
+    readonly channelOrderId: string;
+    readonly trackingNumber: string | null;
+  }): Promise<FulfillmentWriteResult>;
 }
 
 async function adapterFetch(
@@ -409,6 +428,24 @@ export class SallaCommerceAdapter implements CommerceAdapter {
     };
   }
 
+  // The fulfillment write-back — the docs portal is a JS-rendered shell
+  // (the W-104 evidence): the exact shipment wire rides the pre-production
+  // checklist; the adapter NEVER fabricates a success (the honest limit —
+  // accepted=false with the reason, the W-104 Zid push-arm precedent).
+  async writeFulfillment(_input: {
+    readonly accessToken: string;
+    readonly storeUrl: string | null;
+    readonly channelOrderId: string;
+    readonly trackingNumber: string | null;
+  }): Promise<FulfillmentWriteResult> {
+    void _input;
+    return {
+      accepted: false,
+      reason:
+        "the salla fulfillment wire rides the pre-production checklist (the docs portal is a JS-rendered shell — never a fabricated success)",
+    };
+  }
+
   channelPortFor(input: { accessToken: string; storeUrl: string | null }): CommerceChannelPort {
     const api = this.config.apiBaseUrl;
     const token = input.accessToken;
@@ -540,6 +577,22 @@ export class ZidCommerceAdapter implements CommerceAdapter {
     };
   }
 
+  // The fulfillment write-back — the same docs-shell honest limit as the
+  // push arms (accepted=false with the reason, never a fabricated success).
+  async writeFulfillment(_input: {
+    readonly accessToken: string;
+    readonly storeUrl: string | null;
+    readonly channelOrderId: string;
+    readonly trackingNumber: string | null;
+  }): Promise<FulfillmentWriteResult> {
+    void _input;
+    return {
+      accepted: false,
+      reason:
+        "the zid fulfillment wire rides the pre-production checklist (the docs portal is a JS-rendered shell — never a fabricated success)",
+    };
+  }
+
   channelPortFor(input: { accessToken: string; storeUrl: string | null }): CommerceChannelPort {
     const api = this.config.apiBaseUrl;
     const headers = bearer(input.accessToken);
@@ -639,6 +692,60 @@ export class ShopifyCommerceAdapter implements CommerceAdapter {
       authFailure: response.status === 401 || response.status === 403,
       error: await readErrorDetail(response),
     };
+  }
+
+  // The fulfillment write-back — the documented two-step (the fetched
+  // fulfillment resource page): resolve the order's OPEN fulfillment orders
+  // (GET /orders/{id}/fulfillment_orders.json), then post the fulfillment
+  // (POST /admin/api/{version}/fulfillments.json with
+  // line_items_by_fulfillment_order + tracking_info + notify_customer — the
+  // documented shape verbatim).
+  async writeFulfillment(input: {
+    readonly accessToken: string;
+    readonly storeUrl: string | null;
+    readonly channelOrderId: string;
+    readonly trackingNumber: string | null;
+  }): Promise<FulfillmentWriteResult> {
+    if (input.storeUrl === null) {
+      return { accepted: false, reason: "the shopify write-back requires the shop's own https store URL" };
+    }
+    const origin = input.storeUrl.replace(/\/+$/, "");
+    const base = `${origin}/admin/api/${this.config.apiVersion}`;
+    const headers = bearer(input.accessToken);
+    const foResponse = await adapterFetch(
+      `${base}/orders/${encodeURIComponent(input.channelOrderId)}/fulfillment_orders.json`,
+      { headers },
+    );
+    if (!foResponse.ok) {
+      return {
+        accepted: false,
+        reason: `the order's fulfillment orders could not be read: ${await readErrorDetail(foResponse)}`,
+      };
+    }
+    const body = asRecord((await foResponse.json()) as unknown, "the fulfillment orders response");
+    const orders = Array.isArray(body.fulfillment_orders) ? body.fulfillment_orders : [];
+    const open = orders
+      .map((order) => optionalRecord(order))
+      .find((order) => order !== undefined && (order.status === null || order.status === undefined || String(order.status) === "open"));
+    if (open === undefined || open.id === undefined) {
+      return { accepted: false, reason: "the order carries no open fulfillment order (already fulfilled?)" };
+    }
+    const fulfillment: Record<string, unknown> = {
+      line_items_by_fulfillment_order: [{ fulfillment_order_id: open.id }],
+      notify_customer: true,
+    };
+    if (input.trackingNumber !== null) {
+      fulfillment["tracking_info"] = { number: input.trackingNumber };
+    }
+    const response = await adapterFetch(`${base}/fulfillments.json`, {
+      method: "POST",
+      headers: { ...headers, "Content-Type": "application/json" },
+      body: JSON.stringify({ fulfillment }),
+    });
+    if (!response.ok) {
+      return { accepted: false, reason: `the fulfillment POST failed: ${await readErrorDetail(response)}` };
+    }
+    return { accepted: true };
   }
 
   channelPortFor(input: { accessToken: string; storeUrl: string | null }): CommerceChannelPort {
@@ -786,6 +893,40 @@ export class WooCommerceCommerceAdapter implements CommerceAdapter {
     return [sealed.slice(0, separator), sealed.slice(separator + 1)];
   }
 
+  // The fulfillment write-back — the documented order update (the fetched
+  // REST docs): PUT /wp-json/wc/v3/orders/{id} with status "completed"
+  // (WooCommerce's own fulfillment model — the order's lifecycle state).
+  async writeFulfillment(input: {
+    readonly accessToken: string;
+    readonly storeUrl: string | null;
+    readonly channelOrderId: string;
+    readonly trackingNumber: string | null;
+  }): Promise<FulfillmentWriteResult> {
+    if (input.storeUrl === null) {
+      return { accepted: false, reason: "the woocommerce write-back requires the store's own https store URL" };
+    }
+    const origin = input.storeUrl.replace(/\/+$/, "");
+    const [key, secret] = WooCommerceCommerceAdapter.splitKeyPair(input.accessToken);
+    const headers = basic(key, secret);
+    const response = await adapterFetch(
+      `${origin}/wp-json/wc/v3/orders/${encodeURIComponent(input.channelOrderId)}`,
+      {
+        method: "PUT",
+        headers: { ...headers, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          status: "completed",
+          ...(input.trackingNumber !== null
+            ? { meta_data: [{ key: "_tracking_number", value: input.trackingNumber }] }
+            : {}),
+        }),
+      },
+    );
+    if (!response.ok) {
+      return { accepted: false, reason: `the order update failed: ${await readErrorDetail(response)}` };
+    }
+    return { accepted: true };
+  }
+
   channelPortFor(input: { accessToken: string; storeUrl: string | null }): CommerceChannelPort {
     if (input.storeUrl === null) {
       throw new CommerceAdapterCallError("the woocommerce channel requires the store's own https store URL", "woocommerce");
@@ -884,10 +1025,15 @@ export class FakeCommerceAdapter implements CommerceAdapter {
   private readonly grants: OAuthTokenGrant[] = [];
   private readonly refreshGrants: OAuthTokenGrant[] = [];
   private readonly healthOutcomes: CommerceHealthOutcome[] = [];
+  private readonly fulfillmentOutcomes: FulfillmentWriteResult[] = [];
   private readonly batches: readonly ChannelOrder[][] = [];
   exchangeCalls = 0;
   refreshCalls = 0;
   healthCalls = 0;
+  fulfillmentCalls = 0;
+  pricePushCount = 0;
+  stockPushCount = 0;
+  lastFulfillment: { channelOrderId: string; trackingNumber: string | null } | null = null;
   lastRefreshToken = "";
 
   scriptExchange(grant: OAuthTokenGrant): this {
@@ -902,6 +1048,12 @@ export class FakeCommerceAdapter implements CommerceAdapter {
 
   scriptHealth(outcome: CommerceHealthOutcome): this {
     this.healthOutcomes.push(outcome);
+    return this;
+  }
+
+  /** Script a write-back outcome (the documented-shape harness arm). */
+  scriptFulfillment(result: FulfillmentWriteResult): this {
+    this.fulfillmentOutcomes.push(result);
     return this;
   }
 
@@ -940,6 +1092,24 @@ export class FakeCommerceAdapter implements CommerceAdapter {
     return outcome;
   }
 
+  async writeFulfillment(input: {
+    readonly accessToken: string;
+    readonly storeUrl: string | null;
+    readonly channelOrderId: string;
+    readonly trackingNumber: string | null;
+  }): Promise<FulfillmentWriteResult> {
+    this.fulfillmentCalls += 1;
+    this.lastFulfillment = {
+      channelOrderId: input.channelOrderId,
+      trackingNumber: input.trackingNumber,
+    };
+    const outcome = this.fulfillmentOutcomes.shift();
+    if (outcome === undefined) {
+      return { accepted: true };
+    }
+    return outcome;
+  }
+
   channelPortFor(input: { accessToken: string; storeUrl: string | null }): CommerceChannelPort {
     const token = input.accessToken;
     const batches = this.batches;
@@ -950,8 +1120,15 @@ export class FakeCommerceAdapter implements CommerceAdapter {
         const orders = batches[index] ?? [];
         return { orders, nextCursor: index + 1, hasMore: index + 1 < batches.length };
       },
-      pushPrice: async (list) => ({ accepted: list.length }),
-      pushStock: async (levels) => ({ accepted: levels.length }),
+      // Arrow functions capture `this` lexically (the counter arms).
+      pushPrice: async (list) => {
+        this.pricePushCount += 1;
+        return { accepted: list.length };
+      },
+      pushStock: async (levels) => {
+        this.stockPushCount += 1;
+        return { accepted: levels.length };
+      },
     };
   }
 }

@@ -30,6 +30,7 @@ import { RequirePermissions } from "../../../infra/auth/require-permissions.deco
 import { RequireFeature } from "../../../infra/auth/require-feature.decorator";
 import { envelope } from "../../../infra/http/envelope";
 import { StoreOrderStagingService } from "../application/store-order-staging";
+import { FulfillmentWriteBackService } from "../application/fulfillment-writeback";
 
 function requireIdentity(request: Request): SessionContext {
   const identity = identityOf(request);
@@ -72,10 +73,16 @@ const mapDraftSchema = z.object({
   exchangeRate: z.string().min(1).max(40).nullable().optional(),
 });
 
+const writeBackSchema = z.object({
+  trackingNumber: z.string().min(1).max(120).nullable().optional(),
+});
+
 @Controller("/api/v1/integrations")
 export class StoreOrderStagingController {
   constructor(
     @Inject(StoreOrderStagingService) private readonly staging: StoreOrderStagingService,
+    @Inject(FulfillmentWriteBackService)
+    private readonly writeBack: FulfillmentWriteBackService,
   ) {}
 
   @Post("staging/imports")
@@ -155,6 +162,34 @@ export class StoreOrderStagingController {
         customerId: input.customerId,
         branchId: input.branchId,
         exchangeRate: input.exchangeRate ?? null,
+        actorId: identity.userId,
+      }),
+    );
+  }
+
+  /**
+   * PHASE-056 (W-106 — T-11): the fulfillment write-back — the outbound
+   * half of the commerce round-trip. The floors: the staged row must be
+   * DRAFTED + the linked invoice POSTED (the human already posted it — the
+   * fulfillment is real, never a fabricated shipment); the write-back rides
+   * the platform's own documented fulfillment surface; the REAL outcome
+   * lands on the connection's health floor.
+   */
+  @Post("staging/:id/fulfillment-writeback")
+  @HttpCode(HttpStatus.OK)
+  @RequireFeature("integrations.commerce")
+  @RequirePermissions("integrations.staging.manage")
+  async fulfillmentWriteback(
+    @Req() request: Request,
+    @Param("id") id: string,
+    @Body() body: unknown,
+  ) {
+    const identity = requireIdentity(request);
+    const input = writeBackSchema.parse(body ?? {});
+    return envelope(
+      await this.writeBack.writeBack({
+        stagingId: UUID.parse(id),
+        trackingNumber: input.trackingNumber ?? null,
         actorId: identity.userId,
       }),
     );
