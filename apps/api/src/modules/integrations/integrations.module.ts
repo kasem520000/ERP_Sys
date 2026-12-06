@@ -12,6 +12,7 @@ import { Module } from "@nestjs/common";
 import { env } from "../../config/env";
 import { AccountingModule } from "../accounting/accounting.module";
 import { AuditModule } from "../audit/audit.module";
+import { SalesModule } from "../sales/sales.module";
 import {
   SallaCommerceAdapter,
   ShopifyCommerceAdapter,
@@ -21,7 +22,11 @@ import {
 } from "./adapters/commerce-adapters";
 import type { CommercePlatform } from "./domain/commerce-oauth";
 import { CommerceConnectionsService } from "./application/commerce-connections";
+import { StoreOrderStagingService } from "./application/store-order-staging";
+import { SalesInvoiceService } from "../sales/application/invoices";
+import { AuditService } from "../audit/api/audit";
 import { CommerceConnectionsController } from "./presentation/commerce-connections.controller";
+import { StoreOrderStagingController } from "./presentation/store-order-staging.controller";
 
 /**
  * The adapter registry (the four the canon names): built from the env
@@ -72,8 +77,8 @@ export function buildCommerceAdapters(): ReadonlyMap<CommercePlatform, CommerceA
 }
 
 @Module({
-  imports: [AccountingModule, AuditModule],
-  controllers: [CommerceConnectionsController],
+  imports: [AccountingModule, AuditModule, SalesModule],
+  controllers: [CommerceConnectionsController, StoreOrderStagingController],
   providers: [
     {
       provide: "COMMERCE_ADAPTER_REGISTRY",
@@ -82,7 +87,19 @@ export function buildCommerceAdapters(): ReadonlyMap<CommercePlatform, CommerceA
     // The numbering + audit services resolve through the imported modules'
     // own exports (the payments module's wiring shape verbatim).
     CommerceConnectionsService,
+    // The staging service: the registry by its DI token + the EXISTING
+    // sales-invoice service from the sales module (the draft mapping —
+    // never a parallel writer) + the audit service.
+    {
+      provide: StoreOrderStagingService,
+      useFactory: (
+        adapters: ReadonlyMap<CommercePlatform, CommerceAdapter>,
+        salesInvoices: SalesInvoiceService,
+        audit: AuditService,
+      ) => new StoreOrderStagingService(adapters, salesInvoices, audit),
+      inject: ["COMMERCE_ADAPTER_REGISTRY", SalesInvoiceService, AuditService],
+    },
   ],
-  exports: ["COMMERCE_ADAPTER_REGISTRY", CommerceConnectionsService],
+  exports: ["COMMERCE_ADAPTER_REGISTRY", CommerceConnectionsService, StoreOrderStagingService],
 })
 export class IntegrationsModule {}

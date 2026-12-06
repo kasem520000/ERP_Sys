@@ -202,3 +202,20 @@ export async function disconnectConnection(
       updated_at = now(), version = version + 1
     WHERE id = ${connectionId}`);
 }
+
+/**
+ * The sync state (the staging import's own resume point): the cursor the
+ * next pull resumes from + the last successful pull's stamp.
+ */
+export async function updateLastSync(
+  connectionId: string,
+  cursor: unknown,
+): Promise<void> {
+  await tenantTx().execute(sql`
+    UPDATE commerce_channel_connections SET
+      last_sync_at = now(),
+      last_sync_cursor = CASE WHEN ${JSON.stringify(cursor ?? null)}::jsonb IS NULL
+        THEN last_sync_cursor ELSE ${JSON.stringify(cursor ?? null)}::jsonb END,
+      updated_at = now(), version = version + 1
+    WHERE id = ${connectionId}`);
+}

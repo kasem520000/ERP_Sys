@@ -7465,6 +7465,44 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/integrations/channels/:id/disconnect",
     permission: "integrations.channels.manage",
   },
+  // PHASE-056 (W-105 — T-10, D-11, dated 2026-12-06): THE STORE ORDER
+  // STAGING — the money's honest landing rail: the import batches (the
+  // Idempotency-Key discipline — the PHASE-023 T8 law carried), the review
+  // queue (the confidence-scored match rules SKU → barcode → name+price;
+  // an unmatched SKU lands in REVIEW and the draft mapping REFUSES until a
+  // human decides — the never-auto-post floor), the HUMAN match resolution,
+  // and the sales-invoice DRAFT mapping through the EXISTING service (a
+  // DRAFTED row is still a DRAFT — posting is a human act). The permission
+  // is the 0169 seeded staging key per D-03's one-key-per-area letter
+  // (integrations.staging.manage — owner-only per the 0158
+  // integration-admin class); the feature gate is integrations.commerce
+  // (the 0169 seeded flag). The integrations.* namespace rides the public
+  // mirror (the auto-derivation). ROUTE_PERMISSIONS 1,414 → 1,419.
+  {
+    method: "POST",
+    path: "/api/v1/integrations/staging/imports",
+    permission: "integrations.staging.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/integrations/staging",
+    permission: "integrations.staging.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/integrations/staging/:id",
+    permission: "integrations.staging.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/integrations/staging/:id/resolve",
+    permission: "integrations.staging.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/integrations/staging/:id/map-draft",
+    permission: "integrations.staging.manage",
+  },
 ];
 
 /**
