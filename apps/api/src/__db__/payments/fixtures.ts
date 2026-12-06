@@ -12,6 +12,11 @@
 import { AuditService } from "../../modules/audit/api/audit";
 import { DrizzleAuditStore } from "../../modules/audit/infrastructure/drizzle-audit.store";
 import { NumberingService } from "../../modules/accounting/application/numbering-service";
+import { PostingService } from "../../modules/accounting/application/posting-service";
+import { PartnerSubledgerService } from "../../modules/partners/application/subledger-service";
+import { SettlementCore } from "../../modules/treasury/application/fx-settlement";
+import { AllocationService } from "../../modules/treasury/application/allocation-service";
+import { ReceiptService } from "../../modules/treasury/application/receipt-service";
 import { OutboxService } from "../../modules/communication/application/outbox/outbox-service";
 import { ProviderConfigService } from "../../modules/communication/application/provider-config.service";
 import { TemplateService } from "../../modules/communication/application/template-service";
@@ -20,6 +25,7 @@ import * as partnersStore from "../../modules/partners/infrastructure/partners.s
 import { FakePaymentsProvider } from "../../modules/payments/domain/payments-port";
 import type { PaymentsProviderId, PaymentsProviderPort } from "../../modules/payments/domain/payments-port";
 import { PaymentLinksService } from "../../modules/payments/application/payment-links";
+import { PaymentReconciliationService } from "../../modules/payments/application/payment-reconciliation";
 import { withTenant } from "../../infra/db/tenant-context";
 import {
   S_ACTOR,
@@ -52,6 +58,25 @@ export function buildPaymentLinksService(): PaymentLinksService {
     ["sandbox", fakeProvider],
   ]);
   return new PaymentLinksService(registry, templates, outbox, numbering, audit);
+}
+
+/**
+ * The reconciliation service under test (W-101): the fake authority's
+ * registry + the REAL treasury receipt/allocation services (D-08's
+ * one-posting-engine law — the spec exercises the existing posting path,
+ * never a parallel harness).
+ */
+export function buildPaymentReconciliationService(): PaymentReconciliationService {
+  const audit = new AuditService(new DrizzleAuditStore());
+  const posting = new PostingService(audit, new PartnerSubledgerService());
+  const numbering = new NumberingService(audit);
+  const settlement = new SettlementCore(audit, posting, numbering);
+  const receipts = new ReceiptService(audit, settlement);
+  const allocations = new AllocationService(audit);
+  const registry = new Map<PaymentsProviderId, PaymentsProviderPort>([
+    ["sandbox", fakeProvider],
+  ]);
+  return new PaymentReconciliationService(registry, receipts, allocations, audit);
 }
 
 export interface PaymentsFixture {

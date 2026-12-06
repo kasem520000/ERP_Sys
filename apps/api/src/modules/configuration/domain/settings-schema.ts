@@ -508,6 +508,17 @@ export const SETTINGS_REGISTRY: Readonly<Record<string, SettingDefinition>> = Ob
     description:
       "L1-12: the sellable item the late-fee invoice's single line charges on (uuid of a tenant item); a late-fee charge fails typed when unmapped — the fee invoice is never built on a fallback item.",
   }),
+  // PHASE-056 (W-101 — D-08): the treasury cash account the provider-settled
+  // receipt posts against (the reconciled payment posts through the EXISTING
+  // treasury receipt service — the one-posting-engine law; the settlement
+  // destination is the tenant's OWN designation, never a guessed account).
+  "payments.links.settlement_cash_account": Object.freeze({
+    key: "payments.links.settlement_cash_account",
+    schema: z.string().uuid().nullable(),
+    default: null,
+    description:
+      "PHASE-056 (D-08): the treasury cash account (uuid) the provider-settled payment-link receipts post against through the existing receipt service; a provider payment fails typed when unmapped — the posting engine never picks a fallback account (the sales.late_fee_item fail-closed precedent).",
+  }),
   // PHASE-039 (0058; G-39): the tenant-mapped collection-commission
   // expense account (fail-closed when unmapped).
   "sales.collection_commission_account": Object.freeze({

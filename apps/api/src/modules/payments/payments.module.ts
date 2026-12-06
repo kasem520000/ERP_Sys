@@ -14,6 +14,7 @@ import { env } from "../../config/env";
 import { AuditModule } from "../audit/audit.module";
 import { AccountingModule } from "../accounting/accounting.module";
 import { CommunicationModule } from "../communication/communication.module";
+import { TreasuryModule } from "../treasury/treasury.module";
 import {
   ConfiguredCheckoutAdapter,
   MoyasarAdapter,
@@ -21,8 +22,10 @@ import {
 } from "./adapters/provider-adapters";
 import { type PaymentsProviderId, type PaymentsProviderPort } from "./domain/payments-port";
 import { PaymentLinksService } from "./application/payment-links";
+import { PaymentReconciliationService } from "./application/payment-reconciliation";
 import { PaymentLinksController } from "./presentation/payment-links.controller";
 import { PaymentRedirectController } from "./presentation/payment-redirect.controller";
+import { PaymentWebhookController } from "./presentation/payment-webhook.controller";
 
 /**
  * The adapter registry (the DR-002 resolution's set): the production
@@ -64,8 +67,12 @@ export function buildPaymentsAdapters(): ReadonlyMap<PaymentsProviderId, Payment
 }
 
 @Module({
-  imports: [AuditModule, AccountingModule, CommunicationModule],
-  controllers: [PaymentLinksController, PaymentRedirectController],
+  imports: [AuditModule, AccountingModule, CommunicationModule, TreasuryModule],
+  controllers: [
+    PaymentLinksController,
+    PaymentRedirectController,
+    PaymentWebhookController,
+  ],
   providers: [
     {
       provide: "PAYMENTS_PROVIDER_REGISTRY",
@@ -75,7 +82,11 @@ export function buildPaymentsAdapters(): ReadonlyMap<PaymentsProviderId, Payment
     // outbox + numbering + audit services by type (the imported modules'
     // own exports).
     PaymentLinksService,
+    // The reconciliation service: the registry by its DI token, the
+    // receipt + allocation services from the treasury module (D-08's
+    // one-posting-engine law), the audit service.
+    PaymentReconciliationService,
   ],
-  exports: ["PAYMENTS_PROVIDER_REGISTRY", PaymentLinksService],
+  exports: ["PAYMENTS_PROVIDER_REGISTRY", PaymentLinksService, PaymentReconciliationService],
 })
 export class PaymentsModule {}

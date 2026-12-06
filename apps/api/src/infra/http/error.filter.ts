@@ -577,6 +577,12 @@ import {
   PaymentLinkInvoiceNotFoundError,
   PaymentLinkAlreadyIssuedError,
   PaymentLinkStateInvalidError,
+  // PHASE-056 (W-101 — T-06, D-07): the webhook's resolution refusal —
+  // 404 (A7 parity: an unresolvable provider ref renders identically for
+  // unknown and foreign refs, no oracle on the public plane). The
+  // validation floors (the envelope shape, the registry set, the unmapped
+  // settlement account) fall through to the 422 default by design.
+  PaymentWebhookUnresolvedError,
 } from "../../modules/payments/domain/payment-link-errors";
 
 // PHASE-045 (T-04 — the hr core): the attendance not-found (404; A7
@@ -1906,7 +1912,8 @@ function domainStatus(error: DomainError): number {
   if (
     error instanceof PaymentLinkNotFoundError ||
     error instanceof PaymentLinkTokenInvalidError ||
-    error instanceof PaymentLinkInvoiceNotFoundError
+    error instanceof PaymentLinkInvoiceNotFoundError ||
+    error instanceof PaymentWebhookUnresolvedError
   ) {
     return HttpStatus.NOT_FOUND;
   }

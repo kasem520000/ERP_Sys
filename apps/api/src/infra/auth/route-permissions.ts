@@ -7544,6 +7544,16 @@ export const PUBLIC_ROUTES: readonly { method: string; path: string }[] = [
   // are 060's fence, honored). The typed refusals render unknown, malformed
   // and foreign tokens IDENTICALLY (no existence oracle — A7 parity).
   { method: "GET", path: "/api/v1/pay/pl/:token" },
+  // PHASE-056 (W-101 — T-06, D-07, dated 2026-12-06): the inbound provider
+  // webhook — `POST /api/v1/payments/webhooks/:provider` — PUBLIC by
+  // necessity (a payment provider cannot hold a session; the platform's
+  // own documented HMAC signature + the ±300s timestamp window ARE the
+  // authentication — the PHASE-014 billing-webhook precedent verbatim).
+  // Idempotency-exempt per IDEMPOTENCY §1.5's provider-delivery class:
+  // duplicate deliveries are deduplicated by the (provider_id,
+  // provider_event_id) unique BEFORE processing — INV-041's own floor
+  // (the re-delivery re-reads the recorded outcome, never re-posts).
+  { method: "POST", path: "/api/v1/payments/webhooks/:provider" },
 ];
 
 /** Routes whose POSTs require an Idempotency-Key header (IDEMPOTENCY §1). */

@@ -1069,6 +1069,16 @@ export const MIGRATIONS: readonly string[] = [
   // 412); zero permission delta (the drift stays 410 = 410); the chain
   // 169 → 170.
   "0170_payment_link_public_resolution",
+  // PHASE-056 (W-101 — T-06, the payment reconciliation; the in-flight
+  // addition law's own dated slot, the 0159/0170 precedent verbatim):
+  // 0171 — the pre-GUC provider-ref resolution (erp.payment_link_by_
+  // provider_ref: the inbound webhook's own resolver — the provider's
+  // callback carries only the provider's own objects, so (provider_id,
+  // provider_ref) resolves the tenant + the link BEFORE any tenant GUC can
+  // exist; exact-match, unenumerable, erp_definer-owned BYPASSRLS).
+  // ZERO table delta (the catalog stays 412); zero permission delta; the
+  // chain 170 → 171.
+  "0171_payment_link_provider_ref_resolution",
 ];
 
 /**

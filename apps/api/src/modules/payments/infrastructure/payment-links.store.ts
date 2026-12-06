@@ -143,6 +143,18 @@ export async function setLastDeliveryChannel(
     WHERE id = ${linkId}`);
 }
 
+/**
+ * PHASE-056 (W-101 — T-06, D-09): the PAID transition — the provider
+ * event's own reflection, set EXACTLY at the event's processing seam
+ * (PAID ⇔ paid_at, the 0165 shape CHECK; never by a client).
+ */
+export async function markLinkPaid(linkId: string): Promise<void> {
+  await tenantTx().execute(sql`
+    UPDATE payment_links SET status = 'PAID', paid_at = now(),
+        updated_at = now(), version = version + 1
+    WHERE id = ${linkId} AND status = 'ISSUED'`);
+}
+
 // -- the read-only cross-module probes (the 0027 precedent) -------------------
 
 /** The invoice fields the link's own floor reads (sales-owned table). */
@@ -189,6 +201,42 @@ export async function findPartnerContactPhone(partnerId: string): Promise<string
     return null;
   }
   return phone.startsWith("+") ? phone : `+${phone}`;
+}
+
+/**
+ * PHASE-056 (W-101 — T-06, D-08): the invoice's AR open items (the
+ * partners-owned subledger's own rows — the read-only probe pattern): a
+ * POSTED invoice's receivable entries with source = the invoice, their
+ * outstanding balances the receipt's allocations settle (G-73's tie —
+ * the invoice balance side).
+ */
+export interface InvoiceOpenItem {
+  readonly id: string;
+  readonly partnerId: string;
+  readonly currencyCode: string;
+  readonly amount: string;
+  readonly outstanding: string;
+}
+
+export async function findInvoiceOpenItems(invoiceId: string): Promise<readonly InvoiceOpenItem[]> {
+  const rows = await tenantTx().execute(sql`
+    SELECT s.id, s.partner_id AS "partnerId", s.currency_code AS "currencyCode",
+           s.amount,
+           (s.amount - COALESCE(settled.total, 0))::numeric(20,4)::text AS outstanding
+    FROM partner_subledger_entries s
+    LEFT JOIN (
+      SELECT a.open_item_id, SUM(a.amount) AS total FROM treasury_allocations a
+      WHERE (a.receipt_id IS NOT NULL AND EXISTS (SELECT 1 FROM receipts r
+               WHERE r.id = a.receipt_id AND r.status = 'POSTED'))
+         OR (a.payment_id IS NOT NULL AND EXISTS (SELECT 1 FROM payments p
+               WHERE p.id = a.payment_id AND p.status = 'POSTED'))
+         OR (a.note_id IS NOT NULL)
+      GROUP BY a.open_item_id
+    ) settled ON settled.open_item_id = s.id
+    WHERE s.source_type = 'sales_invoice' AND s.source_id = ${invoiceId}
+      AND s.direction = 'DEBIT'
+    ORDER BY s.entry_date, s.id`);
+  return rows.rows as unknown as InvoiceOpenItem[];
 }
 
 // -- the pre-GUC resolution (migration 0170's projection — the 0159 pattern) --

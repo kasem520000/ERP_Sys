@@ -129,6 +129,24 @@ const envSchema = z.object({
    * WEB_BASE_URL convention's API twin).
    */
   PAYMENTS_LINKS_BASE_URL: z.string().default("http://localhost:3001"),
+  /**
+   * PHASE-056 (W-101 — T-06, D-07): the inbound provider webhook's signing
+   * secrets — the platform's own documented HMAC scheme (the PHASE-014
+   * billing-webhook precedent verbatim: t={unix},v1=HMAC-SHA256 over
+   * "{t}.{rawBody}"; the timestamp tolerance window; the dual-secret
+   * rotation window). The live providers' callback-auth configuration
+   * (registering this secret in each provider's dashboard) rides the
+   * DR-002 pre-production checklist — never a fabricated provider
+   * convention. Unset in dev/test → the documented LOCAL-ONLY default (the
+   * BILLING_WEBHOOK_SECRET envelope).
+   */
+  PAYMENTS_WEBHOOK_SECRET: z.string().optional(),
+  /**
+   * The rotation window's PREVIOUS secret (the PHASE-024 S-11 dual-secret
+   * class — deliveries signed with either the current or the previous
+   * secret pass while the provider-coordinated rotation lands).
+   */
+  PAYMENTS_WEBHOOK_SECRET_PREVIOUS: z.string().optional(),
 });
 
 export type Env = z.infer<typeof envSchema>;

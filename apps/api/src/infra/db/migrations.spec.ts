@@ -628,7 +628,15 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // 0162 constraint-re-expression precedent class); zero table delta
     // (the catalog stays 412); zero permission delta; the chain
     // 169 -> 170.]
-    expect(files.at(-1)?.tag).toBe("0170_payment_link_public_resolution");
+    // PHASE-056 (W-101 — T-06, the payment reconciliation; the in-flight
+    // addition law's own dated slot, the 0159/0170 precedent verbatim):
+    // 0171_payment_link_provider_ref_resolution — the pre-GUC
+    // provider-ref resolution (erp.payment_link_by_provider_ref: the
+    // inbound webhook's own resolver — (provider_id, provider_ref)
+    // resolves the tenant + the link, the provider's own objects being
+    // the only join key a callback carries); zero table delta (the
+    // catalog stays 412); zero permission delta; the chain 170 -> 171.]
+    expect(files.at(-1)?.tag).toBe("0171_payment_link_provider_ref_resolution");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {
