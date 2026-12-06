@@ -36,3 +36,30 @@ TWENTY-ONE standing zips 034_FINAL…054 verified untouched 21/21) + the tag
 the closure's last steps.
 
 NOT production approval — تسليم لا قبول.
+
+---
+
+# W-96 (step 2) — THE ARCHIVE + THE TAG (the closure's last step)
+
+**Delivered 2026-12-06** (the standing order honored: this step pushed at its
+own completion, on the closure head `dda187b`).
+
+## The archive — `ERP_PLATFORM_PHASE055.zip` (OA-07, the physical shape of 049…054)
+
+- **The git-tracked tree at the closure head `dda187b`** (6,170 tracked files
+  − the 21 standing zips = 6,149 members) + the **COMMIT_HASH file FIRST**
+  (the closure head's full hash
+  `dda187b96e0de14b0b28ca2cdeb7e88e55392970`) = **6,150 entries, zero
+  directory entries — FLAT, no zip comment**;
+- **THE ADDITIVE-ONLY LAW**: every member byte-verified against the git blob
+  at the closure head — **6,149 of 6,149 ALL BYTE-IDENTICAL, verified from
+  the zip side**;
+- **EXCLUDING every standing platform zip** (أرشفة الأرشيف ممنوعة — the zip
+  contains no other zip; **the TWENTY-ONE standing zips 034_FINAL…054
+  verified untouched 21/21** — every blob compared against its state at the
+  `phase/054` tag).
+
+## The tag
+
+`phase/055` — DELIVERY, never acceptance (the standing ruling), at this
+commit — the closure's final head.
