@@ -1,0 +1,837 @@
+
+ RUN  v3.2.7 /home/z/my-project/ERP_Sys_clone/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... 
+ok
+
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/my-project/ERP_Sys_clone/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-06 02:02:48.171 UTC [13499] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-06 02:02:48.171 UTC [13499] LOG:  listening on IPv6 address "::1", port 42845
+2026-12-06 02:02:48.171 UTC [13499] LOG:  listening on IPv4 address "127.0.0.1", port 42845
+
+2026-12-06 02:02:48.172 UTC [13499] LOG:  listening on Unix socket "/tmp/.s.PGSQL.42845"
+
+2026-12-06 02:02:48.173 UTC [13502] LOG:  database system was shut down at 2026-12-06 02:02:48 UTC
+
+2026-12-06 02:02:48.175 UTC [13499] LOG:  database system is ready to accept connections
+
+2026-12-06 02:02:53.839 UTC [13608] ERROR:  new row violates row-level security policy for table "analytic_dimension_definitions"
+2026-12-06 02:02:53.839 UTC [13608] STATEMENT:  INSERT INTO analytic_dimension_definitions
+	       (id, tenant_id, code, name, name_ar, kind, hot_slot, "values", status)
+	     VALUES (gen_random_uuid(), $1, 'rlsdept', 'RLS Dept', 'قسم الفصل', 'HOT', 'DEPARTMENT',
+	             $2::jsonb, 'ACTIVE') RETURNING id
+
+2026-12-06 02:02:53.847 UTC [13609] ERROR:  new row violates row-level security policy for table "cost_center_hierarchies"
+2026-12-06 02:02:53.847 UTC [13609] STATEMENT:  INSERT INTO cost_center_hierarchies (id, tenant_id, ancestor_id, descendant_id, depth)
+	     VALUES (gen_random_uuid(), $1, $2, $3, 1) RETURNING id
+
+2026-12-06 02:02:53.854 UTC [13610] ERROR:  new row violates row-level security policy for table "fx_revaluation_runs"
+2026-12-06 02:02:53.854 UTC [13610] STATEMENT:  INSERT INTO fx_revaluation_runs
+	       (id, tenant_id, run_no, run_date, fiscal_period_id, description, description_ar, created_by)
+	     VALUES (gen_random_uuid(), $1, 'FXR-2026-9001', '2026-08-31', $2, 'RLS run', 'دورة الفصل', NULL)
+	     RETURNING id
+
+2026-12-06 02:02:53.862 UTC [13611] ERROR:  new row violates row-level security policy for table "fx_revaluation_lines"
+2026-12-06 02:02:53.862 UTC [13611] STATEMENT:  INSERT INTO fx_revaluation_lines
+	       (id, tenant_id, run_id, account_id, currency_code, balance_base, rate, revalued_base,
+	        unrealized_base, unrealized_direction, hedge_offset_base)
+	     VALUES (gen_random_uuid(), $1, $2, $3, 'USD', 3750, 3.80000000, 3800, 50, 'DEBIT', 0)
+	     RETURNING id
+
+2026-12-06 02:02:53.869 UTC [13612] ERROR:  new row violates row-level security policy for table "fx_hedge_contracts"
+2026-12-06 02:02:53.869 UTC [13612] STATEMENT:  INSERT INTO fx_hedge_contracts
+	       (id, tenant_id, contract_no, currency_code, notional_amount, notional_base, rate,
+	        direction, start_date, maturity_date, counterparty, status)
+	     VALUES (gen_random_uuid(), $1, 'W65R-H1', 'USD', 10000, 37500, 3.75000000,
+	             'LONG', '2026-08-01', '2026-12-31', 'W65R Bank', 'ACTIVE') RETURNING id
+
+2026-12-06 02:02:53.876 UTC [13613] ERROR:  new row violates row-level security policy for table "partner_netting_documents"
+2026-12-06 02:02:53.876 UTC [13613] STATEMENT:  INSERT INTO partner_netting_documents
+	       (id, tenant_id, doc_no, partner_id, entry_date, fiscal_period_id, currency_code,
+	        exchange_rate, status, ar_applied, ap_applied, description, description_ar, created_by)
+	     VALUES (gen_random_uuid(), $1, 'NTG-2026-9001', $2, '2026-08-18', $3, 'SAR', 1,
+	             'DRAFT', 100, 100, 'RLS doc', 'مستند الفصل', NULL)
+	     RETURNING id
+
+2026-12-06 02:02:53.884 UTC [13614] ERROR:  new row violates row-level security policy for table "partner_netting_applications"
+2026-12-06 02:02:53.884 UTC [13614] STATEMENT:  INSERT INTO partner_netting_applications
+	       (id, tenant_id, netting_doc_id, side, source_type, source_id, applied_amount,
+	        applied_base, exchange_rate, pair_key)
+	     VALUES (gen_random_uuid(), $1, $2, 'AR', 'sales_invoice', gen_random_uuid(), 100, 100, 1,
+	             gen_random_uuid())
+	     RETURNING id
+
+2026-12-06 02:02:53.891 UTC [13615] ERROR:  new row violates row-level security policy for table "intercompany_vouchers"
+2026-12-06 02:02:53.891 UTC [13615] STATEMENT:  INSERT INTO intercompany_vouchers
+	       (id, tenant_id, voucher_no, counterparty_tenant_id, correlation_key, entry_date,
+	        fiscal_period_id, currency_code, exchange_rate, amount, amount_base, status)
+	     VALUES (gen_random_uuid(), $1, 'ICV-2026-9001', $2, $3, '2026-08-20', $4, 'SAR', 1,
+	             500, 500, 'DRAFT')
+	     RETURNING id
+
+2026-12-06 02:02:53.898 UTC [13616] ERROR:  new row violates row-level security policy for table "intercompany_voucher_legs"
+2026-12-06 02:02:53.898 UTC [13616] STATEMENT:  INSERT INTO intercompany_voucher_legs
+	       (id, tenant_id, correlation_key, voucher_id, role, side, amount, amount_base,
+	        direction, status)
+	     VALUES (gen_random_uuid(), $1, $2, $3, 'ISSUER', 'IC_AP', 500, 500, 'CREDIT', 'PENDING')
+	     RETURNING id
+
+2026-12-06 02:02:53.905 UTC [13617] ERROR:  new row violates row-level security policy for table "bank_guarantees"
+2026-12-06 02:02:53.905 UTC [13617] STATEMENT:  INSERT INTO bank_guarantees
+	       (id, tenant_id, guarantee_no, kind, beneficiary, issuer_bank, issue_date, expiry_date,
+	        currency_code, exchange_rate, amount, margin_amount, status, created_by)
+	     VALUES (gen_random_uuid(), $1, 'BG-W65R-1', 'PERFORMANCE', 'W65R Beneficiary', 'W65R Bank',
+	             '2026-08-01', '2027-08-01', 'SAR', 1, 250000, 25000, 'ACTIVE', NULL)
+	     RETURNING id
+
+2026-12-06 02:02:53.912 UTC [13618] ERROR:  new row violates row-level security policy for table "vault_registers"
+2026-12-06 02:02:53.912 UTC [13618] STATEMENT:  INSERT INTO vault_registers
+	       (id, tenant_id, code, name, name_ar, location, custodian_employee_id, status)
+	     VALUES (gen_random_uuid(), $1, 'W65R-V', 'RLS Vault', 'خزنة الفصل', 'HQ', NULL, 'ACTIVE')
+	     RETURNING id
+
+2026-12-06 02:02:53.919 UTC [13619] ERROR:  new row violates row-level security policy for table "vault_transactions"
+2026-12-06 02:02:53.919 UTC [13619] STATEMENT:  INSERT INTO vault_transactions
+	       (id, tenant_id, vault_id, direction, amount, currency_code, exchange_rate, base_amount,
+	        value_date, source_type, source_id)
+	     VALUES (gen_random_uuid(), $1, $2, 'IN', 100, 'SAR', 1, 100, '2026-08-01', 'rls_probe',
+	             gen_random_uuid())
+	     RETURNING id
+
+2026-12-06 02:02:53.926 UTC [13620] ERROR:  new row violates row-level security policy for table "custody_documents"
+2026-12-06 02:02:53.926 UTC [13620] STATEMENT:  INSERT INTO custody_documents
+	       (id, tenant_id, doc_no, employee_id, custody_kind, issued_date, currency_code,
+	        exchange_rate, amount, settled_amount, status)
+	     VALUES (gen_random_uuid(), $1, 'CUST-W65R-1', $2, 'CUSTODY', '2026-08-01', 'SAR', 1, 500, 0,
+	             'OPEN')
+	     RETURNING id
+
+2026-12-06 02:02:53.934 UTC [13621] ERROR:  new row violates row-level security policy for table "cash_flow_forecasts"
+2026-12-06 02:02:53.934 UTC [13621] STATEMENT:  INSERT INTO cash_flow_forecasts
+	       (id, tenant_id, name, name_ar, as_of, horizon_end, base_currency, status)
+	     VALUES (gen_random_uuid(), $1, 'RLS forecast', 'توقع الفصل', '2026-08-01', '2026-08-31',
+	             'SAR', 'DRAFT')
+	     RETURNING id
+
+2026-12-06 02:02:53.942 UTC [13622] ERROR:  new row violates row-level security policy for table "cash_flow_forecast_lines"
+2026-12-06 02:02:53.942 UTC [13622] STATEMENT:  INSERT INTO cash_flow_forecast_lines
+	       (id, tenant_id, forecast_id, bucket_date, source_kind, source_ref, direction, amount,
+	        currency_code, exchange_rate, base_amount)
+	     VALUES (gen_random_uuid(), $1, $2, '2026-08-20', 'MANUAL', 'rls', 'INFLOW', 100, 'SAR', 1, 100)
+	     RETURNING id
+
+2026-12-06 02:02:53.949 UTC [13623] ERROR:  new row violates row-level security policy for table "split_payment_allocments"
+2026-12-06 02:02:53.949 UTC [13623] STATEMENT:  INSERT INTO split_payment_allocments
+	       (id, tenant_id, source_type, source_id, tender, cash_account_id, amount, currency_code,
+	        exchange_rate, base_amount, reference)
+	     VALUES (gen_random_uuid(), $1, 'sales_invoice', gen_random_uuid(), 'CARD', $2, 100, 'SAR',
+	             1, 100, 'W65R-1')
+	     RETURNING id
+
+2026-12-06 02:02:53.956 UTC [13624] ERROR:  new row violates row-level security policy for table "travel_requests"
+2026-12-06 02:02:53.956 UTC [13624] STATEMENT:  INSERT INTO travel_requests
+	       (id, tenant_id, request_no, employee_id, destination, destination_country, purpose,
+	        departure_date, return_date, estimated_amount, estimated_currency, status)
+	     VALUES (gen_random_uuid(), $1, 'TRV-W65R-1', $2, 'Riyadh', 'SA', 'RLS visit', '2026-09-01',
+	             '2026-09-05', 500, 'SAR', 'DRAFT')
+	     RETURNING id
+
+2026-12-06 02:02:53.963 UTC [13625] ERROR:  new row violates row-level security policy for table "per_diem_policies"
+2026-12-06 02:02:53.963 UTC [13625] STATEMENT:  INSERT INTO per_diem_policies
+	       (id, tenant_id, destination_country, grade, daily_rate, currency_code, effective_from,
+	        source_document)
+	     VALUES (gen_random_uuid(), $1, 'SA', 'A', 100, 'SAR', '2026-01-01', 'W65R policy source')
+	     RETURNING id
+
+2026-12-06 02:02:53.969 UTC [13626] ERROR:  new row violates row-level security policy for table "mileage_rates"
+2026-12-06 02:02:53.969 UTC [13626] STATEMENT:  INSERT INTO mileage_rates
+	       (id, tenant_id, rate_per_km, currency_code, effective_from, vehicle_kind, source_document)
+	     VALUES (gen_random_uuid(), $1, 2, 'SAR', '2026-01-01', 'CAR', 'W65R mileage source')
+	     RETURNING id
+
+2026-12-06 02:02:53.977 UTC [13627] ERROR:  new row violates row-level security policy for table "corporate_cards"
+2026-12-06 02:02:53.977 UTC [13627] STATEMENT:  INSERT INTO corporate_cards
+	       (id, tenant_id, card_no_masked, holder_employee_id, issuer_bank, limit_amount,
+	        currency_code, cash_account_id, status)
+	     VALUES (gen_random_uuid(), $1, 'XXXX1234', $2, 'W65R Bank', 10000, 'SAR', $3, 'ACTIVE')
+	     RETURNING id
+
+2026-12-06 02:02:53.984 UTC [13628] ERROR:  new row violates row-level security policy for table "accounting_books"
+2026-12-06 02:02:53.984 UTC [13628] STATEMENT:  INSERT INTO accounting_books
+	       (id, tenant_id, code, name, name_ar, is_default, status)
+	     VALUES (gen_random_uuid(), $1, 'IFRS', 'RLS IFRS book', 'دفتر الفصل', true, 'ACTIVE')
+	     RETURNING id
+
+2026-12-06 02:02:53.992 UTC [13629] ERROR:  new row violates row-level security policy for table "ic_trade_links"
+2026-12-06 02:02:53.992 UTC [13629] STATEMENT:  INSERT INTO ic_trade_links
+	       (id, tenant_id, correlation_key, side, counterparty_tenant_id, so_id, po_id, quantity,
+	        price, currency_code, status)
+	     VALUES (gen_random_uuid(), $1, gen_random_uuid(), 'SELLING', $2, $3, NULL, 10, 100, 'SAR',
+	             'PROPOSED')
+	     RETURNING id
+
+2026-12-06 02:02:53.999 UTC [13630] ERROR:  new row violates row-level security policy for table "custody_settlements"
+2026-12-06 02:02:53.999 UTC [13630] STATEMENT:  INSERT INTO custody_settlements
+	       (id, tenant_id, custody_id, source_type, source_id, applied_amount)
+	     VALUES (gen_random_uuid(), $1, $2, 'expense', gen_random_uuid(), 100)
+	     RETURNING id
+
+2026-12-06 02:02:54.006 UTC [13631] ERROR:  new row violates row-level security policy for table "card_charge_splits"
+2026-12-06 02:02:54.006 UTC [13631] STATEMENT:  INSERT INTO card_charge_splits
+	       (id, tenant_id, statement_line_id, card_id, business_amount, personal_amount,
+	        currency_code, exchange_rate, business_base_amount, personal_base_amount,
+	        expense_claim_id)
+	     VALUES (gen_random_uuid(), $1, $2, $3, 60, 40, 'SAR', 1, 60, 40, $4)
+	     RETURNING id
+
+2026-12-06 02:02:54.013 UTC [13632] ERROR:  new row violates row-level security policy for table "closing_checklists"
+2026-12-06 02:02:54.013 UTC [13632] STATEMENT:  INSERT INTO closing_checklists (id, tenant_id, fiscal_period_id, status)
+	     VALUES (gen_random_uuid(), $1, $2, 'OPEN') RETURNING id
+
+2026-12-06 02:02:54.019 UTC [13633] ERROR:  new row violates row-level security policy for table "closing_checklist_items"
+2026-12-06 02:02:54.019 UTC [13633] STATEMENT:  INSERT INTO closing_checklist_items
+	       (id, tenant_id, checklist_id, position, item_kind, title, title_ar, is_blocking, status)
+	     VALUES (gen_random_uuid(), $1, $2, 1, 'REVIEW', 'RLS review', 'مراجعة الفصل', true,
+	             'PENDING')
+	     RETURNING id
+
+2026-12-06 02:02:54.078 UTC [13636] ERROR:  permission denied for table analytic_dimension_definitions
+2026-12-06 02:02:54.078 UTC [13636] STATEMENT:  WITH deleted AS (DELETE FROM analytic_dimension_definitions WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-06 02:02:54.093 UTC [13638] ERROR:  permission denied for table fx_revaluation_runs
+2026-12-06 02:02:54.093 UTC [13638] STATEMENT:  WITH deleted AS (DELETE FROM fx_revaluation_runs WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-06 02:02:54.100 UTC [13639] ERROR:  permission denied for table fx_revaluation_lines
+2026-12-06 02:02:54.100 UTC [13639] STATEMENT:  WITH deleted AS (DELETE FROM fx_revaluation_lines WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-06 02:02:54.109 UTC [13640] ERROR:  permission denied for table fx_hedge_contracts
+2026-12-06 02:02:54.109 UTC [13640] STATEMENT:  WITH deleted AS (DELETE FROM fx_hedge_contracts WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-06 02:02:54.117 UTC [13641] ERROR:  permission denied for table partner_netting_documents
+2026-12-06 02:02:54.117 UTC [13641] STATEMENT:  WITH deleted AS (DELETE FROM partner_netting_documents WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-06 02:02:54.125 UTC [13642] ERROR:  permission denied for table partner_netting_applications
+2026-12-06 02:02:54.125 UTC [13642] STATEMENT:  WITH deleted AS (DELETE FROM partner_netting_applications WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-06 02:02:54.132 UTC [13643] ERROR:  permission denied for table intercompany_vouchers
+2026-12-06 02:02:54.132 UTC [13643] STATEMENT:  WITH deleted AS (DELETE FROM intercompany_vouchers WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-06 02:02:54.140 UTC [13644] ERROR:  permission denied for table intercompany_voucher_legs
+2026-12-06 02:02:54.140 UTC [13644] STATEMENT:  WITH deleted AS (DELETE FROM intercompany_voucher_legs WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-06 02:02:54.148 UTC [13645] ERROR:  permission denied for table bank_guarantees
+2026-12-06 02:02:54.148 UTC [13645] STATEMENT:  WITH deleted AS (DELETE FROM bank_guarantees WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-06 02:02:54.155 UTC [13646] ERROR:  permission denied for table vault_registers
+2026-12-06 02:02:54.155 UTC [13646] STATEMENT:  WITH deleted AS (DELETE FROM vault_registers WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-06 02:02:54.163 UTC [13647] ERROR:  permission denied for table vault_transactions
+2026-12-06 02:02:54.163 UTC [13647] STATEMENT:  WITH deleted AS (DELETE FROM vault_transactions WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-06 02:02:54.170 UTC [13648] ERROR:  permission denied for table custody_documents
+2026-12-06 02:02:54.170 UTC [13648] STATEMENT:  WITH deleted AS (DELETE FROM custody_documents WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-06 02:02:54.191 UTC [13651] ERROR:  permission denied for table split_payment_allocments
+2026-12-06 02:02:54.191 UTC [13651] STATEMENT:  WITH deleted AS (DELETE FROM split_payment_allocments WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-06 02:02:54.199 UTC [13652] ERROR:  permission denied for table travel_requests
+2026-12-06 02:02:54.199 UTC [13652] STATEMENT:  WITH deleted AS (DELETE FROM travel_requests WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-06 02:02:54.207 UTC [13653] ERROR:  permission denied for table per_diem_policies
+2026-12-06 02:02:54.207 UTC [13653] STATEMENT:  WITH deleted AS (DELETE FROM per_diem_policies WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-06 02:02:54.213 UTC [13654] ERROR:  permission denied for table mileage_rates
+2026-12-06 02:02:54.213 UTC [13654] STATEMENT:  WITH deleted AS (DELETE FROM mileage_rates WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-06 02:02:54.221 UTC [13655] ERROR:  permission denied for table corporate_cards
+2026-12-06 02:02:54.221 UTC [13655] STATEMENT:  WITH deleted AS (DELETE FROM corporate_cards WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-06 02:02:54.228 UTC [13656] ERROR:  permission denied for table accounting_books
+2026-12-06 02:02:54.228 UTC [13656] STATEMENT:  WITH deleted AS (DELETE FROM accounting_books WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-06 02:02:54.235 UTC [13657] ERROR:  permission denied for table ic_trade_links
+2026-12-06 02:02:54.235 UTC [13657] STATEMENT:  WITH deleted AS (DELETE FROM ic_trade_links WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-06 02:02:54.243 UTC [13658] ERROR:  permission denied for table custody_settlements
+2026-12-06 02:02:54.243 UTC [13658] STATEMENT:  WITH deleted AS (DELETE FROM custody_settlements WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-06 02:02:54.250 UTC [13659] ERROR:  permission denied for table card_charge_splits
+2026-12-06 02:02:54.250 UTC [13659] STATEMENT:  WITH deleted AS (DELETE FROM card_charge_splits WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-06 02:02:54.257 UTC [13660] ERROR:  permission denied for table closing_checklists
+2026-12-06 02:02:54.257 UTC [13660] STATEMENT:  WITH deleted AS (DELETE FROM closing_checklists WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-06 02:02:54.263 UTC [13661] ERROR:  permission denied for table closing_checklist_items
+2026-12-06 02:02:54.263 UTC [13661] STATEMENT:  WITH deleted AS (DELETE FROM closing_checklist_items WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-06 02:02:54.355 UTC [13664] ERROR:  insert or update on table "fx_revaluation_lines" violates foreign key constraint "fk_fx_revaluation_lines_run"
+2026-12-06 02:02:54.355 UTC [13664] DETAIL:  Key (run_id, tenant_id)=(8d91ca35-34b3-46a0-b5f1-517f0ed1fa00, 53535365-5365-4565-8565-535353645373) is not present in table "fx_revaluation_runs".
+2026-12-06 02:02:54.355 UTC [13664] STATEMENT:  INSERT INTO fx_revaluation_lines
+	           (id, tenant_id, run_id, account_id, currency_code, balance_base, rate, revalued_base,
+	            unrealized_base, unrealized_direction, hedge_offset_base)
+	         VALUES (gen_random_uuid(), $1, $2, $3, 'USD', 3750, 3.80000000, 3800, 50, 'DEBIT', 0)
+
+2026-12-06 02:02:54.400 UTC [13665] ERROR:  new row violates row-level security policy for table "intercompany_voucher_legs"
+2026-12-06 02:02:54.400 UTC [13665] STATEMENT:  INSERT INTO intercompany_voucher_legs
+	         (id, tenant_id, correlation_key, voucher_id, role, side, amount, amount_base,
+	          direction, status)
+	       VALUES (gen_random_uuid(), $1, $2, $3, 'COUNTERPARTY', 'IC_AR', 500, 500, 'DEBIT', 'PENDING')
+
+ ✓ src/__db__/accounting/depth-rls.db.spec.ts (11 tests) 992ms
+2026-12-06 02:02:55.742 UTC [13671] ERROR:  new row for relation "fx_revaluation_lines" violates check constraint "ck_fx_revaluation_lines_magnitude"
+2026-12-06 02:02:55.742 UTC [13671] DETAIL:  Failing row contains (01a24917-077b-7000-94a0-a0f95b89df8e, 53535365-5365-4565-8565-535353645365, 2026-12-06 02:02:55.736021+00, 2026-12-06 02:02:55.736021+00, 1, 01a24917-077a-7002-aca0-f79ab7cbcc84, 01a24917-0601-7001-bc71-d3d7dd87f929, USD, -3750.0000, 3.80000000, -3800.0000, 0.0000, CREDIT, 0.0000).
+2026-12-06 02:02:55.742 UTC [13671] STATEMENT:  UPDATE fx_revaluation_lines SET unrealized_base = '0.00004' WHERE id = $1
+
+ ✓ src/__db__/accounting/depth-goldens.db.spec.ts (6 tests) 722ms
+2026-12-06 02:02:55.976 UTC [13677] ERROR:  new row for relation "analytic_dimension_definitions" violates check constraint "ck_analytic_dimension_definitions_hot_slot"
+2026-12-06 02:02:55.976 UTC [13677] DETAIL:  Failing row contains (58dc5391-3da8-4542-965a-2eb6579075f3, 53535353-5353-4353-8353-535353535353, 2026-12-06 02:02:55.97637+00, 2026-12-06 02:02:55.97637+00, 1, 53535353-0000-4000-8000-00000000d001, null, bag_with_slot, Dimension, بُعد, BAG, DEPARTMENT, [], ACTIVE).
+2026-12-06 02:02:55.976 UTC [13677] STATEMENT:  INSERT INTO analytic_dimension_definitions
+	         (id, tenant_id, code, name, name_ar, kind, hot_slot, values, status, created_by)
+	       VALUES (gen_random_uuid(), $1, $2, $3, 'بُعد', $4, $5, $6::jsonb, $7, $8)
+
+2026-12-06 02:02:55.978 UTC [13677] ERROR:  new row for relation "analytic_dimension_definitions" violates check constraint "ck_analytic_dimension_definitions_hot_slot"
+2026-12-06 02:02:55.978 UTC [13677] DETAIL:  Failing row contains (6da56ec7-c50e-4752-a784-30fa399690e5, 53535353-5353-4353-8353-535353535353, 2026-12-06 02:02:55.977819+00, 2026-12-06 02:02:55.977819+00, 1, 53535353-0000-4000-8000-00000000d001, null, hot_no_slot, Dimension, بُعد, HOT, null, [], ACTIVE).
+2026-12-06 02:02:55.978 UTC [13677] STATEMENT:  INSERT INTO analytic_dimension_definitions
+	         (id, tenant_id, code, name, name_ar, kind, hot_slot, values, status, created_by)
+	       VALUES (gen_random_uuid(), $1, $2, $3, 'بُعد', $4, $5, $6::jsonb, $7, $8)
+
+2026-12-06 02:02:55.978 UTC [13677] ERROR:  new row for relation "analytic_dimension_definitions" violates check constraint "ck_analytic_dimension_definitions_employee_slot_values"
+2026-12-06 02:02:55.978 UTC [13677] DETAIL:  Failing row contains (26931beb-e0d2-4d40-83c8-056337de9923, 53535353-5353-4353-8353-535353535353, 2026-12-06 02:02:55.978663+00, 2026-12-06 02:02:55.978663+00, 1, 53535353-0000-4000-8000-00000000d001, null, employee, Dimension, بُعد, HOT, EMPLOYEE, [{"code": "e1", "name": "Not the registry"}], ACTIVE).
+2026-12-06 02:02:55.978 UTC [13677] STATEMENT:  INSERT INTO analytic_dimension_definitions
+	         (id, tenant_id, code, name, name_ar, kind, hot_slot, values, status, created_by)
+	       VALUES (gen_random_uuid(), $1, $2, $3, 'بُعد', $4, $5, $6::jsonb, $7, $8)
+
+2026-12-06 02:02:55.979 UTC [13677] ERROR:  new row for relation "analytic_dimension_definitions" violates check constraint "ck_analytic_dimension_definitions_hot_slot"
+2026-12-06 02:02:55.979 UTC [13677] DETAIL:  Failing row contains (7a537466-ef16-4010-bc20-52bbf387926a, 53535353-5353-4353-8353-535353535353, 2026-12-06 02:02:55.979316+00, 2026-12-06 02:02:55.979316+00, 1, 53535353-0000-4000-8000-00000000d001, null, weird_kind, Dimension, بُعد, WARM, null, [], ACTIVE).
+2026-12-06 02:02:55.979 UTC [13677] STATEMENT:  INSERT INTO analytic_dimension_definitions
+	         (id, tenant_id, code, name, name_ar, kind, hot_slot, values, status, created_by)
+	       VALUES (gen_random_uuid(), $1, $2, $3, 'بُعد', $4, $5, $6::jsonb, $7, $8)
+
+2026-12-06 02:02:55.979 UTC [13677] ERROR:  new row for relation "analytic_dimension_definitions" violates check constraint "ck_analytic_dimension_definitions_code_shape"
+2026-12-06 02:02:55.979 UTC [13677] DETAIL:  Failing row contains (89d95fef-1a5d-4011-aded-462b15e85952, 53535353-5353-4353-8353-535353535353, 2026-12-06 02:02:55.979883+00, 2026-12-06 02:02:55.979883+00, 1, 53535353-0000-4000-8000-00000000d001, null, Bad Code!, Dimension, بُعد, BAG, null, [], ACTIVE).
+2026-12-06 02:02:55.979 UTC [13677] STATEMENT:  INSERT INTO analytic_dimension_definitions
+	         (id, tenant_id, code, name, name_ar, kind, hot_slot, values, status, created_by)
+	       VALUES (gen_random_uuid(), $1, $2, $3, 'بُعد', $4, $5, $6::jsonb, $7, $8)
+
+2026-12-06 02:02:55.980 UTC [13677] ERROR:  duplicate key value violates unique constraint "uq_analytic_dimension_definitions_tenant_code"
+2026-12-06 02:02:55.980 UTC [13677] DETAIL:  Key (tenant_id, code)=(53535353-5353-4353-8353-535353535353, dup_check) already exists.
+2026-12-06 02:02:55.980 UTC [13677] STATEMENT:  INSERT INTO analytic_dimension_definitions
+	         (id, tenant_id, code, name, name_ar, kind, hot_slot, values, status, created_by)
+	       VALUES (gen_random_uuid(), $1, $2, $3, 'بُعد', $4, $5, $6::jsonb, $7, $8)
+
+2026-12-06 02:02:55.981 UTC [13677] ERROR:  new row for relation "analytic_dimension_definitions" violates check constraint "ck_analytic_dimension_definitions_values_shape"
+2026-12-06 02:02:55.981 UTC [13677] DETAIL:  Failing row contains (fa0659b3-c299-4d06-9214-ad155dbd3d8c, 53535353-5353-4353-8353-535353535353, 2026-12-06 02:02:55.981482+00, 2026-12-06 02:02:55.981482+00, 1, 53535353-0000-4000-8000-00000000d001, null, bad_values, Dimension, بُعد, BAG, null, {"not": "array"}, ACTIVE).
+2026-12-06 02:02:55.981 UTC [13677] STATEMENT:  INSERT INTO analytic_dimension_definitions
+	         (id, tenant_id, code, name, name_ar, kind, hot_slot, values, status, created_by)
+	       VALUES (gen_random_uuid(), $1, $2, $3, 'بُعد', $4, $5, $6::jsonb, $7, $8)
+
+2026-12-06 02:02:55.982 UTC [13677] ERROR:  new row for relation "journal_lines" violates check constraint "ck_journal_lines_dimensions_shape"
+2026-12-06 02:02:55.982 UTC [13677] DETAIL:  Failing row contains (02fa2345-4e0e-4735-ad38-ca4de1e31316, 53535353-5353-4353-8353-535353535353, 2026-12-06 02:02:55.982722+00, 2026-12-06 02:02:55.982722+00, 1, 4c792031-ade1-4e69-a3be-382734860a67, 1, dad512bc-5eca-411a-bbe9-bbcd5ddb07b0, DEBIT, 50.0000, 50.0000, null, null, null, null, null, null, null, null, null, null, null, [1, 2]).
+2026-12-06 02:02:55.982 UTC [13677] STATEMENT:  INSERT INTO journal_lines (id, tenant_id, journal_entry_id, line_no, account_id, direction, amount, base_amount, department_id, dimensions)
+	       VALUES (gen_random_uuid(), $1, $2, 1, $3, 'DEBIT', 50.0000, 50.0000, $4, $5::jsonb),
+	              (gen_random_uuid(), $1, $2, 2, $3, 'CREDIT', 50.0000, 50.0000, $4, $5::jsonb)
+
+2026-12-06 02:02:55.984 UTC [13677] ERROR:  new row for relation "accounts" violates check constraint "ck_accounts_required_dimensions_shape"
+2026-12-06 02:02:55.984 UTC [13677] DETAIL:  Failing row contains (dad512bc-5eca-411a-bbe9-bbcd5ddb07b0, 53535353-5353-4353-8353-535353535353, 2026-12-06 02:02:55.966444+00, 2026-12-06 02:02:55.966444+00, 1, 1001, Cash bank, النقد, ASSET, null, t, null, ACTIVE, "department").
+2026-12-06 02:02:55.984 UTC [13677] STATEMENT:  UPDATE accounts SET required_dimensions = '"department"'::jsonb WHERE tenant_id = $1
+
+2026-12-06 02:02:55.987 UTC [13677] ERROR:  new row for relation "cost_center_hierarchies" violates check constraint "ck_cost_center_hierarchies_depth"
+2026-12-06 02:02:55.987 UTC [13677] DETAIL:  Failing row contains (eefe8e2a-83b9-40a4-923f-365b5180e77d, 53535353-5353-4353-8353-535353535353, 2026-12-06 02:02:55.98696+00, 2026-12-06 02:02:55.98696+00, 1, 6f49ca7a-2f22-49a1-a52f-8ea7d8b2776c, dad512bc-5eca-411a-bbe9-bbcd5ddb07b0, 0).
+2026-12-06 02:02:55.987 UTC [13677] STATEMENT:  INSERT INTO cost_center_hierarchies (id, tenant_id, ancestor_id, descendant_id, depth)
+	       VALUES (gen_random_uuid(), $1, $2, $3, $4)
+
+2026-12-06 02:02:55.987 UTC [13677] ERROR:  new row for relation "cost_center_hierarchies" violates check constraint "ck_cost_center_hierarchies_depth"
+2026-12-06 02:02:55.987 UTC [13677] DETAIL:  Failing row contains (b8c5fc46-1bf6-4de4-b19e-b562e6fd9c20, 53535353-5353-4353-8353-535353535353, 2026-12-06 02:02:55.987681+00, 2026-12-06 02:02:55.987681+00, 1, 6f49ca7a-2f22-49a1-a52f-8ea7d8b2776c, 6f49ca7a-2f22-49a1-a52f-8ea7d8b2776c, -1).
+2026-12-06 02:02:55.987 UTC [13677] STATEMENT:  INSERT INTO cost_center_hierarchies (id, tenant_id, ancestor_id, descendant_id, depth)
+	       VALUES (gen_random_uuid(), $1, $2, $3, $4)
+
+2026-12-06 02:02:55.988 UTC [13677] ERROR:  duplicate key value violates unique constraint "uq_cost_center_hierarchies_pair"
+2026-12-06 02:02:55.988 UTC [13677] DETAIL:  Key (tenant_id, ancestor_id, descendant_id)=(53535353-5353-4353-8353-535353535353, 6f49ca7a-2f22-49a1-a52f-8ea7d8b2776c, 6f49ca7a-2f22-49a1-a52f-8ea7d8b2776c) already exists.
+2026-12-06 02:02:55.988 UTC [13677] STATEMENT:  INSERT INTO cost_center_hierarchies (id, tenant_id, ancestor_id, descendant_id, depth)
+	       VALUES (gen_random_uuid(), $1, $2, $3, $4)
+
+2026-12-06 02:02:55.988 UTC [13677] ERROR:  insert or update on table "cost_center_hierarchies" violates foreign key constraint "fk_cost_center_hierarchies_descendant"
+2026-12-06 02:02:55.988 UTC [13677] DETAIL:  Key (descendant_id, tenant_id)=(00000000-0000-4000-8000-0000000000ff, 53535353-5353-4353-8353-535353535353) is not present in table "cost_centers".
+2026-12-06 02:02:55.988 UTC [13677] STATEMENT:  INSERT INTO cost_center_hierarchies (id, tenant_id, ancestor_id, descendant_id, depth)
+	       VALUES (gen_random_uuid(), $1, $2, $3, $4)
+
+2026-12-06 02:02:55.990 UTC [13677] ERROR:  duplicate key value violates unique constraint "uq_fx_revaluation_runs_tenant_period_live"
+2026-12-06 02:02:55.990 UTC [13677] DETAIL:  Key (tenant_id, fiscal_period_id)=(53535353-5353-4353-8353-535353535353, 67bae8e5-40b0-4022-9649-27033b5ad433) already exists.
+2026-12-06 02:02:55.990 UTC [13677] STATEMENT:  INSERT INTO fx_revaluation_runs
+	         (id, tenant_id, run_no, run_date, fiscal_period_id, reversal_period_id, status,
+	          journal_entry_id, reversal_entry_id, created_by)
+	       VALUES (gen_random_uuid(), $1, $2, '2026-12-31', $3, $4, $5, $6, $7, $8)
+	       RETURNING id
+
+2026-12-06 02:02:55.991 UTC [13677] ERROR:  new row for relation "fx_revaluation_runs" violates check constraint "ck_fx_revaluation_runs_posted_shape"
+2026-12-06 02:02:55.991 UTC [13677] DETAIL:  Failing row contains (004ab0e3-b87c-48b3-9bad-21810eef476d, 53535353-5353-4353-8353-535353535353, 2026-12-06 02:02:55.991181+00, 2026-12-06 02:02:55.991181+00, 1, 53535353-0000-4000-8000-00000000d001, null, FXR-0003, 2026-12-31, 67bae8e5-40b0-4022-9649-27033b5ad433, null, POSTED, null, null, null, null).
+2026-12-06 02:02:55.991 UTC [13677] STATEMENT:  INSERT INTO fx_revaluation_runs
+	         (id, tenant_id, run_no, run_date, fiscal_period_id, reversal_period_id, status,
+	          journal_entry_id, reversal_entry_id, created_by)
+	       VALUES (gen_random_uuid(), $1, $2, '2026-12-31', $3, $4, $5, $6, $7, $8)
+	       RETURNING id
+
+2026-12-06 02:02:55.991 UTC [13677] ERROR:  new row for relation "fx_revaluation_runs" violates check constraint "ck_fx_revaluation_runs_status"
+2026-12-06 02:02:55.991 UTC [13677] DETAIL:  Failing row contains (a215f789-1c13-4fb1-bf74-fee200ee81c1, 53535353-5353-4353-8353-535353535353, 2026-12-06 02:02:55.991723+00, 2026-12-06 02:02:55.991723+00, 1, 53535353-0000-4000-8000-00000000d001, null, FXR-0004, 2026-12-31, 67bae8e5-40b0-4022-9649-27033b5ad433, null, APPROVED_TWICE, null, null, null, null).
+2026-12-06 02:02:55.991 UTC [13677] STATEMENT:  INSERT INTO fx_revaluation_runs
+	         (id, tenant_id, run_no, run_date, fiscal_period_id, reversal_period_id, status,
+	          journal_entry_id, reversal_entry_id, created_by)
+	       VALUES (gen_random_uuid(), $1, $2, '2026-12-31', $3, $4, $5, $6, $7, $8)
+	       RETURNING id
+
+2026-12-06 02:02:55.994 UTC [13677] ERROR:  new row for relation "fx_revaluation_lines" violates check constraint "ck_fx_revaluation_lines_direction"
+2026-12-06 02:02:55.994 UTC [13677] DETAIL:  Failing row contains (0fae27d5-db8e-443b-81ce-74fd54dc16b6, 53535353-5353-4353-8353-535353535353, 2026-12-06 02:02:55.993964+00, 2026-12-06 02:02:55.993964+00, 1, b92338d8-ec4e-4a6e-96d7-a19e77730f43, dad512bc-5eca-411a-bbe9-bbcd5ddb07b0, USD, 3750.0000, 3.75000000, 3800.0000, 50.0000, UP, 0.0000).
+2026-12-06 02:02:55.994 UTC [13677] STATEMENT:  INSERT INTO fx_revaluation_lines
+	           (id, tenant_id, run_id, account_id, currency_code, balance_base, rate, revalued_base,
+	            unrealized_base, unrealized_direction, hedge_offset_base)
+	         VALUES (gen_random_uuid(), $1, $2, $3, 'USD', '3750.0000', '3.7500', '3800.0000', $4, $5, '0.0000')
+
+2026-12-06 02:02:55.994 UTC [13677] ERROR:  new row for relation "fx_revaluation_lines" violates check constraint "ck_fx_revaluation_lines_magnitude"
+2026-12-06 02:02:55.994 UTC [13677] DETAIL:  Failing row contains (342b3c1f-3dc6-4fa3-86c2-36b6d767ab2f, 53535353-5353-4353-8353-535353535353, 2026-12-06 02:02:55.994454+00, 2026-12-06 02:02:55.994454+00, 1, b92338d8-ec4e-4a6e-96d7-a19e77730f43, dad512bc-5eca-411a-bbe9-bbcd5ddb07b0, USD, 3750.0000, 3.75000000, 3800.0000, 0.0000, CREDIT, 0.0000).
+2026-12-06 02:02:55.994 UTC [13677] STATEMENT:  INSERT INTO fx_revaluation_lines
+	           (id, tenant_id, run_id, account_id, currency_code, balance_base, rate, revalued_base,
+	            unrealized_base, unrealized_direction, hedge_offset_base)
+	         VALUES (gen_random_uuid(), $1, $2, $3, 'USD', '3750.0000', '3.7500', '3800.0000', $4, $5, '0.0000')
+
+2026-12-06 02:02:55.995 UTC [13677] ERROR:  duplicate key value violates unique constraint "uq_fx_revaluation_lines_run_account_currency"
+2026-12-06 02:02:55.995 UTC [13677] DETAIL:  Key (tenant_id, run_id, account_id, currency_code)=(53535353-5353-4353-8353-535353535353, b92338d8-ec4e-4a6e-96d7-a19e77730f43, dad512bc-5eca-411a-bbe9-bbcd5ddb07b0, USD) already exists.
+2026-12-06 02:02:55.995 UTC [13677] STATEMENT:  INSERT INTO fx_revaluation_lines
+	           (id, tenant_id, run_id, account_id, currency_code, balance_base, rate, revalued_base,
+	            unrealized_base, unrealized_direction, hedge_offset_base)
+	         VALUES (gen_random_uuid(), $1, $2, $3, 'USD', '3750.0000', '3.7500', '3800.0000', $4, $5, '0.0000')
+
+2026-12-06 02:02:55.997 UTC [13677] ERROR:  new row for relation "fx_hedge_contracts" violates check constraint "ck_fx_hedge_contracts_settled_shape"
+2026-12-06 02:02:55.997 UTC [13677] DETAIL:  Failing row contains (bbfbc574-f318-4c37-a5a1-18d626379c2e, 53535353-5353-4353-8353-535353535353, 2026-12-06 02:02:55.997013+00, 2026-12-06 02:02:55.997013+00, 1, 53535353-0000-4000-8000-00000000d001, null, HEDGE-esdsnz5t, USD, 10000.0000, 37500.0000, 3.75000000, LONG, 2026-06-01, 2027-06-01, null, ACTIVE, a16f774d-3cb5-4203-9e2a-689909d6bdfd, null).
+2026-12-06 02:02:55.997 UTC [13677] STATEMENT:  INSERT INTO fx_hedge_contracts
+	           (id, tenant_id, contract_no, currency_code, notional_amount, notional_base, rate,
+	            direction, start_date, maturity_date, status, settled_run_id, created_by)
+	         VALUES (gen_random_uuid(), $1, $2, 'USD', '10000.0000', '37500.0000', '3.7500', 'LONG',
+	                 '2026-06-01', '2027-06-01', $3, $4, $5)
+
+2026-12-06 02:02:56.000 UTC [13677] ERROR:  new row for relation "partner_netting_documents" violates check constraint "ck_partner_netting_documents_zero_sum"
+2026-12-06 02:02:56.000 UTC [13677] DETAIL:  Failing row contains (debaf1e5-0d9e-4f6c-86f3-cd4e88826f80, 53535353-5353-4353-8353-535353535353, 2026-12-06 02:02:56.000576+00, 2026-12-06 02:02:56.000576+00, 1, 53535353-0000-4000-8000-00000000d001, null, NET-0002, 9e33088d-3448-4663-a1dd-fc5c577a0800, 2026-12-15, 67bae8e5-40b0-4022-9649-27033b5ad433, SAR, 1.00000000, POSTED, 100.0000, 99.0000, a16f774d-3cb5-4203-9e2a-689909d6bdfd, null, null).
+2026-12-06 02:02:56.000 UTC [13677] STATEMENT:  INSERT INTO partner_netting_documents
+	           (id, tenant_id, doc_no, partner_id, entry_date, fiscal_period_id, currency_code,
+	            exchange_rate, status, ar_applied, ap_applied, journal_entry_id, created_by)
+	         VALUES (gen_random_uuid(), $1, $2, $3, '2026-12-15', $4, 'SAR', '1.00000000', $5, $6, $7, $8, $9)
+	         RETURNING id
+
+2026-12-06 02:02:56.001 UTC [13677] ERROR:  new row for relation "partner_netting_documents" violates check constraint "ck_partner_netting_documents_posted_shape"
+2026-12-06 02:02:56.001 UTC [13677] DETAIL:  Failing row contains (6c1e8d57-c4d0-4e5b-b4ec-7e117823752f, 53535353-5353-4353-8353-535353535353, 2026-12-06 02:02:56.001368+00, 2026-12-06 02:02:56.001368+00, 1, 53535353-0000-4000-8000-00000000d001, null, NET-0003, 9e33088d-3448-4663-a1dd-fc5c577a0800, 2026-12-15, 67bae8e5-40b0-4022-9649-27033b5ad433, SAR, 1.00000000, POSTED, 100.0000, 100.0000, null, null, null).
+2026-12-06 02:02:56.001 UTC [13677] STATEMENT:  INSERT INTO partner_netting_documents
+	           (id, tenant_id, doc_no, partner_id, entry_date, fiscal_period_id, currency_code,
+	            exchange_rate, status, ar_applied, ap_applied, journal_entry_id, created_by)
+	         VALUES (gen_random_uuid(), $1, $2, $3, '2026-12-15', $4, 'SAR', '1.00000000', $5, $6, $7, $8, $9)
+	         RETURNING id
+
+2026-12-06 02:02:56.003 UTC [13677] ERROR:  new row for relation "partner_netting_applications" violates check constraint "ck_partner_netting_applications_side"
+2026-12-06 02:02:56.003 UTC [13677] DETAIL:  Failing row contains (68941223-9ec0-41d7-9b29-e48627392a0f, 53535353-5353-4353-8353-535353535353, 2026-12-06 02:02:56.003712+00, 2026-12-06 02:02:56.003712+00, 1, f4b6b6cb-6829-4f9e-a395-e354731e7211, MIDDLE, sales_invoice, 33333333-4444-4444-8444-555555555555, 1.0000, 1.0000, 1.00000000, 11111111-2222-4222-8222-333333333333).
+2026-12-06 02:02:56.003 UTC [13677] STATEMENT:  INSERT INTO partner_netting_applications
+	           (id, tenant_id, netting_doc_id, side, source_type, source_id, applied_amount,
+	            applied_base, exchange_rate, pair_key)
+	         VALUES (gen_random_uuid(), $1, $2, $3, $4, $6, $5, $5, '1.00000000', $7)
+
+2026-12-06 02:02:56.004 UTC [13677] ERROR:  new row for relation "partner_netting_applications" violates check constraint "ck_partner_netting_applications_amount"
+2026-12-06 02:02:56.004 UTC [13677] DETAIL:  Failing row contains (8b0e361c-f20d-439e-9534-8db2c09bfee3, 53535353-5353-4353-8353-535353535353, 2026-12-06 02:02:56.004181+00, 2026-12-06 02:02:56.004181+00, 1, f4b6b6cb-6829-4f9e-a395-e354731e7211, AR, sales_invoice, 33333333-4444-4444-8444-555555555555, -1.0000, -1.0000, 1.00000000, 11111111-2222-4222-8222-333333333333).
+2026-12-06 02:02:56.004 UTC [13677] STATEMENT:  INSERT INTO partner_netting_applications
+	           (id, tenant_id, netting_doc_id, side, source_type, source_id, applied_amount,
+	            applied_base, exchange_rate, pair_key)
+	         VALUES (gen_random_uuid(), $1, $2, $3, $4, $6, $5, $5, '1.00000000', $7)
+
+2026-12-06 02:02:56.004 UTC [13677] ERROR:  duplicate key value violates unique constraint "uq_partner_netting_applications_doc_source"
+2026-12-06 02:02:56.004 UTC [13677] DETAIL:  Key (tenant_id, netting_doc_id, side, source_type, source_id)=(53535353-5353-4353-8353-535353535353, f4b6b6cb-6829-4f9e-a395-e354731e7211, AR, sales_invoice, 33333333-4444-4444-8444-555555555555) already exists.
+2026-12-06 02:02:56.004 UTC [13677] STATEMENT:  INSERT INTO partner_netting_applications
+	           (id, tenant_id, netting_doc_id, side, source_type, source_id, applied_amount,
+	            applied_base, exchange_rate, pair_key)
+	         VALUES (gen_random_uuid(), $1, $2, $3, $4, $6, $5, $5, '1.00000000', $7)
+
+2026-12-06 02:02:56.007 UTC [13677] ERROR:  new row for relation "workflow_definitions" violates check constraint "ck_workflow_definitions_trigger_entity"
+2026-12-06 02:02:56.007 UTC [13677] DETAIL:  Failing row contains (30718524-b1cf-431a-a5c4-ce46fa158595, 53535353-5353-4353-8353-535353535353, 2026-12-06 02:02:56.007116+00, 2026-12-06 02:02:56.007116+00, 1, 53535353-0000-4000-8000-00000000d001, null, The bridged path is NOT a registry member, تعريف, travel_request, PENDING_APPROVAL, t, {"all": []}, null).
+2026-12-06 02:02:56.007 UTC [13677] STATEMENT:  INSERT INTO workflow_definitions
+	         (id, tenant_id, name, name_ar, trigger_entity, trigger_event, active, created_by)
+	       VALUES (gen_random_uuid(), $1, $2, 'تعريف', $3, 'PENDING_APPROVAL', true, $4)
+
+2026-12-06 02:02:56.009 UTC [13677] ERROR:  new row for relation "workflow_instances" violates check constraint "ck_workflow_instances_trigger_entity"
+2026-12-06 02:02:56.009 UTC [13677] DETAIL:  Failing row contains (453eaba2-a639-4ae7-b198-861ac5de0169, 53535353-5353-4353-8353-535353535353, 2026-12-06 02:02:56.009243+00, 2026-12-06 02:02:56.009243+00, 1, null, null, 17692402-9297-4da9-89e2-8268e830d822, travel_request, bafc6739-02d4-4ed2-940c-84390d9f133a, {}, 1, ACTIVE, null).
+2026-12-06 02:02:56.009 UTC [13677] STATEMENT:  INSERT INTO workflow_instances
+	           (id, tenant_id, definition_id, trigger_entity, trigger_entity_id, definition_snapshot, current_step_order, status)
+	         VALUES (gen_random_uuid(), $1, $2, $3, gen_random_uuid(), '{}', 1, 'ACTIVE')
+
+2026-12-06 02:02:56.011 UTC [13677] ERROR:  new row for relation "intercompany_vouchers" violates check constraint "ck_intercompany_vouchers_no_self"
+2026-12-06 02:02:56.011 UTC [13677] DETAIL:  Failing row contains (afa5b9ee-a568-444f-8bb9-e0b5715521d1, 53535353-5353-4353-8353-535353535353, 2026-12-06 02:02:56.011136+00, 2026-12-06 02:02:56.011136+00, 1, 53535353-0000-4000-8000-00000000d001, null, IC-0002, 53535353-5353-4353-8353-535353535353, 3429b6d3-7038-4b98-8781-fb8df34a9b91, 2026-12-15, 67bae8e5-40b0-4022-9649-27033b5ad433, SAR, 1.00000000, 1000.0000, 1000.0000, DRAFT, null, null).
+2026-12-06 02:02:56.011 UTC [13677] STATEMENT:  INSERT INTO intercompany_vouchers
+	           (id, tenant_id, voucher_no, counterparty_tenant_id, correlation_key, entry_date,
+	            fiscal_period_id, currency_code, exchange_rate, amount, amount_base, status, created_by)
+	         VALUES (gen_random_uuid(), $1, $2, $3, $4, '2026-12-15', $5, 'SAR', '1.00000000',
+	                 '1000.0000', '1000.0000', 'DRAFT', $6)
+	         RETURNING id
+
+2026-12-06 02:02:56.012 UTC [13677] ERROR:  new row for relation "intercompany_voucher_legs" violates check constraint "ck_intercompany_voucher_legs_role_side"
+2026-12-06 02:02:56.012 UTC [13677] DETAIL:  Failing row contains (257b895f-cf0a-4030-8005-ef03ed646a92, 53535353-5353-4353-8353-535353535353, 2026-12-06 02:02:56.012857+00, 2026-12-06 02:02:56.012857+00, 1, 53535353-0000-4000-8000-00000000d001, null, aaaaaaa1-bbbb-4bbb-8bbb-cccccccccccc, 5e9977b8-a895-4b85-9ea4-35f0746b89b1, ISSUER, IC_AR, 1000.0000, 1000.0000, DEBIT, PENDING, null).
+2026-12-06 02:02:56.012 UTC [13677] STATEMENT:  INSERT INTO intercompany_voucher_legs
+	           (id, tenant_id, correlation_key, voucher_id, role, side, amount, amount_base,
+	            direction, status, journal_entry_id, created_by)
+	         VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, '1000.0000', '1000.0000', $6, $7, $8, $9)
+
+2026-12-06 02:02:56.013 UTC [13677] ERROR:  new row for relation "intercompany_voucher_legs" violates check constraint "ck_intercompany_voucher_legs_posted_shape"
+2026-12-06 02:02:56.013 UTC [13677] DETAIL:  Failing row contains (e9a20d29-30a9-477c-ab1b-03c77983ee52, 53535353-5353-4353-8353-535353535353, 2026-12-06 02:02:56.013366+00, 2026-12-06 02:02:56.013366+00, 1, 53535353-0000-4000-8000-00000000d001, null, aaaaaaa1-bbbb-4bbb-8bbb-cccccccccccc, 5e9977b8-a895-4b85-9ea4-35f0746b89b1, COUNTERPARTY, IC_AR, 1000.0000, 1000.0000, DEBIT, POSTED, null).
+2026-12-06 02:02:56.013 UTC [13677] STATEMENT:  INSERT INTO intercompany_voucher_legs
+	           (id, tenant_id, correlation_key, voucher_id, role, side, amount, amount_base,
+	            direction, status, journal_entry_id, created_by)
+	         VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, '1000.0000', '1000.0000', $6, $7, $8, $9)
+
+2026-12-06 02:02:56.014 UTC [13677] ERROR:  duplicate key value violates unique constraint "uq_intercompany_voucher_legs_tenant_pair_role"
+2026-12-06 02:02:56.014 UTC [13677] DETAIL:  Key (tenant_id, correlation_key, role)=(53535353-5353-4353-8353-535353535353, aaaaaaa1-bbbb-4bbb-8bbb-cccccccccccc, ISSUER) already exists.
+2026-12-06 02:02:56.014 UTC [13677] STATEMENT:  INSERT INTO intercompany_voucher_legs
+	           (id, tenant_id, correlation_key, voucher_id, role, side, amount, amount_base,
+	            direction, status, journal_entry_id, created_by)
+	         VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, '1000.0000', '1000.0000', $6, $7, $8, $9)
+
+2026-12-06 02:02:56.015 UTC [13677] ERROR:  new row for relation "accounting_books" violates check constraint "ck_accounting_books_default_shape"
+2026-12-06 02:02:56.015 UTC [13677] DETAIL:  Failing row contains (d81d864f-608a-40e2-8e45-2628c4d4ccc6, 53535353-5353-4353-8353-535353535353, 2026-12-06 02:02:56.01532+00, 2026-12-06 02:02:56.01532+00, 1, null, null, ZAKAT, x, س, t, ACTIVE, null).
+2026-12-06 02:02:56.015 UTC [13677] STATEMENT:  INSERT INTO accounting_books (id, tenant_id, code, name, name_ar, is_default, status)
+	           VALUES (gen_random_uuid(), $1, 'ZAKAT', 'x', 'س', true, 'ACTIVE')
+
+2026-12-06 02:02:56.016 UTC [13677] ERROR:  new row for relation "accounting_books" violates check constraint "ck_accounting_books_code"
+2026-12-06 02:02:56.016 UTC [13677] DETAIL:  Failing row contains (ade640df-5d44-4763-aeb4-4d3af2c37631, 53535353-5353-4353-8353-53535353535d, 2026-12-06 02:02:56.015936+00, 2026-12-06 02:02:56.015936+00, 1, null, null, GAAP, x, س, f, ACTIVE, null).
+2026-12-06 02:02:56.016 UTC [13677] STATEMENT:  INSERT INTO accounting_books (id, tenant_id, code, name, name_ar, is_default, status)
+	           VALUES (gen_random_uuid(), $1, 'GAAP', 'x', 'س', false, 'ACTIVE')
+
+2026-12-06 02:02:56.017 UTC [13677] ERROR:  duplicate key value violates unique constraint "uq_accounting_books_tenant_code"
+2026-12-06 02:02:56.017 UTC [13677] DETAIL:  Key (tenant_id, code)=(53535353-5353-4353-8353-53535353535d, IFRS) already exists.
+2026-12-06 02:02:56.017 UTC [13677] STATEMENT:  INSERT INTO accounting_books (id, tenant_id, code, name, name_ar, is_default, status)
+	           VALUES (gen_random_uuid(), $1, 'IFRS', 'second', 'ثانية', true, 'ACTIVE')
+
+2026-12-06 02:02:56.017 UTC [13677] ERROR:  new row for relation "journal_entries" violates check constraint "ck_journal_entries_book_shape"
+2026-12-06 02:02:56.017 UTC [13677] DETAIL:  Failing row contains (9853273f-0820-4aa5-8052-f15932e189b4, 53535353-5353-4353-8353-535353535353, 2026-12-06 02:02:56.017582+00, 2026-12-06 02:02:56.017582+00, 1, null, 2026-12-20, 67bae8e5-40b0-4022-9649-27033b5ad433, SAR, 1.00000000, POSTED, sales_invoice, null, book_probe, null, null, null, null, null, 2026-12-06 02:02:56.017582+00, null, ZAKAT).
+2026-12-06 02:02:56.017 UTC [13677] STATEMENT:  INSERT INTO journal_entries (id, tenant_id, entry_date, fiscal_period_id, currency_code, status, source_type, operation, book, posted_at)
+	           VALUES (gen_random_uuid(), $1, '2026-12-20', $2, 'SAR', 'POSTED', 'sales_invoice', 'book_probe', 'ZAKAT', now())
+
+2026-12-06 02:02:56.019 UTC [13677] ERROR:  new row for relation "ic_trade_links" violates check constraint "ck_ic_trade_links_side_refs"
+2026-12-06 02:02:56.019 UTC [13677] DETAIL:  Failing row contains (e4c4c712-c5ca-4533-91b4-2fb51cabfca2, 53535353-5353-4353-8353-535353535353, 2026-12-06 02:02:56.018874+00, 2026-12-06 02:02:56.018874+00, 1, 53535353-0000-4000-8000-00000000d001, null, 703e0261-2985-4d1c-9692-b780792f1cb6, SELLING, 53535353-5353-4353-8353-53535353535d, null, null, 10.0000, 100.00000000, SAR, PROPOSED, null).
+2026-12-06 02:02:56.019 UTC [13677] STATEMENT:  INSERT INTO ic_trade_links
+	         (id, tenant_id, correlation_key, side, counterparty_tenant_id, so_id, po_id,
+	          quantity, price, currency_code, status, created_by)
+	       VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, $6, '10.0000', '100.00000000', 'SAR', 'PROPOSED', $7)
+
+2026-12-06 02:02:56.020 UTC [13677] ERROR:  new row for relation "ic_trade_links" violates check constraint "ck_ic_trade_links_side_refs"
+2026-12-06 02:02:56.020 UTC [13677] DETAIL:  Failing row contains (f324b41d-1866-43fd-a186-deaac61e03e6, 53535353-5353-4353-8353-535353535353, 2026-12-06 02:02:56.01987+00, 2026-12-06 02:02:56.01987+00, 1, 53535353-0000-4000-8000-00000000d001, null, 82622376-0c9b-497b-93c9-5952fa60966d, BUYING, 53535353-5353-4353-8353-53535353535d, null, null, 10.0000, 100.00000000, SAR, PROPOSED, null).
+2026-12-06 02:02:56.020 UTC [13677] STATEMENT:  INSERT INTO ic_trade_links
+	         (id, tenant_id, correlation_key, side, counterparty_tenant_id, so_id, po_id,
+	          quantity, price, currency_code, status, created_by)
+	       VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, $6, '10.0000', '100.00000000', 'SAR', 'PROPOSED', $7)
+
+2026-12-06 02:02:56.021 UTC [13677] ERROR:  new row for relation "ic_trade_links" violates check constraint "ck_ic_trade_links_no_self"
+2026-12-06 02:02:56.021 UTC [13677] DETAIL:  Failing row contains (5825acb4-ff1a-420c-a976-aa0bb3985bdf, 53535353-5353-4353-8353-535353535353, 2026-12-06 02:02:56.020907+00, 2026-12-06 02:02:56.020907+00, 1, 53535353-0000-4000-8000-00000000d001, null, cce0c84b-b57b-470d-aa98-f46d8ca3423a, BUYING, 53535353-5353-4353-8353-535353535353, null, a16f774d-3cb5-4203-9e2a-689909d6bdfd, 10.0000, 100.00000000, SAR, PROPOSED, null).
+2026-12-06 02:02:56.021 UTC [13677] STATEMENT:  INSERT INTO ic_trade_links
+	         (id, tenant_id, correlation_key, side, counterparty_tenant_id, so_id, po_id,
+	          quantity, price, currency_code, status, created_by)
+	       VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, $6, '10.0000', '100.00000000', 'SAR', 'PROPOSED', $7)
+
+ ✓ src/__db__/accounting/depth-schema.db.spec.ts (43 tests) 75ms
+{"level":30,"time":1796522586429,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1796522586505,"service":"erp-api","module":"notifications","channel":"fcm","disabled":true,"msg":"fcm channel DISABLED (FCM_CREDENTIALS unset) — pushes are logged + dropped as ok:false"}
+{"level":30,"time":1796522587002,"service":"erp-api","module":"http","correlation_id":"01a24917-32c9-7000-b265-ff2b7174bb25","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":177,"msg":"request completed"}
+{"level":30,"time":1796522587028,"service":"erp-api","module":"http","correlation_id":"01a24917-3383-7000-a42a-7f161dea8371","action":"request","method":"POST","path":"/api/v1/accounting/projects","status":200,"duration_ms":17,"msg":"request completed"}
+{"level":30,"time":1796522587043,"service":"erp-api","module":"http","correlation_id":"01a24917-3397-7000-b68d-e38ca5bce9ff","action":"request","method":"POST","path":"/api/v1/accounting/projects","status":200,"duration_ms":12,"msg":"request completed"}
+{"level":30,"time":1796522587056,"service":"erp-api","module":"http","correlation_id":"01a24917-33a6-7000-b7bc-17213c367869","action":"request","method":"POST","path":"/api/v1/accounting/projects","status":200,"duration_ms":10,"msg":"request completed"}
+{"level":30,"time":1796522587064,"service":"erp-api","module":"http","correlation_id":"01a24917-33b2-7000-aa5a-a54784938b7f","action":"request","method":"POST","path":"/api/v1/accounting/projects","status":422,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1796522587072,"service":"erp-api","module":"http","correlation_id":"01a24917-33ba-7000-8bc1-bc1405d73008","action":"request","method":"GET","path":"/api/v1/accounting/projects","status":200,"duration_ms":6,"msg":"request completed"}
+2026-12-06 02:03:07.081 UTC [13607] ERROR:  duplicate key value violates unique constraint "uq_projects_tenant_code"
+2026-12-06 02:03:07.081 UTC [13607] STATEMENT:  
+	    INSERT INTO projects (id, tenant_id, code, name, name_ar, parent_id)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4, $5)
+	    RETURNING id, code, name, name_ar AS "nameAr", parent_id AS "parentId", status
+	  
+
+{"level":30,"time":1796522587084,"service":"erp-api","module":"http","correlation_id":"01a24917-33c3-7000-9696-73daa7f830c2","action":"request","method":"POST","path":"/api/v1/accounting/projects","status":409,"duration_ms":9,"msg":"request completed"}
+{"level":30,"time":1796522587093,"service":"erp-api","module":"http","correlation_id":"01a24917-33ce-7000-b556-2197a3a35a12","action":"request","method":"PATCH","path":"/api/v1/accounting/projects/11111111-2222-4333-8444-555555555555","status":404,"duration_ms":7,"msg":"request completed"}
+{"level":30,"time":1796522587101,"service":"erp-api","module":"http","correlation_id":"01a24917-33d7-7000-96c6-071e4dd1a3d0","action":"request","method":"PATCH","path":"/api/v1/accounting/projects/01a24917-304c-7000-8fd2-e907e2190787","status":404,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1796522587123,"service":"erp-api","module":"http","correlation_id":"01a24917-33e0-7000-9f3a-b45e46eb1e97","action":"request","method":"PATCH","path":"/api/v1/accounting/projects/01a24917-33a0-7000-9f9c-6f2da12e9d9d","status":200,"duration_ms":19,"msg":"request completed"}
+{"level":30,"time":1796522587166,"service":"erp-api","module":"http","correlation_id":"01a24917-33f5-7000-bd9f-99f8841f397f","action":"request","method":"PATCH","path":"/api/v1/accounting/projects/01a24917-33a0-7000-9f9c-6f2da12e9d9d","status":200,"duration_ms":41,"msg":"request completed"}
+{"level":30,"time":1796522587181,"service":"erp-api","module":"http","correlation_id":"01a24917-3420-7000-909b-95259279c800","action":"request","method":"PATCH","path":"/api/v1/accounting/projects/01a24917-33a0-7000-9f9c-6f2da12e9d9d","status":200,"duration_ms":12,"msg":"request completed"}
+{"level":30,"time":1796522587411,"service":"erp-api","module":"http","correlation_id":"01a24917-350c-7000-a6fc-ade0775b877b","action":"request","method":"GET","path":"/api/v1/accounting/gl/accounts?projectId=01a24917-3390-7000-8f91-8ffebc3426d4","status":200,"duration_ms":7,"msg":"request completed"}
+{"level":30,"time":1796522587425,"service":"erp-api","module":"http","correlation_id":"01a24917-3514-7000-8849-b0c391fd3e4d","action":"request","method":"GET","path":"/api/v1/accounting/gl/accounts/01a24917-2f30-7001-929e-c5fb91b3a3ba/movements?projectId=01a24917-3390-7000-8f91-8ffebc3426d4","status":200,"duration_ms":13,"msg":"request completed"}
+{"level":30,"time":1796522587431,"service":"erp-api","module":"http","correlation_id":"01a24917-3522-7000-ba52-766170eaac8f","action":"request","method":"GET","path":"/api/v1/accounting/gl/journal-register?projectId=01a24917-3390-7000-8f91-8ffebc3426d4","status":200,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1796522587516,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ✓ src/__db__/accounting/projects.spec.ts (7 tests) 1820ms
+ ✓ src/__db__/accounting/closing-checklist.db.spec.ts (9 tests) 608ms
+{"level":60,"time":1796522588637,"service":"erp-api","module":"posting-service","metric":"erp_posting_invariant_failures_total","code":"ENTRY_NOT_BALANCED","spec":{"docType":"journal_entry","docId":"01a24917-39d9-7001-985a-f188f96903ed","operation":"post"},"msg":"POSTING INVARIANT FAILURE: the engine rejected an unbalanced entry (INV-001/002, RISK-009 — zero tolerance, auto-SEV-1) — investigate immediately"}
+ ✓ src/__db__/accounting/golden/golden.spec.ts (8 tests) 421ms
+2026-12-06 02:03:08.997 UTC [13692] ERROR:  new row violates row-level security policy for table "intercompany_voucher_legs"
+2026-12-06 02:03:08.997 UTC [13692] STATEMENT:  
+	            INSERT INTO intercompany_voucher_legs
+	              (id, tenant_id, correlation_key, voucher_id, role, side,
+	               amount, amount_base, direction, status, journal_entry_id)
+	            VALUES ($1, $2::uuid, $3,
+	                    $4::uuid, 'COUNTERPARTY', 'IC_AR',
+	                    '1.0000', '1.0000', 'DEBIT', 'PENDING', NULL)
+	          
+
+2026-12-06 02:03:09.000 UTC [13692] ERROR:  new row violates row-level security policy for table "intercompany_vouchers"
+2026-12-06 02:03:09.000 UTC [13692] STATEMENT:  
+	            INSERT INTO intercompany_vouchers
+	              (id, tenant_id, voucher_no, counterparty_tenant_id, correlation_key,
+	               entry_date, fiscal_period_id, currency_code, exchange_rate,
+	               amount, amount_base, status)
+	            VALUES ($1, $2::uuid, 'ICV-ATTACK-1',
+	                    $3::uuid, $4,
+	                    '2026-09-10', $5::uuid, 'SAR', '1',
+	                    '1.0000', '1.0000', 'DRAFT')
+	          
+
+ ✓ src/__db__/accounting/intercompany.db.spec.ts (8 tests) 397ms
+ ✓ src/__db__/accounting/segment-statements.db.spec.ts (15 tests) 320ms
+ ✓ src/__db__/accounting/netting.db.spec.ts (11 tests) 307ms
+ ✓ src/__db__/accounting/ic-trade.db.spec.ts (11 tests) 403ms
+ ✓ src/__db__/accounting/dimension-engine.db.spec.ts (12 tests) 228ms
+{"level":60,"time":1796522590500,"service":"erp-api","module":"posting-service","metric":"erp_posting_invariant_failures_total","code":"ENTRY_NOT_BALANCED","spec":{"docType":"journal_entry","docId":"01a24917-4120-7000-b193-9a6e652834be","operation":"post"},"msg":"POSTING INVARIANT FAILURE: the engine rejected an unbalanced entry (INV-001/002, RISK-009 — zero tolerance, auto-SEV-1) — investigate immediately"}
+{"level":60,"time":1796522590512,"service":"erp-api","module":"posting-service","metric":"erp_posting_invariant_failures_total","code":"ENTRY_NOT_BALANCED","spec":{"docType":"journal_entry","docId":"01a24917-412c-7000-aeaf-c91cb0c04be1","operation":"post"},"msg":"POSTING INVARIANT FAILURE: the engine rejected an unbalanced entry (INV-001/002, RISK-009 — zero tolerance, auto-SEV-1) — investigate immediately"}
+2026-12-06 02:03:10.534 UTC [13720] ERROR:  permission denied for table journal_lines
+2026-12-06 02:03:10.534 UTC [13720] STATEMENT:  UPDATE journal_lines SET amount = 999 WHERE id = $1
+
+2026-12-06 02:03:10.535 UTC [13720] ERROR:  permission denied for table journal_entries
+2026-12-06 02:03:10.535 UTC [13720] STATEMENT:  DELETE FROM journal_entries WHERE id = $1
+
+2026-12-06 02:03:10.535 UTC [13720] ERROR:  permission denied for table journal_entries
+2026-12-06 02:03:10.535 UTC [13720] STATEMENT:  UPDATE journal_entries SET description = 'hacked' WHERE id = $1
+
+2026-12-06 02:03:10.551 UTC [13721] ERROR:  journal_entries are append-only (INV-003): only the reversal link (status→REVERSED, reversed_by_id) may change
+2026-12-06 02:03:10.551 UTC [13721] CONTEXT:  PL/pgSQL function erp.journal_entries_guard() line 28 at RAISE
+2026-12-06 02:03:10.551 UTC [13721] STATEMENT:  UPDATE journal_entries SET status = 'REVERSED', version = version + 1 WHERE id = $1
+
+{"level":60,"time":1796522590599,"service":"erp-api","module":"posting-service","metric":"erp_posting_invariant_failures_total","code":"ENTRY_NOT_BALANCED","spec":{"docType":"journal_entry","docId":"01a24917-4184-7000-b2b3-94b0f6aedb37","operation":"post"},"msg":"POSTING INVARIANT FAILURE: the engine rejected an unbalanced entry (INV-001/002, RISK-009 — zero tolerance, auto-SEV-1) — investigate immediately"}
+ ✓ src/__db__/accounting/invariants/INV-001-009.spec.ts (16 tests) 211ms
+(node:13558) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/__db__/accounting/depth-reports.db.spec.ts (10 tests) 291ms
+ ✓ src/__db__/accounting/periods/periods.spec.ts (5 tests) 212ms
+2026-12-06 02:03:11.343 UTC [13731] ERROR:  PERIOD_LOCKED: entry date falls in a LOCKED fiscal period
+2026-12-06 02:03:11.343 UTC [13731] CONTEXT:  PL/pgSQL function erp.journal_entry_period_check() line 9 at RAISE
+2026-12-06 02:03:11.343 UTC [13731] STATEMENT:  COMMIT
+
+2026-12-06 02:03:11.457 UTC [13733] ERROR:  duplicate key value violates unique constraint "uq_number_assignments_scope_number"
+2026-12-06 02:03:11.457 UTC [13733] DETAIL:  Key (tenant_id, doc_type, COALESCE(branch_id, '00000000-0000-0000-0000-000000000000'::uuid), number)=(33333333-3333-3333-3333-333333333333, probe_doc, 00000000-0000-0000-0000-000000000000, PRB-2026-000001) already exists.
+2026-12-06 02:03:11.457 UTC [13733] STATEMENT:  INSERT INTO number_assignments (id, tenant_id, doc_type, period_key, number, value)
+	         VALUES ($1, $2, 'probe_doc', '2026', $3, 999)
+
+ ✓ src/__db__/accounting/invariants/INV-011-022.spec.ts (8 tests) 201ms
+[depth-explain-budgets] P1 the fold's HOT department read (the tenant+department index-driven law):
+Sort  (cost=30.03..30.05 rows=9 width=68)
+  Sort Key: ((l.department_id)::text)
+  ->  HashAggregate  (cost=29.66..29.89 rows=9 width=68)
+        Group Key: (l.department_id)::text
+        ->  Hash Join  (cost=17.47..29.34 rows=43 width=37)
+              Hash Cond: (l.journal_entry_id = e.id)
+              ->  Bitmap Heap Scan on journal_lines l  (cost=4.83..16.32 rows=66 width=37)
+                    Recheck Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (department_id IS NOT NULL))
+                    ->  Bitmap Index Scan on ix_journal_lines_tenant_department  (cost=0.00..4.82 rows=66 width=0)
+                          Index Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (department_id IS NOT NULL))
+              ->  Hash  (cost=12.05..12.05 rows=47 width=16)
+                    ->  Bitmap Heap Scan on journal_entries e  (cost=4.75..12.05 rows=47 width=16)
+                          Recheck Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (entry_date >= '2026-08-01'::date) AND (entry_date <= '2026-08-31'::date))
+                          ->  Bitmap Index Scan on ix_journal_entries_tenant_date  (cost=0.00..4.74 rows=47 width=0)
+                                Index Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (entry_date >= '2026-08-01'::date) AND (entry_date <= '2026-08-31'::date))
+[depth-explain-budgets] P2 the fold's HOT region read (the tenant+region index-driven law):
+Sort  (cost=29.33..29.34 rows=2 width=68)
+  Sort Key: ((l.region_id)::text)
+  ->  HashAggregate  (cost=29.27..29.32 rows=2 width=68)
+        Group Key: (l.region_id)::text
+        ->  Hash Join  (cost=17.38..28.99 rows=37 width=37)
+              Hash Cond: (l.journal_entry_id = e.id)
+              ->  Bitmap Heap Scan on journal_lines l  (cost=4.74..16.02 rows=57 width=37)
+                    Recheck Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (region_id IS NOT NULL))
+                    ->  Bitmap Index Scan on ix_journal_lines_tenant_region  (cost=0.00..4.73 rows=57 width=0)
+                          Index Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (region_id IS NOT NULL))
+              ->  Hash  (cost=12.05..12.05 rows=47 width=16)
+                    ->  Bitmap Heap Scan on journal_entries e  (cost=4.75..12.05 rows=47 width=16)
+                          Recheck Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (entry_date >= '2026-08-01'::date) AND (entry_date <= '2026-08-31'::date))
+                          ->  Bitmap Index Scan on ix_journal_entries_tenant_date  (cost=0.00..4.74 rows=47 width=0)
+                                Index Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (entry_date >= '2026-08-01'::date) AND (entry_date <= '2026-08-31'::date))
+[depth-explain-budgets] P3 the segment machinery's windowed read (the department-slice index-driven law):
+HashAggregate  (cost=28.03..28.37 rows=19 width=54)
+  Group Key: l.account_id, l.direction
+  ->  Hash Join  (cost=17.09..27.89 rows=19 width=27)
+        Hash Cond: (l.journal_entry_id = e.id)
+        ->  Bitmap Heap Scan on journal_lines l  (cost=4.45..15.18 rows=29 width=43)
+              Recheck Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (department_id = 'aaaaaaaa-a065-4a65-8a65-aaaaaaaaaa01'::uuid))
+              ->  Bitmap Index Scan on ix_journal_lines_tenant_department  (cost=0.00..4.45 rows=29 width=0)
+                    Index Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (department_id = 'aaaaaaaa-a065-4a65-8a65-aaaaaaaaaa01'::uuid))
+        ->  Hash  (cost=12.05..12.05 rows=47 width=16)
+              ->  Bitmap Heap Scan on journal_entries e  (cost=4.75..12.05 rows=47 width=16)
+                    Recheck Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (entry_date >= '2026-08-01'::date) AND (entry_date <= '2026-08-31'::date))
+                    ->  Bitmap Index Scan on ix_journal_entries_tenant_date  (cost=0.00..4.74 rows=47 width=0)
+                          Index Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (entry_date >= '2026-08-01'::date) AND (entry_date <= '2026-08-31'::date))
+[depth-explain-budgets] P4a the employee read (the tenant+employee index-driven law):
+Aggregate  (cost=15.33..15.34 rows=1 width=36)
+  ->  Bitmap Heap Scan on journal_lines l  (cost=4.45..15.18 rows=29 width=5)
+        Recheck Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (employee_id = 'aaaaaaaa-a065-4a65-8a65-aaaaaaaaaa06'::uuid))
+        ->  Bitmap Index Scan on ix_journal_lines_tenant_employee  (cost=0.00..4.45 rows=29 width=0)
+              Index Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (employee_id = 'aaaaaaaa-a065-4a65-8a65-aaaaaaaaaa06'::uuid))
+[depth-explain-budgets] P4b the channel read (the tenant+channel index-driven law):
+Aggregate  (cost=16.45..16.47 rows=1 width=36)
+  ->  Bitmap Heap Scan on journal_lines l  (cost=4.74..16.17 rows=57 width=5)
+        Recheck Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (channel_id = 'aaaaaaaa-a065-4a65-8a65-aaaaaaaaaa05'::uuid))
+        ->  Bitmap Index Scan on ix_journal_lines_tenant_channel  (cost=0.00..4.73 rows=57 width=0)
+              Index Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (channel_id = 'aaaaaaaa-a065-4a65-8a65-aaaaaaaaaa05'::uuid))
+ ✓ src/__db__/accounting/depth-explain-budgets.db.spec.ts (5 tests) 812ms
+ ✓ src/__db__/accounting/fx-revaluation.db.spec.ts (5 tests) 233ms
+2026-12-06 02:03:12.760 UTC [13749] ERROR:  new row for relation "journal_entries" violates check constraint "ck_journal_entries_book_shape"
+2026-12-06 02:03:12.760 UTC [13749] DETAIL:  Failing row contains (ebe956b0-5b8a-44bf-a7e3-feb47b99309f, 53535358-5358-4558-8558-535353545358, 2026-12-06 02:03:12.759599+00, 2026-12-06 02:03:12.759599+00, 1, JE-W58-CHECK, 2026-09-22, 01a24917-49d7-7000-abb0-b10c244d1ca4, SAR, 1.00000000, POSTED, sales_invoice, 875689ad-45cd-4a86-b482-68bf8ec0e0bf, post, null, null, null, null, null, 2026-12-06 02:03:12.759599+00, null, ZAKAT).
+2026-12-06 02:03:12.760 UTC [13749] STATEMENT:  INSERT INTO journal_entries (id, tenant_id, entry_no, entry_date, fiscal_period_id,
+	             currency_code, exchange_rate, status, source_type, source_id, operation, book)
+	         VALUES (gen_random_uuid(), $1, 'JE-W58-CHECK', '2026-09-22',
+	                 (SELECT id FROM fiscal_periods WHERE tenant_id = $1 AND name = 'FY2026-09' LIMIT 1),
+	                 'SAR', '1', 'POSTED', 'sales_invoice', gen_random_uuid(), 'post', 'ZAKAT')
+
+ ✓ src/__db__/accounting/dual-book.db.spec.ts (5 tests) 154ms
+2026-12-06 02:03:12.841 UTC [13704] ERROR:  duplicate key value violates unique constraint "uq_journal_entries_tenant_source_op"
+2026-12-06 02:03:12.841 UTC [13704] STATEMENT:  
+	    INSERT INTO journal_entries (id, tenant_id, entry_no, entry_date, fiscal_period_id, currency_code,
+	                                 exchange_rate, status, source_type, source_id, operation,
+	                                 reversal_of_id, description, description_ar, post_reason, posted_by, book)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3,
+	            $4, $5, $6, 'POSTED',
+	            $7, $8, $9, $10,
+	            $11, $12,
+	            $13, $14, $15)
+	    RETURNING id, entry_no AS "entryNo", entry_date AS "entryDate",
+	  fiscal_period_id AS "fiscalPeriodId", currency_code AS "currencyCode", exchange_rate AS "exchangeRate",
+	  status, source_type AS "sourceType", source_id AS "sourceId", operation,
+	  reversal_of_id AS "reversalOfId", reversed_by_id AS "reversedById",
+	  description, description_ar AS "descriptionAr", post_reason AS "postReason",
+	  posted_at AS "postedAt", posted_by AS "postedBy"
+	  
+
+2026-12-06 02:03:13.490 UTC [13761] ERROR:  PERIOD_LOCKED: entry date falls in a LOCKED fiscal period
+2026-12-06 02:03:13.490 UTC [13761] CONTEXT:  PL/pgSQL function erp.journal_entry_period_check() line 9 at RAISE
+2026-12-06 02:03:13.490 UTC [13761] STATEMENT:  commit
+
+2026-12-06 02:03:13.491 UTC [13761] WARNING:  there is no transaction in progress
+
+ ✓ src/__db__/accounting/concurrency/concurrency.spec.ts (4 tests) 722ms
+   ✓ CC-03 — sequence numbering race (50 parallel posts) > 50 unique official numbers, no gaps/collisions, no deadlocks  633ms
+ ✓ src/__db__/accounting/gl-perf.db.spec.ts (3 tests) 117ms
+stdout | src/__db__/accounting/posting-smoke.local.spec.ts > PHASE-007 posting smoke (k6-equivalent, smoke tier) > posts under 5 concurrent workers measure p95 < 500ms with zero failures
+[posting-smoke] n=100 p50=33.7ms p95=54.5ms max=73.3ms failures=0
+
+ ✓ src/__db__/accounting/posting-smoke.local.spec.ts (1 test) 774ms
+   ✓ PHASE-007 posting smoke (k6-equivalent, smoke tier) > posts under 5 concurrent workers measure p95 < 500ms with zero failures  773ms
+
+ Test Files  21 passed (21)
+      Tests  203 passed (203)
+   Start at  02:02:47
+   Duration  27.33s (transform 6.84s, setup 0ms, collect 11.77s, tests 10.02s, environment 0ms, prepare 55ms)
+
+2026-12-06 02:03:14.462 UTC [13499] LOG:  received fast shutdown request
+
+2026-12-06 02:03:14.462 UTC [13499] LOG:  aborting any active transactions
+2026-12-06 02:03:14.462 UTC [13765] FATAL:  terminating connection due to administrator command
+2026-12-06 02:03:14.462 UTC [13767] FATAL:  terminating connection due to administrator command
+2026-12-06 02:03:14.463 UTC [13766] FATAL:  terminating connection due to administrator command
+2026-12-06 02:03:14.465 UTC [13764] FATAL:  terminating connection due to administrator command
+2026-12-06 02:03:14.465 UTC [13763] FATAL:  terminating connection due to administrator command
+2026-12-06 02:03:14.466 UTC [13762] FATAL:  terminating connection due to administrator command
+2026-12-06 02:03:14.467 UTC [13753] FATAL:  terminating connection due to administrator command
+2026-12-06 02:03:14.467 UTC [13759] FATAL:  terminating connection due to administrator command
+2026-12-06 02:03:14.468 UTC [13758] FATAL:  terminating connection due to administrator command
+2026-12-06 02:03:14.469 UTC [13742] FATAL:  terminating connection due to administrator command
+2026-12-06 02:03:14.469 UTC [13757] FATAL:  terminating connection due to administrator command
+2026-12-06 02:03:14.470 UTC [13756] FATAL:  terminating connection due to administrator command
+2026-12-06 02:03:14.470 UTC [13704] FATAL:  terminating connection due to administrator command
+2026-12-06 02:03:14.471 UTC [13755] FATAL:  terminating connection due to administrator command
+2026-12-06 02:03:14.471 UTC [13694] FATAL:  terminating connection due to administrator command
+2026-12-06 02:03:14.471 UTC [13693] FATAL:  terminating connection due to administrator command
+2026-12-06 02:03:14.472 UTC [13752] FATAL:  terminating connection due to administrator command
+2026-12-06 02:03:14.474 UTC [13751] FATAL:  terminating connection due to administrator command
+2026-12-06 02:03:14.474 UTC [13725] FATAL:  terminating connection due to administrator command
+2026-12-06 02:03:14.475 UTC [13749] FATAL:  terminating connection due to administrator command
+2026-12-06 02:03:14.475 UTC [13760] FATAL:  terminating connection due to administrator command
+2026-12-06 02:03:14.476 UTC [13712] FATAL:  terminating connection due to administrator command
+2026-12-06 02:03:14.478 UTC [13710] FATAL:  terminating connection due to administrator command
+2026-12-06 02:03:14.478 UTC [13708] FATAL:  terminating connection due to administrator command
+2026-12-06 02:03:14.478 UTC [13699] FATAL:  terminating connection due to administrator command
+2026-12-06 02:03:14.479 UTC [13692] FATAL:  terminating connection due to administrator command
+2026-12-06 02:03:14.479 UTC [13677] FATAL:  terminating connection due to administrator command
+2026-12-06 02:03:14.480 UTC [13671] FATAL:  terminating connection due to administrator command
+2026-12-06 02:03:14.481 UTC [13754] FATAL:  terminating connection due to administrator command
+2026-12-06 02:03:14.481 UTC [13724] FATAL:  terminating connection due to administrator command
+2026-12-06 02:03:14.483 UTC [13761] FATAL:  terminating connection due to administrator command
+
+2026-12-06 02:03:14.490 UTC [13499] LOG:  background worker "logical replication launcher" (PID 13505) exited with exit code 1
+
+2026-12-06 02:03:14.495 UTC [13500] LOG:  shutting down
+2026-12-06 02:03:14.495 UTC [13500] LOG:  checkpoint starting: shutdown immediate
+
+2026-12-06 02:03:14.551 UTC [13500] LOG:  checkpoint complete: wrote 4757 buffers (29.0%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.045 s, sync=0.011 s, total=0.057 s; sync files=3697, longest=0.001 s, average=0.001 s; distance=40951 kB, estimate=40951 kB; lsn=0/3CDC490, redo lsn=0/3CDC490
+
+2026-12-06 02:03:14.561 UTC [13499] LOG:  database system is shut down
+
+(node:13558) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(node:13558) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.

@@ -1,0 +1,128 @@
+
+ RUN  v3.2.7 /home/z/my-project/ERP_Sys_clone/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... 
+ok
+
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/my-project/ERP_Sys_clone/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-06 02:06:35.591 UTC [15859] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-06 02:06:35.592 UTC [15859] LOG:  listening on IPv6 address "::1", port 45679
+2026-12-06 02:06:35.592 UTC [15859] LOG:  listening on IPv4 address "127.0.0.1", port 45679
+
+2026-12-06 02:06:35.594 UTC [15859] LOG:  listening on Unix socket "/tmp/.s.PGSQL.45679"
+
+2026-12-06 02:06:35.595 UTC [15862] LOG:  database system was shut down at 2026-12-06 02:06:35 UTC
+
+2026-12-06 02:06:35.597 UTC [15859] LOG:  database system is ready to accept connections
+
+ ✓ src/__db__/inventory/wms-core.spec.ts (15 tests) 951ms
+2026-12-06 02:06:44.797 UTC [15953] WARNING:  there is no transaction in progress
+
+ ✓ src/__db__/inventory/wms-backfill-races.spec.ts (5 tests) 2172ms
+   ✓ PHASE-044 audit fix wave 2 — the migration-vs-movement race (the advisory lock vs the item_stock row lock) > a binless ISSUE committing while the pass is mid-flight: the plan re-derives FRESH under the position lock (never the stale row.stockQty)  609ms
+   ✓ PHASE-044 audit fix wave 2 — the migration-vs-movement race (the advisory lock vs the item_stock row lock) > a RECEIPT committing while the pass is mid-flight: no spurious rollback — the fold lands exact on the post-receipt position  913ms
+   ✓ PHASE-044 audit fix wave 2 — the migration-vs-movement race (the advisory lock vs the item_stock row lock) > a movement QUEUING behind the pass waits, then issues from the HEALED bins (binless → binned, no drift)  540ms
+ ✓ src/__db__/inventory/wms-backfill-bins-no-ledger.spec.ts (9 tests) 251ms
+ ✓ src/__db__/inventory/wms-tracked-backfill.spec.ts (7 tests) 278ms
+ ✓ src/__db__/inventory/wms-backfill-placed-registry.spec.ts (7 tests) 285ms
+ ✓ src/__db__/inventory/wms-backfill-conflicts.spec.ts (7 tests) 350ms
+ ✓ src/__db__/inventory/golden.spec.ts (9 tests) 232ms
+ ✓ src/__db__/inventory/wms-quarantine.spec.ts (9 tests) 440ms
+ ✓ src/__db__/inventory/operations.spec.ts (6 tests) 9713ms
+   ✓ CC-04 — the stock-issue race on the last units > two concurrent issues of the last units: one wins, one fails INSUFFICIENT_STOCK  330ms
+   ✓ T-01 — movement ledger + stock queries perf smoke (seeded 100k moves) > indexed queries stay within the local smoke budget at 100k rows  9269ms
+ ✓ src/__db__/inventory/wms-picking.spec.ts (3 tests) 815ms
+   ✓ §2.4 — strategy + wave lifecycle + cluster + scan (PP-11) > NEAREST allocation + the cluster route serves two deliveries on ONE walk; confirms drive the delivery post's bins; INV-029 holds  556ms
+ ✓ src/__db__/inventory/wms-cycle-counts.spec.ts (8 tests) 509ms
+ ✓ src/__db__/inventory/wms-inv029.spec.ts (2 tests) 208ms
+ ✓ src/__db__/inventory/wms-kitting.spec.ts (3 tests) 170ms
+ ✓ src/__db__/inventory/wms-alerts-policies.spec.ts (4 tests) 265ms
+ ✓ src/__db__/inventory/wms-budgets-backfill.spec.ts (5 tests) 216ms
+ ✓ src/__db__/inventory/wms-consignment.spec.ts (7 tests) 96ms
+ ✓ src/__db__/inventory/reorder-inapp.db.spec.ts (4 tests) 179ms
+ ✓ src/__db__/inventory/wms-putaway.spec.ts (4 tests) 157ms
+ ✓ src/__db__/inventory/tracking.spec.ts (6 tests) 182ms
+2026-12-06 02:07:04.196 UTC [16018] ERROR:  stock_moves are append-only (INV-010): DELETE on row 0bad0bad-0000-4000-8000-000000000001 is forbidden
+2026-12-06 02:07:04.196 UTC [16018] CONTEXT:  PL/pgSQL function erp.stock_moves_guard() line 3 at RAISE
+2026-12-06 02:07:04.196 UTC [16018] STATEMENT:  DELETE FROM stock_moves WHERE id = $1
+
+ ✓ src/__db__/inventory/recon.spec.ts (3 tests) 5283ms
+   ✓ RC-04 — mixed operations reconcile green (incl. policy-none transfer) > receipts + issues + adjustments + both transfer kinds → OK with exact balances  1728ms
+   ✓ RC-05 — seeded drift → BROKEN with the offending row > an orphan move (test tooling) breaks the check, fires the notification, blocks the period lock  3548ms
+ ✓ src/__db__/inventory/counts.spec.ts (4 tests) 147ms
+ ✓ src/__db__/inventory/valuation-ledger.spec.ts (6 tests) 3578ms
+   ✓ FIFO through the real services > consumes layers oldest-first across a multi-layer issue (oracle: 10@1 + 5@2 = 20)  1768ms
+   ✓ BR-013 — negative stock policy > explicitly enabled: issues may go negative at the last known average (BR-013)  1719ms
+ ✓ src/__db__/inventory/method-switch.spec.ts (3 tests) 166ms
+ ✓ src/__db__/inventory/wms-serial-ledger.spec.ts (5 tests) 120ms
+ ✓ src/__db__/inventory/reservations-sweep.spec.ts (3 tests) 82ms
+ ✓ src/__db__/inventory/fefo-warehouse-scope.spec.ts (2 tests) 98ms
+
+ Test Files  26 passed (26)
+      Tests  146 passed (146)
+   Start at  02:06:34
+   Duration  35.69s (transform 2.22s, setup 0ms, collect 3.43s, tests 26.94s, environment 0ms, prepare 55ms)
+
+2026-12-06 02:07:10.268 UTC [15859] LOG:  received fast shutdown request
+
+2026-12-06 02:07:10.268 UTC [15859] LOG:  aborting any active transactions
+2026-12-06 02:07:10.268 UTC [15968] FATAL:  terminating connection due to administrator command
+2026-12-06 02:07:10.268 UTC [15997] FATAL:  terminating connection due to administrator command
+2026-12-06 02:07:10.269 UTC [15952] FATAL:  terminating connection due to administrator command
+
+2026-12-06 02:07:10.270 UTC [15951] FATAL:  terminating connection due to administrator command
+2026-12-06 02:07:10.272 UTC [15859] LOG:  background worker "logical replication launcher" (PID 15865) exited with exit code 1
+
+2026-12-06 02:07:10.276 UTC [15860] LOG:  shutting down
+2026-12-06 02:07:10.276 UTC [15860] LOG:  checkpoint starting: shutdown immediate
+
+(node:15929) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:15929) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-12-06 02:07:10.339 UTC [15860] LOG:  checkpoint complete: wrote 9363 buffers (57.1%); 0 WAL file(s) added, 0 removed, 10 recycled; write=0.053 s, sync=0.010 s, total=0.063 s; sync files=3313, longest=0.001 s, average=0.001 s; distance=159694 kB, estimate=159694 kB; lsn=0/B0D23D0, redo lsn=0/B0D23D0
+
+2026-12-06 02:07:10.351 UTC [15859] LOG:  database system is shut down
+

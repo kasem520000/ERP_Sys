@@ -1,0 +1,5 @@
+
+> erp-platform@0.1.0 boundary:negative-ui-test /home/z/my-project/ERP_Sys_clone
+> bash scripts/ci/negative-ui-rules-test.sh
+
+NEGATIVE-UI-RULES: all four rules fail their fixtures (proof complete)

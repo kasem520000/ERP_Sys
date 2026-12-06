@@ -1,0 +1,206 @@
+
+ RUN  v3.2.7 /home/z/my-project/ERP_Sys_clone/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... 
+ok
+
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/my-project/ERP_Sys_clone/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-06 02:11:41.948 UTC [20519] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-06 02:11:41.948 UTC [20519] LOG:  listening on IPv6 address "::1", port 45201
+
+2026-12-06 02:11:41.948 UTC [20519] LOG:  listening on IPv4 address "127.0.0.1", port 45201
+
+2026-12-06 02:11:41.948 UTC [20519] LOG:  listening on Unix socket "/tmp/.s.PGSQL.45201"
+
+2026-12-06 02:11:41.950 UTC [20522] LOG:  database system was shut down at 2026-12-06 02:11:41 UTC
+
+2026-12-06 02:11:41.951 UTC [20519] LOG:  database system is ready to accept connections
+
+{"level":30,"time":1796523117787,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1796523117852,"service":"erp-api","module":"notifications","channel":"fcm","disabled":true,"msg":"fcm channel DISABLED (FCM_CREDENTIALS unset) — pushes are logged + dropped as ok:false"}
+{"level":30,"time":1796523118303,"service":"erp-api","module":"http","correlation_id":"01a2491f-4e27-7000-b27a-a71c3bf25d71","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":184,"msg":"request completed"}
+{"level":30,"time":1796523118371,"service":"erp-api","module":"http","correlation_id":"01a2491f-4f05-7000-b836-3b74eb485ce6","action":"request","method":"POST","path":"/api/v1/platform/webhooks","status":201,"duration_ms":30,"msg":"request completed"}
+{"level":30,"time":1796523118388,"service":"erp-api","module":"http","correlation_id":"01a2491f-4f26-7000-9eba-3757bdacfdc8","action":"request","method":"GET","path":"/api/v1/platform/webhooks","status":200,"duration_ms":14,"msg":"request completed"}
+{"level":30,"time":1796523118437,"service":"erp-api","module":"http","correlation_id":"01a2491f-4f60-7000-9fc6-c7ec911f1552","action":"request","method":"GET","path":"/api/public/v1/streams/invoice?endpoint=01a2491f-4f1f-7000-820f-c13bc7a1b120&cursor=0","status":200,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1796523118448,"service":"erp-api","module":"http","correlation_id":"01a2491f-4f6c-7000-bde6-50753669c2b3","action":"request","method":"GET","path":"/api/public/v1/streams/invoice?endpoint=01a2491f-4f1f-7000-820f-c13bc7a1b120&cursor=1","status":200,"duration_ms":3,"msg":"request completed"}
+{"level":30,"time":1796523118457,"service":"erp-api","module":"http","correlation_id":"01a2491f-4f75-7000-88d8-52db983eaa36","action":"request","method":"GET","path":"/api/public/v1/streams/payment?endpoint=01a2491f-4f1f-7000-820f-c13bc7a1b120&cursor=0","status":200,"duration_ms":4,"msg":"request completed"}
+{"level":30,"time":1796523118469,"service":"erp-api","module":"http","correlation_id":"01a2491f-4f7b-7000-a1be-900a19959f3d","action":"request","method":"POST","path":"/api/v1/platform/webhooks","status":201,"duration_ms":10,"msg":"request completed"}
+{"level":30,"time":1796523118531,"service":"erp-api","module":"http","correlation_id":"01a2491f-4fb2-7000-bc1d-85a7c0400180","action":"request","method":"POST","path":"/api/v1/platform/webhooks","status":201,"duration_ms":17,"msg":"request completed"}
+{"level":30,"time":1796523118575,"service":"erp-api","module":"http","correlation_id":"01a2491f-4fec-7000-b119-8df7862db83d","action":"request","method":"GET","path":"/api/public/v1/streams/partner?endpoint=01a2491f-4fc0-7000-8703-2b27c73b52b1&cursor=0","status":200,"duration_ms":3,"msg":"request completed"}
+{"level":30,"time":1796523118585,"service":"erp-api","module":"http","correlation_id":"01a2491f-4ff3-7000-8a92-8b2cf86edb25","action":"request","method":"GET","path":"/api/public/v1/streams/partner?endpoint=01a2491f-4fc0-7000-8703-2b27c73b52b1&cursor=2","status":200,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1796523118594,"service":"erp-api","module":"http","correlation_id":"01a2491f-4ffd-7000-b188-bfdb4f251030","action":"request","method":"GET","path":"/api/public/v1/streams/partner?endpoint=00000000-0000-0000-0000-000000000000&cursor=0","status":404,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1796523118603,"service":"erp-api","module":"http","correlation_id":"01a2491f-5008-7000-bb8e-b2d9de050a90","action":"request","method":"GET","path":"/api/public/v1/partners/partners?limit=20","status":200,"duration_ms":3,"msg":"request completed"}
+{"level":30,"time":1796523118616,"service":"erp-api","module":"http","correlation_id":"01a2491f-500f-7001-882f-469f01b8bd74","action":"request","method":"GET","path":"/api/public/v1/sales/sales-invoices","status":200,"duration_ms":9,"msg":"request completed"}
+{"level":30,"time":1796523118633,"service":"erp-api","module":"http","correlation_id":"01a2491f-5021-7000-82f3-7dd1f05ab5fb","action":"request","method":"POST","path":"/api/public/v1/crm/leads","status":201,"duration_ms":8,"msg":"request completed"}
+{"level":30,"time":1796523118643,"service":"erp-api","module":"http","correlation_id":"01a2491f-5030-7000-89ed-e58f94d7efd5","action":"request","method":"GET","path":"/api/public/v1/streams/partner?endpoint=01a2491f-4fc0-7000-8703-2b27c73b52b1&cursor=0","status":200,"duration_ms":3,"msg":"request completed"}
+{"level":30,"time":1796523118651,"service":"erp-api","module":"http","correlation_id":"01a2491f-5038-7000-8859-e65b27872aad","action":"request","method":"GET","path":"/api/public/v1/partners/partners?limit=5","status":200,"duration_ms":3,"msg":"request completed"}
+{"level":30,"time":1796523118681,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ✓ src/__db__/api_platform/ipaas-recipes.db.spec.ts (13 tests) 1380ms
+{"level":30,"time":1796523118979,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1796523119006,"service":"erp-api","module":"notifications","channel":"fcm","disabled":true,"msg":"fcm channel DISABLED (FCM_CREDENTIALS unset) — pushes are logged + dropped as ok:false"}
+{"level":30,"time":1796523119008,"service":"erp-api","module":"notifications","template":"login_notification","correlation_id":"01a2491f-4e27-7000-b27a-a71c3bf25d71","msg":"email delivered"}
+{"level":30,"time":1796523119227,"service":"erp-api","module":"http","correlation_id":"01a2491f-51dc-7000-ab4f-3fdc47f12ce8","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":158,"msg":"request completed"}
+{"level":30,"time":1796523119248,"service":"erp-api","module":"http","correlation_id":"01a2491f-527e-7000-a8f2-c4e2a4c75fd1","action":"request","method":"POST","path":"/api/v1/platform/api-keys","status":201,"duration_ms":18,"msg":"request completed"}
+{"level":30,"time":1796523119259,"service":"erp-api","module":"http","correlation_id":"01a2491f-5296-7000-9387-68775b8f8f08","action":"request","method":"GET","path":"/api/public/v1/sales/sales-invoices","status":200,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1796523119268,"service":"erp-api","module":"http","correlation_id":"01a2491f-52a1-7000-95bb-efb8738d0cdd","action":"request","method":"GET","path":"/api/public/v1/sales/sales-invoices","status":200,"duration_ms":3,"msg":"request completed"}
+{"level":30,"time":1796523119275,"service":"erp-api","module":"http","correlation_id":"01a2491f-52a8-7002-bc40-e46e119b49f2","action":"request","method":"GET","path":"/api/public/v1/sales/sales-invoices","status":200,"duration_ms":3,"msg":"request completed"}
+{"level":30,"time":1796523119290,"service":"erp-api","module":"http","correlation_id":"01a2491f-52b2-7000-a7c1-423de262d1de","action":"request","method":"POST","path":"/api/v1/platform/api-keys","status":201,"duration_ms":8,"msg":"request completed"}
+{"level":30,"time":1796523119297,"service":"erp-api","module":"http","correlation_id":"01a2491f-52be-7000-b9cc-ce1e46174e11","action":"request","method":"GET","path":"/api/public/v1/sales/sales-invoices","status":200,"duration_ms":3,"msg":"request completed"}
+{"level":30,"time":1796523119304,"service":"erp-api","module":"http","correlation_id":"01a2491f-52c5-7002-a32a-79e4abc82baa","action":"request","method":"GET","path":"/api/public/v1/sales/sales-invoices","status":200,"duration_ms":3,"msg":"request completed"}
+{"level":30,"time":1796523119309,"service":"erp-api","module":"http","correlation_id":"01a2491f-52cb-7000-ae57-726e35bef87d","action":"request","method":"GET","path":"/api/public/v1/sales/sales-invoices","status":200,"duration_ms":2,"msg":"request completed"}
+{"level":30,"time":1796523119335,"service":"erp-api","module":"http","correlation_id":"01a2491f-52de-7000-85cc-ba8235c60d6b","action":"request","method":"GET","path":"/api/v1/platform/api-keys/01a2491f-52b8-7000-bc5d-1248e49acf82/usage","status":200,"duration_ms":8,"msg":"request completed"}
+{"level":30,"time":1796523119347,"service":"erp-api","module":"http","correlation_id":"01a2491f-52e9-7000-b287-3089292147ea","action":"request","method":"POST","path":"/api/v1/platform/api-keys","status":201,"duration_ms":10,"msg":"request completed"}
+{"level":30,"time":1796523119359,"service":"erp-api","module":"http","correlation_id":"01a2491f-52f4-7000-97b7-4c5e926b7cea","action":"request","method":"GET","path":"/api/v1/platform/api-keys/01a2491f-52ef-7000-acf1-021e8a51a883/allowlist","status":200,"duration_ms":11,"msg":"request completed"}
+{"level":30,"time":1796523119365,"service":"erp-api","module":"http","correlation_id":"01a2491f-5303-7000-b7a9-c2675d82a030","action":"request","method":"GET","path":"/api/public/v1/sales/sales-invoices","status":200,"duration_ms":2,"msg":"request completed"}
+{"level":30,"time":1796523119375,"service":"erp-api","module":"http","correlation_id":"01a2491f-5307-7000-b750-25cb51b75dee","action":"request","method":"PUT","path":"/api/v1/platform/api-keys/01a2491f-52ef-7000-acf1-021e8a51a883/allowlist","status":200,"duration_ms":8,"msg":"request completed"}
+{"level":30,"time":1796523119389,"service":"erp-api","module":"http","correlation_id":"01a2491f-5314-7000-8641-eabf03c13547","action":"request","method":"PUT","path":"/api/v1/platform/api-keys/01a2491f-52ef-7000-acf1-021e8a51a883/allowlist","status":200,"duration_ms":9,"msg":"request completed"}
+{"level":30,"time":1796523119394,"service":"erp-api","module":"http","correlation_id":"01a2491f-5320-7001-983f-c9c77fa2720a","action":"request","method":"GET","path":"/api/public/v1/sales/sales-invoices","status":200,"duration_ms":2,"msg":"request completed"}
+{"level":30,"time":1796523119403,"service":"erp-api","module":"http","correlation_id":"01a2491f-5324-7000-bb0f-9c5541d72fc3","action":"request","method":"PUT","path":"/api/v1/platform/api-keys/01a2491f-52ef-7000-acf1-021e8a51a883/allowlist","status":200,"duration_ms":7,"msg":"request completed"}
+{"level":30,"time":1796523119408,"service":"erp-api","module":"http","correlation_id":"01a2491f-532e-7001-a27f-ca8090d9b032","action":"request","method":"GET","path":"/api/public/v1/sales/sales-invoices","status":200,"duration_ms":2,"msg":"request completed"}
+{"level":30,"time":1796523119417,"service":"erp-api","module":"http","correlation_id":"01a2491f-5332-7000-a2a2-0c501688ad44","action":"request","method":"POST","path":"/api/v1/platform/api-keys","status":201,"duration_ms":7,"msg":"request completed"}
+{"level":30,"time":1796523119425,"service":"erp-api","module":"http","correlation_id":"01a2491f-533b-7000-b1b0-6304d763545f","action":"request","method":"PUT","path":"/api/v1/platform/api-keys/01a2491f-5337-7000-8982-0cd8b0b40117/allowlist","status":422,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1796523119434,"service":"erp-api","module":"http","correlation_id":"01a2491f-5342-7001-9f2e-d3fca8437bdd","action":"request","method":"POST","path":"/api/v1/platform/api-keys","status":201,"duration_ms":7,"msg":"request completed"}
+{"level":30,"time":1796523119441,"service":"erp-api","module":"http","correlation_id":"01a2491f-534f-7000-8e45-9d2a0a2d7a50","action":"request","method":"GET","path":"/api/public/v1/sales/sales-invoices","status":200,"duration_ms":2,"msg":"request completed"}
+{"level":30,"time":1796523119448,"service":"erp-api","module":"http","correlation_id":"01a2491f-5352-7000-b6e6-6c80929920a6","action":"request","method":"GET","path":"/api/v1/platform/api-keys","status":200,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1796523119459,"service":"erp-api","module":"http","correlation_id":"01a2491f-5359-7000-b5fe-59fba79260c5","action":"request","method":"POST","path":"/api/v1/platform/api-keys","status":201,"duration_ms":10,"msg":"request completed"}
+{"level":30,"time":1796523119469,"service":"erp-api","module":"http","correlation_id":"01a2491f-536b-7000-b18d-5f3e8f1bd9f9","action":"request","method":"GET","path":"/api/public/v1/sales/sales-invoices","status":200,"duration_ms":2,"msg":"request completed"}
+{"level":30,"time":1796523119476,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ✓ src/__db__/api_platform/rate-limits.db.spec.ts (6 tests) 765ms
+{"level":30,"time":1796523119625,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1796523119650,"service":"erp-api","module":"notifications","channel":"fcm","disabled":true,"msg":"fcm channel DISABLED (FCM_CREDENTIALS unset) — pushes are logged + dropped as ok:false"}
+{"level":30,"time":1796523119652,"service":"erp-api","module":"notifications","template":"login_notification","correlation_id":"01a2491f-51dc-7000-ab4f-3fdc47f12ce8","msg":"email delivered"}
+{"level":30,"time":1796523119727,"service":"erp-api","module":"http","correlation_id":"01a2491f-5462-7000-90cb-3b07b9744afd","action":"request","method":"GET","path":"/api/public/v1/bi/partners?$top=50","status":200,"duration_ms":13,"msg":"request completed"}
+{"level":30,"time":1796523119735,"service":"erp-api","module":"http","correlation_id":"01a2491f-5474-7001-8f9f-7ce508d39b25","action":"request","method":"GET","path":"/api/public/v1/bi/partners?$filter=kind%20eq%20%27SUPPLIER%27","status":200,"duration_ms":3,"msg":"request completed"}
+{"level":30,"time":1796523119745,"service":"erp-api","module":"http","correlation_id":"01a2491f-547e-7000-b20c-e1bf50d33246","action":"request","method":"GET","path":"/api/public/v1/bi/partners?$filter=code%20contains%20%27BI-0003%27&$select=code,name","status":200,"duration_ms":3,"msg":"request completed"}
+{"level":30,"time":1796523119752,"service":"erp-api","module":"http","correlation_id":"01a2491f-5486-7000-b58d-ad23c79140c2","action":"request","method":"GET","path":"/api/public/v1/bi/partners?$orderby=code%20desc&$top=3&$skip=0&$select=code","status":200,"duration_ms":2,"msg":"request completed"}
+{"level":30,"time":1796523119758,"service":"erp-api","module":"http","correlation_id":"01a2491f-548c-7000-9073-451176342087","action":"request","method":"GET","path":"/api/public/v1/bi/partners?$filter=kind%20eq%20%27CUSTOMER%27%20and%20status%20eq%20%27ACTIVE%27&$select=code","status":200,"duration_ms":2,"msg":"request completed"}
+{"level":30,"time":1796523119765,"service":"erp-api","module":"http","correlation_id":"01a2491f-5492-7000-8cb0-5fb503e3074a","action":"request","method":"GET","path":"/api/public/v1/bi/partners?$select=code,name&$filter=code%20eq%20%27BI-0003%27&$format=csv","status":200,"duration_ms":3,"msg":"request completed"}
+{"level":30,"time":1796523119770,"service":"erp-api","module":"http","correlation_id":"01a2491f-5498-7000-aa5b-2dfc58b4899f","action":"request","method":"GET","path":"/api/public/v1/bi/partners?$top=5","status":200,"duration_ms":2,"msg":"request completed"}
+{"level":30,"time":1796523119788,"service":"erp-api","module":"http","correlation_id":"01a2491f-549e-7000-b59c-53c8919b8c5c","action":"request","method":"GET","path":"/api/public/v1/bi/items?$top=5","status":200,"duration_ms":14,"msg":"request completed"}
+{"level":30,"time":1796523119795,"service":"erp-api","module":"http","correlation_id":"01a2491f-54b0-7000-ac01-5bfc460820a9","action":"request","method":"GET","path":"/api/public/v1/bi/invoices?$top=5","status":200,"duration_ms":3,"msg":"request completed"}
+{"level":30,"time":1796523119802,"service":"erp-api","module":"http","correlation_id":"01a2491f-54b6-7001-8a14-e4d2366fe7e0","action":"request","method":"GET","path":"/api/public/v1/bi/journal-lines?$top=5","status":200,"duration_ms":4,"msg":"request completed"}
+{"level":30,"time":1796523119829,"service":"erp-api","module":"http","correlation_id":"01a2491f-54d3-7001-a8ef-fd4fa23d1010","action":"request","method":"GET","path":"/api/public/v1/bi/partners?$select=code,not_a_field","status":422,"duration_ms":2,"msg":"request completed"}
+{"level":30,"time":1796523119834,"service":"erp-api","module":"http","correlation_id":"01a2491f-54d9-7000-a728-5442c6096531","action":"request","method":"GET","path":"/api/public/v1/bi/partners?$filter=not_a_field%20eq%20%27x%27","status":422,"duration_ms":1,"msg":"request completed"}
+{"level":30,"time":1796523119840,"service":"erp-api","module":"http","correlation_id":"01a2491f-54de-7000-870a-808f65b46fb0","action":"request","method":"GET","path":"/api/public/v1/bi/partners?$filter=kind%20eq%20%27CUSTOMER%27%20or%20kind%20eq%20%27SUPPLIER%27","status":422,"duration_ms":2,"msg":"request completed"}
+{"level":30,"time":1796523119845,"service":"erp-api","module":"http","correlation_id":"01a2491f-54e3-7000-b15b-59b65db9a2c1","action":"request","method":"GET","path":"/api/public/v1/bi/ledger-entries?$top=1","status":422,"duration_ms":2,"msg":"request completed"}
+{"level":30,"time":1796523119858,"service":"erp-api","module":"http","correlation_id":"01a2491f-54f0-7000-ac5d-f5799e0ebcc5","action":"request","method":"GET","path":"/api/public/v1/bi/partners?$top=50","status":200,"duration_ms":2,"msg":"request completed"}
+{"level":30,"time":1796523119864,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ✓ src/__db__/api_platform/bi-feeds.db.spec.ts (8 tests) 365ms
+{"level":30,"time":1796523119986,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1796523120039,"service":"erp-api","module":"notifications","channel":"fcm","disabled":true,"msg":"fcm channel DISABLED (FCM_CREDENTIALS unset) — pushes are logged + dropped as ok:false"}
+{"level":30,"time":1796523120116,"service":"erp-api","module":"http","correlation_id":"01a2491f-55e4-7000-b813-b63ff5a86f29","action":"request","method":"GET","path":"/api/public/v1/openapi.json","status":200,"duration_ms":16,"msg":"request completed"}
+{"level":30,"time":1796523120245,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ✓ src/__db__/api_platform/openapi-parity.db.spec.ts (4 tests) 358ms
+{"level":30,"time":1796523120379,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1796523120404,"service":"erp-api","module":"notifications","channel":"fcm","disabled":true,"msg":"fcm channel DISABLED (FCM_CREDENTIALS unset) — pushes are logged + dropped as ok:false"}
+{"level":30,"time":1796523120476,"service":"erp-api","module":"http","correlation_id":"01a2491f-5758-7000-ade1-833246847f26","action":"request","method":"GET","path":"/api/public/v1/sales/sales-invoices","status":200,"duration_ms":4,"msg":"request completed"}
+{"level":30,"time":1796523120514,"service":"erp-api","module":"http","correlation_id":"01a2491f-5780-7000-ad8c-1cc6ee43771d","action":"request","method":"GET","path":"/api/public/v1/partners/partners","status":200,"duration_ms":2,"msg":"request completed"}
+{"level":30,"time":1796523120546,"service":"erp-api","module":"http","correlation_id":"01a2491f-57a0-7000-8337-86b6530ee703","action":"request","method":"GET","path":"/api/public/v1/partners/partners?q=XT-01A2491F","status":200,"duration_ms":2,"msg":"request completed"}
+{"level":30,"time":1796523120554,"service":"erp-api","module":"http","correlation_id":"01a2491f-57a9-7000-82ce-0feca62cdb95","action":"request","method":"GET","path":"/api/public/v1/partners/partners?q=XT-01A2491F","status":200,"duration_ms":1,"msg":"request completed"}
+{"level":30,"time":1796523120559,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ✓ src/__db__/api_platform/public-auth.db.spec.ts (7 tests) 282ms
+{"level":30,"time":1796523120733,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1796523120757,"service":"erp-api","module":"notifications","channel":"fcm","disabled":true,"msg":"fcm channel DISABLED (FCM_CREDENTIALS unset) — pushes are logged + dropped as ok:false"}
+{"level":30,"time":1796523120841,"service":"erp-api","module":"http","correlation_id":"01a2491f-58c0-7000-a524-ca778441cf54","action":"request","method":"GET","path":"/api/public/v1/streams/partner?endpoint=01a2491f-57dd-7000-8cde-4141333e7ff2&cursor=0&limit=25","status":200,"duration_ms":9,"msg":"request completed"}
+{"level":30,"time":1796523120848,"service":"erp-api","module":"http","correlation_id":"01a2491f-58cd-7000-97a3-48546d93a49f","action":"request","method":"GET","path":"/api/public/v1/streams/partner?endpoint=01a2491f-57dd-7000-8cde-4141333e7ff2&cursor=25&limit=25","status":200,"duration_ms":3,"msg":"request completed"}
+{"level":30,"time":1796523120855,"service":"erp-api","module":"http","correlation_id":"01a2491f-58d4-7001-8c09-eba0e777a4d6","action":"request","method":"GET","path":"/api/public/v1/streams/partner?endpoint=01a2491f-57dd-7000-8cde-4141333e7ff2&cursor=50&limit=25","status":200,"duration_ms":3,"msg":"request completed"}
+{"level":30,"time":1796523120861,"service":"erp-api","module":"http","correlation_id":"01a2491f-58da-7001-9395-9197a37ca02a","action":"request","method":"GET","path":"/api/public/v1/streams/partner?endpoint=01a2491f-57dd-7000-8cde-4141333e7ff2&cursor=60&limit=25","status":200,"duration_ms":3,"msg":"request completed"}
+{"level":30,"time":1796523120867,"service":"erp-api","module":"http","correlation_id":"01a2491f-58e1-7000-8e84-1f0ed0783ee0","action":"request","method":"GET","path":"/api/public/v1/streams/partner?endpoint=01a2491f-57dd-7000-8cde-4141333e7ff2&cursor=50&limit=50","status":200,"duration_ms":2,"msg":"request completed"}
+{"level":30,"time":1796523120874,"service":"erp-api","module":"http","correlation_id":"01a2491f-58e7-7001-92ff-2cd6eda732c5","action":"request","method":"GET","path":"/api/public/v1/streams/partner?endpoint=01a2491f-57dd-7000-8cde-4141333e7ff2&cursor=60","status":200,"duration_ms":3,"msg":"request completed"}
+{"level":30,"time":1796523120879,"service":"erp-api","module":"http","correlation_id":"01a2491f-58ed-7001-ac6f-e9dc874ef9f3","action":"request","method":"GET","path":"/api/public/v1/streams/ledger-entry?endpoint=01a2491f-57dd-7000-8cde-4141333e7ff2","status":422,"duration_ms":2,"msg":"request completed"}
+{"level":30,"time":1796523120885,"service":"erp-api","module":"http","correlation_id":"01a2491f-58f2-7001-bf15-83cca2ab970f","action":"request","method":"GET","path":"/api/public/v1/streams/partner?cursor=0","status":422,"duration_ms":3,"msg":"request completed"}
+{"level":30,"time":1796523120891,"service":"erp-api","module":"http","correlation_id":"01a2491f-58f8-7001-b948-085c11ce7df2","action":"request","method":"GET","path":"/api/public/v1/streams/partner?endpoint=01a2491f-58f6-7000-9b85-1302dc84358f","status":404,"duration_ms":3,"msg":"request completed"}
+{"level":30,"time":1796523120906,"service":"erp-api","module":"http","correlation_id":"01a2491f-5907-7000-af36-1b9f289f3acb","action":"request","method":"GET","path":"/api/public/v1/streams/partner?endpoint=01a2491f-57dd-7000-8cde-4141333e7ff2&cursor=0&limit=200","status":200,"duration_ms":3,"msg":"request completed"}
+{"level":30,"time":1796523120911,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ✓ src/__db__/api_platform/cdc-streams.db.spec.ts (6 tests) 330ms
+2026-12-06 02:12:01.121 UTC [20650] ERROR:  new row violates row-level security policy for table "api_keys"
+2026-12-06 02:12:01.121 UTC [20650] STATEMENT:  INSERT INTO api_keys (id, tenant_id, key_no, key_prefix, key_hash, name, scopes, rate_limit_tier, status) VALUES ($1, $2, 'K-999', 'erp_live_x', 'hash', 'forged', '{}', 'BUSINESS', 'ACTIVE')
+
+2026-12-06 02:12:01.127 UTC [20651] ERROR:  new row violates row-level security policy for table "api_ip_allowlists"
+2026-12-06 02:12:01.127 UTC [20651] STATEMENT:  INSERT INTO api_ip_allowlists (id, tenant_id, api_key_id, ip_address) VALUES ($1, $2, $3, '203.0.113.9')
+
+2026-12-06 02:12:01.135 UTC [20652] ERROR:  new row violates row-level security policy for table "api_usage_counters"
+2026-12-06 02:12:01.135 UTC [20652] STATEMENT:  INSERT INTO api_usage_counters (id, tenant_id, api_key_id, window_start, window_seconds, call_count) VALUES ($1, $2, $3, now(), 60, 1)
+
+2026-12-06 02:12:01.141 UTC [20653] ERROR:  new row violates row-level security policy for table "webhook_endpoints"
+2026-12-06 02:12:01.141 UTC [20653] STATEMENT:  INSERT INTO webhook_endpoints (id, tenant_id, endpoint_no, url, event_types, secret_ciphertext, secret_iv, secret_tag, status) VALUES ($1, $2, 'WH-999', 'https://forged.test/x', '{}', 'c', 'i', 't', 'ACTIVE')
+
+2026-12-06 02:12:01.147 UTC [20654] ERROR:  new row violates row-level security policy for table "webhook_deliveries"
+2026-12-06 02:12:01.147 UTC [20654] STATEMENT:  INSERT INTO webhook_deliveries (id, tenant_id, endpoint_id, seq, event_type, entity_type, entity_id, payload, attempts, status) VALUES ($1, $2, $3, 1, 'partner.updated', 'partner', $4, '{}', 0, 'PENDING')
+
+2026-12-06 02:12:01.175 UTC [20658] ERROR:  permission denied for table webhook_deliveries
+2026-12-06 02:12:01.175 UTC [20658] STATEMENT:  DELETE FROM webhook_deliveries WHERE id = $1
+
+2026-12-06 02:12:01.181 UTC [20659] ERROR:  permission denied for table api_keys
+2026-12-06 02:12:01.181 UTC [20659] STATEMENT:  DELETE FROM api_keys WHERE id = $1
+
+ ✓ src/__db__/api_platform/proof-pack.db.spec.ts (12 tests) 221ms
+ ✓ src/__db__/api_platform/api-key-lifecycle.db.spec.ts (6 tests) 66ms
+
+ Test Files  8 passed (8)
+      Tests  62 passed (62)
+   Start at  02:11:40
+   Duration  20.36s (transform 6.42s, setup 0ms, collect 11.05s, tests 3.77s, environment 0ms, prepare 52ms)
+
+2026-12-06 02:12:01.348 UTC [20519] LOG:  received fast shutdown request
+
+2026-12-06 02:12:01.348 UTC [20519] LOG:  aborting any active transactions
+
+2026-12-06 02:12:01.348 UTC [20668] FATAL:  terminating connection due to administrator command
+
+2026-12-06 02:12:01.350 UTC [20519] LOG:  background worker "logical replication launcher" (PID 20525) exited with exit code 1
+
+2026-12-06 02:12:01.351 UTC [20520] LOG:  shutting down
+
+2026-12-06 02:12:01.351 UTC [20520] LOG:  checkpoint starting: shutdown immediate
+
+(node:20578) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:20578) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-12-06 02:12:01.381 UTC [20520] LOG:  checkpoint complete: wrote 3681 buffers (22.5%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.019 s, sync=0.011 s, total=0.031 s; sync files=3688, longest=0.001 s, average=0.001 s; distance=36557 kB, estimate=36557 kB; lsn=0/3892020, redo lsn=0/3892020
+
+2026-12-06 02:12:01.389 UTC [20519] LOG:  database system is shut down
+

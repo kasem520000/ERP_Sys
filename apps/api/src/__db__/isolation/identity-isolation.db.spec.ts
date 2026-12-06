@@ -4512,12 +4512,102 @@ async function seedFixtures(superuser: {
     [TENANT_A, TENANT_B],
   );
 
+  // PHASE-055 (W-95, dated 2026-12-06 — the full-sweep catch, the 054
+  // W-81 identity-isolation-lag class): the public API & webhooks
+  // family's FIVE tables (migrations 0156/0157 + the 0164 audit axis)
+  // — the W-82 registry widening updated tables.registry.ts but NOT
+  // this suite's OWN_ROW/seedFixtures/MISMATCHED_INSERT triple; the
+  // full sweep exists to catch exactly this. The 5500000N id block,
+  // the 053/054 precedent's own shape (the composite FK refs point at
+  // each tenant's own key/endpoint fixtures so the FKs resolve inside
+  // each tenant's substrate; the sealed-secret triple carries
+  // base64url-shaped literals, never a plain secret).
+  await superuser.query(
+    `INSERT INTO api_keys
+       (id, tenant_id, key_no, key_prefix, key_hash, name, scopes, rate_limit_tier, status)
+     VALUES
+       ('55000001-0000-4000-8000-000000000001', $1, 'AK-ISO-1', 'erp_isokey',
+        'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+        'ISO fixture key', ARRAY['partners.view'], 'BUSINESS', 'ACTIVE'),
+       ('55000001-0000-4000-8000-000000000002', $2, 'AK-ISO-2', 'erp_isokey',
+        'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb',
+        'ISO fixture key', ARRAY['partners.view'], 'BUSINESS', 'ACTIVE')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO api_ip_allowlists
+       (id, tenant_id, api_key_id, ip_address, description)
+     VALUES
+       ('55000002-0000-4000-8000-000000000001', $1,
+        '55000001-0000-4000-8000-000000000001', '203.0.113.10', 'ISO fixture allowlist A'),
+       ('55000002-0000-4000-8000-000000000002', $2,
+        '55000001-0000-4000-8000-000000000002', '203.0.113.11', 'ISO fixture allowlist B')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO api_usage_counters
+       (id, tenant_id, api_key_id, window_start, window_seconds, call_count)
+     VALUES
+       ('55000003-0000-4000-8000-000000000001', $1,
+        '55000001-0000-4000-8000-000000000001', '2026-12-06T00:00:00Z', 60, 1),
+       ('55000003-0000-4000-8000-000000000002', $2,
+        '55000001-0000-4000-8000-000000000002', '2026-12-06T00:00:00Z', 60, 1)
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO webhook_endpoints
+       (id, tenant_id, endpoint_no, url, event_types,
+        secret_ciphertext, secret_iv, secret_tag, status)
+     VALUES
+       ('55000004-0000-4000-8000-000000000001', $1, 'WH-ISO-1',
+        'https://iso.example.test/hook', ARRAY['workflow.instance.completed'],
+        'aXNvZml4dHVyZWNpcGhlcnRleHRhMTIzNDU2Nzg5',
+        'aXNvZml4dHVyZWNpcGhlcnRpdg',
+        'aXNvZml4dHVyZWNpcGhlcnR0YWcxMg', 'ACTIVE'),
+       ('55000004-0000-4000-8000-000000000002', $2, 'WH-ISO-2',
+        'https://iso.example.test/hook', ARRAY['workflow.instance.completed'],
+        'aXNvZml4dHVyZWNpcGhlcnRleHRiMTIzNDU2Nzg5',
+        'aXNvZml4dHVyZWNpcGhlcnRpdmIxMg',
+        'aXNvZml4dHVyZWNpcGhlcnR0YWcyMDE', 'ACTIVE')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO webhook_deliveries
+       (id, tenant_id, endpoint_id, seq, event_type, entity_type, entity_id,
+        payload, attempts, status)
+     VALUES
+       ('55000005-0000-4000-8000-000000000001', $1,
+        '55000004-0000-4000-8000-000000000001', 1, 'invoice.created', 'invoice',
+        'b5b5b5b5-0000-4000-8000-000000000001', '{}', 0, 'PENDING'),
+       ('55000005-0000-4000-8000-000000000002', $2,
+        '55000004-0000-4000-8000-000000000002', 1, 'invoice.created', 'invoice',
+        'b5b5b5b5-0000-4000-8000-000000000002', '{}', 0, 'PENDING')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+
   // -- seedFixtures end --
 
 }
 
 /** Where each table's tenant-owned row id lives, per table. */
 const OWN_ROW: Record<string, [string, string]> = {
+  // PHASE-055 (W-95, dated 2026-12-06 — the full-sweep catch, the 054
+  // identity-isolation-lag class): the public API & webhooks family's
+  // FIVE tables' own-row pair (the 5500000N id block).
+  api_ip_allowlists: [
+    "55000002-0000-4000-8000-000000000001",
+    "55000002-0000-4000-8000-000000000002",
+  ],
+  api_keys: ["55000001-0000-4000-8000-000000000001", "55000001-0000-4000-8000-000000000002"],
+  api_usage_counters: [
+    "55000003-0000-4000-8000-000000000001",
+    "55000003-0000-4000-8000-000000000002",
+  ],
   audit_events: ["eeeeeeee-2000-4000-8000-000000000001", "eeeeeeee-2000-4000-8000-000000000002"],
   memberships: ["ffffffff-0000-4000-8000-000000000001", "ffffffff-0000-4000-8000-000000000002"],
   invitations: ["eeeeeeee-1000-4000-8000-000000000001", "eeeeeeee-1000-4000-8000-000000000002"],
@@ -4996,6 +5086,17 @@ const OWN_ROW: Record<string, [string, string]> = {
   // the A-suite probes key on `id` — the MESSAGE rows are the OWN_ROW pair.
   communication_log: ["48484841-0000-4000-8000-000000000001", "48484841-0000-4000-8000-000000000002"],
   // PHASE-042 manufacturing-execution cluster (0065/0066)
+  // PHASE-055 (W-95, dated 2026-12-06 — the full-sweep catch): the
+  // public API & webhooks family's FIVE tables' own-row pair (the
+  // 5500000N id block, alphabetized before work_centers).
+  webhook_deliveries: [
+    "55000005-0000-4000-8000-000000000001",
+    "55000005-0000-4000-8000-000000000002",
+  ],
+  webhook_endpoints: [
+    "55000004-0000-4000-8000-000000000001",
+    "55000004-0000-4000-8000-000000000002",
+  ],
   work_centers: ["49494942-0000-4000-8000-000000000001", "49494942-0000-4000-8000-000000000002"],
   routings: ["4a4a4a42-0000-4000-8000-000000000001", "4a4a4a42-0000-4000-8000-000000000002"],
   routing_operations: ["4b4b4b42-0000-4000-8000-000000000001", "4b4b4b42-0000-4000-8000-000000000002"],
@@ -6774,6 +6875,37 @@ const MISMATCHED_INSERT: Record<string, string> = {
        currency_code, source_ref)
      VALUES ('5400000e-3000-4000-8000-000000000003', $1, 'EQM-2026-ATK', '2026-06-16', 'ISSUE',
       300, 30000, 'SAR', 'attack share evidence 2026-06-16')`,
+  // PHASE-055 (W-95, dated 2026-12-06 — the full-sweep catch): the public
+  // API & webhooks family's A3 attack shapes — FK refs point at the FOREIGN
+  // tenant's own -02 substrate rows so the composite FKs resolve and the
+  // RLS WITH CHECK is the constraint that fires (the 054 class precedent).
+  api_keys: `INSERT INTO api_keys
+      (id, tenant_id, key_no, key_prefix, key_hash, name, scopes, rate_limit_tier, status)
+     VALUES ('55000001-3000-4000-8000-000000000003', $1, 'AK-ATK', 'erp_attackkey',
+      'cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc',
+      'attack key', ARRAY['partners.view'], 'BUSINESS', 'ACTIVE')`,
+  api_ip_allowlists: `INSERT INTO api_ip_allowlists
+      (id, tenant_id, api_key_id, ip_address, description)
+     VALUES ('55000002-3000-4000-8000-000000000003', $1,
+      '55000001-0000-4000-8000-000000000002', '203.0.113.99', 'attack allowlist')`,
+  api_usage_counters: `INSERT INTO api_usage_counters
+      (id, tenant_id, api_key_id, window_start, window_seconds, call_count)
+     VALUES ('55000003-3000-4000-8000-000000000003', $1,
+      '55000001-0000-4000-8000-000000000002', '2026-12-06T00:00:00Z', 3600, 1)`,
+  webhook_endpoints: `INSERT INTO webhook_endpoints
+      (id, tenant_id, endpoint_no, url, event_types,
+       secret_ciphertext, secret_iv, secret_tag, status)
+     VALUES ('55000004-3000-4000-8000-000000000003', $1, 'WH-ATK',
+      'https://attack.example.test/hook', ARRAY['invoice.created'],
+      'YXR0YWNrY2lwaGVydGV4dGNpcGhlcnRleHRh',
+      'YXR0YWNrY2lwaGVydGV2aXY',
+      'YXR0YWNrY2lwaGVydGV2YWcx', 'ACTIVE')`,
+  webhook_deliveries: `INSERT INTO webhook_deliveries
+      (id, tenant_id, endpoint_id, seq, event_type, entity_type, entity_id,
+       payload, attempts, status)
+     VALUES ('55000005-3000-4000-8000-000000000003', $1,
+      '55000004-0000-4000-8000-000000000002', 2, 'invoice.created', 'invoice',
+      'b5b5b5b5-0000-4000-8000-000000000002', '{}', 0, 'PENDING')`,
 };
 
 beforeAll(async () => {
