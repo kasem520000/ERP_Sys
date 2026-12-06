@@ -1,0 +1,101 @@
+
+ RUN  v3.2.7 /home/z/my-project/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... ok
+creating subdirectories ... 
+ok
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/my-project/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-06 06:01:02.494 UTC [29298] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-06 06:01:02.494 UTC [29298] LOG:  listening on IPv6 address "::1", port 44179
+2026-12-06 06:01:02.494 UTC [29298] LOG:  listening on IPv4 address "127.0.0.1", port 44179
+
+2026-12-06 06:01:02.495 UTC [29298] LOG:  listening on Unix socket "/tmp/.s.PGSQL.44179"
+
+2026-12-06 06:01:02.496 UTC [29301] LOG:  database system was shut down at 2026-12-06 06:01:02 UTC
+
+2026-12-06 06:01:02.497 UTC [29298] LOG:  database system is ready to accept connections
+
+{"level":30,"time":1796536877648,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1796536878210,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1796536878274,"service":"erp-api","module":"notifications","channel":"fcm","disabled":true,"msg":"fcm channel DISABLED (FCM_CREDENTIALS unset) — pushes are logged + dropped as ok:false"}
+{"level":30,"time":1796536878775,"service":"erp-api","module":"http","correlation_id":"01a249f1-45ee-7000-8629-b5aa5a9307ed","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":201,"msg":"request completed"}
+{"level":30,"time":1796536878935,"service":"erp-api","module":"http","correlation_id":"01a249f1-46c0-7000-955b-df2abec6d90b","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":151,"msg":"request completed"}
+{"level":30,"time":1796536878977,"service":"erp-api","module":"http","correlation_id":"01a249f1-475c-7000-b016-e070c1c45273","action":"request","method":"PUT","path":"/api/v1/devices/01a249f1-438a-7000-a0f1-3f8b6c81a78b/push-token","status":200,"duration_ms":37,"msg":"request completed"}
+{"level":30,"time":1796536878979,"service":"erp-api","module":"notifications","channel":"fcm","template":"invoice_posted_to_customer","rendered_for":"ar","ok":true,"provider_message_id":"projects/fake-project/messages/fcm-0001","msg":"fcm send resolved"}
+{"level":30,"time":1796536879006,"service":"erp-api","module":"http","correlation_id":"01a249f1-4786-7000-9a38-856b7f3f8cc6","action":"request","method":"PUT","path":"/api/v1/devices/01a249f1-43a4-7000-a584-0acc1219d0ab/push-token","status":200,"duration_ms":24,"msg":"request completed"}
+{"level":30,"time":1796536879007,"service":"erp-api","module":"notifications","channel":"fcm","template":"receipt_confirmed","rendered_for":"en","ok":true,"provider_message_id":"projects/fake-project/messages/fcm-0002","msg":"fcm send resolved"}
+{"level":30,"time":1796536879022,"service":"erp-api","module":"http","correlation_id":"01a249f1-47a3-7000-95d9-19e93754095d","action":"request","method":"PUT","path":"/api/v1/devices/01a249f1-438a-7000-a0f1-3f8b6c81a78b/push-token","status":200,"duration_ms":11,"msg":"request completed"}
+{"level":30,"time":1796536879044,"service":"erp-api","module":"http","correlation_id":"01a249f1-47b9-7000-a836-1b9e1fa03b12","action":"request","method":"PUT","path":"/api/v1/devices/01a249f1-438a-7000-a0f1-3f8b6c81a78b/push-token","status":200,"duration_ms":11,"msg":"request completed"}
+{"level":40,"time":1796536879045,"service":"erp-api","module":"notifications","channel":"fcm","dropped":["amount","price","total","balance","qty","value"],"tenant_id":"53535353-5353-5353-5353-535353535353","msg":"fcm data keys dropped (not in the safe mobile whitelist)"}
+{"level":30,"time":1796536879047,"service":"erp-api","module":"notifications","channel":"fcm","template":"invoice_posted_to_customer","rendered_for":"ar","ok":true,"provider_message_id":"projects/fake-project/messages/fcm-0003","msg":"fcm send resolved"}
+{"level":40,"time":1796536879047,"service":"erp-api","module":"notifications","channel":"fcm","tenant_id":"53535353-5353-5353-5353-535353535353","inWindow":3,"limit":2,"msg":"fcm send over per-tenant quota — reported ok:false (counted, not thrown)"}
+{"level":40,"time":1796536879047,"service":"erp-api","module":"notifications","channel":"fcm","tenant_id":"53535353-5353-5353-5353-535353535353","inWindow":4,"limit":2,"msg":"fcm send over per-tenant quota — reported ok:false (counted, not thrown)"}
+{"level":40,"time":1796536879172,"service":"erp-api","module":"notifications","channel":"fcm","disabled":true,"msg":"fcm channel disabled (FCM_CREDENTIALS unset) — sends are no-ops reported as ok:false"}
+{"level":30,"time":1796536879179,"service":"erp-api","module":"http","correlation_id":"01a249f1-4848-7000-bc17-e57ac9ac404b","action":"request","method":"PUT","path":"/api/v1/devices/01a249f1-43a7-7000-8d77-ed551cc8e869/push-token","status":401,"duration_ms":3,"msg":"request completed"}
+{"level":30,"time":1796536879190,"service":"erp-api","module":"http","correlation_id":"01a249f1-484d-7000-87ae-c3d83b9860a8","action":"request","method":"PUT","path":"/api/v1/devices/01a249f1-43a7-7000-8d77-ed551cc8e869/push-token","status":403,"duration_ms":9,"msg":"request completed"}
+{"level":30,"time":1796536879201,"service":"erp-api","module":"http","correlation_id":"01a249f1-4858-7000-8321-05f49be0931e","action":"request","method":"PUT","path":"/api/v1/devices/01a249f1-43a5-7000-a0ef-1000bb9bdbad/push-token","status":200,"duration_ms":9,"msg":"request completed"}
+{"level":30,"time":1796536879211,"service":"erp-api","module":"http","correlation_id":"01a249f1-4863-7000-b22f-465945f64951","action":"request","method":"PUT","path":"/api/v1/devices/01a249f1-43a5-7000-a0ef-1000bb9bdbad/push-token","status":422,"duration_ms":8,"msg":"request completed"}
+{"level":30,"time":1796536879223,"service":"erp-api","module":"http","correlation_id":"01a249f1-486d-7000-8b05-98f078f1a79d","action":"request","method":"PUT","path":"/api/v1/devices/01a249f1-43a5-7000-a0ef-1000bb9bdbad/push-token","status":200,"duration_ms":10,"msg":"request completed"}
+{"level":30,"time":1796536879233,"service":"erp-api","module":"http","correlation_id":"01a249f1-4879-7000-b9b9-13cb1c459d64","action":"request","method":"PUT","path":"/api/v1/devices/01a249f1-43a5-7000-a0ef-1000bb9bdbad/push-token","status":200,"duration_ms":8,"msg":"request completed"}
+{"level":30,"time":1796536879246,"service":"erp-api","module":"http","correlation_id":"01a249f1-4882-7000-a836-eefcf70a622f","action":"request","method":"PUT","path":"/api/v1/devices/01a249f1-43a7-7000-8d77-ed551cc8e869/push-token","status":422,"duration_ms":12,"msg":"request completed"}
+{"level":30,"time":1796536879269,"service":"erp-api","module":"http","correlation_id":"01a249f1-489c-7000-9467-3b641a60969c","action":"request","method":"PUT","path":"/api/v1/devices/01a249f1-43a5-7000-a0ef-1000bb9bdbad/push-token","status":422,"duration_ms":9,"msg":"request completed"}
+{"level":30,"time":1796536879302,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ✓ src/__db__/notifications/fcm-channel.spec.ts (8 tests) 1694ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  06:01:01
+   Duration  17.58s (transform 6.32s, setup 0ms, collect 10.92s, tests 1.69s, environment 0ms, prepare 53ms)
+
+2026-12-06 06:01:19.320 UTC [29298] LOG:  received fast shutdown request
+2026-12-06 06:01:19.320 UTC [29298] LOG:  aborting any active transactions
+
+2026-12-06 06:01:19.321 UTC [29298] LOG:  background worker "logical replication launcher" (PID 29304) exited with exit code 1
+2026-12-06 06:01:19.322 UTC [29299] LOG:  shutting down
+2026-12-06 06:01:19.323 UTC [29299] LOG:  checkpoint starting: shutdown immediate
+
+2026-12-06 06:01:19.353 UTC [29299] LOG:  checkpoint complete: wrote 3621 buffers (22.1%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.018 s, sync=0.012 s, total=0.031 s; sync files=3742, longest=0.001 s, average=0.001 s; distance=36719 kB, estimate=36719 kB; lsn=0/38BA780, redo lsn=0/38BA780
+
+2026-12-06 06:01:19.362 UTC [29298] LOG:  database system is shut down
+
+VITEST_EXIT=0

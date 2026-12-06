@@ -119,6 +119,16 @@ const envSchema = z.object({
   PAYMENTS_HYPERPAY_SECRET_KEY: z.string().optional(),
   PAYMENTS_PAYTABS_BASE_URL: z.string().default(""),
   PAYMENTS_PAYTABS_SECRET_KEY: z.string().optional(),
+  /**
+   * PHASE-056 (W-100 — T-05, D-09): the payment-links public surface's own
+   * origin — the token-bearing payer redirect (GET /api/v1/pay/pl/:token)
+   * and the provider callback URLs are built on it (the platform's own
+   * public base, never a fabricated provider endpoint; the live
+   * deployment's host configuration rides the DR-002 pre-production
+   * checklist). The local default is the API's own dev port (the
+   * WEB_BASE_URL convention's API twin).
+   */
+  PAYMENTS_LINKS_BASE_URL: z.string().default("http://localhost:3001"),
 });
 
 export type Env = z.infer<typeof envSchema>;

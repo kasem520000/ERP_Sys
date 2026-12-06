@@ -55,6 +55,100 @@ const DUE_DATE: TemplateVariable = {
   required: true,
   description: "The localized due date / تاريخ الاستحقاق مترجماً",
 };
+// PHASE-056 (W-100 — T-05, D-09): the payment-link delivery pair's own
+// variables — the secure token-bearing payer URL (the 055 show-once
+// discipline's own class: never a guessable sequence) + the link's expiry
+// (the 30-day documented constant's localized reading).
+const PAYMENT_URL: TemplateVariable = {
+  name: "payment_url",
+  required: true,
+  description: "The secure payment-link URL (the token-bearing redirect) / رابط الدفع الآمن",
+};
+const EXPIRY_DATE: TemplateVariable = {
+  name: "expiry_date",
+  required: true,
+  description: "The link's expiry date / تاريخ انتهاء صلاحية الرابط",
+};
+
+/**
+ * PHASE-056 (W-100 — T-05, D-09): the payment-link delivery templates —
+ * the secure link delivery through the 041 channels (the invoice →
+ * hosted-checkout rail's own message pair). The body carries the
+ * token-bearing payer URL (`payment_url`) + the invoice's amount + the
+ * 30-day expiry reading; the same key rides every channel (EMAIL subject
+ * required; WHATSAPP template-message shaped with the ordered positional
+ * parameters; SMS body-only).
+ */
+function paymentLinkTemplates(): BuiltinTemplate[] {
+  return [
+    {
+      key: "payments.link",
+      channel: "EMAIL",
+      locale: "ar",
+      module: "payments",
+      subject: `رابط دفع الفاتورة {{invoice_number}} — {{amount_due}}`,
+      body:
+        `عزيزي/عزيزتي {{customer_name}},\n\n` +
+        `يسعدنا إرسال رابط الدفع الآمن للفاتورة رقم {{invoice_number}} بمبلغ {{amount_due}}.\n\n` +
+        `يمكنكم السداد عبر الرابط التالي (صالح حتى {{expiry_date}}):\n` +
+        `{{payment_url}}\n\n` +
+        `سيتم تحويلكم إلى صفحة الدفع الآمنة لدى مزوّد خدمة الدفع.\n\n` +
+        `مع خالص التقدير،\nإدارة الحسابات`,
+      variables: [CUSTOMER_NAME, INVOICE_NUMBER, AMOUNT_DUE, PAYMENT_URL, EXPIRY_DATE],
+    },
+    {
+      key: "payments.link",
+      channel: "EMAIL",
+      locale: "en",
+      module: "payments",
+      subject: `Payment link — invoice {{invoice_number}} ({{amount_due}})`,
+      body:
+        `Dear {{customer_name}},\n\n` +
+        `Here is your secure payment link for invoice {{invoice_number}} for {{amount_due}}.\n\n` +
+        `You can settle it via the following link (valid until {{expiry_date}}):\n` +
+        `{{payment_url}}\n\n` +
+        `The link takes you to the hosted checkout page of our payment provider.\n\n` +
+        `Kind regards,\nAccounts Receivable`,
+      variables: [CUSTOMER_NAME, INVOICE_NUMBER, AMOUNT_DUE, PAYMENT_URL, EXPIRY_DATE],
+    },
+    {
+      key: "payments.link",
+      channel: "WHATSAPP",
+      locale: "ar",
+      module: "payments",
+      body:
+        `مرحباً {{customer_name}}، رابط الدفع الآمن للفاتورة {{invoice_number}} بمبلغ ` +
+        `{{amount_due}} (صالح حتى {{expiry_date}}): {{payment_url}}`,
+      variables: [CUSTOMER_NAME, INVOICE_NUMBER, AMOUNT_DUE, EXPIRY_DATE, PAYMENT_URL],
+    },
+    {
+      key: "payments.link",
+      channel: "WHATSAPP",
+      locale: "en",
+      module: "payments",
+      body:
+        `Hello {{customer_name}}, your secure payment link for invoice {{invoice_number}} ` +
+        `({{amount_due}}, valid until {{expiry_date}}): {{payment_url}}`,
+      variables: [CUSTOMER_NAME, INVOICE_NUMBER, AMOUNT_DUE, EXPIRY_DATE, PAYMENT_URL],
+    },
+    {
+      key: "payments.link",
+      channel: "SMS",
+      locale: "ar",
+      module: "payments",
+      body: `رابط دفع الفاتورة {{invoice_number}} بمبلغ {{amount_due}} (حتى {{expiry_date}}): {{payment_url}}`,
+      variables: [INVOICE_NUMBER, AMOUNT_DUE, EXPIRY_DATE, PAYMENT_URL],
+    },
+    {
+      key: "payments.link",
+      channel: "SMS",
+      locale: "en",
+      module: "payments",
+      body: `Payment link for invoice {{invoice_number}} ({{amount_due}}, until {{expiry_date}}): {{payment_url}}`,
+      variables: [INVOICE_NUMBER, AMOUNT_DUE, EXPIRY_DATE, PAYMENT_URL],
+    },
+  ];
+}
 
 function dunningTemplates(): BuiltinTemplate[] {
   const steps: { key: string; days: string; arDays: string; escalate: boolean }[] = [
@@ -321,6 +415,7 @@ export const BUILTIN_TEMPLATES: readonly BuiltinTemplate[] = Object.freeze([
   ...dunningTemplates(),
   ...digestTemplates(),
   ...nudgeTemplates(),
+  ...paymentLinkTemplates(),
 ]);
 
 const BUILTIN_INDEX = new Map(

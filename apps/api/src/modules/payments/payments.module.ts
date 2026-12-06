@@ -4,17 +4,25 @@
  * the production candidate + HyperPay/Tap/PayTabs the sandboxed candidates
  * + the fake authority for the documented-shape harness tests). The
  * services (the link lifecycle W-100 + the reconciliation W-101) wire this
- * module; this wave ships the port + the adapters + the registry.
+ * module; W-99 shipped the port + the adapters + the registry, W-100 ships
+ * the lifecycle service + the session-plane link-management routes + the
+ * public hosted-checkout redirect.
  */
 import { Module } from "@nestjs/common";
 
 import { env } from "../../config/env";
+import { AuditModule } from "../audit/audit.module";
+import { AccountingModule } from "../accounting/accounting.module";
+import { CommunicationModule } from "../communication/communication.module";
 import {
   ConfiguredCheckoutAdapter,
   MoyasarAdapter,
   TapAdapter,
 } from "./adapters/provider-adapters";
 import { type PaymentsProviderId, type PaymentsProviderPort } from "./domain/payments-port";
+import { PaymentLinksService } from "./application/payment-links";
+import { PaymentLinksController } from "./presentation/payment-links.controller";
+import { PaymentRedirectController } from "./presentation/payment-redirect.controller";
 
 /**
  * The adapter registry (the DR-002 resolution's set): the production
@@ -56,12 +64,18 @@ export function buildPaymentsAdapters(): ReadonlyMap<PaymentsProviderId, Payment
 }
 
 @Module({
+  imports: [AuditModule, AccountingModule, CommunicationModule],
+  controllers: [PaymentLinksController, PaymentRedirectController],
   providers: [
     {
       provide: "PAYMENTS_PROVIDER_REGISTRY",
       useFactory: buildPaymentsAdapters,
     },
+    // The lifecycle service: the registry by its DI token, the template +
+    // outbox + numbering + audit services by type (the imported modules'
+    // own exports).
+    PaymentLinksService,
   ],
-  exports: ["PAYMENTS_PROVIDER_REGISTRY"],
+  exports: ["PAYMENTS_PROVIDER_REGISTRY", PaymentLinksService],
 })
 export class PaymentsModule {}

@@ -1,0 +1,218 @@
+/**
+ * PHASE-056 (W-100 — T-05): the payment-links store — the 0165 register's
+ * own read/write face (Drizzle-parameterized SQL, the ambient tenant UoW)
+ * + the read-only cross-module probes (the 0027 "infrastructure-level
+ * existence reads" precedent verbatim: payments-owned probes into the
+ * sales-owned invoice + partners-owned contact tables — the composite FKs
+ * in migration 0165 guarantee the referential shape; these probes give the
+ * service its typed not-found/refusal errors BEFORE any provider call).
+ *
+ * The pre-GUC resolution (the 0159 api_key_by_hash pattern) runs through
+ * the SECURITY DEFINER projection erp.payment_link_by_token (migration
+ * 0170): the base connection (no tenant GUC — the tenant is the
+ * resolution's OUTPUT, never its input), the exact-token match on the
+ * globally-unique 64-hex column, the status/expiry/cancellation floors at
+ * the service (typed refusals, never an existence oracle).
+ */
+import { sql } from "drizzle-orm";
+
+import { generateUuidV7 } from "@erp/domain-core";
+
+import { getDb, type TenantDb } from "../../../infra/db/client";
+import { requireTenantContext } from "../../../infra/db/tenant-context";
+
+function tenantTx(): TenantDb {
+  const context = requireTenantContext();
+  if (context.tx === undefined) {
+    throw new Error("payment-link access requires an ambient tenant scope");
+  }
+  return context.tx;
+}
+
+/** The payment_links row (migration 0165 — D-09's lifecycle register). */
+export interface PaymentLinkRow {
+  readonly id: string;
+  readonly linkNo: string;
+  readonly invoiceId: string;
+  readonly providerId: string;
+  readonly providerRef: string;
+  readonly url: string;
+  readonly linkToken: string;
+  readonly amount: string;
+  readonly currencyCode: string;
+  readonly status: "ISSUED" | "PAID" | "EXPIRED" | "CANCELLED";
+  readonly expiresAt: string;
+  readonly paidAt: string | null;
+  readonly cancelledAt: string | null;
+  readonly cancelledBy: string | null;
+  readonly lastDeliveryChannel: "EMAIL" | "WHATSAPP" | "SMS" | null;
+  readonly description: string | null;
+  readonly descriptionAr: string | null;
+  readonly createdAt: string;
+  readonly createdBy: string | null;
+}
+
+const LINK_COLUMNS = sql`id, link_no AS "linkNo", invoice_id AS "invoiceId",
+  provider_id AS "providerId", provider_ref AS "providerRef", url,
+  link_token AS "linkToken", amount, currency_code AS "currencyCode", status,
+  expires_at AS "expiresAt", paid_at AS "paidAt", cancelled_at AS "cancelledAt",
+  cancelled_by AS "cancelledBy", last_delivery_channel AS "lastDeliveryChannel",
+  description, description_ar AS "descriptionAr", created_at AS "createdAt",
+  created_by AS "createdBy"`;
+
+export interface InsertPaymentLinkInput {
+  readonly linkNo: string;
+  readonly invoiceId: string;
+  readonly providerId: string;
+  readonly providerRef: string;
+  readonly url: string;
+  readonly linkToken: string;
+  readonly amount: string;
+  readonly currencyCode: string;
+  readonly expiresAt: string;
+  readonly description: string | null;
+  readonly descriptionAr: string | null;
+  readonly createdBy: string | null;
+}
+
+export async function insertLink(input: InsertPaymentLinkInput): Promise<PaymentLinkRow> {
+  const id = generateUuidV7();
+  const rows = await tenantTx().execute(sql`
+    INSERT INTO payment_links
+      (id, tenant_id, link_no, invoice_id, provider_id, provider_ref, url,
+       link_token, amount, currency_code, status, expires_at,
+       last_delivery_channel, description, description_ar, created_by)
+    VALUES (${id}, erp.current_tenant_id(), ${input.linkNo}, ${input.invoiceId},
+            ${input.providerId}, ${input.providerRef}, ${input.url},
+            ${input.linkToken}, ${input.amount}, ${input.currencyCode}, 'ISSUED',
+            ${input.expiresAt}, NULL, ${input.description}, ${input.descriptionAr},
+            ${input.createdBy})
+    RETURNING ${LINK_COLUMNS}`);
+  return (rows.rows as unknown as PaymentLinkRow[])[0]!;
+}
+
+export async function findLinkById(id: string): Promise<PaymentLinkRow | undefined> {
+  const rows = await tenantTx().execute(sql`
+    SELECT ${LINK_COLUMNS} FROM payment_links WHERE id = ${id} LIMIT 1`);
+  return (rows.rows as unknown as PaymentLinkRow[])[0];
+}
+
+/** The standing LIVE (ISSUED + unexpired) link for an invoice+provider. */
+export async function findLiveLinkForInvoice(
+  invoiceId: string,
+  providerId: string,
+): Promise<PaymentLinkRow | undefined> {
+  const rows = await tenantTx().execute(sql`
+    SELECT ${LINK_COLUMNS} FROM payment_links
+    WHERE invoice_id = ${invoiceId} AND provider_id = ${providerId}
+      AND status = 'ISSUED' AND expires_at > now()
+    ORDER BY created_at DESC LIMIT 1`);
+  return (rows.rows as unknown as PaymentLinkRow[])[0];
+}
+
+export async function listLinks(filter: {
+  invoiceId?: string;
+  status?: string;
+  limit: number;
+}): Promise<readonly PaymentLinkRow[]> {
+  const rows = await tenantTx().execute(sql`
+    SELECT ${LINK_COLUMNS} FROM payment_links
+    WHERE (${filter.invoiceId ?? null}::uuid IS NULL OR invoice_id = ${filter.invoiceId ?? null})
+      AND (${filter.status ?? null}::text IS NULL OR status = ${filter.status ?? null})
+    ORDER BY created_at DESC LIMIT ${filter.limit}`);
+  return rows.rows as unknown as PaymentLinkRow[];
+}
+
+/** CANCELLED ⇔ (cancelled_at + cancelled_by) — the 0165 shape CHECK pair. */
+export async function cancelLink(linkId: string, cancelledBy: string): Promise<void> {
+  await tenantTx().execute(sql`
+    UPDATE payment_links
+    SET status = 'CANCELLED', cancelled_at = now(), cancelled_by = ${cancelledBy},
+        updated_at = now(), version = version + 1
+    WHERE id = ${linkId}`);
+}
+
+/** The link row's own last-channel record (the evidence rides the outbox). */
+export async function setLastDeliveryChannel(
+  linkId: string,
+  channel: "EMAIL" | "WHATSAPP" | "SMS",
+): Promise<void> {
+  await tenantTx().execute(sql`
+    UPDATE payment_links SET last_delivery_channel = ${channel},
+        updated_at = now(), version = version + 1
+    WHERE id = ${linkId}`);
+}
+
+// -- the read-only cross-module probes (the 0027 precedent) -------------------
+
+/** The invoice fields the link's own floor reads (sales-owned table). */
+export interface InvoiceProbe {
+  readonly id: string;
+  readonly invoiceNo: string | null;
+  readonly customerId: string;
+  readonly partnerName: string;
+  readonly status: string;
+  readonly totalGross: string;
+  readonly currencyCode: string;
+}
+
+export async function findInvoiceForLink(invoiceId: string): Promise<InvoiceProbe | undefined> {
+  const rows = await tenantTx().execute(sql`
+    SELECT i.id, i.invoice_no AS "invoiceNo", i.customer_id AS "customerId",
+           COALESCE(p.name, i.customer_id::text) AS "partnerName",
+           i.status, i.total_gross AS "totalGross", i.currency_code AS "currencyCode"
+    FROM sales_invoices i
+    LEFT JOIN partners p ON p.id = i.customer_id
+    WHERE i.id = ${invoiceId} LIMIT 1`);
+  return (rows.rows as unknown as InvoiceProbe[])[0];
+}
+
+/** The partner's primary email (the dunning contact-resolution shape). */
+export async function findPartnerContactEmail(partnerId: string): Promise<string | null> {
+  const rows = await tenantTx().execute(sql`
+    SELECT email FROM partner_contacts
+    WHERE partner_id = ${partnerId} AND email IS NOT NULL
+    ORDER BY is_primary DESC, created_at
+    LIMIT 1`);
+  return (rows.rows as unknown as { email: string }[])[0]?.email ?? null;
+}
+
+/** The partner's primary phone, E.164 normalized (the dunning shape). */
+export async function findPartnerContactPhone(partnerId: string): Promise<string | null> {
+  const rows = await tenantTx().execute(sql`
+    SELECT phone FROM partner_contacts
+    WHERE partner_id = ${partnerId} AND phone IS NOT NULL
+    ORDER BY is_primary DESC, created_at
+    LIMIT 1`);
+  const phone = (rows.rows as unknown as { phone: string }[])[0]?.phone ?? null;
+  if (phone === null) {
+    return null;
+  }
+  return phone.startsWith("+") ? phone : `+${phone}`;
+}
+
+// -- the pre-GUC resolution (migration 0170's projection — the 0159 pattern) --
+
+/** The resolver's output — the 0170 RETURNS TABLE names are the contract. */
+export interface ResolvedPaymentLink {
+  readonly tenant_id: string;
+  readonly link_id: string;
+  readonly invoice_id: string;
+  readonly status: "ISSUED" | "PAID" | "EXPIRED" | "CANCELLED";
+  readonly expires_at: string;
+  readonly url: string;
+  readonly amount: string;
+  readonly currency_code: string;
+}
+
+/**
+ * THE PRE-GUC READ (RLS cannot serve it: the tenant is the resolution's
+ * OUTPUT) — the exact-token SECURITY DEFINER projection, base connection,
+ * one row by the globally-unique token (unenumerable by construction).
+ */
+export async function resolveLinkByToken(
+  token: string,
+): Promise<ResolvedPaymentLink | undefined> {
+  const rows = await getDb().execute(sql`SELECT * FROM erp.payment_link_by_token(${token})`);
+  return (rows.rows as unknown as ResolvedPaymentLink[])[0];
+}

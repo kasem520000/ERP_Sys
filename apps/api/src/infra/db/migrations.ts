@@ -1056,6 +1056,19 @@ export const MIGRATIONS: readonly string[] = [
   "0167_carriers",
   "0168_bank_feeds",
   "0169_integration_grants",
+  // PHASE-056 (W-100 — T-05, the payment links; the in-flight addition
+  // law's own dated slot, the 0159 precedent verbatim): 0170 — the pre-GUC
+  // payment-link token resolution (erp.payment_link_by_token: the exact-
+  // token SECURITY DEFINER projection, erp_definer-owned BYPASSRLS, the
+  // 0038/0058/0159 pre-auth discipline — the hosted-checkout redirect's own
+  // resolver; one globally-unique 64-hex token resolves to exactly one row,
+  // unenumerable) + the outbound source-type extension ('PAYMENT_LINK' —
+  // the D-09 delivery-evidence seam: the outbox rows join the link row
+  // one-to-one by (source_type, source_id); the 0162 constraint-
+  // re-expression precedent class). ZERO table delta (the catalog stays
+  // 412); zero permission delta (the drift stays 410 = 410); the chain
+  // 169 → 170.
+  "0170_payment_link_public_resolution",
 ];
 
 /**

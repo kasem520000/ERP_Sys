@@ -618,7 +618,17 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // 402 -> 410, zero-drift from the first increment, both sides
     // together) + the SIX feature flags (business+enterprise per D-04);
     // zero table delta (the catalog stays 412); the chain 164 -> 169.]
-    expect(files.at(-1)?.tag).toBe("0169_integration_grants");
+    // PHASE-056 (W-100 — T-05, the payment links; the in-flight addition
+    // law's own dated slot, the 0159 precedent verbatim):
+    // 0170_payment_link_public_resolution — the pre-GUC payment-link
+    // token resolution (erp.payment_link_by_token: the exact-token
+    // SECURITY DEFINER projection, erp_definer-owned BYPASSRLS, the
+    // 0038/0058/0159 pre-auth discipline) + the outbound source-type
+    // extension ('PAYMENT_LINK' — the D-09 delivery-evidence seam, the
+    // 0162 constraint-re-expression precedent class); zero table delta
+    // (the catalog stays 412); zero permission delta; the chain
+    // 169 -> 170.]
+    expect(files.at(-1)?.tag).toBe("0170_payment_link_public_resolution");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {

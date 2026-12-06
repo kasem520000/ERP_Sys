@@ -70,7 +70,13 @@ export type OutboxSourceType =
   | "NUDGE"
   | "MANUAL"
   | "CALENDAR"
-  | "NOTIFICATION";
+  | "NOTIFICATION"
+  // PHASE-056 (W-100 — T-05, D-09, migration 0170): the payment-link
+  // delivery-evidence seam — every payment-link send through the 041
+  // channels carries (source_type, source_id) = ('PAYMENT_LINK', the link's
+  // id); the outbox row IS the delivery evidence, the link row's
+  // last_delivery_channel the last channel that carried it.
+  | "PAYMENT_LINK";
 
 /** The enqueue input: everything RESOLVED (the caller renders templates). */
 export interface OutboxEnqueueInput {

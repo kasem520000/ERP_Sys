@@ -7362,6 +7362,47 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/bi/:entity",
     permission: "bi.read",
   },
+  // PHASE-056 (W-100 — T-05, D-09, dated 2026-12-06): THE PAYMENT LINKS —
+  // the session-plane link-management surface (the invoice → secure hosted
+  // link rail's own register): the issue (POST — the invoice floors + the
+  // PL- numbering + the provider's hosted page through the DR-002 adapter
+  // registry) · the register reads (GET list/detail — the console's own
+  // plane; the web board lands at W-110) · the CANCELLED transition · the
+  // secure delivery through the 041 channels (the outbox row IS the
+  // delivery evidence — source_type 'PAYMENT_LINK' + source_id = the
+  // link). The permission is the 0169 seeded key (owner + accountant per
+  // the 0142 finance-plane precedent); the feature gate is
+  // billing.payment_links (the 0169 seeded flag, business+enterprise).
+  // The billing.* namespace rides the public mirror (the auto-derivation
+  // — an integration key holding billing.payment_links.manage manages
+  // links through the public API plane too). ROUTE_PERMISSIONS
+  // 1,402 → 1,407; the payer-facing redirect joins PUBLIC_ROUTES below
+  // (the token IS the credential).
+  {
+    method: "POST",
+    path: "/api/v1/billing/payment-links",
+    permission: "billing.payment_links.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/billing/payment-links",
+    permission: "billing.payment_links.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/billing/payment-links/:id",
+    permission: "billing.payment_links.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/billing/payment-links/:id/cancel",
+    permission: "billing.payment_links.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/billing/payment-links/:id/deliver",
+    permission: "billing.payment_links.manage",
+  },
 ];
 
 /**
@@ -7492,6 +7533,17 @@ export const PUBLIC_ROUTES: readonly { method: string; path: string }[] = [
   // explicitly here — never an implicit exemption (the pre-auth surface
   // is registry-declared, the same discipline as every pre-auth row).
   { method: "GET", path: "/api/public/v1/openapi.json" },
+  // PHASE-056 (W-100 — T-05, D-09, dated 2026-12-06): the hosted-checkout
+  // redirect — the payer-facing public GET. The 64-hex link token IS the
+  // credential (the invitation-token/agency-callback pattern verbatim: the
+  // payer holds no session and no key; the token is GLOBALLY unique +
+  // unguessable — one presented token resolves to exactly one row through
+  // the 0170 SECURITY DEFINER projection, pre-GUC), and the response is a
+  // 302 to THE PROVIDER'S hosted page (the PCI scope stays out — no card
+  // data ever transits the platform; the customer-portal payment surfaces
+  // are 060's fence, honored). The typed refusals render unknown, malformed
+  // and foreign tokens IDENTICALLY (no existence oracle — A7 parity).
+  { method: "GET", path: "/api/v1/pay/pl/:token" },
 ];
 
 /** Routes whose POSTs require an Idempotency-Key header (IDEMPOTENCY §1). */

@@ -563,6 +563,21 @@ import {
 // rejection — 401-shaped like every credential error (ERROR_MODEL §2).
 import { AgencyTokenInvalidError } from "../../modules/sales/domain/sales-errors";
 import { SalesOrderNotFoundError } from "../../modules/sales/domain/sales-errors";
+// PHASE-056 (W-100 — T-05, D-09): the payment-link lifecycle's typed
+// family — the not-founds (404; A7 parity: an unknown token, a malformed
+// token, and a foreign tenant's token render identically, never an
+// existence disclosure) + the lifecycle conflicts (409: the standing
+// live-link floor + the state-invalid ladder refusals). The validation
+// floors (the invoice not-POSTED, the provider outside the registry, the
+// money floor, the channel/recipient shapes) fall through to the 422
+// default by design.
+import {
+  PaymentLinkNotFoundError,
+  PaymentLinkTokenInvalidError,
+  PaymentLinkInvoiceNotFoundError,
+  PaymentLinkAlreadyIssuedError,
+  PaymentLinkStateInvalidError,
+} from "../../modules/payments/domain/payment-link-errors";
 
 // PHASE-045 (T-04 — the hr core): the attendance not-found (404; A7
 // parity) + THE DATED T-03 REPAIR (2026-11-15): the T-03 hr error family
@@ -1882,6 +1897,26 @@ function domainStatus(error: DomainError): number {
     error instanceof WorkflowInstanceImmutableError ||
     error instanceof WorkflowSelfApprovalBlockedError ||
     error instanceof WorkflowDelegationCircularError
+  ) {
+    return HttpStatus.CONFLICT;
+  }
+  // PHASE-056 (W-100 — T-05, D-09): the payment-links' not-found family —
+  // 404 with A7 parity (an unknown token, a malformed token and a foreign
+  // link render identically — no existence oracle on the public plane).
+  if (
+    error instanceof PaymentLinkNotFoundError ||
+    error instanceof PaymentLinkTokenInvalidError ||
+    error instanceof PaymentLinkInvoiceNotFoundError
+  ) {
+    return HttpStatus.NOT_FOUND;
+  }
+  // PHASE-056 (W-100 — T-05, D-09): the payment-links' lifecycle conflicts
+  // — 409 (the standing live-link floor + the state-invalid ladder
+  // refusals: a lapsed link reads EXPIRED at runtime, a paid link is the
+  // provider event's own record).
+  if (
+    error instanceof PaymentLinkAlreadyIssuedError ||
+    error instanceof PaymentLinkStateInvalidError
   ) {
     return HttpStatus.CONFLICT;
   }
