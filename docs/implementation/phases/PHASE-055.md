@@ -1,6 +1,9 @@
 # PHASE-055 — Public API & Webhooks Platform
 
-> **Status:** NOT_STARTED — PLANNED (Blueprint v3.0, scope extended by v3.1/CR-46) · **Wave:** 3 / Stage 14 · **Register:** [CR-25](../../planning/COMPLETENESS_REGISTER.md)
+> **Status:** COMPLETE — DELIVERED 2026-12-06 (W-0 + W-82…W-96, the tag `phase/055` pending the
+> archive step; the completion report
+> [reports/PHASE-055-COMPLETION.md](reports/PHASE-055-COMPLETION.md) — #1…#10 ALL GREEN) ·
+> **Wave:** 3 / Stage 14 · **Register:** [CR-25](../../planning/COMPLETENESS_REGISTER.md)
 > **Evidence base:** [gap-analysis/ERP_FULL_GAP_ANALYSIS.md](../../planning/gap-analysis/ERP_FULL_GAP_ANALYSIS.md) §2 H-21 · §17 N-10/N-11/N-21 · §26.4 IN-19…IN-25 · §20 UX-09 · [gap-analysis/ERP_COMPLETENESS_GAP_REPORT.md](../../planning/gap-analysis/ERP_COMPLETENESS_GAP_REPORT.md) §2 OpenAPI designed-not-generated row · [gap-analysis/GAP_ANALYSIS_LAYER1_23_GAPS.md](../../planning/gap-analysis/GAP_ANALYSIS_LAYER1_23_GAPS.md) (L1-23 EDI — the v3.1 scope extension)
 
 ## 1. Phase Overview
