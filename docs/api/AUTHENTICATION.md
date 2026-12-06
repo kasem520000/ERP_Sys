@@ -1,6 +1,6 @@
 # Authentication
 
-> **Status:** STABLE · **Owner:** Offline & API Architecture · **Updated:** 2026-10-27
+> **Status:** STABLE · **Owner:** Offline & API Architecture · **Updated:** 2026-12-06 (PHASE-055 W-94 — the public API-key plane §8: the key auth + the scope model + the show-once law, INV-040) · 2026-10-27
 
 API specification of the identity surface per
 [ADR-0015](../architecture/ADR/ADR-0015-authentication.md): argon2id passwords, opaque
@@ -143,6 +143,7 @@ role/plan policy from a later phase (not at enrollment).
 | Device refresh token | 90 days rolling if used | 30 days unused | one-time-use on every exchange | device revocation / reuse detection / password reset (policy) |
 | Password reset token | 30 min | — | single-use | consumed / expired |
 | Support access (impersonation) | ≤ 4 h box | — | one grant per incident | explicit end, audited ([GLOSSARY](../GLOSSARY.md) "Support access") |
+| API key (public plane, §8) | optional `expires_at` set by the issuer (no default expiry) | — | rotation: the successor pair issued + predecessor revoked in ONE transaction | immediate revocation (`API_KEY_REVOKED`); expiry enforced at resolution (`API_KEY_EXPIRED`) |
 
 ## 7. Permission enforcement model
 
@@ -159,3 +160,85 @@ role/plan policy from a later phase (not at enrollment).
    server-final ([../offline/SECURITY_AND_DEVICE_MANAGEMENT.md](../offline/SECURITY_AND_DEVICE_MANAGEMENT.md) §5).
 4. Cross-tenant access returns `404 NOT_FOUND`, not `403` — no existence leak
    ([ERROR_MODEL.md](ERROR_MODEL.md) §3).
+
+## 8. Public API keys (the tenant public plane — PHASE-055)
+
+The `/api/public/v1/*` surface ([OPENAPI_STRATEGY.md](OPENAPI_STRATEGY.md) §2a)
+authenticates with **per-tenant API keys** — never user sessions, never device tokens.
+Implemented in PHASE-055 (migrations 0156–0164; INV-040; the `api_platform` module).
+Management is session-plane only: `/settings/api-keys` and `/settings/webhooks` behind
+the `api.keys.manage` / `api.webhooks.manage` permission families
+([../database/ENTITY_CATALOG.md](../database/ENTITY_CATALOG.md) "platform").
+
+### 8.1 Presentation and resolution
+
+- The request presents the raw key as `Authorization: Bearer erp_live_…` **or**
+  `X-API-Key: erp_live_…` — both forms accepted, one convention (this section).
+- The raw key is generated at the server (`erp_live_` / `erp_test_` prefixed, ≥256 bits
+  of entropy); the guard hashes the presented key with SHA-256 and resolves the row by
+  its **globally unique** `key_hash` (one presented key resolves to exactly one row).
+- **INV-040 (hashed-only storage):** the raw key is shown **exactly once** — at creation
+  or rotation, on the issuing response only — and is NEVER persisted, NEVER logged (the
+  logger scrub law), NEVER written to any other plane. Only the SHA-256 `key_hash` is
+  stored (64-hex CHECK floor); `key_prefix` (≤16 chars, never enough to reconstruct
+  the key) is the non-secret display fragment.
+- The status ladder: `ACTIVE` keys resolve; `REVOKED` keys refuse typed `API_KEY_REVOKED`
+  (403); expired keys refuse typed `API_KEY_EXPIRED` (403); an unresolvable presented
+  key refuses typed `API_KEY_INVALID` (401, generic — no existence disclosure at the
+  credential plane); a request with no key at all on the public plane refuses typed
+  `API_KEY_REQUIRED` (401).
+
+### 8.2 The scope model (scopes ARE permission keys)
+
+- A key's **scope set is a subset of the permissions matrix** — a scope IS a permission
+  key ([../security/AUTHORIZATION_MATRIX.md](../security/AUTHORIZATION_MATRIX.md); the
+  current 402-key set — the phase doc §2.6's "245-key matrix" letter is the v3.0-era
+  count, superseded honestly). A key can never hold a scope outside the matrix
+  (typed `API_SCOPE_UNKNOWN` refusal at issuance/edit).
+- **The privilege floor:** the issuance-time picker (and the scope-set edit) accepts
+  only scopes inside the **issuing principal's own permission set** — a key can never
+  hold a scope its issuer lacks (typed `API_SCOPE_PRIVILEGE_FLOOR`, 403).
+- **The enforcement floor:** an out-of-scope route invocation is refused typed
+  `API_KEY_SCOPE_REQUIRED` (403) with the missing scope named in the payload. The
+  standing PermissionsGuard re-enforces the same permission behind the pre-check
+  (defense in depth).
+- The **`bi.read` scoped-key class** (migration 0163) is the BI feed surface's own
+  matrix key — the OData/CSV feed plane ([OPENAPI_STRATEGY.md](OPENAPI_STRATEGY.md) §2c).
+
+### 8.3 The synthetic key-principal (RLS preserved)
+
+The guard constructs the key-principal on the **same SessionContext shape** as a user
+session: `activeTenantId` = the key's tenant (the tenant is resolved **from the key**,
+never a client claim), permissions = the key's scope set, `userId` = the key's id with a
+key-principal marker. The tenant GUC path rides the existing substrate — **RLS is
+preserved on public paths**: one tenant's key can never reach another tenant's data
+(attack-tested A1–A10 over the five platform tables). Audit events on the public plane
+carry the key's id on their own axis (`audit_events.actor_api_key_id`, migration 0164 —
+the composite FK to `api_keys`).
+
+### 8.4 Rate limits and IP allowlists (per-key floors, before controller logic)
+
+- **The sliding window** is plan-tiered per the key's tier column, declared as
+  settings-plane product data (`api.rate_limit_windows` — never scattered literals):
+  STARTER 60/min + 1,000/hour · BUSINESS 300/min + 5,000/hour · ENTERPRISE 1,200/min +
+  20,000/hour. Exceeding the window returns the typed `API_KEY_RATE_LIMITED` (429)
+  with `Retry-After` (seconds to the minute window's reset); the per-key counters
+  (`api_usage_counters`) reflect the calls — refused ones included — and are the
+  usage surfaces' data source.
+- **The IP allowlist** (`api_ip_allowlists`) follows the **exact-match law**: the empty
+  list = allow-all; a non-empty list requires the source IP to match one entry
+  **exactly** (IPv4/IPv6 literal). CIDR parsing is deliberately NOT shipped — a
+  malformed range is never a silent pass. A disallowed source refuses typed
+  `API_KEY_IP_NOT_ALLOWED` (403).
+- A key on the public plane can never reach the key/webhook management console (the
+  `api.*` namespace is excluded from the public surface — the privilege-escalation
+  floor; the single documented data-read exception is the CDC streams twin
+  `/api/public/v1/streams/:entity` under `api.deliveries.view`).
+
+### 8.5 Key lifecycle (session-plane management)
+
+Creation (the show-once reveal + the `created_by` audit) · the **rotation pair law**
+(rotation issues the successor and revokes the old key in ONE transaction — the pair
+linked by `rotated_to_key_id`; the raw successor shown once) · the revocation
+(immediate; a revoked key is frozen evidence, never deleted) · the optional
+`expires_at` · the throttled `last_used_at` tracking (the per-request write avoided).

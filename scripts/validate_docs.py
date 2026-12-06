@@ -162,6 +162,21 @@ def consolidation_marker_check() -> None:
           has("accounting/BUSINESS_WORKFLOWS.md", "G-67") and
           has("accounting/BUSINESS_WORKFLOWS.md", "INV-037") and
           has("accounting/BUSINESS_WORKFLOWS.md", "DR-052-01"))
+    # PHASE-055 (W-94, dated 2026-12-06): the public API & webhooks canon —
+    # the extended count 34 -> 35 declared at the master plan's §3 W-94
+    # (the four canon docs as delivered + the INV-040 canon row in the
+    # ID_LEDGER's reserved wording + the catalogs' binding rows).
+    check("3s. PHASE-055 public-platform canon present (the four docs + INV-040 + the catalogs)",
+          has("api/OPENAPI_STRATEGY.md", "PHASE-055") and
+          has("api/OPENAPI_STRATEGY.md", "/api/public/v1/openapi.json") and
+          has("api/API_VERSIONING.md", "/api/public/v1/") and
+          has("api/AUTHENTICATION.md", "INV-040") and
+          has("api/AUTHENTICATION.md", "X-API-Key") and
+          has("api/ERROR_MODEL.md", "API_KEY_SCOPE_REQUIRED") and
+          has("accounting/ACCOUNTING_INVARIANTS.md", "INV-040") and
+          has("product/FEATURE_CATALOG.md", "platform.api.public") and
+          has("ui/NAVIGATION_MODEL.md", "settings.api_keys") and
+          has("planning/COMPLETENESS_REGISTER.md", "CR-25"))
 
 
 def structure_check() -> None:

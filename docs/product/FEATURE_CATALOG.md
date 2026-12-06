@@ -763,3 +763,25 @@ W-52's first full-envelope run.
 | `treasury.vaults` | The vault registers + the multi-currency boxes | 053 | business + enterprise |
 | `treasury.travel` | The employee-spend family's travel plane — requests, advances, per-diem (L1-07) | 053 | business + enterprise |
 | `treasury.cards` | The corporate-card program — the register + the statement-import riding the bank machinery (L1-09) | 053 | business + enterprise |
+## PHASE-055 — the public API & webhooks horizontal pack (CR-25; the owner's launch dispatch §1a, 2026-12-05)
+
+The four platform flags — seeded at migration 0158 (the data-only grants block) with
+**STARTER at the declared neutral zero and NO industry-template manifest
+enablements** (the 0130/0142/0152 pattern verbatim: a HORIZONTAL capability,
+plan-gated never template-gated). The doc §4's own letter on the public flag's
+default: **ON for the enterprise-tier row ONLY** (business carries it at the
+declared neutral zero — a business tenant enables the public surface per-need
+through the entitlements plane). The closed catalog's dependency edges
+(`feature-catalog.ts`, the §5 same-PR law): `platform.api.public` and
+`platform.api.bi_feeds` resolve through `platform.api.keys` — every chain lands
+inside the business+enterprise grants. The `platform.api.bi_feeds` spelling is the
+F1 underscore law (the 0152 `ic_trade` precedent's own class: the entitlements
+key-shape floor admits the platform's underscore segments ONLY — the doc §4's
+`platform.api.bi-feeds` renamed at every site with the dated note).
+
+| key | Feature | Phase | Entitlement gate |
+|-----|---------|-------|------------------|
+| `platform.api.keys` | The tenant API-key register — the issue/rotate/revoke lifecycle (INV-040: the show-once raw + the SHA-256 at rest), the scope picker (the issuing principal's own set), the allowlist editor, the usage panel (`/settings/api-keys`) | 055 | business + enterprise |
+| `platform.api.public` | The versioned public plane — `/api/public/v1/*` generated from the route registry, the served + published OpenAPI 3.1 document, the per-key rate limits + IP allowlists, the CDC streams twin | 055 | **enterprise ON by default** (business + starter at the declared neutral zero) |
+| `platform.api.webhooks` | The OUTBOUND webhook engine — the eight `workflow.*` topics + the three CDC entity events, the HMAC-SHA256 signing, the backoff ladder (cap EIGHT, auto-disable), the delivery console with the manual resend (`/settings/webhooks`) | 055 | business + enterprise |
+| `platform.api.bi_feeds` | The read-only BI feeds — the OData-subset + CSV dual face over partners · items · invoices · journal lines, GET only, the `bi.read` scoped-key class | 055 | business + enterprise |
