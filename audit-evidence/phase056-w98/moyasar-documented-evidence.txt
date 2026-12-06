@@ -1,0 +1,128 @@
+=========== MOYASAR CREATE PAYMENT API ===========
+URL: https://docs.moyasar.com/api/payments/01-create-payment
+ 
+ Create Payment | Moyasar Online Docs 
+ Skip to main content Developer Documentation Getting Started Guides APIs SDKs eCommerce Plugins Dashboard API Introduction Authentication Pagination Metadata Idempotency Payments API Create Payment Fetch Payment List Payments Update Payment Refund Payment Capture Payment Void Payment Payment Status Reference Payment Intents API Card Authentication API Invoices API Payouts API Settlement API Internal Transactions API Sources API Other APIs Errors Payments API Create Payment Create Payment 
+ POST /payments 
+ Start a new Card, Apple Pay, Samsung Pay or STC Pay payment.
+The source object will define what payment is started. 
+ When a payment is started, the status will be one of: 
+ initiated 
+ paid 
+ failed 
+ If the payment is initiated then you need to complete the payment transaction by completing the payment
+challenge found in source.transaction_url depending on the payment source type. 
+ Request ​ 
+ application/json Body required given_id string A UUID (v4 is recommended) that you generate from your side and attach it with the payment creation request to support idempotency. 
+ It is going be the ID of the created payment. amount integer required A positive integer representing the payment amount in the smallest currency unit. 
+ Examples: 
+ 1.00 SAR = 100 
+ 1.00 KWD = 1000 
+ 1 JPY = 1 
+ currency Currency (string) required ISO-4217 three-letter currency code. description string Human readable description for the payment. This is shown to the merchant only and is not shown to the payer. callback_url uri A valid URL that is used to return the payer back to the merchant website after card payment is done. 
+ This field is required when source.type is creditcard or token . source object required A payment source object to be charged, such as Apple Pay, Samsung Pay, Credit Card, Credit Card Token, STC Pay, or SADAD Bill source. oneOf CreditCardRequest CardTokenPaymentRequest ApplePayRequest ApplePayDecryptTokenRequest SamsungPayRequest SamsungPayDecryptTokenRequest StcPayRequest SadadBillRequest type string required Possible values: [ creditcard ] name string required Possible values: <= 255 characters , Value must match regular expression ^[\w.-]+(?> [\w.-]+)+$ Card holder name using English charactars. Must be two names at least. number PanNumber (string) required Possible values: Value must match regular expression ^\d{16,19}$ The card number as a string without any separators. month integer required Possible values: >= 1 and <= 12 Card expiry month. year integer required Possible values: >= 2000 Card expiry year. cvc Cvc (string) required Possible values: >= 3 characters and <= 4 characters , Value must match regular expression ^\d{3,4}$ The card security code. CVV for Visa, CVC for Mastercard or CSC for other brands. Must be 4 digits long for AMEX. statement_descriptor string Possible values: <= 255 characters Allows the merchant to add extra information to the statement descriptor sent to issuer. 3ds boolean Default value: true Controls if 3DS is used for the payment. manual boolean Controls if the payment is authorized only without capturing. If the payment succeeds, the status will be set to authorized . save_card boolean If set to true , a token will be generated and returned along the payment response in source.token . This
+allows the merchant to use the token later for future payments. 
+ This requires Tokenization feature to be enabled for the merchant. card_auth_id uuid Reuse a standalone Moyasar authentication ( card_auth ) instead of running 3DS for this payment.
+The authentication must belong to the same account, be authenticated , unconsumed, and match the
+payment's card fingerprint, amount, and currency. 
+ Standalone 3D Secure is enabled only for selected merchants. Providing this field disables Moyasar's own
+3DS for the payment. card_auth_data object Bring your own 3DS values obtained elsewhere instead of running Moyasar's 3DS for this payment. Standalone 3D Secure is enabled only for selected merchants. Providing this field disables Moyasar's own
+3DS for the payment. provider string required Identifies where the 3DS data originated (e.g. the MPI or provider that produced it). eci string required Electronic Commerce Indicator. authentication_value string required The authentication value (CAVV / AAV), Base64 encoded. ds_transaction_id string required Directory Server transaction ID. version string required 3DS protocol version. transaction_status string required EMVC
+
+=========== MOYASAR CREATE INVOICE (payment links) ===========
+URL: https://docs.moyasar.com/api/invoices/01-create-invoice
+ 
+ Create Invoice | Moyasar Online Docs 
+ Skip to main content Developer Documentation Getting Started Guides APIs SDKs eCommerce Plugins Dashboard API Introduction Authentication Pagination Metadata Idempotency Payments API Payment Intents API Card Authentication API Invoices API Create Invoice Bulk Create Invoices List Invoices Fetch Invoice Update Invoice Cancel invoice Payouts API Settlement API Internal Transactions API Sources API Other APIs Errors Invoices API Create Invoice Create Invoice 
+ POST /invoices 
+ Create a Moyasar invoice to bill a customer and collect payment through a hosted payment page. 
+ Request ​ 
+ application/json Body required amount Amount (integer) required Possible values: >= 100 A positive integer representing the payment amount in the smallest currency unit. 
+ Examples: 
+ 1.00 SAR = 100 
+ 1.00 KWD = 1000 
+ 1 JPY = 1 
+ currency Currency (string) required ISO-4217 three-letter currency code. description string required An arbitrary string that you can attach to an invoice object. This may include a description of the merchandise or the service that your customer is billed for. The invoice description is displayed on the invoice alongside the amount when the invoice is presented to the user. callback_url uri An endpoint on your server that will get a POST request with the invoice object when the invoice is paid. 
+ Unlike Payment, this is not used to redirect the user, this is only used to send a notification. success_url uri An endpoint where the payer will be redirected to when the invoice is paid . back_url uri An endpoint on your site used for redirect when the user clicks on the back button. expired_at timestamp Specifies when the invoice will get expired. 
+ User will be prevented from paying the invoice once expired. 
+ The argument can be a date string (e.g. 2017-01-12) or datetime string (e.g. 2018-01-01T09:55:14.000Z) in ISO 8601 format (default is null). 
+ Specifying a date only will cause the time to be set to 00:00:00 which will cause the invoice to expire
+at the beginning of the day. phone string A Saudi mobile number to send the invoice payment link to by SMS, in any common format ( 05xxxxxxxx , 9665xxxxxxxx , 009665xxxxxxxx or +9665xxxxxxxx ). 
+ This field can only be used if you contacted Moyasar to set up your credentials. The SMS is sent when the invoice is created. If the request includes phone and the SMS cannot be delivered, the invoice is not created and the request fails with the error SMS could not be delivered , followed by the reason (for example insufficient balance or an invalid sender name). If the delivery status cannot be confirmed (for example the SMS provider does not answer in time), the invoice is kept and the error message contains its id, so check the invoice before retrying. 
+ Not supported when creating invoices in bulk. 
+ Responses ​ 201 400 401 403 Successful operation application/json Schema Example (from schema) Schema id uuid status InvoiceStatus (string) Possible values: [ initiated , paid , failed , refunded , canceled , on_hold , expired , voided ] amount integer currency Currency (string) ISO-4217 three-letter currency code. description string logo_url uri URL to the entity logo configured through Moyasar Dashboard amount_format string Formatted invoice amount with currency url uri URL for the checkout page that the merchant must present to the payer to pay the invoice. callback_url uri expired_at string created_at timestamp updated_at timestamp back_url uri success_url uri payments object[] Payment attempts made against this invoice Array [ id uuid required status Status (string) required Possible values: [ initiated , paid , authorized , failed , refunded , captured , voided , verified , expired ] Indicates the payment status. 
+ If the payment is in the initiated status, then an action must be taken (e.g. 3DS challenge) in order to
+complete the payment. 
+ The status expired applies to a SADAD bill that was not paid before its expired_at date. 
+ The status authorized is used when a scheme payment is made with manual: true option which will cause
+the system to authorize the payment only without capturing it. The merchant must capture the payment within
+time it will be voided automatically by the issuer. Please note that when an issuer voids the payment, the
+status will be kept authorized and WILL NOT BE updated by the system. amount integer required fee integer required Estimated payment fee (including VAT). currency Currency (string) required 
+
+=========== MOYASAR AUTH ===========
+URL: https://docs.moyasar.com/api/authentication
+ 
+ Authentication | Moyasar Online Docs 
+ Skip to main content Developer Documentation Getting Started Guides APIs SDKs eCommerce Plugins Dashboard API Introduction Authentication Pagination Metadata Idempotency Payments API Payment Intents API Card Authentication API Invoices API Payouts API Settlement API Internal Transactions API Sources API Other APIs Errors Authentication On this page Authentication 
+ Introduction ​ 
+ Moyasar's API uses  API Keys to authenticate requests. 
+ You can view and manage your API keys in the Moyasar Dashboard. 
+ Publishable Key ​ 
+ Sending cardholder data to the merchant backend is prohibited and will result in canceling the agreement between Moyasar and the merchant in addition to the immediate termination of the service. 
+ To address this issue, Moyasar has implemented a publishable API key, enabling merchants to initiate payments directly from the frontend or to tokenize card payments for later use in the merchant's backend. 
+ The publishable API key is restricted to a single operation only: 
+ Create Payment 
+ With this restriction, this API key is safe to be shipped into client code like browsers and mobile apps. 
+ Secret Key ​ 
+ The secret API key allows you to perform all operations related to your account. 
+ Unlike the publishable API key, the secret API key must be secret and only used from the merchant backend code. 
+ Rotate your secret key regularly. When you do, you can keep the old key working for a short overlap so your servers switch to the new key without downtime. See Rotate your secret key . 
+ If for any reason this key is leaked, regenerate it right away from Settings > API Keys in the Moyasar Dashboard and choose Stop it immediately , so the leaked key stops working at once. 
+ info For improved security, secret keys are now only partially visible in the dashboard. If you lose a key, you’ll need to regenerate it and store it securely. New keys are shown only once. Only secret key ID (which starts with sk_test_ or sk_live_ ) will remain visible and copyable. 
+ Sandbox Environment 
+ Moyasar provides a sandbox environment for testing purposes. Using the test mode doesn't affect your live data or interact with the banking networks. This allows you to test your integration and ensure everything is working correctly before going live with actual payments. 
+ Test API keys are prefixed with the following keywords: 
+ pk_test_ 
+ sk_test_ 
+ Live API keys on the other hand are prefixed with the following keywords: 
+ pk_live_ 
+ sk_live_ 
+ Basic Auth 
+ Authentication to the API is performed via  HTTP Basic Auth . 
+ You should send the Basic authentication scheme with the following fields: 
+ Username: <your_api_key> 
+ Password: <EMPTY> 
+ Important The password must be kept empty 
+ HTTPS ​ 
+ All API calls must be made over HTTPS; any API call made over HTTP will be rejected. 
+ Example ​ 
+ Here is an example of the List Payments endpoint in different programming languages 
+ PHP Ruby Java Python Node.js Curl C# require 'vendor/autoload.php' ; // Make sure Guzzle is installed via Composer use GuzzleHttp \ Client ; $client = new Client ( ) ; $response = $client -> get ( 'https://api.moyasar.com/v1/payments' , [ 'auth' => [ 'sk_test_123' , '' ] , ] ) ; echo $response -> getBody ( ) -> getContents ( ) ; # frozen_string_literal: true require 'http' HTTP . basic_auth ( user : 'sk_test_123' , pass : '' ) . get ( 'https://api.moyasar.com/v1/payments' ) String url = "https://api.moyasar.com/v1/payments" ; String username = "sk_test_123" ; String password = "" ; String credentials = username + ":" + password ; String encodedCredentials = java . util . Base64 . getEncoder ( ) . encodeToString ( credentials . getBytes ( ) ) ; HttpClient client = HttpClient . newHttpClient ( ) ; HttpRequest request = HttpRequest . newBuilder ( ) . uri ( URI . create ( url ) ) . header ( "Authorization" , "Basic " + encodedCredentials ) . build ( ) ; HttpResponse < String > response = client . send ( request , HttpResponse . BodyHandlers . ofString ( ) ) ; System . out . println ( response . body ( ) ) ; import requests url = 'https://api.moyasar.com/v1/payments' response = requests . get ( url , auth = ( 'sk_test_123' , '' ) ) print ( response . text ) const axios = require ( 'axios' ) ; let config = { method : 'get' , url : 'https://api.moyasar.com/v1/payments' , auth : { username : "sk_test_123" , password : "" } } ; axios . request ( config ) . then ( ( response ) => { console . log ( response . data ) ; } ) . c
+
+=========== MOYASAR PRICING ===========
+URL: https://moyasar.com/en/pricing
+ ميسر - بوابة الدفع الإلكتروني في السعودية 
+
+=========== MOYASAR TEST CARDS (sandbox quality) ===========
+URL: https://docs.moyasar.com/guides/card-payments/test-cards
+ 
+ Test Cards | Moyasar Online Docs 
+ Skip to main content Developer Documentation Getting Started Guides APIs SDKs eCommerce Plugins Dashboard Payment Operations Payment Intents Card Payments 5-Minute Integration Basic Integration Mobile SDKs Custom UI Test Cards Apple Pay Samsung Pay 3D Secure STC Pay SADAD Bill Tokenization Settlements Invoices Payouts Coupons Dashboard References Multi-Currency Account Funding Transactions Card Payments Test Cards On this page Test Cards 
+ Moyasar provides a sandbox environment for testing credit card payments without the need to have a live account
+or use real card numbers. This allows you to test your integration and ensure that everything is
+working correctly before going live with actual payments. 
+ Before You Start ​ 
+ You can use any of the cards below to simulate different payment scenarios. 
+ warning Using any card that is not listed below will result in a failed payment. 
+ Card Info ​ 
+ The following fields must contain syntactically correct values: 
+ Field Value Name Use any name made of at least two words Year Any future year Month Any future month relative the expiry year CVC Any Three digits code (Four digits for Amex) 
+ Mada ​ 
+ Card Number Status Message Response Code 3DS Note 4201320111111010 paid APPROVED 00 ---- 4201320000013020 failed UNSPECIFIED FAILURE 99 ---- 4201320000311101 failed INSUFFICIENT FUNDS 51 ---- 4201320131000508 failed DECLINED: LOST CARD 41 ---- 4201321234411220 failed DECLINED 05 ---- 4201322267774310 failed DECLINED: EXPIRED CARD 54 ---- 4201326324640570 failed DECLINED: EXCEEDS WITHDRAWAL LIMIT 61 ---- 4201321144311528 failed DECLINED: STOLEN CARD 43 ---- 
+ Visa ​ 
+ Card Number Status Message Response Code 3DS Note 4111118250252531 failed 3DS: attempted but not available, please ensure that you have enabled Online Purchase from your bank portal. ---- ECI 06 4111114005765430 paid APPROVED 00 Frictionless Authentication 4111111111111111 paid APPROVED 00 ---- 4111113343111067 failed 3DS service error occurred. ---- 3DS fails during enrollement check 4111116611600661 failed The card is not enrolled in 3DS service. ---- ---- 4111112205628150 failed 3DS service error occurred. ---- 3DS fails during authentication attempt 4111115784228433 failed The authentication attempt was rejected by the issuer bank. ---- ---- 4111115620358287 failed The authentication is unavailable, please try again later or contact issuer bank if problem persisted. ---- ---- 4123120000000000 failed UNSPECIFIED FAILURE 99 ---- 4123120001090000 failed INSUFFICIENT FUNDS 51 ---- 4123450131000508 failed DECLINED: LOST CARD 41 ---- 4123120001090109 failed DECLINED 05 ---- 4123128518640738 failed DECLINED: EXPIRED CARD 54 ---- 4123123033308648 failed DECLINED: EXCEEDS WITHDRAWAL LIMIT 61 ---- 4123125276780003 failed DECLINED: STOLEN CARD 43 ---- 
+ Mastercard ​ 
+ Card Number Status Message Response Code 3DS Note 5421080101000000 paid APPROVED 00 ---- 5105105105105100 failed UNSPECIFIED FAILURE 99 ---- 5457210001000092 failed INSUFFICIENT FUNDS 51 ---- 5204010101000000 failed DECLINED: LOST CARD 41 ---- 5204730000002514 failed DECLINED 05 ---- 5105107550274126 failed DECLINED: EXPIRED CARD 54 ---- 5105106475101067 failed DECLINED: EXCEEDS WITHDRAWAL LIMIT 61 ---- 5105107304607225 failed DECLINED: STOLEN CARD 43 ---- 
+ American Express ​ 
+ Card Number Status Message Response Code 3DS Note 340000000900000 paid APPROVED 00 ---- 371111111111114 failed UNSPECIFIED FAILURE 99 ---- 340033000000000 failed INS
+

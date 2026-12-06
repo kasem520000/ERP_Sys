@@ -27,7 +27,7 @@ follow their own protocol ([../accounting/ACCOUNTING_INVARIANTS.md](../accountin
 
 | Folder | Scope | Records |
 |--------|-------|---------|
-| [product/](product/README.md) | Pricing, packaging, payment providers, product-scope commitments | DR-001 (pricing tiers, OPEN), DR-002 (payment provider, OPEN), DR-003 (platform expansion v2.0, ACCEPTED) |
+| [product/](product/README.md) | Pricing, packaging, payment providers, product-scope commitments | DR-001 (pricing tiers, OPEN), DR-002 (payment provider, **RESOLVED — production candidate (Moyasar), 2026-12-06 at PHASE-056 W-98; the pre-production checklist attached**), DR-003 (platform expansion v2.0, ACCEPTED) |
 | [technical/](technical/README.md) | Operational-technical choices (vendors/tools) that do not change architecture — architecture decisions default to ADRs | DR-003 (observability vendors, OPEN) |
 | [accounting/](accounting/README.md) | Accounting policy defaults (costing, period conventions, financial-depth module policies) | DR-001 (costing method default, ACCEPTED), DR-002 (fixed assets, ACCEPTED), DR-003 (notes & installments, ACCEPTED), DR-004 (budgeting, ACCEPTED), DR-005 (payroll scope, ACCEPTED), DR-006 (consolidation, ACCEPTED) |
 | [compliance/](compliance/README.md) | Jurisdiction scope and timing (e-invoicing, tax reporting) | DR-001 (ZATCA scope/timing, OPEN), DR-002 (Yemen scope, OPEN), DR-003 (Egypt ETA scope, OPEN — draft, DEFERRED recommendation), GATE-DISCIPLINE-ZATCA (the submission-gate discipline record — ACTIVE, gates NOT_VERIFIED; PHASE-037) |
@@ -102,7 +102,7 @@ Open record status:
 |--------|-------|--------|--------|
 | OQ-001 | Product branding (legal entity name, domain) | *(to be opened under `product/` — blocking only marketing surfaces; placeholder "the Platform" governs)* | Not yet opened |
 | OQ-002 | Pricing tiers & entitlement matrix | [product/DR-001-pricing-tier-structure.md](product/DR-001-pricing-tier-structure.md) | OPEN — decide before PHASE-014 |
-| OQ-003 | Payment provider selection | [product/DR-002-payment-provider-selection.md](product/DR-002-payment-provider-selection.md) | OPEN — decide before PHASE-014 |
+| OQ-003 | Payment provider selection | [product/DR-002-payment-provider-selection.md](product/DR-002-payment-provider-selection.md) | RESOLVED 2026-12-06 (PHASE-056 W-98 — Moyasar the production candidate; the pre-production checklist attached) |
 | OQ-004 | ZATCA integration scope & timing | [compliance/DR-001-zatca-scope-and-timing.md](compliance/DR-001-zatca-scope-and-timing.md) | OPEN — decide before PHASE-023 planning |
 | OQ-005 | Yemen sales-tax filing formats at GA | [compliance/DR-002-yemen-scope.md](compliance/DR-002-yemen-scope.md) | OPEN — decide before PHASE-023 evaluation |
 | OQ-006 | Manufacturing depth at GA (MRP vs execution+costing) | *(to be opened under `product/` — assumption A-006 governs until then)* | Not yet opened |

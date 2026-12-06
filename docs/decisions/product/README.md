@@ -13,7 +13,7 @@ architecture owner.
 | Record | Title | Status | Decision deadline |
 |--------|-------|--------|-------------------|
 | [DR-001-pricing-tier-structure.md](DR-001-pricing-tier-structure.md) | Pricing tier structure & entitlement matrix | OPEN | Before PHASE-014 (billing implementation) |
-| [DR-002-payment-provider-selection.md](DR-002-payment-provider-selection.md) | Payment provider selection | OPEN | Before PHASE-014 (checkout implementation) |
+| [DR-002-payment-provider-selection.md](DR-002-payment-provider-selection.md) | Payment provider selection | **RESOLVED — production candidate (Moyasar), 2026-12-06 (PHASE-056 W-98 — the documented-evidence matrix + the pre-production checklist; the owner's launch dispatch §1a)** | Before PHASE-014 (checkout implementation) → resolved at PHASE-056 W-98 |
 | [DR-003-platform-expansion-v2.md](DR-003-platform-expansion-v2.md) | Platform expansion v2.0 — full financial depth (stages 9–11) + five industry commercial shells | **ACCEPTED** 2026-10-28 | Decided — binds post-GA staging (PHASE-026…034); MVP/GA gates unchanged |
 | [DR-P25-02-support-sla.md](DR-P25-02-support-sla.md) | Support SLA commitments per plan (OQ-008) | **PROPOSED** (post-GA slot) | Post-GA review, once staffing for the first GA cohorts is known (target: before the first Enterprise cohort) |
 | [DR-P25-03-personal-payments.md](DR-P25-03-personal-payments.md) | Personal-account online payments (OQ-007) | **PROPOSED** (post-GA slot) | Demand signal + DR-002 resolution (whichever is later) |

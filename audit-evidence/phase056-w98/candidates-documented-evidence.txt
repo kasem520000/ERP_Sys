@@ -1,0 +1,23 @@
+=========== HYPERPAY ===========
+URL: https://hyperpay.com
+ 
+ 403 Forbidden 
+ 403 Forbidden 
+
+
+URL: https://hyperpaydocs.com/
+
+
+=========== TAP ===========
+URL: https://developers.tap.company/
+ Tap API Docs 1.0 
+ For AI agents: the docs index is at https://developers.tap.company/llms.txt. Append .md to any documentation page URL to get its markdown version. Jump to Content Home Home Guides API Reference Home Log In Home Log In Developer documentation Developer Tools to Build Disruptive Payment Experiences API Reference Home Guides API Reference Ready to start building? 
+ Tap is on a mission to change how businesses and consumers in the Middle East accept and make payments online. 
+ Explore our well-documented developer docs to build powerful products with our flexible APIs. Access all local, regional, & global payment methods 
+ Your customers can scale globally by offering all popular payment methods across MENA, whether that's mada, KNET, Fawry, Apple Pay, Visa, Mastercard, Amex, Tabby, and many more. 
+ 
+
+=========== PAYTABS ===========
+URL: https://paytabs.com/
+ https://paytabs.com/en/ 
+

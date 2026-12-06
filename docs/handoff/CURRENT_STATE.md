@@ -548,7 +548,8 @@ table) and [NEXT_ACTION.md](NEXT_ACTION.md).
     `refundSettledPayment` + `syncPayouts`/`reconcilePayouts`/`listPayouts` + the
     `runPayoutReconciliation` job (provider-reported gross/fee/net vs settled
     payments in the window — RECONCILED or DRIFT with detail, never auto-corrected;
-    DR-002 OPEN — no production cutover claim); and `tests/authorities` — the
+    DR-002 RESOLVED 2026-12-06 — Moyasar the production candidate, the pre-production
+    checklist pending before any production cutover claim); and `tests/authorities` — the
     fake-zatca + fake-eta harnesses (in-process authority simulators driving the
     REAL registry + jobs through the submit/accept/reject/timeout/retry/DLQ
     scenario matrix; port-shaped only, zero wire-format knowledge).
@@ -1055,7 +1056,9 @@ table) and [NEXT_ACTION.md](NEXT_ACTION.md).
   fabricated; every refusal names the unmet GATE-1..GATE-4 items; DR-001 OPEN with
   option C recommended); Egypt ETA is NOT_STARTED (the DR-003 DEFERRED draft + the
   fake-eta evaluation harness); the payment production cutover is INCOMPLETE with
-  DR-002 OPEN (the sandbox is hardened). The `tests/authorities` harnesses
+  DR-002 RESOLVED 2026-12-06 — Moyasar the production candidate behind the port; the
+  pre-production checklist (the live sandbox e2e + the fee-sheet confirmation + the
+  security sign-off) pending before any production cutover (the sandbox is hardened). The `tests/authorities` harnesses
   (fake-zatca + fake-eta) drive the REAL registry + jobs through the
   submit/accept/reject/timeout/retry/DLQ scenario matrix; the chaos slice C-01…C-04
   runs with the submission jobs in the loop; `sales.commerce.manage` joins the
