@@ -147,6 +147,38 @@ const envSchema = z.object({
    * secret pass while the provider-coordinated rotation lands).
    */
   PAYMENTS_WEBHOOK_SECRET_PREVIOUS: z.string().optional(),
+  /**
+   * PHASE-056 (W-104 — T-09, D-10): the commerce OAuth tokens' own seal key
+   * (the AES-256-GCM sealed-token envelope — the webhook-secret pattern's
+   * own law; the identity fallback holds when unset, the einvoicing/
+   * webhook precedents). The Salla/Zid/Shopify/WooCommerce platform tokens
+   * live at rest ONLY as the sealed triples.
+   */
+  INTEGRATION_SECRET_KEY: z.string().optional(),
+  INTEGRATION_SECRET_KEY_ID: z.string().max(8).optional(),
+  /**
+   * PHASE-056 (W-104 — T-09, D-10): the commerce platform adapters'
+   * configuration — the OAuth app credentials (per platform) + the
+   * documented default bases (Salla: accounts.salla.sa + api.salla.dev —
+   * both PROBE-VERIFIED; Zid: the docs-shell-disclosed api.zid.sa — the
+   * exact wire paths ride the DR-002-class pre-production checklist, the
+   * placeholder-port law; Shopify: the shop's own domain carries the
+   * exchange, only the API version is env-typed). The client credentials
+   * ride the env baseline (never a plain column, never a log) — an
+   * adapter whose credentials are unset is NOT registered (the typed
+   * connect refusal discloses the env gap).
+   */
+  INTEGRATION_SALLA_OAUTH_BASE_URL: z.string().default("https://accounts.salla.sa"),
+  INTEGRATION_SALLA_API_BASE_URL: z.string().default("https://api.salla.dev"),
+  INTEGRATION_SALLA_CLIENT_ID: z.string().optional(),
+  INTEGRATION_SALLA_CLIENT_SECRET: z.string().optional(),
+  INTEGRATION_ZID_OAUTH_BASE_URL: z.string().default("https://oauth.zid.sa"),
+  INTEGRATION_ZID_API_BASE_URL: z.string().default("https://api.zid.sa"),
+  INTEGRATION_ZID_CLIENT_ID: z.string().optional(),
+  INTEGRATION_ZID_CLIENT_SECRET: z.string().optional(),
+  INTEGRATION_SHOPIFY_API_VERSION: z.string().default("2025-01"),
+  INTEGRATION_SHOPIFY_CLIENT_ID: z.string().optional(),
+  INTEGRATION_SHOPIFY_CLIENT_SECRET: z.string().optional(),
 });
 
 export type Env = z.infer<typeof envSchema>;

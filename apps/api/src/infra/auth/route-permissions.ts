@@ -7420,6 +7420,51 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/billing/payment-links/:id/refund",
     permission: "billing.refunds.manage",
   },
+  // PHASE-056 (W-104 — T-09, D-10, dated 2026-12-06): THE COMMERCE
+  // CONNECTIONS — the session-plane connection-management surface for the
+  // four platforms (Salla/Zid/Shopify/WooCommerce): the OAuth connect (the
+  // tokens SEALED at rest — the AES-256-GCM envelope; the woocommerce keys'
+  // direct arrival), the register reads (the health state verbatim — the
+  // REAL last-call outcome, never a fabricated healthy face), the sealed
+  // token rotation (the documented refresh grant), the health probe, and
+  // the deliberate disconnect. The permission is the 0169 seeded
+  // connections' own key per D-03's one-key-per-area letter
+  // (integrations.channels.manage — owner-only per the 0158
+  // integration-admin class); the feature gate is integrations.commerce
+  // (the 0169 seeded flag, business+enterprise). The integrations.* namespace
+  // rides the public mirror (the auto-derivation — an integration key
+  // holding integrations.channels.manage manages the connections through
+  // the public API plane too). ROUTE_PERMISSIONS 1,408 → 1,414.
+  {
+    method: "POST",
+    path: "/api/v1/integrations/channels",
+    permission: "integrations.channels.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/integrations/channels",
+    permission: "integrations.channels.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/integrations/channels/:id",
+    permission: "integrations.channels.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/integrations/channels/:id/refresh",
+    permission: "integrations.channels.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/integrations/channels/:id/health-check",
+    permission: "integrations.channels.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/integrations/channels/:id/disconnect",
+    permission: "integrations.channels.manage",
+  },
 ];
 
 /**

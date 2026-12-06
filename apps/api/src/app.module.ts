@@ -46,6 +46,11 @@ import { ApiPlatformModule } from "./modules/api_platform/api_platform.module";
 // payment-links rail's adapter set behind the payments port (Moyasar the
 // production candidate + the sandboxed candidates).
 import { PaymentsModule } from "./modules/payments/payments.module";
+// PHASE-056 (W-104 — T-09, D-10): the integrations module — the commerce
+// connections rail (the sealed-token OAuth store + the Salla/Zid/Shopify/
+// WooCommerce adapters behind the PHASE-023 commerce-port + the connection
+// health floor + the session-plane connection-management routes).
+import { IntegrationsModule } from "./modules/integrations/integrations.module";
 import { NotesModule } from "./modules/notes/notes.module";
 import { InstallmentsModule } from "./modules/installments/installments.module";
 // PHASE-028/029 (restored lineage): the budgeting + payroll modules.
@@ -110,6 +115,9 @@ import { UsageLimitGuard } from "./infra/auth/usage-limit.guard";
     ApiPlatformModule,
     // PHASE-056 (W-99): the payments adapters registry (the DR-002 set).
     PaymentsModule,
+    // PHASE-056 (W-104): the commerce connections rail (the sealed-token
+    // OAuth store + the four platform adapters + the health floor).
+    IntegrationsModule,
     NotesModule,
     InstallmentsModule,
     BudgetingModule,
