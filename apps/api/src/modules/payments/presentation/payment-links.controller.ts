@@ -54,7 +54,7 @@ const createLinkSchema = z.object({
 
 const listQuerySchema = z.object({
   invoiceId: UUID.optional(),
-  status: z.enum(["ISSUED", "PAID", "EXPIRED", "CANCELLED"]).optional(),
+  status: z.enum(["ISSUED", "PAID", "EXPIRED", "CANCELLED", "REFUNDED"]).optional(),
   limit: z.coerce.number().int().min(1).max(500).optional(),
 });
 

@@ -7403,6 +7403,23 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/billing/payment-links/:id/deliver",
     permission: "billing.payment_links.manage",
   },
+  // PHASE-056 (W-102 — T-07, D-08, dated 2026-12-06): THE REFUNDS — the
+  // refund request against a PAID link (full/partial — the provider
+  // refund call + the reversal journal through the ONE posting engine on
+  // its OWN source key + the link's refund reflection: the full remainder
+  // flips REFUNDED, a partial refund KEEPS the row PAID). The permission
+  // is the 0169 seeded refunds' own key per D-03's one-key-per-area
+  // letter (billing.refunds.manage — owner + accountant per the 0142
+  // finance-plane precedent); the feature gate is billing.payment_links
+  // (the 0169 seeded flag). The billing.* namespace rides the public
+  // mirror (the auto-derivation — an integration key holding
+  // billing.refunds.manage refunds through the public API plane too).
+  // ROUTE_PERMISSIONS 1,407 → 1,408.
+  {
+    method: "POST",
+    path: "/api/v1/billing/payment-links/:id/refund",
+    permission: "billing.refunds.manage",
+  },
 ];
 
 /**

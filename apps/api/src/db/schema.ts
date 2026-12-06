@@ -13971,6 +13971,14 @@ export const paymentLinks = pgTable(
     paidAt: timestamp("paid_at", { withTimezone: true, mode: "string" }),
     cancelledAt: timestamp("cancelled_at", { withTimezone: true, mode: "string" }),
     cancelledBy: uuid("cancelled_by"),
+    // PHASE-056 (W-102 — T-07, migration 0172): the refund shape — the
+    // provider's payment id (recorded at the paid seam, the refund call's
+    // join key) + the cumulative refunded bounds + the full-refund stamp.
+    providerPaymentRef: text("provider_payment_ref"),
+    refundedAt: timestamp("refunded_at", { withTimezone: true, mode: "string" }),
+    refundedAmount: numeric("refunded_amount", { precision: 20, scale: 4 })
+      .notNull()
+      .default("0"),
     lastDeliveryChannel: text("last_delivery_channel"),
     description: text("description"),
     descriptionAr: text("description_ar"),

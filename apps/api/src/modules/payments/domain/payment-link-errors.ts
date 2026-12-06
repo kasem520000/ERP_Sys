@@ -267,3 +267,87 @@ export class PaymentSettlementAccountUnmappedError extends DomainError {
     );
   }
 }
+
+// PHASE-056 (W-102 — T-07, D-08): the refund rail's typed refusal family —
+// the lifecycle floor (409: only a PAID link refunds — the 0165 ladder's own
+// state machine) + the money floors (422: the never-over-refund bounds on
+// the cumulative refunded_amount) + the join-key floor (422: the provider's
+// payment ref was never recorded — fail-closed, never a guess) + the
+// receipt floor (422: the paid link's posted receipt is the refund journal's
+// own anchor — the one-posting-engine law's reflection).
+
+/** The link is not in the refundable PAID state — 409 (the ladder's floor). */
+export class PaymentRefundStateInvalidError extends DomainError {
+  constructor(linkNo: string, status: string) {
+    super(
+      "PAYMENT_REFUND_STATE_INVALID",
+      `the payment link ${linkNo} is ${status} — only a PAID link can be refunded (the 0165 ladder's own floor; a partial refund keeps the row PAID, the full remainder flips REFUNDED)`,
+      {
+        linkNo,
+        status,
+        bilingual: {
+          ar: `رابط الدفع ${linkNo} حالته ${status} — لا يُسترد إلا رابط مدفوع (الاسترداد الجزئي يُبقيه مدفوعًا، والكامل يجعله مستردًا)`,
+          en: `the payment link ${linkNo} is ${status} — only a PAID link can be refunded`,
+        },
+      },
+    );
+  }
+}
+
+/** The refund amount is outside (0, the unrefunded remainder] — 422. */
+export class PaymentRefundAmountInvalidError extends DomainError {
+  constructor(input: { requested: string; remaining: string; refunded: string; amount: string }) {
+    super(
+      "PAYMENT_REFUND_AMOUNT_INVALID",
+      `the refund amount ${input.requested} is outside (0, ${input.remaining}] — the link ${input.amount} carries a cumulative refunded ${input.refunded} (the never-over-refund floor)`,
+      {
+        requested: input.requested,
+        remaining: input.remaining,
+        refunded: input.refunded,
+        amount: input.amount,
+        bilingual: {
+          ar: `مبلغ الاسترداد ${input.requested} خارج النطاق (0, ${input.remaining}] — رابط بمبلغ ${input.amount} ومسترد تراكميًا ${input.refunded} (أرضية عدم تجاوز الاسترداد)`,
+          en: `the refund amount ${input.requested} is outside (0, ${input.remaining}] — the never-over-refund floor`,
+        },
+      },
+    );
+  }
+}
+
+/**
+ * The provider's payment ref was never recorded — 422, fail-closed (the
+ * paid event's envelope carried none; the refund call's own join key is
+ * never guessed — the re-issue path is the provider's own dashboard).
+ */
+export class PaymentRefundPaymentRefMissingError extends DomainError {
+  constructor(linkNo: string) {
+    super(
+      "PAYMENT_REFUND_PAYMENT_REF_MISSING",
+      `the payment link ${linkNo} carries no recorded provider payment ref (the paid event's envelope carried none) — the refund refuses typed rather than guess the provider's payment id`,
+      {
+        linkNo,
+        bilingual: {
+          ar: `رابط الدفع ${linkNo} بلا معرّف دفع مسجّل لدى المزوّد (حملة حدث الدفع لم تحمله) — يُرفض الاسترداد بصيغة معرّفة بدلًا من التخمين`,
+          en: `the payment link ${linkNo} carries no recorded provider payment ref — the refund refuses typed rather than guess`,
+        },
+      },
+    );
+  }
+}
+
+/** The paid link's posted receipt is missing — 422 (the mirror's anchor). */
+export class PaymentRefundReceiptMissingError extends DomainError {
+  constructor(linkNo: string) {
+    super(
+      "PAYMENT_REFUND_RECEIPT_MISSING",
+      `the payment link ${linkNo} has no posted receipt on its PROCESSED provider event — the refund journal's mirror anchor (the receipt's own rate) is the posting engine's law, never a parallel rate source`,
+      {
+        linkNo,
+        bilingual: {
+          ar: `رابط الدفع ${linkNo} بلا سند قبض مرحّل على حدثه المعالج — مرساة قيد الاسترداد المرآتي هي سعر سند القبض نفسه، لا مصدر سعر موازٍ`,
+          en: `the payment link ${linkNo} has no posted receipt on its PROCESSED provider event — the refund journal's mirror anchor`,
+        },
+      },
+    );
+  }
+}

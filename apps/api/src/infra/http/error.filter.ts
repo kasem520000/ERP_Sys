@@ -577,6 +577,13 @@ import {
   PaymentLinkInvoiceNotFoundError,
   PaymentLinkAlreadyIssuedError,
   PaymentLinkStateInvalidError,
+  // PHASE-056 (W-102 — T-07, D-08): the refund lifecycle refusal — 409
+  // (only a PAID link refunds; a partial refund KEEPS the row PAID, the
+  // full remainder flips REFUNDED — the 0172 ladder's own floor). The
+  // money floors (the never-over-refund bounds, the missing provider
+  // payment ref, the missing mirror-anchor receipt) fall through to the
+  // 422 default by design.
+  PaymentRefundStateInvalidError,
   // PHASE-056 (W-101 — T-06, D-07): the webhook's resolution refusal —
   // 404 (A7 parity: an unresolvable provider ref renders identically for
   // unknown and foreign refs, no oracle on the public plane). The
@@ -1916,6 +1923,12 @@ function domainStatus(error: DomainError): number {
     error instanceof PaymentWebhookUnresolvedError
   ) {
     return HttpStatus.NOT_FOUND;
+  }
+  // PHASE-056 (W-102 — T-07): the refund lifecycle floor — only a PAID
+  // link refunds (the 409 conflict family — the ladder's own state
+  // machine, the cancel/deliver twin's own class).
+  if (error instanceof PaymentRefundStateInvalidError) {
+    return HttpStatus.CONFLICT;
   }
   // PHASE-056 (W-100 — T-05, D-09): the payment-links' lifecycle conflicts
   // — 409 (the standing live-link floor + the state-invalid ladder

@@ -120,6 +120,10 @@ export interface PaymentsWebhookPayload {
   readonly data: {
     /** The provider's invoice id — the link's own join key. */
     readonly provider_ref: string;
+    /** The provider's payment id when the callback carries one (PHASE-056
+     * W-102 — the refund rail's own join key, recorded at the paid event's
+     * processing seam; absent = the callback carried none). */
+    readonly payment_ref?: string;
     readonly status: string;
     readonly amount: number;
     readonly currency: string;
@@ -169,6 +173,24 @@ export function parsePaymentsWebhook(rawBody: string): PaymentsWebhookParse {
   ) {
     return { ok: false, reason: "shape" };
   }
+  // PHASE-056 (W-102 — T-07): the OPTIONAL payment_ref — the provider's
+  // payment id when the callback carries one (the refund rail's join key,
+  // recorded at the paid seam; absent = the callback carried none — never
+  // a partial parse on the optional fields).
+  const paymentRefUnknown = payload.payment_ref;
+  if (paymentRefUnknown !== undefined && paymentRefUnknown !== null) {
+    if (
+      typeof paymentRefUnknown !== "string" ||
+      paymentRefUnknown.length < 1 ||
+      paymentRefUnknown.length > 128
+    ) {
+      return { ok: false, reason: "shape" };
+    }
+  }
+  const paymentRef =
+    typeof paymentRefUnknown === "string" && paymentRefUnknown.length >= 1
+      ? paymentRefUnknown
+      : undefined;
   return {
     ok: true,
     payload: {
@@ -177,6 +199,7 @@ export function parsePaymentsWebhook(rawBody: string): PaymentsWebhookParse {
       created_unix,
       data: {
         provider_ref: payload.provider_ref,
+        ...(paymentRef === undefined ? {} : { payment_ref: paymentRef }),
         status: payload.status,
         amount: payload.amount,
         currency: payload.currency,

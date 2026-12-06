@@ -26,6 +26,7 @@ import { FakePaymentsProvider } from "../../modules/payments/domain/payments-por
 import type { PaymentsProviderId, PaymentsProviderPort } from "../../modules/payments/domain/payments-port";
 import { PaymentLinksService } from "../../modules/payments/application/payment-links";
 import { PaymentReconciliationService } from "../../modules/payments/application/payment-reconciliation";
+import { PaymentRefundsService } from "../../modules/payments/application/payment-refunds";
 import { withTenant } from "../../infra/db/tenant-context";
 import {
   S_ACTOR,
@@ -77,6 +78,21 @@ export function buildPaymentReconciliationService(): PaymentReconciliationServic
     ["sandbox", fakeProvider],
   ]);
   return new PaymentReconciliationService(registry, receipts, allocations, audit);
+}
+
+/**
+ * The refunds service under test (W-102): the fake authority's registry +
+ * the REAL posting service (D-08's one-posting-engine law — the reversal
+ * journal posts through the ONE engine on its own source key, never a
+ * parallel posting path) + the audit service.
+ */
+export function buildPaymentRefundsService(): PaymentRefundsService {
+  const audit = new AuditService(new DrizzleAuditStore());
+  const posting = new PostingService(audit, new PartnerSubledgerService());
+  const registry = new Map<PaymentsProviderId, PaymentsProviderPort>([
+    ["sandbox", fakeProvider],
+  ]);
+  return new PaymentRefundsService(registry, audit, posting);
 }
 
 export interface PaymentsFixture {

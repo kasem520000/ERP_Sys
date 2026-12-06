@@ -1079,6 +1079,17 @@ export const MIGRATIONS: readonly string[] = [
   // ZERO table delta (the catalog stays 412); zero permission delta; the
   // chain 170 → 171.
   "0171_payment_link_provider_ref_resolution",
+  // PHASE-056 (W-102 — T-07, the refunds; the in-flight addition law's
+  // own dated slot, the 0159/0170/0171 precedent verbatim; the 0162
+  // constraint-re-expression class for the status ladder): 0172 — the
+  // payment-link refund shape (provider_payment_ref — the provider's
+  // payment id recorded at the paid seam, the refund call's join key;
+  // refunded_at + the cumulative refunded_amount — the never-over-refund
+  // bounds at the schema itself; the status ladder's REFUNDED terminal for
+  // the full remainder — a partial refund KEEPS the row PAID).
+  // ZERO new tables (the catalog stays 412); zero permission delta; the
+  // chain 171 → 172.
+  "0172_payment_link_refunds",
 ];
 
 /**

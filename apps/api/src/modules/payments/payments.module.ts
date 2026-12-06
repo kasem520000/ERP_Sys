@@ -23,8 +23,10 @@ import {
 import { type PaymentsProviderId, type PaymentsProviderPort } from "./domain/payments-port";
 import { PaymentLinksService } from "./application/payment-links";
 import { PaymentReconciliationService } from "./application/payment-reconciliation";
+import { PaymentRefundsService } from "./application/payment-refunds";
 import { PaymentLinksController } from "./presentation/payment-links.controller";
 import { PaymentRedirectController } from "./presentation/payment-redirect.controller";
+import { PaymentRefundsController } from "./presentation/payment-refunds.controller";
 import { PaymentWebhookController } from "./presentation/payment-webhook.controller";
 
 /**
@@ -71,6 +73,7 @@ export function buildPaymentsAdapters(): ReadonlyMap<PaymentsProviderId, Payment
   controllers: [
     PaymentLinksController,
     PaymentRedirectController,
+    PaymentRefundsController,
     PaymentWebhookController,
   ],
   providers: [
@@ -86,7 +89,17 @@ export function buildPaymentsAdapters(): ReadonlyMap<PaymentsProviderId, Payment
     // receipt + allocation services from the treasury module (D-08's
     // one-posting-engine law), the audit service.
     PaymentReconciliationService,
+    // The refunds service: the registry by its DI token + the posting
+    // service from the accounting module (D-08's one-posting-engine law —
+    // the reversal journal posts through the ONE engine on its own
+    // source key) + the audit service.
+    PaymentRefundsService,
   ],
-  exports: ["PAYMENTS_PROVIDER_REGISTRY", PaymentLinksService, PaymentReconciliationService],
+  exports: [
+    "PAYMENTS_PROVIDER_REGISTRY",
+    PaymentLinksService,
+    PaymentReconciliationService,
+    PaymentRefundsService,
+  ],
 })
 export class PaymentsModule {}

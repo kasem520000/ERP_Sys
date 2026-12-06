@@ -194,13 +194,16 @@ describe("PHASE-056 W-100: the builtin delivery pair (the 041 channels on the te
 });
 
 describe("PHASE-056 W-100: the registry's own route rows (the session plane + the public redirect)", () => {
-  it("ROUTE_PERMISSIONS carries the five billing.payment_links.manage rows", () => {
+  it("ROUTE_PERMISSIONS carries the six payment-links rows (five manage + the refund act)", () => {
     const rows = ROUTE_PERMISSIONS.filter((rule) =>
       rule.path.startsWith("/api/v1/billing/payment-links"),
     );
-    expect(rows).toHaveLength(5);
+    // PHASE-056 (W-102): +1 — the refund request route
+    // (billing.refunds.manage, the 0169 seeded refunds' own key per D-03's
+    // one-key-per-area letter); ROUTE_PERMISSIONS 1,407 → 1,408.
+    expect(rows).toHaveLength(6);
     expect(new Set(rows.map((rule) => rule.permission))).toEqual(
-      new Set(["billing.payment_links.manage"]),
+      new Set(["billing.payment_links.manage", "billing.refunds.manage"]),
     );
     expect(rows.map((rule) => `${rule.method} ${rule.path}`)).toEqual([
       "POST /api/v1/billing/payment-links",
@@ -208,6 +211,7 @@ describe("PHASE-056 W-100: the registry's own route rows (the session plane + th
       "GET /api/v1/billing/payment-links/:id",
       "POST /api/v1/billing/payment-links/:id/cancel",
       "POST /api/v1/billing/payment-links/:id/deliver",
+      "POST /api/v1/billing/payment-links/:id/refund",
     ]);
   });
 

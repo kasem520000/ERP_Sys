@@ -155,4 +155,36 @@ describe("PHASE-056 W-101: the payload envelope's parse contract (fail-closed)",
       expect(parsePaymentsWebhook(body)).toEqual({ ok: false, reason: "shape" });
     }
   });
+
+  it("the OPTIONAL payment_ref (PHASE-056 W-102 — the refund rail's join key): present, absent, and malformed", () => {
+    // present: the provider's payment id rides the envelope's data.
+    const withRef = samplePayload();
+    const parsed = parsePaymentsWebhook(
+      JSON.stringify({ ...withRef, data: { ...withRef.data, payment_ref: "fkpay_88888888_000001" } }),
+    );
+    expect(parsed.ok).toBe(true);
+    if (parsed.ok) {
+      expect(parsed.payload.data.payment_ref).toBe("fkpay_88888888_000001");
+    }
+    // absent: the envelope carried none (the refund rail refuses typed
+    // fail-closed at its own seam — never a guess).
+    const parsedBare = parsePaymentsWebhook(JSON.stringify(samplePayload()));
+    expect(parsedBare.ok).toBe(true);
+    if (parsedBare.ok) {
+      expect(parsedBare.payload.data.payment_ref).toBeUndefined();
+    }
+    // malformed: an empty or non-string payment_ref refuses (no partial parse).
+    const withEmpty = samplePayload();
+    expect(
+      parsePaymentsWebhook(
+        JSON.stringify({ ...withEmpty, data: { ...withEmpty.data, payment_ref: "" } }),
+      ),
+    ).toEqual({ ok: false, reason: "shape" });
+    const withTyped = samplePayload();
+    expect(
+      parsePaymentsWebhook(
+        JSON.stringify({ ...withTyped, data: { ...withTyped.data, payment_ref: 42 } }),
+      ),
+    ).toEqual({ ok: false, reason: "shape" });
+  });
 });

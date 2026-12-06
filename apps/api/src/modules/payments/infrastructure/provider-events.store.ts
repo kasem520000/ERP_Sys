@@ -138,7 +138,7 @@ export interface ResolvedByProviderRef {
   readonly link_id: string;
   readonly invoice_id: string;
   readonly link_no: string;
-  readonly status: "ISSUED" | "PAID" | "EXPIRED" | "CANCELLED";
+  readonly status: "ISSUED" | "PAID" | "EXPIRED" | "CANCELLED" | "REFUNDED";
   readonly paid_at: string | null;
   readonly amount: string;
   readonly currency_code: string;

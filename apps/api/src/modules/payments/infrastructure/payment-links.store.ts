@@ -29,7 +29,7 @@ function tenantTx(): TenantDb {
   return context.tx;
 }
 
-/** The payment_links row (migration 0165 — D-09's lifecycle register). */
+/** The payment_links row (migration 0165 + 0172 — D-09's lifecycle register + the refund shape). */
 export interface PaymentLinkRow {
   readonly id: string;
   readonly linkNo: string;
@@ -40,11 +40,14 @@ export interface PaymentLinkRow {
   readonly linkToken: string;
   readonly amount: string;
   readonly currencyCode: string;
-  readonly status: "ISSUED" | "PAID" | "EXPIRED" | "CANCELLED";
+  readonly status: "ISSUED" | "PAID" | "EXPIRED" | "CANCELLED" | "REFUNDED";
   readonly expiresAt: string;
   readonly paidAt: string | null;
   readonly cancelledAt: string | null;
   readonly cancelledBy: string | null;
+  readonly providerPaymentRef: string | null;
+  readonly refundedAt: string | null;
+  readonly refundedAmount: string;
   readonly lastDeliveryChannel: "EMAIL" | "WHATSAPP" | "SMS" | null;
   readonly description: string | null;
   readonly descriptionAr: string | null;
@@ -56,7 +59,9 @@ const LINK_COLUMNS = sql`id, link_no AS "linkNo", invoice_id AS "invoiceId",
   provider_id AS "providerId", provider_ref AS "providerRef", url,
   link_token AS "linkToken", amount, currency_code AS "currencyCode", status,
   expires_at AS "expiresAt", paid_at AS "paidAt", cancelled_at AS "cancelledAt",
-  cancelled_by AS "cancelledBy", last_delivery_channel AS "lastDeliveryChannel",
+  cancelled_by AS "cancelledBy", provider_payment_ref AS "providerPaymentRef",
+  refunded_at AS "refundedAt", refunded_amount AS "refundedAmount",
+  last_delivery_channel AS "lastDeliveryChannel",
   description, description_ar AS "descriptionAr", created_at AS "createdAt",
   created_by AS "createdBy"`;
 
@@ -155,6 +160,37 @@ export async function markLinkPaid(linkId: string): Promise<void> {
     WHERE id = ${linkId} AND status = 'ISSUED'`);
 }
 
+/**
+ * PHASE-056 (W-102 — T-07): the provider's payment ref — recorded at the
+ * paid event's processing seam from the webhook envelope's
+ * data.payment_ref (the refund call's own join key; a no-op when the
+ * envelope carried none — the refund rail refuses typed fail-closed then).
+ */
+export async function setProviderPaymentRef(linkId: string, paymentRef: string): Promise<void> {
+  await tenantTx().execute(sql`
+    UPDATE payment_links SET provider_payment_ref = ${paymentRef},
+        updated_at = now(), version = version + 1
+    WHERE id = ${linkId} AND provider_payment_ref IS NULL`);
+}
+
+/**
+ * PHASE-056 (W-102 — T-07, D-08): the refund reflection — the cumulative
+ * refunded_amount grows by the refund; the FULL remainder flips the row
+ * REFUNDED with its stamp (a partial refund KEEPS the row PAID — the 0172
+ * shape floors at the schema itself).
+ */
+export async function markLinkRefunded(linkId: string, refundAmount: string): Promise<void> {
+  await tenantTx().execute(sql`
+    UPDATE payment_links
+    SET refunded_amount = refunded_amount + ${refundAmount},
+        status = CASE WHEN refunded_amount + ${refundAmount} >= amount
+                      THEN 'REFUNDED' ELSE status END,
+        refunded_at = CASE WHEN refunded_amount + ${refundAmount} >= amount
+                           THEN now() ELSE refunded_at END,
+        updated_at = now(), version = version + 1
+    WHERE id = ${linkId}`);
+}
+
 // -- the read-only cross-module probes (the 0027 precedent) -------------------
 
 /** The invoice fields the link's own floor reads (sales-owned table). */
@@ -239,6 +275,39 @@ export async function findInvoiceOpenItems(invoiceId: string): Promise<readonly 
   return rows.rows as unknown as InvoiceOpenItem[];
 }
 
+/**
+ * PHASE-056 (W-102 — T-07, D-08): the link's posted receipt — the refund
+ * journal's own mirror anchor (the receipt's own rate + the settlement
+ * account's GL + the treasury cash account), read through the read-only
+ * cross-module probe pattern (the 0027 precedent): the link's PROCESSED
+ * provider event carries exactly one receipt (G-73's tie).
+ */
+export interface LinkReceiptAnchor {
+  readonly receiptId: string;
+  readonly receiptNo: string;
+  readonly exchangeRate: string;
+  readonly valueDate: string;
+  /** The treasury cash account id (the settlement destination). */
+  readonly cashAccountId: string;
+  /** The GL account behind the settlement cash account. */
+  readonly glAccountId: string;
+}
+
+export async function findLinkReceiptAnchor(linkId: string): Promise<LinkReceiptAnchor | undefined> {
+  const rows = await tenantTx().execute(sql`
+    SELECT r.id AS "receiptId", r.receipt_no AS "receiptNo",
+           COALESCE(r.exchange_rate, 1)::numeric(19,6)::text AS "exchangeRate",
+           r.value_date::text AS "valueDate",
+           c.id AS "cashAccountId", c.account_id AS "glAccountId"
+    FROM payment_provider_events e
+    JOIN receipts r ON r.id = e.receipt_id
+    JOIN cash_accounts c ON c.id = r.cash_account_id
+    WHERE e.link_id = ${linkId} AND e.status = 'PROCESSED' AND e.receipt_id IS NOT NULL
+    ORDER BY e.processed_at
+    LIMIT 1`);
+  return (rows.rows as unknown as LinkReceiptAnchor[])[0];
+}
+
 // -- the pre-GUC resolution (migration 0170's projection — the 0159 pattern) --
 
 /** The resolver's output — the 0170 RETURNS TABLE names are the contract. */
@@ -246,7 +315,7 @@ export interface ResolvedPaymentLink {
   readonly tenant_id: string;
   readonly link_id: string;
   readonly invoice_id: string;
-  readonly status: "ISSUED" | "PAID" | "EXPIRED" | "CANCELLED";
+  readonly status: "ISSUED" | "PAID" | "EXPIRED" | "CANCELLED" | "REFUNDED";
   readonly expires_at: string;
   readonly url: string;
   readonly amount: string;

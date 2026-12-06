@@ -248,8 +248,15 @@ export class PaymentReconciliationService {
       }
 
       // (5) THE LINK'S PAID TRANSITION — the provider event's reflection,
-      // set exactly at this seam (D-09's law; PAID ⇔ paid_at).
+      // set exactly at this seam (D-09's law; PAID ⇔ paid_at). W-102: the
+      // envelope's optional payment_ref (the provider's payment id) is
+      // recorded on the same seam — the refund rail's own join key (a
+      // no-op when the envelope carried none; the refund refuses typed
+      // fail-closed then, never a guess).
       await links.markLinkPaid(resolved.link_id);
+      if (payload.data.payment_ref !== undefined) {
+        await links.setProviderPaymentRef(resolved.link_id, payload.data.payment_ref);
+      }
       await events.markEventProcessed(recorded.id, receipt.id);
       await this.audit.record({
         action: "payments.provider_event_processed",
