@@ -1,0 +1,142 @@
+
+ RUN  v3.2.7 /home/z/my-project/ERP_Sys_clone/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... ok
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+
+Success. You can now start the database server using:
+
+    '/home/z/my-project/ERP_Sys_clone/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-06 03:37:37.038 UTC [30667] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-06 03:37:37.038 UTC [30667] LOG:  listening on IPv6 address "::1", port 38771
+
+2026-12-06 03:37:37.038 UTC [30667] LOG:  listening on IPv4 address "127.0.0.1", port 38771
+
+2026-12-06 03:37:37.039 UTC [30667] LOG:  listening on Unix socket "/tmp/.s.PGSQL.38771"
+
+2026-12-06 03:37:37.045 UTC [30670] LOG:  database system was shut down at 2026-12-06 03:37:37 UTC
+
+2026-12-06 03:37:37.048 UTC [30667] LOG:  database system is ready to accept connections
+
+(node:30735) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/__db__/manufacturing/reservation-hard-review.spec.ts (5 tests) 2095ms
+   ✓ the hard-review regression tests — the negative-stock bypass and the delivery identity hole, both closed > (k) THE NEGATIVE-STOCK POLICY NEVER DISABLES THE PROTECTION: with the policy ON another order's delivery and a manual issue are REJECTED; the free (unreserved) portion still goes negative by policy; the pool floor above zero still binds; the beneficiary still ships  355ms
+   ✓ the hard-review regression tests — the negative-stock bypass and the delivery identity hole, both closed > (l) THE DELIVERY IDENTITY CONTRACT: a foreign order line, an item mismatch, a warehouse mismatch, and duplicate bindings are REJECTED at create AND at post (create bypassed — zero residue); partial and concurrent settlements still settle exactly; a post that fails after its plans leaves ZERO residue  492ms
+ ✓ src/__db__/manufacturing/planning-goldens.spec.ts (13 tests) 1085ms
+ ✓ src/__db__/manufacturing/reservation-hard-protection.spec.ts (10 tests) 2607ms
+   ✓ the reservation hard protection — no other order or issue path consumes the reserved quantity; the beneficiary can; the unlock is explicit and audited > (c) PARTIAL DELIVERY + the interleaved theft attempts: each partial shipment retires only its share, the remainder stays protected, the final shipment completes the line  303ms
+   ✓ the reservation hard protection — no other order or issue path consumes the reserved quantity; the beneficiary can; the unlock is explicit and audited > (h) THE SERIALIZATION WINDOW (deterministic): the other order's post PAUSES holding the item_stock lock — the beneficiary's post WAITS on it (pg_locks), the thief's guard REJECTS, its rollback RELEASES the lock, and the beneficiary then ships — pre-fix the thief STOLE inside this exact window  321ms
+ ✓ src/__db__/manufacturing/qc.spec.ts (6 tests) 909ms
+ ✓ src/__db__/manufacturing/reservation-basis.spec.ts (6 tests) 522ms
+ ✓ src/__db__/manufacturing/orders.spec.ts (7 tests) 923ms
+ ✓ src/__db__/manufacturing/mto-lifecycle.spec.ts (5 tests) 684ms
+ ✓ src/__db__/manufacturing/mto-cancel-complete-race.spec.ts (5 tests) 763ms
+2026-12-06 03:38:00.064 UTC [30827] ERROR:  new row for relation "item_standard_costs" violates check constraint "ck_item_standard_costs_total"
+2026-12-06 03:38:00.064 UTC [30827] STATEMENT:  INSERT INTO item_standard_costs
+	           (id, tenant_id, item_id, version_no, status, material_cost, labor_cost,
+	            overhead_cost, total_cost, overhead_sub_splits, source)
+	         VALUES (gen_random_uuid(), erp.current_tenant_id(), $1, 99, 'DRAFT',
+	                 10, 3, 2, 16, '[]'::jsonb, 'MANUAL')
+
+ ✓ src/__db__/manufacturing/standard-costing.spec.ts (12 tests) 753ms
+ ✓ src/__db__/manufacturing/mto-surplus-cancel.spec.ts (5 tests) 1824ms
+   ✓ PHASE-043 audit round 2, item 1 — the MTO surplus and the order-side terminations > the SURPLUS: SO line 10, MTO MO 12, deliver 10 — the surplus 2 flips RELEASED (free stock), zero ACTIVE, the availability recovers it  328ms
+   ✓ PHASE-043 audit round 2, item 1 — the MTO surplus and the order-side terminations > MULTIPLE MOs for one line (6+6): the partial settles oldest-first, the repeat delivery finishes the line, the final surplus RELEASES  459ms
+   ✓ PHASE-043 audit round 2, item 1 — the MTO surplus and the order-side terminations > PARTIAL delivery then CANCEL (and the CLOSE twin): the remaining MTO coverage releases, the already-shipped part stays consumed  537ms
+2026-12-06 03:38:03.050 UTC [30828] ERROR:  new row for relation "production_order_operations" violates check constraint "ck_production_order_operations_scrap"
+2026-12-06 03:38:03.050 UTC [30828] STATEMENT:  INSERT INTO production_order_operations
+	           (id, tenant_id, order_id, routing_id, sequence, work_center_id, status,
+	            std_setup_time, std_run_time, std_fixed_rate, std_var_rate, scrap_qty, scrap_reason_code)
+	         VALUES (gen_random_uuid(), erp.current_tenant_id(), $1, $2, 30, $3, 'PENDING',
+	                 0, 0, 0, 0, 5, NULL)
+
+ ✓ src/__db__/manufacturing/routing-execution.spec.ts (11 tests) 595ms
+ ✓ src/__db__/manufacturing/bom.spec.ts (11 tests) 618ms
+   ✓ PHASE-018 T38a — explosion (MASTER-PLAN §3 property pack) > caps depth at 16 levels (level 16 walks; level 17 rejects)  379ms
+ ✓ src/__db__/manufacturing/mrp-coproduct-order.spec.ts (4 tests) 473ms
+ ✓ src/__db__/manufacturing/costing.spec.ts (9 tests) 315ms
+2026-12-06 03:38:04.721 UTC [30836] ERROR:  new row for relation "downtime_records" violates check constraint "ck_downtime_records_duration"
+2026-12-06 03:38:04.721 UTC [30836] STATEMENT:  INSERT INTO downtime_records
+	           (id, tenant_id, work_center_id, reason_code, started_at, ended_at, duration_minutes)
+	         VALUES (gen_random_uuid(), erp.current_tenant_id(), $1, 'OTHER', now(), NULL, 2000)
+
+ ✓ src/__db__/manufacturing/downtime-oee.spec.ts (8 tests) 335ms
+ ✓ src/__db__/manufacturing/mrp-scope-closure.spec.ts (3 tests) 869ms
+   ✓ PHASE-043 audit item 2 — the scope closure (multi-level planning never drops demand) > REGENERATIVE (signal-derived scope) plans the same chain — the closure covers the derived path too  367ms
+   ✓ PHASE-043 audit item 2 — the scope closure (multi-level planning never drops demand) > substitution: partial raw stock shifts ONLY the UNCOVERED portion to the substitute  361ms
+ ✓ src/__db__/manufacturing/genealogy.spec.ts (10 tests) 94ms
+ ✓ src/__db__/manufacturing/mto-reservation-page.spec.ts (2 tests) 2440ms
+   ✓ PHASE-043 audit round 3 — the reservation query limits (the settlement sees the WHOLE MTO chain, never a page) > arm (a) — THE 200-RESERVATION PAGE: 201 newer manual reservations push the MTO holder off the newest-200 page; the order's CANCEL still releases it (pre-fix: the holder leaked ACTIVE forever)  1311ms
+   ✓ PHASE-043 audit round 3 — the reservation query limits (the settlement sees the WHOLE MTO chain, never a page) > arm (b) — THE 100-MO PAGE: 100 filler DRAFT MOs keep the victim MO off the oldest-100 page; the order's CANCEL still releases its holder (pre-fix: the victim's holder leaked ACTIVE forever)  1058ms
+ ✓ src/__db__/manufacturing/atp-ctp-expiry.spec.ts (5 tests) 478ms
+ ✓ src/__db__/manufacturing/planning-explain-budgets.db.spec.ts (4 tests) 123ms
+ ✓ src/__db__/manufacturing/rework-costing.spec.ts (7 tests) 468ms
+ ✓ src/__db__/manufacturing/atp-contract.spec.ts (5 tests) 269ms
+ ✓ src/__db__/manufacturing/wip-recon.spec.ts (4 tests) 198ms
+ ✓ src/__db__/manufacturing/mrp-timing.spec.ts (3 tests) 243ms
+ ✓ src/__db__/manufacturing/reservation-overcommit.spec.ts (5 tests) 134ms
+ ✓ src/__db__/manufacturing/mrp-conversion-race.spec.ts (3 tests) 56ms
+ ✓ src/__db__/manufacturing/atp-unreserved-promise.spec.ts (1 test) 234ms
+ ✓ src/__db__/manufacturing/explain-budgets.db.spec.ts (3 tests) 50ms
+
+ Test Files  28 passed (28)
+      Tests  172 passed (172)
+   Start at  03:37:34
+   Duration  36.00s (transform 2.18s, setup 0ms, collect 3.68s, tests 20.16s, environment 0ms, prepare 144ms)
+
+2026-12-06 03:38:10.872 UTC [30667] LOG:  received fast shutdown request
+2026-12-06 03:38:10.872 UTC [30667] LOG:  aborting any active transactions
+2026-12-06 03:38:10.872 UTC [30757] FATAL:  terminating connection due to administrator command
+2026-12-06 03:38:10.899 UTC [30759] FATAL:  terminating connection due to administrator command
+2026-12-06 03:38:10.900 UTC [30758] FATAL:  terminating connection due to administrator command
+2026-12-06 03:38:10.903 UTC [30667] LOG:  background worker "logical replication launcher" (PID 30673) exited with exit code 1
+2026-12-06 03:38:10.905 UTC [30668] LOG:  shutting down
+2026-12-06 03:38:10.905 UTC [30668] LOG:  checkpoint starting: shutdown immediate
+
+(node:30735) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(node:30735) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-12-06 03:38:11.004 UTC [30668] LOG:  checkpoint complete: wrote 4431 buffers (27.0%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.061 s, sync=0.038 s, total=0.099 s; sync files=3325, longest=0.028 s, average=0.001 s; distance=39782 kB, estimate=39782 kB; lsn=0/3BB8420, redo lsn=0/3BB8420
+
+2026-12-06 03:38:11.014 UTC [30667] LOG:  database system is shut down
+

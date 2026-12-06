@@ -1,0 +1,17 @@
+id-ledger-self-test: 0 (0 errors, ALL-PROBES OK — implemented G 72 · INV 40 · BR 108)
+id-ledger-plain: 0
+permissions-drift: 0 (matrix 402 = seed 402)
+docs-validate: 0 (35/35 checks)
+manifests: 0 (13/13 valid)
+i18n-parity: 0 (ar=8436 = en=8436, 100%)
+depcruise: 0 (2,559 modules · 19,397 dependencies, clean)
+typecheck: 0 (8/8 tasks, 0 cached — the forced re-run; the two invocation-error
+  first attempts (`-- --force` forwarding the flag to tsc, TS5093) replaced by
+  the corrected `pnpm run typecheck --force` runs — the catch disclosed, the
+  same-session re-run standing)
+lint: 0 (8/8 tasks, 0 cached — the forced re-run, same disclosure as typecheck)
+unit-battery: 0 (8/8 workspaces — api 99·1,250 · web 72·397 · mobile 27·393
+  · desktop 16·274 · ui 3·43 · contracts 2·56 · domain-core 6·38 · sync-core
+  5·36 = 230 files · 2,487 standing GREEN — the arithmetic EXACT)
+history-secrets: 0 violations (the TEN anchors walked 046–055, coverage
+  asserted EXACT 203/203 — the resumable slices 6/6 + the finalize)
