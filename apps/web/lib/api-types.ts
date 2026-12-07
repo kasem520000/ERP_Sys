@@ -9768,3 +9768,80 @@ export interface CarrierTrackResult {
   newEvents: number;
   notified: number;
 }
+
+// -- PHASE-057 (W-122 — T-07, D-19, dated 2026-12-07): the BI & Analytics
+// builder surfaces -----------------------------------------------------------
+
+/** GET /analytics/datasets — the governed registry catalog read (the
+ * dataset/dimension/measure/filter picker — the closed catalog, read-only). */
+export interface AnalyticsDatasetView {
+  id: string;
+  title: { ar: string; en: string };
+  description: { ar: string; en: string } | null;
+  sourceModule: { ar: string; en: string };
+  budget: { maxEstimatedCost: number; statementTimeoutMs: number };
+  dimensions: ReadonlyArray<{
+    id: string;
+    label: { ar: string; en: string };
+    dataType: string;
+    hierarchyGroup: string | null;
+    hierarchyLevel: number | null;
+    drillRoute: string | null;
+  }>;
+  measures: ReadonlyArray<{ id: string; label: { ar: string; en: string } }>;
+  filters: ReadonlyArray<{
+    id: string;
+    label: { ar: string; en: string };
+    valueType: string;
+    operators: readonly string[];
+    required: boolean;
+    defaultOperator: string;
+  }>;
+}
+
+/** POST /analytics/query + POST /analytics/reports/:id/run — the executor's
+ * wire envelope (the DATA-SLOT law: the board renders the rows VERBATIM,
+ * zero client-side recomputation; the money columns render as the wire's
+ * numeric strings, never reformatted). */
+export interface AnalyticsQueryResultView {
+  columns: ReadonlyArray<{
+    id: string;
+    kind: "dimension" | "measure";
+    label: { ar: string; en: string };
+    dataType: string;
+  }>;
+  rows: ReadonlyArray<Record<string, string | number | boolean | null>>;
+  rowCount: number;
+  estimatedCost: number;
+  durationMs: number;
+  paramsHash: string;
+}
+
+/** GET /analytics/reports — the saved definition row (the builder's own
+ * register; the picks are the structured shape ONLY — the raw-SQL ban). */
+export interface ReportDefinitionView {
+  id: string;
+  definitionNo: string;
+  name: string;
+  nameAr: string | null;
+  datasetId: string;
+  picks: {
+    dimensionIds: readonly string[];
+    measureIds: readonly string[];
+    filters: ReadonlyArray<{
+      filterId: string;
+      operator: string;
+      values: readonly (string | number | boolean | null)[];
+    }>;
+    orderBy?: ReadonlyArray<{ fieldId: string; direction: "asc" | "desc" }>;
+    limit: number;
+  };
+  paramDefaults: Record<string, unknown>;
+  chartType: "table" | "bar" | "line" | "pie" | "pivot" | "kpi";
+  annotations: readonly unknown[];
+  createdBy: string | null;
+  updatedBy: string | null;
+  createdAt: string;
+  updatedAt: string;
+  version: number;
+}

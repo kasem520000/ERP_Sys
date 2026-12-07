@@ -1,0 +1,536 @@
+"use client";
+
+/**
+ * PHASE-057 (W-122 — T-07, D-19, dated 2026-12-07) — the report-builder
+ * board (the 054/055/056 board conventions — the DATA-SLOT law): the
+ * governed-dataset picker + the structured dimension/measure/filter picks
+ * + the chart-type choice + THE LIVE PREVIEW (POST /analytics/query — the
+ * same whitelist + OA-06 budget the server owns) + the saved-reports
+ * register (the RD- rows render VERBATIM).
+ *
+ * THE RAW-SQL BAN AT THE UI (the acceptance #1 law's own face): the board
+ * emits ONLY structured picks — there is no field that accepts SQL text;
+ * the result rows render verbatim (zero client-side recomputation; the
+ * numeric strings render as the wire carries them).
+ */
+import { useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
+import type { JSX } from "react";
+
+import {
+  Button,
+  DataTable,
+  Dialog,
+  Input,
+  Select,
+  useToast,
+  type DataTableSort,
+} from "@erp/ui";
+
+import { getDictionary, type Locale } from "../i18n/dictionaries";
+import type {
+  AnalyticsDatasetView,
+  AnalyticsQueryResultView,
+  ReportDefinitionView,
+} from "../lib/api-types";
+import { bffFetch } from "../lib/client-api";
+import { formatDateTime } from "../lib/messages";
+import { Card } from "./card";
+import { ErrorNotice } from "./notices";
+
+type ChartType = ReportDefinitionView["chartType"];
+
+interface FilterDraft {
+  filterId: string;
+  operator: string;
+  value: string;
+}
+
+export function AnalyticsBuilderBoard({
+  locale,
+  datasets,
+  initialReports,
+  loadError,
+  canManage,
+}: {
+  locale: Locale;
+  datasets: readonly AnalyticsDatasetView[];
+  initialReports: readonly ReportDefinitionView[];
+  loadError: string | null;
+  /** analytics.report_builder — the create/delete family's gate. */
+  canManage: boolean;
+}): JSX.Element {
+  const d = getDictionary(locale);
+  const router = useRouter();
+  const { toast } = useToast();
+
+  const [reports, setReports] = useState<readonly ReportDefinitionView[]>(initialReports);
+  const [sort, setSort] = useState<DataTableSort[]>([]);
+  const [notice, setNotice] = useState<string | null>(loadError);
+
+  // -- the builder state --------------------------------------------------
+  const [datasetId, setDatasetId] = useState(datasets[0]?.id ?? "");
+  const dataset = datasets.find((item) => item.id === datasetId);
+  const [dimensionIds, setDimensionIds] = useState<readonly string[]>([]);
+  const [measureIds, setMeasureIds] = useState<readonly string[]>([]);
+  const [filters, setFilters] = useState<FilterDraft[]>([]);
+  const [limit, setLimit] = useState(100);
+  const [chartType, setChartType] = useState<ChartType>("table");
+
+  // -- the live preview ---------------------------------------------------
+  const [preview, setPreview] = useState<AnalyticsQueryResultView | null>(null);
+  const [previewing, setPreviewing] = useState(false);
+
+  // -- the create dialog --------------------------------------------------
+  const [createOpen, setCreateOpen] = useState(false);
+  const [name, setName] = useState("");
+  const [nameAr, setNameAr] = useState("");
+  const [deleting, setDeleting] = useState<ReportDefinitionView | null>(null);
+
+  const datasetTitle = useMemo(
+    () => (dataset ? dataset.title[locale] : ""),
+    [dataset, locale],
+  );
+
+  function localizedBuilderError(code: string, fallback: string): string {
+    if (code === "analytics/unknown-dimension") return d.analyticsBuilderErrUnknownDimension;
+    if (code === "analytics/unknown-measure") return d.analyticsBuilderErrUnknownMeasure;
+    if (code === "analytics/unknown-filter") return d.analyticsBuilderErrUnknownFilter;
+    if (code === "analytics/budget-exceeded") return d.analyticsBuilderErrBudget;
+    if (code === "analytics/definition-name-exists") return d.analyticsBuilderErrNameExists;
+    return fallback;
+  }
+
+  function chartLabel(type: ChartType): string {
+    if (type === "bar") return d.analyticsBuilderChartBar;
+    if (type === "line") return d.analyticsBuilderChartLine;
+    if (type === "pie") return d.analyticsBuilderChartPie;
+    if (type === "pivot") return d.analyticsBuilderChartPivot;
+    if (type === "kpi") return d.analyticsBuilderChartKpi;
+    return d.analyticsBuilderChartTable;
+  }
+
+  function toggle(list: readonly string[], id: string): readonly string[] {
+    return list.includes(id) ? list.filter((x) => x !== id) : [...list, id];
+  }
+
+  /** The structured filter shape ONLY (the raw-SQL ban at the UI). */
+  function structuredFilters(): FilterDraft[] {
+    return filters.filter((f) => f.filterId !== "" && f.value !== "");
+  }
+
+  async function runPreview(): Promise<void> {
+    if (dataset === undefined) return;
+    setPreviewing(true);
+    try {
+      const result = await bffFetch<AnalyticsQueryResultView>("analytics/query", {
+        method: "POST",
+        body: JSON.stringify({
+          datasetId,
+          dimensionIds,
+          measureIds,
+          filters: structuredFilters().map((f) => ({
+            filterId: f.filterId,
+            operator: f.operator,
+            values: [f.value],
+          })),
+          limit,
+        }),
+      });
+      if (result.ok) {
+        setPreview(result.data);
+        setNotice(null);
+      } else {
+        setNotice(
+          localizedBuilderError(
+            result.error.code,
+            result.error.message ?? String(result.error.code),
+          ),
+        );
+      }
+    } finally {
+      setPreviewing(false);
+    }
+  }
+
+  async function createReport(): Promise<void> {
+    const result = await bffFetch<ReportDefinitionView>("analytics/reports", {
+      method: "POST",
+      body: JSON.stringify({
+        name,
+        nameAr: nameAr === "" ? null : nameAr,
+        datasetId,
+        picks: {
+          dimensionIds,
+          measureIds,
+          filters: structuredFilters().map((f) => ({
+            filterId: f.filterId,
+            operator: f.operator,
+            values: [f.value],
+          })),
+          limit,
+        },
+        chartType,
+      }),
+    });
+    if (result.ok) {
+      setReports((current) => [result.data, ...current]);
+      setCreateOpen(false);
+      setName("");
+      setNameAr("");
+      toast({ tone: "success", title: d.analyticsBuilderNewToast });
+      router.refresh();
+    } else {
+      setNotice(
+        localizedBuilderError(
+          result.error.code,
+          result.error.message ?? String(result.error.code),
+        ),
+      );
+    }
+  }
+
+  async function deleteReport(): Promise<void> {
+    if (deleting === null) return;
+    const result = await bffFetch<unknown>(`analytics/reports/${deleting.id}`, {
+      method: "DELETE",
+    });
+    if (result.ok) {
+      setReports((current) => current.filter((row) => row.id !== deleting.id));
+      setDeleting(null);
+      toast({ tone: "success", title: d.analyticsBuilderDeleteToast });
+      router.refresh();
+    } else {
+      setNotice(result.error.message ?? String(result.error.code));
+    }
+  }
+
+  const reportColumns = [
+    {
+      id: "definitionNo",
+      header: {
+        ar: d.analyticsBuilderColDefinitionNo,
+        en: d.analyticsBuilderColDefinitionNo,
+      },
+      accessor: (row: ReportDefinitionView) => row.definitionNo,
+      render: (row: ReportDefinitionView) => (
+        <span dir="ltr" className="font-mono text-xs">{row.definitionNo}</span>
+      ),
+    },
+    {
+      id: "name",
+      header: { ar: d.analyticsBuilderColName, en: d.analyticsBuilderColName },
+      accessor: (row: ReportDefinitionView) => row.name,
+    },
+    {
+      id: "datasetId",
+      header: { ar: d.analyticsBuilderColDataset, en: d.analyticsBuilderColDataset },
+      accessor: (row: ReportDefinitionView) => row.datasetId,
+      render: (row: ReportDefinitionView) => (
+        <span dir="ltr" className="font-mono text-xs">{row.datasetId}</span>
+      ),
+    },
+    {
+      id: "chartType",
+      header: {
+        ar: d.analyticsBuilderColChartType,
+        en: d.analyticsBuilderColChartType,
+      },
+      accessor: (row: ReportDefinitionView) => row.chartType,
+      render: (row: ReportDefinitionView) => chartLabel(row.chartType),
+    },
+    {
+      id: "createdAt",
+      header: {
+        ar: d.analyticsBuilderColCreatedAt,
+        en: d.analyticsBuilderColCreatedAt,
+      },
+      accessor: (row: ReportDefinitionView) => row.createdAt,
+      sortable: true,
+      render: (row: ReportDefinitionView) => formatDateTime(row.createdAt, locale),
+    },
+  ];
+
+  const rowActions = canManage
+    ? [
+        {
+          id: "delete",
+          label: d.analyticsBuilderDeleteButton,
+          onSelect: (row: ReportDefinitionView) => setDeleting(row),
+        },
+      ]
+    : [];
+
+  const previewRows = preview !== null ? [...preview.rows] : [];
+
+  return (
+    <div className="space-y-6">
+      {notice !== null && <ErrorNotice>{notice}</ErrorNotice>}
+
+      {/* -- the picks (the structured shape ONLY — never SQL) ------------ */}
+      <Card
+        title={d.analyticsBuilderTitle}
+        description={d.analyticsBuilderSubtitle}
+        actions={
+          canManage ? (
+            <Button size="sm" onClick={() => setCreateOpen(true)} disabled={datasetId === ""}>
+              {d.analyticsBuilderNewButton}
+            </Button>
+          ) : null
+        }
+      >
+        <div className="grid gap-4 md:grid-cols-2">
+          <Select
+            label={d.analyticsBuilderFieldDataset}
+            value={datasetId}
+            onValueChange={(value) => {
+              setDatasetId(value);
+              setDimensionIds([]);
+              setMeasureIds([]);
+              setFilters([]);
+              setPreview(null);
+            }}
+            options={datasets.map((item) => ({
+              value: item.id,
+              label: item.title[locale],
+            }))}
+          />
+          <Select
+            label={d.analyticsBuilderFieldChartType}
+            value={chartType}
+            onValueChange={(value) => setChartType(value as ChartType)}
+            options={[
+              { value: "table", label: d.analyticsBuilderChartTable },
+              { value: "bar", label: d.analyticsBuilderChartBar },
+              { value: "line", label: d.analyticsBuilderChartLine },
+              { value: "pie", label: d.analyticsBuilderChartPie },
+              { value: "pivot", label: d.analyticsBuilderChartPivot },
+              { value: "kpi", label: d.analyticsBuilderChartKpi },
+            ]}
+          />
+        </div>
+
+        {dataset !== undefined && (
+          <div className="mt-4 grid gap-4 md:grid-cols-2">
+            <fieldset className="space-y-2">
+              <legend className="text-sm font-medium">
+                {d.analyticsBuilderPickDimensions}
+              </legend>
+              {dataset.dimensions.map((dimension) => (
+                <label key={dimension.id} className="flex items-center gap-2 text-sm">
+                  <input
+                    type="checkbox"
+                    checked={dimensionIds.includes(dimension.id)}
+                    onChange={() => setDimensionIds(toggle(dimensionIds, dimension.id))}
+                  />
+                  <span>{dimension.label[locale]}</span>
+                </label>
+              ))}
+            </fieldset>
+            <fieldset className="space-y-2">
+              <legend className="text-sm font-medium">
+                {d.analyticsBuilderPickMeasures}
+              </legend>
+              {dataset.measures.map((measure) => (
+                <label key={measure.id} className="flex items-center gap-2 text-sm">
+                  <input
+                    type="checkbox"
+                    checked={measureIds.includes(measure.id)}
+                    onChange={() => setMeasureIds(toggle(measureIds, measure.id))}
+                  />
+                  <span>{measure.label[locale]}</span>
+                </label>
+              ))}
+            </fieldset>
+          </div>
+        )}
+
+        {dataset !== undefined && dataset.filters.length > 0 && (
+          <div className="mt-4 space-y-2">
+            <div className="flex items-center justify-between">
+              <span className="text-sm font-medium">{d.analyticsBuilderPickFilters}</span>
+              <Button
+                size="sm"
+                variant="secondary"
+                onClick={() =>
+                  setFilters((current) => [
+                    ...current,
+                    {
+                      filterId: dataset.filters[0]!.id,
+                      operator: dataset.filters[0]!.defaultOperator,
+                      value: "",
+                    },
+                  ])
+                }
+              >
+                {d.analyticsBuilderFilterAdd}
+              </Button>
+            </div>
+            {filters.map((filter, index) => (
+              <div key={index} className="grid gap-2 md:grid-cols-4">
+                <Select
+                  value={filter.filterId}
+                  onValueChange={(value) =>
+                    setFilters((current) =>
+                      current.map((f, i) => (i === index ? { ...f, filterId: value } : f)),
+                    )
+                  }
+                  options={dataset.filters.map((item) => ({
+                    value: item.id,
+                    label: item.label[locale],
+                  }))}
+                />
+                <Select
+                  value={filter.operator}
+                  onValueChange={(value) =>
+                    setFilters((current) =>
+                      current.map((f, i) => (i === index ? { ...f, operator: value } : f)),
+                    )
+                  }
+                  options={(
+                    dataset.filters.find((f) => f.id === filter.filterId)?.operators ?? ["eq"]
+                  ).map((operator) => ({ value: operator, label: operator }))}
+                />
+                <Input
+                  value={filter.value}
+                  onValueChange={(value) =>
+                    setFilters((current) =>
+                      current.map((f, i) => (i === index ? { ...f, value } : f)),
+                    )
+                  }
+                  placeholder={d.analyticsBuilderFilterValue}
+                />
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  onClick={() => setFilters((current) => current.filter((_, i) => i !== index))}
+                >
+                  {d.analyticsBuilderFilterRemove}
+                </Button>
+              </div>
+            ))}
+          </div>
+        )}
+
+        <div className="mt-4 flex flex-wrap items-end gap-3">
+          <div className="w-40">
+            <Input
+              label={d.analyticsBuilderLimitLabel}
+              value={String(limit)}
+              onValueChange={(value) => setLimit(Number(value) || 100)}
+            />
+          </div>
+          <Button onClick={() => void runPreview()} disabled={previewing || datasetId === ""}>
+            {previewing ? d.analyticsBuilderPreviewRunning : d.analyticsBuilderRunButton}
+          </Button>
+        </div>
+      </Card>
+
+      {/* -- the live preview (the rows render VERBATIM) ------------------ */}
+      <Card title={d.analyticsBuilderPreviewTitle} description={datasetTitle}>
+        {preview === null ? (
+          <div className="py-10 text-center">
+            <p className="text-sm font-medium">{d.analyticsBuilderPreviewEmptyTitle}</p>
+            <p className="text-muted-foreground text-sm">
+              {d.analyticsBuilderPreviewEmptyDescription}
+            </p>
+          </div>
+        ) : (
+          <>
+            <div className="text-muted-foreground flex gap-4 pb-3 text-xs">
+              <span>
+                {preview.rowCount} {d.analyticsBuilderPreviewRows}
+              </span>
+              <span>
+                {d.analyticsBuilderPreviewDuration}: {preview.durationMs}
+              </span>
+              <span>
+                {d.analyticsBuilderPreviewCost}: {preview.estimatedCost}
+              </span>
+            </div>
+            <DataTable
+              rows={previewRows}
+              rowKey={(row) => String(row[preview?.columns[0]?.id ?? ""] ?? "")}
+              columns={preview.columns.map((column) => ({
+                id: column.id,
+                header: { ar: column.label.ar, en: column.label.en },
+                accessor: (row: Record<string, string | number | boolean | null>) =>
+                  String(row[column.id] ?? ""),
+              }))}
+              empty={{
+                title: d.analyticsBuilderPreviewEmptyTitle,
+                description: d.analyticsBuilderPreviewEmptyDescription,
+              }}
+            />
+          </>
+        )}
+      </Card>
+
+      {/* -- the saved register (the RD- rows VERBATIM) -------------------- */}
+      <Card title={d.analyticsBuilderTitle} description={d.analyticsBuilderSubtitle}>
+        <DataTable
+          columns={reportColumns}
+          rows={[...reports]}
+          rowKey={(row) => row.id}
+          sort={sort}
+          onSortChange={setSort}
+          rowActions={rowActions}
+          empty={{
+            title: d.analyticsBuilderEmptyTitle,
+            description: d.analyticsBuilderEmptyDescription,
+          }}
+        />
+      </Card>
+
+      {/* -- the create dialog --------------------------------------------- */}
+      <Dialog
+        open={createOpen}
+        onOpenChange={setCreateOpen}
+        title={d.analyticsBuilderNewTitle}
+      >
+        <div className="space-y-4">
+          <Input
+            label={d.analyticsBuilderFieldName}
+            value={name}
+            onValueChange={setName}
+            required
+          />
+          <Input
+            label={d.analyticsBuilderFieldNameAr}
+            value={nameAr}
+            onValueChange={setNameAr}
+            bidiIsolate
+          />
+          <p className="text-muted-foreground text-xs">{d.analyticsBuilderRequiredHint}</p>
+          <div className="flex justify-end gap-2">
+            <Button variant="secondary" onClick={() => setCreateOpen(false)}>
+              {d.commonCancel}
+            </Button>
+            <Button onClick={() => void createReport()} disabled={name === ""}>
+              {d.analyticsBuilderNewConfirm}
+            </Button>
+          </div>
+        </div>
+      </Dialog>
+
+      {/* -- the delete confirm --------------------------------------------- */}
+      <Dialog
+        open={deleting !== null}
+        onOpenChange={(open) => {
+          if (!open) setDeleting(null);
+        }}
+        title={d.analyticsBuilderDeleteTitle}
+      >
+        <p className="text-sm">{d.analyticsBuilderDeleteBody}</p>
+        <div className="mt-4 flex justify-end gap-2">
+          <Button variant="secondary" onClick={() => setDeleting(null)}>
+            {d.commonCancel}
+          </Button>
+          <Button variant="danger" onClick={() => void deleteReport()}>
+            {d.analyticsBuilderDeleteConfirm}
+          </Button>
+        </div>
+      </Dialog>
+    </div>
+  );
+}

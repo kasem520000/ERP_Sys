@@ -9023,6 +9023,62 @@ export interface Dictionary {
   paymentEventsRefreshButton: string;
   paymentEventsEmptyTitle: string;
   paymentEventsEmptyDescription: string;
+  // -- PHASE-057 (W-122 — T-07, D-19, dated 2026-12-07): the BI & Analytics
+  // builder board — the governed-dataset picker, the structured filters,
+  // the chart-type choice, the live preview (the raw-SQL ban at the UI: the
+  // board emits ONLY structured picks; the result rows render VERBATIM —
+  // the DATA-SLOT law) — AR/EN parity by both counts.
+  analyticsBuilderTitle: string;
+  analyticsBuilderSubtitle: string;
+  analyticsBuilderColDefinitionNo: string;
+  analyticsBuilderColName: string;
+  analyticsBuilderColDataset: string;
+  analyticsBuilderColChartType: string;
+  analyticsBuilderColCreatedAt: string;
+  analyticsBuilderNewButton: string;
+  analyticsBuilderNewTitle: string;
+  analyticsBuilderFieldName: string;
+  analyticsBuilderFieldNameAr: string;
+  analyticsBuilderFieldDataset: string;
+  analyticsBuilderFieldChartType: string;
+  analyticsBuilderChartTable: string;
+  analyticsBuilderChartBar: string;
+  analyticsBuilderChartLine: string;
+  analyticsBuilderChartPie: string;
+  analyticsBuilderChartPivot: string;
+  analyticsBuilderChartKpi: string;
+  analyticsBuilderNewConfirm: string;
+  analyticsBuilderNewToast: string;
+  analyticsBuilderRunButton: string;
+  analyticsBuilderRunToast: string;
+  analyticsBuilderDeleteButton: string;
+  analyticsBuilderDeleteTitle: string;
+  analyticsBuilderDeleteBody: string;
+  analyticsBuilderDeleteConfirm: string;
+  analyticsBuilderDeleteToast: string;
+  analyticsBuilderPreviewTitle: string;
+  analyticsBuilderPreviewRun: string;
+  analyticsBuilderPreviewRunning: string;
+  analyticsBuilderPreviewRows: string;
+  analyticsBuilderPreviewDuration: string;
+  analyticsBuilderPreviewCost: string;
+  analyticsBuilderPreviewEmptyTitle: string;
+  analyticsBuilderPreviewEmptyDescription: string;
+  analyticsBuilderPickDimensions: string;
+  analyticsBuilderPickMeasures: string;
+  analyticsBuilderPickFilters: string;
+  analyticsBuilderFilterValue: string;
+  analyticsBuilderFilterAdd: string;
+  analyticsBuilderFilterRemove: string;
+  analyticsBuilderLimitLabel: string;
+  analyticsBuilderEmptyTitle: string;
+  analyticsBuilderEmptyDescription: string;
+  analyticsBuilderErrUnknownDimension: string;
+  analyticsBuilderErrUnknownMeasure: string;
+  analyticsBuilderErrUnknownFilter: string;
+  analyticsBuilderErrBudget: string;
+  analyticsBuilderErrNameExists: string;
+  analyticsBuilderRequiredHint: string;
   channelsTitle: string;
   channelsSubtitle: string;
   channelsColConnectionNo: string;
@@ -18123,6 +18179,57 @@ const ar: Dictionary = {
   paymentEventsRefreshButton: "تحديث",
   paymentEventsEmptyTitle: "لا أحداث دفع بعد",
   paymentEventsEmptyDescription: "سيظهر هنا كل حدث يصل من مزوّدي الدفع.",
+  analyticsBuilderTitle: "منشئ التقارير",
+  analyticsBuilderSubtitle: "ابنوا تقاريركم فوق مجموعات البيانات المحكومة: اختاروا الأبعاد والمقاييس والمرشِّحات البنيوية — لا SQL خام أبداً — وشاهدوا المعاينة الحية.",
+  analyticsBuilderColDefinitionNo: "الرقم",
+  analyticsBuilderColName: "الاسم",
+  analyticsBuilderColDataset: "مجموعة البيانات",
+  analyticsBuilderColChartType: "نوع العرض",
+  analyticsBuilderColCreatedAt: "أُنشئ في",
+  analyticsBuilderNewButton: "تقرير جديد",
+  analyticsBuilderNewTitle: "إنشاء تقرير جديد",
+  analyticsBuilderFieldName: "الاسم (إنجليزي)",
+  analyticsBuilderFieldNameAr: "الاسم (عربي)",
+  analyticsBuilderFieldDataset: "مجموعة البيانات",
+  analyticsBuilderFieldChartType: "نوع العرض",
+  analyticsBuilderChartTable: "جدول",
+  analyticsBuilderChartBar: "أعمدة",
+  analyticsBuilderChartLine: "خط زمني",
+  analyticsBuilderChartPie: "دائري",
+  analyticsBuilderChartPivot: "محوري",
+  analyticsBuilderChartKpi: "مؤشر",
+  analyticsBuilderNewConfirm: "إنشاء التقرير",
+  analyticsBuilderNewToast: "تم إنشاء التقرير",
+  analyticsBuilderRunButton: "تشغيل المعاينة",
+  analyticsBuilderRunToast: "تم التشغيل",
+  analyticsBuilderDeleteButton: "حذف",
+  analyticsBuilderDeleteTitle: "حذف التقرير",
+  analyticsBuilderDeleteBody: "سيُحذف تعريف التقرير نهائياً. لا يمكن التراجع.",
+  analyticsBuilderDeleteConfirm: "تأكيد الحذف",
+  analyticsBuilderDeleteToast: "تم حذف التقرير",
+  analyticsBuilderPreviewTitle: "المعاينة الحية",
+  analyticsBuilderPreviewRun: "تشغيل",
+  analyticsBuilderPreviewRunning: "جارٍ التنفيذ…",
+  analyticsBuilderPreviewRows: "صفوف",
+  analyticsBuilderPreviewDuration: "المدة (مللي ثانية)",
+  analyticsBuilderPreviewCost: "التكلفة التقديرية",
+  analyticsBuilderPreviewEmptyTitle: "لا نتائج بعد",
+  analyticsBuilderPreviewEmptyDescription: "اختاروا مجموعة البيانات ثم الأبعاد والمقاييس وشغّلوا المعاينة.",
+  analyticsBuilderPickDimensions: "الأبعاد (التجميع)",
+  analyticsBuilderPickMeasures: "المقاييس (التجميع)",
+  analyticsBuilderPickFilters: "المرشِّحات",
+  analyticsBuilderFilterValue: "القيمة",
+  analyticsBuilderFilterAdd: "إضافة مرشِّح",
+  analyticsBuilderFilterRemove: "إزالة",
+  analyticsBuilderLimitLabel: "الحد الأقصى للصفوف",
+  analyticsBuilderEmptyTitle: "لا تقارير محفوظة بعد",
+  analyticsBuilderEmptyDescription: "ابنوا أول تقرير فوق مجموعات البيانات المحكومة.",
+  analyticsBuilderErrUnknownDimension: "بُعد غير معروف في مجموعة البيانات",
+  analyticsBuilderErrUnknownMeasure: "مقياس غير معروف في مجموعة البيانات",
+  analyticsBuilderErrUnknownFilter: "مرشِّح غير معروف في مجموعة البيانات",
+  analyticsBuilderErrBudget: "تجاوز التقرير ميزانية التكلفة المعلنة للمجموعة — ضيّقوا المرشِّحات",
+  analyticsBuilderErrNameExists: "اسم التقرير مستخدم بالفعل",
+  analyticsBuilderRequiredHint: "حقول مطلوبة",
   channelsTitle: "قنوات المتاجر",
   channelsSubtitle: "اتصالات المتاجر عبر OAuth — سلة وزد وShopify وWooCommerce، مع حالة الاتصال الحقيقية كما تُسجَّل من آخر نداء.",
   channelsColConnectionNo: "الرقم",
@@ -27240,6 +27347,57 @@ const en: Dictionary = {
   paymentEventsRefreshButton: "Refresh",
   paymentEventsEmptyTitle: "No payment events yet",
   paymentEventsEmptyDescription: "Every event that arrives from the payment providers will appear here.",
+  analyticsBuilderTitle: "Report builder",
+  analyticsBuilderSubtitle: "Build your reports over the governed datasets: pick dimensions, measures, and structured filters — never raw SQL — and watch the live preview.",
+  analyticsBuilderColDefinitionNo: "Number",
+  analyticsBuilderColName: "Name",
+  analyticsBuilderColDataset: "Dataset",
+  analyticsBuilderColChartType: "Chart type",
+  analyticsBuilderColCreatedAt: "Created at",
+  analyticsBuilderNewButton: "New report",
+  analyticsBuilderNewTitle: "Create a new report",
+  analyticsBuilderFieldName: "Name (English)",
+  analyticsBuilderFieldNameAr: "Name (Arabic)",
+  analyticsBuilderFieldDataset: "Dataset",
+  analyticsBuilderFieldChartType: "Chart type",
+  analyticsBuilderChartTable: "Table",
+  analyticsBuilderChartBar: "Bar",
+  analyticsBuilderChartLine: "Line",
+  analyticsBuilderChartPie: "Pie",
+  analyticsBuilderChartPivot: "Pivot",
+  analyticsBuilderChartKpi: "KPI",
+  analyticsBuilderNewConfirm: "Create report",
+  analyticsBuilderNewToast: "Report created",
+  analyticsBuilderRunButton: "Run preview",
+  analyticsBuilderRunToast: "Run completed",
+  analyticsBuilderDeleteButton: "Delete",
+  analyticsBuilderDeleteTitle: "Delete report",
+  analyticsBuilderDeleteBody: "The report definition will be permanently deleted. This cannot be undone.",
+  analyticsBuilderDeleteConfirm: "Confirm deletion",
+  analyticsBuilderDeleteToast: "Report deleted",
+  analyticsBuilderPreviewTitle: "Live preview",
+  analyticsBuilderPreviewRun: "Run",
+  analyticsBuilderPreviewRunning: "Running…",
+  analyticsBuilderPreviewRows: "rows",
+  analyticsBuilderPreviewDuration: "Duration (ms)",
+  analyticsBuilderPreviewCost: "Estimated cost",
+  analyticsBuilderPreviewEmptyTitle: "No results yet",
+  analyticsBuilderPreviewEmptyDescription: "Pick a dataset, then dimensions and measures, and run the preview.",
+  analyticsBuilderPickDimensions: "Dimensions (grouping)",
+  analyticsBuilderPickMeasures: "Measures (aggregation)",
+  analyticsBuilderPickFilters: "Filters",
+  analyticsBuilderFilterValue: "Value",
+  analyticsBuilderFilterAdd: "Add filter",
+  analyticsBuilderFilterRemove: "Remove",
+  analyticsBuilderLimitLabel: "Row limit",
+  analyticsBuilderEmptyTitle: "No saved reports yet",
+  analyticsBuilderEmptyDescription: "Build your first report over the governed datasets.",
+  analyticsBuilderErrUnknownDimension: "Unknown dimension on the dataset",
+  analyticsBuilderErrUnknownMeasure: "Unknown measure on the dataset",
+  analyticsBuilderErrUnknownFilter: "Unknown filter on the dataset",
+  analyticsBuilderErrBudget: "The query exceeded the dataset's declared cost budget — narrow the filters",
+  analyticsBuilderErrNameExists: "A report with this name already exists",
+  analyticsBuilderRequiredHint: "Required fields",
   channelsTitle: "Store channels",
   channelsSubtitle: "Store connections over OAuth — Salla, Zid, Shopify, and WooCommerce, with the honest health state as recorded by the last call.",
   channelsColConnectionNo: "Number",

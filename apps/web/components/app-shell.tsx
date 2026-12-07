@@ -363,6 +363,11 @@ const FALLBACK_CRUMBS: Record<string, { group?: keyof Dictionary; label: keyof D
   "billing/payment-webhooks": { group: "navTreasury", label: "paymentEventsTitle" },
   "integrations/channels": { group: "navSettings", label: "channelsTitle" },
   "integrations/carriers": { group: "navSettings", label: "carriersTitle" },
+  // -- PHASE-057 (W-122 — T-07): the BI & Analytics boards ride the
+  // fallback-crumbs mechanism until the W-127 NAV wave (the analytics NAV
+  // group + NAV_ITEMS 151 → 156 land there — the PHASE-020 sync-screens
+  // precedent: crumbs only; the sidebar stays registry-driven).
+  "analytics/builder": { group: "navReports", label: "analyticsBuilderTitle" },
 };
 
 /**
