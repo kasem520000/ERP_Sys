@@ -1,0 +1,80 @@
+
+ RUN  v3.2.7 /home/z/my-project/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... ok
+creating subdirectories ... 
+ok
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/my-project/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-07 00:13:55.066 UTC [27444] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-07 00:13:55.066 UTC [27444] LOG:  listening on IPv6 address "::1", port 35161
+2026-12-07 00:13:55.066 UTC [27444] LOG:  listening on IPv4 address "127.0.0.1", port 35161
+
+2026-12-07 00:13:55.067 UTC [27444] LOG:  listening on Unix socket "/tmp/.s.PGSQL.35161"
+
+2026-12-07 00:13:55.068 UTC [27447] LOG:  database system was shut down at 2026-12-07 00:13:55 UTC
+
+2026-12-07 00:13:55.070 UTC [27444] LOG:  database system is ready to accept connections
+
+{"level":30,"time":1796602452074,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1796602452150,"service":"erp-api","module":"notifications","channel":"fcm","disabled":true,"msg":"fcm channel DISABLED (FCM_CREDENTIALS unset) — pushes are logged + dropped as ok:false"}
+{"level":30,"time":1796602452503,"service":"erp-api","module":"http","correlation_id":"01a24dd9-d9ed-7000-aa91-cfab75fb3a29","action":"request","method":"GET","path":"/api/public/v1/openapi.json","status":200,"duration_ms":41,"msg":"request completed"}
+{"level":30,"time":1796602452683,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ✓ src/__db__/api_platform/openapi-parity.db.spec.ts (4 tests) 902ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  00:13:54
+   Duration  18.54s (transform 6.67s, setup 0ms, collect 11.68s, tests 902ms, environment 0ms, prepare 55ms)
+
+2026-12-07 00:14:12.699 UTC [27444] LOG:  received fast shutdown request
+
+2026-12-07 00:14:12.699 UTC [27444] LOG:  aborting any active transactions
+2026-12-07 00:14:12.700 UTC [27444] LOG:  background worker "logical replication launcher" (PID 27450) exited with exit code 1
+
+2026-12-07 00:14:12.701 UTC [27445] LOG:  shutting down
+
+2026-12-07 00:14:12.701 UTC [27445] LOG:  checkpoint starting: shutdown immediate
+
+2026-12-07 00:14:12.728 UTC [27445] LOG:  checkpoint complete: wrote 3552 buffers (21.7%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.016 s, sync=0.012 s, total=0.028 s; sync files=3742, longest=0.001 s, average=0.001 s; distance=36542 kB, estimate=36542 kB; lsn=0/388E3F0, redo lsn=0/388E3F0
+
+2026-12-07 00:14:12.737 UTC [27444] LOG:  database system is shut down
+

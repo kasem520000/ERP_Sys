@@ -41,6 +41,10 @@ import { AuditService } from "../audit/api/audit";
 import { OutboxService } from "../communication/application/outbox/outbox-service";
 import { TemplateService } from "../communication/application/template-service";
 import { CommunicationModule } from "../communication/communication.module";
+import { TreasuryModule } from "../treasury/treasury.module";
+import { StatementImportService } from "../treasury/application/statement-import-service";
+import { BankFeedService } from "./application/bank-feeds";
+import { BankFeedsController } from "./presentation/bank-feeds.controller";
 import { CommerceConnectionsController } from "./presentation/commerce-connections.controller";
 import { StoreOrderStagingController } from "./presentation/store-order-staging.controller";
 import { CarrierShipmentsController } from "./presentation/carrier-shipments.controller";
@@ -117,11 +121,12 @@ export function buildCarrierAdapters(): ReadonlyMap<CarrierId, ShippingCarrierPo
 }
 
 @Module({
-  imports: [AccountingModule, AuditModule, SalesModule, CommunicationModule],
+  imports: [AccountingModule, AuditModule, SalesModule, CommunicationModule, TreasuryModule],
   controllers: [
     CommerceConnectionsController,
     StoreOrderStagingController,
     CarrierShipmentsController,
+    BankFeedsController,
   ],
   providers: [
     {
@@ -153,6 +158,18 @@ export function buildCarrierAdapters(): ReadonlyMap<CarrierId, ShippingCarrierPo
       ) => new FulfillmentWriteBackService(adapters, audit),
       inject: ["COMMERCE_ADAPTER_REGISTRY", AuditService],
     },
+    // The bank feed service (W-109 — T-14): the EXISTING statement-import
+    // service from the treasury module (never a new engine) + the numbering
+    // + the audit services.
+    {
+      provide: BankFeedService,
+      useFactory: (
+        statements: StatementImportService,
+        numbering: NumberingService,
+        audit: AuditService,
+      ) => new BankFeedService(statements, numbering, audit),
+      inject: [StatementImportService, NumberingService, AuditService],
+    },
     // The carrier registry (W-108 — T-13): DHL's documented REST adapter +
     // the honest-limit pair.
     {
@@ -182,6 +199,7 @@ export function buildCarrierAdapters(): ReadonlyMap<CarrierId, ShippingCarrierPo
   ],
   exports: [
     "COMMERCE_ADAPTER_REGISTRY",
+    BankFeedService,
     CommerceConnectionsService,
     StoreOrderStagingService,
     FulfillmentWriteBackService,

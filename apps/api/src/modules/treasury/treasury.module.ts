@@ -88,6 +88,11 @@ import { TreasuryController } from "./presentation/treasury.controller";
   ],
   exports: [
     AccountService,
+    // PHASE-056 (W-109 — T-14, D-13): the statement-import surface joined the
+    // exports — the aggregator bank feeds ride the EXISTING import machinery
+    // (never a new engine; the integrations module's bank-feed service
+    // consumes it through the module boundary).
+    StatementImportService,
     AllocationService,
     ReceiptService,
     PaymentService,

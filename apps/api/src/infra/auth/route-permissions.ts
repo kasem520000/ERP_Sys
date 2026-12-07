@@ -7548,6 +7548,31 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/integrations/carriers/shipments",
     permission: "integrations.carriers.manage",
   },
+  // PHASE-056 (W-109 — T-14, D-13, dated 2026-12-06): THE BANK FEEDS — the
+  // aggregator statement import into the EXISTING bank reconciliation
+  // (bank_feed_imports records the fetch; the lines land through the
+  // EXISTING parser surfaces into bank_statement_lines — NO new
+  // reconciliation engine, the canon's own fence; the file-hash dedup: the
+  // same file re-fetched is INERT). The permission is the 0169 seeded
+  // feeds' key (integrations.bank_feeds.manage — owner + accountant per
+  // the 0142 finance-plane class); the feature gate is
+  // integrations.bank_feeds (the 0169 seeded flag).
+  // ROUTE_PERMISSIONS 1,424 → 1,427.
+  {
+    method: "POST",
+    path: "/api/v1/integrations/bank-feeds/imports",
+    permission: "integrations.bank_feeds.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/integrations/bank-feeds",
+    permission: "integrations.bank_feeds.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/integrations/bank-feeds/:id",
+    permission: "integrations.bank_feeds.manage",
+  },
 ];
 
 /**
