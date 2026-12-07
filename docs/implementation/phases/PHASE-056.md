@@ -1,6 +1,9 @@
 # PHASE-056 — Payments & Commerce Integrations
 
-> **Status:** NOT_STARTED — PLANNED (Blueprint v3.0) · **Wave:** 3 / Stage 14 · **Register:** [CR-26](../../planning/COMPLETENESS_REGISTER.md)
+> **Status:** COMPLETE — DELIVERED 2026-12-07 (W-0 + W-97…W-114, the tag `phase/056` pending the
+> archive step; the completion report
+> [reports/PHASE-056-COMPLETION.md](reports/PHASE-056-COMPLETION.md) — #1…#10 ALL GREEN) ·
+> **Wave:** 3 / Stage 14 · **Register:** [CR-26](../../planning/COMPLETENESS_REGISTER.md)
 > **Evidence base:** [gap-analysis/ERP_FULL_GAP_ANALYSIS.md](../../planning/gap-analysis/ERP_FULL_GAP_ANALYSIS.md) §2 H-09 · §17 N-03/N-04/N-05 · §26.1/§26.2 IN-01…IN-10 · §4 S-13 · [gap-analysis/ERP_COMPLETENESS_GAP_REPORT.md](../../planning/gap-analysis/ERP_COMPLETENESS_GAP_REPORT.md) §1 commerce/integrations 3/10 row
 
 ## 1. Phase Overview
