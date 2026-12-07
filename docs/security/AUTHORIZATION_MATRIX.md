@@ -1312,6 +1312,55 @@ HMAC-verified, never a session key).
 > floor), the refunds post reversal journals through the ONE posting engine — zero parallel
 > posting paths, zero CoA markers, zero account purposes.
 
+### §3.33 `analytics` — BI & Analytics (PHASE-057; catalog 410 → 416 at W-117)
+
+The BI & Analytics phase (CR-27, the W-115 master plan's D-16): the governed-dataset report
+builder (the dimension/measure picker over the code-level DATASETS registry — never raw SQL,
+the W-116 assembly law), the self-service dashboards with their per-user/per-role widget
+grids, the scheduled report delivery over the PHASE-041 channels (the honest F-7 closure —
+cron → run → artifact → email/WhatsApp dispatch with retry evidence), the report alerts with
+their dedupe windows (the inbox records ride the `analytics` notification category), the KPI
+engine with its materialized snapshots, and the scoped, expiring, read-only share tokens.
+**All six keys seed in migration `0179` §1 (the W-117 foundation wave, 2026-12-07 — the
+permission catalog extends 410 → 416; seed = mirror, zero drift from the first increment;
+the PERMISSION_SEED_MIGRATIONS list extends in the SAME change — the 0152 lesson).** Role
+grants per 0179 §1: the owner template holds ALL SIX (the BI-admin class — the 0169
+integration-admin precedent: the schedules create outbound delivery and the shares create
+access tokens, the riskiest acts on the plane); the accountant + viewer + cashier get NONE
+this wave (the boards' read surface rides the module's own manage keys — the 0169 viewer
+precedent's own class). The entitlement/authorization divergence (the §3.32 precedent,
+deliberate): the ONE FEATURE FLAG — `analytics.self_service` (the two-segment underscore
+shape, the F1 law) — is the ENTITLEMENT key: business + enterprise (0179 §2; STARTER gets
+none — the Stage-14 enterprise sellable-foundation promise). The template-composable letter
+recorded: the flag may compose into industry templates; NO manifest enablement lands this
+wave (the closed-catalog registration rides the SAME increment at feature-catalog.ts). The
+six keys below are the AUTHORIZATION surface and ride ROLES — never the plans.
+
+| Key | Description / الوصف | Template grants | Scope | Notes |
+|---|---|---|---|---|
+| `analytics.report_builder` | Build the governed-dataset reports — the dimension/measure picker, the structured picks, the live preview (never raw SQL — the W-116 assembly law) / بناء تقارير مجموعات البيانات المحكومة: منتقي الأبعاد والمقاييس والمعاينة الحية — لا SQL خام أبداً | owner | tenant | yes (every pick validated against the DATASETS whitelist; every value a bound parameter; unknown ids fail typed — the acceptance #1 law) |
+| `analytics.dashboards` | Manage the self-service dashboards — the per-user and per-role widget grids and the KPI tiles / إدارة لوحات المعلومات الذاتية: شبكات الأدوات لكل مستخدم أو دور وبلاطات المؤشرات | owner | tenant | yes (the drag-and-drop persists per-user layouts; role layouts apply to new users; the KPI tiles read the materialized snapshots verbatim — zero recomputation) |
+| `analytics.schedules` | Manage the scheduled report delivery — the cron register and the email/WhatsApp dispatch through the 041 channels (the F-7 closure's surface) / إدارة جدولة تسليم التقارير عبر كرون وقنوات البريد وواتساب — إغلاق F-7 | owner | tenant | yes (the dispatch rides the 041 outbox with its retry ladder; the delivery evidence per recipient lands in report_runs.delivery; DR-035-01 closed-with-code) |
+| `analytics.alerts` | Manage the report alerts — the dataset/measure threshold conditions with the dedupe windows / إدارة تنبيهات التقارير: شروط العتبات مع نوافذ منع التكرار | owner | tenant | yes (a breach inside the dedupe window NEVER re-fires — the acceptance #3 law; the inbox records ride the `analytics` category) |
+| `analytics.kpi_engine` | Manage the KPI engine — the definitions, the period grains, the targets, and the snapshot materialization / إدارة محرّك مؤشرات الأداء: التعريفات وحبيبات الفترات والأهداف وتجسيد اللقطات | owner | tenant | yes (a broken measure surfaces a readable FAILED+error snapshot — never a silent zero; the trend series read the snapshots ascending) |
+| `analytics.shares` | Issue and revoke the scoped, expiring, read-only report share tokens / إصدار وإلغاء رموز مشاركة التقارير الموثقة المؤقتة للقراءة فقط | owner | tenant | yes (the token stored as its SHA-256, plaintext shown once; a revoked or expired token reads 404 — the acceptance #7 law) |
+
+**Guarded routes** (ROUTE_PERMISSIONS — the keys-seed-first discipline, the §3.23–§3.32
+precedent): the `/api/v1/analytics/*` session-plane family lands with the W-118…W-121 service
+waves, each route on the exact keys above; the web plane (W-122…W-127) on the same keys; the
+public share-resolve route (the payment-links payer-URL pattern) joins PUBLIC_ROUTES at the
+W-126 wave (pre-auth, token-resolved, read-only).
+
+> **[Dated 2026-12-07 (PHASE-057 W-117 — T-02, the foundation wave; the owner's launch
+> dispatch): the six keys seeded; ROUTE_PERMISSIONS stays 1,428 = 1,428.]** Migration 0179 §1
+> seeds the catalog 410 → 416 with ZERO route rows added — the keys land first and the
+> `/api/v1/analytics/*` family binds them as the W-118…W-121 service waves ship (every future
+> route-row addition carries its own dated note here, the 1,428 ledger discipline). The ONE
+> FEATURE FLAG (the ENTITLEMENT plane, its own namespace) grants business + enterprise per
+> 0179 §2 — starter at the DECLARED NEUTRAL ZERO — with the template-composable letter
+> recorded (NO manifest enablement this wave) and the closed-catalog registration riding the
+> SAME increment at feature-catalog.ts (the W-73/W-97 honest-catch lesson).
+
 ## 4. Segregation of duties & approval limits
 
 1. **Creator ≠ approver** for every approval-separated action, unless the tenant enables

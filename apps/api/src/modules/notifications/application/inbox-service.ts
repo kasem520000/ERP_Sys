@@ -111,7 +111,14 @@ export type NotificationCategory =
   // obligations within the definition's reminder lead). The DB domain
   // floor widened by migration 0155 (the 22-member union, the
   // shared-scope union law).
-  | "tax";
+  | "tax"
+  // PHASE-057 (W-117 — T-02, 0177 category widening — the same declared
+  // additive slot ordered with the substrate, the same-increment law):
+  // the analytics family — the report alerts' threshold-breach inbox
+  // records (the acceptance #3 law: a breach creates an alert inbox
+  // entry; the dedupe window prevents repeat spam). The DB domain floor
+  // widened by migration 0177 (the 23-member union, both domains).
+  | "analytics";
 
 export type NotificationSeverity = "info" | "warning" | "critical";
 

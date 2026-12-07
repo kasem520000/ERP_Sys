@@ -233,6 +233,14 @@ export const FEATURE_DEPS: Readonly<Record<string, readonly string[]>> = Object.
   "integrations.carriers": ["sales.invoices"],
   "integrations.marketplaces": ["integrations.commerce"],
   "integrations.bank_feeds": [],
+  // PHASE-057 (W-117 — T-02, CR-27; migration 0179 §2, the 0169 six-flag
+  // pack precedent): the BI self-service flag — the governed-dataset
+  // builder, the dashboards, the schedules (the F-7 closure), the alerts,
+  // the KPI engine, the shares. Honest edges: the datasets are code-level
+  // (the registry ships with the platform — no dependency on another
+  // feature flag); the scheduled delivery's CHANNELS ride the 041 hub's
+  // own surfaces, never a feature edge here.
+  "analytics.self_service": [],
   // reporting
   "reporting.engine": ["accounting.general_ledger"],
   "reporting.financial_statements": ["reporting.engine"],

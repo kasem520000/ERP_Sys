@@ -1225,6 +1225,34 @@
       "when": 1796646000000,
       "tag": "0175_cash_movement_source_vocabulary_restore",
       "breakpoints": true
+    },
+    {
+      "idx": 175,
+      "version": "7",
+      "when": 1796736000000,
+      "tag": "0176_reporting_core",
+      "breakpoints": true
+    },
+    {
+      "idx": 176,
+      "version": "7",
+      "when": 1796739600000,
+      "tag": "0177_reporting_delivery",
+      "breakpoints": true
+    },
+    {
+      "idx": 177,
+      "version": "7",
+      "when": 1796743200000,
+      "tag": "0178_kpi_engine",
+      "breakpoints": true
+    },
+    {
+      "idx": 178,
+      "version": "7",
+      "when": 1796746800000,
+      "tag": "0179_analytics_grants",
+      "breakpoints": true
     }
   ],
   "version": "7"

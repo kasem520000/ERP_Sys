@@ -657,7 +657,7 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // source surfaced it in the full sweep's cash-invoice arms; the
     // constraint re-expressed with the FULL UNION (the 0145 seventeen +
     // PHASE-056's pair = nineteen); the rows untouched; the chain 174 -> 175.]
-    expect(files.at(-1)?.tag).toBe("0175_cash_movement_source_vocabulary_restore");
+    expect(files.at(-1)?.tag).toBe("0179_analytics_grants");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {

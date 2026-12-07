@@ -1104,6 +1104,24 @@ export const MIGRATIONS: readonly string[] = [
   "0173_payment_bnpl_fee_movement",
   "0174_carrier_shipment_source",
   "0175_cash_movement_source_vocabulary_restore",
+  // PHASE-057 (W-117 — T-02, CR-27; dated 2026-12-07): the BI & Analytics
+  // foundation's FOUR slots — 0176 the reporting core (report_definitions,
+  // report_views, report_shares, dashboard_layouts — the builder register,
+  // the saved views, the share tokens, the dashboards) · 0177 the
+  // reporting delivery (report_schedules, report_alerts, THE report_runs
+  // EXTENSION — the schedule linkage + the delivery jsonb, additive-only —
+  // + the ADDITIVE outbox source_type widening (+REPORT_SCHEDULE
+  // +REPORT_ALERT, the 0174 precedent) + the ADDITIVE notifications
+  // category widening (+analytics, both domains, the 0143/0155 precedent))
+  // · 0178 the KPI engine (kpi_definitions, kpi_snapshots) · 0179 the
+  // DATA-ONLY grants block (the SIX analytics.* keys + the
+  // analytics.self_service plan grants, the 0169 pattern). EIGHT new
+  // tables (the catalog 412 → 420); the drift 410 → 416; the chain
+  // 175 → 179.
+  "0176_reporting_core",
+  "0177_reporting_delivery",
+  "0178_kpi_engine",
+  "0179_analytics_grants",
 ];
 
 /**

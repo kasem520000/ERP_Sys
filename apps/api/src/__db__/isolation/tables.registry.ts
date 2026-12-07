@@ -784,6 +784,17 @@ export const TENANT_TABLES_REGISTRY: readonly RegisteredTenantTable[] = [
   { table: "carrier_shipments" },
   { table: "carrier_shipment_events" },
   { table: "bank_feed_imports" },
+  // PHASE-057 (W-117, dated 2026-12-07 — the 056 W-97 lesson honored: the
+  // registry widening and the attack suite travel in the SAME increment):
+  // the BI & Analytics family's EIGHT tables (migrations 0176–0178).
+  { table: "report_definitions", deleteGranted: true },
+  { table: "report_views", deleteGranted: true },
+  { table: "report_shares" },
+  { table: "dashboard_layouts", deleteGranted: true },
+  { table: "report_schedules", deleteGranted: true },
+  { table: "report_alerts", deleteGranted: true },
+  { table: "kpi_definitions", deleteGranted: true },
+  { table: "kpi_snapshots" },
 ];
 
 export const TENANT_TABLE_NAMES: readonly string[] = TENANT_TABLES_REGISTRY.map(

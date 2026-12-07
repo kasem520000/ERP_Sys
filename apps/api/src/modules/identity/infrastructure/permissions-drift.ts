@@ -284,6 +284,9 @@ const PERMISSION_SEED_MIGRATIONS: readonly string[] = [
   // (matrix §3.32, 402 → 410) — the CLI's copy extends in the SAME
   // change (the standing lesson carried).
   "apps/api/migrations/0169_integration_grants.sql",
+  // PHASE-057 (Blueprint v3.0 · CR-27): 0179 seeds the SIX analytics keys
+  // (matrix §3.33; 410 → 416 — the SAME-change extension, the 0152 lesson).
+  "apps/api/migrations/0179_analytics_grants.sql",
 ];
 
 export async function main(): Promise<void> {

@@ -4048,6 +4048,13 @@ export const reportRuns = pgTable(
     assertions: jsonb("assertions"),
     artifacts: jsonb("artifacts"),
     correlationId: text("correlation_id"),
+    // PHASE-057 (W-117 — T-02, migration 0177; the F-7 closure's substrate):
+    // the schedule linkage (a scheduled run's row is linked to its schedule)
+    // + the delivery record (the artifact + the per-recipient dispatch status
+    // — the acceptance #2 evidence ledger). Additive-only — the run lifecycle
+    // columns, checks, and the idempotency unique above are untouched.
+    scheduleId: uuid("schedule_id"),
+    delivery: jsonb("delivery"),
   },
   (table) => [
     uniqueIndex("uq_report_runs_id_tenant").on(table.id, table.tenantId),
@@ -14209,5 +14216,227 @@ export const bankFeedImports = pgTable(
       .on(table.tenantId, table.cashAccountId, table.periodStart, table.periodEnd),
     index("ix_bank_feed_imports_tenant_status_created")
       .on(table.tenantId, table.status, table.createdAt),
+  ],
+);
+
+/**
+ * PHASE-057 (W-117 — T-02, CR-27; migrations 0176–0178): the BI & Analytics
+ * family's EIGHT tables — the reporting core (report_definitions,
+ * report_views, report_shares, dashboard_layouts — 0176), the reporting
+ * delivery (report_schedules, report_alerts — 0177; the report_runs
+ * extension columns schedule_id + delivery land on the existing table
+ * above), and the KPI engine (kpi_definitions, kpi_snapshots — 0178).
+ * Every constraint/index name mirrors the SQL 1:1 (the migration-Drizzle
+ * parity law); the composite tenant FKs reference the parents' own
+ * (id, tenant_id) uniques.
+ */
+export const reportDefinitions = pgTable(
+  "report_definitions",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    updatedBy: uuid("updated_by"),
+    definitionNo: text("definition_no").notNull(),
+    name: text("name").notNull(),
+    nameAr: text("name_ar"),
+    datasetId: text("dataset_id").notNull(),
+    picks: jsonb("picks").notNull(),
+    paramDefaults: jsonb("param_defaults").notNull().default({}),
+    chartType: text("chart_type").notNull().default("table"),
+    annotations: jsonb("annotations").notNull().default([]),
+  },
+  (table) => [
+    uniqueIndex("uq_report_definitions_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_report_definitions_tenant_no").on(table.tenantId, table.definitionNo),
+    index("ix_report_definitions_tenant_dataset").on(table.tenantId, table.datasetId),
+    index("ix_report_definitions_tenant_created").on(table.tenantId, table.createdAt),
+  ],
+);
+
+export const reportViews = pgTable(
+  "report_views",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    userId: uuid("user_id").notNull(),
+    surfaceKey: text("surface_key").notNull(),
+    name: text("name").notNull(),
+    filters: jsonb("filters").notNull().default({}),
+    shared: boolean("shared").notNull().default(false),
+  },
+  (table) => [
+    uniqueIndex("uq_report_views_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_report_views_tenant_user_surface_name").on(
+      table.tenantId,
+      table.userId,
+      table.surfaceKey,
+      table.name,
+    ),
+    index("ix_report_views_tenant_surface").on(table.tenantId, table.surfaceKey),
+  ],
+);
+
+export const reportShares = pgTable(
+  "report_shares",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    shareNo: text("share_no").notNull(),
+    definitionId: uuid("definition_id").notNull(),
+    tokenHash: text("token_hash").notNull(),
+    params: jsonb("params").notNull().default({}),
+    locale: text("locale").notNull().default("ar"),
+    expiresAt: timestamp("expires_at", { withTimezone: true, mode: "string" }).notNull(),
+    revokedAt: timestamp("revoked_at", { withTimezone: true, mode: "string" }),
+  },
+  (table) => [
+    uniqueIndex("uq_report_shares_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_report_shares_tenant_no").on(table.tenantId, table.shareNo),
+    uniqueIndex("uq_report_shares_token").on(table.tokenHash),
+    index("ix_report_shares_tenant_definition").on(table.tenantId, table.definitionId),
+  ],
+);
+
+export const dashboardLayouts = pgTable(
+  "dashboard_layouts",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    updatedBy: uuid("updated_by"),
+    name: text("name").notNull(),
+    ownerUserId: uuid("owner_user_id"),
+    ownerRoleKey: text("owner_role_key"),
+    widgets: jsonb("widgets").notNull().default([]),
+    isDefault: boolean("is_default").notNull().default(false),
+  },
+  (table) => [
+    uniqueIndex("uq_dashboard_layouts_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_dashboard_layouts_tenant_user").on(table.tenantId, table.ownerUserId),
+    uniqueIndex("uq_dashboard_layouts_tenant_role").on(table.tenantId, table.ownerRoleKey),
+    index("ix_dashboard_layouts_tenant_user").on(table.tenantId, table.ownerUserId),
+  ],
+);
+
+export const reportSchedules = pgTable(
+  "report_schedules",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    updatedBy: uuid("updated_by"),
+    scheduleNo: text("schedule_no").notNull(),
+    name: text("name").notNull(),
+    nameAr: text("name_ar"),
+    definitionId: uuid("definition_id").notNull(),
+    cronExpr: text("cron_expr").notNull(),
+    timezone: text("timezone").notNull().default("UTC"),
+    channels: text("channels").array().notNull(),
+    emailBodyUrl: boolean("email_body_url").notNull().default(true),
+    whatsappBodyUrl: boolean("whatsapp_body_url").notNull().default(true),
+    recipients: jsonb("recipients").notNull().default([]),
+    paramSnapshot: jsonb("param_snapshot").notNull().default({}),
+    format: text("format").notNull().default("csv"),
+    locale: text("locale").notNull().default("ar"),
+    active: boolean("active").notNull().default(true),
+    nextRunAt: timestamp("next_run_at", { withTimezone: true, mode: "string" }).notNull(),
+    lastRunAt: timestamp("last_run_at", { withTimezone: true, mode: "string" }),
+    lastStatus: text("last_status"),
+    lastError: text("last_error"),
+  },
+  (table) => [
+    uniqueIndex("uq_report_schedules_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_report_schedules_tenant_no").on(table.tenantId, table.scheduleNo),
+    index("ix_report_schedules_due").on(table.active, table.nextRunAt),
+    index("ix_report_schedules_tenant_definition").on(table.tenantId, table.definitionId),
+  ],
+);
+
+export const reportAlerts = pgTable(
+  "report_alerts",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    updatedBy: uuid("updated_by"),
+    alertNo: text("alert_no").notNull(),
+    name: text("name").notNull(),
+    nameAr: text("name_ar"),
+    datasetId: text("dataset_id").notNull(),
+    measureId: text("measure_id").notNull(),
+    filters: jsonb("filters").notNull().default({}),
+    operator: text("operator").notNull(),
+    threshold: numeric("threshold", { precision: 20, scale: 4 }).notNull(),
+    channels: text("channels").array().notNull(),
+    recipients: jsonb("recipients").notNull().default([]),
+    dedupeWindowMinutes: integer("dedupe_window_minutes").notNull().default(240),
+    active: boolean("active").notNull().default(true),
+    lastFiredAt: timestamp("last_fired_at", { withTimezone: true, mode: "string" }),
+    lastValue: numeric("last_value", { precision: 20, scale: 4 }),
+  },
+  (table) => [
+    uniqueIndex("uq_report_alerts_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_report_alerts_tenant_no").on(table.tenantId, table.alertNo),
+    index("ix_report_alerts_due").on(table.active),
+  ],
+);
+
+export const kpiDefinitions = pgTable(
+  "kpi_definitions",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    updatedBy: uuid("updated_by"),
+    kpiNo: text("kpi_no").notNull(),
+    key: text("key").notNull(),
+    name: text("name").notNull(),
+    nameAr: text("name_ar"),
+    datasetId: text("dataset_id").notNull(),
+    measureId: text("measure_id").notNull(),
+    filters: jsonb("filters").notNull().default({}),
+    windowFromFilter: text("window_from_filter"),
+    windowToFilter: text("window_to_filter"),
+    targetValue: numeric("target_value", { precision: 20, scale: 4 }),
+    direction: text("direction").notNull().default("HIGHER_IS_BETTER"),
+    periodGrain: text("period_grain").notNull().default("MONTH"),
+    active: boolean("active").notNull().default(true),
+  },
+  (table) => [
+    uniqueIndex("uq_kpi_definitions_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_kpi_definitions_tenant_no").on(table.tenantId, table.kpiNo),
+    uniqueIndex("uq_kpi_definitions_tenant_key").on(table.tenantId, table.key),
+    index("ix_kpi_definitions_tenant_active").on(table.tenantId, table.active),
+  ],
+);
+
+export const kpiSnapshots = pgTable(
+  "kpi_snapshots",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    kpiId: uuid("kpi_id").notNull(),
+    periodStart: date("period_start").notNull(),
+    periodEnd: date("period_end").notNull(),
+    value: numeric("value", { precision: 20, scale: 4 }),
+    targetValue: numeric("target_value", { precision: 20, scale: 4 }),
+    status: text("status").notNull().default("OK"),
+    errorDetail: text("error_detail"),
+    computedAt: timestamp("computed_at", { withTimezone: true, mode: "string" }).notNull(),
+  },
+  (table) => [
+    uniqueIndex("uq_kpi_snapshots_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_kpi_snapshots_tenant_kpi_period").on(
+      table.tenantId,
+      table.kpiId,
+      table.periodStart,
+    ),
+    index("ix_kpi_snapshots_tenant_kpi_period").on(
+      table.tenantId,
+      table.kpiId,
+      table.periodStart,
+    ),
   ],
 );

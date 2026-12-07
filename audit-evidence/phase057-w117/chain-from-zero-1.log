@@ -1,0 +1,5 @@
+[chain-run-1] CHAIN_APPLIED schema_version=179
+[chain-run-1] migrate exit=0 · journal=179:0179_analytics_grants
+
+[check-rls] OK — 420 catalog tables
+[chain-run-1] SCRATCH_STOPPED

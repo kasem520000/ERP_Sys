@@ -813,3 +813,19 @@ underscore law (the platform's underscore segments only).
 | `integrations.carriers` | The carrier rail — the Aramex/SMSA/DHL rate quotes (the carrier's own response, never a fabricated tariff), the label creation, the append-only milestone ledger, the 041-channel milestone notifications (S-13 closed), the invoice shipment panel (`/integrations/carriers`) | 056 | business + enterprise |
 | `integrations.marketplaces` | The marketplace ingestion — the Amazon SP-API + Noon partner-API documented paths (D-14: the connection models + the order-ingestion paths + the limitation notes; the placeholder-port law until verified partner credentials exist — no live connectors) | 056 | business + enterprise (documented paths; the ingestion follows the staging pipeline where the API permits) |
 | `integrations.bank_feeds` | The aggregator bank feeds — the statement import into the EXISTING bank reconciliation (the `bank_feed_imports` register with the file-hash dedup; the lines land in the EXISTING `bank_statements`/`bank_statement_lines` through the EXISTING parser surfaces — no new engine) | 056 | business + enterprise |
+
+## PHASE-057 — the BI & Analytics pack (CR-27; the owner's launch dispatch, 2026-12-07)
+
+The ONE flag — seeded at migration 0179 §2 (the data-only grants block, the 0169
+pattern verbatim) with **all plans at the declared neutral zero and NO
+industry-template manifest enablements** (the 0130/0142/0152/0158/0169 pattern
+verbatim: a HORIZONTAL capability, plan-gated never template-gated; the
+template-composable letter recorded). The closed catalog's dependency edges
+(`feature-catalog.ts`, the same-increment law): `analytics.self_service` → []
+(the datasets are code-level — the DATASETS registry ships with the platform;
+the scheduled delivery's CHANNELS ride the 041 hub's own surfaces, never a
+feature edge here).
+
+| key | Feature | Phase | Entitlement gate |
+|-----|---------|-------|------------------|
+| `analytics.self_service` | The BI self-service layer — the governed-dataset report builder (the dimension/measure picker over the code-level DATASETS registry — never raw SQL, every value a bound parameter; the pivot/cross-tab surfaces with the free drill-down and the drill-through to source documents), the drag-and-drop dashboards with their KPI tiles (the home strip included), the scheduled report delivery over the 041 channels with retry evidence (the honest F-7 closure — cron → run → artifact → email/WhatsApp), the report alerts with their dedupe windows, the KPI engine with its materialized snapshots and trend series, the side-by-side comparison with variance highlighting and what-if re-runs, the image/PDF/CSV export, and the scoped, expiring, read-only share tokens (`/analytics/*`) | 057 | business + enterprise |

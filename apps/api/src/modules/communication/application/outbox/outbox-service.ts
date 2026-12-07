@@ -82,7 +82,15 @@ export type OutboxSourceType =
   // notification through the 041 channels carries (source_type, source_id)
   // = ('CARRIER_SHIPMENT', the shipment's id); the shipment event row's
   // notified_at stamp and the outbox ledger row join one-to-one.
-  | "CARRIER_SHIPMENT";
+  | "CARRIER_SHIPMENT"
+  // PHASE-057 (W-117 — T-02, migration 0177): the BI delivery-evidence
+  // seams — the scheduled report delivery (the F-7 closure) carries
+  // (source_type, source_id) = ('REPORT_SCHEDULE', the schedule's id) and
+  // the report-alert channel notifications carry ('REPORT_ALERT', the
+  // alert's id); the report_runs.delivery per-recipient records join the
+  // outbox ledger rows one-to-one (the acceptance #2 evidence law).
+  | "REPORT_SCHEDULE"
+  | "REPORT_ALERT";
 
 /** The enqueue input: everything RESOLVED (the caller renders templates). */
 export interface OutboxEnqueueInput {

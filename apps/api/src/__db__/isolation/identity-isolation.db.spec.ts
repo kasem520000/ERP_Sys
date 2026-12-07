@@ -4708,12 +4708,160 @@ async function seedFixtures(superuser: {
     [TENANT_A, TENANT_B],
   );
 
+
+  // PHASE-057 (W-117, dated 2026-12-07 — the 056 W-97 lesson honored: the
+  // registry widening and the attack suite travel in the SAME increment):
+  // the BI & Analytics family's EIGHT tables (migrations 0176-0178). The
+  // 5700000N id block, the 053/054/055/056 precedent's own shape (the
+  // composite FK refs point at each tenant's own definition/kpi fixtures
+  // so the FKs resolve inside each tenant's substrate; the share tokens
+  // carry sha256-hex literals, never a plaintext token).
+  await superuser.query(
+    `INSERT INTO report_definitions
+       (id, tenant_id, definition_no, name, dataset_id, picks, chart_type)
+     VALUES
+       ('57000001-0000-4000-8000-000000000001', $1, 'RD-2026-000001',
+        'ISO Sales Monthly', 'sales', '{}', 'table'),
+       ('57000001-0000-4000-8000-000000000002', $2, 'RD-2026-000002',
+        'ISO Sales Monthly', 'sales', '{}', 'table')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO report_views
+       (id, tenant_id, user_id, surface_key, name, filters, shared)
+     VALUES
+       ('57000002-0000-4000-8000-000000000001', $1,
+        'eeeeeeee-0000-4000-8000-000000000001', 'sales.invoices',
+        'ISO View A', '{}', false),
+       ('57000002-0000-4000-8000-000000000002', $2,
+        'eeeeeeee-0000-4000-8000-000000000002', 'sales.invoices',
+        'ISO View B', '{}', true)
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO report_shares
+       (id, tenant_id, share_no, definition_id, token_hash, expires_at)
+     VALUES
+       ('57000003-0000-4000-8000-000000000001', $1, 'RS-2026-000001',
+        '57000001-0000-4000-8000-000000000001',
+        'aaaa1111aaaa1111aaaa1111aaaa1111aaaa1111aaaa1111aaaa1111aaaa1111',
+        '2027-06-01T00:00:00Z'),
+       ('57000003-0000-4000-8000-000000000002', $2, 'RS-2026-000002',
+        '57000001-0000-4000-8000-000000000002',
+        'bbbb2222bbbb2222bbbb2222bbbb2222bbbb2222bbbb2222bbbb2222bbbb2222',
+        '2027-06-01T00:00:00Z')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO dashboard_layouts
+       (id, tenant_id, name, owner_user_id, widgets)
+     VALUES
+       ('57000004-0000-4000-8000-000000000001', $1, 'ISO Dashboard A',
+        'eeeeeeee-0000-4000-8000-000000000001', '[]'),
+       ('57000004-0000-4000-8000-000000000002', $2, 'ISO Dashboard B',
+        'eeeeeeee-0000-4000-8000-000000000002', '[]')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO report_schedules
+       (id, tenant_id, schedule_no, name, definition_id, cron_expr, channels,
+        next_run_at)
+     VALUES
+       ('57000005-0000-4000-8000-000000000001', $1, 'SC-2026-000001',
+        'ISO Weekly A', '57000001-0000-4000-8000-000000000001',
+        '0 7 * * 1', ARRAY['EMAIL'], '2027-06-07T07:00:00Z'),
+       ('57000005-0000-4000-8000-000000000002', $2, 'SC-2026-000002',
+        'ISO Weekly B', '57000001-0000-4000-8000-000000000002',
+        '0 7 * * 1', ARRAY['EMAIL'], '2027-06-07T07:00:00Z')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO report_alerts
+       (id, tenant_id, alert_no, name, dataset_id, measure_id, operator,
+        threshold, channels)
+     VALUES
+       ('57000006-0000-4000-8000-000000000001', $1, 'RA-2026-000001',
+        'ISO Alert A', 'sales', 'net_total', 'gt', 10000, ARRAY['IN_APP']),
+       ('57000006-0000-4000-8000-000000000002', $2, 'RA-2026-000002',
+        'ISO Alert B', 'sales', 'net_total', 'gt', 10000, ARRAY['IN_APP'])
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO kpi_definitions
+       (id, tenant_id, kpi_no, key, name, dataset_id, measure_id,
+        window_from_filter, window_to_filter, period_grain)
+     VALUES
+       ('57000007-0000-4000-8000-000000000001', $1, 'KPI-2026-000001',
+        'iso.sales.net', 'ISO Sales Net', 'sales', 'net_total',
+        'date_from', 'date_to', 'MONTH'),
+       ('57000007-0000-4000-8000-000000000002', $2, 'KPI-2026-000002',
+        'iso.sales.net', 'ISO Sales Net', 'sales', 'net_total',
+        'date_from', 'date_to', 'MONTH')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO kpi_snapshots
+       (id, tenant_id, kpi_id, period_start, period_end, value, status,
+        computed_at)
+     VALUES
+       ('57000008-0000-4000-8000-000000000001', $1,
+        '57000007-0000-4000-8000-000000000001', '2026-11-01', '2026-11-30',
+        5000.0000, 'OK', '2026-12-01T01:00:00Z'),
+       ('57000008-0000-4000-8000-000000000002', $2,
+        '57000007-0000-4000-8000-000000000002', '2026-11-01', '2026-11-30',
+        6000.0000, 'OK', '2026-12-01T01:00:00Z')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+
   // -- seedFixtures end --
 
 }
 
 /** Where each table's tenant-owned row id lives, per table. */
 const OWN_ROW: Record<string, [string, string]> = {
+  // PHASE-057 (W-117, dated 2026-12-07 — same increment as the registry
+  // widening, the 056 W-97 lesson honored): the BI & Analytics family's
+  // EIGHT tables' own-row pair (the 5700000N id block).
+  report_definitions: [
+    "57000001-0000-4000-8000-000000000001",
+    "57000001-0000-4000-8000-000000000002",
+  ],
+  report_views: [
+    "57000002-0000-4000-8000-000000000001",
+    "57000002-0000-4000-8000-000000000002",
+  ],
+  report_shares: [
+    "57000003-0000-4000-8000-000000000001",
+    "57000003-0000-4000-8000-000000000002",
+  ],
+  dashboard_layouts: [
+    "57000004-0000-4000-8000-000000000001",
+    "57000004-0000-4000-8000-000000000002",
+  ],
+  report_schedules: [
+    "57000005-0000-4000-8000-000000000001",
+    "57000005-0000-4000-8000-000000000002",
+  ],
+  report_alerts: [
+    "57000006-0000-4000-8000-000000000001",
+    "57000006-0000-4000-8000-000000000002",
+  ],
+  kpi_definitions: [
+    "57000007-0000-4000-8000-000000000001",
+    "57000007-0000-4000-8000-000000000002",
+  ],
+  kpi_snapshots: [
+    "57000008-0000-4000-8000-000000000001",
+    "57000008-0000-4000-8000-000000000002",
+  ],
   // PHASE-056 (W-97, dated 2026-12-06 — same increment as the registry
   // widening, the 055 W-95 catch's own lesson honored): the payments &
   // commerce family's SEVEN tables' own-row pair (the 5600000N id block).
@@ -5626,6 +5774,50 @@ const OWN_ROW: Record<string, [string, string]> = {
  * Single parameter $1 = the FOREIGN tenant id, applied under the caller's
  * own GUC. */
 const MISMATCHED_INSERT: Record<string, string> = {
+  // PHASE-057 (W-117, dated 2026-12-07 — same increment as the registry
+  // widening): the composite FK refs point at TENANT B's own fixtures so
+  // the FKs resolve and the RLS mismatch is the actual 42501 failure.
+  report_definitions: `INSERT INTO report_definitions
+     (id, tenant_id, definition_no, name, dataset_id, picks, chart_type)
+     VALUES ('57000001-3000-4000-8000-000000000003', $1, 'RD-2026-000003',
+             'Attack Report', 'sales', '{}', 'table')`,
+  report_views: `INSERT INTO report_views
+     (id, tenant_id, user_id, surface_key, name, filters, shared)
+     VALUES ('57000002-3000-4000-8000-000000000003', $1,
+             'eeeeeeee-0000-4000-8000-000000000002', 'sales.invoices',
+             'Attack View', '{}', false)`,
+  report_shares: `INSERT INTO report_shares
+     (id, tenant_id, share_no, definition_id, token_hash, expires_at)
+     VALUES ('57000003-3000-4000-8000-000000000003', $1, 'RS-2026-000003',
+             '57000001-0000-4000-8000-000000000002',
+             'cccc3333cccc3333cccc3333cccc3333cccc3333cccc3333cccc3333cccc3333',
+             '2027-06-01T00:00:00Z')`,
+  dashboard_layouts: `INSERT INTO dashboard_layouts
+     (id, tenant_id, name, owner_user_id, widgets)
+     VALUES ('57000004-3000-4000-8000-000000000003', $1, 'Attack Dashboard',
+             'eeeeeeee-0000-4000-8000-000000000002', '[]')`,
+  report_schedules: `INSERT INTO report_schedules
+     (id, tenant_id, schedule_no, name, definition_id, cron_expr, channels,
+      next_run_at)
+     VALUES ('57000005-3000-4000-8000-000000000003', $1, 'SC-2026-000003',
+             'Attack Schedule', '57000001-0000-4000-8000-000000000002',
+             '0 7 * * 1', ARRAY['EMAIL'], '2027-06-07T07:00:00Z')`,
+  report_alerts: `INSERT INTO report_alerts
+     (id, tenant_id, alert_no, name, dataset_id, measure_id, operator,
+      threshold, channels)
+     VALUES ('57000006-3000-4000-8000-000000000003', $1, 'RA-2026-000003',
+             'Attack Alert', 'sales', 'net_total', 'gt', 10000,
+             ARRAY['IN_APP'])`,
+  kpi_definitions: `INSERT INTO kpi_definitions
+     (id, tenant_id, kpi_no, key, name, dataset_id, measure_id, period_grain)
+     VALUES ('57000007-3000-4000-8000-000000000003', $1, 'KPI-2026-000003',
+             'atk.sales.net', 'Attack KPI', 'sales', 'net_total', 'MONTH')`,
+  kpi_snapshots: `INSERT INTO kpi_snapshots
+     (id, tenant_id, kpi_id, period_start, period_end, value, status,
+      computed_at)
+     VALUES ('57000008-3000-4000-8000-000000000003', $1,
+             '57000007-0000-4000-8000-000000000002', '2026-11-01',
+             '2026-11-30', 7000.0000, 'OK', '2026-12-01T01:00:00Z')`,
   audit_events: `INSERT INTO audit_events (id, tenant_id, action, entity_type, entity_id)
      VALUES ('eeeeeeee-3000-4000-8000-000000000003', $1, 'iso.attack', 'iso_fixture', $1)`,
   memberships: `INSERT INTO memberships (id, tenant_id, user_id, role_id)

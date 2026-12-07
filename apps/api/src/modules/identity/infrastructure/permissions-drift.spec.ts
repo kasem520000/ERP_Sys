@@ -110,6 +110,9 @@ const SEED_PATHS = [
   join(process.cwd(), "migrations", "0158_api_platform_grants.sql"), // PHASE-055 the seven API-platform keys (394 → 401)
   join(process.cwd(), "migrations", "0163_bi_read_permission.sql"), // PHASE-055 (W-90) the BI-read scope class (401 → 402) — the same both-sides law
   join(process.cwd(), "migrations", "0169_integration_grants.sql"), // PHASE-056 (CR-26, W-97) the eight payments & commerce keys (402 → 410)
+  // PHASE-057 (CR-27, W-117) the SIX analytics keys (410 → 416) — the
+  // SAME-increment copy extension (the W-113 api-key-lifecycle-pin lesson).
+  join(process.cwd(), "migrations", "0179_analytics_grants.sql"),
 ] as const;
 
 const matrixMarkdown = readFileSync(MATRIX_PATH, "utf8");

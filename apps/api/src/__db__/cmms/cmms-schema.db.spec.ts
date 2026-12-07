@@ -986,8 +986,15 @@ describe("PHASE-049 W-19 — THE NOTIFICATIONS-CATEGORY UNION ARM (the shared-sc
     // sweep's inbox records, D-09/D-17's own dependency — the
     // candidate NINTH standing isolate), the same widening pattern
     // carried into 054 — the new member went RED here first, named,
-    // then the enumeration carried it]:
+    // then the enumeration carried it];
+    // [dated 2026-12-07 — PHASE-057 W-117: the union grows 22 → 23
+    // members — `analytics` joins with 0177 (the report alerts'
+    // threshold-breach inbox records, CR-27's own dependency — the
+    // acceptance #3 law), the same widening pattern carried into 057
+    // — the new member goes RED here first, named, then the
+    // enumeration carries it]:
     expect([...union].sort()).toEqual([
+      "analytics",
       "assets",
       "budgeting",
       "collections",
