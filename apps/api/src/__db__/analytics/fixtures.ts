@@ -1,0 +1,118 @@
+/**
+ * PHASE-057 (W-118/W-119) · the analytics db-suite fixtures — the dedicated
+ * analytics tenant's own seeded book (three DRAFT sales invoices over two
+ * months + one item's two lines), idempotent from any beforeAll (ON
+ * CONFLICT DO NOTHING — the reporting fixtures' own re-entry discipline).
+ */
+import type { Client } from "pg";
+
+import { superuserClient } from "../test-db";
+import { AuditService } from "../../modules/audit/api/audit";
+import { DrizzleAuditStore } from "../../modules/audit/infrastructure/drizzle-audit.store";
+import { NumberingService } from "../../modules/accounting/application/numbering-service";
+import { BuilderService } from "../../modules/analytics/application/builder-service";
+import { KpiService } from "../../modules/analytics/application/kpi-service";
+
+/** The dedicated analytics-suite tenant. */
+export const TENANT_A = "57575757-5757-5757-5757-575757575757";
+/** The acting user for the analytics specs. */
+export const A_ACTOR = "5f5f5f5f-0000-4000-8000-00000000005f";
+
+const BRANCH_ID = "58585858-0000-4000-8000-000000000001";
+const CUSTOMER_ID = "58585858-0000-4000-8000-000000000002";
+const UOM_ID = "58585858-0000-4000-8000-000000000003";
+const ITEM_ID = "58585858-0000-4000-8000-000000000004";
+const CATEGORY_ID = "58585858-0000-4000-8000-000000000005";
+const INVOICE_1 = "58585858-0000-4000-8000-000000000011";
+const INVOICE_2 = "58585858-0000-4000-8000-000000000012";
+const INVOICE_3 = "58585858-0000-4000-8000-000000000013";
+
+/** The seeded book: Jan 1,500 net (2 invoices) + Feb 250 net (1 invoice). */
+export async function seedAnalyticsTenant(): Promise<Client> {
+  const su = await superuserClient();
+  await su.query(
+    `INSERT INTO tenants (id, name, name_ar, base_currency, country_code, timezone)
+     VALUES ($1, 'Analytics Tenant', 'مستأجر التحليلات', 'SAR', 'SA', 'Asia/Riyadh')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A],
+  );
+  await su.query(
+    `INSERT INTO users (id, email, full_name, password_hash, status)
+     VALUES ($1, 'analytics@iso.test', 'Analytics Actor', 'x', 'ACTIVE')
+     ON CONFLICT (id) DO NOTHING`,
+    [A_ACTOR],
+  );
+  await su.query(
+    `INSERT INTO branches (id, tenant_id, code, name, name_ar)
+     VALUES ($1, $2, 'HQ', 'HQ', 'الرئيسي')
+     ON CONFLICT (id) DO NOTHING`,
+    [BRANCH_ID, TENANT_A],
+  );
+  await su.query(
+    `INSERT INTO partners (id, tenant_id, kind, code, name, name_ar)
+     VALUES ($1, $2, 'CUSTOMER', 'C-1', 'ISO Analytics Customer', 'عميل التحليلات')
+     ON CONFLICT (id) DO NOTHING`,
+    [CUSTOMER_ID, TENANT_A],
+  );
+  await su.query(
+    `INSERT INTO uoms (id, tenant_id, code, name)
+     VALUES ($1, $2, 'EA', 'Each')
+     ON CONFLICT (id) DO NOTHING`,
+    [UOM_ID, TENANT_A],
+  );
+  await su.query(
+    `INSERT INTO item_categories (id, tenant_id, code, name)
+     VALUES ($1, $2, 'GEN', 'General')
+     ON CONFLICT (id) DO NOTHING`,
+    [CATEGORY_ID, TENANT_A],
+  );
+  await su.query(
+    `INSERT INTO items (id, tenant_id, sku, name, kind, uom_id, category_id)
+     VALUES ($1, $2, 'SKU-AN-1', 'Analytics Item', 'STOCK', $3, $4)
+     ON CONFLICT (id) DO NOTHING`,
+    [ITEM_ID, TENANT_A, UOM_ID, CATEGORY_ID],
+  );
+  const invoices: Array<[string, string, number, number]> = [
+    [INVOICE_1, "2026-01-10", 1000, 150],
+    [INVOICE_2, "2026-01-20", 500, 75],
+    [INVOICE_3, "2026-02-05", 250, 37.5],
+  ];
+  for (const [id, date, net, tax] of invoices) {
+    await su.query(
+      `INSERT INTO sales_invoices
+         (id, tenant_id, branch_id, customer_id, kind, invoice_date, due_date,
+          currency_code, status, total_net, total_tax, total_gross, channel)
+       VALUES ($1, $2, $3, $4, 'CREDIT', $5, $5, 'SAR', 'DRAFT', $6, $7, $8, 'STANDARD')
+       ON CONFLICT (id) DO NOTHING`,
+      [id, TENANT_A, BRANCH_ID, CUSTOMER_ID, date, net, tax, net + tax],
+    );
+  }
+  const lines: Array<[string, string, number, number, number]> = [
+    ["58585858-0000-4000-8000-000000000021", INVOICE_1, 4, 500, 575],
+    ["58585858-0000-4000-8000-000000000022", INVOICE_1, 2, 250, 287.5],
+  ];
+  for (const [index, [id, invoiceId, qty, net, tax]] of lines.entries()) {
+    await su.query(
+      `INSERT INTO sales_invoice_lines
+         (id, tenant_id, invoice_id, line_no, item_id, qty, unit_price,
+          net_amount, tax_amount)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+       ON CONFLICT (id) DO NOTHING`,
+      [id, TENANT_A, invoiceId, index + 1, ITEM_ID, qty, net, net, tax],
+    );
+  }
+  return su;
+}
+
+function buildNumbering(): NumberingService {
+  const audit = new AuditService(new DrizzleAuditStore());
+  return new NumberingService(audit);
+}
+
+export function buildBuilderService(): BuilderService {
+  return new BuilderService(buildNumbering());
+}
+
+export function buildKpiService(): KpiService {
+  return new KpiService(buildNumbering());
+}

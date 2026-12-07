@@ -413,3 +413,255 @@ export async function executeQuery(
   const rows = await db.execute(parameterizedSql(query, params));
   return rows.rows as unknown as QueryResultRow[];
 }
+
+// ---------------------------------------------------------------------------
+// PHASE-057 (W-119 — T-04, CR-27; migration 0178): the KPI engine's store —
+// the definitions register + the materialized snapshots (the recompute
+// REPLACES the period's snapshot through the uq (tenant, kpi, period_start)
+// — nothing accumulates).
+// ---------------------------------------------------------------------------
+
+export interface KpiDefinitionRow {
+  id: string;
+  kpiNo: string;
+  key: string;
+  name: string;
+  nameAr: string | null;
+  datasetId: string;
+  measureId: string;
+  filters: Record<string, unknown>;
+  windowFromFilter: string | null;
+  windowToFilter: string | null;
+  targetValue: string | null;
+  direction: string;
+  periodGrain: string;
+  active: boolean;
+  createdBy: string | null;
+  createdAt: string;
+}
+
+interface KpiDefinitionShape {
+  id: string;
+  kpi_no: string;
+  key: string;
+  name: string;
+  name_ar: string | null;
+  dataset_id: string;
+  measure_id: string;
+  filters: Record<string, unknown>;
+  window_from_filter: string | null;
+  window_to_filter: string | null;
+  target_value: string | null;
+  direction: string;
+  period_grain: string;
+  active: boolean;
+  created_by: string | null;
+  created_at: string;
+}
+
+const KPI_COLUMNS = sql`id, kpi_no, key, name, name_ar, dataset_id, measure_id,
+  filters, window_from_filter, window_to_filter, target_value, direction,
+  period_grain, active, created_by, created_at`;
+
+function toKpiRow(row: KpiDefinitionShape): KpiDefinitionRow {
+  return {
+    id: row.id,
+    kpiNo: row.kpi_no,
+    key: row.key,
+    name: row.name,
+    nameAr: row.name_ar,
+    datasetId: row.dataset_id,
+    measureId: row.measure_id,
+    filters: row.filters,
+    windowFromFilter: row.window_from_filter,
+    windowToFilter: row.window_to_filter,
+    targetValue: row.target_value,
+    direction: row.direction,
+    periodGrain: row.period_grain,
+    active: row.active,
+    createdBy: row.created_by,
+    createdAt: row.created_at,
+  };
+}
+
+export async function insertKpiDefinition(input: {
+  id: string;
+  kpiNo: string;
+  key: string;
+  name: string;
+  nameAr: string | null;
+  datasetId: string;
+  measureId: string;
+  filters: Record<string, unknown>;
+  windowFromFilter: string | null;
+  windowToFilter: string | null;
+  targetValue: string | null;
+  direction: string;
+  periodGrain: string;
+  active: boolean;
+  createdBy: string | null;
+}): Promise<KpiDefinitionRow> {
+  const rows = await tenantTx().execute(sql`
+    INSERT INTO kpi_definitions
+      (id, tenant_id, kpi_no, key, name, name_ar, dataset_id, measure_id,
+       filters, window_from_filter, window_to_filter, target_value,
+       direction, period_grain, active, created_by)
+    VALUES (${input.id}, erp.current_tenant_id(), ${input.kpiNo}, ${input.key},
+            ${input.name}, ${input.nameAr}, ${input.datasetId}, ${input.measureId},
+            ${JSON.stringify(input.filters)}::jsonb, ${input.windowFromFilter},
+            ${input.windowToFilter}, ${input.targetValue}, ${input.direction},
+            ${input.periodGrain}, ${input.active}, ${input.createdBy})
+    RETURNING ${KPI_COLUMNS}
+  `);
+  return toKpiRow(rows.rows[0] as unknown as KpiDefinitionShape);
+}
+
+export async function listKpiDefinitions(input: {
+  limit: number;
+  activeOnly?: boolean;
+}): Promise<KpiDefinitionRow[]> {
+  const rows = await tenantTx().execute(sql`
+    SELECT ${KPI_COLUMNS} FROM kpi_definitions
+    WHERE (${input.activeOnly === true}::boolean IS FALSE OR active)
+    ORDER BY created_at, id
+    LIMIT ${input.limit}
+  `);
+  return (rows.rows as unknown as KpiDefinitionShape[]).map(toKpiRow);
+}
+
+export async function findKpiById(id: string): Promise<KpiDefinitionRow | undefined> {
+  const rows = await tenantTx().execute(sql`
+    SELECT ${KPI_COLUMNS} FROM kpi_definitions WHERE id = ${id}
+  `);
+  const row = rows.rows[0] as unknown as KpiDefinitionShape | undefined;
+  return row === undefined ? undefined : toKpiRow(row);
+}
+
+export async function updateKpiDefinition(
+  id: string,
+  patch: {
+    name?: string;
+    nameAr?: string | null;
+    filters?: Record<string, unknown>;
+    windowFromFilter?: string | null;
+    windowToFilter?: string | null;
+    targetValue?: string | null;
+    direction?: string;
+    periodGrain?: string;
+    active?: boolean;
+    actorId: string | null;
+  },
+): Promise<KpiDefinitionRow | undefined> {
+  const rows = await tenantTx().execute(sql`
+    UPDATE kpi_definitions SET
+      name = COALESCE(${patch.name ?? null}, name),
+      name_ar = COALESCE(${patch.nameAr ?? null}, name_ar),
+      filters = COALESCE(${patch.filters === undefined ? null : JSON.stringify(patch.filters)}::jsonb, filters),
+      window_from_filter = COALESCE(${patch.windowFromFilter ?? null}, window_from_filter),
+      window_to_filter = COALESCE(${patch.windowToFilter ?? null}, window_to_filter),
+      target_value = COALESCE(${patch.targetValue ?? null}, target_value),
+      direction = COALESCE(${patch.direction ?? null}, direction),
+      period_grain = COALESCE(${patch.periodGrain ?? null}, period_grain),
+      active = COALESCE(${patch.active ?? null}, active),
+      updated_by = ${patch.actorId},
+      updated_at = now(),
+      version = version + 1
+    WHERE id = ${id}
+    RETURNING ${KPI_COLUMNS}
+  `);
+  const row = rows.rows[0] as unknown as KpiDefinitionShape | undefined;
+  return row === undefined ? undefined : toKpiRow(row);
+}
+
+export async function deleteKpiDefinition(id: string): Promise<boolean> {
+  const rows = await tenantTx().execute(sql`
+    DELETE FROM kpi_definitions WHERE id = ${id} RETURNING id
+  `);
+  return rows.rows.length > 0;
+}
+
+export interface KpiSnapshotRow {
+  id: string;
+  kpiId: string;
+  periodStart: string;
+  periodEnd: string;
+  value: string | null;
+  targetValue: string | null;
+  status: string;
+  errorDetail: string | null;
+  computedAt: string;
+}
+
+interface KpiSnapshotShape {
+  id: string;
+  kpi_id: string;
+  period_start: string;
+  period_end: string;
+  value: string | null;
+  target_value: string | null;
+  status: string;
+  error_detail: string | null;
+  computed_at: string;
+}
+
+const KPI_SNAPSHOT_COLUMNS = sql`id, kpi_id, period_start, period_end, value,
+  target_value, status, error_detail, computed_at`;
+
+function toSnapshotRow(row: KpiSnapshotShape): KpiSnapshotRow {
+  return {
+    id: row.id,
+    kpiId: row.kpi_id,
+    periodStart: row.period_start,
+    periodEnd: row.period_end,
+    value: row.value,
+    targetValue: row.target_value,
+    status: row.status,
+    errorDetail: row.error_detail,
+    computedAt: row.computed_at,
+  };
+}
+
+export async function upsertKpiSnapshot(input: {
+  id: string;
+  kpiId: string;
+  periodStart: string;
+  periodEnd: string;
+  value: string | null;
+  targetValue: string | null;
+  status: string;
+  errorDetail: string | null;
+}): Promise<KpiSnapshotRow> {
+  const rows = await tenantTx().execute(sql`
+    INSERT INTO kpi_snapshots
+      (id, tenant_id, kpi_id, period_start, period_end, value, target_value,
+       status, error_detail, computed_at)
+    VALUES (${input.id}, erp.current_tenant_id(), ${input.kpiId},
+            ${input.periodStart}, ${input.periodEnd}, ${input.value},
+            ${input.targetValue}, ${input.status}, ${input.errorDetail}, now())
+    ON CONFLICT (tenant_id, kpi_id, period_start) DO UPDATE SET
+      id = EXCLUDED.id,
+      period_end = EXCLUDED.period_end,
+      value = EXCLUDED.value,
+      target_value = EXCLUDED.target_value,
+      status = EXCLUDED.status,
+      error_detail = EXCLUDED.error_detail,
+      computed_at = EXCLUDED.computed_at,
+      updated_at = now(),
+      version = kpi_snapshots.version + 1
+    RETURNING ${KPI_SNAPSHOT_COLUMNS}
+  `);
+  return toSnapshotRow(rows.rows[0] as unknown as KpiSnapshotShape);
+}
+
+export async function listKpiSnapshots(
+  kpiId: string,
+  limit: number,
+): Promise<KpiSnapshotRow[]> {
+  const rows = await tenantTx().execute(sql`
+    SELECT ${KPI_SNAPSHOT_COLUMNS} FROM kpi_snapshots
+    WHERE kpi_id = ${kpiId}
+    ORDER BY period_start ASC
+    LIMIT ${limit}
+  `);
+  return (rows.rows as unknown as KpiSnapshotShape[]).map(toSnapshotRow);
+}

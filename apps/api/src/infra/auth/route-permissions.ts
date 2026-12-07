@@ -70,6 +70,45 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/analytics/reports/:id/runs",
     permission: "analytics.report_builder",
   },
+  // PHASE-057 (W-119 — T-04, CR-27; the 0179-seeded analytics.kpi_engine
+  // key — matrix §3.33): the KPI engine's session-plane family — the
+  // definitions CRUD, the manual materialization trigger, and the trend
+  // series. ROUTE_PERMISSIONS 1,437 → 1,444.
+  {
+    method: "POST",
+    path: "/api/v1/analytics/kpis",
+    permission: "analytics.kpi_engine",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/analytics/kpis",
+    permission: "analytics.kpi_engine",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/analytics/kpis/:id",
+    permission: "analytics.kpi_engine",
+  },
+  {
+    method: "PATCH",
+    path: "/api/v1/analytics/kpis/:id",
+    permission: "analytics.kpi_engine",
+  },
+  {
+    method: "DELETE",
+    path: "/api/v1/analytics/kpis/:id",
+    permission: "analytics.kpi_engine",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/analytics/kpis/:id/materialize",
+    permission: "analytics.kpi_engine",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/analytics/kpis/:id/series",
+    permission: "analytics.kpi_engine",
+  },
   {
     method: "GET",
     path: "/api/v1/identity/users",

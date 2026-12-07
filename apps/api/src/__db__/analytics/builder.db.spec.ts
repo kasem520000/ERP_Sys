@@ -1,13 +1,15 @@
 import { beforeAll, describe, expect, it } from "vitest";
 
-import { ensureTestDb, superuserClient } from "../test-db";
+import { ensureTestDb } from "../test-db";
 import { withTenant } from "../../infra/db/tenant-context";
-import { AuditService } from "../../modules/audit/api/audit";
-import { DrizzleAuditStore } from "../../modules/audit/infrastructure/drizzle-audit.store";
-import { NumberingService } from "../../modules/accounting/application/numbering-service";
-import { BuilderService } from "../../modules/analytics/application/builder-service";
 import { BudgetExceededError, checkBudget } from "../../modules/analytics/application/dataset-executor";
 import { findDataset } from "../../modules/analytics/registry/datasets";
+import {
+  A_ACTOR as ACTOR,
+  buildBuilderService,
+  seedAnalyticsTenant,
+  TENANT_A as TENANT,
+} from "./fixtures";
 
 /**
  * PHASE-057 (W-118 — T-03, CR-27) · the report-builder DB suite — the
@@ -34,105 +36,9 @@ import { findDataset } from "../../modules/analytics/registry/datasets";
  *   runs).
  */
 
-const TENANT = "57575757-5757-5757-5757-575757575757";
-const ACTOR = "5f5f5f5f-0000-4000-8000-00000000005f";
-
-const BRANCH_ID = "58585858-0000-4000-8000-000000000001";
-const CUSTOMER_ID = "58585858-0000-4000-8000-000000000002";
-const UOM_ID = "58585858-0000-4000-8000-000000000003";
-const ITEM_ID = "58585858-0000-4000-8000-000000000004";
-const CATEGORY_ID = "58585858-0000-4000-8000-000000000005";
-const INVOICE_1 = "58585858-0000-4000-8000-000000000011";
-const INVOICE_2 = "58585858-0000-4000-8000-000000000012";
-const INVOICE_3 = "58585858-0000-4000-8000-000000000013";
-
-async function seed(): Promise<void> {
-  const su = await superuserClient();
-  await su.query(
-    `INSERT INTO tenants (id, name, name_ar, base_currency, country_code, timezone)
-     VALUES ($1, 'Analytics Tenant', 'مستأجر التحليلات', 'SAR', 'SA', 'Asia/Riyadh')
-     ON CONFLICT (id) DO NOTHING`,
-    [TENANT],
-  );
-  await su.query(
-    `INSERT INTO users (id, email, full_name, password_hash, status)
-     VALUES ($1, 'analytics@iso.test', 'Analytics Actor', 'x', 'ACTIVE')
-     ON CONFLICT (id) DO NOTHING`,
-    [ACTOR],
-  );
-  await su.query(
-    `INSERT INTO branches (id, tenant_id, code, name, name_ar)
-     VALUES ($1, $2, 'HQ', 'HQ', 'الرئيسي')
-     ON CONFLICT (id) DO NOTHING`,
-    [BRANCH_ID, TENANT],
-  );
-  await su.query(
-    `INSERT INTO partners (id, tenant_id, kind, code, name, name_ar)
-     VALUES ($1, $2, 'CUSTOMER', 'C-1', 'ISO Analytics Customer', 'عميل التحليلات')
-     ON CONFLICT (id) DO NOTHING`,
-    [CUSTOMER_ID, TENANT],
-  );
-  await su.query(
-    `INSERT INTO uoms (id, tenant_id, code, name)
-     VALUES ($1, $2, 'EA', 'Each')
-     ON CONFLICT (id) DO NOTHING`,
-    [UOM_ID, TENANT],
-  );
-  await su.query(
-    `INSERT INTO item_categories (id, tenant_id, code, name)
-     VALUES ($1, $2, 'GEN', 'General')
-     ON CONFLICT (id) DO NOTHING`,
-    [CATEGORY_ID, TENANT],
-  );
-  await su.query(
-    `INSERT INTO items (id, tenant_id, sku, name, kind, uom_id, category_id)
-     VALUES ($1, $2, 'SKU-AN-1', 'Analytics Item', 'STOCK', $3, $4)
-     ON CONFLICT (id) DO NOTHING`,
-    [ITEM_ID, TENANT, UOM_ID, CATEGORY_ID],
-  );
-  // Three DRAFT invoices spread over two months (the totals floor holds:
-  // gross = net + tax; the status filter is the spec's own arm).
-  const invoices: Array<[string, string, number, number]> = [
-    [INVOICE_1, "2026-01-10", 1000, 150],
-    [INVOICE_2, "2026-01-20", 500, 75],
-    [INVOICE_3, "2026-02-05", 250, 37.5],
-  ];
-  for (const [id, date, net, tax] of invoices) {
-    await su.query(
-      `INSERT INTO sales_invoices
-         (id, tenant_id, branch_id, customer_id, kind, invoice_date, due_date,
-          currency_code, status, total_net, total_tax, total_gross, channel)
-       VALUES ($1, $2, $3, $4, 'CREDIT', $5, $5, 'SAR', 'DRAFT', $6, $7, $8, 'STANDARD')
-       ON CONFLICT (id) DO NOTHING`,
-      [id, TENANT, BRANCH_ID, CUSTOMER_ID, date, net, tax, net + tax],
-    );
-  }
-  // Two lines on the first invoice (the sales_by_item dataset's arm).
-  const lines: Array<[string, string, number, number, number]> = [
-    ["58585858-0000-4000-8000-000000000021", INVOICE_1, 4, 500, 575],
-    ["58585858-0000-4000-8000-000000000022", INVOICE_1, 2, 250, 287.5],
-  ];
-  for (const [index, [id, invoiceId, qty, net, tax]] of lines.entries()) {
-    await su.query(
-      `INSERT INTO sales_invoice_lines
-         (id, tenant_id, invoice_id, line_no, item_id, qty, unit_price,
-          net_amount, tax_amount)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
-       ON CONFLICT (id) DO NOTHING`,
-      [id, TENANT, invoiceId, index + 1, ITEM_ID, qty, net, net, tax],
-    );
-  }
-}
-
-function buildBuilderService(): BuilderService {
-  const audit = new AuditService(new DrizzleAuditStore());
-  const numbering = new NumberingService(audit);
-  return new BuilderService(numbering);
-}
-
 beforeAll(async () => {
   ensureTestDb();
-  await seed();
+  await seedAnalyticsTenant();
 });
 
 const SALES_PICKS = {
