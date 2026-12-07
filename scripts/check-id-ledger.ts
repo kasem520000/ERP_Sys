@@ -908,16 +908,24 @@ function runSelfTest(): boolean {
   // ninth move. PHASE-054's 2026-12-05 delivery (the W-81 closure) flipped
   // G-71…G-72 to implemented, so the probe moved to G-73, reserved for
   // PHASE-056; the mismatched claimant is 060 — the W-15 precedent's
-  // tenth move.)
+  // tenth move. PHASE-056's 2026-12-06 delivery flipped G-73…G-74 to
+  // implemented (G-73 + INV-041 at W-101 the payment reconciliation,
+  // the ID_LEDGER flip ATOMIC with the writer; G-74 at W-103 the BNPL
+  // capture), so the probe moves to G-75, reserved for PHASE-060; the
+  // mismatched claimant is 057 — the W-15 precedent's ELEVENTH move,
+  // made at W-113 the full-gates wave (the first full self-test run
+  // after the writer-atomic flips; the broken probe surfaced exactly
+  // here, fixed in the same increment and re-verified against the
+  // tool).)
   const ownerMismatch = checkCrossRefs(
-    [{ inPhase: "PHASE-060", refs: ["G-73"], ownedBy: "PHASE-060" }],
+    [{ inPhase: "PHASE-057", refs: ["G-75"], ownedBy: "PHASE-057" }],
     RESERVED_BY,
   );
   check(
     "(7) existing id referenced under a different owner — the cross-ref owner mismatch is flagged",
     ownerMismatch.length === 1 &&
       ownerMismatch[0]!.kind === "cross-ref-owner-mismatch" &&
-      ownerMismatch[0]!.detail.includes("owned by PHASE-056"),
+      ownerMismatch[0]!.detail.includes("owned by PHASE-060"),
   );
 
   // (8) A claim of an IMPLEMENTED id under a different meaning — the

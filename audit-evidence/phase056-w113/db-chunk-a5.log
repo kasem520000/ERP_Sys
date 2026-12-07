@@ -1,0 +1,159 @@
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... ok
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-07 04:30:08.128 UTC [23118] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-07 04:30:08.128 UTC [23118] LOG:  listening on IPv6 address "::1", port 39123
+2026-12-07 04:30:08.128 UTC [23118] LOG:  listening on IPv4 address "127.0.0.1", port 39123
+
+2026-12-07 04:30:08.129 UTC [23118] LOG:  listening on Unix socket "/tmp/.s.PGSQL.39123"
+
+2026-12-07 04:30:08.130 UTC [23121] LOG:  database system was shut down at 2026-12-07 04:30:08 UTC
+
+2026-12-07 04:30:08.131 UTC [23118] LOG:  database system is ready to accept connections
+
+2026-12-07 04:30:16.602 UTC [23205] ERROR:  duplicate key value violates unique constraint "uq_employees_tenant_user"
+2026-12-07 04:30:16.602 UTC [23205] STATEMENT:  
+	    UPDATE employees SET user_id = $1::uuid, updated_at = now(), version = version + 1
+	    WHERE id = $2::uuid AND user_id IS NULL
+	    RETURNING id
+	  
+
+ ✓ src/__db__/hr/hr-writer-races.spec.ts (20 tests) 1531ms
+(node:23177) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/__db__/hr/leave-posting.spec.ts (3 tests) 241ms
+ ✓ src/__db__/hr/shifts-roster.spec.ts (7 tests) 8736ms
+   ✓ PHASE-045 T-03 — shifts, the roster grid, and the rotation pattern generator > (e) THE DECLARED CEILING 200 × 92 (the joint review round): a full-size rotation run — 200 employees over 92 days = 18,400 cells, 92,000 bind parameters — succeeds under the CHUNKED write (pre-fix the single INSERT broke PostgreSQL's 65,535-parameter protocol limit) and the paginated grid retrieves EVERY cell  8630ms
+ ✓ src/__db__/hr/inv031.spec.ts (7 tests) 6024ms
+   ✓ PHASE-045 T-17 — the INV-031 invariant suite + the BR-082…083 guards + the feed-totals tie > (P2) the balance-cap property matrix — 12 generated configurations through the real engine, INV-031 after every step  5250ms
+   ✓ PHASE-045 T-17 — the INV-031 invariant suite + the BR-082…083 guards + the feed-totals tie > (BR-083) the year-crossing span charges the START year's cell ONLY — the next year stays untouched  388ms
+ ✓ src/__db__/hr/leave.spec.ts (5 tests) 1475ms
+   ✓ PHASE-045 T-07 — the leave engine: the catalog, INV-031, the lifecycle, the accrual, the rollover > (b) THE ACCRUAL RUN — the annual grant with joiner proration (the mid-year hire), the monthly vesting, idempotence, and the INV-031 preservation  737ms
+   ✓ PHASE-045 T-07 — the leave engine: the catalog, INV-031, the lifecycle, the accrual, the rollover > (d) THE CARRY-OVER ROLLOVER — min(remaining, cap) with the truncation audited; a 0-cap carries nothing; idempotent  678ms
+{"level":30,"time":1796617834198,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a24ec4-8e80-7000-8855-9e7ded7f0008","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1796617834410,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a24ec4-8f6b-7000-8290-61734c5c2b1b","country":"AE","msg":"tenant registered via public flow"}
+ ✓ src/__db__/entitlements.db.spec.ts (11 tests) 556ms
+ ✓ src/__db__/hr/feed.spec.ts (4 tests) 433ms
+ ✓ src/__db__/fixed-assets/fixed-assets-rules.spec.ts (13 tests) 337ms
+ ✓ src/__db__/hr/oa06-budgets.spec.ts (6 tests) 379ms
+ ✓ src/__db__/hr/self-service.spec.ts (11 tests) 274ms
+ ✓ src/__db__/hr/talent-bridges.db.spec.ts (13 tests) 191ms
+ ✓ src/__db__/hr/talent-documents-sweep.db.spec.ts (6 tests) 189ms
+ ✓ src/__db__/hr/attendance.spec.ts (5 tests) 259ms
+ ✓ src/__db__/hr/attendance-import.spec.ts (5 tests) 96ms
+ ✓ src/__db__/hr/overtime.spec.ts (4 tests) 129ms
+ ✓ src/__db__/hr/holiday.spec.ts (3 tests) 70ms
+ ✓ src/__db__/files.db.spec.ts (4 tests) 77ms
+[talent-explain-budgets] P1 the pipeline board read:
+Limit  (cost=16.95..17.03 rows=30 width=54)
+  ->  Sort  (cost=16.95..17.03 rows=30 width=54)
+        Sort Key: created_at DESC, full_name
+        ->  Bitmap Heap Scan on applicants  (cost=4.47..16.22 rows=30 width=54)
+              Recheck Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (vacancy_id = 'e5d9b835-2a6d-4422-8ffa-b2ae9a76ff86'::uuid))
+              ->  Bitmap Index Scan on ix_applicants_tenant_vacancy  (cost=0.00..4.46 rows=30 width=0)
+                    Index Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (vacancy_id = 'e5d9b835-2a6d-4422-8ffa-b2ae9a76ff86'::uuid))
+[talent-explain-budgets] P2 the pipeline report fold:
+Sort  (cost=73.95..74.00 rows=20 width=56)
+  Sort Key: v.code
+  ->  HashAggregate  (cost=72.97..73.52 rows=20 width=56)
+        Group Key: v.id
+        ->  Hash Right Join  (cost=25.56..51.97 rows=600 width=51)
+              Hash Cond: (a.vacancy_id = v.id)
+              ->  Bitmap Heap Scan on applicants a  (cost=12.81..37.31 rows=600 width=55)
+                    Recheck Cond: (tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid)
+                    ->  Bitmap Index Scan on ix_applicants_tenant_stage  (cost=0.00..12.66 rows=600 width=0)
+                          Index Cond: (tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid)
+              ->  Hash  (cost=12.50..12.50 rows=20 width=44)
+                    ->  Index Scan using uq_vacancies_id_tenant on vacancies v  (cost=0.15..12.50 rows=20 width=44)
+                          Index Cond: (tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid)
+[talent-explain-budgets] P3 the 360 aggregation fold:
+Bitmap Heap Scan on performance_reviews  (cost=4.32..10.08 rows=3 width=26)
+  Recheck Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (reviewee_employee_id = '1fde2a2c-0251-4604-b73f-2fd7b0101a49'::uuid))
+  Filter: ((status = ANY ('{SUBMITTED,CALIBRATED}'::text[])) AND (kind = ANY ('{SELF,PEER,SUBORDINATE}'::text[])))
+  ->  Bitmap Index Scan on ix_performance_reviews_tenant_reviewee  (cost=0.00..4.32 rows=4 width=0)
+        Index Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (reviewee_employee_id = '1fde2a2c-0251-4604-b73f-2fd7b0101a49'::uuid))
+[talent-explain-budgets] P4 the cycle review-set read:
+Sort  (cost=25.30..25.45 rows=61 width=40)
+  Sort Key: reviewee_employee_id
+  ->  Bitmap Heap Scan on performance_reviews r  (cost=10.50..23.49 rows=61 width=40)
+        Recheck Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (cycle_id = '86a6573e-9f5f-48ca-8358-e5f3e792d487'::uuid))
+        Filter: ((status = ANY ('{SUBMITTED,CALIBRATED}'::text[])) AND (kind = 'MANAGER'::text))
+        ->  Bitmap Index Scan on ix_performance_reviews_tenant_cycle  (cost=0.00..10.48 rows=233 width=0)
+              Index Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (cycle_id = '86a6573e-9f5f-48ca-8358-e5f3e792d487'::uuid))
+ ✓ src/__db__/hr/talent-explain-budgets.db.spec.ts (5 tests) 105ms
+2026-12-07 04:30:37.849 UTC [23320] ERROR:  duplicate key value violates unique constraint "uq_employees_tenant_user"
+2026-12-07 04:30:37.849 UTC [23320] DETAIL:  Key (tenant_id, user_id)=(7a7a7a7a-7a7a-7a7a-7a7a-7a7a7a7a7a7a, 01a24ec4-9ce2-7000-bf3f-15c6a983528d) already exists.
+2026-12-07 04:30:37.849 UTC [23320] STATEMENT:  UPDATE employees SET user_id = $1, updated_at = now(), version = version + 1
+	          WHERE id = $2 AND tenant_id = $3
+
+ ✓ src/__db__/hr/bridge.spec.ts (3 tests) 68ms
+ ✓ src/__db__/fixed-assets/spoof.spec.ts (7 tests) 44ms
+
+ Test Files  20 passed (20)
+      Tests  142 passed (142)
+   Start at  04:30:07
+   Duration  30.65s (transform 1.80s, setup 0ms, collect 3.42s, tests 21.22s, environment 0ms, prepare 55ms)
+
+2026-12-07 04:30:37.916 UTC [23118] LOG:  received fast shutdown request
+2026-12-07 04:30:37.916 UTC [23118] LOG:  aborting any active transactions
+2026-12-07 04:30:37.916 UTC [23205] FATAL:  terminating connection due to administrator command
+2026-12-07 04:30:37.916 UTC [23238] FATAL:  terminating connection due to administrator command
+2026-12-07 04:30:37.916 UTC [23204] FATAL:  terminating connection due to administrator command
+2026-12-07 04:30:37.920 UTC [23118] LOG:  background worker "logical replication launcher" (PID 23124) exited with exit code 1
+
+2026-12-07 04:30:37.922 UTC [23199] FATAL:  terminating connection due to administrator command
+
+2026-12-07 04:30:37.928 UTC [23119] LOG:  shutting down
+2026-12-07 04:30:37.928 UTC [23119] LOG:  checkpoint starting: shutdown immediate
+
+(node:23177) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(node:23177) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-12-07 04:30:37.973 UTC [23119] LOG:  checkpoint complete: wrote 6634 buffers (40.5%); 0 WAL file(s) added, 0 removed, 5 recycled; write=0.035 s, sync=0.010 s, total=0.045 s; sync files=3366, longest=0.001 s, average=0.001 s; distance=82043 kB, estimate=82043 kB; lsn=0/64FD830, redo lsn=0/64FD830
+
+2026-12-07 04:30:37.985 UTC [23118] LOG:  database system is shut down
+

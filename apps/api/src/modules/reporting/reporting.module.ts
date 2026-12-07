@@ -249,6 +249,16 @@ const KNOWN_PERMISSION_KEYS: ReadonlySet<string> = new Set([
   // webhook-deliveries register on api.deliveries.view).
   "api.usage.view",
   "api.deliveries.view",
+  // PHASE-056 (W-111 — D-16, dated 2026-12-07; the W-113 full sweep's own
+  // honest catch, fixed in the same increment — the 054 W-81 lag class: the
+  // unit specs' KNOWN_PERMISSIONS copies were flipped at W-111 while THIS
+  // module's own boot-validation catalog was not, and only a spec that
+  // boots the REAL app module surfaced it): the payments + integrations
+  // report keys (the same §12 convention — the three contracts ride the
+  // modules' own keys the boards + the routes ride).
+  "billing.payment_links.manage",
+  "integrations.staging.manage",
+  "integrations.carriers.manage",
 ]);
 
 @Module({

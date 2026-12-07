@@ -1103,6 +1103,7 @@ export const MIGRATIONS: readonly string[] = [
   // console plane is W-110); the chain 172 → 173.
   "0173_payment_bnpl_fee_movement",
   "0174_carrier_shipment_source",
+  "0175_cash_movement_source_vocabulary_restore",
 ];
 
 /**

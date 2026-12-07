@@ -1,0 +1,12 @@
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+ ✓ src/infra/db/migrations.spec.ts (4 tests) 37ms
+ ✓ src/modules/reporting/__tests__/reporting-unit.spec.ts (42 tests) 91ms
+
+ Test Files  2 passed (2)
+      Tests  46 passed (46)
+   Start at  05:08:08
+   Duration  4.85s (transform 2.32s, setup 0ms, collect 4.31s, tests 129ms, environment 0ms, prepare 131ms)
+
+EXIT=0

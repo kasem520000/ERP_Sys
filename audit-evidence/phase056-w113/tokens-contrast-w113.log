@@ -1,0 +1,27 @@
+npm warn Unknown project config "hoist-pattern". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+== mobile token parity: 130/130 ==
+== mobile token derivations: 50/50 ==
+canonical ⊆ mobile on every token family; RN adaptations derive from the canonical values.
+npm warn Unknown project config "hoist-pattern". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+== design-token contrast gate (DESIGN_TOKENS §16) ==
+PASS  gray-900 on white                           17.74:1  (need ≥ 4.5:1 — body text)
+PASS  gray-600 on white                            7.56:1  (need ≥ 4.5:1 — secondary text)
+PASS  gray-500 on white                            4.83:1  (need ≥ 4.5:1 — secondary text (borderline — keep))
+PASS  primary-600 on white                         5.47:1  (need ≥ 4.5:1 — text · 3:1 UI)
+PASS  success-700 on white                         5.02:1  (need ≥ 4.5:1 — POSTED)
+PASS  warning-700 on white                         5.02:1  (need ≥ 4.5:1 — PENDING_APPROVAL)
+PASS  danger-700 on white                          6.47:1  (need ≥ 4.5:1 — errors / REVERSED)
+WARN  danger-700 on white: computed 6.47 vs documented ~5.9 — token drift needs a decision record if intended
+PASS  info-700 on white                             6.7:1  (need ≥ 4.5:1 — DRAFT / hints)
+WARN  info-700 on white: computed 6.7 vs documented ~6.3 — token drift needs a decision record if intended
+PASS  white on primary-600                         5.47:1  (need ≥ 4.5:1 — primary buttons)
+PASS  success tint text on tint bg                 6.49:1  (need ≥ 4.5:1 — POSTED badge)
+PASS  warning tint text on tint bg                 6.37:1  (need ≥ 4.5:1 — PENDING badge)
+PASS  danger tint text on tint bg                   6.8:1  (need ≥ 4.5:1 — error badge)
+PASS  info tint text on tint bg                    7.15:1  (need ≥ 4.5:1 — DRAFT badge)
+PASS  success-info tint text on tint bg            6.49:1  (need ≥ 4.5:1 — APPROVED badge)
+PASS  finance-negative on white                    6.47:1  (need ≥ 4.5:1 — negative amounts)
+EXEMPT gray-400 placeholder on white  2.54:1  (ok (exempt, inactive))
+
+all §16 pairs pass the AA floor.
+EXIT=0

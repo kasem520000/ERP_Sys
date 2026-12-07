@@ -647,7 +647,17 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // tables (the catalog stays 412); zero permission delta (the four
     // carrier-management routes bind the 0169 seeded carriers key); the
     // chain 173 -> 174.]
-    expect(files.at(-1)?.tag).toBe("0174_carrier_shipment_source");
+    // PHASE-056 (W-113 — T-17, the full local gates; the sweep's own dated
+    // slot — the 0162 latent-class precedent verbatim): 0175_cash_movement_
+    // source_vocabulary_restore — 0172's re-expression of the cash-movement
+    // source CHECK NARROWED the accumulated vocabulary (the base five +
+    // 'payment_link_refund' alone), dropping the twelve sources the chain
+    // had accumulated through 0145; the DDL succeeded against the existing
+    // rows (the latent class) while the first post-0172 insert of a dropped
+    // source surfaced it in the full sweep's cash-invoice arms; the
+    // constraint re-expressed with the FULL UNION (the 0145 seventeen +
+    // PHASE-056's pair = nineteen); the rows untouched; the chain 174 -> 175.]
+    expect(files.at(-1)?.tag).toBe("0175_cash_movement_source_vocabulary_restore");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {
