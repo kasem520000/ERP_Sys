@@ -237,6 +237,138 @@ function shipmentMilestoneTemplates(): BuiltinTemplate[] {
   ];
 }
 
+// PHASE-057 (W-120 — T-05, D-06): the scheduled-report delivery's own
+// variables — the report's identity + THE ARTIFACT URL (the attachment
+// honesty's own contract: the 041 outbox is text/plain single-part, so the
+// delivery body carries the signed artifact URL + the summary table; the
+// per-channel capability flags on the schedule record the fallback) + the
+// honest row count + the computed-at stamp.
+const SCHEDULE_RECIPIENT_NAME: TemplateVariable = {
+  name: "recipient_name",
+  required: true,
+  description: "The recipient user's display name / اسم المستخدم المستلم",
+};
+const SCHEDULE_REPORT_NAME: TemplateVariable = {
+  name: "report_name",
+  required: true,
+  description: "The scheduled report definition's name / اسم تقرير الجدولة",
+};
+const SCHEDULE_NO: TemplateVariable = {
+  name: "schedule_no",
+  required: true,
+  description: "The schedule's SC- number / رقم الجدولة",
+};
+const SCHEDULE_ARTIFACT_URL: TemplateVariable = {
+  name: "artifact_url",
+  required: true,
+  description: "The signed artifact download URL (short-lived) / رابط تنزيل الملف الموقّع المؤقت",
+};
+const SCHEDULE_ROW_COUNT: TemplateVariable = {
+  name: "row_count",
+  required: true,
+  description: "The artifact's row count / عدد صفوف النتيجة",
+};
+const SCHEDULE_COMPUTED_AT: TemplateVariable = {
+  name: "computed_at",
+  required: true,
+  description: "The run's computed-at timestamp (ISO-8601) / وقت احتساب التشغيل",
+};
+
+/**
+ * PHASE-057 (W-120 — T-05, D-06): the scheduled-report delivery templates —
+ * the F-7 closure's own message pair. THE ATTACHMENT HONESTY (the phase doc
+ * §7's own mitigation): the 041 outbox is text/plain single-part (no
+ * attachment concept — verified); the honest delivery is the signed URL +
+ * the summary in the rendered body, with the per-channel capability flags
+ * on the schedule and the fallback RECORDED in the delivery log. The same
+ * `analytics.schedule` key rides EMAIL (subject required) and WHATSAPP
+ * (template-message shaped with the ordered positional parameters).
+ */
+function scheduleDeliveryTemplates(): BuiltinTemplate[] {
+  return [
+    {
+      key: "analytics.schedule",
+      channel: "EMAIL",
+      locale: "ar",
+      module: "analytics",
+      subject: `التقرير المجدول {{report_name}} — الجدولة {{schedule_no}}`,
+      body:
+        `مرحباً {{recipient_name}},\n\n` +
+        `تم تنفيذ التقرير المجدول «{{report_name}}» (الجدولة {{schedule_no}}) ` +
+        `بتاريخ {{computed_at}} — عدد الصفوف: {{row_count}}.\n\n` +
+        `يمكنكم تنزيل الملف من الرابط الموقّع التالي (صالح لمدة محدودة):\n` +
+        `{{artifact_url}}\n\n` +
+        `مع خالص التقدير،\nمنصة ERP`,
+      variables: [
+        SCHEDULE_RECIPIENT_NAME,
+        SCHEDULE_REPORT_NAME,
+        SCHEDULE_NO,
+        SCHEDULE_ARTIFACT_URL,
+        SCHEDULE_ROW_COUNT,
+        SCHEDULE_COMPUTED_AT,
+      ],
+    },
+    {
+      key: "analytics.schedule",
+      channel: "EMAIL",
+      locale: "en",
+      module: "analytics",
+      subject: `Scheduled report {{report_name}} — schedule {{schedule_no}}`,
+      body:
+        `Hello {{recipient_name}},\n\n` +
+        `The scheduled report "{{report_name}}" (schedule {{schedule_no}}) completed on ` +
+        `{{computed_at}} — {{row_count}} row(s).\n\n` +
+        `Download the artifact from the signed URL below (valid for a limited window):\n` +
+        `{{artifact_url}}\n\n` +
+        `Kind regards,\nThe ERP platform`,
+      variables: [
+        SCHEDULE_RECIPIENT_NAME,
+        SCHEDULE_REPORT_NAME,
+        SCHEDULE_NO,
+        SCHEDULE_ARTIFACT_URL,
+        SCHEDULE_ROW_COUNT,
+        SCHEDULE_COMPUTED_AT,
+      ],
+    },
+    {
+      key: "analytics.schedule",
+      channel: "WHATSAPP",
+      locale: "ar",
+      module: "analytics",
+      body:
+        `مرحباً {{recipient_name}}، التقرير المجدول «{{report_name}}» ` +
+        `({{schedule_no}}) جاهز — {{row_count}} صفوف ({{computed_at}}). ` +
+        `التنزيل: {{artifact_url}}`,
+      variables: [
+        SCHEDULE_RECIPIENT_NAME,
+        SCHEDULE_REPORT_NAME,
+        SCHEDULE_NO,
+        SCHEDULE_ROW_COUNT,
+        SCHEDULE_COMPUTED_AT,
+        SCHEDULE_ARTIFACT_URL,
+      ],
+    },
+    {
+      key: "analytics.schedule",
+      channel: "WHATSAPP",
+      locale: "en",
+      module: "analytics",
+      body:
+        `Hello {{recipient_name}}, the scheduled report "{{report_name}}" ` +
+        `({{schedule_no}}) is ready — {{row_count}} row(s) ({{computed_at}}). ` +
+        `Download: {{artifact_url}}`,
+      variables: [
+        SCHEDULE_RECIPIENT_NAME,
+        SCHEDULE_REPORT_NAME,
+        SCHEDULE_NO,
+        SCHEDULE_ROW_COUNT,
+        SCHEDULE_COMPUTED_AT,
+        SCHEDULE_ARTIFACT_URL,
+      ],
+    },
+  ];
+}
+
 function dunningTemplates(): BuiltinTemplate[] {
   const steps: { key: string; days: string; arDays: string; escalate: boolean }[] = [
     { key: "dunning.step1", days: "7", arDays: "٧", escalate: false },
@@ -504,6 +636,7 @@ export const BUILTIN_TEMPLATES: readonly BuiltinTemplate[] = Object.freeze([
   ...nudgeTemplates(),
   ...paymentLinkTemplates(),
   ...shipmentMilestoneTemplates(),
+  ...scheduleDeliveryTemplates(),
 ]);
 
 const BUILTIN_INDEX = new Map(

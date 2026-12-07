@@ -1122,6 +1122,11 @@ export const MIGRATIONS: readonly string[] = [
   "0177_reporting_delivery",
   "0178_kpi_engine",
   "0179_analytics_grants",
+  // PHASE-057 (W-120 — T-05): the report_runs schedule-linkage repair —
+  // 0177's ON DELETE SET NULL over the (schedule_id, tenant_id) pair could
+  // never fire (tenant_id NOT NULL); the named-column form unlinks only the
+  // nullable member. The chain 179 → 180.
+  "0180_schedule_linkage_repair",
 ];
 
 /**

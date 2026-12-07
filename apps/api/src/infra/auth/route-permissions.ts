@@ -109,6 +109,43 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/analytics/kpis/:id/series",
     permission: "analytics.kpi_engine",
   },
+  // PHASE-057 (W-120 — T-05, CR-27; the 0179-seeded analytics.schedules
+  // key — matrix §3.33): the scheduled delivery's session-plane family (THE
+  // F-7 CLOSURE) — the schedules CRUD (the cron axis validated by
+  // cron-parser at the seam) + the manual fire trigger (the same fire path
+  // the sweep rides — run → artifact → the 041 dispatch). Every route
+  // feature-gated on analytics.self_service.
+  // ROUTE_PERMISSIONS 1,444 → 1,450.
+  {
+    method: "POST",
+    path: "/api/v1/analytics/schedules",
+    permission: "analytics.schedules",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/analytics/schedules",
+    permission: "analytics.schedules",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/analytics/schedules/:id",
+    permission: "analytics.schedules",
+  },
+  {
+    method: "PATCH",
+    path: "/api/v1/analytics/schedules/:id",
+    permission: "analytics.schedules",
+  },
+  {
+    method: "DELETE",
+    path: "/api/v1/analytics/schedules/:id",
+    permission: "analytics.schedules",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/analytics/schedules/:id/fire",
+    permission: "analytics.schedules",
+  },
   {
     method: "GET",
     path: "/api/v1/identity/users",

@@ -12,11 +12,24 @@ import { DrizzleAuditStore } from "../../modules/audit/infrastructure/drizzle-au
 import { NumberingService } from "../../modules/accounting/application/numbering-service";
 import { BuilderService } from "../../modules/analytics/application/builder-service";
 import { KpiService } from "../../modules/analytics/application/kpi-service";
+import { ScheduleService } from "../../modules/analytics/application/schedule-service";
+import { TemplateService } from "../../modules/communication/application/template-service";
+import { OutboxService } from "../../modules/communication/application/outbox/outbox-service";
+import { ProviderConfigService } from "../../modules/communication/application/provider-config.service";
+import { InboxService } from "../../modules/notifications/application/inbox-service";
+import { FilesService } from "../../modules/files/api/files";
+import { S3FilesStore } from "../../modules/files/infrastructure/s3-files.store";
 
 /** The dedicated analytics-suite tenant. */
 export const TENANT_A = "57575757-5757-5757-5757-575757575757";
 /** The acting user for the analytics specs. */
 export const A_ACTOR = "5f5f5f5f-0000-4000-8000-00000000005f";
+/**
+ * PHASE-057 (W-120 — T-05): the scheduled-delivery recipient — carries BOTH
+ * an email address and a phone number so the F-7 closure's demo-of-record
+ * dispatches through BOTH 041 channels (EMAIL + WHATSAPP).
+ */
+export const A_RECIPIENT = "5f5f5f5f-0000-4000-8000-00000000006f";
 
 const BRANCH_ID = "58585858-0000-4000-8000-000000000001";
 const CUSTOMER_ID = "58585858-0000-4000-8000-000000000002";
@@ -41,6 +54,21 @@ export async function seedAnalyticsTenant(): Promise<Client> {
      VALUES ($1, 'analytics@iso.test', 'Analytics Actor', 'x', 'ACTIVE')
      ON CONFLICT (id) DO NOTHING`,
     [A_ACTOR],
+  );
+  await su.query(
+    `INSERT INTO users (id, email, phone, full_name, password_hash, status, locale)
+     VALUES ($1, 'analytics.recipient@iso.test', '+966555550111',
+             'Analytics Recipient', 'x', 'ACTIVE', 'ar')
+     ON CONFLICT (id) DO NOTHING`,
+    [A_RECIPIENT],
+  );
+  // PHASE-057 (W-120): the analytics.self_service entitlement for the
+  // dedicated tenant — the sweep's own gate (the 0179 §2 plan-grant shape).
+  await su.query(
+    `INSERT INTO entitlements (id, tenant_id, feature_key, source)
+     VALUES ($1, $2, 'analytics.self_service', 'PLAN')
+     ON CONFLICT (tenant_id, feature_key) DO NOTHING`,
+    ["6e6e6e6e-0000-4000-8000-00000000006e", TENANT_A],
   );
   await su.query(
     `INSERT INTO branches (id, tenant_id, code, name, name_ar)
@@ -115,4 +143,31 @@ export function buildBuilderService(): BuilderService {
 
 export function buildKpiService(): KpiService {
   return new KpiService(buildNumbering());
+}
+
+/**
+ * PHASE-057 (W-120 — T-05): the scheduled-delivery service over the SAME
+ * app-role wiring the module rides — the 041 ports (TemplateService +
+ * OutboxService on the SANDBOX defaults) + the files store (s3rver-backed
+ * writeObject + the signed download URL) + the builder executor.
+ */
+export function buildScheduleService(): {
+  schedules: ScheduleService;
+  builder: BuilderService;
+  outbox: OutboxService;
+  providers: ProviderConfigService;
+} {
+  const numbering = buildNumbering();
+  const builder = new BuilderService(numbering);
+  const providers = new ProviderConfigService();
+  const inbox = new InboxService();
+  const outbox = new OutboxService(providers, inbox);
+  const templates = new TemplateService();
+  const files = new FilesService(new S3FilesStore());
+  return {
+    schedules: new ScheduleService(numbering, builder, templates, outbox, files),
+    builder,
+    outbox,
+    providers,
+  };
 }

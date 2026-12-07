@@ -657,7 +657,16 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // source surfaced it in the full sweep's cash-invoice arms; the
     // constraint re-expressed with the FULL UNION (the 0145 seventeen +
     // PHASE-056's pair = nineteen); the rows untouched; the chain 174 -> 175.]
-    expect(files.at(-1)?.tag).toBe("0179_analytics_grants");
+    // PHASE-057 (W-120 — T-05, the in-flight addition law's own dated slot):
+    // 0180_schedule_linkage_repair — 0177's fk_report_runs_schedule carried
+    // ON DELETE SET NULL over the PAIR (schedule_id, tenant_id); the SET
+    // NULL action nulls EVERY member of the composite and tenant_id is
+    // NOT NULL — the action could NEVER fire (deleting a schedule with
+    // linked runs raised 23502). Self-caught RED by the schedule-delivery
+    // DB spec, repaired in the SAME increment with the named-column form
+    // (PostgreSQL 15+): ON DELETE SET NULL ("schedule_id") — the linkage
+    // unlinks, the run ledger's honest rows survive; the chain 179 -> 180.]
+    expect(files.at(-1)?.tag).toBe("0180_schedule_linkage_repair");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {

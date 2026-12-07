@@ -255,6 +255,21 @@ export async function insertBuilderRun(input: {
     VALUES (${input.id}, erp.current_tenant_id(), ${input.reportKey}, 1,
             ${JSON.stringify(input.params)}::jsonb, ${input.paramsHash}, 'inline', 'RUNNING',
             'querying', ${input.requestedBy}, ${input.scheduleId}, now())
+    ON CONFLICT (tenant_id, report_key, params_hash) DO UPDATE SET
+      id = EXCLUDED.id,
+      execution_class = EXCLUDED.execution_class,
+      status = EXCLUDED.status,
+      stage = EXCLUDED.stage,
+      requested_by = EXCLUDED.requested_by,
+      schedule_id = EXCLUDED.schedule_id,
+      started_at = EXCLUDED.started_at,
+      finished_at = NULL,
+      duration_ms = NULL,
+      error_code = NULL,
+      error_detail = NULL,
+      result = NULL,
+      delivery = NULL,
+      created_at = now()
     RETURNING ${BUILDER_RUN_COLUMNS}
   `);
   return toRunRow(rows.rows[0] as unknown as RunRowShape);
@@ -266,6 +281,16 @@ export async function insertBuilderRun(input: {
  * the terminal transitions (SUCCEEDED/FAILED) commit in their OWN
  * transactions AFTER it — the honest failure record SURVIVES the caller's
  * rollback (the F-7 evidence ledger's own law).
+ *
+ * PHASE-057 (W-120 — T-05; the 0020 upsertRun precedent, self-caught RED
+ * by the schedule-delivery DB spec): INSERT-OR-TAKE-OVER — unique (tenant,
+ * report_key, params_hash) means a re-run REPLACES its own record
+ * (idempotent — artifacts never duplicate; the 0020 comment verbatim).
+ * A scheduled delivery re-fires the SAME definition with the SAME frozen
+ * parameters on every cron tick — the take-over is the platform's own
+ * law for that shape, never a duplicate row per fire. The take-over
+ * re-links schedule_id to the firing schedule and clears the prior
+ * fire's delivery record (the new fire's evidence replaces it).
  */
 export async function insertBuilderRunIsolated(input: {
   tenantId: string;
@@ -288,6 +313,21 @@ export async function insertBuilderRunIsolated(input: {
       VALUES (${input.id}, erp.current_tenant_id(), ${input.reportKey}, 1,
               ${JSON.stringify(input.params)}::jsonb, ${input.paramsHash}, 'inline', 'RUNNING',
               'querying', ${input.requestedBy}, ${input.scheduleId}, now())
+      ON CONFLICT (tenant_id, report_key, params_hash) DO UPDATE SET
+        id = EXCLUDED.id,
+        execution_class = EXCLUDED.execution_class,
+        status = EXCLUDED.status,
+        stage = EXCLUDED.stage,
+        requested_by = EXCLUDED.requested_by,
+        schedule_id = EXCLUDED.schedule_id,
+        started_at = EXCLUDED.started_at,
+        finished_at = NULL,
+        duration_ms = NULL,
+        error_code = NULL,
+        error_detail = NULL,
+        result = NULL,
+        delivery = NULL,
+        created_at = now()
       RETURNING ${BUILDER_RUN_COLUMNS}
     `);
     return toRunRow(rows.rows[0] as unknown as RunRowShape);
@@ -664,4 +704,301 @@ export async function listKpiSnapshots(
     LIMIT ${limit}
   `);
   return (rows.rows as unknown as KpiSnapshotShape[]).map(toSnapshotRow);
+}
+
+// ---------------------------------------------------------------------------
+// PHASE-057 (W-120 — T-05, CR-27; migration 0177): the scheduled-delivery
+// store — the schedules register (the SC- numbering rides the service) +
+// the FOR UPDATE SKIP LOCKED claim (the due axis advanced AT the claim —
+// a second worker never double-fires a schedule) + the honest own-
+// transaction marks (the bank-feeds 0168 law: the last-status record and
+// the run's delivery ledger SURVIVE the caller's rollback — the F-7
+// closure's evidence is committed, never swept away with the batch).
+// ---------------------------------------------------------------------------
+
+export interface ScheduleRow {
+  id: string;
+  scheduleNo: string;
+  name: string;
+  nameAr: string | null;
+  definitionId: string;
+  cronExpr: string;
+  timezone: string;
+  channels: string[];
+  emailBodyUrl: boolean;
+  whatsappBodyUrl: boolean;
+  recipients: unknown[];
+  paramSnapshot: Record<string, unknown>;
+  format: string;
+  locale: string;
+  active: boolean;
+  nextRunAt: string;
+  lastRunAt: string | null;
+  lastStatus: string | null;
+  lastError: string | null;
+  createdBy: string | null;
+  createdAt: string;
+  updatedAt: string;
+  version: number;
+}
+
+interface ScheduleRowShape {
+  id: string;
+  schedule_no: string;
+  name: string;
+  name_ar: string | null;
+  definition_id: string;
+  cron_expr: string;
+  timezone: string;
+  channels: string[];
+  email_body_url: boolean;
+  whatsapp_body_url: boolean;
+  recipients: unknown[];
+  param_snapshot: Record<string, unknown>;
+  format: string;
+  locale: string;
+  active: boolean;
+  next_run_at: string;
+  last_run_at: string | null;
+  last_status: string | null;
+  last_error: string | null;
+  created_by: string | null;
+  created_at: string;
+  updated_at: string;
+  version: number;
+}
+
+const SCHEDULE_COLUMNS = sql`id, schedule_no, name, name_ar, definition_id,
+  cron_expr, timezone, channels, email_body_url, whatsapp_body_url, recipients,
+  param_snapshot, format, locale, active, next_run_at, last_run_at, last_status,
+  last_error, created_by, created_at, updated_at, version`;
+
+function toScheduleRow(row: ScheduleRowShape): ScheduleRow {
+  return {
+    id: row.id,
+    scheduleNo: row.schedule_no,
+    name: row.name,
+    nameAr: row.name_ar,
+    definitionId: row.definition_id,
+    cronExpr: row.cron_expr,
+    timezone: row.timezone,
+    channels: row.channels,
+    emailBodyUrl: row.email_body_url,
+    whatsappBodyUrl: row.whatsapp_body_url,
+    recipients: row.recipients,
+    paramSnapshot: row.param_snapshot,
+    format: row.format,
+    locale: row.locale,
+    active: row.active,
+    nextRunAt: row.next_run_at,
+    lastRunAt: row.last_run_at,
+    lastStatus: row.last_status,
+    lastError: row.last_error,
+    createdBy: row.created_by,
+    createdAt: row.created_at,
+    updatedAt: row.updated_at,
+    version: row.version,
+  };
+}
+
+export async function insertSchedule(input: {
+  id: string;
+  scheduleNo: string;
+  name: string;
+  nameAr: string | null;
+  definitionId: string;
+  cronExpr: string;
+  timezone: string;
+  channels: string[];
+  emailBodyUrl: boolean;
+  whatsappBodyUrl: boolean;
+  recipients: unknown[];
+  paramSnapshot: Record<string, unknown>;
+  format: string;
+  locale: string;
+  active: boolean;
+  nextRunAt: string;
+  createdBy: string | null;
+}): Promise<ScheduleRow> {
+  const rows = await tenantTx().execute(sql`
+    INSERT INTO report_schedules
+      (id, tenant_id, schedule_no, name, name_ar, definition_id, cron_expr,
+       timezone, channels, email_body_url, whatsapp_body_url, recipients,
+       param_snapshot, format, locale, active, next_run_at, created_by)
+    VALUES (${input.id}, erp.current_tenant_id(), ${input.scheduleNo},
+            ${input.name}, ${input.nameAr}, ${input.definitionId}, ${input.cronExpr},
+            ${input.timezone}, ${sql.raw(`ARRAY[${input.channels.map((c) => `'${c.replace(/'/g, "''")}'`).join(",")}]::text[]`)},
+            ${input.emailBodyUrl}, ${input.whatsappBodyUrl},
+            ${JSON.stringify(input.recipients)}::jsonb,
+            ${JSON.stringify(input.paramSnapshot)}::jsonb,
+            ${input.format}, ${input.locale}, ${input.active}, ${input.nextRunAt},
+            ${input.createdBy})
+    RETURNING ${SCHEDULE_COLUMNS}
+  `);
+  return toScheduleRow(rows.rows[0] as unknown as ScheduleRowShape);
+}
+
+export async function findScheduleById(
+  id: string,
+): Promise<ScheduleRow | undefined> {
+  const rows = await tenantTx().execute(sql`
+    SELECT ${SCHEDULE_COLUMNS} FROM report_schedules WHERE id = ${id}
+  `);
+  const row = rows.rows[0] as unknown as ScheduleRowShape | undefined;
+  return row === undefined ? undefined : toScheduleRow(row);
+}
+
+export async function listSchedules(input: {
+  definitionId?: string;
+  limit: number;
+}): Promise<ScheduleRow[]> {
+  const rows = await tenantTx().execute(sql`
+    SELECT ${SCHEDULE_COLUMNS} FROM report_schedules
+    WHERE (${input.definitionId ?? null}::text IS NULL OR definition_id = ${input.definitionId ?? null})
+    ORDER BY created_at DESC, id
+    LIMIT ${input.limit}
+  `);
+  return (rows.rows as unknown as ScheduleRowShape[]).map(toScheduleRow);
+}
+
+export async function updateSchedule(
+  id: string,
+  patch: {
+    name?: string;
+    nameAr?: string | null;
+    cronExpr?: string;
+    timezone?: string;
+    channels?: string[];
+    emailBodyUrl?: boolean;
+    whatsappBodyUrl?: boolean;
+    recipients?: unknown[];
+    paramSnapshot?: Record<string, unknown>;
+    format?: string;
+    locale?: string;
+    active?: boolean;
+    nextRunAt?: string;
+    actorId: string | null;
+  },
+): Promise<ScheduleRow | undefined> {
+  const rows = await tenantTx().execute(sql`
+    UPDATE report_schedules SET
+      name = COALESCE(${patch.name ?? null}, name),
+      name_ar = COALESCE(${patch.nameAr ?? null}, name_ar),
+      cron_expr = COALESCE(${patch.cronExpr ?? null}, cron_expr),
+      timezone = COALESCE(${patch.timezone ?? null}, timezone),
+      channels = COALESCE(${patch.channels === undefined
+        ? null
+        : sql.raw(`ARRAY[${patch.channels.map((c) => `'${c.replace(/'/g, "''")}'`).join(",")}]::text[]`)}, channels),
+      email_body_url = COALESCE(${patch.emailBodyUrl ?? null}, email_body_url),
+      whatsapp_body_url = COALESCE(${patch.whatsappBodyUrl ?? null}, whatsapp_body_url),
+      recipients = COALESCE(${patch.recipients === undefined ? null : JSON.stringify(patch.recipients)}::jsonb, recipients),
+      param_snapshot = COALESCE(${patch.paramSnapshot === undefined ? null : JSON.stringify(patch.paramSnapshot)}::jsonb, param_snapshot),
+      format = COALESCE(${patch.format ?? null}, format),
+      locale = COALESCE(${patch.locale ?? null}, locale),
+      active = COALESCE(${patch.active ?? null}, active),
+      next_run_at = COALESCE(${patch.nextRunAt ?? null}, next_run_at),
+      updated_by = ${patch.actorId},
+      updated_at = now(),
+      version = version + 1
+    WHERE id = ${id}
+    RETURNING ${SCHEDULE_COLUMNS}
+  `);
+  const row = rows.rows[0] as unknown as ScheduleRowShape | undefined;
+  return row === undefined ? undefined : toScheduleRow(row);
+}
+
+export async function deleteSchedule(id: string): Promise<boolean> {
+  const rows = await tenantTx().execute(sql`
+    DELETE FROM report_schedules WHERE id = ${id} RETURNING id
+  `);
+  return rows.rows.length > 0;
+}
+
+/**
+ * THE CLAIM (the D-06 law, the outbox sweep's own shape): in its OWN
+ * transaction, select the due schedules FOR UPDATE SKIP LOCKED and advance
+ * each next_run_at to its NEXT occurrence (the caller's pure computation —
+ * the service owns cron-parser). The claim commits BEFORE any work runs —
+ * a second worker never double-fires a claimed schedule; a crash after the
+ * claim is the documented at-least-once tradeoff (the run ledger's honest
+ * row — if the work started — is the evidence).
+ */
+export async function claimDueSchedules(input: {
+  tenantId: string;
+  limit: number;
+  now: Date;
+  nextRunOf: (row: ScheduleRow) => string;
+}): Promise<ScheduleRow[]> {
+  const db = getDb();
+  return db.transaction(async (tx) => {
+    await tx.execute(
+      sql`SELECT set_config('erp.tenant_id', ${input.tenantId}, true)`,
+    );
+    const due = await tx.execute(sql`
+      SELECT ${SCHEDULE_COLUMNS} FROM report_schedules
+      WHERE active AND next_run_at <= ${input.now.toISOString()}
+      ORDER BY next_run_at, id
+      LIMIT ${input.limit}
+      FOR UPDATE SKIP LOCKED
+    `);
+    const rows = (due.rows as unknown as ScheduleRowShape[]).map(toScheduleRow);
+    for (const row of rows) {
+      await tx.execute(sql`
+        UPDATE report_schedules SET next_run_at = ${input.nextRunOf(row)}::timestamptz
+        WHERE id = ${row.id}
+      `);
+    }
+    return rows;
+  });
+}
+
+/**
+ * The honest last-status record (the bank-feeds law): last_run_at +
+ * last_status + last_error commit in their OWN transaction — the honest
+ * failure record SURVIVES the caller's rollback.
+ */
+export async function markScheduleRunIsolated(input: {
+  tenantId: string;
+  scheduleId: string;
+  status: "OK" | "FAILED" | "SKIPPED";
+  error?: string | null;
+}): Promise<void> {
+  const db = getDb();
+  await db.transaction(async (tx) => {
+    await tx.execute(
+      sql`SELECT set_config('erp.tenant_id', ${input.tenantId}, true)`,
+    );
+    await tx.execute(sql`
+      UPDATE report_schedules SET
+        last_run_at = now(),
+        last_status = ${input.status},
+        last_error = ${input.error ?? null},
+        updated_at = now(),
+        version = version + 1
+      WHERE id = ${input.scheduleId}
+    `);
+  });
+}
+
+/**
+ * The delivery record on the scheduled run (0177's delivery jsonb — the
+ * F-7 closure's evidence ledger: the artifact + the per-recipient
+ * dispatch) — committed in its OWN transaction so the evidence SURVIVES the
+ * caller's rollback.
+ */
+export async function storeRunDeliveryIsolated(input: {
+  tenantId: string;
+  runId: string;
+  delivery: Record<string, unknown>;
+}): Promise<void> {
+  const db = getDb();
+  await db.transaction(async (tx) => {
+    await tx.execute(
+      sql`SELECT set_config('erp.tenant_id', ${input.tenantId}, true)`,
+    );
+    await tx.execute(sql`
+      UPDATE report_runs SET delivery = ${JSON.stringify(input.delivery)}::jsonb
+      WHERE id = ${input.runId}
+    `);
+  });
 }

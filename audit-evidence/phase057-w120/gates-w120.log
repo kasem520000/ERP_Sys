@@ -1,0 +1,25 @@
+# PHASE-057 W-120 (T-05) — THE SCHEDULED DELIVERY — gate logs
+
+## Delivered 2026-12-07 (the standing order honored — this step pushed at its own commit)
+
+### The analytics DB suite (builder + kpi + the NEW schedule-delivery demo-of-record)
+Mon Dec  7 20:46:52 UTC 2026
+ ✓ src/__db__/analytics/schedule-delivery.db.spec.ts (6 tests) 476ms
+ ✓ src/__db__/analytics/builder.db.spec.ts (7 tests) 69ms
+ ✓ src/__db__/analytics/kpi-engine.db.spec.ts (4 tests) 74ms
+ Test Files  3 passed (3)
+      Tests  17 passed (17)
+
+### The identity-flows suite (the route × role checklist over the SIX new routes)
+ Test Files  1 passed (1)
+      Tests  21 passed (21)
+
+### The api unit battery
+ Test Files  106 passed (106)
+      Tests  1341 passed (1341)
+
+### typecheck (forced)
+typecheck GREEN
+
+### lint (forced)
+lint GREEN
