@@ -1,0 +1,174 @@
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... 
+ok
+
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-07 03:26:24.566 UTC [1625] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-07 03:26:24.567 UTC [1625] LOG:  listening on IPv6 address "::1", port 44503
+
+2026-12-07 03:26:24.567 UTC [1625] LOG:  listening on IPv4 address "127.0.0.1", port 44503
+
+2026-12-07 03:26:24.567 UTC [1625] LOG:  listening on Unix socket "/tmp/.s.PGSQL.44503"
+
+2026-12-07 03:26:24.569 UTC [1628] LOG:  database system was shut down at 2026-12-07 03:26:24 UTC
+
+2026-12-07 03:26:24.570 UTC [1625] LOG:  database system is ready to accept connections
+
+2026-12-07 03:26:35.380 UTC [1716] ERROR:  new row violates row-level security policy for table "payment_links"
+2026-12-07 03:26:35.380 UTC [1716] STATEMENT:  INSERT INTO payment_links (id, tenant_id, link_no, invoice_id, provider_id, provider_ref, url, link_token, amount, currency_code, status, expires_at)
+	        VALUES ($1, $2, 'PL-9999-999999', $3, 'sandbox', 'forged-ref', 'https://forged.test/x', $4, 1.0000, 'SAR', 'ISSUED', now() + interval '30 days')
+
+2026-12-07 03:26:35.388 UTC [1717] ERROR:  new row violates row-level security policy for table "payment_provider_events"
+2026-12-07 03:26:35.388 UTC [1717] STATEMENT:  INSERT INTO payment_provider_events (id, tenant_id, provider_id, provider_event_id, link_id, event_type, payload, signature_valid, status)
+	        VALUES ($1, $2, 'sandbox', 'evt_forged_pp_1', $3, 'payment.paid', '{}', true, 'RECEIVED')
+
+2026-12-07 03:26:35.394 UTC [1718] ERROR:  new row violates row-level security policy for table "commerce_channel_connections"
+2026-12-07 03:26:35.394 UTC [1718] STATEMENT:  INSERT INTO commerce_channel_connections (id, tenant_id, connection_no, platform, store_name, store_url, access_token_ciphertext, access_token_iv, access_token_tag, status)
+	        VALUES ($1, $2, 'CC-9999-999999', 'salla', 'Forged Store', NULL, 'forgedcipher', 'forgediv00', 'forgedtag0', 'CONNECTED')
+
+2026-12-07 03:26:35.401 UTC [1719] ERROR:  new row violates row-level security policy for table "store_order_staging"
+2026-12-07 03:26:35.401 UTC [1719] STATEMENT:  INSERT INTO store_order_staging (id, tenant_id, connection_id, channel_order_id, order_date, currency_code, total_amount, raw, match_status, idempotency_key)
+	        VALUES ($1, $2, $3, 'PP-FORGED-1', now(), 'SAR', 1.0000, '{}', 'PENDING', 'forged-key')
+
+2026-12-07 03:26:35.409 UTC [1720] ERROR:  new row violates row-level security policy for table "carrier_shipments"
+2026-12-07 03:26:35.409 UTC [1720] STATEMENT:  INSERT INTO carrier_shipments (id, tenant_id, shipment_no, carrier, invoice_id, rate_quote, rate_amount, rate_currency, service_name, weight_grams, status)
+	        VALUES ($1, $2, 'CS-9999-999999', 'dhl', $3, '{}', 1.0000, 'SAR', 'FORGED', 100, 'QUOTED')
+
+2026-12-07 03:26:35.416 UTC [1721] ERROR:  new row violates row-level security policy for table "carrier_shipment_events"
+2026-12-07 03:26:35.416 UTC [1721] STATEMENT:  INSERT INTO carrier_shipment_events (id, tenant_id, shipment_id, milestone, milestone_description, occurred_at, raw)
+	        VALUES ($1, $2, $3, 'forged.milestone', 'forged', now(), '{}')
+
+2026-12-07 03:26:35.423 UTC [1722] ERROR:  new row violates row-level security policy for table "bank_feed_imports"
+2026-12-07 03:26:35.423 UTC [1722] STATEMENT:  INSERT INTO bank_feed_imports (id, tenant_id, import_no, source, cash_account_id, period_start, period_end, file_name, file_hash, format, line_count, status)
+	        VALUES ($1, $2, 'BF-9999-999999', 'agg.forged', $3, '2026-06-01', '2026-06-30', 'forged.csv', $4, 'csv', 0, 'FETCHING')
+
+2026-12-07 03:26:35.457 UTC [1726] ERROR:  permission denied for table payment_links
+2026-12-07 03:26:35.457 UTC [1726] STATEMENT:  DELETE FROM payment_links WHERE id = $1
+
+2026-12-07 03:26:35.464 UTC [1727] ERROR:  permission denied for table payment_provider_events
+2026-12-07 03:26:35.464 UTC [1727] STATEMENT:  DELETE FROM payment_provider_events WHERE tenant_id = $1
+
+2026-12-07 03:26:35.471 UTC [1728] ERROR:  permission denied for table commerce_channel_connections
+2026-12-07 03:26:35.471 UTC [1728] STATEMENT:  DELETE FROM commerce_channel_connections WHERE id = $1
+
+2026-12-07 03:26:35.479 UTC [1729] ERROR:  permission denied for table carrier_shipments
+2026-12-07 03:26:35.479 UTC [1729] STATEMENT:  DELETE FROM carrier_shipments WHERE id = $1
+
+2026-12-07 03:26:35.486 UTC [1730] ERROR:  permission denied for table carrier_shipment_events
+2026-12-07 03:26:35.486 UTC [1730] STATEMENT:  DELETE FROM carrier_shipment_events WHERE id = $1
+
+2026-12-07 03:26:35.492 UTC [1731] ERROR:  permission denied for table store_order_staging
+2026-12-07 03:26:35.492 UTC [1731] STATEMENT:  DELETE FROM store_order_staging WHERE id = $1
+
+2026-12-07 03:26:35.499 UTC [1732] ERROR:  permission denied for table bank_feed_imports
+2026-12-07 03:26:35.499 UTC [1732] STATEMENT:  DELETE FROM bank_feed_imports WHERE id = $1
+
+ ✓ src/__db__/payments/proof-pack.db.spec.ts (15 tests) 1116ms
+ ✓ src/__db__/payments/refunds.db.spec.ts (6 tests) 664ms
+ ✓ src/__db__/payments/bnpl.db.spec.ts (4 tests) 447ms
+ ✓ src/__db__/payments/provider-events.db.spec.ts (7 tests) 213ms
+2026-12-07 03:26:37.165 UTC [1802] ERROR:  new row violates row-level security policy for table "api_keys"
+2026-12-07 03:26:37.165 UTC [1802] STATEMENT:  INSERT INTO api_keys (id, tenant_id, key_no, key_prefix, key_hash, name, scopes, rate_limit_tier, status) VALUES ($1, $2, 'K-999', 'erp_live_x', 'hash', 'forged', '{}', 'BUSINESS', 'ACTIVE')
+
+2026-12-07 03:26:37.172 UTC [1803] ERROR:  new row violates row-level security policy for table "api_ip_allowlists"
+2026-12-07 03:26:37.172 UTC [1803] STATEMENT:  INSERT INTO api_ip_allowlists (id, tenant_id, api_key_id, ip_address) VALUES ($1, $2, $3, '203.0.113.9')
+
+2026-12-07 03:26:37.178 UTC [1804] ERROR:  new row violates row-level security policy for table "api_usage_counters"
+2026-12-07 03:26:37.178 UTC [1804] STATEMENT:  INSERT INTO api_usage_counters (id, tenant_id, api_key_id, window_start, window_seconds, call_count) VALUES ($1, $2, $3, now(), 60, 1)
+
+2026-12-07 03:26:37.185 UTC [1805] ERROR:  new row violates row-level security policy for table "webhook_endpoints"
+2026-12-07 03:26:37.185 UTC [1805] STATEMENT:  INSERT INTO webhook_endpoints (id, tenant_id, endpoint_no, url, event_types, secret_ciphertext, secret_iv, secret_tag, status) VALUES ($1, $2, 'WH-999', 'https://forged.test/x', '{}', 'c', 'i', 't', 'ACTIVE')
+
+2026-12-07 03:26:37.192 UTC [1806] ERROR:  new row violates row-level security policy for table "webhook_deliveries"
+2026-12-07 03:26:37.192 UTC [1806] STATEMENT:  INSERT INTO webhook_deliveries (id, tenant_id, endpoint_id, seq, event_type, entity_type, entity_id, payload, attempts, status) VALUES ($1, $2, $3, 1, 'partner.updated', 'partner', $4, '{}', 0, 'PENDING')
+
+2026-12-07 03:26:37.221 UTC [1810] ERROR:  permission denied for table webhook_deliveries
+2026-12-07 03:26:37.221 UTC [1810] STATEMENT:  DELETE FROM webhook_deliveries WHERE id = $1
+
+2026-12-07 03:26:37.228 UTC [1811] ERROR:  permission denied for table api_keys
+2026-12-07 03:26:37.228 UTC [1811] STATEMENT:  DELETE FROM api_keys WHERE id = $1
+
+ ✓ src/__db__/api_platform/proof-pack.db.spec.ts (12 tests) 215ms
+ ✓ src/__db__/integrations/bank-feeds.db.spec.ts (5 tests) 271ms
+ ✓ src/__db__/payments/payment-links.db.spec.ts (16 tests) 218ms
+ ✓ src/__db__/integrations/writeback-push.db.spec.ts (5 tests) 137ms
+ ✓ src/__db__/integrations/carriers.db.spec.ts (8 tests) 171ms
+ ✓ src/__db__/integrations/staging.db.spec.ts (12 tests) 81ms
+ ✓ src/__db__/integrations/connections.db.spec.ts (13 tests) 49ms
+
+ Test Files  11 passed (11)
+      Tests  103 passed (103)
+   Start at  03:26:23
+   Duration  14.88s (transform 3.16s, setup 0ms, collect 5.68s, tests 3.58s, environment 0ms, prepare 61ms)
+
+2026-12-07 03:26:38.465 UTC [1625] LOG:  received fast shutdown request
+
+2026-12-07 03:26:38.465 UTC [1625] LOG:  aborting any active transactions
+2026-12-07 03:26:38.465 UTC [1832] FATAL:  terminating connection due to administrator command
+2026-12-07 03:26:38.465 UTC [1831] FATAL:  terminating connection due to administrator command
+2026-12-07 03:26:38.465 UTC [1830] FATAL:  terminating connection due to administrator command
+
+2026-12-07 03:26:38.466 UTC [1833] FATAL:  terminating connection due to administrator command
+2026-12-07 03:26:38.467 UTC [1829] FATAL:  terminating connection due to administrator command
+
+2026-12-07 03:26:38.467 UTC [1820] FATAL:  terminating connection due to administrator command
+2026-12-07 03:26:38.467 UTC [1819] FATAL:  terminating connection due to administrator command
+
+2026-12-07 03:26:38.472 UTC [1625] LOG:  background worker "logical replication launcher" (PID 1631) exited with exit code 1
+2026-12-07 03:26:38.474 UTC [1626] LOG:  shutting down
+2026-12-07 03:26:38.474 UTC [1626] LOG:  checkpoint starting: shutdown immediate
+
+(node:1684) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:1684) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-12-07 03:26:38.513 UTC [1626] LOG:  checkpoint complete: wrote 3944 buffers (24.1%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.029 s, sync=0.010 s, total=0.039 s; sync files=3367, longest=0.001 s, average=0.001 s; distance=34495 kB, estimate=34495 kB; lsn=0/368E558, redo lsn=0/368E558
+
+2026-12-07 03:26:38.522 UTC [1625] LOG:  database system is shut down
+
+VITEST_EXIT=0

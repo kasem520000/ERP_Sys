@@ -25,7 +25,9 @@ export type ReportCategory =
   | "projects" // PHASE-048: the projects plane (WBS/EVM/contracting/field service — the four report contracts of the reports wave)
   | "quality" // PHASE-050 (W-30 — T-17, dated 2026-11-23): the QMS registers (the NCR register · the CAPA status · the calibration due window · the complaints summary)
   | "trade" // PHASE-051 (W-40 — T-15, dated 2026-11-26): the foreign-trade registers (the LC register · the customs declarations · the shipment statuses · the duty drawback claims)
-  | "workflow"; // PHASE-052 (W-49 — T-14, dated 2026-11-28): the workflow registers (the pending approvals at the tenant's breadth · the SLA aging + the escalation events)
+  | "workflow" // PHASE-052 (W-49 — T-14, dated 2026-11-28): the workflow registers (the pending approvals at the tenant's breadth · the SLA aging + the escalation events)
+  | "billing" // PHASE-056 (W-111 — D-16, dated 2026-12-07): the billing registers (the payment-links register with the ingestion-ledger counts)
+  | "integrations"; // PHASE-056 (W-111 — D-16, dated 2026-12-07): the integrations registers (the store-order staging · the carrier shipments with the append-only milestone counts)
 
 export type DataSourceModule =
   | "accounting"
@@ -55,7 +57,8 @@ export type DataSourceModule =
   | "quality" // PHASE-050 (W-30 — T-17, dated 2026-11-23): the quality module's own registers (NCR/CAPA/complaints/calibration) read verbatim by the four quality contracts
   | "trade" // PHASE-051 (W-40 — T-15, dated 2026-11-26): the trade module's own registers (the LCs · the declarations + lines · the B/Ls + events · the drawback claims) read verbatim by the four trade contracts
   | "workflow" // PHASE-052 (W-49 — T-14, dated 2026-11-28): the workflow module's own reads (the inbox's pointer-step APPROVAL query · the escalation plane's awaiting-steps + events) read verbatim by the two workflow contracts
-  | "api_platform"; // PHASE-055 (W-93 — D-16, dated 2026-12-06): the api-platform module's own ledger reads (the W-85 usage counters' windows · the W-88 delivery ledger's outcome register) read verbatim by the two platform contracts
+  | "api_platform" // PHASE-055 (W-93 — D-16, dated 2026-12-06): the api-platform module's own ledger reads (the W-85 usage counters' windows · the W-88 delivery ledger's outcome register) read verbatim by the two platform contracts
+  | "payments_integrations"; // PHASE-056 (W-111 — D-16, dated 2026-12-07): the payments + integrations registers' own reads (the W-100 link register · the W-105 staging register · the W-108 carrier register — the credential columns never selected) read verbatim by the three W-111 contracts
 
 export interface DataSourceDecl {
   readonly module: DataSourceModule;

@@ -1,0 +1,72 @@
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-w53-chain-2 ... ok
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-w53-chain-2 -l logfile start
+
+
+2026-12-07 03:58:38.170 UTC [12172] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-07 03:58:38.171 UTC [12172] LOG:  listening on IPv6 address "::1", port 38313
+2026-12-07 03:58:38.171 UTC [12172] LOG:  listening on IPv4 address "127.0.0.1", port 38313
+
+2026-12-07 03:58:38.171 UTC [12172] LOG:  listening on Unix socket "/tmp/.s.PGSQL.38313"
+
+2026-12-07 03:58:38.172 UTC [12175] LOG:  database system was shut down at 2026-12-07 03:58:38 UTC
+
+2026-12-07 03:58:38.174 UTC [12172] LOG:  database system is ready to accept connections
+
+[chain-run-2] CHAIN_174_APPLIED — schema_version=174 · journal=174
+[chain-run-2] [check-rls] exit=0 :: > tsx scripts/check-rls.ts |  | [check-rls] OK — 412 catalog tables
+[chain-run-2] SCRATCH_STOPPED exit=0
+2026-12-07 03:58:42.595 UTC [12172] LOG:  received fast shutdown request
+
+2026-12-07 03:58:42.595 UTC [12172] LOG:  aborting any active transactions
+
+2026-12-07 03:58:42.597 UTC [12172] LOG:  background worker "logical replication launcher" (PID 12178) exited with exit code 1
+
+2026-12-07 03:58:42.597 UTC [12173] LOG:  shutting down
+
+2026-12-07 03:58:42.597 UTC [12173] LOG:  checkpoint starting: shutdown immediate
+
+2026-12-07 03:58:42.622 UTC [12173] LOG:  checkpoint complete: wrote 3299 buffers (20.1%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.015 s, sync=0.010 s, total=0.025 s; sync files=3354, longest=0.001 s, average=0.001 s; distance=33292 kB, estimate=33292 kB; lsn=0/3561A80, redo lsn=0/3561A80
+
+2026-12-07 03:58:42.630 UTC [12172] LOG:  database system is shut down
+
+EXIT=0

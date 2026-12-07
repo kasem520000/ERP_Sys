@@ -226,6 +226,12 @@ export const ALL_KNOWN_PERMISSIONS: ReadonlySet<string> = new Set([
   // own keys the /settings api-platform planes ride).
   "api.usage.view",
   "api.deliveries.view",
+  // PHASE-056 (W-111 — D-16, dated 2026-12-07): the payments + integrations
+  // report keys (the same §12 convention — the three contracts ride the
+  // modules' own keys the W-110 boards + the W-100/W-105/W-108 routes ride).
+  "billing.payment_links.manage",
+  "integrations.staging.manage",
+  "integrations.carriers.manage",
   // PHASE-053 (0142 §1 seed, matrix §3.30 — W-64, T-15, dated
   // 2026-12-04): the accounting-depth + treasury-depth report keys
   // (the same §12 convention — the eight contracts ride the modules'

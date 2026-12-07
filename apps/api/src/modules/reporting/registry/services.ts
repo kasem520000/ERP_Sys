@@ -50,6 +50,7 @@ import { QualityReportQueriesService } from "./quality/quality-queries";
 import { TradeReportQueriesService } from "./trade/trade-queries";
 import { WorkflowReportQueriesService } from "./workflow/workflow-queries";
 import { ApiPlatformReportQueriesService } from "./api_platform/api-platform-queries";
+import { PaymentsIntegrationsReportQueriesService } from "./payments_integrations/payments-integrations-queries";
 import { SegmentStatementsService } from "../../accounting/application/segment-statements.service";
 import { ForecastService } from "../../treasury/application/forecast-service";
 import { CashPositionService } from "../../treasury/application/position-service";
@@ -196,6 +197,12 @@ export interface ReportingServices {
    * 052 workflow pattern verbatim — stateless reader over the ambient
    * tenant transaction, zero parallel computation). */
   apiPlatformQueries: ApiPlatformReportQueriesService;
+  /** PHASE-056 (W-111 — D-16, dated 2026-12-07) · the payments + integrations
+   * query surface — the three W-111 report contracts' own reads (the link
+   * register + the staging register + the carrier register — stateless
+   * reader over the ambient tenant transaction, zero parallel
+   * computation; the credential columns never selected). */
+  paymentsIntegrationsQueries: PaymentsIntegrationsReportQueriesService;
   /** PHASE-053 (W-64 — T-15, dated 2026-12-04) · the accounting-depth
    * query surface — the segment statements machinery (the W-55
    * engine the two segment contracts read VERBATIM, zero parallel
@@ -307,6 +314,10 @@ export function reportingServices(): ReportingServices {
       // PHASE-055 (W-93 — D-16): the api-platform ledger reads — stateless,
       // zero injected dependencies (the 052 workflow pattern verbatim).
       apiPlatformQueries: new ApiPlatformReportQueriesService(),
+      // PHASE-056 (W-111 — D-16): the payments + integrations registers'
+      // own reads — stateless, zero injected dependencies (the 052
+      // workflow pattern verbatim).
+      paymentsIntegrationsQueries: new PaymentsIntegrationsReportQueriesService(),
       // PHASE-053 (W-64 — T-15, dated 2026-12-04): the depth surfaces —
       // the same direct-construction graph the __db__ fixtures build
       // (the forecast service carries the audit; the position + segment

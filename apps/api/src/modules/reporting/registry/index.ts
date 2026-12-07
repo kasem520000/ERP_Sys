@@ -246,6 +246,9 @@ import { workflowPendingApprovalsContract } from "./workflow/pending-approvals.c
 import { workflowSlaAgingContract } from "./workflow/sla-aging.contract";
 import { platformApiUsageContract } from "./api_platform/api-usage.contract";
 import { platformWebhookDeliveriesContract } from "./api_platform/webhook-deliveries.contract";
+import { billingPaymentLinksContract } from "./payments_integrations/payment-links.contract";
+import { integrationsStoreImportsContract } from "./payments_integrations/store-imports.contract";
+import { integrationsShipmentsContract } from "./payments_integrations/shipments.contract";
 
 // PHASE-053 (W-64 — T-15, dated 2026-12-04) · the accounting-depth set
 // (REPORT_CATALOG's PHASE-053 rows — the four accounting contracts over
@@ -535,6 +538,15 @@ export const REPORT_CONTRACTS: readonly ReportContract[] = Object.freeze([
   // zero parallel computation.
   platformApiUsageContract,
   platformWebhookDeliveriesContract,
+  // PHASE-056 (W-111 — D-16, dated 2026-12-07): the payments + integrations
+  // trio (REPORT_CATALOG's PHASE-056 rows; registry 143 → 146 — ALL PIN
+  // SITES TOGETHER, the W-93 pattern): the registers' own reads, zero
+  // parallel computation (the link register + the ledger counts · the
+  // staging register + the match ladder's own face · the carrier register
+  // + the append-only milestone counts).
+  billingPaymentLinksContract,
+  integrationsStoreImportsContract,
+  integrationsShipmentsContract,
   // PHASE-053 (W-64 — T-15, dated 2026-12-04): the accounting-depth +
   // treasury-depth sets (REPORT_CATALOG's PHASE-053 rows; registry
   // 128 → 136 — ALL PIN SITES TOGETHER, the D-15 pattern): every figure

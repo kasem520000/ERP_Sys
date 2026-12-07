@@ -1,0 +1,96 @@
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... 
+ok
+
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-07 03:26:44.872 UTC [1911] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-07 03:26:44.872 UTC [1911] LOG:  listening on IPv6 address "::1", port 33071
+2026-12-07 03:26:44.872 UTC [1911] LOG:  listening on IPv4 address "127.0.0.1", port 33071
+
+2026-12-07 03:26:44.872 UTC [1911] LOG:  listening on Unix socket "/tmp/.s.PGSQL.33071"
+
+2026-12-07 03:26:44.874 UTC [1914] LOG:  database system was shut down at 2026-12-07 03:26:44 UTC
+
+2026-12-07 03:26:44.875 UTC [1911] LOG:  database system is ready to accept connections
+
+(node:1970) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/__db__/reporting/industry-019.spec.ts (11 tests) 916ms
+ ✓ src/__db__/reporting/industry-018.spec.ts (11 tests) 619ms
+ ✓ src/__db__/cmms/cmms-reports.db.spec.ts (8 tests) 330ms
+ ✓ src/__db__/accounting/depth-reports.db.spec.ts (10 tests) 344ms
+ ✓ src/__db__/reporting/golden.spec.ts (6 tests) 174ms
+ ✓ src/__db__/quality/quality-reviews-hazards.db.spec.ts (8 tests) 185ms
+ ✓ src/__db__/trade/trade-reports.db.spec.ts (7 tests) 153ms
+
+ Test Files  7 passed (7)
+      Tests  61 passed (61)
+   Start at  03:26:43
+   Duration  13.45s (transform 3.00s, setup 0ms, collect 5.20s, tests 2.72s, environment 0ms, prepare 55ms)
+
+2026-12-07 03:26:57.352 UTC [1911] LOG:  received fast shutdown request
+
+2026-12-07 03:26:57.352 UTC [1911] LOG:  aborting any active transactions
+2026-12-07 03:26:57.352 UTC [2012] FATAL:  terminating connection due to administrator command
+2026-12-07 03:26:57.352 UTC [1994] FATAL:  terminating connection due to administrator command
+2026-12-07 03:26:57.352 UTC [1993] FATAL:  terminating connection due to administrator command
+2026-12-07 03:26:57.354 UTC [2011] FATAL:  terminating connection due to administrator command
+
+2026-12-07 03:26:57.356 UTC [1992] FATAL:  terminating connection due to administrator command
+2026-12-07 03:26:57.356 UTC [1911] LOG:  background worker "logical replication launcher" (PID 1917) exited with exit code 1
+
+2026-12-07 03:26:57.361 UTC [1912] LOG:  shutting down
+2026-12-07 03:26:57.361 UTC [1912] LOG:  checkpoint starting: shutdown immediate
+
+(node:1970) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(node:1970) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-12-07 03:26:57.398 UTC [1912] LOG:  checkpoint complete: wrote 4250 buffers (25.9%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.027 s, sync=0.010 s, total=0.037 s; sync files=3364, longest=0.001 s, average=0.001 s; distance=34817 kB, estimate=34817 kB; lsn=0/36DF070, redo lsn=0/36DF070
+
+2026-12-07 03:26:57.408 UTC [1911] LOG:  database system is shut down
+
+VITEST_EXIT=0
