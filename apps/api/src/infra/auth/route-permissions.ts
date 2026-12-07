@@ -17,6 +17,59 @@ export interface RoutePermissionRule {
 
 /** PHASE-003 live routes (identity + audit plane). */
 export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
+  // PHASE-057 (W-118 — T-03, CR-27; the 0179-seeded
+  // analytics.report_builder key, owner per the BI-admin class — matrix
+  // §3.33): the governed-dataset builder's session-plane family — the
+  // registry catalog read, the ad-hoc live preview (the SAME structured
+  // picks + whitelist + budget — the raw-SQL ban at the API boundary), the
+  // definitions CRUD, the executed runs, and the run history. Every route
+  // feature-gated on analytics.self_service (the 0179-seeded flag).
+  // ROUTE_PERMISSIONS 1,428 → 1,438.
+  {
+    method: "GET",
+    path: "/api/v1/analytics/datasets",
+    permission: "analytics.report_builder",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/analytics/query",
+    permission: "analytics.report_builder",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/analytics/reports",
+    permission: "analytics.report_builder",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/analytics/reports",
+    permission: "analytics.report_builder",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/analytics/reports/:id",
+    permission: "analytics.report_builder",
+  },
+  {
+    method: "PATCH",
+    path: "/api/v1/analytics/reports/:id",
+    permission: "analytics.report_builder",
+  },
+  {
+    method: "DELETE",
+    path: "/api/v1/analytics/reports/:id",
+    permission: "analytics.report_builder",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/analytics/reports/:id/run",
+    permission: "analytics.report_builder",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/analytics/reports/:id/runs",
+    permission: "analytics.report_builder",
+  },
   {
     method: "GET",
     path: "/api/v1/identity/users",

@@ -74,6 +74,7 @@ import { ManufacturingModule } from "./modules/manufacturing/manufacturing.modul
 import { CrmModule } from "./modules/crm/crm.module";
 import { CommissionsModule } from "./modules/sales/commissions.module";
 import { ReportingModule } from "./modules/reporting/reporting.module";
+import { AnalyticsModule } from "./modules/analytics/analytics.module";
 import { PosModule } from "./modules/pos/pos.module";
 import { SyncModule } from "./modules/sync/sync.module";
 import { AuditEventsController } from "./modules/audit/presentation/audit-events.controller";
@@ -132,6 +133,7 @@ import { UsageLimitGuard } from "./infra/auth/usage-limit.guard";
     CrmModule,
     CommissionsModule,
     ReportingModule,
+    AnalyticsModule,
     PosModule,
     SyncModule,
   ],

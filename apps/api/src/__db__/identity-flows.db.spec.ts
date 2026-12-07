@@ -248,7 +248,12 @@ describe("seeds (acceptance 9)", () => {
     // (channels · staging · carriers · bank feeds · marketplaces);
     // the drift CLI agrees: matrix 410 = seed 410 — the 0169 eight
     // landed 402 → 410, the same both-sides law).
-    expect(result.rows[0]?.n).toBe(410);
+    // + 6 PHASE-057 W-117 keys (0179 seed §1, matrix §3.33 — the BI &
+    // analytics plane: the builder · the dashboards · the schedules ·
+    // the alerts · the KPI engine · the shares; the drift CLI agrees:
+    // matrix 416 = seed 416 — the 0179 six landed 410 → 416, the same
+    // both-sides law).
+    expect(result.rows[0]?.n).toBe(416);
   });
 
   it("nine system templates with template grants; owner carries identity keys", async () => {
