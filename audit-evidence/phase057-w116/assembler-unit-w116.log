@@ -1,0 +1,7 @@
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  07:14:34
+   Duration  398ms (transform 166ms, setup 0ms, collect 192ms, tests 18ms, environment 0ms, prepare 60ms)
+
++ the api battery re-run at the wave head: 106 files · 1,341/1,341 GREEN (1,323 standing + 18 new)
++ typecheck @erp/api forced GREEN · lint @erp/api GREEN (the wave envelopes: typecheck-lint-w116.log)
