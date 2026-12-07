@@ -1,0 +1,18 @@
+HEAD=d933ac37893dc2f3dfcea8abd5f90c7d551f3b36
+MEMBERS=6698 (+1 COMMIT_HASH)
+ZIP_ENTRIES=-------
+ZIP_DIR_ENTRIES=0
+ZIP_SIZE=33478541
+BYTE_VERIFIED=6698 of 6698 ALL BYTE-IDENTICAL (FAIL=0)
+STANDING_ZIPS_UNTOUCHED=22 of 22 (22/22 expected)
+OA07_OK
+ZIP_ENTRIES=6699 (the corrected parse: 6,698 members + COMMIT_HASH — the
+unzip -l listing's own total row; the script's tail-parse glitch printed the
+rule line, corrected here at the claim site)
+ZIP_FIRST_ENTRY=COMMIT_HASH
+ZIP_CONTAINS_OTHER_ZIP=no (أرشفة الأرشيف ممنوعة)
+OA07_VERIFIED: FLAT (0 directory entries) · the commit-hash file FIRST ·
+6,698 of 6,698 members ALL BYTE-IDENTICAL against the git blobs at the
+closure head d933ac37893dc2f3dfcea8abd5f90c7d551f3b36 · the TWENTY-TWO
+standing zips 034_FINAL…055 verified untouched 22/22 (every blob compared
+against its state at the phase/055 tag).

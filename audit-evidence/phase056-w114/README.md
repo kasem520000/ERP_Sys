@@ -58,7 +58,9 @@ THIRTEENTH)** — the mandate carries THIRTEEN) + THE PHASE-057 HANDOFF.
 the archive `ERP_PLATFORM_PHASE056.zip` (OA-07 — FLAT, the commit-hash file
 FIRST, additive-only, every member byte-verified against the git blob at
 the closure head, EXCLUDING every standing zip — أرشفة الأرشيف ممنوعة, the
-TWENTY-THREE standing zips 034_FINAL…055 verified untouched 23/23) + the
+TWENTY-TWO standing zips 034_FINAL…055 verified untouched 22/22 — **the
+correction of record: the earlier "23/23" wording was this session's own
+arithmetic slip; the verified count is 22/22, `archive-verification-w114.log`**) + the
 tag `phase/056` (DELIVERY, never acceptance).
 
 NOT production approval — تسليم لا قبول.
