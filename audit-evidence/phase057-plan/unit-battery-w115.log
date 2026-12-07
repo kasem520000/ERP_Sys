@@ -1,0 +1,8 @@
+
+ Test Files  105 passed (105)
+      Tests  1323 passed (1323)
+   Start at  06:53:17
+   Duration  48.06s (transform 4.66s, setup 0ms, collect 26.43s, tests 4.11s, environment 15ms, prepare 5.70s)
+
+web 77 files · 428 passed | mobile 27 · 393 | desktop 16 · 274 | ui 3 · 43 | contracts 2 · 56 | domain-core 6 · 38 | sync-core 5 · 36
+TOTAL standing battery: 241 files · 2,591/2,591 GREEN (fresh-session runs at the phase/056 head)
