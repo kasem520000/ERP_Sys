@@ -1,0 +1,26 @@
+== THE ROUTE-REGISTRY-AFFECTED FOLDERS + THE WAVE'S DB-SIDE RE-RUNS — 2026-12-07 ==
+== (W-110 adds ROUTE_PERMISSIONS 1,427 → 1,428: the provider-events read — the scope-label law applies) ==
+
+-- readonly-sweep (the read-only grace sweep over every registered route) --
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+
+-- identity-flows (the permission-grants sweep over ROUTE_PERMISSIONS) --
+ Test Files  1 passed (1)
+      Tests  21 passed (21)
+
+-- public-auth + openapi-parity --
+ Test Files  2 passed (2)
+      Tests  11 passed (11)
+
+-- cdc-streams (fcm-channel) + reservation-protection --
+ Test Files  2 passed (2)
+      Tests  18 passed (18)
+
+-- the payments DB family (the module's own suites re-proven after the controller additions) --
+ Test Files  4 passed (4)
+      Tests  33 passed (33)
+
+-- the integrations DB family (the connections' own suite re-proven after the render view) --
+ Test Files  5 passed (5)
+      Tests  43 passed (43)

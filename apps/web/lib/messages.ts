@@ -3949,3 +3949,111 @@ export function localizedApiPlatformError(
       return localizedApiError(d, error, retryAfterSeconds);
   }
 }
+
+// -- PHASE-056 (W-110 — T-15, D-15): the payments & commerce integrations'
+// status vocabularies + the typed refusal families (the boards' own
+// localizers — the ladders render localized, the identifiers mono/LTR).
+
+/** The payment-link register's lifecycle ladder (the 0165 CHECK's own
+ * vocabulary, D-09's ladder + the 0172 REFUNDED terminal). */
+export function localizedPaymentLinkStatus(d: Dictionary, status: string): string {
+  if (status === "ISSUED") return d.paymentLinksStatusIssued;
+  if (status === "PAID") return d.paymentLinksStatusPaid;
+  if (status === "EXPIRED") return d.paymentLinksStatusExpired;
+  if (status === "CANCELLED") return d.paymentLinksStatusCancelled;
+  if (status === "REFUNDED") return d.paymentLinksStatusRefunded;
+  return status;
+}
+
+/** The provider-events ledger's outcome ladder (the W-101 ingestion
+ * register's own vocabulary — REJECTED is the signature floor's own
+ * record, IGNORED the no-op's own record). */
+export function localizedProviderEventStatus(d: Dictionary, status: string): string {
+  if (status === "RECEIVED") return d.paymentEventsStatusReceived;
+  if (status === "PROCESSED") return d.paymentEventsStatusProcessed;
+  if (status === "IGNORED") return d.paymentEventsStatusIgnored;
+  if (status === "REJECTED") return d.paymentEventsStatusRejected;
+  return status;
+}
+
+/** The commerce connections' ladder (the 0166 CHECK's own vocabulary —
+ * the honest health state VERBATIM, never a fabricated healthy face). */
+export function localizedChannelStatus(d: Dictionary, status: string): string {
+  if (status === "CONNECTED") return d.channelsStatusConnected;
+  if (status === "TOKEN_EXPIRED") return d.channelsStatusTokenExpired;
+  if (status === "DISCONNECTED") return d.channelsStatusDisconnected;
+  if (status === "ERROR") return d.channelsStatusError;
+  return status;
+}
+
+/** The carrier shipments' ladder (the 0167 CHECK's own vocabulary — the
+ * quote/label/transit/delivered transitions). */
+export function localizedCarrierShipmentStatus(d: Dictionary, status: string): string {
+  if (status === "QUOTED") return d.carriersStatusQuoted;
+  if (status === "LABEL_CREATED") return d.carriersStatusLabelCreated;
+  if (status === "IN_TRANSIT") return d.carriersStatusInTransit;
+  if (status === "DELIVERED") return d.carriersStatusDelivered;
+  if (status === "FAILED") return d.carriersStatusFailed;
+  if (status === "CANCELLED") return d.carriersStatusCancelled;
+  return status;
+}
+
+/** The payments + integrations typed refusal family (the boards' own
+ * localizer — every typed floor named, the A7-parity not-founds sharing
+ * the one wording). */
+export function localizedIntegrationsError(
+  d: Dictionary,
+  error: ApiErrorBody,
+  retryAfterSeconds?: number,
+): string {
+  switch (error.code) {
+    case "PAYMENT_LINK_NOT_FOUND":
+    case "PAYMENT_LINK_INVOICE_NOT_FOUND":
+    case "PAYMENT_WEBHOOK_UNRESOLVED":
+    case "COMMERCE_CONNECTION_NOT_FOUND":
+    case "CARRIER_SHIPMENT_NOT_FOUND":
+    case "CARRIER_INVOICE_NOT_FOUND":
+    case "STAGED_ORDER_NOT_FOUND":
+      return d.errorsNotFound;
+    case "PAYMENT_LINK_INVOICE_NOT_POSTABLE":
+      return d.paymentLinksErrInvoiceNotPostable;
+    case "PAYMENT_LINK_ALREADY_ISSUED":
+      return d.paymentLinksErrAlreadyIssued;
+    case "PAYMENT_LINK_STATE_INVALID":
+      return d.paymentLinksErrStateInvalid;
+    case "PAYMENT_LINK_PROVIDER_UNKNOWN":
+      return d.paymentLinksErrProviderUnknown;
+    case "PAYMENT_LINK_AMOUNT_INVALID":
+      return d.paymentLinksErrAmountInvalid;
+    case "PAYMENT_LINK_RECIPIENT_MISSING":
+      return d.paymentLinksErrRecipientMissing;
+    case "PAYMENT_LINK_RECIPIENT_INVALID":
+      return d.paymentLinksErrRecipientInvalid;
+    case "PAYMENT_REFUND_STATE_INVALID":
+      return d.paymentLinksErrRefundStateInvalid;
+    case "PAYMENT_REFUND_AMOUNT_INVALID":
+      return d.paymentLinksErrRefundAmountInvalid;
+    case "PAYMENT_REFUND_PAYMENT_REF_MISSING":
+      return d.paymentLinksErrRefundPaymentRefMissing;
+    case "COMMERCE_OAUTH_EXCHANGE_FAILED":
+      return d.channelsErrExchangeFailed;
+    case "COMMERCE_PLATFORM_INVALID":
+      return d.channelsErrPlatformInvalid;
+    case "COMMERCE_STORE_URL_INVALID":
+      return d.channelsErrStoreUrlInvalid;
+    case "COMMERCE_CONNECTION_LIFECYCLE_CONFLICT":
+      return d.channelsErrLifecycleConflict;
+    case "COMMERCE_REFRESH_UNSUPPORTED":
+      return d.channelsErrRefreshUnsupported;
+    case "CARRIER_INVALID":
+      return d.carriersErrCarrierInvalid;
+    case "CARRIER_WIRE_NOT_VALIDATED":
+      return d.carriersErrWireNotValidated;
+    case "CARRIER_SHIPMENT_LIFECYCLE_CONFLICT":
+      return d.carriersErrLifecycleConflict;
+    case "CARRIER_NOTIFICATION_RECIPIENT_MISSING":
+      return d.carriersErrRecipientMissing;
+    default:
+      return localizedApiError(d, error, retryAfterSeconds);
+  }
+}

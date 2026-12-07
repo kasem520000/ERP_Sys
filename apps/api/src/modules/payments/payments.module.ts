@@ -25,6 +25,7 @@ import { PaymentLinksService } from "./application/payment-links";
 import { PaymentReconciliationService } from "./application/payment-reconciliation";
 import { PaymentRefundsService } from "./application/payment-refunds";
 import { PaymentLinksController } from "./presentation/payment-links.controller";
+import { ProviderEventsController } from "./presentation/provider-events.controller";
 import { PaymentRedirectController } from "./presentation/payment-redirect.controller";
 import { PaymentRefundsController } from "./presentation/payment-refunds.controller";
 import { PaymentWebhookController } from "./presentation/payment-webhook.controller";
@@ -72,6 +73,7 @@ export function buildPaymentsAdapters(): ReadonlyMap<PaymentsProviderId, Payment
   imports: [AuditModule, AccountingModule, CommunicationModule, TreasuryModule],
   controllers: [
     PaymentLinksController,
+    ProviderEventsController,
     PaymentRedirectController,
     PaymentRefundsController,
     PaymentWebhookController,

@@ -8928,6 +8928,205 @@ export interface Dictionary {
   webhooksEmptyDescription: string;
   webhooksEventsGroupWorkflow: string;
   webhooksEventsGroupCdc: string;
+  // -- PHASE-056 (W-110 — T-15, D-15, dated 2026-12-06): the payments &
+  // commerce integrations' four web surfaces — the payment-links board,
+  // the payment webhook console (the provider-events ledger), the store
+  // channels board, and the carriers board — AR/EN parity by both counts,
+  // the RTL verification riding the standing discipline (the identifiers
+  // render mono dir=ltr, locale-neutral).
+  paymentLinksTitle: string;
+  paymentLinksSubtitle: string;
+  paymentLinksColLinkNo: string;
+  paymentLinksColInvoice: string;
+  paymentLinksColProvider: string;
+  paymentLinksColAmount: string;
+  paymentLinksColStatus: string;
+  paymentLinksColExpiresAt: string;
+  paymentLinksColLastDelivery: string;
+  paymentLinksColCreatedAt: string;
+  paymentLinksStatusIssued: string;
+  paymentLinksStatusPaid: string;
+  paymentLinksStatusExpired: string;
+  paymentLinksStatusCancelled: string;
+  paymentLinksStatusRefunded: string;
+  paymentLinksProviderMoyasar: string;
+  paymentLinksProviderHyperpay: string;
+  paymentLinksProviderTap: string;
+  paymentLinksProviderPaytabs: string;
+  paymentLinksIssueButton: string;
+  paymentLinksIssueTitle: string;
+  paymentLinksFieldInvoice: string;
+  paymentLinksFieldProvider: string;
+  paymentLinksFieldDescription: string;
+  paymentLinksFieldDescriptionAr: string;
+  paymentLinksIssueConfirm: string;
+  paymentLinksIssueToast: string;
+  paymentLinksCancelButton: string;
+  paymentLinksCancelTitle: string;
+  paymentLinksCancelBody: string;
+  paymentLinksCancelConfirm: string;
+  paymentLinksCancelToast: string;
+  paymentLinksDeliverButton: string;
+  paymentLinksDeliverTitle: string;
+  paymentLinksDeliverFieldChannel: string;
+  paymentLinksDeliverFieldLocale: string;
+  paymentLinksDeliverFieldRecipient: string;
+  paymentLinksDeliverRecipientHint: string;
+  paymentLinksDeliverConfirm: string;
+  paymentLinksDeliverToast: string;
+  paymentLinksRefundButton: string;
+  paymentLinksRefundTitle: string;
+  paymentLinksRefundFieldAmount: string;
+  paymentLinksRefundAmountHint: string;
+  paymentLinksRefundFieldReason: string;
+  paymentLinksRefundConfirm: string;
+  paymentLinksRefundToast: string;
+  paymentLinksCopyUrlButton: string;
+  paymentLinksCopyDone: string;
+  paymentLinksRefundedOf: string;
+  paymentLinksErrInvoiceNotPostable: string;
+  paymentLinksErrAlreadyIssued: string;
+  paymentLinksErrStateInvalid: string;
+  paymentLinksErrProviderUnknown: string;
+  paymentLinksErrAmountInvalid: string;
+  paymentLinksErrRecipientMissing: string;
+  paymentLinksErrRecipientInvalid: string;
+  paymentLinksErrRefundStateInvalid: string;
+  paymentLinksErrRefundAmountInvalid: string;
+  paymentLinksErrRefundPaymentRefMissing: string;
+  paymentLinksEmptyTitle: string;
+  paymentLinksEmptyDescription: string;
+  paymentEventsTitle: string;
+  paymentEventsSubtitle: string;
+  paymentEventsColProvider: string;
+  paymentEventsColEventId: string;
+  paymentEventsColType: string;
+  paymentEventsColStatus: string;
+  paymentEventsColSignature: string;
+  paymentEventsColProcessedAt: string;
+  paymentEventsColReceipt: string;
+  paymentEventsColError: string;
+  paymentEventsColCreatedAt: string;
+  paymentEventsStatusReceived: string;
+  paymentEventsStatusProcessed: string;
+  paymentEventsStatusIgnored: string;
+  paymentEventsStatusRejected: string;
+  paymentEventsSignatureValid: string;
+  paymentEventsSignatureInvalid: string;
+  paymentEventsViewPayload: string;
+  paymentEventsPayloadTitle: string;
+  paymentEventsClose: string;
+  paymentEventsFilterLabel: string;
+  paymentEventsFilterAll: string;
+  paymentEventsLinkFilterLabel: string;
+  paymentEventsNoLink: string;
+  paymentEventsRefreshButton: string;
+  paymentEventsEmptyTitle: string;
+  paymentEventsEmptyDescription: string;
+  channelsTitle: string;
+  channelsSubtitle: string;
+  channelsColConnectionNo: string;
+  channelsColPlatform: string;
+  channelsColStore: string;
+  channelsColStatus: string;
+  channelsColTokenExpires: string;
+  channelsColLastCall: string;
+  channelsColLastError: string;
+  channelsColLastSync: string;
+  channelsColCreatedAt: string;
+  channelsStatusConnected: string;
+  channelsStatusTokenExpired: string;
+  channelsStatusDisconnected: string;
+  channelsStatusError: string;
+  channelsPlatformSalla: string;
+  channelsPlatformZid: string;
+  channelsPlatformShopify: string;
+  channelsPlatformWooCommerce: string;
+  channelsConnectButton: string;
+  channelsConnectTitle: string;
+  channelsFieldPlatform: string;
+  channelsFieldStoreName: string;
+  channelsFieldStoreUrl: string;
+  channelsFieldAuthorizationCode: string;
+  channelsFieldRedirectUri: string;
+  channelsFieldConsumerKey: string;
+  channelsFieldConsumerSecret: string;
+  channelsFieldDescription: string;
+  channelsFieldDescriptionAr: string;
+  channelsConnectConfirm: string;
+  channelsConnectToast: string;
+  channelsAuthCodeHint: string;
+  channelsConsumerHint: string;
+  channelsRefreshButton: string;
+  channelsRefreshToast: string;
+  channelsHealthButton: string;
+  channelsHealthToast: string;
+  channelsDisconnectButton: string;
+  channelsDisconnectTitle: string;
+  channelsDisconnectBody: string;
+  channelsDisconnectConfirm: string;
+  channelsDisconnectToast: string;
+  channelsCallOk: string;
+  channelsCallFailed: string;
+  channelsNeverExpires: string;
+  channelsErrExchangeFailed: string;
+  channelsErrPlatformInvalid: string;
+  channelsErrStoreUrlInvalid: string;
+  channelsErrLifecycleConflict: string;
+  channelsErrRefreshUnsupported: string;
+  channelsEmptyTitle: string;
+  channelsEmptyDescription: string;
+  carriersTitle: string;
+  carriersSubtitle: string;
+  carriersColShipmentNo: string;
+  carriersColCarrier: string;
+  carriersColRate: string;
+  carriersColService: string;
+  carriersColWeight: string;
+  carriersColTracking: string;
+  carriersColStatus: string;
+  carriersColCreatedAt: string;
+  carriersStatusQuoted: string;
+  carriersStatusLabelCreated: string;
+  carriersStatusInTransit: string;
+  carriersStatusDelivered: string;
+  carriersStatusFailed: string;
+  carriersStatusCancelled: string;
+  carriersCarrierAramex: string;
+  carriersCarrierSmsa: string;
+  carriersCarrierDhl: string;
+  carriersInvoiceLabel: string;
+  carriersLoadButton: string;
+  carriersQuoteButton: string;
+  carriersQuoteTitle: string;
+  carriersFieldInvoice: string;
+  carriersFieldCarrier: string;
+  carriersFieldWeight: string;
+  carriersFieldDestination: string;
+  carriersQuoteConfirm: string;
+  carriersQuoteToast: string;
+  carriersLabelButton: string;
+  carriersLabelTitle: string;
+  carriersLabelBody: string;
+  carriersLabelConfirm: string;
+  carriersLabelToast: string;
+  carriersTrackButton: string;
+  carriersTrackToast: string;
+  carriersEventsTitle: string;
+  carriersEventsColMilestone: string;
+  carriersEventsColDescription: string;
+  carriersEventsColOccurredAt: string;
+  carriersEventsColNotifiedAt: string;
+  carriersNotified: string;
+  carriersNotNotified: string;
+  carriersNoTracking: string;
+  carriersErrCarrierInvalid: string;
+  carriersErrWireNotValidated: string;
+  carriersErrLifecycleConflict: string;
+  carriersErrRecipientMissing: string;
+  carriersEmptyTitle: string;
+  carriersEmptyDescription: string;
+  carriersNoInvoiceSelected: string;
 }
 
 const ar: Dictionary = {
@@ -17834,6 +18033,200 @@ const ar: Dictionary = {
   webhooksEmptyDescription: "أضف أول نقطة استلام لتلقي الأحداث الصادرة.",
   webhooksEventsGroupWorkflow: "مواضيع سير العمل",
   webhooksEventsGroupCdc: "أحداث مزامنة الكيانات",
+  // -- PHASE-056 (W-110): the payments & commerce boards (AR side).
+  paymentLinksTitle: "روابط الدفع",
+  paymentLinksSubtitle: "حوّل الفاتورة إلى رابط دفع مستضاف — كل رابط بسجلّه ودورة حياته، والتحصيل عبر الويب-هوكس يقيّد الإيصال مرة واحدة بالضبط.",
+  paymentLinksColLinkNo: "الرقم",
+  paymentLinksColInvoice: "الفاتورة",
+  paymentLinksColProvider: "المزوّد",
+  paymentLinksColAmount: "المبلغ",
+  paymentLinksColStatus: "الحالة",
+  paymentLinksColExpiresAt: "ينتهي في",
+  paymentLinksColLastDelivery: "آخر إرسال",
+  paymentLinksColCreatedAt: "أُنشئ في",
+  paymentLinksStatusIssued: "مُصدَر",
+  paymentLinksStatusPaid: "مدفوع",
+  paymentLinksStatusExpired: "منتهي",
+  paymentLinksStatusCancelled: "ملغى",
+  paymentLinksStatusRefunded: "مُسترد",
+  paymentLinksProviderMoyasar: "Moyasar",
+  paymentLinksProviderHyperpay: "HyperPay",
+  paymentLinksProviderTap: "Tap",
+  paymentLinksProviderPaytabs: "PayTabs",
+  paymentLinksIssueButton: "إصدار رابط",
+  paymentLinksIssueTitle: "إصدار رابط دفع لفاتورة",
+  paymentLinksFieldInvoice: "معرّف الفاتورة (UUID)",
+  paymentLinksFieldProvider: "مزوّد الدفع",
+  paymentLinksFieldDescription: "الوصف (EN)",
+  paymentLinksFieldDescriptionAr: "الوصف (AR)",
+  paymentLinksIssueConfirm: "إصدار الرابط",
+  paymentLinksIssueToast: "تم إصدار رابط الدفع",
+  paymentLinksCancelButton: "إلغاء الرابط",
+  paymentLinksCancelTitle: "إلغاء رابط الدفع",
+  paymentLinksCancelBody: "الإلغاء عمداً وبطابعه — لا يمكن التراجع، ولا يمكن للدافع فتح الرابط بعد الإلغاء.",
+  paymentLinksCancelConfirm: "تأكيد الإلغاء",
+  paymentLinksCancelToast: "تم إلغاء الرابط",
+  paymentLinksDeliverButton: "إرسال الرابط",
+  paymentLinksDeliverTitle: "إرسال رابط الدفع",
+  paymentLinksDeliverFieldChannel: "القناة",
+  paymentLinksDeliverFieldLocale: "لغة الرسالة",
+  paymentLinksDeliverFieldRecipient: "المستلم (اختياري)",
+  paymentLinksDeliverRecipientHint: "تُستخدم جهة اتصال العميل المسجّلة إن تُرك الحقل فارغاً.",
+  paymentLinksDeliverConfirm: "إرسال",
+  paymentLinksDeliverToast: "تم إرسال الرابط عبر القناة",
+  paymentLinksRefundButton: "استرداد",
+  paymentLinksRefundTitle: "طلب استرداد",
+  paymentLinksRefundFieldAmount: "المبلغ (اختياري)",
+  paymentLinksRefundAmountHint: "تُركه فارغاً يعني كامل المبلغ غير المسترد؛ الاسترداد الجزئي يُبقي الرابط مدفوعاً.",
+  paymentLinksRefundFieldReason: "السبب (اختياري)",
+  paymentLinksRefundConfirm: "تنفيذ الاسترداد",
+  paymentLinksRefundToast: "تم الاسترداد وقيد القيد العكسي",
+  paymentLinksCopyUrlButton: "نسخ رابط الدفع",
+  paymentLinksCopyDone: "تم النسخ",
+  paymentLinksRefundedOf: "مُسترد {0} من {1}",
+  paymentLinksErrInvoiceNotPostable: "الفاتورة ليست مرحّلة — الروابط تُصدَّر للفواتير المرحّلة فقط",
+  paymentLinksErrAlreadyIssued: "توجد صلة سارية لنفس الفاتورة والمزوّد",
+  paymentLinksErrStateInvalid: "الحالة الحالية لا تسمح بهذا الإجراء",
+  paymentLinksErrProviderUnknown: "مزوّد دفع غير معروف",
+  paymentLinksErrAmountInvalid: "مبلغ غير صالح — يجب أن يكون موجباً",
+  paymentLinksErrRecipientMissing: "لا توجد جهة اتصال مناسبة للعميل على هذه القناة",
+  paymentLinksErrRecipientInvalid: "شكل المستلم غير صالح لهذه القناة",
+  paymentLinksErrRefundStateInvalid: "الاسترداد متاح للروابط المدفوعة فقط",
+  paymentLinksErrRefundAmountInvalid: "مبلغ الاسترداد خارج النطاق المسموح",
+  paymentLinksErrRefundPaymentRefMissing: "معرّف الدفع لدى المزوّد غير مسجّل — لا يمكن تخمينه",
+  paymentLinksEmptyTitle: "لا روابط دفع بعد",
+  paymentLinksEmptyDescription: "أصدر أول رابط دفع لفاتورة مرحّلة.",
+  paymentEventsTitle: "سجل أحداث الدفع",
+  paymentEventsSubtitle: "سجل استيعاب أحداث المزوّدين — كل ردّ ويب-هوك يُسجَّل بمعرّفه ويُكرَّر استيعابه بلا أثر (الحدث المكرر خامل).",
+  paymentEventsColProvider: "المزوّد",
+  paymentEventsColEventId: "معرّف الحدث",
+  paymentEventsColType: "النوع",
+  paymentEventsColStatus: "النتيجة",
+  paymentEventsColSignature: "التوقيع",
+  paymentEventsColProcessedAt: "عولج في",
+  paymentEventsColReceipt: "الإيصال",
+  paymentEventsColError: "التفصيل",
+  paymentEventsColCreatedAt: "وصل في",
+  paymentEventsStatusReceived: "واصل",
+  paymentEventsStatusProcessed: "معالَج",
+  paymentEventsStatusIgnored: "متجاهَل",
+  paymentEventsStatusRejected: "مرفوض",
+  paymentEventsSignatureValid: "صالح",
+  paymentEventsSignatureInvalid: "غير صالح",
+  paymentEventsViewPayload: "عرض الحِمل",
+  paymentEventsPayloadTitle: "حِمل الحدث",
+  paymentEventsClose: "إغلاق",
+  paymentEventsFilterLabel: "تصفية النتيجة",
+  paymentEventsFilterAll: "الكل",
+  paymentEventsLinkFilterLabel: "تصفية بمعرّف الرابط (UUID، اختياري)",
+  paymentEventsNoLink: "بدون رابط",
+  paymentEventsRefreshButton: "تحديث",
+  paymentEventsEmptyTitle: "لا أحداث دفع بعد",
+  paymentEventsEmptyDescription: "سيظهر هنا كل حدث يصل من مزوّدي الدفع.",
+  channelsTitle: "قنوات المتاجر",
+  channelsSubtitle: "اتصالات المتاجر عبر OAuth — سلة وزد وShopify وWooCommerce، مع حالة الاتصال الحقيقية كما تُسجَّل من آخر نداء.",
+  channelsColConnectionNo: "الرقم",
+  channelsColPlatform: "المنصة",
+  channelsColStore: "المتجر",
+  channelsColStatus: "الحالة",
+  channelsColTokenExpires: "تنتهي الرموز في",
+  channelsColLastCall: "آخر نداء",
+  channelsColLastError: "آخر خطأ",
+  channelsColLastSync: "آخر مزامنة",
+  channelsColCreatedAt: "أُنشئ في",
+  channelsStatusConnected: "متصل",
+  channelsStatusTokenExpired: "الرمز منتهٍ",
+  channelsStatusDisconnected: "مفصول",
+  channelsStatusError: "خطأ",
+  channelsPlatformSalla: "سلة",
+  channelsPlatformZid: "زد",
+  channelsPlatformShopify: "Shopify",
+  channelsPlatformWooCommerce: "WooCommerce",
+  channelsConnectButton: "ربط متجر",
+  channelsConnectTitle: "ربط متجر جديد",
+  channelsFieldPlatform: "المنصة",
+  channelsFieldStoreName: "اسم المتجر",
+  channelsFieldStoreUrl: "عنوان المتجر (https)",
+  channelsFieldAuthorizationCode: "رمز التفويض",
+  channelsFieldRedirectUri: "عنوان إعادة التوجيه (اختياري)",
+  channelsFieldConsumerKey: "مفتاح المستهلك",
+  channelsFieldConsumerSecret: "سر المستهلك",
+  channelsFieldDescription: "الوصف (EN)",
+  channelsFieldDescriptionAr: "الوصف (AR)",
+  channelsConnectConfirm: "ربط",
+  channelsConnectToast: "تم ربط المتجر",
+  channelsAuthCodeHint: "سلة وزد وShopify تُربط عبر رمز التفويض من تطبيق المتجر.",
+  channelsConsumerHint: "WooCommerce يُربط بمفتاح المستهلك والسر المنشأين من إدارة المتجر.",
+  channelsRefreshButton: "تدوير الرموز",
+  channelsRefreshToast: "تم تدوير الرموز المختومة",
+  channelsHealthButton: "فحص الاتصال",
+  channelsHealthToast: "تم فحص الاتصال وسُجّلت النتيجة الحقيقية",
+  channelsDisconnectButton: "فصل",
+  channelsDisconnectTitle: "فصل المتجر",
+  channelsDisconnectBody: "الفصل عمداً وبطابعه — يبقى الاتصال بسجله، وتُوقف المزامنة.",
+  channelsDisconnectConfirm: "تأكيد الفصل",
+  channelsDisconnectToast: "تم فصل المتجر",
+  channelsCallOk: "نجح",
+  channelsCallFailed: "فشل",
+  channelsNeverExpires: "لا تنتهي",
+  channelsErrExchangeFailed: "فشل تبادل رمز التفويض مع المنصة",
+  channelsErrPlatformInvalid: "منصة غير مدعومة",
+  channelsErrStoreUrlInvalid: "عنوان المتجر غير صالح — يجب أن يكون https",
+  channelsErrLifecycleConflict: "حالة الاتصال الحالية لا تسمح بهذا الإجراء",
+  channelsErrRefreshUnsupported: "رموز هذه المنصة لا تُدوَّر — أعد الربط بدلاً من ذلك",
+  channelsEmptyTitle: "لا متاجر مربوطة بعد",
+  channelsEmptyDescription: "اربط أول متجر لبدء استيراد الطلبات.",
+  carriersTitle: "شركات الشحن",
+  carriersSubtitle: "عروض الأسعار وإنشاء الملصقات ومراحل التتبع على الفاتورة — أرامكس وسمسا وDHL.",
+  carriersColShipmentNo: "الرقم",
+  carriersColCarrier: "الناقل",
+  carriersColRate: "السعر",
+  carriersColService: "الخدمة",
+  carriersColWeight: "الوزن (غ)",
+  carriersColTracking: "رقم التتبع",
+  carriersColStatus: "الحالة",
+  carriersColCreatedAt: "أُنشئ في",
+  carriersStatusQuoted: "مُسعَّر",
+  carriersStatusLabelCreated: "أُنشئ الملصق",
+  carriersStatusInTransit: "قيد النقل",
+  carriersStatusDelivered: "تم التسليم",
+  carriersStatusFailed: "فشل",
+  carriersStatusCancelled: "ملغى",
+  carriersCarrierAramex: "Aramex",
+  carriersCarrierSmsa: "SMSA",
+  carriersCarrierDhl: "DHL",
+  carriersInvoiceLabel: "معرّف الفاتورة (UUID) — سجل شحناتها",
+  carriersLoadButton: "تحميل الشحنات",
+  carriersQuoteButton: "طلب تسعير",
+  carriersQuoteTitle: "طلب تسعير شحنة",
+  carriersFieldInvoice: "معرّف الفاتورة (UUID)",
+  carriersFieldCarrier: "الناقل",
+  carriersFieldWeight: "الوزن بالغرام",
+  carriersFieldDestination: "بلد الوجهة (حرفان، اختياري)",
+  carriersQuoteConfirm: "تسعير",
+  carriersQuoteToast: "تم التسعير وسُجّلت الشحنة",
+  carriersLabelButton: "إنشاء الملصق",
+  carriersLabelTitle: "إنشاء ملصق الشحنة",
+  carriersLabelBody: "تُنشئ الملصق لدى الناقل ويُسجَّل رقم التتبع — لا يمكن التراجع.",
+  carriersLabelConfirm: "إنشاء الملصق",
+  carriersLabelToast: "تم إنشاء الملصق",
+  carriersTrackButton: "تحديث التتبع",
+  carriersTrackToast: "تم تحديث مراحل التتبع",
+  carriersEventsTitle: "مراحل التتبع",
+  carriersEventsColMilestone: "المرحلة",
+  carriersEventsColDescription: "الوصف",
+  carriersEventsColOccurredAt: "حدثت في",
+  carriersEventsColNotifiedAt: "أُخطر العميل في",
+  carriersNotified: "أُخطر",
+  carriersNotNotified: "لم يُخطر",
+  carriersNoTracking: "بلا رقم بعد",
+  carriersErrCarrierInvalid: "ناقل غير مدعوم",
+  carriersErrWireNotValidated: "استجابة الناقل لم تُتحقق من الصحة — لا تسعير مُفبرك",
+  carriersErrLifecycleConflict: "حالة الشحنة الحالية لا تسمح بهذا الإجراء",
+  carriersErrRecipientMissing: "لا توجد جهة اتصال مناسبة لإخطار العميل على هذه القناة",
+  carriersEmptyTitle: "لا شحنات",
+  carriersEmptyDescription: "اطلب تسعيراً لفاتورة لبدء أول شحنة.",
+  carriersNoInvoiceSelected: "أدخل معرّف فاتورة لعرض شحناتها وتسعيرها.",
 };
 
 const en: Dictionary = {
@@ -26757,6 +27150,200 @@ const en: Dictionary = {
   webhooksEmptyDescription: "Add the first endpoint to receive outbound events.",
   webhooksEventsGroupWorkflow: "Workflow topics",
   webhooksEventsGroupCdc: "CDC entity events",
+  // -- PHASE-056 (W-110): the payments & commerce boards (EN side).
+  paymentLinksTitle: "Payment links",
+  paymentLinksSubtitle: "Turn an invoice into a secure hosted link — every link with its own register row and lifecycle; webhook reconciliation posts the receipt exactly once.",
+  paymentLinksColLinkNo: "Number",
+  paymentLinksColInvoice: "Invoice",
+  paymentLinksColProvider: "Provider",
+  paymentLinksColAmount: "Amount",
+  paymentLinksColStatus: "Status",
+  paymentLinksColExpiresAt: "Expires at",
+  paymentLinksColLastDelivery: "Last delivery",
+  paymentLinksColCreatedAt: "Created at",
+  paymentLinksStatusIssued: "Issued",
+  paymentLinksStatusPaid: "Paid",
+  paymentLinksStatusExpired: "Expired",
+  paymentLinksStatusCancelled: "Cancelled",
+  paymentLinksStatusRefunded: "Refunded",
+  paymentLinksProviderMoyasar: "Moyasar",
+  paymentLinksProviderHyperpay: "HyperPay",
+  paymentLinksProviderTap: "Tap",
+  paymentLinksProviderPaytabs: "PayTabs",
+  paymentLinksIssueButton: "Issue link",
+  paymentLinksIssueTitle: "Issue a payment link for an invoice",
+  paymentLinksFieldInvoice: "Invoice id (UUID)",
+  paymentLinksFieldProvider: "Payment provider",
+  paymentLinksFieldDescription: "Description (EN)",
+  paymentLinksFieldDescriptionAr: "Description (AR)",
+  paymentLinksIssueConfirm: "Issue the link",
+  paymentLinksIssueToast: "The payment link is issued",
+  paymentLinksCancelButton: "Cancel link",
+  paymentLinksCancelTitle: "Cancel the payment link",
+  paymentLinksCancelBody: "The cancellation is a deliberate act — it cannot be undone, and the payer can no longer open the link.",
+  paymentLinksCancelConfirm: "Confirm the cancellation",
+  paymentLinksCancelToast: "The link is cancelled",
+  paymentLinksDeliverButton: "Deliver link",
+  paymentLinksDeliverTitle: "Deliver the payment link",
+  paymentLinksDeliverFieldChannel: "Channel",
+  paymentLinksDeliverFieldLocale: "Message locale",
+  paymentLinksDeliverFieldRecipient: "Recipient (optional)",
+  paymentLinksDeliverRecipientHint: "The customer's registered contact is used when the field is left empty.",
+  paymentLinksDeliverConfirm: "Deliver",
+  paymentLinksDeliverToast: "The link is delivered through the channel",
+  paymentLinksRefundButton: "Refund",
+  paymentLinksRefundTitle: "Request a refund",
+  paymentLinksRefundFieldAmount: "Amount (optional)",
+  paymentLinksRefundAmountHint: "Empty means the full unrefunded remainder; a partial refund keeps the link paid.",
+  paymentLinksRefundFieldReason: "Reason (optional)",
+  paymentLinksRefundConfirm: "Execute the refund",
+  paymentLinksRefundToast: "The refund is executed with the reversal journal",
+  paymentLinksCopyUrlButton: "Copy the payer URL",
+  paymentLinksCopyDone: "Copied",
+  paymentLinksRefundedOf: "{0} of {1} refunded",
+  paymentLinksErrInvoiceNotPostable: "The invoice is not posted — links are issued for posted invoices only",
+  paymentLinksErrAlreadyIssued: "A live link already stands for this invoice and provider",
+  paymentLinksErrStateInvalid: "The current state does not allow this action",
+  paymentLinksErrProviderUnknown: "Unknown payment provider",
+  paymentLinksErrAmountInvalid: "Invalid amount — it must be strictly positive",
+  paymentLinksErrRecipientMissing: "The customer has no suitable contact on this channel",
+  paymentLinksErrRecipientInvalid: "The recipient's shape is invalid for this channel",
+  paymentLinksErrRefundStateInvalid: "Refunds are available for paid links only",
+  paymentLinksErrRefundAmountInvalid: "The refund amount is outside the allowed range",
+  paymentLinksErrRefundPaymentRefMissing: "The provider's payment ref is not recorded — it is never guessed",
+  paymentLinksEmptyTitle: "No payment links yet",
+  paymentLinksEmptyDescription: "Issue the first payment link for a posted invoice.",
+  paymentEventsTitle: "Payment events",
+  paymentEventsSubtitle: "The provider-event ingestion ledger — every webhook response is recorded by its id and re-ingestion is inert (a duplicated event is a no-op).",
+  paymentEventsColProvider: "Provider",
+  paymentEventsColEventId: "Event id",
+  paymentEventsColType: "Type",
+  paymentEventsColStatus: "Outcome",
+  paymentEventsColSignature: "Signature",
+  paymentEventsColProcessedAt: "Processed at",
+  paymentEventsColReceipt: "Receipt",
+  paymentEventsColError: "Detail",
+  paymentEventsColCreatedAt: "Arrived at",
+  paymentEventsStatusReceived: "Arrived",
+  paymentEventsStatusProcessed: "Processed",
+  paymentEventsStatusIgnored: "Ignored",
+  paymentEventsStatusRejected: "Rejected",
+  paymentEventsSignatureValid: "Valid",
+  paymentEventsSignatureInvalid: "Invalid",
+  paymentEventsViewPayload: "View payload",
+  paymentEventsPayloadTitle: "The event payload",
+  paymentEventsClose: "Close",
+  paymentEventsFilterLabel: "Filter by outcome",
+  paymentEventsFilterAll: "All",
+  paymentEventsLinkFilterLabel: "Filter by link id (UUID, optional)",
+  paymentEventsNoLink: "No link",
+  paymentEventsRefreshButton: "Refresh",
+  paymentEventsEmptyTitle: "No payment events yet",
+  paymentEventsEmptyDescription: "Every event that arrives from the payment providers will appear here.",
+  channelsTitle: "Store channels",
+  channelsSubtitle: "Store connections over OAuth — Salla, Zid, Shopify, and WooCommerce, with the honest health state as recorded by the last call.",
+  channelsColConnectionNo: "Number",
+  channelsColPlatform: "Platform",
+  channelsColStore: "Store",
+  channelsColStatus: "Status",
+  channelsColTokenExpires: "Tokens expire at",
+  channelsColLastCall: "Last call",
+  channelsColLastError: "Last error",
+  channelsColLastSync: "Last sync",
+  channelsColCreatedAt: "Created at",
+  channelsStatusConnected: "Connected",
+  channelsStatusTokenExpired: "Token expired",
+  channelsStatusDisconnected: "Disconnected",
+  channelsStatusError: "Error",
+  channelsPlatformSalla: "Salla",
+  channelsPlatformZid: "Zid",
+  channelsPlatformShopify: "Shopify",
+  channelsPlatformWooCommerce: "WooCommerce",
+  channelsConnectButton: "Connect store",
+  channelsConnectTitle: "Connect a new store",
+  channelsFieldPlatform: "Platform",
+  channelsFieldStoreName: "Store name",
+  channelsFieldStoreUrl: "Store URL (https)",
+  channelsFieldAuthorizationCode: "Authorization code",
+  channelsFieldRedirectUri: "Redirect URI (optional)",
+  channelsFieldConsumerKey: "Consumer key",
+  channelsFieldConsumerSecret: "Consumer secret",
+  channelsFieldDescription: "Description (EN)",
+  channelsFieldDescriptionAr: "Description (AR)",
+  channelsConnectConfirm: "Connect",
+  channelsConnectToast: "The store is connected",
+  channelsAuthCodeHint: "Salla, Zid, and Shopify connect through the authorization code of the store app.",
+  channelsConsumerHint: "WooCommerce connects through the admin-created consumer key and secret.",
+  channelsRefreshButton: "Rotate tokens",
+  channelsRefreshToast: "The sealed tokens are rotated",
+  channelsHealthButton: "Health check",
+  channelsHealthToast: "The health check ran and recorded the real outcome",
+  channelsDisconnectButton: "Disconnect",
+  channelsDisconnectTitle: "Disconnect the store",
+  channelsDisconnectBody: "The disconnection is a deliberate act — the connection keeps its register row, and syncing stops.",
+  channelsDisconnectConfirm: "Confirm the disconnection",
+  channelsDisconnectToast: "The store is disconnected",
+  channelsCallOk: "OK",
+  channelsCallFailed: "Failed",
+  channelsNeverExpires: "Never expires",
+  channelsErrExchangeFailed: "The authorization-code exchange with the platform failed",
+  channelsErrPlatformInvalid: "Unsupported platform",
+  channelsErrStoreUrlInvalid: "Invalid store URL — it must be https",
+  channelsErrLifecycleConflict: "The current connection state does not allow this action",
+  channelsErrRefreshUnsupported: "This platform's tokens do not rotate — re-connect instead",
+  channelsEmptyTitle: "No stores connected yet",
+  channelsEmptyDescription: "Connect the first store to start importing orders.",
+  carriersTitle: "Carriers",
+  carriersSubtitle: "Rate quotes, label generation, and tracking milestones on the invoice — Aramex, SMSA, and DHL.",
+  carriersColShipmentNo: "Number",
+  carriersColCarrier: "Carrier",
+  carriersColRate: "Rate",
+  carriersColService: "Service",
+  carriersColWeight: "Weight (g)",
+  carriersColTracking: "Tracking number",
+  carriersColStatus: "Status",
+  carriersColCreatedAt: "Created at",
+  carriersStatusQuoted: "Quoted",
+  carriersStatusLabelCreated: "Label created",
+  carriersStatusInTransit: "In transit",
+  carriersStatusDelivered: "Delivered",
+  carriersStatusFailed: "Failed",
+  carriersStatusCancelled: "Cancelled",
+  carriersCarrierAramex: "Aramex",
+  carriersCarrierSmsa: "SMSA",
+  carriersCarrierDhl: "DHL",
+  carriersInvoiceLabel: "Invoice id (UUID) — its shipment register",
+  carriersLoadButton: "Load shipments",
+  carriersQuoteButton: "Request a quote",
+  carriersQuoteTitle: "Request a shipment quote",
+  carriersFieldInvoice: "Invoice id (UUID)",
+  carriersFieldCarrier: "Carrier",
+  carriersFieldWeight: "Weight in grams",
+  carriersFieldDestination: "Destination country (two letters, optional)",
+  carriersQuoteConfirm: "Quote",
+  carriersQuoteToast: "The quote is recorded and the shipment registered",
+  carriersLabelButton: "Create label",
+  carriersLabelTitle: "Create the shipment label",
+  carriersLabelBody: "The label is created at the carrier and the tracking number is recorded — it cannot be undone.",
+  carriersLabelConfirm: "Create the label",
+  carriersLabelToast: "The label is created",
+  carriersTrackButton: "Refresh tracking",
+  carriersTrackToast: "The tracking milestones are updated",
+  carriersEventsTitle: "Tracking milestones",
+  carriersEventsColMilestone: "Milestone",
+  carriersEventsColDescription: "Description",
+  carriersEventsColOccurredAt: "Occurred at",
+  carriersEventsColNotifiedAt: "Customer notified at",
+  carriersNotified: "Notified",
+  carriersNotNotified: "Not notified",
+  carriersNoTracking: "No number yet",
+  carriersErrCarrierInvalid: "Unsupported carrier",
+  carriersErrWireNotValidated: "The carrier's response failed validation — no fabricated rates",
+  carriersErrLifecycleConflict: "The current shipment state does not allow this action",
+  carriersErrRecipientMissing: "The customer has no suitable contact to notify on this channel",
+  carriersEmptyTitle: "No shipments",
+  carriersEmptyDescription: "Request a quote for an invoice to start the first shipment.",
+  carriersNoInvoiceSelected: "Enter an invoice id to view and quote its shipments.",
 };
 
 const dictionaries: Record<Locale, Dictionary> = { ar, en };

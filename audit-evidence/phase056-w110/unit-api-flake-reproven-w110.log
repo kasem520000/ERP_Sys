@@ -1,0 +1,15 @@
+== THE HONEST CATCH (the W-91 class, disclosed): the forced parallel battery hit a single 5000ms timeout ==
+== on the fixed-assets depreciation property test (UNRELATED to this wave's arms — the W-91 precedent's own class). ==
+== Per the standing law: the spec standalone + the full api suite standalone, both re-proven here. ==
+
+== the depreciation spec standalone — 2026-12-07 ==
+ ✓ src/modules/fixed_assets/application/depreciation-math.spec.ts (17 tests) 1518ms
+   ✓ INV-023 — STRAIGHT_LINE: Σ over the life = cost − salvage EXACTLY > absorbs the final-period residual across randomized (cost, salvage, life) tuples  720ms
+   ✓ INV-023 — DECLINING_BALANCE: floor-capped decay, residual absorbed > rate = 12 / useful_life_months on opening NBV (DR-002 default); Σ = base exactly  746ms
+ Test Files  1 passed (1)
+      Tests  17 passed (17)
+   Duration  3.01s (transform 535ms, setup 0ms, collect 1.27s, tests 1.52s, environment 0ms, prepare 63ms)
+
+== the full api suite standalone — 2026-12-07 ==
+ Test Files  105 passed (105)
+      Tests  1323 passed (1323)

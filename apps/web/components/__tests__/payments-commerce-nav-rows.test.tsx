@@ -1,0 +1,105 @@
+/**
+ * PHASE-056 (W-110 — T-15, D-15) THE PAYMENTS & COMMERCE INTEGRATIONS'
+ * NAVIGATION ROWS' registry tests (the api-platform-nav-rows pattern: the
+ * NAV_ITEMS contract is BINDING data — the sidebar, the command menu (⌘K)
+ * and the mobile tabs all consume it; these pins keep the four surfaces'
+ * rows exactly as the wave declared them, D-15's own letter):
+ *
+ * - THE DECLARED +4: treasury.payment_links · treasury.payment_webhooks
+ *   (the money-in pair — the 0169-seeded flag billing.payment_links and
+ *   the matrix row billing.payment_links.manage, the 0142 finance-plane
+ *   class) · settings.integrations_channels · settings.integrations_carriers
+ *   (the integration-admin pair — the 0169-seeded flags integrations.commerce
+ *   / integrations.carriers and the matrix rows integrations.channels.manage
+ *   / integrations.carriers.manage, owner-only per the 0158 class).
+ * - THE ORDER SLOTS: the treasury pair after treasury.vaults (115/116 —
+ *   the group's money-in tail); the settings pair after billing.home
+ *   (131/132 — the 055 api-platform succession).
+ * - BOTH LABEL SIDES present (real Arabic on the ar side — Arabic-first).
+ * - NAV_ITEMS 147 → 151 exactly.
+ */
+import { describe, expect, it } from "vitest";
+
+import { NAV_ITEMS } from "@erp/contracts";
+
+function rowByRoute(route: string) {
+  return NAV_ITEMS.find((item) => item.route === route);
+}
+
+describe("PHASE-056 W-110 — the payments & commerce integrations' navigation rows (NAV_ITEMS)", () => {
+  it("(a) the declared +4 carry the exact ids, routes, feature keys and permissions", () => {
+    expect(rowByRoute("/billing/payment-links")).toMatchObject({
+      id: "treasury.payment_links",
+      parentGroup: "treasury",
+      featureKey: "billing.payment_links",
+      permission: "billing.payment_links.manage",
+      route: "/billing/payment-links",
+      archetype: "list-search",
+      icon: "link",
+    });
+    expect(rowByRoute("/billing/payment-webhooks")).toMatchObject({
+      id: "treasury.payment_webhooks",
+      parentGroup: "treasury",
+      featureKey: "billing.payment_links",
+      permission: "billing.payment_links.manage",
+      route: "/billing/payment-webhooks",
+      archetype: "list-search",
+      icon: "inbox",
+    });
+    expect(rowByRoute("/integrations/channels")).toMatchObject({
+      id: "settings.integrations_channels",
+      parentGroup: "settings",
+      featureKey: "integrations.commerce",
+      permission: "integrations.channels.manage",
+      route: "/integrations/channels",
+      archetype: "settings",
+      icon: "share",
+    });
+    expect(rowByRoute("/integrations/carriers")).toMatchObject({
+      id: "settings.integrations_carriers",
+      parentGroup: "settings",
+      featureKey: "integrations.carriers",
+      permission: "integrations.carriers.manage",
+      route: "/integrations/carriers",
+      archetype: "settings",
+      icon: "truck",
+    });
+  });
+
+  it("(b) the order slots: the treasury pair after vaults (115/116), the settings pair after billing.home (131/132)", () => {
+    const vaults = NAV_ITEMS.find((item) => item.id === "treasury.vaults");
+    const paymentLinks = rowByRoute("/billing/payment-links");
+    const paymentWebhooks = rowByRoute("/billing/payment-webhooks");
+    expect(vaults?.order).toBe(110);
+    expect(paymentLinks?.order).toBe(115);
+    expect(paymentWebhooks?.order).toBe(116);
+    const billingHome = NAV_ITEMS.find((item) => item.id === "billing.home");
+    const channels = rowByRoute("/integrations/channels");
+    const carriers = rowByRoute("/integrations/carriers");
+    expect(billingHome?.order).toBe(130);
+    expect(channels?.order).toBe(131);
+    expect(carriers?.order).toBe(132);
+  });
+
+  it("(c) both label sides present (real Arabic on the ar side — Arabic-first)", () => {
+    expect(rowByRoute("/billing/payment-links")?.label.ar).toBe("روابط الدفع");
+    expect(rowByRoute("/billing/payment-links")?.label.en).toBe("Payment links");
+    expect(rowByRoute("/billing/payment-webhooks")?.label.ar).toBe("سجل أحداث الدفع");
+    expect(rowByRoute("/billing/payment-webhooks")?.label.en).toBe("Payment events");
+    expect(rowByRoute("/integrations/channels")?.label.ar).toBe("قنوات المتاجر");
+    expect(rowByRoute("/integrations/channels")?.label.en).toBe("Store channels");
+    expect(rowByRoute("/integrations/carriers")?.label.ar).toBe("شركات الشحن");
+    expect(rowByRoute("/integrations/carriers")?.label.en).toBe("Carriers");
+  });
+
+  it("(d) the branchScoped floor holds (the integrations' admin planes are never branch-scoped)", () => {
+    expect(rowByRoute("/billing/payment-links")?.branchScoped).toBe(false);
+    expect(rowByRoute("/billing/payment-webhooks")?.branchScoped).toBe(false);
+    expect(rowByRoute("/integrations/channels")?.branchScoped).toBe(false);
+    expect(rowByRoute("/integrations/carriers")?.branchScoped).toBe(false);
+  });
+
+  it("(e) the registry count: NAV_ITEMS 147 → 151 exactly (D-15's own letter)", () => {
+    expect(NAV_ITEMS).toHaveLength(151);
+  });
+});

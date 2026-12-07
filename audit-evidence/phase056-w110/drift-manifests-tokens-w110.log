@@ -1,0 +1,13 @@
+== permissions drift — 2026-12-07 ==
+
+[permissions-drift] OK — matrix 410 keys, seed 410 keys
+
+== manifests — 2026-12-07 ==
+
+OK — 13 manifest(s) valid against §3; ids unique; versions semver; required_feature_keys non-empty.
+
+== tokens + contrast — 2026-12-07 ==
+== mobile token derivations: 50/50 ==
+canonical ⊆ mobile on every token family; RN adaptations derive from the canonical values.
+
+all §16 pairs pass the AA floor.

@@ -9619,3 +9619,152 @@ export interface WebhookResendResult {
   resent: string;
   seq: number;
 }
+
+// -- PHASE-056 (W-110 — T-15, D-15, dated 2026-12-06): the payments &
+// commerce integrations' four web surfaces — the payment-links board, the
+// payment webhook console (the provider-events ledger), the commerce
+// channels board, and the carriers board. The register rows render
+// VERBATIM (the DATA-SLOT law); the credential columns NEVER render (the
+// 64-hex link token + the sealed token triple stay server-side — the 055
+// sealed-triple law's own class; the payer URL is built server-side as
+// the shareable face).
+
+/** GET /billing/payment-links — the link register row (the credential
+ * column stripped at the controller; payerUrl is the server-built
+ * shareable face of the 64-hex token). */
+export interface PaymentLinkView {
+  id: string;
+  linkNo: string;
+  invoiceId: string;
+  providerId: "moyasar" | "hyperpay" | "tap" | "paytabs";
+  providerRef: string;
+  url: string;
+  payerUrl: string;
+  amount: string;
+  currencyCode: string;
+  status: "ISSUED" | "PAID" | "EXPIRED" | "CANCELLED" | "REFUNDED";
+  expiresAt: string;
+  paidAt: string | null;
+  cancelledAt: string | null;
+  cancelledBy: string | null;
+  providerPaymentRef: string | null;
+  refundedAt: string | null;
+  refundedAmount: string;
+  lastDeliveryChannel: "EMAIL" | "WHATSAPP" | "SMS" | null;
+  description: string | null;
+  descriptionAr: string | null;
+  createdAt: string;
+  createdBy: string | null;
+}
+
+/** POST /billing/payment-links/:id/deliver — the outbox evidence row (the
+ * outbox enqueue IS the delivery evidence — the 041 channels' own law). */
+export interface PaymentLinkDeliverResult {
+  link: PaymentLinkView;
+  recipient: string;
+  outboundId: string;
+}
+
+/** POST /billing/payment-links/:id/refund — the refund outcome (the
+ * provider ref + the reversal journal's own join + the link's reflection). */
+export interface PaymentRefundOutcome {
+  refundId: string;
+  refundRef: string;
+  journalEntryId: string;
+  refundedAmount: string;
+  cumulativeRefunded: string;
+  linkStatus: "PAID" | "REFUNDED";
+}
+
+/** GET /billing/payment-webhook-events — the provider-events ledger row
+ * (the W-101 ingestion register, the console's own plane — the payload is
+ * the provider's own recorded bytes, rendered VERBATIM in the viewer). */
+export interface PaymentProviderEventRow {
+  id: string;
+  providerId: string;
+  providerEventId: string;
+  linkId: string | null;
+  eventType: string;
+  payload: Record<string, unknown>;
+  signatureValid: boolean;
+  status: "RECEIVED" | "PROCESSED" | "IGNORED" | "REJECTED";
+  processedAt: string | null;
+  receiptId: string | null;
+  errorDetail: string | null;
+  createdAt: string;
+}
+
+/** GET /integrations/channels — the commerce connection register row (the
+ * sealed token triple stripped at the controller — the state-only display
+ * law: tokenExpiresAt/tokenRotatedAt alone are the display state; the
+ * health columns render VERBATIM — lastCallOk/lastCallAt/lastError, never
+ * a fabricated healthy face). */
+export interface CommerceChannelView {
+  id: string;
+  connectionNo: string;
+  platform: "salla" | "zid" | "shopify" | "woocommerce";
+  storeName: string;
+  storeUrl: string | null;
+  grantedScopes: readonly string[] | null;
+  tokenExpiresAt: string | null;
+  tokenRotatedAt: string | null;
+  status: "CONNECTED" | "TOKEN_EXPIRED" | "DISCONNECTED" | "ERROR";
+  disconnectedAt: string | null;
+  disconnectedBy: string | null;
+  lastCallOk: boolean;
+  lastCallAt: string | null;
+  lastError: string | null;
+  lastSyncAt: string | null;
+  description: string | null;
+  descriptionAr: string | null;
+  createdAt: string;
+  createdBy: string | null;
+}
+
+/** The carrier shipment's milestone event (the append-only ledger row —
+ * the tracking history is append-once evidence, notifiedAt carries the
+ * 041-channel notification's own evidence). */
+export interface CarrierShipmentEventRow {
+  id: string;
+  shipmentId: string;
+  milestone: string;
+  description: string;
+  occurredAt: string;
+  raw: Record<string, unknown>;
+  notifiedAt: string | null;
+  createdAt: string;
+}
+
+/** GET /integrations/carriers/shipments?invoiceId= — the shipment register
+ * row (the quote preserved VERBATIM — the carrier API's own response
+ * bytes; the DATA-SLOT law). */
+export interface CarrierShipmentView {
+  id: string;
+  shipmentNo: string;
+  carrier: "aramex" | "smsa" | "dhl";
+  invoiceId: string;
+  rateQuote: Record<string, unknown>;
+  rateAmount: string;
+  rateCurrency: string;
+  serviceName: string;
+  weightGrams: number;
+  destinationCountry: string | null;
+  trackingNumber: string | null;
+  labelUri: string | null;
+  status: "QUOTED" | "LABEL_CREATED" | "IN_TRANSIT" | "DELIVERED" | "FAILED" | "CANCELLED";
+  deliveredAt: string | null;
+  description: string | null;
+  descriptionAr: string | null;
+  createdAt: string;
+  events: readonly CarrierShipmentEventRow[];
+}
+
+/** POST /integrations/carriers/shipments/:id/track — the tracking sweep's
+ * own outcome (the new milestones joined + the 041-channel notifications'
+ * own count; the board re-fetches the per-invoice register for the
+ * events view — the sweep's own row carries no events array). */
+export interface CarrierTrackResult {
+  shipment: Omit<CarrierShipmentView, "events">;
+  newEvents: number;
+  notified: number;
+}

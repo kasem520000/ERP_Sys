@@ -19,6 +19,13 @@
  * seeded key, owner-only per the 0158 integration-admin class) and
  * feature-gated (integrations.commerce — the 0169 seeded flag,
  * business+enterprise); POSTs ride the global Idempotency-Key guard.
+ *
+ * PHASE-056 (W-110 — T-15, D-15): the register rows render through
+ * renderConnection — the SEALED TOKEN TRIPLE never leaves the server (the
+ * 055 renderEndpoint precedent, the state-only display law: tokenExpiresAt /
+ * tokenRotatedAt alone are the display state; the ciphertext/iv/tag columns
+ * stay server-side at every response, W-104's sealed-at-rest law's own
+ * read face).
  */
 import { Body, Controller, Get, HttpCode, HttpStatus, Inject, Param, Post, Query, Req } from "@nestjs/common";
 import type { Request } from "express";
@@ -30,6 +37,7 @@ import { RequirePermissions } from "../../../infra/auth/require-permissions.deco
 import { RequireFeature } from "../../../infra/auth/require-feature.decorator";
 import { envelope } from "../../../infra/http/envelope";
 import { CommerceConnectionsService } from "../application/commerce-connections";
+import { type CommerceConnectionRow } from "../infrastructure/commerce-connections.store";
 
 function requireIdentity(request: Request): SessionContext {
   const identity = identityOf(request);
@@ -72,6 +80,33 @@ const listQuerySchema = z.object({
 
 const emptySchema = z.object({});
 
+/** The register row the board renders — the sealed token triple NEVER
+ * leaves the server (the state-only display law, the 055 renderEndpoint
+ * precedent). */
+function renderConnection(row: CommerceConnectionRow): Record<string, unknown> {
+  return {
+    id: row.id,
+    connectionNo: row.connectionNo,
+    platform: row.platform,
+    storeName: row.storeName,
+    storeUrl: row.storeUrl,
+    grantedScopes: row.grantedScopes,
+    tokenExpiresAt: row.tokenExpiresAt,
+    tokenRotatedAt: row.tokenRotatedAt,
+    status: row.status,
+    disconnectedAt: row.disconnectedAt,
+    disconnectedBy: row.disconnectedBy,
+    lastCallOk: row.lastCallOk,
+    lastCallAt: row.lastCallAt,
+    lastError: row.lastError,
+    lastSyncAt: row.lastSyncAt,
+    description: row.description,
+    descriptionAr: row.descriptionAr,
+    createdAt: row.createdAt,
+    createdBy: row.createdBy,
+  };
+}
+
 @Controller("/api/v1/integrations")
 export class CommerceConnectionsController {
   constructor(
@@ -97,14 +132,14 @@ export class CommerceConnectionsController {
         description: input.description ?? null,
         descriptionAr: input.descriptionAr ?? null,
         actorId: identity.userId,
-      }),
+      }).then(renderConnection),
     );
   }
 
   @Get("channels")
   @RequireFeature("integrations.commerce")
   @RequirePermissions("integrations.channels.manage")
-  list(
+  async list(
     @Req() request: Request,
     @Query("platform") platform?: string,
     @Query("status") status?: string,
@@ -117,11 +152,13 @@ export class CommerceConnectionsController {
       ...(limit === undefined || limit === "" ? {} : { limit }),
     });
     return envelope(
-      this.connections.list({
-        platform: input.platform,
-        status: input.status,
-        limit: input.limit ?? 200,
-      }),
+      (
+        await this.connections.list({
+          platform: input.platform,
+          status: input.status,
+          limit: input.limit ?? 200,
+        })
+      ).map(renderConnection),
     );
   }
 
@@ -130,7 +167,7 @@ export class CommerceConnectionsController {
   @RequirePermissions("integrations.channels.manage")
   async get(@Req() request: Request, @Param("id") id: string) {
     requireIdentity(request);
-    return envelope(await this.connections.getConnection(UUID.parse(id)));
+    return envelope(renderConnection(await this.connections.getConnection(UUID.parse(id))));
   }
 
   @Post("channels/:id/refresh")
@@ -141,7 +178,12 @@ export class CommerceConnectionsController {
     const identity = requireIdentity(request);
     emptySchema.parse(body ?? {});
     return envelope(
-      await this.connections.refreshTokens({ connectionId: UUID.parse(id), actorId: identity.userId }),
+      renderConnection(
+        await this.connections.refreshTokens({
+          connectionId: UUID.parse(id),
+          actorId: identity.userId,
+        }),
+      ),
     );
   }
 
@@ -153,7 +195,12 @@ export class CommerceConnectionsController {
     const identity = requireIdentity(request);
     emptySchema.parse(body ?? {});
     return envelope(
-      await this.connections.healthCheck({ connectionId: UUID.parse(id), actorId: identity.userId }),
+      renderConnection(
+        await this.connections.healthCheck({
+          connectionId: UUID.parse(id),
+          actorId: identity.userId,
+        }),
+      ),
     );
   }
 
@@ -165,7 +212,12 @@ export class CommerceConnectionsController {
     const identity = requireIdentity(request);
     emptySchema.parse(body ?? {});
     return envelope(
-      await this.connections.disconnect({ connectionId: UUID.parse(id), actorId: identity.userId }),
+      renderConnection(
+        await this.connections.disconnect({
+          connectionId: UUID.parse(id),
+          actorId: identity.userId,
+        }),
+      ),
     );
   }
 }

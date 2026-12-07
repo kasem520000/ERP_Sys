@@ -23,6 +23,13 @@
  *
  * The public payer-facing redirect (the hosted-checkout redirect — the
  * token IS the credential) lives in payment-redirect.controller.ts.
+ *
+ * PHASE-056 (W-110 — T-15, D-15): the register rows render through
+ * renderLink — the 64-hex link token NEVER leaves the server (the 055
+ * sealed-triple law's own class: the token IS the payer credential); the
+ * row carries the PAYER URL (built server-side from the configured base)
+ * + the provider's hosted URL — the two shareable faces the console's
+ * copy affordance needs, never the raw credential.
  */
 import { Body, Controller, Get, HttpCode, HttpStatus, Inject, Param, Post, Query, Req } from "@nestjs/common";
 import type { Request } from "express";
@@ -33,7 +40,12 @@ import { UnauthenticatedError } from "../../identity/api/identity";
 import { RequirePermissions } from "../../../infra/auth/require-permissions.decorator";
 import { RequireFeature } from "../../../infra/auth/require-feature.decorator";
 import { envelope } from "../../../infra/http/envelope";
-import { PaymentLinksService } from "../application/payment-links";
+import { env } from "../../../config/env";
+import {
+  PaymentLinksService,
+  paymentLinkUrl,
+} from "../application/payment-links";
+import type { PaymentLinkRow } from "../infrastructure/payment-links.store";
 
 function requireIdentity(request: Request): SessionContext {
   const identity = identityOf(request);
@@ -66,6 +78,37 @@ const deliverSchema = z.object({
   recipient: z.string().min(3).max(254).optional(),
 });
 
+/** The register row the board renders — the 64-hex link token NEVER leaves
+ * the server (the payer credential, the 055 sealed-triple law's own class);
+ * the payer URL (built server-side) + the provider's hosted URL are the
+ * two shareable faces. */
+function renderLink(row: PaymentLinkRow): Record<string, unknown> {
+  return {
+    id: row.id,
+    linkNo: row.linkNo,
+    invoiceId: row.invoiceId,
+    providerId: row.providerId,
+    providerRef: row.providerRef,
+    url: row.url,
+    payerUrl: paymentLinkUrl(env.PAYMENTS_LINKS_BASE_URL, row.linkToken),
+    amount: row.amount,
+    currencyCode: row.currencyCode,
+    status: row.status,
+    expiresAt: row.expiresAt,
+    paidAt: row.paidAt,
+    cancelledAt: row.cancelledAt,
+    cancelledBy: row.cancelledBy,
+    providerPaymentRef: row.providerPaymentRef,
+    refundedAt: row.refundedAt,
+    refundedAmount: row.refundedAmount,
+    lastDeliveryChannel: row.lastDeliveryChannel,
+    description: row.description,
+    descriptionAr: row.descriptionAr,
+    createdAt: row.createdAt,
+    createdBy: row.createdBy,
+  };
+}
+
 @Controller("/api/v1/billing")
 export class PaymentLinksController {
   constructor(
@@ -80,20 +123,22 @@ export class PaymentLinksController {
     const identity = requireIdentity(request);
     const input = createLinkSchema.parse(body);
     return envelope(
-      await this.links.createLink({
-        invoiceId: input.invoiceId,
-        providerId: input.providerId,
-        description: input.description ?? null,
-        descriptionAr: input.descriptionAr ?? null,
-        actorId: identity.userId,
-      }),
+      renderLink(
+        await this.links.createLink({
+          invoiceId: input.invoiceId,
+          providerId: input.providerId,
+          description: input.description ?? null,
+          descriptionAr: input.descriptionAr ?? null,
+          actorId: identity.userId,
+        }),
+      ),
     );
   }
 
   @Get("payment-links")
   @RequireFeature("billing.payment_links")
   @RequirePermissions("billing.payment_links.manage")
-  list(
+  async list(
     @Req() request: Request,
     @Query("invoiceId") invoiceId?: string,
     @Query("status") status?: string,
@@ -106,10 +151,12 @@ export class PaymentLinksController {
       ...(limit === undefined || limit === "" ? {} : { limit }),
     });
     return envelope(
-      this.links.listLinks({
-        ...input,
-        limit: input.limit ?? 200,
-      }),
+      (
+        await this.links.listLinks({
+          ...input,
+          limit: input.limit ?? 200,
+        })
+      ).map(renderLink),
     );
   }
 
@@ -118,7 +165,7 @@ export class PaymentLinksController {
   @RequirePermissions("billing.payment_links.manage")
   async get(@Req() request: Request, @Param("id") id: string) {
     requireIdentity(request);
-    return envelope(await this.links.getLink(UUID.parse(id)));
+    return envelope(renderLink(await this.links.getLink(UUID.parse(id))));
   }
 
   @Post("payment-links/:id/cancel")
@@ -127,7 +174,9 @@ export class PaymentLinksController {
   async cancel(@Req() request: Request, @Param("id") id: string, @Body() body: unknown) {
     const identity = requireIdentity(request);
     cancelSchema.parse(body ?? {});
-    return envelope(await this.links.cancelLink({ linkId: UUID.parse(id), actorId: identity.userId }));
+    return envelope(
+      renderLink(await this.links.cancelLink({ linkId: UUID.parse(id), actorId: identity.userId })),
+    );
   }
 
   @Post("payment-links/:id/deliver")
@@ -136,14 +185,17 @@ export class PaymentLinksController {
   async deliver(@Req() request: Request, @Param("id") id: string, @Body() body: unknown) {
     const identity = requireIdentity(request);
     const input = deliverSchema.parse(body);
-    return envelope(
-      await this.links.deliverLink({
-        linkId: UUID.parse(id),
-        channel: input.channel,
-        locale: input.locale,
-        recipient: input.recipient,
-        actorId: identity.userId,
-      }),
-    );
+    const delivered = await this.links.deliverLink({
+      linkId: UUID.parse(id),
+      channel: input.channel,
+      locale: input.locale,
+      recipient: input.recipient,
+      actorId: identity.userId,
+    });
+    return envelope({
+      link: renderLink(delivered.link),
+      recipient: delivered.recipient,
+      outboundId: delivered.outboundId,
+    });
   }
 }

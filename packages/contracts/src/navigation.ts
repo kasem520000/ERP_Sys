@@ -1677,6 +1677,41 @@ export const NAV_ITEMS: readonly NavItem[] = [
     archetype: "list-search",
     order: 110,
   },
+  // treasury group — PHASE-056 (W-110 — T-15, D-15, dated 2026-12-06): the
+  // payments family's money-in pair. The payment-links board is the
+  // hosted-checkout rail (the invoice → link → collection surface — the
+  // receipts family's own adjacency, the money-in rail the 056 objective
+  // names); the payment webhook console is the provider-events ledger's own
+  // face (the 055 delivery console pattern — the append-evidence register:
+  // the inbound events, the signature floors' own records, the posted
+  // receipt's own join). The feature keys are the 0169-seeded flags
+  // (billing.payment_links); the permissions are the 0169-seeded matrix rows
+  // (billing.payment_links.manage — owner + accountant per the 0142
+  // finance-plane class).
+  {
+    id: "treasury.payment_links",
+    parentGroup: "treasury",
+    label: { ar: "روابط الدفع", en: "Payment links" },
+    icon: "link",
+    route: "/billing/payment-links",
+    featureKey: "billing.payment_links",
+    permission: "billing.payment_links.manage",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 115,
+  },
+  {
+    id: "treasury.payment_webhooks",
+    parentGroup: "treasury",
+    label: { ar: "سجل أحداث الدفع", en: "Payment events" },
+    icon: "inbox",
+    route: "/billing/payment-webhooks",
+    featureKey: "billing.payment_links",
+    permission: "billing.payment_links.manage",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 116,
+  },
   // settings group — PHASE-009 tax surfaces (T15-UI): the tax engine's
   // admin screens. Permission-gated only (no featureKey — the tax engine is
   // core); the codes/registrations managers need their manage keys while the
@@ -1800,6 +1835,42 @@ export const NAV_ITEMS: readonly NavItem[] = [
     branchScoped: false,
     archetype: "dashboard",
     order: 130,
+  },
+  // settings group — PHASE-056 (W-110 — T-15, D-15, dated 2026-12-06): the
+  // integrations family's two admin boards (the 055 api-platform precedent:
+  // the integration-admin class's own consoles under settings). The
+  // channels board is the commerce connections register (the OAuth
+  // connect/refresh/disconnect + the honest health state —
+  // Salla/Zid/Shopify/WooCommerce); the carriers board is the shipment rail
+  // (the rate quotes, the label generation, the tracking milestones —
+  // Aramex/SMSA/DHL). The feature keys are the 0169-seeded flags
+  // (integrations.commerce / integrations.carriers); the permissions are
+  // the 0169-seeded matrix rows (integrations.channels.manage /
+  // integrations.carriers.manage — owner-only per the 0158
+  // integration-admin class).
+  {
+    id: "settings.integrations_channels",
+    parentGroup: "settings",
+    label: { ar: "قنوات المتاجر", en: "Store channels" },
+    icon: "share",
+    route: "/integrations/channels",
+    featureKey: "integrations.commerce",
+    permission: "integrations.channels.manage",
+    branchScoped: false,
+    archetype: "settings",
+    order: 131,
+  },
+  {
+    id: "settings.integrations_carriers",
+    parentGroup: "settings",
+    label: { ar: "شركات الشحن", en: "Carriers" },
+    icon: "truck",
+    route: "/integrations/carriers",
+    featureKey: "integrations.carriers",
+    permission: "integrations.carriers.manage",
+    branchScoped: false,
+    archetype: "settings",
+    order: 132,
   },
   // reports group — PHASE-013 (T-WEB): the report workspace (archetype §7)
   // over the report-contract registry — the catalog, run/poll surface, saved

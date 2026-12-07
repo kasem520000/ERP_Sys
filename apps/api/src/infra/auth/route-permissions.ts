@@ -7573,6 +7573,19 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/integrations/bank-feeds/:id",
     permission: "integrations.bank_feeds.manage",
   },
+  // PHASE-056 (W-110 — T-15, D-15, dated 2026-12-06): THE PAYMENT WEBHOOK
+  // CONSOLE's own read plane — the provider-events register (the 055
+  // delivery console pattern: the ledger rows render VERBATIM; the console
+  // is append-evidence — no re-fire, no edit, no delete). The permission is
+  // the links rail's own key (billing.payment_links.manage — the 0169
+  // seeded finance-plane class; the console is the rail's ledger face); the
+  // feature gate is billing.payment_links (the 0169 seeded flag).
+  // ROUTE_PERMISSIONS 1,427 → 1,428.
+  {
+    method: "GET",
+    path: "/api/v1/billing/payment-webhook-events",
+    permission: "billing.payment_links.manage",
+  },
 ];
 
 /**

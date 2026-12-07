@@ -1,0 +1,9 @@
+== docs:validate — 2026-12-07 ==
+PASS  8d. v3.2 residual-layer artifacts (Layer-3 file R-01..R-15 + directive + CR-49..52 + roadmap §6.5/548)
+
+35/35 checks passed.
+
+== id-ledger — 2026-12-07 ==
+
+[check-id-ledger] implemented: G 74 · INV 41 · BR 108 | reservations: 8 phases, 9 ids | phase docs scanned: 68 (95 claim ids, 2517 reference ids)
+[check-id-ledger] 0 errors, 0 warning(s) — OK

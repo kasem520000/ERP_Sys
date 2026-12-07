@@ -1,0 +1,40 @@
+== THE UNIT BATTERY 8/8 — 2026-12-07 ==
+
+== (1) THE FIRST FORCED PARALLEL RUN: 6/8 — the honest catch disclosed in full ==
+==     (the fixed-assets depreciation property test's 5000ms timeout under parallel ==
+==      load — the W-91 precedent's own class, UNRELATED to this wave's arms; the ==
+==      standalone + re-run re-proofs follow) ==
+Tasks:    6 successful, 8 total   [@erp/api#test failed: depreciation-math 1 flake]
+
+== (2) THE RE-RUN (forced parallel): 8/8 GREEN ==
+ Tasks:    8 successful, 8 total
+
+== (3) The per-workspace arithmetic (vitest run per package, all standalone GREEN) ==
+-- api --
+ Test Files  105 passed (105)
+      Tests  1323 passed (1323)
+-- web --
+ Test Files  77 passed (77)
+      Tests  428 passed (428)
+-- mobile --
+ Test Files  27 passed (27)
+      Tests  393 passed (393)
+-- desktop --
+ Test Files  16 passed (16)
+      Tests  274 passed (274)
+-- ui --
+ Test Files  3 passed (3)
+      Tests  43 passed (43)
+-- contracts --
+ Test Files  2 passed (2)
+      Tests  56 passed (56)
+-- domain-core --
+ Test Files  6 passed (6)
+      Tests  38 passed (38)
+-- sync-core --
+ Test Files  5 passed (5)
+      Tests  36 passed (36)
+
+TOTAL: 241 files · 2,591 tests (105+77+27+16+3+2+6+5 = 241 files; 1,323+428+393+274+43+56+38+36 = 2,591 tests)
+The W-109 standing was 236 files · 2,560 (web 72 · 397): the delta is EXACTLY the wave's +5 files · +31 tests.
+The flake's standalone re-proof lives in unit-api-flake-reproven-w110.log (17/17 in 1.52s + the full api suite 105·1,323 standalone GREEN).

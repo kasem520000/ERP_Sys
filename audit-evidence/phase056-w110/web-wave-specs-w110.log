@@ -1,0 +1,8 @@
+== THE W-110 WEB WAVE'S OWN SPECS (5 files · 31 arms) — 2026-12-07 ==
+ ✓ components/__tests__/payment-links-board.test.tsx (7 tests) 708ms
+ ✓ components/__tests__/carriers-board.test.tsx (7 tests) 708ms
+ ✓ components/__tests__/commerce-channels-board.test.tsx (6 tests) 663ms
+ ✓ components/__tests__/payment-webhook-console.test.tsx (6 tests) 551ms
+ ✓ components/__tests__/payments-commerce-nav-rows.test.tsx (5 tests) 5ms
+ Test Files  5 passed (5)
+      Tests  31 passed (31)

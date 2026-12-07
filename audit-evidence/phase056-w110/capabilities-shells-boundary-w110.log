@@ -1,0 +1,13 @@
+== capabilities + shells + boundary proofs — 2026-12-07 ==
+rows: PASS 25 · DEFERRED 3 · n/a 16 — cells: PASS 42 · DEFERRED 8 (annotated 0 + matrix-derived 8) · online-only 18 · — 108
+capabilities matrix and fixture agree: every implemented claim carries a gate, every ✓ row has a fixture row, every deferral is annotated.
+
+check:desktop-shell: PASS — shell sources structurally valid
+  (honest note: the Rust crate is compiled only by .github/workflows/desktop-release.yml)
+check:mobile-shell: PASS — mobile shell + screen surface structurally valid
+  (honest note: the expo toolchain is compiled only by .github/workflows/mobile-release.yml)
+
+PASS: ESLint exited 1 on the violating fixture (expected failure).
+      Boundary enforcement is active (DEPENDENCY_RULES.md §3).
+NEGATIVE-UI-RULES: all four rules fail their fixtures (proof complete)
+NEGATIVE-I18N: parity checker fails its drifting fixture (proof complete)

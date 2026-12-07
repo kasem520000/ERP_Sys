@@ -1,0 +1,22 @@
+== THE W-110 REGISTRY COUNTS — 2026-12-07 ==
+
+-- NAV_ITEMS (packages/contracts/src/navigation.ts) --
+NAV_ITEMS count: 151
+accounting 20
+home 5
+hr 14
+inventory 16
+manufacturing 13
+partners 3
+purchasing 16
+reports 3
+sales 10
+settings 26
+tax 10
+treasury 15
+
+-- The route registry (apps/api/src/infra/auth/route-permissions.ts) --
+ROUTE_PERMISSIONS: 1428
+SESSION_ROUTES: 31
+PUBLIC_ROUTES: 18
+the new route row: [{"method":"GET","path":"/api/v1/billing/payment-webhook-events","permission":"billing.payment_links.manage"}]

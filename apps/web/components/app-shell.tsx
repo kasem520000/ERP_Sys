@@ -353,6 +353,16 @@ const FALLBACK_CRUMBS: Record<string, { group?: keyof Dictionary; label: keyof D
   // only; the sidebar stays registry-driven).
   "settings/api-keys": { group: "navSettings", label: "apiKeysSettingsTitle" },
   "settings/webhooks": { group: "navSettings", label: "webhooksSettingsTitle" },
+  // -- PHASE-056 (W-110 — T-15, D-15): the payments & commerce integrations'
+  // four surfaces. The registry rows treasury.payment_links /
+  // treasury.payment_webhooks / settings.integrations_channels /
+  // settings.integrations_carriers (contracts NAV_ITEMS) drive the sidebar +
+  // ⌘K; these fallbacks cover nav-fetch failure (the support-sessions rule
+  // — crumbs only; the sidebar stays registry-driven).
+  "billing/payment-links": { group: "navTreasury", label: "paymentLinksTitle" },
+  "billing/payment-webhooks": { group: "navTreasury", label: "paymentEventsTitle" },
+  "integrations/channels": { group: "navSettings", label: "channelsTitle" },
+  "integrations/carriers": { group: "navSettings", label: "carriersTitle" },
 };
 
 /**

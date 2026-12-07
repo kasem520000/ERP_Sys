@@ -1,0 +1,7 @@
+== i18n parity (web) — 2026-12-07 ==
+== i18n key parity: ar=8629 keys, en=8629 keys ==
+ar/en catalogs at 100% key parity; no empty values.
+
+== i18n parity (mobile) — 2026-12-07 ==
+== mobile i18n parity: ar=371 keys, en=371 keys ==
+ar/en mobile catalogs at 100% key parity; no empty values.
