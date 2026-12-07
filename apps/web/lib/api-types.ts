@@ -9769,11 +9769,14 @@ export interface CarrierTrackResult {
   notified: number;
 }
 
-// -- PHASE-057 (W-122 — T-07, D-19, dated 2026-12-07): the BI & Analytics
-// builder surfaces -----------------------------------------------------------
+// -- PHASE-057 (W-122 — T-07, D-19; the W-123 drill typing repaired):
+// the BI & Analytics builder surfaces ----------------------------------------
 
 /** GET /analytics/datasets — the governed registry catalog read (the
- * dataset/dimension/measure/filter picker — the closed catalog, read-only). */
+ * dataset/dimension/measure/filter picker — the closed catalog, read-only).
+ * The drillRoute carries the registry's own structured declaration (the
+ * W-118 controller maps `{ route, param }` verbatim — the W-122 bare-string
+ * typing was the gap, repaired at W-123 with the drill-through's landing). */
 export interface AnalyticsDatasetView {
   id: string;
   title: { ar: string; en: string };
@@ -9786,7 +9789,7 @@ export interface AnalyticsDatasetView {
     dataType: string;
     hierarchyGroup: string | null;
     hierarchyLevel: number | null;
-    drillRoute: string | null;
+    drillRoute: { route: string; param: string } | null;
   }>;
   measures: ReadonlyArray<{ id: string; label: { ar: string; en: string } }>;
   filters: ReadonlyArray<{

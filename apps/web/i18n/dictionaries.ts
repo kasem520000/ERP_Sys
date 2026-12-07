@@ -9079,6 +9079,12 @@ export interface Dictionary {
   analyticsBuilderErrBudget: string;
   analyticsBuilderErrNameExists: string;
   analyticsBuilderRequiredHint: string;
+  analyticsPivotPathLabel: string;
+  analyticsPivotDrillDownLabel: string;
+  analyticsPivotDrillUpLabel: string;
+  analyticsPivotDrillThroughLabel: string;
+  analyticsPivotNeedShape: string;
+  analyticsPivotCellsLabel: string;
   channelsTitle: string;
   channelsSubtitle: string;
   channelsColConnectionNo: string;
@@ -18230,6 +18236,12 @@ const ar: Dictionary = {
   analyticsBuilderErrBudget: "تجاوز التقرير ميزانية التكلفة المعلنة للمجموعة — ضيّقوا المرشِّحات",
   analyticsBuilderErrNameExists: "اسم التقرير مستخدم بالفعل",
   analyticsBuilderRequiredHint: "حقول مطلوبة",
+  analyticsPivotPathLabel: "مسار التنقيب",
+  analyticsPivotDrillDownLabel: "تنقيب إلى المستوى الأدنى",
+  analyticsPivotDrillUpLabel: "رجوع مستوى",
+  analyticsPivotDrillThroughLabel: "فتح المستندات المصدر",
+  analyticsPivotNeedShape: "العرض المحوري يحتاج بُعدين ومقياساً واحداً على الأقل — عُرض الجدول المسطح بدلاً منه.",
+  analyticsPivotCellsLabel: "الخلايا",
   channelsTitle: "قنوات المتاجر",
   channelsSubtitle: "اتصالات المتاجر عبر OAuth — سلة وزد وShopify وWooCommerce، مع حالة الاتصال الحقيقية كما تُسجَّل من آخر نداء.",
   channelsColConnectionNo: "الرقم",
@@ -27398,6 +27410,12 @@ const en: Dictionary = {
   analyticsBuilderErrBudget: "The query exceeded the dataset's declared cost budget — narrow the filters",
   analyticsBuilderErrNameExists: "A report with this name already exists",
   analyticsBuilderRequiredHint: "Required fields",
+  analyticsPivotPathLabel: "Drill path",
+  analyticsPivotDrillDownLabel: "Drill down to the next level",
+  analyticsPivotDrillUpLabel: "Drill up one level",
+  analyticsPivotDrillThroughLabel: "Open the source documents",
+  analyticsPivotNeedShape: "The pivot needs at least two dimensions and one measure — the flat table rendered instead.",
+  analyticsPivotCellsLabel: "Cells",
   channelsTitle: "Store channels",
   channelsSubtitle: "Store connections over OAuth — Salla, Zid, Shopify, and WooCommerce, with the honest health state as recorded by the last call.",
   channelsColConnectionNo: "Number",

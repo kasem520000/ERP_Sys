@@ -1,0 +1,36 @@
+== PHASE-057 W-123 (T-08) — THE PIVOT PACK — the gates at the wave head ==
+Run date: 2026-12-07 (the fresh-environment recovery: pnpm@9.15.9 + pnpm install,
+the vitest battery re-run in full below).
+
+[pivot pack's component + lib specs — standalone]
+$ npx vitest run components/__tests__/analytics-pivot-table.test.tsx \
+    components/__tests__/analytics-builder-board.test.tsx \
+    lib/__tests__/analytics.test.ts (cwd apps/web)
+ ✓ components/__tests__/analytics-builder-board.test.tsx (7 tests) 762ms
+ ✓ components/__tests__/analytics-pivot-table.test.tsx (5 tests) 152ms
+ ✓ lib/__tests__/analytics.test.ts (4 tests) 4ms
+ Test Files  3 passed (3)
+      Tests  16 passed (16)
+
+[the full web suite]
+$ npx vitest run (cwd apps/web)
+ Test Files  80 passed (80)
+      Tests  444 passed (444)
+   Start at  23:46:17
+   Duration  93.95s
+(78 files · 433 at W-122 → 80 files · 444 at W-123: +2 files [the pivot
+component spec + the pure-helpers lib spec], +11 tests [5 pivot + 4 lib
++ 2 new board specs — the W-122 board file's own 5 re-proven against the
+REAL wire shape, the disclosed repair below].)
+
+[typecheck + lint @erp/web — forced]
+$ npx tsc --noEmit -p tsconfig.json → exit 0 (GREEN)
+$ npx eslint . → exit 0 (GREEN)
+
+[i18n parity — the standing check]
+$ pnpm check:i18n-parity
+== i18n key parity: ar=8686 keys, en=8686 keys ==
+ar/en catalogs at 100% key parity; no empty values.
+(8,680 at W-122 + the analyticsPivot* block's 6 keys → 8,686.)
+
+ALL GATES GREEN.

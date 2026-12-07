@@ -1,17 +1,22 @@
 "use client";
 
 /**
- * PHASE-057 (W-122 — T-07, D-19, dated 2026-12-07) — the report-builder
- * board (the 054/055/056 board conventions — the DATA-SLOT law): the
- * governed-dataset picker + the structured dimension/measure/filter picks
- * + the chart-type choice + THE LIVE PREVIEW (POST /analytics/query — the
- * same whitelist + OA-06 budget the server owns) + the saved-reports
- * register (the RD- rows render VERBATIM).
+ * PHASE-057 (W-122 — T-07, D-19; the W-123 pivot pack integrated) — the
+ * report-builder board (the 054/055/056 board conventions — the DATA-SLOT
+ * law): the governed-dataset picker + the structured dimension/measure/filter
+ * picks + the chart-type choice + THE LIVE PREVIEW (POST /analytics/query —
+ * the same whitelist + OA-06 budget the server owns) + THE PIVOT PACK (the
+ * cross-tab renderer + the free drill-down + the drill-through — W-123) + the
+ * saved-reports register (the RD- rows render VERBATIM).
  *
  * THE RAW-SQL BAN AT THE UI (the acceptance #1 law's own face): the board
  * emits ONLY structured picks — there is no field that accepts SQL text;
  * the result rows render verbatim (zero client-side recomputation; the
  * numeric strings render as the wire carries them).
+ *
+ * THE FREE DRILL-DOWN (W-123 — R-11/D-12): drilling a hierarchy value
+ * re-runs the SAME structured query with the finer dimension added — the
+ * drill never emits anything but picks (the same POST analytics/query).
  */
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -33,8 +38,15 @@ import type {
   AnalyticsQueryResultView,
   ReportDefinitionView,
 } from "../lib/api-types";
+import {
+  cellKey,
+  hierarchyChild,
+  pivotPlan,
+  type DrillPathEntry,
+} from "../lib/analytics";
 import { bffFetch } from "../lib/client-api";
 import { formatDateTime } from "../lib/messages";
+import { AnalyticsPivotTable } from "./analytics-pivot-table";
 import { Card } from "./card";
 import { ErrorNotice } from "./notices";
 
@@ -76,6 +88,9 @@ export function AnalyticsBuilderBoard({
   const [filters, setFilters] = useState<FilterDraft[]>([]);
   const [limit, setLimit] = useState(100);
   const [chartType, setChartType] = useState<ChartType>("table");
+
+  // -- the walked drill path (W-123 — the free drill-down's own memory) ---
+  const [drillPath, setDrillPath] = useState<readonly DrillPathEntry[]>([]);
 
   // -- the live preview ---------------------------------------------------
   const [preview, setPreview] = useState<AnalyticsQueryResultView | null>(null);
@@ -119,7 +134,9 @@ export function AnalyticsBuilderBoard({
     return filters.filter((f) => f.filterId !== "" && f.value !== "");
   }
 
-  async function runPreview(): Promise<void> {
+  async function runPreview(
+    override?: { dimensionIds?: readonly string[] },
+  ): Promise<void> {
     if (dataset === undefined) return;
     setPreviewing(true);
     try {
@@ -127,7 +144,7 @@ export function AnalyticsBuilderBoard({
         method: "POST",
         body: JSON.stringify({
           datasetId,
-          dimensionIds,
+          dimensionIds: override?.dimensionIds ?? dimensionIds,
           measureIds,
           filters: structuredFilters().map((f) => ({
             filterId: f.filterId,
@@ -151,6 +168,43 @@ export function AnalyticsBuilderBoard({
     } finally {
       setPreviewing(false);
     }
+  }
+
+  /** THE FREE DRILL-DOWN (W-123 — R-11/D-12): the clicked hierarchy value
+   * re-runs the SAME structured query with the finer dimension added
+   * (the parent stays — the re-run's rows carry the ancestor column for
+   * the pivot's display scoping). The drill emits ONLY structured picks —
+   * the raw-SQL ban holds at the drill seam. */
+  function drillDown(dimensionId: string, value: string): void {
+    if (dataset === undefined) return;
+    const child = hierarchyChild(dataset, dimensionId);
+    if (child === null) return;
+    const nextDimensionIds = dimensionIds.includes(child.id)
+      ? dimensionIds
+      : [
+          ...dimensionIds.slice(0, dimensionIds.indexOf(dimensionId) + 1),
+          child.id,
+          ...dimensionIds.slice(dimensionIds.indexOf(dimensionId) + 1),
+        ];
+    setDimensionIds(nextDimensionIds);
+    setDrillPath((current) => [
+      ...current,
+      { parentDimensionId: dimensionId, childDimensionId: child.id, value },
+    ]);
+    void runPreview({ dimensionIds: nextDimensionIds });
+  }
+
+  /** THE DRILL-UP (W-123): pop the finest walked level — the child the
+   * drill added leaves the picks, then the same structured re-run. */
+  function drillUp(): void {
+    if (drillPath.length === 0) return;
+    const last = drillPath[drillPath.length - 1]!;
+    const nextDimensionIds = dimensionIds.filter(
+      (id) => id !== last.childDimensionId,
+    );
+    setDimensionIds(nextDimensionIds);
+    setDrillPath((current) => current.slice(0, -1));
+    void runPreview({ dimensionIds: nextDimensionIds });
   }
 
   async function createReport(): Promise<void> {
@@ -263,6 +317,11 @@ export function AnalyticsBuilderBoard({
 
   const previewRows = preview !== null ? [...preview.rows] : [];
 
+  // THE PIVOT PACK's shape gate (W-123): the cross-tab needs a row axis, a
+  // column axis, and a measure (after the drill path's ancestors resolve).
+  const pivotShapeOk =
+    !pivotPlan({ dimensionIds, measureIds, drillPath }).insufficient;
+
   return (
     <div className="space-y-6">
       {notice !== null && <ErrorNotice>{notice}</ErrorNotice>}
@@ -289,6 +348,7 @@ export function AnalyticsBuilderBoard({
               setMeasureIds([]);
               setFilters([]);
               setPreview(null);
+              setDrillPath([]);
             }}
             options={datasets.map((item) => ({
               value: item.id,
@@ -448,20 +508,52 @@ export function AnalyticsBuilderBoard({
                 {d.analyticsBuilderPreviewCost}: {preview.estimatedCost}
               </span>
             </div>
-            <DataTable
-              rows={previewRows}
-              rowKey={(row) => String(row[preview?.columns[0]?.id ?? ""] ?? "")}
-              columns={preview.columns.map((column) => ({
-                id: column.id,
-                header: { ar: column.label.ar, en: column.label.en },
-                accessor: (row: Record<string, string | number | boolean | null>) =>
-                  String(row[column.id] ?? ""),
-              }))}
-              empty={{
-                title: d.analyticsBuilderPreviewEmptyTitle,
-                description: d.analyticsBuilderPreviewEmptyDescription,
-              }}
-            />
+            {/* -- THE PIVOT PACK (W-123): the cross-tab renderer + the free
+                drill-down + the drill-through; the insufficient shape falls
+                back to the flat table with the honest hint ----------------- */}
+            {chartType === "pivot" && dataset !== undefined && pivotShapeOk ? (
+              <AnalyticsPivotTable
+                locale={locale}
+                dataset={dataset}
+                result={preview}
+                dimensionIds={dimensionIds}
+                measureIds={measureIds}
+                drillPath={drillPath}
+                onDrillDown={drillDown}
+                onDrillUp={drillUp}
+              />
+            ) : (
+              <>
+                {chartType === "pivot" && (
+                  <p className="text-muted-foreground pb-3 text-xs">
+                    {d.analyticsPivotNeedShape}
+                  </p>
+                )}
+                <DataTable
+                  rows={previewRows}
+                  rowKey={(row) =>
+                    String(
+                      (preview?.columns[0] !== undefined
+                        ? row[cellKey(preview.columns[0])]
+                        : "") ?? "",
+                    )
+                  }
+                  columns={preview.columns.map((column) => ({
+                    id: column.id,
+                    header: { ar: column.label.ar, en: column.label.en },
+                    // THE WIRE ALIAS LAW (the W-122 gap repaired at W-123):
+                    // the executor's rows are keyed d_/m_ — the assembler's
+                    // SQL aliases — never the bare registry id.
+                    accessor: (row: Record<string, string | number | boolean | null>) =>
+                      String(row[cellKey(column)] ?? ""),
+                  }))}
+                  empty={{
+                    title: d.analyticsBuilderPreviewEmptyTitle,
+                    description: d.analyticsBuilderPreviewEmptyDescription,
+                  }}
+                />
+              </>
+            )}
           </>
         )}
       </Card>
