@@ -11,11 +11,19 @@
 > public API platform is the live-connector substrate). The registry table below carries
 > the row.**]
 >
+> **[Dated 2026-12-07 (PHASE-056 W-112 — T-16):** the payments & commerce
+> integrations delivered their adapter set — the registry rows below flipped to
+> the DELIVERED record and §3.3/§3.6/§3.7/§3.8 carry the per-adapter delivery
+> notes (the DR-002 resolution's four payment adapters · the W-109 aggregator
+> bank feeds · the W-104/W-105 sealed-token commerce connectors + staging ·
+> the W-108 carriers behind the PHASE-023 ShippingPort).]**
+>
 > **[Dated 2026-12-06 (PHASE-056 W-107 — T-12, IN-08):** the marketplace SP-API
 > documented paths joined as **§3.11** — the Amazon SP-API + Noon partner-API
-> connection models, order-ingestion paths, and limitation notes (D-14's documented
-> paths; the placeholder-port law until verified partner credentials exist — no live
-> connectors, no fabricated endpoints). The registry table below carries the row.**]
+> connection models, order-ingestion paths, and limitation notes (D-14's
+> documented paths; the placeholder-port law until verified partner
+> credentials exist — no live connectors, no fabricated endpoints). The
+> registry table below carries the row.**]
 
 The registry of external integration adapters and the rules for authoring them. An
 **adapter** is a versioned implementation of a **port** (a module-owned interface),
@@ -58,12 +66,13 @@ implemented against unverified assumptions (§4, the NO-FABRICATION rule).
 |---------|---------|-------|--------|--------------|
 | **ZATCA e-invoicing** (KSA clearance/reporting) | Regulatory e-invoice generation/signing/submission | PHASE-023 | PLANNED (gated on verified official specs) | `EInvoicingAdapter` · tax module · architecture: [../../localization/E_INVOICING_ARCHITECTURE.md](../../localization/E_INVOICING_ARCHITECTURE.md) |
 | **Egypt ETA** (e-invoice/e-receipt) | Regulatory submission | PHASE-023 (evaluation track) | PLANNED — begins only after official-doc review + decision record | `EInvoicingAdapter` · tax module |
-| **Payment provider** (checkout + webhooks for subscriptions) | Tenant card payments, plan checkout | PHASE-014 (adapter + sandbox; manual-invoice fallback mandatory) | PLANNED — provider TBD per [OQ-003](../../ASSUMPTIONS_AND_OPEN_QUESTIONS.md) | `PaymentProviderAdapter` · billing module |
+| **Payment provider** (the invoice payment-links rail: hosted checkout + refunds + the reconciliation webhooks) | Tenant invoice collection — the payer completes on the provider's hosted page; the platform reconciles the callbacks to receipts | PHASE-014 (port + billing webhook precedent) → PHASE-056 | **DELIVERED (W-99, 2026-12-06 — DR-002 RESOLVED: Moyasar the production candidate; HyperPay/Tap/PayTabs sandboxed; the sandbox harness)** | `PaymentsProviderPort` · payments module (§3.3) |
 | **Email (SMTP)** + mailpit (dev) | Invitations, notifications, login alerts | PHASE-003 | PLANNED | `MailerPort` · notifications module ([A-008](../../ASSUMPTIONS_AND_OPEN_QUESTIONS.md)) |
 | **SMS / push (FCM)** | Outbound SMS; Android push notifications | PHASE-022+ | PLANNED | `NotificationChannelPort` · notifications module ([ADR-0014](../../architecture/ADR/ADR-0014-android-expo.md) §4) |
 | **Bank statement format** adapters | Parse downloaded statements into `bank_statement_lines` | PHASE-008 | PLANNED (CSV/Excel families first; bank-specific parsers additive) | `StatementParserPort` · treasury module |
-| **E-commerce platform** adapters (order/channel import) | Pull orders, push stock/prices | PHASE-023+ | PLANNED | `CommerceChannelPort` · sales module |
-| **Shipping providers** | Rate quotes, label printing, tracking | post-MVP | PLANNED (not scheduled) | `ShippingPort` · sales module |
+| **E-commerce platform** adapters (order/channel import + fulfillment write-back) | Pull orders, push stock/prices | PHASE-023+ | **DELIVERED (W-104/W-105, 2026-12-06 — Salla/Zid/Shopify/WooCommerce behind the existing commerce-port; the sealed-token store + the staging rail)** | `CommerceChannelPort` · integrations/sales module (§3.7) |
+| **Shipping providers** | Rate quotes, label printing, tracking | post-MVP → PHASE-056 | **DELIVERED (W-108, 2026-12-07 — Aramex/SMSA/DHL behind the PHASE-023 ShippingPort: quote/label/milestones + the 041-channel notifications — S-13 closed; the unvalidated-wire honest limits)** | `ShippingPort` · integrations module (§3.8) |
+| **Bank feed aggregators** (statement fetch/import) | The aggregator statement import into the EXISTING bank reconciliation | PHASE-056 | **DELIVERED (W-109, 2026-12-07 — the file-hash dedup; the lines land in the EXISTING bank_statements/bank_statement_lines through the EXISTING parser surfaces — no new engine)** | `StatementParserPort` (the existing surface) · integrations/treasury module (§3.6) |
 | **HR export/import bridges** (employee master, employment + org snapshot, appraisal results; appraisal + training-completions imports) | The external-HR data exchange (DF-51/N-14): documented CSV/JSON file contracts with row-level validation reports — **NOT live connectors** | PHASE-047 | **DELIVERED (W-4, 2026-11-19)** | `TalentBridgesService` · hr module (§3.10) |
 | **Marketplace SP-API paths** (Amazon Selling Partner API · Noon partner API) | The marketplace order ingestion's documented paths (IN-08): the connection models + the order-ingestion paths + the limitation notes — **documented paths only, no live connectors** (the ingestion follows the staging pipeline where the API permits, gated on the owner's partner credentials) | PHASE-056 | **DOCUMENTED (W-107, 2026-12-06)** | docs only (§3.11; the placeholder-port law) |
 | **Barcode / scale device interfaces** (POS) | Scanner/scale input at the terminal | PHASE-016 | PLANNED | device-side (not a server port — see note §3.9) |
@@ -96,21 +105,31 @@ process confirmation, and an approving decision record BEFORE any implementation
 ([RISK-007](../../planning/RISK_REGISTER.md),
 [../../localization/E_INVOICING_ARCHITECTURE.md](../../localization/E_INVOICING_ARCHITECTURE.md) §4).
 
-### 3.3 Payment provider — `PaymentProviderAdapter`
+### 3.3 Payment provider — `PaymentsProviderPort`
 
-```ts
-interface PaymentProviderAdapter {
-  readonly id: string;                                  // decided per OQ-003
-  createCheckout(intent: CheckoutIntent): Promise<{ redirectUrl, providerRef }>;
-  verifyWebhook(headers: Record<string, string>, rawBody: string): Promise<WebhookEvent | null>;
-  refund(ref: ProviderRef, amount: Money): Promise<RefundResult>;
-}
-```
-
-Webhook verification is signature-based (never trust body claims); checkout intents carry
-our `Idempotency-Key` as the provider dedupe token; reconciling webhooks to subscriptions
-is a pg-boss job with a natural-key upsert. Manual-invoice fallback must remain functional
-even when the adapter is disabled ([A-009](../../ASSUMPTIONS_AND_OPEN_QUESTIONS.md)).
+**DELIVERED (PHASE-056 W-99, 2026-12-06 — DR-002 RESOLVED).** The port as
+the invoice-collection plane: `createPaymentLink` · `refundPayment` ·
+`fetchPaymentLink` (the callback-verification floor: the AUTHORITATIVE
+re-fetch — never trust the callback alone) + the fake authority (the
+documented-shape harness — the fake-eta pattern). The adapter set per
+[DR-002](../../decisions/product/DR-002-payment-provider-selection.md)
+(Moyasar the production candidate: the documented REST — `POST /v1/invoices`
+with the smallest-currency-unit convention + the callback/success/back URL
+shapes + the basic-auth convention; the refund; the re-fetch) · Tap (the
+sandboxed Charges API with the bearer `sk_test` convention + the hosted
+`transaction.url` page + the refunds API) · HyperPay + PayTabs (the sandboxed
+hosted-checkout pattern behind env-configured bases — the placeholder-port
+law: NO fabricated wire endpoints; the unconfigured base refuses typed
+naming the DR-002 pre-production checklist) + the sandbox harness. The
+reconciliation rides INV-041's ingestion ledger (§3.3's original
+signature-verification discipline delivered as the platform's documented
+HMAC scheme — `t={unix},v1=HMAC-SHA256(secret, "{t}.{rawBody}")` + the ±300s
+tolerance + the S-11 dual-secret rotation window); the refunds carry the
+explicit major-unit amounts; the BNPL capture records the provider's plan
++ fee VERBATIM (G-74 — the honesty floor: the fee exists ONLY as the
+provider's response or a documented fixture, never a claimed tariff). The
+manual-invoice fallback stands ([A-009](../../ASSUMPTIONS_AND_OPEN_QUESTIONS.md))
+— the rail is additive to the existing collections plane.
 
 ### 3.4 Email — `MailerPort`
 
@@ -140,6 +159,15 @@ contract tests (locale resolution, opt-in, quota, retry, no financial payloads).
 manual mapping (never guessed amounts into `bank_statement_lines`). Format registry grows
 per bank; each parser declares columns it requires.
 
+**DELIVERED (PHASE-056 W-109, 2026-12-07 — the bank feeds).** The aggregator
+statement import rides this existing surface: `bank_feed_imports` (the
+BF- register with the `(tenant, file_hash)` dedup — the same file re-fetched
+is INERT) + the lines land in the EXISTING
+`bank_statements`/`bank_statement_lines` through the EXISTING
+`StatementImportService` (the 053 parser surfaces — NO new engine); a
+malformed file marks the feed FAILED with the honest error detail (never a
+fabricated success).
+
 ### 3.7 E-commerce platforms — `CommerceChannelPort`
 
 `pullOrders(cursor) / pushPrice(list) / pushStock(levels)` — per-channel credentials
@@ -147,10 +175,42 @@ tenant-scoped; import is upsert-by-natural-key (channel order id) + `Idempotency
 batch; conflict policy for imported orders is **server-decision** (same as any financial
 document — no LWW, [ADR-0012](../../architecture/ADR/ADR-0012-offline-sync.md)).
 
-### 3.8 Shipping providers — `ShippingPort` (post-MVP)
+**DELIVERED (PHASE-056 W-104/W-105, 2026-12-06 — the sealed-token connections +
+the staging rail).** The four platforms (Salla · Zid · Shopify ·
+WooCommerce) behind the unchanged PHASE-023 port: the OAuth exchanges
+(Salla/Zid/Shopify through the authorization code; WooCommerce through the
+admin-created consumer key + secret) with the tokens SEALED at rest (the
+AES-256-GCM envelope — the 055 webhook-secret pattern; shown once at
+connect and rotation, never a plain credential column); the documented
+refresh grant rotating the sealed triples in ONE write (the honest
+per-platform refusals where no refresh exists — Shopify's offline tokens ·
+WooCommerce's admin keys); the health floor (the REAL last-call outcome
+recorded verbatim — never a fabricated healthy face); the deliberate
+disconnect with its stamps. The staging rail (W-105): the item match rules
+(SKU exact 1.0 · barcode exact 0.9 · name+price 0.6 at the floor · the
+drift 0.4 below) + **the NEVER-AUTO-POST law** (any below-floor line lands
+the row REVIEW — the mapping refuses until a human decides; the financial
+drift ⇒ CONFLICT with the previous payload preserved — the server-decision
+letter above, delivered); the draft mapping rides the EXISTING
+sales-invoice service (a DRAFTED row is still a DRAFT — posting a human
+act); the fulfillment write-back (W-106) rides the same connection (the
+round trip: the pull → the staging → the draft → the post → the push).
 
-Same discipline; not scheduled — listed to reserve the port boundary and prevent ad-hoc
-coupling later.
+### 3.8 Shipping providers — `ShippingPort` (the PHASE-023 reserved port, delivered at PHASE-056)
+
+Same discipline — the port boundary reserved since PHASE-023, implemented at
+W-108: the Aramex/SMSA/DHL adapters (the rate quotes · the label creation ·
+the milestone tracking) with the carrier's OWN response figures preserved
+VERBATIM on the CS- shipment register rows (never a fabricated tariff — a
+fixture is required, the same honesty floor as the payment fees); the
+append-only milestone ledger (a re-poll never duplicates; the 041-channel
+milestone notifications with the notified-at stamps — S-13 closed); the
+invoice shipment panel (the "where is my order" answer's data). The honest
+limits: the Aramex/SMSA wire shapes are NOT validated against live
+endpoints (the unvalidated-wire refusals — typed 422s, never a fabricated
+SOAP envelope) until the owner's carrier credentials exist; DHL rides the
+documented fixture surface (the fake-carrier harness — the fake-eta
+pattern).
 
 ### 3.9 Barcode / scale interfaces (POS, PHASE-016)
 

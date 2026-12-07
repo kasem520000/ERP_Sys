@@ -785,3 +785,31 @@ key-shape floor admits the platform's underscore segments ONLY — the doc §4's
 | `platform.api.public` | The versioned public plane — `/api/public/v1/*` generated from the route registry, the served + published OpenAPI 3.1 document, the per-key rate limits + IP allowlists, the CDC streams twin | 055 | **enterprise ON by default** (business + starter at the declared neutral zero) |
 | `platform.api.webhooks` | The OUTBOUND webhook engine — the eight `workflow.*` topics + the three CDC entity events, the HMAC-SHA256 signing, the backoff ladder (cap EIGHT, auto-disable), the delivery console with the manual resend (`/settings/webhooks`) | 055 | business + enterprise |
 | `platform.api.bi_feeds` | The read-only BI feeds — the OData-subset + CSV dual face over partners · items · invoices · journal lines, GET only, the `bi.read` scoped-key class | 055 | business + enterprise |
+## PHASE-056 — the payments & commerce integrations horizontal pack (CR-26; the owner's launch dispatch §1a, 2026-12-06)
+
+The six flags — seeded at migration 0169 (the data-only grants block) with **all
+plans at the declared neutral zero and NO industry-template manifest
+enablements** (the 0130/0142/0152/0158 pattern verbatim: a HORIZONTAL
+capability, plan-gated never template-gated; the template-composable letter
+recorded — the retail/e-commerce templates may surface the rails later
+through the entitlements plane, never through manifest enablements). The
+closed catalog's dependency edges (`feature-catalog.ts`, the §5 same-PR law,
+seeded in the same 0169 increment): `billing.payment_links` →
+`sales.invoices` (the link rides a posted invoice) · `billing.bnpl` →
+`billing.payment_links` (the fee entry rides the links rail's own event) ·
+`integrations.commerce` → `sales.commerce_channels` (the connections ride the
+PHASE-023 commerce channel plane) · `integrations.carriers` → `sales.invoices`
+(carriers attach to invoices) · `integrations.marketplaces` →
+`integrations.commerce` (the SP-API paths ride the staging pipeline) ·
+`integrations.bank_feeds` → [] (the feeds ride the standing bank
+reconciliation, no feature adjacency). The `billing.bnpl` spelling is the F1
+underscore law (the platform's underscore segments only).
+
+| key | Feature | Phase | Entitlement gate |
+|-----|---------|-------|------------------|
+| `billing.payment_links` | The payment-links rail — the invoice → hosted-checkout link lifecycle (ISSUED → PAID \| EXPIRED \| CANCELLED \| REFUNDED; the provider event's reflection, never a client), the payer redirect on the provider's hosted page, the 041-channel secure delivery, the refunds with the reversal journals through the ONE posting engine, the payment-webhook console (`/billing/payment-links` + `/billing/payment-webhooks`) | 056 | business + enterprise |
+| `billing.bnpl` | The BNPL capture — the Tamara/Tabby-style installment plan recorded verbatim at capture (the provider's own fee, never a claimed tariff — the honesty floor), G-74's fee/cost entries through the ONE posting engine, the settlement statement tie (gross − fee = net) | 056 | business + enterprise (resolves through `billing.payment_links`) |
+| `integrations.commerce` | The store-channel connections — the Salla/Zid/Shopify/WooCommerce OAuth exchanges with the tokens SEALED at rest (the AES-256-GCM envelope, shown once), the token refresh, the honest health floor, the store-order staging rail with the match ladder and the NEVER-AUTO-POST law, the fulfillment write-back (`/integrations/channels`) | 056 | business + enterprise |
+| `integrations.carriers` | The carrier rail — the Aramex/SMSA/DHL rate quotes (the carrier's own response, never a fabricated tariff), the label creation, the append-only milestone ledger, the 041-channel milestone notifications (S-13 closed), the invoice shipment panel (`/integrations/carriers`) | 056 | business + enterprise |
+| `integrations.marketplaces` | The marketplace ingestion — the Amazon SP-API + Noon partner-API documented paths (D-14: the connection models + the order-ingestion paths + the limitation notes; the placeholder-port law until verified partner credentials exist — no live connectors) | 056 | business + enterprise (documented paths; the ingestion follows the staging pipeline where the API permits) |
+| `integrations.bank_feeds` | The aggregator bank feeds — the statement import into the EXISTING bank reconciliation (the `bank_feed_imports` register with the file-hash dedup; the lines land in the EXISTING `bank_statements`/`bank_statement_lines` through the EXISTING parser surfaces — no new engine) | 056 | business + enterprise |
