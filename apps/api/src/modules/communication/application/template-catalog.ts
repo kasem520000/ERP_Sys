@@ -369,6 +369,139 @@ function scheduleDeliveryTemplates(): BuiltinTemplate[] {
   ];
 }
 
+// PHASE-057 (W-121 — T-06, D-07): the report-alert channel notifications'
+// own variables — the alert's identity + THE BREACH READING (the measured
+// value + the threshold + the operator's localized reading) + the honest
+// as-of stamp (the evaluation window's own moment).
+const ALERT_USER_NAME: TemplateVariable = {
+  name: "user_name",
+  required: true,
+  description: "The recipient user's display name / اسم المستخدم المستلم",
+};
+const ALERT_NAME: TemplateVariable = {
+  name: "alert_name",
+  required: true,
+  description: "The alert's name / اسم التنبيه",
+};
+const ALERT_NO: TemplateVariable = {
+  name: "alert_no",
+  required: true,
+  description: "The alert's RA- number / رقم التنبيه",
+};
+const ALERT_VALUE: TemplateVariable = {
+  name: "measured_value",
+  required: true,
+  description: "The measured value at the breach / القيمة المقاسة عند المخالفة",
+};
+const ALERT_THRESHOLD: TemplateVariable = {
+  name: "threshold",
+  required: true,
+  description: "The alert's threshold / العتبة",
+};
+const ALERT_OPERATOR: TemplateVariable = {
+  name: "condition",
+  required: true,
+  description: "The breach condition's localized reading / قراءة شرط المخالفة",
+};
+const ALERT_AS_OF: TemplateVariable = {
+  name: "as_of",
+  required: true,
+  description: "The evaluation's as-of timestamp (ISO-8601) / وقت التقييم",
+};
+
+/**
+ * PHASE-057 (W-121 — T-06, D-07): the report-alert channel-notification
+ * templates — the threshold-breach notifications through the 041 channels
+ * (IN_APP rides the notification center's own inbox — the 'analytics'
+ * category; EMAIL + WHATSAPP ride these). The body carries the breach
+ * reading (the measured value × the threshold × the condition); the same
+ * `analytics.alert` key rides every channel.
+ */
+function reportAlertTemplates(): BuiltinTemplate[] {
+  return [
+    {
+      key: "analytics.alert",
+      channel: "EMAIL",
+      locale: "ar",
+      module: "analytics",
+      subject: `تنبيه: {{alert_name}} — القيمة {{measured_value}} {{condition}} {{threshold}}`,
+      body:
+        `مرحباً {{user_name}},\n\n` +
+        `تم تقييم التنبيه «{{alert_name}}» ({{alert_no}}) بتاريخ {{as_of}} وخالفت القيمة:\n` +
+        `القيمة المقاسة: {{measured_value}}\n` +
+        `الشرط: {{condition}} {{threshold}}\n\n` +
+        `راجعوا لوحة التنبيهات في منصة ERP.`,
+      variables: [
+        ALERT_USER_NAME,
+        ALERT_NAME,
+        ALERT_NO,
+        ALERT_VALUE,
+        ALERT_THRESHOLD,
+        ALERT_OPERATOR,
+        ALERT_AS_OF,
+      ],
+    },
+    {
+      key: "analytics.alert",
+      channel: "EMAIL",
+      locale: "en",
+      module: "analytics",
+      subject: `Alert: {{alert_name}} — value {{measured_value}} {{condition}} {{threshold}}`,
+      body:
+        `Hello {{user_name}},\n\n` +
+        `The alert "{{alert_name}}" ({{alert_no}}) was evaluated on {{as_of}} and the threshold was breached:\n` +
+        `Measured value: {{measured_value}}\n` +
+        `Condition: {{condition}} {{threshold}}\n\n` +
+        `Review the alerts board on the ERP platform.`,
+      variables: [
+        ALERT_USER_NAME,
+        ALERT_NAME,
+        ALERT_NO,
+        ALERT_VALUE,
+        ALERT_THRESHOLD,
+        ALERT_OPERATOR,
+        ALERT_AS_OF,
+      ],
+    },
+    {
+      key: "analytics.alert",
+      channel: "WHATSAPP",
+      locale: "ar",
+      module: "analytics",
+      body:
+        `مرحباً {{user_name}}، تنبيه «{{alert_name}}» ({{alert_no}}): ` +
+        `القيمة {{measured_value}} {{condition}} {{threshold}} ({{as_of}}).`,
+      variables: [
+        ALERT_USER_NAME,
+        ALERT_NAME,
+        ALERT_NO,
+        ALERT_VALUE,
+        ALERT_THRESHOLD,
+        ALERT_OPERATOR,
+        ALERT_AS_OF,
+      ],
+    },
+    {
+      key: "analytics.alert",
+      channel: "WHATSAPP",
+      locale: "en",
+      module: "analytics",
+      body:
+        `Hello {{user_name}}, alert "{{alert_name}}" ({{alert_no}}): ` +
+        `value {{measured_value}} {{condition}} {{threshold}} ({{as_of}}).`,
+      variables: [
+        ALERT_USER_NAME,
+        ALERT_NAME,
+        ALERT_NO,
+        ALERT_VALUE,
+        ALERT_THRESHOLD,
+        ALERT_OPERATOR,
+        ALERT_AS_OF,
+      ],
+    },
+  ];
+}
+
 function dunningTemplates(): BuiltinTemplate[] {
   const steps: { key: string; days: string; arDays: string; escalate: boolean }[] = [
     { key: "dunning.step1", days: "7", arDays: "٧", escalate: false },
@@ -637,6 +770,7 @@ export const BUILTIN_TEMPLATES: readonly BuiltinTemplate[] = Object.freeze([
   ...paymentLinkTemplates(),
   ...shipmentMilestoneTemplates(),
   ...scheduleDeliveryTemplates(),
+  ...reportAlertTemplates(),
 ]);
 
 const BUILTIN_INDEX = new Map(

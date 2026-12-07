@@ -146,6 +146,44 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/analytics/schedules/:id/fire",
     permission: "analytics.schedules",
   },
+  // PHASE-057 (W-121 — T-06, CR-27; the 0179-seeded analytics.alerts key —
+  // matrix §3.33): the report alerts' session-plane family — the threshold
+  // conditions CRUD (the closed-catalog dataset/measure/filter validation
+  // at the seam) + the manual evaluation trigger (the same eval path the
+  // */5 sweep rides — the dataset's own aggregation → the dedupe window →
+  // the inbox entry + the channel notifications). Every route
+  // feature-gated on analytics.self_service.
+  // ROUTE_PERMISSIONS 1,450 → 1,456.
+  {
+    method: "POST",
+    path: "/api/v1/analytics/alerts",
+    permission: "analytics.alerts",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/analytics/alerts",
+    permission: "analytics.alerts",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/analytics/alerts/:id",
+    permission: "analytics.alerts",
+  },
+  {
+    method: "PATCH",
+    path: "/api/v1/analytics/alerts/:id",
+    permission: "analytics.alerts",
+  },
+  {
+    method: "DELETE",
+    path: "/api/v1/analytics/alerts/:id",
+    permission: "analytics.alerts",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/analytics/alerts/:id/evaluate",
+    permission: "analytics.alerts",
+  },
   {
     method: "GET",
     path: "/api/v1/identity/users",

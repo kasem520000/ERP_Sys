@@ -54,6 +54,14 @@ export const PREFERENCE_MODULES: readonly string[] = [
   // (the hr-expiry-sweep's four probes — D-06).
   "hr",
   "digest",
+  // PHASE-057 (W-121 — T-06, D-07): the report alerts' family — the
+  // threshold-breach inbox records (the 'analytics' category, 0177's own
+  // widening) + the preference-aware channel notifications. The DB-side
+  // categories (notifications + notification_prefs CHECKs) already carry
+  // the member (0177 §5, the cmms-schema standing proof's enumeration);
+  // this code-side addition is the SAME-increment law's other half — the
+  // 041 matrix vocabulary grows additively (the 0099 hr precedent).
+  "analytics",
 ];
 
 export const PREFERENCE_CHANNELS: readonly ["IN_APP", "EMAIL", "SMS", "WHATSAPP"] = [
@@ -239,8 +247,17 @@ export class PreferencesService {
     actionUrl?: string;
     dedupeKey?: string;
     variables: Readonly<Record<string, string>>;
-    sourceType?: "DIGEST" | "NUDGE" | "NOTIFICATION" | "MANUAL";
+    sourceType?: "DIGEST" | "NUDGE" | "NOTIFICATION" | "MANUAL" | "REPORT_ALERT";
     sourceId?: string | null;
+    /**
+     * PHASE-057 (W-121 — T-06, D-07): the caller's OWN channel declaration
+     * (the register's channel set — e.g. the report alert's declared
+     * channels). Additive + optional: absent → every matrix channel (the
+     * standing behavior); present → a channel fires only when BOTH the
+     * caller declares it AND the user's matrix enables it (the alert's
+     * declaration ∩ the recipient's consent).
+     */
+    onlyChannels?: readonly ("IN_APP" | "EMAIL" | "SMS" | "WHATSAPP")[];
   }): Promise<{
     inApp: boolean;
     email: "suppressed" | "enqueued" | "no-recipient";
@@ -264,7 +281,11 @@ export class PreferencesService {
 
     // IN_APP (digest has no in-app leg — it is an email surface by design).
     let inApp = false;
-    if (decision.IN_APP && INBOX_CATEGORIES.has(input.module)) {
+    if (
+      decision.IN_APP &&
+      INBOX_CATEGORIES.has(input.module) &&
+      (input.onlyChannels === undefined || input.onlyChannels.includes("IN_APP"))
+    ) {
       const title = input.title ?? { ar: input.templateKey, en: input.templateKey };
       const outcome = await this.inbox.record({
         category: input.module as NotificationCategory,
@@ -283,7 +304,10 @@ export class PreferencesService {
 
     // EMAIL
     let email: "suppressed" | "enqueued" | "no-recipient" = "suppressed";
-    if (decision.EMAIL) {
+    if (
+      decision.EMAIL &&
+      (input.onlyChannels === undefined || input.onlyChannels.includes("EMAIL"))
+    ) {
       if (user === undefined || user.email.length === 0) {
         email = "no-recipient";
       } else {
@@ -310,7 +334,11 @@ export class PreferencesService {
 
     // SMS
     let sms: "suppressed" | "enqueued" | "no-recipient" = "suppressed";
-    if (decision.SMS && user !== undefined) {
+    if (
+      decision.SMS &&
+      user !== undefined &&
+      (input.onlyChannels === undefined || input.onlyChannels.includes("SMS"))
+    ) {
       const phone = await this.userPhone(input.userId);
       if (phone === null) {
         sms = "no-recipient";
@@ -338,7 +366,11 @@ export class PreferencesService {
     // WHATSAPP (template messages only — the adapter fails closed without
     // an approved template; a missing WHATSAPP template degrades honestly).
     let whatsapp: "suppressed" | "enqueued" | "no-recipient" | "no-template" = "suppressed";
-    if (decision.WHATSAPP && user !== undefined) {
+    if (
+      decision.WHATSAPP &&
+      user !== undefined &&
+      (input.onlyChannels === undefined || input.onlyChannels.includes("WHATSAPP"))
+    ) {
       const phone = await this.userPhone(input.userId);
       if (phone === null) {
         whatsapp = "no-recipient";

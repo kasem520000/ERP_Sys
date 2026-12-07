@@ -13,9 +13,11 @@ import { NumberingService } from "../../modules/accounting/application/numbering
 import { BuilderService } from "../../modules/analytics/application/builder-service";
 import { KpiService } from "../../modules/analytics/application/kpi-service";
 import { ScheduleService } from "../../modules/analytics/application/schedule-service";
+import { AlertService } from "../../modules/analytics/application/alert-service";
 import { TemplateService } from "../../modules/communication/application/template-service";
 import { OutboxService } from "../../modules/communication/application/outbox/outbox-service";
 import { ProviderConfigService } from "../../modules/communication/application/provider-config.service";
+import { PreferencesService } from "../../modules/communication/application/preferences-service";
 import { InboxService } from "../../modules/notifications/application/inbox-service";
 import { FilesService } from "../../modules/files/api/files";
 import { S3FilesStore } from "../../modules/files/infrastructure/s3-files.store";
@@ -61,6 +63,27 @@ export async function seedAnalyticsTenant(): Promise<Client> {
              'Analytics Recipient', 'x', 'ACTIVE', 'ar')
      ON CONFLICT (id) DO NOTHING`,
     [A_RECIPIENT],
+  );
+  // The recipient's ACTIVE membership in the dedicated tenant — the 041
+  // preference dispatcher's own join (a user outside the tenant degrades
+  // to no-recipient on every channel). The membership rides a dedicated
+  // tenant role (the identity-flows seeding shape).
+  await su.query(
+    `INSERT INTO roles (id, tenant_id, key, name, name_ar, is_system)
+     VALUES ($1, $2, 'analytics_recipient', 'Analytics Recipient Role', 'دور مستلم التحليلات', false)
+     ON CONFLICT (id) DO NOTHING`,
+    ["6d6d6d6d-0000-4000-8000-00000000006d", TENANT_A],
+  );
+  await su.query(
+    `INSERT INTO memberships (id, tenant_id, user_id, role_id, status)
+     VALUES ($1, $2, $3, $4, 'ACTIVE')
+     ON CONFLICT (id) DO NOTHING`,
+    [
+      "6f6f6f6f-0000-4000-8000-00000000006f",
+      TENANT_A,
+      A_RECIPIENT,
+      "6d6d6d6d-0000-4000-8000-00000000006d",
+    ],
   );
   // PHASE-057 (W-120): the analytics.self_service entitlement for the
   // dedicated tenant — the sweep's own gate (the 0179 §2 plan-grant shape).
@@ -167,6 +190,30 @@ export function buildScheduleService(): {
   return {
     schedules: new ScheduleService(numbering, builder, templates, outbox, files),
     builder,
+    outbox,
+    providers,
+  };
+}
+
+/**
+ * PHASE-057 (W-121 — T-06): the report-alerts service over the SAME
+ * app-role wiring the module rides — the notifications module's inbox (the
+ * 'analytics' category) + the communication module's preference-aware
+ * dispatcher on the 041 ports.
+ */
+export function buildAlertService(): {
+  alerts: AlertService;
+  outbox: OutboxService;
+  providers: ProviderConfigService;
+} {
+  const numbering = buildNumbering();
+  const providers = new ProviderConfigService();
+  const inbox = new InboxService();
+  const outbox = new OutboxService(providers, inbox);
+  const templates = new TemplateService();
+  const preferences = new PreferencesService(outbox, templates, inbox);
+  return {
+    alerts: new AlertService(numbering, inbox, preferences),
     outbox,
     providers,
   };

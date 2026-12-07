@@ -20,6 +20,11 @@
  * module's artifact store (writeObject + the signed download URL); the
  * every-minute delivery sweep (the outbox-sweep shape) joins the queue
  * substrate with the degraded-boot discipline.
+ *
+ * PHASE-057 (W-121 — T-06): the report alerts join — the threshold-breach
+ * conditions (the notifications module's InboxService — the 'analytics'
+ * category + the communication module's preference-aware dispatcher) + the
+ * every-five-minutes evaluation sweep (the scorecard-sweep shape).
  */
 import { Module, type OnModuleInit } from "@nestjs/common";
 
@@ -28,21 +33,37 @@ import { NumberingService } from "../accounting/application/numbering-service";
 import { CommunicationModule } from "../communication/communication.module";
 import { TemplateService } from "../communication/application/template-service";
 import { OutboxService } from "../communication/application/outbox/outbox-service";
+import { PreferencesService } from "../communication/application/preferences-service";
 import { FilesModule } from "../files/files.module";
 import { FilesService } from "../files/api/files";
+import { NotificationsModule } from "../notifications/notifications.module";
+import { InboxService } from "../notifications/application/inbox-service";
 import { BuilderService } from "./application/builder-service";
 import { KpiService } from "./application/kpi-service";
 import { ScheduleService } from "./application/schedule-service";
+import { AlertService } from "./application/alert-service";
 import { AnalyticsController } from "./presentation/analytics.controller";
 import { KpiController } from "./presentation/kpi.controller";
 import { ScheduleController } from "./presentation/schedule.controller";
+import { AlertController } from "./presentation/alert.controller";
 import { getBoss } from "../../infra/jobs/boss";
 import { registerKpiSnapshotSweepJob } from "./infrastructure/kpi-snapshot-sweep.job";
 import { registerScheduleDeliverySweepJob } from "./infrastructure/schedule-delivery-sweep.job";
+import { registerAlertEvalSweepJob } from "./infrastructure/report-alert-eval-sweep.job";
 
 @Module({
-  imports: [AccountingModule, CommunicationModule, FilesModule],
-  controllers: [AnalyticsController, KpiController, ScheduleController],
+  imports: [
+    AccountingModule,
+    CommunicationModule,
+    FilesModule,
+    NotificationsModule,
+  ],
+  controllers: [
+    AnalyticsController,
+    KpiController,
+    ScheduleController,
+    AlertController,
+  ],
   providers: [
     {
       provide: BuilderService,
@@ -68,13 +89,26 @@ import { registerScheduleDeliverySweepJob } from "./infrastructure/schedule-deli
       ) => new ScheduleService(numbering, builder, templates, outbox, files),
       inject: [NumberingService, BuilderService, TemplateService, OutboxService, FilesService],
     },
+    {
+      // W-121: the report alerts ride the notifications module's inbox
+      // (the 'analytics' category) + the communication module's
+      // preference-aware dispatcher (the 041 hub's own matrix).
+      provide: AlertService,
+      useFactory: (
+        numbering: NumberingService,
+        inbox: InboxService,
+        preferences: PreferencesService,
+      ) => new AlertService(numbering, inbox, preferences),
+      inject: [NumberingService, InboxService, PreferencesService],
+    },
   ],
-  exports: [BuilderService, KpiService, ScheduleService],
+  exports: [BuilderService, KpiService, ScheduleService, AlertService],
 })
 export class AnalyticsModule implements OnModuleInit {
   constructor(
     private readonly kpis: KpiService,
     private readonly schedules: ScheduleService,
+    private readonly alerts: AlertService,
   ) {}
 
   async onModuleInit(): Promise<void> {
@@ -87,6 +121,11 @@ export class AnalyticsModule implements OnModuleInit {
     // PHASE-057 (W-120 — T-05): the scheduled-delivery minute sweep (the
     // F-7 closure's own engine) — the same degraded-boot discipline.
     await registerScheduleDeliverySweepJob(getBoss(), this.schedules).catch((error) => {
+      void error;
+    });
+    // PHASE-057 (W-121 — T-06): the report-alert evaluation sweep (*/5)
+    // — the same degraded-boot discipline.
+    await registerAlertEvalSweepJob(getBoss(), this.alerts).catch((error) => {
       void error;
     });
   }

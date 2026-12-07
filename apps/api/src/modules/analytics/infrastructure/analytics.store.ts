@@ -1002,3 +1002,214 @@ export async function storeRunDeliveryIsolated(input: {
     `);
   });
 }
+
+// ---------------------------------------------------------------------------
+// PHASE-057 (W-121 — T-06, CR-27; migration 0177): the report-alerts store —
+// the threshold-breach register (the RA- numbering rides the service) + the
+// honest fire record (last_fired_at + last_value written ON FIRE ONLY —
+// never a fabricated heartbeat) in its OWN transaction (the bank-feeds law,
+// carried from the schedules register).
+// ---------------------------------------------------------------------------
+
+export interface ReportAlertRow {
+  id: string;
+  alertNo: string;
+  name: string;
+  nameAr: string | null;
+  datasetId: string;
+  measureId: string;
+  filters: Record<string, unknown>;
+  operator: string;
+  threshold: string;
+  channels: string[];
+  recipients: unknown[];
+  dedupeWindowMinutes: number;
+  active: boolean;
+  lastFiredAt: string | null;
+  lastValue: string | null;
+  createdBy: string | null;
+  createdAt: string;
+  updatedAt: string;
+  version: number;
+}
+
+interface ReportAlertShape {
+  id: string;
+  alert_no: string;
+  name: string;
+  name_ar: string | null;
+  dataset_id: string;
+  measure_id: string;
+  filters: Record<string, unknown>;
+  operator: string;
+  threshold: string;
+  channels: string[];
+  recipients: unknown[];
+  dedupe_window_minutes: number;
+  active: boolean;
+  last_fired_at: string | null;
+  last_value: string | null;
+  created_by: string | null;
+  created_at: string;
+  updated_at: string;
+  version: number;
+}
+
+const ALERT_COLUMNS = sql`id, alert_no, name, name_ar, dataset_id, measure_id,
+  filters, operator, threshold, channels, recipients, dedupe_window_minutes,
+  active, last_fired_at, last_value, created_by, created_at, updated_at,
+  version`;
+
+function toReportAlertRow(row: ReportAlertShape): ReportAlertRow {
+  return {
+    id: row.id,
+    alertNo: row.alert_no,
+    name: row.name,
+    nameAr: row.name_ar,
+    datasetId: row.dataset_id,
+    measureId: row.measure_id,
+    filters: row.filters,
+    operator: row.operator,
+    threshold: row.threshold,
+    channels: row.channels,
+    recipients: row.recipients,
+    dedupeWindowMinutes: row.dedupe_window_minutes,
+    active: row.active,
+    lastFiredAt: row.last_fired_at,
+    lastValue: row.last_value,
+    createdBy: row.created_by,
+    createdAt: row.created_at,
+    updatedAt: row.updated_at,
+    version: row.version,
+  };
+}
+
+export async function insertReportAlert(input: {
+  id: string;
+  alertNo: string;
+  name: string;
+  nameAr: string | null;
+  datasetId: string;
+  measureId: string;
+  filters: Record<string, unknown>;
+  operator: string;
+  threshold: string;
+  channels: string[];
+  recipients: unknown[];
+  dedupeWindowMinutes: number;
+  active: boolean;
+  createdBy: string | null;
+}): Promise<ReportAlertRow> {
+  const rows = await tenantTx().execute(sql`
+    INSERT INTO report_alerts
+      (id, tenant_id, alert_no, name, name_ar, dataset_id, measure_id,
+       filters, operator, threshold, channels, recipients,
+       dedupe_window_minutes, active, created_by)
+    VALUES (${input.id}, erp.current_tenant_id(), ${input.alertNo},
+            ${input.name}, ${input.nameAr}, ${input.datasetId}, ${input.measureId},
+            ${JSON.stringify(input.filters)}::jsonb, ${input.operator},
+            ${input.threshold}, ${sql.raw(`ARRAY[${input.channels.map((c) => `'${c.replace(/'/g, "''")}'`).join(",")}]::text[]`)},
+            ${JSON.stringify(input.recipients)}::jsonb,
+            ${input.dedupeWindowMinutes}, ${input.active}, ${input.createdBy})
+    RETURNING ${ALERT_COLUMNS}
+  `);
+  return toReportAlertRow(rows.rows[0] as unknown as ReportAlertShape);
+}
+
+export async function findReportAlertById(
+  id: string,
+): Promise<ReportAlertRow | undefined> {
+  const rows = await tenantTx().execute(sql`
+    SELECT ${ALERT_COLUMNS} FROM report_alerts WHERE id = ${id}
+  `);
+  const row = rows.rows[0] as unknown as ReportAlertShape | undefined;
+  return row === undefined ? undefined : toReportAlertRow(row);
+}
+
+export async function listReportAlerts(input: {
+  limit: number;
+  activeOnly?: boolean;
+}): Promise<ReportAlertRow[]> {
+  const rows = await tenantTx().execute(sql`
+    SELECT ${ALERT_COLUMNS} FROM report_alerts
+    WHERE (${input.activeOnly === true}::boolean IS FALSE OR active)
+    ORDER BY created_at, id
+    LIMIT ${input.limit}
+  `);
+  return (rows.rows as unknown as ReportAlertShape[]).map(toReportAlertRow);
+}
+
+export async function updateReportAlert(
+  id: string,
+  patch: {
+    name?: string;
+    nameAr?: string | null;
+    datasetId?: string;
+    measureId?: string;
+    filters?: Record<string, unknown>;
+    operator?: string;
+    threshold?: string;
+    channels?: string[];
+    recipients?: unknown[];
+    dedupeWindowMinutes?: number;
+    active?: boolean;
+    actorId: string | null;
+  },
+): Promise<ReportAlertRow | undefined> {
+  const rows = await tenantTx().execute(sql`
+    UPDATE report_alerts SET
+      name = COALESCE(${patch.name ?? null}, name),
+      name_ar = COALESCE(${patch.nameAr ?? null}, name_ar),
+      dataset_id = COALESCE(${patch.datasetId ?? null}, dataset_id),
+      measure_id = COALESCE(${patch.measureId ?? null}, measure_id),
+      filters = COALESCE(${patch.filters === undefined ? null : JSON.stringify(patch.filters)}::jsonb, filters),
+      operator = COALESCE(${patch.operator ?? null}, operator),
+      threshold = COALESCE(${patch.threshold ?? null}, threshold),
+      channels = COALESCE(${patch.channels === undefined
+        ? null
+        : sql.raw(`ARRAY[${patch.channels.map((c) => `'${c.replace(/'/g, "''")}'`).join(",")}]::text[]`)}, channels),
+      recipients = COALESCE(${patch.recipients === undefined ? null : JSON.stringify(patch.recipients)}::jsonb, recipients),
+      dedupe_window_minutes = COALESCE(${patch.dedupeWindowMinutes ?? null}, dedupe_window_minutes),
+      active = COALESCE(${patch.active ?? null}, active),
+      updated_by = ${patch.actorId},
+      updated_at = now(),
+      version = version + 1
+    WHERE id = ${id}
+    RETURNING ${ALERT_COLUMNS}
+  `);
+  const row = rows.rows[0] as unknown as ReportAlertShape | undefined;
+  return row === undefined ? undefined : toReportAlertRow(row);
+}
+
+export async function deleteReportAlert(id: string): Promise<boolean> {
+  const rows = await tenantTx().execute(sql`
+    DELETE FROM report_alerts WHERE id = ${id} RETURNING id
+  `);
+  return rows.rows.length > 0;
+}
+
+/**
+ * The honest fire record (ON FIRE ONLY — never a fabricated heartbeat):
+ * last_fired_at + last_value commit in their OWN transaction, SURVIVING
+ * the caller's rollback (the bank-feeds law).
+ */
+export async function markReportAlertFiredIsolated(input: {
+  tenantId: string;
+  alertId: string;
+  value: string;
+}): Promise<void> {
+  const db = getDb();
+  await db.transaction(async (tx) => {
+    await tx.execute(
+      sql`SELECT set_config('erp.tenant_id', ${input.tenantId}, true)`,
+    );
+    await tx.execute(sql`
+      UPDATE report_alerts SET
+        last_fired_at = now(),
+        last_value = ${input.value},
+        updated_at = now(),
+        version = version + 1
+      WHERE id = ${input.alertId}
+    `);
+  });
+}
