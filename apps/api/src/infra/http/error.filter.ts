@@ -33,6 +33,19 @@ import {
   ScimPatchUnsupportedError,
   ScimGroupRuleUnknownError,
 } from "../../modules/identity/domain/scim-errors";
+// PHASE-058 (W-137 — T-05, CR-29/IN-29): the LDAP bridge's typed
+// family — the profile validation floors (422), the not-found (404:
+// A7 parity — unknown == foreign), the ladder + one-active conflicts
+// (409), and the connection refusal (502 — the remote directory is
+// unreachable: the actionable-error law's own status, never a 500 —
+// the refusal is the honest verdict of a server-side connector run,
+// not a server fault).
+import {
+  LdapConfigNotFoundError,
+  LdapConnectionFailedError,
+  LdapStatusTransitionError,
+  LdapActiveConflictError,
+} from "../../modules/identity/domain/ldap-errors";
 import {
   AccountLockedError,
   ForbiddenError,
@@ -2062,6 +2075,26 @@ function domainStatus(error: DomainError): number {
     error instanceof ScimGroupRuleUnknownError
   ) {
     return HttpStatus.BAD_REQUEST;
+  }
+  // PHASE-058 (W-137 — T-05): the LDAP bridge's typed statuses — the
+  // ladder's refusal (409 — the conflict with the connector's state),
+  // the one-active-per-tenant conflict (409 — the incumbent's own
+  // number rides the typed refusal), the not-found (404: A7 parity —
+  // unknown == foreign), and THE CONNECTION REFUSAL (502 — the remote
+  // directory is unreachable: the acceptance #3 law's actionable-error
+  // carrier; the remaining profile validation floors fall to the 422
+  // default — the platform's validation class).
+  if (
+    error instanceof LdapStatusTransitionError ||
+    error instanceof LdapActiveConflictError
+  ) {
+    return HttpStatus.CONFLICT;
+  }
+  if (error instanceof LdapConfigNotFoundError) {
+    return HttpStatus.NOT_FOUND;
+  }
+  if (error instanceof LdapConnectionFailedError) {
+    return HttpStatus.BAD_GATEWAY;
   }
   return HttpStatus.UNPROCESSABLE_ENTITY;
 }

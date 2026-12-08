@@ -1,7 +1,8 @@
-import { Module } from "@nestjs/common";
+import { Inject, Module, type OnModuleInit } from "@nestjs/common";
 
 import { AuditModule } from "../audit/audit.module";
 import { AuditService } from "../audit/api/audit";
+import { getBoss } from "../../infra/jobs/boss";
 import { NotificationsModule } from "../notifications/notifications.module";
 import { IDENTITY_EMAIL_SENDERS, type IdentityEmailSenders } from "../notifications/notifications.module";
 import { PasswordService } from "./application/password-service";
@@ -16,7 +17,9 @@ import { SsoConfigService } from "./application/sso-config-service";
 import { SsoLoginService } from "./application/sso-login-service";
 import { ScimTokenService } from "./application/scim-token-service";
 import { ScimProvisioningService } from "./application/scim-provisioning-service";
+import { LdapConfigService } from "./application/ldap-config-service";
 import { ScimGuardLifetime, ScimGuardRegistrar } from "../../infra/auth/scim-guard-registrar";
+import { registerLdapSyncSweepJob } from "./infrastructure/ldap-sync-sweep.job";
 import { SessionsController } from "./presentation/sessions.controller";
 import { MfaController } from "./presentation/mfa.controller";
 import { PasswordController } from "./presentation/password.controller";
@@ -25,6 +28,7 @@ import { SsoConfigsController } from "./presentation/sso-configs.controller";
 import { SsoLoginController } from "./presentation/sso-login.controller";
 import { ScimController } from "./presentation/scim.controller";
 import { ScimTokensController } from "./presentation/scim-tokens.controller";
+import { LdapConfigsController } from "./presentation/ldap-configs.controller";
 
 /**
  * Identity module (PHASE-003): users, memberships, roles, permissions,
@@ -57,6 +61,11 @@ import { ScimTokensController } from "./presentation/scim-tokens.controller";
     // identity.scim — matrix §3.34).
     ScimController,
     ScimTokensController,
+    // PHASE-058 (W-137 — T-05): the LDAP bridge's session-plane family
+    // (the connector profile + the test button + the ladder + the
+    // run-now sync — the settings screen's own backend; the connector
+    // itself is SERVER-SIDE ONLY, D-06's own letter).
+    LdapConfigsController,
   ],
   providers: [
     PasswordService,
@@ -84,6 +93,11 @@ import { ScimTokensController } from "./presentation/scim-tokens.controller";
     ScimProvisioningService,
     ScimGuardRegistrar,
     ScimGuardLifetime,
+    // PHASE-058 (W-137 — T-05): the LDAP configuration service — the
+    // connector profile CRUD + the status ladder + the test harness +
+    // the server-side sync (the sealed bind credentials opened
+    // server-side only — ledger-free by design, the red line §6.3).
+    LdapConfigService,
     // PHASE-024 T4: the enrollment bootstrap (ADR-0015 §4 enforcement) —
     // the same PasswordService/SessionService/AuditService substrate as
     // login, so the credential discipline is identical by construction.
@@ -171,6 +185,18 @@ import { ScimTokensController } from "./presentation/scim-tokens.controller";
       inject: [PasswordService, SessionService, AuditService, IDENTITY_EMAIL_SENDERS],
     },
   ],
-  exports: [PasswordService, SessionService, LoginService, SsoConfigService, SsoLoginService],
+  exports: [PasswordService, SessionService, LoginService, SsoConfigService, SsoLoginService, LdapConfigService],
 })
-export class IdentityModule {}
+export class IdentityModule implements OnModuleInit {
+  constructor(@Inject(LdapConfigService) private readonly ldap: LdapConfigService) {}
+
+  async onModuleInit(): Promise<void> {
+    // PHASE-058 (W-137 — T-05): the LDAP sync sweep (every fifteen
+    // minutes — each ACTIVE connector's own sync_cron decides due) — the
+    // same degraded-boot discipline as the scorecard sweep (registration
+    // failure never takes the module down; the schedule is an idempotent
+    // replace; the entitlement gate + the per-config isolation live in
+    // the sweep itself).
+    await registerLdapSyncSweepJob(getBoss(), this.ldap).catch(() => undefined);
+  }
+}

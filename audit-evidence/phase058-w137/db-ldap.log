@@ -1,0 +1,13 @@
+== ldap.db.spec (the wave's own suite — W-137, 2026-12-08T23:34:37Z; the run-scoped emails prove re-run stability: green twice consecutively) ==
+ ✓ src/__db__/identity/ldap.db.spec.ts (13 tests) 247ms
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Duration  6.60s (transform 508ms, setup 0ms, collect 1.20s, tests 247ms, environment 0ms, prepare 54ms)
+
+== the identity/ DB folder (scim + sso-core + sso-login + ldap — the whole 058 identity family) ==
+ Test Files  4 passed (4)
+      Tests  47 passed (47)
+
+== identity-isolation + identity-flows + identity-http + jobs (regression — the W-133 A1–A10 battery + the module's standing suites) ==
+ Test Files  4 passed (4)
+      Tests  2517 passed (2517)

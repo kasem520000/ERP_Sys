@@ -386,6 +386,68 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/identity/federation/scim/tokens/:id/revoke",
     permission: "identity.scim",
   },
+  // PHASE-058 (W-137 — T-05, CR-29/IN-29, dated 2026-12-08; the
+  // 0187-seeded identity.ldap key — matrix §3.34): the LDAP bridge's
+  // session-plane family — the connector profile register (the create
+  // lands DRAFT with the bind credentials SEALED through the
+  // AES-256-GCM envelope — never a plain column, never rendered on any
+  // read), the detail, the PATCH (the tested-artifact law: a profile
+  // change reverts VERIFIED/ACTIVE to DRAFT), THE
+  // TEST-THIS-CONFIGURATION BUTTON (the ladder's only DRAFT → VERIFIED
+  // driver — the harness binds against the real directory + verifies
+  // the search base), the activate (ONE ACTIVE connector per tenant),
+  // the suspend (the honest terminal — this register has NO delete),
+  // the resume, and THE RUN-NOW SYNC (the tenant's own manual sync —
+  // the SAME server-side implementation the scheduled sweep rides).
+  // Every route feature-gated on identity.enterprise_sso. The connector
+  // is SERVER-SIDE ONLY (D-06: ldapts never ships to the web — no
+  // direct browser LDAP, ever).
+  // ROUTE_PERMISSIONS 1,485 → 1,494.
+  {
+    method: "GET",
+    path: "/api/v1/identity/federation/ldap",
+    permission: "identity.ldap",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/identity/federation/ldap",
+    permission: "identity.ldap",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/identity/federation/ldap/:id",
+    permission: "identity.ldap",
+  },
+  {
+    method: "PATCH",
+    path: "/api/v1/identity/federation/ldap/:id",
+    permission: "identity.ldap",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/identity/federation/ldap/:id/test",
+    permission: "identity.ldap",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/identity/federation/ldap/:id/activate",
+    permission: "identity.ldap",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/identity/federation/ldap/:id/suspend",
+    permission: "identity.ldap",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/identity/federation/ldap/:id/resume",
+    permission: "identity.ldap",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/identity/federation/ldap/:id/sync",
+    permission: "identity.ldap",
+  },
   {
     method: "GET",
     path: "/api/v1/identity/users",
