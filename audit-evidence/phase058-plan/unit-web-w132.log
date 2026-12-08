@@ -1,0 +1,103 @@
+
+> @erp/web@0.1.0 test /home/z/my-project/ERP_Sys/apps/web
+> vitest run
+
+
+ RUN  v3.2.7 /home/z/my-project/ERP_Sys/apps/web
+
+ ✓ components/__tests__/projects-contracting-board.test.tsx (11 tests) 543ms
+ ✓ components/__tests__/analytics-builder-board.test.tsx (9 tests) 892ms
+ ✓ components/__tests__/assets-maintenance-board.test.tsx (8 tests) 515ms
+ ✓ lib/shell/__tests__/store-client.test.ts (20 tests) 28ms
+ ✓ components/__tests__/analytics-compare-board.test.tsx (5 tests) 858ms
+ ✓ components/__tests__/atp-promise-point.test.tsx (4 tests) 265ms
+ ✓ components/__tests__/hr-performance-board.test.tsx (8 tests) 845ms
+ ✓ components/__tests__/assets-meters-board.test.tsx (5 tests) 420ms
+ ✓ components/__tests__/accounting-closing-console.test.tsx (5 tests) 309ms
+ ✓ components/__tests__/webhooks-console.test.tsx (6 tests) 850ms
+ ✓ components/__tests__/carriers-board.test.tsx (7 tests) 743ms
+ ✓ components/__tests__/analytics-dashboards-board.test.tsx (5 tests) 462ms
+ ✓ components/__tests__/projects-wbs-board.test.tsx (7 tests) 289ms
+ ✓ components/__tests__/hr-org-board.test.tsx (8 tests) 732ms
+ ✓ components/__tests__/assets-transfers-board.test.tsx (5 tests) 395ms
+ ✓ components/offline/__tests__/offline-components.test.tsx (19 tests) 145ms
+ ✓ components/__tests__/payment-links-board.test.tsx (7 tests) 696ms
+ ✓ __tests__/local-schema-parity.test.ts (7 tests) 6ms
+ ✓ components/__tests__/quality-ncr-board.test.tsx (5 tests) 514ms
+ ✓ components/__tests__/projects-fieldservice-board.test.tsx (7 tests) 287ms
+ ✓ components/__tests__/analytics-pivot-table.test.tsx (5 tests) 160ms
+ ✓ components/__tests__/hr-recruitment-board.test.tsx (7 tests) 831ms
+ ✓ components/__tests__/api-keys-board.test.tsx (5 tests) 556ms
+ ✓ components/__tests__/trade-customs-board.test.tsx (4 tests) 453ms
+ ✓ components/__tests__/quality-complaints-board.test.tsx (4 tests) 489ms
+ ✓ components/__tests__/quality-spc-board.test.tsx (4 tests) 443ms
+ ✓ components/__tests__/workflow-definitions-board.test.tsx (5 tests) 745ms
+   ✓ PHASE-052 W-48 — the chain editor (the form-first law) > (b) THE ORDERING LAW — the up/down buttons rewrite the array and the update posts the contiguous 1-based ladder in the new order  394ms
+ ✓ components/__tests__/quality-calibration-board.test.tsx (4 tests) 463ms
+ ✓ components/__tests__/commerce-channels-board.test.tsx (6 tests) 645ms
+ ✓ lib/shell/__tests__/sync-mirror.test.ts (14 tests) 44ms
+ ✓ components/__tests__/accounting-statements-board.test.tsx (5 tests) 243ms
+ ✓ components/__tests__/employee-talent-360.test.tsx (7 tests) 129ms
+ ✓ components/__tests__/trade-lc-board.test.tsx (4 tests) 364ms
+ ✓ components/__tests__/workflow-inbox-board.test.tsx (5 tests) 336ms
+ ✓ lib/__tests__/trade-certificate-print.test.ts (4 tests) 20ms
+ ✓ components/__tests__/tax-zatca-dashboard.test.tsx (5 tests) 310ms
+ ✓ components/__tests__/trade-certificates-board.test.tsx (4 tests) 375ms
+ ✓ components/__tests__/trade-shipments-board.test.tsx (4 tests) 461ms
+ ✓ components/__tests__/statutory-profiles-board.test.tsx (5 tests) 441ms
+ ✓ components/__tests__/quality-coa-board.test.tsx (3 tests) 351ms
+ ✓ components/__tests__/accounting-dimensions-admin.test.tsx (4 tests) 317ms
+ ✓ components/__tests__/payment-webhook-console.test.tsx (6 tests) 543ms
+ ✓ components/__tests__/assets-scan-surface.test.tsx (3 tests) 158ms
+ ✓ components/__tests__/hr-training-board.test.tsx (5 tests) 622ms
+   ✓ PHASE-047 W-5 T-13 — the training board > the completion patch posts the exact shape (status + attendance + completion + result)  321ms
+ ✓ components/__tests__/treasury-vaults-board.test.tsx (4 tests) 322ms
+ ✓ components/__tests__/accounting-netting-board.test.tsx (3 tests) 325ms
+ ✓ components/__tests__/tax-provisions-board.test.tsx (5 tests) 219ms
+ ✓ lib/__tests__/coa-print.test.ts (3 tests) 10ms
+ ✓ components/__tests__/quality-capa-board.test.tsx (4 tests) 338ms
+ ✓ components/__tests__/analytics-schedules-board.test.tsx (5 tests) 443ms
+ ✓ components/__tests__/accounting-intercompany-board.test.tsx (4 tests) 291ms
+ ✓ components/__tests__/tax-withholding-board.test.tsx (4 tests) 289ms
+ ✓ components/__tests__/treasury-forecasts-board.test.tsx (4 tests) 358ms
+ ✓ components/__tests__/trade-drawbacks-board.test.tsx (4 tests) 339ms
+ ✓ components/__tests__/eosb-board.test.tsx (5 tests) 435ms
+ ✓ components/__tests__/workflow-timeline.test.tsx (4 tests) 164ms
+ ✓ components/__tests__/saved-views-panel.test.tsx (6 tests) 162ms
+ ✓ components/__tests__/tax-equity-board.test.tsx (4 tests) 211ms
+ ✓ components/__tests__/tax-calendar-board.test.tsx (4 tests) 248ms
+ ✓ components/__tests__/trade-incoterms-board.test.tsx (4 tests) 269ms
+ ✓ components/__tests__/tax-declarations-board.test.tsx (4 tests) 234ms
+ ✓ components/__tests__/incoterm-selector.test.tsx (5 tests) 231ms
+ ✓ components/__tests__/purchasing-orders-chain.test.tsx (3 tests) 250ms
+ ✓ components/__tests__/analytics-alerts-board.test.tsx (5 tests) 471ms
+ ✓ lib/__tests__/assets-print.test.ts (3 tests) 13ms
+ ✓ components/__tests__/tax-eta-board.test.tsx (4 tests) 195ms
+ ✓ lib/__tests__/analytics.test.ts (4 tests) 4ms
+ ✓ lib/shell/__tests__/bridge.test.tsx (13 tests) 43ms
+ ✓ components/__tests__/payments-commerce-nav-rows.test.tsx (5 tests) 4ms
+ ✓ components/__tests__/tax-stamp-board.test.tsx (3 tests) 232ms
+ ✓ components/__tests__/workflow-act-surface.test.tsx (4 tests) 144ms
+ ✓ components/__tests__/tax-excise-board.test.tsx (3 tests) 257ms
+ ✓ components/__tests__/treasury-guarantees-board.test.tsx (3 tests) 242ms
+ ✓ components/__tests__/treasury-position-board.test.tsx (3 tests) 222ms
+ ✓ components/__tests__/trade-nav-rows.test.tsx (3 tests) 4ms
+ ✓ components/__tests__/analytics-shares-board.test.tsx (3 tests) 256ms
+ ✓ components/__tests__/quality-nav-rows.test.tsx (3 tests) 4ms
+ ✓ components/__tests__/duty-suspended-banner.test.tsx (4 tests) 58ms
+ ✓ components/__tests__/tax-audit-file-wizard.test.tsx (3 tests) 188ms
+ ✓ components/__tests__/workflow-nav-rows.test.tsx (4 tests) 4ms
+ ✓ components/__tests__/tax-nav-rows.test.tsx (21 tests) 5ms
+ ✓ lib/__tests__/bff-204.test.ts (3 tests) 15ms
+ ✓ components/__tests__/batch-hold-banner.test.tsx (3 tests) 64ms
+ ✓ components/__tests__/api-platform-nav-rows.test.tsx (4 tests) 4ms
+ ✓ components/__tests__/analytics-nav-rows.test.tsx (12 tests) 5ms
+ ✓ components/__tests__/accounting-w63-nav-rows.test.tsx (8 tests) 4ms
+ ✓ components/__tests__/treasury-w63-nav-rows.test.tsx (8 tests) 4ms
+ ✓ components/__tests__/accounting-closing-nav-rows.test.tsx (2 tests) 3ms
+
+ Test Files  88 passed (88)
+      Tests  490 passed (490)
+   Start at  07:14:58
+   Duration  100.54s (transform 3.20s, setup 0ms, collect 32.14s, tests 26.88s, environment 25.72s, prepare 4.84s)
+

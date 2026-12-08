@@ -1,0 +1,94 @@
+
+   • turbo 2.11.10
+   • Packages in scope: @erp/api, @erp/config, @erp/contracts, @erp/desktop, @erp/domain-core, @erp/mobile, @erp/sync-core, @erp/ui, @erp/web
+   • Running test in 9 packages
+   • Remote caching disabled
+
+@erp/contracts:test: cache bypass, force executing cc9b16cd03b0a2b0
+@erp/api:test: cache bypass, force executing f5a7af7405dbec08
+@erp/desktop:test: cache bypass, force executing b6dfa3652313ce15
+@erp/ui:test: cache bypass, force executing 375853a67f654aab
+@erp/sync-core:test: cache bypass, force executing 12f84d0a266a8a70
+@erp/mobile:test: cache bypass, force executing 3ecd6f51b4b2e11a
+@erp/web:test: cache bypass, force executing cbbd60f31ae26706
+@erp/domain-core:test: cache bypass, force executing 40f65f44d5453a68
+@erp/web:test: 
+@erp/web:test: > @erp/web@0.1.0 test /home/z/my-project/ERP_Sys/apps/web
+@erp/web:test: > vitest run
+@erp/web:test: 
+@erp/mobile:test: 
+@erp/mobile:test: > @erp/mobile@0.1.0 test /home/z/my-project/ERP_Sys/apps/mobile
+@erp/mobile:test: > vitest run
+@erp/mobile:test: 
+@erp/contracts:test: 
+@erp/contracts:test: > @erp/contracts@0.1.0 test /home/z/my-project/ERP_Sys/packages/contracts
+@erp/contracts:test: > vitest run
+@erp/contracts:test: 
+@erp/domain-core:test: 
+@erp/domain-core:test: > @erp/domain-core@0.1.0 test /home/z/my-project/ERP_Sys/packages/domain-core
+@erp/domain-core:test: > vitest run
+@erp/domain-core:test: 
+@erp/sync-core:test: 
+@erp/sync-core:test: > @erp/sync-core@0.1.0 test /home/z/my-project/ERP_Sys/packages/sync-core
+@erp/sync-core:test: > vitest run
+@erp/sync-core:test: 
+@erp/desktop:test: 
+@erp/desktop:test: > @erp/desktop@0.1.0 test /home/z/my-project/ERP_Sys/apps/desktop
+@erp/desktop:test: > vitest run
+@erp/desktop:test: 
+@erp/ui:test: 
+@erp/ui:test: > @erp/ui@1.0.0 test /home/z/my-project/ERP_Sys/packages/ui
+@erp/ui:test: > vitest run
+@erp/ui:test: 
+@erp/api:test: 
+@erp/api:test: > @erp/api@0.1.0 test /home/z/my-project/ERP_Sys/apps/api
+@erp/api:test: > vitest run
+@erp/api:test: 
+@erp/web:test: 
+@erp/web:test:  RUN  v3.2.7 /home/z/my-project/ERP_Sys/apps/web
+@erp/web:test: 
+@erp/domain-core:test: 
+@erp/domain-core:test:  RUN  v3.2.7 /home/z/my-project/ERP_Sys/packages/domain-core
+@erp/domain-core:test: 
+@erp/contracts:test: 
+@erp/sync-core:test: 
+@erp/contracts:test:  RUN  v3.2.7 /home/z/my-project/ERP_Sys/packages/contracts
+@erp/contracts:test: 
+@erp/sync-core:test:  RUN  v3.2.7 /home/z/my-project/ERP_Sys/packages/sync-core
+@erp/sync-core:test: 
+@erp/mobile:test: 
+@erp/mobile:test:  RUN  v3.2.7 /home/z/my-project/ERP_Sys/apps/mobile
+@erp/mobile:test: 
+@erp/desktop:test: 
+@erp/api:test: 
+@erp/api:test:  RUN  v3.2.7 /home/z/my-project/ERP_Sys/apps/api
+@erp/api:test: 
+@erp/desktop:test:  RUN  v3.2.7 /home/z/my-project/ERP_Sys/apps/desktop
+@erp/desktop:test: 
+@erp/ui:test: 
+@erp/ui:test:  RUN  v3.2.7 /home/z/my-project/ERP_Sys/packages/ui
+@erp/ui:test: 
+@erp/ui:test: 
+@erp/ui:test: ⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+@erp/ui:test: Error: Channel closed
+@erp/ui:test:  ❯ target.send node:internal/child_process:823:16
+@erp/ui:test:  ❯ ProcessWorker.send ../../node_modules/.pnpm/tinypool@1.1.1/node_modules/tinypool/dist/index.js:140:41
+@erp/ui:test:  ❯ MessagePort.<anonymous> ../../node_modules/.pnpm/tinypool@1.1.1/node_modules/tinypool/dist/index.js:149:62
+@erp/ui:test:  ❯ [nodejs.internal.kHybridDispatch] node:internal/event_target:869:20
+@erp/ui:test:  ❯ MessagePort.<anonymous> node:internal/per_context/messageport:23:28
+@erp/ui:test: 
+@erp/ui:test: ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+@erp/ui:test: Serialized Error: { code: 'ERR_IPC_CHANNEL_CLOSED' }
+@erp/ui:test: 
+@erp/ui:test: 
+@erp/ui:test: 
+@erp/ui:test:  ELIFECYCLE  Test failed. See above for more details.
+@erp/ui#test:  ERROR  command (/home/z/my-project/ERP_Sys/packages/ui) /home/z/.local/bin/pnpm run test exited (1)
+
+ Tasks:    0 successful, 8 total
+Cached:    0 cached, 8 total
+  Time:    5.77s 
+Failed:    @erp/ui#test
+
+ ERROR  run failed: command  exited (1)
+EXIT:1
