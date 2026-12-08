@@ -795,6 +795,44 @@ export const TENANT_TABLES_REGISTRY: readonly RegisteredTenantTable[] = [
   { table: "report_alerts", deleteGranted: true },
   { table: "kpi_definitions", deleteGranted: true },
   { table: "kpi_snapshots" },
+  // PHASE-058 (W-133, dated 2026-12-08 — the 056 W-97/057 W-117 lesson
+  // honored: the registry widening and the attack suite travel in the SAME
+  // increment): the Enterprise Identity & Governance family's SEVENTEEN
+  // tables (migrations 0182–0186). The identity federation four — the SSO
+  // configurations + the LDAP bridge (sealed-secrets registers — UPDATE
+  // to rotate, the suspend is the honest terminal) · the SCIM tokens
+  // (hashed credentials — the revoke is the terminal, frozen evidence) ·
+  // the user passkeys (the deactivate is the terminal). The governance
+  // privacy three — the DSR register (compliance evidence) · the consent
+  // records (a withdrawn consent is a state, never a delete) · the
+  // retention policies (the run counts are frozen evidence — UPDATE to
+  // change, never DELETE). The governance audit five — the internal
+  // audit programs + the risk registers + the fraud rules + the SoD
+  // rules (authored configuration, DELETE granted) · the fraud cases
+  // (investigation evidence — the disposition is the honest terminal).
+  // The signatures two — the requests (UPDATE for the ladder, never
+  // DELETE — legal evidence) + the APPEND-ONLY events (INSERT only, the
+  // 055 delivery-ledger class). The v3.1/CR-46 three — the
+  // signing-authority rules + the contract obligations (authored
+  // configuration, DELETE granted) · the board resolutions (legal
+  // evidence — the amendment is append-only, never DELETE).
+  { table: "sso_configurations" },
+  { table: "ldap_configurations" },
+  { table: "scim_tokens" },
+  { table: "user_passkeys" },
+  { table: "data_subject_requests" },
+  { table: "consent_records" },
+  { table: "retention_policies" },
+  { table: "internal_audit_programs", deleteGranted: true },
+  { table: "risk_registers", deleteGranted: true },
+  { table: "fraud_rules", deleteGranted: true },
+  { table: "fraud_cases" },
+  { table: "sod_rules", deleteGranted: true },
+  { table: "signature_requests" },
+  { table: "signature_events" },
+  { table: "signing_authority_rules", deleteGranted: true },
+  { table: "board_resolutions" },
+  { table: "contract_obligations", deleteGranted: true },
 ];
 
 export const TENANT_TABLE_NAMES: readonly string[] = TENANT_TABLES_REGISTRY.map(

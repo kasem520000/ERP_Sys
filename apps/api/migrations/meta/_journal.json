@@ -1267,6 +1267,48 @@
       "when": 1796754000000,
       "tag": "0181_analytics_share_public_resolution",
       "breakpoints": true
+    },
+    {
+      "idx": 182,
+      "version": "7",
+      "when": 1796757600000,
+      "tag": "0182_identity_federation",
+      "breakpoints": true
+    },
+    {
+      "idx": 183,
+      "version": "7",
+      "when": 1796761200000,
+      "tag": "0183_governance_privacy",
+      "breakpoints": true
+    },
+    {
+      "idx": 184,
+      "version": "7",
+      "when": 1796764800000,
+      "tag": "0184_governance_audit",
+      "breakpoints": true
+    },
+    {
+      "idx": 185,
+      "version": "7",
+      "when": 1796768400000,
+      "tag": "0185_governance_signatures",
+      "breakpoints": true
+    },
+    {
+      "idx": 186,
+      "version": "7",
+      "when": 1796772000000,
+      "tag": "0186_governance_v31_registers",
+      "breakpoints": true
+    },
+    {
+      "idx": 187,
+      "version": "7",
+      "when": 1796775600000,
+      "tag": "0187_identity_governance_grants",
+      "breakpoints": true
     }
   ],
   "version": "7"

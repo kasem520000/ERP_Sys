@@ -673,7 +673,17 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // the credential; the service hashes it, the projection resolves the
     // exact hash; the expiry/revocation floors stay at the service); ZERO
     // table delta (a function); the chain 180 -> 181.]
-    expect(files.at(-1)?.tag).toBe("0181_analytics_share_public_resolution");
+    // PHASE-058 (W-133 — T-01, the foundation wave's six slots, dated
+    // 2026-12-08): 0182 the identity federation (the SSO/LDAP/SCIM/passkey
+    // registers) · 0183 the governance privacy (DSR/consent/retention) ·
+    // 0184 the governance audit (the internal audit + risk + fraud + SoD
+    // registers) · 0185 the governance signatures (the requests + the
+    // append-only evidence ledger) · 0186 the v3.1/CR-46 registers (the
+    // signing authority + the board resolutions + the contract
+    // obligations) · 0187 the data-only grants block (the FIFTEEN
+    // identity/governance keys + the TWO feature flags); the chain 181 ->
+    // 187, the catalog 420 -> 437.]
+    expect(files.at(-1)?.tag).toBe("0187_identity_governance_grants");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {

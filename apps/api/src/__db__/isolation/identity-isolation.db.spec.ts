@@ -42,6 +42,10 @@ const DELETE_GRANTED = new Set(
  * the row cannot be touched — journal_lines/partner_subledger_entries are
  * append-only by grants per INV-003/INV-009, like audit_events). */
 const NO_UPDATE_GRANT = new Set([
+  // PHASE-058 (W-133, migration 0185): the append-only signature evidence
+  // ledger — INSERT + SELECT only, the 055 webhook-deliveries class
+  // verbatim (any UPDATE is grant-denied outright).
+  "signature_events",
   "audit_events",
   "journal_lines",
   "partner_subledger_entries",
@@ -4821,12 +4825,316 @@ async function seedFixtures(superuser: {
     [TENANT_A, TENANT_B],
   );
 
+  // PHASE-058 (W-133, dated 2026-12-08 — the 056 W-97/057 W-117 lesson
+  // honored: the registry widening and the attack suite travel in the SAME
+  // increment): the Enterprise Identity & Governance family's SEVENTEEN
+  // tables (migrations 0182-0186). The 5800000N id block; the composite FK
+  // refs point at each tenant's own fixtures (the user axis at the platform
+  // users eeeeeeee… pair, the partner-contact axis at the b6b6b6b6… pair,
+  // the fraud cases at each tenant's own rule fixture, the signature
+  // events at each tenant's own request fixture).
+  await superuser.query(
+    `INSERT INTO sso_configurations
+       (id, tenant_id, config_no, name, protocol, status, saml_metadata,
+        verified_domains)
+     VALUES
+       ('58000001-0000-4000-8000-000000000001', $1, 'SSO-2026-000001',
+        'ISO SAML A', 'SAML', 'VERIFIED', '<EntityDescriptor xmlns="urn:oasis:names:tc:SAML:2.0:metadata"></EntityDescriptor>',
+        ARRAY['iso-a.test']),
+       ('58000001-0000-4000-8000-000000000002', $2, 'SSO-2026-000002',
+        'ISO SAML B', 'SAML', 'VERIFIED', '<EntityDescriptor xmlns="urn:oasis:names:tc:SAML:2.0:metadata"></EntityDescriptor>',
+        ARRAY['iso-b.test'])
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO ldap_configurations
+       (id, tenant_id, config_no, name, host, bind_dn,
+        bind_credentials_envelope, search_base, status)
+     VALUES
+       ('58000002-0000-4000-8000-000000000001', $1, 'LDAP-2026-000001',
+        'ISO LDAP A', 'ldap.iso-a.test', 'cn=iso,dc=iso-a,dc=test',
+        '{"kty":"oct","k":"aXNvLWE="}', 'dc=iso-a,dc=test', 'VERIFIED'),
+       ('58000002-0000-4000-8000-000000000002', $2, 'LDAP-2026-000002',
+        'ISO LDAP B', 'ldap.iso-b.test', 'cn=iso,dc=iso-b,dc=test',
+        '{"kty":"oct","k":"aXNvLWI="}', 'dc=iso-b,dc=test', 'VERIFIED')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO scim_tokens
+       (id, tenant_id, name, token_hash, token_prefix)
+     VALUES
+       ('58000003-0000-4000-8000-000000000001', $1, 'ISO SCIM A',
+        'e' || repeat('a', 63), 'scimisoa'),
+       ('58000003-0000-4000-8000-000000000002', $2, 'ISO SCIM B',
+        'f' || repeat('b', 63), 'scimisob')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO user_passkeys
+       (id, tenant_id, user_id, credential_id, public_key, nickname)
+     VALUES
+       ('58000004-0000-4000-8000-000000000001', $1,
+        'eeeeeeee-0000-4000-8000-000000000001', 'iso-passkey-a',
+        'AQ8IaXNvLXBhc3NrZXk=', 'ISO Passkey A'),
+       ('58000004-0000-4000-8000-000000000002', $2,
+        'eeeeeeee-0000-4000-8000-000000000002', 'iso-passkey-b',
+        'AQ8IaXNvLXBhc3NrZXk=', 'ISO Passkey B')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO data_subject_requests
+       (id, tenant_id, request_no, subject_type, subject_ref,
+        request_type, status, identity_verified, due_at)
+     VALUES
+       ('58000005-0000-4000-8000-000000000001', $1, 'DSR-2026-000001',
+        'PARTNER_CONTACT', 'b6b6b6b6-0000-4000-8000-000000000001',
+        'ACCESS', 'VERIFIED', true, '2027-01-07T00:00:00Z'),
+       ('58000005-0000-4000-8000-000000000002', $2, 'DSR-2026-000002',
+        'PARTNER_CONTACT', 'b6b6b6b6-0000-4000-8000-000000000002',
+        'ACCESS', 'VERIFIED', true, '2027-01-07T00:00:00Z')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO consent_records
+       (id, tenant_id, partner_contact_id, purpose, channel, granted_at)
+     VALUES
+       ('58000006-0000-4000-8000-000000000001', $1,
+        'b6b6b6b6-0000-4000-8000-000000000001', 'marketing', 'EMAIL',
+        '2026-11-01T00:00:00Z'),
+       ('58000006-0000-4000-8000-000000000002', $2,
+        'b6b6b6b6-0000-4000-8000-000000000002', 'marketing', 'EMAIL',
+        '2026-11-01T00:00:00Z')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO retention_policies
+       (id, tenant_id, policy_no, entity_class, period_months, action)
+     VALUES
+       ('58000007-0000-4000-8000-000000000001', $1, 'RP-2026-000001',
+        'non_journal_log', 24, 'ANONYMIZE'),
+       ('58000007-0000-4000-8000-000000000002', $2, 'RP-2026-000002',
+        'non_journal_log', 24, 'ANONYMIZE')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO internal_audit_programs
+       (id, tenant_id, record_no, kind, title, period_start, period_end,
+        program_status)
+     VALUES
+       ('58000008-0000-4000-8000-000000000001', $1, 'IA-2026-000001',
+        'PROGRAM', 'ISO Audit Program A', '2026-01-01', '2026-12-31',
+        'ACTIVE'),
+       ('58000008-0000-4000-8000-000000000002', $2, 'IA-2026-000002',
+        'PROGRAM', 'ISO Audit Program B', '2026-01-01', '2026-12-31',
+        'ACTIVE')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO risk_registers
+       (id, tenant_id, risk_no, category, title, likelihood, impact,
+        next_review_at)
+     VALUES
+       ('58000009-0000-4000-8000-000000000001', $1, 'RK-2026-000001',
+        'financial', 'ISO Risk A', 2, 3, '2027-03-01'),
+       ('58000009-0000-4000-8000-000000000002', $2, 'RK-2026-000002',
+        'financial', 'ISO Risk B', 2, 3, '2027-03-01')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO fraud_rules
+       (id, tenant_id, rule_no, name, kind, target, params)
+     VALUES
+       ('58000010-0000-4000-8000-000000000001', $1, 'FR-2026-000001',
+        'ISO GL Threshold A', 'THRESHOLD', 'GL',
+        '{"metric":"journal_line_count","op":"gt","value":1000}'),
+       ('58000010-0000-4000-8000-000000000002', $2, 'FR-2026-000002',
+        'ISO GL Threshold B', 'THRESHOLD', 'GL',
+        '{"metric":"journal_line_count","op":"gt","value":1000}')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO fraud_cases
+       (id, tenant_id, case_no, rule_id, subject_type, subject_ref, summary)
+     VALUES
+       ('58000011-0000-4000-8000-000000000001', $1, 'FC-2026-000001',
+        '58000010-0000-4000-8000-000000000001', 'USER',
+        'eeeeeeee-0000-4000-8000-000000000001', 'ISO Case A'),
+       ('58000011-0000-4000-8000-000000000002', $2, 'FC-2026-000002',
+        '58000010-0000-4000-8000-000000000002', 'USER',
+        'eeeeeeee-0000-4000-8000-000000000002', 'ISO Case B')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO sod_rules
+       (id, tenant_id, rule_no, name, role_a, role_b, severity)
+     VALUES
+       ('58000012-0000-4000-8000-000000000001', $1, 'SD-2026-000001',
+        'ISO SoD A', 'accountant', 'cashier', 'BLOCKING'),
+       ('58000012-0000-4000-8000-000000000002', $2, 'SD-2026-000002',
+        'ISO SoD B', 'accountant', 'cashier', 'BLOCKING')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO signature_requests
+       (id, tenant_id, request_no, doc_type, doc_ref, document_hash,
+        signer_type, signer_user_id, signer_name, status)
+     VALUES
+       ('58000013-0000-4000-8000-000000000001', $1, 'SG-2026-000001',
+        'DOCUMENT', '58000008-0000-4000-8000-000000000001',
+        'a' || repeat('1', 63), 'USER',
+        'eeeeeeee-0000-4000-8000-000000000001', 'ISO Signer A', 'SENT'),
+       ('58000013-0000-4000-8000-000000000002', $2, 'SG-2026-000002',
+        'DOCUMENT', '58000008-0000-4000-8000-000000000002',
+        'b' || repeat('2', 63), 'USER',
+        'eeeeeeee-0000-4000-8000-000000000002', 'ISO Signer B', 'SENT')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO signature_events
+       (id, tenant_id, request_id, event_kind)
+     VALUES
+       ('58000014-0000-4000-8000-000000000001', $1,
+        '58000013-0000-4000-8000-000000000001', 'SENT'),
+       ('58000014-0000-4000-8000-000000000002', $2,
+        '58000013-0000-4000-8000-000000000002', 'SENT')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO signing_authority_rules
+       (id, tenant_id, rule_no, role_key, document_type, amount_ceiling,
+        effective_from)
+     VALUES
+       ('58000015-0000-4000-8000-000000000001', $1, 'SA-2026-000001',
+        'owner', 'sales_invoice', 250000.0000, '2026-01-01'),
+       ('58000015-0000-4000-8000-000000000002', $2, 'SA-2026-000002',
+        'owner', 'sales_invoice', 250000.0000, '2026-01-01')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO board_resolutions
+       (id, tenant_id, resolution_no, meeting_date, title, resolution_text,
+        effective_date)
+     VALUES
+       ('58000016-0000-4000-8000-000000000001', $1, 'BRV-2026-000001',
+        '2026-06-01', 'ISO Resolution A', 'Resolved: the ISO test.',
+        '2026-06-01'),
+       ('58000016-0000-4000-8000-000000000002', $2, 'BRV-2026-000002',
+        '2026-06-01', 'ISO Resolution B', 'Resolved: the ISO test.',
+        '2026-06-01')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO contract_obligations
+       (id, tenant_id, obligation_no, contract_family, contract_ref,
+        counterparty_ref, duty, due_rule, next_due_at)
+     VALUES
+       ('58000017-0000-4000-8000-000000000001', $1, 'CO-2026-000001',
+        'SERVICE', '58000008-0000-4000-8000-000000000001',
+        'b5b5b5b5-0000-4000-8000-000000000001',
+        'ISO Obligation A', '{"kind":"ONE_OFF","due":"2027-03-01"}',
+        '2027-03-01'),
+       ('58000017-0000-4000-8000-000000000002', $2, 'CO-2026-000002',
+        'SERVICE', '58000008-0000-4000-8000-000000000002',
+        'b5b5b5b5-0000-4000-8000-000000000002',
+        'ISO Obligation B', '{"kind":"ONE_OFF","due":"2027-03-01"}',
+        '2027-03-01')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+
   // -- seedFixtures end --
 
 }
 
 /** Where each table's tenant-owned row id lives, per table. */
 const OWN_ROW: Record<string, [string, string]> = {
+  // PHASE-058 (W-133, dated 2026-12-08 — same increment as the registry
+  // widening): the Enterprise Identity & Governance family's SEVENTEEN
+  // tables' own-row pair (the 5800000N id block).
+  sso_configurations: [
+    "58000001-0000-4000-8000-000000000001",
+    "58000001-0000-4000-8000-000000000002",
+  ],
+  ldap_configurations: [
+    "58000002-0000-4000-8000-000000000001",
+    "58000002-0000-4000-8000-000000000002",
+  ],
+  scim_tokens: [
+    "58000003-0000-4000-8000-000000000001",
+    "58000003-0000-4000-8000-000000000002",
+  ],
+  user_passkeys: [
+    "58000004-0000-4000-8000-000000000001",
+    "58000004-0000-4000-8000-000000000002",
+  ],
+  data_subject_requests: [
+    "58000005-0000-4000-8000-000000000001",
+    "58000005-0000-4000-8000-000000000002",
+  ],
+  consent_records: [
+    "58000006-0000-4000-8000-000000000001",
+    "58000006-0000-4000-8000-000000000002",
+  ],
+  retention_policies: [
+    "58000007-0000-4000-8000-000000000001",
+    "58000007-0000-4000-8000-000000000002",
+  ],
+  internal_audit_programs: [
+    "58000008-0000-4000-8000-000000000001",
+    "58000008-0000-4000-8000-000000000002",
+  ],
+  risk_registers: [
+    "58000009-0000-4000-8000-000000000001",
+    "58000009-0000-4000-8000-000000000002",
+  ],
+  fraud_rules: [
+    "58000010-0000-4000-8000-000000000001",
+    "58000010-0000-4000-8000-000000000002",
+  ],
+  fraud_cases: [
+    "58000011-0000-4000-8000-000000000001",
+    "58000011-0000-4000-8000-000000000002",
+  ],
+  sod_rules: [
+    "58000012-0000-4000-8000-000000000001",
+    "58000012-0000-4000-8000-000000000002",
+  ],
+  signature_requests: [
+    "58000013-0000-4000-8000-000000000001",
+    "58000013-0000-4000-8000-000000000002",
+  ],
+  signature_events: [
+    "58000014-0000-4000-8000-000000000001",
+    "58000014-0000-4000-8000-000000000002",
+  ],
+  signing_authority_rules: [
+    "58000015-0000-4000-8000-000000000001",
+    "58000015-0000-4000-8000-000000000002",
+  ],
+  board_resolutions: [
+    "58000016-0000-4000-8000-000000000001",
+    "58000016-0000-4000-8000-000000000002",
+  ],
+  contract_obligations: [
+    "58000017-0000-4000-8000-000000000001",
+    "58000017-0000-4000-8000-000000000002",
+  ],
   // PHASE-057 (W-117, dated 2026-12-07 — same increment as the registry
   // widening, the 056 W-97 lesson honored): the BI & Analytics family's
   // EIGHT tables' own-row pair (the 5700000N id block).
@@ -5774,6 +6082,95 @@ const OWN_ROW: Record<string, [string, string]> = {
  * Single parameter $1 = the FOREIGN tenant id, applied under the caller's
  * own GUC. */
 const MISMATCHED_INSERT: Record<string, string> = {
+  // PHASE-058 (W-133, dated 2026-12-08 — same increment as the registry
+  // widening): the composite FK refs point at TENANT B's own fixtures so
+  // the FKs resolve and the RLS mismatch is the actual 42501 failure.
+  sso_configurations: `INSERT INTO sso_configurations
+     (id, tenant_id, config_no, name, protocol, saml_metadata, verified_domains)
+     VALUES ('58000001-3000-4000-8000-000000000003', $1, 'SSO-2026-000003',
+             'Attack SSO', 'SAML', '<EntityDescriptor xmlns="urn:oasis:names:tc:SAML:2.0:metadata"></EntityDescriptor>',
+             ARRAY['atk.test'])`,
+  ldap_configurations: `INSERT INTO ldap_configurations
+     (id, tenant_id, config_no, name, host, bind_dn,
+      bind_credentials_envelope, search_base)
+     VALUES ('58000002-3000-4000-8000-000000000003', $1, 'LDAP-2026-000003',
+             'Attack LDAP', 'ldap.atk.test', 'cn=atk,dc=atk,dc=test',
+             '{"kty":"oct","k":"YXRr"}', 'dc=atk,dc=test')`,
+  scim_tokens: `INSERT INTO scim_tokens
+     (id, tenant_id, name, token_hash, token_prefix)
+     VALUES ('58000003-3000-4000-8000-000000000003', $1, 'Attack SCIM',
+             'c' || repeat('3', 63), 'scimatk')`,
+  user_passkeys: `INSERT INTO user_passkeys
+     (id, tenant_id, user_id, credential_id, public_key, nickname)
+     VALUES ('58000004-3000-4000-8000-000000000003', $1,
+             'eeeeeeee-0000-4000-8000-000000000002', 'atk-passkey',
+             'AQ8IYXRrLXBhc3NrZXk=', 'Attack Passkey')`,
+  data_subject_requests: `INSERT INTO data_subject_requests
+     (id, tenant_id, request_no, subject_type, subject_ref, request_type)
+     VALUES ('58000005-3000-4000-8000-000000000003', $1, 'DSR-2026-000003',
+             'PARTNER_CONTACT', 'b6b6b6b6-0000-4000-8000-000000000002',
+             'ACCESS')`,
+  consent_records: `INSERT INTO consent_records
+     (id, tenant_id, partner_contact_id, purpose, channel, granted_at)
+     VALUES ('58000006-3000-4000-8000-000000000003', $1,
+             'b6b6b6b6-0000-4000-8000-000000000002', 'marketing', 'EMAIL',
+             '2026-11-01T00:00:00Z')`,
+  retention_policies: `INSERT INTO retention_policies
+     (id, tenant_id, policy_no, entity_class, period_months, action)
+     VALUES ('58000007-3000-4000-8000-000000000003', $1, 'RP-2026-000003',
+             'non_journal_log', 12, 'ANONYMIZE')`,
+  internal_audit_programs: `INSERT INTO internal_audit_programs
+     (id, tenant_id, record_no, kind, title, period_start, period_end,
+      program_status)
+     VALUES ('58000008-3000-4000-8000-000000000003', $1, 'IA-2026-000003',
+             'PROGRAM', 'Attack Audit Program', '2026-01-01', '2026-12-31',
+             'PLANNED')`,
+  risk_registers: `INSERT INTO risk_registers
+     (id, tenant_id, risk_no, category, title, likelihood, impact)
+     VALUES ('58000009-3000-4000-8000-000000000003', $1, 'RK-2026-000003',
+             'financial', 'Attack Risk', 4, 5)`,
+  fraud_rules: `INSERT INTO fraud_rules
+     (id, tenant_id, rule_no, name, kind, target, params)
+     VALUES ('58000010-3000-4000-8000-000000000003', $1, 'FR-2026-000003',
+             'Attack Rule', 'THRESHOLD', 'GL', '{}')`,
+  fraud_cases: `INSERT INTO fraud_cases
+     (id, tenant_id, case_no, rule_id, subject_type, subject_ref, summary)
+     VALUES ('58000011-3000-4000-8000-000000000003', $1, 'FC-2026-000003',
+             '58000010-0000-4000-8000-000000000002', 'USER',
+             'eeeeeeee-0000-4000-8000-000000000002', 'Attack Case')`,
+  sod_rules: `INSERT INTO sod_rules
+     (id, tenant_id, rule_no, name, role_a, role_b, severity)
+     VALUES ('58000012-3000-4000-8000-000000000003', $1, 'SD-2026-000003',
+             'Attack SoD', 'accountant', 'owner', 'BLOCKING')`,
+  signature_requests: `INSERT INTO signature_requests
+     (id, tenant_id, request_no, doc_type, doc_ref, document_hash,
+      signer_type, signer_user_id, signer_name)
+     VALUES ('58000013-3000-4000-8000-000000000003', $1, 'SG-2026-000003',
+             'DOCUMENT', '58000008-0000-4000-8000-000000000002',
+             'd' || repeat('4', 63), 'USER',
+             'eeeeeeee-0000-4000-8000-000000000002', 'Attack Signer')`,
+  signature_events: `INSERT INTO signature_events
+     (id, tenant_id, request_id, event_kind)
+     VALUES ('58000014-3000-4000-8000-000000000003', $1,
+             '58000013-0000-4000-8000-000000000002', 'VIEWED')`,
+  signing_authority_rules: `INSERT INTO signing_authority_rules
+     (id, tenant_id, rule_no, role_key, document_type, amount_ceiling,
+      effective_from)
+     VALUES ('58000015-3000-4000-8000-000000000003', $1, 'SA-2026-000003',
+             'owner', 'sales_invoice', 900000.0000, '2026-01-01')`,
+  board_resolutions: `INSERT INTO board_resolutions
+     (id, tenant_id, resolution_no, meeting_date, title, resolution_text,
+      effective_date)
+     VALUES ('58000016-3000-4000-8000-000000000003', $1, 'BRV-2026-000003',
+             '2026-06-01', 'Attack Resolution', 'Resolved: the attack.',
+             '2026-06-01')`,
+  contract_obligations: `INSERT INTO contract_obligations
+     (id, tenant_id, obligation_no, contract_family, contract_ref,
+      counterparty_ref, duty, due_rule)
+     VALUES ('58000017-3000-4000-8000-000000000003', $1, 'CO-2026-000003',
+             'SERVICE', '58000008-0000-4000-8000-000000000002',
+             'b5b5b5b5-0000-4000-8000-000000000002', 'Attack Obligation',
+             '{"kind":"ONE_OFF","due":"2027-03-01"}')`,
   // PHASE-057 (W-117, dated 2026-12-07 — same increment as the registry
   // widening): the composite FK refs point at TENANT B's own fixtures so
   // the FKs resolve and the RLS mismatch is the actual 42501 failure.
@@ -7483,7 +7880,11 @@ describe("generated attack suite A1–A10 — as erp_app", () => {
                                         ? "note"
                                         : table === "returnable_packaging_movements"
                                           ? "note"
-                                          : "updated_at";
+                                          // PHASE-058 (0185): the append-only
+                                          // signature evidence carries note.
+                                          : table === "signature_events"
+                                            ? "note"
+                                            : "updated_at";
         await expect(
           app.query(`UPDATE ${table} SET ${column} = ${column} WHERE ${idColumn} = $1`, [
             foreignRow,

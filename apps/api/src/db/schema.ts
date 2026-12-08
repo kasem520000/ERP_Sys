@@ -14440,3 +14440,505 @@ export const kpiSnapshots = pgTable(
     ),
   ],
 );
+
+/**
+ * PHASE-058 (W-133 — T-01, CR-28; migrations 0182–0186): the Enterprise
+ * Identity & Governance family's SEVENTEEN tables — the identity federation
+ * (sso_configurations, ldap_configurations, scim_tokens, user_passkeys —
+ * 0182), the governance privacy (data_subject_requests, consent_records,
+ * retention_policies — 0183), the governance audit (internal_audit_programs,
+ * risk_registers, fraud_rules, fraud_cases, sod_rules — 0184), the
+ * governance signatures (signature_requests, signature_events — 0185), and
+ * the v3.1/CR-46 registers (signing_authority_rules, board_resolutions,
+ * contract_obligations — 0186). Every constraint/index name mirrors the SQL
+ * 1:1 (the migration-Drizzle parity law); the composite tenant FKs
+ * reference the parents' own (id, tenant_id) uniques.
+ */
+export const ssoConfigurations = pgTable(
+  "sso_configurations",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    updatedBy: uuid("updated_by"),
+    configNo: text("config_no").notNull(),
+    name: text("name").notNull(),
+    nameAr: text("name_ar"),
+    protocol: text("protocol").notNull(),
+    status: text("status").notNull().default("DRAFT"),
+    samlMetadata: text("saml_metadata"),
+    oidcDiscoveryUrl: text("oidc_discovery_url"),
+    oidcClientId: text("oidc_client_id"),
+    clientSecretEnvelope: jsonb("client_secret_envelope"),
+    attributeMapping: jsonb("attribute_mapping").notNull().default({}),
+    jitRules: jsonb("jit_rules").notNull().default({ enabled: false }),
+    verifiedDomains: text("verified_domains").array().notNull().default([]),
+    displayOrder: integer("display_order").notNull().default(0),
+  },
+  (table) => [
+    uniqueIndex("uq_sso_configurations_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_sso_configurations_tenant_no").on(table.tenantId, table.configNo),
+    uniqueIndex("ux_sso_configurations_tenant_active_protocol")
+      .on(table.tenantId, table.protocol)
+      .where(sql`${table.status} = 'ACTIVE'`),
+    index("ix_sso_configurations_tenant_status").on(table.tenantId, table.status),
+  ],
+);
+
+export const ldapConfigurations = pgTable(
+  "ldap_configurations",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    updatedBy: uuid("updated_by"),
+    configNo: text("config_no").notNull(),
+    name: text("name").notNull(),
+    nameAr: text("name_ar"),
+    host: text("host").notNull(),
+    port: integer("port").notNull().default(636),
+    useLdaps: boolean("use_ldaps").notNull().default(true),
+    bindDn: text("bind_dn").notNull(),
+    bindCredentialsEnvelope: jsonb("bind_credentials_envelope").notNull(),
+    searchBase: text("search_base").notNull(),
+    userFilter: text("user_filter").notNull().default("(objectClass=person)"),
+    groupFilters: jsonb("group_filters").notNull().default([]),
+    groupRoleMap: jsonb("group_role_map").notNull().default({}),
+    attributeMap: jsonb("attribute_map").notNull().default({}),
+    syncCron: text("sync_cron").notNull().default("0 3 * * *"),
+    status: text("status").notNull().default("DRAFT"),
+    lastSyncAt: timestamp("last_sync_at", { withTimezone: true, mode: "string" }),
+    lastSyncStatus: text("last_sync_status"),
+    lastSyncError: text("last_sync_error"),
+  },
+  (table) => [
+    uniqueIndex("uq_ldap_configurations_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_ldap_configurations_tenant_no").on(table.tenantId, table.configNo),
+    uniqueIndex("ux_ldap_configurations_tenant_active")
+      .on(table.tenantId)
+      .where(sql`${table.status} = 'ACTIVE'`),
+    index("ix_ldap_configurations_tenant_status").on(table.tenantId, table.status),
+  ],
+);
+
+export const scimTokens = pgTable(
+  "scim_tokens",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    name: text("name").notNull(),
+    tokenHash: char("token_hash", { length: 64 }).notNull(),
+    tokenPrefix: text("token_prefix").notNull(),
+    rotatedFrom: uuid("rotated_from"),
+    expiresAt: timestamp("expires_at", { withTimezone: true, mode: "string" }),
+    lastUsedAt: timestamp("last_used_at", { withTimezone: true, mode: "string" }),
+    revokedAt: timestamp("revoked_at", { withTimezone: true, mode: "string" }),
+  },
+  (table) => [
+    uniqueIndex("uq_scim_tokens_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_scim_tokens_hash").on(table.tokenHash),
+    index("ix_scim_tokens_tenant_revoked").on(table.tenantId, table.revokedAt),
+  ],
+);
+
+export const userPasskeys = pgTable(
+  "user_passkeys",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    userId: uuid("user_id").notNull(),
+    credentialId: text("credential_id").notNull(),
+    publicKey: text("public_key").notNull(),
+    transports: text("transports").array().notNull().default([]),
+    signCount: integer("sign_count").notNull().default(0),
+    nickname: text("nickname").notNull(),
+    active: boolean("active").notNull().default(true),
+    lastUsedAt: timestamp("last_used_at", { withTimezone: true, mode: "string" }),
+  },
+  (table) => [
+    uniqueIndex("uq_user_passkeys_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_user_passkeys_tenant_user_credential").on(
+      table.tenantId,
+      table.userId,
+      table.credentialId,
+    ),
+    index("ix_user_passkeys_tenant_user_active").on(
+      table.tenantId,
+      table.userId,
+      table.active,
+    ),
+  ],
+);
+
+export const dataSubjectRequests = pgTable(
+  "data_subject_requests",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    updatedBy: uuid("updated_by"),
+    requestNo: text("request_no").notNull(),
+    subjectType: text("subject_type").notNull(),
+    subjectRef: uuid("subject_ref").notNull(),
+    subjectEmail: text("subject_email"),
+    requestType: text("request_type").notNull(),
+    status: text("status").notNull().default("INTAKE"),
+    identityVerified: boolean("identity_verified").notNull().default(false),
+    legalHold: boolean("legal_hold").notNull().default(false),
+    receivedAt: timestamp("received_at", { withTimezone: true, mode: "string" })
+      .notNull()
+      .defaultNow(),
+    verifiedAt: timestamp("verified_at", { withTimezone: true, mode: "string" }),
+    dueAt: timestamp("due_at", { withTimezone: true, mode: "string" }),
+    fulfilledAt: timestamp("fulfilled_at", { withTimezone: true, mode: "string" }),
+    handlerId: uuid("handler_id"),
+    exportArtifact: jsonb("export_artifact"),
+    anonymizationEvidence: jsonb("anonymization_evidence"),
+    notes: text("notes"),
+  },
+  (table) => [
+    uniqueIndex("uq_data_subject_requests_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_data_subject_requests_tenant_no").on(table.tenantId, table.requestNo),
+    index("ix_data_subject_requests_tenant_status").on(table.tenantId, table.status),
+    index("ix_data_subject_requests_tenant_due").on(table.tenantId, table.dueAt),
+  ],
+);
+
+export const consentRecords = pgTable(
+  "consent_records",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    updatedBy: uuid("updated_by"),
+    partnerContactId: uuid("partner_contact_id").notNull(),
+    purpose: text("purpose").notNull(),
+    channel: text("channel").notNull(),
+    grantedAt: timestamp("granted_at", { withTimezone: true, mode: "string" }).notNull(),
+    withdrawnAt: timestamp("withdrawn_at", { withTimezone: true, mode: "string" }),
+    evidenceSource: text("evidence_source"),
+    notes: text("notes"),
+  },
+  (table) => [
+    uniqueIndex("uq_consent_records_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_consent_records_tenant_contact_purpose_channel").on(
+      table.tenantId,
+      table.partnerContactId,
+      table.purpose,
+      table.channel,
+    ),
+    index("ix_consent_records_tenant_contact").on(table.tenantId, table.partnerContactId),
+  ],
+);
+
+export const retentionPolicies = pgTable(
+  "retention_policies",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    updatedBy: uuid("updated_by"),
+    policyNo: text("policy_no").notNull(),
+    entityClass: text("entity_class").notNull(),
+    periodMonths: integer("period_months").notNull(),
+    action: text("action").notNull(),
+    legalHold: boolean("legal_hold").notNull().default(false),
+    active: boolean("active").notNull().default(true),
+    lastRunAt: timestamp("last_run_at", { withTimezone: true, mode: "string" }),
+    lastRunCounts: jsonb("last_run_counts"),
+    lastDryRunAt: timestamp("last_dry_run_at", { withTimezone: true, mode: "string" }),
+    lastDryRunCounts: jsonb("last_dry_run_counts"),
+    notes: text("notes"),
+  },
+  (table) => [
+    uniqueIndex("uq_retention_policies_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_retention_policies_tenant_no").on(table.tenantId, table.policyNo),
+    uniqueIndex("uq_retention_policies_tenant_class").on(table.tenantId, table.entityClass),
+    index("ix_retention_policies_tenant_active").on(table.tenantId, table.active),
+  ],
+);
+
+export const internalAuditPrograms = pgTable(
+  "internal_audit_programs",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    updatedBy: uuid("updated_by"),
+    recordNo: text("record_no").notNull(),
+    kind: text("kind").notNull(),
+    parentId: uuid("parent_id"),
+    title: text("title").notNull(),
+    titleAr: text("title_ar"),
+    description: text("description"),
+    periodStart: date("period_start"),
+    periodEnd: date("period_end"),
+    programStatus: text("program_status"),
+    severity: text("severity"),
+    findingStatus: text("finding_status"),
+    capaRef: text("capa_ref"),
+    targetDate: date("target_date"),
+    closedAt: timestamp("closed_at", { withTimezone: true, mode: "string" }),
+    ownerId: uuid("owner_id"),
+  },
+  (table) => [
+    uniqueIndex("uq_internal_audit_programs_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_internal_audit_programs_tenant_no").on(table.tenantId, table.recordNo),
+    index("ix_internal_audit_programs_tenant_kind").on(table.tenantId, table.kind),
+    index("ix_internal_audit_programs_tenant_parent").on(table.tenantId, table.parentId),
+  ],
+);
+
+export const riskRegisters = pgTable(
+  "risk_registers",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    updatedBy: uuid("updated_by"),
+    riskNo: text("risk_no").notNull(),
+    category: text("category").notNull(),
+    title: text("title").notNull(),
+    titleAr: text("title_ar"),
+    description: text("description"),
+    likelihood: integer("likelihood").notNull(),
+    impact: integer("impact").notNull(),
+    mitigation: text("mitigation"),
+    treatment: text("treatment").notNull().default("MITIGATE"),
+    ownerId: uuid("owner_id"),
+    reviewCycleDays: integer("review_cycle_days").notNull().default(90),
+    nextReviewAt: date("next_review_at"),
+    status: text("status").notNull().default("OPEN"),
+  },
+  (table) => [
+    uniqueIndex("uq_risk_registers_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_risk_registers_tenant_no").on(table.tenantId, table.riskNo),
+    index("ix_risk_registers_tenant_status").on(table.tenantId, table.status),
+    index("ix_risk_registers_tenant_review_due").on(table.tenantId, table.nextReviewAt),
+  ],
+);
+
+export const fraudRules = pgTable(
+  "fraud_rules",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    updatedBy: uuid("updated_by"),
+    ruleNo: text("rule_no").notNull(),
+    name: text("name").notNull(),
+    nameAr: text("name_ar"),
+    kind: text("kind").notNull(),
+    target: text("target").notNull(),
+    params: jsonb("params").notNull().default({}),
+    scheduleCron: text("schedule_cron").notNull().default("0 */4 * * *"),
+    severity: text("severity").notNull().default("MEDIUM"),
+    active: boolean("active").notNull().default(true),
+    lastFiredAt: timestamp("last_fired_at", { withTimezone: true, mode: "string" }),
+    lastEvaluatedAt: timestamp("last_evaluated_at", { withTimezone: true, mode: "string" }),
+  },
+  (table) => [
+    uniqueIndex("uq_fraud_rules_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_fraud_rules_tenant_no").on(table.tenantId, table.ruleNo),
+    index("ix_fraud_rules_tenant_active").on(table.tenantId, table.active),
+  ],
+);
+
+export const fraudCases = pgTable(
+  "fraud_cases",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    updatedBy: uuid("updated_by"),
+    caseNo: text("case_no").notNull(),
+    ruleId: uuid("rule_id").notNull(),
+    subjectType: text("subject_type").notNull(),
+    subjectRef: uuid("subject_ref").notNull(),
+    summary: text("summary").notNull(),
+    detail: jsonb("detail").notNull().default({}),
+    status: text("status").notNull().default("OPEN"),
+    disposition: text("disposition"),
+    assignedTo: uuid("assigned_to"),
+    openedAt: timestamp("opened_at", { withTimezone: true, mode: "string" })
+      .notNull()
+      .defaultNow(),
+    closedAt: timestamp("closed_at", { withTimezone: true, mode: "string" }),
+  },
+  (table) => [
+    uniqueIndex("uq_fraud_cases_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_fraud_cases_tenant_no").on(table.tenantId, table.caseNo),
+    index("ix_fraud_cases_tenant_status").on(table.tenantId, table.status),
+    index("ix_fraud_cases_tenant_rule").on(table.tenantId, table.ruleId),
+  ],
+);
+
+export const sodRules = pgTable(
+  "sod_rules",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    updatedBy: uuid("updated_by"),
+    ruleNo: text("rule_no").notNull(),
+    name: text("name").notNull(),
+    nameAr: text("name_ar"),
+    roleA: text("role_a").notNull(),
+    roleB: text("role_b").notNull(),
+    severity: text("severity").notNull().default("BLOCKING"),
+    description: text("description"),
+    compensatingControl: text("compensating_control"),
+    exceptions: jsonb("exceptions").notNull().default([]),
+    active: boolean("active").notNull().default(true),
+  },
+  (table) => [
+    uniqueIndex("uq_sod_rules_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_sod_rules_tenant_no").on(table.tenantId, table.ruleNo),
+    uniqueIndex("uq_sod_rules_tenant_pair").on(table.tenantId, table.roleA, table.roleB),
+    index("ix_sod_rules_tenant_active").on(table.tenantId, table.active),
+  ],
+);
+
+export const signatureRequests = pgTable(
+  "signature_requests",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    updatedBy: uuid("updated_by"),
+    requestNo: text("request_no").notNull(),
+    docType: text("doc_type").notNull(),
+    docRef: uuid("doc_ref").notNull(),
+    docLabel: text("doc_label"),
+    documentHash: char("document_hash", { length: 64 }).notNull(),
+    signerType: text("signer_type").notNull(),
+    signerUserId: uuid("signer_user_id"),
+    signerPartnerContactId: uuid("signer_partner_contact_id"),
+    signerName: text("signer_name").notNull(),
+    signerEmail: text("signer_email"),
+    status: text("status").notNull().default("SENT"),
+    authorityRuleNo: text("authority_rule_no"),
+    authorityCheckedAt: timestamp("authority_checked_at", { withTimezone: true, mode: "string" }),
+    authorityOutcome: text("authority_outcome"),
+    expiresAt: timestamp("expires_at", { withTimezone: true, mode: "string" }),
+    completedAt: timestamp("completed_at", { withTimezone: true, mode: "string" }),
+    notes: text("notes"),
+  },
+  (table) => [
+    uniqueIndex("uq_signature_requests_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_signature_requests_tenant_no").on(table.tenantId, table.requestNo),
+    index("ix_signature_requests_tenant_status").on(table.tenantId, table.status),
+    index("ix_signature_requests_tenant_doc").on(
+      table.tenantId,
+      table.docType,
+      table.docRef,
+    ),
+  ],
+);
+
+export const signatureEvents = pgTable(
+  "signature_events",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    requestId: uuid("request_id").notNull(),
+    eventKind: text("event_kind").notNull(),
+    ip: text("ip"),
+    userAgent: text("user_agent"),
+    hashVerified: boolean("hash_verified").notNull().default(true),
+    note: text("note"),
+  },
+  (table) => [
+    uniqueIndex("uq_signature_events_id_tenant").on(table.id, table.tenantId),
+    index("ix_signature_events_tenant_request").on(table.tenantId, table.requestId),
+  ],
+);
+
+export const signingAuthorityRules = pgTable(
+  "signing_authority_rules",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    updatedBy: uuid("updated_by"),
+    ruleNo: text("rule_no").notNull(),
+    roleKey: text("role_key").notNull(),
+    documentType: text("document_type").notNull(),
+    amountCeiling: numeric("amount_ceiling", { precision: 20, scale: 4 }),
+    currency: text("currency").notNull().default("SAR"),
+    effectiveFrom: date("effective_from").notNull(),
+    effectiveTo: date("effective_to"),
+    delegation: jsonb("delegation"),
+    sourcePolicyRef: text("source_policy_ref"),
+    active: boolean("active").notNull().default(true),
+    notes: text("notes"),
+  },
+  (table) => [
+    uniqueIndex("uq_signing_authority_rules_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_signing_authority_rules_tenant_no").on(table.tenantId, table.ruleNo),
+    index("ix_signing_authority_rules_tenant_active").on(table.tenantId, table.active),
+    index("ix_signing_authority_rules_tenant_role_doc").on(
+      table.tenantId,
+      table.roleKey,
+      table.documentType,
+    ),
+  ],
+);
+
+export const boardResolutions = pgTable(
+  "board_resolutions",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    updatedBy: uuid("updated_by"),
+    resolutionNo: text("resolution_no").notNull(),
+    meetingDate: date("meeting_date").notNull(),
+    title: text("title").notNull(),
+    titleAr: text("title_ar"),
+    resolutionText: text("resolution_text").notNull(),
+    resolutionTextAr: text("resolution_text_ar"),
+    effectiveDate: date("effective_date").notNull(),
+    status: text("status").notNull().default("ADOPTED"),
+    attachments: jsonb("attachments").notNull().default([]),
+    authorizedTransactions: jsonb("authorized_transactions").notNull().default([]),
+    amendments: jsonb("amendments").notNull().default([]),
+    notes: text("notes"),
+  },
+  (table) => [
+    uniqueIndex("uq_board_resolutions_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_board_resolutions_tenant_no").on(table.tenantId, table.resolutionNo),
+    index("ix_board_resolutions_tenant_meeting").on(table.tenantId, table.meetingDate),
+  ],
+);
+
+export const contractObligations = pgTable(
+  "contract_obligations",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    updatedBy: uuid("updated_by"),
+    obligationNo: text("obligation_no").notNull(),
+    contractFamily: text("contract_family").notNull(),
+    contractRef: uuid("contract_ref").notNull(),
+    counterpartyRef: uuid("counterparty_ref").notNull(),
+    duty: text("duty").notNull(),
+    dutyAr: text("duty_ar"),
+    dueRule: jsonb("due_rule").notNull(),
+    penaltyExposure: numeric("penalty_exposure", { precision: 20, scale: 4 }),
+    penaltyCurrency: text("penalty_currency"),
+    evidenceRef: text("evidence_ref"),
+    status: text("status").notNull().default("ACTIVE"),
+    nextDueAt: date("next_due_at"),
+    lastAlertAt: timestamp("last_alert_at", { withTimezone: true, mode: "string" }),
+    notes: text("notes"),
+  },
+  (table) => [
+    uniqueIndex("uq_contract_obligations_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_contract_obligations_tenant_no").on(table.tenantId, table.obligationNo),
+    index("ix_contract_obligations_tenant_status").on(table.tenantId, table.status),
+    index("ix_contract_obligations_tenant_due").on(table.tenantId, table.nextDueAt),
+  ],
+);

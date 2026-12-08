@@ -1378,6 +1378,80 @@ W-126 wave (pre-auth, token-resolved, read-only).
 > `analytics.kpi_engine` respectively (REPORT_CATALOG's PHASE-057 rows, registry 146 →
 > 148 — the §12 module-register reuse rule).
 
+### §3.34 `identity` (federation) & `governance` — Enterprise Identity & Governance (PHASE-058; catalog 416 → 431 at W-133)
+
+The Enterprise Identity & Governance phase (CR-28 + the v3.1/CR-46 extension, the W-132
+master plan's D-19): the SSO configuration register (SAML metadata import with the
+strict-verification harness + OIDC discovery with PKCE — the per-tenant test-this-configuration
+button before activation), the SCIM 2.0 provisioning plane (the hashed, rotatable,
+last-used-audited bearer tokens — the 055 api-keys class), the LDAP bridge (the server-side
+connector profiles with the sealed bind credentials), the WebAuthn passkeys (the
+challenge/verify enrollment with the clone-detection counter), the GDPR/CCPA data-subject
+request register (the INV-042 anonymization — never a deletion), the marketing-consent
+register (the 041 send-suppression check), the retention policies (the dry-run previews, the
+legal-hold supremacy), the internal audit module (programs → engagements → findings with the
+CAPA links), the corporate-risk register (L1-18), the fraud-detection rules engine (the
+DETERMINISTIC substrate — the 064 fence) with its case queue, the real SoD matrix (beyond
+`SELF_APPROVAL_BLOCKED`, evaluated at role-grant time), the audit-grade e-signature register
+(append-only evidence), the signing-authority matrix (L1-13, effective-dated with the
+time-boxed delegation), the board-resolutions register (L1-17), and the contractual-compliance
+register (L1-19, with the renewal alerts). **All FIFTEEN keys seed in migration `0187` §1
+(the W-133 foundation wave, 2026-12-08 — the permission catalog extends 416 → 431; seed =
+mirror, zero drift from the first increment; the PERMISSION_SEED_MIGRATIONS list extends in
+the SAME change — the 0152 lesson).** Role grants per 0187 §1: the owner template holds ALL
+FIFTEEN (the governance-admin class — the 0179 BI-admin precedent); the accountant gets the
+FOUR finance-adjacent keys (`governance.signatures` · `governance.authority` ·
+`governance.resolutions` · `governance.contracts` — the audit-trail reads the finance plane
+consumes); the viewer + cashier get NONE this wave (the boards' read surface rides the
+module's own manage keys — the 0169 viewer precedent's own class). The
+entitlement/authorization divergence (the §3.33 precedent, deliberate): the TWO FEATURE FLAGS
+— `identity.enterprise_sso` + `governance.suite` (the two-segment underscore shape, the F1
+law) — are the ENTITLEMENT keys: business + enterprise (0187 §2; STARTER gets none — the
+Stage-14 enterprise gate). The template-composable letter recorded: a flag may compose into
+industry templates; NO manifest enablement lands this wave (the closed-catalog registration
+rides the SAME increment at feature-catalog.ts). The fifteen keys below are the
+AUTHORIZATION surface and ride ROLES — never the plans. The SELF plane (own passkeys, own
+session list) rides the session routes — the notifications self-plane pattern, NO permission
+key for self resources.
+
+| Key | Description / الوصف | Template grants | Scope | Notes |
+|---|---|---|---|---|
+| `identity.sso` | Manage the SSO configurations — the SAML metadata import and the OIDC discovery with the strict-verification harness and the test-this-configuration button / إدارة الدخول الموحد: بيانات SAML واكتشاف OIDC مع حرف التحقق الصارم وزر الاختبار | owner | tenant | yes (unsigned assertions, audience mismatches, and expired windows are typed rejections; domain verification is mandatory before activation — the §7 mitigation) |
+| `identity.scim` | Manage the SCIM 2.0 provisioning plane — the token console (hashed, rotatable, last-used audited) and the provisioning audit / إدارة توفير SCIM: لوحة الرموز المختومة القابلة للتدوير مع تدقيق آخر استخدام | owner | tenant | yes (the token is SHA-256 hashed at rest, the plaintext shown ONCE; the token NEVER appears in logs — the 055 api-keys class) |
+| `identity.ldap` | Manage the LDAP bridge configurations — the server-side connector profiles with the sealed bind credentials and the sync schedules / إدارة جسر LDAP: ملفات الموصل من جهة الخادم مع بيانات الدخول المختومة | owner | tenant | yes (server-side only — no direct browser LDAP, ever; the sync failures surface in the job console with actionable errors) |
+| `identity.passkeys` | Administer the user passkeys — the enrollment register, the deactivation, and the recovery path (the self plane rides the session routes) / إدارة مفاتيح المرور: سجل التسجيل والتعطيل ومسار الاستعادة | owner | tenant | yes (the challenge is single-use server-side state; origin + RP ID binding at both registration and authentication; the sign-counter regression check — the clone-detection law) |
+| `governance.dsr` | Manage the GDPR/CCPA data-subject-request register — the intake, the verification, the export and the INV-042 anonymization erase with the SLA clocks / إدارة سجل طلبات أصحاب البيانات مع ساعات SLA والإخفاء لا الحذف | owner | tenant | yes (the erase fulfillment is ANONYMIZATION, never deletion — the postings survive, the PII scrubs; a legal-held subject is untouched and the block is recorded) |
+| `governance.consent` | Manage the marketing-consent register — the per-contact purpose/channel matrix behind the send suppression check / إدارة سجل موافقات التسويق: مصفوفة الغرض والقناة خلف فحص الإيقاف | owner | tenant | yes (the 041 channel sends perform the suppression check — the ADDITIVE filter class; absent consent rows never widen an existing behavior) |
+| `governance.retention` | Manage the retention policies — the entity-class periods, the dry-run previews, the audited runs, and the legal-hold override (INV-042) / إدارة سياسات الاستبقاء مع المعاينة الجافة وأولوية الحجز القانوني | owner | tenant | yes (the journal-bearing classes are pinned to ANONYMIZE at the validation seam — a typed rejection on PURGE; the golden close-cycle test must stay green) |
+| `governance.audit` | Manage the internal audit module — the programs, the engagements, and the findings with the CAPA links / إدارة وحدة التدقيق الداخلي: البرامج والتعهدات والملاحظات مع روابط التصحيح | owner | tenant | yes (the programs → engagements → findings depth ladder is the shape floor; the findings carry severity + the CAPA links) |
+| `governance.risk` | Manage the corporate-risk register — the likelihood/impact axes, the mitigations, the owners, and the review cycles / إدارة سجل مخاطر المؤسسة: المحاور والتخفيف والمالك ودورات المراجعة | owner | tenant | yes (the review cycles feed the audit program — the L1-18 corporate-risk catalog's own binding) |
+| `governance.fraud` | Manage the fraud-detection engine — the deterministic rules and the case queue with the investigation states and the disposition / إدارة محرك كشف الاحتيال: القواعد الحتمية وطابور الحالات | owner | tenant | yes (DETERMINISTIC ONLY — threshold + deviation-from-pattern; the AI anomaly detection stays with PHASE-064, the phase doc's own fence) |
+| `governance.sod` | Manage the segregation-of-duties matrix — the role-pair conflicts, the compensating controls, and the exception approval path / إدارة مصفوفة فصل المهام: التعارضات والضوابط التعويضية ومسار الاستثناء | owner | tenant | yes (evaluated at role-grant time — a conflicting pair is blocked with a readable explanation; the exception records approver/reason/expiry and auto-lapses) |
+| `governance.signatures` | Manage the audit-grade e-signature register — the requests, the append-only evidence, and the hash verification (never a licensed trust-service signature) / إدارة التوقيع الإلكتروني التدقيقي: الطلبات والأدلة الإضافية والبصمة | owner + accountant | tenant | yes (the document hash is the frozen anchor — a later mutation invalidates the signature VISIBLY; the events are append-only with IP/UA and the hash re-verification at every event) |
+| `governance.authority` | Manage the consolidated signing-authority matrix — the role × document-type × ceiling register with the time-boxed delegation / إدارة مصفوفة صلاحيات التوقيع الموحدة مع التفويض المؤقت | owner + accountant | tenant | yes (the effective-dated surface generalizes the shipped BR-034 approval_policies; checked at e-signature time — a request outside the matrix is a typed rejection) |
+| `governance.resolutions` | Manage the board & shareholder resolutions register — the bilingual texts, the attachments, and the append-only amendment history / إدارة سجل قرارات مجلس الإدارة والمساهمين والتعديلات الإضافية فقط | owner + accountant | tenant | yes (an amendment ADDS its entry, never rewrites — the append-only history; the authorized-transaction links are the polymorphic refs the service resolves) |
+| `governance.contracts` | Manage the contractual-compliance register — the obligations across the contract families with the renewal alerts and the posture report / إدارة سجل الامتثال التعاقدي مع تنبيهات التجديد وتقرير الموقف | owner + accountant | tenant | yes (the obligation-level register across the SERVICE/PURCHASING/SUBCONTRACTOR families; the renewal alerts feed the notification center through the 041 ports) |
+
+**Guarded routes** (ROUTE_PERMISSIONS — the keys-seed-first discipline, the §3.23–§3.33
+precedent): the `/api/v1/identity/federation/*` + `/api/v1/governance/*` session-plane
+families land with the W-134…W-146 service waves, each route on the exact keys above; the
+SELF plane (the passkey enrollment + the own-session reads) rides SESSION_ROUTES (the
+notifications self-plane pattern); the SCIM plane (`/scim/v2`) is bearer-token authenticated
+through its OWN middleware (the 055 public-api class — NOT PUBLIC_ROUTES, the token IS the
+credential); the SSO login redirect + callback join PUBLIC_ROUTES (the pre-session class —
+the callback resolves the tenant + configuration BEFORE any session exists).
+
+> **[Dated 2026-12-08 (PHASE-058 W-133 — T-01, the foundation wave; the owner's launch
+> dispatch): the fifteen keys seeded; ROUTE_PERMISSIONS stays 1,473 = 1,473.]** Migration
+> 0187 §1 seeds the catalog 416 → 431 with ZERO route rows added — the keys land first and
+> the `/api/v1/identity/federation/*` + `/api/v1/governance/*` families bind them as the
+> W-134…W-146 service waves ship (every future route-row addition carries its own dated
+> note here, the 1,473 ledger discipline). The TWO FEATURE FLAGS (the ENTITLEMENT plane,
+> its own namespace) grant business + enterprise per 0187 §2 — starter at the DECLARED
+> NEUTRAL ZERO — with the template-composable letter recorded (NO manifest enablement this
+> wave) and the closed-catalog registration riding the SAME increment at feature-catalog.ts
+> (the W-73/W-97 honest-catch lesson).
+
 ## 4. Segregation of duties & approval limits
 
 1. **Creator ≠ approver** for every approval-separated action, unless the tenant enables

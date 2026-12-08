@@ -287,6 +287,10 @@ const PERMISSION_SEED_MIGRATIONS: readonly string[] = [
   // PHASE-057 (Blueprint v3.0 · CR-27): 0179 seeds the SIX analytics keys
   // (matrix §3.33; 410 → 416 — the SAME-change extension, the 0152 lesson).
   "apps/api/migrations/0179_analytics_grants.sql",
+  // PHASE-058 (Blueprint v3.0 · CR-28 + the v3.1/CR-46 extension, W-133):
+  // 0187 seeds the FIFTEEN identity/governance keys (matrix §3.34;
+  // 416 → 431 — the SAME-change extension, the 0152 lesson carried).
+  "apps/api/migrations/0187_identity_governance_grants.sql",
 ];
 
 export async function main(): Promise<void> {

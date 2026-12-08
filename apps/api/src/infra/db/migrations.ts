@@ -1133,6 +1133,24 @@ export const MIGRATIONS: readonly string[] = [
   // — the service hashes it, the projection resolves the exact hash, the
   // expiry/revocation floors stay at the service). The chain 180 → 181.
   "0181_analytics_share_public_resolution",
+  // PHASE-058 (W-133 — T-01, CR-28 + the v3.1/CR-46 extension, dated
+  // 2026-12-08): the Enterprise Identity & Governance foundation's SIX
+  // slots — 0182 the identity federation (sso_configurations,
+  // ldap_configurations, scim_tokens, user_passkeys) · 0183 the
+  // governance privacy (data_subject_requests, consent_records,
+  // retention_policies) · 0184 the governance audit
+  // (internal_audit_programs, risk_registers, fraud_rules, fraud_cases,
+  // sod_rules) · 0185 the governance signatures (signature_requests,
+  // signature_events — the append-only evidence ledger) · 0186 the
+  // v3.1/CR-46 registers (signing_authority_rules, board_resolutions,
+  // contract_obligations) · 0187 the data-only grants block (the
+  // FIFTEEN identity/governance keys + the TWO feature flags).
+  "0182_identity_federation",
+  "0183_governance_privacy",
+  "0184_governance_audit",
+  "0185_governance_signatures",
+  "0186_governance_v31_registers",
+  "0187_identity_governance_grants",
 ];
 
 /**

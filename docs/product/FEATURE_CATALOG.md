@@ -829,3 +829,21 @@ feature edge here).
 | key | Feature | Phase | Entitlement gate |
 |-----|---------|-------|------------------|
 | `analytics.self_service` | The BI self-service layer — the governed-dataset report builder (the dimension/measure picker over the code-level DATASETS registry — never raw SQL, every value a bound parameter; the pivot/cross-tab surfaces with the free drill-down and the drill-through to source documents), the drag-and-drop dashboards with their KPI tiles (the home strip included), the scheduled report delivery over the 041 channels with retry evidence (the honest F-7 closure — cron → run → artifact → email/WhatsApp), the report alerts with their dedupe windows, the KPI engine with its materialized snapshots and trend series, the side-by-side comparison with variance highlighting and what-if re-runs, the image/PDF/CSV export, and the scoped, expiring, read-only share tokens (`/analytics/*`) | 057 | business + enterprise |
+
+## PHASE-058 — the Enterprise Identity & Governance pack (CR-28 + the v3.1/CR-46 extension; the owner's launch dispatch, 2026-12-08)
+
+The TWO flags — seeded at migration 0187 §2 (the data-only grants block, the
+0179 pattern verbatim) with **all plans at the declared neutral zero and NO
+industry-template manifest enablements** (the standing pattern: HORIZONTAL
+capabilities, plan-gated never template-gated; the template-composable letter
+recorded). The closed catalog's dependency edges (`feature-catalog.ts`, the
+same-increment law): `identity.enterprise_sso` → [] (the SSO login paths ride
+the platform's own users-roles substrate — identity.mfa_policy's settings-plane
+precedent, never a feature edge) · `governance.suite` → [] (the renewal/alert
+dispatch rides the 041 hub's own surfaces — the channel-declaration law's own
+class, never a feature edge here).
+
+| key | Feature | Phase | Entitlement gate |
+|-----|---------|-------|------------------|
+| `identity.enterprise_sso` | The enterprise identity federation — the per-tenant SSO (SAML 2.0 metadata import with the strict signature-validation harness + OIDC discovery with mandatory PKCE; the tenant-resolved IdP redirect with JIT provisioning and the explicit account-linking policy — unverified domains are typed rejections), the SCIM 2.0 provisioning plane (Users + Groups with group→role rules, the hashed/rotatable/last-used-audited bearer tokens), the LDAP bridge (the server-side connector with the sealed bind credentials and the scheduled sync/verify), and the WebAuthn passkeys alongside TOTP with the tenant-enforced MFA policy ladder (`/settings/sso`, `/settings/scim`, `/settings/ldap`) | 058 | business + enterprise |
+| `governance.suite` | The governance suite — the GDPR/CCPA data-subject-request register (intake → verification → export/erase with SLA clocks; the erase is INV-042 anonymization, never deletion), the marketing-consent register behind the send-suppression check, the retention policies with dry-run previews and the legal-hold override, the internal audit module (programs → engagements → findings with CAPA), the corporate-risk register with review cycles, the deterministic fraud-detection rules with the case queue, the real SoD matrix evaluated at role-grant time, the audit-grade e-signature (append-only evidence, hash-verified), the signing-authority matrix with time-boxed delegation, the board-resolutions register, and the contractual-compliance register with renewal alerts (`/governance/*`) | 058 | business + enterprise |

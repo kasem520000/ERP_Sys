@@ -241,6 +241,20 @@ export const FEATURE_DEPS: Readonly<Record<string, readonly string[]>> = Object.
   // feature flag); the scheduled delivery's CHANNELS ride the 041 hub's
   // own surfaces, never a feature edge here.
   "analytics.self_service": [],
+  // PHASE-058 (W-133 — T-01, CR-28; the 0187-seeded pair, D-19 of the
+  // master plan): the enterprise identity & governance pair. Honest
+  // edges: identity.enterprise_sso (the SSO login paths + the SCIM
+  // provisioning plane + the LDAP bridge) depends on the platform's own
+  // users-roles substrate (platform.users_roles is a settings-plane
+  // registration, never a feature flag — identity.mfa_policy's own
+  // precedent); governance.suite (the DSR register · the consent
+  // suppression · the retention automation · the internal audit · the
+  // risk register · the fraud engine · the SoD matrix · the
+  // e-signature · the three v3.1/CR-46 registers) rides the 041
+  // channel hub's own surfaces for the renewal/alert dispatch — never
+  // a feature edge here (the channel-declaration law's own class).
+  "identity.enterprise_sso": [],
+  "governance.suite": [],
   // reporting
   "reporting.engine": ["accounting.general_ledger"],
   "reporting.financial_statements": ["reporting.engine"],

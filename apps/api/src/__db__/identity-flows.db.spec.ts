@@ -253,7 +253,14 @@ describe("seeds (acceptance 9)", () => {
     // the alerts · the KPI engine · the shares; the drift CLI agrees:
     // matrix 416 = seed 416 — the 0179 six landed 410 → 416, the same
     // both-sides law).
-    expect(result.rows[0]?.n).toBe(416);
+    // + 15 PHASE-058 W-133 keys (0187 seed §1, matrix §3.34 — the
+    // enterprise identity & governance plane: the identity quartet
+    // (sso · scim · ldap · passkeys) + the governance octet (dsr ·
+    // consent · retention · audit · risk · fraud · sod · signatures) +
+    // the v3.1/CR-46 trio (authority · resolutions · contracts); the
+    // drift CLI agrees: matrix 431 = seed 431 — the 0187 fifteen
+    // landed 416 → 431, the same both-sides law).
+    expect(result.rows[0]?.n).toBe(431);
   });
 
   it("nine system templates with template grants; owner carries identity keys", async () => {
