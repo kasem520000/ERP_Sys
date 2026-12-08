@@ -239,6 +239,36 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/analytics/dashboards/widgets/:reportId/run",
     permission: "analytics.dashboards",
   },
+  // PHASE-057 (W-125 — T-10, CR-27; the 0179-seeded
+  // analytics.report_builder key — the comparison surface is the
+  // builder's own family): the side-by-side comparison's session-plane
+  // family — the re-run over the baseline + the alternate parameter
+  // sets (two periods, two same-tenant companies/branches, or a named
+  // WHAT-IF scenario — every override rides the SAME structured filter
+  // shape, the raw-SQL ban) + the variance table + the
+  // snapshot-annotations pinned on the definitions' own 0176 register.
+  // Every route feature-gated on analytics.self_service.
+  // ROUTE_PERMISSIONS 1,465 → 1,469.
+  {
+    method: "POST",
+    path: "/api/v1/analytics/comparisons/run",
+    permission: "analytics.report_builder",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/analytics/comparisons/:definitionId/annotations",
+    permission: "analytics.report_builder",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/analytics/comparisons/:definitionId/annotations",
+    permission: "analytics.report_builder",
+  },
+  {
+    method: "DELETE",
+    path: "/api/v1/analytics/comparisons/:definitionId/annotations/:annotationId",
+    permission: "analytics.report_builder",
+  },
   {
     method: "GET",
     path: "/api/v1/identity/users",

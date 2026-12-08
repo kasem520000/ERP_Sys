@@ -30,6 +30,12 @@
  * widget-grid layouts (the resolution order user → role → empty on the
  * 0176 §4 axes) + the KPI tiles' honest snapshot reads + the report
  * widgets' runs riding the SAME BuilderService executor.
+ *
+ * PHASE-057 (W-125 — T-10): the comparison surface joins — the
+ * side-by-side re-runs (the SAME runDefinition the builder board rides,
+ * twice — the baseline + the alternate parameter sets) + the
+ * decimal-safe variance table + the snapshot-annotations pinned on the
+ * definitions' own 0176 annotations register.
  */
 import { Module, type OnModuleInit } from "@nestjs/common";
 
@@ -48,11 +54,13 @@ import { KpiService } from "./application/kpi-service";
 import { ScheduleService } from "./application/schedule-service";
 import { AlertService } from "./application/alert-service";
 import { DashboardService } from "./application/dashboard-service";
+import { ComparisonService } from "./application/comparison-service";
 import { AnalyticsController } from "./presentation/analytics.controller";
 import { KpiController } from "./presentation/kpi.controller";
 import { ScheduleController } from "./presentation/schedule.controller";
 import { AlertController } from "./presentation/alert.controller";
 import { DashboardController } from "./presentation/dashboard.controller";
+import { ComparisonController } from "./presentation/comparison.controller";
 import { getBoss } from "../../infra/jobs/boss";
 import { registerKpiSnapshotSweepJob } from "./infrastructure/kpi-snapshot-sweep.job";
 import { registerScheduleDeliverySweepJob } from "./infrastructure/schedule-delivery-sweep.job";
@@ -71,6 +79,7 @@ import { registerAlertEvalSweepJob } from "./infrastructure/report-alert-eval-sw
     ScheduleController,
     AlertController,
     DashboardController,
+    ComparisonController,
   ],
   providers: [
     {
@@ -118,8 +127,16 @@ import { registerAlertEvalSweepJob } from "./infrastructure/report-alert-eval-sw
         new DashboardService(builder, kpis),
       inject: [BuilderService, KpiService],
     },
+    {
+      // W-125: the comparison surface rides the SAME builder executor
+      // (both sides' re-runs) — the DATA-SLOT law, never a parallel path;
+      // the annotations pin on the definitions' own register.
+      provide: ComparisonService,
+      useFactory: (builder: BuilderService) => new ComparisonService(builder),
+      inject: [BuilderService],
+    },
   ],
-  exports: [BuilderService, KpiService, ScheduleService, AlertService, DashboardService],
+  exports: [BuilderService, KpiService, ScheduleService, AlertService, DashboardService, ComparisonService],
 })
 export class AnalyticsModule implements OnModuleInit {
   constructor(

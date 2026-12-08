@@ -369,6 +369,9 @@ const FALLBACK_CRUMBS: Record<string, { group?: keyof Dictionary; label: keyof D
   // precedent: crumbs only; the sidebar stays registry-driven).
   "analytics/builder": { group: "navReports", label: "analyticsBuilderTitle" },
   "analytics/dashboards": { group: "navReports", label: "analyticsDashboardsTitle" },
+  // PHASE-057 (W-125 — T-10): the comparison surface rides the same
+  // fallback-crumbs mechanism (the W-127 NAV wave carries the sidebar).
+  "analytics/compare": { group: "navReports", label: "analyticsCompareTitle" },
 };
 
 /**

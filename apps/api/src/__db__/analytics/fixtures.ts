@@ -1,8 +1,10 @@
 /**
  * PHASE-057 (W-118/W-119) · the analytics db-suite fixtures — the dedicated
- * analytics tenant's own seeded book (three DRAFT sales invoices over two
- * months + one item's two lines), idempotent from any beforeAll (ON
- * CONFLICT DO NOTHING — the reporting fixtures' own re-entry discipline).
+ * analytics tenant's own seeded book (four DRAFT sales invoices over three
+ * months and two branches + one item's two lines), idempotent from any
+ * beforeAll (ON CONFLICT DO NOTHING — the reporting fixtures' own
+ * re-entry discipline). The W-125 fourth invoice (March, the second
+ * branch) is the cross-company arm's own book.
  */
 import type { Client } from "pg";
 
@@ -15,6 +17,7 @@ import { KpiService } from "../../modules/analytics/application/kpi-service";
 import { ScheduleService } from "../../modules/analytics/application/schedule-service";
 import { AlertService } from "../../modules/analytics/application/alert-service";
 import { DashboardService } from "../../modules/analytics/application/dashboard-service";
+import { ComparisonService } from "../../modules/analytics/application/comparison-service";
 import { TemplateService } from "../../modules/communication/application/template-service";
 import { OutboxService } from "../../modules/communication/application/outbox/outbox-service";
 import { ProviderConfigService } from "../../modules/communication/application/provider-config.service";
@@ -33,8 +36,14 @@ export const A_ACTOR = "5f5f5f5f-0000-4000-8000-00000000005f";
  * dispatches through BOTH 041 channels (EMAIL + WHATSAPP).
  */
 export const A_RECIPIENT = "5f5f5f5f-0000-4000-8000-00000000006f";
+/** PHASE-057 (W-125 — T-10): the HQ branch id — the cross-company arm's
+ * baseline axis (same-tenant companies/branches — never cross-tenant). */
+export const A_BRANCH_HQ = "58585858-0000-4000-8000-000000000001";
+/** PHASE-057 (W-125 — T-10): the SECOND branch id — the arm's alternate. */
+export const A_BRANCH_2 = "58585858-0000-4000-8000-000000000014";
 
-const BRANCH_ID = "58585858-0000-4000-8000-000000000001";
+const BRANCH_ID = A_BRANCH_HQ;
+const BRANCH_2_ID = A_BRANCH_2;
 const CUSTOMER_ID = "58585858-0000-4000-8000-000000000002";
 const UOM_ID = "58585858-0000-4000-8000-000000000003";
 const ITEM_ID = "58585858-0000-4000-8000-000000000004";
@@ -42,8 +51,15 @@ const CATEGORY_ID = "58585858-0000-4000-8000-000000000005";
 const INVOICE_1 = "58585858-0000-4000-8000-000000000011";
 const INVOICE_2 = "58585858-0000-4000-8000-000000000012";
 const INVOICE_3 = "58585858-0000-4000-8000-000000000013";
+/** PHASE-057 (W-125 — T-10): the second branch's own invoice (March — a
+ * month the existing specs' Jan/Feb windows never touch, so the shipped
+ * month-scoped assertions stay verbatim; the one full-year count
+ * disclosure rides the builder spec's own dated note). */
+const INVOICE_4 = "58585858-0000-4000-8000-000000000015";
 
-/** The seeded book: Jan 1,500 net (2 invoices) + Feb 250 net (1 invoice). */
+/** The seeded book: Jan 1,500 net (2 invoices) + Feb 250 net (1 invoice)
+ * on the HQ branch + Mar 300 net (1 invoice) on the SECOND branch (the
+ * W-125 cross-company arm's own book — same-tenant companies only). */
 export async function seedAnalyticsTenant(): Promise<Client> {
   const su = await superuserClient();
   await su.query(
@@ -101,6 +117,12 @@ export async function seedAnalyticsTenant(): Promise<Client> {
     [BRANCH_ID, TENANT_A],
   );
   await su.query(
+    `INSERT INTO branches (id, tenant_id, code, name, name_ar)
+     VALUES ($1, $2, 'STORE2', 'Store 2', 'الفرع الثاني')
+     ON CONFLICT (id) DO NOTHING`,
+    [BRANCH_2_ID, TENANT_A],
+  );
+  await su.query(
     `INSERT INTO partners (id, tenant_id, kind, code, name, name_ar)
      VALUES ($1, $2, 'CUSTOMER', 'C-1', 'ISO Analytics Customer', 'عميل التحليلات')
      ON CONFLICT (id) DO NOTHING`,
@@ -124,19 +146,20 @@ export async function seedAnalyticsTenant(): Promise<Client> {
      ON CONFLICT (id) DO NOTHING`,
     [ITEM_ID, TENANT_A, UOM_ID, CATEGORY_ID],
   );
-  const invoices: Array<[string, string, number, number]> = [
-    [INVOICE_1, "2026-01-10", 1000, 150],
-    [INVOICE_2, "2026-01-20", 500, 75],
-    [INVOICE_3, "2026-02-05", 250, 37.5],
+  const invoices: Array<[string, string, string, number, number]> = [
+    [INVOICE_1, BRANCH_ID, "2026-01-10", 1000, 150],
+    [INVOICE_2, BRANCH_ID, "2026-01-20", 500, 75],
+    [INVOICE_3, BRANCH_ID, "2026-02-05", 250, 37.5],
+    [INVOICE_4, BRANCH_2_ID, "2026-03-10", 300, 45],
   ];
-  for (const [id, date, net, tax] of invoices) {
+  for (const [id, branchId, date, net, tax] of invoices) {
     await su.query(
       `INSERT INTO sales_invoices
          (id, tenant_id, branch_id, customer_id, kind, invoice_date, due_date,
           currency_code, status, total_net, total_tax, total_gross, channel)
        VALUES ($1, $2, $3, $4, 'CREDIT', $5, $5, 'SAR', 'DRAFT', $6, $7, $8, 'STANDARD')
        ON CONFLICT (id) DO NOTHING`,
-      [id, TENANT_A, BRANCH_ID, CUSTOMER_ID, date, net, tax, net + tax],
+      [id, TENANT_A, branchId, CUSTOMER_ID, date, net, tax, net + tax],
     );
   }
   const lines: Array<[string, string, number, number, number]> = [
@@ -230,4 +253,19 @@ export function buildDashboardService(): DashboardService {
   const builder = new BuilderService(numbering);
   const kpis = new KpiService(numbering);
   return new DashboardService(builder, kpis);
+}
+
+/**
+ * PHASE-057 (W-125 — T-10): the comparison service over the SAME app-role
+ * wiring the module rides — the SAME builder executor (BOTH sides'
+ * re-runs ride runDefinition; the comparison never re-implements
+ * execution).
+ */
+export function buildComparisonService(): {
+  comparisons: ComparisonService;
+  builder: BuilderService;
+} {
+  const numbering = buildNumbering();
+  const builder = new BuilderService(numbering);
+  return { comparisons: new ComparisonService(builder), builder };
 }

@@ -9946,3 +9946,55 @@ export interface DashboardWidgetRunView {
   status: string;
   result: AnalyticsQueryResultView;
 }
+
+// -- PHASE-057 (W-125 — T-10): the comparison surface's wire envelopes --
+
+/** One side of the comparison — a re-run of the SAME saved report over its
+ * own parameter set (a period, a same-tenant company/branch, or a named
+ * WHAT-IF scenario — the label rides the envelope verbatim). */
+export interface ComparisonSideResultView {
+  label: string;
+  runId: string;
+  status: string;
+  result: AnalyticsQueryResultView;
+}
+
+/** One variance cell — the sides' own values VERBATIM (the wire's numeric
+ * strings) + the two DECIMAL-SAFE variances (the honest nulls on a
+ * missing side or a zero baseline — never a fabricated zero). */
+export interface ComparisonVarianceCellView {
+  baselineValue: string | number | boolean | null;
+  alternateValue: string | number | boolean | null;
+  absVariance: string | null;
+  pctVariance: string | null;
+}
+
+/** One variance row — the dimension-tuple key (the d_ wire aliases joined
+ * in the definition's own dimension order) + the per-measure cells. */
+export interface ComparisonVarianceRowView {
+  rowKey: string;
+  cells: Readonly<Record<string, ComparisonVarianceCellView>>;
+}
+
+/** POST /analytics/comparisons/run — the side-by-side comparison (the
+ * acceptance #8 envelope: both sides' verbatim results + the variance
+ * table — every run rides the SAME runDefinition the builder rides). */
+export interface ComparisonRunView {
+  definitionId: string;
+  dimensionIds: readonly string[];
+  measureIds: readonly string[];
+  baseline: ComparisonSideResultView;
+  alternate: ComparisonSideResultView;
+  variance: readonly ComparisonVarianceRowView[];
+}
+
+/** A note pinned to a comparison side's row (PP-23 — the definition's own
+ * annotations register, each entry typed {id, side, rowKey, note}). */
+export interface ComparisonAnnotationView {
+  id: string;
+  side: "BASELINE" | "ALTERNATE";
+  rowKey: string;
+  note: string;
+  createdAt: string;
+  createdBy: string | null;
+}

@@ -9126,6 +9126,52 @@ export interface Dictionary {
   analyticsDashboardsPublishedToast: string;
   analyticsDashboardsErrUnknownWidget: string;
   analyticsDashboardsErrRoleKey: string;
+  analyticsCompareTitle: string;
+  analyticsCompareSubtitle: string;
+  analyticsCompareModeLabel: string;
+  analyticsCompareModePeriod: string;
+  analyticsCompareModeCompany: string;
+  analyticsCompareReportLabel: string;
+  analyticsCompareReportEmpty: string;
+  analyticsCompareSideBaseline: string;
+  analyticsCompareSideAlternate: string;
+  analyticsCompareLabelBaseline: string;
+  analyticsCompareLabelAlternate: string;
+  analyticsCompareLabelHint: string;
+  analyticsCompareDateFrom: string;
+  analyticsCompareDateTo: string;
+  analyticsCompareBranch: string;
+  analyticsCompareBranchEmpty: string;
+  analyticsCompareRunButton: string;
+  analyticsCompareRunning: string;
+  analyticsCompareResultTitle: string;
+  analyticsCompareResultSubtitle: string;
+  analyticsCompareColRowKey: string;
+  analyticsCompareColBaseline: string;
+  analyticsCompareColAlternate: string;
+  analyticsCompareColAbs: string;
+  analyticsCompareColPct: string;
+  analyticsCompareVarianceEmpty: string;
+  analyticsCompareMissingValue: string;
+  analyticsCompareSidesTitle: string;
+  analyticsCompareCompanyHint: string;
+  analyticsCompareBenchmarkTitle: string;
+  analyticsCompareBenchmarkHint: string;
+  analyticsCompareAnnotateButton: string;
+  analyticsCompareAnnotationTitle: string;
+  analyticsCompareAnnotationSide: string;
+  analyticsCompareAnnotationSideBaseline: string;
+  analyticsCompareAnnotationSideAlternate: string;
+  analyticsCompareAnnotationNote: string;
+  analyticsCompareAnnotationConfirm: string;
+  analyticsCompareAnnotationToast: string;
+  analyticsCompareAnnotationListTitle: string;
+  analyticsCompareAnnotationEmpty: string;
+  analyticsCompareAnnotationRemove: string;
+  analyticsCompareAnnotationRemovedToast: string;
+  analyticsCompareErrUnknownFilter: string;
+  analyticsCompareErrBudget: string;
+  analyticsCompareErrDefinition: string;
   channelsTitle: string;
   channelsSubtitle: string;
   channelsColConnectionNo: string;
@@ -18324,6 +18370,52 @@ const ar: Dictionary = {
   analyticsDashboardsPublishedToast: "تم نشر قالب الدور",
   analyticsDashboardsErrUnknownWidget: "أداة تُشير إلى تعريف محذوف — أزيلوها ثم احفظوا",
   analyticsDashboardsErrRoleKey: "مفتاح الدور لا يطابق الشكل المطلوب (أحرف صغيرة وأرقام وشرطات سفلية)",
+  analyticsCompareTitle: "سطح المقارنة",
+  analyticsCompareSubtitle: "أعيدوا تشغيل التقرير المحفوظ نفسه مرتين جنباً إلى جنب — فترتان، أو شركتان/فرعان داخل المستأجر نفسه، أو سيناريو ماذا لو مسمّى — مع جدول الفروقات مطلقاً ونسبياً وتعليقات مثبَّتة على اللقطات.",
+  analyticsCompareModeLabel: "محور المقارنة",
+  analyticsCompareModePeriod: "فترتان",
+  analyticsCompareModeCompany: "شركتان/فرعان",
+  analyticsCompareReportLabel: "التقرير المحفوظ",
+  analyticsCompareReportEmpty: "لا تقارير محفوظة بعد — أنشئوا تقريراً في المنشئ أولاً.",
+  analyticsCompareSideBaseline: "الجانب الأساسي (أ)",
+  analyticsCompareSideAlternate: "الجانب البديل (ب)",
+  analyticsCompareLabelBaseline: "اسم الجانب الأساسي",
+  analyticsCompareLabelAlternate: "اسم الجانب البديل",
+  analyticsCompareLabelHint: "سمّوا الجانب البديل باسم السيناريو في مقارنات «ماذا لو» — الاسم يُسلَّم كما هو.",
+  analyticsCompareDateFrom: "من تاريخ",
+  analyticsCompareDateTo: "إلى تاريخ",
+  analyticsCompareBranch: "الفرع / الشركة",
+  analyticsCompareBranchEmpty: "لا فروع مقروءة بحقوقكم الحالية — تتوفر المقارنة الزمنية دائماً.",
+  analyticsCompareRunButton: "قارنوا",
+  analyticsCompareRunning: "جارٍ التشغيل…",
+  analyticsCompareResultTitle: "جدول الفروقات",
+  analyticsCompareResultSubtitle: "قيم الجانبين كما وصلت من السلك حرفياً، والفرق المطلق والنسبي محسوبان بعشريات آمنة — القيمة المفقودة على جانب تُعرض فراغاً أميناً لا صفراً مُختلقاً.",
+  analyticsCompareColRowKey: "المفتاح",
+  analyticsCompareColBaseline: "الأساسي",
+  analyticsCompareColAlternate: "البديل",
+  analyticsCompareColAbs: "الفرق المطلق",
+  analyticsCompareColPct: "الفرق النسبي ٪",
+  analyticsCompareVarianceEmpty: "لا صفوف فروقات بعد — شغّلوا المقارنة.",
+  analyticsCompareMissingValue: "—",
+  analyticsCompareSidesTitle: "النتائج جنباً إلى جنب",
+  analyticsCompareCompanyHint: "مقارنة الشركات هنا داخل المستأجر نفسه (فروع ذات كيانات قانونية) — لا مقارنة بين مستأجرين أبداً، ومسار التوحيد المالي لا يُمَسّ.",
+  analyticsCompareBenchmarkTitle: "المعايير الخارجية",
+  analyticsCompareBenchmarkHint: "مدخل مُعلَّم PLACEHOLDER — لا بيانات معايير خارجية موصولة؛ ربط التغذيات الخارجية قرار لاحق للمالك ولا تُختلق أرقام.",
+  analyticsCompareAnnotateButton: "تعليق",
+  analyticsCompareAnnotationTitle: "تثبيت تعليق على الصف",
+  analyticsCompareAnnotationSide: "الجانب",
+  analyticsCompareAnnotationSideBaseline: "الأساسي (أ)",
+  analyticsCompareAnnotationSideAlternate: "البديل (ب)",
+  analyticsCompareAnnotationNote: "نص التعليق",
+  analyticsCompareAnnotationConfirm: "تثبيت",
+  analyticsCompareAnnotationToast: "تم تثبيت التعليق",
+  analyticsCompareAnnotationListTitle: "التعليقات المثبتة",
+  analyticsCompareAnnotationEmpty: "لا تعليقات مثبتة بعد.",
+  analyticsCompareAnnotationRemove: "إزالة",
+  analyticsCompareAnnotationRemovedToast: "أزيل التعليق",
+  analyticsCompareErrUnknownFilter: "مرشح غير معروف على أحد الجانبين — القائمة البيضاء ترفضه.",
+  analyticsCompareErrBudget: "تجاوز التشغيل ميزانية المسار (OA-06) — ضيّقوا النافذة أو قلّلوا الحد.",
+  analyticsCompareErrDefinition: "التعريف المطلوب غير موجود.",
   channelsTitle: "قنوات المتاجر",
   channelsSubtitle: "اتصالات المتاجر عبر OAuth — سلة وزد وShopify وWooCommerce، مع حالة الاتصال الحقيقية كما تُسجَّل من آخر نداء.",
   channelsColConnectionNo: "الرقم",
@@ -27539,6 +27631,52 @@ const en: Dictionary = {
   analyticsDashboardsPublishedToast: "Role template published",
   analyticsDashboardsErrUnknownWidget: "A widget points at a deleted definition — remove it and save",
   analyticsDashboardsErrRoleKey: "The role key does not match the required shape (lowercase letters, digits, underscores)",
+  analyticsCompareTitle: "The comparison surface",
+  analyticsCompareSubtitle: "Re-run the SAME saved report twice side by side — two periods, two same-tenant companies/branches, or a named what-if scenario — with the absolute and percentage variance table and the annotations pinned to the snapshots.",
+  analyticsCompareModeLabel: "The comparison axis",
+  analyticsCompareModePeriod: "Two periods",
+  analyticsCompareModeCompany: "Two companies/branches",
+  analyticsCompareReportLabel: "The saved report",
+  analyticsCompareReportEmpty: "No saved reports yet — create one in the builder first.",
+  analyticsCompareSideBaseline: "The baseline side (A)",
+  analyticsCompareSideAlternate: "The alternate side (B)",
+  analyticsCompareLabelBaseline: "The baseline side's name",
+  analyticsCompareLabelAlternate: "The alternate side's name",
+  analyticsCompareLabelHint: "Name the alternate side after the scenario on what-if comparisons — the label rides the envelope verbatim.",
+  analyticsCompareDateFrom: "Date from",
+  analyticsCompareDateTo: "Date to",
+  analyticsCompareBranch: "The branch / company",
+  analyticsCompareBranchEmpty: "No branches readable under your current rights — the period comparison is always available.",
+  analyticsCompareRunButton: "Compare",
+  analyticsCompareRunning: "Running…",
+  analyticsCompareResultTitle: "The variance table",
+  analyticsCompareResultSubtitle: "Both sides' values render exactly as the wire carried them; the absolute and percentage variances are decimal-safe — a value missing on a side renders the honest dash, never a fabricated zero.",
+  analyticsCompareColRowKey: "Key",
+  analyticsCompareColBaseline: "Baseline",
+  analyticsCompareColAlternate: "Alternate",
+  analyticsCompareColAbs: "Absolute variance",
+  analyticsCompareColPct: "Percentage %",
+  analyticsCompareVarianceEmpty: "No variance rows yet — run the comparison.",
+  analyticsCompareMissingValue: "—",
+  analyticsCompareSidesTitle: "The results side by side",
+  analyticsCompareCompanyHint: "The company comparison here stays WITHIN the tenant (branches with legal-entity fields) — never cross-tenant, and the consolidation path is never touched.",
+  analyticsCompareBenchmarkTitle: "External benchmarks",
+  analyticsCompareBenchmarkHint: "A PLACEHOLDER-marked input — no external benchmark feeds are connected; wiring external feeds is a later owner decision, and no numbers are fabricated.",
+  analyticsCompareAnnotateButton: "Annotate",
+  analyticsCompareAnnotationTitle: "Pin a note to the row",
+  analyticsCompareAnnotationSide: "Side",
+  analyticsCompareAnnotationSideBaseline: "Baseline (A)",
+  analyticsCompareAnnotationSideAlternate: "Alternate (B)",
+  analyticsCompareAnnotationNote: "The note",
+  analyticsCompareAnnotationConfirm: "Pin",
+  analyticsCompareAnnotationToast: "The note was pinned",
+  analyticsCompareAnnotationListTitle: "The pinned notes",
+  analyticsCompareAnnotationEmpty: "No pinned notes yet.",
+  analyticsCompareAnnotationRemove: "Remove",
+  analyticsCompareAnnotationRemovedToast: "The note was removed",
+  analyticsCompareErrUnknownFilter: "An unknown filter on one of the sides — the whitelist refuses it.",
+  analyticsCompareErrBudget: "The run exceeded the path's OA-06 budget — narrow the window or lower the limit.",
+  analyticsCompareErrDefinition: "The requested definition was not found.",
   channelsTitle: "Store channels",
   channelsSubtitle: "Store connections over OAuth — Salla, Zid, Shopify, and WooCommerce, with the honest health state as recorded by the last call.",
   channelsColConnectionNo: "Number",

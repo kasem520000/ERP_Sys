@@ -1,0 +1,58 @@
+== PHASE-057 W-125 (T-10) — THE COMPARISON SURFACE — the gates at the wave head ==
+Run date: 2026-12-08 (the standing order honored — this step pushed at its
+own completion; the environmental recovery of the W-115 §0a class held:
+pnpm install --frozen-lockfile clean on the fresh container, the
+Playwright chromium cache intact — no environmental catch THIS wave).
+
+[the analytics DB specs (the acceptance #8 demo-of-record + the standing five)]
+$ npx vitest run --config vitest.db.config.ts src/__db__/analytics/ (cwd apps/api)
+ ✓ src/__db__/analytics/schedule-delivery.db.spec.ts (6 tests) 513ms
+ ✓ src/__db__/analytics/alerts.db.spec.ts (6 tests) 165ms
+ ✓ src/__db__/analytics/comparison.db.spec.ts (5 tests) 107ms
+ ✓ src/__db__/analytics/builder.db.spec.ts (7 tests) 63ms
+ ✓ src/__db__/analytics/dashboards.db.spec.ts (5 tests) 71ms
+ ✓ src/__db__/analytics/kpi-engine.db.spec.ts (4 tests) 62ms
+ Test Files  6 passed (6)
+      Tests  33 passed (33)
+
+[the identity-flows suite (the route × role checklist over the FOUR new
+comparison routes — ROUTE_PERMISSIONS 1,465 → 1,469, verified
+programmatically: TOTAL 1,469 · analytics/comparisons 4)]
+$ npx vitest run --config vitest.db.config.ts src/__db__/identity-flows.db.spec.ts
+ ✓ src/__db__/identity-flows.db.spec.ts (21 tests)
+ Test Files  1 passed (1)
+      Tests  21 passed (21)
+
+[the api unit battery (the honest-variance unit laws ride inside)]
+$ npx vitest run (cwd apps/api)
+ Test Files  107 passed (107)
+      Tests  1347 passed (1347)
+
+[typecheck + lint @erp/api (forced)]
+$ npx tsc --noEmit (cwd apps/api)  → 0 errors
+$ npx eslint . (cwd apps/api)     → 0 problems
+
+[the comparison board's component tests]
+$ npx vitest run components/__tests__/analytics-compare-board.test.tsx (cwd apps/web)
+ ✓ components/__tests__/analytics-compare-board.test.tsx (5 tests)
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+
+[the full web suite]
+$ npx vitest run (cwd apps/web)
+ Test Files  82 passed (82)
+      Tests  454 passed (454)
+
+[typecheck + lint @erp/web (forced)]
+$ npx tsc --noEmit (cwd apps/web)  → 0 errors
+$ npx eslint . (cwd apps/web)     → 0 problems
+
+[the standing i18n parity check]
+$ npx tsx scripts/check-i18n-parity.ts
+== i18n key parity: ar=8773 keys, en=8773 keys ==
+ar/en catalogs at 100% key parity; no empty values.
+(8,727 + 46 new analyticsCompare* keys = 8,773 by both counts)
+
+[the standing permissions-drift check]
+$ npx tsx scripts/check-permissions-drift.ts
+[permissions-drift] OK — matrix 416 keys, seed 416 keys

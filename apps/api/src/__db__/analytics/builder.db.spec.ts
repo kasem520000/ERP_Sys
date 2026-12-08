@@ -81,7 +81,10 @@ describe("PHASE-057 W-118 — the report-builder definitions CRUD + the executor
       service.runDefinition(created.id, { requestedBy: ACTOR }),
     );
     expect(first.status).toBe("SUCCEEDED");
-    expect(first.result.rowCount).toBe(2); // January + February
+    // January + February + March — the W-125 fixtures' fourth invoice
+    // (March, the second branch) joined the shared book for the
+    // cross-company arm; the month values below stay verbatim.
+    expect(first.result.rowCount).toBe(3);
     const janRow = first.result.rows.find((r) => r.d_month === "2026-01");
     expect(janRow?.m_net_total).toBe("1500.0000"); // 1000 + 500 — wire major-unit strings
     expect(janRow?.m_invoice_count).toBe(2);
