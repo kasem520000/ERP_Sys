@@ -666,7 +666,14 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // DB spec, repaired in the SAME increment with the named-column form
     // (PostgreSQL 15+): ON DELETE SET NULL ("schedule_id") — the linkage
     // unlinks, the run ledger's honest rows survive; the chain 179 -> 180.]
-    expect(files.at(-1)?.tag).toBe("0180_schedule_linkage_repair");
+    // PHASE-057 (W-126 — T-11, the in-flight addition law's own dated slot
+    // — the 0170 payment-link precedent verbatim):
+    // 0181_analytics_share_public_resolution — the pre-GUC SECURITY DEFINER
+    // projection on the 0176 report_shares register (the presented token IS
+    // the credential; the service hashes it, the projection resolves the
+    // exact hash; the expiry/revocation floors stay at the service); ZERO
+    // table delta (a function); the chain 180 -> 181.]
+    expect(files.at(-1)?.tag).toBe("0181_analytics_share_public_resolution");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {

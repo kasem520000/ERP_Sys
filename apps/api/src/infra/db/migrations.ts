@@ -1127,6 +1127,12 @@ export const MIGRATIONS: readonly string[] = [
   // never fire (tenant_id NOT NULL); the named-column form unlinks only the
   // nullable member. The chain 179 → 180.
   "0180_schedule_linkage_repair",
+  // PHASE-057 (W-126 — T-11): the report-share public resolution — the
+  // pre-GUC SECURITY DEFINER projection on the 0176 register (the 0170
+  // payment-link precedent verbatim; the presented token IS the credential
+  // — the service hashes it, the projection resolves the exact hash, the
+  // expiry/revocation floors stay at the service). The chain 180 → 181.
+  "0181_analytics_share_public_resolution",
 ];
 
 /**

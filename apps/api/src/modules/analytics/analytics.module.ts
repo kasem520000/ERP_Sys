@@ -36,6 +36,13 @@
  * twice — the baseline + the alternate parameter sets) + the
  * decimal-safe variance table + the snapshot-annotations pinned on the
  * definitions' own 0176 annotations register.
+ *
+ * PHASE-057 (W-126 — T-11): the export + the shares join — the report
+ * artifact export (the W-120 scheduled-artifact pipeline verbatim: the
+ * pure projection + the reporting module's own renderers, CSV/XLSX/PDF)
+ * and the scoped, expiring, read-only share tokens (the sealed-token law
+ * — the plaintext shown ONCE; the 0181 pre-GUC projection carries the
+ * PUBLIC resolve; the revoke is the honest terminal).
  */
 import { Module, type OnModuleInit } from "@nestjs/common";
 
@@ -55,12 +62,17 @@ import { ScheduleService } from "./application/schedule-service";
 import { AlertService } from "./application/alert-service";
 import { DashboardService } from "./application/dashboard-service";
 import { ComparisonService } from "./application/comparison-service";
+import { ReportExportService } from "./application/report-export-service";
+import { ShareService } from "./application/share-service";
 import { AnalyticsController } from "./presentation/analytics.controller";
 import { KpiController } from "./presentation/kpi.controller";
 import { ScheduleController } from "./presentation/schedule.controller";
 import { AlertController } from "./presentation/alert.controller";
 import { DashboardController } from "./presentation/dashboard.controller";
 import { ComparisonController } from "./presentation/comparison.controller";
+import { ExportController } from "./presentation/export.controller";
+import { ShareController } from "./presentation/share.controller";
+import { PublicShareController } from "./presentation/public-share.controller";
 import { getBoss } from "../../infra/jobs/boss";
 import { registerKpiSnapshotSweepJob } from "./infrastructure/kpi-snapshot-sweep.job";
 import { registerScheduleDeliverySweepJob } from "./infrastructure/schedule-delivery-sweep.job";
@@ -80,6 +92,9 @@ import { registerAlertEvalSweepJob } from "./infrastructure/report-alert-eval-sw
     AlertController,
     DashboardController,
     ComparisonController,
+    ExportController,
+    ShareController,
+    PublicShareController,
   ],
   providers: [
     {
@@ -135,8 +150,27 @@ import { registerAlertEvalSweepJob } from "./infrastructure/report-alert-eval-sw
       useFactory: (builder: BuilderService) => new ComparisonService(builder),
       inject: [BuilderService],
     },
+    {
+      // W-126: the export rides the SAME builder executor (the run ledger
+      // row) + the files store (the artifact + the signed URL) — the
+      // W-120 scheduled-artifact pipeline verbatim, never a parallel
+      // render path.
+      provide: ReportExportService,
+      useFactory: (builder: BuilderService, files: FilesService) =>
+        new ReportExportService(builder, files),
+      inject: [BuilderService, FilesService],
+    },
+    {
+      // W-126: the shares ride the numbering engine (the RS- officials) +
+      // the SAME builder executor (the public resolve's read-only render
+      // under the share's own tenant).
+      provide: ShareService,
+      useFactory: (numbering: NumberingService, builder: BuilderService) =>
+        new ShareService(numbering, builder),
+      inject: [NumberingService, BuilderService],
+    },
   ],
-  exports: [BuilderService, KpiService, ScheduleService, AlertService, DashboardService, ComparisonService],
+  exports: [BuilderService, KpiService, ScheduleService, AlertService, DashboardService, ComparisonService, ReportExportService, ShareService],
 })
 export class AnalyticsModule implements OnModuleInit {
   constructor(

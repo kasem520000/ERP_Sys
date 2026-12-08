@@ -77,6 +77,7 @@ export default async function AnalyticsBuilderPage({
         initialReports={reports.ok ? reports.data.reports : []}
         loadError={reports.ok ? null : localizedApiError(d, reports.error, reports.retryAfterSeconds)}
         canManage={permissions.includes("analytics.report_builder")}
+        canShare={permissions.includes("analytics.shares")}
       />
     );
   }

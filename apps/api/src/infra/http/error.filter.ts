@@ -592,6 +592,12 @@ import {
   PaymentWebhookUnresolvedError,
 } from "../../modules/payments/domain/payment-link-errors";
 
+// PHASE-057 (W-126 — T-11): the analytics share resolution refusal — 404
+// with A7 parity (an unknown token, a malformed token, a revoked share and
+// an expired share render IDENTICALLY — no existence oracle on the public
+// plane; the sealed-token law's own floor at the HTTP seam).
+import { ShareNotFoundError } from "../../modules/analytics/application/share-service";
+
 // PHASE-045 (T-04 — the hr core): the attendance not-found (404; A7
 // parity) + THE DATED T-03 REPAIR (2026-11-15): the T-03 hr error family
 // landed without its filter rows, so ShiftNotFoundError and the hr
@@ -1939,6 +1945,12 @@ function domainStatus(error: DomainError): number {
     error instanceof PaymentLinkStateInvalidError
   ) {
     return HttpStatus.CONFLICT;
+  }
+  // PHASE-057 (W-126 — T-11): the report-share resolution refusal — 404
+  // with A7 parity (unknown, malformed, revoked and expired render
+  // IDENTICALLY — no existence oracle on the public resolve plane).
+  if (error instanceof ShareNotFoundError) {
+    return HttpStatus.NOT_FOUND;
   }
   return HttpStatus.UNPROCESSABLE_ENTITY;
 }

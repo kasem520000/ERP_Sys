@@ -1352,3 +1352,164 @@ export async function deleteRoleDashboardLayout(roleKey: string): Promise<boolea
   `);
   return rows.rows.length > 0;
 }
+
+// ---------------------------------------------------------------------------
+// PHASE-057 (W-126 — T-11, CR-27; the 0176 §3 register): the report-share
+// rows — the scoped, expiring, read-only share tokens (the token stored
+// ONLY as its SHA-256 hash, the plaintext shown ONCE at issuance — the
+// 055/056 sealed-token law). NO DELETE (a share is an access artifact —
+// the revoke is the honest terminal, never a row loss).
+// ---------------------------------------------------------------------------
+
+export interface ReportShareRow {
+  id: string;
+  shareNo: string;
+  definitionId: string;
+  tokenHash: string;
+  params: Record<string, unknown>;
+  locale: string;
+  expiresAt: string;
+  revokedAt: string | null;
+  createdBy: string | null;
+  createdAt: string;
+  updatedAt: string;
+  version: number;
+}
+
+interface ReportShareShape {
+  id: string;
+  share_no: string;
+  definition_id: string;
+  token_hash: string;
+  params: Record<string, unknown>;
+  locale: string;
+  expires_at: string;
+  revoked_at: string | null;
+  created_by: string | null;
+  created_at: string;
+  updated_at: string;
+  version: number;
+}
+
+const SHARE_COLUMNS = sql`id, share_no, definition_id, token_hash, params, locale,
+  expires_at, revoked_at, created_by, created_at, updated_at, version`;
+
+function toShareRow(row: ReportShareShape): ReportShareRow {
+  return {
+    id: row.id,
+    shareNo: row.share_no,
+    definitionId: row.definition_id,
+    tokenHash: row.token_hash,
+    params: row.params,
+    locale: row.locale,
+    expiresAt: row.expires_at,
+    revokedAt: row.revoked_at,
+    createdBy: row.created_by,
+    createdAt: row.created_at,
+    updatedAt: row.updated_at,
+    version: row.version,
+  };
+}
+
+export async function insertShare(input: {
+  id: string;
+  shareNo: string;
+  definitionId: string;
+  tokenHash: string;
+  params: Record<string, unknown>;
+  locale: string;
+  expiresAt: Date;
+  createdBy: string | null;
+}): Promise<ReportShareRow> {
+  const rows = await tenantTx().execute(sql`
+    INSERT INTO report_shares
+      (id, tenant_id, share_no, definition_id, token_hash, params, locale,
+       expires_at, created_by)
+    VALUES (${input.id}, (SELECT erp.current_tenant_id()), ${input.shareNo},
+            ${input.definitionId}, ${input.tokenHash},
+            ${JSON.stringify(input.params)}::jsonb, ${input.locale},
+            ${input.expiresAt.toISOString()}, ${input.createdBy})
+    RETURNING ${SHARE_COLUMNS}
+  `);
+  return toShareRow(rows.rows[0] as unknown as ReportShareShape);
+}
+
+export async function listShares(input: {
+  definitionId?: string;
+  limit: number;
+}): Promise<ReportShareRow[]> {
+  const rows = await tenantTx().execute(sql`
+    SELECT ${SHARE_COLUMNS} FROM report_shares
+    WHERE (${input.definitionId ?? null}::uuid IS NULL OR definition_id = ${input.definitionId ?? null}::uuid)
+    ORDER BY created_at DESC
+    LIMIT ${input.limit}
+  `);
+  return (rows.rows as unknown as ReportShareShape[]).map(toShareRow);
+}
+
+export async function findShareById(id: string): Promise<ReportShareRow | undefined> {
+  const rows = await tenantTx().execute(sql`
+    SELECT ${SHARE_COLUMNS} FROM report_shares WHERE id = ${id}
+  `);
+  const row = rows.rows[0] as unknown as ReportShareShape | undefined;
+  return row === undefined ? undefined : toShareRow(row);
+}
+
+/** The revoke — the honest terminal (idempotent: a revoked share re-revokes
+ * to itself, never a second transition). */
+export async function revokeShare(id: string): Promise<ReportShareRow | undefined> {
+  const rows = await tenantTx().execute(sql`
+    UPDATE report_shares SET
+      revoked_at = COALESCE(revoked_at, now()),
+      updated_at = now(),
+      version = version + 1
+    WHERE id = ${id}
+    RETURNING ${SHARE_COLUMNS}
+  `);
+  const row = rows.rows[0] as unknown as ReportShareShape | undefined;
+  return row === undefined ? undefined : toShareRow(row);
+}
+
+/** The pre-GUC share-token resolution (the 0170 payment-link precedent:
+ * the SECURITY DEFINER projection resolves the exact hash BEFORE any
+ * tenant context exists — the presented token IS the credential). */
+export async function resolveShareByTokenHash(
+  tokenHash: string,
+): Promise<{
+  tenantId: string;
+  shareId: string;
+  definitionId: string;
+  params: Record<string, unknown>;
+  locale: string;
+  expiresAt: string;
+  revokedAt: string | null;
+} | undefined> {
+  const rows = await getDb().execute(
+    sql`SELECT * FROM erp.report_share_by_token(${tokenHash})`,
+  );
+  // The projection's columns are the DB's own snake_case — mapped to the
+  // wire's camelCase at THIS seam (the payment-links projection precedent
+  // returns its own typed table; the mapping stays one place).
+  const row = (
+    rows.rows as unknown as Array<{
+      tenant_id: string;
+      share_id: string;
+      definition_id: string;
+      params: Record<string, unknown>;
+      locale: string;
+      expires_at: string;
+      revoked_at: string | null;
+    }>
+  )[0];
+  return row === undefined
+    ? undefined
+    : {
+        tenantId: row.tenant_id,
+        shareId: row.share_id,
+        definitionId: row.definition_id,
+        params: row.params,
+        locale: row.locale,
+        expiresAt: row.expires_at,
+        revokedAt: row.revoked_at,
+      };
+}

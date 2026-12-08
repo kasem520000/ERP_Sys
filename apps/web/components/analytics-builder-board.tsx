@@ -37,6 +37,8 @@ import type {
   AnalyticsDatasetView,
   AnalyticsQueryResultView,
   ReportDefinitionView,
+  ReportExportView,
+  ShareIssuanceView,
 } from "../lib/api-types";
 import {
   cellKey,
@@ -64,6 +66,7 @@ export function AnalyticsBuilderBoard({
   initialReports,
   loadError,
   canManage,
+  canShare,
 }: {
   locale: Locale;
   datasets: readonly AnalyticsDatasetView[];
@@ -71,6 +74,8 @@ export function AnalyticsBuilderBoard({
   loadError: string | null;
   /** analytics.report_builder — the create/delete family's gate. */
   canManage: boolean;
+  /** analytics.shares — the share issuance's gate (the owner-template class). */
+  canShare: boolean;
 }): JSX.Element {
   const d = getDictionary(locale);
   const router = useRouter();
@@ -101,6 +106,18 @@ export function AnalyticsBuilderBoard({
   const [name, setName] = useState("");
   const [nameAr, setNameAr] = useState("");
   const [deleting, setDeleting] = useState<ReportDefinitionView | null>(null);
+
+  // -- PHASE-057 (W-126 — T-11): the export + the share acts ---------------
+  const [exporting, setExporting] = useState<ReportDefinitionView | null>(null);
+  const [exportFormat, setExportFormat] = useState<"csv" | "xlsx" | "pdf">("csv");
+  const [exportRunning, setExportRunning] = useState(false);
+  const [sharing, setSharing] = useState<ReportDefinitionView | null>(null);
+  const [shareDays, setShareDays] = useState(30);
+  const [shareLocale, setShareLocale] = useState<"ar" | "en">("ar");
+  const [shareRunning, setShareRunning] = useState(false);
+  /** THE SEALED TOKEN — rendered EXACTLY ONCE (never re-fetched; the
+   * dialog's own close clears it forever). */
+  const [issuedToken, setIssuedToken] = useState<string | null>(null);
 
   const datasetTitle = useMemo(
     () => (dataset ? dataset.title[locale] : ""),
@@ -259,6 +276,66 @@ export function AnalyticsBuilderBoard({
     }
   }
 
+  /** PHASE-057 (W-126 — T-11; PP-26): THE EXPORT — the artifact rides the
+   * W-120 pipeline (the same renderers the scheduled delivery emails); the
+   * signed URL opens in a new tab. */
+  async function runExport(): Promise<void> {
+    if (exporting === null) return;
+    setExportRunning(true);
+    try {
+      const result = await bffFetch<ReportExportView>(
+        `analytics/reports/${exporting.id}/export`,
+        {
+          method: "POST",
+          body: JSON.stringify({ format: exportFormat, locale }),
+        },
+      );
+      if (result.ok) {
+        setExporting(null);
+        window.open(result.data.url, "_blank", "noopener");
+        toast({ tone: "success", title: d.analyticsExportToast });
+      } else {
+        setNotice(
+          result.error.code === "analytics/export-format-invalid"
+            ? d.analyticsExportErrFormat
+            : (result.error.message ?? String(result.error.code)),
+        );
+      }
+    } finally {
+      setExportRunning(false);
+    }
+  }
+
+  /** PHASE-057 (W-126 — T-11; PP-27): THE SHARE ISSUANCE — the plaintext
+   * token renders EXACTLY ONCE on this act's own response (the sealed-token
+   * law; the dialog's close clears it forever). */
+  async function runShare(): Promise<void> {
+    if (sharing === null) return;
+    setShareRunning(true);
+    try {
+      const result = await bffFetch<ShareIssuanceView>("analytics/shares", {
+        method: "POST",
+        body: JSON.stringify({
+          definitionId: sharing.id,
+          locale: shareLocale,
+          expiresInDays: shareDays,
+        }),
+      });
+      if (result.ok) {
+        setIssuedToken(result.data.token);
+        toast({ tone: "success", title: d.analyticsShareTitle });
+      } else {
+        setNotice(
+          result.error.code === "analytics/definition-not-found"
+            ? d.analyticsShareErrNotFound
+            : (result.error.message ?? String(result.error.code)),
+        );
+      }
+    } finally {
+      setShareRunning(false);
+    }
+  }
+
   const reportColumns = [
     {
       id: "definitionNo",
@@ -305,15 +382,38 @@ export function AnalyticsBuilderBoard({
     },
   ];
 
-  const rowActions = canManage
-    ? [
-        {
-          id: "delete",
-          label: d.analyticsBuilderDeleteButton,
-          onSelect: (row: ReportDefinitionView) => setDeleting(row),
-        },
-      ]
-    : [];
+  const rowActions = [
+    ...(canManage
+      ? [
+          {
+            id: "delete",
+            label: d.analyticsBuilderDeleteButton,
+            onSelect: (row: ReportDefinitionView) => setDeleting(row),
+          },
+        ]
+      : []),
+    // PHASE-057 (W-126 — T-11): the export + the share row acts.
+    {
+      id: "export",
+      label: d.analyticsExportTitle,
+      onSelect: (row: ReportDefinitionView) => {
+        setExportFormat("csv");
+        setExporting(row);
+      },
+    },
+    ...(canShare
+      ? [
+          {
+            id: "share",
+            label: d.analyticsShareTitle,
+            onSelect: (row: ReportDefinitionView) => {
+              setIssuedToken(null);
+              setSharing(row);
+            },
+          },
+        ]
+      : []),
+  ];
 
   const previewRows = preview !== null ? [...preview.rows] : [];
 
@@ -621,6 +721,120 @@ export function AnalyticsBuilderBoard({
           <Button variant="danger" onClick={() => void deleteReport()}>
             {d.analyticsBuilderDeleteConfirm}
           </Button>
+        </div>
+      </Dialog>
+
+      {/* -- PHASE-057 (W-126 — T-11; PP-26): THE EXPORT dialog ------------ */}
+      <Dialog
+        open={exporting !== null}
+        onOpenChange={(open) => {
+          if (!open) setExporting(null);
+        }}
+        title={d.analyticsExportTitle}
+      >
+        <div className="space-y-4">
+          <p className="text-muted-foreground text-xs">
+            {exporting?.definitionNo} — {exporting?.name}
+          </p>
+          <Select
+            label={d.analyticsExportFormatLabel}
+            value={exportFormat}
+            onValueChange={(value) => setExportFormat(value as "csv" | "xlsx" | "pdf")}
+            options={[
+              { value: "csv", label: d.analyticsExportFormatCsv },
+              { value: "xlsx", label: d.analyticsExportFormatXlsx },
+              { value: "pdf", label: d.analyticsExportFormatPdf },
+            ]}
+          />
+          <div className="flex justify-end gap-2">
+            <Button variant="secondary" onClick={() => setExporting(null)}>
+              {d.commonCancel}
+            </Button>
+            <Button onClick={() => void runExport()} disabled={exportRunning}>
+              {exportRunning ? d.analyticsExportRunning : d.analyticsExportConfirm}
+            </Button>
+          </div>
+        </div>
+      </Dialog>
+
+      {/* -- PHASE-057 (W-126 — T-11; PP-27): THE SHARE dialog — the
+          sealed token renders EXACTLY ONCE (the dialog's close clears it
+          forever) ------------------------------------------------------ */}
+      <Dialog
+        open={sharing !== null}
+        onOpenChange={(open) => {
+          if (!open) {
+            setSharing(null);
+            setIssuedToken(null);
+          }
+        }}
+        title={d.analyticsShareTitle}
+      >
+        <div className="space-y-4">
+          {issuedToken === null ? (
+            <>
+              <p className="text-muted-foreground text-xs">{d.analyticsShareSubtitle}</p>
+              <div className="grid grid-cols-2 gap-3">
+                <Input
+                  label={d.analyticsShareExpiresLabel}
+                  value={String(shareDays)}
+                  onValueChange={(value) =>
+                    setShareDays(Math.min(365, Math.max(1, Number(value) || 30)))
+                  }
+                />
+                <Select
+                  label={d.analyticsShareLocaleLabel}
+                  value={shareLocale}
+                  onValueChange={(value) => setShareLocale(value as "ar" | "en")}
+                  options={[
+                    { value: "ar", label: "العربية" },
+                    { value: "en", label: "English" },
+                  ]}
+                />
+              </div>
+              <div className="flex justify-end gap-2">
+                <Button variant="secondary" onClick={() => setSharing(null)}>
+                  {d.commonCancel}
+                </Button>
+                <Button onClick={() => void runShare()} disabled={shareRunning}>
+                  {shareRunning ? d.analyticsShareRunning : d.analyticsShareConfirm}
+                </Button>
+              </div>
+            </>
+          ) : (
+            <>
+              <p className="text-sm font-medium">{d.analyticsShareTokenTitle}</p>
+              <p className="text-muted-foreground text-xs">{d.analyticsShareTokenHint}</p>
+              <div className="space-y-2">
+                <p dir="ltr" className="rounded-md bg-muted px-3 py-2 font-mono text-xs break-all">
+                  {issuedToken}
+                </p>
+                <p className="text-muted-foreground text-xs">{d.analyticsShareUrlHint}</p>
+                <p dir="ltr" className="rounded-md bg-muted px-3 py-2 font-mono text-xs break-all">
+                  /api/v1/public/analytics/shares/{issuedToken}
+                </p>
+              </div>
+              <div className="flex justify-end gap-2">
+                <Button
+                  variant="secondary"
+                  onClick={() => {
+                    void navigator.clipboard?.writeText(issuedToken);
+                    toast({ tone: "success", title: d.analyticsShareCopiedToast });
+                  }}
+                >
+                  {d.analyticsShareCopy}
+                </Button>
+                <Button
+                  onClick={() => {
+                    setSharing(null);
+                    setIssuedToken(null);
+                  }}
+                >
+                  {d.commonConfirm}
+                </Button>
+              </div>
+            </>
+          )}
         </div>
       </Dialog>
     </div>

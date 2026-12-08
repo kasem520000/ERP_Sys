@@ -18,6 +18,8 @@ import { ScheduleService } from "../../modules/analytics/application/schedule-se
 import { AlertService } from "../../modules/analytics/application/alert-service";
 import { DashboardService } from "../../modules/analytics/application/dashboard-service";
 import { ComparisonService } from "../../modules/analytics/application/comparison-service";
+import { ReportExportService } from "../../modules/analytics/application/report-export-service";
+import { ShareService } from "../../modules/analytics/application/share-service";
 import { TemplateService } from "../../modules/communication/application/template-service";
 import { OutboxService } from "../../modules/communication/application/outbox/outbox-service";
 import { ProviderConfigService } from "../../modules/communication/application/provider-config.service";
@@ -268,4 +270,25 @@ export function buildComparisonService(): {
   const numbering = buildNumbering();
   const builder = new BuilderService(numbering);
   return { comparisons: new ComparisonService(builder), builder };
+}
+
+/**
+ * PHASE-057 (W-126 — T-11): the export + share services over the SAME
+ * app-role wiring the module rides — the SAME builder executor (the
+ * export run + the public resolve's read-only render) + the files store
+ * (the artifact + the signed URL — the W-120 pipeline verbatim).
+ */
+export function buildShareServices(): {
+  shares: ShareService;
+  exports: ReportExportService;
+  builder: BuilderService;
+} {
+  const numbering = buildNumbering();
+  const builder = new BuilderService(numbering);
+  const files = new FilesService(new S3FilesStore());
+  return {
+    shares: new ShareService(numbering, builder),
+    exports: new ReportExportService(builder, files),
+    builder,
+  };
 }

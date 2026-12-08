@@ -9998,3 +9998,50 @@ export interface ComparisonAnnotationView {
   createdAt: string;
   createdBy: string | null;
 }
+
+// -- PHASE-057 (W-126 — T-11): the export + the shares' wire envelopes --
+
+/** POST /analytics/reports/:id/export — the artifact export (the W-120
+ * scheduled-artifact pipeline verbatim: the run rides the same
+ * runDefinition, the artifact's sha256 + bytes + the SIGNED download URL
+ * ride the response). */
+export interface ReportExportView {
+  format: "csv" | "xlsx" | "pdf";
+  runId: string;
+  sha256: string;
+  bytes: number;
+  key: string;
+  url: string;
+}
+
+/** The share register's metadata row (the token hash is NEVER exposed —
+ * not exposable material; the plaintext rode exactly once). */
+export interface ReportShareRowView {
+  id: string;
+  shareNo: string;
+  definitionId: string;
+  locale: string;
+  expiresAt: string;
+  revokedAt: string | null;
+  createdBy: string | null;
+  createdAt: string;
+  updatedAt: string;
+  version: number;
+}
+
+/** POST /analytics/shares — the issuance: the plaintext token rides
+ * EXACTLY ONCE on this response (the 055/056 sealed-token law — the
+ * register stores ONLY the SHA-256 hash). */
+export interface ShareIssuanceView {
+  token: string;
+  share: ReportShareRowView;
+}
+
+/** GET /api/v1/public/analytics/shares/:token — the anonymous reader's
+ * read-only snapshot (the frozen params' re-run under the share's own
+ * tenant; the token IS the credential). */
+export interface SharedSnapshotView {
+  definitionId: string;
+  locale: string;
+  result: AnalyticsQueryResultView;
+}

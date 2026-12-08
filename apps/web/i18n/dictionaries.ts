@@ -9172,6 +9172,28 @@ export interface Dictionary {
   analyticsCompareErrUnknownFilter: string;
   analyticsCompareErrBudget: string;
   analyticsCompareErrDefinition: string;
+  analyticsExportTitle: string;
+  analyticsExportFormatLabel: string;
+  analyticsExportFormatCsv: string;
+  analyticsExportFormatXlsx: string;
+  analyticsExportFormatPdf: string;
+  analyticsExportConfirm: string;
+  analyticsExportRunning: string;
+  analyticsExportToast: string;
+  analyticsExportErrFormat: string;
+  analyticsShareTitle: string;
+  analyticsShareSubtitle: string;
+  analyticsShareExpiresLabel: string;
+  analyticsShareDaysSuffix: string;
+  analyticsShareLocaleLabel: string;
+  analyticsShareConfirm: string;
+  analyticsShareRunning: string;
+  analyticsShareTokenTitle: string;
+  analyticsShareTokenHint: string;
+  analyticsShareUrlHint: string;
+  analyticsShareCopy: string;
+  analyticsShareCopiedToast: string;
+  analyticsShareErrNotFound: string;
   channelsTitle: string;
   channelsSubtitle: string;
   channelsColConnectionNo: string;
@@ -18416,6 +18438,28 @@ const ar: Dictionary = {
   analyticsCompareErrUnknownFilter: "مرشح غير معروف على أحد الجانبين — القائمة البيضاء ترفضه.",
   analyticsCompareErrBudget: "تجاوز التشغيل ميزانية المسار (OA-06) — ضيّقوا النافذة أو قلّلوا الحد.",
   analyticsCompareErrDefinition: "التعريف المطلوب غير موجود.",
+  analyticsExportTitle: "تصدير التقرير",
+  analyticsExportFormatLabel: "الصيغة",
+  analyticsExportFormatCsv: "CSV",
+  analyticsExportFormatXlsx: "XLSX",
+  analyticsExportFormatPdf: "PDF",
+  analyticsExportConfirm: "صدّروا",
+  analyticsExportRunning: "جارٍ التصدير…",
+  analyticsExportToast: "تم التصدير — فُتح رابط التنزيل الموقّع",
+  analyticsExportErrFormat: "صيغة غير مدعومة — اختاروا CSV أو XLSX أو PDF.",
+  analyticsShareTitle: "مشاركة التقرير",
+  analyticsShareSubtitle: "رمز موثّق مؤقت للقراءة فقط — الرمز الظاهر يُعرض مرة واحدة فقط، والسجل يحفظ تجزئته لا نصّه.",
+  analyticsShareExpiresLabel: "الصلاحية (أيام)",
+  analyticsShareDaysSuffix: "يوم",
+  analyticsShareLocaleLabel: "لغة العرض",
+  analyticsShareConfirm: "أنشئوا الرمز",
+  analyticsShareRunning: "جارٍ الإنشاء…",
+  analyticsShareTokenTitle: "رمز المشاركة — يُعرض مرة واحدة",
+  analyticsShareTokenHint: "انسخوا الرمز الآن — لن يظهر مجدداً؛ الملغى أو المنتهي يُقرأ 404.",
+  analyticsShareUrlHint: "رابط القراءة العامة",
+  analyticsShareCopy: "نسخ",
+  analyticsShareCopiedToast: "نُسخ إلى الحافظة",
+  analyticsShareErrNotFound: "التعريف المطلوب غير موجود.",
   channelsTitle: "قنوات المتاجر",
   channelsSubtitle: "اتصالات المتاجر عبر OAuth — سلة وزد وShopify وWooCommerce، مع حالة الاتصال الحقيقية كما تُسجَّل من آخر نداء.",
   channelsColConnectionNo: "الرقم",
@@ -27677,6 +27721,28 @@ const en: Dictionary = {
   analyticsCompareErrUnknownFilter: "An unknown filter on one of the sides — the whitelist refuses it.",
   analyticsCompareErrBudget: "The run exceeded the path's OA-06 budget — narrow the window or lower the limit.",
   analyticsCompareErrDefinition: "The requested definition was not found.",
+  analyticsExportTitle: "Export the report",
+  analyticsExportFormatLabel: "Format",
+  analyticsExportFormatCsv: "CSV",
+  analyticsExportFormatXlsx: "XLSX",
+  analyticsExportFormatPdf: "PDF",
+  analyticsExportConfirm: "Export",
+  analyticsExportRunning: "Exporting…",
+  analyticsExportToast: "Exported — the signed download URL opened",
+  analyticsExportErrFormat: "Unsupported format — pick CSV, XLSX, or PDF.",
+  analyticsShareTitle: "Share the report",
+  analyticsShareSubtitle: "A scoped, expiring, read-only token — the plaintext shows ONCE; the register stores only its hash.",
+  analyticsShareExpiresLabel: "Validity (days)",
+  analyticsShareDaysSuffix: "days",
+  analyticsShareLocaleLabel: "Render locale",
+  analyticsShareConfirm: "Issue the token",
+  analyticsShareRunning: "Issuing…",
+  analyticsShareTokenTitle: "The share token — shown once",
+  analyticsShareTokenHint: "Copy it now — it never shows again; a revoked or expired token reads 404.",
+  analyticsShareUrlHint: "The public read URL",
+  analyticsShareCopy: "Copy",
+  analyticsShareCopiedToast: "Copied to the clipboard",
+  analyticsShareErrNotFound: "The requested definition was not found.",
   channelsTitle: "Store channels",
   channelsSubtitle: "Store connections over OAuth — Salla, Zid, Shopify, and WooCommerce, with the honest health state as recorded by the last call.",
   channelsColConnectionNo: "Number",

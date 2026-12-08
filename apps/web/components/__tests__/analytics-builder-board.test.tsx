@@ -22,7 +22,7 @@
  *   with the structured picks ONLY: the finer dimension joins the picks;
  *   the drill body never carries SQL text.
  */
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 
 import { ToastProvider } from "@erp/ui";
@@ -207,6 +207,7 @@ function renderBoard(): void {
         initialReports={[]}
         loadError={null}
         canManage
+        canShare={false}
       />
     </ToastProvider>,
   );
@@ -232,6 +233,7 @@ describe("PHASE-057 W-122 — the builder board", () => {
           initialReports={[DEFINITION]}
           loadError={null}
           canManage
+          canShare={false}
         />
       </ToastProvider>,
     );
@@ -306,6 +308,7 @@ describe("PHASE-057 W-122 — the builder board", () => {
           initialReports={[DEFINITION]}
           loadError={null}
           canManage
+          canShare={false}
         />
       </ToastProvider>,
     );
@@ -380,5 +383,131 @@ describe("PHASE-057 W-123 — the pivot pack on the board", () => {
     expect(screen.queryByText("900.0000")).toBeNull();
     // The drill path renders with the walked ancestor.
     expect(screen.getByText("Drill path:")).toBeTruthy();
+  });
+});
+
+describe("PHASE-057 W-126 — the export + the share acts on the register", () => {
+  function openRowAction(actionName: string): void {
+    const kebab = within(screen.getByRole("grid"))
+      .getAllByRole("button", { name: "row actions" })[0]!;
+    kebab.focus();
+    fireEvent.keyDown(kebab, { key: "Enter" });
+    const item = screen.getAllByRole("menuitem", { name: actionName })[0]!;
+    fireEvent.click(item);
+  }
+
+  it("THE EXPORT ACT posts the exact body and opens the SIGNED URL (the W-120 artifact seam)", async () => {
+    const openMock = vi.fn();
+    vi.stubGlobal("open", openMock);
+    bffFetchMock.mockResolvedValue(
+      ok({
+        format: "csv",
+        runId: "run-9",
+        sha256: "a".repeat(64),
+        bytes: 120,
+        key: "exports/export-def-1-run-9.csv",
+        url: "https://files.example/signed?X-Amz-Signature=abc",
+      }) as never,
+    );
+    render(
+      <ToastProvider>
+        <AnalyticsBuilderBoard
+          locale="en"
+          datasets={[SALES]}
+          initialReports={[DEFINITION]}
+          loadError={null}
+          canManage={false}
+          canShare={false}
+        />
+      </ToastProvider>,
+    );
+    openRowAction("Export the report");
+    expect(await screen.findByText("RD-2026-000001")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Export" }));
+    await waitFor(() => {
+      expect(
+        bffFetchMock.mock.calls.some(
+          ([path, init]) =>
+            path === "analytics/reports/def-1/export" && init?.method === "POST",
+        ),
+      ).toBe(true);
+    });
+    const call = bffFetchMock.mock.calls.find(
+      ([path, init]) =>
+        path === "analytics/reports/def-1/export" && init?.method === "POST",
+    )!;
+    expect(JSON.parse(String(call[1]!.body))).toEqual({ format: "csv", locale: "en" });
+    // The SIGNED URL opens in a new tab (the artifact seam's own act).
+    await waitFor(() => {
+      expect(openMock).toHaveBeenCalledWith(
+        "https://files.example/signed?X-Amz-Signature=abc",
+        "_blank",
+        "noopener",
+      );
+    });
+    vi.unstubAllGlobals();
+  });
+
+  it("THE SHARE ACT posts the exact body and renders the sealed token EXACTLY ONCE (the dialog's close clears it)", async () => {
+    bffFetchMock.mockResolvedValue(
+      ok({
+        token: "f".repeat(64),
+        share: {
+          id: "share-1",
+          shareNo: "RS-2026-000001",
+          definitionId: "def-1",
+          locale: "ar",
+          expiresAt: "2027-01-07T00:00:00.000Z",
+          revokedAt: null,
+          createdBy: null,
+          createdAt: "2026-12-08T00:00:00.000Z",
+          updatedAt: "2026-12-08T00:00:00.000Z",
+          version: 1,
+        },
+      }) as never,
+    );
+    render(
+      <ToastProvider>
+        <AnalyticsBuilderBoard
+          locale="en"
+          datasets={[SALES]}
+          initialReports={[DEFINITION]}
+          loadError={null}
+          canManage={false}
+          canShare
+        />
+      </ToastProvider>,
+    );
+    openRowAction("Share the report");
+    // The issuance form: the 30-day default + the ar locale.
+    fireEvent.change(await screen.findByLabelText(/Validity \(days\)/), {
+      target: { value: "14" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Issue the token" }));
+    await waitFor(() => {
+      expect(
+        bffFetchMock.mock.calls.some(
+          ([path, init]) => path === "analytics/shares" && init?.method === "POST",
+        ),
+      ).toBe(true);
+    });
+    const call = bffFetchMock.mock.calls.find(
+      ([path, init]) => path === "analytics/shares" && init?.method === "POST",
+    )!;
+    expect(JSON.parse(String(call[1]!.body))).toEqual({
+      definitionId: "def-1",
+      locale: "ar",
+      expiresInDays: 14,
+    });
+    // THE SEALED TOKEN renders EXACTLY ONCE (mono dir=ltr) + the public
+    // read URL hint.
+    expect(await screen.findByText("f".repeat(64))).toBeTruthy();
+    expect(
+      screen.getByText(`/api/v1/public/analytics/shares/${"f".repeat(64)}`),
+    ).toBeTruthy();
+    // The dialog's close clears the token forever (the shown-once law's
+    // own UI face — a re-open never re-renders it).
+    fireEvent.click(screen.getByRole("button", { name: "Confirm" }));
+    expect(screen.queryByText("f".repeat(64))).toBeNull();
   });
 });

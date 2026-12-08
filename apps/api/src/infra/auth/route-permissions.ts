@@ -269,6 +269,36 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/analytics/comparisons/:definitionId/annotations/:annotationId",
     permission: "analytics.report_builder",
   },
+  // PHASE-057 (W-126 — T-11, CR-27; PP-26/PP-27): the export + the
+  // shares' session-plane family — the report artifact export (the
+  // W-120 renderers verbatim: CSV/XLSX + the @erp/ui/print PDF) on the
+  // builder's own key + the share register (the issuance with the
+  // plaintext token shown ONCE — the sealed-token law; the metadata-only
+  // read; the revoke as the honest terminal) on the 0179-seeded
+  // analytics.shares key (the owner-template class — the shares create
+  // access tokens, the riskiest act on the plane). Every route
+  // feature-gated on analytics.self_service. The PUBLIC resolve rides
+  // PUBLIC_ROUTES below (18 → 19). ROUTE_PERMISSIONS 1,469 → 1,473.
+  {
+    method: "POST",
+    path: "/api/v1/analytics/reports/:id/export",
+    permission: "analytics.report_builder",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/analytics/shares",
+    permission: "analytics.shares",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/analytics/shares",
+    permission: "analytics.shares",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/analytics/shares/:id/revoke",
+    permission: "analytics.shares",
+  },
   {
     method: "GET",
     path: "/api/v1/identity/users",
@@ -7989,6 +8019,17 @@ export const PUBLIC_ROUTES: readonly { method: string; path: string }[] = [
   // provider_event_id) unique BEFORE processing — INV-041's own floor
   // (the re-delivery re-reads the recorded outcome, never re-posts).
   { method: "POST", path: "/api/v1/payments/webhooks/:provider" },
+  // PHASE-057 (W-126 — T-11, D-11 — the acceptance #7 public resolve;
+  // dated 2026-12-08): the anonymous reader's share resolution — GET
+  // /api/v1/public/analytics/shares/:token — PUBLIC by design (the
+  // presented 64-hex token IS the credential — the invitation-token /
+  // hosted-checkout pattern verbatim: the reader holds no session and no
+  // key; the service hashes it, the 0181 SECURITY DEFINER projection
+  // resolves the exact hash pre-GUC, the expiry/revocation floors stay
+  // at the service — revoked/expired/unknown/malformed render the
+  // IDENTICAL 404, no existence oracle). The resolve NEVER mutates
+  // anything (the read-only render under the share's own tenant, RLS).
+  { method: "GET", path: "/api/v1/public/analytics/shares/:token" },
 ];
 
 /** Routes whose POSTs require an Idempotency-Key header (IDEMPOTENCY §1). */
