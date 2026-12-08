@@ -59,6 +59,9 @@ phase.
 NEXT (the closure's last step, W-131): the archive
 `ERP_PLATFORM_PHASE057.zip` (OA-07 — FLAT, the commit-hash first,
 additive-only, byte-verified, EXCLUDING every standing zip — أرشفة
-الأرشيف ممنوعة, the TWENTY-FOUR standing zips 034_FINAL…056 verified
-untouched 24/24) + the tag `phase/057` (DELIVERY, never acceptance). NOT
-production approval — تسليم لا قبول.
+الأرشيف ممنوعة, the TWENTY-THREE standing zips 034_FINAL…056 verified
+untouched 23/23 — **the correction of record: the earlier "TWENTY-FOUR"
+wording in this envelope's first draft was this session's own arithmetic
+slip; the verified count is TWENTY-THREE, `archive-verification-w130.log`**)
++ the tag `phase/057` (DELIVERY, never acceptance). NOT production
+approval — تسليم لا قبول.

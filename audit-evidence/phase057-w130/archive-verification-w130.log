@@ -1,0 +1,18 @@
+HEAD=ec5c82fb5870b5a415f051a00590b2ed671c864d
+TRACKED=6900 STANDING_ZIPS=23 MEMBERS=6877
+BUILT
+ZIP_ENTRIES=6878 ZIP_DIR_ENTRIES=0 ZIP_SIZE=34208113
+BYTE_VERIFIED=6877 of 6877 ALL BYTE-IDENTICAL (FAIL=0)
+ZIP_CONTAINS_OTHER_ZIP=no
+STANDING_ZIPS_UNTOUCHED=23 of 23 (23/23 expected)
+OA07_OK
+OA07_VERIFIED: FLAT (0 directory entries) · the commit-hash file FIRST
+(ec5c82fb5870b5a415f051a00590b2ed671c864d) · 6,877 of 6,877 members ALL
+BYTE-IDENTICAL against the git blobs at the closure head
+ec5c82fb5870b5a415f051a00590b2ed671c864d · the TWENTY-THREE standing
+zips 034_FINAL…056 verified untouched 23/23 (every blob compared against
+its state at the phase/056 tag) · no nested zip (أرشفة الأرشيف
+ممنوعة). — THE CORRECTION OF RECORD, disclosed: the W-130 entry's
+"TWENTY-FOUR standing zips" wording was this session's own arithmetic
+slip; the verified count is TWENTY-THREE (034_FINAL…056), corrected at
+the claim site here and in the W-131 commit letter.
