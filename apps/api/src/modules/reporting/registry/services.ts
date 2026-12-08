@@ -51,6 +51,7 @@ import { TradeReportQueriesService } from "./trade/trade-queries";
 import { WorkflowReportQueriesService } from "./workflow/workflow-queries";
 import { ApiPlatformReportQueriesService } from "./api_platform/api-platform-queries";
 import { PaymentsIntegrationsReportQueriesService } from "./payments_integrations/payments-integrations-queries";
+import { AnalyticsReportQueriesService } from "./analytics/analytics-queries";
 import { SegmentStatementsService } from "../../accounting/application/segment-statements.service";
 import { ForecastService } from "../../treasury/application/forecast-service";
 import { CashPositionService } from "../../treasury/application/position-service";
@@ -203,6 +204,13 @@ export interface ReportingServices {
    * reader over the ambient tenant transaction, zero parallel
    * computation; the credential columns never selected). */
   paymentsIntegrationsQueries: PaymentsIntegrationsReportQueriesService;
+  /** PHASE-057 (W-128 — T-13, D-15, dated 2026-12-08) · the analytics query
+   * surface — the two W-128 report contracts' own reads (the schedule-
+   * delivery audit log over report_schedules × report_runs.delivery + the
+   * KPI snapshot trend export over kpi_definitions × kpi_snapshots —
+   * stateless reader over the ambient tenant transaction, zero parallel
+   * computation; the registers' own rows verbatim, the DATA-SLOT law). */
+  analyticsQueries: AnalyticsReportQueriesService;
   /** PHASE-053 (W-64 — T-15, dated 2026-12-04) · the accounting-depth
    * query surface — the segment statements machinery (the W-55
    * engine the two segment contracts read VERBATIM, zero parallel
@@ -318,6 +326,10 @@ export function reportingServices(): ReportingServices {
       // own reads — stateless, zero injected dependencies (the 052
       // workflow pattern verbatim).
       paymentsIntegrationsQueries: new PaymentsIntegrationsReportQueriesService(),
+      // PHASE-057 (W-128 — T-13, D-15): the analytics registers' own reads
+      // — stateless, zero injected dependencies (the 052 workflow pattern
+      // verbatim).
+      analyticsQueries: new AnalyticsReportQueriesService(),
       // PHASE-053 (W-64 — T-15, dated 2026-12-04): the depth surfaces —
       // the same direct-construction graph the __db__ fixtures build
       // (the forecast service carries the audit; the position + segment

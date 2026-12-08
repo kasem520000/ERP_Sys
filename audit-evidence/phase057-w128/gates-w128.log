@@ -1,0 +1,39 @@
+=== PHASE-057 W-128 (T-13) gates — same-session log (2026-12-08) ===
+
+--- [1] docs:validate ---
+
+35/35 checks passed.
+
+--- [2] id-ledger ---
+[check-id-ledger] implemented: G 74 · INV 41 · BR 108 | reservations: 8 phases, 9 ids | phase docs scanned: 68 (95 claim ids, 2517 reference ids)
+[check-id-ledger] 0 errors, 0 warning(s) — OK
+
+--- [3] permissions drift ---
+[permissions-drift] OK — matrix 416 keys, seed 416 keys
+
+--- [4] i18n parity ---
+== i18n key parity: ar=8902 keys, en=8902 keys ==
+ar/en catalogs at 100% key parity; no empty values.
+
+--- [5] the api unit battery (the full standing battery) ---
+ Test Files  107 passed (107)
+      Tests  1347 passed (1347)
+
+--- [6] typecheck @erp/api (forced; the memory-constrained container's bounded incremental run — the plain run OOMs at 4GB, disclosed) ---
+typecheck EXIT: 0
+
+--- [7] lint @erp/api (the full package, forced) ---
+lint EXIT: 0
+
+--- [8] THE NEW DB SPEC standalone (analytics/reports.db.spec.ts — the two contracts over the real registers) ---
+ ✓ src/__db__/analytics/reports.db.spec.ts (6 tests) 261ms
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+
+--- [9] the analytics DB family ---
+ Test Files  9 passed (9)
+      Tests  49 passed (49)
+
+--- [10] the flipped-pin DB specs (registry 146 → 148 at every site) ---
+ Test Files  9 passed (9)
+      Tests  88 passed (88)

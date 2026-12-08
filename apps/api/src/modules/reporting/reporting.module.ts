@@ -259,6 +259,13 @@ const KNOWN_PERMISSION_KEYS: ReadonlySet<string> = new Set([
   "billing.payment_links.manage",
   "integrations.staging.manage",
   "integrations.carriers.manage",
+  // PHASE-057 (W-128 — T-13, D-15, dated 2026-12-08): the analytics report
+  // keys (the same §12 module-register convention — the two contracts ride
+  // the 0179-seeded module keys the boards + the session-plane routes ride:
+  // schedule-deliveries on analytics.schedules, the KPI trend export on
+  // analytics.kpi_engine).
+  "analytics.schedules",
+  "analytics.kpi_engine",
 ]);
 
 @Module({

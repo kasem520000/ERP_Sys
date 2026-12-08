@@ -219,8 +219,8 @@ afterAll(async () => {
 });
 
 describe("the two report contracts (registry 141 → 143 — D-16)", () => {
-  it("the registry carries the 146 contracts; the two platform rows validate + render", async () => {
-    expect(REPORT_CONTRACTS).toHaveLength(146);
+  it("the registry carries the 148 contracts; the two platform rows validate + render", async () => {
+    expect(REPORT_CONTRACTS).toHaveLength(148); // PHASE-057 (W-128 — T-13, D-15, dated 2026-12-08): 146 → 148 (+2 analytics: schedule-deliveries, kpi-snapshot-history)
     const usage = await withTenant(TENANT_V, () =>
       newRunService().run({
         reportKey: "platform.api-usage",

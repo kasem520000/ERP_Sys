@@ -1361,6 +1361,23 @@ W-126 wave (pre-auth, token-resolved, read-only).
 > recorded (NO manifest enablement this wave) and the closed-catalog registration riding the
 > SAME increment at feature-catalog.ts (the W-73/W-97 honest-catch lesson).
 
+> **[Dated 2026-12-08 (PHASE-057 W-128 — T-13, the docs wave; the routes-ledger note the
+> W-117 record promised): the `/api/v1/analytics/*` family has LANDED.]** The service waves
+> W-118…W-127 bound the six keys to their routes, every row with its own dated note at the
+> ledger source: ROUTE_PERMISSIONS 1,428 → **1,473** (the builder executor + the KPI engine +
+> the scheduled delivery + the alerts + the dashboards + the comparison + the export/shares
+> + the saved-views self plane (+4) + the schedules/alerts/shares register reads) ·
+> SESSION_ROUTES 31 → **35** (the W-127 saved-views self plane on the controller-level
+> `analytics.self_service` feature gate — the notifications self-plane pattern) ·
+> PUBLIC_ROUTES 18 → **19** (the W-126 public share-resolve route
+> `GET /api/v1/public/analytics/shares/:token` — pre-auth, token-resolved, read-only, the
+> payment-links payer-URL pattern). The web plane (W-122…W-127) rides the SAME keys on the
+> five boards (NAV_ITEMS 151 → 156 — NAVIGATION_MODEL §1.16 rides the W-128 docs wave);
+> the W-128 report contracts `analytics.schedule-deliveries` +
+> `analytics.kpi-snapshot-history` gate on `analytics.schedules` ·
+> `analytics.kpi_engine` respectively (REPORT_CATALOG's PHASE-057 rows, registry 146 →
+> 148 — the §12 module-register reuse rule).
+
 ## 4. Segregation of duties & approval limits
 
 1. **Creator ≠ approver** for every approval-separated action, unless the tenant enables

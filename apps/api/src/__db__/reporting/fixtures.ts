@@ -232,6 +232,11 @@ export const ALL_KNOWN_PERMISSIONS: ReadonlySet<string> = new Set([
   "billing.payment_links.manage",
   "integrations.staging.manage",
   "integrations.carriers.manage",
+  // PHASE-057 (W-128 — T-13, D-15, dated 2026-12-08): the analytics report
+  // keys (the same §12 convention — the two contracts ride the 0179-seeded
+  // module keys the analytics boards + the session-plane routes ride).
+  "analytics.schedules",
+  "analytics.kpi_engine",
   // PHASE-053 (0142 §1 seed, matrix §3.30 — W-64, T-15, dated
   // 2026-12-04): the accounting-depth + treasury-depth report keys
   // (the same §12 convention — the eight contracts ride the modules'

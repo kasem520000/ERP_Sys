@@ -571,8 +571,8 @@ afterAll(async () => {
 });
 
 describe("the three report contracts (registry 143 → 146 — D-16)", () => {
-  it("the registry carries the 146 contracts; the three W-111 rows render the registers' own rows", async () => {
-    expect(REPORT_CONTRACTS).toHaveLength(146);
+  it("the registry carries the 148 contracts; the three W-111 rows render the registers' own rows", async () => {
+    expect(REPORT_CONTRACTS).toHaveLength(148); // PHASE-057 (W-128 — T-13, D-15, dated 2026-12-08): 146 → 148 (+2 analytics: schedule-deliveries, kpi-snapshot-history)
 
     const links = await withTenant(TENANT_V, () =>
       newRunService().run({

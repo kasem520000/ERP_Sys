@@ -25,9 +25,10 @@ Arabic is canonical; English is full parity.
 | 7 | الخزينة / Treasury | banknote | Cash/bank accounts, receipts/disbursements, expenses, petty cash, transfers, cashier shifts, bank reconciliation, cheques & notes (الشيكات والأوراق التجارية), maturity calendar (تقويم الاستحقاق), payment links (روابط الدفع), payment events (سجل أحداث الدفع) | treasury |
 | 8 | الضرائب والامتثال / Tax & compliance | landmark | Tax provisions (الاحتياطي الضريبي), tax declarations (الإقرارات الضريبية), equity & EPS (رأس المال وربح السهم), withholding tax (ضريبة الاستقطاع), excise (الضريبة الانتقائية), stamp duty (رسوم الدمغة), tax calendar (التقويم الضريبي), audit file (ملف التدقيق), ZATCA Phase-2 (فوترة ZATCA — المرحلة الثانية), Egypt ETA | tax |
 | 9 | التقارير / Reports | bar-chart | Saved reports, all catalog reports, VAT returns, exports, consolidated statements (القوائم الموحدة) | reporting |
-| 10 | الجهات / Partners | users | Customers, suppliers, credit terms, statements, balances | partners |
-| 11 | الإعدادات / Settings | settings | Branches/warehouses, users & roles, tax codes, numbering, branding, subscription, industry template, API keys (مفاتيح الـ API), webhooks (الويب هوكس), store channels (قنوات المتاجر), carriers (شركات الشحن) | tenancy, identity, tax, api, integrations |
-| 12 | الموظفون والرواتب / HR & Payroll | users-round | Employees, salary structures, payroll runs, loans, attendance & exceptions (الحضور والغياب), leaves (الإجازات), shifts & roster (الورديات), self-service (الخدمة الذاتية) | payroll, hr |
+| 10 | التحليلات وذكاء الأعمال / BI & Analytics | pie-chart | Report builder (منشئ التقارير), dashboards & KPI tiles (لوحات المعلومات), comparison surface (سطح المقارنة), schedules & delivery (الجدولة والتسليم), report alerts (تنبيهات التقارير) | analytics |
+| 11 | الجهات / Partners | users | Customers, suppliers, credit terms, statements, balances | partners |
+| 12 | الإعدادات / Settings | settings | Branches/warehouses, users & roles, tax codes, numbering, branding, subscription, industry template, API keys (مفاتيح الـ API), webhooks (الويب هوكس), store channels (قنوات المتاجر), carriers (شركات الشحن) | tenancy, identity, tax, api, integrations |
+| 13 | الموظفون والرواتب / HR & Payroll | users-round | Employees, salary structures, payroll runs, loans, attendance & exceptions (الحضور والغياب), leaves (الإجازات), shifts & roster (الورديات), self-service (الخدمة الذاتية) | payroll, hr |
 
 Group visibility = entitlement AND at least one child visible (never an empty group).
 Industry templates (PHASE-015) may add template-specific items (e.g., job cards under
@@ -40,7 +41,11 @@ healthcare surfaces cheques & notes — [../EXPANSION_REGISTER.md](../EXPANSION_
 §L) but still may not remove them. PHASE-042 (2026-11-12) inserted the الإنتاج والتصنيع
 group at position 5 — after المخزون, because production consumes what inventory stocks
 (the binding NAV_GROUPS order in `packages/contracts/src/navigation.ts`); the groups
-below it renumber accordingly.
+below it renumber accordingly. PHASE-057 (W-127, 2026-12-08) inserted the التحليلات
+وذكاء الأعمال / BI & Analytics group at position 10 — after التقارير, because the
+analytics surfaces ride the governed datasets the reporting family feeds (the same
+producer → consumer adjacency the 042 insertion pinned); the groups below it renumber
+accordingly.
 
 ### 1.1 v2.0 registry additions (Blueprint v2.0)
 
@@ -360,6 +365,36 @@ own letter).
 | `settings.integrations_channels` | 11 الإعدادات | قنوات المتاجر / Store channels | `integrations.commerce` | `integrations.channels.manage` | Settings (§8) — route `/integrations/channels`, order 131: THE STORE CHANNELS BOARD — the connections register with the HONEST health state VERBATIM (lastCallOk/lastCallAt/lastError — never a fabricated healthy face) + the connect dialog (the per-platform credential shapes) + the token refresh + the health check (the REAL last-call probe) + the disconnect confirm (the sealed triple never leaves the server) |
 | `settings.integrations_carriers` | 11 الإعدادات | شركات الشحن / Carriers | `integrations.carriers` | `integrations.carriers.manage` | Settings (§8) — route `/integrations/carriers`, order 132: THE CARRIERS BOARD — D-12's invoice-shipment panel (the invoice UUID loads the per-invoice register) + the quote dialog (the carrier's OWN rate, never a fabricated tariff) + the label confirm + the track act (the milestone sweep + the 041-channel notifications) + the milestones view (the append-only ledger with the notified-at stamps) |
 
+### 1.16 PHASE-057 registry additions (Blueprint v3.0 — BI & Analytics, the web plane W-127)
+
+The THIRTEENTH group + the five D-19 boards (CR-27; the 054/055 board
+conventions — the DATA-SLOT law: the register rows render VERBATIM, zero
+client-side recomputation; the identifiers render mono dir=ltr, never
+translated). Same resolution rule as every item — `entitlement(featureKey)`
+AND `permission(user, branch)`; the feature key is the 0179-seeded flag
+`analytics.self_service` (template-composable, no manifest enablement this
+phase) and the permissions are the 0179-seeded matrix rows (matrix §3.33 —
+the six `analytics.*` keys). Mirrors
+`packages/contracts/src/navigation.ts` (orders 10–50 within the new
+`analytics` group, inserted after `reports` per the §1 table's producer →
+consumer adjacency; NAV_ITEMS 151 → 156). ⌘K + the sidebar + the mobile
+tabs all consume the same registry rows (OA-04).
+
+| id | Group | Label (AR / EN) | featureKey | permission | archetype |
+|----|-------|-----------------|------------|------------|-----------|
+| `analytics.builder` | 10 التحليلات وذكاء الأعمال | منشئ التقارير / Report builder | `analytics.self_service` | `analytics.report_builder` | Create-Edit (§3) — route `/analytics/builder`, order 10: THE BUILDER BOARD — the governed-dataset picker (the dimension/measure/filter pickers over the code-level DATASETS registry — never raw SQL, the assembly law), the live preview, the chart-type picker, and the builder-report arm of the saved views (W-127) |
+| `analytics.dashboards` | 10 التحليلات وذكاء الأعمال | لوحات المعلومات / Dashboards | `analytics.self_service` | `analytics.dashboards` | Dashboard (§1) — route `/analytics/dashboards`, order 20: THE DASHBOARDS BOARD + THE KPI CATALOG — the per-user/per-role widget grids (drag-and-drop persistence, the role-keyed rows applying to new users) + the KPI tiles (current value + frozen target + the snapshot trend spark — zero recomputation); the KPI surface rides this board (W-124 — the D-19 `kpis` slot's disclosed resolution), and the home surface's KPI strip reads the same series |
+| `analytics.compare` | 10 التحليلات وذكاء الأعمال | سطح المقارنة / Comparison surface | `analytics.self_service` | `analytics.report_builder` | List + Search (§2) — route `/analytics/compare`, order 30: THE COMPARISON SURFACE (W-125) — the side-by-side re-runs of the same builder report over two parameter sets (periods · same-tenant companies/branches), the variance highlighting (absolute + percentage), the annotations pinned to the comparison snapshots, and the what-if named parameter overrides (W-125's shipped page occupying the D-19 `kpis` row's slot — no dead nav link, disclosed at W-127) |
+| `analytics.schedules` | 10 التحليلات وذكاء الأعمال | الجدولة والتسليم / Schedules & delivery | `analytics.self_service` | `analytics.schedules` | List + Search (§2) — route `/analytics/schedules`, order 40: THE SCHEDULES BOARD (W-127) — the cron register (the SC- rows: the expression + the IANA timezone + the channel set + the frozen parameter snapshot) + the honest last-status record; the F-7 closure's own face (the artifact + the per-recipient dispatch render through the `analytics.schedule-deliveries` report contract, W-128) |
+| `analytics.alerts` | 10 التحليلات وذكاء الأعمال | تنبيهات التقارير / Report alerts | `analytics.self_service` | `analytics.alerts` | List + Search (§2) — route `/analytics/alerts`, order 50: THE ALERTS BOARD (W-127) — the threshold-condition register (the dataset/measure ref + the operator ladder + the threshold + the dedupe window) + the honest `last_fired_at` stamps; a breach creates the inbox entry (the `analytics` notification category) + the per-user channel dispatch — the board renders, never re-evaluates |
+
+The builder/schedules/alerts boards' saved-views panel integration rides the
+W-127 wave's three list surfaces (audit.review · platform.audit ·
+platform.devices) — the D-10 saved-views law: a view only writes the URL, the
+boards stay verbatim renders. The FALLBACK_CRUMBS entries for the five
+routes ride the W-127 registry additions (crumbs only, the support-sessions
+rule).
+
 ## 2. Navigation registry (data model, normative)
 
 Navigation is **data**, not code — a single registry resolved per session:
@@ -367,7 +402,7 @@ Navigation is **data**, not code — a single registry resolved per session:
 ```ts
 type NavItem = {
   id: string;                    // 'sales.invoices' — stable, used in shortcuts & deep links
-  parentGroup: NavGroupId;       // one of the 11 groups above
+  parentGroup: NavGroupId;       // one of the 13 groups above
   label: Bilingual;              // { ar: 'فواتير البيع', en: 'Sales invoices' }
   icon: LucideName;              // from the icon set, never custom SVGs per item
   route: string;                 // '/sales/invoices' — locale-agnostic; locale lives in URL prefix

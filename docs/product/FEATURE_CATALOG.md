@@ -1,6 +1,6 @@
 # Feature Catalog
 
-> **Status:** STABLE · **Owner:** Product & Platform Architecture · **Updated:** 2026-11-11 (PHASE-035 truth restoration — DR-035-01/02/03 · PHASE-036 `platform.custom_fields` · PHASE-038 +5 purchasing sourcing features · PHASE-039 +4 returns & collections features) · 2026-11-12 (PHASE-042 +6 manufacturing-execution features, §27) · 2026-11-12 (PHASE-044 +8 WMS & inventory-intelligence features, §4) · 2026-11-13 (PHASE-043 +3 planning features, §27)
+> **Status:** STABLE · **Owner:** Product & Platform Architecture · **Updated:** 2026-12-08 (PHASE-057 W-128 — `reporting.scheduled_reports` closed-with-code at its owning phase: the 0179 `analytics.self_service` plan grants + the W-120 cron delivery engine are the consumer the enterprise grant awaited — DR-035-01's own closure note executed. Earlier: 2026-11-10 PHASE-035 truth restoration — DR-035-01/02/03 · PHASE-036 `platform.custom_fields` · PHASE-038 +5 purchasing sourcing features · PHASE-039 +4 returns & collections features) · 2026-11-12 (PHASE-042 +6 manufacturing-execution features, §27) · 2026-11-12 (PHASE-044 +8 WMS & inventory-intelligence features, §4) · 2026-11-13 (PHASE-043 +3 planning features, §27)
 
 The canonical, exhaustive registry of product features. Every feature has exactly one
 **feature key** (`module.feature_name`). This file is the single source of truth referenced by:
@@ -295,7 +295,7 @@ Report contract, statements, printing — rendering rules in the reporting works
 | `reporting.print_templates` | Print templates · قوالب الطباعة | Versioned bilingual RTL-correct templates: A4 documents, statements, 80/58 mm receipts | MVP | 013 | `reporting.print` | `reporting.engine` |
 | `reporting.exports` | Exports · التصدير | PDF/XLSX/CSV export of any report run with tenant-scoped signed files | MVP | 013 | `reporting.export` | `reporting.engine` |
 | `reporting.dashboards` | Dashboards · لوحات المعلومات | Role-appropriate KPI dashboards with drill-down (owner/CEO view at PHASE-014) | MVP | 014 | `reporting.dashboards.read` | `reporting.engine` |
-| `reporting.scheduled_reports` | Scheduled reports · التقارير المجدولة | Scheduled generation + email delivery | 3 | 057 (DEFERRED — [DR-035-01](../decisions/product/DR-035-01-scheduled-reports.md)) | `reporting.schedule.manage` | `reporting.exports`, `platform.notifications` |
+| `reporting.scheduled_reports` | Scheduled reports · التقارير المجدولة | Scheduled generation + email delivery | 3 | 057 (DELIVERED — [DR-035-01](../decisions/product/DR-035-01-scheduled-reports.md) closed-with-code, 2026-12-08) | `analytics.schedules` | `reporting.exports`, `platform.notifications` |
 
 ## 13. Module: crm
 

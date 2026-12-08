@@ -274,6 +274,8 @@ import { treasuryCashFlowForecastContract } from "./treasury-depth/cash-flow-for
 import { treasuryCashPositionContract } from "./treasury-depth/cash-position.contract";
 import { treasuryGuaranteesRegisterContract } from "./treasury-depth/guarantees-register.contract";
 import { treasuryNettingStatementContract } from "./treasury-depth/netting-statement.contract";
+import { analyticsScheduleDeliveriesContract } from "./analytics/schedule-deliveries.contract";
+import { analyticsKpiSnapshotHistoryContract } from "./analytics/kpi-snapshot-history.contract";
 
 export const REPORT_CONTRACTS: readonly ReportContract[] = Object.freeze([
   // §1 financial statements
@@ -547,6 +549,13 @@ export const REPORT_CONTRACTS: readonly ReportContract[] = Object.freeze([
   billingPaymentLinksContract,
   integrationsStoreImportsContract,
   integrationsShipmentsContract,
+  // PHASE-057 (W-128 — T-13, D-15, dated 2026-12-08): the analytics pair
+  // (REPORT_CATALOG's PHASE-057 rows; registry 146 → 148 — ALL PIN SITES
+  // TOGETHER, the W-111 pattern): the F-7 closure's delivery audit log +
+  // the KPI trend export — the registers' own reads, zero parallel
+  // computation.
+  analyticsScheduleDeliveriesContract,
+  analyticsKpiSnapshotHistoryContract,
   // PHASE-053 (W-64 — T-15, dated 2026-12-04): the accounting-depth +
   // treasury-depth sets (REPORT_CATALOG's PHASE-053 rows; registry
   // 128 → 136 — ALL PIN SITES TOGETHER, the D-15 pattern): every figure
