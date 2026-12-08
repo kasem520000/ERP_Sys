@@ -368,6 +368,7 @@ const FALLBACK_CRUMBS: Record<string, { group?: keyof Dictionary; label: keyof D
   // group + NAV_ITEMS 151 → 156 land there — the PHASE-020 sync-screens
   // precedent: crumbs only; the sidebar stays registry-driven).
   "analytics/builder": { group: "navReports", label: "analyticsBuilderTitle" },
+  "analytics/dashboards": { group: "navReports", label: "analyticsDashboardsTitle" },
 };
 
 /**

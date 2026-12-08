@@ -9848,3 +9848,101 @@ export interface ReportDefinitionView {
   updatedAt: string;
   version: number;
 }
+
+// -- PHASE-057 (W-124 — T-09): the self-service dashboards' wire
+// envelopes ---------------------------------------------------------------
+
+/** One widget on the 12-column grid — a report binding or a KPI tile. */
+export type DashboardWidgetView =
+  | { type: "report"; reportId: string; w: number; x: number; y: number }
+  | { type: "kpi"; kpiId: string; w: number; x: number; y: number };
+
+/** GET /analytics/dashboards/catalog — the palette read (the dashboards'
+ * OWN viewer-tier read: the saved report definitions + the KPI
+ * definitions the widget picker lists). */
+export interface DashboardCatalogView {
+  reports: ReadonlyArray<{
+    id: string;
+    definitionNo: string;
+    name: string;
+    nameAr: string | null;
+    chartType: string;
+  }>;
+  kpis: ReadonlyArray<{
+    id: string;
+    kpiNo: string;
+    key: string;
+    name: string;
+    nameAr: string | null;
+  }>;
+}
+
+/** GET /analytics/dashboards/layout — the RESOLVED layout (the axis names
+ * the source: the user's own, else the role template's, else the empty
+ * grid — never a silent fallback). */
+export interface DashboardLayoutView {
+  axis: "USER" | "ROLE" | "EMPTY";
+  name: string | null;
+  widgets: readonly DashboardWidgetView[];
+}
+
+/** PUT /analytics/dashboards/layout + the role-template routes — the saved
+ * row (the idempotent upsert with the version bump). */
+export interface DashboardLayoutRowView {
+  id: string;
+  name: string;
+  ownerUserId: string | null;
+  ownerRoleKey: string | null;
+  widgets: readonly DashboardWidgetView[];
+  isDefault: boolean;
+  createdBy: string | null;
+  updatedBy: string | null;
+  createdAt: string;
+  updatedAt: string;
+  version: number;
+}
+
+/** One materialized snapshot (the sweep's own record — the honest tile
+ * reads; the money values render as the wire's numeric strings). */
+export interface KpiSnapshotView {
+  id: string;
+  kpiId: string;
+  periodStart: string;
+  periodEnd: string;
+  value: string | null;
+  targetValue: string | null;
+  status: string;
+  errorDetail: string | null;
+  computedAt: string;
+}
+
+/** GET /analytics/dashboards/tiles/:kpiId — the KPI tile's honest read:
+ * the LATEST materialized snapshot (null when the sweep has not run —
+ * NEVER a fabricated zero) + the ascending trend. */
+export interface KpiTileView {
+  kpi: {
+    id: string;
+    kpiNo: string;
+    key: string;
+    name: string;
+    nameAr: string | null;
+    datasetId: string;
+    measureId: string;
+    targetValue: string | null;
+    direction: string;
+    periodGrain: string;
+    active: boolean;
+  };
+  current: KpiSnapshotView | null;
+  trend: readonly KpiSnapshotView[];
+}
+
+/** POST /analytics/dashboards/widgets/:reportId/run — the report widget's
+ * run (the SAME runDefinition the builder board rides: the run ledger row
+ * + the verbatim result envelope). */
+export interface DashboardWidgetRunView {
+  definitionId: string;
+  runId: string;
+  status: string;
+  result: AnalyticsQueryResultView;
+}

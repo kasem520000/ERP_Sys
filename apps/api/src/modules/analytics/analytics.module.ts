@@ -25,6 +25,11 @@
  * conditions (the notifications module's InboxService — the 'analytics'
  * category + the communication module's preference-aware dispatcher) + the
  * every-five-minutes evaluation sweep (the scorecard-sweep shape).
+ *
+ * PHASE-057 (W-124 — T-09): the self-service dashboards join — the
+ * widget-grid layouts (the resolution order user → role → empty on the
+ * 0176 §4 axes) + the KPI tiles' honest snapshot reads + the report
+ * widgets' runs riding the SAME BuilderService executor.
  */
 import { Module, type OnModuleInit } from "@nestjs/common";
 
@@ -42,10 +47,12 @@ import { BuilderService } from "./application/builder-service";
 import { KpiService } from "./application/kpi-service";
 import { ScheduleService } from "./application/schedule-service";
 import { AlertService } from "./application/alert-service";
+import { DashboardService } from "./application/dashboard-service";
 import { AnalyticsController } from "./presentation/analytics.controller";
 import { KpiController } from "./presentation/kpi.controller";
 import { ScheduleController } from "./presentation/schedule.controller";
 import { AlertController } from "./presentation/alert.controller";
+import { DashboardController } from "./presentation/dashboard.controller";
 import { getBoss } from "../../infra/jobs/boss";
 import { registerKpiSnapshotSweepJob } from "./infrastructure/kpi-snapshot-sweep.job";
 import { registerScheduleDeliverySweepJob } from "./infrastructure/schedule-delivery-sweep.job";
@@ -63,6 +70,7 @@ import { registerAlertEvalSweepJob } from "./infrastructure/report-alert-eval-sw
     KpiController,
     ScheduleController,
     AlertController,
+    DashboardController,
   ],
   providers: [
     {
@@ -101,8 +109,17 @@ import { registerAlertEvalSweepJob } from "./infrastructure/report-alert-eval-sw
       ) => new AlertService(numbering, inbox, preferences),
       inject: [NumberingService, InboxService, PreferencesService],
     },
+    {
+      // W-124: the dashboards ride the SAME builder executor (the widget
+      // runs) + the SAME KPI service (the tiles' snapshot reads) — the
+      // DATA-SLOT law, never a parallel execution path.
+      provide: DashboardService,
+      useFactory: (builder: BuilderService, kpis: KpiService) =>
+        new DashboardService(builder, kpis),
+      inject: [BuilderService, KpiService],
+    },
   ],
-  exports: [BuilderService, KpiService, ScheduleService, AlertService],
+  exports: [BuilderService, KpiService, ScheduleService, AlertService, DashboardService],
 })
 export class AnalyticsModule implements OnModuleInit {
   constructor(

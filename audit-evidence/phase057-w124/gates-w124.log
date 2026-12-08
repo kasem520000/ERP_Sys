@@ -1,0 +1,57 @@
+== PHASE-057 W-124 (T-09) — THE DASHBOARDS — the gates at the wave head ==
+Run date: 2026-12-08 (the fresh-environment recovery: pnpm@9.15.9 +
+pnpm install + `npx playwright install chromium` — the W-115 §0a
+environmental catch class: the zatca-qr-decode spec RED on the first
+battery run for the missing browser binary; browser installed, the full
+battery re-run GREEN. NOT a product-code defect).
+
+[the dashboards DB spec (the acceptance #5 demo-of-record)]
+$ npx vitest run --config vitest.db.config.ts src/__db__/analytics/ (cwd apps/api)
+ ✓ src/__db__/analytics/schedule-delivery.db.spec.ts (6 tests) 464ms
+ ✓ src/__db__/analytics/alerts.db.spec.ts (6 tests) 145ms
+ ✓ src/__db__/analytics/dashboards.db.spec.ts (5 tests) 62ms
+ ✓ src/__db__/analytics/builder.db.spec.ts (7 tests) 59ms
+ ✓ src/__db__/analytics/kpi-engine.db.spec.ts (4 tests) 45ms
+ Test Files  5 passed (5)
+      Tests  28 passed (28)
+
+[the identity-flows suite (the route × role checklist over the NINE new
+dashboard routes — ROUTE_PERMISSIONS 1,456 → 1,465)]
+$ npx vitest run --config vitest.db.config.ts src/__db__/identity-flows.db.spec.ts
+ ✓ src/__db__/identity-flows.db.spec.ts (21 tests) 5248ms
+ Test Files  1 passed (1)
+      Tests  21 passed (21)
+
+[the api unit battery]
+$ npx vitest run (cwd apps/api)
+ Test Files  106 passed (106)
+      Tests  1341 passed (1341)
+
+[typecheck + lint @erp/api — forced]
+$ npx tsc --noEmit -p tsconfig.json → exit 0 (GREEN)
+$ npx eslint . → exit 0 (GREEN)
+
+[the dashboards board's component tests — standalone]
+$ npx vitest run components/__tests__/analytics-dashboards-board.test.tsx
+ ✓ components/__tests__/analytics-dashboards-board.test.tsx (5 tests) 456ms
+
+[the full web suite]
+$ npx vitest run (cwd apps/web)
+ Test Files  81 passed (81)
+      Tests  449 passed (449)
+(80 files · 444 at W-123 → 81 files · 449 at W-124: +1 file [the
+dashboards board spec], +5 tests.)
+
+[typecheck + lint @erp/web — forced]
+$ npx tsc --noEmit -p tsconfig.json → exit 0 (GREEN)
+$ npx eslint . → exit 0 (GREEN)
+
+[the standing checks]
+$ pnpm check:i18n-parity
+== i18n key parity: ar=8727 keys, en=8727 keys ==
+ar/en catalogs at 100% key parity; no empty values.
+(8,686 at W-123 + the analyticsDashboards* block's 41 keys → 8,727.)
+$ pnpm check:permissions-drift
+[permissions-drift] OK — matrix 416 keys, seed 416 keys
+
+ALL GATES GREEN.

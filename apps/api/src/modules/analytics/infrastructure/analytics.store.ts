@@ -1213,3 +1213,142 @@ export async function markReportAlertFiredIsolated(input: {
     `);
   });
 }
+
+// ---------------------------------------------------------------------------
+// PHASE-057 (W-124 — T-09, CR-27; migration 0176 §4): the self-service
+// dashboards' store — the widget-grid layouts on the TWO owner axes the
+// table's own CHECK floor declares (EXACTLY ONE of owner_user_id /
+// owner_role_key; the resolution order is the service's own law: the
+// user's own layout, else the role template's, else the empty grid). The
+// upserts ride the per-tenant uniques — ONE layout per axis, the save is
+// an idempotent replace with the version bump.
+// ---------------------------------------------------------------------------
+
+export interface DashboardLayoutRow {
+  id: string;
+  name: string;
+  ownerUserId: string | null;
+  ownerRoleKey: string | null;
+  widgets: unknown[];
+  isDefault: boolean;
+  createdBy: string | null;
+  updatedBy: string | null;
+  createdAt: string;
+  updatedAt: string;
+  version: number;
+}
+
+interface DashboardLayoutShape {
+  id: string;
+  name: string;
+  owner_user_id: string | null;
+  owner_role_key: string | null;
+  widgets: unknown[];
+  is_default: boolean;
+  created_by: string | null;
+  updated_by: string | null;
+  created_at: string;
+  updated_at: string;
+  version: number;
+}
+
+const DASHBOARD_COLUMNS = sql`id, name, owner_user_id, owner_role_key, widgets,
+  is_default, created_by, updated_by, created_at, updated_at, version`;
+
+function toDashboardRow(row: DashboardLayoutShape): DashboardLayoutRow {
+  return {
+    id: row.id,
+    name: row.name,
+    ownerUserId: row.owner_user_id,
+    ownerRoleKey: row.owner_role_key,
+    widgets: row.widgets,
+    isDefault: row.is_default,
+    createdBy: row.created_by,
+    updatedBy: row.updated_by,
+    createdAt: row.created_at,
+    updatedAt: row.updated_at,
+    version: row.version,
+  };
+}
+
+export async function findUserDashboardLayout(
+  userId: string,
+): Promise<DashboardLayoutRow | undefined> {
+  const rows = await tenantTx().execute(sql`
+    SELECT ${DASHBOARD_COLUMNS} FROM dashboard_layouts
+    WHERE owner_user_id = ${userId}
+  `);
+  const row = rows.rows[0] as unknown as DashboardLayoutShape | undefined;
+  return row === undefined ? undefined : toDashboardRow(row);
+}
+
+export async function findRoleDashboardLayout(
+  roleKey: string,
+): Promise<DashboardLayoutRow | undefined> {
+  const rows = await tenantTx().execute(sql`
+    SELECT ${DASHBOARD_COLUMNS} FROM dashboard_layouts
+    WHERE owner_role_key = ${roleKey}
+  `);
+  const row = rows.rows[0] as unknown as DashboardLayoutShape | undefined;
+  return row === undefined ? undefined : toDashboardRow(row);
+}
+
+export async function upsertUserDashboardLayout(input: {
+  id: string;
+  userId: string;
+  name: string;
+  widgets: unknown[];
+  actorId: string | null;
+}): Promise<DashboardLayoutRow> {
+  const rows = await tenantTx().execute(sql`
+    INSERT INTO dashboard_layouts
+      (id, tenant_id, name, owner_user_id, widgets, created_by, updated_by)
+    VALUES (${input.id}, erp.current_tenant_id(), ${input.name}, ${input.userId},
+            ${JSON.stringify(input.widgets)}::jsonb, ${input.actorId}, ${input.actorId})
+    ON CONFLICT (tenant_id, owner_user_id) DO UPDATE SET
+      name = EXCLUDED.name,
+      widgets = EXCLUDED.widgets,
+      updated_by = EXCLUDED.updated_by,
+      updated_at = now(),
+      version = dashboard_layouts.version + 1
+    RETURNING ${DASHBOARD_COLUMNS}
+  `);
+  return toDashboardRow(rows.rows[0] as unknown as DashboardLayoutShape);
+}
+
+export async function deleteUserDashboardLayout(userId: string): Promise<boolean> {
+  const rows = await tenantTx().execute(sql`
+    DELETE FROM dashboard_layouts WHERE owner_user_id = ${userId} RETURNING id
+  `);
+  return rows.rows.length > 0;
+}
+
+export async function upsertRoleDashboardLayout(input: {
+  id: string;
+  roleKey: string;
+  name: string;
+  widgets: unknown[];
+  actorId: string | null;
+}): Promise<DashboardLayoutRow> {
+  const rows = await tenantTx().execute(sql`
+    INSERT INTO dashboard_layouts
+      (id, tenant_id, name, owner_role_key, widgets, created_by, updated_by)
+    VALUES (${input.id}, erp.current_tenant_id(), ${input.name}, ${input.roleKey},
+            ${JSON.stringify(input.widgets)}::jsonb, ${input.actorId}, ${input.actorId})
+    ON CONFLICT (tenant_id, owner_role_key) DO UPDATE SET
+      name = EXCLUDED.name,
+      widgets = EXCLUDED.widgets,
+      updated_by = EXCLUDED.updated_by,
+      updated_at = now(),
+      version = dashboard_layouts.version + 1
+    RETURNING ${DASHBOARD_COLUMNS}
+  `);
+  return toDashboardRow(rows.rows[0] as unknown as DashboardLayoutShape);
+}
+
+export async function deleteRoleDashboardLayout(roleKey: string): Promise<boolean> {
+  const rows = await tenantTx().execute(sql`
+    DELETE FROM dashboard_layouts WHERE owner_role_key = ${roleKey} RETURNING id
+  `);
+  return rows.rows.length > 0;
+}

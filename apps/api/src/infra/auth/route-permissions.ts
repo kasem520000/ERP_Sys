@@ -184,6 +184,61 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/analytics/alerts/:id/evaluate",
     permission: "analytics.alerts",
   },
+  // PHASE-057 (W-124 — T-09, CR-27; the 0179-seeded analytics.dashboards
+  // key — matrix §3.33): the self-service dashboards' session-plane
+  // family — the palette catalog read (the viewer tier's OWN read, never
+  // the builder/kpi admin keys), the RESOLVED layout (the user's own,
+  // else the role template's, else the empty grid), the user-layout
+  // save/clear (the closed-catalog law at the seam), the role-template
+  // authoring (the new users' resolution source), the KPI tiles' honest
+  // snapshot reads, and the report widgets' runs (the SAME runDefinition
+  // the builder rides). Every route feature-gated on
+  // analytics.self_service. ROUTE_PERMISSIONS 1,456 → 1,465.
+  {
+    method: "GET",
+    path: "/api/v1/analytics/dashboards/catalog",
+    permission: "analytics.dashboards",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/analytics/dashboards/layout",
+    permission: "analytics.dashboards",
+  },
+  {
+    method: "PUT",
+    path: "/api/v1/analytics/dashboards/layout",
+    permission: "analytics.dashboards",
+  },
+  {
+    method: "DELETE",
+    path: "/api/v1/analytics/dashboards/layout",
+    permission: "analytics.dashboards",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/analytics/dashboards/role-layouts/:roleKey",
+    permission: "analytics.dashboards",
+  },
+  {
+    method: "PUT",
+    path: "/api/v1/analytics/dashboards/role-layouts/:roleKey",
+    permission: "analytics.dashboards",
+  },
+  {
+    method: "DELETE",
+    path: "/api/v1/analytics/dashboards/role-layouts/:roleKey",
+    permission: "analytics.dashboards",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/analytics/dashboards/tiles/:kpiId",
+    permission: "analytics.dashboards",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/analytics/dashboards/widgets/:reportId/run",
+    permission: "analytics.dashboards",
+  },
   {
     method: "GET",
     path: "/api/v1/identity/users",

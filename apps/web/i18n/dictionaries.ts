@@ -9085,6 +9085,47 @@ export interface Dictionary {
   analyticsPivotDrillThroughLabel: string;
   analyticsPivotNeedShape: string;
   analyticsPivotCellsLabel: string;
+  analyticsDashboardsTitle: string;
+  analyticsDashboardsSubtitle: string;
+  analyticsDashboardsAxisLabel: string;
+  analyticsDashboardsAxisUser: string;
+  analyticsDashboardsAxisRole: string;
+  analyticsDashboardsAxisEmpty: string;
+  analyticsDashboardsDragHint: string;
+  analyticsDashboardsPickReport: string;
+  analyticsDashboardsPickKpi: string;
+  analyticsDashboardsAddReport: string;
+  analyticsDashboardsAddKpi: string;
+  analyticsDashboardsWidgetEmpty: string;
+  analyticsDashboardsGridTitle: string;
+  analyticsDashboardsGridSubtitle: string;
+  analyticsDashboardsGridEmpty: string;
+  analyticsDashboardsWidth: string;
+  analyticsDashboardsRerun: string;
+  analyticsDashboardsRunning: string;
+  analyticsDashboardsRemove: string;
+  analyticsDashboardsStaleWidget: string;
+  analyticsDashboardsTileLoading: string;
+  analyticsDashboardsTileEmpty: string;
+  analyticsDashboardsTileFailed: string;
+  analyticsDashboardsTileTarget: string;
+  analyticsDashboardsWidgetRunning: string;
+  analyticsDashboardsWidgetFailed: string;
+  analyticsDashboardsWidgetNoRows: string;
+  analyticsDashboardsSaveTitle: string;
+  analyticsDashboardsSaveSubtitle: string;
+  analyticsDashboardsNameLabel: string;
+  analyticsDashboardsDefaultName: string;
+  analyticsDashboardsSaveButton: string;
+  analyticsDashboardsSaving: string;
+  analyticsDashboardsSavedToast: string;
+  analyticsDashboardsClearButton: string;
+  analyticsDashboardsClearedToast: string;
+  analyticsDashboardsPublishKeyLabel: string;
+  analyticsDashboardsPublishButton: string;
+  analyticsDashboardsPublishedToast: string;
+  analyticsDashboardsErrUnknownWidget: string;
+  analyticsDashboardsErrRoleKey: string;
   channelsTitle: string;
   channelsSubtitle: string;
   channelsColConnectionNo: string;
@@ -18242,6 +18283,47 @@ const ar: Dictionary = {
   analyticsPivotDrillThroughLabel: "فتح المستندات المصدر",
   analyticsPivotNeedShape: "العرض المحوري يحتاج بُعدين ومقياساً واحداً على الأقل — عُرض الجدول المسطح بدلاً منه.",
   analyticsPivotCellsLabel: "الخلايا",
+  analyticsDashboardsTitle: "لوحات المعلومات",
+  analyticsDashboardsSubtitle: "ابنوا لوحتكم الذاتية: بلاطات المؤشرات وأدوات التقارير فوق الشبكة، اسحبوا وأفلوا واحفظوا — لوحتكم الخاصة تظللكم قالب الدور.",
+  analyticsDashboardsAxisLabel: "المصدر",
+  analyticsDashboardsAxisUser: "لوحتكم الخاصة",
+  analyticsDashboardsAxisRole: "قالب الدور",
+  analyticsDashboardsAxisEmpty: "لا لوحة بعد",
+  analyticsDashboardsDragHint: "اسحبوا الأدوات لإعادة الترتيب",
+  analyticsDashboardsPickReport: "اختاروا التقرير",
+  analyticsDashboardsPickKpi: "اختاروا المؤشر",
+  analyticsDashboardsAddReport: "إضافة أداة تقرير",
+  analyticsDashboardsAddKpi: "إضافة بلاطة مؤشر",
+  analyticsDashboardsWidgetEmpty: "لا تقارير محفوظة ولا مؤشرات معرّفة بعد — أنشئوها أولاً في المنشئ ومحرّك المؤشرات.",
+  analyticsDashboardsGridTitle: "شبكة الأدوات",
+  analyticsDashboardsGridSubtitle: "الشبكة ذات الأعمدة الاثني عشر — العرض قابل للتبديل والتشغيل قائم.",
+  analyticsDashboardsGridEmpty: "الشبكة فارغة — أضيفوا أول أداة من اللوحة أعلاه.",
+  analyticsDashboardsWidth: "العرض",
+  analyticsDashboardsRerun: "إعادة التشغيل",
+  analyticsDashboardsRunning: "جارٍ التشغيل…",
+  analyticsDashboardsRemove: "إزالة",
+  analyticsDashboardsStaleWidget: "أداة تشير إلى تعريف محذوف",
+  analyticsDashboardsTileLoading: "جارٍ قراءة اللقطة…",
+  analyticsDashboardsTileEmpty: "لا لقطة بعد — بانتظار دورة التجسيد",
+  analyticsDashboardsTileFailed: "فشل حساب اللقطة",
+  analyticsDashboardsTileTarget: "الهدف",
+  analyticsDashboardsWidgetRunning: "جارٍ تشغيل التقرير…",
+  analyticsDashboardsWidgetFailed: "فشل تشغيل التقرير",
+  analyticsDashboardsWidgetNoRows: "لا صفوف",
+  analyticsDashboardsSaveTitle: "الحفظ والنشر",
+  analyticsDashboardsSaveSubtitle: "احفظوا لوحتكم الخاصة أو انشروها قالباً لدوركم — أعضاء الدور الجدد يرثونها.",
+  analyticsDashboardsNameLabel: "اسم اللوحة",
+  analyticsDashboardsDefaultName: "لوحتي",
+  analyticsDashboardsSaveButton: "حفظ اللوحة",
+  analyticsDashboardsSaving: "جارٍ الحفظ…",
+  analyticsDashboardsSavedToast: "تم حفظ اللوحة",
+  analyticsDashboardsClearButton: "مسح لوحتي",
+  analyticsDashboardsClearedToast: "تم مسح اللوحة — عادت إلى قالب الدور",
+  analyticsDashboardsPublishKeyLabel: "مفتاح الدور (للنشر)",
+  analyticsDashboardsPublishButton: "نشر كقالب دور",
+  analyticsDashboardsPublishedToast: "تم نشر قالب الدور",
+  analyticsDashboardsErrUnknownWidget: "أداة تُشير إلى تعريف محذوف — أزيلوها ثم احفظوا",
+  analyticsDashboardsErrRoleKey: "مفتاح الدور لا يطابق الشكل المطلوب (أحرف صغيرة وأرقام وشرطات سفلية)",
   channelsTitle: "قنوات المتاجر",
   channelsSubtitle: "اتصالات المتاجر عبر OAuth — سلة وزد وShopify وWooCommerce، مع حالة الاتصال الحقيقية كما تُسجَّل من آخر نداء.",
   channelsColConnectionNo: "الرقم",
@@ -27416,6 +27498,47 @@ const en: Dictionary = {
   analyticsPivotDrillThroughLabel: "Open the source documents",
   analyticsPivotNeedShape: "The pivot needs at least two dimensions and one measure — the flat table rendered instead.",
   analyticsPivotCellsLabel: "Cells",
+  analyticsDashboardsTitle: "Dashboards",
+  analyticsDashboardsSubtitle: "Build your self-service board: KPI tiles and report widgets on the grid — drag, drop, save. Your own board shadows the role template.",
+  analyticsDashboardsAxisLabel: "Source",
+  analyticsDashboardsAxisUser: "Your own board",
+  analyticsDashboardsAxisRole: "Role template",
+  analyticsDashboardsAxisEmpty: "No board yet",
+  analyticsDashboardsDragHint: "Drag widgets to reorder",
+  analyticsDashboardsPickReport: "Pick a report",
+  analyticsDashboardsPickKpi: "Pick a KPI",
+  analyticsDashboardsAddReport: "Add report widget",
+  analyticsDashboardsAddKpi: "Add KPI tile",
+  analyticsDashboardsWidgetEmpty: "No saved reports or KPI definitions yet — create them in the builder and the KPI engine first.",
+  analyticsDashboardsGridTitle: "The widget grid",
+  analyticsDashboardsGridSubtitle: "The twelve-column grid — widths cycle, runs are live.",
+  analyticsDashboardsGridEmpty: "The grid is empty — add your first widget from the palette above.",
+  analyticsDashboardsWidth: "Width",
+  analyticsDashboardsRerun: "Re-run",
+  analyticsDashboardsRunning: "Running…",
+  analyticsDashboardsRemove: "Remove",
+  analyticsDashboardsStaleWidget: "A widget pointing at a deleted definition",
+  analyticsDashboardsTileLoading: "Reading the snapshot…",
+  analyticsDashboardsTileEmpty: "No snapshot yet — awaiting the materialization sweep",
+  analyticsDashboardsTileFailed: "Snapshot failed",
+  analyticsDashboardsTileTarget: "Target",
+  analyticsDashboardsWidgetRunning: "Running the report…",
+  analyticsDashboardsWidgetFailed: "The report run failed",
+  analyticsDashboardsWidgetNoRows: "No rows",
+  analyticsDashboardsSaveTitle: "Save and publish",
+  analyticsDashboardsSaveSubtitle: "Save your own board or publish it as your role's template — new role members inherit it.",
+  analyticsDashboardsNameLabel: "Board name",
+  analyticsDashboardsDefaultName: "My board",
+  analyticsDashboardsSaveButton: "Save board",
+  analyticsDashboardsSaving: "Saving…",
+  analyticsDashboardsSavedToast: "Board saved",
+  analyticsDashboardsClearButton: "Clear my board",
+  analyticsDashboardsClearedToast: "Board cleared — the resolution fell back to the role template",
+  analyticsDashboardsPublishKeyLabel: "Role key (to publish)",
+  analyticsDashboardsPublishButton: "Publish as role template",
+  analyticsDashboardsPublishedToast: "Role template published",
+  analyticsDashboardsErrUnknownWidget: "A widget points at a deleted definition — remove it and save",
+  analyticsDashboardsErrRoleKey: "The role key does not match the required shape (lowercase letters, digits, underscores)",
   channelsTitle: "Store channels",
   channelsSubtitle: "Store connections over OAuth — Salla, Zid, Shopify, and WooCommerce, with the honest health state as recorded by the last call.",
   channelsColConnectionNo: "Number",

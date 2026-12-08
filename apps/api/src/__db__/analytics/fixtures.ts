@@ -14,6 +14,7 @@ import { BuilderService } from "../../modules/analytics/application/builder-serv
 import { KpiService } from "../../modules/analytics/application/kpi-service";
 import { ScheduleService } from "../../modules/analytics/application/schedule-service";
 import { AlertService } from "../../modules/analytics/application/alert-service";
+import { DashboardService } from "../../modules/analytics/application/dashboard-service";
 import { TemplateService } from "../../modules/communication/application/template-service";
 import { OutboxService } from "../../modules/communication/application/outbox/outbox-service";
 import { ProviderConfigService } from "../../modules/communication/application/provider-config.service";
@@ -217,4 +218,16 @@ export function buildAlertService(): {
     outbox,
     providers,
   };
+}
+
+/**
+ * PHASE-057 (W-124 — T-09): the dashboards service over the SAME app-role
+ * wiring the module rides — the SAME builder executor (the widget runs)
+ * + the SAME KPI service (the tiles' snapshot reads).
+ */
+export function buildDashboardService(): DashboardService {
+  const numbering = buildNumbering();
+  const builder = new BuilderService(numbering);
+  const kpis = new KpiService(numbering);
+  return new DashboardService(builder, kpis);
 }
