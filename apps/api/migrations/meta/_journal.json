@@ -1309,6 +1309,13 @@
       "when": 1796775600000,
       "tag": "0187_identity_governance_grants",
       "breakpoints": true
+    },
+    {
+      "idx": 188,
+      "version": "7",
+      "when": 1796779200000,
+      "tag": "0188_sso_login_public_resolution",
+      "breakpoints": true
     }
   ],
   "version": "7"

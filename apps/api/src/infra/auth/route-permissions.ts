@@ -8098,6 +8098,24 @@ export const PUBLIC_ROUTES: readonly { method: string; path: string }[] = [
   // IDENTICAL 404, no existence oracle). The resolve NEVER mutates
   // anything (the read-only render under the share's own tenant, RLS).
   { method: "GET", path: "/api/v1/public/analytics/shares/:token" },
+  // PHASE-058 (W-135 — T-03, CR-28/H-20/IN-28, dated 2026-12-08): the SSO
+  // login integration's TWO public routes (the pre-session class — matrix
+  // §3.34's own route-plane reading; the callback resolves the tenant +
+  // configuration BEFORE any session exists). The login redirect: the
+  // email's domain resolves the tenant + its ACTIVE configuration through
+  // the 0188 definer projection (the presented domain is the resolver —
+  // the email-first login surface); the single-use state is the anti-
+  // replay credential's own carrier. The callback: the SPA relay contract
+  // (`{ samlResponse, relayState }` or `{ code, state }` — the state pops
+  // single-use, the assertion verifies STRICTLY — samlify's signature/
+  // audience/window path + openid-client's iss·aud·exp·iat·nonce + PKCE),
+  // then the D-04 account-linking/JIT policy + the session issuance
+  // through the SAME SessionService the password login rides. Both routes
+  // rate-limited per-IP (the LOGIN_LIMITER's own class). Idempotency-exempt
+  // per the login class (the session-creating shape). PUBLIC_ROUTES
+  // 19 → 21.
+  { method: "GET", path: "/api/v1/identity/sso/login" },
+  { method: "POST", path: "/api/v1/identity/sso/callback" },
 ];
 
 /** Routes whose POSTs require an Idempotency-Key header (IDEMPOTENCY §1). */

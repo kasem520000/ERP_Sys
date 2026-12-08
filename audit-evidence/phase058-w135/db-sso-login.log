@@ -1,0 +1,20 @@
+== sso-login + sso-core (both orders, one process — W-135, 2026-12-08T20:53:20Z) ==
+ ✓ src/__db__/identity/sso-login.db.spec.ts (5 tests) 1435ms
+ ✓ src/__db__/identity/sso-core.db.spec.ts (11 tests) 165ms
+ Test Files  2 passed (2)
+      Tests  16 passed (16)
+   Duration  8.25s (transform 590ms, setup 0ms, collect 1.49s, tests 1.60s, environment 0ms, prepare 53ms)
+
+== migrations (the 188 chain from zero) ==
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+
+== identity-isolation (the W-133 A1-A10 battery, re-run at the W-135 head) ==
+ Test Files  1 passed (1)
+      Tests  2478 passed (2478)
+
+== identity-flows + identity-http (regression) ==
+ Test Files  2 passed (2)
+      Tests  35 passed (35)

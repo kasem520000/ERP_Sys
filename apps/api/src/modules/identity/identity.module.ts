@@ -13,11 +13,13 @@ import { RecoveryService } from "./application/recovery-service";
 import { InvitationService } from "./application/invitation-service";
 import { UsersService } from "./application/users-service";
 import { SsoConfigService } from "./application/sso-config-service";
+import { SsoLoginService } from "./application/sso-login-service";
 import { SessionsController } from "./presentation/sessions.controller";
 import { MfaController } from "./presentation/mfa.controller";
 import { PasswordController } from "./presentation/password.controller";
 import { UsersController } from "./presentation/users.controller";
 import { SsoConfigsController } from "./presentation/sso-configs.controller";
+import { SsoLoginController } from "./presentation/sso-login.controller";
 
 /**
  * Identity module (PHASE-003): users, memberships, roles, permissions,
@@ -38,6 +40,10 @@ import { SsoConfigsController } from "./presentation/sso-configs.controller";
     // permission-guarded on identity.sso — matrix §3.34). The shipped
     // password/TOTP login stack is NOT touched (the out-of-scope fence).
     SsoConfigsController,
+    // PHASE-058 (W-135 — T-03): the SSO login integration's two PUBLIC
+    // routes (the pre-session class — the tenant-resolved redirect + the
+    // single callback; matrix §3.34's own route-plane reading).
+    SsoLoginController,
   ],
   providers: [
     PasswordService,
@@ -48,6 +54,11 @@ import { SsoConfigsController } from "./presentation/sso-configs.controller";
     // metadata import + the OIDC discovery harness + the status ladder —
     // ledger-free, the out-of-scope fence on the shipped login stack).
     SsoConfigService,
+    // PHASE-058 (W-135 — T-03): the SSO login service (the definer-domain
+    // resolution + the single-use state + the strict verification + the
+    // D-04 account-linking/JIT policy + the session issuance — ledger-
+    // free, the out-of-scope fence on the shipped login stack).
+    SsoLoginService,
     // PHASE-024 T4: the enrollment bootstrap (ADR-0015 §4 enforcement) —
     // the same PasswordService/SessionService/AuditService substrate as
     // login, so the credential discipline is identical by construction.
@@ -135,6 +146,6 @@ import { SsoConfigsController } from "./presentation/sso-configs.controller";
       inject: [PasswordService, SessionService, AuditService, IDENTITY_EMAIL_SENDERS],
     },
   ],
-  exports: [PasswordService, SessionService, LoginService, SsoConfigService],
+  exports: [PasswordService, SessionService, LoginService, SsoConfigService, SsoLoginService],
 })
 export class IdentityModule {}

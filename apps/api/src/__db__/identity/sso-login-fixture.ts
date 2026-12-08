@@ -1,0 +1,36 @@
+// The IdP fixture pair (a real self-signed RSA-2048 X509 + its PKCS#8
+// private key — the spec signs the assertion with the key the metadata's
+// certificate publishes, so the STRICT verification path is proven against
+// a REAL signature, never a placeholder).
+const FIXTURE_IDP_CERT_B64 =
+    "MIIDFzCCAf+gAwIBAgIUMCsUBUvjHc57mqQGUsFNHshuP+QwDQYJKoZIhvcNAQELBQAwGzEZMBcGA1UEAwwQaWRwLmZpeHR1cmUu" +
+    "dGVzdDAeFw0yNjEyMDgyMDMxNTFaFw0zNjEyMDUyMDMxNTFaMBsxGTAXBgNVBAMMEGlkcC5maXh0dXJlLnRlc3QwggEiMA0GCSqG" +
+    "SIb3DQEBAQUAA4IBDwAwggEKAoIBAQDV168ND8KNzD2ATXxunw63SXiml/Y6NJXKNAlOrb208hW8Ffw4j9gEw64c0eoa3aJKNIMU" +
+    "qk4I409Zmwoxc+gol9jb5yoSSiRK/lS+C++N0QC2SA3YIdIKvwX1v+vFRvuPWzI+y36onDXmPBWAueSvQjnucZT4z0x+gHgMxo8E" +
+    "oyWOVjKlaFy8VPnetPHVmx2nrbqguUHdoJxJTDn0pVmka0i3JgxErKQNCYAy4KGr4x/Rhh+jEMh4GUCXLzPDKkKPutUE1k49mjx+" +
+    "AQ6rDz7Utw9tZ3VQ2Ed7H697KmCE2XJ6YJg6ZQecfX/uJU8yaegOLAm5aI4IWVNLF6dbKoTJAgMBAAGjUzBRMB0GA1UdDgQWBBRZ" +
+    "pfeQDiTUGSv6vLVkqoWbzpLWRTAfBgNVHSMEGDAWgBRZpfeQDiTUGSv6vLVkqoWbzpLWRTAPBgNVHRMBAf8EBTADAQH/MA0GCSqG" +
+    "SIb3DQEBCwUAA4IBAQAE1oyWnqDXlEwH6jOnsBuWuGFfqcZYpcSE/wWUZAzcV6u3diVay6fQGeya7W3u+Jh3SmOjOl4f4chXzN3u" +
+    "EkSDFGSOM24x6SYjKcUg9mkuDQ4e4oB6kMAynRIcKqRBay60O3L5ENkIemFqdYbG8gQIGVnwm6sYsdBOVSmslCZVAhijIlguJqrh" +
+    "nSeVh3AaxLqzKvQCiLZ4JNdwXCAuUEI0wio37YUU5BjBNnJzrvxhjBGcSI+pmUOdi30qdY1JQnjh6dG/ouwZRnzkOXlnfTScJoKj" +
+    "+r8DndJnr5anNIqWTVSkxUp0QSLNvA+DCVG+NzXnadt8K4rNpfCRBCAgq6Xu";
+const FIXTURE_IDP_KEY_PKCS8 =
+    "MIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQDV168ND8KNzD2ATXxunw63SXiml/Y6NJXKNAlOrb208hW8Ffw4" +
+    "j9gEw64c0eoa3aJKNIMUqk4I409Zmwoxc+gol9jb5yoSSiRK/lS+C++N0QC2SA3YIdIKvwX1v+vFRvuPWzI+y36onDXmPBWAueSv" +
+    "QjnucZT4z0x+gHgMxo8EoyWOVjKlaFy8VPnetPHVmx2nrbqguUHdoJxJTDn0pVmka0i3JgxErKQNCYAy4KGr4x/Rhh+jEMh4GUCX" +
+    "LzPDKkKPutUE1k49mjx+AQ6rDz7Utw9tZ3VQ2Ed7H697KmCE2XJ6YJg6ZQecfX/uJU8yaegOLAm5aI4IWVNLF6dbKoTJAgMBAAEC" +
+    "ggEACgQWUEat0omvk0H92yoSzMGxl578QtVp8yy9B10CqtYgb7z5YXZWVEHMls+7tvqs0mwzfA0uhsLL2Yr2HyMaS4VyPDmPekgT" +
+    "+1m+gyDIvYQdtAv7rwUFgyiXmT8+JjE5EOnA+Jk8M15OtXwYtzztwco4r6sNAtrlzrKKfPGzavB546uBjY4OUk8E0JtFAskncYtD" +
+    "KeYw97BmwdUtE/ON3ET5DC+PoeOpF6bIjgDdy5Z8EtJwQfqt1qLN7UVcLKx3nhIrQTsQSU7Hx92+guAPEtERFvXUeii8XlM5S+br" +
+    "Wwtt0iO/PmhG6Ut6hW353OnvC7izxYs8yWQBXqcoGcO+IQKBgQDqrg0uTmeujKRNN3E1UB5BMBFdRx1qqI8ZNlXfzMlZKazD5NFL" +
+    "q2DQZwv2jNZU0pEvaD9ssyzYMgdwbaWHs8NxWhY3UEQOI0HlxjzwhBftYRIx9MkrVXH95Q4sS1uQnz49IBm3g31roEDW5NcDMSpe" +
+    "Snb3c7ZYkQ7rZYjjc/g0IQKBgQDpRQSEscWnzqY1R6Gsm9MYpKDh0GEbwoWjNFO2ihdK5Tx8UpknWVuXKLIOT4Lbq+Wk3nL3VIPe" +
+    "e9QSmmnkRHj2luRrYhXMcN1fKPn+GL2seFAhXXqhl6NVFGCK5qZlETsaiNak/R+69iskKPdJ4IK6l2RXxjNyqKtILpH8dry7qQKB" +
+    "gF/f13axhV4kCwOYwOE85/9NuepXoUbvsfZk4lRZ/3AzvGcTVgYJ77V0Q8jn5LAmjjXF6xNnZ8yzM6LUyKlV4WSvnx/d5M+5y7Qp" +
+    "dr/z1yqdW6eZD45qi/Vj3JRv/OpqhCzIrnjweQ69G4AvYT/mmB6JYWzakwY/zM6SXog92orBAoGAFq8Mem7jHqdcyE+X7DYW+A2C" +
+    "S5M87jsjTbSX82dITpMuJ5TMqePpoTBm6DdZLU1w/nBXU6/XRvpZrBlx9K2n6arQuZSHNCNBk7BjZw822p+0gxoZA7/ANVTO8pLt" +
+    "WWSsj68A2Hh47nBjz5dgPMHlVInGSzbN5/d4+IL21UsinUkCgYBjC/LtYFB+hgu67Vb3qyjCV5UvTKlTzbbEJgtpzkKlweLhTBuU" +
+    "r0/FuTj7iJe8uU52SDid/cxQBG4x37xWN6kfvjFiR6Z5vbUoZuJqyhRWl/ZUczEyRyOmf70UHtDPKbVro+35S14qBgrbd7SckZtk" +
+    "49o1aFibUIzkRn5Nr3diRg==";
+
+export { FIXTURE_IDP_CERT_B64, FIXTURE_IDP_KEY_PKCS8 };

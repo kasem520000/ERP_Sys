@@ -224,3 +224,81 @@ export class SsoClientSecretInvalidError extends DomainError {
     super("SSO_CLIENT_SECRET_INVALID", `the client secret is invalid: ${cause}`, { cause });
   }
 }
+
+/**
+ * PHASE-058 (W-135 — T-03, dated 2026-12-08): the LOGIN INTEGRATION family —
+ * the two PUBLIC routes' typed rejections (the pre-session class; the state
+ * + the protocol verification + the D-04 account-linking/JIT floors).
+ */
+
+/** The redirect resolution's refusal — no ACTIVE configuration verifies the
+ * presented email's domain (the email-first login surface's own typed
+ * answer; never an oracle beyond the domain itself, which the user typed). */
+export class SsoLoginNotFoundError extends DomainError {
+  constructor(emailDomain: string) {
+    super(
+      "SSO_LOGIN_NOT_FOUND",
+      `no active SSO configuration verifies the email domain ${emailDomain} — sign in with your password or contact your administrator`,
+      { emailDomain },
+    );
+  }
+}
+
+/** The single-use state's refusal — missing, expired, or already consumed
+ * (the D-03 single-use law; a replayed state never resolves twice). */
+export class SsoStateInvalidError extends DomainError {
+  constructor() {
+    super(
+      "SSO_STATE_INVALID",
+      "the login state is missing, expired, or already used — restart the sign-in flow",
+    );
+  }
+}
+
+/** The SAML verification refusal — the strict-verification harness at the
+ * login seam (D-02): signature, audience, or window failures, each a named
+ * cause (never a generic parse error). */
+export class SsoAssertionInvalidError extends DomainError {
+  constructor(cause: string) {
+    super("SSO_ASSERTION_INVALID", `the SAML assertion was refused: ${cause}`, { cause });
+  }
+}
+
+/** The OIDC exchange refusal — the code grant's own failure (the token
+ * endpoint's or the id-token validation's named cause — iss · aud · exp ·
+ * iat · nonce ride openid-client's own validated path). */
+export class SsoCodeExchangeError extends DomainError {
+  constructor(cause: string) {
+    super("SSO_CODE_EXCHANGE_FAILED", `the OIDC code exchange was refused: ${cause}`, { cause });
+  }
+}
+
+/**
+ * D-04 THE ACCOUNT-LINKING/JIT FLOOR (the phase doc §7's own mitigation,
+ * at the login seam): an assertion whose email domain is NOT verified on
+ * the tenant's ACTIVE configuration refuses TYPED — an unverified domain
+ * can never link an account nor provision one, whether JIT is enabled or
+ * not (the identity/sso-domain-not-verified law).
+ */
+export class SsoDomainNotVerifiedError extends DomainError {
+  constructor(email: string) {
+    super(
+      "SSO_DOMAIN_NOT_VERIFIED",
+      `the email domain of ${email} is not verified on this tenant's SSO configuration — the account cannot be linked or provisioned`,
+      { email },
+    );
+  }
+}
+
+/** The JIT three-way AND's refusal (D-04): the user does not exist and the
+ * JIT rules do not provision this domain (JIT disabled, or the domain not
+ * in the allowlist). */
+export class SsoJitNotPermittedError extends DomainError {
+  constructor(email: string) {
+    super(
+      "SSO_JIT_NOT_PERMITTED",
+      `no platform account exists for ${email} and the just-in-time provisioning rules do not permit creating one — contact your administrator`,
+      { email },
+    );
+  }
+}

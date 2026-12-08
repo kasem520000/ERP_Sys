@@ -124,8 +124,25 @@ const stubFetch: DiscoveryFetch = (async (url: string | URL | Request) => {
 
 beforeAll(async () => {
   ensureTestDb();
+    // The cross-spec slot hygiene (the full-suite run shares one DB:
+    // every spec frees the tenant's ACTIVE SSO slots before its own
+    // ladder runs — the one-active floor never leaks between specs).
+    for (const row of await service.list(TENANT_A)) {
+      if (row.status === "ACTIVE") {
+        await service.suspend(null, TENANT_A, row.id);
+      }
+    }
+
   su = await superuserClient();
   await seedTenants(su);
+  // The cross-spec slot hygiene (the full-suite run shares one DB:
+  // every spec frees the tenant's ACTIVE SSO slots before its own
+  // ladder runs — the one-active floor never leaks between specs).
+  for (const row of await service.list(TENANT_A)) {
+    if (row.status === "ACTIVE") {
+      await service.suspend(null, TENANT_A, row.id);
+    }
+  }
   await su.query(
     `INSERT INTO users (id, email, full_name, password_hash, status) VALUES
        ($1, 'sso-actor@fixture.test', 'SSO Actor', 'x', 'ACTIVE')

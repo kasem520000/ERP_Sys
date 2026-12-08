@@ -1151,6 +1151,12 @@ export const MIGRATIONS: readonly string[] = [
   "0185_governance_signatures",
   "0186_governance_v31_registers",
   "0187_identity_governance_grants",
+  // PHASE-058 (W-135 — T-03, dated 2026-12-08): the SSO login public
+  // resolution — erp.sso_login_resolve (the pre-GUC email-domain
+  // projection, the 0181 precedent: the login redirect + the callback
+  // carry no session; the domain resolves the tenant + the ACTIVE
+  // configuration). The chain 187 → 188; ZERO table delta.
+  "0188_sso_login_public_resolution",
 ];
 
 /**

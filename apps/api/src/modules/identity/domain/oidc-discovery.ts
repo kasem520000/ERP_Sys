@@ -3,6 +3,7 @@ import { createHash, randomBytes } from "node:crypto";
 import * as oidc from "openid-client";
 
 import {
+  SsoCodeExchangeError,
   SsoDiscoveryFailedError,
   SsoDiscoveryUrlInvalidError,
   SsoTestFailedError,
@@ -208,7 +209,7 @@ export function buildAuthorizationUrl(input: {
   /** The discovery document's code_challenge_methods_supported — S256 must
    * be among them (the PKCE floor, never a silent downgrade to plain). */
   codeChallengeMethodsOfDiscovery: readonly string[];
-}): { url: string; state: string; nonce: string; codeChallenge: string } {
+}): { url: string; state: string; nonce: string; codeChallenge: string; verifier: string } {
   const methods = input.codeChallengeMethodsOfDiscovery ?? [];
   if (!methods.includes("S256")) {
     throw new SsoTestFailedError(
@@ -233,7 +234,16 @@ export function buildAuthorizationUrl(input: {
   url.searchParams.set("nonce", nonce);
   url.searchParams.set("code_challenge", pair.codeChallenge);
   url.searchParams.set("code_challenge_method", "S256");
-  return { url: url.toString(), state, nonce, codeChallenge: pair.codeChallenge };
+  return {
+    url: url.toString(),
+    state,
+    nonce,
+    codeChallenge: pair.codeChallenge,
+    /** The PKCE verifier (the caller registers it server-side with the
+     * state — the challenge in the URL and the verifier in the register
+     * are the SAME pair, bound at construction). */
+    verifier: pair.verifier,
+  };
 }
 
 /**
@@ -273,6 +283,78 @@ export async function runOidcHarness(input: {
     pkceRequired: methods.includes("S256"),
     authorizationUrl: built.url,
   };
+}
+
+/**
+ * PHASE-058 (W-135 — T-03, dated 2026-12-08): THE CODE + PKCE EXCHANGE
+ * (D-03 at the login seam): openid-client's own authorizationCodeGrant —
+ * the id-token validation (iss · aud · exp · iat · nonce) is the library's
+ * validated path; the checks carry the single-use state register's own
+ * expectedState + expectedNonce + pkceCodeVerifier (a replayed state never
+ * reaches this seam — the register popped it). The failure is TYPED with
+ * the library's named cause.
+ */
+export async function exchangeCode(input: {
+  configNo: string;
+  discoveryUrl: string;
+  clientId: string;
+  clientSecret: string | null;
+  callbackUrl: string;
+  code: string;
+  pkceVerifier: string;
+  expectedState: string;
+  expectedNonce: string;
+  fetchImpl?: DiscoveryFetch;
+}): Promise<{ sub: string; email: string | null; emailVerified: boolean | null; name: string | null }> {
+  const parsedUrl = assertDiscoveryUrlShape(input.discoveryUrl);
+  const server = issuerIdentifierOf(parsedUrl);
+  const fetchHook = (input.fetchImpl ?? fetch) as unknown as oidc.CustomFetch;
+  let config: oidc.Configuration;
+  try {
+    config = await oidc.discovery(
+      server,
+      input.clientId,
+      {
+        ...(input.clientSecret === null ? {} : { client_secret: input.clientSecret }),
+        [oidc.clockTolerance]: CLOCK_TOLERANCE_SECONDS,
+      },
+      undefined,
+      {
+        [oidc.customFetch]: fetchHook,
+        ...(process.env.NODE_ENV === "production"
+          ? {}
+          : { execute: [oidc.allowInsecureRequests] }),
+      },
+    );
+  } catch (error) {
+    throw new SsoCodeExchangeError(`the discovery re-fetch failed: ${normalizeCause(error)}`);
+  }
+  const callbackUrl = new URL(input.callbackUrl);
+  callbackUrl.searchParams.set("code", input.code);
+  callbackUrl.searchParams.set("state", input.expectedState);
+  try {
+    const result = await oidc.authorizationCodeGrant(config, callbackUrl, {
+      pkceCodeVerifier: input.pkceVerifier,
+      expectedState: input.expectedState,
+      expectedNonce: input.expectedNonce,
+      idTokenExpected: true,
+    });
+    const claims = result.claims();
+    if (claims === undefined) {
+      throw new SsoCodeExchangeError("the token response carries no id-token claims");
+    }
+    return {
+      sub: typeof claims.sub === "string" ? claims.sub : "",
+      email: typeof claims.email === "string" ? claims.email : null,
+      emailVerified: typeof claims.email_verified === "boolean" ? claims.email_verified : null,
+      name: typeof claims.name === "string" ? claims.name : null,
+    };
+  } catch (error) {
+    if (error instanceof SsoCodeExchangeError) {
+      throw error;
+    }
+    throw new SsoCodeExchangeError(normalizeCause(error));
+  }
 }
 
 /** The honest cause string (a message, never a stack). */

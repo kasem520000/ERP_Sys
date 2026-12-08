@@ -1,8 +1,10 @@
 import { randomBytes } from "node:crypto";
 
 import * as samlify from "samlify";
+import * as samlifyXmlValidator from "@authenio/samlify-node-xmllint";
 
 import {
+  SsoAssertionInvalidError,
   SsoSamlMetadataInvalidError,
   SsoTestFailedError,
 } from "./sso-errors";
@@ -39,6 +41,21 @@ import {
 /** D-02: the DECLARED, BOUNDED clock-skew window (90s, never configurable
  * wider — the strict-verification harness's own bound). */
 export const CLOCK_SKEW_MS = 90_000;
+
+/**
+ * THE SCHEMA VALIDATOR (D-02 — samlify's own law: "register a schema
+ * validator before anything else; skipping validation means accepting
+ * messages that may be malicious"): `@authenio/samlify-node-xmllint`
+ * (the pure-JS xmllint — no Java, no system binary) validates every
+ * inbound SAML message against the SAML 2.0 XSD. Set ONCE at the module
+ * that owns the samlify integration (never per-call — the library's
+ * global is its own documented contract). The honest dependency
+ * declaration rides the api package.json (the additive-review
+ * discipline, the 056 decimal.js precedent — the FIFTH federation
+ * dependency, declared at the W-135 wave that first verifies an
+ * inbound message).
+ */
+samlify.setSchemaValidator(samlifyXmlValidator);
 
 /** The harness's typed verdict — the test-this-configuration run's own
  * result shape (rendered to the settings screen; never a raw samlify
@@ -239,6 +256,96 @@ export function withinSkewWindow(instantMs: number, nowMs: number): boolean {
  * never a reused value; 128 bits, base64url). */
 export function freshRelayState(): string {
   return randomBytes(16).toString("base64url");
+}
+
+/**
+ * PHASE-058 (W-135 — T-03, dated 2026-12-08): THE LOGIN REQUEST (the
+ * W-135 redirect seam's own construction — the same pair the harness
+ * proves): returns the redirect URL + the AuthnRequest's own id (the
+ * single-use state register anchors it — the response's InResponseTo
+ * must answer it at the callback, samlify's own check).
+ */
+export function buildLoginRequest(input: {
+  spEntityId: string;
+  xml: string;
+  relayState: string;
+}): { redirectUrl: string; requestId: string } {
+  const idp = buildIdp(input.xml);
+  const sp = buildSp(input.spEntityId);
+  try {
+    const result = sp.createLoginRequest(idp, "redirect", {
+      relayState: input.relayState,
+    }) as {
+      context: string;
+      id: string;
+    };
+    if (typeof result.context !== "string" || !/^https?:\/\//.test(result.context)) {
+      throw new Error("the constructed login redirect is not an absolute url");
+    }
+    return { redirectUrl: result.context, requestId: result.id };
+  } catch (error) {
+    throw new SsoTestFailedError("login", "SAML", normalizeCause(error));
+  }
+}
+
+/**
+ * PHASE-058 (W-135 — T-03): THE STRICT LOGIN-RESPONSE VERIFICATION (D-02
+ * at the login seam): samlify's own verify path — the signature (the
+ * metadata's signing certificate), the audience (the SP entity id), the
+ * conditions window (the bounded + declared clock skew), and the
+ * InResponseTo anchor (the single-use state's requestId — a response
+ * that answers no pending request or a different one is refused typed).
+ * The named-cause mapping turns samlify's error codes into the typed
+ * family (never a generic parse error).
+ */
+export interface VerifiedAssertion {
+  readonly nameID: string;
+  /** The IdP's raw attribute bag (the mapping to platform fields is the
+   * SERVICE's own act — it owns the configuration's attribute_mapping). */
+  readonly attributes: Readonly<Record<string, string | string[]>>;
+}
+
+export async function verifyLoginResponse(input: {
+  configNo: string;
+  spEntityId: string;
+  xml: string;
+  samlResponseBase64: string;
+  expectedRequestId: string;
+}): Promise<VerifiedAssertion> {
+  const idp = buildIdp(input.xml);
+  const sp = buildSp(input.spEntityId);
+  let result: Awaited<ReturnType<samlify.ServiceProviderInstance["parseLoginResponse"]>>;
+  try {
+    // The strict pair: wantAssertionsSigned on the SP + samlify's own
+    // post-binding signature verification; the requestId anchors the
+    // response to THIS login attempt (single-use by the state register).
+    result = await sp.parseLoginResponse(
+      idp,
+      "post",
+      { body: { SAMLResponse: input.samlResponseBase64 } },
+      { inResponseTo: input.expectedRequestId },
+    );
+  } catch (error) {
+    throw new SsoAssertionInvalidError(normalizeCause(error));
+  }
+  const extract = result.extract;
+  const nameID = extract.nameID;
+  if (typeof nameID !== "string" || nameID.length === 0) {
+    throw new SsoAssertionInvalidError("the assertion carries no NameID");
+  }
+  const attributes = (extract.attributes ?? {}) as Record<string, string | string[]>;
+  return { nameID, attributes };
+}
+
+/** The first string of an attribute value (string | string[] → string). */
+export function readString(value: string | string[] | undefined): string | null {
+  if (typeof value === "string" && value.length > 0) {
+    return value;
+  }
+  if (Array.isArray(value) && typeof value[0] === "string" && value[0].length > 0) {
+    return value[0];
+  }
+  return null;
 }
 
 /** The honest cause string (a message, never a stack — the typed rejections

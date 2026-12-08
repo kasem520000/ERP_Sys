@@ -2,7 +2,7 @@ import { sql } from "drizzle-orm";
 
 import { generateUuidV7 } from "@erp/domain-core";
 
-import { type TenantDb } from "../../../infra/db/client";
+import { getDb, type TenantDb } from "../../../infra/db/client";
 import { requireTenantContext } from "../../../infra/db/tenant-context";
 
 /**
@@ -230,4 +230,59 @@ export async function listConfigs(): Promise<readonly SsoConfigRow[]> {
     ORDER BY "display_order", "created_at", "id"
   `);
   return rows.rows as unknown as SsoConfigRow[];
+}
+
+/**
+ * PHASE-058 (W-135 — T-03, dated 2026-12-08): THE PRE-GUC LOGIN
+ * RESOLUTION — `erp.sso_login_resolve` (migration 0188, the 0181
+ * report-share precedent): the PUBLIC login route carries no session;
+ * the email's domain resolves the tenant + the ACTIVE configuration
+ * (at most one per protocol — the strict partial unique's own letter).
+ * The service applies the protocol preference (SAML first, the
+ * deterministic convention); the status floor rides the function
+ * (only ACTIVE rows resolve).
+ */
+export interface LoginResolvedConfig {
+  readonly tenantId: string;
+  readonly configId: string;
+  readonly configNo: string;
+  readonly protocol: "SAML" | "OIDC";
+  readonly samlMetadata: string | null;
+  readonly oidcDiscoveryUrl: string | null;
+  readonly oidcClientId: string | null;
+  readonly clientSecretEnvelope: Record<string, unknown> | null;
+  readonly attributeMapping: Record<string, unknown>;
+  readonly jitRules: Record<string, unknown>;
+  readonly verifiedDomains: readonly string[];
+}
+
+export interface LoginResolvedConfigRow {
+  readonly tenant_id: string;
+  readonly config_id: string;
+  readonly config_no: string;
+  readonly protocol: "SAML" | "OIDC";
+  readonly saml_metadata: string | null;
+  readonly oidc_discovery_url: string | null;
+  readonly oidc_client_id: string | null;
+  readonly client_secret_envelope: Record<string, unknown> | null;
+  readonly attribute_mapping: Record<string, unknown>;
+  readonly jit_rules: Record<string, unknown>;
+  readonly verified_domains: readonly string[];
+}
+
+export async function resolveLoginByEmailDomain(
+  emailDomain: string,
+): Promise<readonly LoginResolvedConfig[]> {
+  // The projection's snake_case output aliases to the store's own
+  // camelCase row shape (the api-keys' KEY_COLUMNS convention).
+  const rows = await getDb().execute(sql`
+    SELECT tenant_id AS "tenantId", config_id AS "configId",
+      config_no AS "configNo", protocol, saml_metadata AS "samlMetadata",
+      oidc_discovery_url AS "oidcDiscoveryUrl", oidc_client_id AS "oidcClientId",
+      client_secret_envelope AS "clientSecretEnvelope",
+      attribute_mapping AS "attributeMapping", jit_rules AS "jitRules",
+      verified_domains AS "verifiedDomains"
+    FROM erp.sso_login_resolve(${emailDomain.toLowerCase()})
+  `);
+  return rows.rows as unknown as LoginResolvedConfig[];
 }

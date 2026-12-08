@@ -682,8 +682,11 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // signing authority + the board resolutions + the contract
     // obligations) · 0187 the data-only grants block (the FIFTEEN
     // identity/governance keys + the TWO feature flags); the chain 181 ->
-    // 187, the catalog 420 -> 437.]
-    expect(files.at(-1)?.tag).toBe("0187_identity_governance_grants");
+    // 187, the catalog 420 -> 437. PHASE-058 (W-135, dated 2026-12-08):
+    // 0188 the SSO login public resolution (the pre-GUC email-domain
+    // projection — the 0181 precedent; ZERO table delta, the chain
+    // 187 -> 188).]
+    expect(files.at(-1)?.tag).toBe("0188_sso_login_public_resolution");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {
