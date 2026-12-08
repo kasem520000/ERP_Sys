@@ -299,6 +299,60 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/analytics/shares/:id/revoke",
     permission: "analytics.shares",
   },
+  // PHASE-058 (W-134 — T-02, CR-28/H-20/IN-28, dated 2026-12-08; the
+  // 0187-seeded identity.sso key — matrix §3.34): the SSO configuration
+  // register's session-plane family — the register read, the create (the
+  // SAML metadata import parsed + shape-validated at save / the OIDC
+  // discovery fetched + validated at save), the detail, the PATCH (the
+  // tested-artifact law: a payload change reverts VERIFIED/ACTIVE to
+  // DRAFT), THE TEST-THIS-CONFIGURATION BUTTON (the ladder's only
+  // DRAFT → VERIFIED driver), the activate (one active per protocol),
+  // the suspend (the honest terminal — this register has NO delete), and
+  // the resume. Every route feature-gated on identity.enterprise_sso
+  // (the 0187-seeded flag — business/enterprise, starter none). The SSO
+  // login redirect + callback join PUBLIC_ROUTES at the W-135
+  // login-integration wave (the pre-session class).
+  // ROUTE_PERMISSIONS 1,473 → 1,481.
+  {
+    method: "GET",
+    path: "/api/v1/identity/federation/sso",
+    permission: "identity.sso",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/identity/federation/sso",
+    permission: "identity.sso",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/identity/federation/sso/:id",
+    permission: "identity.sso",
+  },
+  {
+    method: "PATCH",
+    path: "/api/v1/identity/federation/sso/:id",
+    permission: "identity.sso",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/identity/federation/sso/:id/test",
+    permission: "identity.sso",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/identity/federation/sso/:id/activate",
+    permission: "identity.sso",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/identity/federation/sso/:id/suspend",
+    permission: "identity.sso",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/identity/federation/sso/:id/resume",
+    permission: "identity.sso",
+  },
   {
     method: "GET",
     path: "/api/v1/identity/users",

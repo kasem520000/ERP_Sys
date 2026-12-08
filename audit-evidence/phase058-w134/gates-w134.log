@@ -1,0 +1,15 @@
+== drift CLI (W-134, 2026-12-08T20:18:04Z) ==
+[permissions-drift] OK — matrix 431 keys, seed 431 keys
+
+== permissions-drift spec + identity-unit (the pin-site fix proof) ==
+ Test Files  2 passed (2)
+      Tests  14 passed (14)
+
+== docs:validate ==
+35/35 checks passed.
+
+== typecheck (api) ==
+typecheck OK (0 errors)
+
+== lint (api) ==
+lint OK (0 problems)

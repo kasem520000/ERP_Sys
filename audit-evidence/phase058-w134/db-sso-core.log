@@ -1,0 +1,15 @@
+== sso-core.db.spec (W-134, 2026-12-08T20:16:58Z) ==
+ ✓ src/__db__/identity/sso-core.db.spec.ts (11 tests) 295ms
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Duration  6.96s (transform 517ms, setup 0ms, collect 1.22s, tests 295ms, environment 0ms, prepare 55ms)
+
+== identity-isolation (W-133 re-run at the W-134 head) ==
+ Test Files  1 passed (1)
+      Tests  2478 passed (2478)
+   Duration  23.72s (transform 257ms, setup 0ms, collect 353ms, tests 17.56s, environment 0ms, prepare 51ms)
+
+== identity-flows + identity-http (regression) ==
+ Test Files  2 passed (2)
+      Tests  35 passed (35)
+   Duration  24.58s (transform 7.11s, setup 0ms, collect 12.36s, tests 6.66s, environment 0ms, prepare 55ms)

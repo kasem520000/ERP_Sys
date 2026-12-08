@@ -12,10 +12,12 @@ import { MfaBootstrapService } from "./application/mfa-bootstrap-service";
 import { RecoveryService } from "./application/recovery-service";
 import { InvitationService } from "./application/invitation-service";
 import { UsersService } from "./application/users-service";
+import { SsoConfigService } from "./application/sso-config-service";
 import { SessionsController } from "./presentation/sessions.controller";
 import { MfaController } from "./presentation/mfa.controller";
 import { PasswordController } from "./presentation/password.controller";
 import { UsersController } from "./presentation/users.controller";
+import { SsoConfigsController } from "./presentation/sso-configs.controller";
 
 /**
  * Identity module (PHASE-003): users, memberships, roles, permissions,
@@ -26,12 +28,26 @@ import { UsersController } from "./presentation/users.controller";
  */
 @Module({
   imports: [AuditModule, NotificationsModule],
-  controllers: [SessionsController, MfaController, PasswordController, UsersController],
+  controllers: [
+    SessionsController,
+    MfaController,
+    PasswordController,
+    UsersController,
+    // PHASE-058 (W-134 — T-02): the SSO configuration register's
+    // session-plane family (feature-gated on identity.enterprise_sso,
+    // permission-guarded on identity.sso — matrix §3.34). The shipped
+    // password/TOTP login stack is NOT touched (the out-of-scope fence).
+    SsoConfigsController,
+  ],
   providers: [
     PasswordService,
     SessionService,
     MfaService,
     UsersService,
+    // PHASE-058 (W-134 — T-02): the SSO configuration service (the SAML
+    // metadata import + the OIDC discovery harness + the status ladder —
+    // ledger-free, the out-of-scope fence on the shipped login stack).
+    SsoConfigService,
     // PHASE-024 T4: the enrollment bootstrap (ADR-0015 §4 enforcement) —
     // the same PasswordService/SessionService/AuditService substrate as
     // login, so the credential discipline is identical by construction.
@@ -119,6 +135,6 @@ import { UsersController } from "./presentation/users.controller";
       inject: [PasswordService, SessionService, AuditService, IDENTITY_EMAIL_SENDERS],
     },
   ],
-  exports: [PasswordService, SessionService, LoginService],
+  exports: [PasswordService, SessionService, LoginService, SsoConfigService],
 })
 export class IdentityModule {}

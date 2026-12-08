@@ -1,0 +1,8 @@
+== api unit battery (W-134, 2026-12-08T20:19:14Z) ==
+(one environmental pre-flight this session: playwright chromium headless-shell
+ installed fresh on the purged sandbox — the W-132 §0a disclosure's own class;
+ the battery then ran GREEN in full)
+
+ Test Files  107 passed (107)
+      Tests  1347 passed (1347)
+   Duration  50.18s (transform 4.68s, setup 0ms, collect 27.38s, tests 4.74s, environment 15ms, prepare 5.82s)

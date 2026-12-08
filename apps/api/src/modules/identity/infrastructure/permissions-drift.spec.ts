@@ -113,6 +113,14 @@ const SEED_PATHS = [
   // PHASE-057 (CR-27, W-117) the SIX analytics keys (410 → 416) — the
   // SAME-increment copy extension (the W-113 api-key-lifecycle-pin lesson).
   join(process.cwd(), "migrations", "0179_analytics_grants.sql"),
+  // PHASE-058 (CR-28 + the v3.1/CR-46 extension, W-134 — the honest catch,
+  // dated 2026-12-08, the W-113/W-129 pin-site class): 0187 seeds the
+  // FIFTEEN identity/governance keys and joins both lists together (matrix
+  // §3.34, 416 → 431). The W-133 foundation wave extended the CLI's own
+  // PERMISSION_SEED_MIGRATIONS copy but missed THIS mirror — caught by the
+  // W-134 unit gate re-run (the CLI was green 431 = 431 while this spec
+  // still read the 416-era union); fixed in the same increment.
+  join(process.cwd(), "migrations", "0187_identity_governance_grants.sql"),
 ] as const;
 
 const matrixMarkdown = readFileSync(MATRIX_PATH, "utf8");
