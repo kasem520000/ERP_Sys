@@ -75,6 +75,15 @@ export async function bffFetch<T>(
   }
 
   const retryAfterHeader = response.headers.get("retry-after");
+  // PHASE-057 (W-127 — T-12) THE DISCLOSED 204 REPAIR (the BFF's own
+  // null-body passthrough): a 204 carries NO body by the Fetch law — the
+  // honest success with no payload (the delete/revoke acts). The empty
+  // body is NOT the INTERNAL "empty upstream response" error it used to
+  // narrow into (the passthrough BFF now returns a proper empty 204 —
+  // see the route's dated note).
+  if (response.status === 204) {
+    return { ok: true, data: undefined as T, meta: undefined };
+  }
   const json = parseJsonOrUndefined(await response.text());
   if (isSuccessEnvelope(json)) {
     // P4-T12a: cursor-pagination meta (hasMore/nextCursor) rides along for

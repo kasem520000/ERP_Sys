@@ -99,7 +99,7 @@ describe("PHASE-056 W-110 — the payments & commerce integrations' navigation r
     expect(rowByRoute("/integrations/carriers")?.branchScoped).toBe(false);
   });
 
-  it("(e) the registry count: NAV_ITEMS 147 → 151 exactly (D-15's own letter)", () => {
-    expect(NAV_ITEMS).toHaveLength(151);
+  it("(e) the registry count: NAV_ITEMS 147 → 151 exactly (D-15's own letter; PHASE-057 W-127 extends the standing count 151 → 156 — the analytics group's five rows, the same pin-site law)", () => {
+    expect(NAV_ITEMS).toHaveLength(156);
   });
 });

@@ -1,0 +1,88 @@
+# PHASE-057 W-127 — the gates at the wave head (run 2026-12-08 on the
+# delivery head, the fresh-container recovery per the W-115 §0a class:
+# fresh clone + `corepack prepare pnpm@9.15.9 --activate` +
+# `corepack enable --install-directory ~/.local/bin` (the spawnSync pnpm
+# shim the DB global-setup rides) + `pnpm install --frozen-lockfile` +
+# `npx playwright install chromium`).
+
+$ cd apps/api && npx vitest run --config vitest.db.config.ts src/__db__/analytics/
+ Test Files  8 passed (8)
+      Tests  43 passed (43)
+# views.db.spec.ts (the W-127 new): (a) the per-user isolation law ✓
+# (b) the builder surface + the closed catalog + the frozen params ✓
+# (c) the shape law at the seam ✓ (d) the ownership gate 404/403 pair ✓
+# (e) the 4-column unique's duplicate refusal ✓ — the honest catch:
+# the delete arm caught the bare-DELETE rows RED first (RETURNING id).
+
+$ cd apps/api && npx vitest run src/infra/db/migrations.spec.ts
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+
+$ cd apps/api && npx vitest run --config vitest.db.config.ts src/__db__/identity-flows.db.spec.ts
+ Test Files  1 passed (1)
+      Tests  21 passed (21)
+
+$ cd apps/api && npx vitest run --config vitest.db.config.ts src/__db__/isolation/identity-isolation.db.spec.ts
+ Test Files  1 passed (1)
+      Tests  2376 passed (2376)
+# the report_views OWN_ROW + MISMATCHED_INSERT rows (the W-117 triple)
+# re-proven — the acceptance #6 RLS arm's own tenant axis.
+
+$ cd apps/api && npx vitest run
+ Test Files  107 passed (107)
+      Tests  1347 passed (1347)
+
+$ cd apps/api && npx tsc --noEmit && npx eslint .
+# tsc: 0 errors · eslint: 0 problems (forced GREEN)
+
+$ cd apps/web && npx vitest run components/__tests__/analytics-schedules-board.test.tsx components/__tests__/analytics-alerts-board.test.tsx components/__tests__/analytics-shares-board.test.tsx components/__tests__/saved-views-panel.test.tsx components/__tests__/analytics-nav-rows.test.tsx lib/__tests__/bff-204.test.ts
+ Test Files  6 passed (6)
+      Tests  34 passed (34)
+# the disclosed BFF-204 repair's own spec: the throwing-constructor
+# proof ✓ the route handler's empty-204 passthrough ✓ bffFetch's
+# honest 204 ✓
+
+$ cd apps/web && npx vitest run
+ Test Files  88 passed (88)
+      Tests  490 passed (490)
+# (82 files · 456 at W-126 → 88 · 490: +5 component suites + the BFF-204
+# spec + the new analytics nav-rows pins inside the standing counts)
+
+$ cd apps/web && npx tsc --noEmit && npx eslint .
+# tsc: 0 errors · eslint: 0 problems (forced GREEN)
+
+$ npx tsx scripts/check-i18n-parity.ts
+== i18n key parity: ar=8902 keys, en=8902 keys ==
+ar/en catalogs at 100% key parity; no empty values.
+# (8,795 + 107 × AR/EN — the schedules/alerts/shares/views families +
+# navAnalytics)
+
+$ npx tsx scripts/check-permissions-drift.ts
+[permissions-drift] OK — matrix 416 keys, seed 416 keys
+# (no new keys — the saved views ride the SESSION self plane, never a
+# permission key)
+
+$ python3 scripts/validate_docs.py
+35/35 checks passed.
+
+# The standing counts, recounted programmatically (tsx -e over the
+# real modules):
+# ROUTE_PERMISSIONS: 1473 (unchanged)
+# SESSION_ROUTES: 35 (31 → 35 — the saved-views self plane +4)
+# PUBLIC_ROUTES: 19 (unchanged)
+# NAV_ITEMS: 156 (151 → 156 — the analytics group's five rows)
+# NAV_GROUPS: 13 (12 → 13 — the analytics group after reports)
+# views rows in ROUTE_PERMISSIONS: 0 · in SESSION_ROUTES: 4 (the honest
+# plane split, verified programmatically)
+
+# The NAV wave's own packages (the group + rows touch the shared
+# contracts + the ui behavior pins):
+$ cd packages/ui && npx vitest run src/utils/__tests__/behavior.test.ts
+ Test Files  1 passed (1)
+      Tests  22 passed (22)
+# (the 13-group binding order + the structural 13-group proof updated
+# with the wave)
+
+$ cd packages/contracts && npx vitest run
+ Test Files  2 passed (2)
+      Tests  56 passed (56)

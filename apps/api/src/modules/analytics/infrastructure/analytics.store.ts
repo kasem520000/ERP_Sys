@@ -1513,3 +1513,134 @@ export async function resolveShareByTokenHash(
         revokedAt: row.revoked_at,
       };
 }
+
+// ---------------------------------------------------------------------------
+// PHASE-057 (W-127 — T-12, CR-27; the 0176 §2 register): the saved-view
+// rows — the per-user named URL-filter sets (private by default, explicitly
+// shareable). THE VIEW NEVER WRITES THE BOARD (D-10): the row is a named
+// set of URL filter params for a list surface (a dotted key) or a builder
+// report (builder:<definition id>); applying navigates with the params —
+// the boards stay verbatim renders. THE OWNERSHIP AXIS is the seam's own
+// law: listViews reads the caller's OWN rows plus the surface's explicitly
+// shared rows ONLY (another user's private row is never visible), and the
+// update/delete ownership gate rides the service (the register's tenant
+// isolation is the RLS policy; the user axis is the seam).
+// ---------------------------------------------------------------------------
+
+export interface SavedViewRow {
+  id: string;
+  userId: string;
+  surfaceKey: string;
+  name: string;
+  filters: Record<string, unknown>;
+  shared: boolean;
+  createdAt: string;
+  updatedAt: string;
+  version: number;
+}
+
+interface SavedViewShape {
+  id: string;
+  user_id: string;
+  surface_key: string;
+  name: string;
+  filters: Record<string, unknown>;
+  shared: boolean;
+  created_at: string;
+  updated_at: string;
+  version: number;
+}
+
+const VIEW_COLUMNS = sql`id, user_id, surface_key, name, filters, shared,
+  created_at, updated_at, version`;
+
+function toSavedViewRow(row: SavedViewShape): SavedViewRow {
+  return {
+    id: row.id,
+    userId: row.user_id,
+    surfaceKey: row.surface_key,
+    name: row.name,
+    filters: row.filters,
+    shared: row.shared,
+    createdAt: row.created_at,
+    updatedAt: row.updated_at,
+    version: row.version,
+  };
+}
+
+export async function insertView(input: {
+  id: string;
+  userId: string;
+  surfaceKey: string;
+  name: string;
+  filters: Record<string, unknown>;
+  shared: boolean;
+}): Promise<SavedViewRow> {
+  const rows = await tenantTx().execute(sql`
+    INSERT INTO report_views
+      (id, tenant_id, user_id, surface_key, name, filters, shared)
+    VALUES (${input.id}, erp.current_tenant_id(), ${input.userId},
+            ${input.surfaceKey}, ${input.name},
+            ${JSON.stringify(input.filters)}::jsonb, ${input.shared})
+    RETURNING ${VIEW_COLUMNS}
+  `);
+  return toSavedViewRow(rows.rows[0] as unknown as SavedViewShape);
+}
+
+export async function listViews(input: {
+  surfaceKey: string;
+  userId: string;
+  limit: number;
+}): Promise<SavedViewRow[]> {
+  // THE PER-USER ISOLATION READ (D-10/acceptance #6): the caller's own rows
+  // plus the surface's explicitly shared rows — a private row of another
+  // user never joins the list. Own rows sort first, then name.
+  const rows = await tenantTx().execute(sql`
+    SELECT ${VIEW_COLUMNS} FROM report_views
+    WHERE surface_key = ${input.surfaceKey}
+      AND (user_id = ${input.userId} OR shared)
+    ORDER BY (user_id = ${input.userId}) DESC, name, id
+    LIMIT ${input.limit}
+  `);
+  return (rows.rows as unknown as SavedViewShape[]).map(toSavedViewRow);
+}
+
+export async function findViewById(id: string): Promise<SavedViewRow | undefined> {
+  const rows = await tenantTx().execute(sql`
+    SELECT ${VIEW_COLUMNS} FROM report_views WHERE id = ${id}
+  `);
+  return rows.rows.length === 0
+    ? undefined
+    : toSavedViewRow(rows.rows[0] as unknown as SavedViewShape);
+}
+
+export async function updateView(
+  id: string,
+  patch: {
+    name?: string;
+    filters?: Record<string, unknown>;
+    shared?: boolean;
+  },
+): Promise<SavedViewRow | undefined> {
+  const rows = await tenantTx().execute(sql`
+    UPDATE report_views SET
+      name = COALESCE(${patch.name ?? null}, name),
+      filters = COALESCE(${patch.filters === undefined ? null : JSON.stringify(patch.filters)}::jsonb, filters),
+      shared = COALESCE(${patch.shared ?? null}, shared),
+      updated_at = now(),
+      version = version + 1
+    WHERE id = ${id}
+    RETURNING ${VIEW_COLUMNS}
+  `);
+  const row = rows.rows[0] as unknown as SavedViewShape | undefined;
+  return row === undefined ? undefined : toSavedViewRow(row);
+}
+
+export async function deleteView(id: string): Promise<boolean> {
+  // RETURNING id — the delete's own honest row count (the deleteSchedule
+  // precedent; a bare DELETE carries no rows through the driver).
+  const rows = await tenantTx().execute(sql`
+    DELETE FROM report_views WHERE id = ${id} RETURNING id
+  `);
+  return rows.rows.length > 0;
+}

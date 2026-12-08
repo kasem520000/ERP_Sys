@@ -23,6 +23,7 @@ import { useRouter } from "next/navigation";
 import type { JSX } from "react";
 
 import {
+  Badge,
   Button,
   DataTable,
   Dialog,
@@ -36,8 +37,10 @@ import { getDictionary, type Locale } from "../i18n/dictionaries";
 import type {
   AnalyticsDatasetView,
   AnalyticsQueryResultView,
+  CurrentSession,
   ReportDefinitionView,
   ReportExportView,
+  SavedViewRowView,
   ShareIssuanceView,
 } from "../lib/api-types";
 import {
@@ -67,6 +70,7 @@ export function AnalyticsBuilderBoard({
   loadError,
   canManage,
   canShare,
+  session,
 }: {
   locale: Locale;
   datasets: readonly AnalyticsDatasetView[];
@@ -76,6 +80,9 @@ export function AnalyticsBuilderBoard({
   canManage: boolean;
   /** analytics.shares — the share issuance's gate (the owner-template class). */
   canShare: boolean;
+  /** PHASE-057 (W-127 — T-12): the session read — the saved-views dialog's
+   * own-row marking (the per-user register's ownership axis). */
+  session: CurrentSession;
 }): JSX.Element {
   const d = getDictionary(locale);
   const router = useRouter();
@@ -118,6 +125,21 @@ export function AnalyticsBuilderBoard({
   /** THE SEALED TOKEN — rendered EXACTLY ONCE (never re-fetched; the
    * dialog's own close clears it forever). */
   const [issuedToken, setIssuedToken] = useState<string | null>(null);
+
+  // -- PHASE-057 (W-127 — T-12; D-10): the saved views on the builder
+  // reports (the per-definition named run-parameter sets) --------------
+  const [viewing, setViewing] = useState<ReportDefinitionView | null>(null);
+  const [definitionViews, setDefinitionViews] = useState<readonly SavedViewRowView[]>([]);
+  const [viewName, setViewName] = useState("");
+  const [viewLimit, setViewLimit] = useState(100);
+  const [viewFilters, setViewFilters] = useState<FilterDraft[]>([]);
+  const [viewShared, setViewShared] = useState(false);
+  const [viewSaving, setViewSaving] = useState(false);
+  const [viewBusyId, setViewBusyId] = useState<string | null>(null);
+  /** The applied view's honest run result (the SAME run endpoint the
+   * dashboards' widgets ride — rendered VERBATIM). */
+  const [viewResult, setViewResult] = useState<AnalyticsQueryResultView | null>(null);
+  const [viewRunning, setViewRunning] = useState(false);
 
   const datasetTitle = useMemo(
     () => (dataset ? dataset.title[locale] : ""),
@@ -336,6 +358,165 @@ export function AnalyticsBuilderBoard({
     }
   }
 
+  // -- PHASE-057 (W-127 — T-12; D-10): the saved views on a builder report
+  // (the per-definition named run-parameter sets — private by default,
+  // explicitly shareable; applying re-runs through the SAME run endpoint
+  // the dashboards' widgets ride) ------------------------------------------
+  async function loadDefinitionViews(definitionId: string): Promise<void> {
+    const result = await bffFetch<{ views: readonly SavedViewRowView[] }>(
+      `analytics/views?surfaceKey=${encodeURIComponent(`builder:${definitionId}`)}`,
+    );
+    if (result.ok) {
+      setDefinitionViews(result.data.views);
+    } else {
+      setNotice(result.error.message ?? String(result.error.code));
+    }
+  }
+
+  function openViews(row: ReportDefinitionView): void {
+    setViewing(row);
+    setViewName("");
+    setViewLimit(100);
+    setViewFilters([]);
+    setViewShared(false);
+    setViewResult(null);
+    void loadDefinitionViews(row.id);
+  }
+
+  /** The save: the structured filter shape ONLY (the raw-SQL ban holds at
+   * this seam — the same FilterDraft the preview rides). */
+  async function saveDefinitionView(): Promise<void> {
+    if (viewing === null || viewName.trim() === "") return;
+    setViewSaving(true);
+    try {
+      const result = await bffFetch<SavedViewRowView>("analytics/views", {
+        method: "POST",
+        body: JSON.stringify({
+          surfaceKey: `builder:${viewing.id}`,
+          name: viewName.trim(),
+          filters: {
+            filters: viewFilters
+              .filter((f) => f.filterId !== "" && f.value !== "")
+              .map((f) => ({ filterId: f.filterId, operator: f.operator, values: [f.value] })),
+            limit: viewLimit,
+          },
+          shared: viewShared,
+        }),
+      });
+      if (result.ok) {
+        toast({ tone: "success", title: d.analyticsViewsSaved });
+        setViewName("");
+        setViewShared(false);
+        await loadDefinitionViews(viewing.id);
+      } else {
+        setNotice(
+          result.error.code === "analytics/view-name-exists"
+            ? d.analyticsViewsErrNameExists
+            : (result.error.message ?? String(result.error.code)),
+        );
+      }
+    } finally {
+      setViewSaving(false);
+    }
+  }
+
+  /** THE UNTRUSTED-ROW NARROWING: only the well-shaped filter entries join
+   * the run body (the localStorage precedent — never a blind cast). */
+  function viewRunParams(view: SavedViewRowView): {
+    filters: { filterId: string; operator: string; values: string[] }[];
+    limit?: number;
+  } {
+    const raw = view.filters as { filters?: unknown; limit?: unknown };
+    const filters: { filterId: string; operator: string; values: string[] }[] = [];
+    if (Array.isArray(raw.filters)) {
+      for (const entry of raw.filters) {
+        if (
+          typeof entry === "object" && entry !== null &&
+          typeof (entry as { filterId?: unknown }).filterId === "string" &&
+          typeof (entry as { operator?: unknown }).operator === "string" &&
+          Array.isArray((entry as { values?: unknown }).values) &&
+          ((entry as { values: unknown[] }).values.every((v) => typeof v === "string"))
+        ) {
+          filters.push({
+            filterId: (entry as { filterId: string }).filterId,
+            operator: (entry as { operator: string }).operator,
+            values: (entry as { values: string[] }).values,
+          });
+        }
+      }
+    }
+    const parsedLimit = Number.parseInt(String(raw.limit), 10);
+    const limit =
+      Number.isInteger(parsedLimit)
+        ? Math.min(10000, Math.max(1, parsedLimit))
+        : undefined;
+    return { filters, limit };
+  }
+
+  async function applyDefinitionView(view: SavedViewRowView): Promise<void> {
+    if (viewing === null) return;
+    setViewRunning(true);
+    try {
+      const params = viewRunParams(view);
+      const result = await bffFetch<AnalyticsQueryResultView>(
+        `analytics/reports/${viewing.id}/run`,
+        {
+          method: "POST",
+          body: JSON.stringify({ filters: params.filters, limit: params.limit }),
+        },
+      );
+      if (result.ok) {
+        setViewResult(result.data);
+      } else {
+        setNotice(
+          result.error.code === "analytics/definition-not-found"
+            ? d.analyticsShareErrNotFound
+            : (result.error.message ?? String(result.error.code)),
+        );
+      }
+    } finally {
+      setViewRunning(false);
+    }
+  }
+
+  async function toggleDefinitionShare(view: SavedViewRowView): Promise<void> {
+    if (viewing === null) return;
+    setViewBusyId(view.id);
+    try {
+      const result = await bffFetch<SavedViewRowView>(`analytics/views/${view.id}`, {
+        method: "PATCH",
+        body: JSON.stringify({ shared: !view.shared }),
+      });
+      if (result.ok) {
+        toast({
+          tone: "success",
+          title: result.data.shared ? d.analyticsViewsSharedOn : d.analyticsViewsSharedOff,
+        });
+        await loadDefinitionViews(viewing.id);
+      } else {
+        setNotice(result.error.message ?? String(result.error.code));
+      }
+    } finally {
+      setViewBusyId(null);
+    }
+  }
+
+  async function deleteDefinitionView(view: SavedViewRowView): Promise<void> {
+    if (viewing === null) return;
+    setViewBusyId(view.id);
+    try {
+      const result = await bffFetch<void>(`analytics/views/${view.id}`, { method: "DELETE" });
+      if (result.ok) {
+        toast({ tone: "success", title: d.analyticsViewsDeleted });
+        await loadDefinitionViews(viewing.id);
+      } else {
+        setNotice(result.error.message ?? String(result.error.code));
+      }
+    } finally {
+      setViewBusyId(null);
+    }
+  }
+
   const reportColumns = [
     {
       id: "definitionNo",
@@ -413,6 +594,13 @@ export function AnalyticsBuilderBoard({
           },
         ]
       : []),
+    // PHASE-057 (W-127 — T-12): the per-definition saved views act (the
+    // acceptance #6 "any builder report" arm).
+    {
+      id: "views",
+      label: d.analyticsViewsTitle,
+      onSelect: (row: ReportDefinitionView) => openViews(row),
+    },
   ];
 
   const previewRows = preview !== null ? [...preview.rows] : [];
@@ -835,6 +1023,224 @@ export function AnalyticsBuilderBoard({
               </div>
             </>
           )}
+        </div>
+      </Dialog>
+
+      {/* -- PHASE-057 (W-127 — T-12; D-10): THE SAVED VIEWS dialog on a
+          builder report — the per-definition named run-parameter sets
+          (private by default, explicitly shareable; applying re-runs
+          through the SAME run endpoint the dashboards' widgets ride) ---- */}
+      <Dialog
+        open={viewing !== null}
+        onOpenChange={(open) => {
+          if (!open) {
+            setViewing(null);
+            setDefinitionViews([]);
+            setViewResult(null);
+          }
+        }}
+        title={d.analyticsViewsTitle}
+      >
+        <div className="space-y-4">
+          <p className="text-muted-foreground text-xs">
+            {viewing?.definitionNo} — {viewing?.name}
+          </p>
+
+          {definitionViews.length > 0 ? (
+            <ul className="max-h-48 space-y-2 overflow-y-auto" data-testid="builder-views-list">
+              {definitionViews.map((view) => {
+                const own = view.userId === session.user.id;
+                return (
+                  <li
+                    key={view.id}
+                    className="flex flex-wrap items-center gap-2 rounded-md border border-subtle px-3 py-2"
+                  >
+                    <span className="text-sm font-medium text-gray-900">{view.name}</span>
+                    {own ? (
+                      <Badge tone="primary">{d.analyticsViewsOwnBadge}</Badge>
+                    ) : (
+                      <Badge>{d.analyticsViewsSharedBadge}</Badge>
+                    )}
+                    <span className="ms-auto flex flex-wrap items-center gap-2">
+                      <Button
+                        size="sm"
+                        disabled={viewRunning}
+                        onClick={() => void applyDefinitionView(view)}
+                      >
+                        {d.analyticsViewsApply}
+                      </Button>
+                      {own && (
+                        <>
+                          <Button
+                            size="sm"
+                            variant="secondary"
+                            disabled={viewBusyId === view.id}
+                            onClick={() => void toggleDefinitionShare(view)}
+                          >
+                            {view.shared ? d.analyticsViewsUnshare : d.analyticsViewsShareToggle}
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            disabled={viewBusyId === view.id}
+                            aria-label={d.analyticsViewsDelete}
+                            onClick={() => void deleteDefinitionView(view)}
+                          >
+                            {d.analyticsViewsDelete}
+                          </Button>
+                        </>
+                      )}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            <p className="text-sm text-gray-600">{d.analyticsViewsEmpty}</p>
+          )}
+
+          {/* The applied view's honest run result (the rows VERBATIM). */}
+          {viewResult !== null && (
+            <div className="space-y-2" data-testid="builder-view-run">
+              <p className="text-sm font-medium">{d.analyticsViewsRunTitle}</p>
+              <p className="text-muted-foreground text-xs">
+                {viewResult.rowCount} {d.analyticsBuilderPreviewRows} · {d.analyticsBuilderPreviewDuration}: {viewResult.durationMs}
+              </p>
+              <div className="max-h-64 overflow-auto">
+                <DataTable
+                  rows={[...viewResult.rows]}
+                  rowKey={(row) =>
+                    String(
+                      (viewResult.columns[0] !== undefined
+                        ? row[cellKey(viewResult.columns[0])]
+                        : "") ?? "",
+                    )
+                  }
+                  columns={viewResult.columns.map((column) => ({
+                    id: column.id,
+                    header: { ar: column.label.ar, en: column.label.en },
+                    accessor: (row: Record<string, string | number | boolean | null>) =>
+                      String(row[cellKey(column)] ?? ""),
+                  }))}
+                />
+              </div>
+            </div>
+          )}
+
+          {/* The save form — the structured filter shape ONLY. */}
+          <fieldset className="space-y-2">
+            <legend className="text-sm font-medium">{d.analyticsViewsSaveFormTitle}</legend>
+            <div className="grid grid-cols-2 gap-3">
+              <Input
+                label={d.analyticsViewsNameLabel}
+                value={viewName}
+                onValueChange={setViewName}
+                placeholder={d.analyticsViewsNamePlaceholder}
+              />
+              <Input
+                label={d.analyticsViewsLimitLabel}
+                value={String(viewLimit)}
+                onValueChange={(value) => setViewLimit(Math.min(10000, Math.max(1, Number(value) || 100)))}
+              />
+            </div>
+            {viewing !== null &&
+              (datasets.find((item) => item.id === viewing.datasetId)?.filters.length ?? 0) > 0 && (
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm">{d.analyticsViewsFiltersLabel}</span>
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      onClick={() => {
+                        const datasetFilters = datasets.find((item) => item.id === viewing.datasetId)?.filters ?? [];
+                        setViewFilters((current) => [
+                          ...current,
+                          {
+                            filterId: datasetFilters[0]?.id ?? "",
+                            operator: datasetFilters[0]?.defaultOperator ?? "eq",
+                            value: "",
+                          },
+                        ]);
+                      }}
+                    >
+                      {d.analyticsBuilderFilterAdd}
+                    </Button>
+                  </div>
+                  {viewFilters.map((filter, index) => {
+                    const viewDataset = datasets.find((item) => item.id === viewing.datasetId);
+                    return (
+                      <div key={index} className="grid gap-2 md:grid-cols-4">
+                        <Select
+                          value={filter.filterId}
+                          onValueChange={(value) =>
+                            setViewFilters((current) =>
+                              current.map((f, i) => (i === index ? { ...f, filterId: value } : f)),
+                            )
+                          }
+                          options={(viewDataset?.filters ?? []).map((item) => ({
+                            value: item.id,
+                            label: item.label[locale],
+                          }))}
+                        />
+                        <Select
+                          value={filter.operator}
+                          onValueChange={(value) =>
+                            setViewFilters((current) =>
+                              current.map((f, i) => (i === index ? { ...f, operator: value } : f)),
+                            )
+                          }
+                          options={(
+                            viewDataset?.filters.find((f) => f.id === filter.filterId)?.operators ?? ["eq"]
+                          ).map((operator) => ({ value: operator, label: operator }))}
+                        />
+                        <Input
+                          value={filter.value}
+                          onValueChange={(value) =>
+                            setViewFilters((current) =>
+                              current.map((f, i) => (i === index ? { ...f, value } : f)),
+                            )
+                          }
+                          placeholder={d.analyticsBuilderFilterValue}
+                        />
+                        <Button
+                          size="sm"
+                          variant="secondary"
+                          onClick={() => setViewFilters((current) => current.filter((_, i) => i !== index))}
+                        >
+                          {d.analyticsBuilderFilterRemove}
+                        </Button>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            <label className="flex items-center gap-2 text-sm text-gray-700">
+              <input
+                type="checkbox"
+                checked={viewShared}
+                onChange={(event) => setViewShared(event.target.checked)}
+              />
+              {d.analyticsViewsShareToggle}
+            </label>
+            <div className="flex justify-end gap-2">
+              <Button
+                variant="secondary"
+                onClick={() => {
+                  setViewing(null);
+                  setDefinitionViews([]);
+                  setViewResult(null);
+                }}
+              >
+                {d.commonCancel}
+              </Button>
+              <Button
+                disabled={viewSaving || viewName.trim() === ""}
+                onClick={() => void saveDefinitionView()}
+              >
+                {viewSaving ? d.analyticsViewsSaving : d.analyticsViewsSave}
+              </Button>
+            </div>
+          </fieldset>
         </div>
       </Dialog>
     </div>

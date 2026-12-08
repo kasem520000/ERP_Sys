@@ -25,8 +25,9 @@ import {
 import { AuditReviewTable } from "../../../components/audit-review-table";
 import { LinkButton } from "../../../components/link-button";
 import { RetryButton } from "../../../components/retry-button";
+import { SavedViewsPanel } from "../../../components/saved-views-panel";
 import { getDictionary, isLocale, type Locale } from "../../../i18n/dictionaries";
-import type { TenantAuditEvent } from "../../../lib/api-types";
+import type { CurrentSession, TenantAuditEvent } from "../../../lib/api-types";
 import { formatMessage, localizedApiError } from "../../../lib/messages";
 import { fetchApi, requireSessionToken } from "../../../lib/server-api";
 
@@ -92,7 +93,11 @@ export default async function AuditReviewPage({
   }
 
   const events = await fetchApi<readonly TenantAuditEvent[]>(`audit/events?${search.toString()}`);
-  if (!events.ok && events.status === 401) {
+  const session = await fetchApi<CurrentSession>("identity/sessions/current");
+  if (
+    (!events.ok && events.status === 401) ||
+    (!session.ok && session.status === 401)
+  ) {
     redirect(`/${locale}/login`);
   }
 
@@ -113,6 +118,18 @@ export default async function AuditReviewPage({
     content = (
       <div className="flex flex-col gap-4">
         <p className="text-sm text-gray-600">{d.auditReviewHint}</p>
+        {/* PHASE-057 (W-127 — T-12; D-10): the saved views on the audit
+            review surface — the named URL-filter sets (the view only
+            writes the URL; the filter form + the table stay verbatim). */}
+        {session.ok && (
+          <SavedViewsPanel
+            locale={localeValue}
+            surfaceKey="audit.review"
+            basePath="/audit"
+            currentParams={Object.fromEntries(search.entries())}
+            session={session.data}
+          />
+        )}
         <AuditReviewFilterForm
           locale={localeValue}
           initial={{ action, actorId, entityType, entityId, correlationId, fromAt, toAt, limit }}

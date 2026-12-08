@@ -1,0 +1,83 @@
+/**
+ * PHASE-057 (W-127 — T-12, D-19) THE BI & ANALYTICS BOARDS' navigation
+ * row pins (the tax-nav-rows pattern: the NAV_ITEMS contract is BINDING
+ * data — the sidebar, the command menu (⌘K — OA-04) and the mobile tabs
+ * all consume it): every declared row carries the exact id, route, the
+ * 0179-seeded feature flag (analytics.self_service) and the 0179-seeded
+ * permission key, and BOTH label sides present (real Arabic on the ar
+ * side — Arabic-first). The analytics group itself rides NAV_GROUPS as
+ * the 13th group (after reports — the governed-datasets adjacency).
+ */
+import { describe, expect, it } from "vitest";
+
+import { NAV_GROUPS, NAV_ITEMS } from "@erp/contracts";
+
+function rowByRoute(route: string) {
+  return NAV_ITEMS.find((item) => item.route === route);
+}
+
+const ROWS: ReadonlyArray<{
+  route: string;
+  id: string;
+  permission: string;
+}> = [
+  {
+    route: "/analytics/builder",
+    id: "analytics.builder",
+    permission: "analytics.report_builder",
+  },
+  {
+    route: "/analytics/dashboards",
+    id: "analytics.dashboards",
+    permission: "analytics.dashboards",
+  },
+  {
+    route: "/analytics/compare",
+    id: "analytics.compare",
+    permission: "analytics.report_builder",
+  },
+  {
+    route: "/analytics/schedules",
+    id: "analytics.schedules",
+    permission: "analytics.schedules",
+  },
+  {
+    route: "/analytics/alerts",
+    id: "analytics.alerts",
+    permission: "analytics.alerts",
+  },
+];
+
+describe("PHASE-057 W-127 — the BI & analytics boards' navigation rows (NAV_ITEMS 151 → 156)", () => {
+  it("the analytics group ships in the binding group order (after reports, before partners) — the 13th group", () => {
+    const order = NAV_GROUPS.map((group) => group.id);
+    expect(order.indexOf("analytics")).toBe(order.indexOf("reports") + 1);
+    expect(order.indexOf("analytics")).toBe(order.indexOf("partners") - 1);
+    expect(NAV_GROUPS.length).toBe(13);
+  });
+
+  it("NAV_ITEMS 151 → 156 — the five analytics rows are the wave's exact count (the shares register stays a crumbs-only board)", () => {
+    expect(NAV_ITEMS.filter((item) => item.parentGroup === "analytics")).toHaveLength(5);
+    expect(NAV_ITEMS).toHaveLength(156);
+  });
+
+  for (const row of ROWS) {
+    it(`(${row.id}) the declared row carries the exact id, route, the 0179-seeded flag and the 0179-seeded permission`, () => {
+      expect(rowByRoute(row.route)).toMatchObject({
+        id: row.id,
+        featureKey: "analytics.self_service",
+        permission: row.permission,
+        route: row.route,
+        parentGroup: "analytics",
+        branchScoped: false,
+      });
+    });
+
+    it(`(${row.id}) BOTH label sides present (real Arabic on the ar side — Arabic-first)`, () => {
+      const navRow = rowByRoute(row.route);
+      expect(navRow?.label.ar.length).toBeGreaterThan(3);
+      expect(navRow?.label.en.length).toBeGreaterThan(3);
+      expect(navRow?.label.ar).not.toBe(navRow?.label.en);
+    });
+  }
+});

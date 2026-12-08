@@ -126,6 +126,27 @@ async function proxy(request: NextRequest, params: { path: string[] }): Promise<
     );
   }
 
+  // PHASE-057 (W-127 — T-12) THE DISCLOSED 204 REPAIR (self-caught, the
+  // W-122 repair class): a null-body status (204/205/304) can NEVER carry
+  // a JSON body — `NextResponse.json(payload, { status: 204 })` throws
+  // ("Response constructor: Invalid response status code 204"), so every
+  // upstream 204 through this passthrough crashed as a 500 and the
+  // boards' delete/revoke acts rendered the INTERNAL error instead of
+  // their honest success. The upstream API's 204-with-no-body deletes
+  // (the analytics reports/schedules/alerts/layout deletes + the share
+  // revoke — W-118/W-120/W-121/W-124/W-126) were component-tested with
+  // mocked bffFetch, so the class never surfaced. The repair: the
+  // null-body statuses pass through with an EMPTY body (the Fetch law);
+  // bffFetch short-circuits the 204 to ok (data: undefined).
+  if (upstream.status === 204 || upstream.status === 205 || upstream.status === 304) {
+    const empty = new NextResponse(null, { status: upstream.status });
+    const retryAfterEmpty = upstream.headers.get("retry-after");
+    if (retryAfterEmpty !== null) {
+      empty.headers.set("retry-after", retryAfterEmpty);
+    }
+    return empty;
+  }
+
   const json = parseJsonOrUndefined(await upstream.text());
 
   let payload: unknown = json;

@@ -10045,3 +10045,98 @@ export interface SharedSnapshotView {
   locale: string;
   result: AnalyticsQueryResultView;
 }
+
+/** PHASE-057 (W-127 — T-12; D-10): the saved-view register's row — the
+ * per-user named URL-filter set (private by default, explicitly
+ * shareable; the view only writes the URL, never the board). The
+ * currentUserId rides the page's session read so the board marks the
+ * own rows without a second fetch. */
+export interface SavedViewRowView {
+  id: string;
+  userId: string;
+  surfaceKey: string;
+  name: string;
+  filters: Record<string, unknown>;
+  shared: boolean;
+  createdAt: string;
+  updatedAt: string;
+  version: number;
+}
+
+/** GET /analytics/schedules — the schedules register's row (the SC-
+ * numbering, the cron axis, the delivery channels, the honest last-run
+ * evidence the F-7 closure rides). */
+export interface ReportScheduleView {
+  id: string;
+  scheduleNo: string;
+  name: string;
+  nameAr: string | null;
+  definitionId: string;
+  cronExpr: string;
+  timezone: string;
+  channels: readonly string[];
+  emailBodyUrl: boolean;
+  whatsappBodyUrl: boolean;
+  recipients: readonly unknown[];
+  paramSnapshot: Record<string, unknown>;
+  format: string;
+  locale: string;
+  active: boolean;
+  nextRunAt: string;
+  lastRunAt: string | null;
+  lastStatus: string | null;
+  lastError: string | null;
+  createdAt: string;
+}
+
+/** GET /analytics/alerts — the report-alerts register's row (the RA-
+ * numbering, the dataset/measure threshold condition, the dedupe
+ * window, the honest last-fire evidence). */
+export interface ReportAlertView {
+  id: string;
+  alertNo: string;
+  name: string;
+  nameAr: string | null;
+  datasetId: string;
+  measureId: string;
+  filters: Record<string, unknown>;
+  operator: string;
+  /** The wire major-unit numeric string (ADR-0009 — never a float). */
+  threshold: string;
+  channels: readonly string[];
+  recipients: readonly unknown[];
+  dedupeWindowMinutes: number;
+  active: boolean;
+  lastFiredAt: string | null;
+  lastValue: string | null;
+  createdAt: string;
+}
+
+/** POST /analytics/schedules/:id/fire — the manual trigger's honest
+ * result (the SAME fire path the sweep rides: the run + the artifact +
+ * the 041 dispatch's per-recipient delivery evidence). */
+export interface ScheduleFireResultView {
+  scheduleId: string;
+  runId: string;
+  status: "SUCCEEDED" | "FAILED";
+  delivery: {
+    artifact: { format: string; key: string; sha256: string; bytes: number };
+    recipients: readonly {
+      userId: string;
+      channel: string;
+      outboundId: string | null;
+      status: string;
+      bodyUrl: string | null;
+      sentAt: string | null;
+      error: string | null;
+    }[];
+  } | null;
+}
+
+/** POST /analytics/alerts/:id/evaluate — the manual evaluation's honest
+ * outcome (the SAME eval path the sweep rides). */
+export interface AlertEvalOutcomeView {
+  alertId: string;
+  alertNo: string;
+  status: string;
+}

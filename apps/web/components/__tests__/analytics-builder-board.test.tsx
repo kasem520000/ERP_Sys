@@ -198,6 +198,15 @@ function ok<T>(data: T): { ok: true; data: T; status: number } {
   return { ok: true, data, status: 200 };
 }
 
+/** PHASE-057 (W-127 — T-12): the session fixture — the saved-views
+ * dialog's own-row marking (the per-user register's ownership axis). */
+const SESSION = {
+  user: { id: "5f5f5f5f-0000-4000-8000-00000000005f", email: "a@t", fullName: "A", locale: "ar" },
+  activeTenantId: "57575757-5757-5757-5757-575757575757",
+  memberships: [],
+  permissions: [],
+};
+
 function renderBoard(): void {
   render(
     <ToastProvider>
@@ -208,6 +217,7 @@ function renderBoard(): void {
         loadError={null}
         canManage
         canShare={false}
+        session={SESSION}
       />
     </ToastProvider>,
   );
@@ -234,6 +244,7 @@ describe("PHASE-057 W-122 — the builder board", () => {
           loadError={null}
           canManage
           canShare={false}
+          session={SESSION}
         />
       </ToastProvider>,
     );
@@ -309,6 +320,7 @@ describe("PHASE-057 W-122 — the builder board", () => {
           loadError={null}
           canManage
           canShare={false}
+          session={SESSION}
         />
       </ToastProvider>,
     );
@@ -418,6 +430,7 @@ describe("PHASE-057 W-126 — the export + the share acts on the register", () =
           loadError={null}
           canManage={false}
           canShare={false}
+          session={SESSION}
         />
       </ToastProvider>,
     );
@@ -475,6 +488,7 @@ describe("PHASE-057 W-126 — the export + the share acts on the register", () =
           loadError={null}
           canManage={false}
           canShare
+          session={SESSION}
         />
       </ToastProvider>,
     );

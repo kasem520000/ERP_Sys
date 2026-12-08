@@ -32,6 +32,7 @@ export type NavGroupId =
   | "treasury"
   | "tax"
   | "reports"
+  | "analytics"
   | "partners"
   | "settings"
   | "hr";
@@ -73,6 +74,7 @@ export const NAV_GROUP_IDS: readonly NavGroupId[] = [
   "treasury",
   "tax",
   "reports",
+  "analytics",
   "partners",
   "settings",
   "hr",
@@ -128,7 +130,9 @@ export interface ResolvedNavigation {
  * production consumes what inventory stocks; PHASE-054 W-79 (D-16) adds
  * the tax & compliance group after treasury — the compliance surfaces
  * consume what the ledgers post, the same producer → consumer adjacency
- * the 042 insertion pinned). */
+ * the 042 insertion pinned; PHASE-057 W-127 (D-19) adds the BI & analytics
+ * group after reports — the analytics surfaces ride the governed datasets
+ * the reporting family feeds, the same adjacency). */
 export const NAV_GROUPS: readonly NavGroup[] = [
   { id: "home", label: { ar: "الرئيسية", en: "Home" }, icon: "home" },
   { id: "sales", label: { ar: "المبيعات", en: "Sales" }, icon: "receipt" },
@@ -143,6 +147,11 @@ export const NAV_GROUPS: readonly NavGroup[] = [
   { id: "treasury", label: { ar: "الخزينة", en: "Treasury" }, icon: "banknote" },
   { id: "tax", label: { ar: "الضرائب والامتثال", en: "Tax & compliance" }, icon: "landmark" },
   { id: "reports", label: { ar: "التقارير", en: "Reports" }, icon: "bar-chart" },
+  {
+    id: "analytics",
+    label: { ar: "التحليلات وذكاء الأعمال", en: "BI & Analytics" },
+    icon: "pie-chart",
+  },
   { id: "partners", label: { ar: "الجهات", en: "Partners" }, icon: "users" },
   { id: "settings", label: { ar: "الإعدادات", en: "Settings" }, icon: "settings" },
   { id: "hr", label: { ar: "الموظفون والرواتب", en: "HR & Payroll" }, icon: "users-round" },
@@ -1922,6 +1931,77 @@ export const NAV_ITEMS: readonly NavItem[] = [
     branchScoped: false,
     archetype: "report",
     order: 15,
+  },
+  // -- PHASE-057 (W-127 — T-12, D-19): the BI & Analytics group's five
+  // boards — the 0179-seeded six-key set's own surfaces (NAV_ITEMS
+  // 151 → 156; NAVIGATION_MODEL §1.16 rides the W-128 docs wave). The
+  // featureKey is the phase's own template-composable flag
+  // (analytics.self_service — 0179 §2); the permissions are the exact
+  // seeded keys the boards' pages read (the owner-template class). The
+  // KPI surface rides the dashboards board (W-124 — the tiles + the
+  // catalog), so the D-19 kpis row's slot carries the comparison
+  // surface (W-125's shipped page — no dead nav link; disclosed in the
+  // W-127 evidence envelope). ⌘K + the sidebar + the mobile tabs all
+  // consume this registry (OA-04).
+  {
+    id: "analytics.builder",
+    parentGroup: "analytics",
+    label: { ar: "منشئ التقارير", en: "Report builder" },
+    icon: "shapes",
+    route: "/analytics/builder",
+    featureKey: "analytics.self_service",
+    permission: "analytics.report_builder",
+    branchScoped: false,
+    archetype: "create-edit",
+    order: 10,
+  },
+  {
+    id: "analytics.dashboards",
+    parentGroup: "analytics",
+    label: { ar: "لوحات المعلومات", en: "Dashboards" },
+    icon: "bar-chart",
+    route: "/analytics/dashboards",
+    featureKey: "analytics.self_service",
+    permission: "analytics.dashboards",
+    branchScoped: false,
+    archetype: "dashboard",
+    order: 20,
+  },
+  {
+    id: "analytics.compare",
+    parentGroup: "analytics",
+    label: { ar: "سطح المقارنة", en: "Comparison surface" },
+    icon: "git-compare-arrows",
+    route: "/analytics/compare",
+    featureKey: "analytics.self_service",
+    permission: "analytics.report_builder",
+    branchScoped: false,
+    archetype: "report",
+    order: 30,
+  },
+  {
+    id: "analytics.schedules",
+    parentGroup: "analytics",
+    label: { ar: "الجدولة والتسليم", en: "Schedules & delivery" },
+    icon: "calendar-clock",
+    route: "/analytics/schedules",
+    featureKey: "analytics.self_service",
+    permission: "analytics.schedules",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 40,
+  },
+  {
+    id: "analytics.alerts",
+    parentGroup: "analytics",
+    label: { ar: "تنبيهات التقارير", en: "Report alerts" },
+    icon: "alert",
+    route: "/analytics/alerts",
+    featureKey: "analytics.self_service",
+    permission: "analytics.alerts",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 50,
   },
   // platform plane (ops tenant only): PERMISSION-gated only, no featureKey —
   // entitlements are a tenant-plane concept (matrix §3.10; the same rule the

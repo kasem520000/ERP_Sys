@@ -43,6 +43,13 @@
  * and the scoped, expiring, read-only share tokens (the sealed-token law
  * — the plaintext shown ONCE; the 0181 pre-GUC projection carries the
  * PUBLIC resolve; the revoke is the honest terminal).
+ *
+ * PHASE-057 (W-127 — T-12): the saved views join — the per-user named
+ * URL-filter sets (private by default, explicitly shareable; D-10) on
+ * the SAME builder executor's closed catalog (a builder:<definition id>
+ * surface must resolve — a view never pins a dead report); the routes
+ * ride the SESSION self plane (the notifications precedent) with the
+ * controller-level feature gate (the workflow/tasks precedent).
  */
 import { Module, type OnModuleInit } from "@nestjs/common";
 
@@ -64,6 +71,7 @@ import { DashboardService } from "./application/dashboard-service";
 import { ComparisonService } from "./application/comparison-service";
 import { ReportExportService } from "./application/report-export-service";
 import { ShareService } from "./application/share-service";
+import { ViewService } from "./application/view-service";
 import { AnalyticsController } from "./presentation/analytics.controller";
 import { KpiController } from "./presentation/kpi.controller";
 import { ScheduleController } from "./presentation/schedule.controller";
@@ -73,6 +81,7 @@ import { ComparisonController } from "./presentation/comparison.controller";
 import { ExportController } from "./presentation/export.controller";
 import { ShareController } from "./presentation/share.controller";
 import { PublicShareController } from "./presentation/public-share.controller";
+import { ViewController } from "./presentation/view.controller";
 import { getBoss } from "../../infra/jobs/boss";
 import { registerKpiSnapshotSweepJob } from "./infrastructure/kpi-snapshot-sweep.job";
 import { registerScheduleDeliverySweepJob } from "./infrastructure/schedule-delivery-sweep.job";
@@ -95,6 +104,7 @@ import { registerAlertEvalSweepJob } from "./infrastructure/report-alert-eval-sw
     ExportController,
     ShareController,
     PublicShareController,
+    ViewController,
   ],
   providers: [
     {
@@ -169,8 +179,17 @@ import { registerAlertEvalSweepJob } from "./infrastructure/report-alert-eval-sw
         new ShareService(numbering, builder),
       inject: [NumberingService, BuilderService],
     },
+    {
+      // W-127: the saved views ride the SAME builder executor (the
+      // closed-catalog law at the builder:<definition id> seam — a view
+      // never pins a dead report); NO numbering (the register's own key is
+      // the (tenant, user, surface, name) unique — D-10's named-set law).
+      provide: ViewService,
+      useFactory: (builder: BuilderService) => new ViewService(builder),
+      inject: [BuilderService],
+    },
   ],
-  exports: [BuilderService, KpiService, ScheduleService, AlertService, DashboardService, ComparisonService, ReportExportService, ShareService],
+  exports: [BuilderService, KpiService, ScheduleService, AlertService, DashboardService, ComparisonService, ReportExportService, ShareService, ViewService],
 })
 export class AnalyticsModule implements OnModuleInit {
   constructor(

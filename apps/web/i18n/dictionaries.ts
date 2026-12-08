@@ -9194,6 +9194,117 @@ export interface Dictionary {
   analyticsShareCopy: string;
   analyticsShareCopiedToast: string;
   analyticsShareErrNotFound: string;
+
+  // -- PHASE-057 (W-127 — T-12; D-10/D-19): the schedules + the alerts +
+  // the shares-register boards + the saved views — AR/EN parity by both
+  // counts (the standing 8,795 + this wave's keys, both sides).
+  analyticsSchedulesTitle: string;
+  analyticsSchedulesSubtitle: string;
+  analyticsSchedulesColNo: string;
+  analyticsSchedulesColName: string;
+  analyticsSchedulesColDefinition: string;
+  analyticsSchedulesColCron: string;
+  analyticsSchedulesColChannels: string;
+  analyticsSchedulesColFormat: string;
+  analyticsSchedulesColActive: string;
+  analyticsSchedulesColLastRun: string;
+  analyticsSchedulesColNextRun: string;
+  analyticsSchedulesActive: string;
+  analyticsSchedulesPausedBadge: string;
+  analyticsSchedulesLastOk: string;
+  analyticsSchedulesLastFailed: string;
+  analyticsSchedulesLastSkipped: string;
+  analyticsSchedulesToggle: string;
+  analyticsSchedulesFireAction: string;
+  analyticsSchedulesDeleteAction: string;
+  analyticsSchedulesPaused: string;
+  analyticsSchedulesResumed: string;
+  analyticsSchedulesFired: string;
+  analyticsSchedulesDeleted: string;
+  analyticsSchedulesFireTitle: string;
+  analyticsSchedulesFireOk: string;
+  analyticsSchedulesFireFailed: string;
+  analyticsSchedulesDeliveryTitle: string;
+  analyticsSchedulesDeliveryBody: string;
+  analyticsSchedulesDeleteTitle: string;
+  analyticsSchedulesDeleteBody: string;
+  analyticsSchedulesDeleteConfirm: string;
+  analyticsSchedulesEmptyTitle: string;
+  analyticsSchedulesEmptyDescription: string;
+  analyticsAlertsTitle: string;
+  analyticsAlertsSubtitle: string;
+  analyticsAlertsColNo: string;
+  analyticsAlertsColName: string;
+  analyticsAlertsColCondition: string;
+  analyticsAlertsColChannels: string;
+  analyticsAlertsColDedupe: string;
+  analyticsAlertsColActive: string;
+  analyticsAlertsColLastFired: string;
+  analyticsAlertsColCreatedAt: string;
+  analyticsAlertsDedupeWindow: string;
+  analyticsAlertsOperatorGt: string;
+  analyticsAlertsOperatorGte: string;
+  analyticsAlertsOperatorLt: string;
+  analyticsAlertsOperatorLte: string;
+  analyticsAlertsActive: string;
+  analyticsAlertsPausedBadge: string;
+  analyticsAlertsToggle: string;
+  analyticsAlertsEvaluateAction: string;
+  analyticsAlertsDeleteAction: string;
+  analyticsAlertsPaused: string;
+  analyticsAlertsResumed: string;
+  analyticsAlertsDeleted: string;
+  analyticsAlertsEvalTitle: string;
+  analyticsAlertsEvalOk: string;
+  analyticsAlertsEvalFired: string;
+  analyticsAlertsEvalDeduped: string;
+  analyticsAlertsDeleteTitle: string;
+  analyticsAlertsDeleteBody: string;
+  analyticsAlertsDeleteConfirm: string;
+  analyticsAlertsEmptyTitle: string;
+  analyticsAlertsEmptyDescription: string;
+  analyticsSharesTitle: string;
+  analyticsSharesSubtitle: string;
+  analyticsSharesColNo: string;
+  analyticsSharesColDefinition: string;
+  analyticsSharesColLocale: string;
+  analyticsSharesColState: string;
+  analyticsSharesColExpires: string;
+  analyticsSharesColRevoked: string;
+  analyticsSharesColCreatedAt: string;
+  analyticsSharesStateActive: string;
+  analyticsSharesStateRevoked: string;
+  analyticsSharesStateExpired: string;
+  analyticsSharesRevokeAction: string;
+  analyticsSharesRevoked: string;
+  analyticsSharesRevokeTitle: string;
+  analyticsSharesRevokeBody: string;
+  analyticsSharesRevokeConfirm: string;
+  analyticsSharesEmptyTitle: string;
+  analyticsSharesEmptyDescription: string;
+  analyticsViewsTitle: string;
+  analyticsViewsHint: string;
+  analyticsViewsEmpty: string;
+  analyticsViewsOwnBadge: string;
+  analyticsViewsSharedBadge: string;
+  analyticsViewsApply: string;
+  analyticsViewsShareToggle: string;
+  analyticsViewsUnshare: string;
+  analyticsViewsDelete: string;
+  analyticsViewsNameLabel: string;
+  analyticsViewsNamePlaceholder: string;
+  analyticsViewsSave: string;
+  analyticsViewsSaving: string;
+  analyticsViewsSaved: string;
+  analyticsViewsDeleted: string;
+  analyticsViewsSharedOn: string;
+  analyticsViewsSharedOff: string;
+  analyticsViewsErrNameExists: string;
+  analyticsViewsRunTitle: string;
+  analyticsViewsLimitLabel: string;
+  analyticsViewsFiltersLabel: string;
+  analyticsViewsSaveFormTitle: string;
+  navAnalytics: string;
   channelsTitle: string;
   channelsSubtitle: string;
   channelsColConnectionNo: string;
@@ -18460,6 +18571,114 @@ const ar: Dictionary = {
   analyticsShareCopy: "نسخ",
   analyticsShareCopiedToast: "نُسخ إلى الحافظة",
   analyticsShareErrNotFound: "التعريف المطلوب غير موجود.",
+  // -- PHASE-057 (W-127 — T-12): الجدولة والتنبيهات وسجل المشاركات والمشاهدات المحفوظة.
+  analyticsSchedulesTitle: "الجدولة والتسليم",
+  analyticsSchedulesSubtitle: "سجل جدولة تسليم التقارير — كرون التشغيل وقنوات البريد وواتساب عبر منافذ الطور 041 (إغلاق F-7).",
+  analyticsSchedulesColNo: "رقم الجدولة",
+  analyticsSchedulesColName: "الاسم",
+  analyticsSchedulesColDefinition: "التقرير",
+  analyticsSchedulesColCron: "كرون",
+  analyticsSchedulesColChannels: "القنوات",
+  analyticsSchedulesColFormat: "الصيغة",
+  analyticsSchedulesColActive: "الحالة",
+  analyticsSchedulesColLastRun: "آخر تشغيل",
+  analyticsSchedulesColNextRun: "التشغيل القادم",
+  analyticsSchedulesActive: "نشطة",
+  analyticsSchedulesPausedBadge: "متوقفة",
+  analyticsSchedulesLastOk: "نجح",
+  analyticsSchedulesLastFailed: "فشل",
+  analyticsSchedulesLastSkipped: "تخطي",
+  analyticsSchedulesToggle: "إيقاف/استئناف",
+  analyticsSchedulesFireAction: "تشغيل الآن",
+  analyticsSchedulesDeleteAction: "حذف",
+  analyticsSchedulesPaused: "تم إيقاف الجدولة",
+  analyticsSchedulesResumed: "تم استئناف الجدولة",
+  analyticsSchedulesFired: "تم تشغيل الجدولة",
+  analyticsSchedulesDeleted: "تم حذف الجدولة",
+  analyticsSchedulesFireTitle: "نتيجة التشغيل",
+  analyticsSchedulesFireOk: "نجح التشغيل — تم إنتاج الملف وتسليمه عبر القنوات.",
+  analyticsSchedulesFireFailed: "فشل التشغيل — راجعوا سجل الأخطاء.",
+  analyticsSchedulesDeliveryTitle: "أدلة التسليم",
+  analyticsSchedulesDeliveryBody: "نص الرسالة",
+  analyticsSchedulesDeleteTitle: "حذف الجدولة",
+  analyticsSchedulesDeleteBody: "سيتم حذف هذه الجدولة نهائياً من السجل. هل تريدون المتابعة؟",
+  analyticsSchedulesDeleteConfirm: "حذف الجدولة",
+  analyticsSchedulesEmptyTitle: "لا جدولات بعد",
+  analyticsSchedulesEmptyDescription: "أنشئوا جدولة من واجهة API لتسليم التقارير دورياً عبر البريد وواتساب.",
+  analyticsAlertsTitle: "تنبيهات التقارير",
+  analyticsAlertsSubtitle: "سجل شروط العتبات على مقاييس مجموعات البيانات — مع نوافذ منع التكرار وإشعارات الفور.",
+  analyticsAlertsColNo: "رقم التنبيه",
+  analyticsAlertsColName: "الاسم",
+  analyticsAlertsColCondition: "الشرط",
+  analyticsAlertsColChannels: "القنوات",
+  analyticsAlertsColDedupe: "منع التكرار",
+  analyticsAlertsColActive: "الحالة",
+  analyticsAlertsColLastFired: "آخر إطلاق",
+  analyticsAlertsColCreatedAt: "أنشئ في",
+  analyticsAlertsDedupeWindow: "نافذة منع التكرار (دقائق):",
+  analyticsAlertsOperatorGt: "أكبر من",
+  analyticsAlertsOperatorGte: "أكبر من أو يساوي",
+  analyticsAlertsOperatorLt: "أصغر من",
+  analyticsAlertsOperatorLte: "أصغر من أو يساوي",
+  analyticsAlertsActive: "نشط",
+  analyticsAlertsPausedBadge: "متوقف",
+  analyticsAlertsToggle: "إيقاف/استئناف",
+  analyticsAlertsEvaluateAction: "تقييم الآن",
+  analyticsAlertsDeleteAction: "حذف",
+  analyticsAlertsPaused: "تم إيقاف التنبيه",
+  analyticsAlertsResumed: "تم استئناف التنبيه",
+  analyticsAlertsDeleted: "تم حذف التنبيه",
+  analyticsAlertsEvalTitle: "نتيجة التقييم",
+  analyticsAlertsEvalOk: "لا خرق — القيمة ضمن الحد.",
+  analyticsAlertsEvalFired: "تم إطلاق التنبيه — سُجّل الإدخال وأُرسلت الإشعارات.",
+  analyticsAlertsEvalDeduped: "خرق ضمن نافذة منع التكرار — لا تكرار للإشعار.",
+  analyticsAlertsDeleteTitle: "حذف التنبيه",
+  analyticsAlertsDeleteBody: "سيتم حذف هذا التنبيه نهائياً من السجل. هل تريدون المتابعة؟",
+  analyticsAlertsDeleteConfirm: "حذف التنبيه",
+  analyticsAlertsEmptyTitle: "لا تنبيهات بعد",
+  analyticsAlertsEmptyDescription: "أنشئوا تنبيهاً من واجهة API لمراقبة عتبات المقاييس.",
+  analyticsSharesTitle: "سجل المشاركات",
+  analyticsSharesSubtitle: "رموز مشاركة التقارير الموثقة المؤقتة للقراءة فقط — الإبطال هو النهاية الصادقة (لا حذف في السجل).",
+  analyticsSharesColNo: "رقم المشاركة",
+  analyticsSharesColDefinition: "التقرير",
+  analyticsSharesColLocale: "اللغة",
+  analyticsSharesColState: "الحالة",
+  analyticsSharesColExpires: "الانتهاء",
+  analyticsSharesColRevoked: "أُبطلت في",
+  analyticsSharesColCreatedAt: "أنشئت في",
+  analyticsSharesStateActive: "فعّالة",
+  analyticsSharesStateRevoked: "مبطلة",
+  analyticsSharesStateExpired: "منتهية",
+  analyticsSharesRevokeAction: "إبطال",
+  analyticsSharesRevoked: "تم إبطال المشاركة",
+  analyticsSharesRevokeTitle: "إبطال المشاركة",
+  analyticsSharesRevokeBody: "سيصبح الرموز غير قابلة للفتح فوراً (النهاية الصادقة — لا حذف). هل تريدون المتابعة؟",
+  analyticsSharesRevokeConfirm: "إبطال المشاركة",
+  analyticsSharesEmptyTitle: "لا مشاركات بعد",
+  analyticsSharesEmptyDescription: "أصدروا رمز مشاركة من لوحة منشئ التقارير لتظهر هنا.",
+  analyticsViewsTitle: "المشاهدات المحفوظة",
+  analyticsViewsHint: "مجموعات المرشِّحات المسماة الخاصة بكم على هذا السطح — التطبيق يكتفي بكتابة الرابط، واللوحات تبقى كما هي.",
+  analyticsViewsEmpty: "لا مشاهدات محفوظة على هذا السطح بعد.",
+  analyticsViewsOwnBadge: "لكم",
+  analyticsViewsSharedBadge: "مشارَكة",
+  analyticsViewsApply: "تطبيق",
+  analyticsViewsShareToggle: "مشاركة مع الفريق",
+  analyticsViewsUnshare: "إلغاء المشاركة",
+  analyticsViewsDelete: "حذف",
+  analyticsViewsNameLabel: "اسم المشاهدة",
+  analyticsViewsNamePlaceholder: "اسم ذو معنى للمشاهدة",
+  analyticsViewsSave: "حفظ المشاهدة",
+  analyticsViewsSaving: "جارٍ الحفظ…",
+  analyticsViewsSaved: "تم حفظ المشاهدة",
+  analyticsViewsDeleted: "تم حذف المشاهدة",
+  analyticsViewsSharedOn: "تمت مشاركة المشاهدة",
+  analyticsViewsSharedOff: "تم إلغاء مشاركة المشاهدة",
+  analyticsViewsErrNameExists: "مشاهدة بهذا الاسم موجودة على هذا السطح.",
+  analyticsViewsRunTitle: "نتيجة التطبيق",
+  analyticsViewsLimitLabel: "الحد الأقصى للصفوف",
+  analyticsViewsFiltersLabel: "المرشِّحات",
+  analyticsViewsSaveFormTitle: "حفظ مشاهدة جديدة",
+  navAnalytics: "التحليلات",
   channelsTitle: "قنوات المتاجر",
   channelsSubtitle: "اتصالات المتاجر عبر OAuth — سلة وزد وShopify وWooCommerce، مع حالة الاتصال الحقيقية كما تُسجَّل من آخر نداء.",
   channelsColConnectionNo: "الرقم",
@@ -27743,6 +27962,115 @@ const en: Dictionary = {
   analyticsShareCopy: "Copy",
   analyticsShareCopiedToast: "Copied to the clipboard",
   analyticsShareErrNotFound: "The requested definition was not found.",
+  // -- PHASE-057 (W-127 — T-12): the schedules + the alerts + the
+  // shares-register boards + the saved views.
+  analyticsSchedulesTitle: "Schedules & delivery",
+  analyticsSchedulesSubtitle: "The scheduled report-delivery register — the cron axis, the email/WhatsApp dispatch through the 041 channels (the F-7 closure).",
+  analyticsSchedulesColNo: "Schedule no.",
+  analyticsSchedulesColName: "Name",
+  analyticsSchedulesColDefinition: "Report",
+  analyticsSchedulesColCron: "Cron",
+  analyticsSchedulesColChannels: "Channels",
+  analyticsSchedulesColFormat: "Format",
+  analyticsSchedulesColActive: "State",
+  analyticsSchedulesColLastRun: "Last run",
+  analyticsSchedulesColNextRun: "Next run",
+  analyticsSchedulesActive: "Active",
+  analyticsSchedulesPausedBadge: "Paused",
+  analyticsSchedulesLastOk: "OK",
+  analyticsSchedulesLastFailed: "Failed",
+  analyticsSchedulesLastSkipped: "Skipped",
+  analyticsSchedulesToggle: "Pause/resume",
+  analyticsSchedulesFireAction: "Fire now",
+  analyticsSchedulesDeleteAction: "Delete",
+  analyticsSchedulesPaused: "Schedule paused",
+  analyticsSchedulesResumed: "Schedule resumed",
+  analyticsSchedulesFired: "Schedule fired",
+  analyticsSchedulesDeleted: "Schedule deleted",
+  analyticsSchedulesFireTitle: "The fire result",
+  analyticsSchedulesFireOk: "The run succeeded — the artifact was produced and dispatched through the channels.",
+  analyticsSchedulesFireFailed: "The run failed — see the error evidence.",
+  analyticsSchedulesDeliveryTitle: "The delivery evidence",
+  analyticsSchedulesDeliveryBody: "Message body",
+  analyticsSchedulesDeleteTitle: "Delete the schedule",
+  analyticsSchedulesDeleteBody: "This schedule is permanently removed from the register. Continue?",
+  analyticsSchedulesDeleteConfirm: "Delete the schedule",
+  analyticsSchedulesEmptyTitle: "No schedules yet",
+  analyticsSchedulesEmptyDescription: "Create a schedule through the API to deliver reports periodically by email and WhatsApp.",
+  analyticsAlertsTitle: "Report alerts",
+  analyticsAlertsSubtitle: "The threshold-conditions register over the governed datasets' measures — with the dedupe windows and the firing evidence.",
+  analyticsAlertsColNo: "Alert no.",
+  analyticsAlertsColName: "Name",
+  analyticsAlertsColCondition: "Condition",
+  analyticsAlertsColChannels: "Channels",
+  analyticsAlertsColDedupe: "Dedupe",
+  analyticsAlertsColActive: "State",
+  analyticsAlertsColLastFired: "Last fired",
+  analyticsAlertsColCreatedAt: "Created at",
+  analyticsAlertsDedupeWindow: "Dedupe window (min):",
+  analyticsAlertsOperatorGt: "greater than",
+  analyticsAlertsOperatorGte: "at least",
+  analyticsAlertsOperatorLt: "less than",
+  analyticsAlertsOperatorLte: "at most",
+  analyticsAlertsActive: "Active",
+  analyticsAlertsPausedBadge: "Paused",
+  analyticsAlertsToggle: "Pause/resume",
+  analyticsAlertsEvaluateAction: "Evaluate now",
+  analyticsAlertsDeleteAction: "Delete",
+  analyticsAlertsPaused: "Alert paused",
+  analyticsAlertsResumed: "Alert resumed",
+  analyticsAlertsDeleted: "Alert deleted",
+  analyticsAlertsEvalTitle: "The evaluation outcome",
+  analyticsAlertsEvalOk: "No breach — the value is within the threshold.",
+  analyticsAlertsEvalFired: "The alert fired — the inbox entry is recorded and the notifications dispatched.",
+  analyticsAlertsEvalDeduped: "A breach inside the dedupe window — no repeat notification.",
+  analyticsAlertsDeleteTitle: "Delete the alert",
+  analyticsAlertsDeleteBody: "This alert is permanently removed from the register. Continue?",
+  analyticsAlertsDeleteConfirm: "Delete the alert",
+  analyticsAlertsEmptyTitle: "No alerts yet",
+  analyticsAlertsEmptyDescription: "Create an alert through the API to watch a measure's threshold.",
+  analyticsSharesTitle: "The shares register",
+  analyticsSharesSubtitle: "The scoped, expiring, read-only report share tokens — the revoke is the honest terminal (no delete in the register).",
+  analyticsSharesColNo: "Share no.",
+  analyticsSharesColDefinition: "Report",
+  analyticsSharesColLocale: "Locale",
+  analyticsSharesColState: "State",
+  analyticsSharesColExpires: "Expires",
+  analyticsSharesColRevoked: "Revoked at",
+  analyticsSharesColCreatedAt: "Created at",
+  analyticsSharesStateActive: "Active",
+  analyticsSharesStateRevoked: "Revoked",
+  analyticsSharesStateExpired: "Expired",
+  analyticsSharesRevokeAction: "Revoke",
+  analyticsSharesRevoked: "Share revoked",
+  analyticsSharesRevokeTitle: "Revoke the share",
+  analyticsSharesRevokeBody: "The token stops resolving immediately (the honest terminal — never a delete). Continue?",
+  analyticsSharesRevokeConfirm: "Revoke the share",
+  analyticsSharesEmptyTitle: "No shares yet",
+  analyticsSharesEmptyDescription: "Issue a share token from the report builder board to see it here.",
+  analyticsViewsTitle: "Saved views",
+  analyticsViewsHint: "Your named filter sets on this surface — applying only writes the URL; the boards stay verbatim.",
+  analyticsViewsEmpty: "No saved views on this surface yet.",
+  analyticsViewsOwnBadge: "Yours",
+  analyticsViewsSharedBadge: "Shared",
+  analyticsViewsApply: "Apply",
+  analyticsViewsShareToggle: "Share with the team",
+  analyticsViewsUnshare: "Unshare",
+  analyticsViewsDelete: "Delete",
+  analyticsViewsNameLabel: "View name",
+  analyticsViewsNamePlaceholder: "A meaningful view name",
+  analyticsViewsSave: "Save the view",
+  analyticsViewsSaving: "Saving…",
+  analyticsViewsSaved: "View saved",
+  analyticsViewsDeleted: "View deleted",
+  analyticsViewsSharedOn: "View shared",
+  analyticsViewsSharedOff: "View unshared",
+  analyticsViewsErrNameExists: "A view with this name already exists on this surface.",
+  analyticsViewsRunTitle: "The applied view's result",
+  analyticsViewsLimitLabel: "Row limit",
+  analyticsViewsFiltersLabel: "Filters",
+  analyticsViewsSaveFormTitle: "Save a new view",
+  navAnalytics: "Analytics",
   channelsTitle: "Store channels",
   channelsSubtitle: "Store connections over OAuth — Salla, Zid, Shopify, and WooCommerce, with the honest health state as recorded by the last call.",
   channelsColConnectionNo: "Number",

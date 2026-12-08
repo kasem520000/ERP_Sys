@@ -598,6 +598,19 @@ import {
 // plane; the sealed-token law's own floor at the HTTP seam).
 import { ShareNotFoundError } from "../../modules/analytics/application/share-service";
 
+// PHASE-057 (W-127 — T-12): the saved views' typed family — the not-found
+// (404: an unknown view and another user's PRIVATE view render IDENTICALLY
+// — an invisible row is a nonexistent row, no existence oracle), the
+// ownership floor (403: a shared view of another user is visible in the
+// register but never modifiable or deletable), and the duplicate-name
+// lifecycle conflict (409: the register's own 4-column unique — the honest
+// refusal, never a silent overwrite).
+import {
+  ViewNameExistsError,
+  ViewNotFoundError,
+  ViewNotOwnedError,
+} from "../../modules/analytics/application/view-service";
+
 // PHASE-045 (T-04 — the hr core): the attendance not-found (404; A7
 // parity) + THE DATED T-03 REPAIR (2026-11-15): the T-03 hr error family
 // landed without its filter rows, so ShiftNotFoundError and the hr
@@ -1951,6 +1964,18 @@ function domainStatus(error: DomainError): number {
   // IDENTICALLY — no existence oracle on the public resolve plane).
   if (error instanceof ShareNotFoundError) {
     return HttpStatus.NOT_FOUND;
+  }
+  // PHASE-057 (W-127 — T-12): the saved views' typed family — the not-found
+  // (404: unknown == private-of-another, no existence oracle) + the
+  // ownership floor (403) + the duplicate-name conflict (409).
+  if (error instanceof ViewNotFoundError) {
+    return HttpStatus.NOT_FOUND;
+  }
+  if (error instanceof ViewNotOwnedError) {
+    return HttpStatus.FORBIDDEN;
+  }
+  if (error instanceof ViewNameExistsError) {
+    return HttpStatus.CONFLICT;
   }
   return HttpStatus.UNPROCESSABLE_ENTITY;
 }

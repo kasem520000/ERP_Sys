@@ -363,15 +363,13 @@ const FALLBACK_CRUMBS: Record<string, { group?: keyof Dictionary; label: keyof D
   "billing/payment-webhooks": { group: "navTreasury", label: "paymentEventsTitle" },
   "integrations/channels": { group: "navSettings", label: "channelsTitle" },
   "integrations/carriers": { group: "navSettings", label: "carriersTitle" },
-  // -- PHASE-057 (W-122 — T-07): the BI & Analytics boards ride the
-  // fallback-crumbs mechanism until the W-127 NAV wave (the analytics NAV
-  // group + NAV_ITEMS 151 → 156 land there — the PHASE-020 sync-screens
-  // precedent: crumbs only; the sidebar stays registry-driven).
-  "analytics/builder": { group: "navReports", label: "analyticsBuilderTitle" },
-  "analytics/dashboards": { group: "navReports", label: "analyticsDashboardsTitle" },
-  // PHASE-057 (W-125 — T-10): the comparison surface rides the same
-  // fallback-crumbs mechanism (the W-127 NAV wave carries the sidebar).
-  "analytics/compare": { group: "navReports", label: "analyticsCompareTitle" },
+  // -- PHASE-057 (W-127 — T-12, D-19): the analytics NAV group landed —
+  // the builder/dashboards/compare/schedules/alerts routes are
+  // registry-driven now (NAV_ITEMS 151 → 156; their crumbs resolve through
+  // the registry). The shares register stays a CRUMBS-ONLY board (the
+  // five-row NAV law — reachable from the builder board's share dialog
+  // and the direct URL; the PHASE-020 sync-screens precedent).
+  "analytics/shares": { group: "navAnalytics", label: "analyticsSharesTitle" },
 };
 
 /**

@@ -14,10 +14,11 @@ import { AppShell } from "../../../../components/app-shell";
 import { AuditFilterForm } from "../../../../components/audit-filter-form";
 import { InfoNotice } from "../../../../components/notices";
 import { PlatformAuditTable } from "../../../../components/platform-audit-table";
+import { SavedViewsPanel } from "../../../../components/saved-views-panel";
 import { RetryButton } from "../../../../components/retry-button";
 import { LinkButton } from "../../../../components/link-button";
 import { getDictionary, isLocale, type Locale } from "../../../../i18n/dictionaries";
-import type { PlatformAuditEvent } from "../../../../lib/api-types";
+import type { CurrentSession, PlatformAuditEvent } from "../../../../lib/api-types";
 import { localizedApiError } from "../../../../lib/messages";
 import { fetchApi, requireSessionToken } from "../../../../lib/server-api";
 
@@ -59,8 +60,14 @@ export default async function PlatformAuditPage({
     search.set("cursor", cursor);
   }
 
-  const events = await fetchApi<readonly PlatformAuditEvent[]>(`platform/audit/events?${search.toString()}`);
-  if (!events.ok && events.status === 401) {
+  const [events, session] = await Promise.all([
+    fetchApi<readonly PlatformAuditEvent[]>(`platform/audit/events?${search.toString()}`),
+    fetchApi<CurrentSession>("identity/sessions/current"),
+  ]);
+  if (
+    (!events.ok && events.status === 401) ||
+    (!session.ok && session.status === 401)
+  ) {
     redirect(`/${locale}/login`);
   }
 
@@ -93,6 +100,19 @@ export default async function PlatformAuditPage({
 
     content = (
       <div className="flex flex-col gap-4">
+        {/* PHASE-057 (W-127 — T-12; D-10): the saved views on the
+            platform audit surface — the named URL-filter sets (the view
+            only writes the URL; the filter form + the table + the cursor
+            pagination stay verbatim). */}
+        {session.ok && (
+          <SavedViewsPanel
+            locale={localeValue}
+            surfaceKey="platform.audit"
+            basePath="/platform/audit"
+            currentParams={Object.fromEntries(search.entries())}
+            session={session.data}
+          />
+        )}
         <AuditFilterForm locale={localeValue} initial={{ platformOnly, tenantId, action }} />
         <PlatformAuditTable locale={localeValue} rows={events.data} />
         {nextCursor !== undefined && (

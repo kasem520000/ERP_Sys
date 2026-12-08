@@ -7941,6 +7941,20 @@ export const SESSION_ROUTES: readonly { method: string; path: string }[] = [
   // the controller on `workflow.tasks` (D-04).
   { method: "GET", path: "/api/v1/workflow/tasks" },
   { method: "POST", path: "/api/v1/workflow/tasks/:id/complete" },
+  // PHASE-057 (W-127 — T-12; D-10): the saved views' self plane — the
+  // per-user named URL-filter sets on list surfaces and builder reports
+  // (private by default, explicitly shareable). Every authenticated user
+  // manages their own rows (the notifications self-plane pattern — the
+  // matrix carries no permission key for self resources); the per-user
+  // isolation is the seam's own WHERE (own rows + explicitly shared rows
+  // only) and the surfaces the views navigate enforce their own gates —
+  // THE VIEW ONLY WRITES THE URL, NEVER THE BOARD. Feature-gated at the
+  // controller on `analytics.self_service` (the workflow/tasks
+  // precedent). SESSION_ROUTES 31 → 35.
+  { method: "POST", path: "/api/v1/analytics/views" },
+  { method: "GET", path: "/api/v1/analytics/views" },
+  { method: "PATCH", path: "/api/v1/analytics/views/:id" },
+  { method: "DELETE", path: "/api/v1/analytics/views/:id" },
 ];
 
 /**

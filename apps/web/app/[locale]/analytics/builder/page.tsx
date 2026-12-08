@@ -78,6 +78,7 @@ export default async function AnalyticsBuilderPage({
         loadError={reports.ok ? null : localizedApiError(d, reports.error, reports.retryAfterSeconds)}
         canManage={permissions.includes("analytics.report_builder")}
         canShare={permissions.includes("analytics.shares")}
+        session={session.ok ? session.data : { user: { id: "", email: "", fullName: "", locale: "ar" }, activeTenantId: null, memberships: [], permissions: [] }}
       />
     );
   }

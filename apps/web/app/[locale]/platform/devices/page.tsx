@@ -11,11 +11,13 @@ import { ErrorState } from "../../../../components/client-ui";
 
 import { AppShell } from "../../../../components/app-shell";
 import { DevicesFilterForm } from "../../../../components/devices-filter-form";
+import { SavedViewsPanel } from "../../../../components/saved-views-panel";
 import { DevicesTable, type DeviceRow } from "../../../../components/devices-table";
 import { InfoNotice } from "../../../../components/notices";
 import { RetryButton } from "../../../../components/retry-button";
 import { getDictionary, isLocale, type Locale } from "../../../../i18n/dictionaries";
 import { localizedApiError } from "../../../../lib/messages";
+import type { CurrentSession } from "../../../../lib/api-types";
 import { fetchApi, requireSessionToken } from "../../../../lib/server-api";
 
 export default async function PlatformDevicesPage({
@@ -38,8 +40,14 @@ export default async function PlatformDevicesPage({
   const classFilter = typeof query.class === "string" ? query.class : "";
   const statusFilter = typeof query.status === "string" ? query.status : "";
 
-  const devices = await fetchApi<readonly DeviceRow[]>("devices");
-  if (!devices.ok && devices.status === 401) {
+  const [devices, session] = await Promise.all([
+    fetchApi<readonly DeviceRow[]>("devices"),
+    fetchApi<CurrentSession>("identity/sessions/current"),
+  ]);
+  if (
+    (!devices.ok && devices.status === 401) ||
+    (!session.ok && session.status === 401)
+  ) {
     redirect(`/${locale}/login`);
   }
 
@@ -68,6 +76,21 @@ export default async function PlatformDevicesPage({
         <p lang={localeValue} className="max-w-3xl text-sm text-gray-600">
           {d.syncDevicesSubtitle}
         </p>
+        {/* PHASE-057 (W-127 — T-12; D-10): the saved views on the
+            devices surface — the named URL-filter sets (the view only
+            writes the URL; the filter form + the table stay verbatim). */}
+        {session.ok && (
+          <SavedViewsPanel
+            locale={localeValue}
+            surfaceKey="platform.devices"
+            basePath="/platform/devices"
+            currentParams={{
+              ...(classFilter !== "" ? { class: classFilter } : {}),
+              ...(statusFilter !== "" ? { status: statusFilter } : {}),
+            }}
+            session={session.data}
+          />
+        )}
         <DevicesFilterForm locale={localeValue} initialClass={classFilter} initialStatus={statusFilter} />
         <DevicesTable locale={localeValue} rows={rows} />
       </div>

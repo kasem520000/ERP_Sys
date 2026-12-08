@@ -20,6 +20,7 @@ import { DashboardService } from "../../modules/analytics/application/dashboard-
 import { ComparisonService } from "../../modules/analytics/application/comparison-service";
 import { ReportExportService } from "../../modules/analytics/application/report-export-service";
 import { ShareService } from "../../modules/analytics/application/share-service";
+import { ViewService } from "../../modules/analytics/application/view-service";
 import { TemplateService } from "../../modules/communication/application/template-service";
 import { OutboxService } from "../../modules/communication/application/outbox/outbox-service";
 import { ProviderConfigService } from "../../modules/communication/application/provider-config.service";
@@ -291,4 +292,16 @@ export function buildShareServices(): {
     exports: new ReportExportService(builder, files),
     builder,
   };
+}
+
+/**
+ * PHASE-057 (W-127 — T-12): the saved-views service over the SAME app-role
+ * wiring the module rides — the SAME builder executor (the closed-catalog
+ * law at the builder:<definition id> seam — a view never pins a dead
+ * report); NO numbering (the register's own key is the 4-column unique).
+ */
+export function buildViewService(): { views: ViewService; builder: BuilderService } {
+  const numbering = buildNumbering();
+  const builder = new BuilderService(numbering);
+  return { views: new ViewService(builder), builder };
 }
