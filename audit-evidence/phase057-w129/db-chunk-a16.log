@@ -1,0 +1,126 @@
+
+> @erp/api@0.1.0 test:db /home/z/ERP_Sys_work/apps/api
+> vitest run --config vitest.db.config.ts src/__db__/sync/wms-tasks.spec.ts src/__db__/tax/certificates.spec.ts src/__db__/tax/eta-submission.db.spec.ts src/__db__/tax/fake-authority.spec.ts src/__db__/tax/intangibles-eps.db.spec.ts src/__db__/tax/pack-ae.spec.ts src/__db__/tax/pack-bh.spec.ts src/__db__/tax/pack-eg.spec.ts src/__db__/tax/pack-iq.spec.ts src/__db__/tax/pack-jo.spec.ts src/__db__/tax/pack-kw.spec.ts src/__db__/tax/pack-om.spec.ts src/__db__/tax/pack-qa.spec.ts src/__db__/tax/pack-sa.spec.ts src/__db__/tax/pack-ye.spec.ts src/__db__/tax/saft-export.db.spec.ts src/__db__/tax/spoof.spec.ts src/__db__/tax/submissions-registry.spec.ts src/__db__/tax/tax-declaration.db.spec.ts src/__db__/tax/tax-goldens.db.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys_work/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... 
+ok
+
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys_work/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-08 06:20:46.920 UTC [24357] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-08 06:20:46.920 UTC [24357] LOG:  listening on IPv6 address "::1", port 43367
+2026-12-08 06:20:46.920 UTC [24357] LOG:  listening on IPv4 address "127.0.0.1", port 43367
+
+2026-12-08 06:20:46.921 UTC [24357] LOG:  listening on Unix socket "/tmp/.s.PGSQL.43367"
+
+2026-12-08 06:20:46.922 UTC [24360] LOG:  database system was shut down at 2026-12-08 06:20:46 UTC
+
+2026-12-08 06:20:46.924 UTC [24357] LOG:  database system is ready to accept connections
+
+ ✓ src/__db__/tax/tax-goldens.db.spec.ts (5 tests) 658ms
+2026-12-08 06:20:56.885 UTC [24447] ERROR:  new row for relation "asset_categories" violates check constraint "ck_asset_categories_indefinite_class"
+2026-12-08 06:20:56.885 UTC [24447] DETAIL:  Failing row contains (67c8af84-58a7-414f-851e-24bd8e3f3260, 75757575-7575-4575-8575-757575757575, 2026-12-08 06:20:56.884465+00, 2026-12-08 06:20:56.884465+00, 1, null, W74-DB-CHECK, db check, فحص, 12, STRAIGHT_LINE, FIXED_ASSET, ACCUM_DEPRECIATION, DEPRECIATION_EXPENSE, t, null, null, TANGIBLE, t).
+2026-12-08 06:20:56.885 UTC [24447] STATEMENT:  INSERT INTO asset_categories (id, tenant_id, code, name, name_ar,
+	           useful_life_months_default, depreciation_method_default, asset_purpose_key,
+	           accum_depreciation_purpose_key, expense_purpose_key, asset_class, indefinite_life)
+	         VALUES (gen_random_uuid(), $1, 'W74-DB-CHECK', 'db check', 'فحص', 12, 'STRAIGHT_LINE',
+	           'FIXED_ASSET', 'ACCUM_DEPRECIATION', 'DEPRECIATION_EXPENSE', 'TANGIBLE', true)
+
+ ✓ src/__db__/tax/intangibles-eps.db.spec.ts (9 tests) 330ms
+2026-12-08 06:20:57.815 UTC [24450] ERROR:  duplicate key value violates unique constraint "uq_eta_submissions_tenant_no"
+2026-12-08 06:20:57.815 UTC [24450] STATEMENT:  
+	        INSERT INTO eta_submissions (id, tenant_id, created_by, submission_no, source_type,
+	          source_id, invoice_no, document_digest, document_artifact_uri, status,
+	          response_bag, retry_of_submission_id)
+	        VALUES ($1, erp.current_tenant_id(), $2, $3,
+	          $4, $5, $6,
+	          $7, $8, 'SUBMITTED', '{}'::jsonb,
+	          $9)
+	      
+
+ ✓ src/__db__/tax/eta-submission.db.spec.ts (6 tests) 765ms
+ ✓ src/__db__/tax/saft-export.db.spec.ts (5 tests) 306ms
+ ✓ src/__db__/sync/wms-tasks.spec.ts (5 tests) 305ms
+ ✓ src/__db__/tax/tax-declaration.db.spec.ts (5 tests) 278ms
+ ✓ src/__db__/tax/submissions-registry.spec.ts (13 tests) 181ms
+ ✓ src/__db__/tax/fake-authority.spec.ts (6 tests) 209ms
+ ✓ src/__db__/tax/certificates.spec.ts (9 tests) 131ms
+ ✓ src/__db__/tax/spoof.spec.ts (5 tests) 146ms
+ ✓ src/__db__/tax/pack-bh.spec.ts (10 tests) 291ms
+ ✓ src/__db__/tax/pack-jo.spec.ts (10 tests) 267ms
+ ✓ src/__db__/tax/pack-eg.spec.ts (10 tests) 251ms
+ ✓ src/__db__/tax/pack-om.spec.ts (10 tests) 243ms
+ ✓ src/__db__/tax/pack-sa.spec.ts (10 tests) 133ms
+ ✓ src/__db__/tax/pack-ae.spec.ts (10 tests) 127ms
+ ✓ src/__db__/tax/pack-qa.spec.ts (3 tests) 171ms
+ ✓ src/__db__/tax/pack-iq.spec.ts (3 tests) 131ms
+ ✓ src/__db__/tax/pack-kw.spec.ts (3 tests) 140ms
+ ✓ src/__db__/tax/pack-ye.spec.ts (3 tests) 186ms
+
+ Test Files  20 passed (20)
+      Tests  140 passed (140)
+   Start at  06:20:45
+   Duration  16.35s (transform 3.25s, setup 0ms, collect 5.53s, tests 5.25s, environment 0ms, prepare 56ms)
+
+2026-12-08 06:21:02.251 UTC [24357] LOG:  received fast shutdown request
+2026-12-08 06:21:02.251 UTC [24357] LOG:  aborting any active transactions
+2026-12-08 06:21:02.251 UTC [24477] FATAL:  terminating connection due to administrator command
+2026-12-08 06:21:02.253 UTC [24357] LOG:  background worker "logical replication launcher" (PID 24363) exited with exit code 1
+2026-12-08 06:21:02.254 UTC [24476] FATAL:  terminating connection due to administrator command
+
+2026-12-08 06:21:02.260 UTC [24358] LOG:  shutting down
+2026-12-08 06:21:02.260 UTC [24358] LOG:  checkpoint starting: shutdown immediate
+
+(node:24416) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:24416) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-12-08 06:21:02.292 UTC [24358] LOG:  checkpoint complete: wrote 4136 buffers (25.2%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.021 s, sync=0.011 s, total=0.032 s; sync files=3430, longest=0.001 s, average=0.001 s; distance=36710 kB, estimate=36710 kB; lsn=0/38B80F0, redo lsn=0/38B80F0
+
+2026-12-08 06:21:02.302 UTC [24357] LOG:  database system is shut down
+
+EXIT=0

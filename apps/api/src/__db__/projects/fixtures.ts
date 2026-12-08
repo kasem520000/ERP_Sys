@@ -272,10 +272,21 @@ export async function setupProjectsFixture(): Promise<ProjectsFixture> {
         })
       ).id;
 
-    // FY2026 with 12 OPEN REGULAR periods.
+    // FY2026 with 12 OPEN REGULAR periods. W-129 full-sweep catch: the
+    // quality suite's posting world rides the SAME tenant id and creates
+    // FY2026-QL over the SAME window — the 057 chunk boundaries put the
+    // two worlds in ONE process for the first time and the name-keyed
+    // lookup missed the window-identical year (FiscalYearOverlapError).
+    // The repair is window-aware reuse (both fixtures, the same law): any
+    // year covering 2026 serves the posting substrate — the specs never
+    // pin the year's NAME, only its OPEN REGULAR periods.
     const existingYear = await accounting.findFiscalYearByName("FY2026");
+    const coveringYear = (await accounting.listFiscalYears()).find(
+      (y) => y.startDate <= "2026-12-31" && y.endDate >= "2026-01-01",
+    );
     fiscalYearId =
       existingYear?.id ??
+      coveringYear?.id ??
       (await periods.createYear(PJW_ACTOR, { name: "FY2026", startDate: "2026-01-01", endDate: "2026-12-31" })).id;
     for (const period of await accounting.listPeriods(fiscalYearId)) {
       if (period.kind === "REGULAR") periodIds[period.name] = period.id;

@@ -514,7 +514,16 @@ describe("PHASE-052 W-47 — the deep links + the tasks lane + the rules alerts"
   it("(e) THE TAMPER REFUSAL — a forged signature takes the typed input class (no partial parse, no lenient field)", async () => {
     const w = await seedArmWorld("E", 4);
     const token = captured.find((c) => c.stepInstanceId === w.stepInstanceId)!.approveToken;
-    const flipped = `${token.slice(0, -2)}${token.slice(-1)}${token.slice(-2, -1)}`;
+    // W-129 full-sweep catch: the old last-two-character SWAP is a no-op
+    // whenever the signature's last two characters collide (1/16 for
+    // base64url — the token then verifies as the ORIGINAL and the arm
+    // flakes, first caught by this sweep's chunk-b1 run). The tamper is
+    // now a GUARANTEED mutation: the final character becomes a
+    // character it definitively is not — the forged-signature intent
+    // unchanged, the no-op path impossible.
+    const flipped = token.endsWith("A")
+      ? `${token.slice(0, -1)}B`
+      : `${token.slice(0, -1)}A`;
     try {
       await withTenant(TENANT_WFX, () =>
         deepLinks.actThroughToken({ token: flipped, actorId: w.approverId, comment: null }),

@@ -1,0 +1,178 @@
+
+> erp-platform@0.1.0 check:capabilities-matrix /home/z/ERP_Sys_work
+> tsx scripts/check-capabilities-matrix.ts
+
+== offline capabilities cross-check: OFFLINE_CAPABILITIES_MATRIX §2 (44 rows, ✓ 11) × SYNC_CAPABILITY_FIXTURE (42 rows: implemented 42, deferred-annotations 0) ==
+#   operation                                                 row status        pos-terminal     desktop          android-field    android-personal 
+#1  POS sale (cash/card at counter)                           PASS              PASS(016)        —                —                —                
+#2  POS return/refund against receipt                         PASS              PASS(016)        —                —                —                
+#3  Cashier shift open/close (float, count)                   PASS              PASS(016)        —                —                —                
+#4  Items / barcodes / prices lookup                          PASS              PASS(016)        PASS(021)        PASS(022)        —                
+#5  Price list view                                           PASS              PASS(016)        PASS(021)        PASS(022)        —                
+#6  Sales invoice draft (back office)                         PASS              —                PASS(020)        PASS(022)        —                
+#7  Quotation draft                                           PASS              —                PASS(021)        PASS(022)        —                
+#8  Receipt — POS cash collection                             PASS              PASS(016)        —                —                —                
+#9  Receipt — field collection (van route)                    PASS              —                —                PASS(022)        —                
+#10 Delivery note                                             PASS              —                PASS(021)        —                —                
+#11 Stock count entry (lines as counted)                      PASS              DEFERRED(022)    PASS(021)        PASS(022)        —                
+#12 Van load / unload confirmation                            PASS              —                —                PASS(022)        —                
+#13 Customer statement view                                   PASS              —                DEFERRED(022)    PASS(022)        PASS(022)        
+#14 Invoice view (issued, own documents)                      PASS              —                DEFERRED(022)    PASS(022)        PASS(022)        
+#15 Journal entry (manual)                                    n/a (online-only) —                online-only      —                —                
+#16 Approval (any document)                                   n/a (online-only) —                online-only      online-only      —                
+#17 Posting (finalization)                                    n/a (online-only) —                online-only      —                —                
+#18 Period close / open / lock                                n/a (online-only) —                online-only      —                —                
+#19 Tax submission (e-invoice clearance/reporting, VAT return)n/a (online-only) —                online-only      —                —                
+#20 Admin actions (users, roles, plans, entitlements)         n/a (online-only) —                online-only      —                —                
+#21 Partner edit — contact fields (phone, email, address)     PASS              —                PASS(020)        PASS(022)        —                
+#22 Partner edit — constrained fields (credit limit, terms, s…n/a (online-only) —                online-only      —                —                
+#23 Partner create (new walk-in / route customer)             PASS              PASS(016)        PASS(021)        PASS(022)        —                
+#24 Item edit / create                                        n/a (online-only) —                online-only      —                —                
+#25 Expense entry (field/back office)                         PASS              —                PASS(021)        PASS(022)        —                
+#26 Stock transfer draft                                      PASS              —                PASS(021)        —                —                
+#27 Credit note (van return from customer)                    PASS              —                —                PASS(022)        —                
+#28 Personal-account online payment                           n/a (online-only) —                —                —                online-only      
+#29 Notifications / message read state                        PASS              —                —                —                PASS(022)        
+#30 Reports / financial statements                            n/a (online-only) —                online-only      online-only      —                
+#31 POS on-account (credit) sale to known customer            PASS              PASS(016)        —                —                —                
+#32 Reprint of an already-POSTED receipt/invoice              PASS              PASS(016)        PASS(021)        —                —                
+#33 Master-data search (items, partners)                      PASS              PASS(016)        PASS(021)        PASS(022)        —                
+#34 Cash transfer / drawer drop                               PASS              —                PASS(021)        —                —                
+#35 Serial/IMEI or batch capture on sale line (where tracked) PASS              PASS(016)        —                PASS(022)        —                
+#36 Tenant settings / numbering policy / CoA changes          n/a (online-only) —                online-only      —                —                
+#37 Budget & variance view                                    DEFERRED(028)     —                DEFERRED(028)    —                —                
+#38 Budget create / approve / activate                        n/a (online-only) —                online-only      —                —                
+#39 Fixed assets (register, depreciation runs, revaluation, d…n/a (online-only) —                online-only      —                —                
+#40 Cheques & notes (create, endorse, deposit, dishonor, disc…n/a (online-only) —                online-only      —                —                
+#41 Installment plan schedule view                            DEFERRED(027)     —                DEFERRED(027)    DEFERRED(027)    —                
+#42 Installment collection (receipt against an installment li…DEFERRED(027)     —                DEFERRED(027)    DEFERRED(027)    —                
+#43 Payroll (employees, structures, runs, loans, EOS)         n/a (online-only) —                online-only      —                —                
+#44 Consolidation (groups, eliminations, runs, consolidated s…n/a (online-only) —                online-only      —                —                
+rows: PASS 25 · DEFERRED 3 · n/a 16 — cells: PASS 42 · DEFERRED 8 (annotated 0 + matrix-derived 8) · online-only 18 · — 108
+capabilities matrix and fixture agree: every implemented claim carries a gate, every ✓ row has a fixture row, every deferral is annotated.
+EXIT=0
+
+> erp-platform@0.1.0 check:desktop-shell /home/z/ERP_Sys_work
+> tsx scripts/check-desktop-shell.ts
+
+check:desktop-shell — PHASE-021 T1/T12 structural gate (source-only shell; CI compiles)
+
+== 1. src-tauri/tauri.conf.json invariants
+  ✓ identifier is "com.erp.desktop"
+  ✓ productName is "ERP Desktop"
+  ✓ frontendDist resolves to apps/web/out-desktop (from src-tauri: "../../web/out-desktop")
+  ✓ bundle targets include nsis + msi
+  ✓ bundle.createUpdaterArtifacts enabled (updater .sig artifacts)
+  ✓ updater endpoints carry the {{target}}/{{current_version}} channel template
+  ✓ updater pubkey present (CI injects the real key — placeholder <set-by-CI> documented)
+
+== 2. DesktopBridge contract ↔ Rust command parity
+  ✓ contract member groups parsed: sync(2), keychain(3), sql(2), http(1), updater(2), system(2), print(2), connectivity(2) — 16 members
+  ✓ Rust #[tauri::command] fns: 15
+  ✓ generate_handler! registrations: 15
+  ✓ sync.syncNow → sync_sync_now (#[tauri::command] + registered)
+  ✓ sync.pushNow → sync_push_now (#[tauri::command] + registered)
+  ✓ keychain.get → keychain_get (#[tauri::command] + registered)
+  ✓ keychain.set → keychain_set (#[tauri::command] + registered)
+  ✓ keychain.delete → keychain_delete (#[tauri::command] + registered)
+  ✓ sql.execute → sql_execute (#[tauri::command] + registered)
+  ✓ sql.query → sql_query (#[tauri::command] + registered)
+  ✓ http.request → http_request (#[tauri::command] + registered)
+  ✓ updater.checkNow → updater_check_now (#[tauri::command] + registered)
+  ✓ updater.install → updater_install (#[tauri::command] + registered)
+  ✓ system.webview2Version → system_webview2_version (#[tauri::command] + registered)
+  ✓ system.osInfo → system_os_info (#[tauri::command] + registered)
+  ✓ print.printRaw → print_print_raw (#[tauri::command] + registered)
+  ✓ print.printHtml → print_print_html (#[tauri::command] + registered)
+  ✓ connectivity.onChange → event "erp:connectivity" present in the Rust sources
+  ✓ connectivity.isOnline → connectivity_is_online (#[tauri::command] + registered)
+  ✓ reverse parity: all 15 registered commands map to contract members
+
+== 3. apps/web/desktop.routes.json — the shell export manifest
+  ✓ include: [offline, unlock]
+  ✓ reserved server surfaces (api, middleware) are never shadowed
+  ✓ every manifest route exists as app/[locale]/<route>/page.tsx (2/2)
+
+== 4. apps/web/out-desktop — the exported shell (skipped when not built)
+  ○ export not built (run pnpm --filter @erp/web build:desktop) — PASS with note
+
+== 5. secret scan — shell configs
+  ✓ src-tauri/tauri.conf.json: no key-looking material
+  ✓ src-tauri/Cargo.toml: no key-looking material
+  ✓ src-tauri/capabilities/default.json: no key-looking material
+
+check:desktop-shell: PASS — shell sources structurally valid
+  (honest note: the Rust crate is compiled only by .github/workflows/desktop-release.yml)
+EXIT=0
+
+> erp-platform@0.1.0 check:mobile-shell /home/z/ERP_Sys_work
+> tsx scripts/check-mobile-shell.ts
+
+check:mobile-shell — PHASE-022 T-P22-4-a structural gate (source-only native glue; EAS CI compiles)
+
+== 1. native/package.json — the expo toolchain declaration
+  ✓ all 9 toolchain packages declared: expo@~52.0.0, expo-sqlite@~15.0.0, expo-secure-store@~14.0.0, expo-local-authentication@~15.0.0, expo-notifications@~0.29.0, expo-background-fetch@~13.0.0, expo-task-manager@~12.0.0, react@18.3.1, react-native@0.76.5
+  ✓ every toolchain version matches the DR-P22-01 pin table
+  ✓ react matches the workspace exactly: 18.3.1 === 18.3.1
+  ✓ react-native consistent: native pin 0.76.5 satisfies the workspace range ^0.76.5
+  ✓ packageManager pin matches the root: pnpm@9.15.9
+
+== 2. native/App.tsx — the entry point + the planned wiring
+  ✓ registerRootComponent imported from expo and invoked
+  ✓ the app entry is native/App.tsx (package.json "main") with the library surface intact on exports["."]
+  ✓ all 8 planned drivers named in the wiring TODO (sqlite, secure-store, unlock, trust, notifications, fcm, background-scheduler, barcode-scanner)
+  ✓ wiring TODO names SCREEN_REGISTRY
+  ✓ wiring TODO names I18nManager.forceRTL
+  ✓ wiring TODO names background-fetch
+
+== 3. app.config.ts + eas.json — the EAS build surface
+  ✓ app.config.ts loads (imports nothing — the DR-P22-01 rule)
+  ✓ name is "ERP Field"
+  ✓ slug is "erp-field"
+  ✓ platforms is exactly ["android"] (android-only this phase)
+  ✓ android.package is "com.erp.field"
+  ✓ version is a non-empty string
+  ✓ jsEngine is "hermes" (the RN 0.76/Expo 52 default, pinned)
+  ✓ preview profile: internal APK distribution (the QA/device-drill channel)
+  ✓ production profile: AAB + autoIncrement + EXPO_NO_TELEMETRY=1 (no secrets inline — S-15 is CI-injected)
+  ✓ cli.version floor: >= 12.0.0
+  ✓ submit.production documented (the Play Store track placeholder)
+
+== 4. src/screens/registry.ts — completeness + no orphans
+  ✓ every registered screen exists on disk (11/11)
+  ✓ no orphans: every *Screen.tsx in the dir is registered (11/11)
+  ✓ screenEntry calls 11 === registered imports 11
+  ✓ unique registry names: 11
+  ○ registry.ts carries 60 screen-reference lines — the T-P22-3-b handoff figure (60 at wave close)
+
+== 5. src/screens/** imports — the allowed-module surface
+  ✓ CollectionScreen.tsx: 10 imports all allowed (react/react-native/relative/@erp workspace deps)
+  ✓ CountLinesScreen.tsx: 10 imports all allowed (react/react-native/relative/@erp workspace deps)
+  ✓ DashboardScreen.tsx: 8 imports all allowed (react/react-native/relative/@erp workspace deps)
+  ✓ InvoicesScreen.tsx: 8 imports all allowed (react/react-native/relative/@erp workspace deps)
+  ✓ ParkedRejectionsScreen.tsx: 8 imports all allowed (react/react-native/relative/@erp workspace deps)
+  ✓ PersonalHomeScreen.tsx: 7 imports all allowed (react/react-native/relative/@erp workspace deps)
+  ✓ ReturnsScreen.tsx: 9 imports all allowed (react/react-native/relative/@erp workspace deps)
+  ✓ RouteVisitsScreen.tsx: 7 imports all allowed (react/react-native/relative/@erp workspace deps)
+  ✓ StatementScreen.tsx: 8 imports all allowed (react/react-native/relative/@erp workspace deps)
+  ✓ VanLoadUnloadScreen.tsx: 9 imports all allowed (react/react-native/relative/@erp workspace deps)
+  ✓ VanSaleCaptureScreen.tsx: 10 imports all allowed (react/react-native/relative/@erp workspace deps)
+  ✓ chrome.tsx: 7 imports all allowed (react/react-native/relative/@erp workspace deps)
+  ✓ index.ts: 12 imports all allowed (react/react-native/relative/@erp workspace deps)
+  ✓ registry.ts: 15 imports all allowed (react/react-native/relative/@erp workspace deps)
+  ✓ screens-props.ts: 11 imports all allowed (react/react-native/relative/@erp workspace deps)
+  ○ 15 screen-area files checked, 139 import statements validated
+
+== 6. the workspace boundary — native/ is never installed
+  ✓ pnpm-workspace.yaml carries the explicit "!apps/mobile/native" negation
+  ✓ pnpm-lock.yaml: no apps/mobile/native importer (the native dir never enters the lockfile)
+  ✓ @erp/mobile declares no expo dependency (the toolchain lives only in native/package.json)
+
+== 7. DR-P22-02/11 spot-checks — screens (tokens + logical props)
+  ✓ no raw hex-color literals in the screens dir (tokens only — DR-P22-02)
+  ✓ no physical-direction style props (logical props only — the DR-P22-03 mirror)
+  ○ a11y labels + ≥44px targets: enforced by the render suites (screens-cpr/screens tests) + ESLint DR-P22-03 — listed for the record, never skipped
+
+check:mobile-shell: PASS — mobile shell + screen surface structurally valid
+  (honest note: the expo toolchain is compiled only by .github/workflows/mobile-release.yml)
+EXIT=0

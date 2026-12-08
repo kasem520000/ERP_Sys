@@ -244,11 +244,24 @@ export async function ensureQualityPostingWorld(): Promise<QualityPostingWorld> 
     const tenancy = await import("../../modules/tenancy/infrastructure/tenancy.store");
     await tenancy.seedMasterDataBasics();
     await tenancy.provisionCoaTemplate();
-    await periods.createYear(QL_ACTOR, {
-      name: "FY2026-QL",
-      startDate: "2026-01-01",
-      endDate: "2026-12-31",
-    });
+    // W-129 full-sweep catch: the projects suite's fixture rides the SAME
+    // tenant id and may have created its FY2026 over the SAME window —
+    // the 057 chunk boundaries put the two worlds in ONE process for the
+    // first time. The repair is window-aware reuse (both fixtures, the
+    // same law): an existing year covering 2026 serves the posting
+    // substrate — the quality specs never pin the year's NAME, only its
+    // OPEN REGULAR periods.
+    const accountingStore = await import("../../modules/accounting/infrastructure/accounting.store");
+    const coveringYear = (await accountingStore.listFiscalYears()).find(
+      (y) => y.startDate <= "2026-12-31" && y.endDate >= "2026-01-01",
+    );
+    if (coveringYear === undefined) {
+      await periods.createYear(QL_ACTOR, {
+        name: "FY2026-QL",
+        startDate: "2026-01-01",
+        endDate: "2026-12-31",
+      });
+    }
     // The second inventory account (the per-warehouse override's own —
     // created through the tenant's own runtime surface, never a raw poke).
     const inventory = await tenancy.findAccountByCode("1140");

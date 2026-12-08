@@ -1,0 +1,377 @@
+
+> @erp/api@0.1.0 test:db /home/z/ERP_Sys_work/apps/api
+> vitest run --config vitest.db.config.ts src/__db__/tax/tax-provision.db.spec.ts src/__db__/tax/tax-rls.db.spec.ts src/__db__/tax/tax-statements.db.spec.ts src/__db__/tax/vat-return.spec.ts src/__db__/tax/withholding.db.spec.ts src/__db__/tax/zatca-clearance.db.spec.ts src/__db__/tax/zatca-csid-signing.db.spec.ts src/__db__/tax/zatca-phase1.spec.ts src/__db__/tax/zatca-ubl.db.spec.ts src/__db__/tenancy-http.db.spec.ts src/__db__/tenancy-provisioning.db.spec.ts src/__db__/tenant-context.db.spec.ts src/__db__/trade/trade-bonded.db.spec.ts src/__db__/trade/trade-certificate-print-render.db.spec.ts src/__db__/trade/trade-collections.db.spec.ts src/__db__/trade/trade-customs.db.spec.ts src/__db__/trade/trade-drawback.db.spec.ts src/__db__/trade/trade-explain-budgets.db.spec.ts src/__db__/trade/trade-goldens.db.spec.ts src/__db__/trade/trade-incoterms.db.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys_work/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... ok
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys_work/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-08 06:21:06.322 UTC [24596] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-08 06:21:06.322 UTC [24596] LOG:  listening on IPv6 address "::1", port 40457
+2026-12-08 06:21:06.322 UTC [24596] LOG:  listening on IPv4 address "127.0.0.1", port 40457
+
+2026-12-08 06:21:06.323 UTC [24596] LOG:  listening on Unix socket "/tmp/.s.PGSQL.40457"
+
+2026-12-08 06:21:06.324 UTC [24599] LOG:  database system was shut down at 2026-12-08 06:21:06 UTC
+
+2026-12-08 06:21:06.326 UTC [24596] LOG:  database system is ready to accept connections
+
+ ✓ src/__db__/trade/trade-goldens.db.spec.ts (9 tests) 1473ms
+   ✓ PHASE-051 W-41 — T-16: THE BONDED BLOCKING-MATRIX GOLDEN + THE OFFLINE-REJECTION SHAPE (D-20) > THE BONDED BLOCKING-MATRIX GOLDEN — the suspended stock refused on EVERY baseline path IN ONE ARM (the raw plan, the manual issue, the sales-delivery post, the transfer dispatch), every payload pinned, ZERO residue per path, then the release + the GREEN re-run of the very issue that was refused  593ms
+ ✓ src/__db__/trade/trade-bonded.db.spec.ts (14 tests) 870ms
+ ✓ src/__db__/trade/trade-customs.db.spec.ts (10 tests) 791ms
+2026-12-08 06:21:16.485 UTC [24731] ERROR:  new row violates row-level security policy for table "tax_provision_runs"
+2026-12-08 06:21:16.485 UTC [24731] STATEMENT:  INSERT INTO tax_provision_runs
+	       (id, tenant_id, run_no, fiscal_period_id, jurisdiction, rate, rate_source,
+	        computed_base, provision_amount, status)
+	     VALUES (gen_random_uuid(), $1, 'TPR-2026-9001', $2, 'SA', 20.0000,
+	             'W80R rls probe rate source citation', 1400, 280, 'COMPUTED') RETURNING id
+
+2026-12-08 06:21:16.492 UTC [24732] ERROR:  new row violates row-level security policy for table "tax_provision_lines"
+2026-12-08 06:21:16.492 UTC [24732] STATEMENT:  INSERT INTO tax_provision_lines
+	       (id, tenant_id, run_id, line_no, component, account_id, amount)
+	     VALUES (gen_random_uuid(), $1, $2, 1, 'REVENUE', $3, 1400) RETURNING id
+
+2026-12-08 06:21:16.498 UTC [24733] ERROR:  new row violates row-level security policy for table "tax_declarations"
+2026-12-08 06:21:16.498 UTC [24733] STATEMENT:  INSERT INTO tax_declarations
+	       (id, tenant_id, declaration_no, tax_kind, jurisdiction, fiscal_period_id,
+	        base_amount, adjustments_amount, final_base_amount, status)
+	     VALUES (gen_random_uuid(), $1, 'W80R-DEC-1', 'WHT', 'SA', $2, 150, 0, 150, 'DRAFT')
+	     RETURNING id
+
+2026-12-08 06:21:16.505 UTC [24734] ERROR:  new row violates row-level security policy for table "withholding_tax_rules"
+2026-12-08 06:21:16.505 UTC [24734] STATEMENT:  INSERT INTO withholding_tax_rules
+	       (id, tenant_id, rule_no, jurisdiction, nature, partner_id, rate, effective_from,
+	        account_id, status)
+	     VALUES (gen_random_uuid(), $1, 'W80R-WHT-1', 'SA', 'SERVICES', NULL, 5, '2026-01-01',
+	             $2, 'ACTIVE') RETURNING id
+
+2026-12-08 06:21:16.512 UTC [24735] ERROR:  new row violates row-level security policy for table "withholding_certificates"
+2026-12-08 06:21:16.512 UTC [24735] STATEMENT:  INSERT INTO withholding_certificates
+	       (id, tenant_id, certificate_no, rule_id, partner_id, source_type, source_id,
+	        certificate_date, currency_code, amount_deducted, status)
+	     VALUES (gen_random_uuid(), $1, 'W80R-WHTC-1', $2, $3, 'supplier_invoice',
+	             gen_random_uuid(), '2026-08-10', 'SAR', 50, 'ISSUED') RETURNING id
+
+2026-12-08 06:21:16.519 UTC [24736] ERROR:  new row violates row-level security policy for table "excise_positions"
+2026-12-08 06:21:16.519 UTC [24736] STATEMENT:  INSERT INTO excise_positions
+	       (id, tenant_id, position_no, item_id, jurisdiction, rate, effective_from, status)
+	     VALUES (gen_random_uuid(), $1, 'W80R-EXC-1', $2, 'SA', 50, '2026-01-01', 'ACTIVE')
+	     RETURNING id
+
+2026-12-08 06:21:16.525 UTC [24737] ERROR:  new row violates row-level security policy for table "stamp_duty_registers"
+2026-12-08 06:21:16.525 UTC [24737] STATEMENT:  INSERT INTO stamp_duty_registers
+	       (id, tenant_id, register_no, document_kind, jurisdiction, rate, effective_from, status)
+	     VALUES (gen_random_uuid(), $1, 'W80R-STP-1', 'CONTRACT', 'SA', 0.4000, '2026-01-01',
+	             'ACTIVE') RETURNING id
+
+2026-12-08 06:21:16.532 UTC [24738] ERROR:  new row violates row-level security policy for table "tax_calendar"
+2026-12-08 06:21:16.532 UTC [24738] STATEMENT:  INSERT INTO tax_calendar
+	       (id, tenant_id, code, jurisdiction, tax_kind, obligation_kind, title, title_ar,
+	        due_day, months_after_period_end, reminder_lead_days, status)
+	     VALUES (gen_random_uuid(), $1, 'W80R-CAL-1', 'SA', 'VAT', 'RETURN', 'RLS VAT return',
+	             'إقرار القيمة المضافة للفصل', 15, 1, 30, 'ACTIVE') RETURNING id
+
+2026-12-08 06:21:16.539 UTC [24739] ERROR:  new row violates row-level security policy for table "tax_obligations"
+2026-12-08 06:21:16.539 UTC [24739] STATEMENT:  INSERT INTO tax_obligations
+	       (id, tenant_id, calendar_id, fiscal_period_id, period_label, due_date, status)
+	     VALUES (gen_random_uuid(), $1, $2, $3, '2026-08', '2026-09-15', 'PENDING') RETURNING id
+
+2026-12-08 06:21:16.546 UTC [24740] ERROR:  new row violates row-level security policy for table "zatca_certificates"
+2026-12-08 06:21:16.546 UTC [24740] STATEMENT:  INSERT INTO zatca_certificates
+	       (id, tenant_id, serial_no, environment, not_before, not_after, certificate_pem,
+	        secret_key_ref, status)
+	     VALUES (gen_random_uuid(), $1, 'W80R-ZC-1', 'SIMULATION', '2026-01-01T00:00:00Z',
+	             '2027-01-01T00:00:00Z', '-----BEGIN CERTIFICATE-----W80R-----END CERTIFICATE-----',
+	             'secrets://w80r/zc/1', 'ENROLLING') RETURNING id
+
+2026-12-08 06:21:16.553 UTC [24741] ERROR:  new row violates row-level security policy for table "zatca_submissions"
+2026-12-08 06:21:16.553 UTC [24741] STATEMENT:  INSERT INTO zatca_submissions
+	       (id, tenant_id, submission_no, source_type, source_id, invoice_no, certificate_id,
+	        invoice_counter, ubl_digest, ubl_artifact_uri, status)
+	     VALUES (gen_random_uuid(), $1, 'W80R-ZSUB-1', 'sales_invoice', gen_random_uuid(),
+	             'W80R-INV-1', $2, 1,
+	             'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+	             's3://w80r/zsub/1', 'SUBMITTED') RETURNING id
+
+2026-12-08 06:21:16.560 UTC [24742] ERROR:  new row violates row-level security policy for table "eta_submissions"
+2026-12-08 06:21:16.560 UTC [24742] STATEMENT:  INSERT INTO eta_submissions
+	       (id, tenant_id, submission_no, source_type, source_id, invoice_no, document_digest,
+	        document_artifact_uri, status)
+	     VALUES (gen_random_uuid(), $1, 'W80R-ESUB-1', 'sales_invoice', gen_random_uuid(),
+	             'W80R-INV-1',
+	             'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb',
+	             's3://w80r/esub/1', 'SUBMITTED') RETURNING id
+
+2026-12-08 06:21:16.566 UTC [24743] ERROR:  new row violates row-level security policy for table "asset_impairments"
+2026-12-08 06:21:16.566 UTC [24743] STATEMENT:  INSERT INTO asset_impairments
+	       (id, tenant_id, impairment_no, asset_id, fiscal_period_id, carrying_amount,
+	        recoverable_amount, impairment_amount, currency_code, status)
+	     VALUES (gen_random_uuid(), $1, 'W80R-AIM-1', $2, $3, 5000, 3000, 2000, 'SAR', 'DRAFT')
+	     RETURNING id
+
+2026-12-08 06:21:16.573 UTC [24744] ERROR:  new row violates row-level security policy for table "equity_share_movements"
+2026-12-08 06:21:16.573 UTC [24744] STATEMENT:  INSERT INTO equity_share_movements
+	       (id, tenant_id, movement_no, movement_date, movement_kind, quantity, consideration,
+	        currency_code, source_ref)
+	     VALUES (gen_random_uuid(), $1, 'W80R-EQM-1', '2026-06-16', 'ISSUE', 300, 30000, 'SAR',
+	             'W80R rls source evidence 2026-06-16') RETURNING id
+
+2026-12-08 06:21:16.607 UTC [24747] ERROR:  permission denied for table tax_provision_runs
+2026-12-08 06:21:16.607 UTC [24747] STATEMENT:  WITH deleted AS (DELETE FROM tax_provision_runs WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-08 06:21:16.614 UTC [24748] ERROR:  permission denied for table tax_provision_lines
+2026-12-08 06:21:16.614 UTC [24748] STATEMENT:  WITH deleted AS (DELETE FROM tax_provision_lines WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-08 06:21:16.621 UTC [24749] ERROR:  permission denied for table tax_declarations
+2026-12-08 06:21:16.621 UTC [24749] STATEMENT:  WITH deleted AS (DELETE FROM tax_declarations WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-08 06:21:16.628 UTC [24750] ERROR:  permission denied for table withholding_tax_rules
+2026-12-08 06:21:16.628 UTC [24750] STATEMENT:  WITH deleted AS (DELETE FROM withholding_tax_rules WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-08 06:21:16.635 UTC [24751] ERROR:  permission denied for table withholding_certificates
+2026-12-08 06:21:16.635 UTC [24751] STATEMENT:  WITH deleted AS (DELETE FROM withholding_certificates WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-08 06:21:16.642 UTC [24752] ERROR:  permission denied for table excise_positions
+2026-12-08 06:21:16.642 UTC [24752] STATEMENT:  WITH deleted AS (DELETE FROM excise_positions WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-08 06:21:16.649 UTC [24753] ERROR:  permission denied for table stamp_duty_registers
+2026-12-08 06:21:16.649 UTC [24753] STATEMENT:  WITH deleted AS (DELETE FROM stamp_duty_registers WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-08 06:21:16.656 UTC [24754] ERROR:  permission denied for table tax_calendar
+2026-12-08 06:21:16.656 UTC [24754] STATEMENT:  WITH deleted AS (DELETE FROM tax_calendar WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-08 06:21:16.663 UTC [24755] ERROR:  permission denied for table tax_obligations
+2026-12-08 06:21:16.663 UTC [24755] STATEMENT:  WITH deleted AS (DELETE FROM tax_obligations WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-08 06:21:16.669 UTC [24756] ERROR:  permission denied for table zatca_certificates
+2026-12-08 06:21:16.669 UTC [24756] STATEMENT:  WITH deleted AS (DELETE FROM zatca_certificates WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-08 06:21:16.676 UTC [24757] ERROR:  permission denied for table zatca_submissions
+2026-12-08 06:21:16.676 UTC [24757] STATEMENT:  WITH deleted AS (DELETE FROM zatca_submissions WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-08 06:21:16.683 UTC [24758] ERROR:  permission denied for table eta_submissions
+2026-12-08 06:21:16.683 UTC [24758] STATEMENT:  WITH deleted AS (DELETE FROM eta_submissions WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-08 06:21:16.690 UTC [24759] ERROR:  permission denied for table asset_impairments
+2026-12-08 06:21:16.690 UTC [24759] STATEMENT:  WITH deleted AS (DELETE FROM asset_impairments WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-08 06:21:16.697 UTC [24760] ERROR:  permission denied for table equity_share_movements
+2026-12-08 06:21:16.697 UTC [24760] STATEMENT:  WITH deleted AS (DELETE FROM equity_share_movements WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-08 06:21:16.754 UTC [24763] ERROR:  insert or update on table "tax_provision_lines" violates foreign key constraint "fk_tax_provision_lines_run"
+2026-12-08 06:21:16.754 UTC [24763] DETAIL:  Key (run_id, tenant_id)=(abe05f54-0bd9-4b66-a172-ef9fd9d9db1c, 80808080-8080-4808-8808-808080808281) is not present in table "tax_provision_runs".
+2026-12-08 06:21:16.754 UTC [24763] STATEMENT:  INSERT INTO tax_provision_lines
+	           (id, tenant_id, run_id, line_no, component, account_id, amount)
+	         VALUES (gen_random_uuid(), $1, $2, 2, 'REVENUE', $3, 1400)
+
+ ✓ src/__db__/tax/tax-rls.db.spec.ts (9 tests) 471ms
+ ✓ src/__db__/tax/tax-statements.db.spec.ts (6 tests) 527ms
+ ✓ src/__db__/trade/trade-incoterms.db.spec.ts (13 tests) 1120ms
+   ✓ PHASE-051 W-35 — BR-106'S MANDATE AT THE ORDERS' OWN POSTING (the owner's ruling (ج) VERBATIM: currency ≠ base, or the import/export tag) > THE SALES LEG (the export side): a foreign-currency SO without an incoterm refuses at its own posting; with the selection it issues GREEN — the same gate, the same typed refusal  886ms
+ ✓ src/__db__/tax/zatca-phase1.spec.ts (11 tests) 707ms
+2026-12-08 06:21:20.313 UTC [24806] ERROR:  permission denied for table tax_document_summaries
+2026-12-08 06:21:20.313 UTC [24806] STATEMENT:  UPDATE tax_document_summaries SET tax_amount = 28 WHERE tenant_id = $1
+
+2026-12-08 06:21:20.393 UTC [24811] ERROR:  permission denied for table jurisdictions
+2026-12-08 06:21:20.393 UTC [24811] STATEMENT:  INSERT INTO jurisdictions (id, country_code, country_name, country_name_ar, currency_code, minor_units, vat_status, pack_version, descriptor, source_ref)
+	       VALUES ('99999999-0000-4000-8000-000000000001', 'ZZ', 'X', 'س', 'SAR', 2, 'NO_VAT', '1', '{}', 'x')
+
+2026-12-08 06:21:20.394 UTC [24811] ERROR:  permission denied for table jurisdictions
+2026-12-08 06:21:20.394 UTC [24811] STATEMENT:  UPDATE jurisdictions SET pack_version = '9' WHERE country_code = 'SA'
+
+2026-12-08 06:21:20.395 UTC [24811] ERROR:  permission denied for table jurisdiction_tax_rates
+2026-12-08 06:21:20.395 UTC [24811] STATEMENT:  DELETE FROM jurisdiction_tax_rates WHERE rate = 15
+
+2026-12-08 06:21:20.395 UTC [24811] ERROR:  permission denied for table tax_treatments
+2026-12-08 06:21:20.395 UTC [24811] STATEMENT:  UPDATE tax_treatments SET name = 'X' WHERE key = 'EXEMPT'
+
+2026-12-08 06:21:20.396 UTC [24811] ERROR:  permission denied for table tax_treatments
+2026-12-08 06:21:20.396 UTC [24811] STATEMENT:  INSERT INTO tax_treatments (key, name, name_ar, taxable, sort_order) VALUES ('X', 'X', 'س', true, 9)
+
+ ✓ src/__db__/tax/vat-return.spec.ts (13 tests) 445ms
+{"level":30,"time":1796710888629,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1796710888697,"service":"erp-api","module":"notifications","channel":"fcm","disabled":true,"msg":"fcm channel DISABLED (FCM_CREDENTIALS unset) — pushes are logged + dropped as ok:false"}
+{"level":30,"time":1796710889026,"service":"erp-api","module":"http","correlation_id":"01a25450-7632-7000-8a82-f238d94be5be","action":"request","method":"GET","path":"/api/v1/platform/register/options","status":200,"duration_ms":16,"msg":"request completed"}
+{"level":30,"time":1796710889316,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a25450-76f0-7000-879a-9cac767ab774","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1796710889317,"service":"erp-api","module":"http","correlation_id":"01a25450-7653-7000-991b-7299fac514d7","action":"request","method":"POST","path":"/api/v1/platform/register","status":200,"duration_ms":274,"msg":"request completed"}
+{"level":30,"time":1796710889546,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a25450-77f6-7000-a507-e56f898b98e5","country":"YE","msg":"tenant registered via public flow"}
+{"level":30,"time":1796710889547,"service":"erp-api","module":"http","correlation_id":"01a25450-7769-7000-9e88-80af19c8b839","action":"request","method":"POST","path":"/api/v1/platform/register","status":200,"duration_ms":226,"msg":"request completed"}
+{"level":30,"time":1796710889791,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a25450-78d7-7000-84f8-a9824410591e","country":"YE","msg":"tenant registered via public flow"}
+{"level":30,"time":1796710889792,"service":"erp-api","module":"http","correlation_id":"01a25450-784d-7000-8536-e235063e5853","action":"request","method":"POST","path":"/api/v1/platform/register","status":200,"duration_ms":243,"msg":"request completed"}
+{"level":30,"time":1796710890014,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a25450-79ce-7000-94ce-a1a59e7e45b9","country":"YE","msg":"tenant registered via public flow"}
+{"level":30,"time":1796710890015,"service":"erp-api","module":"http","correlation_id":"01a25450-7942-7000-b284-61a51581dac4","action":"request","method":"POST","path":"/api/v1/platform/register","status":200,"duration_ms":221,"msg":"request completed"}
+{"level":30,"time":1796710890228,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a25450-7aaa-7000-bc29-4a40b9147412","country":"YE","msg":"tenant registered via public flow"}
+{"level":30,"time":1796710890229,"service":"erp-api","module":"http","correlation_id":"01a25450-7a21-7000-b289-a909ae3eb92c","action":"request","method":"POST","path":"/api/v1/platform/register","status":200,"duration_ms":212,"msg":"request completed"}
+{"level":30,"time":1796710890234,"service":"erp-api","module":"http","correlation_id":"01a25450-7af7-7000-b4de-36e25d6d4441","action":"request","method":"POST","path":"/api/v1/platform/register","status":429,"duration_ms":3,"msg":"request completed"}
+{"level":30,"time":1796710890380,"service":"erp-api","module":"http","correlation_id":"01a25450-7afc-7000-939d-6af566e9bc92","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":144,"msg":"request completed"}
+{"level":30,"time":1796710890515,"service":"erp-api","module":"http","correlation_id":"01a25450-7b8f-7000-8fd4-7c00a834c5ad","action":"request","method":"POST","path":"/api/v1/tenancy/onboarding/provision","status":200,"duration_ms":132,"msg":"request completed"}
+{"level":30,"time":1796710890562,"service":"erp-api","module":"http","correlation_id":"01a25450-7c15-7000-b3e2-323a9da0123d","action":"request","method":"POST","path":"/api/v1/tenancy/onboarding/provision","status":200,"duration_ms":45,"msg":"request completed"}
+{"level":30,"time":1796710890699,"service":"erp-api","module":"notifications","template":"registration_welcome","correlation_id":"01a25450-7653-7000-991b-7299fac514d7","msg":"email delivered"}
+{"level":30,"time":1796710890853,"service":"erp-api","module":"http","correlation_id":"01a25450-7cd8-7000-aefb-0ca25fa79485","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":141,"msg":"request completed"}
+{"level":30,"time":1796710890865,"service":"erp-api","module":"http","correlation_id":"01a25450-7d67-7000-bf41-01439db69902","action":"request","method":"POST","path":"/api/v1/tenancy/branches","status":200,"duration_ms":10,"msg":"request completed"}
+{"level":30,"time":1796710890871,"service":"erp-api","module":"http","correlation_id":"01a25450-7d72-7001-b441-4bf0947aef09","action":"request","method":"POST","path":"/api/v1/tenancy/branches","status":403,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1796710890880,"service":"erp-api","module":"http","correlation_id":"01a25450-7d79-7000-a509-3b1d4fa00213","action":"request","method":"PATCH","path":"/api/v1/tenancy/branches/01a25450-7d6f-7000-82e4-6c6eeec380d0","status":200,"duration_ms":7,"msg":"request completed"}
+{"level":30,"time":1796710890896,"service":"erp-api","module":"http","correlation_id":"01a25450-7d83-7000-a085-24dd4ee10dcb","action":"request","method":"POST","path":"/api/v1/tenancy/branches","status":409,"duration_ms":13,"msg":"request completed"}
+{"level":30,"time":1796710890904,"service":"erp-api","module":"http","correlation_id":"01a25450-7d93-7000-8e63-6648c4b86c1a","action":"request","method":"GET","path":"/api/v1/tenancy/settings","status":200,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1796710890912,"service":"erp-api","module":"http","correlation_id":"01a25450-7d9a-7000-865d-0d9267ee1242","action":"request","method":"PUT","path":"/api/v1/tenancy/settings/general.numeral_system","status":200,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1796710890920,"service":"erp-api","module":"http","correlation_id":"01a25450-7da3-7000-9748-3ad0660c2dcd","action":"request","method":"PUT","path":"/api/v1/tenancy/settings/does.not_exist","status":422,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1796710890927,"service":"erp-api","module":"http","correlation_id":"01a25450-7daa-7000-8b6f-b120029f96c9","action":"request","method":"PUT","path":"/api/v1/tenancy/settings/general.default_locale","status":422,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1796710890933,"service":"erp-api","module":"http","correlation_id":"01a25450-7db0-7001-981a-2fb2abb1f79b","action":"request","method":"GET","path":"/api/v1/tenancy/entitlements","status":200,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1796710891077,"service":"erp-api","module":"http","correlation_id":"01a25450-7db7-7000-ab7c-2323e8429220","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":141,"msg":"request completed"}
+{"level":30,"time":1796710891085,"service":"erp-api","module":"http","correlation_id":"01a25450-7e47-7000-b0dc-924f17060f93","action":"request","method":"GET","path":"/api/v1/platform/tenants?limit=200","status":200,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1796710891089,"service":"erp-api","module":"http","correlation_id":"01a25450-7e4e-7000-a4b8-15525fa68a79","action":"request","method":"GET","path":"/api/v1/platform/tenants","status":403,"duration_ms":3,"msg":"request completed"}
+(node:24655) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+{"level":30,"time":1796710891099,"service":"erp-api","module":"http","correlation_id":"01a25450-7e53-7000-840c-51692052f4c1","action":"request","method":"GET","path":"/api/v1/platform/tenants/01a25450-76f0-7000-879a-9cac767ab774","status":200,"duration_ms":8,"msg":"request completed"}
+{"level":30,"time":1796710891122,"service":"erp-api","module":"http","correlation_id":"01a25450-7e5c-7001-b9e0-f504672aa5c0","action":"request","method":"POST","path":"/api/v1/platform/tenants/01a25450-76f0-7000-879a-9cac767ab774/plan","status":200,"duration_ms":22,"msg":"request completed"}
+{"level":30,"time":1796710891130,"service":"erp-api","module":"http","correlation_id":"01a25450-7e73-7001-93c3-3b9c8f16f4e1","action":"request","method":"POST","path":"/api/v1/platform/tenants/01a25450-76f0-7000-879a-9cac767ab774/entitlements","status":200,"duration_ms":7,"msg":"request completed"}
+{"level":30,"time":1796710891136,"service":"erp-api","module":"http","correlation_id":"01a25450-7e7b-7001-a919-cbb68ec639fa","action":"request","method":"POST","path":"/api/v1/platform/tenants/01a25450-76f0-7000-879a-9cac767ab774/entitlements","status":422,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1796710891143,"service":"erp-api","module":"http","correlation_id":"01a25450-7e81-7001-9734-394fedc0d5a2","action":"request","method":"DELETE","path":"/api/v1/platform/tenants/01a25450-76f0-7000-879a-9cac767ab774/entitlements/accounting.recurring_journals?reason=cleanup","status":200,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1796710891150,"service":"erp-api","module":"http","correlation_id":"01a25450-7e88-7000-b506-259165cc3fa0","action":"request","method":"GET","path":"/api/v1/platform/audit/events?platformOnly=true&limit=200","status":200,"duration_ms":6,"msg":"request completed"}
+{"level":40,"time":1796710891161,"service":"erp-api","module":"tenancy-lifecycle","tenant_id":"01a25450-76f0-7000-879a-9cac767ab774","killed_sessions":2,"msg":"tenant suspended"}
+{"level":30,"time":1796710891161,"service":"erp-api","module":"http","correlation_id":"01a25450-7e90-7000-9863-20e5b93b7c20","action":"request","method":"POST","path":"/api/v1/platform/tenants/01a25450-76f0-7000-879a-9cac767ab774/suspend","status":200,"duration_ms":9,"msg":"request completed"}
+{"level":30,"time":1796710891163,"service":"erp-api","module":"http","correlation_id":"01a25450-7e9a-7000-be0f-43195eaa1da3","action":"request","method":"GET","path":"/api/v1/tenancy/profile","status":401,"duration_ms":1,"msg":"request completed"}
+{"level":40,"time":1796710891296,"service":"erp-api","module":"identity","user_id":"01a25450-76f5-7000-83b4-b34389cef255","msg":"authenticated user has no active membership"}
+{"level":30,"time":1796710891296,"service":"erp-api","module":"http","correlation_id":"01a25450-7e9c-7000-b47c-80b6d7cddb07","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":401,"duration_ms":132,"msg":"request completed"}
+{"level":30,"time":1796710891305,"service":"erp-api","module":"http","correlation_id":"01a25450-7f21-7001-920d-227cbcf9708b","action":"request","method":"GET","path":"/api/v1/platform/tenants/01a25450-76f0-7000-879a-9cac767ab774","status":200,"duration_ms":8,"msg":"request completed"}
+{"level":30,"time":1796710891321,"service":"erp-api","module":"http","correlation_id":"01a25450-7f2c-7000-a5fa-7a716b740f4b","action":"request","method":"POST","path":"/api/v1/platform/tenants/01a25450-76f0-7000-879a-9cac767ab774/restore","status":200,"duration_ms":13,"msg":"request completed"}
+{"level":30,"time":1796710891450,"service":"erp-api","module":"http","correlation_id":"01a25450-7f3b-7000-9566-be1c1f6765b7","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":127,"msg":"request completed"}
+{"level":30,"time":1796710891457,"service":"erp-api","module":"http","correlation_id":"01a25450-7fbc-7000-8d2a-0af658cc822a","action":"request","method":"GET","path":"/api/v1/tenancy/profile","status":200,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1796710891468,"service":"erp-api","module":"http","correlation_id":"01a25450-7fc3-7000-a91f-bf678cb1804e","action":"request","method":"PUT","path":"/api/v1/tenancy/settings/platform.support.opt_in","status":200,"duration_ms":9,"msg":"request completed"}
+{"level":30,"time":1796710891476,"service":"erp-api","module":"http","correlation_id":"01a25450-7fcd-7000-bb81-37c1ba140d64","action":"request","method":"POST","path":"/api/v1/platform/tenants/01a25450-76f0-7000-879a-9cac767ab774/support-sessions","status":200,"duration_ms":7,"msg":"request completed"}
+{"level":30,"time":1796710891484,"service":"erp-api","module":"http","correlation_id":"01a25450-7fd5-7001-ab0c-2384e4ad5193","action":"request","method":"GET","path":"/api/v1/platform/tenants/01a25450-76f0-7000-879a-9cac767ab774/support-sessions/01a25450-7fd3-7000-a3b5-eee9821785f8/tenant-data/users","status":200,"duration_ms":7,"msg":"request completed"}
+{"level":30,"time":1796710891490,"service":"erp-api","module":"http","correlation_id":"01a25450-7fdd-7000-8f1c-153ba2fea052","action":"request","method":"GET","path":"/api/v1/tenancy/support-sessions","status":200,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1796710891496,"service":"erp-api","module":"http","correlation_id":"01a25450-7fe3-7000-a039-9c1ee738660a","action":"request","method":"DELETE","path":"/api/v1/tenancy/support-sessions/01a25450-7fd3-7000-a3b5-eee9821785f8","status":200,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1796710891514,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ✓ src/__db__/tenancy-http.db.spec.ts (16 tests) 3321ms
+   ✓ public registration (anonymous, rate-limited) > per-IP rate limit caps anonymous registrations (429 + Retry-After)  916ms
+2026-12-08 06:21:32.258 UTC [24824] ERROR:  duplicate key value violates unique constraint "uq_zatca_submissions_tenant_no"
+2026-12-08 06:21:32.258 UTC [24824] STATEMENT:  
+	        INSERT INTO zatca_submissions (id, tenant_id, created_by, submission_no, source_type,
+	          source_id, invoice_no, certificate_id, invoice_counter, previous_invoice_hash,
+	          ubl_digest, ubl_artifact_uri, status, response_bag, retry_of_submission_id)
+	        VALUES ($1, erp.current_tenant_id(), $2, $3,
+	          $4, $5, $6, $7,
+	          $8, $9,
+	          $10, $11, 'SUBMITTED', '{}'::jsonb,
+	          $12)
+	      
+
+ ✓ src/__db__/tax/zatca-clearance.db.spec.ts (6 tests) 721ms
+ ✓ src/__db__/tax/withholding.db.spec.ts (5 tests) 309ms
+ ✓ src/__db__/trade/trade-collections.db.spec.ts (9 tests) 101ms
+ ✓ src/__db__/tax/zatca-ubl.db.spec.ts (5 tests) 497ms
+{"level":30,"time":1796710893603,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a25450-87bc-7000-9399-661fbdd03078","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1796710893904,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a25450-88fe-7000-ad71-30d854a0fc68","country":"YE","msg":"tenant registered via public flow"}
+{"level":30,"time":1796710894128,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a25450-89eb-7000-b542-eeafaaf5a512","country":"SA","msg":"tenant registered via public flow"}
+ ✓ src/__db__/tenancy-provisioning.db.spec.ts (4 tests) 945ms
+   ✓ public registration (acceptance 1) > creates tenant + owner + membership + trial subscription + entitlements + audit, atomically  337ms
+   ✓ provisionWorkspace (acceptance 2) > instantiates CoA (64 accounts, 41 markers) + 8 system roles + defaults — idempotently  345ms
+ ✓ src/__db__/trade/trade-drawback.db.spec.ts (7 tests) 134ms
+[trade-explain-budgets] P1 the declaration-lines read (the tenant+declaration index-driven law):
+Sort  (cost=8.70..8.77 rows=30 width=320)
+  Sort Key: line_no, id
+  ->  Bitmap Heap Scan on customs_declaration_lines  (cost=4.46..7.96 rows=30 width=320)
+        Recheck Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (declaration_id = '01a25450-8b94-7000-b1a8-e261c5aeb08f'::uuid))
+        ->  Bitmap Index Scan on ix_customs_declaration_lines_tenant_decl  (cost=0.00..4.45 rows=30 width=0)
+              Index Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (declaration_id = '01a25450-8b94-7000-b1a8-e261c5aeb08f'::uuid))
+[trade-explain-budgets] P2 the tracking-events read by the bill of lading:
+Limit  (cost=0.68..14.23 rows=30 width=257)
+  ->  Incremental Sort  (cost=0.68..14.23 rows=30 width=257)
+        Sort Key: event_at, id
+        Presorted Key: event_at
+        ->  Index Scan using ix_shipment_tracking_events_tenant_bl on shipment_tracking_events  (cost=0.15..13.05 rows=30 width=257)
+              Index Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (bill_of_lading_id = '01a25450-8bac-7001-9990-a5f53f07a38f'::uuid))
+[trade-explain-budgets] P3 the tracking-events read by the declaration link (the customs leg):
+Limit  (cost=12.25..12.26 rows=3 width=257)
+  ->  Sort  (cost=12.25..12.26 rows=3 width=257)
+        Sort Key: event_at, id
+        ->  Index Scan using ix_shipment_tracking_events_tenant_declaration on shipment_tracking_events  (cost=0.14..12.23 rows=3 width=257)
+              Index Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (declaration_id = '01a25450-8b94-7000-b1a8-e261c5aeb08f'::uuid))
+ ✓ src/__db__/trade/trade-explain-budgets.db.spec.ts (4 tests) 158ms
+ ✓ src/__db__/tax/tax-provision.db.spec.ts (7 tests) 173ms
+ ✓ src/__db__/tax/zatca-csid-signing.db.spec.ts (3 tests) 76ms
+ ✓ src/__db__/trade/trade-certificate-print-render.db.spec.ts (3 tests) 1169ms
+   ✓ PHASE-051 W-39 — the certificate print in the REAL browser (both directions, the frozen snapshot) > DETERMINISM — two builds byte-identical; two renders byte-identical modulo the renderer's own clock stamps (AR + EN)  495ms
+ ✓ src/__db__/tenant-context.db.spec.ts (4 tests) 31ms
+
+ Test Files  20 passed (20)
+      Tests  158 passed (158)
+   Start at  06:21:05
+   Duration  30.90s (transform 7.21s, setup 0ms, collect 11.15s, tests 14.04s, environment 0ms, prepare 54ms)
+
+2026-12-08 06:21:36.175 UTC [24596] LOG:  received fast shutdown request
+2026-12-08 06:21:36.175 UTC [24596] LOG:  aborting any active transactions
+2026-12-08 06:21:36.176 UTC [24596] LOG:  background worker "logical replication launcher" (PID 24602) exited with exit code 1
+
+2026-12-08 06:21:36.177 UTC [25003] FATAL:  terminating connection due to administrator command
+
+2026-12-08 06:21:36.180 UTC [24597] LOG:  shutting down
+2026-12-08 06:21:36.180 UTC [24597] LOG:  checkpoint starting: shutdown immediate
+
+(node:24655) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(node:24655) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-12-08 06:21:36.222 UTC [24597] LOG:  checkpoint complete: wrote 4937 buffers (30.1%); 0 WAL file(s) added, 0 removed, 3 recycled; write=0.031 s, sync=0.011 s, total=0.042 s; sync files=3860, longest=0.001 s, average=0.001 s; distance=44227 kB, estimate=44227 kB; lsn=0/400F720, redo lsn=0/400F720
+
+2026-12-08 06:21:36.232 UTC [24596] LOG:  database system is shut down
+
+EXIT=0

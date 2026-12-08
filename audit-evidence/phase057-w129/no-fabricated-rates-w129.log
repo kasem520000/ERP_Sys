@@ -1,0 +1,6 @@
+
+> erp-platform@0.1.0 check:no-fabricated-rates /home/z/ERP_Sys_work
+> tsx scripts/check-no-fabricated-rates.ts
+
+NO-FABRICATED-RATES: OK — 63 production source file(s), 16140 line(s) scanned, zero numeric rate literals (the statutory-zero carriers exempt); every rate is tenant data with its cited source.
+EXIT=0
