@@ -353,6 +353,39 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/identity/federation/sso/:id/resume",
     permission: "identity.sso",
   },
+  // PHASE-058 (W-136 — T-04, CR-28/IN-30, dated 2026-12-08; the
+  // 0187-seeded identity.scim key — matrix §3.34): the SCIM token
+  // console's session-plane family — the register read (the
+  // hashed-at-rest discipline: never the raw material), the issuance
+  // (the raw token returns EXACTLY ONCE), the rotation pair (the
+  // successor + the old token revoked, one transaction), and the honest
+  // revoke terminal (frozen evidence). Every route feature-gated on
+  // identity.enterprise_sso. The /scim/v2 plane itself is NOT here —
+  // it is bearer-token authenticated through its OWN middleware (the
+  // 055 public-api middleware's class, NEVER ROUTE_PERMISSIONS, NEVER
+  // PUBLIC_ROUTES — the presented token IS the credential; D-05/D-20's
+  // own letter).
+  // ROUTE_PERMISSIONS 1,481 → 1,485.
+  {
+    method: "GET",
+    path: "/api/v1/identity/federation/scim/tokens",
+    permission: "identity.scim",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/identity/federation/scim/tokens",
+    permission: "identity.scim",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/identity/federation/scim/tokens/:id/rotate",
+    permission: "identity.scim",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/identity/federation/scim/tokens/:id/revoke",
+    permission: "identity.scim",
+  },
   {
     method: "GET",
     path: "/api/v1/identity/users",

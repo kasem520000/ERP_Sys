@@ -1316,6 +1316,20 @@
       "when": 1796779200000,
       "tag": "0188_sso_login_public_resolution",
       "breakpoints": true
+    },
+    {
+      "idx": 189,
+      "version": "7",
+      "when": 1796782800000,
+      "tag": "0189_scim_token_public_resolution",
+      "breakpoints": true
+    },
+    {
+      "idx": 190,
+      "version": "7",
+      "when": 1796786400000,
+      "tag": "0190_scim_actor_audit",
+      "breakpoints": true
     }
   ],
   "version": "7"

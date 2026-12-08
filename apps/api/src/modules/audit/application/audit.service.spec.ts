@@ -35,6 +35,9 @@ class RecordingStore extends AuditStore {
       // PHASE-055 (W-92 — migration 0164): the key-actor axis rides the
       // row shape (NULL on ordinary user/system rows).
       actorApiKeyId: null,
+      // PHASE-058 (W-136 — T-04, migration 0190): the scim-token-actor
+      // axis rides the row shape (NULL on ordinary user/system rows).
+      actorScimTokenId: null,
       action: "x.created",
       entityType: "x",
       entityId: "00000000-0000-4000-8000-000000000002",

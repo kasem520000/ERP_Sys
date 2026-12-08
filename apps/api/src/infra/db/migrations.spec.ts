@@ -685,8 +685,13 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // 187, the catalog 420 -> 437. PHASE-058 (W-135, dated 2026-12-08):
     // 0188 the SSO login public resolution (the pre-GUC email-domain
     // projection — the 0181 precedent; ZERO table delta, the chain
-    // 187 -> 188).]
-    expect(files.at(-1)?.tag).toBe("0188_sso_login_public_resolution");
+    // 187 -> 188). PHASE-058 (W-136, dated 2026-12-08): 0189 the SCIM
+    // token public resolution (the pre-auth bearer projection — the 0159
+    // api_key_by_hash precedent; ZERO table delta, the chain 188 -> 189)
+    // + 0190 the SCIM-actor audit floor (audit_events.actor_scim_token_id
+    // — the 0164 key-actor precedent; ZERO table delta, the chain
+    // 189 -> 190).]
+    expect(files.at(-1)?.tag).toBe("0190_scim_actor_audit");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {

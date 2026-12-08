@@ -1157,6 +1157,19 @@ export const MIGRATIONS: readonly string[] = [
   // carry no session; the domain resolves the tenant + the ACTIVE
   // configuration). The chain 187 → 188; ZERO table delta.
   "0188_sso_login_public_resolution",
+  // PHASE-058 (W-136 — T-04, dated 2026-12-08): the SCIM token public
+  // resolution — erp.scim_token_by_hash (the pre-auth bearer projection,
+  // the 0159 api_key_by_hash precedent: the /scim/v2 plane carries no
+  // session — the presented token IS the credential). The chain
+  // 188 → 189; ZERO table delta.
+  "0189_scim_token_public_resolution",
+  // PHASE-058 (W-136 — T-04, dated 2026-12-08): the SCIM-actor audit
+  // floor — audit_events.actor_scim_token_id (the composite FK to
+  // scim_tokens; the 0164 key-actor precedent VERBATIM: the provisioning
+  // audit trails carry the TOKEN's identity — a scim uuid rides its own
+  // axis, garbage still refuses at the api_keys FK). The chain
+  // 189 → 190; ZERO table delta (an ALTER).
+  "0190_scim_actor_audit",
 ];
 
 /**

@@ -1,0 +1,28 @@
+== gates (W-136, 2026-12-08T23:03:26Z) ==
+
+== drift CLI ==
+[permissions-drift] OK — matrix 431 keys, seed 431 keys
+
+== docs:validate ==
+35/35 checks passed.
+
+== typecheck (api) ==
+typecheck OK (0 errors)
+
+== lint (api) ==
+lint OK (0 problems)
+
+== api unit battery ==
+ Test Files  107 passed (107)
+      Tests  1347 passed (1347)
+
+== full forced gates (turbo, 8 packages — SEQUENTIAL, the environmental note) ==
+THE HONEST CATCH (the §0a class, disclosed): the combined
+`turbo run typecheck lint --force` (16 parallel tasks) crashed
+@erp/web#typecheck with exit 137 (OOM-killed on the memory-constrained
+container) — the same environmental class the master plan §0a records
+for the battery run. The sequential re-run (typecheck first, then lint —
+the §0a recall's own discipline) proves both green:
+ Tasks:    8 successful, 8 total
+
+typecheck → Tasks:    8 successful, 8 total

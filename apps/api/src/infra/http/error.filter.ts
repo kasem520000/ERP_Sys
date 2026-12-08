@@ -7,7 +7,7 @@ import {
   InternalServerErrorException,
   Logger,
 } from "@nestjs/common";
-import type { Response } from "express";
+import type { Request, Response } from "express";
 
 import { ZodError } from "zod";
 
@@ -15,6 +15,24 @@ import { DomainError } from "@erp/domain-core";
 
 import { getCorrelationId } from "../observability/request-context";
 import { setRetryAfter } from "./envelope";
+// PHASE-058 (W-136 — T-04, CR-28/IN-30): the SCIM 2.0 plane's typed
+// family — the credential plane (401: the missing presentation + the
+// generic invalid), the refused floors (403: revoked/expired/suspended
+// tenant — the 055 api-keys class), the resource plane (404: A7 parity
+// — unknown == foreign), the conflict (409), and the RFC 7644 §3.12
+// syntax floors (400 — the RFC's own table, not the platform's 422).
+import {
+  ScimTenantRefusedError,
+  ScimTokenExpiredError,
+  ScimTokenInvalidError,
+  ScimTokenRequiredError,
+  ScimTokenRevokedError,
+  ScimUserAlreadyExistsError,
+  ScimUserNotFoundError,
+  ScimSchemaInvalidError,
+  ScimPatchUnsupportedError,
+  ScimGroupRuleUnknownError,
+} from "../../modules/identity/domain/scim-errors";
 import {
   AccountLockedError,
   ForbiddenError,
@@ -720,6 +738,24 @@ export class ErrorModelFilter implements ExceptionFilter {
     if (retryAfter !== undefined) {
       setRetryAfter(response, retryAfter);
     }
+    // PHASE-058 (W-136 — T-04): THE SCIM ERROR ENVELOPE (RFC 7644 §3.12)
+    // — the /scim/v2 plane renders the RFC's OWN error shape (schemas +
+    // status + detail + the RFC's own scimType where it has one), NEVER
+    // the platform envelope: the IdP's parser contract is the RFC's, and
+    // the plane's every refusal — including the zod/validation shapes
+    // mapped above — carries it. The correlation id rides the standing
+    // response header (never a platform field).
+    const request = ctx.getRequest<Request>();
+    const scimUrl = request.originalUrl?.split("?")[0] ?? "";
+    if (scimUrl.startsWith("/scim/v2/")) {
+      response.status(status).json({
+        schemas: ["urn:ietf:params:scim:api:messages:2.0:Error"],
+        status: String(status),
+        detail: body.message,
+        ...scimTypeOf(body.code),
+      });
+      return;
+    }
     const envelope: ErrorEnvelope = {
       error: { ...body, traceId: getCorrelationId() ?? "" },
     };
@@ -792,6 +828,23 @@ function nestCode(status: number): string {
       return "BAD_REQUEST";
     default:
       return "INTERNAL_ERROR";
+  }
+}
+
+/** PHASE-058 (W-136 — T-04): the SCIM error envelope's optional
+ * `scimType` (RFC 7644 §3.12's own table) — the schema violation and the
+ * group-rule floor carry `invalidValue`; the unsupported patch path
+ * carries `invalidPath`; every other refusal renders no scimType (the
+ * RFC's own default). */
+function scimTypeOf(code: string): { scimType?: string } {
+  switch (code) {
+    case "SCIM_SCHEMA_INVALID":
+    case "SCIM_GROUP_RULE_UNKNOWN":
+      return { scimType: "invalidValue" };
+    case "SCIM_PATCH_UNSUPPORTED":
+      return { scimType: "invalidPath" };
+    default:
+      return {};
   }
 }
 
@@ -1976,6 +2029,39 @@ function domainStatus(error: DomainError): number {
   }
   if (error instanceof ViewNameExistsError) {
     return HttpStatus.CONFLICT;
+  }
+  // PHASE-058 (W-136 — T-04): the SCIM 2.0 plane's typed statuses — the
+  // credential plane (401: the missing presentation + the generic
+  // invalid — no existence disclosure at the bearer plane), the refused
+  // floors (403: revoked · expired · the suspended/sandbox tenant — the
+  // 055 api-keys class), the resource plane (404: A7 parity — unknown ==
+  // foreign), the userName/externalId conflict (409 — RFC 7644 §3.5.1's
+  // own class). The RFC 7644 §3.12 floors (the schema violation · the
+  // unsupported patch path · the group without a configured role rule)
+  // render 400 — the RFC's own invalidValue class; the provisioning
+  // never guesses, never silently defaults.
+  if (error instanceof ScimTokenRequiredError || error instanceof ScimTokenInvalidError) {
+    return HttpStatus.UNAUTHORIZED;
+  }
+  if (
+    error instanceof ScimTokenRevokedError ||
+    error instanceof ScimTokenExpiredError ||
+    error instanceof ScimTenantRefusedError
+  ) {
+    return HttpStatus.FORBIDDEN;
+  }
+  if (error instanceof ScimUserNotFoundError) {
+    return HttpStatus.NOT_FOUND;
+  }
+  if (error instanceof ScimUserAlreadyExistsError) {
+    return HttpStatus.CONFLICT;
+  }
+  if (
+    error instanceof ScimSchemaInvalidError ||
+    error instanceof ScimPatchUnsupportedError ||
+    error instanceof ScimGroupRuleUnknownError
+  ) {
+    return HttpStatus.BAD_REQUEST;
   }
   return HttpStatus.UNPROCESSABLE_ENTITY;
 }

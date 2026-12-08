@@ -1,0 +1,25 @@
+== scim.db.spec (the wave's own suite — W-136, 2026-12-08T23:01:50Z) ==
+ ✓ src/__db__/identity/scim.db.spec.ts (18 tests) 178ms
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Duration  6.76s (transform 656ms, setup 0ms, collect 1.33s, tests 178ms, environment 0ms, prepare 55ms)
+
+== migrations (the 190 chain from zero) ==
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+
+== migrations.spec (the manifest pin) ==
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+
+== identity-isolation (the W-133 A1–A10 battery, re-run at the W-136 head) ==
+ Test Files  1 passed (1)
+      Tests  2478 passed (2478)
+
+== identity-flows + identity-http (regression) ==
+ Test Files  2 passed (2)
+      Tests  35 passed (35)
+
+== sso-core + sso-login + mfa-policy (the 058 siblings' regression + the settings-plane neighbor) ==
+ Test Files  3 passed (3)
+      Tests  25 passed (25)

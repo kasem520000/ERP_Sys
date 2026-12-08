@@ -14,12 +14,17 @@ import { InvitationService } from "./application/invitation-service";
 import { UsersService } from "./application/users-service";
 import { SsoConfigService } from "./application/sso-config-service";
 import { SsoLoginService } from "./application/sso-login-service";
+import { ScimTokenService } from "./application/scim-token-service";
+import { ScimProvisioningService } from "./application/scim-provisioning-service";
+import { ScimGuardLifetime, ScimGuardRegistrar } from "../../infra/auth/scim-guard-registrar";
 import { SessionsController } from "./presentation/sessions.controller";
 import { MfaController } from "./presentation/mfa.controller";
 import { PasswordController } from "./presentation/password.controller";
 import { UsersController } from "./presentation/users.controller";
 import { SsoConfigsController } from "./presentation/sso-configs.controller";
 import { SsoLoginController } from "./presentation/sso-login.controller";
+import { ScimController } from "./presentation/scim.controller";
+import { ScimTokensController } from "./presentation/scim-tokens.controller";
 
 /**
  * Identity module (PHASE-003): users, memberships, roles, permissions,
@@ -44,6 +49,14 @@ import { SsoLoginController } from "./presentation/sso-login.controller";
     // routes (the pre-session class — the tenant-resolved redirect + the
     // single callback; matrix §3.34's own route-plane reading).
     SsoLoginController,
+    // PHASE-058 (W-136 — T-04): the SCIM 2.0 plane — the RFC 7644
+    // Users/Groups/ServiceProviderConfig surface (bearer-authenticated
+    // through its OWN middleware — NEVER a session, NEVER PUBLIC_ROUTES —
+    // D-05/D-20's own letter) + the token console's session-plane family
+    // (feature-gated on identity.enterprise_sso, permission-guarded on
+    // identity.scim — matrix §3.34).
+    ScimController,
+    ScimTokensController,
   ],
   providers: [
     PasswordService,
@@ -59,6 +72,18 @@ import { SsoLoginController } from "./presentation/sso-login.controller";
     // D-04 account-linking/JIT policy + the session issuance — ledger-
     // free, the out-of-scope fence on the shipped login stack).
     SsoLoginService,
+    // PHASE-058 (W-136 — T-04): the SCIM plane's own pair — the token
+    // console service (the show-once law + the rotation pair + the
+    // pre-auth resolution with the throttled last-used stamp) and the
+    // provisioning service (the RFC 7644 Users/Groups mapping + the
+    // group→role rules + the provisioning audit) — both ledger-free by
+    // design (the red line §6.3). The raw SCIM guard registrar mounts the
+    // bearer middleware at provider-instantiation time (the 055
+    // public-api guard's own class — before Nest mounts the routes).
+    ScimTokenService,
+    ScimProvisioningService,
+    ScimGuardRegistrar,
+    ScimGuardLifetime,
     // PHASE-024 T4: the enrollment bootstrap (ADR-0015 §4 enforcement) —
     // the same PasswordService/SessionService/AuditService substrate as
     // login, so the credential discipline is identical by construction.

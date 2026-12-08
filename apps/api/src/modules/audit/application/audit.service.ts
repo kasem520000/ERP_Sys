@@ -41,6 +41,10 @@ export interface AuditEventRow {
   /** PHASE-055 (W-92 — migration 0164): the KEY-actor axis — set (with
    * actor_id NULL) when the write rode a public-plane key principal. */
   actorApiKeyId: string | null;
+  /** PHASE-058 (W-136 — T-04, migration 0190): the SCIM-TOKEN-actor
+   * axis — set (with actor_id NULL) when the write rode the SCIM
+   * provisioning plane's token principal (the credential's own trail). */
+  actorScimTokenId: string | null;
   action: string;
   entityType: string;
   entityId: string;

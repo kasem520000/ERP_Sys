@@ -101,6 +101,11 @@ export const auditEvents = pgTable(
     // key-principal write's trail names the KEY (the composite FK to
     // api_keys; actor_id stays the USER axis, the users FK holds).
     actorApiKeyId: uuid("actor_api_key_id"),
+    // PHASE-058 (W-136 — T-04, migration 0190): the SCIM-TOKEN-actor
+    // axis — a provisioning write's trail names the TOKEN (the composite
+    // FK to scim_tokens; the 0164 key-actor precedent, the same law for
+    // the SCIM credential class).
+    actorScimTokenId: uuid("actor_scim_token_id"),
     action: text("action").notNull(),
     entityType: text("entity_type").notNull(),
     entityId: uuid("entity_id").notNull(),

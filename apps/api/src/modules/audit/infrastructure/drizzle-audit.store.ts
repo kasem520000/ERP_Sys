@@ -39,6 +39,11 @@ export class DrizzleAuditStore extends AuditStore {
     // composite FK holds for the ambient tenant's key, and GARBAGE keeps
     // riding it so the FK still refuses — the floor never silently
     // drops an actor).
+    // PHASE-058 (W-136 — T-04, migration 0190): THE SCIM-ACTOR AXIS —
+    // the same law for the SCIM credential class: the provisioning
+    // audit trails carry the TOKEN's identity (D-05), so a SCIM-token
+    // uuid rides actor_scim_token_id (its own composite FK); anything
+    // else still falls to actor_api_key_id (the garbage floor holds).
     const actor = event.actorId ?? null;
     await tx.insert(auditEvents).values({
       id: generateUuidV7(),
@@ -55,7 +60,13 @@ export class DrizzleAuditStore extends AuditStore {
       actorApiKeyId:
         actor === null
           ? null
-          : sql`(SELECT CASE WHEN EXISTS (SELECT 1 FROM "users" u WHERE u."id" = ${actor}::uuid) THEN NULL ELSE ${actor}::uuid END)`,
+          : sql`(SELECT CASE WHEN EXISTS (SELECT 1 FROM "users" u WHERE u."id" = ${actor}::uuid) THEN NULL
+                             WHEN EXISTS (SELECT 1 FROM "scim_tokens" s WHERE s."id" = ${actor}::uuid) THEN NULL
+                             ELSE ${actor}::uuid END)`,
+      actorScimTokenId:
+        actor === null
+          ? null
+          : sql`(SELECT CASE WHEN EXISTS (SELECT 1 FROM "scim_tokens" s WHERE s."id" = ${actor}::uuid) THEN ${actor}::uuid ELSE NULL END)`,
       action: event.action,
       entityType: event.entityType,
       entityId: event.entityId,
@@ -170,6 +181,10 @@ function toRow(row: typeof auditEvents.$inferSelect): AuditEventRow {
     // row (the console's per-key trail — actor_id NULL + this set is a
     // key-principal write's own shape).
     actorApiKeyId: row.actorApiKeyId,
+    // PHASE-058 (W-136 — T-04, migration 0190): the scim-token-actor
+    // axis rides the row (the provisioning plane's own credential
+    // trail — the token's id, never a fabricated user).
+    actorScimTokenId: row.actorScimTokenId,
     action: row.action,
     entityType: row.entityType,
     entityId: row.entityId,

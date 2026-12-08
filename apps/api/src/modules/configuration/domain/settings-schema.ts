@@ -144,6 +144,17 @@ export const SETTINGS_REGISTRY: Readonly<Record<string, SettingDefinition>> = Ob
     description:
       "MFA enforcement policy: inherit the plan's mandatory roles or override with an explicit tenant list.",
   }),
+  // PHASE-058 (W-136 — T-04, CR-28/IN-30): the SCIM group→role rules
+  // (D-05 — the provisioning plane's own vocabulary): a group displayName
+  // the IdP pushes maps to a platform role key; a group WITHOUT a rule
+  // refuses typed at the provisioning seam (never a silent default role).
+  "identity.scim.group_roles": Object.freeze({
+    key: "identity.scim.group_roles",
+    schema: z.record(z.string().min(1).max(200), z.string().min(1).max(100)),
+    default: {},
+    description:
+      "SCIM provisioning rules: the IdP group displayName → the platform role key assigned on user creation (a group without a rule is a typed provisioning refusal).",
+  }),
   // PHASE-014 T8: onboarding journey completion state (Journey A steps
   // A1–A9; skip is honest and resumable — the state records exactly where
   // the tenant stopped, never a fabricated "done").
