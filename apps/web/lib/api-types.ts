@@ -10140,3 +10140,389 @@ export interface AlertEvalOutcomeView {
   alertNo: string;
   status: string;
 }
+
+// -- PHASE-058 (W-147 — T-14, D-21, dated 2026-12-09): the identity &
+// governance web plane's view types (the wire rows VERBATIM — the
+// DATA-SLOT law; the identifiers render mono dir=ltr, never translated) --
+
+/** GET /identity/federation/sso — the SSO configuration register's row
+ * (the sealed client secret NEVER leaves the server — hasSealedSecret is
+ * the state-only display law; the SAML metadata rides the write plane). */
+export interface SsoConfigRowView {
+  id: string;
+  configNo: string;
+  name: string;
+  nameAr: string | null;
+  protocol: "SAML" | "OIDC";
+  status: "DRAFT" | "VERIFIED" | "ACTIVE" | "SUSPENDED";
+  oidcDiscoveryUrl: string | null;
+  oidcClientId: string | null;
+  attributeMapping: Record<string, unknown>;
+  jitRules: Record<string, unknown>;
+  verifiedDomains: readonly string[];
+  displayOrder: number;
+  hasSealedSecret: boolean;
+  createdAt: string;
+  updatedAt: string;
+  version: number;
+}
+
+/** GET /identity/federation/scim/tokens — the hashed-at-rest register (the
+ * tokenPrefix is the only display fragment; the raw token rides the
+ * issuance EXACTLY ONCE — the 055/056 sealed-token law). */
+export interface ScimTokenRowView {
+  id: string;
+  name: string;
+  tokenPrefix: string;
+  rotatedFrom: string | null;
+  expiresAt: string | null;
+  lastUsedAt: string | null;
+  revokedAt: string | null;
+  createdAt: string;
+}
+
+/** POST /identity/federation/scim/tokens — the issuance envelope (the raw
+ * token shown EXACTLY ONCE). */
+export interface ScimIssuanceView {
+  token: ScimTokenRowView;
+  rawToken: string;
+}
+
+/** GET /identity/federation/ldap — the connector profile register (the
+ * sealed bind credentials NEVER render — hasSealedCredentials is the
+ * state; the sync state rides every row). */
+export interface LdapConfigRowView {
+  id: string;
+  configNo: string;
+  name: string;
+  nameAr: string | null;
+  host: string;
+  port: number;
+  useLdaps: boolean;
+  bindDn: string;
+  searchBase: string;
+  userFilter: string;
+  groupFilters: readonly string[];
+  groupRoleMap: Record<string, string>;
+  attributeMap: Record<string, string>;
+  syncCron: string;
+  status: "DRAFT" | "VERIFIED" | "ACTIVE" | "SUSPENDED";
+  lastSyncAt: string | null;
+  lastSyncStatus: "OK" | "FAILED" | null;
+  lastSyncError: string | null;
+  hasSealedCredentials: boolean;
+  createdAt: string;
+  updatedAt: string;
+  version: number;
+}
+
+/** GET /governance/dsr — the data-subject-request register's row (the SLA
+ * clocks ride every row; the export artifact + the anonymization evidence
+ * render as recorded). */
+export interface DsrRowView {
+  id: string;
+  requestNo: string;
+  subjectType: "PARTNER_CONTACT" | "EMPLOYEE" | "USER";
+  subjectRef: string;
+  subjectEmail: string | null;
+  requestType: "ACCESS" | "ERASE" | "PORTABILITY" | "RECTIFICATION";
+  status: "INTAKE" | "VERIFIED" | "IN_PROGRESS" | "FULFILLED" | "REJECTED" | "WITHDRAWN";
+  identityVerified: boolean;
+  legalHold: boolean;
+  receivedAt: string;
+  verifiedAt: string | null;
+  dueAt: string | null;
+  fulfilledAt: string | null;
+  handlerId: string | null;
+  exportArtifact: Record<string, unknown> | null;
+  anonymizationEvidence: Record<string, unknown> | null;
+  notes: string | null;
+  createdAt: string;
+  updatedAt: string;
+  version: number;
+}
+
+/** GET /governance/retention — the retention policy register's row (the
+ * last-run/dry-run counts render VERBATIM as the sweep's own record). */
+export interface RetentionPolicyRowView {
+  id: string;
+  policyNo: string;
+  entityClass: "partner_contact" | "employee";
+  periodMonths: number;
+  action: "ANONYMIZE" | "PURGE";
+  legalHold: boolean;
+  active: boolean;
+  lastRunAt: string | null;
+  lastRunCounts: Record<string, unknown> | null;
+  lastDryRunAt: string | null;
+  lastDryRunCounts: Record<string, unknown> | null;
+  notes: string | null;
+  createdAt: string;
+  updatedAt: string;
+  version: number;
+}
+
+/** POST /governance/retention/:id/dry-run — the preview's honest counts
+ * (the sweep's own read, zero client-side recomputation). */
+export interface RetentionDryRunView {
+  policy: RetentionPolicyRowView;
+  counts: Record<string, unknown>;
+}
+
+/** POST /governance/retention/:id/run — the run's honest result. */
+export interface RetentionRunView {
+  policy: RetentionPolicyRowView;
+  counts: Record<string, unknown>;
+}
+
+/** GET /governance/consent — the consent register's row (the purpose ×
+ * channel matrix; the frozen-evidence withdrawal). */
+export interface ConsentRowView {
+  id: string;
+  partnerContactId: string;
+  partnerId: string | null;
+  contactName: string | null;
+  contactEmail: string | null;
+  contactPhone: string | null;
+  purpose: string;
+  channel: "EMAIL" | "WHATSAPP" | "SMS";
+  grantedAt: string;
+  withdrawnAt: string | null;
+  evidenceSource: string | null;
+  notes: string | null;
+  createdAt: string;
+  updatedAt: string;
+  version: number;
+}
+
+/** GET /governance/audit — the internal-audit register's row (the
+ * PROGRAM/ENGAGEMENT/FINDING kinds share the one register). */
+export interface AuditRecordRowView {
+  id: string;
+  recordNo: string;
+  kind: "PROGRAM" | "ENGAGEMENT" | "FINDING";
+  parentId: string | null;
+  title: string;
+  titleAr: string | null;
+  description: string | null;
+  periodStart: string | null;
+  periodEnd: string | null;
+  programStatus: "PLANNED" | "ACTIVE" | "COMPLETED" | "CANCELLED" | null;
+  severity: "LOW" | "MEDIUM" | "HIGH" | "CRITICAL" | null;
+  findingStatus: "OPEN" | "IN_PROGRESS" | "CLOSED" | null;
+  capaRef: string | null;
+  targetDate: string | null;
+  closedAt: string | null;
+  ownerId: string | null;
+  createdAt: string;
+  updatedAt: string;
+  version: number;
+}
+
+/** GET /governance/risk — the risk register's row (the 1..5 likelihood ×
+ * impact axes render as recorded, never recomputed into a score). */
+export interface RiskEntryRowView {
+  id: string;
+  riskNo: string;
+  category: string;
+  title: string;
+  titleAr: string | null;
+  description: string | null;
+  likelihood: number;
+  impact: number;
+  mitigation: string | null;
+  treatment: "MITIGATE" | "ACCEPT" | "TRANSFER" | "AVOID";
+  ownerId: string | null;
+  reviewCycleDays: number;
+  nextReviewAt: string | null;
+  status: "OPEN" | "MITIGATED" | "CLOSED";
+  createdAt: string;
+  updatedAt: string;
+  version: number;
+}
+
+/** GET /governance/fraud/rules — the fraud rules register's row (the
+ * heuristic params render VERBATIM — the deterministic-only law). */
+export interface FraudRuleRowView {
+  id: string;
+  ruleNo: string;
+  name: string;
+  nameAr: string | null;
+  kind: "THRESHOLD" | "DEVIATION";
+  target: "GL" | "USER_BEHAVIOR";
+  params: Record<string, unknown>;
+  scheduleCron: string;
+  severity: "LOW" | "MEDIUM" | "HIGH" | "CRITICAL";
+  active: boolean;
+  lastFiredAt: string | null;
+  lastEvaluatedAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+  version: number;
+}
+
+/** GET /governance/fraud/cases — the case queue's row (the investigation
+ * states + the disposition render as the engine recorded them). */
+export interface FraudCaseRowView {
+  id: string;
+  caseNo: string;
+  ruleId: string;
+  subjectType: "USER" | "PARTNER" | "ACCOUNT";
+  subjectRef: string;
+  summary: string;
+  detail: Record<string, unknown>;
+  status: "OPEN" | "INVESTIGATING" | "ESCALATED" | "DISPOSED";
+  disposition: "SUBSTANTIATED" | "UNSUBSTANTIATED" | "POLICY_ACTION" | "ESCALATED_EXTERNAL" | null;
+  assignedTo: string | null;
+  openedAt: string;
+  closedAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+  version: number;
+}
+
+/** GET /governance/sod/rules — the SoD matrix's row (the role-pair
+ * conflict rules + the exception entries render as recorded). */
+export interface SodExceptionEntryView {
+  approverId: string;
+  reason: string;
+  expiresAt: string;
+}
+
+export interface SodRuleRowView {
+  id: string;
+  ruleNo: string;
+  name: string;
+  nameAr: string | null;
+  roleA: string;
+  roleB: string;
+  severity: "BLOCKING" | "WARNING";
+  description: string | null;
+  compensatingControl: string | null;
+  exceptions: readonly SodExceptionEntryView[];
+  active: boolean;
+  createdAt: string;
+  updatedAt: string;
+  version: number;
+}
+
+/** GET /governance/signatures — the e-signature request register's row
+ * (the 64-hex document hash renders mono; the authority record rides the
+ * row — the W-145/W-146 binding's own evidence). */
+export interface SignatureRequestRowView {
+  id: string;
+  requestNo: string;
+  docType: "DOCUMENT" | "REPORT_SNAPSHOT";
+  docRef: string;
+  docLabel: string | null;
+  documentHash: string;
+  signerType: "USER" | "PARTNER_CONTACT";
+  signerUserId: string | null;
+  signerPartnerContactId: string | null;
+  signerName: string;
+  signerEmail: string | null;
+  status: "SENT" | "VIEWED" | "SIGNED" | "DECLINED" | "EXPIRED" | "INVALIDATED";
+  authorityRuleNo: string | null;
+  authorityCheckedAt: string | null;
+  authorityOutcome: "PASS" | "REJECTED" | "NOT_APPLICABLE" | null;
+  expiresAt: string | null;
+  completedAt: string | null;
+  notes: string | null;
+  createdAt: string;
+  updatedAt: string;
+  version: number;
+}
+
+/** GET /governance/signatures/:id — the append-only events ledger (the
+ * evidence register — no edit, no delete, the viewer ALONE). */
+export interface SignatureEventRowView {
+  id: string;
+  requestId: string;
+  eventKind: "SENT" | "VIEWED" | "SIGNED" | "DECLINED" | "INVALIDATED";
+  ip: string | null;
+  userAgent: string | null;
+  hashVerified: boolean;
+  note: string | null;
+  createdAt: string;
+}
+
+/** GET /governance/authority/rules — the signing-authority matrix's row
+ * (the ceiling is the wire's numeric string — never a float). */
+export interface AuthorityRuleRowView {
+  id: string;
+  ruleNo: string;
+  roleKey: string;
+  documentType: string;
+  amountCeiling: string | null;
+  currency: string;
+  effectiveFrom: string;
+  effectiveTo: string | null;
+  delegation: Record<string, unknown> | null;
+  sourcePolicyRef: string | null;
+  active: boolean;
+  notes: string | null;
+  createdAt: string;
+  updatedAt: string;
+  version: number;
+}
+
+/** POST /governance/authority/evaluate — the evaluation's verdict (the
+ * workflow amount-branching's queryable read — PASS · REJECTED over ·
+ * REJECTED on a covered type without a rule · NOT_APPLICABLE on an
+ * uncovered type). */
+export interface AuthorityEvaluationView {
+  outcome: "PASS" | "REJECTED" | "NOT_APPLICABLE";
+  ruleNo: string | null;
+  ceiling: string | null;
+  currency: string | null;
+}
+
+/** GET /governance/resolutions — the board-resolutions register's row
+ * (the bilingual text + the append-only amendment history VERBATIM). */
+export interface ResolutionAmendmentView {
+  at: string;
+  by: string | null;
+  text: string;
+}
+
+export interface BoardResolutionRowView {
+  id: string;
+  resolutionNo: string;
+  meetingDate: string;
+  title: string;
+  titleAr: string | null;
+  resolutionText: string;
+  resolutionTextAr: string | null;
+  effectiveDate: string;
+  status: "DRAFT" | "ADOPTED" | "RESIDED";
+  attachments: readonly unknown[];
+  authorizedTransactions: readonly unknown[];
+  amendments: readonly ResolutionAmendmentView[];
+  notes: string | null;
+  createdAt: string;
+  updatedAt: string;
+  version: number;
+}
+
+/** GET /governance/contracts — the contract-obligations register's row (the
+ * closed due/recurrence shape + the penalty pair render as recorded). */
+export interface ContractObligationRowView {
+  id: string;
+  obligationNo: string;
+  contractFamily: "SERVICE" | "PURCHASING" | "SUBCONTRACTOR";
+  contractRef: string;
+  counterpartyRef: string;
+  duty: string;
+  dutyAr: string | null;
+  dueRule: Record<string, unknown>;
+  penaltyExposure: string | null;
+  penaltyCurrency: string | null;
+  evidenceRef: string | null;
+  status: "ACTIVE" | "FULFILLED" | "BREACHED" | "TERMINATED" | "EXPIRED";
+  nextDueAt: string | null;
+  lastAlertAt: string | null;
+  notes: string | null;
+  createdAt: string;
+  updatedAt: string;
+  version: number;
+}

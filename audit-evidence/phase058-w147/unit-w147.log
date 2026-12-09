@@ -1,0 +1,38 @@
+== the W-147 web-wave specs (15 files · 77 arms) — 2026-12-09 ==
+ ✓ components/__tests__/sso-configs-board.test.tsx (5 tests)
+ ✓ components/__tests__/scim-tokens-board.test.tsx (5 tests)
+ ✓ components/__tests__/ldap-configs-board.test.tsx (5 tests)
+ ✓ components/__tests__/dsr-board.test.tsx (6 tests)
+ ✓ components/__tests__/retention-board.test.tsx (5 tests)
+ ✓ components/__tests__/consent-board.test.tsx (5 tests)
+ ✓ components/__tests__/audit-program-board.test.tsx (5 tests)
+ ✓ components/__tests__/risk-board.test.tsx (5 tests)
+ ✓ components/__tests__/fraud-board.test.tsx (6 tests)
+ ✓ components/__tests__/sod-board.test.tsx (5 tests)
+ ✓ components/__tests__/signature-board.test.tsx (5 tests)
+ ✓ components/__tests__/authority-board.test.tsx (5 tests)
+ ✓ components/__tests__/resolutions-board.test.tsx (6 tests)
+ ✓ components/__tests__/contract-obligations-board.test.tsx (5 tests)
+ ✓ components/__tests__/governance-nav-rows.test.tsx (4 tests)
+ Test Files  15 passed (15)
+      Tests  77 passed (77)
+
+== the FULL web battery (the standing regression + the new) ==
+ Test Files  103 passed (103)
+      Tests  567 passed (567)
+
+== the ui package battery ==
+ Tests  43 passed (43) — the behavior test's binding-order list + the
+ structural proof extended to 14 groups in the SAME increment.
+
+== the contracts package battery ==
+ Tests  56 passed (56)
+
+== the api unit battery ==
+ Test Files  107 passed (107)
+      Tests  1347 passed (1347)
+ (the playwright chromium-headless-shell re-provisioned first — the
+ zatca-qr-decode spec's environmental binary, the W-110 §0a class)
+
+== docs:validate ==
+35/35 checks passed.

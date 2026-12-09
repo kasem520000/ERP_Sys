@@ -107,6 +107,21 @@ import {
   CalendarDays,
   FolderOutput,
   Pyramid,
+  // PHASE-058 (W-147 — T-14) nav icons (one-line registry review entry
+  // each; non-directional — the governance gavel, the audit clipboard, the
+  // SSO fingerprint, the SCIM key, the LDAP network, the e-signature pen,
+  // the authority scales, the resolutions scroll, the DSR subject cog,
+  // the fraud siren).
+  Gavel,
+  ClipboardCheck,
+  Fingerprint,
+  KeyRound,
+  Network,
+  FileSignature,
+  Scale,
+  Scroll,
+  UserCog,
+  Siren,
 } from "lucide-react";
 
 import { cn } from "./cn";
@@ -269,6 +284,18 @@ export const ICON_REGISTRY = {
   "folder-output": FolderOutput,
   "shield-check": ShieldCheck,
   "pyramid": Pyramid,
+  // PHASE-058 (W-147 — T-14) nav icons (one-line registry review entry
+  // each; non-directional — the governance family's own glyphs).
+  "gavel": Gavel,
+  "clipboard-check": ClipboardCheck,
+  "fingerprint": Fingerprint,
+  "key-round": KeyRound,
+  "network": Network,
+  "file-signature": FileSignature,
+  "scale": Scale,
+  "scroll": Scroll,
+  "user-cog": UserCog,
+  "siren": Siren,
 } as const;
 
 export type IconName = keyof typeof ICON_REGISTRY;

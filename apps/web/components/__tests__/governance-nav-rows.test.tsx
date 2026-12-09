@@ -1,0 +1,113 @@
+/**
+ * PHASE-058 (W-147 — T-14, D-21) THE GOVERNANCE BOARDS' navigation row
+ * pins (the tax-nav-rows pattern: the NAV_ITEMS contract is BINDING data —
+ * the sidebar, the command menu (⌘K — OA-04) and the mobile tabs all
+ * consume it): every declared row carries the exact id, route, the
+ * 0187-seeded feature flag (governance.suite / identity.enterprise_sso)
+ * and the 0187-seeded permission key, and BOTH label sides present (real
+ * Arabic on the ar side — Arabic-first). The governance group rides
+ * NAV_GROUPS as the FOURTEENTH group (after analytics — the oversight
+ * adjacency).
+ */
+import { describe, expect, it } from "vitest";
+
+import { NAV_GROUPS, NAV_ITEMS } from "@erp/contracts";
+
+function rowByRoute(route: string) {
+  return NAV_ITEMS.find((item) => item.route === route);
+}
+
+const GOV_ROWS: ReadonlyArray<{
+  route: string;
+  id: string;
+  permission: string;
+}> = [
+  { route: "/governance/audit", id: "governance.audit", permission: "governance.audit" },
+  { route: "/governance/risk", id: "governance.risk", permission: "governance.risk" },
+  { route: "/governance/fraud", id: "governance.fraud", permission: "governance.fraud" },
+  { route: "/governance/sod", id: "governance.sod", permission: "governance.sod" },
+  {
+    route: "/governance/signatures",
+    id: "governance.signatures",
+    permission: "governance.signatures",
+  },
+  {
+    route: "/governance/authority",
+    id: "governance.authority",
+    permission: "governance.authority",
+  },
+  {
+    route: "/governance/resolutions",
+    id: "governance.resolutions",
+    permission: "governance.resolutions",
+  },
+  {
+    route: "/governance/contracts",
+    id: "governance.contracts",
+    permission: "governance.contracts",
+  },
+  { route: "/governance/dsr", id: "governance.dsr", permission: "governance.dsr" },
+  { route: "/governance/consent", id: "governance.consent", permission: "governance.consent" },
+  {
+    route: "/governance/retention",
+    id: "governance.retention",
+    permission: "governance.retention",
+  },
+];
+
+const FEDERATION_ROWS: ReadonlyArray<{
+  route: string;
+  id: string;
+  permission: string;
+}> = [
+  { route: "/settings/sso", id: "settings.federation_sso", permission: "identity.sso" },
+  { route: "/settings/scim", id: "settings.federation_scim", permission: "identity.scim" },
+  { route: "/settings/ldap", id: "settings.federation_ldap", permission: "identity.ldap" },
+];
+
+describe("PHASE-058 W-147 — the governance boards' navigation rows (NAV_ITEMS 156 → 170)", () => {
+  it("the governance group ships as the FOURTEENTH group (after analytics, before partners)", () => {
+    const order = NAV_GROUPS.map((group) => group.id);
+    expect(order.indexOf("governance")).toBe(order.indexOf("analytics") + 1);
+    expect(order.indexOf("governance")).toBe(order.indexOf("partners") - 1);
+    expect(NAV_GROUPS.length).toBe(14);
+  });
+
+  it("NAV_ITEMS 156 → 170 — the governance eleven + the federation settings' three are the wave's exact count", () => {
+    expect(NAV_ITEMS.filter((item) => item.parentGroup === "governance")).toHaveLength(11);
+    expect(NAV_ITEMS.filter((item) => item.id.startsWith("settings.federation_"))).toHaveLength(3);
+    expect(NAV_ITEMS).toHaveLength(170);
+  });
+
+  it("every governance row carries the 0187-seeded flag + permission; the federation rows the SSO flag", () => {
+    for (const row of GOV_ROWS) {
+      expect(rowByRoute(row.route)).toMatchObject({
+        id: row.id,
+        featureKey: "governance.suite",
+        permission: row.permission,
+        route: row.route,
+        parentGroup: "governance",
+        branchScoped: false,
+      });
+    }
+    for (const row of FEDERATION_ROWS) {
+      expect(rowByRoute(row.route)).toMatchObject({
+        id: row.id,
+        featureKey: "identity.enterprise_sso",
+        permission: row.permission,
+        route: row.route,
+        parentGroup: "settings",
+        branchScoped: false,
+      });
+    }
+  });
+
+  it("BOTH label sides present on every new row (real Arabic on the ar side — Arabic-first)", () => {
+    for (const row of [...GOV_ROWS, ...FEDERATION_ROWS]) {
+      const navRow = rowByRoute(row.route);
+      expect(navRow?.label.ar.length).toBeGreaterThan(3);
+      expect(navRow?.label.en.length).toBeGreaterThan(3);
+      expect(navRow?.label.ar).not.toBe(navRow?.label.en);
+    }
+  });
+});

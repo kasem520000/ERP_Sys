@@ -151,7 +151,10 @@ describe("navigation resolution (NAVIGATION_MODEL §2 — server-only)", () => {
     // hr (binding group order — hr ships last by NAVIGATION_MODEL §1; the
     // tax & compliance group inserted at PHASE-054 W-79 after treasury);
     // PHASE-057 W-127 (D-19): the BI & analytics group
-    // (التحليلات وذكاء الأعمال) inserted after reports.
+    // (التحليلات وذكاء الأعمال) inserted after reports;
+    // PHASE-058 W-147 (D-21): the governance & compliance group
+    // (الحوكمة والامتثال) inserted after analytics — the FOURTEENTH
+    // group.
     expect(resolved.groups.map((g) => g.id)).toEqual([
       "home",
       "sales",
@@ -163,6 +166,7 @@ describe("navigation resolution (NAVIGATION_MODEL §2 — server-only)", () => {
       "tax",
       "reports",
       "analytics",
+      "governance",
       "partners",
       "settings",
       "hr",
@@ -237,7 +241,7 @@ describe("navigation resolution (NAVIGATION_MODEL §2 — server-only)", () => {
     expect(resolved.shortcuts["g h"]?.id).toBe("home.dashboard");
   });
 
-  it("a fully-entitled future registry renders all 13 groups in binding order (structural proof)", () => {
+  it("a fully-entitled future registry renders all 14 groups in binding order (structural proof)", () => {
     const synthetic: NavItem[] = [...NAV_ITEMS];
     for (const group of NAV_GROUPS) {
       if (group.id === "home" || group.id === "settings") continue;
@@ -257,7 +261,7 @@ describe("navigation resolution (NAVIGATION_MODEL §2 — server-only)", () => {
       featureKeys: new Set(["platform.registration", ...allKeys]),
       permissions: allPerms,
     });
-    expect(resolved.groups).toHaveLength(13);
+    expect(resolved.groups).toHaveLength(14);
     expect(resolved.groups.map((g) => g.id)).toEqual(NAV_GROUPS.map((g) => g.id));
   });
 });

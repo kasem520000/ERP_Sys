@@ -1,0 +1,39 @@
+== THE W-147 REGISTRY COUNTS — 2026-12-09 ==
+
+-- NAV_ITEMS (packages/contracts/src/navigation.ts) --
+NAV_ITEMS count: 170 (156 → 170 — the governance group's eleven + the settings federation trio)
+accounting 20
+analytics 5
+governance 11 (NEW — the FOURTEENTH group, after analytics)
+home 5
+hr 14
+inventory 16
+manufacturing 13
+partners 3
+purchasing 16
+reports 3
+sales 10
+settings 29 (26 + the federation trio)
+tax 10
+treasury 15
+
+-- NAV_GROUPS: 14 (13 → 14 — +governance) --
+
+-- The i18n dictionaries (apps/web/i18n/dictionaries.ts) --
+ar=9561 keys = en=9561 keys (100% parity, no empty values; the W-147
+addition: the 15 nav keys + the 638 board keys + the 6 obligation-status
+labels + the evidence-column key = 659 new keys x2 AR/EN)
+
+-- The icon registry (packages/ui/src/utils/icons.tsx) --
++10 non-directional glyphs (gavel · clipboard-check · fingerprint ·
+key-round · network · file-signature · scale · scroll · user-cog ·
+siren — one-line registry review entries each, never mirrored)
+== i18n key parity: ar=9561 keys, en=9561 keys ==
+ar/en catalogs at 100% key parity; no empty values.
+
+-- The pinned test-count flips (the pin-site law) --
+analytics-nav-rows: NAV_ITEMS 170, NAV_GROUPS 14, governance after analytics
+payments-commerce-nav-rows: NAV_ITEMS 170
+tax-nav-rows: NAV_GROUPS 14
+ui behavior.test: the binding order list +governance after analytics; the
+structural proof 14 groups

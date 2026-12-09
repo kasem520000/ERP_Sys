@@ -1,0 +1,11 @@
+== typecheck + lint (W-147, 2026-12-09) ==
+
+== turbo run typecheck lint --force (16 tasks, sequential) ==
+ Tasks:    16 successful, 16 total
+ @erp/web#typecheck: tsc 0 errors
+ @erp/ui#typecheck: tsc 0 errors
+ @erp/contracts#typecheck: tsc 0 errors
+ @erp/api#typecheck: tsc 0 errors
+ @erp/web#lint: eslint 0 problems
+ (all 16 package tasks green — web · ui · contracts · api · desktop ·
+ mobile · config · domain-core · sync-core typecheck + lint)

@@ -370,6 +370,28 @@ const FALLBACK_CRUMBS: Record<string, { group?: keyof Dictionary; label: keyof D
   // five-row NAV law — reachable from the builder board's share dialog
   // and the direct URL; the PHASE-020 sync-screens precedent).
   "analytics/shares": { group: "navAnalytics", label: "analyticsSharesTitle" },
+  // -- PHASE-058 (W-147 — T-14, D-21): the identity-federation settings
+  // trio + the governance suite's FOURTEENTH group. The registry rows
+  // settings.federation_sso / settings.federation_scim /
+  // settings.federation_ldap / governance.* (contracts NAV_ITEMS,
+  // 156 → 170) drive the sidebar + ⌘K; these fallbacks cover nav-fetch
+  // failure (the support-sessions rule — crumbs only; the sidebar stays
+  // registry-driven).
+  "settings/sso": { group: "navSettings", label: "navFederationSso" },
+  "settings/scim": { group: "navSettings", label: "navFederationScim" },
+  "settings/ldap": { group: "navSettings", label: "navFederationLdap" },
+  governance: { group: "navGovernanceSection", label: "navGovernanceSection" },
+  "governance/audit": { group: "navGovernanceSection", label: "navGovAudit" },
+  "governance/risk": { group: "navGovernanceSection", label: "navGovRisk" },
+  "governance/fraud": { group: "navGovernanceSection", label: "navGovFraud" },
+  "governance/sod": { group: "navGovernanceSection", label: "navGovSod" },
+  "governance/signatures": { group: "navGovernanceSection", label: "navGovSignatures" },
+  "governance/authority": { group: "navGovernanceSection", label: "navGovAuthority" },
+  "governance/resolutions": { group: "navGovernanceSection", label: "navGovResolutions" },
+  "governance/contracts": { group: "navGovernanceSection", label: "navGovContracts" },
+  "governance/dsr": { group: "navGovernanceSection", label: "navGovDsr" },
+  "governance/consent": { group: "navGovernanceSection", label: "navGovConsent" },
+  "governance/retention": { group: "navGovernanceSection", label: "navGovRetention" },
 };
 
 /**

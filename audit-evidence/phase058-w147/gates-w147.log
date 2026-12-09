@@ -1,0 +1,30 @@
+== gates (W-147, 2026-12-09) ==
+
+== the drift CLI ==
+[permissions-drift] OK — matrix 431 keys, seed 431 keys (unchanged — the
+web plane adds zero routes; the API plane was already W-146's delivery)
+
+== docs:validate ==
+35/35 checks passed.
+
+== typecheck (all packages, turbo --force sequential) ==
+16/16 tasks OK (0 errors)
+
+== lint (all packages) ==
+16/16 tasks OK (0 problems)
+
+== the web battery ==
+ Test Files  103 passed (103)
+      Tests  567 passed (567)
+
+== the api unit battery ==
+ Test Files  107 passed (107)
+      Tests  1347 passed (1347)
+
+== i18n parity ==
+ar/en catalogs at 100% key parity (9,561 = 9,561); no empty values.
+
+== the route constants (the register's own recount) ==
+ROUTE_PERMISSIONS=1562 (unchanged — W-146's delivery)
+SESSION_ROUTES=41 (unchanged)
+PUBLIC_ROUTES=22 (unchanged)

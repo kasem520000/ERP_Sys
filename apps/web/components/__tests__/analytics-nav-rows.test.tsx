@@ -48,17 +48,17 @@ const ROWS: ReadonlyArray<{
   },
 ];
 
-describe("PHASE-057 W-127 — the BI & analytics boards' navigation rows (NAV_ITEMS 151 → 156)", () => {
-  it("the analytics group ships in the binding group order (after reports, before partners) — the 13th group", () => {
+describe("PHASE-057 W-127 — the BI & analytics boards' navigation rows (NAV_ITEMS 151 → 156; PHASE-058 W-147 extends the standing count 156 → 170 — the governance group's eleven rows + the federation settings' three)", () => {
+  it("the analytics group ships in the binding group order (after reports, before governance) — the 13th group", () => {
     const order = NAV_GROUPS.map((group) => group.id);
     expect(order.indexOf("analytics")).toBe(order.indexOf("reports") + 1);
-    expect(order.indexOf("analytics")).toBe(order.indexOf("partners") - 1);
-    expect(NAV_GROUPS.length).toBe(13);
+    expect(order.indexOf("analytics")).toBe(order.indexOf("governance") - 1);
+    expect(NAV_GROUPS.length).toBe(14);
   });
 
-  it("NAV_ITEMS 151 → 156 — the five analytics rows are the wave's exact count (the shares register stays a crumbs-only board)", () => {
+  it("NAV_ITEMS 151 → 156 — the five analytics rows are the wave's exact count (the shares register stays a crumbs-only board; the standing registry grows at the 058 web plane — 170)", () => {
     expect(NAV_ITEMS.filter((item) => item.parentGroup === "analytics")).toHaveLength(5);
-    expect(NAV_ITEMS).toHaveLength(156);
+    expect(NAV_ITEMS).toHaveLength(170);
   });
 
   for (const row of ROWS) {

@@ -35,7 +35,8 @@ export type NavGroupId =
   | "analytics"
   | "partners"
   | "settings"
-  | "hr";
+  | "hr"
+  | "governance";
 
 export type ArchetypeId =
   | "dashboard"
@@ -78,6 +79,7 @@ export const NAV_GROUP_IDS: readonly NavGroupId[] = [
   "partners",
   "settings",
   "hr",
+  "governance",
 ];
 
 export function isArchetypeId(value: string): value is ArchetypeId {
@@ -151,6 +153,19 @@ export const NAV_GROUPS: readonly NavGroup[] = [
     id: "analytics",
     label: { ar: "التحليلات وذكاء الأعمال", en: "BI & Analytics" },
     icon: "pie-chart",
+  },
+  // PHASE-058 (W-147 — T-14, D-21): the FOURTEENTH group — the
+  // governance suite (the oversight family over the whole operating plane:
+  // the audit/risk/fraud registers, the SoD + authority matrices, the
+  // e-signature + resolutions + obligations registers, the privacy
+  // DSR/consent/retention surfaces). Inserted after analytics — the
+  // same producer → consumer adjacency the 057 insertion pinned: the
+  // governance boards READ the operating modules' registers (the
+  // DATA-SLOT law), never re-derive them.
+  {
+    id: "governance",
+    label: { ar: "الحوكمة والامتثال", en: "Governance & compliance" },
+    icon: "gavel",
   },
   { id: "partners", label: { ar: "الجهات", en: "Partners" }, icon: "users" },
   { id: "settings", label: { ar: "الإعدادات", en: "Settings" }, icon: "settings" },
@@ -1881,6 +1896,53 @@ export const NAV_ITEMS: readonly NavItem[] = [
     archetype: "settings",
     order: 132,
   },
+  // settings group — PHASE-058 (W-147 — T-14, D-21, dated 2026-12-09): the
+  // identity-federation admin family's three consoles (the 055/056
+  // integration-admin class under settings). The feature key is the
+  // 0187-seeded flag identity.enterprise_sso (template-composable,
+  // enterprise-first); the permissions are the 0187-seeded matrix rows
+  // (matrix §3.34 — identity.sso / identity.scim / identity.ldap). The SSO
+  // console is the configuration register (the SAML metadata import / the
+  // OIDC discovery + the test-this-configuration ladder); the SCIM console
+  // is the token register (the hashed-at-rest discipline, the
+  // shown-exactly-once issuance); the LDAP console is the connector
+  // profile + the server-side sync surfaces.
+  {
+    id: "settings.federation_sso",
+    parentGroup: "settings",
+    label: { ar: "تسجيل الدخول الموحد", en: "SSO (SAML/OIDC)" },
+    icon: "fingerprint",
+    route: "/settings/sso",
+    featureKey: "identity.enterprise_sso",
+    permission: "identity.sso",
+    branchScoped: false,
+    archetype: "settings",
+    order: 133,
+  },
+  {
+    id: "settings.federation_scim",
+    parentGroup: "settings",
+    label: { ar: "رموز SCIM", en: "SCIM tokens" },
+    icon: "key-round",
+    route: "/settings/scim",
+    featureKey: "identity.enterprise_sso",
+    permission: "identity.scim",
+    branchScoped: false,
+    archetype: "settings",
+    order: 134,
+  },
+  {
+    id: "settings.federation_ldap",
+    parentGroup: "settings",
+    label: { ar: "جسر LDAP", en: "LDAP bridge" },
+    icon: "network",
+    route: "/settings/ldap",
+    featureKey: "identity.enterprise_sso",
+    permission: "identity.ldap",
+    branchScoped: false,
+    archetype: "settings",
+    order: 135,
+  },
   // reports group — PHASE-013 (T-WEB): the report workspace (archetype §7)
   // over the report-contract registry — the catalog, run/poll surface, saved
   // parameter views (client-side), exports and print preview. The workspace
@@ -2422,6 +2484,146 @@ export const NAV_ITEMS: readonly NavItem[] = [
     branchScoped: false,
     archetype: "dashboard",
     order: 100,
+  },
+  // governance group — PHASE-058 (W-147 — T-14, D-21, dated 2026-12-09):
+  // the governance suite's eleven boards (the 054/055 DATA-SLOT board
+  // conventions — the register rows render VERBATIM, zero client-side
+  // recomputation). The feature key is the 0187-seeded flag governance.suite
+  // (template-composable, enterprise-first); the permissions are the
+  // 0187-seeded matrix rows (matrix §3.34 — the governance.* keys). Orders
+  // 10–110 within the FOURTEENTH group: the oversight plane reads the
+  // operating modules' registers (the DATA-SLOT law), never re-derives.
+  {
+    id: "governance.audit",
+    parentGroup: "governance",
+    label: { ar: "التدقيق الداخلي", en: "Internal audit" },
+    icon: "clipboard-check",
+    route: "/governance/audit",
+    featureKey: "governance.suite",
+    permission: "governance.audit",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 10,
+  },
+  {
+    id: "governance.risk",
+    parentGroup: "governance",
+    label: { ar: "سجل المخاطر", en: "Risk register" },
+    icon: "alert",
+    route: "/governance/risk",
+    featureKey: "governance.suite",
+    permission: "governance.risk",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 20,
+  },
+  {
+    id: "governance.fraud",
+    parentGroup: "governance",
+    label: { ar: "محرك الاحتيال", en: "Fraud engine" },
+    icon: "siren",
+    route: "/governance/fraud",
+    featureKey: "governance.suite",
+    permission: "governance.fraud",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 30,
+  },
+  {
+    id: "governance.sod",
+    parentGroup: "governance",
+    label: { ar: "مصفوفة تضارب الصلاحيات", en: "Separation of duties" },
+    icon: "shield",
+    route: "/governance/sod",
+    featureKey: "governance.suite",
+    permission: "governance.sod",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 40,
+  },
+  {
+    id: "governance.signatures",
+    parentGroup: "governance",
+    label: { ar: "التوقيعات الإلكترونية", en: "E-signatures" },
+    icon: "file-signature",
+    route: "/governance/signatures",
+    featureKey: "governance.suite",
+    permission: "governance.signatures",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 50,
+  },
+  {
+    id: "governance.authority",
+    parentGroup: "governance",
+    label: { ar: "مصفوفة صلاحيات التوقيع", en: "Signing authority" },
+    icon: "scale",
+    route: "/governance/authority",
+    featureKey: "governance.suite",
+    permission: "governance.authority",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 60,
+  },
+  {
+    id: "governance.resolutions",
+    parentGroup: "governance",
+    label: { ar: "قرارات مجلس الإدارة", en: "Board resolutions" },
+    icon: "scroll",
+    route: "/governance/resolutions",
+    featureKey: "governance.suite",
+    permission: "governance.resolutions",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 70,
+  },
+  {
+    id: "governance.contracts",
+    parentGroup: "governance",
+    label: { ar: "التزامات العقود", en: "Contract obligations" },
+    icon: "file-check",
+    route: "/governance/contracts",
+    featureKey: "governance.suite",
+    permission: "governance.contracts",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 80,
+  },
+  {
+    id: "governance.dsr",
+    parentGroup: "governance",
+    label: { ar: "طلبات أصحاب البيانات", en: "Data subject requests" },
+    icon: "user-cog",
+    route: "/governance/dsr",
+    featureKey: "governance.suite",
+    permission: "governance.dsr",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 90,
+  },
+  {
+    id: "governance.consent",
+    parentGroup: "governance",
+    label: { ar: "سجل الموافقات", en: "Consent register" },
+    icon: "book-check",
+    route: "/governance/consent",
+    featureKey: "governance.suite",
+    permission: "governance.consent",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 100,
+  },
+  {
+    id: "governance.retention",
+    parentGroup: "governance",
+    label: { ar: "سياسات الاحتفاظ", en: "Retention policies" },
+    icon: "hourglass",
+    route: "/governance/retention",
+    featureKey: "governance.suite",
+    permission: "governance.retention",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 110,
   },
 ];
 

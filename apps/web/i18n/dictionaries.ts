@@ -9409,6 +9409,674 @@ export interface Dictionary {
   carriersEmptyTitle: string;
   carriersEmptyDescription: string;
   carriersNoInvoiceSelected: string;
+
+  // -- PHASE-058 (W-147 — T-14, D-21, dated 2026-12-09): the identity &
+  // governance web plane's NAV registry keys (the FOURTEENTH `governance`
+  // group + the settings federation trio) — the app-shell breadcrumb
+  // fallbacks' own labels, the navFixedAssets precedent. The board keys
+  // ride the same wave's fragment sections below.
+  navGovernanceSection: string;
+  navGovAudit: string;
+  navGovRisk: string;
+  navGovFraud: string;
+  navGovSod: string;
+  navGovSignatures: string;
+  navGovAuthority: string;
+  navGovResolutions: string;
+  navGovContracts: string;
+  navGovDsr: string;
+  navGovConsent: string;
+  navGovRetention: string;
+  navFederationSso: string;
+  navFederationScim: string;
+  navFederationLdap: string;
+
+  // -- PHASE-058 (W-147 — T-14, D-21): the identity & governance boards'
+  // dictionary surface (638 keys — the DATA-SLOT boards' own strings).
+  auditProgramActStatus: string;
+  auditProgramColCapa: string;
+  auditProgramColKind: string;
+  auditProgramColNo: string;
+  auditProgramColSeverity: string;
+  auditProgramColStatus: string;
+  auditProgramColTarget: string;
+  auditProgramColTitle: string;
+  auditProgramCreateButton: string;
+  auditProgramCreateConfirm: string;
+  auditProgramCreateTitle: string;
+  auditProgramCreateToast: string;
+  auditProgramEmptyDescription: string;
+  auditProgramEmptyTitle: string;
+  auditProgramErrPeriodPair: string;
+  auditProgramFieldCapa: string;
+  auditProgramFieldDescription: string;
+  auditProgramFieldKind: string;
+  auditProgramFieldParent: string;
+  auditProgramFieldPeriodEnd: string;
+  auditProgramFieldPeriodStart: string;
+  auditProgramFieldSeverity: string;
+  auditProgramFieldStatus: string;
+  auditProgramFieldTarget: string;
+  auditProgramFieldTitle: string;
+  auditProgramFilterAll: string;
+  auditProgramFilterKind: string;
+  auditProgramRefreshButton: string;
+  auditProgramStatusActive: string;
+  auditProgramStatusBody: string;
+  auditProgramStatusCancelled: string;
+  auditProgramStatusClosed: string;
+  auditProgramStatusCompleted: string;
+  auditProgramStatusConfirm: string;
+  auditProgramStatusInProgress: string;
+  auditProgramStatusOpen: string;
+  auditProgramStatusPlanned: string;
+  auditProgramStatusTitle: string;
+  auditProgramStatusToast: string;
+  auditProgramSubtitle: string;
+  auditProgramTitle: string;
+  authorityRegActDelegation: string;
+  authorityRegActive: string;
+  authorityRegColActive: string;
+  authorityRegColCeiling: string;
+  authorityRegColDelegation: string;
+  authorityRegColDocType: string;
+  authorityRegColEffective: string;
+  authorityRegColNo: string;
+  authorityRegColRole: string;
+  authorityRegCreateButton: string;
+  authorityRegCreateConfirm: string;
+  authorityRegCreateTitle: string;
+  authorityRegCreateToast: string;
+  authorityRegDelegated: string;
+  authorityRegDelegationBody: string;
+  authorityRegDelegationConfirm: string;
+  authorityRegDelegationExpiryHint: string;
+  authorityRegDelegationTitle: string;
+  authorityRegDelegationToast: string;
+  authorityRegEmptyDescription: string;
+  authorityRegEmptyTitle: string;
+  authorityRegErrDelegationInvalid: string;
+  authorityRegEvaluateBody: string;
+  authorityRegEvaluateButton: string;
+  authorityRegEvaluateClose: string;
+  authorityRegEvaluateConfirm: string;
+  authorityRegEvaluateTitle: string;
+  authorityRegFieldAmount: string;
+  authorityRegFieldCeiling: string;
+  authorityRegFieldCurrency: string;
+  authorityRegFieldDelegatee: string;
+  authorityRegFieldDelegationExpiry: string;
+  authorityRegFieldDelegator: string;
+  authorityRegFieldDocType: string;
+  authorityRegFieldFrom: string;
+  authorityRegFieldRole: string;
+  authorityRegFieldScope: string;
+  authorityRegFieldSourceRef: string;
+  authorityRegFieldTo: string;
+  authorityRegInactive: string;
+  authorityRegNoCeiling: string;
+  authorityRegScopeHint: string;
+  authorityRegSubtitle: string;
+  authorityRegTitle: string;
+  authorityRegVerdictHint: string;
+  boardResActAmend: string;
+  boardResActHistory: string;
+  boardResActStatus: string;
+  boardResActViewText: string;
+  boardResAmendBody: string;
+  boardResAmendConfirm: string;
+  boardResAmendTitle: string;
+  boardResAmendToast: string;
+  boardResColAmendments: string;
+  boardResColEffective: string;
+  boardResColMeeting: string;
+  boardResColNo: string;
+  boardResColStatus: string;
+  boardResColTitle: string;
+  boardResCreateButton: string;
+  boardResCreateConfirm: string;
+  boardResCreateTitle: string;
+  boardResCreateToast: string;
+  boardResDatesHint: string;
+  boardResEmptyDescription: string;
+  boardResEmptyTitle: string;
+  boardResErrEffectiveBeforeMeeting: string;
+  boardResFieldAmendText: string;
+  boardResFieldEffectiveDate: string;
+  boardResFieldMeetingDate: string;
+  boardResFieldNotes: string;
+  boardResFieldStatus: string;
+  boardResFieldText: string;
+  boardResFieldTitle: string;
+  boardResFilterAll: string;
+  boardResFilterLabel: string;
+  boardResHistoryClose: string;
+  boardResHistoryTitle: string;
+  boardResNoAmendments: string;
+  boardResRefreshButton: string;
+  boardResStatusAdopted: string;
+  boardResStatusBody: string;
+  boardResStatusConfirm: string;
+  boardResStatusDraft: string;
+  boardResStatusResided: string;
+  boardResStatusTitle: string;
+  boardResStatusToast: string;
+  boardResSubtitle: string;
+  boardResTextAr: string;
+  boardResTextClose: string;
+  boardResTextEn: string;
+  boardResTextTitle: string;
+  boardResTitle: string;
+  boardResTitleAr: string;
+  boardResTitleEn: string;
+  consentRegActWithdraw: string;
+  consentRegColChannel: string;
+  consentRegColContact: string;
+  consentRegColEvidence: string;
+  consentRegColGranted: string;
+  consentRegColPurpose: string;
+  consentRegColWithdrawn: string;
+  consentRegEmptyDescription: string;
+  consentRegEmptyTitle: string;
+  consentRegErrGrantInvalid: string;
+  consentRegEvidenceHint: string;
+  consentRegFieldChannel: string;
+  consentRegFieldContact: string;
+  consentRegFieldEvidence: string;
+  consentRegFieldPurpose: string;
+  consentRegFilterAll: string;
+  consentRegFilterChannel: string;
+  consentRegFilterPurpose: string;
+  consentRegGrantButton: string;
+  consentRegGrantConfirm: string;
+  consentRegGrantTitle: string;
+  consentRegGrantToast: string;
+  consentRegPurposeHint: string;
+  consentRegRefreshButton: string;
+  consentRegStateActive: string;
+  consentRegStateWithdrawn: string;
+  consentRegSubtitle: string;
+  consentRegTitle: string;
+  consentRegWithdrawBody: string;
+  consentRegWithdrawConfirm: string;
+  consentRegWithdrawTitle: string;
+  consentRegWithdrawToast: string;
+  dsrActConfirm: string;
+  dsrActFulfill: string;
+  dsrActHold: string;
+  dsrActHoldClear: string;
+  dsrActReject: string;
+  dsrActStart: string;
+  dsrActVerify: string;
+  dsrColDue: string;
+  dsrColNo: string;
+  dsrColReceived: string;
+  dsrColStatus: string;
+  dsrColSubject: string;
+  dsrColType: string;
+  dsrEmptyDescription: string;
+  dsrEmptyTitle: string;
+  dsrErrReasonRequired: string;
+  dsrErrSubjectRefInvalid: string;
+  dsrFieldNotes: string;
+  dsrFieldReason: string;
+  dsrFieldSlaDays: string;
+  dsrFieldSubjectEmail: string;
+  dsrFieldSubjectRef: string;
+  dsrFieldSubjectType: string;
+  dsrFieldType: string;
+  dsrFilterAll: string;
+  dsrFilterLabel: string;
+  dsrFulfillBody: string;
+  dsrFulfillEraseBody: string;
+  dsrFulfillTitle: string;
+  dsrFulfillToast: string;
+  dsrHoldBody: string;
+  dsrHoldClearBody: string;
+  dsrHoldClearTitle: string;
+  dsrHoldClearToast: string;
+  dsrHoldTitle: string;
+  dsrHoldToast: string;
+  dsrIntakeButton: string;
+  dsrIntakeConfirm: string;
+  dsrIntakeTitle: string;
+  dsrIntakeToast: string;
+  dsrLegalHoldBadge: string;
+  dsrReasonConfirm: string;
+  dsrRefreshButton: string;
+  dsrRejectBody: string;
+  dsrRejectTitle: string;
+  dsrRejectToast: string;
+  dsrSlaHint: string;
+  dsrStartBody: string;
+  dsrStartTitle: string;
+  dsrStartToast: string;
+  dsrStatusFulfilled: string;
+  dsrStatusInProgress: string;
+  dsrStatusIntake: string;
+  dsrStatusRejected: string;
+  dsrStatusVerified: string;
+  dsrStatusWithdrawn: string;
+  dsrSubtitle: string;
+  dsrTitle: string;
+  dsrVerifyBody: string;
+  dsrVerifyTitle: string;
+  dsrVerifyToast: string;
+  esignActConfirm: string;
+  esignActDecline: string;
+  esignActEvents: string;
+  esignActSign: string;
+  esignActViewed: string;
+  esignColAuthority: string;
+  esignColCreated: string;
+  esignColDoc: string;
+  esignColHash: string;
+  esignColNo: string;
+  esignColSigner: string;
+  esignColStatus: string;
+  esignCreateButton: string;
+  esignCreateConfirm: string;
+  esignCreateTitle: string;
+  esignCreateToast: string;
+  esignCurrentHashHint: string;
+  esignDeclineBody: string;
+  esignDeclineTitle: string;
+  esignDeclineToast: string;
+  esignEmptyDescription: string;
+  esignEmptyTitle: string;
+  esignErrCreateInvalid: string;
+  esignErrHashInvalid: string;
+  esignEventsClose: string;
+  esignEventsTitle: string;
+  esignFieldCurrentHash: string;
+  esignFieldDocLabel: string;
+  esignFieldDocRef: string;
+  esignFieldDocType: string;
+  esignFieldExpires: string;
+  esignFieldHash: string;
+  esignFieldNote: string;
+  esignFieldNotes: string;
+  esignFieldSignerRef: string;
+  esignFieldSignerType: string;
+  esignHashHint: string;
+  esignHashNotVerified: string;
+  esignHashVerified: string;
+  esignNoEvents: string;
+  esignSignBody: string;
+  esignSignTitle: string;
+  esignSignToast: string;
+  esignSignerRefHint: string;
+  esignSubtitle: string;
+  esignTitle: string;
+  esignViewedBody: string;
+  esignViewedTitle: string;
+  esignViewedToast: string;
+  fraudRegActCaseStatus: string;
+  fraudRegActEvaluate: string;
+  fraudRegActive: string;
+  fraudRegCaseBody: string;
+  fraudRegCaseConfirm: string;
+  fraudRegCaseTitle: string;
+  fraudRegCaseToast: string;
+  fraudRegColActive: string;
+  fraudRegColCaseNo: string;
+  fraudRegColDisposition: string;
+  fraudRegColKind: string;
+  fraudRegColLastFired: string;
+  fraudRegColName: string;
+  fraudRegColOpened: string;
+  fraudRegColParams: string;
+  fraudRegColRule: string;
+  fraudRegColRuleNo: string;
+  fraudRegColSeverity: string;
+  fraudRegColStatus: string;
+  fraudRegColSubject: string;
+  fraudRegColSummary: string;
+  fraudRegColTarget: string;
+  fraudRegCreateButton: string;
+  fraudRegCreateConfirm: string;
+  fraudRegCreateTitle: string;
+  fraudRegCreateToast: string;
+  fraudRegEmptyCasesDescription: string;
+  fraudRegEmptyCasesTitle: string;
+  fraudRegEmptyRulesDescription: string;
+  fraudRegEmptyRulesTitle: string;
+  fraudRegErrParamsJson: string;
+  fraudRegEvalBody: string;
+  fraudRegEvalConfirm: string;
+  fraudRegEvalTitle: string;
+  fraudRegEvalToast: string;
+  fraudRegFieldCron: string;
+  fraudRegFieldDisposition: string;
+  fraudRegFieldKind: string;
+  fraudRegFieldName: string;
+  fraudRegFieldParams: string;
+  fraudRegFieldSeverity: string;
+  fraudRegFieldStatus: string;
+  fraudRegFieldTarget: string;
+  fraudRegFilterAll: string;
+  fraudRegFilterStatus: string;
+  fraudRegInactive: string;
+  fraudRegParamsHint: string;
+  fraudRegRefreshButton: string;
+  fraudRegSubtitle: string;
+  fraudRegTabCases: string;
+  fraudRegTabRules: string;
+  fraudRegTitle: string;
+  ldapCfgActActivate: string;
+  ldapCfgActConfirm: string;
+  ldapCfgActResume: string;
+  ldapCfgActSuspend: string;
+  ldapCfgActSync: string;
+  ldapCfgActTest: string;
+  ldapCfgActivateBody: string;
+  ldapCfgActivateTitle: string;
+  ldapCfgActivateToast: string;
+  ldapCfgColBindDn: string;
+  ldapCfgColCron: string;
+  ldapCfgColHost: string;
+  ldapCfgColLastSync: string;
+  ldapCfgColName: string;
+  ldapCfgColNo: string;
+  ldapCfgColStatus: string;
+  ldapCfgCreateButton: string;
+  ldapCfgCreateConfirm: string;
+  ldapCfgCreateTitle: string;
+  ldapCfgCreateToast: string;
+  ldapCfgEmptyDescription: string;
+  ldapCfgEmptyTitle: string;
+  ldapCfgFieldBindDn: string;
+  ldapCfgFieldBindPassword: string;
+  ldapCfgFieldCron: string;
+  ldapCfgFieldHost: string;
+  ldapCfgFieldLdaps: string;
+  ldapCfgFieldName: string;
+  ldapCfgFieldPort: string;
+  ldapCfgFieldSearchBase: string;
+  ldapCfgFieldUserFilter: string;
+  ldapCfgResumeBody: string;
+  ldapCfgResumeTitle: string;
+  ldapCfgResumeToast: string;
+  ldapCfgServerSideHint: string;
+  ldapCfgStatusActive: string;
+  ldapCfgStatusDraft: string;
+  ldapCfgStatusSuspended: string;
+  ldapCfgStatusVerified: string;
+  ldapCfgSubtitle: string;
+  ldapCfgSuspendBody: string;
+  ldapCfgSuspendTitle: string;
+  ldapCfgSuspendToast: string;
+  ldapCfgSyncBody: string;
+  ldapCfgSyncFailed: string;
+  ldapCfgSyncOk: string;
+  ldapCfgSyncTitle: string;
+  ldapCfgSyncToast: string;
+  ldapCfgTestBody: string;
+  ldapCfgTestTitle: string;
+  ldapCfgTestToast: string;
+  ldapCfgTitle: string;
+  obligationActStatus: string;
+  obligationColDueRule: string;
+  obligationColEvidence: string;
+  obligationColDuty: string;
+  obligationColFamily: string;
+  obligationColLastAlert: string;
+  obligationColNextDue: string;
+  obligationColNo: string;
+  obligationColPenalty: string;
+  obligationColStatus: string;
+  obligationCreateButton: string;
+  obligationCreateConfirm: string;
+  obligationCreateTitle: string;
+  obligationCreateToast: string;
+  obligationDueRuleHint: string;
+  obligationEmptyDescription: string;
+  obligationEmptyTitle: string;
+  obligationErrCreateInvalid: string;
+  obligationErrDueRuleJson: string;
+  obligationFieldContractRef: string;
+  obligationFieldCounterpartyRef: string;
+  obligationFieldDueRule: string;
+  obligationFieldDuty: string;
+  obligationFieldEvidence: string;
+  obligationFieldFamily: string;
+  obligationFieldNotes: string;
+  obligationFieldPenalty: string;
+  obligationFieldPenaltyCurrency: string;
+  obligationFieldStatus: string;
+  obligationFilterAll: string;
+  obligationFilterDueWithin: string;
+  obligationFilterStatus: string;
+  obligationRefreshButton: string;
+  obligationStatusBody: string;
+  obligationStatusConfirm: string;
+  obligationStatusActive: string;
+  obligationStatusFulfilled: string;
+  obligationStatusBreached: string;
+  obligationStatusTerminated: string;
+  obligationStatusExpired: string;
+  obligationStatusTitle: string;
+  obligationStatusToast: string;
+  obligationSubtitle: string;
+  obligationTitle: string;
+  retentionActConfirm: string;
+  retentionActDryRun: string;
+  retentionActHold: string;
+  retentionActHoldClear: string;
+  retentionActResume: string;
+  retentionActRun: string;
+  retentionActSuspend: string;
+  retentionActionAnonymize: string;
+  retentionActionPurge: string;
+  retentionColAction: string;
+  retentionColEntity: string;
+  retentionColLastDryRun: string;
+  retentionColLastRun: string;
+  retentionColNo: string;
+  retentionColPeriod: string;
+  retentionColState: string;
+  retentionCreateButton: string;
+  retentionCreateConfirm: string;
+  retentionCreateTitle: string;
+  retentionCreateToast: string;
+  retentionEmptyDescription: string;
+  retentionEmptyTitle: string;
+  retentionErrPeriodInvalid: string;
+  retentionErrReasonRequired: string;
+  retentionFieldAction: string;
+  retentionFieldEntity: string;
+  retentionFieldNotes: string;
+  retentionFieldPeriod: string;
+  retentionFieldReason: string;
+  retentionHoldBody: string;
+  retentionHoldClearBody: string;
+  retentionHoldClearTitle: string;
+  retentionHoldClearToast: string;
+  retentionHoldConfirm: string;
+  retentionHoldTitle: string;
+  retentionHoldToast: string;
+  retentionInv042Hint: string;
+  retentionLegalHoldBadge: string;
+  retentionMonthsUnit: string;
+  retentionPeriodHint: string;
+  retentionPreviewBody: string;
+  retentionPreviewClose: string;
+  retentionPreviewTitle: string;
+  retentionResumeBody: string;
+  retentionResumeTitle: string;
+  retentionResumeToast: string;
+  retentionRunBody: string;
+  retentionRunTitle: string;
+  retentionRunToast: string;
+  retentionStateActive: string;
+  retentionStateSuspended: string;
+  retentionSubtitle: string;
+  retentionSuspendBody: string;
+  retentionSuspendTitle: string;
+  retentionSuspendToast: string;
+  retentionTitle: string;
+  riskRegActConfirm: string;
+  riskRegActReview: string;
+  riskRegActStatus: string;
+  riskRegAxesHint: string;
+  riskRegCategoryHint: string;
+  riskRegColCategory: string;
+  riskRegColImpact: string;
+  riskRegColLikelihood: string;
+  riskRegColNextReview: string;
+  riskRegColNo: string;
+  riskRegColStatus: string;
+  riskRegColTitle: string;
+  riskRegColTreatment: string;
+  riskRegCreateButton: string;
+  riskRegCreateConfirm: string;
+  riskRegCreateTitle: string;
+  riskRegCreateToast: string;
+  riskRegEmptyDescription: string;
+  riskRegEmptyTitle: string;
+  riskRegFieldCategory: string;
+  riskRegFieldCycle: string;
+  riskRegFieldDescription: string;
+  riskRegFieldImpact: string;
+  riskRegFieldLikelihood: string;
+  riskRegFieldMitigation: string;
+  riskRegFieldStatus: string;
+  riskRegFieldTitle: string;
+  riskRegFieldTreatment: string;
+  riskRegReviewBody: string;
+  riskRegReviewTitle: string;
+  riskRegReviewToast: string;
+  riskRegStatusBody: string;
+  riskRegStatusClosed: string;
+  riskRegStatusMitigated: string;
+  riskRegStatusOpen: string;
+  riskRegStatusTitle: string;
+  riskRegStatusToast: string;
+  riskRegSubtitle: string;
+  riskRegTitle: string;
+  scimTokActRevoke: string;
+  scimTokActRotate: string;
+  scimTokColCreated: string;
+  scimTokColExpires: string;
+  scimTokColLastUsed: string;
+  scimTokColName: string;
+  scimTokColPrefix: string;
+  scimTokColRotatedFrom: string;
+  scimTokColState: string;
+  scimTokCopyButton: string;
+  scimTokCopyToast: string;
+  scimTokEmptyDescription: string;
+  scimTokEmptyTitle: string;
+  scimTokExpiresHint: string;
+  scimTokFieldExpires: string;
+  scimTokFieldName: string;
+  scimTokIssueButton: string;
+  scimTokIssueConfirm: string;
+  scimTokIssueTitle: string;
+  scimTokIssueToast: string;
+  scimTokNeverExpires: string;
+  scimTokRevealBody: string;
+  scimTokRevealDone: string;
+  scimTokRevealTitle: string;
+  scimTokRevokeBody: string;
+  scimTokRevokeConfirm: string;
+  scimTokRevokeTitle: string;
+  scimTokRevokeToast: string;
+  scimTokRotateBody: string;
+  scimTokRotateConfirm: string;
+  scimTokRotateTitle: string;
+  scimTokRotateToast: string;
+  scimTokStateActive: string;
+  scimTokStateRevoked: string;
+  scimTokSubtitle: string;
+  scimTokTitle: string;
+  sodActException: string;
+  sodActViewExceptions: string;
+  sodActive: string;
+  sodColActive: string;
+  sodColExceptions: string;
+  sodColName: string;
+  sodColNo: string;
+  sodColRoles: string;
+  sodColSeverity: string;
+  sodCreateButton: string;
+  sodCreateConfirm: string;
+  sodCreateTitle: string;
+  sodCreateToast: string;
+  sodEmptyDescription: string;
+  sodEmptyTitle: string;
+  sodErrExceptionInvalid: string;
+  sodExceptionBody: string;
+  sodExceptionConfirm: string;
+  sodExceptionExpires: string;
+  sodExceptionTitle: string;
+  sodExceptionToast: string;
+  sodExceptionsClose: string;
+  sodExceptionsTitle: string;
+  sodExpiresHint: string;
+  sodFieldApprover: string;
+  sodFieldCompensating: string;
+  sodFieldDescription: string;
+  sodFieldExpires: string;
+  sodFieldName: string;
+  sodFieldReason: string;
+  sodFieldRoleA: string;
+  sodFieldRoleB: string;
+  sodFieldSeverity: string;
+  sodInactive: string;
+  sodNoExceptions: string;
+  sodRoleKeysHint: string;
+  sodSubtitle: string;
+  sodTitle: string;
+  ssoCfgActActivate: string;
+  ssoCfgActConfirm: string;
+  ssoCfgActResume: string;
+  ssoCfgActSuspend: string;
+  ssoCfgActTest: string;
+  ssoCfgActivateBody: string;
+  ssoCfgActivateTitle: string;
+  ssoCfgActivateToast: string;
+  ssoCfgColDomains: string;
+  ssoCfgColName: string;
+  ssoCfgColNo: string;
+  ssoCfgColProtocol: string;
+  ssoCfgColSecret: string;
+  ssoCfgColStatus: string;
+  ssoCfgColUpdated: string;
+  ssoCfgCreateButton: string;
+  ssoCfgCreateConfirm: string;
+  ssoCfgCreateTitle: string;
+  ssoCfgCreateToast: string;
+  ssoCfgDomainsHint: string;
+  ssoCfgEmptyDescription: string;
+  ssoCfgEmptyTitle: string;
+  ssoCfgErrDiscoveryRequired: string;
+  ssoCfgErrMetadataRequired: string;
+  ssoCfgFieldClientId: string;
+  ssoCfgFieldDiscovery: string;
+  ssoCfgFieldDomains: string;
+  ssoCfgFieldMetadata: string;
+  ssoCfgFieldName: string;
+  ssoCfgFieldProtocol: string;
+  ssoCfgFieldSecret: string;
+  ssoCfgMetadataHint: string;
+  ssoCfgResumeBody: string;
+  ssoCfgResumeTitle: string;
+  ssoCfgResumeToast: string;
+  ssoCfgSecretHint: string;
+  ssoCfgSecretSealed: string;
+  ssoCfgStatusActive: string;
+  ssoCfgStatusDraft: string;
+  ssoCfgStatusSuspended: string;
+  ssoCfgStatusVerified: string;
+  ssoCfgSubtitle: string;
+  ssoCfgSuspendBody: string;
+  ssoCfgSuspendTitle: string;
+  ssoCfgSuspendToast: string;
+  ssoCfgTestBody: string;
+  ssoCfgTestTitle: string;
+  ssoCfgTestToast: string;
+  ssoCfgTitle: string;
 }
 
 const ar: Dictionary = {
@@ -18783,6 +19451,670 @@ const ar: Dictionary = {
   carriersEmptyTitle: "لا شحنات",
   carriersEmptyDescription: "اطلب تسعيراً لفاتورة لبدء أول شحنة.",
   carriersNoInvoiceSelected: "أدخل معرّف فاتورة لعرض شحناتها وتسعيرها.",
+
+  // -- PHASE-058 (W-147 — T-14, D-21): مفاتيح الملاحة لمستوى الويب للحوكمة
+  // والهوية (المجموعة الرابعة عشرة + ثلاثية الاتحاد في الإعدادات).
+  navGovernanceSection: "الحوكمة والامتثال",
+  navGovAudit: "التدقيق الداخلي",
+  navGovRisk: "سجل المخاطر",
+  navGovFraud: "محرك الاحتيال",
+  navGovSod: "تضارب الصلاحيات",
+  navGovSignatures: "التوقيعات الإلكترونية",
+  navGovAuthority: "مصفوفة صلاحيات التوقيع",
+  navGovResolutions: "قرارات مجلس الإدارة",
+  navGovContracts: "التزامات العقود",
+  navGovDsr: "طلبات أصحاب البيانات",
+  navGovConsent: "سجل الموافقات",
+  navGovRetention: "سياسات الاحتفاظ",
+  navFederationSso: "تسجيل الدخول الموحد",
+  navFederationScim: "رموز SCIM",
+  navFederationLdap: "جسر LDAP",
+
+  // -- PHASE-058 (W-147 — T-14, D-21): لوحات الهوية والحوكمة (638 مفتاحاً).
+  auditProgramActStatus: "تغيير الحالة",
+  auditProgramColCapa: "مرجع CAPA",
+  auditProgramColKind: "النوع",
+  auditProgramColNo: "السجل",
+  auditProgramColSeverity: "الخطورة",
+  auditProgramColStatus: "الحالة",
+  auditProgramColTarget: "تاريخ الهدف",
+  auditProgramColTitle: "العنوان",
+  auditProgramCreateButton: "سجل جديد",
+  auditProgramCreateConfirm: "إنشاء",
+  auditProgramCreateTitle: "سجل تدقيق جديد",
+  auditProgramCreateToast: "تم إنشاء السجل",
+  auditProgramEmptyDescription: "أنشئ برنامجاً لبدء سجل التدقيق الداخلي.",
+  auditProgramEmptyTitle: "لا سجلات",
+  auditProgramErrPeriodPair: "فترة البرنامج زوج مرتّب — تاريخ النهاية مطلوب مع تاريخ البداية.",
+  auditProgramFieldCapa: "مرجع CAPA",
+  auditProgramFieldDescription: "الوصف",
+  auditProgramFieldKind: "النوع",
+  auditProgramFieldParent: "معرّف السجل الأب",
+  auditProgramFieldPeriodEnd: "نهاية الفترة",
+  auditProgramFieldPeriodStart: "بداية الفترة",
+  auditProgramFieldSeverity: "الخطورة",
+  auditProgramFieldStatus: "الحالة",
+  auditProgramFieldTarget: "تاريخ الهدف",
+  auditProgramFieldTitle: "العنوان",
+  auditProgramFilterAll: "الكل",
+  auditProgramFilterKind: "النوع",
+  auditProgramRefreshButton: "تحديث",
+  auditProgramStatusActive: "نشط",
+  auditProgramStatusBody: "السلم حسب النوع — إجراء مقصود.",
+  auditProgramStatusCancelled: "ملغى",
+  auditProgramStatusClosed: "مغلقة",
+  auditProgramStatusCompleted: "مكتمل",
+  auditProgramStatusConfirm: "تغيير",
+  auditProgramStatusInProgress: "قيد المعالجة",
+  auditProgramStatusOpen: "مفتوحة",
+  auditProgramStatusPlanned: "مخطط",
+  auditProgramStatusTitle: "تغيير حالة السجل",
+  auditProgramStatusToast: "تم تغيير الحالة",
+  auditProgramSubtitle: "السجل الموحد — البرامج والمهمات والملاحظات؛ معالجة الملاحظات تسير عبر السلم ولا تُحذف أبداً.",
+  auditProgramTitle: "التدقيق الداخلي",
+  authorityRegActDelegation: "تعيين تفويض",
+  authorityRegActive: "نشطة",
+  authorityRegColActive: "الحالة",
+  authorityRegColCeiling: "الحد الأقصى",
+  authorityRegColDelegation: "التفويض",
+  authorityRegColDocType: "نوع المستند",
+  authorityRegColEffective: "السريان",
+  authorityRegColNo: "القاعدة",
+  authorityRegColRole: "الدور",
+  authorityRegCreateButton: "قاعدة جديدة",
+  authorityRegCreateConfirm: "إنشاء",
+  authorityRegCreateTitle: "قاعدة صلاحية جديدة",
+  authorityRegCreateToast: "تم إنشاء القاعدة",
+  authorityRegDelegated: "مفوَّض",
+  authorityRegDelegationBody: "يركب التفويض القاعدة — بتاريخ مستقبلي صارم، وينتهي تلقائياً عند التقييم (بلا جدولة).",
+  authorityRegDelegationConfirm: "تعيين",
+  authorityRegDelegationExpiryHint: "التفويض المنتهي منذ البداية سلعة مزيفة — يجب أن يكون مستقبلياً بصرامة.",
+  authorityRegDelegationTitle: "تعيين تفويض مؤقت",
+  authorityRegDelegationToast: "تم تعيين التفويض",
+  authorityRegEmptyDescription: "أنشئ قاعدة صلاحية لبدء المصفوفة.",
+  authorityRegEmptyTitle: "لا قواعد",
+  authorityRegErrDelegationInvalid: "كلا الدورين وتاريخ انتهاء مستقبلي مطلوبة.",
+  authorityRegEvaluateBody: "القراءة القابلة للاستعلام: مقبول ضمن الحد، أو مرفوض فوقه، أو مرفوض على نوع مشمول بلا قاعدة، أو غير منطبق على نوع غير مشمول.",
+  authorityRegEvaluateButton: "تقييم الصلاحية",
+  authorityRegEvaluateClose: "إغلاق",
+  authorityRegEvaluateConfirm: "تقييم",
+  authorityRegEvaluateTitle: "تقييم صلاحية التوقيع",
+  authorityRegFieldAmount: "المبلغ",
+  authorityRegFieldCeiling: "الحد الأقصى للمبلغ",
+  authorityRegFieldCurrency: "العملة",
+  authorityRegFieldDelegatee: "دور المفوَّض إليه",
+  authorityRegFieldDelegationExpiry: "انتهاء التفويض",
+  authorityRegFieldDelegator: "دور المفوِّض",
+  authorityRegFieldDocType: "نوع المستند",
+  authorityRegFieldFrom: "يسري من",
+  authorityRegFieldRole: "مفتاح الدور",
+  authorityRegFieldScope: "النطاق",
+  authorityRegFieldSourceRef: "مرجع السياسة المصدر",
+  authorityRegFieldTo: "يسري إلى",
+  authorityRegInactive: "معطلة",
+  authorityRegNoCeiling: "بلا حد",
+  authorityRegScopeHint: "* للقاعدة كاملة أو نوع مستند واحد.",
+  authorityRegSubtitle: "من يوقّع ماذا وحتى أي مبلغ — المصفوفة الموحدة المؤرخة سرياناً (قراءة قابلية الاستعلام لتفرع المبالغ في سير العمل) مع التفويض المؤقت.",
+  authorityRegTitle: "مصفوفة صلاحيات التوقيع",
+  authorityRegVerdictHint: "تُعرض النتيجة كما هي — استجابة الواجهة البرمجية نفسها.",
+  boardResActAmend: "تعديل",
+  boardResActHistory: "سجل التعديلات",
+  boardResActStatus: "تغيير الحالة",
+  boardResActViewText: "عرض النص",
+  boardResAmendBody: "التعديل يُضيف مدخلاً إلى السجل — وليس إعادة كتابة للنص المسجل أبداً.",
+  boardResAmendConfirm: "إضافة التعديل",
+  boardResAmendTitle: "تعديل هذا القرار",
+  boardResAmendToast: "تمت إضافة التعديل",
+  boardResColAmendments: "التعديلات",
+  boardResColEffective: "تاريخ السريان",
+  boardResColMeeting: "تاريخ الاجتماع",
+  boardResColNo: "القرار",
+  boardResColStatus: "الحالة",
+  boardResColTitle: "العنوان",
+  boardResCreateButton: "قرار جديد",
+  boardResCreateConfirm: "إنشاء",
+  boardResCreateTitle: "قرار مجلس إدارة جديد",
+  boardResCreateToast: "تم تسجيل القرار",
+  boardResDatesHint: "يجب أن يكون تاريخ السريان في تاريخ الاجتماع أو بعده (YYYY-MM-DD).",
+  boardResEmptyDescription: "سجّل قرار مجلس إدارة لبدء السجل.",
+  boardResEmptyTitle: "لا قرارات",
+  boardResErrEffectiveBeforeMeeting: "لا يمكن أن يكون تاريخ السريان قبل تاريخ الاجتماع.",
+  boardResFieldAmendText: "نص التعديل",
+  boardResFieldEffectiveDate: "تاريخ السريان",
+  boardResFieldMeetingDate: "تاريخ الاجتماع",
+  boardResFieldNotes: "ملاحظات",
+  boardResFieldStatus: "الحالة",
+  boardResFieldText: "نص القرار (إنجليزي)",
+  boardResFieldTitle: "العنوان (إنجليزي)",
+  boardResFilterAll: "الكل",
+  boardResFilterLabel: "الحالة",
+  boardResHistoryClose: "إغلاق",
+  boardResHistoryTitle: "سجل التعديلات المُلحق",
+  boardResNoAmendments: "لا تعديلات مسجلة لهذا القرار.",
+  boardResRefreshButton: "تحديث",
+  boardResStatusAdopted: "معتمد",
+  boardResStatusBody: "السلم: مسودة → معتمد أو منقوض.",
+  boardResStatusConfirm: "تغيير",
+  boardResStatusDraft: "مسودة",
+  boardResStatusResided: "منقوض",
+  boardResStatusTitle: "تغيير حالة القرار",
+  boardResStatusToast: "تم تغيير الحالة",
+  boardResSubtitle: "السجل ثنائي اللغة مع سجل التعديلات المُلحقة؛ السلم: مسودة → معتمد أو منقوض.",
+  boardResTextAr: "النص (عربي)",
+  boardResTextClose: "إغلاق",
+  boardResTextEn: "النص (إنجليزي)",
+  boardResTextTitle: "نص القرار",
+  boardResTitle: "قرارات مجلس الإدارة",
+  boardResTitleAr: "العنوان (عربي)",
+  boardResTitleEn: "العنوان (إنجليزي)",
+  consentRegActWithdraw: "سحب",
+  consentRegColChannel: "القناة",
+  consentRegColContact: "جهة الاتصال",
+  consentRegColEvidence: "الدليل",
+  consentRegColGranted: "تاريخ المنح",
+  consentRegColPurpose: "الغرض",
+  consentRegColWithdrawn: "السحب",
+  consentRegEmptyDescription: "سجّل منح موافقة لبدء السجل.",
+  consentRegEmptyTitle: "لا سجلات موافقة",
+  consentRegErrGrantInvalid: "يجب أن يكون معرّف جهة الاتصال UUID، والغرض بأحرف صغيرة مفصولة بشرطة سفلية، مع وجود مصدر الدليل.",
+  consentRegEvidenceHint: "مطلوب — مكان جمع الموافقة (قابلية إثبات GDPR).",
+  consentRegFieldChannel: "القناة",
+  consentRegFieldContact: "معرّف جهة الاتصال",
+  consentRegFieldEvidence: "مصدر الدليل",
+  consentRegFieldPurpose: "الغرض",
+  consentRegFilterAll: "الكل",
+  consentRegFilterChannel: "القناة",
+  consentRegFilterPurpose: "تصفية بالغرض",
+  consentRegGrantButton: "تسجيل موافقة",
+  consentRegGrantConfirm: "تسجيل",
+  consentRegGrantTitle: "تسجيل منح موافقة",
+  consentRegGrantToast: "تم تسجيل الموافقة",
+  consentRegPurposeHint: "أحرف صغيرة مفصولة بشرطة سفلية (مثل marketing_newsletter).",
+  consentRegRefreshButton: "تحديث",
+  consentRegStateActive: "سارية",
+  consentRegStateWithdrawn: "مسحوبة",
+  consentRegSubtitle: "مصفوفة الغرض × القناة مع طوابع المنح/السحب ومصدر الدليل (قابلية إثبات GDPR)؛ السحب يختم الصف ولا يحذفه أبداً.",
+  consentRegTitle: "سجل موافقات التسويق",
+  consentRegWithdrawBody: "الدليل المجمّد: يختم السحب الصف بختم withdrawn_at دون حذف — وقنوات 041 تمنع الإرسال بموجبه.",
+  consentRegWithdrawConfirm: "سحب",
+  consentRegWithdrawTitle: "سحب هذه الموافقة",
+  consentRegWithdrawToast: "تم سحب الموافقة",
+  dsrActConfirm: "تنفيذ",
+  dsrActFulfill: "تنفيذ",
+  dsrActHold: "وضع إيقاف قانوني",
+  dsrActHoldClear: "رفع الإيقاف",
+  dsrActReject: "رفض",
+  dsrActStart: "تولّي التنفيذ",
+  dsrActVerify: "توثيق الهوية",
+  dsrColDue: "الاستحقاق",
+  dsrColNo: "الطلب",
+  dsrColReceived: "تاريخ الاستلام",
+  dsrColStatus: "الحالة",
+  dsrColSubject: "صاحب البيانات",
+  dsrColType: "النوع",
+  dsrEmptyDescription: "سجّل طلب صاحب بيانات لبدء ساعة SLA.",
+  dsrEmptyTitle: "لا طلبات",
+  dsrErrReasonRequired: "السبب مطلوب.",
+  dsrErrSubjectRefInvalid: "يجب أن يكون معرّف صاحب البيانات بصيغة UUID.",
+  dsrFieldNotes: "ملاحظات",
+  dsrFieldReason: "السبب",
+  dsrFieldSlaDays: "أيام SLA",
+  dsrFieldSubjectEmail: "بريد صاحب البيانات",
+  dsrFieldSubjectRef: "معرّف صاحب البيانات",
+  dsrFieldSubjectType: "نوع صاحب البيانات",
+  dsrFieldType: "نوع الطلب",
+  dsrFilterAll: "الكل",
+  dsrFilterLabel: "الحالة",
+  dsrFulfillBody: "مسار التنفيذ: نوع الطلب هو من يقرر — تصدير الوصول أو سجل التصحيح.",
+  dsrFulfillEraseBody: "تنفيذ المحو هو إخفاء الهوية مع الحفاظ على القيود (INV-042): تُخفى البيانات الشخصية وتبقى السجلات المحاسبية مرحّلة ومتوازنة — وليس حذفاً نهائياً للسجلات المالية أبداً.",
+  dsrFulfillTitle: "تنفيذ هذا الطلب",
+  dsrFulfillToast: "تم تنفيذ الطلب",
+  dsrHoldBody: "الإيقاف القانوني له الأولوية (INV-042): يمنع محو DSR ومسح سياسات الاحتفاظ لهذا الشخص — ويُسجَّل السبب.",
+  dsrHoldClearBody: "الرفع يعيد تطبيق سياسات الاحتفاظ على هذا الشخص.",
+  dsrHoldClearTitle: "رفع الإيقاف القانوني",
+  dsrHoldClearToast: "تم رفع الإيقاف القانوني",
+  dsrHoldTitle: "وضع إيقاف قانوني",
+  dsrHoldToast: "تم وضع الإيقاف القانوني",
+  dsrIntakeButton: "طلب جديد",
+  dsrIntakeConfirm: "إنشاء",
+  dsrIntakeTitle: "تسجيل طلب صاحب بيانات",
+  dsrIntakeToast: "تم تسجيل الطلب",
+  dsrLegalHoldBadge: "إيقاف قانوني",
+  dsrReasonConfirm: "تسجيل",
+  dsrRefreshButton: "تحديث",
+  dsrRejectBody: "الحالة النهائية الصادقة — يبقى السبب المسجل مع الطلب.",
+  dsrRejectTitle: "رفض هذا الطلب",
+  dsrRejectToast: "تم رفض الطلب",
+  dsrSlaHint: "اختياري — تُطبق نافذة SLA الافتراضية عند الترك فارغاً.",
+  dsrStartBody: "يتولى المشغل الطلب الموثّق ويبدأ التنفيذ.",
+  dsrStartTitle: "تولّي هذا الطلب",
+  dsrStartToast: "الطلب قيد التنفيذ",
+  dsrStatusFulfilled: "منجز",
+  dsrStatusInProgress: "قيد التنفيذ",
+  dsrStatusIntake: "مستلم",
+  dsrStatusRejected: "مرفوض",
+  dsrStatusVerified: "موثّق",
+  dsrStatusWithdrawn: "مسحب",
+  dsrSubtitle: "سجل طلبات أصحاب البيانات — من الاستلام إلى التنفيذ مع ساعات SLA؛ المحو هو إخفاء الهوية مع الحفاظ على القيود (INV-042)، وليس حذفاً نهائياً أبداً.",
+  dsrTitle: "طلبات أصحاب البيانات",
+  dsrVerifyBody: "التوثيق ينقل الطلب إلى «موثّق» — وتبدأ ساعة SLA.",
+  dsrVerifyTitle: "توثيق هوية صاحب البيانات",
+  dsrVerifyToast: "تم توثيق الهوية",
+  esignActConfirm: "تنفيذ",
+  esignActDecline: "رفض",
+  esignActEvents: "عرض الأحداث",
+  esignActSign: "توقيع",
+  esignActViewed: "تعليم كمشاهد",
+  esignColAuthority: "الصلاحية",
+  esignColCreated: "أُنشئ",
+  esignColDoc: "المستند",
+  esignColHash: "تجزئة المستند",
+  esignColNo: "الطلب",
+  esignColSigner: "الموقّع",
+  esignColStatus: "الحالة",
+  esignCreateButton: "طلب جديد",
+  esignCreateConfirm: "إنشاء",
+  esignCreateTitle: "طلب توقيع جديد",
+  esignCreateToast: "تم إنشاء الطلب",
+  esignCurrentHashHint: "تجزئة المستند كما هو الآن — أي تغيير عن تجزئة الطلب يُبطل التوقيع بشكل ظاهر.",
+  esignDeclineBody: "يُسجَّل الرفض كحدث مُلحق.",
+  esignDeclineTitle: "رفض هذا الطلب",
+  esignDeclineToast: "تم تسجيل الرفض",
+  esignEmptyDescription: "أنشئ طلب توقيع لبدء السجل.",
+  esignEmptyTitle: "لا طلبات",
+  esignErrCreateInvalid: "يجب أن يكون معرّفا المستند والموقّع بصيغة UUID والتجزئة 64 حرفاً سدادياً.",
+  esignErrHashInvalid: "يجب أن تكون التجزئة الحالية 64 حرفاً سدادياً بالضبط.",
+  esignEventsClose: "إغلاق",
+  esignEventsTitle: "الأدلة المُلحقة",
+  esignFieldCurrentHash: "تجزئة المستند الحالية",
+  esignFieldDocLabel: "التسمية",
+  esignFieldDocRef: "معرّف المستند",
+  esignFieldDocType: "نوع المستند",
+  esignFieldExpires: "تاريخ الانتهاء",
+  esignFieldHash: "تجزئة المستند (64 سداسياً)",
+  esignFieldNote: "ملاحظة",
+  esignFieldNotes: "ملاحظات",
+  esignFieldSignerRef: "معرّف الموقّع",
+  esignFieldSignerType: "نوع الموقّع",
+  esignHashHint: "بصمة SHA-256 لبايتات المستند بالضبط — مرساة السلسلة.",
+  esignHashNotVerified: "تجزئة غير موثقة",
+  esignHashVerified: "تجزئة موثقة",
+  esignNoEvents: "لا أحداث مسجلة بعد.",
+  esignSignBody: "يسجل التوقيع التحقق من التجزئة ونتيجة الصلاحية — يستعين المسار بالمصفوفة.",
+  esignSignTitle: "توقيع هذا الطلب",
+  esignSignToast: "تم توقيع المستند",
+  esignSignerRefHint: "معرّف المستخدم أو جهة الاتصال الموقّعة.",
+  esignSubtitle: "سجل الطلبات مع سلسلة التجزئة والأدلة المُلحقة؛ يستعين مسار التوقيع بمصفوفة الصلاحيات.",
+  esignTitle: "التوقيعات الإلكترونية",
+  esignViewedBody: "يُسجَّل المشاهدة كحدث مُلحق.",
+  esignViewedTitle: "تعليم الطلب كمشاهد",
+  esignViewedToast: "تم تسجيل المشاهدة",
+  fraudRegActCaseStatus: "تحقيق",
+  fraudRegActEvaluate: "تقييم الآن",
+  fraudRegActive: "نشطة",
+  fraudRegCaseBody: "حالات التحقيق والتصرف — السلم المسجل من المحرك.",
+  fraudRegCaseConfirm: "تسجيل",
+  fraudRegCaseTitle: "تحريك تحقيق الحالة",
+  fraudRegCaseToast: "تم تحديث الحالة",
+  fraudRegColActive: "الحالة",
+  fraudRegColCaseNo: "الحالة",
+  fraudRegColDisposition: "التصرف",
+  fraudRegColKind: "النوع",
+  fraudRegColLastFired: "آخر إطلاق",
+  fraudRegColName: "الاسم",
+  fraudRegColOpened: "تاريخ الفتح",
+  fraudRegColParams: "معاملات القاعدة",
+  fraudRegColRule: "القاعدة",
+  fraudRegColRuleNo: "القاعدة",
+  fraudRegColSeverity: "الخطورة",
+  fraudRegColStatus: "الحالة",
+  fraudRegColSubject: "الموضوع",
+  fraudRegColSummary: "الملخص",
+  fraudRegColTarget: "الهدف",
+  fraudRegCreateButton: "قاعدة جديدة",
+  fraudRegCreateConfirm: "إنشاء",
+  fraudRegCreateTitle: "قاعدة احتيال جديدة",
+  fraudRegCreateToast: "تم إنشاء القاعدة",
+  fraudRegEmptyCasesDescription: "تُفتح الحالات عندما يطلق المحرك القواعد المزروعة.",
+  fraudRegEmptyCasesTitle: "لا حالات",
+  fraudRegEmptyRulesDescription: "أنشئ قاعدة احتيال لتشغيل المحرك.",
+  fraudRegEmptyRulesTitle: "لا قواعد",
+  fraudRegErrParamsJson: "يجب أن تكون المعاملات كائن JSON صالحاً.",
+  fraudRegEvalBody: "التقييم اليدوي يستخدم نفس تقييم الخادم الذي تستخدمه الجدولة.",
+  fraudRegEvalConfirm: "تقييم",
+  fraudRegEvalTitle: "تقييم هذه القاعدة الآن",
+  fraudRegEvalToast: "اكتمل التقييم",
+  fraudRegFieldCron: "كرون الجدولة",
+  fraudRegFieldDisposition: "التصرف",
+  fraudRegFieldKind: "النوع",
+  fraudRegFieldName: "الاسم",
+  fraudRegFieldParams: "معاملات القاعدة (JSON)",
+  fraudRegFieldSeverity: "الخطورة",
+  fraudRegFieldStatus: "الحالة",
+  fraudRegFieldTarget: "الهدف",
+  fraudRegFilterAll: "الكل",
+  fraudRegFilterStatus: "الحالة",
+  fraudRegInactive: "معطلة",
+  fraudRegParamsHint: "قانون الحتمية — معاملات JSON مباشرة يقيمها المحرك.",
+  fraudRegRefreshButton: "تحديث",
+  fraudRegSubtitle: "القواعد الحتمية (العتبات والانحرافات) وقائمة الحالات مع حالات التحقيق والتصرف.",
+  fraudRegTabCases: "الحالات",
+  fraudRegTabRules: "القواعد",
+  fraudRegTitle: "محرك الاحتيال",
+  ldapCfgActActivate: "تنشيط",
+  ldapCfgActConfirm: "تنفيذ",
+  ldapCfgActResume: "استئناف",
+  ldapCfgActSuspend: "إيقاف",
+  ldapCfgActSync: "مزامنة الآن",
+  ldapCfgActTest: "اختبار الاتصال",
+  ldapCfgActivateBody: "موصل نشط واحد لكل مؤسسة.",
+  ldapCfgActivateTitle: "تنشيط هذا الملف",
+  ldapCfgActivateToast: "الملف نشط",
+  ldapCfgColBindDn: "DN الربط",
+  ldapCfgColCron: "جدول المزامنة",
+  ldapCfgColHost: "الخادم",
+  ldapCfgColLastSync: "آخر مزامنة",
+  ldapCfgColName: "الاسم",
+  ldapCfgColNo: "الرقم",
+  ldapCfgColStatus: "الحالة",
+  ldapCfgCreateButton: "ملف جديد",
+  ldapCfgCreateConfirm: "إنشاء",
+  ldapCfgCreateTitle: "ملف LDAP جديد",
+  ldapCfgCreateToast: "تم إنشاء الملف",
+  ldapCfgEmptyDescription: "أنشئ ملف LDAP لمزامنة المستخدمين من الدليل.",
+  ldapCfgEmptyTitle: "لا ملفات",
+  ldapCfgFieldBindDn: "DN الربط",
+  ldapCfgFieldBindPassword: "كلمة مرور الربط",
+  ldapCfgFieldCron: "كرون المزامنة",
+  ldapCfgFieldHost: "المضيف",
+  ldapCfgFieldLdaps: "استخدام LDAPS ‏(SSL)",
+  ldapCfgFieldName: "الاسم",
+  ldapCfgFieldPort: "المنفذ",
+  ldapCfgFieldSearchBase: "أساس البحث",
+  ldapCfgFieldUserFilter: "مرشّح المستخدمين",
+  ldapCfgResumeBody: "يعيد الملف إلى «نشط».",
+  ldapCfgResumeTitle: "استئناف هذا الملف",
+  ldapCfgResumeToast: "تم استئناف الملف",
+  ldapCfgServerSideHint: "الموصل يعمل في الخادم فقط — تُخزَّن بيانات الاعتماد مشفّرة ولا تُعرض أبداً.",
+  ldapCfgStatusActive: "نشط",
+  ldapCfgStatusDraft: "مسودة",
+  ldapCfgStatusSuspended: "موقوف",
+  ldapCfgStatusVerified: "موثّق",
+  ldapCfgSubtitle: "ملفات الموصل تعمل في الخادم فقط؛ حالة المزامنة الصادقة تظهر في كل صف.",
+  ldapCfgSuspendBody: "الحالة النهائية — لا حذف في هذا السجل.",
+  ldapCfgSuspendTitle: "إيقاف هذا الملف",
+  ldapCfgSuspendToast: "تم إيقاف الملف",
+  ldapCfgSyncBody: "المزامنة اليدوية تستخدم نفس تطبيق الخادم الذي تستخدمه الجدولة — لا يوجد عميل LDAP في المتصفح أبداً.",
+  ldapCfgSyncFailed: "فشلت المزامنة",
+  ldapCfgSyncOk: "المزامنة ناجحة",
+  ldapCfgSyncTitle: "تشغيل المزامنة الآن",
+  ldapCfgSyncToast: "اكتملت المزامنة",
+  ldapCfgTestBody: "يجري الاختبار ربطاً حقيقياً بالدليل ويتحقق من أساس البحث — النجاح ينقل الملف إلى «موثّق».",
+  ldapCfgTestTitle: "اختبار هذا الملف",
+  ldapCfgTestToast: "اكتمل الاختبار",
+  ldapCfgTitle: "ملفات موصل LDAP",
+  obligationActStatus: "تغيير الحالة",
+  obligationColDueRule: "قاعدة الاستحقاق",
+  obligationColEvidence: "الدليل",
+  obligationColDuty: "الواجب",
+  obligationColFamily: "العائلة",
+  obligationColLastAlert: "آخر تنبيه",
+  obligationColNextDue: "الاستحقاق القادم",
+  obligationColNo: "الالتزام",
+  obligationColPenalty: "الغرامة المحتملة",
+  obligationColStatus: "الحالة",
+  obligationCreateButton: "التزام جديد",
+  obligationCreateConfirm: "إنشاء",
+  obligationCreateTitle: "التزام تعاقدي جديد",
+  obligationCreateToast: "تم تسجيل الالتزام",
+  obligationDueRuleHint: "الشكل المغلق: {'kind':'ONE_OFF','due':'2027-01-01'} أو {'kind':'RECURRING','everyDays':30,'next':'2027-01-01'}.",
+  obligationEmptyDescription: "سجّل التزاماً تعاقدياً لبدء السجل.",
+  obligationEmptyTitle: "لا التزامات",
+  obligationErrCreateInvalid: "يجب أن يكون معرّفا العقد والطرف الآخر بصيغة UUID مع وجود الواجب.",
+  obligationErrDueRuleJson: "يجب أن تكون قاعدة الاستحقاق كائن JSON صالحاً.",
+  obligationFieldContractRef: "معرّف العقد",
+  obligationFieldCounterpartyRef: "معرّف الطرف الآخر",
+  obligationFieldDueRule: "قاعدة الاستحقاق (JSON)",
+  obligationFieldDuty: "الواجب",
+  obligationFieldEvidence: "مرجع الدليل",
+  obligationFieldFamily: "عائلة العقد",
+  obligationFieldNotes: "ملاحظات",
+  obligationFieldPenalty: "الغرامة المحتملة",
+  obligationFieldPenaltyCurrency: "العملة",
+  obligationFieldStatus: "الحالة",
+  obligationFilterAll: "الكل",
+  obligationFilterDueWithin: "يستحق خلال (أيام)",
+  obligationFilterStatus: "الحالة",
+  obligationRefreshButton: "تحديث",
+  obligationStatusBody: "السلم: نشط → منجز أو مخالف أو منتهي أو منقضٍ.",
+  obligationStatusConfirm: "تغيير",
+  obligationStatusActive: "نشط",
+  obligationStatusFulfilled: "منجز",
+  obligationStatusBreached: "مخالف",
+  obligationStatusTerminated: "منتهي",
+  obligationStatusExpired: "منقضٍ",
+  obligationStatusTitle: "تغيير حالة الالتزام",
+  obligationStatusToast: "تم تغيير الحالة",
+  obligationSubtitle: "سجل الالتزامات عبر عائلات الخدمات والمشتريات والمقاولين من الباطن — الواجب وشكل الاستحقاق/التكرار وثنائية الغرامة وتنبيهات التجديد.",
+  obligationTitle: "التزامات العقود",
+  retentionActConfirm: "تنفيذ",
+  retentionActDryRun: "تشغيل تجريبي",
+  retentionActHold: "إيقاف قانوني",
+  retentionActHoldClear: "رفع الإيقاف",
+  retentionActResume: "استئناف",
+  retentionActRun: "تشغيل الآن",
+  retentionActSuspend: "إيقاف",
+  retentionActionAnonymize: "إخفاء الهوية — مع الحفاظ على القيود",
+  retentionActionPurge: "مسح",
+  retentionColAction: "الإجراء",
+  retentionColEntity: "فئة الكيان",
+  retentionColLastDryRun: "آخر معاينة",
+  retentionColLastRun: "آخر تشغيل",
+  retentionColNo: "السياسة",
+  retentionColPeriod: "المدة",
+  retentionColState: "الحالة",
+  retentionCreateButton: "سياسة جديدة",
+  retentionCreateConfirm: "إنشاء",
+  retentionCreateTitle: "سياسة احتفاظ جديدة",
+  retentionCreateToast: "تم إنشاء السياسة",
+  retentionEmptyDescription: "أنشئ سياسة احتفاظ لأتمتة دورة الامتثال.",
+  retentionEmptyTitle: "لا سياسات",
+  retentionErrPeriodInvalid: "يجب أن تكون المدة عدد أشهر صحيحاً (1..1200).",
+  retentionErrReasonRequired: "السبب مطلوب.",
+  retentionFieldAction: "الإجراء",
+  retentionFieldEntity: "فئة الكيان",
+  retentionFieldNotes: "ملاحظات",
+  retentionFieldPeriod: "المدة (بالأشهر)",
+  retentionFieldReason: "السبب",
+  retentionHoldBody: "الإيقاف له الأولوية (INV-042) — ويُسجَّل السبب.",
+  retentionHoldClearBody: "الرفع يعيد فئة الكيان إلى نطاق المسح.",
+  retentionHoldClearTitle: "رفع الإيقاف القانوني",
+  retentionHoldClearToast: "تم رفع الإيقاف القانوني",
+  retentionHoldConfirm: "تسجيل",
+  retentionHoldTitle: "وضع إيقاف قانوني",
+  retentionHoldToast: "تم وضع الإيقاف القانوني",
+  retentionInv042Hint: "INV-042: السجلات المحاسبية تُخفى هويتها ولا تُحذف نهائياً أبداً.",
+  retentionLegalHoldBadge: "إيقاف قانوني",
+  retentionMonthsUnit: "شهراً",
+  retentionPeriodHint: "السجلات الأقدم من هذه المدة تصبح مشمولة بإجراء السياسة.",
+  retentionPreviewBody: "الأعداد الصادقة من المسح نفسه — دون أي إعادة حساب في المتصفح.",
+  retentionPreviewClose: "إغلاق",
+  retentionPreviewTitle: "معاينة التشغيل التجريبي",
+  retentionResumeBody: "يعيد السياسة إلى المسح المجدول.",
+  retentionResumeTitle: "استئناف هذه السياسة",
+  retentionResumeToast: "تم استئناف السياسة",
+  retentionRunBody: "التشغيل ينفذ إجراء السياسة على السجلات المشمولة؛ الإيقاف القانوني يمنع ذلك للأشخاص الموقوفين.",
+  retentionRunTitle: "تشغيل هذه السياسة الآن",
+  retentionRunToast: "تم تشغيل السياسة",
+  retentionStateActive: "نشطة",
+  retentionStateSuspended: "موقوفة",
+  retentionSubtitle: "سياسات الإخفاء أو المسح مع معاينة التشغيل التجريبي والإيقاف القانوني؛ الإيقاف القانوني له الأولوية على المسح (INV-042).",
+  retentionSuspendBody: "السياسة الموقوفة لا يمسها المسح المجدول.",
+  retentionSuspendTitle: "إيقاف هذه السياسة",
+  retentionSuspendToast: "تم إيقاف السياسة",
+  retentionTitle: "سياسات الاحتفاظ",
+  riskRegActConfirm: "تنفيذ",
+  riskRegActReview: "تعليم كمراجَع",
+  riskRegActStatus: "تغيير الحالة",
+  riskRegAxesHint: "حدود 1..5 وفق محاور السجل.",
+  riskRegCategoryHint: "أحرف صغيرة مفصولة بشرطة سفلية (مثل financial_reporting).",
+  riskRegColCategory: "الفئة",
+  riskRegColImpact: "الأثر",
+  riskRegColLikelihood: "الاحتمال",
+  riskRegColNextReview: "المراجعة القادمة",
+  riskRegColNo: "الخطر",
+  riskRegColStatus: "الحالة",
+  riskRegColTitle: "العنوان",
+  riskRegColTreatment: "المعالجة",
+  riskRegCreateButton: "خطر جديد",
+  riskRegCreateConfirm: "إنشاء",
+  riskRegCreateTitle: "إدخال خطر جديد",
+  riskRegCreateToast: "تم تسجيل الخطر",
+  riskRegEmptyDescription: "سجّل أول خطر لبدء السجل.",
+  riskRegEmptyTitle: "لا مخاطر",
+  riskRegFieldCategory: "الفئة",
+  riskRegFieldCycle: "دورة المراجعة (بالأيام)",
+  riskRegFieldDescription: "الوصف",
+  riskRegFieldImpact: "الأثر 1..5",
+  riskRegFieldLikelihood: "الاحتمال 1..5",
+  riskRegFieldMitigation: "التخفيف",
+  riskRegFieldStatus: "الحالة",
+  riskRegFieldTitle: "العنوان",
+  riskRegFieldTreatment: "المعالجة",
+  riskRegReviewBody: "تختم المراجعة الصف وتجدول الدورة القادمة.",
+  riskRegReviewTitle: "تعليم الخطر كمراجَع",
+  riskRegReviewToast: "تم تسجيل المراجعة",
+  riskRegStatusBody: "السلم: مفتوح → مُخفَّف أو مغلق.",
+  riskRegStatusClosed: "غ",
+  riskRegStatusMitigated: "مُخفَّف",
+  riskRegStatusOpen: "مفتوح",
+  riskRegStatusTitle: "تغيير حالة الخطر",
+  riskRegStatusToast: "تم تغيير الحالة",
+  riskRegSubtitle: "محورا الاحتمال والأثر (1..5) يُعرضان كما سُجلا — دون إعادة حساب في المتصفح.",
+  riskRegTitle: "سجل المخاطر",
+  scimTokActRevoke: "إلغاء",
+  scimTokActRotate: "تدوير",
+  scimTokColCreated: "أُنشئ",
+  scimTokColExpires: "تنتهي",
+  scimTokColLastUsed: "آخر استخدام",
+  scimTokColName: "الاسم",
+  scimTokColPrefix: "البادئة",
+  scimTokColRotatedFrom: "مُدوَّر من",
+  scimTokColState: "الحالة",
+  scimTokCopyButton: "نسخ",
+  scimTokCopyToast: "تم نسخ الرمز",
+  scimTokEmptyDescription: "أصدر رمزاً ليتمكن مزود الهوية من تهيئة المستخدمين عبر SCIM.",
+  scimTokEmptyTitle: "لا رموز",
+  scimTokExpiresHint: "اختياري — لا تنتهي صلاحية الرمز عند تركه فارغاً.",
+  scimTokFieldExpires: "تاريخ الانتهاء",
+  scimTokFieldName: "الاسم",
+  scimTokIssueButton: "إصدار رمز",
+  scimTokIssueConfirm: "إصدار",
+  scimTokIssueTitle: "إصدار رمز SCIM",
+  scimTokIssueToast: "تم إصدار الرمز",
+  scimTokNeverExpires: "لا تنتهي",
+  scimTokRevealBody: "انسخ الرمز الأصلي الآن؛ يُخزَّن فقط بصمة SHA-256 له ولن يظهر مرة أخرى أبداً.",
+  scimTokRevealDone: "حفظته",
+  scimTokRevealTitle: "الرمز — يظهر مرة واحدة فقط",
+  scimTokRevokeBody: "الحالة النهائية — يبقى السجل كدليل مجمّد؛ وكل استخدام لاحق يُرفض بنوع واضح.",
+  scimTokRevokeConfirm: "إلغاء",
+  scimTokRevokeTitle: "إلغاء هذا الرمز",
+  scimTokRevokeToast: "تم إلغاء الرمز",
+  scimTokRotateBody: "التدوير زوجي: يُصدر رمز خلف ويُلغى هذا الرمز في معاملة واحدة؛ يظهر النص الأصلي مرة واحدة فقط.",
+  scimTokRotateConfirm: "تدوير",
+  scimTokRotateTitle: "تدوير هذا الرمز",
+  scimTokRotateToast: "تم تدوير الرمز",
+  scimTokStateActive: "نشط",
+  scimTokStateRevoked: "ملغى",
+  scimTokSubtitle: "سجل الرموز — مخزّنة كتجزئة؛ يظهر الرمز الأصلي مرة واحدة فقط عند الإصدار أو التدوير.",
+  scimTokTitle: "رموز تهيئة SCIM",
+  sodActException: "منح استثناء",
+  sodActViewExceptions: "عرض الاستثناءات",
+  sodActive: "نشطة",
+  sodColActive: "الحالة",
+  sodColExceptions: "الاستثناءات",
+  sodColName: "الاسم",
+  sodColNo: "القاعدة",
+  sodColRoles: "زوج الأدوار",
+  sodColSeverity: "الخطورة",
+  sodCreateButton: "قاعدة جديدة",
+  sodCreateConfirm: "إنشاء",
+  sodCreateTitle: "قاعدة تضارب جديدة",
+  sodCreateToast: "تم إنشاء القاعدة",
+  sodEmptyDescription: "أنشئ قاعدة تضارب لبدء المصفوفة.",
+  sodEmptyTitle: "لا قواعد",
+  sodErrExceptionInvalid: "يجب أن يكون معرّف المعتمد UUID، مع سبب وتاريخ انتهاء صالح.",
+  sodExceptionBody: "يسجل الاستثناء المعتمد والسبب وتاريخ الانتهاء — منح مؤقت وليس تعديلاً للقاعدة.",
+  sodExceptionConfirm: "منح",
+  sodExceptionExpires: "ينتهي:",
+  sodExceptionTitle: "منح استثناء مؤقت",
+  sodExceptionToast: "تم منح الاستثناء",
+  sodExceptionsClose: "إغلاق",
+  sodExceptionsTitle: "الاستثناءات المسجلة للقاعدة",
+  sodExpiresHint: "يُرفض الاستثناء تلقائياً بعد انتهائه.",
+  sodFieldApprover: "معرّف المعتمد",
+  sodFieldCompensating: "الضابط التعويضي",
+  sodFieldDescription: "الوصف",
+  sodFieldExpires: "تاريخ الانتهاء",
+  sodFieldName: "الاسم",
+  sodFieldReason: "السبب",
+  sodFieldRoleA: "الدور أ",
+  sodFieldRoleB: "الدور ب",
+  sodFieldSeverity: "الخطورة",
+  sodInactive: "معطلة",
+  sodNoExceptions: "لا استثناءات مسجلة لهذه القاعدة.",
+  sodRoleKeysHint: "مفاتيح أدوار بأحرف صغيرة مفصولة بشرطة سفلية (مثل ap_approver).",
+  sodSubtitle: "مصفوفة تعارض الأدوار القابلة للتهيئة — أبعد من منع الموافقة الذاتية؛ الاستثناءات سجلات مؤقتة (المعتمد، السبب، الانتهاء) وليست تعديلات على القواعد.",
+  sodTitle: "تضارب الصلاحيات",
+  ssoCfgActActivate: "تنشيط",
+  ssoCfgActConfirm: "تنفيذ",
+  ssoCfgActResume: "استئناف",
+  ssoCfgActSuspend: "إيقاف",
+  ssoCfgActTest: "اختبار الإعداد",
+  ssoCfgActivateBody: "إعداد نشط واحد لكل بروتوكول — التنشيط يجعله مزود الدخول للمؤسسة.",
+  ssoCfgActivateTitle: "تنشيط هذا الإعداد",
+  ssoCfgActivateToast: "الإعداد نشط الآن",
+  ssoCfgColDomains: "النطاقات الموثقة",
+  ssoCfgColName: "الاسم",
+  ssoCfgColNo: "الرقم",
+  ssoCfgColProtocol: "البروتوكول",
+  ssoCfgColSecret: "سر العميل",
+  ssoCfgColStatus: "الحالة",
+  ssoCfgColUpdated: "آخر تحديث",
+  ssoCfgCreateButton: "إعداد جديد",
+  ssoCfgCreateConfirm: "إنشاء",
+  ssoCfgCreateTitle: "إعداد تسجيل دخول موحد جديد",
+  ssoCfgCreateToast: "تم إنشاء الإعداد",
+  ssoCfgDomainsHint: "نطاقات مفصولة بفواصل؛ يُسمح فقط لمستخدمي النطاقات الموثقة بالدخول عبر هذا المزود.",
+  ssoCfgEmptyDescription: "أنشئ إعداد تسجيل دخول موحد لربط مزود هوية المؤسسة.",
+  ssoCfgEmptyTitle: "لا إعدادات",
+  ssoCfgErrDiscoveryRequired: "يتطلب إعداد OIDC رابط الاكتشاف.",
+  ssoCfgErrMetadataRequired: "يتطلب إعداد SAML ملف بيانات XML الخاص بمزود الهوية.",
+  ssoCfgFieldClientId: "معرّف العميل",
+  ssoCfgFieldDiscovery: "رابط الاكتشاف",
+  ssoCfgFieldDomains: "نطاقات البريد الموثقة",
+  ssoCfgFieldMetadata: "ملف بيانات مزود الهوية XML",
+  ssoCfgFieldName: "الاسم",
+  ssoCfgFieldProtocol: "البروتوكول",
+  ssoCfgFieldSecret: "سر العميل",
+  ssoCfgMetadataHint: "الصق ملف XML الخاص بمزود الهوية — يُحلَّل ويُتحقق من بنيته عند الحفظ.",
+  ssoCfgResumeBody: "يعيد الإعداد إلى «نشط» (بنفس قاعدة التعارض — إعداد نشط واحد لكل بروتوكول).",
+  ssoCfgResumeTitle: "استئناف هذا الإعداد",
+  ssoCfgResumeToast: "تم استئناف الإعداد",
+  ssoCfgSecretHint: "يُخزَّن السر مشفّراً في الخادم — ولن يظهر مرة أخرى أبداً.",
+  ssoCfgSecretSealed: "مخزّن مشفّراً",
+  ssoCfgStatusActive: "نشط",
+  ssoCfgStatusDraft: "مسودة",
+  ssoCfgStatusSuspended: "موقوف",
+  ssoCfgStatusVerified: "موثّق",
+  ssoCfgSubtitle: "سجل مزودي الهوية للمؤسسة — استيراد بيانات SAML أو اكتشاف OIDC، النطاقات الموثقة، وسلم الحالة المختبرة (أي تغيير يعيد الإعداد إلى مسودة).",
+  ssoCfgSuspendBody: "الإيقاف هو الحالة النهائية — لا يوجد حذف في هذا السجل؛ يبقى الإعداد كدليل.",
+  ssoCfgSuspendTitle: "إيقاف هذا الإعداد",
+  ssoCfgSuspendToast: "تم إيقاف الإعداد",
+  ssoCfgTestBody: "يجري الاختبار اتصالاً حقيقياً بالمزود — النجاح ينقل الإعداد إلى «موثّق» (المسار الوحيد للسلم).",
+  ssoCfgTestTitle: "اختبار هذا الإعداد",
+  ssoCfgTestToast: "اكتمل الاختبار",
+  ssoCfgTitle: "إعدادات تسجيل الدخول الموحد (SAML/OIDC)",
 };
 
 const en: Dictionary = {
@@ -28175,6 +29507,671 @@ const en: Dictionary = {
   carriersEmptyTitle: "No shipments",
   carriersEmptyDescription: "Request a quote for an invoice to start the first shipment.",
   carriersNoInvoiceSelected: "Enter an invoice id to view and quote its shipments.",
+
+  // -- PHASE-058 (W-147 — T-14, D-21): the identity & governance web
+  // plane's navigation labels (the FOURTEENTH group + the settings
+  // federation trio).
+  navGovernanceSection: "Governance & compliance",
+  navGovAudit: "Internal audit",
+  navGovRisk: "Risk register",
+  navGovFraud: "Fraud engine",
+  navGovSod: "Separation of duties",
+  navGovSignatures: "E-signatures",
+  navGovAuthority: "Signing authority",
+  navGovResolutions: "Board resolutions",
+  navGovContracts: "Contract obligations",
+  navGovDsr: "Data subject requests",
+  navGovConsent: "Consent register",
+  navGovRetention: "Retention policies",
+  navFederationSso: "SSO (SAML/OIDC)",
+  navFederationScim: "SCIM tokens",
+  navFederationLdap: "LDAP bridge",
+
+  // -- PHASE-058 (W-147 — T-14, D-21): the identity & governance boards (638 keys).
+  auditProgramActStatus: "Change status",
+  auditProgramColCapa: "CAPA ref",
+  auditProgramColKind: "Kind",
+  auditProgramColNo: "Record",
+  auditProgramColSeverity: "Severity",
+  auditProgramColStatus: "Status",
+  auditProgramColTarget: "Target date",
+  auditProgramColTitle: "Title",
+  auditProgramCreateButton: "New record",
+  auditProgramCreateConfirm: "Create",
+  auditProgramCreateTitle: "New audit record",
+  auditProgramCreateToast: "The record is created",
+  auditProgramEmptyDescription: "Create a program to start the internal-audit register.",
+  auditProgramEmptyTitle: "No records",
+  auditProgramErrPeriodPair: "The program period is an ordered pair — the end date is required with the start.",
+  auditProgramFieldCapa: "CAPA ref",
+  auditProgramFieldDescription: "Description",
+  auditProgramFieldKind: "Kind",
+  auditProgramFieldParent: "Parent record id",
+  auditProgramFieldPeriodEnd: "Period end",
+  auditProgramFieldPeriodStart: "Period start",
+  auditProgramFieldSeverity: "Severity",
+  auditProgramFieldStatus: "Status",
+  auditProgramFieldTarget: "Target date",
+  auditProgramFieldTitle: "Title",
+  auditProgramFilterAll: "All",
+  auditProgramFilterKind: "Kind",
+  auditProgramRefreshButton: "Refresh",
+  auditProgramStatusActive: "Active",
+  auditProgramStatusBody: "The kind-aware ladder — the deliberate act.",
+  auditProgramStatusCancelled: "Cancelled",
+  auditProgramStatusClosed: "Closed",
+  auditProgramStatusCompleted: "Completed",
+  auditProgramStatusConfirm: "Change",
+  auditProgramStatusInProgress: "In progress",
+  auditProgramStatusOpen: "Open",
+  auditProgramStatusPlanned: "Planned",
+  auditProgramStatusTitle: "Change the record's status",
+  auditProgramStatusToast: "The status is changed",
+  auditProgramSubtitle: "The one register — programs, engagements, and findings; the findings' disposition rides the ladder, never a delete.",
+  auditProgramTitle: "Internal audit",
+  authorityRegActDelegation: "Set delegation",
+  authorityRegActive: "Active",
+  authorityRegColActive: "State",
+  authorityRegColCeiling: "Ceiling",
+  authorityRegColDelegation: "Delegation",
+  authorityRegColDocType: "Document type",
+  authorityRegColEffective: "Effective",
+  authorityRegColNo: "Rule",
+  authorityRegColRole: "Role",
+  authorityRegCreateButton: "New rule",
+  authorityRegCreateConfirm: "Create",
+  authorityRegCreateTitle: "New authority rule",
+  authorityRegCreateToast: "The rule is created",
+  authorityRegDelegated: "Delegated",
+  authorityRegDelegationBody: "The delegation rides the rule — strictly future-dated, auto-expiring at evaluation (no cron).",
+  authorityRegDelegationConfirm: "Set",
+  authorityRegDelegationExpiryHint: "A lapsed-on-arrival delegation is a fabricated authority — it must be strictly in the future.",
+  authorityRegDelegationTitle: "Set a time-boxed delegation",
+  authorityRegDelegationToast: "The delegation is set",
+  authorityRegEmptyDescription: "Create an authority rule to start the matrix.",
+  authorityRegEmptyTitle: "No rules",
+  authorityRegErrDelegationInvalid: "Both roles and a future expiry date are required.",
+  authorityRegEvaluateBody: "The queryable read: PASS within the ceiling · REJECTED over · REJECTED on a covered type without a rule · NOT_APPLICABLE on an uncovered type.",
+  authorityRegEvaluateButton: "Evaluate authority",
+  authorityRegEvaluateClose: "Close",
+  authorityRegEvaluateConfirm: "Evaluate",
+  authorityRegEvaluateTitle: "Evaluate the signing authority",
+  authorityRegFieldAmount: "Amount",
+  authorityRegFieldCeiling: "Amount ceiling",
+  authorityRegFieldCurrency: "Currency",
+  authorityRegFieldDelegatee: "Delegatee role",
+  authorityRegFieldDelegationExpiry: "Delegation expiry",
+  authorityRegFieldDelegator: "Delegator role",
+  authorityRegFieldDocType: "Document type",
+  authorityRegFieldFrom: "Effective from",
+  authorityRegFieldRole: "Role key",
+  authorityRegFieldScope: "Scope",
+  authorityRegFieldSourceRef: "Source policy ref",
+  authorityRegFieldTo: "Effective to",
+  authorityRegInactive: "Inactive",
+  authorityRegNoCeiling: "No ceiling",
+  authorityRegScopeHint: "* for the whole rule or one document type.",
+  authorityRegSubtitle: "Who may sign what up to how much — the consolidated, effective-dated matrix (the workflow amount-branching's queryable read) with the time-boxed delegation.",
+  authorityRegTitle: "Signing authority matrix",
+  authorityRegVerdictHint: "The verdict renders verbatim — the API's own response.",
+  boardResActAmend: "Amend",
+  boardResActHistory: "Amendment history",
+  boardResActStatus: "Change status",
+  boardResActViewText: "View text",
+  boardResAmendBody: "An amendment ADDS its entry to the history — never a rewrite of the recorded text.",
+  boardResAmendConfirm: "Add amendment",
+  boardResAmendTitle: "Amend this resolution",
+  boardResAmendToast: "The amendment is added",
+  boardResColAmendments: "Amendments",
+  boardResColEffective: "Effective date",
+  boardResColMeeting: "Meeting date",
+  boardResColNo: "Resolution",
+  boardResColStatus: "Status",
+  boardResColTitle: "Title",
+  boardResCreateButton: "New resolution",
+  boardResCreateConfirm: "Create",
+  boardResCreateTitle: "New board resolution",
+  boardResCreateToast: "The resolution is recorded",
+  boardResDatesHint: "The effective date must be on or after the meeting date (YYYY-MM-DD).",
+  boardResEmptyDescription: "Record a board resolution to start the register.",
+  boardResEmptyTitle: "No resolutions",
+  boardResErrEffectiveBeforeMeeting: "The effective date cannot be before the meeting date.",
+  boardResFieldAmendText: "Amendment text",
+  boardResFieldEffectiveDate: "Effective date",
+  boardResFieldMeetingDate: "Meeting date",
+  boardResFieldNotes: "Notes",
+  boardResFieldStatus: "Status",
+  boardResFieldText: "Resolution text (EN)",
+  boardResFieldTitle: "Title (EN)",
+  boardResFilterAll: "All",
+  boardResFilterLabel: "Status",
+  boardResHistoryClose: "Close",
+  boardResHistoryTitle: "The append-only amendment history",
+  boardResNoAmendments: "No amendments recorded for this resolution.",
+  boardResRefreshButton: "Refresh",
+  boardResStatusAdopted: "Adopted",
+  boardResStatusBody: "The ladder: DRAFT → ADOPTED | RESIDED.",
+  boardResStatusConfirm: "Change",
+  boardResStatusDraft: "Draft",
+  boardResStatusResided: "Resided",
+  boardResStatusTitle: "Change the resolution's status",
+  boardResStatusToast: "The status is changed",
+  boardResSubtitle: "The bilingual register with the append-only amendment history; the ladder runs DRAFT → ADOPTED | RESIDED.",
+  boardResTextAr: "Text (AR)",
+  boardResTextClose: "Close",
+  boardResTextEn: "Text (EN)",
+  boardResTextTitle: "The resolution text",
+  boardResTitle: "Board resolutions",
+  boardResTitleAr: "Title (AR)",
+  boardResTitleEn: "Title (EN)",
+  consentRegActWithdraw: "Withdraw",
+  consentRegColChannel: "Channel",
+  consentRegColContact: "Contact",
+  consentRegColEvidence: "Evidence",
+  consentRegColGranted: "Granted",
+  consentRegColPurpose: "Purpose",
+  consentRegColWithdrawn: "Withdrawn",
+  consentRegEmptyDescription: "Record a consent grant to start the register.",
+  consentRegEmptyTitle: "No consent records",
+  consentRegErrGrantInvalid: "The contact id must be a UUID, the purpose lowercase snake_case, and the evidence source present.",
+  consentRegEvidenceHint: "Required — where the consent was collected (the GDPR demonstrability law).",
+  consentRegFieldChannel: "Channel",
+  consentRegFieldContact: "Partner contact id",
+  consentRegFieldEvidence: "Evidence source",
+  consentRegFieldPurpose: "Purpose",
+  consentRegFilterAll: "All",
+  consentRegFilterChannel: "Channel",
+  consentRegFilterPurpose: "Filter by purpose",
+  consentRegGrantButton: "Record grant",
+  consentRegGrantConfirm: "Record",
+  consentRegGrantTitle: "Record a consent grant",
+  consentRegGrantToast: "The consent is recorded",
+  consentRegPurposeHint: "Lowercase snake_case (e.g. marketing_newsletter).",
+  consentRegRefreshButton: "Refresh",
+  consentRegStateActive: "Active",
+  consentRegStateWithdrawn: "Withdrawn",
+  consentRegSubtitle: "The purpose × channel matrix with the granted/withdrawn stamps and the evidence source (the GDPR demonstrability law); a withdrawal stamps the row — never deletes it (the 041 suppression seam).",
+  consentRegTitle: "Marketing consent register",
+  consentRegWithdrawBody: "The frozen evidence: withdrawn_at stamps the row, never a delete — the 041 channels suppress from this stamp.",
+  consentRegWithdrawConfirm: "Withdraw",
+  consentRegWithdrawTitle: "Withdraw this consent",
+  consentRegWithdrawToast: "The consent is withdrawn",
+  dsrActConfirm: "Run",
+  dsrActFulfill: "Fulfill",
+  dsrActHold: "Set legal hold",
+  dsrActHoldClear: "Clear hold",
+  dsrActReject: "Reject",
+  dsrActStart: "Take on",
+  dsrActVerify: "Verify identity",
+  dsrColDue: "Due",
+  dsrColNo: "Request",
+  dsrColReceived: "Received",
+  dsrColStatus: "Status",
+  dsrColSubject: "Subject",
+  dsrColType: "Type",
+  dsrEmptyDescription: "Intake a data subject request to start the SLA clock.",
+  dsrEmptyTitle: "No requests",
+  dsrErrReasonRequired: "A reason is required.",
+  dsrErrSubjectRefInvalid: "The subject id must be a UUID.",
+  dsrFieldNotes: "Notes",
+  dsrFieldReason: "Reason",
+  dsrFieldSlaDays: "SLA days",
+  dsrFieldSubjectEmail: "Subject email",
+  dsrFieldSubjectRef: "Subject id",
+  dsrFieldSubjectType: "Subject type",
+  dsrFieldType: "Request type",
+  dsrFilterAll: "All",
+  dsrFilterLabel: "Status",
+  dsrFulfillBody: "The fulfillment seam: the request's own type decides — the access export / the rectification record.",
+  dsrFulfillEraseBody: "The ERASE fulfillment is the ledger-preserving anonymization (INV-042): PII anonymizes while journal-bearing records stay posted and balanced — never a hard delete of financial records.",
+  dsrFulfillTitle: "Fulfill this request",
+  dsrFulfillToast: "The request is fulfilled",
+  dsrHoldBody: "The hold is supreme (INV-042): it blocks both the DSR erase and the retention sweep for this subject — the reason is recorded.",
+  dsrHoldClearBody: "The release returns the subject to the retention policies' reach.",
+  dsrHoldClearTitle: "Clear the legal hold",
+  dsrHoldClearToast: "The legal hold is cleared",
+  dsrHoldTitle: "Set a legal hold",
+  dsrHoldToast: "The legal hold is set",
+  dsrIntakeButton: "New request",
+  dsrIntakeConfirm: "Create",
+  dsrIntakeTitle: "Intake a data subject request",
+  dsrIntakeToast: "The request is recorded",
+  dsrLegalHoldBadge: "Legal hold",
+  dsrReasonConfirm: "Record",
+  dsrRefreshButton: "Refresh",
+  dsrRejectBody: "The honest terminal — the recorded reason stays with the request.",
+  dsrRejectTitle: "Reject this request",
+  dsrRejectToast: "The request is rejected",
+  dsrSlaHint: "Optional — the tenant's default SLA window applies when empty.",
+  dsrStartBody: "The operator takes the verified request into progress.",
+  dsrStartTitle: "Take on this request",
+  dsrStartToast: "The request is in progress",
+  dsrStatusFulfilled: "Fulfilled",
+  dsrStatusInProgress: "In progress",
+  dsrStatusIntake: "Intake",
+  dsrStatusRejected: "Rejected",
+  dsrStatusVerified: "Verified",
+  dsrStatusWithdrawn: "Withdrawn",
+  dsrSubtitle: "The GDPR/CCPA register — intake to fulfillment with the SLA clocks; the erase is the ledger-preserving anonymization (INV-042), never a hard delete.",
+  dsrTitle: "Data subject requests",
+  dsrVerifyBody: "Verification moves the request to VERIFIED — the SLA clock starts.",
+  dsrVerifyTitle: "Verify the subject's identity",
+  dsrVerifyToast: "The identity is verified",
+  esignActConfirm: "Run",
+  esignActDecline: "Decline",
+  esignActEvents: "View events",
+  esignActSign: "Sign",
+  esignActViewed: "Mark viewed",
+  esignColAuthority: "Authority",
+  esignColCreated: "Created",
+  esignColDoc: "Document",
+  esignColHash: "Document hash",
+  esignColNo: "Request",
+  esignColSigner: "Signer",
+  esignColStatus: "Status",
+  esignCreateButton: "New request",
+  esignCreateConfirm: "Create",
+  esignCreateTitle: "New signature request",
+  esignCreateToast: "The request is created",
+  esignCurrentHashHint: "The hash of the document AS IT STANDS NOW — a mutation from the request's hash invalidates visibly.",
+  esignDeclineBody: "The decline is recorded as an append-only event.",
+  esignDeclineTitle: "Decline this request",
+  esignDeclineToast: "The decline is recorded",
+  esignEmptyDescription: "Create a signature request to start the register.",
+  esignEmptyTitle: "No requests",
+  esignErrCreateInvalid: "The document id and signer id must be UUIDs and the hash exactly 64 hex chars.",
+  esignErrHashInvalid: "The current hash must be exactly 64 hex chars.",
+  esignEventsClose: "Close",
+  esignEventsTitle: "The append-only event evidence",
+  esignFieldCurrentHash: "Current document hash",
+  esignFieldDocLabel: "Label",
+  esignFieldDocRef: "Document id",
+  esignFieldDocType: "Document type",
+  esignFieldExpires: "Expiry date",
+  esignFieldHash: "Document hash (64-hex)",
+  esignFieldNote: "Note",
+  esignFieldNotes: "Notes",
+  esignFieldSignerRef: "Signer id",
+  esignFieldSignerType: "Signer type",
+  esignHashHint: "The SHA-256 of the exact document bytes — the chain's anchor.",
+  esignHashNotVerified: "Hash NOT verified",
+  esignHashVerified: "Hash verified",
+  esignNoEvents: "No events recorded yet.",
+  esignSignBody: "The signature records the hash verification and the authority outcome — the sign seam consults the matrix.",
+  esignSignTitle: "Sign this request",
+  esignSignToast: "The document is signed",
+  esignSignerRefHint: "The user id or the partner-contact id of the signer.",
+  esignSubtitle: "The request register with the hash chain and the append-only event evidence; the sign seam consults the authority matrix.",
+  esignTitle: "E-signatures",
+  esignViewedBody: "The viewing is recorded as an append-only event.",
+  esignViewedTitle: "Mark the request viewed",
+  esignViewedToast: "The viewing is recorded",
+  fraudRegActCaseStatus: "Investigate",
+  fraudRegActEvaluate: "Evaluate now",
+  fraudRegActive: "Active",
+  fraudRegCaseBody: "The investigation states + the disposition — the engine's own recorded ladder.",
+  fraudRegCaseConfirm: "Record",
+  fraudRegCaseTitle: "Move the case's investigation",
+  fraudRegCaseToast: "The case is updated",
+  fraudRegColActive: "State",
+  fraudRegColCaseNo: "Case",
+  fraudRegColDisposition: "Disposition",
+  fraudRegColKind: "Kind",
+  fraudRegColLastFired: "Last fired",
+  fraudRegColName: "Name",
+  fraudRegColOpened: "Opened",
+  fraudRegColParams: "Heuristic params",
+  fraudRegColRule: "Rule",
+  fraudRegColRuleNo: "Rule",
+  fraudRegColSeverity: "Severity",
+  fraudRegColStatus: "Status",
+  fraudRegColSubject: "Subject",
+  fraudRegColSummary: "Summary",
+  fraudRegColTarget: "Target",
+  fraudRegCreateButton: "New rule",
+  fraudRegCreateConfirm: "Create",
+  fraudRegCreateTitle: "New fraud rule",
+  fraudRegCreateToast: "The rule is created",
+  fraudRegEmptyCasesDescription: "Cases open when the engine fires on the seeded heuristics.",
+  fraudRegEmptyCasesTitle: "No cases",
+  fraudRegEmptyRulesDescription: "Create a fraud rule to start the engine.",
+  fraudRegEmptyRulesTitle: "No rules",
+  fraudRegErrParamsJson: "The params must be a valid JSON object.",
+  fraudRegEvalBody: "The manual evaluation rides the SAME server-side evaluation the scheduled sweep rides.",
+  fraudRegEvalConfirm: "Evaluate",
+  fraudRegEvalTitle: "Evaluate this rule now",
+  fraudRegEvalToast: "The evaluation completed",
+  fraudRegFieldCron: "Schedule cron",
+  fraudRegFieldDisposition: "Disposition",
+  fraudRegFieldKind: "Kind",
+  fraudRegFieldName: "Name",
+  fraudRegFieldParams: "Heuristic params (JSON)",
+  fraudRegFieldSeverity: "Severity",
+  fraudRegFieldStatus: "Status",
+  fraudRegFieldTarget: "Target",
+  fraudRegFilterAll: "All",
+  fraudRegFilterStatus: "Status",
+  fraudRegInactive: "Inactive",
+  fraudRegParamsHint: "The deterministic-only law — plain JSON params the engine evaluates.",
+  fraudRegRefreshButton: "Refresh",
+  fraudRegSubtitle: "The deterministic rules (thresholds and deviations) + the case queue with the investigation states and disposition.",
+  fraudRegTabCases: "Cases",
+  fraudRegTabRules: "Rules",
+  fraudRegTitle: "Fraud engine",
+  ldapCfgActActivate: "Activate",
+  ldapCfgActConfirm: "Run",
+  ldapCfgActResume: "Resume",
+  ldapCfgActSuspend: "Suspend",
+  ldapCfgActSync: "Sync now",
+  ldapCfgActTest: "Test connection",
+  ldapCfgActivateBody: "One active connector per tenant.",
+  ldapCfgActivateTitle: "Activate this profile",
+  ldapCfgActivateToast: "The profile is active",
+  ldapCfgColBindDn: "Bind DN",
+  ldapCfgColCron: "Sync schedule",
+  ldapCfgColHost: "Server",
+  ldapCfgColLastSync: "Last sync",
+  ldapCfgColName: "Name",
+  ldapCfgColNo: "No.",
+  ldapCfgColStatus: "Status",
+  ldapCfgCreateButton: "New profile",
+  ldapCfgCreateConfirm: "Create",
+  ldapCfgCreateTitle: "New LDAP profile",
+  ldapCfgCreateToast: "The profile is created",
+  ldapCfgEmptyDescription: "Create an LDAP profile to sync users from your directory.",
+  ldapCfgEmptyTitle: "No profiles",
+  ldapCfgFieldBindDn: "Bind DN",
+  ldapCfgFieldBindPassword: "Bind password",
+  ldapCfgFieldCron: "Sync cron",
+  ldapCfgFieldHost: "Host",
+  ldapCfgFieldLdaps: "Use LDAPS (SSL)",
+  ldapCfgFieldName: "Name",
+  ldapCfgFieldPort: "Port",
+  ldapCfgFieldSearchBase: "Search base",
+  ldapCfgFieldUserFilter: "User filter",
+  ldapCfgResumeBody: "Returns the profile to ACTIVE.",
+  ldapCfgResumeTitle: "Resume this profile",
+  ldapCfgResumeToast: "The profile is resumed",
+  ldapCfgServerSideHint: "The connector is server-side only — the credentials are sealed at the service and never rendered.",
+  ldapCfgStatusActive: "Active",
+  ldapCfgStatusDraft: "Draft",
+  ldapCfgStatusSuspended: "Suspended",
+  ldapCfgStatusVerified: "Verified",
+  ldapCfgSubtitle: "Server-side connector profiles — the sync runs on the server only; the honest sync state rides every row.",
+  ldapCfgSuspendBody: "The honest terminal — this register has no delete.",
+  ldapCfgSuspendTitle: "Suspend this profile",
+  ldapCfgSuspendToast: "The profile is suspended",
+  ldapCfgSyncBody: "The manual sync rides the SAME server-side implementation the scheduled sweep rides — never a browser LDAP client.",
+  ldapCfgSyncFailed: "Sync failed",
+  ldapCfgSyncOk: "Sync OK",
+  ldapCfgSyncTitle: "Run the sync now",
+  ldapCfgSyncToast: "The sync completed",
+  ldapCfgTestBody: "The harness binds against the real directory and verifies the search base — a pass moves the profile to VERIFIED.",
+  ldapCfgTestTitle: "Test this profile",
+  ldapCfgTestToast: "The test completed",
+  ldapCfgTitle: "LDAP connector profiles",
+  obligationActStatus: "Change status",
+  obligationColDueRule: "Due rule",
+  obligationColEvidence: "Evidence",
+  obligationColDuty: "Duty",
+  obligationColFamily: "Family",
+  obligationColLastAlert: "Last alert",
+  obligationColNextDue: "Next due",
+  obligationColNo: "Obligation",
+  obligationColPenalty: "Penalty exposure",
+  obligationColStatus: "Status",
+  obligationCreateButton: "New obligation",
+  obligationCreateConfirm: "Create",
+  obligationCreateTitle: "New contract obligation",
+  obligationCreateToast: "The obligation is recorded",
+  obligationDueRuleHint: "The CLOSED shape: {'kind':'ONE_OFF','due':'2027-01-01'} or {'kind':'RECURRING','everyDays':30,'next':'2027-01-01'}.",
+  obligationEmptyDescription: "Record a contract obligation to start the register.",
+  obligationEmptyTitle: "No obligations",
+  obligationErrCreateInvalid: "The contract id and counterparty id must be UUIDs and the duty present.",
+  obligationErrDueRuleJson: "The due rule must be a valid JSON object.",
+  obligationFieldContractRef: "Contract id",
+  obligationFieldCounterpartyRef: "Counterparty id",
+  obligationFieldDueRule: "Due rule (JSON)",
+  obligationFieldDuty: "Duty",
+  obligationFieldEvidence: "Evidence ref",
+  obligationFieldFamily: "Contract family",
+  obligationFieldNotes: "Notes",
+  obligationFieldPenalty: "Penalty exposure",
+  obligationFieldPenaltyCurrency: "Currency",
+  obligationFieldStatus: "Status",
+  obligationFilterAll: "All",
+  obligationFilterDueWithin: "Due within (days)",
+  obligationFilterStatus: "Status",
+  obligationRefreshButton: "Refresh",
+  obligationStatusBody: "The ladder: ACTIVE → FULFILLED | BREACHED | TERMINATED | EXPIRED.",
+  obligationStatusConfirm: "Change",
+  obligationStatusActive: "Active",
+  obligationStatusFulfilled: "Fulfilled",
+  obligationStatusBreached: "Breached",
+  obligationStatusTerminated: "Terminated",
+  obligationStatusExpired: "Expired",
+  obligationStatusTitle: "Change the obligation's status",
+  obligationStatusToast: "The status is changed",
+  obligationSubtitle: "The obligation-level register across the service/purchasing/subcontractor families — the duty, the due/recurrence shape, the penalty pair, and the renewal alerts.",
+  obligationTitle: "Contract obligations",
+  retentionActConfirm: "Run",
+  retentionActDryRun: "Dry run",
+  retentionActHold: "Legal hold",
+  retentionActHoldClear: "Clear hold",
+  retentionActResume: "Resume",
+  retentionActRun: "Run now",
+  retentionActSuspend: "Suspend",
+  retentionActionAnonymize: "ANONYMIZE — ledger-preserving",
+  retentionActionPurge: "PURGE",
+  retentionColAction: "Action",
+  retentionColEntity: "Entity class",
+  retentionColLastDryRun: "Last dry run",
+  retentionColLastRun: "Last run",
+  retentionColNo: "Policy",
+  retentionColPeriod: "Period",
+  retentionColState: "State",
+  retentionCreateButton: "New policy",
+  retentionCreateConfirm: "Create",
+  retentionCreateTitle: "New retention policy",
+  retentionCreateToast: "The policy is created",
+  retentionEmptyDescription: "Create a retention policy to automate the compliance lifecycle.",
+  retentionEmptyTitle: "No policies",
+  retentionErrPeriodInvalid: "The period must be a whole number of months (1..1200).",
+  retentionErrReasonRequired: "A reason is required.",
+  retentionFieldAction: "Action",
+  retentionFieldEntity: "Entity class",
+  retentionFieldNotes: "Notes",
+  retentionFieldPeriod: "Period (months)",
+  retentionFieldReason: "Reason",
+  retentionHoldBody: "The hold is supreme (INV-042) — the reason is recorded.",
+  retentionHoldClearBody: "The release returns the policy's entity class to the sweep.",
+  retentionHoldClearTitle: "Clear the legal hold",
+  retentionHoldClearToast: "The legal hold is cleared",
+  retentionHoldConfirm: "Record",
+  retentionHoldTitle: "Set a legal hold",
+  retentionHoldToast: "The legal hold is set",
+  retentionInv042Hint: "INV-042: journal-bearing records are anonymized, never hard-deleted.",
+  retentionLegalHoldBadge: "Legal hold",
+  retentionMonthsUnit: "months",
+  retentionPeriodHint: "Records older than this become eligible for the policy's action.",
+  retentionPreviewBody: "The sweep's own honest counts — zero client-side recomputation.",
+  retentionPreviewClose: "Close",
+  retentionPreviewTitle: "Dry-run preview",
+  retentionResumeBody: "Returns the policy to the scheduled sweep.",
+  retentionResumeTitle: "Resume this policy",
+  retentionResumeToast: "The policy is resumed",
+  retentionRunBody: "The run executes the policy's action on the eligible records; a legal hold blocks it for held subjects.",
+  retentionRunTitle: "Run this policy now",
+  retentionRunToast: "The policy ran",
+  retentionStateActive: "Active",
+  retentionStateSuspended: "Suspended",
+  retentionSubtitle: "The anonymize/purge policies with the dry-run preview and the legal-hold override; a legal hold is supreme over the sweep (INV-042).",
+  retentionSuspendBody: "A suspended policy is untouched by the scheduled sweep.",
+  retentionSuspendTitle: "Suspend this policy",
+  retentionSuspendToast: "The policy is suspended",
+  retentionTitle: "Retention policies",
+  riskRegActConfirm: "Run",
+  riskRegActReview: "Mark reviewed",
+  riskRegActStatus: "Change status",
+  riskRegAxesHint: "The 1..5 floors per the register's own axes.",
+  riskRegCategoryHint: "Lowercase snake_case (e.g. financial_reporting).",
+  riskRegColCategory: "Category",
+  riskRegColImpact: "Impact",
+  riskRegColLikelihood: "Likelihood",
+  riskRegColNextReview: "Next review",
+  riskRegColNo: "Risk",
+  riskRegColStatus: "Status",
+  riskRegColTitle: "Title",
+  riskRegColTreatment: "Treatment",
+  riskRegCreateButton: "New risk",
+  riskRegCreateConfirm: "Create",
+  riskRegCreateTitle: "New risk entry",
+  riskRegCreateToast: "The risk is recorded",
+  riskRegEmptyDescription: "Record the first risk to start the register.",
+  riskRegEmptyTitle: "No risks",
+  riskRegFieldCategory: "Category",
+  riskRegFieldCycle: "Review cycle (days)",
+  riskRegFieldDescription: "Description",
+  riskRegFieldImpact: "Impact 1..5",
+  riskRegFieldLikelihood: "Likelihood 1..5",
+  riskRegFieldMitigation: "Mitigation",
+  riskRegFieldStatus: "Status",
+  riskRegFieldTitle: "Title",
+  riskRegFieldTreatment: "Treatment",
+  riskRegReviewBody: "The review stamps the row and schedules the next cycle.",
+  riskRegReviewTitle: "Mark this risk reviewed",
+  riskRegReviewToast: "The review is recorded",
+  riskRegStatusBody: "The ladder: OPEN → MITIGATED | CLOSED.",
+  riskRegStatusClosed: "م",
+  riskRegStatusMitigated: "Mitigated",
+  riskRegStatusOpen: "Open",
+  riskRegStatusTitle: "Change the risk's status",
+  riskRegStatusToast: "The status is changed",
+  riskRegSubtitle: "The 1..5 likelihood × impact axes render as recorded — never recomputed into a client-side score.",
+  riskRegTitle: "Risk register",
+  scimTokActRevoke: "Revoke",
+  scimTokActRotate: "Rotate",
+  scimTokColCreated: "Created",
+  scimTokColExpires: "Expires",
+  scimTokColLastUsed: "Last used",
+  scimTokColName: "Name",
+  scimTokColPrefix: "Prefix",
+  scimTokColRotatedFrom: "Rotated from",
+  scimTokColState: "State",
+  scimTokCopyButton: "Copy",
+  scimTokCopyToast: "The token is copied",
+  scimTokEmptyDescription: "Issue a token to let your IdP provision users through SCIM.",
+  scimTokEmptyTitle: "No tokens",
+  scimTokExpiresHint: "Optional — the token never expires when empty.",
+  scimTokFieldExpires: "Expiry date",
+  scimTokFieldName: "Name",
+  scimTokIssueButton: "Issue token",
+  scimTokIssueConfirm: "Issue",
+  scimTokIssueTitle: "Issue a SCIM token",
+  scimTokIssueToast: "The token is issued",
+  scimTokNeverExpires: "Never expires",
+  scimTokRevealBody: "Copy the raw token now; only its SHA-256 hash is stored and it will never be shown again.",
+  scimTokRevealDone: "I saved it",
+  scimTokRevealTitle: "The token — shown exactly once",
+  scimTokRevokeBody: "The honest terminal — the row survives as frozen evidence; every later use refuses typed.",
+  scimTokRevokeConfirm: "Revoke",
+  scimTokRevokeTitle: "Revoke this token",
+  scimTokRevokeToast: "The token is revoked",
+  scimTokRotateBody: "The rotation pair: a successor token is issued and this one is revoked, in one transaction; the plaintext shows exactly once.",
+  scimTokRotateConfirm: "Rotate",
+  scimTokRotateTitle: "Rotate this token",
+  scimTokRotateToast: "The token is rotated",
+  scimTokStateActive: "Active",
+  scimTokStateRevoked: "Revoked",
+  scimTokSubtitle: "The token register — hashed at rest; the raw token shows exactly once on issuance or rotation.",
+  scimTokTitle: "SCIM provisioning tokens",
+  sodActException: "Grant exception",
+  sodActViewExceptions: "View exceptions",
+  sodActive: "Active",
+  sodColActive: "State",
+  sodColExceptions: "Exceptions",
+  sodColName: "Name",
+  sodColNo: "Rule",
+  sodColRoles: "Role pair",
+  sodColSeverity: "Severity",
+  sodCreateButton: "New rule",
+  sodCreateConfirm: "Create",
+  sodCreateTitle: "New SoD rule",
+  sodCreateToast: "The rule is created",
+  sodEmptyDescription: "Create a SoD rule to start the matrix.",
+  sodEmptyTitle: "No rules",
+  sodErrExceptionInvalid: "The approver id must be a UUID, the reason present, and the expiry a valid date.",
+  sodExceptionBody: "The exception records the approver, the reason, and the expiry — a time-boxed grant, never a rule edit.",
+  sodExceptionConfirm: "Grant",
+  sodExceptionExpires: "Expires:",
+  sodExceptionTitle: "Grant a time-boxed exception",
+  sodExceptionToast: "The exception is granted",
+  sodExceptionsClose: "Close",
+  sodExceptionsTitle: "The rule's recorded exceptions",
+  sodExpiresHint: "The exception refuses typed once expired.",
+  sodFieldApprover: "Approver id",
+  sodFieldCompensating: "Compensating control",
+  sodFieldDescription: "Description",
+  sodFieldExpires: "Expiry date",
+  sodFieldName: "Name",
+  sodFieldReason: "Reason",
+  sodFieldRoleA: "Role A",
+  sodFieldRoleB: "Role B",
+  sodFieldSeverity: "Severity",
+  sodInactive: "Inactive",
+  sodNoExceptions: "No exceptions recorded for this rule.",
+  sodRoleKeysHint: "Lowercase snake_case role keys (e.g. ap_approver).",
+  sodSubtitle: "The configurable role-pair conflict matrix — beyond SELF_APPROVAL_BLOCKED; the exceptions are time-boxed records (approver, reason, expiry), never rule edits.",
+  sodTitle: "Separation of duties",
+  ssoCfgActActivate: "Activate",
+  ssoCfgActConfirm: "Run",
+  ssoCfgActResume: "Resume",
+  ssoCfgActSuspend: "Suspend",
+  ssoCfgActTest: "Test configuration",
+  ssoCfgActivateBody: "One active configuration per protocol — activation makes this the tenant's sign-in provider.",
+  ssoCfgActivateTitle: "Activate this configuration",
+  ssoCfgActivateToast: "The configuration is active",
+  ssoCfgColDomains: "Verified domains",
+  ssoCfgColName: "Name",
+  ssoCfgColNo: "No.",
+  ssoCfgColProtocol: "Protocol",
+  ssoCfgColSecret: "Client secret",
+  ssoCfgColStatus: "Status",
+  ssoCfgColUpdated: "Updated",
+  ssoCfgCreateButton: "New configuration",
+  ssoCfgCreateConfirm: "Create",
+  ssoCfgCreateTitle: "New SSO configuration",
+  ssoCfgCreateToast: "The configuration is created",
+  ssoCfgDomainsHint: "Comma-separated domains; only users from verified domains may sign in through this provider.",
+  ssoCfgEmptyDescription: "Create an SSO configuration to connect the tenant's identity provider.",
+  ssoCfgEmptyTitle: "No configurations",
+  ssoCfgErrDiscoveryRequired: "An OIDC configuration requires the discovery URL.",
+  ssoCfgErrMetadataRequired: "A SAML configuration requires the IdP metadata XML.",
+  ssoCfgFieldClientId: "Client ID",
+  ssoCfgFieldDiscovery: "Discovery URL",
+  ssoCfgFieldDomains: "Verified email domains",
+  ssoCfgFieldMetadata: "IdP metadata XML",
+  ssoCfgFieldName: "Name",
+  ssoCfgFieldProtocol: "Protocol",
+  ssoCfgFieldSecret: "Client secret",
+  ssoCfgMetadataHint: "Paste the identity provider's metadata XML — parsed and shape-validated at save.",
+  ssoCfgResumeBody: "Returns the configuration to ACTIVE (the same conflict floor — one active per protocol).",
+  ssoCfgResumeTitle: "Resume this configuration",
+  ssoCfgResumeToast: "The configuration is resumed",
+  ssoCfgSecretHint: "The secret is sealed at the server — it never renders again.",
+  ssoCfgSecretSealed: "Sealed",
+  ssoCfgStatusActive: "Active",
+  ssoCfgStatusDraft: "Draft",
+  ssoCfgStatusSuspended: "Suspended",
+  ssoCfgStatusVerified: "Verified",
+  ssoCfgSubtitle: "The tenant's identity-provider register — the SAML metadata imports / the OIDC discovery, the verified domains, and the tested-artifact ladder (a payload change reverts to DRAFT).",
+  ssoCfgSuspendBody: "The honest terminal — this register has no delete; the configuration stays as evidence.",
+  ssoCfgSuspendTitle: "Suspend this configuration",
+  ssoCfgSuspendToast: "The configuration is suspended",
+  ssoCfgTestBody: "The harness binds against the real provider — a pass moves the configuration to VERIFIED (the ladder's only driver).",
+  ssoCfgTestTitle: "Test this configuration",
+  ssoCfgTestToast: "The test completed",
+  ssoCfgTitle: "SSO configurations (SAML/OIDC)",
 };
 
 const dictionaries: Record<Locale, Dictionary> = { ar, en };
