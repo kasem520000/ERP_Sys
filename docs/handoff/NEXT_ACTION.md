@@ -2,42 +2,45 @@
 
 > **Status:** LIVING DOCUMENT — updated at every phase completion ·
 > **Updated:** 2026-12-09 (**PHASE-058 (Enterprise Identity & Governance) IN
-> FLIGHT — W-133…W-148 DELIVERED (the foundation · the SSO core · the login
-> integration · the SCIM 2.0 plane · the LDAP bridge · the passkeys + the MFA
-> ladder · the session center + the field-level audit surfaces · the DSR
-> register · the consent register · the retention policies · the internal
-> audit + risk + fraud · the SoD matrix · the e-signature law · the v3.1
-> registers · THE WEB PLANE · THE DOCS (W-148 — ADR-0020 + GOVERNANCE.md +
-> SSO_PROVISIONING.md + SECURITY.md + NAVIGATION_MODEL §1.17 + the §3.34
-> routes-ledger note + the +2 report contracts D-22 ALL PIN SITES — the
-> registry 148 → 150 · the window 57 → 58 · the governance DB spec 7/7)),
-> every step pushed at its own commit under the standing order «عند
-> الانتهاء من أي خطوة ادفعها إلى المستودع»; W-149 (T-16 — THE FULL LOCAL
-> GATES) next; earlier: the PHASE-057 closure 2026-12-08 at the tag
-> `phase/057` (`9234012f`))**
+> FLIGHT — W-133…W-149 DELIVERED (the foundation · the SSO core · the
+> login integration · the SCIM 2.0 plane · the LDAP bridge · the passkeys +
+> the MFA ladder · the session center + the field-level audit surfaces ·
+> the DSR register · the consent register · the retention policies · the
+> internal audit + risk + fraud · the SoD matrix · the e-signature law ·
+> the v3.1 registers · THE WEB PLANE · THE DOCS (W-148) · **THE FULL
+> LOCAL GATES (W-149 — the pre-isolation mandate 19 standalone + the
+> chain-191-from-zero ×2 + the 22-part DB sweep 407 runs · 5,779 GREEN +
+> the battery 2,754 + every CLI gate + the four honest catches each
+> repaired + re-proven in the same increment)**, every step pushed at its
+> own commit under the standing order «عند الانتهاء من أي خطوة ادفعها إلى
+> المستودع»; W-150 (the closure, step 1 — the completion report + the
+> triple flip + the ID_LEDGER flip verification) next; earlier: the
+> PHASE-057 closure 2026-12-08 at the tag `phase/057` (`9234012f`))**
 
 ## The single next action
 
-**PHASE-058 (Enterprise Identity & Governance) — W-149 (T-16) THE FULL
-LOCAL GATES**, each step pushed at its own commit under the owner's standing
+**PHASE-058 (Enterprise Identity & Governance) — W-150 (the closure,
+step 1)**, each step pushed at its own commit under the owner's standing
 orders («عند الانتهاء من أي خطوة ادفعها إلى المستودع» · «تسليم لا قبول»):
 
-1. **The pre-isolation mandate** — the SIXTEEN standing isolates run
-   standalone FIRST, before any heavy envelope; the 058 candidates (the
-   retention sweep · the LDAP sync · the fraud-eval sweep) join the mandate
-   as candidates for the closure's promotion review;
-2. **The full DB sweep** (the 36-part discipline at the extended base — the
-   chain 191 from zero, every suite, the RLS matrix A1–A10 at the extended
-   base, the INV-042 golden proof + the golden close-cycle);
-3. **The battery + the evidence envelope** under `audit-evidence/phase058-w149/`;
-4. **Then the closure pair**: W-150 (the completion report + the triple flip +
-   the ID_LEDGER flip verification — INV-042 implemented) → W-151 (the
-   archive `ERP_PLATFORM_PHASE058.zip` FLAT/COMMIT_HASH FIRST + the tag
-   `phase/058` — DELIVERY, never acceptance).
+1. **THE COMPLETION REPORT**
+   `docs/implementation/phases/reports/PHASE-058-COMPLETION.md` per the
+   template (the wave ledger W-133…W-151, the ten criteria CLOSED with
+   their evidence links, the honest catches, the open-items transfer,
+   the three 058 isolate candidates' promotion review);
+2. **THE TRIPLE FLIP**: IMPLEMENTATION_STATUS → PHASE-058 COMPLETE · the
+   phase doc header → COMPLETE · NEXT_ACTION → PHASE-059;
+3. **THE ID_LEDGER FLIP VERIFICATION**: INV-042 implemented (already
+   flipped ATOMIC with the W-140/W-142 writers — verified at the W-149
+   gates: implemented G 74 · INV 42 · BR 108);
+4. **Then the closure's last step (W-151)**: the archive
+   `ERP_PLATFORM_PHASE058.zip` (OA-07 — FLAT, COMMIT_HASH FIRST,
+   additive-only, byte-verified, EXCLUDING every standing zip — أرشفة
+   الأرشيف ممنوعة) + the tag `phase/058` (DELIVERY, never acceptance).
 
 The in-flight phase's master plan:
 `agent-ctx/PHASE-058-MASTER-PLAN.md` (W-132 — the wave ledger T-00…T-16 +
-the acceptance ledger + the honesty laws); the delivered waves: W-133…W-148
+the acceptance ledger + the honesty laws); the delivered waves: W-133…W-149
 (the foundation 0182–0187 + the drift 416 → 431 + the two flags + the four
 dependency declarations · the SSO core + the SAML harness + the OIDC
 discovery · the login integration + the JIT law + the two public routes ·
@@ -49,14 +52,17 @@ suppression hook · the retention policies + the dry-run + the legal hold
 + the golden close-cycle · the internal audit + the risk register + the
 fraud engine + the case queue · the SoD matrix + the grant-time evaluation
 + the exception path · the e-signature law + the append-only events + the
-hash verification · the v3.1 registers (the signing-authority matrix + the
-delegation + the e-signature binding + the board resolutions + the contract
-obligations + the renewal alerts) · THE WEB PLANE (the fourteen boards +
-NAV_ITEMS 156 → 170 + the FOURTEENTH nav group + ⌘K + FALLBACK_CRUMBS +
-i18n +659) · THE DOCS (ADR-0020 + GOVERNANCE.md + SSO_PROVISIONING.md +
-SECURITY.md + NAVIGATION_MODEL §1.17 + AUTHORIZATION_MATRIX §3.34's
-routes-ledger note + the REPORT_CATALOG rows + the +2 contracts D-22 ALL
-PIN SITES — the registry 148 → 150)).
+hash verification · the v3.1 registers · THE WEB PLANE (the fourteen
+boards + NAV_ITEMS 156 → 170 + the FOURTEENTH nav group) · THE DOCS
+(ADR-0020 + GOVERNANCE.md + SSO_PROVISIONING.md + SECURITY.md +
+NAVIGATION_MODEL §1.17 + the §3.34 routes-ledger note + the +2 report
+contracts — the registry 148 → 150, the window 57 → 58) · THE FULL LOCAL
+GATES (the mandate 19 standalone + the chain 191 ×2 + the 407-run sweep
+5,779 GREEN + the battery 2,754 + every CLI + the four honest catches:
+the union-enumeration lag repaired · the lazy-pool teardown crash
+root-repaired (the closeDb law across the six identity specs) · the T-04
+load flake re-proven in budget · the soak depth-budget flake re-proven
+with the bound unchanged)).
 
 **NOT production approval — تسليم لا قبول.**
 

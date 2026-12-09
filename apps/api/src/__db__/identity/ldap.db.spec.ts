@@ -2,6 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { Client } from "pg";
 
 import { ensureTestDb, seedTenants, superuserClient, TENANT_A } from "../test-db";
+import { closeDb } from "../../infra/db/client";
 import { AuditService } from "../../modules/audit/api/audit";
 import { DrizzleAuditStore } from "../../modules/audit/infrastructure/drizzle-audit.store";
 import { LdapConfigService, isSyncDue } from "../../modules/identity/application/ldap-config-service";
@@ -168,6 +169,16 @@ beforeAll(async () => {
 
 afterAll(async () => {
   await su.end();
+  // PHASE-058 (W-149 — the full-sweep's own honest catch, disclosed):
+  // the app's LAZY DB SINGLETON closes at this spec's afterAll — the
+  // Node-24 container surfaces the force-terminated clients' unhandled
+  // 'error' events as a process crash at the global teardown's PG stop
+  // when a later spec re-creates the pool and no one closes it (the
+  // W-135/W-139 containers exited before the error callbacks fired).
+  // Every identity-federation spec rides the same closeDb law — the
+  // LAST spec in ANY invocation order closes the pool, the re-created
+  // singleton never leaks past the suite.
+  await closeDb();
 });
 
 const CREATE_INPUT = {

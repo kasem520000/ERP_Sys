@@ -992,7 +992,15 @@ describe("PHASE-049 W-19 — THE NOTIFICATIONS-CATEGORY UNION ARM (the shared-sc
     // threshold-breach inbox records, CR-27's own dependency — the
     // acceptance #3 law), the same widening pattern carried into 057
     // — the new member goes RED here first, named, then the
-    // enumeration carries it]:
+    // enumeration carries it];
+    // [dated 2026-12-09 — PHASE-058 W-146: the union grows 23 → 24
+    // members — `governance` joins with 0191 (the contract-obligations
+    // renewal-alert sweep's inbox records, D-18's own dependency),
+    // the same widening pattern carried into 058; the W-149 full-sweep
+    // run caught this enumeration's lag RED at the first chunk pass
+    // (the writer + the CHECK domains widened at W-146 in the same
+    // increment — this reader's copy lagged one wave behind, the
+    // 0112-catch class, fixed at the claim site):
     expect([...union].sort()).toEqual([
       "analytics",
       "assets",
@@ -1000,6 +1008,7 @@ describe("PHASE-049 W-19 — THE NOTIFICATIONS-CATEGORY UNION ARM (the shared-sc
       "collections",
       "crm",
       "einvoicing",
+      "governance",
       "hr",
       "installments",
       "invoice_overdue",

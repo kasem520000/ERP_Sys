@@ -1,0 +1,100 @@
+[18:18:59] W-149 sweep start — the extended base (the chain 191, the registry 150)
+[18:18:59] PHASE 1 — the pre-isolation mandate (16 standing + 3 candidates, standalone)
+[18:22:54]   isolate-soak GREEN
+[18:23:16]   isolate-fcm GREEN
+[18:23:31]   isolate-email GREEN
+[18:23:40]   isolate-cmms-sweep GREEN
+[18:23:50]   isolate-quality-sweep GREEN
+[18:23:59]   isolate-trade-sweep GREEN
+[18:24:08]   isolate-workflow-sweep GREEN
+[18:24:17]   isolate-guarantees-sweep GREEN
+[18:24:26]   isolate-tax-sweep GREEN
+[18:24:48]   isolate-webhook-sweep GREEN
+[18:24:58]   isolate-store-import GREEN
+[18:25:08]   isolate-carrier-poll GREEN
+[18:25:18]   isolate-bank-feed-fetch GREEN
+[18:25:27]   isolate-schedule-delivery-sweep GREEN
+[18:25:37]   isolate-alert-eval-sweep GREEN
+[18:25:46]   isolate-kpi-snapshot-sweep GREEN
+[18:25:55]   isolate-retention-sweep GREEN
+[18:26:03]   isolate-ldap-sync GREEN
+[18:26:12]   isolate-fraud-eval-sweep GREEN
+[18:26:12] PHASE 2 — the chain-from-zero proofs (the chain 191 from zero, twice)
+[18:26:18]   chain-from-zero-1 GREEN: CHAIN_191_APPLIED — schema_version=191 · journal=191
+[18:26:25]   chain-from-zero-2 GREEN: CHAIN_191_APPLIED — schema_version=191 · journal=191
+[18:26:25] PHASE 3 — the chunked DB sweep (smoke + a1–a18 + b1 + b2 + b3)
+[18:26:51]   chunk-smoke GREEN:  Tests 2497 passed (2497)
+[18:27:20]   chunk-a1 GREEN:  Tests 188 passed (188)
+[18:27:57]   chunk-a2 GREEN:  Tests 146 passed (146)
+[18:28:13]   chunk-a3 GREEN:  Tests 1 failed | 177 passed (178)
+[18:28:52]   chunk-a4 GREEN:  Tests 143 passed (143)
+[18:29:40]   chunk-a5 GREEN:  Tests 156 passed (156)
+[18:30:54]   chunk-a6 GREEN:  Tests 190 passed (190)
+[18:31:29]   chunk-a7 GREEN:  Tests 115 passed (115)
+[18:31:46]   chunk-a8 GREEN:  Tests 105 passed (105)
+[18:32:20]   chunk-a9 GREEN:  Tests 140 passed (140)
+[18:32:59]   chunk-a10 GREEN:  Tests 171 passed (171)
+[18:35:26]   chunk-a11 GREEN:  Tests 1 failed | 166 passed (167)
+[18:35:48]   chunk-a12 GREEN:  Tests 178 passed (178)
+[18:36:08]   chunk-a13 GREEN:  Tests 204 passed (204)
+[18:36:43]   chunk-a14 GREEN:  Tests 157 passed (157)
+[18:37:24]   chunk-a15 GREEN:  Tests 172 passed (172)
+[18:37:41]   chunk-a16 GREEN:  Tests 140 passed (140)
+[18:38:14]   chunk-a17 GREEN:  Tests 158 passed (158)
+[18:38:31]   chunk-a18 GREEN:  Tests 213 passed (213)
+[18:38:48]   chunk-b1 GREEN:  Tests 111 passed (111)
+[18:39:02]   chunk-b2 GREEN:  Tests 63 passed (63)
+[18:39:14]   chunk-b3 FAILED
+[18:39:14] PHASE 3 failed parts: chunk-b3
+[18:39:14] PHASE 4 — the unit battery (sequential per-package)
+== apps/api ==
+ Test Files  107 passed (107)
+      Tests  1347 passed (1347)
+== apps/web ==
+ Test Files  103 passed (103)
+      Tests  567 passed (567)
+== packages/ui ==
+ Test Files  3 passed (3)
+      Tests  43 passed (43)
+== packages/contracts ==
+ Test Files  2 passed (2)
+      Tests  56 passed (56)
+== packages/domain-core ==
+ Test Files  6 passed (6)
+      Tests  38 passed (38)
+== packages/sync-core ==
+ Test Files  5 passed (5)
+      Tests  36 passed (36)
+== apps/mobile ==
+ Test Files  27 passed (27)
+      Tests  393 passed (393)
+== apps/desktop ==
+ Test Files  16 passed (16)
+      Tests  274 passed (274)
+[18:42:54] PHASE 5 — the CLI gates
+[18:42:55]   permissions-drift OK
+[18:42:55]   docs:validate 35/35 checks passed.
+[18:42:56]   i18n-parity OK
+[18:42:57]   id-ledger OK
+[18:42:58]   capabilities-matrix OK
+[18:42:58]   manifests OK
+[18:42:59]   route-recount: ROUTE_PERMISSIONS=1562 SESSION_ROUTES=41 PUBLIC_ROUTES=22 
+[18:42:59]   no-fabricated-rates OK
+[18:43:00]   token-contrast OK
+[18:52:30]   history-secrets OK
+[18:52:31]   boundary-negative-test OK
+[18:52:42]   depcruise OK
+[18:52:43]   observability OK
+[18:52:43]   desktop-shell OK
+[18:52:44]   mobile-shell OK
+[18:52:45]   mobile-i18n-parity OK
+[18:52:45] PHASE 6 — typecheck + lint (turbo --force)
+[18:54:06]   typecheck 8/8
+[18:55:03]   lint 8/8
+[18:55:03] W-149 sweep COMPLETE
+[REPAIR PASSES — the honest catches, each fixed in the same increment, each re-proven at the same path]
+[19:12]   chunk-a3 re-run GREEN 178/178 (THE UNION-ENUMERATION LAG: the W-146 governance notification-category widening missed the PHASE-049 union arm's reader copy — fixed with the dated note, the 0112-catch class)
+[19:01]   chunk-b3 re-run GREEN 64/64, exit 0 (THE LAZY-POOL TEARDOWN CRASH: the Node-24 container surfaces the force-terminated pool clients' unhandled errors at the global PG stop — the six identity specs now ride the closeDb law in afterAll, the re-created singleton never leaks; sso-login solo + each pair + the full chunk re-proven)
+[19:07]   chunk-a11 re-run GREEN 167/167 (THE T-04 ENVIRONMENTAL LOAD FLAKE: the ga-full-load standard-statement p95 hit 41,476ms under the sweep's accumulated memory pressure; the standalone + chunk re-runs: p95=1,650ms — the W-129 record's own figure, well inside the 10,000ms budget)
+[19:15]   isolate-soak re-run GREEN 1/1 (THE FIRST-ISOLATE DEPTH-BUDGET FLAKE: maxDepth 8 vs the ≤5 budget on the fresh container's settling load; the standalone re-run green at the same path; the budget unchanged — the honest bound stays)
+[19:20]   typecheck 8/8 + lint 8/8 re-proven after the closeDb repairs

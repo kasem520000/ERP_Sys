@@ -4,6 +4,7 @@ import type { Client } from "pg";
 import * as samlify from "samlify";
 
 import { ensureTestDb, seedTenants, superuserClient, TENANT_A } from "../test-db";
+import { closeDb } from "../../infra/db/client";
 import { AuditService } from "../../modules/audit/api/audit";
 import { DrizzleAuditStore } from "../../modules/audit/infrastructure/drizzle-audit.store";
 import { SessionService } from "../../modules/identity/application/session-service";
@@ -207,6 +208,17 @@ beforeAll(async () => {
 
 afterAll(async () => {
   await su.end();
+  // PHASE-058 (W-149 — the full-sweep's own honest catch, disclosed):
+  // the app's LAZY DB SINGLETON (the login flow's own withTenant pool)
+  // must close BEFORE the global teardown stops the embedded PG — the
+  // Node-24 container surfaces the force-terminated clients' unhandled
+  // 'error' events as a process crash at the PG stop (the xmllint frame
+  // at the crash's top is the async-context red herring; the W-135/W-139
+  // containers exited before the error callbacks fired — the 5/5 GREEN
+  // tests were never the question). closeDb() is the graceful-shutdown
+  // path the Nest lifecycle rides in production — the spec now rides it
+  // too (the same law the sso-core spec's own pool hygiene rides).
+  await closeDb();
 });
 
 /** Create + test + activate an ACTIVE SAML configuration with JIT enabled
