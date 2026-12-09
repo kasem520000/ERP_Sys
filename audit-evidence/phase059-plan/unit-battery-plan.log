@@ -1,0 +1,26 @@
+=== packages/contracts ===
+ Test Files  2 passed (2)
+      Tests  56 passed (56)
+=== packages/domain-core ===
+ Test Files  6 passed (6)
+      Tests  38 passed (38)
+=== packages/sync-core ===
+ Test Files  5 passed (5)
+      Tests  36 passed (36)
+=== packages/ui ===
+ Test Files  3 passed (3)
+      Tests  43 passed (43)
+=== apps/api ===
+ Test Files  1 failed | 106 passed (107)
+      Tests  1344 passed | 3 skipped (1347)
+=== apps/web ===
+ Test Files  103 passed (103)
+      Tests  567 passed (567)
+=== apps/mobile ===
+ Test Files  27 passed (27)
+      Tests  393 passed (393)
+=== apps/desktop ===
+ Test Files  16 passed (16)
+      Tests  274 passed (274)
+=== THE W-152 ENVIRONMENTAL CATCH (disclosed — the same class as the 058 §0a pnpm flag-parse catch) ===
+The fresh-container unit battery first run: apps/api 1 failed file (zatca-qr-decode.spec.ts — Playwright headless chromium not downloaded in the purged sandbox). Repaired same-session: `pnpm exec playwright install chromium` (Chrome Headless Shell 156.0.8078.4 downloaded), the file re-run GREEN 3/3. The battery total re-proven: contracts 56 · domain-core 38 · sync-core 36 · ui 43 · api 1,347 (1,344 passed | 3 skipped) · web 567 · mobile 393 · desktop 274 = 2,754 GREEN (the standing count).
