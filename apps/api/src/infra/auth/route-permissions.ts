@@ -572,6 +572,79 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/audit/records/:entityType/:entityId/history",
     permission: "audit.view",
   },
+  // PHASE-058 (W-140 — T-08, CR-28/G-01, dated 2026-12-09; the
+  // 0187-seeded governance.dsr key — matrix §3.34): the GDPR/CCPA
+  // data-subject-request register's session-plane family — the register
+  // read (the SLA clocks render on every row), the intake (the subject
+  // must resolve in this tenant; the due clock starts at receipt — the
+  // GDPR Article 12 statutory window), the detail (the export artifact +
+  // the anonymization evidence render verbatim), the export DELIVERABLE
+  // (the per-subject JSON artifact rendered from the row), the identity
+  // verification (the fulfillment's own floor), the start (the operator
+  // takes the verified request), the honest REJECT terminal + the
+  // subject's own WITHDRAWAL (both with the recorded reason), THE
+  // FULFILLMENT SEAM (the request's own type decides: the export · the
+  // INV-042 anonymization erase · the rectification record), and the
+  // subject-level legal-hold pair (INV-042's supremacy — the reason
+  // recorded on both moves). Every route feature-gated on
+  // governance.suite (the 0187-seeded flag — business/enterprise,
+  // starter none).
+  // ROUTE_PERMISSIONS 1,495 → 1,506.
+  {
+    method: "GET",
+    path: "/api/v1/governance/dsr",
+    permission: "governance.dsr",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/governance/dsr",
+    permission: "governance.dsr",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/governance/dsr/:id",
+    permission: "governance.dsr",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/governance/dsr/:id/export",
+    permission: "governance.dsr",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/governance/dsr/:id/verify",
+    permission: "governance.dsr",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/governance/dsr/:id/start",
+    permission: "governance.dsr",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/governance/dsr/:id/reject",
+    permission: "governance.dsr",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/governance/dsr/:id/withdraw",
+    permission: "governance.dsr",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/governance/dsr/:id/fulfill",
+    permission: "governance.dsr",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/governance/dsr/:id/legal-hold",
+    permission: "governance.dsr",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/governance/dsr/:id/legal-hold/clear",
+    permission: "governance.dsr",
+  },
   // -- PHASE-004: tenancy tenant-plane routes (matrix §3.9) ---------------
   {
     method: "GET",

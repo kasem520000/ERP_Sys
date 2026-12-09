@@ -1,0 +1,22 @@
+== gates (W-140, 2026-12-09T01:20:00Z) ==
+
+== drift CLI ==
+[permissions-drift] OK — matrix 431 keys, seed 431 keys
+
+== docs:validate ==
+35/35 checks passed.
+
+== typecheck (api) ==
+typecheck OK (0 errors)
+
+== lint (api) ==
+lint OK (0 problems)
+
+== api unit battery ==
+ Test Files  107 passed (107)
+      Tests  1347 passed (1347)
+
+== the route constants (the register's own recount) ==
+ROUTE_PERMISSIONS=1506 (1,495 → 1,506 — the eleven DSR routes)
+SESSION_ROUTES=41 (unchanged)
+PUBLIC_ROUTES=22 (unchanged)

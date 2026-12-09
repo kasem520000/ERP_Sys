@@ -61,6 +61,19 @@ import {
   PasskeyNotFoundError,
 } from "../../modules/identity/domain/passkey-errors";
 import {
+  DsrExportNotAvailableError,
+  DsrIdentityNotVerifiedError,
+  DsrLegalHoldError,
+  DsrNotFoundError,
+  DsrReasonRequiredError,
+  DsrRectificationDetailRequiredError,
+  DsrRequestTypeInvalidError,
+  DsrSlaInvalidError,
+  DsrStatusTransitionError,
+  DsrSubjectNotFoundError,
+  DsrSubjectTypeInvalidError,
+} from "../../modules/governance/domain/dsr-errors";
+import {
   AccountLockedError,
   ForbiddenError,
   InvalidCredentialsError,
@@ -2129,6 +2142,39 @@ function domainStatus(error: DomainError): number {
   if (
     error instanceof PasskeyNicknameRequiredError ||
     error instanceof PasskeyChallengeInvalidError
+  ) {
+    return HttpStatus.UNPROCESSABLE_ENTITY;
+  }
+  // PHASE-058 (W-140 — T-08, D-11): the DSR register's typed statuses —
+  // the not-founds (404: A7 parity — the register's own row + the
+  // subject resolution: unknown == foreign, one shape, no oracle), the
+  // ladder + verification + legal-hold + export-state conflicts (409 —
+  // the register's state: the transition refuses, the unverified
+  // fulfillment refuses, the held subject's erase refuses INV-042's
+  // supremacy, the export deliverable conflicts with the request's own
+  // state), and the validation floors (422 — the subject/request-type
+  // axes, the SLA window, the reason/detail requirements: the honest
+  // clock + evidence floors).
+  if (
+    error instanceof DsrNotFoundError ||
+    error instanceof DsrSubjectNotFoundError
+  ) {
+    return HttpStatus.NOT_FOUND;
+  }
+  if (
+    error instanceof DsrStatusTransitionError ||
+    error instanceof DsrIdentityNotVerifiedError ||
+    error instanceof DsrLegalHoldError ||
+    error instanceof DsrExportNotAvailableError
+  ) {
+    return HttpStatus.CONFLICT;
+  }
+  if (
+    error instanceof DsrSubjectTypeInvalidError ||
+    error instanceof DsrRequestTypeInvalidError ||
+    error instanceof DsrSlaInvalidError ||
+    error instanceof DsrReasonRequiredError ||
+    error instanceof DsrRectificationDetailRequiredError
   ) {
     return HttpStatus.UNPROCESSABLE_ENTITY;
   }

@@ -1,0 +1,27 @@
+== dsr.db.spec (the wave's own suite — W-140, 2026-12-09T00:55:04Z) ==
+ ✓ src/__db__/governance/dsr.db.spec.ts (12 tests) 607ms
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Duration  7.04s (the embedded-PG16 boot, the chain 190 from zero)
+
+== the governance/ + identity/ folders + mfa-policy + offboarding (the whole 058 family + the new governance wave) ==
+ ✓ src/__db__/mfa-policy.db.spec.ts (9 tests) 3104ms
+ ✓ src/__db__/identity/sso-login.db.spec.ts (5 tests) 1432ms
+ ✓ src/__db__/offboarding-purge.db.spec.ts (7 tests) 1363ms
+ ✓ src/__db__/identity/passkeys.db.spec.ts (12 tests) 876ms
+ ✓ src/__db__/governance/dsr.db.spec.ts (12 tests) 403ms
+ ✓ src/__db__/identity/session-center.db.spec.ts (5 tests) 160ms
+ ✓ src/__db__/identity/sso-core.db.spec.ts (11 tests) 158ms
+ ✓ src/__db__/identity/ldap.db.spec.ts (13 tests) 182ms
+ ✓ src/__db__/identity/scim.db.spec.ts (18 tests) 83ms
+ Test Files  9 passed (9)
+      Tests  92 passed (92)
+
+== isolation + flows + http + jobs (regression — the W-133 A1–A10 battery + the route-checklist consumers + the platform twin) ==
+ ✓ src/__db__/isolation/identity-isolation.db.spec.ts (2478 tests) 31680ms
+ ✓ src/__db__/identity-flows.db.spec.ts (21 tests) 9039ms
+ ✓ src/__db__/isolation/platform-isolation.db.spec.ts (12 tests) 290ms
+ ✓ src/__db__/jobs.db.spec.ts (4 tests) 2634ms
+ ✓ src/__db__/identity-http.db.spec.ts (14 tests) 3477ms
+ Test Files  5 passed (5)
+      Tests  2529 passed (2529)
