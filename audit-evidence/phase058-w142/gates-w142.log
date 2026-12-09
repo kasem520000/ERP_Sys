@@ -1,0 +1,27 @@
+== gates (W-142, 2026-12-09) ==
+
+== the ID_LEDGER FLIP (the canon row ATOMIC with the W-140/W-142 writers) ==
+[check-id-ledger] implemented: G 74 · INV 42 · BR 108 | reservations: 8 phases, 8 ids
+[check-id-ledger] 0 errors, 0 warning(s) — OK
+(the self-test: ALL PROBES OK — the INV-042 canon row + the §1/§2 flips verified)
+
+== drift CLI ==
+[permissions-drift] OK — matrix 431 keys, seed 431 keys
+
+== docs:validate ==
+35/35 checks passed.
+
+== typecheck (api) ==
+typecheck OK (0 errors)
+
+== lint (api) ==
+lint OK (0 problems)
+
+== api unit battery ==
+ Test Files  107 passed (107)
+      Tests  1347 passed (1347)
+
+== the route constants (the register's own recount) ==
+ROUTE_PERMISSIONS=1519 (1,510 → 1,519 — the nine retention routes)
+SESSION_ROUTES=41 (unchanged)
+PUBLIC_ROUTES=22 (unchanged)

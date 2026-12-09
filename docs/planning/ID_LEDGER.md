@@ -14,7 +14,7 @@ duplicates their rows, only counts them for the operator:
 | Family | Canon document | Row shape | Implemented through |
 |---|---|---|---|
 | Goldens `G-xx` | [../accounting/JOURNAL_RULES.md](../accounting/JOURNAL_RULES.md) §7 | `\| G-xx \| … \| PHASE-0yy \|` | G-01…G-74 (through PHASE-056 W-103) |
-| Invariants `INV-xxx` | [../accounting/ACCOUNTING_INVARIANTS.md](../accounting/ACCOUNTING_INVARIANTS.md) | `\| INV-xxx \| … \|` | INV-001…INV-041 (through PHASE-056 W-101) |
+| Invariants `INV-xxx` | [../accounting/ACCOUNTING_INVARIANTS.md](../accounting/ACCOUNTING_INVARIANTS.md) | `\| INV-xxx \| … \|` | INV-001…INV-042 (through PHASE-058 W-142) |
 | Business rules `BR-xxx` | [../product/BUSINESS_RULES.md](../product/BUSINESS_RULES.md) §"the register" | `\| BR-xxx \| … \|` | BR-001…BR-108 (through PHASE-051) |
 
 ## 2. Reservations (the coordinated ladder — 2026-11-13)
@@ -52,7 +52,7 @@ corrections never move a slot.)*
 | ~~PHASE-055 (API platform)~~ **DELIVERED 2026-12-06** — its slots are now IMPLEMENTED (INV-040; NO G, NO BR — the 055 plan §0a's own ruling «لا كتابة خارجها»; see §1 — the W-94 canon rows binding at the docs wave: ACCOUNTING_INVARIANTS INV-040 + the four API canon docs OPENAPI_STRATEGY/API_VERSIONING/AUTHENTICATION/ERROR_MODEL + the catalogs' rows; THE HONEST CATCH disclosed — the flip landed ATOMIC with the canon row, the checker's own reserved-but-implemented law: the plan's W-96 flip split reconciled to the 054 W-81 atomic precedent — the W-96 closure verifies the probe (7) unmoved + the G/BR axes unchanged) and no longer reservations | — | — | — | INV-039 (the stale plan, consumed by the re-coordination) |
 | ~~PHASE-056 (Payments)~~ **DELIVERED 2026-12-06 (the ledger slots — W-101/W-103)** — its G/INV slots are now IMPLEMENTED (G-73 · INV-041 at W-101 the payment reconciliation + G-74 at W-103 the BNPL capture; NO BR — the 056 row carries none by the ID_LEDGER coordination's own «لا كتابة خارجها»); the W-101/W-103 canon rows binding at the deliveries: JOURNAL_RULES G-73 + note 25 · G-74 + note 26 · ACCOUNTING_INVARIANTS INV-041) and no longer reservations | — | — | — | G-74…G-75 · INV-040 (the stale plan, consumed by the re-coordination) |
 | PHASE-057 (BI & Analytics) | — | — | — | none |
-| PHASE-058 (Enterprise Identity & Governance) | — | INV-042 | — | INV-041 |
+| PHASE-058 (Enterprise Identity & Governance) — **INV-042 IMPLEMENTED (W-142, dated 2026-12-09, the retention law + the DSR erase; the W-142 canon row binding at the delivery: ACCOUNTING_INVARIANTS INV-042 — the canon row landed ATOMIC with the W-140/W-142 writers per the master plan §5's own letter, the 056 W-101 binding-at-the-delivery precedent)** | — | — | — | INV-041 |
 | PHASE-059 (Platform Operations & Trust) | — | — | — | none |
 | PHASE-060 (Sales & CRM Depth) | G-75…G-76 | INV-043 | — | G-76…G-77 · INV-042 |
 | PHASE-061 (POS & Retail Depth) | G-77…G-78 | INV-044 | — | G-78…G-79 · INV-043 |

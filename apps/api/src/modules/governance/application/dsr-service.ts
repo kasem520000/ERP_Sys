@@ -1,5 +1,4 @@
 import { Inject, Injectable } from "@nestjs/common";
-import { createHmac } from "node:crypto";
 
 import { AuditService } from "../../audit/api/audit";
 import { withTenant } from "../../../infra/db/tenant-context";
@@ -16,6 +15,11 @@ import {
   DsrSubjectNotFoundError,
   DsrSubjectTypeInvalidError,
 } from "../domain/dsr-errors";
+import {
+  erasedEmailPlaceholder,
+  erasedNamePlaceholder,
+  hashedPlaceholder,
+} from "../domain/erasure";
 import * as store from "../infrastructure/dsr.store";
 
 /**
@@ -75,47 +79,6 @@ const DSR_SLA_MIN_DAYS = 1;
 const DSR_SLA_MAX_DAYS = 90;
 
 const UUID_SHAPE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-
-/** The DSR pseudonymization salt — the purge-hash-key pattern verbatim
- * (a dedicated env key first; the identity key as the documented
- * fallback; fail-open only weakens linkability, never confidentiality). */
-function dsrHashKey(): string {
-  const dedicated = process.env.DSR_HASH_KEY;
-  if (dedicated !== undefined && dedicated !== "") {
-    return dedicated;
-  }
-  const identity = process.env.IDENTITY_SECRET_KEY;
-  if (identity !== undefined && identity !== "") {
-    return identity;
-  }
-  return "dsr-hash-key-development-fallback";
-}
-
-/** HMAC-SHA256(subjectRef:column) under the platform salt — the hashed
- * placeholder (the D-11 letter: hashed placeholders, never a plaintext
- * marker that could leak a counter or a sequence). */
-function hashedPlaceholder(subjectRef: string, column: string): string {
-  return createHmac("sha256", dsrHashKey())
-    .update(`${subjectRef}:${column}`)
-    .digest("hex")
-    .slice(0, 16);
-}
-
-/** The scrubbed subject's name placeholder (the CHECK floors stay
- * satisfied: 1–200 chars for the partners/employees/users shapes). */
-function erasedNamePlaceholder(subjectRef: string): string {
-  return `ERASED-DSR-${hashedPlaceholder(subjectRef, "name")}`;
-}
-
-/**
- * The scrubbed USER's email placeholder: lowercase, contains '@', and
- * unique by construction (the HMAC of the user's own id — the
- * expression index on lower(email) stays satisfied; login dies with the
- * DEACTIVATED terminal anyway).
- */
-function erasedEmailPlaceholder(userId: string): string {
-  return `erased-dsr-${hashedPlaceholder(userId, "email")}@erased.invalid`;
-}
 
 export interface CreateDsrInput {
   readonly subjectType: "PARTNER_CONTACT" | "EMPLOYEE" | "USER";

@@ -82,6 +82,15 @@ import {
   ConsentWithdrawnError,
 } from "../../modules/governance/domain/consent-errors";
 import {
+  RetentionActionInvalidError,
+  RetentionClassInvalidError,
+  RetentionLegalHoldError,
+  RetentionPeriodInvalidError,
+  RetentionPolicyExistsError,
+  RetentionPolicyNotFoundError,
+  RetentionReasonRequiredError,
+} from "../../modules/governance/domain/retention-errors";
+import {
   AccountLockedError,
   ForbiddenError,
   InvalidCredentialsError,
@@ -2206,6 +2215,31 @@ function domainStatus(error: DomainError): number {
     error instanceof ConsentPurposeInvalidError ||
     error instanceof ConsentChannelInvalidError ||
     error instanceof ConsentEvidenceRequiredError
+  ) {
+    return HttpStatus.UNPROCESSABLE_ENTITY;
+  }
+  // PHASE-058 (W-142 — T-10, D-13): the retention register's typed
+  // statuses — the not-found (404: A7 parity), the legal-hold block
+  // (409 — INV-042's supremacy: the held policy's execution refuses
+  // typed, the block recorded), the one-policy-per-class conflict (409
+  // — the incumbent's own number rides the refusal), and the
+  // validation floors (422 — the closed class catalog, the period, the
+  // INV-042 action pin (the journal-bearing classes' PURGE refusal),
+  // the reason requirement).
+  if (error instanceof RetentionPolicyNotFoundError) {
+    return HttpStatus.NOT_FOUND;
+  }
+  if (
+    error instanceof RetentionLegalHoldError ||
+    error instanceof RetentionPolicyExistsError
+  ) {
+    return HttpStatus.CONFLICT;
+  }
+  if (
+    error instanceof RetentionClassInvalidError ||
+    error instanceof RetentionActionInvalidError ||
+    error instanceof RetentionPeriodInvalidError ||
+    error instanceof RetentionReasonRequiredError
   ) {
     return HttpStatus.UNPROCESSABLE_ENTITY;
   }

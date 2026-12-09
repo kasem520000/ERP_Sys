@@ -1,0 +1,22 @@
+== retention.db.spec (the wave's own suite — W-142, 2026-12-09) ==
+ ✓ src/__db__/governance/retention.db.spec.ts (7 tests) 152ms
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Duration  (the embedded-PG16 boot, the chain 190 from zero)
+
+== the governance/ + communication/ + identity/ folders + mfa-policy + offboarding + THE GOLDEN CLOSE-CYCLE (golden.spec + closing-checklist) ==
+ Test Files  19 passed (19)
+      Tests  150 passed (150)
+ (the governance trio dsr/consent/retention 26 + the communication six 27 +
+  the identity six 63 + mfa-policy 9 + offboarding 7 + the golden close-cycle
+  pair golden.spec.ts + closing-checklist.db.spec.ts 18 — the phase doc §7's
+  own mitigation: "a golden close-cycle test that must stay green")
+
+== isolation + flows + http + jobs + the platform twin (regression — the sequential re-run after the environmental catch) ==
+ ✓ src/__db__/isolation/identity-isolation.db.spec.ts (2478 tests) 17924ms
+ ✓ src/__db__/identity-flows.db.spec.ts (21 tests) 5091ms
+ ✓ src/__db__/jobs.db.spec.ts (4 tests) 2576ms
+ ✓ src/__db__/identity-http.db.spec.ts (14 tests) 1964ms
+ ✓ src/__db__/isolation/platform-isolation.db.spec.ts (12 tests) 97ms
+ Test Files  5 passed (5)
+      Tests  2529 passed (2529)

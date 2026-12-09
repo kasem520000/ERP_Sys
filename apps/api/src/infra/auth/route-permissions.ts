@@ -680,6 +680,66 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/governance/consent/contacts/:contactId",
     permission: "governance.consent",
   },
+  // PHASE-058 (W-142 — T-10, CR-28/G-03, dated 2026-12-09; the
+  // 0187-seeded governance.retention key — matrix §3.34): the retention
+  // register's session-plane family — the register read (the periods +
+  // the actions + the legal-hold flags + the last dry-run/run counts),
+  // the policy create (THE INV-042 VALIDATION SEAM: the journal-bearing
+  // classes pinned to ANONYMIZE — PURGE refuses typed), the period +
+  // notes PATCH (the class/action immutable — the INV-042 floor never
+  // re-opens), the suspend/resume pair (the honest terminal — a policy
+  // is suspended, never dropped), THE DRY-RUN PREVIEW (the counts
+  // recorded + audited — the tenant sees what would happen BEFORE any
+  // automation runs), THE EXECUTION (the run-now button — the scheduled
+  // sweep rides the SAME implementation), and the legal-hold pair
+  // (INV-042's supremacy — the reason recorded on both moves). Every
+  // route feature-gated on governance.suite.
+  // ROUTE_PERMISSIONS 1,510 → 1,519.
+  {
+    method: "GET",
+    path: "/api/v1/governance/retention",
+    permission: "governance.retention",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/governance/retention",
+    permission: "governance.retention",
+  },
+  {
+    method: "PATCH",
+    path: "/api/v1/governance/retention/:id",
+    permission: "governance.retention",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/governance/retention/:id/suspend",
+    permission: "governance.retention",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/governance/retention/:id/resume",
+    permission: "governance.retention",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/governance/retention/:id/dry-run",
+    permission: "governance.retention",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/governance/retention/:id/run",
+    permission: "governance.retention",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/governance/retention/:id/legal-hold",
+    permission: "governance.retention",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/governance/retention/:id/legal-hold/clear",
+    permission: "governance.retention",
+  },
   // -- PHASE-004: tenancy tenant-plane routes (matrix §3.9) ---------------
   {
     method: "GET",
