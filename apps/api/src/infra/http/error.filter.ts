@@ -74,6 +74,14 @@ import {
   DsrSubjectTypeInvalidError,
 } from "../../modules/governance/domain/dsr-errors";
 import {
+  ConsentChannelInvalidError,
+  ConsentContactNotFoundError,
+  ConsentEvidenceRequiredError,
+  ConsentNotFoundError,
+  ConsentPurposeInvalidError,
+  ConsentWithdrawnError,
+} from "../../modules/governance/domain/consent-errors";
+import {
   AccountLockedError,
   ForbiddenError,
   InvalidCredentialsError,
@@ -2175,6 +2183,29 @@ function domainStatus(error: DomainError): number {
     error instanceof DsrSlaInvalidError ||
     error instanceof DsrReasonRequiredError ||
     error instanceof DsrRectificationDetailRequiredError
+  ) {
+    return HttpStatus.UNPROCESSABLE_ENTITY;
+  }
+  // PHASE-058 (W-141 — T-09, D-12): the consent register's typed
+  // statuses — the not-founds (404: A7 parity — the register's own row
+  // + the grant's contact floor), the suppression refusal (409 — the
+  // send conflicts with the register's withdrawn state: the ADDITIVE
+  // law's own refusal carrier, never a silent drop), and the validation
+  // floors (422 — the purpose shape, the channel axis, the GDPR
+  // demonstrability evidence requirement).
+  if (
+    error instanceof ConsentNotFoundError ||
+    error instanceof ConsentContactNotFoundError
+  ) {
+    return HttpStatus.NOT_FOUND;
+  }
+  if (error instanceof ConsentWithdrawnError) {
+    return HttpStatus.CONFLICT;
+  }
+  if (
+    error instanceof ConsentPurposeInvalidError ||
+    error instanceof ConsentChannelInvalidError ||
+    error instanceof ConsentEvidenceRequiredError
   ) {
     return HttpStatus.UNPROCESSABLE_ENTITY;
   }

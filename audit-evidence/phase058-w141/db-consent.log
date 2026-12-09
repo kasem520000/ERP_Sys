@@ -1,0 +1,15 @@
+== consent.db.spec (the wave's own suite — W-141, 2026-12-09) ==
+ ✓ src/__db__/governance/consent.db.spec.ts (7 tests) 140ms
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Duration  (the embedded-PG16 boot, the chain 190 from zero)
+
+== the communication/ + governance/ + identity/ folders + mfa-policy + offboarding (the whole 041-outbox consumer family + the 058 family) ==
+ Test Files  16 passed (16)
+      Tests  126 passed (126)
+ (the communication outbox/preferences/inbox/digest-nudges/calendar/explain-budgets
+  six + the governance dsr/consent pair + the identity six + mfa-policy + offboarding)
+
+== the regression group (isolation + flows + http + jobs + the six outbox consumers: alerts · schedule-delivery · carriers · payment-links · proof-pack · outbound-delivery-log) ==
+ Test Files  11 passed (11)
+      Tests  2586 passed (2586)

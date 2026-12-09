@@ -645,6 +645,41 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/governance/dsr/:id/legal-hold/clear",
     permission: "governance.dsr",
   },
+  // PHASE-058 (W-141 — T-09, CR-28/G-02, dated 2026-12-09; the
+  // 0187-seeded governance.consent key — matrix §3.34): the
+  // marketing-consent register's session-plane family — the register
+  // read (the purpose × channel matrix with the granted/withdrawn
+  // timestamps + the evidence source), THE GRANT (the idempotent upsert:
+  // the (contact, purpose, channel) row replaces its own record; the
+  // evidence source REQUIRED — the GDPR demonstrability law), THE
+  // WITHDRAWAL (the frozen evidence: withdrawn_at stamps the row, never
+  // a delete; idempotent), and the contact's own matrix read (the
+  // per-contact board the 041 suppression check reads). The suppression
+  // itself is NOT a route — it is the 041 outbox's enqueue hook (the
+  // ADDITIVE filter class of the W-121 channel-declaration law: absent
+  // consent rows NEVER widen an existing behavior). Every route
+  // feature-gated on governance.suite.
+  // ROUTE_PERMISSIONS 1,506 → 1,510.
+  {
+    method: "GET",
+    path: "/api/v1/governance/consent",
+    permission: "governance.consent",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/governance/consent",
+    permission: "governance.consent",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/governance/consent/:id/withdraw",
+    permission: "governance.consent",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/governance/consent/contacts/:contactId",
+    permission: "governance.consent",
+  },
   // -- PHASE-004: tenancy tenant-plane routes (matrix §3.9) ---------------
   {
     method: "GET",

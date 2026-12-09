@@ -51,6 +51,7 @@ import {
   type OutboundChannel,
   type OutboundChannelPort,
 } from "../../domain/channel-port";
+import { ConsentWithdrawnError } from "../../../governance/domain/consent-errors";
 import { ProviderConfigService } from "../provider-config.service";
 
 const log = childLogger({ module: "communication" });
@@ -115,6 +116,18 @@ export interface OutboxEnqueueInput {
   readonly senderId?: string | null;
   /** Retry budget (1..10; default 3). */
   readonly maxAttempts?: number;
+  /**
+   * PHASE-058 (W-141 — T-09, D-12 — the consent suppression hook's own
+   * trigger): the caller's DECLARED consent purpose (e.g. marketing).
+   * Optional + ADDITIVE (the W-121 onlyChannels law's own class): absent
+   * → NO suppression check ever runs (the standing behavior —
+   * transactional + legal sends are never suppressed by a marketing
+   * withdrawal); present + a partner-carrying send → the 041 seam checks
+   * the consent matrix (a WITHDRAWN (purpose, channel) row for the
+   * recipient's contact refuses typed; a granted or ABSENT row never
+   * does — absent consent rows never widen an existing behavior).
+   */
+  readonly consentPurpose?: string | null;
 }
 
 /** The terminal transition a source handler observes. */
@@ -130,6 +143,23 @@ export interface OutboxTerminalEvent {
 
 export type OutboxSourceHandler = (event: OutboxTerminalEvent) => Promise<void>;
 
+/**
+ * PHASE-058 (W-141 — T-09, D-12): the consent suppression probe — the
+ * narrow seam the governance module's ConsentService satisfies (the
+ * registerSourceHandler wiring pattern). The probe resolves the
+ * partner's contact BY THE RECIPIENT ADDRESS and renders true only when
+ * a WITHDRAWN consent row exists for the declared purpose + channel
+ * (the ADDITIVE law: granted + absent rows never suppress).
+ */
+export interface ConsentProbe {
+  suppresses(input: {
+    readonly channel: OutboundChannel;
+    readonly recipient: string;
+    readonly partnerId: string;
+    readonly purpose: string;
+  }): Promise<boolean>;
+}
+
 /** Exponential backoff in minutes: 5^attempt capped (1 → 5 → 25). */
 export function backoffMinutes(attempts: number): number {
   return Math.min(5 ** attempts, 25);
@@ -137,6 +167,7 @@ export function backoffMinutes(attempts: number): number {
 
 export class OutboxService {
   private readonly sourceHandlers = new Map<OutboxSourceType, OutboxSourceHandler>();
+  private consentProbe: ConsentProbe | undefined;
 
   constructor(
     @Inject(ProviderConfigService) private readonly providers: ProviderConfigService,
@@ -146,6 +177,16 @@ export class OutboxService {
   /** Register the terminal hook for a source type (the dunning wiring). */
   registerSourceHandler(type: OutboxSourceType, handler: OutboxSourceHandler): void {
     this.sourceHandlers.set(type, handler);
+  }
+
+  /**
+   * PHASE-058 (W-141 — T-09, D-12): register the consent suppression
+   * probe (the GovernanceModule's onModuleInit wiring — the identity
+   * module's senders pattern). The probe is OPTIONAL: absent → NO send
+   * is ever suppressed (the standing 041 behavior, the ADDITIVE law).
+   */
+  registerConsentProbe(probe: ConsentProbe): void {
+    this.consentProbe = probe;
   }
 
   /**
@@ -183,6 +224,34 @@ export class OutboxService {
         "communication/outbox-attempts-invalid",
         "maxAttempts must be an integer 1..10",
       );
+    }
+
+    // PHASE-058 (W-141 — T-09, D-12): THE CONSENT SUPPRESSION CHECK — the
+    // ADDITIVE filter class of the W-121 channel-declaration law. It
+    // runs ONLY when the caller DECLARES the send's consent purpose (the
+    // marketing class): transactional + legal sends (dunning, payment
+    // links, carrier milestones, digests) carry no purpose and are
+    // NEVER suppressed. A WITHDRAWN (purpose, channel) row for the
+    // recipient's contact refuses typed — never a silent drop; the
+    // caller reports the suppression. Granted + absent rows never
+    // suppress (absent consent rows never widen an existing behavior).
+    if (
+      this.consentProbe !== undefined &&
+      input.consentPurpose !== undefined &&
+      input.consentPurpose !== null &&
+      input.consentPurpose.length > 0 &&
+      input.partnerId !== undefined &&
+      input.partnerId !== null
+    ) {
+      const suppressed = await this.consentProbe.suppresses({
+        channel: input.channel,
+        recipient: input.recipient,
+        partnerId: input.partnerId,
+        purpose: input.consentPurpose,
+      });
+      if (suppressed) {
+        throw new ConsentWithdrawnError(input.channel, input.consentPurpose);
+      }
     }
 
     // The send-cost hard cap (messages per UTC day, across channels).
