@@ -1,0 +1,18 @@
+== gates (W-138, 2026-12-09T00:03:46Z) ==
+
+== drift CLI ==
+[permissions-drift] OK — matrix 431 keys, seed 431 keys
+
+== docs:validate ==
+35/35 checks passed.
+
+== typecheck (api + the full forced gate) ==
+api typecheck OK (0 errors)
+ Tasks:    8 successful, 8 total
+
+== lint (api) ==
+lint OK (0 problems)
+
+== api unit battery ==
+ Test Files  107 passed (107)
+      Tests  1347 passed (1347)

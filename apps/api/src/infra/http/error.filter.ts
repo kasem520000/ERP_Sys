@@ -46,6 +46,20 @@ import {
   LdapStatusTransitionError,
   LdapActiveConflictError,
 } from "../../modules/identity/domain/ldap-errors";
+// PHASE-058 (W-138 — T-06, CR-28/IN-31/IN-32/G-20): the passkey plane's
+// typed family — the credential floor (401: a failed factor rides the
+// same class as an invalid TOTP code — the assertion/attestation
+// refusals + the clone-detection refusal + the challenge state's
+// refusal), the not-found (404: A7 parity — the row is the user's own
+// or it is not), and the nickname floor (422 — the validation class).
+import {
+  PasskeyAssertionInvalidError,
+  PasskeyAttestationInvalidError,
+  PasskeyChallengeInvalidError,
+  PasskeyCounterRegressionError,
+  PasskeyNicknameRequiredError,
+  PasskeyNotFoundError,
+} from "../../modules/identity/domain/passkey-errors";
 import {
   AccountLockedError,
   ForbiddenError,
@@ -2095,6 +2109,28 @@ function domainStatus(error: DomainError): number {
   }
   if (error instanceof LdapConnectionFailedError) {
     return HttpStatus.BAD_GATEWAY;
+  }
+  // PHASE-058 (W-138 — T-06, D-07): the passkey plane's typed statuses —
+  // the failed factor (401 — the same class as an invalid TOTP code: the
+  // MFA gate's uniform refusal, never an oracle), the not-found (404:
+  // A7 parity — the self plane's own row), the nickname + challenge
+  // state floors (422 — the validation class; the challenge refusal
+  // names the SAME 422 so "absent, expired, or used" stays one shape).
+  if (
+    error instanceof PasskeyAssertionInvalidError ||
+    error instanceof PasskeyAttestationInvalidError ||
+    error instanceof PasskeyCounterRegressionError
+  ) {
+    return HttpStatus.UNAUTHORIZED;
+  }
+  if (error instanceof PasskeyNotFoundError) {
+    return HttpStatus.NOT_FOUND;
+  }
+  if (
+    error instanceof PasskeyNicknameRequiredError ||
+    error instanceof PasskeyChallengeInvalidError
+  ) {
+    return HttpStatus.UNPROCESSABLE_ENTITY;
   }
   return HttpStatus.UNPROCESSABLE_ENTITY;
 }

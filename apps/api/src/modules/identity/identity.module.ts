@@ -18,6 +18,7 @@ import { SsoLoginService } from "./application/sso-login-service";
 import { ScimTokenService } from "./application/scim-token-service";
 import { ScimProvisioningService } from "./application/scim-provisioning-service";
 import { LdapConfigService } from "./application/ldap-config-service";
+import { PasskeyService } from "./application/passkey-service";
 import { ScimGuardLifetime, ScimGuardRegistrar } from "../../infra/auth/scim-guard-registrar";
 import { registerLdapSyncSweepJob } from "./infrastructure/ldap-sync-sweep.job";
 import { SessionsController } from "./presentation/sessions.controller";
@@ -29,6 +30,7 @@ import { SsoLoginController } from "./presentation/sso-login.controller";
 import { ScimController } from "./presentation/scim.controller";
 import { ScimTokensController } from "./presentation/scim-tokens.controller";
 import { LdapConfigsController } from "./presentation/ldap-configs.controller";
+import { PasskeysController } from "./presentation/passkeys.controller";
 
 /**
  * Identity module (PHASE-003): users, memberships, roles, permissions,
@@ -66,6 +68,11 @@ import { LdapConfigsController } from "./presentation/ldap-configs.controller";
     // run-now sync — the settings screen's own backend; the connector
     // itself is SERVER-SIDE ONLY, D-06's own letter).
     LdapConfigsController,
+    // PHASE-058 (W-138 — T-06): the passkey self plane (the user's
+    // security profile's own family — SESSION_ROUTES, the notifications
+    // self-plane pattern) + the PUBLIC assertion-options twin (the login
+    // flow's arm — discoverable credentials, no user identity).
+    PasskeysController,
   ],
   providers: [
     PasswordService,
@@ -98,6 +105,11 @@ import { LdapConfigsController } from "./presentation/ldap-configs.controller";
     // the server-side sync (the sealed bind credentials opened
     // server-side only — ledger-free by design, the red line §6.3).
     LdapConfigService,
+    // PHASE-058 (W-138 — T-06, D-07): the passkey service — the WebAuthn
+    // enrollment/verification plane (the single-use challenge register,
+    // the origin + RP ID binding, the clone-detection law — ledger-free
+    // by design, the red line §6.3).
+    PasskeyService,
     // PHASE-024 T4: the enrollment bootstrap (ADR-0015 §4 enforcement) —
     // the same PasswordService/SessionService/AuditService substrate as
     // login, so the credential discipline is identical by construction.
@@ -116,6 +128,7 @@ import { LdapConfigsController } from "./presentation/ldap-configs.controller";
         password: PasswordService,
         sessions: SessionService,
         mfa: MfaService,
+        passkeys: PasskeyService,
         audit: AuditService,
         senders: IdentityEmailSenders,
       ) =>
@@ -123,6 +136,7 @@ import { LdapConfigsController } from "./presentation/ldap-configs.controller";
           password,
           sessions,
           mfa,
+          passkeys,
           audit,
           notifyLogin: (_userId, email, locale) =>
             senders.sendLoginNotification({
@@ -137,6 +151,7 @@ import { LdapConfigsController } from "./presentation/ldap-configs.controller";
         PasswordService,
         SessionService,
         MfaService,
+        PasskeyService,
         AuditService,
         IDENTITY_EMAIL_SENDERS,
       ],

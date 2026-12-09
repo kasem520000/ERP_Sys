@@ -139,10 +139,18 @@ export const SETTINGS_REGISTRY: Readonly<Record<string, SettingDefinition>> = Ob
     schema: z.object({
       mode: z.enum(["plan", "custom"]),
       required_roles: z.array(z.string().min(1).max(100)).max(20),
+      // PHASE-058 (W-138 — T-06, D-08 — the additive ladder, the 0172
+      // lesson): the tenant-wide enforcement mode + the exception user
+      // list. ABSENT (or "optional") rides the shipped plan/custom role
+      // resolution UNCHANGED — the additive default; "none" makes MFA
+      // optional tenant-wide; "required" mandates it for every user
+      // except the listed ids (both passkey and TOTP satisfy).
+      enforcement: z.enum(["none", "optional", "required"]).optional(),
+      except_user_ids: z.array(z.string().uuid()).max(200).optional(),
     }),
     default: { mode: "plan", required_roles: [] },
     description:
-      "MFA enforcement policy: inherit the plan's mandatory roles or override with an explicit tenant list.",
+      "MFA enforcement policy: inherit the plan's mandatory roles or override with an explicit tenant list; the additive enforcement ladder (none/optional/required with the exception user list) rides the same object — absent enforcement keeps the shipped behavior unchanged.",
   }),
   // PHASE-058 (W-136 — T-04, CR-28/IN-30): the SCIM group→role rules
   // (D-05 — the provisioning plane's own vocabulary): a group displayName

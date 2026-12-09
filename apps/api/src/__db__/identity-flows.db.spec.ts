@@ -13,6 +13,7 @@ import { PasswordService } from "../modules/identity/application/password-servic
 import { SessionService } from "../modules/identity/application/session-service";
 import { LoginService } from "../modules/identity/application/login-service";
 import { MfaService } from "../modules/identity/application/mfa-service";
+import { PasskeyService } from "../modules/identity/application/passkey-service";
 import { RecoveryService } from "../modules/identity/application/recovery-service";
 import { InvitationService } from "../modules/identity/application/invitation-service";
 import * as store from "../modules/identity/infrastructure/identity.store";
@@ -309,6 +310,7 @@ describe("login + progressive lockout (R-01, R-02, acceptance 1/2)", () => {
       password,
       sessions,
       mfa: new MfaService(audit),
+      passkeys: new PasskeyService(audit),
       audit,
       notifyLogin: async () => {},
     });
@@ -339,6 +341,7 @@ describe("login + progressive lockout (R-01, R-02, acceptance 1/2)", () => {
       password,
       sessions,
       mfa: new MfaService(audit),
+      passkeys: new PasskeyService(audit),
       audit,
       notifyLogin: async () => {},
     });
@@ -378,6 +381,7 @@ describe("login + progressive lockout (R-01, R-02, acceptance 1/2)", () => {
       password,
       sessions,
       mfa: new MfaService(audit),
+      passkeys: new PasskeyService(audit),
       audit,
       notifyLogin: async () => {},
     });
@@ -404,6 +408,7 @@ describe("login + progressive lockout (R-01, R-02, acceptance 1/2)", () => {
       password,
       sessions,
       mfa: new MfaService(audit),
+      passkeys: new PasskeyService(audit),
       audit,
       notifyLogin: async () => {},
     });
@@ -532,6 +537,7 @@ describe("TOTP MFA (M-06, M-07, acceptance 3)", () => {
       password,
       sessions,
       mfa,
+      passkeys: new PasskeyService(audit),
       audit,
       notifyLogin: async () => {},
     });

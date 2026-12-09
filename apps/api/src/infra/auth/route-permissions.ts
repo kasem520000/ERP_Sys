@@ -8062,6 +8062,17 @@ export const SESSION_ROUTES: readonly { method: string; path: string }[] = [
   { method: "DELETE", path: "/api/v1/identity/mfa/totp" },
   { method: "POST", path: "/api/v1/identity/mfa/recovery-codes" },
   { method: "POST", path: "/api/v1/identity/password-change" },
+  // PHASE-058 (W-138 — T-06, D-07 — the security profile's self plane,
+  // the notifications self-plane pattern): the passkey family — the
+  // enrollment options, the enrollment completion, the own register
+  // read, and the revoke (the honest terminal; the recovery path is the
+  // EXISTING stack — password + TOTP + admin reset). SESSION_ROUTES
+  // 35 → 39. The PUBLIC assertion-options twin rides PUBLIC_ROUTES
+  // below (the login flow's arm — discoverable credentials).
+  { method: "POST", path: "/api/v1/identity/passkeys/enrollment-options" },
+  { method: "POST", path: "/api/v1/identity/passkeys" },
+  { method: "GET", path: "/api/v1/identity/passkeys" },
+  { method: "DELETE", path: "/api/v1/identity/passkeys/:id" },
   // PHASE-020 (MASTER-PLAN §8 rows 8–12; SYNC_PROTOCOL §1): the sync data
   // plane — every authenticated principal (web session OR device access
   // token) manages its own device's sync state; the device binding + feed
@@ -8211,6 +8222,17 @@ export const PUBLIC_ROUTES: readonly { method: string; path: string }[] = [
   // 19 → 21.
   { method: "GET", path: "/api/v1/identity/sso/login" },
   { method: "POST", path: "/api/v1/identity/sso/callback" },
+  // PHASE-058 (W-138 — T-06, D-07 — the login flow's own arm): the
+  // passkey ASSERTION OPTIONS — the pre-session class (discoverable
+  // credentials: the options disclose NO user identity — the resident
+  // key resolves the user at verification, never at options time; the
+  // single-use challenge is the only server state). Rate-limited per-IP
+  // through the LOGIN_LIMITER's own class (the sso-login pair's
+  // discipline — a challenge flood never enumerates anything). The
+  // assertion itself rides the LOGIN request body (the MFA gate's
+  // passkey arm — a passkey satisfies MFA exactly as TOTP does).
+  // PUBLIC_ROUTES 21 → 22.
+  { method: "POST", path: "/api/v1/identity/passkeys/assertion-options" },
 ];
 
 /** Routes whose POSTs require an Idempotency-Key header (IDEMPOTENCY §1). */

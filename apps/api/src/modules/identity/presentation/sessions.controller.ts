@@ -24,6 +24,23 @@ const loginSchema = z.object({
   email: z.string().email(),
   password: z.string().min(1).max(200),
   mfaCode: z.string().regex(/^\d{6}$|^[0-9a-f]{10}$/).optional(),
+  // PHASE-058 (W-138 — T-06, D-07): the passkey assertion (the WebAuthn
+  // AuthenticationResponse the SPA relays — the presence floor here; the
+  // typed verification floor lives at the service). A passkey satisfies
+  // MFA exactly as TOTP does.
+  passkeyResponse: z
+    .object({
+      id: z.string().min(1).max(1024),
+      rawId: z.string().min(1).max(2048),
+      type: z.literal("public-key"),
+      response: z.object({
+        clientDataJSON: z.string().min(1),
+        authenticatorData: z.string().min(1),
+        signature: z.string().min(1),
+        userHandle: z.string().optional(),
+      }),
+    })
+    .optional(),
 });
 
 const switchSchema = z.object({ tenantId: z.string().uuid() });
@@ -45,6 +62,7 @@ export class SessionsController {
       email: input.email,
       password: input.password,
       mfaCode: input.mfaCode,
+      passkeyResponse: input.passkeyResponse as never,
       ip: clientIp(request),
     });
     return envelope(result);

@@ -9,6 +9,7 @@ import { PasswordService } from "../modules/identity/application/password-servic
 import { SessionService } from "../modules/identity/application/session-service";
 import { LoginService } from "../modules/identity/application/login-service";
 import { MfaService } from "../modules/identity/application/mfa-service";
+import { PasskeyService } from "../modules/identity/application/passkey-service";
 import { MfaBootstrapService } from "../modules/identity/application/mfa-bootstrap-service";
 import { AuditService } from "../modules/audit/application/audit.service";
 import { DrizzleAuditStore } from "../modules/audit/infrastructure/drizzle-audit.store";
@@ -55,6 +56,7 @@ function buildLogin(): LoginService {
     password,
     sessions,
     mfa,
+    passkeys: new PasskeyService(audit),
     audit,
     notifyLogin: async () => undefined,
   });

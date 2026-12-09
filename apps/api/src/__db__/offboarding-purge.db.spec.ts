@@ -298,10 +298,12 @@ describe("Journey H — offboarding end-to-end (the staging drill)", () => {
     const { LoginService } = await import("../modules/identity/application/login-service");
     const { SessionService } = await import("../modules/identity/application/session-service");
     const { MfaService } = await import("../modules/identity/application/mfa-service");
+    const { PasskeyService } = await import("../modules/identity/application/passkey-service");
     const login = new LoginService({
       password,
       sessions: new SessionService(),
       mfa: new MfaService(audit),
+      passkeys: new PasskeyService(audit),
       audit,
       notifyLogin: async () => undefined,
     });

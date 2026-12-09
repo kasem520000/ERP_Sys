@@ -1,3 +1,5 @@
+import type { AuthenticationResponseJSON } from "@simplewebauthn/server";
+
 import { SandboxTenantExpiredError } from "../domain/identity-errors";
 import { AuditService } from "../../audit/api/audit";
 import { childLogger } from "../../../infra/observability/logger";
@@ -6,7 +8,9 @@ import { readEffectiveSetting } from "../../../infra/settings/setting-reader";
 import { PasswordService } from "./password-service";
 import { SessionService } from "./session-service";
 import { MfaService } from "./mfa-service";
+import { PasskeyService, type PasskeyHarnessOptions } from "./passkey-service";
 import * as store from "../infrastructure/identity.store";
+import * as passkeyStore from "../infrastructure/passkey.store";
 import { LOGIN_LIMITER } from "../infrastructure/rate-limiter";
 import {
   LOCKOUT_DURATION_MS,
@@ -16,8 +20,7 @@ import {
   type Clock,
 } from "../domain/session-policy";
 import {
-  mfaRequiredForRole,
-  resolveMfaRequiredRoles,
+  mfaMandatedForUser,
   type MfaTenantPolicy,
 } from "../domain/mfa-policy";
 import {
@@ -36,6 +39,15 @@ import { openSecret } from "../infrastructure/secret-envelope";
  * user-existence oracle); lockouts surface the SAME 401 shape with only a
  * retryAfterSeconds detail (§5.2). All counters live in one place so the
  * API/BFF/reset surfaces share them (R-07).
+ *
+ * PHASE-058 (W-138 — T-06, D-07/D-08): the MFA gate gains the passkey
+ * arm — a passkey satisfies MFA exactly as TOTP does (the presented
+ * assertion verifies through the PasskeyService — the same 423
+ * MFA_REQUIRED refusal class rides a failed factor) — and the policy
+ * read rides the ADDITIVE enforcement ladder (absent → the shipped
+ * plan/custom role resolution UNCHANGED; none → optional tenant-wide;
+ * required → mandatory except the exception list). The shipped
+ * password/TOTP stack's semantics are NOT touched (the additive law).
  */
 
 const log = childLogger({ module: "identity" });
@@ -44,6 +56,11 @@ export interface LoginInput {
   email: string;
   password: string;
   mfaCode?: string;
+  /** PHASE-058 (W-138 — T-06, D-07): the passkey assertion — a passkey
+   * satisfies MFA exactly as TOTP does (the WebAuthn AuthenticationResponse
+   * the SPA relays; the challenge rode the PUBLIC assertion-options
+   * route — discoverable credentials, no user disclosure). */
+  passkeyResponse?: AuthenticationResponseJSON;
   ip?: string;
 }
 
@@ -69,6 +86,12 @@ export interface LoginDeps {
   readonly sessions: SessionService;
   readonly audit: AuditService;
   readonly mfa: MfaService;
+  /** PHASE-058 (W-138 — T-06, D-07): the passkey verification arm (the
+   * same MFA gate TOTP rides — a passkey satisfies MFA exactly as TOTP
+   * does). The optional harness binding (the LDAP connect class — the
+   * specs' own origin; production rides the deployed WEB_BASE_URL). */
+  readonly passkeys: PasskeyService;
+  readonly passkeyHarness?: PasskeyHarnessOptions;
   /** Email the login notification (new-infrastructure signal). */
   readonly notifyLogin: (userId: string, email: string, locale: string) => Promise<void>;
 }
@@ -138,65 +161,92 @@ export class LoginService {
       throw new SandboxTenantExpiredError();
     }
 
-    // PHASE-024 (ADR-0015 §4): policy-driven enforcement — resolve the
-    // mandatory role keys for the login-selected tenant (plan list ∪/△ the
-    // tenant override) BEFORE the factor check. A mandated role without a
-    // confirmed factor is the enrollment bootstrap case (423 with
-    // enrollmentRequired); a mandated role WITH a factor is the existing
-    // code-challenge case.
-    const requiredRoles = await withTenant(tenant.tenantId, async () => {
+    // PHASE-024 (ADR-0015 §4) + PHASE-058 (W-138 — T-06, D-08 — the
+    // additive ladder): policy-driven enforcement — resolve the mandate
+    // for the login-selected tenant + the LOGIN USER (the ladder's
+    // tenant-wide modes + the exception list ride the SAME read; absent
+    // enforcement keeps the shipped plan/custom role resolution
+    // UNCHANGED) BEFORE the factor check.
+    const policy = await withTenant(tenant.tenantId, async () => {
       const planKeys = await store.findPlanMfaRequiredRoleKeys(tenant.tenantId);
       const tenantPolicy = await readEffectiveSetting<MfaTenantPolicy>(
         "identity.mfa.policy",
       );
-      return resolveMfaRequiredRoles({
-        planRequiredRoleKeys: planKeys,
-        tenantPolicy,
-      });
+      return { planKeys, tenantPolicy };
     });
-    const policyMandates = mfaRequiredForRole(tenant.roleKey, requiredRoles);
+    const policyMandates = mfaMandatedForUser({
+      tenantPolicy: policy.tenantPolicy,
+      planRequiredRoleKeys: policy.planKeys,
+      roleKey: tenant.roleKey,
+      userId: user.id,
+    });
 
     const confirmed = (await store.findMfaFactorsForUser(user.id)).find(
       (factor) => factor.confirmedAt !== null,
     );
-    if (confirmed === undefined && policyMandates) {
+    // PHASE-058 (W-138 — T-06, D-07): A PASSKEY SATISFIES MFA EXACTLY AS
+    // TOTP DOES — the factor floor counts an active passkey exactly as a
+    // confirmed TOTP factor (the enrollment-bootstrap case below only
+    // fires when the user holds NEITHER).
+    const hasPasskey = await withTenant(tenant.tenantId, async () =>
+      passkeyStore.hasActivePasskey(user.id),
+    );
+    if (confirmed === undefined && !hasPasskey && policyMandates) {
       // No factor yet + policy demands one: the user cannot produce a code.
       // The client exchanges credentials for the 15-minute enrollment
       // bootstrap session at POST /identity/mfa/bootstrap.
       log.info({ user_id: user.id }, "login refused: policy-mandated mfa enrollment required");
       throw new MfaRequiredError(true);
     }
-    if (confirmed !== undefined) {
-      if (input.mfaCode === undefined || input.mfaCode === "") {
-        throw new MfaRequiredError();
-      }
-      const secret = openSecret(confirmed.secretEnc);
-      const lastStep =
-        confirmed.lastUsedAt !== null
-          ? totpStepOf(Date.parse(confirmed.lastUsedAt))
-          : undefined;
-      const verification = verifyTotp(secret, input.mfaCode, this.clock.now().getTime(), lastStep);
-      let codeOk = verification.valid;
-      if (!codeOk) {
-        // Recovery codes are the M-07 fallback at login: single-use,
-        // hashed at rest, consumed atomically on success.
-        codeOk = await this.deps.mfa.consumeRecoveryCode(user.id, input.mfaCode);
-      }
-      if (!codeOk) {
-        // Replaying or wrong codes count as failures against the same
-        // progressive-lockout counters (R-07 surface parity).
-        const failedCount = await store.markLoginFailure(user.id);
-        await this.auditLoginFailed(user);
-        const delay = progressiveDelayMs(failedCount);
-        if (delay > 0) {
-          await this.clock.sleep(delay);
+    if (confirmed !== undefined || hasPasskey) {
+      // PHASE-058 (W-138 — T-06, D-07): THE PASSKEY ARM — a presented
+      // assertion satisfies the gate (the challenge popped, the signature
+      // + the origin + the RP ID verified, the clone-detection law ran);
+      // a presented TOTP code rides the shipped path; a factor-holding
+      // user presenting NEITHER refuses the same 423 MFA_REQUIRED.
+      if (input.passkeyResponse !== undefined) {
+        await this.deps.passkeys.verifyAssertion(
+          tenant.tenantId,
+          user.id,
+          input.passkeyResponse,
+          this.deps.passkeyHarness,
+        );
+      } else if (confirmed !== undefined) {
+        if (input.mfaCode === undefined || input.mfaCode === "") {
+          throw new MfaRequiredError();
         }
+        const secret = openSecret(confirmed.secretEnc);
+        const lastStep =
+          confirmed.lastUsedAt !== null
+            ? totpStepOf(Date.parse(confirmed.lastUsedAt))
+            : undefined;
+        const verification = verifyTotp(secret, input.mfaCode, this.clock.now().getTime(), lastStep);
+        let codeOk = verification.valid;
+        if (!codeOk) {
+          // Recovery codes are the M-07 fallback at login: single-use,
+          // hashed at rest, consumed atomically on success.
+          codeOk = await this.deps.mfa.consumeRecoveryCode(user.id, input.mfaCode);
+        }
+        if (!codeOk) {
+          // Replaying or wrong codes count as failures against the same
+          // progressive-lockout counters (R-07 surface parity).
+          const failedCount = await store.markLoginFailure(user.id);
+          await this.auditLoginFailed(user);
+          const delay = progressiveDelayMs(failedCount);
+          if (delay > 0) {
+            await this.clock.sleep(delay);
+          }
+          throw new MfaRequiredError();
+        }
+        await store.setMfaLastUsed(
+          confirmed.id,
+          timestepStartInstant(verification.matchedTimestep).toISOString(),
+        );
+      } else {
+        // A passkey-holding user presenting neither a code nor an
+        // assertion: the same 423 MFA_REQUIRED the TOTP class rides.
         throw new MfaRequiredError();
       }
-      await store.setMfaLastUsed(
-        confirmed.id,
-        timestepStartInstant(verification.matchedTimestep).toISOString(),
-      );
     }
 
     // Issue inside the target tenant's scope: the session row + the audit
