@@ -121,6 +121,17 @@ import {
   FraudRuleTargetInvalidError,
 } from "../../modules/governance/domain/fraud-errors";
 import {
+  SodAssignmentNotFoundError,
+  SodConflictError,
+  SodExceptionInvalidError,
+  SodPairInvalidError,
+  SodRoleNotFoundError,
+  SodRoleShapeInvalidError,
+  SodRuleExistsError,
+  SodRuleNotFoundError,
+  SodSeverityInvalidError,
+} from "../../modules/governance/domain/sod-errors";
+import {
   AccountLockedError,
   ForbiddenError,
   InvalidCredentialsError,
@@ -2285,7 +2296,10 @@ function domainStatus(error: DomainError): number {
     error instanceof AuditRecordNotFoundError ||
     error instanceof RiskEntryNotFoundError ||
     error instanceof FraudRuleNotFoundError ||
-    error instanceof FraudCaseNotFoundError
+    error instanceof FraudCaseNotFoundError ||
+    error instanceof SodRuleNotFoundError ||
+    error instanceof SodRoleNotFoundError ||
+    error instanceof SodAssignmentNotFoundError
   ) {
     return HttpStatus.NOT_FOUND;
   }
@@ -2294,7 +2308,9 @@ function domainStatus(error: DomainError): number {
     error instanceof AuditFindingStatusError ||
     error instanceof RiskStatusTransitionError ||
     error instanceof FraudCaseTransitionError ||
-    error instanceof FraudDispositionRequiredError
+    error instanceof FraudDispositionRequiredError ||
+    error instanceof SodConflictError ||
+    error instanceof SodRuleExistsError
   ) {
     return HttpStatus.CONFLICT;
   }
@@ -2313,7 +2329,11 @@ function domainStatus(error: DomainError): number {
     error instanceof FraudRuleParamsInvalidError ||
     error instanceof FraudRuleCronInvalidError ||
     error instanceof FraudRuleSeverityInvalidError ||
-    error instanceof FraudDispositionInvalidError
+    error instanceof FraudDispositionInvalidError ||
+    error instanceof SodPairInvalidError ||
+    error instanceof SodRoleShapeInvalidError ||
+    error instanceof SodSeverityInvalidError ||
+    error instanceof SodExceptionInvalidError
   ) {
     return HttpStatus.UNPROCESSABLE_ENTITY;
   }

@@ -873,6 +873,45 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/governance/fraud/cases/:id/status",
     permission: "governance.fraud",
   },
+  // PHASE-058 (W-144 — T-12, CR-28/G-10, dated 2026-12-09; the
+  // 0187-seeded governance.sod key — matrix §3.34): the real SoD matrix
+  // beyond SELF_APPROVAL_BLOCKED — the matrix read (the pairs, the
+  // severities, the compensating controls, the exceptions with their
+  // lapses), the rule create (the pair floor — one rule per pair per
+  // tenant), the rule PATCH (the pair IMMUTABLE — a different pair is a
+  // different rule), THE EXCEPTION APPROVAL PATH (the approver + the
+  // reason + the strictly-future expiry — an expired entry never counts
+  // at evaluation), and THE ASSIGNMENT ACT at the users-service seam
+  // (the role change, evaluated against the ACTIVE matrix BEFORE the
+  // grant lands — a BLOCKING pair with no unexpired exception refuses
+  // typed WITH THE READABLE EXPLANATION, the acceptance #7 law). Every
+  // route feature-gated on governance.suite. ROUTE_PERMISSIONS 1,539 →
+  // 1,544.
+  {
+    method: "GET",
+    path: "/api/v1/governance/sod/rules",
+    permission: "governance.sod",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/governance/sod/rules",
+    permission: "governance.sod",
+  },
+  {
+    method: "PATCH",
+    path: "/api/v1/governance/sod/rules/:id",
+    permission: "governance.sod",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/governance/sod/rules/:id/exceptions",
+    permission: "governance.sod",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/governance/sod/assignments/:membershipId",
+    permission: "governance.sod",
+  },
   // -- PHASE-004: tenancy tenant-plane routes (matrix §3.9) ---------------
   {
     method: "GET",

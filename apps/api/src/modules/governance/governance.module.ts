@@ -10,6 +10,7 @@ import { DsrService } from "./application/dsr-service";
 import { FraudService } from "./application/fraud-service";
 import { RetentionService } from "./application/retention-service";
 import { RiskService } from "./application/risk-service";
+import { SodService } from "./application/sod-service";
 import { registerFraudEvalSweepJob } from "./infrastructure/fraud-eval.job";
 import { registerRetentionSweepJob } from "./infrastructure/retention-sweep.job";
 import { AuditProgramController } from "./presentation/audit-program.controller";
@@ -18,6 +19,7 @@ import { DsrController } from "./presentation/dsr.controller";
 import { FraudController } from "./presentation/fraud.controller";
 import { RetentionController } from "./presentation/retention.controller";
 import { RiskController } from "./presentation/risk.controller";
+import { SodController } from "./presentation/sod.controller";
 
 /**
  * PHASE-058 (W-140 — T-08, CR-28/G-01): the governance module — the
@@ -49,6 +51,14 @@ import { RiskController } from "./presentation/risk.controller";
  * deviation heuristics over GL and user behavior — the 064 fence: no
  * AI here) with the case queue's honest terminal and the evaluation
  * sweep).
+ *
+ * PHASE-058 (W-144 — T-12, CR-28/G-10): the SoD matrix joins (the D-16
+ * settled reading: the role-pair conflict matrix beyond
+ * SELF_APPROVAL_BLOCKED with the exception approval path — approver +
+ * reason + expiry, auto-lapsing; the evaluation at role-grant time
+ * through the users-service assignment seam — the BLOCKING pair's typed
+ * refusal carries the readable explanation; the exception never weakens
+ * the shipped §4 matrix rows).
  *
  * Wiring follows the layer rules: the audit trail is consumed through
  * the AuditModule's service (never direct inserts); the 041 suppression
@@ -83,6 +93,10 @@ import { RiskController } from "./presentation/risk.controller";
     // (feature-gated on governance.suite, permission-guarded on
     // governance.fraud — matrix §3.34; the 0187-seeded key).
     FraudController,
+    // PHASE-058 (W-144 — T-12): the SoD matrix's session-plane family
+    // (feature-gated on governance.suite, permission-guarded on
+    // governance.sod — matrix §3.34; the 0187-seeded key).
+    SodController,
   ],
   providers: [
     // PHASE-058 (W-140 — T-08, D-11): the DSR service — the register's
@@ -111,8 +125,13 @@ import { RiskController } from "./presentation/risk.controller";
     // the engine READS the GL and opens cases, it never journals; the
     // red line §6.3).
     FraudService,
+    // PHASE-058 (W-144 — T-12, D-16): the SoD service — the role-pair
+    // conflict matrix + the exception approval path + the evaluation at
+    // the users-service assignment seam (ledger-free by design, the red
+    // line §6.3).
+    SodService,
   ],
-  exports: [DsrService, ConsentService, RetentionService, AuditProgramService, RiskService, FraudService],
+  exports: [DsrService, ConsentService, RetentionService, AuditProgramService, RiskService, FraudService, SodService],
 })
 export class GovernanceModule implements OnModuleInit {
   constructor(
