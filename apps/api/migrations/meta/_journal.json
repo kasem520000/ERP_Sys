@@ -1337,6 +1337,34 @@
       "when": 1796788616471,
       "tag": "0191_governance_notification_category",
       "breakpoints": true
+    },
+    {
+      "idx": 192,
+      "version": "7",
+      "when": 1796792216471,
+      "tag": "0192_platform_tenant_backup",
+      "breakpoints": true
+    },
+    {
+      "idx": 193,
+      "version": "7",
+      "when": 1796795816471,
+      "tag": "0193_platform_trust",
+      "breakpoints": true
+    },
+    {
+      "idx": 194,
+      "version": "7",
+      "when": 1796799416471,
+      "tag": "0194_platform_ops",
+      "breakpoints": true
+    },
+    {
+      "idx": 195,
+      "version": "7",
+      "when": 1796803016471,
+      "tag": "0195_platform_ops_grants",
+      "breakpoints": true
     }
   ],
   "version": "7"

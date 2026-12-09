@@ -5,6 +5,16 @@
  *    have FORCE RLS + the `tenant_isolation` policy (USING and WITH CHECK)
  *    applicable to `erp_app` (TENANT_ISOLATION §2); the platform table
  *    `tenants` additionally allows its documented id-based variant.
+ *    PHASE-059 (W-153): the documented PLATFORM-VARIANT class — tables whose
+ *    `tenant_id` is OPTIONAL CONTEXT (nullable, `ON DELETE SET NULL`), never
+ *    tenant-owned data: `support_tickets` (the phase doc §2 item 9's own law:
+ *    "Support-ticket and status tables are platform-scoped (not tenant RLS)").
+ *    These carry FORCE RLS + the `platform_scope_only` policy whose BOTH
+ *    USING and WITH CHECK predicates read `erp.platform_scope_active()` — the platform GUC the
+ *    only axis, exactly like the no-tenant_id trust tables; the purge path
+ *    never touches them (the offboarded tenant's FK SET NULLs, the row
+ *    survives as platform evidence). Attacked by the platform-scope tests
+ *    (a tenant GUC reads 0 rows).
  * 2. Catalog drift: every table in `public` must be documented in
  *    docs/database/ENTITY_CATALOG.md (README sync rule; MIGRATION_STRATEGY
  *    §6) — a migration creating an undocumented tenant-owned table fails
@@ -25,7 +35,10 @@ import { Client } from "pg";
  * 1. RLS presence: every table in `public` bearing a `tenant_id` column must
  *    have FORCE ROW LEVEL SECURITY + the `tenant_isolation` policy (USING and
  *    WITH CHECK) applicable to `erp_app` (TENANT_ISOLATION §2). The platform
- *    table `tenants` additionally allows its documented id-based variant.
+ *    table `tenants` additionally allows its documented id-based variant;
+ *    the PHASE-059 PLATFORM-VARIANT class (support_tickets — optional
+ *    tenant CONTEXT, platform-scoped per the phase doc) carries the
+ *    documented platform_scope-only variant instead.
  * 2. Catalog drift: every table in `public` must be documented in
  *    docs/database/ENTITY_CATALOG.md (README sync rule; MIGRATION_STRATEGY
  *    §6) — a migration creating an undocumented tenant-owned table fails
@@ -48,6 +61,12 @@ interface TableCheckRow {
   policy_with_checks: string | null;
   /** true when the policy applies to erp_app */
   policy_applies_to_app: boolean | null;
+  /** PHASE-059: concatenated USING of the platform_scope_only policy (null: none). */
+  pv_policy_usings: string | null;
+  /** PHASE-059: concatenated WITH CHECK of the platform_scope_only policy. */
+  pv_policy_with_checks: string | null;
+  /** PHASE-059: true when the platform_scope_only policy applies to erp_app. */
+  pv_policy_applies_to_app: boolean | null;
   /** PHASE-024: true when the purge_path_delete policy applies to erp_migrate. */
   purge_delete_applies_to_migrate: boolean | null;
   /** PHASE-024: true when the purge_path_update policy applies to erp_migrate. */
@@ -61,6 +80,20 @@ export interface CheckResult {
 }
 
 const PLATFORM_TABLE = "tenants";
+
+/**
+ * PHASE-059 (W-153): the documented PLATFORM-VARIANT class — tables bearing
+ * a NULLABLE `tenant_id` that is OPTIONAL CONTEXT, never tenant-owned data
+ * (the phase doc §2 item 9: "Support-ticket and status tables are
+ * platform-scoped (not tenant RLS)"). Members carry FORCE RLS + the
+ * `platform_scope_only` policy whose BOTH USING and WITH CHECK read
+ * `erp.platform_scope_active()` — the platform GUC the only axis; no
+ * tenant-predicate expectations, no purge-path expectations (the offboarded
+ * tenant's FK SET NULLs; the row survives as platform evidence). A new
+ * member requires a dated row here + the ENTITY_CATALOG row + the
+ * platform-scope attack arms — the same-increment law.
+ */
+const PLATFORM_VARIANT_TABLES = new Set(["support_tickets"]);
 
 export async function runChecks(
   migrateUrl: string,
@@ -95,6 +128,21 @@ export async function runChecks(
           AND pol.policyname = 'tenant_isolation'
       ) AS policy_applies_to_app,
       (
+        SELECT string_agg(pol.qual, ' OR ') FROM pg_policies pol
+        WHERE pol.schemaname = 'public' AND pol.tablename = c.relname
+          AND pol.policyname = 'platform_scope_only'
+      ) AS pv_policy_usings,
+      (
+        SELECT string_agg(pol.with_check, ' OR ') FROM pg_policies pol
+        WHERE pol.schemaname = 'public' AND pol.tablename = c.relname
+          AND pol.policyname = 'platform_scope_only'
+      ) AS pv_policy_with_checks,
+      (
+        SELECT bool_or('erp_app' = ANY(pol.roles)) FROM pg_policies pol
+        WHERE pol.schemaname = 'public' AND pol.tablename = c.relname
+          AND pol.policyname = 'platform_scope_only'
+      ) AS pv_policy_applies_to_app,
+      (
         SELECT bool_or('erp_migrate' = ANY(pol.roles)) FROM pg_policies pol
         WHERE pol.schemaname = 'public' AND pol.tablename = c.relname
           AND pol.policyname = 'purge_path_delete'
@@ -112,6 +160,31 @@ export async function runChecks(
 
   const violations: string[] = [];
   for (const row of tables.rows) {
+    if (PLATFORM_VARIANT_TABLES.has(row.table_name)) {
+      // The PHASE-059 platform-variant class: FORCE RLS + the
+      // tenant_isolation-named policy with BOTH predicates
+      // platform_scope_active(), applicable to erp_app — the documented
+      // platform-scoped model (0193's platform_scope_only policy name).
+      if (!row.rls_enabled || !row.rls_forced) {
+        violations.push(
+          `${row.table_name}: platform-variant table without RLS ENABLE+FORCE (the PHASE-059 documented model)`,
+        );
+      }
+      const pvUsings = row.pv_policy_usings ?? "";
+      const pvChecks = row.pv_policy_with_checks ?? "";
+      if (
+        row.pv_policy_usings === null
+        || row.pv_policy_with_checks === null
+        || row.pv_policy_applies_to_app !== true
+        || !/platform_scope_active\(\)/.test(pvUsings)
+        || !/platform_scope_active\(\)/.test(pvChecks)
+      ) {
+        violations.push(
+          `${row.table_name}: the platform-variant floor is the platform_scope_only policy with platform_scope_active() on BOTH USING and WITH CHECK, applicable to erp_app (the PHASE-059 documented model)`,
+        );
+      }
+      continue;
+    }
     if (row.has_tenant_id) {
       if (!row.rls_enabled || !row.rls_forced) {
         violations.push(

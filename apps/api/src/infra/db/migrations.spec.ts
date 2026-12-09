@@ -696,7 +696,23 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // notification_prefs — the 0143/0155/0177 precedent verbatim, the
     // union 25 -> 26; the contract-obligation renewal alerts' own
     // category; ZERO table delta, the chain 190 -> 191).]
-    expect(files.at(-1)?.tag).toBe("0191_governance_notification_category");
+    // PHASE-059 (W-153 — T-01, the foundation wave's four slots, dated
+    // 2026-12-09): 0192 the per-tenant backup/export registers
+    // (tenant_backup_jobs + tenant_export_jobs — H-19/TB-32's
+    // substrates; the chain 191 -> 192, the catalog 437 -> 439) · 0193
+    // the public trust surfaces (support_tickets + support_ticket_messages
+    // + status_components + status_incidents + kb_articles — the FIVE
+    // platform-scoped registers, the platform GUC the only RLS axis; the
+    // chain 192 -> 193, the catalog 439 -> 444) · 0194 the platform ops
+    // registers (tenant_quotas + archival_jobs + finops_cost_records —
+    // the four-axis quota register with the BLOCK|WARN policy, the
+    // cold-storage register, the FinOps ingestion with the idempotent
+    // natural key NULLS NOT DISTINCT; the chain 193 -> 194, the catalog
+    // 444 -> 447) · 0195 the data-only grants block (the TEN
+    // platform.* keys 431 -> 441 — the 0060 law: platform_admin ONLY,
+    // never tenant-assignable + the ONE feature flag platform.ops_
+    // console; ZERO table delta, the chain 194 -> 195).]
+    expect(files.at(-1)?.tag).toBe("0195_platform_ops_grants");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {

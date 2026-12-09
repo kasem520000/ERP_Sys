@@ -38,10 +38,30 @@ const DELETE_GRANTED = new Set(
   TENANT_TABLES_REGISTRY.filter((row) => row.deleteGranted).map((row) => row.table),
 );
 
+/**
+ * PHASE-059 (W-153): the documented PLATFORM-VARIANT class — tables
+ * bearing a NULLABLE tenant_id that is OPTIONAL CONTEXT, never
+ * tenant-owned data (the phase doc §2 item 9: "Support-ticket and status
+ * tables are platform-scoped (not tenant RLS)" — the check-rls.ts
+ * documented set mirrored here). Members carry the platform_scope_only
+ * policy (both predicates erp.platform_scope_active()) and are attacked
+ * by the dedicated platform-scope arms below (a tenant GUC reads 0
+ * rows); they are NOT in the registry (never tenant-attackable) and are
+ * excluded from the registry-completeness scan by this documented set —
+ * a new member requires a dated row here + the check-rls.ts twin + the
+ * attack arms, the same-increment law.
+ */
+const PLATFORM_VARIANT_TABLES = new Set(["support_tickets"]);
+
 /** Tables with NO app-role UPDATE grant at all (A4: the denial itself proves
  * the row cannot be touched — journal_lines/partner_subledger_entries are
  * append-only by grants per INV-003/INV-009, like audit_events). */
 const NO_UPDATE_GRANT = new Set([
+  // PHASE-059 (W-153, migration 0194): the append-only FinOps cost
+  // evidence — INSERT + SELECT only (a cost line is never edited,
+  // corrections arrive as new lines — the ingestion idempotence's own
+  // law; any UPDATE is grant-denied outright).
+  "finops_cost_records",
   // PHASE-058 (W-133, migration 0185): the append-only signature evidence
   // ledger — INSERT + SELECT only, the 055 webhook-deliveries class
   // verbatim (any UPDATE is grant-denied outright).
@@ -5058,12 +5078,105 @@ async function seedFixtures(superuser: {
     [TENANT_A, TENANT_B],
   );
 
+  // PHASE-059 fixtures (W-153 — migrations 0192/0194, same increment as the
+  // registry widening): one row per registered table per tenant (the 59
+  // id block); the tenant_quotas row is ONE per tenant by the strict
+  // unique; the finops row rides the tenant axis (the NULL-tenant
+  // platform-shared lines are platform-scope-only and stay OUT of the
+  // tenant fixture counts — the platform-isolation spec attacks them).
+  await superuser.query(
+    `INSERT INTO tenant_backup_jobs
+       (id, tenant_id, job_no, kind, status, is_drill, completed_at,
+        artifact_uri, checksum_sha256, duration_ms)
+     VALUES
+       ('59000001-0000-4000-8000-000000000001', $1, 'BK-2026-000001',
+        'FULL', 'COMPLETED', true, '2026-12-09T10:00:00Z',
+        's3://erp-test-files/iso/bk-a', 'a' || repeat('1', 63), 500),
+       ('59000001-0000-4000-8000-000000000002', $2, 'BK-2026-000002',
+        'FULL', 'COMPLETED', true, '2026-12-09T10:00:00Z',
+        's3://erp-test-files/iso/bk-b', 'b' || repeat('2', 63), 500)
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO tenant_export_jobs
+       (id, tenant_id, job_no, format, status, completed_at,
+        artifact_uri, checksum_sha256)
+     VALUES
+       ('59000002-0000-4000-8000-000000000001', $1, 'EXP-2026-000001',
+        'BOTH', 'COMPLETED', '2026-12-09T10:05:00Z',
+        's3://erp-test-files/iso/exp-a', 'c' || repeat('3', 63)),
+       ('59000002-0000-4000-8000-000000000002', $2, 'EXP-2026-000002',
+        'BOTH', 'COMPLETED', '2026-12-09T10:05:00Z',
+        's3://erp-test-files/iso/exp-b', 'd' || repeat('4', 63))
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO tenant_quotas
+       (id, tenant_id, usage_window_start)
+     VALUES
+       ('59000003-0000-4000-8000-000000000001', $1, '2026-12-01'),
+       ('59000003-0000-4000-8000-000000000002', $2, '2026-12-01')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO archival_jobs
+       (id, tenant_id, job_no, entity_class, retention_years, cutoff_date,
+        status, completed_at, artifact_uri, rows_archived)
+     VALUES
+       ('59000004-0000-4000-8000-000000000001', $1, 'ARC-2026-000001',
+        'non_journal_log', 3, '2023-01-01', 'COMPLETED',
+        '2026-12-09T11:00:00Z', 's3://erp-test-files/iso/arc-a', 10),
+       ('59000004-0000-4000-8000-000000000002', $2, 'ARC-2026-000002',
+        'non_journal_log', 3, '2023-01-01', 'COMPLETED',
+        '2026-12-09T11:00:00Z', 's3://erp-test-files/iso/arc-b', 10)
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO finops_cost_records
+       (id, tenant_id, billing_period, service, cost_amount, source)
+     VALUES
+       ('59000005-0000-4000-8000-000000000001', $1, '2026-12', 'compute',
+        123.4500, 'iso-csv'),
+       ('59000005-0000-4000-8000-000000000002', $2, '2026-12', 'compute',
+        123.4500, 'iso-csv')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+
   // -- seedFixtures end --
 
 }
 
 /** Where each table's tenant-owned row id lives, per table. */
 const OWN_ROW: Record<string, [string, string]> = {
+  // PHASE-059 (W-153, dated 2026-12-09 — same increment as the registry
+  // widening, the 056 W-97/057 W-117/058 W-133 lesson honored): the
+  // Platform Operations family's FIVE tenant-scoped tables' own-row
+  // pair (the 5900000N id block).
+  tenant_backup_jobs: [
+    "59000001-0000-4000-8000-000000000001",
+    "59000001-0000-4000-8000-000000000002",
+  ],
+  tenant_export_jobs: [
+    "59000002-0000-4000-8000-000000000001",
+    "59000002-0000-4000-8000-000000000002",
+  ],
+  tenant_quotas: [
+    "59000003-0000-4000-8000-000000000001",
+    "59000003-0000-4000-8000-000000000002",
+  ],
+  archival_jobs: [
+    "59000004-0000-4000-8000-000000000001",
+    "59000004-0000-4000-8000-000000000002",
+  ],
+  finops_cost_records: [
+    "59000005-0000-4000-8000-000000000001",
+    "59000005-0000-4000-8000-000000000002",
+  ],
   // PHASE-058 (W-133, dated 2026-12-08 — same increment as the registry
   // widening): the Enterprise Identity & Governance family's SEVENTEEN
   // tables' own-row pair (the 5800000N id block).
@@ -6082,6 +6195,30 @@ const OWN_ROW: Record<string, [string, string]> = {
  * Single parameter $1 = the FOREIGN tenant id, applied under the caller's
  * own GUC. */
 const MISMATCHED_INSERT: Record<string, string> = {
+  // PHASE-059 (W-153, dated 2026-12-09 — same increment as the registry
+  // widening): the mismatched-tenant attack rows (the 5900000N-3000 id
+  // block; the quotas row attacks the strict tenant unique's OWN GUC
+  // window by carrying a fresh id — the RLS mismatch is the 42501).
+  tenant_backup_jobs: `INSERT INTO tenant_backup_jobs
+     (id, tenant_id, job_no, kind, status)
+     VALUES ('59000001-3000-4000-8000-000000000003', $1, 'BK-2026-000003',
+             'FULL', 'QUEUED')`,
+  tenant_export_jobs: `INSERT INTO tenant_export_jobs
+     (id, tenant_id, job_no, format, status)
+     VALUES ('59000002-3000-4000-8000-000000000003', $1, 'EXP-2026-000003',
+             'BOTH', 'QUEUED')`,
+  tenant_quotas: `INSERT INTO tenant_quotas
+     (id, tenant_id, usage_window_start)
+     VALUES ('59000003-3000-4000-8000-000000000003', $1, '2026-12-01')`,
+  archival_jobs: `INSERT INTO archival_jobs
+     (id, tenant_id, job_no, entity_class, retention_years, cutoff_date,
+      status)
+     VALUES ('59000004-3000-4000-8000-000000000003', $1, 'ARC-2026-000003',
+             'non_journal_log', 3, '2023-01-01', 'QUEUED')`,
+  finops_cost_records: `INSERT INTO finops_cost_records
+     (id, tenant_id, billing_period, service, cost_amount, source)
+     VALUES ('59000005-3000-4000-8000-000000000003', $1, '2026-12',
+             'storage', 9.0000, 'iso-csv-attack')`,
   // PHASE-058 (W-133, dated 2026-12-08 — same increment as the registry
   // widening): the composite FK refs point at TENANT B's own fixtures so
   // the FKs resolve and the RLS mismatch is the actual 42501 failure.
@@ -7719,7 +7856,10 @@ describe("registry completeness (negative proof — new tenant table must regist
         WHERE c.table_schema = 'public' AND c.column_name = 'tenant_id'
           AND t.table_type = 'BASE TABLE'`,
     );
-    const inDb = tables.rows.map((row) => row.table_name).sort();
+    const inDb = tables.rows
+      .filter((row) => !PLATFORM_VARIANT_TABLES.has(row.table_name))
+      .map((row) => row.table_name)
+      .sort();
     await su.end();
     expect(inDb).toEqual([...TENANT_TABLE_NAMES].sort());
   });
@@ -7734,6 +7874,214 @@ describe("registry completeness (negative proof — new tenant table must regist
     for (const name of TENANT_TABLE_NAMES) {
       expect(names.has(name)).toBe(true);
     }
+  });
+
+});
+
+describe("PHASE-059 platform-variant trust tables (the documented platform-scoped model)", () => {
+  beforeAll(async () => {
+    ensureTestDb();
+    const su = await superuserClient();
+    // The platform-scope seeds: the five trust tables' probe rows (the
+    // 59000011+ id block — never the tenant fixtures' block).
+    await su.query(
+      `INSERT INTO support_tickets
+         (id, ticket_no, requester_email, requester_name, subject)
+       VALUES
+         ('59000011-0000-4000-8000-000000000009', 'TCK-2026-000901',
+          'ops@iso.test', 'Platform Probe', 'The platform-scope probe ticket'),
+         ('59000011-0000-4000-8000-00000000000A', 'TCK-2026-000902',
+          'ops-a@iso.test', 'Tenant-Linked Probe', 'The tenant-context probe')
+       ON CONFLICT (id) DO NOTHING`,
+    );
+    // The tenant-context probe links TENANT A (the optional-context axis).
+    await su.query(
+      `UPDATE support_tickets SET tenant_id = $1
+        WHERE id = '59000011-0000-4000-8000-00000000000A'`,
+      [TENANT_A],
+    );
+    await su.query(
+      `INSERT INTO support_ticket_messages
+         (id, ticket_id, sender, body)
+       VALUES
+         ('59000012-0000-4000-8000-000000000009',
+          '59000011-0000-4000-8000-000000000009', 'REQUESTER', 'Probe message'),
+         ('59000012-0000-4000-8000-00000000000A',
+          '59000011-0000-4000-8000-00000000000A', 'REQUESTER', 'Probe message')
+       ON CONFLICT (id) DO NOTHING`,
+    );
+    await su.query(
+      `INSERT INTO status_components
+         (id, key, name, name_ar, status, sla_target_pct, uptime_90d)
+       VALUES
+         ('59000013-0000-4000-8000-000000000009', 'iso-api', 'ISO API',
+          'واجهة الاختبار', 'OPERATIONAL', 99.90, 99.95),
+         ('59000013-0000-4000-8000-00000000000A', 'iso-internal', 'ISO Internal',
+          'داخلي', 'OPERATIONAL', NULL, NULL)
+       ON CONFLICT (id) DO NOTHING`,
+    );
+    // The internal component stays dark publicly (the visibility choice).
+    await su.query(
+      `UPDATE status_components SET show_publicly = false
+        WHERE id = '59000013-0000-4000-8000-00000000000A'`,
+    );
+    await su.query(
+      `INSERT INTO status_incidents
+         (id, incident_no, component_id, severity, status, title, started_at,
+          resolved_at, show_publicly)
+       VALUES
+         ('59000014-0000-4000-8000-000000000009', 'INC-2026-000901',
+          '59000013-0000-4000-8000-000000000009', 'MINOR', 'RESOLVED',
+          'The resolved probe incident', '2026-12-01T00:00:00Z',
+          '2026-12-03T00:00:00Z', true),
+         ('59000014-0000-4000-8000-00000000000A', 'INC-2026-000902',
+          '59000013-0000-4000-8000-00000000000A', 'MINOR', 'INVESTIGATING',
+          'The dark probe incident', '2026-12-02T00:00:00Z', NULL, false)
+       ON CONFLICT (id) DO NOTHING`,
+    );
+    await su.query(
+      `INSERT INTO kb_articles
+         (id, slug, title, title_ar, body, body_ar, status, published_at)
+       VALUES
+         ('59000015-0000-4000-8000-000000000009', 'iso-probe-article',
+          'ISO Probe Article', 'مقالة اختبار العزل',
+          'The isolation probe body (EN).', 'موضوع اختبار العزل (AR).',
+          'PUBLISHED', '2026-12-01T00:00:00Z')
+       ON CONFLICT (id) DO NOTHING`,
+    );
+    await su.end();
+  });
+
+  it("P-T1 no GUC: every trust table reads 0 rows as erp_app (fail-closed)", async () => {
+    const app = await appClient();
+    for (const table of [
+      "support_tickets",
+      "support_ticket_messages",
+      "status_components",
+      "status_incidents",
+      "kb_articles",
+    ]) {
+      const rows = await app.query<{ n: number }>(
+        `SELECT count(*)::int AS n FROM ${table}`,
+      );
+      expect(rows.rows[0]?.n, `${table} must read 0 rows without any GUC`).toBe(0);
+    }
+    await app.end();
+  });
+
+  it("P-T2 the TENANT GUC never opens the trust tables (support_tickets' optional tenant CONTEXT is not tenant-owned data)", async () => {
+    const app = await appClient();
+    await app.query("BEGIN");
+    await app.query(`SELECT set_config('erp.tenant_id', $1, true)`, [TENANT_A]);
+    for (const table of [
+      "support_tickets",
+      "support_ticket_messages",
+      "status_components",
+      "status_incidents",
+      "kb_articles",
+    ]) {
+      const rows = await app.query<{ n: number }>(
+        `SELECT count(*)::int AS n FROM ${table}`,
+      );
+      expect(
+        rows.rows[0]?.n,
+        `${table} must read 0 rows under the TENANT GUC — the platform GUC is the only axis`,
+      ).toBe(0);
+    }
+    // The tenant-A-LINKED ticket row specifically: the optional-context axis
+    // never widens the tenant plane (the cross-tenant/internal-data leak the
+    // phase doc §6 #6 forbids).
+    const linked = await app.query<{ n: number }>(
+      `SELECT count(*)::int AS n FROM support_tickets WHERE tenant_id = $1`,
+      [TENANT_A],
+    );
+    expect(linked.rows[0]?.n).toBe(0);
+    await app.query("ROLLBACK");
+    await app.end();
+  });
+
+  it("P-T3 the PLATFORM GUC opens the trust tables (the console's own axis)", async () => {
+    const app = await appClient();
+    await app.query("BEGIN");
+    await app.query(`SELECT set_config('erp.platform_scope', 'on', true)`);
+    const tickets = await app.query<{ n: number }>(
+      `SELECT count(*)::int AS n FROM support_tickets`,
+    );
+    expect(tickets.rows[0]?.n).toBe(2);
+    const components = await app.query<{ n: number }>(
+      `SELECT count(*)::int AS n FROM status_components`,
+    );
+    expect(components.rows[0]?.n).toBe(2);
+    const kb = await app.query<{ n: number }>(
+      `SELECT count(*)::int AS n FROM kb_articles`,
+    );
+    expect(kb.rows[0]?.n).toBe(1);
+    await app.query("ROLLBACK");
+    await app.end();
+  });
+
+  it("P-T4 the platform GUC cannot WRITE tenant-scoped rows (the P3 floor mirrored on the ops registers)", async () => {
+    const app = await appClient();
+    await app.query("BEGIN");
+    await app.query(`SELECT set_config('erp.platform_scope', 'on', true)`);
+    // finops_cost_records: a tenant-owned row is invisible + unwritable
+    // under the platform GUC alone (the tenant axis demands the tenant GUC;
+    // the NULL-tenant platform-shared line is the platform's own write).
+    await expect(
+      app.query(
+        `INSERT INTO finops_cost_records
+           (id, tenant_id, billing_period, service, cost_amount, source)
+         VALUES ('59000016-3000-4000-8000-000000000009', $1, '2026-12',
+                 'probe-write', 1.0000, 'platform-probe')`,
+        [TENANT_A],
+      ),
+    ).rejects.toMatchObject({ code: "42501" });
+    await app.query("ROLLBACK");
+    await app.end();
+  });
+
+  it("P-T5 the finops platform-shared lines (NULL tenant) stay behind the platform GUC only", async () => {
+    const su = await superuserClient();
+    await su.query(
+      `INSERT INTO finops_cost_records
+         (id, tenant_id, billing_period, service, cost_amount, source)
+       VALUES
+         ('59000017-0000-4000-8000-000000000009', NULL, '2026-12',
+          'shared-plane', 500.0000, 'iso-csv')
+       ON CONFLICT (id) DO NOTHING`,
+    );
+    // The natural key dedupes the re-ingest (NULLS NOT DISTINCT): the SAME
+    // (source, period, service, NULL tenant, NULL module) with a different
+    // id must be REFUSED (the unique violation is the idempotence's own
+    // proof — the second statement throws and never lands).
+    const reingest = await su
+      .query(
+        `INSERT INTO finops_cost_records
+           (id, tenant_id, billing_period, service, cost_amount, source)
+         VALUES
+           ('59000017-3000-4000-8000-000000000009', NULL, '2026-12',
+            'shared-plane', 500.0000, 'iso-csv')`,
+      )
+      .then(() => "inserted")
+      .catch(() => "refused");
+    expect(reingest).toBe("refused");
+    const rows = await su.query<{ n: number }>(
+      `SELECT count(*)::int AS n FROM finops_cost_records
+        WHERE source = 'iso-csv' AND service = 'shared-plane' AND tenant_id IS NULL`,
+    );
+    expect(rows.rows[0]?.n).toBe(1);
+    await su.end();
+    // The tenant GUC never sees the shared lines (the audit-ledger
+    // platform-rows law).
+    const app = await appClient();
+    await app.query("BEGIN");
+    await app.query(`SELECT set_config('erp.tenant_id', $1, true)`, [TENANT_A]);
+    const tenantRows = await app.query<{ n: number }>(
+      `SELECT count(*)::int AS n FROM finops_cost_records WHERE tenant_id IS NULL`,
+    );
+    expect(tenantRows.rows[0]?.n).toBe(0);
+    await app.query("ROLLBACK");
+    await app.end();
   });
 });
 

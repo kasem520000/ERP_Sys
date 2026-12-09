@@ -1179,6 +1179,34 @@ export const MIGRATIONS: readonly string[] = [
   // the category (the once-per-event dedupe axes obligation +
   // next-due-date). The chain 190 → 191; ZERO table delta (an ALTER).
   "0191_governance_notification_category",
+  // PHASE-059 (W-153 — T-01, dated 2026-12-09): the per-tenant
+  // backup/export registers — tenant_backup_jobs + tenant_export_jobs
+  // (H-19/TB-32's substrates: the snapshot export register with the
+  // recorded drill timings + the portability bundle register with the
+  // versioned schema manifest). The chain 191 → 192; catalog
+  // 437 → 439.
+  "0192_platform_tenant_backup",
+  // PHASE-059 (W-153 — T-01, dated 2026-12-09): the public trust
+  // surfaces — support_tickets + support_ticket_messages +
+  // status_components + status_incidents + kb_articles (the FIVE
+  // platform-scoped registers: the platform GUC the only RLS axis, the
+  // public reads ride the definer projections at the service waves).
+  // The chain 192 → 193; catalog 439 → 444.
+  "0193_platform_trust",
+  // PHASE-059 (W-153 — T-01, dated 2026-12-09): the platform ops
+  // registers — tenant_quotas + archival_jobs + finops_cost_records
+  // (the four-axis quota register with the BLOCK|WARN policy, the
+  // cold-storage policy register with the restore path, the FinOps
+  // ingestion with the idempotent natural key NULLS NOT DISTINCT).
+  // The chain 193 → 194; catalog 444 → 447.
+  "0194_platform_ops",
+  // PHASE-059 (W-153 — T-01, dated 2026-12-09): the data-only grants
+  // block — the TEN platform.* permission keys 431 → 441 (the 0060
+  // law: platform_admin ONLY, never tenant-assignable) + the ONE
+  // feature flag platform.ops_console on business+enterprise at the
+  // declared neutral zero. The chain 194 → 195; catalog 447 (ZERO
+  // table delta).
+  "0195_platform_ops_grants",
 ];
 
 /**

@@ -833,6 +833,20 @@ export const TENANT_TABLES_REGISTRY: readonly RegisteredTenantTable[] = [
   { table: "signing_authority_rules", deleteGranted: true },
   { table: "board_resolutions" },
   { table: "contract_obligations", deleteGranted: true },
+  // PHASE-059 (W-153 — migration 0192/0194, the same-increment law): the
+  // per-tenant backup/export registers (evidence rows — UPDATE to
+  // progress, never DELETE: the job row IS the audit) · the quota
+  // register (ONE row per tenant, the operating contract — never
+  // DELETE) · the archival register (evidence rows, never DELETE) ·
+  // the FinOps records (append-only cost evidence — INSERT + SELECT
+  // only, corrections arrive as new lines; the NULL-tenant
+  // platform-shared lines stay behind the platform GUC exactly like
+  // the audit ledger's platform rows).
+  { table: "tenant_backup_jobs" },
+  { table: "tenant_export_jobs" },
+  { table: "tenant_quotas" },
+  { table: "archival_jobs" },
+  { table: "finops_cost_records" },
 ];
 
 export const TENANT_TABLE_NAMES: readonly string[] = TENANT_TABLES_REGISTRY.map(

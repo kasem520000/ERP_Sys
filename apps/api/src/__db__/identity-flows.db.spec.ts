@@ -889,7 +889,7 @@ describe("route × role permission checklist (acceptance 5)", () => {
     );
     await su.end();
     const platformGrants = new Set(grants.rows.map((row) => row.permission_id));
-    expect(platformGrants.size).toBe(10); // matrix §3.10: the platform key set (+PHASE-013 platform.reporting.read)
+    expect(platformGrants.size).toBe(20); // matrix §3.10 + §3.35: the platform key set (+PHASE-013 platform.reporting.read; +PHASE-059's ten ops keys — W-153, never tenant-assignable)
     for (const rule of ROUTE_PERMISSIONS) {
       if (rule.permission.startsWith("platform.")) {
         expect(platformGrants.has(rule.permission), `platform_admin → ${rule.permission}`).toBe(

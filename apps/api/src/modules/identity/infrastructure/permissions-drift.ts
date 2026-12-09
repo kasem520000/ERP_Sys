@@ -291,6 +291,11 @@ const PERMISSION_SEED_MIGRATIONS: readonly string[] = [
   // 0187 seeds the FIFTEEN identity/governance keys (matrix §3.34;
   // 416 → 431 — the SAME-change extension, the 0152 lesson carried).
   "apps/api/migrations/0187_identity_governance_grants.sql",
+  // PHASE-059 (Blueprint v3.0 · CR-29, W-153): 0195 seeds the TEN
+  // platform.* operations keys (matrix §3.35; 431 → 441 — the SAME-change
+  // extension, the 0152 lesson carried; the 0060 law: platform_admin
+  // only, never tenant-assignable).
+  "apps/api/migrations/0195_platform_ops_grants.sql",
 ];
 
 export async function main(): Promise<void> {

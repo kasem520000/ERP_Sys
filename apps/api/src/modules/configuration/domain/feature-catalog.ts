@@ -255,6 +255,14 @@ export const FEATURE_DEPS: Readonly<Record<string, readonly string[]>> = Object.
   // a feature edge here (the channel-declaration law's own class).
   "identity.enterprise_sso": [],
   "governance.suite": [],
+  // PHASE-059 (CR-29, W-153): the ops console extensions (the backup/
+  // export/quota/jobs/sandbox/finops/archival management surfaces) ride
+  // the platform's own users-roles + notifications substrate — never a
+  // feature edge here; the public trust surfaces (status/support/kb)
+  // are UNGATED public routes, and the sandbox behavior is the 0060
+  // tenant-kind plane (never a feature key — the phase doc §4's own
+  // letter).
+  "platform.ops_console": [],
   // reporting
   "reporting.engine": ["accounting.general_ledger"],
   "reporting.financial_statements": ["reporting.engine"],

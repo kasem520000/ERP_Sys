@@ -14947,3 +14947,277 @@ export const contractObligations = pgTable(
     index("ix_contract_obligations_tenant_due").on(table.tenantId, table.nextDueAt),
   ],
 );
+
+/**
+ * PHASE-059 (CR-29 — Platform Operations & Trust; migrations
+ * 0192–0194, W-153): the per-tenant backup/export registers
+ * (tenant_backup_jobs, tenant_export_jobs — 0192), the public trust
+ * surfaces (support_tickets, support_ticket_messages, status_components,
+ * status_incidents, kb_articles — 0193; PLATFORM-SCOPED: no tenant_id,
+ * the platform GUC the only RLS axis, the public reads ride the definer
+ * projections at the service waves), and the platform ops registers
+ * (tenant_quotas, archival_jobs, finops_cost_records — 0194; the finops
+ * tenant axis NULL-bearing for the platform-shared lines — the audit
+ * ledger's own shape). Every constraint/index name mirrors the SQL 1:1
+ * (the migration-Drizzle parity law); the composite tenant FKs
+ * reference the parents' own (id, tenant_id) uniques.
+ */
+export const tenantBackupJobs = pgTable(
+  "tenant_backup_jobs",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    jobNo: text("job_no").notNull(),
+    kind: text("kind").notNull().default("FULL"),
+    scopeClasses: text("scope_classes").array().notNull().default([]),
+    status: text("status").notNull().default("QUEUED"),
+    isDrill: boolean("is_drill").notNull().default(false),
+    artifactUri: text("artifact_uri"),
+    artifactBytes: bigint("artifact_bytes", { mode: "number" }),
+    checksumSha256: char("checksum_sha256", { length: 64 }),
+    rowCount: integer("row_count"),
+    durationMs: integer("duration_ms"),
+    phaseTimings: jsonb("phase_timings").notNull().default({}),
+    driftRowCount: integer("drift_row_count"),
+    driftChecksum: char("drift_checksum", { length: 64 }),
+    startedAt: timestamp("started_at", { withTimezone: true, mode: "string" }),
+    completedAt: timestamp("completed_at", { withTimezone: true, mode: "string" }),
+    error: text("error"),
+  },
+  (table) => [
+    uniqueIndex("uq_tenant_backup_jobs_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_tenant_backup_jobs_tenant_no").on(table.tenantId, table.jobNo),
+    index("ix_tenant_backup_jobs_tenant_status").on(table.tenantId, table.status),
+    index("ix_tenant_backup_jobs_tenant_drill").on(table.tenantId, table.isDrill, table.completedAt),
+  ],
+);
+
+export const tenantExportJobs = pgTable(
+  "tenant_export_jobs",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    jobNo: text("job_no").notNull(),
+    format: text("format").notNull().default("BOTH"),
+    schemaManifestVersion: integer("schema_manifest_version").notNull().default(1),
+    status: text("status").notNull().default("QUEUED"),
+    entityCounts: jsonb("entity_counts").notNull().default({}),
+    artifactUri: text("artifact_uri"),
+    artifactBytes: bigint("artifact_bytes", { mode: "number" }),
+    checksumSha256: char("checksum_sha256", { length: 64 }),
+    durationMs: integer("duration_ms"),
+    startedAt: timestamp("started_at", { withTimezone: true, mode: "string" }),
+    completedAt: timestamp("completed_at", { withTimezone: true, mode: "string" }),
+    error: text("error"),
+  },
+  (table) => [
+    uniqueIndex("uq_tenant_export_jobs_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_tenant_export_jobs_tenant_no").on(table.tenantId, table.jobNo),
+    index("ix_tenant_export_jobs_tenant_status").on(table.tenantId, table.status),
+  ],
+);
+
+export const supportTickets = pgTable(
+  "support_tickets",
+  {
+    ...standardColumns,
+    ticketNo: text("ticket_no").notNull(),
+    requesterEmail: text("requester_email").notNull(),
+    requesterName: text("requester_name").notNull(),
+    tenantId: uuid("tenant_id"),
+    category: text("category").notNull().default("OTHER"),
+    priority: text("priority").notNull().default("NORMAL"),
+    status: text("status").notNull().default("NEW"),
+    subject: text("subject").notNull(),
+    assignedTo: uuid("assigned_to"),
+    submittedIp: text("submitted_ip"),
+    challengeVerdict: text("challenge_verdict").notNull().default("PASSED"),
+    locale: text("locale").notNull().default("ar"),
+    firstResponseAt: timestamp("first_response_at", { withTimezone: true, mode: "string" }),
+    lastReplyAt: timestamp("last_reply_at", { withTimezone: true, mode: "string" }),
+    resolvedAt: timestamp("resolved_at", { withTimezone: true, mode: "string" }),
+    closedAt: timestamp("closed_at", { withTimezone: true, mode: "string" }),
+  },
+  (table) => [
+    uniqueIndex("uq_support_tickets_no").on(table.ticketNo),
+    index("ix_support_tickets_status_created").on(table.status, table.createdAt),
+    index("ix_support_tickets_requester").on(table.requesterEmail, table.createdAt),
+    index("ix_support_tickets_assigned").on(table.assignedTo, table.status),
+  ],
+);
+
+export const supportTicketMessages = pgTable(
+  "support_ticket_messages",
+  {
+    id: uuid("id").primaryKey(),
+    createdAt: timestamp("created_at", { withTimezone: true, mode: "string" })
+      .notNull()
+      .defaultNow(),
+    ticketId: uuid("ticket_id").notNull(),
+    sender: text("sender").notNull(),
+    platformUserId: uuid("platform_user_id"),
+    body: text("body").notNull(),
+    attachments: jsonb("attachments").notNull().default([]),
+    viaEmail: boolean("via_email").notNull().default(false),
+    senderIp: text("sender_ip"),
+    userAgent: text("user_agent"),
+  },
+  (table) => [
+    index("ix_support_ticket_messages_ticket").on(table.ticketId, table.createdAt),
+  ],
+);
+
+export const statusComponents = pgTable(
+  "status_components",
+  {
+    ...standardColumns,
+    key: text("key").notNull(),
+    name: text("name").notNull(),
+    nameAr: text("name_ar").notNull(),
+    description: text("description"),
+    descriptionAr: text("description_ar"),
+    status: text("status").notNull().default("OPERATIONAL"),
+    slaTargetPct: numeric("sla_target_pct", { precision: 5, scale: 2 }),
+    uptime90d: numeric("uptime_90d", { precision: 5, scale: 2 }),
+    showPublicly: boolean("show_publicly").notNull().default(true),
+    sortOrder: integer("sort_order").notNull().default(0),
+  },
+  (table) => [
+    uniqueIndex("uq_status_components_key").on(table.key),
+    index("ix_status_components_public_order").on(table.showPublicly, table.sortOrder),
+  ],
+);
+
+export const statusIncidents = pgTable(
+  "status_incidents",
+  {
+    ...standardColumns,
+    incidentNo: text("incident_no").notNull(),
+    componentId: uuid("component_id").notNull(),
+    severity: text("severity").notNull().default("MINOR"),
+    status: text("status").notNull().default("INVESTIGATING"),
+    title: text("title").notNull(),
+    titleAr: text("title_ar"),
+    impact: text("impact"),
+    impactAr: text("impact_ar"),
+    resolutionNote: text("resolution_note"),
+    resolutionNoteAr: text("resolution_note_ar"),
+    updates: jsonb("updates").notNull().default([]),
+    startedAt: timestamp("started_at", { withTimezone: true, mode: "string" }).notNull(),
+    resolvedAt: timestamp("resolved_at", { withTimezone: true, mode: "string" }),
+    showPublicly: boolean("show_publicly").notNull().default(true),
+  },
+  (table) => [
+    uniqueIndex("uq_status_incidents_no").on(table.incidentNo),
+    index("ix_status_incidents_public_feed").on(table.showPublicly, table.startedAt),
+    index("ix_status_incidents_component").on(table.componentId, table.startedAt),
+  ],
+);
+
+export const kbArticles = pgTable(
+  "kb_articles",
+  {
+    ...standardColumns,
+    slug: text("slug").notNull(),
+    title: text("title").notNull(),
+    titleAr: text("title_ar").notNull(),
+    body: text("body").notNull(),
+    bodyAr: text("body_ar").notNull(),
+    category: text("category").notNull().default("GENERAL"),
+    tags: text("tags").array().notNull().default([]),
+    status: text("status").notNull().default("DRAFT"),
+    authorId: uuid("author_id"),
+    publishedAt: timestamp("published_at", { withTimezone: true, mode: "string" }),
+    archivedAt: timestamp("archived_at", { withTimezone: true, mode: "string" }),
+    helpfulCount: integer("helpful_count").notNull().default(0),
+    viewCount: integer("view_count").notNull().default(0),
+  },
+  (table) => [
+    uniqueIndex("uq_kb_articles_slug").on(table.slug),
+    index("ix_kb_articles_public_feed").on(table.status, table.category),
+  ],
+);
+
+export const tenantQuotas = pgTable(
+  "tenant_quotas",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    storageBytesLimit: bigint("storage_bytes_limit", { mode: "number" }).notNull().default(5368709120),
+    storageBytesUsed: bigint("storage_bytes_used", { mode: "number" }).notNull().default(0),
+    documentCountLimit: integer("document_count_limit").notNull().default(50000),
+    documentCountUsed: integer("document_count_used").notNull().default(0),
+    apiCallsMonthlyLimit: integer("api_calls_monthly_limit").notNull().default(50000),
+    apiCallsMonthlyUsed: integer("api_calls_monthly_used").notNull().default(0),
+    reportRunsMonthlyLimit: integer("report_runs_monthly_limit").notNull().default(500),
+    reportRunsMonthlyUsed: integer("report_runs_monthly_used").notNull().default(0),
+    storageEnabled: boolean("storage_enabled").notNull().default(true),
+    documentsEnabled: boolean("documents_enabled").notNull().default(true),
+    apiCallsEnabled: boolean("api_calls_enabled").notNull().default(true),
+    reportRunsEnabled: boolean("report_runs_enabled").notNull().default(true),
+    warningThresholdPct: integer("warning_threshold_pct").notNull().default(80),
+    overagePolicy: text("overage_policy").notNull().default("BLOCK"),
+    usageWindowStart: date("usage_window_start").notNull(),
+    lastWarningAt: timestamp("last_warning_at", { withTimezone: true, mode: "string" }),
+    lastSweepAt: timestamp("last_sweep_at", { withTimezone: true, mode: "string" }),
+  },
+  (table) => [
+    uniqueIndex("uq_tenant_quotas_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_tenant_quotas_tenant").on(table.tenantId),
+    index("ix_tenant_quotas_window").on(table.usageWindowStart),
+  ],
+);
+
+export const archivalJobs = pgTable(
+  "archival_jobs",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    jobNo: text("job_no").notNull(),
+    entityClass: text("entity_class").notNull(),
+    retentionYears: integer("retention_years").notNull(),
+    cutoffDate: date("cutoff_date").notNull(),
+    status: text("status").notNull().default("QUEUED"),
+    rowsArchived: integer("rows_archived"),
+    artifactUri: text("artifact_uri"),
+    checksumSha256: char("checksum_sha256", { length: 64 }),
+    restoreNote: text("restore_note"),
+    startedAt: timestamp("started_at", { withTimezone: true, mode: "string" }),
+    completedAt: timestamp("completed_at", { withTimezone: true, mode: "string" }),
+    error: text("error"),
+  },
+  (table) => [
+    uniqueIndex("uq_archival_jobs_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_archival_jobs_tenant_no").on(table.tenantId, table.jobNo),
+    index("ix_archival_jobs_tenant_status").on(table.tenantId, table.status),
+    index("ix_archival_jobs_tenant_class").on(table.tenantId, table.entityClass, table.cutoffDate),
+  ],
+);
+
+export const finopsCostRecords = pgTable(
+  "finops_cost_records",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id"),
+    billingPeriod: char("billing_period", { length: 7 }).notNull(),
+    service: text("service").notNull(),
+    module: text("module"),
+    costAmount: numeric("cost_amount", { precision: 18, scale: 4 }).notNull(),
+    currency: char("currency", { length: 3 }).notNull().default("SAR"),
+    source: text("source").notNull(),
+    rawLine: jsonb("raw_line"),
+    ingestedAt: timestamp("ingested_at", { withTimezone: true, mode: "string" })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [
+    index("ix_finops_records_period").on(table.billingPeriod, table.service),
+    index("ix_finops_records_tenant_period").on(table.tenantId, table.billingPeriod),
+    unique("uq_finops_ingest_natural_key")
+      .on(table.source, table.billingPeriod, table.service, table.tenantId, table.module)
+      .nullsNotDistinct(),
+  ],
+);

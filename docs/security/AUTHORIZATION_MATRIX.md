@@ -1470,6 +1470,76 @@ the callback resolves the tenant + configuration BEFORE any session exists).
 > respectively (REPORT_CATALOG's PHASE-058 rows, registry 148 → 150 — the §12
 > module-register reuse rule).
 
+### §3.35 `platform` — Platform Operations & Trust (PHASE-059; catalog 431 → 441 at W-153)
+
+The Platform Operations & Trust phase (CR-29, the W-152 master plan): the per-tenant
+backup/restore plane (the snapshot jobs + the recorded drills with the end-to-end
+timings — H-19's honest closure), the full-data export bundles (the portability register
+with the versioned schema manifest — TB-32), the tenant quotas (the four canon axes
+with the warning thresholds and the BLOCK | WARN overage policy — never silent
+degradation), the background-jobs console over pg-boss (the queue list, the audited
+retries, the dead-letter inspection), the support ticket workspace (the agent side of
+the public portal), the public status operations (the components + the incidents feed +
+the SLA publication), the public knowledge base authoring (the bilingual pair law), the
+FinOps cost views (the billing ingestion + the per-tenant/module allocation), the
+cold-storage archival policies (with the documented restore-from-archive path), and the
+sandbox lifecycle console (the 040 provisioning plane's expiry evidence). **All TEN keys
+seed in migration `0195` §1 (the W-153 foundation wave, 2026-12-09 — the permission
+catalog extends 431 → 441; seed = mirror, zero drift from the first increment; the
+PERMISSION_SEED_MIGRATIONS list extends in the SAME change — the 0152 lesson).**
+
+**Role grants per the 0060 law (carried verbatim from W-84, the 052 W-43 precedent):
+platform.\* is NEVER tenant-assignable.** The TEN keys grant to the `platform_admin`
+ROLE TEMPLATE ONLY (tenant_id NULL — the 0005 §platform_admin law: platform staff only,
+never holds tenant roles; the identity-flows DB spec's platform-key pin extends in the
+SAME increment: the platform_admin grant count 10 → 20). The owner/accountant/viewer/
+cashier templates get NONE — a tenant user is 403 on every route these keys guard. The
+TENANT-FACING reads (the in-app system-health panel, the own-quota usage view) ride
+SESSION_ROUTES under the BR-039 derived-only pattern — never these keys. The
+entitlement/authorization divergence (the §3.33/§3.34 precedent, deliberate): the ONE
+FEATURE FLAG — `platform.ops_console` (the two-segment underscore shape, the F1 law) —
+is the ENTITLEMENT key: business + enterprise (0195 §2; STARTER gets none). The public
+trust surfaces (the status page, the support portal, the knowledge base) are UNGATED
+PUBLIC ROUTES — the phase doc §4's own letter; the sandbox behavior is the 0060
+tenant-kind plane, never a feature key.
+
+| Key | Description / الوصف | Template grants | Scope | Notes |
+|---|---|---|---|---|
+| `platform.backups` | Manage the per-tenant backup + restore plane — the snapshot jobs, the recorded drills with the end-to-end timings, and the restore path (H-19) / إدارة النسخ الاحتياطي والاستعادة: المهام والتدريبات الموثقة بالتوقيتات ومسار الاستعادة | platform_admin | platform | yes (the drill rows carry the timings end-to-end — a restore without a recorded drill is a claim, not evidence; the artifact checksum byte-verifiable) |
+| `platform.exports` | Manage the full-data export bundles — the portability register with the versioned schema manifest and the reconstruction drills (TB-32) / إدارة حزم التصدير الكامل: قابلية النقل مع قائمة المخطط وأدلة إعادة البناء | platform_admin | platform | yes (the reconstruction drill provisions a fresh tenant from the bundle — the honest proof; the entity counts reconcile against the manifest) |
+| `platform.quotas` | Manage the tenant quotas — the four axes (storage/documents/API calls/report runs), the warning thresholds, and the BLOCK \| WARN overage policy / إدارة حصص المستأجرين: المحاور الأربعة وعتبات التحذير وسياسة التجاوز | platform_admin | platform | yes (a hard limit never cuts a paying tenant silently: the warnings fire at the thresholds, the BLOCK errors are clear, the WARN policy records the overage) |
+| `platform.jobs` | Operate the background-jobs console — the pg-boss queue list, the retries, and the dead-letter inspection / تشغيل لوحة الوظائف الخلفية: الطوابير وإعادة المحاولة وفحص الرسائل الميتة | platform_admin | platform | yes (every retry/requeue action audited; the boss schema reads are the queue's own tables — the engine itself is never modified) |
+| `platform.support` | Operate the support ticket workspace — the queue, the threading, the assignment, and the moderation / تشغيل مساحة تذاكر الدعم: الطابور والمحادثات والإسناد | platform_admin | platform | yes (a human marks SPAM — never an auto-drop; the message ledger is append-only evidence) |
+| `platform.status` | Operate the public status surfaces — the components, the incidents feed, and the SLA publication / تشغيل صفحات الحالة العامة: المكونات وتغذية الحوادث ونشر اتفاقية الخدمة | platform_admin | platform | yes (the measured uptime is recorded evidence, never a promise; the internal-incident visibility choice is disclosed — publication is an act, not a default) |
+| `platform.kb` | Author and moderate the public knowledge base — the bilingual pair law and the DRAFT → PUBLISHED ladder / تأليف وإدارة قاعدة المعرفة العامة الثنائية | platform_admin | platform | yes (PUBLISHED requires the full AR/EN pair — a public article is fully bilingual, the Arabic-first floor) |
+| `platform.finops` | View the FinOps cost surfaces — the billing ingestion and the per-tenant/module allocation views / عرض أسطح تكاليف التشغيل: الاستيعاب وآراء التوزيع | platform_admin | platform | yes (the raw billing export line preserved verbatim; the ingestion idempotent by the natural key; the allocation formula documented) |
+| `platform.archival` | Manage the cold-storage archival policies — the per-class registers and the restore-from-archive path / إدارة سياسات الأرشفة الباردة مع مسار الاستعادة | platform_admin | platform | yes (the archival NEVER deletes journal-bearing rows — the INV-042 discipline carried; the cold archive is an additional copy for the dormant classes) |
+| `platform.sandboxes` | Operate the sandbox lifecycle console — the provisioning (the 040 plane) and the auto-expiry evidence / تشغيل لوحة دورة حياة الصناديق المعزولة وأدلة الانتهاء التلقائي | platform_admin | platform | yes (the auto-expiry sweep suspends through the lifecycle service's own rule-6 semantics — never a second suspend path; the demo-seed cleanup rides the offboarding substrate's documented path) |
+
+**Guarded routes** (ROUTE_PERMISSIONS — the keys-seed-first discipline, the §3.34
+precedent): the `/api/v1/platform/{backups,exports,quotas,jobs,sandboxes,finops,archival}/*`
+session-plane families land with the W-154…W-161/W-167 service waves, each route on the
+exact keys above; the `/api/v1/platform/support/*` + `/api/v1/platform/status/*` +
+`/api/v1/platform/kb/*` console families land with the W-162/W-163 service waves. The
+PUBLIC trust reads (the status feed, the KB articles, the ticket submission + threading
+reads) ride PUBLIC_ROUTES through the SECURITY DEFINER projections (the 0188 precedent —
+each projection its own dated in-flight slot WITH its service wave) with rate limiting +
+the in-house challenge on submission. The tenant-facing health panel + the own-quota
+reads ride SESSION_ROUTES (the BR-039 derived-only pattern — every tenant member reads
+their own aggregate; NO permission key, NO platform leak).
+
+> **[Dated 2026-12-09 (PHASE-059 W-153 — T-01, the foundation wave; the owner's launch
+> dispatch): the ten keys seeded; ROUTE_PERMISSIONS stays 1,562 = 1,562.]** Migration
+> 0195 §1 seeds the catalog 431 → 441 with ZERO route rows added — the keys land first
+> and the `/api/v1/platform/*` families bind them as the W-154…W-167 service waves ship
+> (every future route-row addition carries its own dated note here, the 1,562 ledger
+> discipline). The ONE FEATURE FLAG (the ENTITLEMENT plane) grants business + enterprise
+> per 0195 §2 — starter at the DECLARED NEUTRAL ZERO — with the template-composable
+> letter recorded (NO manifest enablement this wave) and the closed-catalog registration
+> riding the SAME increment at feature-catalog.ts (the W-73/W-97 honest-catch lesson).
+> The identity-flows platform-key pin extends in the same increment (the platform_admin
+> template's grant count 10 → 20, the 0060 law's own proof site).
+
 ## 4. Segregation of duties & approval limits
 
 1. **Creator ≠ approver** for every approval-separated action, unless the tenant enables
