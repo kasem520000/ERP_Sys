@@ -276,6 +276,8 @@ import { treasuryGuaranteesRegisterContract } from "./treasury-depth/guarantees-
 import { treasuryNettingStatementContract } from "./treasury-depth/netting-statement.contract";
 import { analyticsScheduleDeliveriesContract } from "./analytics/schedule-deliveries.contract";
 import { analyticsKpiSnapshotHistoryContract } from "./analytics/kpi-snapshot-history.contract";
+import { governanceDsrRegisterContract } from "./governance/dsr-register.contract";
+import { governanceFraudCaseSummaryContract } from "./governance/fraud-case-summary.contract";
 
 export const REPORT_CONTRACTS: readonly ReportContract[] = Object.freeze([
   // §1 financial statements
@@ -556,6 +558,13 @@ export const REPORT_CONTRACTS: readonly ReportContract[] = Object.freeze([
   // computation.
   analyticsScheduleDeliveriesContract,
   analyticsKpiSnapshotHistoryContract,
+  // PHASE-058 (W-148 — T-15, D-22, dated 2026-12-09): the governance pair
+  // (REPORT_CATALOG's PHASE-058 rows; registry 148 → 150 — ALL PIN SITES
+  // TOGETHER, the W-128 pattern): the DSR register export with the SLA
+  // aging + the fraud case queue summary — the registers' own reads,
+  // zero parallel computation (the evidence payloads never selected).
+  governanceDsrRegisterContract,
+  governanceFraudCaseSummaryContract,
   // PHASE-053 (W-64 — T-15, dated 2026-12-04): the accounting-depth +
   // treasury-depth sets (REPORT_CATALOG's PHASE-053 rows; registry
   // 128 → 136 — ALL PIN SITES TOGETHER, the D-15 pattern): every figure

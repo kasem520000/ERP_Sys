@@ -52,6 +52,7 @@ import { WorkflowReportQueriesService } from "./workflow/workflow-queries";
 import { ApiPlatformReportQueriesService } from "./api_platform/api-platform-queries";
 import { PaymentsIntegrationsReportQueriesService } from "./payments_integrations/payments-integrations-queries";
 import { AnalyticsReportQueriesService } from "./analytics/analytics-queries";
+import { GovernanceReportQueriesService } from "./governance/governance-queries";
 import { SegmentStatementsService } from "../../accounting/application/segment-statements.service";
 import { ForecastService } from "../../treasury/application/forecast-service";
 import { CashPositionService } from "../../treasury/application/position-service";
@@ -211,6 +212,14 @@ export interface ReportingServices {
    * stateless reader over the ambient tenant transaction, zero parallel
    * computation; the registers' own rows verbatim, the DATA-SLOT law). */
   analyticsQueries: AnalyticsReportQueriesService;
+  /** PHASE-058 (W-148 — T-15, D-22, dated 2026-12-09) · the governance query
+   * surface — the two W-148 report contracts' own reads (the DSR register
+   * export with the SLA aging band folded at the DB's own clock over
+   * data_subject_requests + the fraud case queue summary over fraud_cases ×
+   * fraud_rules — stateless reader over the ambient tenant transaction,
+   * zero parallel computation; the registers' own rows verbatim, the
+   * evidence payloads never selected — the DATA-SLOT law). */
+  governanceQueries: GovernanceReportQueriesService;
   /** PHASE-053 (W-64 — T-15, dated 2026-12-04) · the accounting-depth
    * query surface — the segment statements machinery (the W-55
    * engine the two segment contracts read VERBATIM, zero parallel
@@ -330,6 +339,10 @@ export function reportingServices(): ReportingServices {
       // — stateless, zero injected dependencies (the 052 workflow pattern
       // verbatim).
       analyticsQueries: new AnalyticsReportQueriesService(),
+      // PHASE-058 (W-148 — T-15, D-22): the governance registers' own reads
+      // — stateless, zero injected dependencies (the 052 workflow pattern
+      // verbatim).
+      governanceQueries: new GovernanceReportQueriesService(),
       // PHASE-053 (W-64 — T-15, dated 2026-12-04): the depth surfaces —
       // the same direct-construction graph the __db__ fixtures build
       // (the forecast service carries the audit; the position + segment

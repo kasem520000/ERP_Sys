@@ -1,6 +1,6 @@
 # Navigation Model
 
-> **Status:** STABLE · **Owner:** Design System Architecture · **Updated:** 2026-11-11 (PHASE-035 / PHASE-036 / PHASE-038 / PHASE-039) · 2026-11-12 (PHASE-042 — the manufacturing execution group, §1.8) · 2026-11-13 (PHASE-043 — the planning surfaces, §1.10)
+> **Status:** STABLE · **Owner:** Design System Architecture · **Updated:** 2026-11-11 (PHASE-035 / PHASE-036 / PHASE-038 / PHASE-039) · 2026-11-12 (PHASE-042 — the manufacturing execution group, §1.8) · 2026-11-13 (PHASE-043 — the planning surfaces, §1.10) · 2026-12-09 (PHASE-058 W-148 — the governance group + the settings federation trio, §1.17)
 
 How users move through the platform: the information architecture, the entitlement-driven
 navigation registry, the command menu as universal navigation, back/deep-link behavior,
@@ -26,9 +26,10 @@ Arabic is canonical; English is full parity.
 | 8 | الضرائب والامتثال / Tax & compliance | landmark | Tax provisions (الاحتياطي الضريبي), tax declarations (الإقرارات الضريبية), equity & EPS (رأس المال وربح السهم), withholding tax (ضريبة الاستقطاع), excise (الضريبة الانتقائية), stamp duty (رسوم الدمغة), tax calendar (التقويم الضريبي), audit file (ملف التدقيق), ZATCA Phase-2 (فوترة ZATCA — المرحلة الثانية), Egypt ETA | tax |
 | 9 | التقارير / Reports | bar-chart | Saved reports, all catalog reports, VAT returns, exports, consolidated statements (القوائم الموحدة) | reporting |
 | 10 | التحليلات وذكاء الأعمال / BI & Analytics | pie-chart | Report builder (منشئ التقارير), dashboards & KPI tiles (لوحات المعلومات), comparison surface (سطح المقارنة), schedules & delivery (الجدولة والتسليم), report alerts (تنبيهات التقارير) | analytics |
-| 11 | الجهات / Partners | users | Customers, suppliers, credit terms, statements, balances | partners |
-| 12 | الإعدادات / Settings | settings | Branches/warehouses, users & roles, tax codes, numbering, branding, subscription, industry template, API keys (مفاتيح الـ API), webhooks (الويب هوكس), store channels (قنوات المتاجر), carriers (شركات الشحن) | tenancy, identity, tax, api, integrations |
-| 13 | الموظفون والرواتب / HR & Payroll | users-round | Employees, salary structures, payroll runs, loans, attendance & exceptions (الحضور والغياب), leaves (الإجازات), shifts & roster (الورديات), self-service (الخدمة الذاتية) | payroll, hr |
+| 11 | الحوكمة والامتثال / Governance & compliance | gavel | Internal audit (التدقيق الداخلي), risk register (سجل المخاطر), fraud engine (محرك الاحتيال), separation of duties (مصفوفة تضارب الصلاحيات), e-signatures (التوقيعات الإلكترونية), signing authority (مصفوفة صلاحيات التوقيع), board resolutions (قرارات مجلس الإدارة), contract obligations (التزامات العقود), data subject requests (طلبات أصحاب البيانات), consent register (سجل الموافقات), retention policies (سياسات الاحتفاظ) | governance |
+| 12 | الجهات / Partners | users | Customers, suppliers, credit terms, statements, balances | partners |
+| 13 | الإعدادات / Settings | settings | Branches/warehouses, users & roles, tax codes, numbering, branding, subscription, industry template, API keys (مفاتيح الـ API), webhooks (الويب هوكس), store channels (قنوات المتاجر), carriers (شركات الشحن), SSO (الدخول الموحد SAML/OIDC), SCIM tokens (رموز SCIM), LDAP bridge (جسر LDAP) | tenancy, identity, tax, api, integrations |
+| 14 | الموظفون والرواتب / HR & Payroll | users-round | Employees, salary structures, payroll runs, loans, attendance & exceptions (الحضور والغياب), leaves (الإجازات), shifts & roster (الورديات), self-service (الخدمة الذاتية) | payroll, hr |
 
 Group visibility = entitlement AND at least one child visible (never an empty group).
 Industry templates (PHASE-015) may add template-specific items (e.g., job cards under
@@ -45,7 +46,52 @@ below it renumber accordingly. PHASE-057 (W-127, 2026-12-08) inserted the الت
 وذكاء الأعمال / BI & Analytics group at position 10 — after التقارير, because the
 analytics surfaces ride the governed datasets the reporting family feeds (the same
 producer → consumer adjacency the 042 insertion pinned); the groups below it renumber
-accordingly.
+accordingly. PHASE-058 (W-147, 2026-12-09) inserted the الحوكمة والامتثال /
+Governance & Compliance group at position 11 — after التحليلات, the same producer →
+consumer adjacency (the governance boards READ the operating modules' registers — the
+DATA-SLOT law, never re-derive them); the groups below it renumber accordingly (§1.17).
+
+### 1.17 PHASE-058 registry additions (Blueprint v3.0 — Enterprise Identity & Governance, the web plane W-147)
+
+The FOURTEENTH group + the ELEVEN governance boards + the settings federation trio
+(CR-28 + the v3.1/CR-46 extension; the 054/055/056 board conventions — the DATA-SLOT
+law: the register rows render VERBATIM, zero client-side recomputation; the
+identifiers render mono dir=ltr, never translated). Same resolution rule as every
+item — `entitlement(featureKey)` AND `permission(user, branch)`; the feature keys are
+the 0187-seeded flags `governance.suite` (the governance group) and
+`identity.enterprise_sso` (the settings trio), both template-composable,
+enterprise-first (starter at the declared neutral zero — the Stage-14 enterprise gate);
+the permissions are the 0187-seeded matrix rows (matrix §3.34 — the fifteen
+`identity.*`/`governance.*` keys). Mirrors
+`packages/contracts/src/navigation.ts` (orders 10–110 within the new `governance`
+group, inserted after analytics per the §1 table's producer → consumer adjacency;
+NAV_ITEMS 156 → 170). ⌘K + the sidebar + the mobile tabs all consume the same
+registry rows (OA-04); the FALLBACK_CRUMBS +14 (the support-sessions rule — crumbs
+only); the icon registry +10 non-directional glyphs (one-line registry review
+entries each).
+
+| id | Group | Label (AR / EN) | featureKey | permission | archetype |
+|----|-------|-----------------|------------|------------|-----------|
+| `governance.audit` | 11 الحوكمة والامتثال | التدقيق الداخلي / Internal audit | `governance.suite` | `governance.audit` | List + Search (§2) — route `/governance/audit`, order 10: THE INTERNAL-AUDIT BOARD — the ONE register (PROGRAM/ENGAGEMENT/FINDING — the kind column + the kind-aware status ladders) + the create dialog (the ordered-period pair floor) + the kind-aware ladder act |
+| `governance.risk` | 11 الحوكمة والامتثال | سجل المخاطر / Risk register | `governance.suite` | `governance.risk` | List + Search (§2) — route `/governance/risk`, order 20: THE RISK BOARD — the register (the 1..5 likelihood × impact axes render AS RECORDED — never recomputed into a client-side score) + the status ladder + the review act (the cycle stamp) |
+| `governance.fraud` | 11 الحوكمة والامتثال | محرك الاحتيال / Fraud engine | `governance.suite` | `governance.fraud` | List + Search (§2) — route `/governance/fraud`, order 30: THE FRAUD CONSOLE — the rules tab (the deterministic heuristics VERBATIM — the 064 fence · the honest last-fired stamps) + the case-queue tab (the investigation states + the disposition as the engine recorded them) + the rule create (the params-JSON floor) + the manual evaluation (the SAME server-side evaluation the scheduled sweep rides) + the case status act |
+| `governance.sod` | 11 الحوكمة والامتثال | مصفوفة تضارب الصلاحيات / Separation of duties | `governance.suite` | `governance.sod` | List + Search (§2) — route `/governance/sod`, order 40: THE SOD BOARD — the role-pair conflict matrix (beyond SELF_APPROVAL_BLOCKED — the configurable matrix) + the exception viewer (the recorded entries VERBATIM: approver · reason · expiry) + the time-boxed exception grant (a time-boxed grant, never a rule edit) |
+| `governance.signatures` | 11 الحوكمة والامتثال | التوقيعات الإلكترونية / E-signatures | `governance.suite` | `governance.signatures` | List + Search (§2) — route `/governance/signatures`, order 50: THE E-SIGNATURE BOARD — the request register (the 64-hex hash prefix · the authority record — ruleNo + outcome) + the append-only events viewer (no edit, no delete, the viewer ALONE; the hash-verification badges) + the evidence acts (viewed/sign/decline — the mutation-invalidates-visibly law named in the confirm) |
+| `governance.authority` | 11 الحوكمة والامتثال | مصفوفة صلاحيات التوقيع / Signing authority | `governance.suite` | `governance.authority` | List + Search (§2) — route `/governance/authority`, order 60: THE SIGNING-AUTHORITY BOARD — the consolidated matrix (the ceiling as the wire's numeric string · the effective window · the delegation state) + the evaluation dialog (the queryable read: PASS/REJECTED/NOT_APPLICABLE verbatim) + the time-boxed delegation set (strictly future-dated, auto-expiring) |
+| `governance.resolutions` | 11 الحوكمة والامتثال | قرارات مجلس الإدارة / Board resolutions | `governance.suite` | `governance.resolutions` | List + Search (§2) — route `/governance/resolutions`, order 70: THE BOARD-RESOLUTIONS BOARD — the register + the bilingual text viewer + the append-only amendment act + the history viewer (the COMPLETE append-only ledger) + the ladder (DRAFT → ADOPTED \| RESIDED) |
+| `governance.contracts` | 11 الحوكمة والامتثال | التزامات العقود / Contract obligations | `governance.suite` | `governance.contracts` | List + Search (§2) — route `/governance/contracts`, order 80: THE CONTRACT-OBLIGATIONS BOARD — the register (the closed due/recurrence shapes · the penalty pair as the wire's numeric strings · the honest last-alert stamps) + the create dialog (the closed-shape floor) + the status ladder act |
+| `governance.dsr` | 11 الحوكمة والامتثال | طلبات أصحاب البيانات / Data subject requests | `governance.suite` | `governance.dsr` | List + Search (§2) — route `/governance/dsr`, order 90: THE DSR BOARD — the register (the SLA clocks · the legal-hold badge) + the intake dialog + the ladder acts (verify · start · FULFILL — the ERASE branch's confirm body carries the INV-042 law verbatim: anonymization, journal-bearing records stay posted and balanced · reject/hold/hold-clear) |
+| `governance.consent` | 11 الحوكمة والامتثال | سجل الموافقات / Consent register | `governance.suite` | `governance.consent` | List + Search (§2) — route `/governance/consent`, order 100: THE CONSENT BOARD — the purpose × channel matrix + the evidenced grant (the evidence source REQUIRED — the GDPR demonstrability law) + the frozen-evidence withdrawal (withdrawn_at stamps the row, never a delete — the 041 suppression seam) |
+| `governance.retention` | 11 الحوكمة والامتثال | سياسات الاحتفاظ / Retention policies | `governance.suite` | `governance.retention` | List + Search (§2) — route `/governance/retention`, order 110: THE RETENTION BOARD — the policy register + the dry-run preview (the sweep's own honest counts VERBATIM) + the run confirm + the legal-hold pair (INV-042's supremacy wording) + the create dialog (the ANONYMIZE label names the ledger-preserving law) |
+| `settings.federation_sso` | 13 الإعدادات | تسجيل الدخول الموحد / SSO (SAML/OIDC) | `identity.enterprise_sso` | `identity.sso` | Settings — route `/settings/sso`, order 133: THE SSO CONFIGURATION BOARD — the register + the create dialog (the SAML metadata import / the OIDC discovery + client pair) + the ladder acts (the test-this-configuration button — the ladder's only DRAFT → VERIFIED driver · activate · suspend · resume; the honest terminal, this register has NO delete) |
+| `settings.federation_scim` | 13 الإعدادات | رموز SCIM / SCIM tokens | `identity.enterprise_sso` | `identity.scim` | Settings — route `/settings/scim`, order 134: THE SCIM TOKEN CONSOLE (the 055 api-keys console's class verbatim) — the hashed-at-rest register (the tokenPrefix is the ONLY display fragment) + the one-time reveal (the raw `erp_scim_` token shows EXACTLY ONCE) + the rotation pair + the revoke confirm |
+| `settings.federation_ldap` | 13 الإعدادات | جسر LDAP / LDAP bridge | `identity.enterprise_sso` | `identity.ldap` | Settings — route `/settings/ldap`, order 135: THE LDAP CONNECTOR BOARD — the profile register (the connection URI · the bind DN mono LTR · the cron · the honest sync state — lastSyncAt · OK \| FAILED, the actionable error text rides the act dialog) + the create dialog + the run-now sync (the SERVER-SIDE-ONLY law named in the confirm) |
+
+The boards render the governance module's own registers VERBATIM (the DATA-SLOT law);
+the session-center web surface + the passkey self-plane web extension ride the
+existing `/sessions` + `/mfa` screens (W-149's promotion-review scope — D-20's
+settings plane). The FALLBACK_CRUMBS entries for the fourteen routes ride the W-147
+registry additions (crumbs only, the support-sessions rule).
 
 ### 1.1 v2.0 registry additions (Blueprint v2.0)
 

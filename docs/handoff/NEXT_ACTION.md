@@ -1,75 +1,90 @@
 # Next Action
 
 > **Status:** LIVING DOCUMENT — updated at every phase completion ·
-> **Updated:** 2026-12-08 (**PHASE-057 (BI & Analytics) COMPLETE — DELIVERED
-> 2026-12-08** (W-115…W-130, every step pushed at its own commit under the
-> standing order «عند الانتهاء من أي خطوة ادفعها إلى المستودع»; the W-129
-> full local gates — the 36-part DB sweep 388 files · 5,525 GREEN + the
-> 181-chain from zero twice + the two honest catches (the api-key-lifecycle
-> matrix pin 410 → 416 + the shared-tenant fiscal-year collision, repaired
-> with window-aware reuse in both fixtures) + the tamper-flake root repair;
-> the W-130 closure — the ID_LEDGER verification (implemented G 74 ·
-> INV 41 · BR 108 — NO flips, NO reservations this phase) + the completion
-> report `docs/implementation/phases/reports/PHASE-057-COMPLETION.md` (the
-> ten criteria ALL CLOSED; the three 057 sweep candidates PROMOTED — the
-> pre-isolation mandate carries SIXTEEN) + THE TRIPLE FLIP; the archive
-> `ERP_PLATFORM_PHASE057.zip` + the tag `phase/057` at the closure's last
-> step; earlier: the PHASE-056 closure 2026-12-07 at the tag `phase/056`
-> (`6421182`))**)
+> **Updated:** 2026-12-09 (**PHASE-058 (Enterprise Identity & Governance) IN
+> FLIGHT — W-133…W-148 DELIVERED (the foundation · the SSO core · the login
+> integration · the SCIM 2.0 plane · the LDAP bridge · the passkeys + the MFA
+> ladder · the session center + the field-level audit surfaces · the DSR
+> register · the consent register · the retention policies · the internal
+> audit + risk + fraud · the SoD matrix · the e-signature law · the v3.1
+> registers · THE WEB PLANE · THE DOCS (W-148 — ADR-0020 + GOVERNANCE.md +
+> SSO_PROVISIONING.md + SECURITY.md + NAVIGATION_MODEL §1.17 + the §3.34
+> routes-ledger note + the +2 report contracts D-22 ALL PIN SITES — the
+> registry 148 → 150 · the window 57 → 58 · the governance DB spec 7/7)),
+> every step pushed at its own commit under the standing order «عند
+> الانتهاء من أي خطوة ادفعها إلى المستودع»; W-149 (T-16 — THE FULL LOCAL
+> GATES) next; earlier: the PHASE-057 closure 2026-12-08 at the tag
+> `phase/057` (`9234012f`))**
 
 ## The single next action
 
-**PHASE-058 (Enterprise Identity & Governance) — the owner's dispatch
-awaited**, each step pushed at its own commit under the owner's standing
+**PHASE-058 (Enterprise Identity & Governance) — W-149 (T-16) THE FULL
+LOCAL GATES**, each step pushed at its own commit under the owner's standing
 orders («عند الانتهاء من أي خطوة ادفعها إلى المستودع» · «تسليم لا قبول»):
 
-1. **The master-plan-first protocol** on the PHASE-057 closure head —
-   `agent-ctx/PHASE-058-MASTER-PLAN.md` (the plan-first precedent: the
-   canon task spine + the settled readings + the honest migration
-   inventory + the reservations **INV-042 ONLY** per the ID_LEDGER §2 row
-   — G-75…G-76 stay PHASE-060's, لا كتابة خارجها);
-2. **CR-28's scope**: SSO (SAML 2.0/OIDC — Azure AD/Okta/Google Workspace),
-   LDAP bridging, SCIM provisioning, WebAuthn passkeys, tenant-enforced
-   MFA policy, the GDPR/CCPA data-subject request register, consent
-   management, retention policy automation, the internal audit module
-   with the risk register, fraud-detection hooks, field-level audit trail
-   surfaces, the real SoD matrix, e-signature on documents/reports.
+1. **The pre-isolation mandate** — the SIXTEEN standing isolates run
+   standalone FIRST, before any heavy envelope; the 058 candidates (the
+   retention sweep · the LDAP sync · the fraud-eval sweep) join the mandate
+   as candidates for the closure's promotion review;
+2. **The full DB sweep** (the 36-part discipline at the extended base — the
+   chain 191 from zero, every suite, the RLS matrix A1–A10 at the extended
+   base, the INV-042 golden proof + the golden close-cycle);
+3. **The battery + the evidence envelope** under `audit-evidence/phase058-w149/`;
+4. **Then the closure pair**: W-150 (the completion report + the triple flip +
+   the ID_LEDGER flip verification — INV-042 implemented) → W-151 (the
+   archive `ERP_PLATFORM_PHASE058.zip` FLAT/COMMIT_HASH FIRST + the tag
+   `phase/058` — DELIVERY, never acceptance).
 
-The closed phase's master plan: `agent-ctx/PHASE-057-MASTER-PLAN.md`
-(W-115 — the wave ledger T-00…T-14 + the acceptance ledger + the honesty
-laws); the delivered waves: W-115…W-130 (the datasets registry · the
-foundation 0176–0179 · the builder executor · the KPI engine · the
-scheduled delivery (the F-7 closure) · the alerts · the builder board ·
-the pivot pack · the dashboards · the comparison surface · the export +
-shares · THE SAVED VIEWS + THE SCHEDULES/ALERTS BOARDS + NAV_ITEMS
-151 → 156 + the disclosed BFF-204 repair · THE REPORTS + THE DOCS (the
-registry 148 + the docs canon set) · THE FULL LOCAL GATES (the 36-part
-sweep 388 · 5,525 GREEN) · THE CLOSURE).
+The in-flight phase's master plan:
+`agent-ctx/PHASE-058-MASTER-PLAN.md` (W-132 — the wave ledger T-00…T-16 +
+the acceptance ledger + the honesty laws); the delivered waves: W-133…W-148
+(the foundation 0182–0187 + the drift 416 → 431 + the two flags + the four
+dependency declarations · the SSO core + the SAML harness + the OIDC
+discovery · the login integration + the JIT law + the two public routes ·
+the SCIM 2.0 plane + the hashed tokens · the LDAP bridge · the passkeys +
+the MFA ladder + the security-profile self plane · the session center +
+the history-drawer surfaces · the DSR register + the access export + the
+INV-042 anonymization + the SLA clocks · the consent register + the 041
+suppression hook · the retention policies + the dry-run + the legal hold
++ the golden close-cycle · the internal audit + the risk register + the
+fraud engine + the case queue · the SoD matrix + the grant-time evaluation
++ the exception path · the e-signature law + the append-only events + the
+hash verification · the v3.1 registers (the signing-authority matrix + the
+delegation + the e-signature binding + the board resolutions + the contract
+obligations + the renewal alerts) · THE WEB PLANE (the fourteen boards +
+NAV_ITEMS 156 → 170 + the FOURTEENTH nav group + ⌘K + FALLBACK_CRUMBS +
+i18n +659) · THE DOCS (ADR-0020 + GOVERNANCE.md + SSO_PROVISIONING.md +
+SECURITY.md + NAVIGATION_MODEL §1.17 + AUTHORIZATION_MATRIX §3.34's
+routes-ledger note + the REPORT_CATALOG rows + the +2 contracts D-22 ALL
+PIN SITES — the registry 148 → 150)).
 
-**Then: PHASE-058 is the next eligible phase** — the owner continues
-with «ابدأ تنفيذ المرحلة PHASE-058» — NOT production approval —
-تسليم لا قبول.
+**NOT production approval — تسليم لا قبول.**
 
-## Post-PHASE-057 context for the next author (2026-12-08)
+## Post-W-148 context for the next author (2026-12-09)
 
-- **The standing constants at the W-130 closure head**: the migration
-  chain 181 · the entity catalog 420 · the permissions drift 416 = 416 ·
-  ROUTE_PERMISSIONS 1,473 + SESSION_ROUTES 35 + PUBLIC_ROUTES 19 ·
-  NAV_ITEMS 156 (13 groups) · the report registry 148 (the window 57) ·
-  i18n 8,902 = 8,902 · the unit battery 254 files · 2,677 · the DB suite
-  388 files · 5,525 · the pre-isolation mandate carries SIXTEEN standing
-  isolates (the THIRTEEN + the three 057 promotions);
-- **The 057 discipline gates stand** (CR-36 a…g at the extended base —
+- **The standing constants at the W-148 delivery head**: the migration
+  chain 191 · the entity catalog 437 · the permissions drift 431 = 431 ·
+  ROUTE_PERMISSIONS 1,562 + SESSION_ROUTES 41 + PUBLIC_ROUTES 22 ·
+  NAV_ITEMS 170 (14 groups) · the report registry 150 (the window 58) ·
+  i18n 9,561 = 9,561 · the unit battery 107+103+27+16+6+5+2+3 files ·
+  2,754 (api 1,347 · web 567 · mobile 393 · desktop 274 · ui 43 ·
+  domain-core 38 · sync-core 36 · contracts 56) · the DB suite 395 files
+  (the governance folder TEN suites 63 GREEN incl. the W-148 reports spec);
+  implemented G 74 · INV 42 · BR 108 (INV-042 flipped ATOMIC with the
+  W-140/W-142 writers per the 054 W-81 law);
+- **The 058 discipline gates stand** (CR-36 a…g at the extended base —
   every wave runs the local gates and pushes its own evidence envelope
-  under `audit-evidence/phase057-w1xx/`);
+  under `audit-evidence/phase058-w1xx/`);
 - **The standing recalls** (the environmental laws, carried): the
-  pnpm-on-PATH shim (`~/.local/bin`, `corepack prepare pnpm@9.15.9
-  --activate` + `corepack enable --install-directory ~/.local/bin`) —
-  the DB suite's global-setup spawns `pnpm exec drizzle-kit migrate`, so
-  every DB-suite invocation exports the shim's directory on PATH first;
-  the Playwright chromium install on fresh containers, the vitest
-  filter without `--`, the foreground-only battery runs (the reaping
-  law), the forced typecheck re-runs at the service waves (on
-  memory-constrained containers: `tsc --noEmit --incremental` with a
-  bounded `--max-old-space-size` completes where the plain run OOMs) —
-  every wave's §0a carries the full set.
+  pnpm-on-PATH shim (`~/.local/bin`, `corepack enable` — 9.15.9 per the
+  `packageManager` pin; the shim forces the pinned version) — the DB
+  suite's global-setup spawns `pnpm exec drizzle-kit migrate`, so every
+  DB-suite invocation exports the shim's directory on PATH first; the
+  Playwright chromium-headless-shell install on fresh containers (the
+  zatca-qr-decode spec's environmental binary — the W-110 §0a class,
+  re-provisioned THIS session), the vitest filter without `--`, the
+  foreground-only battery runs + sequential per-package when the parallel
+  turbo run crashes the worker IPC (the reaping law), the forced typecheck
+  re-runs at the service waves (`pnpm exec turbo run … --force` — never
+  `pnpm test --force`, the pnpm flag-parse catch) — every wave's §0a
+  carries the full set.

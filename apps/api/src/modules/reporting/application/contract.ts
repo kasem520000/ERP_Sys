@@ -28,7 +28,8 @@ export type ReportCategory =
   | "workflow" // PHASE-052 (W-49 — T-14, dated 2026-11-28): the workflow registers (the pending approvals at the tenant's breadth · the SLA aging + the escalation events)
   | "billing" // PHASE-056 (W-111 — D-16, dated 2026-12-07): the billing registers (the payment-links register with the ingestion-ledger counts)
   | "integrations" // PHASE-056 (W-111 — D-16, dated 2026-12-07): the integrations registers (the store-order staging · the carrier shipments with the append-only milestone counts)
-  | "analytics"; // PHASE-057 (W-128 — T-13, D-15, dated 2026-12-08): the BI registers (the schedule-delivery audit log over report_schedules × report_runs.delivery · the KPI snapshot trend export)
+  | "analytics" // PHASE-057 (W-128 — T-13, D-15, dated 2026-12-08): the BI registers (the schedule-delivery audit log over report_schedules × report_runs.delivery · the KPI snapshot trend export)
+  | "governance"; // PHASE-058 (W-148 — T-15, D-22, dated 2026-12-09): the governance registers (the data-subject-request register export with the SLA aging · the fraud case queue summary)
 
 export type DataSourceModule =
   | "accounting"
@@ -60,7 +61,8 @@ export type DataSourceModule =
   | "workflow" // PHASE-052 (W-49 — T-14, dated 2026-11-28): the workflow module's own reads (the inbox's pointer-step APPROVAL query · the escalation plane's awaiting-steps + events) read verbatim by the two workflow contracts
   | "api_platform" // PHASE-055 (W-93 — D-16, dated 2026-12-06): the api-platform module's own ledger reads (the W-85 usage counters' windows · the W-88 delivery ledger's outcome register) read verbatim by the two platform contracts
   | "payments_integrations" // PHASE-056 (W-111 — D-16, dated 2026-12-07): the payments + integrations registers' own reads (the W-100 link register · the W-105 staging register · the W-108 carrier register — the credential columns never selected) read verbatim by the three W-111 contracts
-  | "analytics"; // PHASE-057 (W-128 — T-13, D-15, dated 2026-12-08): the analytics module's own registers (report_schedules × report_runs.delivery · kpi_definitions × kpi_snapshots) read verbatim by the two W-128 contracts — the DATA-SLOT law, zero parallel computation
+  | "analytics" // PHASE-057 (W-128 — T-13, D-15, dated 2026-12-08): the analytics module's own registers (report_schedules × report_runs.delivery · kpi_definitions × kpi_snapshots) read verbatim by the two W-128 contracts — the DATA-SLOT law, zero parallel computation
+  | "governance"; // PHASE-058 (W-148 — T-15, D-22, dated 2026-12-09): the governance module's own registers (data_subject_requests — the SLA aging band folded at the DB's own clock · fraud_cases × fraud_rules — the rule briefs joined from the rules register's own labels; the evidence payloads never selected) read verbatim by the two W-148 contracts — the DATA-SLOT law, zero parallel computation
 
 export interface DataSourceDecl {
   readonly module: DataSourceModule;

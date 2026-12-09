@@ -55,7 +55,7 @@ conflict without a recorded DEF/CD correction, file a defect — do not silently
 
 | Directory | Responsibility | Key documents |
 |-----------|----------------|---------------|
-| `architecture/` | System structure, ADRs, module boundaries, dependency rules, data flow, security/multi-tenancy/deployment/observability architecture | `SYSTEM_OVERVIEW.md`, `ADR/` (18 records) |
+| `architecture/` | System structure, ADRs, module boundaries, dependency rules, data flow, security/multi-tenancy/deployment/observability architecture | `SYSTEM_OVERVIEW.md`, `ADR/` (20 records) |
 | `planning/` | Roadmap (34 phases), phase dependency graph, acceptance criteria, implementation status, release strategy, risk register | `MASTER_ROADMAP.md` |
 | `database/` | PostgreSQL conventions, entity catalog, data dictionary, ERDs, tenant isolation, migration & backup strategy | `DATABASE_CONVENTIONS.md`, `ENTITY_CATALOG.md` |
 | `product/` | Personas, journeys, workflows, business rules, feature catalog, industry catalog (13 templates), subscriptions & entitlements, configuration engine | `FEATURE_CATALOG.md`, `CONFIGURATION_ENGINE.md` |
@@ -66,7 +66,8 @@ conflict without a recorded DEF/CD correction, file a defect — do not silently
 | `ui/` | Design principles, tokens, design system, component catalog, page archetypes, navigation, RTL design rules, accessibility, motion, visual testing | `DESIGN_TOKENS.md`, `COMPONENT_CATALOG.md` |
 | `reporting/` | Reporting architecture, report contract, report catalog, financial report rules, printing & export, report reconciliation | `REPORT_CONTRACT.md` |
 | `offline/` | Offline architecture, local database, sync protocol, conflict resolution, idempotency & retries, device management, capabilities matrix, failure recovery | `SYNC_PROTOCOL.md` |
-| `security/` | Threat model, authorization matrix, data protection, secrets management, security test plan, incident response | `THREAT_MODEL.md`, `AUTHORIZATION_MATRIX.md` |
+| `security/` | Threat model, authorization matrix, the platform security overview, the SSO provisioning guide, data protection, secrets management, security test plan, incident response | `THREAT_MODEL.md`, `AUTHORIZATION_MATRIX.md`, `SECURITY.md`, `SSO_PROVISIONING.md` |
+| `legal/` | Privacy notices, the governance suite operating model (DSR/retention/SoD/e-signature/authority) | `PRIVACY_NOTICES.md`, `GOVERNANCE.md` |
 | `testing/` | Test strategy and per-domain test plans (accounting, tenant isolation, sync, regression, performance) | `TEST_STRATEGY.md` |
 | `operations/` | Development setup, environments, CI/CD, deployment, backup/restore runbook, disaster recovery, monitoring, troubleshooting | `BACKUP_RESTORE_RUNBOOK.md` |
 | `implementation/` | Phase documents (29 mandatory sections each) and templates (phase, completion report, code review) | `phases/PHASE-001.md` … `PHASE-034.md` (026–034 per [EXPANSION_REGISTER.md](EXPANSION_REGISTER.md)) |
@@ -77,7 +78,7 @@ conflict without a recorded DEF/CD correction, file a defect — do not silently
 
 1. Link to documents with relative Markdown links (e.g., `../accounting/POSTING_ENGINE.md`).
 2. Phases are referenced as `PHASE-001` … `PHASE-034` (three digits, hyphenated).
-3. Architecture decisions are referenced as `ADR-0001` … `ADR-0018`.
+3. Architecture decisions are referenced as `ADR-0001` … `ADR-0020`.
 4. Accounting invariants are referenced as `INV-001` … (see `accounting/ACCOUNTING_INVARIANTS.md`).
 5. Business rules are referenced as `BR-xxx` (see `product/BUSINESS_RULES.md`).
 6. Feature keys follow `module.feature_name` (see `product/FEATURE_CATALOG.md`).

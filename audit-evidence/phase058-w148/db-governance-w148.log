@@ -1,0 +1,25 @@
+== the governance DB folder (TEN suites incl. the W-148 reports spec) ==
+ ✓ src/__db__/governance/dsr.db.spec.ts (12 tests) 530ms
+ ✓ src/__db__/governance/v31-registers.db.spec.ts (6 tests) 154ms
+ ✓ src/__db__/governance/reports.db.spec.ts (7 tests) 182ms
+ ✓ src/__db__/governance/fraud.db.spec.ts (6 tests) 134ms
+ ✓ src/__db__/governance/retention.db.spec.ts (7 tests) 82ms
+ ✓ src/__db__/governance/consent.db.spec.ts (7 tests) 126ms
+ ✓ src/__db__/governance/signature.db.spec.ts (5 tests) 76ms
+ ✓ src/__db__/governance/sod.db.spec.ts (5 tests) 66ms
+ ✓ src/__db__/governance/audit.db.spec.ts (4 tests) 44ms
+ ✓ src/__db__/governance/risk.db.spec.ts (4 tests) 51ms
+ Test Files  10 passed (10)
+      Tests  63 passed (63)
+
+== the golden DB pin ==
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+
+== the analytics reports DB pin ==
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+
+== the cmms reports DB pin ==
+ Test Files  1 passed (1)
+      Tests  8 passed (8)

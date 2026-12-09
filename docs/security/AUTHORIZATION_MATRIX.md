@@ -1452,6 +1452,24 @@ the callback resolves the tenant + configuration BEFORE any session exists).
 > wave) and the closed-catalog registration riding the SAME increment at feature-catalog.ts
 > (the W-73/W-97 honest-catch lesson).
 
+> **[Dated 2026-12-09 (PHASE-058 W-148 — T-15, the docs wave; the routes-ledger note the
+> W-133 record promised): the federation + governance route families have LANDED.]** The
+> service waves W-134…W-146 bound the fifteen keys to their routes, every row with its own
+> dated note at the ledger source: ROUTE_PERMISSIONS 1,473 → **1,562** (the SSO
+> configuration family + the SCIM console + the LDAP connector + the passkeys + the session
+> center + the DSR/consent/retention/audit/risk/fraud/SoD/signature families + the v3.1
+> authority/resolutions/contracts families) · SESSION_ROUTES 35 → **41** (the passkey
+> self plane + the own-session reads — the notifications self-plane pattern) ·
+> PUBLIC_ROUTES 19 → **22** (the W-135 SSO login redirect + callback — the pre-session
+> class; the callback resolves the tenant + configuration BEFORE any session exists; the
+> SCIM plane `/scim/v2` is bearer-token authenticated through its OWN middleware — the 055
+> public-api class, NOT PUBLIC_ROUTES, the token IS the credential). The web plane (W-147)
+> rides the SAME keys on the fourteen boards (NAV_ITEMS 156 → 170 — NAVIGATION_MODEL §1.17
+> rides the W-148 docs wave); the W-148 report contracts `governance.dsr-register` +
+> `governance.fraud-case-summary` gate on `governance.dsr` · `governance.fraud`
+> respectively (REPORT_CATALOG's PHASE-058 rows, registry 148 → 150 — the §12
+> module-register reuse rule).
+
 ## 4. Segregation of duties & approval limits
 
 1. **Creator ≠ approver** for every approval-separated action, unless the tenant enables

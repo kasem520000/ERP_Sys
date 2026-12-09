@@ -266,6 +266,13 @@ const KNOWN_PERMISSION_KEYS: ReadonlySet<string> = new Set([
   // analytics.kpi_engine).
   "analytics.schedules",
   "analytics.kpi_engine",
+  // PHASE-058 (W-148 — T-15, D-22, dated 2026-12-09): the governance report
+  // keys (the same §12 module-register convention — the two contracts ride
+  // the 0187-seeded module keys the boards + the session-plane routes ride:
+  // the DSR register export on governance.dsr, the fraud case queue
+  // summary on governance.fraud).
+  "governance.dsr",
+  "governance.fraud",
 ]);
 
 @Module({

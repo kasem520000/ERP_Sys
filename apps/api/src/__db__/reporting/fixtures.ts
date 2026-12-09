@@ -232,6 +232,11 @@ export const ALL_KNOWN_PERMISSIONS: ReadonlySet<string> = new Set([
   "billing.payment_links.manage",
   "integrations.staging.manage",
   "integrations.carriers.manage",
+  // PHASE-058 (W-148 — T-15, D-22, dated 2026-12-09): the governance report
+  // keys (the same §12 convention — the two contracts ride the 0187-seeded
+  // module keys the governance boards + the session-plane routes ride).
+  "governance.dsr",
+  "governance.fraud",
   // PHASE-057 (W-128 — T-13, D-15, dated 2026-12-08): the analytics report
   // keys (the same §12 convention — the two contracts ride the 0179-seeded
   // module keys the analytics boards + the session-plane routes ride).

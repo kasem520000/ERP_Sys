@@ -1,0 +1,25 @@
+== gates (W-148, 2026-12-09) ==
+
+== drift CLI ==
+
+[permissions-drift] OK — matrix 431 keys, seed 431 keys
+
+== docs:validate ==
+35/35 checks passed.
+
+== i18n parity ==
+== i18n key parity: ar=9561 keys, en=9561 keys ==
+ar/en catalogs at 100% key parity; no empty values.
+
+== id-ledger ==
+[check-id-ledger] implemented: G 74 · INV 42 · BR 108 | reservations: 8 phases, 8 ids | phase docs scanned: 68 (95 claim ids, 2517 reference ids)
+[check-id-ledger] 0 errors, 0 warning(s) — OK
+
+== capabilities-matrix ==
+rows: PASS 25 · DEFERRED 3 · n/a 16 — cells: PASS 42 · DEFERRED 8 (annotated 0 + matrix-derived 8) · online-only 18 · — 108
+capabilities matrix and fixture agree: every implemented claim carries a gate, every ✓ row has a fixture row, every deferral is annotated.
+
+== the route constants (the register's own recount) ==
+ROUTE_PERMISSIONS=1562
+SESSION_ROUTES=41
+PUBLIC_ROUTES=22

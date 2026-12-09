@@ -1,0 +1,11 @@
+== typecheck (turbo --force, all packages) ==
+ Tasks:    8 successful, 8 total
+Cached:    0 cached, 8 total
+  Time:    1m20.022s 
+
+
+== lint (turbo --force, all packages) ==
+ Tasks:    8 successful, 8 total
+Cached:    0 cached, 8 total
+  Time:    59.138s 
+

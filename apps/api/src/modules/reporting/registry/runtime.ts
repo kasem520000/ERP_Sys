@@ -48,6 +48,7 @@ const CATEGORIES: readonly ReportCategory[] = [
   "billing", // PHASE-056 (W-111 — D-16, dated 2026-12-07): the billing registers (the payment-links register with the ingestion-ledger counts)
   "integrations", // PHASE-056 (W-111 — D-16, dated 2026-12-07): the integrations registers (the store-order staging · the carrier shipments with the append-only milestone counts)
   "analytics", // PHASE-057 (W-128 — T-13, D-15, dated 2026-12-08): the BI registers (the schedule-delivery audit log · the KPI snapshot trend export)
+  "governance", // PHASE-058 (W-148 — T-15, D-22, dated 2026-12-09): the governance registers (the DSR register export with the SLA aging · the fraud case queue summary)
 ];
 
 const SOURCE_MODULES: readonly DataSourceModule[] = [
@@ -81,6 +82,7 @@ const SOURCE_MODULES: readonly DataSourceModule[] = [
   "api_platform", // PHASE-055 (W-93 — D-16, dated 2026-12-06): the api-platform ledger reads (the usage counters' windows · the webhook delivery outcomes — the surfaces the two platform contracts read verbatim)
   "payments_integrations", // PHASE-056 (W-111 — D-16, dated 2026-12-07): the payments + integrations register reads (the link register + the staging register + the carrier register — the surfaces the three W-111 contracts read verbatim; the credential columns never selected)
   "analytics", // PHASE-057 (W-128 — T-13, D-15, dated 2026-12-08): the analytics registers' own reads (report_schedules × report_runs.delivery — the F-7 closure's evidence ledger · kpi_definitions × kpi_snapshots — the materialized trend values; the surfaces the two W-128 contracts read verbatim)
+  "governance", // PHASE-058 (W-148 — T-15, D-22, dated 2026-12-09): the governance registers' own reads (data_subject_requests — the SLA aging band folded at the DB's own clock · fraud_cases × fraud_rules — the rule briefs joined from the rules register's own labels; the evidence payloads never selected — the surfaces the two W-148 contracts read verbatim)
 ];
 
 const dataSourceSchema = z.object({
@@ -222,9 +224,10 @@ const MODULE_DATA_PHASE: Readonly<Record<DataSourceModule, number>> = Object.fre
   api_platform: 55, // PHASE-055 (W-93 — D-16, dated 2026-12-06): the api-platform module's own ledger reads (the W-85 usage counters' windows · the W-88 delivery ledger's outcome register — the query surfaces the two platform contracts read verbatim)
   payments_integrations: 56, // PHASE-056 (W-111 — D-16, dated 2026-12-07): the payments + integrations registers' own reads (the W-100 link register + the W-105 staging register + the W-108 carrier register — the query surfaces the three W-111 contracts read verbatim; the credential columns never selected)
   analytics: 57, // PHASE-057 (W-128 — T-13, D-15, dated 2026-12-08): the analytics module's own registers (report_schedules × report_runs.delivery — the F-7 evidence ledger the W-120 sweep writes · kpi_definitions × kpi_snapshots — the W-119 engine's materialized values; the query surfaces the two W-128 contracts read verbatim)
+  governance: 58, // PHASE-058 (W-148 — T-15, D-22, dated 2026-12-09): the governance module's own registers (data_subject_requests — the DSR register the W-140 intake/verification/fulfillment ladder writes · fraud_cases × fraud_rules — the W-143 engine's own case queue + rules register; the query surfaces the two W-148 contracts read verbatim — the evidence payloads never selected)
 });
 
-const REGISTERED_PHASE_WINDOW = 57; // PHASE-013 window, widened by the
+const REGISTERED_PHASE_WINDOW = 58; // PHASE-013 window, widened by the
 // delivering phases that registered contracts over real query surfaces:
 // 15 (industry reports) + 16 (the POS set) + 17 (distribution) + 18
 // (manufacturing) + 19 (CRM) + 26 (fixed assets) + 27 (notes/installments) +
@@ -247,7 +250,10 @@ const REGISTERED_PHASE_WINDOW = 57; // PHASE-013 window, widened by the
 // PHASE-056 payments + integrations registers — declared, never
 // silent) + 57 (analytics — see MODULE_DATA_PHASE; the W-128 widening,
 // dated 2026-12-08: the two W-128 contracts register over the
-// PHASE-057 analytics registers — declared, never silent).
+// PHASE-057 analytics registers — declared, never silent) + 58
+// (governance — see MODULE_DATA_PHASE; the W-148 widening, dated
+// 2026-12-09: the two W-148 contracts register over the PHASE-058
+// governance registers — declared, never silent).
 
 /** Financial reports must carry the §11 minimum assertion set (§16 checklist). */
 const FINANCIAL_MINIMUM_ASSERTIONS: Readonly<Record<string, readonly string[]>> = Object.freeze({
