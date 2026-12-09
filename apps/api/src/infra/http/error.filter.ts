@@ -132,6 +132,16 @@ import {
   SodSeverityInvalidError,
 } from "../../modules/governance/domain/sod-errors";
 import {
+  SignatureDocTypeInvalidError,
+  SignatureExpiredError,
+  SignatureHashDriftError,
+  SignatureHashInvalidError,
+  SignatureRequestNotFoundError,
+  SignatureSignerAxisError,
+  SignatureSignerNotFoundError,
+  SignatureStatusTransitionError,
+} from "../../modules/governance/domain/signature-errors";
+import {
   AccountLockedError,
   ForbiddenError,
   InvalidCredentialsError,
@@ -2334,6 +2344,32 @@ function domainStatus(error: DomainError): number {
     error instanceof SodRoleShapeInvalidError ||
     error instanceof SodSeverityInvalidError ||
     error instanceof SodExceptionInvalidError
+  ) {
+    return HttpStatus.UNPROCESSABLE_ENTITY;
+  }
+  // PHASE-058 (W-145 — T-13, D-17): the e-signature register's typed
+  // statuses — the not-found (404: A7 parity), the drift block + the
+  // expiry refusal + the ladder refusals (409 — the visible
+  // invalidation and the honest terminal are the register's own
+  // carriers), and the validation floors (422 — the hash anchor shape,
+  // the doc axis, the signer XOR floor).
+  if (
+    error instanceof SignatureRequestNotFoundError ||
+    error instanceof SignatureSignerNotFoundError
+  ) {
+    return HttpStatus.NOT_FOUND;
+  }
+  if (
+    error instanceof SignatureHashDriftError ||
+    error instanceof SignatureExpiredError ||
+    error instanceof SignatureStatusTransitionError
+  ) {
+    return HttpStatus.CONFLICT;
+  }
+  if (
+    error instanceof SignatureHashInvalidError ||
+    error instanceof SignatureDocTypeInvalidError ||
+    error instanceof SignatureSignerAxisError
   ) {
     return HttpStatus.UNPROCESSABLE_ENTITY;
   }

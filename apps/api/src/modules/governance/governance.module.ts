@@ -11,8 +11,10 @@ import { FraudService } from "./application/fraud-service";
 import { RetentionService } from "./application/retention-service";
 import { RiskService } from "./application/risk-service";
 import { SodService } from "./application/sod-service";
+import { SignatureService } from "./application/signature-service";
 import { registerFraudEvalSweepJob } from "./infrastructure/fraud-eval.job";
 import { registerRetentionSweepJob } from "./infrastructure/retention-sweep.job";
+import { registerSignatureExpirySweepJob } from "./infrastructure/signature-expiry.job";
 import { AuditProgramController } from "./presentation/audit-program.controller";
 import { ConsentController } from "./presentation/consent.controller";
 import { DsrController } from "./presentation/dsr.controller";
@@ -20,6 +22,7 @@ import { FraudController } from "./presentation/fraud.controller";
 import { RetentionController } from "./presentation/retention.controller";
 import { RiskController } from "./presentation/risk.controller";
 import { SodController } from "./presentation/sod.controller";
+import { SignatureController } from "./presentation/signature.controller";
 
 /**
  * PHASE-058 (W-140 — T-08, CR-28/G-01): the governance module — the
@@ -60,6 +63,13 @@ import { SodController } from "./presentation/sod.controller";
  * refusal carries the readable explanation; the exception never weakens
  * the shipped §4 matrix rows).
  *
+ * PHASE-058 (W-145 — T-13, CR-28/UX-19+PP-28): the e-signature law
+ * joins (the D-17 settled reading: the document hash anchor + the
+ * append-only evidence ledger with the re-verification at EVERY event
+ * + the visible invalidation on drift — audit-grade, NEVER a licensed
+ * trust-service signature; the signing-authority seam ships with the
+ * honest NOT_APPLICABLE — D-18's matrix binds at W-146).
+ *
  * Wiring follows the layer rules: the audit trail is consumed through
  * the AuditModule's service (never direct inserts); the 041 suppression
  * probe registers with the outbox at boot (the identity module's
@@ -97,6 +107,10 @@ import { SodController } from "./presentation/sod.controller";
     // (feature-gated on governance.suite, permission-guarded on
     // governance.sod — matrix §3.34; the 0187-seeded key).
     SodController,
+    // PHASE-058 (W-145 — T-13): the e-signature register's session-plane
+    // family (feature-gated on governance.suite, permission-guarded on
+    // governance.signatures — matrix §3.34; the 0187-seeded key).
+    SignatureController,
   ],
   providers: [
     // PHASE-058 (W-140 — T-08, D-11): the DSR service — the register's
@@ -130,8 +144,12 @@ import { SodController } from "./presentation/sod.controller";
     // the users-service assignment seam (ledger-free by design, the red
     // line §6.3).
     SodService,
+    // PHASE-058 (W-145 — T-13, D-17): the signature service — the
+    // audit-grade e-signature law (ledger-free by design, the red line
+    // §6.3).
+    SignatureService,
   ],
-  exports: [DsrService, ConsentService, RetentionService, AuditProgramService, RiskService, FraudService, SodService],
+  exports: [DsrService, ConsentService, RetentionService, AuditProgramService, RiskService, FraudService, SodService, SignatureService],
 })
 export class GovernanceModule implements OnModuleInit {
   constructor(
@@ -139,6 +157,7 @@ export class GovernanceModule implements OnModuleInit {
     @Inject(ConsentService) private readonly consent: ConsentService,
     @Inject(RetentionService) private readonly retention: RetentionService,
     @Inject(FraudService) private readonly fraud: FraudService,
+    @Inject(SignatureService) private readonly signatures: SignatureService,
   ) {}
 
   async onModuleInit(): Promise<void> {
@@ -163,5 +182,11 @@ export class GovernanceModule implements OnModuleInit {
     // verbatim (the entitlement gate + the per-rule isolation live in
     // the sweep itself).
     await registerFraudEvalSweepJob(getBoss(), this.fraud).catch(() => undefined);
+    // PHASE-058 (W-145 — T-13, D-17): the signature expiry sweep (daily
+    // at 04:15 UTC — the overdue rows' honest terminal; the
+    // retention-sweep's own degraded-boot discipline verbatim).
+    await registerSignatureExpirySweepJob(getBoss(), this.signatures).catch(
+      () => undefined,
+    );
   }
 }

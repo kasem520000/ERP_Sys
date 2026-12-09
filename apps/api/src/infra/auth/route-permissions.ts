@@ -912,6 +912,55 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/governance/sod/assignments/:membershipId",
     permission: "governance.sod",
   },
+  // PHASE-058 (W-145 — T-13, CR-28/UX-19+PP-28, dated 2026-12-09; the
+  // 0187-seeded governance.signatures key — matrix §3.34): the
+  // audit-grade e-signature register's session-plane family — the
+  // register read (the status + doc filters), the request read + THE
+  // APPEND-ONLY EVIDENCE LEDGER, the request create (the document hash
+  // anchor + the derived signer resolution + the SENT evidence event),
+  // THE VIEWED HOP (the hash re-verification at every event), THE
+  // SIGNATURE (the re-verification + the signing-authority record +
+  // the completed_at stamp), THE DECLINED TERMINAL (the honest
+  // refusal), and THE VISIBLE VERIFICATION READ (the honest banner's
+  // backend — the stored hash vs the current hash, no state change).
+  // Audit-grade e-signature — NEVER a licensed trust-service signature.
+  // Every route feature-gated on governance.suite. ROUTE_PERMISSIONS
+  // 1,544 → 1,551.
+  {
+    method: "GET",
+    path: "/api/v1/governance/signatures",
+    permission: "governance.signatures",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/governance/signatures/:id",
+    permission: "governance.signatures",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/governance/signatures",
+    permission: "governance.signatures",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/governance/signatures/:id/viewed",
+    permission: "governance.signatures",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/governance/signatures/:id/sign",
+    permission: "governance.signatures",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/governance/signatures/:id/decline",
+    permission: "governance.signatures",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/governance/signatures/:id/verify",
+    permission: "governance.signatures",
+  },
   // -- PHASE-004: tenancy tenant-plane routes (matrix §3.9) ---------------
   {
     method: "GET",

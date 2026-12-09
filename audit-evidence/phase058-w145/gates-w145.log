@@ -1,0 +1,33 @@
+== gates (W-145, 2026-12-09) ==
+
+== the sequential regression (isolation + flows + http + jobs + the platform twin + the golden close-cycle pair) ==
+ ✓ src/__db__/isolation/identity-isolation.db.spec.ts (2478 tests)
+ ✓ src/__db__/identity-flows.db.spec.ts (21 tests)
+ ✓ src/__db__/jobs.db.spec.ts (4 tests)
+ ✓ src/__db__/identity-http.db.spec.ts (14 tests)
+ ✓ src/__db__/accounting/closing-checklist.db.spec.ts (9 tests)
+ ✓ src/__db__/accounting/golden/golden.spec.ts (8 tests)
+ ✓ src/__db__/isolation/platform-isolation.db.spec.ts (12 tests)
+ Test Files  7 passed (7)
+      Tests  2546 passed (2546)
+
+== drift CLI ==
+[permissions-drift] OK — matrix 431 keys, seed 431 keys
+
+== docs:validate ==
+35/35 checks passed.
+
+== typecheck (api) ==
+typecheck OK (0 errors)
+
+== lint (api) ==
+lint OK (0 problems)
+
+== api unit battery ==
+ Test Files  107 passed (107)
+      Tests  1347 passed (1347)
+
+== the route constants (the register's own recount) ==
+ROUTE_PERMISSIONS=1551 (1,544 → 1,551 — the seven signature routes)
+SESSION_ROUTES=41 (unchanged)
+PUBLIC_ROUTES=22 (unchanged)
