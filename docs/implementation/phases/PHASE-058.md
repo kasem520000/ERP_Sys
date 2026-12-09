@@ -1,6 +1,6 @@
 # PHASE-058 — Enterprise Identity & Governance
 
-> **Status:** NOT_STARTED — PLANNED (Blueprint v3.0, scope extended by v3.1/CR-46) · **Wave:** 3 / Stage 14 · **Register:** [CR-28](../../planning/COMPLETENESS_REGISTER.md)
+> **Status:** **COMPLETE — DELIVERED 2026-12-09** (W-133…W-150, every step pushed at its own commit under the standing order «عند الانتهاء من أي خطوة ادفعها إلى المستودع»; the completion report [reports/PHASE-058-COMPLETION.md](reports/PHASE-058-COMPLETION.md) — the ten criteria ALL CLOSED, the four W-149 catches each repaired + re-proven, the three 058 isolate candidates PROMOTED — the mandate carries NINETEEN; the archive + the tag `phase/058` as the closure's remaining steps) · **Scope:** Blueprint v3.0, extended by v3.1/CR-46 · **Wave:** 3 / Stage 14 · **Register:** [CR-28](../../planning/COMPLETENESS_REGISTER.md)
 > **Evidence base:** [gap-analysis/ERP_FULL_GAP_ANALYSIS.md](../../planning/gap-analysis/ERP_FULL_GAP_ANALYSIS.md) §2 (H-20) · §19 (G-01…G-13, G-19, G-20) · §20 (UX-19) · §26.5 (IN-28…IN-32) · §28.3 (PP-28) · [gap-analysis/GAP_ANALYSIS_LAYER1_23_GAPS.md](../../planning/gap-analysis/GAP_ANALYSIS_LAYER1_23_GAPS.md) (L1-13 signing-authority residual · L1-17 board resolutions · L1-18 risk-register ID binding · L1-19 contractual compliance — the v3.1 scope extension)
 
 ## 1. Phase Overview
