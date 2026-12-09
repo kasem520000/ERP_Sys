@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, HttpCode, HttpStatus, Inject, Post, Req } from "@nestjs/common";
+import { Body, Controller, Delete, Get, HttpCode, HttpStatus, Inject, Param, Post, Req } from "@nestjs/common";
 import type { Request } from "express";
 import { z } from "zod";
 
@@ -8,6 +8,7 @@ import { AuditService } from "../../audit/api/audit";
 import { withTenant } from "../../../infra/db/tenant-context";
 import { LoginService } from "../application/login-service";
 import { SessionService } from "../application/session-service";
+import { UsersService } from "../application/users-service";
 import { NotFoundError, UnauthenticatedError } from "../domain/identity-errors";
 import { hashToken } from "../domain/tokens";
 import * as store from "../infrastructure/identity.store";
@@ -51,6 +52,7 @@ export class SessionsController {
     @Inject(LoginService) private readonly loginService: LoginService,
     @Inject(SessionService) private readonly sessions: SessionService,
     @Inject(AuditService) private readonly audit: AuditService,
+    @Inject(UsersService) private readonly users: UsersService,
   ) {}
 
   /** POST /api/v1/identity/sessions — login (public; Idempotency-exempt). */
@@ -156,6 +158,47 @@ export class SessionsController {
       await store.updateSessionActiveTenant(active.id, input.tenantId);
     }
     return envelope({ token: rotated.token, sessionId: rotated.sessionId, activeTenantId: input.tenantId });
+  }
+
+  // -- PHASE-058 (W-139 — T-07, D-09): the session center's self plane
+  // (the security profile's own family — SESSION_ROUTES, the
+  // notifications self-plane pattern) --------------------------------
+
+  /** GET /api/v1/identity/sessions — the user's OWN active sessions
+   * (device · last-seen · ip — the sessions store's existing columns;
+   * the never-guessable token hash deliberately NEVER renders). */
+  @Get()
+  @HttpCode(HttpStatus.OK)
+  async listOwn(@Req() request: Request) {
+    const identity = requireIdentity(request);
+    const rows = await this.sessions.listForUser(identity.userId);
+    const now = Date.now();
+    return envelope({
+      sessions: rows
+        .filter((row) => row.revokedAt === null && Date.parse(row.expiresAt) > now)
+        .map((row) => ({
+          id: row.id,
+          ip: row.ip,
+          lastSeenAt: row.lastSeenAt,
+          createdAt: row.createdAt,
+          expiresAt: row.expiresAt,
+          activeTenantId: row.activeTenantId,
+          mfaGatePassed: row.mfaGatePassed,
+          current: row.id === identity.sessionId,
+        })),
+    });
+  }
+
+  /** DELETE /api/v1/identity/sessions/:id — the OWN revoke (the A7
+   * ownership floor at the service: a foreign id renders the same typed
+   * not-found; the revocation is audited; the shipped session middleware
+   * unchanged). */
+  @Delete(":id")
+  @HttpCode(HttpStatus.OK)
+  async revokeOwn(@Req() request: Request, @Param("id") id: string) {
+    const identity = requireIdentity(request);
+    await this.users.revokeOwnSession({ sessionId: id, userId: identity.userId });
+    return envelope({ revoked: true });
   }
 }
 

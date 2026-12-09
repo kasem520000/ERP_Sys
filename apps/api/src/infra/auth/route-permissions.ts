@@ -561,6 +561,17 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/audit/events/export",
     permission: "audit.view",
   },
+  // PHASE-058 (W-139 — T-07, D-10 — G-09's own law: "read surface over
+  // shipped infrastructure, no new ledger"): the field-level history
+  // drawer — the per-record read rendering audit_events VERBATIM (the
+  // append-only ledger's own rows, before/after payloads included) + the
+  // per-field projection where the payload records it. ROUTE_PERMISSIONS
+  // 1,494 → 1,495.
+  {
+    method: "GET",
+    path: "/api/v1/audit/records/:entityType/:entityId/history",
+    permission: "audit.view",
+  },
   // -- PHASE-004: tenancy tenant-plane routes (matrix §3.9) ---------------
   {
     method: "GET",
@@ -8073,6 +8084,14 @@ export const SESSION_ROUTES: readonly { method: string; path: string }[] = [
   { method: "POST", path: "/api/v1/identity/passkeys" },
   { method: "GET", path: "/api/v1/identity/passkeys" },
   { method: "DELETE", path: "/api/v1/identity/passkeys/:id" },
+  // PHASE-058 (W-139 — T-07, D-09 — the session center's SELF plane: the
+  // security profile's own-session list (device · last-seen · ip — the
+  // sessions store's existing columns; the token hash NEVER renders) +
+  // the OWN revoke (the A7 ownership floor: a foreign id renders the
+  // same typed not-found; revocation audited; the shipped session
+  // middleware unchanged). SESSION_ROUTES 39 → 41.
+  { method: "GET", path: "/api/v1/identity/sessions" },
+  { method: "DELETE", path: "/api/v1/identity/sessions/:id" },
   // PHASE-020 (MASTER-PLAN §8 rows 8–12; SYNC_PROTOCOL §1): the sync data
   // plane — every authenticated principal (web session OR device access
   // token) manages its own device's sync state; the device binding + feed

@@ -1,0 +1,13 @@
+== session-center.db.spec (the wave's own suite — W-139, 2026-12-09T00:18:58Z) ==
+ ✓ src/__db__/identity/session-center.db.spec.ts (5 tests) 273ms
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Duration  6.86s (transform 654ms, setup 0ms, collect 1.36s, tests 273ms, environment 0ms, prepare 56ms)
+
+== the identity/ DB folder + mfa-policy + offboarding (the whole 058 identity family + the login-dep consumers) ==
+ Test Files  8 passed (8)
+      Tests  80 passed (80)
+
+== isolation + flows + http + jobs (regression — the W-133 A1–A10 battery + the session-consumer suites) ==
+ Test Files  4 passed (4)
+      Tests  2517 passed (2517)

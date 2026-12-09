@@ -114,6 +114,31 @@ export class UsersService {
     });
   }
 
+  /**
+   * PHASE-058 (W-139 — T-07, D-09 — the self plane's own revoke): the
+   * security profile's own-session terminal. THE OWNERSHIP FLOOR: the
+   * session row must be the user's OWN — a foreign id renders the SAME
+   * typed not-found (the A7 discipline: never an existence oracle on
+   * another user's session). The revocation is audited (the same
+   * session.revoked register); the revoked session's token fails at the
+   * next check (the shipped session middleware unchanged).
+   */
+  async revokeOwnSession(input: { sessionId: string; userId: string }): Promise<void> {
+    const session = await store.findSessionById(input.sessionId);
+    if (session === undefined || session.userId !== input.userId) {
+      // A7 parity: unknown == foreign — one shape, no oracle.
+      throw new NotFoundError("session");
+    }
+    await this.sessions.revokeById(input.sessionId);
+    await this.audit.record({
+      action: "session.revoked",
+      entityType: "session",
+      entityId: input.sessionId,
+      actorId: input.userId,
+      after: { self_revoked: true },
+    });
+  }
+
   // -- roles editor primitives (identity.roles.assign plane) ---------------
 
   async listTenantRoles(): Promise<readonly store.RoleRow[]> {

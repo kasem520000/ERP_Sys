@@ -139,11 +139,23 @@ export class SessionService {
     await store.revokeAllSessionsForUser(userId);
   }
 
+  /**
+   * PHASE-058 (W-139 — T-07, D-09): the security profile's OWN-session
+   * list — the ACTIVE sessions only (revoked + expired never render; the
+   * shipped raw store read stays as-is for the internal callers).
+   */
   async listForUser(userId: string): Promise<readonly store.SessionRow[]> {
-    return store.listSessionsForUser(userId);
+    const now = Date.now();
+    return (await store.listSessionsForUser(userId)).filter(
+      (row) => row.revokedAt === null && Date.parse(row.expiresAt) > now,
+    );
   }
 
-  async listForTenant(tenantId: string): Promise<readonly store.SessionRow[]> {
+  async listForTenant(
+    tenantId: string,
+  ): Promise<readonly (store.SessionRow & { email: string; fullName: string })[]> {
+    // PHASE-058 (W-139 — T-07, D-09): the admin list's rows carry the
+    // user's identity (whose session it is).
     return store.listSessionsForTenant(tenantId);
   }
 

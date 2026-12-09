@@ -255,18 +255,22 @@ export async function listSessionsForUser(userId: string): Promise<SessionRow[]>
     .where(eq(schema.sessions.userId, userId))) as SessionRow[];
 }
 
-export async function listSessionsForTenant(tenantId: string): Promise<SessionRow[]> {
+export async function listSessionsForTenant(tenantId: string): Promise<
+  (SessionRow & { email: string; fullName: string })[]
+> {
   const rows = await tenantTx().execute(sql`
     SELECT s.id, s.user_id AS "userId", s.token_hash AS "tokenHash",
            s.active_tenant_id AS "activeTenantId", s.created_at AS "createdAt",
            s.expires_at AS "expiresAt", s.revoked_at AS "revokedAt", s.ip,
-           s.last_seen_at AS "lastSeenAt", s.mfa_gate_passed AS "mfaGatePassed"
+           s.last_seen_at AS "lastSeenAt", s.mfa_gate_passed AS "mfaGatePassed",
+           u.email, u.full_name AS "fullName"
     FROM sessions s
     JOIN memberships m ON m.user_id = s.user_id
+    JOIN users u ON u.id = s.user_id
     WHERE m.tenant_id = ${tenantId} AND m.status = 'ACTIVE'
       AND s.revoked_at IS NULL AND s.expires_at > now()
   `);
-  return rows.rows as unknown as SessionRow[];
+  return rows.rows as unknown as (SessionRow & { email: string; fullName: string })[];
 }
 
 // ---------------------------------------------------------------------------

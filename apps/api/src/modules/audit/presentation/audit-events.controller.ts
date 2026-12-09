@@ -1,10 +1,10 @@
-import { Controller, Get, Inject, Query, Req, Res } from "@nestjs/common";
+import { Controller, Get, Inject, Param, Query, Req, Res } from "@nestjs/common";
 import type { Request, Response } from "express";
 import { z } from "zod";
 
 import { envelope } from "../../../infra/http/envelope";
 import { RequirePermissions } from "../../../infra/auth/require-permissions.decorator";
-import { AuditService } from "../application/audit.service";
+import { AuditService, type AuditEventRow } from "../application/audit.service";
 import { identityOf } from "../../../infra/context/session-context";
 import { UnauthenticatedError } from "../../../modules/identity/domain/identity-errors";
 
@@ -118,6 +118,84 @@ export class AuditEventsController {
     );
     response.status(200).send(csv);
   }
+
+  /**
+   * PHASE-058 (W-139 — T-07, D-10 — G-09's own law: "read surface over
+   * shipped infrastructure, no new ledger"): THE FIELD-LEVEL HISTORY
+   * DRAWER — the per-record read rendering `audit_events` VERBATIM (the
+   * append-only ledger's own rows, before/after payloads included) +
+   * the per-field projection where the payload records it (the drawer's
+   * field-level diff: the intersection of the recorded before/after
+   * object keys — rows without both payloads render no projection,
+   * never a fabricated one). Read-only on (tenant, entity, record_id);
+   * the RLS confinement is the ledger's own.
+   */
+  @Get("records/:entityType/:entityId/history")
+  @RequirePermissions("audit.view")
+  async history(
+    @Req() request: Request,
+    @Param("entityType") entityType: string,
+    @Param("entityId") entityId: string,
+  ) {
+    const identity = identityOf(request);
+    if (identity === undefined) {
+      throw new UnauthenticatedError();
+    }
+    const entityTypeParsed = z.string().min(3).max(100).parse(entityType);
+    const entityIdParsed = z.string().uuid().parse(entityId);
+    const rows = await this.audit.list({
+      entityType: entityTypeParsed,
+      entityId: entityIdParsed,
+      limit: 200,
+    });
+    return envelope({
+      events: rows.map((row) => ({
+        id: row.id,
+        action: row.action,
+        actorId: row.actorId,
+        actorApiKeyId: row.actorApiKeyId,
+        actorScimTokenId: row.actorScimTokenId,
+        before: row.before,
+        after: row.after,
+        correlationId: row.correlationId,
+        deviceId: row.deviceId,
+        at: row.at,
+        viaPlatformAdmin: row.viaPlatformAdmin,
+        fieldChanges: fieldChangesOf(row),
+      })),
+    });
+  }
+}
+
+/**
+ * THE PER-FIELD PROJECTION (D-10): the recorded before/after object
+ * keys' intersection — `{field, before, after}` per changed field. Rows
+ * whose payloads are not both plain objects render NO projection (never
+ * a fabricated one — the drawer renders the verbatim payloads).
+ */
+/** The per-field projection (exported for the DB spec — the drawer's own arithmetic). */
+export function fieldChangesOf(
+  row: AuditEventRow,
+): { field: string; before: unknown; after: unknown }[] | null {
+  if (
+    typeof row.before !== "object" ||
+    row.before === null ||
+    Array.isArray(row.before) ||
+    typeof row.after !== "object" ||
+    row.after === null ||
+    Array.isArray(row.after)
+  ) {
+    return null;
+  }
+  const before = row.before as Record<string, unknown>;
+  const after = row.after as Record<string, unknown>;
+  const changes: { field: string; before: unknown; after: unknown }[] = [];
+  for (const field of new Set([...Object.keys(before), ...Object.keys(after)])) {
+    if (JSON.stringify(before[field]) !== JSON.stringify(after[field])) {
+      changes.push({ field, before: before[field] ?? null, after: after[field] ?? null });
+    }
+  }
+  return changes;
 }
 
 function csvEscape(value: string): string {

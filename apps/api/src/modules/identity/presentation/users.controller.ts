@@ -135,7 +135,25 @@ export class UsersController {
   async listTenantSessions(@Req() request: Request) {
     const identity = requireIdentity(request);
     const tenantId = requireActiveTenant(identity.activeTenantId);
-    return envelope(await this.sessions.listForTenant(tenantId));
+    // PHASE-058 (W-139 — T-07, D-09 — the session center's admin list):
+    // the render carries the session's own display columns + the user's
+    // identity (whose session it is) — the never-guessable token hash
+    // deliberately NEVER renders.
+    const rows = await this.sessions.listForTenant(tenantId);
+    return envelope({
+      sessions: rows.map((row) => ({
+        id: row.id,
+        userId: row.userId,
+        email: row.email,
+        fullName: row.fullName,
+        ip: row.ip,
+        lastSeenAt: row.lastSeenAt,
+        createdAt: row.createdAt,
+        expiresAt: row.expiresAt,
+        activeTenantId: row.activeTenantId,
+        mfaGatePassed: row.mfaGatePassed,
+      })),
+    });
   }
 
   @Post("sessions/:id/revoke")
