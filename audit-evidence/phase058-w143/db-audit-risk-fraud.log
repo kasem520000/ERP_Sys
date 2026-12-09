@@ -1,0 +1,6 @@
+ ✓ src/__db__/governance/risk.db.spec.ts (4 tests) 131ms
+ ✓ src/__db__/governance/fraud.db.spec.ts (6 tests) 133ms
+ ✓ src/__db__/governance/audit.db.spec.ts (4 tests) 50ms
+ Test Files  3 passed (3)
+      Tests  14 passed (14)
+   Duration  7.28s (transform 580ms, setup 0ms, collect 1.32s, tests 314ms, environment 0ms, prepare 51ms)

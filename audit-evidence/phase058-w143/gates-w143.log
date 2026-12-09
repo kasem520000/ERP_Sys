@@ -1,0 +1,20 @@
+== the route constants (the register's own recount) ==
+ROUTE_PERMISSIONS=1539 (1,519 → 1,539 — TWENTY routes: the internal-audit five + the risk six + the fraud nine)
+SESSION_ROUTES=41 (unchanged)
+PUBLIC_ROUTES=22 (unchanged)
+
+== drift CLI ==
+[permissions-drift] OK — matrix 431 keys, seed 431 keys
+
+== docs:validate ==
+35/35 checks passed.
+
+== typecheck (api) ==
+typecheck OK (0 errors)
+
+== lint (api) ==
+lint OK (0 problems)
+
+== api unit battery ==
+ Test Files  107 passed (107)
+      Tests  1347 passed (1347)

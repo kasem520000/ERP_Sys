@@ -740,6 +740,139 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/governance/retention/:id/legal-hold/clear",
     permission: "governance.retention",
   },
+  // PHASE-058 (W-143 — T-11, CR-28/G-05, dated 2026-12-09; the
+  // 0187-seeded governance.audit key — matrix §3.34): the internal-audit
+  // register's session-plane family — the register read (the kind +
+  // parent filters: the programs, their engagements, the engagements'
+  // findings), the record read, the kind-discriminated create (THE
+  // DEPTH-LADDER SEAM: PROGRAM → ENGAGEMENT → FINDING — the parent's own
+  // kind validates the ladder), the mutable-fields PATCH, and the
+  // ladders' own status endpoint (the program ladder PLANNED → ACTIVE →
+  // COMPLETED | CANCELLED; the finding ladder OPEN → IN_PROGRESS →
+  // CLOSED — CLOSED stamps closed_at). Every route feature-gated on
+  // governance.suite. ROUTE_PERMISSIONS 1,519 → 1,524.
+  {
+    method: "GET",
+    path: "/api/v1/governance/audit",
+    permission: "governance.audit",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/governance/audit/:id",
+    permission: "governance.audit",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/governance/audit",
+    permission: "governance.audit",
+  },
+  {
+    method: "PATCH",
+    path: "/api/v1/governance/audit/:id",
+    permission: "governance.audit",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/governance/audit/:id/status",
+    permission: "governance.audit",
+  },
+  // PHASE-058 (W-143 — T-11, CR-28/G-06, dated 2026-12-09; the
+  // 0187-seeded governance.risk key — matrix §3.34): the corporate-risk
+  // register's session-plane family — the register read (the status
+  // filter + THE DUE-FOR-REVIEW filter: the L1-18 binding's own surface,
+  // the review cycles feeding the audit program), the entry read, the
+  // create (the 1..5 axes + the treatment ladder + the review cycle),
+  // the axes/mitigation/treatment PATCH, the status ladder, and THE
+  // REVIEW ACT (the recorded review bumps the due axis by the cycle).
+  // Every route feature-gated on governance.suite.
+  // ROUTE_PERMISSIONS 1,524 → 1,530.
+  {
+    method: "GET",
+    path: "/api/v1/governance/risk",
+    permission: "governance.risk",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/governance/risk/:id",
+    permission: "governance.risk",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/governance/risk",
+    permission: "governance.risk",
+  },
+  {
+    method: "PATCH",
+    path: "/api/v1/governance/risk/:id",
+    permission: "governance.risk",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/governance/risk/:id/status",
+    permission: "governance.risk",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/governance/risk/:id/review",
+    permission: "governance.risk",
+  },
+  // PHASE-058 (W-143 — T-11, CR-28/G-07, dated 2026-12-09; the
+  // 0187-seeded governance.fraud key — matrix §3.34): the deterministic
+  // fraud engine's session-plane family — the rules register read + the
+  // rule read + the rule create (the params' CLOSED shape at this seam
+  // — deterministic only, the 064 fence: no AI here) + the rule PATCH
+  // (params · schedule · severity · the active flag) + THE EVALUATION
+  // (the run-now button — the scheduled sweep rides the SAME
+  // implementation), and the case queue's read + the investigation
+  // assignment + the case ladder (the disposition floor at the DISPOSED
+  // terminal — the honest terminal, no DELETE). Every route
+  // feature-gated on governance.suite. ROUTE_PERMISSIONS 1,530 →
+  // 1,539.
+  {
+    method: "GET",
+    path: "/api/v1/governance/fraud/rules",
+    permission: "governance.fraud",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/governance/fraud/rules/:id",
+    permission: "governance.fraud",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/governance/fraud/rules",
+    permission: "governance.fraud",
+  },
+  {
+    method: "PATCH",
+    path: "/api/v1/governance/fraud/rules/:id",
+    permission: "governance.fraud",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/governance/fraud/rules/:id/evaluate",
+    permission: "governance.fraud",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/governance/fraud/cases",
+    permission: "governance.fraud",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/governance/fraud/cases/:id",
+    permission: "governance.fraud",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/governance/fraud/cases/:id/assign",
+    permission: "governance.fraud",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/governance/fraud/cases/:id/status",
+    permission: "governance.fraud",
+  },
   // -- PHASE-004: tenancy tenant-plane routes (matrix §3.9) ---------------
   {
     method: "GET",

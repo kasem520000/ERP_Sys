@@ -4,13 +4,20 @@ import { AuditModule } from "../audit/audit.module";
 import { CommunicationModule } from "../communication/communication.module";
 import { getBoss } from "../../infra/jobs/boss";
 import { OutboxService } from "../communication/application/outbox/outbox-service";
+import { AuditProgramService } from "./application/audit-program-service";
 import { ConsentService } from "./application/consent-service";
 import { DsrService } from "./application/dsr-service";
+import { FraudService } from "./application/fraud-service";
 import { RetentionService } from "./application/retention-service";
+import { RiskService } from "./application/risk-service";
+import { registerFraudEvalSweepJob } from "./infrastructure/fraud-eval.job";
 import { registerRetentionSweepJob } from "./infrastructure/retention-sweep.job";
+import { AuditProgramController } from "./presentation/audit-program.controller";
 import { ConsentController } from "./presentation/consent.controller";
 import { DsrController } from "./presentation/dsr.controller";
+import { FraudController } from "./presentation/fraud.controller";
 import { RetentionController } from "./presentation/retention.controller";
+import { RiskController } from "./presentation/risk.controller";
 
 /**
  * PHASE-058 (W-140 — T-08, CR-28/G-01): the governance module — the
@@ -34,6 +41,15 @@ import { RetentionController } from "./presentation/retention.controller";
  * execution through the SAME DSR-store anonymization writers; the
  * legal-hold override; the daily sweep).
  *
+ * PHASE-058 (W-143 — T-11, CR-28/G-05+G-06+G-07): the audit/risk/fraud
+ * family joins (the D-14/D-15 settled readings: the internal-audit
+ * register with the depth ladder PROGRAM → ENGAGEMENT → FINDING + the
+ * corporate-risk catalog with the review cycles feeding the audit
+ * program (L1-18) + the DETERMINISTIC fraud engine (threshold +
+ * deviation heuristics over GL and user behavior — the 064 fence: no
+ * AI here) with the case queue's honest terminal and the evaluation
+ * sweep).
+ *
  * Wiring follows the layer rules: the audit trail is consumed through
  * the AuditModule's service (never direct inserts); the 041 suppression
  * probe registers with the outbox at boot (the identity module's
@@ -55,6 +71,18 @@ import { RetentionController } from "./presentation/retention.controller";
     // family (feature-gated on governance.suite, permission-guarded on
     // governance.retention — matrix §3.34; the 0187-seeded key).
     RetentionController,
+    // PHASE-058 (W-143 — T-11): the internal-audit register's session-
+    // plane family (feature-gated on governance.suite, permission-
+    // guarded on governance.audit — matrix §3.34; the 0187-seeded key).
+    AuditProgramController,
+    // PHASE-058 (W-143 — T-11): the corporate-risk register's session-
+    // plane family (feature-gated on governance.suite, permission-
+    // guarded on governance.risk — matrix §3.34; the 0187-seeded key).
+    RiskController,
+    // PHASE-058 (W-143 — T-11): the fraud engine's session-plane family
+    // (feature-gated on governance.suite, permission-guarded on
+    // governance.fraud — matrix §3.34; the 0187-seeded key).
+    FraudController,
   ],
   providers: [
     // PHASE-058 (W-140 — T-08, D-11): the DSR service — the register's
@@ -70,14 +98,28 @@ import { RetentionController } from "./presentation/retention.controller";
     // the SAME DSR-store anonymization writers (ledger-free by design,
     // the red line §6.3).
     RetentionService,
+    // PHASE-058 (W-143 — T-11, D-14): the internal-audit service — the
+    // programs/engagements/findings depth ladder with the typed
+    // refusals (ledger-free by design, the red line §6.3).
+    AuditProgramService,
+    // PHASE-058 (W-143 — T-11, D-14): the risk service — the
+    // corporate-risk catalog with the review cycles feeding the audit
+    // program (ledger-free by design, the red line §6.3).
+    RiskService,
+    // PHASE-058 (W-143 — T-11, D-15): the fraud service — the
+    // deterministic engine + the case queue (ledger-free by design —
+    // the engine READS the GL and opens cases, it never journals; the
+    // red line §6.3).
+    FraudService,
   ],
-  exports: [DsrService, ConsentService, RetentionService],
+  exports: [DsrService, ConsentService, RetentionService, AuditProgramService, RiskService, FraudService],
 })
 export class GovernanceModule implements OnModuleInit {
   constructor(
     @Inject(OutboxService) private readonly outbox: OutboxService,
     @Inject(ConsentService) private readonly consent: ConsentService,
     @Inject(RetentionService) private readonly retention: RetentionService,
+    @Inject(FraudService) private readonly fraud: FraudService,
   ) {}
 
   async onModuleInit(): Promise<void> {
@@ -95,5 +137,12 @@ export class GovernanceModule implements OnModuleInit {
     // the entitlement gate + the per-policy isolation live in the sweep
     // itself).
     await registerRetentionSweepJob(getBoss(), this.retention).catch(() => undefined);
+    // PHASE-058 (W-143 — T-11, D-15): the fraud evaluation sweep (every
+    // fifteen minutes — each ACTIVE rule through the SAME implementation
+    // the run-now button rides, the rule's OWN schedule deciding whether
+    // it is due) — the LDAP-sync-sweep's degraded-boot discipline
+    // verbatim (the entitlement gate + the per-rule isolation live in
+    // the sweep itself).
+    await registerFraudEvalSweepJob(getBoss(), this.fraud).catch(() => undefined);
   }
 }

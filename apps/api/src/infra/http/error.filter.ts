@@ -91,6 +91,36 @@ import {
   RetentionReasonRequiredError,
 } from "../../modules/governance/domain/retention-errors";
 import {
+  AuditFieldsShapeError,
+  AuditFindingStatusError,
+  AuditKindInvalidError,
+  AuditParentInvalidError,
+  AuditPeriodInvalidError,
+  AuditProgramStatusError,
+  AuditRecordNotFoundError,
+  AuditSeverityInvalidError,
+} from "../../modules/governance/domain/audit-errors";
+import {
+  RiskAxesInvalidError,
+  RiskCategoryInvalidError,
+  RiskCycleInvalidError,
+  RiskEntryNotFoundError,
+  RiskStatusTransitionError,
+  RiskTreatmentInvalidError,
+} from "../../modules/governance/domain/risk-errors";
+import {
+  FraudCaseNotFoundError,
+  FraudCaseTransitionError,
+  FraudDispositionInvalidError,
+  FraudDispositionRequiredError,
+  FraudRuleCronInvalidError,
+  FraudRuleKindInvalidError,
+  FraudRuleNotFoundError,
+  FraudRuleParamsInvalidError,
+  FraudRuleSeverityInvalidError,
+  FraudRuleTargetInvalidError,
+} from "../../modules/governance/domain/fraud-errors";
+import {
   AccountLockedError,
   ForbiddenError,
   InvalidCredentialsError,
@@ -2240,6 +2270,50 @@ function domainStatus(error: DomainError): number {
     error instanceof RetentionActionInvalidError ||
     error instanceof RetentionPeriodInvalidError ||
     error instanceof RetentionReasonRequiredError
+  ) {
+    return HttpStatus.UNPROCESSABLE_ENTITY;
+  }
+  // PHASE-058 (W-143 — T-11, D-14/D-15): the audit/risk/fraud family's
+  // typed statuses — the not-founds (404: A7 parity across all three
+  // registers), the ladder refusals (409 — the program/finding ladders,
+  // the risk status ladder, the case ladder: the readable explanation is
+  // the acceptance #6/#7 family's own carrier), and the validation
+  // floors (422 — the depth-ladder parent resolution, the kind ↔ fields
+  // shape, the severity axes, the period pair, the params' closed
+  // shape, the cron, the disposition floors).
+  if (
+    error instanceof AuditRecordNotFoundError ||
+    error instanceof RiskEntryNotFoundError ||
+    error instanceof FraudRuleNotFoundError ||
+    error instanceof FraudCaseNotFoundError
+  ) {
+    return HttpStatus.NOT_FOUND;
+  }
+  if (
+    error instanceof AuditProgramStatusError ||
+    error instanceof AuditFindingStatusError ||
+    error instanceof RiskStatusTransitionError ||
+    error instanceof FraudCaseTransitionError ||
+    error instanceof FraudDispositionRequiredError
+  ) {
+    return HttpStatus.CONFLICT;
+  }
+  if (
+    error instanceof AuditKindInvalidError ||
+    error instanceof AuditParentInvalidError ||
+    error instanceof AuditFieldsShapeError ||
+    error instanceof AuditSeverityInvalidError ||
+    error instanceof AuditPeriodInvalidError ||
+    error instanceof RiskAxesInvalidError ||
+    error instanceof RiskCategoryInvalidError ||
+    error instanceof RiskCycleInvalidError ||
+    error instanceof RiskTreatmentInvalidError ||
+    error instanceof FraudRuleKindInvalidError ||
+    error instanceof FraudRuleTargetInvalidError ||
+    error instanceof FraudRuleParamsInvalidError ||
+    error instanceof FraudRuleCronInvalidError ||
+    error instanceof FraudRuleSeverityInvalidError ||
+    error instanceof FraudDispositionInvalidError
   ) {
     return HttpStatus.UNPROCESSABLE_ENTITY;
   }
