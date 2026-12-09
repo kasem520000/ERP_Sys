@@ -1,0 +1,22 @@
+== archive verification (W-151, 2026-12-09 — the closure's last step) ==
+
+THE ARCHIVE ERP_PLATFORM_PHASE058.zip at the closure head 820d1150f565cbe5f430ff1ab75e868da492b015
+(the W-150 closure commit — the archive step rides ON the closure head, the W-131 pattern):
+
+- the git-tracked tree at the head: 7,195 files
+- the standing zips EXCLUDED (أرشفة الأرشيف ممنوعة): 24 (034_FINAL … 057)
+- the archive members: 7,171 + the COMMIT_HASH file FIRST = 7,172 entries · 33.6MB (ZIP_DEFLATED)
+- ZERO directory entries — FLAT; no zip comment; no nested zip inside
+- THE ADDITIVE-ONLY LAW — every member byte-verified against the git blob
+  at the closure head from the zip side: 7,172/7,172 ALL BYTE-IDENTICAL
+- THE STANDING ZIPS VERIFIED UNTOUCHED: 24/24 (every blob compared against
+  its state at the phase/057 tag) — أرشفة الأرشيف ممنوعة honored
+- THE TAG phase/058 at the archive commit (DELIVERY, never acceptance)
+
+THE COMPRESSION CORRECTION (disclosed, the builder's own honest catch — never shipped):
+the first build's ZipInfo objects carried python-zipfile's ZIP_STORED default (the
+ZipFile-level compression parameter does NOT apply to explicit ZipInfo entries) — the
+first zip stored 170.8MB UNCOMPRESSED and the push was correctly rejected by the
+100MB pre-receive floor; rebuilt with ZIP_DEFLATED on every entry — 33.6MB, the
+byte-verification re-run from the zip side 7,172/7,172 ALL IDENTICAL again. The
+170.8MB artifact never reached the repository (the rejected push is the evidence).

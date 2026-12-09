@@ -163,3 +163,15 @@ itself.
   stay the existing `/sessions` + `/mfa` screens' own surfaces (D-20's
   disclosed resolution — no dead ends, the endpoints shipped at
   W-138/W-139).
+
+
+## THE W-151 ARCHIVE VERIFICATION (the closure's last step — `archive-verification-w150.log`)
+
+`ERP_PLATFORM_PHASE058.zip` built at the closure head `820d1150` (the W-150
+commit): **7,172 entries** (7,171 tracked files + the COMMIT_HASH file
+FIRST — the full hash `820d1150f565cbe5f430ff1ab75e868da492b015`) · ZERO
+directory entries — FLAT · **every member byte-verified from the zip side
+against the git blob at the closure head — 7,172/7,172 ALL BYTE-IDENTICAL**
+· **the TWENTY-FOUR standing zips (034_FINAL…057) verified untouched
+24/24 against the phase/057 tag state** — أرشفة الأرشيف ممنوعة honored ·
+**the tag `phase/058` at the archive commit (DELIVERY, never acceptance)**.
