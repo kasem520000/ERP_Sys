@@ -690,8 +690,13 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // api_key_by_hash precedent; ZERO table delta, the chain 188 -> 189)
     // + 0190 the SCIM-actor audit floor (audit_events.actor_scim_token_id
     // — the 0164 key-actor precedent; ZERO table delta, the chain
-    // 189 -> 190).]
-    expect(files.at(-1)?.tag).toBe("0190_scim_actor_audit");
+    // 189 -> 190). PHASE-058 (W-146 — T-13b, CR-46 L1-19, dated
+    // 2026-12-09): 0191 the governance notification category (the
+    // ADDITIVE 'governance' widening on notifications +
+    // notification_prefs — the 0143/0155/0177 precedent verbatim, the
+    // union 25 -> 26; the contract-obligation renewal alerts' own
+    // category; ZERO table delta, the chain 190 -> 191).]
+    expect(files.at(-1)?.tag).toBe("0191_governance_notification_category");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {

@@ -12,8 +12,10 @@ import { RetentionService } from "./application/retention-service";
 import { RiskService } from "./application/risk-service";
 import { SodService } from "./application/sod-service";
 import { SignatureService } from "./application/signature-service";
+import { V31RegistersService } from "./application/v31-registers-service";
 import { registerFraudEvalSweepJob } from "./infrastructure/fraud-eval.job";
 import { registerRetentionSweepJob } from "./infrastructure/retention-sweep.job";
+import { registerObligationAlertSweepJob } from "./infrastructure/obligation-alert.job";
 import { registerSignatureExpirySweepJob } from "./infrastructure/signature-expiry.job";
 import { AuditProgramController } from "./presentation/audit-program.controller";
 import { ConsentController } from "./presentation/consent.controller";
@@ -23,6 +25,11 @@ import { RetentionController } from "./presentation/retention.controller";
 import { RiskController } from "./presentation/risk.controller";
 import { SodController } from "./presentation/sod.controller";
 import { SignatureController } from "./presentation/signature.controller";
+import {
+  AuthorityController,
+  ObligationController,
+  ResolutionController,
+} from "./presentation/v31.controller";
 
 /**
  * PHASE-058 (W-140 — T-08, CR-28/G-01): the governance module — the
@@ -70,6 +77,14 @@ import { SignatureController } from "./presentation/signature.controller";
  * trust-service signature; the signing-authority seam ships with the
  * honest NOT_APPLICABLE — D-18's matrix binds at W-146).
  *
+ * PHASE-058 (W-146 — T-13b, CR-46 L1-13/L1-17/L1-19): the v3.1
+ * registers join (the D-18 settled reading: the consolidated
+ * signing-authority matrix with the time-boxed delegation — checked at
+ * e-signature time, the acceptance #8 law; the board-resolutions
+ * register with the append-only amendments; the contract-obligations
+ * register with the renewal alerts feeding the notification center
+ * through the 'governance' category the 0191 widening added).
+ *
  * Wiring follows the layer rules: the audit trail is consumed through
  * the AuditModule's service (never direct inserts); the 041 suppression
  * probe registers with the outbox at boot (the identity module's
@@ -111,6 +126,13 @@ import { SignatureController } from "./presentation/signature.controller";
     // family (feature-gated on governance.suite, permission-guarded on
     // governance.signatures — matrix §3.34; the 0187-seeded key).
     SignatureController,
+    // PHASE-058 (W-146 — T-13b, CR-46): the v3.1 registers' session-plane
+    // families (feature-gated on governance.suite, permission-guarded on
+    // governance.authority / governance.resolutions / governance.contracts
+    // — matrix §3.34; the 0187-seeded keys).
+    AuthorityController,
+    ResolutionController,
+    ObligationController,
   ],
   providers: [
     // PHASE-058 (W-140 — T-08, D-11): the DSR service — the register's
@@ -148,8 +170,22 @@ import { SignatureController } from "./presentation/signature.controller";
     // audit-grade e-signature law (ledger-free by design, the red line
     // §6.3).
     SignatureService,
+    // PHASE-058 (W-146 — T-13b, D-18): the v3.1 registers service — the
+    // authority matrix + the resolutions + the obligations (ledger-free
+    // by design, the red line §6.3).
+    V31RegistersService,
   ],
-  exports: [DsrService, ConsentService, RetentionService, AuditProgramService, RiskService, FraudService, SodService, SignatureService],
+  exports: [
+    DsrService,
+    ConsentService,
+    RetentionService,
+    AuditProgramService,
+    RiskService,
+    FraudService,
+    SodService,
+    SignatureService,
+    V31RegistersService,
+  ],
 })
 export class GovernanceModule implements OnModuleInit {
   constructor(
@@ -188,5 +224,10 @@ export class GovernanceModule implements OnModuleInit {
     await registerSignatureExpirySweepJob(getBoss(), this.signatures).catch(
       () => undefined,
     );
+    // PHASE-058 (W-146 — T-13b, D-18): the contract-obligation renewal
+    // alert sweep (daily at 05:15 UTC — the due-soon obligations' alerts
+    // feeding the notification center through the 'governance' category;
+    // the retention-sweep's own degraded-boot discipline verbatim).
+    await registerObligationAlertSweepJob(getBoss()).catch(() => undefined);
   }
 }

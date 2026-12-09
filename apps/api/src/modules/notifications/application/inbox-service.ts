@@ -118,7 +118,16 @@ export type NotificationCategory =
   // records (the acceptance #3 law: a breach creates an alert inbox
   // entry; the dedupe window prevents repeat spam). The DB domain floor
   // widened by migration 0177 (the 23-member union, both domains).
-  | "analytics";
+  | "analytics"
+  // PHASE-058 (W-146 — T-13b, 0191 category widening — the declared
+  // additive slot ordered WITH THE WRITER, the 0118/0123/0131/0143/
+  // 0155/0177 same-increment law): the governance family — the
+  // contract-obligation renewal/expiry alerts' deduped inbox records
+  // (CR-46 L1-19's own notification surface: the once-per-event dedupe
+  // axes obligation + next-due-date, the 30-day window over the ACTIVE
+  // obligations). The DB domain floor widened by migration 0191 (the
+  // 26-member union, both domains).
+  | "governance";
 
 export type NotificationSeverity = "info" | "warning" | "critical";
 

@@ -961,6 +961,75 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/governance/signatures/:id/verify",
     permission: "governance.signatures",
   },
+  // PHASE-058 (W-146 — T-13b, CR-46 L1-13/L1-17/L1-19, dated
+  // 2026-12-09; the 0187-seeded governance.authority /
+  // governance.resolutions / governance.contracts keys — matrix §3.34):
+  // the v3.1 registers' session-plane families — THE SIGNING-AUTHORITY
+  // MATRIX (the consolidated role × document type × ceiling surface,
+  // effective-dated, with the time-boxed delegation — the matrix read,
+  // the rule create, the delegation set, and THE EVALUATION read the
+  // workflow branching and the e-signature seam consume), THE BOARD
+  // RESOLUTIONS (the register read, the create, THE APPEND-ONLY
+  // AMENDMENT act, the status ladder), and THE CONTRACT OBLIGATIONS
+  // (the register read with the due-within filter, the create with the
+  // due/recurrence closed shape, the status ladder; the renewal alerts
+  // ride the daily sweep). Every route feature-gated on
+  // governance.suite. ROUTE_PERMISSIONS 1,551 → 1,562.
+  {
+    method: "GET",
+    path: "/api/v1/governance/authority/rules",
+    permission: "governance.authority",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/governance/authority/rules",
+    permission: "governance.authority",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/governance/authority/rules/:id/delegation",
+    permission: "governance.authority",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/governance/authority/evaluate",
+    permission: "governance.authority",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/governance/resolutions",
+    permission: "governance.resolutions",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/governance/resolutions",
+    permission: "governance.resolutions",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/governance/resolutions/:id/amend",
+    permission: "governance.resolutions",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/governance/resolutions/:id/status",
+    permission: "governance.resolutions",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/governance/contracts",
+    permission: "governance.contracts",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/governance/contracts",
+    permission: "governance.contracts",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/governance/contracts/:id/status",
+    permission: "governance.contracts",
+  },
   // -- PHASE-004: tenancy tenant-plane routes (matrix §3.9) ---------------
   {
     method: "GET",

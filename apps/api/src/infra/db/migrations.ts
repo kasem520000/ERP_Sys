@@ -1170,6 +1170,15 @@ export const MIGRATIONS: readonly string[] = [
   // axis, garbage still refuses at the api_keys FK). The chain
   // 189 → 190; ZERO table delta (an ALTER).
   "0190_scim_actor_audit",
+  // PHASE-058 (W-146 — T-13b, CR-46 L1-19, 2026-12-09): the governance
+  // notification category — the ADDITIVE widening ('governance' joins the
+  // category CHECK domains of notifications + notification_prefs, the
+  // union 25 → 26; the 0143/0155/0177 additive precedent verbatim — the
+  // full union, never a narrowing, the 0172 lesson's own law). The
+  // contract-obligation renewal/expiry alerts' deduped inbox records ride
+  // the category (the once-per-event dedupe axes obligation +
+  // next-due-date). The chain 190 → 191; ZERO table delta (an ALTER).
+  "0191_governance_notification_category",
 ];
 
 /**

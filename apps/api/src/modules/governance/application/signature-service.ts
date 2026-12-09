@@ -4,8 +4,11 @@ import { AuditService } from "../../audit/api/audit";
 import { withTenant } from "../../../infra/db/tenant-context";
 import {
   findMembershipForUserInTenant,
+  findRoleInTenant,
   findUserById,
 } from "../../identity/api/identity";
+import { AuthorityOutsideMatrixError } from "../domain/v31-errors";
+import * as v31Store from "../infrastructure/v31.store";
 import {
   SignatureDocTypeInvalidError,
   SignatureExpiredError,
@@ -56,10 +59,15 @@ import * as store from "../infrastructure/signature.store";
  *   sweep — the honest end, recorded, the refusal typed) and INVALIDATED
  *   (the drift) are the register's own acts.
  *
- * - THE SIGNING-AUTHORITY RECORD: the authority_outcome column records
- *   the L1-13 matrix check at signature time (D-18 binds the real
- *   matrix at W-146 — this wave records NOT_APPLICABLE, the seam
- *   shipped and the matrix's own wave named).
+ * - THE SIGNING-AUTHORITY CHECK AT SIGNATURE TIME (D-17/D-18's own
+ *   binding): the USER signer's membership role resolves through the
+ *   identity api and probes THE L1-13 MATRIX (the W-146
+ *   signing-authority rules — the effective, delegation-aware read); a
+ *   matrix-COVERED document type with no active rule for the signer's
+ *   role refuses the signature typed (`AUTHORITY_OUTSIDE_MATRIX`); an
+ *   uncovered type records the honest NOT_APPLICABLE — the matrix
+ *   governs where it exists, never a blanket block. The checked rule
+ *   is recorded on the request (the authority record).
  *
  * - THE APPEND-ONLY LEDGER: `signature_events` carries INSERT + SELECT
  *   only — the store has no update/delete functions (the 0185 grants'
@@ -244,10 +252,13 @@ export class SignatureService {
     return this.signerHop(tenantId, id, "VIEWED", evidence);
   }
 
-  /** THE SIGNATURE ITSELF — the re-verification + the
-   * signing-authority record (the L1-13 seam: NOT_APPLICABLE at this
-   * wave, the matrix binds at W-146) + the SIGNED terminal with the
-   * completed_at stamp. */
+  /** THE SIGNATURE ITSELF — the re-verification + **THE SIGNING-AUTHORITY
+   * CHECK AT SIGNATURE TIME** (D-17/D-18's own binding — the L1-13
+   * matrix: the USER signer's membership role × the document axis; a
+   * matrix-COVERED document type with no active rule for the signer's
+   * role refuses the signature typed — the acceptance #8 law; an
+   * uncovered type records the honest NOT_APPLICABLE — the matrix governs
+   * where it exists) + the SIGNED terminal with the completed_at stamp. */
   async sign(
     tenantId: string,
     id: string,
@@ -260,12 +271,44 @@ export class SignatureService {
     if (outcome.kind === "DRIFT") {
       throw new SignatureHashDriftError(outcome.requestNo);
     }
-    // THE SIGNING-AUTHORITY RECORD (the L1-13 seam at signature time —
-    // D-18's matrix lands at W-146; this wave records the honest
-    // NOT_APPLICABLE, the seam shipped).
+    // THE SIGNING-AUTHORITY CHECK (the L1-13 matrix at the signature
+    // seam — the W-146 binding over the W-145 placeholder): the USER
+    // signer's role resolves through their ACTIVE membership; the
+    // document axis maps to the matrix's lowercase key.
+    let authorityRuleNo: string | null = null;
+    let authorityOutcome: "PASS" | "REJECTED" | "NOT_APPLICABLE" = "NOT_APPLICABLE";
     return withTenant(tenantId, async () => {
+      const request = await store.findRequestById(id);
+      if (request === undefined) {
+        throw new SignatureRequestNotFoundError(id);
+      }
+      if (request.signerType === "USER" && request.signerUserId !== null) {
+        const membership = await findMembershipForUserInTenant(
+          request.signerUserId,
+          tenantId,
+        );
+        const role =
+          membership === undefined
+            ? undefined
+            : await findRoleInTenant(tenantId, membership.roleId);
+        if (role !== undefined) {
+          const docKey = request.docType.toLowerCase();
+          const rules = await v31Store.findEffectiveRules(role.key, docKey);
+          const covered = await v31Store.documentTypeCovered(docKey);
+          if (rules.length > 0) {
+            authorityOutcome = "PASS";
+            authorityRuleNo = rules[0]!.ruleNo;
+          } else if (covered) {
+            // A matrix-COVERED document type with no active rule for the
+            // signer's role: the typed rejection (the acceptance #8 law
+            // — a signature request outside the matrix).
+            throw new AuthorityOutsideMatrixError(role.key, docKey);
+          }
+        }
+      }
       await store.updateRequest(id, {
-        authorityOutcome: "NOT_APPLICABLE",
+        authorityOutcome,
+        authorityRuleNo,
         authorityCheckedAt: new Date().toISOString(),
         updatedBy: null,
       });

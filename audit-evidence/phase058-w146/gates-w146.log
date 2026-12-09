@@ -1,0 +1,27 @@
+== gates (W-146, 2026-12-09) ==
+
+== the sequential regression (isolation + flows + http + jobs + the platform twin + the golden close-cycle pair + the notifications folder) ==
+ Test Files  9 passed (9)
+      Tests  2562 passed (2562)
+
+== drift CLI ==
+[permissions-drift] OK — matrix 431 keys, seed 431 keys
+
+== docs:validate ==
+35/35 checks passed.
+
+== typecheck (api) ==
+typecheck OK (0 errors)
+
+== lint (api) ==
+lint OK (0 problems)
+
+== api unit battery ==
+ Test Files  107 passed (107)
+      Tests  1347 passed (1347)
+ (the migrations manifest spec's head pin extended to 0191 in the SAME increment)
+
+== the route constants (the register's own recount) ==
+ROUTE_PERMISSIONS=1562 (1,551 → 1,562 — the eleven v3.1 routes)
+SESSION_ROUTES=41 (unchanged)
+PUBLIC_ROUTES=22 (unchanged)

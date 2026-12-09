@@ -142,6 +142,23 @@ import {
   SignatureStatusTransitionError,
 } from "../../modules/governance/domain/signature-errors";
 import {
+  AuthorityCeilingInvalidError,
+  AuthorityDelegationInvalidError,
+  AuthorityOutsideMatrixError,
+  AuthorityRuleNotFoundError,
+  AuthorityShapeInvalidError,
+  AuthorityWindowInvalidError,
+  ObligationDueRuleInvalidError,
+  ObligationFamilyInvalidError,
+  ObligationNotFoundError,
+  ObligationPenaltyInvalidError,
+  ObligationStatusTransitionError,
+  ResolutionAmendmentRequiredError,
+  ResolutionDatesInvalidError,
+  ResolutionNotFoundError,
+  ResolutionStatusTransitionError,
+} from "../../modules/governance/domain/v31-errors";
+import {
   AccountLockedError,
   ForbiddenError,
   InvalidCredentialsError,
@@ -2370,6 +2387,39 @@ function domainStatus(error: DomainError): number {
     error instanceof SignatureHashInvalidError ||
     error instanceof SignatureDocTypeInvalidError ||
     error instanceof SignatureSignerAxisError
+  ) {
+    return HttpStatus.UNPROCESSABLE_ENTITY;
+  }
+  // PHASE-058 (W-146 — T-13b, D-18): the v3.1 registers' typed statuses
+  // — the not-founds (404: A7 parity), the outside-matrix rejection at
+  // signature time + the ladder refusals (409 — the acceptance #8
+  // law's carrier), and the validation floors (422 — the shapes, the
+  // windows, the delegation's floors, the due/recurrence closed shape,
+  // the penalty pair, the amendment text).
+  if (
+    error instanceof AuthorityRuleNotFoundError ||
+    error instanceof ResolutionNotFoundError ||
+    error instanceof ObligationNotFoundError
+  ) {
+    return HttpStatus.NOT_FOUND;
+  }
+  if (
+    error instanceof AuthorityOutsideMatrixError ||
+    error instanceof ResolutionStatusTransitionError ||
+    error instanceof ObligationStatusTransitionError
+  ) {
+    return HttpStatus.CONFLICT;
+  }
+  if (
+    error instanceof AuthorityShapeInvalidError ||
+    error instanceof AuthorityWindowInvalidError ||
+    error instanceof AuthorityCeilingInvalidError ||
+    error instanceof AuthorityDelegationInvalidError ||
+    error instanceof ResolutionDatesInvalidError ||
+    error instanceof ResolutionAmendmentRequiredError ||
+    error instanceof ObligationFamilyInvalidError ||
+    error instanceof ObligationDueRuleInvalidError ||
+    error instanceof ObligationPenaltyInvalidError
   ) {
     return HttpStatus.UNPROCESSABLE_ENTITY;
   }
