@@ -111,7 +111,9 @@ The per-class column inventories at v1 (live schema, migration chain 0195):
 - **The audit trail** (`audit_events`): the platform's own append-only evidence stays with
   the instance plane (the pg_dump tier carries it).
 
-## 3. The bundle format (`erp.snapshot/1`)
+## 3. The bundle formats
+
+### 3.1 The recovery snapshot — `erp.snapshot/1` (the `platform.backups` plane, T-02)
 
 ```json
 {
@@ -138,6 +140,48 @@ The per-class column inventories at v1 (live schema, migration chain 0195):
   the drill's drift check is byte equality, never an approximation.
 - **The artifact digest** on the job row (`checksum_sha256`) is the SHA-256 of the
   artifact BYTES — byte-verify the stored object against the row any time.
+
+### 3.2 The portability bundle — `erp.export/1` (the `platform.exports` plane, T-03)
+
+The SAME catalog + the SAME raw-row extraction + the SAME restore machinery as the
+snapshot — **the substrate is shared; the contract differs**: the portability register
+(`tenant_export_jobs`, the `EXP-YYYY-NNNNNN` numbers) carries BOTH the machine rows and
+the human alternates under ONE artifact per the requested format:
+
+```json
+{
+  "format": "erp.export/1",
+  "schemaManifestVersion": 1,
+  "formatKind": "JSON" | "CSV" | "BOTH",
+  "sourceTenantId": "<uuid>",
+  "takenAt": "<ISO-8601 UTC>",
+  "canonicalSha256": "<sha256 — the same canonical formula as the snapshot>",
+  "entityCounts": { "class": rows, "...": 0 },
+  "classSums": { "class": { "axis": "<exact text sum|null>" } },
+  "classes": [
+    { "key": "partners", "table": "partners", "count": 2,
+      "rows": [ { …machine rows, verbatim PG wire… } ],
+      "csv": "id,tenant_id,…\n…" }
+  ]
+}
+```
+
+- **The machine rows** (`rows`) are the reconstruction source — verbatim PG jsonb,
+  the same wire laws (never a JS float).
+- **The CSV alternates** (`csv`) are the human/spreadsheet contract: the header is
+  the LIVE schema's column order (information_schema, ordinal); every field extracts
+  as TEXT server-side (`row->>'col'` — money exact: `15000.2500`, never `15000.25`);
+  NULL renders as an empty field; the RFC-4180-lite quoting applies only on the TEXT
+  side (a JS number never rides this path). LF line endings, no trailing newline —
+  deterministic.
+- **The register's evidence** (`entity_counts` on the `tenant_export_jobs` row) is the
+  reconstruction drill's own reconciliation set; the single artifact carries the digest
+  (`checksum_sha256` — byte-verify any time) and the download presigns through the files
+  module's A11 tenant-prefix law (never another tenant's object).
+- **The reconstruction (TB-32)** rebuilds a FRESH tenant from the machine rows through
+  the SAME restore machinery as the recorded drill (§4's discipline verbatim — the
+  id-translation re-graft + the inverse-translated verify); a CSV-only bundle refuses
+  the reconstruction TYPED (the human alternates are not a machine source).
 
 ## 4. The restore discipline
 
@@ -211,3 +255,7 @@ is the wave's evidence envelope (`audit-evidence/phase059-w154/`).
 
 > **Changelog:** v1 (2026-12-09, PHASE-059 W-154) — the twenty-one-class foundation; the
 > two-tier honesty; the canonical-digest drift proof; the recorded drill protocol.
+> v1.1 (2026-12-09, PHASE-059 W-155) — the portability bundle `erp.export/1` joins the
+> contract: the machine rows + the CSV alternates under the register's single
+> artifact, the reconstruction (TB-32) over the SAME restore machinery, the download
+> presign's A11 law.

@@ -1068,6 +1068,43 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/platform/backups/:id/drill",
     permission: "platform.backups",
   },
+  // PHASE-059 (W-155 — T-03, CR-29/TB-32, dated 2026-12-09; the
+  // 0195-seeded platform.exports key — matrix §3.35): the full-data
+  // export bundle console's session-plane family — the portability job
+  // create (JSON | CSV | BOTH per class over the documented catalog —
+  // the W-154 substrate shared), the tenant's register board, the job
+  // detail (the entity-counts evidence), the QUEUED cancel act, and THE
+  // DOWNLOAD presign (the A11 tenant-prefix law — the URL can never
+  // fetch another tenant's object). platform_admin ONLY (the 0060
+  // law); TB-32's reconstruction proof lives in the wave's own DB spec
+  // (the fresh-tenant rebuild reconciled against the register's own
+  // evidence).
+  // ROUTE_PERMISSIONS 1,567 → 1,572.
+  {
+    method: "POST",
+    path: "/api/v1/platform/exports",
+    permission: "platform.exports",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/platform/exports",
+    permission: "platform.exports",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/platform/exports/:id",
+    permission: "platform.exports",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/platform/exports/:id/cancel",
+    permission: "platform.exports",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/platform/exports/:id/download",
+    permission: "platform.exports",
+  },
   // -- PHASE-004: tenancy tenant-plane routes (matrix §3.9) ---------------
   {
     method: "GET",

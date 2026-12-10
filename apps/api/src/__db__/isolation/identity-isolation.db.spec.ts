@@ -8011,16 +8011,25 @@ describe("PHASE-059 platform-variant trust tables (the documented platform-scope
     const app = await appClient();
     await app.query("BEGIN");
     await app.query(`SELECT set_config('erp.platform_scope', 'on', true)`);
+    // [Dated 2026-12-09 (PHASE-059 W-155 — the corpus-coexistence law):
+    // the intent is "the PLATFORM GUC OPENS the trust tables" — the OWN
+    // probe rows must be visible. An exact GLOBAL count was the W-153
+    // standalone-run artifact: the ops-explain-budgets corpus legitimately
+    // seeds 2000+ tickets/incidents/articles in a shared suite run, so the
+    // pin moved to the probe-row floor (never a stale exact count).]
     const tickets = await app.query<{ n: number }>(
-      `SELECT count(*)::int AS n FROM support_tickets`,
+      `SELECT count(*)::int AS n FROM support_tickets WHERE id IN
+         ('59000011-0000-4000-8000-000000000009', '59000011-0000-4000-8000-00000000000A')`,
     );
     expect(tickets.rows[0]?.n).toBe(2);
     const components = await app.query<{ n: number }>(
-      `SELECT count(*)::int AS n FROM status_components`,
+      `SELECT count(*)::int AS n FROM status_components WHERE id IN
+         ('59000013-0000-4000-8000-000000000009', '59000013-0000-4000-8000-00000000000A')`,
     );
     expect(components.rows[0]?.n).toBe(2);
     const kb = await app.query<{ n: number }>(
-      `SELECT count(*)::int AS n FROM kb_articles`,
+      `SELECT count(*)::int AS n FROM kb_articles WHERE id IN
+         ('59000015-0000-4000-8000-000000000009')`,
     );
     expect(kb.rows[0]?.n).toBe(1);
     await app.query("ROLLBACK");

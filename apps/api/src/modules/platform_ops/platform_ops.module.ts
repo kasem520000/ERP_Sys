@@ -3,8 +3,11 @@ import { Inject, Module, type OnModuleInit } from "@nestjs/common";
 import { AuditModule } from "../audit/audit.module";
 import { FilesModule } from "../files/files.module";
 import { BackupService } from "./application/backup-service";
+import { ExportService } from "./application/export-service";
 import { registerBackupRunJob } from "./infrastructure/backup.job";
+import { registerExportRunJob } from "./infrastructure/export.job";
 import { PlatformBackupController } from "./presentation/backup.controller";
+import { PlatformExportController } from "./presentation/export.controller";
 
 /**
  * PHASE-059 (W-154 — T-02, CR-29/H-19, dated 2026-12-09): THE PLATFORM
@@ -15,14 +18,21 @@ import { PlatformBackupController } from "./presentation/backup.controller";
  * this module as they ship (the exports W-155 · the quotas W-157 · the
  * jobs console W-159 · the sandboxes W-161 · the finops/archival W-167).
  *
- * The layer rules carried: the stores-before pattern (the register's
+ * PHASE-059 (W-155 — T-03, CR-29/TB-32): the export bundle plane joins —
+ * the portability register (`tenant_export_jobs`: JSON + CSV per class
+ * over the SAME documented catalog, the manifest version, the
+ * entity-counts evidence) + the download presign + the reconstruction
+ * path over the SAME restore machinery (the substrate-shared law: one
+ * catalog, one restore path, two registers).
+ *
+ * The layer rules carried: the stores-before pattern (the registers'
  * ONLY writers live in infrastructure); the queue of record is pg-boss
  * (the engine itself NEVER modified — the phase doc §2's fence); the
  * audit trail rides the AuditModule's platform ledger; the artifacts
  * ride the FilesModule's sealed write path (never a widened upload
  * allow-list). This module NEVER posts (ledger-free by design — the
- * snapshot path only READS business rows; the restore path only
- * INSERTS into a FRESH drill target; the red line §6.3).
+ * snapshot/export paths only READ business rows; the restore/rebuild
+ * paths only INSERT into FRESH targets; the red line §6.3).
  */
 @Module({
   imports: [AuditModule, FilesModule],
@@ -32,6 +42,11 @@ import { PlatformBackupController } from "./presentation/backup.controller";
     // platform_admin only — the 0060 law; ROUTE_PERMISSIONS 1,562 →
     // 1,567 in the same increment).
     PlatformBackupController,
+    // PHASE-059 (W-155 — T-03): the export console's session-plane
+    // family on the 0195-seeded platform.exports key (matrix §3.35;
+    // platform_admin only; ROUTE_PERMISSIONS 1,567 → 1,572 in the same
+    // increment — the portability register + the presigned download).
+    PlatformExportController,
   ],
   providers: [
     // PHASE-059 (W-154 — T-02, D-02): the backup/restore service — the
@@ -39,11 +54,20 @@ import { PlatformBackupController } from "./presentation/backup.controller";
     // the end-to-end timings (ledger-free by design, the red line
     // §6.3).
     BackupService,
+    // PHASE-059 (W-155 — T-03, D-03): the export bundle service — the
+    // portability register's job (JSON + CSV per class, the manifest
+    // version, the entity-counts evidence) + the download presign +
+    // the reconstruction path (ledger-free by design, the red line
+    // §6.3).
+    ExportService,
   ],
-  exports: [BackupService],
+  exports: [BackupService, ExportService],
 })
 export class PlatformOpsModule implements OnModuleInit {
-  constructor(@Inject(BackupService) private readonly backups: BackupService) {}
+  constructor(
+    @Inject(BackupService) private readonly backups: BackupService,
+    @Inject(ExportService) private readonly exports: ExportService,
+  ) {}
 
   async onModuleInit(): Promise<void> {
     // PHASE-059 (W-154 — T-02): the backup worker transport — the
@@ -51,5 +75,8 @@ export class PlatformOpsModule implements OnModuleInit {
     // registration failure never takes the module down; the job row is
     // the record, the queue the transport).
     await registerBackupRunJob(this.backups).catch(() => undefined);
+    // PHASE-059 (W-155 — T-03): the export worker transport — the backup
+    // queue's own twin (the same degraded-boot discipline verbatim).
+    await registerExportRunJob(this.exports).catch(() => undefined);
   }
 }

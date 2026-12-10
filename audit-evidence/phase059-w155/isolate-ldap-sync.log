@@ -1,0 +1,80 @@
+
+> @erp/api@0.1.0 test:db /home/z/ERP_Sys/apps/api
+> vitest run --config vitest.db.config.ts src/__db__/identity/ldap.db.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... ok
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-10 00:16:56.781 UTC [8928] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-10 00:16:56.781 UTC [8928] LOG:  listening on IPv6 address "::1", port 46415
+2026-12-10 00:16:56.781 UTC [8928] LOG:  listening on IPv4 address "127.0.0.1", port 46415
+
+2026-12-10 00:16:56.782 UTC [8928] LOG:  listening on Unix socket "/tmp/.s.PGSQL.46415"
+
+2026-12-10 00:16:56.783 UTC [8931] LOG:  database system was shut down at 2026-12-10 00:16:56 UTC
+
+2026-12-10 00:16:56.785 UTC [8928] LOG:  database system is ready to accept connections
+
+ ✓ src/__db__/identity/ldap.db.spec.ts (13 tests) 318ms
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  00:16:55
+   Duration  7.42s (transform 546ms, setup 0ms, collect 1.23s, tests 318ms, environment 0ms, prepare 54ms)
+
+2026-12-10 00:17:03.377 UTC [8928] LOG:  received fast shutdown request
+2026-12-10 00:17:03.377 UTC [8928] LOG:  aborting any active transactions
+2026-12-10 00:17:03.379 UTC [8928] LOG:  background worker "logical replication launcher" (PID 8934) exited with exit code 1
+2026-12-10 00:17:03.379 UTC [8929] LOG:  shutting down
+2026-12-10 00:17:03.379 UTC [8929] LOG:  checkpoint starting: shutdown immediate
+
+2026-12-10 00:17:03.406 UTC [8929] LOG:  checkpoint complete: wrote 3540 buffers (21.6%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.015 s, sync=0.011 s, total=0.027 s; sync files=3614, longest=0.001 s, average=0.001 s; distance=35868 kB, estimate=35868 kB; lsn=0/37E5C18, redo lsn=0/37E5C18
+
+2026-12-10 00:17:03.414 UTC [8928] LOG:  database system is shut down
+
+EXIT=0

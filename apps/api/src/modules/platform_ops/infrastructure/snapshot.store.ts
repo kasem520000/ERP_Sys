@@ -362,6 +362,53 @@ function buildNormalizeChain(
   return buildNormalizeChain(translatedColumns, index + 1, swapped, inverseIdMapJson);
 }
 
+/** The EXPORT bundle's envelope (PHASE-059 W-155 — the portability
+ * plane's own reader: `erp.export/1` carries formatKind (JSON | CSV |
+ * BOTH) + the class keys in bundle order; the classes' rows parse in PG
+ * through extractBundleClassArrays — the rows never touch JS). */
+export async function readExportBundleEnvelope(
+  tx: TenantDb,
+  bundleJsonText: string,
+): Promise<{
+  format: string;
+  schemaManifestVersion: number;
+  formatKind: "JSON" | "CSV" | "BOTH";
+  sourceTenantId: string;
+  takenAt: string;
+  canonicalSha256: string;
+  entityCounts: Record<string, number>;
+  classSums: Record<string, Record<string, string | null>>;
+  classes: readonly string[];
+}> {
+  const result = await tx.execute<{
+    format: string;
+    schemaManifestVersion: number;
+    formatKind: "JSON" | "CSV" | "BOTH";
+    sourceTenantId: string;
+    takenAt: string;
+    canonicalSha256: string;
+    entityCounts: Record<string, number>;
+    classSums: Record<string, Record<string, string | null>>;
+    classes: string[];
+  }>(sql`
+    SELECT b->>'format' AS format,
+      (b->>'schemaManifestVersion')::int AS "schemaManifestVersion",
+      b->>'formatKind' AS "formatKind",
+      b->>'sourceTenantId' AS "sourceTenantId",
+      b->>'takenAt' AS "takenAt",
+      b->>'canonicalSha256' AS "canonicalSha256",
+      (b->'entityCounts')::jsonb AS "entityCounts",
+      COALESCE(b->'classSums', '{}'::jsonb) AS "classSums",
+      ARRAY(SELECT c->>'key' FROM jsonb_array_elements(b->'classes') c) AS classes
+    FROM (SELECT ${bundleJsonText}::jsonb AS b) envelope
+  `);
+  const row = result.rows[0];
+  if (row === undefined) {
+    throw new Error("export bundle envelope is unreadable");
+  }
+  return row;
+}
+
 /** The bundle's per-class rows arrays extracted IN POSTGRES (the whole
  * bundle parses once server-side; the arrays return as texts — the
  * rows still never round-trip a JS number). Ordered by the bundle's
@@ -429,6 +476,34 @@ export async function countClassRows(tx: TenantDb, entry: SnapshotClass): Promis
     SELECT count(*)::text AS count FROM ${sql.identifier(entry.table)} t
   `);
   return Number(result.rows[0]?.count ?? 0);
+}
+
+/**
+ * THE PER-CLASS CSV FIELD ROWS (the export bundle's CSV alternates,
+ * PHASE-059 W-155 — TB-32): every field extracts as TEXT server-side
+ * (`r->>'col'` — numerics exact, jsonb as its own text render), and the
+ * row packs as a jsonb_build_array of STRINGS — JSON.parse in JS is
+ * safe here (every element is a string or null; a numeric never rides
+ * a JS number on this path, the same wire law as the bundle rows).
+ */
+export async function selectClassFieldRows(
+  tx: TenantDb,
+  columns: readonly RestoreColumn[],
+  rowsJsonText: string,
+): Promise<readonly (string | null)[][]> {
+  if (rowsJsonText === "[]") {
+    return [];
+  }
+  const fields = columns.map((column) =>
+    column.dataType === "jsonb"
+      ? sql`(r.value->${column.name})::text`
+      : sql`(r.value->>${column.name})`,
+  );
+  const result = await tx.execute<{ fields: string }>(sql`
+    SELECT (jsonb_build_array(${sql.join(fields, sql`, `)}))::text AS fields
+    FROM jsonb_array_elements(${rowsJsonText}::jsonb) AS r(value)
+  `);
+  return result.rows.map((row) => JSON.parse(row.fields) as (string | null)[]);
 }
 
 /**

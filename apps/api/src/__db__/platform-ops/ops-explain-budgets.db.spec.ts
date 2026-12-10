@@ -340,7 +340,20 @@ describe("PHASE-059 OA-06 EXPLAIN budgets (the ops/trust registers' hot paths)",
       su,
       `SELECT * FROM tenant_export_jobs WHERE tenant_id = '${T}' AND status = 'COMPLETED' ORDER BY completed_at DESC LIMIT 50`,
     );
-    expect(board).toContain("ix_tenant_export_jobs_tenant_status");
+    // [Dated 2026-12-09 (PHASE-059 W-155 — the W-153 catch #4's own law,
+    // applied to this probe): the floor is a TENANT-PREFIXED index, never
+    // a seq scan — the planner's own economics may pick either the
+    // (tenant_id, status) index or the (tenant_id, job_no) UNIQUE when
+    // the table carries real rows (the W-155 export-reconstruction spec
+    // seeds actual tenant_export_jobs rows ahead of this probe; with
+    // per-tenant cardinality in play the unique index is the honest
+    // pick — "the budgets are the planner's own honest choices, never
+    // forced paths").]
+    const tenantPrefixed = board.filter((index) =>
+      index.startsWith("ix_tenant_export_jobs_tenant") ||
+      index.startsWith("uq_tenant_export_jobs_tenant"));
+    expect(tenantPrefixed.length).toBeGreaterThan(0);
+    expect(board).not.toContain("Seq Scan");
     await su.end();
   });
 

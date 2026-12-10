@@ -1554,6 +1554,19 @@ their own aggregate; NO permission key, NO platform leak).
 > hold NONE of them (the 0060 law re-proven by the identity-flows checklist at the
 > wave's gates).
 
+> **[Dated 2026-12-09 (PHASE-059 W-155 — T-03, the export bundle wave):
+> ROUTE_PERMISSIONS 1,567 → 1,572 — the SECOND platform.* family binds its key.]** The
+> `/api/v1/platform/exports` console family lands on the 0195-seeded `platform.exports`
+> key (five session-plane routes: the portability bundle create (JSON | CSV | BOTH per
+> class over the documented catalog — the W-154 substrate shared) · the tenant's
+> register board · the job detail (the entity-counts evidence the reconstruction
+> drill reconciles against) · the QUEUED cancel act · THE DOWNLOAD presign — the A11
+> tenant-prefix law holds: the URL can never fetch another tenant's object). The same
+> platform-plane laws carry verbatim (the guard's skip, the per-operation scoping, the
+> per-use audits); the catalog stays 441 = 441 and the grant count stays 20. TB-32's
+> reconstruction proof (the fresh-tenant rebuild from the bundle) lives in the wave's
+> own DB spec — the register's entity_counts is the reconciliation evidence.
+
 ## 4. Segregation of duties & approval limits
 
 1. **Creator ≠ approver** for every approval-separated action, unless the tenant enables
