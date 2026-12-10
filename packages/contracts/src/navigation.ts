@@ -2185,6 +2185,26 @@ export const NAV_ITEMS: readonly NavItem[] = [
     archetype: "list-search",
     order: 100,
   },
+  // PHASE-059 (W-162 — T-10, CR-29/PL-19, D-10): the status ops console's
+  // nav row — the operator's board over the 0193 trust registers (the
+  // components' uptime + the SLA publication + the incidents feed's
+  // manual entry + the lifecycle ladder). The W-159 precedent's own
+  // gates carried verbatim: the `platform.ops_console` ENTITLEMENT key +
+  // the 0195-seeded `platform.status` permission key (platform_admin
+  // only — the 0060 law). The PUBLIC /status page (the marketing
+  // group) is ungated — this row points at the OPS console only.
+  {
+    id: "platform.status",
+    parentGroup: "settings",
+    label: { ar: "حالة المنصة والتشغيل", en: "Platform status ops" },
+    icon: "activity",
+    route: "/platform/status",
+    permission: "platform.status",
+    featureKey: "platform.ops_console",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 101,
+  },
   // PHASE-029 (T11): the payroll module fills the pre-registered `hr` group
   // (NAVIGATION_MODEL §1 group 10 — الموظفون والرواتب / HR & Payroll; the
   // group row shipped at PHASE-013 with zero items, waiting for this

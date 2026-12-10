@@ -122,6 +122,7 @@ import {
   Scroll,
   UserCog,
   Siren,
+  Activity,
 } from "lucide-react";
 
 import { cn } from "./cn";
@@ -213,6 +214,7 @@ export const ICON_REGISTRY = {
   "layers": Layers,
   "truck": Truck,
   "boxes": Boxes,
+  "activity": Activity,
   "ledger": Landmark,
   "landmark": Landmark,
   "banknote": Banknote,

@@ -1231,6 +1231,20 @@ export const MIGRATIONS: readonly string[] = [
   // table delta, guard functions only); the Drizzle mirror unchanged
   // (functions live in SQL only).
   "0197_append_only_purge_exemptions",
+  // PHASE-059 (W-162 — T-10, D-10; the wave's own dated slot — the
+  // in-flight precedent, the 0181/0188/0189 public-resolution class):
+  // THE STATUS PAGE PUBLIC RESOLUTION — the TWO pre-session SECURITY
+  // DEFINER projections the public /status page reads through (the
+  // 0193 contract's own landing: «the PUBLIC pages read through
+  // SECURITY DEFINER projections — the pre-session public-resolution
+  // functions land as their own dated in-flight slot WITH the service
+  // wave, never here»): erp.public_status_components() + erp.
+  // public_status_incidents(p_limit) — the show_publicly floor AT the
+  // function (a dark component or an internal incident NEVER renders),
+  // read-only, definer-owned. The chain 197 → 198; catalog 447 (ZERO
+  // table delta, functions only); the Drizzle mirror unchanged
+  // (functions live in SQL only).
+  "0198_status_public_resolution",
 ];
 
 /**

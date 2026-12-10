@@ -10125,6 +10125,90 @@ export interface Dictionary {
   sandboxesConsoleLiveRow: string;
   sandboxesConsoleEmpty: string;
   sandboxesConsoleFootnote: string;
+
+  // PHASE-059 (W-162 — T-10, CR-29/PL-19): the public status page — the
+  // anonymous trust surface (uptime + the incidents feed + the published
+  // SLA table — the 0198 published rows only, fully bilingual).
+  statusPageTitle: string;
+  statusPageIntro: string;
+  statusPageAllOperational: string;
+  statusPageDegradedBanner: string;
+  statusPageOutageBanner: string;
+  statusPageNoComponents: string;
+  statusPageComponentsHeading: string;
+  statusPageColComponent: string;
+  statusPageColStatus: string;
+  statusPageColSlaTarget: string;
+  statusPageColUptime: string;
+  statusPageSlaHeading: string;
+  statusPageSlaNote: string;
+  statusPageIncidentsHeading: string;
+  statusPageResolvedHeading: string;
+  statusPageNoIncidents: string;
+  statusPageNoResolved: string;
+  statusPageUpdatesHeading: string;
+  statusPageStartedAt: string;
+  statusPageResolvedAt: string;
+  statusPageFeedNote: string;
+
+  // PHASE-059 (W-162 — T-10, CR-29/PL-19): the status ops console — the
+  // operator's board over the 0193 trust registers (the components +
+  // the incidents feed's manual entry + the lifecycle ladder).
+  statusConsoleTitle: string;
+  statusConsoleSubtitle: string;
+  statusConsoleComponentsTitle: string;
+  statusConsoleIncidentsTitle: string;
+  statusConsoleRefresh: string;
+  statusConsoleColComponent: string;
+  statusConsoleColStatus: string;
+  statusConsoleColSla: string;
+  statusConsoleColUptime: string;
+  statusConsoleColPublic: string;
+  statusConsoleColActive: string;
+  statusConsoleEmptyComponents: string;
+  statusConsoleEmptyIncidents: string;
+  statusConsoleNewComponent: string;
+  statusConsoleNewIncident: string;
+  statusConsoleFormKey: string;
+  statusConsoleFormName: string;
+  statusConsoleFormNameAr: string;
+  statusConsoleFormStatus: string;
+  statusConsoleFormSla: string;
+  statusConsoleFormSort: string;
+  statusConsoleFormPublic: string;
+  statusConsoleFormComponent: string;
+  statusConsoleFormSeverity: string;
+  statusConsoleFormTitle: string;
+  statusConsoleFormTitleAr: string;
+  statusConsoleFormImpact: string;
+  statusConsoleFormImpactAr: string;
+  statusConsoleFormNote: string;
+  statusConsoleCreateComponentToast: string;
+  statusConsoleComponentUpdatedToast: string;
+  statusConsoleIncidentCreatedToast: string;
+  statusConsoleTransitionedToast: string;
+  statusConsoleUpdateAppendedToast: string;
+  statusConsoleSetStatusAction: string;
+  statusConsoleMoveToAction: string;
+  statusConsoleAppendAction: string;
+  statusConsoleCloseForm: string;
+  statusConsoleExpandTimeline: string;
+  statusConsoleFootnote: string;
+
+  // PHASE-059 (W-162 — T-10): the 0193 status vocabularies (the registers'
+  // own CHECK floors — the label maps in messages.ts).
+  statusVocabOperational: string;
+  statusVocabDegraded: string;
+  statusVocabPartialOutage: string;
+  statusVocabOutage: string;
+  statusVocabMaintenance: string;
+  incidentVocabInvestigating: string;
+  incidentVocabIdentified: string;
+  incidentVocabMonitoring: string;
+  incidentVocabResolved: string;
+  severityVocabMinor: string;
+  severityVocabMajor: string;
+  severityVocabCritical: string;
 }
 
 const ar: Dictionary = {
@@ -20209,6 +20293,86 @@ const ar: Dictionary = {
   sandboxesConsoleEmpty: "لا صناديق معزولة بعد",
   sandboxesConsoleFootnote:
     "المسح المجدول يعمل كل يوم في 02:45 UTC مسبقًا؛ إذا ظهر صندوق معلّقًا دون أمارة الحذف فإن المعتمد ذهب عن محو البيانات غير مهيأ— المسار التدميري لا يعمل على تجمع التطبيق أبدًا.",
+  // PHASE-059 (W-162 — T-10, CR-29/PL-19): صفحة الحالة العامة.
+  statusPageTitle: "حالة المنصة",
+  statusPageIntro:
+    "توفر مكوّنات المنصة والأحداث الجارية واتفاقيات مستوى الخدمة المنشورة — تُحدَّث هذه الصفحة من سجل التشغيل الخاص بالمشغّلين.",
+  statusPageAllOperational: "كل المكوّنات تعمل",
+  statusPageDegradedBanner: "بعض المكوّنات متدهورة",
+  statusPageOutageBanner: "انقطاع قائم في بعض المكوّنات",
+  statusPageNoComponents: "لا مكوّنات منشورة بعد",
+  statusPageComponentsHeading: "المكوّنات والتوفر",
+  statusPageColComponent: "المكوّن",
+  statusPageColStatus: "الحالة",
+  statusPageColSlaTarget: "هدف الاتفاقية",
+  statusPageColUptime: "القياس (90 يومًا)",
+  statusPageSlaHeading: "اتفاقيات مستوى الخدمة المنشورة",
+  statusPageSlaNote:
+    "عمود «هدف الاتفاقية» هو التعهد المنشور، وعمود «القياس» هو القيمة المقيسة الفعلية على نافذة 90 يومًا — القياس دليل مسجّل لا وعد.",
+  statusPageIncidentsHeading: "الأحداث الجارية",
+  statusPageResolvedHeading: "الأحداث المحسومة الأخيرة",
+  statusPageNoIncidents: "لا أحداث جارية الآن",
+  statusPageNoResolved: "لا أحداث محسومة منشورة في النافذة الأخيرة",
+  statusPageUpdatesHeading: "الخط الزمني للتحديثات",
+  statusPageStartedAt: "بدأ في",
+  statusPageResolvedAt: "حُسم في",
+  statusPageFeedNote:
+    "يدخل مشغّلو المنصة الأحداث يدويًا من لوحة التشغيل الآن؛ وسيُغذَّى الجدول تلقائيًا من منصة الأحداث والويبهوك (PHASE-055) متى فُعِّل ذلك التكامل — وهذا القيد مسجَّل بشفافية.",
+  // PHASE-059 (W-162 — T-10, CR-29/PL-19): لوحة تشغيل الحالة.
+  statusConsoleTitle: "حالة المنصة — لوحة التشغيل",
+  statusConsoleSubtitle:
+    "سجل المكوّنات (التوفر + اتفاقيات الخدمة المنشورة) وسجل الأحداث (الدخول اليدوي + سلم الحياة + الخط الزمني). كل فعل يُسجَّل في سجل التدقيق المنصة باسم المشغّل.",
+  statusConsoleComponentsTitle: "المكوّنات",
+  statusConsoleIncidentsTitle: "الأحداث",
+  statusConsoleRefresh: "تحديث",
+  statusConsoleColComponent: "المكوّن",
+  statusConsoleColStatus: "الحالة",
+  statusConsoleColSla: "هدف الاتفاقية",
+  statusConsoleColUptime: "القياس (90ي)",
+  statusConsoleColPublic: "منشور",
+  statusConsoleColActive: "أحداث جارية",
+  statusConsoleEmptyComponents: "لا مكوّنات بعد",
+  statusConsoleEmptyIncidents: "لا أحداث بعد",
+  statusConsoleNewComponent: "مكوّن جديد",
+  statusConsoleNewIncident: "حدث جديد",
+  statusConsoleFormKey: "المفتاح (حروف لاتينية صغيرة/أرقام/-/_؛ 2–40)",
+  statusConsoleFormName: "الاسم (إنجليزي)",
+  statusConsoleFormNameAr: "الاسم (عربي)",
+  statusConsoleFormStatus: "الحالة",
+  statusConsoleFormSla: "هدف الاتفاقية % (اختياري)",
+  statusConsoleFormSort: "ترتيب العرض",
+  statusConsoleFormPublic: "منشور على الصفحة العامة",
+  statusConsoleFormComponent: "المكوّن المتأثر",
+  statusConsoleFormSeverity: "الخطورة",
+  statusConsoleFormTitle: "العنوان (إنجليزي)",
+  statusConsoleFormTitleAr: "العنوان (عربي، اختياري)",
+  statusConsoleFormImpact: "الأثر (إنجليزي، اختياري)",
+  statusConsoleFormImpactAr: "الأثر (عربي، اختياري)",
+  statusConsoleFormNote: "نص التحديث",
+  statusConsoleCreateComponentToast: "أُنشئ المكوّن {key}",
+  statusConsoleComponentUpdatedToast: "حُدِّث المكوّن {key}",
+  statusConsoleIncidentCreatedToast: "فُتح الحدث {no}",
+  statusConsoleTransitionedToast: "انتقل الحدث {no} إلى {status}",
+  statusConsoleUpdateAppendedToast: "أُضيف تحديث إلى الحدث {no}",
+  statusConsoleSetStatusAction: "تطبيق",
+  statusConsoleMoveToAction: "انقل إلى {status}",
+  statusConsoleAppendAction: "إضافة التحديث",
+  statusConsoleCloseForm: "إغلاق",
+  statusConsoleExpandTimeline: "التحديثات",
+  statusConsoleFootnote:
+    "السلم أمامي فقط: INVESTIGATING ← IDENTIFIED ← MONITORING ← RESOLVED، و«المحسوم» نهائي — الحدث المتجدد يُفتح حدثًا جديدًا ولا يُعاد فتح المحسوم؛ الخط الزمني إضافي بالختم الزمني ولا يُعدَّل تدوين سابق أبدًا.",
+  statusVocabOperational: "يعمل",
+  statusVocabDegraded: "متدهور",
+  statusVocabPartialOutage: "انقطاع جزئي",
+  statusVocabOutage: "انقطاع",
+  statusVocabMaintenance: "صيانة",
+  incidentVocabInvestigating: "تحت التحقق",
+  incidentVocabIdentified: "حُدد السبب",
+  incidentVocabMonitoring: "مراقبة",
+  incidentVocabResolved: "محسوم",
+  severityVocabMinor: "طفيف",
+  severityVocabMajor: "كبير",
+  severityVocabCritical: "حرج",
 
 };
 
@@ -30313,6 +30477,86 @@ const en: Dictionary = {
   sandboxesConsoleEmpty: "No sandbox tenants yet",
   sandboxesConsoleFootnote:
     "The auto-expiry sweep runs daily at 02:45 UTC; a sandbox shown suspended without the purge badge means the data-wipe credential is not configured — the destructive path never runs on the app pool.",
+  // PHASE-059 (W-162 — T-10, CR-29/PL-19): the public status page.
+  statusPageTitle: "Platform status",
+  statusPageIntro:
+    "The platform's component availability, the live incidents feed, and the published SLA table — this page renders the operators' own operations register.",
+  statusPageAllOperational: "All systems operational",
+  statusPageDegradedBanner: "Some components are degraded",
+  statusPageOutageBanner: "An active outage is in progress",
+  statusPageNoComponents: "No components published yet",
+  statusPageComponentsHeading: "Components & availability",
+  statusPageColComponent: "Component",
+  statusPageColStatus: "Status",
+  statusPageColSlaTarget: "SLA target",
+  statusPageColUptime: "Measured (90d)",
+  statusPageSlaHeading: "Published service-level agreements",
+  statusPageSlaNote:
+    "The SLA-target column is the published commitment; the measured column is the actually recorded evidence over the 90-day window — the measured value is a record, never a promise.",
+  statusPageIncidentsHeading: "Active incidents",
+  statusPageResolvedHeading: "Recently resolved",
+  statusPageNoIncidents: "No active incidents right now",
+  statusPageNoResolved: "No published resolved incidents in the recent window",
+  statusPageUpdatesHeading: "Updates timeline",
+  statusPageStartedAt: "Started",
+  statusPageResolvedAt: "Resolved",
+  statusPageFeedNote:
+    "Incidents are entered manually by the platform operators from the ops console today; the 055 event/webhook feed joins when that automation is enabled — the standing degradation is disclosed here.",
+  // PHASE-059 (W-162 — T-10, CR-29/PL-19): the status ops console.
+  statusConsoleTitle: "Platform status — ops console",
+  statusConsoleSubtitle:
+    "The components register (availability + the published SLAs) and the incidents register (manual entry + the lifecycle ladder + the timeline). Every act is recorded on the platform audit ledger under the operator's identity.",
+  statusConsoleComponentsTitle: "Components",
+  statusConsoleIncidentsTitle: "Incidents",
+  statusConsoleRefresh: "Refresh",
+  statusConsoleColComponent: "Component",
+  statusConsoleColStatus: "Status",
+  statusConsoleColSla: "SLA target",
+  statusConsoleColUptime: "Measured (90d)",
+  statusConsoleColPublic: "Published",
+  statusConsoleColActive: "Active incidents",
+  statusConsoleEmptyComponents: "No components yet",
+  statusConsoleEmptyIncidents: "No incidents yet",
+  statusConsoleNewComponent: "New component",
+  statusConsoleNewIncident: "New incident",
+  statusConsoleFormKey: "Key (lowercase letters/digits/-/_; 2–40)",
+  statusConsoleFormName: "Name (English)",
+  statusConsoleFormNameAr: "Name (Arabic)",
+  statusConsoleFormStatus: "Status",
+  statusConsoleFormSla: "SLA target % (optional)",
+  statusConsoleFormSort: "Display order",
+  statusConsoleFormPublic: "Published on the public page",
+  statusConsoleFormComponent: "Affected component",
+  statusConsoleFormSeverity: "Severity",
+  statusConsoleFormTitle: "Title (English)",
+  statusConsoleFormTitleAr: "Title (Arabic, optional)",
+  statusConsoleFormImpact: "Impact (English, optional)",
+  statusConsoleFormImpactAr: "Impact (Arabic, optional)",
+  statusConsoleFormNote: "Update note",
+  statusConsoleCreateComponentToast: "Component {key} created",
+  statusConsoleComponentUpdatedToast: "Component {key} updated",
+  statusConsoleIncidentCreatedToast: "Incident {no} opened",
+  statusConsoleTransitionedToast: "Incident {no} moved to {status}",
+  statusConsoleUpdateAppendedToast: "Update appended to incident {no}",
+  statusConsoleSetStatusAction: "Apply",
+  statusConsoleMoveToAction: "Move to {status}",
+  statusConsoleAppendAction: "Append update",
+  statusConsoleCloseForm: "Close",
+  statusConsoleExpandTimeline: "Updates",
+  statusConsoleFootnote:
+    "The ladder is forward-only: INVESTIGATING → IDENTIFIED → MONITORING → RESOLVED, and RESOLVED is terminal — a recurring incident opens as a NEW one, never a reopened row; the timeline is append-with-stamp only — a past entry is never edited.",
+  statusVocabOperational: "Operational",
+  statusVocabDegraded: "Degraded",
+  statusVocabPartialOutage: "Partial outage",
+  statusVocabOutage: "Outage",
+  statusVocabMaintenance: "Maintenance",
+  incidentVocabInvestigating: "Investigating",
+  incidentVocabIdentified: "Identified",
+  incidentVocabMonitoring: "Monitoring",
+  incidentVocabResolved: "Resolved",
+  severityVocabMinor: "Minor",
+  severityVocabMajor: "Major",
+  severityVocabCritical: "Critical",
 
 };
 

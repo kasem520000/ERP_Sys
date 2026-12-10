@@ -73,6 +73,9 @@ const FALLBACK_CRUMBS: Record<string, { group?: keyof Dictionary; label: keyof D
   // rule — registry-driven via NAV_ITEMS, this fallback covers nav-fetch
   // failure).
   "platform/sandboxes": { group: "navPlatformSection", label: "sandboxesConsoleTitle" },
+  // -- PHASE-059 (W-162 — T-10): the status ops console (the same rule —
+  // registry-driven via NAV_ITEMS, this fallback covers nav-fetch failure).
+  "platform/status": { group: "navPlatformSection", label: "statusConsoleTitle" },
   // -- P6-T11a master-data routes -------------------------------------------
   partners: { group: "navPartners", label: "navPartnersDirectory" },
   "partners/new": { group: "navPartners", label: "navPartnersNew" },

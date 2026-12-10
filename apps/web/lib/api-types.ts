@@ -10526,3 +10526,89 @@ export interface ContractObligationRowView {
   updatedAt: string;
   version: number;
 }
+
+// ---------------------------------------------------------------------------
+// PHASE-059 (W-162 — T-10): the public status page + the status ops console
+// ---------------------------------------------------------------------------
+
+/**
+ * GET /public/status — the components axis (the 0198 definer projection's
+ * own shape: the PUBLISHED rows only — a dark component never renders).
+ */
+export interface PublicStatusComponentRow {
+  id: string;
+  key: string;
+  name: string;
+  name_ar: string;
+  description: string | null;
+  description_ar: string | null;
+  status: "OPERATIONAL" | "DEGRADED" | "PARTIAL_OUTAGE" | "OUTAGE" | "MAINTENANCE";
+  sla_target_pct: string | null;
+  uptime_90d: string | null;
+  sort_order: number;
+}
+
+/** One append-with-stamp timeline entry (the incident's own updates array). */
+export interface StatusIncidentUpdateEntry {
+  at: string;
+  by: string | null;
+  status: string | null;
+  body: string;
+}
+
+/** GET /public/status — the incidents axis (active-first, the 30-slot window). */
+export interface PublicStatusIncidentRow {
+  id: string;
+  incident_no: string;
+  component_key: string;
+  component_name: string;
+  component_name_ar: string;
+  severity: "MINOR" | "MAJOR" | "CRITICAL";
+  status: "INVESTIGATING" | "IDENTIFIED" | "MONITORING" | "RESOLVED";
+  title: string;
+  title_ar: string | null;
+  impact: string | null;
+  impact_ar: string | null;
+  resolution_note: string | null;
+  resolution_note_ar: string | null;
+  updates: StatusIncidentUpdateEntry[];
+  started_at: string;
+  resolved_at: string | null;
+}
+
+/** GET /platform/status/components — the console board's component row. */
+export interface StatusComponentConsoleRow {
+  id: string;
+  key: string;
+  name: string;
+  nameAr: string;
+  description: string | null;
+  descriptionAr: string | null;
+  status: "OPERATIONAL" | "DEGRADED" | "PARTIAL_OUTAGE" | "OUTAGE" | "MAINTENANCE";
+  slaTargetPct: string | null;
+  uptime90d: string | null;
+  showPublicly: boolean;
+  sortOrder: number;
+  activeIncidents: number;
+}
+
+/** GET /platform/status/incidents — the console board's incident row. */
+export interface StatusIncidentConsoleRow {
+  id: string;
+  incidentNo: string;
+  componentId: string;
+  componentKey: string;
+  componentName: string;
+  severity: "MINOR" | "MAJOR" | "CRITICAL";
+  status: "INVESTIGATING" | "IDENTIFIED" | "MONITORING" | "RESOLVED";
+  title: string;
+  titleAr: string | null;
+  impact: string | null;
+  impactAr: string | null;
+  resolutionNote: string | null;
+  resolutionNoteAr: string | null;
+  updates: StatusIncidentUpdateEntry[];
+  startedAt: string;
+  resolvedAt: string | null;
+  showPublicly: boolean;
+}

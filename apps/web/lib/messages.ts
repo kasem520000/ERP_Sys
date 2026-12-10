@@ -4057,3 +4057,64 @@ export function localizedIntegrationsError(
       return localizedApiError(d, error, retryAfterSeconds);
   }
 }
+
+/**
+ * PHASE-059 (W-162 — T-10, D-10): the 0193 status vocabularies' label
+ * maps (the registers' own CHECK floors — the jobCardStatusLabel
+ * contract: unknown statuses pass through verbatim).
+ */
+
+/** The component status vocabulary (OPERATIONAL | DEGRADED | PARTIAL_OUTAGE | OUTAGE | MAINTENANCE). */
+export function statusComponentLabel(d: Dictionary, status: string): string {
+  const map: Record<string, string> = {
+    OPERATIONAL: d.statusVocabOperational,
+    DEGRADED: d.statusVocabDegraded,
+    PARTIAL_OUTAGE: d.statusVocabPartialOutage,
+    OUTAGE: d.statusVocabOutage,
+    MAINTENANCE: d.statusVocabMaintenance,
+  };
+  return map[status] ?? status;
+}
+
+/** The incident ladder (INVESTIGATING → IDENTIFIED → MONITORING → RESOLVED). */
+export function statusIncidentLabel(d: Dictionary, status: string): string {
+  const map: Record<string, string> = {
+    INVESTIGATING: d.incidentVocabInvestigating,
+    IDENTIFIED: d.incidentVocabIdentified,
+    MONITORING: d.incidentVocabMonitoring,
+    RESOLVED: d.incidentVocabResolved,
+  };
+  return map[status] ?? status;
+}
+
+/** The incident severity vocabulary (MINOR | MAJOR | CRITICAL). */
+export function statusSeverityLabel(d: Dictionary, severity: string): string {
+  const map: Record<string, string> = {
+    MINOR: d.severityVocabMinor,
+    MAJOR: d.severityVocabMajor,
+    CRITICAL: d.severityVocabCritical,
+  };
+  return map[severity] ?? severity;
+}
+
+/**
+ * PHASE-059 (W-162): the status-error family (status-errors.ts codes →
+ * dictionary — the jobs-console contract: the typed not-founds render
+ * the A7 parity message; the state guards render their own).
+ */
+export function localizedStatusOpsError(
+  d: Dictionary,
+  error: { code: string; message: string },
+): string {
+  switch (error.code) {
+    case "platform/status-component-not-found":
+    case "platform/status-incident-not-found":
+      return d.errorsNotFound;
+    case "platform/status-component-key-invalid":
+    case "platform/status-component-status-invalid":
+    case "platform/status-incident-transition-invalid":
+      return d.errorsValidation;
+    default:
+      return error.message;
+  }
+}

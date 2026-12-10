@@ -725,8 +725,14 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // substrate, and the substrate's FK-topological delete uncovered the
     // standing gap — the guard raised for EVERY DELETE, so the offboarding
     // purge could never purge a tenant with billing events; ZERO table
-    // delta, the chain 196 -> 197).]
-    expect(files.at(-1)?.tag).toBe("0197_append_only_purge_exemptions");
+    // delta, the chain 196 -> 197). PHASE-059 (W-162 — T-10, dated
+    // 2026-12-10): 0198 the status-page public resolution (the TWO
+    // pre-session SECURITY DEFINER projections the public /status page
+    // reads through — the 0193 contract's own landing; the 0181/0188/
+    // 0189 public-resolution precedent verbatim; the show_publicly
+    // floor AT the function — a dark component or an internal incident
+    // NEVER renders; ZERO table delta, the chain 197 -> 198).]
+    expect(files.at(-1)?.tag).toBe("0198_status_public_resolution");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {

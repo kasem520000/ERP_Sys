@@ -1191,6 +1191,56 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/platform/sandboxes",
     permission: "platform.sandboxes",
   },
+  // PHASE-059 (W-162 — T-10, CR-29/PL-19, dated 2026-12-10; the
+  // 0195-seeded platform.status key — matrix §3.35): the status ops
+  // console's session-plane family over the 0193 trust registers —
+  // the components board (the uptime components + the SLA publication
+  // rows), the incidents board (every incident — the dark ones too:
+  // the operator's plane), and THE FIVE ACTS (the component create +
+  // the component update (the publication lever), the incident manual
+  // entry (D-10's own letter), the ladder transition (forward-only,
+  // RESOLVED terminal), the append-with-stamp timeline entry — every
+  // act audited on the platform ledger `platform.status.*`).
+  // platform_admin ONLY (the 0060 law); the web plane carries the
+  // platform.ops_console feature key (the W-159 precedent's documented
+  // divergence); the PUBLIC page's read rides PUBLIC_ROUTES below
+  // (the pre-session class — the 0198 definer projections).
+  // ROUTE_PERMISSIONS 1,582 → 1,589.
+  {
+    method: "GET",
+    path: "/api/v1/platform/status/components",
+    permission: "platform.status",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/platform/status/components",
+    permission: "platform.status",
+  },
+  {
+    method: "PATCH",
+    path: "/api/v1/platform/status/components/:id",
+    permission: "platform.status",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/platform/status/incidents",
+    permission: "platform.status",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/platform/status/incidents",
+    permission: "platform.status",
+  },
+  {
+    method: "PATCH",
+    path: "/api/v1/platform/status/incidents/:id",
+    permission: "platform.status",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/platform/status/incidents/:id/updates",
+    permission: "platform.status",
+  },
   // -- PHASE-004: tenancy tenant-plane routes (matrix §3.9) ---------------
   {
     method: "GET",
@@ -8871,6 +8921,19 @@ export const PUBLIC_ROUTES: readonly { method: string; path: string }[] = [
   // passkey arm — a passkey satisfies MFA exactly as TOTP does).
   // PUBLIC_ROUTES 21 → 22.
   { method: "POST", path: "/api/v1/identity/passkeys/assertion-options" },
+  // PHASE-059 (W-162 — T-10, CR-29/PL-19, D-10/D-01 — the acceptance #5
+  // public arm; dated 2026-12-10): the public status page's ONE read —
+  // GET /api/v1/public/status — the pre-session class (the pricing-page
+  // pattern verbatim: public, bilingual, rate-limited, tenant-data-free;
+  // the anonymous reader holds no session and no key). The page reads
+  // ONLY the published rows through the 0198 SECURITY DEFINER
+  // projections (the show_publicly floor AT the function — a dark
+  // component or an internal incident NEVER renders; the P-T1/P-T2
+  // isolation arms prove the direct reads stay 0 rows). The incident
+  // feed accepts MANUAL ENTRY now (the platform.status console) and the
+  // 055 event/webhook feed when present — the §3 soft-edge degradation
+  // disclosed at the controller. PUBLIC_ROUTES 22 → 23.
+  { method: "GET", path: "/api/v1/public/status" },
 ];
 
 /** Routes whose POSTs require an Idempotency-Key header (IDEMPOTENCY §1). */

@@ -1379,6 +1379,13 @@
       "when": 1796938000000,
       "tag": "0197_append_only_purge_exemptions",
       "breakpoints": true
+    },
+    {
+      "idx": 198,
+      "version": "7",
+      "when": 1796942400000,
+      "tag": "0198_status_public_resolution",
+      "breakpoints": true
     }
   ],
   "version": "7"

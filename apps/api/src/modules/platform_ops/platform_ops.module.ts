@@ -8,6 +8,7 @@ import { BackupService } from "./application/backup-service";
 import { ExportService } from "./application/export-service";
 import { QuotaService } from "./application/quota-service";
 import { SandboxExpiryService } from "./application/sandbox-expiry-service";
+import { StatusService } from "./application/status-service";
 import { registerAutoDrillSweepJob } from "./infrastructure/auto-drill.job";
 import { registerBackupRunJob } from "./infrastructure/backup.job";
 import { registerExportRunJob } from "./infrastructure/export.job";
@@ -19,6 +20,8 @@ import { PlatformExportController } from "./presentation/export.controller";
 import { PlatformJobsController } from "./presentation/jobs.controller";
 import { PlatformQuotaController } from "./presentation/quota.controller";
 import { PlatformSandboxesController } from "./presentation/sandboxes.controller";
+import { PlatformStatusController } from "./presentation/status.controller";
+import { PublicStatusController } from "./presentation/status-public.controller";
 
 /**
  * PHASE-059 (W-154 — T-02, CR-29/H-19, dated 2026-12-09): THE PLATFORM
@@ -69,6 +72,14 @@ import { PlatformSandboxesController } from "./presentation/sandboxes.controller
  * 0060 plane's live state + the purge evidence; the 040 provisioning
  * surface stands untouched).
  *
+ * PHASE-059 (W-162 — T-10, CR-29/PL-19, D-10): THE STATUS/SLA SURFACES
+ * join — the public status page's read (the 0198 pre-session SECURITY
+ * DEFINER projections — the show_publicly floor AT the function; the
+ * public lane has NO write path anywhere) + the incident ops console
+ * (the components register + the incidents feed's manual entry + the
+ * forward-only lifecycle ladder + the append-with-stamp timeline,
+ * every act audited on the platform ledger — `platform.status.*`).
+ *
  * The layer rules carried: the stores-before pattern (the registers'
  * ONLY writers live in infrastructure); the queue of record is pg-boss
  * (the engine itself NEVER modified — the phase doc §2's fence); the
@@ -107,6 +118,16 @@ import { PlatformSandboxesController } from "./presentation/sandboxes.controller
     // only; ROUTE_PERMISSIONS 1,581 → 1,582 — the board; the 040
     // provisioning routes stand untouched on their own key).
     PlatformSandboxesController,
+    // PHASE-059 (W-162 — T-10): the status ops console's session-plane
+    // family on the 0195-seeded platform.status key (matrix §3.35;
+    // platform_admin only — the 0060 law; ROUTE_PERMISSIONS 1,582 →
+    // 1,589 in the same increment — the two boards + the five acts).
+    PlatformStatusController,
+    // PHASE-059 (W-162 — T-10): the PUBLIC status page's ONE read — the
+    // pre-session class (PUBLIC_ROUTES 22 → 23; the 0198 definer
+    // projections carry the visibility floors; rate-limited per the
+    // public-plans precedent — never an implicit exemption).
+    PublicStatusController,
   ],
   providers: [
     // PHASE-059 (W-154 — T-02, D-02): the backup/restore service — the
@@ -137,8 +158,14 @@ import { PlatformSandboxesController } from "./presentation/sandboxes.controller
     // cleanup through the extracted offboarding substrate) + the
     // console board read.
     SandboxExpiryService,
+    // PHASE-059 (W-162 — T-10, D-10): the status/SLA service — the public
+    // page's read (the 0198 definer projections) + the console's acts
+    // (the component create/update, the incident manual entry, the
+    // forward-only ladder transitions, the append-with-stamp timeline —
+    // every act audited on the platform ledger).
+    StatusService,
   ],
-  exports: [BackupService, ExportService, QuotaService, JobsConsoleService, SandboxExpiryService],
+  exports: [BackupService, ExportService, QuotaService, JobsConsoleService, SandboxExpiryService, StatusService],
 })
 export class PlatformOpsModule implements OnModuleInit {
   constructor(
