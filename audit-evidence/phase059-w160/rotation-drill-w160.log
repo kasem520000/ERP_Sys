@@ -1,0 +1,25 @@
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+{"level":30,"time":1796934679419,"service":"erp-api","module":"secrets","action":"secrets-resolved","keys":["PAYMENTS_MOYASAR_SECRET_KEY"],"count":1,"msg":"secret references resolved at boot"}
+stdout | src/infra/secrets/__tests__/file-rotation-drill.spec.ts > the file-mode rotation drill (the runbook §7, executed once as evidence + the regression battery) > provision → boot 1 → rotate → boot 2 → the canary — with the timings printed
+[secrets-file-rotation-drill] timings (ms) {
+  provision: '1.22',
+  boot1: '6.65',
+  rotate: '0.35',
+  boot2: '0.95',
+  total: '9.42',
+  key: 'payments_moyasar',
+  pickup: 'boot-2 (the restart IS the pickup — the snapshot law)'
+}
+
+ ✓ src/infra/secrets/__tests__/file-rotation-drill.spec.ts (2 tests) 16ms
+{"level":30,"time":1796934679421,"service":"erp-api","module":"secrets","action":"secrets-resolved","keys":["PAYMENTS_MOYASAR_SECRET_KEY"],"count":1,"msg":"secret references resolved at boot"}
+{"level":30,"time":1796934679425,"service":"erp-api","module":"secrets","action":"secrets-resolved","keys":["BILLING_WEBHOOK_SECRET"],"count":1,"msg":"secret references resolved at boot"}
+{"level":30,"time":1796934679426,"service":"erp-api","module":"secrets","action":"secrets-resolved","keys":["BILLING_WEBHOOK_SECRET"],"count":1,"msg":"secret references resolved at boot"}
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  20:31:18
+   Duration  898ms (transform 240ms, setup 0ms, collect 527ms, tests 16ms, environment 0ms, prepare 112ms)
+

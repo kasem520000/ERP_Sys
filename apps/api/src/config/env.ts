@@ -204,6 +204,24 @@ const envSchema = z.object({
    * incident response; parity tests prove behavior identical on/off.
    */
   CACHE_KILL_SWITCH: z.coerce.number().int().min(0).max(1).default(0),
+  /**
+   * PHASE-059 (W-160 — T-08, D-08; ADR-0021 §2): the secrets
+   * adapter's own configuration — the four keys resolve the
+   * `secretref://` drivers (the boot-time reference walk,
+   * infra/secrets/secrets.ts). THE CIRCULARITY LAW: these four keys
+   * must NEVER themselves be `secretref://` references (the
+   * resolver's own config rides plain env — the typed refusal is
+   * SecretsCircularConfigError at boot). A plain value NEVER changes
+   * behavior (the compatibility floor — only a `secretref://` value
+   * triggers resolution, in STRING-typed keys only).
+   */
+  /** The file driver's sealed local vault file (the dev/test harness); unset → the file driver is not registered. */
+  SECRETS_VAULT_FILE: z.string().optional(),
+  /** The vault driver's KV v2 address + token (fetch + token, no vendor SDK); ONE without the other fails the boot. */
+  VAULT_ADDR: z.string().optional(),
+  VAULT_TOKEN: z.string().optional(),
+  /** The awssm driver's optional region override (the SDK's standard chain otherwise). */
+  AWS_SM_REGION: z.string().optional(),
 });
 
 export type Env = z.infer<typeof envSchema>;

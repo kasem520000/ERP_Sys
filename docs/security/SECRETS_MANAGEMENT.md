@@ -28,6 +28,7 @@ and certificate-theft scenarios).
 | S-13 | TLS certificates (public origins) | edge/load balancer | Medium | Provider-managed renewal preferred |
 | S-14 | CI/CD credentials (registry push, deploy targets) | pipelines | High | OIDC federation where supported; no long-lived PATs |
 | S-15 | Client update-signing keys (Tauri updater, Android signing) | release pipeline | High | Compromise = malicious client updates ([THREAT_MODEL.md](THREAT_MODEL.md) S-13) |
+| S-16 | **Secret-store references (`secretref://` — the adapter plane)** | the boot-time secrets adapter (PHASE-059 W-160; ADR-0021 §2) | High | The env holds the REFERENCE; the VALUE lives in the store (the sealed local vault file · Vault KV v2 · AWS SM). The adapter's own four config keys never ride references (the circularity guard); resolution FAILS FAST at boot — never a silently empty secret |
 
 ## 2. Storage per environment
 
@@ -54,6 +55,7 @@ and certificate-theft scenarios).
 | S-11 webhook signers | Provider-coordinated | Zero-downtime dual-secret window | Rotate with provider; replay-verify recent callbacks |
 | S-12 KMS keys | Annual review; rotation per provider KMS flow (no downtime) | KMS key-version rotation | Provider incident process; consider data-rekey scope |
 | S-15 client signing keys | Only on compromise or platform decision (rotation is a client-update event) | New key ships with app update that trusts both, then old retired | Minimum-version force-update push ([../planning/RELEASE_STRATEGY.md](../planning/RELEASE_STRATEGY.md)) |
+| S-16 store references | The UNDERLYING class's own cadence (the reference never changes — the value rotates in the store) | [ROTATION_RUNBOOK.md](../operations/SECRETS_ROTATION_RUNBOOK.md) §7 (write the new value under the standing key → rolling restart → canary) | Rotate at the store immediately; audit the store's access logs for the old value's lifetime |
 
 ## 4. Access rules
 

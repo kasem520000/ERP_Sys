@@ -5,12 +5,20 @@ import { NestFactory } from "@nestjs/core";
 
 import { AppModule } from "./app.module";
 import { env } from "./config/env";
+import { resolveEnvSecretRefs } from "./infra/secrets/secrets";
 import { initOtel } from "./infra/observability/otel";
 import { logger, childLogger } from "./infra/observability/logger";
 
 /**
  * PHASE-002 bootstrap (ADR-0001 modular monolith):
  * - `.env` is loaded when present (compose/dev convenience; no-op otherwise).
+ * - PHASE-059 (W-160 — T-08, D-08; ADR-0021 §2): the boot-time
+ *   `secretref://` walk runs BEFORE the app's first consumer reads
+ *   the env container — every reference materializes through its
+ *   named driver (env/file/vault/awssm), a plain value NEVER changes
+ *   behavior (the compatibility floor), an unresolvable reference
+ *   fails the boot with the env KEY named (never a silently empty
+ *   secret).
  * - OpenTelemetry registers its no-op providers before anything else.
  * - WORKER_MODE=0 → HTTP API + jobs client (compose `api` service).
  * - WORKER_MODE=1 → worker entrypoint of the same image (compose `worker`
@@ -21,6 +29,7 @@ const bootstrapLog = childLogger({ module: "bootstrap" });
 
 async function bootstrap(): Promise<void> {
   loadDotenv();
+  await resolveEnvSecretRefs();
   initOtel();
   const app = await NestFactory.create(AppModule, { logger: false });
   app.enableShutdownHooks();

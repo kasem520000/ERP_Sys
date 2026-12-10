@@ -1,12 +1,12 @@
 # Secrets Rotation Runbook
 
-> **Status:** STABLE · **Owner:** Platform Operations · **Updated:** 2026-11-06
+> **Status:** STABLE · **Owner:** Platform Operations · **Updated:** 2026-12-10
 
 Operational runbook for rotating the platform's disruptive secret classes per
 [../security/SECRETS_MANAGEMENT.md](../security/SECRETS_MANAGEMENT.md) §3 (rotation
 policy) — fed by the rotation drills (§6 drill log; SECRETS §8 rule 3: *any rotation
 procedure executed in anger becomes a runbook entry*). Emergency (leak) rotations
-follow the §7 **revoke-first** ordering — see §0 below — with
+follow the SECRETS_MANAGEMENT **§7 revoke-first** ordering — see §0 below — with
 [../security/INCIDENT_RESPONSE.md](../security/INCIDENT_RESPONSE.md) for severity and
 comms. Related: [ENVIRONMENT_CONFIGURATION.md](ENVIRONMENT_CONFIGURATION.md),
 [DEPLOYMENT.md](DEPLOYMENT.md) §2 (rolling restart), the
@@ -120,7 +120,6 @@ in-flight deliveries, then reconcile recent webhook events (billing_events rows 
 provider dashboard) for the exposure window.
 
 ## 5. S-10 — tax certificates (enroll/rotate via the service — HIGHEST class)
-
 Routine: per authority process + the 30/14/7-day expiry ladder (§6.4); NEVER
 improvised. Staging drills use the **fake-authority harness only** — production
 authority material never enters staging (PHASE-024 §2 scope item 5).
@@ -156,7 +155,50 @@ usage-audit + secret-store access logs for the certificate's whole lifetime
 | Date | Scope | Type | Result | Record |
 |------|-------|------|--------|--------|
 | 2026-11-06 | S-01 + S-03 + S-11 + S-10 (fake-authority harness) — PHASE-024 T6 | Automated drill spec (`apps/api/src/__db__/secrets-rotation.db.spec.ts`), §7 checklist tabletop | **PASSED** — output attached to the PHASE-024 completion report; timings printed by the spec (`[secrets-rotation-drill] timings (ms)`) | [drills/2026-11-06-secrets-rotation.md](drills/2026-11-06-secrets-rotation.md) |
+| 2026-12-10 | **S-16 (adapter plane, FILE MODE)** — PHASE-059 W-160 T-08 | Automated drill spec (`apps/api/src/infra/secrets/__tests__/file-rotation-drill.spec.ts`) — the §7 procedure executed once as the acceptance #7 evidence | **PASSED** — timings printed by the spec (`[secrets-file-rotation-drill] timings (ms)`: provision 1.22 · boot1 6.65 · rotate 0.35 · boot2 0.95 · total 9.42), captured at `audit-evidence/phase059-w160/`; the vault/awssm modes' WIRE SHAPES proven against the recording fakes (`secrets.spec.ts` U4/U5) — the hosted-store rotation re-run stays the recorded follow-up obligation | `audit-evidence/phase059-w160/rotation-drill-w160.log` |
 
-Cadence: the drill spec re-runs with every DB-suite execution (regression); a
+Cadence: the drill specs re-run with every battery execution (regression); a
 staging-grade run with the managed secret store + rolling restart is the recorded
 follow-up obligation (drill record §5).
+
+## 7. S-16 — secret-store references (the adapter plane — file/vault/awssm)
+
+The PHASE-059 secrets adapter (W-160; [ADR-0021 §2](../architecture/ADR/ADR-0021-cache-secrets-deployment-optionality.md))
+resolves `secretref://{driver}/…` values at BOOT — the secret itself lives in the
+store (the sealed local vault file · HashiCorp Vault KV v2 · AWS Secrets Manager);
+the env value holds only the REFERENCE. Rotating such a secret rotates the VALUE
+IN THE STORE: the reference (and the env key holding it) NEVER changes. Routine
+cadence: the UNDERLYING class's own (§3 — an S-09 key through the adapter rotates at
+S-09's cadence, not a new one). The consumption classes have NO dual-accept window
+(a consumption secret's cutover is the restart); the envelope-key classes (S-03/
+S-11) keep their own §2/§4 windows — the adapter transports them, their rotation law
+stays theirs.
+
+1. **Generate** the new value (`openssl rand -base64 32`, or the provider's own
+   rotation flow for provider-coordinated classes) and write it into the store
+   under the STANDING key — Vault: the KV v2 write (a new version — the version
+   history is the store's own); AWS SM: the same secret id; the file mode: rewrite
+   the vault file under the same key, mode 0600 preserved. The OLD value leaves the
+   live scope in the same write (never both live).
+2. **Deploy** (rolling restart per DEPLOYMENT §2): the next boot's resolution walk
+   materializes the NEW value; the drivers are boot-time snapshots — the restart IS
+   the pickup, there is no live watching.
+3. **Verify**: the platform's health green over a full restart cycle; a canary
+   against the OLD value fails (§7 step 6 — the proof the old credential is dead).
+4. **Retire**: the old version's history scope is the STORE's own (Vault's KV
+   versioning · SM's version stages · the file mode's replaced content) — the
+   platform holds no second copy, the snapshot law guarantees the process serves
+   only the new value after the restart.
+
+**Rollback:** write the OLD value back into the store's live scope and restart
+(the reference is stable — rollback never touches the env declaration).
+Emergency (leak): rotate at the PROVIDER/store immediately (the steps above ARE
+the emergency procedure), then audit the store's own access logs for the old
+value's lifetime; the platform side needs nothing beyond the restart.
+
+Drill (PHASE-059 W-160): the FILE-MODE drill spec executes the procedure above
+once as the acceptance evidence — provision (0600) → boot 1 → rotate (same key)
+→ boot 2 (the fresh snapshot) → the canary (the old value resolves nowhere) —
+with the timings printed; the vault/awssm request shapes are proven against the
+recording fakes (the deterministic-harness law) until a staging-grade drill
+against the hosted stores lands (the recorded follow-up obligation).
