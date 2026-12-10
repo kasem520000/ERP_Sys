@@ -361,60 +361,65 @@ describe("report cache (§6)", () => {
     expect(current).not.toBe(frozen);
   });
 
-  it("entries expire after their TTL (as-of semantics use the declared TTL)", () => {
+  // PHASE-059 (W-158 — T-06, D-06): the cache rebacked behind the CachePort
+  // — the get/set calls are now ASYNC (the port's own law) and get carries
+  // the tenantId (the `report:{tenantId}:` namespace key). The §6 semantics
+  // assertions stand verbatim (the reader-copy law: this spec traveled with
+  // the reback in the same increment).
+  it("entries expire after their TTL (as-of semantics use the declared TTL)", async () => {
     vi.useFakeTimers();
     const key = "k-ttl";
-    cache.setForTenant("t1", key, fakeResult(), 50);
-    expect(cache.get(key)).toBeDefined();
+    await cache.setForTenant("t1", key, fakeResult(), 50);
+    expect(await cache.get("t1", key)).toBeDefined();
     vi.advanceTimersByTime(60);
-    expect(cache.get(key)).toBeUndefined();
+    expect(await cache.get("t1", key)).toBeUndefined();
     expect(cache.size).toBe(0);
   });
 
-  it("'current' semantics cap the TTL at 60 s regardless of the declared TTL", () => {
+  it("'current' semantics cap the TTL at 60 s regardless of the declared TTL", async () => {
     vi.useFakeTimers();
     const key = "k-current";
-    cache.setForTenant("t1", key, fakeResult(), 120_000);
+    await cache.setForTenant("t1", key, fakeResult(), 120_000);
     vi.advanceTimersByTime(50_000);
-    expect(cache.get(key, { semantics: "current" })).toBeDefined();
+    expect(await cache.get("t1", key, { semantics: "current" })).toBeDefined();
     vi.advanceTimersByTime(11_000); // 61 s total > the 60 s current cap
-    expect(cache.get(key, { semantics: "current" })).toBeUndefined();
+    expect(await cache.get("t1", key, { semantics: "current" })).toBeUndefined();
     // ... while as-of semantics honor the declared 120 s TTL.
-    cache.setForTenant("t1", key, fakeResult(), 120_000);
+    await cache.setForTenant("t1", key, fakeResult(), 120_000);
     vi.advanceTimersByTime(61_000);
-    expect(cache.get(key, { semantics: "as-of" })).toBeDefined();
-    expect(cache.get(key, { semantics: "current" })).toBeUndefined();
+    expect(await cache.get("t1", key, { semantics: "as-of" })).toBeDefined();
+    expect(await cache.get("t1", key, { semantics: "current" })).toBeUndefined();
   });
 
-  it("cacheTtlSeconds 0 means no caching", () => {
-    cache.setForTenant("t1", "k-zero", fakeResult(), 0);
+  it("cacheTtlSeconds 0 means no caching", async () => {
+    await cache.setForTenant("t1", "k-zero", fakeResult(), 0);
     expect(cache.size).toBe(0);
-    expect(cache.get("k-zero")).toBeUndefined();
+    expect(await cache.get("t1", "k-zero")).toBeUndefined();
   });
 
-  it("ledger events drop exactly the affected tenant's entries", () => {
+  it("ledger events drop exactly the affected tenant's entries", async () => {
     let listener: ((event: { type: string; tenantId: string }) => void) | undefined;
     cache.attachLedgerEvents((subscribe) => {
       listener = subscribe;
       return () => undefined;
     });
     expect(listener).toBeDefined();
-    cache.setForTenant("t1", "k1", fakeResult(), 60_000);
-    cache.setForTenant("t1", "k2", fakeResult(), 60_000);
-    cache.setForTenant("t2", "k3", fakeResult(), 60_000);
+    await cache.setForTenant("t1", "k1", fakeResult(), 60_000);
+    await cache.setForTenant("t1", "k2", fakeResult(), 60_000);
+    await cache.setForTenant("t2", "k3", fakeResult(), 60_000);
     expect(cache.size).toBe(3);
     listener!({ type: "journal.posted", tenantId: "t1" });
     expect(cache.size).toBe(1);
-    expect(cache.get("k3")).toBeDefined();
+    expect(await cache.get("t2", "k3")).toBeDefined();
     listener!({ type: "period.locked", tenantId: "t2" });
     expect(cache.size).toBe(0);
   });
 
-  it("invalidateTenantEntries returns the dropped count", () => {
-    cache.setForTenant("t1", "k1", fakeResult(), 60_000);
-    cache.setForTenant("t1", "k2", fakeResult(), 60_000);
-    cache.setForTenant("t2", "k3", fakeResult(), 60_000);
-    expect(cache.invalidateTenantEntries("t1")).toBe(2);
+  it("invalidateTenantEntries returns the dropped count", async () => {
+    await cache.setForTenant("t1", "k1", fakeResult(), 60_000);
+    await cache.setForTenant("t1", "k2", fakeResult(), 60_000);
+    await cache.setForTenant("t2", "k3", fakeResult(), 60_000);
+    await expect(cache.invalidateTenantEntries("t1")).resolves.toBe(2);
     expect(cache.size).toBe(1);
   });
 });

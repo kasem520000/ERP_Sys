@@ -1,6 +1,6 @@
 # Architecture Decision Records — Index
 
-> **Status:** STABLE · **Owner:** Platform Architecture · **Updated:** 2026-11-10 (ADR-0019) · 2026-12-09 (ADR-0020 — the PHASE-058 identity-federation architecture)
+> **Status:** STABLE · **Owner:** Platform Architecture · **Updated:** 2026-11-10 (ADR-0019) · 2026-12-09 (ADR-0020 — the PHASE-058 identity-federation architecture) · 2026-12-10 (ADR-0021 — the PHASE-059 cache layer + secrets adapter + deployment optionality)
 
 Architecture Decision Records (ADRs) capture each significant, hard-to-reverse decision:
 context, decision, alternatives, consequences, and the conditions under which the decision
@@ -33,6 +33,7 @@ impact analysis, migration plan, affected phases, updated ADR, regression tests)
 | [ADR-0018](ADR/ADR-0018-multi-entity-consolidation.md) | Multi-entity consolidation: legal entity = tenant; read-only member aggregation + eliminations in parent books (Blueprint v2.0, 2026-10-28) | ACCEPTED |
 | [ADR-0019](ADR/ADR-0019-custom-fields-typed-value-store.md) | Custom fields: typed value store (num_nonnulls=1 row law) + code-owned entity registry + the additive 042+ registration rule (Blueprint v3.0, 2026-11-10) | ACCEPTED |
 | [ADR-0020](ADR/ADR-0020-identity-federation.md) | Enterprise identity federation: protocol adapters (SAML metadata-first + OIDC discovery/PKCE), explicit account linking, SCIM 2.0 trust model (hashed-at-rest bearer tokens), server-side-only LDAP bridge, WebAuthn passkeys + the additive MFA ladder (PHASE-058/CR-28, 2026-12-09) | ACCEPTED |
+| [ADR-0021](ADR/ADR-0021-cache-secrets-deployment-optionality.md) | The cache layer (cache-aside on the TWO canon hot paths ONLY — the session-claims read + the report snapshot read; the optional ioredis driver with the in-process TTL-Map fallback + the degraded-mode breaker + the CACHE_KILL_SWITCH; the queue stays on PostgreSQL — ADR-0008 revisited) + the secrets adapter (boot-time `secretref://` resolution, env fallback always) + the deployment optionality ruling (Helm/multi-region as optionality, docker-compose the canonical reference) (PHASE-059/CR-29, 2026-12-10) | ACCEPTED |
 
 ## Decisions deliberately NOT taken (with reasons)
 

@@ -78,7 +78,7 @@ conflict without a recorded DEF/CD correction, file a defect — do not silently
 
 1. Link to documents with relative Markdown links (e.g., `../accounting/POSTING_ENGINE.md`).
 2. Phases are referenced as `PHASE-001` … `PHASE-034` (three digits, hyphenated).
-3. Architecture decisions are referenced as `ADR-0001` … `ADR-0020`.
+3. Architecture decisions are referenced as `ADR-0001` … `ADR-0021`.
 4. Accounting invariants are referenced as `INV-001` … (see `accounting/ACCOUNTING_INVARIANTS.md`).
 5. Business rules are referenced as `BR-xxx` (see `product/BUSINESS_RULES.md`).
 6. Feature keys follow `module.feature_name` (see `product/FEATURE_CATALOG.md`).

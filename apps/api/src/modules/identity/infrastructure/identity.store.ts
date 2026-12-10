@@ -5,6 +5,10 @@ import { generateUuidV7 } from "@erp/domain-core";
 import * as schema from "../../../db/schema";
 import { getDb, type TenantDb } from "../../../infra/db/client";
 import { ambientTx } from "../../../infra/db/tenant-context";
+// PHASE-059 (W-158 — T-06, D-06): the session-claims read's cache-aside
+// port (the shared cache + the test-env arm) + the namespace key law.
+import { claimsCacheEnabled, sharedCache } from "../../../infra/cache/cache";
+import { withNamespace } from "../../../infra/cache/cache.port";
 
 /**
  * Identity data access (PHASE-003): pure storage, no business rules
@@ -508,7 +512,56 @@ export async function membershipOptions(userId: string): Promise<MembershipOptio
   return rows.rows as unknown as MembershipOption[];
 }
 
+/**
+ * PHASE-059 (W-158 — T-06, D-06; ADR-0021 §2): THE SESSION-CLAIMS
+ * READ — the FIRST canon hot path, cache-aside over the shared port
+ * (the `claims:` namespace, TTL 30 s as the policy's own bound).
+ *
+ * THE HONEST DISCLOSURES (the ADR's own §3):
+ * - The TTL bounds claim propagation BOTH ways: a granted permission
+ *   appears within 30 s; a revoked one disappears within 30 s (the
+ *   role/permission WRITES do not invalidate — the wave's scope is the
+ *   cache layer + the TTL policy, per D-06's own letter; the bound is
+ *   the policy, disclosed here and in the ADR).
+ * - A cache miss OR driver failure is a FALL-THROUGH (the projection
+ *   re-reads; the cache is an optimization, never a dependency —
+ *   `sharedCache().get` failures are swallowed, the redis driver's
+ *   degraded-mode breaker fail-opens).
+ * - The per-request identity already carries the resolved set (the
+ *   guard's own `identity.permissions` memo) — this cache-aside serves
+ *   the REQUEST rate (every request's first read), never a session
+ *   cache: the session's own revocation paths (logout, revoke, rotate)
+ *   are unaffected (they never read claims, they write the session
+ *   row).
+ * - THE TEST-ENV BYPASS (the evidentiary-value law, cache.ts's own
+ *   `claimsCacheEnabled`): under NODE_ENV=test the read bypasses the
+ *   cache entirely — the standing permission-flow assertions read the
+ *   REAL projection every time; the wave's parity spec arms it
+ *   explicitly.
+ */
+const CLAIMS_TTL_MS = 30_000;
+
 export async function effectivePermissions(userId: string, tenantId: string): Promise<Set<string>> {
+  const cache = sharedCache();
+  if (claimsCacheEnabled()) {
+    const cacheKey = withNamespace("claims", `${userId}:${tenantId}`);
+    const cached = await cache.get(cacheKey).catch(() => undefined);
+    if (cached !== undefined) {
+      return new Set(JSON.parse(cached) as string[]);
+    }
+    const permissions = await readEffectivePermissions(userId, tenantId);
+    // The write-through (never awaited into the caller's latency path;
+    // a failure is swallowed — the next read falls through again).
+    void cache
+      .set(cacheKey, JSON.stringify([...permissions]), CLAIMS_TTL_MS)
+      .catch(() => undefined);
+    return permissions;
+  }
+  return readEffectivePermissions(userId, tenantId);
+}
+
+/** The projection's own read (the single DB query, never duplicated). */
+async function readEffectivePermissions(userId: string, tenantId: string): Promise<Set<string>> {
   const rows = await db().execute(
     sql`SELECT permission_key FROM erp.user_effective_permissions(${userId}, ${tenantId})`,
   );

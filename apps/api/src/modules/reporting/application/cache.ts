@@ -1,6 +1,8 @@
 import { createHash } from "node:crypto";
 
 import type { ReportResult } from "./contract";
+import { scopedCache } from "../../../infra/cache/cache";
+import { namespaceSizeSyncOf, withNamespace, type CachePort } from "../../../infra/cache/cache.port";
 
 /**
  * PHASE-013 T10 · the report cache (REPORTING_ARCHITECTURE §6): keyed by
@@ -12,6 +14,22 @@ import type { ReportResult } from "./contract";
  * As-of entries live until an event mutates posted history in their window
  * (a period reopen inserting into a cached as-of window is exactly such a
  * mutation — INV-020 discipline).
+ *
+ * PHASE-059 (W-158 — T-06, D-06; ADR-0021 §2): THE REBACK — the entries
+ * now live behind THE CACHE PORT (the SECOND canon hot path): the scoped
+ * port resolves per ReportCache instance — a FRESH in-process TTL-Map
+ * under the no-REDIS_URL fallback (the PHASE-013 per-instance isolation
+ * preserved verbatim: each RunService's cache keeps its own store, the
+ * DB suite's singleFork law never leaks one spec's entries into
+ * another's) or the SHARED ioredis driver when REDIS_URL is configured
+ * (the cross-instance snapshot sharing — the driver's own reason to
+ * exist); CACHE_KILL_SWITCH=1 installs the null port (get always
+ * undefined, writes no-ops — every run recomputes, the parity-proven
+ * bypass). The keys ride the port's namespace law —
+ * `report:{tenantId}:{hash}` — so a posting event drops the tenant's
+ * entries in ONE namespace call under either driver (the explicit
+ * invalidation leg of the cache-aside discipline; the ledger-events bus
+ * is the posting-engine event seam, never a second write path).
  */
 
 export interface CacheEntry {
@@ -22,10 +40,23 @@ export interface CacheEntry {
 
 const MAX_CURRENT_TTL_MS = 60_000;
 
+/** The report snapshots' namespace (the per-tenant prefix law). */
+const REPORT_NAMESPACE = "report";
+
+/** The wire entry (the port stores strings; the envelope is JSON). */
+interface StoredEntry {
+  readonly result: ReportResult;
+  readonly storedAt: number;
+  readonly ttlMs: number;
+}
+
 export class ReportCache {
-  private readonly entries = new Map<string, CacheEntry>();
-  private readonly tenantIndex = new Map<string, string>();
+  private readonly port: CachePort;
   private unsubscribe: (() => void) | undefined;
+
+  constructor(port: CachePort = scopedCache()) {
+    this.port = port;
+  }
 
   /** Wire ledger-event invalidation (call once at module init). */
   attachLedgerEvents(
@@ -35,7 +66,7 @@ export class ReportCache {
   ): void {
     this.unsubscribe?.();
     this.unsubscribe = subscribe((event) => {
-      this.invalidateTenantEntries(event.tenantId);
+      void this.invalidateTenantEntries(event.tenantId);
     });
   }
 
@@ -80,54 +111,91 @@ export class ReportCache {
     return JSON.stringify(canonicalize(params));
   }
 
-  get(
+  /**
+   * One entry's read (cache-aside). The driver enforces its own TTL (the
+   * redis PX server-side; the in-process Date.now() checks); the entry's
+   * own ttlMs + storedAt RE-CHECK applies the consumer-tighter cap (the
+   * 60 s current-window law) and the defense-in-depth re-verification —
+   * an expired-under-the-cap entry drops from the driver here (the lazy
+   * sweep, the PHASE-013 law).
+   */
+  async get(
+    tenantId: string,
     key: string,
     options: { semantics: "as-of" | "current" } = { semantics: "as-of" },
-  ): CacheEntry | undefined {
-    const entry = this.entries.get(key);
-    if (entry === undefined) {
+  ): Promise<CacheEntry | undefined> {
+    const stored = await this.port.get(ReportCache.namespaced(tenantId, key));
+    if (stored === undefined) {
       return undefined;
     }
+    const entry = JSON.parse(stored) as StoredEntry;
     const ttl =
       options.semantics === "current"
         ? Math.min(entry.ttlMs, MAX_CURRENT_TTL_MS)
         : entry.ttlMs;
     if (Date.now() - entry.storedAt >= ttl) {
-      this.entries.delete(key);
-      this.tenantIndex.delete(key);
+      // Expired under the consumer's own clock — drop it from the driver
+      // too (the lazy sweep; never served, never left behind).
+      await this.port.invalidate(ReportCache.namespaced(tenantId, key));
       return undefined;
     }
     return entry;
   }
 
-  setForTenant(tenantId: string, key: string, result: ReportResult, ttlMs: number): void {
+  async setForTenant(
+    tenantId: string,
+    key: string,
+    result: ReportResult,
+    ttlMs: number,
+  ): Promise<void> {
     if (ttlMs <= 0) {
       return; // cacheTtlSeconds: 0 = no caching (contract-declared)
     }
-    this.entries.set(key, { result, storedAt: Date.now(), ttlMs });
-    this.tenantIndex.set(key, tenantId);
+    const entry: StoredEntry = { result, storedAt: Date.now(), ttlMs };
+    await this.port.set(
+      ReportCache.namespaced(tenantId, key),
+      JSON.stringify(entry),
+      ttlMs,
+    );
   }
 
-  /** Invalidate one tenant's entries (posting/lock events). Returns count. */
-  invalidateTenantEntries(tenantId: string): number {
-    let dropped = 0;
-    for (const [key, tenant] of this.tenantIndex) {
-      if (tenant === tenantId) {
-        this.entries.delete(key);
-        this.tenantIndex.delete(key);
-        dropped += 1;
-      }
-    }
-    return dropped;
+  /**
+   * Invalidate one tenant's entries (posting/lock events) — the ONE
+   * namespace call (the port's own law). Returns the dropped count.
+   */
+  async invalidateTenantEntries(tenantId: string): Promise<number> {
+    return this.port.invalidateNamespace(`${REPORT_NAMESPACE}:${tenantId}`);
   }
 
-  /** Test seam: reset everything. */
-  clear(): void {
-    this.entries.clear();
-    this.tenantIndex.clear();
+  /**
+   * Test seam: reset everything (the in-process driver's own clear; the
+   * null/redis drivers are naturally empty/shared — the dev hook's own
+   * honest floor).
+   */
+  async clear(): Promise<void> {
+    await this.port.invalidateNamespace(REPORT_NAMESPACE);
   }
 
+  /**
+   * Dev/test hook: the live entry count (the §6 unit spec's own gate).
+   * The sync count is EXACT under the in-process driver (its maps are
+   * live — namespaceSizeSyncOf); the shared redis driver cannot answer
+   * synchronously and reports -1 (the honest "unsupported" — never a
+   * fabricated count); the null port reports 0 (nothing was stored).
+   */
   get size(): number {
-    return this.entries.size;
+    const own = namespaceSizeSyncOf(this.port, `${REPORT_NAMESPACE}`);
+    if (own !== undefined) {
+      return own;
+    }
+    // The unsupported floor (the shared driver): the sync hook's honest
+    // answer — this getter exists for the §6 spec plane, which runs the
+    // in-process fallback.
+    return -1;
+  }
+
+  /** The port key law: `report:{tenantId}:{hash}` (the namespace prefix). */
+  private static namespaced(tenantId: string, key: string): string {
+    return withNamespace(`${REPORT_NAMESPACE}:${tenantId}`, key);
   }
 }

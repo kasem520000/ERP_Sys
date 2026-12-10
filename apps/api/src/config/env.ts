@@ -187,6 +187,23 @@ const envSchema = z.object({
    */
   INTEGRATION_DHL_API_BASE_URL: z.string().default("https://api.dhl.com"),
   INTEGRATION_DHL_API_KEY: z.string().optional(),
+  /**
+   * PHASE-059 (W-158 — T-06, D-06; ADR-0021 §2): the OPTIONAL Redis cache
+   * driver's connection — set → the two canon hot paths (the session-claims
+   * read + the report snapshot read) ride the ioredis driver (lazyConnect +
+   * the degraded-mode breaker: redis down NEVER means API down); unset → the
+   * in-process TTL-Map fallback (ADR-0008's original posture: no cache
+   * infrastructure required to run). The queue NEVER moves off PostgreSQL
+   * (pg-boss stays the queue of record — the cache never fronts it).
+   */
+  REDIS_URL: z.string().optional(),
+  /**
+   * PHASE-059 (W-158 — T-06, D-06; ADR-0021 §2): THE KILL SWITCH — 1 =
+   * the WHOLE cache bypassed (every consumer reads through every time:
+   * get always undefined, writes no-ops). The emergency lever for an
+   * incident response; parity tests prove behavior identical on/off.
+   */
+  CACHE_KILL_SWITCH: z.coerce.number().int().min(0).max(1).default(0),
 });
 
 export type Env = z.infer<typeof envSchema>;

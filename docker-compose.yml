@@ -49,6 +49,24 @@ services:
       timeout: 5s
       retries: 12
 
+  # PHASE-059 (W-158 — T-06, D-06; ADR-0021 §2): the OPTIONAL redis
+  # cache driver — the two canon hot paths (the session-claims read +
+  # the report snapshot read) ride it when REDIS_URL is set; unset →
+  # the in-process TTL-Map fallback (no cache infrastructure required
+  # to run — ADR-0008's posture preserved). THE QUEUE NEVER MOVES OFF
+  # POSTGRESQL (pg-boss stays the queue of record); the driver is
+  # lazyConnect + the degraded-mode breaker — redis down never means
+  # API down.
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
   api:
     build:
       context: .
@@ -56,6 +74,10 @@ services:
     environment:
       PORT: "3001"
       DATABASE_URL: postgres://postgres:postgres@postgres:5432/erp
+      # PHASE-059 (W-158 — T-06, D-06): the optional cache driver's
+      # connection (the compose stack's own redis service; unset → the
+      # in-process fallback).
+      REDIS_URL: redis://redis:6379
       LOG_LEVEL: debug
       WORKER_MODE: "0"
     ports:
@@ -66,6 +88,8 @@ services:
       minio:
         condition: service_healthy
       mailpit:
+        condition: service_healthy
+      redis:
         condition: service_healthy
 
   web:
@@ -89,10 +113,16 @@ services:
     environment:
       PORT: "3002"
       DATABASE_URL: postgres://postgres:postgres@postgres:5432/erp
+      # PHASE-059 (W-158 — T-06, D-06): the worker rides the same
+      # optional cache driver (the report snapshots it computes share
+      # the fleet's cache).
+      REDIS_URL: redis://redis:6379
       WORKER_MODE: "1"
       LOG_LEVEL: debug
     depends_on:
       postgres:
+        condition: service_healthy
+      redis:
         condition: service_healthy
 
 volumes:

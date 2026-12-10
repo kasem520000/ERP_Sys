@@ -100,13 +100,18 @@ describe("as-of freeze (posted_at cutoff)", () => {
 describe("cache invalidation via ledger events (§6.3)", () => {
   it("journal.posted / period.locked events drop exactly the affected tenant's entries", async () => {
     const runs = newRunService(); // constructor wires cache.attachLedgerEvents(onLedgerEvent)
-    runs.cache.setForTenant(TENANT_R, "r-asof-key-1", fakeResult(), 60_000);
-    runs.cache.setForTenant(TENANT_R_ASOF, "r-asof-key-2", fakeResult(), 60_000);
+    // PHASE-059 (W-158 — T-06, D-06): the cache rebacked behind the
+    // CachePort — the calls now async (awaited) and get carries the
+    // tenantId (the `report:{tenantId}:` namespace key). The §6.3 law
+    // stands verbatim (the reader-copy law: this spec traveled with the
+    // reback in the same increment).
+    await runs.cache.setForTenant(TENANT_R, "r-asof-key-1", fakeResult(), 60_000);
+    await runs.cache.setForTenant(TENANT_R_ASOF, "r-asof-key-2", fakeResult(), 60_000);
     expect(runs.cache.size).toBe(2);
 
     publishLedgerEvent({ type: "journal.posted", tenantId: TENANT_R });
     expect(runs.cache.size).toBe(1);
-    expect(runs.cache.get("r-asof-key-2")).toBeDefined();
+    expect(await runs.cache.get(TENANT_R_ASOF, "r-asof-key-2")).toBeDefined();
 
     publishLedgerEvent({ type: "period.locked", tenantId: TENANT_R_ASOF });
     expect(runs.cache.size).toBe(0);

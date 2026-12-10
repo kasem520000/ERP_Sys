@@ -137,7 +137,9 @@ export class RunService {
       params: params as Record<string, unknown>,
     });
 
-    const cached = this.cache.get(cacheKey, { semantics: contract.freshness.semantics });
+    const cached = await this.cache.get(request.ctx.tenantId, cacheKey, {
+      semantics: contract.freshness.semantics,
+    });
     if (cached !== undefined) {
       return { runId: cached.result.runId, result: cached.result, status: "SUCCEEDED" };
     }
@@ -240,12 +242,19 @@ export class RunService {
         durationMs: Date.now() - started,
         ok: true,
       });
-      this.cache.setForTenant(
-        input.ctx.tenantId,
-        input.cacheKey,
-        envelope,
-        input.contract.freshness.cacheTtlSeconds * 1000,
-      );
+      // PHASE-059 (W-158 — T-06, D-06): the set rides the rebacked port
+      // (the scoped cache — the in-process driver's per-instance store
+      // or the shared redis driver when configured) — and NEVER fails
+      // the run: a cache write failure is swallowed (the run row is
+      // the record; the cache is the optimization, never a dependency).
+      await this.cache
+        .setForTenant(
+          input.ctx.tenantId,
+          input.cacheKey,
+          envelope,
+          input.contract.freshness.cacheTtlSeconds * 1000,
+        )
+        .catch(() => undefined);
       return { runId: input.runId, result: envelope, status: "SUCCEEDED" };
     } catch (error) {
       processMetrics.recordReportRender({
