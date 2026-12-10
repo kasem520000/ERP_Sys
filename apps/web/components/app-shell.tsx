@@ -76,6 +76,10 @@ const FALLBACK_CRUMBS: Record<string, { group?: keyof Dictionary; label: keyof D
   // -- PHASE-059 (W-162 — T-10): the status ops console (the same rule —
   // registry-driven via NAV_ITEMS, this fallback covers nav-fetch failure).
   "platform/status": { group: "navPlatformSection", label: "statusConsoleTitle" },
+  // -- PHASE-059 (W-163 — T-11): the support + KB consoles (the same rule —
+  // registry-driven via NAV_ITEMS, these fallbacks cover nav-fetch failure).
+  "platform/support": { group: "navPlatformSection", label: "supportConsoleTitle" },
+  "platform/kb": { group: "navPlatformSection", label: "kbConsoleTitle" },
   // -- P6-T11a master-data routes -------------------------------------------
   partners: { group: "navPartners", label: "navPartnersDirectory" },
   "partners/new": { group: "navPartners", label: "navPartnersNew" },

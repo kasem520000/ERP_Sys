@@ -9,6 +9,8 @@ import { ExportService } from "./application/export-service";
 import { QuotaService } from "./application/quota-service";
 import { SandboxExpiryService } from "./application/sandbox-expiry-service";
 import { StatusService } from "./application/status-service";
+import { SupportService } from "./application/support-service";
+import { KbService } from "./application/kb-service";
 import { registerAutoDrillSweepJob } from "./infrastructure/auto-drill.job";
 import { registerBackupRunJob } from "./infrastructure/backup.job";
 import { registerExportRunJob } from "./infrastructure/export.job";
@@ -22,6 +24,9 @@ import { PlatformQuotaController } from "./presentation/quota.controller";
 import { PlatformSandboxesController } from "./presentation/sandboxes.controller";
 import { PlatformStatusController } from "./presentation/status.controller";
 import { PublicStatusController } from "./presentation/status-public.controller";
+import { PublicSupportController } from "./presentation/public-support.controller";
+import { PublicKbController } from "./presentation/public-kb.controller";
+import { PlatformSupportConsoleController } from "./presentation/support-console.controller";
 
 /**
  * PHASE-059 (W-154 — T-02, CR-29/H-19, dated 2026-12-09): THE PLATFORM
@@ -80,6 +85,17 @@ import { PublicStatusController } from "./presentation/status-public.controller"
  * forward-only lifecycle ladder + the append-with-stamp timeline,
  * every act audited on the platform ledger — `platform.status.*`).
  *
+ * PHASE-059 (W-163 — T-11, CR-29/PL-20, D-11/D-12): THE SUPPORT PORTAL
+ * + KB join — the public submission (the in-house anti-bot: the
+ * signed-timestamp challenge + the honeypot + the per-IP limiters; the
+ * show-once thread token, hash-only at rest) + the append-only public
+ * threading (the 0199 projections — the SPAM moderation floor AT the
+ * function) + the agent workspace (the board, the thread inspection,
+ * the assignment, the status ladder, the first-response SLA stamp —
+ * every act audited) + the public bilingual KB (the published-only
+ * read, the designed counters) + the authoring/moderation console
+ * (the DRAFT create + the review ladder — the author audit trail).
+ *
  * The layer rules carried: the stores-before pattern (the registers'
  * ONLY writers live in infrastructure); the queue of record is pg-boss
  * (the engine itself NEVER modified — the phase doc §2's fence); the
@@ -128,6 +144,21 @@ import { PublicStatusController } from "./presentation/status-public.controller"
     // projections carry the visibility floors; rate-limited per the
     // public-plans precedent — never an implicit exemption).
     PublicStatusController,
+    // PHASE-059 (W-163 — T-11): the PUBLIC support portal + the public
+    // KB — the pre-session class (PUBLIC_ROUTES 23 → 30: the challenge,
+    // the submission, the thread read, the requester reply, the KB
+    // list, the KB article, the helpful vote — every row rate-limited,
+    // the registry-declared surface; the 0199 definer projections
+    // carry the SPAM/review-ladder floors).
+    PublicSupportController,
+    PublicKbController,
+    // PHASE-059 (W-163 — T-11): the support + KB consoles — the
+    // session-plane family on the 0195-seeded platform.support +
+    // platform.kb keys (matrix §3.35; platform_admin only — the 0060
+    // law; ROUTE_PERMISSIONS 1,589 → 1,597 in the same increment —
+    // the tickets board + the thread + the three ticket acts + the
+    // KB board + the two article acts).
+    PlatformSupportConsoleController,
   ],
   providers: [
     // PHASE-059 (W-154 — T-02, D-02): the backup/restore service — the
@@ -164,8 +195,27 @@ import { PublicStatusController } from "./presentation/status-public.controller"
     // forward-only ladder transitions, the append-with-stamp timeline —
     // every act audited on the platform ledger).
     StatusService,
+    // PHASE-059 (W-163 — T-11, D-11): the support portal service — the
+    // public submission + the append-only threading + the agent
+    // workspace's acts (the ladder + the assignment + the agent reply
+    // with the first-response SLA stamp — every act audited).
+    SupportService,
+    // PHASE-059 (W-163 — T-11, D-12): the KB service — the public
+    // bilingual published read (the designed counters) + the
+    // authoring/moderation acts (the DRAFT create + the review ladder —
+    // the author audit trail).
+    KbService,
   ],
-  exports: [BackupService, ExportService, QuotaService, JobsConsoleService, SandboxExpiryService, StatusService],
+  exports: [
+    BackupService,
+    ExportService,
+    QuotaService,
+    JobsConsoleService,
+    SandboxExpiryService,
+    StatusService,
+    SupportService,
+    KbService,
+  ],
 })
 export class PlatformOpsModule implements OnModuleInit {
   constructor(

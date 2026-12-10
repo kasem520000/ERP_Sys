@@ -99,7 +99,7 @@ describe("PHASE-056 W-110 — the payments & commerce integrations' navigation r
     expect(rowByRoute("/integrations/carriers")?.branchScoped).toBe(false);
   });
 
-  it("(e) the registry count: NAV_ITEMS 147 → 151 exactly (D-15's own letter; PHASE-057 W-127 extends the standing count 151 → 156 — the analytics group's five rows; PHASE-058 W-147 extends the standing count 156 → 170 — the governance group's eleven rows + the federation settings' three, the same pin-site law; PHASE-059 W-159 extends the standing count 170 → 171 — the platform jobs-console row; PHASE-059 W-161 extends the standing count 171 → 172 — the platform sandboxes-console row; PHASE-059 W-162 extends the standing count 172 → 173 — the platform status-ops console row)", () => {
-    expect(NAV_ITEMS).toHaveLength(173);
+  it("(e) the registry count: NAV_ITEMS 147 → 151 exactly (D-15's own letter; PHASE-057 W-127 extends the standing count 151 → 156 — the analytics group's five rows; PHASE-058 W-147 extends the standing count 156 → 170 — the governance group's eleven rows + the federation settings' three, the same pin-site law; PHASE-059 W-159 extends the standing count 170 → 171 — the platform jobs-console row; PHASE-059 W-161 extends the standing count 171 → 172 — the platform sandboxes-console row; PHASE-059 W-162 extends the standing count 172 → 173 — the platform status-ops console row; PHASE-059 W-163 extends the standing count 173 → 175 — the support workspace + KB authoring rows)", () => {
+    expect(NAV_ITEMS).toHaveLength(175);
   });
 });

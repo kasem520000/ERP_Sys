@@ -10209,6 +10209,96 @@ export interface Dictionary {
   severityVocabMinor: string;
   severityVocabMajor: string;
   severityVocabCritical: string;
+
+  // PHASE-059 (W-163 — T-11, CR-29/PL-20): the support portal + the KB + the consoles.
+  supportPortalTitle: string;
+  supportPortalIntro: string;
+  supportPortalFormTitle: string;
+  supportPortalEmail: string;
+  supportPortalName: string;
+  supportPortalCategory: string;
+  supportPortalSubject: string;
+  supportPortalMessage: string;
+  supportPortalSubmit: string;
+  supportPortalSubmitting: string;
+  supportPortalHoneypot: string;
+  supportPortalChallengeNote: string;
+  supportPortalSubmittedTitle: string;
+  supportPortalTicketNo: string;
+  supportPortalThreadLinkTitle: string;
+  supportPortalThreadLinkNote: string;
+  supportPortalThreadTitle: string;
+  supportPortalReplyLabel: string;
+  supportPortalReplyAction: string;
+  supportPortalReplySent: string;
+  supportPortalThreadNotFound: string;
+  supportPortalThreadClosedNote: string;
+  supportPortalKbHeading: string;
+  supportPortalKbHint: string;
+  supportPortalKbLink: string;
+  supportPortalCategoryBilling: string;
+  supportPortalCategoryTechnical: string;
+  supportPortalCategoryAccount: string;
+  supportPortalCategoryFeatureRequest: string;
+  supportPortalCategoryData: string;
+  supportPortalCategoryOther: string;
+  kbPublicTitle: string;
+  kbPublicIntro: string;
+  kbPublicEmpty: string;
+  kbPublicColTitle: string;
+  kbPublicColCategory: string;
+  kbPublicColHelpful: string;
+  kbPublicBack: string;
+  kbPublicHelpfulAction: string;
+  kbPublicHelpfulDone: string;
+  kbPublicViews: string;
+  kbPublicHelpfulCount: string;
+  kbPublishedOn: string;
+  kbUpdatedOn: string;
+  kbPublicTags: string;
+  supportConsoleTitle: string;
+  supportConsoleSubtitle: string;
+  supportConsoleBoardTitle: string;
+  supportConsoleRefresh: string;
+  supportConsoleColTicket: string;
+  supportConsoleColRequester: string;
+  supportConsoleColCategory: string;
+  supportConsoleColPriority: string;
+  supportConsoleColStatus: string;
+  supportConsoleColAssignee: string;
+  supportConsoleColMessages: string;
+  supportConsoleOpenThread: string;
+  supportConsoleThreadTitle: string;
+  supportConsoleReplyLabel: string;
+  supportConsoleReplyAction: string;
+  supportConsoleTransitionAction: string;
+  supportConsoleAssignToMe: string;
+  supportConsoleUnassign: string;
+  supportConsoleTransitionedToast: string;
+  supportConsoleRepliedToast: string;
+  supportConsoleAssignedToast: string;
+  supportConsoleEmpty: string;
+  kbConsoleTitle: string;
+  kbConsoleSubtitle: string;
+  kbConsoleBoardTitle: string;
+  kbConsoleColArticle: string;
+  kbConsoleColStatus: string;
+  kbConsoleColAuthor: string;
+  kbConsoleColStats: string;
+  kbConsolePublishAction: string;
+  kbConsoleArchiveAction: string;
+  kbConsolePublishedToast: string;
+  kbConsoleArchivedToast: string;
+  kbConsoleEmpty: string;
+  ticketVocabNew: string;
+  ticketVocabOpen: string;
+  ticketVocabInProgress: string;
+  ticketVocabResolved: string;
+  ticketVocabClosed: string;
+  ticketVocabSpam: string;
+  priorityVocabLow: string;
+  priorityVocabNormal: string;
+  priorityVocabUrgent: string;
 }
 
 const ar: Dictionary = {
@@ -20373,6 +20463,95 @@ const ar: Dictionary = {
   severityVocabMinor: "طفيف",
   severityVocabMajor: "كبير",
   severityVocabCritical: "حرج",
+  // PHASE-059 (W-163 — T-11): الدعم وقاعدة المعرفة.
+  supportPortalTitle: "دعم المنصة",
+  supportPortalIntro: "أرسل تذكرة دعم وسيتابع فريقنا معك في نفس الرابط — لا حساب مطلوب.",
+  supportPortalFormTitle: "تذكرة جديدة",
+  supportPortalEmail: "بريدك الإلكتروني",
+  supportPortalName: "اسمك",
+  supportPortalCategory: "نوع الطلب",
+  supportPortalSubject: "الموضوع",
+  supportPortalMessage: "التفاصيل",
+  supportPortalSubmit: "إرسال التذكرة",
+  supportPortalSubmitting: "جارٍ الإرسال...",
+  supportPortalHoneypot: "الموقع الشركة",
+  supportPortalChallengeNote: "إجراء مكافحة الروبوتات داخلي المنصة (توقيع زمني + مصيدة + محدد معدل) — لا نصوص خارجية على الصفحة العامة.",
+  supportPortalSubmittedTitle: "استلمنا تذكرتك",
+  supportPortalTicketNo: "رقم التذكرة",
+  supportPortalThreadLinkTitle: "رابط متابعة تذكرتك (يُعرض مرة واحدة فقط — احفظه الآن)",
+  supportPortalThreadLinkNote: "هذا الرابط هو دليلك الوحيد لمتابعة الحوار — لا نرسله بريدًا ولا نعرضه مرة أخرى؛ احفظه في مكان آمن.",
+  supportPortalThreadTitle: "متابعة التذكرة",
+  supportPortalReplyLabel: "ردك",
+  supportPortalReplyAction: "إرسال الرد",
+  supportPortalReplySent: "أُرسل ردك إلى فريق الدعم.",
+  supportPortalThreadNotFound: "لا توجد محادثة لهذا الرابط — تأكد من نسخه كاملًا.",
+  supportPortalThreadClosedNote: "أُغلقت هذه التذكرة — يمكنك فتح تذكرة جديدة إن احتجت.",
+  supportPortalKbHeading: "قاعدة المعرفة العامة",
+  supportPortalKbHint: "قد تجد جوابك فورًا في مقالاتنا ثنائية اللغة.",
+  supportPortalKbLink: "تصفح قاعدة المعرفة",
+  supportPortalCategoryBilling: "فوترة",
+  supportPortalCategoryTechnical: "مشكلة تقنية",
+  supportPortalCategoryAccount: "حساب ودخول",
+  supportPortalCategoryFeatureRequest: "طلب ميزة",
+  supportPortalCategoryData: "بيانات وتصدير",
+  supportPortalCategoryOther: "أخرى",
+  kbPublicTitle: "قاعدة المعرفة",
+  kbPublicIntro: "مقالات ثنائية اللغة عن تشغيل المنصة — المنشور فقط يظهر هنا.",
+  kbPublicEmpty: "لا مقالات منشورة بعد",
+  kbPublicColTitle: "المقالة",
+  kbPublicColCategory: "التصنيف",
+  kbPublicColHelpful: "أفادت",
+  kbPublicBack: "العودة إلى القائمة",
+  kbPublicHelpfulAction: "أفادتني هذه المقالة",
+  kbPublicHelpfulDone: "شكرًا — سُجّل تقديرك",
+  kbPublicViews: "مشاهدة",
+  kbPublicHelpfulCount: "وجدتها مفيدة",
+  kbPublishedOn: "نُشرت في",
+  kbUpdatedOn: "حُدِّثت في",
+  kbPublicTags: "الوسوم",
+  supportConsoleTitle: "الدعم — مساحة الوكيل",
+  supportConsoleSubtitle: "لوحة التذاكر: الفحص والتعيين وسلم الحالة والرد — كل فعل يُسجَّل في سجل التدقيق باسم الوكيل.",
+  supportConsoleBoardTitle: "التذاكر",
+  supportConsoleRefresh: "تحديث",
+  supportConsoleColTicket: "التذكرة",
+  supportConsoleColRequester: "الطالب",
+  supportConsoleColCategory: "التصنيف",
+  supportConsoleColPriority: "الأولوية",
+  supportConsoleColStatus: "الحالة",
+  supportConsoleColAssignee: "المعيَّن",
+  supportConsoleColMessages: "رسائل",
+  supportConsoleOpenThread: "فتح المحادثة",
+  supportConsoleThreadTitle: "المحادثة",
+  supportConsoleReplyLabel: "رد الوكيل",
+  supportConsoleReplyAction: "إرسال الرد",
+  supportConsoleTransitionAction: "نقل إلى {status}",
+  supportConsoleAssignToMe: "تعيين لي",
+  supportConsoleUnassign: "إلغاء التعيين",
+  supportConsoleTransitionedToast: "انتقلت التذكرة {no} إلى {status}",
+  supportConsoleRepliedToast: "أُرسل الرد على {no}",
+  supportConsoleAssignedToast: "حُدِّث إسناد {no}",
+  supportConsoleEmpty: "لا تذاكر بعد",
+  kbConsoleTitle: "قاعدة المعرفة — التحرير",
+  kbConsoleSubtitle: "لوحة المقالات: المسودة ثم النشر أو الأرشفة — الثنائية اللغية شرط بنيوي، وكل فعل يُسجَّل باسم المحرر.",
+  kbConsoleBoardTitle: "المقالات",
+  kbConsoleColArticle: "المقالة",
+  kbConsoleColStatus: "الحالة",
+  kbConsoleColAuthor: "المحرر",
+  kbConsoleColStats: "الأدلة",
+  kbConsolePublishAction: "نشر",
+  kbConsoleArchiveAction: "أرشفة",
+  kbConsolePublishedToast: "نُشرت «{slug}»",
+  kbConsoleArchivedToast: "أُرشفت «{slug}»",
+  kbConsoleEmpty: "لا مقالات بعد",
+  ticketVocabNew: "جديدة",
+  ticketVocabOpen: "مفتوحة",
+  ticketVocabInProgress: "قيد المعالجة",
+  ticketVocabResolved: "محسومة",
+  ticketVocabClosed: "مغلقة",
+  ticketVocabSpam: "مزعجة (سبام)",
+  priorityVocabLow: "منخفضة",
+  priorityVocabNormal: "عادية",
+  priorityVocabUrgent: "عاجلة",
 
 };
 
@@ -30557,6 +30736,95 @@ const en: Dictionary = {
   severityVocabMinor: "Minor",
   severityVocabMajor: "Major",
   severityVocabCritical: "Critical",
+  // PHASE-059 (W-163 — T-11): the support portal + the KB.
+  supportPortalTitle: "Platform support",
+  supportPortalIntro: "Open a support ticket and our team will follow up with you on this same link — no account required.",
+  supportPortalFormTitle: "New ticket",
+  supportPortalEmail: "Your email",
+  supportPortalName: "Your name",
+  supportPortalCategory: "Request category",
+  supportPortalSubject: "Subject",
+  supportPortalMessage: "Details",
+  supportPortalSubmit: "Submit ticket",
+  supportPortalSubmitting: "Submitting…",
+  supportPortalHoneypot: "Company website",
+  supportPortalChallengeNote: "The anti-bot check is in-house (a signed timestamp + a honeypot + a rate limit) — no third-party scripts on this public page.",
+  supportPortalSubmittedTitle: "We received your ticket",
+  supportPortalTicketNo: "Ticket number",
+  supportPortalThreadLinkTitle: "Your ticket follow-up link (shown ONCE — save it now)",
+  supportPortalThreadLinkNote: "This link is your only key to the conversation — we do not email it and never show it again; save it somewhere safe.",
+  supportPortalThreadTitle: "Ticket follow-up",
+  supportPortalReplyLabel: "Your reply",
+  supportPortalReplyAction: "Send reply",
+  supportPortalReplySent: "Your reply was sent to the support team.",
+  supportPortalThreadNotFound: "No conversation for this link — make sure you copied it in full.",
+  supportPortalThreadClosedNote: "This ticket is closed — you may open a new one if you need.",
+  supportPortalKbHeading: "Public knowledge base",
+  supportPortalKbHint: "You may find your answer right away in our bilingual articles.",
+  supportPortalKbLink: "Browse the knowledge base",
+  supportPortalCategoryBilling: "Billing",
+  supportPortalCategoryTechnical: "Technical issue",
+  supportPortalCategoryAccount: "Account & login",
+  supportPortalCategoryFeatureRequest: "Feature request",
+  supportPortalCategoryData: "Data & export",
+  supportPortalCategoryOther: "Other",
+  kbPublicTitle: "Knowledge base",
+  kbPublicIntro: "Bilingual articles on operating the platform — only published articles appear here.",
+  kbPublicEmpty: "No published articles yet",
+  kbPublicColTitle: "Article",
+  kbPublicColCategory: "Category",
+  kbPublicColHelpful: "Helpful",
+  kbPublicBack: "Back to the list",
+  kbPublicHelpfulAction: "This article helped",
+  kbPublicHelpfulDone: "Thank you — your vote was recorded",
+  kbPublicViews: "views",
+  kbPublicHelpfulCount: "found it helpful",
+  kbPublishedOn: "Published",
+  kbUpdatedOn: "Updated",
+  kbPublicTags: "Tags",
+  supportConsoleTitle: "Support — agent workspace",
+  supportConsoleSubtitle: "The tickets board: inspection, assignment, the status ladder, and replies — every act is recorded on the audit ledger under the agent's identity.",
+  supportConsoleBoardTitle: "Tickets",
+  supportConsoleRefresh: "Refresh",
+  supportConsoleColTicket: "Ticket",
+  supportConsoleColRequester: "Requester",
+  supportConsoleColCategory: "Category",
+  supportConsoleColPriority: "Priority",
+  supportConsoleColStatus: "Status",
+  supportConsoleColAssignee: "Assignee",
+  supportConsoleColMessages: "Messages",
+  supportConsoleOpenThread: "Open thread",
+  supportConsoleThreadTitle: "Thread",
+  supportConsoleReplyLabel: "Agent reply",
+  supportConsoleReplyAction: "Send reply",
+  supportConsoleTransitionAction: "Move to {status}",
+  supportConsoleAssignToMe: "Assign to me",
+  supportConsoleUnassign: "Unassign",
+  supportConsoleTransitionedToast: "Ticket {no} moved to {status}",
+  supportConsoleRepliedToast: "Reply sent on {no}",
+  supportConsoleAssignedToast: "Assignment updated on {no}",
+  supportConsoleEmpty: "No tickets yet",
+  kbConsoleTitle: "Knowledge base — authoring",
+  kbConsoleSubtitle: "The articles board: draft then publish or archive — bilingual by construction, and every act is recorded under the editor's identity.",
+  kbConsoleBoardTitle: "Articles",
+  kbConsoleColArticle: "Article",
+  kbConsoleColStatus: "Status",
+  kbConsoleColAuthor: "Author",
+  kbConsoleColStats: "Evidence",
+  kbConsolePublishAction: "Publish",
+  kbConsoleArchiveAction: "Archive",
+  kbConsolePublishedToast: "Published {slug}",
+  kbConsoleArchivedToast: "Archived {slug}",
+  kbConsoleEmpty: "No articles yet",
+  ticketVocabNew: "New",
+  ticketVocabOpen: "Open",
+  ticketVocabInProgress: "In progress",
+  ticketVocabResolved: "Resolved",
+  ticketVocabClosed: "Closed",
+  ticketVocabSpam: "Spam",
+  priorityVocabLow: "Low",
+  priorityVocabNormal: "Normal",
+  priorityVocabUrgent: "Urgent",
 
 };
 

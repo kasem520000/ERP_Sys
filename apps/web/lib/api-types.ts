@@ -10612,3 +10612,111 @@ export interface StatusIncidentConsoleRow {
   resolvedAt: string | null;
   showPublicly: boolean;
 }
+
+// ---------------------------------------------------------------------------
+// PHASE-059 (W-163 — T-11): the public support portal + the KB + the consoles
+// ---------------------------------------------------------------------------
+
+/** GET /public/support/tickets/:token — the requester's thread header. */
+export interface SupportThreadHeaderRow {
+  id: string;
+  ticket_no: string;
+  requester_email: string;
+  requester_name: string;
+  category: string;
+  priority: string;
+  status: string;
+  subject: string;
+  locale: string;
+  created_at: string;
+  resolved_at: string | null;
+  closed_at: string | null;
+}
+
+/** GET /public/support/tickets/:token — one append-only thread message. */
+export interface SupportThreadMessageRow {
+  id: string;
+  sender: "REQUESTER" | "AGENT";
+  sender_display: string;
+  body: string;
+  created_at: string;
+}
+
+/** The submission response (the show-once thread token). */
+export interface SupportSubmissionResult {
+  ticketNo: string;
+  threadToken: string;
+}
+
+/** GET /public/support/kb — the published bilingual articles list row. */
+export interface PublicKbArticleRow {
+  id: string;
+  slug: string;
+  title: string;
+  title_ar: string;
+  category: string;
+  tags: string[];
+  helpful_count: number;
+  view_count: number;
+  published_at: string;
+}
+
+/** GET /public/support/kb/:slug — the published article body. */
+export interface PublicKbArticleBodyRow extends PublicKbArticleRow {
+  body: string;
+  body_ar: string;
+}
+
+/** GET /platform/support/tickets — the agent board's ticket row. */
+export interface SupportTicketConsoleRow {
+  id: string;
+  ticketNo: string;
+  requesterEmail: string;
+  requesterName: string;
+  tenantId: string | null;
+  category: string;
+  priority: string;
+  status: string;
+  subject: string;
+  assignedTo: string | null;
+  assigneeName: string | null;
+  locale: string;
+  firstResponseAt: string | null;
+  lastReplyAt: string | null;
+  resolvedAt: string | null;
+  closedAt: string | null;
+  createdAt: string;
+  messageCount: number;
+}
+
+/** The console thread message row (the agent's own axes). */
+export interface SupportConsoleMessageRow {
+  id: string;
+  sender: "REQUESTER" | "AGENT";
+  platformUserId: string | null;
+  senderName: string | null;
+  body: string;
+  attachments: unknown;
+  viaEmail: boolean;
+  senderIp: string | null;
+  userAgent: string | null;
+  createdAt: string;
+}
+
+/** GET /platform/kb/articles — the authoring board's article row. */
+export interface KbArticleConsoleRow {
+  id: string;
+  slug: string;
+  title: string;
+  titleAr: string;
+  category: string;
+  tags: string[];
+  status: "DRAFT" | "PUBLISHED" | "ARCHIVED";
+  authorId: string | null;
+  authorName: string | null;
+  publishedAt: string | null;
+  archivedAt: string | null;
+  helpfulCount: number;
+  viewCount: number;
+  createdAt: string;
+}

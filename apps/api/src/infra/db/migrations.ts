@@ -1245,6 +1245,18 @@ export const MIGRATIONS: readonly string[] = [
   // table delta, functions only); the Drizzle mirror unchanged
   // (functions live in SQL only).
   "0198_status_public_resolution",
+  // PHASE-059 (W-163 — T-11, D-11/D-12; the wave's own dated slot — the
+  // in-flight precedent, the 0181/0188/0189/0198 public-resolution
+  // class): THE SUPPORT/KB PUBLIC RESOLUTION — the requester's
+  // thread-access axis (support_tickets.requester_token_hash — the
+  // hash-only-at-rest discipline, the partial unique, the show-once
+  // law) + the FOUR pre-session SECURITY DEFINER projections (the
+  // thread header + the thread messages with the SPAM moderation
+  // floor AT the function; the published-only KB list + the
+  // by-slug article with the review-ladder floor). The chain
+  // 198 → 199; catalog 447 (a COLUMN on an existing 0193 table +
+  // functions — NO new table); the Drizzle mirror gains the column.
+  "0199_support_kb_public_resolution",
 ];
 
 /**

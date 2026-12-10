@@ -1,0 +1,237 @@
+
+> @erp/api@0.1.0 test:db /home/z/ERP_Sys/apps/api
+> vitest run --config vitest.db.config.ts src/__db__/platform-ops/ src/__db__/jobs.db.spec.ts src/__db__/identity-flows.db.spec.ts src/__db__/migrations.db.spec.ts src/__db__/offboarding-purge.db.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... ok
+creating subdirectories ... 
+ok
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-10 23:29:35.621 UTC [4326] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-10 23:29:35.621 UTC [4326] LOG:  listening on IPv6 address "::1", port 46297
+2026-12-10 23:29:35.621 UTC [4326] LOG:  listening on IPv4 address "127.0.0.1", port 46297
+
+2026-12-10 23:29:35.621 UTC [4326] LOG:  listening on Unix socket "/tmp/.s.PGSQL.46297"
+
+2026-12-10 23:29:35.622 UTC [4329] LOG:  database system was shut down at 2026-12-10 23:29:35 UTC
+
+2026-12-10 23:29:35.624 UTC [4326] LOG:  database system is ready to accept connections
+
+{"level":40,"time":1796945382682,"service":"erp-api","module":"identity","user_id":"01a2624a-8a3f-7000-9c01-22ac10e3e89f","msg":"temporary lockout engaged (R-01)"}
+{"level":40,"time":1796945382842,"service":"erp-api","module":"identity","email_hash":"405489a6a8e8","msg":"login attempt for unknown email"}
+{"level":40,"time":1796945383169,"service":"erp-api","module":"identity","email_hash":"fe90e9be6563","msg":"login attempt for unknown email"}
+{"level":40,"time":1796945383170,"service":"erp-api","module":"identity","email_hash":"236f1b9d195a","msg":"login attempt for unknown email"}
+{"level":40,"time":1796945383171,"service":"erp-api","module":"identity","email_hash":"0b62835181c6","msg":"login attempt for unknown email"}
+{"level":40,"time":1796945383172,"service":"erp-api","module":"identity","email_hash":"1c3ae17b41ed","msg":"login attempt for unknown email"}
+{"level":40,"time":1796945383173,"service":"erp-api","module":"identity","email_hash":"f794a635dbba","msg":"login attempt for unknown email"}
+{"level":40,"time":1796945383173,"service":"erp-api","module":"identity","email_hash":"a0a18e76e0be","msg":"login attempt for unknown email"}
+{"level":40,"time":1796945383174,"service":"erp-api","module":"identity","email_hash":"6411faf0d2b7","msg":"login attempt for unknown email"}
+{"level":40,"time":1796945383176,"service":"erp-api","module":"identity","email_hash":"3bea867b9b16","msg":"login attempt for unknown email"}
+{"level":40,"time":1796945383177,"service":"erp-api","module":"identity","email_hash":"3b789b5ed688","msg":"login attempt for unknown email"}
+{"level":40,"time":1796945383178,"service":"erp-api","module":"identity","email_hash":"2b71691224f2","msg":"login attempt for unknown email"}
+{"level":30,"time":1796945384354,"service":"erp-api","module":"identity","user_id":"01a2624a-9301-7000-b07a-c9fec7a54ab9","msg":"password reset consumed; all sessions revoked"}
+ ✓ src/__db__/identity-flows.db.spec.ts (21 tests) 5288ms
+   ✓ login + progressive lockout (R-01, R-02, acceptance 1/2) > argon2id-verified login issues a rotating session and records user.login  399ms
+   ✓ login + progressive lockout (R-01, R-02, acceptance 1/2) > progressive lockout: N failures → temporary lock, never permanent; counters reset on success (R-01)  1048ms
+   ✓ session windows + rotation (M-01, M-02, M-04, M-10) > owner revokes another user's session — dead immediately (M-10)  316ms
+   ✓ session windows + rotation (M-01, M-02, M-04, M-10) > password reset consume revokes every session (M-08 + AUTHENTICATION §4)  340ms
+   ✓ TOTP MFA (M-06, M-07, acceptance 3) > enroll → verify confirms; same-code replay rejected; recovery codes single-use  636ms
+   ✓ invitations (acceptance flow; single-use/expiry/revocation) > issue → accept creates membership + PENDING user path with password; token single-use  332ms
+   ✓ route × role permission checklist (acceptance 5) > every protected route: owner template grants it, viewer template does not (identity/audit plane)  355ms
+{"level":30,"time":1796945397510,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1796945397575,"service":"erp-api","module":"notifications","channel":"fcm","disabled":true,"msg":"fcm channel DISABLED (FCM_CREDENTIALS unset) — pushes are logged + dropped as ok:false"}
+{"level":40,"time":1796945399063,"service":"erp-api","module":"tenancy-lifecycle","tenant_id":"01a2624a-c9b6-7000-8bb0-586764d78d6e","killed_sessions":0,"msg":"tenant suspended"}
+{"level":40,"time":1796945399378,"service":"erp-api","module":"platform-sandbox-expiry","tenant_id":"01a2624a-c9b6-7000-8bb0-586764d78d6e","rows":1511,"storage_objects":0,"msg":"sandbox demo data purged (the offboarding substrate)"}
+{"level":30,"time":1796945399378,"service":"erp-api","module":"platform-sandbox-expiry","checked":1,"suspended":1,"notified":1,"demoDataPurged":1,"cleanupSkipped":0,"failed":0,"action":"sandbox-expiry-sweep","msg":"sandbox expiry sweep complete"}
+{"level":40,"time":1796945400314,"service":"erp-api","module":"tenancy-lifecycle","tenant_id":"01a2624a-cefa-7000-86fd-80fd5f6d0c77","killed_sessions":0,"msg":"tenant suspended"}
+{"level":40,"time":1796945400317,"service":"erp-api","module":"platform-sandbox-expiry","tenant_id":"01a2624a-cefa-7000-86fd-80fd5f6d0c77","msg":"sandbox demo-data cleanup skipped: MIGRATE_DATABASE_URL is not configured"}
+{"level":30,"time":1796945400317,"service":"erp-api","module":"platform-sandbox-expiry","checked":1,"suspended":1,"notified":1,"demoDataPurged":0,"cleanupSkipped":1,"failed":0,"action":"sandbox-expiry-sweep","msg":"sandbox expiry sweep complete"}
+{"level":30,"time":1796945401169,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ✓ src/__db__/platform-ops/sandbox-expiry.db.spec.ts (5 tests) 3954ms
+   ✓ PHASE-059 W-161 — the sandbox auto-expiry sweep (D-09's three acts) > E1 — an expired sandbox: the rule-6 suspend + the platform notice + the demo-data cleanup through the substrate  1348ms
+   ✓ PHASE-059 W-161 — the sandbox auto-expiry sweep (D-09's three acts) > E3 — THE HONEST DEGRADATION: no MIGRATE_DATABASE_URL → the suspend + the notice stand, the data waits  932ms
+   ✓ PHASE-059 W-161 — the sandbox auto-expiry sweep (D-09's three acts) > E5 — THE 040 FENCE: an un-expired sandbox stays ACTIVE with its demo data intact  825ms
+{"level":30,"time":1796945401217,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1796945404330,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ✓ src/__db__/platform-ops/jobs-console.db.spec.ts (5 tests) 3132ms
+{"level":30,"time":1796945404369,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+ ✓ src/__db__/jobs.db.spec.ts (4 tests) 2574ms
+   ✓ pg-boss queue infrastructure > test job executes exactly once for duplicate enqueues (dedupe contract, acceptance 5)  2515ms
+{"level":30,"time":1796945406934,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+{"level":40,"time":1796945407339,"service":"erp-api","module":"tenancy-lifecycle","tenant_id":"01a2624a-ec27-7000-962d-d649a1d2498c","killed_sessions":0,"msg":"tenant suspended"}
+{"level":40,"time":1796945407691,"service":"erp-api","module":"tenancy-lifecycle","tenant_id":"01a2624a-ee2b-7000-a3bf-ccb3bd1fa843","killed_sessions":0,"msg":"tenant suspended"}
+{"level":40,"time":1796945407956,"service":"erp-api","module":"files","action":"delete-objects","count":11,"msg":"storage objects deleted (purge)"}
+{"level":40,"time":1796945408010,"service":"erp-api","module":"offboarding-purge","tenant_id":"01a2624a-ec27-7000-962d-d649a1d2498c","tables":6,"rows":6,"storage_objects":11,"audit_rows_anonymized":3,"msg":"tenant purged (deletion certificate written)"}
+{"level":40,"time":1796945408021,"service":"erp-api","module":"offboarding-purge","tenant_id":"01a2624a-ee2b-7000-a3bf-ccb3bd1fa843","msg":"purge blocked by legal hold (audited)"}
+{"level":40,"time":1796945408345,"service":"erp-api","module":"identity","user_id":"01a2624a-ecb8-7000-94e7-922bfdd6bd31","msg":"authenticated user has no active membership"}
+{"level":40,"time":1796945408352,"service":"erp-api","module":"offboarding-purge","tenant_id":"01a2624a-ee2b-7000-a3bf-ccb3bd1fa843","msg":"purge blocked by legal hold (audited)"}
+ ✓ src/__db__/offboarding-purge.db.spec.ts (7 tests) 1342ms
+   ✓ Journey H — offboarding end-to-end (the staging drill) > H5: the purge sweep — verification, certificate, anonymization, restore impossible  645ms
+ ✓ src/__db__/migrations.db.spec.ts (7 tests) 1385ms
+   ✓ migration state > re-apply (regression shape) is a no-op: drizzle-kit migrate skips applied entries  1053ms
+{"level":30,"time":1796945409981,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1796945410092,"service":"erp-api","module":"notifications","channel":"fcm","disabled":true,"msg":"fcm channel DISABLED (FCM_CREDENTIALS unset) — pushes are logged + dropped as ok:false"}
+{"level":30,"time":1796945410323,"service":"erp-api","module":"platform-support","ticket_no":"TCK-2026-000001","msg":"support ticket submitted (public portal)"}
+{"level":30,"time":1796945410338,"service":"erp-api","module":"platform-support","ticket_no":"TCK-2026-000001","msg":"requester reply appended (public portal)"}
+{"level":30,"time":1796945410350,"service":"erp-api","module":"platform-support","ticket_no":"TCK-2026-000002","msg":"support ticket submitted (public portal)"}
+{"level":30,"time":1796945410364,"service":"erp-api","module":"platform-support","ticket_no":"TCK-2026-000001","from":"NEW","to":"OPEN","msg":"support ticket transitioned"}
+{"level":30,"time":1796945410369,"service":"erp-api","module":"platform-support","ticket_no":"TCK-2026-000001","msg":"agent reply appended"}
+{"level":30,"time":1796945410372,"service":"erp-api","module":"platform-support","ticket_no":"TCK-2026-000001","from":"OPEN","to":"RESOLVED","msg":"support ticket transitioned"}
+{"level":30,"time":1796945410376,"service":"erp-api","module":"platform-support","ticket_no":"TCK-2026-000001","from":"RESOLVED","to":"CLOSED","msg":"support ticket transitioned"}
+{"level":30,"time":1796945410391,"service":"erp-api","module":"platform-kb","slug":"w163-kb-probe-mxi6wggiieut","msg":"kb article created (draft)"}
+{"level":30,"time":1796945410396,"service":"erp-api","module":"platform-kb","slug":"w163-kb-probe-mxi6wggiieut","from":"DRAFT","to":"PUBLISHED","msg":"kb article transitioned"}
+{"level":30,"time":1796945410408,"service":"erp-api","module":"platform-kb","slug":"w163-kb-probe-mxi6wggiieut","from":"PUBLISHED","to":"ARCHIVED","msg":"kb article transitioned"}
+{"level":30,"time":1796945410431,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ✓ src/__db__/platform-ops/support-portal.db.spec.ts (4 tests) 646ms
+{"level":30,"time":1796945410602,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1796945410628,"service":"erp-api","module":"notifications","channel":"fcm","disabled":true,"msg":"fcm channel DISABLED (FCM_CREDENTIALS unset) — pushes are logged + dropped as ok:false"}
+{"level":30,"time":1796945410850,"service":"erp-api","module":"platform-status","component_key":"w162-api-mxi6wgt7d4jr","msg":"status component created"}
+{"level":30,"time":1796945410853,"service":"erp-api","module":"platform-status","component_key":"w162-internal-mxi6wgte66fx","msg":"status component created"}
+{"level":40,"time":1796945410866,"service":"erp-api","module":"platform-status","incident_no":"INC-2026-000001","component_key":"w162-api-mxi6wgt7d4jr","msg":"status incident opened"}
+{"level":40,"time":1796945410870,"service":"erp-api","module":"platform-status","incident_no":"INC-2026-000002","component_key":"w162-internal-mxi6wgte66fx","msg":"status incident opened"}
+{"level":30,"time":1796945410898,"service":"erp-api","module":"platform-status","component_id":"01a2624a-fb1d-7000-8f78-72761a8dbec5","status":"DEGRADED","msg":"status component updated"}
+{"level":40,"time":1796945410904,"service":"erp-api","module":"platform-status","incident_no":"INC-2026-000001","from":"INVESTIGATING","to":"IDENTIFIED","msg":"status incident transitioned"}
+{"level":30,"time":1796945410908,"service":"erp-api","module":"platform-status","incident_no":"INC-2026-000001","msg":"status incident update appended"}
+{"level":40,"time":1796945410911,"service":"erp-api","module":"platform-status","incident_no":"INC-2026-000001","from":"IDENTIFIED","to":"RESOLVED","msg":"status incident transitioned"}
+{"level":30,"time":1796945410934,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ✓ src/__db__/platform-ops/status-page.db.spec.ts (5 tests) 470ms
+{"level":30,"time":1796945411177,"service":"erp-api","module":"platform-exports","action":"export-completed","jobNo":"EXP-2026-000001","rows":29,"format":"BOTH","msg":"the portability bundle sealed"}
+{"level":30,"time":1796945411288,"service":"erp-api","module":"platform-exports","action":"reconstruction-record","targetTenantId":"01a2624a-fc89-7000-90bf-abf02eee150d","rows":29,"restoreMs":32,"verifyMs":44,"canonicalSha256":"2b4189f14d50af354af58d544986e90b8c676f6c7cbfcb5b2a7873b52012705c","sumsParity":true,"driftRowCount":0,"msg":"EXPORT RECONSTRUCTION RECORD — the fresh-tenant rebuild reconciled"}
+stdout | src/__db__/platform-ops/export-bundle-reconstruction.db.spec.ts > PHASE-059 W-155 — THE EXPORT BUNDLE + THE RECONSTRUCTION (TB-32) > X3 — THE RECONSTRUCTION DRILL (TB-32): a FRESH tenant rebuilt from the bundle, reconciled against the register's own evidence
+=== EXPORT RECONSTRUCTION RECORD (PHASE-059 W-155 — TB-32) ===
+source job:              EXP-2026-000001 (BOTH)
+rebuilt tenant:         01a2624a-fc89-7000-90bf-abf02eee150d (fresh, from the bundle's machine rows)
+rows rebuilt:            29
+entity-counts parity:    21 classes reconciled against the register's own evidence
+canonical digest:        2b4189f14d50af354af58d544986e90b8c676f6c7cbfcb5b2a7873b52012705c (== the bundle's own)
+sums parity:             true (credit_limit 15000.2500 · journal 1357.8000)
+verdict:                 RECONSTRUCTION PASSED — TB-32 closed on evidence
+=========================================================
+
+{"level":30,"time":1796945411480,"service":"erp-api","module":"platform-exports","action":"export-completed","jobNo":"EXP-2026-000004","rows":29,"format":"CSV","msg":"the portability bundle sealed"}
+ ✓ src/__db__/platform-ops/export-bundle-reconstruction.db.spec.ts (5 tests) 537ms
+{"level":30,"time":1796945411590,"service":"erp-api","module":"platform-backups","action":"backup-completed","jobNo":"BK-2026-000001","rows":28,"exportMs":6,"msg":"per-tenant snapshot sealed"}
+{"level":30,"time":1796945411612,"service":"erp-api","module":"platform-backups","action":"auto-drill-launched","tenantId":"01a2624a-fdd6-7000-8cf9-9f99431516e3","jobNo":"BK-2026-000002","drillTenantId":"01a2624a-fe17-7000-8ca8-a560ceaa281e","msg":"auto-DR verification drill launched"}
+{"level":30,"time":1796945411695,"service":"erp-api","module":"platform-backups","action":"drill-record","jobNo":"BK-2026-000002","drillTenantId":"01a2624a-fe17-7000-8ca8-a560ceaa281e","rows":28,"restoreMs":31,"verifyMs":38,"totalMs":76,"canonicalSha256":"451760b1ad85b679a7bb3206833152e539620d74af98e06ff3e69bb50d4a2cf2","sumsParity":true,"msg":"RESTORE DRILL RECORD — restore/verify timings end-to-end with row/sum parity"}
+stdout | src/__db__/platform-ops/auto-drill-sweep.db.spec.ts > PHASE-059 W-156 — THE AUTO-DR VERIFICATION DRILLS (PL-16 — the scheduled sweep + the drift alerting) > A1 — THE SCHEDULED SWEEP: the latest COMPLETED snapshot drills through the SAME machinery, quiet on success
+=== AUTO-DR DRILL RECORD (PHASE-059 W-156 — PL-16) ===
+tenant:                   01a2624a-fdd6-7000-8cf9-9f99431516e3
+source backup:            BK-2026-000001
+auto drill job:           BK-2026-000002 (created_by NULL, auto=true)
+drill target tenant:      01a2624a-fe17-7000-8ca8-a560ceaa281e (SANDBOX)
+rows restored:            28
+restore phase:            31ms
+verify phase:             38ms
+end-to-end wall:          76ms
+drift (rows):             0 (0 = faithful)
+window (days):            7
+verdict:                  SCHEDULED DRILL PASSED — quiet (no alert)
+==========================================================
+
+{"level":30,"time":1796945411777,"service":"erp-api","module":"platform-backups","action":"backup-completed","jobNo":"BK-2026-000001","rows":28,"exportMs":4,"msg":"per-tenant snapshot sealed"}
+{"level":30,"time":1796945411810,"service":"erp-api","module":"platform-backups","action":"auto-drill-launched","tenantId":"01a2624a-fde9-7000-8fc8-015dc7d0e287","jobNo":"BK-2026-000002","drillTenantId":"01a2624a-fedf-7000-9c40-1a12ade52ffa","msg":"auto-DR verification drill launched"}
+{"level":50,"time":1796945411892,"service":"erp-api","module":"platform-backups","action":"drill-failed","drillJobId":"01a2624a-fee0-7000-aa95-d3add3571fd3","err":{"type":"BackupDriftError","message":"restore drift detected: row delta 0, source canonical 1709a6783ae3fe3597da4719bedb9a6e7010ea1398363308a7d1d18e48b207f9, target canonical 9529567936f5f208cdc0f805818a9226edafde84aafad595bc0abdcbad4d35bf","code":"platform_ops/backup-drift","name":"BackupDriftError"},"msg":"recorded restore drill failed"}
+stdout | src/__db__/platform-ops/auto-drill-sweep.db.spec.ts > PHASE-059 W-156 — THE AUTO-DR VERIFICATION DRILLS (PL-16 — the scheduled sweep + the drift alerting) > A3 — THE DRIFT ALERT: a tampered artifact (the S4 class) fails the drill on the DIGEST arm and alerts CRITICAL under the 'platform' category
+=== AUTO-DRIFT ALERT RECORD (PHASE-059 W-156 — the S4 tamper class) ===
+tenant:                   01a2624a-fde9-7000-8fc8-015dc7d0e287
+auto drill job:           BK-2026-000002 — FAILED (drift)
+drift (rows):             0 (the digest arm's own catch)
+expected digest:          1709a6783ae3fe3597da4719bedb9a6e7010ea1398363308a7d1d18e48b207f9
+recorded digest:          9529567936f5f208cdc0f805818a9226edafde84aafad595bc0abdcbad4d35bf
+alert:                    category=platform severity=critical
+dedupe key:               auto-drill-drift-BK-2026-000002
+=================================================================
+
+{"level":30,"time":1796945411920,"service":"erp-api","module":"platform-backups","action":"backup-completed","jobNo":"BK-2026-000001","rows":0,"exportMs":4,"msg":"per-tenant snapshot sealed"}
+{"level":40,"time":1796945411926,"service":"erp-api","module":"files","action":"delete-objects","count":1,"msg":"storage objects deleted (purge)"}
+{"level":30,"time":1796945411965,"service":"erp-api","module":"platform-backups","action":"auto-drill-launched","tenantId":"01a2624a-fdf1-7000-8b9b-b4fca692fb75","jobNo":"BK-2026-000002","drillTenantId":"01a2624a-ff79-7000-8985-bf2811f4a406","msg":"auto-DR verification drill launched"}
+{"level":50,"time":1796945411974,"service":"erp-api","module":"platform-backups","action":"drill-failed","drillJobId":"01a2624a-ff7a-7000-8167-9e32e23d3c0e","err":{"type":"NoSuchKey","message":"The specified key does not exist.","$fault":"client","$metadata":{"httpStatusCode":404,"attempts":1,"totalRetryDelay":0},"name":"NoSuchKey","Code":"NoSuchKey","Key":"01a2624a-fdf1-7000-8b9b-b4fca692fb75/backup_snapshot/01a2624a-ff45-7000-b748-ce5000bea2be/BK-2026-000001.snapshot.json"},"msg":"recorded restore drill failed"}
+{"level":30,"time":1796945412082,"service":"erp-api","module":"platform-backups","action":"drill-record","jobNo":"BK-2026-000003","drillTenantId":"01a2624a-ff8f-7000-9a81-7fa2f2a65a15","rows":28,"restoreMs":34,"verifyMs":55,"totalMs":95,"canonicalSha256":"451760b1ad85b679a7bb3206833152e539620d74af98e06ff3e69bb50d4a2cf2","sumsParity":true,"msg":"RESTORE DRILL RECORD — restore/verify timings end-to-end with row/sum parity"}
+ ✓ src/__db__/platform-ops/auto-drill-sweep.db.spec.ts (6 tests) 552ms
+ ✓ src/__db__/platform-ops/ops-explain-budgets.db.spec.ts (9 tests) 445ms
+{"level":30,"time":1796945412646,"service":"erp-api","module":"platform-backups","action":"backup-completed","jobNo":"BK-2026-000001","rows":28,"exportMs":5,"msg":"per-tenant snapshot sealed"}
+{"level":30,"time":1796945412722,"service":"erp-api","module":"platform-backups","action":"drill-record","jobNo":"BK-2026-000002","drillTenantId":"01a2624b-0233-7000-8b16-658a0393f0a3","rows":28,"restoreMs":23,"verifyMs":29,"totalMs":59,"canonicalSha256":"cf8fbfd033b53cf2b5cd764447eb98bb192b87a2739a38eebe7187ed32cac2e3","sumsParity":true,"msg":"RESTORE DRILL RECORD — restore/verify timings end-to-end with row/sum parity"}
+stdout | src/__db__/platform-ops/backup-restore-drill.db.spec.ts > PHASE-059 W-154 — THE BACKUP/RESTORE SERVICE (H-19 — the recorded drill) > B4 — THE RECORDED DRILL: restore into the fresh sandbox target, verify, record the timings + the zero drift
+=== RESTORE DRILL RECORD (PHASE-059 W-154 — H-19) ===
+source job:              BK-2026-000001
+drill job:              BK-2026-000002
+drill target tenant:    01a2624b-0233-7000-8b16-658a0393f0a3 (DRILL-BK-2026-000001, SANDBOX, 7-day expiry)
+rows restored:           28
+export phase (source):  5ms
+restore phase:          23ms
+verify phase:            29ms
+end-to-end wall:        59ms
+drift (rows):           0 (0 = faithful)
+canonical digest:       cf8fbfd033b53cf2b5cd764447eb98bb192b87a2739a38eebe7187ed32cac2e3
+sums parity:            true
+verdict:                DRILL PASSED — row/sum parity reconciled
+=========================================================
+
+{"level":50,"time":1796945412760,"service":"erp-api","module":"platform-backups","action":"drill-failed","drillJobId":"01a2624b-0281-7000-a04e-2d099e138d53","err":{"type":"BackupTargetNotFreshError","message":"restore target '01a2624b-0280-7000-8459-4f8100760541' already holds catalog data (partners=1) — a restore requires a fresh target","code":"platform_ops/backup-target-not-fresh","name":"BackupTargetNotFreshError"},"msg":"recorded restore drill failed"}
+{"level":30,"time":1796945412787,"service":"erp-api","module":"platform-backups","action":"backup-completed","jobNo":"BK-2026-000005","rows":4,"exportMs":2,"msg":"per-tenant snapshot sealed"}
+{"level":30,"time":1796945412817,"service":"erp-api","module":"platform-backups","action":"drill-record","jobNo":"BK-2026-000006","drillTenantId":"01a2624b-02b8-7000-8d8a-688515453fb1","rows":4,"restoreMs":7,"verifyMs":3,"totalMs":21,"canonicalSha256":"034679bb55e5bc6d36cb65d2d116db1f7feed3bc45bd680b7b311edbe08f69f0","sumsParity":true,"msg":"RESTORE DRILL RECORD — restore/verify timings end-to-end with row/sum parity"}
+ ✓ src/__db__/platform-ops/backup-restore-drill.db.spec.ts (7 tests) 227ms
+ ✓ src/__db__/platform-ops/quota-engine.db.spec.ts (7 tests) 135ms
+
+ Test Files  13 passed (13)
+      Tests  92 passed (92)
+   Start at  23:29:34
+   Duration  38.19s (transform 7.29s, setup 0ms, collect 12.38s, tests 20.69s, environment 0ms, prepare 54ms)
+
+2026-12-10 23:30:13.024 UTC [4326] LOG:  received fast shutdown request
+2026-12-10 23:30:13.025 UTC [4326] LOG:  aborting any active transactions
+2026-12-10 23:30:13.025 UTC [4326] LOG:  background worker "logical replication launcher" (PID 4332) exited with exit code 1
+
+2026-12-10 23:30:13.027 UTC [4560] FATAL:  terminating connection due to administrator command
+
+2026-12-10 23:30:13.030 UTC [4327] LOG:  shutting down
+2026-12-10 23:30:13.030 UTC [4327] LOG:  checkpoint starting: shutdown immediate
+
+(node:4385) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:4385) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-12-10 23:30:13.068 UTC [4327] LOG:  checkpoint complete: wrote 5730 buffers (35.0%); 0 WAL file(s) added, 0 removed, 4 recycled; write=0.026 s, sync=0.013 s, total=0.038 s; sync files=4192, longest=0.001 s, average=0.001 s; distance=60654 kB, estimate=60654 kB; lsn=0/501A238, redo lsn=0/501A238
+
+2026-12-10 23:30:13.080 UTC [4326] LOG:  database system is shut down
+

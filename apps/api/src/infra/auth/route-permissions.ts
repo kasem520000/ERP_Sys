@@ -1241,6 +1241,63 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/platform/status/incidents/:id/updates",
     permission: "platform.status",
   },
+  // PHASE-059 (W-163 — T-11, CR-29/PL-20, D-11/D-12, dated 2026-12-10;
+  // the 0195-seeded platform.support + platform.kb keys — matrix
+  // §3.35): the support agent workspace + the KB authoring console —
+  // the tickets board (every ticket, the urgent-first honest order),
+  // the thread inspection (the append-only message ledger), the
+  // ticket transition (the 0193 status ladder with the shape floors
+  // the service stamps: RESOLVED ⇒ resolved_at, CLOSED ⇒ resolved_at +
+  // closed_at — a closed ticket answered first; SPAM is a HUMAN act,
+  // never an auto-drop), the assignment, the AGENT reply (the
+  // first-response SLA stamp), the KB board, the DRAFT create (the
+  // bilingual pair by construction), and the review-ladder transition
+  // (PUBLISHED | ARCHIVED). Every act audited on the platform ledger
+  // (`platform.support.*` / `platform.kb.*`). platform_admin ONLY (the
+  // 0060 law); the web plane carries the platform.ops_console feature
+  // key (the W-159 precedent's documented divergence); the PUBLIC
+  // portal's rows ride PUBLIC_ROUTES below.
+  // ROUTE_PERMISSIONS 1,589 → 1,597.
+  {
+    method: "GET",
+    path: "/api/v1/platform/support/tickets",
+    permission: "platform.support",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/platform/support/tickets/:id",
+    permission: "platform.support",
+  },
+  {
+    method: "PATCH",
+    path: "/api/v1/platform/support/tickets/:id",
+    permission: "platform.support",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/platform/support/tickets/:id/assign",
+    permission: "platform.support",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/platform/support/tickets/:id/messages",
+    permission: "platform.support",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/platform/kb/articles",
+    permission: "platform.kb",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/platform/kb/articles",
+    permission: "platform.kb",
+  },
+  {
+    method: "PATCH",
+    path: "/api/v1/platform/kb/articles/:id",
+    permission: "platform.kb",
+  },
   // -- PHASE-004: tenancy tenant-plane routes (matrix §3.9) ---------------
   {
     method: "GET",
@@ -8934,6 +8991,31 @@ export const PUBLIC_ROUTES: readonly { method: string; path: string }[] = [
   // 055 event/webhook feed when present — the §3 soft-edge degradation
   // disclosed at the controller. PUBLIC_ROUTES 22 → 23.
   { method: "GET", path: "/api/v1/public/status" },
+  // PHASE-059 (W-163 — T-11, CR-29/PL-20, D-11/D-12 — the acceptance
+  // #5's support + KB arms; dated 2026-12-10): the public trust
+  // surfaces' SEVEN public rows — the support portal's in-house
+  // ANTI-BOT challenge (the signed-timestamp token — HMAC-SHA256, the
+  // 10-minute window; NO third-party JS on the public plane, the
+  // hosted-captcha upgrade stays a config decision, disclosed), the
+  // ticket SUBMISSION (the challenge + the honeypot + the per-IP
+  // limiter — the show-once thread token returned ONCE, stored ONLY as
+  // its sha256), the thread READ + the requester REPLY (the 64-hex
+  // token IS the credential — the invitation/hosted-checkout pattern
+  // verbatim; the 0199 definer projections carry the SPAM moderation
+  // floor — unknown/malformed/spam render the IDENTICAL 404, A7
+  // parity), the KB list + article (the published-only read — a DRAFT
+  // or ARCHIVED article NEVER renders; the view counter is the KB's
+  // own designed axis), and the helpful VOTE (the reader's own, the
+  // 0193 comment's law — rate-limited, the A7 no-op parity). Every
+  // row rate-limited (the public-plans precedent). PUBLIC_ROUTES
+  // 23 → 30.
+  { method: "GET", path: "/api/v1/public/support/challenge" },
+  { method: "POST", path: "/api/v1/public/support/tickets" },
+  { method: "GET", path: "/api/v1/public/support/tickets/:token" },
+  { method: "POST", path: "/api/v1/public/support/tickets/:token/messages" },
+  { method: "GET", path: "/api/v1/public/support/kb" },
+  { method: "GET", path: "/api/v1/public/support/kb/:slug" },
+  { method: "POST", path: "/api/v1/public/support/kb/:slug/helpful" },
 ];
 
 /** Routes whose POSTs require an Idempotency-Key header (IDEMPOTENCY §1). */

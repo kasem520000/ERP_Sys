@@ -4118,3 +4118,41 @@ export function localizedStatusOpsError(
       return error.message;
   }
 }
+
+/**
+ * PHASE-059 (W-163 — T-11, D-11/D-12): the support/KB vocabularies' label
+ * maps (the jobCardStatusLabel contract: unknown values pass verbatim).
+ */
+export function ticketStatusLabel(d: Dictionary, status: string): string {
+  const map: Record<string, string> = {
+    NEW: d.ticketVocabNew,
+    OPEN: d.ticketVocabOpen,
+    IN_PROGRESS: d.ticketVocabInProgress,
+    RESOLVED: d.ticketVocabResolved,
+    CLOSED: d.ticketVocabClosed,
+    SPAM: d.ticketVocabSpam,
+  };
+  return map[status] ?? status;
+}
+
+export function ticketPriorityLabel(d: Dictionary, priority: string): string {
+  const map: Record<string, string> = {
+    LOW: d.priorityVocabLow,
+    NORMAL: d.priorityVocabNormal,
+    HIGH: d.priorityVocabNormal,
+    URGENT: d.priorityVocabUrgent,
+  };
+  return map[priority] ?? priority;
+}
+
+export function kbArticleStatusLabel(d: Dictionary, status: string): string {
+  // The review ladder: DRAFT carries the standing statusDraft; PUBLISHED
+  // renders the active-tense (the standing statusActive family); ARCHIVED
+  // carries the standing statusArchived.
+  const map: Record<string, string> = {
+    DRAFT: d.statusDraft,
+    PUBLISHED: d.statusActive,
+    ARCHIVED: d.statusArchived,
+  };
+  return map[status] ?? status;
+}

@@ -731,8 +731,17 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // reads through — the 0193 contract's own landing; the 0181/0188/
     // 0189 public-resolution precedent verbatim; the show_publicly
     // floor AT the function — a dark component or an internal incident
-    // NEVER renders; ZERO table delta, the chain 197 -> 198).]
-    expect(files.at(-1)?.tag).toBe("0198_status_public_resolution");
+    // NEVER renders; ZERO table delta, the chain 197 -> 198) ·
+    // PHASE-059 (W-163 — T-11, dated 2026-12-10): 0199 the support/KB
+    // public resolution (the requester thread-access column
+    // requester_token_hash — the hash-only-at-rest discipline, the
+    // partial unique — + the FOUR pre-session definer projections: the
+    // thread header + messages with the SPAM moderation floor AT the
+    // function, the published-only KB list + the by-slug article with
+    // the review-ladder floor; the catalog 447 UNCHANGED — a column on
+    // an existing 0193 table, never a new table; the chain
+    // 198 -> 199).]
+    expect(files.at(-1)?.tag).toBe("0199_support_kb_public_resolution");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {

@@ -1,0 +1,119 @@
+
+> @erp/api@0.1.0 test:db /home/z/ERP_Sys/apps/api
+> vitest run --config vitest.db.config.ts src/__db__/api_platform/webhook-engine.db.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... 
+ok
+
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-10 23:35:49.635 UTC [6576] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-10 23:35:49.635 UTC [6576] LOG:  listening on IPv6 address "::1", port 46737
+2026-12-10 23:35:49.635 UTC [6576] LOG:  listening on IPv4 address "127.0.0.1", port 46737
+
+2026-12-10 23:35:49.635 UTC [6576] LOG:  listening on Unix socket "/tmp/.s.PGSQL.46737"
+
+2026-12-10 23:35:49.637 UTC [6579] LOG:  database system was shut down at 2026-12-10 23:35:49 UTC
+
+2026-12-10 23:35:49.638 UTC [6576] LOG:  database system is ready to accept connections
+
+{"level":30,"time":1796945767081,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1796945767148,"service":"erp-api","module":"notifications","channel":"fcm","disabled":true,"msg":"fcm channel DISABLED (FCM_CREDENTIALS unset) — pushes are logged + dropped as ok:false"}
+{"level":30,"time":1796945767689,"service":"erp-api","module":"http","correlation_id":"01a26250-6c56-7000-a82d-23a0d03d95d5","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":179,"msg":"request completed"}
+{"level":30,"time":1796945767727,"service":"erp-api","module":"http","correlation_id":"01a26250-6d13-7000-b64d-50cdf071db7f","action":"request","method":"POST","path":"/api/v1/platform/webhooks","status":422,"duration_ms":28,"msg":"request completed"}
+{"level":30,"time":1796945767745,"service":"erp-api","module":"http","correlation_id":"01a26250-6d32-7000-b186-b704caf87e37","action":"request","method":"POST","path":"/api/v1/platform/webhooks","status":422,"duration_ms":15,"msg":"request completed"}
+{"level":30,"time":1796945767775,"service":"erp-api","module":"http","correlation_id":"01a26250-6d43-7000-a2d7-76db2910ae93","action":"request","method":"POST","path":"/api/v1/platform/webhooks","status":422,"duration_ms":28,"msg":"request completed"}
+{"level":30,"time":1796945767792,"service":"erp-api","module":"http","correlation_id":"01a26250-6d61-7000-88f0-191c265d10c5","action":"request","method":"POST","path":"/api/v1/platform/webhooks","status":201,"duration_ms":15,"msg":"request completed"}
+{"level":30,"time":1796945767801,"service":"erp-api","module":"http","correlation_id":"01a26250-6d72-7000-b3d5-3bf55845161f","action":"request","method":"GET","path":"/api/v1/platform/webhooks","status":200,"duration_ms":7,"msg":"request completed"}
+{"level":30,"time":1796945767830,"service":"erp-api","module":"http","correlation_id":"01a26250-6d8d-7000-910e-76ce08bb4926","action":"request","method":"POST","path":"/api/v1/platform/webhooks","status":201,"duration_ms":9,"msg":"request completed"}
+{"level":30,"time":1796945767864,"service":"erp-api","module":"http","correlation_id":"01a26250-6da7-7000-a9fe-16b417648b18","action":"request","method":"POST","path":"/api/v1/platform/webhooks","status":201,"duration_ms":17,"msg":"request completed"}
+{"level":30,"time":1796945767925,"service":"erp-api","module":"http","correlation_id":"01a26250-6dee-7000-984c-340004a74099","action":"request","method":"GET","path":"/api/v1/platform/webhooks","status":200,"duration_ms":7,"msg":"request completed"}
+{"level":30,"time":1796945767940,"service":"erp-api","module":"http","correlation_id":"01a26250-6dfb-7000-94ac-caa4955c4017","action":"request","method":"POST","path":"/api/v1/platform/webhooks/01a26250-6db5-7000-807a-e914c7bde452/deliveries/01a26250-6dbc-7000-85f9-ee2c9b9e5e2c/resend","status":409,"duration_ms":9,"msg":"request completed"}
+{"level":30,"time":1796945767967,"service":"erp-api","module":"http","correlation_id":"01a26250-6e07-7001-83b8-b95f2aee342c","action":"request","method":"POST","path":"/api/v1/platform/webhooks/01a26250-6d6c-7000-8057-ea6e7002b525/deliveries/01a26250-6d7f-7000-a44d-8d56f61b42cb/resend","status":200,"duration_ms":24,"msg":"request completed"}
+{"level":30,"time":1796945767978,"service":"erp-api","module":"http","correlation_id":"01a26250-6e22-7000-a9cf-b681291beff7","action":"request","method":"GET","path":"/api/v1/platform/webhooks/01a26250-6d6c-7000-8057-ea6e7002b525/deliveries/01a26250-6d7f-7000-a44d-8d56f61b42cb","status":200,"duration_ms":8,"msg":"request completed"}
+{"level":30,"time":1796945767997,"service":"erp-api","module":"http","correlation_id":"01a26250-6e31-7000-a9fa-916631b12af6","action":"request","method":"POST","path":"/api/v1/platform/webhooks","status":201,"duration_ms":12,"msg":"request completed"}
+(node:6635) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+{"level":30,"time":1796945768059,"service":"erp-api","module":"http","correlation_id":"01a26250-6e67-7000-aa28-0cf2dfcf2e14","action":"request","method":"POST","path":"/api/v1/platform/webhooks","status":201,"duration_ms":20,"msg":"request completed"}
+{"level":40,"time":1796945768063,"service":"erp-api","module":"webhooks","action":"webhook-quota-skip","endpointId":"01a26250-6d93-7000-af27-904364c699fd","eventType":"partner.updated","recent":7,"msg":"webhook fan-out skipped an over-quota endpoint (the per-endpoint hourly budget)"}
+{"level":40,"time":1796945768064,"service":"erp-api","module":"webhooks","action":"webhook-quota-skip","endpointId":"01a26250-6e3a-7000-809c-473b241aa735","eventType":"partner.updated","recent":5,"msg":"webhook fan-out skipped an over-quota endpoint (the per-endpoint hourly budget)"}
+{"level":40,"time":1796945768066,"service":"erp-api","module":"webhooks","action":"webhook-quota-skip","endpointId":"01a26250-6d93-7000-af27-904364c699fd","eventType":"partner.updated","recent":7,"msg":"webhook fan-out skipped an over-quota endpoint (the per-endpoint hourly budget)"}
+{"level":40,"time":1796945768067,"service":"erp-api","module":"webhooks","action":"webhook-quota-skip","endpointId":"01a26250-6e3a-7000-809c-473b241aa735","eventType":"partner.updated","recent":5,"msg":"webhook fan-out skipped an over-quota endpoint (the per-endpoint hourly budget)"}
+{"level":40,"time":1796945768069,"service":"erp-api","module":"webhooks","action":"webhook-quota-skip","endpointId":"01a26250-6d93-7000-af27-904364c699fd","eventType":"partner.updated","recent":7,"msg":"webhook fan-out skipped an over-quota endpoint (the per-endpoint hourly budget)"}
+{"level":40,"time":1796945768069,"service":"erp-api","module":"webhooks","action":"webhook-quota-skip","endpointId":"01a26250-6e3a-7000-809c-473b241aa735","eventType":"partner.updated","recent":5,"msg":"webhook fan-out skipped an over-quota endpoint (the per-endpoint hourly budget)"}
+{"level":40,"time":1796945768069,"service":"erp-api","module":"webhooks","action":"webhook-quota-skip","endpointId":"01a26250-6e6f-7000-a8fa-4a83b9b4e027","eventType":"partner.updated","recent":2,"msg":"webhook fan-out skipped an over-quota endpoint (the per-endpoint hourly budget)"}
+{"level":30,"time":1796945768085,"service":"erp-api","module":"http","correlation_id":"01a26250-6e8e-7000-9e6c-582bebdd830c","action":"request","method":"POST","path":"/api/v1/platform/webhooks/01a26250-6d6c-7000-8057-ea6e7002b525/rotate-secret","status":200,"duration_ms":7,"msg":"request completed"}
+{"level":30,"time":1796945768103,"service":"erp-api","module":"http","correlation_id":"01a26250-6ea0-7000-82b7-57b8301f9326","action":"request","method":"POST","path":"/api/v1/platform/webhooks","status":201,"duration_ms":7,"msg":"request completed"}
+{"level":30,"time":1796945768124,"service":"erp-api","module":"http","correlation_id":"01a26250-6eaf-7000-a4f4-4ec58c20838f","action":"request","method":"POST","path":"/api/v1/platform/webhooks/01a26250-6ea5-7000-953f-3d01d64376bb/disable","status":200,"duration_ms":13,"msg":"request completed"}
+{"level":40,"time":1796945768133,"service":"erp-api","module":"webhooks","action":"webhook-delivery-parked","deliveryId":"01a26250-6eac-7000-9acc-7b2438953719","endpointId":"01a26250-6ea5-7000-953f-3d01d64376bb","msg":"the delivery's endpoint is not ACTIVE — the row parks PENDING"}
+{"level":30,"time":1796945768149,"service":"erp-api","module":"http","correlation_id":"01a26250-6ecf-7000-b220-0a5b79f008de","action":"request","method":"POST","path":"/api/v1/platform/webhooks/01a26250-6ea5-7000-953f-3d01d64376bb/enable","status":200,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1796945768163,"service":"erp-api","module":"http","correlation_id":"01a26250-6ed6-7001-9b15-d8aa090003bd","action":"request","method":"POST","path":"/api/v1/platform/webhooks/01a26250-6ea5-7000-953f-3d01d64376bb/deliveries/01a26250-6eac-7000-9acc-7b2438953719/resend","status":200,"duration_ms":13,"msg":"request completed"}
+{"level":30,"time":1796945768176,"service":"erp-api","module":"http","correlation_id":"01a26250-6eea-7000-b2db-44ed06f0bf45","action":"request","method":"GET","path":"/api/v1/platform/webhooks/01a26250-6d6c-7000-8057-ea6e7002b525/deliveries","status":200,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1796945768191,"service":"erp-api","module":"http","correlation_id":"01a26250-6ef1-7000-b59f-ec6dd5d90d08","action":"request","method":"GET","path":"/api/v1/platform/webhooks/00000000-0000-0000-0000-000000000000/deliveries","status":404,"duration_ms":14,"msg":"request completed"}
+{"level":30,"time":1796945768202,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ✓ src/__db__/api_platform/webhook-engine.db.spec.ts (11 tests) 1571ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  23:35:48
+   Duration  19.52s (transform 7.08s, setup 0ms, collect 12.32s, tests 1.57s, environment 0ms, prepare 60ms)
+
+2026-12-10 23:36:08.219 UTC [6576] LOG:  received fast shutdown request
+
+2026-12-10 23:36:08.219 UTC [6576] LOG:  aborting any active transactions
+2026-12-10 23:36:08.221 UTC [6576] LOG:  background worker "logical replication launcher" (PID 6582) exited with exit code 1
+
+2026-12-10 23:36:08.221 UTC [6577] LOG:  shutting down
+
+2026-12-10 23:36:08.221 UTC [6577] LOG:  checkpoint starting: shutdown immediate
+
+2026-12-10 23:36:08.253 UTC [6577] LOG:  checkpoint complete: wrote 3916 buffers (23.9%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.019 s, sync=0.014 s, total=0.032 s; sync files=4129, longest=0.001 s, average=0.001 s; distance=40447 kB, estimate=40447 kB; lsn=0/3C5E5A0, redo lsn=0/3C5E5A0
+
+2026-12-10 23:36:08.261 UTC [6576] LOG:  database system is shut down
+
+EXIT=0

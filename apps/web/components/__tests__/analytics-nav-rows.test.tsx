@@ -56,9 +56,9 @@ describe("PHASE-057 W-127 — the BI & analytics boards' navigation rows (NAV_IT
     expect(NAV_GROUPS.length).toBe(14);
   });
 
-  it("NAV_ITEMS 151 → 156 — the five analytics rows are the wave's exact count (the shares register stays a crumbs-only board; the standing registry grows at the 058 web plane — 170; PHASE-059 W-159 extends the standing count 170 → 171 — the platform jobs-console row; PHASE-059 W-161 extends the standing count 171 → 172 — the platform sandboxes-console row; PHASE-059 W-162 extends the standing count 172 → 173 — the platform status-ops console row)", () => {
+  it("NAV_ITEMS 151 → 156 — the five analytics rows are the wave's exact count (the shares register stays a crumbs-only board; the standing registry grows at the 058 web plane — 170; PHASE-059 W-159 extends the standing count 170 → 171 — the platform jobs-console row; PHASE-059 W-161 extends the standing count 171 → 172 — the platform sandboxes-console row; PHASE-059 W-162 extends the standing count 172 → 173 — the platform status-ops console row; PHASE-059 W-163 extends the standing count 173 → 175 — the support workspace + KB authoring rows)", () => {
     expect(NAV_ITEMS.filter((item) => item.parentGroup === "analytics")).toHaveLength(5);
-    expect(NAV_ITEMS).toHaveLength(173);
+    expect(NAV_ITEMS).toHaveLength(175);
   });
 
   for (const row of ROWS) {

@@ -2205,6 +2205,37 @@ export const NAV_ITEMS: readonly NavItem[] = [
     archetype: "list-search",
     order: 101,
   },
+  // PHASE-059 (W-163 — T-11, CR-29/PL-20, D-11/D-12): the support agent
+  // workspace + the KB authoring console's nav rows (the W-159 precedent's
+  // dual gates carried verbatim: the platform.ops_console ENTITLEMENT key
+  // + the 0195-seeded platform.support / platform.kb permission keys —
+  // platform_admin only, the 0060 law). The PUBLIC /support + /kb pages
+  // (the marketing group) are ungated — these rows point at the CONSOLES
+  // only.
+  {
+    id: "platform.support",
+    parentGroup: "settings",
+    label: { ar: "الدعم — مساحة الوكيل", en: "Support workspace" },
+    icon: "inbox",
+    route: "/platform/support",
+    permission: "platform.support",
+    featureKey: "platform.ops_console",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 102,
+  },
+  {
+    id: "platform.kb",
+    parentGroup: "settings",
+    label: { ar: "تحرير قاعدة المعرفة", en: "KB authoring" },
+    icon: "book-check",
+    route: "/platform/kb",
+    permission: "platform.kb",
+    featureKey: "platform.ops_console",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 103,
+  },
   // PHASE-029 (T11): the payroll module fills the pre-registered `hr` group
   // (NAVIGATION_MODEL §1 group 10 — الموظفون والرواتب / HR & Payroll; the
   // group row shipped at PHASE-013 with zero items, waiting for this

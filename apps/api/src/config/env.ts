@@ -148,6 +148,17 @@ const envSchema = z.object({
    */
   PAYMENTS_WEBHOOK_SECRET_PREVIOUS: z.string().optional(),
   /**
+   * PHASE-059 (W-163 — T-11, D-11): the public support portal's own
+   * ANTI-BOT CHALLENGE key — the in-house signed-timestamp scheme
+   * (HMAC-SHA256 over "{unix}.{purpose}", the webhook convention's own
+   * class; NO third-party captcha JS on the public plane — a hosted-
+   * captcha upgrade stays a config decision, disclosed). Unset in
+   * dev/test → the documented LOCAL-ONLY default (the envelope law).
+   */
+  SUPPORT_CHALLENGE_SECRET: z.string().optional(),
+  /** The challenge's rotation window PREVIOUS secret (the S-11 class). */
+  SUPPORT_CHALLENGE_SECRET_PREVIOUS: z.string().optional(),
+  /**
    * PHASE-056 (W-104 — T-09, D-10): the commerce OAuth tokens' own seal key
    * (the AES-256-GCM sealed-token envelope — the webhook-secret pattern's
    * own law; the identity fallback holds when unset, the einvoicing/

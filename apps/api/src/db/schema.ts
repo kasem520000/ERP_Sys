@@ -15034,6 +15034,11 @@ export const supportTickets = pgTable(
     assignedTo: uuid("assigned_to"),
     submittedIp: text("submitted_ip"),
     challengeVerdict: text("challenge_verdict").notNull().default("PASSED"),
+    // PHASE-059 (W-163 — T-11, migration 0199): the requester's
+    // thread-access token — hash-only at rest (the 0170/0181
+    // discipline; the partial unique index lives in SQL — the mirror
+    // carries the column).
+    requesterTokenHash: text("requester_token_hash"),
     locale: text("locale").notNull().default("ar"),
     firstResponseAt: timestamp("first_response_at", { withTimezone: true, mode: "string" }),
     lastReplyAt: timestamp("last_reply_at", { withTimezone: true, mode: "string" }),
