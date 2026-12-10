@@ -127,7 +127,20 @@ export type NotificationCategory =
   // axes obligation + next-due-date, the 30-day window over the ACTIVE
   // obligations). The DB domain floor widened by migration 0191 (the
   // 26-member union, both domains).
-  | "governance";
+  | "governance"
+  // PHASE-059 (W-156 — T-04, 0196 category widening — the declared
+  // additive slot ordered WITH THE WRITER, the 0118/0123/0131/0143/
+  // 0155/0177/0191 same-increment law): the platform family — the
+  // auto-DR verification drill's drift/failure alerts (D-04's own
+  // notification surface: the scheduled drill's recorded drift verdict
+  // lands in the SOURCE tenant's notification center, category
+  // 'platform', severity critical on drift / warning on a failed
+  // drill; the once-per-event dedupe key rides the drill's own jobNo).
+  // The later 059 writers — the quota warnings (W-157), the sandbox
+  // expiry notices (W-161), the incident publications (W-162) — ride
+  // the same member (D-23). The DB domain floor widened by migration
+  // 0196 (the union 24 → 25, both domains).
+  | "platform";
 
 export type NotificationSeverity = "info" | "warning" | "critical";
 

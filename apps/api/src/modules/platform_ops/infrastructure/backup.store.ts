@@ -217,20 +217,59 @@ export async function markCancelled(tx: TenantDb, id: string): Promise<void> {
 
 /** The drill row's stashed plan (the row is the record — the drill's
  * provisioned target identity + the SOURCE backup's artifact anchor land
- * on phase_timings BEFORE the run, never on the queue payload). */
+ * on phase_timings BEFORE the run, never on the queue payload). The
+ * AUTO axis (PHASE-059 W-156 — T-04): the scheduled verification drill's
+ * rows carry auto: true — the sweep's own provenance (the row is its
+ * own alerting eligibility + the window dedupe key). */
 export async function stashDrillPlan(
   tx: TenantDb,
   id: string,
-  plan: { readonly drillTenantId: string; readonly sourceArtifactUri: string },
+  plan: {
+    readonly drillTenantId: string;
+    readonly sourceArtifactUri: string;
+    /** The auto-DR sweep's own marker (D-04: the scheduled drills). */
+    readonly auto?: boolean;
+  },
 ): Promise<void> {
   await tx.execute(sql`
     UPDATE "tenant_backup_jobs"
     SET phase_timings = jsonb_set(
-          jsonb_set(phase_timings, '{drillTenantId}', to_jsonb(${plan.drillTenantId}::uuid)),
-          '{sourceArtifactUri}', to_jsonb(${plan.sourceArtifactUri}::text)),
+          jsonb_set(
+            jsonb_set(phase_timings, '{drillTenantId}', to_jsonb(${plan.drillTenantId}::uuid)),
+            '{sourceArtifactUri}', to_jsonb(${plan.sourceArtifactUri}::text)),
+          '{auto}', to_jsonb(${plan.auto === true}::boolean)),
         updated_at = now(), version = version + 1
     WHERE "id" = ${id}
   `);
+}
+
+/**
+ * THE AUTO-DRILL ELIGIBILITY READS (PHASE-059 W-156 — T-04, D-04): the
+ * latest COMPLETED non-drill snapshot with its artifact present (the
+ * candidate the scheduled verification drill re-restores), and the
+ * tenant's latest AUTO drill row (the 7-day window dedupe — a queue
+ * redelivery or a schedule re-fire never launches twice inside the
+ * cadence). Both in the ambient tenant scope (the sweep re-establishes
+ * the per-tenant UoW — the ADR-0005 law).
+ */
+export async function latestCompletedBackup(tx: TenantDb): Promise<TenantBackupJobRow | undefined> {
+  const rows = await tx.execute(sql`
+    SELECT ${BACKUP_COLUMNS} FROM "tenant_backup_jobs"
+    WHERE is_drill = false AND status = 'COMPLETED' AND artifact_uri IS NOT NULL
+    ORDER BY completed_at DESC, id DESC
+    LIMIT 1
+  `);
+  return (rows.rows as unknown as TenantBackupJobRow[])[0];
+}
+
+export async function latestAutoDrill(tx: TenantDb): Promise<TenantBackupJobRow | undefined> {
+  const rows = await tx.execute(sql`
+    SELECT ${BACKUP_COLUMNS} FROM "tenant_backup_jobs"
+    WHERE is_drill = true AND phase_timings->>'auto' = 'true'
+    ORDER BY created_at DESC, id DESC
+    LIMIT 1
+  `);
+  return (rows.rows as unknown as TenantBackupJobRow[])[0];
 }
 
 /** The per-operation platform BRIDGE: read one row from the platform

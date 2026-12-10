@@ -1207,6 +1207,17 @@ export const MIGRATIONS: readonly string[] = [
   // declared neutral zero. The chain 194 → 195; catalog 447 (ZERO
   // table delta).
   "0195_platform_ops_grants",
+  // PHASE-059 (W-156 — T-04, dated 2026-12-10): the ADDITIVE
+  // notifications category widening — 'platform' joins the CHECK
+  // domains of notifications.category + notification_prefs.category
+  // (the union 24 → 25, the 0143/0155/0177/0191 additive precedent
+  // verbatim; the auto-DR drill's drift/failure alerts are the FIRST
+  // writer, landing in the SAME increment per the 0118/0123/0131/0143/
+  // 0155/0177/0191 same-increment law; the later 059 writers — the
+  // quota warnings, the sandbox expiry notices, the incident
+  // publications — ride the same member per D-23). The chain 195 → 196;
+  // catalog 447 (ZERO table delta, a widening only).
+  "0196_platform_notification_category",
 ];
 
 /**

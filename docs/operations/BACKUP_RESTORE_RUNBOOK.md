@@ -1,6 +1,6 @@
 # Backup & Restore Runbook
 
-> **Status:** STABLE · **Owner:** Platform Operations · **Updated:** 2026-11-06
+> **Status:** STABLE · **Owner:** Platform Operations · **Updated:** 2026-12-10
 
 Operational runbook for [../database/BACKUP_AND_RECOVERY.md](../database/BACKUP_AND_RECOVERY.md)
 (the storage-level design). Targets (NFR-007): **RPO ≤ 15 min, RTO ≤ 4 h — unproven until
@@ -8,7 +8,9 @@ the first successful restore drill**. Directive §16: *backups do not exist unti
 been restored*; success of a backup job is not evidence. Escalation anchor: RISK-018
 ([../planning/RISK_REGISTER.md](../planning/RISK_REGISTER.md)). Incident interface:
 [../security/INCIDENT_RESPONSE.md](../security/INCIDENT_RESPONSE.md) and
-[DISASTER_RECOVERY.md](DISASTER_RECOVERY.md).
+[DISASTER_RECOVERY.md](DISASTER_RECOVERY.md); the continuity umbrella over all of it:
+[BCP.md](BCP.md) (PHASE-059 W-156 — the objectives, the organization, the activation
+ladder, and the standing verification cadence this runbook executes).
 
 ## 1. Backup jobs
 
@@ -52,7 +54,10 @@ rm -f "/tmp/erp-prod-${STAMP}.dump"*
    inside it satisfies core invariants.
 2. **Quarterly cold drill** (§4) — a second engineer executes PITR using only this runbook,
    timed, with a signed drill record (§8).
-3. **GA gate (PHASE-025)** — region-loss tabletop + one cross-region restore rehearsal
+3. **Weekly per-tenant auto-DR drills** (§10 — PHASE-059 W-156) — the scheduled
+   verification of the application-level per-tenant restore path, drift-alerting through
+   the notification center.
+4. **GA gate (PHASE-025)** — region-loss tabletop + one cross-region restore rehearsal
    ([DISASTER_RECOVERY.md](DISASTER_RECOVERY.md) §5).
 
 ## 3. Nightly restore-and-invariant-smoke (automated)
@@ -208,6 +213,38 @@ explicitly rather than a fabricated attestation.
 |--------|----------|------------------|------------------------|
 | `nightly-dump` job failed | Sev-2 | Inspect job log; retry once; check credentials/storage quota | 2 consecutive failures → **page on-call lead**; RISK-018 opened |
 | Restore-smoke failed (restore or invariant step) | Sev-2 → Sev-1 if repeated | Treat newest good dump as RPO boundary; debug §3 step failing; do not touch prod | Page; incident record; release pre-flight blocked |
+| **Auto-DR drill reported drift** (critical `platform` notification — §10) | **Sev-1** | Read the drill row (the digest pair is the evidence); assume the artifact chain suspect — treat the newest *passing* snapshot as the RPO boundary; remediate + re-drill | Immediate page + security review if tamper-class ([../security/INCIDENT_RESPONSE.md](../security/INCIDENT_RESPONSE.md)); the [BCP.md](BCP.md) §4 activation criterion #2 |
+| Auto-DR drill failed to complete (warning `platform` notification) | Sev-2 | The artifact/substrate is the suspect — §9's ladder; re-run after remediation | Two consecutive failed windows for the same tenant → page; RISK-018 |
 | PITR window unhealthy (oldest restore point < 7 days) | Sev-2 | Check WAL archiving status on the instance | Page DB owner; provider ticket |
 | WORM/lock config drift detected | **Sev-1** | Assume anti-ransomware posture broken until re-verified; rotate backup credentials | Immediate page + security review ([../security/INCIDENT_RESPONSE.md](../security/INCIDENT_RESPONSE.md)) |
 | Quarterly drill overdue > 2 weeks | Sev-3 | Schedule within the sprint | Escalate to product owner at release gate |
+
+## 10. Per-tenant auto-DR verification drills (PHASE-059 W-156 — scheduled, drift-alerting)
+
+The application-level per-tenant restore path has its own standing verification — the
+scheduled sibling of §3/§4 at the tenant plane ([BCP.md](BCP.md) §3 tier 1):
+
+- **The sweep**: the `platform.auto-drill-sweep` pg-boss queue fires **Sundays 03:10 UTC**;
+  for every ACTIVE tenant whose latest snapshot is COMPLETED, it launches **one recorded
+  restore drill per 7-day window** (system provenance: `created_by NULL`, the row's own
+  `phase_timings.auto = true`). The launch act is on the platform audit ledger
+  (`platform.backup.auto_drill_launched`).
+- **The drill**: the SAME machinery the console's operator drives (one path, never two): a
+  fresh disposable SANDBOX tenant is provisioned, the latest artifact is restored through
+  the id-translation re-graft, the target is re-exported, and the reconciliation runs —
+  per-class row counts, the money-axis sums, and the canonical digest (byte equality over
+  tenant-stripped rows). The end-to-end timings + the drift record land on the drill's own
+  `tenant_backup_jobs` row, readable in the platform backup console (`platform.backups`).
+- **The alerts**: a passing scheduled drill is **quiet** (the row is the evidence); a
+  **drift verdict** (row delta and/or canonical-digest mismatch — the S4 anti-tamper
+  tripwire: a tampered artifact restores faithfully to its own tampered bytes and the
+  digest still refuses the sealed anchor) records a **critical** notification under the
+  `platform` category in the source tenant's notification center; a **failed run**
+  (e.g., the artifact object gone) records a **warning**. Both bilingual, both carrying
+  the recorded evidence, both deduped on the drill's own job number.
+- **The honest boundary**: these drills verify the per-tenant snapshot plane; the
+  instance-level pg_dump/PITR path stays §3/§4's own — the two-tier honesty recorded in
+  [DATA_EXPORT_SCHEMA.md](DATA_EXPORT_SCHEMA.md).
+- **The spec** (the machinery's own proof, run at every phase gate):
+  `apps/api/src/__db__/platform-ops/auto-drill-sweep.db.spec.ts` — the quiet-success arm,
+  the S4 tamper arm, the missing-artifact arm, the window dedupe, the manual-parity arm.

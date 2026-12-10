@@ -711,8 +711,15 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // 444 -> 447) · 0195 the data-only grants block (the TEN
     // platform.* keys 431 -> 441 — the 0060 law: platform_admin ONLY,
     // never tenant-assignable + the ONE feature flag platform.ops_
-    // console; ZERO table delta, the chain 194 -> 195).]
-    expect(files.at(-1)?.tag).toBe("0195_platform_ops_grants");
+    // console; ZERO table delta, the chain 194 -> 195). PHASE-059
+    // (W-156 — T-04, dated 2026-12-10): 0196 the platform notification
+    // category (the ADDITIVE 'platform' widening on notifications +
+    // notification_prefs — the 0143/0155/0177/0191 precedent verbatim,
+    // the union 24 -> 25; the auto-DR drill's drift/failure alerts are
+    // the FIRST writer, landing in the SAME increment per the
+    // 0118-class same-increment law; ZERO table delta, the chain
+    // 195 -> 196).]
+    expect(files.at(-1)?.tag).toBe("0196_platform_notification_category");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {

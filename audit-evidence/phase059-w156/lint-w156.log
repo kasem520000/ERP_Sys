@@ -1,0 +1,51 @@
+
+   • turbo 2.11.10
+   • Packages in scope: @erp/api, @erp/config, @erp/contracts, @erp/desktop, @erp/domain-core, @erp/mobile, @erp/sync-core, @erp/ui, @erp/web
+   • Running lint in 9 packages
+   • Remote caching disabled
+
+@erp/ui:lint: cache bypass, force executing f760d4fa1a925c2d
+@erp/ui:lint: 
+@erp/ui:lint: > @erp/ui@1.0.0 lint /home/z/erp_fresh/packages/ui
+@erp/ui:lint: > eslint .
+@erp/ui:lint: 
+@erp/web:lint: cache bypass, force executing 6b72a813f673f8e4
+@erp/web:lint: 
+@erp/web:lint: > @erp/web@0.1.0 lint /home/z/erp_fresh/apps/web
+@erp/web:lint: > eslint .
+@erp/web:lint: 
+@erp/domain-core:lint: cache bypass, force executing 5cd77c990649af0e
+@erp/domain-core:lint: 
+@erp/domain-core:lint: > @erp/domain-core@0.1.0 lint /home/z/erp_fresh/packages/domain-core
+@erp/domain-core:lint: > eslint .
+@erp/domain-core:lint: 
+@erp/desktop:lint: cache bypass, force executing 76780ffc870bdbf4
+@erp/desktop:lint: 
+@erp/desktop:lint: > @erp/desktop@0.1.0 lint /home/z/erp_fresh/apps/desktop
+@erp/desktop:lint: > eslint .
+@erp/desktop:lint: 
+@erp/sync-core:lint: cache bypass, force executing 5c6109073c82926b
+@erp/sync-core:lint: 
+@erp/sync-core:lint: > @erp/sync-core@0.1.0 lint /home/z/erp_fresh/packages/sync-core
+@erp/sync-core:lint: > eslint .
+@erp/sync-core:lint: 
+@erp/api:lint: cache bypass, force executing 2a88242f10beaf6a
+@erp/api:lint: 
+@erp/api:lint: > @erp/api@0.1.0 lint /home/z/erp_fresh/apps/api
+@erp/api:lint: > eslint .
+@erp/api:lint: 
+@erp/mobile:lint: cache bypass, force executing 3c4e3dbde9400585
+@erp/mobile:lint: 
+@erp/mobile:lint: > @erp/mobile@0.1.0 lint /home/z/erp_fresh/apps/mobile
+@erp/mobile:lint: > eslint .
+@erp/mobile:lint: 
+@erp/contracts:lint: cache bypass, force executing fac076fba0dc94d4
+@erp/contracts:lint: 
+@erp/contracts:lint: > @erp/contracts@0.1.0 lint /home/z/erp_fresh/packages/contracts
+@erp/contracts:lint: > eslint .
+@erp/contracts:lint: 
+
+ Tasks:    8 successful, 8 total
+Cached:    0 cached, 8 total
+  Time:    54.491s 
+

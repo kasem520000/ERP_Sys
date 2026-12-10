@@ -1,13 +1,15 @@
 # Disaster Recovery
 
-> **Status:** STABLE · **Owner:** Platform Operations · **Updated:** 2026-11-06
+> **Status:** STABLE · **Owner:** Platform Operations · **Updated:** 2026-12-10
 
 Scenario-driven recovery plan for the worst days: region loss, database corruption,
 ransomware, a migration gone wrong at scale, or a multi-service outage. Backup mechanics
 live in [BACKUP_RESTORE_RUNBOOK.md](BACKUP_RESTORE_RUNBOOK.md); incident command and
-severity handling in [../security/INCIDENT_RESPONSE.md](../security/INCIDENT_RESPONSE.md).
-Targets (NFR-007): RPO ≤ 15 min / RTO ≤ 4 h — per-scenario values below. DR readiness is a
-GA gate: the PHASE-025 drill (§5) must pass before GA release
+severity handling in [../security/INCIDENT_RESPONSE.md](../security/INCIDENT_RESPONSE.md);
+the continuity umbrella — the organization, the activation ladder, and the standing
+verification cadence — in [BCP.md](BCP.md) (PHASE-059 W-156). Targets (NFR-007): RPO ≤ 15
+min / RTO ≤ 4 h — per-scenario values below. DR readiness is a GA gate: the PHASE-025
+drill (§5) must pass before GA release
 ([../planning/MASTER_ROADMAP.md](../planning/MASTER_ROADMAP.md) §Release gates).
 
 ## 1. Scenario register
@@ -84,6 +86,17 @@ Templates (kept short on purpose; the status page carries the detail):
    ([../planning/MASTER_ROADMAP.md](../planning/MASTER_ROADMAP.md) §GA gate: "DR drill
    completed within RTO; restore-from-backup proven").
 4. **Failure** of either part blocks the GA release until repeated successfully.
+
+**The standing verification tier (PHASE-059 W-156 — beyond the gate):** the application-level
+per-tenant restore path now carries its own **scheduled auto-DR verification drills** —
+the `platform.auto-drill-sweep` queue (Sundays 03:10 UTC) re-runs the recorded restore
+drill per tenant against its latest snapshot, reconciles row counts + money sums + the
+canonical digest, and **alerts on drift** through the notification center (the `platform`
+category, critical on drift / warning on a failed run) — the drift tripwire is the S4
+class's own detection arm (a tampered artifact fails the digest even when counts
+reconcile). The mechanics + the escalation ladder:
+[BACKUP_RESTORE_RUNBOOK.md](BACKUP_RESTORE_RUNBOOK.md) §10; the cadence's place in the
+continuity plan: [BCP.md](BCP.md) §3.
 
 **Drill execution (2026-11-06).** The **tabletop is COMPLETE** — the S1 region-loss walk
 executed cold from the written runbooks; record:

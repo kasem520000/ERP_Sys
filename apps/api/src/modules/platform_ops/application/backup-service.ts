@@ -13,6 +13,8 @@ import {
 import { AuditService } from "../../audit/api/audit";
 import { FilesService } from "../../files/api/files";
 import { childLogger } from "../../../infra/observability/logger";
+import { listActiveTenantIds } from "../../../infra/jobs/system-tenants";
+import { InboxService } from "../../notifications/application/inbox-service";
 
 import {
   SCHEMA_MANIFEST_VERSION,
@@ -36,6 +38,8 @@ import {
 } from "../domain/backup-errors";
 import {
   insertJob,
+  latestAutoDrill,
+  latestCompletedBackup,
   markCancelled,
   markCompleted,
   markFailed,
@@ -89,6 +93,21 @@ import {
  *   per-operation tenant scoping (the §3.10 precedent — never a
  *   blanket GUC).
  *
+ * PHASE-059 (W-156 — T-04, CR-29/PL-16/G-14, dated 2026-12-10): THE
+ * AUTO-DR VERIFICATION DRILLS join (D-04's letter): the scheduled sweep
+ * (launchAutoDrill + runAutoDrillSweep — the platform.auto-drill-sweep
+ * queue's worker drives it) re-runs the SAME recorded-drill machinery
+ * on cadence per ACTIVE tenant against its LATEST COMPLETED snapshot —
+ * the system-provenance drill row (created_by NULL, phase_timings.auto
+ * true), the same platform audit act, the same enqueue onto the backup
+ * run queue (the F-7 law: one path, never two). The drift verdict and
+ * the failed run ALERT through the notification center under the
+ * 'platform' category (migration 0196, the first writer landing in the
+ * SAME increment — D-23): the drift record IS the alert's evidence,
+ * the alert never a configuration claim. The BCP document
+ * (docs/operations/BCP.md) links the runbook family — the scheduled
+ * drill's cadence + the drift alerting path + the evidence surfaces.
+ *
  * THE TWO-TIER HONESTY: this is the APPLICATION-level per-tenant
  * snapshot; the instance-level recovery plane stays the PHASE-014
  * pg_dump/pg_restore runbook (BACKUP_RESTORE_RUNBOOK §3/§4 — its own
@@ -102,6 +121,15 @@ const log = childLogger({ module: "platform-backups" });
  * (pg-boss — the queue engine itself is never modified; the row is the
  * source of truth, the enqueue best-effort). */
 export const PLATFORM_BACKUP_RUN_QUEUE = "platform.backup-run";
+
+/**
+ * PHASE-059 (W-156 — T-04, D-04): the auto-DR eligibility window — the
+ * scheduled sweep launches AT MOST ONE verification drill per tenant
+ * per window (the queue's redelivery + a schedule re-fire never launch
+ * twice inside the cadence; the window is the weekly drill cadence's
+ * own guard, the BCP §4 document's own law).
+ */
+export const AUTO_DRILL_WINDOW_DAYS = 7;
 
 interface BackupRunPayload {
   readonly tenantId: string;
@@ -438,6 +466,136 @@ export class BackupService {
   }
 
   // -----------------------------------------------------------------------
+  // THE AUTO-DR VERIFICATION DRILLS (PHASE-059 W-156 — T-04, D-04): the
+  // scheduled sweep re-runs the SAME recorded-drill machinery on
+  // cadence — one system-provenance drill row per eligible tenant per
+  // window, enqueued onto the SAME worker queue, alerted through the
+  // 'platform' notification category on drift (D-23's first writer).
+  // -----------------------------------------------------------------------
+
+  /**
+   * THE SCHEDULED DRILL LAUNCH: the sweep's per-tenant act — the
+   * system-provenance twin of the console's launchDrill (created_by
+   * NULL — no session actor; the auto flag stashed on the plan; the
+   * platform audit act carries the sweep's own vocabulary). The SAME
+   * machinery verbatim: the disposable SANDBOX drill tenant, the
+   * drill's own QUEUED row, the stashed plan, the enqueue onto the
+   * backup run queue (the F-7 law: one path, never two — the worker
+   * and the DB spec drive the same runDrillJob).
+   *
+   * Returns undefined when the tenant is NOT eligible: no COMPLETED
+   * snapshot to verify, or an auto drill already ran inside the
+   * window (the cadence's own dedupe).
+   */
+  async launchAutoDrill(
+    tenantId: string,
+  ): Promise<
+    { job: TenantBackupJobRow; drillTenantId: string; drillTenantName: string } | undefined
+  > {
+    const eligible = await withTenant(tenantId, async (tx) => {
+      const backup = await latestCompletedBackup(tx);
+      if (backup === undefined) {
+        return undefined;
+      }
+      const prior = await latestAutoDrill(tx);
+      if (prior !== undefined) {
+        const ageMs = Date.now() - new Date(prior.createdAt).getTime();
+        if (ageMs < AUTO_DRILL_WINDOW_DAYS * 24 * 60 * 60 * 1000) {
+          return undefined;
+        }
+      }
+      return backup.id;
+    });
+    if (eligible === undefined) {
+      return undefined;
+    }
+    return withPlatformScope(async (tx) => {
+      const source = await platformFindJob(tx, tenantId, eligible);
+      if (
+        source === undefined ||
+        source.isDrill ||
+        source.status !== "COMPLETED" ||
+        source.artifactUri === null
+      ) {
+        return undefined;
+      }
+      const drill = await provisionDrillTenant(tx, {
+        jobNo: source.jobNo,
+        sourceTenantId: tenantId,
+      });
+      const drillJobId = await withTenantOnTx(tenantId, tx, async () =>
+        insertJob(tx, {
+          kind: source.kind,
+          scopeClasses: source.scopeClasses,
+          isDrill: true,
+          createdBy: null,
+        }),
+      );
+      await withTenantOnTx(tenantId, tx, async () =>
+        stashDrillPlan(tx, drillJobId, {
+          drillTenantId: drill.id,
+          sourceArtifactUri: source.artifactUri!,
+          auto: true,
+        }),
+      );
+      await this.audit.recordPlatform({
+        action: "platform.backup.auto_drill_launched",
+        entityType: "tenant_backup_jobs",
+        entityId: drillJobId,
+        after: {
+          tenantId,
+          sourceJobNo: source.jobNo,
+          sourceJobId: source.id,
+          drillTenantId: drill.id,
+          drillTenantName: drill.name,
+          windowDays: AUTO_DRILL_WINDOW_DAYS,
+        },
+      });
+      await enqueueBackupRun(tenantId, drillJobId).catch(() => undefined);
+      const job = await platformFindJob(tx, tenantId, drillJobId);
+      if (job === undefined) {
+        throw new BackupJobNotFoundError(drillJobId);
+      }
+      return { job, drillTenantId: drill.id, drillTenantName: drill.name };
+    });
+  }
+
+  /**
+   * THE SCHEDULED SWEEP (the queue's worker entry): every ACTIVE
+   * tenant, the retention-sweep's own laws verbatim — the entitlement
+   * of the batch, never of the tenant: one launch failure NEVER kills
+   * the run (the isolation law), the per-tenant UoW re-established per
+   * tenant (ADR-0005), and the drill itself rides the SAME worker
+   * queue the console's drills ride (the sweep launches; the queue
+   * executes; the alerting rides the drill's own outcome — never a
+   * second path).
+   */
+  async runAutoDrillSweep(): Promise<void> {
+    for (const tenantId of await listActiveTenantIds()) {
+      const launched = await this.launchAutoDrill(tenantId).catch((error: unknown) => {
+        // THE ISOLATION LAW: one tenant's launch failure never kills the
+        // batch (the standing sweep discipline verbatim).
+        log.warn(
+          { action: "auto-drill-launch-failed", tenantId, err: error },
+          "auto-DR drill launch failed for one tenant — the sweep continues",
+        );
+        return undefined;
+      });
+      if (launched !== undefined) {
+        log.info(
+          {
+            action: "auto-drill-launched",
+            tenantId,
+            jobNo: launched.job.jobNo,
+            drillTenantId: launched.drillTenantId,
+          },
+          "auto-DR verification drill launched",
+        );
+      }
+    }
+  }
+
+  // -----------------------------------------------------------------------
   // THE WORKER PATHS (the queue's handlers; the SAME implementations the
   // DB-spec drill drives — the F-7 law: one path, never two).
   // -----------------------------------------------------------------------
@@ -519,6 +677,17 @@ export class BackupService {
    * (restoreMs · verifyMs) land on the drill's own row; a drift is a
    * FAILED drill with the delta recorded (H-19's evidence is exact,
    * never approximate).
+   *
+   * THE AUTO-DR ALERTING (W-156 — T-04, D-04/D-23): when the drill row
+   * is the sweep's own (plan.auto), the outcome ALERTS through the
+   * SOURCE tenant's notification center under the 'platform' category —
+   * a drift verdict is CRITICAL (the restore path is unproven for the
+   * tenant's latest snapshot), any other failed run is WARNING (the
+   * drill could not complete — continuity readiness unproven). A
+   * passing drill is QUIET (the row is the evidence; alerting on
+   * success would be noise — the row's own register is the operator's
+   * read). The manual console drill NEVER alerts (the operator reads
+   * its outcome live — the alert is the scheduled path's own act).
    */
   async runDrillJob(drillJobId: string, tenantId: string): Promise<TenantBackupJobRow> {
     const drill = await withTenant(tenantId, async (tx) => {
@@ -669,20 +838,31 @@ export class BackupService {
         sumsParity: sumsMatch,
       };
       if (driftRowCount !== 0 || verifyDigest !== envelope.canonicalSha256) {
-        await withTenant(tenantId, async (tx) => {
-          await markFailed(tx, drillJobId, new BackupDriftError(
-            driftRowCount,
-            envelope.canonicalSha256,
-            verifyDigest,
-            driftedClasses,
-          ).message, { driftRowCount, driftChecksum: verifyDigest });
-        }).catch(() => undefined);
-        throw new BackupDriftError(
+        const driftError = new BackupDriftError(
           driftRowCount,
           envelope.canonicalSha256,
           verifyDigest,
           driftedClasses,
         );
+        await withTenant(tenantId, async (tx) => {
+          await markFailed(tx, drillJobId, driftError.message, {
+            driftRowCount,
+            driftChecksum: verifyDigest,
+          });
+        }).catch(() => undefined);
+        // THE AUTO-DRIFT ALERT (D-04): the recorded drift verdict alerts
+        // the source tenant through the 'platform' category (D-23) —
+        // the drift record is the alert's own evidence.
+        if (plan.auto) {
+          await alertAutoDrill(tenantId, drill.jobNo, {
+            kind: "DRIFT",
+            driftRowCount,
+            expected: envelope.canonicalSha256,
+            actual: verifyDigest,
+            classes: driftedClasses,
+          }).catch(() => undefined);
+        }
+        throw driftError;
       }
       logDrillRecord(drill.jobNo, {
         drillTenantId: targetTenantId,
@@ -712,14 +892,30 @@ export class BackupService {
       await withTenant(tenantId, async (tx) => {
         await markFailed(tx, drillJobId, message);
       }).catch(() => undefined);
+      // THE AUTO-FAILURE ALERT (D-04): a failed AUTO drill that is NOT
+      // the drift verdict (that branch alerted above) is the WARNING —
+      // the drill could not complete; continuity readiness is unproven.
+      if (plan.auto && !(error instanceof BackupDriftError)) {
+        await alertAutoDrill(tenantId, drill.jobNo, {
+          kind: "FAILED",
+          message,
+        }).catch(() => undefined);
+      }
       throw error;
     }
   }
 }
 
 /** The drill's stashed plan (the row's own record — never the queue):
- * the provisioned target tenant + the SOURCE backup's artifact anchor. */
-function readDrillPlan(row: TenantBackupJobRow): { drillTenantId: string; sourceArtifactUri: string } {
+ * the provisioned target tenant + the SOURCE backup's artifact anchor
+ * + the AUTO axis (W-156: true on the scheduled verification drill's
+ * rows — the alerting eligibility; absent/false on the console's
+ * manual drills). */
+function readDrillPlan(row: TenantBackupJobRow): {
+  drillTenantId: string;
+  sourceArtifactUri: string;
+  auto: boolean;
+} {
   const drillTenantId = row.phaseTimings?.drillTenantId;
   const sourceArtifactUri = row.phaseTimings?.sourceArtifactUri;
   if (typeof drillTenantId !== "string" || drillTenantId.length === 0) {
@@ -728,7 +924,65 @@ function readDrillPlan(row: TenantBackupJobRow): { drillTenantId: string; source
   if (typeof sourceArtifactUri !== "string" || sourceArtifactUri.length === 0) {
     throw new BackupJobStateError(row.jobNo, "drill-run", row.status);
   }
-  return { drillTenantId, sourceArtifactUri };
+  return { drillTenantId, sourceArtifactUri, auto: row.phaseTimings?.auto === true };
+}
+
+/**
+ * THE AUTO-DRILL ALERTS (W-156 — T-04, D-04 + D-23): the scheduled
+ * verification drill's own outcome feeding the notification center —
+ * recorded in the SOURCE tenant's scope (the tenant's admins are the
+ * audience: their tenant's restore readiness is the fact at stake)
+ * under the 'platform' category (migration 0196's first writer, the
+ * same-increment law). The once-per-event dedupe key rides the drill's
+ * own jobNo (uq_notifications_dedupe — a redelivered queue run never
+ * double-alerts). The bilingual body carries the recorded evidence —
+ * the drift delta + the digest pair, never an adjective.
+ */
+async function alertAutoDrill(
+  tenantId: string,
+  jobNo: string,
+  input:
+    | {
+        kind: "DRIFT";
+        driftRowCount: number;
+        expected: string;
+        actual: string;
+        classes: readonly string[];
+      }
+    | { kind: "FAILED"; message: string },
+): Promise<void> {
+  const inbox = new InboxService();
+  await withTenant(tenantId, async () => {
+    if (input.kind === "DRIFT") {
+      await inbox.record({
+        category: "platform",
+        severity: "critical",
+        title: {
+          en: "Auto-DR verification drill: RESTORE DRIFT DETECTED",
+          ar: "تدريب التحقق التلقائي للتعافي: تم رصد انحراف في الاستعادة",
+        },
+        body: {
+          en: `The scheduled restore drill ${jobNo} found drift against the tenant's latest snapshot: ${input.driftRowCount} row(s) delta${input.classes.length > 0 ? ` in ${input.classes.join(", ")}` : ""}; expected canonical digest ${input.expected}, got ${input.actual}. The restore path is unproven until a drill passes — see the backup register and the BCP (docs/operations/BCP.md).`,
+          ar: `رصد تدريب الاستعادة المجدول ${jobNo} انحرافًا عن أحدث لقطة للمستأجر: فرق ${input.driftRowCount} صفًا${input.classes.length > 0 ? ` في ${input.classes.join(", ")}` : ""}؛ البصمة الكانونية المتوقعة ${input.expected} والمقاسة ${input.actual}. مسار الاستعادة غير مثبت حتى ينجح تدريب — راجع سجل النسخ الاحتياطي وخطة استمرارية الأعمال (docs/operations/BCP.md).`,
+        },
+        dedupeKey: `auto-drill-drift-${jobNo}`,
+      });
+      return;
+    }
+    await inbox.record({
+      category: "platform",
+      severity: "warning",
+      title: {
+        en: "Auto-DR verification drill: FAILED to complete",
+        ar: "تدريب التحقق التلقائي للتعافي: فشل في الاكتمال",
+      },
+      body: {
+        en: `The scheduled restore drill ${jobNo} could not complete: ${input.message}. Continuity readiness is unproven until a drill passes — see the backup register and the BCP (docs/operations/BCP.md).`,
+        ar: `لم يستطع تدريب الاستعادة المجدول ${jobNo} الاكتمال: ${input.message}. جاهزية الاستمرارية غير مثبتة حتى ينجح تدريب — راجع سجل النسخ الاحتياطي وخطة استمرارية الأعمال (docs/operations/BCP.md).`,
+      },
+      dedupeKey: `auto-drill-failed-${jobNo}`,
+    });
+  });
 }
 
 /** The money-axis sums compared verbatim as wire text (both sides the

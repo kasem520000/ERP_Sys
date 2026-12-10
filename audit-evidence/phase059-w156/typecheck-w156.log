@@ -1,0 +1,352 @@
+
+   • turbo 2.11.10
+   • Packages in scope: @erp/api, @erp/config, @erp/contracts, @erp/desktop, @erp/domain-core, @erp/mobile, @erp/sync-core, @erp/ui, @erp/web
+   • Running build in 9 packages
+   • Remote caching disabled
+
+@erp/contracts:build: cache bypass, force executing f8d8d285ffe7dc45
+@erp/contracts:build: 
+@erp/contracts:build: > @erp/contracts@0.1.0 build /home/z/erp_fresh/packages/contracts
+@erp/contracts:build: > tsc --noEmit -p tsconfig.json
+@erp/contracts:build: 
+@erp/domain-core:build: cache bypass, force executing 780cb2b3ceabf78c
+@erp/domain-core:build: 
+@erp/domain-core:build: > @erp/domain-core@0.1.0 build /home/z/erp_fresh/packages/domain-core
+@erp/domain-core:build: > tsc --noEmit -p tsconfig.json
+@erp/domain-core:build: 
+@erp/ui:build: cache bypass, force executing a5374796d77ff871
+@erp/ui:build: 
+@erp/ui:build: > @erp/ui@1.0.0 build /home/z/erp_fresh/packages/ui
+@erp/ui:build: > tsc --noEmit -p tsconfig.json
+@erp/ui:build: 
+@erp/sync-core:build: cache bypass, force executing bc3371b6ffb4bd6c
+@erp/sync-core:build: 
+@erp/sync-core:build: > @erp/sync-core@0.1.0 build /home/z/erp_fresh/packages/sync-core
+@erp/sync-core:build: > tsc --noEmit -p tsconfig.json
+@erp/sync-core:build: 
+@erp/mobile:build: cache bypass, force executing 2da83253ef75b6f0
+@erp/mobile:build: 
+@erp/mobile:build: > @erp/mobile@0.1.0 build /home/z/erp_fresh/apps/mobile
+@erp/mobile:build: > tsc --noEmit -p tsconfig.json
+@erp/mobile:build: 
+@erp/web:build: cache bypass, force executing 0cc56dca0668790d
+@erp/web:build: 
+@erp/web:build: > @erp/web@0.1.0 build /home/z/erp_fresh/apps/web
+@erp/web:build: > next build
+@erp/web:build: 
+@erp/web:build: ▲ Next.js 16.4.3 (Turbopack)
+@erp/web:build: ✓ Running next.config.ts took 35ms
+@erp/web:build: 
+@erp/web:build: ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+@erp/web:build: 
+@erp/web:build:   To migrate automatically, run:
+@erp/web:build:   npx @next/codemod@canary middleware-to-proxy .
+@erp/web:build: 
+@erp/web:build:   Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+@erp/web:build:   Creating an optimized production build ...
+@erp/web:build: ✓ Compiled successfully in 28.8s
+@erp/web:build:   Running TypeScript ...
+@erp/web:build:   Finished TypeScript in 28.6s ...
+@erp/web:build:   Collecting page data using 1 worker ...
+@erp/web:build:   Generating static pages using 1 worker (0/471) ...
+@erp/web:build:   Generating static pages using 1 worker (117/471) 
+@erp/web:build:   Generating static pages using 1 worker (235/471) 
+@erp/web:build:   Generating static pages using 1 worker (353/471) 
+@erp/web:build: ✓ Generating static pages using 1 worker (471/471) in 1805ms
+@erp/web:build:   Finalizing page optimization ...
+@erp/web:build: 
+@erp/web:build: Route (app)
+@erp/web:build: ┌ ○ /_not-found
+@erp/web:build: ├ ƒ /[locale]
+@erp/web:build: ├ ƒ /[locale]/accept-invitation
+@erp/web:build: ├ ƒ /[locale]/accounting/accounts
+@erp/web:build: ├ ƒ /[locale]/accounting/approvals
+@erp/web:build: ├ ƒ /[locale]/accounting/closing
+@erp/web:build: ├ ƒ /[locale]/accounting/dimensions
+@erp/web:build: ├ ƒ /[locale]/accounting/gl
+@erp/web:build: ├ ƒ /[locale]/accounting/intercompany
+@erp/web:build: ├ ƒ /[locale]/accounting/journals
+@erp/web:build: ├ ƒ /[locale]/accounting/journals/[id]
+@erp/web:build: ├ ƒ /[locale]/accounting/journals/new
+@erp/web:build: ├ ƒ /[locale]/accounting/netting
+@erp/web:build: ├ ƒ /[locale]/accounting/periods
+@erp/web:build: ├ ƒ /[locale]/accounting/projects
+@erp/web:build: ├ ƒ /[locale]/accounting/rates
+@erp/web:build: ├ ƒ /[locale]/accounting/statements
+@erp/web:build: ├ ƒ /[locale]/analytics/alerts
+@erp/web:build: ├ ƒ /[locale]/analytics/builder
+@erp/web:build: ├ ƒ /[locale]/analytics/compare
+@erp/web:build: ├ ƒ /[locale]/analytics/dashboards
+@erp/web:build: ├ ƒ /[locale]/analytics/schedules
+@erp/web:build: ├ ƒ /[locale]/analytics/shares
+@erp/web:build: ├ ƒ /[locale]/assets/maintenance
+@erp/web:build: ├ ƒ /[locale]/assets/meters
+@erp/web:build: ├ ƒ /[locale]/assets/scan
+@erp/web:build: ├ ƒ /[locale]/assets/transfers
+@erp/web:build: ├ ƒ /[locale]/audit
+@erp/web:build: ├ ƒ /[locale]/billing
+@erp/web:build: ├ ƒ /[locale]/billing/payment-links
+@erp/web:build: ├ ƒ /[locale]/billing/payment-webhooks
+@erp/web:build: ├ ƒ /[locale]/branches
+@erp/web:build: ├ ƒ /[locale]/budgeting
+@erp/web:build: ├ ƒ /[locale]/budgeting/[id]
+@erp/web:build: ├ ƒ /[locale]/budgeting/import
+@erp/web:build: ├ ƒ /[locale]/budgeting/new
+@erp/web:build: ├ ƒ /[locale]/budgeting/reports
+@erp/web:build: ├ ƒ /[locale]/checkout
+@erp/web:build: ├ ƒ /[locale]/communication/inbox
+@erp/web:build: ├ ƒ /[locale]/consolidation
+@erp/web:build: ├ ƒ /[locale]/consolidation/eliminations
+@erp/web:build: ├ ƒ /[locale]/consolidation/eliminations/new
+@erp/web:build: ├ ƒ /[locale]/consolidation/groups/[id]
+@erp/web:build: ├ ƒ /[locale]/consolidation/runs
+@erp/web:build: ├ ƒ /[locale]/crm/billing
+@erp/web:build: ├ ƒ /[locale]/crm/contracts
+@erp/web:build: ├ ƒ /[locale]/crm/pipeline
+@erp/web:build: ├ ƒ /[locale]/crm/service-orders
+@erp/web:build: ├ ƒ /[locale]/crm/tasks
+@erp/web:build: ├ ƒ /[locale]/crm/time
+@erp/web:build: ├ ƒ /[locale]/dashboard
+@erp/web:build: ├ ƒ /[locale]/distribution/routes
+@erp/web:build: ├ ƒ /[locale]/distribution/settlements
+@erp/web:build: ├ ƒ /[locale]/distribution/tiers
+@erp/web:build: ├ ƒ /[locale]/distribution/van
+@erp/web:build: ├ ƒ /[locale]/fixed-assets
+@erp/web:build: ├ ƒ /[locale]/fixed-assets/[id]
+@erp/web:build: ├ ƒ /[locale]/fixed-assets/[id]/edit
+@erp/web:build: ├ ƒ /[locale]/fixed-assets/categories
+@erp/web:build: ├ ƒ /[locale]/fixed-assets/depreciation
+@erp/web:build: ├ ƒ /[locale]/fixed-assets/disposals
+@erp/web:build: ├ ƒ /[locale]/fixed-assets/new
+@erp/web:build: ├ ƒ /[locale]/fixed-assets/reports
+@erp/web:build: ├   /[locale]/forgot-password
+@erp/web:build: │ ├ ● /ar/forgot-password
+@erp/web:build: │ └ ● /en/forgot-password
+@erp/web:build: ├ ƒ /[locale]/governance/audit
+@erp/web:build: ├ ƒ /[locale]/governance/authority
+@erp/web:build: ├ ƒ /[locale]/governance/consent
+@erp/web:build: ├ ƒ /[locale]/governance/contracts
+@erp/web:build: ├ ƒ /[locale]/governance/dsr
+@erp/web:build: ├ ƒ /[locale]/governance/fraud
+@erp/web:build: ├ ƒ /[locale]/governance/resolutions
+@erp/web:build: ├ ƒ /[locale]/governance/retention
+@erp/web:build: ├ ƒ /[locale]/governance/risk
+@erp/web:build: ├ ƒ /[locale]/governance/signatures
+@erp/web:build: ├ ƒ /[locale]/governance/sod
+@erp/web:build: ├ ƒ /[locale]/hr/attendance
+@erp/web:build: ├ ƒ /[locale]/hr/attendance/import
+@erp/web:build: ├ ƒ /[locale]/hr/leave
+@erp/web:build: ├ ƒ /[locale]/hr/org-structure
+@erp/web:build: ├ ƒ /[locale]/hr/performance
+@erp/web:build: ├ ƒ /[locale]/hr/recruitment
+@erp/web:build: ├ ƒ /[locale]/hr/self
+@erp/web:build: ├ ƒ /[locale]/hr/shifts
+@erp/web:build: ├ ƒ /[locale]/hr/training
+@erp/web:build: ├ ƒ /[locale]/installments
+@erp/web:build: ├ ƒ /[locale]/installments/[id]
+@erp/web:build: ├ ƒ /[locale]/installments/new
+@erp/web:build: ├ ƒ /[locale]/installments/reports
+@erp/web:build: ├ ƒ /[locale]/integrations/carriers
+@erp/web:build: ├ ƒ /[locale]/integrations/channels
+@erp/web:build: ├ ƒ /[locale]/inventory/abc
+@erp/web:build: ├ ƒ /[locale]/inventory/adjustments
+@erp/web:build: ├ ƒ /[locale]/inventory/batches
+@erp/web:build: ├ ƒ /[locale]/inventory/counting
+@erp/web:build: ├ ƒ /[locale]/inventory/cycle-counts
+@erp/web:build: ├ ƒ /[locale]/inventory/import
+@erp/web:build: ├ ƒ /[locale]/inventory/items
+@erp/web:build: ├ ƒ /[locale]/inventory/items/[id]
+@erp/web:build: ├ ƒ /[locale]/inventory/items/new
+@erp/web:build: ├ ƒ /[locale]/inventory/locations
+@erp/web:build: ├ ƒ /[locale]/inventory/moves
+@erp/web:build: ├ ƒ /[locale]/inventory/pick-waves
+@erp/web:build: ├ ƒ /[locale]/inventory/price-lists
+@erp/web:build: ├ ƒ /[locale]/inventory/quarantine
+@erp/web:build: ├ ƒ /[locale]/inventory/serials
+@erp/web:build: ├ ƒ /[locale]/inventory/stock
+@erp/web:build: ├ ƒ /[locale]/inventory/transfers
+@erp/web:build: ├ ƒ /[locale]/inventory/warehouses
+@erp/web:build: ├ ƒ /[locale]/job-cards
+@erp/web:build: ├ ƒ /[locale]/login
+@erp/web:build: ├ ƒ /[locale]/manufacturing/boms
+@erp/web:build: ├ ƒ /[locale]/manufacturing/downtime
+@erp/web:build: ├ ƒ /[locale]/manufacturing/genealogy
+@erp/web:build: ├ ƒ /[locale]/manufacturing/mps
+@erp/web:build: ├ ƒ /[locale]/manufacturing/mrp
+@erp/web:build: ├ ƒ /[locale]/manufacturing/orders
+@erp/web:build: ├ ƒ /[locale]/manufacturing/qc
+@erp/web:build: ├ ƒ /[locale]/manufacturing/routings
+@erp/web:build: ├ ƒ /[locale]/manufacturing/shopfloor
+@erp/web:build: ├ ƒ /[locale]/manufacturing/standard-costs
+@erp/web:build: ├ ƒ /[locale]/manufacturing/work-centers
+@erp/web:build: ├ ƒ /[locale]/mfa
+@erp/web:build: ├ ƒ /[locale]/notes
+@erp/web:build: ├ ƒ /[locale]/notes/[id]
+@erp/web:build: ├ ƒ /[locale]/notes/calendar
+@erp/web:build: ├ ƒ /[locale]/notes/new
+@erp/web:build: ├ ƒ /[locale]/notes/reports
+@erp/web:build: ├ ƒ /[locale]/notifications
+@erp/web:build: ├   /[locale]/offline
+@erp/web:build: │ ├ ● /ar/offline
+@erp/web:build: │ └ ● /en/offline
+@erp/web:build: ├ ƒ /[locale]/onboarding
+@erp/web:build: ├ ƒ /[locale]/opening-balances
+@erp/web:build: ├ ƒ /[locale]/partners
+@erp/web:build: ├ ƒ /[locale]/partners/[id]
+@erp/web:build: ├ ƒ /[locale]/partners/new
+@erp/web:build: ├ ƒ /[locale]/payroll
+@erp/web:build: ├ ƒ /[locale]/payroll/employees/[id]
+@erp/web:build: ├ ƒ /[locale]/payroll/employees/new
+@erp/web:build: ├ ƒ /[locale]/payroll/eosb
+@erp/web:build: ├ ƒ /[locale]/payroll/loans
+@erp/web:build: ├ ƒ /[locale]/payroll/loans/[id]
+@erp/web:build: ├ ƒ /[locale]/payroll/loans/new
+@erp/web:build: ├ ƒ /[locale]/payroll/reports
+@erp/web:build: ├ ƒ /[locale]/payroll/runs
+@erp/web:build: ├ ƒ /[locale]/payroll/runs/[id]
+@erp/web:build: ├ ƒ /[locale]/payroll/runs/new
+@erp/web:build: ├ ƒ /[locale]/payroll/statutory-profiles
+@erp/web:build: ├ ƒ /[locale]/payroll/structures
+@erp/web:build: ├ ƒ /[locale]/payroll/structures/[id]
+@erp/web:build: ├ ƒ /[locale]/platform
+@erp/web:build: ├ ƒ /[locale]/platform/audit
+@erp/web:build: ├ ƒ /[locale]/platform/devices
+@erp/web:build: ├ ƒ /[locale]/platform/einvoicing-funnel
+@erp/web:build: ├ ƒ /[locale]/platform/slo
+@erp/web:build: ├ ƒ /[locale]/platform/sync-health
+@erp/web:build: ├ ƒ /[locale]/platform/sync-reconciliation
+@erp/web:build: ├ ƒ /[locale]/platform/tenants/[id]
+@erp/web:build: ├ ƒ /[locale]/pos
+@erp/web:build: ├ ƒ /[locale]/pos/floor
+@erp/web:build: ├ ƒ /[locale]/pos/reconciliation
+@erp/web:build: ├ ƒ /[locale]/pos/terminals
+@erp/web:build: ├ ƒ /[locale]/pricing
+@erp/web:build: ├ ƒ /[locale]/projects
+@erp/web:build: ├ ƒ /[locale]/projects/contracting
+@erp/web:build: ├ ƒ /[locale]/projects/fieldservice
+@erp/web:build: ├ ƒ /[locale]/purchasing/ap
+@erp/web:build: ├ ƒ /[locale]/purchasing/blanket-orders
+@erp/web:build: ├ ƒ /[locale]/purchasing/capex-requests
+@erp/web:build: ├ ƒ /[locale]/purchasing/debit-notes
+@erp/web:build: ├ ƒ /[locale]/purchasing/invoices
+@erp/web:build: ├ ƒ /[locale]/purchasing/orders
+@erp/web:build: ├ ƒ /[locale]/purchasing/receipts
+@erp/web:build: ├ ƒ /[locale]/purchasing/returns
+@erp/web:build: ├ ƒ /[locale]/purchasing/rfq
+@erp/web:build: ├ ƒ /[locale]/purchasing/supplier-scorecards
+@erp/web:build: ├ ƒ /[locale]/quality/calibration
+@erp/web:build: ├ ƒ /[locale]/quality/capa
+@erp/web:build: ├ ƒ /[locale]/quality/coa
+@erp/web:build: ├ ƒ /[locale]/quality/complaints
+@erp/web:build: ├ ƒ /[locale]/quality/ncr
+@erp/web:build: ├ ƒ /[locale]/quality/spc
+@erp/web:build: ├ ƒ /[locale]/register
+@erp/web:build: ├ ƒ /[locale]/reports
+@erp/web:build: ├ ƒ /[locale]/reports/vat-return
+@erp/web:build: ├ ƒ /[locale]/roles
+@erp/web:build: ├ ƒ /[locale]/sales/ar
+@erp/web:build: ├ ƒ /[locale]/sales/commissions
+@erp/web:build: ├ ƒ /[locale]/sales/credit-notes
+@erp/web:build: ├ ƒ /[locale]/sales/deliveries
+@erp/web:build: ├ ƒ /[locale]/sales/dunning
+@erp/web:build: ├ ƒ /[locale]/sales/invoices
+@erp/web:build: ├ ƒ /[locale]/sales/quotes
+@erp/web:build: ├ ƒ /[locale]/sales/returns
+@erp/web:build: ├   /[locale]/security
+@erp/web:build: │ ├ ● /ar/security
+@erp/web:build: │ └ ● /en/security
+@erp/web:build: ├ ƒ /[locale]/sessions
+@erp/web:build: ├ ƒ /[locale]/settings
+@erp/web:build: ├ ƒ /[locale]/settings/api-keys
+@erp/web:build: ├ ƒ /[locale]/settings/communication
+@erp/web:build: ├ ƒ /[locale]/settings/custom-fields
+@erp/web:build: ├ ƒ /[locale]/settings/imports
+@erp/web:build: ├ ƒ /[locale]/settings/ldap
+@erp/web:build: ├ ƒ /[locale]/settings/password
+@erp/web:build: ├ ƒ /[locale]/settings/scim
+@erp/web:build: ├ ƒ /[locale]/settings/sso
+@erp/web:build: ├ ƒ /[locale]/settings/tax/codes
+@erp/web:build: ├ ƒ /[locale]/settings/tax/einvoicing
+@erp/web:build: ├ ƒ /[locale]/settings/tax/packs
+@erp/web:build: ├ ƒ /[locale]/settings/tax/registrations
+@erp/web:build: ├ ƒ /[locale]/settings/tax/zatca-devices
+@erp/web:build: ├ ƒ /[locale]/settings/templates
+@erp/web:build: ├ ƒ /[locale]/settings/webhooks
+@erp/web:build: ├ ƒ /[locale]/settings/workflows
+@erp/web:build: ├ ƒ /[locale]/support-sessions
+@erp/web:build: ├ ƒ /[locale]/tax/audit-file
+@erp/web:build: ├ ƒ /[locale]/tax/calendar
+@erp/web:build: ├ ƒ /[locale]/tax/declarations
+@erp/web:build: ├ ƒ /[locale]/tax/equity
+@erp/web:build: ├ ƒ /[locale]/tax/eta
+@erp/web:build: ├ ƒ /[locale]/tax/excise
+@erp/web:build: ├ ƒ /[locale]/tax/provisions
+@erp/web:build: ├ ƒ /[locale]/tax/stamp
+@erp/web:build: ├ ƒ /[locale]/tax/withholding
+@erp/web:build: ├ ƒ /[locale]/tax/zatca
+@erp/web:build: ├ ƒ /[locale]/trade/certificates
+@erp/web:build: ├ ƒ /[locale]/trade/customs
+@erp/web:build: ├ ƒ /[locale]/trade/drawbacks
+@erp/web:build: ├ ƒ /[locale]/trade/incoterms
+@erp/web:build: ├ ƒ /[locale]/trade/lc
+@erp/web:build: ├ ƒ /[locale]/trade/shipments
+@erp/web:build: ├ ƒ /[locale]/treasury/accounts
+@erp/web:build: ├ ƒ /[locale]/treasury/accounts/[id]
+@erp/web:build: ├ ƒ /[locale]/treasury/bank-rec
+@erp/web:build: ├ ƒ /[locale]/treasury/expenses
+@erp/web:build: ├ ƒ /[locale]/treasury/forecasts
+@erp/web:build: ├ ƒ /[locale]/treasury/guarantees
+@erp/web:build: ├ ƒ /[locale]/treasury/payments
+@erp/web:build: ├ ƒ /[locale]/treasury/payments/[id]
+@erp/web:build: ├ ƒ /[locale]/treasury/payments/new
+@erp/web:build: ├ ƒ /[locale]/treasury/position
+@erp/web:build: ├ ƒ /[locale]/treasury/receipts
+@erp/web:build: ├ ƒ /[locale]/treasury/receipts/[id]
+@erp/web:build: ├ ƒ /[locale]/treasury/receipts/new
+@erp/web:build: ├ ƒ /[locale]/treasury/shifts
+@erp/web:build: ├ ƒ /[locale]/treasury/transfers
+@erp/web:build: ├ ƒ /[locale]/treasury/vaults
+@erp/web:build: ├   /[locale]/unlock
+@erp/web:build: │ ├ ● /ar/unlock
+@erp/web:build: │ └ ● /en/unlock
+@erp/web:build: ├ ƒ /[locale]/users
+@erp/web:build: ├ ƒ /[locale]/vehicles
+@erp/web:build: ├ ƒ /[locale]/workflow/act
+@erp/web:build: ├ ƒ /[locale]/workflow/approvals
+@erp/web:build: ├ ƒ /[locale]/workflow/tasks
+@erp/web:build: ├ ƒ /api/bff/[...path]
+@erp/web:build: ├ ƒ /api/bff/audit/events/export
+@erp/web:build: ├ ƒ /api/bff/identity/mfa/bootstrap
+@erp/web:build: ├ ƒ /api/bff/session
+@erp/web:build: ├ ƒ /api/bff/session/accept
+@erp/web:build: └ ƒ /csp-report
+@erp/web:build: 
+@erp/web:build: 
+@erp/web:build: ƒ Proxy (Middleware)
+@erp/web:build: 
+@erp/web:build: ○  (Static)   prerendered as static content
+@erp/web:build: ●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+@erp/web:build: ƒ  (Dynamic)  server-rendered on demand
+@erp/web:build: 
+@erp/desktop:build: cache bypass, force executing 781904d72f20acd8
+@erp/desktop:build: 
+@erp/desktop:build: > @erp/desktop@0.1.0 build /home/z/erp_fresh/apps/desktop
+@erp/desktop:build: > tsc --noEmit -p tsconfig.json
+@erp/desktop:build: 
+@erp/api:build: cache bypass, force executing ab6ed0ae7b77476a
+@erp/api:build: 
+@erp/api:build: > @erp/api@0.1.0 build /home/z/erp_fresh/apps/api
+@erp/api:build: > tsc --noEmit -p tsconfig.json
+@erp/api:build: 
+
+ Tasks:    8 successful, 8 total
+Cached:    0 cached, 8 total
+  Time:    1m48.324s 
+
+ WARNING  no output files found for task @erp/api#build. Please check your `outputs` key in `turbo.json`
+ WARNING  no output files found for task @erp/contracts#build. Please check your `outputs` key in `turbo.json`
+ WARNING  no output files found for task @erp/desktop#build. Please check your `outputs` key in `turbo.json`
+ WARNING  no output files found for task @erp/domain-core#build. Please check your `outputs` key in `turbo.json`
+ WARNING  no output files found for task @erp/mobile#build. Please check your `outputs` key in `turbo.json`
+ WARNING  no output files found for task @erp/sync-core#build. Please check your `outputs` key in `turbo.json`
+ WARNING  no output files found for task @erp/ui#build. Please check your `outputs` key in `turbo.json`

@@ -4,6 +4,7 @@ import { AuditModule } from "../audit/audit.module";
 import { FilesModule } from "../files/files.module";
 import { BackupService } from "./application/backup-service";
 import { ExportService } from "./application/export-service";
+import { registerAutoDrillSweepJob } from "./infrastructure/auto-drill.job";
 import { registerBackupRunJob } from "./infrastructure/backup.job";
 import { registerExportRunJob } from "./infrastructure/export.job";
 import { PlatformBackupController } from "./presentation/backup.controller";
@@ -24,6 +25,15 @@ import { PlatformExportController } from "./presentation/export.controller";
  * entity-counts evidence) + the download presign + the reconstruction
  * path over the SAME restore machinery (the substrate-shared law: one
  * catalog, one restore path, two registers).
+ *
+ * PHASE-059 (W-156 — T-04, CR-29/PL-16/G-14): the auto-DR verification
+ * drills join — the scheduled sweep (`platform.auto-drill-sweep`,
+ * Sundays 03:10 UTC) re-runs the SAME recorded-drill machinery per
+ * ACTIVE tenant against its latest COMPLETED snapshot, and the drift
+ * verdict / failed run ALERT through the notification center under the
+ * 'platform' category (migration 0196's first writer, the same-increment
+ * law). No new console routes: the drill rows are the SAME register the
+ * existing platform.backups family reads.
  *
  * The layer rules carried: the stores-before pattern (the registers'
  * ONLY writers live in infrastructure); the queue of record is pg-boss
@@ -78,5 +88,11 @@ export class PlatformOpsModule implements OnModuleInit {
     // PHASE-059 (W-155 — T-03): the export worker transport — the backup
     // queue's own twin (the same degraded-boot discipline verbatim).
     await registerExportRunJob(this.exports).catch(() => undefined);
+    // PHASE-059 (W-156 — T-04): the auto-DR verification sweep — the
+    // scheduled lane (Sundays 03:10 UTC) launching the SAME recorded
+    // drills through the SAME worker queue (the sweep's own
+    // degraded-boot discipline verbatim; the alerting rides the drill's
+    // own outcome under the 'platform' category — migration 0196).
+    await registerAutoDrillSweepJob(this.backups).catch(() => undefined);
   }
 }
