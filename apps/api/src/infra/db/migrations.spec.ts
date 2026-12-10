@@ -718,8 +718,15 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // the union 24 -> 25; the auto-DR drill's drift/failure alerts are
     // the FIRST writer, landing in the SAME increment per the
     // 0118-class same-increment law; ZERO table delta, the chain
-    // 195 -> 196).]
-    expect(files.at(-1)?.tag).toBe("0196_platform_notification_category");
+    // 195 -> 196) · PHASE-059 (W-161 — T-09, dated 2026-12-10): 0197 the
+    // billing-events purge exemption (the guard admits DELETE only under
+    // erp.purge_mode — the 0037/0038 pattern verbatim; the wave's own
+    // dated slot: the sandbox-expiry cleanup rides the offboarding
+    // substrate, and the substrate's FK-topological delete uncovered the
+    // standing gap — the guard raised for EVERY DELETE, so the offboarding
+    // purge could never purge a tenant with billing events; ZERO table
+    // delta, the chain 196 -> 197).]
+    expect(files.at(-1)?.tag).toBe("0197_append_only_purge_exemptions");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {

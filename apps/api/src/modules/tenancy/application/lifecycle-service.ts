@@ -39,8 +39,17 @@ export class LifecycleService {
     @Inject(SupportAccessService) private readonly supportAccess: SupportAccessService,
   ) {}
 
+  /**
+   * PHASE-059 (W-161 — T-09, D-09): the actor widened to `string | null`
+   * — the SANDBOX-EXPIRY SWEEP's system path carries NO actor (the
+   * retention sweep's own law: the audit's actor_id FK demands a REAL
+   * user uuid, so a system act records actor_id NULL — the sweep IS the
+   * platform's own act). The full rule-6 semantics are unchanged — this
+   * is the ONE suspend path (never a second one); the sweep rides it
+   * verbatim.
+   */
   async suspend(
-    actorId: string,
+    actorId: string | null,
     tenantId: string,
     reason: string,
   ): Promise<{ tenantId: string; status: string; killedSessions: number }> {
@@ -56,7 +65,7 @@ export class LifecycleService {
         action: "tenant.suspended",
         entityType: "tenant",
         entityId: tenantId,
-        actorId,
+        actorId: actorId ?? undefined,
         after: { reason, status: "SUSPENDED" },
       });
       // Rule 6 session kill + support-session termination + tenant-visible
@@ -73,7 +82,7 @@ export class LifecycleService {
           action: "tenant.suspended",
           entityType: "tenant",
           entityId: tenantId,
-          actorId,
+          actorId: actorId ?? undefined,
           viaPlatformAdmin: true,
           after: {
             reason,

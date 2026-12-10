@@ -69,6 +69,10 @@ const FALLBACK_CRUMBS: Record<string, { group?: keyof Dictionary; label: keyof D
   // -- PHASE-059 (W-159 — T-07): the background-jobs console (registry-driven
   // via NAV_ITEMS; this fallback covers nav-fetch failure — the same rule).
   "platform/jobs": { group: "navPlatformSection", label: "jobsConsoleTitle" },
+  // -- PHASE-059 (W-161 — T-09): the sandbox lifecycle console (the same
+  // rule — registry-driven via NAV_ITEMS, this fallback covers nav-fetch
+  // failure).
+  "platform/sandboxes": { group: "navPlatformSection", label: "sandboxesConsoleTitle" },
   // -- P6-T11a master-data routes -------------------------------------------
   partners: { group: "navPartners", label: "navPartnersDirectory" },
   "partners/new": { group: "navPartners", label: "navPartnersNew" },

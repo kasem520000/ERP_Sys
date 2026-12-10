@@ -128,11 +128,185 @@ async function tenantTableDeleteOrder(tx: Client): Promise<TenantTableOrder[]> {
 }
 
 /**
+ * PHASE-059 (W-161 — T-09, D-09): THE EXTRACTED SUBSTRATE CORE — the
+ * offboarding purge's own documented deletion machinery, factored so the
+ * SANDBOX-EXPIRY CLEANUP rides the SAME path (never a parallel delete):
+ * the GUC-scoped delete loop (the FK-topological order, the batched
+ * bounds, the append-only audit guard), the PII anonymization, the
+ * session severance, the storage wipe, and the zero-rows verification —
+ * everything EXCEPT the offboarding flow's own record (the OFFBOARDED
+ * terminal mark + the purged_tenants certificate with its REAL-user
+ * performed_by — the two-person flow's own law, never the sweep's).
+ *
+ * THE FK-CYCLE DISCLOSURE (the wave's own honest catch, THE SECOND of
+ * the family): the REAL tenant graph — the demo-seeded footprint is the
+ * proof — carries a 28-table strongly-connected FK component (accounts ·
+ * branches · warehouses · items · item_categories · partners · price_lists
+ * · credit_terms · uoms · fiscal_years/periods · journal_entries · …) —
+ * the cross-referenced "default X" columns mutually reference; NO
+ * topological delete order exists, and the standing offboarding purge
+ * was only ever proven against minimal fixtures without the cycle.
+ * THE CYCLE LAW: the DELETE loop runs under
+ * `SET session_replication_role = replica` — the standard bulk-purge
+ * tool (pg_dump/restore's own mechanism): FK triggers suspend on the
+ * MIGRATION-SCOPE connection ONLY (the origin role is restored
+ * immediately after the loop; the anonymization UPDATE runs at origin
+ * through its designed 0036 purge_mode exemption — the guards' own
+ * designed path, never a broadened one; the RLS policies hold — policies
+ * are not triggers; the zero-rows verification proves the outcome
+ * regardless).
+ *
+ * THE CONTRACT: the caller owns BEGIN/COMMIT/ROLLBACK on the
+ * migration-scope connection (the substrate never touches the app
+ * pool); a verification failure THROWS (the caller's transaction rolls
+ * back — the resumable-purge law) leaving the tenant's rows intact for
+ * the next pass.
+ */
+export interface TenantDataPurgeCore {
+  tableRowCounts: Record<string, number>;
+  storageObjectsDeleted: number;
+  auditRowsAnonymized: number;
+}
+
+export async function deleteTenantOwnedData(input: {
+  client: Client;
+  tenantId: string;
+  files: FilesService;
+}): Promise<TenantDataPurgeCore> {
+  const client = input.client;
+  await client.query("SELECT set_config('erp.tenant_id', $1, true)", [input.tenantId]);
+  await client.query("SELECT set_config('erp.purge_mode', 'on', true)");
+
+  const order = await tenantTableDeleteOrder(client);
+  const tableRowCounts: Record<string, number> = {};
+  // THE CYCLE LAW: the FK triggers suspend for the delete loop ONLY (the
+  // standard bulk-purge tool — the 28-table cycle admits no topological
+  // order). SUSET: the setting needs the superuser-shaped migrate URL
+  // (the compose/dev reference shape — POSTGRES_USER=postgres); a
+  // provisioned erp_migrate-only credential CANNOT set it — the attempt
+  // degrades honestly (the topological order stands alone; a cyclic
+  // tenant fails LOUDLY — the resumable-purge law, the operator sees it)
+  // and the docs note the requirement (DEVELOPMENT_SETUP's
+  // MIGRATE_DATABASE_URL row).
+  let replicaRole = true;
+  try {
+    await client.query("SET session_replication_role = replica");
+  } catch {
+    replicaRole = false;
+  }
+  try {
+    await deleteTenantTablesInOrder(client, input.tenantId, order, tableRowCounts);
+  } finally {
+    if (replicaRole) {
+      await client.query("SET session_replication_role = DEFAULT").catch(() => undefined);
+    }
+  }
+
+  // Audit anonymization (§4 step 8): PII severed (tenant/actor/device →
+  // NULL); action/entity stay for platform forensics. The guard trigger
+  // admits exactly this UPDATE under erp.purge_mode.
+  const anonymized = await client.query(
+    `UPDATE audit_events SET tenant_id = NULL, actor_id = NULL, device_id = NULL
+     WHERE tenant_id = $1`,
+    [input.tenantId],
+  );
+
+  // Session severance: sessions are global (no tenant_id) — revoke + null
+  // the active-tenant pointer for the purged tenant's sessions.
+  await client.query(
+    `UPDATE sessions SET revoked_at = now(), active_tenant_id = NULL
+     WHERE active_tenant_id = $1 AND revoked_at IS NULL`,
+    [input.tenantId],
+  );
+
+  // Storage wipe: every object under the tenant prefix (the files store
+  // owns the S3 surface; counted for the record).
+  const keys = await input.files.listPrefix(`${input.tenantId}/`);
+  if (keys.length > 0) {
+    await input.files.deleteObjects(keys);
+  }
+
+  // Verification (§4 step 7): 0 tenant-owned rows across the registry.
+  const leftovers: string[] = [];
+  for (const { table } of order) {
+    if (table === "audit_events") {
+      // The anonymization above must have severed every tenant link —
+      // the count of tenant_id-tagged rows is the verification here.
+      const anon = await client.query<{ n: string }>(
+        `SELECT count(*)::text AS n FROM audit_events WHERE tenant_id = $1`,
+        [input.tenantId],
+      );
+      if (anon.rows[0]?.n !== "0") {
+        leftovers.push("audit_events");
+      }
+      continue;
+    }
+    const count = await client.query<{ n: string }>(
+      `SELECT count(*)::text AS n FROM ${quoteIdent(table)} WHERE tenant_id = $1`,
+      [input.tenantId],
+    );
+    if (count.rows[0]?.n !== "0") {
+      leftovers.push(table);
+    }
+  }
+  if (leftovers.length > 0) {
+    throw new Error(`purge verification failed — residual rows in: ${leftovers.join(", ")}`);
+  }
+  return {
+    tableRowCounts,
+    storageObjectsDeleted: keys.length,
+    auditRowsAnonymized: anonymized.rowCount ?? 0,
+  };
+}
+
+/**
+ * The batched delete loop itself (the replica-role window's own body —
+ * extracted so the role switch is ONE try/finally around the whole loop,
+ * never a per-table toggle): every table in the computed order, batched
+ * LIMIT loops, audit_events NEVER deleted (the append-only guard holds —
+ * the rows are anonymized at origin through the designed 0036 exemption).
+ */
+async function deleteTenantTablesInOrder(
+  client: Client,
+  tenantId: string,
+  order: TenantTableOrder[],
+  tableRowCounts: Record<string, number>,
+): Promise<void> {
+  for (const { table, selfReferential } of order) {
+    if (table === "audit_events") {
+      continue;
+    }
+    let total = 0;
+    // Batched delete (LIMIT loops); self-referential tables may need a
+    // second sweep direction — the loop naturally retries until empty.
+    for (let pass = selfReferential ? 2 : 1; pass > 0; pass -= 1) {
+      let deleted = -1;
+      while (deleted !== 0) {
+        const result = await client.query(
+          `WITH doomed AS (
+             SELECT ctid FROM ${quoteIdent(table)}
+             WHERE tenant_id = $1 LIMIT ${PURGE_BATCH}
+           )
+           DELETE FROM ${quoteIdent(table)} t
+           USING doomed d WHERE t.ctid = d.ctid`,
+          [tenantId],
+        );
+        deleted = result.rowCount ?? 0;
+        total += deleted;
+      }
+    }
+    if (total > 0) {
+      tableRowCounts[table] = total;
+    }
+  }
+}
+
+/**
  * The migrate-scope purge of ONE tenant. Everything runs in ONE transaction
- * on the dedicated connection: data delete → audit anonymization → session
- * severance → tenants row OFFBOARDED → storage wipe → verification →
- * certificate insert. The platform audit events land on the APP connection
- * afterwards (withPlatformScope) so they survive the purge by construction.
+ * on the dedicated connection: the data delete (the extracted substrate
+ * core) → the tenants row OFFBOARDED → the certificate insert. The platform
+ * audit events land on the APP connection afterwards (withPlatformScope)
+ * so they survive the purge by construction.
  */
 export async function purgeTenant(input: {
   tenantId: string;
@@ -151,58 +325,11 @@ export async function purgeTenant(input: {
   await client.connect();
   try {
     await client.query("BEGIN");
-    await client.query("SELECT set_config('erp.tenant_id', $1, true)", [input.tenantId]);
-    await client.query("SELECT set_config('erp.purge_mode', 'on', true)");
-
-    const order = await tenantTableDeleteOrder(client);
-    const tableRowCounts: Record<string, number> = {};
-    for (const { table, selfReferential } of order) {
-      // audit_events is NEVER deleted — the append-only guard holds for the
-      // purge too (DATA_PROTECTION §4 step 8: the rows are ANONYMIZED
-      // below; deletion stays prohibited for everyone, always).
-      if (table === "audit_events") {
-        continue;
-      }
-      let total = 0;
-      // Batched delete (LIMIT loops); self-referential tables may need a
-      // second sweep direction — the loop naturally retries until empty.
-      for (let pass = selfReferential ? 2 : 1; pass > 0; pass -= 1) {
-        let deleted = -1;
-        while (deleted !== 0) {
-          const result = await client.query(
-            `WITH doomed AS (
-               SELECT ctid FROM ${quoteIdent(table)}
-               WHERE tenant_id = $1 LIMIT ${PURGE_BATCH}
-             )
-             DELETE FROM ${quoteIdent(table)} t
-             USING doomed d WHERE t.ctid = d.ctid`,
-            [input.tenantId],
-          );
-          deleted = result.rowCount ?? 0;
-          total += deleted;
-        }
-      }
-      if (total > 0) {
-        tableRowCounts[table] = total;
-      }
-    }
-
-    // Audit anonymization (§4 step 8): PII severed (tenant/actor/device →
-    // NULL); action/entity stay for platform forensics. The guard trigger
-    // admits exactly this UPDATE under erp.purge_mode.
-    const anonymized = await client.query(
-      `UPDATE audit_events SET tenant_id = NULL, actor_id = NULL, device_id = NULL
-       WHERE tenant_id = $1`,
-      [input.tenantId],
-    );
-
-    // Session severance: sessions are global (no tenant_id) — revoke + null
-    // the active-tenant pointer for the purged tenant's sessions.
-    await client.query(
-      `UPDATE sessions SET revoked_at = now(), active_tenant_id = NULL
-       WHERE active_tenant_id = $1 AND revoked_at IS NULL`,
-      [input.tenantId],
-    );
+    const core = await deleteTenantOwnedData({
+      client,
+      tenantId: input.tenantId,
+      files: input.files,
+    });
 
     // The tenants row itself is PLATFORM-owned (not tenant-owned): it stays
     // for registry integrity, marked OFFBOARDED + soft-deleted (0006's
@@ -212,40 +339,6 @@ export async function purgeTenant(input: {
        WHERE id = $1`,
       [input.tenantId],
     );
-
-    // Storage wipe: every object under the tenant prefix (the files store
-    // owns the S3 surface; counted for the certificate).
-    const keys = await input.files.listPrefix(`${input.tenantId}/`);
-    if (keys.length > 0) {
-      await input.files.deleteObjects(keys);
-    }
-
-    // Verification (§4 step 7): 0 tenant-owned rows across the registry.
-    const leftovers: string[] = [];
-    for (const { table } of order) {
-      if (table === "audit_events") {
-        // The anonymization above must have severed every tenant link —
-        // the count of tenant_id-tagged rows is the verification here.
-        const anon = await client.query<{ n: string }>(
-          `SELECT count(*)::text AS n FROM audit_events WHERE tenant_id = $1`,
-          [input.tenantId],
-        );
-        if (anon.rows[0]?.n !== "0") {
-          leftovers.push("audit_events");
-        }
-        continue;
-      }
-      const count = await client.query<{ n: string }>(
-        `SELECT count(*)::text AS n FROM ${quoteIdent(table)} WHERE tenant_id = $1`,
-        [input.tenantId],
-      );
-      if (count.rows[0]?.n !== "0") {
-        leftovers.push(table);
-      }
-    }
-    if (leftovers.length > 0) {
-      throw new Error(`purge verification failed — residual rows in: ${leftovers.join(", ")}`);
-    }
 
     const hashedTenantId = hashedTenantHandle(input.tenantId);
 
@@ -265,9 +358,9 @@ export async function purgeTenant(input: {
         input.manifestChecksum,
         input.exportFileId,
         input.performedBy,
-        JSON.stringify(tableRowCounts),
-        keys.length,
-        anonymized.rowCount ?? 0,
+        JSON.stringify(core.tableRowCounts),
+        core.storageObjectsDeleted,
+        core.auditRowsAnonymized,
         JSON.stringify({
           verified_at: new Date().toISOString(),
           tenant_owned_rows: 0,
@@ -281,17 +374,17 @@ export async function purgeTenant(input: {
     log.warn(
       {
         tenant_id: input.tenantId,
-        tables: Object.keys(tableRowCounts).length,
-        rows: Object.values(tableRowCounts).reduce((sum, n) => sum + n, 0),
-        storage_objects: keys.length,
-        audit_rows_anonymized: anonymized.rowCount ?? 0,
+        tables: Object.keys(core.tableRowCounts).length,
+        rows: Object.values(core.tableRowCounts).reduce((sum, n) => sum + n, 0),
+        storage_objects: core.storageObjectsDeleted,
+        audit_rows_anonymized: core.auditRowsAnonymized,
       },
       "tenant purged (deletion certificate written)",
     );
     return {
-      tableRowCounts,
-      storageObjectsDeleted: keys.length,
-      auditRowsAnonymized: anonymized.rowCount ?? 0,
+      tableRowCounts: core.tableRowCounts,
+      storageObjectsDeleted: core.storageObjectsDeleted,
+      auditRowsAnonymized: core.auditRowsAnonymized,
       hashedTenantId,
     };
   } catch (error) {

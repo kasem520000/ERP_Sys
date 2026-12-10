@@ -2165,6 +2165,26 @@ export const NAV_ITEMS: readonly NavItem[] = [
     archetype: "list-search",
     order: 99,
   },
+  // PHASE-059 (W-161 — T-09, CR-29/PL-08, D-09): the sandbox lifecycle
+  // console's nav row — the operator's board over the 0060 SANDBOX plane
+  // (the live state + the expiry axes + the auto-expiry sweep's evidence
+  // badges). The W-159 precedent's own gates carried verbatim: the
+  // `platform.ops_console` ENTITLEMENT key + the 0195-seeded
+  // `platform.sandboxes` permission key (platform_admin only — the 0060
+  // law). The 040 provisioning plane stands untouched — this row points
+  // at the EXPIRY board, never a second provisioning surface.
+  {
+    id: "platform.sandboxes",
+    parentGroup: "settings",
+    label: { ar: "الصناديق المعزولة", en: "Sandbox tenants" },
+    icon: "boxes",
+    route: "/platform/sandboxes",
+    permission: "platform.sandboxes",
+    featureKey: "platform.ops_console",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 100,
+  },
   // PHASE-029 (T11): the payroll module fills the pre-registered `hr` group
   // (NAVIGATION_MODEL §1 group 10 — الموظفون والرواتب / HR & Payroll; the
   // group row shipped at PHASE-013 with zero items, waiting for this

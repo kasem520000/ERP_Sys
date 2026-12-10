@@ -1176,6 +1176,21 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/platform/jobs/queues/:name/jobs/:id/retry",
     permission: "platform.jobs",
   },
+  // PHASE-059 (W-161 — T-09, CR-29/PL-08, dated 2026-12-10; the
+  // 0195-seeded platform.sandboxes key — matrix §3.35): the sandbox
+  // lifecycle console's board read (every SANDBOX tenant with the live
+  // state + the demo-data-purge evidence from the platform audit
+  // ledger). platform_admin ONLY (the 0060 law); the 040 provisioning
+  // routes stand untouched on their own platform.subscriptions.manage
+  // key — this is the EXPIRY plane's board, never a second provisioning
+  // surface. The web plane carries the platform.ops_console feature key
+  // (the W-159 precedent's documented divergence).
+  // ROUTE_PERMISSIONS 1,581 → 1,582.
+  {
+    method: "GET",
+    path: "/api/v1/platform/sandboxes",
+    permission: "platform.sandboxes",
+  },
   // -- PHASE-004: tenancy tenant-plane routes (matrix §3.9) ---------------
   {
     method: "GET",

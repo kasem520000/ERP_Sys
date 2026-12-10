@@ -3,18 +3,22 @@ import { Inject, Module, type OnModuleInit } from "@nestjs/common";
 import { AuditModule } from "../audit/audit.module";
 import { FilesModule } from "../files/files.module";
 import { ReportingModule } from "../reporting/reporting.module";
+import { TenancyModule } from "../tenancy/tenancy.module";
 import { BackupService } from "./application/backup-service";
 import { ExportService } from "./application/export-service";
 import { QuotaService } from "./application/quota-service";
+import { SandboxExpiryService } from "./application/sandbox-expiry-service";
 import { registerAutoDrillSweepJob } from "./infrastructure/auto-drill.job";
 import { registerBackupRunJob } from "./infrastructure/backup.job";
 import { registerExportRunJob } from "./infrastructure/export.job";
 import { registerQuotaSweepJob } from "./infrastructure/quota-sweep.job";
+import { registerSandboxExpirySweepJob } from "./infrastructure/sandbox-expiry.job";
 import { JobsConsoleService } from "./application/jobs-console-service";
 import { PlatformBackupController } from "./presentation/backup.controller";
 import { PlatformExportController } from "./presentation/export.controller";
 import { PlatformJobsController } from "./presentation/jobs.controller";
 import { PlatformQuotaController } from "./presentation/quota.controller";
+import { PlatformSandboxesController } from "./presentation/sandboxes.controller";
 
 /**
  * PHASE-059 (W-154 — T-02, CR-29/H-19, dated 2026-12-09): THE PLATFORM
@@ -56,6 +60,15 @@ import { PlatformQuotaController } from "./presentation/quota.controller";
  * the console is feature-gated at the web plane on platform.ops_console
  * + permission-gated on the 0195-seeded platform.jobs key (matrix §3.35).
  *
+ * PHASE-059 (W-161 — T-09, CR-29/PL-08, D-09): THE SANDBOX LIFECYCLE
+ * joins — the auto-expiry sweep (pg-boss, the 0112 isolate class: the
+ * three acts per expired sandbox — the lifecycle service's own rule-6
+ * suspend with NO actor, the platform-category notice on the platform
+ * tenant's center, the demo-data cleanup through the EXTRACTED
+ * offboarding substrate) + the `platform.sandboxes` console board (the
+ * 0060 plane's live state + the purge evidence; the 040 provisioning
+ * surface stands untouched).
+ *
  * The layer rules carried: the stores-before pattern (the registers'
  * ONLY writers live in infrastructure); the queue of record is pg-boss
  * (the engine itself NEVER modified — the phase doc §2's fence); the
@@ -66,7 +79,7 @@ import { PlatformQuotaController } from "./presentation/quota.controller";
  * paths only INSERT into FRESH targets; the red line §6.3).
  */
 @Module({
-  imports: [AuditModule, FilesModule, ReportingModule],
+  imports: [AuditModule, FilesModule, ReportingModule, TenancyModule],
   controllers: [
     // PHASE-059 (W-154 — T-02): the backup console's session-plane
     // family on the 0195-seeded platform.backups key (matrix §3.35;
@@ -89,6 +102,11 @@ import { PlatformQuotaController } from "./presentation/quota.controller";
     // increment — the queue board + the dead-letter inspection + the
     // audited retry act).
     PlatformJobsController,
+    // PHASE-059 (W-161 — T-09): the sandbox lifecycle console's read on
+    // the 0195-seeded platform.sandboxes key (matrix §3.35; platform_admin
+    // only; ROUTE_PERMISSIONS 1,581 → 1,582 — the board; the 040
+    // provisioning routes stand untouched on their own key).
+    PlatformSandboxesController,
   ],
   providers: [
     // PHASE-059 (W-154 — T-02, D-02): the backup/restore service — the
@@ -113,14 +131,21 @@ import { PlatformQuotaController } from "./presentation/quota.controller";
     // inspection) + the retry act through pg-boss's own API surface,
     // every act audited on the platform ledger.
     JobsConsoleService,
+    // PHASE-059 (W-161 — T-09, D-09): the sandbox-expiry service — the
+    // three acts (the rule-6 suspend through the ONE lifecycle service
+    // with NO actor · the platform-category notice · the demo-data
+    // cleanup through the extracted offboarding substrate) + the
+    // console board read.
+    SandboxExpiryService,
   ],
-  exports: [BackupService, ExportService, QuotaService, JobsConsoleService],
+  exports: [BackupService, ExportService, QuotaService, JobsConsoleService, SandboxExpiryService],
 })
 export class PlatformOpsModule implements OnModuleInit {
   constructor(
     @Inject(BackupService) private readonly backups: BackupService,
     @Inject(ExportService) private readonly exports: ExportService,
     @Inject(QuotaService) private readonly quotas: QuotaService,
+    @Inject(SandboxExpiryService) private readonly sandboxExpiry: SandboxExpiryService,
   ) {}
 
   async onModuleInit(): Promise<void> {
@@ -143,5 +168,11 @@ export class PlatformOpsModule implements OnModuleInit {
     // from the files substrate + the monthly window reset + the warning
     // ladder; the same degraded-boot discipline verbatim).
     await registerQuotaSweepJob(this.quotas).catch(() => undefined);
+    // PHASE-059 (W-161 — T-09, D-09): the sandbox-expiry sweep — the
+    // scheduled lane (daily 02:45 UTC) running the three acts per
+    // expired sandbox (the rule-6 suspend + the platform notice + the
+    // demo-data cleanup; the same degraded-boot discipline verbatim;
+    // the 040 provisioning plane stands untouched).
+    await registerSandboxExpirySweepJob(this.sandboxExpiry).catch(() => undefined);
   }
 }

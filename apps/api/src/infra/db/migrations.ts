@@ -1218,6 +1218,19 @@ export const MIGRATIONS: readonly string[] = [
   // publications — ride the same member per D-23). The chain 195 → 196;
   // catalog 447 (ZERO table delta, a widening only).
   "0196_platform_notification_category",
+  // PHASE-059 (W-161 — T-09, D-09; the wave's own dated slot — the
+  // in-flight precedent): THE APPEND-ONLY SUBSTRATE PURGE EXEMPTIONS —
+  // THE FAMILY FIX: SIX guards (billing_events · journal_lines ·
+  // partner_subledger_entries · cash_movements · tax_document_summaries
+  // · stock_moves) admit DELETE only under erp.purge_mode (the
+  // 0037/0038/0043 pattern verbatim; the sandbox-expiry cleanup rides
+  // the offboarding substrate, and the substrate's FK-topological
+  // delete uncovered the standing gap family: the guards raised for
+  // EVERY DELETE, so the offboarding purge could never purge a tenant
+  // with any of these rows). The chain 196 → 197; catalog 447 (ZERO
+  // table delta, guard functions only); the Drizzle mirror unchanged
+  // (functions live in SQL only).
+  "0197_append_only_purge_exemptions",
 ];
 
 /**

@@ -10106,6 +10106,25 @@ export interface Dictionary {
   jobsConsoleNoFailed: string;
   jobsConsoleRetryAction: string;
   jobsConsoleRetriedToast: string;
+
+  // PHASE-059 (W-161 — T-09, CR-29/PL-08): the sandbox lifecycle console
+  // — the operator's board over the 0060 SANDBOX plane (the live state +
+  // the expiry axes + the sweep's own evidence badges).
+  sandboxesConsoleTitle: string;
+  sandboxesConsoleSubtitle: string;
+  sandboxesConsoleBoardTitle: string;
+  sandboxesConsoleRefresh: string;
+  sandboxesConsoleColName: string;
+  sandboxesConsoleColStatus: string;
+  sandboxesConsoleColExpiry: string;
+  sandboxesConsoleColMaxUsers: string;
+  sandboxesConsoleColTemplate: string;
+  sandboxesConsoleColState: string;
+  sandboxesConsoleExpiredBadge: string;
+  sandboxesConsolePurgedBadge: string;
+  sandboxesConsoleLiveRow: string;
+  sandboxesConsoleEmpty: string;
+  sandboxesConsoleFootnote: string;
 }
 
 const ar: Dictionary = {
@@ -20172,6 +20191,25 @@ const ar: Dictionary = {
   jobsConsoleNoFailed: "لا توجد رسائل فاشلة في هذا الطابور",
   jobsConsoleRetryAction: "إعادة جدولة المهمة",
   jobsConsoleRetriedToast: "أُعيدت جدولة المهمة {id} عبر محرك الطوابير",
+  // PHASE-059 (W-161 — T-09, CR-29/PL-08): the sandbox lifecycle console.
+  sandboxesConsoleTitle: "الصناديق المعزولة",
+  sandboxesConsoleSubtitle:
+    "لوحة مشغّل المنصة للصناديق المعزولة (بيئة العرض للمبيعات): كل صندوق مع حالته الحية وموعد الانتهاء، مع أدلة الكنس التلقائي: المسح المجدول يعلّق الصندوق المنتهي (قطع كل الجلسات) ويحذف بياناته التجريبية عبر مسار إنهاء التعاقد المعتمد.",
+  sandboxesConsoleBoardTitle: "الصناديق المعزولة",
+  sandboxesConsoleRefresh: "تحديث",
+  sandboxesConsoleColName: "الصندوق",
+  sandboxesConsoleColStatus: "الحالة",
+  sandboxesConsoleColExpiry: "الانتهاء",
+  sandboxesConsoleColMaxUsers: "حد المستخدمين",
+  sandboxesConsoleColTemplate: "القالب",
+  sandboxesConsoleColState: "إدوال الصلاحية",
+  sandboxesConsoleExpiredBadge: "منتهية",
+  sandboxesConsolePurgedBadge: "بياناتها محذوفة",
+  sandboxesConsoleLiveRow: "قابعة للعمل",
+  sandboxesConsoleEmpty: "لا صناديق معزولة بعد",
+  sandboxesConsoleFootnote:
+    "المسح المجدول يعمل كل يوم في 02:45 UTC مسبقًا؛ إذا ظهر صندوق معلّقًا دون أمارة الحذف فإن المعتمد ذهب عن محو البيانات غير مهيأ— المسار التدميري لا يعمل على تجمع التطبيق أبدًا.",
+
 };
 
 const en: Dictionary = {
@@ -30257,6 +30295,25 @@ const en: Dictionary = {
   jobsConsoleNoFailed: "No failed jobs on this queue",
   jobsConsoleRetryAction: "Retry job",
   jobsConsoleRetriedToast: "Job {id} was requeued through the queue engine",
+  // PHASE-059 (W-161 — T-09, CR-29/PL-08): the sandbox lifecycle console.
+  sandboxesConsoleTitle: "Sandbox tenants",
+  sandboxesConsoleSubtitle:
+    "The platform operator's board over the sandbox plane (the sales-demo environments): every sandbox tenant with its live state and expiry, plus the auto-expiry sweep's own evidence — an expired sandbox is suspended (every session cut) and its demo-seed data is deleted through the trusted offboarding substrate.",
+  sandboxesConsoleBoardTitle: "Sandbox tenants",
+  sandboxesConsoleRefresh: "Refresh",
+  sandboxesConsoleColName: "Sandbox",
+  sandboxesConsoleColStatus: "Status",
+  sandboxesConsoleColExpiry: "Expiry",
+  sandboxesConsoleColMaxUsers: "User cap",
+  sandboxesConsoleColTemplate: "Template",
+  sandboxesConsoleColState: "Lifecycle",
+  sandboxesConsoleExpiredBadge: "Expired",
+  sandboxesConsolePurgedBadge: "demo data purged",
+  sandboxesConsoleLiveRow: "live",
+  sandboxesConsoleEmpty: "No sandbox tenants yet",
+  sandboxesConsoleFootnote:
+    "The auto-expiry sweep runs daily at 02:45 UTC; a sandbox shown suspended without the purge badge means the data-wipe credential is not configured — the destructive path never runs on the app pool.",
+
 };
 
 const dictionaries: Record<Locale, Dictionary> = { ar, en };
