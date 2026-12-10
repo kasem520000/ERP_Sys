@@ -2142,6 +2142,29 @@ export const NAV_ITEMS: readonly NavItem[] = [
     archetype: "report",
     order: 98,
   },
+  // PHASE-059 (W-159 — T-07, CR-29/PL-05, dated 2026-12-10): the
+  // background-jobs console — the operator's board over pg-boss (the
+  // queue board + the dead-letter inspection + the audited retry act).
+  // D-07's own letter carries BOTH gates: the `platform.ops_console`
+  // ENTITLEMENT key (0195 §2 — business+enterprise; the documented
+  // entitlement/authorization divergence at matrix §3.35/§3.10: the
+  // API plane is permission-gated — FeatureEntitlementsGuard returns
+  // true early on @PlatformScope routes — while the WEB plane resolves
+  // the feature key against the operator's plan) + the
+  // 0195-seeded `platform.jobs` permission key (platform_admin only —
+  // the 0060 law).
+  {
+    id: "platform.jobs",
+    parentGroup: "settings",
+    label: { ar: "وحدة المهام في الخلفية", en: "Background jobs" },
+    icon: "layers",
+    route: "/platform/jobs",
+    permission: "platform.jobs",
+    featureKey: "platform.ops_console",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 99,
+  },
   // PHASE-029 (T11): the payroll module fills the pre-registered `hr` group
   // (NAVIGATION_MODEL §1 group 10 — الموظفون والرواتب / HR & Payroll; the
   // group row shipped at PHASE-013 with zero items, waiting for this

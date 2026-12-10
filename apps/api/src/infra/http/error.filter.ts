@@ -701,6 +701,16 @@ import {
   QuotaExceededError,
   QuotaRowNotFoundError,
 } from "../../modules/platform_ops/domain/quota-errors";
+// PHASE-059 (W-159 — T-07, D-07): the jobs console's typed family — the
+// boss catalog's honest not-founds (A7 parity) + the retry act's state
+// guard (the 409 contract class: only FAILED rows can be retried —
+// pg-boss's own retry plan moves those only, the console surfaces the
+// boundary typed, never a silent no-op).
+import {
+  JobNotFoundError,
+  JobQueueNotFoundError,
+  JobRetryInvalidError,
+} from "../../modules/platform_ops/domain/jobs-console-errors";
 import {
   DeviceAttestationFailedError,
   DeviceAttestationUnavailableError,
@@ -1849,6 +1859,16 @@ function domainStatus(error: DomainError): number {
   }
   if (error instanceof QuotaRowNotFoundError) {
     return HttpStatus.NOT_FOUND;
+  }
+  // PHASE-059 (W-159 — T-07, D-07): the jobs console's typed statuses —
+  // the unknown queue/job are the honest 404s (A7 parity), the retry
+  // state guard is the 409 contract class (the act is only ever legal
+  // on a FAILED row — never a silent zero-effect command).
+  if (error instanceof JobQueueNotFoundError || error instanceof JobNotFoundError) {
+    return HttpStatus.NOT_FOUND;
+  }
+  if (error instanceof JobRetryInvalidError) {
+    return HttpStatus.CONFLICT;
   }
   if (
     error instanceof SyncCommandInvalidError ||

@@ -10,8 +10,10 @@ import { registerAutoDrillSweepJob } from "./infrastructure/auto-drill.job";
 import { registerBackupRunJob } from "./infrastructure/backup.job";
 import { registerExportRunJob } from "./infrastructure/export.job";
 import { registerQuotaSweepJob } from "./infrastructure/quota-sweep.job";
+import { JobsConsoleService } from "./application/jobs-console-service";
 import { PlatformBackupController } from "./presentation/backup.controller";
 import { PlatformExportController } from "./presentation/export.controller";
+import { PlatformJobsController } from "./presentation/jobs.controller";
 import { PlatformQuotaController } from "./presentation/quota.controller";
 
 /**
@@ -38,6 +40,21 @@ import { PlatformQuotaController } from "./presentation/quota.controller";
  * 'platform' category (migration 0196's first writer, the same-increment
  * law). No new console routes: the drill rows are the SAME register the
  * existing platform.backups family reads.
+ *
+ * PHASE-059 (W-157 — T-05): the quota engine joins (the enforcement
+ * seams + the usage sweep + the console acts + the warning ladder);
+ * the jobs console W-159 · the sandboxes W-161 · the finops/archival
+ * W-167 join this module as they ship.
+ *
+ * PHASE-059 (W-159 — T-07, CR-29/PL-05): THE JOBS CONSOLE joins — the
+ * platform-OPERATOR surface over pg-boss (the queue of record): the
+ * queue board (the catalog + the live per-state counts), the
+ * dead-letter inspection (the FAILED rows — the engine's own failure
+ * record), and THE RETRY ACT (pg-boss's own API surface, never a raw
+ * UPDATE on boss tables; every act audited on the platform ledger).
+ * The engine itself is NEVER modified (the phase doc §2's fence);
+ * the console is feature-gated at the web plane on platform.ops_console
+ * + permission-gated on the 0195-seeded platform.jobs key (matrix §3.35).
  *
  * The layer rules carried: the stores-before pattern (the registers'
  * ONLY writers live in infrastructure); the queue of record is pg-boss
@@ -66,6 +83,12 @@ import { PlatformQuotaController } from "./presentation/quota.controller";
     // export on platform.backups) — matrix §3.35; platform_admin only;
     // ROUTE_PERMISSIONS 1,572 → 1,577 in the same increment.
     PlatformQuotaController,
+    // PHASE-059 (W-159 — T-07): the jobs console's session-plane family
+    // on the 0195-seeded platform.jobs key (matrix §3.35; platform_admin
+    // only — the 0060 law; ROUTE_PERMISSIONS 1,577 → 1,581 in the same
+    // increment — the queue board + the dead-letter inspection + the
+    // audited retry act).
+    PlatformJobsController,
   ],
   providers: [
     // PHASE-059 (W-154 — T-02, D-02): the backup/restore service — the
@@ -85,8 +108,13 @@ import { PlatformQuotaController } from "./presentation/quota.controller";
     // from the files substrate's own truth) + the console acts + the
     // warning ladder (the `platform` category's quota bands).
     QuotaService,
+    // PHASE-059 (W-159 — T-07, D-07): the jobs console service — the
+    // boss schema's own reads (the queue board + the dead-letter
+    // inspection) + the retry act through pg-boss's own API surface,
+    // every act audited on the platform ledger.
+    JobsConsoleService,
   ],
-  exports: [BackupService, ExportService, QuotaService],
+  exports: [BackupService, ExportService, QuotaService, JobsConsoleService],
 })
 export class PlatformOpsModule implements OnModuleInit {
   constructor(

@@ -66,6 +66,9 @@ const FALLBACK_CRUMBS: Record<string, { group?: keyof Dictionary; label: keyof D
   // -- PHASE-025 (T9d): the SLO / error-budget dashboard (registry-driven;
   // this fallback covers nav-fetch failure — the support-sessions rule).
   "platform/slo": { group: "navPlatformSection", label: "sloTitle" },
+  // -- PHASE-059 (W-159 — T-07): the background-jobs console (registry-driven
+  // via NAV_ITEMS; this fallback covers nav-fetch failure — the same rule).
+  "platform/jobs": { group: "navPlatformSection", label: "jobsConsoleTitle" },
   // -- P6-T11a master-data routes -------------------------------------------
   partners: { group: "navPartners", label: "navPartnersDirectory" },
   "partners/new": { group: "navPartners", label: "navPartnersNew" },

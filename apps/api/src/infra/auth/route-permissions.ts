@@ -1143,6 +1143,39 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/platform/backups/:tenantId/export",
     permission: "platform.backups",
   },
+  // PHASE-059 (W-159 — T-07, CR-29/PL-05, dated 2026-12-10; the
+  // 0195-seeded platform.jobs key — matrix §3.35): the background-jobs
+  // console's session-plane family over pg-boss (the queue of record;
+  // the engine itself never modified): the queue board (the catalog +
+  // the live per-state counts — reads walk the boss schema's own
+  // tables), the dead-letter inspection list (the queue's FAILED
+  // rows), the single-job inspection, and THE RETRY ACT (pg-boss's
+  // own API surface — never a raw UPDATE on boss tables; every act
+  // audited on the platform ledger). platform_admin ONLY (the 0060
+  // law); the web plane carries the platform.ops_console feature key
+  // (the documented entitlement/authorization divergence — matrix
+  // §3.35).
+  // ROUTE_PERMISSIONS 1,577 → 1,581.
+  {
+    method: "GET",
+    path: "/api/v1/platform/jobs/queues",
+    permission: "platform.jobs",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/platform/jobs/queues/:name/failed",
+    permission: "platform.jobs",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/platform/jobs/queues/:name/jobs/:id",
+    permission: "platform.jobs",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/platform/jobs/queues/:name/jobs/:id/retry",
+    permission: "platform.jobs",
+  },
   // -- PHASE-004: tenancy tenant-plane routes (matrix §3.9) ---------------
   {
     method: "GET",

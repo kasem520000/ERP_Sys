@@ -10077,6 +10077,35 @@ export interface Dictionary {
   ssoCfgTestTitle: string;
   ssoCfgTestToast: string;
   ssoCfgTitle: string;
+
+  // PHASE-059 (W-159 — T-07, CR-29/PL-05): the background-jobs console —
+  // the operator's board over pg-boss (the queue list + the live
+  // per-state counts, the dead-letter inspection, the audited retry act).
+  jobsConsoleTitle: string;
+  jobsConsoleSubtitle: string;
+  jobsConsoleQueuesTitle: string;
+  jobsConsoleRefresh: string;
+  jobsConsoleColQueue: string;
+  jobsConsoleColCreated: string;
+  jobsConsoleColRetry: string;
+  jobsConsoleColActive: string;
+  jobsConsoleColCompleted: string;
+  jobsConsoleColCancelled: string;
+  jobsConsoleColFailed: string;
+  jobsConsoleColDeadLetter: string;
+  jobsConsoleNoQueues: string;
+  jobsConsoleInspectFailed: string;
+  jobsConsoleFailedTitle: string;
+  jobsConsoleBackToQueues: string;
+  jobsConsoleLoadingFailed: string;
+  jobsConsoleColJobId: string;
+  jobsConsoleColTenant: string;
+  jobsConsoleColAttempts: string;
+  jobsConsoleColFailedAt: string;
+  jobsConsoleColReason: string;
+  jobsConsoleNoFailed: string;
+  jobsConsoleRetryAction: string;
+  jobsConsoleRetriedToast: string;
 }
 
 const ar: Dictionary = {
@@ -20115,6 +20144,34 @@ const ar: Dictionary = {
   ssoCfgTestTitle: "اختبار هذا الإعداد",
   ssoCfgTestToast: "اكتمل الاختبار",
   ssoCfgTitle: "إعدادات تسجيل الدخول الموحد (SAML/OIDC)",
+
+  // PHASE-059 (W-159 — T-07, CR-29/PL-05): the background-jobs console.
+  jobsConsoleTitle: "المهام في الخلفية",
+  jobsConsoleSubtitle:
+    "لوحة مشغّل المنصة فوق محرك الطوابير (pg-boss): قائمة الطوابير مع الأعداد الحية لكل حالة، وفحص الرسائل الفاشلة (الميتة)، وإعادة جدولة أي مهمة فاشلة — كل فعل يُسجَّل في سجل تدقيق المنصة.",
+  jobsConsoleQueuesTitle: "طوابير المهام",
+  jobsConsoleRefresh: "تحديث",
+  jobsConsoleColQueue: "الطابور",
+  jobsConsoleColCreated: "منشأة",
+  jobsConsoleColRetry: "بإعادة المحاولة",
+  jobsConsoleColActive: "نشطة",
+  jobsConsoleColCompleted: "مكتملة",
+  jobsConsoleColCancelled: "ملغاة",
+  jobsConsoleColFailed: "فاشلة",
+  jobsConsoleColDeadLetter: "طابور الرسائل الميتة",
+  jobsConsoleNoQueues: "لا توجد طوابير بعد",
+  jobsConsoleInspectFailed: "فحص الرسائل الفاشلة",
+  jobsConsoleFailedTitle: "الرسائل الفاشلة (الميتة)",
+  jobsConsoleBackToQueues: "عودة إلى الطوابير",
+  jobsConsoleLoadingFailed: "جارٍ تحميل الرسائل الفاشلة…",
+  jobsConsoleColJobId: "المهمة",
+  jobsConsoleColTenant: "المستأجر",
+  jobsConsoleColAttempts: "المحاولات",
+  jobsConsoleColFailedAt: "وقت الفشل",
+  jobsConsoleColReason: "السبب",
+  jobsConsoleNoFailed: "لا توجد رسائل فاشلة في هذا الطابور",
+  jobsConsoleRetryAction: "إعادة جدولة المهمة",
+  jobsConsoleRetriedToast: "أُعيدت جدولة المهمة {id} عبر محرك الطوابير",
 };
 
 const en: Dictionary = {
@@ -30172,6 +30229,34 @@ const en: Dictionary = {
   ssoCfgTestTitle: "Test this configuration",
   ssoCfgTestToast: "The test completed",
   ssoCfgTitle: "SSO configurations (SAML/OIDC)",
+
+  // PHASE-059 (W-159 — T-07, CR-29/PL-05): the background-jobs console.
+  jobsConsoleTitle: "Background jobs",
+  jobsConsoleSubtitle:
+    "The platform operator's board over the queue engine (pg-boss): the queue list with live per-state counts, the dead-letter inspection, and the retry act for any failed job — every action audited on the platform ledger.",
+  jobsConsoleQueuesTitle: "Job queues",
+  jobsConsoleRefresh: "Refresh",
+  jobsConsoleColQueue: "Queue",
+  jobsConsoleColCreated: "Created",
+  jobsConsoleColRetry: "Retrying",
+  jobsConsoleColActive: "Active",
+  jobsConsoleColCompleted: "Completed",
+  jobsConsoleColCancelled: "Cancelled",
+  jobsConsoleColFailed: "Failed",
+  jobsConsoleColDeadLetter: "Dead-letter queue",
+  jobsConsoleNoQueues: "No queues yet",
+  jobsConsoleInspectFailed: "Inspect failed jobs",
+  jobsConsoleFailedTitle: "Failed (dead-letter) jobs",
+  jobsConsoleBackToQueues: "Back to queues",
+  jobsConsoleLoadingFailed: "Loading the failed jobs…",
+  jobsConsoleColJobId: "Job",
+  jobsConsoleColTenant: "Tenant",
+  jobsConsoleColAttempts: "Attempts",
+  jobsConsoleColFailedAt: "Failed at",
+  jobsConsoleColReason: "Reason",
+  jobsConsoleNoFailed: "No failed jobs on this queue",
+  jobsConsoleRetryAction: "Retry job",
+  jobsConsoleRetriedToast: "Job {id} was requeued through the queue engine",
 };
 
 const dictionaries: Record<Locale, Dictionary> = { ar, en };

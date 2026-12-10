@@ -73,10 +73,10 @@ describe("PHASE-058 W-147 — the governance boards' navigation rows (NAV_ITEMS 
     expect(NAV_GROUPS.length).toBe(14);
   });
 
-  it("NAV_ITEMS 156 → 170 — the governance eleven + the federation settings' three are the wave's exact count", () => {
+  it("NAV_ITEMS 156 → 170 — the governance eleven + the federation settings' three are the wave's exact count (PHASE-059 W-159 extends the standing count 170 → 171 — the platform jobs-console row)", () => {
     expect(NAV_ITEMS.filter((item) => item.parentGroup === "governance")).toHaveLength(11);
     expect(NAV_ITEMS.filter((item) => item.id.startsWith("settings.federation_"))).toHaveLength(3);
-    expect(NAV_ITEMS).toHaveLength(170);
+    expect(NAV_ITEMS).toHaveLength(171);
   });
 
   it("every governance row carries the 0187-seeded flag + permission; the federation rows the SSO flag", () => {
