@@ -1000,7 +1000,16 @@ describe("PHASE-049 W-19 — THE NOTIFICATIONS-CATEGORY UNION ARM (the shared-sc
     // run caught this enumeration's lag RED at the first chunk pass
     // (the writer + the CHECK domains widened at W-146 in the same
     // increment — this reader's copy lagged one wave behind, the
-    // 0112-catch class, fixed at the claim site):
+    // 0112-catch class, fixed at the claim site);
+    // [dated 2026-12-10 — PHASE-059 W-156 (the same-session correction,
+    // the arm's own design working exactly as authored): the union grows
+    // 24 → 25 members — `platform` joins with 0196 (the auto-DR drill
+    // sweep's drift alerting, D-04/D-23's own dependency). The W-156
+    // delivery widened the writer + both CHECK domains but this reader
+    // copy lagged one wave behind; the arm went RED here FIRST, named,
+    // exactly per its own law («the new member goes RED here first,
+    // named, then the enumeration carries it») — fixed at the claim
+    // site this session];
     expect([...union].sort()).toEqual([
       "analytics",
       "assets",
@@ -1015,6 +1024,7 @@ describe("PHASE-049 W-19 — THE NOTIFICATIONS-CATEGORY UNION ARM (the shared-sc
       "limits",
       "notes",
       "payroll",
+      "platform",
       "purchasing",
       "quality",
       "reconciliation",

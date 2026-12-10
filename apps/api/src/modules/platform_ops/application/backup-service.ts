@@ -830,11 +830,26 @@ export class BackupService {
       const sumsMatch = sumsEqual(envelope.classSums, targetSums);
       const verifyMs = Date.now() - verifyStartedAt;
       const durationMs = Date.now() - startedAt;
+      // [dated 2026-12-10 — the W-156 same-session correction, the
+      // register-evidence law]: markCompleted REPLACES phase_timings
+      // wholesale, and the completion timings as first written dropped
+      // the stashed plan's keys — TWO victims of the one root cause,
+      // both caught live this session: (1) the completed drill row lost
+      // its own sourceArtifactUri anchor (a record that forgot which
+      // artifact it verified — the row-is-the-record law); (2) the row
+      // lost its `auto` flag, which is BOTH the sweep's 7-day window
+      // dedupe key (latestAutoDrill matches phase_timings->>'auto' =
+      // 'true' — a completed pass went invisible and the next sweep
+      // re-launched inside the cadence) AND the alerting eligibility
+      // axis. The completion now carries the plan forward — the anchor
+      // + the timings land together, never one overwriting the other.
       const timings = {
         restoreMs,
         verifyMs,
         totalMs: durationMs,
         drillTenantId: targetTenantId,
+        sourceArtifactUri: plan.sourceArtifactUri,
+        auto: plan.auto,
         sumsParity: sumsMatch,
       };
       if (driftRowCount !== 0 || verifyDigest !== envelope.canonicalSha256) {

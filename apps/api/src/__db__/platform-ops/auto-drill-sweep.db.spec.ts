@@ -403,6 +403,59 @@ describe("PHASE-059 W-156 — THE AUTO-DR VERIFICATION DRILLS (PL-16 — the sch
     expect(seeded).toHaveLength(0);
   });
 
+  // [dated 2026-12-10 — the W-156 same-session correction's own arm]:
+  // the COMPLETED-class window proof — the first run's A1 drove the
+  // auto drill to COMPLETION before A2's sweep, and the autoDrillRows
+  // helper (filtering phaseTimings.auto) shared the very blind spot
+  // the completion-timings overwrite created (the completed row's flag
+  // was wiped, the helper could not see it, and the sweep re-launched
+  // inside the window — passing the old A2 count for the WRONG
+  // reason). This arm counts the REGISTER ITSELF (is_drill rows,
+  // directly) and proves the completed row RETAINS its plan keys.
+  it("A2b — THE COMPLETED-CLASS WINDOW: after a PASSED drill the completed row retains its plan and the in-window sweep launches NOTHING (the register-level truth)", async () => {
+    // THE REGISTER-LEVEL COUNT — every drill row, no flag filter: A
+    // carries exactly the ONE drill A1 launched (never a second from
+    // A2's sweep — the completed pass is the window's own evidence).
+    const register = await withTenant(tenantA, async () =>
+      backupStore.listJobs({ isDrill: true, limit: 50 }),
+    );
+    expect(register).toHaveLength(1);
+    const completedAuto = register.find((row) => row.status === "COMPLETED");
+    expect(completedAuto).toBeDefined();
+    // THE REGISTER-EVIDENCE LAW: the completed row RETAINS the stashed
+    // plan — the auto flag (the window-dedupe key + the alerting
+    // eligibility) AND the source artifact anchor (which artifact this
+    // row verified — a record that never forgets its own subject).
+    const retained = completedAuto!.phaseTimings as {
+      auto?: boolean;
+      sourceArtifactUri?: string;
+      drillTenantId?: string;
+      restoreMs?: number;
+      verifyMs?: number;
+      sumsParity?: boolean;
+    };
+    expect(retained.auto).toBe(true);
+    expect(retained.sourceArtifactUri).toBeDefined();
+    expect(retained.restoreMs).toBeGreaterThan(0);
+    expect(retained.verifyMs).toBeGreaterThan(0);
+    expect(retained.sumsParity).toBe(true);
+    // The anchor names the LATEST snapshot the sweep verified.
+    const sources = await withTenant(tenantA, async () =>
+      backupStore.listJobs({ isDrill: false, limit: 10 }),
+    );
+    const latestSource = sources.find((row) => row.status === "COMPLETED")!;
+    expect(retained.sourceArtifactUri).toBe(latestSource.artifactUri);
+    // THE IN-WINDOW RE-RUN: the sweep over the SAME tenant inside the
+    // 7-day window launches NOTHING (the completed row is visible to
+    // the window dedupe — latestAutoDrill finds it, the register count
+    // stays exactly one).
+    await backups.runAutoDrillSweep();
+    const registerAfter = await withTenant(tenantA, async () =>
+      backupStore.listJobs({ isDrill: true, limit: 50 }),
+    );
+    expect(registerAfter).toHaveLength(1);
+  });
+
   it("A3 — THE DRIFT ALERT: a tampered artifact (the S4 class) fails the drill on the DIGEST arm and alerts CRITICAL under the 'platform' category", async () => {
     const created = await backups.create(actorId, { tenantId: tenantB });
     const completed = await backups.runBackupJob(created.id, tenantB);
