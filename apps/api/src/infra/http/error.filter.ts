@@ -693,6 +693,14 @@ import {
   SyncRateLimitedError,
   SyncTenantSuspendedError,
 } from "../../modules/sync/domain/sync-errors";
+// PHASE-059 (W-157 — T-05, D-05): the quota engine's typed family (the
+// four canon axes' clear quota_exceeded refusals — never silent
+// degradation; the console's config floors + the A7 not-found).
+import {
+  QuotaConfigInvalidError,
+  QuotaExceededError,
+  QuotaRowNotFoundError,
+} from "../../modules/platform_ops/domain/quota-errors";
 import {
   DeviceAttestationFailedError,
   DeviceAttestationUnavailableError,
@@ -1828,6 +1836,20 @@ function domainStatus(error: DomainError): number {
   if (error instanceof SyncRateLimitedError) {
     return HttpStatus.TOO_MANY_REQUESTS;
   }
+  // PHASE-059 (W-157 — T-05, D-05): the quota engine's typed statuses —
+  // the ceiling refusal is 429 (the resource-limit class: the monthly
+  // axes carry the window-reset Retry-After; the lifetime axes' verdict
+  // is the honest upgrade-or-clean-up, never a fabricated reset), the
+  // config floors 422, the row not-found 404 (A7 parity).
+  if (error instanceof QuotaExceededError) {
+    return HttpStatus.TOO_MANY_REQUESTS;
+  }
+  if (error instanceof QuotaConfigInvalidError) {
+    return HttpStatus.UNPROCESSABLE_ENTITY;
+  }
+  if (error instanceof QuotaRowNotFoundError) {
+    return HttpStatus.NOT_FOUND;
+  }
   if (
     error instanceof SyncCommandInvalidError ||
     error instanceof DeviceAttestationUnavailableError ||
@@ -2448,6 +2470,15 @@ function retryAfterOf(error: DomainError): number | undefined {
   // the limiter).
   if (error instanceof ApiKeyRateLimitedError) {
     return error.retryAfterSeconds;
+  }
+  // PHASE-059 (W-157 — T-05, D-05): the quota ceiling's window-reset
+  // semantics (the monthly axes carry the seconds to the window's end —
+  // computed at the seam, ceiled, never below 1; the lifetime axes carry
+  // 0 = NO header, the honest upgrade-or-clean-up verdict).
+  if (error instanceof QuotaExceededError) {
+    const retryAfter = (error.details as { retryAfterSeconds?: number } | undefined)
+      ?.retryAfterSeconds;
+    return retryAfter !== undefined && retryAfter > 0 ? retryAfter : undefined;
   }
   return undefined;
 }

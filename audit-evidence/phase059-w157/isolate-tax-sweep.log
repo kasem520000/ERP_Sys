@@ -1,0 +1,84 @@
+
+> @erp/api@0.1.0 test:db /home/z/ERP_Sys/apps/api
+> vitest run --config vitest.db.config.ts src/__db__/tax/tax-calendar.db.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... 
+ok
+
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-10 03:13:36.966 UTC [28910] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-10 03:13:36.966 UTC [28910] LOG:  listening on IPv6 address "::1", port 40711
+2026-12-10 03:13:36.966 UTC [28910] LOG:  listening on IPv4 address "127.0.0.1", port 40711
+
+2026-12-10 03:13:36.966 UTC [28910] LOG:  listening on Unix socket "/tmp/.s.PGSQL.40711"
+
+2026-12-10 03:13:36.967 UTC [28913] LOG:  database system was shut down at 2026-12-10 03:13:36 UTC
+
+2026-12-10 03:13:36.969 UTC [28910] LOG:  database system is ready to accept connections
+
+ ✓ src/__db__/tax/tax-calendar.db.spec.ts (4 tests) 577ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  03:13:36
+   Duration  8.16s (transform 805ms, setup 0ms, collect 1.73s, tests 577ms, environment 0ms, prepare 57ms)
+
+2026-12-10 03:13:44.316 UTC [28910] LOG:  received fast shutdown request
+2026-12-10 03:13:44.316 UTC [28910] LOG:  aborting any active transactions
+2026-12-10 03:13:44.317 UTC [28910] LOG:  background worker "logical replication launcher" (PID 28916) exited with exit code 1
+
+2026-12-10 03:13:44.318 UTC [28911] LOG:  shutting down
+
+2026-12-10 03:13:44.318 UTC [28911] LOG:  checkpoint starting: shutdown immediate
+
+2026-12-10 03:13:44.348 UTC [28911] LOG:  checkpoint complete: wrote 3582 buffers (21.9%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.018 s, sync=0.012 s, total=0.030 s; sync files=3615, longest=0.001 s, average=0.001 s; distance=36002 kB, estimate=36002 kB; lsn=0/3807378, redo lsn=0/3807378
+
+2026-12-10 03:13:44.356 UTC [28910] LOG:  database system is shut down
+
+EXIT=0

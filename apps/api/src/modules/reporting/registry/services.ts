@@ -53,6 +53,10 @@ import { ApiPlatformReportQueriesService } from "./api_platform/api-platform-que
 import { PaymentsIntegrationsReportQueriesService } from "./payments_integrations/payments-integrations-queries";
 import { AnalyticsReportQueriesService } from "./analytics/analytics-queries";
 import { GovernanceReportQueriesService } from "./governance/governance-queries";
+// PHASE-059 (W-157 — T-05, D-21, dated 2026-12-10): the platform-ops query
+// surface (the quota register's own row with the utilization bands folded
+// in SQL · the backup + recorded-drill register with the drift record).
+import { PlatformOpsReportQueriesService } from "./platform_ops/platform-ops-queries";
 import { SegmentStatementsService } from "../../accounting/application/segment-statements.service";
 import { ForecastService } from "../../treasury/application/forecast-service";
 import { CashPositionService } from "../../treasury/application/position-service";
@@ -220,6 +224,9 @@ export interface ReportingServices {
    * zero parallel computation; the registers' own rows verbatim, the
    * evidence payloads never selected — the DATA-SLOT law). */
   governanceQueries: GovernanceReportQueriesService;
+  // PHASE-059 (W-157 — T-05, D-21, dated 2026-12-10): the platform-ops
+  // registers' own reads (the two W-157 contracts' surfaces).
+  platformOpsQueries: PlatformOpsReportQueriesService;
   /** PHASE-053 (W-64 — T-15, dated 2026-12-04) · the accounting-depth
    * query surface — the segment statements machinery (the W-55
    * engine the two segment contracts read VERBATIM, zero parallel
@@ -343,6 +350,10 @@ export function reportingServices(): ReportingServices {
       // — stateless, zero injected dependencies (the 052 workflow pattern
       // verbatim).
       governanceQueries: new GovernanceReportQueriesService(),
+      // PHASE-059 (W-157 — T-05, D-21, dated 2026-12-10): the
+      // platform-ops registers' own reads (stateless, zero injected
+      // dependencies — the registry convention).
+      platformOpsQueries: new PlatformOpsReportQueriesService(),
       // PHASE-053 (W-64 — T-15, dated 2026-12-04): the depth surfaces —
       // the same direct-construction graph the __db__ fixtures build
       // (the forecast service carries the audit; the position + segment

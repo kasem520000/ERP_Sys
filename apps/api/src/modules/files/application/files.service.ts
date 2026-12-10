@@ -3,6 +3,10 @@ import { Inject, Injectable } from "@nestjs/common";
 import { DomainError, generateUuidV7 } from "@erp/domain-core";
 
 import { env } from "../../../config/env";
+// PHASE-059 (W-157 — T-05, D-05): the document-create seam's quota
+// floors (the dependency-lean seam module — never the service class,
+// so this import never cycles).
+import { enforceDocumentUploadQuota } from "../../platform_ops/application/quota-seams";
 
 /**
  * Files application service (PHASE-002 §2.7): S3-compatible storage adapter
@@ -42,6 +46,10 @@ export abstract class FilesStore {
   abstract listPrefix(prefix: string): Promise<string[]>;
   /** PHASE-024 T11: bulk delete (the purge's storage wipe). */
   abstract deleteObjects(keys: string[]): Promise<void>;
+  /** PHASE-059 (W-157 — T-05): the prefix's byte total + object count
+   * (the quota sweep's storage/documents reconciliation — the same
+   * listing the purge walks, with the sizes summed server-side). */
+  abstract listPrefixStats(prefix: string): Promise<{ bytes: number; objects: number }>;
 }
 
 export const FILES_STORE = Symbol("FILES_STORE");
@@ -88,6 +96,12 @@ export class FilesService {
    * Validate the request (size + type + filename), build a tenant-prefixed
    * object key, and issue a short-lived presigned PUT (A11: issuance carries
    * the session tenant; the key embeds it).
+   *
+   * PHASE-059 (W-157 — T-05, D-05): THE DOCUMENT-CREATE SEAM — the quota
+   * floors ride the issuance path (the storage + document-count check
+   * against the last-swept truth BEFORE the presign; the usage sweep
+   * keeps the counters true against the substrate; a BLOCK-policy
+   * ceiling refuses the presign typed QUOTA_EXCEEDED — never silent).
    */
   async issueUploadUrl(tenantId: string, request: UploadRequest): Promise<IssuedUpload> {
     if (!Number.isInteger(request.sizeBytes) || request.sizeBytes <= 0) {
@@ -112,6 +126,10 @@ export class FilesService {
         filename: request.filename,
       });
     }
+    // PHASE-059 (W-157 — T-05, D-05): the quota floors AFTER the request
+    // validation (a malformed request never draws a quota check) and
+    // BEFORE the presign (a refused issuance never mints a URL).
+    await enforceDocumentUploadQuota(tenantId, request.sizeBytes);
     const key = `${tenantId}/${generateUuidV7()}/${safeName}`;
     const uploadUrl = await this.store.presignPut(
       key,
@@ -203,6 +221,23 @@ export class FilesService {
    */
   async listPrefix(prefix: string): Promise<string[]> {
     return this.store.listPrefix(prefix);
+  }
+
+  /**
+   * PHASE-059 (W-157 — T-05, PL-13): the quota sweep's reconciliation
+   * read — the tenant prefix's byte total + object count (A11: the
+   * prefix check mirrors every other tenant-owned read; the sealed
+   * artifacts under the prefix are real storage attributable to the
+   * tenant's data, whoever wrote them — the honest reconciliation).
+   */
+  async prefixStats(
+    tenantId: string,
+    prefix: string,
+  ): Promise<{ bytes: number; objects: number }> {
+    if (!prefix.startsWith(`${tenantId}/`)) {
+      throw new CrossTenantObjectAccessError();
+    }
+    return this.store.listPrefixStats(prefix);
   }
 
   /** PHASE-024 T11: bulk storage delete (the purge's prefix wipe). */

@@ -1105,6 +1105,44 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/platform/exports/:id/download",
     permission: "platform.exports",
   },
+  // PHASE-059 (W-157 — T-05, CR-29/PL-13, dated 2026-12-10; the
+  // 0195-seeded platform.quotas key — matrix §3.35): the quota console's
+  // session-plane family — the tenant's quota detail (the register row +
+  // the utilization bands), the operator's config update (limits/
+  // enabled/policy/threshold — audited; the counters never touched), the
+  // usage sweep run-now (the SAME implementation the scheduled job
+  // rides), and THE EVIDENCE EXPORT (`platform.quota-usage` through the
+  // reporting engine — the operator plane: the admin's own session
+  // permission set + the platformDriven exemption; never blocked by the
+  // tenant's budget, never consuming it) + the backup-history evidence
+  // export on the platform.backups key (the same operator plane).
+  // platform_admin ONLY (the 0060 law).
+  // ROUTE_PERMISSIONS 1,572 → 1,577.
+  {
+    method: "GET",
+    path: "/api/v1/platform/quotas/:tenantId",
+    permission: "platform.quotas",
+  },
+  {
+    method: "PATCH",
+    path: "/api/v1/platform/quotas/:tenantId",
+    permission: "platform.quotas",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/platform/quotas/sweep",
+    permission: "platform.quotas",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/platform/quotas/:tenantId/export",
+    permission: "platform.quotas",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/platform/backups/:tenantId/export",
+    permission: "platform.backups",
+  },
   // -- PHASE-004: tenancy tenant-plane routes (matrix §3.9) ---------------
   {
     method: "GET",

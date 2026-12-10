@@ -220,7 +220,7 @@ afterAll(async () => {
 
 describe("the two report contracts (registry 141 → 143 — D-16)", () => {
   it("the registry carries the 150 contracts; the two platform rows validate + render", async () => {
-    expect(REPORT_CONTRACTS).toHaveLength(150); // PHASE-058 (W-148 — T-15, D-22, dated 2026-12-09): 148 → 150 (+2 governance: dsr-register, fraud-case-summary); // PHASE-057 (W-128 — T-13, D-15, dated 2026-12-08): 146 → 148 (+2 analytics: schedule-deliveries, kpi-snapshot-history)
+    expect(REPORT_CONTRACTS).toHaveLength(152); // PHASE-059 (W-157 — T-05, D-21, dated 2026-12-10): 150 → 152 (+2 platform-ops: quota-usage, backup-history) — this reader's copy lagged one wave behind, the W-134 mirror class, caught by this wave's folder run, fixed at the claim site; // PHASE-058 (W-148 — T-15, D-22, dated 2026-12-09): 148 → 150 (+2 governance: dsr-register, fraud-case-summary); // PHASE-057 (W-128 — T-13, D-15, dated 2026-12-08): 146 → 148 (+2 analytics: schedule-deliveries, kpi-snapshot-history)
     const usage = await withTenant(TENANT_V, () =>
       newRunService().run({
         reportKey: "platform.api-usage",

@@ -2,13 +2,17 @@ import { Inject, Module, type OnModuleInit } from "@nestjs/common";
 
 import { AuditModule } from "../audit/audit.module";
 import { FilesModule } from "../files/files.module";
+import { ReportingModule } from "../reporting/reporting.module";
 import { BackupService } from "./application/backup-service";
 import { ExportService } from "./application/export-service";
+import { QuotaService } from "./application/quota-service";
 import { registerAutoDrillSweepJob } from "./infrastructure/auto-drill.job";
 import { registerBackupRunJob } from "./infrastructure/backup.job";
 import { registerExportRunJob } from "./infrastructure/export.job";
+import { registerQuotaSweepJob } from "./infrastructure/quota-sweep.job";
 import { PlatformBackupController } from "./presentation/backup.controller";
 import { PlatformExportController } from "./presentation/export.controller";
+import { PlatformQuotaController } from "./presentation/quota.controller";
 
 /**
  * PHASE-059 (W-154 — T-02, CR-29/H-19, dated 2026-12-09): THE PLATFORM
@@ -45,7 +49,7 @@ import { PlatformExportController } from "./presentation/export.controller";
  * paths only INSERT into FRESH targets; the red line §6.3).
  */
 @Module({
-  imports: [AuditModule, FilesModule],
+  imports: [AuditModule, FilesModule, ReportingModule],
   controllers: [
     // PHASE-059 (W-154 — T-02): the backup console's session-plane
     // family on the 0195-seeded platform.backups key (matrix §3.35;
@@ -57,6 +61,11 @@ import { PlatformExportController } from "./presentation/export.controller";
     // platform_admin only; ROUTE_PERMISSIONS 1,567 → 1,572 in the same
     // increment — the portability register + the presigned download).
     PlatformExportController,
+    // PHASE-059 (W-157 — T-05): the quota console's session-plane family
+    // on the 0195-seeded platform.quotas key (+ the backup-history
+    // export on platform.backups) — matrix §3.35; platform_admin only;
+    // ROUTE_PERMISSIONS 1,572 → 1,577 in the same increment.
+    PlatformQuotaController,
   ],
   providers: [
     // PHASE-059 (W-154 — T-02, D-02): the backup/restore service — the
@@ -70,13 +79,20 @@ import { PlatformExportController } from "./presentation/export.controller";
     // the reconstruction path (ledger-free by design, the red line
     // §6.3).
     ExportService,
+    // PHASE-059 (W-157 — T-05, D-05): the quota engine — the enforcement
+    // seams (the 055 limiter + the report-run + the upload-issuance
+    // paths) + the usage sweep (the storage/documents reconciliation
+    // from the files substrate's own truth) + the console acts + the
+    // warning ladder (the `platform` category's quota bands).
+    QuotaService,
   ],
-  exports: [BackupService, ExportService],
+  exports: [BackupService, ExportService, QuotaService],
 })
 export class PlatformOpsModule implements OnModuleInit {
   constructor(
     @Inject(BackupService) private readonly backups: BackupService,
     @Inject(ExportService) private readonly exports: ExportService,
+    @Inject(QuotaService) private readonly quotas: QuotaService,
   ) {}
 
   async onModuleInit(): Promise<void> {
@@ -94,5 +110,10 @@ export class PlatformOpsModule implements OnModuleInit {
     // degraded-boot discipline verbatim; the alerting rides the drill's
     // own outcome under the 'platform' category — migration 0196).
     await registerAutoDrillSweepJob(this.backups).catch(() => undefined);
+    // PHASE-059 (W-157 — T-05, D-05): the quota usage sweep — the daily
+    // scheduled reconciliation (the storage/documents axes recomputed
+    // from the files substrate + the monthly window reset + the warning
+    // ladder; the same degraded-boot discipline verbatim).
+    await registerQuotaSweepJob(this.quotas).catch(() => undefined);
   }
 }

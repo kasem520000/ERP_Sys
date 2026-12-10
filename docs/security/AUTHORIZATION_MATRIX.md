@@ -1554,6 +1554,25 @@ their own aggregate; NO permission key, NO platform leak).
 > hold NONE of them (the 0060 law re-proven by the identity-flows checklist at the
 > wave's gates).
 
+> **[Dated 2026-12-10 (PHASE-059 W-157 — T-05, the quota engine wave):
+> ROUTE_PERMISSIONS 1,572 → 1,577 — the THIRD platform.* family binds its key + the
+> backup register gains its evidence export.]** The `/api/v1/platform/quotas` console
+> family lands on the 0195-seeded `platform.quotas` key (four session-plane routes: the
+> tenant's quota detail (the register row + the utilization bands) · the operator's
+> config update (limits/enabled/policy/threshold — audited on the platform ledger; the
+> counters NEVER touched) · the usage sweep run-now (the SAME implementation the
+> scheduled `platform.quota-sweep` job rides — the F-7 law) · THE EVIDENCE EXPORT
+> (`platform.quota-usage` through the reporting engine — the operator plane: the
+> admin's own session permission set + the platformDriven exemption, never blocked by
+> the tenant's budget, never consuming it)) + ONE backup-register route
+> (`/api/v1/platform/backups/:tenantId/export` — `platform.backups`;
+> `platform.backup-history`, the same operator plane). The report-run quota seam rides
+> RunService.run (the tenant-session run REQUESTS bump + enforce; the platformDriven
+> runs exempt); the API-call seam rides the W-85 limiter; the document seam rides the
+> files upload-issuance path. The same platform-plane laws carry verbatim; the catalog
+> stays 441 = 441 (zero new keys — the §12 module-register reuse) and the grant count
+> stays 20.
+
 > **[Dated 2026-12-09 (PHASE-059 W-155 — T-03, the export bundle wave):
 > ROUTE_PERMISSIONS 1,567 → 1,572 — the SECOND platform.* family binds its key.]** The
 > `/api/v1/platform/exports` console family lands on the 0195-seeded `platform.exports`

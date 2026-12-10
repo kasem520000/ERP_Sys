@@ -278,6 +278,14 @@ import { analyticsScheduleDeliveriesContract } from "./analytics/schedule-delive
 import { analyticsKpiSnapshotHistoryContract } from "./analytics/kpi-snapshot-history.contract";
 import { governanceDsrRegisterContract } from "./governance/dsr-register.contract";
 import { governanceFraudCaseSummaryContract } from "./governance/fraud-case-summary.contract";
+// PHASE-059 (W-157 — T-05, D-21, dated 2026-12-10): the platform-ops pair
+// (REPORT_CATALOG's PHASE-059 rows; registry 150 → 152 — ALL PIN SITES
+// TOGETHER, the W-148 pattern): the quota register's own row with the
+// utilization bands folded in SQL + the backup + recorded-drill register
+// with the drift record — the registers' own reads, zero parallel
+// computation.
+import { platformBackupHistoryContract } from "./platform_ops/backup-history.contract";
+import { platformQuotaUsageContract } from "./platform_ops/quota-usage.contract";
 
 export const REPORT_CONTRACTS: readonly ReportContract[] = Object.freeze([
   // §1 financial statements
@@ -565,6 +573,14 @@ export const REPORT_CONTRACTS: readonly ReportContract[] = Object.freeze([
   // zero parallel computation (the evidence payloads never selected).
   governanceDsrRegisterContract,
   governanceFraudCaseSummaryContract,
+  // PHASE-059 (W-157 — T-05, D-21, dated 2026-12-10): the platform-ops pair
+  // (REPORT_CATALOG's PHASE-059 rows; registry 150 → 152 — ALL PIN SITES
+  // TOGETHER, the W-148 pattern): the registers' own reads, zero parallel
+  // computation (the quota register's own row with the utilization bands
+  // folded in SQL · the backup + recorded-drill register with the drift
+  // record + the SQL-extracted restore/verify timings).
+  platformQuotaUsageContract,
+  platformBackupHistoryContract,
   // PHASE-053 (W-64 — T-15, dated 2026-12-04): the accounting-depth +
   // treasury-depth sets (REPORT_CATALOG's PHASE-053 rows; registry
   // 128 → 136 — ALL PIN SITES TOGETHER, the D-15 pattern): every figure

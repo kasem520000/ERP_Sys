@@ -3,6 +3,9 @@ import type { Request } from "express";
 import { withTenant } from "../../../infra/db/tenant-context";
 import { readEffectiveSetting } from "../../../infra/settings/setting-reader";
 import { parseSettingValue } from "../../configuration/domain/settings-schema";
+// PHASE-059 (W-157 — T-05, D-05): the platform API key plane's quota
+// seam (the monthly API-call axis — the dependency-lean seam module).
+import { enforceApiCallQuota } from "../../platform_ops/application/quota-seams";
 import type { ResolvedApiKey } from "../infrastructure/api-key.store";
 import * as store from "../infrastructure/api-key.store";
 import { ApiKeyIpNotAllowedError, ApiKeyRateLimitedError } from "../domain/api-platform-errors";
@@ -169,4 +172,12 @@ export async function enforceKeyFloors(
       retryAfterSecondsOf(decision.hourStart, HOUR_SECONDS, decision.now),
     );
   }
+  // PHASE-059 (W-157 — T-05, D-05): THE QUOTA SEAM — the monthly
+  // API-call axis (the platform key plane's own budget, separate from
+  // the sliding windows above): the bump + the ceiling ride their own
+  // short tenant UoW (the refused calls bump too — the W-85 law carried
+  // by the seam module); a BLOCK-policy ceiling refuses the call typed
+  // QUOTA_EXCEEDED (429 at the filter) with the window-reset semantics;
+  // the WARN policy passes + the band records its deduped warning.
+  await enforceApiCallQuota(resolved.tenantId);
 }

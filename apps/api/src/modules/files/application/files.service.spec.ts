@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import {
   ALLOWED_CONTENT_TYPES,
@@ -7,6 +7,26 @@ import {
   FilesStore,
   UploadRejectedError,
 } from "./files.service";
+
+// PHASE-059 (W-157 — T-05, dated 2026-12-10) — THE SEAM NEUTRALIZED IN
+// THE PURE UNIT PLANE (the battery's own catch, fixed in this same
+// increment): the upload-issuance path now carries the quota floors
+// (enforceDocumentUploadQuota — a real tenant UoW over the quota
+// register), and this spec is the PHASE-002 PURE UNIT spec (the
+// FakeStore plane, no DB — the key shape, the prefix law A11, the
+// validation ceilings). The seam's own proof lives in the wave's DB
+// spec (quota-engine.db.spec Q3 — the storage/documents ceilings
+// refuse the presign typed against the real register); here the seam
+// is neutralized so the unit plane tests the FILES logic alone —
+// never a hidden DB dependency in a unit spec, never the files logic
+// unprovable because another module's floor needs a database.
+vi.mock("../../platform_ops/application/quota-seams", () => ({
+  enforceDocumentUploadQuota: vi.fn().mockResolvedValue(undefined),
+  enforceApiCallQuota: vi.fn().mockResolvedValue(undefined),
+  enforceReportRunQuota: vi.fn().mockResolvedValue(undefined),
+  evaluateWarningsForRow: vi.fn().mockResolvedValue(undefined),
+  QUOTA_CRITICAL_BAND_PCT: 90,
+}));
 
 /** Deterministic fake store: returns the key inside the "signed" URL. */
 class FakeStore extends FilesStore {
@@ -27,6 +47,10 @@ class FakeStore extends FilesStore {
   }
   deleteObjects(): Promise<void> {
     return Promise.resolve();
+  }
+  // PHASE-059 (W-157 — T-05): the quota sweep's reconciliation read.
+  listPrefixStats(): Promise<{ bytes: number; objects: number }> {
+    return Promise.resolve({ bytes: 0, objects: 0 });
   }
 }
 

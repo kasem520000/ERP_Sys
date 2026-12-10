@@ -120,4 +120,32 @@ async deleteObjects(keys: string[]): Promise<void> {
   }
   log.warn({ action: "delete-objects", count: keys.length }, "storage objects deleted (purge)");
 }
+
+/** PHASE-059 (W-157 — T-05): the prefix's byte total + object count
+ * (the quota sweep's reconciliation) — the same paginated listing the
+ * purge walks, with the sizes summed server-side (integer arithmetic
+ * only — the bytes are the wire's own count). */
+async listPrefixStats(prefix: string): Promise<{ bytes: number; objects: number }> {
+  const client = this.client();
+  let bytes = 0;
+  let objects = 0;
+  let token: string | undefined;
+  do {
+    const result = await client.send(
+      new ListObjectsV2Command({
+        Bucket: env.S3_BUCKET,
+        Prefix: prefix,
+        ContinuationToken: token,
+      }),
+    );
+    for (const object of result.Contents ?? []) {
+      if (object.Key !== undefined) {
+        objects += 1;
+        bytes += object.Size ?? 0;
+      }
+    }
+    token = result.IsTruncated ? result.NextContinuationToken : undefined;
+  } while (token !== undefined);
+  return { bytes, objects };
+}
 }

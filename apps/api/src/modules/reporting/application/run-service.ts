@@ -14,6 +14,9 @@ import {
   ForbiddenAtRunError,
 } from "../domain/reporting-errors";
 import { assertContractPermission } from "./scope";
+// PHASE-059 (W-157 — T-05, D-05): the report-run seam's quota floors
+// (the dependency-lean seam module — never the service class).
+import { enforceReportRunQuota } from "../../platform_ops/application/quota-seams";
 import { onLedgerEvent } from "../../accounting/application/ledger-events";
 import { processMetrics } from "../../../infra/observability/metrics";
 import * as store from "../infrastructure/reporting.store";
@@ -107,6 +110,16 @@ export class RunService {
   async run(request: RunRequest): Promise<RunOutcome> {
     const contract = this.contract(request.reportKey);
     assertContractPermission(contract, request.ctx);
+
+    // PHASE-059 (W-157 — T-05, D-05): THE REPORT-RUN SEAM — the monthly
+    // report-run axis (every tenant-session run REQUEST bumps + enforces;
+    // the platform console's own evidence exports ride the operator
+    // exemption — `platformDriven` never consumes the tenant's budget
+    // and is never blocked by it: the quota is the TENANT's own usage
+    // axis, the operator's acts are not tenant usage).
+    await enforceReportRunQuota(request.ctx.tenantId, {
+      platformDriven: request.ctx.platformDriven === true,
+    });
 
     const parsed = contract.parameters.safeParse(request.params);
     if (!parsed.success) {

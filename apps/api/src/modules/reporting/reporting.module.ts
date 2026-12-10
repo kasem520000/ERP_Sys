@@ -273,6 +273,14 @@ const KNOWN_PERMISSION_KEYS: ReadonlySet<string> = new Set([
   // summary on governance.fraud).
   "governance.dsr",
   "governance.fraud",
+  // PHASE-059 (W-157 — T-05, D-21, dated 2026-12-10): the platform-ops
+  // report keys (the same §12 module-register convention — the two
+  // contracts ride the 0195-seeded platform.* keys the consoles + the
+  // evidence exports ride: the quota usage evidence on
+  // platform.quotas, the backup + drill history on platform.backups;
+  // the 0060 law: platform_admin ONLY, never tenant-assignable).
+  "platform.quotas",
+  "platform.backups",
 ]);
 
 @Module({

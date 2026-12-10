@@ -246,7 +246,7 @@ describe("api key lifecycle (T-03 — INV-040's first proof arms)", () => {
     // at W-133 — flipped in the same increment, the W-113/W-129
     // catch's own class, this time pre-empted AT the foundation wave
     // (the pin sites travel with the seed, the 0152 lesson).
-    expect(matrix.length).toBe(431);
+    expect(matrix.length).toBe(441); // [dated 2026-12-10 — PHASE-059 W-157: the 0195 grants block landed the TEN platform.* keys 431 → 441 at W-153 — THIS reader's copy lagged three waves behind (the W-134 mirror class), caught by this wave's folder run, fixed at the claim site with the dated note.]
     expect(matrix).toContain("api.keys.manage");
     expect(matrix).not.toContain("not.a.real.scope");
     expect(matrix).not.toContain("platform.api.keys.manage"); // the 0060 law — renamed away

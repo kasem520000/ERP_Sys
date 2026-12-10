@@ -62,7 +62,8 @@ export type DataSourceModule =
   | "api_platform" // PHASE-055 (W-93 — D-16, dated 2026-12-06): the api-platform module's own ledger reads (the W-85 usage counters' windows · the W-88 delivery ledger's outcome register) read verbatim by the two platform contracts
   | "payments_integrations" // PHASE-056 (W-111 — D-16, dated 2026-12-07): the payments + integrations registers' own reads (the W-100 link register · the W-105 staging register · the W-108 carrier register — the credential columns never selected) read verbatim by the three W-111 contracts
   | "analytics" // PHASE-057 (W-128 — T-13, D-15, dated 2026-12-08): the analytics module's own registers (report_schedules × report_runs.delivery · kpi_definitions × kpi_snapshots) read verbatim by the two W-128 contracts — the DATA-SLOT law, zero parallel computation
-  | "governance"; // PHASE-058 (W-148 — T-15, D-22, dated 2026-12-09): the governance module's own registers (data_subject_requests — the SLA aging band folded at the DB's own clock · fraud_cases × fraud_rules — the rule briefs joined from the rules register's own labels; the evidence payloads never selected) read verbatim by the two W-148 contracts — the DATA-SLOT law, zero parallel computation
+  | "governance" // PHASE-058 (W-148 — T-15, D-22, dated 2026-12-09): the governance module's own registers (data_subject_requests — the SLA aging band folded at the DB's own clock · fraud_cases × fraud_rules — the rule briefs joined from the rules register's own labels; the evidence payloads never selected) read verbatim by the two W-148 contracts — the DATA-SLOT law, zero parallel computation
+  | "platform_ops"; // PHASE-059 (W-157 — T-05, dated 2026-12-10): the platform-ops module's own registers (tenant_quotas — the utilization bands folded in SQL at the DB's own clock · tenant_backup_jobs — the recorded-drill evidence: the drift record + the SQL-extracted restore/verify timings) read verbatim by the two W-157 contracts — the DATA-SLOT law, zero parallel computation
 
 export interface DataSourceDecl {
   readonly module: DataSourceModule;
@@ -302,6 +303,16 @@ export interface RunContext {
   readonly baseCurrency: string;
   readonly permissions: ReadonlySet<string>;
   readonly correlationId?: string;
+  /**
+   * PHASE-059 (W-157 — T-05, D-05): the platform console's own evidence
+   * export marker — true when the run is the OPERATOR's act (the
+   * platform.*-keyed reports driven through the console's export route):
+   * the report-run quota seam exempts platform-driven runs (the operator
+   * plane is never blocked by the tenant's budget and never consumes
+   * it — the quota is the TENANT's own usage axis). Never set by the
+   * session-plane reporting controller.
+   */
+  readonly platformDriven?: boolean;
 }
 
 /** Result content produced by a contract's run() (envelope minus chrome). */
