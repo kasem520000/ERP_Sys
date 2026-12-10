@@ -7884,13 +7884,20 @@ describe("PHASE-059 platform-variant trust tables (the documented platform-scope
     const su = await superuserClient();
     // The platform-scope seeds: the five trust tables' probe rows (the
     // 59000011+ id block — never the tenant fixtures' block).
+    // [Dated 2026-12-09 (PHASE-059 W-154 — the honest catch): the probe
+    // ticket_nos moved OUT of the explain-budgets corpus range
+    // (TCK-2026-000001..002000 — ops-explain-budgets' 2000-row fleet): the
+    // W-153-era 000901/000902 values sat INSIDE that corpus and collided
+    // when the two specs shared one suite run (each was green standalone —
+    // the combined W-154 regression run exposed the overlap; 009901/009902
+    // are disjoint from every other fixed ticket_no in the tree).]
     await su.query(
       `INSERT INTO support_tickets
          (id, ticket_no, requester_email, requester_name, subject)
        VALUES
-         ('59000011-0000-4000-8000-000000000009', 'TCK-2026-000901',
+         ('59000011-0000-4000-8000-000000000009', 'TCK-2026-009901',
           'ops@iso.test', 'Platform Probe', 'The platform-scope probe ticket'),
-         ('59000011-0000-4000-8000-00000000000A', 'TCK-2026-000902',
+         ('59000011-0000-4000-8000-00000000000A', 'TCK-2026-009902',
           'ops-a@iso.test', 'Tenant-Linked Probe', 'The tenant-context probe')
        ON CONFLICT (id) DO NOTHING`,
     );
@@ -7930,11 +7937,11 @@ describe("PHASE-059 platform-variant trust tables (the documented platform-scope
          (id, incident_no, component_id, severity, status, title, started_at,
           resolved_at, show_publicly)
        VALUES
-         ('59000014-0000-4000-8000-000000000009', 'INC-2026-000901',
+         ('59000014-0000-4000-8000-000000000009', 'INC-2026-005001',
           '59000013-0000-4000-8000-000000000009', 'MINOR', 'RESOLVED',
           'The resolved probe incident', '2026-12-01T00:00:00Z',
           '2026-12-03T00:00:00Z', true),
-         ('59000014-0000-4000-8000-00000000000A', 'INC-2026-000902',
+         ('59000014-0000-4000-8000-00000000000A', 'INC-2026-005002',
           '59000013-0000-4000-8000-00000000000A', 'MINOR', 'INVESTIGATING',
           'The dark probe incident', '2026-12-02T00:00:00Z', NULL, false)
        ON CONFLICT (id) DO NOTHING`,

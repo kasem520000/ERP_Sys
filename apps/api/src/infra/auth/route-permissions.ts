@@ -1030,6 +1030,44 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/governance/contracts/:id/status",
     permission: "governance.contracts",
   },
+  // PHASE-059 (W-154 — T-02, CR-29/H-19, dated 2026-12-09; the
+  // 0195-seeded platform.backups key — matrix §3.35): the per-tenant
+  // backup/restore console's session-plane family — the snapshot job
+  // create (full or entity-scoped over the documented catalog), the
+  // tenant's job register board, the job detail (the recorded timings
+  // + the drift evidence), the QUEUED cancel act, and THE RECORDED
+  // DRILL LAUNCH (provisions the disposable sandbox drill tenant,
+  // restores the artifact, re-exports the target, reconciles row/sum
+  // parity — H-19 closes on the recorded evidence, never a
+  // configuration claim). platform_admin ONLY (the 0060 law — the key
+  // is never tenant-assignable); the rows are reached through the
+  // per-operation tenant scoping, never a blanket GUC.
+  // ROUTE_PERMISSIONS 1,562 → 1,567.
+  {
+    method: "POST",
+    path: "/api/v1/platform/backups",
+    permission: "platform.backups",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/platform/backups",
+    permission: "platform.backups",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/platform/backups/:id",
+    permission: "platform.backups",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/platform/backups/:id/cancel",
+    permission: "platform.backups",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/platform/backups/:id/drill",
+    permission: "platform.backups",
+  },
   // -- PHASE-004: tenancy tenant-plane routes (matrix §3.9) ---------------
   {
     method: "GET",

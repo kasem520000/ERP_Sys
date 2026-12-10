@@ -121,6 +121,14 @@ const SEED_PATHS = [
   // W-134 unit gate re-run (the CLI was green 431 = 431 while this spec
   // still read the 416-era union); fixed in the same increment.
   join(process.cwd(), "migrations", "0187_identity_governance_grants.sql"),
+  // PHASE-059 (CR-29, W-153 — the foundation wave, 2026-12-09): 0195 §1
+  // seeds the TEN platform-operations keys and joins both lists together
+  // (matrix §3.35, 431 → 441) — the SAME-increment copy extension (the
+  // W-134 mirror class, caught by the W-154 unit gate re-run: the CLI
+  // was green 441 = 441 at W-153 while this spec's copy still read the
+  // 431-era union; fixed in the same increment as the first platform.*
+  // route family that binds the keys).
+  join(process.cwd(), "migrations", "0195_platform_ops_grants.sql"),
 ] as const;
 
 const matrixMarkdown = readFileSync(MATRIX_PATH, "utf8");

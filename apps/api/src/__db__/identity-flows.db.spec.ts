@@ -261,7 +261,18 @@ describe("seeds (acceptance 9)", () => {
     // the v3.1/CR-46 trio (authority · resolutions · contracts); the
     // drift CLI agrees: matrix 431 = seed 431 — the 0187 fifteen
     // landed 416 → 431, the same both-sides law).
-    expect(result.rows[0]?.n).toBe(431);
+    // + 10 PHASE-059 W-153 keys (0195 seed §1, matrix §3.35 — the
+    // platform operations & trust plane: backups · exports · quotas ·
+    // jobs · support · status · kb · finops · archival · sandboxes);
+    // the drift CLI agrees: matrix 441 = seed 441 — the 0195 ten
+    // landed 431 → 441, the same both-sides law. [Dated 2026-12-09
+    // (W-154, the honest catch): W-153 extended the platform-KEY pin
+    // (the 10 → 20 grant count below) and the CLI's own seed list but
+    // missed THIS catalog-count pin — caught by the W-154 regression
+    // re-run (the W-134 pin-site class, verbatim); fixed in the same
+    // increment as the first platform.* route family that binds the
+    // keys.]
+    expect(result.rows[0]?.n).toBe(441);
   });
 
   it("nine system templates with template grants; owner carries identity keys", async () => {

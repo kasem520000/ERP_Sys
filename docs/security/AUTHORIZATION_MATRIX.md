@@ -1540,6 +1540,20 @@ their own aggregate; NO permission key, NO platform leak).
 > The identity-flows platform-key pin extends in the same increment (the platform_admin
 > template's grant count 10 → 20, the 0060 law's own proof site).
 
+> **[Dated 2026-12-09 (PHASE-059 W-154 — T-02, the backup/restore service wave):
+> ROUTE_PERMISSIONS 1,562 → 1,567 — the FIRST platform.* family binds its key.]** The
+> `/api/v1/platform/backups` console family lands on the 0195-seeded `platform.backups`
+> key (five session-plane routes: the snapshot job create · the tenant's register board ·
+> the job detail · the QUEUED cancel act · the recorded-drill launch — H-19 closes on the
+> recorded evidence). Platform-scoped: the FeatureEntitlementsGuard skips platform routes
+> by its own law (the platform plane is permission-gated, not feature-gated); every row
+> read rides the per-operation tenant scoping (`withTenantOnTx` on the platform UoW —
+> the §3.10 precedent, never a blanket GUC); every console act audited on the platform
+> ledger. The catalog stays 441 = 441 (no new keys); the platform_admin grant count stays
+> 20 (the keys landed at W-153); the tenant-facing owner/viewer/accountant templates
+> hold NONE of them (the 0060 law re-proven by the identity-flows checklist at the
+> wave's gates).
+
 ## 4. Segregation of duties & approval limits
 
 1. **Creator ≠ approver** for every approval-separated action, unless the tenant enables

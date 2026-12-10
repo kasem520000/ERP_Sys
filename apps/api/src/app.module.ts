@@ -78,6 +78,7 @@ import { AnalyticsModule } from "./modules/analytics/analytics.module";
 import { PosModule } from "./modules/pos/pos.module";
 import { SyncModule } from "./modules/sync/sync.module";
 import { GovernanceModule } from "./modules/governance/governance.module";
+import { PlatformOpsModule } from "./modules/platform_ops/platform_ops.module";
 import { AuditEventsController } from "./modules/audit/presentation/audit-events.controller";
 import { FeatureEntitlementsGuard } from "./infra/auth/feature-entitlements.guard";
 import { UsageLimitGuard } from "./infra/auth/usage-limit.guard";
@@ -140,6 +141,12 @@ import { UsageLimitGuard } from "./infra/auth/usage-limit.guard";
     // PHASE-058 (W-140 — T-08): the governance module — the DSR register
     // first (the GDPR/CCPA privacy plane); the later 058 waves join it.
     GovernanceModule,
+    // PHASE-059 (W-154 — T-02): the platform operations module — the
+    // per-tenant backup/restore plane over the W-153 foundation (the
+    // documented snapshot catalog + the recorded drill with the
+    // end-to-end timings — H-19's honest closure); the later 059
+    // service waves join it.
+    PlatformOpsModule,
   ],
   controllers: [HealthController, AuditEventsController],
   providers: [
