@@ -1,0 +1,13 @@
+=== permissions drift (check:permissions-drift) ===
+[permissions-drift] OK — matrix 442 keys, seed 442 keys
+
+=== i18n parity (check:i18n-parity) ===
+== i18n key parity: ar=9865 keys, en=9865 keys ==
+ar/en catalogs at 100% key parity; no empty values.
+
+=== docs:validate ===
+
+35/35 checks passed.
+
+=== id ledger (check:id-ledger) ===
+[check-id-ledger] implemented: G 74 · INV 42 · BR 108 | reservations: 8 phases, 8 ids | phase docs scanned: 68 (95 claim ids, 2517 reference ids)

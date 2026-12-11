@@ -140,6 +140,18 @@ nonce'd), `object-src 'none'`, SRI on any third-party asset, and CSP report-only
 in staging. Bidi/Arabic content tests include RTL spoofing payloads
 ([THREAT_MODEL.md](THREAT_MODEL.md) S-03).
 
+PHASE-059 (W-168 — T-16, D-19) extends the asserted set per the completion recorded in
+[../operations/EDGE_SECURITY.md](../operations/EDGE_SECURITY.md) §1: the preload-ready
+HSTS value (`max-age=63072000; includeSubDomains; preload`) on every origin, the
+cross-origin trio on the API + BFF JSON planes (`COOP: same-origin`,
+`COEP: require-corp`, `CORP: same-origin`), the document-plane pair (`COOP: same-origin`
++ `CORP: same-origin`; the COEP decision recorded — deliberately not shipped on the
+document plane), and the per-tenant session-plane IP allowlist's exact-match law
+(T-16's middleware: empty = allow-all, never CIDR, clear `TENANT_IP_NOT_ALLOWED` 403s —
+the DB-level proof arms in
+`apps/api/src/__db__/platform-ops/tenant-ip-allowlist.db.spec.ts`, the unit pins in
+`apps/api/src/infra/http/tenant-ip-allowlist.spec.ts`).
+
 ## 9. Report / export leakage tests (PHASE-013)
 
 | # | Scenario | Expected |

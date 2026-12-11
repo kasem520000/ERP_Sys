@@ -1257,6 +1257,20 @@ export const MIGRATIONS: readonly string[] = [
   // 198 → 199; catalog 447 (a COLUMN on an existing 0193 table +
   // functions — NO new table); the Drizzle mirror gains the column.
   "0199_support_kb_public_resolution",
+  // PHASE-059 (W-168 — T-16, D-19; the wave's own dated slot — the
+  // edge-security wave's foundation slot): THE TENANT SESSION-PLANE IP
+  // ALLOWLIST REGISTER — the 055 api_ip_allowlists exact-match
+  // precedent EXTENDED to the tenant session plane per D-19's letter
+  // ("the optional tenant-level allowlist enforced at the API
+  // boundary, empty = allow-all, never CIDR, clear 403 errors") + THE
+  // ONE permission key (tenancy.ip_allowlist.manage — the 0158
+  // integration-admin class: the owner template only; the allowlist is
+  // the lockout plane, hence its own key, never folded into
+  // tenancy.settings.manage). The chain 199 → 200; catalog 447 → 448
+  // (ONE table); the permissions drift 441 → 442 (the +1 key —
+  // zero-drift, both sides together); the Drizzle mirror gains the
+  // table.
+  "0200_tenant_ip_allowlists",
 ];
 
 /**

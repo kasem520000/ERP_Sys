@@ -740,8 +740,16 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // function, the published-only KB list + the by-slug article with
     // the review-ladder floor; the catalog 447 UNCHANGED — a column on
     // an existing 0193 table, never a new table; the chain
-    // 198 -> 199).]
-    expect(files.at(-1)?.tag).toBe("0199_support_kb_public_resolution");
+    // 198 -> 199). PHASE-059 (W-168 — T-16, dated 2026-12-11): 0200 the
+    // tenant session-plane IP allowlist register (the 055 api_ip_
+    // allowlists exact-match precedent EXTENDED to the whole tenant
+    // session plane per D-19 — the optional tenant-level allowlist
+    // enforced at the API boundary: empty = allow-all, never CIDR, clear
+    // 403s; + the ONE tenancy.ip_allowlist.manage key — the 0158
+    // integration-admin class, the owner template only; the catalog
+    // 447 -> 448, the permissions drift 441 -> 442, the chain
+    // 199 -> 200).]
+    expect(files.at(-1)?.tag).toBe("0200_tenant_ip_allowlists");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {

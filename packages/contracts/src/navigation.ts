@@ -1960,6 +1960,28 @@ export const NAV_ITEMS: readonly NavItem[] = [
     archetype: "settings",
     order: 135,
   },
+  // PHASE-059 (W-168 — T-16, D-19, dated 2026-12-11): the tenant
+  // session-plane IP allowlist's settings row — the owner's own
+  // security surface over the 0200 register (the exact-match law:
+  // empty = allow-all, never CIDR; the whole-list PUT replacement with
+  // the before/after pair audited). The permission is the 0200-seeded
+  // matrix row (tenancy.ip_allowlist.manage — the 0158 integration-
+  // admin class: owner only; the allowlist is the lockout plane,
+  // hence its own key, never folded into tenancy.settings.manage).
+  // Deliberately NO featureKey (the D-19 letter gates the plane on the
+  // tenant's OWN choice — the register stays empty until the owner
+  // opts in; a flag would hide the surface without disabling the law).
+  {
+    id: "settings.ip_allowlist",
+    parentGroup: "settings",
+    label: { ar: "قائمة عناوين IP للجلسات", en: "Session IP allowlist" },
+    icon: "shield",
+    route: "/settings/ip-allowlist",
+    permission: "tenancy.ip_allowlist.manage",
+    branchScoped: false,
+    archetype: "settings",
+    order: 136,
+  },
   // reports group — PHASE-013 (T-WEB): the report workspace (archetype §7)
   // over the report-contract registry — the catalog, run/poll surface, saved
   // parameter views (client-side), exports and print preview. The workspace

@@ -1,0 +1,23 @@
+PHASE-059 (W-168 — T-16, D-19) — the review-time OA-06 EXPLAIN evidence
+(the tenant session-plane IP allowlist register's hot path — the
+middleware's ONE-per-request tenant read):
+
+  probe: EXPLAIN (FORMAT JSON)
+         SELECT ip_address FROM tenant_ip_allowlists WHERE tenant_id = $1
+
+  FLEET SHAPE (the loaded multi-tenant world — 100 tenants x 50 rows
+  = 5,000 register rows, ANALYZE'd; the way a real register distributes):
+    node type:  Index Scan
+    index:      ix_tenant_ip_allowlists_tenant
+    total cost (measured): 9.16
+    budget:     1,500 (the standing OA-06 budget) — two orders of
+                magnitude of headroom.
+
+  THE DISCLOSED CATCH (the wave's own honest catch, self-caught and
+  fixed in the same increment — the 050 world-building precedent's own
+  class): the FIRST probe draft seeded ONE tenant with ALL 5,000 rows —
+  a whole-table predicate world where the planner CORRECTLY chose the
+  seq scan (measured cost 128.5 — still under the 1,500 budget by an
+  order of magnitude). The loaded-fleet corpus is the honest world the
+  hot path actually rides; the spec's E6 arm now seeds that shape and
+  asserts the index + the budget (GREEN 6/6).

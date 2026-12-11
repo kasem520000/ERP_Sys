@@ -129,6 +129,12 @@ const SEED_PATHS = [
   // 431-era union; fixed in the same increment as the first platform.*
   // route family that binds the keys).
   join(process.cwd(), "migrations", "0195_platform_ops_grants.sql"),
+  // PHASE-059 (W-168 — T-16, D-19, 2026-12-11): 0200 seeds the ONE
+  // tenant-plane edge-security key (matrix §3.9, 441 → 442) — the
+  // SAME-increment copy extension (the W-134 mirror class carried by
+  // construction: the CLI's copy and this spec's copy extend in the
+  // same change, never a re-learned lesson).
+  join(process.cwd(), "migrations", "0200_tenant_ip_allowlists.sql"),
 ] as const;
 
 const matrixMarkdown = readFileSync(MATRIX_PATH, "utf8");

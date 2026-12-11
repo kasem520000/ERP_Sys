@@ -8,6 +8,9 @@ import { RequestIdMiddleware } from "./infra/observability/request-id.middleware
 import { SessionMiddleware } from "./infra/auth/session.middleware";
 import { SecurityHeadersMiddleware } from "./infra/http/security-headers.middleware";
 import { TenantRateLimitMiddleware } from "./infra/http/tenant-rate-limit.middleware";
+// PHASE-059 (W-168 — T-16, D-19): the tenant session-plane IP allowlist
+// gate (the 055 exact-match precedent extended to the session plane).
+import { TenantIpAllowlistMiddleware } from "./infra/http/tenant-ip-allowlist.middleware";
 import { MetricsMiddleware } from "./infra/http/metrics.middleware";
 import { PermissionsGuard } from "./infra/auth/permissions.guard";
 import { TenantContextInterceptor } from "./infra/context/tenant-context.interceptor";
@@ -206,6 +209,16 @@ export class AppModule implements NestModule {
       .apply(SecurityHeadersMiddleware)
       .forRoutes("*")
       .apply(SessionMiddleware)
+      .forRoutes("*")
+      // PHASE-059 (W-168 — T-16, D-19): the per-tenant session-plane IP
+      // allowlist — D-19's "enforced at the API boundary": an optional
+      // tenant-level allowlist (empty = allow-all, never CIDR, clear
+      // 403s). Registered in the SAME slot class as the tenant limiter
+      // below (its OWN token-hash indexed lookup — order-independent of
+      // SessionMiddleware) but BEFORE it: a refused source is not a
+      // caller (the 055 law) — the 403 lands before any tenant budget
+      // draws.
+      .apply(TenantIpAllowlistMiddleware)
       .forRoutes("*")
       // PHASE-024 T5 (R-04): the per-tenant burst limiter. Registered
       // AFTER the session middleware block on purpose: it resolves the

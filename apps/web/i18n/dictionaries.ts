@@ -10390,6 +10390,23 @@ export interface Dictionary {
   archivalConsoleRestoreToast: string;
   archivalConsoleEmpty: string;
   archivalConsoleFootnote: string;
+  tenantIpAllowlistTitle: string;
+  tenantIpAllowlistSubtitle: string;
+  tenantIpAllowlistCurrentTitle: string;
+  tenantIpAllowlistEmpty: string;
+  tenantIpAllowlistEntryCount: string;
+  tenantIpAllowlistEditorTitle: string;
+  tenantIpAllowlistEditorLabel: string;
+  tenantIpAllowlistEditorHint: string;
+  tenantIpAllowlistSaveAction: string;
+  tenantIpAllowlistClearDraftAction: string;
+  tenantIpAllowlistErrLiteral: string;
+  tenantIpAllowlistErrShape: string;
+  tenantIpAllowlistGateNotice: string;
+  tenantIpAllowlistSavedToast: string;
+  tenantIpAllowlistSavedEmptyToast: string;
+  tenantIpAllowlistNotOnList: string;
+  tenantIpAllowlistFootnote: string;
 }
 
 const ar: Dictionary = {
@@ -20732,6 +20749,23 @@ const ar: Dictionary = {
   archivalConsoleRestoreToast: "سُجّلت الاستعادة",
   archivalConsoleEmpty: "لا توجد مهام أرشفة",
   archivalConsoleFootnote: "الأرشفة نسخة إضافية فقط: لا يُحذف أي صف أبداً، وحد القطع يُشتق من سنوات الاحتفاظ على ساعة قاعدة البيانات نفسها، والصفوف الحية تبقى كما هي.",
+  tenantIpAllowlistTitle: "قائمة عناوين IP للجلسات",
+  tenantIpAllowlistSubtitle: "القائمة اختيارية: القائمة الفارغة تسمح بكل العناوين، والقائمة الممتلئة ترفض أي طلب جلسة لا يطابق عنوانه أحد مدخلاتها تطابقاً تاماً. تُطبَّق البوابة عند حدود الـ API على كل طلبات الجلسات.",
+  tenantIpAllowlistCurrentTitle: "العناوين المسموحة حالياً",
+  tenantIpAllowlistEmpty: "القائمة فارغة — كل العناوين مسموحة (الوضع الافتراضي).",
+  tenantIpAllowlistEntryCount: "عدد المدخلات: {count}",
+  tenantIpAllowlistEditorTitle: "تحرير القائمة (استبدال كامل)",
+  tenantIpAllowlistEditorLabel: "عنوان IP واحد في كل سطر",
+  tenantIpAllowlistEditorHint: "عناوين IPv4 أو IPv6 حرفية فقط — التطابق تام حرفياً، ولا يُدعم نطاق CIDR أبداً. الإرسال الفارغ يعيد القائمة إلى السماح للكل.",
+  tenantIpAllowlistSaveAction: "استبدال القائمة",
+  tenantIpAllowlistClearDraftAction: "تفريغ المسودة",
+  tenantIpAllowlistErrLiteral: "المدخل «{entry}» ليس عنوان IPv4 أو IPv6 حرفياً — نطاقات CIDR غير مدعومة (قانون التطابق التام).",
+  tenantIpAllowlistErrShape: "رُفض المدخل: يجب أن يكون كل سطر عنوان IPv4 أو IPv6 حرفياً، والحد الأقصى 100 مدخل، ولا يُدعم نطاق CIDR أبداً.",
+  tenantIpAllowlistGateNotice: "لا تملك مفتاح إدارة قائمة العناوين (tenancy.ip_allowlist.manage) — يملكه مالك المؤسسة فقط.",
+  tenantIpAllowlistSavedToast: "استُبدلت القائمة: {count} عنواناً مسموحاً.",
+  tenantIpAllowlistSavedEmptyToast: "أُفرغت القائمة — كل العناوين مسموحة الآن.",
+  tenantIpAllowlistNotOnList: "عنوانك الحالي ليس على قائمة العناوين المسموحة لهذه المؤسسة — استخدم مسار الاستعادة الموثق (تشغيل WAF/DDoS §3): دخول عنوان داخل القائمة أو تفريغها عبر جلسة من عنوان مسموح.",
+  tenantIpAllowlistFootnote: "تنبيه الإقفال: قائمة لا تتضمن عنوانك الحالي ستمنع جلساتك أنت أيضاً — أضف عنوانك الحالي قبل الحفظ، ومسار الاستعادة موثق في دليل WAF/DDoS §3.",
 };
 
 const en: Dictionary = {
@@ -31093,6 +31127,23 @@ const en: Dictionary = {
   archivalConsoleRestoreToast: "Restore recorded",
   archivalConsoleEmpty: "No archival jobs",
   archivalConsoleFootnote: "The cold archive is an additional copy only: no row is ever deleted, the cutoff derives from the retention years at the database's own clock, and the live rows stay untouched.",
+  tenantIpAllowlistTitle: "Session IP allowlist",
+  tenantIpAllowlistSubtitle: "The list is optional: an empty list allows every address; a non-empty list refuses any session request whose source address does not EXACTLY match one of its entries. The gate applies at the API boundary to all session traffic.",
+  tenantIpAllowlistCurrentTitle: "Currently allowed addresses",
+  tenantIpAllowlistEmpty: "The list is empty — every address is allowed (the default posture).",
+  tenantIpAllowlistEntryCount: "Entries: {count}",
+  tenantIpAllowlistEditorTitle: "Edit the list (full replacement)",
+  tenantIpAllowlistEditorLabel: "One exact IP per line",
+  tenantIpAllowlistEditorHint: "Exact IPv4 or IPv6 literals only — matching is EXACT text equality and CIDR ranges are never supported. Submitting an empty list resets to allow-all.",
+  tenantIpAllowlistSaveAction: "Replace the list",
+  tenantIpAllowlistClearDraftAction: "Clear draft",
+  tenantIpAllowlistErrLiteral: "The entry \"{entry}\" is not an exact IPv4 or IPv6 literal — CIDR ranges are not supported (the exact-match law).",
+  tenantIpAllowlistErrShape: "Input refused: every line must be an exact IPv4 or IPv6 literal, the cap is 100 entries, and CIDR ranges are never supported.",
+  tenantIpAllowlistGateNotice: "You do not hold the allowlist management key (tenancy.ip_allowlist.manage) — the tenant owner holds it.",
+  tenantIpAllowlistSavedToast: "List replaced: {count} allowed addresses.",
+  tenantIpAllowlistSavedEmptyToast: "List cleared — every address is allowed now.",
+  tenantIpAllowlistNotOnList: "Your current address is not on this tenant's session IP allowlist — use the documented recovery path (WAF/DDoS runbook §3): enter the list or clear it from an allowed address's session.",
+  tenantIpAllowlistFootnote: "Lockout warning: a list that omits your own current address will refuse your sessions too — add your current address before saving; the recovery path is documented in the WAF/DDoS runbook §3.",
 };
 
 const dictionaries: Record<Locale, Dictionary> = { ar, en };

@@ -296,6 +296,14 @@ const PERMISSION_SEED_MIGRATIONS: readonly string[] = [
   // extension, the 0152 lesson carried; the 0060 law: platform_admin
   // only, never tenant-assignable).
   "apps/api/migrations/0195_platform_ops_grants.sql",
+  // PHASE-059 (W-168 — T-16, D-19): 0200 seeds the ONE tenant-plane
+  // edge-security key (matrix §3.9; 441 → 442 — the SAME-change
+  // extension, the 0152/W-134 lesson carried): tenancy.ip_allowlist.
+  // manage — the tenant security-admin's own key (the 0158
+  // integration-admin class: the owner template only; the allowlist is
+  // the lockout plane, hence its own key, never folded into
+  // tenancy.settings.manage).
+  "apps/api/migrations/0200_tenant_ip_allowlists.sql",
 ];
 
 export async function main(): Promise<void> {

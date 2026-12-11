@@ -300,6 +300,7 @@ mint around it.
 | `identity.sessions.revoke` | Revoke user sessions / إنهاء الجلسات | owner (self always) | tenant | **yes** |
 | `identity.devices.manage` | Manage device registrations / إدارة تسجيل الأجهزة | owner | tenant | no |
 | `tenancy.settings.manage` | Tenant profile, branding / إعدادات المستأجر | owner | tenant | no |
+| `tenancy.ip_allowlist.manage` | Manage the tenant session-plane IP allowlist — the exact-match law (empty = allow-all, never CIDR); its own key because a mistyped list locks the tenant out (PHASE-059 W-168/D-19) / إدارة قائمة عناوين IP لجلسات المستأجر — قانون التطابق التام والقائمة الفارغة تسمح بالكل | owner | tenant | **yes** (audited; the lockout plane — EDGE_SECURITY §3's recovery path) |
 | `tenancy.branches.manage` | Branches & warehouses registry / إدارة الفروع | owner | tenant | no |
 | `tenancy.subscription.manage` | Plan, billing, invoices of subscription / إدارة الاشتراك | owner | tenant | no |
 | `tenancy.export.request` | Request full tenant export (offboarding) / طلب تصدير بيانات المستأجر | owner | tenant | **yes** (audited, rate-limited) |

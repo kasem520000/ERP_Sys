@@ -9,6 +9,9 @@ import { RegistrationService } from "./application/registration-service";
 import { OnboardingService } from "./application/onboarding-service";
 import { BranchService } from "./application/branch-service";
 import { SettingsService } from "./application/settings-service";
+// PHASE-059 (W-168 — T-16, D-19): the tenant session-plane IP allowlist
+// service (the exact-match law's management face + the middleware read).
+import { TenantIpService } from "./application/tenant-ip-service";
 import { EntitlementsService } from "./application/entitlements-service";
 import { LifecycleService } from "./application/lifecycle-service";
 import { SupportAccessService } from "./application/support-access-service";
@@ -56,6 +59,11 @@ import {
     BranchService,
     SettingsService,
     EntitlementsService,
+    // PHASE-059 (W-168 — T-16, D-19): the session-plane IP allowlist
+    // acts (GET/PUT over the 0200 register, the before/after pair
+    // audited; the middleware read is the service's own exported
+    // function — no DI, the per-request enforcement stays lean).
+    TenantIpService,
     LifecycleService,
     SupportAccessService,
     PlatformConsoleService,

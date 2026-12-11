@@ -15226,3 +15226,26 @@ export const finopsCostRecords = pgTable(
       .nullsNotDistinct(),
   ],
 );
+
+/** PHASE-059 (W-168 — T-16, migration 0200; D-19): the tenant
+ * session-plane IP allowlist — the 055 per-key exact-match law extended
+ * to the whole tenant session plane (the empty list = allow-all; a
+ * non-empty list requires the session request's source IP to match one
+ * entry EXACTLY; CIDR deliberately not shipped — never a silent parse). */
+export const tenantIpAllowlists = pgTable(
+  "tenant_ip_allowlists",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    updatedBy: uuid("updated_by"),
+    ipAddress: text("ip_address").notNull(),
+    description: text("description"),
+    descriptionAr: text("description_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_tenant_ip_allowlists_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_tenant_ip_allowlists_tenant_ip").on(table.tenantId, table.ipAddress),
+    index("ix_tenant_ip_allowlists_tenant").on(table.tenantId),
+  ],
+);

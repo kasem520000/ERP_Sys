@@ -403,6 +403,10 @@ const FALLBACK_CRUMBS: Record<string, { group?: keyof Dictionary; label: keyof D
   "settings/sso": { group: "navSettings", label: "navFederationSso" },
   "settings/scim": { group: "navSettings", label: "navFederationScim" },
   "settings/ldap": { group: "navSettings", label: "navFederationLdap" },
+  // -- PHASE-059 (W-168 — T-16, D-19): the tenant session-plane IP
+  // allowlist (registry-driven via NAV_ITEMS; this fallback covers
+  // nav-fetch failure — the support-sessions rule).
+  "settings/ip-allowlist": { group: "navSettings", label: "tenantIpAllowlistTitle" },
   governance: { group: "navGovernanceSection", label: "navGovernanceSection" },
   "governance/audit": { group: "navGovernanceSection", label: "navGovAudit" },
   "governance/risk": { group: "navGovernanceSection", label: "navGovRisk" },

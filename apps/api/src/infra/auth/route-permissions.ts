@@ -1375,6 +1375,26 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/tenancy/profile",
     permission: "tenancy.settings.manage",
   },
+  // PHASE-059 (W-168 — T-16, D-19; keys-seed-first honored: the
+  // tenancy.ip_allowlist.manage key seeded at migration 0200 in the SAME
+  // increment these routes bind it): the tenant session-plane IP
+  // allowlist's management family — the GET read (the tenant's own
+  // entries verbatim) + the PUT whole-list replacement (the exact-match
+  // law's editor: exact IPv4/IPv6 literals only, the empty list =
+  // allow-all, CIDR refuses at the zod floor — never a silent parse).
+  // The owner ONLY (the 0158 integration-admin class; the allowlist is
+  // the lockout plane, hence its own key, never folded into
+  // tenancy.settings.manage). ROUTE_PERMISSIONS 1,605 → 1,607.
+  {
+    method: "GET",
+    path: "/api/v1/tenancy/ip-allowlist",
+    permission: "tenancy.ip_allowlist.manage",
+  },
+  {
+    method: "PUT",
+    path: "/api/v1/tenancy/ip-allowlist",
+    permission: "tenancy.ip_allowlist.manage",
+  },
   {
     method: "PUT",
     path: "/api/v1/tenancy/profile",

@@ -4173,3 +4173,28 @@ export function jobLadderStatusLabel(d: Dictionary, status: string): string {
   };
   return map[status] ?? status;
 }
+
+/**
+ * PHASE-059 (W-168 — T-16, D-19): the tenant session-plane IP allowlist
+ * error map — the board's own surface (the exact-match law's refusals
+ * localized clearly; the lockout verdict carries the recovery note, the
+ * zod floor names the malformed entry class). Unknown codes fall through
+ * to the generic map.
+ */
+export function localizedTenancyIpError(
+  d: Dictionary,
+  error: ApiErrorBody,
+  retryAfterSeconds?: number,
+): string {
+  switch (error.code) {
+    case "TENANT_IP_NOT_ALLOWED":
+      return d.tenantIpAllowlistNotOnList;
+    case "VALIDATION_ERROR":
+      // The zod floor: a non-literal entry (CIDR included — never a
+      // silent parse) or the >100-entry cap; the typed fieldErrors carry
+      // the shape, the board renders the law's own wording.
+      return d.tenantIpAllowlistErrShape;
+    default:
+      return localizedApiError(d, error, retryAfterSeconds);
+  }
+}

@@ -31,6 +31,9 @@ import { BranchService } from "../application/branch-service";
 import { SettingsService } from "../application/settings-service";
 import { EntitlementsService } from "../application/entitlements-service";
 import { SupportAccessService } from "../application/support-access-service";
+// PHASE-059 (W-168 — T-16, D-19): the tenant session-plane IP allowlist
+// service (the exact-match law's management face).
+import { TenantIpService } from "../application/tenant-ip-service";
 import { SubscriptionService } from "../application/billing/subscription-service";
 import { UsageService } from "../application/billing/usage-service";
 import { TRIAL_DAYS } from "../application/billing/billing-config";
@@ -82,6 +85,18 @@ const completeCheckoutSchema = z.object({
   outcome: z.enum(["succeeded", "failed"]).optional(),
 });
 
+/**
+ * PHASE-059 (W-168 — T-16, D-19, the 055 allowlistSchema precedent
+ * verbatim): the tenant session-plane allowlist PUT's input floor —
+ * exact IP literals ONLY (IPv4 or IPv6; zod's own format pair — CIDR
+ * deliberately NOT shipped, never a silent parse). The 100-entry cap
+ * is the editor's input-shape floor (an editor list, never a product
+ * quota — the DB itself carries no cap).
+ */
+const tenantIpAllowlistSchema = z.object({
+  ips: z.array(z.union([z.ipv4(), z.ipv6()])).max(100),
+});
+
 function requireIdentity(request: Request): SessionContext {
   const identity = identityOf(request);
   if (identity === undefined) {
@@ -113,6 +128,7 @@ export class TenancyController {
     @Inject(SubscriptionService) private readonly subscriptions: SubscriptionService,
     @Inject(UsageService) private readonly usage: UsageService,
     @Inject(OffboardingService) private readonly offboarding: OffboardingService,
+    @Inject(TenantIpService) private readonly ipAllowlist: TenantIpService,
   ) {}
 
   // -- profile ---------------------------------------------------------------
@@ -386,6 +402,43 @@ export class TenancyController {
     const snapshot = await this.usage.snapshotForOwner();
     const warnings = await this.usage.evaluateLimitWarnings().catch(() => ({ warned: 0 }));
     return envelope({ ...snapshot, warningsEvaluated: warnings.warned });
+  }
+
+  // -- the session-plane IP allowlist (PHASE-059 W-168 — T-16, D-19) ----------
+
+  /** GET ip-allowlist — the tenant's own entries verbatim (the empty
+   * list = allow-all — the exact-match law's own shape, never a
+   * null-vs-empty distinction at the surface). */
+  @Get("ip-allowlist")
+  @RequirePermissions("tenancy.ip_allowlist.manage")
+  async getIpAllowlist(@Req() request: Request): Promise<unknown> {
+    const identity = requireIdentity(request);
+    if (identity.activeTenantId === null) {
+      throw new UnauthenticatedError();
+    }
+    return envelope({
+      tenantId: identity.activeTenantId,
+      ips: await this.ipAllowlist.getAllowlist(identity.activeTenantId),
+    });
+  }
+
+  /** PUT ip-allowlist — the whole-list replacement in ONE tenant UoW
+   * (the PUT law; the before/after pair audited; the empty list is the
+   * honest allow-all reset). */
+  @Put("ip-allowlist")
+  @RequirePermissions("tenancy.ip_allowlist.manage")
+  async replaceIpAllowlist(@Req() request: Request, @Body() body: unknown): Promise<unknown> {
+    const identity = requireIdentity(request);
+    if (identity.activeTenantId === null) {
+      throw new UnauthenticatedError();
+    }
+    const input = tenantIpAllowlistSchema.parse(body);
+    const ips = await this.ipAllowlist.replaceAllowlist(
+      identity.userId,
+      identity.activeTenantId,
+      input.ips,
+    );
+    return envelope({ tenantId: identity.activeTenantId, ips });
   }
 
   // -- support sessions (tenant side, matrix §7 rules 5/6) --------------------

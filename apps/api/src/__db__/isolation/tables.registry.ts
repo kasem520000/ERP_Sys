@@ -847,6 +847,14 @@ export const TENANT_TABLES_REGISTRY: readonly RegisteredTenantTable[] = [
   { table: "tenant_quotas" },
   { table: "archival_jobs" },
   { table: "finops_cost_records" },
+  // PHASE-059 (W-168 — migration 0200, the same-increment law): the
+  // tenant session-plane IP allowlist — the 055 api_ip_allowlists
+  // exact-match precedent extended to the whole tenant session plane
+  // (DELETE granted: the PUT replacement law's delete-then-insert
+  // inside ONE transaction — the register's entries are removable
+  // data, exactly the 0156 §5 allowlist discipline; the offboarding
+  // purge rides the erp_migrate path).
+  { table: "tenant_ip_allowlists", deleteGranted: true },
 ];
 
 export const TENANT_TABLE_NAMES: readonly string[] = TENANT_TABLES_REGISTRY.map(

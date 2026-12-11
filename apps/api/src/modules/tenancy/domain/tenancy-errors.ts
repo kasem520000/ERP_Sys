@@ -152,3 +152,27 @@ export class PlanClosureInvalidError extends DomainError {
     });
   }
 }
+
+// PHASE-059 (W-168 — T-16, D-19): the edge-security family — the tenant
+// session-plane IP allowlist's typed refusal (the 055 exact-match law
+// carried to the tenant plane; ERROR_MODEL §2: codes are contracts).
+// The INPUT floors (the exact-literal law + the 100-entry cap) live at
+// the controller's zod schema — the 055 allowlistSchema precedent
+// verbatim: z.ipv4()/z.ipv6() refuse CIDR typed-in-place (never a
+// silent parse) and the cap is the editor's input-shape floor, never a
+// product quota; the 0200 CHECK is the direct-DB-tamper floor.
+
+/** 403 — the session-plane refusal (the middleware's own typed verdict;
+ * D-19's "clear 403 errors" — the recovery path is the documented
+ * runbook act, EDGE_SECURITY §3). */
+export class TenantIpNotAllowedError extends DomainError {
+  constructor(tenantId: string) {
+    super(
+      "TENANT_IP_NOT_ALLOWED",
+      "this address is not on the tenant's session IP allowlist",
+      { tenantId },
+    );
+  }
+}
+
+
