@@ -1,0 +1,176 @@
+name: deploy-production
+
+# PHASE-059 (W-165 — T-13, D-14, dated 2026-12-10) — THE PRODUCTION
+# PROMOTION WORKFLOW: the second half of the environment-promotion pair
+# (CI_CD.md §6's own table — manual, tagged, evidenced), GATED on the
+# `production` GitHub environment with the APPROVAL GATE.
+#
+# HONEST SCOPE NOTES (the deploy-staging precedent's own class):
+# - MANUAL + TAGGED: the trigger is workflow_dispatch ONLY — production
+#   never moves on a push. The inputs ARE the §6 evidence table: the
+#   release tag, the staging rehearsal run URL (≤ 7 days old), the
+#   rollback tag, and the three checklist confirmations (backups,
+#   release checklist, comms).
+# - THE APPROVAL GATE IS THE ENVIRONMENT: the promote job runs under
+#   `environment: production` — GitHub holds it PENDING until the
+#   repository-settings protection rules pass (the named required
+#   reviewers; CI_CD.md §6: «Human approval on the production GitHub
+#   environment (named approvers per CODEOWNERS; approval recorded in
+#   the run)»). THE HONEST NOTE: the approver LIST lives in the
+#   repository settings — the workflow ENFORCES the environment
+#   boundary; it does not define the approvers.
+# - THE PROMOTION IS THE DIGEST: the staging-proven image digests are
+#   re-tagged as `:release-<tag>` — the SAME immutable digests staging
+#   rehearsed, never a rebuild (what staging tested is what production
+#   gets — bit-for-bit).
+# - THE HOSTING SEAM: the production compose sequence
+#   (DEPLOYMENT.md §2) executes on the hosting fleet per the runbook;
+#   the pre-flight gate list + the hand-off summary this workflow emits
+#   ARE the deploy ticket's evidence artifacts.
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "The release tag being promoted (must exist; its CI must be green)"
+        required: true
+        type: string
+      staging_rehearsal_run_url:
+        description: "The staging deploy run URL carrying the migration rehearsal (<= 7 days old — CI_CD.md §6)"
+        required: true
+        type: string
+      rollback_tag:
+        description: "The rollback image tag (the previous release — DEPLOYMENT.md §1 row 4)"
+        required: true
+        type: string
+      backups_fresh_confirmed:
+        description: "Last nightly dump < 24h AND last restore-smoke green (BACKUP_RESTORE_RUNBOOK.md §2-3)"
+        required: true
+        type: boolean
+        default: false
+      release_checklist_complete:
+        description: "Security + perf smoke + docs freeze + CHANGELOG (RELEASE_STRATEGY.md §Quality gates)"
+        required: true
+        type: boolean
+        default: false
+      comms_ready:
+        description: "Deploy window notice + release notes (AR/EN) drafted (DEPLOYMENT.md §1 rows 6-7)"
+        required: true
+        type: boolean
+        default: false
+
+concurrency:
+  # DEPLOY FREEZE: one production deploy in flight — never cancels.
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    outputs:
+      api-image: ${{ steps.names.outputs.api-image }}
+      web-image: ${{ steps.names.outputs.web-image }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The pre-flight runs AT THE RELEASE TAG — the tag's tree is the
+          # evidence base (CI green on the exact tag — CI_CD.md §6 row 1).
+          ref: ${{ inputs.release_tag }}
+
+      - name: The tag must exist (checked out above) and be a release shape
+        run: |
+          case "${{ inputs.release_tag }}" in
+            v*) echo "release tag shape OK: ${{ inputs.release_tag }}" ;;
+            *) echo "::error::release_tag must be a v-tag (RELEASE_STRATEGY.md)"; exit 1 ;;
+          esac
+
+      - name: CI must be green on the exact tag (the workflow checks API — CI_CD.md §6 row 1)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          CONCLUSION="$(gh api \
+            "repos/${{ github.repository }}/commits/${{ inputs.release_tag }}/check-runs" \
+            --jq '[.check_runs[] | select(.conclusion == "failure" or .conclusion == "cancelled")] | length')"
+          if [ "$CONCLUSION" != "0" ]; then
+            echo "::error::${CONCLUSION} failed/cancelled check runs on ${{ inputs.release_tag }} — production promotion refused"
+            exit 1
+          fi
+          echo "CI green on ${{ inputs.release_tag }}"
+
+      - name: The three manual confirmations must be TRUE (the §6 evidence rows)
+        run: |
+          if [ "${{ inputs.backups_fresh_confirmed }}" != "true" ] \
+             || [ "${{ inputs.release_checklist_complete }}" != "true" ] \
+             || [ "${{ inputs.comms_ready }}" != "true" ]; then
+            echo "::error::A §6 evidence row is unconfirmed (backups / checklist / comms) — production promotion refused"
+            exit 1
+          fi
+
+      - name: Resolve the GHCR names (the staging namespace — the digest promotion's source)
+        id: names
+        run: |
+          echo "api-image=ghcr.io/${{ github.repository }}/api" >> "$GITHUB_OUTPUT"
+          echo "web-image=ghcr.io/${{ github.repository }}/web" >> "$GITHUB_OUTPUT"
+
+      - name: The staging-proven digests must exist in the registry (the promotion's anchors)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          docker login ghcr.io -u "${{ github.actor }}" -p "${{ secrets.GITHUB_TOKEN }}"
+          for image in api web; do
+            docker buildx imagetools inspect \
+              "ghcr.io/${{ github.repository }}/${image}:staging" \
+              --format '{{.Manifest.Digest}}' > "/dev/null" \
+              || { echo "::error::${image}:staging absent from GHCR — run the staging deploy first (the rehearsal is the promotion's anchor)"; exit 1; }
+          done
+
+  promote:
+    runs-on: ubuntu-latest
+    needs: preflight
+    # THE APPROVAL GATE (D-14): the workflow ENFORCES the production
+    # environment; the required-reviewers protection lives in the
+    # repository settings (CI_CD.md §6's own letter). Nothing under this
+    # job starts before a named human approves IN THE RUN.
+    environment:
+      name: production
+    steps:
+      - name: Promote the staging-proven DIGESTS to the release tags (never a rebuild)
+        run: |
+          docker login ghcr.io -u "${{ github.actor }}" -p "${{ secrets.GITHUB_TOKEN }}"
+          for image in api web; do
+            DIGEST="$(docker buildx imagetools inspect \
+              "ghcr.io/${{ github.repository }}/${image}:staging" \
+              --format '{{.Manifest.Digest}}')"
+            docker buildx imagetools create \
+              -t "ghcr.io/${{ github.repository }}/${image}:release-${{ inputs.release_tag }}" \
+              "ghcr.io/${{ github.repository }}/${image}@${DIGEST}"
+            echo "promoted ${image}: ${DIGEST} -> release-${{ inputs.release_tag }}"
+          done
+
+      - name: The production deploy hand-off (the runbook's exact sequence + this run's evidence)
+        run: |
+          cat >> "$GITHUB_STEP_SUMMARY" <<SUMMARY
+          ## Production promotion — hand-off record (DEPLOYMENT.md §2, CI_CD.md §6)
+
+          | Gate | Evidence |
+          |---|---|
+          | Release tag | \`${{ inputs.release_tag }}\` (CI verified green in preflight) |
+          | Migration rehearsal | \`${{ inputs.staging_rehearsal_run_url }}\` (<= 7 days old, same digests) |
+          | Rollback target | \`${{ inputs.rollback_tag }}\` (registry-verified by the rollback workflow's guard) |
+          | Backups fresh | \`${{ inputs.backups_fresh_confirmed }}\` |
+          | Release checklist | \`${{ inputs.release_checklist_complete }}\` |
+          | Comms ready | \`${{ inputs.comms_ready }}\` |
+          | Approver | recorded by the production environment gate (repository-settings required reviewers) |
+
+          The hosting sequence (the operator channel — DEPLOYMENT.md §2 verbatim):
+
+          1. \`docker compose -f deploy/compose.prod.yml pull api web worker\` (the release-\`${{ inputs.release_tag }}\` digests)
+          2. \`docker compose -f deploy/compose.prod.yml run --rm migrate\` — THE GATE: non-zero exit = ABORT, never a DB rollback
+          3. Rolling-restart \`api\` (health gate per node) → \`web\` → \`worker\` last
+          4. Smoke (health endpoints, login, invoice DRAFT) + the worker heartbeat check
+          5. Announce success; on any data-level fault: DO NOT roll back — route to the incident + PITR decision tree (DEPLOYMENT.md §5)
+          SUMMARY

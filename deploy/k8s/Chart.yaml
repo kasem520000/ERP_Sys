@@ -1,0 +1,18 @@
+apiVersion: v2
+name: erp-platform
+description: |
+  PHASE-059 (W-165 — T-13, D-15, dated 2026-12-10) — the OPTIONAL
+  Kubernetes chart for the ERP platform (api + worker + web + the
+  migrate job + the postgres-REFERENCE + redis). DOCKER-COMPOSE REMAINS
+  THE CANONICAL REFERENCE (DEPLOYMENT.md §scope's own letter: this chart
+  is optionality, "not a mandate" — the hosting operator who runs
+  Kubernetes uses it; everyone else deploys the compose stack per the
+  runbook). The worker is the SAME image as api with WORKER_MODE=1 (the
+  §topology law); migrations run as a pre-deploy Helm HOOK job under the
+  erp_migrate role — failed migration = ABORT, never a DB rollback
+  (MIGRATION_STRATEGY.md §1).
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+maintainers:
+  - name: Platform Operations

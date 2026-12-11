@@ -1,0 +1,146 @@
+name: deploy-staging
+
+# PHASE-059 (W-165 — T-13, D-14, dated 2026-12-10) — THE STAGING
+# DEPLOYMENT WORKFLOW: the first half of the environment-promotion pair
+# (CI_CD.md §5's own letter — «every merge to main deploys to staging
+# automatically»), GATED on the `staging` GitHub environment.
+#
+# HONEST SCOPE NOTES (the desktop-release precedent's own class — this
+# workflow ships as CODE; the hosting seam is documented, never faked):
+# - THE ENVIRONMENT BOUNDARY IS THE GATE: the deploy job runs under
+#   `environment: staging` — GitHub refuses to start it until the
+#   repository-level protection rules pass (the honest note CI_CD.md §8
+#   carries: the protection configuration — required reviewers, deployment
+#   branches — lives in the REPOSITORY SETTINGS; the workflow ENFORCES the
+#   boundary, it does not define the approvers).
+# - THE ARTIFACTS ARE REAL: the build job compiles the two release images
+#   (api/worker share ONE image — the WORKER_MODE=1 law; web) and pushes
+#   them to GHCR under the repository's namespace with `sha-<short>` +
+#   the moving `staging` tag. Registry auth is the workflow-scoped
+#   GITHUB_TOKEN (no long-lived personal access tokens — CI_CD.md §8).
+# - THE HOSTING SEAM: the compose pull/restart sequence
+#   (DEPLOYMENT.md §2) executes on the hosting fleet per the runbook —
+#   the runner-to-hosting execution seam (a self-hosted runner or the
+#   operator's channel) is recorded in the deploy hand-off summary this
+#   workflow emits. Until that runner exists the summary IS the hand-off
+#   evidence (the §5 evidence artifact: workflow run URL + the exact
+#   image digests + the migration-rehearsal command).
+# - THE TEST WORKFLOWS STAY UNTOUCHED (D-14's own fence): ci.yml,
+#   ci-db.yml, ci-visual.yml carry NO environment gates — the deploy
+#   planes and the test planes never mix.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  # DEPLOY FREEZE (DEPLOYMENT.md §2 step 0): one deploy in flight per
+  # environment — a second push WAITS, it never cancels a running deploy.
+  group: deploy-staging
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build-publish:
+    runs-on: ubuntu-latest
+    outputs:
+      api-image: ${{ steps.images.outputs.api-image }}
+      web-image: ${{ steps.images.outputs.web-image }}
+      api-digest: ${{ steps.api-digest.outputs.digest }}
+      web-digest: ${{ steps.web-digest.outputs.digest }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GHCR (the workflow-scoped token — no long-lived PATs)
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Resolve the image names + the sha tags
+        id: images
+        run: |
+          SHORT="${GITHUB_SHA::12}"
+          echo "api-image=ghcr.io/${{ github.repository }}/api" >> "$GITHUB_OUTPUT"
+          echo "web-image=ghcr.io/${{ github.repository }}/web" >> "$GITHUB_OUTPUT"
+          echo "short=${SHORT}" >> "$GITHUB_OUTPUT"
+
+      - name: Build + push the api/worker image (ONE image — the worker is api with WORKER_MODE=1)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: apps/api/Dockerfile
+          push: true
+          tags: |
+            ${{ steps.images.outputs.api-image }}:sha-${{ steps.images.outputs.short }}
+            ${{ steps.images.outputs.api-image }}:staging
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Build + push the web image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: apps/web/Dockerfile
+          push: true
+          tags: |
+            ${{ steps.images.outputs.web-image }}:sha-${{ steps.images.outputs.short }}
+            ${{ steps.images.outputs.web-image }}:staging
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Record the api digest (the immutable promotion anchor)
+        id: api-digest
+        run: |
+          DIGEST="$(docker buildx imagetools inspect \
+            '${{ steps.images.outputs.api-image }}:sha-${{ steps.images.outputs.short }}' \
+            --format '{{.Manifest.Digest}}')"
+          echo "digest=${DIGEST}" >> "$GITHUB_OUTPUT"
+
+      - name: Record the web digest
+        id: web-digest
+        run: |
+          DIGEST="$(docker buildx imagetools inspect \
+            '${{ steps.images.outputs.web-image }}:sha-${{ steps.images.outputs.short }}' \
+            --format '{{.Manifest.Digest}}')"
+          echo "digest=${DIGEST}" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build-publish
+    # THE ENVIRONMENT BOUNDARY (D-14): the workflow ENFORCES the staging
+    # environment; the protection rules (reviewers, branch policies) are
+    # configured in the repository settings — CI_CD.md §6's honest note.
+    environment:
+      name: staging
+    steps:
+      - name: The staging deploy hand-off (the runbook's exact sequence + this run's digests)
+        run: |
+          cat >> "$GITHUB_STEP_SUMMARY" <<SUMMARY
+          ## Staging deploy — hand-off record (DEPLOYMENT.md §2)
+
+          | Item | Value |
+          |---|---|
+          | Commit | \`${{ github.sha }}\` |
+          | api/worker image | \`${{ needs.build-publish.outputs.api-image }}@${{ needs.build-publish.outputs.api-digest }}\` |
+          | web image | \`${{ needs.build-publish.outputs.web-image }}@${{ needs.build-publish.outputs.web-digest }}\` |
+
+          The hosting sequence (run by the operator channel or the self-hosted runner):
+
+          1. \`docker compose -f deploy/compose.prod.yml pull api web worker\` (the digests above)
+          2. \`docker compose -f deploy/compose.prod.yml run --rm migrate\` — THE MIGRATION REHEARSAL GATE: non-zero exit = ABORT (never a DB rollback)
+          3. Rolling-restart \`api\` (health gate per node: \`/health/ready\`) → \`web\` → \`worker\` last
+          4. Post-deploy smoke (health endpoints, login, invoice DRAFT — DEPLOYMENT.md §4)
+          5. Record this run URL + the migration log as the promotion evidence (CI_CD.md §6)
+          SUMMARY
+
+      - name: The boundary record (the workflow's own gate — defense in depth)
+        run: |
+          echo "::notice::This job runs under the 'staging' GitHub environment — the repository settings' protection rules gate its start (CI_CD.md §6's honest note)." >> "$GITHUB_STEP_SUMMARY"

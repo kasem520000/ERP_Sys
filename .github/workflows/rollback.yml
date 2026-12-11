@@ -1,0 +1,100 @@
+name: rollback
+
+# PHASE-059 (W-165 — T-13, D-14, dated 2026-12-10) — THE APPLICATION-LEVEL
+# ROLLBACK WORKFLOW (CI_CD.md §7's own letter): a workflow_dispatch with
+# `environment` + `image_tag` inputs, gated on the SAME environment
+# boundary as the deploy it reverses.
+#
+# HONEST SCOPE NOTES (the deploy-staging precedent's own class):
+# - THE GUARD IS THE REGISTRY: `image_tag` must be a previously released
+#   tag, verified against GHCR before anything moves (§7 row 1 — never a
+#   fabricated tag, never an untested digest).
+# - MIGRATIONS NEVER RUN (§7 row 2): the rollback path is
+#   forward-only-safe by construction — expand-contract keeps the
+#   previous image compatible with the current schema
+#   (MIGRATION_STRATEGY.md §4); this workflow has NO migrate step and its
+#   hand-off summary says so explicitly.
+# - DATA-LEVEL FAULTS ARE NOT ROLLBACK CANDIDATES (§7 row 4): the
+#   summary routes them to the incident + PITR decision tree
+#   (DEPLOYMENT.md §5).
+# - THE ENVIRONMENT BOUNDARY: the rollback job runs under the SAME
+#   `environment:` name as its target — the repository-settings
+#   protection rules gate it exactly like a deploy (the honest note).
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "The environment being rolled back (staging | production)"
+        required: true
+        type: choice
+        options: [staging, production]
+      image_tag:
+        description: "The previously released image tag to redeploy (registry-verified by the guard)"
+        required: true
+        type: string
+      incident_ref:
+        description: "The incident or ticket reference (the audit trail's anchor)"
+        required: true
+        type: string
+
+concurrency:
+  # DEPLOY FREEZE: a rollback IS a deploy — one in flight per environment.
+  group: deploy-${{ inputs.environment }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    outputs:
+      api-image: ${{ steps.names.outputs.api-image }}
+      web-image: ${{ steps.names.outputs.web-image }}
+    steps:
+      - name: Resolve the GHCR names
+        id: names
+        run: |
+          echo "api-image=ghcr.io/${{ github.repository }}/api" >> "$GITHUB_OUTPUT"
+          echo "web-image=ghcr.io/${{ github.repository }}/web" >> "$GITHUB_OUTPUT"
+
+      - name: THE REGISTRY GUARD: the tag must exist in GHCR (a previously released tag — §7 row 1)
+        run: |
+          docker login ghcr.io -u "${{ github.actor }}" -p "${{ secrets.GITHUB_TOKEN }}"
+          for image in api web; do
+            docker buildx imagetools inspect \
+              "ghcr.io/${{ github.repository }}/${image}:${{ inputs.image_tag }}" \
+              --format '{{.Manifest.Digest}}' > "/dev/null" \
+              || { echo "::error::${image}:${{ inputs.image_tag }} is absent from GHCR — rollback refuses an unknown tag (CI_CD.md §7 row 1)"; exit 1; }
+            echo "guard OK: ${image}:${{ inputs.image_tag }} present"
+          done
+
+  rollback:
+    runs-on: ubuntu-latest
+    needs: guard
+    # THE ENVIRONMENT BOUNDARY (D-14): the SAME environment as the deploy
+    # being reversed — production rollbacks wait for the SAME named
+    # reviewers (the repository-settings protection; CI_CD.md §8).
+    environment:
+      name: ${{ inputs.environment }}
+    steps:
+      - name: The rollback hand-off (no migrations — the forward-only law)
+        run: |
+          cat >> "$GITHUB_STEP_SUMMARY" <<SUMMARY
+          ## Rollback — hand-off record (CI_CD.md §7, incident \`${{ inputs.incident_ref }}\`)
+
+          | Item | Value |
+          |---|---|
+          | Environment | \`${{ inputs.environment }}\` (the environment gate approved) |
+          | Image tag | \`${{ inputs.image_tag }}\` (registry-verified by the guard) |
+          | Migrations | **NOT RUN** — the rollback path is forward-only-safe (expand-contract; MIGRATION_STRATEGY.md §4) |
+
+          The hosting sequence (the operator channel — the standard rolling restart, NO migrate step):
+
+          1. \`docker compose -f deploy/compose.prod.yml pull api web worker\` (the \`${{ inputs.image_tag }}\` digests)
+          2. Rolling-restart \`api\` (health gate per node) → \`web\` → \`worker\` last
+          3. Smoke (health endpoints, login, invoice DRAFT) + the worker heartbeat check
+          4. Data-level faults are NOT rollback candidates — route to the incident + PITR decision tree (DEPLOYMENT.md §5)
+          SUMMARY

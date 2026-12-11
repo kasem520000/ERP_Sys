@@ -1,0 +1,93 @@
+# PHASE-059 (W-165 — T-13, D-15) — the chart's defaults (OPTIONALITY,
+# "not a mandate" — DEPLOYMENT.md §scope; docker-compose stays canonical).
+# Every value mirrors the compose stack's own shape (docker-compose.yml +
+# the .env.example contract); the secrets ride the W-160 adapter's
+# secretref:// grammar or plain k8s Secret refs — the chart NEVER carries
+# secret values itself.
+
+# The image contract (CI_CD.md §4): the GHCR namespace of the release
+# images; the tag is set per deploy (sha-<short> on staging,
+# release-<tag> on production — the workflows' own promotion tags).
+image:
+  registry: ghcr.io/kasem520000/erp_sys
+  api:
+    repository: api
+    tag: staging
+  web:
+    repository: web
+    tag: staging
+  pullPolicy: IfNotPresent
+
+# The workloads (the topology law: LB -> web xN + api xN -> managed
+# PostgreSQL 16; worker = api with WORKER_MODE=1; api and web are
+# stateless — scale horizontally; the worker scales by queue depth).
+api:
+  replicaCount: 2
+  resources:
+    requests: { cpu: 500m, memory: 1Gi }
+    limits: { memory: 2Gi }
+web:
+  replicaCount: 2
+  resources:
+    requests: { cpu: 250m, memory: 512Mi }
+    limits: { memory: 1Gi }
+worker:
+  replicaCount: 1
+  resources:
+    requests: { cpu: 250m, memory: 512Mi }
+    limits: { memory: 1Gi }
+
+# THE MIGRATION JOB (the pre-deploy gate): runs ONCE per release as a
+# Helm pre-upgrade hook under the erp_migrate role — non-zero exit =
+# ABORT (never a DB rollback). The credentials live in the
+# 'erp-migrate-credentials' Secret (MIGRATE_DATABASE_URL — the W-161
+# sweep's own law: the destructive path never runs on the app pool).
+migrate:
+  hook: pre-upgrade,pre-install
+  restartPolicy: Never
+  backoffLimit: 0
+
+# THE POSTGRES REFERENCE — NOT FOR PRODUCTION (its own template carries
+# the warning header): the managed-PostgreSQL production posture stays
+# the rule; this reference exists for local KIND/cluster trials only.
+postgresReference:
+  enabled: false
+  storage: 10Gi
+
+# The OPTIONAL Redis driver (ADR-0021 §1: the cache layer's in-process
+# fallback is the default posture — the queue NEVER moves off
+# PostgreSQL; enabling this wires REDIS_URL for the two canon hot
+# paths with the kill-switch always available).
+redis:
+  enabled: false
+
+# The horizontal-scaling guidance (MULTI_REGION.md §4): the api + web
+# HPAs ride CPU; the worker rides queue depth via a custom metric when
+# the operator wires one (the values below are the SAFE FLOOR, never a
+# promise).
+autoscaling:
+  api: { enabled: true, minReplicas: 2, maxReplicas: 6, targetCPUUtilizationPercentage: 70 }
+  web: { enabled: true, minReplicas: 2, maxReplicas: 6, targetCPUUtilizationPercentage: 70 }
+  worker: { enabled: false, minReplicas: 1, maxReplicas: 4, targetCPUUtilizationPercentage: 80 }
+
+ingress:
+  enabled: true
+  className: ""
+  host: erp.example.com
+  tls:
+    enabled: true
+    secretName: erp-platform-tls
+
+service:
+  apiPort: 3001
+  webPort: 3000
+
+# The env contract: EVERY key mirrors the .env.example surface (the zod
+# schema is the source of truth); the secretRef keys ride the
+# 'erp-platform-secrets' Secret (provisioned by the operator from the
+# W-160 adapter's own stores — the chart never invents values).
+env:
+  API_PORT: "3001"
+  ERP_API_URL: "http://erp-platform-api:3001"
+  NODE_ENV: "production"
+secretEnvFrom: erp-platform-secrets

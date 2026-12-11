@@ -1,0 +1,40 @@
+# PHASE-059 (W-165 — T-13, D-15): the WEB plane (Next.js — stateless,
+# scale horizontally behind the ingress; the BFF's ERP_API_URL points
+# at the api service's own in-cluster name).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ template "erp-platform.name" . }}-web
+  labels:
+    {{- include "erp-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: web
+spec:
+  replicas: {{ .Values.web.replicaCount }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: erp-platform
+      app.kubernetes.io/instance: {{ .Release.Name }}
+      app.kubernetes.io/component: web
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: erp-platform
+        app.kubernetes.io/instance: {{ .Release.Name }}
+        app.kubernetes.io/component: web
+    spec:
+      containers:
+        - name: web
+          image: {{ include "erp-platform.webImage" . }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - containerPort: {{ .Values.service.webPort }}
+              name: http
+          {{- include "erp-platform.envFrom" . | nindent 10 }}
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          resources:
+            {{- toYaml .Values.web.resources | nindent 12 }}

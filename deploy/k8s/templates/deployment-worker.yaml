@@ -1,0 +1,34 @@
+# PHASE-059 (W-165 — T-13, D-15): the WORKER plane — the SAME image as
+# api with WORKER_MODE=1 (the §topology law; the queue of record stays
+# PostgreSQL/pg-boss — the worker never fronts a separate broker).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ template "erp-platform.name" . }}-worker
+  labels:
+    {{- include "erp-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: worker
+spec:
+  replicas: {{ .Values.worker.replicaCount }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: erp-platform
+      app.kubernetes.io/instance: {{ .Release.Name }}
+      app.kubernetes.io/component: worker
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: erp-platform
+        app.kubernetes.io/instance: {{ .Release.Name }}
+        app.kubernetes.io/component: worker
+    spec:
+      containers:
+        - name: worker
+          image: {{ include "erp-platform.apiImage" . }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          {{- include "erp-platform.envFrom" . | nindent 10 }}
+          env:
+            - name: WORKER_MODE
+              value: "1"
+          resources:
+            {{- toYaml .Values.worker.resources | nindent 12 }}

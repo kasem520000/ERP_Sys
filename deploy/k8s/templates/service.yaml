@@ -1,0 +1,35 @@
+# PHASE-059 (W-165 — T-13, D-15): the in-cluster services (the api's
+# own name is the BFF's ERP_API_URL target — the values' own contract).
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ template "erp-platform.name" . }}-api
+  labels:
+    {{- include "erp-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: api
+spec:
+  selector:
+    app.kubernetes.io/name: erp-platform
+    app.kubernetes.io/instance: {{ .Release.Name }}
+    app.kubernetes.io/component: api
+  ports:
+    - name: http
+      port: {{ .Values.service.apiPort }}
+      targetPort: http
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ template "erp-platform.name" . }}-web
+  labels:
+    {{- include "erp-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: web
+spec:
+  selector:
+    app.kubernetes.io/name: erp-platform
+    app.kubernetes.io/instance: {{ .Release.Name }}
+    app.kubernetes.io/component: web
+  ports:
+    - name: http
+      port: {{ .Values.service.webPort }}
+      targetPort: http

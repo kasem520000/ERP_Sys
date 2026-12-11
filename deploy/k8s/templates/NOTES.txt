@@ -1,0 +1,13 @@
+PHASE-059 (W-165) — the OPTIONAL Kubernetes chart (docker-compose stays
+the canonical reference — DEPLOYMENT.md §scope: "not a mandate").
+
+1. THE MIGRATION GATE ran as the pre-install/pre-upgrade hook
+   (erp_migrate role): a non-zero exit ABORTS the release — never a DB
+   rollback (MIGRATION_STRATEGY.md §1).
+2. The api + web planes are stateless — scale via the HPAs; the worker
+   is the SAME image with WORKER_MODE=1 (never a separate broker: the
+   queue of record stays PostgreSQL/pg-boss).
+3. The postgres-REFERENCE template (if enabled) is NOT FOR PRODUCTION —
+   the managed-PostgreSQL posture (PITR + nightly dumps) stays the rule.
+4. Verify: /health/live + /health/ready on the api service; the web
+   route via the ingress host {{ .Values.ingress.host }}.

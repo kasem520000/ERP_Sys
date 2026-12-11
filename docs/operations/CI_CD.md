@@ -145,3 +145,36 @@ mid-rollout — RELEASE_STRATEGY §Rollout).
 - Skips are visible: `paths-ignore` is limited to `docs/**` and markdown-only edits; any
   skipped security job (gitleaks, rls-catalog) shows as "expected — docs-only", not as a
   silent pass.
+
+## 10. The shipped deployment workflows (PHASE-059 W-165 — T-13, D-14, dated 2026-12-10)
+
+§5/§6/§7 above defined the contract; the three workflows below are the shipped
+implementation — **deploy workflows GATED, test workflows unchanged**:
+
+| Workflow | Trigger | The gate | What it does |
+|---|---|---|---|
+| [`deploy-staging.yml`](../../.github/workflows/deploy-staging.yml) | push to `main` (+ manual dispatch) | `environment: staging` | Builds the TWO release images (api/worker share ONE image — the `WORKER_MODE=1` law; web) with docker buildx, pushes them to GHCR under the repository namespace with `sha-<short>` + the moving `staging` tag (registry auth = the workflow-scoped `GITHUB_TOKEN` — §8: no long-lived PATs), records the immutable digests, and emits the **deploy hand-off summary**: the runbook §2 sequence with this run's exact digests — the hosting seam's operator channel executes it; the run URL + the migration-rehearsal log are the promotion evidence §6 requires. |
+| [`deploy-production.yml`](../../.github/workflows/deploy-production.yml) | **workflow_dispatch ONLY** — manual, tagged, evidenced | `environment: production` — **the approval gate** | The dispatch inputs ARE the §6 evidence table (the release tag; the staging rehearsal run URL ≤ 7 days old; the rollback tag; the three boolean confirmations: backups / release checklist / comms). The preflight verifies CI green on the exact tag (the checks API), refuses unconfirmed §6 rows, and requires the staging-proven digests in the registry; the promote job — held PENDING until the named required reviewers approve IN THE RUN — re-tags the SAME digests as `release-<tag>` (never a rebuild: what staging rehearsed is what production gets, bit-for-bit) and emits the production hand-off summary. |
+| [`rollback.yml`](../../.github/workflows/rollback.yml) | workflow_dispatch (`environment` + `image_tag` + the incident ref) | the SAME `environment:` as the deploy it reverses | §7 verbatim: the guard verifies the tag against GHCR (a previously released tag — never an unknown digest), the rollback job redeploys it under the same environment boundary, **migrations NEVER run** (the forward-only expand-contract law keeps the previous image compatible with the evolved schema), and the hand-off routes data-level faults to the incident + PITR decision tree (never a rollback candidate). |
+
+**The honest notes (D-14's own letter):**
+
+- **The approval-gate configuration lives in the REPOSITORY SETTINGS** — the `staging` and
+  `production` environments' protection rules (required reviewers, deployment branches) are
+  configured there; **the workflow ENFORCES the environment boundary** (nothing under
+  `environment: production` starts without the settings-level approval) but does not define
+  the approvers. A first-run setup checklist: create the two environments, attach the named
+  reviewers per CODEOWNERS, restrict `production` to tags.
+- **The hosting seam is documented, never faked**: the workflows publish real artifacts (GHCR
+  images + digests) and emit the runbook's exact execution sequence as the hand-off record;
+  the compose pull/restart executes on the hosting fleet by the operator channel (or a
+  self-hosted runner when one exists). Until that runner is wired, the workflow run URL +
+  the hand-off summary ARE the §5/§6 evidence artifacts.
+- **The test workflows stay untouched**: `ci.yml`, `ci-db.yml`, `ci-visual.yml` carry NO
+  environment gates — the test planes and the deploy planes never mix. The structural proof:
+  `apps/api/src/modules/platform_ops/__tests__/deploy-pipelines.spec.ts` asserts the three
+  deploy workflows' gates, order, and registry discipline against the raw YAML text, and
+  that the test workflows carry no `environment:` rows (the desktop-release-ci precedent).
+- **Kubernetes is optionality** ([DEPLOYMENT.md](DEPLOYMENT.md) §scope): the OPTIONAL chart
+  ([`deploy/k8s/`](../../deploy/k8s/README.md)) consumes the SAME GHCR tags; its
+  pre-upgrade hook job IS the migration gate under the `erp_migrate` role.

@@ -1,0 +1,57 @@
+# PHASE-059 (W-165 — T-13, D-15) — THE POSTGRES REFERENCE: **NOT FOR
+# PRODUCTION** (DEPLOYMENT.md's managed-PostgreSQL law): this template
+# exists for LOCAL KIND/cluster trials only. The production posture is a
+# MANAGED PostgreSQL 16 with PITR + the nightly dump contract
+# (BACKUP_RESTORE_RUNBOOK.md) — a self-hosted StatefulSet carries none of
+# that. Disabled by default (postgresReference.enabled: false).
+{{- if .Values.postgresReference.enabled }}
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: {{ template "erp-platform.name" . }}-postgres-reference
+  labels:
+    {{- include "erp-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: postgres-reference
+    # The warning rides the workload itself — the honest label:
+    platform.erp/reference-only: "true"
+spec:
+  serviceName: {{ template "erp-platform.name" . }}-postgres-reference
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: erp-platform
+      app.kubernetes.io/instance: {{ .Release.Name }}
+      app.kubernetes.io/component: postgres-reference
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: erp-platform
+        app.kubernetes.io/instance: {{ .Release.Name }}
+        app.kubernetes.io/component: postgres-reference
+        platform.erp/reference-only: "true"
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:16-alpine
+          ports:
+            - containerPort: 5432
+              name: pg
+          env:
+            - name: POSTGRES_DB
+              value: erp
+            - name: POSTGRES_USER
+              value: erp
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.secretEnvFrom | quote }}
+                  key: POSTGRES_PASSWORD
+          volumeClaimTemplates:
+            - metadata:
+                name: pgdata
+              spec:
+                accessModes: ["ReadWriteOnce"]
+                resources:
+                  requests:
+                    storage: {{ .Values.postgresReference.storage }}
+{{- end }}

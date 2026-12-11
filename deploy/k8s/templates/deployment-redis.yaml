@@ -1,0 +1,37 @@
+# PHASE-059 (W-165 — T-13, D-15): the OPTIONAL Redis driver (ADR-0021
+# §1): the in-process fallback is the default posture — enabling this
+# wires REDIS_URL for the two canon hot paths (the session-claims read +
+# the report snapshot read); THE QUEUE NEVER MOVES OFF POSTGRESQL, and
+# CACHE_KILL_SWITCH stays the emergency lever. Disabled by default.
+{{- if .Values.redis.enabled }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ template "erp-platform.name" . }}-redis
+  labels:
+    {{- include "erp-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: redis
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: erp-platform
+      app.kubernetes.io/instance: {{ .Release.Name }}
+      app.kubernetes.io/component: redis
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: erp-platform
+        app.kubernetes.io/instance: {{ .Release.Name }}
+        app.kubernetes.io/component: redis
+    spec:
+      containers:
+        - name: redis
+          image: redis:7-alpine
+          ports:
+            - containerPort: 6379
+              name: redis
+          resources:
+            requests: { cpu: 100m, memory: 128Mi }
+            limits: { memory: 256Mi }
+{{- end }}

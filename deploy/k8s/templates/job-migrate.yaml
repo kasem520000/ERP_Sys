@@ -1,0 +1,38 @@
+# PHASE-059 (W-165 — T-13, D-15): THE MIGRATION GATE — a Helm
+# pre-install/pre-upgrade HOOK job under the erp_migrate role
+# (MIGRATION_STRATEGY.md §1): non-zero exit = ABORT the release (never a
+# DB rollback). The credentials ride the operator-provided
+# 'erp-migrate-credentials' Secret (MIGRATE_DATABASE_URL) — the W-161
+# sweep's own law: the destructive paths never run on the app pool.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ template "erp-platform.name" . }}-migrate
+  labels:
+    {{- include "erp-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: migrate
+  annotations:
+    "helm.sh/hook": {{ .Values.migrate.hook | quote }}
+    "helm.sh/hook-weight": "0"
+    "helm.sh/hook-delete-policy": before-hook-creation
+spec:
+  backoffLimit: {{ .Values.migrate.backoffLimit }}
+  {{- with .Values.migrate.restartPolicy }}
+  restartPolicy: {{ . }}
+  {{- end }}
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: erp-platform
+        app.kubernetes.io/instance: {{ .Release.Name }}
+        app.kubernetes.io/component: migrate
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: migrate
+          image: {{ include "erp-platform.apiImage" . }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command: ["pnpm", "--filter", "@erp/api", "db:migrate"]
+          envFrom:
+            - secretRef:
+                name: erp-migrate-credentials

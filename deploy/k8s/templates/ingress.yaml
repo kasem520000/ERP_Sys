@@ -1,0 +1,32 @@
+# PHASE-059 (W-165 — T-13, D-15): the ingress (the LB layer — the
+# topology's own front; TLS is the operator's cert-manager or the
+# referenced Secret, never chart-generated).
+{{- if .Values.ingress.enabled }}
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ template "erp-platform.name" . }}
+  labels:
+    {{- include "erp-platform.labels" . | nindent 4 }}
+spec:
+  {{- with .Values.ingress.className }}
+  ingressClassName: {{ . | quote }}
+  {{- end }}
+  rules:
+    - host: {{ .Values.ingress.host | quote }}
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ template "erp-platform.name" . }}-web
+                port:
+                  number: {{ .Values.service.webPort }}
+  {{- if .Values.ingress.tls.enabled }}
+  tls:
+    - hosts:
+        - {{ .Values.ingress.host | quote }}
+      secretName: {{ .Values.ingress.tls.secretName | quote }}
+  {{- end }}
+{{- end }}
