@@ -12,11 +12,14 @@ import { StatusService } from "./application/status-service";
 import { SupportService } from "./application/support-service";
 import { KbService } from "./application/kb-service";
 import { SystemHealthService } from "./application/health-service";
+import { FinopsService } from "./application/finops-service";
+import { ArchivalService } from "./application/archival-service";
 import { registerAutoDrillSweepJob } from "./infrastructure/auto-drill.job";
 import { registerBackupRunJob } from "./infrastructure/backup.job";
 import { registerExportRunJob } from "./infrastructure/export.job";
 import { registerQuotaSweepJob } from "./infrastructure/quota-sweep.job";
 import { registerSandboxExpirySweepJob } from "./infrastructure/sandbox-expiry.job";
+import { registerArchivalRunJob } from "./infrastructure/archival.job";
 import { JobsConsoleService } from "./application/jobs-console-service";
 import { PlatformBackupController } from "./presentation/backup.controller";
 import { PlatformExportController } from "./presentation/export.controller";
@@ -29,6 +32,8 @@ import { PublicSupportController } from "./presentation/public-support.controlle
 import { PublicKbController } from "./presentation/public-kb.controller";
 import { PlatformSupportConsoleController } from "./presentation/support-console.controller";
 import { SystemHealthController } from "./presentation/health.controller";
+import { PlatformFinopsController } from "./presentation/finops.controller";
+import { PlatformArchivalController } from "./presentation/archival.controller";
 
 /**
  * PHASE-059 (W-154 — T-02, CR-29/H-19, dated 2026-12-09): THE PLATFORM
@@ -97,6 +102,16 @@ import { SystemHealthController } from "./presentation/health.controller";
  * every act audited) + the public bilingual KB (the published-only
  * read, the designed counters) + the authoring/moderation console
  * (the DRAFT create + the review ladder — the author audit trail).
+ *
+ * PHASE-059 (W-167 — T-15, CR-29/PL-12 + PL-17/TB-33): THE FINOPS +
+ * ARCHIVAL join — the cloud-billing ingestion (the documented CSV
+ * shape, idempotent on the natural key, append-only evidence) with
+ * the per-tenant/module allocation views (the four-axis-mean split
+ * over the W-157 quota counters) + the cold-storage archival policy
+ * plane (the documented export-catalog classes, the cutoff derived
+ * at the DB's own clock, the erp.archive/1 cold bundle over the
+ * snapshot substrate, the restore-note act against a byte-verified
+ * artifact — ZERO delete paths, the INV-042 discipline carried).
  *
  * The layer rules carried: the stores-before pattern (the registers'
  * ONLY writers live in infrastructure); the queue of record is pg-boss
@@ -167,6 +182,18 @@ import { SystemHealthController } from "./presentation/health.controller";
     // aggregate; NO permission key, NO platform leak; the anonymous +
     // tenant-less shapes render the UnauthenticatedError floor).
     SystemHealthController,
+    // PHASE-059 (W-167 — T-15, PL-12): the FinOps console's session-plane
+    // family on the 0195-seeded platform.finops key (matrix §3.35;
+    // platform_admin only — the 0060 law; ROUTE_PERMISSIONS 1,597 →
+    // 1,600 in the same increment — the ingestion act + the allocation
+    // board + the evidence page).
+    PlatformFinopsController,
+    // PHASE-059 (W-167 — T-15, PL-17/TB-33): the archival console's
+    // session-plane family on the 0195-seeded platform.archival key
+    // (matrix §3.35; platform_admin only; ROUTE_PERMISSIONS 1,600 →
+    // 1,605 in the same increment — the policy create + the register
+    // board + the cancel + the download + the restore-note act).
+    PlatformArchivalController,
   ],
   providers: [
     // PHASE-059 (W-154 — T-02, D-02): the backup/restore service — the
@@ -219,6 +246,20 @@ import { SystemHealthController } from "./presentation/health.controller";
     // detail's own read + the 0198 public incidents lane + this wave's
     // own boss-catalog aggregate).
     SystemHealthService,
+    // PHASE-059 (W-167 — T-15, PL-12, D-17): the FinOps service — the
+    // cloud-billing ingestion over the documented CSV shape
+    // (validation-first, idempotent on the natural key) + the
+    // allocation board (the four-axis-mean split of the shared pool,
+    // exact minor-unit math) + the evidence page (the register read in
+    // the caller's chosen scope).
+    FinopsService,
+    // PHASE-059 (W-167 — T-15, PL-17/TB-33, D-18): the archival service
+    // — the cold-storage policy plane (the class-catalog membership,
+    // the cutoff derived at the DB's own clock, the cold bundle over
+    // the snapshot substrate, the artifact discipline, the restore-note
+    // act against a byte-verified artifact; ZERO delete paths — the
+    // INV-042 discipline carried).
+    ArchivalService,
   ],
   exports: [
     BackupService,
@@ -229,6 +270,7 @@ import { SystemHealthController } from "./presentation/health.controller";
     StatusService,
     SupportService,
     KbService,
+    ArchivalService,
   ],
 })
 export class PlatformOpsModule implements OnModuleInit {
@@ -237,6 +279,7 @@ export class PlatformOpsModule implements OnModuleInit {
     @Inject(ExportService) private readonly exports: ExportService,
     @Inject(QuotaService) private readonly quotas: QuotaService,
     @Inject(SandboxExpiryService) private readonly sandboxExpiry: SandboxExpiryService,
+    @Inject(ArchivalService) private readonly archival: ArchivalService,
   ) {}
 
   async onModuleInit(): Promise<void> {
@@ -265,5 +308,11 @@ export class PlatformOpsModule implements OnModuleInit {
     // demo-data cleanup; the same degraded-boot discipline verbatim;
     // the 040 provisioning plane stands untouched).
     await registerSandboxExpirySweepJob(this.sandboxExpiry).catch(() => undefined);
+    // PHASE-059 (W-167 — T-15, D-18): the archival worker transport —
+    // the on-demand cold-run lane (the policy create enqueues; the
+    // worker seals the cold bundle through the SAME implementation the
+    // DB spec drives; the export queue's own degraded-boot discipline
+    // verbatim; the pg-boss engine itself never modified).
+    await registerArchivalRunJob(this.archival).catch(() => undefined);
   }
 }

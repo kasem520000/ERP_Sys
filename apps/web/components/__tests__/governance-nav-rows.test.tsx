@@ -73,10 +73,10 @@ describe("PHASE-058 W-147 — the governance boards' navigation rows (NAV_ITEMS 
     expect(NAV_GROUPS.length).toBe(14);
   });
 
-  it("NAV_ITEMS 156 → 170 — the governance eleven + the federation settings' three are the wave's exact count (PHASE-059 W-159 extends the standing count 170 → 171 — the platform jobs-console row; PHASE-059 W-161 extends the standing count 171 → 172 — the platform sandboxes-console row; PHASE-059 W-162 extends the standing count 172 → 173 — the platform status-ops console row; PHASE-059 W-163 extends the standing count 173 → 175 — the support workspace + KB authoring rows; PHASE-059 W-164 extends the standing count 175 → 176 — the tenant plane's system-health row)", () => {
+  it("NAV_ITEMS 156 → 170 — the governance eleven + the federation settings' three are the wave's exact count (PHASE-059 W-159 extends the standing count 170 → 171 — the platform jobs-console row; PHASE-059 W-161 extends the standing count 171 → 172 — the platform sandboxes-console row; PHASE-059 W-162 extends the standing count 172 → 173 — the platform status-ops console row; PHASE-059 W-163 extends the standing count 173 → 175 — the support workspace + KB authoring rows; PHASE-059 W-164 extends the standing count 175 → 176 — the tenant plane's system-health row; PHASE-059 W-167 extends the standing count 176 → 178 — the platform finops-console + cold-archival rows)", () => {
     expect(NAV_ITEMS.filter((item) => item.parentGroup === "governance")).toHaveLength(11);
     expect(NAV_ITEMS.filter((item) => item.id.startsWith("settings.federation_"))).toHaveLength(3);
-    expect(NAV_ITEMS).toHaveLength(176);
+    expect(NAV_ITEMS).toHaveLength(178);
   });
 
   it("every governance row carries the 0187-seeded flag + permission; the federation rows the SSO flag", () => {

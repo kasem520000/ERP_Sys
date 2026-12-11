@@ -1393,6 +1393,133 @@ const paymentLinksDataset: AnalyticsDataset = {
 };
 
 /**
+ * PHASE-059 (W-167 — T-15, CR-29/PL-12, D-17, dated 2026-12-11): THE
+ * OPS FINOPS DATASET — the tenant's OWN cost-allocation plane through
+ * the governed picks (the phase doc §2 item 13's letter: «cost
+ * allocation views per tenant/module, ingesting cloud billing exports
+ * joined to the quota usage counters»). The DATA-SLOT law holds: the
+ * root register is platform_ops' own 0194 ingestion register, the quota
+ * join the W-157 counters' own row — never a parallel copy, never a
+ * recomputed allocation (the SHARED pool's split is the OPERATOR
+ * console's own documented formula — platform.finops — and never a
+ * dataset-recomputed contradiction; this dataset reads ONLY the
+ * tenant-labeled lines the RLS session GUC itself scopes).
+ *
+ * THE TENANT-SCOPING LAW (0194 §4's RLS policy): the dataset runs
+ * inside withTenant like every governed dataset — the tenant GUC sees
+ * exactly its own labeled lines; the NULL-tenant platform-shared lines
+ * are invisible to the tenant plane by the register's own policy (the
+ * audit-ledger platform-rows shape) and belong to the operator board.
+ */
+const opsFinopsDataset: AnalyticsDataset = {
+  id: "ops_finops",
+  title: { ar: "تكاليف التشغيل المخصصة", en: "Allocated FinOps costs" },
+  description: {
+    ar: "تحليلات التكاليف المخصصة حسب الفترة والخدمة والوحدة مع محاور الاستخدام",
+    en: "Allocated cost analytics by period, service and module with the usage axes",
+  },
+  sourceModule: "platform_ops",
+  baseFrom: "FROM finops_cost_records fcr",
+  scopeConditions: [],
+  joins: [
+    {
+      id: "quotas",
+      // The W-157 counters' own row (ONE per tenant — 0194's strict
+      // unique; the composite-tenant-safe join law).
+      sql: "JOIN tenant_quotas tq ON tq.tenant_id = fcr.tenant_id",
+      mandatory: false,
+    },
+  ],
+  dimensions: [
+    {
+      id: "billing_period",
+      label: { ar: "فترة الفوترة", en: "Billing period" },
+      expr: "fcr.billing_period",
+      dataType: "text",
+      hierarchyGroup: "time",
+      hierarchyLevel: 1,
+    },
+    {
+      id: "service",
+      label: { ar: "الخدمة السحابية", en: "Cloud service" },
+      expr: "fcr.service",
+      dataType: "text",
+    },
+    {
+      id: "module",
+      label: { ar: "الوحدة", en: "Module" },
+      expr: "fcr.module",
+      dataType: "text",
+    },
+    {
+      id: "source",
+      label: { ar: "مصدر التصدير", en: "Export source" },
+      expr: "fcr.source",
+      dataType: "text",
+    },
+  ],
+  measures: [
+    {
+      id: "cost_total",
+      label: { ar: "إجمالي التكلفة", en: "Cost total" },
+      expr: "SUM(fcr.cost_amount)::text",
+    },
+    {
+      id: "cost_lines",
+      label: { ar: "عدد البنود", en: "Cost lines" },
+      expr: "COUNT(*)::int",
+    },
+    {
+      id: "storage_used",
+      label: { ar: "التخزين المستخدم (بايت)", en: "Storage used (bytes)" },
+      expr: "MAX(tq.storage_bytes_used)::text",
+      requiresJoins: ["quotas"],
+    },
+    {
+      id: "documents_used",
+      label: { ar: "المستندات المستخدمة", en: "Documents used" },
+      expr: "MAX(tq.document_count_used)::int",
+      requiresJoins: ["quotas"],
+    },
+  ],
+  filters: [
+    {
+      id: "billing_period",
+      label: { ar: "فترة الفوترة", en: "Billing period" },
+      expr: "fcr.billing_period",
+      valueType: "text",
+      operators: ["eq", "in", "gte", "lte"],
+      defaultOperator: "eq",
+    },
+    {
+      id: "service",
+      label: { ar: "الخدمة", en: "Service" },
+      expr: "fcr.service",
+      valueType: "text",
+      operators: ["eq", "in"],
+      defaultOperator: "eq",
+    },
+    {
+      id: "module",
+      label: { ar: "الوحدة", en: "Module" },
+      expr: "fcr.module",
+      valueType: "text",
+      operators: ["eq", "in", "is_null", "not_null"],
+      defaultOperator: "eq",
+    },
+  ],
+  // The review-time EXPLAIN evidence (the heaviest legal pick — all
+  // dimensions grouped, all measures aggregated — over the 200-row
+  // reference fleet) rode 16.46 estimated cost at the W-167 review:
+  // the register rides the ix_finops_records_tenant_period index and
+  // the quota join the uq_tenant_quotas_tenant unique — the 1,500
+  // budget holds with two orders of magnitude of headroom. The
+  // evidence log lives in the wave's envelope
+  // (ops-finops-explain-w167.log).
+  budget: { maxEstimatedCost: 1500, statementTimeoutMs: 10000 },
+};
+
+/**
  * THE REGISTRY — frozen, code-reviewed, additive. The catalog order is the
  * builder's display order. Adding a dataset requires the contribution
  * contract (ANALYTICS_DATASETS.md): whitelist review + EXPLAIN evidence at
@@ -1410,6 +1537,7 @@ export const DATASETS: readonly AnalyticsDataset[] = Object.freeze([
   supplierInvoicesDataset,
   treasuryReceiptsDataset,
   paymentLinksDataset,
+  opsFinopsDataset,
 ]);
 
 const DATASET_INDEX: ReadonlyMap<string, AnalyticsDataset> = new Map(

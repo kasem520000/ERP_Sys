@@ -10324,6 +10324,72 @@ export interface Dictionary {
   priorityVocabLow: string;
   priorityVocabNormal: string;
   priorityVocabUrgent: string;
+  // PHASE-059 (W-167 — T-15, PL-12/PL-17): the FinOps + cold-archival
+  // consoles (platform.ops_console; the 0194 job-ladder vocabulary the
+  // archival register rides — jobLadderStatusLabel's own map).
+  jobVocabQueued: string;
+  jobVocabRunning: string;
+  jobVocabCompleted: string;
+  jobVocabFailed: string;
+  jobVocabCancelled: string;
+  finopsConsoleTitle: string;
+  finopsConsoleSubtitle: string;
+  finopsConsoleBoardTitle: string;
+  finopsConsoleRefresh: string;
+  finopsConsolePeriodLabel: string;
+  finopsConsolePeriodShape: string;
+  finopsConsoleFormula: string;
+  finopsConsoleFleet: string;
+  finopsConsolePoolLines: string;
+  finopsConsoleNoPool: string;
+  finopsConsoleColTenant: string;
+  finopsConsoleColWeight: string;
+  finopsConsoleColCosts: string;
+  finopsConsoleColModules: string;
+  finopsConsoleColEvidence: string;
+  finopsConsoleDirect: string;
+  finopsConsoleAllocated: string;
+  finopsConsoleEmpty: string;
+  finopsConsoleEvidenceAction: string;
+  finopsConsoleIngestTitle: string;
+  finopsConsoleSourceLabel: string;
+  finopsConsoleCsvLabel: string;
+  finopsConsoleIngestAction: string;
+  finopsConsoleIngestedToast: string;
+  finopsConsoleIngestedInserted: string;
+  finopsConsoleIngestedSkipped: string;
+  finopsConsoleSharedRecordsAction: string;
+  finopsConsoleRecordsTitle: string;
+  finopsConsoleNoRecords: string;
+  finopsConsoleSharedLine: string;
+  finopsConsoleFootnote: string;
+  archivalConsoleTitle: string;
+  archivalConsoleSubtitle: string;
+  archivalConsoleCreateTitle: string;
+  archivalConsoleClassLabel: string;
+  archivalConsoleYearsLabel: string;
+  archivalConsoleCreateAction: string;
+  archivalConsoleCreatedToast: string;
+  archivalConsoleBoardTitle: string;
+  archivalConsoleRefresh: string;
+  archivalConsoleColJobNo: string;
+  archivalConsoleColClass: string;
+  archivalConsoleColYears: string;
+  archivalConsoleColCutoff: string;
+  archivalConsoleColStatus: string;
+  archivalConsoleColRows: string;
+  archivalConsoleColActs: string;
+  archivalConsoleCancelAction: string;
+  archivalConsoleCancelledToast: string;
+  archivalConsoleDownloadAction: string;
+  archivalConsoleRestoreAction: string;
+  archivalConsoleRestoreTitle: string;
+  archivalConsoleRestoreHint: string;
+  archivalConsoleRestoreNoteLabel: string;
+  archivalConsoleRestoreConfirm: string;
+  archivalConsoleRestoreToast: string;
+  archivalConsoleEmpty: string;
+  archivalConsoleFootnote: string;
 }
 
 const ar: Dictionary = {
@@ -20601,7 +20667,71 @@ const ar: Dictionary = {
   priorityVocabLow: "منخفضة",
   priorityVocabNormal: "عادية",
   priorityVocabUrgent: "عاجلة",
-
+  // PHASE-059 (W-167 — T-15): the 0194 job-ladder vocabulary + the FinOps
+  // + archival consoles.
+  jobVocabQueued: "في الانتظار",
+  jobVocabRunning: "قيد التشغيل",
+  jobVocabCompleted: "مكتملة",
+  jobVocabFailed: "فاشلة",
+  jobVocabCancelled: "ملغاة",
+  finopsConsoleTitle: "تكاليف التشغيل — FinOps",
+  finopsConsoleSubtitle: "لوحة توزيع تكاليف السحابة: الاستيعاب على شكل CSV الموثق، وآراء التوزيع حسب المستأجر والوحدة، ومجموعة الأسطر المشتركة تُقسم بالصيغة الموثقة (المتوسط الرباعي للمحاور).",
+  finopsConsoleBoardTitle: "توزيع التكاليف",
+  finopsConsoleRefresh: "تحديث",
+  finopsConsolePeriodLabel: "الفترة (YYYY-MM)",
+  finopsConsolePeriodShape: "أدخل الفترة بصيغة YYYY-MM (مثال 2026-11)",
+  finopsConsoleFormula: "الصيغة: المتوسط الرباعي للمحاور (التخزين · المستندات · نداءات الواجهة · تشغيلات التقارير)",
+  finopsConsoleFleet: "حجم الأسطول:",
+  finopsConsolePoolLines: "سطر",
+  finopsConsoleNoPool: "لا توجد أسطر تكلفة مشتركة لهذه الفترة — لا شيء يُقسم.",
+  finopsConsoleColTenant: "المستأجر",
+  finopsConsoleColWeight: "الوزن",
+  finopsConsoleColCosts: "التكاليف (مباشر + مخصص)",
+  finopsConsoleColModules: "الوحدات",
+  finopsConsoleColEvidence: "السجل",
+  finopsConsoleDirect: "مباشر",
+  finopsConsoleAllocated: "مخصص",
+  finopsConsoleEmpty: "لا توجد بنود تكلفة لهذه الفترة بعد",
+  finopsConsoleEvidenceAction: "عرض البنود",
+  finopsConsoleIngestTitle: "استيعاب تصدير الفوترة",
+  finopsConsoleSourceLabel: "مصدر التصدير (1–40 حرفًا)",
+  finopsConsoleCsvLabel: "أسطر CSV (العنوان الموثق ثم الأسطر)",
+  finopsConsoleIngestAction: "استيعاب",
+  finopsConsoleIngestedToast: "تم الاستيعاب",
+  finopsConsoleIngestedInserted: "أُدرج",
+  finopsConsoleIngestedSkipped: "تخطّي (مفتاح طبيعي)",
+  finopsConsoleSharedRecordsAction: "بنود المجموعة المشتركة",
+  finopsConsoleRecordsTitle: "بنود السجل",
+  finopsConsoleNoRecords: "لا توجد بنود في هذا النطاق",
+  finopsConsoleSharedLine: "سطر مشترك (منصة)",
+  finopsConsoleFootnote: "السجل أدلة مُلحقة فقط: السطر لا يُعدَّل أبداً والتصحيحات تصل كأسطر جديدة؛ إعادة استيعاب نفس التصدير تتخطّى الأسطر المكرّرة بالمفتاح الطبيعي.",
+  archivalConsoleTitle: "الأرشفة الباردة — سياسات النسخ",
+  archivalConsoleSubtitle: "سجل سياسات الأرشفة الباردة لكل فئة كيانات موثقة: النسخة الباردة إضافية أبداً — لا حذف إطلاقاً (نظام INV-042)، ومسار الاستعادة موثق في دليل التشغيل.",
+  archivalConsoleCreateTitle: "سياسة أرشفة جديدة",
+  archivalConsoleClassLabel: "فئة الكيان (من الكتالوج الموثق)",
+  archivalConsoleYearsLabel: "سنوات الاحتفاظ",
+  archivalConsoleCreateAction: "إنشاء السياسة",
+  archivalConsoleCreatedToast: "أُنشئت السياسة",
+  archivalConsoleBoardTitle: "سجل مهام الأرشفة",
+  archivalConsoleRefresh: "تحديث",
+  archivalConsoleColJobNo: "رقم المهمة",
+  archivalConsoleColClass: "الفئة",
+  archivalConsoleColYears: "السنوات",
+  archivalConsoleColCutoff: "حد القطع",
+  archivalConsoleColStatus: "الحالة",
+  archivalConsoleColRows: "الصفوف المؤرشفة",
+  archivalConsoleColActs: "الإجراءات",
+  archivalConsoleCancelAction: "إلغاء",
+  archivalConsoleCancelledToast: "أُلغيت",
+  archivalConsoleDownloadAction: "تنزيل النسخة",
+  archivalConsoleRestoreAction: "تسجيل استعادة",
+  archivalConsoleRestoreTitle: "تسجيل دليل الاستعادة",
+  archivalConsoleRestoreHint: "يقرأ النظام النسخة الباردة ويتحقق من بصمة SHA-256 قبل تسجيل الدليل — لا يُسجَّل دليل على نسخة غير قابلة للقراءة.",
+  archivalConsoleRestoreNoteLabel: "ملاحظة الاستعادة (1–500 حرف)",
+  archivalConsoleRestoreConfirm: "تسجيل",
+  archivalConsoleRestoreToast: "سُجّلت الاستعادة",
+  archivalConsoleEmpty: "لا توجد مهام أرشفة",
+  archivalConsoleFootnote: "الأرشفة نسخة إضافية فقط: لا يُحذف أي صف أبداً، وحد القطع يُشتق من سنوات الاحتفاظ على ساعة قاعدة البيانات نفسها، والصفوف الحية تبقى كما هي.",
 };
 
 const en: Dictionary = {
@@ -30898,7 +31028,71 @@ const en: Dictionary = {
   priorityVocabLow: "Low",
   priorityVocabNormal: "Normal",
   priorityVocabUrgent: "Urgent",
-
+  // PHASE-059 (W-167 — T-15): the 0194 job-ladder vocabulary + the FinOps
+  // + archival consoles.
+  jobVocabQueued: "Queued",
+  jobVocabRunning: "Running",
+  jobVocabCompleted: "Completed",
+  jobVocabFailed: "Failed",
+  jobVocabCancelled: "Cancelled",
+  finopsConsoleTitle: "FinOps costs",
+  finopsConsoleSubtitle: "The cloud-billing allocation board: CSV ingestion over the documented shape, the per-tenant/module allocation views, and the shared pool split by the documented formula (the four-axis mean).",
+  finopsConsoleBoardTitle: "Cost allocation",
+  finopsConsoleRefresh: "Refresh",
+  finopsConsolePeriodLabel: "Period (YYYY-MM)",
+  finopsConsolePeriodShape: "Enter the period as YYYY-MM (e.g. 2026-11)",
+  finopsConsoleFormula: "Formula: the four-axis mean (storage · documents · API calls · report runs)",
+  finopsConsoleFleet: "Fleet:",
+  finopsConsolePoolLines: "lines",
+  finopsConsoleNoPool: "No shared cost lines for this period — nothing to split.",
+  finopsConsoleColTenant: "Tenant",
+  finopsConsoleColWeight: "Weight",
+  finopsConsoleColCosts: "Costs (direct + allocated)",
+  finopsConsoleColModules: "Modules",
+  finopsConsoleColEvidence: "Register",
+  finopsConsoleDirect: "direct",
+  finopsConsoleAllocated: "allocated",
+  finopsConsoleEmpty: "No cost lines for this period yet",
+  finopsConsoleEvidenceAction: "View lines",
+  finopsConsoleIngestTitle: "Billing-export ingestion",
+  finopsConsoleSourceLabel: "Export source (1–40 chars)",
+  finopsConsoleCsvLabel: "CSV lines (the documented header, then the rows)",
+  finopsConsoleIngestAction: "Ingest",
+  finopsConsoleIngestedToast: "Ingested",
+  finopsConsoleIngestedInserted: "inserted",
+  finopsConsoleIngestedSkipped: "skipped (natural key)",
+  finopsConsoleSharedRecordsAction: "Shared-pool lines",
+  finopsConsoleRecordsTitle: "Register lines",
+  finopsConsoleNoRecords: "No lines in this scope",
+  finopsConsoleSharedLine: "shared (platform) line",
+  finopsConsoleFootnote: "The register is append-only evidence: a line is never edited, corrections arrive as new lines, and re-ingesting the same export skips duplicates on the natural key.",
+  archivalConsoleTitle: "Cold archival — policy register",
+  archivalConsoleSubtitle: "The cold-storage archival policy register per documented entity class: the cold bundle is an ADDITIONAL copy — never a delete (the INV-042 law) — and the restore path is documented in the runbook.",
+  archivalConsoleCreateTitle: "New archival policy",
+  archivalConsoleClassLabel: "Entity class (from the documented catalog)",
+  archivalConsoleYearsLabel: "Retention years",
+  archivalConsoleCreateAction: "Create policy",
+  archivalConsoleCreatedToast: "Policy created",
+  archivalConsoleBoardTitle: "Archival job register",
+  archivalConsoleRefresh: "Refresh",
+  archivalConsoleColJobNo: "Job no.",
+  archivalConsoleColClass: "Class",
+  archivalConsoleColYears: "Years",
+  archivalConsoleColCutoff: "Cutoff",
+  archivalConsoleColStatus: "Status",
+  archivalConsoleColRows: "Rows archived",
+  archivalConsoleColActs: "Actions",
+  archivalConsoleCancelAction: "Cancel",
+  archivalConsoleCancelledToast: "Cancelled",
+  archivalConsoleDownloadAction: "Download bundle",
+  archivalConsoleRestoreAction: "Record restore",
+  archivalConsoleRestoreTitle: "Record the restore evidence",
+  archivalConsoleRestoreHint: "The server reads the cold bundle back and verifies the SHA-256 before the note lands — no evidence is ever recorded against unreadable bytes.",
+  archivalConsoleRestoreNoteLabel: "Restore note (1–500 chars)",
+  archivalConsoleRestoreConfirm: "Record",
+  archivalConsoleRestoreToast: "Restore recorded",
+  archivalConsoleEmpty: "No archival jobs",
+  archivalConsoleFootnote: "The cold archive is an additional copy only: no row is ever deleted, the cutoff derives from the retention years at the database's own clock, and the live rows stay untouched.",
 };
 
 const dictionaries: Record<Locale, Dictionary> = { ar, en };

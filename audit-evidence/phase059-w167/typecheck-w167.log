@@ -1,0 +1,77 @@
+
+> erp-platform@0.1.0 typecheck /home/z/ERP_Sys
+> turbo run typecheck --concurrency\=1
+
+
+   • turbo 2.11.10
+   • Packages in scope: @erp/api, @erp/config, @erp/contracts, @erp/desktop, @erp/domain-core, @erp/mobile, @erp/sync-core, @erp/ui, @erp/web
+   • Running typecheck in 9 packages
+   • Remote caching disabled
+
+@erp/mobile:typecheck: cache miss, executing d2d76495c3f0bf38
+@erp/mobile:typecheck: 
+@erp/mobile:typecheck: > @erp/mobile@0.1.0 typecheck /home/z/ERP_Sys/apps/mobile
+@erp/mobile:typecheck: > tsc --noEmit -p tsconfig.json
+@erp/mobile:typecheck: 
+@erp/web:typecheck: cache miss, executing 87c3984d785fd557
+@erp/web:typecheck: 
+@erp/web:typecheck: > @erp/web@0.1.0 typecheck /home/z/ERP_Sys/apps/web
+@erp/web:typecheck: > tsc --noEmit -p tsconfig.json
+@erp/web:typecheck: 
+@erp/contracts:typecheck: cache miss, executing dd3a45a3b4ff8d0f
+@erp/contracts:typecheck: 
+@erp/contracts:typecheck: > @erp/contracts@0.1.0 typecheck /home/z/ERP_Sys/packages/contracts
+@erp/contracts:typecheck: > tsc --noEmit -p tsconfig.json
+@erp/contracts:typecheck: 
+@erp/domain-core:typecheck: cache miss, executing 3cea39e423e7b9c6
+@erp/domain-core:typecheck: 
+@erp/domain-core:typecheck: > @erp/domain-core@0.1.0 typecheck /home/z/ERP_Sys/packages/domain-core
+@erp/domain-core:typecheck: > tsc --noEmit -p tsconfig.json
+@erp/domain-core:typecheck: 
+@erp/ui:typecheck: cache miss, executing 0ffcfc73ca712466
+@erp/ui:typecheck: 
+@erp/ui:typecheck: > @erp/ui@1.0.0 typecheck /home/z/ERP_Sys/packages/ui
+@erp/ui:typecheck: > tsc --noEmit -p tsconfig.json
+@erp/ui:typecheck: 
+@erp/sync-core:typecheck: cache miss, executing 1a0f4dc796c2893a
+@erp/sync-core:typecheck: 
+@erp/sync-core:typecheck: > @erp/sync-core@0.1.0 typecheck /home/z/ERP_Sys/packages/sync-core
+@erp/sync-core:typecheck: > tsc --noEmit -p tsconfig.json
+@erp/sync-core:typecheck: 
+@erp/api:typecheck: cache miss, executing 18a13742e64fd852
+@erp/api:typecheck: 
+@erp/api:typecheck: > @erp/api@0.1.0 typecheck /home/z/ERP_Sys/apps/api
+@erp/api:typecheck: > tsc --noEmit -p tsconfig.json
+@erp/api:typecheck: 
+@erp/api:typecheck: Killed
+@erp/api:typecheck:  ELIFECYCLE  Command failed with exit code 137.
+@erp/desktop:typecheck: cache miss, executing ad5eb8b53520f995
+@erp/api#typecheck:  ERROR  command (/home/z/ERP_Sys/apps/api) /home/z/.local/bin/pnpm run typecheck exited (137)
+
+ Tasks:    6 successful, 8 total
+Cached:    0 cached, 8 total
+  Time:    1m8.13s 
+Failed:    @erp/api#typecheck
+
+ ERROR  run failed: command  exited (137)
+ ELIFECYCLE  Command failed with exit code 137.
+
+> @erp/api@0.1.0 typecheck /home/z/ERP_Sys/apps/api
+> tsc --noEmit -p tsconfig.json
+
+src/__db__/platform-ops/finops-allocation.db.spec.ts(123,66): error TS2345: Argument of type 'number | undefined' is not assignable to parameter of type 'Value'.
+  Type 'undefined' is not assignable to type 'Value'.
+/home/z/ERP_Sys/apps/api:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @erp/api@0.1.0 typecheck: `tsc --noEmit -p tsconfig.json`
+Exit status 2
+
+> @erp/api@0.1.0 typecheck /home/z/ERP_Sys/apps/api
+> tsc --noEmit -p tsconfig.json
+
+Scope: 3 of 10 workspace projects
+packages/sync-core typecheck$ tsc --noEmit -p tsconfig.json
+packages/ui typecheck$ tsc --noEmit -p tsconfig.json
+packages/sync-core typecheck: Done
+packages/ui typecheck: Done
+apps/desktop typecheck$ tsc --noEmit -p tsconfig.json
+apps/desktop typecheck: Done

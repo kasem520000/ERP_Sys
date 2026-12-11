@@ -253,9 +253,56 @@ is the wave's evidence envelope (`audit-evidence/phase059-w154/`).
 - **Later versions:** treasury, payroll, fixed assets, budgets, the manufacturing/CRM
   planes — each bump dated here with its closure derivation.
 
+## 7. The cold bundle — `erp.archive/1` (the `platform.archival` plane, T-15/W-167)
+
+The cold-storage archival policy register (`archival_jobs`, the `ARC-YYYY-NNNNNN`
+numbers) rides the SAME substrate a THIRD time: the SAME documented catalog (ONE class
+per policy job), the SAME raw-row extraction (`to_jsonb(t.*)::text`, id order), the
+SAME canonical formula for `canonicalSha256` — with the **cutoff predicate** as the
+only new axis (`created_at < cutoff_date`, the policy row's own derived boundary) and
+the retention evidence carried in the envelope:
+
+```json
+{
+  "format": "erp.archive/1",
+  "sourceTenantId": "<uuid>",
+  "entityClass": "uoms",
+  "retentionYears": 7,
+  "cutoffDate": "2019-12-11",
+  "takenAt": "<ISO-8601 UTC>",
+  "canonicalSha256": "<sha256 — the same canonical formula, over the dormant rows>",
+  "rowsArchived": 3,
+  "classSums": { "uoms": {} },
+  "classes": [
+    { "key": "uoms", "table": "uoms", "count": 3, "rows": [ { …dormant rows, verbatim PG wire… } ] }
+  ]
+}
+```
+
+- **THE ARCHIVAL LAW (INV-042 carried):** the cold archive is an **ADDITIONAL copy** —
+  the run never deletes the live rows (zero delete paths by construction); the
+  classes the 058 retention substrate pins to ANONYMIZE stay the retention job's own.
+- **The run** reads the dormant rows in ONE REPEATABLE READ transaction (the
+  snapshot substrate's own point-in-time shape) and seals through the files module's
+  sealed write path (the artifact folder `cold_archive`, the name
+  `<jobNo>.archive.json`); the register row records the artifact discipline (URI +
+  SHA-256 + rows count).
+- **The restore path** is documented at
+  [ARCHIVAL_RUNBOOK.md](ARCHIVAL_RUNBOOK.md) §3: the compliance read (presign →
+  byte-verify the SHA-256 → read the rows) and the reconstruction case (the §4
+  restore discipline applies verbatim over the single-class scope — a fresh-target
+  act, never a write-back into a live register). **The restore-note act records the
+  restore evidence against a byte-verified artifact only** — the server re-reads the
+  sealed bundle and asserts the digest before the note lands (a restore claim on
+  unreadable bytes refuses typed, never a fabricated green).
+
 > **Changelog:** v1 (2026-12-09, PHASE-059 W-154) — the twenty-one-class foundation; the
 > two-tier honesty; the canonical-digest drift proof; the recorded drill protocol.
 > v1.1 (2026-12-09, PHASE-059 W-155) — the portability bundle `erp.export/1` joins the
 > contract: the machine rows + the CSV alternates under the register's single
 > artifact, the reconstruction (TB-32) over the SAME restore machinery, the download
 > presign's A11 law.
+> v1.2 (2026-12-11, PHASE-059 W-167) — the cold bundle `erp.archive/1` joins the
+> contract: the cutoff-bounded single-class copy over the same rows wire, the
+> retention evidence in the envelope, the additional-copy law (never a delete), and
+> the documented restore-from-archive path (ARCHIVAL_RUNBOOK.md).

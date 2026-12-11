@@ -4156,3 +4156,20 @@ export function kbArticleStatusLabel(d: Dictionary, status: string): string {
   };
   return map[status] ?? status;
 }
+
+/**
+ * PHASE-059 (W-167 — T-15, D-18): the 0194 job-ladder vocabulary's label
+ * map (the archival register's own status ladder — QUEUED → RUNNING →
+ * COMPLETED | FAILED | CANCELLED; the ticketStatusLabel contract:
+ * unknown values pass verbatim).
+ */
+export function jobLadderStatusLabel(d: Dictionary, status: string): string {
+  const map: Record<string, string> = {
+    QUEUED: d.jobVocabQueued,
+    RUNNING: d.jobVocabRunning,
+    COMPLETED: d.jobVocabCompleted,
+    FAILED: d.jobVocabFailed,
+    CANCELLED: d.jobVocabCancelled,
+  };
+  return map[status] ?? status;
+}

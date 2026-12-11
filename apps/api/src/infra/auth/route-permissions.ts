@@ -1298,6 +1298,77 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/platform/kb/articles/:id",
     permission: "platform.kb",
   },
+  // PHASE-059 (W-167 — T-15, CR-29/PL-12, dated 2026-12-11; the
+  // 0195-seeded platform.finops key — matrix §3.35): the FinOps
+  // console's session-plane family over the 0194 ingestion register —
+  // the billing-export ingestion act (the documented CSV shape,
+  // validation-first, idempotent on the natural key, append-only
+  // evidence), the allocation board (the per-tenant/module views — the
+  // shared pool split by the documented four-axis-mean formula over
+  // the W-157 quota counters), and the evidence page (the register
+  // read, keyset-paginated, the caller's chosen scope). Every act
+  // audited on the platform ledger (`platform.finops.*`).
+  // platform_admin ONLY (the 0060 law); the web plane carries the
+  // platform.ops_console feature key (the W-159 precedent's documented
+  // divergence); the tenant-facing allocation analytics ride the
+  // governed `ops_finops` dataset in the 057 registry (D-17's dataset
+  // law), never these routes.
+  // ROUTE_PERMISSIONS 1,597 → 1,600.
+  {
+    method: "POST",
+    path: "/api/v1/platform/finops/ingest",
+    permission: "platform.finops",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/platform/finops/allocation",
+    permission: "platform.finops",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/platform/finops/records",
+    permission: "platform.finops",
+  },
+  // PHASE-059 (W-167 — T-15, CR-29/PL-17/TB-33, D-18; the
+  // 0195-seeded platform.archival key — matrix §3.35): the cold-storage
+  // archival console's session-plane family over the 0194 policy
+  // register — the policy create (the entity class from the documented
+  // export catalog + the retention years; the cutoff derived at the
+  // DB's own clock), the register board, the cancel act (QUEUED rows
+  // only), the sealed artifact's download presign (COMPLETED rows
+  // only), and the restore-note act (recorded against a byte-verified
+  // artifact only). Every act audited on the platform ledger
+  // (`platform.archival.*`). THE ARCHIVAL LAW: the cold archive is an
+  // ADDITIONAL copy — NO route deletes anything (the INV-042
+  // discipline carried; the live rows stay untouched).
+  // platform_admin ONLY (the 0060 law); the web plane carries the
+  // platform.ops_console feature key (the W-159 precedent).
+  // ROUTE_PERMISSIONS 1,600 → 1,605.
+  {
+    method: "POST",
+    path: "/api/v1/platform/archival/jobs",
+    permission: "platform.archival",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/platform/archival/jobs/:tenantId",
+    permission: "platform.archival",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/platform/archival/jobs/:tenantId/:jobId/cancel",
+    permission: "platform.archival",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/platform/archival/jobs/:tenantId/:jobId/download",
+    permission: "platform.archival",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/platform/archival/jobs/:tenantId/:jobId/restore-note",
+    permission: "platform.archival",
+  },
   // -- PHASE-004: tenancy tenant-plane routes (matrix §3.9) ---------------
   {
     method: "GET",

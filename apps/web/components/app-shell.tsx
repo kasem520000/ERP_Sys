@@ -80,6 +80,11 @@ const FALLBACK_CRUMBS: Record<string, { group?: keyof Dictionary; label: keyof D
   // registry-driven via NAV_ITEMS, these fallbacks cover nav-fetch failure).
   "platform/support": { group: "navPlatformSection", label: "supportConsoleTitle" },
   "platform/kb": { group: "navPlatformSection", label: "kbConsoleTitle" },
+  // -- PHASE-059 (W-167 — T-15): the FinOps + the cold-archival consoles
+  // (the same rule — registry-driven via NAV_ITEMS, these fallbacks cover
+  // nav-fetch failure).
+  "platform/finops": { group: "navPlatformSection", label: "finopsConsoleTitle" },
+  "platform/archival": { group: "navPlatformSection", label: "archivalConsoleTitle" },
   // -- PHASE-059 (W-164 — T-12): the tenant plane's system-health panel (the
   // same rule — registry-driven via NAV_ITEMS, this fallback covers
   // nav-fetch failure).

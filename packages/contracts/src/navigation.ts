@@ -2253,6 +2253,47 @@ export const NAV_ITEMS: readonly NavItem[] = [
     archetype: "list-search",
     order: 103,
   },
+  // PHASE-059 (W-167 — T-15, CR-29/PL-12, dated 2026-12-11): the FinOps
+  // console's nav row — the operator's board over the 0194 cloud-billing
+  // ingestion register (the allocation views per tenant/module — the
+  // shared pool split by the documented four-axis-mean formula — + the
+  // CSV ingestion act + the evidence page). The W-159 precedent's own
+  // gates carried verbatim: the `platform.ops_console` ENTITLEMENT key
+  // + the 0195-seeded `platform.finops` permission key (platform_admin
+  // only — the 0060 law).
+  {
+    id: "platform.finops",
+    parentGroup: "settings",
+    label: { ar: "تكاليف التشغيل — FinOps", en: "FinOps costs" },
+    icon: "banknote",
+    route: "/platform/finops",
+    permission: "platform.finops",
+    featureKey: "platform.ops_console",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 104,
+  },
+  // PHASE-059 (W-167 — T-15, CR-29/PL-17/TB-33): the cold-storage
+  // archival console's nav row — the operator's board over the 0194
+  // policy register (the per-class cold bundles, the artifact
+  // discipline, the restore-from-archive runbook path). The W-159
+  // precedent's own gates carried verbatim: the `platform.ops_console`
+  // ENTITLEMENT key + the 0195-seeded `platform.archival` permission
+  // key (platform_admin only — the 0060 law). THE ARCHIVAL LAW rides
+  // the surface: the cold archive is an ADDITIONAL copy — no act
+  // deletes (the INV-042 discipline).
+  {
+    id: "platform.archival",
+    parentGroup: "settings",
+    label: { ar: "الأرشفة الباردة", en: "Cold archival" },
+    icon: "archive",
+    route: "/platform/archival",
+    permission: "platform.archival",
+    featureKey: "platform.ops_console",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 105,
+  },
   // PHASE-029 (T11): the payroll module fills the pre-registered `hr` group
   // (NAVIGATION_MODEL §1 group 10 — الموظفون والرواتب / HR & Payroll; the
   // group row shipped at PHASE-013 with zero items, waiting for this

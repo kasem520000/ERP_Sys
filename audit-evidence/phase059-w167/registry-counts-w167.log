@@ -1,0 +1,15 @@
+== W-167 the registry counts (the honest record; the standing battery's
+   own assertions the authority — analytics/governance/payments nav-rows
+   specs now pin 178) ==
+ROUTE_PERMISSIONS: 1,605 (1,597 + 8 — the finops family 3: ingest +
+   allocation + records on platform.finops; the archival family 5:
+   create + board + cancel + download + restore-note on platform.archival;
+   the 0195-seeded keys, keys-seed-first honored)
+SESSION_ROUTES: 42 (unchanged — no tenant-plane derived read this wave)
+PUBLIC_ROUTES: 30 (unchanged — no public surface this wave)
+NAV_ITEMS: 178 (176 + 2 — platform.finops order 104 + platform.archival
+   order 105; both gated platform.ops_console + the 0195-seeded keys)
+permissions drift: matrix 441 = seed 441 (zero drift — no new keys)
+i18n: 9,848 = 9,848 (9,785 + 63 — the job-ladder vocab 5 + the finops
+   console 31 + the archival console 27)
+mobile i18n: 371 = 371 (unchanged)

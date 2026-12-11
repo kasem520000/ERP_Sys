@@ -14,6 +14,7 @@ import {
   ArrowLeft,
   ArrowLeftRight,
   ArrowRight,
+  Archive,
   Banknote,
   Barcode,
   Boxes,
@@ -235,6 +236,10 @@ export const ICON_REGISTRY = {
   "warning": TriangleAlert,
   "circle-check": CircleCheck,
   "book-check": BookCheck,
+  // PHASE-059 W-167 (one-line registry review entry): the cold-archival
+  // nav icon — a storage box; non-directional (a storage concept, not a
+  // movement toward start/end).
+  "archive": Archive,
   // PHASE-040 T-08 (one-line registry review entry): the imports-hub nav
   // icon — a document with an up arrow; non-directional (an upload action,
   // not a movement toward start/end).

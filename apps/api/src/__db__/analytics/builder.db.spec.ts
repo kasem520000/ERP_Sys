@@ -55,7 +55,9 @@ describe("PHASE-057 W-118 — the report-builder definitions CRUD + the executor
   it("(a) the dataset catalog read lists the governed registry with its whitelists", () => {
     const service = buildBuilderService();
     const catalog = service.listDatasets();
-    expect(catalog.length).toBe(11);
+    // PHASE-059 (W-167): 12 — the ops_finops governed dataset joined the
+    // registry (the finops allocation views' dataset law, D-17).
+    expect(catalog.length).toBe(12);
     const sales = catalog.find((d) => (d as { id: string }).id === "sales");
     expect(sales).toBeDefined();
   });
