@@ -1,0 +1,40 @@
+== apps/api ==
+      Tests  1455 passed (1455)
+   Start at  23:03:43
+   Duration  57.09s (transform 4.66s, setup 0ms, collect 30.67s, tests 6.67s, environment 16ms, prepare 6.34s)
+
+== apps/web ==
+      Tests  621 passed (621)
+   Start at  23:04:41
+   Duration  133.45s (transform 3.76s, setup 0ms, collect 41.78s, tests 35.42s, environment 34.74s, prepare 6.38s)
+
+== packages/ui ==
+      Tests  43 passed (43)
+   Start at  23:06:55
+   Duration  2.92s (transform 417ms, setup 0ms, collect 1.04s, tests 342ms, environment 901ms, prepare 234ms)
+
+== packages/contracts ==
+      Tests  56 passed (56)
+   Start at  23:06:59
+   Duration  976ms (transform 280ms, setup 0ms, collect 531ms, tests 91ms, environment 0ms, prepare 115ms)
+
+== packages/domain-core ==
+      Tests  38 passed (38)
+   Start at  23:07:01
+   Duration  1.49s (transform 133ms, setup 0ms, collect 324ms, tests 127ms, environment 1ms, prepare 337ms)
+
+== packages/sync-core ==
+      Tests  36 passed (36)
+   Start at  23:07:03
+   Duration  2.08s (transform 410ms, setup 0ms, collect 1.11s, tests 144ms, environment 1ms, prepare 264ms)
+
+== apps/mobile ==
+      Tests  393 passed (393)
+   Start at  23:07:06
+   Duration  30.50s (transform 1.06s, setup 473ms, collect 15.58s, tests 9.61s, environment 4ms, prepare 1.54s)
+
+== apps/desktop ==
+      Tests  274 passed (274)
+   Start at  23:07:37
+   Duration  5.66s (transform 739ms, setup 0ms, collect 2.52s, tests 537ms, environment 2ms, prepare 846ms)
+
