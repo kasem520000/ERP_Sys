@@ -10290,6 +10290,31 @@ export interface Dictionary {
   kbConsolePublishedToast: string;
   kbConsoleArchivedToast: string;
   kbConsoleEmpty: string;
+  // PHASE-059 (W-164 — T-12, D-13): the tenant plane's system-health panel
+  // (SESSION_ROUTES — the BR-039 derived-only payload; every tenant member).
+  systemHealthTitle: string;
+  systemHealthIntro: string;
+  systemHealthQueuesTitle: string;
+  systemHealthColQueue: string;
+  systemHealthColPending: string;
+  systemHealthColActive: string;
+  systemHealthColFailed: string;
+  systemHealthColLag: string;
+  systemHealthLagNow: string;
+  systemHealthQueuesNote: string;
+  systemHealthIncidentsTitle: string;
+  systemHealthIncidentsEmpty: string;
+  systemHealthIncidentsNote: string;
+  systemHealthQuotaTitle: string;
+  systemHealthQuotaColAxis: string;
+  systemHealthQuotaColUsed: string;
+  systemHealthQuotaColBand: string;
+  systemHealthQuotaAbsence: string;
+  systemHealthQuotaSweptAt: string;
+  systemHealthAxisStorage: string;
+  systemHealthAxisDocuments: string;
+  systemHealthAxisApiCalls: string;
+  systemHealthAxisReportRuns: string;
   ticketVocabNew: string;
   ticketVocabOpen: string;
   ticketVocabInProgress: string;
@@ -20543,6 +20568,30 @@ const ar: Dictionary = {
   kbConsolePublishedToast: "نُشرت «{slug}»",
   kbConsoleArchivedToast: "أُرشفت «{slug}»",
   kbConsoleEmpty: "لا مقالات بعد",
+  // PHASE-059 (W-164 — T-12, D-13): the tenant plane's system-health panel.
+  systemHealthTitle: "حالة النظام",
+  systemHealthIntro: "نظرة صادقة على حالة المنصة: أعماق الطوابير وأعمق تأخير والحوادث النشطة واستهلاك حصصك — بيانات مجمعة على مستوى المنصة، ولا تظهر بيانات أي مستأجر آخر أبدًا.",
+  systemHealthQueuesTitle: "طوابير المهام في الخلفية",
+  systemHealthColQueue: "الطابور",
+  systemHealthColPending: "قيد الانتظار",
+  systemHealthColActive: "قيد التنفيذ",
+  systemHealthColFailed: "فاشلة",
+  systemHealthColLag: "أقدم تأخير",
+  systemHealthLagNow: "لا تراكم",
+  systemHealthQueuesNote: "أرقام مجمعة على مستوى المنصة بأكملها — بلا أي محتوى مهام ولا تفصيل حسب المستأجر.",
+  systemHealthIncidentsTitle: "إشعارات الحوادث النشطة",
+  systemHealthIncidentsEmpty: "لا حوادث نشطة الآن",
+  systemHealthIncidentsNote: "الحوادث المنشورة على مكوّنات المنصة فقط — المكونات غير المنشورة لا تظهر أبدًا، والمحسومة تنتقل إلى سجل صفحة الحالة العامة.",
+  systemHealthQuotaTitle: "استهلاك حصصك",
+  systemHealthQuotaColAxis: "المحور",
+  systemHealthQuotaColUsed: "المستخدم / الحد",
+  systemHealthQuotaColBand: "النسبة",
+  systemHealthQuotaAbsence: "لا يوجد سجل حصص مُجهَّز لمستأجرك بعد — سيظهر تلقائيًا بعد أول دورة مسح.",
+  systemHealthQuotaSweptAt: "آخر مسح",
+  systemHealthAxisStorage: "التخزين",
+  systemHealthAxisDocuments: "المستندات",
+  systemHealthAxisApiCalls: "نداءات الواجهة (شهريًا)",
+  systemHealthAxisReportRuns: "تشغيل التقارير (شهريًا)",
   ticketVocabNew: "جديدة",
   ticketVocabOpen: "مفتوحة",
   ticketVocabInProgress: "قيد المعالجة",
@@ -30816,6 +30865,30 @@ const en: Dictionary = {
   kbConsolePublishedToast: "Published {slug}",
   kbConsoleArchivedToast: "Archived {slug}",
   kbConsoleEmpty: "No articles yet",
+  // PHASE-059 (W-164 — T-12, D-13): the tenant plane's system-health panel.
+  systemHealthTitle: "System health",
+  systemHealthIntro: "An honest view of the platform: queue depths, the oldest job lag, the active incidents, and your own quota usage — platform-wide aggregates only; no other tenant's data ever renders.",
+  systemHealthQueuesTitle: "Background job queues",
+  systemHealthColQueue: "Queue",
+  systemHealthColPending: "Pending",
+  systemHealthColActive: "Active",
+  systemHealthColFailed: "Failed",
+  systemHealthColLag: "Oldest lag",
+  systemHealthLagNow: "No backlog",
+  systemHealthQueuesNote: "Platform-wide aggregate numbers — no job payloads and no per-tenant breakdowns, ever.",
+  systemHealthIncidentsTitle: "Active incident notices",
+  systemHealthIncidentsEmpty: "No active incidents right now",
+  systemHealthIncidentsNote: "Only the incidents published on the platform's components render — dark components never show, and resolved ones move to the public status page's history.",
+  systemHealthQuotaTitle: "Your quota usage",
+  systemHealthQuotaColAxis: "Axis",
+  systemHealthQuotaColUsed: "Used / limit",
+  systemHealthQuotaColBand: "Utilization",
+  systemHealthQuotaAbsence: "Your tenant has no provisioned quota row yet — it appears automatically after the first sweep cycle.",
+  systemHealthQuotaSweptAt: "Last sweep",
+  systemHealthAxisStorage: "Storage",
+  systemHealthAxisDocuments: "Documents",
+  systemHealthAxisApiCalls: "API calls (monthly)",
+  systemHealthAxisReportRuns: "Report runs (monthly)",
   ticketVocabNew: "New",
   ticketVocabOpen: "Open",
   ticketVocabInProgress: "In progress",

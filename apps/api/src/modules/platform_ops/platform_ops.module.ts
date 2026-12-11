@@ -11,6 +11,7 @@ import { SandboxExpiryService } from "./application/sandbox-expiry-service";
 import { StatusService } from "./application/status-service";
 import { SupportService } from "./application/support-service";
 import { KbService } from "./application/kb-service";
+import { SystemHealthService } from "./application/health-service";
 import { registerAutoDrillSweepJob } from "./infrastructure/auto-drill.job";
 import { registerBackupRunJob } from "./infrastructure/backup.job";
 import { registerExportRunJob } from "./infrastructure/export.job";
@@ -27,6 +28,7 @@ import { PublicStatusController } from "./presentation/status-public.controller"
 import { PublicSupportController } from "./presentation/public-support.controller";
 import { PublicKbController } from "./presentation/public-kb.controller";
 import { PlatformSupportConsoleController } from "./presentation/support-console.controller";
+import { SystemHealthController } from "./presentation/health.controller";
 
 /**
  * PHASE-059 (W-154 — T-02, CR-29/H-19, dated 2026-12-09): THE PLATFORM
@@ -159,6 +161,12 @@ import { PlatformSupportConsoleController } from "./presentation/support-console
     // the tickets board + the thread + the three ticket acts + the
     // KB board + the two article acts).
     PlatformSupportConsoleController,
+    // PHASE-059 (W-164 — T-12, D-13): the TENANT plane's ONE derived
+    // read — the system-health panel (SESSION_ROUTES 41 → 42, the
+    // BR-039 derived-only pattern: every tenant member reads their own
+    // aggregate; NO permission key, NO platform leak; the anonymous +
+    // tenant-less shapes render the UnauthenticatedError floor).
+    SystemHealthController,
   ],
   providers: [
     // PHASE-059 (W-154 — T-02, D-02): the backup/restore service — the
@@ -205,6 +213,12 @@ import { PlatformSupportConsoleController } from "./presentation/support-console
     // authoring/moderation acts (the DRAFT create + the review ladder —
     // the author audit trail).
     KbService,
+    // PHASE-059 (W-164 — T-12, D-13): the system-health service — the
+    // derived panel (the queues' honest aggregate + the active published
+    // notices + the caller's own quota usage; the reuse law: the quota
+    // detail's own read + the 0198 public incidents lane + this wave's
+    // own boss-catalog aggregate).
+    SystemHealthService,
   ],
   exports: [
     BackupService,

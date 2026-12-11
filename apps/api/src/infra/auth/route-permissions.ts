@@ -8860,6 +8860,23 @@ export const SESSION_ROUTES: readonly { method: string; path: string }[] = [
   { method: "GET", path: "/api/v1/analytics/views" },
   { method: "PATCH", path: "/api/v1/analytics/views/:id" },
   { method: "DELETE", path: "/api/v1/analytics/views/:id" },
+  // PHASE-059 (W-164 — T-12, D-13, dated 2026-12-10): THE SYSTEM-HEALTH
+  // PANEL — the tenant plane's ONE derived read (the phase doc §4/T-12:
+  // «System health panel for tenant admins (job lag, queue depth,
+  // incident notices) — no cross-tenant internals»). The BR-039
+  // derived-only pattern (matrix §3.35's own letter: «the tenant-facing
+  // health panel + the own-quota reads ride SESSION_ROUTES — every
+  // tenant member reads their own aggregate; NO permission key, NO
+  // platform leak»): the payload derives ENTIRELY from the caller's own
+  // session — the queues' honest aggregate (the boss catalog's own
+  // per-queue vitals: pending depth, active count, failed count, the
+  // oldest-pending age — NO payload body, NO tenant axes, NO per-tenant
+  // breakdowns), the ACTIVE published incident notices (the 0198
+  // public-lane floor re-proven at this read), and the CALLING tenant's
+  // own quota usage (never another tenant's row; the honest null when no
+  // row is provisioned). Reads carry no audit row (the SLO precedent).
+  // SESSION_ROUTES 41 → 42.
+  { method: "GET", path: "/api/v1/tenancy/system-health" },
 ];
 
 /**

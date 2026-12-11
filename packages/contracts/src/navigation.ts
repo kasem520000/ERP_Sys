@@ -242,6 +242,23 @@ export const NAV_ITEMS: readonly NavItem[] = [
     archetype: "list-search",
     order: 40,
   },
+  // home group — PHASE-059 (W-164 — T-12, D-13): the system-health panel —
+  // the tenant plane's self-scoped read (SESSION_ROUTES, the BR-039
+  // derived-only law: every tenant member reads their own aggregate; NO
+  // permission key, NO feature gate — the notifications.inbox precedent,
+  // the matrix §3.35's own letter). The honest aggregates only: queue
+  // depths + the oldest job lag + the active published incident notices +
+  // the caller's own quota usage — never another tenant's data.
+  {
+    id: "home.system-health",
+    parentGroup: "home",
+    label: { ar: "حالة النظام", en: "System health" },
+    icon: "activity",
+    route: "/system-health",
+    branchScoped: false,
+    archetype: "dashboard",
+    order: 45,
+  },
   // sales group — PHASE-012 (T13-UI): the quote-to-cash chain. Quotes and
   // orders share ONE workspace (/sales/quotes); deliveries, invoices and
   // credit notes are separate transaction-entry screens; /sales/ar carries

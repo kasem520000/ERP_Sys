@@ -10720,3 +10720,65 @@ export interface KbArticleConsoleRow {
   viewCount: number;
   createdAt: string;
 }
+
+// ---------------------------------------------------------------------------
+// PHASE-059 (W-164 — T-12, D-13): the tenant plane's system-health panel
+// (SESSION_ROUTES — the BR-039 derived-only payload: every tenant member
+// reads their own aggregate; NO permission key, NO platform leak)
+// ---------------------------------------------------------------------------
+
+/** GET /tenancy/system-health — one queue's honest vitals (the platform's
+ * own aggregate — NO payload axes, NO tenant axes, NO per-tenant
+ * breakdowns). */
+export interface HealthQueueRow {
+  name: string;
+  /** The pending depth: created + retry (the waiting backlog). */
+  pending: number;
+  /** The in-flight count. */
+  active: number;
+  /** The dead-letter-facing failure count. */
+  failed: number;
+  /** THE LAG: the age in seconds of the oldest pending job — null when
+   * the queue carries no pending work. */
+  oldestPendingSeconds: number | null;
+}
+
+/** GET /tenancy/system-health — one ACTIVE published incident notice
+ * (the tenant-relevant subset of the 0198 public-lane row). */
+export interface HealthIncidentRow {
+  id: string;
+  incidentNo: string;
+  componentKey: string;
+  componentName: string;
+  componentNameAr: string;
+  severity: string;
+  status: string;
+  title: string;
+  titleAr: string | null;
+  startedAt: string;
+}
+
+/** GET /tenancy/system-health — one utilization band (the caller's own
+ * axis — used/limit/pct). */
+export interface HealthQuotaBandRow {
+  axis: string;
+  used: number;
+  limit: number;
+  pct: number;
+}
+
+/** GET /tenancy/system-health — the own-quota arm (null when the
+ * caller's tenant carries no provisioned row — the honest absent shape). */
+export interface HealthQuotaArm {
+  bands: HealthQuotaBandRow[];
+  warningThresholdPct: number;
+  overagePolicy: "BLOCK" | "WARN";
+  lastSweepAt: string | null;
+}
+
+/** GET /tenancy/system-health — the panel's ONE derived payload. */
+export interface SystemHealthPayload {
+  queues: HealthQueueRow[];
+  incidents: HealthIncidentRow[];
+  quotas: HealthQuotaArm | null;
+}
