@@ -290,3 +290,55 @@ export class ServiceOrderPostingNotConfiguredError extends DomainError {
     super("SERVICE_ORDER_POSTING_NOT_CONFIGURED", message);
   }
 }
+
+// -- pipeline (PHASE-060 T-02; the opportunity pipeline — S-01) -------------
+
+/** Unknown or foreign stage id (A7: no existence disclosure). */
+export class PipelineStageNotFoundError extends DomainError {
+  constructor(id: string) {
+    super("PIPELINE_STAGE_NOT_FOUND", `pipeline stage ${id} does not exist in this tenant`);
+  }
+}
+/** Stage-level input validation (name shape, probability bounds, a
+ * malformed kind, …) — the 422 policy class for the stage slice. */
+export class PipelineStageInputInvalidError extends DomainError {
+  constructor(message: string, details?: Readonly<Record<string, unknown>>) {
+    super("PIPELINE_STAGE_INPUT_INVALID", message, details);
+  }
+}
+/** The ladder shape laws (D-02): exactly ONE WON stage; an inactive stage
+ * is never a move target; a referenced stage is soft-disabled only (the
+ * hard delete refused with the honest count). */
+export class PipelineStageLawError extends DomainError {
+  constructor(message: string, details?: Readonly<Record<string, unknown>>) {
+    super("PIPELINE_STAGE_LAW", message, details);
+  }
+}
+/** Unknown or foreign opportunity id (A7: no existence disclosure). */
+export class OpportunityNotFoundError extends DomainError {
+  constructor(id: string) {
+    super("OPPORTUNITY_NOT_FOUND", `opportunity ${id} does not exist in this tenant`);
+  }
+}
+/** Opportunity-level input validation (title shape, value shape, a
+ * malformed date, a probability out of bounds, …) — the 422 class. */
+export class OpportunityInputInvalidError extends DomainError {
+  constructor(message: string, details?: Readonly<Record<string, unknown>>) {
+    super("OPPORTUNITY_INPUT_INVALID", message, details);
+  }
+}
+/** The closed-opportunity guard (D-03): a WON/LOST opportunity is frozen
+ * — further PUT/move attempts refuse with the honest frozen message (the
+ * lead CONVERTED guard's own shape). */
+export class OpportunityClosedError extends DomainError {
+  constructor(message: string, details?: Readonly<Record<string, unknown>>) {
+    super("OPPORTUNITY_CLOSED", message, details);
+  }
+}
+/** The WON/LOST shape laws (D-02/D-03): moving to a LOST stage requires a
+ * reason; moving to a WON stage refuses one. */
+export class OpportunityStageMoveError extends DomainError {
+  constructor(message: string, details?: Readonly<Record<string, unknown>>) {
+    super("OPPORTUNITY_STAGE_MOVE", message, details);
+  }
+}

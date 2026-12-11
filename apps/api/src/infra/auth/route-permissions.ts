@@ -5477,6 +5477,62 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/crm/leads/:id/lose",
     permission: "crm.leads.manage",
   },
+  // PHASE-060 (W-175 — T-02, dated 2026-12-12): the opportunity pipeline
+  // family binds the 0206-seeded crm.opportunities key (keys-seed-first
+  // honored: the seed landed at W-174, the routes bind it in the same
+  // service wave). ROUTE_PERMISSIONS 1,607 → 1,617 (the TEN routes: the
+  // register's list/create/get/update + the audited move + the weighted
+  // board read + the stage ladder's list/create/patch/delete).
+  {
+    method: "GET",
+    path: "/api/v1/crm/opportunities",
+    permission: "crm.opportunities",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/crm/opportunities",
+    permission: "crm.opportunities",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/crm/opportunities/weighted",
+    permission: "crm.opportunities",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/crm/opportunities/:id",
+    permission: "crm.opportunities",
+  },
+  {
+    method: "PUT",
+    path: "/api/v1/crm/opportunities/:id",
+    permission: "crm.opportunities",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/crm/opportunities/:id/move",
+    permission: "crm.opportunities",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/crm/pipeline-stages",
+    permission: "crm.opportunities",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/crm/pipeline-stages",
+    permission: "crm.opportunities",
+  },
+  {
+    method: "PUT",
+    path: "/api/v1/crm/pipeline-stages/:id",
+    permission: "crm.opportunities",
+  },
+  {
+    method: "DELETE",
+    path: "/api/v1/crm/pipeline-stages/:id",
+    permission: "crm.opportunities",
+  },
   {
     method: "GET",
     path: "/api/v1/crm/tasks",
