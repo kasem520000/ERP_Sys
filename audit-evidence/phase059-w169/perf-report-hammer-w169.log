@@ -1,0 +1,102 @@
+
+> @erp/api@0.1.0 test:db /home/z/ERP_Sys_gh/apps/api
+> vitest run --config vitest.db.config.ts src/__db__/performance/report-hammer.db.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys_gh/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... ok
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys_gh/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-11 19:51:55.609 UTC [5054] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-11 19:51:55.609 UTC [5054] LOG:  listening on IPv6 address "::1", port 39753
+2026-12-11 19:51:55.609 UTC [5054] LOG:  listening on IPv4 address "127.0.0.1", port 39753
+
+2026-12-11 19:51:55.610 UTC [5054] LOG:  listening on Unix socket "/tmp/.s.PGSQL.39753"
+
+2026-12-11 19:51:55.611 UTC [5057] LOG:  database system was shut down at 2026-12-11 19:51:55 UTC
+
+2026-12-11 19:51:55.613 UTC [5054] LOG:  database system is ready to accept connections
+
+{"level":30,"time":1797018733598,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1797018739311,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1797018739380,"service":"erp-api","module":"notifications","channel":"fcm","disabled":true,"msg":"fcm channel DISABLED (FCM_CREDENTIALS unset) — pushes are logged + dropped as ok:false"}
+{"level":30,"time":1797018740001,"service":"erp-api","module":"http","correlation_id":"01a266a9-e46e-7000-bebf-897cc74f212f","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":179,"msg":"request completed"}
+{"level":30,"time":1797018740161,"service":"erp-api","module":"http","correlation_id":"01a266a9-e5a9-7000-9fe5-722e4b04cb8b","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":24,"msg":"request completed"}
+{"level":30,"time":1797018741412,"service":"erp-api","module":"notifications","template":"login_notification","correlation_id":"01a266a9-e46e-7000-bebf-897cc74f212f","msg":"email delivered"}
+{"level":30,"time":1797018749022,"service":"erp-api","module":"http","correlation_id":"01a266aa-0850-7000-ada1-505b668a2e1b","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":14,"msg":"request completed"}
+{"level":30,"time":1797018757868,"service":"erp-api","module":"http","correlation_id":"01a266aa-2ade-7000-91fa-b0b33741b840","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":14,"msg":"request completed"}
+{"level":30,"time":1797018766295,"service":"erp-api","module":"http","correlation_id":"01a266aa-4bcc-7000-a2a5-d15932eef9b9","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":11,"msg":"request completed"}
+{"level":30,"time":1797018766317,"service":"erp-api","module":"http","correlation_id":"01a266aa-4be6-7000-8c94-41deb614b338","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":7,"msg":"request completed"}
+{"level":30,"time":1797018766337,"service":"erp-api","module":"http","correlation_id":"01a266aa-4bfa-7000-aa4e-fbade10f0cf9","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":7,"msg":"request completed"}
+stdout | src/__db__/performance/report-hammer.db.spec.ts > GA report hammer — noisy-neighbor isolation (PHASE-025 T4b; PERFORMANCE_TEST_PLAN §2; MULTI_TENANCY §5) > the large tenant's concurrent heaviest-report runs leave the small tenant inside its own budgets
+[report-hammer] large-tenant hammer: 3 waves × 4 concurrent trial-balance COMPUTES @100k (wave wall 8967/8845/8449ms, max 8967ms) — all SUCCEEDED
+[report-hammer] noisy-neighbor isolation: small-tenant interactive report (TB compute @1k) p95=81ms (p50=12 p99=81 n=6) budget=2000ms; document list p95=30ms (n=6) budget=500ms
+[report-hammer] quota state (honest marker): NO per-tenant report-run quota exists at PHASE-025 HEAD (MULTI_TENANCY §5 gap carried to the GA report); fairness exercised as far as it exists = R-04 per-tenant API window (ga-spike spec) + global render-pool semaphore + inline/job execution-class split
+
+{"level":30,"time":1797018766347,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ✓ src/__db__/performance/report-hammer.db.spec.ts (1 test) 33210ms
+   ✓ GA report hammer — noisy-neighbor isolation (PHASE-025 T4b; PERFORMANCE_TEST_PLAN §2; MULTI_TENANCY §5) > the large tenant's concurrent heaviest-report runs leave the small tenant inside its own budgets  26332ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  19:51:54
+   Duration  52.11s (transform 7.64s, setup 0ms, collect 13.55s, tests 33.21s, environment 0ms, prepare 52ms)
+
+2026-12-11 19:52:46.775 UTC [5054] LOG:  received fast shutdown request
+
+2026-12-11 19:52:46.775 UTC [5054] LOG:  aborting any active transactions
+
+2026-12-11 19:52:46.776 UTC [5054] LOG:  background worker "logical replication launcher" (PID 5060) exited with exit code 1
+
+2026-12-11 19:52:46.780 UTC [5055] LOG:  shutting down
+
+2026-12-11 19:52:46.780 UTC [5055] LOG:  checkpoint starting: shutdown immediate
+
+2026-12-11 19:52:46.844 UTC [5055] LOG:  checkpoint complete: wrote 12614 buffers (77.0%); 0 WAL file(s) added, 0 removed, 22 recycled; write=0.049 s, sync=0.015 s, total=0.065 s; sync files=4152, longest=0.001 s, average=0.001 s; distance=368900 kB, estimate=368900 kB; lsn=0/17D1FA90, redo lsn=0/17D1FA90
+
+2026-12-11 19:52:46.863 UTC [5054] LOG:  database system is shut down
+
+EXIT=0

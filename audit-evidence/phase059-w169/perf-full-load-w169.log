@@ -1,0 +1,445 @@
+
+> @erp/api@0.1.0 test:db /home/z/ERP_Sys_gh/apps/api
+> vitest run --config vitest.db.config.ts src/__db__/performance/ga-full-load.db.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys_gh/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... 
+ok
+creating subdirectories ... 
+ok
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys_gh/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-11 19:23:07.992 UTC [2997] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-11 19:23:07.992 UTC [2997] LOG:  listening on IPv6 address "::1", port 38697
+2026-12-11 19:23:07.992 UTC [2997] LOG:  listening on IPv4 address "127.0.0.1", port 38697
+
+2026-12-11 19:23:07.992 UTC [2997] LOG:  listening on Unix socket "/tmp/.s.PGSQL.38697"
+
+2026-12-11 19:23:07.993 UTC [3000] LOG:  database system was shut down at 2026-12-11 19:23:07 UTC
+
+2026-12-11 19:23:07.995 UTC [2997] LOG:  database system is ready to accept connections
+
+{"level":30,"time":1797017005851,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1797017011834,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1797017011963,"service":"erp-api","module":"notifications","channel":"fcm","disabled":true,"msg":"fcm channel DISABLED (FCM_CREDENTIALS unset) — pushes are logged + dropped as ok:false"}
+{"level":30,"time":1797017012544,"service":"erp-api","module":"http","correlation_id":"01a2668f-8883-7000-9639-41757648a7a7","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":189,"msg":"request completed"}
+stdout | src/__db__/performance/ga-full-load.db.spec.ts > GA full load — local harness tier (PHASE-025 T2; PERFORMANCE_TEST_PLAN §1/§3/§4) > T1 evidence: the seeded GA load model (volumes + the exact §3 mix)
+[ga-full-load] T1 volume large=100000 (sales=60000/purchases=25000/treasury=15000, lines=200000) mid=30000 small=5000 — sandbox tier ≈ 12% of the §3 1.1M-document cohort; hosted production-class run = infra-gated GA obligation
+
+{"level":30,"time":1797017012795,"service":"erp-api","module":"http","correlation_id":"01a2668f-8a2b-7000-8712-fefa6e4011c0","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":16,"msg":"request completed"}
+{"level":30,"time":1797017012806,"service":"erp-api","module":"http","correlation_id":"01a2668f-8a3d-7000-b0a6-f8889c5fdd60","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":9,"msg":"request completed"}
+{"level":30,"time":1797017012814,"service":"erp-api","module":"http","correlation_id":"01a2668f-8a48-7000-b5dc-01876542d363","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1797017012822,"service":"erp-api","module":"http","correlation_id":"01a2668f-8a50-7000-9784-9e8068283c83","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1797017012829,"service":"erp-api","module":"http","correlation_id":"01a2668f-8a58-7000-9ada-db2748144099","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1797017012837,"service":"erp-api","module":"http","correlation_id":"01a2668f-8a5e-7000-816a-9ba1e527391d","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1797017012846,"service":"erp-api","module":"http","correlation_id":"01a2668f-8a67-7000-bd3b-c404362f99e6","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":7,"msg":"request completed"}
+{"level":30,"time":1797017012856,"service":"erp-api","module":"http","correlation_id":"01a2668f-8a6f-7000-aca7-3f93eb54f8ed","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":8,"msg":"request completed"}
+{"level":30,"time":1797017012870,"service":"erp-api","module":"http","correlation_id":"01a2668f-8a79-7000-bc2e-45fd1f435f61","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":13,"msg":"request completed"}
+{"level":30,"time":1797017012878,"service":"erp-api","module":"http","correlation_id":"01a2668f-8a87-7000-9836-46356d070fc5","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":7,"msg":"request completed"}
+{"level":30,"time":1797017012886,"service":"erp-api","module":"http","correlation_id":"01a2668f-8a8f-7000-a7d4-65abeac0e998","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1797017012894,"service":"erp-api","module":"http","correlation_id":"01a2668f-8a97-7000-93b8-cc16ccdf9b30","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":7,"msg":"request completed"}
+{"level":30,"time":1797017012901,"service":"erp-api","module":"http","correlation_id":"01a2668f-8a9f-7000-b090-6f6f2b3dd538","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1797017012930,"service":"erp-api","module":"http","correlation_id":"01a2668f-8aa7-7000-8343-c63dc70d13ea","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":27,"msg":"request completed"}
+{"level":30,"time":1797017012939,"service":"erp-api","module":"http","correlation_id":"01a2668f-8ac3-7000-8a1e-587cf0e2ee13","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":8,"msg":"request completed"}
+{"level":30,"time":1797017012946,"service":"erp-api","module":"http","correlation_id":"01a2668f-8acc-7000-81ba-7b1731896466","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1797017012953,"service":"erp-api","module":"http","correlation_id":"01a2668f-8ad3-7000-8585-6ee977bf7855","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1797017012958,"service":"erp-api","module":"http","correlation_id":"01a2668f-8ad9-7000-982e-3f0c0535398f","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1797017012964,"service":"erp-api","module":"http","correlation_id":"01a2668f-8adf-7000-a1b9-33727de34860","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1797017012970,"service":"erp-api","module":"http","correlation_id":"01a2668f-8ae5-7000-950d-43f1ae2da5c2","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1797017012976,"service":"erp-api","module":"http","correlation_id":"01a2668f-8aea-7000-af2d-3212083e263d","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":5,"msg":"request completed"}
+stdout | src/__db__/performance/ga-full-load.db.spec.ts > GA full load — local harness tier (PHASE-025 T2; PERFORMANCE_TEST_PLAN §1/§3/§4) > T-01: document list p95 < 500 ms @ 100k rows (HTTP, n=20)
+[ga-full-load] T-01 document-list p95=15ms (p50=8 p99=29 n=20, 100k rows) budget=500ms
+
+stdout | src/__db__/performance/ga-full-load.db.spec.ts > GA full load — local harness tier (PHASE-025 T2; PERFORMANCE_TEST_PLAN §1/§3/§4) > T-02: posting p95 < 300 ms (PostingService path, n=30)
+[ga-full-load] T-02 posting p95=24ms (p50=7 p99=24 n=30) budget=300ms
+
+stdout | src/__db__/performance/ga-full-load.db.spec.ts > GA full load — local harness tier (PHASE-025 T2; PERFORMANCE_TEST_PLAN §1/§3/§4) > T-04: interactive report tier p95 < 2 s + standard statement tier p95 < 10 s @ 100k
+[ga-full-load] T-04 interactive-tier p95=3ms (p50=2 p99=3 n=12, cached steady state) budget=2000ms; compute-first-pass tb=345ms daily-revenue=31ms daily-cash=9ms reorder=6ms
+
+{"level":30,"time":1797017013966,"service":"erp-api","module":"notifications","template":"login_notification","correlation_id":"01a2668f-8883-7000-9639-41757648a7a7","msg":"email delivered"}
+stdout | src/__db__/performance/ga-full-load.db.spec.ts > GA full load — local harness tier (PHASE-025 T2; PERFORMANCE_TEST_PLAN §1/§3/§4) > T-04: interactive report tier p95 < 2 s + standard statement tier p95 < 10 s @ 100k
+[ga-full-load] T-04 standard-statement-tier p95=1732ms (p50=959 p99=1732 n=6, TB/IS/BS compute @100k, distinct params) budget=10000ms
+
+stdout | src/__db__/performance/ga-full-load.db.spec.ts > GA full load — local harness tier (PHASE-025 T2; PERFORMANCE_TEST_PLAN §1/§3/§4) > T-05: sync pull/push round-trip p95 < 3 s server processing (typical batches)
+[ga-full-load] T-05 sync push p95=128ms (p50=60 p99=128 n=18, batches of 10) + pull p95=17ms (p50=4 p99=33 n=20, batches of 100) round-trip p95=145ms budget=3000ms
+
+{"level":30,"time":1797017021444,"service":"erp-api","module":"http","correlation_id":"01a2668f-ab6f-7000-ac72-9dfaa282d834","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":149,"msg":"request completed"}
+{"level":30,"time":1797017021455,"service":"erp-api","module":"http","correlation_id":"01a2668f-ac07-7000-9e58-9a82df449a13","action":"request","method":"GET","path":"/api/v1/identity/sessions/current","status":200,"duration_ms":8,"msg":"request completed"}
+{"level":30,"time":1797017021461,"service":"erp-api","module":"http","correlation_id":"01a2668f-ac10-7000-878b-89237bd75e8d","action":"request","method":"GET","path":"/api/v1/tenancy/entitlements","status":200,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1797017021469,"service":"erp-api","module":"http","correlation_id":"01a2668f-ac17-7000-b83e-59779842749e","action":"request","method":"GET","path":"/api/v1/tenancy/navigation","status":200,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1797017021610,"service":"erp-api","module":"http","correlation_id":"01a2668f-ac1f-7000-94d2-ef37d06cdb7d","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":139,"msg":"request completed"}
+{"level":30,"time":1797017021617,"service":"erp-api","module":"http","correlation_id":"01a2668f-acab-7000-9203-5541312acfab","action":"request","method":"GET","path":"/api/v1/identity/sessions/current","status":200,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1797017021626,"service":"erp-api","module":"http","correlation_id":"01a2668f-acb2-7000-ac15-eb25f5db7eb2","action":"request","method":"GET","path":"/api/v1/tenancy/entitlements","status":200,"duration_ms":8,"msg":"request completed"}
+{"level":30,"time":1797017021636,"service":"erp-api","module":"http","correlation_id":"01a2668f-acbb-7000-8565-d871e63c36c8","action":"request","method":"GET","path":"/api/v1/tenancy/navigation","status":200,"duration_ms":9,"msg":"request completed"}
+{"level":30,"time":1797017021779,"service":"erp-api","module":"http","correlation_id":"01a2668f-acc6-7000-8735-29f2542ab38e","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":141,"msg":"request completed"}
+{"level":30,"time":1797017021785,"service":"erp-api","module":"http","correlation_id":"01a2668f-ad54-7000-9d29-473251430b70","action":"request","method":"GET","path":"/api/v1/identity/sessions/current","status":200,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1797017021792,"service":"erp-api","module":"http","correlation_id":"01a2668f-ad5c-7000-ba39-ad3a673b3ced","action":"request","method":"GET","path":"/api/v1/tenancy/entitlements","status":200,"duration_ms":4,"msg":"request completed"}
+{"level":30,"time":1797017021799,"service":"erp-api","module":"http","correlation_id":"01a2668f-ad61-7000-a3a3-44a531ac8468","action":"request","method":"GET","path":"/api/v1/tenancy/navigation","status":200,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1797017021966,"service":"erp-api","module":"notifications","template":"login_notification","correlation_id":"01a2668f-ab6f-7000-ac72-9dfaa282d834","msg":"email delivered"}
+{"level":30,"time":1797017021969,"service":"erp-api","module":"http","correlation_id":"01a2668f-ad68-7000-96b7-706c58fc3177","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":169,"msg":"request completed"}
+{"level":30,"time":1797017021976,"service":"erp-api","module":"http","correlation_id":"01a2668f-ae12-7000-9f13-aa0143427dba","action":"request","method":"GET","path":"/api/v1/identity/sessions/current","status":200,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1797017021982,"service":"erp-api","module":"http","correlation_id":"01a2668f-ae19-7000-9315-71c51b52fb03","action":"request","method":"GET","path":"/api/v1/tenancy/entitlements","status":200,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1797017021988,"service":"erp-api","module":"http","correlation_id":"01a2668f-ae1f-7000-8802-a82da061f4b1","action":"request","method":"GET","path":"/api/v1/tenancy/navigation","status":200,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1797017022133,"service":"erp-api","module":"http","correlation_id":"01a2668f-ae26-7000-9ca9-15f7bdf73938","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":143,"msg":"request completed"}
+{"level":30,"time":1797017022142,"service":"erp-api","module":"http","correlation_id":"01a2668f-aeb7-7000-83ef-c18399017c8d","action":"request","method":"GET","path":"/api/v1/identity/sessions/current","status":200,"duration_ms":7,"msg":"request completed"}
+{"level":30,"time":1797017022148,"service":"erp-api","module":"http","correlation_id":"01a2668f-aebf-7000-9588-ae4800cdec4a","action":"request","method":"GET","path":"/api/v1/tenancy/entitlements","status":200,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1797017022155,"service":"erp-api","module":"http","correlation_id":"01a2668f-aec6-7000-b6db-8d0dc9ec5d87","action":"request","method":"GET","path":"/api/v1/tenancy/navigation","status":200,"duration_ms":5,"msg":"request completed"}
+stdout | src/__db__/performance/ga-full-load.db.spec.ts > GA full load — local harness tier (PHASE-025 T2; PERFORMANCE_TEST_PLAN §1/§3/§4) > T-06: login + shell substrate p95 < 1.5 s (AR + EN)
+[ga-full-load] T-06 login+shell(ar) p95=190ms (p50=167 p99=190 n=5) budget=1500ms
+
+{"level":30,"time":1797017022307,"service":"erp-api","module":"http","correlation_id":"01a2668f-aece-7000-a1a0-2e450e74ffca","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":149,"msg":"request completed"}
+{"level":30,"time":1797017022315,"service":"erp-api","module":"http","correlation_id":"01a2668f-af64-7000-8d3d-5a5381f2f9b0","action":"request","method":"GET","path":"/api/v1/identity/sessions/current","status":200,"duration_ms":7,"msg":"request completed"}
+{"level":30,"time":1797017022320,"service":"erp-api","module":"http","correlation_id":"01a2668f-af6c-7000-a19c-7168a24082dd","action":"request","method":"GET","path":"/api/v1/tenancy/entitlements","status":200,"duration_ms":4,"msg":"request completed"}
+{"level":30,"time":1797017022326,"service":"erp-api","module":"http","correlation_id":"01a2668f-af71-7000-b3d4-841504913090","action":"request","method":"GET","path":"/api/v1/tenancy/navigation","status":200,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1797017022465,"service":"erp-api","module":"http","correlation_id":"01a2668f-af78-7000-8751-fb73397d1112","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":137,"msg":"request completed"}
+{"level":30,"time":1797017022472,"service":"erp-api","module":"http","correlation_id":"01a2668f-b002-7000-b1c3-397997610602","action":"request","method":"GET","path":"/api/v1/identity/sessions/current","status":200,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1797017022479,"service":"erp-api","module":"http","correlation_id":"01a2668f-b009-7000-bc90-cc715f485328","action":"request","method":"GET","path":"/api/v1/tenancy/entitlements","status":200,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1797017022486,"service":"erp-api","module":"http","correlation_id":"01a2668f-b010-7000-8cc8-688cd396a810","action":"request","method":"GET","path":"/api/v1/tenancy/navigation","status":200,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1797017022623,"service":"erp-api","module":"http","correlation_id":"01a2668f-b018-7000-a229-ef4635c62c29","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":135,"msg":"request completed"}
+{"level":30,"time":1797017022631,"service":"erp-api","module":"http","correlation_id":"01a2668f-b0a1-7000-b290-74e96173ed72","action":"request","method":"GET","path":"/api/v1/identity/sessions/current","status":200,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1797017022637,"service":"erp-api","module":"http","correlation_id":"01a2668f-b0a8-7000-8b54-30835843faa8","action":"request","method":"GET","path":"/api/v1/tenancy/entitlements","status":200,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1797017022644,"service":"erp-api","module":"http","correlation_id":"01a2668f-b0ae-7000-a39a-ccca6e82892c","action":"request","method":"GET","path":"/api/v1/tenancy/navigation","status":200,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1797017022785,"service":"erp-api","module":"http","correlation_id":"01a2668f-b0b6-7000-a7ea-91213354ab11","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":139,"msg":"request completed"}
+{"level":30,"time":1797017022793,"service":"erp-api","module":"http","correlation_id":"01a2668f-b142-7000-93fb-e03830a7f380","action":"request","method":"GET","path":"/api/v1/identity/sessions/current","status":200,"duration_ms":7,"msg":"request completed"}
+{"level":30,"time":1797017022800,"service":"erp-api","module":"http","correlation_id":"01a2668f-b14a-7000-b107-6eb1e9415252","action":"request","method":"GET","path":"/api/v1/tenancy/entitlements","status":200,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1797017022806,"service":"erp-api","module":"http","correlation_id":"01a2668f-b151-7000-aed1-e7e34cdce445","action":"request","method":"GET","path":"/api/v1/tenancy/navigation","status":200,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1797017022943,"service":"erp-api","module":"http","correlation_id":"01a2668f-b158-7000-8242-f8cf5f921367","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":135,"msg":"request completed"}
+{"level":30,"time":1797017022950,"service":"erp-api","module":"http","correlation_id":"01a2668f-b1e1-7000-a975-2f2df8cd757c","action":"request","method":"GET","path":"/api/v1/identity/sessions/current","status":200,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1797017022956,"service":"erp-api","module":"http","correlation_id":"01a2668f-b1e7-7000-943b-993707f2645e","action":"request","method":"GET","path":"/api/v1/tenancy/entitlements","status":200,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1797017022962,"service":"erp-api","module":"http","correlation_id":"01a2668f-b1ed-7000-aec1-371bda9ebb99","action":"request","method":"GET","path":"/api/v1/tenancy/navigation","status":200,"duration_ms":5,"msg":"request completed"}
+stdout | src/__db__/performance/ga-full-load.db.spec.ts > GA full load — local harness tier (PHASE-025 T2; PERFORMANCE_TEST_PLAN §1/§3/§4) > T-06: login + shell substrate p95 < 1.5 s (AR + EN)
+[ga-full-load] T-06 login+shell(en) p95=171ms (p50=160 p99=171 n=5) budget=1500ms
+
+stdout | src/__db__/performance/ga-full-load.db.spec.ts > GA full load — local harness tier (PHASE-025 T2; PERFORMANCE_TEST_PLAN §1/§3/§4) > T-08: posting throughput ≥ 20 posts/s sustained (8-lane batch drain, n=64)
+[ga-full-load] T-08 posting-throughput 105.4 posts/s (n=64, 8 lanes, 607ms elapsed) budget>=20
+
+{"level":30,"time":1797017023588,"service":"erp-api","module":"http","correlation_id":"01a2668f-b45a-7000-a183-455469f4ed34","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":10,"msg":"request completed"}
+{"level":30,"time":1797017023603,"service":"erp-api","module":"http","correlation_id":"01a2668f-b456-7000-936b-f4c210e6124d","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":29,"msg":"request completed"}
+{"level":30,"time":1797017023631,"service":"erp-api","module":"http","correlation_id":"01a2668f-b458-7000-8dee-37e3a9d00e6a","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":54,"msg":"request completed"}
+{"level":30,"time":1797017023632,"service":"erp-api","module":"http","correlation_id":"01a2668f-b456-7001-8839-2a5563877989","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":57,"msg":"request completed"}
+{"level":30,"time":1797017023651,"service":"erp-api","module":"http","correlation_id":"01a2668f-b498-7000-8252-b86fca8b4be3","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":11,"msg":"request completed"}
+{"level":30,"time":1797017023732,"service":"erp-api","module":"http","correlation_id":"01a2668f-b4b0-7000-a8ec-f897b4403fcc","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":68,"msg":"request completed"}
+{"level":30,"time":1797017023753,"service":"erp-api","module":"http","correlation_id":"01a2668f-b4c9-7000-aea7-8bd78d67971d","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":64,"msg":"request completed"}
+{"level":30,"time":1797017023755,"service":"erp-api","module":"http","correlation_id":"01a2668f-b4cb-7000-937d-1efe0887c5b0","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":64,"msg":"request completed"}
+{"level":30,"time":1797017023765,"service":"erp-api","module":"http","correlation_id":"01a2668f-b4f8-7000-ae9f-b824abbe3016","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":29,"msg":"request completed"}
+{"level":30,"time":1797017023843,"service":"erp-api","module":"http","correlation_id":"01a2668f-b52a-7000-8691-a27397984364","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":56,"msg":"request completed"}
+{"level":30,"time":1797017023880,"service":"erp-api","module":"http","correlation_id":"01a2668f-b55b-7000-a6cd-9076d2da685b","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":45,"msg":"request completed"}
+{"level":30,"time":1797017023881,"service":"erp-api","module":"http","correlation_id":"01a2668f-b55c-7000-b6e5-7c2c2f6ce806","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":45,"msg":"request completed"}
+{"level":30,"time":1797017023882,"service":"erp-api","module":"http","correlation_id":"01a2668f-b55d-7000-a67e-181a627a30d6","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":45,"msg":"request completed"}
+{"level":30,"time":1797017024087,"service":"erp-api","module":"http","correlation_id":"01a2668f-b5c3-7000-b77b-1402ae9902a6","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":148,"msg":"request completed"}
+{"level":30,"time":1797017024094,"service":"erp-api","module":"notifications","template":"login_notification","correlation_id":"01a2668f-ac1f-7000-94d2-ef37d06cdb7d","msg":"email delivered"}
+{"level":30,"time":1797017024096,"service":"erp-api","module":"http","correlation_id":"01a2668f-b5cd-7000-a033-734bb5e30432","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":147,"msg":"request completed"}
+{"level":30,"time":1797017024130,"service":"erp-api","module":"http","correlation_id":"01a2668f-b5d0-7000-abc8-965878206a18","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":178,"msg":"request completed"}
+{"level":30,"time":1797017024131,"service":"erp-api","module":"http","correlation_id":"01a2668f-b5cc-7000-b871-9f8229eed37c","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":183,"msg":"request completed"}
+{"level":30,"time":1797017024188,"service":"erp-api","module":"http","correlation_id":"01a2668f-b69d-7000-b31f-a8570df618fe","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":31,"msg":"request completed"}
+{"level":30,"time":1797017024188,"service":"erp-api","module":"http","correlation_id":"01a2668f-b695-7000-8fb7-ea23c06c9bf6","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":39,"msg":"request completed"}
+{"level":30,"time":1797017024264,"service":"erp-api","module":"http","correlation_id":"01a2668f-b6c2-7000-ac8f-0bb0f0eda645","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":70,"msg":"request completed"}
+{"level":30,"time":1797017024271,"service":"erp-api","module":"http","correlation_id":"01a2668f-b6c0-7000-86ff-7085b04218e2","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":79,"msg":"request completed"}
+{"level":30,"time":1797017024279,"service":"erp-api","module":"http","correlation_id":"01a2668f-b6ff-7000-b8d1-7691bd59f12d","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":24,"msg":"request completed"}
+{"level":30,"time":1797017024281,"service":"erp-api","module":"http","correlation_id":"01a2668f-b700-7000-af46-3c9c65ff72b8","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":25,"msg":"request completed"}
+{"level":30,"time":1797017024352,"service":"erp-api","module":"http","correlation_id":"01a2668f-b74d-7000-9d7e-50a0264f4fa3","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":19,"msg":"request completed"}
+{"level":30,"time":1797017024357,"service":"erp-api","module":"http","correlation_id":"01a2668f-b750-7000-867c-85836034d818","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":21,"msg":"request completed"}
+{"level":30,"time":1797017024360,"service":"erp-api","module":"http","correlation_id":"01a2668f-b753-7000-ae42-dacedb980656","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":21,"msg":"request completed"}
+{"level":30,"time":1797017024363,"service":"erp-api","module":"http","correlation_id":"01a2668f-b74e-7000-a35e-41f25a40650d","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":29,"msg":"request completed"}
+{"level":30,"time":1797017024471,"service":"erp-api","module":"http","correlation_id":"01a2668f-b7af-7000-bf55-4e1e1a94a536","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":40,"msg":"request completed"}
+{"level":30,"time":1797017024473,"service":"erp-api","module":"http","correlation_id":"01a2668f-b7b3-7000-aeec-ae57fca1a0cc","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":38,"msg":"request completed"}
+{"level":30,"time":1797017024474,"service":"erp-api","module":"http","correlation_id":"01a2668f-b7b4-7000-b0bd-bf1c5c16a2ae","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":38,"msg":"request completed"}
+{"level":30,"time":1797017024494,"service":"erp-api","module":"http","correlation_id":"01a2668f-b7b5-7000-b976-41ce638cfc0d","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":57,"msg":"request completed"}
+{"level":30,"time":1797017024576,"service":"erp-api","module":"http","correlation_id":"01a2668f-b815-7000-b0ec-af405879783e","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":43,"msg":"request completed"}
+{"level":30,"time":1797017024577,"service":"erp-api","module":"http","correlation_id":"01a2668f-b817-7000-bf8e-43d9ffb24dcd","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":42,"msg":"request completed"}
+{"level":30,"time":1797017024591,"service":"erp-api","module":"http","correlation_id":"01a2668f-b816-7000-aba5-2ec1c9f7dee9","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":57,"msg":"request completed"}
+{"level":30,"time":1797017024593,"service":"erp-api","module":"http","correlation_id":"01a2668f-b825-7000-95ff-17cf86b09c10","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":44,"msg":"request completed"}
+{"level":30,"time":1797017024665,"service":"erp-api","module":"http","correlation_id":"01a2668f-b878-7000-8d31-a9e5cf3bbc4f","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":33,"msg":"request completed"}
+{"level":30,"time":1797017024681,"service":"erp-api","module":"http","correlation_id":"01a2668f-b888-7000-b454-f06c586ed291","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":33,"msg":"request completed"}
+{"level":30,"time":1797017024682,"service":"erp-api","module":"http","correlation_id":"01a2668f-b87b-7000-b2e8-60bd69228d20","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":47,"msg":"request completed"}
+{"level":30,"time":1797017024701,"service":"erp-api","module":"http","correlation_id":"01a2668f-b88c-7000-b633-1c1e4f317eb9","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":49,"msg":"request completed"}
+{"level":30,"time":1797017024769,"service":"erp-api","module":"http","correlation_id":"01a2668f-b8e5-7000-87e6-004b011e68ba","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":28,"msg":"request completed"}
+{"level":30,"time":1797017024771,"service":"erp-api","module":"http","correlation_id":"01a2668f-b8dd-7001-a8e8-a24c458e6330","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":38,"msg":"request completed"}
+{"level":30,"time":1797017024782,"service":"erp-api","module":"http","correlation_id":"01a2668f-b8e3-7000-9ba3-a0a4b7d38ff2","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":43,"msg":"request completed"}
+{"level":30,"time":1797017024838,"service":"erp-api","module":"http","correlation_id":"01a2668f-b910-7000-972e-be11e86e15d9","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":54,"msg":"request completed"}
+{"level":30,"time":1797017024851,"service":"erp-api","module":"http","correlation_id":"01a2668f-b942-7001-ab52-528be5c28508","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":17,"msg":"request completed"}
+{"level":30,"time":1797017024855,"service":"erp-api","module":"http","correlation_id":"01a2668f-b940-7000-b72e-5d65aa1d867c","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":23,"msg":"request completed"}
+{"level":30,"time":1797017024857,"service":"erp-api","module":"http","correlation_id":"01a2668f-b940-7001-8d6b-8c763c31e1b9","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":25,"msg":"request completed"}
+{"level":30,"time":1797017024981,"service":"erp-api","module":"http","correlation_id":"01a2668f-b97e-7000-a8ac-d263da3392ef","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":87,"msg":"request completed"}
+{"level":30,"time":1797017024998,"service":"erp-api","module":"http","correlation_id":"01a2668f-b9a9-7000-8d3e-0d2b3a82e7de","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":61,"msg":"request completed"}
+{"level":30,"time":1797017025045,"service":"erp-api","module":"http","correlation_id":"01a2668f-b9b1-7000-ae95-98c0da7865b4","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":100,"msg":"request completed"}
+{"level":30,"time":1797017025049,"service":"erp-api","module":"http","correlation_id":"01a2668f-b9b1-7001-9a6d-62cd55fb1e7e","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":104,"msg":"request completed"}
+{"level":30,"time":1797017025076,"service":"erp-api","module":"http","correlation_id":"01a2668f-ba11-7000-ac5c-51f66b1f4700","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":35,"msg":"request completed"}
+{"level":30,"time":1797017025129,"service":"erp-api","module":"http","correlation_id":"01a2668f-ba1f-7000-a27b-e0a144428d63","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":74,"msg":"request completed"}
+{"level":30,"time":1797017025176,"service":"erp-api","module":"http","correlation_id":"01a2668f-ba70-7000-b023-07aa32bc3f3e","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":40,"msg":"request completed"}
+{"level":30,"time":1797017025181,"service":"erp-api","module":"http","correlation_id":"01a2668f-ba6d-7000-bb05-d6ea85ea3fb4","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":48,"msg":"request completed"}
+{"level":30,"time":1797017025246,"service":"erp-api","module":"http","correlation_id":"01a2668f-ba75-7000-b0bb-f7aceba44420","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":105,"msg":"request completed"}
+{"level":30,"time":1797017025277,"service":"erp-api","module":"http","correlation_id":"01a2668f-baa6-7000-af11-9c27baa8bd32","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":87,"msg":"request completed"}
+{"level":30,"time":1797017025295,"service":"erp-api","module":"http","correlation_id":"01a2668f-bae1-7000-9b7a-880f25aa0269","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":46,"msg":"request completed"}
+{"level":30,"time":1797017025346,"service":"erp-api","module":"http","correlation_id":"01a2668f-bae6-7000-bc74-475e046087c5","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":92,"msg":"request completed"}
+{"level":30,"time":1797017025372,"service":"erp-api","module":"http","correlation_id":"01a2668f-bb36-7000-ad05-544ddd0d1a8e","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":37,"msg":"request completed"}
+{"level":30,"time":1797017025387,"service":"erp-api","module":"http","correlation_id":"01a2668f-bb3d-7000-9e0d-f994bc61b81d","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":46,"msg":"request completed"}
+{"level":30,"time":1797017025392,"service":"erp-api","module":"http","correlation_id":"01a2668f-bb48-7000-93bc-ad5a70b7d338","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":40,"msg":"request completed"}
+{"level":30,"time":1797017025473,"service":"erp-api","module":"http","correlation_id":"01a2668f-bb99-7000-be76-0de84ba57c5c","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":40,"msg":"request completed"}
+{"level":30,"time":1797017025475,"service":"erp-api","module":"http","correlation_id":"01a2668f-bb9a-7000-8b26-49f90349aab0","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":41,"msg":"request completed"}
+{"level":30,"time":1797017025477,"service":"erp-api","module":"http","correlation_id":"01a2668f-bba0-7001-b875-ab4bcc630b42","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":37,"msg":"request completed"}
+{"level":30,"time":1797017025490,"service":"erp-api","module":"http","correlation_id":"01a2668f-bba2-7001-8b2b-b3b0ba7de07c","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":48,"msg":"request completed"}
+{"level":30,"time":1797017025598,"service":"erp-api","module":"http","correlation_id":"01a2668f-bc00-7000-9138-b2b37b9c5bed","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":62,"msg":"request completed"}
+{"level":30,"time":1797017025599,"service":"erp-api","module":"http","correlation_id":"01a2668f-bc00-7001-8160-7526c49b66bd","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":62,"msg":"request completed"}
+{"level":30,"time":1797017025633,"service":"erp-api","module":"http","correlation_id":"01a2668f-bc06-7000-936a-9ff2adadbfb6","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":90,"msg":"request completed"}
+{"level":30,"time":1797017025639,"service":"erp-api","module":"http","correlation_id":"01a2668f-bc0f-7000-8a9e-ee5b7748ad1a","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":88,"msg":"request completed"}
+{"level":30,"time":1797017025763,"service":"erp-api","module":"http","correlation_id":"01a2668f-bc94-7000-a5a1-2fcca0300969","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":79,"msg":"request completed"}
+{"level":30,"time":1797017025766,"service":"erp-api","module":"http","correlation_id":"01a2668f-bc97-7000-aa6c-ae41d4f15f78","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":79,"msg":"request completed"}
+{"level":30,"time":1797017025773,"service":"erp-api","module":"http","correlation_id":"01a2668f-bc9f-7000-9dca-ed6b11adb502","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":78,"msg":"request completed"}
+{"level":30,"time":1797017025800,"service":"erp-api","module":"http","correlation_id":"01a2668f-bca3-7000-8b9c-017542053f1a","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":101,"msg":"request completed"}
+{"level":30,"time":1797017025878,"service":"erp-api","module":"http","correlation_id":"01a2668f-bd2c-7000-9df4-8df6deb13ce0","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":42,"msg":"request completed"}
+{"level":30,"time":1797017025878,"service":"erp-api","module":"http","correlation_id":"01a2668f-bd2c-7001-82b8-e4807bfa4349","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":42,"msg":"request completed"}
+{"level":30,"time":1797017025879,"service":"erp-api","module":"http","correlation_id":"01a2668f-bd2d-7000-88ce-565c5829d0b2","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":42,"msg":"request completed"}
+{"level":30,"time":1797017025942,"service":"erp-api","module":"http","correlation_id":"01a2668f-bd60-7000-80d0-4d095ed17e69","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":54,"msg":"request completed"}
+{"level":30,"time":1797017025956,"service":"erp-api","module":"http","correlation_id":"01a2668f-bd90-7000-bd39-e6523296ca49","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":20,"msg":"request completed"}
+{"level":30,"time":1797017025958,"service":"erp-api","module":"http","correlation_id":"01a2668f-bd90-7001-9aec-0680315ea7fc","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":22,"msg":"request completed"}
+{"level":30,"time":1797017025959,"service":"erp-api","module":"http","correlation_id":"01a2668f-bd91-7000-8713-f0d2c6def847","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":22,"msg":"request completed"}
+{"level":30,"time":1797017025972,"service":"erp-api","module":"notifications","template":"login_notification","correlation_id":"01a2668f-acc6-7000-8735-29f2542ab38e","msg":"email delivered"}
+{"level":30,"time":1797017026060,"service":"erp-api","module":"http","correlation_id":"01a2668f-bdd0-7000-9dd8-8f22ebf7710c","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":60,"msg":"request completed"}
+{"level":30,"time":1797017026076,"service":"erp-api","module":"http","correlation_id":"01a2668f-bdf4-7001-897d-70e609f7419f","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":39,"msg":"request completed"}
+{"level":30,"time":1797017026079,"service":"erp-api","module":"http","correlation_id":"01a2668f-bdf4-7000-a647-15882597a3f5","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":43,"msg":"request completed"}
+{"level":30,"time":1797017026088,"service":"erp-api","module":"http","correlation_id":"01a2668f-bdf3-7000-9cc9-2ca9fd860e7c","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":53,"msg":"request completed"}
+{"level":30,"time":1797017026178,"service":"erp-api","module":"http","correlation_id":"01a2668f-be57-7000-bb4c-e4d72dd257d9","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":43,"msg":"request completed"}
+{"level":30,"time":1797017026184,"service":"erp-api","module":"http","correlation_id":"01a2668f-be58-7000-8b0e-618047396261","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":48,"msg":"request completed"}
+{"level":30,"time":1797017026201,"service":"erp-api","module":"http","correlation_id":"01a2668f-be62-7000-8b17-ed318c28cf22","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":55,"msg":"request completed"}
+{"level":30,"time":1797017026244,"service":"erp-api","module":"http","correlation_id":"01a2668f-be67-7000-8c33-de75618d1737","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":93,"msg":"request completed"}
+{"level":30,"time":1797017026287,"service":"erp-api","module":"http","correlation_id":"01a2668f-bec1-7000-a552-dec0ff27b71c","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":46,"msg":"request completed"}
+{"level":30,"time":1797017026298,"service":"erp-api","module":"http","correlation_id":"01a2668f-bec5-7000-b4a0-66a630d65a2f","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":53,"msg":"request completed"}
+{"level":30,"time":1797017026385,"service":"erp-api","module":"http","correlation_id":"01a2668f-bef3-7000-a271-dbb2dde54266","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":94,"msg":"request completed"}
+{"level":30,"time":1797017026390,"service":"erp-api","module":"http","correlation_id":"01a2668f-bf00-7000-aed8-2d8bfa93f689","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":86,"msg":"request completed"}
+{"level":30,"time":1797017026445,"service":"erp-api","module":"http","correlation_id":"01a2668f-bf3b-7000-bd3f-9dd84eb338d1","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":82,"msg":"request completed"}
+{"level":30,"time":1797017026462,"service":"erp-api","module":"http","correlation_id":"01a2668f-bf40-7000-9ed8-cd6adaefc300","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":94,"msg":"request completed"}
+{"level":30,"time":1797017026490,"service":"erp-api","module":"http","correlation_id":"01a2668f-bf8b-7000-86b4-00f314c847ea","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":47,"msg":"request completed"}
+{"level":30,"time":1797017026501,"service":"erp-api","module":"http","correlation_id":"01a2668f-bf90-7000-8a61-d2ce4b248209","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":53,"msg":"request completed"}
+{"level":30,"time":1797017026546,"service":"erp-api","module":"http","correlation_id":"01a2668f-bfc6-7000-8d75-91ecb57fd45c","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":44,"msg":"request completed"}
+{"level":30,"time":1797017026548,"service":"erp-api","module":"http","correlation_id":"01a2668f-bfe3-7000-b96d-930099df9431","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":17,"msg":"request completed"}
+{"level":30,"time":1797017026555,"service":"erp-api","module":"http","correlation_id":"01a2668f-bff1-7000-944e-8fd80d040a14","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":10,"msg":"request completed"}
+{"level":30,"time":1797017026581,"service":"erp-api","module":"http","correlation_id":"01a2668f-bffc-7000-8968-cffc0017af66","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":25,"msg":"request completed"}
+{"level":30,"time":1797017026666,"service":"erp-api","module":"http","correlation_id":"01a2668f-c02a-7000-80cb-68289c4ff14a","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":64,"msg":"request completed"}
+{"level":30,"time":1797017026670,"service":"erp-api","module":"http","correlation_id":"01a2668f-c02d-7000-a2c8-c42427347df6","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":65,"msg":"request completed"}
+{"level":30,"time":1797017026687,"service":"erp-api","module":"http","correlation_id":"01a2668f-c051-7000-89b4-21a309a78fc3","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":46,"msg":"request completed"}
+{"level":30,"time":1797017026695,"service":"erp-api","module":"http","correlation_id":"01a2668f-c049-7000-9c22-7d7083f2155f","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":62,"msg":"request completed"}
+{"level":30,"time":1797017026778,"service":"erp-api","module":"http","correlation_id":"01a2668f-c0ae-7000-af1c-ef324b21d18d","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":44,"msg":"request completed"}
+{"level":30,"time":1797017026779,"service":"erp-api","module":"http","correlation_id":"01a2668f-c0ae-7001-b1b8-8b1ca251d0bc","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":45,"msg":"request completed"}
+{"level":30,"time":1797017026792,"service":"erp-api","module":"http","correlation_id":"01a2668f-c0b9-7000-848a-c2c6d6b3545c","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":47,"msg":"request completed"}
+{"level":30,"time":1797017026799,"service":"erp-api","module":"http","correlation_id":"01a2668f-c0c3-7000-a5fa-ad4fa0c82881","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":44,"msg":"request completed"}
+{"level":30,"time":1797017026883,"service":"erp-api","module":"http","correlation_id":"01a2668f-c117-7000-9727-694e04efcdbe","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":44,"msg":"request completed"}
+{"level":30,"time":1797017026888,"service":"erp-api","module":"http","correlation_id":"01a2668f-c11a-7000-b687-d4e49fb38f16","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":46,"msg":"request completed"}
+{"level":30,"time":1797017026899,"service":"erp-api","module":"http","correlation_id":"01a2668f-c123-7000-8274-08eedea2e313","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":48,"msg":"request completed"}
+{"level":30,"time":1797017026955,"service":"erp-api","module":"http","correlation_id":"01a2668f-c149-7000-ba11-73f5b0243ab7","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":66,"msg":"request completed"}
+{"level":30,"time":1797017026989,"service":"erp-api","module":"http","correlation_id":"01a2668f-c181-7000-8994-bee735decf79","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":44,"msg":"request completed"}
+{"level":30,"time":1797017026996,"service":"erp-api","module":"http","correlation_id":"01a2668f-c18f-7000-8ecd-cd358977668c","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":37,"msg":"request completed"}
+{"level":30,"time":1797017026997,"service":"erp-api","module":"http","correlation_id":"01a2668f-c188-7000-a323-6ba819664966","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":45,"msg":"request completed"}
+{"level":30,"time":1797017027065,"service":"erp-api","module":"http","correlation_id":"01a2668f-c1d7-7001-bfc7-7b233a8723fa","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":34,"msg":"request completed"}
+{"level":30,"time":1797017027077,"service":"erp-api","module":"http","correlation_id":"01a2668f-c1e5-7000-a6e9-58c8060e5ad0","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":32,"msg":"request completed"}
+{"level":30,"time":1797017027083,"service":"erp-api","module":"http","correlation_id":"01a2668f-c1eb-7000-a2ed-1434c752da2f","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":32,"msg":"request completed"}
+{"level":30,"time":1797017027085,"service":"erp-api","module":"http","correlation_id":"01a2668f-c1ef-7000-9fb1-4766be4f90a9","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":30,"msg":"request completed"}
+{"level":30,"time":1797017027231,"service":"erp-api","module":"http","correlation_id":"01a2668f-c267-7000-8af9-97e5fd447be0","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":56,"msg":"request completed"}
+{"level":30,"time":1797017027232,"service":"erp-api","module":"http","correlation_id":"01a2668f-c267-7001-9fd4-8b2c54f0967f","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":57,"msg":"request completed"}
+{"level":30,"time":1797017027232,"service":"erp-api","module":"http","correlation_id":"01a2668f-c268-7000-81d2-b08b02e3e0c8","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":56,"msg":"request completed"}
+{"level":30,"time":1797017027232,"service":"erp-api","module":"http","correlation_id":"01a2668f-c269-7000-8aa6-369af8ac2ab7","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":55,"msg":"request completed"}
+{"level":30,"time":1797017027337,"service":"erp-api","module":"http","correlation_id":"01a2668f-c2d5-7000-821d-26c96b21e50c","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":52,"msg":"request completed"}
+{"level":30,"time":1797017027338,"service":"erp-api","module":"http","correlation_id":"01a2668f-c2d5-7001-a8dc-0c4f04b4896d","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":53,"msg":"request completed"}
+{"level":30,"time":1797017027338,"service":"erp-api","module":"http","correlation_id":"01a2668f-c2d6-7000-9218-f724d6922697","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":52,"msg":"request completed"}
+{"level":30,"time":1797017027339,"service":"erp-api","module":"http","correlation_id":"01a2668f-c2d9-7000-a4ad-843294b35271","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":50,"msg":"request completed"}
+{"level":30,"time":1797017027458,"service":"erp-api","module":"http","correlation_id":"01a2668f-c344-7001-925d-4de4f7fdd118","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":62,"msg":"request completed"}
+{"level":30,"time":1797017027458,"service":"erp-api","module":"http","correlation_id":"01a2668f-c344-7000-a6a3-ed37b74f7647","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":62,"msg":"request completed"}
+{"level":30,"time":1797017027477,"service":"erp-api","module":"http","correlation_id":"01a2668f-c345-7000-b52e-11137b17b1fa","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":80,"msg":"request completed"}
+{"level":30,"time":1797017027482,"service":"erp-api","module":"http","correlation_id":"01a2668f-c345-7001-b94e-586f5bc50313","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":85,"msg":"request completed"}
+{"level":30,"time":1797017027591,"service":"erp-api","module":"http","correlation_id":"01a2668f-c3d6-7000-b40a-ad1a90969dbe","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":49,"msg":"request completed"}
+{"level":30,"time":1797017027598,"service":"erp-api","module":"http","correlation_id":"01a2668f-c3d5-7000-b126-3540ccb329dc","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":57,"msg":"request completed"}
+{"level":30,"time":1797017027600,"service":"erp-api","module":"http","correlation_id":"01a2668f-c3d5-7001-a66f-f94cc196006c","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":59,"msg":"request completed"}
+{"level":30,"time":1797017027601,"service":"erp-api","module":"http","correlation_id":"01a2668f-c3d4-7000-8380-6704650886df","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":60,"msg":"request completed"}
+{"level":30,"time":1797017027681,"service":"erp-api","module":"http","correlation_id":"01a2668f-c447-7000-abde-f1354f169126","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":26,"msg":"request completed"}
+{"level":30,"time":1797017027686,"service":"erp-api","module":"http","correlation_id":"01a2668f-c448-7000-b60e-1c2da4b88b63","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":30,"msg":"request completed"}
+{"level":30,"time":1797017027750,"service":"erp-api","module":"http","correlation_id":"01a2668f-c468-7000-a058-f58545621b34","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":62,"msg":"request completed"}
+{"level":30,"time":1797017027750,"service":"erp-api","module":"http","correlation_id":"01a2668f-c469-7000-af13-0e31dc7fd7ae","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":61,"msg":"request completed"}
+{"level":30,"time":1797017027776,"service":"erp-api","module":"http","correlation_id":"01a2668f-c49d-7000-9cca-d9ed16965abf","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":35,"msg":"request completed"}
+{"level":30,"time":1797017027800,"service":"erp-api","module":"http","correlation_id":"01a2668f-c4a4-7000-9e96-1a1d79a9a20b","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":52,"msg":"request completed"}
+{"level":30,"time":1797017027895,"service":"erp-api","module":"http","correlation_id":"01a2668f-c502-7000-baf6-4e67f279882c","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":53,"msg":"request completed"}
+{"level":30,"time":1797017027896,"service":"erp-api","module":"http","correlation_id":"01a2668f-c503-7000-aa65-c9e9fe89c26f","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":53,"msg":"request completed"}
+{"level":30,"time":1797017027897,"service":"erp-api","module":"http","correlation_id":"01a2668f-c504-7000-ad27-c47d8d179788","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":53,"msg":"request completed"}
+{"level":30,"time":1797017027945,"service":"erp-api","module":"http","correlation_id":"01a2668f-c515-7000-88f9-1d29c256cf90","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":84,"msg":"request completed"}
+{"level":30,"time":1797017027974,"service":"erp-api","module":"notifications","template":"login_notification","correlation_id":"01a2668f-ad68-7000-96b7-706c58fc3177","msg":"email delivered"}
+{"level":30,"time":1797017028035,"service":"erp-api","module":"http","correlation_id":"01a2668f-c578-7000-9c84-30ac00ab0735","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":75,"msg":"request completed"}
+{"level":30,"time":1797017028073,"service":"erp-api","module":"http","correlation_id":"01a2668f-c593-7000-a471-afa054b7c4a3","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":86,"msg":"request completed"}
+{"level":30,"time":1797017028073,"service":"erp-api","module":"http","correlation_id":"01a2668f-c594-7000-92b9-2f055ab0860f","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":85,"msg":"request completed"}
+{"level":30,"time":1797017028095,"service":"erp-api","module":"http","correlation_id":"01a2668f-c5c4-7000-93fe-d1e3b2792550","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":59,"msg":"request completed"}
+{"level":30,"time":1797017028175,"service":"erp-api","module":"http","correlation_id":"01a2668f-c602-7000-be63-4ef8ab00108e","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":77,"msg":"request completed"}
+{"level":30,"time":1797017028185,"service":"erp-api","module":"http","correlation_id":"01a2668f-c628-7000-8180-020a69424e19","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":49,"msg":"request completed"}
+{"level":30,"time":1797017028186,"service":"erp-api","module":"http","correlation_id":"01a2668f-c628-7001-9d5a-9c13bcaf5816","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":50,"msg":"request completed"}
+{"level":30,"time":1797017028202,"service":"erp-api","module":"http","correlation_id":"01a2668f-c63a-7000-8326-ce9ba641c1f3","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":48,"msg":"request completed"}
+{"level":30,"time":1797017028260,"service":"erp-api","module":"http","correlation_id":"01a2668f-c689-7001-950a-7d5c71cfb3d2","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":27,"msg":"request completed"}
+{"level":30,"time":1797017028266,"service":"erp-api","module":"http","correlation_id":"01a2668f-c692-7000-96c6-5a81dbd104fc","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":24,"msg":"request completed"}
+{"level":30,"time":1797017028273,"service":"erp-api","module":"http","correlation_id":"01a2668f-c693-7000-94c4-ffad6f9e03ec","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":30,"msg":"request completed"}
+{"level":30,"time":1797017028280,"service":"erp-api","module":"http","correlation_id":"01a2668f-c6a1-7000-9f84-bf9cd70d9f18","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":23,"msg":"request completed"}
+{"level":30,"time":1797017028365,"service":"erp-api","module":"http","correlation_id":"01a2668f-c6f7-7001-a234-d33d7273c005","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":22,"msg":"request completed"}
+{"level":30,"time":1797017028368,"service":"erp-api","module":"http","correlation_id":"01a2668f-c6f6-7000-b0bb-e1cb6e3daf85","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":26,"msg":"request completed"}
+{"level":30,"time":1797017028369,"service":"erp-api","module":"http","correlation_id":"01a2668f-c6f7-7000-97b7-dd31fe40831e","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":26,"msg":"request completed"}
+{"level":30,"time":1797017028379,"service":"erp-api","module":"http","correlation_id":"01a2668f-c6f8-7000-843c-d97bf6f2ce5a","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":35,"msg":"request completed"}
+{"level":30,"time":1797017028488,"service":"erp-api","module":"http","correlation_id":"01a2668f-c754-7000-bd1a-f90c85d3aadd","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":52,"msg":"request completed"}
+{"level":30,"time":1797017028489,"service":"erp-api","module":"http","correlation_id":"01a2668f-c755-7000-a94c-bde0bde37f8a","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":52,"msg":"request completed"}
+{"level":30,"time":1797017028489,"service":"erp-api","module":"http","correlation_id":"01a2668f-c755-7001-826e-bb14f4769f8b","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":52,"msg":"request completed"}
+{"level":30,"time":1797017028543,"service":"erp-api","module":"http","correlation_id":"01a2668f-c756-7000-bfc8-6f386a07db3e","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":105,"msg":"request completed"}
+{"level":30,"time":1797017028586,"service":"erp-api","module":"http","correlation_id":"01a2668f-c7c3-7000-98b1-aa7cfb8fc4e6","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":39,"msg":"request completed"}
+{"level":30,"time":1797017028586,"service":"erp-api","module":"http","correlation_id":"01a2668f-c7c4-7000-aa97-92dabffc8ada","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":38,"msg":"request completed"}
+{"level":30,"time":1797017028587,"service":"erp-api","module":"http","correlation_id":"01a2668f-c7c5-7000-9339-a0bfc95de481","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":38,"msg":"request completed"}
+{"level":30,"time":1797017028662,"service":"erp-api","module":"http","correlation_id":"01a2668f-c7f7-7000-b2fc-a7b0a7045cd5","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":63,"msg":"request completed"}
+{"level":30,"time":1797017028686,"service":"erp-api","module":"http","correlation_id":"01a2668f-c825-7000-a3a1-2ea40f1f786d","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":41,"msg":"request completed"}
+{"level":30,"time":1797017028687,"service":"erp-api","module":"http","correlation_id":"01a2668f-c826-7000-87b3-448ac2edff3f","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":41,"msg":"request completed"}
+{"level":30,"time":1797017028687,"service":"erp-api","module":"http","correlation_id":"01a2668f-c826-7001-9afc-db2e1ef0eb08","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":41,"msg":"request completed"}
+{"level":30,"time":1797017028775,"service":"erp-api","module":"http","correlation_id":"01a2668f-c87e-7000-b53a-3f7a35299d0a","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":41,"msg":"request completed"}
+{"level":30,"time":1797017028775,"service":"erp-api","module":"http","correlation_id":"01a2668f-c887-7000-ae13-c1b5c5059a35","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":32,"msg":"request completed"}
+{"level":30,"time":1797017028775,"service":"erp-api","module":"http","correlation_id":"01a2668f-c887-7001-ab71-59403f2d1d16","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":32,"msg":"request completed"}
+{"level":30,"time":1797017028775,"service":"erp-api","module":"http","correlation_id":"01a2668f-c886-7000-ab32-2d42293442b7","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":33,"msg":"request completed"}
+{"level":30,"time":1797017028878,"service":"erp-api","module":"http","correlation_id":"01a2668f-c8e1-7001-ae66-c6b466930e56","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":45,"msg":"request completed"}
+{"level":30,"time":1797017028879,"service":"erp-api","module":"http","correlation_id":"01a2668f-c8e2-7000-b57d-d0463955f3d0","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":45,"msg":"request completed"}
+{"level":30,"time":1797017028879,"service":"erp-api","module":"http","correlation_id":"01a2668f-c8e3-7000-ac3c-e47555bc9e9f","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":44,"msg":"request completed"}
+{"level":30,"time":1797017028879,"service":"erp-api","module":"http","correlation_id":"01a2668f-c8e4-7000-8bcd-0989b89c21a7","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":43,"msg":"request completed"}
+{"level":30,"time":1797017028987,"service":"erp-api","module":"http","correlation_id":"01a2668f-c948-7000-a8f0-1656d16b1737","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":51,"msg":"request completed"}
+{"level":30,"time":1797017028990,"service":"erp-api","module":"http","correlation_id":"01a2668f-c94b-7000-8ece-b953e6f6be55","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":51,"msg":"request completed"}
+{"level":30,"time":1797017028991,"service":"erp-api","module":"http","correlation_id":"01a2668f-c953-7000-986f-2e4106489bec","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":44,"msg":"request completed"}
+{"level":30,"time":1797017028991,"service":"erp-api","module":"http","correlation_id":"01a2668f-c953-7001-818f-f3c055cf96b5","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":44,"msg":"request completed"}
+{"level":30,"time":1797017029080,"service":"erp-api","module":"http","correlation_id":"01a2668f-c9b4-7000-97d5-7288b38b218e","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":36,"msg":"request completed"}
+{"level":30,"time":1797017029086,"service":"erp-api","module":"http","correlation_id":"01a2668f-c9b8-7000-b198-aa577b24ea8d","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":37,"msg":"request completed"}
+{"level":30,"time":1797017029086,"service":"erp-api","module":"http","correlation_id":"01a2668f-c9b9-7000-939f-c1d79ced52d3","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":37,"msg":"request completed"}
+{"level":30,"time":1797017029086,"service":"erp-api","module":"http","correlation_id":"01a2668f-c9ba-7000-85ac-46fcbc158796","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":36,"msg":"request completed"}
+{"level":30,"time":1797017029170,"service":"erp-api","module":"http","correlation_id":"01a2668f-ca10-7000-b34a-e217e26abe00","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":34,"msg":"request completed"}
+{"level":30,"time":1797017029179,"service":"erp-api","module":"http","correlation_id":"01a2668f-ca16-7000-9990-ced3af1160c4","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":37,"msg":"request completed"}
+{"level":30,"time":1797017029182,"service":"erp-api","module":"http","correlation_id":"01a2668f-ca19-7000-a0c2-56c4ce2db272","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":37,"msg":"request completed"}
+{"level":30,"time":1797017029183,"service":"erp-api","module":"http","correlation_id":"01a2668f-ca19-7001-9e26-9985c927adda","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":38,"msg":"request completed"}
+{"level":30,"time":1797017029260,"service":"erp-api","module":"http","correlation_id":"01a2668f-ca71-7000-9f42-b2c5a54e443b","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":27,"msg":"request completed"}
+{"level":30,"time":1797017029268,"service":"erp-api","module":"http","correlation_id":"01a2668f-ca76-7000-8282-aacba0c55570","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":30,"msg":"request completed"}
+{"level":30,"time":1797017029270,"service":"erp-api","module":"http","correlation_id":"01a2668f-ca79-7000-82c9-782728cd80f7","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":29,"msg":"request completed"}
+{"level":30,"time":1797017029272,"service":"erp-api","module":"http","correlation_id":"01a2668f-ca79-7001-8f6a-689873e7e36b","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":31,"msg":"request completed"}
+{"level":30,"time":1797017029382,"service":"erp-api","module":"http","correlation_id":"01a2668f-cad6-7000-8dd6-978b8f127218","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":48,"msg":"request completed"}
+{"level":30,"time":1797017029382,"service":"erp-api","module":"http","correlation_id":"01a2668f-cad7-7000-ac46-20cee654667f","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":47,"msg":"request completed"}
+{"level":30,"time":1797017029383,"service":"erp-api","module":"http","correlation_id":"01a2668f-cad7-7001-a0ff-878cc464d0e2","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":48,"msg":"request completed"}
+{"level":30,"time":1797017029383,"service":"erp-api","module":"http","correlation_id":"01a2668f-cad8-7000-808d-ca051757d7e3","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":47,"msg":"request completed"}
+{"level":30,"time":1797017029530,"service":"erp-api","module":"http","correlation_id":"01a2668f-cb40-7000-a460-06ce2cd8cf47","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":90,"msg":"request completed"}
+{"level":30,"time":1797017029534,"service":"erp-api","module":"http","correlation_id":"01a2668f-cb43-7000-b99f-d38b8f8e352a","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":91,"msg":"request completed"}
+{"level":30,"time":1797017029535,"service":"erp-api","module":"http","correlation_id":"01a2668f-cb43-7001-841c-40d0a53403ad","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":92,"msg":"request completed"}
+{"level":30,"time":1797017029535,"service":"erp-api","module":"http","correlation_id":"01a2668f-cb44-7000-b3aa-acbd45f74adb","action":"request","method":"GET","path":"/api/v1/accounting/journal-entries?limit=50","status":200,"duration_ms":91,"msg":"request completed"}
+stdout | src/__db__/performance/ga-full-load.db.spec.ts > GA full load — local harness tier (PHASE-025 T2; PERFORMANCE_TEST_PLAN §1/§3/§4) > §4 pool saturation < 70% + no waiters under the mixed-load window
+[ga-full-load] DB-baseline pool maxInUse=9/20 (utilization 45.0%) maxWaiting=0 maxTotal=9 budget<70%
+
+stdout | src/__db__/performance/ga-full-load.db.spec.ts > GA full load — local harness tier (PHASE-025 T2; PERFORMANCE_TEST_PLAN §1/§3/§4) > §4 EXPLAIN top-10 hot queries: RLS predicate present + index-driven
+[ga-full-load] EXPLAIN document-list (journal register) tenantPredicate=present seqScan=none plan="Limit  (cost=461.14..468.13 rows=51 width=82)"
+
+stdout | src/__db__/performance/ga-full-load.db.spec.ts > GA full load — local harness tier (PHASE-025 T2; PERFORMANCE_TEST_PLAN §1/§3/§4) > §4 EXPLAIN top-10 hot queries: RLS predicate present + index-driven
+[ga-full-load] EXPLAIN journal-entry lines (GL detail) tenantPredicate=present seqScan=none plan="Sort  (cost=10.23..10.23 rows=2 width=36)"
+
+stdout | src/__db__/performance/ga-full-load.db.spec.ts > GA full load — local harness tier (PHASE-025 T2; PERFORMANCE_TEST_PLAN §1/§3/§4) > §4 EXPLAIN top-10 hot queries: RLS predicate present + index-driven
+[ga-full-load] EXPLAIN partners list tenantPredicate=present seqScan=n/a plan="Limit  (cost=8.18..8.19 rows=1 width=144)"
+
+stdout | src/__db__/performance/ga-full-load.db.spec.ts > GA full load — local harness tier (PHASE-025 T2; PERFORMANCE_TEST_PLAN §1/§3/§4) > §4 EXPLAIN top-10 hot queries: RLS predicate present + index-driven
+[ga-full-load] EXPLAIN items list tenantPredicate=present seqScan=n/a plan="Limit  (cost=0.15..8.17 rows=1 width=144)"
+
+stdout | src/__db__/performance/ga-full-load.db.spec.ts > GA full load — local harness tier (PHASE-025 T2; PERFORMANCE_TEST_PLAN §1/§3/§4) > §4 EXPLAIN top-10 hot queries: RLS predicate present + index-driven
+[ga-full-load] EXPLAIN sales-invoice list tenantPredicate=present seqScan=n/a plan="Limit  (cost=8.18..8.19 rows=1 width=108)"
+
+stdout | src/__db__/performance/ga-full-load.db.spec.ts > GA full load — local harness tier (PHASE-025 T2; PERFORMANCE_TEST_PLAN §1/§3/§4) > §4 EXPLAIN top-10 hot queries: RLS predicate present + index-driven
+[ga-full-load] EXPLAIN audit-events recent tenantPredicate=present seqScan=n/a plan="Limit  (cost=50.17..50.18 rows=6 width=104)"
+
+stdout | src/__db__/performance/ga-full-load.db.spec.ts > GA full load — local harness tier (PHASE-025 T2; PERFORMANCE_TEST_PLAN §1/§3/§4) > §4 EXPLAIN top-10 hot queries: RLS predicate present + index-driven
+[ga-full-load] EXPLAIN sync change_log pull (near-head cursor) tenantPredicate=present seqScan=none plan="Limit  (cost=0.29..8.31 rows=1 width=112)"
+
+stdout | src/__db__/performance/ga-full-load.db.spec.ts > GA full load — local harness tier (PHASE-025 T2; PERFORMANCE_TEST_PLAN §1/§3/§4) > §4 EXPLAIN top-10 hot queries: RLS predicate present + index-driven
+[ga-full-load] EXPLAIN trial-balance aggregate (statement window) tenantPredicate=present seqScan=n/a plan="Sort  (cost=15123.70..15123.70 rows=1 width=80)"
+
+stdout | src/__db__/performance/ga-full-load.db.spec.ts > GA full load — local harness tier (PHASE-025 T2; PERFORMANCE_TEST_PLAN §1/§3/§4) > §4 EXPLAIN top-10 hot queries: RLS predicate present + index-driven
+[ga-full-load] EXPLAIN postings-by-source lookup tenantPredicate=present seqScan=none plan="Limit  (cost=0.28..6.43 rows=1 width=55)"
+
+stdout | src/__db__/performance/ga-full-load.db.spec.ts > GA full load — local harness tier (PHASE-025 T2; PERFORMANCE_TEST_PLAN §1/§3/§4) > §4 EXPLAIN top-10 hot queries: RLS predicate present + index-driven
+[ga-full-load] EXPLAIN sessions-by-token-hash tenantPredicate=n/a(platform) seqScan=none plan="Limit  (cost=0.15..8.17 rows=1 width=16)"
+
+stdout | src/__db__/performance/ga-full-load.db.spec.ts > GA full load — local harness tier (PHASE-025 T2; PERFORMANCE_TEST_PLAN §1/§3/§4) > §4 slow-query budget: interactive-plane >250 ms ops within the stated budget
+[ga-full-load] DB-baseline slow-queries(>250ms) interactive-plane 0/62 (budget 6.2 = 10% of interactive samples); heavy-tier (own budgets: T-04 statements 10s / T-05 batches 3s / T-06 substrate 1.5s / T-08 window) 8/59 — T-04 compute financial.trial-balance=1, T-04 standard financial.trial-balance=2, T-04 standard financial.income-statement=2, T-04 standard financial.balance-sheet=2, T-08 batch drain (whole)=1
+
+stdout | src/__db__/performance/ga-full-load.db.spec.ts > GA full load — local harness tier (PHASE-025 T2; PERFORMANCE_TEST_PLAN §1/§3/§4) > §4 queue health: pg-boss depth stable, no dead-letter growth
+[ga-full-load] DB-baseline pg-boss depth before=1 after=6 failed before=0 after=0 (no dead-letter growth attributable to load)
+
+{"level":30,"time":1797017029971,"service":"erp-api","module":"notifications","template":"login_notification","correlation_id":"01a2668f-ae26-7000-9ca9-15f7bdf73938","msg":"email delivered"}
+{"level":30,"time":1797017031971,"service":"erp-api","module":"notifications","template":"login_notification","correlation_id":"01a2668f-aece-7000-a1a0-2e450e74ffca","msg":"email delivered"}
+{"level":30,"time":1797017033970,"service":"erp-api","module":"notifications","template":"login_notification","correlation_id":"01a2668f-af78-7000-8751-fb73397d1112","msg":"email delivered"}
+{"level":30,"time":1797017035971,"service":"erp-api","module":"notifications","template":"login_notification","correlation_id":"01a2668f-b018-7000-a229-ef4635c62c29","msg":"email delivered"}
+{"level":30,"time":1797017037971,"service":"erp-api","module":"notifications","template":"login_notification","correlation_id":"01a2668f-b0b6-7000-a7ea-91213354ab11","msg":"email delivered"}
+{"level":30,"time":1797017039969,"service":"erp-api","module":"notifications","template":"login_notification","correlation_id":"01a2668f-b158-7000-8242-f8cf5f921367","msg":"email delivered"}
+stdout | src/__db__/performance/ga-full-load.db.spec.ts > GA full load — local harness tier (PHASE-025 T2; PERFORMANCE_TEST_PLAN §1/§3/§4) > §4 queue health: pg-boss depth stable, no dead-letter growth
+[ga-full-load] DB-baseline pg-boss load-depth (non-system) before=1 opening=6 drain-window=6→5→5→4→4→3→3→2→2→1→0→0 (the FULL window, no early exit — absolute bound ≤50 on EVERY sample: none breached; sustained close: last two [0, 0] vs ceiling 7 — drained and holding — the §4 queue-health signal)
+
+stdout | src/__db__/performance/ga-full-load.db.spec.ts > GA full load — local harness tier (PHASE-025 T2; PERFORMANCE_TEST_PLAN §1/§3/§4) > §4 no cross-tenant lock waits: concurrent postings across two tenants
+[ga-full-load] DB-baseline cross-tenant-lock concurrent-elapsed=179ms (12 posts across 2 tenants; sequential-equivalent=1441ms, overlap proven) — no lock timeouts, no errors
+
+stdout | src/__db__/performance/ga-full-load.db.spec.ts > GA full load — local harness tier (PHASE-025 T2; PERFORMANCE_TEST_PLAN §1/§3/§4) > T-07: the scenario's 5xx rate < 0.1% (4xx business rejections excluded)
+[ga-full-load] T-07 5xx=0/266 (rate 0.000%) budget<0.1%
+
+{"level":30,"time":1797017041249,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ✓ src/__db__/performance/ga-full-load.db.spec.ts (13 tests) 35905ms
+   ✓ GA full load — local harness tier (PHASE-025 T2; PERFORMANCE_TEST_PLAN §1/§3/§4) > T-02: posting p95 < 300 ms (PostingService path, n=30)  306ms
+   ✓ GA full load — local harness tier (PHASE-025 T2; PERFORMANCE_TEST_PLAN §1/§3/§4) > T-04: interactive report tier p95 < 2 s + standard statement tier p95 < 10 s @ 100k  6532ms
+   ✓ GA full load — local harness tier (PHASE-025 T2; PERFORMANCE_TEST_PLAN §1/§3/§4) > T-05: sync pull/push round-trip p95 < 3 s server processing (typical batches)  1476ms
+   ✓ GA full load — local harness tier (PHASE-025 T2; PERFORMANCE_TEST_PLAN §1/§3/§4) > T-06: login + shell substrate p95 < 1.5 s (AR + EN)  1671ms
+   ✓ GA full load — local harness tier (PHASE-025 T2; PERFORMANCE_TEST_PLAN §1/§3/§4) > T-08: posting throughput ≥ 20 posts/s sustained (8-lane batch drain, n=64)  607ms
+   ✓ GA full load — local harness tier (PHASE-025 T2; PERFORMANCE_TEST_PLAN §1/§3/§4) > §4 pool saturation < 70% + no waiters under the mixed-load window  6108ms
+   ✓ GA full load — local harness tier (PHASE-025 T2; PERFORMANCE_TEST_PLAN §1/§3/§4) > §4 queue health: pg-boss depth stable, no dead-letter growth  11348ms
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  19:23:06
+   Duration  54.85s (transform 7.55s, setup 0ms, collect 13.74s, tests 35.91s, environment 0ms, prepare 68ms)
+
+2026-12-11 19:24:01.731 UTC [2997] LOG:  received fast shutdown request
+
+2026-12-11 19:24:01.731 UTC [2997] LOG:  aborting any active transactions
+2026-12-11 19:24:01.731 UTC [2997] LOG:  background worker "logical replication launcher" (PID 3003) exited with exit code 1
+
+2026-12-11 19:24:01.735 UTC [2998] LOG:  shutting down
+
+2026-12-11 19:24:01.735 UTC [2998] LOG:  checkpoint starting: shutdown immediate
+
+2026-12-11 19:24:01.804 UTC [2998] LOG:  checkpoint complete: wrote 13581 buffers (82.9%); 0 WAL file(s) added, 0 removed, 24 recycled; write=0.054 s, sync=0.016 s, total=0.070 s; sync files=4159, longest=0.001 s, average=0.001 s; distance=396018 kB, estimate=396018 kB; lsn=0/1979B410, redo lsn=0/1979B410
+
+2026-12-11 19:24:01.824 UTC [2997] LOG:  database system is shut down
+
+EXIT=0

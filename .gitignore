@@ -50,3 +50,9 @@ packages/ui/__image_snapshots__/
 __image_snapshots__/
 .playwright-artifacts/
 .playwright-artifacts-perf/
+# PHASE-059 W-169 (T-17, D-20) — the k6 hosted-tier credentials file
+# (k6/README.md §c): the staged per-run tenant-owner slot list lives under
+# .k6/ and is never committed (the no-secrets law; the scripts read it via
+# k6's init-context open() — an unreadable/absent file degrades the run to
+# the anonymous plane, never a failure).
+.k6/

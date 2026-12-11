@@ -1,0 +1,16 @@
+# W-169 — the k6 catalog syntax + lint validation (the honest record — run in THIS sandbox)
+Date: 2026-12-11 19:55:53 UTC · Node v24.23.0 · eslint via the repo's shared config
+
+== node --check (the sync-fleet.js precedent's validation class — Node >= 22.7 auto-detects the ESM import syntax) ==
+PASS  node --check k6/smoke-core.js
+PASS  node --check k6/smoke-posting.js
+PASS  node --check k6/mvp-candidate.js
+PASS  node --check k6/soak.js
+PASS  node --check k6/full-load-ga.js
+PASS  node --check k6/spike.js
+PASS  node --check k6/report-hammer.js
+PASS  node --check tests/performance/sync-fleet.js
+
+== eslint (the repo's shared flat config — the same run linting tests/performance/sync-fleet.js) ==
+PASS  eslint k6/ + tests/performance/sync-fleet.js (0 problems)
+EXIT=0
