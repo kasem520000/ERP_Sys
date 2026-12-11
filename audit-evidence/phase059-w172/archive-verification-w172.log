@@ -1,0 +1,15 @@
+# W-172 — THE ARCHIVE VERIFICATION (the W-151 builder's law, executed and recorded) — Fri Dec 11 21:41:48 UTC 2026
+Closure head: dd76495d2c1d9a3780d4f2710d96d4f76448b024
+
+== the build ==
+tracked at the closure head: 7,917
+standing zips excluded (أرشفة الأرشيف ممنوعة): 25 (034_FINAL…058)
+members: 7,892 + the COMMIT_HASH file FIRST = 7,893 entries
+size: 37,585,160 bytes (35.8 MB) — well under the 100MB pre-receive floor
+
+== the verification ==
+COMMIT_HASH FIRST: ok (content = the closure head's full hash)
+FLAT (zero directory entries): ok
+ZIP_DEFLATED per entry (the W-151 compression catch carried — every ZipInfo explicit): ok
+byte-verify from the zip side against the git blobs at dd76495d: 7,892/7,892 ALL IDENTICAL
+the standing zips verified untouched: 25/25 (every zip blob identical to its state at the phase/058 tag / the 788c6bd3 archive commit)
