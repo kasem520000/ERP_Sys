@@ -272,7 +272,12 @@ describe("seeds (acceptance 9)", () => {
     // re-run (the W-134 pin-site class, verbatim); fixed in the same
     // increment as the first platform.* route family that binds the
     // keys.]
-    expect(result.rows[0]?.n).toBe(441);
+    // W-170 (dated 2026-12-11): the 0200 tenant_ip_allowlists seed (W-168)
+    // landed the ONE tenancy.ip_allowlist.manage key 441 → 442 — THIS
+    // reader's copy lagged one wave (the W-134 mirror class, this same
+    // site's W-154 catch re-caught), caught by the W-170 full-sweep
+    // (chunk-a6), fixed at the claim site with the dated note.
+    expect(result.rows[0]?.n).toBe(442);
   });
 
   it("nine system templates with template grants; owner carries identity keys", async () => {

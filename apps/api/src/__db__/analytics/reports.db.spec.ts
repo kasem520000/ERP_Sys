@@ -197,7 +197,7 @@ beforeAll(async () => {
 
 describe("PHASE-057 W-128 — the two analytics report contracts (registry 146 → 148 — D-15)", () => {
   it("(a) the registry carries the 150 contracts; the two analytics rows validate with their own permission keys", () => {
-    expect(REPORT_CONTRACTS).toHaveLength(150); // PHASE-058 (W-148 — T-15, D-22, dated 2026-12-09): 148 → 150 (+2 governance: dsr-register, fraud-case-summary); // PHASE-057 (W-128 — T-13, D-15, dated 2026-12-08): 146 → 148 (+2 analytics: schedule-deliveries, kpi-snapshot-history)
+    expect(REPORT_CONTRACTS).toHaveLength(152); // // PHASE-059 (W-157 — T-05, D-21, dated 2026-12-10): 150 → 152 (+2 platform-ops: quota-usage, backup-history) — THIS reader's copy lagged the W-157 extension (the W-134 mirror class), caught by the W-170 full-sweep (chunk-a2), fixed at the claim site with the dated note; // PHASE-058 (W-148 — T-15, D-22, dated 2026-12-09): 148 → 150 (+2 governance: dsr-register, fraud-case-summary); // PHASE-057 (W-128 — T-13, D-15, dated 2026-12-08): 146 → 148 (+2 analytics: schedule-deliveries, kpi-snapshot-history)
     const snapshot = registrySnapshot(REPORT_CONTRACTS);
     const deliveries = snapshot.find((row) => row.id === "analytics.schedule-deliveries");
     expect(deliveries).toBeDefined();

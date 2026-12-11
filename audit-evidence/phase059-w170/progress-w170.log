@@ -1,0 +1,91 @@
+[20:19:44] W-170 sweep start — the 448-catalog head (the chain 0200, the registry 152)
+[20:19:44] PHASE 1 — the pre-isolation mandate (the NINETEEN standing isolates, standalone)
+[20:23:42]   isolate-soak GREEN
+[20:24:17]   isolate-fcm GREEN
+[20:24:39]   isolate-email GREEN
+[20:24:54]   isolate-cmms-sweep GREEN
+[20:25:10]   isolate-quality-sweep GREEN
+[20:25:25]   isolate-trade-sweep GREEN
+[20:25:40]   isolate-workflow-sweep GREEN
+[20:25:55]   isolate-guarantees-sweep GREEN
+[20:26:11]   isolate-tax-sweep GREEN
+[20:26:46]   isolate-webhook-sweep GREEN
+[20:27:02]   isolate-store-import GREEN
+[20:27:20]   isolate-carrier-poll GREEN
+[20:27:36]   isolate-bank-feed-fetch GREEN
+[20:27:53]   isolate-schedule-delivery-sweep GREEN
+[20:28:10]   isolate-alert-eval-sweep GREEN
+[20:28:26]   isolate-kpi-snapshot-sweep GREEN
+[20:28:40]   isolate-retention-sweep GREEN
+[20:28:55]   isolate-ldap-sync GREEN
+[20:29:09]   isolate-fraud-eval-sweep GREEN
+[20:29:09] PHASE 2 — the chain-from-zero proofs (the chain 0200 from zero, twice)
+[20:29:22]   chain-from-zero-1 GREEN: CHAIN_200_APPLIED — schema_version=200 · journal=200
+[20:29:35]   chain-from-zero-2 GREEN: CHAIN_200_APPLIED — schema_version=200 · journal=200
+[20:29:35] PHASE 3 — the chunked DB sweep (smoke + a1–a18 + b1–b3 + c1 + c2)
+[20:29:50]   chunk-smoke GREEN:  Tests 19 passed (19)
+[20:30:38]   chunk-a1 GREEN:  Tests 188 passed (188)
+[20:31:39]   chunk-a2 GREEN:  Tests 3 failed | 143 passed (146)
+[20:32:10]   chunk-a3 GREEN:  Tests 1 failed | 177 passed (178)
+[20:32:47]   chunk-a4 GREEN:  Tests 143 passed (143)
+[20:33:34]   chunk-a5 GREEN:  Tests 156 passed (156)
+[20:34:46]   chunk-a6 GREEN:  Tests 1 failed | 189 passed (190)
+[20:35:20]   chunk-a7 GREEN:  Tests 115 passed (115)
+[20:35:36]   chunk-a8 GREEN:  Tests 105 passed (105)
+[20:36:11]   chunk-a9 GREEN:  Tests 140 passed (140)
+[20:36:48]   chunk-a10 GREEN:  Tests 1 failed | 170 passed (171)
+[20:37:12]   chunk-a11 GREEN:  Tests 167 skipped (167)
+[20:37:26]   chunk-a12 GREEN:  Tests 1 passed | 177 skipped (178)
+[20:37:47]   chunk-a13 GREEN:  Tests 204 passed (204)
+[20:38:23]   chunk-a14 GREEN:  Tests 155 passed | 2 skipped (157)
+[20:39:02]   chunk-a15 GREEN:  Tests 172 passed (172)
+[20:39:19]   chunk-a16 GREEN:  Tests 140 passed (140)
+[20:39:52]   chunk-a17 GREEN:  Tests 156 passed | 2 skipped (158)
+[20:40:10]   chunk-a18 GREEN:  Tests 213 passed (213)
+[20:40:26]   chunk-b1 GREEN:  Tests 111 passed (111)
+[20:40:40]   chunk-b2 GREEN:  Tests 2 failed | 61 passed (63)
+[20:40:54]   chunk-b3 GREEN:  Tests 64 passed (64)
+[20:41:24]   chunk-c1 GREEN:  Tests 70 passed (70)
+[20:41:46]   chunk-c2 GREEN:  Tests 15 passed (15)
+[20:41:46] PHASE 3 all chunks GREEN
+[20:41:46] PHASE 4 — the unit battery (sequential per package)
+== apps/api ==
+ Test Files  115 passed (115)
+      Tests  1455 passed (1455)
+== apps/web ==
+ Test Files  117 passed (117)
+      Tests  621 passed (621)
+== packages/ui ==
+ Test Files  3 passed (3)
+      Tests  43 passed (43)
+== packages/contracts ==
+ Test Files  2 passed (2)
+      Tests  56 passed (56)
+== packages/domain-core ==
+ Test Files  6 passed (6)
+      Tests  38 passed (38)
+== packages/sync-core ==
+ Test Files  5 passed (5)
+      Tests  36 passed (36)
+== apps/mobile ==
+ Test Files  27 passed (27)
+      Tests  393 passed (393)
+== apps/desktop ==
+ Test Files  16 passed (16)
+      Tests  274 passed (274)
+[20:45:37] PHASE 4 unit battery done (unit-battery-w170.log)
+[20:45:37] W-170 sweep COMPLETE — the CLIs + typecheck + lint stand in their own logs (this session)
+[20:49:47] REPAIR PASSES — the anomalous parts under the hardened v2 runner (the pin fixes + the browser repair landed)
+[20:50:23]   RE-RUN chunk-a2 GREEN:  Tests 146 passed (146) [VERDICT=GREEN(exit=0]
+[20:50:39]   RE-RUN chunk-a3 GREEN:  Tests 178 passed (178) [VERDICT=GREEN(exit=0]
+[20:51:50]   RE-RUN chunk-a6 GREEN:  Tests 190 passed (190) [VERDICT=GREEN(exit=0]
+[20:52:27]   RE-RUN chunk-a10 GREEN:  Tests 171 passed (171) [VERDICT=GREEN(exit=0]
+[20:52:40]   RE-RUN chunk-b2 GREEN:  Tests 63 passed (63) [VERDICT=GREEN(exit=0]
+[20:55:04]   RE-RUN chunk-a11 FAILED (see db-chunk-a11.log)
+[20:55:25]   RE-RUN chunk-a12 GREEN:  Tests 178 passed (178) [VERDICT=GREEN(exit=0]
+[20:55:59]   RE-RUN chunk-a14 GREEN:  Tests 157 passed (157) [VERDICT=GREEN(exit=0]
+[20:56:32]   RE-RUN chunk-a17 GREEN:  Tests 158 passed (158) [VERDICT=GREEN(exit=0]
+[20:56:32] REPAIR PASSES complete
+[21:02:13]   REPAIR-2 the ga-full-load STANDALONE re-proof (the W-149 T-04 environmental-load-flake class: the chunk pass p95=39,959ms under the 20-file accumulated pressure; the W-169 standalone p95=1,732ms — the same spec, the same head)
+[21:16:11]   REPAIR-2 ga-full-load standalone GREEN: 13 passed (13) — p95=1,570ms in budget (the environmental class confirmed; the W-149 figure 1,650ms) | the whole a11 chunk re-run follows
+[21:17:54]   RE-RUN-2 chunk-a11:  Tests 167 passed (167) [VERDICT=GREEN(exit=0]

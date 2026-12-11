@@ -1,0 +1,43 @@
+# W-170 — CLI batch 3: token-contrast · capabilities-matrix · desktop-shell · mobile-shell · mobile-tokens · ui-catalog — Fri Dec 11 20:17:59 UTC 2026
+
+=== pnpm check:token-contrast ===
+PASS  finance-negative on white                    6.47:1  (need ≥ 4.5:1 — negative amounts)
+EXEMPT gray-400 placeholder on white  2.54:1  (ok (exempt, inactive))
+
+all §16 pairs pass the AA floor.
+EXIT=0
+
+=== pnpm check:capabilities-matrix ===
+#43 Payroll (employees, structures, runs, loans, EOS)         n/a (online-only) —                online-only      —                —                
+#44 Consolidation (groups, eliminations, runs, consolidated s…n/a (online-only) —                online-only      —                —                
+rows: PASS 25 · DEFERRED 3 · n/a 16 — cells: PASS 42 · DEFERRED 8 (annotated 0 + matrix-derived 8) · online-only 18 · — 108
+capabilities matrix and fixture agree: every implemented claim carries a gate, every ✓ row has a fixture row, every deferral is annotated.
+EXIT=0
+
+=== pnpm check:desktop-shell ===
+  ✓ src-tauri/capabilities/default.json: no key-looking material
+
+check:desktop-shell: PASS — shell sources structurally valid
+  (honest note: the Rust crate is compiled only by .github/workflows/desktop-release.yml)
+EXIT=0
+
+=== pnpm check:mobile-shell ===
+  ○ a11y labels + ≥44px targets: enforced by the render suites (screens-cpr/screens tests) + ESLint DR-P22-03 — listed for the record, never skipped
+
+check:mobile-shell: PASS — mobile shell + screen surface structurally valid
+  (honest note: the expo toolchain is compiled only by .github/workflows/mobile-release.yml)
+EXIT=0
+
+=== pnpm check:mobile-tokens ===
+
+== mobile token parity: 130/130 ==
+== mobile token derivations: 50/50 ==
+canonical ⊆ mobile on every token family; RN adaptations derive from the canonical values.
+EXIT=0
+
+=== pnpm check:ui-catalog ===
+> tsx scripts/check-ui-catalog-coverage.ts
+
+== ui catalog coverage: 39 component exports ↔ 62 catalog rows ==
+export↔row parity green.
+EXIT=0

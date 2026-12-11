@@ -94,6 +94,22 @@ const ALLOWLIST: readonly { readonly path: string; readonly reason: string }[] =
   // archive law) — the same-class extension procedure this header
   // prescribes.
   { path: "audit-evidence/", reason: "the evidence archive's scratch proofs + logs quote the documented embedded-PG dev-credentials pattern (postgres:postgres@127.0.0.1) — never production secrets; the additive-only archive law makes them immutable history" },
+  // PHASE-059 (W-170, 2026-12-11 — this scan's own honest catch, the
+  // same-class extension procedure this header prescribes): the W-165
+  // helm-trial README's install block carried MIGRATE_DATABASE_URL as an
+  // inlined URL with the '...' dev placeholder ('postgresql://erp_migrate:...@managed-pg:5432/erp'
+  // — a PLACEHOLDER, never a real credential, but the credentialed-URL
+  // SHAPE the pattern set exists to flag in documentation). Found by
+  // THIS gates wave's own run (5 hits: the W-165…W-169 commit trees —
+  // the line shipped at W-165 and rode five trees). Fixed at the claim
+  // site in the SAME increment (the W-170 commit rewrites the install
+  // block to the --from-env-file form — secrets never inlined in docs,
+  // the no-secrets law); the PRE-W-170 commit trees are immutable
+  // history (the additive-only law — never a rewrite), so the five
+  // historical trees stay allowlisted here with this dated reason. A
+  // real secret landing in this path is still gitleaks' job (the CI
+  // gate); this entry documents the placeholder-shape ONLY.
+  { path: "deploy/k8s/README.md", reason: "the W-165 install block's '...' placeholder URL shape (never a real credential) — rewritten to the env-file form at W-170; the pre-W-170 commit trees are immutable history (the additive-only archive law)" },
 ];
 
 /** Lockfiles: never scanned (generated dependency graphs). */

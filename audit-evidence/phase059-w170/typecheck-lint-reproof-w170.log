@@ -1,0 +1,9 @@
+# W-170 — the post-repair typecheck + lint re-proofs (the spec fixes: the 6 pin sites + the isolation triple completion + the W-168 helper narrowing) — Fri Dec 11 21:20:55 UTC 2026
+
+=== api typecheck standalone ===
+> tsc --noEmit -p tsconfig.json
+
+EXIT=0
+
+=== lint the changed spec files ===
+LINT EXIT=0

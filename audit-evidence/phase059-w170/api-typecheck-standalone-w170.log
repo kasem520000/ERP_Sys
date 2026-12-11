@@ -1,0 +1,9 @@
+# W-170 — the api workspace typecheck standalone (the W-166/167/168 disclosed environmental catch RESOLVED at this wave)
+# Container: 4 GiB / 2 CPUs · the sandbox preview Next.js server (~952 MB) stopped for the gates window — the standing class finally has the headroom
+# Date: 2026-12-11 20:06:10 UTC
+
+
+> @erp/api@0.1.0 typecheck /home/z/ERP_Sys_gh/apps/api
+> tsc --noEmit -p tsconfig.json
+
+EXIT=0

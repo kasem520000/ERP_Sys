@@ -1,0 +1,95 @@
+
+> @erp/api@0.1.0 test:db /home/z/ERP_Sys_gh/apps/api
+> vitest run --config vitest.db.config.ts src/__db__/notifications-email.db.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys_gh/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... 
+ok
+
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+
+creating configuration files ... 
+ok
+
+running bootstrap script ... 
+ok
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys_gh/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-11 20:24:20.296 UTC [10349] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-11 20:24:20.296 UTC [10349] LOG:  listening on IPv6 address "::1", port 43185
+
+2026-12-11 20:24:20.297 UTC [10349] LOG:  listening on IPv4 address "127.0.0.1", port 43185
+
+2026-12-11 20:24:20.297 UTC [10349] LOG:  listening on Unix socket "/tmp/.s.PGSQL.43185"
+
+2026-12-11 20:24:20.299 UTC [10352] LOG:  database system was shut down at 2026-12-11 20:24:20 UTC
+
+2026-12-11 20:24:20.301 UTC [10349] LOG:  database system is ready to accept connections
+
+{"level":30,"time":1797020671869,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1797020673873,"service":"erp-api","module":"notifications","template":"invitation","msg":"email delivered"}
+{"level":30,"time":1797020675871,"service":"erp-api","module":"notifications","template":"password_reset","msg":"email delivered"}
+{"level":30,"time":1797020677871,"service":"erp-api","module":"notifications","template":"login_notification","msg":"email delivered"}
+{"level":30,"time":1797020678789,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ✓ src/__db__/notifications-email.db.spec.ts (5 tests) 7024ms
+   ✓ email adapter (real SMTP session + pg-boss idempotency) > renders + delivers the AR invitation with the accept link through the queue  2070ms
+   ✓ email adapter (real SMTP session + pg-boss idempotency) > delivers the EN password reset (30-minute wording + link)  2008ms
+   ✓ email adapter (real SMTP session + pg-boss idempotency) > duplicate enqueue of the same logical email sends exactly once (idempotent handler)  2812ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  20:24:18
+   Duration  19.97s (transform 986ms, setup 0ms, collect 2.21s, tests 7.02s, environment 0ms, prepare 112ms)
+
+2026-12-11 20:24:38.801 UTC [10349] LOG:  received fast shutdown request
+2026-12-11 20:24:38.801 UTC [10349] LOG:  aborting any active transactions
+2026-12-11 20:24:38.829 UTC [10349] LOG:  background worker "logical replication launcher" (PID 10355) exited with exit code 1
+
+2026-12-11 20:24:38.830 UTC [10350] LOG:  shutting down
+
+2026-12-11 20:24:38.830 UTC [10350] LOG:  checkpoint starting: shutdown immediate
+
+2026-12-11 20:24:38.858 UTC [10350] LOG:  checkpoint complete: wrote 3539 buffers (21.6%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.017 s, sync=0.011 s, total=0.029 s; sync files=3658, longest=0.001 s, average=0.001 s; distance=36166 kB, estimate=36166 kB; lsn=0/38300D8, redo lsn=0/38300D8
+
+2026-12-11 20:24:38.865 UTC [10349] LOG:  database system is shut down
+
+EXIT=0

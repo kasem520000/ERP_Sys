@@ -1,0 +1,24 @@
+== apps/api ==
+ Test Files  115 passed (115)
+      Tests  1455 passed (1455)
+== apps/web ==
+ Test Files  117 passed (117)
+      Tests  621 passed (621)
+== packages/ui ==
+ Test Files  3 passed (3)
+      Tests  43 passed (43)
+== packages/contracts ==
+ Test Files  2 passed (2)
+      Tests  56 passed (56)
+== packages/domain-core ==
+ Test Files  6 passed (6)
+      Tests  38 passed (38)
+== packages/sync-core ==
+ Test Files  5 passed (5)
+      Tests  36 passed (36)
+== apps/mobile ==
+ Test Files  27 passed (27)
+      Tests  393 passed (393)
+== apps/desktop ==
+ Test Files  16 passed (16)
+      Tests  274 passed (274)

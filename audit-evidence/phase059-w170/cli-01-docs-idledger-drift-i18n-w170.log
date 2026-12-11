@@ -1,0 +1,45 @@
+# W-170 — CLI batch 1: docs:validate · id-ledger · permissions-drift · i18n-parity · mobile-i18n — Fri Dec 11 20:09:13 UTC 2026
+
+=== pnpm docs:validate ===
+PASS  8a. v3.0/v3.1 register + roadmap present (CR-01..CR-48, phases 035..068)
+PASS  8b. PHASE-035..068 present with 8 canonical headings + planned status
+PASS  8c. the three first-round audit reports + the two v3.1 layer files + the v3.2 residual file preserved under planning/gap-analysis/
+PASS  8d. v3.2 residual-layer artifacts (Layer-3 file R-01..R-15 + directive + CR-49..52 + roadmap §6.5/548)
+
+35/35 checks passed.
+EXIT=0
+
+=== pnpm check:id-ledger ===
+
+> erp-platform@0.1.0 check:id-ledger /home/z/ERP_Sys_gh
+> tsx scripts/check-id-ledger.ts
+
+[check-id-ledger] implemented: G 74 · INV 42 · BR 108 | reservations: 8 phases, 8 ids | phase docs scanned: 68 (95 claim ids, 2517 reference ids)
+[check-id-ledger] 0 errors, 0 warning(s) — OK
+EXIT=0
+
+=== pnpm check:permissions-drift ===
+
+> erp-platform@0.1.0 check:permissions-drift /home/z/ERP_Sys_gh
+> tsx scripts/check-permissions-drift.ts
+
+[permissions-drift] OK — matrix 442 keys, seed 442 keys
+EXIT=0
+
+=== pnpm check:i18n-parity ===
+
+> erp-platform@0.1.0 check:i18n-parity /home/z/ERP_Sys_gh
+> tsx scripts/check-i18n-parity.ts
+
+== i18n key parity: ar=9865 keys, en=9865 keys ==
+ar/en catalogs at 100% key parity; no empty values.
+EXIT=0
+
+=== pnpm check:mobile-i18n ===
+
+> erp-platform@0.1.0 check:mobile-i18n /home/z/ERP_Sys_gh
+> tsx scripts/check-mobile-i18n-parity.ts
+
+== mobile i18n parity: ar=371 keys, en=371 keys ==
+ar/en mobile catalogs at 100% key parity; no empty values.
+EXIT=0

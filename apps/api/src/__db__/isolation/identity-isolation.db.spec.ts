@@ -5146,6 +5146,29 @@ async function seedFixtures(superuser: {
      ON CONFLICT (id) DO NOTHING`,
     [TENANT_A, TENANT_B],
   );
+  // PHASE-059 (W-170, dated 2026-12-11 — THE W-168 MISSED-TRIPLE
+  // COMPLETION, the honest catch of this wave's own full sweep): the
+  // 0200 tenant_ip_allowlists registry row landed at W-168 "in the same
+  // increment" by its own comment — but THIS seed, the OWN_ROW pair,
+  // and the MISMATCHED_INSERT arm never shipped with it, so the
+  // A1–A10 generated suite crashed at collect (OWN_ROW[table]!
+  // undefined) and the smoke chunk's matrix collapsed to 19 tests.
+  // The 056 W-97/057 W-117/058 W-133 lesson the W-168 comment itself
+  // cites — honored HERE, one wave late, disclosed at the claim site:
+  // the exact-literal IPs ride the 203.0.113/8 TEST-NET-1 block (the
+  // 0200 CHECK's own shape; the (tenant_id, ip_address) unique holds —
+  // one fresh literal per tenant).
+  await superuser.query(
+    `INSERT INTO tenant_ip_allowlists
+       (id, tenant_id, ip_address, description)
+     VALUES
+       ('59000006-0000-4000-8000-000000000001', $1, '203.0.113.20',
+        'ISO fixture session-plane A'),
+       ('59000006-0000-4000-8000-000000000002', $2, '203.0.113.21',
+        'ISO fixture session-plane B')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
 
   // -- seedFixtures end --
 
@@ -5176,6 +5199,15 @@ const OWN_ROW: Record<string, [string, string]> = {
   finops_cost_records: [
     "59000005-0000-4000-8000-000000000001",
     "59000005-0000-4000-8000-000000000002",
+  ],
+  // PHASE-059 (W-170, dated 2026-12-11 — the W-168 missed-triple
+  // completion, caught by this wave's own full sweep): the SIXTH
+  // tenant-scoped 059 table's own-row pair (the 59000006 id block) —
+  // the W-168 registry row's "same increment" claim completed here,
+  // one wave late, disclosed at the claim site.
+  tenant_ip_allowlists: [
+    "59000006-0000-4000-8000-000000000001",
+    "59000006-0000-4000-8000-000000000002",
   ],
   // PHASE-058 (W-133, dated 2026-12-08 — same increment as the registry
   // widening): the Enterprise Identity & Governance family's SEVENTEEN
@@ -6219,6 +6251,15 @@ const MISMATCHED_INSERT: Record<string, string> = {
      (id, tenant_id, billing_period, service, cost_amount, source)
      VALUES ('59000005-3000-4000-8000-000000000003', $1, '2026-12',
              'storage', 9.0000, 'iso-csv-attack')`,
+  // PHASE-059 (W-170, dated 2026-12-11 — the W-168 missed-triple
+  // completion): the mismatched-tenant attack row for the session-plane
+  // register — the fresh exact literal '203.0.113.99' keeps the
+  // (tenant_id, ip_address) unique clear so the RLS mismatch IS the
+  // 42501 (the api_ip_allowlists attack's own shape).
+  tenant_ip_allowlists: `INSERT INTO tenant_ip_allowlists
+     (id, tenant_id, ip_address, description)
+     VALUES ('59000006-3000-4000-8000-000000000003', $1, '203.0.113.99',
+             'attack session-plane')`,
   // PHASE-058 (W-133, dated 2026-12-08 — same increment as the registry
   // widening): the composite FK refs point at TENANT B's own fixtures so
   // the FKs resolve and the RLS mismatch is the actual 42501 failure.

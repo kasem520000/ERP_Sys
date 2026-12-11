@@ -1,0 +1,32 @@
+# W-170 — CLI batch 2: deps · observability · manifests · history-secrets · no-fabricated-rates — Fri Dec 11 20:09:26 UTC 2026
+
+=== pnpm check:deps ===
+
+> erp-platform@0.1.0 check:deps /home/z/ERP_Sys_gh
+> tsx scripts/check-deps.ts
+
+check-deps: 11 manifests scanned · 0 prod violations · 0 dev warnings
+EXIT=0
+
+=== pnpm check:observability ===
+dashboards inventory: 11 rows, all Introduced phases ≤ 025
+metric naming: 37 literal occurrences (20 distinct names) conformant
+retention: documented (30 d hot / 1 y cold, sink configuration); env knobs present: none — documentation-only, the pipeline item
+redaction: fail-closed serializer present (REDACT_PATHS + pino redact censor)
+observability audit: 19 alerts linked / 11 dashboards / 37 metrics conformant / retention documented / redaction fail-closed
+EXIT=0
+
+=== pnpm validate:manifests ===
+OK   industry.electronics@1.0.0 — schema valid (content hash sha256:682b15e97301786c94eac4880940a4a2e70bfbff7fde48c76c16ca19dfc4b28d)
+OK   industry.healthcare@1.0.0 — schema valid (content hash sha256:391edb9971ea13efd68af15cada39efb08dd797112f18c096d2aa2dee928f84d)
+OK   industry.rental_logistics@1.0.0 — schema valid (content hash sha256:bd6dceac7d47c24563ad0c3af26b79dcec0ac15715bab11b3935abb3591ea98d)
+
+OK — 13 manifest(s) valid against §3; ids unique; versions semver; required_feature_keys non-empty.
+EXIT=0
+
+=== pnpm check:history-secrets ===
+  anchor phase/054 -> b889627c922d
+  anchor phase/055 -> abf785ae5edd
+  anchor phase/056 -> 6421182eca66
+  anchor phase/057 -> 9234012fb55a
+  anchor phase/058 -> 788c6bd308fe

@@ -35,8 +35,13 @@
 ```bash
 # The operator's secrets first (never chart-carried):
 kubectl create secret generic erp-platform-secrets --from-env-file=prod.env
-kubectl create secret generic erp-migrate-credentials \
-  --from-literal=MIGRATE_DATABASE_URL='postgresql://erp_migrate:...@managed-pg:5432/erp'
+kubectl create secret generic erp-migrate-credentials --from-env-file=prod-migrate.env
+# prod.env + prod-migrate.env are the operator's OWN files, never committed
+# and never inlined in docs (the no-secrets law): prod-migrate.env carries
+# MIGRATE_DATABASE_URL in the documented dev-credentials shape
+# ([../../scripts/db-dev-credentials.ts](../../scripts/db-dev-credentials.ts))
+# pointing at the managed instance — create the file with your vaulted
+# values, not by pasting URLs out of documentation.
 
 helm upgrade --install erp deploy/k8s \
   --set image.api.tag=release-v1.26.10.0 \

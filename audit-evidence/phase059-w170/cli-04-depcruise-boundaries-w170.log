@@ -1,0 +1,43 @@
+# W-170 — CLI batch 4: depcruise + the THREE boundary negative meta-tests — Fri Dec 11 20:18:11 UTC 2026
+
+=== pnpm lint:depcruise ===
+
+> erp-platform@0.1.0 lint:depcruise /home/z/ERP_Sys_gh
+> dependency-cruiser apps packages --config .dependency-cruiser.cjs
+
+
+✔ no dependency violations found (2981 modules, 22374 dependencies cruised)
+
+EXIT=0
+
+=== pnpm boundary:negative-test ===
+
+> erp-platform@0.1.0 boundary:negative-test /home/z/ERP_Sys_gh
+> bash scripts/ci/negative-boundary-test.sh
+
+[negative-boundary-test] linting deliberate violation with --no-ignore...
+
+/home/z/ERP_Sys_gh/apps/web/app/__boundary-violations__/violation.fixture.ts
+  10:27  error  apps-web importing apps-api violates docs/architecture/DEPENDENCY_RULES.md  boundaries/element-types
+
+✖ 1 problem (1 error, 0 warnings)
+
+PASS: ESLint exited 1 on the violating fixture (expected failure).
+      Boundary enforcement is active (DEPENDENCY_RULES.md §3).
+EXIT=0
+
+=== pnpm boundary:negative-ui-test ===
+
+> erp-platform@0.1.0 boundary:negative-ui-test /home/z/ERP_Sys_gh
+> bash scripts/ci/negative-ui-rules-test.sh
+
+NEGATIVE-UI-RULES: all four rules fail their fixtures (proof complete)
+EXIT=0
+
+=== pnpm boundary:negative-i18n-test ===
+
+> erp-platform@0.1.0 boundary:negative-i18n-test /home/z/ERP_Sys_gh
+> bash scripts/ci/negative-i18n-parity-test.sh
+
+NEGATIVE-I18N: parity checker fails its drifting fixture (proof complete)
+EXIT=0

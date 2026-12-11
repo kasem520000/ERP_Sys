@@ -65,10 +65,17 @@ function fakeResponse(): {
   return { response, statusCode: () => status, body: () => jsonBody };
 }
 
-/** The deps seam: a resolved session tenant + a register verdict. */
+/** The deps seam: a resolved session tenant + a register verdict.
+ * (W-170 honest catch — the first draft typed `allowlist` as `readonly
+ * string[] | undefined`, an arm NO test ever passes: the degraded-read
+ * case rides `degradedDeps()` (it THROWS — the fail-open law), and every
+ * `deps()` call passes an array; the dead `| undefined` arm broke the
+ * `readAllowlist: typeof readTenantAllowlistIps` contract at the api
+ * typecheck gate this container class can finally run — narrowed here,
+ * re-proven standalone at this same head.) */
 function deps(
   tenantId: string | null | undefined,
-  allowlist: readonly string[] | undefined,
+  allowlist: readonly string[],
 ): TenantIpAllowlistDeps {
   return {
     findSessionTenant: vi.fn(async () =>
