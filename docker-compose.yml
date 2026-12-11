@@ -78,6 +78,17 @@ services:
       # connection (the compose stack's own redis service; unset → the
       # in-process fallback).
       REDIS_URL: redis://redis:6379
+      # PHASE-059 (W-166 — T-14, D-16): THE OTLP EXPORTER wiring —
+      # OTEL_ENABLED=0 keeps the PHASE-002 no-op posture (nothing
+      # registered, the pg driver never patched); =1 + the endpoint boots
+      # the real OTLP/HTTP export (traces + metrics, MONITORING §7 —
+      # the same erp_ names over the in-process registry bridge).
+      # The collector is the operator's sink choice (the OTLP standard
+      # in, no vendor contract beyond it — DR-003's amendment; the
+      # definitions: deploy/observability/).
+      OTEL_ENABLED: "0"
+      # OTEL_EXPORTER_OTLP_ENDPOINT=http://collector:4318
+      # OTEL_EXPORTER_OTLP_HEADERS=authorization=Bearer <token>
       LOG_LEVEL: debug
       WORKER_MODE: "0"
     ports:
@@ -117,6 +128,11 @@ services:
       # optional cache driver (the report snapshots it computes share
       # the fleet's cache).
       REDIS_URL: redis://redis:6379
+      # PHASE-059 (W-166 — T-14): the worker rides the same OTLP wiring
+      # (its service.name resolves erp-worker — the ONE-image law's two
+      # planes stay distinguishable in the sink).
+      OTEL_ENABLED: "0"
+      # OTEL_EXPORTER_OTLP_ENDPOINT=http://collector:4318
       WORKER_MODE: "1"
       LOG_LEVEL: debug
     depends_on:

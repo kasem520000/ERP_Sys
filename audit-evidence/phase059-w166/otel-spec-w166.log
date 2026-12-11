@@ -1,0 +1,13 @@
+
+ RUN  v3.2.7 /home/z/workspace/ERP_Sys/apps/api
+
+{"level":40,"time":1796961591278,"service":"erp-api","module":"otel","action":"otel-no-endpoint","endpoint":null,"msg":"OTEL_ENABLED=1 without a resolvable OTLP endpoint — telemetry stays in-process (no export); set OTEL_EXPORTER_OTLP_ENDPOINT"}
+{"level":30,"time":1796961591289,"service":"erp-api","module":"otel","action":"otel-exporting","service_name":"erp-api","traces_endpoint":"http://127.0.0.1:45855/v1/traces","metrics_endpoint":"http://127.0.0.1:45855/v1/metrics","sampler":"always_on","ratio":null,"export_interval_ms":1000,"msg":"OpenTelemetry OTLP export started (traces + metrics)"}
+ ✓ src/infra/observability/otel.spec.ts (15 tests) 1240ms
+   ✓ THE LIVE RECEIVER ARM (the honest end-to-end proof) > the real OTLP export reaches the wire: the span through tracer() + the registry-bridged erp_ metrics, with service.name, the auth header, and the name contract  1233ms
+
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+   Start at  03:59:50
+   Duration  1.77s (transform 104ms, setup 0ms, collect 330ms, tests 1.24s, environment 0ms, prepare 60ms)
+

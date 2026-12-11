@@ -1,0 +1,174 @@
+{
+  "__inputs": [
+    {
+      "name": "DS_PROMETHEUS",
+      "label": "The OTLP-backed Prometheus datasource",
+      "description": "The collector ingests the platform's OTLP/HTTP signals (traces + metrics); this datasource reads the metrics leg (MONITORING §7).",
+      "type": "datasource",
+      "pluginId": "prometheus",
+      "pluginName": "Prometheus"
+    }
+  ],
+  "__requires": [
+    {
+      "type": "grafana",
+      "id": "grafana",
+      "name": "Grafana",
+      "version": "10.0.0"
+    },
+    {
+      "type": "datasource",
+      "id": "prometheus",
+      "name": "Prometheus",
+      "version": "1.0.0"
+    }
+  ],
+  "annotations": { "list": [] },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 1,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "description": "Requests per second by route group (MONITORING §1 'API golden signals' — the SF-024 metrics middleware via the OTLP bridge, MONITORING §7).",
+      "fieldConfig": {
+        "defaults": { "unit": "reqps" },
+        "overrides": []
+      },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "id": 1,
+      "options": {
+        "legend": { "displayMode": "list", "placement": "bottom", "showLegend": true },
+        "tooltip": { "mode": "multi", "sort": "desc" }
+      },
+      "targets": [
+        {
+          "expr": "sum by (route_group) (rate(erp_api_requests_total[5m]))",
+          "legendFormat": "{{route_group}}",
+          "refId": "A"
+        }
+      ],
+      "title": "Request rate by route group",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "description": "The 5xx share of traffic (the Api5xxSpike row's input: > 2% for 5 min is Sev-2; > 10% Sev-1 — MONITORING §3).",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "red", "value": 0.02 }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "id": 2,
+      "options": {
+        "legend": { "displayMode": "list", "placement": "bottom", "showLegend": false },
+        "tooltip": { "mode": "single", "sort": "none" }
+      },
+      "targets": [
+        {
+          "expr": "sum(rate(erp_api_errors_total{class=\"5xx\"}[5m])) / sum(rate(erp_api_requests_total[5m]))",
+          "legendFormat": "5xx share",
+          "refId": "A"
+        }
+      ],
+      "title": "5xx error share",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "description": "Recent-window p95 per route group vs the NFR-006 budgets (identity 1500 / document planes 500 / sync 3000 / platform 2000 ms — ROUTE_GROUP_BUDGET_MS).",
+      "fieldConfig": {
+        "defaults": { "unit": "ms" },
+        "overrides": []
+      },
+      "gridPos": { "h": 9, "w": 12, "x": 0, "y": 8 },
+      "id": 3,
+      "options": {
+        "legend": { "displayMode": "list", "placement": "bottom", "showLegend": true },
+        "tooltip": { "mode": "multi", "sort": "desc" }
+      },
+      "targets": [
+        {
+          "expr": "erp_api_request_duration_ms{stat=\"p95\"}",
+          "legendFormat": "{{route_group}}",
+          "refId": "A"
+        }
+      ],
+      "title": "p95 latency per route group (ring-sampler window)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "description": "The share of requests exceeding the route group's budget (the ApiP95Breach row's pipeline form — the over-budget counter, MONITORING §3).",
+      "fieldConfig": {
+        "defaults": { "unit": "percentunit" },
+        "overrides": []
+      },
+      "gridPos": { "h": 9, "w": 12, "x": 12, "y": 8 },
+      "id": 4,
+      "options": {
+        "legend": { "displayMode": "list", "placement": "bottom", "showLegend": true },
+        "tooltip": { "mode": "multi", "sort": "desc" }
+      },
+      "targets": [
+        {
+          "expr": "sum by (route_group) (rate(erp_api_request_over_budget_total[5m])) / sum by (route_group) (rate(erp_api_requests_total[5m]))",
+          "legendFormat": "{{route_group}} over-budget share",
+          "refId": "A"
+        }
+      ],
+      "title": "Over-budget share per route group",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "description": "The api_availability + api_latency SLO burn (observed vs the allowed error rates 0.001 / 0.05 — MONITORING §5; the SLOBurn row's input).",
+      "fieldConfig": {
+        "defaults": { "unit": "none" },
+        "overrides": []
+      },
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 17 },
+      "id": 5,
+      "options": {
+        "legend": { "displayMode": "list", "placement": "bottom", "showLegend": true },
+        "tooltip": { "mode": "multi", "sort": "desc" }
+      },
+      "targets": [
+        {
+          "expr": "sum(rate(erp_api_errors_total{class=\"5xx\"}[5m])) / sum(rate(erp_api_requests_total[5m])) / 0.001",
+          "legendFormat": "api_availability burn ×",
+          "refId": "A"
+        },
+        {
+          "expr": "sum(rate(erp_api_request_over_budget_total[5m])) / sum(rate(erp_api_requests_total[5m])) / 0.05",
+          "legendFormat": "api_latency burn ×",
+          "refId": "B"
+        }
+      ],
+      "title": "SLO burn (2× Sev-2 / 4× Sev-1 ladder — MONITORING §3)",
+      "type": "timeseries"
+    }
+  ],
+  "refresh": "30s",
+  "schemaVersion": 39,
+  "tags": ["erp-platform", "phase059", "golden-signals"],
+  "templating": { "list": [] },
+  "time": { "from": "now-3h", "to": "now" },
+  "timepicker": {},
+  "timezone": "",
+  "title": "ERP API golden signals (OTLP)",
+  "uid": "erp-api-golden-signals",
+  "version": 1,
+  "weekStart": ""
+}

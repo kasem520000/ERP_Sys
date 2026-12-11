@@ -1,0 +1,105 @@
+{
+  "apiVersion": 1,
+  "__comment": [
+    "PHASE-059 (W-166 — T-14, D-16): THE ALERT-RULE DEFINITIONS — the metrics-pipeline",
+    "subset of the MONITORING.md §3 catalog: the six rows whose inputs are the exported",
+    "erp_* OTLP metrics (MONITORING §7). Grafana-compatible file-provisioning JSON — the",
+    "OTLP standard in, no vendor contract beyond it (DR-003's amendment). Every rule",
+    "carries its §3 threshold verbatim, its severity, and its runbook reference; the",
+    "catalog rows that are NOT metrics-pipeline-evaluated stay with their in-product",
+    "homes — the honest mapping table lives in this folder's README (§2)."
+  ],
+  "groups": [
+    {
+      "name": "erp-platform",
+      "interval": "1m",
+      "rules": [
+        {
+          "alert": "Api5xxSpike",
+          "expr": "sum(rate(erp_api_errors_total{class=\"5xx\"}[5m])) / sum(rate(erp_api_requests_total[5m])) > 0.02",
+          "for": "5m",
+          "labels": { "severity": "warning", "plane": "api" },
+          "annotations": {
+            "summary": "5xx share > 2% for 5 min (the MONITORING §3 row Api5xxSpike)",
+            "escalation": "The Sev-1 arm is the same expr at > 0.10 — page immediately (§3's own ladder)",
+            "runbook": "docs/operations/TROUBLESHOOTING.md §api",
+            "catalogRef": "docs/operations/MONITORING.md §3",
+            "slo": "api_availability (MONITORING §5 — allowed error rate 0.001)"
+          }
+        },
+        {
+          "alert": "ApiP95Breach",
+          "expr": "(erp_api_request_duration_ms{stat=\"p95\",route_group=\"identity\"} > 1500) or (erp_api_request_duration_ms{stat=\"p95\",route_group=\"accounting\"} > 500) or (erp_api_request_duration_ms{stat=\"p95\",route_group=\"sales\"} > 500) or (erp_api_request_duration_ms{stat=\"p95\",route_group=\"purchasing\"} > 500) or (erp_api_request_duration_ms{stat=\"p95\",route_group=\"treasury\"} > 500) or (erp_api_request_duration_ms{stat=\"p95\",route_group=\"inventory\"} > 500) or (erp_api_request_duration_ms{stat=\"p95\",route_group=\"sync\"} > 3000) or (erp_api_request_duration_ms{stat=\"p95\",route_group=\"platform\"} > 2000)",
+          "for": "10m",
+          "labels": { "severity": "warning", "plane": "api" },
+          "annotations": {
+            "summary": "Route-group p95 above its NFR-006 budget for 10 min (the §3 row ApiP95Breach — the per-group budgets: identity 1500 / document planes 500 / sync 3000 / platform 2000 ms)",
+            "runbook": "docs/operations/TROUBLESHOOTING.md §api",
+            "catalogRef": "docs/operations/MONITORING.md §3",
+            "slo": "api_latency (MONITORING §5 — the over-budget form of the NFR-006 breach)"
+          }
+        },
+        {
+          "alert": "SLOBurn2x",
+          "expr": "(sum(rate(erp_api_errors_total{class=\"5xx\"}[5m])) / sum(rate(erp_api_requests_total[5m]))) / 0.001 > 2",
+          "for": "5m",
+          "labels": { "severity": "warning", "plane": "api" },
+          "annotations": {
+            "summary": "api_availability error-budget burn 2× (the §3 row SLOBurn — the Sev-2 arm; allowed error rate 0.001, MONITORING §5)",
+            "runbook": "docs/operations/TROUBLESHOOTING.md §api",
+            "catalogRef": "docs/operations/MONITORING.md §3",
+            "slo": "api_availability (MONITORING §5)"
+          }
+        },
+        {
+          "alert": "SLOBurn4x",
+          "expr": "(sum(rate(erp_api_errors_total{class=\"5xx\"}[5m])) / sum(rate(erp_api_requests_total[5m]))) / 0.001 > 4",
+          "for": "5m",
+          "labels": { "severity": "critical", "plane": "api" },
+          "annotations": {
+            "summary": "api_availability error-budget burn 4× (the §3 row SLOBurn — the Sev-1 arm; allowed error rate 0.001, MONITORING §5)",
+            "runbook": "docs/operations/TROUBLESHOOTING.md §api",
+            "catalogRef": "docs/operations/MONITORING.md §3",
+            "slo": "api_availability (MONITORING §5)"
+          }
+        },
+        {
+          "alert": "PostingInvariantFail",
+          "expr": "sum(increase(erp_posting_invariant_failures_total[5m])) > 0",
+          "for": "0m",
+          "labels": { "severity": "critical", "plane": "posting" },
+          "annotations": {
+            "summary": "ZERO TOLERANCE (RISK-009): any posting invariant-class engine failure in production is a Sev-1 — page immediately (the §3 row PostingInvariantFail)",
+            "runbook": "docs/operations/TROUBLESHOOTING.md §api",
+            "catalogRef": "docs/operations/MONITORING.md §3",
+            "invariants": "INV-001…INV-026 (docs/accounting/ACCOUNTING_INVARIANTS.md)"
+          }
+        },
+        {
+          "alert": "SyncPushFailSpike",
+          "expr": "((1 - (sum(rate(erp_sync_push_success_total[15m])) / sum(rate(erp_sync_push_attempts_total[15m])))) > 0.05) and (sum(increase(erp_sync_push_attempts_total[15m])) >= 20)",
+          "for": "0m",
+          "labels": { "severity": "warning", "plane": "sync" },
+          "annotations": {
+            "summary": "Push failure > 5% of terminal pushes over 15 min with ≥ 20 pushes (the §3 row SyncPushFailSpike — the pipeline's 15-minute refinement of the in-product 7-day aggregate)",
+            "runbook": "docs/operations/TROUBLESHOOTING.md §sync",
+            "catalogRef": "docs/operations/MONITORING.md §3",
+            "volumeGuard": "The ≥ 20-attempts guard is §3's own minimum-volume clause — a 2-of-3 batch never pages"
+          }
+        },
+        {
+          "alert": "RestoreSmokeFailed",
+          "expr": "(sum(increase(erp_backups_restore_smoke_attempts_total[1h])) - sum(increase(erp_backups_restore_smoke_success_total[1h]))) > 0",
+          "for": "0m",
+          "labels": { "severity": "warning", "plane": "backups" },
+          "annotations": {
+            "summary": "Restore-smoke attempts in the last hour without matching successes (the §3 row RestoreSmokeFailed)",
+            "runbook": "docs/operations/BACKUP_RESTORE_RUNBOOK.md §3, §9",
+            "catalogRef": "docs/operations/MONITORING.md §3",
+            "honestNote": "NO DATA BY CONSTRUCTION TODAY: no in-process producer emits these counters yet (metrics.ts's own honest note) — the rule ships READY for the nightly-smoke pipeline; until it emits, this alert never fires (never a fabricated green either)"
+          }
+        }
+      ]
+    }
+  ]
+}

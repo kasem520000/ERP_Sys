@@ -1,6 +1,6 @@
 # Observability
 
-> **Status:** STABLE · **Owner:** Platform Architecture · **Updated:** 2026-10-27
+> **Status:** STABLE · **Owner:** Platform Architecture · **Updated:** 2026-12-11 (PHASE-059 T-14 — §Tracing + §Metrics: the OTLP exporter completion, DR-003's amendment)
 
 ## Principles
 
@@ -40,7 +40,12 @@
 | Business SLO | failed logins spike, tenant suspension events, RLS denial counts (should be 0 in normal traffic — anything > 0 is investigated) |
 
 Collection: Prometheus-style exporter endpoint initially; vendor-agnostic metric naming
-(`erp_<module>_<name>_<unit>`).
+(`erp_<module>_<name>_<unit>`). **The OTLP exporter landed 2026-12-11 (PHASE-059 T-14):**
+the metrics leg rides the periodic OTLP/HTTP reader over the in-process registry
+bridge — the SAME names, ONE source of truth (the in-app SLO screen keeps its own
+reader); the definition files (dashboards + alert rules) ship in
+[deploy/observability/](../../deploy/observability/), and the operating model is
+[../operations/MONITORING.md](../operations/MONITORING.md) §7.
 
 ## Error tracking & alerting
 
@@ -52,10 +57,18 @@ Collection: Prometheus-style exporter endpoint initially; vendor-agnostic metric
 
 ## Tracing
 
-- OpenTelemetry SDK wired from PHASE-002 (auto-instrumentation HTTP + pg); export
-  enabled when a backend is chosen (budget decision post-MVP). Spans: request → module
-  service → posting engine → SQL. The instrumentation contract is stable even if export
-  is deferred.
+- OpenTelemetry SDK wired from PHASE-002; **the OTLP export completed 2026-12-11
+  (PHASE-059 T-14)** — `OTEL_ENABLED=1` + `OTEL_EXPORTER_OTLP_ENDPOINT` boots the
+  NodeSDK registration (BatchSpanProcessor → OTLP/HTTP traces) with the
+  auto-instrumentation HTTP + pg legs — the promise this section carried since
+  PHASE-002, now closed per the OTLP standard with **no vendor lock beyond it**
+  (the collector/sink is the operator's choice; DR-003's amendment). Spans: request →
+  module service → posting engine → SQL — the HTTP + pg legs instrumented, the module
+  legs ride the standing `tracer()` call sites. The sampling, endpoint, and headers
+  configuration rides the validated env contract (`OTEL_TRACES_SAMPLER`/`_ARG`,
+  `OTEL_EXPORTER_OTLP_ENDPOINT`/`_HEADERS`); `OTEL_ENABLED=0` (the default) keeps the
+  no-op posture unchanged — the instrumentation contract stays stable, and export is a
+  configuration flip, never a code change.
 
 ## Audit vs telemetry
 

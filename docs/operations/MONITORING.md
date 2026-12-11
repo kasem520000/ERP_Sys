@@ -1,6 +1,6 @@
 # Monitoring
 
-> **Status:** STABLE · **Owner:** Platform Operations · **Updated:** 2026-11-06
+> **Status:** STABLE · **Owner:** Platform Operations · **Updated:** 2026-12-11 (PHASE-059 T-14 — §7 THE OTLP PIPELINE: the exporter completion — the OTLP wiring + the definition files + the honest §3 mapping)
 
 Operationalization of [../architecture/OBSERVABILITY.md](../architecture/OBSERVABILITY.md):
 dashboards, the alert catalog with runbook links, on-call basics, SLO/error-budget
@@ -22,7 +22,7 @@ observability wired from PHASE-001/002 as a phase exit criterion.
 | E-invoicing funnel | PHASE-023 (**LIVE 2026-11-05**) | Submissions by state (PENDING→GENERATED→SIGNED→SUBMITTED→ACCEPTED/REJECTED→REPORTED; FAILED = dead-letters), latency p50/p95, rejection reasons by `last_error_code`, the 15-min rejection-rate gauge, dead-letter count, certificate-expiry countdowns (30/14/7 ladder) | `GET /api/v1/tax/einvoicing/funnel` (per-tenant aggregate, `tax.einvoicing.manage`) renders the `/[locale]/platform/einvoicing-funnel` screen; alerts land in the notifications inbox (category `einvoicing`); feeds [TROUBLESHOOTING.md](TROUBLESHOOTING.md) §e-invoicing |
 | Client stability | PHASE-021 (**LIVE 2026-11-04** — desktop) / 022 (**LIVE 2026-11-05** — Android) | Crash-free sessions per device class, update-channel distribution (`stagePercent` cohorts), min-version enforcement hits, update adoption | Staged-rollout gates (10%→50%→100%) read from this dashboard |
 | Business SLO | PHASE-014+ | Failed-login spike, tenant suspension events, signups/onboarding funnel, entitlement overrides | Suspensions are high-signal: they precede churn or abuse |
-| SLO & error budgets | PHASE-025 (**LIVE 2026-11-06**) | The six §5 SLO cards (target, observed, error-budget bar, burn state), route-group p50/p95/p99 vs NFR-006 budgets, report render tiers, the SLOBurn alert feed | `GET /api/v1/platform/slo` (evaluated on demand; `platform.audit.view`) renders the `/[locale]/platform/slo` screen from the in-process metrics registry (SF-024-021 — §5 note); the metrics pipeline evaluates per scrape when the exporter swap lands |
+| SLO & error budgets | PHASE-025 (**LIVE 2026-11-06**) | The six §5 SLO cards (target, observed, error-budget bar, burn state), route-group p50/p95/p99 vs NFR-006 budgets, report render tiers, the SLOBurn alert feed | `GET /api/v1/platform/slo` (evaluated on demand; `platform.audit.view`) renders the `/[locale]/platform/slo` screen from the in-process metrics registry (SF-024-021 — §5 note); the metrics pipeline evaluates per scrape over the OTLP export (the exporter swap LANDED 2026-12-11 — PHASE-059 T-14, §7) |
 
 Metric naming is vendor-agnostic (`erp_<module>_<name>_<unit>`); collection starts as a
 Prometheus-style exporter endpoint with sink choice per
@@ -162,3 +162,65 @@ the GA release checklist.
 - PII policy: `tenant_id` + `correlation_id` in every line; no payloads, no secrets; the
   redaction serializer fail-closes unknown objects. Quoting a `correlation_id` to support
   must be enough to find the request trail.
+
+## 7. The OTLP pipeline (PHASE-059 T-14 — the exporter completion)
+
+**Shipped 2026-12-11 (W-166, D-16):** the OpenTelemetry exporter completion — the
+traces/metrics pipeline leg (PL-11) — with **OTLP endpoint configuration,
+dashboards, and alert rules; no vendor lock beyond the OTLP standard**
+([../decisions/technical/DR-003-observability-vendors.md](../decisions/technical/DR-003-observability-vendors.md)'s
+amendment).
+
+**The wiring law** ([`apps/api/src/infra/observability/otel.ts`](../../apps/api/src/infra/observability/otel.ts)):
+
+- `OTEL_ENABLED=0` (the standing default) changes NOTHING — the PHASE-002 no-op
+  posture: nothing registered, the `pg` driver never patched, every
+  instrumentation call site works, the compatibility floor preserved.
+- `OTEL_ENABLED=1` + `OTEL_EXPORTER_OTLP_ENDPOINT` boots the real export: traces
+  ride a BatchSpanProcessor → OTLP/HTTP `/v1/traces` with the **HTTP + pg
+  auto-instrumentations** (the OBSERVABILITY §Tracing span chain: request → … →
+  SQL) and the resolved sampler; metrics ride a periodic reader (the
+  `OTEL_METRIC_EXPORT_INTERVAL_MS` interval) → `/v1/metrics` over the
+  **in-process registry bridge** — the SAME `erp_<module>_<name>_<unit>` names
+  (the documented contract), ONE source of truth (the in-app SLO screen at
+  `GET /api/v1/platform/slo` keeps its own reader, untouched — no dual-write,
+  no drift).
+- `OTEL_ENABLED=1` **without** an endpoint is the honest degraded posture: a
+  logged WARN, no export, **the boot never fails** — an observability gap never
+  takes the platform down (the same fail-open posture as the cache driver's
+  degraded-mode breaker).
+- The resource carries `service.name` = `erp-api` / `erp-worker` by WORKER_MODE
+  (the ONE-image law's two planes stay distinguishable in the sink) +
+  `service.version` + `deployment.environment.name` when set. The termination
+  signals flush both legs (the batch's pending spans + the reader's final
+  collection), bounded by `OTEL_EXPORTER_OTLP_TIMEOUT_MS`.
+
+**The configuration knobs** are documented in
+[ENVIRONMENT_CONFIGURATION.md](ENVIRONMENT_CONFIGURATION.md) +
+[`.env.example`](../../.env.example) + the compose stack (`api`/`worker`); the k8s
+chart flows them through its generic `env:` values map
+([`deploy/k8s/values.yaml`](../../deploy/k8s/values.yaml) — no chart change needed).
+
+**The definition files** ([`deploy/observability/`](../../deploy/observability/)) —
+Grafana-compatible JSON, importable anywhere (the operator's sink choice stays
+free): three dashboards (the API golden signals + posting health + the platform
+operations board) + the alert-rules file encoding the six §3 rows whose inputs are
+the exported metrics — each with its §3 threshold verbatim, its severity, and its
+runbook reference. **The honest mapping** (all nineteen catalog rows → where each
+is evaluated) lives in that folder's README §2: a row is marked PIPELINE only
+when its input metrics have live producers; `RestoreSmokeFailed` ships
+pipeline-READY with its NO-DATA note (the registry seam exists; no in-process
+producer emits until the nightly-smoke pipeline lands — never a fabricated
+green); the in-product rows (the sweeps, the heartbeat, the jobs console, the
+deploy gates) stay at their documented homes.
+
+**The spec law** (the honest proof, not a configuration claim):
+[`otel.spec.ts`](../../apps/api/src/infra/observability/otel.spec.ts) runs the LIVE
+receiver arm — a local OTLP fake receives the real export; the span emitted
+through the standing `tracer()` accessor and the registry-bridged metrics are
+decoded on the wire and asserted (service.name, the span name, the `erp_` name
+contract); [`deploy-observability.spec.ts`](../../apps/api/src/modules/platform_ops/__tests__/deploy-observability.spec.ts)
+validates the definition files (only exported metric names, the §3 thresholds
+verbatim, every runbook link resolves, the mapping table covers all nineteen
+rows). `check:observability` stays green at this head (the audit script's five
+arms re-run in the wave's evidence envelope).

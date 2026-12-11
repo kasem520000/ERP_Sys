@@ -1,0 +1,10 @@
+
+ RUN  v3.2.7 /home/z/workspace/ERP_Sys/apps/api
+
+ ✓ src/modules/platform_ops/__tests__/deploy-observability.spec.ts (15 tests) 15ms
+
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+   Start at  03:59:53
+   Duration  315ms (transform 99ms, setup 0ms, collect 106ms, tests 15ms, environment 0ms, prepare 61ms)
+

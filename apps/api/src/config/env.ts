@@ -30,6 +30,35 @@ const envSchema = z.object({
     .default(25 * 1024 * 1024),
   /** OpenTelemetry no-op wiring (PHASE-002 §2.10; export off by default). */
   OTEL_ENABLED: z.coerce.number().int().min(0).max(1).default(0),
+  /**
+   * PHASE-059 (W-166 — T-14, D-16): the OTLP exporter completion (traces +
+   * metrics). OTEL_EXPORTER_OTLP_ENDPOINT is the collector base URL
+   * (e.g. `http://collector:4318` — the exporter appends `/v1/traces` and
+   * `/v1/metrics`; a full `…/v1/traces` URL is respected verbatim for the
+   * trace leg only — set the base for both legs). Unset while
+   * OTEL_ENABLED=1 → the honest degraded posture: no export, a logged
+   * warning, the boot never fails (MONITORING §7).
+   */
+  OTEL_EXPORTER_OTLP_ENDPOINT: z.string().optional(),
+  /** OTLP headers, the standard `k=v,k2=v2` list format (the auth bearer). */
+  OTEL_EXPORTER_OTLP_HEADERS: z.string().optional(),
+  /** Trace sampler: `always_on` (default) or `traceidratio` + ARG ratio. */
+  OTEL_TRACES_SAMPLER: z.enum(["always_on", "traceidratio"]).default("always_on"),
+  /** The traceidratio sampling ratio (0..1); ignored by always_on. */
+  OTEL_TRACES_SAMPLER_ARG: z.coerce.number().min(0).max(1).optional(),
+  /** The periodic metric reader's export interval (min 1 s; default 60 s). */
+  OTEL_METRIC_EXPORT_INTERVAL_MS: z.coerce
+    .number()
+    .int()
+    .min(1_000)
+    .default(60_000),
+  /** The OTLP export request timeout (per leg; default 10 s). */
+  OTEL_EXPORTER_OTLP_TIMEOUT_MS: z.coerce.number().int().positive().default(10_000),
+  /** Service name override; default `erp-api` / `erp-worker` by WORKER_MODE
+   * (the ONE-image law — the two planes stay distinguishable in the sink). */
+  OTEL_SERVICE_NAME: z.string().min(1).optional(),
+  /** `deployment.environment.name` resource attribute (staging/production). */
+  OTEL_DEPLOYMENT_ENVIRONMENT: z.string().min(1).optional(),
   /** TOTP-secret envelope key (PHASE-003; ADR-0015 §4). Dev/test derive a
    * local key when unset; production fails closed (SECRETS_MANAGEMENT). */
   IDENTITY_SECRET_KEY: z.string().optional(),

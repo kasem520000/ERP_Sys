@@ -1,0 +1,207 @@
+{
+  "__inputs": [
+    {
+      "name": "DS_PROMETHEUS",
+      "label": "The OTLP-backed Prometheus datasource",
+      "description": "The collector ingests the platform's OTLP/HTTP signals (traces + metrics); this datasource reads the metrics leg (MONITORING §7).",
+      "type": "datasource",
+      "pluginId": "prometheus",
+      "pluginName": "Prometheus"
+    }
+  ],
+  "__requires": [
+    {
+      "type": "grafana",
+      "id": "grafana",
+      "name": "Grafana",
+      "version": "10.0.0"
+    },
+    {
+      "type": "datasource",
+      "id": "prometheus",
+      "name": "Prometheus",
+      "version": "1.0.0"
+    }
+  ],
+  "annotations": { "list": [] },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 1,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "description": "Terminal sync push success ratio over 15 min (the SyncPushFailSpike row's threshold: failure > 5% with ≥ 20 pushes — MONITORING §3).",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "red", "value": 0.95 }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "id": 1,
+      "options": {
+        "legend": { "displayMode": "list", "placement": "bottom", "showLegend": false },
+        "tooltip": { "mode": "single", "sort": "none" }
+      },
+      "targets": [
+        {
+          "expr": "sum(rate(erp_sync_push_success_total[15m])) / sum(rate(erp_sync_push_attempts_total[15m]))",
+          "legendFormat": "push success (15m)",
+          "refId": "A"
+        }
+      ],
+      "title": "Sync push success ratio (15m window)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "description": "Deferred pushes are excluded from the success-rate denominator (the registry's own definition — the DEFERRED series rides beside it).",
+      "fieldConfig": {
+        "defaults": { "unit": "ops" },
+        "overrides": []
+      },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "id": 2,
+      "options": {
+        "legend": { "displayMode": "list", "placement": "bottom", "showLegend": true },
+        "tooltip": { "mode": "multi", "sort": "desc" }
+      },
+      "targets": [
+        {
+          "expr": "sum(rate(erp_sync_push_attempts_total[15m]))",
+          "legendFormat": "attempts",
+          "refId": "A"
+        },
+        {
+          "expr": "sum(rate(erp_sync_push_deferred_total[15m]))",
+          "legendFormat": "deferred",
+          "refId": "B"
+        }
+      ],
+      "title": "Sync push volume",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "description": "Report renders per second by execution class (T-04 tiers: inline p95 < 2 s; job ≤ 15 min — MONITORING §1 'SLO & error budgets' render tiers).",
+      "fieldConfig": {
+        "defaults": { "unit": "ops" },
+        "overrides": []
+      },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+      "id": 3,
+      "options": {
+        "legend": { "displayMode": "list", "placement": "bottom", "showLegend": true },
+        "tooltip": { "mode": "multi", "sort": "desc" }
+      },
+      "targets": [
+        {
+          "expr": "sum by (class) (rate(erp_reporting_render_attempts_total[15m]))",
+          "legendFormat": "{{class}} attempts",
+          "refId": "A"
+        },
+        {
+          "expr": "sum by (class) (rate(erp_reporting_render_success_total[15m]))",
+          "legendFormat": "{{class}} successes",
+          "refId": "B"
+        }
+      ],
+      "title": "Report renders by execution class",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "description": "Renders exceeding the tier budget (the report_render_sla SLO's over-budget instrument, MONITORING §5).",
+      "fieldConfig": {
+        "defaults": { "unit": "ops" },
+        "overrides": []
+      },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+      "id": 4,
+      "options": {
+        "legend": { "displayMode": "list", "placement": "bottom", "showLegend": true },
+        "tooltip": { "mode": "multi", "sort": "desc" }
+      },
+      "targets": [
+        {
+          "expr": "sum by (class) (rate(erp_reporting_render_over_budget_total[15m]))",
+          "legendFormat": "{{class}} over budget",
+          "refId": "A"
+        }
+      ],
+      "title": "Report renders over tier budget",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "description": "HONEST NO-DATA PANEL (MONITORING §3 / metrics.ts): no in-process producer exists for the restore-smoke counters today — the series stays flat/absent until the nightly-smoke pipeline emits through the registry seam; the panel ships READY, never fabricated.",
+      "fieldConfig": {
+        "defaults": { "unit": "short" },
+        "overrides": []
+      },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 16 },
+      "id": 5,
+      "options": {
+        "legend": { "displayMode": "list", "placement": "bottom", "showLegend": true },
+        "tooltip": { "mode": "multi", "sort": "desc" }
+      },
+      "targets": [
+        {
+          "expr": "sum(increase(erp_backups_restore_smoke_attempts_total[24h]))",
+          "legendFormat": "smoke attempts (24h)",
+          "refId": "A"
+        },
+        {
+          "expr": "sum(increase(erp_backups_restore_smoke_success_total[24h]))",
+          "legendFormat": "smoke successes (24h)",
+          "refId": "B"
+        }
+      ],
+      "title": "Restore-smoke outcomes (NO DATA until the pipeline emits)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "description": "Per-template render p95 (the heaviest templates surface first — feeds the report-hammer harness's regression comparisons).",
+      "fieldConfig": {
+        "defaults": { "unit": "ms" },
+        "overrides": []
+      },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 16 },
+      "id": 6,
+      "options": {
+        "legend": { "displayMode": "list", "placement": "bottom", "showLegend": true },
+        "tooltip": { "mode": "multi", "sort": "desc" }
+      },
+      "targets": [
+        {
+          "expr": "topk(10, erp_reporting_render_duration_ms{stat=\"p95\"})",
+          "legendFormat": "{{template}}",
+          "refId": "A"
+        }
+      ],
+      "title": "Heaviest report templates (p95, top 10)",
+      "type": "timeseries"
+    }
+  ],
+  "refresh": "30s",
+  "schemaVersion": 39,
+  "tags": ["erp-platform", "phase059", "platform-operations"],
+  "templating": { "list": [] },
+  "time": { "from": "now-3h", "to": "now" },
+  "timepicker": {},
+  "timezone": "",
+  "title": "ERP platform operations (OTLP)",
+  "uid": "erp-platform-operations",
+  "version": 1,
+  "weekStart": ""
+}

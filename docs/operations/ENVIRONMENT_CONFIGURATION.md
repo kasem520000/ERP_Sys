@@ -1,6 +1,6 @@
 # Environment Configuration
 
-> **Status:** STABLE · **Owner:** Platform Operations · **Updated:** 2026-10-27
+> **Status:** STABLE · **Owner:** Platform Operations · **Updated:** 2026-12-11 (PHASE-059 T-14 — the OpenTelemetry knobs below)
 
 Which configuration exists in each environment, how it is loaded, who owns it, and how it
 changes. Topology per environment: [../architecture/DEPLOYMENT_ARCHITECTURE.md](../architecture/DEPLOYMENT_ARCHITECTURE.md).
@@ -49,6 +49,27 @@ Four environments, one codebase, one configuration contract.
 7. **One template.** `.env.example` is generated from the same zod schema definition (keys,
    examples, comments) — schema and template cannot drift silently; CI's docs/lint gate
    checks the template covers every schema key.
+
+### 2.1 The OpenTelemetry knobs (PHASE-059 T-14 — the OTLP exporter completion)
+
+All validated by the same zod contract (`apps/api/src/config/env.ts`); the full block is
+documented in [`.env.example`](../../.env.example) and the operating model is
+[MONITORING.md §7](MONITORING.md). `OTEL_ENABLED=0` (the standing default) keeps the
+PHASE-002 no-op posture — the compatibility floor; the fail-open rule above is
+exercised honestly: telemetry NEVER fails the boot (enabled without an endpoint → a
+logged WARN, no export).
+
+| Knob | Default | Meaning |
+|---|---|---|
+| `OTEL_ENABLED` | `0` | `0` = the no-op posture (nothing registered, the pg driver never patched); `1` = the OTLP export (traces + metrics) |
+| `OTEL_EXPORTER_OTLP_ENDPOINT` | unset | the collector base URL (the exporter appends `/v1/traces` + `/v1/metrics`; a full signal URL is respected verbatim); unset-while-enabled = the honest degraded posture |
+| `OTEL_EXPORTER_OTLP_HEADERS` | unset | the standard `k=v,k2=v2` request headers (the collector auth) — never logged |
+| `OTEL_TRACES_SAMPLER` | `always_on` | `always_on` \| `traceidratio` (with `_ARG`) |
+| `OTEL_TRACES_SAMPLER_ARG` | unset | the traceidratio sampling ratio (0..1) |
+| `OTEL_METRIC_EXPORT_INTERVAL_MS` | `60000` | the periodic metric reader's interval (floor 1 s) |
+| `OTEL_EXPORTER_OTLP_TIMEOUT_MS` | `10000` | the per-leg OTLP request timeout (also bounds the termination flush) |
+| `OTEL_SERVICE_NAME` | by `WORKER_MODE` | the resource `service.name`: `erp-api` / `erp-worker` (the ONE-image law's two planes stay distinguishable in the sink) |
+| `OTEL_DEPLOYMENT_ENVIRONMENT` | unset | the `deployment.environment.name` resource attribute (staging/production) |
 
 ## 3. Secrets per environment
 
