@@ -304,6 +304,14 @@ const PERMISSION_SEED_MIGRATIONS: readonly string[] = [
   // the lockout plane, hence its own key, never folded into
   // tenancy.settings.manage).
   "apps/api/migrations/0200_tenant_ip_allowlists.sql",
+  // PHASE-060 (W-174 — T-01, D-01, 2026-12-12): 0206 seeds the ELEVEN
+  // sales & CRM depth keys (matrix §3.36; 442 → 453 — the SAME-change
+  // extension, the 0152/W-134 lesson carried): the pipeline/campaign/
+  // target/territory/forecast/rebate/channel/pricing families + the
+  // credit-scoring console + the RISKY portal.customer_accounts key
+  // (the risky surface with its own key, never folded into a broader
+  // one — the 0200 §4 owner-only class reasoning carried).
+  "apps/api/migrations/0206_crm_grants.sql",
 ];
 
 export async function main(): Promise<void> {

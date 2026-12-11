@@ -1587,6 +1587,75 @@ their own aggregate; NO permission key, NO platform leak).
 > reconstruction proof (the fresh-tenant rebuild from the bundle) lives in the wave's
 > own DB spec — the register's entity_counts is the reconciliation evidence.
 
+### §3.36 `crm`/`sales`/`pricing`/`partners`/`portal` — Sales & CRM Depth (PHASE-060; catalog 442 → 453 at W-174)
+
+The Sales & CRM Depth phase (CR-30, the W-173 master plan — the Wave-4 opener): the
+opportunity pipeline with the configurable per-tenant stages (S-01 — the board moves
+with the audit trail; the weighted pipeline value INV-043 keeps consistent across every
+surface), the campaigns with the member attribution and the ROI computation (S-02), the
+sales targets with the vs-actual drill-through (S-03), the territories with the
+partner/rep assignment windows (S-04), the volume rebates with the periodic accruals
+(S-05 — G-75: the accrued liability matches the progress scale exactly at each period
+close; the settlement by credit note), the contract price agreements with the resolution
+precedence (S-06/S-18 — agreement > channel price > formula list > base list, the trace
+breadcrumb on every priced line), the formula pricing with preview parity (S-07), the
+governed channel registry (S-11), the drop-ship chain (S-21 — G-76: COGS at supplier
+ship-confirm), the forecasting snapshots (S-17), the customer portal on the scoped-token
+plane (S-20 — the 038 P-05 precedent), and the partner credit scoring that complements
+the 039 dunning ladder. **All ELEVEN keys seed in migration `0206` §1 (the W-174
+foundation wave, 2026-12-12 — the permission catalog extends 442 → 453; seed = mirror,
+zero drift from the first increment; the PERMISSION_SEED_MIGRATIONS list extends in the
+SAME change — the 0152 lesson).**
+
+**Role grants — the tenant-plane family (never platform.\*)**: the OWNER template gets
+ALL ELEVEN (the 0056 owner law); the ACCOUNTANT template gets the financial five
+(`sales.targets` · `sales.forecasts` · `sales.rebates` · `pricing.agreements` ·
+`pricing.rules` — the close-cycle reads); the SALES template gets the pipeline six
+(`crm.opportunities` · `crm.campaigns` · `sales.targets` · `sales.territories` ·
+`sales.forecasts` · `sales.channels` — the sales office's daily family); the
+viewer/cashier/warehouse/payroll_officer templates get NONE. The
+`portal.customer_accounts` key is the RISKY surface's own key (the account sees the
+partner's financial documents — hence its own key, never folded into a broader one; the
+0200 §4 owner-only reasoning carried): owner holds it; the delegation is a deliberate
+owner act. The entitlement/authorization divergence: the TWO FEATURE FLAGS — `crm.depth`
++ `sales.customer_portal` — are the ENTITLEMENT keys: business + enterprise (0206 §2;
+STARTER gets none; template-composable, NO manifest enablement this wave).
+
+| Key | Description / الوصف | Template grants | Scope | Notes |
+|---|---|---|---|---|
+| `crm.opportunities` | Manage the opportunity pipeline — the configurable stages, the board moves with audit, the value/probability/owner register (S-01) / إدارة فرص البيع: المراحل القابلة للتهيئة واللوحة بحركات موثقة والقيمة والاحتمالية والمالك | owner, sales | tenant | yes (the stage transitions audited on the append-only ledger; the weighted value is INV-043's shared derivation — never five implementations) |
+| `crm.campaigns` | Manage the marketing campaigns — the member attribution and the cost register feeding the ROI computation (S-02) / إدارة الحملات التسويقية: انتساب الأعضاء وسجل التكاليف لحساب العائد | owner, sales | tenant | yes (the attribution window documented + tested; the costs are a memo register — never auto-posted) |
+| `sales.targets` | Manage the sales targets — rep/team/territory × period with the vs-actual aggregation (S-03) / إدارة أهداف المبيعات: مندوب أو فريق أو منطقة في فترة مع مقارنة الفعلي | owner, accountant, sales | tenant | yes (the vs-actual reads ride the 057 dataset law — NO raw SQL at the surface; the TEAM axis's free-label bridge documented) |
+| `sales.territories` | Manage the sales territories — the geographic tree and the partner/rep assignment windows (S-04) / إدارة مناطق البيع: الشجرة الجغرافية ونوافذ الإسناد | owner, sales | tenant | yes (the overlap CHECK is the service layer's own clear typed error — the window algebra never a silent last-write-wins) |
+| `sales.forecasts` | Manage the sales forecast snapshots — the weighted pipeline and the history baseline per period (S-17) / إدارة لقطات التوقع: خط الأنابيب المرجّح وخط الأساس لكل فترة | owner, accountant, sales | tenant | yes (the snapshots are append-only — the history is honest; the INV-043 consistency suite covers the forecast surface) |
+| `sales.rebates` | Manage the volume rebate agreements — the append-only scales, the periodic accruals (G-75), and the credit-note settlements (S-05) / إدارة اتفاقيات الخصومات: المقاييس والاستحقاقات والتسوية بإشعار دائن | owner, accountant | tenant | yes (the accrual posts through the POSTING ENGINE at the period close; the settlement preview before posting; the agreement versions append-only) |
+| `sales.channels` | Manage the governed sales-channel registry with per-channel pricing (S-11) / إدارة سجل قنوات البيع المحكوم بتسعير لكل قناة | owner, sales | tenant | yes (the migration-off-free-text law: historical documents keep their text verbatim; NEW documents bind the registry by id) |
+| `pricing.agreements` | Manage the contract price agreements — validity windows, quantity bounds, priority; the first layer of the resolution precedence (S-06/S-18) / إدارة اتفاقيات الأسعار: الصلاحية وحدود الكمية والأولوية | owner, accountant | tenant | yes (the resolution runs at QUOTE/ORDER time and freezes into the document; posted documents immutable; the rollout feature-flagged per tenant) |
+| `pricing.rules` | Manage the price-list formula rules — cost + margin + rounding with evaluation order and preview parity (S-07) / إدارة قواعد صيغ القوائم: التكلفة والهامش والتقريب | owner, accountant | tenant | yes (evaluation at READ time — the lists stay the frozen register; preview parity the tested law) |
+| `partners.credit_scoring` | Operate the partner credit-scoring console — the automated review triggers and the score history; complements the dunning ladder / تشغيل لوحة التقييم الائتماني: محفزات المراجعة وسجل النتائج | owner | tenant | yes (the class flip rides the 039 service's own path — never a second write path; the review tasks ride the crm_tasks substrate) |
+| `portal.customer_accounts` | Manage the customer-portal accounts — the contact-scoped invitations on the hashed-token plane; the risky surface with its own key (S-20) / إدارة حسابات بوابة العملاء: دعوات بنطاق جهة الاتصال عبر رموز ملبّدة | owner | tenant | yes (NEVER a staff session, NEVER identity-inheritance — the RLS attack tests prove the account sees ONLY its partner's documents; the one-time token reveal at invite) |
+
+**Guarded routes** (ROUTE_PERMISSIONS — the keys-seed-first discipline, the §3.34/§3.35
+precedent): the `/api/v1/crm/opportunities` + `/api/v1/crm/campaigns` families land with
+the W-175/W-177 service waves; the `/api/v1/sales/{targets,territories,forecasts,rebates,channels}`
+families with the W-178…W-185 waves; the `/api/v1/pricing/{agreements,rules}` families
+with the W-180/W-181 waves; the `/api/v1/partners/credit-scores` console with the W-187
+wave; the `/api/v1/portal/accounts` management console with the W-186 wave — each route
+on the exact keys above. The customer portal's OWN login is the ONE public pre-session
+route (its definer slot per the 0188/0198 precedent lands WITH the W-186 portal wave);
+the portal's post-login reads ride the SCOPED token plane — never ROUTE_PERMISSIONS,
+never a staff session.
+
+> **[Dated 2026-12-12 (PHASE-060 W-174 — T-01, the foundation wave; the owner's launch
+> dispatch): the eleven keys seeded; ROUTE_PERMISSIONS stays 1,607 = 1,607.]** Migration
+> 0206 §1 seeds the catalog 442 → 453 with ZERO route rows added — the keys land first
+> and the families bind them as the W-175…W-187 service waves ship (every future
+> route-row addition carries its own dated note here, the 1,607 ledger discipline). The
+> TWO FEATURE FLAGS (the ENTITLEMENT plane) grant business + enterprise per 0206 §2 —
+> starter at the DECLARED NEUTRAL ZERO — with the template-composable letter recorded
+> (NO manifest enablement this wave) and the closed-catalog registration riding the SAME
+> increment at feature-catalog.ts (the W-73/W-97 honest-catch lesson).
+
 ## 4. Segregation of duties & approval limits
 
 1. **Creator ≠ approver** for every approval-separated action, unless the tenant enables

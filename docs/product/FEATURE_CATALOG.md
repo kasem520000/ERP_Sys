@@ -864,3 +864,22 @@ tenant-kind plane, never a feature key — the phase doc §4's own letter).
 | key | Feature | Phase | Entitlement gate |
 |-----|---------|-------|------------------|
 | `platform.ops_console` | The platform operations console extensions — the per-tenant backup/restore plane with the recorded drill evidence (H-19), the full-data export bundles with the versioned schema manifest (TB-32), the tenant quotas with the four canon axes and the BLOCK \| WARN overage policy, the background-jobs console over pg-boss (the audited retries + the dead-letter inspection), the support-ticket agent workspace, the public status operations with the SLA publication, the knowledge-base authoring with the bilingual pair law, the FinOps cost views, the cold-storage archival policies, and the sandbox lifecycle console (`/platform/*`) | 059 | business + enterprise |
+
+### PHASE-060 pack (W-174 — Sales & CRM Depth; migration 0206 §2)
+
+The TWO flags — seeded at migration 0206 §2 (the data-only grants block, the
+0195 pattern verbatim) with **starter at the declared neutral zero and NO
+industry-template manifest enablements** (the standing pattern: the
+template-composable letter recorded). The closed catalog's dependency edges
+(`feature-catalog.ts`, the same-increment law): `crm.depth` →
+[partners.directory] (the pipeline/campaign/targets/territories family rides
+the partner registers — the depth switch over the shipped CRM basics, never a
+replacement) · `sales.customer_portal` → [platform.tenant_lifecycle,
+partners.directory] (the 038 `purchasing.supplier_portal` precedent's own
+shape — the contact-scoped portal rides the tenant lifecycle + the partner
+registers; the portal itself is the ONLINE-ONLY plane by construction).
+
+| key | Feature | Phase | Entitlement gate |
+|-----|---------|-------|------------------|
+| `crm.depth` | The Sales & CRM depth family — the opportunity pipeline with the configurable per-tenant stages (the audited board moves; INV-043's weighted-value consistency across every surface), the campaigns with the member attribution and the ROI computation, the sales targets with the vs-actual drill-through, the territories with the partner/rep assignment windows, the forecasting snapshots, the volume rebates with the periodic accruals (G-75) and the credit-note settlements, the governed channel registry, the contract price agreements with the resolution precedence, the formula pricing with preview parity, the drop-ship chain (G-76), and the partner credit scoring (`/crm/opportunities`, `/crm/campaigns`, `/sales/targets`, `/sales/territories`, `/pricing/*`) | 060 | business + enterprise |
+| `sales.customer_portal` | The customer portal — the contact-scoped logins on the hashed-token plane (the P-05/038 scoped-token precedent: never a staff session, never identity-inheritance), the statement/invoice/payment-link views (the 056 payment links rendered when present), and the rate-limited dispute submission routed to the support/case pipeline (`/portal`) | 060 | business + enterprise |

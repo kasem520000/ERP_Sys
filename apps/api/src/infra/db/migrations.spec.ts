@@ -748,8 +748,17 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // 403s; + the ONE tenancy.ip_allowlist.manage key — the 0158
     // integration-admin class, the owner template only; the catalog
     // 447 -> 448, the permissions drift 441 -> 442, the chain
-    // 199 -> 200).]
-    expect(files.at(-1)?.tag).toBe("0200_tenant_ip_allowlists");
+    // 199 -> 200). PHASE-060 (W-174 — T-01, dated 2026-12-12): the
+    // Sales & CRM Depth foundation — 0201 the CRM core (the stage
+    // ladder + opportunities + the campaigns family) · 0202 the
+    // targets/territories/forecasts · 0203 the pricing depth + rebates
+    // + channels (+ the ADDITIVE campaigns.channel_id link) · 0204
+    // drop_ship_links + the ADDITIVE delivery-note scheduling
+    // columns · 0205 the portal + credit registers · 0206 the
+    // data-only grants block (the ELEVEN keys 442 -> 453 zero-drift +
+    // the TWO flags crm.depth + sales.customer_portal; ZERO table
+    // delta). The catalog 448 -> 465 (+17); the chain 200 -> 206.]
+    expect(files.at(-1)?.tag).toBe("0206_crm_grants");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {

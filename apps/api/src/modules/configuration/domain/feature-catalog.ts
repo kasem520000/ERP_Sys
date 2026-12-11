@@ -114,6 +114,14 @@ export const FEATURE_DEPS: Readonly<Record<string, readonly string[]>> = Object.
   // PHASE-023 intake (migration 0035 registered the key + plan grants): the
   // commerce channel staging import (server-decision conflicts, ADR-0012).
   "sales.commerce_channels": ["partners.directory"],
+  // PHASE-060 intake (migration 0206 registered the keys + plan grants —
+  // the closed-catalog law): the Sales & CRM Depth family. crm.depth is
+  // the pipeline/campaign/targets/territories depth switch (standalone on
+  // the partners directory); sales.customer_portal is the contact-scoped
+  // customer portal (the 038 purchasing.supplier_portal precedent's own
+  // shape — rides the tenant lifecycle + the partner registers).
+  "crm.depth": ["partners.directory"],
+  "sales.customer_portal": ["platform.tenant_lifecycle", "partners.directory"],
   // purchasing
   "purchasing.requests": ["items.item_master"],
   "purchasing.orders": ["purchasing.requests", "partners.directory"],

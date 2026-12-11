@@ -11,6 +11,7 @@ import {
   numeric,
   pgTable,
   text,
+  time,
   timestamp,
   unique,
   uniqueIndex,
@@ -3611,6 +3612,13 @@ export const deliveryNotes = pgTable(
     cancelledAt: timestamp("cancelled_at", { withTimezone: true, mode: "string" }),
     cancelledBy: uuid("cancelled_by"),
     cancelReason: text("cancel_reason"),
+    // PHASE-060 (W-174 — T-01, migration 0204; D-11): the ADDITIVE
+    // scheduling columns — the promised day + the delivery window;
+    // logistics metadata only, never journal axes (the fulfillment
+    // planning lane reads them).
+    scheduledDate: date("scheduled_date"),
+    windowFrom: time("window_from"),
+    windowTo: time("window_to"),
   },
   (table) => [
     uniqueIndex("uq_delivery_notes_id_tenant").on(table.id, table.tenantId),
@@ -3621,6 +3629,7 @@ export const deliveryNotes = pgTable(
       table.customerId,
       table.deliveryDate,
     ),
+    index("ix_delivery_notes_tenant_scheduled").on(table.tenantId, table.scheduledDate),
   ],
 );
 
@@ -15247,5 +15256,512 @@ export const tenantIpAllowlists = pgTable(
     uniqueIndex("uq_tenant_ip_allowlists_id_tenant").on(table.id, table.tenantId),
     uniqueIndex("uq_tenant_ip_allowlists_tenant_ip").on(table.tenantId, table.ipAddress),
     index("ix_tenant_ip_allowlists_tenant").on(table.tenantId),
+  ],
+);
+
+// ─── PHASE-060 (W-174 — T-01): the Sales & CRM Depth foundation mirror ───
+// migrations 0201–0205 (CR-30; the master plan's D-02…D-15 shapes). Every
+// table mirrors its SQL slot exactly (the migrations.spec.ts manifest ↔
+// journal ↔ files law); the CHECK floors live in SQL, the Drizzle side
+// carries the columns + the uniques + the indexes.
+
+/** PHASE-060 (0201 §1; D-02): the per-tenant pipeline stage ladder. */
+export const salesPipelineStages = pgTable(
+  "sales_pipeline_stages",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    name: text("name").notNull(),
+    nameAr: text("name_ar"),
+    position: integer("position").notNull(),
+    kind: text("kind").notNull().default("OPEN"),
+    probabilityDefault: integer("probability_default").notNull().default(0),
+    isActive: boolean("is_active").notNull().default(true),
+    note: text("note"),
+    noteAr: text("note_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_sales_pipeline_stages_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_sales_pipeline_stages_tenant_position").on(table.tenantId, table.position),
+    index("ix_sales_pipeline_stages_tenant_active_position").on(
+      table.tenantId,
+      table.isActive,
+      table.position,
+    ),
+  ],
+);
+
+/** PHASE-060 (0201 §2; D-03): the opportunity register — pure CRM. */
+export const opportunities = pgTable(
+  "opportunities",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    title: text("title").notNull(),
+    titleAr: text("title_ar"),
+    stageId: uuid("stage_id").notNull(),
+    partnerId: uuid("partner_id"),
+    ownerUserId: uuid("owner_user_id"),
+    sourceLeadId: uuid("source_lead_id"),
+    value: numeric("value", { precision: 19, scale: 4 }).notNull(),
+    currencyCode: varchar("currency_code", { length: 3 }).notNull(),
+    probabilityOverride: integer("probability_override"),
+    expectedCloseDate: date("expected_close_date"),
+    closedAt: timestamp("closed_at", { withTimezone: true, mode: "string" }),
+    lostReason: text("lost_reason"),
+    note: text("note"),
+    noteAr: text("note_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_opportunities_id_tenant").on(table.id, table.tenantId),
+    index("ix_opportunities_tenant_stage").on(table.tenantId, table.stageId),
+    index("ix_opportunities_tenant_partner").on(table.tenantId, table.partnerId),
+    index("ix_opportunities_tenant_owner").on(table.tenantId, table.ownerUserId),
+    index("ix_opportunities_tenant_close_date").on(table.tenantId, table.expectedCloseDate),
+  ],
+);
+
+/** PHASE-060 (0201 §3; D-04): the campaign register. */
+export const campaigns = pgTable(
+  "campaigns",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    name: text("name").notNull(),
+    nameAr: text("name_ar"),
+    status: text("status").notNull().default("DRAFT"),
+    startsOn: date("starts_on"),
+    endsOn: date("ends_on"),
+    // PHASE-060 (0203 §3b; D-10): the ADDITIVE channel axis link (the
+    // governed registry feeding the campaign register).
+    channelId: uuid("channel_id"),
+    note: text("note"),
+    noteAr: text("note_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_campaigns_id_tenant").on(table.id, table.tenantId),
+    index("ix_campaigns_tenant_status").on(table.tenantId, table.status),
+    index("ix_campaigns_tenant_channel").on(table.tenantId, table.channelId),
+  ],
+);
+
+/** PHASE-060 (0201 §4; D-04): the LEAD|PARTNER attribution register. */
+export const campaignMembers = pgTable(
+  "campaign_members",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    campaignId: uuid("campaign_id").notNull(),
+    memberType: text("member_type").notNull(),
+    leadId: uuid("lead_id"),
+    partnerId: uuid("partner_id"),
+    joinedAt: timestamp("joined_at", { withTimezone: true, mode: "string" })
+      .notNull()
+      .defaultNow(),
+    note: text("note"),
+  },
+  (table) => [
+    uniqueIndex("uq_campaign_members_id_tenant").on(table.id, table.tenantId),
+    unique("uq_campaign_members_campaign_target")
+      .on(
+        table.tenantId,
+        table.campaignId,
+        table.memberType,
+        table.leadId,
+        table.partnerId,
+      )
+      .nullsNotDistinct(),
+    index("ix_campaign_members_tenant_campaign").on(table.tenantId, table.campaignId),
+    index("ix_campaign_members_tenant_partner").on(table.tenantId, table.partnerId),
+  ],
+);
+
+/** PHASE-060 (0201 §5; D-04): the campaign cost register (memo; never auto-posted). */
+export const campaignCosts = pgTable(
+  "campaign_costs",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    campaignId: uuid("campaign_id").notNull(),
+    incurredOn: date("incurred_on").notNull(),
+    amount: numeric("amount", { precision: 19, scale: 4 }).notNull(),
+    currencyCode: varchar("currency_code", { length: 3 }).notNull(),
+    category: text("category"),
+    note: text("note"),
+    noteAr: text("note_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_campaign_costs_id_tenant").on(table.id, table.tenantId),
+    index("ix_campaign_costs_tenant_campaign").on(table.tenantId, table.campaignId),
+  ],
+);
+
+/** PHASE-060 (0202 §1; D-05): the REP|TEAM|TERRITORY × period targets. */
+export const salesTargets = pgTable(
+  "sales_targets",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    targetKind: text("target_kind").notNull(),
+    targetUserId: uuid("target_user_id"),
+    targetTerritoryId: uuid("target_territory_id"),
+    teamLabel: text("team_label"),
+    periodYear: integer("period_year").notNull(),
+    periodMonth: integer("period_month"),
+    amount: numeric("amount", { precision: 19, scale: 4 }).notNull(),
+    currencyCode: varchar("currency_code", { length: 3 }).notNull(),
+    note: text("note"),
+    noteAr: text("note_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_sales_targets_id_tenant").on(table.id, table.tenantId),
+    unique("uq_sales_targets_axis_period")
+      .on(
+        table.tenantId,
+        table.targetKind,
+        table.targetUserId,
+        table.targetTerritoryId,
+        table.teamLabel,
+        table.periodYear,
+        table.periodMonth,
+      )
+      .nullsNotDistinct(),
+    index("ix_sales_targets_tenant_period").on(
+      table.tenantId,
+      table.periodYear,
+      table.periodMonth,
+    ),
+  ],
+);
+
+/** PHASE-060 (0202 §2; D-06): the geographic/rule territory tree. */
+export const territories = pgTable(
+  "territories",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    code: text("code").notNull(),
+    name: text("name").notNull(),
+    nameAr: text("name_ar"),
+    parentId: uuid("parent_id"),
+    ruleNote: text("rule_note"),
+    ruleNoteAr: text("rule_note_ar"),
+    isActive: boolean("is_active").notNull().default(true),
+    note: text("note"),
+    noteAr: text("note_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_territories_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_territories_tenant_code").on(table.tenantId, table.code),
+    index("ix_territories_tenant_parent").on(table.tenantId, table.parentId),
+  ],
+);
+
+/** PHASE-060 (0202 §3; D-06): the partner/rep assignment windows. */
+export const territoryAssignments = pgTable(
+  "territory_assignments",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    territoryId: uuid("territory_id").notNull(),
+    partnerId: uuid("partner_id"),
+    userId: uuid("user_id"),
+    validFrom: date("valid_from").notNull(),
+    validTo: date("valid_to"),
+    note: text("note"),
+    noteAr: text("note_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_territory_assignments_id_tenant").on(table.id, table.tenantId),
+    index("ix_territory_assignments_tenant_territory").on(table.tenantId, table.territoryId),
+    index("ix_territory_assignments_tenant_partner").on(table.tenantId, table.partnerId),
+    index("ix_territory_assignments_tenant_user").on(table.tenantId, table.userId),
+  ],
+);
+
+/** PHASE-060 (0202 §4; D-13): the per-period forecast snapshots (append-only). */
+export const salesForecasts = pgTable(
+  "sales_forecasts",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    periodYear: integer("period_year").notNull(),
+    periodMonth: integer("period_month"),
+    weightedValue: numeric("weighted_value", { precision: 19, scale: 4 }).notNull(),
+    baselineValue: numeric("baseline_value", { precision: 19, scale: 4 }).notNull().default("0"),
+    opportunityCount: integer("opportunity_count").notNull().default(0),
+    snapshotAt: timestamp("snapshot_at", { withTimezone: true, mode: "string" })
+      .notNull()
+      .defaultNow(),
+    note: text("note"),
+    noteAr: text("note_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_sales_forecasts_id_tenant").on(table.id, table.tenantId),
+    index("ix_sales_forecasts_tenant_period").on(
+      table.tenantId,
+      table.periodYear,
+      table.periodMonth,
+    ),
+  ],
+);
+
+/** PHASE-060 (0203 §1; D-08): the contract price agreements (layer 1). */
+export const priceAgreements = pgTable(
+  "price_agreements",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    agreementNo: text("agreement_no").notNull(),
+    partnerId: uuid("partner_id"),
+    customerTierId: uuid("customer_tier_id"),
+    itemId: uuid("item_id").notNull(),
+    salesChannelId: uuid("sales_channel_id"),
+    unitPrice: numeric("unit_price", { precision: 19, scale: 4 }).notNull(),
+    currencyCode: varchar("currency_code", { length: 3 }).notNull(),
+    validFrom: date("valid_from").notNull(),
+    validTo: date("valid_to"),
+    minQty: numeric("min_qty", { precision: 19, scale: 4 }).notNull().default("1"),
+    maxQty: numeric("max_qty", { precision: 19, scale: 4 }),
+    priority: integer("priority").notNull().default(100),
+    status: text("status").notNull().default("ACTIVE"),
+    note: text("note"),
+    noteAr: text("note_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_price_agreements_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_price_agreements_tenant_no").on(table.tenantId, table.agreementNo),
+    index("ix_price_agreements_tenant_item_dates").on(
+      table.tenantId,
+      table.itemId,
+      table.validFrom,
+      table.validTo,
+    ),
+    index("ix_price_agreements_tenant_partner").on(table.tenantId, table.partnerId),
+    index("ix_price_agreements_tenant_tier").on(table.tenantId, table.customerTierId),
+  ],
+);
+
+/** PHASE-060 (0203 §2; D-09): the price-list formula rules (layer 3). */
+export const priceListRules = pgTable(
+  "price_list_rules",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    priceListId: uuid("price_list_id").notNull(),
+    itemId: uuid("item_id"),
+    itemCategoryId: uuid("item_category_id"),
+    ruleKind: text("rule_kind").notNull(),
+    marginPercent: numeric("margin_percent", { precision: 7, scale: 4 }),
+    markupAmount: numeric("markup_amount", { precision: 19, scale: 4 }),
+    rounding: text("rounding").notNull().default("NONE"),
+    roundingPrecision: integer("rounding_precision").notNull().default(2),
+    position: integer("position").notNull().default(0),
+    isActive: boolean("is_active").notNull().default(true),
+    note: text("note"),
+    noteAr: text("note_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_price_list_rules_id_tenant").on(table.id, table.tenantId),
+    index("ix_price_list_rules_tenant_list_position").on(
+      table.tenantId,
+      table.priceListId,
+      table.position,
+    ),
+    index("ix_price_list_rules_tenant_item").on(table.tenantId, table.itemId),
+  ],
+);
+
+/** PHASE-060 (0203 §3; D-10): the governed channel registry (layer 2). */
+export const salesChannels = pgTable(
+  "sales_channels",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    code: text("code").notNull(),
+    name: text("name").notNull(),
+    nameAr: text("name_ar"),
+    priceListId: uuid("price_list_id"),
+    isActive: boolean("is_active").notNull().default(true),
+    note: text("note"),
+    noteAr: text("note_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_sales_channels_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_sales_channels_tenant_code").on(table.tenantId, table.code),
+  ],
+);
+
+/** PHASE-060 (0203 §4; D-07): the append-only rebate agreement versions. */
+export const rebateAgreements = pgTable(
+  "rebate_agreements",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    agreementNo: text("agreement_no").notNull(),
+    rowVersion: integer("row_version").notNull().default(1),
+    partnerId: uuid("partner_id").notNull(),
+    itemId: uuid("item_id"),
+    itemCategoryId: uuid("item_category_id"),
+    status: text("status").notNull().default("DRAFT"),
+    startsOn: date("starts_on").notNull(),
+    endsOn: date("ends_on").notNull(),
+    scale: jsonb("scale").notNull(),
+    settlementTerms: text("settlement_terms"),
+    settlementTermsAr: text("settlement_terms_ar"),
+    note: text("note"),
+    noteAr: text("note_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_rebate_agreements_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_rebate_agreements_tenant_no_version").on(
+      table.tenantId,
+      table.agreementNo,
+      table.rowVersion,
+    ),
+    index("ix_rebate_agreements_tenant_partner").on(
+      table.tenantId,
+      table.partnerId,
+      table.status,
+    ),
+    index("ix_rebate_agreements_tenant_item").on(table.tenantId, table.itemId),
+  ],
+);
+
+/** PHASE-060 (0203 §5; D-07 + G-75): the per-(agreement, period) accruals. */
+export const rebateAccruals = pgTable(
+  "rebate_accruals",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    agreementId: uuid("agreement_id").notNull(),
+    periodYear: integer("period_year").notNull(),
+    periodMonth: integer("period_month").notNull(),
+    qualifyingAmount: numeric("qualifying_amount", { precision: 19, scale: 4 }).notNull(),
+    tierRate: numeric("tier_rate", { precision: 7, scale: 4 }).notNull(),
+    accrualAmount: numeric("accrual_amount", { precision: 19, scale: 4 }).notNull(),
+    currencyCode: varchar("currency_code", { length: 3 }).notNull(),
+    postedJournalId: uuid("posted_journal_id"),
+    status: text("status").notNull().default("ACCRUED"),
+    settledCreditNoteId: uuid("settled_credit_note_id"),
+    settledAt: timestamp("settled_at", { withTimezone: true, mode: "string" }),
+    note: text("note"),
+    noteAr: text("note_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_rebate_accruals_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_rebate_accruals_agreement_period").on(
+      table.tenantId,
+      table.agreementId,
+      table.periodYear,
+      table.periodMonth,
+    ),
+    index("ix_rebate_accruals_tenant_agreement_period").on(
+      table.tenantId,
+      table.agreementId,
+      table.periodYear,
+      table.periodMonth,
+    ),
+  ],
+);
+
+/** PHASE-060 (0204 §1; D-12 + G-76): the drop-ship chain register. */
+export const dropShipLinks = pgTable(
+  "drop_ship_links",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    orderId: uuid("order_id").notNull(),
+    orderLineId: uuid("order_line_id").notNull(),
+    purchaseOrderId: uuid("purchase_order_id"),
+    poLineId: uuid("po_line_id"),
+    shipConfirmedAt: timestamp("ship_confirmed_at", { withTimezone: true, mode: "string" }),
+    cogsJournalId: uuid("cogs_journal_id"),
+    invoiceLineId: uuid("invoice_line_id"),
+    status: text("status").notNull().default("PENDING"),
+    quantity: numeric("quantity", { precision: 19, scale: 4 }).notNull(),
+    note: text("note"),
+    noteAr: text("note_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_drop_ship_links_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_drop_ship_links_tenant_order_line").on(table.tenantId, table.orderLineId),
+    index("ix_drop_ship_links_tenant_order").on(table.tenantId, table.orderId),
+    index("ix_drop_ship_links_tenant_status").on(table.tenantId, table.status),
+  ],
+);
+
+/** PHASE-060 (0205 §1; D-14): the contact-scoped portal accounts. */
+export const portalAccounts = pgTable(
+  "portal_accounts",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    partnerId: uuid("partner_id").notNull(),
+    contactId: uuid("contact_id"),
+    displayName: text("display_name").notNull(),
+    email: text("email"),
+    tokenHash: char("token_hash", { length: 64 }).notNull(),
+    tokenSalt: char("token_salt", { length: 32 }).notNull(),
+    tokenRevealedAt: timestamp("token_revealed_at", { withTimezone: true, mode: "string" }),
+    status: text("status").notNull().default("INVITED"),
+    locale: text("locale").notNull().default("ar"),
+    lastLoginAt: timestamp("last_login_at", { withTimezone: true, mode: "string" }),
+    loginCount: integer("login_count").notNull().default(0),
+    note: text("note"),
+    noteAr: text("note_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_portal_accounts_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_portal_accounts_token_hash").on(table.tokenHash),
+    unique("uq_portal_accounts_partner_email")
+      .on(table.tenantId, table.partnerId, table.email)
+      .nullsNotDistinct(),
+    index("ix_portal_accounts_tenant_partner").on(table.tenantId, table.partnerId),
+  ],
+);
+
+/** PHASE-060 (0205 §2; D-15): the append-only partner credit-score history. */
+export const partnerCreditScores = pgTable(
+  "partner_credit_scores",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    partnerId: uuid("partner_id").notNull(),
+    score: integer("score").notNull(),
+    scoreClass: text("score_class").notNull(),
+    factors: jsonb("factors").notNull().default({}),
+    computedAt: timestamp("computed_at", { withTimezone: true, mode: "string" })
+      .notNull()
+      .defaultNow(),
+    computedBy: uuid("computed_by"),
+    reviewTaskId: uuid("review_task_id"),
+    note: text("note"),
+    noteAr: text("note_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_partner_credit_scores_id_tenant").on(table.id, table.tenantId),
+    index("ix_partner_credit_scores_tenant_partner").on(
+      table.tenantId,
+      table.partnerId,
+      table.computedAt,
+    ),
   ],
 );

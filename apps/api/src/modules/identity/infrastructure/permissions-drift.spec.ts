@@ -135,6 +135,12 @@ const SEED_PATHS = [
   // construction: the CLI's copy and this spec's copy extend in the
   // same change, never a re-learned lesson).
   join(process.cwd(), "migrations", "0200_tenant_ip_allowlists.sql"),
+  // PHASE-060 (W-174 — T-01, D-01, 2026-12-12): 0206 seeds the ELEVEN
+  // sales & CRM depth keys (matrix §3.36, 442 → 453) — the
+  // SAME-increment copy extension (the W-134 mirror class carried by
+  // construction: the CLI's copy and this spec's copy extend in the
+  // same change, never a re-learned lesson).
+  join(process.cwd(), "migrations", "0206_crm_grants.sql"),
 ] as const;
 
 const matrixMarkdown = readFileSync(MATRIX_PATH, "utf8");

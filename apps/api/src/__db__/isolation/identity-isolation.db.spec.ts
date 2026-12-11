@@ -5170,6 +5170,211 @@ async function seedFixtures(superuser: {
     [TENANT_A, TENANT_B],
   );
 
+  // PHASE-060 (W-174, dated 2026-12-12 — same increment as the registry
+  // widening, the 059 W-170 missed-triple lesson honored FROM THE FIRST
+  // INCREMENT this time): the Sales & CRM Depth family's SEVENTEEN
+  // tables' own rows (the 6000000N id block). The FK-bearing seeds ride
+  // the standing fixture rows (partners b5b5b5b5 · items babababa ·
+  // price lists b4b4b4b4 · sales orders 73737373 · order lines
+  // 74747474) + the family's own intra-block targets (the opportunity
+  // → its tenant's stage · the members/costs → their campaign · the
+  // assignment → its territory · the accrual → its agreement).
+  await superuser.query(
+    `INSERT INTO sales_pipeline_stages
+       (id, tenant_id, name, position, kind, probability_default)
+     VALUES
+       ('60000001-0000-4000-8000-000000000001', $1, 'ISO Stage A', 10, 'OPEN', 10),
+       ('60000001-0000-4000-8000-000000000002', $2, 'ISO Stage B', 10, 'OPEN', 10)
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO opportunities
+       (id, tenant_id, title, stage_id, value, currency_code)
+     VALUES
+       ('60000002-0000-4000-8000-000000000001', $1, 'ISO Opportunity A',
+        '60000001-0000-4000-8000-000000000001', 1000, 'SAR'),
+       ('60000002-0000-4000-8000-000000000002', $2, 'ISO Opportunity B',
+        '60000001-0000-4000-8000-000000000002', 1000, 'SAR')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO campaigns
+       (id, tenant_id, name, status, starts_on, ends_on)
+     VALUES
+       ('60000003-0000-4000-8000-000000000001', $1, 'ISO Campaign A', 'ACTIVE',
+        '2026-12-01', '2026-12-31'),
+       ('60000003-0000-4000-8000-000000000002', $2, 'ISO Campaign B', 'ACTIVE',
+        '2026-12-01', '2026-12-31')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO campaign_members
+       (id, tenant_id, campaign_id, member_type, partner_id)
+     VALUES
+       ('60000004-0000-4000-8000-000000000001', $1,
+        '60000003-0000-4000-8000-000000000001', 'PARTNER',
+        'b5b5b5b5-0000-4000-8000-000000000001'),
+       ('60000004-0000-4000-8000-000000000002', $2,
+        '60000003-0000-4000-8000-000000000002', 'PARTNER',
+        'b5b5b5b5-0000-4000-8000-000000000002')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO campaign_costs
+       (id, tenant_id, campaign_id, incurred_on, amount, currency_code)
+     VALUES
+       ('60000005-0000-4000-8000-000000000001', $1,
+        '60000003-0000-4000-8000-000000000001', '2026-12-02', 100, 'SAR'),
+       ('60000005-0000-4000-8000-000000000002', $2,
+        '60000003-0000-4000-8000-000000000002', '2026-12-02', 100, 'SAR')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO sales_targets
+       (id, tenant_id, target_kind, team_label, period_year, amount, currency_code)
+     VALUES
+       ('60000006-0000-4000-8000-000000000001', $1, 'TEAM', 'ISO Team A', 2027, 50000, 'SAR'),
+       ('60000006-0000-4000-8000-000000000002', $2, 'TEAM', 'ISO Team B', 2027, 50000, 'SAR')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO territories
+       (id, tenant_id, code, name)
+     VALUES
+       ('60000007-0000-4000-8000-000000000001', $1, 'ISO-TERR-A', 'ISO Territory A'),
+       ('60000007-0000-4000-8000-000000000002', $2, 'ISO-TERR-B', 'ISO Territory B')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO territory_assignments
+       (id, tenant_id, territory_id, partner_id, valid_from)
+     VALUES
+       ('60000008-0000-4000-8000-000000000001', $1,
+        '60000007-0000-4000-8000-000000000001',
+        'b5b5b5b5-0000-4000-8000-000000000001', '2026-12-01'),
+       ('60000008-0000-4000-8000-000000000002', $2,
+        '60000007-0000-4000-8000-000000000002',
+        'b5b5b5b5-0000-4000-8000-000000000002', '2026-12-01')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO sales_forecasts
+       (id, tenant_id, period_year, period_month, weighted_value, baseline_value,
+        opportunity_count)
+     VALUES
+       ('60000009-0000-4000-8000-000000000001', $1, 2027, 1, 100, 0, 1),
+       ('60000009-0000-4000-8000-000000000002', $2, 2027, 1, 100, 0, 1)
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO price_agreements
+       (id, tenant_id, agreement_no, partner_id, item_id, unit_price, currency_code,
+        valid_from)
+     VALUES
+       ('60000010-0000-4000-8000-000000000001', $1, 'ISO-PA-A',
+        'b5b5b5b5-0000-4000-8000-000000000001', 'babababa-0000-4000-8000-000000000001',
+        9.5, 'SAR', '2026-12-01'),
+       ('60000010-0000-4000-8000-000000000002', $2, 'ISO-PA-B',
+        'b5b5b5b5-0000-4000-8000-000000000002', 'babababa-0000-4000-8000-000000000002',
+        9.5, 'SAR', '2026-12-01')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO price_list_rules
+       (id, tenant_id, price_list_id, rule_kind, margin_percent, position)
+     VALUES
+       ('60000011-0000-4000-8000-000000000001', $1,
+        'b4b4b4b4-0000-4000-8000-000000000001', 'COST_PLUS_MARGIN', 20, 0),
+       ('60000011-0000-4000-8000-000000000002', $2,
+        'b4b4b4b4-0000-4000-8000-000000000002', 'COST_PLUS_MARGIN', 20, 0)
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO sales_channels
+       (id, tenant_id, code, name)
+     VALUES
+       ('60000012-0000-4000-8000-000000000001', $1, 'ISO-CH-A', 'ISO Channel A'),
+       ('60000012-0000-4000-8000-000000000002', $2, 'ISO-CH-B', 'ISO Channel B')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO rebate_agreements
+       (id, tenant_id, agreement_no, partner_id, item_id, status, starts_on, ends_on,
+        scale)
+     VALUES
+       ('60000013-0000-4000-8000-000000000001', $1, 'ISO-RBA-A',
+        'b5b5b5b5-0000-4000-8000-000000000001', 'babababa-0000-4000-8000-000000000001',
+        'ACTIVE', '2026-01-01', '2026-12-31', '[{"min_qty": 10, "rate_percent": 2}]'),
+       ('60000013-0000-4000-8000-000000000002', $2, 'ISO-RBA-B',
+        'b5b5b5b5-0000-4000-8000-000000000002', 'babababa-0000-4000-8000-000000000002',
+        'ACTIVE', '2026-01-01', '2026-12-31', '[{"min_qty": 10, "rate_percent": 2}]')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO rebate_accruals
+       (id, tenant_id, agreement_id, period_year, period_month, qualifying_amount,
+        tier_rate, accrual_amount, currency_code)
+     VALUES
+       ('60000014-0000-4000-8000-000000000001', $1,
+        '60000013-0000-4000-8000-000000000001', 2026, 12, 1000, 2, 20, 'SAR'),
+       ('60000014-0000-4000-8000-000000000002', $2,
+        '60000013-0000-4000-8000-000000000002', 2026, 12, 1000, 2, 20, 'SAR')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO drop_ship_links
+       (id, tenant_id, order_id, order_line_id, status, quantity)
+     VALUES
+       ('60000015-0000-4000-8000-000000000001', $1,
+        '73737373-0000-4000-8000-000000000001', '74747474-0000-4000-8000-000000000001',
+        'PENDING', 5),
+       ('60000015-0000-4000-8000-000000000002', $2,
+        '73737373-0000-4000-8000-000000000002', '74747474-0000-4000-8000-000000000002',
+        'PENDING', 5)
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO portal_accounts
+       (id, tenant_id, partner_id, display_name, token_hash, token_salt)
+     VALUES
+       ('60000016-0000-4000-8000-000000000001', $1,
+        'b5b5b5b5-0000-4000-8000-000000000001', 'ISO Portal Contact A',
+        '6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a',
+        'a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1'),
+       ('60000016-0000-4000-8000-000000000002', $2,
+        'b5b5b5b5-0000-4000-8000-000000000002', 'ISO Portal Contact B',
+        '6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b',
+        'b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO partner_credit_scores
+       (id, tenant_id, partner_id, score, score_class)
+     VALUES
+       ('60000017-0000-4000-8000-000000000001', $1,
+        'b5b5b5b5-0000-4000-8000-000000000001', 85, 'A'),
+       ('60000017-0000-4000-8000-000000000002', $2,
+        'b5b5b5b5-0000-4000-8000-000000000002', 85, 'A')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+
   // -- seedFixtures end --
 
 }
@@ -5208,6 +5413,77 @@ const OWN_ROW: Record<string, [string, string]> = {
   tenant_ip_allowlists: [
     "59000006-0000-4000-8000-000000000001",
     "59000006-0000-4000-8000-000000000002",
+  ],
+  // PHASE-060 (W-174, dated 2026-12-12 — same increment as the registry
+  // widening): the Sales & CRM Depth family's SEVENTEEN tables' own-row
+  // pair (the 6000000N id block).
+  sales_pipeline_stages: [
+    "60000001-0000-4000-8000-000000000001",
+    "60000001-0000-4000-8000-000000000002",
+  ],
+  opportunities: [
+    "60000002-0000-4000-8000-000000000001",
+    "60000002-0000-4000-8000-000000000002",
+  ],
+  campaigns: [
+    "60000003-0000-4000-8000-000000000001",
+    "60000003-0000-4000-8000-000000000002",
+  ],
+  campaign_members: [
+    "60000004-0000-4000-8000-000000000001",
+    "60000004-0000-4000-8000-000000000002",
+  ],
+  campaign_costs: [
+    "60000005-0000-4000-8000-000000000001",
+    "60000005-0000-4000-8000-000000000002",
+  ],
+  sales_targets: [
+    "60000006-0000-4000-8000-000000000001",
+    "60000006-0000-4000-8000-000000000002",
+  ],
+  territories: [
+    "60000007-0000-4000-8000-000000000001",
+    "60000007-0000-4000-8000-000000000002",
+  ],
+  territory_assignments: [
+    "60000008-0000-4000-8000-000000000001",
+    "60000008-0000-4000-8000-000000000002",
+  ],
+  sales_forecasts: [
+    "60000009-0000-4000-8000-000000000001",
+    "60000009-0000-4000-8000-000000000002",
+  ],
+  price_agreements: [
+    "60000010-0000-4000-8000-000000000001",
+    "60000010-0000-4000-8000-000000000002",
+  ],
+  price_list_rules: [
+    "60000011-0000-4000-8000-000000000001",
+    "60000011-0000-4000-8000-000000000002",
+  ],
+  sales_channels: [
+    "60000012-0000-4000-8000-000000000001",
+    "60000012-0000-4000-8000-000000000002",
+  ],
+  rebate_agreements: [
+    "60000013-0000-4000-8000-000000000001",
+    "60000013-0000-4000-8000-000000000002",
+  ],
+  rebate_accruals: [
+    "60000014-0000-4000-8000-000000000001",
+    "60000014-0000-4000-8000-000000000002",
+  ],
+  drop_ship_links: [
+    "60000015-0000-4000-8000-000000000001",
+    "60000015-0000-4000-8000-000000000002",
+  ],
+  portal_accounts: [
+    "60000016-0000-4000-8000-000000000001",
+    "60000016-0000-4000-8000-000000000002",
+  ],
+  partner_credit_scores: [
+    "60000017-0000-4000-8000-000000000001",
+    "60000017-0000-4000-8000-000000000002",
   ],
   // PHASE-058 (W-133, dated 2026-12-08 — same increment as the registry
   // widening): the Enterprise Identity & Governance family's SEVENTEEN
@@ -6260,6 +6536,94 @@ const MISMATCHED_INSERT: Record<string, string> = {
      (id, tenant_id, ip_address, description)
      VALUES ('59000006-3000-4000-8000-000000000003', $1, '203.0.113.99',
              'attack session-plane')`,
+  // PHASE-060 (W-174, dated 2026-12-12 — same increment as the registry
+  // widening, the 059 W-170 missed-triple lesson honored FROM THE FIRST
+  // INCREMENT): the SEVENTEEN Sales & CRM Depth mismatched-tenant attack
+  // rows (the 6000000N-3000 id block; the FK refs point at TENANT B's
+  // own fixtures so the FKs resolve and the RLS mismatch is the actual
+  // 42501 — the 058 W-133 composite-FK pattern carried; the portal row
+  // carries a fresh GLOBALLY-unique token hash so the RLS mismatch IS
+  // the failure, never the unique).
+  sales_pipeline_stages: `INSERT INTO sales_pipeline_stages
+     (id, tenant_id, name, position, kind, probability_default)
+     VALUES ('60000001-3000-4000-8000-000000000003', $1, 'attack stage',
+             99, 'OPEN', 10)`,
+  opportunities: `INSERT INTO opportunities
+     (id, tenant_id, title, stage_id, value, currency_code)
+     VALUES ('60000002-3000-4000-8000-000000000003', $1, 'attack opportunity',
+             '60000001-0000-4000-8000-000000000002', 500, 'SAR')`,
+  campaigns: `INSERT INTO campaigns
+     (id, tenant_id, name, status)
+     VALUES ('60000003-3000-4000-8000-000000000003', $1, 'attack campaign',
+             'DRAFT')`,
+  campaign_members: `INSERT INTO campaign_members
+     (id, tenant_id, campaign_id, member_type, partner_id)
+     VALUES ('60000004-3000-4000-8000-000000000003', $1,
+             '60000003-0000-4000-8000-000000000002', 'PARTNER',
+             'b5b5b5b5-0000-4000-8000-000000000002')`,
+  campaign_costs: `INSERT INTO campaign_costs
+     (id, tenant_id, campaign_id, incurred_on, amount, currency_code)
+     VALUES ('60000005-3000-4000-8000-000000000003', $1,
+             '60000003-0000-4000-8000-000000000002', '2026-12-02', 50, 'SAR')`,
+  sales_targets: `INSERT INTO sales_targets
+     (id, tenant_id, target_kind, team_label, period_year, amount, currency_code)
+     VALUES ('60000006-3000-4000-8000-000000000003', $1, 'TEAM',
+             'attack team', 2027, 1000, 'SAR')`,
+  territories: `INSERT INTO territories
+     (id, tenant_id, code, name)
+     VALUES ('60000007-3000-4000-8000-000000000003', $1, 'ISO-TERR-X',
+             'attack territory')`,
+  territory_assignments: `INSERT INTO territory_assignments
+     (id, tenant_id, territory_id, partner_id, valid_from)
+     VALUES ('60000008-3000-4000-8000-000000000003', $1,
+             '60000007-0000-4000-8000-000000000002',
+             'b5b5b5b5-0000-4000-8000-000000000002', '2026-12-01')`,
+  sales_forecasts: `INSERT INTO sales_forecasts
+     (id, tenant_id, period_year, period_month, weighted_value, baseline_value,
+      opportunity_count)
+     VALUES ('60000009-3000-4000-8000-000000000003', $1, 2027, 2, 500, 0, 1)`,
+  price_agreements: `INSERT INTO price_agreements
+     (id, tenant_id, agreement_no, partner_id, item_id, unit_price,
+      currency_code, valid_from)
+     VALUES ('60000010-3000-4000-8000-000000000003', $1, 'ISO-PA-X',
+             'b5b5b5b5-0000-4000-8000-000000000002',
+             'babababa-0000-4000-8000-000000000002', 8, 'SAR', '2026-12-01')`,
+  price_list_rules: `INSERT INTO price_list_rules
+     (id, tenant_id, price_list_id, rule_kind, margin_percent, position)
+     VALUES ('60000011-3000-4000-8000-000000000003', $1,
+             'b4b4b4b4-0000-4000-8000-000000000002', 'COST_PLUS_MARGIN', 15, 1)`,
+  sales_channels: `INSERT INTO sales_channels
+     (id, tenant_id, code, name)
+     VALUES ('60000012-3000-4000-8000-000000000003', $1, 'ISO-CH-X',
+             'attack channel')`,
+  rebate_agreements: `INSERT INTO rebate_agreements
+     (id, tenant_id, agreement_no, partner_id, item_id, status, starts_on,
+      ends_on, scale)
+     VALUES ('60000013-3000-4000-8000-000000000003', $1, 'ISO-RBA-X',
+             'b5b5b5b5-0000-4000-8000-000000000002',
+             'babababa-0000-4000-8000-000000000002', 'ACTIVE', '2026-01-01',
+             '2026-12-31', '[{"min_qty": 5, "rate_percent": 1}]')`,
+  rebate_accruals: `INSERT INTO rebate_accruals
+     (id, tenant_id, agreement_id, period_year, period_month,
+      qualifying_amount, tier_rate, accrual_amount, currency_code)
+     VALUES ('60000014-3000-4000-8000-000000000003', $1,
+             '60000013-0000-4000-8000-000000000002', 2026, 12, 500, 1, 5,
+             'SAR')`,
+  drop_ship_links: `INSERT INTO drop_ship_links
+     (id, tenant_id, order_id, order_line_id, status, quantity)
+     VALUES ('60000015-3000-4000-8000-000000000003', $1,
+             '73737373-0000-4000-8000-000000000002',
+             '74747474-0000-4000-8000-000000000002', 'PENDING', 1)`,
+  portal_accounts: `INSERT INTO portal_accounts
+     (id, tenant_id, partner_id, display_name, token_hash, token_salt)
+     VALUES ('60000016-3000-4000-8000-000000000003', $1,
+             'b5b5b5b5-0000-4000-8000-000000000002', 'attack portal contact',
+             '6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c',
+             'c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3')`,
+  partner_credit_scores: `INSERT INTO partner_credit_scores
+     (id, tenant_id, partner_id, score, score_class)
+     VALUES ('60000017-3000-4000-8000-000000000003', $1,
+             'b5b5b5b5-0000-4000-8000-000000000002', 60, 'C')`,
   // PHASE-058 (W-133, dated 2026-12-08 — same increment as the registry
   // widening): the composite FK refs point at TENANT B's own fixtures so
   // the FKs resolve and the RLS mismatch is the actual 42501 failure.

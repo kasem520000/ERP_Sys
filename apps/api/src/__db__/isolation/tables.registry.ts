@@ -855,6 +855,35 @@ export const TENANT_TABLES_REGISTRY: readonly RegisteredTenantTable[] = [
   // data, exactly the 0156 §5 allowlist discipline; the offboarding
   // purge rides the erp_migrate path).
   { table: "tenant_ip_allowlists", deleteGranted: true },
+  // PHASE-060 (W-174 — migrations 0201/0203/0204/0205, the same-increment
+  // law — the 056 W-97/057 W-117/058 W-133/059 W-153 lesson honored from
+  // the FIRST increment this time): the Sales & CRM Depth family's
+  // SEVENTEEN tenant-scoped tables — the stage ladder · the opportunity
+  // register · the campaigns family (register + members + costs) · the
+  // targets/territories/forecasts trio (+ the assignment windows) · the
+  // pricing depth family (agreements + rules + channels) · the rebate
+  // family (append-only versions + per-period accruals) · the drop-ship
+  // chain · the contact-scoped portal accounts · the partner credit
+  // score history. ALL S/I/U/D to erp_app (the registers are management
+  // planes, deleteGranted by the grants they carry; the append-only
+  // disciplines live at the service layer, never the grants).
+  { table: "sales_pipeline_stages", deleteGranted: true },
+  { table: "opportunities", deleteGranted: true },
+  { table: "campaigns", deleteGranted: true },
+  { table: "campaign_members", deleteGranted: true },
+  { table: "campaign_costs", deleteGranted: true },
+  { table: "sales_targets", deleteGranted: true },
+  { table: "territories", deleteGranted: true },
+  { table: "territory_assignments", deleteGranted: true },
+  { table: "sales_forecasts", deleteGranted: true },
+  { table: "price_agreements", deleteGranted: true },
+  { table: "price_list_rules", deleteGranted: true },
+  { table: "sales_channels", deleteGranted: true },
+  { table: "rebate_agreements", deleteGranted: true },
+  { table: "rebate_accruals", deleteGranted: true },
+  { table: "drop_ship_links", deleteGranted: true },
+  { table: "portal_accounts", deleteGranted: true },
+  { table: "partner_credit_scores", deleteGranted: true },
 ];
 
 export const TENANT_TABLE_NAMES: readonly string[] = TENANT_TABLES_REGISTRY.map(

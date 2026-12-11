@@ -1271,6 +1271,26 @@ export const MIGRATIONS: readonly string[] = [
   // zero-drift, both sides together); the Drizzle mirror gains the
   // table.
   "0200_tenant_ip_allowlists",
+  // PHASE-060 (W-174 — T-01, dated 2026-12-12): the Sales & CRM Depth
+  // foundation slots (CR-30 — the master plan's six-slot shape, the
+  // 059 five-plus-grants precedent). 0201 the CRM core (the stage
+  // ladder + opportunities + the campaigns family — five tables,
+  // 448 -> 453) · 0202 the sales targets + territories + forecasts
+  // (four tables, 453 -> 457) · 0203 the pricing depth + rebates +
+  // channels (five tables + the ADDITIVE campaigns.channel_id link,
+  // 457 -> 462) · 0204 the sales fulfillment (drop_ship_links + the
+  // ADDITIVE delivery-note scheduling columns, 462 -> 463) · 0205 the
+  // portal + credit (portal_accounts + partner_credit_scores,
+  // 463 -> 465) · 0206 the data-only grants block (the ELEVEN keys
+  // 442 -> 453 zero-drift + the TWO flags crm.depth +
+  // sales.customer_portal — the 0195 precedent; ZERO table delta).
+  // The chain 200 -> 206.
+  "0201_crm_core",
+  "0202_sales_targets",
+  "0203_pricing_depth",
+  "0204_sales_fulfillment",
+  "0205_portal_credit",
+  "0206_crm_grants",
 ];
 
 /**

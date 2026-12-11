@@ -277,7 +277,13 @@ describe("seeds (acceptance 9)", () => {
     // reader's copy lagged one wave (the W-134 mirror class, this same
     // site's W-154 catch re-caught), caught by the W-170 full-sweep
     // (chunk-a6), fixed at the claim site with the dated note.
-    expect(result.rows[0]?.n).toBe(442);
+    // PHASE-060 (W-174, dated 2026-12-12): the 0206 crm_grants seed landed
+    // the ELEVEN sales & CRM depth keys 442 → 453 (the pipeline/campaign/
+    // target/territory/forecast/rebate/channel/pricing families + the
+    // credit-scoring console + the portal-accounts key) — THIS reader's
+    // copy extends in the SAME increment (the W-134 mirror class honored
+    // from the FIRST increment this time, the W-170 lesson's own letter).
+    expect(result.rows[0]?.n).toBe(453);
   });
 
   it("nine system templates with template grants; owner carries identity keys", async () => {

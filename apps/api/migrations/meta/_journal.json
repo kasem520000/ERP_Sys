@@ -1400,6 +1400,48 @@
       "when": 1796956800000,
       "tag": "0200_tenant_ip_allowlists",
       "breakpoints": true
+    },
+    {
+      "idx": 201,
+      "version": "7",
+      "when": 1797003600000,
+      "tag": "0201_crm_core",
+      "breakpoints": true
+    },
+    {
+      "idx": 202,
+      "version": "7",
+      "when": 1797007200000,
+      "tag": "0202_sales_targets",
+      "breakpoints": true
+    },
+    {
+      "idx": 203,
+      "version": "7",
+      "when": 1797010800000,
+      "tag": "0203_pricing_depth",
+      "breakpoints": true
+    },
+    {
+      "idx": 204,
+      "version": "7",
+      "when": 1797014400000,
+      "tag": "0204_sales_fulfillment",
+      "breakpoints": true
+    },
+    {
+      "idx": 205,
+      "version": "7",
+      "when": 1797018000000,
+      "tag": "0205_portal_credit",
+      "breakpoints": true
+    },
+    {
+      "idx": 206,
+      "version": "7",
+      "when": 1797021600000,
+      "tag": "0206_crm_grants",
+      "breakpoints": true
     }
   ],
   "version": "7"
