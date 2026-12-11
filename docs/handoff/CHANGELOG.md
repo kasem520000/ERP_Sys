@@ -1,5 +1,54 @@
-> **Status:** LIVING DOCUMENT — append-only, newest first · **Updated:** 2026-11-21 (**PHASE-048 COMPLETE — W-15 the closure wave delivered on the owner-accepted W-14 head a932b1e, this session's FRESH CLONE after the environment reset: the canon docs in the D-18 wordings + THE ID_LEDGER FLIP atomic with them (implemented G 58 · INV 33 · BR 96) + THE FULL GATE SWEEP at the final head (the FULL DB SUITE 271/271 · 3,807/3,807 · 0 failed · 0 skipped in BOTH envelopes — the eight-part plan with the three time-sensitive isolates + the single-process run 553.18s inside the declared 680s ceiling) + the completion report (the cumulative W-8…W-15 reconciliation · the battery scope map · the FULL unit-package table) + the triple flip + the archive ERP_PLATFORM_PHASE048.zip + the tag phase/048; the four honest disclosures incl. the two flake protocols with both logs kept; earlier 2026-11-21: W-14 the reports + the proof (the registry 110 → 114, the goldens with the failure packs, the RLS A1–A10, the OA-06 budgets); earlier 2026-11-20: W-13 the web plane II + the print pack · W-12 the field service + the web plane I · W-11 the contracting core · W-10 the EVM + change orders + IAS 23 · W-9 the WBS + budgets + actuals · W-8 the foundation; PHASE-049 (CMMS) NEXT**)
+> **Status:** LIVING DOCUMENT — append-only, newest first · **Updated:** 2026-12-11 (**PHASE-059 COMPLETE — PLATFORM OPERATIONS & TRUST CLOSED; THE STAGE-14 "ENTERPRISE" GATE DELIVERED (CR-38)** — the newest entry below; the honest gap note recorded there: the 049…058 closure entries were never recorded in this changelog — each phase's canonical record is its completion report; earlier: PHASE-048 COMPLETE 2026-11-21 (W-15 the closure wave on the owner-accepted W-14 head a932b1e — the canon docs + THE ID_LEDGER FLIP (implemented G 58 · INV 33 · BR 96) + the full gate sweep 3,807/3,807 + the completion report + the triple flip + the archive + the tag phase/048)**)
 
+- 2026-12-11 — **PHASE-059 COMPLETE — PLATFORM OPERATIONS & TRUST CLOSED;
+  THE STAGE-14 "ENTERPRISE" GATE DELIVERED (CR-38)**
+  (W-152…W-170, every step pushed at its own commit under the standing order
+  «عند الانتهاء من أي خطوة ادفعها إلى المستودع»; the W-171 closure on the
+  W-170 gates head `050955c4` — the same-session evidence rule's standing
+  discipline). **The operations-trust plane now exists**: the migration
+  chain **0192–0200** (the chain 191 → 200) — the per-tenant backup/export
+  registers with **the recorded restore drills + the end-to-end timings**
+  (H-19 on recorded evidence, never a configuration claim), the export
+  bundle + **the fresh-tenant reconstruction** (TB-32), the quota engine
+  (the four canon axes, the three enforcement seams, the 80/90% warning
+  ladder, the clear `quota_exceeded` errors — never silent), the Redis
+  cache layer (the CachePort + the ioredis driver + the in-process
+  fallback + the kill-switch; pg-boss never fronted), the jobs console
+  (the pg-boss API surface only — never raw UPDATEs), the secrets adapter
+  (the boot-time `secretref://` resolution — env/file proven both modes,
+  the rotation executed once as evidence), the sandbox expiry, the public
+  trust surfaces (`/{locale}/status` + `/{locale}/support` + `/{locale}/kb`
+  — bilingual, SLA published), the system-health panel (the ONE derived
+  read, no cross-tenant leakage), the CI/CD gates + the Helm optionality
+  (NOT a mandate) + the SDAIA note, the OTel completion, the FinOps +
+  archival (never deleting journal-bearing rows), **the edge security**
+  (the HSTS preload-ready completion + the session-plane IP allowlist —
+  the 403 before any budget draws), and **the load-test closure**
+  (PL-18: the k6 catalog + the five harnesses GREEN at the head + the §10
+  closure record — closed on evidence, not adjectives). **THE STAGE-14
+  GATE (CR-38): the four pillars delivered** — the API platform 055 · BI
+  057 · SSO 058 · operations 059, all at their tags. The final constants:
+  the chain 200 · the catalog 448 · the drift 442 = 442 · the registry
+  152 (the window 59) · i18n 9,865 = 9,865 + mobile 371 · the battery
+  2,916 · the DB suite 418 · 5,906 GREEN · implemented G 74 · INV 42 ·
+  BR 108 UNCHANGED. **THE W-170 OCTET** (each self-caught, fixed in the
+  same increment, re-proven at the same path): the W-168 typecheck
+  leftover (the standing environmental catch RESOLVED) · the pin-site lag
+  (the W-149 class) · **the W-168 missed isolation triple** · **the
+  exit-code pathology — the hardened parsed-summary runner is the
+  standing evidence floor** · the chromium repair · the history-secrets
+  W-165 catch · the T-04 environmental load flake · the
+  orchestrator-interference disclosure. The archive
+  `ERP_PLATFORM_PHASE059.zip` + the tag `phase/059` follow as the
+  closure's last step. NOT production approval — تسليم لا قبول.
+  *[Dated 2026-12-11 — the honest gap note: the changelog's 049…058
+  closure entries were never recorded (the doc-drift the 059 master
+  plan §0b's docs set named; each phase's canonical record is its
+  completion report under docs/implementation/phases/reports/ —
+  PHASE-049…PHASE-058-COMPLETION.md, all delivered at their tags); the
+  backfill rides the owner's dispatch — this entry resumes the
+  append-only discipline with the newest-first entry the header
+  prescribes.]*
 Format: `DATE — item — type` where type ∈ {BLUEPRINT, PHASE-NNN, DOCS, BREAKING-ARCH, DECISION}.
 
 - 2026-11-21 — **PHASE-048 COMPLETE — THE CLOSURE WAVE (W-15) DELIVERED**

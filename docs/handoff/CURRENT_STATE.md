@@ -1,10 +1,54 @@
 # Current State
 
-> **Status:** LIVING DOCUMENT — updated at every phase completion · **Updated:** 2026-11-10 (PHASE-038 — Procurement Sourcing & Supplier Collaboration delivered)
+> **Status:** LIVING DOCUMENT — updated at every phase completion · **Updated:** 2026-12-11 (**PHASE-059 — Platform Operations & Trust delivered; the Stage-14 gate closed (CR-38)** — the 059 section below; the honest gap note: the 039…058 sections were never recorded here (the doc-drift the 059 master plan §0b named) — each phase's canonical record is its completion report under docs/implementation/phases/reports/; the section backfill rides the owner's dispatch; earlier: PHASE-038 delivered 2026-11-10)
 
 What actually exists in this repository right now. Paired with
 [../planning/IMPLEMENTATION_STATUS.md](../planning/IMPLEMENTATION_STATUS.md) (phase
 table) and [NEXT_ACTION.md](NEXT_ACTION.md).
+
+> **PHASE-059 (2026-12-11) — Platform Operations & Trust — COMPLETE**
+> (Blueprint v3.0 wave 3 / CR-29 — the Stage-14 "enterprise" gate's closing
+> phase, **CR-38's four pillars delivered**: the API platform 055 + BI 057 +
+> SSO 058 + operations 059): migrations **0192–0200** (schema_version 200) —
+> the per-tenant backup/export registers (`tenant_backup_jobs`,
+> `tenant_export_jobs`) with the recorded restore drills + the end-to-end
+> timings (H-19 on recorded evidence); the export bundle + the fresh-tenant
+> reconstruction drill (TB-32); the platform-scoped trust registers
+> (`support_tickets` + the append-only `support_ticket_messages`,
+> `status_components`, `status_incidents`, `kb_articles` — the platform-GUC
+> RLS model) backing the public bilingual surfaces (`/{locale}/status` —
+> uptime + incidents + the SLA publication; `/{locale}/support` — the
+> rate-limited/challenged ticket portal + threading; `/{locale}/kb` — the
+> review-ladder knowledge base); the ops registers (`tenant_quotas` — the
+> four canon axes + the BLOCK|WARN overage policy with the three enforcement
+> seams + the 80/90% warning ladder + the clear `quota_exceeded` errors;
+> `archival_jobs` — the policy jobs + the cold-storage export, never deleting
+> journal-bearing rows; `finops_cost_records` — the cost ingestion + the
+> per-tenant/module allocation views through the analytics dataset law); the
+> Redis cache layer (the CachePort + the ioredis driver + the in-process
+> fallback + the kill-switch + the posting-event invalidation; pg-boss never
+> fronted); the jobs console (the pg-boss API surface only, every action
+> audited); the secrets adapter (the boot-time `secretref://` resolution —
+> env/file/vault/awssm, env + file proven both modes, the rotation executed
+> once as evidence); the sandbox auto-expiry over the 0060 plane; the
+> system-health panel (the ONE derived SESSION_ROUTES read — no cross-tenant
+> leakage, the attack tests prove it); the CI/CD deployment gates + the Helm
+> optionality (charts + runbooks, NOT a mandate — docker-compose stays the
+> reference) + the SDAIA residency note; the OTel OTLP completion (traces +
+> metrics + the Grafana-compatible definition files); **the edge security**
+> (the HSTS preload-ready header completion on every origin + the
+> per-tenant session-plane IP allowlist `tenant_ip_allowlists` — the
+> exact-literal gate, the 403 BEFORE any tenant budget draws, the
+> `tenancy.ip_allowlist.manage` key 441 → 442); and **the load-test closure**
+> (the k6 catalog at `k6/` — all eight PERFORMANCE_TEST_PLAN §2 rows + the
+> §10 closure record binding the hosted-tier obligations; PL-18 closed on
+> evidence). The final standing constants: the chain **200** · the catalog
+> **448** · the drift **442 = 442** · ROUTE_PERMISSIONS **1,607** +
+> SESSION_ROUTES **42** + PUBLIC_ROUTES **30** · NAV_ITEMS **179** · the
+> report registry **152** (the window 59) · i18n **9,865 = 9,865** + mobile
+> **371** · the unit battery **2,916** · the DB suite **418 files · 5,906
+> GREEN** · implemented **G 74 · INV 42 · BR 108** — unchanged, the 059
+> reservation law held (G-75…G-76 + INV-043 stay PHASE-060's).
 
 > **PHASE-038 (2026-11-10) — Procurement Sourcing & Supplier Collaboration — COMPLETE**
 > (Blueprint v3.0 wave 1 / CR-08 — the audit's H-11 verdict resolved: the negotiation

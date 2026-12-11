@@ -1,0 +1,18 @@
+# W-171 — the closure's own gates, re-run AFTER the triple flip + the docs canon (the W-150 precedent) — Fri Dec 11 21:40:07 UTC 2026
+
+=== pnpm docs:validate ===
+PASS  8d. v3.2 residual-layer artifacts (Layer-3 file R-01..R-15 + directive + CR-49..52 + roadmap §6.5/548)
+
+35/35 checks passed.
+EXIT=0
+
+=== pnpm check:id-ledger ===
+
+[check-id-ledger] implemented: G 74 · INV 42 · BR 108 | reservations: 8 phases, 8 ids | phase docs scanned: 68 (95 claim ids, 2517 reference ids)
+[check-id-ledger] 0 errors, 0 warning(s) — OK
+EXIT=0
+
+=== pnpm check:i18n-parity (the flip touched i18n-bearing docs? the parity floor re-proven at the closure head) ===
+== i18n key parity: ar=9865 keys, en=9865 keys ==
+ar/en catalogs at 100% key parity; no empty values.
+EXIT=0
