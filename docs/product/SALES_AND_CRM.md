@@ -18,13 +18,14 @@ section lands with its writer, never before).
 | W-175/W-176 | The opportunity pipeline — `/{locale}/crm/opportunities` | The per-tenant stage ladder (D-02: ordered, probability defaults, exactly ONE won stage, soft-disable), the opportunity register (D-03: the source-lead link, the value/currency, the probability override — null = the stage default), the audited transitions through the append-only audit_events substrate; the board + the list surfaces (the FIFTEENTH NAV group). |
 | W-177 | The campaigns — `/{locale}/crm/campaigns` | The register + the member attribution (D-04: lead OR partner, the two nullable FKs) + the memo cost register; **ROI = attributed revenue ÷ Σ costs** with the attribution window (the member's invoiced lines dated inside the campaign window + 30 days) — campaign costs are a documented MEMO register, never auto-posted (the honest boundary). |
 | W-178 | The targets + territories — `/{locale}/sales/targets` + `/{locale}/sales/territories` | The axis register (D-05: REP\|TEAM\|TERRITORY × period, the vs-actual through the 057 dataset law — the email bridge the disclosed rep lane) + the geographic tree with the assignment windows (D-06: THE OVERLAP LAW, the at-a-date resolution). |
-| **W-179** | **The volume rebates — this section** | **The append-only agreements + the G-75 period close + the credit-note settlement (below).** |
+| **W-179** | **The volume rebates — §2 below** | **The append-only agreements + the G-75 period close + the credit-note settlement.** |
+| **W-180** | **The contract price agreements — §3 below** | **The resolution precedence engine (agreement > channel price > the BR-003 chain) + the trace breadcrumb.** |
 
-The remaining sections land with their waves: the price-resolution
-precedence + the formula rules + the channels registry (W-180/W-181/
-W-182), the delivery scheduling (W-183), the drop-ship chain with
-G-76 (W-184), the forecasting with INV-043 (W-185), the customer
-portal (W-186), and the credit scoring (W-187).
+The remaining sections land with their waves: the formula rules +
+the channels registry (W-181/W-182), the delivery scheduling (W-183),
+the drop-ship chain with G-76 (W-184), the forecasting with INV-043
+(W-185), the customer portal (W-186), and the credit scoring
+(W-187).
 
 ## 2. The volume-rebate accounting (W-179 — golden G-75)
 
@@ -153,3 +154,56 @@ line's remaining qty — read-only.
 - **The report**: `sales.rebate-accruals` (the 060 quartet's first
   contract) — the accrual register per agreement × period with the
   G-75 tie as its block-on-fail assertion.
+
+## 3. The contract price agreements + THE RESOLUTION PRECEDENCE (W-180 — D-08)
+
+### 3.1 The register model
+
+- **`price_agreements`** — the contract price layer: the customer axis
+  is EXACTLY ONE of the named partner or the customer-tier family
+  (per BR-003's existing resolution order); the item axis; the optional
+  channel axis (`sales_channel_id` NULL = every channel); the validity
+  window; the qty bounds `[min_qty, max_qty]`; the **priority** (the
+  higher wins inside the layer); the unit price. The lifecycle:
+  DRAFT → ACTIVE (the only in-force class) → EXPIRED/CANCELLED
+  (terminal; the priced fields FROZEN — corrections supersede with a
+  new row, never a rewrite).
+- **The one-row-per-no law**: one register row per `agreement_no`.
+
+### 3.2 The precedence engine (D-08's ladder)
+
+For a (customer, item, date, channel, qty) probe:
+
+1. **AGREEMENT** — the ACTIVE agreements matching the customer axis
+   (the partner OR its tier), the item, the window, the qty bounds,
+   and the channel axis (a NULL-channel agreement covers every
+   channel): the **highest priority** wins; ties break by the
+   **partner-over-tier specificity**, then the **newest valid_from**.
+2. **CHANNEL_PRICE** — the probe channel's linked price list
+   (the `sales_channels` registry's per-channel price axis — D-10),
+   its tier rows resolving by qty.
+3. **The BR-003 chain verbatim** — CUSTOMER_LIST → TIER_LIST →
+   BASE_PRICE → MANUAL (the existing `resolveSalesPrice` — the shared
+   derivation, never a second implementation). The **formula layer's**
+   evaluation on the customer's list lands with its writer wave
+   (W-181, D-09).
+
+### 3.3 The resolution trace (the breadcrumb)
+
+Every layer's candidate + rejection lands in the trace
+(`[{layer, outcome, unitPrice, reason}]`) — and the quote/order line
+**freezes it at creation** (the 0208 `price_trace` columns):
+explicitly-priced lines carry no trace (the caller's price IS the
+provenance); the precedence NEVER silently changes a posted invoice —
+the resolution runs at QUOTE/ORDER time and is frozen into the
+document (posted documents are immutable). The probe route
+(`GET /api/v1/pricing/agreements/resolve`) renders the same trace
+before quoting — the recomputation evidence the close-cycle audits
+read.
+
+### 3.4 The register's own floors
+
+The 422 mirrors of the 0203 CHECK floors: the axis XOR, the window
+order, the qty-bounds order, the price floor, the priority floor —
+each with the clear typed error (`PRICE_AGREEMENT_INVALID`); the A7
+not-founds render identically for unknown-vs-foreign ids.

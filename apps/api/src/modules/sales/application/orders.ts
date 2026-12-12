@@ -16,7 +16,7 @@ import {
 } from "../domain/sales-errors";
 import { requireCustomer, requireSellableItem } from "./quotations";
 import { AtpService } from "../../manufacturing/application/atp-service";
-import { resolveSalesPrice, salesLineNetAmount, PRICE_RE } from "./pricing";
+import { resolveSalesPriceTraced, salesLineNetAmount, PRICE_RE } from "./pricing";
 // PHASE-051 (W-35 — T-08, 2026-11-25): BR-106's shared order gate — the
 // trade module's documented-contract surface (the plain-function import
 // shape, the treasury-store/ownTenantBaseCurrency precedent; never a
@@ -302,13 +302,18 @@ export class SalesOrderService {
     for (const line of input.lines) {
       await requireSellableItem(line.itemId);
       let unitPrice = line.unitPrice;
+      // PHASE-060 (W-180 — T-07, D-08): the traced ladder — the breadcrumb
+      // frozen into the order line (0208); explicitly-priced lines carry no
+      // trace (the caller's own price is the provenance).
+      let priceTrace: unknown = null;
       if (unitPrice === null) {
-        const resolved = await resolveSalesPrice({
+        const resolved = await resolveSalesPriceTraced({
           customerId: input.customerId,
           itemId: line.itemId,
           qty: line.qty,
         });
         unitPrice = resolved.unitPrice;
+        priceTrace = resolved.trace;
         if (resolved.source === "MANUAL" && Number(unitPrice) === 0) {
           throw new OrderLineInvalidError(
             `item ${line.itemId} has no resolvable price — provide unitPrice explicitly (BR-003)`,
@@ -335,6 +340,7 @@ export class SalesOrderService {
         netAmount: net,
         taxAmount: "0.0000",
         note: line.note,
+        priceTrace,
       });
     }
     const totalNetS = totalNet.toDecimalPlaces(4, Decimal.ROUND_HALF_UP).toFixed(4);

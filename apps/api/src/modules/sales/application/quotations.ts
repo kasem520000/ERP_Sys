@@ -14,7 +14,7 @@ import {
   QuotationNotFoundError,
   SalesDocumentStateError,
 } from "../domain/sales-errors";
-import { resolveSalesPrice, salesLineNetAmount, PRICE_RE } from "./pricing";
+import { resolveSalesPriceTraced, salesLineNetAmount, PRICE_RE } from "./pricing";
 
 /**
  * Quotation service (PHASE-012 T2; DOCUMENT_LIFECYCLE §3; BR-006):
@@ -105,13 +105,18 @@ export class QuotationService {
     for (const line of input.lines) {
       const item = await requireSellableItem(line.itemId);
       let unitPrice = line.unitPrice;
+      // PHASE-060 (W-180 — T-07, D-08): the traced ladder — the breadcrumb
+      // frozen into the quote line (0208); explicitly-priced lines carry no
+      // trace (the caller's own price is the provenance).
+      let priceTrace: unknown = null;
       if (unitPrice === null) {
-        const resolved = await resolveSalesPrice({
+        const resolved = await resolveSalesPriceTraced({
           customerId: input.customerId,
           itemId: line.itemId,
           qty: line.qty,
         });
         unitPrice = resolved.unitPrice;
+        priceTrace = resolved.trace;
         if (resolved.source === "MANUAL" || Number(unitPrice) === 0) {
           if (Number(item.basePrice ?? "0") === 0) {
             throw new OrderLineInvalidError(
@@ -140,6 +145,7 @@ export class QuotationService {
         netAmount: net,
         taxAmount: "0.0000", // quotations carry no tax snapshot — resolution happens at order/invoice
         note: line.note,
+        priceTrace,
       });
     }
     const totalNetS = totalNet.toDecimalPlaces(4, Decimal.ROUND_HALF_UP).toFixed(4);

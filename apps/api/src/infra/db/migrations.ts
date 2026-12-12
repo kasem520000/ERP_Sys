@@ -1302,6 +1302,15 @@ export const MIGRATIONS: readonly string[] = [
   // catalog 465 UNCHANGED (ZERO table delta; data-only on the already
   // mirrored chart_of_accounts_template).
   "0207_rebate_purposes",
+  // PHASE-060 (W-180 — T-07, dated 2026-12-12): the price-resolution
+  // trace columns (D-08's own letter — the ADDITIVE-ONLY law, the 0204
+  // scheduling-columns precedent): quotation_lines.price_trace +
+  // sales_order_lines.price_trace jsonb NULL — the resolution breadcrumb
+  // frozen into the quote/order document at creation (the precedence
+  // never silently changes a posted invoice). The chain 207 -> 208;
+  // catalog 465 UNCHANGED (two ADDITIVE columns, never new tables);
+  // the Drizzle mirror gains the two columns.
+  "0208_price_trace",
 ];
 
 /**

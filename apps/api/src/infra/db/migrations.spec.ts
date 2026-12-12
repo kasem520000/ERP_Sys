@@ -766,7 +766,11 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // existing tenants map once fail-closed; the disclosed SEVENTH
     // slot — this wave's own delta against the plan's six). The
     // catalog 465 UNCHANGED; the chain 206 -> 207.]
-    expect(files.at(-1)?.tag).toBe("0207_rebate_purposes");
+    // PHASE-060 (W-180 — T-07, dated 2026-12-12): 0208 the price-trace
+    // columns (the ADDITIVE price_trace jsonb on quotation_lines +
+    // sales_order_lines — D-08's breadcrumb frozen into the document;
+    // the catalog 465 UNCHANGED). The chain 207 -> 208.
+    expect(files.at(-1)?.tag).toBe("0208_price_trace");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {

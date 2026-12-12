@@ -10967,3 +10967,46 @@ export interface TargetVsActualWireRow {
   naReason: string | null;
   drillRoute: string | null;
 }
+
+// -- PHASE-060 (W-180 — T-07, D-08): the contract price agreements + the
+// resolution engine's probe (the wire rows the /pricing/agreements console
+// renders; the trace is the engine's full breadcrumb).
+
+export interface PriceAgreementWireRow {
+  id: string;
+  createdAt: string;
+  updatedAt: string;
+  createdBy: string | null;
+  agreementNo: string;
+  partnerId: string | null;
+  customerTierId: string | null;
+  itemId: string;
+  salesChannelId: string | null;
+  unitPrice: string;
+  currencyCode: string;
+  validFrom: string;
+  validTo: string | null;
+  minQty: string;
+  maxQty: string | null;
+  priority: number;
+  status: "DRAFT" | "ACTIVE" | "EXPIRED" | "CANCELLED";
+  note: string | null;
+  noteAr: string | null;
+}
+
+/** One breadcrumb step (D-08: each layer's candidate + the rejection). */
+export interface PriceResolutionTraceStep {
+  layer: "AGREEMENT" | "CHANNEL_PRICE" | "CUSTOMER_LIST" | "TIER_LIST" | "BASE_PRICE";
+  outcome: "WIN" | "SKIP";
+  unitPrice: string | null;
+  reason: string;
+}
+
+/** The resolve probe's result (D-08's full ladder). */
+export interface ResolvedPriceWireRow {
+  unitPrice: string;
+  source: string;
+  priceListId: string | null;
+  agreementId: string | null;
+  trace: readonly PriceResolutionTraceStep[];
+}

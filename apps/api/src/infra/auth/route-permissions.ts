@@ -5746,6 +5746,42 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/sales/rebate-settlements",
     permission: "sales.rebates",
   },
+  // PHASE-060 (W-180 — T-07, dated 2026-12-12): the contract price
+  // agreements bind the 0206-seeded pricing.agreements key
+  // (keys-seed-first honored: the seed landed at W-174).
+  // ROUTE_PERMISSIONS 1,655 → 1,661 (the SIX routes: the agreements'
+  // list/create/resolve/get/activate/cancel — the static resolve
+  // segment before :id).
+  {
+    method: "GET",
+    path: "/api/v1/pricing/agreements",
+    permission: "pricing.agreements",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/pricing/agreements",
+    permission: "pricing.agreements",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/pricing/agreements/resolve",
+    permission: "pricing.agreements",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/pricing/agreements/:id",
+    permission: "pricing.agreements",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/pricing/agreements/:id/activate",
+    permission: "pricing.agreements",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/pricing/agreements/:id/cancel",
+    permission: "pricing.agreements",
+  },
   {
     method: "GET",
     path: "/api/v1/crm/tasks",

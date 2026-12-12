@@ -476,3 +476,29 @@ export class RebateSettlementInvalidError extends DomainError {
     super("REBATE_SETTLEMENT_INVALID", message, details);
   }
 }
+
+// -- PHASE-060 (W-180 — T-07): the price agreements (S-06/S-18; D-08) --------
+
+/** Unknown or foreign price-agreement row (A7: no existence disclosure). */
+export class PriceAgreementNotFoundError extends DomainError {
+  constructor(id: string) {
+    super("PRICE_AGREEMENT_NOT_FOUND", `price agreement ${id} does not exist in this tenant`);
+  }
+}
+/** Agreement-level input validation (the no shape, the customer-axis XOR
+ * — the named partner OR the tier family — the window order, the qty
+ * bounds [min, max], the price floor, the priority floor, the item/tier
+ * existence) — the 422 class. */
+export class PriceAgreementInvalidError extends DomainError {
+  constructor(message: string, details?: Readonly<Record<string, unknown>>) {
+    super("PRICE_AGREEMENT_INVALID", message, details);
+  }
+}
+/** The agreement's lifecycle law: only DRAFT activates; EXPIRED/CANCELLED
+ * are immutable history (the priced fields FROZEN — corrections
+ * supersede with a new row, never a rewrite). */
+export class PriceAgreementStateError extends DomainError {
+  constructor(message: string, details?: Readonly<Record<string, unknown>>) {
+    super("PRICE_AGREEMENT_STATE", message, details);
+  }
+}

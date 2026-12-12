@@ -37,7 +37,9 @@ export type NavGroupId =
   | "partners"
   | "settings"
   | "hr"
-  | "governance";
+  | "governance"
+  // PHASE-060 (W-180 — T-07, D-01): the pricing shell — the sixteenth group.
+  | "pricing";
 
 export type ArchetypeId =
   | "dashboard"
@@ -81,6 +83,7 @@ export const NAV_GROUP_IDS: readonly NavGroupId[] = [
   "settings",
   "hr",
   "governance",
+  "pricing",
 ];
 
 export function isArchetypeId(value: string): value is ArchetypeId {
@@ -181,6 +184,11 @@ export const NAV_GROUPS: readonly NavGroup[] = [
   { id: "partners", label: { ar: "الجهات", en: "Partners" }, icon: "users" },
   { id: "settings", label: { ar: "الإعدادات", en: "Settings" }, icon: "settings" },
   { id: "hr", label: { ar: "الموظفون والرواتب", en: "HR & Payroll" }, icon: "users-round" },
+  // PHASE-060 (W-180 — T-07, D-01): THE SIXTEENTH GROUP — the pricing
+  // shell (the contract price agreements + the formula rules + the channel
+  // registry; the W-180 delivery carries the agreements item, the rules +
+  // channels items land with their waves W-181/W-182).
+  { id: "pricing", label: { ar: "التسعير", en: "Pricing" }, icon: "scale" },
 ];
 
 /**
@@ -481,6 +489,24 @@ export const NAV_ITEMS: readonly NavItem[] = [
     branchScoped: false,
     archetype: "dashboard",
     order: 90,
+  },
+  // PHASE-060 (W-180 — T-07, D-08): the contract price agreements
+  // console — the register + THE RESOLUTION PRECEDENCE ENGINE's probe
+  // (the full trace preview: agreement > channel price > the BR-003
+  // chain). The `crm.depth` feature key + the 0206-seeded
+  // `pricing.agreements` permission key gate it. NAV_ITEMS 183 → 184;
+  // the group count 15 (the pricing shell's FIRST item).
+  {
+    id: "pricing.agreements",
+    parentGroup: "pricing",
+    label: { ar: "اتفاقيات الأسعار", en: "Price agreements" },
+    icon: "receipt-text",
+    route: "/pricing/agreements",
+    featureKey: "crm.depth",
+    permission: "pricing.agreements",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 10,
   },
   // settings group — the PHASE-003/004 admin surfaces (real routes today)
   {

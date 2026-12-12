@@ -1449,6 +1449,13 @@
       "when": 1797025200000,
       "tag": "0207_rebate_purposes",
       "breakpoints": true
+    },
+    {
+      "idx": 208,
+      "version": "7",
+      "when": 1797028800000,
+      "tag": "0208_price_trace",
+      "breakpoints": true
     }
   ],
   "version": "7"

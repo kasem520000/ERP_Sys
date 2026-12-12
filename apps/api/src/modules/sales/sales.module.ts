@@ -24,6 +24,7 @@ import { JobCardPosting } from "./job-cards/application/posting/job-card-posting
 import { TerritoryService } from "./application/territory-service";
 import { TargetService } from "./application/target-service";
 import { RebateService } from "./application/rebate-service";
+import { PriceAgreementService } from "./application/price-agreement-service";
 import { SalesController, PartnerCreditCheckController } from "./presentation/sales.controller";
 import { JobCardsController } from "./presentation/job-cards.controller";
 import { CommerceController } from "./presentation/commerce.controller";
@@ -33,6 +34,7 @@ import { AgencyPortalController } from "./presentation/agency-portal.controller"
 import { TerritoriesController } from "./presentation/territories.controller";
 import { TargetsController } from "./presentation/targets.controller";
 import { RebatesController } from "./presentation/rebates.controller";
+import { PriceAgreementsController } from "./presentation/price-agreements.controller";
 import { registerWarrantyExpiryJob } from "./infrastructure/warranty-expiry.job";
 import { registerDunningSweepJob } from "./infrastructure/dunning-sweep.job";
 import { registerRebateAccrualCloseJob } from "./infrastructure/rebate-accrual.job";
@@ -92,6 +94,10 @@ import { getBoss } from "../../infra/jobs/boss";
     // sales.rebates key; the crm.depth gate) — the append-only agreement
     // register, the G-75 period close, and the credit-note settlement.
     RebatesController,
+    // PHASE-060 (W-180 — T-07): the contract price agreements (the
+    // 0206-seeded pricing.agreements key; the crm.depth gate) — the
+    // register + THE RESOLUTION PRECEDENCE ENGINE's probe (D-08).
+    PriceAgreementsController,
   ],
   providers: [
     QuotationService,
@@ -131,6 +137,10 @@ import { getBoss } from "../../infra/jobs/boss";
     // settlement through the EXISTING CreditNoteService plane (never a
     // second posting path).
     RebateService,
+    // PHASE-060 (W-180 — T-07): the contract price-agreement register —
+    // D-08's ladder rides the pricing seam (resolveSalesPriceTraced),
+    // never a second resolution implementation.
+    PriceAgreementService,
   ],
   exports: [
     QuotationService,

@@ -3478,6 +3478,10 @@ export const quotationLines = pgTable(
     netAmount: numeric("net_amount", { precision: 19, scale: 4 }).notNull(),
     taxAmount: numeric("tax_amount", { precision: 19, scale: 4 }).notNull().default("0"),
     note: text("note"),
+    // PHASE-060 (W-180 — 0208, D-08): the price-resolution trace
+    // breadcrumb frozen into the quote at creation (each layer's
+    // candidate + the rejection reason; posted documents immutable).
+    priceTrace: jsonb("price_trace"),
   },
   (table) => [
     uniqueIndex("uq_quotation_lines_id_tenant").on(table.id, table.tenantId),
@@ -3569,6 +3573,10 @@ export const salesOrderLines = pgTable(
     atpStatus: text("atp_status"),
     atpSuggestedDate: date("atp_suggested_date"),
     note: text("note"),
+    // PHASE-060 (W-180 — 0208, D-08): the price-resolution trace
+    // breadcrumb frozen into the order at creation (each layer's
+    // candidate + the rejection reason; posted documents immutable).
+    priceTrace: jsonb("price_trace"),
   },
   (table) => [
     uniqueIndex("uq_sales_order_lines_id_tenant").on(table.id, table.tenantId),

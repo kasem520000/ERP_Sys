@@ -179,6 +179,9 @@ export async function insertQuotation(input: {
     netAmount: string;
     taxAmount: string;
     note: string | null;
+    /** PHASE-060 (W-180 — 0208, D-08): the resolution breadcrumb frozen
+     * into the quote line at creation (null for explicitly-priced lines). */
+    priceTrace?: unknown;
   }[];
 }): Promise<QuotationRow> {
   const tx = tenantTx();
@@ -197,10 +200,14 @@ export async function insertQuotation(input: {
     await tx.execute(sql`
       INSERT INTO quotation_lines (id, tenant_id, quotation_id, line_no, item_id, description,
                                    description_ar, qty, unit_price, discount_amount, tax_code_id,
-                                   net_amount, tax_amount, note)
+                                   net_amount, tax_amount, note, price_trace)
       VALUES (${generateUuidV7()}, erp.current_tenant_id(), ${id}, ${lineNo}, ${line.itemId},
               ${line.description}, ${line.descriptionAr}, ${line.qty}, ${line.unitPrice},
-              ${line.discountAmount}, ${line.taxCodeId}, ${line.netAmount}, ${line.taxAmount}, ${line.note})
+              ${line.discountAmount}, ${line.taxCodeId}, ${line.netAmount}, ${line.taxAmount},
+              ${line.note},
+              ${line.priceTrace === undefined || line.priceTrace === null
+                ? null
+                : JSON.stringify(line.priceTrace)}::jsonb)
     `);
   }
   return findQuotationById(id) as Promise<QuotationRow>;
@@ -239,13 +246,16 @@ export interface QuotationLineRow {
   taxCodeId: string | null;
   netAmount: string;
   taxAmount: string;
+  /** PHASE-060 (W-180 — 0208, D-08): the resolution breadcrumb. */
+  priceTrace: unknown;
 }
 
 export async function listQuotationLines(quotationId: string): Promise<QuotationLineRow[]> {
   const rows = await tenantTx().execute(sql`
     SELECT id, line_no AS "lineNo", item_id AS "itemId", description, description_ar AS "descriptionAr",
            qty::text AS qty, unit_price::text AS "unitPrice", discount_amount::text AS "discountAmount",
-           tax_code_id AS "taxCodeId", net_amount::text AS "netAmount", tax_amount::text AS "taxAmount"
+           tax_code_id AS "taxCodeId", net_amount::text AS "netAmount", tax_amount::text AS "taxAmount",
+           price_trace AS "priceTrace"
     FROM quotation_lines WHERE quotation_id = ${quotationId} ORDER BY line_no
   `);
   return rows.rows as unknown as QuotationLineRow[];
@@ -357,6 +367,9 @@ export async function insertSalesOrder(input: {
     netAmount: string;
     taxAmount: string;
     note: string | null;
+    /** PHASE-060 (W-180 — 0208, D-08): the resolution breadcrumb frozen
+     * into the order line at creation (null for explicitly-priced lines). */
+    priceTrace?: unknown;
   }[];
 }): Promise<SalesOrderRow> {
   const tx = tenantTx();
@@ -378,10 +391,14 @@ export async function insertSalesOrder(input: {
     await tx.execute(sql`
       INSERT INTO sales_order_lines (id, tenant_id, order_id, line_no, item_id, description,
                                      description_ar, qty, unit_price, discount_amount, tax_code_id,
-                                     net_amount, tax_amount, note)
+                                     net_amount, tax_amount, note, price_trace)
       VALUES (${generateUuidV7()}, erp.current_tenant_id(), ${id}, ${lineNo}, ${line.itemId},
               ${line.description}, ${line.descriptionAr}, ${line.qty}, ${line.unitPrice},
-              ${line.discountAmount}, ${line.taxCodeId}, ${line.netAmount}, ${line.taxAmount}, ${line.note})
+              ${line.discountAmount}, ${line.taxCodeId}, ${line.netAmount}, ${line.taxAmount},
+              ${line.note},
+              ${line.priceTrace === undefined || line.priceTrace === null
+                ? null
+                : JSON.stringify(line.priceTrace)}::jsonb)
     `);
   }
   return findSalesOrderById(id) as Promise<SalesOrderRow>;
@@ -452,6 +469,8 @@ export interface SalesOrderLineRow {
   promisedDate: string | null;
   atpStatus: string | null;
   atpSuggestedDate: string | null;
+  /** PHASE-060 (W-180 — 0208, D-08): the resolution breadcrumb. */
+  priceTrace: unknown;
 }
 
 export async function listSalesOrderLines(orderId: string): Promise<SalesOrderLineRow[]> {
@@ -461,7 +480,7 @@ export async function listSalesOrderLines(orderId: string): Promise<SalesOrderLi
            tax_code_id AS "taxCodeId", net_amount::text AS "netAmount", tax_amount::text AS "taxAmount",
            reservation_id AS "reservationId",
            promised_date::text AS "promisedDate", atp_status AS "atpStatus",
-           atp_suggested_date::text AS "atpSuggestedDate"
+           atp_suggested_date::text AS "atpSuggestedDate", price_trace AS "priceTrace"
     FROM sales_order_lines WHERE order_id = ${orderId} ORDER BY line_no
   `);
   return rows.rows as unknown as SalesOrderLineRow[];

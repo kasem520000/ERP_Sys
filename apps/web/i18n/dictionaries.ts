@@ -3825,6 +3825,44 @@ export interface Dictionary {
   salesTerritoryCreatedNotice: string;
   salesTerritoryOverlapHint: string;
 
+  // PHASE-060 (W-180 — T-07): the pricing agreements console (D-08's register
+  // + the resolution engine's probe — NAV_ITEMS 183 → 184, the group #16).
+  pricingAgreementTitle: string;
+  pricingAgreementCreate: string;
+  pricingAgreementCreateTitle: string;
+  pricingAgreementCreateSubmit: string;
+  pricingAgreementNoLabel: string;
+  pricingAgreementPartnerLabel: string;
+  pricingAgreementTierLabel: string;
+  pricingAgreementItemLabel: string;
+  pricingAgreementChannelNone: string;
+  pricingAgreementPriceLabel: string;
+  pricingAgreementFromLabel: string;
+  pricingAgreementToLabel: string;
+  pricingAgreementMinQtyLabel: string;
+  pricingAgreementMaxQtyLabel: string;
+  pricingAgreementPriorityLabel: string;
+  pricingAgreementEmpty: string;
+  pricingAgreementActive: string;
+  pricingAgreementDraft: string;
+  pricingAgreementCancelled: string;
+  pricingAgreementActivate: string;
+  pricingAgreementCancel: string;
+  pricingAgreementActivatedNotice: string;
+  pricingAgreementCancelledNotice: string;
+  pricingAgreementCreatedNotice: string;
+  pricingAgreementResolveTitle: string;
+  pricingAgreementResolveRun: string;
+  pricingAgreementResolveQtyLabel: string;
+  pricingAgreementResolveDateLabel: string;
+  pricingAgreementTraceTitle: string;
+  pricingAgreementTraceLayer: string;
+  pricingAgreementTraceWin: string;
+  pricingAgreementTraceSkip: string;
+  pricingAgreementResolvedPrice: string;
+  pricingAgreementAxisHint: string;
+  pricingNavSection: string;
+
   // GL project filter (the T44 projectId query param)
   accountingGlProjectFilter: string;
   accountingGlAllProjects: string;
@@ -14392,6 +14430,43 @@ const ar: Dictionary = {
   salesTerritoryCreatedNotice: "تم إنشاء المنطقة",
   salesTerritoryOverlapHint: "لا يجوز تداخل نوافذ الإسناد لنفس العميل أو المندوب على المنطقة — استخدم نافذة منفصلة أو أغلق النافذة الحالية أولاً",
 
+  // PHASE-060 (W-180 — T-07): the pricing agreements console.
+  pricingAgreementTitle: "اتفاقيات الأسعار",
+  pricingAgreementCreate: "اتفاقية جديدة",
+  pricingAgreementCreateTitle: "إنشاء اتفاقية سعر",
+  pricingAgreementCreateSubmit: "إنشاء",
+  pricingAgreementNoLabel: "رقم الاتفاقية",
+  pricingAgreementPartnerLabel: "العميل (شريك محدد)",
+  pricingAgreementTierLabel: "شريحة العملاء",
+  pricingAgreementItemLabel: "الصنف",
+  pricingAgreementChannelNone: "كل القنوات",
+  pricingAgreementPriceLabel: "سعر الوحدة",
+  pricingAgreementFromLabel: "من تاريخ",
+  pricingAgreementToLabel: "إلى تاريخ (اختياري)",
+  pricingAgreementMinQtyLabel: "أقل كمية",
+  pricingAgreementMaxQtyLabel: "أقصى كمية (اختياري)",
+  pricingAgreementPriorityLabel: "الأولوية",
+  pricingAgreementEmpty: "لا توجد اتفاقيات أسعار بعد",
+  pricingAgreementActive: "نشطة",
+  pricingAgreementDraft: "مسودة",
+  pricingAgreementCancelled: "ملغاة",
+  pricingAgreementActivate: "تنشيط",
+  pricingAgreementCancel: "إلغاء",
+  pricingAgreementActivatedNotice: "تم تنشيط الاتفاقية",
+  pricingAgreementCancelledNotice: "تم إلغاء الاتفاقية",
+  pricingAgreementCreatedNotice: "تم إنشاء الاتفاقية",
+  pricingAgreementResolveTitle: "تجربة محرك التسعير",
+  pricingAgreementResolveRun: "احسب السعر",
+  pricingAgreementResolveQtyLabel: "الكمية",
+  pricingAgreementResolveDateLabel: "التاريخ",
+  pricingAgreementTraceTitle: "سلم الأسبقية (سجل التتبع)",
+  pricingAgreementTraceLayer: "الطبقة",
+  pricingAgreementTraceWin: "الفائز",
+  pricingAgreementTraceSkip: "تخطي",
+  pricingAgreementResolvedPrice: "السعر الناتج",
+  pricingAgreementAxisHint: "محور العميل: الشريك المحدد أو الشريحة — أحدهما فقط",
+  pricingNavSection: "التسعير",
+
   // GL project filter (the T44 projectId query param)
   accountingGlProjectFilter: "مشروع",
   accountingGlAllProjects: "كل المشاريع",
@@ -24892,6 +24967,43 @@ const en: Dictionary = {
   salesTerritoryAssignedNotice: "Assigned",
   salesTerritoryCreatedNotice: "Territory created",
   salesTerritoryOverlapHint: "A partner's or rep's windows must not overlap on the same territory — use a disjoint window or close the current one first",
+
+  // PHASE-060 (W-180 — T-07): the pricing agreements console.
+  pricingAgreementTitle: "Price agreements",
+  pricingAgreementCreate: "New agreement",
+  pricingAgreementCreateTitle: "Create price agreement",
+  pricingAgreementCreateSubmit: "Create",
+  pricingAgreementNoLabel: "Agreement no",
+  pricingAgreementPartnerLabel: "Customer (named partner)",
+  pricingAgreementTierLabel: "Customer tier",
+  pricingAgreementItemLabel: "Item",
+  pricingAgreementChannelNone: "All channels",
+  pricingAgreementPriceLabel: "Unit price",
+  pricingAgreementFromLabel: "Valid from",
+  pricingAgreementToLabel: "Valid to (optional)",
+  pricingAgreementMinQtyLabel: "Min qty",
+  pricingAgreementMaxQtyLabel: "Max qty (optional)",
+  pricingAgreementPriorityLabel: "Priority",
+  pricingAgreementEmpty: "No price agreements yet",
+  pricingAgreementActive: "Active",
+  pricingAgreementDraft: "Draft",
+  pricingAgreementCancelled: "Cancelled",
+  pricingAgreementActivate: "Activate",
+  pricingAgreementCancel: "Cancel",
+  pricingAgreementActivatedNotice: "Agreement activated",
+  pricingAgreementCancelledNotice: "Agreement cancelled",
+  pricingAgreementCreatedNotice: "Agreement created",
+  pricingAgreementResolveTitle: "Try the pricing engine",
+  pricingAgreementResolveRun: "Resolve price",
+  pricingAgreementResolveQtyLabel: "Qty",
+  pricingAgreementResolveDateLabel: "Date",
+  pricingAgreementTraceTitle: "Precedence ladder (resolution trace)",
+  pricingAgreementTraceLayer: "Layer",
+  pricingAgreementTraceWin: "Winner",
+  pricingAgreementTraceSkip: "Skip",
+  pricingAgreementResolvedPrice: "Resolved price",
+  pricingAgreementAxisHint: "Customer axis: the named partner or the tier — exactly one",
+  pricingNavSection: "Pricing",
 
   // GL project filter (the T44 projectId query param)
   accountingGlProjectFilter: "Project",
