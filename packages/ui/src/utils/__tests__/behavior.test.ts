@@ -155,9 +155,13 @@ describe("navigation resolution (NAVIGATION_MODEL §2 — server-only)", () => {
     // PHASE-058 W-147 (D-21): the governance & compliance group
     // (الحوكمة والامتثال) inserted after analytics — the FOURTEENTH
     // group.
+    // PHASE-060 (W-182 — T-09, dated 2026-12-12): the pin extended in the
+    // SAME increment — the crm group (W-176) + the pricing group (W-180)
+    // were never pinned here (the waves ran no ui battery); 16 groups now.
     expect(resolved.groups.map((g) => g.id)).toEqual([
       "home",
       "sales",
+      "crm",
       "purchasing",
       "inventory",
       "manufacturing",
@@ -170,6 +174,7 @@ describe("navigation resolution (NAVIGATION_MODEL §2 — server-only)", () => {
       "partners",
       "settings",
       "hr",
+      "pricing",
     ]);
     const order = NAV_GROUPS.map((g) => g.id);
     const indices = resolved.groups.map((g) => order.indexOf(g.id));
@@ -241,7 +246,7 @@ describe("navigation resolution (NAVIGATION_MODEL §2 — server-only)", () => {
     expect(resolved.shortcuts["g h"]?.id).toBe("home.dashboard");
   });
 
-  it("a fully-entitled future registry renders all 14 groups in binding order (structural proof)", () => {
+  it("a fully-entitled future registry renders all 16 groups in binding order (structural proof)", () => {
     const synthetic: NavItem[] = [...NAV_ITEMS];
     for (const group of NAV_GROUPS) {
       if (group.id === "home" || group.id === "settings") continue;
@@ -261,7 +266,10 @@ describe("navigation resolution (NAVIGATION_MODEL §2 — server-only)", () => {
       featureKeys: new Set(["platform.registration", ...allKeys]),
       permissions: allPerms,
     });
-    expect(resolved.groups).toHaveLength(14);
+    // PHASE-060 (W-182 — T-09, dated 2026-12-12): the pin extended in the
+    // SAME increment — the crm group (W-176) + the pricing group (W-180)
+    // were never pinned here (the waves ran no ui battery); 16 groups now.
+    expect(resolved.groups).toHaveLength(16);
     expect(resolved.groups.map((g) => g.id)).toEqual(NAV_GROUPS.map((g) => g.id));
   });
 });

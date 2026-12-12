@@ -1311,6 +1311,17 @@ export const MIGRATIONS: readonly string[] = [
   // catalog 465 UNCHANGED (two ADDITIVE columns, never new tables);
   // the Drizzle mirror gains the two columns.
   "0208_price_trace",
+  // PHASE-060 (W-182 — T-09, dated 2026-12-12): the sales-channel axis
+  // (D-10's own law — NEW documents bind the 0203 §3 registry by id;
+  // the legacy sales_invoices.channel text column rides verbatim, the
+  // historical documents immutable): sales_invoices.sales_channel_id
+  // uuid NULL + the registry FK (ON DELETE RESTRICT) + the (tenant,
+  // channel) probe index + THE SEED — the two standing free-text values
+  // STANDARD/POS mapped to registry rows for every tenant idempotently
+  // (the seed's own note records the mapping). The chain 208 -> 209;
+  // catalog 465 UNCHANGED (ONE ADDITIVE column, never a new table);
+  // the Drizzle mirror gains the column.
+  "0209_sales_channel_axis",
 ];
 
 /**

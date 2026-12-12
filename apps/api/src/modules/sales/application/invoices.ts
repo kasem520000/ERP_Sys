@@ -27,6 +27,7 @@ import {
   DeliveryNoteNotFoundError,
   EmptyDocumentError,
   InvoiceLineInvalidError,
+  SalesChannelInvalidError,
   SalesDocumentStateError,
   SalesInvoiceNotFoundError,
 } from "../domain/sales-errors";
@@ -231,6 +232,11 @@ export class SalesInvoiceService {
      * STANDARD otherwise (the ZATCA document types). BR-060 fail-closed
      * applies at post/print for KSA-VAT tenants. */
     classification?: InvoiceClassification;
+    /** PHASE-060 (W-182 — T-09, 0209, D-10): the governed registry binding
+     * for NEW documents — existence + active validated at the top of
+     * create (the 422 mirrors); null keeps the legacy `channel` text axis
+     * verbatim (the migration-off-free-text law). */
+    salesChannelId?: string | null;
     note: string | null;
     noteAr: string | null;
     actorId: string | null;
@@ -262,6 +268,23 @@ export class SalesInvoiceService {
       claimRef,
       required: (await store.readSetting<boolean>("sales.claim_ref_required_for_insured")) ?? true,
     });
+    // PHASE-060 (W-182 — T-09, D-10): THE REGISTRY BINDING (the
+    // migration-off-free-text law's NEW-document arm) — a provided
+    // salesChannelId must exist and be ACTIVE in the governed registry;
+    // null keeps the legacy `channel` text axis (the historical documents'
+    // immutability rides the standing column).
+    if (input.salesChannelId !== undefined && input.salesChannelId !== null) {
+      const { findChannelById } = await import("../infrastructure/sales-channels.store");
+      const ch = await findChannelById(input.salesChannelId);
+      if (ch === undefined) {
+        throw new SalesChannelInvalidError(
+          `salesChannelId ${input.salesChannelId} does not exist in this tenant — bind the governed registry (D-10)`,
+        );
+      }
+      if (!ch.isActive) {
+        throw new SalesChannelInvalidError(`sales channel ${ch.code} is inactive — bind an active registry row (D-10)`);
+      }
+    }
     if (input.currencyCode !== base && (input.exchangeRate === null || Number(input.exchangeRate) <= 0)) {
       throw new InvoiceLineInvalidError(
         `invoice in ${input.currencyCode} requires a positive exchange rate (base ${base})`,
@@ -537,6 +560,10 @@ export class SalesInvoiceService {
       serviceOrderId: input.serviceOrderId ?? null,
       projectId: input.projectId ?? null,
       claimRef,
+      // PHASE-060 (W-182 — T-09, D-10): the registry binding (validated at
+      // the top of create); null keeps the legacy text axis (the
+      // historical shape rides the standing column).
+      salesChannelId: input.salesChannelId ?? null,
       // PHASE-037: classification captured at create (POS → SIMPLIFIED;
       // explicit input wins, validated against the two-value vocabulary).
       classification: this.resolveClassification(input),

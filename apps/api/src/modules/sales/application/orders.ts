@@ -262,6 +262,12 @@ export class SalesOrderService {
      * trigger arm). */
     incotermCode?: string | null;
     tradeDirection?: "IMPORT" | "EXPORT" | null;
+    /** PHASE-060 (W-182 — T-09, 0209, D-10): the TRANSIENT resolution
+     * axis — the channel-price layer feeds from it (the traced ladder
+     * probes the governed registry); the evidence lands in the frozen
+     * line trace, NO column on orders (the order binds nothing — the
+     * invoice is the one place the axis binds a row). */
+    salesChannelId?: string | null;
     note: string | null;
     noteAr: string | null;
     actorId: string | null;
@@ -311,6 +317,9 @@ export class SalesOrderService {
           customerId: input.customerId,
           itemId: line.itemId,
           qty: line.qty,
+          // PHASE-060 (W-182 — T-09): the channel-price layer's axis (the
+          // transient feed; null = the un-scoped ladder).
+          salesChannelId: input.salesChannelId ?? null,
         });
         unitPrice = resolved.unitPrice;
         priceTrace = resolved.trace;

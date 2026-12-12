@@ -21,10 +21,10 @@ section lands with its writer, never before).
 | **W-179** | **The volume rebates — §2 below** | **The append-only agreements + the G-75 period close + the credit-note settlement.** |
 | **W-180** | **The contract price agreements — §3 below** | **The resolution precedence engine (agreement > channel price > the BR-003 chain) + the trace breadcrumb.** |
 | **W-181** | **The formula rules — §4 below** | **The `price_list_rules` register + the FORMULA level in the ladder (D-09) + the preview-parity law.** |
+| **W-182** | **The sales-channel registry — §5 below** | **The governed registry (D-10) + the invoice axis binding + the channel feed through the resolution engine + the /pricing/channels console.** |
 
-The remaining sections land with their waves: the channels registry
-(W-182), the delivery scheduling (W-183),
-the drop-ship chain with G-76 (W-184), the forecasting with INV-043
+The remaining sections land with their waves: the delivery scheduling
+(W-183), the drop-ship chain with G-76 (W-184), the forecasting with INV-043
 (W-185), the customer portal (W-186), and the credit scoring
 (W-187).
 
@@ -268,3 +268,43 @@ in the golden suite). The rules console rides the W-188
 remaining-screens wave (the master plan's own ledger); the probe
 console at `/pricing/agreements` already renders the FORMULA trace
 step through the shared vocabulary.
+
+## 5. The sales-channel registry (W-182 — D-10)
+
+### 5.1 The register model
+
+- **`sales_channels`** — the governed registry (replaces the free-text
+  axis): `code` UNIQUE per tenant (immutable — the registry key),
+  name/nameAr, the optional per-channel price-list link (the
+  channel-price axis D-08's level 2 reads), the active flag. The
+  0203 CHECK floors (code 1..64, name 1..200) mirror as the 422s.
+- **THE SEED MAPPING (D-10)**: migration 0209 maps the standing
+  `sales_invoices.channel` free-text values to registry rows where an
+  obvious mapping exists — **STANDARD → "Standard sales"** and
+  **POS → "POS terminal"** per tenant (idempotent; the mapping note
+  recorded in the rows themselves).
+
+### 5.2 THE MIGRATION-OFF-FREE-TEXT LAW (D-10's own letter)
+
+- **Historical documents keep their text verbatim**: the legacy
+  `sales_invoices.channel` text column (STANDARD/POS) rides untouched
+  — the posted documents are immutable.
+- **NEW documents bind the registry by id**: `sales_invoices
+  .sales_channel_id` (the 0209 additive column) — the invoice create
+  API accepts the registry id; an unknown id or an inactive row
+  refuses with the typed error pointing at the registry
+  (`SALES_CHANNEL_INVALID`); there is NO free-text input path.
+- **The channel feed through the resolution engine**: the quotation
+  and sales-order create inputs accept the transient `salesChannelId`
+  — the channel-price layer (§3.2's level 2) resolves at QUOTE/ORDER
+  time and the trace freezes the evidence into the priced line (the
+  channel rides the document trace, never a new column on quotes/
+  orders — the additive-only law).
+
+### 5.3 The operations
+
+`GET/POST /api/v1/sales/channels` + `GET/PATCH /api/v1/sales/channels/:id`
++ `POST .../activate|deactivate` on the 0206-seeded `sales.channels`
+key, feature-gated `crm.depth`; the console at `/{locale}/pricing/channels`
+(the pricing shell's third item). The code is immutable after creation;
+the no-op lifecycle flips refuse explicitly.

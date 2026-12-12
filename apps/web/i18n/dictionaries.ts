@@ -3863,6 +3863,29 @@ export interface Dictionary {
   pricingAgreementAxisHint: string;
   pricingNavSection: string;
 
+  // PHASE-060 (W-182 — T-09): the sales-channel registry console (D-10 —
+  // NAV_ITEMS 184 → 185).
+  salesChannelTitle: string;
+  salesChannelCreate: string;
+  salesChannelCreateTitle: string;
+  salesChannelCreateSubmit: string;
+  salesChannelCodeLabel: string;
+  salesChannelNameLabel: string;
+  salesChannelNameArLabel: string;
+  salesChannelPriceListLabel: string;
+  salesChannelNoPriceList: string;
+  salesChannelActive: string;
+  salesChannelInactive: string;
+  salesChannelActivate: string;
+  salesChannelDeactivate: string;
+  salesChannelActivatedNotice: string;
+  salesChannelDeactivatedNotice: string;
+  salesChannelCreatedNotice: string;
+  salesChannelUpdatedNotice: string;
+  salesChannelUpdate: string;
+  salesChannelUpdateTitle: string;
+  salesChannelEmpty: string;
+
   // GL project filter (the T44 projectId query param)
   accountingGlProjectFilter: string;
   accountingGlAllProjects: string;
@@ -14467,6 +14490,29 @@ const ar: Dictionary = {
   pricingAgreementAxisHint: "محور العميل: الشريك المحدد أو الشريحة — أحدهما فقط",
   pricingNavSection: "التسعير",
 
+  // PHASE-060 (W-182 — T-09): the sales-channel registry console (D-10 —
+  // NAV_ITEMS 184 → 185).
+  salesChannelTitle: "قنوات البيع",
+  salesChannelCreate: "قناة جديدة",
+  salesChannelCreateTitle: "إنشاء قناة بيع",
+  salesChannelCreateSubmit: "إنشاء",
+  salesChannelCodeLabel: "رمز القناة",
+  salesChannelNameLabel: "الاسم",
+  salesChannelNameArLabel: "الاسم بالعربية",
+  salesChannelPriceListLabel: "قائمة الأسعار المرتبطة",
+  salesChannelNoPriceList: "بدون قائمة",
+  salesChannelActive: "نشطة",
+  salesChannelInactive: "متوقفة",
+  salesChannelActivate: "تنشيط",
+  salesChannelDeactivate: "إيقاف",
+  salesChannelActivatedNotice: "تم تنشيط القناة",
+  salesChannelDeactivatedNotice: "تم إيقاف القناة",
+  salesChannelCreatedNotice: "تم إنشاء القناة",
+  salesChannelUpdatedNotice: "تم تحديث القناة",
+  salesChannelUpdate: "تحديث",
+  salesChannelUpdateTitle: "تحديث قناة البيع",
+  salesChannelEmpty: "لا توجد قنوات بعد",
+
   // GL project filter (the T44 projectId query param)
   accountingGlProjectFilter: "مشروع",
   accountingGlAllProjects: "كل المشاريع",
@@ -25004,6 +25050,29 @@ const en: Dictionary = {
   pricingAgreementResolvedPrice: "Resolved price",
   pricingAgreementAxisHint: "Customer axis: the named partner or the tier — exactly one",
   pricingNavSection: "Pricing",
+
+  // PHASE-060 (W-182 — T-09): the sales-channel registry console (D-10 —
+  // NAV_ITEMS 184 → 185).
+  salesChannelTitle: "Sales channels",
+  salesChannelCreate: "New channel",
+  salesChannelCreateTitle: "Create sales channel",
+  salesChannelCreateSubmit: "Create",
+  salesChannelCodeLabel: "Channel code",
+  salesChannelNameLabel: "Name",
+  salesChannelNameArLabel: "Arabic name",
+  salesChannelPriceListLabel: "Linked price list",
+  salesChannelNoPriceList: "No price list",
+  salesChannelActive: "Active",
+  salesChannelInactive: "Inactive",
+  salesChannelActivate: "Activate",
+  salesChannelDeactivate: "Deactivate",
+  salesChannelActivatedNotice: "Channel activated",
+  salesChannelDeactivatedNotice: "Channel deactivated",
+  salesChannelCreatedNotice: "Channel created",
+  salesChannelUpdatedNotice: "Channel updated",
+  salesChannelUpdate: "Update",
+  salesChannelUpdateTitle: "Update sales channel",
+  salesChannelEmpty: "No sales channels yet",
 
   // GL project filter (the T44 projectId query param)
   accountingGlProjectFilter: "Project",

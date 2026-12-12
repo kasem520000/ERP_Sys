@@ -1,0 +1,85 @@
+
+> @erp/api@0.1.0 test:db /home/z/ERP_Sys/apps/api
+> vitest run --config vitest.db.config.ts src/__db__/sales/sales-channels.db.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... ok
+creating subdirectories ... 
+ok
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-12 04:04:59.952 UTC [31614] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-12 04:04:59.953 UTC [31614] LOG:  listening on IPv6 address "::1", port 37803
+2026-12-12 04:04:59.953 UTC [31614] LOG:  listening on IPv4 address "127.0.0.1", port 37803
+2026-12-12 04:04:59.953 UTC [31614] LOG:  listening on Unix socket "/tmp/.s.PGSQL.37803"
+
+2026-12-12 04:04:59.954 UTC [31617] LOG:  database system was shut down at 2026-12-12 04:04:59 UTC
+
+2026-12-12 04:04:59.956 UTC [31614] LOG:  database system is ready to accept connections
+
+ ✓ src/__db__/sales/sales-channels.db.spec.ts (5 tests) 459ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  04:04:59
+   Duration  8.65s (transform 1.34s, setup 0ms, collect 2.48s, tests 459ms, environment 0ms, prepare 50ms)
+
+2026-12-12 04:05:07.728 UTC [31614] LOG:  received fast shutdown request
+2026-12-12 04:05:07.728 UTC [31614] LOG:  aborting any active transactions
+2026-12-12 04:05:07.728 UTC [31697] FATAL:  terminating connection due to administrator command
+2026-12-12 04:05:07.728 UTC [31696] FATAL:  terminating connection due to administrator command
+2026-12-12 04:05:07.730 UTC [31614] LOG:  background worker "logical replication launcher" (PID 31620) exited with exit code 1
+
+2026-12-12 04:05:07.732 UTC [31695] FATAL:  terminating connection due to administrator command
+
+2026-12-12 04:05:07.735 UTC [31615] LOG:  shutting down
+2026-12-12 04:05:07.735 UTC [31615] LOG:  checkpoint starting: shutdown immediate
+
+(node:31673) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:31673) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-12-12 04:05:07.774 UTC [31615] LOG:  checkpoint complete: wrote 3982 buffers (24.3%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.026 s, sync=0.013 s, total=0.039 s; sync files=3751, longest=0.001 s, average=0.001 s; distance=37308 kB, estimate=37308 kB; lsn=0/394DAD8, redo lsn=0/394DAD8
+
+2026-12-12 04:05:07.783 UTC [31614] LOG:  database system is shut down
+
+VITEST_EXIT=0

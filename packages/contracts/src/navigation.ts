@@ -186,8 +186,9 @@ export const NAV_GROUPS: readonly NavGroup[] = [
   { id: "hr", label: { ar: "الموظفون والرواتب", en: "HR & Payroll" }, icon: "users-round" },
   // PHASE-060 (W-180 — T-07, D-01): THE SIXTEENTH GROUP — the pricing
   // shell (the contract price agreements + the formula rules + the channel
-  // registry; the W-180 delivery carries the agreements item, the rules +
-  // channels items land with their waves W-181/W-182).
+  // registry; the W-180 delivery carries the agreements item, the W-182
+  // delivery carries the channels item — the W-188 wave carries the
+  // remaining rules console only).
   { id: "pricing", label: { ar: "التسعير", en: "Pricing" }, icon: "scale" },
 ];
 
@@ -507,6 +508,23 @@ export const NAV_ITEMS: readonly NavItem[] = [
     branchScoped: false,
     archetype: "list-search",
     order: 10,
+  },
+  // PHASE-060 (W-182 — T-09, D-01/D-10): the governed sales-channel
+  // registry console — the pricing shell's THIRD item (the W-188 wave
+  // carries the remaining rules console). The `crm.depth` feature key +
+  // the 0206-seeded `sales.channels` permission key gate it.
+  // NAV_ITEMS 184 → 185.
+  {
+    id: "pricing.channels",
+    parentGroup: "pricing",
+    label: { ar: "قنوات البيع", en: "Sales channels" },
+    icon: "store",
+    route: "/pricing/channels",
+    featureKey: "crm.depth",
+    permission: "sales.channels",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 20,
   },
   // settings group — the PHASE-003/004 admin surfaces (real routes today)
   {

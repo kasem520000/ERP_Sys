@@ -73,6 +73,10 @@ const createQuoteSchema = z.object({
   validUntil: DATE.nullable().optional(),
   currencyCode: z.string().length(3),
   exchangeRate: RATE,
+  /** PHASE-060 (W-182 — T-09, 0209, D-10): the transient resolution
+   * axis — feeds the traced ladder's channel-price layer; the evidence
+   * lands in the frozen line trace, no column on the quote. */
+  salesChannelId: UUID.nullable().optional(),
   note: z.string().min(1).max(500).nullable().optional(),
   noteAr: z.string().min(1).max(500).nullable().optional(),
   lines: z.array(quoteLineSchema).min(1).max(200),
@@ -114,6 +118,10 @@ const createOrderSchema = z.object({
     .nullable()
     .optional(),
   tradeDirection: z.enum(["IMPORT", "EXPORT"]).nullable().optional(),
+  /** PHASE-060 (W-182 — T-09, 0209, D-10): the transient resolution
+   * axis — feeds the traced ladder's channel-price layer; the evidence
+   * lands in the frozen line trace, no column on the order. */
+  salesChannelId: UUID.nullable().optional(),
   lines: z.array(orderLineSchema).min(1).max(200),
 });
 
@@ -178,6 +186,11 @@ const createInvoiceSchema = z.object({
    * ADR-0006). Older clients ignore both — absent = self-pay. */
   insured: z.boolean().optional(),
   claimRef: z.string().min(1).max(64).nullable().optional(),
+  /** PHASE-060 (W-182 — T-09, 0209, D-10): the governed registry binding
+   * for NEW documents (the 0203 §3 sales_channels row the invoice binds
+   * by id — existence + active validated at the service; absent/null
+   * keeps the legacy `channel` text axis, older clients unaffected). */
+  salesChannelId: UUID.nullable().optional(),
   note: z.string().min(1).max(500).nullable().optional(),
   noteAr: z.string().min(1).max(500).nullable().optional(),
   lines: z.array(invoiceLineSchema).min(1).max(200),

@@ -770,7 +770,12 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // columns (the ADDITIVE price_trace jsonb on quotation_lines +
     // sales_order_lines — D-08's breadcrumb frozen into the document;
     // the catalog 465 UNCHANGED). The chain 207 -> 208.
-    expect(files.at(-1)?.tag).toBe("0208_price_trace");
+    // PHASE-060 (W-182 — T-09, dated 2026-12-12): 0209 the sales-channel
+    // axis (D-10's own law — the ADDITIVE sales_invoices.sales_channel_id
+    // uuid binding NEW documents to the 0203 §3 registry, the legacy
+    // channel text column verbatim + the STANDARD/POS per-tenant seed;
+    // the catalog 465 UNCHANGED). The chain 208 -> 209.
+    expect(files.at(-1)?.tag).toBe("0209_sales_channel_axis");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {

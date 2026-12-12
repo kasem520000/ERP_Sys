@@ -3716,6 +3716,11 @@ export const salesInvoices = pgTable(
     // tender split that shapes the G-02 debit (cash → till, card →
     // CARD_RECEIVABLE).
     channel: text("channel").notNull().default("STANDARD"),
+    // PHASE-060 (W-182 — T-09, 0209, D-10): the governed registry binding
+    // for NEW documents (the axis the channel-price layer reads); the
+    // legacy `channel` text column rides verbatim (historical documents
+    // immutable — the migration-off-free-text law).
+    salesChannelId: uuid("sales_channel_id"),
     posTerminalId: uuid("pos_terminal_id"),
     orderType: text("order_type"),
     // PHASE-017 (migration 0025): job-card provenance + per-vehicle history.

@@ -26,6 +26,7 @@ import { TargetService } from "./application/target-service";
 import { RebateService } from "./application/rebate-service";
 import { PriceAgreementService } from "./application/price-agreement-service";
 import { PriceRuleService } from "./application/price-rule-service";
+import { SalesChannelsService } from "./application/sales-channels-service";
 import { SalesController, PartnerCreditCheckController } from "./presentation/sales.controller";
 import { JobCardsController } from "./presentation/job-cards.controller";
 import { CommerceController } from "./presentation/commerce.controller";
@@ -37,6 +38,7 @@ import { TargetsController } from "./presentation/targets.controller";
 import { RebatesController } from "./presentation/rebates.controller";
 import { PriceAgreementsController } from "./presentation/price-agreements.controller";
 import { PriceRulesController } from "./presentation/price-rules.controller";
+import { SalesChannelsController } from "./presentation/sales-channels.controller";
 import { registerWarrantyExpiryJob } from "./infrastructure/warranty-expiry.job";
 import { registerDunningSweepJob } from "./infrastructure/dunning-sweep.job";
 import { registerRebateAccrualCloseJob } from "./infrastructure/rebate-accrual.job";
@@ -105,6 +107,11 @@ import { getBoss } from "../../infra/jobs/boss";
     // register + the preview-parity route (the same derivation the
     // engine freezes into the document).
     PriceRulesController,
+    // PHASE-060 (W-182 — T-09): the governed sales-channel registry (the
+    // 0206-seeded sales.channels key; the crm.depth gate) — D-10's
+    // register surface: the axis NEW documents bind by id (the legacy
+    // channel text rides verbatim on the historical documents).
+    SalesChannelsController,
   ],
   providers: [
     QuotationService,
@@ -152,6 +159,10 @@ import { getBoss } from "../../infra/jobs/boss";
     // evaluation rides the SAME pure evaluator (evaluatePriceRule) the
     // engine's FORMULA level runs (the preview-parity law).
     PriceRuleService,
+    // PHASE-060 (W-182 — T-09): the governed sales-channel registry
+    // service — D-10's CRUD (the code-immutable law, the no-op flip
+    // refusals) + the price-list link the channel-price layer reads.
+    SalesChannelsService,
   ],
   exports: [
     QuotationService,

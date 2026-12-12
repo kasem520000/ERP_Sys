@@ -54,13 +54,13 @@ describe("PHASE-057 W-127 — the BI & analytics boards' navigation rows (NAV_IT
     expect(order.indexOf("analytics")).toBe(order.indexOf("reports") + 1);
     expect(order.indexOf("analytics")).toBe(order.indexOf("governance") - 1);
     // PHASE-060 W-176: +crm (15 groups — inserted after sales; analytics keeps its after-reports/before-governance adjacency)
-    expect(NAV_GROUPS.length).toBe(16); // PHASE-060 (W-180 — T-07, dated 2026-12-12): +pricing (16 groups — the pricing shell, D-01's own letter);
+    expect(NAV_GROUPS.length).toBe(16); // PHASE-060 (W-180 — T-07, dated 2026-12-12): +pricing (16 groups — the pricing shell, D-01's own letter); PHASE-060 (W-182 — T-09): +pricing.channels (NAV_ITEMS 184 → 185) — the GROUP count unchanged
   });
 
   it("NAV_ITEMS 151 → 156 — the five analytics rows are the wave's exact count (the shares register stays a crumbs-only board; the standing registry grows at the 058 web plane — 170; PHASE-059 W-159 extends the standing count 170 → 171 — the platform jobs-console row; PHASE-059 W-161 extends the standing count 171 → 172 — the platform sandboxes-console row; PHASE-059 W-162 extends the standing count 172 → 173 — the platform status-ops console row; PHASE-059 W-163 extends the standing count 173 → 175 — the support workspace + KB authoring rows; PHASE-059 W-164 extends the standing count 175 → 176 — the tenant plane's system-health row; PHASE-059 W-167 extends the standing count 176 → 178 — the platform finops-console + cold-archival rows; PHASE-059 W-168 extends the standing count 178 → 179 — the tenant session-plane IP-allowlist settings row; PHASE-060 W-176 extends the standing count 179 → 180 — the CRM group's opportunity-pipeline row (the FIFTEENTH group, inserted after sales — the crm.depth flag + the 0206-seeded crm.opportunities key; the LEAD board untouched); PHASE-060 W-177 extends the standing count 180 → 181 — the CRM group's campaigns-console row (the crm.depth flag + the 0206-seeded crm.campaigns key — the register + the attribution members + the memo costs + the ROI read); PHASE-060 W-178 extends the standing count 181 → 183 — the sales group's territories-console + targets-console rows (the crm.depth flag + the 0206-seeded sales.territories + sales.targets keys))", () => {
     expect(NAV_ITEMS.filter((item) => item.parentGroup === "analytics")).toHaveLength(5);
     // PHASE-060 W-176: +crm.opportunities (180); W-177: +crm.campaigns (181); W-178: +sales.territories +sales.targets (183)
-    expect(NAV_ITEMS).toHaveLength(184); // PHASE-060 (W-180 — T-07, dated 2026-12-12): 183 → 184 (+1 pricing.agreements — the pricing shell's first row; the group #16);
+    expect(NAV_ITEMS).toHaveLength(185); // PHASE-060 (W-182 — T-09, dated 2026-12-12): 184 → 185 (+1 pricing.channels — the pricing shell's third row); // PHASE-060 (W-180 — T-07, dated 2026-12-12): 183 → 184 (+1 pricing.agreements — the pricing shell's first row; the group #16);
   });
 
   for (const row of ROWS) {

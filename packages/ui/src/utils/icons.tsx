@@ -124,6 +124,10 @@ import {
   UserCog,
   Siren,
   Activity,
+  // PHASE-060 (W-182 — T-09) nav icon (one-line registry review entry):
+  // the sales-channel storefront — non-directional (a shopfront concept,
+  // not a movement toward start/end; never mirrors).
+  Store,
 } from "lucide-react";
 
 import { cn } from "./cn";
@@ -303,6 +307,10 @@ export const ICON_REGISTRY = {
   "scroll": Scroll,
   "user-cog": UserCog,
   "siren": Siren,
+  // PHASE-060 (W-182 — T-09) nav icon (one-line registry review entry):
+  // the governed sales-channel registry's storefront glyph — non-directional
+  // (a shopfront concept, never mirrors; tested AR+EN like every nav icon).
+  "store": Store,
 } as const;
 
 export type IconName = keyof typeof ICON_REGISTRY;

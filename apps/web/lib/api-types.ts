@@ -11012,3 +11012,20 @@ export interface ResolvedPriceWireRow {
   agreementId: string | null;
   trace: readonly PriceResolutionTraceStep[];
 }
+
+// -- PHASE-060 (W-182 — T-09, D-10): the governed sales-channel registry
+// (the wire rows the /pricing/channels console renders).
+
+export interface SalesChannelWireRow {
+  id: string;
+  createdAt: string;
+  updatedAt: string;
+  createdBy: string | null;
+  code: string;
+  name: string;
+  nameAr: string | null;
+  priceListId: string | null;
+  isActive: boolean;
+  note: string | null;
+  noteAr: string | null;
+}

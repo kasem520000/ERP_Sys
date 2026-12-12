@@ -528,3 +528,30 @@ export class PriceRuleStateError extends DomainError {
     super("PRICE_RULE_STATE", message, details);
   }
 }
+
+// -- PHASE-060 (W-182 — T-09): the governed sales channels (S-11; D-10) --
+
+/** Unknown or foreign sales-channel row (A7: no existence disclosure). */
+export class SalesChannelNotFoundError extends DomainError {
+  constructor(id: string) {
+    super("SALES_CHANNEL_NOT_FOUND", `sales channel ${id} does not exist in this tenant`);
+  }
+}
+/** Channel-level input validation (the 0203 CHECK floors' service mirrors:
+ * the code shape 1..64 URL-safe, the name shape 1..200, the duplicate
+ * code per tenant — the registry key is UNIQUE, the price-list link
+ * existence, the inactive-channel binding refusal for NEW documents) —
+ * the 422 class. */
+export class SalesChannelInvalidError extends DomainError {
+  constructor(message: string, details?: Readonly<Record<string, unknown>>) {
+    super("SALES_CHANNEL_INVALID", message, details);
+  }
+}
+/** The registry's lifecycle flag law: the no-op flips refuse (activating
+ * an ACTIVE channel, deactivating an inactive one — the explicit state,
+ * never an idempotent silence). */
+export class SalesChannelStateError extends DomainError {
+  constructor(message: string, details?: Readonly<Record<string, unknown>>) {
+    super("SALES_CHANNEL_STATE", message, details);
+  }
+}

@@ -5822,6 +5822,44 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/pricing/rules/:id/deactivate",
     permission: "pricing.rules",
   },
+  // PHASE-060 (W-182 — T-09, dated 2026-12-12): the governed sales-channel
+  // registry binds the 0206-seeded sales.channels key (keys-seed-first
+  // honored: the seed landed at W-174). ROUTE_PERMISSIONS 1,669 → 1,675
+  // (the SIX routes: the channels' list/create/get/update/activate/
+  // deactivate). THE HONEST RECOUNT: the standing array measured 1,669
+  // before this wave — the W-180/W-181 ledger notes under-counted it by
+  // one (1,661 → 1,668 was in truth 1,662 → 1,669); the count is
+  // corrected at this ledger from the measured number.
+  {
+    method: "GET",
+    path: "/api/v1/sales/channels",
+    permission: "sales.channels",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/sales/channels",
+    permission: "sales.channels",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/sales/channels/:id",
+    permission: "sales.channels",
+  },
+  {
+    method: "PATCH",
+    path: "/api/v1/sales/channels/:id",
+    permission: "sales.channels",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/sales/channels/:id/activate",
+    permission: "sales.channels",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/sales/channels/:id/deactivate",
+    permission: "sales.channels",
+  },
   {
     method: "GET",
     path: "/api/v1/crm/tasks",

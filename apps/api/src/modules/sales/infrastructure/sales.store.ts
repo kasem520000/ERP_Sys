@@ -790,6 +790,11 @@ export interface SalesInvoiceRow {
   posTableId: string | null;
   offlineReceiptNo: string | null;
   tenders: PosTender[] | null;
+  // PHASE-060 (W-182 — T-09, 0209, D-10): the governed registry binding
+  // for NEW documents (the 0209 sales_channel_id column); the legacy
+  // `channel` text above rides verbatim — the historical documents'
+  // immutability (the migration-off-free-text law).
+  salesChannelId: string | null;
   // PHASE-017 (0025): the job-card provenance pair — which workshop card
   // produced this invoice, and for which vehicle (per-vehicle history).
   jobCardId: string | null;
@@ -836,6 +841,7 @@ const INVOICE_COLUMNS = sql`id, branch_id AS "branchId", customer_id AS "custome
   approved_by AS "approvedBy", posted_journal_id AS "postedJournalId",
   posted_cogs_journal_id AS "postedCogsJournalId",
   channel, pos_terminal_id AS "posTerminalId", order_type AS "orderType",
+  sales_channel_id AS "salesChannelId",
   pos_table_id AS "posTableId", offline_receipt_no AS "offlineReceiptNo", tenders,
   job_card_id AS "jobCardId", vehicle_id AS "vehicleId",
   contract_id AS "contractId", service_order_id AS "serviceOrderId", project_id AS "projectId",
@@ -872,6 +878,11 @@ export async function insertSalesInvoice(input: {
   creditCheck: Record<string, unknown> | null;
   /** PHASE-016 POS channel context (T5; 0024 columns). */
   channel?: "STANDARD" | "POS";
+  /** PHASE-060 (W-182 — T-09, 0209, D-10): the governed registry binding
+   * for NEW documents — existence + active validated at the application
+   * layer (the 0209 FK guarantees the shape); the legacy `channel` text
+   * column rides verbatim (the migration-off-free-text law). */
+  salesChannelId?: string | null;
   posTerminalId?: string | null;
   orderType?: string | null;
   posTableId?: string | null;
@@ -922,7 +933,7 @@ export async function insertSalesInvoice(input: {
                                 due_date, currency_code, exchange_rate, order_id, delivery_id,
                                 warehouse_id, cash_account_id, total_net, total_tax, total_gross,
                                 tax_summary, credit_check, note, note_ar, created_by,
-                                channel, pos_terminal_id, order_type, pos_table_id,
+                                channel, sales_channel_id, pos_terminal_id, order_type, pos_table_id,
                                 offline_receipt_no, tenders, job_card_id, vehicle_id,
                                 contract_id, service_order_id, project_id, claim_ref,
                                 classification)
@@ -932,7 +943,7 @@ export async function insertSalesInvoice(input: {
             ${input.totalNet}, ${input.totalTax}, ${input.totalGross},
             ${JSON.stringify(input.taxSummary)}::jsonb, ${JSON.stringify(input.creditCheck)}::jsonb,
             ${input.note}, ${input.noteAr}, ${input.actorId},
-            ${input.channel ?? "STANDARD"}, ${input.posTerminalId ?? null}, ${input.orderType ?? null},
+            ${input.channel ?? "STANDARD"}, ${input.salesChannelId ?? null}, ${input.posTerminalId ?? null}, ${input.orderType ?? null},
             ${input.posTableId ?? null}, ${input.offlineReceiptNo ?? null},
             ${input.tenders === undefined || input.tenders === null ? null : JSON.stringify(input.tenders)}::jsonb,
             ${input.jobCardId ?? null}, ${input.vehicleId ?? null},

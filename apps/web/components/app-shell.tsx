@@ -443,6 +443,11 @@ const FALLBACK_CRUMBS: Record<string, { group?: keyof Dictionary; label: keyof D
   // pricing.agreements, contracts NAV_ITEMS 183 → 184, drives the
   // sidebar + ⌘K; this fallback covers nav-fetch failure only).
   "pricing/agreements": { group: "pricingNavSection", label: "pricingAgreementTitle" },
+  // PHASE-060 (W-182 — T-09, D-01/D-10): the governed sales-channel
+  // registry console (the registry row pricing.channels, NAV_ITEMS
+  // 184 → 185, drives the sidebar + ⌘K; this fallback covers
+  // nav-fetch failure only).
+  "pricing/channels": { group: "pricingNavSection", label: "salesChannelTitle" },
 };
 
 /**
