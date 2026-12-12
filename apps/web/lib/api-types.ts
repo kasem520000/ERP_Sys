@@ -10782,3 +10782,57 @@ export interface SystemHealthPayload {
   incidents: HealthIncidentRow[];
   quotas: HealthQuotaArm | null;
 }
+
+// ─── PHASE-060 (W-176 — T-03): the opportunity pipeline wire rows ───
+
+/** The pipeline stage row (the 0201 register — the store's StageRow). */
+export interface PipelineStageWireRow {
+  id: string;
+  createdAt: string;
+  updatedAt: string;
+  createdBy: string | null;
+  name: string;
+  nameAr: string | null;
+  position: number;
+  kind: "OPEN" | "WON" | "LOST";
+  probabilityDefault: number;
+  isActive: boolean;
+  note: string | null;
+  noteAr: string | null;
+}
+
+/** The opportunity row (the store's OpportunityRow — the stage join
+ * carries the closed-set derivation on every read). */
+export interface OpportunityWireRow {
+  id: string;
+  createdAt: string;
+  updatedAt: string;
+  createdBy: string | null;
+  title: string;
+  titleAr: string | null;
+  stageId: string;
+  partnerId: string | null;
+  ownerUserId: string | null;
+  sourceLeadId: string | null;
+  value: string;
+  currencyCode: string;
+  probabilityOverride: number | null;
+  expectedCloseDate: string | null;
+  closedAt: string | null;
+  lostReason: string | null;
+  note: string | null;
+  noteAr: string | null;
+  stageKind: "OPEN" | "WON" | "LOST";
+  stageName: string | null;
+  stageProbability: number | null;
+}
+
+/** The weighted pipeline row (INV-043's shared derivation — the board
+ * header renders these verbatim, never a client-side recomputation). */
+export interface WeightedPipelineWireRow {
+  stageId: string;
+  stageName: string | null;
+  opportunityCount: number;
+  totalValue: string;
+  weightedValue: string;
+}

@@ -25,6 +25,7 @@ export interface Bilingual {
 export type NavGroupId =
   | "home"
   | "sales"
+  | "crm"
   | "purchasing"
   | "inventory"
   | "manufacturing"
@@ -138,6 +139,16 @@ export interface ResolvedNavigation {
 export const NAV_GROUPS: readonly NavGroup[] = [
   { id: "home", label: { ar: "الرئيسية", en: "Home" }, icon: "home" },
   { id: "sales", label: { ar: "المبيعات", en: "Sales" }, icon: "receipt" },
+  // PHASE-060 (W-176 — T-03, D-01): the FIFTEENTH group — the CRM depth
+  // family (the opportunity pipeline board + the campaigns at their wave).
+  // Inserted after sales — the producer→consumer adjacency the 058
+  // governance insertion pinned: the opportunities feed the sales orders
+  // (the source-lead + partner links), the pipeline is the sales office's
+  // own intake plane. The crm.depth feature key + the 0206-seeded
+  // crm.* permission keys gate every item; the LEAD board at
+  // /crm/pipeline stays where it always was (the industry template's L9
+  // groups + the crumbs fallback — audit §21 untouched).
+  { id: "crm", label: { ar: "إدارة العملاء", en: "CRM" }, icon: "user-plus" },
   { id: "purchasing", label: { ar: "المشتريات", en: "Purchasing" }, icon: "truck" },
   { id: "inventory", label: { ar: "المخزون", en: "Inventory" }, icon: "boxes" },
   {
@@ -325,6 +336,25 @@ export const NAV_ITEMS: readonly NavItem[] = [
     branchScoped: false,
     archetype: "list-search",
     order: 50,
+  },
+  // PHASE-060 (W-176 — T-03, D-01): the opportunity pipeline board —
+  // the CRM group's FIRST item. The `crm.depth` feature key (0206-seeded,
+  // template-composable) + the `crm.opportunities` permission key
+  // (0206-seeded, matrix §3.36) gate it; the board's weighted header is
+  // INV-043's shared derivation. The LEAD board at /crm/pipeline is
+  // untouched (audit §21) — the two boards coexist (the leads feed the
+  // opportunities through the source-lead link).
+  {
+    id: "crm.opportunities",
+    parentGroup: "crm",
+    label: { ar: "فرص البيع", en: "Opportunity pipeline" },
+    icon: "route",
+    route: "/crm/opportunities",
+    featureKey: "crm.depth",
+    permission: "crm.opportunities",
+    branchScoped: false,
+    archetype: "dashboard",
+    order: 10,
   },
   // PHASE-027 (wave F): installment plans — the v2.0 registry row
   // `sales.installment-plans` (NAVIGATION_MODEL §1.1): featureKey the

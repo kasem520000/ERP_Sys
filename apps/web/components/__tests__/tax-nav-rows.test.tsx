@@ -89,7 +89,7 @@ describe("PHASE-054 W-79 — the tax & compliance boards' navigation rows (NAV_I
     const order = NAV_GROUPS.map((group) => group.id);
     expect(order.indexOf("tax")).toBe(order.indexOf("treasury") + 1);
     expect(order.indexOf("tax")).toBe(order.indexOf("reports") - 1);
-    expect(NAV_GROUPS.length).toBe(14); // PHASE-057 W-127: +analytics; PHASE-058 W-147: +governance (14 groups)
+    expect(NAV_GROUPS.length).toBe(15); // PHASE-057 W-127: +analytics; PHASE-058 W-147: +governance; PHASE-060 W-176: +crm (15 groups)
   });
 
   for (const row of ROWS) {

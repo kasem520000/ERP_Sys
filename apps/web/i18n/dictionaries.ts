@@ -3690,6 +3690,35 @@ export interface Dictionary {
   crmTimeTitle: string;
   crmServiceOrdersTitle: string;
   accountingProjectsTitle: string;
+  // -- PHASE-060 (W-176 — T-03): the opportunity pipeline board ------------
+  crmOppBoardTitle: string;
+  crmOppWeightedTotal: string;
+  crmOppWeighted: string;
+  crmOppStageProbability: string;
+  crmOppStageWon: string;
+  crmOppStageLost: string;
+  crmOppCreate: string;
+  crmOppCreateTitle: string;
+  crmOppCreateSubmit: string;
+  crmOppTitleLabel: string;
+  crmOppStageLabel: string;
+  crmOppPartnerLabel: string;
+  crmOppOwnerLabel: string;
+  crmOppValueLabel: string;
+  crmOppProbabilityLabel: string;
+  crmOppCloseDateLabel: string;
+  crmOppNoteLabel: string;
+  crmOppNoPartner: string;
+  crmOppNoOwner: string;
+  crmOppEditTitle: string;
+  crmOppEditSubmit: string;
+  crmOppLostTitle: string;
+  crmOppLostReasonLabel: string;
+  crmOppLostSubmit: string;
+  crmOppMovedNotice: string;
+  crmOppCreatedNotice: string;
+  crmOppUpdatedNotice: string;
+  crmOppDragHint: string;
 
   // GL project filter (the T44 projectId query param)
   accountingGlProjectFilter: string;
@@ -14123,6 +14152,35 @@ const ar: Dictionary = {
   crmTimeTitle: "سجل الوقت",
   crmServiceOrdersTitle: "أوامر الخدمة",
   accountingProjectsTitle: "المشاريع",
+  // -- PHASE-060 (W-176 — T-03): the opportunity pipeline board ------------
+  crmOppBoardTitle: "لوحة فرص البيع",
+  crmOppWeightedTotal: "القيمة المرجحة",
+  crmOppWeighted: "مرجّح",
+  crmOppStageProbability: "الاحتمالية الافتراضية",
+  crmOppStageWon: "مكسوبة",
+  crmOppStageLost: "مفقودة",
+  crmOppCreate: "فرصة جديدة",
+  crmOppCreateTitle: "إنشاء فرصة بيع",
+  crmOppCreateSubmit: "إنشاء",
+  crmOppTitleLabel: "العنوان",
+  crmOppStageLabel: "المرحلة",
+  crmOppPartnerLabel: "العميل",
+  crmOppOwnerLabel: "المسؤول",
+  crmOppValueLabel: "القيمة",
+  crmOppProbabilityLabel: "الاحتمالية %",
+  crmOppCloseDateLabel: "تاريخ الإغلاق المتوقع (YYYY-MM-DD)",
+  crmOppNoteLabel: "ملاحظة",
+  crmOppNoPartner: "بدون عميل",
+  crmOppNoOwner: "بدون مسؤول",
+  crmOppEditTitle: "تعديل الفرصة",
+  crmOppEditSubmit: "حفظ",
+  crmOppLostTitle: "سبب الخسارة",
+  crmOppLostReasonLabel: "السبب",
+  crmOppLostSubmit: "تأكيد الخسارة",
+  crmOppMovedNotice: "تم نقل الفرصة",
+  crmOppCreatedNotice: "تم إنشاء الفرصة",
+  crmOppUpdatedNotice: "تم تحديث الفرصة",
+  crmOppDragHint: "اسحب البطاقة بين المراحل لنقلها — الإسقاط على مرحلة مفقودة يطلب السبب",
 
   // GL project filter (the T44 projectId query param)
   accountingGlProjectFilter: "مشروع",
@@ -24490,6 +24548,35 @@ const en: Dictionary = {
   crmTimeTitle: "Time entries",
   crmServiceOrdersTitle: "Service orders",
   accountingProjectsTitle: "Projects",
+  // -- PHASE-060 (W-176 — T-03): the opportunity pipeline board ------------
+  crmOppBoardTitle: "Opportunity pipeline",
+  crmOppWeightedTotal: "Weighted value",
+  crmOppWeighted: "weighted",
+  crmOppStageProbability: "Default probability",
+  crmOppStageWon: "Won",
+  crmOppStageLost: "Lost",
+  crmOppCreate: "New opportunity",
+  crmOppCreateTitle: "Create opportunity",
+  crmOppCreateSubmit: "Create",
+  crmOppTitleLabel: "Title",
+  crmOppStageLabel: "Stage",
+  crmOppPartnerLabel: "Customer",
+  crmOppOwnerLabel: "Owner",
+  crmOppValueLabel: "Value",
+  crmOppProbabilityLabel: "Probability %",
+  crmOppCloseDateLabel: "Expected close date (YYYY-MM-DD)",
+  crmOppNoteLabel: "Note",
+  crmOppNoPartner: "No customer",
+  crmOppNoOwner: "No owner",
+  crmOppEditTitle: "Edit opportunity",
+  crmOppEditSubmit: "Save",
+  crmOppLostTitle: "Loss reason",
+  crmOppLostReasonLabel: "Reason",
+  crmOppLostSubmit: "Confirm loss",
+  crmOppMovedNotice: "Opportunity moved",
+  crmOppCreatedNotice: "Opportunity created",
+  crmOppUpdatedNotice: "Opportunity updated",
+  crmOppDragHint: "Drag a card between stages to move it — dropping on a Lost stage asks for the reason",
 
   // GL project filter (the T44 projectId query param)
   accountingGlProjectFilter: "Project",

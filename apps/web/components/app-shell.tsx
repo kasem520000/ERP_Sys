@@ -419,6 +419,12 @@ const FALLBACK_CRUMBS: Record<string, { group?: keyof Dictionary; label: keyof D
   "governance/dsr": { group: "navGovernanceSection", label: "navGovDsr" },
   "governance/consent": { group: "navGovernanceSection", label: "navGovConsent" },
   "governance/retention": { group: "navGovernanceSection", label: "navGovRetention" },
+  // -- PHASE-060 (W-176 — T-03, D-01): the opportunity pipeline board.
+  // The registry row crm.opportunities (contracts NAV_ITEMS, 179 → 180 —
+  // the FIFTEENTH group) drives the sidebar + ⌘K; this fallback covers
+  // nav-fetch failure (the support-sessions rule — crumbs only; the
+  // sidebar stays registry-driven).
+  "crm/opportunities": { group: "crmNavSection", label: "crmOppBoardTitle" },
 };
 
 /**
