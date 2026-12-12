@@ -28,9 +28,12 @@ import { ErrorNotice, SuccessNotice } from "./notices";
 
 type Axis = "PARTNER" | "TIER";
 
+// PHASE-060 (W-181 — T-08, D-09): the FORMULA layer joins the ladder's
+// vocabulary — the probe console renders it through the same record.
 const LAYER_LABELS: Record<PriceResolutionTraceStep["layer"], { ar: string; en: string }> = {
   AGREEMENT: { ar: "اتفاقية التعاقد", en: "Contract agreement" },
   CHANNEL_PRICE: { ar: "سعر القناة", en: "Channel price" },
+  FORMULA: { ar: "معادلة التسعير", en: "Price formula" },
   CUSTOMER_LIST: { ar: "قائمة العميل", en: "Customer list" },
   TIER_LIST: { ar: "قائمة الشريحة", en: "Tier list" },
   BASE_PRICE: { ar: "السعر الأساسي", en: "Base price" },

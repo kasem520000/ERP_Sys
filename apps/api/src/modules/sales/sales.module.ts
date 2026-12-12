@@ -25,6 +25,7 @@ import { TerritoryService } from "./application/territory-service";
 import { TargetService } from "./application/target-service";
 import { RebateService } from "./application/rebate-service";
 import { PriceAgreementService } from "./application/price-agreement-service";
+import { PriceRuleService } from "./application/price-rule-service";
 import { SalesController, PartnerCreditCheckController } from "./presentation/sales.controller";
 import { JobCardsController } from "./presentation/job-cards.controller";
 import { CommerceController } from "./presentation/commerce.controller";
@@ -35,6 +36,7 @@ import { TerritoriesController } from "./presentation/territories.controller";
 import { TargetsController } from "./presentation/targets.controller";
 import { RebatesController } from "./presentation/rebates.controller";
 import { PriceAgreementsController } from "./presentation/price-agreements.controller";
+import { PriceRulesController } from "./presentation/price-rules.controller";
 import { registerWarrantyExpiryJob } from "./infrastructure/warranty-expiry.job";
 import { registerDunningSweepJob } from "./infrastructure/dunning-sweep.job";
 import { registerRebateAccrualCloseJob } from "./infrastructure/rebate-accrual.job";
@@ -98,6 +100,11 @@ import { getBoss } from "../../infra/jobs/boss";
     // 0206-seeded pricing.agreements key; the crm.depth gate) — the
     // register + THE RESOLUTION PRECEDENCE ENGINE's probe (D-08).
     PriceAgreementsController,
+    // PHASE-060 (W-181 — T-08): the price-list formula rules (the
+    // 0206-seeded pricing.rules key; the crm.depth gate) — D-09's
+    // register + the preview-parity route (the same derivation the
+    // engine freezes into the document).
+    PriceRulesController,
   ],
   providers: [
     QuotationService,
@@ -141,6 +148,10 @@ import { getBoss } from "../../infra/jobs/boss";
     // D-08's ladder rides the pricing seam (resolveSalesPriceTraced),
     // never a second resolution implementation.
     PriceAgreementService,
+    // PHASE-060 (W-181 — T-08): the price-list formula register — D-09's
+    // evaluation rides the SAME pure evaluator (evaluatePriceRule) the
+    // engine's FORMULA level runs (the preview-parity law).
+    PriceRuleService,
   ],
   exports: [
     QuotationService,

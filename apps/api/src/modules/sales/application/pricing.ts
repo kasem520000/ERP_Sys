@@ -36,7 +36,11 @@ export type SalesPriceSource =
   | "MANUAL"
   // PHASE-060 (W-180 — T-07, D-08): the contract-agreement layer — the
   // precedence ladder's own top level (the trace's vocabulary).
-  | "PRICE_AGREEMENT";
+  | "PRICE_AGREEMENT"
+  // PHASE-060 (W-181 — T-08, D-09): the formula layer — the price_list_rules
+  // evaluated on the customer's current list (cost + margin/markup +
+  // rounding at read time).
+  | "PRICE_FORMULA";
 
 export interface ResolvedSalesPrice {
   readonly unitPrice: string;
@@ -136,6 +140,10 @@ export function salesLineNetAmount(qty: string, unitPrice: string, discountAmoun
 export type SalesPriceLayer =
   | "AGREEMENT"
   | "CHANNEL_PRICE"
+  // PHASE-060 (W-181 — T-08, D-08/D-09): the formula layer — D-08's own
+  // level (3): "the formula price list (the price_list_rules evaluated on
+  // the customer's current list)".
+  | "FORMULA"
   | "CUSTOMER_LIST"
   | "TIER_LIST"
   | "BASE_PRICE";
@@ -155,6 +163,45 @@ export interface ResolvedSalesPriceTraced extends ResolvedSalesPrice {
   readonly agreementId: string | null;
 }
 
+// -- PHASE-060 (W-181 — T-08, D-09): THE FORMULA EVALUATOR ------------------
+
+/** The rule's math shape (D-09) — the store's PriceRuleRow satisfies it
+ * structurally; the preview route + the engine + the golden suite share
+ * THIS derivation (the preview-parity law). */
+export interface PriceRuleMath {
+  readonly ruleKind: "COST_PLUS_MARGIN" | "FIXED_MARKUP";
+  readonly marginPercent: string | null;
+  readonly markupAmount: string | null;
+  readonly rounding: "NONE" | "UP" | "DOWN" | "NEAREST";
+  readonly roundingPrecision: number;
+}
+
+/**
+ * THE PURE FORMULA (D-09: «evaluation = the item's cost → + margin →
+ * rounding»): COST_PLUS_MARGIN = cost × (1 + margin/100); FIXED_MARKUP
+ * = cost + markup; then the tenant's rounding at 0..6dp — NONE keeps
+ * the ADR-0009 internal cost precision (6dp half-up — no additional
+ * tenant rounding), UP/DOWN/NEAREST round away/toward/half-up to the
+ * configured precision. Canonical decimal-string in/out; deterministic
+ * (the preview-parity law: the SAME function the engine freezes into
+ * the document, never a second implementation).
+ */
+export function evaluatePriceRule(rule: PriceRuleMath, cost: string): string {
+  const costDecimal = new Decimal(cost);
+  const raw =
+    rule.ruleKind === "COST_PLUS_MARGIN"
+      ? costDecimal.times(new Decimal(rule.marginPercent ?? "0").div(100).plus(1))
+      : costDecimal.plus(new Decimal(rule.markupAmount ?? "0"));
+  if (rule.rounding === "NONE") {
+    return raw.toDecimalPlaces(6, Decimal.ROUND_HALF_UP).toFixed(6);
+  }
+  const mode =
+    rule.rounding === "UP" ? Decimal.ROUND_UP : rule.rounding === "DOWN" ? Decimal.ROUND_DOWN : Decimal.ROUND_HALF_UP;
+  return raw
+    .toDecimalPlaces(rule.roundingPrecision, mode)
+    .toFixed(Math.max(0, Math.min(6, rule.roundingPrecision)));
+}
+
 /**
  * THE RESOLUTION PRECEDENCE ENGINE (D-08 — the phase doc §2 item 6):
  * for a (customer, item, date, channel, qty) probe:
@@ -168,11 +215,21 @@ export interface ResolvedSalesPriceTraced extends ResolvedSalesPrice {
  *   2. CHANNEL_PRICE — the probe channel's linked price list (the
  *      sales_channels registry's per-channel price axis, D-10), the
  *      list's tier rows resolving by qty.
- *   3. CUSTOMER_LIST → TIER_LIST → BASE_PRICE → MANUAL — the EXISTING
+ *   3. FORMULA (W-181 — D-09) — the price_list_rules evaluated on the
+ *      CUSTOMER'S CURRENT list: the first ACTIVE rule matching the
+ *      item's scope in the evaluation order (position ASC, the
+ *      item-over-category-over-list specificity tie, the oldest row),
+ *      the qty-weighted moving-average cost (the inventory api barrel's
+ *      standardItemCost — Σ(qty×avg_cost)÷Σqty at 6dp, read AT
+ *      evaluation time) → COST_PLUS_MARGIN (×(1+margin/100)) or
+ *      FIXED_MARKUP (+markup) → the tenant's rounding (NONE = the
+ *      6dp internal precision | UP | DOWN | NEAREST at 0..6dp). No
+ *      list, no matching rule, or no positive on-hand cost → the honest
+ *      SKIP. The rule NEVER writes the price-list rows (D-09: the
+ *      price_lists table stays the frozen register).
+ *   4. CUSTOMER_LIST → TIER_LIST → BASE_PRICE → MANUAL — the EXISTING
  *      BR-003 chain verbatim (resolveSalesPrice — the shared
- *      derivation, never a second implementation; the FORMULA layer's
- *      evaluation on the customer's list lands with its writer wave
- *      W-181, disclosed).
+ *      derivation, never a second implementation).
  *
  * Every layer's candidate + rejection lands in the trace (the
  * breadcrumb D-08 freezes into the quote/order line — 0208's
@@ -301,7 +358,60 @@ export async function resolveSalesPriceTraced(input: {
     });
   }
 
-  // Levels 3+ (the existing BR-003 chain, verbatim — the shared derivation):
+  // Level 3 (W-181 — D-09): THE FORMULA PRICE LIST — the price_list_rules
+  // evaluated on the customer's CURRENT list. No list / no matching rule /
+  // no positive on-hand cost → the honest SKIP to the chain below.
+  const currentList = customer.priceListId;
+  if (currentList !== null) {
+    const { findFirstMatchingRule } = await import("../infrastructure/price-rule.store");
+    const probeItem = await itemsStore.findItemById(input.itemId);
+    if (probeItem === undefined) {
+      throw new OrderLineInvalidError(`item ${input.itemId} does not exist in this tenant`);
+    }
+    const rule = await findFirstMatchingRule(currentList, input.itemId, probeItem.categoryId);
+    if (rule !== undefined) {
+      const { standardItemCost } = await import("../../inventory/api/inventory");
+      const cost = await standardItemCost(input.itemId);
+      if (cost !== undefined && Number(cost) > 0) {
+        const derived = evaluatePriceRule(rule, cost);
+        trace.push({
+          layer: "FORMULA",
+          outcome: "WIN",
+          unitPrice: derived,
+          reason: `rule ${rule.id} (${rule.ruleKind === "COST_PLUS_MARGIN" ? `+${rule.marginPercent}% margin` : `+${rule.markupAmount} markup`}, rounding ${rule.rounding} ${rule.roundingPrecision}) on list ${currentList}'s scope evaluated at the moving-average cost ${cost}`,
+        });
+        return {
+          unitPrice: derived,
+          source: "PRICE_FORMULA",
+          priceListId: currentList,
+          agreementId: null,
+          trace,
+        };
+      }
+      trace.push({
+        layer: "FORMULA",
+        outcome: "SKIP",
+        unitPrice: null,
+        reason: `list ${currentList}'s rule ${rule.id} carries no positive on-hand cost basis (the qty-weighted moving average) — no fabricated cost`,
+      });
+    } else {
+      trace.push({
+        layer: "FORMULA",
+        outcome: "SKIP",
+        unitPrice: null,
+        reason: `the customer's current list ${currentList} carries no active rule matching the item's scope`,
+      });
+    }
+  } else {
+    trace.push({
+      layer: "FORMULA",
+      outcome: "SKIP",
+      unitPrice: null,
+      reason: "the customer carries no current price list",
+    });
+  }
+
+  // Levels 4+ (the existing BR-003 chain, verbatim — the shared derivation):
   // CUSTOMER_LIST → TIER_LIST → BASE_PRICE → MANUAL. The tail resolves
   // through resolveSalesPrice and the trace mirrors its outcome.
   const tail = await resolveSalesPrice({

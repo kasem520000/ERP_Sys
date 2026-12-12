@@ -502,3 +502,29 @@ export class PriceAgreementStateError extends DomainError {
     super("PRICE_AGREEMENT_STATE", message, details);
   }
 }
+
+// -- PHASE-060 (W-181 — T-08): the price-list formula rules (S-07; D-09) ----
+
+/** Unknown or foreign price-rule row (A7: no existence disclosure). */
+export class PriceRuleNotFoundError extends DomainError {
+  constructor(id: string) {
+    super("PRICE_RULE_NOT_FOUND", `price rule ${id} does not exist in this tenant`);
+  }
+}
+/** Rule-level input validation (the 0203 CHECK floors' service mirrors:
+ * the kind shape — COST_PLUS requires the margin, FIXED_MARKUP the markup;
+ * the rounding vocabulary; the precision floor 0..6; the position floor;
+ * the list/item/category existence) — the 422 class. */
+export class PriceRuleInvalidError extends DomainError {
+  constructor(message: string, details?: Readonly<Record<string, unknown>>) {
+    super("PRICE_RULE_INVALID", message, details);
+  }
+}
+/** The rule's lifecycle flag law: the no-op flips refuse (activating an
+ * ACTIVE rule, deactivating an inactive one — the explicit state, never
+ * an idempotent silence). */
+export class PriceRuleStateError extends DomainError {
+  constructor(message: string, details?: Readonly<Record<string, unknown>>) {
+    super("PRICE_RULE_STATE", message, details);
+  }
+}

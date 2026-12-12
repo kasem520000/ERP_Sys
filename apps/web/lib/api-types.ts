@@ -10996,7 +10996,9 @@ export interface PriceAgreementWireRow {
 
 /** One breadcrumb step (D-08: each layer's candidate + the rejection). */
 export interface PriceResolutionTraceStep {
-  layer: "AGREEMENT" | "CHANNEL_PRICE" | "CUSTOMER_LIST" | "TIER_LIST" | "BASE_PRICE";
+  // PHASE-060 (W-181 — T-08, D-09): the FORMULA layer joins the ladder's
+  // vocabulary (D-08's own level 3).
+  layer: "AGREEMENT" | "CHANNEL_PRICE" | "FORMULA" | "CUSTOMER_LIST" | "TIER_LIST" | "BASE_PRICE";
   outcome: "WIN" | "SKIP";
   unitPrice: string | null;
   reason: string;

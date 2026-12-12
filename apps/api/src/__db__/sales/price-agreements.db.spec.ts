@@ -430,7 +430,11 @@ describe("PHASE-060 W-180 the price-agreement plane (T-07 — D-08)", () => {
     expect(below.source).toBe("SALES_PRICE_LIST");
     expect(below.trace[0]).toMatchObject({ layer: "AGREEMENT", outcome: "SKIP" });
     expect(below.trace[1]).toMatchObject({ layer: "CHANNEL_PRICE", outcome: "SKIP" });
-    expect(below.trace[2]).toMatchObject({ layer: "CUSTOMER_LIST", outcome: "WIN" });
+    // PHASE-060 (W-181 — T-08, the pin extension in the SAME increment): the
+    // FORMULA layer sits between the channel price and the BR-003 chain
+    // (D-08's level 3) — customerL's list carries no rules → the SKIP.
+    expect(below.trace[2]).toMatchObject({ layer: "FORMULA", outcome: "SKIP" });
+    expect(below.trace[3]).toMatchObject({ layer: "CUSTOMER_LIST", outcome: "WIN" });
     // Inside the bounds → the agreement WINS.
     const inside = await withTenant(TENANT_S, () =>
       resolveSalesPriceTraced({ customerId: customerL, itemId: fixture.items.a, qty: "15", date: "2026-06-15" }),
@@ -563,8 +567,13 @@ describe("PHASE-060 W-180 the price-agreement plane (T-07 — D-08)", () => {
     );
     expect(without.unitPrice).toBe("100.000000");
     expect(without.source).toBe("BASE_PRICE");
+    expect(without.trace[0]).toMatchObject({ layer: "AGREEMENT", outcome: "SKIP" });
     expect(without.trace[1]).toMatchObject({ layer: "CHANNEL_PRICE", outcome: "SKIP" });
-    expect(without.trace[2]).toMatchObject({ layer: "BASE_PRICE", outcome: "WIN" });
+    // PHASE-060 (W-181 — T-08, the pin extension in the SAME increment): the
+    // agreement-free customer carries NO current list → the FORMULA SKIP
+    // ("the customer carries no current price list").
+    expect(without.trace[2]).toMatchObject({ layer: "FORMULA", outcome: "SKIP" });
+    expect(without.trace[3]).toMatchObject({ layer: "BASE_PRICE", outcome: "WIN" });
   });
 
   it("M8: THE PERSISTED BREADCRUMB (0208) — a REAL quotation freezes the trace into its line", async () => {

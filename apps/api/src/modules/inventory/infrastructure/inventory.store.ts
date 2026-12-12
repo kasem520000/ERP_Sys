@@ -292,6 +292,30 @@ export async function findItemStock(
   return (rows.rows as unknown as ItemStockRow[])[0];
 }
 
+/**
+ * PHASE-060 (W-181 — T-08, D-09): the item's COST BASIS read — the raw
+ * (Σqty, Σ qty×avg_cost) aggregates across every warehouse position,
+ * RLS-confined. The qty-weighted average lives in the inventory api
+ * barrel (`api/inventory.ts` — the W-178 analytics-barrel precedent):
+ * the division is pure Decimal math, never SQL. Σqty ≤ 0 (empty or a
+ * BR-013 net-negative position set) carries NO basis — undefined.
+ */
+export async function itemStockBasis(itemId: string): Promise<
+  | { totalQty: string; totalValue: string }
+  | undefined
+> {
+  const rows = await tenantTx().execute(sql`
+    SELECT COALESCE(SUM(qty), 0)::text AS "totalQty",
+           COALESCE(SUM(qty * avg_cost), 0)::text AS "totalValue"
+      FROM item_stock WHERE item_id = ${itemId}::uuid
+  `);
+  const row = (rows.rows as unknown as { totalQty: string; totalValue: string }[])[0];
+  if (row === undefined || Number(row.totalQty) <= 0) {
+    return undefined;
+  }
+  return { totalQty: row.totalQty, totalValue: row.totalValue };
+}
+
 export async function upsertItemStock(input: {
   itemId: string;
   warehouseId: string;

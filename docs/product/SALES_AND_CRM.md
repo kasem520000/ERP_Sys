@@ -20,9 +20,10 @@ section lands with its writer, never before).
 | W-178 | The targets + territories — `/{locale}/sales/targets` + `/{locale}/sales/territories` | The axis register (D-05: REP\|TEAM\|TERRITORY × period, the vs-actual through the 057 dataset law — the email bridge the disclosed rep lane) + the geographic tree with the assignment windows (D-06: THE OVERLAP LAW, the at-a-date resolution). |
 | **W-179** | **The volume rebates — §2 below** | **The append-only agreements + the G-75 period close + the credit-note settlement.** |
 | **W-180** | **The contract price agreements — §3 below** | **The resolution precedence engine (agreement > channel price > the BR-003 chain) + the trace breadcrumb.** |
+| **W-181** | **The formula rules — §4 below** | **The `price_list_rules` register + the FORMULA level in the ladder (D-09) + the preview-parity law.** |
 
-The remaining sections land with their waves: the formula rules +
-the channels registry (W-181/W-182), the delivery scheduling (W-183),
+The remaining sections land with their waves: the channels registry
+(W-182), the delivery scheduling (W-183),
 the drop-ship chain with G-76 (W-184), the forecasting with INV-043
 (W-185), the customer portal (W-186), and the credit scoring
 (W-187).
@@ -182,11 +183,14 @@ For a (customer, item, date, channel, qty) probe:
 2. **CHANNEL_PRICE** — the probe channel's linked price list
    (the `sales_channels` registry's per-channel price axis — D-10),
    its tier rows resolving by qty.
-3. **The BR-003 chain verbatim** — CUSTOMER_LIST → TIER_LIST →
+3. **FORMULA** (W-181 — D-09, §4 below) — the `price_list_rules`
+   evaluated on the **customer's current list**: the first ACTIVE rule
+   matching the item's scope (position ASC, the item-over-category-
+   over-list specificity tie, the oldest row) — the qty-weighted
+   moving-average cost × the rule's formula, at read time.
+4. **The BR-003 chain verbatim** — CUSTOMER_LIST → TIER_LIST →
    BASE_PRICE → MANUAL (the existing `resolveSalesPrice` — the shared
-   derivation, never a second implementation). The **formula layer's**
-   evaluation on the customer's list lands with its writer wave
-   (W-181, D-09).
+   derivation, never a second implementation).
 
 ### 3.3 The resolution trace (the breadcrumb)
 
@@ -207,3 +211,60 @@ The 422 mirrors of the 0203 CHECK floors: the axis XOR, the window
 order, the qty-bounds order, the price floor, the priority floor —
 each with the clear typed error (`PRICE_AGREEMENT_INVALID`); the A7
 not-founds render identically for unknown-vs-foreign ids.
+
+## 4. The formula rules (W-181 — D-09)
+
+### 4.1 The register model
+
+- **`price_list_rules`** — the FORMULA register ON the EXISTING price
+  lists (never new lists): per list, the ordered rules carry the
+  formula class — **COST_PLUS_MARGIN** (the margin percent over the
+  cost) or **FIXED_MARKUP** (a flat markup amount) — + the rounding
+  rule (**NONE** = the 6dp internal cost precision, no tenant
+  rounding | **UP** | **DOWN** | **NEAREST** at 0..6 decimals) + the
+  item/category scope (the conjunctive wildcards: a NULL item axis =
+  every item, a NULL category axis = every category, both set = both
+  must match) + the `position` (the evaluation order) + the
+  `is_active` flag. The rules are LIVING configuration: the update
+  rewrites with the version + 1 stamp — the priced HISTORY lives in
+  the frozen document traces, never here (the register-shape
+  difference from the append-only agreement ladder: the rules derive
+  prices, they are not themselves prices).
+- **THE NEVER-WRITES LAW (D-09's own letter)**: the rule NEVER writes
+  the price-list rows — evaluation is at read time; the
+  `price_lists`/`price_list_items` tables stay the frozen register.
+
+### 4.2 The evaluation (the FORMULA level of §3.2's ladder)
+
+For a (customer, item) probe at the FORMULA level:
+
+1. **The customer's current list** (`partners.price_list_id`) — no
+   list → the honest SKIP;
+2. **The first matching rule** — ACTIVE, the scope matching the
+   item's (item, category) pair, ordered by position ASC with the
+   **item-over-category-over-list specificity tie** at equal
+   positions, then the oldest row — no match → the honest SKIP;
+3. **The cost basis** — the qty-weighted moving average over the
+   item's on-hand positions, Σ(qty × avg_cost) ÷ Σqty at the ADR-0009
+   6dp precision, read AT EVALUATION TIME through the inventory
+   module's public api (`standardItemCost` — the W-178 barrel
+   precedent); no positive on-hand basis → the honest SKIP (never a
+   fabricated cost — the same honest-N/A discipline as the D-05 rep
+   lane);
+4. **The formula** — COST_PLUS_MARGIN: cost × (1 + margin/100);
+   FIXED_MARKUP: cost + markup; then the tenant's rounding at 0..6dp
+   (NONE keeps the 6dp internal precision; UP rounds away from zero;
+   DOWN toward zero; NEAREST half-up) — the pure `evaluatePriceRule`
+   in the pricing seam.
+
+### 4.3 The preview-parity law (D-09)
+
+`GET /api/v1/pricing/rules/preview?priceListId=&itemId=` renders the
+SAME derivation the resolution engine runs — `findFirstMatchingRule`
+→ `standardItemCost` → `evaluatePriceRule`, byte-identical to the
+trace step the quote/order line freezes (the shared-derivation law:
+evaluate === preview === the frozen document trace — tested verbatim
+in the golden suite). The rules console rides the W-188
+remaining-screens wave (the master plan's own ledger); the probe
+console at `/pricing/agreements` already renders the FORMULA trace
+step through the shared vocabulary.

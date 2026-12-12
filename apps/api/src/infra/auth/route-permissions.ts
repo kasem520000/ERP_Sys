@@ -5782,6 +5782,46 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/pricing/agreements/:id/cancel",
     permission: "pricing.agreements",
   },
+  // PHASE-060 (W-181 — T-08, dated 2026-12-12): the price-list formula
+  // rules bind the 0206-seeded pricing.rules key (keys-seed-first
+  // honored: the seed landed at W-174). ROUTE_PERMISSIONS 1,661 → 1,668
+  // (the SEVEN routes: the rules' list/create/preview/get/update/
+  // activate/deactivate — the static preview segment before :id).
+  {
+    method: "GET",
+    path: "/api/v1/pricing/rules",
+    permission: "pricing.rules",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/pricing/rules",
+    permission: "pricing.rules",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/pricing/rules/preview",
+    permission: "pricing.rules",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/pricing/rules/:id",
+    permission: "pricing.rules",
+  },
+  {
+    method: "PATCH",
+    path: "/api/v1/pricing/rules/:id",
+    permission: "pricing.rules",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/pricing/rules/:id/activate",
+    permission: "pricing.rules",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/pricing/rules/:id/deactivate",
+    permission: "pricing.rules",
+  },
   {
     method: "GET",
     path: "/api/v1/crm/tasks",
