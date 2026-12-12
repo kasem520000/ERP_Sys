@@ -3855,6 +3855,39 @@ export interface Dictionary {
   salesForecastSnapshottedNotice: string;
   salesForecastDuplicateNotice: string;
 
+  // -- PHASE-060 (W-187 — T-14, D-15): the credit-scoring console
+  // (/partners/credit — the score register + the compute act + the
+  // history drill + the bounded sweep).
+  partnerCreditTitle: string;
+  partnerCreditEmpty: string;
+  partnerCreditPartnerLabel: string;
+  partnerCreditScoreLabel: string;
+  partnerCreditClassLabel: string;
+  partnerCreditComputedLabel: string;
+  partnerCreditOnTimeLabel: string;
+  partnerCreditExposureLabel: string;
+  partnerCreditAgingLabel: string;
+  partnerCreditOpenArLabel: string;
+  partnerCreditTriggersLabel: string;
+  partnerCreditNa: string;
+  partnerCreditTriggerExposure: string;
+  partnerCreditTriggerOnTime: string;
+  partnerCreditTriggerAged: string;
+  partnerCreditTriggerClassD: string;
+  partnerCreditHistory: string;
+  partnerCreditHistoryTitle: string;
+  partnerCreditHistoryEmpty: string;
+  partnerCreditTaskLinked: string;
+  partnerCreditCompute: string;
+  partnerCreditComputeTitle: string;
+  partnerCreditComputeSubmit: string;
+  partnerCreditComputeHint: string;
+  partnerCreditComputedNotice: string;
+  partnerCreditSweep: string;
+  partnerCreditSweepNotice: string;
+  partnerCreditFactorHint: string;
+  partnerCreditDunningHint: string;
+
   // PHASE-060 (W-180 — T-07): the pricing agreements console (D-08's register
   // + the resolution engine's probe — NAV_ITEMS 183 → 184, the group #16).
   pricingAgreementTitle: string;
@@ -14581,6 +14614,37 @@ const ar: Dictionary = {
   salesForecastSnapshottedNotice: "تم تسجيل لقطة الفترة",
   salesForecastDuplicateNotice: "هذه الفترة تحمل لقطة بالفعل — السجل يُضاف فقط ولا يعدّل؛ راجع اللقطة المسجلة",
 
+  // -- PHASE-060 (W-187 — T-14, D-15): وحدة التقييم الائتماني
+  partnerCreditTitle: "التقييم الائتماني",
+  partnerCreditEmpty: "لا توجد درجات تقييم بعد — احتسب الدرجة الأولى",
+  partnerCreditPartnerLabel: "العميل",
+  partnerCreditScoreLabel: "الدرجة",
+  partnerCreditClassLabel: "الفئة",
+  partnerCreditComputedLabel: "تاريخ الاحتساب",
+  partnerCreditOnTimeLabel: "السداد في الموعد",
+  partnerCreditExposureLabel: "الانكشاف",
+  partnerCreditAgingLabel: "المتقادم",
+  partnerCreditOpenArLabel: "الذمم المفتوحة",
+  partnerCreditTriggersLabel: "المحفزات",
+  partnerCreditNa: "لا ينطبق",
+  partnerCreditTriggerExposure: "الانكشاف عند الحد",
+  partnerCreditTriggerOnTime: "السداد دون الحد",
+  partnerCreditTriggerAged: "تقادم فوق 60 يوماً",
+  partnerCreditTriggerClassD: "الفئة D",
+  partnerCreditHistory: "السجل",
+  partnerCreditHistoryTitle: "سجل الدرجات",
+  partnerCreditHistoryEmpty: "لا يوجد سجل بعد",
+  partnerCreditTaskLinked: "مرتبطة بمهمة مراجعة",
+  partnerCreditCompute: "احتسب درجة",
+  partnerCreditComputeTitle: "احتساب درجة تقييم ائتماني",
+  partnerCreditComputeSubmit: "احتسب",
+  partnerCreditComputeHint: "تُشتق الدرجة من فواتير العميل المُرحّلة خلال آخر 365 يوماً: سلوك السداد (40) والانكشاف مقابل حد الائتمان (30) وتقادم الذمم المفتوحة (30).",
+  partnerCreditComputedNotice: "تم احتساب الدرجة",
+  partnerCreditSweep: "شغّل المسح الليلي",
+  partnerCreditSweepNotice: "اكتمل مسح التقييم الائتماني",
+  partnerCreditFactorHint: "الدرجة 0–100: سلوك السداد 40 · الانكشاف 30 · التقادم 30. الفئات: A ≥ 85 · B ≥ 70 · C ≥ 50 · D < 50.",
+  partnerCreditDunningHint: "المحرك يكمّل سلّم التحصيل ولا يكرره: التحصيل يجمع، والتقييم يحتسب ويجدول المراجعات — والمحفزات تفتح مهام مراجعة عبر مهام CRM.",
+
   // PHASE-060 (W-180 — T-07): the pricing agreements console.
   pricingAgreementTitle: "اتفاقيات الأسعار",
   pricingAgreementCreate: "اتفاقية جديدة",
@@ -25239,6 +25303,37 @@ const en: Dictionary = {
   salesForecastSnapshotSubmit: "Record snapshot",
   salesForecastSnapshottedNotice: "Period snapshot recorded",
   salesForecastDuplicateNotice: "This period already carries a snapshot — the register is append-only, never mutated; review the recorded row",
+
+  // -- PHASE-060 (W-187 — T-14, D-15): the credit-scoring console
+  partnerCreditTitle: "Credit scoring",
+  partnerCreditEmpty: "No credit scores yet — compute the first score",
+  partnerCreditPartnerLabel: "Customer",
+  partnerCreditScoreLabel: "Score",
+  partnerCreditClassLabel: "Class",
+  partnerCreditComputedLabel: "Computed at",
+  partnerCreditOnTimeLabel: "On-time share",
+  partnerCreditExposureLabel: "Exposure",
+  partnerCreditAgingLabel: "Aged 31+",
+  partnerCreditOpenArLabel: "Open AR",
+  partnerCreditTriggersLabel: "Triggers",
+  partnerCreditNa: "N/A",
+  partnerCreditTriggerExposure: "Exposure at limit",
+  partnerCreditTriggerOnTime: "On-time below floor",
+  partnerCreditTriggerAged: "Aged past 60 days",
+  partnerCreditTriggerClassD: "Class D",
+  partnerCreditHistory: "History",
+  partnerCreditHistoryTitle: "Score history",
+  partnerCreditHistoryEmpty: "No history yet",
+  partnerCreditTaskLinked: "Review task linked",
+  partnerCreditCompute: "Compute score",
+  partnerCreditComputeTitle: "Compute a credit score",
+  partnerCreditComputeSubmit: "Compute",
+  partnerCreditComputeHint: "The score derives from the customer's posted invoices over the trailing 365 days: payment behavior (40), exposure vs the credit limit (30), and open-AR aging (30).",
+  partnerCreditComputedNotice: "Score computed",
+  partnerCreditSweep: "Run the nightly sweep",
+  partnerCreditSweepNotice: "The credit-scoring sweep completed",
+  partnerCreditFactorHint: "The 0–100 score: payment behavior 40 · exposure 30 · aging 30. Classes: A ≥ 85 · B ≥ 70 · C ≥ 50 · D < 50.",
+  partnerCreditDunningHint: "The engine complements — never duplicates — the dunning ladder: dunning collects; scoring scores + schedules reviews — the triggers open review tasks through the CRM tasks substrate.",
 
   // PHASE-060 (W-180 — T-07): the pricing agreements console.
   pricingAgreementTitle: "Price agreements",

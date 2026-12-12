@@ -452,6 +452,12 @@ const FALLBACK_CRUMBS: Record<string, { group?: keyof Dictionary; label: keyof D
   // 184 → 185, drives the sidebar + ⌘K; this fallback covers
   // nav-fetch failure only).
   "pricing/channels": { group: "pricingNavSection", label: "salesChannelTitle" },
+  // -- PHASE-060 (W-187 — T-14, D-15): the credit-scoring console. The
+  // registry row partners.credit (contracts NAV_ITEMS, 186 → 187) drives
+  // the sidebar + ⌘K; this fallback covers nav-fetch failure only (the
+  // EXACT entry keeps the partners/:id dynamic rule from swallowing
+  // the console's crumb).
+  "partners/credit": { group: "navPartners", label: "partnerCreditTitle" },
 };
 
 /**

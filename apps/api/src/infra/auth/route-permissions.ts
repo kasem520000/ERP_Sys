@@ -5953,6 +5953,34 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/sales/portal-accounts/:id/rotate",
     permission: "portal.customer_accounts",
   },
+  // PHASE-060 (W-187 — T-14, dated 2026-12-12): the credit-scoring
+  // family binds the 0206-seeded partners.credit_scoring key
+  // (keys-seed-first honored: the seed landed at W-174, the routes bind
+  // it in this service wave). ROUTE_PERMISSIONS 1,689 → 1,693 (the FOUR
+  // routes: the score register — the latest score per partner + the 039
+  // credit-risk profile — + the bounded sweep + the append-only history
+  // + the compute act; the static sweep/history rows ride BEFORE the
+  // :partnerId pipes — the nest route-order law).
+  {
+    method: "GET",
+    path: "/api/v1/sales/credit-scores",
+    permission: "partners.credit_scoring",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/sales/credit-scores/sweep",
+    permission: "partners.credit_scoring",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/sales/credit-scores/:partnerId/history",
+    permission: "partners.credit_scoring",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/sales/credit-scores/:partnerId/compute",
+    permission: "partners.credit_scoring",
+  },
   {
     method: "GET",
     path: "/api/v1/crm/tasks",

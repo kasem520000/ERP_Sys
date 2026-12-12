@@ -25,9 +25,8 @@ section lands with its writer, never before).
 | **W-183** | **The delivery scheduling — §6 below** | **The scheduled_date/window fields surfaced end-to-end + the fulfillment-planning lane at /sales/deliveries?view=schedule + the honest 056 fallback note.** |
 | **W-184** | **The drop-ship chain — §7 below** | **The order-line flag + the supplier PO through the existing plane + THE G-76 SHIP-CONFIRM TIMING + the customer billing + the full-chain golden.** |
 | **W-185** | **The sales forecasting — §8 below** | **The weighted pipeline (INV-043's ONE shared derivation) + the trailing-closed-months baseline + the per-period snapshot register + the KPI-feed dataset + the `sales.pipeline-forecast` report.** |
-
-The remaining sections land with their waves: the customer portal (W-186)
-and the credit scoring (W-187).
+| **W-186** | **The customer portal — §9 below** | **The contact-scoped login plane (the P-05 sealed credential + the 12h stateless HMAC session — never a staff session) + the statement/invoice/payment-link views + the dispute submission (the honeypot + the per-account budget) + the admin console. [Dated 2026-12-12 (the W-187 repair, disclosed): the W-186 wave SHIPPED without this section — the binding-at-the-delivery law's own gap; the section below is reconstructed from the delivered W-186 record (the commit's own message + the shipped code) and backfilled at the W-187 wave in the same increment — never a silent rewrite of history.]** |
+| **W-187** | **The credit scoring — §10 below** | **The three-factor engine (payment behavior · exposure · aging) + the append-only score register + the trigger laws (the review tasks through the crm_tasks substrate) + the class flip through the 039 review path + the `/{locale}/partners/credit` console.** |
 
 ## 2. The volume-rebate accounting (W-179 — golden G-75)
 
@@ -506,3 +505,140 @@ feature-gated `crm.depth`; the console at `/{locale}/sales/forecasts`
 `sales_pipeline` dataset (registry 12 → 13); the
 `sales.pipeline-forecast` report (the registry 153 → 154, the window 60
 standing).
+
+## 9. The customer portal (W-186 — the backfilled section)
+
+> **The binding-at-the-delivery repair (dated 2026-12-12):** the W-186
+> wave delivered the portal WITHOUT this doc section (the honest gap,
+> self-caught at the W-187 gates pass). This section is reconstructed
+> from the delivered W-186 record — the commit's own message, the shipped
+> code (0211_portal_plane.sql + the portal service/store/session/BFF +
+> the 15/15 isolation golden suite), and the standing platform laws it
+> rides. The reconstruction is disclosed; the delivered CODE was never
+> rewritten.
+
+### 9.1 The contact-scoped login plane
+
+`portal_accounts` — the partner's contact-scoped logins (the
+P-05/038 sealed-credential precedent): the `{salt}.{secret}` credential
+(SHA-256 + salt at rest, the ONE-time reveal at invite), the
+INVITED → ACTIVE → SUSPENDED ladder, the per-account locale. The login
+is the ONE public pre-session route (PUBLIC_ROUTES 30 → 31); the
+per-request session re-read enforces the suspended-account revocation
+floor immediately.
+
+### 9.2 The 12h stateless HMAC session — never a staff session
+
+The portal session is its OWN domain (the 0211 plane): a 12-hour
+stateless HMAC token carrying (accountId, partnerId, issued-at) — NEVER
+the staff session registry, NEVER a device JWT, never identity
+inheritance. The dedicated BFF pair carries the httpOnly
+`erp_portal_session` cookie — never the staff `erp_session`.
+
+### 9.3 The views (all partner-scoped by construction)
+
+- **The statement** — the partner's open items + aging through the
+  standing BR-028 AR read;
+- **The invoices list/detail** — read-only, A7 parity (a foreign
+  invoice renders the SAME not-found as an unknown id — no oracle);
+- **The payment links** — the 056 rows RENDERED, never generated from
+  the portal;
+- **The dispute submission** — the honeypot + the 5/hour per-account
+  budget, routed to the 059 support pipeline as the typed
+  INVOICE_DISPUTE category with the show-once thread token.
+
+The isolation golden suite (15/15) proves the account sees ONLY its
+partner's documents (the RLS attack arms: the foreign invoice renders
+the same not-found; the revocation floor; the rotation).
+
+## 10. The partner credit scoring (W-187 — T-14, D-15)
+
+### 10.1 The complements-never-duplicates law
+
+The credit engine COMPLEMENTS the 039 dunning ladder — in one line: **the
+dunning engine COLLECTS; the credit engine SCORES + schedules reviews.**
+The dunning ladder advances collection steps on overdue open items
+(BR-065); the credit engine derives a 0–100 score from the partner's
+payment behavior, posts NOTHING (the register is LEDGER-FREE), creates
+review tasks on the documented trigger thresholds, and flips the partner's
+credit class ONLY through the 039 service's own review path
+(`DunningService.recordReview` — its validation, its
+`sales.credit_review_recorded` audit event, its blocked-class
+notification) — never a second write path, never a second task table (the
+review tasks ride the crm_tasks substrate through the CRM module's own
+TaskService).
+
+### 10.2 The three factors (the documented weights)
+
+The score derives from three factors over the partner's own posted-credit
+invoice history — the arithmetic rides Decimal end-to-end (ADR-0009;
+never a JS float fold):
+
+| Factor | Weight | The derivation |
+|---|---|---|
+| **Payment behavior** | 40 | The on-time share of the invoiced value: Σ settled-on-or-before-due ÷ Σ invoiced over the POSTED CREDIT invoices in the trailing 365-day lookback. A partner with NO invoice history carries NO witness — the factor renders null and the score renormalizes (never a silent zero punishing a new customer). An undated settlement (a note-owned allocation) counts in the settled denominator but NEVER witnesses on-time. |
+| **Exposure** | 30 | 30 × clamp01(1 − openAr ÷ creditLimit): the open-AR fold (the standing allocation idiom, base currency — the limit's own scale). A partner with NO limit set renders the factor null — renormalized away (never a silent full mark). |
+| **Aging** | 30 | 30 × clamp01(1 − agedShare): the open items aged past 30 days as a share of the open AR. NOTHING OWED → NOTHING AGED → the full 30 (the honest best case — never renormalized away). |
+
+**The renormalization law**: the fold renormalizes over the PRESENT
+factors (`raw ÷ weightSum × 100`) — an absent factor never punishes and
+never rewards.
+
+**The integer score**: the 0205 register's own column — the fold rounds
+half-up at 0dp through Decimal.
+
+### 10.3 The class bands (the 0057 columns' own vocabulary)
+
+**A ≥ 85 · B ≥ 70 · C ≥ 50 · D < 50** — mapped to the `creditScoreClass`
+columns the BR-001 credit check already enforces (the 0057 block: the
+tenant-mapped blocked class behaves exactly like an over-limit block).
+The class change rides the 039 review path; the blocked-class
+notification fires when the flip lands the tenant's blocked class.
+
+### 10.4 The trigger laws (the BUSINESS_RULES BR-001 extension)
+
+Any ONE of the thresholds creates ONE review task (the crm_tasks
+substrate, relatedType PARTNER, the standing `Credit review — {code}
+{name}` prefix — deduped while an OPEN credit-review task stands on the
+partner):
+
+- **EXPOSURE_AT_LIMIT** — the exposure ratio ≥ 90% of the credit limit;
+- **AGED_PAST_60_DAYS** — any open item aged past 60 days (the 61–90 or
+  90+ buckets carry balance);
+- **ON_TIME_BELOW_FLOOR** — the on-time share < 60% (only when history
+  exists — the null factor never fires);
+- **CLASS_D** — the derived class lands at D.
+
+The score row links its trigger's task (`review_task_id` — the
+register's own column); a compute with NO trigger mints NO task; a
+compute whose triggers fire while a task stands OPEN links the STANDING
+task (the dedupe law); completing the task re-arms the next triggered
+compute.
+
+### 10.5 The register + the sweep
+
+`partner_credit_scores` is APPEND-ONLY (the 0205 table's own letter —
+one row per compute, never mutated): the score, the class, the full
+factors bundle (the derivation's own record — the shares at 2dp, the
+weights, the renormalization, the fired triggers), the computed_at/by,
+the review-task link. The nightly sweep (pg-boss, 2:55 UTC — after the
+dunning 2:45 + warranty 2:50 passes, before the task reminders at 5:30)
+recomputes every CUSTOMER with posted-credit invoice activity (the
+honest workset bound — a partner with no invoices has no scoreable
+behavior) per entitled tenant; the sweep converges by construction (the
+task dedupe + the flip-only-on-a-change are the nets).
+
+### 10.6 The operations
+
+`GET /api/v1/sales/credit-scores` + `POST
+/api/v1/sales/credit-scores/sweep` + `GET
+/api/v1/sales/credit-scores/:partnerId/history` + `POST
+/api/v1/sales/credit-scores/:partnerId/compute` on the 0206-seeded
+`partners.credit_scoring` key, feature-gated `crm.depth`
+(ROUTE_PERMISSIONS 1,689 → 1,693); the console at
+`/{locale}/partners/credit` (NAV_ITEMS 186 → 187, the partners group's
+fourth row — the `shield` registry icon); the engine lives in the CRM
+module (the W-185 forecast path settlement — the review tasks ride the
+SAME module's TaskService substrate; the class flip injects the 039
+DunningService), the routes ride the SALES family prefix beside the
+dunning console.

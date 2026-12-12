@@ -48,6 +48,16 @@ import { ProjectsFieldserviceController } from "./presentation/projects-fieldser
 import { OpportunitiesController } from "./presentation/opportunities.controller";
 import { CampaignsController } from "./presentation/campaigns.controller";
 import { ForecastsController } from "./presentation/forecasts.controller";
+// PHASE-060 (W-187 — T-14, D-15): the credit-scoring plane lives in the
+// CRM module (the W-185 forecast path settlement, verbatim): the review
+// tasks ride THIS module's TaskService substrate (never a cross-module
+// task write), the class flip rides the 039 DunningService.recordReview
+// path (crm already imports sales — the graph stays acyclic), while the
+// routes ride the SALES family prefix on the 0206-seeded
+// partners.credit_scoring key.
+import { CreditScoringController } from "./presentation/credit-scoring.controller";
+import { CreditScoringService } from "./application/credit-scoring-service";
+import { registerCreditScoringSweepJob } from "./infrastructure/credit-scoring-sweep.job";
 import * as store from "./infrastructure/crm.store";
 
 /**
@@ -141,6 +151,11 @@ export interface CrmContractBillingRunJobPayload {
     OpportunitiesController,
     CampaignsController,
     ForecastsController,
+    // PHASE-060 (W-187 — T-14): the credit-scoring console routes (the
+    // 0206-seeded partners.credit_scoring key; the crm.depth gate) — the
+    // score register + the append-only history + the compute act + the
+    // bounded sweep, on the sales family prefix (the W-185 settlement).
+    CreditScoringController,
   ],
   providers: [
     LeadService,
@@ -168,6 +183,12 @@ export interface CrmContractBillingRunJobPayload {
     // + the trailing baseline + the per-period snapshot register (the
     // 0202 append-only table) on the 0206-seeded sales.forecasts key.
     ForecastService,
+    // PHASE-060 (W-187 — T-14, D-15): the credit-scoring engine — the
+    // factor fold + the append-only score register + the trigger laws
+    // (the review task through THIS module's TaskService; the class flip
+    // through the 039 DunningService.recordReview path — never a second
+    // write path) on the 0206-seeded partners.credit_scoring key.
+    CreditScoringService,
   ],
   exports: [LeadService, TaskService, ActivityService, ContractService, TimeEntryService, BillingRunService, WbsService, ProjectActualsService, ProjectBudgetService, EvmService, ChangeOrderService, Ias23Service, SubcontractService, RetentionService, ProgressBillingService],
 })
@@ -177,6 +198,7 @@ export class CrmModule implements OnModuleInit {
     @Inject(SalesInvoiceService) private readonly invoices: SalesInvoiceService,
     @Inject(DeferralService) private readonly deferral: DeferralService,
     @Inject(BillingRunService) private readonly billingRuns: BillingRunService,
+    @Inject(CreditScoringService) private readonly creditScoring: CreditScoringService,
   ) {
     // PHASE-019 (§11): the contract-billing port — wired at the composition
     // root exactly like the JobCardsController posting port (avoids circular
@@ -236,5 +258,13 @@ export class CrmModule implements OnModuleInit {
         system: true,
       } satisfies CrmContractBillingRunJobPayload)
       .catch(() => undefined);
+
+    // PHASE-060 (W-187 — T-14): the credit-scoring sweep (2:55 UTC —
+    // after the dunning 2:45 + warranty 2:50 sweeps, before the task
+    // reminders at 5:30 — a review task minted here gets its reminder
+    // the same morning): the nightly factor recompute per entitled
+    // tenant, the same degraded-boot discipline (a down queue at boot
+    // never kills the HTTP plane; the next boot re-registers).
+    await registerCreditScoringSweepJob(boss, this.creditScoring).catch(() => undefined);
   }
 }

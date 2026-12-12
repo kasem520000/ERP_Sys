@@ -730,6 +730,24 @@ export const NAV_ITEMS: readonly NavItem[] = [
     archetype: "list-search",
     order: 30,
   },
+  // PHASE-060 (W-187 — T-14, D-15): the credit-scoring console — the
+  // latest score per partner (the three documented factors) + the 039
+  // credit-risk profile + the append-only history + the trigger laws'
+  // review tasks (the crm_tasks substrate). The `crm.depth` feature key
+  // + the 0206-seeded `partners.credit_scoring` permission key gate it.
+  // NAV_ITEMS 186 → 187.
+  {
+    id: "partners.credit",
+    parentGroup: "partners",
+    label: { ar: "التقييم الائتماني", en: "Credit scoring" },
+    icon: "shield",
+    route: "/partners/credit",
+    featureKey: "crm.depth",
+    permission: "partners.credit_scoring",
+    branchScoped: false,
+    archetype: "dashboard",
+    order: 40,
+  },
   // inventory group — PHASE-006 master data (T11): item master + price lists
   // + bulk import/export. Sub-routes (/new, /[id]) launch from the lists.
   {

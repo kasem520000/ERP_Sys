@@ -11080,3 +11080,83 @@ export interface SalesChannelWireRow {
   note: string | null;
   noteAr: string | null;
 }
+
+// -- PHASE-060 (W-187 — T-14, D-15): the partner credit-scoring console
+// (the wire rows the /partners/credit surface renders — the 0205
+// append-only score register + the 039 credit-risk profile join).
+
+/** The credit-score register row (the latest score per partner + the
+ * partner's own 039 credit-risk profile — the store's CreditRegisterRow). */
+export interface CreditScoreRegisterWireRow {
+  id: string;
+  tenantId: string;
+  partnerId: string;
+  score: number;
+  scoreClass: "A" | "B" | "C" | "D";
+  factors: {
+    onTimeRatio: number | null;
+    invoiced: string;
+    settled: string;
+    settledOnTime: string;
+    openArBase: string;
+    creditLimitBase: string | null;
+    exposureRatio: number | null;
+    aging: {
+      current: string;
+      d1_30: string;
+      d31_60: string;
+      d61_90: string;
+      over90: string;
+    };
+    weights?: Record<string, unknown>;
+    triggers?: readonly string[];
+  };
+  computedAt: string;
+  computedBy: string | null;
+  reviewTaskId: string | null;
+  note: string | null;
+  noteAr: string | null;
+  partnerCode: string;
+  partnerName: string;
+  partnerNameAr: string | null;
+  creditScoreClass: "A" | "B" | "C" | "D" | null;
+  creditLimit: string | null;
+  nextCreditReviewAt: string | null;
+}
+
+/** The append-only score row (the history read — the store's CreditScoreRow). */
+export interface CreditScoreWireRow {
+  id: string;
+  tenantId: string;
+  partnerId: string;
+  score: number;
+  scoreClass: "A" | "B" | "C" | "D";
+  factors: CreditScoreRegisterWireRow["factors"];
+  computedAt: string;
+  computedBy: string | null;
+  reviewTaskId: string | null;
+  note: string | null;
+  noteAr: string | null;
+}
+
+/** The compute act's outcome (the derivation verbatim + the trigger
+ * laws' results — the row the console refreshes with). */
+export interface CreditComputeWireRow {
+  score: CreditScoreWireRow;
+  derivation: {
+    score: number;
+    scoreClass: "A" | "B" | "C" | "D";
+    factors: CreditScoreRegisterWireRow["factors"];
+  };
+  reviewTaskId: string | null;
+  classFlipped: boolean;
+}
+
+/** The bounded sweep's outcome. */
+export interface CreditSweepWireRow {
+  asOf: string;
+  scanned: number;
+  scored: number;
+  triggers: number;
+  flips: number;
+}

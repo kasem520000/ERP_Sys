@@ -459,6 +459,12 @@ import {
   ForecastInputInvalidError as CrmForecastInputInvalidError,
   ForecastPeriodAlreadySnapshottedError,
   ForecastSnapshotNotFoundError,
+  // PHASE-060 (W-187 — T-14, D-15): the credit-scoring family — the A7
+  // not-found (unknown == foreign on the partner read) + the validation
+  // floors (the 422 policy class), registered in the SAME increment (the
+  // W-186 error-filter lesson's own letter).
+  CreditScoreNotFoundError,
+  CreditScoreInputInvalidError,
   OpportunityClosedError,
   OpportunityInputInvalidError,
   OpportunityNotFoundError,
@@ -2555,7 +2561,8 @@ function domainStatus(error: DomainError): number {
     error instanceof PipelineStageNotFoundError ||
     error instanceof OpportunityNotFoundError ||
     error instanceof CampaignNotFoundError ||
-    error instanceof ForecastSnapshotNotFoundError
+    error instanceof ForecastSnapshotNotFoundError ||
+    error instanceof CreditScoreNotFoundError
   ) {
     return HttpStatus.NOT_FOUND;
   }
@@ -2592,7 +2599,8 @@ function domainStatus(error: DomainError): number {
     error instanceof PipelineStageInputInvalidError ||
     error instanceof OpportunityInputInvalidError ||
     error instanceof CampaignInputInvalidError ||
-    error instanceof CrmForecastInputInvalidError
+    error instanceof CrmForecastInputInvalidError ||
+    error instanceof CreditScoreInputInvalidError
   ) {
     return HttpStatus.UNPROCESSABLE_ENTITY;
   }

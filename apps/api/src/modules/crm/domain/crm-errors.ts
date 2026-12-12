@@ -397,3 +397,19 @@ export class ForecastPeriodAlreadySnapshottedError extends DomainError {
     );
   }
 }
+
+// -- credit scoring (PHASE-060 W-187 — T-14, D-15; the 039 complement) ------
+
+/** Unknown or foreign partner on a scoring act (A7: no existence disclosure). */
+export class CreditScoreNotFoundError extends DomainError {
+  constructor(partnerId: string) {
+    super("CREDIT_SCORE_NOT_FOUND", `partner ${partnerId} does not exist in this tenant`);
+  }
+}
+/** Scoring-slice input validation (the as-of shape, the note floors, …) —
+ * the 422 policy class (the territory/target family's own shape). */
+export class CreditScoreInputInvalidError extends DomainError {
+  constructor(message: string, details?: Readonly<Record<string, unknown>>) {
+    super("CREDIT_SCORE_INPUT_INVALID", message, details);
+  }
+}
