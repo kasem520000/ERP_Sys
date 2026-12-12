@@ -1,0 +1,11 @@
+W-191 THE ARCHIVE + THE TAG — the verification record (same-session at the closure head e19383bf)
+
+BUILD: 8,181 tracked files at e19383bf − the TWENTY-SIX standing zips (034_FINAL…059) = 8,155 members + THE COMMIT_HASH FILE FIRST (e19383bf8c4b16e5cbae15d0186dff2d65be6f81...) = 8,156 entries · 38,582,922 bytes (36.7 MB) ZIP_DEFLATED per explicit ZipInfo entry · ZERO directory entries — FLAT · no zip comment
+
+BYTE-VERIFICATION (from the zip side, against the git blobs at the closure head): 8,155/8,155 ALL BYTE-IDENTICAL
+COMMIT_HASH FIRST: verified (names[0] == COMMIT_HASH, its content == the closure head's full hash)
+NO ZIP INSIDE THE ZIP: verified (أرشفة الأرشيف ممنوعة)
+
+THE STANDING ZIPS UNTOUCHED: TWENTY-SIX standing zips (034_FINAL…059) compared against their state at the phase/059 tag — 26/26 IDENTICAL (no archive-in-archive, no re-compression)
+
+THE TAG phase/060 at the archive commit (DELIVERY, never acceptance — the standing ruling)
