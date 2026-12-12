@@ -425,6 +425,10 @@ const FALLBACK_CRUMBS: Record<string, { group?: keyof Dictionary; label: keyof D
   // nav-fetch failure (the support-sessions rule — crumbs only; the
   // sidebar stays registry-driven).
   "crm/opportunities": { group: "crmNavSection", label: "crmOppBoardTitle" },
+  // -- PHASE-060 (W-177 — T-04, D-04): the campaigns console. The
+  // registry row crm.campaigns (contracts NAV_ITEMS, 180 → 181) drives
+  // the sidebar + ⌘K; this fallback covers nav-fetch failure only.
+  "crm/campaigns": { group: "crmNavSection", label: "crmCampaignTitle" },
 };
 
 /**

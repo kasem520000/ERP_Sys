@@ -29,6 +29,7 @@ import { RetentionService } from "./application/retention-service";
 import { ProgressBillingService } from "./application/progress-billing-service";
 import { FieldserviceService } from "./application/fieldservice-service";
 import { PipelineService } from "./application/pipeline-service";
+import { CampaignService } from "./application/campaign-service";
 import { LeadsController } from "./presentation/leads.controller";
 import { TasksController } from "./presentation/tasks.controller";
 import { ContractsController } from "./presentation/contracts.controller";
@@ -44,6 +45,7 @@ import { ProjectsIas23Controller } from "./presentation/projects-ias23.controlle
 import { ProjectsContractingController } from "./presentation/projects-contracting.controller";
 import { ProjectsFieldserviceController } from "./presentation/projects-fieldservice.controller";
 import { OpportunitiesController } from "./presentation/opportunities.controller";
+import { CampaignsController } from "./presentation/campaigns.controller";
 import * as store from "./infrastructure/crm.store";
 
 /**
@@ -135,6 +137,7 @@ export interface CrmContractBillingRunJobPayload {
     ProjectsContractingController,
     ProjectsFieldserviceController,
     OpportunitiesController,
+    CampaignsController,
   ],
   providers: [
     LeadService,
@@ -157,6 +160,7 @@ export interface CrmContractBillingRunJobPayload {
     ProgressBillingService,
     FieldserviceService,
     PipelineService,
+    CampaignService,
   ],
   exports: [LeadService, TaskService, ActivityService, ContractService, TimeEntryService, BillingRunService, WbsService, ProjectActualsService, ProjectBudgetService, EvmService, ChangeOrderService, Ias23Service, SubcontractService, RetentionService, ProgressBillingService],
 })

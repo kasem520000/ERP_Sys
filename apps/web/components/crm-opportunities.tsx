@@ -265,7 +265,7 @@ export function CrmOpportunitiesBoard({
         onDrop={() => {
           if (!closed) onDropStage(stage);
         }}
-        className={`flex min-w-[260px] flex-1 flex-col gap-3 rounded-xl border p-3 ${
+        className={`flex min-w-64 flex-1 flex-col gap-3 rounded-xl border p-3 ${
           closed ? "border-border/40 bg-muted/20" : "border-border bg-background"
         }`}
       >
@@ -293,7 +293,6 @@ export function CrmOpportunitiesBoard({
           {stageRows.map((row) => (
             // A plain draggable surface (the catalog Card is presentational
             // only — the token classes composed per DESIGN_SYSTEM §4).
-            // eslint-disable-next-line jsx-a11y/no-static-element-interactions
             <div
               key={row.id}
               role="button"

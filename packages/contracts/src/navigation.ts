@@ -356,6 +356,24 @@ export const NAV_ITEMS: readonly NavItem[] = [
     archetype: "dashboard",
     order: 10,
   },
+  // PHASE-060 (W-177 — T-04, D-04): the campaigns console — the CRM
+  // group's second item. The `crm.depth` feature key + the 0206-seeded
+  // `crm.campaigns` permission key gate it. The register + the
+  // LEAD|PARTNER attribution members + the memo costs (never
+  // auto-posted — the honest boundary) + the ROI read (the documented
+  // 30-day attribution window). NAV_ITEMS 180 → 181.
+  {
+    id: "crm.campaigns",
+    parentGroup: "crm",
+    label: { ar: "الحملات التسويقية", en: "Campaigns" },
+    icon: "pie-chart",
+    route: "/crm/campaigns",
+    featureKey: "crm.depth",
+    permission: "crm.campaigns",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 20,
+  },
   // PHASE-027 (wave F): installment plans — the v2.0 registry row
   // `sales.installment-plans` (NAVIGATION_MODEL §1.1): featureKey the
   // FEATURE_CATALOG `installments.plans` string; permission the exact

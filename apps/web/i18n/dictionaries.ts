@@ -3719,6 +3719,55 @@ export interface Dictionary {
   crmOppCreatedNotice: string;
   crmOppUpdatedNotice: string;
   crmOppDragHint: string;
+  // -- PHASE-060 (W-177 — T-04): the campaigns console ----------------------
+  crmCampaignTitle: string;
+  crmCampaignCreate: string;
+  crmCampaignCreateTitle: string;
+  crmCampaignCreateSubmit: string;
+  crmCampaignNameLabel: string;
+  crmCampaignNameArLabel: string;
+  crmCampaignStartsLabel: string;
+  crmCampaignEndsLabel: string;
+  crmCampaignNoteLabel: string;
+  crmCampaignEmpty: string;
+  crmCampaignNoneSelected: string;
+  crmCampaignEdit: string;
+  crmCampaignEditTitle: string;
+  crmCampaignEditSubmit: string;
+  crmCampaignStatusLabel: string;
+  crmCampaignStatusDraft: string;
+  crmCampaignStatusActive: string;
+  crmCampaignStatusCompleted: string;
+  crmCampaignStatusCancelled: string;
+  crmCampaignRoiRevenue: string;
+  crmCampaignRoiCost: string;
+  crmCampaignRoiPercent: string;
+  crmCampaignRoiInvoices: string;
+  crmCampaignRoiHint: string;
+  crmCampaignMembersTitle: string;
+  crmCampaignMembersEmpty: string;
+  crmCampaignMemberAdd: string;
+  crmCampaignMemberTitle: string;
+  crmCampaignMemberTypeLabel: string;
+  crmCampaignMemberLead: string;
+  crmCampaignMemberPartner: string;
+  crmCampaignMemberSubmit: string;
+  crmCampaignMemberAddedNotice: string;
+  crmCampaignMemberRemovedNotice: string;
+  crmCampaignCostsTitle: string;
+  crmCampaignCostsEmpty: string;
+  crmCampaignCostAdd: string;
+  crmCampaignCostTitle: string;
+  crmCampaignCostDateLabel: string;
+  crmCampaignCostAmountLabel: string;
+  crmCampaignCostCurrencyLabel: string;
+  crmCampaignCostCategoryLabel: string;
+  crmCampaignCostSubmit: string;
+  crmCampaignCostAddedNotice: string;
+  crmCampaignCostRemovedNotice: string;
+  crmCampaignRemove: string;
+  crmCampaignCreatedNotice: string;
+  crmCampaignUpdatedNotice: string;
 
   // GL project filter (the T44 projectId query param)
   accountingGlProjectFilter: string;
@@ -14181,6 +14230,55 @@ const ar: Dictionary = {
   crmOppCreatedNotice: "تم إنشاء الفرصة",
   crmOppUpdatedNotice: "تم تحديث الفرصة",
   crmOppDragHint: "اسحب البطاقة بين المراحل لنقلها — الإسقاط على مرحلة مفقودة يطلب السبب",
+  // -- PHASE-060 (W-177 — T-04): the campaigns console ----------------------
+  crmCampaignTitle: "الحملات التسويقية",
+  crmCampaignCreate: "حملة جديدة",
+  crmCampaignCreateTitle: "إنشاء حملة تسويقية",
+  crmCampaignCreateSubmit: "إنشاء",
+  crmCampaignNameLabel: "اسم الحملة",
+  crmCampaignNameArLabel: "الاسم بالعربية",
+  crmCampaignStartsLabel: "تاريخ البداية (YYYY-MM-DD)",
+  crmCampaignEndsLabel: "تاريخ النهاية (YYYY-MM-DD)",
+  crmCampaignNoteLabel: "ملاحظة",
+  crmCampaignEmpty: "لا توجد حملات بعد",
+  crmCampaignNoneSelected: "اختر حملة لعرض الأعضاء والتكاليف والعائد",
+  crmCampaignEdit: "تعديل",
+  crmCampaignEditTitle: "تعديل الحملة",
+  crmCampaignEditSubmit: "حفظ",
+  crmCampaignStatusLabel: "الحالة",
+  crmCampaignStatusDraft: "مسودة",
+  crmCampaignStatusActive: "جارية",
+  crmCampaignStatusCompleted: "مكتملة",
+  crmCampaignStatusCancelled: "ملغاة",
+  crmCampaignRoiRevenue: "الإيراد المنسوب",
+  crmCampaignRoiCost: "إجمالي التكاليف",
+  crmCampaignRoiPercent: "العائد %",
+  crmCampaignRoiInvoices: "الفواتير المنسوبة",
+  crmCampaignRoiHint: "الإيراد المنسوب = فواتير العملاء المنشورة للأعضاء خلال فترة الحملة و٣٠ يوماً بعدها — التكاليف سجل مذكرة ولا تُقيّد تلقائياً",
+  crmCampaignMembersTitle: "الأعضاء",
+  crmCampaignMembersEmpty: "لا يوجد أعضاء بعد",
+  crmCampaignMemberAdd: "إضافة عضو",
+  crmCampaignMemberTitle: "إضافة عضو إلى الحملة",
+  crmCampaignMemberTypeLabel: "نوع العضو",
+  crmCampaignMemberLead: "عميل محتمل",
+  crmCampaignMemberPartner: "عميل",
+  crmCampaignMemberSubmit: "إضافة",
+  crmCampaignMemberAddedNotice: "تمت إضافة العضو",
+  crmCampaignMemberRemovedNotice: "تمت إزالة العضو",
+  crmCampaignCostsTitle: "التكاليف",
+  crmCampaignCostsEmpty: "لا توجد تكاليف بعد",
+  crmCampaignCostAdd: "إضافة تكلفة",
+  crmCampaignCostTitle: "إضافة تكلفة",
+  crmCampaignCostDateLabel: "تاريخ التكلفة (YYYY-MM-DD)",
+  crmCampaignCostAmountLabel: "المبلغ",
+  crmCampaignCostCurrencyLabel: "العملة",
+  crmCampaignCostCategoryLabel: "الفئة",
+  crmCampaignCostSubmit: "إضافة",
+  crmCampaignCostAddedNotice: "تمت إضافة التكلفة",
+  crmCampaignCostRemovedNotice: "تمت إزالة التكلفة",
+  crmCampaignRemove: "إزالة",
+  crmCampaignCreatedNotice: "تم إنشاء الحملة",
+  crmCampaignUpdatedNotice: "تم تحديث الحملة",
 
   // GL project filter (the T44 projectId query param)
   accountingGlProjectFilter: "مشروع",
@@ -24577,6 +24675,55 @@ const en: Dictionary = {
   crmOppCreatedNotice: "Opportunity created",
   crmOppUpdatedNotice: "Opportunity updated",
   crmOppDragHint: "Drag a card between stages to move it — dropping on a Lost stage asks for the reason",
+  // -- PHASE-060 (W-177 — T-04): the campaigns console ----------------------
+  crmCampaignTitle: "Campaigns",
+  crmCampaignCreate: "New campaign",
+  crmCampaignCreateTitle: "Create campaign",
+  crmCampaignCreateSubmit: "Create",
+  crmCampaignNameLabel: "Campaign name",
+  crmCampaignNameArLabel: "Arabic name",
+  crmCampaignStartsLabel: "Starts on (YYYY-MM-DD)",
+  crmCampaignEndsLabel: "Ends on (YYYY-MM-DD)",
+  crmCampaignNoteLabel: "Note",
+  crmCampaignEmpty: "No campaigns yet",
+  crmCampaignNoneSelected: "Select a campaign to view its members, costs, and ROI",
+  crmCampaignEdit: "Edit",
+  crmCampaignEditTitle: "Edit campaign",
+  crmCampaignEditSubmit: "Save",
+  crmCampaignStatusLabel: "Status",
+  crmCampaignStatusDraft: "Draft",
+  crmCampaignStatusActive: "Active",
+  crmCampaignStatusCompleted: "Completed",
+  crmCampaignStatusCancelled: "Cancelled",
+  crmCampaignRoiRevenue: "Attributed revenue",
+  crmCampaignRoiCost: "Total costs",
+  crmCampaignRoiPercent: "ROI %",
+  crmCampaignRoiInvoices: "Attributed invoices",
+  crmCampaignRoiHint: "Attributed revenue = the members' POSTED invoices inside the campaign window + 30 days — costs are a memo register, never auto-posted",
+  crmCampaignMembersTitle: "Members",
+  crmCampaignMembersEmpty: "No members yet",
+  crmCampaignMemberAdd: "Add member",
+  crmCampaignMemberTitle: "Add a campaign member",
+  crmCampaignMemberTypeLabel: "Member type",
+  crmCampaignMemberLead: "Lead",
+  crmCampaignMemberPartner: "Customer",
+  crmCampaignMemberSubmit: "Add",
+  crmCampaignMemberAddedNotice: "Member added",
+  crmCampaignMemberRemovedNotice: "Member removed",
+  crmCampaignCostsTitle: "Costs",
+  crmCampaignCostsEmpty: "No costs yet",
+  crmCampaignCostAdd: "Add cost",
+  crmCampaignCostTitle: "Add a cost",
+  crmCampaignCostDateLabel: "Incurred on (YYYY-MM-DD)",
+  crmCampaignCostAmountLabel: "Amount",
+  crmCampaignCostCurrencyLabel: "Currency",
+  crmCampaignCostCategoryLabel: "Category",
+  crmCampaignCostSubmit: "Add",
+  crmCampaignCostAddedNotice: "Cost added",
+  crmCampaignCostRemovedNotice: "Cost removed",
+  crmCampaignRemove: "Remove",
+  crmCampaignCreatedNotice: "Campaign created",
+  crmCampaignUpdatedNotice: "Campaign updated",
 
   // GL project filter (the T44 projectId query param)
   accountingGlProjectFilter: "Project",

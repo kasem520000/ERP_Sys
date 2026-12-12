@@ -5533,6 +5533,66 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/crm/pipeline-stages/:id",
     permission: "crm.opportunities",
   },
+  // PHASE-060 (W-177 — T-04, dated 2026-12-12): the campaigns family
+  // binds the 0206-seeded crm.campaigns key (keys-seed-first honored:
+  // the seed landed at W-174). ROUTE_PERMISSIONS 1,617 → 1,627 (the TEN
+  // routes: the register's list/create/get/update + the members' list/
+  // add/remove + the costs' list/add/remove + the ROI read).
+  {
+    method: "GET",
+    path: "/api/v1/crm/campaigns",
+    permission: "crm.campaigns",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/crm/campaigns",
+    permission: "crm.campaigns",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/crm/campaigns/:id",
+    permission: "crm.campaigns",
+  },
+  {
+    method: "PUT",
+    path: "/api/v1/crm/campaigns/:id",
+    permission: "crm.campaigns",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/crm/campaigns/:id/members",
+    permission: "crm.campaigns",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/crm/campaigns/:id/members",
+    permission: "crm.campaigns",
+  },
+  {
+    method: "DELETE",
+    path: "/api/v1/crm/campaigns/:id/members/:memberId",
+    permission: "crm.campaigns",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/crm/campaigns/:id/costs",
+    permission: "crm.campaigns",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/crm/campaigns/:id/costs",
+    permission: "crm.campaigns",
+  },
+  {
+    method: "DELETE",
+    path: "/api/v1/crm/campaigns/:id/costs/:costId",
+    permission: "crm.campaigns",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/crm/campaigns/:id/roi",
+    permission: "crm.campaigns",
+  },
   {
     method: "GET",
     path: "/api/v1/crm/tasks",

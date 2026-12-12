@@ -342,3 +342,27 @@ export class OpportunityStageMoveError extends DomainError {
     super("OPPORTUNITY_STAGE_MOVE", message, details);
   }
 }
+
+// -- campaigns (PHASE-060 T-04; the campaigns family — S-02) -----------------
+
+/** Unknown or foreign campaign id (A7: no existence disclosure). */
+export class CampaignNotFoundError extends DomainError {
+  constructor(id: string) {
+    super("CAMPAIGN_NOT_FOUND", `campaign ${id} does not exist in this tenant`);
+  }
+}
+/** Campaign-level input validation (name shape, the date window order,
+ * a malformed status, the cost amount floor, …) — the 422 class. */
+export class CampaignInputInvalidError extends DomainError {
+  constructor(message: string, details?: Readonly<Record<string, unknown>>) {
+    super("CAMPAIGN_INPUT_INVALID", message, details);
+  }
+}
+/** The attribution member laws (D-04): a LEAD member requires the lead
+ * id; a PARTNER member requires the partner id; the member/cost being
+ * removed must be on THIS campaign (the A7-shaped scoping). */
+export class CampaignMemberError extends DomainError {
+  constructor(message: string, details?: Readonly<Record<string, unknown>>) {
+    super("CAMPAIGN_MEMBER", message, details);
+  }
+}

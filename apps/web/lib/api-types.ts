@@ -10836,3 +10836,61 @@ export interface WeightedPipelineWireRow {
   totalValue: string;
   weightedValue: string;
 }
+
+// ─── PHASE-060 (W-177 — T-04): the campaigns + the ROI wire rows ───
+
+/** The campaign row (the 0201 register — the store's CampaignRow). */
+export interface CampaignWireRow {
+  id: string;
+  createdAt: string;
+  updatedAt: string;
+  createdBy: string | null;
+  name: string;
+  nameAr: string | null;
+  status: "DRAFT" | "ACTIVE" | "COMPLETED" | "CANCELLED";
+  startsOn: string | null;
+  endsOn: string | null;
+  channelId: string | null;
+  note: string | null;
+  noteAr: string | null;
+}
+
+/** The attribution member row (the LEAD|PARTNER register — the store's
+ * CampaignMemberRow). */
+export interface CampaignMemberWireRow {
+  id: string;
+  createdAt: string;
+  campaignId: string;
+  memberType: "LEAD" | "PARTNER";
+  leadId: string | null;
+  partnerId: string | null;
+  joinedAt: string;
+  note: string | null;
+}
+
+/** The memo cost row (the register — never auto-posted; the store's
+ * CampaignCostRow). */
+export interface CampaignCostWireRow {
+  id: string;
+  createdAt: string;
+  campaignId: string;
+  incurredOn: string;
+  amount: string;
+  currencyCode: string;
+  category: string | null;
+  note: string | null;
+  noteAr: string | null;
+}
+
+/** The ROI read (D-04's attribution window law: the POSTED invoices of
+ * the member partners ∪ the lead-converted partners inside [starts_on,
+ * ends_on + 30 days] versus Σ costs; roiPercent NULL when the costs are
+ * 0 — the honest division guard, never an Infinity). */
+export interface CampaignRoiWireRow {
+  campaignId: string;
+  memberCount: number;
+  attributedRevenue: string;
+  totalCost: string;
+  roiPercent: string | null;
+  attributedInvoiceCount: number;
+}

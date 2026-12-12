@@ -74,11 +74,11 @@ describe("PHASE-058 W-147 — the governance boards' navigation rows (NAV_ITEMS 
     expect(NAV_GROUPS.length).toBe(15);
   });
 
-  it("NAV_ITEMS 156 → 170 — the governance eleven + the federation settings' three are the wave's exact count (PHASE-059 W-159 extends the standing count 170 → 171 — the platform jobs-console row; PHASE-059 W-161 extends the standing count 171 → 172 — the platform sandboxes-console row; PHASE-059 W-162 extends the standing count 172 → 173 — the platform status-ops console row; PHASE-059 W-163 extends the standing count 173 → 175 — the support workspace + KB authoring rows; PHASE-059 W-164 extends the standing count 175 → 176 — the tenant plane's system-health row; PHASE-059 W-167 extends the standing count 176 → 178 — the platform finops-console + cold-archival rows; PHASE-059 W-168 extends the standing count 178 → 179 — the tenant session-plane IP-allowlist settings row; PHASE-060 W-176 extends the standing count 179 → 180 — the CRM group's opportunity-pipeline row (the FIFTEENTH group, inserted after sales — the crm.depth flag + the 0206-seeded crm.opportunities key; the LEAD board untouched))", () => {
+  it("NAV_ITEMS 156 → 170 — the governance eleven + the federation settings' three are the wave's exact count (PHASE-059 W-159 extends the standing count 170 → 171 — the platform jobs-console row; PHASE-059 W-161 extends the standing count 171 → 172 — the platform sandboxes-console row; PHASE-059 W-162 extends the standing count 172 → 173 — the platform status-ops console row; PHASE-059 W-163 extends the standing count 173 → 175 — the support workspace + KB authoring rows; PHASE-059 W-164 extends the standing count 175 → 176 — the tenant plane's system-health row; PHASE-059 W-167 extends the standing count 176 → 178 — the platform finops-console + cold-archival rows; PHASE-059 W-168 extends the standing count 178 → 179 — the tenant session-plane IP-allowlist settings row; PHASE-060 W-176 extends the standing count 179 → 180 — the CRM group's opportunity-pipeline row (the FIFTEENTH group, inserted after sales — the crm.depth flag + the 0206-seeded crm.opportunities key; the LEAD board untouched); PHASE-060 W-177 extends the standing count 180 → 181 — the CRM group's campaigns-console row (the crm.depth flag + the 0206-seeded crm.campaigns key))", () => {
     expect(NAV_ITEMS.filter((item) => item.parentGroup === "governance")).toHaveLength(11);
     expect(NAV_ITEMS.filter((item) => item.id.startsWith("settings.federation_"))).toHaveLength(3);
-    // PHASE-060 W-176: +crm.opportunities (180)
-    expect(NAV_ITEMS).toHaveLength(180);
+    // PHASE-060 W-176: +crm.opportunities (180); W-177: +crm.campaigns (181)
+    expect(NAV_ITEMS).toHaveLength(181);
   });
 
   it("every governance row carries the 0187-seeded flag + permission; the federation rows the SSO flag", () => {
