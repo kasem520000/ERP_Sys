@@ -1,0 +1,11 @@
+35/35 checks passed.
+---
+> tsx scripts/check-id-ledger.ts
+[check-id-ledger] implemented: G 76 · INV 43 · BR 108 | reservations: 8 phases, 5 ids | phase docs scanned: 68 (95 claim ids, 2517 reference ids)
+[check-id-ledger] 0 errors, 0 warning(s) — OK
+---
+== i18n key parity: ar=10208 keys, en=10208 keys ==
+---
+> erp-platform@0.1.0 check:permissions-drift /home/z/ERP_Sys_fresh
+> tsx scripts/check-permissions-drift.ts
+[permissions-drift] OK — matrix 454 keys, seed 454 keys

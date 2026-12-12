@@ -1,6 +1,69 @@
 # Current State
 
-> **Status:** LIVING DOCUMENT — updated at every phase completion · **Updated:** 2026-12-11 (**PHASE-059 — Platform Operations & Trust delivered; the Stage-14 gate closed (CR-38)** — the 059 section below; the honest gap note: the 039…058 sections were never recorded here (the doc-drift the 059 master plan §0b named) — each phase's canonical record is its completion report under docs/implementation/phases/reports/; the section backfill rides the owner's dispatch; earlier: PHASE-038 delivered 2026-11-10)
+> **Status:** LIVING DOCUMENT — updated at every phase completion · **Updated:** 2026-12-12 (**PHASE-060 — Sales & CRM Depth delivered; the Wave-4 opener closed (CR-30)** — the 060 section below; the ID_LEDGER flip: implemented **G 76 · INV 43 · BR 108**; earlier: PHASE-059 delivered 2026-12-11 (the Stage-14 gate closed — CR-38's four pillars); the honest gap note carried: the 039…058 sections were never recorded here (the doc-drift the 059 master plan §0b named) — each phase's canonical record is its completion report under docs/implementation/phases/reports/; the section backfill rides the owner's dispatch; earliest recorded: PHASE-038 delivered 2026-11-10)
+
+> **PHASE-060 (2026-12-12) — Sales & CRM Depth — COMPLETE**
+> (Blueprint v3.0 wave 4 / CR-30 — the Wave-4 opener): migrations **0201–0211**
+> (schema_version 211) — the per-tenant pipeline stages
+> (`sales_pipeline_stages` — ordered positions, the OPEN|WON|LOST
+> classification, the probability defaults, the soft-disable, exactly ONE
+> won stage) + the opportunity register (`opportunities` — the source-lead
+> link, the value/currency, the probability override — **INV-043's
+> resolution rule: null = the stage default**; the audited transitions
+> through the append-only audit_events substrate; **INV-043's ONE shared
+> derivation** across board/list/forecast/KPI/report); the campaigns family
+> (`campaigns` + `campaign_members` (the LEAD|PARTNER attribution, the
+> NULLS NOT DISTINCT natural key) + `campaign_costs` — the memo register,
+> the accrual NOT auto-posted, the honest boundary — with the D-04 ROI
+> window (the member's POSTED invoices inside [starts_on, ends_on + 30
+> days] + the division guard)); the targets + territories
+> (`sales_targets` — REP|TEAM|TERRITORY × period with the vs-actual
+> **through the 057 dataset law** (executeDatasetQuery — never raw SQL at
+> the surface; the D-05 EMAIL-bridge reconciliation + the honest N/A
+> lanes) + `territories`/`territory_assignments` — the geographic tree with
+> THE OVERLAP LAW + the at-a-date resolution); the volume rebates
+> (`rebate_agreements` — append-only versions + `rebate_accruals` —
+> **G-75**: the period close posts the accrual matching the progress scale
+> exactly; the settlement through the EXISTING credit-note plane; the
+> 2195/5255 purpose pair); **the resolution precedence engine**
+> (`price_agreements` — the exactly-one customer axis, the quantity bounds,
+> the priority, the channel axis; `price_list_rules` — the FORMULA level at
+> the live moving-average cost with **the preview-parity law**;
+> `sales_channels` — the governed registry with **the migration-off-free-
+> text law** (new documents bind by id, historical text kept verbatim); the
+> ladder: agreement > channel price > formula > the BR-003 chain > base,
+> with **the trace breadcrumb frozen on every priced line**); the delivery
+> scheduling (the scheduled_date/window fields surfaced end-to-end + the
+> fulfillment-planning lane + the honest 056 fallback); the drop-ship
+> chain (`drop_ship_links` — **G-76**: the COGS recognized at supplier
+> ship-confirm with the three-distinct-timestamps proof + the 2196 transit
+> marker); the forecasting (`sales_forecasts` — the append-only per-period
+> snapshots + the trailing-closed-months baseline + the `sales_pipeline`
+> governed dataset); **the customer portal on its OWN shell**
+> (`portal_accounts` — the contact-scoped sealed-token login (the P-05/038
+> precedent, SHA-256+salt at rest) + the 12h stateless HMAC session —
+> NEVER a staff session, never identity-inheritance; the partner-scoped
+> statement/invoice/payment-link views; the dispute through the 059
+> pipeline with the honeypot + the 5/hour budget); and the credit scoring
+> (`partner_credit_scores` — the three-factor engine 40/30/30 (Decimal
+> end-to-end per ADR-0009), the A/B/C/D classes mapped to the 0057 columns,
+> the triggers through the crm_tasks substrate, the class flip through the
+> 039 review path — **the complements-never-duplicates law vs the dunning
+> ladder**). The web planes: the NINE consoles (opportunities · campaigns ·
+> targets · territories · forecasts · agreements · channels · rules ·
+> credit) + the portal shell — **NAV_ITEMS 188 (16 groups)**; the report
+> registry **154** (the window 60: `sales.rebate-accruals` +
+> `sales.pipeline-forecast` + the D-17 quartet reconciliation recorded in
+> the completion report §5); **ReportingCoreModule extracted** (the W-189
+> structural fix — the run/export engine moved DOWN, the depcruise
+> no-circular law honored). The final standing constants: the chain **211**
+> · the catalog **465** · the drift **454 = 454** · ROUTE_PERMISSIONS
+> **1,693** + SESSION_ROUTES **42** + PUBLIC_ROUTES **31** · the report
+> registry **154** · i18n **10,208 = 10,208** + mobile **371** · the unit
+> battery **2,942** · the DB suite **431 files · 6,101 GREEN** · implemented
+> **G 76 · INV 43 · BR 108** — G-75…G-76 + INV-043 discharged (each ATOMIC
+> with its writer wave per the D-20 law); BR-003/BR-001 extended with the
+> dated notes, never new ids.
 
 What actually exists in this repository right now. Paired with
 [../planning/IMPLEMENTATION_STATUS.md](../planning/IMPLEMENTATION_STATUS.md) (phase

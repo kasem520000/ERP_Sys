@@ -1,4 +1,53 @@
-> **Status:** LIVING DOCUMENT — append-only, newest first · **Updated:** 2026-12-11 (**PHASE-059 COMPLETE — PLATFORM OPERATIONS & TRUST CLOSED; THE STAGE-14 "ENTERPRISE" GATE DELIVERED (CR-38)** — the newest entry below; the honest gap note recorded there: the 049…058 closure entries were never recorded in this changelog — each phase's canonical record is its completion report; earlier: PHASE-048 COMPLETE 2026-11-21 (W-15 the closure wave on the owner-accepted W-14 head a932b1e — the canon docs + THE ID_LEDGER FLIP (implemented G 58 · INV 33 · BR 96) + the full gate sweep 3,807/3,807 + the completion report + the triple flip + the archive + the tag phase/048)**)
+> **Status:** LIVING DOCUMENT — append-only, newest first · **Updated:** 2026-12-12 (**PHASE-060 COMPLETE — SALES & CRM DEPTH CLOSED; THE WAVE-4 OPENER DELIVERED (CR-30)** — the newest entry below; the ID_LEDGER flip **implemented G 76 · INV 43 · BR 108**; earlier: PHASE-059 COMPLETE 2026-12-11 (the Stage-14 "enterprise" gate — CR-38's four pillars; the honest gap note recorded there: the 049…058 closure entries were never recorded in this changelog — each phase's canonical record is its completion report) · PHASE-048 COMPLETE 2026-11-21 (W-15 the closure wave on the owner-accepted W-14 head a932b1e))**
+
+- 2026-12-12 — **PHASE-060 COMPLETE — SALES & CRM DEPTH CLOSED; THE
+  WAVE-4 OPENER DELIVERED (CR-30)**
+  (W-173…W-189, every step pushed at its own commit under the standing order
+  «عند الانتهاء من أي خطوة ادفعها إلى المستودع»; the W-190 closure on the
+  W-189 gates head `bb7a6920`). **The sales & CRM depth plane now exists**:
+  the migration chain **0201–0211** (the chain 200 → 211) — the per-tenant
+  pipeline stages + the opportunity register (the audited transitions
+  through the append-only audit_events substrate; **INV-043's ONE shared
+  derivation** across board/list/forecast/KPI/report); the campaigns family
+  (the LEAD|PARTNER attribution + the memo costs — the accrual NOT
+  auto-posted, the honest boundary — + the D-04 ROI window); the targets +
+  territories (the vs-actual through the 057 dataset law — never raw SQL at
+  the surface; THE OVERLAP LAW); the volume rebates (**G-75**: the
+  append-only agreements + the period-close accrual matching the progress
+  scale exactly + the credit-note settlement + the 2195/5255 purpose
+  pair); **the resolution precedence engine** (agreement > channel price >
+  formula > the BR-003 chain > base — the trace breadcrumb frozen on every
+  priced line, the preview-parity law, the migration-off-free-text law for
+  the governed channels registry); the delivery scheduling (the scheduled
+  lane + the honest 056 fallback); the drop-ship chain (**G-76**: the COGS
+  recognized at supplier ship-confirm with the three-distinct-timestamps
+  proof + the 2196 transit marker); the forecasting (the weighted pipeline
+  + the trailing-closed-months baseline + the append-only snapshots + the
+  `sales_pipeline` governed dataset); **the customer portal on its OWN
+  shell** (`/{locale}/portal` — the contact-scoped sealed-token login + the
+  12h stateless HMAC session, NEVER a staff session; the partner-scoped
+  views; the dispute through the 059 pipeline); and the credit scoring (the
+  three-factor engine 40/30/30 + the triggers through the crm_tasks
+  substrate + the complements-never-duplicates law vs the dunning ladder).
+  The final constants: the chain **211** · the catalog **465** · the drift
+  **454 = 454** · ROUTE_PERMISSIONS **1,693** + SESSION_ROUTES **42** +
+  PUBLIC_ROUTES **31** · NAV_ITEMS **188** (the groups 14 → **16** — the
+  CRM group at position 3 + التسعير the SIXTEENTH) · the registry **154**
+  (the window 60) · i18n **10,208 = 10,208** + mobile 371 · the battery
+  **2,942** · the DB suite **431 · 6,101 GREEN** · implemented **G 76 ·
+  INV 43 · BR 108** — G-75…G-76 + INV-043 discharged per the D-20 law (each
+  ATOMIC with its writer wave), BR-003/BR-001 extended never new.
+  **THE W-189 TRIO** (each self-caught, fixed in the same increment,
+  re-proven at the same path): **the three-module indirect cycle repaired
+  STRUCTURALLY** (Sales → PlatformOps → Reporting → Sales — the W-186
+  edge's own miss; forwardRef patched the runtime and depcruise REJECTED
+  it; ReportingCoreModule extracted — the engine down per DEPENDENCY_RULES
+  §2.1's own letter, the W-157 seam precedent one level up) · the boot-set
+  known-permission lag (the W-179/W-185 report keys added at the module's
+  boot set) · the pin-site lag re-hit (NINE stale copies: the registry
+  152 → 154 ×6 + the dataset 12 → 13 ×1 + the provisioning 84 → 87/61 → 64
+  ×2). The archive `ERP_PLATFORM_PHASE060.zip` + the tag `phase/060` follow
+  as the closure's last step. NOT production approval — تسليم لا قبول.
 
 - 2026-12-11 — **PHASE-059 COMPLETE — PLATFORM OPERATIONS & TRUST CLOSED;
   THE STAGE-14 "ENTERPRISE" GATE DELIVERED (CR-38)**
