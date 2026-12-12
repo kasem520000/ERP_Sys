@@ -1,0 +1,184 @@
+
+> @erp/api@0.1.0 test:db /home/z/ERP_Sys_fresh/apps/api
+> vitest run --config vitest.db.config.ts src/__db__/manufacturing/mto-lifecycle.spec.ts src/__db__/manufacturing/mto-reservation-page.spec.ts src/__db__/manufacturing/mto-surplus-cancel.spec.ts src/__db__/manufacturing/orders.spec.ts src/__db__/manufacturing/planning-explain-budgets.db.spec.ts src/__db__/manufacturing/planning-goldens.spec.ts src/__db__/manufacturing/qc.spec.ts src/__db__/manufacturing/reservation-basis.spec.ts src/__db__/manufacturing/reservation-hard-protection.spec.ts src/__db__/manufacturing/reservation-hard-review.spec.ts src/__db__/manufacturing/reservation-overcommit.spec.ts src/__db__/manufacturing/rework-costing.spec.ts src/__db__/manufacturing/routing-execution.spec.ts src/__db__/manufacturing/standard-costing.spec.ts src/__db__/manufacturing/wip-recon.spec.ts src/__db__/master-data-flows.db.spec.ts src/__db__/master-data-http.db.spec.ts src/__db__/master-data-perf.db.spec.ts src/__db__/mfa-policy.db.spec.ts src/__db__/notes/inv-024.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys_fresh/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... ok
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+
+creating configuration files ... 
+ok
+
+running bootstrap script ... 
+ok
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys_fresh/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-12 21:56:17.294 UTC [31440] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-12 21:56:17.294 UTC [31440] LOG:  listening on IPv6 address "::1", port 43607
+2026-12-12 21:56:17.294 UTC [31440] LOG:  listening on IPv4 address "127.0.0.1", port 43607
+
+2026-12-12 21:56:17.297 UTC [31440] LOG:  listening on Unix socket "/tmp/.s.PGSQL.43607"
+
+2026-12-12 21:56:17.303 UTC [31443] LOG:  database system was shut down at 2026-12-12 21:56:17 UTC
+
+2026-12-12 21:56:17.305 UTC [31440] LOG:  database system is ready to accept connections
+
+{"level":30,"time":1797112608352,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1797112608353,"service":"erp-api","module":"notifications","channel":"fcm","disabled":true,"msg":"fcm channel DISABLED (FCM_CREDENTIALS unset) — pushes are logged + dropped as ok:false"}
+{"level":30,"time":1797112609897,"service":"erp-api","module":"identity","user_id":"01a26c42-32c9-7000-b1e0-6465fb473bb2","msg":"login refused: policy-mandated mfa enrollment required"}
+{"level":30,"time":1797112610964,"service":"erp-api","module":"identity","user_id":"01a26c42-32c9-7000-b1e0-6465fb473bb2","msg":"mfa enrollment bootstrap session issued"}
+{"level":40,"time":1797112612257,"service":"erp-api","module":"identity","admin_id":"01a26c42-32c9-7000-b1e0-6465fb473bb2","target_user_id":"01a26c42-32c9-7000-b1e0-6465fb473bb2","factors_removed":1,"msg":"admin-assisted mfa reset"}
+{"level":30,"time":1797112612535,"service":"erp-api","module":"identity","user_id":"01a26c42-32c9-7000-b1e0-6465fb473bb2","msg":"login refused: policy-mandated mfa enrollment required"}
+{"level":30,"time":1797112612839,"service":"erp-api","module":"identity","user_id":"01a26c42-32c9-7000-b1e0-6465fb473bb2","msg":"login refused: policy-mandated mfa enrollment required"}
+{"level":30,"time":1797112612843,"service":"erp-api","module":"http","correlation_id":"01a26c42-46e7-7000-8875-2f0d834c43c6","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":423,"duration_ms":259,"msg":"request completed"}
+{"level":30,"time":1797112613157,"service":"erp-api","module":"identity","user_id":"01a26c42-32c9-7000-b1e0-6465fb473bb2","msg":"mfa enrollment bootstrap session issued"}
+{"level":30,"time":1797112613158,"service":"erp-api","module":"http","correlation_id":"01a26c42-4806-7000-8b58-e02bb614eff9","action":"request","method":"POST","path":"/api/v1/identity/mfa/bootstrap","status":200,"duration_ms":288,"msg":"request completed"}
+{"level":30,"time":1797112613172,"service":"erp-api","module":"http","correlation_id":"01a26c42-492a-7000-9c57-b349e694b5f8","action":"request","method":"GET","path":"/api/v1/tenancy/entitlements","status":423,"duration_ms":10,"msg":"request completed"}
+{"level":30,"time":1797112613193,"service":"erp-api","module":"http","correlation_id":"01a26c42-4936-7000-95be-a113d549259a","action":"request","method":"GET","path":"/api/v1/identity/sessions/current","status":200,"duration_ms":19,"msg":"request completed"}
+{"level":30,"time":1797112613243,"service":"erp-api","module":"http","correlation_id":"01a26c42-494b-7000-87c4-590023c07c83","action":"request","method":"POST","path":"/api/v1/identity/mfa/totp/enroll","status":200,"duration_ms":48,"msg":"request completed"}
+{"level":30,"time":1797112613276,"service":"erp-api","module":"http","correlation_id":"01a26c42-4984-7000-a450-7562bffa570e","action":"request","method":"POST","path":"/api/v1/identity/mfa/totp/verify","status":200,"duration_ms":24,"msg":"request completed"}
+{"level":30,"time":1797112613295,"service":"erp-api","module":"http","correlation_id":"01a26c42-49a4-7000-adaf-d804c8d86ed9","action":"request","method":"GET","path":"/api/v1/tenancy/entitlements","status":200,"duration_ms":11,"msg":"request completed"}
+{"level":30,"time":1797112613341,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ✓ src/__db__/mfa-policy.db.spec.ts (9 tests) 6214ms
+   ✓ MFA enforcement matrix (PHASE-024 T4; ADR-0015 §4) > baseline: no policy anywhere → MFA stays optional (expand-contract default)  437ms
+   ✓ MFA enforcement matrix (PHASE-024 T4; ADR-0015 §4) > plan mandates the role → login refused with enrollmentRequired until enrolled  363ms
+   ✓ MFA enforcement matrix (PHASE-024 T4; ADR-0015 §4) > bootstrap: ineligible users get 409 (the restricted session is never handed out)  523ms
+   ✓ MFA enforcement matrix (PHASE-024 T4; ADR-0015 §4) > bootstrap → gated session → enroll+verify → gate flips → code login works  726ms
+   ✓ MFA enforcement matrix (PHASE-024 T4; ADR-0015 §4) > tenant override custom [role] mandates even when the plan does not  558ms
+   ✓ MFA enforcement matrix (PHASE-024 T4; ADR-0015 §4) > admin reset clears the factors (audited) → next login is enrollment-gated again  301ms
+   ✓ MFA enforcement at the HTTP surface (the golden path) > 423 MFA_REQUIRED carries details.enrollmentRequired; bootstrap issues the gated session; the route gate holds; verify unlocks  761ms
+{"level":30,"time":1797112614192,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1797112614192,"service":"erp-api","module":"notifications","channel":"fcm","disabled":true,"msg":"fcm channel DISABLED (FCM_CREDENTIALS unset) — pushes are logged + dropped as ok:false"}
+{"level":30,"time":1797112614663,"service":"erp-api","module":"http","correlation_id":"01a26c42-4dfb-7000-99f6-db1528a51657","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":268,"msg":"request completed"}
+{"level":30,"time":1797112614861,"service":"erp-api","module":"http","correlation_id":"01a26c42-4f0a-7000-b26a-f4fdf7fba5f5","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":194,"msg":"request completed"}
+{"level":30,"time":1797112614905,"service":"erp-api","module":"http","correlation_id":"01a26c42-4fd2-7000-91ef-b82d15b59ec5","action":"request","method":"POST","path":"/api/v1/partners/partners","status":200,"duration_ms":39,"msg":"request completed"}
+{"level":30,"time":1797112614945,"service":"erp-api","module":"http","correlation_id":"01a26c42-4ffb-7000-b36c-75e195a6ae25","action":"request","method":"GET","path":"/api/v1/partners/partners","status":200,"duration_ms":37,"msg":"request completed"}
+{"level":30,"time":1797112614955,"service":"erp-api","module":"http","correlation_id":"01a26c42-5022-7000-af8b-9d3b33b3bdb5","action":"request","method":"POST","path":"/api/v1/partners/partners","status":403,"duration_ms":9,"msg":"request completed"}
+{"level":30,"time":1797112614972,"service":"erp-api","module":"http","correlation_id":"01a26c42-502e-7000-bca4-c4c68e669412","action":"request","method":"POST","path":"/api/v1/items/import-jobs","status":403,"duration_ms":14,"msg":"request completed"}
+{"level":30,"time":1797112614986,"service":"erp-api","module":"http","correlation_id":"01a26c42-5040-7000-8f36-7623b6002566","action":"request","method":"POST","path":"/api/v1/partners/partners","status":422,"duration_ms":10,"msg":"request completed"}
+{"level":30,"time":1797112615043,"service":"erp-api","module":"http","correlation_id":"01a26c42-5057-7000-b686-a1bec0e5dfe6","action":"request","method":"POST","path":"/api/v1/partners/partners","status":404,"duration_ms":44,"msg":"request completed"}
+{"level":30,"time":1797112615077,"service":"erp-api","module":"http","correlation_id":"01a26c42-509a-7000-9b5e-6bf99d5b9aee","action":"request","method":"PATCH","path":"/api/v1/partners/partners/01a26c42-4fed-7000-be0b-33b6361f4b99","status":404,"duration_ms":11,"msg":"request completed"}
+{"level":30,"time":1797112615102,"service":"erp-api","module":"http","correlation_id":"01a26c42-50b7-7001-8fac-c3bc9b80de9b","action":"request","method":"GET","path":"/api/v1/partners/partners/01a26c42-50b7-7000-82ac-f0b0089bd910","status":404,"duration_ms":7,"msg":"request completed"}
+{"level":30,"time":1797112615137,"service":"erp-api","module":"http","correlation_id":"01a26c42-50bf-7000-b74b-39872df20caa","action":"request","method":"GET","path":"/api/v1/partners/partners/01a26c42-4a76-7001-a67b-fb65bd3b44a0","status":404,"duration_ms":34,"msg":"request completed"}
+{"level":30,"time":1797112615149,"service":"erp-api","module":"http","correlation_id":"01a26c42-50e2-7000-9962-071b6c612dbc","action":"request","method":"GET","path":"/api/v1/partners/partners","status":200,"duration_ms":11,"msg":"request completed"}
+{"level":30,"time":1797112615161,"service":"erp-api","module":"http","correlation_id":"01a26c42-50ee-7000-9c4e-ca5fd6a21c5f","action":"request","method":"GET","path":"/api/v1/items/uoms","status":200,"duration_ms":11,"msg":"request completed"}
+{"level":30,"time":1797112615172,"service":"erp-api","module":"http","correlation_id":"01a26c42-50fa-7000-b0ea-f91a697c2df9","action":"request","method":"GET","path":"/api/v1/partners/credit-terms","status":200,"duration_ms":10,"msg":"request completed"}
+{"level":30,"time":1797112615188,"service":"erp-api","module":"http","correlation_id":"01a26c42-5105-7000-b27d-ae08e0fd105b","action":"request","method":"POST","path":"/api/v1/partners/partners","status":200,"duration_ms":15,"msg":"request completed"}
+{"level":30,"time":1797112615207,"service":"erp-api","module":"http","correlation_id":"01a26c42-5116-7000-8901-d9a0cafc8d7b","action":"request","method":"POST","path":"/api/v1/partners/partners","status":200,"duration_ms":17,"msg":"request completed"}
+{"level":30,"time":1797112615242,"service":"erp-api","module":"http","correlation_id":"01a26c42-5128-7000-b122-f3202e4f4384","action":"request","method":"POST","path":"/api/v1/partners/partners","status":200,"duration_ms":34,"msg":"request completed"}
+{"level":30,"time":1797112615256,"service":"erp-api","module":"http","correlation_id":"01a26c42-514b-7000-af4d-0e68ffa22103","action":"request","method":"POST","path":"/api/v1/partners/partners","status":200,"duration_ms":13,"msg":"request completed"}
+{"level":30,"time":1797112615271,"service":"erp-api","module":"http","correlation_id":"01a26c42-515a-7000-b1c3-89602a28fa65","action":"request","method":"POST","path":"/api/v1/partners/partners","status":200,"duration_ms":13,"msg":"request completed"}
+{"level":30,"time":1797112615286,"service":"erp-api","module":"http","correlation_id":"01a26c42-5168-7000-b34b-4a1e6f833c8d","action":"request","method":"GET","path":"/api/v1/partners/partners?limit=3","status":200,"duration_ms":14,"msg":"request completed"}
+{"level":30,"time":1797112615294,"service":"erp-api","module":"http","correlation_id":"01a26c42-5178-7000-85c3-144e6f572649","action":"request","method":"GET","path":"/api/v1/partners/partners?limit=3&cursor=eyJvZmZzZXQiOjN9","status":200,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1797112615306,"service":"erp-api","module":"http","correlation_id":"01a26c42-5180-7000-a1dc-f0f3772006a4","action":"request","method":"GET","path":"/api/v1/partners/search?q=%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85%D9%8A%D8%A9","status":200,"duration_ms":10,"msg":"request completed"}
+{"level":30,"time":1797112615363,"service":"erp-api","module":"http","correlation_id":"01a26c42-51b7-7000-8e80-5ea952bd5564","action":"request","method":"POST","path":"/api/v1/items/items","status":200,"duration_ms":12,"msg":"request completed"}
+{"level":30,"time":1797112615405,"service":"erp-api","module":"http","correlation_id":"01a26c42-51c5-7000-ad03-5d2edf878577","action":"request","method":"POST","path":"/api/v1/items/resolve-price","status":200,"duration_ms":40,"msg":"request completed"}
+{"level":30,"time":1797112615458,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ✓ src/__db__/master-data-http.db.spec.ts (10 tests) 1999ms
+(node:31505) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/__db__/manufacturing/reservation-hard-review.spec.ts (5 tests) 3281ms
+   ✓ the hard-review regression tests — the negative-stock bypass and the delivery identity hole, both closed > (k) THE NEGATIVE-STOCK POLICY NEVER DISABLES THE PROTECTION: with the policy ON another order's delivery and a manual issue are REJECTED; the free (unreserved) portion still goes negative by policy; the pool floor above zero still binds; the beneficiary still ships  486ms
+   ✓ the hard-review regression tests — the negative-stock bypass and the delivery identity hole, both closed > (l) THE DELIVERY IDENTITY CONTRACT: a foreign order line, an item mismatch, a warehouse mismatch, and duplicate bindings are REJECTED at create AND at post (create bypassed — zero residue); partial and concurrent settlements still settle exactly; a post that fails after its plans leaves ZERO residue  936ms
+   ✓ the hard-review regression tests — the negative-stock bypass and the delivery identity hole, both closed > (m) THE ATP PROTECTION STANDING at the promise point: UNPROTECTED vs PARTIALLY_PROTECTED vs FULLY_PROTECTED relative to the REMAINING qty, with the protected/unprotected QUANTITIES and the bilingual advisory note — and a shortage NEVER blocks issuing a sales order (the backorder law)  515ms
+ ✓ src/__db__/manufacturing/reservation-hard-protection.spec.ts (10 tests) 2912ms
+   ✓ the reservation hard protection — no other order or issue path consumes the reserved quantity; the beneficiary can; the unlock is explicit and audited > (c) PARTIAL DELIVERY + the interleaved theft attempts: each partial shipment retires only its share, the remainder stays protected, the final shipment completes the line  393ms
+   ✓ the reservation hard protection — no other order or issue path consumes the reserved quantity; the beneficiary can; the unlock is explicit and audited > (d) THE SURPLUS: an over-producing MO's excess is blocked while held, then RELEASED at the line's full delivery — and the freed stock serves a NEW order  370ms
+   ✓ the reservation hard protection — no other order or issue path consumes the reserved quantity; the beneficiary can; the unlock is explicit and audited > (j) ATP STANDING + THE BACKORDER LAW: an UNRESERVED line's OK verdict carries the UNPROTECTED standing and the advisory note; an ALLOCATED line carries PROTECTED_BY_RESERVATION; and a stock shortage NEVER blocks issuing a sales order  315ms
+ ✓ src/__db__/manufacturing/mto-reservation-page.spec.ts (2 tests) 2756ms
+   ✓ PHASE-043 audit round 3 — the reservation query limits (the settlement sees the WHOLE MTO chain, never a page) > arm (a) — THE 200-RESERVATION PAGE: 201 newer manual reservations push the MTO holder off the newest-200 page; the order's CANCEL still releases it (pre-fix: the holder leaked ACTIVE forever)  1449ms
+   ✓ PHASE-043 audit round 3 — the reservation query limits (the settlement sees the WHOLE MTO chain, never a page) > arm (b) — THE 100-MO PAGE: 100 filler DRAFT MOs keep the victim MO off the oldest-100 page; the order's CANCEL still releases its holder (pre-fix: the victim's holder leaked ACTIVE forever)  1243ms
+ ✓ src/__db__/master-data-perf.db.spec.ts (3 tests) 2125ms
+ ✓ src/__db__/manufacturing/mto-surplus-cancel.spec.ts (5 tests) 1654ms
+   ✓ PHASE-043 audit round 2, item 1 — the MTO surplus and the order-side terminations > MULTIPLE MOs for one line (6+6): the partial settles oldest-first, the repeat delivery finishes the line, the final surplus RELEASES  366ms
+   ✓ PHASE-043 audit round 2, item 1 — the MTO surplus and the order-side terminations > PARTIAL delivery then CANCEL (and the CLOSE twin): the remaining MTO coverage releases, the already-shipped part stays consumed  509ms
+ ✓ src/__db__/manufacturing/planning-goldens.spec.ts (13 tests) 1227ms
+ ✓ src/__db__/manufacturing/qc.spec.ts (6 tests) 904ms
+ ✓ src/__db__/manufacturing/orders.spec.ts (7 tests) 992ms
+ ✓ src/__db__/notes/inv-024.spec.ts (2 tests) 956ms
+   ✓ INV-024 — every live status carries its note; every terminal status contributes zero > walks one note per terminal state; the live register follows custody exactly  362ms
+ ✓ src/__db__/manufacturing/mto-lifecycle.spec.ts (5 tests) 782ms
+   ✓ PHASE-043 audit item 4 — the MTO chain from sales order to delivery > partial delivery: the MTO reservation settles PARTIALLY (the remainder stays ACTIVE at the exact remaining qty), the repeat delivery consumes the rest  321ms
+2026-12-12 21:57:14.577 UTC [31594] ERROR:  new row for relation "production_order_operations" violates check constraint "ck_production_order_operations_scrap"
+2026-12-12 21:57:14.577 UTC [31594] STATEMENT:  INSERT INTO production_order_operations
+	           (id, tenant_id, order_id, routing_id, sequence, work_center_id, status,
+	            std_setup_time, std_run_time, std_fixed_rate, std_var_rate, scrap_qty, scrap_reason_code)
+	         VALUES (gen_random_uuid(), erp.current_tenant_id(), $1, $2, 30, $3, 'PENDING',
+	                 0, 0, 0, 0, 5, NULL)
+
+ ✓ src/__db__/manufacturing/routing-execution.spec.ts (11 tests) 591ms
+ ✓ src/__db__/manufacturing/reservation-basis.spec.ts (6 tests) 463ms
+2026-12-12 21:57:15.470 UTC [31595] ERROR:  new row for relation "item_standard_costs" violates check constraint "ck_item_standard_costs_total"
+2026-12-12 21:57:15.470 UTC [31595] STATEMENT:  INSERT INTO item_standard_costs
+	           (id, tenant_id, item_id, version_no, status, material_cost, labor_cost,
+	            overhead_cost, total_cost, overhead_sub_splits, source)
+	         VALUES (gen_random_uuid(), erp.current_tenant_id(), $1, 99, 'DRAFT',
+	                 10, 3, 2, 16, '[]'::jsonb, 'MANUAL')
+
+ ✓ src/__db__/manufacturing/standard-costing.spec.ts (12 tests) 591ms
+ ✓ src/__db__/manufacturing/rework-costing.spec.ts (7 tests) 336ms
+ ✓ src/__db__/master-data-flows.db.spec.ts (14 tests) 344ms
+ ✓ src/__db__/manufacturing/wip-recon.spec.ts (4 tests) 213ms
+ ✓ src/__db__/manufacturing/reservation-overcommit.spec.ts (5 tests) 249ms
+ ✓ src/__db__/manufacturing/planning-explain-budgets.db.spec.ts (4 tests) 214ms
+
+ Test Files  20 passed (20)
+      Tests  140 passed (140)
+   Start at  21:56:15
+   Duration  61.83s (transform 11.57s, setup 0ms, collect 21.12s, tests 28.80s, environment 0ms, prepare 118ms)
+
+2026-12-12 21:57:17.505 UTC [31440] LOG:  received fast shutdown request
+2026-12-12 21:57:17.505 UTC [31440] LOG:  aborting any active transactions
+2026-12-12 21:57:17.505 UTC [31605] FATAL:  terminating connection due to administrator command
+2026-12-12 21:57:17.533 UTC [31600] FATAL:  terminating connection due to administrator command
+2026-12-12 21:57:17.533 UTC [31440] LOG:  background worker "logical replication launcher" (PID 31446) exited with exit code 1
+
+(node:31505) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(node:31505) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-12-12 21:57:17.541 UTC [31441] LOG:  shutting down
+2026-12-12 21:57:17.541 UTC [31441] LOG:  checkpoint starting: shutdown immediate
+
+2026-12-12 21:57:17.657 UTC [31441] LOG:  checkpoint complete: wrote 7234 buffers (44.2%); 0 WAL file(s) added, 0 removed, 5 recycled; write=0.062 s, sync=0.054 s, total=0.116 s; sync files=4323, longest=0.037 s, average=0.001 s; distance=77225 kB, estimate=77225 kB; lsn=0/6048F50, redo lsn=0/6048F50
+
+2026-12-12 21:57:17.673 UTC [31440] LOG:  database system is shut down
+
+EXIT=0 VERDICT=GREEN(exit=0 summary=0)

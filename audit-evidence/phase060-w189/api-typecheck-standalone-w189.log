@@ -1,0 +1,5 @@
+
+> @erp/api@0.1.0 typecheck /home/z/ERP_Sys_fresh/apps/api
+> tsc --noEmit -p tsconfig.json
+
+API_STANDALONE_EXIT=0

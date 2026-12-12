@@ -105,7 +105,24 @@ import { getBoss } from "../../infra/jobs/boss";
     // the dispute arm routes onto the EXISTING support ticket pipeline
     // (SupportService.submitPortalDispute — the typed INVOICE_DISPUTE
     // category); platform_ops imports neither sales nor its dependants,
-    // so no cycle.
+    // so no DIRECT cycle.
+    //
+    // PHASE-060 (W-189 — T-16, dated 2026-12-12 — THE GATES WAVE'S OWN
+    // CATCH + STRUCTURAL FIX, disclosed at audit-evidence/phase060-w189/):
+    // the W-186 edge above closed an INDIRECT three-module cycle —
+    // Sales → PlatformOps → Reporting → Sales — that the W-186 comment's
+    // own "no cycle" note missed (platform_ops imported the FULL
+    // ReportingModule, whose SalesModule import completes the loop). The
+    // full-AppModule boots (the soak/fcm/webhook isolates) crashed with
+    // UndefinedModuleException ("ReportingModule imports[7] is undefined"
+    // — the SalesModule binding read mid-evaluation) and depcruise's
+    // no-circular gate flagged the loop. THE FIX (the structural one,
+    // DEPENDENCY_RULES §2.1's own letter — «cyclic needs move
+    // responsibility down»): the run/export ENGINE moved DOWN into the
+    // new ReportingCoreModule and platform_ops re-pointed at IT — this
+    // edge stays plain (no forwardRef patch-over: the loop no longer
+    // exists), and the same-increment re-runs prove the full-AppModule
+    // boots GREEN.
     PlatformOpsModule,
   ],
   controllers: [

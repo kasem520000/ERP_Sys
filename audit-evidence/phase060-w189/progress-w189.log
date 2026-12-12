@@ -1,0 +1,115 @@
+[21:20:46] W-189 sweep start — the 465-catalog head (the chain 0211, the registry 154)
+[21:20:46] PHASE 1 — the pre-isolation mandate (the NINETEEN standing isolates, standalone)
+[21:21:08]   isolate-soak FAILED
+[21:21:29]   isolate-fcm FAILED
+[21:21:44]   isolate-email GREEN
+[21:21:52]   isolate-cmms-sweep GREEN
+[21:22:02]   isolate-quality-sweep GREEN
+[21:22:11]   isolate-trade-sweep GREEN
+[21:22:19]   isolate-workflow-sweep GREEN
+[21:22:28]   isolate-guarantees-sweep GREEN
+[21:22:37]   isolate-tax-sweep GREEN
+[21:22:57]   isolate-webhook-sweep FAILED
+[21:23:06]   isolate-store-import GREEN
+[21:23:16]   isolate-carrier-poll GREEN
+[21:23:24]   isolate-bank-feed-fetch GREEN
+[21:23:33]   isolate-schedule-delivery-sweep GREEN
+[21:23:42]   isolate-alert-eval-sweep GREEN
+[21:23:51]   isolate-kpi-snapshot-sweep GREEN
+[21:23:59]   isolate-retention-sweep GREEN
+[21:24:07]   isolate-ldap-sync GREEN
+[21:24:15]   isolate-fraud-eval-sweep GREEN
+[21:24:15] PHASE 2 — the chain-from-zero proofs (the chain 0211 from zero, twice)
+[21:24:21]   chain-from-zero-1 GREEN: CHAIN_211_APPLIED — schema_version=211 · journal=211
+[21:24:27]   chain-from-zero-2 GREEN: CHAIN_211_APPLIED — schema_version=211 · journal=211
+[21:24:27] PHASE 3 — the chunked DB sweep (smoke + a1–a18 + b1–b3 + c1–c2 + d1–d4)
+[21:24:54]   chunk-smoke GREEN:  Tests 2640 passed (2640)
+[21:25:27]   chunk-a1 FAILED
+[21:26:16]   chunk-a2 FAILED
+[21:26:49]   chunk-a3 FAILED
+[21:28:01]   chunk-a4 FAILED
+[21:29:02]   chunk-a5 FAILED
+[21:30:17]   chunk-a6 FAILED
+[21:30:54]   chunk-a7 GREEN:  Tests 115 passed (115)
+[21:31:12]   chunk-a8 GREEN:  Tests 105 passed (105)
+[21:31:45]   chunk-a9 FAILED
+[21:32:23]   chunk-a10 FAILED
+[21:33:54]   chunk-a11 GREEN:  Tests 167 passed (167)
+[21:34:15]   chunk-a12 FAILED
+[21:34:37]   chunk-a13 GREEN:  Tests 204 passed (204)
+[21:35:12]   chunk-a14 GREEN:  Tests 157 passed (157)
+[21:35:51]   chunk-a15 GREEN:  Tests 172 passed (172)
+[21:36:09]   chunk-a16 GREEN:  Tests 140 passed (140)
+[21:36:41]   chunk-a17 FAILED
+[21:36:59]   chunk-a18 FAILED
+[21:37:15]   chunk-b1 GREEN:  Tests 111 passed (111)
+[21:37:28]   chunk-b2 GREEN:  Tests 63 passed (63)
+[21:37:39]   chunk-b3 GREEN:  Tests 64 passed (64)
+[21:38:11]   chunk-c1 GREEN:  Tests 70 passed (70)
+[21:38:33]   chunk-c2 GREEN:  Tests 15 passed (15)
+[21:38:43]   chunk-d1 GREEN:  Tests 28 passed (28)
+[21:38:53]   chunk-d2 GREEN:  Tests 21 passed (21)
+[21:39:04]   chunk-d3 GREEN:  Tests 23 passed (23)
+[21:39:14]   chunk-d4 GREEN:  Tests 21 passed (21)
+[21:39:14] PHASE 3 failed parts: chunk-a1 chunk-a2 chunk-a3 chunk-a4 chunk-a5 chunk-a6 chunk-a9 chunk-a10 chunk-a12 chunk-a17 chunk-a18
+[21:39:14] PHASE 4 — the unit battery (sequential per package)
+== apps/api ==
+ Test Files  117 passed (117)
+      Tests  1471 passed (1471)
+== apps/web ==
+ Test Files  118 passed (118)
+      Tests  627 passed (627)
+== packages/ui ==
+ Test Files  3 passed (3)
+      Tests  43 passed (43)
+== packages/contracts ==
+ Test Files  3 passed (3)
+      Tests  60 passed (60)
+== packages/domain-core ==
+ Test Files  6 passed (6)
+      Tests  38 passed (38)
+== packages/sync-core ==
+ Test Files  5 passed (5)
+      Tests  36 passed (36)
+== apps/mobile ==
+ Test Files  27 passed (27)
+      Tests  393 passed (393)
+== apps/desktop ==
+ Test Files  16 passed (16)
+      Tests  274 passed (274)
+[21:43:15] PHASE 4 unit battery done (unit-battery-w189.log)
+[21:43:15] W-189 sweep COMPLETE — the CLIs + typecheck + lint stand in their own logs (this session)
+[21:44:08] W-189 RE-RUN — the repaired head (the gates wave's own catches, every fix disclosed at its claim site)
+[21:47:54]   RE-RUN isolate-soak GREEN:  Tests 1 passed (1)
+[21:48:32]   RE-RUN isolate-fcm GREEN:  Tests 8 passed (8)
+[21:49:10]   RE-RUN isolate-webhook-sweep GREEN:  Tests 11 passed (11)
+[21:50:03]   RE-RUN chunk-a1 GREEN:  Tests 188 passed (188)
+[21:51:14]   RE-RUN chunk-a2 STILL FAILED
+[21:51:45]   RE-RUN chunk-a3 GREEN:  Tests 178 passed (178)
+[21:53:01]   RE-RUN chunk-a4 GREEN:  Tests 143 passed (143)
+[21:54:28]   RE-RUN chunk-a5 GREEN:  Tests 156 passed (156)
+[21:56:14]   RE-RUN chunk-a6 GREEN:  Tests 190 passed (190)
+[21:57:18]   RE-RUN chunk-a9 GREEN:  Tests 140 passed (140)
+[21:58:27]   RE-RUN chunk-a10 GREEN:  Tests 171 passed (171)
+[21:59:08]   RE-RUN chunk-a12 GREEN:  Tests 178 passed (178)
+[22:00:10]   RE-RUN chunk-a17 GREEN:  Tests 158 passed (158)
+[22:00:44]   RE-RUN chunk-a18 GREEN:  Tests 213 passed (213)
+[22:00:44] RE-RUN failed parts: chunk-a2
+[22:03:41]   RE-RUN chunk-a2 GREEN:  Tests 146 passed (146) — the dataset-catalog pin fix (W-185's sales_pipeline, 12 → 13)
+[22:03:41] RE-RUN all 14 parts GREEN — the sweep's accounting final (the three catches disclosed at their claim sites)
+[22:26:26] W-189 STRUCTURAL-FIX RE-RUN — the ReportingCoreModule head (the depcruise no-circular law honored; the forwardRef patch-over withdrawn)
+[22:30:21]   STRUCT isolate-soak GREEN:  Tests 1 passed (1)
+[22:30:43]   STRUCT isolate-fcm GREEN:  Tests 8 passed (8)
+[22:31:05]   STRUCT isolate-webhook-sweep GREEN:  Tests 11 passed (11)
+[22:31:13]   STRUCT isolate-kpi-snapshot-sweep GREEN:  Tests 4 passed (4)
+[22:31:22]   STRUCT isolate-alert-eval-sweep GREEN:  Tests 6 passed (6)
+[22:31:31]   STRUCT isolate-schedule-delivery-sweep GREEN:  Tests 6 passed (6)
+[22:32:01]   STRUCT chunk-a1 GREEN:  Tests 188 passed (188)
+[22:32:40]   STRUCT chunk-a2 GREEN:  Tests 146 passed (146)
+[22:33:43]   STRUCT chunk-a5 GREEN:  Tests 156 passed (156)
+[22:34:05]   STRUCT chunk-a13 GREEN:  Tests 204 passed (204)
+[22:34:42]   STRUCT chunk-a14 GREEN:  Tests 157 passed (157)
+[22:34:55]   STRUCT chunk-b2 GREEN:  Tests 63 passed (63)
+[22:35:33]   STRUCT chunk-c1 GREEN:  Tests 70 passed (70)
+[22:35:56]   STRUCT chunk-c2 GREEN:  Tests 15 passed (15)
+[22:35:56] STRUCTURAL RE-RUN all parts GREEN — the structural head proven

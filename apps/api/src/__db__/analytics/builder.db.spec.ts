@@ -57,7 +57,13 @@ describe("PHASE-057 W-118 — the report-builder definitions CRUD + the executor
     const catalog = service.listDatasets();
     // PHASE-059 (W-167): 12 — the ops_finops governed dataset joined the
     // registry (the finops allocation views' dataset law, D-17).
-    expect(catalog.length).toBe(12);
+    // PHASE-060 (W-185 — T-12, dated 2026-12-12): 12 → 13 — the
+    // sales_pipeline governed dataset joined the registry (the KPI feed's
+    // dataset law, D-13/INV-043 — the weighted-pipeline reads ride it);
+    // THIS reader's copy lagged the W-185 extension (the W-170 pin-site-lag
+    // class), caught by the W-189 full sweep (chunk-a2 re-run), fixed at
+    // the claim site with the dated note.
+    expect(catalog.length).toBe(13);
     const sales = catalog.find((d) => (d as { id: string }).id === "sales");
     expect(sales).toBeDefined();
   });

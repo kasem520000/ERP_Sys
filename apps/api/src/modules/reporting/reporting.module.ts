@@ -11,17 +11,14 @@ import { SalesModule } from "../sales/sales.module";
 import { TaxModule } from "../tax/tax.module";
 import { TenancyModule } from "../tenancy/tenancy.module";
 import { TreasuryModule } from "../treasury/treasury.module";
-import { JobsService } from "../../infra/jobs/boss";
+import { ReportingCoreModule } from "./reporting-core.module";
 import { getBoss } from "../../infra/jobs/boss";
 import { effectivePermissions } from "../identity/infrastructure/identity.store";
 import {
   RunService,
   recordJobFailureAfterRollback,
   REPORT_JOB_QUEUE,
-  REPORT_JOB_ENQUEUER_TOKEN,
-  type ReportJobEnqueuer,
 } from "./application/run-service";
-import { ExportService } from "./application/export/export-service";
 import { ReportingController } from "./presentation/reporting.controller";
 import { REPORT_CONTRACTS } from "./registry";
 import { validateRegistry } from "./registry/runtime";
@@ -281,10 +278,36 @@ const KNOWN_PERMISSION_KEYS: ReadonlySet<string> = new Set([
   // the 0060 law: platform_admin ONLY, never tenant-assignable).
   "platform.quotas",
   "platform.backups",
+  // PHASE-060 (W-179/W-185 — dated 2026-12-12; the W-189 gates wave's own
+  // catch, the W-170 pin-site-lag class verbatim): the TWO 060 report
+  // contracts ride the 0206-seeded keys — the rebate-accruals register on
+  // sales.rebates, the pipeline forecast on sales.forecasts — but only the
+  // reporting-unit spec's known-set copy was extended at the writer waves;
+  // THIS boot-time copy was missed, so every FULL-AppModule boot (the
+  // soak/fcm/webhook isolates + every registry-booting DB spec) crashed at
+  // the boot rule's ContractValidationError while the writer waves' own
+  // subset specs stayed green (their boots never fire the boot rule over
+  // the full registry against this static set). Both keys added here; the
+  // registry meta-test's copy already carried them.
+  "sales.rebates",
+  "sales.forecasts",
 ]);
 
 @Module({
+  // PHASE-060 (W-189 — T-16, dated 2026-12-12 — THE GATES WAVE'S OWN
+  // STRUCTURAL FIX, disclosed at audit-evidence/phase060-w189/): the
+  // run/export ENGINE moved DOWN into ReportingCoreModule (the depcruise
+  // no-circular law — «cyclic needs move responsibility down»); this
+  // module imports + re-exports the core so every existing
+  // RunService/ExportService consumer keeps resolving through
+  // ReportingModule unchanged (the registry/queries/boot-validation stay
+  // HERE — the upper plane). The SalesModule row below reverts to the
+  // plain class reference: with platform_ops re-pointed at the CORE (not
+  // this module), the indirect Sales → PlatformOps → Reporting → Sales
+  // loop no longer exists — the W-186 edge's cycle is broken at its
+  // root, not patched over.
   imports: [
+    ReportingCoreModule,
     AccountingModule,
     AuditModule,
     FilesModule,
@@ -299,27 +322,12 @@ const KNOWN_PERMISSION_KEYS: ReadonlySet<string> = new Set([
   ],
   controllers: [ReportingController],
   providers: [
-    RunService,
-    ExportService,
-    {
-      provide: REPORT_JOB_ENQUEUER_TOKEN,
-      useFactory: (jobs: JobsService): ReportJobEnqueuer => {
-        return async (input) => {
-          await jobs.publish(input.queue, input.payload as never, { jobId: input.jobId });
-        };
-      },
-      inject: [JobsService],
-    },
-    {
-      provide: "REPORTING_RUN_SERVICE",
-      useExisting: RunService,
-    },
-    {
-      provide: "REPORTING_EXPORT_SERVICE",
-      useExisting: ExportService,
-    },
+    // PHASE-060 (W-189 — T-16, dated 2026-12-12): RunService + ExportService
+    // + the REPORT_JOB_ENQUEUER factory + the "REPORTING_*" aliases moved to
+    // ReportingCoreModule (the engine down, the cycle broken — the module
+    // header's own disclosure); this module re-exports the core below.
   ],
-  exports: [RunService, ExportService, "REPORTING_RUN_SERVICE", "REPORTING_EXPORT_SERVICE"],
+  exports: [ReportingCoreModule],
 })
 export class ReportingModule implements OnModuleDestroy, OnModuleInit {
   private jobsBound = false;

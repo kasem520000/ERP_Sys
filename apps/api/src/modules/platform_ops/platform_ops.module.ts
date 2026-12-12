@@ -2,8 +2,17 @@ import { Inject, Module, type OnModuleInit } from "@nestjs/common";
 
 import { AuditModule } from "../audit/audit.module";
 import { FilesModule } from "../files/files.module";
-import { ReportingModule } from "../reporting/reporting.module";
 import { TenancyModule } from "../tenancy/tenancy.module";
+// PHASE-060 (W-189 — T-16, dated 2026-12-12 — THE GATES WAVE'S OWN
+// STRUCTURAL FIX): the quota console's report-engine dependency
+// re-pointed DOWN from the full ReportingModule to the extracted
+// ReportingCoreModule (RunService + ExportService alone — the engine;
+// the W-186 portal edge's indirect Sales → PlatformOps → Reporting →
+// Sales cycle broken at its root: the registry/queries plane stays in
+// the upper ReportingModule and platform_ops never imports it —
+// DEPENDENCY_RULES §2.1's own letter, «cyclic needs move responsibility
+// down», disclosed at audit-evidence/phase060-w189/).
+import { ReportingCoreModule } from "../reporting/reporting-core.module";
 import { BackupService } from "./application/backup-service";
 import { ExportService } from "./application/export-service";
 import { QuotaService } from "./application/quota-service";
@@ -123,7 +132,7 @@ import { PlatformArchivalController } from "./presentation/archival.controller";
  * paths only INSERT into FRESH targets; the red line §6.3).
  */
 @Module({
-  imports: [AuditModule, FilesModule, ReportingModule, TenancyModule],
+  imports: [AuditModule, FilesModule, ReportingCoreModule, TenancyModule],
   controllers: [
     // PHASE-059 (W-154 — T-02): the backup console's session-plane
     // family on the 0195-seeded platform.backups key (matrix §3.35;
