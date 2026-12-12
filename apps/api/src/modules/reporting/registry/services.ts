@@ -21,6 +21,7 @@ import { ConsolidationQueriesService } from "./consolidation/consolidation-queri
 import { TreasuryQueriesService } from "../../treasury/application/treasury-queries";
 import { SourcingQueriesService } from "./sourcing/sourcing-queries";
 import { ReturnsDunningQueriesService } from "./sales/returns-dunning-queries";
+import { RebatesQueriesService } from "./sales/rebates-queries";
 import { CommunicationQueriesService } from "./communication/outbound-delivery-queries";
 import { HrQueriesService } from "./hr/hr-queries";
 import { ProjectActualsService } from "../../crm/application/project-actuals-service";
@@ -117,6 +118,10 @@ export interface ReportingServices {
   sourcing: SourcingQueriesService;
   /** PHASE-039 · the returns + collections query surface (the unified customer+supplier RMA register, the dunning status worklist). */
   returnsDunning: ReturnsDunningQueriesService;
+  /** PHASE-060 (W-179 — T-06) · the rebate-accrual query surface (the
+   * per-agreement × period accrual register + the G-75 GL tie — the
+   * sales.rebate-accruals contract's own reads). */
+  rebateQueries: RebatesQueriesService;
   /** PHASE-041 · the communication query surface (the outbound delivery log over the send ledger). */
   communication: CommunicationQueriesService;
   /** PHASE-045 · the hr query surface (the attendance register with the
@@ -275,6 +280,7 @@ export function reportingServices(): ReportingServices {
       consolidation: new ConsolidationQueriesService(),
       sourcing: new SourcingQueriesService(),
       returnsDunning: new ReturnsDunningQueriesService(),
+      rebateQueries: new RebatesQueriesService(),
       communication: new CommunicationQueriesService(),
       hr: new HrQueriesService(),
       planningQueries: new PlanningQueriesService(),

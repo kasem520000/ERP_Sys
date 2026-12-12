@@ -420,3 +420,59 @@ export class SalesTargetInvalidError extends DomainError {
     super("SALES_TARGET_INVALID", message, details);
   }
 }
+
+// -- PHASE-060 (W-179 — T-06): rebates (S-05; D-07 + G-75) ----------------------
+
+/** Unknown or foreign rebate agreement version row (A7: no existence
+ * disclosure — the id names a version row, never the whole ladder). */
+export class RebateAgreementNotFoundError extends DomainError {
+  constructor(id: string) {
+    super("REBATE_AGREEMENT_NOT_FOUND", `rebate agreement ${id} does not exist in this tenant`);
+  }
+}
+/** Rebate-level input validation (the agreement_no shape, the partner
+ * floor, the exactly-one item-or-category scope XOR, the window order,
+ * the scale tiers — ordered strictly ascending min_qty, rate 0..100,
+ * at most 20 tiers — the date shapes) — the 422 class. */
+export class RebateAgreementInvalidError extends DomainError {
+  constructor(message: string, details?: Readonly<Record<string, unknown>>) {
+    super("REBATE_AGREEMENT_INVALID", message, details);
+  }
+}
+/** The agreement's lifecycle law (D-07): the append-only version
+ * register — only DRAFT activates, only the ACTIVE version amends (the
+ * amendment = a NEW row at row_version + 1 with the previous
+ * SUPERSEDED — never an in-place rewrite of an in-force scale) or
+ * cancels; SUPERSEDED/CANCELLED rows are immutable history. */
+export class RebateAgreementStateError extends DomainError {
+  constructor(message: string, details?: Readonly<Record<string, unknown>>) {
+    super("REBATE_AGREEMENT_STATE", message, details);
+  }
+}
+/** Unknown or foreign rebate accrual row (A7). */
+export class RebateAccrualNotFoundError extends DomainError {
+  constructor(id: string) {
+    super("REBATE_ACCRUAL_NOT_FOUND", `rebate accrual ${id} does not exist in this tenant`);
+  }
+}
+/** The accrual register's own laws: the one-row-per-(agreement, period)
+ * close (a re-close of an already-accrued period refuses — INV-013's
+ * register-side twin; the posting engine's (source, docId, operation)
+ * key is the concurrent backstop), the settled/reversed-row immutability,
+ * the zero-accrual close (nothing to accrue — no row, no journal). */
+export class RebateAccrualStateError extends DomainError {
+  constructor(message: string, details?: Readonly<Record<string, unknown>>) {
+    super("REBATE_ACCRUAL_STATE", message, details);
+  }
+}
+/** The settlement laws (D-07): the accrual rows must be open (ACCRUED)
+ * and share ONE agreement_no; the reference invoice must be the
+ * agreement partner's POSTED invoice (the plane's own BR-004); the
+ * settlement rides the existing credit-note plane — the plane's own
+ * typed errors (the return window, INV-016, the line shape) surface
+ * verbatim, never re-implemented here. */
+export class RebateSettlementInvalidError extends DomainError {
+  constructor(message: string, details?: Readonly<Record<string, unknown>>) {
+    super("REBATE_SETTLEMENT_INVALID", message, details);
+  }
+}

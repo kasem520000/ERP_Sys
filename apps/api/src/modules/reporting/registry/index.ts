@@ -154,6 +154,10 @@ import {
   salesRmaRegisterContract,
   salesDunningStatusContract,
 } from "./operational/returns-dunning";
+// PHASE-060 (W-179 — T-06) · the rebate-accruals register (REPORT_CATALOG
+// §3 addition — the volume-rebate accruals per agreement × period with the
+// G-75 GL tie as its block-on-fail assertion).
+import { salesRebateAccrualsContract } from "./operational/rebates";
 // PHASE-041 · the communications set (REPORT_CATALOG §7 addition — the
 // outbound delivery log over the send ledger).
 import { communicationOutboundDeliveryLogContract } from "./communication/outbound-delivery-log.contract";
@@ -472,6 +476,12 @@ export const REPORT_CONTRACTS: readonly ReportContract[] = Object.freeze([
   // worklist (overdue items × ladder step × fee register × referrals).
   salesRmaRegisterContract,
   salesDunningStatusContract,
+  // §sales rebates (REPORT_CATALOG §3 PHASE-060 row — W-179): the
+  // volume-rebate accrual register per agreement × period (the
+  // append-only version fingerprints, the settlement links) with the
+  // G-75 liability tie (Σ the OPEN rows = the REBATE_ACCRUAL GL
+  // balance — block-on-fail).
+  salesRebateAccrualsContract,
   // §7 platform additions — PHASE-041 (REPORT_CATALOG §7 row): the outbound
   // delivery log (every send a row: status, provider, ref, cost, attempts).
   communicationOutboundDeliveryLogContract,

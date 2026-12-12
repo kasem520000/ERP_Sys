@@ -1,0 +1,155 @@
+# Sales & CRM Depth (عمق المبيعات وإدارة العملاء)
+
+> **Status:** LIVING DOCUMENT — extended at every PHASE-060 writer wave · **Created:** 2026-12-12 (PHASE-060 W-179 — the rebate accounting lands ATOMIC with golden G-75's canon row; the phase doc's D-20 law: each section binds at its writer wave — W-180 pricing precedence · W-183 scheduling · W-184 drop-ship + G-76 · W-185 forecasting + INV-043 · W-186 the portal · W-187 credit scoring)
+> **Owner:** Sales Domain Architecture · **Register:** [CR-30](../planning/COMPLETENESS_REGISTER.md) · **Phase plan:** [PHASE-060](../implementation/phases/PHASE-060.md)
+
+The Sales & CRM depth plane: the opportunity pipeline, the campaigns
+with ROI, the targets and territories, the volume rebates, the contract
+pricing layers, the channels registry, delivery scheduling, drop-ship,
+forecasting, the customer portal, and partner credit scoring. This
+document carries the methodology + the accounting shapes each surface
+documents at its delivery wave (the binding-at-the-delivery law — a
+section lands with its writer, never before).
+
+## 1. The delivered surfaces (the wave ledger so far)
+
+| Wave | Surface | The documented shape |
+|---|---|---|
+| W-175/W-176 | The opportunity pipeline — `/{locale}/crm/opportunities` | The per-tenant stage ladder (D-02: ordered, probability defaults, exactly ONE won stage, soft-disable), the opportunity register (D-03: the source-lead link, the value/currency, the probability override — null = the stage default), the audited transitions through the append-only audit_events substrate; the board + the list surfaces (the FIFTEENTH NAV group). |
+| W-177 | The campaigns — `/{locale}/crm/campaigns` | The register + the member attribution (D-04: lead OR partner, the two nullable FKs) + the memo cost register; **ROI = attributed revenue ÷ Σ costs** with the attribution window (the member's invoiced lines dated inside the campaign window + 30 days) — campaign costs are a documented MEMO register, never auto-posted (the honest boundary). |
+| W-178 | The targets + territories — `/{locale}/sales/targets` + `/{locale}/sales/territories` | The axis register (D-05: REP\|TEAM\|TERRITORY × period, the vs-actual through the 057 dataset law — the email bridge the disclosed rep lane) + the geographic tree with the assignment windows (D-06: THE OVERLAP LAW, the at-a-date resolution). |
+| **W-179** | **The volume rebates — this section** | **The append-only agreements + the G-75 period close + the credit-note settlement (below).** |
+
+The remaining sections land with their waves: the price-resolution
+precedence + the formula rules + the channels registry (W-180/W-181/
+W-182), the delivery scheduling (W-183), the drop-ship chain with
+G-76 (W-184), the forecasting with INV-043 (W-185), the customer
+portal (W-186), and the credit scoring (W-187).
+
+## 2. The volume-rebate accounting (W-179 — golden G-75)
+
+### 2.1 The register model (D-07's own letter)
+
+- **`rebate_agreements` — the APPEND-ONLY version register**: the
+  agreement identity is the `agreement_no`; every amendment mints a NEW
+  row at `row_version + 1` and the previous ACTIVE version flips
+  `SUPERSEDED` — an in-force scale is NEVER rewritten in place (the
+  retroactive-dispute mitigation: the posted accruals stand on the
+  version that was in force at their close; the recomputation evidence
+  lives in each accrual row's fingerprints). The scope axis is EXACTLY
+  ONE of the item or its category; the window (`starts_on`/`ends_on`)
+  is the agreement's validity; the scale is the ordered
+  `[{min_qty, rate_percent}]` yearly ladder (strictly ascending
+  thresholds, the rate within 0..100, at most 20 tiers).
+- **`rebate_accruals` — one row per (agreement, period)**: the
+  qualifying amount (from the POSTED invoice lines in the period), the
+  tier rate in force at the close, the accrual amount, the posted
+  journal id, and the settlement link (the credit note that cleared
+  it). The one-row law spans EVERY version of the agreement (the
+  cross-version probe) — an amendment landing between two closes of
+  the same period can never mint a second row.
+- **The qualifying volume** = Σ the partner's POSTED invoice lines'
+  net + qty dated inside the window, the line's item inside the
+  agreement's scope. Amounts are **document-currency sums** (the
+  commission-base precedent's own single-currency disclosure;
+  ADR-0009 strings throughout). Credit notes do NOT reduce the
+  qualifying volume (D-07's letter reads the invoice lines — the
+  deliberate avoidance of the settlement-credit circularity: a rebate
+  credit note is NOT a volume reversal).
+
+### 2.2 The tier ladder ("as qualification progresses")
+
+Each period close computes:
+
+1. **The period's qualifying volume** — the invoice lines inside the
+   period;
+2. **The cumulative yearly volume** — from `max(starts_on, Jan-1 of
+   the closed year)` through the period end (a mid-year agreement
+   accumulates from its own start);
+3. **The tier in force** — the HIGHEST scale threshold whose `min_qty`
+   ≤ the cumulative volume; below the first threshold NOTHING accrues
+   (no row, no journal — the honest zero);
+4. **The accrual** = round₄(the period's qualifying amount × the tier
+   rate ÷ 100) — ONE half-up rounding at the end (the commission law).
+
+### 2.3 The accrual journal (G-75's shape — the 0025 commission-pair precedent)
+
+The close posts ONE journal per (agreement, period) through the
+standing PostingService seam (the posting engine is never touched):
+
+```
+source  rebate_accrual:{accrualRowId}:accrual   (INV-013 idempotent)
+date    the period end (the matching principle; a locked period refuses)
+        DR  REBATE_EXPENSE   (the purpose-mapped 0207 template marker 5255)
+        CR  REBATE_ACCRUAL   (the purpose-mapped 0207 template marker 2195)
+        at   round₄(qualifying amount × tier rate ÷ 100)
+```
+
+**The tenant maps the pair once** (the 0025 law): existing tenants map
+the two purposes or the close fails closed
+(`PURPOSE_NOT_MAPPED` — no fallback account ever); NEW tenants map at
+provisioning (`provisionCoaTemplate` reads the template markers).
+
+**G-75 (the golden):** *the accrued rebate liability balance equals Σ
+the OPEN (ACCRUED-status) accrual rows' amounts EXACTLY, at each
+period close* — proven by the golden suite and carried as the
+`sales.rebate-accruals` report's block-on-fail assertion (a drifted
+register blocks its own export).
+
+### 2.4 The settlement (the EXISTING credit-note plane — never a second posting path)
+
+The settlement issues a **credit note through the existing sales
+credit-note plane verbatim** — create → the `POLICY_ACTOR_ID`
+approval (the job-card warranty-note precedent) → post — with ONE
+line on the reference invoice (qty 1 × the settled total as the unit
+price, `returnToStock: false`), then posts the companion liability
+release:
+
+```
+the plane's own journal (source credit_note:{id}:post):
+        DR  SALES_RETURNS    (the settled net)
+        DR  VAT_PAYABLE      (the plane's own tax resolution — the credit
+                              line inherits the reference line's tax code,
+                              the compliant price-adjustment treatment)
+        CR  AR_CONTROL       (the partner's AR falls by the gross)
+
+the companion release (source rebate_settlement:{creditNoteId}:release):
+        DR  REBATE_ACCRUAL   (the liability derecognized — G-75 stays green)
+        CR  SALES_RETURNS    (nets the plane's debit leg to zero)
+```
+
+The pair leaves the standard `DR REBATE_ACCRUAL · CR AR_CONTROL`
+derecognition; the accrual rows flip `SETTLED` with the note's id (the
+`ck_rebate_accruals_settled_shape` floor). The whole settlement rides
+ONE UoW — a failure anywhere leaves no note, no release, no SETTLED
+rows.
+
+**The plane's own laws surface verbatim** (never re-implemented): the
+mandatory POSTED-invoice reference (BR-004), the return window
+(`sales.return_window_days` — **a yearly-rebate tenant sets 0 (unlimited
+dates); the default 14-day window would refuse a settled-months-later
+reference — this is the documented configuration**, not a bypass), the
+INV-016 outstanding bound (the settlement fits the reference invoice's
+outstanding or the plane refuses), and the per-line credited-qty cap.
+
+**The preview before the posting** (the phase doc §7's mitigation):
+the settlement preview discloses the rows, the total, the reference
+invoice's outstanding, the return-window fit, and the chosen credit
+line's remaining qty — read-only.
+
+### 2.5 The operations
+
+- **The monthly job** (`sales.rebate-accrual-close`, pg-boss, day-1
+  03:05 UTC): closes the month that just ended for every ACTIVE
+  tenant holding the `crm.depth` entitlement — idempotent (the
+  one-row law + the engine's source key are the double backstop), the
+  whole tenant's close all-or-nothing in ONE UoW (a locked period or
+  an unmapped purpose rolls back every agreement's posting; the typed
+  error is logged, the operator re-closes after fixing the cause).
+- **The explicit close route** (`POST /api/v1/sales/rebate-accruals/
+  close`): the same service, operator-triggered (the catch-up path
+  after a lock lift or a purpose mapping); the preview route carries
+  the projection BEFORE any posting (the recomputation evidence).
+- **The report**: `sales.rebate-accruals` (the 060 quartet's first
+  contract) — the accrual register per agreement × period with the
+  G-75 tie as its block-on-fail assertion.

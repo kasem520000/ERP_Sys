@@ -5675,6 +5675,77 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/sales/targets/:id",
     permission: "sales.targets",
   },
+  // PHASE-060 (W-179 — T-06, dated 2026-12-12): the volume-rebate plane
+  // binds the 0206-seeded sales.rebates key (keys-seed-first honored:
+  // the seed landed at W-174). ROUTE_PERMISSIONS 1,642 → 1,655 (the
+  // THIRTEEN routes: the agreements' list/create/versions/get/activate/
+  // amend/cancel + the accruals' list/preview/close/get + the
+  // settlements' preview/settle).
+  {
+    method: "GET",
+    path: "/api/v1/sales/rebate-agreements",
+    permission: "sales.rebates",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/sales/rebate-agreements",
+    permission: "sales.rebates",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/sales/rebate-agreements/versions/:no",
+    permission: "sales.rebates",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/sales/rebate-agreements/:id",
+    permission: "sales.rebates",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/sales/rebate-agreements/:id/activate",
+    permission: "sales.rebates",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/sales/rebate-agreements/:id/amend",
+    permission: "sales.rebates",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/sales/rebate-agreements/:id/cancel",
+    permission: "sales.rebates",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/sales/rebate-accruals",
+    permission: "sales.rebates",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/sales/rebate-accruals/preview",
+    permission: "sales.rebates",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/sales/rebate-accruals/close",
+    permission: "sales.rebates",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/sales/rebate-accruals/:id",
+    permission: "sales.rebates",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/sales/rebate-settlements/preview",
+    permission: "sales.rebates",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/sales/rebate-settlements",
+    permission: "sales.rebates",
+  },
   {
     method: "GET",
     path: "/api/v1/crm/tasks",

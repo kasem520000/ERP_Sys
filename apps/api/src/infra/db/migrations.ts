@@ -1291,6 +1291,17 @@ export const MIGRATIONS: readonly string[] = [
   "0204_sales_fulfillment",
   "0205_portal_credit",
   "0206_crm_grants",
+  // PHASE-060 (W-179 — T-06, dated 2026-12-12): the rebate accrual
+  // purpose pair (the 0025 commission-pair precedent verbatim — the
+  // master plan §0b's six-slot shape carried this SEVENTH data-only
+  // slot as the wave's own disclosed delta): the TWO template markers
+  // 2195 REBATE_ACCRUAL + 5255 REBATE_EXPENSE — G-75's journal pair
+  // (DR REBATE_EXPENSE · CR REBATE_ACCRUAL at each period close through
+  // the standing PostingService seam; existing tenants map once,
+  // fail-closed PURPOSE_NOT_MAPPED until then). The chain 206 -> 207;
+  // catalog 465 UNCHANGED (ZERO table delta; data-only on the already
+  // mirrored chart_of_accounts_template).
+  "0207_rebate_purposes",
 ];
 
 /**

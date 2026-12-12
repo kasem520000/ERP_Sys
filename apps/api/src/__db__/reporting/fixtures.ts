@@ -242,6 +242,12 @@ export const ALL_KNOWN_PERMISSIONS: ReadonlySet<string> = new Set([
   // module keys the analytics boards + the session-plane routes ride).
   "analytics.schedules",
   "analytics.kpi_engine",
+  // PHASE-060 (W-179 — T-06, dated 2026-12-12): the rebate-accruals
+  // contract's key (the same §12 convention — the contract rides the
+  // 0206-seeded sales.rebates key the rebate console + the THIRTEEN
+  // session-plane routes ride; the W-134 mirror class: this reader's
+  // copy extends in the SAME increment as the contract).
+  "sales.rebates",
   // PHASE-053 (0142 §1 seed, matrix §3.30 — W-64, T-15, dated
   // 2026-12-04): the accounting-depth + treasury-depth report keys
   // (the same §12 convention — the eight contracts ride the modules'

@@ -23,6 +23,7 @@ import { JobCardService } from "./job-cards/application/job-card-service";
 import { JobCardPosting } from "./job-cards/application/posting/job-card-posting";
 import { TerritoryService } from "./application/territory-service";
 import { TargetService } from "./application/target-service";
+import { RebateService } from "./application/rebate-service";
 import { SalesController, PartnerCreditCheckController } from "./presentation/sales.controller";
 import { JobCardsController } from "./presentation/job-cards.controller";
 import { CommerceController } from "./presentation/commerce.controller";
@@ -31,8 +32,10 @@ import { DunningController } from "./presentation/dunning.controller";
 import { AgencyPortalController } from "./presentation/agency-portal.controller";
 import { TerritoriesController } from "./presentation/territories.controller";
 import { TargetsController } from "./presentation/targets.controller";
+import { RebatesController } from "./presentation/rebates.controller";
 import { registerWarrantyExpiryJob } from "./infrastructure/warranty-expiry.job";
 import { registerDunningSweepJob } from "./infrastructure/dunning-sweep.job";
+import { registerRebateAccrualCloseJob } from "./infrastructure/rebate-accrual.job";
 import { getBoss } from "../../infra/jobs/boss";
 
 /**
@@ -85,6 +88,10 @@ import { getBoss } from "../../infra/jobs/boss";
     // crm.depth feature gate — the pipeline/campaign family's own flag).
     TerritoriesController,
     TargetsController,
+    // PHASE-060 (W-179 — T-06): the volume-rebate plane (the 0206-seeded
+    // sales.rebates key; the crm.depth gate) — the append-only agreement
+    // register, the G-75 period close, and the credit-note settlement.
+    RebatesController,
   ],
   providers: [
     QuotationService,
@@ -118,6 +125,12 @@ import { getBoss } from "../../infra/jobs/boss";
     // the surface).
     TerritoryService,
     TargetService,
+    // PHASE-060 (W-179 — T-06): the volume-rebate service — the
+    // append-only agreements, the G-75 period close (the PostingService
+    // seam; the 0207 REBATE_EXPENSE/REBATE_ACCRUAL purpose pair), and the
+    // settlement through the EXISTING CreditNoteService plane (never a
+    // second posting path).
+    RebateService,
   ],
   exports: [
     QuotationService,
@@ -141,6 +154,7 @@ export class SalesModule implements OnModuleInit {
   constructor(
     @Inject(WarrantiesService) private readonly warranties: WarrantiesService,
     @Inject(DunningService) private readonly dunning: DunningService,
+    @Inject(RebateService) private readonly rebates: RebateService,
   ) {}
 
   async onModuleInit(): Promise<void> {
@@ -153,5 +167,10 @@ export class SalesModule implements OnModuleInit {
     // sweep at 2:50): the BR-065 ladder pass + the credit-review-due
     // notifications, same degraded-boot discipline.
     await registerDunningSweepJob(getBoss(), this.dunning).catch(() => undefined);
+    // PHASE-060 T-06 (W-179): the monthly rebate-accrual close (day-1
+    // 03:05 UTC — after the nightly sweeps, closing the month that just
+    // ended): the G-75 posting per in-force agreement, the same
+    // degraded-boot discipline.
+    await registerRebateAccrualCloseJob(getBoss(), this.rebates).catch(() => undefined);
   }
 }

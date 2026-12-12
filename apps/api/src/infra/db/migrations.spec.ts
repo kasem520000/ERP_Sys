@@ -757,8 +757,16 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // columns · 0205 the portal + credit registers · 0206 the
     // data-only grants block (the ELEVEN keys 442 -> 453 zero-drift +
     // the TWO flags crm.depth + sales.customer_portal; ZERO table
-    // delta). The catalog 448 -> 465 (+17); the chain 200 -> 206.]
-    expect(files.at(-1)?.tag).toBe("0206_crm_grants");
+    // delta). The catalog 448 -> 465 (+17); the chain 200 -> 206.
+    // PHASE-060 (W-179 — T-06, dated 2026-12-12): 0207 the rebate
+    // accrual purpose pair (the 0025 commission-pair precedent — the
+    // TWO template markers 2195 REBATE_ACCRUAL + 5255 REBATE_EXPENSE,
+    // G-75's journal pair through the standing PostingService seam;
+    // data-only on the already-mirrored chart_of_accounts_template,
+    // existing tenants map once fail-closed; the disclosed SEVENTH
+    // slot — this wave's own delta against the plan's six). The
+    // catalog 465 UNCHANGED; the chain 206 -> 207.]
+    expect(files.at(-1)?.tag).toBe("0207_rebate_purposes");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {

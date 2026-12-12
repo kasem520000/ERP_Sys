@@ -229,7 +229,7 @@ const MODULE_DATA_PHASE: Readonly<Record<DataSourceModule, number>> = Object.fre
   platform_ops: 59, // PHASE-059 (W-157 — T-05, D-21, dated 2026-12-10): the platform-ops module's own registers (tenant_quotas — the quota register the W-157 engine/seams/sweep writes · tenant_backup_jobs — the backup + recorded-drill register the W-154/W-156 machinery writes; the query surfaces the two W-157 contracts read verbatim)
 });
 
-const REGISTERED_PHASE_WINDOW = 59; // PHASE-013 window, widened by the
+const REGISTERED_PHASE_WINDOW = 60; // PHASE-013 window, widened by the
 // delivering phases that registered contracts over real query surfaces:
 // 15 (industry reports) + 16 (the POS set) + 17 (distribution) + 18
 // (manufacturing) + 19 (CRM) + 26 (fixed assets) + 27 (notes/installments) +
@@ -258,7 +258,13 @@ const REGISTERED_PHASE_WINDOW = 59; // PHASE-013 window, widened by the
 // governance registers — declared, never silent) + 59 (platform_ops —
 // see MODULE_DATA_PHASE; the W-157 widening, dated 2026-12-10: the
 // two W-157 contracts register over the PHASE-059 platform-ops
-// registers — declared, never silent).
+// registers — declared, never silent) + 60 (the PHASE-060 declaration —
+// the W-179 widening, dated 2026-12-12: the sales.rebate-accruals
+// contract registers over the sales module's own 0203 rebate registers;
+// the module itself is phase-ready since 12 — the widening is the
+// DECLARED registration phase of the 060 contract quartet per the
+// master plan §0b's own letter "window 59 → 60 declared", never a
+// silent count drift).
 
 /** Financial reports must carry the §11 minimum assertion set (§16 checklist). */
 const FINANCIAL_MINIMUM_ASSERTIONS: Readonly<Record<string, readonly string[]>> = Object.freeze({

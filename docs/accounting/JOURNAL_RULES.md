@@ -1,6 +1,6 @@
 # Journal Rules
 
-> **Status:** STABLE · **Owner:** Accounting Domain Architecture · **Updated:** 2026-11-12 (PHASE-039 — goldens G-35…G-39, migrations 0055–0059 · PHASE-042 — goldens G-40…G-42, migrations 0065–0066 · PHASE-044 — goldens G-43…G-46, migrations 0067–0073)
+> **Status:** STABLE · **Owner:** Accounting Domain Architecture · **Updated:** 2026-12-12 (PHASE-060 W-179 — golden G-75, migration 0207. Earlier: 2026-11-12 (PHASE-039 — goldens G-35…G-39, migrations 0055–0059 · PHASE-042 — goldens G-40…G-42, migrations 0065–0066 · PHASE-044 — goldens G-43…G-46, migrations 0067–0073)
 
 Rules governing manual journals, recurring entries, approvals, FX entries, and rounding
 entries. Posted-entry mechanics (immutability, reversal) are defined in
@@ -149,6 +149,7 @@ mandatory failure pack ([../testing/ACCOUNTING_TESTS.md](../testing/ACCOUNTING_T
 | G-73 | The payment reconciliation ledger tie — Σ PROCESSED provider events − Σ receipts = 0 — `payments` | Source `payment_provider_events` + `payment_links` + the EXISTING receipt posting (the 0165/0169 registers — the ingestion ledger with its `(provider_id, provider_event_id)` UNIQUE the idempotence axis, the link row the PAID reflection's own face): **every CONFIRMED provider payment posts EXACTLY ONE receipt through the EXISTING treasury receipt service** (D-08's one-posting-engine law — create → the AR open-item allocations (oldest first, the receipt's own control line) → post through the posting engine like every other money movement, NEVER a parallel posting path; the settlement destination the tenant's OWN designation `payments.links.settlement_cash_account` — fail-closed typed when unmapped, the sales.late_fee_item precedent, zero partial writes), and **the ingestion ladder carries INV-041's floor** (record BEFORE processing on the (provider, event) unique — a re-delivery re-reads the recorded outcome, NEVER re-posts; the signature verification leg the platform's documented HMAC scheme with a REJECTED outcome recorded, never dropped; the authoritative re-fetch leg never trusts the callback alone — an unconfirmed claim is IGNORED, recorded); **G-73's tie: every PROCESSED event carries EXACTLY ONE receipt** (`receipt_id ⇒ PROCESSED`, the 0165 shape floors) — **Σ PROCESSED provider events − Σ receipts = 0 across the platform**, the balance living in the GL at posting (the receipt's allocations settle the invoice's AR open items — the invoice balance side of the tie); worked (the golden + the proof pack's replay arms): the 250.00 SAR substrate invoice → the link's settled checkout → the signed paid event ingested → ONE POSTED receipt 250.0000 with the open item allocated to ZERO outstanding; the failure packs — the duplicate delivery INERT by replay (the recorded outcome re-read, Σ receipts unmoved) + the NEW event id on the paid link a recorded no-op (the already-paid floor — one link posts exactly once) + the forged signature REJECTED with its detail + the unconfirmed claim IGNORED | PHASE-056 |
 | G-74 | The BNPL capture's fee/cost entries — the provider's fee at capture, the settlement net tie — `payments` | Source `payment_provider_events` (the envelope's `data.bnpl` block — the provider's payment response carrying the Tamara/Tabby-style installment plan + its OWN fee figure; **the honesty floor: the fee exists ONLY as the provider's response or a documented fixture, never a claimed tariff**): **every entitled BNPL capture (billing.bnpl — the 0169 seeded flag) posts the provider's fee through the ONE posting engine on its OWN source key** (`payment_bnpl_fee:{event}:post` — DR the purpose-mapped `BANK_CHARGES` (the provider's charges class — the G-26 bank-fee precedent) · CR the settlement cash GL at the receipt's own rate — never a parallel rate source) **+ the compensating cash movement OUT on its own provenance** (INV-019 — the settlement account's movements sum equals its GL balance); **the settlement statement tie: gross (the receipt) − fee (the entry) = net** — the settlement account's net movement sum equals the settlement statement fixture's net EXACTLY; **the plan's record**: the event payload preserves the provider's plan verbatim (installments + frequency — the evidence, INV-041's own discipline) + the audit row naming the plan's figures; **the flag-off floor**: a tenant without the entitlement processes the plain payment (the receipt + the paid reflection stand — the money arrived; the fee entry skips, the payload preserves the plan, the audit discloses the skip); worked (the golden): the 250.00 SAR BNPL capture (4 monthly installments, the provider's own 7.50 fee) → the receipt 250.0000 + the fee entry 7.5000 → the settlement account's net 242.5000 = the fixture's net EXACTLY; the replay arms — the re-delivered event INERT (no second fee entry), the flag-off skip disclosed | PHASE-056 |
 
+| G-75 | The rebate-accrual liability tie — the accrued balance = Σ the OPEN accrual rows exactly, at each period close — `sales` | Source `rebate_agreements` + `rebate_accruals` (the 0203 registers — the append-only version ladder, one accrual row per agreement × period) + the 0207 purpose pair REBATE_ACCRUAL 2195 / REBATE_EXPENSE 5255 (the 0025 commission-pair precedent; existing tenants map once — fail-closed PURPOSE_NOT_MAPPED until then): **every period close posts ONE journal per agreement through the standing PostingService seam** (source `rebate_accrual:{accrualRowId}:accrual` — DR the purpose-mapped `REBATE_EXPENSE` · CR the purpose-mapped `REBATE_ACCRUAL` at round₄(the period's qualifying invoiced net × the tier rate in force), entry date = the period end; the row's fingerprints freeze the qualifying amount + the tier rate — the recomputation evidence): **the golden: the REBATE_ACCRUAL GL balance equals Σ the OPEN (ACCRUED-status) accrual rows' amounts EXACTLY at each period close** (settled rows no longer count — the settlement derecognizes); **the settlement rides the EXISTING sales credit-note plane (never a second posting path)**: the note (create → the POLICY_ACTOR_ID approval, the job-card warranty precedent → post) posts the plane's own DR SALES_RETURNS · [DR VAT_PAYABLE] · CR AR_CONTROL, then the companion release (source `rebate_settlement:{creditNoteId}:release`) posts DR REBATE_ACCRUAL · CR SALES_RETURNS at the settled net — the SALES_RETURNS leg nets to zero and the pair leaves the standard DR liability · CR AR derecognition — and the rows flip SETTLED with the note's id; **the one-row-per-(agreement, period) law**: the cross-version probe + the engine's source key are the double idempotence backstop (a re-closed period skips, INV-013); the tier ladder resolves from the CUMULATIVE YEARLY volume (from max(starts_on, Jan-1) through the period end — the highest min_qty ≤ cumulative; below the first threshold nothing accrues — no row, no journal) | PHASE-060 |
 Notes:
 
 1. Budgeting (PHASE-028) deliberately has **no** golden row — budgets are not ledger
@@ -397,6 +398,36 @@ Notes:
     deterministic); the permanent race suite holds every new concurrent writer on
     the T-20 floor (the F2 payout × payout duel — one serialized window; the F3
     two-employees-one-run true-up — the SQL-side increment).
+
+27. **G-75 delivered mechanics (PHASE-060 W-179, migration 0207 + the
+    0203 registers).** Numbering: the PHASE-060 plan reserved G-75…G-76
+    (the ID_LEDGER re-coordination of 2026-11-13 — the original plan's
+    G-76/G-77 predate the 044 wave's consumption of those slots); G-75
+    lands with its writer (the rebates plane — T-06, W-179). **The
+    journal shape** (the 0025 commission-pair precedent, the standing
+    PostingService seam — the posting engine NEVER touched): the period
+    close posts per agreement `rebate_accrual:{rowId}:accrual` — DR
+    REBATE_EXPENSE · CR REBATE_ACCRUAL at round₄(the period's qualifying
+    invoiced net × the tier rate in force), the tier resolved from the
+    CUMULATIVE YEARLY volume (from max(starts_on, Jan-1) through the
+    period end) against the append-only scale; **the G-75 golden suite**
+    pins: the liability balance = Σ the open rows exactly at each close,
+    the settlement's credit note + companion release clear the settled
+    rows (the post-settlement balance = Σ the remaining open rows), the
+    amendment's version-in-force law (a superseded version's posted
+    periods stand; the next close reads the new ACTIVE version), the
+    INV-013 idempotence (the re-close skips), and the fail-closed
+    PURPOSE_NOT_MAPPED floor (the unmapped tenant closes nothing). The
+    qualifying volume reads the POSTED invoice lines (document-currency
+    sums — the commission-base precedent's own disclosure); the
+    settlement's VAT rides the plane's own resolution (the credit line
+    inherits the reference line's tax code — the compliant
+    price-adjustment treatment). Worked examples as pinned by
+    `__db__/sales/rebates.db.spec.ts`: the 2-tier ladder [{100, 2%},
+    {500, 3%}] over Jan 150×10 → cum 150 → 2% → 30.0000; Feb +400×10 →
+    cum 550 → 3% → 120.0000; the settlement of the Jan row (the credit
+    note 30.0000 + the release) leaves the GL balance 120.0000 = the
+    open rows exactly.
 
 26. **G-74 delivered mechanics (PHASE-056 W-103, migrations
     0165–0173).** Numbering: the PHASE-056 plan reserved G-73…G-74 (the

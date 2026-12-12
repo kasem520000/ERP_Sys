@@ -1,0 +1,103 @@
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... ok
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-12 02:04:39.667 UTC [2241] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-12 02:04:39.667 UTC [2241] LOG:  listening on IPv6 address "::1", port 45183
+2026-12-12 02:04:39.667 UTC [2241] LOG:  listening on IPv4 address "127.0.0.1", port 45183
+
+2026-12-12 02:04:39.667 UTC [2241] LOG:  listening on Unix socket "/tmp/.s.PGSQL.45183"
+
+2026-12-12 02:04:39.669 UTC [2244] LOG:  database system was shut down at 2026-12-12 02:04:39 UTC
+
+2026-12-12 02:04:39.670 UTC [2241] LOG:  database system is ready to accept connections
+
+{"level":40,"time":1797041088211,"service":"erp-api","module":"identity","user_id":"01a267fe-e3bb-7000-ac9f-838c2fe16fdc","msg":"temporary lockout engaged (R-01)"}
+{"level":40,"time":1797041088392,"service":"erp-api","module":"identity","email_hash":"405489a6a8e8","msg":"login attempt for unknown email"}
+{"level":40,"time":1797041088729,"service":"erp-api","module":"identity","email_hash":"fe90e9be6563","msg":"login attempt for unknown email"}
+{"level":40,"time":1797041088730,"service":"erp-api","module":"identity","email_hash":"236f1b9d195a","msg":"login attempt for unknown email"}
+{"level":40,"time":1797041088731,"service":"erp-api","module":"identity","email_hash":"0b62835181c6","msg":"login attempt for unknown email"}
+{"level":40,"time":1797041088733,"service":"erp-api","module":"identity","email_hash":"1c3ae17b41ed","msg":"login attempt for unknown email"}
+{"level":40,"time":1797041088733,"service":"erp-api","module":"identity","email_hash":"f794a635dbba","msg":"login attempt for unknown email"}
+{"level":40,"time":1797041088734,"service":"erp-api","module":"identity","email_hash":"a0a18e76e0be","msg":"login attempt for unknown email"}
+{"level":40,"time":1797041088736,"service":"erp-api","module":"identity","email_hash":"6411faf0d2b7","msg":"login attempt for unknown email"}
+{"level":40,"time":1797041088737,"service":"erp-api","module":"identity","email_hash":"3bea867b9b16","msg":"login attempt for unknown email"}
+{"level":40,"time":1797041088738,"service":"erp-api","module":"identity","email_hash":"3b789b5ed688","msg":"login attempt for unknown email"}
+{"level":40,"time":1797041088739,"service":"erp-api","module":"identity","email_hash":"2b71691224f2","msg":"login attempt for unknown email"}
+{"level":30,"time":1797041089994,"service":"erp-api","module":"identity","user_id":"01a267fe-ed36-7000-b32a-e6f4e50a8fbf","msg":"password reset consumed; all sessions revoked"}
+ ✓ src/__db__/identity-flows.db.spec.ts (21 tests) 5481ms
+   ✓ login + progressive lockout (R-01, R-02, acceptance 1/2) > argon2id-verified login issues a rotating session and records user.login  413ms
+   ✓ login + progressive lockout (R-01, R-02, acceptance 1/2) > progressive lockout: N failures → temporary lock, never permanent; counters reset on success (R-01)  1135ms
+   ✓ session windows + rotation (M-01, M-02, M-04, M-10) > owner revokes another user's session — dead immediately (M-10)  359ms
+   ✓ session windows + rotation (M-01, M-02, M-04, M-10) > password reset consume revokes every session (M-08 + AUTHENTICATION §4)  364ms
+   ✓ TOTP MFA (M-06, M-07, acceptance 3) > enroll → verify confirms; same-code replay rejected; recovery codes single-use  617ms
+   ✓ invitations (acceptance flow; single-use/expiry/revocation) > issue → accept creates membership + PENDING user path with password; token single-use  355ms
+   ✓ route × role permission checklist (acceptance 5) > every protected route: owner template grants it, viewer template does not (identity/audit plane)  379ms
+
+ Test Files  1 passed (1)
+      Tests  21 passed (21)
+   Start at  02:04:38
+   Duration  13.61s (transform 821ms, setup 0ms, collect 1.90s, tests 5.48s, environment 0ms, prepare 58ms)
+
+2026-12-12 02:04:52.298 UTC [2241] LOG:  received fast shutdown request
+
+2026-12-12 02:04:52.298 UTC [2241] LOG:  aborting any active transactions
+2026-12-12 02:04:52.298 UTC [2328] FATAL:  terminating connection due to administrator command
+
+2026-12-12 02:04:52.300 UTC [2330] FATAL:  terminating connection due to administrator command
+2026-12-12 02:04:52.301 UTC [2241] LOG:  background worker "logical replication launcher" (PID 2247) exited with exit code 1
+
+2026-12-12 02:04:52.302 UTC [2242] LOG:  shutting down
+2026-12-12 02:04:52.302 UTC [2242] LOG:  checkpoint starting: shutdown immediate
+
+(node:2300) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:2300) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-12-12 02:04:52.336 UTC [2242] LOG:  checkpoint complete: wrote 3822 buffers (23.3%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.022 s, sync=0.013 s, total=0.035 s; sync files=3747, longest=0.001 s, average=0.001 s; distance=40358 kB, estimate=40358 kB; lsn=0/3C48408, redo lsn=0/3C48408
+
+2026-12-12 02:04:52.345 UTC [2241] LOG:  database system is shut down
+
