@@ -561,6 +561,11 @@ export interface DeliveryNoteRow {
   createdBy: string | null;
   postedJournalId: string | null;
   convertedInvoiceId: string | null;
+  // PHASE-060 (W-183 — T-10, 0204, D-11): the scheduling metadata
+  // (logistics only, never journal axes).
+  scheduledDate: string | null;
+  windowFrom: string | null;
+  windowTo: string | null;
 }
 
 const DELIVERY_COLUMNS = sql`id, branch_id AS "branchId", customer_id AS "customerId",
@@ -568,7 +573,9 @@ const DELIVERY_COLUMNS = sql`id, branch_id AS "branchId", customer_id AS "custom
   delivery_no AS "deliveryNo", delivery_date AS "deliveryDate", currency_code AS "currencyCode",
   status, total_net AS "totalNet", total_tax AS "totalTax", total_gross AS "totalGross",
   cogs_value AS "cogsValue", note, note_ar AS "noteAr", created_by AS "createdBy",
-  posted_journal_id AS "postedJournalId", converted_invoice_id AS "convertedInvoiceId"`;
+  posted_journal_id AS "postedJournalId", converted_invoice_id AS "convertedInvoiceId",
+  scheduled_date::text AS "scheduledDate", window_from::text AS "windowFrom",
+  window_to::text AS "windowTo"`;
 
 export async function insertDeliveryNote(input: {
   branchId: string;
@@ -580,6 +587,11 @@ export async function insertDeliveryNote(input: {
   currencyCode: string;
   note: string | null;
   noteAr: string | null;
+  // PHASE-060 (W-183 — T-10, 0204, D-11): the scheduling metadata
+  // (logistics only, never journal axes).
+  scheduledDate?: string | null;
+  windowFrom?: string | null;
+  windowTo?: string | null;
   actorId: string | null;
   totalNet: string;
   totalTax: string;
@@ -603,10 +615,13 @@ export async function insertDeliveryNote(input: {
   await tx.execute(sql`
     INSERT INTO delivery_notes (id, tenant_id, branch_id, customer_id, sales_rep_id, order_id,
                                 warehouse_id, delivery_date, currency_code, total_net, total_tax,
-                                total_gross, note, note_ar, created_by)
+                                total_gross, note, note_ar, scheduled_date, window_from, window_to,
+                                created_by)
     VALUES (${id}, erp.current_tenant_id(), ${input.branchId}, ${input.customerId}, ${input.salesRepId},
             ${input.orderId}, ${input.warehouseId}, ${input.deliveryDate}, ${input.currencyCode},
-            ${input.totalNet}, ${input.totalTax}, ${input.totalGross}, ${input.note}, ${input.noteAr}, ${input.actorId})
+            ${input.totalNet}, ${input.totalTax}, ${input.totalGross}, ${input.note}, ${input.noteAr},
+            ${input.scheduledDate ?? null}, ${input.windowFrom ?? null}, ${input.windowTo ?? null},
+            ${input.actorId})
   `);
   let lineNo = 0;
   for (const line of input.lines) {

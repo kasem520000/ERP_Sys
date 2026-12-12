@@ -22,11 +22,11 @@ section lands with its writer, never before).
 | **W-180** | **The contract price agreements — §3 below** | **The resolution precedence engine (agreement > channel price > the BR-003 chain) + the trace breadcrumb.** |
 | **W-181** | **The formula rules — §4 below** | **The `price_list_rules` register + the FORMULA level in the ladder (D-09) + the preview-parity law.** |
 | **W-182** | **The sales-channel registry — §5 below** | **The governed registry (D-10) + the invoice axis binding + the channel feed through the resolution engine + the /pricing/channels console.** |
+| **W-183** | **The delivery scheduling — §6 below** | **The scheduled_date/window fields surfaced end-to-end + the fulfillment-planning lane at /sales/deliveries?view=schedule + the honest 056 fallback note.** |
 
-The remaining sections land with their waves: the delivery scheduling
-(W-183), the drop-ship chain with G-76 (W-184), the forecasting with INV-043
-(W-185), the customer portal (W-186), and the credit scoring
-(W-187).
+The remaining sections land with their waves: the drop-ship chain with G-76
+(W-184), the forecasting with INV-043 (W-185), the customer portal (W-186),
+and the credit scoring (W-187).
 
 ## 2. The volume-rebate accounting (W-179 — golden G-75)
 
@@ -308,3 +308,35 @@ step through the shared vocabulary.
 key, feature-gated `crm.depth`; the console at `/{locale}/pricing/channels`
 (the pricing shell's third item). The code is immutable after creation;
 the no-op lifecycle flips refuse explicitly.
+
+## 6. The delivery scheduling (W-183 — D-11)
+
+### 6.1 The fields (the 0204 substrate surfaced)
+
+- **`scheduled_date`** (date) + **`window_from`/`window_to`** (time) on
+  `delivery_notes` — the ADDITIVE logistics metadata (the 0204 columns
+  landed with the foundation; this wave surfaces them end-to-end: the
+  create API, the reads, the console). The window's shape law mirrors
+  the 0204 CHECK (window_to ≥ window_from — the zod's superRefine
+  first line, the DB's CHECK the last line).
+- **NO journal axes**: the fields never touch the posting behavior —
+  a scheduled note posts exactly as an unscheduled one (the golden
+  suite proves the journal + the surviving metadata).
+
+### 6.2 The fulfillment-planning lane
+
+`/{locale}/sales/deliveries?view=schedule` — the existing deliveries
+surface's own additive extension (the register view untouched): the
+scheduled board groups the notes by `scheduled_date` (ascending), the
+window rendered per note; the unscheduled notes stand apart as the
+backlog group. The create form gains the scheduling fields.
+
+### 6.3 THE HONEST FALLBACK (the 056 boundary)
+
+Carrier tracking is NOT this plane: the PHASE-056 carrier plane
+(`carrier_shipments`) is INVOICE-anchored (`invoice_id NOT NULL`) and
+rides the `integrations.carriers` feature gate — a delivery note (the
+pre-invoice document) has NO carrier linkage, and none is fabricated.
+The scheduled board carries the honest note verbatim (the plan's own
+letter: «the honest fallback note where the 056 shipping plane is
+absent»); the scheduling fields are logistics metadata only.

@@ -162,6 +162,11 @@ export class DeliveryNoteService {
     currencyCode: string;
     note: string | null;
     noteAr: string | null;
+    // PHASE-060 (W-183 — T-10, 0204, D-11): the scheduling metadata —
+    // logistics only, never journal axes (no posting-behavior change).
+    scheduledDate?: string | null;
+    windowFrom?: string | null;
+    windowTo?: string | null;
     actorId: string | null;
     lines: readonly DeliveryLineInput[];
   }) {
@@ -268,6 +273,9 @@ export class DeliveryNoteService {
       currencyCode: input.currencyCode,
       note: input.note,
       noteAr: input.noteAr,
+      scheduledDate: input.scheduledDate ?? null,
+      windowFrom: input.windowFrom ?? null,
+      windowTo: input.windowTo ?? null,
       actorId: input.actorId,
       totalNet: totalNetS,
       totalTax: "0.0000",

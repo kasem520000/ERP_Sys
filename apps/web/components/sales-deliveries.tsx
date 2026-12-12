@@ -77,6 +77,11 @@ export function SalesDeliveries({
   const [orderId, setOrderId] = useState("");
   const [warehouseId, setWarehouseId] = useState("");
   const [deliveryDate, setDeliveryDate] = useState(new Date().toISOString().slice(0, 10));
+  // PHASE-060 (W-183 — T-10, 0204, D-11): the scheduling metadata
+  // (logistics only, never journal axes) — "" = unscheduled.
+  const [scheduledDate, setScheduledDate] = useState("");
+  const [windowFrom, setWindowFrom] = useState("");
+  const [windowTo, setWindowTo] = useState("");
   const [lines, setLines] = useState<DraftLine[]>([{ ...EMPTY_LINE }]);
 
   // Inline cancel-with-reason prompt.
@@ -137,6 +142,11 @@ export function SalesDeliveries({
           orderId: orderId === "" ? null : orderId,
           warehouseId,
           deliveryDate,
+          // PHASE-060 (W-183 — T-10): the logistics scheduling metadata —
+          // additive, optional, never a journal axis (D-11).
+          scheduledDate: scheduledDate === "" ? null : scheduledDate,
+          windowFrom: windowFrom === "" ? null : windowFrom,
+          windowTo: windowTo === "" ? null : windowTo,
           currencyCode: baseCurrency === "" ? "SAR" : baseCurrency,
           lines: lines.map((l) => ({
             itemId: l.itemId,
@@ -254,6 +264,38 @@ export function SalesDeliveries({
               onSelect={setDeliveryDate}
               locale={locale}
             />
+            {/* PHASE-060 (W-183 — T-10, D-11): the scheduling fields —
+            * logistics metadata only ("" = unscheduled). The house Input
+            * component's type union carries no "time", so the window
+            * fields are the house raw-input pattern (the treasury boards'
+            * own type="date" precedent). */}
+            <DatePicker
+              label={d.deliveriesScheduledDateLabel}
+              value={scheduledDate === "" ? undefined : scheduledDate}
+              onSelect={setScheduledDate}
+              locale={locale}
+            />
+            <label className="flex flex-col gap-1 text-sm">
+              <span>{d.deliveriesWindowFromLabel}</span>
+              <input
+                type="time"
+                value={windowFrom}
+                onChange={(event) => setWindowFrom(event.target.value)}
+                className="rounded-md border border-input bg-background px-3 py-2"
+              />
+            </label>
+            <label className="flex flex-col gap-1 text-sm">
+              <span>{d.deliveriesWindowToLabel}</span>
+              <input
+                type="time"
+                value={windowTo}
+                onChange={(event) => setWindowTo(event.target.value)}
+                className="rounded-md border border-input bg-background px-3 py-2"
+              />
+            </label>
+            <p className="text-xs text-muted-foreground sm:col-span-2 lg:col-span-3">
+              {d.deliveriesWindowHint}
+            </p>
           </div>
           <div className="mt-4 space-y-3">
             {lines.map((line, index) => (
@@ -300,7 +342,13 @@ export function SalesDeliveries({
             </Button>
           </div>
           <div className="mt-4">
-            <Button disabled={busy !== null} onClick={() => void create()}>
+            {/* The window-shape guard (window_to ≥ window_from — the 0204
+            * CHECK's own law; the zod's superRefine first line): a tiny
+            * client mirror, the server still refuses. */}
+            <Button
+              disabled={busy !== null || (windowFrom !== "" && windowTo !== "" && windowTo < windowFrom)}
+              onClick={() => void create()}
+            >
               {busy === "create" ? d.loading : d.commonSave}
             </Button>
           </div>

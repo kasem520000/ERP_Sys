@@ -2,6 +2,10 @@
  * /{locale}/sales/deliveries — delivery-note workspace (BR-007 flow A):
  * sales.deliveries.view for the list; sales.deliveries.create gates the
  * create/post/cancel actions server-side (matrix §3.2).
+ *
+ * PHASE-060 (W-183 — T-10, D-11): the ?view=schedule fulfillment-
+ * planning lane rides the SAME reads (additive); the register view
+ * (the default) is untouched.
  */
 import { notFound, redirect } from "next/navigation";
 import type { JSX } from "react";
@@ -9,8 +13,10 @@ import type { JSX } from "react";
 import { ErrorState } from "../../../../components/client-ui";
 
 import { AppShell } from "../../../../components/app-shell";
+import { LinkButton } from "../../../../components/link-button";
 import { RetryButton } from "../../../../components/retry-button";
 import { SalesDeliveries } from "../../../../components/sales-deliveries";
+import { SalesDeliverySchedule } from "../../../../components/sales-delivery-schedule";
 import { getDictionary, isLocale, type Locale } from "../../../../i18n/dictionaries";
 import type {
   BranchRow,
@@ -27,8 +33,10 @@ import { fetchApi, requireSessionToken } from "../../../../lib/server-api";
 
 export default async function SalesDeliveriesPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string }>;
+  searchParams: Promise<{ view?: string }>;
 }): Promise<JSX.Element> {
   const { locale } = await params;
   if (!isLocale(locale)) {
@@ -38,6 +46,9 @@ export default async function SalesDeliveriesPage({
   const d = getDictionary(localeValue);
 
   await requireSessionToken(localeValue);
+
+  // The W-183 lane: the register (default) or the schedule board.
+  const view = (await searchParams).view === "schedule" ? "schedule" : "register";
 
   const [deliveries, orders, customers, items, warehouses, branches, profile, session] = await Promise.all([
     fetchApi<readonly DeliveryNoteRow[]>("sales/delivery-notes?limit=200"),
@@ -68,19 +79,43 @@ export default async function SalesDeliveriesPage({
     );
   } else {
     const permissions = session.ok ? session.data.permissions : [];
+    const viewContent =
+      view === "schedule" ? (
+        <SalesDeliverySchedule locale={localeValue} rows={deliveries.data} />
+      ) : (
+        <SalesDeliveries
+          locale={localeValue}
+          initialDeliveries={deliveries.data}
+          orders={orders.ok ? orders.data : []}
+          customers={customers.ok ? customers.data : []}
+          items={items.ok ? items.data : []}
+          warehouses={warehouses.ok ? warehouses.data : []}
+          branches={branches.ok ? branches.data : []}
+          baseCurrency={profile.ok ? profile.data.baseCurrency : ""}
+          canCreate={permissions.includes("sales.deliveries.create")}
+          canWave={permissions.includes("inventory.wms.picking")}
+        />
+      );
+    // The view toggle (two plain links — the house LinkButton token
+    // classes; the active view renders primary).
     content = (
-      <SalesDeliveries
-        locale={localeValue}
-        initialDeliveries={deliveries.data}
-        orders={orders.ok ? orders.data : []}
-        customers={customers.ok ? customers.data : []}
-        items={items.ok ? items.data : []}
-        warehouses={warehouses.ok ? warehouses.data : []}
-        branches={branches.ok ? branches.data : []}
-        baseCurrency={profile.ok ? profile.data.baseCurrency : ""}
-        canCreate={permissions.includes("sales.deliveries.create")}
-        canWave={permissions.includes("inventory.wms.picking")}
-      />
+      <div className="flex flex-col gap-6">
+        <div className="flex items-center gap-2">
+          <LinkButton
+            href={`/${localeValue}/sales/deliveries`}
+            variant={view === "register" ? "primary" : "secondary"}
+          >
+            {d.deliveriesRegisterView}
+          </LinkButton>
+          <LinkButton
+            href={`/${localeValue}/sales/deliveries?view=schedule`}
+            variant={view === "schedule" ? "primary" : "secondary"}
+          >
+            {d.deliveriesScheduleView}
+          </LinkButton>
+        </div>
+        {viewContent}
+      </div>
     );
   }
 

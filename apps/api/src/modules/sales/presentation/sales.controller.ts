@@ -138,18 +138,47 @@ const deliveryLineSchema = z.object({
   note: z.string().min(1).max(300).nullable().optional(),
 });
 
-const createDeliverySchema = z.object({
-  branchId: UUID,
-  customerId: UUID,
-  salesRepId: UUID.nullable().optional(),
-  orderId: UUID.nullable().optional(),
-  warehouseId: UUID,
-  deliveryDate: DATE,
-  currencyCode: z.string().length(3),
-  note: z.string().min(1).max(500).nullable().optional(),
-  noteAr: z.string().min(1).max(500).nullable().optional(),
-  lines: z.array(deliveryLineSchema).min(1).max(200),
-});
+const createDeliverySchema = z
+  .object({
+    branchId: UUID,
+    customerId: UUID,
+    salesRepId: UUID.nullable().optional(),
+    orderId: UUID.nullable().optional(),
+    warehouseId: UUID,
+    deliveryDate: DATE,
+    currencyCode: z.string().length(3),
+    // PHASE-060 (W-183 — T-10, 0204, D-11): the delivery scheduling
+    // metadata — the promised day + the HH:MM[:SS] delivery window;
+    // logistics metadata only, never journal axes (no posting-behavior
+    // change; absent/null keeps the note unscheduled — older clients
+    // unaffected).
+    scheduledDate: DATE.nullable().optional(),
+    windowFrom: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?$/).nullable().optional(),
+    windowTo: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?$/).nullable().optional(),
+    note: z.string().min(1).max(500).nullable().optional(),
+    noteAr: z.string().min(1).max(500).nullable().optional(),
+    lines: z.array(deliveryLineSchema).min(1).max(200),
+  })
+  .superRefine((value, ctx) => {
+    // PHASE-060 (W-183 — T-10, 0204, D-11): the window-shape mirror of the
+    // 0204 CHECK `ck_delivery_notes_window_shape` (window_to >= window_from)
+    // at the request's own floor — the API refuses a malformed window with
+    // a 422 BEFORE any tenant write; the DB CHECK stays the last-line law.
+    // Both components are zero-padded fixed-width strings, so the
+    // lexicographic compare IS the temporal compare.
+    if (
+      value.windowFrom !== null &&
+      value.windowFrom !== undefined &&
+      value.windowTo !== null &&
+      value.windowTo !== undefined &&
+      value.windowTo < value.windowFrom
+    ) {
+      ctx.addIssue({
+        code: "custom",
+        message: "window_to must not precede window_from (the delivery window's shape)",
+      });
+    }
+  });
 
 const invoiceLineSchema = z.object({
   itemId: UUID.nullable().optional(),

@@ -3886,6 +3886,21 @@ export interface Dictionary {
   salesChannelUpdateTitle: string;
   salesChannelEmpty: string;
 
+  // PHASE-060 (W-183 — T-10): the delivery-scheduling lane (D-11 — the
+  // fulfillment-planning view).
+  deliveriesRegisterView: string;
+  deliveriesScheduleView: string;
+  deliveriesScheduleTitle: string;
+  deliveriesScheduleEmpty: string;
+  deliveriesScheduledOn: string;
+  deliveriesUnscheduled: string;
+  deliveriesScheduledDateLabel: string;
+  deliveriesWindowFromLabel: string;
+  deliveriesWindowToLabel: string;
+  deliveriesWindowHint: string;
+  deliveriesScheduleFallback: string;
+  deliveriesScheduleBoardDate: string;
+
   // GL project filter (the T44 projectId query param)
   accountingGlProjectFilter: string;
   accountingGlAllProjects: string;
@@ -14513,6 +14528,22 @@ const ar: Dictionary = {
   salesChannelUpdateTitle: "تحديث قناة البيع",
   salesChannelEmpty: "لا توجد قنوات بعد",
 
+  // PHASE-060 (W-183 — T-10): the delivery-scheduling lane (D-11 — the
+  // fulfillment-planning view).
+  deliveriesRegisterView: "السجل",
+  deliveriesScheduleView: "لوحة الجدولة",
+  deliveriesScheduleTitle: "خطة التسليمات المجدولة",
+  deliveriesScheduleEmpty: "لا توجد تسليمات مجدولة بعد",
+  deliveriesScheduledOn: "مجدولة في",
+  deliveriesUnscheduled: "غير مجدولة",
+  deliveriesScheduledDateLabel: "تاريخ التسليم المجدول",
+  deliveriesWindowFromLabel: "من",
+  deliveriesWindowToLabel: "إلى",
+  deliveriesWindowHint: "نافذة التسليم (اختياري)",
+  deliveriesScheduleFallback:
+    "تتبع الناقل يرتبط بشحنات الفواتير (منصة PHASE-056) — سند التسليم يحمل بيانات الجدولة فقط، ولا يوجد ربط بناقل على هذا المستوى",
+  deliveriesScheduleBoardDate: "التاريخ",
+
   // GL project filter (the T44 projectId query param)
   accountingGlProjectFilter: "مشروع",
   accountingGlAllProjects: "كل المشاريع",
@@ -25073,6 +25104,22 @@ const en: Dictionary = {
   salesChannelUpdate: "Update",
   salesChannelUpdateTitle: "Update sales channel",
   salesChannelEmpty: "No sales channels yet",
+
+  // PHASE-060 (W-183 — T-10): the delivery-scheduling lane (D-11 — the
+  // fulfillment-planning view).
+  deliveriesRegisterView: "Register",
+  deliveriesScheduleView: "Schedule board",
+  deliveriesScheduleTitle: "Scheduled deliveries plan",
+  deliveriesScheduleEmpty: "No scheduled deliveries yet",
+  deliveriesScheduledOn: "Scheduled for",
+  deliveriesUnscheduled: "Unscheduled",
+  deliveriesScheduledDateLabel: "Scheduled delivery date",
+  deliveriesWindowFromLabel: "From",
+  deliveriesWindowToLabel: "To",
+  deliveriesWindowHint: "Delivery window (optional)",
+  deliveriesScheduleFallback:
+    "Carrier tracking rides the invoice-anchored shipments plane (PHASE-056) — delivery notes carry scheduling metadata only; no carrier linkage exists at this level",
+  deliveriesScheduleBoardDate: "Date",
 
   // GL project filter (the T44 projectId query param)
   accountingGlProjectFilter: "Project",

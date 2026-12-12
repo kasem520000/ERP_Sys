@@ -2466,6 +2466,10 @@ export interface DeliveryNoteRow {
   createdBy: string | null;
   postedJournalId: string | null;
   convertedInvoiceId: string | null;
+  // PHASE-060 (W-183 — T-10, 0204, D-11): the scheduling metadata (logistics only, never journal axes).
+  scheduledDate: string | null;
+  windowFrom: string | null;
+  windowTo: string | null;
 }
 
 /**
