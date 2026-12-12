@@ -1668,6 +1668,53 @@ never a staff session.
 > `sales_order_lines.fulfillment_mode` axis land in the same migration; the drift CLI's
 > seed list extends in the SAME change (the 0152/W-134 lesson).
 
+### §3.37 `pos` — POS & Retail Depth (PHASE-061; catalog 454 → 459 at W-193)
+
+The FIVE back-office keys of the POS & Retail Depth family (CR-31 — S-08/S-09 ·
+IN-11/IN-12 · N-16). **The least-privilege floor (the plan's own reading,
+disclosed): the cashier's checkout-level acts — the points earn/redeem, the
+gift-card tender, the e-receipt toggle, the scale scan — ride the EXISTING
+`pos.sales.sell` key (the sale act carries them); the five NEW keys gate the
+back-office admin planes only.**
+
+**Role grants — the tenant-plane family (never platform.\*)**: the OWNER template gets
+ALL FIVE (the 0056 owner law); the ACCOUNTANT template gets the financial two
+(`pos.loyalty` + `pos.gift_cards` — the liability family the close reads: G-77's
+per-account ledger equation + G-78's GL tie); the sales/cashier/warehouse/viewer/
+payroll_officer templates get NONE. The `pos.api_tokens` key is the RISKY surface's
+own key (a token pushes orders into POS sessions — hence its own key never folded
+into a broader one; the 0200 §4 owner-only reasoning carried): owner holds it; the
+delegation is a deliberate owner act. The entitlement/authorization divergence: the
+ONE FEATURE FLAG — `pos.retail_suite` — is the ENTITLEMENT key: business + enterprise
+(0215 §2; STARTER gets none; template-composable, NO manifest enablement this wave).
+
+| Key | Description / الوصف | Template grants | Scope | Notes |
+|---|---|---|---|---|
+| `pos.loyalty` | Manage the loyalty programs — the earn rules, the tier ladder, the expiry policy, the per-customer accounts and the earn/redeem/expire ledger (S-08) / إدارة برامج الولاء: قواعد الكسب والمستويات والانتهاء وحسابات العملاء وسجل الكسب والاستبدال | owner, accountant | tenant | yes (G-77 at every sweep: earned = redeemed + expired + outstanding per account; the earn/redeem journals post through the POSTING ENGINE at the documented valuation rate — the GL shadow tie) |
+| `pos.gift_cards` | Manage the gift cards — the issue/top-up/redeem/expire register and the liability reconciliation (S-09) / إدارة بطاقات الهدايا: الإصدار والشحن والاستبدال والانتهاء مع تسوية الالتزام | owner, accountant | tenant | yes (INV-044: the balance NEVER negative — the service's SELECT-FOR-UPDATE bound + the DB CHECK floor + the offline over-spend AUTO-REVERSAL; G-78 at each period close: the GIFT_CARD_LIABILITY GL balance = Σ outstanding card balances) |
+| `pos.hardware` | Manage the cashier hardware profiles — the printers, drawers, displays, scales and label printers over WebUSB/WebSerial or the desktop bridge (IN-12) / إدارة عتادة الكاشير: الطابعات والأدراج والشاشات والموازين عبر WebUSB/WebSerial أو جسر سطح المكتب | owner | tenant | yes (capability detection + per-profile command overrides + the bridge fallback + the test actions that prove each device at configuration time; the label printer carries the raw-bytes path the 062 template designer consumes) |
+| `pos.api_tokens` | Manage the external-POS API tokens — the scoped, rotatable credentials for third-party order push (N-16/IN-11); the risky surface with its own key / إدارة رموز واجهة نقاط البيع الخارجية: رموز بنطاقات قابلة للتدوير لدفع الطلبات | owner | tenant | yes (SHA-256 hashed at rest, the show-once reveal, the orders:push/catalog:read scopes, the per-token rate limits, the rotation pairs — the 055 api_keys precedent; the push endpoint rides PUBLIC_ROUTES + the token plane, never a staff session) |
+| `pos.e_receipts` | Manage the e-receipt settings — the email/WhatsApp dispatch defaults and the channel message log reads / إدارة إعدادات الإيصالات الإلكترونية: قنوات البريد وواتساب وسجل الرسائل | owner | tenant | yes (every dispatch through the 041 OutboxService port — BR-067, never a second send path; the POS_E_RECEIPT source rows ARE the dispatch records; the transactional consent policy documented — no suppression on a receipt) |
+
+**Guarded routes** (ROUTE_PERMISSIONS — the keys-seed-first discipline, the §3.36
+precedent): the `/api/v1/pos/loyalty` + `/api/v1/pos/gift-cards` admin families land
+with the loyalty/gift-card service waves; the `/api/v1/pos/hardware` profiles/panel
+family with the hardware wave; the `/api/v1/pos/api-tokens` console with the ext-API
+wave — each route on the exact keys above. The external order-push endpoint
+`/api/v1/pos/external/orders` rides PUBLIC_ROUTES + the token plane (the 055
+public-auth precedent — the presented token IS the credential); the scale parse
+endpoint gates on `pos.sales.sell` (the cashier act, never an admin key).
+
+> **[Dated 2026-12-12 (PHASE-061 W-193 — T-01, the foundation wave; the owner's launch
+> dispatch): the five keys seeded; ROUTE_PERMISSIONS stays 1,693 = 1,693.]** Migration
+> 0215 §1 seeds the catalog 454 → 459 with ZERO route rows added — the keys land first
+> and the families bind them as the service waves ship (every future route-row
+> addition carries its own dated note here, the 1,693 ledger discipline). The ONE
+> FEATURE FLAG (the ENTITLEMENT plane) grants business + enterprise per 0215 §2 —
+> starter at the DECLARED NEUTRAL ZERO — with the template-composable letter recorded
+> (NO manifest enablement this wave) and the closed-catalog registration riding the
+> SAME increment at feature-catalog.ts (the W-73/W-97 honest-catch lesson).
+
 ## 4. Segregation of duties & approval limits
 
 1. **Creator ≠ approver** for every approval-separated action, unless the tenant enables

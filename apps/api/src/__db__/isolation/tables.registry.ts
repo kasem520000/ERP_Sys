@@ -884,6 +884,26 @@ export const TENANT_TABLES_REGISTRY: readonly RegisteredTenantTable[] = [
   { table: "drop_ship_links", deleteGranted: true },
   { table: "portal_accounts", deleteGranted: true },
   { table: "partner_credit_scores", deleteGranted: true },
+  // PHASE-061 (W-193 — migrations 0212/0213/0214, the same-increment law
+  // carried): the POS & Retail Depth family's SEVEN tenant-scoped tables —
+  // the loyalty core (the program register + the per-partner accounts + the
+  // append-only ledger) · the gift cards (the card register + the
+  // append-only card ledger) · the POS extension (the external-API tokens +
+  // the per-station hardware profiles). THREE registers hold the app-role
+  // DELETE (programs/accounts/profiles — the live-config management planes);
+  // the gift_cards register does NOT (the admin void/expire acts are UPDATE
+  // stamps, never DELETEs — the card's history is the ledger); the TWO
+  // LEDGERS carry NO app-role DELETE (append-only); the pos_api_tokens
+  // carry NO DELETE either (the revoke is an UPDATE stamp — the 055
+  // api_keys precedent). The A5 arm asserts the grant-denial shape on the
+  // four DELETE-less tables.
+  { table: "loyalty_programs", deleteGranted: true },
+  { table: "loyalty_accounts", deleteGranted: true },
+  { table: "loyalty_transactions" },
+  { table: "gift_cards" },
+  { table: "gift_card_transactions" },
+  { table: "pos_api_tokens" },
+  { table: "pos_hardware_profiles", deleteGranted: true },
 ];
 
 export const TENANT_TABLE_NAMES: readonly string[] = TENANT_TABLES_REGISTRY.map(

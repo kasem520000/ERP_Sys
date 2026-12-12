@@ -319,6 +319,11 @@ const PERMISSION_SEED_MIGRATIONS: readonly string[] = [
   // controller; the G-76 journal itself is a posting-engine act under
   // the standing accounting keys, never this key's scope).
   "apps/api/migrations/0210_drop_ship_plane.sql",
+  // PHASE-061 (W-193 — T-01, 2026-12-12): 0215 seeds the FIVE POS & retail
+  // depth keys (matrix §3.37; 454 → 459) — pos.loyalty · pos.gift_cards ·
+  // pos.hardware · pos.api_tokens · pos.e_receipts (the 0206 grants-block
+  // shape, keys-seed-first; the routes bind at the service waves).
+  "apps/api/migrations/0215_pos_grants.sql",
 ];
 
 export async function main(): Promise<void> {

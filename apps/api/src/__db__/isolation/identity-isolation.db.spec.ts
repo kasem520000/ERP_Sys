@@ -5375,6 +5375,107 @@ async function seedFixtures(superuser: {
     [TENANT_A, TENANT_B],
   );
 
+  // PHASE-061 (W-193, dated 2026-12-12 — same increment as the registry
+  // widening, the 059 W-170 missed-triple lesson honored FROM THE FIRST
+  // INCREMENT): the POS & Retail Depth family's SEVEN tables' own rows
+  // (the 6100000N id block). The FK-bearing seeds ride the standing
+  // fixture rows (partners b5b5b5b5 · the POS terminals 22222222) + the
+  // family's own intra-block targets (the accounts → their program · the
+  // loyalty transactions → their account · the gift card transactions →
+  // their card · the hardware profiles → their terminal).
+  await superuser.query(
+    `INSERT INTO loyalty_programs
+       (id, tenant_id, name, code, earn_kind, earn_points_per_unit, expiry_days,
+        valuation_rate)
+     VALUES
+       ('61000001-0000-4000-8000-000000000001', $1, 'ISO Loyalty A', 'ISO-LYL-A',
+        'PER_AMOUNT', 1, 365, '0.01'),
+       ('61000001-0000-4000-8000-000000000002', $2, 'ISO Loyalty B', 'ISO-LYL-B',
+        'PER_AMOUNT', 1, 365, '0.01')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO loyalty_accounts
+       (id, tenant_id, program_id, partner_id, status)
+     VALUES
+       ('61000002-0000-4000-8000-000000000001', $1,
+        '61000001-0000-4000-8000-000000000001',
+        'b5b5b5b5-0000-4000-8000-000000000001', 'ACTIVE'),
+       ('61000002-0000-4000-8000-000000000002', $2,
+        '61000001-0000-4000-8000-000000000002',
+        'b5b5b5b5-0000-4000-8000-000000000002', 'ACTIVE')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO loyalty_transactions
+       (id, tenant_id, account_id, program_id, partner_id, kind, points,
+        balance_after, source_type, earned_on)
+     VALUES
+       ('61000003-0000-4000-8000-000000000001', $1,
+        '61000002-0000-4000-8000-000000000001',
+        '61000001-0000-4000-8000-000000000001',
+        'b5b5b5b5-0000-4000-8000-000000000001', 'EARN', 100, 100, 'ADMIN',
+        '2026-12-01'),
+       ('61000003-0000-4000-8000-000000000002', $2,
+        '61000002-0000-4000-8000-000000000002',
+        '61000001-0000-4000-8000-000000000002',
+        'b5b5b5b5-0000-4000-8000-000000000002', 'EARN', 100, 100, 'ADMIN',
+        '2026-12-01')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO gift_cards
+       (id, tenant_id, code, initial_amount, balance, currency_code, status,
+        activated_at)
+     VALUES
+       ('61000004-0000-4000-8000-000000000001', $1, 'ISO-GC-A', 100, 60, 'SAR',
+        'ACTIVE', '2026-12-01T00:00:00Z'),
+       ('61000004-0000-4000-8000-000000000002', $2, 'ISO-GC-B', 100, 60, 'SAR',
+        'ACTIVE', '2026-12-01T00:00:00Z')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO gift_card_transactions
+       (id, tenant_id, card_id, kind, amount, balance_after, source_type)
+     VALUES
+       ('61000005-0000-4000-8000-000000000001', $1,
+        '61000004-0000-4000-8000-000000000001', 'ISSUE', 100, 100, 'ADMIN'),
+       ('61000005-0000-4000-8000-000000000002', $2,
+        '61000004-0000-4000-8000-000000000002', 'ISSUE', 100, 100, 'ADMIN')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO pos_api_tokens
+       (id, tenant_id, token_no, key_prefix, key_hash, name, scopes)
+     VALUES
+       ('61000006-0000-4000-8000-000000000001', $1, 'POSTK-2026-000001',
+        'iso_patk_a', '7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a',
+        'ISO POS Token A', ARRAY['orders:push']),
+       ('61000006-0000-4000-8000-000000000002', $2, 'POSTK-2026-000002',
+        'iso_patk_b', '7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b',
+        'ISO POS Token B', ARRAY['orders:push'])
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO pos_hardware_profiles
+       (id, tenant_id, terminal_id, device_kind, connection, label)
+     VALUES
+       ('61000007-0000-4000-8000-000000000001', $1,
+        '22222222-0000-4000-8000-000000000001', 'PRINTER', 'BRIDGE',
+        'ISO Printer A'),
+       ('61000007-0000-4000-8000-000000000002', $2,
+        '22222222-0000-4000-8000-000000000002', 'PRINTER', 'BRIDGE',
+        'ISO Printer B')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+
   // -- seedFixtures end --
 
 }
@@ -5484,6 +5585,37 @@ const OWN_ROW: Record<string, [string, string]> = {
   partner_credit_scores: [
     "60000017-0000-4000-8000-000000000001",
     "60000017-0000-4000-8000-000000000002",
+  ],
+  // PHASE-061 (W-193, dated 2026-12-12 — same increment as the registry
+  // widening): the POS & Retail Depth family's SEVEN tables' own-row
+  // pair (the 6100000N id block).
+  loyalty_programs: [
+    "61000001-0000-4000-8000-000000000001",
+    "61000001-0000-4000-8000-000000000002",
+  ],
+  loyalty_accounts: [
+    "61000002-0000-4000-8000-000000000001",
+    "61000002-0000-4000-8000-000000000002",
+  ],
+  loyalty_transactions: [
+    "61000003-0000-4000-8000-000000000001",
+    "61000003-0000-4000-8000-000000000002",
+  ],
+  gift_cards: [
+    "61000004-0000-4000-8000-000000000001",
+    "61000004-0000-4000-8000-000000000002",
+  ],
+  gift_card_transactions: [
+    "61000005-0000-4000-8000-000000000001",
+    "61000005-0000-4000-8000-000000000002",
+  ],
+  pos_api_tokens: [
+    "61000006-0000-4000-8000-000000000001",
+    "61000006-0000-4000-8000-000000000002",
+  ],
+  pos_hardware_profiles: [
+    "61000007-0000-4000-8000-000000000001",
+    "61000007-0000-4000-8000-000000000002",
   ],
   // PHASE-058 (W-133, dated 2026-12-08 — same increment as the registry
   // widening): the Enterprise Identity & Governance family's SEVENTEEN
@@ -6624,6 +6756,50 @@ const MISMATCHED_INSERT: Record<string, string> = {
      (id, tenant_id, partner_id, score, score_class)
      VALUES ('60000017-3000-4000-8000-000000000003', $1,
              'b5b5b5b5-0000-4000-8000-000000000002', 60, 'C')`,
+  // PHASE-061 (W-193, dated 2026-12-12 — same increment as the registry
+  // widening, the 059 W-170 missed-triple lesson honored FROM THE FIRST
+  // INCREMENT): the POS & Retail Depth family's SEVEN mismatched-tenant
+  // attack rows (the 6100000N-3000 id block; the FK refs point at TENANT
+  // B's own fixtures so the FKs resolve and the RLS mismatch is the
+  // actual 42501 — the 058 W-133 composite-FK pattern carried; the token
+  // row carries a fresh GLOBALLY-unique key hash so the RLS mismatch IS
+  // the failure, never the unique).
+  loyalty_programs: `INSERT INTO loyalty_programs
+     (id, tenant_id, name, code, earn_kind, earn_points_per_unit)
+     VALUES ('61000001-3000-4000-8000-000000000003', $1, 'attack loyalty',
+             'ISO-LYL-X', 'PER_AMOUNT', 1)`,
+  loyalty_accounts: `INSERT INTO loyalty_accounts
+     (id, tenant_id, program_id, partner_id, status)
+     VALUES ('61000002-3000-4000-8000-000000000003', $1,
+             '61000001-0000-4000-8000-000000000002',
+             'b5b5b5b5-0000-4000-8000-000000000002', 'ACTIVE')`,
+  loyalty_transactions: `INSERT INTO loyalty_transactions
+     (id, tenant_id, account_id, program_id, partner_id, kind, points,
+      balance_after, source_type, earned_on)
+     VALUES ('61000003-3000-4000-8000-000000000003', $1,
+             '61000002-0000-4000-8000-000000000002',
+             '61000001-0000-4000-8000-000000000002',
+             'b5b5b5b5-0000-4000-8000-000000000002', 'EARN', 5, 5, 'ADMIN',
+             '2026-12-01')`,
+  gift_cards: `INSERT INTO gift_cards
+     (id, tenant_id, code, initial_amount, balance, currency_code, status,
+      activated_at)
+     VALUES ('61000004-3000-4000-8000-000000000003', $1, 'ISO-GC-X', 50, 50,
+             'SAR', 'ACTIVE', '2026-12-01T00:00:00Z')`,
+  gift_card_transactions: `INSERT INTO gift_card_transactions
+     (id, tenant_id, card_id, kind, amount, balance_after, source_type)
+     VALUES ('61000005-3000-4000-8000-000000000003', $1,
+             '61000004-0000-4000-8000-000000000002', 'ISSUE', 50, 50, 'ADMIN')`,
+  pos_api_tokens: `INSERT INTO pos_api_tokens
+     (id, tenant_id, token_no, key_prefix, key_hash, name, scopes)
+     VALUES ('61000006-3000-4000-8000-000000000003', $1, 'POSTK-2026-000003',
+             'iso_patk_x', '7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c',
+             'Attack POS Token', ARRAY['orders:push'])`,
+  pos_hardware_profiles: `INSERT INTO pos_hardware_profiles
+     (id, tenant_id, terminal_id, device_kind, connection, label)
+     VALUES ('61000007-3000-4000-8000-000000000003', $1,
+             '22222222-0000-4000-8000-000000000002', 'PRINTER', 'BRIDGE',
+             'Attack Printer')`,
   // PHASE-058 (W-133, dated 2026-12-08 — same increment as the registry
   // widening): the composite FK refs point at TENANT B's own fixtures so
   // the FKs resolve and the RLS mismatch is the actual 42501 failure.

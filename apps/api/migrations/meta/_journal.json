@@ -1477,6 +1477,34 @@
       "when": 1797039600000,
       "tag": "0211_portal_plane",
       "breakpoints": true
+    },
+    {
+      "idx": 212,
+      "version": "7",
+      "when": 1797043200000,
+      "tag": "0212_loyalty",
+      "breakpoints": true
+    },
+    {
+      "idx": 213,
+      "version": "7",
+      "when": 1797046800000,
+      "tag": "0213_gift_cards",
+      "breakpoints": true
+    },
+    {
+      "idx": 214,
+      "version": "7",
+      "when": 1797050400000,
+      "tag": "0214_pos_ext",
+      "breakpoints": true
+    },
+    {
+      "idx": 215,
+      "version": "7",
+      "when": 1797054000000,
+      "tag": "0215_pos_grants",
+      "breakpoints": true
     }
   ],
   "version": "7"

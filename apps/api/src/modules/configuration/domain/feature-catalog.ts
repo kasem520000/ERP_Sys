@@ -122,6 +122,12 @@ export const FEATURE_DEPS: Readonly<Record<string, readonly string[]>> = Object.
   // shape — rides the tenant lifecycle + the partner registers).
   "crm.depth": ["partners.directory"],
   "sales.customer_portal": ["platform.tenant_lifecycle", "partners.directory"],
+  // PHASE-061 intake (migration 0215 registered the key + plan grants —
+  // the closed-catalog law): the POS & Retail Depth family.
+  // pos.retail_suite is the loyalty/gift-card/e-receipt/hardware
+  // depth switch (rides the POS sale engine + the partners directory —
+  // the loyalty accounts hang off partners).
+  "pos.retail_suite": ["pos.sales", "partners.directory"],
   // purchasing
   "purchasing.requests": ["items.item_master"],
   "purchasing.orders": ["purchasing.requests", "partners.directory"],

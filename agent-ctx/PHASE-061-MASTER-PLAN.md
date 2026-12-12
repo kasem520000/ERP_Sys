@@ -136,9 +136,13 @@ The phase doc §4's numbers are the authoring-time claims; the honest bind (the
   legs debit; G-77's GL shadow) · `2198` GIFT_CARD_LIABILITY (LIABILITY,
   parent 2100 — the deferred-revenue liability at issue/top-up; the redemption
   legs debit; G-78's own register) · `5256` LOYALTY_EXPENSE (EXPENSE, parent
-  5200 — the earn journals' debit; the expiry sweep credits back) · `4910`
+  5200 — the earn journals' debit; the expiry sweep credits back) · `4930`
   GIFT_CARD_BREAKAGE (REVENUE, parent 4000 — the expiry/forfeit recognition
-  of the unredeemed balance). The provisioning CoA reader count 87 → 91 · the
+  of the unredeemed balance; THE HONEST RE-BIND disclosed at the W-193
+  delivery: the plan's first draft carried 4910, which the 0037
+  fixed-assets marker ASSET_DISPOSAL_GAIN already holds — the collision
+  self-caught at the first DB run and re-bound to the free 4930 in the
+  same increment, the W-174 §0b class). The provisioning CoA reader count 87 → 91 · the
   purposes reader 64 → 68 (every pin site extended in the same increment — the
   W-189 pin-site lesson carried: the reader sweep happens at THIS plan's
   foundation wave, not deferred).

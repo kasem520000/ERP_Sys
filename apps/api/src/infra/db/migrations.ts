@@ -1350,6 +1350,26 @@ export const MIGRATIONS: readonly string[] = [
   // public login); the portal-session routes ride their OWN Bearer plane
   // — the SCIM class.
   "0211_portal_plane",
+  // PHASE-061 (W-193 — T-01, dated 2026-12-12): the POS & Retail Depth
+  // foundation (CR-31 — the master plan §0b's FOUR slots; the 0201/0205
+  // table-slot precedent): 0212 the loyalty core (loyalty_programs +
+  // loyalty_accounts + loyalty_transactions + the LOYALTY purpose
+  // markers 2197/5256 — G-77's own substrate) · 0213 the gift cards
+  // (gift_cards + gift_card_transactions + the GIFT CARD purpose
+  // markers 2198/4910 — INV-044's own register; the balance >= 0
+  // CHECK the floor of last resort) · 0214 the POS extension
+  // (pos_api_tokens — the 055 api_keys scoped-token precedent + the
+  // per-station pos_hardware_profiles) · 0215 the data-only grants
+  // block (the 0206 precedent: the FIVE keys pos.loyalty/gift_cards/
+  // hardware/api_tokens/e_receipts — the drift 454 -> 459 zero-drift
+  // from the first increment + the pos.retail_suite flag on
+  // business+enterprise). The chain 211 -> 215; catalog 465 -> 472
+  // (+7 tables); ROUTE_PERMISSIONS 1,693 UNCHANGED (keys-seed-first —
+  // the routes land with the service waves per the 0169 §3 precedent).
+  "0212_loyalty",
+  "0213_gift_cards",
+  "0214_pos_ext",
+  "0215_pos_grants",
 ];
 
 /**

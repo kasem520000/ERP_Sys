@@ -15783,3 +15783,258 @@ export const partnerCreditScores = pgTable(
     ),
   ],
 );
+
+// -----------------------------------------------------------------------------
+// PHASE-061 (W-193 — T-01, migrations 0212–0214): the POS & Retail Depth
+// family — the loyalty core (0212), the gift cards (0213), and the POS
+// extension (0214). CR-31 · the master plan's D-02/D-04/D-07/D-11 shapes.
+
+/** PHASE-061 (0212 §1; D-02): the loyalty program register — the earn
+ * rules (per-amount or per-item), the tier ladder, the expiry policy, and
+ * the valuation rate (the documented rate policy the liability journals
+ * post at). */
+export const loyaltyPrograms = pgTable(
+  "loyalty_programs",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    name: text("name").notNull(),
+    nameAr: text("name_ar"),
+    code: text("code").notNull(),
+    earnKind: text("earn_kind").notNull().default("PER_AMOUNT"),
+    earnPointsPerUnit: numeric("earn_points_per_unit", { precision: 19, scale: 4 }).notNull(),
+    earnUnitAmount: numeric("earn_unit_amount", { precision: 19, scale: 4 }).notNull().default("1"),
+    expiryDays: integer("expiry_days"),
+    valuationRate: numeric("valuation_rate", { precision: 19, scale: 4 }).notNull().default("0.01"),
+    tiers: jsonb("tiers").notNull().default(sql`'[]'::jsonb`),
+    isActive: boolean("is_active").notNull().default(true),
+    note: text("note"),
+    noteAr: text("note_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_loyalty_programs_id_tenant").on(table.id, table.tenantId),
+    unique("uq_loyalty_programs_tenant_code").on(table.tenantId, table.code),
+    index("ix_loyalty_programs_tenant_active").on(table.tenantId, table.isActive),
+  ],
+);
+
+/** PHASE-061 (0212 §2; D-02): the per (partner, program) loyalty account —
+ * the tier and outstanding points are DERIVED reads (the ledger's fold),
+ * never stored copies (the INV-043 no-cached-copies law). */
+export const loyaltyAccounts = pgTable(
+  "loyalty_accounts",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    programId: uuid("program_id").notNull(),
+    partnerId: uuid("partner_id").notNull(),
+    enrolledAt: timestamp("enrolled_at", { withTimezone: true, mode: "string" })
+      .notNull()
+      .defaultNow(),
+    enrolledBy: uuid("enrolled_by"),
+    status: text("status").notNull().default("ACTIVE"),
+    note: text("note"),
+    noteAr: text("note_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_loyalty_accounts_id_tenant").on(table.id, table.tenantId),
+    unique("uq_loyalty_accounts_active")
+      .on(table.tenantId, table.programId, table.partnerId, table.status)
+      .nullsNotDistinct(),
+    index("ix_loyalty_accounts_tenant_partner").on(table.tenantId, table.partnerId),
+    index("ix_loyalty_accounts_tenant_program").on(table.tenantId, table.programId),
+  ],
+);
+
+/** PHASE-061 (0212 §3; D-02 + G-77): the append-only loyalty ledger —
+ * EARN/REDEEM/EXPIRE/ADJUST with the source-document links and the
+ * balance_after stamps (G-77's own substrate: earned = redeemed + expired +
+ * outstanding per account, at every sweep). */
+export const loyaltyTransactions = pgTable(
+  "loyalty_transactions",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    accountId: uuid("account_id").notNull(),
+    programId: uuid("program_id").notNull(),
+    partnerId: uuid("partner_id").notNull(),
+    kind: text("kind").notNull(),
+    points: integer("points").notNull(),
+    balanceAfter: integer("balance_after").notNull(),
+    sourceType: text("source_type").notNull(),
+    sourceId: uuid("source_id"),
+    valuation: numeric("valuation", { precision: 19, scale: 4 }),
+    earnedOn: date("earned_on"),
+    expiresOn: date("expires_on"),
+    sweepBatchId: uuid("sweep_batch_id"),
+    note: text("note"),
+    noteAr: text("note_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_loyalty_transactions_id_tenant").on(table.id, table.tenantId),
+    index("ix_loyalty_transactions_account_created").on(
+      table.tenantId,
+      table.accountId,
+      table.createdAt,
+    ),
+    index("ix_loyalty_transactions_tenant_kind_expires").on(
+      table.tenantId,
+      table.kind,
+      table.expiresOn,
+    ),
+    index("ix_loyalty_transactions_source").on(
+      table.tenantId,
+      table.sourceType,
+      table.sourceId,
+    ),
+    index("ix_loyalty_transactions_tenant_partner").on(
+      table.tenantId,
+      table.partnerId,
+      table.createdAt,
+    ),
+  ],
+);
+
+/** PHASE-061 (0213 §1; D-04 + INV-044): the gift card register — issue,
+ * balance, expiry, activation state; the balance >= 0 CHECK is INV-044's
+ * floor of last resort (the service floor is the SELECT-FOR-UPDATE bound
+ * inside the sale UoW). */
+export const giftCards = pgTable(
+  "gift_cards",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    code: text("code").notNull(),
+    name: text("name"),
+    nameAr: text("name_ar"),
+    initialAmount: numeric("initial_amount", { precision: 19, scale: 4 }).notNull(),
+    balance: numeric("balance", { precision: 19, scale: 4 }).notNull(),
+    currencyCode: varchar("currency_code", { length: 3 }).notNull(),
+    expiresOn: date("expires_on"),
+    status: text("status").notNull().default("ACTIVE"),
+    activatedAt: timestamp("activated_at", { withTimezone: true, mode: "string" }),
+    activatedBy: uuid("activated_by"),
+    partnerId: uuid("partner_id"),
+    note: text("note"),
+    noteAr: text("note_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_gift_cards_id_tenant").on(table.id, table.tenantId),
+    unique("uq_gift_cards_tenant_code").on(table.tenantId, table.code),
+    index("ix_gift_cards_tenant_status_code").on(table.tenantId, table.status, table.code),
+    index("ix_gift_cards_tenant_status_balance").on(table.tenantId, table.status, table.balance),
+    index("ix_gift_cards_tenant_expires").on(table.tenantId, table.expiresOn),
+  ],
+);
+
+/** PHASE-061 (0213 §2; D-04 + INV-044): the append-only gift card ledger —
+ * ISSUE/TOP_UP/REDEEM/EXPIRE/VOID/REVERSAL with the source-document links
+ * and the reversal evidence (the offline over-spend auto-reversal's own
+ * register). */
+export const giftCardTransactions = pgTable(
+  "gift_card_transactions",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    cardId: uuid("card_id").notNull(),
+    kind: text("kind").notNull(),
+    amount: numeric("amount", { precision: 19, scale: 4 }).notNull(),
+    balanceAfter: numeric("balance_after", { precision: 19, scale: 4 }).notNull(),
+    sourceType: text("source_type").notNull(),
+    sourceId: uuid("source_id"),
+    reversedTransactionId: uuid("reversed_transaction_id"),
+    reversalReason: text("reversal_reason"),
+    sweepBatchId: uuid("sweep_batch_id"),
+    note: text("note"),
+    noteAr: text("note_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_gift_card_transactions_id_tenant").on(table.id, table.tenantId),
+    index("ix_gift_card_transactions_card_created").on(table.tenantId, table.cardId, table.createdAt),
+    index("ix_gift_card_transactions_source").on(
+      table.tenantId,
+      table.sourceType,
+      table.sourceId,
+    ),
+  ],
+);
+
+/** PHASE-061 (0214 §1; D-07): the external-POS scoped-token register —
+ * hashed credentials, the orders:push/catalog:read scopes, the per-token
+ * rate limits, the rotation pairs (the 055 api_keys precedent). The revoke
+ * is an UPDATE stamp, never a DELETE. */
+export const posApiTokens = pgTable(
+  "pos_api_tokens",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    updatedBy: uuid("updated_by"),
+    tokenNo: text("token_no").notNull(),
+    keyPrefix: text("key_prefix").notNull(),
+    keyHash: text("key_hash").notNull(),
+    name: text("name").notNull(),
+    nameAr: text("name_ar"),
+    scopes: text("scopes").array().notNull(),
+    rateLimitPerMinute: integer("rate_limit_per_minute").notNull().default(60),
+    expiresAt: timestamp("expires_at", { withTimezone: true, mode: "string" }),
+    lastUsedAt: timestamp("last_used_at", { withTimezone: true, mode: "string" }),
+    status: text("status").notNull().default("ACTIVE"),
+    revokedAt: timestamp("revoked_at", { withTimezone: true, mode: "string" }),
+    revokedBy: uuid("revoked_by"),
+    rotatedTo: uuid("rotated_to"),
+    description: text("description"),
+    descriptionAr: text("description_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_pos_api_tokens_id_tenant").on(table.id, table.tenantId),
+    unique("uq_pos_api_tokens_tenant_no").on(table.tenantId, table.tokenNo),
+    unique("uq_pos_api_tokens_hash").on(table.keyHash),
+    index("ix_pos_api_tokens_tenant_status").on(table.tenantId, table.status),
+  ],
+);
+
+/** PHASE-061 (0214 §2; D-11): the per-station cashier hardware register —
+ * printers, drawers, displays, scales, label printers over
+ * WebUSB/WebSerial or the desktop bridge, with the per-profile command
+ * overrides. The LABEL kind carries the raw-bytes path the 062 template
+ * designer consumes (the honest split recorded). */
+export const posHardwareProfiles = pgTable(
+  "pos_hardware_profiles",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    terminalId: uuid("terminal_id").notNull(),
+    deviceKind: text("device_kind").notNull(),
+    connection: text("connection").notNull().default("BRIDGE"),
+    vendorId: integer("vendor_id"),
+    productId: integer("product_id"),
+    serialPath: text("serial_path"),
+    label: text("label").notNull(),
+    labelAr: text("label_ar"),
+    overrides: jsonb("overrides").notNull().default(sql`'{}'::jsonb`),
+    isActive: boolean("is_active").notNull().default(true),
+    lastTestedAt: timestamp("last_tested_at", { withTimezone: true, mode: "string" }),
+    lastTestResult: text("last_test_result"),
+    note: text("note"),
+    noteAr: text("note_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_pos_hardware_profiles_id_tenant").on(table.id, table.tenantId),
+    unique("uq_pos_hardware_profiles_active")
+      .on(table.tenantId, table.terminalId, table.deviceKind, table.serialPath)
+      .nullsNotDistinct(),
+    index("ix_pos_hardware_profiles_tenant_terminal").on(
+      table.tenantId,
+      table.terminalId,
+      table.deviceKind,
+      table.isActive,
+    ),
+  ],
+);

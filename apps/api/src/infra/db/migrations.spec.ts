@@ -793,7 +793,18 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // pipeline's own plane). NO new tables (the catalog 465 UNCHANGED);
     // the drift 454 UNCHANGED (the portal keys landed at 0206). The
     // chain 210 -> 211.
-    expect(files.at(-1)?.tag).toBe("0211_portal_plane");
+    // PHASE-061 (W-193 — T-01, dated 2026-12-12): the POS & Retail Depth
+    // foundation (CR-31 — the master plan §0b's FOUR slots; the 0201/0205
+    // table-slot precedent): 0212 the loyalty core (the THREE tables +
+    // the LOYALTY purpose markers 2197/5256 — G-77's own substrate) ·
+    // 0213 the gift cards (the TWO tables + the GIFT CARD purpose
+    // markers 2198/4910 — INV-044's own register; the balance >= 0
+    // CHECK the floor of last resort) · 0214 the POS extension
+    // (pos_api_tokens + pos_hardware_profiles) · 0215 the data-only
+    // grants block (the FIVE pos.* keys — the drift 454 -> 459
+    // zero-drift from the first increment + the pos.retail_suite flag).
+    // The catalog 465 -> 472 (+7 tables); the chain 211 -> 215.
+    expect(files.at(-1)?.tag).toBe("0215_pos_grants");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {
