@@ -401,4 +401,18 @@ export class PipelineService {
     await this.listStages(false);
     return store.weightedPipelineByStage();
   }
+
+  /**
+   * The flat weighted total (PHASE-060 W-185 — T-12, D-13): the forecast
+   * snapshot's + the current-forecast read's shared derivation —
+   * weightedPipelineByStage's own fold in the SAME store (never a second
+   * SQL; INV-043's "the one shared derivation function" letter). The
+   * lazy-seed law rides this read exactly like the board read; the
+   * history baseline is NOT here — it derives in the forecast service
+   * through the governed `sales` dataset (the 057 dataset law).
+   */
+  async weightedPipelineTotal(): Promise<{ weighted: string; count: number }> {
+    await this.listStages(false);
+    return store.weightedPipelineTotal();
+  }
 }

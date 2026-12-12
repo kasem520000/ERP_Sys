@@ -491,6 +491,24 @@ export const NAV_ITEMS: readonly NavItem[] = [
     archetype: "dashboard",
     order: 90,
   },
+  // PHASE-060 (W-185 — T-12, D-13): the sales-forecast console — the
+  // weighted pipeline (INV-043's shared derivation) beside the
+  // trailing-closed-months history baseline + the per-period snapshot
+  // register (the 0202 append-only table). The `crm.depth` feature key
+  // + the 0206-seeded `sales.forecasts` permission key gate it.
+  // NAV_ITEMS 185 → 186.
+  {
+    id: "sales.forecasts",
+    parentGroup: "sales",
+    label: { ar: "توقعات المبيعات", en: "Sales forecast" },
+    icon: "trending-up",
+    route: "/sales/forecasts",
+    featureKey: "crm.depth",
+    permission: "sales.forecasts",
+    branchScoped: false,
+    archetype: "dashboard",
+    order: 95,
+  },
   // PHASE-060 (W-180 — T-07, D-08): the contract price agreements
   // console — the register + THE RESOLUTION PRECEDENCE ENGINE's probe
   // (the full trace preview: agreement > channel price > the BR-003

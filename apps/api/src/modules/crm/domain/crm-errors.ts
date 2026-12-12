@@ -366,3 +366,34 @@ export class CampaignMemberError extends DomainError {
     super("CAMPAIGN_MEMBER", message, details);
   }
 }
+
+// -- forecasting (PHASE-060 T-12; the sales forecast plane — S-17/INV-043) ----
+
+/** Unknown or foreign forecast-snapshot id (A7: no existence disclosure). */
+export class ForecastSnapshotNotFoundError extends DomainError {
+  constructor(id: string) {
+    super("FORECAST_SNAPSHOT_NOT_FOUND", `forecast snapshot ${id} does not exist in this tenant`);
+  }
+}
+/** Forecast-level input validation (the year/month bounds, the note
+ * shape, …) — the 422 policy class for the snapshot slice. */
+export class ForecastInputInvalidError extends DomainError {
+  constructor(message: string, details?: Readonly<Record<string, unknown>>) {
+    super("FORECAST_INPUT_INVALID", message, details);
+  }
+}
+/**
+ * The one-row-per-period law (D-13 + the 0202 table's own letter:
+ * "append-only, never mutated"): a period already carrying a snapshot
+ * refuses a second one — the register keeps its history verbatim and the
+ * operator reviews the recorded row (never a silent overwrite).
+ */
+export class ForecastPeriodAlreadySnapshottedError extends DomainError {
+  constructor(year: number, month: number | null) {
+    super(
+      "FORECAST_PERIOD_ALREADY_SNAPSHOTTED",
+      `period ${month === null ? year : `${year}-${String(month).padStart(2, "0")}`} already carries a snapshot — the register is append-only, never mutated (D-13)`,
+      { year, month },
+    );
+  }
+}

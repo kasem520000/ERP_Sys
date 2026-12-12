@@ -354,16 +354,19 @@ export async function weightedPipelineByStage(): Promise<WeightedPipelineRow[]> 
 }
 
 /** The flat weighted total (the board header + the forecast snapshot's
- * shared read — weightedPipelineByStage's own fold, never a second SQL). */
-export async function weightedPipelineTotal(): Promise<{ weighted: string; baseline: string; count: number }> {
+ * shared read — weightedPipelineByStage's own fold, never a second SQL).
+ * PHASE-060 (W-185 — T-12): the placeholder `baseline: 0` column the W-175
+ * scaffold carried is REMOVED — the history baseline is NOT a pipeline
+ * read at all: it derives in the forecast service through the governed
+ * `sales` dataset (the 057 dataset law — D-13's own letter), never here. */
+export async function weightedPipelineTotal(): Promise<{ weighted: string; count: number }> {
   const rows = await tenantTx().execute(sql`
     SELECT COALESCE(sum(o.value * (COALESCE(o.probability_override, s.probability_default) / 100.0)), 0)::text
              AS "weighted",
-           0::text AS "baseline",
            count(*)::int AS "count"
     FROM opportunities o
     JOIN sales_pipeline_stages s ON s.id = o.stage_id
     WHERE s.kind = 'OPEN'
   `);
-  return (rows.rows as unknown as { weighted: string; baseline: string; count: number }[])[0]!;
+  return (rows.rows as unknown as { weighted: string; count: number }[])[0]!;
 }

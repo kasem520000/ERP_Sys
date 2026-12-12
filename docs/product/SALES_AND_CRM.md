@@ -24,10 +24,10 @@ section lands with its writer, never before).
 | **W-182** | **The sales-channel registry — §5 below** | **The governed registry (D-10) + the invoice axis binding + the channel feed through the resolution engine + the /pricing/channels console.** |
 | **W-183** | **The delivery scheduling — §6 below** | **The scheduled_date/window fields surfaced end-to-end + the fulfillment-planning lane at /sales/deliveries?view=schedule + the honest 056 fallback note.** |
 | **W-184** | **The drop-ship chain — §7 below** | **The order-line flag + the supplier PO through the existing plane + THE G-76 SHIP-CONFIRM TIMING + the customer billing + the full-chain golden.** |
+| **W-185** | **The sales forecasting — §8 below** | **The weighted pipeline (INV-043's ONE shared derivation) + the trailing-closed-months baseline + the per-period snapshot register + the KPI-feed dataset + the `sales.pipeline-forecast` report.** |
 
-The remaining sections land with their waves: the forecasting with
-INV-043 (W-185), the customer portal (W-186), and the credit scoring
-(W-187).
+The remaining sections land with their waves: the customer portal (W-186)
+and the credit scoring (W-187).
 
 ## 2. The volume-rebate accounting (W-179 — golden G-75)
 
@@ -417,3 +417,92 @@ the billing is the chain's completion, never its COGS moment.
 `sales.drop_ship` key (owner + sales templates), feature-gated
 `crm.depth`; the cancel law is the service-level floor (no HTTP surface
 flips the shipped history).
+
+## 8. The sales forecasting (W-185 — invariant INV-043)
+
+### 8.1 The weighted pipeline (INV-043's ONE shared derivation)
+
+The forecast's headline number is the **weighted pipeline**:
+Σ (opportunity.value × probability) over the **OPEN stages only**, where
+probability = the opportunity's **override else its stage's default**
+(D-03's resolution rule — `COALESCE(o.probability_override,
+s.probability_default)`). The derivation lives in ONE place — the
+pipeline store's two shapes (`weightedPipelineByStage` — the board's
+per-stage rows; `weightedPipelineTotal` — the flat fold, the same SQL
+without the GROUP BY) — and **every surface reads them** (the invariant's
+own letter: never five implementations):
+
+- **The board** (`/crm/opportunities`): the per-stage weighted headers +
+  the summary bar render the `/opportunities/weighted` rows verbatim.
+- **The list**: the flat total — the same store's flat fold.
+- **The forecast surface** (`/sales/forecasts`): the current read + the
+  snapshot act freeze the SAME derivation's output.
+- **The KPI feed**: the governed `sales_pipeline` dataset — the 057 KPI
+  engine's only path — carries the derivation expression **verbatim** as
+  its `weighted_value` measure, with the OPEN-stage exclusion as the
+  MANDATORY scope condition (`s.kind = 'OPEN'`).
+- **The report** (`sales.pipeline-forecast`): the live reads through the
+  CRM services + the by-stage-fold consistency tie as its block-on-fail
+  assertion (the live flat total = the by-stage fold at the register's
+  own 4-dp scale, folded with Decimal arithmetic — JS floats never touch
+  a money fold).
+
+**The exclusion law is identical everywhere**: the WON/LOST stages are
+excluded on every surface by the SAME predicate — a closed opportunity
+never moves a weighted number; the closed set's value is history (the
+WON register), never forecast. The INV-043 suite
+(`__db__/crm/forecasting.db.spec.ts`) proves the five surfaces derive the
+IDENTICAL value at the register's 4-dp scale on a mixed fixture (stage
+defaults + an override + a WON + a LOST row).
+
+### 8.2 The history baseline (D-13's settlement)
+
+The baseline is the **trailing 3 fully-closed calendar months' POSTED
+invoiced net total** (the "trailing closed-won value"): shown **BESIDE**
+the weighted number, never merged with it. The laws:
+
+- **POSTED invoices only** — drafts never count (the vs-actual law).
+- **Closed months only** — the current (still-open) month NEVER counts: a
+  period that has not closed cannot be a baseline witness.
+- The window bounds: the first day of the third-closed month back … the
+  last day of the last-closed month (the UTC clock discipline; the same
+  exported helper the service reads).
+- The per-month cells render beside the total (the trailing shape), with
+  the **monthly run-rate** (sum ÷ 3) shown for scale comparison — a
+  3-month trailing total beside a point-in-time pipeline value are
+  different animals, and the surface shows both honestly rather than
+  merging them.
+- The read goes through the **governed `sales` dataset** (the 057 dataset
+  law — `executeDatasetQuery`, never raw SQL at the surface).
+
+### 8.3 The snapshot register (the 0202 append-only law)
+
+`sales_forecasts` snapshots one row per **(tenant, period)** — the
+weighted value, the baseline, and the open opportunity count frozen at
+the moment of the act:
+
+- **Append-only, never mutated** (the 0202 table's own letter): a period
+  already carrying a snapshot refuses a second one with the typed
+  `FORECAST_PERIOD_ALREADY_SNAPSHOTTED` — the operator reviews the
+  recorded row, never a silent overwrite.
+- A **yearly snapshot** (month = null) is its OWN period (a NULL month
+  never collides with a monthly one).
+- The act is audited (`sales.forecast.snapshotted` on the append-only
+  audit_events substrate) and the rows are point-in-time records — the
+  forecast-versus-actual scoring record the phase doc §7 names (the
+  honest comparison: a period's frozen forecast against that period's
+  invoiced actuals when it closes).
+- The register is LEDGER-FREE by design: a forecast never posts; INV-043
+  protects the DERIVATION's consistency, not a posting.
+
+### 8.4 The operations
+
+`GET /api/v1/sales/forecasts/current` + `GET /api/v1/sales/forecasts` +
+`POST /api/v1/sales/forecasts/snapshot` + `GET
+/api/v1/sales/forecasts/:id` on the 0206-seeded `sales.forecasts` key,
+feature-gated `crm.depth`; the console at `/{locale}/sales/forecasts`
+(NAV_ITEMS 185 → 186, the `sales` group's fifth 060 row — the
+`trending-up` registry-reviewed icon); the KPI feed through the governed
+`sales_pipeline` dataset (registry 12 → 13); the
+`sales.pipeline-forecast` report (the registry 153 → 154, the window 60
+standing).

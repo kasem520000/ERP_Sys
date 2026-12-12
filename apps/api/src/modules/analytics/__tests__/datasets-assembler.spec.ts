@@ -29,11 +29,17 @@ describe("PHASE-057 W-116 — the governed dataset registry", () => {
   it("(a) ships the ~10 core datasets the phase doc §2.1 requires, frozen", () => {
     // PHASE-059 (W-167): 12 — the ops_finops governed dataset joined the
     // registry (the finops allocation views' dataset law, D-17).
-    expect(DATASETS.length).toBe(12);
+    // PHASE-060 (W-185 — T-12, dated 2026-12-12): 13 — the sales_pipeline
+    // governed dataset joined the registry (INV-043's KPI-feed surface —
+    // the weighted-value measure carrying the pipeline store's derivation
+    // verbatim; D-13's own letter).
+    expect(DATASETS.length).toBe(13);
     expect(Object.isFrozen(DATASETS)).toBe(true);
     const ids = DATASETS.map((d) => d.id);
     expect(ids).toContain("sales");
     expect(ids).toContain("sales_by_item");
+    // PHASE-060 (W-185 — T-12): the pipeline dataset (INV-043's KPI feed).
+    expect(ids).toContain("sales_pipeline");
     expect(ids).toContain("ar_aging");
     expect(ids).toContain("ap_aging");
     expect(ids).toContain("inventory_stock");

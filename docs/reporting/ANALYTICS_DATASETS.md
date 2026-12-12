@@ -88,6 +88,7 @@ then runs under `SET LOCAL statement_timeout`. The budgets of record:
 | `treasury_receipts` | Treasury receipts · المقبوضات | `receipts` | 3,000 | 15,000 |
 | `payment_links` | Payment links · روابط الدفع | `payment_links` | 2,000 | 10,000 |
 | `ops_finops` | Allocated FinOps costs · تكاليف التشغيل المخصصة | `finops_cost_records` (+ the `tenant_quotas` join — PHASE-059 W-167, D-17) | 1,500 | 10,000 |
+| `sales_pipeline` | Sales pipeline · خط أنابيب فرص البيع | `opportunities` (+ the STRUCTURAL `sales_pipeline_stages` join in the baseFrom — the ladder's probability default + the OPEN-kind scope ride every measure; PHASE-060 W-185, INV-043's KPI-feed surface) | 1,500 | 10,000 |
 
 The hot-path DB specs assert the budgets hold on seeded data; a budget change
 is a review-time change to this table and the code in the same increment

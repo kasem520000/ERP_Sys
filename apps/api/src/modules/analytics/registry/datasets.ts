@@ -517,6 +517,110 @@ const salesByItemDataset: AnalyticsDataset = {
 };
 
 /**
+ * PHASE-060 (W-185 — T-12; D-13): the pipeline dataset — THE KPI FEED
+ * surface of INV-043's five. The 057 KPI engine reads its KPIs through
+ * this governed dataset (the DATA-SLOT law: the KPI's value is the
+ * dataset's OWN aggregation, never a parallel computation); the
+ * `weighted_value` measure carries the pipeline store's derivation
+ * VERBATIM (Σ value × (probability_override else stage default) — the
+ * SAME expression `weightedPipelineByStage`/`weightedPipelineTotal` run),
+ * and the OPEN-stage exclusion rides the MANDATORY scope condition —
+ * the WON/LOST stages excluded identically on every surface (the INV-043
+ * consistency suite proves the decimal parity: the store's flat fold
+ * equals this measure's grand total over the same rows).
+ */
+const salesPipelineDataset: AnalyticsDataset = {
+  id: "sales_pipeline",
+  title: { ar: "خط أنابيب فرص البيع", en: "Sales pipeline" },
+  description: {
+    ar: "تحليلات فرص البيع المفتوحة حسب المرحلة والمالك والعميل وشهر الإغلاق المتوقع — القيمة المرجحة (INV-043)",
+    en: "Open-opportunity analytics by stage, owner, customer and expected-close month — the weighted value (INV-043)",
+  },
+  sourceModule: "crm",
+  // The stage join is STRUCTURAL, not optional: every measure needs the
+  // ladder's probability default + the OPEN-kind scope — so it rides the
+  // baseFrom (the assembler includes optional joins only when a selected
+  // dimension requires them; the weighted grand total must never lose
+  // its ladder — the C1 honest catch of the W-185 suite's first run).
+  baseFrom:
+    "FROM opportunities o JOIN sales_pipeline_stages s ON s.id = o.stage_id AND s.tenant_id = o.tenant_id",
+  scopeConditions: ["s.kind = 'OPEN'"],
+  joins: [],
+  dimensions: [
+    ...timeDimensions("o.expected_close_date"),
+    {
+      id: "stage",
+      label: { ar: "المرحلة", en: "Stage" },
+      expr: "s.name",
+      dataType: "text",
+    },
+    {
+      id: "owner",
+      label: { ar: "المالك", en: "Owner" },
+      expr: "o.owner_user_id",
+      dataType: "uuid",
+    },
+    {
+      id: "partner",
+      label: { ar: "العميل", en: "Customer" },
+      expr: "o.partner_id",
+      dataType: "uuid",
+    },
+    {
+      id: "currency",
+      label: { ar: "العملة", en: "Currency" },
+      expr: "o.currency_code",
+      dataType: "text",
+    },
+  ],
+  measures: [
+    {
+      id: "opportunity_count",
+      label: { ar: "عدد الفرص", en: "Opportunity count" },
+      expr: "COUNT(*)::int",
+    },
+    {
+      id: "pipeline_value",
+      label: { ar: "إجمالي القيمة", en: "Pipeline value" },
+      expr: "SUM(o.value)::text",
+    },
+    {
+      id: "weighted_value",
+      label: { ar: "القيمة المرجحة", en: "Weighted value" },
+      expr:
+        "SUM(o.value * (COALESCE(o.probability_override, s.probability_default) / 100.0))::text",
+    },
+  ],
+  filters: [
+    {
+      id: "stage",
+      label: { ar: "المرحلة", en: "Stage" },
+      expr: "o.stage_id",
+      valueType: "uuid",
+      operators: ["eq", "in"],
+      defaultOperator: "eq",
+    },
+    {
+      id: "owner",
+      label: { ar: "المالك", en: "Owner" },
+      expr: "o.owner_user_id",
+      valueType: "uuid",
+      operators: ["eq", "in"],
+      defaultOperator: "eq",
+    },
+    {
+      id: "partner",
+      label: { ar: "العميل", en: "Customer" },
+      expr: "o.partner_id",
+      valueType: "uuid",
+      operators: ["eq", "in"],
+      defaultOperator: "eq",
+    },
+  ],
+  budget: { maxEstimatedCost: 1500, statementTimeoutMs: 10000 },
+};
+
+/**
  * The AR/AP open-item settled-lateral — the shape from
  * `arOpenItemsAsOf`/`apOpenItemsAsOf` verbatim (the DATA-SLOT law: the same
  * computation the owning module's aging queries run, never a parallel
@@ -1551,6 +1655,10 @@ const opsFinopsDataset: AnalyticsDataset = {
 export const DATASETS: readonly AnalyticsDataset[] = Object.freeze([
   salesDataset,
   salesByItemDataset,
+  // PHASE-060 (W-185 — T-12, dated 2026-12-12): the pipeline dataset —
+  // INV-043's KPI-feed surface (the weighted-value measure carrying the
+  // pipeline store's derivation verbatim; the OPEN-only scope condition).
+  salesPipelineDataset,
   arAgingDataset,
   apAgingDataset,
   inventoryStockDataset,

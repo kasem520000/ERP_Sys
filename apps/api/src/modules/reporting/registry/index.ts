@@ -158,6 +158,10 @@ import {
 // §3 addition — the volume-rebate accruals per agreement × period with the
 // G-75 GL tie as its block-on-fail assertion).
 import { salesRebateAccrualsContract } from "./operational/rebates";
+// PHASE-060 (W-185 — T-12) · the pipeline-forecast register (REPORT_CATALOG
+// §3 addition — the per-period sales-forecast snapshots with the INV-043
+// by-stage-fold consistency tie as its block-on-fail assertion).
+import { salesPipelineForecastContract } from "./operational/pipeline-forecast";
 // PHASE-041 · the communications set (REPORT_CATALOG §7 addition — the
 // outbound delivery log over the send ledger).
 import { communicationOutboundDeliveryLogContract } from "./communication/outbound-delivery-log.contract";
@@ -482,6 +486,12 @@ export const REPORT_CONTRACTS: readonly ReportContract[] = Object.freeze([
   // G-75 liability tie (Σ the OPEN rows = the REBATE_ACCRUAL GL
   // balance — block-on-fail).
   salesRebateAccrualsContract,
+  // §sales pipeline-forecast (REPORT_CATALOG §3 PHASE-060 row — W-185):
+  // the per-period sales-forecast snapshot register (the append-only
+  // weighted + baseline freezes) with the INV-043 consistency tie (the
+  // live weighted total = the by-stage fold to the decimal —
+  // block-on-fail).
+  salesPipelineForecastContract,
   // §7 platform additions — PHASE-041 (REPORT_CATALOG §7 row): the outbound
   // delivery log (every send a row: status, provider, ref, cost, attempts).
   communicationOutboundDeliveryLogContract,

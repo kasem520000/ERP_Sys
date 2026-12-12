@@ -438,6 +438,10 @@ const FALLBACK_CRUMBS: Record<string, { group?: keyof Dictionary; label: keyof D
   // fallbacks cover nav-fetch failure only.
   "sales/targets": { group: "navSales", label: "salesTargetTitle" },
   "sales/territories": { group: "navSales", label: "salesTerritoryTitle" },
+  // -- PHASE-060 (W-185 — T-12, D-13): the sales-forecast console. The
+  // registry row sales.forecasts (contracts NAV_ITEMS, 185 → 186) drives
+  // the sidebar + ⌘K; this fallback covers nav-fetch failure only.
+  "sales/forecasts": { group: "navSales", label: "salesForecastTitle" },
   // -- PHASE-060 (W-180 — T-07, D-01/D-08): the pricing agreements
   // console (the pricing group shell's FIRST item — the registry row
   // pricing.agreements, contracts NAV_ITEMS 183 → 184, drives the

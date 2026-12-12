@@ -3825,6 +3825,36 @@ export interface Dictionary {
   salesTerritoryCreatedNotice: string;
   salesTerritoryOverlapHint: string;
 
+  // -- PHASE-060 (W-185 — T-12, D-13): the sales-forecast console -----
+  salesForecastTitle: string;
+  salesForecastRefresh: string;
+  salesForecastSnapshotButton: string;
+  salesForecastWeightedLabel: string;
+  salesForecastWeightedBadge: string;
+  salesForecastOpenCountLabel: string;
+  salesForecastBaselineLabel: string;
+  salesForecastBaselineBadge: string;
+  salesForecastBaselineWindowLabel: string;
+  salesForecastMonthlyAvgLabel: string;
+  salesForecastMonthsLabel: string;
+  salesForecastInvoicesLabel: string;
+  salesForecastPeriodLabel: string;
+  salesForecastWeightedCol: string;
+  salesForecastBaselineCol: string;
+  salesForecastOpenCol: string;
+  salesForecastAtLabel: string;
+  salesForecastNoteCol: string;
+  salesForecastEmpty: string;
+  salesForecastSnapshotTitle: string;
+  salesForecastSnapshotHint: string;
+  salesForecastYearLabel: string;
+  salesForecastMonthLabel: string;
+  salesForecastYearly: string;
+  salesForecastNoteLabel: string;
+  salesForecastSnapshotSubmit: string;
+  salesForecastSnapshottedNotice: string;
+  salesForecastDuplicateNotice: string;
+
   // PHASE-060 (W-180 — T-07): the pricing agreements console (D-08's register
   // + the resolution engine's probe — NAV_ITEMS 183 → 184, the group #16).
   pricingAgreementTitle: string;
@@ -14468,6 +14498,36 @@ const ar: Dictionary = {
   salesTerritoryCreatedNotice: "تم إنشاء المنطقة",
   salesTerritoryOverlapHint: "لا يجوز تداخل نوافذ الإسناد لنفس العميل أو المندوب على المنطقة — استخدم نافذة منفصلة أو أغلق النافذة الحالية أولاً",
 
+  // -- PHASE-060 (W-185 — T-12, D-13): the sales-forecast console.
+  salesForecastTitle: "توقعات المبيعات",
+  salesForecastRefresh: "تحديث",
+  salesForecastSnapshotButton: "لقطة فترة",
+  salesForecastWeightedLabel: "خط الأنابيب المرجّح",
+  salesForecastWeightedBadge: "مرجّح",
+  salesForecastOpenCountLabel: "الفرص المفتوحة",
+  salesForecastBaselineLabel: "خط الأساس (3 أشهر مغلقة)",
+  salesForecastBaselineBadge: "تاريخي",
+  salesForecastBaselineWindowLabel: "نافذة خط الأساس",
+  salesForecastMonthlyAvgLabel: "المعدل الشهري لخط الأساس",
+  salesForecastMonthsLabel: "خلايا الأشهر المغلقة",
+  salesForecastInvoicesLabel: "فواتير مرحلة",
+  salesForecastPeriodLabel: "الفترة",
+  salesForecastWeightedCol: "القيمة المرجحة",
+  salesForecastBaselineCol: "خط الأساس",
+  salesForecastOpenCol: "الفرص المفتوحة",
+  salesForecastAtLabel: "وقت اللقطة",
+  salesForecastNoteCol: "ملاحظة",
+  salesForecastEmpty: "لا توجد لقطات توقع بعد — سجّل لقطة الفترة الأولى",
+  salesForecastSnapshotTitle: "تسجيل لقطة فترة",
+  salesForecastSnapshotHint: "تجمّد اللقطة القيمة المرجحة وخط الأساس وعدد الفرص المفتوحة للفترة — سجل واحد لكل فترة ولا يعدّل أبداً",
+  salesForecastYearLabel: "السنة",
+  salesForecastMonthLabel: "الشهر",
+  salesForecastYearly: "سنوية (بدون شهر)",
+  salesForecastNoteLabel: "ملاحظة (اختياري)",
+  salesForecastSnapshotSubmit: "تسجيل اللقطة",
+  salesForecastSnapshottedNotice: "تم تسجيل لقطة الفترة",
+  salesForecastDuplicateNotice: "هذه الفترة تحمل لقطة بالفعل — السجل يُضاف فقط ولا يعدّل؛ راجع اللقطة المسجلة",
+
   // PHASE-060 (W-180 — T-07): the pricing agreements console.
   pricingAgreementTitle: "اتفاقيات الأسعار",
   pricingAgreementCreate: "اتفاقية جديدة",
@@ -25044,6 +25104,36 @@ const en: Dictionary = {
   salesTerritoryAssignedNotice: "Assigned",
   salesTerritoryCreatedNotice: "Territory created",
   salesTerritoryOverlapHint: "A partner's or rep's windows must not overlap on the same territory — use a disjoint window or close the current one first",
+
+  // -- PHASE-060 (W-185 — T-12, D-13): the sales-forecast console.
+  salesForecastTitle: "Sales forecast",
+  salesForecastRefresh: "Refresh",
+  salesForecastSnapshotButton: "Snapshot period",
+  salesForecastWeightedLabel: "Weighted pipeline",
+  salesForecastWeightedBadge: "Weighted",
+  salesForecastOpenCountLabel: "Open opportunities",
+  salesForecastBaselineLabel: "History baseline (3 closed months)",
+  salesForecastBaselineBadge: "Historical",
+  salesForecastBaselineWindowLabel: "Baseline window",
+  salesForecastMonthlyAvgLabel: "Baseline monthly run-rate",
+  salesForecastMonthsLabel: "Closed-month cells",
+  salesForecastInvoicesLabel: "Posted invoices",
+  salesForecastPeriodLabel: "Period",
+  salesForecastWeightedCol: "Weighted value",
+  salesForecastBaselineCol: "History baseline",
+  salesForecastOpenCol: "Open opportunities",
+  salesForecastAtLabel: "Snapshot at",
+  salesForecastNoteCol: "Note",
+  salesForecastEmpty: "No forecast snapshots yet — record the first period snapshot",
+  salesForecastSnapshotTitle: "Record a period snapshot",
+  salesForecastSnapshotHint: "The snapshot freezes the weighted value, the baseline and the open count for the period — one row per period, append-only, never mutated",
+  salesForecastYearLabel: "Year",
+  salesForecastMonthLabel: "Month",
+  salesForecastYearly: "Yearly (no month)",
+  salesForecastNoteLabel: "Note (optional)",
+  salesForecastSnapshotSubmit: "Record snapshot",
+  salesForecastSnapshottedNotice: "Period snapshot recorded",
+  salesForecastDuplicateNotice: "This period already carries a snapshot — the register is append-only, never mutated; review the recorded row",
 
   // PHASE-060 (W-180 — T-07): the pricing agreements console.
   pricingAgreementTitle: "Price agreements",

@@ -22,6 +22,12 @@ import { TreasuryQueriesService } from "../../treasury/application/treasury-quer
 import { SourcingQueriesService } from "./sourcing/sourcing-queries";
 import { ReturnsDunningQueriesService } from "./sales/returns-dunning-queries";
 import { RebatesQueriesService } from "./sales/rebates-queries";
+import { PipelineForecastQueriesService } from "./sales/pipeline-forecast-queries";
+import { PipelineService } from "../../crm/application/pipeline-service";
+// The CRM module's forecast service — ALIASED: the locator's own
+// `ForecastService` name is the TREASURY plane's (the 053 cash-flow
+// forecast); the two families never meet.
+import { ForecastService as CrmForecastService } from "../../crm/application/forecast-service";
 import { CommunicationQueriesService } from "./communication/outbound-delivery-queries";
 import { HrQueriesService } from "./hr/hr-queries";
 import { ProjectActualsService } from "../../crm/application/project-actuals-service";
@@ -122,6 +128,11 @@ export interface ReportingServices {
    * per-agreement × period accrual register + the G-75 GL tie — the
    * sales.rebate-accruals contract's own reads). */
   rebateQueries: RebatesQueriesService;
+  /** PHASE-060 (W-185 — T-12) · the pipeline-forecast query surface (the
+   * per-period snapshot register + the live weighted/baseline reads + the
+   * INV-043 by-stage-fold consistency tie — the sales.pipeline-forecast
+   * contract's own reads). */
+  pipelineForecastQueries: PipelineForecastQueriesService;
   /** PHASE-041 · the communication query surface (the outbound delivery log over the send ledger). */
   communication: CommunicationQueriesService;
   /** PHASE-045 · the hr query surface (the attendance register with the
@@ -281,6 +292,15 @@ export function reportingServices(): ReportingServices {
       sourcing: new SourcingQueriesService(),
       returnsDunning: new ReturnsDunningQueriesService(),
       rebateQueries: new RebatesQueriesService(),
+      // PHASE-060 (W-185 — T-12): the pipeline-forecast query surface — the
+      // live reads ride the CRM module's own application services (the
+      // projects locator precedent: PipelineService + the CRM forecast
+      // service, the shared audit store beneath them).
+      pipelineForecastQueries: (() => {
+        const audit = new AuditService(new DrizzleAuditStore());
+        const pipeline = new PipelineService(audit);
+        return new PipelineForecastQueriesService(pipeline, new CrmForecastService(audit, pipeline));
+      })(),
       communication: new CommunicationQueriesService(),
       hr: new HrQueriesService(),
       planningQueries: new PlanningQueriesService(),

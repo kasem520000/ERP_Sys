@@ -5892,6 +5892,33 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/sales/drop-ships/:id/bind-billing",
     permission: "sales.drop_ship",
   },
+  // PHASE-060 (W-185 — T-12, dated 2026-12-12): the sales forecast family
+  // binds the 0206-seeded sales.forecasts key (keys-seed-first honored:
+  // the seed landed at W-174, the routes bind it in the same service
+  // wave). ROUTE_PERMISSIONS 1,680 → 1,684 (the FOUR routes: the current
+  // forecast read — the weighted pipeline + the history baseline,
+  // INV-043's shared derivation — + the snapshot register's list/get +
+  // the append-only snapshot act).
+  {
+    method: "GET",
+    path: "/api/v1/sales/forecasts/current",
+    permission: "sales.forecasts",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/sales/forecasts",
+    permission: "sales.forecasts",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/sales/forecasts/snapshot",
+    permission: "sales.forecasts",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/sales/forecasts/:id",
+    permission: "sales.forecasts",
+  },
   {
     method: "GET",
     path: "/api/v1/crm/tasks",

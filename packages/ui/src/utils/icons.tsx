@@ -128,6 +128,9 @@ import {
   // the sales-channel storefront — non-directional (a shopfront concept,
   // not a movement toward start/end; never mirrors).
   Store,
+  // PHASE-060 (W-185 — T-12) nav icon: the forecast up-trend — a growth
+  // concept, never a playback directional; never mirrors.
+  TrendingUp,
 } from "lucide-react";
 
 import { cn } from "./cn";
@@ -311,6 +314,10 @@ export const ICON_REGISTRY = {
   // the governed sales-channel registry's storefront glyph — non-directional
   // (a shopfront concept, never mirrors; tested AR+EN like every nav icon).
   "store": Store,
+  // PHASE-060 (W-185 — T-12) nav icon (one-line registry review entry): the
+  // sales-forecast console's up-trend glyph — non-directional (a growth arrow
+  // is NOT a playback directional; tested AR+EN like every nav icon).
+  "trending-up": TrendingUp,
 } as const;
 
 export type IconName = keyof typeof ICON_REGISTRY;

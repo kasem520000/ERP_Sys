@@ -10846,6 +10846,39 @@ export interface WeightedPipelineWireRow {
   weightedValue: string;
 }
 
+// ─── PHASE-060 (W-185 — T-12): the sales forecasting wire rows (D-13) ───
+
+/** The current forecast read: the weighted pipeline (INV-043's shared
+ * derivation) + the trailing-3-closed-months baseline, side by side. */
+export interface CurrentForecastWire {
+  weighted: string;
+  baseline: string;
+  baselineMonths: readonly {
+    month: string;
+    netTotal: string;
+    invoiceCount: number;
+  }[];
+  baselineFrom: string;
+  baselineTo: string;
+  openOpportunityCount: number;
+}
+
+/** The per-period snapshot row (the 0202 append-only register). */
+export interface ForecastSnapshotWireRow {
+  id: string;
+  createdAt: string;
+  updatedAt: string;
+  createdBy: string | null;
+  periodYear: number;
+  periodMonth: number | null;
+  weightedValue: string;
+  baselineValue: string;
+  opportunityCount: number;
+  snapshotAt: string;
+  note: string | null;
+  noteAr: string | null;
+}
+
 // ─── PHASE-060 (W-177 — T-04): the campaigns + the ROI wire rows ───
 
 /** The campaign row (the 0201 register — the store's CampaignRow). */
