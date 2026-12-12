@@ -312,6 +312,13 @@ const PERMISSION_SEED_MIGRATIONS: readonly string[] = [
   // (the risky surface with its own key, never folded into a broader
   // one — the 0200 §4 owner-only class reasoning carried).
   "apps/api/migrations/0206_crm_grants.sql",
+  // PHASE-060 (W-184 — T-11, D-12, 2026-12-12): 0210 seeds the ONE
+  // drop-ship key (matrix §3.36; 453 → 454 — the SAME-change extension,
+  // the 0152/W-134 lesson carried): sales.drop_ship — the chain
+  // console's own key (the FIVE routes bind it at the same wave's
+  // controller; the G-76 journal itself is a posting-engine act under
+  // the standing accounting keys, never this key's scope).
+  "apps/api/migrations/0210_drop_ship_plane.sql",
 ];
 
 export async function main(): Promise<void> {

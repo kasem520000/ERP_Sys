@@ -1587,7 +1587,7 @@ their own aggregate; NO permission key, NO platform leak).
 > reconstruction proof (the fresh-tenant rebuild from the bundle) lives in the wave's
 > own DB spec — the register's entity_counts is the reconciliation evidence.
 
-### §3.36 `crm`/`sales`/`pricing`/`partners`/`portal` — Sales & CRM Depth (PHASE-060; catalog 442 → 453 at W-174)
+### §3.36 `crm`/`sales`/`pricing`/`partners`/`portal` — Sales & CRM Depth (PHASE-060; catalog 442 → 453 at W-174 → 454 at W-184)
 
 The Sales & CRM Depth phase (CR-30, the W-173 master plan — the Wave-4 opener): the
 opportunity pipeline with the configurable per-tenant stages (S-01 — the board moves
@@ -1634,6 +1634,7 @@ STARTER gets none; template-composable, NO manifest enablement this wave).
 | `pricing.rules` | Manage the price-list formula rules — cost + margin + rounding with evaluation order and preview parity (S-07) / إدارة قواعد صيغ القوائم: التكلفة والهامش والتقريب | owner, accountant | tenant | yes (evaluation at READ time — the lists stay the frozen register; preview parity the tested law) |
 | `partners.credit_scoring` | Operate the partner credit-scoring console — the automated review triggers and the score history; complements the dunning ladder / تشغيل لوحة التقييم الائتماني: محفزات المراجعة وسجل النتائج | owner | tenant | yes (the class flip rides the 039 service's own path — never a second write path; the review tasks ride the crm_tasks substrate) |
 | `portal.customer_accounts` | Manage the customer-portal accounts — the contact-scoped invitations on the hashed-token plane; the risky surface with its own key (S-20) / إدارة حسابات بوابة العملاء: دعوات بنطاق جهة الاتصال عبر رموز ملبّدة | owner | tenant | yes (NEVER a staff session, NEVER identity-inheritance — the RLS attack tests prove the account sees ONLY its partner's documents; the one-time token reveal at invite) |
+| `sales.drop_ship` | Manage the drop-ship chain — order line → supplier PO → ship-confirm (G-76) → customer billing (S-21) / إدارة سلسلة البيع من الباطن: سطر الطلب إلى أمر شراء المورد إلى تأكيد الشحن ثم فوترة العميل | owner, sales | tenant | yes (the ship-confirm posts the G-76 COGS journal through the POSTING ENGINE — the standing accounting keys govern the posting act itself; the chain's immutable shipped history refuses cancels; the supplier PO rides the EXISTING purchasing plane's own floors) |
 
 **Guarded routes** (ROUTE_PERMISSIONS — the keys-seed-first discipline, the §3.34/§3.35
 precedent): the `/api/v1/crm/opportunities` + `/api/v1/crm/campaigns` families land with
@@ -1655,6 +1656,17 @@ never a staff session.
 > starter at the DECLARED NEUTRAL ZERO — with the template-composable letter recorded
 > (NO manifest enablement this wave) and the closed-catalog registration riding the SAME
 > increment at feature-catalog.ts (the W-73/W-97 honest-catch lesson).
+
+> **[Dated 2026-12-12 (PHASE-060 W-184 — T-11, the drop-ship wave): the ONE key seeded
+> at 0210 §3; the catalog 453 → 454; ROUTE_PERMISSIONS 1,675 → 1,680.]** Migration 0210
+> §3 seeds `sales.drop_ship` (the TWELFTH key of this section — the drop-ship chain
+> console's own key, granted owner + sales; the G-76 journal is a posting-engine act
+> under the standing accounting keys, never this key's scope) and the FIVE routes bind
+> it at the SAME wave's controller (`/api/v1/sales/drop-ships` list/create/get + the
+> `:id/ship-confirm` + `:id/bind-billing` — keys-seed-first honored inside one
+> increment). The 2196 `DROP_SHIP_TRANSIT` template marker + the
+> `sales_order_lines.fulfillment_mode` axis land in the same migration; the drift CLI's
+> seed list extends in the SAME change (the 0152/W-134 lesson).
 
 ## 4. Segregation of duties & approval limits
 

@@ -91,6 +91,10 @@ const orderLineSchema = z.object({
   description: z.string().min(1).max(300).nullable().optional(),
   descriptionAr: z.string().min(1).max(300).nullable().optional(),
   note: z.string().min(1).max(300).nullable().optional(),
+  // PHASE-060 (W-184 — T-11, 0210, D-12): the fulfillment axis — absent =
+  // STANDARD (the default every historical line rides) | DROP_SHIP (the
+  // flag the drop-ship chain binds at W-184's own five routes).
+  fulfillmentMode: z.enum(["STANDARD", "DROP_SHIP"]).optional(),
 });
 
 const createOrderSchema = z.object({
@@ -454,6 +458,9 @@ export class SalesController {
           description: line.description ?? null,
           descriptionAr: line.descriptionAr ?? null,
           note: line.note ?? null,
+          // PHASE-060 (W-184 — 0210, D-12): the fulfillment axis rides
+          // the create (absent = the STANDARD default).
+          fulfillmentMode: line.fulfillmentMode,
         })),
       }),
     );

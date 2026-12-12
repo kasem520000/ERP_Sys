@@ -54,6 +54,11 @@ export interface OrderLineInput {
   description: string | null;
   descriptionAr: string | null;
   note: string | null;
+  /** PHASE-060 (W-184 — 0210, D-12): the fulfillment axis — absent =
+   * STANDARD (the default; the historical lines' own standing) | DROP_SHIP
+   * (the flag the drop-ship chain binds — a supplier direct-ship PO +
+   * the G-76 ship-confirm COGS timing). */
+  fulfillmentMode?: "STANDARD" | "DROP_SHIP";
 }
 
 @Injectable()
@@ -350,6 +355,10 @@ export class SalesOrderService {
         taxAmount: "0.0000",
         note: line.note,
         priceTrace,
+        // PHASE-060 (W-184 — 0210, D-12): the fulfillment axis rides the
+        // create (the one place the flag is set — the drop-ship chain
+        // binds ONLY a line flagged DROP_SHIP; absent = STANDARD).
+        fulfillmentMode: line.fulfillmentMode ?? "STANDARD",
       });
     }
     const totalNetS = totalNet.toDecimalPlaces(4, Decimal.ROUND_HALF_UP).toFixed(4);

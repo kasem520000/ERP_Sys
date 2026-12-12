@@ -15,6 +15,11 @@ import { WarrantiesService } from "./application/warranties";
 import { DunningService } from "./application/dunning";
 import { CommunicationModule } from "../communication/communication.module";
 import { ManufacturingModule } from "../manufacturing/manufacturing.module";
+// PHASE-060 (W-184 — T-11, D-12): the purchasing plane — the drop-ship
+// supplier PO rides the EXISTING PurchaseOrderService (never a second PO
+// path); purchasing never imports sales, so no cycle (the published api
+// barrel — purchasing/api/purchasing — is the application-layer seam).
+import { PurchasingModule } from "../purchasing/purchasing.module";
 import { SalesReallocationService } from "./application/reallocations";
 import { ArQueriesService } from "./application/ar-queries";
 import { SalesRepService, InvoiceOverdueService } from "./application/reps";
@@ -27,6 +32,7 @@ import { RebateService } from "./application/rebate-service";
 import { PriceAgreementService } from "./application/price-agreement-service";
 import { PriceRuleService } from "./application/price-rule-service";
 import { SalesChannelsService } from "./application/sales-channels-service";
+import { DropShipService } from "./application/drop-ship-service";
 import { SalesController, PartnerCreditCheckController } from "./presentation/sales.controller";
 import { JobCardsController } from "./presentation/job-cards.controller";
 import { CommerceController } from "./presentation/commerce.controller";
@@ -39,6 +45,7 @@ import { RebatesController } from "./presentation/rebates.controller";
 import { PriceAgreementsController } from "./presentation/price-agreements.controller";
 import { PriceRulesController } from "./presentation/price-rules.controller";
 import { SalesChannelsController } from "./presentation/sales-channels.controller";
+import { DropShipController } from "./presentation/drop-ship.controller";
 import { registerWarrantyExpiryJob } from "./infrastructure/warranty-expiry.job";
 import { registerDunningSweepJob } from "./infrastructure/dunning-sweep.job";
 import { registerRebateAccrualCloseJob } from "./infrastructure/rebate-accrual.job";
@@ -80,6 +87,12 @@ import { getBoss } from "../../infra/jobs/boss";
     // (the promise-date suggestion + the over-promise warning, S-10) —
     // manufacturing never imports sales, so no cycle.
     ManufacturingModule,
+    // PHASE-060 (W-184 — T-11, D-12): the EXISTING purchasing plane — the
+    // drop-ship link's supplier PO mints through PurchaseOrderService
+    // (the DRAFT → ISSUED ladder + the approved-vendor gate + the numbering
+    // + the audit, verbatim); the chain reads the PO/PO-line rows back
+    // through the service's own find/findWithLines.
+    PurchasingModule,
   ],
   controllers: [
     SalesController,
@@ -112,6 +125,10 @@ import { getBoss } from "../../infra/jobs/boss";
     // register surface: the axis NEW documents bind by id (the legacy
     // channel text rides verbatim on the historical documents).
     SalesChannelsController,
+    // PHASE-060 (W-184 — T-11): the drop-ship chain console (the
+    // 0210-seeded sales.drop_ship key; the crm.depth gate) — the FIVE
+    // routes: list/create/get/ship-confirm/bind-billing.
+    DropShipController,
   ],
   providers: [
     QuotationService,
@@ -163,6 +180,12 @@ import { getBoss } from "../../infra/jobs/boss";
     // service — D-10's CRUD (the code-immutable law, the no-op flip
     // refusals) + the price-list link the channel-price layer reads.
     SalesChannelsService,
+    // PHASE-060 (W-184 — T-11): the drop-ship chain service — the link
+    // creation (the supplier PO through the EXISTING purchasing plane),
+    // THE G-76 SHIP-CONFIRM (the COGS journal at the confirm event
+    // through the standing PostingService seam), and the customer
+    // billing bind.
+    DropShipService,
   ],
   exports: [
     QuotationService,

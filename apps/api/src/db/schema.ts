@@ -3577,6 +3577,11 @@ export const salesOrderLines = pgTable(
     // breadcrumb frozen into the order at creation (each layer's
     // candidate + the rejection reason; posted documents immutable).
     priceTrace: jsonb("price_trace"),
+    // PHASE-060 (W-184 — 0210, D-12): the fulfillment axis — STANDARD
+    // (the default every historical line rides verbatim, never
+    // rewritten) | DROP_SHIP (the flag the drop-ship chain binds: a
+    // supplier direct-ship PO + the G-76 ship-confirm COGS timing).
+    fulfillmentMode: text("fulfillment_mode").notNull().default("STANDARD"),
   },
   (table) => [
     uniqueIndex("uq_sales_order_lines_id_tenant").on(table.id, table.tenantId),

@@ -775,7 +775,15 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // uuid binding NEW documents to the 0203 §3 registry, the legacy
     // channel text column verbatim + the STANDARD/POS per-tenant seed;
     // the catalog 465 UNCHANGED). The chain 208 -> 209.
-    expect(files.at(-1)?.tag).toBe("0209_sales_channel_axis");
+    // PHASE-060 (W-184 — T-11, dated 2026-12-12): 0210 the drop-ship plane
+    // (D-12 + golden G-76 — the 0204 chain register's OWN service wave:
+    // the ADDITIVE sales_order_lines.fulfillment_mode axis (every
+    // historical line rides the STANDARD default verbatim) + the 2196
+    // DROP_SHIP_TRANSIT template marker (the G-76 journal's credit leg —
+    // the 0207 precedent) + the sales.drop_ship permission key (the 0206
+    // grants-block shape, keys-seed-first; the drift 453 -> 454). The
+    // catalog 465 UNCHANGED; the chain 209 -> 210.
+    expect(files.at(-1)?.tag).toBe("0210_drop_ship_plane");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {

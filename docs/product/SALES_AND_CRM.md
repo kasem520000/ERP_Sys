@@ -23,10 +23,11 @@ section lands with its writer, never before).
 | **W-181** | **The formula rules — §4 below** | **The `price_list_rules` register + the FORMULA level in the ladder (D-09) + the preview-parity law.** |
 | **W-182** | **The sales-channel registry — §5 below** | **The governed registry (D-10) + the invoice axis binding + the channel feed through the resolution engine + the /pricing/channels console.** |
 | **W-183** | **The delivery scheduling — §6 below** | **The scheduled_date/window fields surfaced end-to-end + the fulfillment-planning lane at /sales/deliveries?view=schedule + the honest 056 fallback note.** |
+| **W-184** | **The drop-ship chain — §7 below** | **The order-line flag + the supplier PO through the existing plane + THE G-76 SHIP-CONFIRM TIMING + the customer billing + the full-chain golden.** |
 
-The remaining sections land with their waves: the drop-ship chain with G-76
-(W-184), the forecasting with INV-043 (W-185), the customer portal (W-186),
-and the credit scoring (W-187).
+The remaining sections land with their waves: the forecasting with
+INV-043 (W-185), the customer portal (W-186), and the credit scoring
+(W-187).
 
 ## 2. The volume-rebate accounting (W-179 — golden G-75)
 
@@ -340,3 +341,79 @@ pre-invoice document) has NO carrier linkage, and none is fabricated.
 The scheduled board carries the honest note verbatim (the plan's own
 letter: «the honest fallback note where the 056 shipping plane is
 absent»); the scheduling fields are logistics metadata only.
+
+## 7. The drop-ship chain (W-184 — golden G-76)
+
+### 7.1 The chain ladder (D-12 — the 0204 register's own service wave)
+
+The chain register is `drop_ship_links` (migration 0204 §1): the sales
+order line, the generated supplier PO + PO line, the ship-confirm
+timestamp, the COGS journal id, and the customer invoice line — the
+status ladder **PENDING → PO_CREATED → SHIPPED → BILLED | CANCELLED**
+with the shape floors in SQL (SHIPPED ⇔ ship_confirmed_at +
+cogs_journal_id; BILLED ⇔ invoice_line_id; one link per order line per
+tenant). This wave adds the ONE column the chain reads —
+`sales_order_lines.fulfillment_mode` (STANDARD | DROP_SHIP, migration
+0210 §1; every historical line rides the STANDARD default verbatim,
+never rewritten) — and binds only a DROP_SHIP-flagged line (a link on a
+STANDARD line is the clear 422).
+
+- **The link's creation act IS the supplier PO**: the PO mints DRAFT
+  through the EXISTING purchasing plane (`PurchaseOrderService.create`
+  via the purchasing module's published api barrel — never a second PO
+  path) — the order's branch + the order's currency (a foreign-currency
+  order refuses: the chain never fabricates a rate), ONE line at the
+  REQUIRED supplier cost, the supplier's own typed floors verbatim; the
+  link lands PO_CREATED with both ids. The qty is bounded by the order
+  line's qty.
+- **The ladder never shortcuts**: the ship-confirm requires PO_CREATED
+  + an **ISSUED** PO — the tenant runs their own purchasing workflow
+  (submit → approve → issue, the BR-010 threshold ladder included).
+- **The shipped history is immutable**: a cancel flips only a pre-ship
+  link; a SHIPPED/BILLED chain refuses (the CANCELLED law).
+
+### 7.2 THE G-76 SHIP-CONFIRM JOURNAL (the COGS timing)
+
+**G-76: COGS is recognized at the supplier's ship-confirm — never at
+the order, never at the billing** — the journal's entry date IS the
+confirm event, and the audit chain's three timestamps stay distinct
+(the order date < the confirm date < the billing date; the golden
+suite pins 2026-06-10 < 2026-06-20 < 2026-06-25 with the journal's
+entry_date asserted EXACTLY at the confirm).
+
+The journal (source `drop_ship:{linkId}:ship_confirm`, INV-013
+idempotent, through the standing PostingService seam — the posting
+engine untouched):
+
+- **DR COGS** (the purpose-mapped 5100 family) and **CR
+  DROP_SHIP_TRANSIT** (the 2196 template marker, migration 0210 §2 —
+  the 0207 precedent: existing tenants map once, fail-closed
+  PURPOSE_NOT_MAPPED until then, the tenant-maps-once recovery proven
+  by the golden) at **round₄(link qty × the PO line's unit cost)** —
+  both legs purpose-mapped, fail-closed through the engine's own
+  resolution.
+- The transit leg is the honest drop-ship shape: **no inventory row
+  ever lands in the tenant's own warehouse for a drop-ship line** (the
+  credit rides the goods-in-transit liability until the supplier
+  invoice settles it through the standing AP plane).
+- The marks land together with the journal id in ONE UoW — a failure
+  anywhere (the unmapped purpose included) rolls the whole act back
+  with ZERO residue (no marks, no journal — the W-179 S2 lesson).
+- A second ship-confirm on a SHIPPED link refuses (the explicit state,
+  never an idempotent silence).
+
+### 7.3 The customer billing (S-21)
+
+The chain's last slot binds the **POSTED** invoice line carrying the
+link's OWN item (a wrong-item or unposted-invoice bind is the clear
+422); the billing flips BILLED and never rewrites the G-76 journal —
+the billing is the chain's completion, never its COGS moment.
+
+### 7.4 The operations
+
+`GET/POST /api/v1/sales/drop-ships` + `GET /api/v1/sales/drop-ships/:id`
++ `POST /api/v1/sales/drop-ships/:id/ship-confirm` + `POST
+/api/v1/sales/drop-ships/:id/bind-billing` on the 0210-seeded
+`sales.drop_ship` key (owner + sales templates), feature-gated
+`crm.depth`; the cancel law is the service-level floor (no HTTP surface
+flips the shipped history).

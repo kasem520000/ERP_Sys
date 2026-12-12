@@ -1,0 +1,130 @@
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... 
+ok
+
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-12 05:22:33.011 UTC [27083] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-12 05:22:33.011 UTC [27083] LOG:  listening on IPv6 address "::1", port 38655
+2026-12-12 05:22:33.011 UTC [27083] LOG:  listening on IPv4 address "127.0.0.1", port 38655
+
+2026-12-12 05:22:33.012 UTC [27083] LOG:  listening on Unix socket "/tmp/.s.PGSQL.38655"
+
+2026-12-12 05:22:33.013 UTC [27086] LOG:  database system was shut down at 2026-12-12 05:22:32 UTC
+
+2026-12-12 05:22:33.014 UTC [27083] LOG:  database system is ready to accept connections
+
+2026-12-12 05:22:42.945 UTC [27178] ERROR:  permission denied for table sales_reallocations
+2026-12-12 05:22:42.945 UTC [27178] STATEMENT:  UPDATE sales_reallocations SET reason = 'tamper' WHERE id = $1
+
+ ✓ src/__db__/sales/operations.spec.ts (17 tests) 4792ms
+   ✓ RC-01/RC-03 — AR subledger = AR_CONTROL exact, drift detected > RC-01: 20 randomized AR operations reconcile exactly (OK run)  820ms
+   ✓ CC-03 / INV-021 — 50 parallel posts → 50 unique official numbers > consumes 50 distinct contiguous SAL numbers with no gaps or collisions  2617ms
+2026-12-12 05:22:46.783 UTC [27191] ERROR:  duplicate key value violates unique constraint "uq_journal_entries_tenant_source_op"
+2026-12-12 05:22:46.783 UTC [27191] STATEMENT:  
+	    INSERT INTO journal_entries (id, tenant_id, entry_no, entry_date, fiscal_period_id, currency_code,
+	                                 exchange_rate, status, source_type, source_id, operation,
+	                                 reversal_of_id, description, description_ar, post_reason, posted_by, book)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3,
+	            $4, $5, $6, 'POSTED',
+	            $7, $8, $9, $10,
+	            $11, $12,
+	            $13, $14, $15)
+	    RETURNING id, entry_no AS "entryNo", entry_date AS "entryDate",
+	  fiscal_period_id AS "fiscalPeriodId", currency_code AS "currencyCode", exchange_rate AS "exchangeRate",
+	  status, source_type AS "sourceType", source_id AS "sourceId", operation,
+	  reversal_of_id AS "reversalOfId", reversed_by_id AS "reversedById",
+	  description, description_ar AS "descriptionAr", post_reason AS "postReason",
+	  posted_at AS "postedAt", posted_by AS "postedBy"
+	  
+
+ ✓ src/__db__/sales/golden.spec.ts (10 tests) 1190ms
+   ✓ G-03 — delivery note (flow A): COGS at issue, no AR; converts to invoice > posts DR COGS · CR INVENTORY at issue cost and converts to a revenue-only invoice (BR-007)  563ms
+ ✓ src/__db__/sales/returns.db.spec.ts (5 tests) 870ms
+
+ Test Files  3 passed (3)
+      Tests  32 passed (32)
+   Start at  05:22:32
+   Duration  15.61s (transform 1.79s, setup 0ms, collect 2.86s, tests 6.85s, environment 0ms, prepare 59ms)
+
+2026-12-12 05:22:47.712 UTC [27083] LOG:  received fast shutdown request
+
+2026-12-12 05:22:47.712 UTC [27083] LOG:  aborting any active transactions
+2026-12-12 05:22:47.712 UTC [27196] FATAL:  terminating connection due to administrator command
+2026-12-12 05:22:47.712 UTC [27186] FATAL:  terminating connection due to administrator command
+2026-12-12 05:22:47.713 UTC [27185] FATAL:  terminating connection due to administrator command
+2026-12-12 05:22:47.714 UTC [27195] FATAL:  terminating connection due to administrator command
+2026-12-12 05:22:47.715 UTC [27165] FATAL:  terminating connection due to administrator command
+2026-12-12 05:22:47.716 UTC [27194] FATAL:  terminating connection due to administrator command
+2026-12-12 05:22:47.718 UTC [27193] FATAL:  terminating connection due to administrator command
+2026-12-12 05:22:47.719 UTC [27184] FATAL:  terminating connection due to administrator command
+2026-12-12 05:22:47.720 UTC [27192] FATAL:  terminating connection due to administrator command
+2026-12-12 05:22:47.721 UTC [27083] LOG:  background worker "logical replication launcher" (PID 27089) exited with exit code 1
+2026-12-12 05:22:47.722 UTC [27190] FATAL:  terminating connection due to administrator command
+2026-12-12 05:22:47.724 UTC [27189] FATAL:  terminating connection due to administrator command
+2026-12-12 05:22:47.724 UTC [27188] FATAL:  terminating connection due to administrator command
+2026-12-12 05:22:47.725 UTC [27187] FATAL:  terminating connection due to administrator command
+2026-12-12 05:22:47.726 UTC [27183] FATAL:  terminating connection due to administrator command
+2026-12-12 05:22:47.727 UTC [27182] FATAL:  terminating connection due to administrator command
+2026-12-12 05:22:47.727 UTC [27181] FATAL:  terminating connection due to administrator command
+2026-12-12 05:22:47.728 UTC [27180] FATAL:  terminating connection due to administrator command
+2026-12-12 05:22:47.729 UTC [27179] FATAL:  terminating connection due to administrator command
+2026-12-12 05:22:47.731 UTC [27164] FATAL:  terminating connection due to administrator command
+2026-12-12 05:22:47.737 UTC [27191] FATAL:  terminating connection due to administrator command
+
+2026-12-12 05:22:47.748 UTC [27084] LOG:  shutting down
+
+2026-12-12 05:22:47.748 UTC [27084] LOG:  checkpoint starting: shutdown immediate
+
+(node:27142) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:27142) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-12-12 05:22:47.804 UTC [27084] LOG:  checkpoint complete: wrote 4276 buffers (26.1%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.026 s, sync=0.031 s, total=0.057 s; sync files=3760, longest=0.018 s, average=0.001 s; distance=39545 kB, estimate=39545 kB; lsn=0/3B7CE60, redo lsn=0/3B7CE60
+
+2026-12-12 05:22:47.813 UTC [27083] LOG:  database system is shut down
+
+VITEST_EXIT=0

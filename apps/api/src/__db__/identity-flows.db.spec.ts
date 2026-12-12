@@ -283,7 +283,12 @@ describe("seeds (acceptance 9)", () => {
     // credit-scoring console + the portal-accounts key) — THIS reader's
     // copy extends in the SAME increment (the W-134 mirror class honored
     // from the FIRST increment this time, the W-170 lesson's own letter).
-    expect(result.rows[0]?.n).toBe(453);
+    // PHASE-060 (W-184, dated 2026-12-12): the 0210 drop_ship_plane seed
+    // landed the ONE sales.drop_ship key 453 → 454 (the chain console's
+    // own key — the FIVE routes bind it at the same wave's controller)
+    // — THIS reader's copy extends in the SAME increment (the W-134
+    // mirror class honored, the W-170 lesson's own letter).
+    expect(result.rows[0]?.n).toBe(454);
   });
 
   it("nine system templates with template grants; owner carries identity keys", async () => {

@@ -5860,6 +5860,38 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/sales/channels/:id/deactivate",
     permission: "sales.channels",
   },
+  // PHASE-060 (W-184 — T-11, dated 2026-12-12): the drop-ship chain
+  // console binds the 0210-seeded sales.drop_ship key (keys-seed-first
+  // honored: the seed landed at this wave's own migration 0210 §3).
+  // ROUTE_PERMISSIONS 1,675 → 1,680 (the FIVE routes: the links'
+  // list/create/get/ship-confirm/bind-billing); the drift 453 → 454
+  // (the sales.drop_ship key seeded at 0210, keys-seed-first — both
+  // sides together in the same increment).
+  {
+    method: "GET",
+    path: "/api/v1/sales/drop-ships",
+    permission: "sales.drop_ship",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/sales/drop-ships",
+    permission: "sales.drop_ship",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/sales/drop-ships/:id",
+    permission: "sales.drop_ship",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/sales/drop-ships/:id/ship-confirm",
+    permission: "sales.drop_ship",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/sales/drop-ships/:id/bind-billing",
+    permission: "sales.drop_ship",
+  },
   {
     method: "GET",
     path: "/api/v1/crm/tasks",

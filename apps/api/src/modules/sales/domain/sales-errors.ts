@@ -555,3 +555,34 @@ export class SalesChannelStateError extends DomainError {
     super("SALES_CHANNEL_STATE", message, details);
   }
 }
+
+// -- PHASE-060 (W-184 — T-11): the drop-ship chain (S-21; D-12 + G-76) --
+
+/** Unknown or foreign drop-ship link row (A7: no existence disclosure). */
+export class DropShipNotFoundError extends DomainError {
+  constructor(id: string) {
+    super("DROP_SHIP_NOT_FOUND", `drop-ship link ${id} does not exist in this tenant`);
+  }
+}
+/** Link-level input validation (the order line's own DROP_SHIP flag, the
+ * one-link-per-order-line law — the 0204 UNIQUE per tenant, the qty ≤ the
+ * line qty floor, the order's currency ≠ the tenant base refusal — the
+ * drop-ship PO inherits the order's currency, the supplier existence
+ * surfaces through the purchasing plane's own typed errors) — the 422
+ * class. */
+export class DropShipInvalidError extends DomainError {
+  constructor(message: string, details?: Readonly<Record<string, unknown>>) {
+    super("DROP_SHIP_INVALID", message, details);
+  }
+}
+/** The chain's ladder law (the 0204 status floors' service mirrors): the
+ * ship-confirm requires PO_CREATED + an ISSUED PO (the tenant ran their
+ * own purchasing workflow); the billing bind requires SHIPPED + a
+ * POSTED invoice whose line carries the link's own item; a second
+ * ship-confirm on a SHIPPED link refuses (the idempotence law); the
+ * cancel refuses on the immutable shipped history. */
+export class DropShipStateError extends DomainError {
+  constructor(message: string, details?: Readonly<Record<string, unknown>>) {
+    super("DROP_SHIP_STATE", message, details);
+  }
+}

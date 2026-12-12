@@ -54,7 +54,7 @@ corrections never move a slot.)*
 | PHASE-057 (BI & Analytics) | — | — | — | none |
 | PHASE-058 (Enterprise Identity & Governance) — **INV-042 IMPLEMENTED (W-142, dated 2026-12-09, the retention law + the DSR erase; the W-142 canon row binding at the delivery: ACCOUNTING_INVARIANTS INV-042 — the canon row landed ATOMIC with the W-140/W-142 writers per the master plan §5's own letter, the 056 W-101 binding-at-the-delivery precedent)** | — | — | — | INV-041 |
 | PHASE-059 (Platform Operations & Trust) | — | — | — | none |
-| PHASE-060 (Sales & CRM Depth) — **G-75 IMPLEMENTED (W-179, dated 2026-12-12, the rebate-accrual liability tie; the W-179 canon row binding at the delivery: JOURNAL_RULES G-75 + note 27 — the canon row landed ATOMIC with the W-179 writer per the master plan D-20's own letter, the 056 W-101 binding-at-the-delivery precedent; G-76 + INV-043 stay reserved for their own writer waves W-184/W-185)** | G-76 | INV-043 | — | G-76…G-77 · INV-042 |
+| PHASE-060 (Sales & CRM Depth) — G-75, **G-76 IMPLEMENTED (W-184, dated 2026-12-12, the drop-ship COGS timing; the W-184 canon row binding at the delivery — JOURNAL_RULES G-76 + note 28; INV-043 stays reserved for its own writer wave W-185)** | — | INV-043 | — | G-76…G-77 · INV-042 |
 | PHASE-061 (POS & Retail Depth) | G-77…G-78 | INV-044 | — | G-78…G-79 · INV-043 |
 | PHASE-062 (UX Excellence & Document Design) | — | — | — | none |
 | PHASE-063 (Gulf & Arabic Differentiators) | G-79 | — | — | G-80 |

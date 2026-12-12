@@ -1,6 +1,6 @@
 # Journal Rules
 
-> **Status:** STABLE · **Owner:** Accounting Domain Architecture · **Updated:** 2026-12-12 (PHASE-060 W-179 — golden G-75, migration 0207. Earlier: 2026-11-12 (PHASE-039 — goldens G-35…G-39, migrations 0055–0059 · PHASE-042 — goldens G-40…G-42, migrations 0065–0066 · PHASE-044 — goldens G-43…G-46, migrations 0067–0073)
+> **Status:** STABLE · **Owner:** Accounting Domain Architecture · **Updated:** 2026-12-12 (PHASE-060 W-184 — golden G-76, migration 0210. Earlier: PHASE-060 W-179 — golden G-75, migration 0207 · 2026-11-12 (PHASE-039 — goldens G-35…G-39, migrations 0055–0059 · PHASE-042 — goldens G-40…G-42, migrations 0065–0066 · PHASE-044 — goldens G-43…G-46, migrations 0067–0073)
 
 Rules governing manual journals, recurring entries, approvals, FX entries, and rounding
 entries. Posted-entry mechanics (immutability, reversal) are defined in
@@ -150,6 +150,7 @@ mandatory failure pack ([../testing/ACCOUNTING_TESTS.md](../testing/ACCOUNTING_T
 | G-74 | The BNPL capture's fee/cost entries — the provider's fee at capture, the settlement net tie — `payments` | Source `payment_provider_events` (the envelope's `data.bnpl` block — the provider's payment response carrying the Tamara/Tabby-style installment plan + its OWN fee figure; **the honesty floor: the fee exists ONLY as the provider's response or a documented fixture, never a claimed tariff**): **every entitled BNPL capture (billing.bnpl — the 0169 seeded flag) posts the provider's fee through the ONE posting engine on its OWN source key** (`payment_bnpl_fee:{event}:post` — DR the purpose-mapped `BANK_CHARGES` (the provider's charges class — the G-26 bank-fee precedent) · CR the settlement cash GL at the receipt's own rate — never a parallel rate source) **+ the compensating cash movement OUT on its own provenance** (INV-019 — the settlement account's movements sum equals its GL balance); **the settlement statement tie: gross (the receipt) − fee (the entry) = net** — the settlement account's net movement sum equals the settlement statement fixture's net EXACTLY; **the plan's record**: the event payload preserves the provider's plan verbatim (installments + frequency — the evidence, INV-041's own discipline) + the audit row naming the plan's figures; **the flag-off floor**: a tenant without the entitlement processes the plain payment (the receipt + the paid reflection stand — the money arrived; the fee entry skips, the payload preserves the plan, the audit discloses the skip); worked (the golden): the 250.00 SAR BNPL capture (4 monthly installments, the provider's own 7.50 fee) → the receipt 250.0000 + the fee entry 7.5000 → the settlement account's net 242.5000 = the fixture's net EXACTLY; the replay arms — the re-delivered event INERT (no second fee entry), the flag-off skip disclosed | PHASE-056 |
 
 | G-75 | The rebate-accrual liability tie — the accrued balance = Σ the OPEN accrual rows exactly, at each period close — `sales` | Source `rebate_agreements` + `rebate_accruals` (the 0203 registers — the append-only version ladder, one accrual row per agreement × period) + the 0207 purpose pair REBATE_ACCRUAL 2195 / REBATE_EXPENSE 5255 (the 0025 commission-pair precedent; existing tenants map once — fail-closed PURPOSE_NOT_MAPPED until then): **every period close posts ONE journal per agreement through the standing PostingService seam** (source `rebate_accrual:{accrualRowId}:accrual` — DR the purpose-mapped `REBATE_EXPENSE` · CR the purpose-mapped `REBATE_ACCRUAL` at round₄(the period's qualifying invoiced net × the tier rate in force), entry date = the period end; the row's fingerprints freeze the qualifying amount + the tier rate — the recomputation evidence): **the golden: the REBATE_ACCRUAL GL balance equals Σ the OPEN (ACCRUED-status) accrual rows' amounts EXACTLY at each period close** (settled rows no longer count — the settlement derecognizes); **the settlement rides the EXISTING sales credit-note plane (never a second posting path)**: the note (create → the POLICY_ACTOR_ID approval, the job-card warranty precedent → post) posts the plane's own DR SALES_RETURNS · [DR VAT_PAYABLE] · CR AR_CONTROL, then the companion release (source `rebate_settlement:{creditNoteId}:release`) posts DR REBATE_ACCRUAL · CR SALES_RETURNS at the settled net — the SALES_RETURNS leg nets to zero and the pair leaves the standard DR liability · CR AR derecognition — and the rows flip SETTLED with the note's id; **the one-row-per-(agreement, period) law**: the cross-version probe + the engine's source key are the double idempotence backstop (a re-closed period skips, INV-013); the tier ladder resolves from the CUMULATIVE YEARLY volume (from max(starts_on, Jan-1) through the period end — the highest min_qty ≤ cumulative; below the first threshold nothing accrues — no row, no journal) | PHASE-060 |
+| G-76 | The drop-ship COGS timing — COGS recognized at the supplier's ship-confirm, never at order, never at billing — the three-distinct-timestamps proof — `sales` | Source `drop_ship_links` (the 0204 §1 chain register) + the 0210 axis `sales_order_lines.fulfillment_mode` (the DROP_SHIP flag the chain binds — the STANDARD default every historical line rides verbatim, never rewritten) + the 0210 purpose marker DROP_SHIP_TRANSIT 2196 (the 0207 precedent; existing tenants map once — fail-closed PURPOSE_NOT_MAPPED until then): **the link's creation act IS the supplier PO through the EXISTING PurchaseOrderService plane** (DRAFT → the BR-010 ladder → ISSUED — never a second PO path; the order's branch + the order's currency, ONE line at the REQUIRED supplier cost; the supplier's own typed floors surface verbatim); **the ship-confirm (source `drop_ship:{linkId}:ship_confirm`, INV-013 idempotent) posts ONE journal per link through the standing PostingService seam** — DR the purpose-mapped `COGS` · CR the purpose-mapped `DROP_SHIP_TRANSIT` at round₄(link qty × the PO line's unit cost), **entryDate = THE CONFIRM EVENT** (THE LAW: the COGS timestamp is the ship-confirm — never the order date, never the billing date), then the marks land TOGETHER (ship_confirmed_at + cogs_journal_id — the 0204 SHIPPED shape floor: SHIPPED ⇔ both non-null); the billing bind (the POSTED invoice line carrying the link's own item) flips BILLED and NEVER rewrites the journal — the billing is the chain's completion, never its COGS moment; **the golden: the order date < the ship-confirm journal entryDate < the billing date stay DISTINCT on the full-chain fixture** (2026-06-10 < 2026-06-20 < 2026-06-25, the journal's entry_date asserted EXACTLY at the confirm date); the transit leg is the honest drop-ship shape: no inventory row ever lands in the tenant's own warehouse for a drop-ship line (the credit rides the goods-in-transit liability until the supplier invoice settles it through the standing AP plane); the cancel refuses on the immutable shipped history | PHASE-060 |
 Notes:
 
 1. Budgeting (PHASE-028) deliberately has **no** golden row — budgets are not ledger
@@ -428,6 +429,36 @@ Notes:
     cum 550 → 3% → 120.0000; the settlement of the Jan row (the credit
     note 30.0000 + the release) leaves the GL balance 120.0000 = the
     open rows exactly.
+
+28. **G-76 delivered mechanics (PHASE-060 W-184, migration 0210 + the
+    0204 register).** Numbering: the PHASE-060 plan reserved G-75…G-76
+    (the ID_LEDGER re-coordination of 2026-11-13); G-76 lands with its
+    writer (the drop-ship chain — T-11, W-184). **The chain ladder**
+    (the 0204 status floors): the link is born PO_CREATED (its PO pair
+    — the creation act IS the PO generation through the EXISTING
+    purchasing plane); the ship-confirm requires PO_CREATED + an ISSUED
+    PO (the tenant runs their own purchasing workflow — submit →
+    approve → issue; the chain never shortcuts the ladder); the billing
+    bind requires SHIPPED + a POSTED invoice line carrying the link's
+    own item; the cancel refuses on the immutable shipped history.
+    **The journal shape** (both legs purpose-mapped — fail-closed
+    PURPOSE_NOT_MAPPED through the engine's own resolution; the posting
+    engine NEVER touched): `drop_ship:{linkId}:ship_confirm` — DR COGS
+    · CR DROP_SHIP_TRANSIT (2196, the 0210 template marker under 2100)
+    at round₄(link qty × the PO line's unit cost); **the entryDate =
+    the confirm event** — THE G-76 GOLDEN: COGS recognized at the
+    supplier's ship-confirm, never at order, never at billing (the
+    three timestamps stay distinct on the audit chain). Worked example
+    as pinned by `__db__/sales/drop-ship.db.spec.ts`: the order dated
+    2026-06-10 (line 1 DROP_SHIP ×10 @ the supplier cost 55.000000 →
+    the PO net 550.0000), the confirm at 2026-06-20 → the journal DR
+    COGS 550.0000 · CR DROP_SHIP_TRANSIT 550.0000 with entry_date
+    2026-06-20 EXACTLY, the billing at 2026-06-25 → BILLED; the second
+    ship-confirm refuses (DROP_SHIP_STATE — the idempotence law); the
+    unmapped-2196 tenant refuses the confirm (PURPOSE_NOT_MAPPED, zero
+    residue — no marks, no journal) and the tenant-maps-once recovery
+    posts; a link on the STANDARD-flagged line refuses
+    (DROP_SHIP_INVALID — the chain binds only a DROP_SHIP line).
 
 26. **G-74 delivered mechanics (PHASE-056 W-103, migrations
     0165–0173).** Numbering: the PHASE-056 plan reserved G-73…G-74 (the

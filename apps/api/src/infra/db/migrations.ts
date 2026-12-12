@@ -1322,6 +1322,19 @@ export const MIGRATIONS: readonly string[] = [
   // catalog 465 UNCHANGED (ONE ADDITIVE column, never a new table);
   // the Drizzle mirror gains the column.
   "0209_sales_channel_axis",
+  // PHASE-060 (W-184 — T-11, dated 2026-12-12): the drop-ship plane (D-12
+  // + golden G-76 — the 0204 §1 chain register's OWN service wave): the
+  // sales order line's fulfillment_mode flag (STANDARD | DROP_SHIP — the
+  // ADDITIVE axis; every historical line rides the STANDARD default
+  // verbatim, never rewritten) + THE TRANSIT MARKER (2196 DROP_SHIP_TRANSIT
+  // — the 0207 rebate-pair precedent: the credit leg of the G-76
+  // ship-confirm journal; existing tenants map once, fail-closed
+  // PURPOSE_NOT_MAPPED until then) + THE PERMISSION KEY (sales.drop_ship —
+  // the 0206 grants-block shape, keys-seed-first; the FIVE routes bind at
+  // this wave's controller). The chain 209 -> 210; catalog 465 UNCHANGED
+  // (ONE ADDITIVE column, never a new table); the drift 453 -> 454; the
+  // Drizzle mirror gains the column.
+  "0210_drop_ship_plane",
 ];
 
 /**

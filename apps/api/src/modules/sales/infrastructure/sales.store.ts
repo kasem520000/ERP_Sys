@@ -370,6 +370,10 @@ export async function insertSalesOrder(input: {
     /** PHASE-060 (W-180 — 0208, D-08): the resolution breadcrumb frozen
      * into the order line at creation (null for explicitly-priced lines). */
     priceTrace?: unknown;
+    /** PHASE-060 (W-184 — 0210, D-12): the fulfillment axis — STANDARD
+     * (the default; every historical line's own standing) | DROP_SHIP
+     * (the flag the drop-ship chain binds). Absent = STANDARD. */
+    fulfillmentMode?: "STANDARD" | "DROP_SHIP";
   }[];
 }): Promise<SalesOrderRow> {
   const tx = tenantTx();
@@ -391,14 +395,15 @@ export async function insertSalesOrder(input: {
     await tx.execute(sql`
       INSERT INTO sales_order_lines (id, tenant_id, order_id, line_no, item_id, description,
                                      description_ar, qty, unit_price, discount_amount, tax_code_id,
-                                     net_amount, tax_amount, note, price_trace)
+                                     net_amount, tax_amount, note, price_trace, fulfillment_mode)
       VALUES (${generateUuidV7()}, erp.current_tenant_id(), ${id}, ${lineNo}, ${line.itemId},
               ${line.description}, ${line.descriptionAr}, ${line.qty}, ${line.unitPrice},
               ${line.discountAmount}, ${line.taxCodeId}, ${line.netAmount}, ${line.taxAmount},
               ${line.note},
               ${line.priceTrace === undefined || line.priceTrace === null
                 ? null
-                : JSON.stringify(line.priceTrace)}::jsonb)
+                : JSON.stringify(line.priceTrace)}::jsonb,
+              ${line.fulfillmentMode ?? "STANDARD"})
     `);
   }
   return findSalesOrderById(id) as Promise<SalesOrderRow>;
@@ -471,19 +476,38 @@ export interface SalesOrderLineRow {
   atpSuggestedDate: string | null;
   /** PHASE-060 (W-180 — 0208, D-08): the resolution breadcrumb. */
   priceTrace: unknown;
+  /** PHASE-060 (W-184 — 0210, D-12): the fulfillment axis — STANDARD |
+   * DROP_SHIP (the drop-ship chain binds only a DROP_SHIP line). */
+  fulfillmentMode: "STANDARD" | "DROP_SHIP";
 }
+
+const ORDER_LINE_COLUMNS = sql`id, line_no AS "lineNo", item_id AS "itemId", description,
+  description_ar AS "descriptionAr", qty::text AS qty, unit_price::text AS "unitPrice",
+  discount_amount::text AS "discountAmount", tax_code_id AS "taxCodeId",
+  net_amount::text AS "netAmount", tax_amount::text AS "taxAmount",
+  reservation_id AS "reservationId", promised_date::text AS "promisedDate",
+  atp_status AS "atpStatus", atp_suggested_date::text AS "atpSuggestedDate",
+  price_trace AS "priceTrace", fulfillment_mode AS "fulfillmentMode"`;
 
 export async function listSalesOrderLines(orderId: string): Promise<SalesOrderLineRow[]> {
   const rows = await tenantTx().execute(sql`
-    SELECT id, line_no AS "lineNo", item_id AS "itemId", description, description_ar AS "descriptionAr",
-           qty::text AS qty, unit_price::text AS "unitPrice", discount_amount::text AS "discountAmount",
-           tax_code_id AS "taxCodeId", net_amount::text AS "netAmount", tax_amount::text AS "taxAmount",
-           reservation_id AS "reservationId",
-           promised_date::text AS "promisedDate", atp_status AS "atpStatus",
-           atp_suggested_date::text AS "atpSuggestedDate", price_trace AS "priceTrace"
+    SELECT ${ORDER_LINE_COLUMNS}
     FROM sales_order_lines WHERE order_id = ${orderId} ORDER BY line_no
   `);
   return rows.rows as unknown as SalesOrderLineRow[];
+}
+
+/** PHASE-060 (W-184 — 0210, D-12): the single-line read the drop-ship
+ * service validates against (the chain binds ONLY a line whose own flag
+ * reads DROP_SHIP; unknown/foreign ids resolve undefined — the A7 shape). */
+export async function findSalesOrderLineById(
+  lineId: string,
+): Promise<(SalesOrderLineRow & { orderId: string; note: string | null }) | undefined> {
+  const rows = await tenantTx().execute(sql`
+    SELECT ${ORDER_LINE_COLUMNS}, order_id AS "orderId", note
+    FROM sales_order_lines WHERE id = ${lineId} LIMIT 1
+  `);
+  return (rows.rows as unknown as (SalesOrderLineRow & { orderId: string; note: string | null })[])[0];
 }
 
 export async function updateSalesOrderStatus(input: {
@@ -1081,6 +1105,25 @@ export async function listSalesInvoiceLines(invoiceId: string): Promise<SalesInv
     FROM sales_invoice_lines WHERE invoice_id = ${invoiceId} ORDER BY line_no
   `);
   return rows.rows as unknown as SalesInvoiceLineRow[];
+}
+
+/** PHASE-060 (W-184 — 0210, D-12): the single invoice-line read the
+ * drop-ship billing bind validates against (the line's invoice + item;
+ * unknown/foreign ids resolve undefined — the A7 shape). */
+export async function findSalesInvoiceLineById(
+  lineId: string,
+): Promise<(SalesInvoiceLineRow & { invoiceId: string }) | undefined> {
+  const rows = await tenantTx().execute(sql`
+    SELECT id, line_no AS "lineNo", item_id AS "itemId", account_id AS "accountId",
+           delivery_line_id AS "deliveryLineId", description, description_ar AS "descriptionAr",
+           qty::text AS qty, unit_price::text AS "unitPrice", discount_amount::text AS "discountAmount",
+           tax_code_id AS "taxCodeId", net_amount::text AS "netAmount", tax_amount::text AS "taxAmount",
+           tax_snapshot AS "taxSnapshot", batch_id AS "batchId", serial_ids AS "serialIds",
+           issue_unit_cost::text AS "issueUnitCost", issue_value::text AS "issueValue",
+           foc_reason_code AS "focReasonCode", note, invoice_id AS "invoiceId"
+    FROM sales_invoice_lines WHERE id = ${lineId} LIMIT 1
+  `);
+  return (rows.rows as unknown as (SalesInvoiceLineRow & { invoiceId: string })[])[0];
 }
 
 export async function updateSalesInvoiceStatus(input: {

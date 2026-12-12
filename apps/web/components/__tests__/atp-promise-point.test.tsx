@@ -82,6 +82,7 @@ const LINE_STALE: SalesOrderLineRow = {
   promisedDate: "2026-11-18",
   atpStatus: "OK",
   atpSuggestedDate: null,
+  fulfillmentMode: "STANDARD",
 };
 
 /** The check's answer: a SHORT verdict on an UNPROTECTED line — and the

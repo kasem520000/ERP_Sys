@@ -2417,6 +2417,11 @@ export interface SalesOrderLineRow {
   promisedDate: string | null;
   atpStatus: string | null;
   atpSuggestedDate: string | null;
+  /** PHASE-060 (W-184 — 0210, D-12): the fulfillment axis — STANDARD (the
+   * default every historical line rides) | DROP_SHIP (the flag the
+   * drop-ship chain binds — the supplier direct-ship PO + the G-76
+   * ship-confirm COGS timing). */
+  fulfillmentMode: "STANDARD" | "DROP_SHIP";
 }
 
 /** The order header + its lines (the promise point's read). */
