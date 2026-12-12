@@ -17,6 +17,8 @@ import { NextResponse, type NextRequest } from "next/server";
 
 import {
   CSRF_COOKIE,
+  PORTAL_CSRF_COOKIE,
+  PORTAL_SESSION_COOKIE,
   SAFE_METHODS,
   SESSION_COOKIE,
   errorBodyOf,
@@ -196,6 +198,57 @@ export function csrfFailure(): NextResponse {
     { error: { code: "FORBIDDEN", message: "csrf token missing or mismatch", traceId: randomUUID() } },
     { status: 403 },
   );
+}
+
+/**
+ * PHASE-060 (W-186 — T-13, D-14): the customer portal's OWN cookie pair —
+ * the staff `applySessionCookies` law, mirrored onto the portal's DEDICATED
+ * cookie names (the isolation law: the generic BFF's defense-in-depth
+ * `hasToken` strip only ever touches the staff cookie; the portal session
+ * NEVER mints one). Same httpOnly/Secure/SameSite=Lax discipline + the
+ * same 12h maxAge (the API's own session window).
+ */
+export function applyPortalCookies(response: NextResponse, portalSessionToken: string): void {
+  response.cookies.set({
+    name: PORTAL_SESSION_COOKIE,
+    value: portalSessionToken,
+    httpOnly: true,
+    sameSite: "lax",
+    secure: secureCookies,
+    path: "/",
+    maxAge: SESSION_MAX_AGE_SECONDS,
+  });
+  response.cookies.set({
+    name: PORTAL_CSRF_COOKIE,
+    value: newCsrfToken(),
+    httpOnly: false,
+    sameSite: "lax",
+    secure: secureCookies,
+    path: "/",
+    maxAge: SESSION_MAX_AGE_SECONDS,
+  });
+}
+
+/** Clears the portal pair (portal logout / dead session). */
+export function clearPortalCookies(response: NextResponse): void {
+  response.cookies.set({
+    name: PORTAL_SESSION_COOKIE,
+    value: "",
+    httpOnly: true,
+    sameSite: "lax",
+    secure: secureCookies,
+    path: "/",
+    maxAge: 0,
+  });
+  response.cookies.set({
+    name: PORTAL_CSRF_COOKIE,
+    value: "",
+    httpOnly: false,
+    sameSite: "lax",
+    secure: secureCookies,
+    path: "/",
+    maxAge: 0,
+  });
 }
 
 /** 400 response for malformed BFF request bodies. */

@@ -1335,6 +1335,21 @@ export const MIGRATIONS: readonly string[] = [
   // (ONE ADDITIVE column, never a new table); the drift 453 -> 454; the
   // Drizzle mirror gains the column.
   "0210_drop_ship_plane",
+  // PHASE-060 (W-186 — T-13, dated 2026-12-12): the customer-portal plane
+  // (D-14 + D-01 — the 0205 §1 account register's OWN service wave): the
+  // login's pre-GUC probe (erp.portal_resolve_account — the 0058
+  // agency-token precedent) + the session-resolution re-read
+  // (erp.portal_resolve_session_account — the suspended-account
+  // revocation floor) + the typed dispute category
+  // (support_tickets' 0193 category CHECK widened additively with
+  // INVOICE_DISPUTE — the 059 support pipeline's own plane, never a second
+  // ticket table). The chain 210 -> 211; catalog 465 UNCHANGED (NO new
+  // tables); the drift 454 UNCHANGED (the portal keys landed at 0206);
+  // ROUTE_PERMISSIONS 1,684 -> 1,689 (the admin console's FIVE
+  // portal.customer_accounts rows) + PUBLIC_ROUTES 30 -> 31 (the ONE
+  // public login); the portal-session routes ride their OWN Bearer plane
+  // — the SCIM class.
+  "0211_portal_plane",
 ];
 
 /**

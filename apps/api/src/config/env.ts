@@ -188,6 +188,21 @@ const envSchema = z.object({
   /** The challenge's rotation window PREVIOUS secret (the S-11 class). */
   SUPPORT_CHALLENGE_SECRET_PREVIOUS: z.string().optional(),
   /**
+   * PHASE-060 (W-186 — T-13, D-14): the customer portal's session-plane
+   * HMAC key — the scoped-token plane's own seal (the support-challenge
+   * convention's own class, adapted to the session purpose: the portal
+   * session token is "v1.{accountId}.{unix}.{hmac}" — stateless, 12h, the
+   * resolved (tenant, partner, contact) NEVER re-derivable from the token
+   * alone; the login's definer probe is the only resolver). Unset in
+   * dev/test → the documented LOCAL-ONLY default (the envelope law). The
+   * dual-secret rotation window (the S-11 class) keeps revocations
+   * orderly: a rotated key accepts the previous secret's unexpired
+   * sessions until their own 12h window lapses.
+   */
+  PORTAL_SESSION_SECRET: z.string().optional(),
+  /** The portal session's rotation window PREVIOUS secret (the S-11 class). */
+  PORTAL_SESSION_SECRET_PREVIOUS: z.string().optional(),
+  /**
    * PHASE-056 (W-104 — T-09, D-10): the commerce OAuth tokens' own seal key
    * (the AES-256-GCM sealed-token envelope — the webhook-secret pattern's
    * own law; the identity fallback holds when unset, the einvoicing/

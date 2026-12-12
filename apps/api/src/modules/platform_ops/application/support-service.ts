@@ -69,7 +69,9 @@ import {
 
 const log = childLogger({ module: "platform-support" });
 
-/** The 0193 ticket categories (the register's own CHECK floor). */
+/** The 0193 ticket categories (the register's own CHECK floor — the
+ * 0211 additive extension carries INVOICE_DISPUTE for the customer
+ * portal's dispute arm; the six standing categories ride verbatim). */
 const TICKET_CATEGORIES = new Set([
   "BILLING",
   "TECHNICAL",
@@ -77,6 +79,7 @@ const TICKET_CATEGORIES = new Set([
   "FEATURE_REQUEST",
   "DATA",
   "OTHER",
+  "INVOICE_DISPUTE",
 ]);
 
 /** The 0193 ticket status ladder (the register's own CHECK floor). */
@@ -172,6 +175,70 @@ export class SupportService {
     log.info({ ticket_no: ticketNo }, "support ticket submitted (public portal)");
     // THE SHOW-ONCE LAW: the thread token returns here and NEVER again —
     // the requester saves the link or loses the thread.
+    return { ticketNo, threadToken };
+  }
+
+  /**
+   * PHASE-060 (W-186 — T-13, D-14): THE CUSTOMER-PORTAL DISPUTE ARM — the
+   * authenticated contact's typed submission onto THE SAME 059 PIPELINE
+   * (never a second ticket plane): the category is the 0211-extended
+   * INVOICE_DISPUTE, the requester identity comes from the PORTAL ACCOUNT
+   * (the authenticated contact — NOT a free-text email claim; the
+   * anti-bot floor is the account itself + the portal's own honeypot +
+   * the per-account limiter, disclosed here: the anonymous challenge arm
+   * does not apply to an authenticated plane), the tenant + partner +
+   * invoice context stamp the ticket for the staff console's filters,
+   * and the SHOW-ONCE thread token returns for the 059 public thread
+   * view (the dispute thread is fully functional through /support).
+   */
+  async submitPortalDispute(input: {
+    requesterEmail: string;
+    requesterName: string;
+    subject: string;
+    message: string;
+    locale: string;
+    tenantId: string | null;
+    partnerCode: string | null;
+    invoiceNo: string | null;
+    submittedIp: string | null;
+    now?: Date;
+  }): Promise<{ ticketNo: string; threadToken: string }> {
+    // The category is checked BEFORE any DB row (the typed refusal first).
+    assertTicketCategory("INVOICE_DISPUTE");
+    const now = input.now ?? new Date();
+    const threadToken = generateThreadToken();
+    const ticketNo = await nextTicketNo(now);
+    const ticketId = await insertTicketWithOpeningMessage({
+      ticketNo,
+      requesterEmail: input.requesterEmail,
+      requesterName: input.requesterName,
+      category: "INVOICE_DISPUTE",
+      subject: input.subject,
+      locale: input.locale,
+      submittedIp: input.submittedIp,
+      requesterTokenHash: hashThreadToken(threadToken),
+      openingBody: input.message,
+      tenantId: input.tenantId,
+    });
+    await withPlatformScope(() =>
+      this.audit.recordPlatform({
+        action: TICKET_SUBMITTED_AUDIT_ACTION,
+        entityType: "support_ticket",
+        entityId: ticketId,
+        after: {
+          ticketNo,
+          category: "INVOICE_DISPUTE",
+          locale: input.locale,
+          via: "customer-portal",
+          partnerCode: input.partnerCode,
+          invoiceNo: input.invoiceNo,
+        },
+      }),
+    );
+    log.info({ ticket_no: ticketNo }, "invoice dispute submitted (customer portal)");
+    // THE SHOW-ONCE LAW (the 059 class verbatim): the thread token returns
+    // here and NEVER again — the requester saves the link or loses the
+    // thread.
     return { ticketNo, threadToken };
   }
 

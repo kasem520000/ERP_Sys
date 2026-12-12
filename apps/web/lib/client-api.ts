@@ -9,6 +9,7 @@
  */
 import {
   CSRF_COOKIE,
+  PORTAL_CSRF_COOKIE,
   SAFE_METHODS,
   errorBodyOf,
   isSuccessEnvelope,
@@ -97,5 +98,62 @@ export async function bffFetch<T>(
     error,
     retryAfterSeconds:
       retrySecondsFrom(error.details) ?? retrySecondsFromHeader(retryAfterHeader) ?? undefined,
+  };
+}
+
+/**
+ * PHASE-060 (W-186 — T-13, D-14): the customer portal's fetch wrapper —
+ * the `bffFetch` law mirrored onto the portal's DEDICATED BFF pair:
+ * - the path rides `/api/bff/portal/*` (the portal proxy forwards the
+ *   httpOnly `erp_portal_session` cookie as the Bearer session — the
+ *   browser NEVER reads the token);
+ * - unsafe methods echo the readable `erp_portal_csrf` cookie in
+ *   `X-CSRF-Token` (double-submit on the PORTAL pair — never the staff
+ *   `erp_csrf`) + a fresh `Idempotency-Key`;
+ * - the 204/no-body/empty-envelope laws match `bffFetch` verbatim.
+ */
+export async function portalFetch<T>(
+  path: string,
+  init: { method?: string; body?: unknown } = {},
+): Promise<ApiResult<T>> {
+  const method = init.method ?? "GET";
+  const headers = new Headers();
+  if (!SAFE_METHODS.has(method)) {
+    const csrf = readCookie(PORTAL_CSRF_COOKIE);
+    if (csrf !== undefined && csrf !== "") {
+      headers.set("x-csrf-token", csrf);
+    }
+    headers.set("idempotency-key", randomId());
+  }
+  let body: string | undefined;
+  if (init.body !== undefined) {
+    headers.set("content-type", "application/json");
+    body = JSON.stringify(init.body);
+  }
+
+  let response: Response;
+  try {
+    response = await fetch(`/api/bff/portal/${path}`, { method, headers, body, credentials: "same-origin" });
+  } catch {
+    return {
+      ok: false,
+      status: 0,
+      error: { code: "NETWORK_ERROR", message: "network request failed" },
+    };
+  }
+  if (response.status === 204) {
+    return { ok: true, data: undefined as T, meta: undefined };
+  }
+  const json = parseJsonOrUndefined(await response.text());
+  if (isSuccessEnvelope(json)) {
+    return { ok: true, data: json.data as T, meta: paginatedMetaOf(json) };
+  }
+  const error = errorBodyOf(json);
+  return {
+    ok: false,
+    status: response.status,
+    error,
+    retryAfterSeconds:
+      retrySecondsFrom(error.details) ?? retrySecondsFromHeader(response.headers.get("retry-after")) ?? undefined,
   };
 }

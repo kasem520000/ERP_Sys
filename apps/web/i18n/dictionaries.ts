@@ -10482,6 +10482,59 @@ export interface Dictionary {
   supportPortalCategoryFeatureRequest: string;
   supportPortalCategoryData: string;
   supportPortalCategoryOther: string;
+
+  // PHASE-060 (W-186 — T-13, CR-30/S-20): the customer portal (the
+  // contact-scoped plane — statement/invoices/payment-links/disputes).
+  customerPortalTitle: string;
+  customerPortalIntro: string;
+  customerPortalCredentialLabel: string;
+  customerPortalLoginAction: string;
+  customerPortalLoginBusy: string;
+  customerPortalLogout: string;
+  customerPortalSessionExpired: string;
+  customerPortalTabStatement: string;
+  customerPortalTabInvoices: string;
+  customerPortalTabPaymentLinks: string;
+  customerPortalTabDispute: string;
+  customerPortalStatementAsOf: string;
+  customerPortalStatementClosing: string;
+  customerPortalStatementEmpty: string;
+  customerPortalAgingNotDue: string;
+  customerPortalAging1_30: string;
+  customerPortalAging31_60: string;
+  customerPortalAging61_90: string;
+  customerPortalAging90Plus: string;
+  customerPortalColDate: string;
+  customerPortalColDoc: string;
+  customerPortalColDebit: string;
+  customerPortalColCredit: string;
+  customerPortalColBalance: string;
+  customerPortalInvoicesEmpty: string;
+  customerPortalInvoiceNo: string;
+  customerPortalInvoiceDate: string;
+  customerPortalInvoiceDue: string;
+  customerPortalInvoiceStatus: string;
+  customerPortalInvoiceTotal: string;
+  customerPortalInvoiceLinesTitle: string;
+  customerPortalInvoiceQty: string;
+  customerPortalInvoiceUnitPrice: string;
+  customerPortalInvoiceNet: string;
+  customerPortalInvoiceBack: string;
+  customerPortalLinksEmpty: string;
+  customerPortalLinkNo: string;
+  customerPortalLinkAmount: string;
+  customerPortalLinkExpires: string;
+  customerPortalLinkOpen: string;
+  customerPortalDisputeIntro: string;
+  customerPortalDisputeInvoice: string;
+  customerPortalDisputeInvoiceNone: string;
+  customerPortalDisputeMessage: string;
+  customerPortalDisputeSubmit: string;
+  customerPortalDisputeHoneypot: string;
+  customerPortalDisputeSubmittedTitle: string;
+  customerPortalDisputeTicketNo: string;
+  customerPortalDisputeThreadNote: string;
+  customerPortalDisputeThreadOpen: string;
   kbPublicTitle: string;
   kbPublicIntro: string;
   kbPublicEmpty: string;
@@ -21083,6 +21136,58 @@ const ar: Dictionary = {
   supportPortalCategoryFeatureRequest: "طلب ميزة",
   supportPortalCategoryData: "بيانات وتصدير",
   supportPortalCategoryOther: "أخرى",
+
+  // PHASE-060 (W-186): بوابة العملاء.
+  customerPortalTitle: "بوابة العملاء",
+  customerPortalIntro: "سجّل الدخول برمز الدعوة الذي أصدره لك فريق الحسابات لترى كشف حسابك وفواتيرك وروابط الدفع وترفع اعتراضًا.",
+  customerPortalCredentialLabel: "رمز الدعوة",
+  customerPortalLoginAction: "دخول",
+  customerPortalLoginBusy: "جارٍ التحقق...",
+  customerPortalLogout: "خروج",
+  customerPortalSessionExpired: "انتهت جلسة البوابة — سجّل الدخول من جديد.",
+  customerPortalTabStatement: "كشف الحساب",
+  customerPortalTabInvoices: "الفواتير",
+  customerPortalTabPaymentLinks: "روابط الدفع",
+  customerPortalTabDispute: "اعتراض",
+  customerPortalStatementAsOf: "حتى تاريخ",
+  customerPortalStatementClosing: "الرصيد الختامي",
+  customerPortalStatementEmpty: "لا حركات على حسابك حتى هذا التاريخ.",
+  customerPortalAgingNotDue: "غير مستحق",
+  customerPortalAging1_30: "١–٣٠ يومًا",
+  customerPortalAging31_60: "٣١–٦٠ يومًا",
+  customerPortalAging61_90: "٦١–٩٠ يومًا",
+  customerPortalAging90Plus: "أكثر من ٩٠ يومًا",
+  customerPortalColDate: "التاريخ",
+  customerPortalColDoc: "المرجع",
+  customerPortalColDebit: "مدين",
+  customerPortalColCredit: "دائن",
+  customerPortalColBalance: "الرصيد",
+  customerPortalInvoicesEmpty: "لا فواتير.",
+  customerPortalInvoiceNo: "رقم الفاتورة",
+  customerPortalInvoiceDate: "تاريخ الفاتورة",
+  customerPortalInvoiceDue: "الاستحقاق",
+  customerPortalInvoiceStatus: "الحالة",
+  customerPortalInvoiceTotal: "الإجمالي",
+  customerPortalInvoiceLinesTitle: "بنود الفاتورة",
+  customerPortalInvoiceQty: "الكمية",
+  customerPortalInvoiceUnitPrice: "سعر الوحدة",
+  customerPortalInvoiceNet: "الصافي",
+  customerPortalInvoiceBack: "عودة إلى الفواتير",
+  customerPortalLinksEmpty: "لا روابط دفع حالية.",
+  customerPortalLinkNo: "الرابط",
+  customerPortalLinkAmount: "المبلغ",
+  customerPortalLinkExpires: "ينتهي",
+  customerPortalLinkOpen: "فتح صفحة الدفع",
+  customerPortalDisputeIntro: "ارفع اعتراضك على فاتورة وسيتابع فريق الحسابات التذكرة في خط الدعم نفسه.",
+  customerPortalDisputeInvoice: "الفاتورة المعترض عليها (اختياري)",
+  customerPortalDisputeInvoiceNone: "— بدون فاتورة محددة —",
+  customerPortalDisputeMessage: "تفاصيل الاعتراض",
+  customerPortalDisputeSubmit: "إرسال الاعتراض",
+  customerPortalDisputeHoneypot: "موقع الشركة",
+  customerPortalDisputeSubmittedTitle: "استلمنا اعتراضك",
+  customerPortalDisputeTicketNo: "رقم التذكرة",
+  customerPortalDisputeThreadNote: "رابط المتابعة يُعرض مرة واحدة فقط — احفظه الآن أو استخدم رقم التذكرة مع فريق الدعم.",
+  customerPortalDisputeThreadOpen: "فتح رابط المتابعة",
   kbPublicTitle: "قاعدة المعرفة",
   kbPublicIntro: "مقالات ثنائية اللغة عن تشغيل المنصة — المنشور فقط يظهر هنا.",
   kbPublicEmpty: "لا مقالات منشورة بعد",
@@ -31701,6 +31806,58 @@ const en: Dictionary = {
   supportPortalCategoryFeatureRequest: "Feature request",
   supportPortalCategoryData: "Data & export",
   supportPortalCategoryOther: "Other",
+
+  // PHASE-060 (W-186): the customer portal.
+  customerPortalTitle: "Customer portal",
+  customerPortalIntro: "Sign in with the invitation code issued by your account team to view your statement, invoices, and payment links — and to raise a dispute.",
+  customerPortalCredentialLabel: "Invitation code",
+  customerPortalLoginAction: "Sign in",
+  customerPortalLoginBusy: "Verifying...",
+  customerPortalLogout: "Sign out",
+  customerPortalSessionExpired: "Your portal session has ended — please sign in again.",
+  customerPortalTabStatement: "Statement",
+  customerPortalTabInvoices: "Invoices",
+  customerPortalTabPaymentLinks: "Payment links",
+  customerPortalTabDispute: "Dispute",
+  customerPortalStatementAsOf: "As of",
+  customerPortalStatementClosing: "Closing balance",
+  customerPortalStatementEmpty: "No activity on your account as of this date.",
+  customerPortalAgingNotDue: "Not due",
+  customerPortalAging1_30: "1–30 days",
+  customerPortalAging31_60: "31–60 days",
+  customerPortalAging61_90: "61–90 days",
+  customerPortalAging90Plus: "90+ days",
+  customerPortalColDate: "Date",
+  customerPortalColDoc: "Reference",
+  customerPortalColDebit: "Debit",
+  customerPortalColCredit: "Credit",
+  customerPortalColBalance: "Balance",
+  customerPortalInvoicesEmpty: "No invoices.",
+  customerPortalInvoiceNo: "Invoice no.",
+  customerPortalInvoiceDate: "Invoice date",
+  customerPortalInvoiceDue: "Due",
+  customerPortalInvoiceStatus: "Status",
+  customerPortalInvoiceTotal: "Total",
+  customerPortalInvoiceLinesTitle: "Invoice lines",
+  customerPortalInvoiceQty: "Qty",
+  customerPortalInvoiceUnitPrice: "Unit price",
+  customerPortalInvoiceNet: "Net",
+  customerPortalInvoiceBack: "Back to invoices",
+  customerPortalLinksEmpty: "No current payment links.",
+  customerPortalLinkNo: "Link",
+  customerPortalLinkAmount: "Amount",
+  customerPortalLinkExpires: "Expires",
+  customerPortalLinkOpen: "Open the payment page",
+  customerPortalDisputeIntro: "Raise an invoice dispute and the account team follows it on the same support pipeline.",
+  customerPortalDisputeInvoice: "Disputed invoice (optional)",
+  customerPortalDisputeInvoiceNone: "— no specific invoice —",
+  customerPortalDisputeMessage: "Dispute details",
+  customerPortalDisputeSubmit: "Send the dispute",
+  customerPortalDisputeHoneypot: "Company website",
+  customerPortalDisputeSubmittedTitle: "We received your dispute",
+  customerPortalDisputeTicketNo: "Ticket no.",
+  customerPortalDisputeThreadNote: "The follow-up link is shown only once — save it now, or reference your ticket number with the support team.",
+  customerPortalDisputeThreadOpen: "Open the follow-up link",
   kbPublicTitle: "Knowledge base",
   kbPublicIntro: "Bilingual articles on operating the platform — only published articles appear here.",
   kbPublicEmpty: "No published articles yet",

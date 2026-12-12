@@ -5919,6 +5919,40 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/sales/forecasts/:id",
     permission: "sales.forecasts",
   },
+  // PHASE-060 (W-186 — T-13, dated 2026-12-12): the customer-portal
+  // ADMIN console binds the 0206-seeded portal.customer_accounts key
+  // (keys-seed-first honored: the seed landed at W-174, the routes bind
+  // it in this service wave). ROUTE_PERMISSIONS 1,684 → 1,689 (the FIVE
+  // register rows: list/invite/status/locale/rotate); the portal's own
+  // SESSION routes (statement/invoices/payment-links/disputes) ride
+  // their OWN Bearer plane through the 0211 per-request re-read — the
+  // SCIM class, NEVER the session registry, NEVER PUBLIC_ROUTES (the
+  // ONE public login row lands in PUBLIC_ROUTES below, 30 → 31).
+  {
+    method: "GET",
+    path: "/api/v1/sales/portal-accounts",
+    permission: "portal.customer_accounts",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/sales/portal-accounts",
+    permission: "portal.customer_accounts",
+  },
+  {
+    method: "PATCH",
+    path: "/api/v1/sales/portal-accounts/:id/status",
+    permission: "portal.customer_accounts",
+  },
+  {
+    method: "PATCH",
+    path: "/api/v1/sales/portal-accounts/:id/locale",
+    permission: "portal.customer_accounts",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/sales/portal-accounts/:id/rotate",
+    permission: "portal.customer_accounts",
+  },
   {
     method: "GET",
     path: "/api/v1/crm/tasks",
@@ -9566,6 +9600,17 @@ export const PUBLIC_ROUTES: readonly { method: string; path: string }[] = [
   { method: "GET", path: "/api/v1/public/support/kb" },
   { method: "GET", path: "/api/v1/public/support/kb/:slug" },
   { method: "POST", path: "/api/v1/public/support/kb/:slug/helpful" },
+  // PHASE-060 (W-186 — T-13, dated 2026-12-12): THE CUSTOMER PORTAL'S ONE
+  // PUBLIC SURFACE — POST /api/v1/portal/login (the contact-scoped login;
+  // the 0188/0198 public-resolution precedent: the presented
+  // "{salt}.{secret}" credential resolves through the 0211 SECURITY
+  // DEFINER probe — the hashed-token lookup, the 0058 agency-callback
+  // class; per-IP rate-limited through the login limiter's own Map
+  // pattern). The session routes NEVER join here — they resolve their
+  // OWN Bearer plane (the SCIM class: portal token ≠ staff session, ≠
+  // device JWT — its own HMAC domain; the staff route table is
+  // unreachable from the portal plane). PUBLIC_ROUTES 30 → 31.
+  { method: "POST", path: "/api/v1/portal/login" },
 ];
 
 /** Routes whose POSTs require an Idempotency-Key header (IDEMPOTENCY §1). */

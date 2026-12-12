@@ -783,7 +783,17 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // the 0207 precedent) + the sales.drop_ship permission key (the 0206
     // grants-block shape, keys-seed-first; the drift 453 -> 454). The
     // catalog 465 UNCHANGED; the chain 209 -> 210.
-    expect(files.at(-1)?.tag).toBe("0210_drop_ship_plane");
+    // PHASE-060 (W-186 — T-13, dated 2026-12-12): 0211 the customer-portal
+    // plane (D-14 + D-01 — the 0205 §1 account register's OWN service
+    // wave): the login's pre-GUC probe erp.portal_resolve_account (the
+    // 0058 agency-callback class) + the session-resolution re-read
+    // erp.portal_resolve_session_account (the suspended-account
+    // revocation floor) + the typed INVOICE_DISPUTE dispute category
+    // (the 0193 support_tickets CHECK widened additively — the 059
+    // pipeline's own plane). NO new tables (the catalog 465 UNCHANGED);
+    // the drift 454 UNCHANGED (the portal keys landed at 0206). The
+    // chain 210 -> 211.
+    expect(files.at(-1)?.tag).toBe("0211_portal_plane");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {

@@ -444,6 +444,28 @@ import {
   TimeEntryNotFoundError,
   TimeEntryStateError,
   TimesheetEmptyError,
+  // PHASE-060 (W-186 — the same-session repair, disclosed): the pipeline
+  // (W-175) + campaigns (W-177) + forecasting (W-185) families shipped
+  // their routes without this registry's rows — the NOT_FOUNDs fell to the
+  // 422 default (the W-47 drift class, self-caught at the portal wave's
+  // gates pass; the A7 parity itself was never broken — the identical
+  // shape held for unknown-vs-foreign; the STATUS was the defect).
+  CampaignInputInvalidError,
+  CampaignMemberError,
+  CampaignNotFoundError,
+  // Aliased: the treasury forecast family (PHASE-012) already owns the
+  // ForecastInputInvalidError name at this file's treasury import — the
+  // CRM forecasting family (W-185) aliases apart.
+  ForecastInputInvalidError as CrmForecastInputInvalidError,
+  ForecastPeriodAlreadySnapshottedError,
+  ForecastSnapshotNotFoundError,
+  OpportunityClosedError,
+  OpportunityInputInvalidError,
+  OpportunityNotFoundError,
+  OpportunityStageMoveError,
+  PipelineStageInputInvalidError,
+  PipelineStageLawError,
+  PipelineStageNotFoundError,
 } from "../../modules/crm/domain/crm-errors";
 import {
   BarcodeNotFoundError,
@@ -724,6 +746,48 @@ import {
 // rejection — 401-shaped like every credential error (ERROR_MODEL §2).
 import { AgencyTokenInvalidError } from "../../modules/sales/domain/sales-errors";
 import { SalesOrderNotFoundError } from "../../modules/sales/domain/sales-errors";
+// PHASE-060 (W-186 — the same-session repair, disclosed): the targets
+// (W-178) + rebates (W-179) + agreements (W-180) + rules (W-181) +
+// channels (W-182) + drop-ship (W-184) families shipped their routes
+// without this registry's rows — the NOT_FOUNDs fell to the 422 default
+// (the W-47 drift class, self-caught at the portal wave's gates pass);
+// plus the W-186 portal family's own rows (the customer portal — the
+// 401 credential plane, the 404 register, the 409 ladder, the 422
+// validation floors).
+import {
+  DropShipInvalidError,
+  DropShipNotFoundError,
+  DropShipStateError,
+  PriceAgreementInvalidError,
+  PriceAgreementNotFoundError,
+  PriceAgreementStateError,
+  PriceRuleInvalidError,
+  PriceRuleNotFoundError,
+  PriceRuleStateError,
+  RebateAccrualNotFoundError,
+  RebateAccrualStateError,
+  RebateAgreementInvalidError,
+  RebateAgreementNotFoundError,
+  RebateAgreementStateError,
+  RebateSettlementInvalidError,
+  SalesChannelInvalidError,
+  SalesChannelNotFoundError,
+  SalesChannelStateError,
+  SalesTargetInvalidError,
+  SalesTargetNotFoundError,
+  TerritoryAssignmentError,
+  TerritoryAssignmentOverlapError,
+  TerritoryInputInvalidError,
+  TerritoryNotFoundError,
+} from "../../modules/sales/domain/sales-errors";
+import {
+  PortalAccountInvalidError,
+  PortalAccountNotFoundError,
+  PortalAccountStateError,
+  PortalDisputeInvalidError,
+  PortalLoginInvalidError,
+  PortalSessionInvalidError,
+} from "../../modules/sales/domain/portal-errors";
 // PHASE-056 (W-100 — T-05, D-09): the payment-link lifecycle's typed
 // family — the not-founds (404; A7 parity: an unknown token, a malformed
 // token, and a foreign tenant's token render identically, never an
@@ -2462,6 +2526,95 @@ function domainStatus(error: DomainError): number {
     error instanceof ObligationFamilyInvalidError ||
     error instanceof ObligationDueRuleInvalidError ||
     error instanceof ObligationPenaltyInvalidError
+  ) {
+    return HttpStatus.UNPROCESSABLE_ENTITY;
+  }
+  // PHASE-060 (W-186 — THE SAME-SESSION REPAIR, disclosed in this wave's
+  // commit message): the targets (W-178) + rebates (W-179) + agreements
+  // (W-180) + rules (W-181) + channels (W-182) + drop-ship (W-184) +
+  // pipeline (W-175) + campaigns (W-177) + forecasting (W-185) families
+  // shipped their routes WITHOUT this registry's rows — every typed
+  // refusal fell through to the 422 default (the PHASE-045 T-03 drift
+  // class, the W-47 lesson's own shape). Self-caught at the portal
+  // wave's gates pass; the A7 parity itself was never broken (the
+  // identical shape held for unknown-vs-foreign on every family) — the
+  // STATUS was the defect. Registered here in the SAME increment as the
+  // portal family's own rows, per the W-47 law: never the 422
+  // fall-through drift for a shipping module's first routes.
+  //
+  // The 404s (A7 parity): the register lookups.
+  if (
+    error instanceof TerritoryNotFoundError ||
+    error instanceof SalesTargetNotFoundError ||
+    error instanceof RebateAgreementNotFoundError ||
+    error instanceof RebateAccrualNotFoundError ||
+    error instanceof PriceAgreementNotFoundError ||
+    error instanceof PriceRuleNotFoundError ||
+    error instanceof SalesChannelNotFoundError ||
+    error instanceof DropShipNotFoundError ||
+    error instanceof PipelineStageNotFoundError ||
+    error instanceof OpportunityNotFoundError ||
+    error instanceof CampaignNotFoundError ||
+    error instanceof ForecastSnapshotNotFoundError
+  ) {
+    return HttpStatus.NOT_FOUND;
+  }
+  // The 409s (the ladder + overlap + one-row-per-period laws): the
+  // state-conflict family.
+  if (
+    error instanceof TerritoryAssignmentOverlapError ||
+    error instanceof RebateAgreementStateError ||
+    error instanceof RebateAccrualStateError ||
+    error instanceof PriceAgreementStateError ||
+    error instanceof PriceRuleStateError ||
+    error instanceof SalesChannelStateError ||
+    error instanceof DropShipStateError ||
+    error instanceof PipelineStageLawError ||
+    error instanceof OpportunityClosedError ||
+    error instanceof OpportunityStageMoveError ||
+    error instanceof CampaignMemberError ||
+    error instanceof ForecastPeriodAlreadySnapshottedError
+  ) {
+    return HttpStatus.CONFLICT;
+  }
+  // The 422s (the validation floors — explicit per the W-47 law, never
+  // the silent fall-through for a shipping family).
+  if (
+    error instanceof TerritoryInputInvalidError ||
+    error instanceof TerritoryAssignmentError ||
+    error instanceof SalesTargetInvalidError ||
+    error instanceof RebateAgreementInvalidError ||
+    error instanceof RebateSettlementInvalidError ||
+    error instanceof PriceAgreementInvalidError ||
+    error instanceof PriceRuleInvalidError ||
+    error instanceof SalesChannelInvalidError ||
+    error instanceof DropShipInvalidError ||
+    error instanceof PipelineStageInputInvalidError ||
+    error instanceof OpportunityInputInvalidError ||
+    error instanceof CampaignInputInvalidError ||
+    error instanceof CrmForecastInputInvalidError
+  ) {
+    return HttpStatus.UNPROCESSABLE_ENTITY;
+  }
+  // PHASE-060 (W-186 — T-13, D-14): the customer portal's typed
+  // statuses — the credential plane (401: the login + the session render
+  // the SHAPE-UNIFORM refusal — unknown, malformed, suspended, tampered
+  // and expired all identical, no oracle; the SCIM bearer class), the
+  // register plane (404: A7 parity), the status ladder (409), and the
+  // validation floors (422 — the honeypot trip rides the dispute's own
+  // 422, the per-account limiter throws the identity plane's own 429).
+  if (error instanceof PortalLoginInvalidError || error instanceof PortalSessionInvalidError) {
+    return HttpStatus.UNAUTHORIZED;
+  }
+  if (error instanceof PortalAccountNotFoundError) {
+    return HttpStatus.NOT_FOUND;
+  }
+  if (error instanceof PortalAccountStateError) {
+    return HttpStatus.CONFLICT;
+  }
+  if (
+    error instanceof PortalAccountInvalidError ||
+    error instanceof PortalDisputeInvalidError
   ) {
     return HttpStatus.UNPROCESSABLE_ENTITY;
   }

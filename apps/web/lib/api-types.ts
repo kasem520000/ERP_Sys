@@ -14,6 +14,15 @@ import type { IndustryTemplateManifest } from "@erp/contracts";
 
 export const SESSION_COOKIE = "erp_session";
 export const CSRF_COOKIE = "erp_csrf";
+/**
+ * PHASE-060 (W-186 — T-13, D-14): the customer portal's OWN cookie plane —
+ * a DIFFERENT name from the staff `erp_session` by construction (the
+ * isolation law: the generic BFF never forwards the portal cookie as
+ * X-Session-Token, so a portal login NEVER mints a staff session); the
+ * dedicated portal BFF pair carries it as the Bearer session upstream.
+ */
+export const PORTAL_SESSION_COOKIE = "erp_portal_session";
+export const PORTAL_CSRF_COOKIE = "erp_portal_csrf";
 
 /** Methods that must not be CSRF-checked nor carry Idempotency-Key. */
 export const SAFE_METHODS: ReadonlySet<string> = new Set(["GET", "HEAD", "OPTIONS"]);

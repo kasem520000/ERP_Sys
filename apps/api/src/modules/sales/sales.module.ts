@@ -33,6 +33,12 @@ import { PriceAgreementService } from "./application/price-agreement-service";
 import { PriceRuleService } from "./application/price-rule-service";
 import { SalesChannelsService } from "./application/sales-channels-service";
 import { DropShipService } from "./application/drop-ship-service";
+// PHASE-060 (W-186 — T-13, D-14): the customer-portal service + the 059
+// support pipeline's own dispute arm (the platform_ops module NEVER
+// imports sales — no cycle; SupportService is the exported consumer
+// surface the dispute rides, never a second ticket plane).
+import { PortalService } from "./application/portal-service";
+import { PlatformOpsModule } from "../platform_ops/platform_ops.module";
 import { SalesController, PartnerCreditCheckController } from "./presentation/sales.controller";
 import { JobCardsController } from "./presentation/job-cards.controller";
 import { CommerceController } from "./presentation/commerce.controller";
@@ -46,6 +52,8 @@ import { PriceAgreementsController } from "./presentation/price-agreements.contr
 import { PriceRulesController } from "./presentation/price-rules.controller";
 import { SalesChannelsController } from "./presentation/sales-channels.controller";
 import { DropShipController } from "./presentation/drop-ship.controller";
+import { PortalAccountsController } from "./presentation/portal-accounts.controller";
+import { CustomerPortalController } from "./presentation/customer-portal.controller";
 import { registerWarrantyExpiryJob } from "./infrastructure/warranty-expiry.job";
 import { registerDunningSweepJob } from "./infrastructure/dunning-sweep.job";
 import { registerRebateAccrualCloseJob } from "./infrastructure/rebate-accrual.job";
@@ -93,6 +101,12 @@ import { getBoss } from "../../infra/jobs/boss";
     // + the audit, verbatim); the chain reads the PO/PO-line rows back
     // through the service's own find/findWithLines.
     PurchasingModule,
+    // PHASE-060 (W-186 — T-13, D-14): the 059 platform-operations plane —
+    // the dispute arm routes onto the EXISTING support ticket pipeline
+    // (SupportService.submitPortalDispute — the typed INVOICE_DISPUTE
+    // category); platform_ops imports neither sales nor its dependants,
+    // so no cycle.
+    PlatformOpsModule,
   ],
   controllers: [
     SalesController,
@@ -129,6 +143,14 @@ import { getBoss } from "../../infra/jobs/boss";
     // 0210-seeded sales.drop_ship key; the crm.depth gate) — the FIVE
     // routes: list/create/get/ship-confirm/bind-billing.
     DropShipController,
+    // PHASE-060 (W-186 — T-13): the customer-portal plane — the ADMIN
+    // console (the 0206-seeded portal.customer_accounts key; the
+    // sales.customer_portal gate; the FIVE register rows) + the
+    // contact-scoped portal itself (the ONE public login + the
+    // portal-session views on their OWN Bearer plane — the SCIM class,
+    // never the session registry).
+    PortalAccountsController,
+    CustomerPortalController,
   ],
   providers: [
     QuotationService,
@@ -186,6 +208,13 @@ import { getBoss } from "../../infra/jobs/boss";
     // through the standing PostingService seam), and the customer
     // billing bind.
     DropShipService,
+    // PHASE-060 (W-186 — T-13): the customer-portal service — the
+    // contact-scoped login plane (the 0211 definer probes + the 12h
+    // HMAC session), the statement/invoice/payment-link views (the
+    // EXISTING AR/sales/056 reads, partner-scoped by construction), and
+    // the dispute arm (the per-account budget + the honeypot + the typed
+    // routing onto the 059 support pipeline).
+    PortalService,
   ],
   exports: [
     QuotationService,

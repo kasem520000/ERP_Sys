@@ -346,6 +346,10 @@ export async function insertTicketWithOpeningMessage(input: {
   submittedIp: string | null;
   requesterTokenHash: string;
   openingBody: string;
+  /** PHASE-060 (W-186 — T-13): the customer-portal dispute's tenant stamp
+   * (the staff console's filter axis) — absent on the 059 anonymous path
+   * (the standing rows keep their platform-level tenant_id NULL verbatim). */
+  tenantId?: string | null;
 }): Promise<string> {
   const ticketId = generateUuidV7();
   const messageId = generateUuidV7();
@@ -354,11 +358,13 @@ export async function insertTicketWithOpeningMessage(input: {
       INSERT INTO support_tickets
         (id, ticket_no, requester_email, requester_name, category, priority,
          status, subject, submitted_ip, challenge_verdict, locale,
-         requester_token_hash, last_reply_at)
+         requester_token_hash, tenant_id, last_reply_at)
       VALUES (${ticketId}::uuid, ${input.ticketNo}, ${input.requesterEmail},
               ${input.requesterName}, ${input.category}, 'NORMAL', 'NEW',
               ${input.subject}, ${input.submittedIp}, 'PASSED', ${input.locale},
-              ${input.requesterTokenHash}, now())
+              ${input.requesterTokenHash},
+              ${input.tenantId === undefined || input.tenantId === null ? null : sql`${input.tenantId}::uuid`},
+              now())
     `);
     await tx.execute(sql`
       INSERT INTO support_ticket_messages
