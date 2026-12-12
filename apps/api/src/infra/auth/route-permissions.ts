@@ -5593,6 +5593,88 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/crm/campaigns/:id/roi",
     permission: "crm.campaigns",
   },
+  // PHASE-060 (W-178 — T-05, dated 2026-12-12): the sales targets +
+  // territories family binds the 0206-seeded sales.targets +
+  // sales.territories keys (keys-seed-first honored: the seed landed at
+  // W-174). ROUTE_PERMISSIONS 1,627 → 1,642 (the FIFTEEN routes: the
+  // territories' list/create/resolve/get/patch/delete + the
+  // assignments' list/add/remove + the targets' list/create/
+  // vs-actual/get/update/delete).
+  {
+    method: "GET",
+    path: "/api/v1/sales/territories",
+    permission: "sales.territories",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/sales/territories",
+    permission: "sales.territories",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/sales/territories/resolve-partner",
+    permission: "sales.territories",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/sales/territories/:id",
+    permission: "sales.territories",
+  },
+  {
+    method: "PATCH",
+    path: "/api/v1/sales/territories/:id",
+    permission: "sales.territories",
+  },
+  {
+    method: "DELETE",
+    path: "/api/v1/sales/territories/:id",
+    permission: "sales.territories",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/sales/territories/:id/assignments",
+    permission: "sales.territories",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/sales/territories/:id/assignments",
+    permission: "sales.territories",
+  },
+  {
+    method: "DELETE",
+    path: "/api/v1/sales/territories/:id/assignments/:assignmentId",
+    permission: "sales.territories",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/sales/targets",
+    permission: "sales.targets",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/sales/targets",
+    permission: "sales.targets",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/sales/targets/vs-actual",
+    permission: "sales.targets",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/sales/targets/:id",
+    permission: "sales.targets",
+  },
+  {
+    method: "PUT",
+    path: "/api/v1/sales/targets/:id",
+    permission: "sales.targets",
+  },
+  {
+    method: "DELETE",
+    path: "/api/v1/sales/targets/:id",
+    permission: "sales.targets",
+  },
   {
     method: "GET",
     path: "/api/v1/crm/tasks",

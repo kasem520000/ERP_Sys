@@ -3768,6 +3768,62 @@ export interface Dictionary {
   crmCampaignRemove: string;
   crmCampaignCreatedNotice: string;
   crmCampaignUpdatedNotice: string;
+  // -- PHASE-060 (W-178 — T-05): the targets + territories consoles ------
+  salesTargetTitle: string;
+  salesTargetYearLabel: string;
+  salesTargetMonthLabel: string;
+  salesTargetAnnual: string;
+  salesTargetMonthShort: string;
+  salesTargetApply: string;
+  salesTargetCreate: string;
+  salesTargetCreateTitle: string;
+  salesTargetCreateSubmit: string;
+  salesTargetKindLabel: string;
+  salesTargetKindRep: string;
+  salesTargetKindTeam: string;
+  salesTargetKindTerritory: string;
+  salesTargetTargetLabel: string;
+  salesTargetPeriodLabel: string;
+  salesTargetAmountLabel: string;
+  salesTargetActualLabel: string;
+  salesTargetAchievementLabel: string;
+  salesTargetEmpty: string;
+  salesTargetNaRep: string;
+  salesTargetNaTeam: string;
+  salesTargetHint: string;
+  salesTargetRepUserLabel: string;
+  salesTargetTeamLabel: string;
+  salesTargetTerritoryLabel: string;
+  salesTargetCreatedNotice: string;
+  salesTerritoryTitle: string;
+  salesTerritoryCreate: string;
+  salesTerritoryCreateTitle: string;
+  salesTerritoryCreateSubmit: string;
+  salesTerritoryCodeLabel: string;
+  salesTerritoryNameLabel: string;
+  salesTerritoryNameArLabel: string;
+  salesTerritoryParentLabel: string;
+  salesTerritoryNoParent: string;
+  salesTerritoryEmpty: string;
+  salesTerritoryActive: string;
+  salesTerritoryInactive: string;
+  salesTerritoryNoneSelected: string;
+  salesTerritoryAssignmentsTitle: string;
+  salesTerritoryAssign: string;
+  salesTerritoryAssignTitle: string;
+  salesTerritoryAssignSubmit: string;
+  salesTerritoryDisabledHint: string;
+  salesTerritoryNoAssignments: string;
+  salesTerritoryLaneLabel: string;
+  salesTerritoryLanePartner: string;
+  salesTerritoryLaneRep: string;
+  salesTerritoryFromLabel: string;
+  salesTerritoryToLabel: string;
+  salesTerritoryUnassign: string;
+  salesTerritoryUnassignedNotice: string;
+  salesTerritoryAssignedNotice: string;
+  salesTerritoryCreatedNotice: string;
+  salesTerritoryOverlapHint: string;
 
   // GL project filter (the T44 projectId query param)
   accountingGlProjectFilter: string;
@@ -14279,6 +14335,62 @@ const ar: Dictionary = {
   crmCampaignRemove: "إزالة",
   crmCampaignCreatedNotice: "تم إنشاء الحملة",
   crmCampaignUpdatedNotice: "تم تحديث الحملة",
+  // -- PHASE-060 (W-178 — T-05): the targets + territories consoles ------
+  salesTargetTitle: "أهداف المبيعات",
+  salesTargetYearLabel: "السنة",
+  salesTargetMonthLabel: "الشهر",
+  salesTargetAnnual: "سنوي",
+  salesTargetMonthShort: "ش",
+  salesTargetApply: "تطبيق",
+  salesTargetCreate: "هدف جديد",
+  salesTargetCreateTitle: "إنشاء هدف مبيعات",
+  salesTargetCreateSubmit: "إنشاء",
+  salesTargetKindLabel: "نوع الهدف",
+  salesTargetKindRep: "مندوب",
+  salesTargetKindTeam: "فريق",
+  salesTargetKindTerritory: "منطقة",
+  salesTargetTargetLabel: "الهدف",
+  salesTargetPeriodLabel: "الفترة",
+  salesTargetAmountLabel: "المبلغ",
+  salesTargetActualLabel: "الفعلي",
+  salesTargetAchievementLabel: "الإنجاز",
+  salesTargetEmpty: "لا توجد أهداف في هذه الفترة",
+  salesTargetNaRep: "لا يوجد مندوب مرتبط",
+  salesTargetNaTeam: "غير متاح للفرق",
+  salesTargetHint: "الفعلي يُقرأ من فواتير المبيعات المنشورة خلال الفترة عبر مجموعات البيانات المحكومة — محور الفريق غير متاح (لا يوجد سجل فرق)، والمندوب بلا سجل مرتبط يظهر بلا قيمة",
+  salesTargetRepUserLabel: "المستخدم المندوب",
+  salesTargetTeamLabel: "اسم الفريق",
+  salesTargetTerritoryLabel: "المنطقة",
+  salesTargetCreatedNotice: "تم إنشاء الهدف",
+  salesTerritoryTitle: "مناطق البيع",
+  salesTerritoryCreate: "منطقة جديدة",
+  salesTerritoryCreateTitle: "إنشاء منطقة",
+  salesTerritoryCreateSubmit: "إنشاء",
+  salesTerritoryCodeLabel: "الرمز",
+  salesTerritoryNameLabel: "الاسم",
+  salesTerritoryNameArLabel: "الاسم بالعربية",
+  salesTerritoryParentLabel: "المنطقة الأم",
+  salesTerritoryNoParent: "بدون منطقة أم",
+  salesTerritoryEmpty: "لا توجد مناطق بعد",
+  salesTerritoryActive: "نشطة",
+  salesTerritoryInactive: "معطّلة",
+  salesTerritoryNoneSelected: "اختر منطقة لعرض نوافذ الإسناد",
+  salesTerritoryAssignmentsTitle: "نوافذ الإسناد",
+  salesTerritoryAssign: "إسناد",
+  salesTerritoryAssignTitle: "إسناد إلى المنطقة",
+  salesTerritoryAssignSubmit: "إسناد",
+  salesTerritoryDisabledHint: "المنطقة معطّلة — نوافذ الإسناد التاريخية تبقى للعرض فقط",
+  salesTerritoryNoAssignments: "لا توجد إسنادات بعد",
+  salesTerritoryLaneLabel: "نوع الإسناد",
+  salesTerritoryLanePartner: "عميل",
+  salesTerritoryLaneRep: "مندوب",
+  salesTerritoryFromLabel: "من تاريخ (YYYY-MM-DD)",
+  salesTerritoryToLabel: "إلى تاريخ (YYYY-MM-DD — فارغ يعني مفتوح)",
+  salesTerritoryUnassign: "إلغاء الإسناد",
+  salesTerritoryUnassignedNotice: "تم إلغاء الإسناد",
+  salesTerritoryAssignedNotice: "تم الإسناد",
+  salesTerritoryCreatedNotice: "تم إنشاء المنطقة",
+  salesTerritoryOverlapHint: "لا يجوز تداخل نوافذ الإسناد لنفس العميل أو المندوب على المنطقة — استخدم نافذة منفصلة أو أغلق النافذة الحالية أولاً",
 
   // GL project filter (the T44 projectId query param)
   accountingGlProjectFilter: "مشروع",
@@ -24724,6 +24836,62 @@ const en: Dictionary = {
   crmCampaignRemove: "Remove",
   crmCampaignCreatedNotice: "Campaign created",
   crmCampaignUpdatedNotice: "Campaign updated",
+  // -- PHASE-060 (W-178 — T-05): the targets + territories consoles ------
+  salesTargetTitle: "Sales targets",
+  salesTargetYearLabel: "Year",
+  salesTargetMonthLabel: "Month",
+  salesTargetAnnual: "Annual",
+  salesTargetMonthShort: "M",
+  salesTargetApply: "Apply",
+  salesTargetCreate: "New target",
+  salesTargetCreateTitle: "Create sales target",
+  salesTargetCreateSubmit: "Create",
+  salesTargetKindLabel: "Target kind",
+  salesTargetKindRep: "Rep",
+  salesTargetKindTeam: "Team",
+  salesTargetKindTerritory: "Territory",
+  salesTargetTargetLabel: "Target",
+  salesTargetPeriodLabel: "Period",
+  salesTargetAmountLabel: "Amount",
+  salesTargetActualLabel: "Actual",
+  salesTargetAchievementLabel: "Achievement",
+  salesTargetEmpty: "No targets in this period",
+  salesTargetNaRep: "No linked rep row",
+  salesTargetNaTeam: "N/A for teams",
+  salesTargetHint: "The actual reads the period's POSTED invoices through the governed dataset — the team axis is N/A (no team register in the base) and a user without a linked rep row renders no actual",
+  salesTargetRepUserLabel: "Rep user",
+  salesTargetTeamLabel: "Team label",
+  salesTargetTerritoryLabel: "Territory",
+  salesTargetCreatedNotice: "Target created",
+  salesTerritoryTitle: "Sales territories",
+  salesTerritoryCreate: "New territory",
+  salesTerritoryCreateTitle: "Create territory",
+  salesTerritoryCreateSubmit: "Create",
+  salesTerritoryCodeLabel: "Code",
+  salesTerritoryNameLabel: "Name",
+  salesTerritoryNameArLabel: "Arabic name",
+  salesTerritoryParentLabel: "Parent territory",
+  salesTerritoryNoParent: "No parent",
+  salesTerritoryEmpty: "No territories yet",
+  salesTerritoryActive: "Active",
+  salesTerritoryInactive: "Disabled",
+  salesTerritoryNoneSelected: "Select a territory to view its assignment windows",
+  salesTerritoryAssignmentsTitle: "Assignment windows",
+  salesTerritoryAssign: "Assign",
+  salesTerritoryAssignTitle: "Assign to territory",
+  salesTerritoryAssignSubmit: "Assign",
+  salesTerritoryDisabledHint: "This territory is disabled — the historical assignment windows stay read-only",
+  salesTerritoryNoAssignments: "No assignments yet",
+  salesTerritoryLaneLabel: "Assignment lane",
+  salesTerritoryLanePartner: "Customer",
+  salesTerritoryLaneRep: "Rep",
+  salesTerritoryFromLabel: "Valid from (YYYY-MM-DD)",
+  salesTerritoryToLabel: "Valid to (YYYY-MM-DD — empty means open)",
+  salesTerritoryUnassign: "Unassign",
+  salesTerritoryUnassignedNotice: "Assignment removed",
+  salesTerritoryAssignedNotice: "Assigned",
+  salesTerritoryCreatedNotice: "Territory created",
+  salesTerritoryOverlapHint: "A partner's or rep's windows must not overlap on the same territory — use a disjoint window or close the current one first",
 
   // GL project filter (the T44 projectId query param)
   accountingGlProjectFilter: "Project",

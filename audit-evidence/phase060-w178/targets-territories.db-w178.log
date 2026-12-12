@@ -1,0 +1,93 @@
+
+> @erp/api@0.1.0 test:db /home/z/my-project/ERP_Sys/apps/api
+> vitest run --config vitest.db.config.ts src/__db__/sales/targets-territories.db.spec.ts
+
+
+ RUN  v3.2.7 /home/z/my-project/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... 
+ok
+
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/my-project/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-12 00:59:00.467 UTC [23786] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-12 00:59:00.467 UTC [23786] LOG:  listening on IPv6 address "::1", port 38073
+2026-12-12 00:59:00.467 UTC [23786] LOG:  listening on IPv4 address "127.0.0.1", port 38073
+
+2026-12-12 00:59:00.468 UTC [23786] LOG:  listening on Unix socket "/tmp/.s.PGSQL.38073"
+
+2026-12-12 00:59:00.469 UTC [23789] LOG:  database system was shut down at 2026-12-12 00:59:00 UTC
+
+2026-12-12 00:59:00.470 UTC [23786] LOG:  database system is ready to accept connections
+
+2026-12-12 00:59:07.057 UTC [23866] ERROR:  duplicate key value violates unique constraint "uq_sales_targets_axis_period"
+2026-12-12 00:59:07.057 UTC [23866] STATEMENT:  
+	    INSERT INTO sales_targets (id, tenant_id, created_by, target_kind, target_user_id,
+	                               target_territory_id, team_label, period_year, period_month,
+	                               amount, currency_code, note, note_ar)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3,
+	            $4, $5, $6,
+	            $7, $8, $9, $10,
+	            $11, $12)
+	  
+
+ ✓ src/__db__/sales/targets-territories.db.spec.ts (4 tests) 405ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  00:58:59
+   Duration  7.41s (transform 768ms, setup 0ms, collect 1.53s, tests 405ms, environment 0ms, prepare 58ms)
+
+2026-12-12 00:59:07.097 UTC [23786] LOG:  received fast shutdown request
+2026-12-12 00:59:07.098 UTC [23786] LOG:  aborting any active transactions
+
+2026-12-12 00:59:07.100 UTC [23786] LOG:  background worker "logical replication launcher" (PID 23792) exited with exit code 1
+2026-12-12 00:59:07.100 UTC [23787] LOG:  shutting down
+2026-12-12 00:59:07.100 UTC [23787] LOG:  checkpoint starting: shutdown immediate
+
+2026-12-12 00:59:07.127 UTC [23787] LOG:  checkpoint complete: wrote 3808 buffers (23.2%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.016 s, sync=0.011 s, total=0.028 s; sync files=3748, longest=0.001 s, average=0.001 s; distance=37270 kB, estimate=37270 kB; lsn=0/3944450, redo lsn=0/3944450
+
+2026-12-12 00:59:07.136 UTC [23786] LOG:  database system is shut down
+

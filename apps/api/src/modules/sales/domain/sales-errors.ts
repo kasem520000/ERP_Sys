@@ -365,3 +365,58 @@ export class CreditReviewInvalidError extends DomainError {
     super("CREDIT_REVIEW_INVALID", message);
   }
 }
+
+// -- PHASE-060 (W-178 — T-04): targets + territories (S-03/S-04) ---------------
+
+/** Unknown or foreign territory id (A7: no existence disclosure). */
+export class TerritoryNotFoundError extends DomainError {
+  constructor(id: string) {
+    super("TERRITORY_NOT_FOUND", `territory ${id} does not exist in this tenant`);
+  }
+}
+/** Territory-level input validation (the code/name shapes, the parent
+ * floor, the active patch, the assignment window order, …) — the 422 class. */
+export class TerritoryInputInvalidError extends DomainError {
+  constructor(message: string, details?: Readonly<Record<string, unknown>>) {
+    super("TERRITORY_INPUT_INVALID", message, details);
+  }
+}
+/** THE OVERLAP LAW (D-06): the partner/rep's assignment windows must not
+ * overlap — the service-layer CHECK with the clear error naming the
+ * conflicting window (the SQL floor keeps the exactly-one-target + the
+ * window-order shapes; the overlap algebra is a service law). */
+export class TerritoryAssignmentOverlapError extends DomainError {
+  constructor(details: {
+    targetType: "PARTNER" | "REP";
+    territoryId: string;
+    validFrom: string;
+    validTo: string | null;
+  }) {
+    super(
+      "TERRITORY_ASSIGNMENT_OVERLAP",
+      `the ${details.targetType === "PARTNER" ? "partner" : "rep"} already holds an overlapping assignment window on this territory ([${details.validFrom} … ${details.validTo ?? "open"}]) — close the existing window first`,
+      details,
+    );
+  }
+}
+/** The assignment laws: exactly one target per row (partner XOR rep), the
+ * removed row must be on THIS territory (the A7-shaped scoping). */
+export class TerritoryAssignmentError extends DomainError {
+  constructor(message: string, details?: Readonly<Record<string, unknown>>) {
+    super("TERRITORY_ASSIGNMENT", message, details);
+  }
+}
+/** Unknown or foreign sales target row (A7). */
+export class SalesTargetNotFoundError extends DomainError {
+  constructor(id: string) {
+    super("SALES_TARGET_NOT_FOUND", `sales target ${id} does not exist in this tenant`);
+  }
+}
+/** Target-level input validation (the axis shapes — a REP requires the
+ * user id, a TEAM the label, a TERRITORY the territory id — the period
+ * floors, the amount floor, the date/period shape) — the 422 class. */
+export class SalesTargetInvalidError extends DomainError {
+  constructor(message: string, details?: Readonly<Record<string, unknown>>) {
+    super("SALES_TARGET_INVALID", message, details);
+  }
+}

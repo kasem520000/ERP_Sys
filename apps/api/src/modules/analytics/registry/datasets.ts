@@ -292,6 +292,18 @@ const salesDataset: AnalyticsDataset = {
       expr: "i.currency_code",
       dataType: "text",
     },
+    // PHASE-060 (W-178 — T-05, D-05): the REP axis — the invoiced totals
+    // per rep read the INVOICE'S OWN sales_rep_id (the commissions'
+    // own POSTED attribution axis — 0018's fk_sales_invoices_rep; never
+    // an order join: the invoice carries its rep directly). The uuid
+    // dimension shape (the eq/in filter below rides the same expression).
+    {
+      id: "rep",
+      label: { ar: "مندوب المبيعات", en: "Sales rep" },
+      expr: "i.sales_rep_id",
+      dataType: "uuid",
+      drillRoute: { route: "/sales/invoices", param: "rep" },
+    },
   ],
   measures: [
     {
@@ -358,6 +370,17 @@ const salesDataset: AnalyticsDataset = {
       expr: "i.channel",
       valueType: "text",
       operators: ["eq", "in", "neq"],
+      defaultOperator: "eq",
+    },
+    // PHASE-060 (W-178 — T-05, D-05): the REP filter — the targets'
+    // vs-actual aggregation picks the rep lane through the whitelist
+    // (the bound-parameter law; never client SQL).
+    {
+      id: "rep",
+      label: { ar: "مندوب المبيعات", en: "Sales rep" },
+      expr: "i.sales_rep_id",
+      valueType: "uuid",
+      operators: ["eq", "in", "is_null", "not_null"],
       defaultOperator: "eq",
     },
   ],

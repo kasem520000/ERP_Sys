@@ -10894,3 +10894,76 @@ export interface CampaignRoiWireRow {
   roiPercent: string | null;
   attributedInvoiceCount: number;
 }
+
+// ─── PHASE-060 (W-178 — T-05): the territories + the targets wire rows ───
+
+/** The territory row (the 0202 §2 register — the store's TerritoryRow). */
+export interface TerritoryWireRow {
+  id: string;
+  createdAt: string;
+  updatedAt: string;
+  createdBy: string | null;
+  code: string;
+  name: string;
+  nameAr: string | null;
+  parentId: string | null;
+  ruleNote: string | null;
+  ruleNoteAr: string | null;
+  isActive: boolean;
+  note: string | null;
+  noteAr: string | null;
+}
+
+/** The assignment window row (the 0202 §3 register — the store's
+ * TerritoryAssignmentRow). */
+export interface TerritoryAssignmentWireRow {
+  id: string;
+  createdAt: string;
+  territoryId: string;
+  partnerId: string | null;
+  userId: string | null;
+  validFrom: string;
+  validTo: string | null;
+  note: string | null;
+  noteAr: string | null;
+}
+
+/** The sales-target row (the 0202 §1 register — the store's
+ * SalesTargetRow). */
+export interface SalesTargetWireRow {
+  id: string;
+  createdAt: string;
+  updatedAt: string;
+  createdBy: string | null;
+  targetKind: "REP" | "TEAM" | "TERRITORY";
+  targetUserId: string | null;
+  targetTerritoryId: string | null;
+  teamLabel: string | null;
+  periodYear: number;
+  periodMonth: number | null;
+  amount: string;
+  currencyCode: string;
+  note: string | null;
+  noteAr: string | null;
+}
+
+/** The vs-actual row (D-05's read — the actual through the 057 dataset
+ * law; the honest N/A records ride naReason: REP_LANE_UNRESOLVED (the
+ * email bridge found no rep row) + TEAM_ACTUAL_UNAVAILABLE (the HR
+ * team register absent from the base)). */
+export interface TargetVsActualWireRow {
+  targetId: string;
+  targetKind: "REP" | "TEAM" | "TERRITORY";
+  targetUserId: string | null;
+  targetTerritoryId: string | null;
+  teamLabel: string | null;
+  periodYear: number;
+  periodMonth: number | null;
+  amount: string;
+  currencyCode: string;
+  actualAmount: string | null;
+  actualInvoiceCount: number | null;
+  achievementPercent: string | null;
+  naReason: string | null;
+  drillRoute: string | null;
+}

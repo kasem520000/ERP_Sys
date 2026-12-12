@@ -429,6 +429,12 @@ const FALLBACK_CRUMBS: Record<string, { group?: keyof Dictionary; label: keyof D
   // registry row crm.campaigns (contracts NAV_ITEMS, 180 → 181) drives
   // the sidebar + ⌘K; this fallback covers nav-fetch failure only.
   "crm/campaigns": { group: "crmNavSection", label: "crmCampaignTitle" },
+  // -- PHASE-060 (W-178 — T-05, D-05/D-06): the targets + territories
+  // consoles. The registry rows sales.territories + sales.targets
+  // (contracts NAV_ITEMS, 181 → 183) drive the sidebar + ⌘K; these
+  // fallbacks cover nav-fetch failure only.
+  "sales/targets": { group: "navSales", label: "salesTargetTitle" },
+  "sales/territories": { group: "navSales", label: "salesTerritoryTitle" },
 };
 
 /**

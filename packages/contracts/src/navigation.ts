@@ -447,6 +447,41 @@ export const NAV_ITEMS: readonly NavItem[] = [
     archetype: "transaction-entry",
     order: 80,
   },
+  // PHASE-060 (W-178 — T-05, D-06): the territories console — the
+  // geographic/rule tree + the partner/rep assignment windows (THE
+  // OVERLAP LAW at the service layer). The `crm.depth` feature key +
+  // the 0206-seeded `sales.territories` permission key gate it.
+  // NAV_ITEMS 181 → 182.
+  {
+    id: "sales.territories",
+    parentGroup: "sales",
+    label: { ar: "مناطق البيع", en: "Territories" },
+    icon: "map-pin",
+    route: "/sales/territories",
+    featureKey: "crm.depth",
+    permission: "sales.territories",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 85,
+  },
+  // PHASE-060 (W-178 — T-05, D-05): the sales-targets console — the
+  // REP|TEAM|TERRITORY × period register with the vs-actual read through
+  // the 057 dataset law (the governed sales dataset through the
+  // executor — never raw SQL at the surface; the honest N/A records
+  // render for the unresolved rep lane + the team axis).
+  // NAV_ITEMS 182 → 183.
+  {
+    id: "sales.targets",
+    parentGroup: "sales",
+    label: { ar: "أهداف المبيعات", en: "Sales targets" },
+    icon: "bar-chart",
+    route: "/sales/targets",
+    featureKey: "crm.depth",
+    permission: "sales.targets",
+    branchScoped: false,
+    archetype: "dashboard",
+    order: 90,
+  },
   // settings group — the PHASE-003/004 admin surfaces (real routes today)
   {
     id: "settings.users",

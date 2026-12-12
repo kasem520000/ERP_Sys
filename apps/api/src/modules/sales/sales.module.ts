@@ -21,12 +21,16 @@ import { SalesRepService, InvoiceOverdueService } from "./application/reps";
 import { PosSaleService } from "./application/pos-channel/pos-sale-service";
 import { JobCardService } from "./job-cards/application/job-card-service";
 import { JobCardPosting } from "./job-cards/application/posting/job-card-posting";
+import { TerritoryService } from "./application/territory-service";
+import { TargetService } from "./application/target-service";
 import { SalesController, PartnerCreditCheckController } from "./presentation/sales.controller";
 import { JobCardsController } from "./presentation/job-cards.controller";
 import { CommerceController } from "./presentation/commerce.controller";
 import { ReturnsController } from "./presentation/returns.controller";
 import { DunningController } from "./presentation/dunning.controller";
 import { AgencyPortalController } from "./presentation/agency-portal.controller";
+import { TerritoriesController } from "./presentation/territories.controller";
+import { TargetsController } from "./presentation/targets.controller";
 import { registerWarrantyExpiryJob } from "./infrastructure/warranty-expiry.job";
 import { registerDunningSweepJob } from "./infrastructure/dunning-sweep.job";
 import { getBoss } from "../../infra/jobs/boss";
@@ -76,6 +80,11 @@ import { getBoss } from "../../infra/jobs/boss";
     ReturnsController,
     DunningController,
     AgencyPortalController,
+    // PHASE-060 (W-178 — T-05): the sales targets + territories surfaces
+    // (the 0206-seeded sales.targets + sales.territories keys; the
+    // crm.depth feature gate — the pipeline/campaign family's own flag).
+    TerritoriesController,
+    TargetsController,
   ],
   providers: [
     QuotationService,
@@ -103,6 +112,12 @@ import { getBoss } from "../../infra/jobs/boss";
     // comes from AccountingModule; ReservationService from InventoryModule
     // (both imported + exported there).
     JobCardPosting,
+    // PHASE-060 (W-178 — T-05): the territory tree + assignment windows +
+    // the sales targets register with the vs-actual aggregation through
+    // the 057 dataset law (the governed sales dataset — never raw SQL at
+    // the surface).
+    TerritoryService,
+    TargetService,
   ],
   exports: [
     QuotationService,
