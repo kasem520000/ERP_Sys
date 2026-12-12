@@ -27,6 +27,7 @@ section lands with its writer, never before).
 | **W-185** | **The sales forecasting — §8 below** | **The weighted pipeline (INV-043's ONE shared derivation) + the trailing-closed-months baseline + the per-period snapshot register + the KPI-feed dataset + the `sales.pipeline-forecast` report.** |
 | **W-186** | **The customer portal — §9 below** | **The contact-scoped login plane (the P-05 sealed credential + the 12h stateless HMAC session — never a staff session) + the statement/invoice/payment-link views + the dispute submission (the honeypot + the per-account budget) + the admin console. [Dated 2026-12-12 (the W-187 repair, disclosed): the W-186 wave SHIPPED without this section — the binding-at-the-delivery law's own gap; the section below is reconstructed from the delivered W-186 record (the commit's own message + the shipped code) and backfilled at the W-187 wave in the same increment — never a silent rewrite of history.]** |
 | **W-187** | **The credit scoring — §10 below** | **The three-factor engine (payment behavior · exposure · aging) + the append-only score register + the trigger laws (the review tasks through the crm_tasks substrate) + the class flip through the 039 review path + the `/{locale}/partners/credit` console.** |
+| **W-188** | **The remaining screens + the ⌘K audit — the pricing shell's third row** | **The `/{locale}/pricing/rules` console (the W-181 API's own web plane — the register CRUD + THE PREVIEW's parity surface) + the OA-04 ⌘K registration audit (the nine-console family proven through resolveNavigation — the palette's source payload, the honest crm.depth gate).** |
 
 ## 2. The volume-rebate accounting (W-179 — golden G-75)
 
@@ -642,3 +643,16 @@ module (the W-185 forecast path settlement — the review tasks ride the
 SAME module's TaskService substrate; the class flip injects the 039
 DunningService), the routes ride the SALES family prefix beside the
 dunning console.
+
+### 4.4 The console (W-188 — the remaining screen)
+
+The register + the preview render at `/{locale}/pricing/rules` (NAV_ITEMS
+187 → 188, the pricing group's third row, the `calculator` icon): the
+ordered rule table per price list (the kind badge, the margin/markup
+value, the rounding rule + precision, the soft active flag with the
+activate/deactivate acts) + the create dialog (the list picker, the kind
+discriminator with its per-kind value field, the rounding family) + THE
+PREVIEW (the parity law's own surface: the list + item pickers → the
+matched rule + the standard cost + the derived unit price, or the honest
+unmatched reason — the same derivation the engine freezes into the
+document, proven byte-identical at the W-181 DB spec).

@@ -11160,3 +11160,39 @@ export interface CreditSweepWireRow {
   triggers: number;
   flips: number;
 }
+
+// -- PHASE-060 (W-188 — T-15, D-09): the price-list formula-rules console
+// (the /pricing/rules surface — the W-181 API's own web plane, the
+// remaining screen of the wave ledger's own row).
+
+/** The formula rule row (the 0203 register — the store's PriceRuleRow). */
+export interface PriceRuleWireRow {
+  id: string;
+  createdAt: string;
+  updatedAt: string;
+  createdBy: string | null;
+  priceListId: string;
+  itemId: string | null;
+  itemCategoryId: string | null;
+  ruleKind: "COST_PLUS_MARGIN" | "FIXED_MARKUP";
+  marginPercent: string | null;
+  markupAmount: string | null;
+  rounding: "NONE" | "UP" | "DOWN" | "NEAREST";
+  roundingPrecision: number;
+  position: number;
+  isActive: boolean;
+  note: string | null;
+  noteAr: string | null;
+}
+
+/** The preview probe's outcome (D-09's parity law — the SAME derivation
+ * the resolution engine freezes into the quote/order line). */
+export type PriceRulePreviewWireRow =
+  | {
+      matched: true;
+      ruleId: string;
+      cost: string;
+      unitPrice: string;
+      rule: PriceRuleWireRow;
+    }
+  | { matched: false; reason: string };

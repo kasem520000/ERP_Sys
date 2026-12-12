@@ -544,6 +544,24 @@ export const NAV_ITEMS: readonly NavItem[] = [
     archetype: "list-search",
     order: 20,
   },
+  // PHASE-060 (W-188 — T-15, D-09): the formula-rules console — the
+  // price-list formula register (the W-181 API's own web plane: the
+  // rules CRUD + THE PREVIEW — the parity law's surface) — the pricing
+  // shell's THIRD item, the remaining screen of the wave ledger's own
+  // row. The `crm.depth` feature key + the 0206-seeded `pricing.rules`
+  // permission key gate it. NAV_ITEMS 187 → 188.
+  {
+    id: "pricing.rules",
+    parentGroup: "pricing",
+    label: { ar: "قواعد الصيغ", en: "Formula rules" },
+    icon: "calculator",
+    route: "/pricing/rules",
+    featureKey: "crm.depth",
+    permission: "pricing.rules",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 30,
+  },
   // settings group — the PHASE-003/004 admin surfaces (real routes today)
   {
     id: "settings.users",

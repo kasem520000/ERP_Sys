@@ -78,7 +78,7 @@ describe("PHASE-058 W-147 — the governance boards' navigation rows (NAV_ITEMS 
     expect(NAV_ITEMS.filter((item) => item.parentGroup === "governance")).toHaveLength(11);
     expect(NAV_ITEMS.filter((item) => item.id.startsWith("settings.federation_"))).toHaveLength(3);
     // PHASE-060 W-176: +crm.opportunities (180); W-177: +crm.campaigns (181); W-178: +sales.territories +sales.targets (183)
-    expect(NAV_ITEMS).toHaveLength(187); // PHASE-060 (W-187 — T-14, dated 2026-12-12): 186 → 187 (+1 partners.credit — the credit-scoring console, the partners group's fourth row); PHASE-060 (W-182 — T-09, dated 2026-12-12): 184 → 185 (+1 pricing.channels — the pricing shell's third row); // PHASE-060 (W-180 — T-07, dated 2026-12-12): 183 → 184 (+1 pricing.agreements — the pricing shell's first row; the group #16);
+    expect(NAV_ITEMS).toHaveLength(188); // PHASE-060 (W-188 — T-15, dated 2026-12-12): 187 → 188 (+1 pricing.rules — the formula-rules console, the pricing shell's third row; the W-181 API's own web plane); PHASE-060 (W-187 — T-14, dated 2026-12-12): 186 → 187 (+1 partners.credit — the credit-scoring console, the partners group's fourth row); PHASE-060 (W-182 — T-09, dated 2026-12-12): 184 → 185 (+1 pricing.channels — the pricing shell's third row); // PHASE-060 (W-180 — T-07, dated 2026-12-12): 183 → 184 (+1 pricing.agreements — the pricing shell's first row; the group #16);
   });
 
   it("every governance row carries the 0187-seeded flag + permission; the federation rows the SSO flag", () => {

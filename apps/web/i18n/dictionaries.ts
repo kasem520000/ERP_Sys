@@ -3888,6 +3888,47 @@ export interface Dictionary {
   partnerCreditFactorHint: string;
   partnerCreditDunningHint: string;
 
+  // -- PHASE-060 (W-188 — T-15, D-09): the price-list formula-rules
+  // console (/pricing/rules — the W-181 API's own web plane).
+  pricingRuleTitle: string;
+  pricingRuleEmpty: string;
+  pricingRuleListLabel: string;
+  pricingRuleAllLists: string;
+  pricingRuleKindLabel: string;
+  pricingRuleKindCostPlus: string;
+  pricingRuleKindMarkup: string;
+  pricingRuleValueLabel: string;
+  pricingRuleMarginLabel: string;
+  pricingRuleMarkupLabel: string;
+  pricingRuleRoundingLabel: string;
+  pricingRuleRoundingNone: string;
+  pricingRuleRoundingUp: string;
+  pricingRuleRoundingDown: string;
+  pricingRuleRoundingNearest: string;
+  pricingRulePrecisionLabel: string;
+  pricingRulePositionLabel: string;
+  pricingRuleActiveLabel: string;
+  pricingRuleActiveBadge: string;
+  pricingRuleInactiveBadge: string;
+  pricingRuleActivate: string;
+  pricingRuleDeactivate: string;
+  pricingRuleActivatedNotice: string;
+  pricingRuleDeactivatedNotice: string;
+  pricingRuleNoteLabel: string;
+  pricingRuleCreate: string;
+  pricingRuleCreateTitle: string;
+  pricingRuleCreateSubmit: string;
+  pricingRuleCreatedNotice: string;
+  pricingRulePreview: string;
+  pricingRulePreviewTitle: string;
+  pricingRulePreviewSubmit: string;
+  pricingRuleItemLabel: string;
+  pricingRulePreviewCost: string;
+  pricingRulePreviewPrice: string;
+  pricingRuleParityHint: string;
+  pricingRuleUnmatchedHint: string;
+  pricingRuleHint: string;
+
   // PHASE-060 (W-180 — T-07): the pricing agreements console (D-08's register
   // + the resolution engine's probe — NAV_ITEMS 183 → 184, the group #16).
   pricingAgreementTitle: string;
@@ -14645,6 +14686,46 @@ const ar: Dictionary = {
   partnerCreditFactorHint: "الدرجة 0–100: سلوك السداد 40 · الانكشاف 30 · التقادم 30. الفئات: A ≥ 85 · B ≥ 70 · C ≥ 50 · D < 50.",
   partnerCreditDunningHint: "المحرك يكمّل سلّم التحصيل ولا يكرره: التحصيل يجمع، والتقييم يحتسب ويجدول المراجعات — والمحفزات تفتح مهام مراجعة عبر مهام CRM.",
 
+  // -- PHASE-060 (W-188 — T-15, D-09): وحدة قواعد الصيغ
+  pricingRuleTitle: "قواعد صيغ الأسعار",
+  pricingRuleEmpty: "لا توجد قواعد صيغ بعد — أنشئ القاعدة الأولى",
+  pricingRuleListLabel: "قائمة الأسعار",
+  pricingRuleAllLists: "كل القوائم",
+  pricingRuleKindLabel: "نوع القاعدة",
+  pricingRuleKindCostPlus: "التكلفة + هامش",
+  pricingRuleKindMarkup: "إضافة ثابتة",
+  pricingRuleValueLabel: "القيمة",
+  pricingRuleMarginLabel: "الهامش %",
+  pricingRuleMarkupLabel: "مبلغ الإضافة",
+  pricingRuleRoundingLabel: "التقريب",
+  pricingRuleRoundingNone: "بدون",
+  pricingRuleRoundingUp: "لأعلى",
+  pricingRuleRoundingDown: "لأسفل",
+  pricingRuleRoundingNearest: "لالأقرب",
+  pricingRulePrecisionLabel: "دقة التقريب",
+  pricingRulePositionLabel: "الترتيب",
+  pricingRuleActiveLabel: "نشطة",
+  pricingRuleActiveBadge: "نشطة",
+  pricingRuleInactiveBadge: "موقوفة",
+  pricingRuleActivate: "تنشيط",
+  pricingRuleDeactivate: "إيقاف",
+  pricingRuleActivatedNotice: "تم تنشيط القاعدة",
+  pricingRuleDeactivatedNotice: "تم إيقاف القاعدة",
+  pricingRuleNoteLabel: "ملاحظة",
+  pricingRuleCreate: "قاعدة جديدة",
+  pricingRuleCreateTitle: "إنشاء قاعدة صيغة",
+  pricingRuleCreateSubmit: "إنشاء",
+  pricingRuleCreatedNotice: "تم إنشاء القاعدة",
+  pricingRulePreview: "معاينة",
+  pricingRulePreviewTitle: "معاينة السعر المحتسب",
+  pricingRulePreviewSubmit: "احتسب",
+  pricingRuleItemLabel: "الصنف",
+  pricingRulePreviewCost: "التكلفة المعيارية",
+  pricingRulePreviewPrice: "سعر الوحدة",
+  pricingRuleParityHint: "المعاينة تستخدم نفس الاشتقاق الذي يجمدّه محرك التسعير في سطر عرض/أمر البيع — تطابق تام.",
+  pricingRuleUnmatchedHint: "لا توجد قاعدة مطابقة لهذا الصنف على القائمة المحددة.",
+  pricingRuleHint: "تقيّم القواعد بالترتيب على القائمة: التكلفة + الهامش (أو الإضافة الثابتة) ثم التقريب — والمعاينة تطابق أثر المحرك في مستندات البيع.",
+
   // PHASE-060 (W-180 — T-07): the pricing agreements console.
   pricingAgreementTitle: "اتفاقيات الأسعار",
   pricingAgreementCreate: "اتفاقية جديدة",
@@ -25334,6 +25415,46 @@ const en: Dictionary = {
   partnerCreditSweepNotice: "The credit-scoring sweep completed",
   partnerCreditFactorHint: "The 0–100 score: payment behavior 40 · exposure 30 · aging 30. Classes: A ≥ 85 · B ≥ 70 · C ≥ 50 · D < 50.",
   partnerCreditDunningHint: "The engine complements — never duplicates — the dunning ladder: dunning collects; scoring scores + schedules reviews — the triggers open review tasks through the CRM tasks substrate.",
+
+  // -- PHASE-060 (W-188 — T-15, D-09): the formula-rules console
+  pricingRuleTitle: "Formula rules",
+  pricingRuleEmpty: "No formula rules yet — create the first rule",
+  pricingRuleListLabel: "Price list",
+  pricingRuleAllLists: "All lists",
+  pricingRuleKindLabel: "Rule kind",
+  pricingRuleKindCostPlus: "Cost + margin",
+  pricingRuleKindMarkup: "Fixed markup",
+  pricingRuleValueLabel: "Value",
+  pricingRuleMarginLabel: "Margin %",
+  pricingRuleMarkupLabel: "Markup amount",
+  pricingRuleRoundingLabel: "Rounding",
+  pricingRuleRoundingNone: "None",
+  pricingRuleRoundingUp: "Up",
+  pricingRuleRoundingDown: "Down",
+  pricingRuleRoundingNearest: "Nearest",
+  pricingRulePrecisionLabel: "Rounding precision",
+  pricingRulePositionLabel: "Position",
+  pricingRuleActiveLabel: "Active",
+  pricingRuleActiveBadge: "Active",
+  pricingRuleInactiveBadge: "Inactive",
+  pricingRuleActivate: "Activate",
+  pricingRuleDeactivate: "Deactivate",
+  pricingRuleActivatedNotice: "Rule activated",
+  pricingRuleDeactivatedNotice: "Rule deactivated",
+  pricingRuleNoteLabel: "Note",
+  pricingRuleCreate: "New rule",
+  pricingRuleCreateTitle: "Create a formula rule",
+  pricingRuleCreateSubmit: "Create",
+  pricingRuleCreatedNotice: "Rule created",
+  pricingRulePreview: "Preview",
+  pricingRulePreviewTitle: "Preview the derived price",
+  pricingRulePreviewSubmit: "Compute",
+  pricingRuleItemLabel: "Item",
+  pricingRulePreviewCost: "Standard cost",
+  pricingRulePreviewPrice: "Unit price",
+  pricingRuleParityHint: "The preview runs the SAME derivation the pricing engine freezes into the quote/order line — byte-identical.",
+  pricingRuleUnmatchedHint: "No rule matches this item on the selected list.",
+  pricingRuleHint: "Rules evaluate in position order on the list: cost + margin (or the fixed markup) then rounding — the preview matches the engine's trace on the sales documents.",
 
   // PHASE-060 (W-180 — T-07): the pricing agreements console.
   pricingAgreementTitle: "Price agreements",

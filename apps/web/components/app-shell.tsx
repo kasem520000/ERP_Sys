@@ -458,6 +458,10 @@ const FALLBACK_CRUMBS: Record<string, { group?: keyof Dictionary; label: keyof D
   // EXACT entry keeps the partners/:id dynamic rule from swallowing
   // the console's crumb).
   "partners/credit": { group: "navPartners", label: "partnerCreditTitle" },
+  // -- PHASE-060 (W-188 — T-15, D-09): the formula-rules console. The
+  // registry row pricing.rules (contracts NAV_ITEMS, 187 → 188) drives
+  // the sidebar + ⌘K; this fallback covers nav-fetch failure only.
+  "pricing/rules": { group: "pricingNavSection", label: "pricingRuleTitle" },
 };
 
 /**
