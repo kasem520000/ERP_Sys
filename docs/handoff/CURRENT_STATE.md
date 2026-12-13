@@ -1,6 +1,58 @@
 # Current State
 
-> **Status:** LIVING DOCUMENT — updated at every phase completion · **Updated:** 2026-12-12 (**PHASE-060 — Sales & CRM Depth delivered; the Wave-4 opener closed (CR-30)** — the 060 section below; the ID_LEDGER flip: implemented **G 76 · INV 43 · BR 108**; earlier: PHASE-059 delivered 2026-12-11 (the Stage-14 gate closed — CR-38's four pillars); the honest gap note carried: the 039…058 sections were never recorded here (the doc-drift the 059 master plan §0b named) — each phase's canonical record is its completion report under docs/implementation/phases/reports/; the section backfill rides the owner's dispatch; earliest recorded: PHASE-038 delivered 2026-11-10)
+> **Status:** LIVING DOCUMENT — updated at every phase completion · **Updated:** 2026-12-13 (**PHASE-061 — POS & Retail Depth delivered; the second Wave-4 pillar closed (CR-31)** — the 061 section below; the ID_LEDGER flip: implemented **G 78 · INV 44 · BR 108**; earlier: PHASE-060 delivered 2026-12-12 (the Wave-4 opener — CR-30) · PHASE-059 delivered 2026-12-11 (the Stage-14 gate closed — CR-38's four pillars); the honest gap note carried: the 039…058 sections were never recorded here (the doc-drift the 059 master plan §0b named) — each phase's canonical record is its completion report under docs/implementation/phases/reports/; the section backfill rides the owner's dispatch; earliest recorded: PHASE-038 delivered 2026-11-10)
+
+> **PHASE-061 (2026-12-12…13) — POS & Retail Depth — COMPLETE**
+> (Blueprint v3.0 wave 4 / CR-31 — the second Wave-4 pillar): migrations
+> **0212–0219** (schema_version 219) — the SEVEN tenant-scoped tables:
+> `loyalty_programs` (the PER_AMOUNT/PER_ITEM whole-point earn rules, the
+> tier ladder, the expiry policy, the valuation rate) +
+> `loyalty_accounts` (exactly-one-ACTIVE per (tenant, partner, program),
+> the tier + outstanding DERIVED never stored) + the append-only
+> `loyalty_transactions` ledger (EARN/REDEEM/EXPIRE/ADJUST with the
+> source-document links + the balance_after stamps — **G-77's own
+> substrate: earned = redeemed + expired + outstanding per account at
+> every sweep, the GL shadow at the documented rate**); `gift_cards` (the
+> balance >= 0 CHECK — **INV-044's floor of last resort**) +
+> `gift_card_transactions` (ISSUE/TOP_UP/REDEEM/EXPIRE/VOID/REVERSAL —
+> the redemption bounded by the remaining balance on THREE floors incl.
+> **the offline over-spend AUTO-REVERSAL**: the receipt stands, the
+> bounded REDEEM, the companion journal flips the excess back out —
+> **G-78**: the liability GL = Σ outstanding balances at each close, the
+> breakage at expiry, the CLOSE_PLAN checklist entry); `pos_api_tokens`
+> (the 055 scoped-token precedent — the hash the only stored form, the
+> rotation pairs, the revoke-as-UPDATE) + `pos_hardware_profiles` (the
+> per-station device register PRINTER/DRAWER/DISPLAY/SCALE/LABEL over
+> WEBUSB/WEBSERIAL/BRIDGE, the partial-unique soft-active law). The
+> e-receipts ride the checkout toggle + the 041 OutboxService seam (the
+> outbox row IS the dispatch record); the external POS API rides the
+> token plane (the presented token IS the credential — never a staff
+> session, the INV-013 replay); the cashier hardware layer ships the
+> web-local ESC/POS builders + the WebUSB/WebSerial transports + the
+> bridge fallback + the drawer kick + the display line + the settings
+> panel with the test actions (the physical acks the owner's on-site
+> checklist — the honest class) + the label printer path (the 062
+> handoff); the scale integration closes the grocery weigh flow
+> end-to-end (the EAN-13 prefix rules + the pure parse + the honest
+> price-embedded convention). The SEVENTEENTH nav group `pos`
+> (NAV_ITEMS 188 → 191, groups 16 → 17) with the loyalty + gift-card +
+> hardware consoles; the tender union extends +GIFT_CARD +LOYALTY (the
+> G-02 split, additive); permissions 454 → 459 (the FIVE pos keys,
+> zero-drift); the flag `pos.retail_suite` (the 0219 retail-manifest
+> enablement — STARTER keeps the declared neutral zero); the report
+> registry 154 → 156 (pos.loyalty-activity + pos.gift-card-liability —
+> both with their golden ties as block-on-fail assertions); i18n
+> 10,208 → 10,378 = 10,378 (+170) + mobile 371 standing; ENTITY_CATALOG
+> 465 → 472; the DB suite 431 → 446 file-entries · 6,211 GREEN (the
+> e1-pos-retail chunk + the TWENTIETH isolate); the unit battery 2,942 →
+> 3,035; the honest records: the four in-flight migration slots each
+> disclosed at its header, the 4910 marker collision self-caught (→
+> 4930), the W-196 swallowed-rollback class, the W-202 full-unique
+> soft-active contradiction self-caught, the W-203 shell merge repair,
+> the W-204 sync-handler tender drop (the deepest — caught by the
+> end-to-end device-path fixture, repaired verbatim), the W-205 trio.
+> Next: PHASE-062 — evidence:
+> [../implementation/phases/reports/PHASE-061-COMPLETION.md](../implementation/phases/reports/PHASE-061-COMPLETION.md).
 
 > **PHASE-060 (2026-12-12) — Sales & CRM Depth — COMPLETE**
 > (Blueprint v3.0 wave 4 / CR-30 — the Wave-4 opener): migrations **0201–0211**

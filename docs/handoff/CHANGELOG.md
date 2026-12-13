@@ -1,4 +1,61 @@
-> **Status:** LIVING DOCUMENT — append-only, newest first · **Updated:** 2026-12-12 (**PHASE-060 COMPLETE — SALES & CRM DEPTH CLOSED; THE WAVE-4 OPENER DELIVERED (CR-30)** — the newest entry below; the ID_LEDGER flip **implemented G 76 · INV 43 · BR 108**; earlier: PHASE-059 COMPLETE 2026-12-11 (the Stage-14 "enterprise" gate — CR-38's four pillars; the honest gap note recorded there: the 049…058 closure entries were never recorded in this changelog — each phase's canonical record is its completion report) · PHASE-048 COMPLETE 2026-11-21 (W-15 the closure wave on the owner-accepted W-14 head a932b1e))**
+> **Status:** LIVING DOCUMENT — append-only, newest first · **Updated:** 2026-12-13 (**PHASE-061 COMPLETE — POS & RETAIL DEPTH CLOSED; THE SECOND WAVE-4 PILLAR DELIVERED (CR-31)** — the newest entry below; the ID_LEDGER flip **implemented G 78 · INV 44 · BR 108**; earlier: PHASE-060 COMPLETE 2026-12-12 (the Wave-4 opener — CR-30; the honest gap note recorded there: the 049…058 closure entries were never recorded in this changelog — each phase's canonical record is its completion report) · PHASE-059 COMPLETE 2026-12-11 (the Stage-14 "enterprise" gate — CR-38's four pillars))
+
+- 2026-12-13 — **PHASE-061 COMPLETE — POS & RETAIL DEPTH CLOSED; THE
+  SECOND WAVE-4 PILLAR DELIVERED (CR-31)**
+  (W-192…W-205, every step pushed at its own commit under the standing order
+  «عند الانتهاء من أي خطوة ادفعها إلى المستودع»; the W-206 closure on the
+  W-205 gates head `95203697`). **The retail-depth plane now exists**: the
+  migration chain **0212–0219** (the chain 211 → 219 — the four planned
+  slots + the FOUR dated honest in-flight slots: 0216 the outbox
+  source-type widen · 0217 the token-by-hash projection · 0218 the
+  hardware partial-unique repair · 0219 the retail manifest enablement) —
+  **the loyalty family** (**G-77**: the programs with the PER_AMOUNT/PER_ITEM
+  whole-point earn rules + the tier ladder + the valuation rate; the
+  per-partner accounts; the append-only ledger with the source-document
+  links; the earn/redeem journals at the documented rate; the FIFO expiry
+  sweep — the customer's redemption always burns the points that would die
+  first; the tier engine — the ladder re-read at every earn over the
+  lifetime earned, never stored copies); **the gift-card family**
+  (**INV-044's three floors** — the online bound refuses the whole sale
+  typed · the offline in-bounds posts atomically · **the offline over-spend
+  AUTO-REVERSES: the receipt stands, the bounded REDEEM burns only what
+  the card held, the REVERSAL row + the companion journal + the audit
+  event flip the excess back out**; **G-78**: the deferred-revenue
+  liability at issue/top-up + the breakage at expiry + the period-close
+  golden — the GL balance = Σ outstanding card balances EXACTLY — as a
+  CLOSE_PLAN_TEMPLATE checklist entry); **the e-receipts** (the
+  NONE|EMAIL|WHATSAPP|BOTH checkout toggle; every send through the 041
+  OutboxService.enqueue seam — BR-067, never a second send path; **the
+  outbox row IS the dispatch record**); **the external POS API** (the
+  scoped `pos_api_tokens` — the raw shown exactly once, the hash the only
+  stored form; the order-push endpoint where the presented token IS the
+  credential — never a staff session; the INV-013 idempotent replay);
+  **the cashier hardware layer** (the web-local ESC/POS builders — the
+  Arabic wrapping law verbatim; the WebUSB/WebSerial transports + the
+  desktop-bridge fallback; the drawer kick; the customer display line;
+  the per-station profiles + the settings panel with the test actions —
+  **the physical device acks the owner's on-site checklist, the honest
+  class disclosed**; the label printer path — the 062 template-designer
+  handoff recorded); and **the scale integration** (the configurable
+  EAN-13 weight-barcode prefix rules; the pure parse with the divisor
+  law; **the honest price-embedded convention** — the weighed portion
+  sells as a unit at the scale's price, the label total exactly — the
+  grocery weigh flow closed end-to-end). The final constants: the chain
+  **219** · the catalog **472** · the drift **459 = 459** ·
+  ROUTE_PERMISSIONS **1,719** + SESSION_ROUTES **42 standing** +
+  PUBLIC_ROUTES **32** · NAV_ITEMS **191** (the groups 16 → **17** — the
+  SEVENTEENTH pos group at position 4) · the registry **156** (the window
+  61) · i18n **10,378 = 10,378** + mobile 371 · the battery **3,035** ·
+  the DB suite **446 · 6,211 GREEN** · implemented **G 78 · INV 44 ·
+  BR 108** — G-77…G-78 + INV-044 discharged per the reservation law (each
+  ATOMIC with its writer wave), BR-039 extended never new. **THE DEEPEST
+  CATCH (the W-204 honesty record)**: the sync handler's tender mapping
+  silently DROPPED the extended gift-card/loyalty fields — caught by the
+  wave's own end-to-end device-path fixture (the forced over-spend
+  through the TRUE transport: pos_sale → PushService → the inbox → the
+  handler → submitOffline), repaired verbatim in the same increment.
+  The archive `ERP_PLATFORM_PHASE061.zip` + the tag `phase/061` follow
+  as the closure's last step. NOT production approval — تسليم لا قبول.
 
 - 2026-12-12 — **PHASE-060 COMPLETE — SALES & CRM DEPTH CLOSED; THE
   WAVE-4 OPENER DELIVERED (CR-30)**

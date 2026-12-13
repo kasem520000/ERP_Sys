@@ -1,6 +1,6 @@
 # PHASE-061 — POS & Retail Depth
 
-> **Status:** NOT_STARTED — PLANNED (Blueprint v3.0) · **Wave:** 4 / Stage 15 · **Register:** [CR-31](../../planning/COMPLETENESS_REGISTER.md)
+> **Status:** COMPLETE — DELIVERED 2026-12-12…13 (W-192…W-205 every step pushed at its own commit under the standing order «عند الانتهاء من أي خطوة ادفعها إلى المستودع»; the closure W-206; the archive + the tag `phase/061` the W-207 last step — the completion report [reports/PHASE-061-COMPLETION.md](reports/PHASE-061-COMPLETION.md): #1…#10 ALL CLOSED, the id-ledger flip **implemented G 78 · INV 44 · BR 108** — G-77 (W-194) + G-78 (W-197) + INV-044 (W-196) each ATOMIC with its writer) · **Wave:** 4 / Stage 15 · **Register:** [CR-31](../../planning/COMPLETENESS_REGISTER.md)
 > **Evidence base:** [gap-analysis/ERP_FULL_GAP_ANALYSIS.md](../../planning/gap-analysis/ERP_FULL_GAP_ANALYSIS.md) §4 (S-08, S-09) · §17 (N-16, N-18, N-19) · §26.2 (IN-11, IN-12)
 
 ## 1. Phase Overview
