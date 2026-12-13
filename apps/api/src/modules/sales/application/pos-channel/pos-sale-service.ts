@@ -80,6 +80,13 @@ export class PosSaleService {
      * OFFLINE floors: in-bounds posts atomically; an over-spend posts the
      * sale + AUTO-REVERSES the gift-card leg server-side — INV-044). */
     offlineRedemptionPolicy?: boolean;
+    /** PHASE-061 (W-198 — T-06): the e-receipt checkout toggle (the
+     * additive field, D-06 — NONE|EMAIL|WHATSAPP|BOTH; absent → the
+     * tenant's pos.e_receipt_default settings row, the D-15 re-bind).
+     * The dispatch rides the 041 channel ports INSIDE this sale's UoW,
+     * best-effort by the disclosed law (the sale never dies on a
+     * receipt). */
+    eReceipt?: "NONE" | "EMAIL" | "WHATSAPP" | "BOTH" | null;
   }) {
     const terminal = await this.requireActiveTerminal(input.terminalId);
 
@@ -486,6 +493,35 @@ export class PosSaleService {
         allowZeroDerivation: true,
       });
     }
+
+    // 4. THE E-RECEIPT HOOK (the W-198 letter — the checkout toggle's own
+    //    writer): the dispatch rides the 041 channel ports inside this
+    //    sale's UoW, POS_E_RECEIPT the source type, the invoice id the
+    //    delivery evidence. BEST-EFFORT by the disclosed law: every
+    //    failure inside the dispatch is caught + audited at the service's
+    //    own boundary — the posted sale NEVER dies on a receipt (the
+    //    deliberate degrade-the-feature-never-the-sale, D-06's letter).
+    const { EReceiptService } = await import("../../../pos/application/e-receipt-service");
+    const { OutboxService } = await import(
+      "../../../communication/application/outbox/outbox-service"
+    );
+    const { ProviderConfigService } = await import(
+      "../../../communication/application/provider-config.service"
+    );
+    const { TemplateService } = await import(
+      "../../../communication/application/template-service"
+    );
+    const eReceipts = new EReceiptService(
+      this.audit,
+      new OutboxService(new ProviderConfigService(), new InboxService()),
+      new TemplateService(),
+    );
+    await eReceipts.dispatchForSale({
+      invoiceId,
+      customerId,
+      actorId: input.actorId,
+      eReceipt: input.eReceipt ?? null,
+    });
   }
 
   /** The posted invoice's total_net (the earn rule's qualifying amount —

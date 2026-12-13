@@ -1505,6 +1505,13 @@
       "when": 1797054000000,
       "tag": "0215_pos_grants",
       "breakpoints": true
+    },
+    {
+      "idx": 216,
+      "version": "7",
+      "when": 1797057600000,
+      "tag": "0216_pos_e_receipt",
+      "breakpoints": true
     }
   ],
   "version": "7"

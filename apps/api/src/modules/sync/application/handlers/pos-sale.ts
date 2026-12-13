@@ -73,6 +73,9 @@ export const posSaleCreateHandler: SyncCommandHandler = async (
     offlineReceiptNo: sale.offlineReceiptNo,
     clientId: sale.clientId,
     invoiceDate: sale.invoiceDate,
+    // PHASE-061 (W-198 — T-06): the e-receipt checkout toggle rides the
+    // offline command verbatim (absent → the tenant's default row).
+    eReceipt: sale.eReceipt ?? null,
     actorId: null,
     idempotencyKey: ctx.command.idempotencyKey,
   });

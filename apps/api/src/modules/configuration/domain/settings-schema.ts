@@ -966,6 +966,22 @@ export const SETTINGS_REGISTRY: Readonly<Record<string, SettingDefinition>> = Ob
     description:
       "PHASE-052 (W-47, T-07's rules half — UX-13): the rules-engine alert rules — the configurable threshold/condition rules evaluated at every workflow chain open (the D-06 condition shape on amountBase/departmentId/customFields/native, the same context the chain's own entry conditions saw); a matching rule raises one inbox alert to its audience (the tenant owner or the document's creator) with the rule's severity. The default [] is the documented opt-in: no rules configured, no alerts.",
   }),
+  // PHASE-061 (W-198 — T-06, D-15): THE E-RECEIPT DEFAULT TOGGLE — the
+  // tenant-level default the checkout resolves when a sale carries NO
+  // explicit eReceipt field (the sale's own field always wins — the
+  // per-sale toggle; this row is the honest settings re-bind the plan's
+  // §0b disclosed: a tenant_settings row, never a column). The
+  // documented fail-closed default "NONE" — a tenant that configures
+  // nothing never sends an e-receipt; the cashier's per-sale toggle
+  // opts in. The e-receipt sends are TRANSACTIONAL (no consent purpose
+  // ever declared — the 058 seam's own letter).
+  "pos.e_receipt_default": Object.freeze({
+    key: "pos.e_receipt_default",
+    schema: z.enum(["NONE", "EMAIL", "WHATSAPP", "BOTH"]),
+    default: "NONE",
+    description:
+      "PHASE-061 (W-198, T-06/D-15): the POS e-receipt default toggle — the tenant-level default resolved when a counter sale carries no explicit eReceipt field (the per-sale field wins; this row is the fallback). The documented default NONE (fail-closed): no e-receipt without the cashier's toggle or this setting. The dispatch rides the 041 channel ports (BR-067) with the POS_E_RECEIPT source type; the sends are transactional — never a consent-marketing send.",
+  }),
 });
 
 export const SETTING_KEYS: readonly string[] = Object.keys(SETTINGS_REGISTRY);

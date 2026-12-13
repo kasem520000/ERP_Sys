@@ -128,6 +128,11 @@ export const posSaleCommandSchema = z.object({
       )
       .min(1)
       .max(10),
+    // PHASE-061 (W-198 — T-06, dated 2026-12-13): the e-receipt checkout
+    // toggle (D-06's ADDITIVE field — the offline contract's ONE more
+    // touch: old clients without the field still validate; absent → the
+    // tenant's pos.e_receipt_default settings row server-side).
+    eReceipt: z.enum(["NONE", "EMAIL", "WHATSAPP", "BOTH"]).nullable().optional(),
   }),
 });
 

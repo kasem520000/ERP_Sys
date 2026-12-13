@@ -3419,6 +3419,15 @@ export interface PosOutboxEntry {
       serialIds?: string[] | null;
     }[];
     tenders: readonly PosSaleTender[];
+    /**
+     * PHASE-061 (W-198 — T-06): the e-receipt checkout toggle captured with
+     * the offline sale (NONE|EMAIL|WHATSAPP|BOTH, per-sale — the additive
+     * field D-06; absent → the tenant's pos.e_receipt_default server-side).
+     * TRANSACTIONAL dispatch through the 041 channel ports; a walk-in
+     * (null customerId) honestly skips — the contact resolution has no
+     * partner to read. Stored verbatim in localStorage with the payload.
+     */
+    eReceipt?: "NONE" | "EMAIL" | "WHATSAPP" | "BOTH" | null;
   };
 }
 

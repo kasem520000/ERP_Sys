@@ -91,7 +91,17 @@ export type OutboxSourceType =
   // alert's id); the report_runs.delivery per-recipient records join the
   // outbox ledger rows one-to-one (the acceptance #2 evidence law).
   | "REPORT_SCHEDULE"
-  | "REPORT_ALERT";
+  | "REPORT_ALERT"
+  // PHASE-061 (W-198 — T-06, migration 0216): the POS e-receipt
+  // delivery-evidence seam — every e-receipt send through the 041
+  // channels carries (source_type, source_id) = ('POS_E_RECEIPT', the
+  // sales invoice's id); the outbox row IS the dispatch record (the
+  // status, the retries, and the fallbacks in the channel message log —
+  // the 056 PAYMENT_LINK precedent, the phase doc's acceptance #4
+  // evidence law). The sends are TRANSACTIONAL: no consentPurpose is
+  // ever declared on them (the 058 seam's own letter — a WITHDRAWN
+  // marketing row never suppresses a receipt).
+  | "POS_E_RECEIPT";
 
 /** The enqueue input: everything RESOLVED (the caller renders templates). */
 export interface OutboxEnqueueInput {

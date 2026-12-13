@@ -171,6 +171,13 @@ export function PosCounter({
   // Tender dialog state.
   const [tenderRows, setTenderRows] = useState<TenderDraft[]>([]);
 
+  // PHASE-061 (W-198 — T-06): the e-receipt checkout toggle — per-sale,
+  // default NONE (fail-closed; the tenant's pos.e_receipt_default resolves
+  // server-side only when the field travels absent). TRANSACTIONAL sends
+  // through the 041 channel ports; a channel with no contact on file skips
+  // honestly server-side (the sale never dies on a receipt).
+  const [eReceipt, setEReceipt] = useState<PosOutboxEntry["sale"]["eReceipt"]>("NONE");
+
   // Sale result + receipt.
   const [saleResult, setSaleResult] = useState<
     | { kind: "POSTED"; invoice: SalesInvoiceRow }
@@ -287,6 +294,10 @@ export function PosCounter({
           orderType: entry.sale.orderType,
           checkId: entry.sale.checkId ?? null,
           offlineReceiptNo: entry.offlineReceiptNo,
+          // PHASE-061 (W-198 — T-06): the queued sale's captured toggle
+          // drains with the payload (absent on old entries → the tenant
+          // default resolves server-side — the additive law).
+          eReceipt: entry.sale.eReceipt ?? null,
         },
       });
       if (result.ok) {
@@ -375,6 +386,9 @@ export function PosCounter({
       })),
     );
     setCustomerId(entry.sale.customerId);
+    // PHASE-061 (W-198 — T-06): the reopened sale restores its captured
+    // e-receipt toggle with the cart (the cashier edits it like any line).
+    setEReceipt(entry.sale.eReceipt ?? "NONE");
   }, []);
 
   // Terminal change → open-shift badge (+ pending check resolution).
@@ -565,6 +579,10 @@ export function PosCounter({
         unitPrice: line.unitPrice,
       })),
       tenders: tenders.map((row) => ({ method: row.method, amount: row.amount })),
+      // PHASE-061 (W-198 — T-06): the e-receipt toggle travels with the
+      // offline payload verbatim (additive — an old queued entry without
+      // the field still drains; absent → the tenant default server-side).
+      eReceipt,
     };
     if (editingClientId !== null) {
       // Edit & resend while offline: keep the SAME OFF- number, update the payload.
@@ -577,6 +595,7 @@ export function PosCounter({
       setSaleResult({ kind: "PENDING_SYNC", offlineReceiptNo: existing?.offlineReceiptNo ?? "" });
       setLines([]);
       setActiveCheck(null);
+      setEReceipt("NONE"); // the per-sale toggle resets with the cart (W-198)
       setEditingClientId(null);
       setNotice(d.posReceiptOfflineNote);
       return;
@@ -599,6 +618,7 @@ export function PosCounter({
     setSaleResult({ kind: "PENDING_SYNC", offlineReceiptNo });
     setLines([]);
     setActiveCheck(null);
+    setEReceipt("NONE"); // the per-sale toggle resets with the cart (W-198)
     setNotice(formatMessage(d.posCounterOfflineQueued, { no: offlineReceiptNo }));
   }
 
@@ -639,6 +659,11 @@ export function PosCounter({
         orderType: activeCheck?.orderType ?? "COUNTER",
         checkId: activeCheck?.id ?? null,
         offlineReceiptNo: editingEntry === null ? null : editingEntry.offlineReceiptNo,
+        // PHASE-061 (W-198 — T-06): the per-sale e-receipt toggle rides
+        // the checkout submit (NONE fail-closed at the counter; the
+        // dispatch is best-effort server-side — the sale never waits on
+        // a receipt).
+        eReceipt,
       },
     });
     setBusy(null);
@@ -661,6 +686,7 @@ export function PosCounter({
     setSaleResult({ kind: "POSTED", invoice: result.data.invoice });
     setLines([]);
     setActiveCheck(null);
+    setEReceipt("NONE"); // the per-sale toggle resets with the cart (W-198)
     setNotice(formatMessage(d.posCounterSalePosted, { no: result.data.invoice.invoiceNo ?? "" }));
     // Receipt preview (same HTML the renderer prints).
     setReceiptLoading(true);
@@ -1373,6 +1399,30 @@ export function PosCounter({
           >
             {d.posTenderAddRow}
           </Button>
+          {/* PHASE-061 (W-198 — T-06): the e-receipt checkout toggle — the
+              per-sale choice the cashier makes at payment. Rendered only
+              when a customer is on the sale (the dispatch resolves the
+              partner's contacts — a walk-in has none; the honest floor,
+              never a hidden send). */}
+          {customerId === null ? (
+            <p className="text-xs text-muted-foreground">{d.posEReceiptNeedCustomer}</p>
+          ) : (
+            <Select
+              label={d.posEReceiptLabel}
+              value={eReceipt ?? "NONE"}
+              onValueChange={(value) =>
+                setEReceipt(
+                  value === "EMAIL" || value === "WHATSAPP" || value === "BOTH" ? value : "NONE",
+                )
+              }
+              options={[
+                { value: "NONE", label: d.posEReceiptNone },
+                { value: "EMAIL", label: d.posEReceiptEmail },
+                { value: "WHATSAPP", label: d.posEReceiptWhatsapp },
+                { value: "BOTH", label: d.posEReceiptBoth },
+              ]}
+            />
+          )}
           <div className="flex justify-end gap-2">
             <Button variant="secondary" onClick={() => setTenderDialog(false)}>
               {d.commonCancel}

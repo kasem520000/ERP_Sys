@@ -1,0 +1,4 @@
+[chain-run-1] CHAIN_216_APPLIED — schema_version=216 · journal=216
+[chain-run-1] outbound source_type union members=11 · POS_E_RECEIPT=true
+[chain-run-1] [check-rls] exit=0 :: > tsx scripts/check-rls.ts | [check-rls] OK — 472 catalog tables
+[chain-run-1] SCRATCH_STOPPED exit=0

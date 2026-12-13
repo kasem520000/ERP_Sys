@@ -758,6 +758,79 @@ function nudgeTemplates(): BuiltinTemplate[] {
   ];
 }
 
+// PHASE-061 (W-198 — T-06, D-06): THE POS E-RECEIPT TEMPLATES — the
+// `pos.e_receipt` builtin pair (EMAIL + WHATSAPP × AR/EN). The variables
+// are the SAFE receipt vocabulary only (the port's whitelist law — the
+// invoice number, the date, the gross total, the customer's name):
+// never item lines, never tender references, never card numbers. The
+// e-receipt is a TRANSACTIONAL send (the checkout toggle honored per
+// sale — NONE|EMAIL|WHATSAPP|BOTH; no consent purpose ever declared).
+const RECEIPT_TOTAL: TemplateVariable = {
+  name: "total_amount",
+  required: true,
+  description: "The sale's formatted gross total / إجمالي البيع منسَّقاً",
+};
+const RECEIPT_DATE: TemplateVariable = {
+  name: "invoice_date",
+  required: true,
+  description: "The sale's date / تاريخ البيع",
+};
+
+function posEReceiptTemplates(): BuiltinTemplate[] {
+  return [
+    {
+      key: "pos.e_receipt",
+      channel: "EMAIL",
+      locale: "ar",
+      module: "pos",
+      subject: `إيصالك الإلكتروني — فاتورة {{invoice_number}}`,
+      body:
+        `عزيزي/عزيزتي {{customer_name}}،\n\n` +
+        `شكراً لزيارتكم! هذا إيصالكم الإلكتروني للفاتورة رقم {{invoice_number}} ` +
+        `بتاريخ {{invoice_date}} بإجمالي {{total_amount}}.\n\n` +
+        `يمكنكم الرجوع إلى هذا الإيصال عند الحاجة.\n\n` +
+        `مع خالص التقدير،\n` +
+        `إدارة نقطة البيع`,
+      variables: [CUSTOMER_NAME, INVOICE_NUMBER, RECEIPT_DATE, RECEIPT_TOTAL],
+    },
+    {
+      key: "pos.e_receipt",
+      channel: "EMAIL",
+      locale: "en",
+      module: "pos",
+      subject: `Your e-receipt — invoice {{invoice_number}}`,
+      body:
+        `Dear {{customer_name}},\n\n` +
+        `Thank you for your visit! This is your electronic receipt for invoice ` +
+        `{{invoice_number}} dated {{invoice_date}}, total {{total_amount}}.\n\n` +
+        `Keep this receipt for your records.\n\n` +
+        `Kind regards,\n` +
+        `The point of sale team`,
+      variables: [CUSTOMER_NAME, INVOICE_NUMBER, RECEIPT_DATE, RECEIPT_TOTAL],
+    },
+    {
+      key: "pos.e_receipt",
+      channel: "WHATSAPP",
+      locale: "ar",
+      module: "pos",
+      body:
+        `مرحباً {{customer_name}}، إيصالكم الإلكتروني للفاتورة رقم {{invoice_number}} ` +
+        `بتاريخ {{invoice_date}} بإجمالي {{total_amount}}. شكراً لزيارتكم!`,
+      variables: [CUSTOMER_NAME, INVOICE_NUMBER, RECEIPT_DATE, RECEIPT_TOTAL],
+    },
+    {
+      key: "pos.e_receipt",
+      channel: "WHATSAPP",
+      locale: "en",
+      module: "pos",
+      body:
+        `Hello {{customer_name}}, your e-receipt for invoice {{invoice_number}} ` +
+        `(dated {{invoice_date}}, total {{total_amount}}). Thank you for your visit!`,
+      variables: [CUSTOMER_NAME, INVOICE_NUMBER, RECEIPT_DATE, RECEIPT_TOTAL],
+    },
+  ];
+}
+
 /**
  * The builtin catalog. Keys are stable public identifiers — NEVER rename
  * (saved dunning ladders reference templateKey values; the completion
@@ -768,6 +841,7 @@ export const BUILTIN_TEMPLATES: readonly BuiltinTemplate[] = Object.freeze([
   ...digestTemplates(),
   ...nudgeTemplates(),
   ...paymentLinkTemplates(),
+  ...posEReceiptTemplates(),
   ...shipmentMilestoneTemplates(),
   ...scheduleDeliveryTemplates(),
   ...reportAlertTemplates(),

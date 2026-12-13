@@ -1370,6 +1370,15 @@ export const MIGRATIONS: readonly string[] = [
   "0213_gift_cards",
   "0214_pos_ext",
   "0215_pos_grants",
+  // PHASE-061 (W-198 — T-06, dated 2026-12-13): THE HONEST FIFTH SLOT —
+  // 0216 the e-receipt outbox source type (POS_E_RECEIPT joins the
+  // source_type union, 10 → 11 members — the 0170/0174/0177 ADDITIVE
+  // full-union re-expression). DATA-ONLY (zero tables — the catalog 472
+  // UNCHANGED; zero RLS rows; the grants stand at 0215). The master
+  // plan's D-01 "no fifth slot" claim was about TABLE slots; the outbox
+  // CHECK widening is the seam's own demand — disclosed at the
+  // migration's own header. The chain 215 → 216.
+  "0216_pos_e_receipt",
 ];
 
 /**

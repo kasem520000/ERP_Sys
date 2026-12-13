@@ -83,6 +83,13 @@ const saleSchema = z.object({
   orderType: z.enum(["DINE_IN", "TAKEAWAY", "DELIVERY", "COUNTER"]).default("COUNTER"),
   checkId: UUID.nullable().optional(),
   offlineReceiptNo: z.string().min(1).max(60).nullable().optional(),
+  // PHASE-061 (W-198 — T-06, dated 2026-12-13): the e-receipt checkout
+  // toggle (D-06's additive field — the THREE pin sites together: this
+  // schema + the PosSaleService input + the contracts'
+  // posSaleCommandSchema). Absent → the tenant's pos.e_receipt_default
+  // settings row (the D-15 honest re-bind — a tenant_settings row,
+  // never a column).
+  eReceipt: z.enum(["NONE", "EMAIL", "WHATSAPP", "BOTH"]).nullable().optional(),
 });
 
 const returnSchema = z.object({
@@ -310,6 +317,7 @@ export class PosController {
         orderType: input.orderType,
         checkId: input.checkId ?? null,
         offlineReceiptNo: input.offlineReceiptNo ?? null,
+        eReceipt: input.eReceipt ?? null,
         actorId: identity.userId,
       }),
     );

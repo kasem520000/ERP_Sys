@@ -804,7 +804,15 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // grants block (the FIVE pos.* keys — the drift 454 -> 459
     // zero-drift from the first increment + the pos.retail_suite flag).
     // The catalog 465 -> 472 (+7 tables); the chain 211 -> 215.
-    expect(files.at(-1)?.tag).toBe("0215_pos_grants");
+    // PHASE-061 (W-198 — T-06, dated 2026-12-13): THE HONEST FIFTH SLOT —
+    // 0216 the e-receipt outbox source type (POS_E_RECEIPT joins the
+    // union, 10 -> 11 — the 0170/0174/0177 ADDITIVE full-union
+    // re-expression; DATA-ONLY: zero tables, the catalog 472 UNCHANGED).
+    // The plan's D-01 "no fifth slot" claim was about TABLE slots — the
+    // outbox CHECK widening disclosed at the migration's own header; the
+    // chain 215 -> 216. This reader's copy extended in the SAME
+    // increment (the W-134 mirror class).
+    expect(files.at(-1)?.tag).toBe("0216_pos_e_receipt");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {

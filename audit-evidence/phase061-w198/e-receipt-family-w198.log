@@ -1,0 +1,13 @@
+ ✓ src/__db__/sales/golden.spec.ts (10 tests) 1540ms
+   ✓ G-03 — delivery note (flow A): COGS at issue, no AR; converts to invoice > posts DR COGS · CR INVENTORY at issue cost and converts to a revenue-only invoice (BR-007)  559ms
+ ✓ src/__db__/pos/pos-depth-explain-budgets.db.spec.ts (8 tests) 1169ms
+ ✓ src/__db__/sales/returns.db.spec.ts (5 tests) 709ms
+ ✓ src/__db__/pos/e-receipts.db.spec.ts (6 tests) 537ms
+ ✓ src/__db__/pos/gift-cards.db.spec.ts (6 tests) 335ms
+ ✓ src/__db__/pos/loyalty-sweep-tiers.db.spec.ts (6 tests) 238ms
+ ✓ src/__db__/pos/golden.spec.ts (5 tests) 286ms
+ ✓ src/__db__/pos/gift-card-liability.db.spec.ts (4 tests) 204ms
+ ✓ src/__db__/sales/composites-golden.spec.ts (4 tests) 152ms
+ ✓ src/__db__/pos/loyalty-core.db.spec.ts (8 tests) 186ms
+ Test Files  10 passed (10)
+      Tests  62 passed (62)

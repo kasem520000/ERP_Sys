@@ -3317,6 +3317,13 @@ export interface Dictionary {
   posTenderErrOverflow: string;
   posTenderErrUnderpaid: string;
 
+  posEReceiptLabel: string;
+  posEReceiptNone: string;
+  posEReceiptEmail: string;
+  posEReceiptWhatsapp: string;
+  posEReceiptBoth: string;
+  posEReceiptNeedCustomer: string;
+
   posReceiptTitle: string;
   posReceiptPrint: string;
   posReceiptLoading: string;
@@ -14117,6 +14124,13 @@ const ar: Dictionary = {
   posTenderErrOverflow: "مجموع الدفع يتجاوز الإجمالي بكثير — راجع البنود.",
   posTenderErrUnderpaid: "مجموع الدفع أقل من الإجمالي.",
 
+  posEReceiptLabel: "الإيصال الإلكتروني",
+  posEReceiptNone: "بدون إيصال إلكتروني",
+  posEReceiptEmail: "بريد إلكتروني",
+  posEReceiptWhatsapp: "واتساب",
+  posEReceiptBoth: "بريد + واتساب",
+  posEReceiptNeedCustomer: "اختر عميلاً لإرسال إيصال إلكتروني بعد إتمام البيع.",
+
   posReceiptTitle: "معاينة الإيصال",
   posReceiptPrint: "طباعة",
   posReceiptLoading: "جارٍ تحميل الإيصال…",
@@ -24846,6 +24860,13 @@ const en: Dictionary = {
   posTenderErrInvalid: "Invalid tender amount — must be a positive decimal.",
   posTenderErrOverflow: "Tendered total far exceeds the sale total — review the rows.",
   posTenderErrUnderpaid: "Tendered total is below the sale total.",
+
+  posEReceiptLabel: "E-receipt",
+  posEReceiptNone: "No e-receipt",
+  posEReceiptEmail: "Email",
+  posEReceiptWhatsapp: "WhatsApp",
+  posEReceiptBoth: "Email + WhatsApp",
+  posEReceiptNeedCustomer: "Select a customer to send an e-receipt once the sale completes.",
 
   posReceiptTitle: "Receipt preview",
   posReceiptPrint: "Print",
