@@ -699,6 +699,16 @@ export async function AppShell({
   const otherHref = `/${other}${pagePath === "" ? "" : `/${pagePath}`}`;
   const activePath = activePathFor(pagePath);
 
+  // PHASE-062 (W-211 — TB-03): the tenant branding read (the chrome
+  // accent application) — failure ⇒ the default brand (never a broken
+  // shell); the accessible fallback maps the accent onto the primary
+  // token slot ONLY when white-on-accent passes AA (the token-contrast
+  // gate's own law — never free-form color).
+  const brandingPromise = fetchApi<{
+    accentPrimary: string | null;
+    enabled: boolean;
+  }>("ux/branding").catch(() => null);
+
   // Server-resolved navigation (NAVIGATION_MODEL §2): groups + shortcuts,
   // permission/entitlement-filtered by the API. Failure ⇒ no navigation.
   // T19-WEB (PHASE-014): the derived entitlements payload resolves in
@@ -825,7 +835,37 @@ export async function AppShell({
     </div>
   ) : null;
 
+  // PHASE-062 (W-211 — TB-03): the chrome accent — the accessible
+  // fallback maps the tenant's accent onto the primary token slot ONLY
+  // when white-on-accent passes AA (never free-form color; the default
+  // stays otherwise — TB-13's own law).
+  const brandingResult = await brandingPromise;
+  const brandAccent =
+    brandingResult !== null &&
+    brandingResult.ok &&
+    brandingResult.data.enabled &&
+    typeof brandingResult.data.accentPrimary === "string" &&
+    /^#[0-9A-Fa-f]{6}$/.test(brandingResult.data.accentPrimary)
+      ? (() => {
+          const hex = brandingResult.data.accentPrimary as string;
+          const channel = (raw: string): number => {
+            const v = Number.parseInt(raw, 16) / 255;
+            return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+          };
+          const lum =
+            0.2126 * channel(hex.slice(1, 3)) +
+            0.7152 * channel(hex.slice(3, 5)) +
+            0.0722 * channel(hex.slice(5, 7));
+          const whiteContrast = 1.05 / (lum + 0.05);
+          return whiteContrast >= 4.5 ? hex : null;
+        })()
+      : null;
+
   return (
+    <div
+      style={brandAccent !== null ? { ["--erp-color-primary-600" as string]: brandAccent } : undefined}
+      className="contents"
+    >
     <ShellWithSearch
       locale={locale}
       dir={locale === "ar" ? "rtl" : "ltr"}
@@ -854,5 +894,6 @@ export async function AppShell({
         </div>
       </ReadOnlyProvider>
     </ShellWithSearch>
+    </div>
   );
 }

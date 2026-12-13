@@ -12,7 +12,7 @@ import type { JSX } from "react";
 import { LoginForm } from "../../../components/login-form";
 import { PublicShell } from "../../../components/public-shell";
 import { getDictionary, isLocale, type Locale } from "../../../i18n/dictionaries";
-import { getSessionToken } from "../../../lib/server-api";
+import { fetchApi, getSessionToken } from "../../../lib/server-api";
 
 /** Only internal locale-prefixed paths are honored (open-redirect guard). */
 function safeNext(rawNext: string | string[] | undefined, locale: Locale): string | undefined {
@@ -38,6 +38,34 @@ export default async function LoginPage({
   const d = getDictionary(localeValue);
 
   const token = await getSessionToken();
+
+  // PHASE-062 (W-211 — TB-03): the branded login link — ?tenant=<name>
+  // resolves the tenant's ENABLED public branding (the logo/tagline/
+  // accent; public-safe fields only — the public summary endpoint); an
+  // unknown tenant or no branding renders the default brand.
+  const resolvedParams = await searchParams;
+  const rawTenant = Array.isArray(resolvedParams.tenant)
+    ? resolvedParams.tenant[0]
+    : resolvedParams.tenant;
+  let branding: {
+    logoStorageKey: string | null;
+    accentPrimary: string | null;
+    accentSecondary: string | null;
+    tagline: string | null;
+    enabled: boolean;
+  } | null = null;
+  if (typeof rawTenant === "string" && rawTenant !== "") {
+    const summary = await fetchApi<{
+      logoStorageKey: string | null;
+      accentPrimary: string | null;
+      accentSecondary: string | null;
+      tagline: string | null;
+      enabled: boolean;
+    } | null>(`ux/branding/public?tenant=${encodeURIComponent(rawTenant)}`);
+    if (summary.ok) {
+      branding = summary.data;
+    }
+  }
   if (token !== undefined) {
     redirect(`/${locale}`);
   }
@@ -45,7 +73,7 @@ export default async function LoginPage({
   const next = safeNext((await searchParams).next, localeValue);
 
   return (
-    <PublicShell locale={localeValue} pagePath="login" title={d.loginTitle}>
+    <PublicShell locale={localeValue} pagePath="login" title={d.loginTitle} branding={branding}>
       <LoginForm locale={localeValue} next={next} />
       <p>
         <a

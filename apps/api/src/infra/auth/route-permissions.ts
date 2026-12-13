@@ -6150,6 +6150,15 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/pos/hardware/profiles/:id",
     permission: "pos.hardware",
   },
+  // PHASE-062 (W-211 — T-03, D-04): the white-label branding write —
+  // the owner's own key (platform.branding.manage, matrix §3.38) + the
+  // plan-gated flag platform.theming.branding (CR-36 f, fail-closed at
+  // the decorator). ROUTE_PERMISSIONS 1,719 → 1,720.
+  {
+    method: "PUT",
+    path: "/api/v1/ux/branding",
+    permission: "platform.branding.manage",
+  },
   {
     method: "POST",
     path: "/api/v1/pos/hardware/profiles/:id/test-result",
@@ -9551,6 +9560,10 @@ export const SESSION_ROUTES: readonly { method: string; path: string }[] = [
   // least-privilege floor the master plan §0b discloses).
   { method: "GET", path: "/api/v1/ux/preferences" },
   { method: "PUT", path: "/api/v1/ux/preferences" },
+  // PHASE-062 (W-211 — T-03): the branding READ is a session route —
+  // every tenant member's chrome applies it (the logo + the accent
+  // tokens); the WRITE is the owner's own key below.
+  { method: "GET", path: "/api/v1/ux/branding" },
   // PHASE-004: BR-039 derived-only UI payload — every tenant member reads it.
   { method: "GET", path: "/api/v1/tenancy/entitlements" },
   // PHASE-015: BR-039 derived-only effective config (L6 overlay + L9
@@ -9673,6 +9686,12 @@ export const SESSION_ROUTES: readonly { method: string; path: string }[] = [
  */
 export const PUBLIC_ROUTES: readonly { method: string; path: string }[] = [
   { method: "POST", path: "/api/v1/identity/sessions" },
+  // PHASE-062 (W-211 — T-03): the login screen's pre-auth branding
+  // summary — public-safe fields ONLY (the logo reference, the two
+  // accents, the tagline — never secrets; the tenants table carries no
+  // slug axis, the branded login link carries the tenant's own name).
+  // PUBLIC_ROUTES 32 → 33.
+  { method: "GET", path: "/api/v1/ux/branding/public" },
   { method: "POST", path: "/api/v1/identity/sessions/refresh" },
   { method: "POST", path: "/api/v1/identity/password-resets" },
   { method: "PUT", path: "/api/v1/identity/password-resets/:token" },

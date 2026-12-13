@@ -2202,6 +2202,23 @@ export const NAV_ITEMS: readonly NavItem[] = [
     archetype: "settings",
     order: 135,
   },
+  // PHASE-062 (W-211 — T-03, D-04): the white-label branding studio —
+  // the tenant's own logo/colors/login configuration (TB-03, the audit's
+  // «biggest wasted revenue opportunity»); plan-gated by
+  // platform.theming.branding (CR-36 f) + the owner's own key
+  // platform.branding.manage (matrix §3.38).
+  {
+    id: "settings.branding",
+    parentGroup: "settings",
+    label: { ar: "الهوية البصرية", en: "Branding studio" },
+    icon: "palette",
+    route: "/settings/branding",
+    featureKey: "platform.theming.branding",
+    permission: "platform.branding.manage",
+    branchScoped: false,
+    archetype: "settings",
+    order: 137,
+  },
   // PHASE-059 (W-168 — T-16, D-19, dated 2026-12-11): the tenant
   // session-plane IP allowlist's settings row — the owner's own
   // security surface over the 0200 register (the exact-match law:

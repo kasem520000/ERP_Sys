@@ -17,6 +17,10 @@ import {
   Archive,
   Banknote,
   Barcode,
+  // PHASE-062 (W-211 — T-03): the branding studio's palette glyph
+  // (one-line registry review entry): non-directional (a color-picker
+  // concept, never a playback directional; tested AR+EN).
+  Palette,
   Boxes,
   Building2,
   Calendar,
@@ -325,6 +329,10 @@ export const ICON_REGISTRY = {
   // POS hardware panel's printer glyph — non-directional (a device concept,
   // never a playback directional; tested AR+EN like every nav icon).
   "printer": Printer,
+  // PHASE-062 (W-211 — T-03) nav icon (one-line registry review entry): the
+  // branding studio's palette glyph — non-directional (a color-picker
+  // concept, never a playback directional; tested AR+EN).
+  "palette": Palette,
 } as const;
 
 export type IconName = keyof typeof ICON_REGISTRY;

@@ -24,6 +24,22 @@ export interface Dictionary {
   themeLight: string;
   themeDark: string;
   themeSystem: string;
+  // PHASE-062 (W-211 — TB-03): the branding studio's labels.
+  brandingTitle: string;
+  brandingSubtitle: string;
+  brandingLogo: string;
+  brandingLogoHint: string;
+  brandingPrimary: string;
+  brandingSecondary: string;
+  brandingTagline: string;
+  brandingEnable: string;
+  brandingEnabled: string;
+  brandingDisabled: string;
+  brandingSave: string;
+  brandingSaving: string;
+  brandingSaved: string;
+  brandingNeedsColorOrLogo: string;
+  brandingHexHint: string;
   signOut: string;
   loading: string;
   phaseNote: string;
@@ -10969,6 +10985,21 @@ const ar: Dictionary = {
   themeLight: "فاتح",
   themeDark: "داكن",
   themeSystem: "السمة",
+  brandingTitle: "الهوية البصرية للمستأجر",
+  brandingSubtitle: "الشعار والألوان وشاشة الدخول — تتطلب خطة مؤهلة",
+  brandingLogo: "مفتاح تخزين الشعار",
+  brandingLogoHint: "مفتاح الملف المرفوع في مخزن الملفات، مثل logos/acme.png",
+  brandingPrimary: "اللون الأساسي",
+  brandingSecondary: "اللون الثانوي",
+  brandingTagline: "شعار شاشة الدخول",
+  brandingEnable: "تفعيل الهوية",
+  brandingEnabled: "الهوية مفعّلة",
+  brandingDisabled: "معطّلة",
+  brandingSave: "حفظ",
+  brandingSaving: "جارٍ الحفظ…",
+  brandingSaved: "تم الحفظ",
+  brandingNeedsColorOrLogo: "يتطلب شعاراً أو لوناً أساسياً قبل التفعيل",
+  brandingHexHint: "صيغة HEX من ستة أرقام تبدأ بالمربّع #",
   signOut: "تسجيل الخروج",
   loading: "جارٍ التحميل...",
   phaseNote: "واجهة المرحلة 003 (PHASE-003) — الدخول والجلسات والشاشات الإدارية عبر وسيط الويب الآمن (BFF).",
@@ -21870,6 +21901,21 @@ const en: Dictionary = {
   themeLight: "Light",
   themeDark: "Dark",
   themeSystem: "Theme",
+  brandingTitle: "Tenant branding studio",
+  brandingSubtitle: "The logo, brand colors, and the login screen — an entitled plan required",
+  brandingLogo: "Logo storage key",
+  brandingLogoHint: "The uploaded file's storage key, e.g. logos/acme.png",
+  brandingPrimary: "Primary accent",
+  brandingSecondary: "Secondary accent",
+  brandingTagline: "Login-screen tagline",
+  brandingEnable: "Enable branding",
+  brandingEnabled: "Branding enabled",
+  brandingDisabled: "Disabled",
+  brandingSave: "Save",
+  brandingSaving: "Saving…",
+  brandingSaved: "Saved",
+  brandingNeedsColorOrLogo: "A logo or a primary color is required before enabling",
+  brandingHexHint: "Six-digit HEX form starting with #",
   signOut: "Sign out",
   loading: "Loading...",
   phaseNote: "PHASE-003 UI — sign-in, sessions and admin screens via the secure web BFF.",

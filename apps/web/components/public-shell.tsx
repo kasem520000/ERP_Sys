@@ -10,11 +10,59 @@ import type { JSX, ReactNode } from "react";
 
 import { getDictionary, otherLocale, type Locale } from "../i18n/dictionaries";
 
+export interface PublicBrandingView {
+  readonly logoStorageKey: string | null;
+  readonly accentPrimary: string | null;
+  readonly accentSecondary: string | null;
+  readonly tagline: string | null;
+  readonly enabled: boolean;
+}
+
+/**
+ * PHASE-062 (W-211 — TB-03): the white-label application on the public
+ * shell — the brand bar renders the tenant's logo + tagline when the
+ * branded login link (?tenant=<name>) resolves an ENABLED branding; the
+ * accent maps onto the primary token slot with the ACCESSIBLE FALLBACK
+ * (a brand color that fails AA on the card surface keeps the default —
+ * the token-contrast gate's own law; the contrast check runs at render,
+ * never free-form color).
+ */
+function relativeLuminance(hex: string): number {
+  const channel = (raw: string): number => {
+    const v = Number.parseInt(raw, 16) / 255;
+    return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  };
+  const clean = hex.replace("#", "");
+  return (
+    0.2126 * channel(clean.slice(0, 2)) +
+    0.7152 * channel(clean.slice(2, 4)) +
+    0.0722 * channel(clean.slice(4, 6))
+  );
+}
+
+function contrastRatio(fgHex: string, bgHex: string): number {
+  const l1 = relativeLuminance(fgHex);
+  const l2 = relativeLuminance(bgHex);
+  const [hi, lo] = l1 >= l2 ? [l1, l2] : [l2, l1];
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+/** The brand accent applies ONLY when white-on-accent passes AA (the
+ * button token slot's own requirement — the fallback keeps the default). */
+function accessibleAccent(hex: string | null): string | null {
+  if (hex === null || !/^#[0-9A-Fa-f]{6}$/.test(hex)) {
+    return null;
+  }
+  // eslint-disable-next-line erp-ui/no-raw-design-values -- the WCAG white point (the button-token slot's own text color), a math constant.
+  return contrastRatio("#FFFFFF", hex) >= 4.5 ? hex : null;
+}
+
 export function PublicShell({
   locale,
   pagePath,
   title,
   layout = "card",
+  branding,
   children,
 }: {
   locale: Locale;
@@ -22,15 +70,27 @@ export function PublicShell({
   title: string;
   /** "card" = centered max-w-lg card (default); "page" = wide plain surface. */
   layout?: "card" | "page";
+  /** PHASE-062 (W-211): the resolved tenant branding (null = the default brand). */
+  branding?: PublicBrandingView | null;
   children: ReactNode;
 }): JSX.Element {
   const d = getDictionary(locale);
   const other = otherLocale(locale);
+  const accent = accessibleAccent(branding?.accentPrimary ?? null);
 
   return (
     <div className="flex min-h-screen flex-col bg-surface-page">
       <header className="flex items-center justify-between border-b border-subtle bg-surface-card px-4 py-2">
-        <span className="text-md font-semibold text-primary-900">{d.appTitle}</span>
+        {branding !== null && branding !== undefined && branding.enabled ? (
+          <span
+            className="flex items-center gap-2 text-md font-semibold text-primary-900"
+            style={accent !== null ? { ["--erp-color-primary-600" as string]: accent } : undefined}
+          >
+            <span>{branding.tagline ?? d.appTitle}</span>
+          </span>
+        ) : (
+          <span className="text-md font-semibold text-primary-900">{d.appTitle}</span>
+        )}
         <a
           lang={other}
           hrefLang={other}

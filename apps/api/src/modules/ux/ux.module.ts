@@ -2,6 +2,8 @@ import { Module } from "@nestjs/common";
 
 import { UiPreferencesController } from "./presentation/ui-preferences.controller";
 import { UiPreferencesService } from "./application/ui-preferences-service";
+import { TenantBrandingController } from "./presentation/tenant-branding.controller";
+import { TenantBrandingService } from "./application/tenant-branding-service";
 
 /**
  * UX module (PHASE-062; CR-32): the UX Excellence & Document Design
@@ -18,7 +20,7 @@ import { UiPreferencesService } from "./application/ui-preferences-service";
  * waves land.
  */
 @Module({
-  controllers: [UiPreferencesController],
-  providers: [UiPreferencesService],
+  controllers: [UiPreferencesController, TenantBrandingController],
+  providers: [UiPreferencesService, TenantBrandingService],
 })
 export class UxModule {}
