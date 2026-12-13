@@ -142,11 +142,22 @@ const EXPECTED: Record<string, string> = {
   "--erp-numerals": "latin",
 };
 
-function parseCssCustomProps(css: string): Map<string, string> {
+/**
+ * PHASE-062 (W-210 — TB-01): the .dark scope's own token table — parsed
+ * from the scope block only (the :root map above stays the authoritative
+ * light surface). The dark set is the §17 canon (DESIGN_TOKENS.md §17 —
+ * the semantic re-binds + the neutral inversion), byte-verified here and
+ * AA-verified by check:token-contrast's dark rows.
+ */
+function parseScopeProps(css: string, scope: string): Map<string, string> {
   const map = new Map<string, string>();
+  const start = css.indexOf(scope);
+  if (start === -1) return map;
+  const end = css.indexOf("\n}", start);
+  const block = end === -1 ? css.slice(start) : css.slice(start, end);
   const re = /(--erp-[a-z0-9-]+)\s*:\s*([^;]+);/g;
   let match: RegExpExecArray | null;
-  while ((match = re.exec(css)) !== null) {
+  while ((match = re.exec(block)) !== null) {
     const name = match[1];
     const value = match[2];
     if (name !== undefined && value !== undefined) map.set(name, value.trim());
@@ -155,7 +166,9 @@ function parseCssCustomProps(css: string): Map<string, string> {
 }
 
 describe("token layer byte-matches DESIGN_TOKENS.md", () => {
-  const css = parseCssCustomProps(tokensCss);
+  // PHASE-062 (W-210): the :ROOT scope is the authoritative light map —
+  // the .dark/@media-print re-binds later in the file never shadow it.
+  const css = parseScopeProps(tokensCss, ":root {");
 
   it("tokens.css declares every documented token with the documented value", () => {
     const missing: string[] = [];
@@ -263,6 +276,41 @@ describe("token layer byte-matches DESIGN_TOKENS.md", () => {
     expectEqual("--erp-ease-standard", tokens.motion.easeStandard);
     expectEqual("--erp-ease-enter", tokens.motion.easeEnter);
     expectEqual("--erp-ease-exit", tokens.motion.easeExit);
+  });
+
+  it("§17 dark scope re-binds the documented dark table (PHASE-062 W-210 — TB-01)", () => {
+    const dark = parseScopeProps(tokensCss, ".dark {");
+    const DARK_EXPECTED: Record<string, string> = {
+      "--erp-color-gray-50": "#030712",
+      "--erp-color-gray-100": "#111827",
+      "--erp-color-gray-700": "#D1D5DB",
+      "--erp-color-gray-900": "#F3F4F6",
+      "--erp-color-gray-950": "#F9FAFB",
+      "--erp-surface-page": "#030712",
+      "--erp-surface-card": "#111827",
+      "--erp-surface-sunken": "#1F2937",
+      "--erp-border-subtle": "#1F2937",
+      "--erp-border-default": "#374151",
+      "--erp-border-strong": "#4B5563",
+      "--erp-focus-ring": "#5EEAD4",
+      "--erp-color-success-tint-bg": "#052E1A",
+      "--erp-color-success-tint-text": "#86EFAC",
+      "--erp-color-danger-tint-bg": "#450A0A",
+      "--erp-color-danger-tint-text": "#FCA5A5",
+    };
+    for (const [name, value] of Object.entries(DARK_EXPECTED)) {
+      expect(dark.get(name), `${name} in the .dark scope`).toBe(value);
+    }
+    // color-scheme rides the dark scope (native controls + scrollbars).
+    expect(tokensCss).toContain(".dark {\n  color-scheme: dark;");
+  });
+
+  it("prints ALWAYS render paper-light (the @media print re-pin — the phase doc's own law)", () => {
+    const printIdx = tokensCss.indexOf("@media print {");
+    expect(printIdx).toBeGreaterThan(-1);
+    const printScope = parseScopeProps(tokensCss.slice(printIdx), ":root,");
+    expect(printScope.get("--erp-surface-card")).toBe("#FFFFFF");
+    expect(printScope.get("--erp-color-gray-900")).toBe("#111827");
   });
 
   it("§9 density measurements match the documented compact/comfortable table", () => {

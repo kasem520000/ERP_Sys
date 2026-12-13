@@ -31,7 +31,32 @@ export default async function RootLayout({
     notFound();
   }
   return (
-    <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}>
+    <html
+      lang={locale}
+      dir={locale === "ar" ? "rtl" : "ltr"}
+      // PHASE-062 (W-210 — TB-01): the no-FOUC contract — the inline
+      // script runs before first paint (suppressedHydrationWarning: the
+      // class lands client-side from the persisted preference BEFORE
+      // React hydrates, so the attribute intentionally differs from the
+      // server render; the toggle reconciles it after mount).
+      suppressHydrationWarning
+    >
+      <head>
+        <script
+          // The no-FOUC theme bootstrap (never user content; the
+          // localStorage value only ever maps to the FIXED class list —
+          // light/dark/system — never free-form input reaches the DOM).
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){try{var t=localStorage.getItem('erp.theme')||'system';" +
+              "var d=t==='dark'||(t==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);" +
+              "if(d){document.documentElement.classList.add('dark');}" +
+              "var den=localStorage.getItem('erp.density');" +
+              "if(den==='compact'||den==='comfortable'){document.documentElement.dataset.density=den;}" +
+              "}catch(e){}})();",
+          }}
+        />
+      </head>
       <body>
         <main>{children}</main>
       </body>

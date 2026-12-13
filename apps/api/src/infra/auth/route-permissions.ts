@@ -9545,6 +9545,12 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
  */
 export const SESSION_ROUTES: readonly { method: string; path: string }[] = [
   { method: "GET", path: "/api/v1/identity/sessions/current" },
+  // PHASE-062 (W-210 — T-02): the UX preferences SELF-PLANE — every
+  // authenticated user reads/writes their OWN row (the session's userId,
+  // never the body); the permission catalog gains NO key (the
+  // least-privilege floor the master plan §0b discloses).
+  { method: "GET", path: "/api/v1/ux/preferences" },
+  { method: "PUT", path: "/api/v1/ux/preferences" },
   // PHASE-004: BR-039 derived-only UI payload — every tenant member reads it.
   { method: "GET", path: "/api/v1/tenancy/entitlements" },
   // PHASE-015: BR-039 derived-only effective config (L6 overlay + L9

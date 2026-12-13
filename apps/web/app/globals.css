@@ -19,6 +19,13 @@
 html {
   background-color: var(--erp-surface-page);
 }
+/* PHASE-062 (W-210 — TB-01): dark mode rides the .dark html class; the
+   body text flips to the light neutral (the §17 inversion — gray-900 in
+   the dark scope IS the light #F3F4F6); the class swap is instant, no
+   reload (the tokens re-bind through the var() chain). */
+html.dark body {
+  color: var(--erp-color-gray-100);
+}
 body {
   margin: 0;
   min-height: 100vh;

@@ -1,0 +1,10 @@
+=== PHASE-062 W-210 DARK MODE GATES (2026-12-13T14:28:07Z) ===
+the dark token set: the .dark scope (§17 — the semantic re-binds + the neutral inversion + the TEXT-serving primary steps 700/800/900 re-bound to the documented dark teals; the BUTTON step 600 static — the 0 text-primary-600 usages verified, the roles never share a step) + prints-always-light (the @media print re-pin)
+theme.css references the erp vars (light mode byte-identical — the :root values equal the verbatim hex; the .dark re-binds flow through the var() chain)
+the toggle: 5/5 unit green (the persistence ladder law + the failed-sync-never-rolls-back + the system-follow listener)
+the service floor: 7/7 unit green (the enum/route/sidebar/tour shapes)
+the tokens suite: 6/6 green (the light map scoped to :root + the dark table + the print re-pin)
+check:token-contrast: ALL PASS BOTH MODES — 13 dark rows added (the weakest pair white-on-primary-600 dark 5.47:1; the strongest gray-900 dark 16.12:1); the gate already stood in local-gate.sh (the blocking promotion pre-dated 062 — the DARK coverage is this wave's addition, disclosed)
+the full web suite 699/699 (121 files — up from 694, the 5 new toggle tests) · the api battery 1,500/1,500 (120 files — the 7 new service tests)
+typecheck 8/8 · lint 8/8 · docs:validate 35/35 · i18n 10,381 = 10,381 (+3 keys ×2)
+THE BUILDER CATCHES repaired + re-proven in the same increment: the TS readonly/narrowing class (the mutable patch draft + the explicit type guards) + the unknown-eslint-rule class (the disable dropped)

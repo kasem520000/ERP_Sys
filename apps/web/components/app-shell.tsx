@@ -27,6 +27,7 @@ import { fetchApi } from "../lib/server-api";
 import { formatMessage } from "../lib/messages";
 import { LogoutButton } from "./logout-button";
 import { NotificationBell } from "./notification-bell";
+import { ThemeToggle } from "./theme-toggle";
 import { ShellWithSearch } from "./shell-with-search";
 
 /** Registry routes are sidebar `route` values; pagePath is the URL segment. */
@@ -794,6 +795,13 @@ export async function AppShell({
         <Icon name="languages" size={14} />
         <span>{d.switchLabel}</span>
       </a>
+      {/* PHASE-062 (W-210 — TB-01): the dark-mode toggle (the instant
+          switch + the localStorage-first / server-second persistence). */}
+      <ThemeToggle
+        labelLight={d.themeLight}
+        labelDark={d.themeDark}
+        labelSystem={d.themeSystem}
+      />
       <NotificationBell locale={locale} />
       <LogoutButton locale={locale} label={d.signOut} />
     </div>

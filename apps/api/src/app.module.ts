@@ -79,6 +79,9 @@ import { CommissionsModule } from "./modules/sales/commissions.module";
 import { ReportingModule } from "./modules/reporting/reporting.module";
 import { AnalyticsModule } from "./modules/analytics/analytics.module";
 import { PosModule } from "./modules/pos/pos.module";
+// PHASE-062 (W-210 — T-02): the UX Excellence module opens with the UI
+// preferences self-plane (the theme/numerals/density persistence).
+import { UxModule } from "./modules/ux/ux.module";
 import { SyncModule } from "./modules/sync/sync.module";
 import { GovernanceModule } from "./modules/governance/governance.module";
 import { PlatformOpsModule } from "./modules/platform_ops/platform_ops.module";
@@ -140,6 +143,7 @@ import { UsageLimitGuard } from "./infra/auth/usage-limit.guard";
     ReportingModule,
     AnalyticsModule,
     PosModule,
+    UxModule,
     SyncModule,
     // PHASE-058 (W-140 — T-08): the governance module — the DSR register
     // first (the GDPR/CCPA privacy plane); the later 058 waves join it.

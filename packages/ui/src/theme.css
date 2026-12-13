@@ -11,29 +11,29 @@
 @theme {
   /* colors map 1:1 to tokens; Tailwind generates utilities like
      bg-primary-600, text-gray-700, border-subtle */
-  --color-primary-50: #F0FDFA;
-  --color-primary-100: #CCFBF1;
-  --color-primary-200: #99F6E4;
-  --color-primary-300: #5EEAD4;
-  --color-primary-400: #2DD4BF;
-  --color-primary-500: #14B8A6;
-  --color-primary-600: #0F766E;
-  --color-primary-700: #115E59;
-  --color-primary-800: #134E4A;
-  --color-primary-900: #042F2E;
-  --color-primary-950: #032726;
+  --color-primary-50: var(--erp-color-primary-50);
+  --color-primary-100: var(--erp-color-primary-100);
+  --color-primary-200: var(--erp-color-primary-200);
+  --color-primary-300: var(--erp-color-primary-300);
+  --color-primary-400: var(--erp-color-primary-400);
+  --color-primary-500: var(--erp-color-primary-500);
+  --color-primary-600: var(--erp-color-primary-600);
+  --color-primary-700: var(--erp-color-primary-700);
+  --color-primary-800: var(--erp-color-primary-800);
+  --color-primary-900: var(--erp-color-primary-900);
+  --color-primary-950: var(--erp-color-primary-950);
 
-  --color-gray-50: #F9FAFB;
-  --color-gray-100: #F3F4F6;
-  --color-gray-200: #E5E7EB;
-  --color-gray-300: #D1D5DB;
-  --color-gray-400: #9CA3AF;
-  --color-gray-500: #6B7280;
-  --color-gray-600: #4B5563;
-  --color-gray-700: #374151;
-  --color-gray-800: #1F2937;
-  --color-gray-900: #111827;
-  --color-gray-950: #030712;
+  --color-gray-50: var(--erp-color-gray-50);
+  --color-gray-100: var(--erp-color-gray-100);
+  --color-gray-200: var(--erp-color-gray-200);
+  --color-gray-300: var(--erp-color-gray-300);
+  --color-gray-400: var(--erp-color-gray-400);
+  --color-gray-500: var(--erp-color-gray-500);
+  --color-gray-600: var(--erp-color-gray-600);
+  --color-gray-700: var(--erp-color-gray-700);
+  --color-gray-800: var(--erp-color-gray-800);
+  --color-gray-900: var(--erp-color-gray-900);
+  --color-gray-950: var(--erp-color-gray-950);
 
   --color-success-700: #15803D;
   --color-success-bg: #DCFCE7;
@@ -59,16 +59,16 @@
   --color-finance-positive: #15803D;
   --color-finance-negative: #B91C1C;
 
-  --color-surface-page: #F9FAFB;
-  --color-surface-card: #FFFFFF;
-  --color-surface-sunken: #F3F4F6;
-  --color-surface-overlay: rgb(3 7 18 / 0.45);
-  --color-surface-pos: #032726;
-  --color-surface-pos-raised: #042F2E;
+  --color-surface-page: var(--erp-surface-page);
+  --color-surface-card: var(--erp-surface-card);
+  --color-surface-sunken: var(--erp-surface-sunken);
+  --color-surface-overlay: var(--erp-surface-overlay);
+  --color-surface-pos: var(--erp-surface-pos);
+  --color-surface-pos-raised: var(--erp-surface-pos-raised);
 
-  --color-subtle: #E5E7EB;
-  --color-default: #D1D5DB;
-  --color-strong: #9CA3AF;
+  --color-subtle: var(--erp-border-subtle);
+  --color-default: var(--erp-border-default);
+  --color-strong: var(--erp-border-strong);
 
   --font-sans: "IBM Plex Sans Arabic", "Inter", system-ui, sans-serif;
   --font-latin: "Inter", "IBM Plex Sans Arabic", system-ui, sans-serif;

@@ -45,6 +45,22 @@ const MATRIX: Array<{ pair: string; fg: string; bg: string; requirement: number;
   { pair: "info tint text on tint bg", fg: c.info.tintText, bg: c.info.tintBg, requirement: 4.5, label: "DRAFT badge" },
   { pair: "success-info tint text on tint bg", fg: c.successInfo.tintText, bg: c.successInfo.tintBg, requirement: 4.5, label: "APPROVED badge" },
   { pair: "finance-negative on white", fg: c.finance.negative, bg: WHITE, requirement: 4.5, label: "negative amounts" },
+  // PHASE-062 (W-210 — TB-13, the blocking-gate promotion): the DARK
+  // matrix — the §17 dark-scope tokens (DESIGN_TOKENS §17; the semantic
+  // re-binds + the neutral inversion). Both modes verified by the same
+  // blocking gate.
+  { pair: "gray-900 on surface-card (dark)", fg: "#F3F4F6", bg: "#111827", requirement: 4.5, label: "body text — dark mode" },
+  { pair: "gray-700 on surface-card (dark)", fg: "#D1D5DB", bg: "#111827", requirement: 4.5, label: "secondary text — dark mode" },
+  { pair: "gray-600 on surface-card (dark)", fg: "#9CA3AF", bg: "#111827", requirement: 4.5, label: "tertiary/hints — dark mode" },
+  { pair: "primary-700 on surface-card (dark)", fg: "#5EEAD4", bg: "#111827", requirement: 4.5, label: "brand text/links — dark mode" },
+  { pair: "primary-900 on surface-card (dark)", fg: "#99F6E4", bg: "#111827", requirement: 4.5, label: "brand headline — dark mode" },
+  { pair: "white on primary-600 (dark card)", fg: WHITE, bg: "#0F766E", requirement: 4.5, label: "primary buttons — dark mode (static step)" },
+  { pair: "success tint text on tint bg (dark)", fg: "#86EFAC", bg: "#052E1A", requirement: 4.5, label: "POSTED badge — dark mode" },
+  { pair: "warning tint text on tint bg (dark)", fg: "#FCD34D", bg: "#451A03", requirement: 4.5, label: "PENDING badge — dark mode" },
+  { pair: "danger tint text on tint bg (dark)", fg: "#FCA5A5", bg: "#450A0A", requirement: 4.5, label: "error badge — dark mode" },
+  { pair: "info tint text on tint bg (dark)", fg: "#93C5FD", bg: "#172554", requirement: 4.5, label: "DRAFT badge — dark mode" },
+  { pair: "success-info tint text on tint bg (dark)", fg: "#67E8F9", bg: "#083344", requirement: 4.5, label: "APPROVED badge — dark mode" },
+  { pair: "finance-negative on surface-card (dark)", fg: "#FCA5A5", bg: "#111827", requirement: 4.5, label: "negative amounts — dark mode (the danger tint text)" },
 ];
 
 /** Documented approximation — a big drift from the doc's own numbers is a

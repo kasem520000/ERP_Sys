@@ -180,3 +180,119 @@
 :root {
   font-variant-numeric: lining-nums normal;
 }
+
+/* §17 Dark mode (PHASE-062 W-210 — TB-01): the .dark scope re-binds the
+   SEMANTIC layer — surfaces, borders, focus, overlay, shadows — and
+   inverts the neutral gray scale (light usage pairs flip symmetrically:
+   text grays become light, background grays become dark). The brand
+   palette (teal) keeps its mid-tones (AA-verified on both surfaces); the
+   semantic state TINTS gain dark-surface variants. The raw values below
+   are the canonical dark tokens (this file is the ONLY place raw values
+   exist — the dark set joins the §16 contrast matrix, verified by
+   check:token-contrast as a blocking gate). Prints ALWAYS render
+   paper-light (the print scope below re-pins the light values). */
+.dark {
+  color-scheme: dark;
+
+  /* §1 Brand primary — the TEXT-SERVING steps re-bind to the
+     documented dark-surface teals (DESIGN_TOKENS: primary-300 "focus
+     ring on dark surfaces, headline on dark"; primary-200 "subtle
+     borders on tinted chips"). The BUTTON steps stay static:
+     primary-600 is the button background (white text on #0F766E — AA
+     on both surfaces; the 0 text-primary-600 usages verified — the
+     text/bg roles never share a step). */
+  --erp-color-primary-700: #5EEAD4;
+  --erp-color-primary-800: #99F6E4;
+  --erp-color-primary-900: #99F6E4;
+
+  /* §2 Neutrals — inverted for dark surfaces (50↔950, 100↔900, …) */
+  --erp-color-gray-50: #030712;
+  --erp-color-gray-100: #111827;
+  --erp-color-gray-200: #1F2937;
+  --erp-color-gray-300: #374151;
+  --erp-color-gray-400: #4B5563;
+  --erp-color-gray-500: #6B7280;
+  --erp-color-gray-600: #9CA3AF;
+  --erp-color-gray-700: #D1D5DB;
+  --erp-color-gray-800: #E5E7EB;
+  --erp-color-gray-900: #F3F4F6;
+  --erp-color-gray-950: #F9FAFB;
+
+  /* §3 Semantic state tints — dark-surface variants (the -700 solids
+     stay: AA on both surfaces) */
+  --erp-color-success-tint-bg: #052E1A;
+  --erp-color-success-tint-text: #86EFAC;
+  --erp-color-success-tint-border: #14532D;
+  --erp-color-success-info-tint-bg: #083344;
+  --erp-color-success-info-tint-text: #67E8F9;
+  --erp-color-success-info-tint-border: #155E75;
+  --erp-color-warning-tint-bg: #451A03;
+  --erp-color-warning-tint-text: #FCD34D;
+  --erp-color-warning-tint-border: #92400E;
+  --erp-color-danger-tint-bg: #450A0A;
+  --erp-color-danger-tint-text: #FCA5A5;
+  --erp-color-danger-tint-border: #991B1B;
+  --erp-color-info-tint-bg: #172554;
+  --erp-color-info-tint-text: #93C5FD;
+  --erp-color-info-tint-border: #1E40AF;
+
+  /* §5 Surfaces, borders, elevation — the dark re-binds */
+  --erp-surface-page: #030712;
+  --erp-surface-card: #111827;
+  --erp-surface-sunken: #1F2937;
+  --erp-surface-overlay: rgba(0, 0, 0, 0.65);
+  --erp-border-subtle: #1F2937;
+  --erp-border-default: #374151;
+  --erp-border-strong: #4B5563;
+  --erp-shadow-e1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --erp-shadow-e2: 0 2px 4px rgba(0, 0, 0, 0.45);
+  --erp-shadow-e3: 0 4px 12px rgba(0, 0, 0, 0.5);
+  --erp-shadow-e4: 0 8px 24px rgba(0, 0, 0, 0.6);
+
+  /* §11 Focus ring — the documented dark-surface brand ring */
+  --erp-focus-ring: #5EEAD4;
+}
+
+/* Prints ALWAYS render paper-light (PHASE-062 W-210 — the phase doc's
+   own law): the print scope re-pins the light semantic values + the
+   light grays, whatever the html class is. */
+@media print {
+  :root,
+  .dark {
+    color-scheme: light;
+    --erp-surface-page: #F9FAFB;
+    --erp-surface-card: #FFFFFF;
+    --erp-surface-sunken: #F3F4F6;
+    --erp-surface-overlay: rgba(3, 7, 18, 0.45);
+    --erp-border-subtle: #E5E7EB;
+    --erp-border-default: #D1D5DB;
+    --erp-border-strong: #9CA3AF;
+    --erp-color-gray-50: #F9FAFB;
+    --erp-color-gray-100: #F3F4F6;
+    --erp-color-gray-200: #E5E7EB;
+    --erp-color-gray-300: #D1D5DB;
+    --erp-color-gray-400: #9CA3AF;
+    --erp-color-gray-500: #6B7280;
+    --erp-color-gray-600: #4B5563;
+    --erp-color-gray-700: #374151;
+    --erp-color-gray-800: #1F2937;
+    --erp-color-gray-900: #111827;
+    --erp-color-gray-950: #030712;
+    --erp-color-success-tint-bg: #DCFCE7;
+    --erp-color-success-tint-text: #166534;
+    --erp-color-success-tint-border: #BBF7D0;
+    --erp-color-success-info-tint-bg: #CFFAFE;
+    --erp-color-success-info-tint-text: #155E75;
+    --erp-color-success-info-tint-border: #A5F3FC;
+    --erp-color-warning-tint-bg: #FEF3C7;
+    --erp-color-warning-tint-text: #92400E;
+    --erp-color-warning-tint-border: #FDE68A;
+    --erp-color-danger-tint-bg: #FEE2E2;
+    --erp-color-danger-tint-text: #991B1B;
+    --erp-color-danger-tint-border: #FECACA;
+    --erp-color-info-tint-bg: #DBEAFE;
+    --erp-color-info-tint-text: #1E40AF;
+    --erp-color-info-tint-border: #BFDBFE;
+    --erp-focus-ring: #0F766E;
+  }
+}

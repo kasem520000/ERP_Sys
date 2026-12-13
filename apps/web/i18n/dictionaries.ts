@@ -20,6 +20,10 @@ export const defaultLocale: Locale = "ar";
 export interface Dictionary {
   appTitle: string;
   switchLabel: string;
+  // PHASE-062 (W-210 — TB-01): the theme toggle's labels.
+  themeLight: string;
+  themeDark: string;
+  themeSystem: string;
   signOut: string;
   loading: string;
   phaseNote: string;
@@ -10962,6 +10966,9 @@ export interface Dictionary {
 const ar: Dictionary = {
   appTitle: "منصة الأعمال الشاملة",
   switchLabel: "English",
+  themeLight: "فاتح",
+  themeDark: "داكن",
+  themeSystem: "السمة",
   signOut: "تسجيل الخروج",
   loading: "جارٍ التحميل...",
   phaseNote: "واجهة المرحلة 003 (PHASE-003) — الدخول والجلسات والشاشات الإدارية عبر وسيط الويب الآمن (BFF).",
@@ -21860,6 +21867,9 @@ const ar: Dictionary = {
 const en: Dictionary = {
   appTitle: "Universal Business ERP",
   switchLabel: "العربية",
+  themeLight: "Light",
+  themeDark: "Dark",
+  themeSystem: "Theme",
   signOut: "Sign out",
   loading: "Loading...",
   phaseNote: "PHASE-003 UI — sign-in, sessions and admin screens via the secure web BFF.",
