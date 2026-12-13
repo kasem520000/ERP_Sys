@@ -817,7 +817,15 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // the 055 0159 precedent adapted: pre-tenant exact-hash SECURITY
     // DEFINER projection; DATA-ONLY: one function + grants, the catalog
     // 472 UNCHANGED). The chain 216 -> 217 (the same mirror class).
-    expect(files.at(-1)?.tag).toBe("0217_pos_ext_push");
+    // PHASE-061 (W-202 — T-11/T-12, dated 2026-12-13): THE HONEST SEVENTH
+    // SLOT — 0218 the hardware ACTIVE-unique repair (the 0214 full unique
+    // contradicted its own documented "exactly ONE ACTIVE" law: drop the
+    // constraint, recreate the SAME NAME as a partial unique index scoped
+    // to the ACTIVE rows — the soft-active law restored, inactive rows
+    // co-exist as frozen history; DATA-ONLY: zero tables, the catalog 472
+    // UNCHANGED, zero RLS rows, zero grants). The chain 217 -> 218 (the
+    // same mirror class).
+    expect(files.at(-1)?.tag).toBe("0218_hardware_active_unique");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {

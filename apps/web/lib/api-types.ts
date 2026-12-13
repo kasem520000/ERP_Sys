@@ -3302,6 +3302,57 @@ export type PosScaleParse = {
   lineTotal: string;
 };
 
+/** GET/POST/PUT /pos/hardware/profiles (PHASE-061 W-202 — T-11/T-12: the
+ * per-station hardware register — the 0214 table's rows the panel
+ * renders verbatim; the W-200 service's HardwareDeviceProfile projection
+ * consumes the overrides). */
+export interface PosHardwareProfileRow {
+  id: string;
+  terminalId: string;
+  deviceKind: "PRINTER" | "DRAWER" | "DISPLAY" | "SCALE" | "LABEL";
+  connection: "WEBUSB" | "WEBSERIAL" | "BRIDGE";
+  vendorId: number | null;
+  productId: number | null;
+  serialPath: string | null;
+  label: string;
+  labelAr: string | null;
+  overrides: Record<string, unknown>;
+  isActive: boolean;
+  lastTestedAt: string | null;
+  lastTestResult: string | null;
+  note: string | null;
+  noteAr: string | null;
+  createdBy: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+/** GET /pos/tokens rows (PHASE-061 W-202: the panel's api-token tab
+ * consumes the W-199 register — the hash NEVER leaves the server). */
+export interface PosApiTokenListRow {
+  id: string;
+  tokenNo: string;
+  keyPrefix: string;
+  name: string;
+  nameAr: string | null;
+  scopes: readonly string[];
+  rateLimitPerMinute: number;
+  expiresAt: string | null;
+  lastUsedAt: string | null;
+  status: "ACTIVE" | "REVOKED";
+  revokedAt: string | null;
+  rotatedTo: string | null;
+  description: string | null;
+  descriptionAr: string | null;
+  createdAt: string;
+}
+
+/** POST /pos/tokens → data (the show-once raw reveal + the register row). */
+export interface PosApiTokenIssueResult {
+  rawToken: string;
+  token: Omit<PosApiTokenListRow, "id"> & { id: string };
+}
+
 /** POST /pos/terminals/:id/shift/open → data. */
 export interface PosShiftOpenResult {
   shift: ShiftRow;

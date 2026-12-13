@@ -858,6 +858,17 @@ import {
   PosScaleCheckDigitError,
   PosScaleItemUnknownError,
 } from "../../modules/pos/application/scale-parse-service";
+// PHASE-061 (W-202 — T-11/T-12, D-11 — the W-186 same-increment law): the
+// hardware profile register's typed family — the A7 not-found (404:
+// unknown and foreign ids render identically), the active-collision
+// (409: the uq backstop's own catch — ONE ACTIVE profile per terminal ×
+// kind × serial path, never a silent twin), and the validation floors
+// (422: the enum shapes, the terminal FK, the overrides' hard floors).
+import {
+  PosHardwareProfileActiveExistsError,
+  PosHardwareProfileInvalidError,
+  PosHardwareProfileNotFoundError,
+} from "../../modules/pos/application/hardware-profile-service";
 // PHASE-056 (W-100 — T-05, D-09): the payment-link lifecycle's typed
 // family — the not-founds (404; A7 parity: an unknown token, a malformed
 // token, and a foreign tenant's token render identically, never an
@@ -2731,6 +2742,18 @@ function domainStatus(error: DomainError): number {
   }
   if (error instanceof PosScaleItemUnknownError) {
     return HttpStatus.NOT_FOUND;
+  }
+  // PHASE-061 (W-202 — T-11/T-12, D-11): the hardware profile register's
+  // typed statuses — the A7 not-found (404) + the active-collision
+  // (409) + the validation floors (422).
+  if (error instanceof PosHardwareProfileNotFoundError) {
+    return HttpStatus.NOT_FOUND;
+  }
+  if (error instanceof PosHardwareProfileActiveExistsError) {
+    return HttpStatus.CONFLICT;
+  }
+  if (error instanceof PosHardwareProfileInvalidError) {
+    return HttpStatus.UNPROCESSABLE_ENTITY;
   }
   // PHASE-060 (W-186 — T-13, D-14): the customer portal's typed
   // statuses — the credential plane (401: the login + the session render

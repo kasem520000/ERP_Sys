@@ -6128,6 +6128,33 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/pos/scale/parse",
     permission: "pos.sales.sell",
   },
+  // PHASE-061 (W-202 — T-11/T-12, dated 2026-12-13): THE HARDWARE PROFILE
+  // CONSOLE — the 0215-seeded pos.hardware key (the hardware family's
+  // OWN key, seeded at the foundation wave W-193 — keys-seed-first
+  // honored). FOUR routes: the register read, the create, the update
+  // (the soft-active flip rides the SAME path), and the test-ack stamp
+  // (the panel's client-side test action reports the W-200 service's
+  // typed ack back to the row). ROUTE_PERMISSIONS 1,714 → 1,718.
+  {
+    method: "GET",
+    path: "/api/v1/pos/hardware/profiles",
+    permission: "pos.hardware",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/pos/hardware/profiles",
+    permission: "pos.hardware",
+  },
+  {
+    method: "PUT",
+    path: "/api/v1/pos/hardware/profiles/:id",
+    permission: "pos.hardware",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/pos/hardware/profiles/:id/test-result",
+    permission: "pos.hardware",
+  },
   {
     method: "GET",
     path: "/api/v1/crm/tasks",

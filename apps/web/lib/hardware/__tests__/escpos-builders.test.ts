@@ -20,6 +20,7 @@ import {
   justify,
   renderDisplayFrame,
   renderReceiptBytes,
+  renderTestLabelBytes,
   renderTestReceiptBytes,
   textLine,
   wrapText,
@@ -169,6 +170,26 @@ describe("the pole-display frame (T-09)", () => {
     const bytes = renderDisplayFrame({ line1: "A", line2: "B" });
     expect(bytes[0]).toBe(0x0c);
     expect(bytes[1]).not.toBe(0x1b); // no printer escape enters the display plane
+  });
+});
+
+describe("renderTestLabelBytes (the LABEL device kind's standing specimen — W-202/T-11, D-10)", () => {
+  it("renders the bilingual label test + the 062 handoff note, ending feed + cut", () => {
+    const bytes = renderTestLabelBytes({ locale: "ar" });
+    expect(hex(bytes.slice(0, 2))).toBe("1b 40");
+    expect(contains(bytes, "LABEL TEST")).toBe(true);
+    expect(contains(bytes, "اختبار طابعة الملصقات")).toBe(true);
+    expect(contains(bytes, "ABCDEFGHIJKLMNOPQRSTUVWXYZ")).toBe(true);
+    expect(contains(bytes, "قوالب الملصقات في المرحلة 062")).toBe(true);
+    expect(tail(bytes, 6)).toBe("1b 64 02 1d 56 00");
+  });
+
+  it("the EN locale renders the EN specimen rows and stays deterministic", () => {
+    const first = renderTestLabelBytes({ locale: "en" });
+    const second = renderTestLabelBytes({ locale: "en" });
+    expect(contains(first, "Label printer test")).toBe(true);
+    expect(contains(first, "062 designs the templates")).toBe(true);
+    expect(hex(first)).toBe(hex(second));
   });
 });
 

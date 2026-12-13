@@ -283,3 +283,26 @@ export function renderTestReceiptBytes(options: {
   parts.push(cut(false));
   return concat(parts);
 }
+
+/**
+ * The standing LABEL test specimen (PHASE-061 W-202 — T-11, D-10): the
+ * LABEL device kind's raw-bytes path — a fixed bilingual test label +
+ * the feed + the cut. THE HONEST SPLIT (the phase doc §2.7's own
+ * letter): the HARDWARE path lands here; the TEMPLATE design stays
+ * 062 — the designer consumes this raw-bytes device kind then. No
+ * paper-width assumption (labels are their own media; the specimen is
+ * width-agnostic short lines).
+ */
+export function renderTestLabelBytes(options: { readonly locale?: "ar" | "en" }): Uint8Array {
+  const parts: Uint8Array[] = [init(), justify("center")];
+  parts.push(textLine("LABEL TEST", { width: 58 }));
+  parts.push(textLine(options.locale === "en" ? "Label printer test" : "اختبار طابعة الملصقات", { width: 58 }));
+  parts.push(justify("left"));
+  parts.push(textLine("ABCDEFGHIJKLMNOPQRSTUVWXYZ", { width: 58 }));
+  parts.push(textLine("0123456789 .,;-", { width: 58 }));
+  parts.push(justify("center"));
+  parts.push(textLine(options.locale === "en" ? "062 designs the templates" : "قوالب الملصقات في المرحلة 062", { width: 58 }));
+  parts.push(feedLines(2));
+  parts.push(cut(false));
+  return concat(parts);
+}

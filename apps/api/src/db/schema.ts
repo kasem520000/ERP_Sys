@@ -16027,9 +16027,20 @@ export const posHardwareProfiles = pgTable(
   },
   (table) => [
     uniqueIndex("uq_pos_hardware_profiles_id_tenant").on(table.id, table.tenantId),
-    unique("uq_pos_hardware_profiles_active")
+    // PHASE-061 (W-202 — 0218's mirror): the ACTIVE-unique repair — the
+    // 0214 full unique contradicted its own documented "exactly ONE
+    // ACTIVE per station slot"; the PARTIAL unique index (the ACTIVE
+    // rows only) restores the soft-active law: inactive rows co-exist
+    // as frozen history. THE DISCLOSED BUILDER GAP: drizzle 0.45.4's
+    // uniqueIndex builder cannot express NULLS NOT DISTINCT (only the
+    // unique() constraint builder carries it) — the AUTHORITATIVE DDL
+    // is migration 0218 (CREATE UNIQUE INDEX … NULLS NOT DISTINCT WHERE
+    // is_active = true); this mirror carries the partial-scope exactly
+    // and the null axis rides the migration's own truth, disclosed —
+    // never a silent divergence.
+    uniqueIndex("uq_pos_hardware_profiles_active")
       .on(table.tenantId, table.terminalId, table.deviceKind, table.serialPath)
-      .nullsNotDistinct(),
+      .where(sql`${table.isActive} = true`),
     index("ix_pos_hardware_profiles_tenant_terminal").on(
       table.tenantId,
       table.terminalId,

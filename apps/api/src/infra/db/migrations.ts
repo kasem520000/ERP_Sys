@@ -1387,6 +1387,14 @@ export const MIGRATIONS: readonly string[] = [
   // DATA-ONLY (zero tables — the catalog 472 UNCHANGED; ONE function +
   // grants; the 0216 fifth-slot class). The chain 216 → 217.
   "0217_pos_ext_push",
+  // PHASE-061 (W-202 — T-11/T-12, dated 2026-12-13): THE HONEST SEVENTH
+  // SLOT — 0218 the hardware ACTIVE-unique repair (the 0214 full unique
+  // contradicted its own documented "exactly ONE ACTIVE" law: drop the
+  // constraint, recreate the SAME NAME as a partial unique index scoped
+  // to the ACTIVE rows; the soft-active law restored — inactive rows
+  // co-exist as frozen history). ZERO tables (the catalog 472
+  // UNCHANGED), zero RLS rows, zero grants. The chain 217 → 218.
+  "0218_hardware_active_unique",
 ];
 
 /**

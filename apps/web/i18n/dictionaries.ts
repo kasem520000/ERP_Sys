@@ -3265,6 +3265,64 @@ export interface Dictionary {
   // counter — the corrupt checksum + the unresolvable item code.
   posScaleErrCheckDigit: string;
   posScaleErrItemUnknown: string;
+  // PHASE-061 (W-202 — T-11/T-12): the hardware settings panel's keys
+  // (the profiles + e-receipt default + api-token admin + scale rules tabs).
+  posHardwareTitle: string;
+  posHardwareTabProfiles: string;
+  posHardwareTabEReceipt: string;
+  posHardwareTabTokens: string;
+  posHardwareTabScale: string;
+  posHardwareProfilesTitle: string;
+  posHardwareProfilesHint: string;
+  posHardwareAddBtn: string;
+  posHardwareColLabel: string;
+  posHardwareColKind: string;
+  posHardwareColConnection: string;
+  posHardwareColTerminal: string;
+  posHardwareColTested: string;
+  posHardwareColActions: string;
+  posHardwareTestBtn: string;
+  posHardwareDeactivateBtn: string;
+  posHardwareInactive: string;
+  posHardwareEmpty: string;
+  posHardwareProfileCreated: string;
+  posHardwareProfileDeactivated: string;
+  posHardwareTestOk: string;
+  posHardwareTestFailed: string;
+  posHardwareErrRequired: string;
+  posHardwareEReceiptTitle: string;
+  posHardwareEReceiptHint: string;
+  posHardwareEReceiptField: string;
+  posHardwareEReceiptNone: string;
+  posHardwareEReceiptEmail: string;
+  posHardwareEReceiptWhatsapp: string;
+  posHardwareEReceiptBoth: string;
+  posHardwareEReceiptSaved: string;
+  posHardwareTokensTitle: string;
+  posHardwareTokenShowOnce: string;
+  posHardwareTokenName: string;
+  posHardwareTokenScopes: string;
+  posHardwareTokenBothScopes: string;
+  posHardwareTokenRate: string;
+  posHardwareTokenIssueBtn: string;
+  posHardwareTokenNo: string;
+  posHardwareTokenStatus: string;
+  posHardwareTokenRevokeBtn: string;
+  posHardwareTokenRevoked: string;
+  posHardwareScaleTitle: string;
+  posHardwareScaleHint: string;
+  posHardwareScalePrefix: string;
+  posHardwareScaleEmbedded: string;
+  posHardwareScaleDivisor: string;
+  posHardwareScaleWindow: string;
+  posHardwareScaleRemoveBtn: string;
+  posHardwareScaleAddBtn: string;
+  posHardwareScaleSaved: string;
+  posHardwareSaveBtn: string;
+  posHardwareVendorId: string;
+  posHardwareProductId: string;
+  posHardwareReceiptSize: string;
+  posHardwareDrawerPin: string;
   posCounterScanPerf: string;
   posCounterItemsTitle: string;
   posCounterItemsEmpty: string;
@@ -14076,6 +14134,63 @@ const ar: Dictionary = {
     "فشل تحقق رقم التأكيد في باركود الميزان — أعد المسح (الملصق تالف أو القراءة خاطئة).",
   posScaleErrItemUnknown:
     "رمز الصنف داخل باركود الميزان لا يطابق أي صنف — اربط الرمز بباركود الصنف أو رمزه (SKU).",
+  // PHASE-061 (W-202 — T-11/T-12): the hardware settings panel (AR).
+  posHardwareTitle: "إعدادات عتاد نقاط البيع",
+  posHardwareTabProfiles: "الأجهزة",
+  posHardwareTabEReceipt: "الفاتورة الإلكترونية",
+  posHardwareTabTokens: "رموز الـ API",
+  posHardwareTabScale: "قواعد الميزان",
+  posHardwareProfilesTitle: "سجل أجهزة المحطات",
+  posHardwareProfilesHint: "جهاز واحد نشط لكل محطة ونوع ومسار تسلسلي — الاختبار يجري في المتصفح ويوثَّق في السجل.",
+  posHardwareAddBtn: "إضافة جهاز",
+  posHardwareColLabel: "الاسم",
+  posHardwareColKind: "النوع",
+  posHardwareColConnection: "الاتصال",
+  posHardwareColTerminal: "المحطة",
+  posHardwareColTested: "آخر اختبار",
+  posHardwareColActions: "الإجراءات",
+  posHardwareTestBtn: "اختبار",
+  posHardwareDeactivateBtn: "تعطيل",
+  posHardwareInactive: "معطّل",
+  posHardwareEmpty: "لا أجهزة مسجلة.",
+  posHardwareProfileCreated: "تم إنشاء الملف: {no}",
+  posHardwareProfileDeactivated: "تم تعطيل الملف: {no}",
+  posHardwareTestOk: "نجح الاختبار عبر {transport} — {bytes} بايت",
+  posHardwareTestFailed: "فشل الاختبار: {detail}",
+  posHardwareErrRequired: "أكمل الحقول المطلوبة.",
+  posHardwareEReceiptTitle: "الإعداد الافتراضي للفاتورة الإلكترونية",
+  posHardwareEReceiptHint: "القيمة الافتراضية عند عدم تحديد خيار في الكاشير — الإرسال عبر منافذ قنوات 041.",
+  posHardwareEReceiptField: "الافتراضي",
+  posHardwareEReceiptNone: "بدون",
+  posHardwareEReceiptEmail: "بريد إلكتروني",
+  posHardwareEReceiptWhatsapp: "واتساب",
+  posHardwareEReceiptBoth: "كلاهما",
+  posHardwareEReceiptSaved: "تم حفظ الافتراضي.",
+  posHardwareTokensTitle: "رموز واجهة POS الخارجية",
+  posHardwareTokenShowOnce: "الرمز يظهر مرة واحدة فقط — انسخه الآن:",
+  posHardwareTokenName: "الاسم",
+  posHardwareTokenScopes: "النطاقات",
+  posHardwareTokenBothScopes: "كلاهما (orders:push + catalog:read)",
+  posHardwareTokenRate: "حد المعدل/دقيقة",
+  posHardwareTokenIssueBtn: "إصدار رمز",
+  posHardwareTokenNo: "الرقم",
+  posHardwareTokenStatus: "الحالة",
+  posHardwareTokenRevokeBtn: "إبطال",
+  posHardwareTokenRevoked: "تم إبطال الرمز: {no}",
+  posHardwareScaleTitle: "قواعد باركود الميزان",
+  posHardwareScaleHint: "باركود EAN-13 مطابق لبادئة مُعدة يُفك إلى بند مسعّر — لا شيء يُفك بدون بادئات.",
+  posHardwareScalePrefix: "البادئة",
+  posHardwareScaleEmbedded: "الحقل المضمّن",
+  posHardwareScaleDivisor: "المقسوم",
+  posHardwareScaleWindow: "نافذة رمز الصنف",
+  posHardwareScaleRemoveBtn: "إزالة",
+  posHardwareScaleAddBtn: "إضافة قاعدة",
+  posHardwareScaleSaved: "تم حفظ القواعد.",
+  posHardwareSaveBtn: "حفظ",
+  posHardwareVendorId: "معرف المورد (Hex)",
+  posHardwareProductId: "معرف المنتج (Hex)",
+  posHardwareReceiptSize: "عرض الفاتورة",
+  posHardwareDrawerPin: "منفذ الدرج",
   posCounterScanPerf: "آخر بحث: {ms} م.ث",
   posCounterItemsTitle: "الأصناف",
   posCounterItemsEmpty: "لا أصناف قابلة للبيع.",
@@ -24817,6 +24932,63 @@ const en: Dictionary = {
     "The scale barcode failed its EAN-13 check digit — rescan (the label is corrupt or misread).",
   posScaleErrItemUnknown:
     "The scale barcode's item code matches no item — map the code to the item's barcode or sku.",
+  // PHASE-061 (W-202 — T-11/T-12): the hardware settings panel (EN).
+  posHardwareTitle: "POS hardware settings",
+  posHardwareTabProfiles: "Devices",
+  posHardwareTabEReceipt: "E-receipt",
+  posHardwareTabTokens: "API tokens",
+  posHardwareTabScale: "Scale rules",
+  posHardwareProfilesTitle: "Station device register",
+  posHardwareProfilesHint: "One ACTIVE device per station, kind, and serial path — the test runs in the browser and is stamped back into the register.",
+  posHardwareAddBtn: "Add device",
+  posHardwareColLabel: "Label",
+  posHardwareColKind: "Kind",
+  posHardwareColConnection: "Connection",
+  posHardwareColTerminal: "Terminal",
+  posHardwareColTested: "Last tested",
+  posHardwareColActions: "Actions",
+  posHardwareTestBtn: "Test",
+  posHardwareDeactivateBtn: "Deactivate",
+  posHardwareInactive: "Inactive",
+  posHardwareEmpty: "No devices registered.",
+  posHardwareProfileCreated: "Profile created: {no}",
+  posHardwareProfileDeactivated: "Profile deactivated: {no}",
+  posHardwareTestOk: "Test passed over {transport} — {bytes} bytes",
+  posHardwareTestFailed: "Test failed: {detail}",
+  posHardwareErrRequired: "Complete the required fields.",
+  posHardwareEReceiptTitle: "E-receipt default",
+  posHardwareEReceiptHint: "The default when the counter carries no explicit toggle — dispatch rides the 041 channel ports.",
+  posHardwareEReceiptField: "Default",
+  posHardwareEReceiptNone: "None",
+  posHardwareEReceiptEmail: "Email",
+  posHardwareEReceiptWhatsapp: "WhatsApp",
+  posHardwareEReceiptBoth: "Both",
+  posHardwareEReceiptSaved: "Default saved.",
+  posHardwareTokensTitle: "External POS API tokens",
+  posHardwareTokenShowOnce: "Shown ONCE — copy it now:",
+  posHardwareTokenName: "Name",
+  posHardwareTokenScopes: "Scopes",
+  posHardwareTokenBothScopes: "Both (orders:push + catalog:read)",
+  posHardwareTokenRate: "Rate limit/min",
+  posHardwareTokenIssueBtn: "Issue token",
+  posHardwareTokenNo: "No.",
+  posHardwareTokenStatus: "Status",
+  posHardwareTokenRevokeBtn: "Revoke",
+  posHardwareTokenRevoked: "Token revoked: {no}",
+  posHardwareScaleTitle: "Scale barcode rules",
+  posHardwareScaleHint: "An EAN-13 matching a configured prefix parses to a priced line — nothing parses without prefixes.",
+  posHardwareScalePrefix: "Prefix",
+  posHardwareScaleEmbedded: "Embedded field",
+  posHardwareScaleDivisor: "Divisor",
+  posHardwareScaleWindow: "Item-code window",
+  posHardwareScaleRemoveBtn: "Remove",
+  posHardwareScaleAddBtn: "Add rule",
+  posHardwareScaleSaved: "Rules saved.",
+  posHardwareSaveBtn: "Save",
+  posHardwareVendorId: "Vendor id (hex)",
+  posHardwareProductId: "Product id (hex)",
+  posHardwareReceiptSize: "Receipt width",
+  posHardwareDrawerPin: "Drawer pin",
   posCounterScanPerf: "Last lookup: {ms}ms",
   posCounterItemsTitle: "Items",
   posCounterItemsEmpty: "No sellable items.",

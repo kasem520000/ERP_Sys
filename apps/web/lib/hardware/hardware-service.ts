@@ -41,6 +41,7 @@ import {
   DEFAULT_DISPLAY_COLUMNS,
   drawerKick,
   renderDisplayFrame,
+  renderTestLabelBytes,
   renderTestReceiptBytes,
   type ReceiptWidth,
 } from "./escpos-builders";
@@ -576,10 +577,16 @@ export async function runTestPrint(
   profile: HardwareDeviceProfile,
   locale: "ar" | "en" = "ar",
 ): Promise<HardwareTestReport> {
-  const bytes = renderTestReceiptBytes({
-    width: profile.receiptSize === "58mm" ? 58 : 80,
-    locale,
-  });
+  // PHASE-061 (W-202 — T-11, D-10): the LABEL device kind rides the SAME
+  // raw-bytes path with its own standing specimen (the honest split: the
+  // hardware here, the template design in 062).
+  const bytes =
+    profile.deviceKind === "LABEL"
+      ? renderTestLabelBytes({ locale })
+      : renderTestReceiptBytes({
+          width: profile.receiptSize === "58mm" ? 58 : 80,
+          locale,
+        });
   let transport: RawByteTransport;
   try {
     transport = await openTransport(profile);
