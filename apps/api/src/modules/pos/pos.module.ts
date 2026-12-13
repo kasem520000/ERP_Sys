@@ -9,7 +9,12 @@ import { PosShiftFlowService } from "./application/shift-flow-service";
 import { PosFloorService } from "./application/floor-service";
 import { PosReceiptService } from "./application/receipt-service";
 import { PosZReportService } from "./application/zreport-service";
+// PHASE-061 (W-194 — T-02): the loyalty core — the earn/redeem engine over
+// the 0212 registers with the G-77 liability journals through the standing
+// PostingService seam (AccountingModule already imported).
+import { LoyaltyService } from "./application/loyalty-service";
 import { PosController } from "./presentation/pos.controller";
+import { LoyaltyController } from "./presentation/loyalty.controller";
 
 /**
  * POS module (PHASE-016): the terminal layer over sales — terminal
@@ -25,14 +30,17 @@ import { PosController } from "./presentation/pos.controller";
  */
 @Module({
   imports: [AccountingModule, AuditModule, TreasuryModule, SalesModule],
-  controllers: [PosController],
+  controllers: [PosController, LoyaltyController],
   providers: [
     PosTerminalService,
     PosShiftFlowService,
     PosFloorService,
     PosReceiptService,
     PosZReportService,
+    // PHASE-061 (W-194 — T-02): the loyalty engine (exported for the sale
+    // path's checkout hook — the earn rides the sale UoW).
+    LoyaltyService,
   ],
-  exports: [PosTerminalService, PosShiftFlowService, PosFloorService, PosZReportService],
+  exports: [PosTerminalService, PosShiftFlowService, PosFloorService, PosZReportService, LoyaltyService],
 })
 export class PosModule {}

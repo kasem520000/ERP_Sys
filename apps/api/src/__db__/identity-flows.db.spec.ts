@@ -288,7 +288,13 @@ describe("seeds (acceptance 9)", () => {
     // own key — the FIVE routes bind it at the same wave's controller)
     // — THIS reader's copy extends in the SAME increment (the W-134
     // mirror class honored, the W-170 lesson's own letter).
-    expect(result.rows[0]?.n).toBe(454);
+    // PHASE-061 (W-193, dated 2026-12-12): the 0215 pos_grants seed landed
+    // the FIVE POS & retail depth keys 454 → 459 (pos.loyalty ·
+    // pos.gift_cards · pos.hardware · pos.api_tokens · pos.e_receipts —
+    // keys-seed-first; the loyalty NINE routes bind at the W-194
+    // controller, the rest at their own waves) — THIS reader's copy
+    // extends in the SAME increment (the W-134 mirror class honored).
+    expect(result.rows[0]?.n).toBe(459);
   });
 
   it("nine system templates with template grants; owner carries identity keys", async () => {

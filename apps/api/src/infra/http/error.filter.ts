@@ -794,6 +794,21 @@ import {
   PortalLoginInvalidError,
   PortalSessionInvalidError,
 } from "../../modules/sales/domain/portal-errors";
+// PHASE-061 (W-194 — T-02): the loyalty core's typed family (the W-186
+// same-increment law — every typed refusal registers in the filter at the
+// SAME wave): the 404 register, the 409 ladder (the duplicate enrollment,
+// the suspended account), and the 422 validation floors (the program
+// shape, the earn rule, the G-77 redemption bound — never the silent
+// fall-through class).
+import {
+  LoyaltyAccountExistsError,
+  LoyaltyAccountNotFoundError,
+  LoyaltyAccountSuspendedError,
+  LoyaltyEarnInvalidError,
+  LoyaltyProgramInvalidError,
+  LoyaltyProgramNotFoundError,
+  LoyaltyRedeemInsufficientError,
+} from "../../modules/pos/domain/loyalty-errors";
 // PHASE-056 (W-100 — T-05, D-09): the payment-link lifecycle's typed
 // family — the not-founds (404; A7 parity: an unknown token, a malformed
 // token, and a foreign tenant's token render identically, never an
@@ -2562,7 +2577,9 @@ function domainStatus(error: DomainError): number {
     error instanceof OpportunityNotFoundError ||
     error instanceof CampaignNotFoundError ||
     error instanceof ForecastSnapshotNotFoundError ||
-    error instanceof CreditScoreNotFoundError
+    error instanceof CreditScoreNotFoundError ||
+    error instanceof LoyaltyProgramNotFoundError ||
+    error instanceof LoyaltyAccountNotFoundError
   ) {
     return HttpStatus.NOT_FOUND;
   }
@@ -2580,7 +2597,9 @@ function domainStatus(error: DomainError): number {
     error instanceof OpportunityClosedError ||
     error instanceof OpportunityStageMoveError ||
     error instanceof CampaignMemberError ||
-    error instanceof ForecastPeriodAlreadySnapshottedError
+    error instanceof ForecastPeriodAlreadySnapshottedError ||
+    error instanceof LoyaltyAccountExistsError ||
+    error instanceof LoyaltyAccountSuspendedError
   ) {
     return HttpStatus.CONFLICT;
   }
@@ -2600,7 +2619,10 @@ function domainStatus(error: DomainError): number {
     error instanceof OpportunityInputInvalidError ||
     error instanceof CampaignInputInvalidError ||
     error instanceof CrmForecastInputInvalidError ||
-    error instanceof CreditScoreInputInvalidError
+    error instanceof CreditScoreInputInvalidError ||
+    error instanceof LoyaltyProgramInvalidError ||
+    error instanceof LoyaltyEarnInvalidError ||
+    error instanceof LoyaltyRedeemInsufficientError
   ) {
     return HttpStatus.UNPROCESSABLE_ENTITY;
   }

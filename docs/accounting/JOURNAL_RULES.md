@@ -151,6 +151,7 @@ mandatory failure pack ([../testing/ACCOUNTING_TESTS.md](../testing/ACCOUNTING_T
 
 | G-75 | The rebate-accrual liability tie — the accrued balance = Σ the OPEN accrual rows exactly, at each period close — `sales` | Source `rebate_agreements` + `rebate_accruals` (the 0203 registers — the append-only version ladder, one accrual row per agreement × period) + the 0207 purpose pair REBATE_ACCRUAL 2195 / REBATE_EXPENSE 5255 (the 0025 commission-pair precedent; existing tenants map once — fail-closed PURPOSE_NOT_MAPPED until then): **every period close posts ONE journal per agreement through the standing PostingService seam** (source `rebate_accrual:{accrualRowId}:accrual` — DR the purpose-mapped `REBATE_EXPENSE` · CR the purpose-mapped `REBATE_ACCRUAL` at round₄(the period's qualifying invoiced net × the tier rate in force), entry date = the period end; the row's fingerprints freeze the qualifying amount + the tier rate — the recomputation evidence): **the golden: the REBATE_ACCRUAL GL balance equals Σ the OPEN (ACCRUED-status) accrual rows' amounts EXACTLY at each period close** (settled rows no longer count — the settlement derecognizes); **the settlement rides the EXISTING sales credit-note plane (never a second posting path)**: the note (create → the POLICY_ACTOR_ID approval, the job-card warranty precedent → post) posts the plane's own DR SALES_RETURNS · [DR VAT_PAYABLE] · CR AR_CONTROL, then the companion release (source `rebate_settlement:{creditNoteId}:release`) posts DR REBATE_ACCRUAL · CR SALES_RETURNS at the settled net — the SALES_RETURNS leg nets to zero and the pair leaves the standard DR liability · CR AR derecognition — and the rows flip SETTLED with the note's id; **the one-row-per-(agreement, period) law**: the cross-version probe + the engine's source key are the double idempotence backstop (a re-closed period skips, INV-013); the tier ladder resolves from the CUMULATIVE YEARLY volume (from max(starts_on, Jan-1) through the period end — the highest min_qty ≤ cumulative; below the first threshold nothing accrues — no row, no journal) | PHASE-060 |
 | G-76 | The drop-ship COGS timing — COGS recognized at the supplier's ship-confirm, never at order, never at billing — the three-distinct-timestamps proof — `sales` | Source `drop_ship_links` (the 0204 §1 chain register) + the 0210 axis `sales_order_lines.fulfillment_mode` (the DROP_SHIP flag the chain binds — the STANDARD default every historical line rides verbatim, never rewritten) + the 0210 purpose marker DROP_SHIP_TRANSIT 2196 (the 0207 precedent; existing tenants map once — fail-closed PURPOSE_NOT_MAPPED until then): **the link's creation act IS the supplier PO through the EXISTING PurchaseOrderService plane** (DRAFT → the BR-010 ladder → ISSUED — never a second PO path; the order's branch + the order's currency, ONE line at the REQUIRED supplier cost; the supplier's own typed floors surface verbatim); **the ship-confirm (source `drop_ship:{linkId}:ship_confirm`, INV-013 idempotent) posts ONE journal per link through the standing PostingService seam** — DR the purpose-mapped `COGS` · CR the purpose-mapped `DROP_SHIP_TRANSIT` at round₄(link qty × the PO line's unit cost), **entryDate = THE CONFIRM EVENT** (THE LAW: the COGS timestamp is the ship-confirm — never the order date, never the billing date), then the marks land TOGETHER (ship_confirmed_at + cogs_journal_id — the 0204 SHIPPED shape floor: SHIPPED ⇔ both non-null); the billing bind (the POSTED invoice line carrying the link's own item) flips BILLED and NEVER rewrites the journal — the billing is the chain's completion, never its COGS moment; **the golden: the order date < the ship-confirm journal entryDate < the billing date stay DISTINCT on the full-chain fixture** (2026-06-10 < 2026-06-20 < 2026-06-25, the journal's entry_date asserted EXACTLY at the confirm date); the transit leg is the honest drop-ship shape: no inventory row ever lands in the tenant's own warehouse for a drop-ship line (the credit rides the goods-in-transit liability until the supplier invoice settles it through the standing AP plane); the cancel refuses on the immutable shipped history | PHASE-060 |
+| G-77 | The loyalty ledger balance — per account, earned = redeemed + expired + adjusted + outstanding at EVERY sweep, with the GL shadow tied by construction — `pos` | Source `loyalty_programs` + `loyalty_accounts` + the APPEND-ONLY `loyalty_transactions` (the 0212 registers — the earn/redeem/expire/adjust ledger with the source-document links and the balance_after stamps; the outstanding points DERIVED from the fold, never stored copies — the INV-043 no-cached-copies law) + the 0212 purpose pair LOYALTY_POINTS_LIABILITY 2197 / LOYALTY_EXPENSE 5256 (the 0207 precedent; existing tenants map once — fail-closed PURPOSE_NOT_MAPPED until then): **the earn (the POS checkout + the sales-invoice post hook, INSIDE the sale's UoW — the earn rides the sale, never a second transaction) posts `loyalty:{ledgerRowId}:earn` through the standing PostingService seam** — DR LOYALTY_EXPENSE · CR LOYALTY_POINTS_LIABILITY at round₄(points × the program's valuation rate — THE DOCUMENTED RATE POLICY the acceptance #3 reads: the points liability is valued at the program's rate at EARN time, the rate stamps the ledger row, never re-valued); **the redeem posts `loyalty:{ledgerRowId}:redeem`** — DR LOYALTY_POINTS_LIABILITY at the redeemed valuation (the ledger row's own stamp); **the expiry sweep (W-195) posts `loyalty:{ledgerRowId}:expire`** — DR LOYALTY_POINTS_LIABILITY · CR LOYALTY_EXPENSE (the expense un-booked); **G-77's golden: the per-account ledger equation earned = redeemed + expired + adjusted + outstanding holds at EVERY sweep** (the fold's own derivation — Σ EARN − Σ REDEEM − Σ EXPIRE − Σ ADJUST = outstanding; the balance_after stamps the running evidence, the ledger's own ORDER proves them), and **the GL shadow: the LOYALTY_POINTS_LIABILITY balance = Σ the outstanding points' valuations EXACTLY** (tied by construction — every journal posts at the SAME valuation as its ledger row; the redemption's liability release can never exceed the outstanding balance — the SELECT-FOR-UPDATE tail lock inside the sale UoW is the primary floor, the typed LoyaltyRedeemInsufficientError the refusal, never a negative balance) | PHASE-061 |
 Notes:
 
 1. Budgeting (PHASE-028) deliberately has **no** golden row — budgets are not ledger
@@ -678,3 +679,40 @@ Notes:
     snapshot 0.050000, INV-033 green (no project stamp — the capitalization is
     a balance-sheet reclassification of the borrowing cost, never a project
     cost).
+
+29. **G-77 delivered mechanics (PHASE-061 W-194, migration 0212 + the
+    0212 purpose pair).** Numbering: the PHASE-061 plan reserved G-77…G-78
+    (the ID_LEDGER §2 row — G-77 the loyalty ledger balance, G-78 the
+    gift-card liability); G-77 lands with its writer (the loyalty core —
+    T-02, W-194). **The earn rule law** (D-02): PER_AMOUNT programs derive
+    floor(totalNet / earnUnitAmount) × earnPointsPerUnit per document;
+    PER_ITEM programs derive Σ floor(line qty) × earnPointsPerUnit — the
+    points are ALWAYS integers (whole points, never fractions — the
+    0205 score-class integer precedent). **The journal shape** (the 0025
+    commission-pair + 0207 rebate-pair precedent, the standing
+    PostingService seam — the posting engine NEVER touched): the earn
+    posts `loyalty:{ledgerRowId}:earn` — DR LOYALTY_EXPENSE 5256 · CR
+    LOYALTY_POINTS_LIABILITY 2197 at round₄(points × the program's
+    valuation rate), entryDate = the sale date, INV-013 idempotent; the
+    redeem posts `loyalty:{ledgerRowId}:redeem` — DR LOYALTY_POINTS_LIABILITY
+    at the ledger row's own valuation stamp; the expiry sweep (W-195)
+    posts `loyalty:{ledgerRowId}:expire` — DR LOYALTY_POINTS_LIABILITY ·
+    CR LOYALTY_EXPENSE (the expense un-booked). **THE G-77 GOLDEN SUITE**
+    pins: the per-account equation earned = redeemed + expired + adjusted
+    + outstanding at every step (the fold's own derivation), the
+    balance_after stamps agree with the fold at every row (the ledger's
+    own ORDER proves them), the GL shadow tie (the LOYALTY_POINTS_LIABILITY
+    balance = Σ the outstanding points' valuations EXACTLY — tied by
+    construction: every journal posts at the SAME valuation as its ledger
+    row), the redemption bound (the over-redeem refuses typed
+    LoyaltyRedeemInsufficientError, never a negative balance — the
+    SELECT-FOR-UPDATE tail lock inside the sale UoW the primary floor),
+    and the fail-closed PURPOSE_NOT_MAPPED floor (the unmapped tenant
+    earns nothing — the journal refuses, zero residue). Worked examples
+    as pinned by `__db__/pos/loyalty-core.db.spec.ts`: the PER_AMOUNT
+    program (10 points per 100.00, rate 0.01) over a 250.00 net sale →
+    floor(250/100) × 10 = 20 points → balance 20, the journal DR 5256
+    0.2000 · CR 2197 0.2000; the redeem of 5 points → balance 15, the
+    journal DR 2197 0.0500; the equation 20 = 5 + 0 + 0 + 15 EXACTLY;
+    the over-redeem of 16 points at balance 15 refuses typed (the A7
+    shape), the balance never negative on ANY path.

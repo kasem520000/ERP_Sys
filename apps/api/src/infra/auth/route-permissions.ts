@@ -5981,6 +5981,60 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/sales/credit-scores/:partnerId/compute",
     permission: "partners.credit_scoring",
   },
+  // PHASE-061 (W-194 — T-02, dated 2026-12-12): the loyalty admin family
+  // binds the 0215-seeded pos.loyalty key (keys-seed-first honored: the
+  // seed landed at W-193, the routes bind it in this service wave).
+  // ROUTE_PERMISSIONS 1,693 → 1,702 (the NINE routes: the program register
+  // — create/list/get — + the account register — enroll/list/get/ledger/
+  // adjust/status; the checkout acts ride the sale path's own
+  // pos.sales.sell inside the sale UoW, never here — the least-privilege
+  // floor the matrix §3.37 discloses; the static rows ride BEFORE the
+  // :id pipes — the nest route-order law).
+  {
+    method: "POST",
+    path: "/api/v1/pos/loyalty/programs",
+    permission: "pos.loyalty",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/pos/loyalty/programs",
+    permission: "pos.loyalty",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/pos/loyalty/programs/:id",
+    permission: "pos.loyalty",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/pos/loyalty/accounts",
+    permission: "pos.loyalty",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/pos/loyalty/accounts",
+    permission: "pos.loyalty",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/pos/loyalty/accounts/:id",
+    permission: "pos.loyalty",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/pos/loyalty/accounts/:id/ledger",
+    permission: "pos.loyalty",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/pos/loyalty/accounts/:id/adjust",
+    permission: "pos.loyalty",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/pos/loyalty/accounts/:id/status",
+    permission: "pos.loyalty",
+  },
   {
     method: "GET",
     path: "/api/v1/crm/tasks",
