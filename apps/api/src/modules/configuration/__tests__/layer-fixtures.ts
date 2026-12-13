@@ -376,6 +376,21 @@ const BUSINESS_KEYS: readonly string[] = [
   // workflow.*, never platform.workflow.* — the 0060 law.)
   "workflow.engine", "workflow.definitions", "workflow.delegation",
   "workflow.escalation", "workflow.tasks",
+  // PHASE-061 (W-203 — T-13, dated 2026-12-13) transcription of the
+  // 0215 §2 plan grants (the ONE FEATURE FLAG → business + enterprise,
+  // the 050 tier-4 precedent; STARTER GETS NONE — the declared neutral
+  // zero: the POS & Retail depth consoles are not a starter feature):
+  // pos.retail_suite (the loyalty/gift-card/e-receipt/hardware depth
+  // switch). The retail template's REQUIRED chain resolves through
+  // exactly this grant — the 0219 retail manifest enablement (the
+  // screens wave's own move, the plan's §0b letter). The dependency
+  // substrate (pos.sales granted to business by the 0008 base seed —
+  // transcribed above — + partners.directory granted to EVERY plan —
+  // transcribed at the top of the starter list) needs no new rows:
+  // the flag's BR-040 closures resolve through them. (The FIVE
+  // PERMISSION keys ride ROLES per 0215 §1, never the plans — matrix
+  // §3.37's entitlement/authorization divergence note.)
+  "pos.retail_suite",
 ];
 
 const ENTERPRISE_KEYS: readonly string[] = [

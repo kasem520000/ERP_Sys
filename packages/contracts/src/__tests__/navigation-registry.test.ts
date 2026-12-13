@@ -14,8 +14,11 @@ import { NAV_GROUPS, NAV_ITEMS, resolveNavigation } from "../navigation";
  * gates, and the family VANISHES for a tenant without the crm.depth
  * entitlement (never a broken empty group).
  *
- * - R1 THE REGISTRY SHAPE: NAV_ITEMS 188 + NAV_GROUPS 16 — the pins the
- *   three nav-count test copies carry, asserted here at the source.
+ * - R1 THE REGISTRY SHAPE: NAV_ITEMS 191 + NAV_GROUPS 17 — the pins the
+ *   three nav-count test copies carry, asserted here at the source
+ *   (PHASE-061 W-203 — T-13, dated 2026-12-13: the pins extended in the
+ *   SAME increment — the SEVENTEENTH group `pos` + its THREE rows; the
+ *   061 family's own arms at the file's tail, the W-188 shape).
  * - R2 THE NINE CONSOLES: every PHASE-060 console row carries its exact
  *   route + the crm.depth feature key + its 0206/0210-seeded permission
  *   key (the ⌘K source set — the palette renders these verbatim).
@@ -45,9 +48,13 @@ const CONSOLES = [
 const DEPTH_PERMISSIONS = new Set(CONSOLES.map((row) => row.permission));
 
 describe("PHASE-060 W-188 the navigation registry (T-15 — the OA-04 ⌘K audit)", () => {
-  it("R1: the registry shape — NAV_ITEMS 188 + NAV_GROUPS 16 (the source pins)", () => {
-    expect(NAV_ITEMS).toHaveLength(188);
-    expect(NAV_GROUPS).toHaveLength(16);
+  it("R1: the registry shape — NAV_ITEMS 191 + NAV_GROUPS 17 (the source pins)", () => {
+    // PHASE-061 (W-203 — T-13, dated 2026-12-13): the pins extended in the
+    // SAME increment — the SEVENTEENTH group `pos` (NAV_GROUPS 16 → 17) +
+    // its THREE rows (NAV_ITEMS 188 → 191); the 061 arms live in their own
+    // describe below (the W-188 precedent's shape — one audit per family).
+    expect(NAV_ITEMS).toHaveLength(191);
+    expect(NAV_GROUPS).toHaveLength(17);
     // No duplicate ids, no orphan rows (every item's parentGroup exists).
     const ids = new Set(NAV_ITEMS.map((item) => item.id));
     expect(ids.size).toBe(NAV_ITEMS.length);
@@ -107,5 +114,120 @@ describe("PHASE-060 W-188 the navigation registry (T-15 — the OA-04 ⌘K audit
   it("R4: the customer portal rides OUTSIDE the staff registry (the W-186 own-shell law)", () => {
     expect(NAV_ITEMS.find((item) => item.route === "/portal")).toBeUndefined();
     expect(NAV_ITEMS.find((item) => item.id.startsWith("portal."))).toBeUndefined();
+  });
+});
+
+/**
+ * PHASE-061 (W-203 — T-13, dated 2026-12-13) ·
+ * `navigation-registry.test` — THE OA-04 ⌘K REGISTRATION AUDIT, the pos
+ * family's own arms (the W-188 precedent's shape — the command menu
+ * rides the SERVER-RESOLVED registry; the sidebar + the palette consume
+ * the ONE payload; the NAVIGATION_MODEL §2 registry-driven law):
+ *
+ * - P1 THE REGISTRY SHAPE (R1's own extension, re-asserted here at the
+ *   family's source): NAV_ITEMS 191 + NAV_GROUPS 17, the `pos` group at
+ *   the BINDING position 4 (after crm — the producer→consumer
+ *   adjacency), no orphan rows.
+ * - P2 THE THREE CONSOLES (the ⌘K source set): every row carries its
+ *   exact route + the 0215-seeded `pos.retail_suite` feature key + its
+ *   0215-seeded permission key (pos.loyalty / pos.gift_cards /
+ *   pos.hardware) + its registry icon (the palette renders these
+ *   verbatim).
+ * - P3 THE RESOLVED PAYLOAD (OA-04's own letter): with the entitlement
+ *   + the keys, resolveNavigation renders the THREE rows in their ONE
+ *   group at the binding position; WITHOUT the pos.retail_suite
+ *   entitlement the group vanishes ENTIRELY (the honest gate — never a
+ *   half-empty shell); WITHOUT a permission key the row vanishes but
+ *   its sisters stand (the per-key least-privilege floor).
+ * - P4 THE CASHIER FAMILY STAYS OUTSIDE (audit §21 untouched — D-14's
+ *   own letter): the counter/floor/reconciliation/terminals screens
+ *   are NEVER NAV_ITEMS rows (they ride the retail template's L9
+ *   groups + the shell's documented fallback) — asserted at the
+ *   registry source, the W-188 R4 law's class.
+ */
+const POS_CONSOLES = [
+  { id: "pos.loyalty", route: "/pos/loyalty", permission: "pos.loyalty", icon: "stamp" },
+  { id: "pos.gift_cards", route: "/pos/gift-cards", permission: "pos.gift_cards", icon: "wallet-cards" },
+  { id: "pos.hardware", route: "/pos/hardware", permission: "pos.hardware", icon: "printer" },
+] as const;
+
+const POS_PERMISSIONS = new Set(POS_CONSOLES.map((row) => row.permission));
+
+describe("PHASE-061 W-203 the pos navigation group (T-13 — the OA-04 ⌘K audit, the four arms)", () => {
+  it("P1: the family's registry shape — 191 items + 17 groups, `pos` at the BINDING position 4 after crm", () => {
+    expect(NAV_ITEMS).toHaveLength(191);
+    expect(NAV_GROUPS).toHaveLength(17);
+    expect(NAV_GROUPS.map((group) => group.id)).toEqual([
+      "home",
+      "sales",
+      "crm",
+      "pos",
+      "purchasing",
+      "inventory",
+      "manufacturing",
+      "accounting",
+      "treasury",
+      "tax",
+      "reports",
+      "analytics",
+      "governance",
+      "partners",
+      "settings",
+      "hr",
+      "pricing",
+    ]);
+    // No orphan rows for the new group (R1's own law at the family).
+    const posRows = NAV_ITEMS.filter((item) => item.parentGroup === "pos");
+    expect(posRows.map((row) => row.id)).toEqual(POS_CONSOLES.map((row) => row.id));
+  });
+
+  it("P2: the THREE consoles carry their exact route + the pos.retail_suite gate + their 0215-seeded key + the registry icon (the ⌘K source set)", () => {
+    for (const expected of POS_CONSOLES) {
+      const row = NAV_ITEMS.find((item) => item.id === expected.id);
+      expect(row, `NAV row ${expected.id}`).toBeDefined();
+      expect(row!.route).toBe(expected.route);
+      expect(row!.parentGroup).toBe("pos");
+      expect(row!.featureKey).toBe("pos.retail_suite");
+      expect(row!.permission).toBe(expected.permission);
+      expect(row!.icon).toBe(expected.icon);
+    }
+  });
+
+  it("P3: the resolved payload renders the THREE with the entitlement; the group vanishes without pos.retail_suite; the per-key floor drops its own row only", () => {
+    // The entitled + permissioned session: all three render in their ONE
+    // group (the palette's source payload; the binding group ORDER is
+    // P1's own arm — the resolver preserves NAV_GROUPS order by
+    // construction, the standing resolver law).
+    const entitled = resolveNavigation(NAV_ITEMS, {
+      featureKeys: new Set(["pos.retail_suite", "platform.registration"]),
+      permissions: new Set([...POS_PERMISSIONS, "reporting.reports.run"]),
+    });
+    const posGroup = entitled.groups.find((group) => group.id === "pos");
+    expect(posGroup).toBeDefined();
+    expect(posGroup!.items.map((item) => item.id)).toEqual(POS_CONSOLES.map((row) => row.id));
+    // A session WITHOUT the pos.retail_suite entitlement: the group
+    // vanishes ENTIRELY (never an empty group, never half a shell) —
+    // the honest STARTER floor (the flag is BUSINESS+ENTERPRISE only).
+    const unentitled = resolveNavigation(NAV_ITEMS, {
+      featureKeys: new Set(["platform.registration"]),
+      permissions: new Set([...POS_PERMISSIONS, "reporting.reports.run"]),
+    });
+    expect(unentitled.groups.find((group) => group.id === "pos")).toBeUndefined();
+    // A session WITH the entitlement but WITHOUT the pos.gift_cards
+    // permission key: the gift-card row vanishes, its two sisters stand
+    // (the per-key least-privilege floor — the accountant class).
+    const partial = resolveNavigation(NAV_ITEMS, {
+      featureKeys: new Set(["pos.retail_suite", "platform.registration"]),
+      permissions: new Set(["pos.loyalty", "pos.hardware"]),
+    });
+    const partialGroup = partial.groups.find((group) => group.id === "pos");
+    expect(partialGroup).toBeDefined();
+    expect(partialGroup!.items.map((item) => item.id)).toEqual(["pos.loyalty", "pos.hardware"]);
+  });
+
+  it("P4: the cashier family stays OUTSIDE the staff registry (audit §21 — the counter/floor/reconciliation/terminals screens are never NAV_ITEMS rows)", () => {
+    for (const id of ["pos.counter", "pos.floor", "pos.reconciliation", "pos.terminals"] as const) {
+      expect(NAV_ITEMS.find((item) => item.id === id), `${id} must not be a registry row`).toBeUndefined();
+    }
   });
 });

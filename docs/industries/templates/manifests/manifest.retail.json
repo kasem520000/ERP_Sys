@@ -14,7 +14,8 @@
     "pos.sales",
     "pos.offline_queue",
     "pos.receipts",
-    "treasury.cashier_shifts"
+    "treasury.cashier_shifts",
+    "pos.retail_suite"
   ],
   "default_modules_enabled": [
     "accounting",

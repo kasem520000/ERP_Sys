@@ -167,6 +167,14 @@ const FALLBACK_CRUMBS: Record<string, { group?: keyof Dictionary; label: keyof D
   "pos/floor": { group: "posNavSection", label: "posNavFloor" },
   "pos/reconciliation": { group: "posNavSection", label: "posNavReconciliation" },
   "pos/terminals": { group: "posNavSection", label: "posNavTerminals" },
+  // -- PHASE-061 (W-203 — T-13, D-14): the POS & Retail depth consoles.
+  // The registry rows pos.loyalty / pos.gift_cards / pos.hardware
+  // (contracts NAV_ITEMS, 188 → 191 — the SEVENTEENTH group) drive the
+  // sidebar + ⌘K; these fallbacks cover nav-fetch failure only (the
+  // support-sessions rule, the W-188 precedent's shape).
+  "pos/loyalty": { group: "posNavSection", label: "posLoyaltyTitle" },
+  "pos/gift-cards": { group: "posNavSection", label: "posGiftCardsTitle" },
+  "pos/hardware": { group: "posNavSection", label: "posHardwareTitle" },
   // -- PHASE-017 (T6/T14): the automotive + distribution surfaces
   // (registry-driven when the sales/partners items resolve; the
   // distribution screens ride the template-derived groups — fallback covers
@@ -553,11 +561,22 @@ function fallbackCrumbsFor(
 
 /**
  * PHASE-016 T10 — the POS nav group. The registry (`packages/contracts`
- * NAV_ITEMS) is frozen for this task, so the shell appends the POS group
+ * NAV_ITEMS) was frozen for that task, so the shell appended the POS group
  * AFTER the merged core/template groups — the same documented cast boundary
  * mergeNavigation uses (the sidebar/command menu read id, label, route and
  * icon only). The registry entry replaces this when the contracts package
  * unfreezes; routes and ids match the registry vocabulary ("pos.*").
+ *
+ * PHASE-061 (W-203 — T-13, D-14): the registry NOW carries the SEVENTEENTH
+ * `pos` group — the THREE back-office rows (pos.loyalty · pos.gift_cards ·
+ * pos.hardware) gated on pos.retail_suite + their 0215-seeded keys. The
+ * CASHIER family (counter/floor/reconciliation/terminals) still rides the
+ * retail template's L9 groups — audit §21 untouched — so this fallback now
+ * MERGES: when the server payload already resolved a `pos` group (the
+ * registry's own), the cashier rows append INTO it (sorted by order — the
+ * cashier rows 1–4 render before the back-office rows 10–30); when it did
+ * not (STARTER tenants, or nav-fetch failure — the in-between state), the
+ * fallback group appends exactly as before. Never a duplicate group id.
  */
 function withPosNavigation(
   navigation: ResolvedNavigation | undefined,
@@ -566,52 +585,64 @@ function withPosNavigation(
   if (navigation === undefined) {
     return undefined; // the core fetch already failed — today's degrade stands.
   }
+  const cashierItems = [
+    {
+      id: "pos.counter",
+      parentGroup: "pos",
+      label: labels.counter,
+      icon: "receipt",
+      route: "/pos",
+      branchScoped: false,
+      archetype: "point-of-sale",
+      order: 1,
+    },
+    {
+      id: "pos.floor",
+      parentGroup: "pos",
+      label: labels.floor,
+      icon: "boxes",
+      route: "/pos/floor",
+      branchScoped: true,
+      archetype: "point-of-sale",
+      order: 2,
+    },
+    {
+      id: "pos.reconciliation",
+      parentGroup: "pos",
+      label: labels.reconciliation,
+      icon: "bar-chart",
+      route: "/pos/reconciliation",
+      branchScoped: true,
+      archetype: "report",
+      order: 3,
+    },
+    {
+      id: "pos.terminals",
+      parentGroup: "pos",
+      label: labels.terminals,
+      icon: "keyboard",
+      route: "/pos/terminals",
+      branchScoped: false,
+      archetype: "settings",
+      order: 4,
+    },
+  ];
+  const existing = navigation.groups.find((group) => group.id === "pos");
+  if (existing !== undefined) {
+    // The registry's own group rendered (the entitled session): the
+    // cashier family merges INTO it — sorted by order, never duplicated.
+    const merged = {
+      ...existing,
+      items: [...existing.items, ...cashierItems].sort((a, b) => a.order - b.order),
+    };
+    const groups = navigation.groups.map((group) => (group.id === "pos" ? merged : group));
+    return { ...navigation, groups } as unknown as ResolvedNavigation;
+  }
   const posGroup = {
     id: "pos",
     label: labels.section,
     icon: "banknote",
-    items: [
-      {
-        id: "pos.counter",
-        parentGroup: "pos",
-        label: labels.counter,
-        icon: "receipt",
-        route: "/pos",
-        branchScoped: false,
-        archetype: "point-of-sale",
-        order: 1,
-      },
-      {
-        id: "pos.floor",
-        parentGroup: "pos",
-        label: labels.floor,
-        icon: "boxes",
-        route: "/pos/floor",
-        branchScoped: true,
-        archetype: "point-of-sale",
-        order: 2,
-      },
-      {
-        id: "pos.reconciliation",
-        parentGroup: "pos",
-        label: labels.reconciliation,
-        icon: "bar-chart",
-        route: "/pos/reconciliation",
-        branchScoped: true,
-        archetype: "report",
-        order: 3,
-      },
-      {
-        id: "pos.terminals",
-        parentGroup: "pos",
-        label: labels.terminals,
-        icon: "keyboard",
-        route: "/pos/terminals",
-        branchScoped: false,
-        archetype: "settings",
-        order: 4,
-      },
-    ],
+    items: cashierItems,
   };
   return { ...navigation, groups: [...navigation.groups, posGroup] } as unknown as ResolvedNavigation;
 }

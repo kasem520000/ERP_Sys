@@ -3323,6 +3323,120 @@ export interface Dictionary {
   posHardwareProductId: string;
   posHardwareReceiptSize: string;
   posHardwareDrawerPin: string;
+  // -- PHASE-061 (W-203 — T-13, D-14): the loyalty admin console's keys
+  // (the programs register + the accounts + the ledger drill + the
+  // adjust/suspend acts; the /pos/loyalty surface — the W-194/W-195
+  // APIs' own web plane).
+  posLoyaltyTitle: string;
+  posLoyaltyTabPrograms: string;
+  posLoyaltyTabAccounts: string;
+  posLoyaltyProgramsTitle: string;
+  posLoyaltyProgramsHint: string;
+  posLoyaltyAddProgramBtn: string;
+  posLoyaltyColCode: string;
+  posLoyaltyColName: string;
+  posLoyaltyColEarnRule: string;
+  posLoyaltyColExpiry: string;
+  posLoyaltyColRate: string;
+  posLoyaltyColTiers: string;
+  posLoyaltyColStatus: string;
+  posLoyaltyColPartner: string;
+  posLoyaltyColProgram: string;
+  posLoyaltyColEnrolledAt: string;
+  posLoyaltyColActions: string;
+  posLoyaltyColKind: string;
+  posLoyaltyColPoints: string;
+  posLoyaltyColBalanceAfter: string;
+  posLoyaltyColSource: string;
+  posLoyaltyColDate: string;
+  posLoyaltyProgramsEmpty: string;
+  posLoyaltyAccountsEmpty: string;
+  posLoyaltyLedgerEmpty: string;
+  posLoyaltyCreateTitle: string;
+  posLoyaltyFldName: string;
+  posLoyaltyFldNameAr: string;
+  posLoyaltyFldCode: string;
+  posLoyaltyFldEarnKind: string;
+  posLoyaltyEarnPerAmount: string;
+  posLoyaltyEarnPerItem: string;
+  posLoyaltyFldPointsPerUnit: string;
+  posLoyaltyFldUnitAmount: string;
+  posLoyaltyFldExpiryDays: string;
+  posLoyaltyFldValuationRate: string;
+  posLoyaltyTiersHint: string;
+  posLoyaltyFldTierName: string;
+  posLoyaltyFldTierThreshold: string;
+  posLoyaltyFldTierDiscount: string;
+  posLoyaltyAddTierBtn: string;
+  posLoyaltyRemoveTierBtn: string;
+  posLoyaltyErrRequired: string;
+  posLoyaltyProgramCreated: string;
+  posLoyaltyAccountsTitle: string;
+  posLoyaltyAccountsHint: string;
+  posLoyaltyEnrollBtn: string;
+  posLoyaltyEnrollTitle: string;
+  posLoyaltyProgramPicker: string;
+  posLoyaltyPartnerPicker: string;
+  posLoyaltyEnrolled: string;
+  posLoyaltyLedgerBtn: string;
+  posLoyaltyLedgerTitle: string;
+  posLoyaltyAdjustBtn: string;
+  posLoyaltyAdjustTitle: string;
+  posLoyaltyAdjustPoints: string;
+  posLoyaltyAdjustReason: string;
+  posLoyaltyAdjusted: string;
+  posLoyaltySuspendBtn: string;
+  posLoyaltyReactivateBtn: string;
+  posLoyaltyAccountStatusChanged: string;
+  // -- PHASE-061 (W-203 — T-13, D-14): the gift-card console's keys
+  // (the register + the issue/top-up/void acts + the ledger drill + the
+  // liability read; the /pos/gift-cards surface — the W-196 API's own
+  // web plane + the W-203 G-78 tie route).
+  posGiftCardsTitle: string;
+  posGiftCardsLiabilityTitle: string;
+  posGiftCardsLiabilityHint: string;
+  posGiftCardsLiabilityGl: string;
+  posGiftCardsLiabilityRegister: string;
+  posGiftCardsLiabilityStatus: string;
+  posGiftCardsLiabilityTied: string;
+  posGiftCardsLiabilityUntied: string;
+  posGiftCardsRegisterTitle: string;
+  posGiftCardsHint: string;
+  posGiftCardsIssueBtn: string;
+  posGiftCardsEmpty: string;
+  posGiftCardsColCode: string;
+  posGiftCardsColName: string;
+  posGiftCardsColPartner: string;
+  posGiftCardsColInitial: string;
+  posGiftCardsColBalance: string;
+  posGiftCardsColExpires: string;
+  posGiftCardsColStatus: string;
+  posGiftCardsColActions: string;
+  posGiftCardsColKind: string;
+  posGiftCardsColAmount: string;
+  posGiftCardsColBalanceAfter: string;
+  posGiftCardsColSource: string;
+  posGiftCardsColDate: string;
+  posGiftCardsIssueTitle: string;
+  posGiftCardsIssueHint: string;
+  posGiftCardsFldCode: string;
+  posGiftCardsFldName: string;
+  posGiftCardsFldAmount: string;
+  posGiftCardsFldCurrency: string;
+  posGiftCardsFldExpiresOn: string;
+  posGiftCardsFldPartner: string;
+  posGiftCardsFldCashAccount: string;
+  posGiftCardsErrRequired: string;
+  posGiftCardsIssued: string;
+  posGiftCardsTopUpBtn: string;
+  posGiftCardsTopUpTitle: string;
+  posGiftCardsTopUpAmount: string;
+  posGiftCardsToppedUp: string;
+  posGiftCardsVoidBtn: string;
+  posGiftCardsVoided: string;
+  posGiftCardsLedgerBtn: string;
+  posGiftCardsLedgerTitle: string;
+  posGiftCardsLedgerEmpty: string;
   posCounterScanPerf: string;
   posCounterItemsTitle: string;
   posCounterItemsEmpty: string;
@@ -14191,6 +14305,114 @@ const ar: Dictionary = {
   posHardwareProductId: "معرف المنتج (Hex)",
   posHardwareReceiptSize: "عرض الفاتورة",
   posHardwareDrawerPin: "منفذ الدرج",
+  // -- PHASE-061 (W-203 — T-13, D-14): لوحة برامج الولاء
+  posLoyaltyTitle: "برامج الولاء",
+  posLoyaltyTabPrograms: "البرامج",
+  posLoyaltyTabAccounts: "حسابات العملاء",
+  posLoyaltyProgramsTitle: "سجل برامج الولاء",
+  posLoyaltyProgramsHint: "قواعد الكسب والمستويات وسياسة الانتهاء ومعدل التقييم — السجل يُعرض كما هو.",
+  posLoyaltyAddProgramBtn: "إضافة برنامج",
+  posLoyaltyColCode: "الرمز",
+  posLoyaltyColName: "الاسم",
+  posLoyaltyColEarnRule: "قاعدة الكسب",
+  posLoyaltyColExpiry: "الانتهاء (أيام)",
+  posLoyaltyColRate: "معدل التقييم",
+  posLoyaltyColTiers: "المستويات",
+  posLoyaltyColStatus: "الحالة",
+  posLoyaltyColPartner: "العميل",
+  posLoyaltyColProgram: "البرنامج",
+  posLoyaltyColEnrolledAt: "تاريخ الانضمام",
+  posLoyaltyColActions: "الإجراءات",
+  posLoyaltyColKind: "النوع",
+  posLoyaltyColPoints: "النقاط",
+  posLoyaltyColBalanceAfter: "الرصيد بعدها",
+  posLoyaltyColSource: "المصدر",
+  posLoyaltyColDate: "التاريخ",
+  posLoyaltyProgramsEmpty: "لا برامج ولاء بعد.",
+  posLoyaltyAccountsEmpty: "لا حسابات ولااء بعد — سجّل عميلاً من البرامج.",
+  posLoyaltyLedgerEmpty: "لا حركات نقاط بعد.",
+  posLoyaltyCreateTitle: "برنامج ولاء جديد",
+  posLoyaltyFldName: "الاسم (إنجليزي)",
+  posLoyaltyFldNameAr: "الاسم (عربي)",
+  posLoyaltyFldCode: "رمز البرنامج",
+  posLoyaltyFldEarnKind: "قاعدة الكسب",
+  posLoyaltyEarnPerAmount: "لكل مبلغ",
+  posLoyaltyEarnPerItem: "لكل صنف",
+  posLoyaltyFldPointsPerUnit: "النقاط لكل وحدة",
+  posLoyaltyFldUnitAmount: "مبلغ الوحدة",
+  posLoyaltyFldExpiryDays: "الصلاحية (أيام)",
+  posLoyaltyFldValuationRate: "معدل تقييم النقطة",
+  posLoyaltyTiersHint: "سلّم المستويات: الحد الأدنى من النقاط مدى الحياة يحدد المستوى.",
+  posLoyaltyFldTierName: "اسم المستوى",
+  posLoyaltyFldTierThreshold: "حد النقاط",
+  posLoyaltyFldTierDiscount: "خصم %",
+  posLoyaltyAddTierBtn: "إضافة مستوى",
+  posLoyaltyRemoveTierBtn: "إزالة",
+  posLoyaltyErrRequired: "الحقول المطلوبة ناقصة أو غير صالحة.",
+  posLoyaltyProgramCreated: "تم إنشاء البرنامج: {no}",
+  posLoyaltyAccountsTitle: "حسابات العملاء في برامج الولاء",
+  posLoyaltyAccountsHint: "حساب نشط واحد لكل (عميل، برنامج) — النقاط القائمة مشتقة من السجل، أبداً نسخة مخزنة.",
+  posLoyaltyEnrollBtn: "تسجيل عميل",
+  posLoyaltyEnrollTitle: "تسجيل عميل في برنامج",
+  posLoyaltyProgramPicker: "البرنامج",
+  posLoyaltyPartnerPicker: "العميل",
+  posLoyaltyEnrolled: "تم تسجيل العميل في البرنامج.",
+  posLoyaltyLedgerBtn: "سجل النقاط",
+  posLoyaltyLedgerTitle: "سجل النقاط",
+  posLoyaltyAdjustBtn: "تسوية يدوية",
+  posLoyaltyAdjustTitle: "تسوية النقاط",
+  posLoyaltyAdjustPoints: "النقاط (+/-)",
+  posLoyaltyAdjustReason: "السبب",
+  posLoyaltyAdjusted: "تم تسجيل التسوية في سجل النقاط.",
+  posLoyaltySuspendBtn: "إيقاف مؤقت",
+  posLoyaltyReactivateBtn: "إعادة تنشيط",
+  posLoyaltyAccountStatusChanged: "تم تحديث حالة الحساب.",
+  // -- PHASE-061 (W-203 — T-13, D-14): لوحة بطاقات الهدايا
+  posGiftCardsTitle: "بطاقات الهدايا",
+  posGiftCardsLiabilityTitle: "الالتزام مقابل الأستاذ (G-78)",
+  posGiftCardsLiabilityHint: "رصيد التزام بطاقات الهدايا في الأستاذ مقابل مجموع الأرصدة القائمة للبطاقات النشطة — التطابق هو القيد الذهبي لكل إقفال فترة.",
+  posGiftCardsLiabilityGl: "جانب الأستاذ",
+  posGiftCardsLiabilityRegister: "جانب السجل",
+  posGiftCardsLiabilityStatus: "الحالة",
+  posGiftCardsLiabilityTied: "متطابق",
+  posGiftCardsLiabilityUntied: "غير متطابق",
+  posGiftCardsRegisterTitle: "سجل بطاقات الهدايا",
+  posGiftCardsHint: "الإصدار والشحن والاستبدال والانتهاء — الرصيد لا ينقص عن الصفر أبداً.",
+  posGiftCardsIssueBtn: "إصدار بطاقة",
+  posGiftCardsEmpty: "لا بطاقات بعد.",
+  posGiftCardsColCode: "رقم البطاقة",
+  posGiftCardsColName: "الاسم",
+  posGiftCardsColPartner: "العميل",
+  posGiftCardsColInitial: "المبلغ الأولي",
+  posGiftCardsColBalance: "الرصيد",
+  posGiftCardsColExpires: "تاريخ الانتهاء",
+  posGiftCardsColStatus: "الحالة",
+  posGiftCardsColActions: "الإجراءات",
+  posGiftCardsColKind: "النوع",
+  posGiftCardsColAmount: "المبلغ",
+  posGiftCardsColBalanceAfter: "الرصيد بعدها",
+  posGiftCardsColSource: "المصدر",
+  posGiftCardsColDate: "التاريخ",
+  posGiftCardsIssueTitle: "إصدار بطاقة هدايا",
+  posGiftCardsIssueHint: "الإصدار يقيد: مدين الصندوق، دائن التزام بطاقات الهدايا — يُختار حساب الصندوق لكل عملية.",
+  posGiftCardsFldCode: "رقم البطاقة",
+  posGiftCardsFldName: "الاسم (اختياري)",
+  posGiftCardsFldAmount: "المبلغ الأولي",
+  posGiftCardsFldCurrency: "العملة",
+  posGiftCardsFldExpiresOn: "تاريخ الانتهاء (اختياري)",
+  posGiftCardsFldPartner: "العميل (اختياري)",
+  posGiftCardsFldCashAccount: "حساب الصندوق",
+  posGiftCardsErrRequired: "الحقول المطلوبة ناقصة أو غير صالحة.",
+  posGiftCardsIssued: "تم إصدار البطاقة: {no}",
+  posGiftCardsTopUpBtn: "شحن",
+  posGiftCardsTopUpTitle: "شحن بطاقة",
+  posGiftCardsTopUpAmount: "مبلغ الشحن",
+  posGiftCardsToppedUp: "تم شحن البطاقة: {no}",
+  posGiftCardsVoidBtn: "إبطال",
+  posGiftCardsVoided: "تم إبطال البطاقة: {no}",
+  posGiftCardsLedgerBtn: "سجل البطاقة",
+  posGiftCardsLedgerTitle: "سجل حركات البطاقة",
+  posGiftCardsLedgerEmpty: "لا حركات بعد.",
   posCounterScanPerf: "آخر بحث: {ms} م.ث",
   posCounterItemsTitle: "الأصناف",
   posCounterItemsEmpty: "لا أصناف قابلة للبيع.",
@@ -24989,6 +25211,114 @@ const en: Dictionary = {
   posHardwareProductId: "Product id (hex)",
   posHardwareReceiptSize: "Receipt width",
   posHardwareDrawerPin: "Drawer pin",
+  // -- PHASE-061 (W-203 — T-13, D-14): the loyalty admin console
+  posLoyaltyTitle: "Loyalty programs",
+  posLoyaltyTabPrograms: "Programs",
+  posLoyaltyTabAccounts: "Accounts",
+  posLoyaltyProgramsTitle: "The loyalty program register",
+  posLoyaltyProgramsHint: "The earn rules, the tier ladder, the expiry policy and the valuation rate — the register renders verbatim.",
+  posLoyaltyAddProgramBtn: "Add program",
+  posLoyaltyColCode: "Code",
+  posLoyaltyColName: "Name",
+  posLoyaltyColEarnRule: "Earn rule",
+  posLoyaltyColExpiry: "Expiry (days)",
+  posLoyaltyColRate: "Valuation rate",
+  posLoyaltyColTiers: "Tiers",
+  posLoyaltyColStatus: "Status",
+  posLoyaltyColPartner: "Partner",
+  posLoyaltyColProgram: "Program",
+  posLoyaltyColEnrolledAt: "Enrolled on",
+  posLoyaltyColActions: "Actions",
+  posLoyaltyColKind: "Kind",
+  posLoyaltyColPoints: "Points",
+  posLoyaltyColBalanceAfter: "Balance after",
+  posLoyaltyColSource: "Source",
+  posLoyaltyColDate: "Date",
+  posLoyaltyProgramsEmpty: "No loyalty programs yet.",
+  posLoyaltyAccountsEmpty: "No loyalty accounts yet — enroll a partner on a program.",
+  posLoyaltyLedgerEmpty: "No points movements yet.",
+  posLoyaltyCreateTitle: "New loyalty program",
+  posLoyaltyFldName: "Name (English)",
+  posLoyaltyFldNameAr: "Name (Arabic)",
+  posLoyaltyFldCode: "Program code",
+  posLoyaltyFldEarnKind: "Earn rule",
+  posLoyaltyEarnPerAmount: "Per amount",
+  posLoyaltyEarnPerItem: "Per item",
+  posLoyaltyFldPointsPerUnit: "Points per unit",
+  posLoyaltyFldUnitAmount: "Unit amount",
+  posLoyaltyFldExpiryDays: "Expiry (days)",
+  posLoyaltyFldValuationRate: "Point valuation rate",
+  posLoyaltyTiersHint: "The tier ladder: the lifetime earned points decide the tier.",
+  posLoyaltyFldTierName: "Tier name",
+  posLoyaltyFldTierThreshold: "Threshold points",
+  posLoyaltyFldTierDiscount: "Discount %",
+  posLoyaltyAddTierBtn: "Add tier",
+  posLoyaltyRemoveTierBtn: "Remove",
+  posLoyaltyErrRequired: "Required or invalid fields.",
+  posLoyaltyProgramCreated: "Program created: {no}",
+  posLoyaltyAccountsTitle: "The loyalty account register",
+  posLoyaltyAccountsHint: "Exactly ONE ACTIVE account per (partner, program) — the outstanding points derive from the ledger, never a stored copy.",
+  posLoyaltyEnrollBtn: "Enroll partner",
+  posLoyaltyEnrollTitle: "Enroll a partner on a program",
+  posLoyaltyProgramPicker: "Program",
+  posLoyaltyPartnerPicker: "Partner",
+  posLoyaltyEnrolled: "The partner is enrolled on the program.",
+  posLoyaltyLedgerBtn: "Points ledger",
+  posLoyaltyLedgerTitle: "The points ledger",
+  posLoyaltyAdjustBtn: "Manual adjust",
+  posLoyaltyAdjustTitle: "Adjust points",
+  posLoyaltyAdjustPoints: "Points (+/-)",
+  posLoyaltyAdjustReason: "Reason",
+  posLoyaltyAdjusted: "The adjustment is recorded in the points ledger.",
+  posLoyaltySuspendBtn: "Suspend",
+  posLoyaltyReactivateBtn: "Reactivate",
+  posLoyaltyAccountStatusChanged: "The account status is updated.",
+  // -- PHASE-061 (W-203 — T-13, D-14): the gift-card console
+  posGiftCardsTitle: "Gift cards",
+  posGiftCardsLiabilityTitle: "The GL-vs-register liability (G-78)",
+  posGiftCardsLiabilityHint: "The GIFT_CARD_LIABILITY GL balance versus Σ the ACTIVE cards' outstanding balances — the tie is the period-close golden.",
+  posGiftCardsLiabilityGl: "GL side",
+  posGiftCardsLiabilityRegister: "Register side",
+  posGiftCardsLiabilityStatus: "Status",
+  posGiftCardsLiabilityTied: "Tied",
+  posGiftCardsLiabilityUntied: "Untied",
+  posGiftCardsRegisterTitle: "The gift-card register",
+  posGiftCardsHint: "Issue, top up, redeem and expiry — the balance never goes below zero.",
+  posGiftCardsIssueBtn: "Issue card",
+  posGiftCardsEmpty: "No cards yet.",
+  posGiftCardsColCode: "Card code",
+  posGiftCardsColName: "Name",
+  posGiftCardsColPartner: "Partner",
+  posGiftCardsColInitial: "Initial amount",
+  posGiftCardsColBalance: "Balance",
+  posGiftCardsColExpires: "Expires on",
+  posGiftCardsColStatus: "Status",
+  posGiftCardsColActions: "Actions",
+  posGiftCardsColKind: "Kind",
+  posGiftCardsColAmount: "Amount",
+  posGiftCardsColBalanceAfter: "Balance after",
+  posGiftCardsColSource: "Source",
+  posGiftCardsColDate: "Date",
+  posGiftCardsIssueTitle: "Issue a gift card",
+  posGiftCardsIssueHint: "The issue posts: DR the cash account, CR GIFT_CARD_LIABILITY — the cash account is picked per act.",
+  posGiftCardsFldCode: "Card code",
+  posGiftCardsFldName: "Name (optional)",
+  posGiftCardsFldAmount: "Initial amount",
+  posGiftCardsFldCurrency: "Currency",
+  posGiftCardsFldExpiresOn: "Expires on (optional)",
+  posGiftCardsFldPartner: "Partner (optional)",
+  posGiftCardsFldCashAccount: "Cash account",
+  posGiftCardsErrRequired: "Required or invalid fields.",
+  posGiftCardsIssued: "Card issued: {no}",
+  posGiftCardsTopUpBtn: "Top up",
+  posGiftCardsTopUpTitle: "Top up a card",
+  posGiftCardsTopUpAmount: "Top-up amount",
+  posGiftCardsToppedUp: "Card topped up: {no}",
+  posGiftCardsVoidBtn: "Void",
+  posGiftCardsVoided: "Card voided: {no}",
+  posGiftCardsLedgerBtn: "Card ledger",
+  posGiftCardsLedgerTitle: "The card transaction ledger",
+  posGiftCardsLedgerEmpty: "No movements yet.",
   posCounterScanPerf: "Last lookup: {ms}ms",
   posCounterItemsTitle: "Items",
   posCounterItemsEmpty: "No sellable items.",

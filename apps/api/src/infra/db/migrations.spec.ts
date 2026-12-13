@@ -825,7 +825,16 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // co-exist as frozen history; DATA-ONLY: zero tables, the catalog 472
     // UNCHANGED, zero RLS rows, zero grants). The chain 217 -> 218 (the
     // same mirror class).
-    expect(files.at(-1)?.tag).toBe("0218_hardware_active_unique");
+    // PHASE-061 (W-203 — T-13, dated 2026-12-13): THE EIGHTH SLOT —
+    // 0219 the retail template manifest enablement (the plan's §0b
+    // letter; the 0122 §5c guarded jsonb_set procedure): the STORED
+    // registry row for industry.retail gains the `pos.retail_suite`
+    // flag in its required_feature_keys — the canonical contracts
+    // manifest + the docs machine mirror + the layer-fixtures
+    // transcription move in the SAME increment (the coherent-change
+    // law; DATA-ONLY: zero tables, the catalog 472 UNCHANGED). The
+    // chain 218 -> 219 (the same mirror class).
+    expect(files.at(-1)?.tag).toBe("0219_retail_manifest_enablement");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {

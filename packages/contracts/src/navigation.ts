@@ -26,6 +26,11 @@ export type NavGroupId =
   | "home"
   | "sales"
   | "crm"
+  // PHASE-061 (W-203 — T-13, D-14): the POS & Retail depth family — the
+  // seventeenth group (the loyalty + gift-card + hardware consoles; the
+  // CASHIER screens stay on the retail template's L9 groups, audit §21
+  // untouched).
+  | "pos"
   | "purchasing"
   | "inventory"
   | "manufacturing"
@@ -71,6 +76,8 @@ export const ARCHETYPE_IDS: readonly ArchetypeId[] = [
 export const NAV_GROUP_IDS: readonly NavGroupId[] = [
   "home",
   "sales",
+  "crm",
+  "pos",
   "purchasing",
   "inventory",
   "manufacturing",
@@ -152,6 +159,17 @@ export const NAV_GROUPS: readonly NavGroup[] = [
   // /crm/pipeline stays where it always was (the industry template's L9
   // groups + the crumbs fallback — audit §21 untouched).
   { id: "crm", label: { ar: "إدارة العملاء", en: "CRM" }, icon: "user-plus" },
+  // PHASE-061 (W-203 — T-13, D-14): THE SEVENTEENTH GROUP — the POS &
+  // Retail depth family (the loyalty + gift-card back-office consoles +
+  // the hardware settings panel). Inserted after crm at position 4 — the
+  // producer→consumer adjacency: the POS consoles read what partners/items
+  // define and feed what the checkout consumes. The `pos.retail_suite`
+  // feature key (the 0215-seeded flag, BUSINESS+ENTERPRISE — the F1 law)
+  // + the 0215-seeded pos.loyalty / pos.gift_cards / pos.hardware keys
+  // gate every item; the CASHIER screens (counter/floor/reconciliation/
+  // terminals) stay on the retail template's L9 groups — audit §21
+  // untouched, never a NAV_ITEMS row.
+  { id: "pos", label: { ar: "نقاط البيع", en: "POS & Retail" }, icon: "store" },
   { id: "purchasing", label: { ar: "المشتريات", en: "Purchasing" }, icon: "truck" },
   { id: "inventory", label: { ar: "المخزون", en: "Inventory" }, icon: "boxes" },
   {
@@ -382,6 +400,49 @@ export const NAV_ITEMS: readonly NavItem[] = [
     branchScoped: false,
     archetype: "list-search",
     order: 20,
+  },
+  // pos group — PHASE-061 (W-203 — T-13, D-14): THE SEVENTEENTH GROUP's
+  // THREE rows — the POS & Retail depth family's back-office consoles
+  // (D-14: the loyalty admin + the gift-card register + the hardware
+  // settings panel; the e-receipt defaults + the api-token admin + the
+  // scale rules ride the hardware panel's tabs). The 0215-seeded
+  // `pos.retail_suite` flag + the 0215-seeded pos.* permission keys gate
+  // every row; NAV_ITEMS 188 → 191 · NAV_GROUPS 16 → 17.
+  {
+    id: "pos.loyalty",
+    parentGroup: "pos",
+    label: { ar: "برامج الولاء", en: "Loyalty programs" },
+    icon: "stamp",
+    route: "/pos/loyalty",
+    featureKey: "pos.retail_suite",
+    permission: "pos.loyalty",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 10,
+  },
+  {
+    id: "pos.gift_cards",
+    parentGroup: "pos",
+    label: { ar: "بطاقات الهدايا", en: "Gift cards" },
+    icon: "wallet-cards",
+    route: "/pos/gift-cards",
+    featureKey: "pos.retail_suite",
+    permission: "pos.gift_cards",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 20,
+  },
+  {
+    id: "pos.hardware",
+    parentGroup: "pos",
+    label: { ar: "عتاد نقاط البيع", en: "POS hardware" },
+    icon: "printer",
+    route: "/pos/hardware",
+    featureKey: "pos.retail_suite",
+    permission: "pos.hardware",
+    branchScoped: false,
+    archetype: "settings",
+    order: 30,
   },
   // PHASE-027 (wave F): installment plans — the v2.0 registry row
   // `sales.installment-plans` (NAVIGATION_MODEL §1.1): featureKey the

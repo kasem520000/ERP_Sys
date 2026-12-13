@@ -1,0 +1,12 @@
+
+ RUN  v3.2.7 /home/z/ERP_Sys/packages/ui
+
+ ✓ src/utils/__tests__/components.test.tsx (17 tests) 313ms
+ ✓ src/utils/__tests__/behavior.test.ts (22 tests) 22ms
+ ✓ src/tokens/__tests__/tokens.test.ts (4 tests) 5ms
+
+ Test Files  3 passed (3)
+      Tests  43 passed (43)
+   Start at  07:35:54
+   Duration  2.84s (transform 381ms, setup 0ms, collect 1.06s, tests 340ms, environment 870ms, prepare 175ms)
+

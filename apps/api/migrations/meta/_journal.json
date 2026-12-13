@@ -1526,6 +1526,13 @@
       "when": 1797135600000,
       "tag": "0218_hardware_active_unique",
       "breakpoints": true
+    },
+    {
+      "idx": 219,
+      "version": "7",
+      "when": 1797145800000,
+      "tag": "0219_retail_manifest_enablement",
+      "breakpoints": true
     }
   ],
   "version": "7"

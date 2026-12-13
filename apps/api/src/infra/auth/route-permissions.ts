@@ -6155,6 +6155,18 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/pos/hardware/profiles/:id/test-result",
     permission: "pos.hardware",
   },
+  // PHASE-061 (W-203 — T-13, dated 2026-12-13): THE GIFT-CARD LIABILITY
+  // READ — the register console's own roll (D-14: the G-78 GL-vs-register
+  // tie through the reporting registry's ONE query engine — the same
+  // derivation the period-close golden asserts), gated on the
+  // gift-card family's OWN existing key (NO new permission key, the
+  // drift stays 459 = 459 — the least-privilege floor: the console's
+  // own read). ROUTE_PERMISSIONS 1,718 → 1,719.
+  {
+    method: "GET",
+    path: "/api/v1/pos/gift-cards/liability",
+    permission: "pos.gift_cards",
+  },
   {
     method: "GET",
     path: "/api/v1/crm/tasks",

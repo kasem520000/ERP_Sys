@@ -8,6 +8,10 @@ import { PostingService } from "../../modules/accounting/application/posting-ser
 import { PartnerSubledgerService } from "../../modules/partners/application/subledger-service";
 import { InboxService } from "../../modules/notifications/application/inbox-service";
 import { GiftCardService } from "../../modules/pos/application/gift-card-service";
+// PHASE-061 (W-203 — T-13): the console's LIABILITY READ engine — the
+// reporting registry's own query service (the G-78 tie; the controller's
+// route delegates to it, never a second SQL copy).
+import { PosQueriesService } from "../../modules/pos/application/pos-queries";
 import { LoyaltyService } from "../../modules/pos/application/loyalty-service";
 import {
   GiftCardCodeExistsError,
@@ -63,6 +67,13 @@ import {
  * - T6 THE DB CHECK FLOOR OF LAST RESORT: the direct negative-balance
  *   UPDATE is refused by ck_gift_cards_balance_floor — the schema's own
  *   INV-044 evidence.
+ * - T7 (W-203) THE CONSOLE'S LIABILITY READ: the gift-card console's own
+ *   roll (the W-203 GET liability route's derivation through the
+ *   reporting registry's PosQueriesService.giftCardG78Tie) — the G-78
+ *   GL-vs-register tie derivates BOTH sides independently and they EQUAL
+ *   over this suite's own flows; the register side proven against the
+ *   card rows verbatim (the DATA-SLOT law: the console renders it, the
+ *   derivation is proven HERE).
  *
  * The dedicated fixtures (codes GC-W196-*, the partner S-CUST-GC) never
  * enter the other pos suites' corpora; the shared-tenant reads derive
@@ -545,5 +556,27 @@ describe("PHASE-061 W-196 the gift cards (T-04 — INV-044)", () => {
         [TENANT_S],
       ),
     ).rejects.toThrow(/ck_gift_card_transactions_balance_floor/);
+  });
+
+  // PHASE-061 (W-203 — T-13, D-14): THE CONSOLE'S LIABILITY READ — the
+  // W-203 route's own derivation, proven at the SAME engine the controller
+  // delegates to (the reporting registry's PosQueriesService.giftCardG78Tie
+  // — the G-78 GL-vs-register tie the period-close golden asserts): after
+  // this suite's own issue/top-up/redeem/expiry/reversal flows, the GL side
+  // equals Σ the ACTIVE cards' outstanding balances EXACTLY and the tie
+  // flag is true (the DATA-SLOT law: the console renders this verbatim,
+  // zero client-side recomputation — the derivation is proven HERE).
+  it("T7 (W-203): THE LIABILITY READ — the G-78 tie derivates BOTH sides independently and they EQUAL (the console renders it verbatim)", async () => {
+    const tie = await withTenant(TENANT_S, () => new PosQueriesService().giftCardG78Tie());
+    expect(Number(tie.glSide)).toBeGreaterThan(0); // this suite's own cards stand
+    expect(tie.glSide).toBe(tie.registerSide);
+    expect(tie.tied).toBe(true);
+    // The register side derives from the card rows — the balance floor of
+    // last resort (T6) is what keeps it non-negative on every path.
+    const outstanding = await suClient.query<{ total: string }>(
+      `SELECT COALESCE(SUM(balance), 0)::text AS total FROM gift_cards WHERE tenant_id = $1 AND status = 'ACTIVE'`,
+      [TENANT_S],
+    );
+    expect(tie.registerSide).toBe(outstanding.rows[0]!.total);
   });
 });

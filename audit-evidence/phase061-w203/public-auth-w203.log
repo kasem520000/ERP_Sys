@@ -1,0 +1,89 @@
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... 
+ok
+
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-13 07:26:15.610 UTC [23976] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-13 07:26:15.610 UTC [23976] LOG:  listening on IPv6 address "::1", port 44839
+
+2026-12-13 07:26:15.610 UTC [23976] LOG:  listening on IPv4 address "127.0.0.1", port 44839
+
+2026-12-13 07:26:15.611 UTC [23976] LOG:  listening on Unix socket "/tmp/.s.PGSQL.44839"
+
+2026-12-13 07:26:15.612 UTC [23979] LOG:  database system was shut down at 2026-12-13 07:26:15 UTC
+
+2026-12-13 07:26:15.613 UTC [23976] LOG:  database system is ready to accept connections
+
+{"level":30,"time":1797146793119,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1797146793226,"service":"erp-api","module":"notifications","channel":"fcm","disabled":true,"msg":"fcm channel DISABLED (FCM_CREDENTIALS unset) — pushes are logged + dropped as ok:false"}
+{"level":30,"time":1797146793622,"service":"erp-api","module":"http","correlation_id":"01a26e4b-d67a-7000-8512-ed650cd8ca5c","action":"request","method":"GET","path":"/api/public/v1/sales/sales-invoices","status":200,"duration_ms":28,"msg":"request completed"}
+{"level":30,"time":1797146793722,"service":"erp-api","module":"http","correlation_id":"01a26e4b-d6f4-7000-8a42-c017d50e9b18","action":"request","method":"GET","path":"/api/public/v1/partners/partners","status":200,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1797146793778,"service":"erp-api","module":"http","correlation_id":"01a26e4b-d72e-7000-bf22-683eac7241d8","action":"request","method":"GET","path":"/api/public/v1/partners/partners?q=XT-01A26E4B","status":200,"duration_ms":4,"msg":"request completed"}
+{"level":30,"time":1797146793790,"service":"erp-api","module":"http","correlation_id":"01a26e4b-d73c-7000-9303-ed2ee11377f1","action":"request","method":"GET","path":"/api/public/v1/partners/partners?q=XT-01A26E4B","status":200,"duration_ms":2,"msg":"request completed"}
+{"level":30,"time":1797146793801,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ✓ src/__db__/api_platform/public-auth.db.spec.ts (7 tests) 1095ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  07:26:14
+   Duration  19.15s (transform 7.31s, setup 0ms, collect 12.53s, tests 1.10s, environment 0ms, prepare 76ms)
+
+2026-12-13 07:26:33.817 UTC [23976] LOG:  received fast shutdown request
+
+2026-12-13 07:26:33.817 UTC [23976] LOG:  aborting any active transactions
+
+2026-12-13 07:26:33.818 UTC [23976] LOG:  background worker "logical replication launcher" (PID 23982) exited with exit code 1
+
+2026-12-13 07:26:33.821 UTC [23977] LOG:  shutting down
+
+2026-12-13 07:26:33.821 UTC [23977] LOG:  checkpoint starting: shutdown immediate
+
+2026-12-13 07:26:33.856 UTC [23977] LOG:  checkpoint complete: wrote 4046 buffers (24.7%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.021 s, sync=0.015 s, total=0.036 s; sync files=4356, longest=0.001 s, average=0.001 s; distance=42384 kB, estimate=42384 kB; lsn=0/3E42C70, redo lsn=0/3E42C70
+
+2026-12-13 07:26:33.865 UTC [23976] LOG:  database system is shut down
+

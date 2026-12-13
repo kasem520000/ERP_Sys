@@ -19,6 +19,10 @@ import { RequirePermissions } from "../../../infra/auth/require-permissions.deco
 import { RequireFeature } from "../../../infra/auth/require-feature.decorator";
 import { envelope } from "../../../infra/http/envelope";
 import { GiftCardService } from "../application/gift-card-service";
+// PHASE-061 (W-203 — T-13): the reporting registry's own query engine —
+// the console's LIABILITY READ rides its G-78 tie (never a second SQL
+// copy of the derivation).
+import { PosQueriesService } from "../application/pos-queries";
 
 /**
  * Gift-card admin routes (PHASE-061 W-196 — T-04; matrix §3.37): the card
@@ -69,7 +73,14 @@ const topUpSchema = z.object({
 
 @Controller("api/v1/pos/gift-cards")
 export class GiftCardsController {
-  constructor(@Inject(GiftCardService) private readonly giftCards: GiftCardService) {}
+  constructor(
+    @Inject(GiftCardService) private readonly giftCards: GiftCardService,
+    // PHASE-061 (W-203 — T-13, D-14): the liability read's own engine (the
+    // G-78 GL-vs-register tie — the same derivation the period-close golden
+    // + the pos.gift-card-liability report assert; rendered verbatim by the
+    // console, zero client-side recomputation — the DATA-SLOT law).
+    @Inject(PosQueriesService) private readonly posQueries: PosQueriesService,
+  ) {}
 
   @Post("cards")
   @HttpCode(HttpStatus.CREATED)
@@ -149,5 +160,20 @@ export class GiftCardsController {
     const identity = requireIdentity(request);
     const card = await this.giftCards.void({ cardId: UUID.parse(id), actorId: identity.userId });
     return envelope({ card });
+  }
+
+  // PHASE-061 (W-203 — T-13, D-14): THE LIABILITY READ — the console's own
+  // roll (the register's ONE derivation): the GIFT_CARD_LIABILITY GL
+  // balance (the purpose-mapped account) versus Σ the ACTIVE cards'
+  // outstanding balances, with the tie flag — the SAME derivation the
+  // period-close golden (G-78) + the pos.gift-card-liability report
+  // assert; the console renders it verbatim (zero client-side
+  // recomputation, the DATA-SLOT law). No body, no actor — a pure read.
+  @Get("liability")
+  @RequireFeature("pos.retail_suite")
+  @RequirePermissions("pos.gift_cards")
+  async liability() {
+    const tie = await this.posQueries.giftCardG78Tie();
+    return envelope({ liability: tie });
   }
 }

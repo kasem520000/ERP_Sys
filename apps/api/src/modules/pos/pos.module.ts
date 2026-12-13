@@ -61,6 +61,12 @@ import { PosExternalController } from "./presentation/pos-external.controller";
 // PHASE-061 (W-202 — T-11/T-12): the hardware profile console (the
 // session plane — the 0215-seeded pos.hardware key).
 import { HardwareProfilesController } from "./presentation/hardware-profiles.controller";
+// PHASE-061 (W-203 — T-13): the reporting registry's own pos query engine
+// joins the module's providers — the gift-card console's LIABILITY READ
+// (D-14: the G-78 GL-vs-register tie rendered verbatim by the register's
+// console; the SAME derivation the pos.gift-card-liability report asserts
+// block-on-fail — never a second SQL copy, the ONE store-backed read).
+import { PosQueriesService } from "./application/pos-queries";
 
 /**
  * POS module (PHASE-016): the terminal layer over sales — terminal
@@ -115,6 +121,10 @@ import { HardwareProfilesController } from "./presentation/hardware-profiles.con
     // PHASE-061 (W-202 — T-11/T-12): the hardware profile engine (the
     // 0214 register's CRUD + the test-ack stamp).
     HardwareProfileService,
+    // PHASE-061 (W-203 — T-13): the pos query engine (stateless — the
+    // ambient tenant UoW; the gift-card console's liability read rides
+    // its G-78 tie, the reporting registry's own derivation).
+    PosQueriesService,
   ],
   exports: [PosTerminalService, PosShiftFlowService, PosFloorService, PosZReportService, LoyaltyService, GiftCardService],
 })

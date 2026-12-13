@@ -40,7 +40,12 @@ import {
 
 /** KNOWN hashes — `pnpm validate:manifests` on the shipped v1.0.0 set. */
 const KNOWN_HASHES: Readonly<Record<string, string>> = Object.freeze({
-  "industry.retail": "sha256:ac0a93342ae85cd9b870c96b2bf63cb13e5e815477ebd9d9679f08700080cbba",
+  // PHASE-061 (W-203 — T-13, dated 2026-12-13): the retail pin re-pinned —
+  // the manifest's required_feature_keys gain the POS & Retail depth flag
+  // (the 0219 §1 guarded append — the retail-suite enablement, the plan's
+  // §0b letter; canonical + stored (0219) + docs mirror + pins moved
+  // together, the 0122 §5c procedure).
+  "industry.retail": "sha256:d911fc74e63cf0408daa44f1077562697338f9d0c00c8c00c95032c550da9e8c",
   "industry.grocery": "sha256:c6ef7c8a82bdc3817e46e9068892e550ea2bbacb1583d0954f5c86704e29525e",
   // PHASE-045 (0088): the restaurant pin re-pinned — required_feature_keys
   // gains the hr block (the workforce-industry enablement; canonical +

@@ -88,6 +88,14 @@ export const RETAIL_MANIFEST: IndustryTemplateManifest = deepFreeze({
     "pos.offline_queue",
     "pos.receipts",
     "treasury.cashier_shifts",
+    // PHASE-061 (W-203 — T-13, the retail-suite enablement, CR-36f,
+    // 2026-12-13): the POS & Retail Depth family's own flag rides the
+    // retail template by default (0219 §1 — the stored registry's
+    // guarded append; the loyalty + gift-card back-office consoles +
+    // the hardware settings panel; the plan grants decide the
+    // entitlement — business + enterprise carry it from 0215 §2,
+    // STARTER at the declared neutral zero, the F1 law).
+    "pos.retail_suite",
   ],
   default_modules_enabled: [
     "accounting",

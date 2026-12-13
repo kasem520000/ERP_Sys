@@ -11276,3 +11276,104 @@ export type PriceRulePreviewWireRow =
       rule: PriceRuleWireRow;
     }
   | { matched: false; reason: string };
+
+// -- PHASE-061 (W-203 — T-13, D-14): the POS & Retail depth consoles' own
+// rows (the /pos/loyalty + /pos/gift-cards surfaces — the W-194/W-195/
+// W-196 APIs' own web planes; every row renders verbatim, the DATA-SLOT
+// law — zero client-side recomputation).
+
+/** GET /pos/loyalty/programs rows (the 0212 register — the W-194 store). */
+export interface LoyaltyProgramRow {
+  id: string;
+  name: string;
+  nameAr: string | null;
+  code: string;
+  earnKind: "PER_AMOUNT" | "PER_ITEM";
+  earnPointsPerUnit: string;
+  earnUnitAmount: string;
+  expiryDays: number | null;
+  valuationRate: string;
+  tiers: { name: string; thresholdPoints: number; discountPercent?: number }[] | null;
+  isActive: boolean;
+  note: string | null;
+  noteAr: string | null;
+}
+
+/** GET /pos/loyalty/accounts rows (the 0212 register — exactly-one
+ * ACTIVE per (program, partner); the tier + outstanding points are
+ * DERIVED reads, never stored copies). */
+export interface LoyaltyAccountRow {
+  id: string;
+  programId: string;
+  partnerId: string;
+  enrolledAt: string;
+  status: "ACTIVE" | "SUSPENDED";
+  note: string | null;
+}
+
+/** GET /pos/loyalty/accounts/:id rows (the APPEND-ONLY 0212 ledger —
+ * EARN/REDEEM/EXPIRE/ADJUST with the balance_after stamps + the
+ * source-document links, G-77's own evidence). */
+export interface LoyaltyLedgerRow {
+  id: string;
+  accountId: string;
+  programId: string;
+  partnerId: string;
+  kind: "EARN" | "REDEEM" | "EXPIRE" | "ADJUST";
+  points: number;
+  balanceAfter: number;
+  sourceType: "POS_SALE" | "INVOICE" | "SWEEP" | "ADMIN";
+  sourceId: string | null;
+  valuation: string | null;
+  earnedOn: string | null;
+  expiresOn: string | null;
+  sweepBatchId: string | null;
+  note: string | null;
+  createdAt: string;
+}
+
+/** GET /pos/gift-cards/cards rows (the 0213 register — INV-044's own
+ * substrate; the balance >= 0 floor of last resort). */
+export interface GiftCardRow {
+  id: string;
+  code: string;
+  name: string | null;
+  nameAr: string | null;
+  initialAmount: string;
+  balance: string;
+  currencyCode: string;
+  expiresOn: string | null;
+  status: "ACTIVE" | "EXPIRED" | "VOID";
+  activatedAt: string | null;
+  partnerId: string | null;
+  note: string | null;
+  noteAr: string | null;
+}
+
+/** GET /pos/gift-cards/cards/:id/ledger rows (the APPEND-ONLY 0213
+ * ledger — ISSUE/TOP_UP/REDEEM/EXPIRE/VOID/REVERSAL with the reversal
+ * links, INV-044's own evidence register). */
+export interface GiftCardLedgerRow {
+  id: string;
+  cardId: string;
+  kind: "ISSUE" | "TOP_UP" | "REDEEM" | "EXPIRE" | "VOID" | "REVERSAL";
+  amount: string;
+  balanceAfter: string;
+  sourceType: "POS_SALE" | "SWEEP" | "ADMIN";
+  sourceId: string | null;
+  reversedTransactionId: string | null;
+  reversalReason: string | null;
+  sweepBatchId: string | null;
+  note: string | null;
+  createdAt: string;
+}
+
+/** GET /pos/gift-cards/liability (W-203 — D-14's liability read): the
+ * G-78 GL-vs-register tie — the GIFT_CARD_LIABILITY GL balance versus
+ * Σ the ACTIVE cards' outstanding balances, with the tie flag (the
+ * SAME derivation the period-close golden + the report assert). */
+export interface GiftCardLiabilityTieRow {
+  glSide: string;
+  registerSide: string;
+  tied: boolean;
+}

@@ -375,6 +375,20 @@ import { PLAN_KEYS, layerInputsFixture, l1Of, type PlanKey } from "./layer-fixtu
  * engine is plan-gated, never template-gated; the capabilities matrix
  * stays agreeing with zero delta), so EVERY STARTER PIN STANDS UNMOVED —
  * the 12 unmoved rows are the starter pins of the twelve templates.
+ *
+ * PHASE-061 (W-203 — T-13, 2026-12-13) review note: TWENTY-SIX pins
+ * re-pinned — ONE reviewed change moved them (the 051 W-33 procedure's
+ * exact shape, the dual move): (1) the layer-fixtures transcription
+ * catches up with the 0215 §2 plan grants (`pos.retail_suite` →
+ * business + enterprise; STARTER NONE — the declared neutral zero: the
+ * POS & Retail depth consoles are not a starter feature; the closure
+ * substrate pos.sales (business) + partners.directory (every plan)
+ * stands) — EVERY BUSINESS/ENTERPRISE row's L4 plan layer gains the key
+ * (the no-template business row included); (2) THE RETAIL MANIFEST
+ * ENABLEMENT (0219 — the retail template's required_feature_keys gain
+ * `pos.retail_suite`, the plan's §0b letter) moves the retail L1 layer
+ * — the retail × STARTER row rides the manifest move. The 11 unmoved
+ * rows are the starter pins of the eleven untouched templates.
  */
 
 const GOLDEN: Readonly<
@@ -382,15 +396,15 @@ const GOLDEN: Readonly<
 > = Object.freeze({
   "industry.retail × starter": {
     template: RETAIL_MANIFEST,
-    hash: "sha256:c9ce72c7fdb80592ab9aacad3f8214e3ffa148c1389f91a5e4f48c9f889aed3d",
+    hash: "sha256:72ca30fe762701795ac5a2fcf45452ae55823aac4e01c38dd9a843840e434856",
   },
   "industry.retail × business": {
     template: RETAIL_MANIFEST,
-    hash: "sha256:b6280f97f152ecd8e0013e3231bd2b33e5cc4723a6f588be5bc62122c9890ba3",
+    hash: "sha256:d9b123220834d631caf5b09b5058d7dcb73cd96e342a25b5a0b6415be68f85b9",
   },
   "industry.retail × enterprise": {
     template: RETAIL_MANIFEST,
-    hash: "sha256:ad82a57809bf56882d0ee71e3b34603656782f99bcee1856441f17eb98dbb76a",
+    hash: "sha256:9af3cea758af1c3912be36396a8d35441a05ed87e8fc0f4f0b5741ef06e9b88b",
   },
   "industry.grocery × starter": {
     template: GROCERY_MANIFEST,
@@ -398,11 +412,11 @@ const GOLDEN: Readonly<
   },
   "industry.grocery × business": {
     template: GROCERY_MANIFEST,
-    hash: "sha256:2c23a53e3ffb6c33f83d1b6b32636f532a0aeefb6f3fd3903b47c14908603c05",
+    hash: "sha256:bea2b1e1b038ab3de1f277a980baa0df882a2c21550d8113a79403e40c380ad0",
   },
   "industry.grocery × enterprise": {
     template: GROCERY_MANIFEST,
-    hash: "sha256:c3a8c9290155510b8652262122b3fba703a7a8eb0cb81b662d66bf1921084a6b",
+    hash: "sha256:676d89eafd1c41db4b6df2f1a9f4917632d661b77f00eb2fa3941583dc25442e",
   },
   "industry.restaurant × starter": {
     template: RESTAURANT_MANIFEST,
@@ -410,11 +424,11 @@ const GOLDEN: Readonly<
   },
   "industry.restaurant × business": {
     template: RESTAURANT_MANIFEST,
-    hash: "sha256:be5abe77edeb27fc2bed16c396ac478fcb1e621825554136cf5f4e4397d72977",
+    hash: "sha256:f875cbd745d2f7d1ef44051dce2143d64902b0e80d732e38f677dc241c6f0773",
   },
   "industry.restaurant × enterprise": {
     template: RESTAURANT_MANIFEST,
-    hash: "sha256:ff9d6f34a6dcb45ac4b97f39994e35663261a525b7e08ce84ba9411089ac1a34",
+    hash: "sha256:5b7162dad11dffbedfe92530096feaa0e098b40e49a82edf5d37bc6724adadd7",
   },
   // -- PHASE-017 pair (migration 0025 seeds; starter = degraded back-office)
   "industry.automotive × starter": {
@@ -423,11 +437,11 @@ const GOLDEN: Readonly<
   },
   "industry.automotive × business": {
     template: AUTOMOTIVE_TEMPLATE_MANIFEST,
-    hash: "sha256:2b840b0bfa3ec8fe6dc37f6042a2aa8bfe65016e91ed0149f88525aee89e608f",
+    hash: "sha256:11aea200252028a3ad85ba3d69b79ed28a47fdf6204e694054ed2c3c845002c0",
   },
   "industry.automotive × enterprise": {
     template: AUTOMOTIVE_TEMPLATE_MANIFEST,
-    hash: "sha256:b5413c631e8b9e3208216172e4cbabd584b7a568a0604d4d17b747dbb1e0ea09",
+    hash: "sha256:f9300b029e007688b35e59e30d8a9bd85a22a0b46d6228f5cfdd5cf195b8f68a",
   },
   "industry.distribution × starter": {
     template: DISTRIBUTION_TEMPLATE_MANIFEST,
@@ -435,11 +449,11 @@ const GOLDEN: Readonly<
   },
   "industry.distribution × business": {
     template: DISTRIBUTION_TEMPLATE_MANIFEST,
-    hash: "sha256:829f3424afbc956038de2b60b6621b050297d155910613749db9ab6f605f967d",
+    hash: "sha256:f5063663cbb98b2e62ec2f692bbc3d991725b87bec93c015ce541b43fe9b8dbe",
   },
   "industry.distribution × enterprise": {
     template: DISTRIBUTION_TEMPLATE_MANIFEST,
-    hash: "sha256:99ee77333cdd6e1a63df4c79a515b8fb4aa5800e98b93e99cb4a8e7ab6dfcdc5",
+    hash: "sha256:5fc9f880d7556ea03f78b81be6b5e44c09ac8911eeeeadd558cc1676e6a6fe65",
   },
   // -- PHASE-018 (migration 0026 seed; starter = degraded back-office)
   "industry.food_manufacturing × starter": {
@@ -448,11 +462,11 @@ const GOLDEN: Readonly<
   },
   "industry.food_manufacturing × business": {
     template: FOOD_MANUFACTURING_TEMPLATE_MANIFEST,
-    hash: "sha256:af9eaf7cec4cff20a0769869e38e2e06d966ca29191bd038e2dc765e5e88b63a",
+    hash: "sha256:3ec72ce016f1554ab857d77b99438543ce96df1380d236f1227e077757819cc6",
   },
   "industry.food_manufacturing × enterprise": {
     template: FOOD_MANUFACTURING_TEMPLATE_MANIFEST,
-    hash: "sha256:8c1a7cd167d5fdaa687d274da043aa684ed61e83405045c462436a4236de72df",
+    hash: "sha256:1ab4f6d62c059fac88b34ca31e30aa03f8c57087a126f888de1101f5f7a6aa3b",
   },
   // -- PHASE-019 (migration 0027 seed; starter = degraded back-office)
   "industry.professional_services × starter": {
@@ -461,11 +475,11 @@ const GOLDEN: Readonly<
   },
   "industry.professional_services × business": {
     template: PROFESSIONAL_SERVICES_TEMPLATE_MANIFEST,
-    hash: "sha256:a016291d432a1183f2f93044494a5f00b95769cbcb4691eb90f41dd5d6864c42",
+    hash: "sha256:20f50b0d77497001b85121f39aa58c00111f6886513fbcf586fca7e557dcbe50",
   },
   "industry.professional_services × enterprise": {
     template: PROFESSIONAL_SERVICES_TEMPLATE_MANIFEST,
-    hash: "sha256:6995b6f3749d6f69926af8ea478113ef2891d85dda230e96f95ca880acac6da7",
+    hash: "sha256:a6dd018213d1f139db6e12385ad7636e2c4208338c919bbb49f9639fdd9beaa2",
   },
   // -- PHASE-032 (migration 0039 seed; starter = degraded back-office —
   // the installments/crm REQUIRED chain is ungranted there, exactly the
@@ -476,11 +490,11 @@ const GOLDEN: Readonly<
   },
   "industry.education × business": {
     template: EDUCATION_TEMPLATE_MANIFEST,
-    hash: "sha256:995804e738373a6176398b89c46c0d115e4d0972d488155df74e9d0531ff3998",
+    hash: "sha256:cd2c0ec5a3a5b6fded96aa126ee15875932e8f9bd2898539d6bc8d88df0a1b51",
   },
   "industry.education × enterprise": {
     template: EDUCATION_TEMPLATE_MANIFEST,
-    hash: "sha256:5ef0cc7e37a09a36bb91d2eee7cea169304f5e39bb43f3d49da9e45298e124f0",
+    hash: "sha256:23a5104138fd461caf1bdad55c51f5f1faa99567b95f42e1715efac891a0676a",
   },
   // -- PHASE-033 (migration 0040 seed; starter = degraded back-office —
   // the manufacturing/batch/projects REQUIRED chain is ungranted there,
@@ -492,11 +506,11 @@ const GOLDEN: Readonly<
   },
   "industry.agriculture × business": {
     template: AGRICULTURE_TEMPLATE_MANIFEST,
-    hash: "sha256:373fc79ebda2282e4e38c1e6f4e1c6dfe6ac735ce65c0f89300d82a3d06da570",
+    hash: "sha256:501acc37182df1580e03fda3b3e45e0a7e6cea67b7c0b12f257de6e6ff83db8b",
   },
   "industry.agriculture × enterprise": {
     template: AGRICULTURE_TEMPLATE_MANIFEST,
-    hash: "sha256:244b2d1a077b5fddd21c2c8759cfe53cc727c7b2484b078a6c5d0164434ba8b5",
+    hash: "sha256:3b6a43c9e30141ceffb29eb2b42a202bfa327f28e591d0493de3031f89d2d2c7",
   },
   // -- PHASE-030 (migration 0044 seeds; starter = degraded back-office —
   // the notes chain + POS/service-order sets are business+enterprise)
@@ -506,11 +520,11 @@ const GOLDEN: Readonly<
   },
   "industry.wholesale × business": {
     template: WHOLESALE_TEMPLATE_MANIFEST,
-    hash: "sha256:7895ea59950f74189470be8546aeb8b962dd05aefac71dec88d925d6007e7734",
+    hash: "sha256:2c83a4f7d28c1fabb18fa9e8a2c3d044190df79c9414b5d1c856595e7547b002",
   },
   "industry.wholesale × enterprise": {
     template: WHOLESALE_TEMPLATE_MANIFEST,
-    hash: "sha256:7089af10ef22d2ec6f3062d7a347c938e161bba1c8aefdc6d0fd901522620a8a",
+    hash: "sha256:8a1ede93238719992b725f260eeb9da053f7c80987a2f829b3aa4babac4b09c5",
   },
   "industry.electronics × starter": {
     template: ELECTRONICS_TEMPLATE_MANIFEST,
@@ -518,11 +532,11 @@ const GOLDEN: Readonly<
   },
   "industry.electronics × business": {
     template: ELECTRONICS_TEMPLATE_MANIFEST,
-    hash: "sha256:0d06090494f4f6a3aa26f7b0c723367a64acb80b48b58ee58f29585903e525a4",
+    hash: "sha256:986735bd5d8583976d3b56d9a34f897472eecdfe40a4e1146f97df5c17f7c26d",
   },
   "industry.electronics × enterprise": {
     template: ELECTRONICS_TEMPLATE_MANIFEST,
-    hash: "sha256:4e79ef601eefcb8201dfe0736557eaa3f44d9f91593aea97cb87ec876cdc9a5a",
+    hash: "sha256:4369bbd861625bf2b50d7a99bac2a282fac710906dd613d166f3de7dd05fbaf9",
   },
   "industry.healthcare × starter": {
     template: HEALTHCARE_TEMPLATE_MANIFEST,
@@ -530,11 +544,11 @@ const GOLDEN: Readonly<
   },
   "industry.healthcare × business": {
     template: HEALTHCARE_TEMPLATE_MANIFEST,
-    hash: "sha256:e1501d190a7ba38e2c54de012eaf3cf8b219277cdcd5adbb1f072024a54214e6",
+    hash: "sha256:d20841cf0ec2f9484a7ed5e862764f43dc6b7c0e9a0fcae14c1204d99a48f5f8",
   },
   "industry.healthcare × enterprise": {
     template: HEALTHCARE_TEMPLATE_MANIFEST,
-    hash: "sha256:735849d04e50c9f9cde24a9554153385c1ee0e387fab9ca042b1bac26b2370ec",
+    hash: "sha256:5cadf327aeaa7cd2bd9e373836adf65a3e17e1eea35d5c171a2510f4abddbdd9",
   },
   // The platform-default tenant (no template applied — L1 neutral).
   // PHASE-050 (W-24, 2026-11-22): re-pinned — the L4 plan layer gains the
@@ -542,7 +556,7 @@ const GOLDEN: Readonly<
   // rides the same move as every business/enterprise row).
   "(no template) × business": {
     template: null,
-    hash: "sha256:028a2d6fd23273f9aba65f790467bd84439ef060a22ab7eca91c4a7e580d78e0",
+    hash: "sha256:329726fe5f6d269952facd2d9d2e3332928bc19d363634157867295c40952050",
   },
 });
 

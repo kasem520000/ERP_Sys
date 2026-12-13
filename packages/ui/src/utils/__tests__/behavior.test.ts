@@ -158,10 +158,14 @@ describe("navigation resolution (NAVIGATION_MODEL §2 — server-only)", () => {
     // PHASE-060 (W-182 — T-09, dated 2026-12-12): the pin extended in the
     // SAME increment — the crm group (W-176) + the pricing group (W-180)
     // were never pinned here (the waves ran no ui battery); 16 groups now.
+    // PHASE-061 (W-203 — T-13, dated 2026-12-13): the pin extended in the
+    // SAME increment — the SEVENTEENTH group `pos` ships its first items
+    // (the loyalty/gift-card/hardware registry rows); 17 groups now.
     expect(resolved.groups.map((g) => g.id)).toEqual([
       "home",
       "sales",
       "crm",
+      "pos",
       "purchasing",
       "inventory",
       "manufacturing",
@@ -269,7 +273,9 @@ describe("navigation resolution (NAVIGATION_MODEL §2 — server-only)", () => {
     // PHASE-060 (W-182 — T-09, dated 2026-12-12): the pin extended in the
     // SAME increment — the crm group (W-176) + the pricing group (W-180)
     // were never pinned here (the waves ran no ui battery); 16 groups now.
-    expect(resolved.groups).toHaveLength(16);
+    // PHASE-061 (W-203 — T-13, dated 2026-12-13): the pin extended in the
+    // SAME increment — the seventeenth group `pos` joins the binding order.
+    expect(resolved.groups).toHaveLength(17);
     expect(resolved.groups.map((g) => g.id)).toEqual(NAV_GROUPS.map((g) => g.id));
   });
 });
