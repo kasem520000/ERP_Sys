@@ -1533,6 +1533,69 @@
       "when": 1797145800000,
       "tag": "0219_retail_manifest_enablement",
       "breakpoints": true
+    },
+    {
+      "idx": 220,
+      "version": "7",
+      "when": 1797169200000,
+      "tag": "0220_ux_foundation",
+      "breakpoints": true
+    },
+    {
+      "idx": 221,
+      "version": "7",
+      "when": 1797172800000,
+      "tag": "0221_ux_lists",
+      "breakpoints": true
+    },
+    {
+      "idx": 222,
+      "version": "7",
+      "when": 1797176400000,
+      "tag": "0222_ux_records",
+      "breakpoints": true
+    },
+    {
+      "idx": 223,
+      "version": "7",
+      "when": 1797180000000,
+      "tag": "0223_ux_print",
+      "breakpoints": true
+    },
+    {
+      "idx": 224,
+      "version": "7",
+      "when": 1797183600000,
+      "tag": "0224_ux_guidance",
+      "breakpoints": true
+    },
+    {
+      "idx": 225,
+      "version": "7",
+      "when": 1797187200000,
+      "tag": "0225_ux_locale",
+      "breakpoints": true
+    },
+    {
+      "idx": 226,
+      "version": "7",
+      "when": 1797190800000,
+      "tag": "0226_ux_realtime",
+      "breakpoints": true
+    },
+    {
+      "idx": 227,
+      "version": "7",
+      "when": 1797194400000,
+      "tag": "0227_ux_sync_conflicts",
+      "breakpoints": true
+    },
+    {
+      "idx": 228,
+      "version": "7",
+      "when": 1797198000000,
+      "tag": "0228_ux_grants",
+      "breakpoints": true
     }
   ],
   "version": "7"

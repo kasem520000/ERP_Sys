@@ -140,7 +140,16 @@ export type NotificationCategory =
   // expiry notices (W-161), the incident publications (W-162) — ride
   // the same member (D-23). The DB domain floor widened by migration
   // 0196 (the union 24 → 25, both domains).
-  | "platform";
+  | "platform"
+  // PHASE-062 (W-209 — T-01, 0226 category widening — the declared
+  // additive slot ordered with the substrate, the 0118/0123/0131/
+  // 0143/0155/0177/0191/0196 same-increment law): the ux family — the
+  // realtime/mention/bulk/digest notification plane (D-11's own
+  // notification surface: the @mention deliveries, the long-operation
+  // progress notices, the attention-today digest — the writer lands
+  // with the W-220 realtime wave). The DB domain floor widened by
+  // migration 0226 (the union 25 → 26, both domains).
+  | "ux";
 
 export type NotificationSeverity = "info" | "warning" | "critical";
 

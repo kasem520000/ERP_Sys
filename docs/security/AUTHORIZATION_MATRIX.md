@@ -1728,6 +1728,58 @@ endpoint gates on `pos.sales.sell` (the cashier act, never an admin key).
 > drift 459 = 459; every bind on the 0215-seeded keys or the standing sale-family
 > key, NO new permission key since W-193).
 
+### §3.38 `ux`/`platform` — UX Excellence & Document Design (PHASE-062; catalog 459 → 467 at W-209)
+
+The EIGHT keys of the UX Excellence & Document Design family (CR-32 — TB-01…TB-22 ·
+FD-01…FD-35 · PP-01…PP-34 · UX-02…UX-18 · H-23 · the v3.1 L1-21 batch-operations
+binding · the v3.2 R-08/R-12/R-13/R-14 extension). **The least-privilege floor (the
+plan's own reading, disclosed): dark mode, personalization, ⌘K, the realtime channel,
+the PWA shell, the guidance layer, saved views, and the column chooser ride the
+EXISTING keys + the session plane — core UX, never new permission walls; the EIGHT
+NEW keys gate the admin/management planes only.**
+
+**Role grants — the tenant-plane family**: the OWNER template gets ALL EIGHT (the
+0056 owner law); the ACCOUNTANT gets `ux.print-templates.manage` (the payslip/
+statement family the close reads — FD-23's missing template); the SALES template gets
+`ux.comments.create` (the record-collaboration plane); the purchasing/warehouse/cashier/
+viewer/payroll_officer templates get NONE. `platform.branding.manage` + `platform.
+locales.manage` are the tenant's OWN white-label acts (the branding/locales planes
+ride the owner's commercial decisions — never the platform staff console's keys).
+The entitlement/authorization divergence: the FOUR FEATURE FLAGS — `ux.excellence_
+suite` · `ux.print_studio` · `platform.theming.branding` · `platform.theming.locales`
+— are the ENTITLEMENT keys: business + enterprise (0228 §2; STARTER gets none;
+template-composable, NO manifest enablement this wave). Dark mode + the core
+personalization/realtime/guidance planes ride NO flag (the accessibility floor —
+TB-13's own letter; every plan, disclosed at the master plan D-04).
+
+| Key | Description / الوصف | Template grants | Scope | Notes |
+|---|---|---|---|---|
+| `ux.print-templates.manage` | Manage the print-template designer — the per-document-type layouts, the payslip template, the watermarks and DRAFT stamps, the batch print, and the reprint-with-reason log (FD-21…FD-27) / إدارة مصمم قوالب الطباعة: التخطيطات وقالب كشف الراتب والعلامات المائية والطباعة الجماعية وسجل أسباب إعادة الطباعة | owner, accountant | tenant | yes (templates render through the EXISTING print pipeline, never beside it; a reprint REQUIRES a reason logged in print_events — FD-26's own floor) |
+| `ux.labels.manage` | Manage the barcode label templates — the paper sizes, the barcode kinds, and the field mapping; the print path rides the ESC/POS label builders (FD-29) / إدارة قوالب ملصقات الباركود: الأحجام وأنواع الرموز وربط الحقول | owner | tenant | yes (the label printer path consumes the W-202 ESC/POS builders — the 061 handoff honored verbatim) |
+| `ux.comments.create` | Create the record comments with the @mentions — the per-record collaboration plane (FD-15/FD-16) / إنشاء تعليقات السجلات مع ذكر المستخدمين | owner, sales | tenant | yes (visibility follows the record's own permissions at the seam; @mentions notify through the realtime channel with the 041 inbox fallback; soft delete only) |
+| `ux.comments.moderate` | Moderate the record comments — the edit and the soft-delete of others' comments (FD-15) / إدارة تعليقات السجلات: تعديل وحذف تعليقات الآخرين | owner | tenant | yes (the moderation acts stamp edited_at/deleted_at — never a hard delete; the audit trail intact) |
+| `ux.bulk-operations.execute` | Execute the batch operations — the bulk runner with the per-row permission re-check, the live progress, and the reversal-only undo (FD-01/FD-10) / تنفيذ العمليات الجماعية: فحص الصلاحية لكل صف والتقدم الحي والتراجع بالعكس فقط | owner | tenant | yes (the L1-21 batch-operations home: the INTERSECTION LAW — the menu exposes only the operations the user is permitted on EVERY selected row, re-checked SERVER-SIDE at execution; the undo composes the house reversal-only pattern, never mutating posted rows) |
+| `ux.attachments.manage` | Manage the unified attachments panel — the ECM-style folders and the version chains over the file register (FD-17) / إدارة لوحة المرفقات: المجلدات وسلسلة الإصدارات | owner | tenant | yes (the R-08 central-DMS home since v3.2/CR-50 — ONE surface over the delivered file_objects table, the folders/versions additive columns) |
+| `platform.branding.manage` | Manage the tenant white-label branding — the logo, the brand colors, and the login-screen configuration; the risky commercial plane with its own key (TB-03) / إدارة الهوية البيضاء للمستأجر: الشعار والألوان وشاشة الدخول | owner | tenant | yes (plan-gated by platform.theming.branding — a non-entitled tenant cannot enable it, fail-closed per CR-36 f; the brand colors constrained to token slots with the automatic accessible fallback — TB-13) |
+| `platform.locales.manage` | Manage the locale packs — the installable additional-locale data planes (H-23) / إدارة حزم اللغات: بيانات اللغات الإضافية القابلة للتثبيت | owner | tenant | yes (the packs are DATA outside the code; AR/EN stay canonical — the parity rule stays AR/EN-only and the boundary documented; plan-gated by platform.theming.locales) |
+
+**Guarded routes** (ROUTE_PERMISSIONS — the keys-seed-first discipline, the §3.36/§3.37
+precedent): ZERO route rows this wave — the keys land first (0228 §1) and the families
+bind them as the service waves ship (every future route-row addition carries its own
+dated note here, the 1,719 ledger discipline). The ⌘K expansion arms ride the EXISTING
+search endpoints' session plane; the WS handshake rides the session plane (never a
+route row); the PWA manifest is a static asset (never a route row).
+
+> **[Dated 2026-12-13 (PHASE-062 W-209 — T-01, the foundation wave; the owner's launch
+> dispatch): the eight keys seeded; ROUTE_PERMISSIONS stays 1,719 = 1,719.]** Migration
+> 0228 §1 seeds the catalog 459 → 467 with ZERO route rows added — the keys land first
+> and the families bind them as the service waves ship (every future route-row
+> addition carries its own dated note here, the 1,719 ledger discipline). The FOUR
+> FEATURE FLAGS (the ENTITLEMENT plane) grant business + enterprise per 0228 §2 —
+> starter at the DECLARED NEUTRAL ZERO — with the template-composable letter recorded
+> (NO manifest enablement this wave) and the closed-catalog registration riding the
+> SAME increment at feature-catalog.ts (the W-73/W-97 honest-catch lesson).
+
 ## 4. Segregation of duties & approval limits
 
 1. **Creator ≠ approver** for every approval-separated action, unless the tenant enables

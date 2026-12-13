@@ -57,6 +57,11 @@ const PLATFORM_VARIANT_TABLES = new Set(["support_tickets"]);
  * the row cannot be touched — journal_lines/partner_subledger_entries are
  * append-only by grants per INV-003/INV-009, like audit_events). */
 const NO_UPDATE_GRANT = new Set([
+  // PHASE-062 (W-209, migration 0223): the append-only print/reprint
+  // register — INSERT + SELECT only (a print act is a fact, the
+  // reason log is the audit trail; any UPDATE is grant-denied
+  // outright).
+  "print_events",
   // PHASE-059 (W-153, migration 0194): the append-only FinOps cost
   // evidence — INSERT + SELECT only (a cost line is never edited,
   // corrections arrive as new lines — the ingestion idempotence's own
@@ -5476,12 +5481,174 @@ async function seedFixtures(superuser: {
     [TENANT_A, TENANT_B],
   );
 
+  // PHASE-062 (W-209, dated 2026-12-13 — same increment as the registry
+  // widening, the 056 W-97/057 W-117/058 W-133/059 W-153/061 W-193
+  // lesson honored): the UX Excellence family's TWELVE tenant-scoped
+  // tables' fixture rows (the 6200000N id block; the user-axis rows
+  // reference the ISO-A/ISO-B users; a THIRD ISO-ATTACK user
+  // 'eeeeeeee-0000-4000-8000-0000000000ab' is seeded for the
+  // per-user-unique registers' A3 probes so the RLS mismatch is the
+  // actual 42501, never the unique).
+  await superuser.query(
+    `INSERT INTO users (id, email, full_name, password_hash, status)
+     VALUES ('eeeeeeee-0000-4000-8000-0000000000ab', 'iso-attack@test', 'ISO Attack', 'x', 'ACTIVE')
+     ON CONFLICT (id) DO NOTHING`,
+  );
+  await superuser.query(
+    `INSERT INTO user_ui_preferences (id, tenant_id, user_id)
+     VALUES
+       ('62000001-0000-4000-8000-000000000001', $1, 'eeeeeeee-0000-4000-8000-000000000001'),
+       ('62000001-0000-4000-8000-000000000002', $2, 'eeeeeeee-0000-4000-8000-000000000002')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    // eslint-disable-next-line erp-ui/no-raw-design-values -- the RLS fixture's CHECK-compliant hex probe value (a DB row payload, never a rendered design token; the designer's real surface rides the token slots per TB-13).
+    `INSERT INTO tenant_branding (id, tenant_id, accent_primary)
+     VALUES
+       ('62000002-0000-4000-8000-000000000001', $1, '#7C3AED'),
+       ('62000002-0000-4000-8000-000000000002', $2, '#0F766E')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO document_drafts (id, tenant_id, user_id, surface_key, payload)
+     VALUES
+       ('62000003-0000-4000-8000-000000000001', $1, 'eeeeeeee-0000-4000-8000-000000000001', 'sales.invoices.new', '{}'::jsonb),
+       ('62000003-0000-4000-8000-000000000002', $2, 'eeeeeeee-0000-4000-8000-000000000002', 'sales.invoices.new', '{}'::jsonb)
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO bulk_operations (id, tenant_id, created_by, op, surface_key, target_ids)
+     VALUES
+       ('62000004-0000-4000-8000-000000000001', $1, 'eeeeeeee-0000-4000-8000-000000000001', 'sales.invoices.approve', 'sales.invoices', '[]'::jsonb),
+       ('62000004-0000-4000-8000-000000000002', $2, 'eeeeeeee-0000-4000-8000-000000000002', 'sales.invoices.approve', 'sales.invoices', '[]'::jsonb)
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO record_comments (id, tenant_id, created_by, record_type, record_id, body)
+     VALUES
+       ('62000005-0000-4000-8000-000000000001', $1, 'eeeeeeee-0000-4000-8000-000000000001', 'sales_invoice', 'bbbbbbbb-0000-4000-8000-000000000001', 'مراجعة'),
+       ('62000005-0000-4000-8000-000000000002', $2, 'eeeeeeee-0000-4000-8000-000000000002', 'sales_invoice', 'bbbbbbbb-0000-4000-8000-000000000002', 'مراجعة')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO print_events (id, tenant_id, printed_by, kind, document_type)
+     VALUES
+       ('62000006-0000-4000-8000-000000000001', $1, 'eeeeeeee-0000-4000-8000-000000000001', 'PRINT', 'invoice'),
+       ('62000006-0000-4000-8000-000000000002', $2, 'eeeeeeee-0000-4000-8000-000000000002', 'PRINT', 'invoice')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO barcode_label_templates (id, tenant_id, code, name)
+     VALUES
+       ('62000007-0000-4000-8000-000000000001', $1, 'ISO-LBL-A', 'ISO Label A'),
+       ('62000007-0000-4000-8000-000000000002', $2, 'ISO-LBL-B', 'ISO Label B')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO onboarding_checklist_states (id, tenant_id, user_id)
+     VALUES
+       ('62000008-0000-4000-8000-000000000001', $1, 'eeeeeeee-0000-4000-8000-000000000001'),
+       ('62000008-0000-4000-8000-000000000002', $2, 'eeeeeeee-0000-4000-8000-000000000002')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO changelog_entries (id, tenant_id, entry_version, title)
+     VALUES
+       ('62000009-0000-4000-8000-000000000001', $1, '1.0.1', '{"ar":"إصدار","en":"ISO A"}'::jsonb),
+       ('62000009-0000-4000-8000-000000000002', $2, '1.0.2', '{"ar":"إصدار","en":"ISO B"}'::jsonb)
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO problem_reports (id, tenant_id, user_id, screen_route, description)
+     VALUES
+       ('6200000a-0000-4000-8000-000000000001', $1, 'eeeeeeee-0000-4000-8000-000000000001', '/sales/invoices', 'ISO A'),
+       ('6200000a-0000-4000-8000-000000000002', $2, 'eeeeeeee-0000-4000-8000-000000000002', '/sales/invoices', 'ISO B')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO locale_packs (id, tenant_id, code, name, direction)
+     VALUES
+       ('6200000b-0000-4000-8000-000000000001', $1, 'ur', '{"ar":"أردو","en":"Urdu"}'::jsonb, 'rtl'),
+       ('6200000b-0000-4000-8000-000000000002', $2, 'fr', '{"ar":"فرنسية","en":"French"}'::jsonb, 'ltr')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO sync_conflict_resolutions (id, tenant_id, resolved_by, entity_type, conflict_kind, resolution)
+     VALUES
+       ('6200000c-0000-4000-8000-000000000001', $1, 'eeeeeeee-0000-4000-8000-000000000001', 'sales_invoice', 'REJECTION', 'KEEP_SERVER'),
+       ('6200000c-0000-4000-8000-000000000002', $2, 'eeeeeeee-0000-4000-8000-000000000002', 'sales_invoice', 'REJECTION', 'KEEP_SERVER')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+
   // -- seedFixtures end --
 
 }
 
 /** Where each table's tenant-owned row id lives, per table. */
 const OWN_ROW: Record<string, [string, string]> = {
+  // PHASE-062 (W-209, dated 2026-12-13 — same increment as the registry
+  // widening): the UX Excellence family's TWELVE tables' own-row pair
+  // (the 6200000N id block).
+  user_ui_preferences: [
+    "62000001-0000-4000-8000-000000000001",
+    "62000001-0000-4000-8000-000000000002",
+  ],
+  tenant_branding: [
+    "62000002-0000-4000-8000-000000000001",
+    "62000002-0000-4000-8000-000000000002",
+  ],
+  document_drafts: [
+    "62000003-0000-4000-8000-000000000001",
+    "62000003-0000-4000-8000-000000000002",
+  ],
+  bulk_operations: [
+    "62000004-0000-4000-8000-000000000001",
+    "62000004-0000-4000-8000-000000000002",
+  ],
+  record_comments: [
+    "62000005-0000-4000-8000-000000000001",
+    "62000005-0000-4000-8000-000000000002",
+  ],
+  print_events: [
+    "62000006-0000-4000-8000-000000000001",
+    "62000006-0000-4000-8000-000000000002",
+  ],
+  barcode_label_templates: [
+    "62000007-0000-4000-8000-000000000001",
+    "62000007-0000-4000-8000-000000000002",
+  ],
+  onboarding_checklist_states: [
+    "62000008-0000-4000-8000-000000000001",
+    "62000008-0000-4000-8000-000000000002",
+  ],
+  changelog_entries: [
+    "62000009-0000-4000-8000-000000000001",
+    "62000009-0000-4000-8000-000000000002",
+  ],
+  problem_reports: [
+    "6200000a-0000-4000-8000-000000000001",
+    "6200000a-0000-4000-8000-000000000002",
+  ],
+  locale_packs: [
+    "6200000b-0000-4000-8000-000000000001",
+    "6200000b-0000-4000-8000-000000000002",
+  ],
+  sync_conflict_resolutions: [
+    "6200000c-0000-4000-8000-000000000001",
+    "6200000c-0000-4000-8000-000000000002",
+  ],
   // PHASE-059 (W-153, dated 2026-12-09 — same increment as the registry
   // widening, the 056 W-97/057 W-117/058 W-133 lesson honored): the
   // Platform Operations family's FIVE tenant-scoped tables' own-row
@@ -6635,6 +6802,63 @@ const OWN_ROW: Record<string, [string, string]> = {
  * Single parameter $1 = the FOREIGN tenant id, applied under the caller's
  * own GUC. */
 const MISMATCHED_INSERT: Record<string, string> = {
+  // PHASE-062 (W-209, dated 2026-12-13 — same increment as the registry
+  // widening): the UX Excellence family's TWELVE mismatched-tenant
+  // attack rows (the 6200000N-3000 id block; the FK refs point at TENANT
+  // B's own fixtures so the FKs resolve and the RLS mismatch is the
+  // actual 42501 — the 058 W-133 composite-FK pattern carried; the
+  // per-user-unique registers use the ISO-ATTACK user so the unique
+  // never fires before the RLS denial).
+  user_ui_preferences: `INSERT INTO user_ui_preferences
+     (id, tenant_id, user_id)
+     VALUES ('62000001-3000-4000-8000-000000000003', $1,
+             'eeeeeeee-0000-4000-8000-0000000000ab')`,
+  // eslint-disable-next-line erp-ui/no-raw-design-values -- the attack fixture's CHECK-compliant hex probe value (a DB row payload, never a rendered design token).
+  tenant_branding: `INSERT INTO tenant_branding
+     (id, tenant_id, accent_primary)
+     VALUES ('62000002-3000-4000-8000-000000000003', $1, '#B91C1C')`,
+  document_drafts: `INSERT INTO document_drafts
+     (id, tenant_id, user_id, surface_key)
+     VALUES ('62000003-3000-4000-8000-000000000003', $1,
+             'eeeeeeee-0000-4000-8000-0000000000ab', 'sales.invoices.new')`,
+  bulk_operations: `INSERT INTO bulk_operations
+     (id, tenant_id, created_by, op, surface_key, target_ids)
+     VALUES ('62000004-3000-4000-8000-000000000003', $1,
+             'eeeeeeee-0000-4000-8000-000000000002',
+             'sales.invoices.approve', 'sales.invoices', '[]'::jsonb)`,
+  record_comments: `INSERT INTO record_comments
+     (id, tenant_id, created_by, record_type, record_id, body)
+     VALUES ('62000005-3000-4000-8000-000000000003', $1,
+             'eeeeeeee-0000-4000-8000-000000000002',
+             'sales_invoice', 'bbbbbbbb-0000-4000-8000-000000000002', 'injected')`,
+  print_events: `INSERT INTO print_events
+     (id, tenant_id, printed_by, kind, document_type)
+     VALUES ('62000006-3000-4000-8000-000000000003', $1,
+             'eeeeeeee-0000-4000-8000-000000000002', 'PRINT', 'invoice')`,
+  barcode_label_templates: `INSERT INTO barcode_label_templates
+     (id, tenant_id, code, name)
+     VALUES ('62000007-3000-4000-8000-000000000003', $1, 'ISO-LBL-X', 'Attack Label')`,
+  onboarding_checklist_states: `INSERT INTO onboarding_checklist_states
+     (id, tenant_id, user_id)
+     VALUES ('62000008-3000-4000-8000-000000000003', $1,
+             'eeeeeeee-0000-4000-8000-0000000000ab')`,
+  changelog_entries: `INSERT INTO changelog_entries
+     (id, tenant_id, entry_version, title)
+     VALUES ('62000009-3000-4000-8000-000000000003', $1, '9.9.9',
+             '{"ar":"هجوم","en":"attack"}'::jsonb)`,
+  problem_reports: `INSERT INTO problem_reports
+     (id, tenant_id, user_id, screen_route, description)
+     VALUES ('6200000a-3000-4000-8000-000000000003', $1,
+             'eeeeeeee-0000-4000-8000-000000000002', '/x', 'injected')`,
+  locale_packs: `INSERT INTO locale_packs
+     (id, tenant_id, code, name, direction)
+     VALUES ('6200000b-3000-4000-8000-000000000003', $1, 'xx',
+             '{"ar":"هجوم","en":"attack"}'::jsonb, 'ltr')`,
+  sync_conflict_resolutions: `INSERT INTO sync_conflict_resolutions
+     (id, tenant_id, resolved_by, entity_type, conflict_kind, resolution)
+     VALUES ('6200000c-3000-4000-8000-000000000003', $1,
+             'eeeeeeee-0000-4000-8000-000000000002',
+             'sales_invoice', 'REJECTION', 'KEEP_SERVER')`,
   // PHASE-059 (W-153, dated 2026-12-09 — same increment as the registry
   // widening): the mismatched-tenant attack rows (the 5900000N-3000 id
   // block; the quotas row attacks the strict tenant unique's OWN GUC

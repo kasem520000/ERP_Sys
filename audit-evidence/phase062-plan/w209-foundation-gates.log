@@ -1,0 +1,9 @@
+=== PHASE-062 W-209 FOUNDATION GATES (2026-12-13T14:06:25Z) ===
+chain from zero: drizzle-kit migrate exit 0 — schema_version=228, the 12 UX tables live, permissions=467 (the embedded-PG boot proof)
+ux-foundation.db.spec: 21/21 GREEN (U1 structural · U2 the four extensions · U3 category widening 'ux' union 26 both domains · U4 constraint floors · U5 RLS A2/A3 · U6 grants shape · U7 the 0228 seeds 467+role grants+F1 flags · U8 EXPLAIN budgets P1–P5)
+identity-isolation.db.spec: 2,735/2,735 GREEN — the A1–A10 generated suite over the 484-table registry incl. the TWELVE new tables (the triple: seedFixtures + OWN_ROW + MISMATCHED_INSERT + print_events in NO_UPDATE_GRANT)
+rls-attacks.db.spec: 9/9 GREEN
+union-law family (cmms-schema + analytics/views + workflow-escalation + auto-drill + trade-lc): 49/49 GREEN — the 'ux' member (union 25 → 26) carried in the same increment (the W-146 lesson honored at the widening's own wave)
+unit: migrations.spec + permissions-drift.spec + notifications battery 25/25 GREEN
+typecheck 8/8 · lint 8/8 (the heap-2560 + --concurrency=1 shape) · docs:validate 35/35 · id-ledger 0 errors (G 78 · INV 44 · BR 108) · drift 467 = 467 · i18n 10,378 + mobile 371 · check-rls OK — 484 catalog tables
+THE TWO BUILDER CATCHES repaired in the same increment: the COMMENT ON COLUMN qualification syntax (the PG log's own evidence) + the corpus selectivity class (P2–P5 seq-scan preference — the 40-record/2000-user corpus per the planner's own threshold) + the fixture-hex lint class (the erp-ui rule's own letter, disabled with justification at the two probe sites)

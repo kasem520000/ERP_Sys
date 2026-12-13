@@ -153,6 +153,14 @@ const SEED_PATHS = [
   // pos.loyalty · pos.gift_cards · pos.hardware · pos.api_tokens ·
   // pos.e_receipts.
   join(process.cwd(), "migrations", "0215_pos_grants.sql"),
+  // PHASE-062 (W-209 — T-01, 2026-12-13): 0228 seeds the EIGHT UX
+  // Excellence keys (matrix §3.38, 459 → 467) — the SAME-increment
+  // copy extension (the W-134 mirror class carried by construction):
+  // ux.print-templates.manage · ux.labels.manage · ux.comments.create
+  // · ux.comments.moderate · ux.bulk-operations.execute ·
+  // ux.attachments.manage · platform.branding.manage ·
+  // platform.locales.manage.
+  join(process.cwd(), "migrations", "0228_ux_grants.sql"),
 ] as const;
 
 const matrixMarkdown = readFileSync(MATRIX_PATH, "utf8");

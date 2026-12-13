@@ -128,6 +128,21 @@ export const FEATURE_DEPS: Readonly<Record<string, readonly string[]>> = Object.
   // depth switch (rides the POS sale engine + the partners directory —
   // the loyalty accounts hang off partners).
   "pos.retail_suite": ["pos.sales", "partners.directory"],
+  // PHASE-062 intake (migration 0228 registered the keys + plan grants —
+  // the closed-catalog law): the UX Excellence family. ux.excellence_suite
+  // is the interaction-depth switch (bulk ops, drafts, entity cards,
+  // timeline, comments, attachments — the list/record planes);
+  // ux.print_studio is the document-design switch (the template designer,
+  // watermarks, batch print, reprint logs, barcode labels);
+  // platform.theming.branding is the white-label studio (the 065 partner
+  // program's substrate); platform.theming.locales is the locale-pack
+  // plane. Dark mode + the core personalization/realtime/guidance planes
+  // ride NO flag (the accessibility floor — every plan, disclosed at the
+  // master plan D-04).
+  "ux.excellence_suite": ["partners.directory"],
+  "ux.print_studio": ["partners.directory"],
+  "platform.theming.branding": [],
+  "platform.theming.locales": [],
   // purchasing
   "purchasing.requests": ["items.item_master"],
   "purchasing.orders": ["purchasing.requests", "partners.directory"],

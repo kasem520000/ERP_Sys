@@ -886,6 +886,11 @@ export const fileObjects = pgTable(
     checksum: text("checksum"),
     uploadedBy: uuid("uploaded_by"),
     deletedAt: timestamp("deleted_at", { withTimezone: true, mode: "string" }),
+    // PHASE-062 (0222 §2 — D-08, the FD-17/R-08 honest re-bind): the
+    // ECM-style folder key + the version chain — the unified
+    // attachments panel rides the DELIVERED table additively.
+    folder: text("folder"),
+    supersedes: uuid("supersedes"),
   },
   (table) => [
     index("ix_file_objects_tenant_owner").on(
@@ -894,6 +899,8 @@ export const fileObjects = pgTable(
       table.ownerId,
     ),
     uniqueIndex("uq_file_objects_tenant_storage_key").on(table.tenantId, table.storageKey),
+    index("ix_file_objects_tenant_folder").on(table.tenantId, table.folder),
+    index("ix_file_objects_tenant_supersedes").on(table.tenantId, table.supersedes),
   ],
 );
 
@@ -4119,10 +4126,22 @@ export const printTemplates = pgTable(
     version: integer("version").notNull(),
     localeVariants: jsonb("locale_variants").notNull(),
     metadata: jsonb("metadata"),
+    // PHASE-062 (0223 §1 — D-09, the FD-21 honest re-bind): the tenant
+    // print-template designer EXTENDS the reporting pipeline's table —
+    // the doc-type discriminator (invoice/receipt/cheque/statement/
+    // payslip — FD-23's missing template), the section layout, the
+    // watermark config, the DRAFT stamp, the QR/barcode blocks
+    // (FD-24/FD-28). The four reporting format keys stay verbatim.
+    docType: text("doc_type"),
+    layout: jsonb("layout"),
+    watermark: jsonb("watermark"),
+    draftStamp: boolean("draft_stamp").notNull().default(false),
+    barcodeQr: jsonb("barcode_qr"),
   },
   (table) => [
     uniqueIndex("uq_print_templates_id_tenant").on(table.id, table.tenantId),
     uniqueIndex("uq_print_templates_tenant_key").on(table.tenantId, table.key),
+    uniqueIndex("uq_print_templates_tenant_doctype").on(table.tenantId, table.docType),
   ],
 );
 
@@ -4224,11 +4243,23 @@ export const notifications = pgTable(
     actionUrl: text("action_url"),
     dedupeKey: text("dedupe_key"),
     readAt: timestamp("read_at", { withTimezone: true, mode: "string" }),
+    // PHASE-062 (0226 §2 — D-11, the realtime plane's own stamps): the
+    // delivered/seen pair + the realtime message envelope (the
+    // resume-after-reconnect replay rides the table's own rows).
+    deliveredAt: timestamp("delivered_at", { withTimezone: true, mode: "string" }),
+    seenAt: timestamp("seen_at", { withTimezone: true, mode: "string" }),
+    payload: jsonb("payload"),
   },
   (table) => [
     uniqueIndex("uq_notifications_dedupe").on(table.tenantId, table.dedupeKey),
     index("ix_notifications_tenant_created").on(table.tenantId, table.createdAt),
     index("ix_notifications_unread").on(table.tenantId, table.readAt),
+    index("ix_notifications_tenant_user_delivered").on(
+      table.tenantId,
+      table.userId,
+      table.deliveredAt,
+      table.createdAt,
+    ),
   ],
 );
 
@@ -14296,6 +14327,13 @@ export const reportViews = pgTable(
     name: text("name").notNull(),
     filters: jsonb("filters").notNull().default({}),
     shared: boolean("shared").notNull().default(false),
+    // PHASE-062 (0221 §1 — D-06, the FD-03 honest re-bind): the
+    // column-chooser state + the multi-column sort + the
+    // applied-on-entry default flag — the W-127 surface extended
+    // additively, never a parallel saved_views table.
+    columns: jsonb("columns"),
+    sort: jsonb("sort"),
+    isDefault: boolean("is_default").notNull().default(false),
   },
   (table) => [
     uniqueIndex("uq_report_views_id_tenant").on(table.id, table.tenantId),
@@ -16047,5 +16085,358 @@ export const posHardwareProfiles = pgTable(
       table.deviceKind,
       table.isActive,
     ),
+  ],
+);
+
+// ---------------------------------------------------------------------------
+// PHASE-062 · UX Excellence & Document Design (migrations
+// 0220_ux_foundation.sql … 0227_ux_sync_conflicts.sql + the 0228 data-only
+// grants block; the master plan's §0b honest inventory — TWELVE new
+// tables + FOUR additive extensions mirrored above at their own tables):
+// the per-user UI preferences (TB-01/OA-01) · the white-label branding
+// (TB-03) · the list-operations planes (the drafts + the batch runner —
+// L1-21/FD-01/FD-09) · the record-collaboration plane (FD-15) · the
+// document-design planes (FD-26 the print events · FD-29 the label
+// templates) · the guidance planes (TB-15/TB-22/FD-34) · the locale
+// packs (H-23) · the sync-conflict resolutions (TB-34).
+// ---------------------------------------------------------------------------
+
+/** PHASE-062 (0220 §1; D-03): the per-user UI preferences — one row per
+ * user: the theme, the numerals preference flag (stored here, rendered
+ * in PHASE-063 — OA-01), the density, the default landing, the sidebar
+ * order, the tour-completion stamps. */
+export const userUiPreferences = pgTable(
+  "user_ui_preferences",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    userId: uuid("user_id").notNull(),
+    theme: text("theme").notNull().default("system"),
+    numerals: text("numerals").notNull().default("western"),
+    density: text("density").notNull().default("comfortable"),
+    defaultLanding: text("default_landing"),
+    sidebarOrder: jsonb("sidebar_order").notNull().default(sql`'[]'::jsonb`),
+    tourStates: jsonb("tour_states").notNull().default(sql`'{}'::jsonb`),
+  },
+  (table) => [
+    uniqueIndex("uq_user_ui_preferences_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_user_ui_preferences_user").on(table.userId),
+    index("ix_user_ui_preferences_tenant_user").on(table.tenantId, table.userId),
+  ],
+);
+
+/** PHASE-062 (0220 §2; D-04): the per-tenant white-label branding — the
+ * logo, the brand colors (constrained to the token slots with the
+ * automatic accessible fallback), the login-screen configuration;
+ * plan-gated by platform.theming.branding (TB-03). */
+export const tenantBranding = pgTable(
+  "tenant_branding",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    logoStorageKey: text("logo_storage_key"),
+    accentPrimary: text("accent_primary"),
+    accentSecondary: text("accent_secondary"),
+    loginConfig: jsonb("login_config").notNull().default(sql`'{}'::jsonb`),
+    enabled: boolean("enabled").notNull().default(false),
+    note: text("note"),
+    noteAr: text("note_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_tenant_branding_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_tenant_branding_tenant").on(table.tenantId),
+    index("ix_tenant_branding_tenant_enabled").on(table.tenantId, table.enabled),
+  ],
+);
+
+/** PHASE-062 (0221 §2; D-06): the autosave drafts' server-side register —
+ * local-first (localStorage) then persisted per (user, surface, entity);
+ * drafts NEVER post (FD-09/PP-34). */
+export const documentDrafts = pgTable(
+  "document_drafts",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    userId: uuid("user_id").notNull(),
+    surfaceKey: text("surface_key").notNull(),
+    entityId: uuid("entity_id"),
+    payload: jsonb("payload").notNull().default(sql`'{}'::jsonb`),
+    savedAt: timestamp("saved_at", { withTimezone: true, mode: "string" })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [
+    uniqueIndex("uq_document_drafts_id_tenant").on(table.id, table.tenantId),
+    // THE DISCLOSED BUILDER GAP (the 0218 mirror class): drizzle's
+    // uniqueIndex builder cannot express NULLS NOT DISTINCT — the
+    // AUTHORITATIVE DDL is migration 0221 (UNIQUE NULLS NOT DISTINCT);
+    // this mirror carries the column set exactly, the null axis rides
+    // the migration's own truth, disclosed — never a silent divergence.
+    uniqueIndex("uq_document_drafts_key").on(
+      table.tenantId,
+      table.userId,
+      table.surfaceKey,
+      table.entityId,
+    ),
+    index("ix_document_drafts_tenant_user_surface").on(
+      table.tenantId,
+      table.userId,
+      table.surfaceKey,
+    ),
+  ],
+);
+
+/** PHASE-062 (0221 §3; D-05): the batch-operations job register — the
+ * L1-21 home: the per-row permission re-check at the service floor, the
+ * pg-boss execution, the live progress, the reversal-only undo chain
+ * (FD-01/FD-10/PP-32). */
+export const bulkOperations = pgTable(
+  "bulk_operations",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by").notNull(),
+    op: text("op").notNull(),
+    surfaceKey: text("surface_key").notNull(),
+    targetIds: jsonb("target_ids").notNull().default(sql`'[]'::jsonb`),
+    params: jsonb("params").notNull().default(sql`'{}'::jsonb`),
+    status: text("status").notNull().default("pending"),
+    progressDone: integer("progress_done").notNull().default(0),
+    progressTotal: integer("progress_total").notNull().default(0),
+    results: jsonb("results").notNull().default(sql`'[]'::jsonb`),
+    undoOf: uuid("undo_of"),
+    error: text("error"),
+    startedAt: timestamp("started_at", { withTimezone: true, mode: "string" }),
+    finishedAt: timestamp("finished_at", { withTimezone: true, mode: "string" }),
+  },
+  (table) => [
+    uniqueIndex("uq_bulk_operations_id_tenant").on(table.id, table.tenantId),
+    index("ix_bulk_operations_tenant_status_created").on(
+      table.tenantId,
+      table.status,
+      table.createdAt,
+    ),
+    index("ix_bulk_operations_tenant_undo_of").on(table.tenantId, table.undoOf),
+  ],
+);
+
+/** PHASE-062 (0222 §1; D-08): the per-record comments with the parsed
+ * @mentions — the collaboration plane over every entity; visibility
+ * follows the record's own permissions at the service seam; soft
+ * edit/delete stamps only (FD-15/FD-16). */
+export const recordComments = pgTable(
+  "record_comments",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by").notNull(),
+    recordType: text("record_type").notNull(),
+    recordId: uuid("record_id").notNull(),
+    body: text("body").notNull(),
+    mentions: jsonb("mentions").notNull().default(sql`'[]'::jsonb`),
+    editedAt: timestamp("edited_at", { withTimezone: true, mode: "string" }),
+    deletedAt: timestamp("deleted_at", { withTimezone: true, mode: "string" }),
+  },
+  (table) => [
+    uniqueIndex("uq_record_comments_id_tenant").on(table.id, table.tenantId),
+    index("ix_record_comments_record_created").on(
+      table.tenantId,
+      table.recordType,
+      table.recordId,
+      table.createdAt,
+    ),
+    index("ix_record_comments_tenant_mentions").on(
+      table.tenantId,
+      table.createdBy,
+      table.createdAt,
+    ),
+  ],
+);
+
+/** PHASE-062 (0223 §2; D-09): the append-only print/reprint/batch/PDF
+ * register — a reprint REQUIRES a reason (the CHECK floor — FD-26). */
+export const printEvents = pgTable(
+  "print_events",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    printedBy: uuid("printed_by").notNull(),
+    kind: text("kind").notNull(),
+    documentType: text("document_type").notNull(),
+    documentId: uuid("document_id"),
+    reason: text("reason"),
+    pages: integer("pages"),
+    metadata: jsonb("metadata").notNull().default(sql`'{}'::jsonb`),
+  },
+  (table) => [
+    uniqueIndex("uq_print_events_id_tenant").on(table.id, table.tenantId),
+    index("ix_print_events_tenant_document").on(
+      table.tenantId,
+      table.documentType,
+      table.documentId,
+      table.createdAt,
+    ),
+    index("ix_print_events_tenant_created").on(table.tenantId, table.createdAt),
+  ],
+);
+
+/** PHASE-062 (0223 §3; D-09): the barcode label designer's register — the
+ * paper, the barcode kind, the field mapping, the layout grid; the print
+ * path consumes the W-202 ESC/POS label builders (FD-29). */
+export const barcodeLabelTemplates = pgTable(
+  "barcode_label_templates",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    code: text("code").notNull(),
+    name: text("name").notNull(),
+    nameAr: text("name_ar"),
+    paper: text("paper").notNull().default("LABEL_50x30"),
+    barcodeKind: text("barcode_kind").notNull().default("CODE128"),
+    widthMm: numeric("width_mm", { precision: 6, scale: 2 }).notNull().default("50"),
+    heightMm: numeric("height_mm", { precision: 6, scale: 2 }).notNull().default("30"),
+    columnsPerRow: integer("columns_per_row").notNull().default(1),
+    fields: jsonb("fields").notNull().default(sql`'{}'::jsonb`),
+    isActive: boolean("is_active").notNull().default(true),
+    note: text("note"),
+    noteAr: text("note_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_barcode_label_templates_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_barcode_label_templates_tenant_code").on(table.tenantId, table.code),
+    index("ix_barcode_label_templates_tenant_active").on(table.tenantId, table.isActive),
+  ],
+);
+
+/** PHASE-062 (0224 §1; D-12): the first-10-minutes onboarding checklist —
+ * one row per user: create an item, post an invoice, run a report
+ * (TB-15). */
+export const onboardingChecklistStates = pgTable(
+  "onboarding_checklist_states",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    userId: uuid("user_id").notNull(),
+    itemCreated: boolean("item_created").notNull().default(false),
+    itemCompletedAt: timestamp("item_completed_at", { withTimezone: true, mode: "string" }),
+    invoicePosted: boolean("invoice_posted").notNull().default(false),
+    invoiceCompletedAt: timestamp("invoice_completed_at", { withTimezone: true, mode: "string" }),
+    reportRun: boolean("report_run").notNull().default(false),
+    reportCompletedAt: timestamp("report_completed_at", { withTimezone: true, mode: "string" }),
+    completedAt: timestamp("completed_at", { withTimezone: true, mode: "string" }),
+  },
+  (table) => [
+    uniqueIndex("uq_onboarding_checklist_states_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_onboarding_checklist_states_user").on(table.userId),
+    index("ix_onboarding_checklist_tenant_user").on(table.tenantId, table.userId),
+  ],
+);
+
+/** PHASE-062 (0224 §2; D-12): the in-app changelog — bilingual versioned
+ * entries; later exposed as the public feed by PHASE-065 (TB-22). */
+export const changelogEntries = pgTable(
+  "changelog_entries",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    entryVersion: text("entry_version").notNull(),
+    title: jsonb("title").notNull(),
+    body: jsonb("body").notNull().default(sql`'{}'::jsonb`),
+    publishedAt: timestamp("published_at", { withTimezone: true, mode: "string" }),
+    isPublished: boolean("is_published").notNull().default(false),
+    note: text("note"),
+  },
+  (table) => [
+    uniqueIndex("uq_changelog_entries_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_changelog_entries_tenant_version").on(table.tenantId, table.entryVersion),
+    index("ix_changelog_entries_tenant_published").on(
+      table.tenantId,
+      table.isPublished,
+      table.publishedAt,
+    ),
+  ],
+);
+
+/** PHASE-062 (0224 §3; D-12): the report-a-problem register — the screen
+ * route, the user agent, the context snapshot, the optional screenshot
+ * (FD-34). */
+export const problemReports = pgTable(
+  "problem_reports",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    userId: uuid("user_id").notNull(),
+    screenRoute: text("screen_route").notNull(),
+    userAgent: text("user_agent"),
+    context: jsonb("context").notNull().default(sql`'{}'::jsonb`),
+    description: text("description").notNull(),
+    screenshotFileId: uuid("screenshot_file_id"),
+    status: text("status").notNull().default("OPEN"),
+    resolvedAt: timestamp("resolved_at", { withTimezone: true, mode: "string" }),
+    resolutionNote: text("resolution_note"),
+  },
+  (table) => [
+    uniqueIndex("uq_problem_reports_id_tenant").on(table.id, table.tenantId),
+    index("ix_problem_reports_tenant_status_created").on(
+      table.tenantId,
+      table.status,
+      table.createdAt,
+    ),
+  ],
+);
+
+/** PHASE-062 (0225 §1; D-13): the pluggable locale packs — translation
+ * data living OUTSIDE the code as installable rows; AR/EN stay canonical
+ * (the parity rule stays AR/EN-only, the boundary documented); the
+ * fallback ladder pack → en → the key itself (H-23). */
+export const localePacks = pgTable(
+  "locale_packs",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    installedBy: uuid("installed_by"),
+    code: text("code").notNull(),
+    name: jsonb("name").notNull(),
+    direction: text("direction").notNull().default("ltr"),
+    messages: jsonb("messages").notNull().default(sql`'{}'::jsonb`),
+    packVersion: integer("pack_version").notNull().default(1),
+    isEnabled: boolean("is_enabled").notNull().default(false),
+    note: text("note"),
+  },
+  (table) => [
+    uniqueIndex("uq_locale_packs_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_locale_packs_tenant_code").on(table.tenantId, table.code),
+    index("ix_locale_packs_tenant_enabled").on(table.tenantId, table.isEnabled),
+  ],
+);
+
+/** PHASE-062 (0227 §1; D-14): the user-facing sync-conflict resolutions —
+ * the conflict list + the resolution acts (keep-server/keep-client/
+ * manual-merge) with the audit event per resolution; over the EXISTING
+ * sync conflict records, never a rewrite of the engine (TB-34). */
+export const syncConflictResolutions = pgTable(
+  "sync_conflict_resolutions",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    resolvedBy: uuid("resolved_by").notNull(),
+    deviceId: uuid("device_id"),
+    inboxCommandId: uuid("inbox_command_id"),
+    entityType: text("entity_type").notNull(),
+    entityRef: jsonb("entity_ref").notNull().default(sql`'{}'::jsonb`),
+    conflictKind: text("conflict_kind").notNull(),
+    resolution: text("resolution").notNull(),
+    resolutionNote: text("resolution_note"),
+    resolvedAt: timestamp("resolved_at", { withTimezone: true, mode: "string" })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [
+    uniqueIndex("uq_sync_conflict_resolutions_id_tenant").on(table.id, table.tenantId),
+    index("ix_sync_conflict_resolutions_tenant_created").on(table.tenantId, table.createdAt),
+    index("ix_sync_conflict_resolutions_tenant_device").on(table.tenantId, table.deviceId),
   ],
 );

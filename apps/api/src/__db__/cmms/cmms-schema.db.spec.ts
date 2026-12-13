@@ -1010,6 +1010,13 @@ describe("PHASE-049 W-19 — THE NOTIFICATIONS-CATEGORY UNION ARM (the shared-sc
     // exactly per its own law («the new member goes RED here first,
     // named, then the enumeration carries it») — fixed at the claim
     // site this session];
+    // [dated 2026-12-13 — PHASE-062 W-209 (the SAME-increment law honored
+    // at the widening's own wave, never a lagged re-learn): the union
+    // grows 25 → 26 members — `ux` joins with 0226 (the realtime/
+    // mention/bulk/digest notification family, D-11's own surface; the
+    // writer lands with the W-220 realtime wave — the 0196 keys-seed-
+    // first class: the domain floor + this reader's copy widened in
+    // the same increment as the substrate)];
     expect([...union].sort()).toEqual([
       "analytics",
       "assets",
@@ -1034,6 +1041,7 @@ describe("PHASE-049 W-19 — THE NOTIFICATIONS-CATEGORY UNION ARM (the shared-sc
       "templates",
       "trade",
       "treasury",
+      "ux",
       "warranties",
       "workflow",
     ]);

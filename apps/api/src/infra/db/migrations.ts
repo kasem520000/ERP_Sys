@@ -1405,6 +1405,32 @@ export const MIGRATIONS: readonly string[] = [
   // law). DATA-ONLY: zero tables (the catalog 472 UNCHANGED), zero
   // RLS rows, zero grants. The chain 218 → 219.
   "0219_retail_manifest_enablement",
+  // PHASE-062 (W-209 — T-01, dated 2026-12-13): the UX Excellence &
+  // Document Depth foundation's NINE slots (the master plan's §0b
+  // honest inventory — TWELVE new tables + FOUR additive extensions):
+  // 0220 the UX foundation (user_ui_preferences + tenant_branding) ·
+  // 0221 the UX lists (the report_views EXTENSION — the column-chooser/
+  // sort/default columns + document_drafts + bulk_operations) ·
+  // 0222 the UX records (record_comments + the file_objects EXTENSION
+  // — folder/supersedes) · 0223 the UX print (the print_templates
+  // EXTENSION — doc_type/layout/watermark/draft_stamp/barcode_qr +
+  // print_events + barcode_label_templates) · 0224 the UX guidance
+  // (onboarding_checklist_states + changelog_entries + problem_reports)
+  // · 0225 the UX locale packs (locale_packs) · 0226 the UX realtime
+  // (the notifications EXTENSION — the 'ux' category member, the union
+  // 25 → 26, + delivered_at/seen_at/payload) · 0227 the UX sync
+  // conflicts (sync_conflict_resolutions) · 0228 the data-only grants
+  // block (the EIGHT ux./platform. keys, the drift 459 → 467, + the
+  // FOUR feature flags — the 0215 precedent). The catalog 472 → 484.
+  "0220_ux_foundation",
+  "0221_ux_lists",
+  "0222_ux_records",
+  "0223_ux_print",
+  "0224_ux_guidance",
+  "0225_ux_locale",
+  "0226_ux_realtime",
+  "0227_ux_sync_conflicts",
+  "0228_ux_grants",
 ];
 
 /**

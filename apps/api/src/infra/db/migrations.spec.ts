@@ -834,7 +834,22 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // transcription move in the SAME increment (the coherent-change
     // law; DATA-ONLY: zero tables, the catalog 472 UNCHANGED). The
     // chain 218 -> 219 (the same mirror class).
-    expect(files.at(-1)?.tag).toBe("0219_retail_manifest_enablement");
+    // PHASE-062 (W-209 — T-01, dated 2026-12-13): the UX Excellence &
+    // Document Design foundation's NINE slots (the master plan's §0b
+    // honest inventory): 0220 the UX foundation (user_ui_preferences +
+    // tenant_branding) · 0221 the UX lists (the report_views EXTENSION
+    // + document_drafts + bulk_operations) · 0222 the UX records
+    // (record_comments + the file_objects EXTENSION) · 0223 the UX
+    // print (the print_templates EXTENSION + print_events +
+    // barcode_label_templates) · 0224 the UX guidance (the onboarding
+    // checklist + changelog_entries + problem_reports) · 0225 the
+    // locale packs · 0226 the UX realtime (the notifications
+    // EXTENSION — the 'ux' category member, the union 25 → 26) · 0227
+    // the sync-conflict resolutions · 0228 the data-only grants block
+    // (the EIGHT ux./platform. keys, the drift 459 → 467, + the FOUR
+    // feature flags — the 0215 precedent). TWELVE new tables + FOUR
+    // additive extensions: the catalog 472 → 484.
+    expect(files.at(-1)?.tag).toBe("0228_ux_grants");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {

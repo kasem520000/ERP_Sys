@@ -904,6 +904,34 @@ export const TENANT_TABLES_REGISTRY: readonly RegisteredTenantTable[] = [
   { table: "gift_card_transactions" },
   { table: "pos_api_tokens" },
   { table: "pos_hardware_profiles", deleteGranted: true },
+  // PHASE-062 (W-209 — migrations 0220/0221/0222/0223/0224/0225/0227, the
+  // same-increment law carried): the UX Excellence family's TWELVE
+  // tenant-scoped tables — the UX foundation (the per-user preferences +
+  // the white-label branding) · the list planes (the autosave drafts +
+  // the batch-operations register) · the record-collaboration register ·
+  // the document-design planes (the append-only print events + the
+  // label templates) · the guidance planes (the onboarding checklist +
+  // the changelog + the problem reports) · the locale packs · the
+  // sync-conflict resolutions. TEN registers hold the app-role DELETE
+  // (the live-config/content management planes); the append-only
+  // disciplines — print_events (a print act is a fact) ·
+  // record_comments (the soft-delete stamps) · problem_reports (the
+  // support history) · bulk_operations (the job register's audit
+  // evidence) · sync_conflict_resolutions (the resolution history) —
+  // carry NO app-role DELETE. The A5 arm asserts the grant-denial shape
+  // on the five DELETE-less tables.
+  { table: "user_ui_preferences", deleteGranted: true },
+  { table: "tenant_branding", deleteGranted: true },
+  { table: "document_drafts", deleteGranted: true },
+  { table: "bulk_operations" },
+  { table: "record_comments" },
+  { table: "print_events" },
+  { table: "barcode_label_templates", deleteGranted: true },
+  { table: "onboarding_checklist_states", deleteGranted: true },
+  { table: "changelog_entries", deleteGranted: true },
+  { table: "problem_reports" },
+  { table: "locale_packs", deleteGranted: true },
+  { table: "sync_conflict_resolutions" },
 ];
 
 export const TENANT_TABLE_NAMES: readonly string[] = TENANT_TABLES_REGISTRY.map(

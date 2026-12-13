@@ -324,6 +324,14 @@ const PERMISSION_SEED_MIGRATIONS: readonly string[] = [
   // pos.hardware · pos.api_tokens · pos.e_receipts (the 0206 grants-block
   // shape, keys-seed-first; the routes bind at the service waves).
   "apps/api/migrations/0215_pos_grants.sql",
+  // PHASE-062 (W-209 — T-01, 2026-12-13): 0228 seeds the EIGHT UX
+  // Excellence keys (matrix §3.38; 459 → 467) — ux.print-templates.manage
+  // · ux.labels.manage · ux.comments.create · ux.comments.moderate ·
+  // ux.bulk-operations.execute · ux.attachments.manage ·
+  // platform.branding.manage · platform.locales.manage (the 0215
+  // grants-block shape, keys-seed-first; the routes bind at the service
+  // waves).
+  "apps/api/migrations/0228_ux_grants.sql",
 ];
 
 export async function main(): Promise<void> {
