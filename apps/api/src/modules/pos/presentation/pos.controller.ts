@@ -13,6 +13,11 @@ import { PosFloorService } from "../application/floor-service";
 import { PosReceiptService } from "../application/receipt-service";
 import { PosZReportService } from "../application/zreport-service";
 import { PosSaleService } from "../../sales/application/pos-channel/pos-sale-service";
+// PHASE-061 (W-201 — T-10, D-12/D-15): the scale parse — the scanned
+// 13-digit weight barcode parsed to a priced POS line through the
+// tenant's pos.scale_prefix_rules settings rows (the cashier act rides
+// the sale family's own key + feature).
+import { ScaleParseService } from "../application/scale-parse-service";
 
 /**
  * POS routes (PHASE-016 §4): every route is permission-guarded, BR-039
@@ -33,6 +38,10 @@ const UUID = z.string().uuid();
 const DATE = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "ISO date");
 const MONEY = z.string().regex(/^\d+(\.\d{1,4})?$/, "money decimal");
 const QTY = z.string().regex(/^\d+(\.\d{1,6})?$/, "positive decimal (≤ 6dp)");
+// PHASE-061 (W-201 — T-10): the scanned code MUST be a 13-digit numeric
+// (the EAN-13 transport floor; the counter only consults the parse for
+// that shape — a non-conforming body is the 422 validation class).
+const EAN13_CODE = z.string().regex(/^\d{13}$/, "a 13-digit EAN code");
 
 const registerTerminalSchema = z.object({
   code: z.string().regex(/^[A-Za-z0-9._-]{2,30}$/),
@@ -133,6 +142,9 @@ export class PosController {
     @Inject(PosReceiptService) private readonly receipts: PosReceiptService,
     @Inject(PosZReportService) private readonly zreports: PosZReportService,
     @Inject(PosSaleService) private readonly posSales: PosSaleService,
+    // PHASE-061 (W-201 — T-10): the scale parse service (a query, never a
+    // mutation — the checkout consumes the priced line).
+    @Inject(ScaleParseService) private readonly scale: ScaleParseService,
   ) {}
 
   // -- terminal registry (T2; pos.terminals.manage) --------------------------
@@ -343,6 +355,26 @@ export class PosController {
         actorId: identity.userId,
       }),
     );
+  }
+
+  // PHASE-061 (W-201 — T-10, D-12): THE SCALE PARSE — the scanned 13-digit
+  // weight barcode parses to a PRICED POS line through the tenant's
+  // configured prefix rules (the settings plane, D-15); the precedence
+  // law: a code matching a configured prefix parses, NEVER a raw item —
+  // a NOT_SCALE result falls back to the counter's standing lookup. The
+  // corrupt checksum (POS_SCALE_CHECK_DIGIT) and the unresolvable item
+  // code (POS_SCALE_ITEM_UNKNOWN — the barcodes probe first, the sku
+  // fallback) refuse typed. A cashier QUERY on the sale family's own key
+  // (never the back-office console's) — Idempotency-Key'd by the global
+  // POST guard with every other POST.
+  @Post("scale/parse")
+  @RequirePermissions("pos.sales.sell")
+  @RequireFeature("pos.sales")
+  @HttpCode(HttpStatus.OK)
+  async parseScale(@Req() request: Request, @Body() body: unknown) {
+    requireIdentity(request);
+    const input = z.object({ barcode: EAN13_CODE }).parse(body);
+    return envelope(await this.scale.parse({ barcode: input.barcode }));
   }
 
   // -- receipts (T11; pos.receipts.print) --------------------------------------

@@ -3282,6 +3282,26 @@ export interface PosSaleResult {
   terminal: PosTerminalRow;
 }
 
+/** POST /pos/scale/parse → data (PHASE-061 W-201 — T-10: the scanned
+ * 13-digit weight barcode's priced line, or the typed NOT_SCALE
+ * fallback the counter resolves through its standing SKU lookup). */
+export type PosScaleParse = {
+  kind: "NOT_SCALE";
+} | {
+  kind: "PRICED_LINE";
+  itemId: string;
+  name: string;
+  nameAr: string | null;
+  sku: string;
+  itemCode: string;
+  prefix: string;
+  embedded: "WEIGHT" | "PRICE";
+  /** Decimal strings (ADR-0009) — qty ≤ 6dp · money ≤ 4dp. */
+  qty: string;
+  unitPrice: string;
+  lineTotal: string;
+};
+
 /** POST /pos/terminals/:id/shift/open → data. */
 export interface PosShiftOpenResult {
   shift: ShiftRow;

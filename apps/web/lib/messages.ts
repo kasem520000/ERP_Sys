@@ -1269,6 +1269,13 @@ export function localizedPosError(
     case "POS_TERMINAL_DEVICE_BOUND":
     case "POS_TERMINAL_TILL_INVALID":
       return error.message !== "" ? error.message : d.errorsValidation;
+    // PHASE-061 (W-201 — T-10): the scale parse's typed refusals at the
+    // counter — the corrupt checksum (the operator re-scans) + the
+    // unresolvable item code (the operator maps the item's barcode/sku).
+    case "POS_SCALE_CHECK_DIGIT":
+      return d.posScaleErrCheckDigit;
+    case "POS_SCALE_ITEM_UNKNOWN":
+      return d.posScaleErrItemUnknown;
     case "POS_SHIFT_OPEN_MISMATCH":
       return d.posShiftErrOpenMismatch;
     case "POS_SHIFT_NOT_ON_TERMINAL":

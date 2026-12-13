@@ -38,6 +38,11 @@ import { GiftCardExpirySweepService } from "./application/gift-card-expiry-sweep
 // a second sale path).
 import { PosApiTokenService } from "./application/pos-api-token-service";
 import { PosExternalOrderService } from "./application/pos-external-order-service";
+// PHASE-061 (W-201 — T-10, D-12/D-15): the scale parse — the scanned
+// 13-digit weight barcode parsed to a priced POS line through the
+// tenant's pos.scale_prefix_rules settings rows (the settings plane,
+// never a table; a query, never a mutation).
+import { ScaleParseService } from "./application/scale-parse-service";
 import { registerLoyaltyJobs } from "./infrastructure/loyalty-expiry.job";
 import { registerGiftCardJobs } from "./infrastructure/gift-card-expiry.job";
 import { PosController } from "./presentation/pos.controller";
@@ -94,6 +99,9 @@ import { PosExternalController } from "./presentation/pos-external.controller";
     // PosSaleService.submitOffline seam the sync plane rides).
     PosApiTokenService,
     PosExternalOrderService,
+    // PHASE-061 (W-201 — T-10): the scale parse engine (the checkout's
+    // scanned-weight-barcode query — a lookup the counter consumes).
+    ScaleParseService,
   ],
   exports: [PosTerminalService, PosShiftFlowService, PosFloorService, PosZReportService, LoyaltyService, GiftCardService],
 })

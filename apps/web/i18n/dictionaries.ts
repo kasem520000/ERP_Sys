@@ -3261,6 +3261,10 @@ export interface Dictionary {
   posCounterScanLabel: string;
   posCounterScanPlaceholder: string;
   posCounterScanNotFound: string;
+  // PHASE-061 (W-201 — T-10): the scale parse's typed refusals at the
+  // counter — the corrupt checksum + the unresolvable item code.
+  posScaleErrCheckDigit: string;
+  posScaleErrItemUnknown: string;
   posCounterScanPerf: string;
   posCounterItemsTitle: string;
   posCounterItemsEmpty: string;
@@ -14068,6 +14072,10 @@ const ar: Dictionary = {
   posCounterScanLabel: "مسح الباركود / رمز الصنف",
   posCounterScanPlaceholder: "امسح أو اكتب الرمز ثم Enter",
   posCounterScanNotFound: "لا يوجد صنف بهذا الرمز.",
+  posScaleErrCheckDigit:
+    "فشل تحقق رقم التأكيد في باركود الميزان — أعد المسح (الملصق تالف أو القراءة خاطئة).",
+  posScaleErrItemUnknown:
+    "رمز الصنف داخل باركود الميزان لا يطابق أي صنف — اربط الرمز بباركود الصنف أو رمزه (SKU).",
   posCounterScanPerf: "آخر بحث: {ms} م.ث",
   posCounterItemsTitle: "الأصناف",
   posCounterItemsEmpty: "لا أصناف قابلة للبيع.",
@@ -24805,6 +24813,10 @@ const en: Dictionary = {
   posCounterScanLabel: "Scan barcode / item code",
   posCounterScanPlaceholder: "Scan or type a code, then Enter",
   posCounterScanNotFound: "No item matches that code.",
+  posScaleErrCheckDigit:
+    "The scale barcode failed its EAN-13 check digit — rescan (the label is corrupt or misread).",
+  posScaleErrItemUnknown:
+    "The scale barcode's item code matches no item — map the code to the item's barcode or sku.",
   posCounterScanPerf: "Last lookup: {ms}ms",
   posCounterItemsTitle: "Items",
   posCounterItemsEmpty: "No sellable items.",

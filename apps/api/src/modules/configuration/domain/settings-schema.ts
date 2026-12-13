@@ -982,6 +982,33 @@ export const SETTINGS_REGISTRY: Readonly<Record<string, SettingDefinition>> = Ob
     description:
       "PHASE-061 (W-198, T-06/D-15): the POS e-receipt default toggle — the tenant-level default resolved when a counter sale carries no explicit eReceipt field (the per-sale field wins; this row is the fallback). The documented default NONE (fail-closed): no e-receipt without the cashier's toggle or this setting. The dispatch rides the 041 channel ports (BR-067) with the POS_E_RECEIPT source type; the sends are transactional — never a consent-marketing send.",
   }),
+  // PHASE-061 (W-201 — T-10, D-12/D-15): THE SCALE PREFIX RULES — the
+  // per-tenant EAN-13 weight-barcode prefix rules (the D-15 honest
+  // re-bind: a tenant_settings row, NEVER a table). The documented
+  // default [] is the opt-in floor: a tenant that configures nothing
+  // parses NOTHING — every scanned 13-digit code falls to the standing
+  // SKU/barcode lookup (the parse plane never intercepts an unconfigured
+  // tenant's scans).
+  "pos.scale_prefix_rules": Object.freeze({
+    key: "pos.scale_prefix_rules",
+    schema: z
+      .array(
+        z.object({
+          // The leading 2-digit system code (e.g. "20", "21", "29").
+          prefix: z.string().regex(/^\d{2}$/, "a 2-digit system prefix"),
+          // The embedded field: WEIGHT (grams → qty) or PRICE (cents → the line's own price).
+          embedded: z.enum(["WEIGHT", "PRICE"]),
+          // The divisor: 1000 (grams → qty) · 100 (price-cents → currency).
+          divisor: z.number().int().positive(),
+          // The item-code window: 5 digits (a 5-digit embedded value) or 6 (a 4-digit one).
+          itemCodeDigits: z.union([z.literal(5), z.literal(6)]),
+        }),
+      )
+      .max(10),
+    default: [],
+    description:
+      "PHASE-061 (W-201, T-10/D-12): the scale prefix rules — the tenant's configured EAN-13 weight-barcode prefixes (prefix(2) + item code(5|6) + embedded value(5|4) + GTIN check digit). A scanned 13-digit code matching a configured prefix parses to a priced POS line (WEIGHT: qty = grams ÷ divisor at the item's price; PRICE: the embedded cents ÷ divisor as the line's own price at qty 1); anything else falls back to the standing lookup. The item code resolves through the items' barcodes first, the sku fallback.",
+  }),
 });
 
 export const SETTING_KEYS: readonly string[] = Object.keys(SETTINGS_REGISTRY);

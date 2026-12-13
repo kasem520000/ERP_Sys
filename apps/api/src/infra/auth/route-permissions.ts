@@ -6117,6 +6117,17 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/pos/tokens/:id/revoke",
     permission: "pos.api_tokens",
   },
+  // PHASE-061 (W-201 — T-10, dated 2026-12-13): THE SCALE PARSE — the
+  // cashier's scanned-13-digit weight-barcode query, gated on the SALE
+  // FAMILY'S OWN existing key (pos.sales.sell — the least-privilege
+  // floor: the checkout act, never the back-office console's key; NO new
+  // permission key, the drift stays 459 = 459). ROUTE_PERMISSIONS
+  // 1,713 → 1,714.
+  {
+    method: "POST",
+    path: "/api/v1/pos/scale/parse",
+    permission: "pos.sales.sell",
+  },
   {
     method: "GET",
     path: "/api/v1/crm/tasks",

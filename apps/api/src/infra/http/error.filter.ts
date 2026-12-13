@@ -846,6 +846,18 @@ import {
   PosTokenScopeUnknownError,
   PosTokenScopesRequiredError,
 } from "../../modules/pos/domain/pos-external-errors";
+// PHASE-061 (W-201 — T-10, D-12 — the W-186 same-increment law): the
+// scale parse's typed family — the corrupt-read floor (422: the code
+// matched a configured prefix but the GTIN-13 checksum fails — the
+// label is corrupt or the scanner misread; the operator re-scans) + the
+// unresolvable item code (404: A7 parity — the prefix matched but no
+// item's barcode or sku equals the sliced code; the refusal names only
+// the configured prefix's own surface). Registered in the SAME wave as
+// the writer (never the silent fall-through class).
+import {
+  PosScaleCheckDigitError,
+  PosScaleItemUnknownError,
+} from "../../modules/pos/application/scale-parse-service";
 // PHASE-056 (W-100 — T-05, D-09): the payment-link lifecycle's typed
 // family — the not-founds (404; A7 parity: an unknown token, a malformed
 // token, and a foreign tenant's token render identically, never an
@@ -2709,6 +2721,16 @@ function domainStatus(error: DomainError): number {
     error instanceof PosExternalOrderInvalidError
   ) {
     return HttpStatus.UNPROCESSABLE_ENTITY;
+  }
+  // PHASE-061 (W-201 — T-10, D-12): the scale parse's typed statuses —
+  // the corrupt-read floor (422: the matched-prefix code failed the
+  // GTIN-13 checksum) + the unresolvable item code (404: A7 parity —
+  // the barcodes probe and the sku fallback both missed).
+  if (error instanceof PosScaleCheckDigitError) {
+    return HttpStatus.UNPROCESSABLE_ENTITY;
+  }
+  if (error instanceof PosScaleItemUnknownError) {
+    return HttpStatus.NOT_FOUND;
   }
   // PHASE-060 (W-186 — T-13, D-14): the customer portal's typed
   // statuses — the credential plane (401: the login + the session render

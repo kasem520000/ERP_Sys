@@ -35,6 +35,7 @@ import type {
   PosOutboxEntry,
   PosReceiptRender,
   PosSaleResult,
+  PosScaleParse,
   PosTerminalRow,
   SalesInvoiceRow,
   ShiftRow,
@@ -80,6 +81,10 @@ const QTY_RE = /^\d+(\.\d{1,6})?$/;
 const MONEY_RE = /^\d+(\.\d{1,4})?$/;
 const COUNT_RE = /^\d+$/;
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+// PHASE-061 (W-201 — T-10): the scanned shape that consults the scale
+// parse — a 13-digit numeric code (the EAN-13 transport floor; every
+// other code takes the standing SKU lookup, zero new round-trips).
+const SCALE_CODE_RE = /^\d{13}$/;
 
 /** Common cash denominations (SAR note/coin ladder) — display order. */
 const DENOMINATIONS: readonly string[] = ["500", "200", "100", "50", "20", "10", "5", "1", "0.5", "0.25"];
@@ -552,27 +557,69 @@ export function PosCounter({
     setLines((current) => current.map((line) => (line.key === key ? { ...line, qty } : line)));
   }
 
-  function onScan(): Promise<void> {
+  // PHASE-061 (W-201 — T-10, D-12): the priced scale line — each scan is
+  // its OWN weighed row (the weight is the scan's own; never merged — a
+  // second scan of the same item carries its own weight/price).
+  function addScaleLine(parsed: Extract<PosScaleParse, { kind: "PRICED_LINE" }>): void {
+    setError(null);
+    setNotice(null);
+    setLines((current) => [
+      ...current,
+      {
+        key: `${parsed.itemId}-scale-${Date.now()}`,
+        itemId: parsed.itemId,
+        name: parsed.name,
+        nameAr: parsed.nameAr,
+        qty: parsed.qty,
+        unitPrice: parsed.unitPrice,
+        sentToKitchen: false,
+      },
+    ]);
+  }
+
+  // PHASE-061 (W-201 — T-10): THE SCALE-PRECEDENCE SCAN — a 13-digit
+  // numeric code consults the scale parse BEFORE the standing SKU lookup
+  // (the plan's own law: "a scanned 13-digit barcode that matches a
+  // configured prefix parses to a line, NEVER a raw item") — the rules
+  // live in the settings plane server-side, so the counter ASKS and the
+  // typed NOT_SCALE result falls back to the standing lookup (a normal
+  // product EAN-13 is never an error). The typed refusals surface: the
+  // corrupt checksum (the operator re-scans) + the unresolvable item
+  // code (the operator maps the barcode/sku). A connectivity miss on
+  // the QUERY falls back to the local lookup too — a lookup failure
+  // never blocks the scan path.
+  async function onScan(): Promise<void> {
     const code = scanValue.trim();
     if (code === "") {
-      return Promise.resolve();
+      return;
     }
     const startedAt = performance.now();
-    const item = sellableItems.find(
-      (candidate) => candidate.sku.toLowerCase() === code.toLowerCase(),
-    );
-    // lastScanAt perf note (raw ms — display only, never money).
     const elapsed = performance.now() - startedAt;
     setScanPerfMs(elapsed >= 1 ? elapsed : 1);
     setScanValue("");
     scanRef.current?.focus();
+    if (SCALE_CODE_RE.test(code)) {
+      const result = await bffFetch<PosScaleParse>("pos/scale/parse", {
+        method: "POST",
+        body: { barcode: code },
+      });
+      if (!result.ok && result.status !== 0) {
+        setError(localizedPosError(d, result.error, result.retryAfterSeconds));
+        return;
+      }
+      if (result.ok && result.data.kind === "PRICED_LINE") {
+        addScaleLine(result.data);
+        return;
+      }
+      // NOT_SCALE (or the connectivity miss) → the standing lookup below.
+    }
+    const item = sellableItems.find((candidate) => candidate.sku.toLowerCase() === code.toLowerCase());
     if (item === undefined) {
       setError(d.posCounterScanNotFound);
-      return Promise.resolve();
+      return;
     }
     setError(null);
     addItem(item);
-    return Promise.resolve();
   }
 
   // -- sale flow ----------------------------------------------------------------------

@@ -1,0 +1,136 @@
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+
+creating directory /tmp/erp-api-testdb ... 
+ok
+
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-13 06:07:49.108 UTC [27374] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-13 06:07:49.109 UTC [27374] LOG:  listening on IPv6 address "::1", port 35583
+2026-12-13 06:07:49.109 UTC [27374] LOG:  listening on IPv4 address "127.0.0.1", port 35583
+
+2026-12-13 06:07:49.109 UTC [27374] LOG:  listening on Unix socket "/tmp/.s.PGSQL.35583"
+
+2026-12-13 06:07:49.110 UTC [27377] LOG:  database system was shut down at 2026-12-13 06:07:49 UTC
+
+2026-12-13 06:07:49.111 UTC [27374] LOG:  database system is ready to accept connections
+
+{"level":40,"time":1797142076258,"service":"erp-api","module":"identity","user_id":"01a26e03-d8b8-7000-a1f2-b815dce539dd","msg":"temporary lockout engaged (R-01)"}
+{"level":40,"time":1797142076409,"service":"erp-api","module":"identity","email_hash":"405489a6a8e8","msg":"login attempt for unknown email"}
+{"level":40,"time":1797142076702,"service":"erp-api","module":"identity","email_hash":"fe90e9be6563","msg":"login attempt for unknown email"}
+{"level":40,"time":1797142076703,"service":"erp-api","module":"identity","email_hash":"236f1b9d195a","msg":"login attempt for unknown email"}
+{"level":40,"time":1797142076704,"service":"erp-api","module":"identity","email_hash":"0b62835181c6","msg":"login attempt for unknown email"}
+{"level":40,"time":1797142076705,"service":"erp-api","module":"identity","email_hash":"1c3ae17b41ed","msg":"login attempt for unknown email"}
+{"level":40,"time":1797142076706,"service":"erp-api","module":"identity","email_hash":"f794a635dbba","msg":"login attempt for unknown email"}
+{"level":40,"time":1797142076707,"service":"erp-api","module":"identity","email_hash":"a0a18e76e0be","msg":"login attempt for unknown email"}
+{"level":40,"time":1797142076708,"service":"erp-api","module":"identity","email_hash":"6411faf0d2b7","msg":"login attempt for unknown email"}
+{"level":40,"time":1797142076708,"service":"erp-api","module":"identity","email_hash":"3bea867b9b16","msg":"login attempt for unknown email"}
+{"level":40,"time":1797142076710,"service":"erp-api","module":"identity","email_hash":"3b789b5ed688","msg":"login attempt for unknown email"}
+{"level":40,"time":1797142076711,"service":"erp-api","module":"identity","email_hash":"2b71691224f2","msg":"login attempt for unknown email"}
+{"level":30,"time":1797142077787,"service":"erp-api","module":"identity","user_id":"01a26e03-e0c4-7000-9118-3166e21d29cb","msg":"password reset consumed; all sessions revoked"}
+ ✓ src/__db__/identity-flows.db.spec.ts (21 tests) 5011ms
+   ✓ login + progressive lockout (R-01, R-02, acceptance 1/2) > argon2id-verified login issues a rotating session and records user.login  353ms
+   ✓ login + progressive lockout (R-01, R-02, acceptance 1/2) > progressive lockout: N failures → temporary lock, never permanent; counters reset on success (R-01)  998ms
+   ✓ session windows + rotation (M-01, M-02, M-04, M-10) > password reset consume revokes every session (M-08 + AUTHENTICATION §4)  304ms
+   ✓ TOTP MFA (M-06, M-07, acceptance 3) > enroll → verify confirms; same-code replay rejected; recovery codes single-use  587ms
+   ✓ invitations (acceptance flow; single-use/expiry/revocation) > issue → accept creates membership + PENDING user path with password; token single-use  306ms
+   ✓ route × role permission checklist (acceptance 5) > every protected route: owner template grants it, viewer template does not (identity/audit plane)  412ms
+{"level":30,"time":1797142093363,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1797142093602,"service":"erp-api","module":"notifications","channel":"fcm","disabled":true,"msg":"fcm channel DISABLED (FCM_CREDENTIALS unset) — pushes are logged + dropped as ok:false"}
+{"level":30,"time":1797142094003,"service":"erp-api","module":"http","correlation_id":"01a26e04-2098-7000-8e67-8ec2f9b0e848","action":"request","method":"GET","path":"/api/public/v1/sales/sales-invoices","status":200,"duration_ms":27,"msg":"request completed"}
+{"level":30,"time":1797142094092,"service":"erp-api","module":"http","correlation_id":"01a26e04-2107-7000-a4de-7ea773df49c0","action":"request","method":"GET","path":"/api/public/v1/partners/partners","status":200,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1797142094132,"service":"erp-api","module":"http","correlation_id":"01a26e04-2130-7000-aeac-30523d38a00b","action":"request","method":"GET","path":"/api/public/v1/partners/partners?q=XT-01A26E04","status":200,"duration_ms":4,"msg":"request completed"}
+{"level":30,"time":1797142094145,"service":"erp-api","module":"http","correlation_id":"01a26e04-213f-7000-9b42-237210e9d0dc","action":"request","method":"GET","path":"/api/public/v1/partners/partners?q=XT-01A26E04","status":200,"duration_ms":2,"msg":"request completed"}
+{"level":30,"time":1797142094152,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ✓ src/__db__/api_platform/public-auth.db.spec.ts (7 tests) 1260ms
+2026-12-13 06:08:14.903 UTC [27515] ERROR:  new row for relation "gift_cards" violates check constraint "ck_gift_cards_balance_floor"
+2026-12-13 06:08:14.903 UTC [27515] DETAIL:  Failing row contains (01a26e04-22c0-7000-84dd-81612012ff40, 88888888-8888-8888-8888-888888888888, 2026-12-13 06:08:14.527609+00, 2026-12-13 06:08:14.688212+00, 3, cccccccc-0000-4000-8000-0000000000c1, GC-W196-A, Season card, بطاقة الموسم, 100.0000, -1.0000, SAR, null, ACTIVE, 2026-12-13 06:08:14.527609+00, cccccccc-0000-4000-8000-0000000000c1, 01a26e04-22a5-7000-96e3-ad959e0e0559, null, null).
+2026-12-13 06:08:14.903 UTC [27515] STATEMENT:  UPDATE gift_cards SET balance = '-1' WHERE id = $1
+
+2026-12-13 06:08:14.904 UTC [27515] ERROR:  new row for relation "gift_card_transactions" violates check constraint "ck_gift_card_transactions_balance_floor"
+2026-12-13 06:08:14.904 UTC [27515] DETAIL:  Failing row contains (01a26e04-22c1-7000-8fdb-d220a9d2e3e6, 88888888-8888-8888-8888-888888888888, 2026-12-13 06:08:14.527609+00, 2026-12-13 06:08:14.527609+00, 1, cccccccc-0000-4000-8000-0000000000c1, 01a26e04-22c0-7000-84dd-81612012ff40, ISSUE, 100.0000, -1.0000, ADMIN, null, null, null, null, null, null).
+2026-12-13 06:08:14.904 UTC [27515] STATEMENT:  UPDATE gift_card_transactions SET balance_after = '-1' WHERE id = (
+	           SELECT id FROM gift_card_transactions WHERE tenant_id = $1 LIMIT 1
+	         )
+
+ ✓ src/__db__/pos/gift-cards.db.spec.ts (6 tests) 691ms
+ ✓ src/__db__/pos/gift-card-liability.db.spec.ts (4 tests) 272ms
+ ✓ src/__db__/pos/e-receipts.db.spec.ts (6 tests) 334ms
+ ✓ src/__db__/pos/golden.spec.ts (5 tests) 290ms
+ ✓ src/__db__/pos/pos-ext-api.db.spec.ts (9 tests) 249ms
+ ✓ src/__db__/pos/scale-parse.db.spec.ts (6 tests) 27ms
+
+ Test Files  8 passed (8)
+      Tests  64 passed (64)
+   Start at  06:07:48
+   Duration  28.19s (transform 8.33s, setup 0ms, collect 14.66s, tests 8.13s, environment 0ms, prepare 53ms)
+
+2026-12-13 06:08:16.225 UTC [27374] LOG:  received fast shutdown request
+
+2026-12-13 06:08:16.225 UTC [27374] LOG:  aborting any active transactions
+2026-12-13 06:08:16.225 UTC [27518] FATAL:  terminating connection due to administrator command
+2026-12-13 06:08:16.225 UTC [27517] FATAL:  terminating connection due to administrator command
+2026-12-13 06:08:16.226 UTC [27513] FATAL:  terminating connection due to administrator command
+2026-12-13 06:08:16.227 UTC [27516] FATAL:  terminating connection due to administrator command
+2026-12-13 06:08:16.229 UTC [27515] FATAL:  terminating connection due to administrator command
+
+2026-12-13 06:08:16.229 UTC [27514] FATAL:  terminating connection due to administrator command
+2026-12-13 06:08:16.229 UTC [27519] FATAL:  terminating connection due to administrator command
+
+2026-12-13 06:08:16.231 UTC [27374] LOG:  background worker "logical replication launcher" (PID 27380) exited with exit code 1
+
+2026-12-13 06:08:16.235 UTC [27375] LOG:  shutting down
+
+2026-12-13 06:08:16.235 UTC [27375] LOG:  checkpoint starting: shutdown immediate
+
+(node:27433) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:27433) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-12-13 06:08:16.291 UTC [27375] LOG:  checkpoint complete: wrote 4823 buffers (29.4%); 0 WAL file(s) added, 0 removed, 3 recycled; write=0.041 s, sync=0.015 s, total=0.056 s; sync files=4364, longest=0.001 s, average=0.001 s; distance=46658 kB, estimate=46658 kB; lsn=0/426F338, redo lsn=0/426F338
+
+2026-12-13 06:08:16.302 UTC [27374] LOG:  database system is shut down
+
