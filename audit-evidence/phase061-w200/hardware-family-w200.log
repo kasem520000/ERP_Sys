@@ -1,0 +1,11 @@
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/web
+
+ ✓ lib/hardware/__tests__/hardware-service.test.ts (34 tests) 22ms
+ ✓ lib/hardware/__tests__/escpos-builders.test.ts (31 tests) 9ms
+
+ Test Files  2 passed (2)
+      Tests  65 passed (65)
+   Start at  05:40:40
+   Duration  1.27s (transform 147ms, setup 0ms, collect 192ms, tests 31ms, environment 639ms, prepare 117ms)
+

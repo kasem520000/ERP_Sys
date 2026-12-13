@@ -63,6 +63,15 @@ import {
   updatePosOutboxEntry,
   writePosOutbox,
 } from "../lib/pos-outbox";
+import {
+  asReceiptPayload,
+  kickDrawer,
+  kickDrawerThroughBridge,
+  printReceiptThroughHardware,
+  updateDisplay,
+  widthFromTemplate,
+} from "../lib/hardware/hardware-service";
+import { renderReceiptBytes } from "../lib/hardware/escpos-builders";
 import { printHtmlDocument } from "../lib/print-frame";
 import { Card } from "./card";
 import { ErrorNotice, InfoNotice, SuccessNotice } from "./notices";
@@ -186,6 +195,11 @@ export function PosCounter({
   >(null);
   const [receiptHtml, setReceiptHtml] = useState<string | null>(null);
   const [receiptLoading, setReceiptLoading] = useState(false);
+  // PHASE-061 (W-200 — T-08): the server receipt payload rides alongside
+  // the HTML — the raw ESC/POS path renders THE SAME contract (one data
+  // path); the structural guard refuses a malformed payload and the
+  // counter takes the window.print floor (never a half receipt).
+  const [receiptPayload, setReceiptPayload] = useState<Record<string, unknown> | null>(null);
 
   // Returns dialog state.
   const [returnInvoiceRef, setReturnInvoiceRef] = useState("");
@@ -220,6 +234,28 @@ export function PosCounter({
     const partner = customers.find((candidate) => candidate.id === customerId);
     return partner === undefined ? customerId : localizedName(partner.name, partner.nameAr, locale);
   }, [customerId, customers, d.posCounterWalkIn, locale]);
+
+  // PHASE-061 (W-200 — T-09): the customer display line — the running
+  // total + the last cart line on the retained serial pole display
+  // (best-effort; the typed NOT_CONNECTED refusal is the no-op floor —
+  // the display never blocks the counter). The 2×20 ASCII hardware
+  // renders the LATIN plane (no Arabic shaping on the device — the Arabic
+  // surface stays the printed receipt + the web UI); the completion card
+  // owns the display (saleResult !== null) until New Sale resets it.
+  useEffect(() => {
+    if (saleResult !== null) {
+      return; // the PAID/THANK-YOU frame owns the display until newSale()
+    }
+    const last = lines.length === 0 ? null : lines[lines.length - 1] ?? null;
+    const frame =
+      last === null
+        ? { line1: "WELCOME", line2: "" }
+        : {
+            line1: `TOTAL: ${formatMoneyDisplay(total, 2)} ${currency}`,
+            line2: `x${last.qty} ${last.name}`,
+          };
+    void updateDisplay(frame).catch(() => undefined);
+  }, [lines, total, currency, saleResult]);
 
   const tenderSum = useMemo(
     () => sumExact(tenderRows.map((row) => (MONEY_RE.test(row.amount) ? row.amount : "0"))),
@@ -598,6 +634,12 @@ export function PosCounter({
       setEReceipt("NONE"); // the per-sale toggle resets with the cart (W-198)
       setEditingClientId(null);
       setNotice(d.posReceiptOfflineNote);
+      // PHASE-061 (W-200 — T-09): the re-tendered offline sale kicks the
+      // same bridge-only path (the cashier re-opened the drawer flow).
+      void kickDrawerThroughBridge().catch(() => undefined);
+      void updateDisplay({ line1: `PAID: ${formatMoneyDisplay(total, 2)} ${currency}`, line2: "THANK YOU" }).catch(
+        () => undefined,
+      );
       return;
     }
     const { offlineReceiptNo, clientId } = nextOfflineReceiptNo(terminal.code);
@@ -620,6 +662,14 @@ export function PosCounter({
     setActiveCheck(null);
     setEReceipt("NONE"); // the per-sale toggle resets with the cart (W-198)
     setNotice(formatMessage(d.posCounterOfflineQueued, { no: offlineReceiptNo }));
+    // PHASE-061 (W-200 — T-09): the offline drawer kick rides the BRIDGE
+    // ONLY (the plan's honest boundary — the shell's configured printer
+    // pulses its kick connector; a browser without the shell refuses
+    // typed and the sale stands — the kick is never a sale dependency).
+    void kickDrawerThroughBridge().catch(() => undefined);
+    void updateDisplay({ line1: `PAID: ${formatMoneyDisplay(total, 2)} ${currency}`, line2: "THANK YOU" }).catch(
+      () => undefined,
+    );
   }
 
   async function confirmTender(): Promise<void> {
@@ -688,25 +738,58 @@ export function PosCounter({
     setActiveCheck(null);
     setEReceipt("NONE"); // the per-sale toggle resets with the cart (W-198)
     setNotice(formatMessage(d.posCounterSalePosted, { no: result.data.invoice.invoiceNo ?? "" }));
+    // PHASE-061 (W-200 — T-09): the drawer kick on sale completion — the
+    // ONLINE path rides the SAME retained ESC/POS plane (device → bridge,
+    // never a throw into the posted sale); the PAID display frame takes
+    // the display until New Sale (the cart effect skips while the
+    // completion card is up).
+    void kickDrawer().catch(() => undefined);
+    void updateDisplay({
+      line1: `PAID: ${formatMoneyDisplay(result.data.invoice.totalGross, 2)} ${currency}`,
+      line2: "THANK YOU",
+    }).catch(() => undefined);
     // Receipt preview (same HTML the renderer prints).
     setReceiptLoading(true);
     setReceiptHtml(null);
+    setReceiptPayload(null);
     const receipt = await bffFetch<PosReceiptRender>(
       `pos/invoices/${result.data.invoice.id}/receipt?locale=${locale}`,
     );
     setReceiptLoading(false);
     if (receipt.ok) {
       setReceiptHtml(receipt.data.html);
+      setReceiptPayload(receipt.data.payload);
     }
   }
 
   function newSale(): void {
     setSaleResult(null);
     setReceiptHtml(null);
+    setReceiptPayload(null);
     setEditingClientId(null);
     setLines([]);
     setActiveCheck(null);
     scanRef.current?.focus();
+  }
+
+  // PHASE-061 (W-200 — T-08): the receipt print path — PREFERS the raw
+  // ESC/POS bytes on the retained device, FALLS BACK to the bridge's
+  // printRaw, DEGRADES to the standing window.print floor (D-08's letter;
+  // the malformed-payload guard also lands on the floor — never a half
+  // receipt on thermal paper).
+  async function printReceipt(): Promise<void> {
+    if (receiptHtml === null) {
+      return;
+    }
+    const payload = asReceiptPayload(receiptPayload);
+    if (payload !== null) {
+      const bytes = renderReceiptBytes(payload, { width: widthFromTemplate(payload.template) });
+      const path = await printReceiptThroughHardware(bytes);
+      if (path !== "WINDOW_PRINT") {
+        return;
+      }
+    }
+    printHtmlDocument(receiptHtml);
   }
 
   // -- shift dialogs ------------------------------------------------------------------
@@ -1135,7 +1218,7 @@ export function PosCounter({
                   <div className="flex flex-wrap gap-2">
                     <Button
                       variant="primary"
-                      onClick={() => receiptHtml !== null && printHtmlDocument(receiptHtml)}
+                      onClick={() => void printReceipt()}
                       disabled={receiptHtml === null}
                     >
                       {d.posReceiptPrint}
