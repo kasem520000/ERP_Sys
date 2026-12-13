@@ -42,8 +42,11 @@ audit adjustments) set `LOCKED`. The period may be re-opened only by
 The live checklist above renders as the tenant's own PERSISTED close
 plan per period (`closing_checklists` + `closing_checklist_items`, the
 0146 registers — ONE plan per (tenant, fiscal period)): seeded from
-the close-plan template (the ten reconciliation kinds + the three
-process reviews, all blocking), the console overlays the LIVE state
+the close-plan template (the ten reconciliation kinds + the process
+reviews — three at PHASE-053, FOUR since PHASE-061 W-197: the G-78
+gift-card liability reconciliation review, verified against the
+`pos.gift-card-liability` report's block-on-fail GL-vs-register tie —
+JOURNAL_RULES G-78 + note 30; all blocking), the console overlays the LIVE state
 (the same `reconciliation.latestRuns` read the PC-04 lock gate uses —
 zero parallel computation), the VERIFY act stamps a reconciliation
 item ONLY over a green live run (the typed refusals

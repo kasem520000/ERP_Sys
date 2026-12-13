@@ -79,6 +79,23 @@ const CLOSE_PLAN_TEMPLATE: ReadonlyArray<{
   { itemKind: "REVIEW", title: "Unposted drafts dispositioned", titleAr: "معالجة المسودات غير المرحّلة", isBlocking: true },
   { itemKind: "REVIEW", title: "Recurring journals generated or skipped", titleAr: "القيود الدورية مولّدة أو مُتجاوزة", isBlocking: true },
   { itemKind: "REVIEW", title: "FX revaluation run or waived", titleAr: "إعادة تقييم العملات منفّذة أو مُتنازل عنها", isBlocking: true },
+  // PHASE-061 (W-197 — T-05, dated 2026-12-13): G-78's own close-checklist
+  // review item — the gift-card liability reconciled to Σ the ACTIVE
+  // cards' outstanding balances, verified against the
+  // `pos.gift-card-liability` report (whose block-on-fail
+  // `pos-gift-card-g78` tie reads the SAME equation; JOURNAL_RULES G-78 +
+  // note 30). A REVIEW item by honest design — the pos retail plane owns
+  // the live derivation, the checklist records the actor's verification
+  // with its evidence or its waived-with-reason path (a new RECON kind
+  // would need a migration slot this phase does not carry — the four
+  // slots 0212–0215 are fixed; disclosed).
+  {
+    itemKind: "REVIEW",
+    title: "Gift card liability reconciled to outstanding card balances (G-78)",
+    titleAr: "مطابقة التزامات بطاقات الهدايا مع أرصدة البطاقات النشطة (G-78)",
+    detail: "Verify the pos.gift-card-liability report's GL-vs-register tie (G-78) before locking the period",
+    isBlocking: true,
+  },
 ];
 
 export interface ClosingChecklistItemView extends ClosingChecklistItemRow {

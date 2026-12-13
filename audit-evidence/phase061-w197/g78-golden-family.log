@@ -1,0 +1,236 @@
+
+ RUN  v3.2.7 /home/z/ERP_Sys_fresh/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... ok
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys_fresh/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-13 02:24:15.037 UTC [1424] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-13 02:24:15.038 UTC [1424] LOG:  listening on IPv6 address "::1", port 35139
+2026-12-13 02:24:15.038 UTC [1424] LOG:  listening on IPv4 address "127.0.0.1", port 35139
+
+2026-12-13 02:24:15.038 UTC [1424] LOG:  listening on Unix socket "/tmp/.s.PGSQL.35139"
+
+2026-12-13 02:24:15.040 UTC [1427] LOG:  database system was shut down at 2026-12-13 02:24:15 UTC
+
+2026-12-13 02:24:15.041 UTC [1424] LOG:  database system is ready to accept connections
+
+{"level":40,"time":1797128662815,"service":"erp-api","module":"identity","user_id":"01a26d37-2c4a-7000-86ed-71307cd34ad3","msg":"temporary lockout engaged (R-01)"}
+{"level":40,"time":1797128662968,"service":"erp-api","module":"identity","email_hash":"405489a6a8e8","msg":"login attempt for unknown email"}
+{"level":40,"time":1797128663271,"service":"erp-api","module":"identity","email_hash":"fe90e9be6563","msg":"login attempt for unknown email"}
+{"level":40,"time":1797128663272,"service":"erp-api","module":"identity","email_hash":"236f1b9d195a","msg":"login attempt for unknown email"}
+{"level":40,"time":1797128663273,"service":"erp-api","module":"identity","email_hash":"0b62835181c6","msg":"login attempt for unknown email"}
+{"level":40,"time":1797128663274,"service":"erp-api","module":"identity","email_hash":"1c3ae17b41ed","msg":"login attempt for unknown email"}
+{"level":40,"time":1797128663275,"service":"erp-api","module":"identity","email_hash":"f794a635dbba","msg":"login attempt for unknown email"}
+{"level":40,"time":1797128663275,"service":"erp-api","module":"identity","email_hash":"a0a18e76e0be","msg":"login attempt for unknown email"}
+{"level":40,"time":1797128663276,"service":"erp-api","module":"identity","email_hash":"6411faf0d2b7","msg":"login attempt for unknown email"}
+{"level":40,"time":1797128663277,"service":"erp-api","module":"identity","email_hash":"3bea867b9b16","msg":"login attempt for unknown email"}
+{"level":40,"time":1797128663278,"service":"erp-api","module":"identity","email_hash":"3b789b5ed688","msg":"login attempt for unknown email"}
+{"level":40,"time":1797128663278,"service":"erp-api","module":"identity","email_hash":"2b71691224f2","msg":"login attempt for unknown email"}
+{"level":30,"time":1797128664415,"service":"erp-api","module":"identity","user_id":"01a26d37-34c4-7000-89fd-cb8355bc71ea","msg":"password reset consumed; all sessions revoked"}
+ ✓ src/__db__/identity-flows.db.spec.ts (21 tests) 5155ms
+   ✓ login + progressive lockout (R-01, R-02, acceptance 1/2) > argon2id-verified login issues a rotating session and records user.login  385ms
+   ✓ login + progressive lockout (R-01, R-02, acceptance 1/2) > progressive lockout: N failures → temporary lock, never permanent; counters reset on success (R-01)  1030ms
+   ✓ session windows + rotation (M-01, M-02, M-04, M-10) > owner revokes another user's session — dead immediately (M-10)  313ms
+   ✓ session windows + rotation (M-01, M-02, M-04, M-10) > password reset consume revokes every session (M-08 + AUTHENTICATION §4)  312ms
+   ✓ TOTP MFA (M-06, M-07, acceptance 3) > enroll → verify confirms; same-code replay rejected; recovery codes single-use  611ms
+   ✓ invitations (acceptance flow; single-use/expiry/revocation) > issue → accept creates membership + PENDING user path with password; token single-use  321ms
+   ✓ route × role permission checklist (acceptance 5) > every protected route: owner template grants it, viewer template does not (identity/audit plane)  372ms
+2026-12-13 02:24:29.018 UTC [1512] ERROR:  duplicate key value violates unique constraint "uq_journal_entries_tenant_source_op"
+2026-12-13 02:24:29.018 UTC [1512] STATEMENT:  
+	    INSERT INTO journal_entries (id, tenant_id, entry_no, entry_date, fiscal_period_id, currency_code,
+	                                 exchange_rate, status, source_type, source_id, operation,
+	                                 reversal_of_id, description, description_ar, post_reason, posted_by, book)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3,
+	            $4, $5, $6, 'POSTED',
+	            $7, $8, $9, $10,
+	            $11, $12,
+	            $13, $14, $15)
+	    RETURNING id, entry_no AS "entryNo", entry_date AS "entryDate",
+	  fiscal_period_id AS "fiscalPeriodId", currency_code AS "currencyCode", exchange_rate AS "exchangeRate",
+	  status, source_type AS "sourceType", source_id AS "sourceId", operation,
+	  reversal_of_id AS "reversalOfId", reversed_by_id AS "reversedById",
+	  description, description_ar AS "descriptionAr", post_reason AS "postReason",
+	  posted_at AS "postedAt", posted_by AS "postedBy"
+	  
+
+ ✓ src/__db__/sales/golden.spec.ts (10 tests) 1191ms
+   ✓ G-03 — delivery note (flow A): COGS at issue, no AR; converts to invoice > posts DR COGS · CR INVENTORY at issue cost and converts to a revenue-only invoice (BR-007)  436ms
+2026-12-13 02:24:31.775 UTC [1566] ERROR:  new row violates row-level security policy for table "payment_links"
+2026-12-13 02:24:31.775 UTC [1566] STATEMENT:  INSERT INTO payment_links (id, tenant_id, link_no, invoice_id, provider_id, provider_ref, url, link_token, amount, currency_code, status, expires_at)
+	        VALUES ($1, $2, 'PL-9999-999999', $3, 'sandbox', 'forged-ref', 'https://forged.test/x', $4, 1.0000, 'SAR', 'ISSUED', now() + interval '30 days')
+
+2026-12-13 02:24:31.781 UTC [1567] ERROR:  new row violates row-level security policy for table "payment_provider_events"
+2026-12-13 02:24:31.781 UTC [1567] STATEMENT:  INSERT INTO payment_provider_events (id, tenant_id, provider_id, provider_event_id, link_id, event_type, payload, signature_valid, status)
+	        VALUES ($1, $2, 'sandbox', 'evt_forged_pp_1', $3, 'payment.paid', '{}', true, 'RECEIVED')
+
+2026-12-13 02:24:31.788 UTC [1568] ERROR:  new row violates row-level security policy for table "commerce_channel_connections"
+2026-12-13 02:24:31.788 UTC [1568] STATEMENT:  INSERT INTO commerce_channel_connections (id, tenant_id, connection_no, platform, store_name, store_url, access_token_ciphertext, access_token_iv, access_token_tag, status)
+	        VALUES ($1, $2, 'CC-9999-999999', 'salla', 'Forged Store', NULL, 'forgedcipher', 'forgediv00', 'forgedtag0', 'CONNECTED')
+
+2026-12-13 02:24:31.794 UTC [1569] ERROR:  new row violates row-level security policy for table "store_order_staging"
+2026-12-13 02:24:31.794 UTC [1569] STATEMENT:  INSERT INTO store_order_staging (id, tenant_id, connection_id, channel_order_id, order_date, currency_code, total_amount, raw, match_status, idempotency_key)
+	        VALUES ($1, $2, $3, 'PP-FORGED-1', now(), 'SAR', 1.0000, '{}', 'PENDING', 'forged-key')
+
+2026-12-13 02:24:31.800 UTC [1570] ERROR:  new row violates row-level security policy for table "carrier_shipments"
+2026-12-13 02:24:31.800 UTC [1570] STATEMENT:  INSERT INTO carrier_shipments (id, tenant_id, shipment_no, carrier, invoice_id, rate_quote, rate_amount, rate_currency, service_name, weight_grams, status)
+	        VALUES ($1, $2, 'CS-9999-999999', 'dhl', $3, '{}', 1.0000, 'SAR', 'FORGED', 100, 'QUOTED')
+
+2026-12-13 02:24:31.807 UTC [1571] ERROR:  new row violates row-level security policy for table "carrier_shipment_events"
+2026-12-13 02:24:31.807 UTC [1571] STATEMENT:  INSERT INTO carrier_shipment_events (id, tenant_id, shipment_id, milestone, milestone_description, occurred_at, raw)
+	        VALUES ($1, $2, $3, 'forged.milestone', 'forged', now(), '{}')
+
+2026-12-13 02:24:31.814 UTC [1572] ERROR:  new row violates row-level security policy for table "bank_feed_imports"
+2026-12-13 02:24:31.814 UTC [1572] STATEMENT:  INSERT INTO bank_feed_imports (id, tenant_id, import_no, source, cash_account_id, period_start, period_end, file_name, file_hash, format, line_count, status)
+	        VALUES ($1, $2, 'BF-9999-999999', 'agg.forged', $3, '2026-06-01', '2026-06-30', 'forged.csv', $4, 'csv', 0, 'FETCHING')
+
+2026-12-13 02:24:31.846 UTC [1576] ERROR:  permission denied for table payment_links
+2026-12-13 02:24:31.846 UTC [1576] STATEMENT:  DELETE FROM payment_links WHERE id = $1
+
+2026-12-13 02:24:31.853 UTC [1577] ERROR:  permission denied for table payment_provider_events
+2026-12-13 02:24:31.853 UTC [1577] STATEMENT:  DELETE FROM payment_provider_events WHERE tenant_id = $1
+
+2026-12-13 02:24:31.860 UTC [1578] ERROR:  permission denied for table commerce_channel_connections
+2026-12-13 02:24:31.860 UTC [1578] STATEMENT:  DELETE FROM commerce_channel_connections WHERE id = $1
+
+2026-12-13 02:24:31.866 UTC [1579] ERROR:  permission denied for table carrier_shipments
+2026-12-13 02:24:31.866 UTC [1579] STATEMENT:  DELETE FROM carrier_shipments WHERE id = $1
+
+2026-12-13 02:24:31.872 UTC [1580] ERROR:  permission denied for table carrier_shipment_events
+2026-12-13 02:24:31.872 UTC [1580] STATEMENT:  DELETE FROM carrier_shipment_events WHERE id = $1
+
+2026-12-13 02:24:31.880 UTC [1581] ERROR:  permission denied for table store_order_staging
+2026-12-13 02:24:31.880 UTC [1581] STATEMENT:  DELETE FROM store_order_staging WHERE id = $1
+
+2026-12-13 02:24:31.886 UTC [1582] ERROR:  permission denied for table bank_feed_imports
+2026-12-13 02:24:31.886 UTC [1582] STATEMENT:  DELETE FROM bank_feed_imports WHERE id = $1
+
+ ✓ src/__db__/payments/proof-pack.db.spec.ts (15 tests) 630ms
+ ✓ src/__db__/treasury/golden.spec.ts (14 tests) 621ms
+(node:1483) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/__db__/reporting/industry-018.spec.ts (11 tests) 544ms
+ ✓ src/__db__/accounting/closing-checklist.db.spec.ts (9 tests) 541ms
+ ✓ src/__db__/reporting/industry-019.spec.ts (11 tests) 530ms
+ ✓ src/__db__/purchasing/golden.spec.ts (10 tests) 508ms
+ ✓ src/__db__/cmms/cmms-reports.db.spec.ts (8 tests) 333ms
+{"level":60,"time":1797128676115,"service":"erp-api","module":"posting-service","metric":"erp_posting_invariant_failures_total","code":"ENTRY_NOT_BALANCED","spec":{"docType":"journal_entry","docId":"01a26d37-630f-7000-b98c-fa9292947bc2","operation":"post"},"msg":"POSTING INVARIANT FAILURE: the engine rejected an unbalanced entry (INV-001/002, RISK-009 — zero tolerance, auto-SEV-1) — investigate immediately"}
+ ✓ src/__db__/accounting/golden/golden.spec.ts (8 tests) 421ms
+2026-12-13 02:24:36.613 UTC [1627] ERROR:  new row for relation "gift_cards" violates check constraint "ck_gift_cards_balance_floor"
+2026-12-13 02:24:36.613 UTC [1627] DETAIL:  Failing row contains (01a26d37-63b4-7000-b596-3887721a1991, 88888888-8888-8888-8888-888888888888, 2026-12-13 02:24:36.275636+00, 2026-12-13 02:24:36.387201+00, 3, cccccccc-0000-4000-8000-0000000000c1, GC-W196-A, Season card, بطاقة الموسم, 100.0000, -1.0000, SAR, null, ACTIVE, 2026-12-13 02:24:36.275636+00, cccccccc-0000-4000-8000-0000000000c1, 01a26d37-639f-7000-b208-c32c23ef9811, null, null).
+2026-12-13 02:24:36.613 UTC [1627] STATEMENT:  UPDATE gift_cards SET balance = '-1' WHERE id = $1
+
+2026-12-13 02:24:36.614 UTC [1627] ERROR:  new row for relation "gift_card_transactions" violates check constraint "ck_gift_card_transactions_balance_floor"
+2026-12-13 02:24:36.614 UTC [1627] DETAIL:  Failing row contains (01a26d37-63b5-7000-85b8-435498c03059, 88888888-8888-8888-8888-888888888888, 2026-12-13 02:24:36.275636+00, 2026-12-13 02:24:36.275636+00, 1, cccccccc-0000-4000-8000-0000000000c1, 01a26d37-63b4-7000-b596-3887721a1991, ISSUE, 100.0000, -1.0000, ADMIN, null, null, null, null, null, null).
+2026-12-13 02:24:36.614 UTC [1627] STATEMENT:  UPDATE gift_card_transactions SET balance_after = '-1' WHERE id = (
+	           SELECT id FROM gift_card_transactions WHERE tenant_id = $1 LIMIT 1
+	         )
+
+ ✓ src/__db__/pos/gift-cards.db.spec.ts (6 tests) 368ms
+ ✓ src/__db__/inventory/golden.spec.ts (9 tests) 345ms
+ ✓ src/__db__/accounting/depth-reports.db.spec.ts (10 tests) 228ms
+ ✓ src/__db__/pos/golden.spec.ts (5 tests) 276ms
+ ✓ src/__db__/pos/gift-card-liability.db.spec.ts (4 tests) 202ms
+ ✓ src/__db__/reporting/golden.spec.ts (6 tests) 191ms
+2026-12-13 02:24:38.180 UTC [1642] ERROR:  new row violates row-level security policy for table "api_keys"
+2026-12-13 02:24:38.180 UTC [1642] STATEMENT:  INSERT INTO api_keys (id, tenant_id, key_no, key_prefix, key_hash, name, scopes, rate_limit_tier, status) VALUES ($1, $2, 'K-999', 'erp_live_x', 'hash', 'forged', '{}', 'BUSINESS', 'ACTIVE')
+
+2026-12-13 02:24:38.187 UTC [1643] ERROR:  new row violates row-level security policy for table "api_ip_allowlists"
+2026-12-13 02:24:38.187 UTC [1643] STATEMENT:  INSERT INTO api_ip_allowlists (id, tenant_id, api_key_id, ip_address) VALUES ($1, $2, $3, '203.0.113.9')
+
+2026-12-13 02:24:38.193 UTC [1644] ERROR:  new row violates row-level security policy for table "api_usage_counters"
+2026-12-13 02:24:38.193 UTC [1644] STATEMENT:  INSERT INTO api_usage_counters (id, tenant_id, api_key_id, window_start, window_seconds, call_count) VALUES ($1, $2, $3, now(), 60, 1)
+
+2026-12-13 02:24:38.199 UTC [1645] ERROR:  new row violates row-level security policy for table "webhook_endpoints"
+2026-12-13 02:24:38.199 UTC [1645] STATEMENT:  INSERT INTO webhook_endpoints (id, tenant_id, endpoint_no, url, event_types, secret_ciphertext, secret_iv, secret_tag, status) VALUES ($1, $2, 'WH-999', 'https://forged.test/x', '{}', 'c', 'i', 't', 'ACTIVE')
+
+2026-12-13 02:24:38.205 UTC [1646] ERROR:  new row violates row-level security policy for table "webhook_deliveries"
+2026-12-13 02:24:38.205 UTC [1646] STATEMENT:  INSERT INTO webhook_deliveries (id, tenant_id, endpoint_id, seq, event_type, entity_type, entity_id, payload, attempts, status) VALUES ($1, $2, $3, 1, 'partner.updated', 'partner', $4, '{}', 0, 'PENDING')
+
+2026-12-13 02:24:38.231 UTC [1650] ERROR:  permission denied for table webhook_deliveries
+2026-12-13 02:24:38.231 UTC [1650] STATEMENT:  DELETE FROM webhook_deliveries WHERE id = $1
+
+2026-12-13 02:24:38.237 UTC [1651] ERROR:  permission denied for table api_keys
+2026-12-13 02:24:38.237 UTC [1651] STATEMENT:  DELETE FROM api_keys WHERE id = $1
+
+ ✓ src/__db__/api_platform/proof-pack.db.spec.ts (12 tests) 205ms
+ ✓ src/__db__/analytics/reports.db.spec.ts (6 tests) 215ms
+ ✓ src/__db__/pos/loyalty-sweep-tiers.db.spec.ts (6 tests) 215ms
+ ✓ src/__db__/pos/loyalty-core.db.spec.ts (8 tests) 123ms
+ ✓ src/__db__/quality/quality-reviews-hazards.db.spec.ts (8 tests) 185ms
+ ✓ src/__db__/sales/composites-golden.spec.ts (4 tests) 140ms
+ ✓ src/__db__/governance/reports.db.spec.ts (7 tests) 131ms
+ ✓ src/__db__/trade/trade-reports.db.spec.ts (7 tests) 181ms
+
+ Test Files  24 passed (24)
+      Tests  215 passed (215)
+   Start at  02:24:14
+   Duration  26.25s (transform 4.28s, setup 0ms, collect 6.86s, tests 13.48s, environment 0ms, prepare 54ms)
+
+2026-12-13 02:24:40.431 UTC [1424] LOG:  received fast shutdown request
+
+2026-12-13 02:24:40.431 UTC [1424] LOG:  aborting any active transactions
+2026-12-13 02:24:40.431 UTC [1664] FATAL:  terminating connection due to administrator command
+2026-12-13 02:24:40.431 UTC [1663] FATAL:  terminating connection due to administrator command
+2026-12-13 02:24:40.433 UTC [1627] FATAL:  terminating connection due to administrator command
+2026-12-13 02:24:40.433 UTC [1660] FATAL:  terminating connection due to administrator command
+2026-12-13 02:24:40.433 UTC [1634] FATAL:  terminating connection due to administrator command
+2026-12-13 02:24:40.435 UTC [1658] FATAL:  terminating connection due to administrator command
+
+2026-12-13 02:24:40.436 UTC [1659] FATAL:  terminating connection due to administrator command
+2026-12-13 02:24:40.436 UTC [1633] FATAL:  terminating connection due to administrator command
+2026-12-13 02:24:40.437 UTC [1632] FATAL:  terminating connection due to administrator command
+2026-12-13 02:24:40.437 UTC [1608] FATAL:  terminating connection due to administrator command
+
+2026-12-13 02:24:40.442 UTC [1424] LOG:  background worker "logical replication launcher" (PID 1430) exited with exit code 1
+
+2026-12-13 02:24:40.443 UTC [1425] LOG:  shutting down
+2026-12-13 02:24:40.443 UTC [1425] LOG:  checkpoint starting: shutdown immediate
+
+(node:1483) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(node:1483) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-12-13 02:24:40.490 UTC [1425] LOG:  checkpoint complete: wrote 5688 buffers (34.7%); 0 WAL file(s) added, 0 removed, 3 recycled; write=0.035 s, sync=0.013 s, total=0.048 s; sync files=3820, longest=0.001 s, average=0.001 s; distance=45811 kB, estimate=45811 kB; lsn=0/419B6C0, redo lsn=0/419B6C0
+
+2026-12-13 02:24:40.501 UTC [1424] LOG:  database system is shut down
+

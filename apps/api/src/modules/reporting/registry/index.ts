@@ -13,6 +13,7 @@ import {
   posSalesByTerminalContract,
   posSalesByHourContract,
   posLoyaltyActivityContract,
+  posGiftCardLiabilityContract,
   treasuryShiftCashReconciliationContract,
 } from "./industry/pos";
 import {
@@ -388,6 +389,14 @@ export const REPORT_CONTRACTS: readonly ReportContract[] = Object.freeze([
   // the 0212 registers + the G-77 per-account ledger tie as the
   // block-on-fail assertion.
   posLoyaltyActivityContract,
+  // PHASE-061 (W-197 — T-05, dated 2026-12-13): the §8 industry retail
+  // set's SECOND PHASE-061 row (REPORT_CATALOG §8; the registry
+  // 155 → 156 — ALL PIN SITES TOGETHER at the wave, the W-185 law): the
+  // gift-card liability roll — the ACTIVE cards' outstanding balances +
+  // the window flows, with the G-78 GL-vs-register tie as the
+  // block-on-fail assertion (the period-close read the close checklist's
+  // own review item verifies against).
+  posGiftCardLiabilityContract,
   // §8 industry (industries/reports/README PHASE-017 rows — the automotive
   // workshop + van-sales distribution + commissions set)
   automotiveJobCardProfitabilityContract,

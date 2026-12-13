@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { Decimal } from "@erp/domain-core";
+
 import type { ReportParams } from "../../application/contract";
 import { assertExact } from "../../application/assertions";
 import { ISO_DATE, LOCALE, assertDecl, bilingual, col, defineReport, moneyCol, source } from "../kit";
@@ -353,6 +355,125 @@ export const posLoyaltyActivityContract = defineReport({
         },
       ],
       assertionResults: [await posLoyaltyG77TieAssertion()],
+    };
+  },
+});
+
+// ---------------------------------------------------------------------------
+// PHASE-061 (W-197 — T-05) · the gift-card liability roll: the G-78
+// GL-vs-register tie as the contract's block-on-fail assertion — the
+// GIFT_CARD_LIABILITY GL balance (every journal the plane ever posted)
+// versus Σ the ACTIVE cards' outstanding balances (the register's ONE
+// derivation). The two sides derive independently; the tie holds by
+// construction (issue/top-up credit at the loaded amount · redeem debits
+// at the redeemed amount · the over-spend reversal re-credits the excess ·
+// the expiry releases the remaining balance to breakage).
+// ---------------------------------------------------------------------------
+
+const POS_GIFT_CARD_G78_TIE = assertDecl(
+  "pos-gift-card-g78",
+  "the GIFT_CARD_LIABILITY GL balance == Σ the ACTIVE gift cards' outstanding balances (G-78, at each period close)",
+  "التزامات بطاقات الهدايا في الأستاذ لا تطابق مجموع أرصدة البطاقات النشطة (G-78)",
+  "The gift-card liability GL balance does not tie to Σ the ACTIVE cards' outstanding balances (G-78)",
+  "G-78",
+);
+
+async function posGiftCardG78TieAssertion(): Promise<ReturnType<typeof assertExact>> {
+  const { posQueries } = reportingServices();
+  const tie = await posQueries.giftCardG78Tie();
+  return assertExact("pos-gift-card-g78", tie.glSide, tie.registerSide);
+}
+
+export const posGiftCardLiabilityContract = defineReport({
+  id: "pos.gift-card-liability",
+  version: 1,
+  title: bilingual("التزامات بطاقات الهدايا", "Gift Card Liability"),
+  category: "sales",
+  description: bilingual(
+    "سجل البطاقات النشطة القائمة: الأرصدة غير المستبدلة وتدفقات الإصدار والشحن والاستبدال والانتهاء، مع رابط G-78 بين الأستاذ والسجل كتوكيد مانع للتصدير",
+    "The outstanding ACTIVE card roll: unredeemed balances with the issue/top-up/redeem/expiry flows, with the G-78 GL-vs-register tie as a block-on-fail assertion",
+  ),
+  parameters: z.object({
+    dateFrom: ISO_DATE,
+    dateTo: ISO_DATE,
+    locale: LOCALE,
+  }),
+  requiredPermission: "reports.sales.by-branch.read",
+  dataSources: [
+    source(
+      "pos",
+      "posQueries.giftCardLiabilityRoll",
+      ["gift_cards", "gift_card_transactions", "partners"],
+      "سجل بطاقات الهدايا والسجل الإضافي لحركاتها",
+      "The gift-card register and its append-only transactions ledger",
+    ),
+  ],
+  scopeRules: { asOf: "forbidden" },
+  currencyPresentation: "both",
+  freshness: {
+    semantics: "current",
+    cacheTtlSeconds: 60,
+    invalidationEvents: [
+      "pos_sale.posted",
+      "pos.gift_card_expiry_swept",
+      "pos.gift_card_issued",
+      "pos.gift_card_topped_up",
+    ],
+  },
+  assertions: [POS_GIFT_CARD_G78_TIE],
+  run: async (_ctx, params) => {
+    const { posQueries } = reportingServices();
+    const rows = await posQueries.giftCardLiabilityRoll({
+      fromDate: params.dateFrom!,
+      toDate: params.dateTo!,
+    });
+    return {
+      columns: [
+        col("code", "البطاقة", "Card"),
+        col("holder", "حامل البطاقة", "Holder"),
+        col("expiresOn", "تاريخ الانتهاء", "Expires", "date"),
+        moneyCol("initialAmount", "المبلغ الأولي", "Initial amount"),
+        moneyCol("loaded", "محمّل (الفترة)", "Loaded (window)"),
+        moneyCol("topups", "شحن (الفترة)", "Top-ups (window)"),
+        moneyCol("redeemed", "مستبدل (الفترة)", "Redeemed (window)"),
+        moneyCol("expired", "منتهي (الفترة)", "Expired (window)"),
+        moneyCol("balance", "الرصيد القائم", "Outstanding balance"),
+      ],
+      groups: [],
+      rows: rows.map((row) => ({
+        key: row.id,
+        values: {
+          code: row.code,
+          holder: row.partnerName ?? row.name ?? "—",
+          expiresOn: row.expiresOn ?? "—",
+          initialAmount: row.initialAmount,
+          loaded: row.loaded,
+          topups: row.topups,
+          redeemed: row.redeemed,
+          expired: row.expired,
+          balance: row.balance,
+        },
+      })),
+      totals: [
+        {
+          id: "outstanding-balance",
+          label: bilingual("إجمالي الأرصدة القائمة", "Total outstanding balance"),
+          // The Decimal fold — JS floats never touch a money fold (the
+          // W-185 scale-honesty law).
+          amount: rows
+            .reduce((sum, row) => sum.plus(new Decimal(row.balance)), new Decimal(0))
+            .toDecimalPlaces(4, Decimal.ROUND_HALF_UP)
+            .toFixed(4),
+          kind: "sum",
+        },
+        {
+          id: "active-cards",
+          label: bilingual("عدد البطاقات النشطة", "ACTIVE cards"),
+          amount: String(rows.length),
+          kind: "sum",
+        },
+      ],
+      assertionResults: [await posGiftCardG78TieAssertion()],
     };
   },
 });

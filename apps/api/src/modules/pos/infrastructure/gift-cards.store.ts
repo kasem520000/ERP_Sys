@@ -219,3 +219,40 @@ export async function outstandingCardsTotal(): Promise<{ cards: number; balance:
   const row = (rows.rows as unknown as { cards: number; balance: string }[])[0];
   return { cards: row?.cards ?? 0, balance: row?.balance ?? "0" };
 }
+
+// -- PHASE-061 (W-197 — T-05): the expiry sweep's own reads/writes ------------
+
+/**
+ * THE EXPIRY SWEEP'S WORKSET (W-197): the ACTIVE cards whose own expiry
+ * stamp has passed — the sweep decides the burn below (a LOADED card
+ * posts its EXPIRE row + the breakage journal; a ZERO-BALANCE card only
+ * flips its register status — no ledger row: the 0213 amount floor).
+ * Ordered by (expires_on, id) — the deterministic burn order. Bounded
+ * (the bounded-jobs law, the hr precedent's 500). The AUTHORITATIVE
+ * balance is the LOCKED re-read below — a racing checkout redemption
+ * serializes on the row lock (the INV-044 primary floor, the same lock
+ * the redeem path holds).
+ */
+export async function listExpiringCardIds(asOf: string, limit: number): Promise<string[]> {
+  const rows = await tenantTx().execute(sql`
+    SELECT c.id
+    FROM gift_cards c
+    WHERE c.status = 'ACTIVE' AND c.expires_on IS NOT NULL AND c.expires_on <= ${asOf}
+    ORDER BY c.expires_on ASC, c.id ASC
+    LIMIT ${limit}
+  `);
+  return (rows.rows as unknown as { id: string }[]).map((row) => row.id);
+}
+
+/**
+ * THE REGISTER FLIP (the ACTIVE → EXPIRED transition — the sweep's own
+ * act, the W-196 void precedent's shape): the card's lifecycle ends at
+ * its expiry; the CHECK floors stand behind it (a VOID card never flips,
+ * the status union is closed).
+ */
+export async function expireCard(id: string): Promise<void> {
+  await tenantTx().execute(sql`
+    UPDATE gift_cards SET status = 'EXPIRED', updated_at = now(), version = version + 1
+    WHERE id = ${id}
+  `);
+}

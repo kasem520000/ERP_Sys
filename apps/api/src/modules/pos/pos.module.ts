@@ -27,7 +27,12 @@ import { LoyaltyExpirySweepService } from "./application/loyalty-expiry-sweep-se
 // APPEND-ONLY ledger + the INV-044 floors (the checkout redemption rides
 // the sale UoW through the pos-channel bridge).
 import { GiftCardService } from "./application/gift-card-service";
+// PHASE-061 (W-197 — T-05): the gift-card expiry sweep — the EXPIRE kind's
+// own writer (the register flip + the breakage journal + G-78's expiry
+// leg, the pg-boss nightly pass).
+import { GiftCardExpirySweepService } from "./application/gift-card-expiry-sweep-service";
 import { registerLoyaltyJobs } from "./infrastructure/loyalty-expiry.job";
+import { registerGiftCardJobs } from "./infrastructure/gift-card-expiry.job";
 import { PosController } from "./presentation/pos.controller";
 import { LoyaltyController } from "./presentation/loyalty.controller";
 import { GiftCardsController } from "./presentation/gift-cards.controller";
@@ -62,6 +67,9 @@ import { GiftCardsController } from "./presentation/gift-cards.controller";
     // PHASE-061 (W-196 — T-04): the gift-card engine (the register + the
     // INV-044 floors; exported for the pos-channel checkout bridge).
     GiftCardService,
+    // PHASE-061 (W-197 — T-05): the gift-card expiry sweep engine (the
+    // pg-boss job's own body; plain-callable for the specs).
+    GiftCardExpirySweepService,
   ],
   exports: [PosTerminalService, PosShiftFlowService, PosFloorService, PosZReportService, LoyaltyService, GiftCardService],
 })
@@ -70,15 +78,23 @@ export class PosModule implements OnModuleInit {
     // PHASE-061 (W-195 — T-03): the nightly expiry sweep's registration.
     @Inject(LoyaltyExpirySweepService)
     private readonly loyaltyExpirySweep: LoyaltyExpirySweepService,
+    // PHASE-061 (W-197 — T-05): the gift-card expiry sweep's registration.
+    @Inject(GiftCardExpirySweepService)
+    private readonly giftCardExpirySweep: GiftCardExpirySweepService,
   ) {}
 
   /**
-   * The daily loyalty jobs (ADR-0008 — the notes-calendar registration
-   * shape): the FIFO expiry sweep (cron 03:05). Degrade-the-feature-
-   * never-the-platform (a failing queue never blocks the boot).
+   * The daily retail-sweep jobs (ADR-0008 — the notes-calendar
+   * registration shape): the loyalty FIFO expiry sweep (cron 03:05) +
+   * the gift-card expiry sweep (cron 03:20, G-78's own kind writer).
+   * Degrade-the-feature-never-the-platform (a failing queue never
+   * blocks the boot).
    */
   async onModuleInit(): Promise<void> {
     await registerLoyaltyJobs(getBoss(), this.loyaltyExpirySweep).catch((error) => {
+      void error;
+    });
+    await registerGiftCardJobs(getBoss(), this.giftCardExpirySweep).catch((error) => {
       void error;
     });
   }

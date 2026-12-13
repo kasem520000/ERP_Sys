@@ -175,12 +175,12 @@ beforeAll(async () => {
 });
 
 describe("PP-09 — the checklist drives the close", () => {
-  it("the create act seeds the template (ten reconciliation kinds + three process reviews, all blocking); the console read overlays the LIVE state; the one-plan-per-period floor refuses a second plan", async () => {
+  it("the create act seeds the template (ten reconciliation kinds + four process reviews — the W-197 G-78 gift-card item the fourth, all blocking); the console read overlays the LIVE state; the one-plan-per-period floor refuses a second plan", async () => {
     const created = await withTenant(TENANT_W62, async () =>
       service.createChecklist(ACTOR, { periodId: w62Jan }),
     );
     expect(created.checklist.status).toBe("OPEN");
-    expect(created.items).toHaveLength(13);
+    expect(created.items).toHaveLength(14); // PHASE-061 (W-197 — T-05, dated 2026-12-13): 13 → 14 (+1 REVIEW — the G-78 gift-card liability reconciliation item; JOURNAL_RULES G-78 + note 30; this reader's copy extended in the SAME increment, the W-134 mirror class)
     const reconItems = created.items.filter((item) => item.itemKind === "RECONCILIATION");
     expect(reconItems).toHaveLength(10);
     expect(reconItems.map((item) => item.reconKind)).toEqual([
@@ -199,8 +199,8 @@ describe("PP-09 — the checklist drives the close", () => {
     expect(created.items.every((item) => item.status === "PENDING")).toBe(true);
     // The positions are dense and ordered.
     expect(created.items.map((item) => item.position)).toEqual(
-      Array.from({ length: 13 }, (_, index) => index + 1),
-    );
+      Array.from({ length: 14 }, (_, index) => index + 1),
+    ); // PHASE-061 (W-197 — T-05, dated 2026-12-13): 13 → 14 (+1 REVIEW — the G-78 gift-card liability reconciliation item; JOURNAL_RULES G-78 + note 30; this reader's copy extended in the SAME increment, the W-134 mirror class)
 
     // The console read: the persisted plan + the LIVE overlay (no runs
     // yet — every reconciliation item renders NOT_RUN).

@@ -57,6 +57,26 @@ export interface LoyaltyActivityRow {
   adjustedValue: string;
 }
 
+/** PHASE-061 (W-197 — T-05): the outstanding card roll row (the
+ * pos.gift-card-liability contract's own shape — the G-78 register side:
+ * the ACTIVE cards' balances + the window's per-card flows). All money
+ * figures render at the register's numeric(19,4) scale. */
+export interface GiftCardLiabilityRow {
+  id: string;
+  code: string;
+  name: string | null;
+  nameAr: string | null;
+  partnerId: string | null;
+  partnerName: string | null;
+  expiresOn: string | null;
+  initialAmount: string;
+  balance: string;
+  loaded: string;
+  redeemed: string;
+  expired: string;
+  topups: string;
+}
+
 function branchScopeFilter(ids: readonly string[] | null, column: SQL): SQL {
   if (ids === null || ids === undefined) {
     return sql`TRUE`;
@@ -270,5 +290,80 @@ export class PosQueriesService {
     `);
     const row = (rows.rows as unknown as { foldSide: number; stampSide: number; violations: number }[])[0];
     return { foldSide: row?.foldSide ?? 0, stampSide: row?.stampSide ?? 0, violations: row?.violations ?? 0 };
+  }
+
+  // -- PHASE-061 (W-197 — T-05): the gift-card-liability report reads
+  // (the pos.gift-card-liability contract's own twin — the outstanding
+  // balances roll + the G-78 GL-vs-register tie as the contract's
+  // block-on-fail assertion; the 0206 report-contract law: the
+  // registers' own reads, zero parallel computation).
+
+  /** The outstanding card roll: every ACTIVE card with its balance (the
+   * G-78 register side) + the window's per-card flows (the loaded /
+   * redeemed / expired sums over the append-only ledger). */
+  async giftCardLiabilityRoll(input: {
+    fromDate: string;
+    toDate: string;
+  }): Promise<GiftCardLiabilityRow[]> {
+    const tx = requireTenantContext().tx!;
+    const rows = await tx.execute(sql`
+      SELECT c.id, c.code, c.name, c.name_ar AS "nameAr",
+             c.partner_id AS "partnerId", p.name AS "partnerName",
+             c.expires_on::text AS "expiresOn",
+             c.initial_amount::text AS "initialAmount",
+             c.balance::text AS balance,
+             COALESCE(f.loaded, 0)::numeric(19,4)::text AS loaded,
+             COALESCE(f.redeemed, 0)::numeric(19,4)::text AS redeemed,
+             COALESCE(f.expired, 0)::numeric(19,4)::text AS expired,
+             COALESCE(f.topups, 0)::numeric(19,4)::text AS topups
+      FROM gift_cards c
+      LEFT JOIN partners p ON p.id = c.partner_id AND p.tenant_id = c.tenant_id
+      LEFT JOIN (
+        SELECT g.card_id AS card_id,
+               COALESCE(SUM(g.amount) FILTER (WHERE g.kind = 'ISSUE'), 0) AS loaded,
+               COALESCE(SUM(g.amount) FILTER (WHERE g.kind = 'TOP_UP'), 0) AS topups,
+               COALESCE(SUM(g.amount) FILTER (WHERE g.kind = 'REDEEM'), 0) AS redeemed,
+               COALESCE(SUM(g.amount) FILTER (WHERE g.kind = 'EXPIRE'), 0) AS expired
+        FROM gift_card_transactions g
+        WHERE g.created_at::date BETWEEN ${input.fromDate} AND ${input.toDate}
+        GROUP BY g.card_id
+      ) f ON f.card_id = c.id
+      WHERE c.status = 'ACTIVE'
+      ORDER BY c.expires_on ASC NULLS LAST, c.code ASC
+      LIMIT 500
+    `);
+    return rows.rows as unknown as GiftCardLiabilityRow[];
+  }
+
+  /**
+   * THE G-78 GL-VS-REGISTER TIE (the report's block-on-fail assertion
+   * input): the GIFT_CARD_LIABILITY GL balance (Σ credits − Σ debits on
+   * the purpose-mapped account — the fail-closed mapping the journals
+   * post through) versus Σ the ACTIVE cards' outstanding balances (the
+   * register's ONE derivation). The two sides derive INDEPENDENTLY —
+   * the GL from every journal the plane ever posted, the register from
+   * the card rows' balances — any writer that ever broke the tie
+   * surfaces here EXACTLY where it erred.
+   */
+  async giftCardG78Tie(): Promise<{ glSide: string; registerSide: string; tied: boolean }> {
+    const tx = requireTenantContext().tx!;
+    const rows = await tx.execute(sql`
+      SELECT
+        (SELECT COALESCE(SUM(CASE WHEN l.direction = 'CREDIT' THEN l.base_amount ELSE -l.base_amount END), 0)::text
+         FROM journal_lines l
+         WHERE l.account_id = (SELECT ap.account_id FROM account_purposes ap
+                                WHERE ap.purpose_key = 'GIFT_CARD_LIABILITY'
+                                  AND ap.active_to IS NULL
+                                LIMIT 1)) AS "glSide",
+        (SELECT COALESCE(SUM(c.balance), 0)::text
+         FROM gift_cards c
+         WHERE c.status = 'ACTIVE') AS "registerSide"
+    `);
+    const row = (rows.rows as unknown as { glSide: string; registerSide: string }[])[0];
+    return {
+      glSide: row?.glSide ?? "0",
+      registerSide: row?.registerSide ?? "0",
+      tied: (row?.glSide ?? "0") === (row?.registerSide ?? "0"),
+    };
   }
 }
