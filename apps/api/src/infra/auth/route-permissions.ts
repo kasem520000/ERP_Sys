@@ -6049,6 +6049,45 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/pos/loyalty/partners/:partnerId/summary",
     permission: "pos.loyalty",
   },
+  // PHASE-061 (W-196 — T-04, dated 2026-12-13): the gift-card admin family
+  // binds the 0215-seeded pos.gift_cards key (keys-seed-first honored: the
+  // seed landed at W-193, the routes bind it in this service wave).
+  // ROUTE_PERMISSIONS 1,703 → 1,709 (the SIX routes: the card register —
+  // issue/list/get — + the per-card ledger drill + the top-up act + the
+  // VOID register act; the CHECKOUT REDEMPTION is not a route — it rides
+  // the sale path's own pos.sales.sell inside the sale UoW, the
+  // least-privilege floor, and the 0213 shape law: every REDEEM row names
+  // its sale; THE EXPIRE act lands with the W-197 sweep + G-78).
+  {
+    method: "POST",
+    path: "/api/v1/pos/gift-cards/cards",
+    permission: "pos.gift_cards",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/pos/gift-cards/cards",
+    permission: "pos.gift_cards",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/pos/gift-cards/cards/:id",
+    permission: "pos.gift_cards",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/pos/gift-cards/cards/:id/ledger",
+    permission: "pos.gift_cards",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/pos/gift-cards/cards/:id/top-up",
+    permission: "pos.gift_cards",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/pos/gift-cards/cards/:id/void",
+    permission: "pos.gift_cards",
+  },
   {
     method: "GET",
     path: "/api/v1/crm/tasks",

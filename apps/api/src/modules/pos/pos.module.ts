@@ -23,9 +23,14 @@ import { LoyaltyService } from "./application/loyalty-service";
 // PHASE-061 (W-195 — T-03): the FIFO expiry sweep — the pg-boss nightly job
 // (the notes-calendar registration shape) + the tier engine's own sweep.
 import { LoyaltyExpirySweepService } from "./application/loyalty-expiry-sweep-service";
+// PHASE-061 (W-196 — T-04): the gift-card core — the register + the
+// APPEND-ONLY ledger + the INV-044 floors (the checkout redemption rides
+// the sale UoW through the pos-channel bridge).
+import { GiftCardService } from "./application/gift-card-service";
 import { registerLoyaltyJobs } from "./infrastructure/loyalty-expiry.job";
 import { PosController } from "./presentation/pos.controller";
 import { LoyaltyController } from "./presentation/loyalty.controller";
+import { GiftCardsController } from "./presentation/gift-cards.controller";
 
 /**
  * POS module (PHASE-016): the terminal layer over sales — terminal
@@ -41,7 +46,7 @@ import { LoyaltyController } from "./presentation/loyalty.controller";
  */
 @Module({
   imports: [AccountingModule, AuditModule, TreasuryModule, SalesModule, NotificationsModule],
-  controllers: [PosController, LoyaltyController],
+  controllers: [PosController, LoyaltyController, GiftCardsController],
   providers: [
     PosTerminalService,
     PosShiftFlowService,
@@ -54,8 +59,11 @@ import { LoyaltyController } from "./presentation/loyalty.controller";
     // PHASE-061 (W-195 — T-03): the expiry sweep engine (the pg-boss job's
     // own body; plain-callable for the specs).
     LoyaltyExpirySweepService,
+    // PHASE-061 (W-196 — T-04): the gift-card engine (the register + the
+    // INV-044 floors; exported for the pos-channel checkout bridge).
+    GiftCardService,
   ],
-  exports: [PosTerminalService, PosShiftFlowService, PosFloorService, PosZReportService, LoyaltyService],
+  exports: [PosTerminalService, PosShiftFlowService, PosFloorService, PosZReportService, LoyaltyService, GiftCardService],
 })
 export class PosModule implements OnModuleInit {
   constructor(

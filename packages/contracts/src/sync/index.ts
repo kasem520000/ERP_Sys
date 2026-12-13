@@ -113,9 +113,17 @@ export const posSaleCommandSchema = z.object({
     tenders: z
       .array(
         z.object({
-          method: z.enum(["CASH", "CARD"]),
+          // PHASE-061 (W-196 — T-04, dated 2026-12-13): the tender union
+          // widens +GIFT_CARD +LOYALTY (the ADDITIVE enum extension of the
+          // delivered offline contract, the D-05 additive law — old
+          // clients still validate; the offline machinery is untouched,
+          // only the vocabulary widens, assessed per OA-02 at T-14).
+          method: z.enum(["CASH", "CARD", "GIFT_CARD", "LOYALTY"]),
           amount: z.string().regex(/^\d+(\.\d{1,4})?$/),
           reference: z.string().max(80).nullable().optional(),
+          giftCardId: z.string().uuid().nullable().optional(),
+          loyaltyAccountId: z.string().uuid().nullable().optional(),
+          points: z.number().int().positive().nullable().optional(),
         }),
       )
       .min(1)

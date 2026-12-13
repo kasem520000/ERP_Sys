@@ -1,0 +1,2 @@
+npm warn Unknown project config "hoist-pattern". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[permissions-drift] OK — matrix 459 keys, seed 459 keys

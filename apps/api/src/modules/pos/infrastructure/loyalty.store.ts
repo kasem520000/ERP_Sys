@@ -433,3 +433,24 @@ export async function partnerSummaryRows(partnerId: string): Promise<LoyaltyPart
   }
   return list;
 }
+
+/**
+ * PHASE-061 (W-196 — T-04): the checkout earn hook's workset — the
+ * partner's ACTIVE enrollments on ACTIVE programs (the per-program
+ * decomposition: a customer in two programs earns on both, each by its
+ * own rule — the W-194 S1's own proven shape). The walk-in customer
+ * (POS-WALKIN) has no enrollments and the hook is a no-op — the honest
+ * skip, never a silent error.
+ */
+export async function listActiveEnrollmentsForPartner(partnerId: string): Promise<
+  { accountId: string; programId: string }[]
+> {
+  const rows = await tenantTx().execute(sql`
+    SELECT a.id AS "accountId", a.program_id AS "programId"
+    FROM loyalty_accounts a
+    JOIN loyalty_programs p ON p.id = a.program_id AND p.tenant_id = a.tenant_id
+    WHERE a.partner_id = ${partnerId} AND a.status = 'ACTIVE' AND p.is_active = true
+    ORDER BY a.enrolled_at ASC
+  `);
+  return rows.rows as unknown as { accountId: string; programId: string }[];
+}

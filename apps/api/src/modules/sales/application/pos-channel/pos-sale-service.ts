@@ -41,13 +41,33 @@ export class PosSaleService {
    * Submit a counter sale. Online path: the cashier's session posts
    * directly; offline path (from the sync push handler): the command
    * carries the client id + OFF- number and replays safely.
+   *
+   * PHASE-061 (W-196 — T-04): the tender vocabulary extends —
+   * CASH|CARD + GIFT_CARD + LOYALTY (D-05's additive law, the THREE pin
+   * sites together: here + the sales store's PosTender + the contracts'
+   * posSaleCommandSchema). The GIFT_CARD leg redeems the card INSIDE the
+   * sale's UoW (INV-044's floors); the LOYALTY leg redeems the points the
+   * same way; and the checkout EARNS on every ACTIVE enrollment of the
+   * customer (the W-194 letter: the earn rides the sale). The GL legs of
+   * the gift-card/loyalty tenders ride the sale's OWN settlement journal
+   * (the G-02 split) — the ledger rows post without standalone journals,
+   * zero double-count by construction.
    */
   async submit(input: {
     terminalId: string;
     /** null = the walk-in cash customer (resolved/created per tenant). */
     customerId: string | null;
     lines: readonly PosSaleLine[];
-    tenders: readonly { method: "CASH" | "CARD"; amount: string; reference?: string | null }[];
+    tenders: readonly {
+      method: "CASH" | "CARD" | "GIFT_CARD" | "LOYALTY";
+      amount: string;
+      reference?: string | null;
+      /** GIFT_CARD-only: the 0213 register's card id. */
+      giftCardId?: string | null;
+      /** LOYALTY-only: the 0212 account + the point count. */
+      loyaltyAccountId?: string | null;
+      points?: number | null;
+    }[];
     orderType: "DINE_IN" | "TAKEAWAY" | "DELIVERY" | "COUNTER";
     checkId?: string | null;
     /** Offline provenance (sync path): the OFF- number + client UUIDv7. */
@@ -55,11 +75,19 @@ export class PosSaleService {
     clientId?: string;
     invoiceDate?: string;
     actorId: string | null;
+    /** PHASE-061 (W-196): the redemption policy — `false` (the ONLINE
+     * floor: an over-spend refuses the whole sale typed) or `true` (the
+     * OFFLINE floors: in-bounds posts atomically; an over-spend posts the
+     * sale + AUTO-REVERSES the gift-card leg server-side — INV-044). */
+    offlineRedemptionPolicy?: boolean;
   }) {
     const terminal = await this.requireActiveTerminal(input.terminalId);
 
     // Tenders must cover the total exactly (change is computed client-side
     // and returned as part of the receipt; the ledger records tenders).
+    // PHASE-061 (W-196): the extended legs carry their own shape floors —
+    // a GIFT_CARD leg names its card; a LOYALTY leg names its account + a
+    // positive whole-point count (the D-05 letter).
     if (input.tenders.length === 0) {
       throw new PosTenderInvalidError("at least one tender line is required");
     }
@@ -67,6 +95,22 @@ export class PosSaleService {
     for (const tender of input.tenders) {
       if (!/^\d+(\.\d{1,4})?$/.test(tender.amount) || Number(tender.amount) <= 0) {
         throw new PosTenderInvalidError(`tender amount ${tender.amount} is not a positive money value`);
+      }
+      if (tender.method === "GIFT_CARD" && (tender.giftCardId === undefined || tender.giftCardId === null)) {
+        throw new PosTenderInvalidError("a GIFT_CARD tender leg must name its giftCardId");
+      }
+      if (tender.method === "LOYALTY") {
+        if (tender.loyaltyAccountId === undefined || tender.loyaltyAccountId === null) {
+          throw new PosTenderInvalidError("a LOYALTY tender leg must name its loyaltyAccountId");
+        }
+        if (
+          !Number.isInteger(tender.points) ||
+          tender.points === undefined ||
+          tender.points === null ||
+          tender.points <= 0
+        ) {
+          throw new PosTenderInvalidError("a LOYALTY tender leg must carry a positive whole-point count");
+        }
       }
       tenderTotal += Number(tender.amount);
     }
@@ -170,6 +214,14 @@ export class PosSaleService {
     // posting path's G-02 split (Decimal math; a mismatch refuses the post
     // and the whole UoW rolls back — zero ledger residue).
 
+    // PHASE-061 (W-196 — T-04): THE CHECKOUT REDEMPTION HOOKS — all INSIDE
+    // the sale's ambient UoW (a failure rolls the sale back with it; the
+    // receipt and the registers can never diverge). The pos-channel
+    // bridge constructs the pos engines inline (the shift-capture
+    // precedent — sales never imports the pos module: pos → sales already
+    // stands, the cycle stays banned).
+    await this.runCheckoutHooks(posted.id, invoiceDate, customerId, input);
+
     // Table-service settlement: stamp the check PAID + free the table —
     // same transaction as the posting (the UoW is ambient; a failure here
     // rolls the sale back with it, so a paid table without a posted
@@ -235,7 +287,13 @@ export class PosSaleService {
    * §11 second dedupe layer).
    */
   async submitOffline(
-    input: Parameters<PosSaleService["submit"]>[0] & { idempotencyKey: string },
+    input: Parameters<PosSaleService["submit"]>[0] & {
+      idempotencyKey: string;
+      /** PHASE-061 (W-196): the offline floors — the over-spend
+       * AUTO-REVERSES server-side (never a refusal: the receipt stands,
+       * INV-044). */
+      offlineRedemptionPolicy?: boolean;
+    },
   ) {
     if (typeof input.offlineReceiptNo === "string" && input.offlineReceiptNo.length > 0) {
       const existing = await store.findPosInvoiceByOfflineNo(
@@ -246,7 +304,7 @@ export class PosSaleService {
         return { invoice: existing, replay: true as const };
       }
     }
-    const result = await this.submit(input);
+    const result = await this.submit({ ...input, offlineRedemptionPolicy: true });
     await this.audit.record({
       action: "pos_sale.synced",
       entityType: "sales_invoice",
@@ -331,6 +389,111 @@ export class PosSaleService {
   }
 
   // -- helpers -----------------------------------------------------------------
+
+  /**
+   * PHASE-061 (W-196 — T-04): the checkout's gift-card + loyalty hooks —
+   * THE EARN + the two redemption legs, all inside the sale's ambient UoW.
+   * The pos engines construct inline (the shift-capture precedent):
+   * sales never imports the pos module (pos → sales already stands — the
+   * cycle stays banned); the bridge rides the modules' exported stores +
+   * constructors, the delivered §21 seam's own shape.
+   */
+  private async runCheckoutHooks(
+    invoiceId: string,
+    invoiceDate: string,
+    customerId: string,
+    input: Parameters<PosSaleService["submit"]>[0],
+  ): Promise<void> {
+    const offline = input.offlineRedemptionPolicy === true;
+    const {
+      LoyaltyService,
+    } = await import("../../../pos/application/loyalty-service");
+    const { GiftCardService } = await import("../../../pos/application/gift-card-service");
+    const loyaltyStore = await import("../../../pos/infrastructure/loyalty.store");
+    const { InboxService } = await import("../../../notifications/application/inbox-service");
+    const PartnerSubledgerService = (await import("../../../partners/application/subledger-service"))
+      .PartnerSubledgerService;
+    const PostingService = (await import("../../../accounting/application/posting-service"))
+      .PostingService;
+    const posting = new PostingService(this.audit, new PartnerSubledgerService());
+    const loyalty = new LoyaltyService(this.audit, posting, new InboxService());
+    const giftCards = new GiftCardService(this.audit, posting);
+
+    // 1. THE GIFT_CARD legs — INV-044's own site: the online bound refuses
+    //    the whole sale typed; the offline floors post + AUTO-REVERSE.
+    let tenderIndex = -1;
+    for (const tender of input.tenders) {
+      tenderIndex += 1;
+      if (tender.method !== "GIFT_CARD") continue;
+      const outcome = await giftCards.redeemAtCheckout({
+        cardId: tender.giftCardId!,
+        amount: tender.amount,
+        invoiceId,
+        invoiceDate,
+        partnerId: customerId,
+        offline,
+        actorId: input.actorId,
+      });
+      if (outcome.overspend !== null) {
+        // The receipt's own evidence: the flipped-out leg.
+        await store.stampPosTenderReversal({
+          invoiceId,
+          tenderIndex,
+          reversedAmount: outcome.overspend.reversedAmount,
+        });
+      }
+    }
+
+    // 2. THE LOYALTY legs — the points redemption rides the same UoW; the
+    //    GL release rides the sale's settlement journal (the G-02 split
+    //    debits LOYALTY_POINTS_LIABILITY) — the ledgerRowOnly variant,
+    //    zero double-count by construction.
+    for (const tender of input.tenders) {
+      if (tender.method !== "LOYALTY") continue;
+      await loyalty.redeemLedgerRowOnly({
+        accountId: tender.loyaltyAccountId!,
+        points: tender.points!,
+        sourceId: invoiceId,
+        saleDate: invoiceDate,
+        actorId: input.actorId,
+      });
+    }
+
+    // 3. THE EARN hook (the W-194 letter: the earn rides the sale) — every
+    //    ACTIVE enrollment of the named customer on ACTIVE programs earns
+    //    by its own rule (the per-program decomposition, the W-194 S1's
+    //    own proven shape). The walk-in customer has no enrollments — the
+    //    honest no-op, never a silent error. Each earn posts its OWN
+    //    journal pair (the expense/liability shape is not a tender — the
+    //    settlement journal never carries it).
+    const enrollments = await loyaltyStore.listActiveEnrollmentsForPartner(customerId);
+    for (const enrollment of enrollments) {
+      const lineQtys = input.lines.map((line) => line.qty);
+      const totalNet = await this.saleTotalNet(invoiceId);
+      // allowZeroDerivation: a small sale earns NOTHING — the honest no-op,
+      // never a refusal (the W-196 catch: the first run's 5.00 drain sale
+      // refused at the engine's own 0-point floor — a counter sale must
+      // never fail because the earn rule derives nothing).
+      await loyalty.earnForSale({
+        programId: enrollment.programId,
+        partnerId: customerId,
+        sourceType: "POS_SALE",
+        sourceId: invoiceId,
+        saleDate: invoiceDate,
+        totalNet,
+        lineQtys,
+        actorId: input.actorId,
+        allowZeroDerivation: true,
+      });
+    }
+  }
+
+  /** The posted invoice's total_net (the earn rule's qualifying amount —
+   * the document's own number, never recomputed). */
+  private async saleTotalNet(invoiceId: string): Promise<string> {
+    const invoice = await store.findSalesInvoiceById(invoiceId);
+    return invoice?.totalNet ?? "0";
+  }
 
   private async requireActiveTerminal(terminalId: string) {
     const terminal = await posStore.findTerminalById(terminalId);

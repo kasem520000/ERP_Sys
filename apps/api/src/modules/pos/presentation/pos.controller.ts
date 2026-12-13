@@ -66,9 +66,16 @@ const saleSchema = z.object({
   tenders: z
     .array(
       z.object({
-        method: z.enum(["CASH", "CARD"]),
+        // PHASE-061 (W-196 — T-04, dated 2026-12-13): the tender union
+        // widens +GIFT_CARD +LOYALTY (D-05's additive law — the THREE pin
+        // sites together: this schema + the sales store's PosTender + the
+        // contracts' posSaleCommandSchema).
+        method: z.enum(["CASH", "CARD", "GIFT_CARD", "LOYALTY"]),
         amount: MONEY,
         reference: z.string().max(80).nullable().optional(),
+        giftCardId: UUID.nullable().optional(),
+        loyaltyAccountId: UUID.nullable().optional(),
+        points: z.coerce.number().int().positive().nullable().optional(),
       }),
     )
     .min(1)

@@ -865,9 +865,19 @@ export interface SalesInvoiceRow {
 
 /** PHASE-016: a POS tender split line (jsonb on sales_invoices). */
 export interface PosTender {
-  method: "CASH" | "CARD";
+  method: "CASH" | "CARD" | "GIFT_CARD" | "LOYALTY";
   amount: string;
   reference?: string | null;
+  /** GIFT_CARD-only: the card this leg redeems (the 0213 register). */
+  giftCardId?: string | null;
+  /** LOYALTY-only: the account + the points this leg redeems (the 0212
+   * ledger; the amount is the currency value at the program's rate). */
+  loyaltyAccountId?: string | null;
+  points?: number | null;
+  /** PHASE-061 (W-196): the offline over-spend AUTO-REVERSAL stamp — the
+   * leg the REVERSAL flipped back out (INV-044's own evidence). */
+  reversed?: boolean;
+  reversedAmount?: string | null;
 }
 
 const INVOICE_COLUMNS = sql`id, branch_id AS "branchId", customer_id AS "customerId",
@@ -1160,6 +1170,38 @@ export async function updateSalesInvoiceStatus(input: {
       cancelled_by = CASE WHEN ${input.status} = 'CANCELLED' THEN ${input.actorId} ELSE cancelled_by END,
       version = version + 1, updated_at = now()
     WHERE id = ${input.id}
+  `);
+}
+
+/**
+ * PHASE-061 (W-196 — T-04): the offline over-spend AUTO-REVERSAL's tender
+ * stamp (INV-044's own evidence): the gift-card leg the REVERSAL flipped
+ * back OUT is marked `reversed: true` + `reversedAmount` on the invoice's
+ * own tenders jsonb — the receipt's permanent record (the sales module
+ * owns its table; the pos module never writes here directly — the
+ * pos-channel bridge passes the call).
+ */
+export async function stampPosTenderReversal(input: {
+  invoiceId: string;
+  tenderIndex: number;
+  reversedAmount: string;
+}): Promise<void> {
+  const rows = await tenantTx().execute(sql`
+    SELECT tenders FROM sales_invoices WHERE id = ${input.invoiceId} LIMIT 1
+  `);
+  const tenders = (rows.rows as unknown as { tenders: PosTender[] | null }[])[0]?.tenders ?? [];
+  if (input.tenderIndex < 0 || input.tenderIndex >= tenders.length) {
+    return; // the honest no-op — a stamp on a missing leg never throws
+  }
+  tenders[input.tenderIndex] = {
+    ...tenders[input.tenderIndex]!,
+    reversed: true,
+    reversedAmount: input.reversedAmount,
+  };
+  await tenantTx().execute(sql`
+    UPDATE sales_invoices SET tenders = ${JSON.stringify(tenders)}::jsonb,
+      version = version + 1, updated_at = now()
+    WHERE id = ${input.invoiceId}
   `);
 }
 

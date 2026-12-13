@@ -1,0 +1,6 @@
+   Start at  01:32:24
+   Duration  55.35s (transform 4.84s, setup 0ms, collect 30.66s, tests 5.53s, environment 16ms, prepare 6.11s)
+
+(pinned from the run's tail above)
+ Test Files  117 passed (117)
+      Tests  1471 passed (1471)

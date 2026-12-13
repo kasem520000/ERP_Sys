@@ -89,13 +89,20 @@ let firstEarnRowId = ""; // the T8 first lot's own row id (the trace probe)
 const audit = new AuditService(new DrizzleAuditStore());
 const posting = new PostingService(audit, new PartnerSubledgerService());
 
-/** The LOYALTY_POINTS_LIABILITY GL balance (the G-77 shadow's ledger side). */
-async function liabilityBalance(): Promise<string> {
+/** The LOYALTY_POINTS_LIABILITY net journal effect over ONE account's own
+ * loyalty rows (the G-77 shadow's PER-ACCOUNT side — isolated from the
+ * shared tenant's other loyalty programs by the source_id chain; the
+ * W-196 checkout's concurrent writers can never move this probe).
+ * PHASE-061 (W-196, dated 2026-12-13): the tenant-wide absolute probe
+ * re-bound per account — the shared-corpus isolation law. */
+async function liabilityBalance(accountId: string): Promise<string> {
   const result = await suClient.query<{ balance: string }>(
     `SELECT COALESCE(SUM(CASE WHEN l.direction = 'CREDIT' THEN l.base_amount ELSE -l.base_amount END), 0)::text AS balance
      FROM journal_lines l
-     WHERE l.tenant_id = $1 AND l.account_id = $2`,
-    [TENANT_S, loyaltyLiabilityAccountId],
+     JOIN journal_entries e ON e.id = l.journal_entry_id
+     JOIN loyalty_transactions t ON t.id = e.source_id
+     WHERE l.tenant_id = $1 AND l.account_id = $2 AND t.account_id = $3`,
+    [TENANT_S, loyaltyLiabilityAccountId, accountId],
   );
   return result.rows[0]!.balance;
 }
@@ -297,7 +304,7 @@ describe("PHASE-061 W-195 the loyalty sweep + tiers (T-03)", () => {
     expect(read.fold).toEqual({ earned: 50, redeemed: 5, expired: 15, adjusted: 0, outstanding: 30 });
 
     // THE GL SHADOW TIE: 0.2000 − 0.0500 + 0.3000 − 0.1500 = 0.3000 = 30 × 0.01 EXACTLY.
-    expect(await liabilityBalance()).toBe("0.3000");
+    expect(await liabilityBalance(sweepAccountId)).toBe("0.3000");
 
     // THE SEAL: the batch's own audit row.
     const seal = await suClient.query<{ n: number }>(
@@ -323,7 +330,7 @@ describe("PHASE-061 W-195 the loyalty sweep + tiers (T-03)", () => {
        WHERE tenant_id = $1 AND account_id = $2 AND kind = 'EXPIRE'`,
       [TENANT_S, sweepAccountId],
     );
-    const glBefore = await liabilityBalance();
+    const glBefore = await liabilityBalance(sweepAccountId);
 
     // The re-run ONE DAY LATER: the walk re-derives the settled lot at
     // remaining 0 — nothing posts, nothing moves.
@@ -337,7 +344,7 @@ describe("PHASE-061 W-195 the loyalty sweep + tiers (T-03)", () => {
       [TENANT_S, sweepAccountId],
     );
     expect(after.rows[0]!.n).toBe(before.rows[0]!.n);
-    expect(await liabilityBalance()).toBe(glBefore); // the shadow untouched
+    expect(await liabilityBalance(sweepAccountId)).toBe(glBefore); // the shadow untouched
 
     // The sweep past the SECOND lot's expiry (02-24): it burns whole (never
     // redeemed) — the 30-point EXPIRE at its own pro-rata 0.3000.
@@ -361,7 +368,7 @@ describe("PHASE-061 W-195 the loyalty sweep + tiers (T-03)", () => {
     expect(read.fold).toEqual({ earned: 50, redeemed: 5, expired: 45, adjusted: 0, outstanding: 0 });
 
     // THE GL SHADOW AT ZERO: 0.3000 − 0.3000 = 0.0000 — nothing stranded.
-    expect(await liabilityBalance()).toBe("0.0000");
+    expect(await liabilityBalance(sweepAccountId)).toBe("0.0000");
   });
 
   it("T10: THE FIFO ALGEBRA — the redemption consumes the soonest-dying lot first; the sweep burns ONLY the true remainder", async () => {
@@ -371,7 +378,7 @@ describe("PHASE-061 W-195 the loyalty sweep + tiers (T-03)", () => {
         programId: sweepProgramId,
         partnerId: fifoPartnerId,
         sourceType: "POS_SALE",
-        sourceId: "61000679-0000-4700-8670-0000000000c1",
+        sourceId: "61000679-0000-4700-8670-0000000000d9",
         saleDate: "2026-03-01",
         totalNet: "200.0000",
         lineQtys: ["1"],
@@ -387,7 +394,7 @@ describe("PHASE-061 W-195 the loyalty sweep + tiers (T-03)", () => {
         programId: sweepProgramId,
         partnerId: fifoPartnerId,
         sourceType: "POS_SALE",
-        sourceId: "61000679-0000-4700-8670-0000000000c2",
+        sourceId: "61000679-0000-4700-8670-0000000000da",
         saleDate: "2026-01-01",
         totalNet: "100.0000",
         lineQtys: ["1"],
@@ -405,7 +412,7 @@ describe("PHASE-061 W-195 the loyalty sweep + tiers (T-03)", () => {
         accountId: fifoAccountId,
         points: 15,
         sourceType: "POS_SALE",
-        sourceId: "61000679-0000-4700-8670-0000000000c3",
+        sourceId: "61000679-0000-4700-8670-0000000000db",
         saleDate: "2026-04-01",
         actorId: S_ACTOR,
       }),

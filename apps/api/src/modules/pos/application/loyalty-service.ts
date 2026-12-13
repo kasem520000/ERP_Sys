@@ -331,6 +331,12 @@ export class LoyaltyService {
     totalNet: string;
     lineQtys: readonly string[];
     actorId: string | null;
+    /** PHASE-061 (W-196): the checkout passes true — a small sale that
+     * derives ZERO points is the honest NO-OP (nothing earned, no ledger
+     * row, the sale stands), never a typed refusal; the seed path keeps
+     * the refusal (a document that earns nothing by an authoring error
+     * must be caught, the W-194 letter). */
+    allowZeroDerivation?: boolean;
   }): Promise<{ ledger: LoyaltyLedgerRow; journalEntryId: string } | null> {
     const program = await store.findProgramById(input.programId);
     if (program === undefined || !program.isActive) return null;
@@ -356,6 +362,9 @@ export class LoyaltyService {
       points = total.toDecimalPlaces(0, Decimal.ROUND_HALF_UP).toNumber();
     }
     if (points <= 0) {
+      if (input.allowZeroDerivation === true) {
+        return null; // the checkout's honest no-op — a sale too small to earn
+      }
       throw new LoyaltyEarnInvalidError("the earn rule derives 0 points for this document");
     }
 
@@ -453,6 +462,76 @@ export class LoyaltyService {
       actorId: input.actorId,
     });
     return { ledger, journalEntryId: result.journalEntryId };
+  }
+
+  /**
+   * THE CHECKOUT REDEMPTION VARIANT (W-196 — the pos-channel tender leg):
+   * the ledger row ONLY — the GL liability release rides the sale's OWN
+   * settlement journal (the G-02 split debits LOYALTY_POINTS_LIABILITY for
+   * the LOYALTY tender leg), so posting the standalone redemption pair
+   * here would DOUBLE-COUNT the liability release. The W-194 `redeem`
+   * (with its own balanced pair) stays the non-checkout engine's own act;
+   * this variant exists for the sale UoW — zero double-count by
+   * construction. The same floors apply: the lock, the typed bound, the
+   * balance_after stamp, the 0212 REDEEM shape (POS_SALE + the invoice).
+   */
+  async redeemLedgerRowOnly(input: {
+    accountId: string;
+    points: number;
+    sourceId: string;
+    saleDate: string;
+    actorId: string | null;
+  }): Promise<LoyaltyLedgerRow> {
+    if (!Number.isInteger(input.points) || input.points <= 0) {
+      throw new LoyaltyEarnInvalidError("redeem points must be a positive integer");
+    }
+    const account = await store.findAccountById(input.accountId);
+    if (account === undefined) throw new LoyaltyAccountNotFoundError(input.accountId);
+    if (account.status !== "ACTIVE") throw new LoyaltyAccountSuspendedError(account.id);
+    const program = await this.findProgram(account.programId);
+    const tail = await store.lockAccountLedgerTail(account.id);
+    const current = tail?.lastBalance ?? (await store.accountFold(account.id)).outstanding;
+    if (current < input.points) {
+      throw new LoyaltyRedeemInsufficientError(current, input.points);
+    }
+    const balanceAfter = current - input.points;
+    const valuation = new Decimal(input.points)
+      .mul(new Decimal(program.valuationRate))
+      .toDecimalPlaces(4, Decimal.ROUND_HALF_UP)
+      .toFixed(4);
+    const ledger = await store.insertLedgerRow({
+      accountId: account.id,
+      programId: program.id,
+      partnerId: account.partnerId,
+      kind: "REDEEM",
+      points: input.points,
+      balanceAfter,
+      sourceType: "POS_SALE",
+      sourceId: input.sourceId,
+      valuation,
+      earnedOn: null,
+      expiresOn: null,
+      sweepBatchId: null,
+      note: null,
+      createdBy: input.actorId,
+    });
+    await this.audit.record({
+      action: "pos.loyalty_redeemed",
+      entityType: "loyalty_transaction",
+      entityId: ledger.id,
+      actorId: input.actorId ?? undefined,
+      after: {
+        programId: program.id,
+        accountId: account.id,
+        points: input.points,
+        balanceAfter,
+        valuation,
+        sourceType: "POS_SALE",
+        sourceId: input.sourceId,
+        journalEntryId: null, // the settlement journal carries the GL leg
+      },
+    });
+    return ledger;
   }
 
   /**

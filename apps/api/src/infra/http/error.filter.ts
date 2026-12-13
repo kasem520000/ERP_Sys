@@ -809,6 +809,19 @@ import {
   LoyaltyProgramNotFoundError,
   LoyaltyRedeemInsufficientError,
 } from "../../modules/pos/domain/loyalty-errors";
+// PHASE-061 (W-196 — T-04): the gift-card core's typed family — the 404
+// register (the A7 card probe), the 409 ladder (the duplicate code, the
+// non-ACTIVE status, the void floor), and the 422 floors (the shape +
+// INV-044's online bound) — registered in the SAME wave as the writers
+// (the W-186 law).
+import {
+  GiftCardCodeExistsError,
+  GiftCardInsufficientBalanceError,
+  GiftCardInvalidError,
+  GiftCardNotFoundError,
+  GiftCardNotActiveError,
+  GiftCardVoidFloorError,
+} from "../../modules/pos/domain/gift-card-errors";
 // PHASE-056 (W-100 — T-05, D-09): the payment-link lifecycle's typed
 // family — the not-founds (404; A7 parity: an unknown token, a malformed
 // token, and a foreign tenant's token render identically, never an
@@ -2579,7 +2592,8 @@ function domainStatus(error: DomainError): number {
     error instanceof ForecastSnapshotNotFoundError ||
     error instanceof CreditScoreNotFoundError ||
     error instanceof LoyaltyProgramNotFoundError ||
-    error instanceof LoyaltyAccountNotFoundError
+    error instanceof LoyaltyAccountNotFoundError ||
+    error instanceof GiftCardNotFoundError
   ) {
     return HttpStatus.NOT_FOUND;
   }
@@ -2599,7 +2613,10 @@ function domainStatus(error: DomainError): number {
     error instanceof CampaignMemberError ||
     error instanceof ForecastPeriodAlreadySnapshottedError ||
     error instanceof LoyaltyAccountExistsError ||
-    error instanceof LoyaltyAccountSuspendedError
+    error instanceof LoyaltyAccountSuspendedError ||
+    error instanceof GiftCardCodeExistsError ||
+    error instanceof GiftCardNotActiveError ||
+    error instanceof GiftCardVoidFloorError
   ) {
     return HttpStatus.CONFLICT;
   }
@@ -2622,7 +2639,9 @@ function domainStatus(error: DomainError): number {
     error instanceof CreditScoreInputInvalidError ||
     error instanceof LoyaltyProgramInvalidError ||
     error instanceof LoyaltyEarnInvalidError ||
-    error instanceof LoyaltyRedeemInsufficientError
+    error instanceof LoyaltyRedeemInsufficientError ||
+    error instanceof GiftCardInvalidError ||
+    error instanceof GiftCardInsufficientBalanceError
   ) {
     return HttpStatus.UNPROCESSABLE_ENTITY;
   }

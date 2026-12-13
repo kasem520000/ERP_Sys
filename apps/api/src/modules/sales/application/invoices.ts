@@ -1017,16 +1017,31 @@ export class SalesInvoiceService {
           ? (invoice.tenders as store.PosTender[])
           : null;
       if (tenders !== null) {
+        // PHASE-061 (W-196 — T-04): the G-02 split widens — CASH|CARD +
+        // GIFT_CARD + LOYALTY (D-05): the gift-card leg debits the
+        // purpose-mapped GIFT_CARD_LIABILITY, the loyalty leg the
+        // LOYALTY_POINTS_LIABILITY (the CARD_RECEIVABLE fail-closed
+        // precedent); the tender-sum equality covers ALL FOUR methods.
         let cashTotal = new Decimal(0);
         let cardTotal = new Decimal(0);
+        let giftCardTotal = new Decimal(0);
+        let loyaltyTotal = new Decimal(0);
         for (const tender of tenders) {
           if (tender.method === "CASH") {
             cashTotal = cashTotal.plus(new Decimal(tender.amount));
-          } else {
+          } else if (tender.method === "CARD") {
             cardTotal = cardTotal.plus(new Decimal(tender.amount));
+          } else if (tender.method === "GIFT_CARD") {
+            giftCardTotal = giftCardTotal.plus(new Decimal(tender.amount));
+          } else if (tender.method === "LOYALTY") {
+            loyaltyTotal = loyaltyTotal.plus(new Decimal(tender.amount));
+          } else {
+            throw new InvoiceLineInvalidError(
+              `tender method ${String((tender as { method: unknown }).method)} is not a known tender kind — G-02`,
+            );
           }
         }
-        const tenderSum = cashTotal.plus(cardTotal);
+        const tenderSum = cashTotal.plus(cardTotal).plus(giftCardTotal).plus(loyaltyTotal);
         if (tenderSum.toDecimalPlaces(4, Decimal.ROUND_HALF_UP).toFixed(4) !== invoice.totalGross) {
           throw new InvoiceLineInvalidError(
             `tender split (${tenderSum.toFixed(4)}) must equal the invoice total (${invoice.totalGross}) — G-02 balance`,
@@ -1053,6 +1068,30 @@ export class SalesInvoiceService {
             memo: {
               en: `POS card tender ${invoice.invoiceNo ?? id}`,
               ar: `فاتورة نقاط بيع بالبطاقة ${invoice.invoiceNo ?? id}`,
+            },
+          });
+        }
+        if (giftCardTotal.gt(0)) {
+          journalLines.push({
+            purpose: "GIFT_CARD_LIABILITY",
+            direction: "DEBIT",
+            amount: giftCardTotal.toDecimalPlaces(4, Decimal.ROUND_HALF_UP).toFixed(4),
+            projectId: projectStamp,
+            memo: {
+              en: `POS gift-card tender ${invoice.invoiceNo ?? id}`,
+              ar: `فاتورة نقاط بيع ببطاقة هدايا ${invoice.invoiceNo ?? id}`,
+            },
+          });
+        }
+        if (loyaltyTotal.gt(0)) {
+          journalLines.push({
+            purpose: "LOYALTY_POINTS_LIABILITY",
+            direction: "DEBIT",
+            amount: loyaltyTotal.toDecimalPlaces(4, Decimal.ROUND_HALF_UP).toFixed(4),
+            projectId: projectStamp,
+            memo: {
+              en: `POS loyalty tender ${invoice.invoiceNo ?? id}`,
+              ar: `فاتورة نقاط بيع بنقاط ولاء ${invoice.invoiceNo ?? id}`,
             },
           });
         }

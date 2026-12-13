@@ -77,18 +77,27 @@ let loyaltyExpenseAccountId = "";
 let programId = ""; // the PER_AMOUNT program (LYL-W194-A)
 let itemProgramId = ""; // the PER_ITEM program (LYL-W194-I)
 let accountId = ""; // the partner's account on the PER_AMOUNT program
+let itemAccountId = ""; // the partner's account on the PER_ITEM program (the S1 per-account probe)
 let earnLedgerId = "";
 
 const audit = new AuditService(new DrizzleAuditStore());
 const posting = new PostingService(audit, new PartnerSubledgerService());
 
-/** The LOYALTY_POINTS_LIABILITY GL balance (the G-77 shadow's ledger side). */
-async function liabilityBalance(): Promise<string> {
+/** The LOYALTY_POINTS_LIABILITY net journal effect over ONE account's own
+ * loyalty rows (the G-77 shadow's PER-ACCOUNT side — isolated from the
+ * shared tenant's other loyalty programs by the source_id chain).
+ * PHASE-061 (W-196, dated 2026-12-13): the tenant-wide absolute probe
+ * re-bound per account — the shared-corpus isolation law (the W-196
+ * checkout's concurrent writers on the same account can never move this
+ * probe). */
+async function liabilityBalance(accountId: string): Promise<string> {
   const result = await suClient.query<{ balance: string }>(
     `SELECT COALESCE(SUM(CASE WHEN l.direction = 'CREDIT' THEN l.base_amount ELSE -l.base_amount END), 0)::text AS balance
      FROM journal_lines l
-     WHERE l.tenant_id = $1 AND l.account_id = $2`,
-    [TENANT_S, loyaltyLiabilityAccountId],
+     JOIN journal_entries e ON e.id = l.journal_entry_id
+     JOIN loyalty_transactions t ON t.id = e.source_id
+     WHERE l.tenant_id = $1 AND l.account_id = $2 AND t.account_id = $3`,
+    [TENANT_S, loyaltyLiabilityAccountId, accountId],
   );
   return result.rows[0]!.balance;
 }
@@ -213,7 +222,7 @@ describe("PHASE-061 W-194 the loyalty core (T-02 — G-77)", () => {
     const itemAccount = await withTenant(TENANT_S, () =>
       loyalty.enroll({ programId: itemProgramId, partnerId: fixture.customerId, actorId: S_ACTOR, note: null }),
     );
-    void itemAccount; // the PER_ITEM account's ledger joins the T7 reads by program
+    itemAccountId = itemAccount.id; // the S1 per-account GL probe (the W-196 isolation)
     await withTenant(TENANT_S, async () => {
       await expect(
         loyalty.enroll({ programId, partnerId: fixture.customerId, actorId: S_ACTOR, note: null }),
@@ -335,7 +344,7 @@ describe("PHASE-061 W-194 the loyalty core (T-02 — G-77)", () => {
   });
 
   it("T5: THE GL SHADOW TIE (G-77 by construction) — the liability balance = Σ the outstanding valuations EXACTLY", async () => {
-    const balance = await liabilityBalance();
+    const balance = await liabilityBalance(accountId);
     // 0.2000 (the earn CR) − 0.0500 (the redeem DR) = 0.1500 = 15 points × 0.01.
     expect(balance).toBe("0.1500");
   });
@@ -486,6 +495,12 @@ describe("PHASE-061 W-194 the loyalty core (T-02 — G-77)", () => {
     // points × 0.02 = 0.5000, unredeemed — the purpose account is the
     // tenant's single liability register across programs): 0.8300 total,
     // the per-program decomposition EXACTLY tied.
-    expect(await liabilityBalance()).toBe("0.8300");
+    // PHASE-061 (W-196, dated 2026-12-13): the per-account probes (the
+    // shared-corpus isolation law — the tenant-wide absolute re-bound):
+    // program A's own shadow 0.3300 = 33 points × 0.01 EXACTLY, and
+    // program I's own shadow 0.5000 = 25 points × 0.02 EXACTLY — the
+    // per-program decomposition, each through its OWN account's chain.
+    expect(await liabilityBalance(accountId)).toBe("0.3300");
+    expect(await liabilityBalance(itemAccountId)).toBe("0.5000");
   });
 });

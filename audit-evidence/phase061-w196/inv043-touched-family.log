@@ -1,0 +1,16 @@
+ ✓ src/__db__/identity-flows.db.spec.ts (21 tests) 5311ms
+   ✓ route × role permission checklist (acceptance 5) > every protected route: owner template grants it, viewer template does not (identity/audit plane)  380ms
+ ✓ src/__db__/sales/golden.spec.ts (10 tests) 1177ms
+ ✓ src/__db__/treasury/golden.spec.ts (14 tests) 602ms
+ ✓ src/__db__/purchasing/golden.spec.ts (10 tests) 531ms
+ ✓ src/__db__/pos/loyalty-core.db.spec.ts (8 tests) 117ms
+{"level":60,"time":1797125533045,"service":"erp-api","module":"posting-service","metric":"erp_posting_invariant_failures_total","code":"ENTRY_NOT_BALANCED","spec":{"docType":"journal_entry","docId":"01a26d07-6d70-7001-9ee8-7b8fff5772ab","operation":"post"},"msg":"POSTING INVARIANT FAILURE: the engine rejected an unbalanced entry (INV-001/002, RISK-009 — zero tolerance, auto-SEV-1) — investigate immediately"}
+ ✓ src/__db__/accounting/golden/golden.spec.ts (8 tests) 458ms
+ ✓ src/__db__/pos/gift-cards.db.spec.ts (6 tests) 328ms
+ ✓ src/__db__/inventory/golden.spec.ts (9 tests) 373ms
+ ✓ src/__db__/pos/loyalty-sweep-tiers.db.spec.ts (6 tests) 196ms
+ ✓ src/__db__/pos/golden.spec.ts (5 tests) 253ms
+ ✓ src/__db__/reporting/golden.spec.ts (6 tests) 223ms
+ ✓ src/__db__/sales/composites-golden.spec.ts (4 tests) 170ms
+ Test Files  12 passed (12)
+      Tests  107 passed (107)
