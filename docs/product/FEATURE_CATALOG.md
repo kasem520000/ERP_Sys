@@ -883,3 +883,22 @@ registers; the portal itself is the ONLINE-ONLY plane by construction).
 |-----|---------|-------|------------------|
 | `crm.depth` | The Sales & CRM depth family — the opportunity pipeline with the configurable per-tenant stages (the audited board moves; INV-043's weighted-value consistency across every surface), the campaigns with the member attribution and the ROI computation, the sales targets with the vs-actual drill-through, the territories with the partner/rep assignment windows, the forecasting snapshots, the volume rebates with the periodic accruals (G-75) and the credit-note settlements, the governed channel registry, the contract price agreements with the resolution precedence, the formula pricing with preview parity, the drop-ship chain (G-76), and the partner credit scoring (`/crm/opportunities`, `/crm/campaigns`, `/sales/targets`, `/sales/territories`, `/pricing/*`) | 060 | business + enterprise |
 | `sales.customer_portal` | The customer portal — the contact-scoped logins on the hashed-token plane (the P-05/038 scoped-token precedent: never a staff session, never identity-inheritance), the statement/invoice/payment-link views (the 056 payment links rendered when present), and the rate-limited dispute submission routed to the support/case pipeline (`/portal`) | 060 | business + enterprise |
+
+### PHASE-061 pack (W-193 — POS & Retail Depth; migration 0215 §2)
+
+The ONE flag — seeded at migration 0215 §2 (the data-only grants block, the 0206
+pattern verbatim) with **starter at the declared neutral zero and NO
+industry-template manifest enablements at the seed wave** (the standing pattern:
+the template-composable letter recorded). **[PHASE-061 W-203 — dated
+2026-12-13: the 0219 retail-template manifest enablement composes the retail
+template over the flag by default while STARTER keeps the declared neutral zero
+— the F1 law: the plan grants, never the manifest, decide the entitlement
+(a starter retail tenant records the missing key in its degraded chain, the
+standing degraded-entitlement shape).]** The closed catalog's dependency edges
+(`feature-catalog.ts`, the same-increment law): `pos.retail_suite` →
+[pos.sales, partners.directory] (the family rides the POS sale engine + the
+partners directory — the loyalty accounts hang off partners).
+
+| key | Feature | Phase | Entitlement gate |
+|-----|---------|-------|------------------|
+| `pos.retail_suite` | The POS & Retail depth family — the loyalty programs with the tier ladder and the expiry sweeps (the `/pos/loyalty` console), the gift cards with the liability register (the `/pos/gift-cards` console), the hardware profiles + the e-receipt defaults + the api-token admin + the scale rules (the `/pos/hardware` panel's tabs), the e-receipt dispatch, the external POS API (the token-credentialed order push), and the offline redemption ceiling (the settings row) | 061 | business + enterprise |

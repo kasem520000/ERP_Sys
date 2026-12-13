@@ -1,0 +1,12 @@
+
+ RUN  v3.2.7 /home/z/my-project/ERP_Sys_work/packages/contracts
+
+ ✓ src/__tests__/industry-manifests.test.ts (45 tests) 80ms
+ ✓ src/__tests__/navigation-registry.test.ts (8 tests) 8ms
+ ✓ src/__tests__/contracts.test.ts (11 tests) 6ms
+
+ Test Files  3 passed (3)
+      Tests  64 passed (64)
+   Start at  11:04:52
+   Duration  1.18s (transform 280ms, setup 0ms, collect 518ms, tests 94ms, environment 1ms, prepare 183ms)
+

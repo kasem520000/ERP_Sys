@@ -1,6 +1,6 @@
 # Navigation Model
 
-> **Status:** STABLE · **Owner:** Design System Architecture · **Updated:** 2026-11-11 (PHASE-035 / PHASE-036 / PHASE-038 / PHASE-039) · 2026-11-12 (PHASE-042 — the manufacturing execution group, §1.8) · 2026-11-13 (PHASE-043 — the planning surfaces, §1.10) · 2026-12-09 (PHASE-058 W-148 — the governance group + the settings federation trio, §1.17) · 2026-12-12 (PHASE-060 W-189 — the CRM + pricing groups + the nine sales-depth rows + the customer portal's own shell, §1.18)
+> **Status:** STABLE · **Owner:** Design System Architecture · **Updated:** 2026-12-14 (PHASE-061 W-205 — §1.19 the pos registry additions, NAV_ITEMS 188→191 · NAV_GROUPS 16→17) · 2026-11-11 (PHASE-035 / PHASE-036 / PHASE-038 / PHASE-039) · 2026-11-12 (PHASE-042 — the manufacturing execution group, §1.8) · 2026-11-13 (PHASE-043 — the planning surfaces, §1.10) · 2026-12-09 (PHASE-058 W-148 — the governance group + the settings federation trio, §1.17) · 2026-12-12 (PHASE-060 W-189 — the CRM + pricing groups + the nine sales-depth rows + the customer portal's own shell, §1.18)
 
 How users move through the platform: the information architecture, the entitlement-driven
 navigation registry, the command menu as universal navigation, back/deep-link behavior,
@@ -19,19 +19,20 @@ Arabic is canonical; English is full parity.
 | 1 | الرئيسية / Home | home | Dashboard, approvals queue (if approver), reconciliation center | reporting, accounting |
 | 2 | المبيعات / Sales | receipt | Quotations, sales orders, deliveries, invoices, credit notes, receipts, AR aging, statements, installment plans (خطة الأقساط) | sales |
 | 3 | إدارة العملاء / CRM | user-plus | Opportunity pipeline (لوحة فرص البيع), campaigns (الحملات التسويقية) | crm |
-| 4 | المشتريات / Purchasing | truck | Purchase requests/orders, GRN, supplier invoices, debit notes, payments, AP aging | purchasing |
-| 5 | المخزون / Inventory | boxes | Items & barcodes, stock on hand, movements, transfers, counts, batches/expiry, warehouses | inventory, items |
-| 6 | الإنتاج والتصنيع / Manufacturing | layers | Work centers, routings, shop-floor terminal (طرفية أرضية المصنع), downtime log, standard costs | manufacturing |
-| 7 | المحاسبة / Accounting | ledger | Chart of accounts, journal entries, fiscal calendar & periods, trial balance & statements, period close, fixed assets (الأصول الثابتة), budgets (الموازنات) | accounting |
-| 8 | الخزينة / Treasury | banknote | Cash/bank accounts, receipts/disbursements, expenses, petty cash, transfers, cashier shifts, bank reconciliation, cheques & notes (الشيكات والأوراق التجارية), maturity calendar (تقويم الاستحقاق), payment links (روابط الدفع), payment events (سجل أحداث الدفع) | treasury |
-| 9 | الضرائب والامتثال / Tax & compliance | landmark | Tax provisions (الاحتياطي الضريبي), tax declarations (الإقرارات الضريبية), equity & EPS (رأس المال وربح السهم), withholding tax (ضريبة الاستقطاع), excise (الضريبة الانتقائية), stamp duty (رسوم الدمغة), tax calendar (التقويم الضريبي), audit file (ملف التدقيق), ZATCA Phase-2 (فوترة ZATCA — المرحلة الثانية), Egypt ETA | tax |
-| 10 | التقارير / Reports | bar-chart | Saved reports, all catalog reports, VAT returns, exports, consolidated statements (القوائم الموحدة) | reporting |
-| 11 | التحليلات وذكاء الأعمال / BI & Analytics | pie-chart | Report builder (منشئ التقارير), dashboards & KPI tiles (لوحات المعلومات), comparison surface (سطح المقارنة), schedules & delivery (الجدولة والتسليم), report alerts (تنبيهات التقارير) | analytics |
-| 12 | الحوكمة والامتثال / Governance & compliance | gavel | Internal audit (التدقيق الداخلي), risk register (سجل المخاطر), fraud engine (محرك الاحتيال), separation of duties (مصفوفة تضارب الصلاحيات), e-signatures (التوقيعات الإلكترونية), signing authority (مصفوفة صلاحيات التوقيع), board resolutions (قرارات مجلس الإدارة), contract obligations (التزامات العقود), data subject requests (طلبات أصحاب البيانات), consent register (سجل الموافقات), retention policies (سياسات الاحتفاظ) | governance |
-| 13 | الجهات / Partners | users | Customers, suppliers, credit terms, statements, balances, the credit-scoring console (وحدة تسجيل المخاطر الائتمانية) | partners |
-| 14 | الإعدادات / Settings | settings | Branches/warehouses, users & roles, tax codes, numbering, branding, subscription, industry template, API keys (مفاتيح الـ API), webhooks (الويب هوكس), store channels (قنوات المتاجر), carriers (شركات الشحن), SSO (الدخول الموحد SAML/OIDC), SCIM tokens (رموز SCIM), LDAP bridge (جسر LDAP) | tenancy, identity, tax, api, integrations |
-| 15 | الموظفون والرواتب / HR & Payroll | users-round | Employees, salary structures, payroll runs, loans, attendance & exceptions (الحضور والغياب), leaves (الإجازات), shifts & roster (الورديات), self-service (الخدمة الذاتية) | payroll, hr |
-| 16 | التسعير / Pricing | scale | Price agreements (اتفاقيات الأسعار), sales channels (قنوات البيع), formula rules (قواعد الصيغ) | sales, pricing |
+| 4 | نقاط البيع / POS & Retail | store | Loyalty programs, gift cards, the hardware settings panel (profiles + test actions + e-receipt defaults + API tokens + scale rules); the cashier counter/floor/reconciliation/terminals screens ride the retail template's L9 groups — never core rows (audit §21) | pos |
+| 5 | المشتريات / Purchasing | truck | Purchase requests/orders, GRN, supplier invoices, debit notes, payments, AP aging | purchasing |
+| 6 | المخزون / Inventory | boxes | Items & barcodes, stock on hand, movements, transfers, counts, batches/expiry, warehouses | inventory, items |
+| 7 | الإنتاج والتصنيع / Manufacturing | layers | Work centers, routings, shop-floor terminal (طرفية أرضية المصنع), downtime log, standard costs | manufacturing |
+| 8 | المحاسبة / Accounting | ledger | Chart of accounts, journal entries, fiscal calendar & periods, trial balance & statements, period close, fixed assets (الأصول الثابتة), budgets (الموازنات) | accounting |
+| 9 | الخزينة / Treasury | banknote | Cash/bank accounts, receipts/disbursements, expenses, petty cash, transfers, cashier shifts, bank reconciliation, cheques & notes (الشيكات والأوراق التجارية), maturity calendar (تقويم الاستحقاق), payment links (روابط الدفع), payment events (سجل أحداث الدفع) | treasury |
+| 10 | الضرائب والامتثال / Tax & compliance | landmark | Tax provisions (الاحتياطي الضريبي), tax declarations (الإقرارات الضريبية), equity & EPS (رأس المال وربح السهم), withholding tax (ضريبة الاستقطاع), excise (الضريبة الانتقائية), stamp duty (رسوم الدمغة), tax calendar (التقويم الضريبي), audit file (ملف التدقيق), ZATCA Phase-2 (فوترة ZATCA — المرحلة الثانية), Egypt ETA | tax |
+| 11 | التقارير / Reports | bar-chart | Saved reports, all catalog reports, VAT returns, exports, consolidated statements (القوائم الموحدة) | reporting |
+| 12 | التحليلات وذكاء الأعمال / BI & Analytics | pie-chart | Report builder (منشئ التقارير), dashboards & KPI tiles (لوحات المعلومات), comparison surface (سطح المقارنة), schedules & delivery (الجدولة والتسليم), report alerts (تنبيهات التقارير) | analytics |
+| 13 | الحوكمة والامتثال / Governance & compliance | gavel | Internal audit (التدقيق الداخلي), risk register (سجل المخاطر), fraud engine (محرك الاحتيال), separation of duties (مصفوفة تضارب الصلاحيات), e-signatures (التوقيعات الإلكترونية), signing authority (مصفوفة صلاحيات التوقيع), board resolutions (قرارات مجلس الإدارة), contract obligations (التزامات العقود), data subject requests (طلبات أصحاب البيانات), consent register (سجل الموافقات), retention policies (سياسات الاحتفاظ) | governance |
+| 14 | الجهات / Partners | users | Customers, suppliers, credit terms, statements, balances, the credit-scoring console (وحدة تسجيل المخاطر الائتمانية) | partners |
+| 15 | الإعدادات / Settings | settings | Branches/warehouses, users & roles, tax codes, numbering, branding, subscription, industry template, API keys (مفاتيح الـ API), webhooks (الويب هوكس), store channels (قنوات المتاجر), carriers (شركات الشحن), SSO (الدخول الموحد SAML/OIDC), SCIM tokens (رموز SCIM), LDAP bridge (جسر LDAP) | tenancy, identity, tax, api, integrations |
+| 16 | الموظفون والرواتب / HR & Payroll | users-round | Employees, salary structures, payroll runs, loans, attendance & exceptions (الحضور والغياب), leaves (الإجازات), shifts & roster (الورديات), self-service (الخدمة الذاتية) | payroll, hr |
+| 17 | التسعير / Pricing | scale | Price agreements (اتفاقيات الأسعار), sales channels (قنوات البيع), formula rules (قواعد الصيغ) | sales, pricing |
 
 Group visibility = entitlement AND at least one child visible (never an empty group).
 Industry templates (PHASE-015) may add template-specific items (e.g., job cards under
@@ -59,6 +60,11 @@ audit §21's untouched list); and التسعير / Pricing at position 16 — th
 because pricing depth (agreements · channels · formula rules) reads what items and
 partners define and feeds what sales prices (the binding NAV_GROUPS order in
 `packages/contracts/src/navigation.ts`; the groups between renumber accordingly; §1.18).
+PHASE-061 (W-203, 2026-12-13) inserted the نقاط البيع / POS & Retail group at
+position 4 — after CRM, because the POS consoles read what partners/items define
+and feed what the checkout consumes (the same producer → consumer adjacency;
+the cashier screens stay on the retail template's L9 groups — audit §21's
+untouched list); the groups below it renumber accordingly (§1.19).
 The customer portal at `/{locale}/portal` rides **OUTSIDE this table entirely** — its own
 shell outside the staff AppShell (§1.18), a contact-scoped plane, never a staff session.
 
@@ -146,6 +152,45 @@ session — NEVER a staff session, never identity-inheritance; the `sales.custom
 flag gates the plane while NO NAV_ITEMS row ever carries it (R4 of the W-188 audit).
 The FALLBACK_CRUMBS entries for the nine routes ride the writer waves' own registry
 additions (crumbs only, the support-sessions rule).
+
+### 1.19 PHASE-061 registry additions (POS & Retail Depth, the web planes W-193…W-203)
+
+The POS & Retail group insertion at position 4 + the THREE back-office rows
+(CR-31; the 054/055 board conventions — the DATA-SLOT law: the consoles'
+figures render VERBATIM, zero client-side recomputation; the identifiers render
+mono dir=ltr, never translated). Same resolution rule as every item —
+`entitlement(featureKey)` AND `permission(user, branch)`; the feature key is
+the 0215-seeded flag `pos.retail_suite` (template-composable; the F1 law —
+business + enterprise grant, STARTER the declared neutral zero, the 0219
+retail-template manifest enablement composing the retail template by default)
+and the permissions are the 0215-seeded matrix rows (matrix §3.37 — the
+`pos.*` family). Mirrors `packages/contracts/src/navigation.ts` (NAV_ITEMS
+188 → 191 + NAV_GROUPS 16 → 17). ⌘K + the sidebar + the mobile tabs all
+consume the same registry rows (OA-04).
+
+| id | Group | Label (AR / EN) | featureKey | permission | archetype |
+|----|-------|-----------------|------------|------------|-----------|
+| `pos.loyalty` | 4 نقاط البيع | برامج الولاء / Loyalty programs | `pos.retail_suite` | `pos.loyalty` | List + Search (§2) — route `/pos/loyalty`, order 10: THE LOYALTY CONSOLE (W-194/W-195) — the programs register (the PER_AMOUNT/PER_ITEM earn rules · the tier ladder · the days-from-earn expiry policy · the valuation rate) + the accounts register (the exactly-one-ACTIVE enrollment + the suspend/reactivate acts) + the LEDGER DRILL (the append-only EARN/REDEEM/EXPIRE/ADJUST rows with the balance_after stamps — G-77's own evidence, mono dir=ltr) + the manual adjust act (the expiry sweep is the pg-boss job's own act, never a console button) |
+| `pos.gift_cards` | 4 نقاط البيع | بطاقات الهدايا / Gift cards | `pos.retail_suite` | `pos.gift_cards` | List + Search (§2) — route `/pos/gift-cards`, order 20: THE GIFT-CARD CONSOLE (W-196/W-197) — the card register (the code · the balance · the ACTIVE/EXPIRED/VOID ladder) + the issue/top-up acts (the cash-account picker — DR till · CR GIFT_CARD_LIABILITY) + the LEDGER DRILL (the append-only ISSUE/TOP_UP/REDEEM/EXPIRE/VOID/REVERSAL rows with the reversal reasons — INV-044's own evidence) + the LIABILITY READ (the G-78 GL-vs-register tie rendered verbatim, zero recomputation) |
+| `pos.hardware` | 4 نقاط البيع | عتاد نقاط البيع / POS hardware | `pos.retail_suite` | `pos.hardware` | Settings (§8) — route `/pos/hardware`, order 30: THE HARDWARE PANEL (W-200/W-202) — the FOUR tabs: the profiles register (terminal × device kind × connection) + the test actions (the W-200 service's client-side acts — the browser device, the bridge, the typed ack stamped back) + the e-receipt defaults + the api-token admin + the scale prefix rules (the settings tabs); the `printer` icon is the ONE new registry glyph (non-directional — a device concept, never a playback directional; tested AR+EN like every nav icon) |
+
+**THE CASHIER FAMILY STAYS OUTSIDE** — the counter/floor/reconciliation/
+terminals screens ride the retail template's L9 groups (the PHASE-016
+industry-template rows, audit §21's untouched list) + the shell's documented
+fallback; they are NEVER NAV_ITEMS rows. **THE SHELL'S MERGE REPAIR (W-203,
+the wave's honest catch):** the PHASE-016 `withPosNavigation` shim ("the
+registry entry replaces this when the contracts package unfreezes") would
+have rendered a SECOND `pos` group beside the registry's own — the fallback
+now MERGES: the entitled session's four cashier rows append INTO the
+registry's group sorted by order (1–4 before the back-office 10–30); the
+unentitled/nav-fetch-failure state keeps the standalone append — never a
+duplicate group id. The FALLBACK_CRUMBS entries for the three routes ride the
+W-203 wave's own registry additions (crumbs only, the support-sessions rule).
+The ⌘K OA-04 audit's four arms (the W-188 precedent): P1 the registry shape
+191/17 at the binding position 4 · P2 the consoles' source set · P3 the
+resolved payload — without `pos.retail_suite` the group vanishes entirely,
+without one key its own row vanishes while its sisters stand · P4 the
+cashier family outside.
 
 ### 1.1 v2.0 registry additions (Blueprint v2.0)
 
@@ -644,3 +689,4 @@ hard-coded listeners in screens). POS terminal profiles define their own F-key m
 | **The two API-platform consoles under الإعدادات: the API-keys register + the webhooks delivery console** | PHASE-055 — **LIVE** (delivered 2026-12-05, W-91: `/settings/api-keys` (the key register — the register listing, the issue dialog with the show-once reveal (INV-040) + the scope picker (the issuing principal's own set — the privilege floor), the rotation pair, the revocation, the allowlist editor (the exact-IP law, the empty list = allow-all), the usage panel (the W-85 counters verbatim)) and `/settings/webhooks` (the endpoints board + the show-once secret reveal + the enable/disable ladder + the sealed-secret rotation + THE DELIVERY CONSOLE (UX-09: the per-endpoint history, the payload viewer, the manual resend — the same row re-fired, the seq never moves)); NAV_ITEMS 145 → 147 (orders 128–129 after `settings.workflows`); the ⌘K palette + the FALLBACK_CRUMBS ride the same NAV rows; the AR/EN parity by both counts (+140 keys — 8,296 → 8,436) + the RTL verification; the two feature flags `platform.api.keys` / `platform.api.webhooks` gate the capability (business + enterprise) while the management permissions ride the owner template (the integration-admin class)) |
 | **The four payments & commerce surfaces: the payment-links board + the payment-events console under الخزينة; the store-channels + carriers boards under الإعدادات** | PHASE-056 — **LIVE** (delivered 2026-12-07, W-110: `/billing/payment-links` (the link register with the lifecycle ladder + the issue dialog on the DR-002 provider candidates + the cancel confirm + the deliver dialog through the 041 channels + the refund dialog + the payer-URL copy affordance — the 64-hex token never leaves the server), `/billing/payment-webhooks` (the provider-events console — the W-101 ingestion ledger rows VERBATIM, the payload viewer, the filtered refresh, the append-evidence law: no resend/edit/delete), `/integrations/channels` (the connections register with the honest health state + the connect dialog + the token refresh + the health check + the disconnect confirm — the sealed triple never leaves the server), `/integrations/carriers` (the invoice-shipment panel + the quote dialog with the carrier's OWN rate + the label confirm + the track act + the milestones view)); NAV_ITEMS 147 → 151 (orders 115–116 after `treasury.vaults` (110); orders 131–132 after the api-platform pair); the ⌘K palette + the mobile tabs + the FALLBACK_CRUMBS ride the same NAV rows; the AR/EN parity by both counts (+193 keys — 8,436 → 8,629) + the RTL verification (the identifiers mono dir=ltr, never translated)) |
 | **The Sales & CRM Depth family: the CRM group (إدارة العملاء — the opportunity pipeline board + the campaigns console) + the targets/territories/forecast rows under المبيعات + the SIXTEENTH pricing group (التسعير — the price agreements + the channels + the formula-rules consoles) + the credit-scoring console under الجهات + the customer portal at its own shell** | PHASE-060 — **LIVE** (delivered 2026-12-12, W-176…W-188: NAV_GROUPS 14 → 16 + NAV_ITEMS 179 → 188 (the NINE rows: `crm.opportunities` · `crm.campaigns` · `sales.territories` · `sales.targets` · `sales.forecasts` · `pricing.agreements` · `pricing.channels` · `pricing.rules` · `partners.credit`); the scheduling lane + the drop-ship chain + the rebates plane ride their EXISTING surfaces (no new rows); the customer portal rides OUTSIDE the staff registry at `/{locale}/portal` — its own shell, the `sales.customer_portal` flag, never a NAV_ITEMS row; the `crm.depth` flag gates all NINE rows; the ⌘K palette + the sidebar + the mobile tabs consume the same registry rows (OA-04, the W-188 audit's four arms); the AR/EN parity by both counts (9,865 → 10,208) + the RTL verification (the identifiers mono dir=ltr, never translated)) |
+| **The POS & Retail Depth family: the SEVENTEENTH pos group (نقاط البيع — the loyalty console + the gift-card console + the hardware settings panel) + the cashier family outside the registry** | PHASE-061 — **LIVE** (delivered 2026-12-13, W-193…W-203: NAV_GROUPS 16 → 17 + NAV_ITEMS 188 → 191 (the THREE rows: `pos.loyalty` · `pos.gift_cards` · `pos.hardware`); the e-receipt defaults + the api-token admin + the scale prefix rules ride the hardware panel's tabs (no new rows); the CASHIER screens (counter/floor/reconciliation/terminals) stay on the retail template's L9 groups + the shell's documented fallback — audit §21 untouched, never a NAV_ITEMS row (the shell's merge repair: the entitled session's four cashier rows append INTO the registry's group, never a duplicate group id); the `pos.retail_suite` flag gates all THREE rows (the 0215-seeded flag, business + enterprise — STARTER the declared neutral zero; the 0219 retail-template manifest enablement composes the retail template by default); the ⌘K palette + the sidebar + the mobile tabs consume the same registry rows (OA-04, the W-203 audit's four arms); the AR/EN parity by both counts (10,272 → 10,378) + the RTL verification (the identifiers mono dir=ltr, never translated)) |

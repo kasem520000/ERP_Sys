@@ -1715,6 +1715,19 @@ endpoint gates on `pos.sales.sell` (the cashier act, never an admin key).
 > (NO manifest enablement this wave) and the closed-catalog registration riding the
 > SAME increment at feature-catalog.ts (the W-73/W-97 honest-catch lesson).
 
+> **[Dated 2026-12-14 (PHASE-061 W-205 — T-15, the docs + full-local-gates wave): the
+> writer waves' route binds recorded per this section's own ledger discipline —
+> ROUTE_PERMISSIONS 1,693 → 1,719 across the service waves.]** W-194 the loyalty
+> console's NINE routes (1,693 → 1,702) · W-195 the customer tier display — the
+> partner loyalty summary read (→ 1,703) · W-196 the gift-card console's SIX routes
+> (→ 1,709; the e-receipt wave W-198 added NO route row — the checkout toggle is the
+> sale schema's additive field riding the existing sale path) · W-199 the token-admin
+> FOUR routes (→ 1,713) · W-201 the scale parse (→ 1,714 — on the STANDING
+> `pos.sales.sell`, the cashier act, never an admin key) · W-202 the hardware-profile
+> FOUR routes (→ 1,718) · W-203 the liability read (→ 1,719 — the standing count,
+> drift 459 = 459; every bind on the 0215-seeded keys or the standing sale-family
+> key, NO new permission key since W-193).
+
 ## 4. Segregation of duties & approval limits
 
 1. **Creator ≠ approver** for every approval-separated action, unless the tenant enables

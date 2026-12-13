@@ -16,6 +16,7 @@ import { SupportAccessService } from "../../modules/tenancy/application/support-
 import { SubscriptionService } from "../../modules/tenancy/application/billing/subscription-service";
 import * as billingStore from "../../modules/tenancy/infrastructure/billing.store";
 import { ROUTE_PERMISSIONS, SESSION_ROUTES, PUBLIC_ROUTES } from "../../infra/auth/route-permissions";
+import { TENANT_LIMITER } from "../../modules/identity/infrastructure/rate-limiter";
 import { AppModule } from "../../app.module";
 
 /**
@@ -296,11 +297,28 @@ describe("read-only grace sweep (T5)", () => {
         !probe.path.startsWith("/api/v1/public/"),
     );
     expect(tenantPlane.length).toBeGreaterThan(80);
+    let swept = 0;
     for (const probe of tenantPlane) {
       const path = materialize(probe.path);
       if (!STATE_CHANGING.has(probe.method) || isExempt(probe.method, path)) {
         continue;
       }
+      // [dated 2026-12-13 — PHASE-061 W-205: the registry's state-changing
+      // tenant-plane probes grew 988 → 999+ since the W-189 sweep (the
+      // W-196/W-199/W-202 route families) and this sweep's own sequential
+      // single-tenant probe stream crossed the R-04 TENANT_LIMITER's
+      // 1000-per-10s default mid-suite — the later tests' session requests
+      // 429'd (TENANT_RATE_LIMITED) instead of exercising the grace plane.
+      // The reset is the limiter's own documented TEST-ONLY seam
+      // (rate-limiter.ts: "phases with many-tenant fixtures reset the
+      // counters around their files"; the pos-ext-api W-199 precedent):
+      // this sweep proves the READ-ONLY INTERCEPTOR, never the burst
+      // limiter, and the fixture tenant's budget is refreshed every 200
+      // probes so the registry's growth never re-trips it.]
+      if (swept > 0 && swept % 200 === 0) {
+        TENANT_LIMITER.reset(`tenant:${TENANT_RO}`);
+      }
+      swept += 1;
       const response = await request(probe.method, path, {}, {
         "x-session-token": ownerToken,
         "idempotency-key": generateUuidV7(),

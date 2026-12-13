@@ -1,6 +1,6 @@
 # Journal Rules
 
-> **Status:** STABLE · **Owner:** Accounting Domain Architecture · **Updated:** 2026-12-12 (PHASE-060 W-184 — golden G-76, migration 0210. Earlier: PHASE-060 W-179 — golden G-75, migration 0207 · 2026-11-12 (PHASE-039 — goldens G-35…G-39, migrations 0055–0059 · PHASE-042 — goldens G-40…G-42, migrations 0065–0066 · PHASE-044 — goldens G-43…G-46, migrations 0067–0073)
+> **Status:** STABLE · **Owner:** Accounting Domain Architecture · **Updated:** 2026-12-13 (PHASE-061 W-194 — golden G-77, migration 0212 · PHASE-061 W-197 — golden G-78, migration 0213. Earlier: 2026-12-12 (PHASE-060 W-184 — golden G-76, migration 0210. Earlier: PHASE-060 W-179 — golden G-75, migration 0207 · 2026-11-12 (PHASE-039 — goldens G-35…G-39, migrations 0055–0059 · PHASE-042 — goldens G-40…G-42, migrations 0065–0066 · PHASE-044 — goldens G-43…G-46, migrations 0067–0073)
 
 Rules governing manual journals, recurring entries, approvals, FX entries, and rounding
 entries. Posted-entry mechanics (immutability, reversal) are defined in
