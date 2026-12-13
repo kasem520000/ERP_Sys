@@ -12,6 +12,13 @@ import { reportingServices } from "../services";
  * Bilingual AR/EN, canonical 4-decimal money strings, read-only over the
  * pos module's query surface (`posQueries`) — the same report contract
  * every PHASE-013 report rides (parameters, scoping, export, print).
+ *
+ * PHASE-061 (W-195 — T-03) adds `pos.loyalty-activity`: the loyalty
+ * flows report (the enrollment + earn/redeem/expiry/adjust per-day folds
+ * over the 0212 registers) with the G-77 PER-ACCOUNT LEDGER TIE as its
+ * block-on-fail assertion (the fold's outstanding vs the tail
+ * balance_after stamp — the two independent derivations; REPORT_CATALOG's
+ * own row).
  */
 
 const WINDOW_PARAMS = {
@@ -225,6 +232,127 @@ export const treasuryShiftCashReconciliationContract = defineReport({
       })),
       totals: [],
       assertionResults: [],
+    };
+  },
+});
+
+// ---------------------------------------------------------------------------
+// PHASE-061 (W-195 — T-03, dated 2026-12-13): THE LOYALTY ACTIVITY REPORT —
+// the master plan's W-195 row (REPORT_CATALOG's PHASE-061 row; the registry
+// 154 → 155, ALL PIN SITES TOGETHER at the wave — the W-134 mirror class
+// honored; the §13 window 60 → 61 + the pos module's data phase 16 → 61
+// declared in the same increment, the W-179 widening precedent). The
+// per-day enrollment + earn/redeem/expiry/adjust folds over the 0212
+// registers (the registers' own reads — zero parallel computation), with
+// THE G-77 PER-ACCOUNT LEDGER TIE as the block-on-fail assertion: earned =
+// redeemed + expired + adjusted + outstanding per account, where the
+// outstanding side derives from the LEDGER TAIL's balance_after stamp —
+// the running evidence — and the fold side from the per-kind sums: two
+// INDEPENDENT derivations that agree exactly when every writer stamped
+// honestly.
+// ---------------------------------------------------------------------------
+
+const POS_LOYALTY_G77_TIE = assertDecl(
+  "pos-loyalty-g77",
+  "per account: earned = redeemed + expired + adjusted + outstanding (the fold vs the tail balance_after stamp)",
+  "معادلة سجل الولاء G-77 لا تتحقق لكل حساب (المجموع مقابل ختم الرصيد)",
+  "The G-77 loyalty ledger equation does not hold per account (fold vs the running balance stamp)",
+);
+
+async function posLoyaltyG77TieAssertion(): Promise<ReturnType<typeof assertExact>> {
+  const { posQueries } = reportingServices();
+  const tie = await posQueries.loyaltyG77Tie();
+  return assertExact("pos-loyalty-g77", String(tie.foldSide), String(tie.stampSide));
+}
+
+export const posLoyaltyActivityContract = defineReport({
+  id: "pos.loyalty-activity",
+  version: 1,
+  title: bilingual("حركة ولاء العملاء", "Loyalty Activity"),
+  category: "sales",
+  description: bilingual(
+    "تسجيلات العملاء ونقاط الكسب والاستبدال والانتهاء والتسويات اليومية في برامج الولاء",
+    "Enrollments and daily earn/redeem/expiry/adjust point flows across the loyalty programs",
+  ),
+  parameters: z.object({
+    dateFrom: ISO_DATE,
+    dateTo: ISO_DATE,
+    locale: LOCALE,
+  }),
+  requiredPermission: "reports.sales.by-branch.read",
+  dataSources: [
+    source(
+      "pos",
+      "posQueries.loyaltyActivity",
+      ["loyalty_programs", "loyalty_accounts", "loyalty_transactions"],
+      "سجلات برامج الولاء والحسابات والسجل الإضافي للنقاط",
+      "The loyalty program register, the per-partner accounts, and the append-only points ledger",
+    ),
+  ],
+  scopeRules: { asOf: "forbidden" },
+  currencyPresentation: "both",
+  freshness: {
+    semantics: "current",
+    cacheTtlSeconds: 60,
+    invalidationEvents: ["invoice.posted", "pos_sale.posted", "pos.loyalty_expiry_swept"],
+  },
+  assertions: [POS_LOYALTY_G77_TIE],
+  run: async (_ctx, params) => {
+    const { posQueries } = reportingServices();
+    const rows = await posQueries.loyaltyActivity({
+      fromDate: params.dateFrom!,
+      toDate: params.dateTo!,
+    });
+    return {
+      columns: [
+        col("date", "اليوم", "Date"),
+        col("enrollments", "تسجيلات", "Enrollments", "text", true),
+        col("earnedPoints", "نقاط مكتسبة", "Earned pts", "text", true),
+        col("redeemedPoints", "نقاط مستبدلة", "Redeemed pts", "text", true),
+        col("expiredPoints", "نقاط منتهية", "Expired pts", "text", true),
+        col("adjustedPoints", "نقاط مسواة", "Adjusted pts", "text", true),
+        moneyCol("earnedValue", "قيمة المكتسب", "Earned value"),
+        moneyCol("redeemedValue", "قيمة المستبدل", "Redeemed value"),
+        moneyCol("expiredValue", "قيمة المنتهي", "Expired value"),
+        moneyCol("adjustedValue", "قيمة المسوي", "Adjusted value"),
+      ],
+      groups: [],
+      rows: rows.map((row) => ({
+        key: row.date,
+        values: {
+          date: row.date,
+          enrollments: row.enrollments,
+          earnedPoints: row.earnedPoints,
+          redeemedPoints: row.redeemedPoints,
+          expiredPoints: row.expiredPoints,
+          adjustedPoints: row.adjustedPoints,
+          earnedValue: row.earnedValue,
+          redeemedValue: row.redeemedValue,
+          expiredValue: row.expiredValue,
+          adjustedValue: row.adjustedValue,
+        },
+      })),
+      totals: [
+        {
+          id: "enrollments-total",
+          label: bilingual("إجمالي التسجيلات", "Total enrollments"),
+          amount: String(rows.reduce((sum, row) => sum + row.enrollments, 0)),
+          kind: "sum",
+        },
+        {
+          id: "earned-points-total",
+          label: bilingual("إجمالي النقاط المكتسبة", "Total earned points"),
+          amount: String(rows.reduce((sum, row) => sum + row.earnedPoints, 0)),
+          kind: "sum",
+        },
+        {
+          id: "expired-points-total",
+          label: bilingual("إجمالي النقاط المنتهية", "Total expired points"),
+          amount: String(rows.reduce((sum, row) => sum + row.expiredPoints, 0)),
+          kind: "sum",
+        },
+      ],
+      assertionResults: [await posLoyaltyG77TieAssertion()],
     };
   },
 });

@@ -12,6 +12,7 @@ import type { ReportContract } from "../application/contract";
 import {
   posSalesByTerminalContract,
   posSalesByHourContract,
+  posLoyaltyActivityContract,
   treasuryShiftCashReconciliationContract,
 } from "./industry/pos";
 import {
@@ -379,6 +380,14 @@ export const REPORT_CONTRACTS: readonly ReportContract[] = Object.freeze([
   posSalesByTerminalContract,
   posSalesByHourContract,
   treasuryShiftCashReconciliationContract,
+  // PHASE-061 (W-195 — T-03, dated 2026-12-13): the loyalty activity
+  // report (REPORT_CATALOG's PHASE-061 row; the registry 154 → 155 — ALL
+  // PIN SITES TOGETHER at the wave, the W-134 mirror class honored; the
+  // §13 window 60 → 61 declared in the same increment — the W-179
+  // widening precedent): the per-day enrollment + point-flow folds over
+  // the 0212 registers + the G-77 per-account ledger tie as the
+  // block-on-fail assertion.
+  posLoyaltyActivityContract,
   // §8 industry (industries/reports/README PHASE-017 rows — the automotive
   // workshop + van-sales distribution + commissions set)
   automotiveJobCardProfitabilityContract,

@@ -333,24 +333,103 @@ export async function lockAccountLedgerTail(
   return (rows.rows as unknown as { lastBalance: number }[])[0];
 }
 
-/** The unexpired EARN rows for the expiry sweep (W-195): the oldest-first
- * workset with their remaining points (the ledger's own expiry algebra). */
-export async function listUnexpiredEarns(asOf: string): Promise<
-  { id: string; accountId: string; programId: string; partnerId: string; points: number; expiresOn: string }[]
-> {
+// ---------------------------------------------------------------------------
+// PHASE-061 (W-195 — T-03; the sweep + tiers reads): the expiry-sweep
+// workset + the FIFO walk input + the partner tier-display read. THE CLOCK
+// LAW (the owner's standing order, the 051 trade-sweep letter): every date
+// derives from the DATABASE'S OWN clock — `databaseToday()` is the only
+// asOf source the sweep ever reads; NO Date.now()+delta anywhere in the
+// sweep's path.
+//
+// THE HONEST CATCH (the W-194 handoff hook withdrawn): the W-194 draft's
+// `listUnexpiredEarns` scan listed EARN rows with their FULL points — it
+// could never know a lot's remaining points after FIFO consumption or a
+// prior partial expire. The walk-based reads below replace it (the scan
+// narrows the workset; `listAccountLedgerAsc` feeds the algebra); the
+// superseded hook is REMOVED this increment, never left as dead code.
+// ---------------------------------------------------------------------------
+
+/** The tenant's OWN today per the DATABASE clock (the derived step — the
+ * sweep's asOf never rides the JS wall clock). */
+export async function databaseToday(): Promise<string> {
+  const rows = await tenantTx().execute(sql`SELECT CURRENT_DATE::text AS today`);
+  return (rows.rows as unknown as { today: string }[])[0]!.today;
+}
+
+/**
+ * The sweep's per-tenant workset (the expiring-earns scan): the DISTINCT
+ * accounts owning at least one EARN lot whose expiry has passed as of the
+ * sweep date. An account with zero un-swept expired lots never enters the
+ * walk (the idempotent re-run's own floor: fully-expired lots re-derive
+ * remaining 0 inside the walk and post nothing, but the scan keeps the
+ * re-run's workset empty once every lot is settled).
+ */
+export async function listExpiringAccountIds(asOf: string): Promise<string[]> {
   const rows = await tenantTx().execute(sql`
-    SELECT l.id, l.account_id AS "accountId", l.program_id AS "programId",
-           l.partner_id AS "partnerId", l.points, l.expires_on::text AS "expiresOn"
+    SELECT DISTINCT l.account_id AS "accountId"
     FROM loyalty_transactions l
     WHERE l.kind = 'EARN' AND l.expires_on IS NOT NULL AND l.expires_on <= ${asOf}
-    ORDER BY l.expires_on ASC, l.created_at ASC
+    ORDER BY 1
   `);
-  return rows.rows as unknown as {
-    id: string;
-    accountId: string;
-    programId: string;
-    partnerId: string;
-    points: number;
-    expiresOn: string;
-  }[];
+  return (rows.rows as unknown as { accountId: string }[]).map((row) => row.accountId);
+}
+
+/** The chronological ledger walk input (the FIFO algebra's own substrate):
+ * the account's FULL ledger oldest-first — the walk consumes the rows in
+ * exactly the order they were appended (the balance_after stamps' own
+ * order; the id tiebreak is the same one the tail lock reads). */
+export async function listAccountLedgerAsc(accountId: string): Promise<LoyaltyLedgerRow[]> {
+  const rows = await tenantTx().execute(sql`
+    SELECT ${LEDGER_COLUMNS} FROM loyalty_transactions l
+    WHERE l.account_id = ${accountId}
+    ORDER BY l.created_at ASC, l.id ASC
+  `);
+  return rows.rows as unknown as LoyaltyLedgerRow[];
+}
+
+export interface LoyaltyPartnerAccountSummaryRow {
+  accountId: string;
+  programId: string;
+  programCode: string;
+  programName: string;
+  programNameAr: string | null;
+  status: "ACTIVE" | "SUSPENDED";
+  enrolledAt: string;
+  valuationRate: string;
+  tiers: { name: string; thresholdPoints: number; discountPercent?: number }[] | null;
+  lifetimeEarned: number;
+  redeemed: number;
+  expired: number;
+  adjusted: number;
+  outstanding: number;
+}
+
+/** The partner's tier-display read (the customer tier display — the
+ * partners-console surface): every enrollment (any program) with the
+ * per-kind folds (lifetime earned = the tier ladder's own metric) + the
+ * program's tiers jsonb — the DERIVED tier itself is computed by the
+ * service's pure `deriveTier` (never a stored copy; the INV-043 law). */
+export async function partnerSummaryRows(partnerId: string): Promise<LoyaltyPartnerAccountSummaryRow[]> {
+  const rows = await tenantTx().execute(sql`
+    SELECT a.id AS "accountId", a.program_id AS "programId", p.code AS "programCode",
+           p.name AS "programName", p.name_ar AS "programNameAr", a.status,
+           a.enrolled_at::text AS "enrolledAt", p.valuation_rate::text AS "valuationRate",
+           p.tiers AS "tiers",
+           COALESCE(sum(l.points) FILTER (WHERE l.kind = 'EARN'), 0)::int AS "lifetimeEarned",
+           COALESCE(sum(l.points) FILTER (WHERE l.kind = 'REDEEM'), 0)::int AS "redeemed",
+           COALESCE(sum(l.points) FILTER (WHERE l.kind = 'EXPIRE'), 0)::int AS "expired",
+           COALESCE(sum(l.points) FILTER (WHERE l.kind = 'ADJUST'), 0)::int AS "adjusted"
+    FROM loyalty_accounts a
+    JOIN loyalty_programs p ON p.id = a.program_id AND p.tenant_id = a.tenant_id
+    LEFT JOIN loyalty_transactions l ON l.account_id = a.id AND l.tenant_id = a.tenant_id
+    WHERE a.partner_id = ${partnerId}
+    GROUP BY a.id, a.program_id, p.code, p.name, p.name_ar, a.status, a.enrolled_at,
+             p.valuation_rate, p.tiers
+    ORDER BY a.enrolled_at ASC
+  `);
+  const list = rows.rows as unknown as LoyaltyPartnerAccountSummaryRow[];
+  for (const row of list) {
+    row.outstanding = row.lifetimeEarned - row.redeemed - row.expired - row.adjusted;
+  }
+  return list;
 }

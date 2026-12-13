@@ -182,6 +182,25 @@ export class LoyaltyController {
     return envelope({ ledger: rows });
   }
 
+  // PHASE-061 (W-195 — T-03): THE CUSTOMER TIER DISPLAY (the partners
+  // console's own read — the master plan's "the customer tier display"):
+  // the partner's every enrollment with the DERIVED tier (the ladder
+  // re-read over the lifetime fold — never a stored copy), the next rung,
+  // and the outstanding points. THE MODULE-BOUNDARY LAW: the route lives
+  // HERE, on the pos plane (the loyalty registers are pos-owned; a
+  // partners-module controller would need pos's stores — and partners →
+  // pos is a cycle the DEPENDENCY_RULES §2.1 graph bans: pos → sales →
+  // partners already stands). The pos.loyalty key guards it; the partners
+  // CONSOLE (the web plane, W-203) reads this route with the
+  // least-privilege grant it already holds for the loyalty drill.
+  @Get("partners/:partnerId/summary")
+  @RequireFeature("pos.retail_suite")
+  @RequirePermissions("pos.loyalty")
+  async partnerSummary(@Param("partnerId") partnerId: string) {
+    const summary = await this.loyalty.partnerSummary(UUID.parse(partnerId));
+    return envelope({ summary });
+  }
+
   @Post("accounts/:id/adjust")
   @RequireFeature("pos.retail_suite")
   @RequirePermissions("pos.loyalty")

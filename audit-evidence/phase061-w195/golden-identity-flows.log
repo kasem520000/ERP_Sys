@@ -1,0 +1,5 @@
+ ✓ src/__db__/identity-flows.db.spec.ts (21 tests) 5307ms
+   ✓ route × role permission checklist (acceptance 5) > every protected route: owner template grants it, viewer template does not (identity/audit plane)  390ms
+ ✓ src/__db__/pos/loyalty-core.db.spec.ts (8 tests) 367ms
+ Test Files  2 passed (2)
+      Tests  29 passed (29)

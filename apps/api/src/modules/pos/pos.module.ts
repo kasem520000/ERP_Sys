@@ -1,9 +1,16 @@
-import { Module } from "@nestjs/common";
+import { Module, type OnModuleInit } from "@nestjs/common";
+import { Inject } from "@nestjs/common";
 
 import { AccountingModule } from "../accounting/accounting.module";
 import { AuditModule } from "../audit/audit.module";
 import { TreasuryModule } from "../treasury/treasury.module";
 import { SalesModule } from "../sales/sales.module";
+// PHASE-061 (W-195 — T-03): the tier-flip + expiry-notice inbox legs ride
+// the notifications module's InboxService (the notes-module precedent —
+// the shared inbox plane; no new module edge beyond the standing sweep
+// consumers' own shape).
+import { NotificationsModule } from "../notifications/notifications.module";
+import { getBoss } from "../../infra/jobs/boss";
 import { PosTerminalService } from "./application/terminal-service";
 import { PosShiftFlowService } from "./application/shift-flow-service";
 import { PosFloorService } from "./application/floor-service";
@@ -13,6 +20,10 @@ import { PosZReportService } from "./application/zreport-service";
 // the 0212 registers with the G-77 liability journals through the standing
 // PostingService seam (AccountingModule already imported).
 import { LoyaltyService } from "./application/loyalty-service";
+// PHASE-061 (W-195 — T-03): the FIFO expiry sweep — the pg-boss nightly job
+// (the notes-calendar registration shape) + the tier engine's own sweep.
+import { LoyaltyExpirySweepService } from "./application/loyalty-expiry-sweep-service";
+import { registerLoyaltyJobs } from "./infrastructure/loyalty-expiry.job";
 import { PosController } from "./presentation/pos.controller";
 import { LoyaltyController } from "./presentation/loyalty.controller";
 
@@ -29,7 +40,7 @@ import { LoyaltyController } from "./presentation/loyalty.controller";
  * SyncModule (same phase; §11 boundary).
  */
 @Module({
-  imports: [AccountingModule, AuditModule, TreasuryModule, SalesModule],
+  imports: [AccountingModule, AuditModule, TreasuryModule, SalesModule, NotificationsModule],
   controllers: [PosController, LoyaltyController],
   providers: [
     PosTerminalService,
@@ -40,7 +51,27 @@ import { LoyaltyController } from "./presentation/loyalty.controller";
     // PHASE-061 (W-194 — T-02): the loyalty engine (exported for the sale
     // path's checkout hook — the earn rides the sale UoW).
     LoyaltyService,
+    // PHASE-061 (W-195 — T-03): the expiry sweep engine (the pg-boss job's
+    // own body; plain-callable for the specs).
+    LoyaltyExpirySweepService,
   ],
   exports: [PosTerminalService, PosShiftFlowService, PosFloorService, PosZReportService, LoyaltyService],
 })
-export class PosModule {}
+export class PosModule implements OnModuleInit {
+  constructor(
+    // PHASE-061 (W-195 — T-03): the nightly expiry sweep's registration.
+    @Inject(LoyaltyExpirySweepService)
+    private readonly loyaltyExpirySweep: LoyaltyExpirySweepService,
+  ) {}
+
+  /**
+   * The daily loyalty jobs (ADR-0008 — the notes-calendar registration
+   * shape): the FIFO expiry sweep (cron 03:05). Degrade-the-feature-
+   * never-the-platform (a failing queue never blocks the boot).
+   */
+  async onModuleInit(): Promise<void> {
+    await registerLoyaltyJobs(getBoss(), this.loyaltyExpirySweep).catch((error) => {
+      void error;
+    });
+  }
+}

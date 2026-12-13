@@ -6035,6 +6035,20 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/pos/loyalty/accounts/:id/status",
     permission: "pos.loyalty",
   },
+  // PHASE-061 (W-195 — T-03, dated 2026-12-13): the customer tier display
+  // — the partner's loyalty summary read (the partners console's own
+  // surface: the derived tier + the next rung + the outstanding points).
+  // ROUTE_PERMISSIONS 1,702 → 1,703 (the ONE route; the module-boundary
+  // law disclosed at the controller: the route rides the pos plane — the
+  // loyalty registers are pos-owned and partners → pos is a banned cycle —
+  // with the 0215-seeded pos.loyalty key; keys-seed-first honored at
+  // W-194, the route binds it this wave; the :partnerId pipe rides AFTER
+  // every static segment — no route-order collision with the NINE).
+  {
+    method: "GET",
+    path: "/api/v1/pos/loyalty/partners/:partnerId/summary",
+    permission: "pos.loyalty",
+  },
   {
     method: "GET",
     path: "/api/v1/crm/tasks",

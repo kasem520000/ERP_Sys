@@ -5,6 +5,7 @@ import { AuditService } from "../../audit/api/audit";
 import { PostingService } from "../../accounting/application/posting-service";
 import type { JournalLineSpec, JournalSpec } from "../../accounting/domain/posting-engine/journal-spec";
 import { ownTenantBaseCurrency } from "../../../infra/settings/setting-reader";
+import { InboxService } from "../../notifications/application/inbox-service";
 import * as store from "../infrastructure/loyalty.store";
 import type { LoyaltyAccountRow, LoyaltyLedgerRow, LoyaltyProgramRow } from "../infrastructure/loyalty.store";
 import {
@@ -16,6 +17,54 @@ import {
   LoyaltyProgramNotFoundError,
   LoyaltyRedeemInsufficientError,
 } from "../domain/loyalty-errors";
+
+/** The program's tier-ladder member (the 0212 tiers jsonb shape). */
+export interface LoyaltyTier {
+  name: string;
+  thresholdPoints: number;
+  discountPercent?: number;
+}
+
+/**
+ * THE DERIVED TIER (W-195 — T-03; the INV-043 no-cached-copies law): the
+ * tier is a PURE function of the program's ladder re-read at every earn
+ * over the account's LIFETIME earned points (Σ EARN rows — the monotonically
+ * growing metric; redemptions and expiries never de-tier) — NEVER a stored
+ * copy on the account. The highest threshold the lifetime has reached
+ * wins; an empty ladder (or a lifetime below every threshold) derives
+ * null — no tier.
+ */
+export function deriveTier(
+  tiers: readonly LoyaltyTier[] | null | undefined,
+  lifetimeEarned: number,
+): LoyaltyTier | null {
+  if (tiers === null || tiers === undefined || tiers.length === 0) return null;
+  let current: LoyaltyTier | null = null;
+  for (const tier of tiers) {
+    if (tier.thresholdPoints <= lifetimeEarned &&
+        (current === null || tier.thresholdPoints > current.thresholdPoints)) {
+      current = tier;
+    }
+  }
+  return current;
+}
+
+/** The next rung above the lifetime (the display's own "points to next
+ * tier" read) — the lowest threshold the lifetime has NOT reached. */
+export function nextTier(
+  tiers: readonly LoyaltyTier[] | null | undefined,
+  lifetimeEarned: number,
+): LoyaltyTier | null {
+  if (tiers === null || tiers === undefined || tiers.length === 0) return null;
+  let next: LoyaltyTier | null = null;
+  for (const tier of tiers) {
+    if (tier.thresholdPoints > lifetimeEarned &&
+        (next === null || tier.thresholdPoints < next.thresholdPoints)) {
+      next = tier;
+    }
+  }
+  return next;
+}
 
 /**
  * Loyalty service (PHASE-061 T-02; migration 0212 — the master plan's
@@ -58,7 +107,71 @@ export class LoyaltyService {
   constructor(
     @Inject(AuditService) private readonly audit: AuditService,
     private readonly posting: PostingService,
+    // PHASE-061 (W-195 — T-03): the tier-flip inbox leg (the crm family —
+    // the customer-retention plane; the notifications union's own member,
+    // no new migration slot exists this wave — the honest category reuse
+    // disclosed at the spec + the commit).
+    @Inject(InboxService) private readonly inbox: InboxService,
   ) {}
+
+  /**
+   * THE TIER FLIP STAMP (W-195 — the plan's "the tier flip stamps the
+   * account + the notification"): evaluated at EVERY earn-shaped ledger
+   * row (earnForSale + the UP adjust) — the ladder re-read from the
+   * program, the lifetime derived from the fold, and the flip (the
+   * derived tier crossing a threshold between the pre-earn and the
+   * post-earn lifetime) lands as the APPEND-ONLY evidence pair: the
+   * `pos.loyalty_tier_flipped` audit event (the register's own stamp —
+   * from/to/lifetime) + the deduped `crm` inbox row (once per account
+   * per tier — `uq_notifications_dedupe` is the structural convergence;
+   * re-earns under the same tier never re-fire). The account row itself
+   * is NEVER stamped with a tier copy (the INV-043 law).
+   */
+  private async stampTierFlip(input: {
+    program: LoyaltyProgramRow;
+    accountId: string;
+    partnerId: string;
+    lifetimeBefore: number;
+    lifetimeAfter: number;
+    actorId: string | null;
+  }): Promise<void> {
+    const before = deriveTier(input.program.tiers, input.lifetimeBefore);
+    const after = deriveTier(input.program.tiers, input.lifetimeAfter);
+    if (before === null && after === null) return;
+    if (before !== null && after !== null && before.name === after.name) return;
+    await this.audit.record({
+      action: "pos.loyalty_tier_flipped",
+      entityType: "loyalty_account",
+      entityId: input.accountId,
+      actorId: input.actorId ?? undefined,
+      after: {
+        programId: input.program.id,
+        partnerId: input.partnerId,
+        fromTier: before?.name ?? null,
+        toTier: after?.name ?? null,
+        lifetimeEarned: input.lifetimeAfter,
+      },
+    });
+    if (after === null) return; // a ladder edit flipped the account down —
+    // the audit row IS the stamp; no notification for a downgrade (the
+    // honest boundary — only REACHED rungs notify).
+    const recorded = await this.inbox.record({
+      category: "crm",
+      severity: "info",
+      title: {
+        ar: `مستوى ولاء جديد: ${after.name}`,
+        en: `Loyalty tier reached: ${after.name}`,
+      },
+      body: {
+        ar: `بلغ العميل عتبة مستوى «${after.name}» في برنامج ${input.program.name} (${input.lifetimeAfter} نقطة مدى الحياة).`,
+        en: `A customer reached the "${after.name}" tier on program ${input.program.name} (${input.lifetimeAfter} lifetime points).`,
+      },
+      actionUrl: `/pos/loyalty?partnerId=${input.partnerId}`,
+      dedupeKey: `loyalty:tier:${input.accountId}:${after.name}`,
+    });
+    void recorded; // the dedupe's { inserted: false } on re-reach is the
+    // structural convergence — callers treat it as success (D-09's law)
+  }
 
   // -- the program register ---------------------------------------------------
 
@@ -328,6 +441,17 @@ export class LoyaltyService {
         journalEntryId: result.journalEntryId,
       },
     });
+
+    // W-195 — T-03: the thresholds re-read at EVERY earn; the flip (if the
+    // lifetime crossed a rung) stamps the audit register + the inbox row.
+    await this.stampTierFlip({
+      program,
+      accountId: account.id,
+      partnerId: input.partnerId,
+      lifetimeBefore: fold.earned,
+      lifetimeAfter: fold.earned + points,
+      actorId: input.actorId,
+    });
     return { ledger, journalEntryId: result.journalEntryId };
   }
 
@@ -477,6 +601,9 @@ export class LoyaltyService {
     }
     const balanceAfter = current + input.points;
     const direction = input.points > 0 ? "EARN" : "ADJUST";
+    // The tier flip reads the lifetime fold BEFORE the row lands (the
+    // ladder re-read rides the same UoW — the UP adjust is an earn).
+    const foldBefore = direction === "EARN" ? await store.accountFold(account.id) : null;
     const valuation = new Decimal(Math.abs(input.points))
       .mul(new Decimal(program.valuationRate))
       .toDecimalPlaces(4, Decimal.ROUND_HALF_UP)
@@ -563,6 +690,44 @@ export class LoyaltyService {
         journalEntryId: result.journalEntryId,
       },
     });
+
+    // W-195 — T-03: the UP adjust is an EARN-shaped row — the same tier
+    // evaluation law (the DOWN adjust never de-tiers: the lifetime is
+    // monotonic, the ADJUST axis is not the earned axis).
+    if (foldBefore !== null) {
+      await this.stampTierFlip({
+        program,
+        accountId: account.id,
+        partnerId: account.partnerId,
+        lifetimeBefore: foldBefore.earned,
+        lifetimeAfter: foldBefore.earned + Math.abs(input.points),
+        actorId: input.actorId,
+      });
+    }
     return ledger;
+  }
+
+  // -- the customer tier display (W-195 — T-03) ---------------------------------
+
+  /**
+   * The partners-console tier display read: the partner's every
+   * enrollment with the DERIVED tier (the ladder re-read over the
+   * lifetime fold), the next rung, and the outstanding points. An
+   * unknown/foreign partner id derives an EMPTY list (the pos module
+   * never probes the partners register — the honest empty, never a
+   * cross-module read; the A7 law holds at the callers' own floors).
+   */
+  async partnerSummary(partnerId: string): Promise<
+    (store.LoyaltyPartnerAccountSummaryRow & {
+      tier: LoyaltyTier | null;
+      nextTier: LoyaltyTier | null;
+    })[]
+  > {
+    const rows = await store.partnerSummaryRows(partnerId);
+    return rows.map((row) => ({
+      ...row,
+      tier: deriveTier(row.tiers, row.lifetimeEarned),
+      nextTier: nextTier(row.tiers, row.lifetimeEarned),
+    }));
   }
 }

@@ -206,7 +206,12 @@ const MODULE_DATA_PHASE: Readonly<Record<DataSourceModule, number>> = Object.fre
   identity: 3,
   tenancy: 4,
   reporting: 13,
-  pos: 16, // PHASE-016: the pos query surface (by-terminal/by-hour/shift tie)
+  pos: 61, // PHASE-061 (W-195 — T-03, dated 2026-12-13): the loyalty registers join the pos
+  // query surface (the 0212 loyalty_programs/loyalty_accounts/loyalty_transactions —
+  // the W-195 pos.loyalty-activity contract reads them verbatim); the module's
+  // 016 surface (by-terminal/by-hour/shift tie) stands unchanged — the
+  // DECLARED widening is the 061 registration phase of the loyalty contract
+  // per the master plan §0b's own letter, never a silent count drift.
   distribution: 17, // PHASE-017: routes/visits/vans/settlements query surfaces
   manufacturing: 18, // PHASE-018: production cost / batch genealogy / QC query surfaces
   crm: 19, // PHASE-019: contract revenue schedule / time billing query surfaces
@@ -229,7 +234,7 @@ const MODULE_DATA_PHASE: Readonly<Record<DataSourceModule, number>> = Object.fre
   platform_ops: 59, // PHASE-059 (W-157 — T-05, D-21, dated 2026-12-10): the platform-ops module's own registers (tenant_quotas — the quota register the W-157 engine/seams/sweep writes · tenant_backup_jobs — the backup + recorded-drill register the W-154/W-156 machinery writes; the query surfaces the two W-157 contracts read verbatim)
 });
 
-const REGISTERED_PHASE_WINDOW = 60; // PHASE-013 window, widened by the
+const REGISTERED_PHASE_WINDOW = 61; // PHASE-013 window, widened by the
 // delivering phases that registered contracts over real query surfaces:
 // 15 (industry reports) + 16 (the POS set) + 17 (distribution) + 18
 // (manufacturing) + 19 (CRM) + 26 (fixed assets) + 27 (notes/installments) +
@@ -264,7 +269,12 @@ const REGISTERED_PHASE_WINDOW = 60; // PHASE-013 window, widened by the
 // the module itself is phase-ready since 12 — the widening is the
 // DECLARED registration phase of the 060 contract quartet per the
 // master plan §0b's own letter "window 59 → 60 declared", never a
-// silent count drift).
+// silent count drift) + 61 (the PHASE-061 declaration — the W-195
+// widening, dated 2026-12-13: the pos.loyalty-activity contract
+// registers over the pos module's own 0212 loyalty registers; the pos
+// module's data phase itself widens 16 → 61 in MODULE_DATA_PHASE the
+// same increment — the window and the module phase move TOGETHER,
+// declared, never silent).
 
 /** Financial reports must carry the §11 minimum assertion set (§16 checklist). */
 const FINANCIAL_MINIMUM_ASSERTIONS: Readonly<Record<string, readonly string[]>> = Object.freeze({

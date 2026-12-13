@@ -1,0 +1,3 @@
+npm warn Unknown project config "hoist-pattern". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+== i18n key parity: ar=10208 keys, en=10208 keys ==
+ar/en catalogs at 100% key parity; no empty values.

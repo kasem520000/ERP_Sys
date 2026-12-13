@@ -6,6 +6,7 @@ import { AuditService } from "../../modules/audit/api/audit";
 import { DrizzleAuditStore } from "../../modules/audit/infrastructure/drizzle-audit.store";
 import { PostingService } from "../../modules/accounting/application/posting-service";
 import { PartnerSubledgerService } from "../../modules/partners/application/subledger-service";
+import { InboxService } from "../../modules/notifications/application/inbox-service";
 import { LoyaltyService } from "../../modules/pos/application/loyalty-service";
 import {
   LoyaltyAccountExistsError,
@@ -114,7 +115,11 @@ async function ledgerJournal(ledgerRowId: string): Promise<
 
 beforeAll(async () => {
   fixture = await setupSalesFixture();
-  loyalty = new LoyaltyService(audit, posting);
+  // PHASE-061 (W-195 — T-03, dated 2026-12-13): the tier-flip inbox leg joins
+  // the constructor (the third param — the crm-family inbox; the W-194
+  // golden re-proven unchanged against the widened signature; the empty
+  // tier ladders on these programs fire no flip, so the suite's 8/8 stand).
+  loyalty = new LoyaltyService(audit, posting, new InboxService());
   suClient = await su();
 
   await withTenant(TENANT_S, async () => {

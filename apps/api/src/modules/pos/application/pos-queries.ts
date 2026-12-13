@@ -41,6 +41,22 @@ export interface ShiftCashRow {
   posInvoiceCount: number;
 }
 
+/** PHASE-061 (W-195 — T-03): the per-day loyalty flows row (the
+ * pos.loyalty-activity contract's own shape — points by kind + the
+ * valuations the journals posted at). */
+export interface LoyaltyActivityRow {
+  date: string;
+  enrollments: number;
+  earnedPoints: number;
+  redeemedPoints: number;
+  expiredPoints: number;
+  adjustedPoints: number;
+  earnedValue: string;
+  redeemedValue: string;
+  expiredValue: string;
+  adjustedValue: string;
+}
+
 function branchScopeFilter(ids: readonly string[] | null, column: SQL): SQL {
   if (ids === null || ids === undefined) {
     return sql`TRUE`;
@@ -169,5 +185,90 @@ export class PosQueriesService {
       LIMIT 200
     `);
     return rows.rows as unknown as ShiftCashRow[];
+  }
+
+  // -- PHASE-061 (W-195 — T-03): the loyalty-activity report reads
+  // (the pos.loyalty-activity contract's own twin — the enrollment +
+  // earn/redeem/expiry flows per day, and the G-77 per-account ledger tie
+  // as the contract's block-on-fail assertion; the 0206 report-contract
+  // law: the registers' own reads, zero parallel computation).
+
+  /** The per-day loyalty flows over the window: enrollments (the
+   * accounts' own enrollment days) FULL-JOINed with the ledger's per-kind
+   * per-day folds (points + the valuations the journals posted at). */
+  async loyaltyActivity(input: {
+    fromDate: string;
+    toDate: string;
+  }): Promise<LoyaltyActivityRow[]> {
+    const tx = requireTenantContext().tx!;
+    const rows = await tx.execute(sql`
+      WITH tx AS (
+        SELECT l.created_at::date AS d, l.kind, l.points,
+               COALESCE(l.valuation, 0) AS v
+        FROM loyalty_transactions l
+        WHERE l.created_at::date BETWEEN ${input.fromDate} AND ${input.toDate}
+      ), enr AS (
+        SELECT a.enrolled_at::date AS d, count(*)::int AS n
+        FROM loyalty_accounts a
+        WHERE a.enrolled_at::date BETWEEN ${input.fromDate} AND ${input.toDate}
+        GROUP BY 1
+      )
+      SELECT COALESCE(tx.d, enr.d)::text AS "date",
+             COALESCE(MAX(enr.n), 0) AS "enrollments",
+             COALESCE(SUM(tx.points) FILTER (WHERE tx.kind = 'EARN'), 0)::int AS "earnedPoints",
+             COALESCE(SUM(tx.points) FILTER (WHERE tx.kind = 'REDEEM'), 0)::int AS "redeemedPoints",
+             COALESCE(SUM(tx.points) FILTER (WHERE tx.kind = 'EXPIRE'), 0)::int AS "expiredPoints",
+             COALESCE(SUM(tx.points) FILTER (WHERE tx.kind = 'ADJUST'), 0)::int AS "adjustedPoints",
+             COALESCE(SUM(tx.v) FILTER (WHERE tx.kind = 'EARN'), 0)::text AS "earnedValue",
+             COALESCE(SUM(tx.v) FILTER (WHERE tx.kind = 'REDEEM'), 0)::text AS "redeemedValue",
+             COALESCE(SUM(tx.v) FILTER (WHERE tx.kind = 'EXPIRE'), 0)::text AS "expiredValue",
+             COALESCE(SUM(tx.v) FILTER (WHERE tx.kind = 'ADJUST'), 0)::text AS "adjustedValue"
+      FROM tx FULL JOIN enr ON enr.d = tx.d
+      GROUP BY COALESCE(tx.d, enr.d)
+      ORDER BY COALESCE(tx.d, enr.d)
+    `);
+    return rows.rows as unknown as LoyaltyActivityRow[];
+  }
+
+  /**
+   * THE G-77 PER-ACCOUNT LEDGER TIE (the report's block-on-fail
+   * assertion input): the per-account fold (the ONE derivation — Σ EARN −
+   * Σ REDEEM − Σ EXPIRE − Σ ADJUST) versus the LEDGER TAIL's own
+   * balance_after stamp (the running evidence the writers append at every
+   * row). The tie is ONLY meaningful because the two sides derive
+   * independently — the fold from the per-kind sums, the stamp side from
+   * the last row's running balance; any writer that ever stamped a row
+   * wrong breaks the equality EXACTLY where it erred. `violations` is
+   * per-account (the block-on-fail surfaces the count, never a silent
+   * pass); accounts with zero rows fold 0 and tie trivially (excluded).
+   */
+  async loyaltyG77Tie(): Promise<{
+    foldSide: number;
+    stampSide: number;
+    violations: number;
+  }> {
+    const tx = requireTenantContext().tx!;
+    const rows = await tx.execute(sql`
+      WITH folds AS (
+        SELECT l.account_id AS "accountId",
+               COALESCE(SUM(l.points) FILTER (WHERE l.kind = 'EARN'), 0)::int
+                 - COALESCE(SUM(l.points) FILTER (WHERE l.kind = 'REDEEM'), 0)::int
+                 - COALESCE(SUM(l.points) FILTER (WHERE l.kind = 'EXPIRE'), 0)::int
+                 - COALESCE(SUM(l.points) FILTER (WHERE l.kind = 'ADJUST'), 0)::int AS outstanding
+        FROM loyalty_transactions l
+        GROUP BY l.account_id
+      ), tails AS (
+        SELECT DISTINCT ON (l.account_id) l.account_id AS "accountId", l.balance_after AS "balanceAfter"
+        FROM loyalty_transactions l
+        ORDER BY l.account_id, l.created_at DESC, l.id DESC
+      )
+      SELECT COALESCE(SUM(f.outstanding), 0)::int AS "foldSide",
+             COALESCE(SUM(t."balanceAfter"), 0)::int AS "stampSide",
+             COALESCE(count(*) FILTER (WHERE f.outstanding <> t."balanceAfter"), 0)::int AS violations
+      FROM folds f
+      JOIN tails t ON t."accountId" = f."accountId"
+    `);
+    const row = (rows.rows as unknown as { foldSide: number; stampSide: number; violations: number }[])[0];
+    return { foldSide: row?.foldSide ?? 0, stampSide: row?.stampSide ?? 0, violations: row?.violations ?? 0 };
   }
 }
