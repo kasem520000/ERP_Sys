@@ -4,6 +4,7 @@ import {
   Get,
   HttpCode,
   HttpStatus,
+  Inject,
   Param,
   Post,
   Query,
@@ -84,7 +85,13 @@ const statusSchema = z.object({
 
 @Controller("api/v1/pos/loyalty")
 export class LoyaltyController {
-  constructor(private readonly loyalty: LoyaltyService) {}
+  constructor(
+    // PHASE-061 (W-199 — the honest DI repair): the EXPLICIT @Inject (a
+    // fully-bare constructor resolves as ZERO dependencies under the
+    // esbuild/tsx plane — every route would have crashed on the undefined
+    // service; annotation-only, zero behavior change).
+    @Inject(LoyaltyService) private readonly loyalty: LoyaltyService,
+  ) {}
 
   @Post("programs")
   @HttpCode(HttpStatus.CREATED)

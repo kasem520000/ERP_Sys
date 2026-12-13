@@ -33,8 +33,13 @@ import { POLICY_ACTOR_ID } from "../invoices";
 export class PosSaleService {
   constructor(
     @Inject(AuditService) private readonly audit: AuditService,
-    private readonly invoices: SalesInvoiceService,
-    private readonly creditNotes: CreditNoteService,
+    // PHASE-061 (W-199 — the honest DI repair): the EXPLICIT @Inject on
+    // every param (the esbuild/tsx plane never emits design:paramtypes —
+    // bare trailing params resolved as silent undefined legs; the external
+    // push + the whole counter surface ride this service through the DI
+    // graph, the legs must be live; annotation-only, zero behavior change).
+    @Inject(SalesInvoiceService) private readonly invoices: SalesInvoiceService,
+    @Inject(CreditNoteService) private readonly creditNotes: CreditNoteService,
   ) {}
 
   /**

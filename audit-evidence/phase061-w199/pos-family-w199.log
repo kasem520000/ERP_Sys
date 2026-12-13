@@ -1,0 +1,10 @@
+ ✓ src/__db__/pos/pos-depth-explain-budgets.db.spec.ts (8 tests) 1170ms
+ ✓ src/__db__/pos/gift-cards.db.spec.ts (6 tests) 924ms
+ ✓ src/__db__/pos/e-receipts.db.spec.ts (6 tests) 383ms
+ ✓ src/__db__/pos/golden.spec.ts (5 tests) 294ms
+ ✓ src/__db__/pos/pos-ext-api.db.spec.ts (9 tests) 246ms
+ ✓ src/__db__/pos/loyalty-sweep-tiers.db.spec.ts (6 tests) 223ms
+ ✓ src/__db__/pos/gift-card-liability.db.spec.ts (4 tests) 227ms
+ ✓ src/__db__/pos/loyalty-core.db.spec.ts (8 tests) 114ms
+ Test Files  8 passed (8)
+      Tests  52 passed (52)

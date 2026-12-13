@@ -6088,6 +6088,35 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/pos/gift-cards/cards/:id/void",
     permission: "pos.gift_cards",
   },
+  // PHASE-061 (W-199 — T-07, dated 2026-12-13): the external-POS token
+  // admin family binds the 0215-seeded pos.api_tokens key (keys-seed-first
+  // honored: the seed landed at W-193, the routes bind it in this service
+  // wave). ROUTE_PERMISSIONS 1,709 → 1,713 (the FOUR routes: the token
+  // register — issue/list — + the rotation pair + the revoke; the risky
+  // surface's own key, never folded into a broader one — the matrix §3.37
+  // disclosure; THE ORDER-PUSH ENDPOINT IS NOT HERE — it rides
+  // PUBLIC_ROUTES + the token plane below, the 055 public-auth floor:
+  // the presented token IS the credential, never a staff session).
+  {
+    method: "GET",
+    path: "/api/v1/pos/tokens",
+    permission: "pos.api_tokens",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/pos/tokens",
+    permission: "pos.api_tokens",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/pos/tokens/:id/rotate",
+    permission: "pos.api_tokens",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/pos/tokens/:id/revoke",
+    permission: "pos.api_tokens",
+  },
   {
     method: "GET",
     path: "/api/v1/crm/tasks",
@@ -9746,10 +9775,38 @@ export const PUBLIC_ROUTES: readonly { method: string; path: string }[] = [
   // device JWT — its own HMAC domain; the staff route table is
   // unreachable from the portal plane). PUBLIC_ROUTES 30 → 31.
   { method: "POST", path: "/api/v1/portal/login" },
+  // PHASE-061 (W-199 — T-07, dated 2026-12-13): THE EXTERNAL-POS ORDER
+  // PUSH — POST /api/v1/pos/external/orders (the acceptance #5's own
+  // route; the 055 api-keys public floor verbatim): the presented
+  // `pos_live_…` token IS the credential — a third-party register holds
+  // no session and no staff identity; the 0217 SECURITY DEFINER
+  // projection resolves the exact SHA-256 hash pre-GUC, then the
+  // service re-validates under RLS (the tenant GUC from the resolution's
+  // own OUTPUT). The typed refusals render identically at the credential
+  // plane (POS_TOKEN_INVALID generic — no existence oracle, A7 parity);
+  // the per-token numeric rate window + the orders:push scope floor +
+  // the per-action feature re-read live at the endpoint. THE
+  // IDEMPOTENCY CARVE-OUT (the dated amendment, disclosed below at
+  // isIdempotencyExempt): this public POST is an ORDER WRITE, never the
+  // session-creating §1.5 class — the global POST guard's
+  // Idempotency-Key requirement rides it. PUBLIC_ROUTES 31 → 32.
+  { method: "POST", path: "/api/v1/pos/external/orders" },
 ];
 
 /** Routes whose POSTs require an Idempotency-Key header (IDEMPOTENCY §1). */
 export function isIdempotencyExempt(method: string, path: string): boolean {
+  // PHASE-061 (W-199 — T-07, dated 2026-12-13): THE HONEST CARVE-OUT — the
+  // external-POS order push rides PUBLIC_ROUTES (the presented token IS
+  // the credential) but is an ORDER WRITE, never the §1.5
+  // session-creating/provider-delivery class the blanket exemption was
+  // sized for: the global POST guard's Idempotency-Key requirement rides
+  // it (the D-07 letter — "Idempotency-Key REQUIRED (the global POST
+  // guard)"; the replay itself is the INV-013 (terminal, external
+  // receipt number) pair at the submit seam). The first public route to
+  // carry the carve-out — disclosed here, never a silent exception.
+  if (method === "POST" && pathMatches("/api/v1/pos/external/orders", path)) {
+    return false;
+  }
   return PUBLIC_ROUTES.some(
     (route) => route.method === method && (route.path.endsWith(":token") || pathMatches(route.path, path)),
   );

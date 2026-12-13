@@ -1,4 +1,4 @@
-import { Body, Controller, Get, HttpCode, HttpStatus, Param, Post, Put, Query, Req } from "@nestjs/common";
+import { Body, Controller, Get, HttpCode, HttpStatus, Inject, Param, Post, Put, Query, Req } from "@nestjs/common";
 import type { Request } from "express";
 import { z } from "zod";
 
@@ -122,12 +122,17 @@ const checkLineSchema = z.object({
 @Controller("api/v1/pos")
 export class PosController {
   constructor(
-    private readonly terminals: PosTerminalService,
-    private readonly shiftFlow: PosShiftFlowService,
-    private readonly floor: PosFloorService,
-    private readonly receipts: PosReceiptService,
-    private readonly zreports: PosZReportService,
-    private readonly posSales: PosSaleService,
+    // PHASE-061 (W-199 — the honest DI repair): the EXPLICIT @Inject on
+    // every param (the esbuild/tsx plane never emits design:paramtypes —
+    // a fully-bare constructor resolves as ZERO dependencies, every leg a
+    // silent undefined; annotation-only, zero behavior change — the
+    // delivered stages 1–11 surface untouched otherwise).
+    @Inject(PosTerminalService) private readonly terminals: PosTerminalService,
+    @Inject(PosShiftFlowService) private readonly shiftFlow: PosShiftFlowService,
+    @Inject(PosFloorService) private readonly floor: PosFloorService,
+    @Inject(PosReceiptService) private readonly receipts: PosReceiptService,
+    @Inject(PosZReportService) private readonly zreports: PosZReportService,
+    @Inject(PosSaleService) private readonly posSales: PosSaleService,
   ) {}
 
   // -- terminal registry (T2; pos.terminals.manage) --------------------------

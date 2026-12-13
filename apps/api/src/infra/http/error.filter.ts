@@ -822,6 +822,30 @@ import {
   GiftCardNotActiveError,
   GiftCardVoidFloorError,
 } from "../../modules/pos/domain/gift-card-errors";
+// PHASE-061 (W-199 — T-07): the external-POS token plane's typed family
+// (the W-186 same-increment law): the credential plane (401: the required +
+// the generic invalid — the A7 no-existence oracle), the register floors
+// (403: revoked/expired/scope; 404: the A7 register + the payload-ref
+// resolutions; 409: the rotation pair law), the per-token rate window
+// (429 + the Retry-After), and the validation floors (422). Registered in
+// the SAME wave as the writers (never the silent fall-through class).
+import {
+  PosExternalBarcodeUnknownError,
+  PosExternalCustomerUnknownError,
+  PosExternalOrderInvalidError,
+  PosExternalTerminalUnknownError,
+  PosTokenExpiredError,
+  PosTokenInvalidError,
+  PosTokenNameRequiredError,
+  PosTokenNotFoundError,
+  PosTokenRateLimitedError,
+  PosTokenRequiredError,
+  PosTokenRevokedError,
+  PosTokenRotationPairError,
+  PosTokenScopeRequiredError,
+  PosTokenScopeUnknownError,
+  PosTokenScopesRequiredError,
+} from "../../modules/pos/domain/pos-external-errors";
 // PHASE-056 (W-100 — T-05, D-09): the payment-link lifecycle's typed
 // family — the not-founds (404; A7 parity: an unknown token, a malformed
 // token, and a foreign tenant's token render identically, never an
@@ -2645,6 +2669,47 @@ function domainStatus(error: DomainError): number {
   ) {
     return HttpStatus.UNPROCESSABLE_ENTITY;
   }
+  // PHASE-061 (W-199 — T-07, D-07 — the 055 api-keys family's statuses
+  // adapted): the credential plane (401 — the required + the GENERIC
+  // invalid, never an existence oracle; A7 parity), the register floors
+  // (403 — the revoked/expired/scope refusals; frozen evidence), the A7
+  // register + payload-ref resolutions (404 — the token, the terminal,
+  // the customer, the barcode all render identically for unknown vs
+  // foreign), the rotation pair law (409 — a non-ACTIVE token never
+  // rotates), the per-token numeric window (429 + the window-reset
+  // Retry-After via retryAfterOf), and the validation floors (422).
+  if (error instanceof PosTokenRequiredError || error instanceof PosTokenInvalidError) {
+    return HttpStatus.UNAUTHORIZED;
+  }
+  if (
+    error instanceof PosTokenRevokedError ||
+    error instanceof PosTokenExpiredError ||
+    error instanceof PosTokenScopeRequiredError
+  ) {
+    return HttpStatus.FORBIDDEN;
+  }
+  if (
+    error instanceof PosTokenNotFoundError ||
+    error instanceof PosExternalTerminalUnknownError ||
+    error instanceof PosExternalCustomerUnknownError ||
+    error instanceof PosExternalBarcodeUnknownError
+  ) {
+    return HttpStatus.NOT_FOUND;
+  }
+  if (error instanceof PosTokenRotationPairError) {
+    return HttpStatus.CONFLICT;
+  }
+  if (error instanceof PosTokenRateLimitedError) {
+    return HttpStatus.TOO_MANY_REQUESTS;
+  }
+  if (
+    error instanceof PosTokenNameRequiredError ||
+    error instanceof PosTokenScopesRequiredError ||
+    error instanceof PosTokenScopeUnknownError ||
+    error instanceof PosExternalOrderInvalidError
+  ) {
+    return HttpStatus.UNPROCESSABLE_ENTITY;
+  }
   // PHASE-060 (W-186 — T-13, D-14): the customer portal's typed
   // statuses — the credential plane (401: the login + the session render
   // the SHAPE-UNIFORM refusal — unknown, malformed, suspended, tampered
@@ -2691,6 +2756,12 @@ function retryAfterOf(error: DomainError): number | undefined {
   // below 1 — the RATE_LIMITED precedent's own arithmetic, computed at
   // the limiter).
   if (error instanceof ApiKeyRateLimitedError) {
+    return error.retryAfterSeconds;
+  }
+  // PHASE-061 (W-199 — T-07): the external-POS token plane's per-token
+  // numeric window — the same window-reset semantics (computed at the
+  // in-memory limiter, ceiled, never below 1).
+  if (error instanceof PosTokenRateLimitedError) {
     return error.retryAfterSeconds;
   }
   // PHASE-059 (W-157 — T-05, D-05): the quota ceiling's window-reset

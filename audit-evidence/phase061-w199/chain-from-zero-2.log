@@ -1,0 +1,6 @@
+[chain-run-2] CHAIN_217_APPLIED — schema_version=217 · journal=217
+[chain-run-2] pos_api_token_by_hash exists=true · security_definer=true
+[chain-run-2] fn grants: erp_app:EXECUTE | erp_definer:EXECUTE
+[chain-run-2] outbound source_type union members=11 · POS_E_RECEIPT=true
+[chain-run-2] [check-rls] exit=0 :: > tsx scripts/check-rls.ts | [check-rls] OK — 472 catalog tables
+[chain-run-2] SCRATCH_STOPPED exit=0

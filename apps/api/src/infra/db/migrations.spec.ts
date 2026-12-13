@@ -812,7 +812,12 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // outbox CHECK widening disclosed at the migration's own header; the
     // chain 215 -> 216. This reader's copy extended in the SAME
     // increment (the W-134 mirror class).
-    expect(files.at(-1)?.tag).toBe("0216_pos_e_receipt");
+    // PHASE-061 (W-199 — T-07, dated 2026-12-13): THE HONEST SIXTH SLOT —
+    // 0217 the external-POS token resolution (erp.pos_api_token_by_hash,
+    // the 055 0159 precedent adapted: pre-tenant exact-hash SECURITY
+    // DEFINER projection; DATA-ONLY: one function + grants, the catalog
+    // 472 UNCHANGED). The chain 216 -> 217 (the same mirror class).
+    expect(files.at(-1)?.tag).toBe("0217_pos_ext_push");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {

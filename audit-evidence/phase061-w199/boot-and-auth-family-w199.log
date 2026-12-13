@@ -1,0 +1,14 @@
+ ✓ src/__db__/identity-flows.db.spec.ts (21 tests) 5315ms
+   ✓ login + progressive lockout (R-01, R-02, acceptance 1/2) > argon2id-verified login issues a rotating session and records user.login  423ms
+   ✓ login + progressive lockout (R-01, R-02, acceptance 1/2) > progressive lockout: N failures → temporary lock, never permanent; counters reset on success (R-01)  1049ms
+   ✓ session windows + rotation (M-01, M-02, M-04, M-10) > owner revokes another user's session — dead immediately (M-10)  318ms
+   ✓ session windows + rotation (M-01, M-02, M-04, M-10) > password reset consume revokes every session (M-08 + AUTHENTICATION §4)  317ms
+   ✓ TOTP MFA (M-06, M-07, acceptance 3) > enroll → verify confirms; same-code replay rejected; recovery codes single-use  678ms
+   ✓ invitations (acceptance flow; single-use/expiry/revocation) > issue → accept creates membership + PENDING user path with password; token single-use  327ms
+   ✓ route × role permission checklist (acceptance 5) > every protected route: owner template grants it, viewer template does not (identity/audit plane)  393ms
+ ✓ src/__db__/api_platform/public-auth.db.spec.ts (7 tests) 1034ms
+ ✓ src/__db__/sales/golden.spec.ts (10 tests) 879ms
+ ✓ src/__db__/sales/returns.db.spec.ts (5 tests) 705ms
+ ✓ src/__db__/sales/composites-golden.spec.ts (4 tests) 185ms
+ Test Files  5 passed (5)
+      Tests  47 passed (47)

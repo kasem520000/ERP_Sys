@@ -60,8 +60,13 @@ export interface EReceiptDispatchOutcome {
 export class EReceiptService {
   constructor(
     @Inject(AuditService) private readonly audit: AuditService,
-    private readonly outbox: OutboxService,
-    private readonly templates: TemplateService,
+    // PHASE-061 (W-199 — the honest DI repair, defensive): the EXPLICIT
+    // @Inject on every param (the esbuild/tsx plane never emits
+    // design:paramtypes; this service is constructed manually inside the
+    // sale UoW today — the annotations keep it DI-safe for any future
+    // provider registration).
+    @Inject(OutboxService) private readonly outbox: OutboxService,
+    @Inject(TemplateService) private readonly templates: TemplateService,
   ) {}
 
   /**

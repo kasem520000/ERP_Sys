@@ -106,7 +106,12 @@ export function nextTier(
 export class LoyaltyService {
   constructor(
     @Inject(AuditService) private readonly audit: AuditService,
-    private readonly posting: PostingService,
+    // PHASE-061 (W-199 — the honest DI repair): the EXPLICIT @Inject — the
+    // esbuild/tsx plane never emits design:paramtypes, so a bare param in a
+    // 3-slot constructor is a HOLE in the dense dependency array (the
+    // AppModule boot's hard failure self-caught at this wave; the standing
+    // explicit-injection discipline restored — never a second bare param).
+    @Inject(PostingService) private readonly posting: PostingService,
     // PHASE-061 (W-195 — T-03): the tier-flip inbox leg (the crm family —
     // the customer-retention plane; the notifications union's own member,
     // no new migration slot exists this wave — the honest category reuse

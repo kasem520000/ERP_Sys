@@ -31,11 +31,23 @@ import { GiftCardService } from "./application/gift-card-service";
 // own writer (the register flip + the breakage journal + G-78's expiry
 // leg, the pg-boss nightly pass).
 import { GiftCardExpirySweepService } from "./application/gift-card-expiry-sweep-service";
+// PHASE-061 (W-199 — T-07, D-07): the external-POS API — the scoped-token
+// lifecycle (the 055 api-keys shape adapted: the hash-only issuance, the
+// show-once reveal, the rotation pair, the per-token rate window) + the
+// order-push service (the SAME PosSaleService.submitOffline seam — never
+// a second sale path).
+import { PosApiTokenService } from "./application/pos-api-token-service";
+import { PosExternalOrderService } from "./application/pos-external-order-service";
 import { registerLoyaltyJobs } from "./infrastructure/loyalty-expiry.job";
 import { registerGiftCardJobs } from "./infrastructure/gift-card-expiry.job";
 import { PosController } from "./presentation/pos.controller";
 import { LoyaltyController } from "./presentation/loyalty.controller";
 import { GiftCardsController } from "./presentation/gift-cards.controller";
+// PHASE-061 (W-199 — T-07): the token admin console (the session plane —
+// the 0215-seeded pos.api_tokens key) + the public order-push endpoint
+// (the token plane — PUBLIC_ROUTES 31 → 32).
+import { PosApiTokensController } from "./presentation/pos-api-tokens.controller";
+import { PosExternalController } from "./presentation/pos-external.controller";
 
 /**
  * POS module (PHASE-016): the terminal layer over sales — terminal
@@ -51,7 +63,14 @@ import { GiftCardsController } from "./presentation/gift-cards.controller";
  */
 @Module({
   imports: [AccountingModule, AuditModule, TreasuryModule, SalesModule, NotificationsModule],
-  controllers: [PosController, LoyaltyController, GiftCardsController],
+  controllers: [
+    PosController,
+    LoyaltyController,
+    GiftCardsController,
+    // PHASE-061 (W-199 — T-07): the token admin console + the public push.
+    PosApiTokensController,
+    PosExternalController,
+  ],
   providers: [
     PosTerminalService,
     PosShiftFlowService,
@@ -70,6 +89,11 @@ import { GiftCardsController } from "./presentation/gift-cards.controller";
     // PHASE-061 (W-197 — T-05): the gift-card expiry sweep engine (the
     // pg-boss job's own body; plain-callable for the specs).
     GiftCardExpirySweepService,
+    // PHASE-061 (W-199 — T-07): the external-POS token lifecycle (the
+    // 0214 register's ONLY writer) + the order-push service (the same
+    // PosSaleService.submitOffline seam the sync plane rides).
+    PosApiTokenService,
+    PosExternalOrderService,
   ],
   exports: [PosTerminalService, PosShiftFlowService, PosFloorService, PosZReportService, LoyaltyService, GiftCardService],
 })

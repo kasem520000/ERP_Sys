@@ -1379,6 +1379,14 @@ export const MIGRATIONS: readonly string[] = [
   // CHECK widening is the seam's own demand — disclosed at the
   // migration's own header. The chain 215 → 216.
   "0216_pos_e_receipt",
+  // PHASE-061 (W-199 — T-07, dated 2026-12-13): THE HONEST SIXTH SLOT —
+  // 0217 the external-POS token resolution (erp.pos_api_token_by_hash —
+  // the 055 0159 api_key_by_hash precedent verbatim adapted: the
+  // pre-tenant exact-hash SECURITY DEFINER projection; RLS cannot
+  // serve the lookup, the tenant GUC is the resolution's OUTPUT).
+  // DATA-ONLY (zero tables — the catalog 472 UNCHANGED; ONE function +
+  // grants; the 0216 fifth-slot class). The chain 216 → 217.
+  "0217_pos_ext_push",
 ];
 
 /**

@@ -50,7 +50,11 @@ import {
 export class GiftCardService {
   constructor(
     @Inject(AuditService) private readonly audit: AuditService,
-    private readonly posting: PostingService,
+    // PHASE-061 (W-199 — the honest DI repair): the EXPLICIT @Inject (the
+    // bare trailing param resolved as a silent undefined under the
+    // esbuild/tsx plane — the console's first HTTP call would have
+    // crashed; the explicit-injection discipline restored).
+    @Inject(PostingService) private readonly posting: PostingService,
   ) {}
 
   // -- the register -----------------------------------------------------------

@@ -168,7 +168,10 @@ export interface LoyaltySweepOutcome {
 export class LoyaltyExpirySweepService {
   constructor(
     @Inject(AuditService) private readonly audit: AuditService,
-    private readonly posting: PostingService,
+    // PHASE-061 (W-199 — the honest DI repair): the EXPLICIT @Inject (the
+    // bare param was a HOLE in the dense dependency array — the AppModule
+    // boot's hard failure self-caught at this wave).
+    @Inject(PostingService) private readonly posting: PostingService,
     @Inject(InboxService) private readonly inbox: InboxService,
   ) {}
 

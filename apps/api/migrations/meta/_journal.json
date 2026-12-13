@@ -1512,6 +1512,13 @@
       "when": 1797057600000,
       "tag": "0216_pos_e_receipt",
       "breakpoints": true
+    },
+    {
+      "idx": 217,
+      "version": "7",
+      "when": 1797132000000,
+      "tag": "0217_pos_ext_push",
+      "breakpoints": true
     }
   ],
   "version": "7"

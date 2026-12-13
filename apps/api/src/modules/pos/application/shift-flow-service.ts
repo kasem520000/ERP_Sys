@@ -21,7 +21,10 @@ import {
 export class PosShiftFlowService {
   constructor(
     @Inject(AuditService) private readonly audit: AuditService,
-    private readonly shifts: ShiftService,
+    // PHASE-061 (W-199 — the honest DI repair): the EXPLICIT @Inject (the
+    // bare trailing param resolved as a silent undefined under the
+    // esbuild/tsx plane; annotation-only, zero behavior change).
+    @Inject(ShiftService) private readonly shifts: ShiftService,
   ) {}
 
   /** The OPEN shift on a terminal's till, if any (the sale screen's badge). */
