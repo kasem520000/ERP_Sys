@@ -11377,3 +11377,27 @@ export interface GiftCardLiabilityTieRow {
   registerSide: string;
   tied: boolean;
 }
+
+/**
+ * PHASE-062 (W-212 — T-04, D-05): the bulk operations job view (the
+ * 0221 register's row, camelCase per the store's SELECT aliases) —
+ * the panel's live-progress poll (GET /ux/bulk-operations/:id) and
+ * the history list (GET /ux/bulk-operations).
+ */
+export interface BulkOperationJobView {
+  id: string;
+  createdBy: string;
+  op: string;
+  surfaceKey: string;
+  targetIds: string[];
+  params: Record<string, unknown>;
+  status: "pending" | "running" | "completed" | "completed_with_errors" | "cancelled";
+  progressDone: number;
+  progressTotal: number;
+  results: Array<{ id: string; ok: boolean; error?: string }>;
+  undoOf: string | null;
+  error: string | null;
+  startedAt: string | null;
+  finishedAt: string | null;
+  createdAt: string;
+}

@@ -26,10 +26,12 @@ import type { CustomFieldDefinitionRow, PartnerRow } from "../lib/api-types";
 import { bffFetch } from "../lib/client-api";
 import {
   customFieldValueLabel,
+  formatMessage,
   localizedMasterDataError,
   localizedName,
   statusTone,
 } from "../lib/messages";
+import { BulkActionsBar } from "./bulk-actions-bar";
 import { LinkButton } from "./link-button";
 import { ErrorNotice } from "./notices";
 import { activeLocaleHeader } from "./table-header";
@@ -42,6 +44,7 @@ export function PartnersTable({
   initialHasMore,
   initialNextCursor,
   customFieldDefinitions = [],
+  permissions = [],
 }: {
   locale: Locale;
   initialRows: readonly PartnerRow[];
@@ -51,6 +54,11 @@ export function PartnersTable({
    *  surface) — one dynamic column per definition, defensive on missing
    *  values (em dash). */
   customFieldDefinitions?: readonly CustomFieldDefinitionRow[];
+  /** PHASE-062 (W-212 — FD-01): the session's permission keys — the bulk
+   *  plane's client intersection input (the runner key enables the
+   *  selection column; the bar intersects the op keys per selection;
+   *  the server re-checks everything at execution). */
+  permissions?: readonly string[];
 }): JSX.Element {
   const d = getDictionary(locale);
   const router = useRouter();
@@ -64,6 +72,11 @@ export function PartnersTable({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [sort, setSort] = useState<DataTableSort[]>([]);
+  // PHASE-062 (W-212 — FD-01): the row-selection state — the bulk plane's
+  // own selection (the runner key enables the column; the bar's client
+  // intersection filters the ops; the server re-checks at execution).
+  const bulkEnabled = permissions.includes("ux.bulk-operations.execute");
+  const [selected, setSelected] = useState<Set<string>>(new Set());
   const runRef = useRef(0);
   const skipInitialLoad = useRef(true);
 
@@ -114,6 +127,16 @@ export function PartnersTable({
 
   return (
     <div className="flex flex-col gap-3">
+      {bulkEnabled && (
+        <BulkActionsBar
+          locale={locale}
+          surfaceKey="partners.list"
+          rows={rows.map((row) => ({ id: row.id, status: row.status, deletedAt: row.deletedAt }))}
+          selected={selected}
+          permissions={permissions}
+          onChanged={() => void loadPage(undefined, { pushHistory: false })}
+        />
+      )}
       <div className="flex flex-wrap items-end gap-3">
         <div className="w-full max-w-xs">
           <SearchInput
@@ -236,6 +259,11 @@ export function PartnersTable({
         sort={sort}
         onSortChange={setSort}
         loading={busy && rows.length === 0}
+        selected={bulkEnabled ? selected : undefined}
+        onSelectedChange={bulkEnabled ? setSelected : undefined}
+        selectionLabel={
+          bulkEnabled ? (count: number) => formatMessage(d.bulkSelectedCount, { count }) : undefined
+        }
         rowActions={[
           {
             id: "open",

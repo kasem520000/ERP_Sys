@@ -40,6 +40,28 @@ export interface Dictionary {
   brandingSaved: string;
   brandingNeedsColorOrLogo: string;
   brandingHexHint: string;
+  // PHASE-062 (W-212 — FD-01): the bulk actions plane's labels (the
+  // L1-21 batch-operations home — the intersection menu, the live
+  // progress, the reversal-only undo).
+  bulkActionsTitle: string;
+  bulkSelectedCount: string;
+  bulkSelectionRequired: string;
+  bulkNoApplicableOp: string;
+  bulkRun: string;
+  bulkCancelJob: string;
+  bulkUndo: string;
+  bulkPending: string;
+  bulkRunning: string;
+  bulkCompleted: string;
+  bulkCompletedWithErrors: string;
+  bulkCancelled: string;
+  bulkProgressOf: string;
+  bulkHistoryTitle: string;
+  bulkHistoryEmpty: string;
+  bulkNeedsFeature: string;
+  bulkOpPartnersActivate: string;
+  bulkOpPartnersDeactivate: string;
+  bulkOpPartnersArchive: string;
   signOut: string;
   loading: string;
   phaseNote: string;
@@ -11000,6 +11022,25 @@ const ar: Dictionary = {
   brandingSaved: "تم الحفظ",
   brandingNeedsColorOrLogo: "يتطلب شعاراً أو لوناً أساسياً قبل التفعيل",
   brandingHexHint: "صيغة HEX من ستة أرقام تبدأ بالمربّع #",
+  bulkActionsTitle: "العمليات الجماعية",
+  bulkSelectedCount: "تم تحديد {count} صفوف",
+  bulkSelectionRequired: "حدّد صفاً واحداً على الأقل أولاً",
+  bulkNoApplicableOp: "لا عملية تنطبق على التحديد كاملاً — راجع حالة الصفوف",
+  bulkRun: "تنفيذ",
+  bulkCancelJob: "إلغاء المهمة",
+  bulkUndo: "تراجع",
+  bulkPending: "قيد الانتظار",
+  bulkRunning: "جارٍ التنفيذ…",
+  bulkCompleted: "اكتملت",
+  bulkCompletedWithErrors: "اكتملت مع أخطاء",
+  bulkCancelled: "ملغاة",
+  bulkProgressOf: "تم {done} من {total}",
+  bulkHistoryTitle: "سجل العمليات الجماعية",
+  bulkHistoryEmpty: "لا عمليات جماعية بعد",
+  bulkNeedsFeature: "تتطلب خطة مؤهلة (Business أو Enterprise)",
+  bulkOpPartnersActivate: "تنشيط الشركاء المحددين",
+  bulkOpPartnersDeactivate: "تعطيل الشركاء المحددين",
+  bulkOpPartnersArchive: "أرشفة الشركاء المحددين",
   signOut: "تسجيل الخروج",
   loading: "جارٍ التحميل...",
   phaseNote: "واجهة المرحلة 003 (PHASE-003) — الدخول والجلسات والشاشات الإدارية عبر وسيط الويب الآمن (BFF).",
@@ -21916,6 +21957,25 @@ const en: Dictionary = {
   brandingSaved: "Saved",
   brandingNeedsColorOrLogo: "A logo or a primary color is required before enabling",
   brandingHexHint: "Six-digit HEX form starting with #",
+  bulkActionsTitle: "Bulk actions",
+  bulkSelectedCount: "{count} rows selected",
+  bulkSelectionRequired: "Select at least one row first",
+  bulkNoApplicableOp: "No operation applies to the whole selection — check the row statuses",
+  bulkRun: "Run",
+  bulkCancelJob: "Cancel job",
+  bulkUndo: "Undo",
+  bulkPending: "Pending",
+  bulkRunning: "Running…",
+  bulkCompleted: "Completed",
+  bulkCompletedWithErrors: "Completed with errors",
+  bulkCancelled: "Cancelled",
+  bulkProgressOf: "{done} of {total} done",
+  bulkHistoryTitle: "Bulk operations history",
+  bulkHistoryEmpty: "No bulk operations yet",
+  bulkNeedsFeature: "An entitled plan is required (Business or Enterprise)",
+  bulkOpPartnersActivate: "Activate the selected partners",
+  bulkOpPartnersDeactivate: "Deactivate the selected partners",
+  bulkOpPartnersArchive: "Archive the selected partners",
   signOut: "Sign out",
   loading: "Loading...",
   phaseNote: "PHASE-003 UI — sign-in, sessions and admin screens via the secure web BFF.",

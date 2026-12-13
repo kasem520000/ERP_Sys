@@ -41,6 +41,13 @@ export {
 } from "./navigation";
 
 export {
+  BULK_OPERATIONS,
+  bulkOperationsBySurface,
+  findBulkOperation,
+  intersectionBulkOperations,
+  type BulkOperationSummary,
+} from "./bulk-operations";
+export {
   TAX_TREATMENT_KEYS,
   TAX_REGISTRATION_STATUSES,
   TAX_VERIFICATION_STATUSES,

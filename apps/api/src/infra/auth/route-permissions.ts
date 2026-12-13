@@ -6159,6 +6159,33 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/ux/branding",
     permission: "platform.branding.manage",
   },
+  // PHASE-062 (W-212 — T-04, D-05): THE BULK OPERATIONS PLANE (FD-01 —
+  // the L1-21 batch-operations home since v3.1/CR-46; PP-32 the live
+  // progress; FD-10 the reversal-only undo): the runner family's
+  // THREE writes — the job create, the reversal-only undo, and the
+  // pending-window cancel — all gated on the 0228-seeded
+  // ux.bulk-operations.execute key + the plan-gated ux.excellence_suite
+  // flag (CR-36 f, fail-closed at the decorator). Every op's OWN
+  // permission key (partners.update / partners.archive — the surface's
+  // own keys, never new walls) is checked at the service floor at
+  // submit AND re-checked per row at execution — the intersection law.
+  // The reads ride SESSION_ROUTES below (every tenant member watches
+  // the tenant's batch jobs). ROUTE_PERMISSIONS 1,720 → 1,723.
+  {
+    method: "POST",
+    path: "/api/v1/ux/bulk-operations",
+    permission: "ux.bulk-operations.execute",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ux/bulk-operations/:id/undo",
+    permission: "ux.bulk-operations.execute",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ux/bulk-operations/:id/cancel",
+    permission: "ux.bulk-operations.execute",
+  },
   {
     method: "POST",
     path: "/api/v1/pos/hardware/profiles/:id/test-result",
@@ -9564,6 +9591,14 @@ export const SESSION_ROUTES: readonly { method: string; path: string }[] = [
   // every tenant member's chrome applies it (the logo + the accent
   // tokens); the WRITE is the owner's own key below.
   { method: "GET", path: "/api/v1/ux/branding" },
+  // PHASE-062 (W-212 — T-04, D-05): the bulk operations READS — the
+  // tenant's batch-job register (the history list + the live-progress
+  // poll the panel rides). Every tenant member watches the tenant's
+  // jobs (the register is RLS-tenant-scoped; the writes above gate on
+  // ux.bulk-operations.execute + every op's own key). SESSION_ROUTES
+  // 46 → 48.
+  { method: "GET", path: "/api/v1/ux/bulk-operations" },
+  { method: "GET", path: "/api/v1/ux/bulk-operations/:id" },
   // PHASE-004: BR-039 derived-only UI payload — every tenant member reads it.
   { method: "GET", path: "/api/v1/tenancy/entitlements" },
   // PHASE-015: BR-039 derived-only effective config (L6 overlay + L9

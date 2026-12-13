@@ -13,7 +13,7 @@ import { AppShell } from "../../../components/app-shell";
 import { PartnersTable } from "../../../components/partners-table";
 import { RetryButton } from "../../../components/retry-button";
 import { getDictionary, isLocale, type Locale } from "../../../i18n/dictionaries";
-import type { CustomFieldDefinitionRow, PartnerRow } from "../../../lib/api-types";
+import type { CustomFieldDefinitionRow, CurrentSession, PartnerRow } from "../../../lib/api-types";
 import { localizedApiError } from "../../../lib/messages";
 import { fetchApi, requireSessionToken } from "../../../lib/server-api";
 
@@ -33,7 +33,7 @@ export default async function PartnersPage({
 
   await requireSessionToken(localeValue);
 
-  const [partners, customFields] = await Promise.all([
+  const [partners, customFields, session] = await Promise.all([
     fetchApi<readonly PartnerRow[]>(
       `partners/partners?limit=${PAGE_LIMIT}`,
     ),
@@ -42,8 +42,12 @@ export default async function PartnersPage({
     fetchApi<readonly CustomFieldDefinitionRow[]>(
       "configuration/custom-fields/surface?entityType=partners",
     ),
+    // PHASE-062 (W-212 — FD-01): the caller's permission keys — the bulk
+    // plane's client intersection input (the session route; a failure
+    // degrades to the plain table — the selection column never renders).
+    fetchApi<CurrentSession>("identity/sessions/current"),
   ]);
-  if (!partners.ok && partners.status === 401) {
+  if ((!partners.ok && partners.status === 401) || (!session.ok && session.status === 401)) {
     redirect(`/${locale}/login`);
   }
 
@@ -68,6 +72,7 @@ export default async function PartnersPage({
         initialHasMore={partners.meta?.hasMore ?? false}
         initialNextCursor={partners.meta?.nextCursor}
         customFieldDefinitions={customFields.ok ? customFields.data : []}
+        permissions={session.ok ? session.data.permissions : []}
       />
     );
   }

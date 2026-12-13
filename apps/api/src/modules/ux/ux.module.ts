@@ -1,26 +1,69 @@
-import { Module } from "@nestjs/common";
+import { Module, type OnModuleInit } from "@nestjs/common";
 
+import { JobsService } from "../../infra/jobs/boss";
+import { getBoss } from "../../infra/jobs/boss";
+import { PartnersModule } from "../partners/partners.module";
+import { PartnerService } from "../partners/application/partner-service";
 import { UiPreferencesController } from "./presentation/ui-preferences.controller";
 import { UiPreferencesService } from "./application/ui-preferences-service";
 import { TenantBrandingController } from "./presentation/tenant-branding.controller";
 import { TenantBrandingService } from "./application/tenant-branding-service";
+import { BulkOperationsController } from "./presentation/bulk-operations.controller";
+import {
+  BULK_JOB_ENQUEUER_TOKEN,
+  BulkOperationsService,
+  type BulkJobEnqueuer,
+} from "./application/bulk-operations-service";
+import { registerBulkOperationsJob } from "./infrastructure/bulk-operations.job";
 
 /**
  * UX module (PHASE-062; CR-32): the UX Excellence & Document Design
  * family's API plane. W-210 opens it with the UI PREFERENCES self-plane
- * (the theme/numerals/density persistence — TB-01/OA-01). The later
- * waves (the master plan's ledger) extend this module: the list
- * operations (W-212…W-214), the record plane (W-216), the print studio
- * (W-218), the realtime channel (W-220), the guidance plane (W-221),
- * the locales (W-222).
+ * (the theme/numerals/density persistence — TB-01/OA-01); W-211 adds
+ * the white-label branding plane (TB-03); W-212 adds THE BULK
+ * OPERATIONS plane (FD-01 — the L1-21 batch-operations home: the
+ * intersection law, the pg-boss runner with live progress, the
+ * reversal-only undo). The later waves (the master plan's ledger)
+ * extend this module: the list framework (W-213), the record plane
+ * (W-216), the print studio (W-218), the realtime channel (W-220),
+ * the guidance plane (W-221), the locales (W-222).
  *
- * The module holds NO permission key of its own for the self-plane
- * (SESSION_ROUTES — the least-privilege floor); the admin planes
- * (ux.print-templates.manage etc.) gate their own controllers as the
- * waves land.
+ * The self-planes (preferences) hold NO permission key of their own
+ * (SESSION_ROUTES — the least-privilege floor); the bulk plane's
+ * runner family gates on ux.bulk-operations.execute (the 0228-seeded
+ * key) + the ux.excellence_suite flag, and every op's OWN key is
+ * checked at the service floor at submit AND re-checked at execution.
+ *
+ * The bulk executor composes the PARTNERS module's own service seam
+ * (PartnerService.update/archive — the same act the single-row surface
+ * performs, audit + CDC intact); the module import is the hr module's
+ * cross-module-service precedent shape.
  */
 @Module({
-  controllers: [UiPreferencesController, TenantBrandingController],
-  providers: [UiPreferencesService, TenantBrandingService],
+  imports: [PartnersModule],
+  controllers: [UiPreferencesController, TenantBrandingController, BulkOperationsController],
+  providers: [
+    UiPreferencesService,
+    TenantBrandingService,
+    BulkOperationsService,
+    {
+      provide: BULK_JOB_ENQUEUER_TOKEN,
+      useFactory: (jobs: JobsService): BulkJobEnqueuer => {
+        return async (input) => {
+          await jobs.publish(input.queue, input.payload as never, { jobId: input.jobId });
+        };
+      },
+      inject: [JobsService],
+    },
+  ],
 })
-export class UxModule {}
+export class UxModule implements OnModuleInit {
+  constructor(private readonly partnerService: PartnerService) {}
+
+  /** The bulk runner's registration (D-05 — the pg-boss queue
+   * `ux.bulk-operations`; degraded-boot: the .catch keeps a boss-less
+   * boot (the DB specs) green — the hr-expiry precedent). */
+  async onModuleInit(): Promise<void> {
+    await registerBulkOperationsJob(getBoss(), this.partnerService).catch(() => undefined);
+  }
+}
