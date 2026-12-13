@@ -182,6 +182,69 @@ export class SalesInvoiceService {
   }
 
   /**
+   * PHASE-062 (W-214 — T-06, CR-32; FD-08/PP-19 — the copy-document-as-
+   * template act): duplicate-with-edits — the source document's line
+   * draft copied SERVER-SIDE into a NEW DRAFT through the same create
+   * seam (every validation, every policy, every custom-field floor
+   * re-runs — the copy is a fresh document, never a clone of state).
+   *
+   * THE COPY FLOOR (the one-shot links drop — the honest template law):
+   * - `deliveryId` + the per-line `deliveryLineId` DROP (a delivery
+   *   invoices exactly once — the Flow-A binding is one-shot, never
+   *   copied; the copy is a Flow-B shape or a plain draft);
+   * - the per-line `serialIds` DROP (a serialized unit issues once —
+   *   the copy re-picks its serials before submit, never a silent
+   *   double-issue);
+   * - `invoiceDate` re-dates to TODAY (a copy dated in the past is a
+   *   fabricated document date — the copy is a new act on today);
+   * - the source is NEVER touched (no posted-row mutation — the copy
+   *   composes a new DRAFT only; the source's status stays its own).
+   */
+  async duplicate(id: string, actorId: string | null): Promise<store.SalesInvoiceRow> {
+    const source = await this.findWithLines(id);
+    return this.create({
+      actorId,
+      branchId: source.branchId,
+      customerId: source.customerId,
+      salesRepId: source.salesRepId,
+      kind: source.kind === "CASH" ? "CASH" : "CREDIT",
+      invoiceDate: new Date().toISOString().slice(0, 10),
+      dueDate: source.dueDate,
+      currencyCode: source.currencyCode,
+      exchangeRate: source.exchangeRate,
+      orderId: source.orderId,
+      deliveryId: null,
+      warehouseId: source.warehouseId,
+      cashAccountId: source.cashAccountId,
+      jobCardId: source.jobCardId,
+      vehicleId: source.vehicleId,
+      contractId: source.contractId,
+      serviceOrderId: source.serviceOrderId,
+      projectId: source.projectId,
+      insured: source.claimRef !== null ? true : undefined,
+      claimRef: source.claimRef,
+      classification: (source.classification as InvoiceClassification | null) ?? undefined,
+      salesChannelId: source.salesChannelId,
+      note: source.note,
+      noteAr: source.noteAr,
+      lines: source.lines.map((line) => ({
+        itemId: line.itemId,
+        accountId: line.accountId,
+        deliveryLineId: null,
+        description: line.description,
+        descriptionAr: line.descriptionAr,
+        qty: line.qty,
+        unitPrice: line.unitPrice,
+        discountAmount: line.discountAmount,
+        taxCodeId: line.taxCodeId,
+        batchId: line.batchId,
+        serialIds: null,
+        note: line.note,
+      })),
+    });
+  }
+
+  /**
    * Create a DRAFT invoice. Flow A (delivery_then_invoice): deliveryId +
    * per-line deliveryLineId; stock/COGS already posted by the DN — the
    * issue snapshots copy over (the W-3 provenance). Flow B

@@ -2403,6 +2403,10 @@ export interface Dictionary {
   salesNoticeCreated: string;
   salesNoticeUpdated: string;
   salesNoticePosted: string;
+  // PHASE-062 (W-214 — FD-07/FD-08): the quick actions' labels (the
+  // copy-as-template act + its notice).
+  salesDuplicateAction: string;
+  salesNoticeDuplicated: string;
   navSalesQuotes: string;
   navSalesOrders: string;
   navSalesDeliveries: string;
@@ -13385,6 +13389,8 @@ const ar: Dictionary = {
   salesNoticeCreated: "تم إنشاء المستند",
   salesNoticeUpdated: "تم التحديث",
   salesNoticePosted: "تم الترحيل",
+  salesDuplicateAction: "نسخ كقالب",
+  salesNoticeDuplicated: "تم إنشاء نسخة مسودة — عدّلها ثم أرسلها",
   navSalesQuotes: "عروض الأسعار",
   navSalesOrders: "أوامر البيع",
   navSalesDeliveries: "سندات التسليم",
@@ -24339,6 +24345,8 @@ const en: Dictionary = {
   salesNoticeCreated: "Document created",
   salesNoticeUpdated: "Updated",
   salesNoticePosted: "Posted",
+  salesDuplicateAction: "Copy as template",
+  salesNoticeDuplicated: "A new draft was created — edit it, then submit",
   navSalesQuotes: "Quotations",
   navSalesOrders: "Sales orders",
   navSalesDeliveries: "Delivery notes",

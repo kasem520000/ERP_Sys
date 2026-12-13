@@ -24,6 +24,7 @@ import type {
   PriceListRow,
 } from "../lib/api-types";
 import { bffFetch } from "../lib/client-api";
+import { useAutosaveDraft, useInFlight } from "../lib/form-hooks";
 import { localizedMasterDataError, localizedName } from "../lib/messages";
 import { Card } from "./card";
 import { CustomFieldSurface } from "./custom-field-surface";
@@ -78,6 +79,15 @@ export function PartnerForm({
   const [error, setError] = useState<string | null>(null);
   const [kindChangeBusy, setKindChangeBusy] = useState(false);
 
+  // PHASE-062 (W-214 — T-06, FD-09/PP-34): THE AUTOSAVE — local-first
+  // (localStorage) then the debounced server persistence (document_drafts);
+  // the hydration effect below lands the restored draft onto the form. The
+  // double-submit guard (PP-33) wraps the submit act — the second submit
+  // while the first rides is a no-op.
+  const draft = useAutosaveDraft("partners.form", isEdit ? (partner?.id ?? null) : null);
+  const [draftRestored, setDraftRestored] = useState(false);
+  const submitGuard = useInFlight();
+
   // WEB-036 (PHASE-036): the tenant's ACTIVE custom-field definitions for
   // partners (session surface — a starter tenant or a failed fetch simply
   // renders no extra inputs) + the seeded values and the emitted payload
@@ -106,6 +116,26 @@ export function PartnerForm({
 
   const dirty = useMemo(() => JSON.stringify(form) !== JSON.stringify(initial), [form, initial]);
 
+  // THE AUTOSAVE (FD-09): every dirty change persists local-first then the
+  // debounced server write — the draft NEVER posts (the form's own state,
+  // restored verbatim).
+  useEffect(() => {
+    if (dirty && Object.keys(form).length > 0) {
+      draft.save(form as unknown as Record<string, unknown>);
+    }
+  }, [form, dirty]);
+
+  // THE HYDRATION (the local value instantly; the server value only when
+  // strictly newer) — once, onto the dirty-tracking form.
+  useEffect(() => {
+    if (draftRestored || draft.hydrated === null) {
+      return;
+    }
+    const restored = draft.hydrated.payload as unknown as Partial<FormState>;
+    setForm((prev) => ({ ...prev, ...restored }));
+    setDraftRestored(true);
+  }, [draft.hydrated, draftRestored]);
+
   // dirty-guard: native unload warning (full navigations/refreshes)
   useEffect(() => {
     if (!dirty) return;
@@ -127,7 +157,20 @@ export function PartnerForm({
       setError(d.errorsValidation);
       return;
     }
-    setBusy(true);
+    // PHASE-062 (W-214 — PP-33): THE DOUBLE-SUBMIT GUARD — the retry-
+    // button's in-flight law applied to the mutating form: the second
+    // submit while the first rides is a no-op.
+    await submitGuard.guarded(async () => {
+      setBusy(true);
+      try {
+        await submit();
+      } finally {
+        setBusy(false);
+      }
+    });
+  }
+
+  async function submit(): Promise<void> {
     if (!isEdit) {
       const body: Record<string, unknown> = { kind: form.kind, name: form.name.trim() };
       if (form.code.trim() !== "") body.code = form.code.trim();
@@ -368,7 +411,11 @@ export function PartnerForm({
               {d.partnerKindChangeLabel}
             </Button>
           )}
-          <Button type="submit" variant="primary" loading={busy}>
+          <Button
+            type="submit"
+            variant="primary"
+            loading={busy || submitGuard.inFlight}
+          >
             {isEdit ? d.commonSave : d.commonCreate}
           </Button>
         </div>

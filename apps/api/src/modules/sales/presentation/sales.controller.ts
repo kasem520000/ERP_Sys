@@ -727,6 +727,20 @@ export class SalesController {
     return envelope(this.invoices.submit(id, identity.userId));
   }
 
+  // PHASE-062 (W-214 — T-06, FD-08/PP-19): THE COPY-AS-TEMPLATE ACT —
+  // the source document's line draft copied server-side into a NEW
+  // DRAFT (the duplicate-with-edits entry point; the one-shot links
+  // drop — deliveryId/deliveryLineId/serialIds — the copy is a fresh
+  // document through the same create seam, never a posted-row
+  // mutation). The act rides the create key (a duplicate IS a create).
+  @Post("sales-invoices/:id/duplicate")
+  @RequirePermissions("sales.invoices.create")
+  @HttpCode(HttpStatus.CREATED)
+  duplicateInvoice(@Req() request: Request, @Param("id") id: string) {
+    const identity = requireIdentity(request);
+    return envelope(this.invoices.duplicate(id, identity.userId));
+  }
+
   @Post("sales-invoices/:id/approve")
   @RequirePermissions("sales.invoices.approve")
   approveInvoice(

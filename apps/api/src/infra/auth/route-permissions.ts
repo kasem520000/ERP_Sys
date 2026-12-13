@@ -4340,6 +4340,18 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/sales/sales-invoices/:id/submit",
     permission: "sales.invoices.create",
   },
+  // PHASE-062 (W-214 — T-06, FD-08/PP-19): THE COPY-AS-TEMPLATE ACT —
+  // the duplicate-with-edits entry point (the source document's line
+  // draft copied server-side into a NEW DRAFT; the one-shot links
+  // drop — deliveryId/deliveryLineId/serialIds — never a posted-row
+  // mutation). The act rides the create key (a duplicate IS a create —
+  // no new permission key, the drift stays 467 = 467).
+  // ROUTE_PERMISSIONS 1,723 → 1,724.
+  {
+    method: "POST",
+    path: "/api/v1/sales/sales-invoices/:id/duplicate",
+    permission: "sales.invoices.create",
+  },
   {
     method: "POST",
     path: "/api/v1/sales/sales-invoices/:id/approve",
@@ -9599,6 +9611,15 @@ export const SESSION_ROUTES: readonly { method: string; path: string }[] = [
   // 46 → 48.
   { method: "GET", path: "/api/v1/ux/bulk-operations" },
   { method: "GET", path: "/api/v1/ux/bulk-operations/:id" },
+  // PHASE-062 (W-214 — T-06, D-06): THE AUTOSAVE DRAFTS' SELF-PLANE —
+  // the debounced local-first persistence's server half (FD-09/PP-34):
+  // every authenticated user manages their OWN drafts (the userId from
+  // the session, never the body; the per-user isolation is the seam's
+  // own WHERE — the preferences self-plane pattern). A draft is
+  // PERSISTED DATA, never a posted document. SESSION_ROUTES 48 → 51.
+  { method: "GET", path: "/api/v1/ux/drafts" },
+  { method: "PUT", path: "/api/v1/ux/drafts" },
+  { method: "DELETE", path: "/api/v1/ux/drafts" },
   // PHASE-004: BR-039 derived-only UI payload — every tenant member reads it.
   { method: "GET", path: "/api/v1/tenancy/entitlements" },
   // PHASE-015: BR-039 derived-only effective config (L6 overlay + L9

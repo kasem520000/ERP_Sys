@@ -269,6 +269,24 @@ export function SalesInvoices({
     }
   }
 
+  /** PHASE-062 (W-214 — T-06, FD-08/PP-19): THE COPY-AS-TEMPLATE ACT —
+   * the source invoice's line draft copied server-side into a NEW
+   * DRAFT (the one-shot links drop server-side — deliveryId/delivery-
+   * LineId/serialIds — never a posted-row mutation); the copy joins
+   * the list as its own DRAFT row ready for the edits. */
+  async function duplicate(id: string): Promise<void> {
+    const copy = await call<SalesInvoiceRow>(`duplicate-${id}`, () =>
+      bffFetch<SalesInvoiceRow>(`sales/sales-invoices/${id}/duplicate`, {
+        method: "POST",
+        body: {},
+      }),
+    );
+    if (copy !== undefined) {
+      setInvoices((rows) => [copy, ...rows]);
+      setNotice(d.salesNoticeDuplicated);
+    }
+  }
+
   async function approve(id: string, override: boolean): Promise<void> {
     const updated = await call<SalesInvoiceRow>(`approve-${id}`, () =>
       bffFetch<SalesInvoiceRow>(`sales/sales-invoices/${id}/approve`, {
@@ -561,6 +579,21 @@ export function SalesInvoices({
           rowActions={[
             ...(canCreate
               ? [
+                  {
+                    id: "open",
+                    label: d.commonOpen,
+                    onSelect: (row: SalesInvoiceRow) => {
+                      router.push(`/${locale}/sales/invoices/${row.id}`);
+                    },
+                  },
+                  {
+                    id: "duplicate",
+                    label: d.salesDuplicateAction,
+                    onSelect: (row: SalesInvoiceRow) => {
+                      if (row.status === "POSTED" || row.status === "CANCELLED") return;
+                      void duplicate(row.id);
+                    },
+                  },
                   {
                     id: "submit",
                     label: d.salesSubmit,

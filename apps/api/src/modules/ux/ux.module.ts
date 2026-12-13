@@ -15,6 +15,8 @@ import {
   type BulkJobEnqueuer,
 } from "./application/bulk-operations-service";
 import { registerBulkOperationsJob } from "./infrastructure/bulk-operations.job";
+import { DocumentDraftsController } from "./presentation/document-drafts.controller";
+import { DocumentDraftsService } from "./application/document-drafts-service";
 
 /**
  * UX module (PHASE-062; CR-32): the UX Excellence & Document Design
@@ -41,11 +43,12 @@ import { registerBulkOperationsJob } from "./infrastructure/bulk-operations.job"
  */
 @Module({
   imports: [PartnersModule],
-  controllers: [UiPreferencesController, TenantBrandingController, BulkOperationsController],
+  controllers: [UiPreferencesController, TenantBrandingController, BulkOperationsController, DocumentDraftsController],
   providers: [
     UiPreferencesService,
     TenantBrandingService,
     BulkOperationsService,
+    DocumentDraftsService,
     {
       provide: BULK_JOB_ENQUEUER_TOKEN,
       useFactory: (jobs: JobsService): BulkJobEnqueuer => {
