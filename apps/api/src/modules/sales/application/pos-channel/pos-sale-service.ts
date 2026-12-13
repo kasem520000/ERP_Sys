@@ -460,15 +460,34 @@ export class PosSaleService {
     //    GL release rides the sale's settlement journal (the G-02 split
     //    debits LOYALTY_POINTS_LIABILITY) — the ledgerRowOnly variant,
     //    zero double-count by construction.
+    // PHASE-061 (W-204 — T-14, D-13): the OFFLINE over-redeem follows the
+    //    gift-card class — the account NEVER goes negative: the bounded
+    //    burn rides the sale, the companion journal (DR AR_CONTROL · CR
+    //    LOYALTY_POINTS_LIABILITY) flips the GL excess back out, and the
+    //    receipt's tender leg is stamped `reversed` — the same evidence
+    //    the gift-card floor-3 stamps.
+    let loyaltyTenderIndex = -1;
     for (const tender of input.tenders) {
+      loyaltyTenderIndex += 1;
       if (tender.method !== "LOYALTY") continue;
-      await loyalty.redeemLedgerRowOnly({
+      const outcome = await loyalty.redeemLedgerRowOnly({
         accountId: tender.loyaltyAccountId!,
         points: tender.points!,
         sourceId: invoiceId,
         saleDate: invoiceDate,
         actorId: input.actorId,
+        amount: tender.amount,
+        tenderIndex: loyaltyTenderIndex,
+        offline,
       });
+      if (outcome.overredeem !== null) {
+        // The receipt's own evidence: the flipped-out leg.
+        await store.stampPosTenderReversal({
+          invoiceId,
+          tenderIndex: loyaltyTenderIndex,
+          reversedAmount: outcome.overredeem.reversedAmount,
+        });
+      }
     }
 
     // 3. THE EARN hook (the W-194 letter: the earn rides the sale) — every

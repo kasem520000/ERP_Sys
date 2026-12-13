@@ -1,0 +1,92 @@
+
+ RUN  v3.2.7 /home/z/my-project/ERP_Sys_work/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+
+creating directory /tmp/erp-api-testdb ... 
+ok
+
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/my-project/ERP_Sys_work/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+
+
+
+
+
+ ❯ src/__db__/pos/offline-policy.db.spec.ts (7 tests | 1 failed | 6 skipped) 367ms
+   × PHASE-061 W-204 the offline policy (T-14 — OA-02) > O1: THE WIRE SURVIVES — the in-bounds gift-card tender through the sync plane (the W-204 honest catch's own proof) 29ms
+     → expected an ACCEPTED item, got REJECTED
+   ↓ PHASE-061 W-204 the offline policy (T-14 — OA-02) > O2: THE GIFT-CARD OVER-SPEND END-TO-END (the forced over-spend fixture — acceptance #2 re-proven at W-204 through the device path)
+   ↓ PHASE-061 W-204 the offline policy (T-14 — OA-02) > O3: THE LOYALTY OVER-REDEEM END-TO-END (the D-13 floor — the account never negative)
+   ↓ PHASE-061 W-204 the offline policy (T-14 — OA-02) > O4: THE ZERO-BURN EDGE — THE HONEST CATCH (the drained account: the sale REFUSES at the companion's non-uuid posting key; the D-13 receipt-stands gap caught here, reported, never patched)
+   ↓ PHASE-061 W-204 the offline policy (T-14 — OA-02) > O5: THE ONLINE BOUND STANDS (the re-validation policy's refusal side — zero residue)
+   ↓ PHASE-061 W-204 the offline policy (T-14 — OA-02) > O6: THE REPLAY (INV-013 through the sync plane — zero second effects)
+   ↓ PHASE-061 W-204 the offline policy (T-14 — OA-02) > O7: THE CEILING ROW (the settings plane — the documented client-floor cap, server-never-trusted)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__db__/pos/offline-policy.db.spec.ts > PHASE-061 W-204 the offline policy (T-14 — OA-02) > O1: THE WIRE SURVIVES — the in-bounds gift-card tender through the sync plane (the W-204 honest catch's own proof)
+Error: expected an ACCEPTED item, got REJECTED
+ ❯ asAccepted src/__db__/pos/offline-policy.db.spec.ts:204:11
+    202| } {
+    203|   if (item.status !== "ACCEPTED") {
+    204|     throw new Error(`expected an ACCEPTED item, got ${item.status}`);
+       |           ^
+    205|   }
+    206|   return item as never;
+ ❯ src/__db__/pos/offline-policy.db.spec.ts:415:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 skipped (7)
+   Start at  09:18:09
+   Duration  9.11s (transform 1.54s, setup 0ms, collect 2.80s, tests 367ms, environment 0ms, prepare 54ms)
+
+
+
+(node:11203) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:11203) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+
+
+

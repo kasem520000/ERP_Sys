@@ -1009,6 +1009,26 @@ export const SETTINGS_REGISTRY: Readonly<Record<string, SettingDefinition>> = Ob
     description:
       "PHASE-061 (W-201, T-10/D-12): the scale prefix rules — the tenant's configured EAN-13 weight-barcode prefixes (prefix(2) + item code(5|6) + embedded value(5|4) + GTIN check digit). A scanned 13-digit code matching a configured prefix parses to a priced POS line (WEIGHT: qty = grams ÷ divisor at the item's price; PRICE: the embedded cents ÷ divisor as the line's own price at qty 1); anything else falls back to the standing lookup. The item code resolves through the items' barcodes first, the sku fallback.",
   }),
+  // PHASE-061 (W-204 — T-14, D-13): THE OFFLINE REDEMPTION CEILING — the
+  // documented cap the OFFLINE CLIENT enforces as a UI floor (the phase
+  // doc §7's mitigation); the SERVER NEVER TRUSTS it — the server-side
+  // floors are INV-044's re-validation + AUTO-REVERSAL inside the sale's
+  // UoW at submitOffline (D-13). A client ceiling is UX, never a control.
+  // The default null = NO tenant-configured ceiling (the honest opt-in
+  // posture: the registers stay online-first, the device never holds a
+  // balance copy — D-17); a NULL default is PIN-NEUTRAL to the golden
+  // effective-config hashes (null defaults are omitted from the resolved
+  // policies map — the precedence law).
+  "pos.offline_redemption_ceiling": Object.freeze({
+    key: "pos.offline_redemption_ceiling",
+    schema: z
+      .string()
+      .regex(/^\d+\.\d{4}$/, "canonical 4-dp decimal string")
+      .nullable(),
+    default: null,
+    description:
+      "PHASE-061 (W-204, T-14/D-13): the offline redemption ceiling — the tenant's documented cap on the total gift-card + loyalty tender value a single offline POS session may accept. The OFFLINE CLIENT enforces it as a UI floor (the tender builder refuses beyond the cap while offline); the SERVER never trusts it — the server-side floors are INV-044's re-validation and AUTO-REVERSAL at submitOffline. Default null = no tenant-configured ceiling.",
+  }),
 });
 
 export const SETTING_KEYS: readonly string[] = Object.keys(SETTINGS_REGISTRY);

@@ -67,6 +67,17 @@ export const posSaleCreateHandler: SyncCommandHandler = async (
       method: tender.method,
       amount: tender.amount,
       reference: tender.reference ?? null,
+      // PHASE-061 (W-204 — T-14, the OA-02 honest catch): the extended
+      // tender fields ride the sync plane — the W-196-era mapping predated
+      // the vocabulary and silently DROPPED them (a pushed offline
+      // GIFT_CARD/LOYALTY tender reached the service without its ids and
+      // refused at the checkout shape floor); the contracts already
+      // declared them — the handler now carries them verbatim (D-05's
+      // additive law through the ONE transport seam, the machinery
+      // untouched, audit §21).
+      giftCardId: tender.giftCardId ?? null,
+      loyaltyAccountId: tender.loyaltyAccountId ?? null,
+      points: tender.points ?? null,
     })),
     orderType: sale.orderType,
     checkId: sale.checkId ?? null,

@@ -479,6 +479,28 @@ export class LoyaltyService {
    * this variant exists for the sale UoW — zero double-count by
    * construction. The same floors apply: the lock, the typed bound, the
    * balance_after stamp, the 0212 REDEEM shape (POS_SALE + the invoice).
+   *
+   * PHASE-061 (W-204 — T-14, D-13): THE OFFLINE OVER-REDEEM
+   * AUTO-REVERSAL — the loyalty class mirrors INV-044's gift-card three
+   * floors on the points side (D-13's own letter): (1) THE ONLINE BOUND —
+   * a tender beyond the outstanding points refuses the WHOLE sale typed —
+   * LoyaltyRedeemInsufficientError rides the ROLLBACK BOUNDARY (zero
+   * ledger residue); (2) THE OFFLINE IN-BOUNDS — the pushed offline
+   * sale's loyalty leg validates under the same tail lock and posts
+   * atomically (the sale + the bounded REDEEM row in ONE transaction, the
+   * GL leg on the settlement journal); (3) THE OFFLINE OVER-REDEEM
+   * AUTO-REVERSAL — the receipt stands (the customer left with goods),
+   * the account NEVER goes negative: the bounded REDEEM burns only the
+   * points the account truly held, and the companion journal (DR
+   * AR_CONTROL · CR LOYALTY_POINTS_LIABILITY) flips the GL excess back
+   * OUT — the settlement journal debited the liability for the full
+   * tender; the companion credits the uncovered excess back so the
+   * liability stays tied to Σ outstanding points × the program rate
+   * (G-77's shadow, kept exact by construction), the excess landing on
+   * the partner as the tenant's honest receivable. The
+   * `POS_SALE_LOYALTY_OVERREDEEM` audit event records the loss; the
+   * caller stamps the sale's tender leg `reversed: true` (the receipt's
+   * own evidence).
    */
   async redeemLedgerRowOnly(input: {
     accountId: string;
@@ -486,7 +508,24 @@ export class LoyaltyService {
     sourceId: string;
     saleDate: string;
     actorId: string | null;
-  }): Promise<LoyaltyLedgerRow> {
+    /** PHASE-061 (W-204 — T-14, D-13): the tender's money — the GL
+     * release the sale's settlement journal booked for this leg (the
+     * companion journal flips the UNCOVERED excess back out). */
+    amount: string;
+    /** PHASE-061 (W-204 — T-14, D-13): the LOYALTY leg's position in the
+     * sale's FULL tender array — the leg suffix in the zero-burn
+     * companion's posting-source OPERATION (a burn of 0 posts NO REDEEM
+     * row to name, so the invoice names the site and the leg position
+     * keeps the INV-013 key unique per zero-burn leg). */
+    tenderIndex: number;
+    /** PHASE-061 (W-204 — T-14, D-13): the OFFLINE bound (default false —
+     * the checkout's offlineRedemptionPolicy; the online refusal is the
+     * same floor). */
+    offline?: boolean;
+  }): Promise<{
+    ledger: LoyaltyLedgerRow | null;
+    overredeem: { burnedPoints: number; reversedAmount: string } | null;
+  }> {
     if (!Number.isInteger(input.points) || input.points <= 0) {
       throw new LoyaltyEarnInvalidError("redeem points must be a positive integer");
     }
@@ -496,47 +535,167 @@ export class LoyaltyService {
     const program = await this.findProgram(account.programId);
     const tail = await store.lockAccountLedgerTail(account.id);
     const current = tail?.lastBalance ?? (await store.accountFold(account.id)).outstanding;
-    if (current < input.points) {
-      throw new LoyaltyRedeemInsufficientError(current, input.points);
-    }
-    const balanceAfter = current - input.points;
-    const valuation = new Decimal(input.points)
-      .mul(new Decimal(program.valuationRate))
-      .toDecimalPlaces(4, Decimal.ROUND_HALF_UP)
-      .toFixed(4);
-    const ledger = await store.insertLedgerRow({
-      accountId: account.id,
-      programId: program.id,
-      partnerId: account.partnerId,
-      kind: "REDEEM",
-      points: input.points,
-      balanceAfter,
-      sourceType: "POS_SALE",
-      sourceId: input.sourceId,
-      valuation,
-      earnedOn: null,
-      expiresOn: null,
-      sweepBatchId: null,
-      note: null,
-      createdBy: input.actorId,
-    });
-    await this.audit.record({
-      action: "pos.loyalty_redeemed",
-      entityType: "loyalty_transaction",
-      entityId: ledger.id,
-      actorId: input.actorId ?? undefined,
-      after: {
-        programId: program.id,
+    if (current >= input.points) {
+      // FLOOR 2 (in-bounds, both paths): the bounded REDEEM — the GL
+      // release rides the sale's settlement journal (zero double-count).
+      const balanceAfter = current - input.points;
+      const valuation = new Decimal(input.points)
+        .mul(new Decimal(program.valuationRate))
+        .toDecimalPlaces(4, Decimal.ROUND_HALF_UP)
+        .toFixed(4);
+      const ledger = await store.insertLedgerRow({
         accountId: account.id,
+        programId: program.id,
+        partnerId: account.partnerId,
+        kind: "REDEEM",
         points: input.points,
         balanceAfter,
-        valuation,
         sourceType: "POS_SALE",
         sourceId: input.sourceId,
-        journalEntryId: null, // the settlement journal carries the GL leg
+        valuation,
+        earnedOn: null,
+        expiresOn: null,
+        sweepBatchId: null,
+        note: null,
+        createdBy: input.actorId,
+      });
+      await this.audit.record({
+        action: "pos.loyalty_redeemed",
+        entityType: "loyalty_transaction",
+        entityId: ledger.id,
+        actorId: input.actorId ?? undefined,
+        after: {
+          programId: program.id,
+          accountId: account.id,
+          points: input.points,
+          balanceAfter,
+          valuation,
+          sourceType: "POS_SALE",
+          sourceId: input.sourceId,
+          journalEntryId: null, // the settlement journal carries the GL leg
+        },
+      });
+      return { ledger, overredeem: null };
+    }
+    if (!input.offline) {
+      // FLOOR 1 — the online bound: the typed refusal, the sale rolls back.
+      throw new LoyaltyRedeemInsufficientError(current, input.points);
+    }
+    // FLOOR 3 — the offline over-redeem AUTO-REVERSAL (D-13): the sale
+    // stands (the caller already posted it); the account NEVER goes
+    // negative — the bounded REDEEM burns ONLY what the account held (a
+    // zero-balance account posts NO REDEEM row at all; the companion
+    // journal alone is the evidence), and the companion journal flips the
+    // GL excess back out of the liability onto the partner as the
+    // tenant's honest receivable.
+    const burn = current;
+    const coverage = new Decimal(burn)
+      .mul(new Decimal(program.valuationRate))
+      .toDecimalPlaces(4, Decimal.ROUND_HALF_UP);
+    const coverageValuation = coverage.toFixed(4);
+    const ledger =
+      burn > 0
+        ? await store.insertLedgerRow({
+            accountId: account.id,
+            programId: program.id,
+            partnerId: account.partnerId,
+            kind: "REDEEM",
+            points: burn,
+            balanceAfter: 0,
+            sourceType: "POS_SALE",
+            sourceId: input.sourceId,
+            valuation: coverageValuation,
+            earnedOn: null,
+            expiresOn: null,
+            sweepBatchId: null,
+            note: null,
+            createdBy: input.actorId,
+          })
+        : null;
+    const tenderAmount = new Decimal(input.amount).toDecimalPlaces(4, Decimal.ROUND_HALF_UP);
+    const excess = tenderAmount.minus(coverage);
+    if (excess.comparedTo(0) > 0) {
+      // The companion journal: the excess leaves the liability (the GL
+      // stays tied to Σ outstanding points × the program rate — G-77's
+      // shadow) and lands on the partner as the tenant's receivable.
+      // The posting source must be uuid-STORABLE — journal_entries
+      // .source_id is a uuid column (migration 0011), and the INV-013
+      // probe (`WHERE source_id = $2`) throws 22P02 on any non-uuid
+      // docId BEFORE the entry can land. A bounded REDEEM row (burn > 0)
+      // names the row itself (a ledger-row uuid); the zero-burn leg has
+      // NO ledger row to name, so the sale's invoice names the site and
+      // the OPERATION carries the leg discriminator — `_leg{n}` (the
+      // column's own shape law `[a-z0-9_]` bars any richer suffix) —
+      // unique per leg when one sale carries more than one zero-burn
+      // loyalty tender; the (terminal, OFF-) replay pair + the inbox
+      // dedupe hold the outer idempotency.
+      const currency = await ownTenantBaseCurrency();
+      const companion: JournalSpec = {
+        source: {
+          docType: "loyalty",
+          docId: ledger?.id ?? input.sourceId,
+          operation:
+            ledger === null
+              ? `overredeem_reversal_leg${input.tenderIndex}`
+              : "overredeem_reversal",
+        },
+        entryDate: input.saleDate,
+        description: {
+          en: `POS loyalty over-redeem reversal — ${program.code} — ${excess.toFixed(4)} (the tenant's receivable)`,
+          ar: `عكس تجاوز استبدال ولاء — ${program.code} — ${excess.toFixed(4)} (ذمّة المستأجر)`,
+        },
+        currency,
+        lines: [
+          {
+            purpose: "AR_CONTROL",
+            direction: "DEBIT",
+            amount: excess.toFixed(4),
+            partnerId: account.partnerId,
+            memo: {
+              en: `POS loyalty over-redeem — ${program.code} (doc ${input.sourceId})`,
+              ar: `تجاوز استبدال ولاء نقاط البيع — ${program.code} (مستند ${input.sourceId})`,
+            },
+          },
+          {
+            purpose: "LOYALTY_POINTS_LIABILITY",
+            direction: "CREDIT",
+            amount: excess.toFixed(4),
+            memo: {
+              en: `Loyalty leg reversal — ${program.code} — the excess the account never held`,
+              ar: `عكس سطر الولاء — ${program.code} — الزيادة التي لم يملكها الحساب`,
+            },
+          },
+        ],
+      };
+      await this.posting.post(companion, { postedBy: input.actorId });
+    }
+    await this.audit.record({
+      action: "POS_SALE_LOYALTY_OVERREDEEM",
+      entityType: "loyalty_account",
+      entityId: account.id,
+      actorId: input.actorId ?? undefined,
+      after: {
+        accountId: account.id,
+        programId: program.id,
+        pointsTendered: input.points,
+        pointsBurned: burn,
+        excessPoints: input.points - burn,
+        tenderAmount: tenderAmount.toFixed(4),
+        coverageValuation,
+        reversedAmount: excess.toFixed(4),
+        sourceId: input.sourceId,
       },
     });
-    return ledger;
+    // The degenerate under-claim (excess ≤ 0 — the tender's money below
+    // the burn's own coverage): NO companion, NO stamp claim — the audit
+    // event above is still the record.
+    return {
+      ledger,
+      overredeem:
+        excess.comparedTo(0) > 0
+          ? { burnedPoints: burn, reversedAmount: excess.toFixed(4) }
+          : null,
+    };
   }
 
   /**
