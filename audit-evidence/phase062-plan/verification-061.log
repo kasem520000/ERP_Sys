@@ -1,0 +1,12 @@
+=== PHASE-061 VERIFICATION AT DELIVERED HEAD d50f1029 (2026-12-13T13:25:27Z) ===
+remote=local: refs/heads/main = refs/tags/phase/061 = d50f10296b0ced1f5a1f39510e7ebcca7fd83f88 (ls-remote)
+tree: clean
+docs:validate: 35/35 PASS
+id-ledger: 0 errors — implemented G 78 · INV 44 · BR 108 (061 reservations G-77/G-78/INV-044 discharged)
+permissions-drift: matrix 459 = seed 459
+i18n parity: ar=10378 = en=10378; mobile ar=371 = en=371
+typecheck: 8/8 GREEN (turbo --concurrency=1, heap 2560, preview stopped)
+lint: 8/8 GREEN (same shape)
+unit battery: 3,035 GREEN (api 1493 · web 694 · mobile 393 · desktop 274 · ui 43 · contracts 64 · domain-core 38 · sync-core 36) — after the documented fresh-container chromium-headless-shell provisioning (the standing recall, disclosed)
+archive ERP_PLATFORM_PHASE061.zip: present 39,578,258 bytes (matches W-207)
+VERDICT: PHASE-061 delivered without errors and without gaps — PHASE-062 opens on the delivered head d50f1029.
