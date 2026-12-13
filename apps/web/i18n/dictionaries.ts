@@ -62,6 +62,23 @@ export interface Dictionary {
   bulkOpPartnersActivate: string;
   bulkOpPartnersDeactivate: string;
   bulkOpPartnersArchive: string;
+  // PHASE-062 (W-213 — FD-02/FD-04/FD-05): the list framework's labels
+  // (the column chooser, the unified pagination, the list export, the
+  // saved-view save act on the surface).
+  columnsTitle: string;
+  columnsReset: string;
+  columnsMoveUp: string;
+  columnsMoveDown: string;
+  columnsHideColumn: string;
+  columnsLastVisibleFloor: string;
+  listPageSize: string;
+  listExport: string;
+  listExportFilename: string;
+  viewNameLabel: string;
+  viewSaveButton: string;
+  viewMakeDefault: string;
+  viewSavedNotice: string;
+  viewSaveFailed: string;
   signOut: string;
   loading: string;
   phaseNote: string;
@@ -11041,6 +11058,20 @@ const ar: Dictionary = {
   bulkOpPartnersActivate: "تنشيط الشركاء المحددين",
   bulkOpPartnersDeactivate: "تعطيل الشركاء المحددين",
   bulkOpPartnersArchive: "أرشفة الشركاء المحددين",
+  columnsTitle: "الأعمدة",
+  columnsReset: "إعادة تعيين",
+  columnsMoveUp: "تحريك للأعلى",
+  columnsMoveDown: "تحريك للأسفل",
+  columnsHideColumn: "إخفاء {column}",
+  columnsLastVisibleFloor: "يبقى عمود واحد على الأقل مرئياً",
+  listPageSize: "حجم الصفحة",
+  listExport: "تصدير CSV",
+  listExportFilename: "partners.csv",
+  viewNameLabel: "اسم العرض",
+  viewSaveButton: "حفظ العرض",
+  viewMakeDefault: "عرض افتراضي",
+  viewSavedNotice: "تم حفظ العرض",
+  viewSaveFailed: "تعذّر حفظ العرض",
   signOut: "تسجيل الخروج",
   loading: "جارٍ التحميل...",
   phaseNote: "واجهة المرحلة 003 (PHASE-003) — الدخول والجلسات والشاشات الإدارية عبر وسيط الويب الآمن (BFF).",
@@ -21976,6 +22007,20 @@ const en: Dictionary = {
   bulkOpPartnersActivate: "Activate the selected partners",
   bulkOpPartnersDeactivate: "Deactivate the selected partners",
   bulkOpPartnersArchive: "Archive the selected partners",
+  columnsTitle: "Columns",
+  columnsReset: "Reset",
+  columnsMoveUp: "Move up",
+  columnsMoveDown: "Move down",
+  columnsHideColumn: "Hide {column}",
+  columnsLastVisibleFloor: "At least one column stays visible",
+  listPageSize: "Page size",
+  listExport: "Export CSV",
+  listExportFilename: "partners.csv",
+  viewNameLabel: "View name",
+  viewSaveButton: "Save view",
+  viewMakeDefault: "Default view",
+  viewSavedNotice: "View saved",
+  viewSaveFailed: "Could not save the view",
   signOut: "Sign out",
   loading: "Loading...",
   phaseNote: "PHASE-003 UI — sign-in, sessions and admin screens via the secure web BFF.",

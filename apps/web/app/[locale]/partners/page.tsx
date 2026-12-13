@@ -21,10 +21,14 @@ const PAGE_LIMIT = 25;
 
 export default async function PartnersPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }): Promise<JSX.Element> {
   const { locale } = await params;
+  const kindParam = (await searchParams).kind;
+  const initialKind = typeof kindParam === "string" ? kindParam : "";
   if (!isLocale(locale)) {
     notFound();
   }
@@ -73,6 +77,8 @@ export default async function PartnersPage({
         initialNextCursor={partners.meta?.nextCursor}
         customFieldDefinitions={customFields.ok ? customFields.data : []}
         permissions={session.ok ? session.data.permissions : []}
+        sessionUserId={session.ok ? session.data.user.id : ""}
+        initialKind={initialKind}
       />
     );
   }

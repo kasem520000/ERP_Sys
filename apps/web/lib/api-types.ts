@@ -10156,6 +10156,11 @@ export interface SavedViewRowView {
   name: string;
   filters: Record<string, unknown>;
   shared: boolean;
+  /** PHASE-062 (W-213 — T-05, D-06): the list plane — the column-chooser
+   * state, the multi-column sort order, and the applied-on-entry flag. */
+  columns: Record<string, unknown>;
+  sort: Array<{ columnId: string; direction: "asc" | "desc" }>;
+  isDefault: boolean;
   createdAt: string;
   updatedAt: string;
   version: number;

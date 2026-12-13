@@ -54,6 +54,26 @@ export const createViewSchema = z
     filters: z.record(z.string(), z.unknown()),
     /** Private by default (D-10) — the explicit share is the owner's act. */
     shared: z.boolean().optional(),
+    /** PHASE-062 (W-213 — T-05, D-06): THE COLUMN-CHOOSER STATE — the
+     * per-list hidden/order map (columnId → state), stored verbatim in
+     * report_views.columns (the 0221 column); never interpreted. */
+    columns: z.record(z.string(), z.unknown()).optional(),
+    /** PHASE-062 (W-213 — T-05, D-06): THE MULTI-COLUMN SORT ORDER — the
+     * ordered (columnId, direction) entries riding report_views.sort
+     * (the 0221 column; ≤ 10 entries — the DataTable's own interactive
+     * multi-sort shape). */
+    sort: z
+      .array(
+        z
+          .object({ columnId: z.string().min(1).max(80), direction: z.enum(["asc", "desc"]) })
+          .strict(),
+      )
+      .max(10)
+      .optional(),
+    /** PHASE-062 (W-213 — T-05, D-06): THE DEFAULT-VIEW FLAG — the
+     * applied-on-entry view (ONE per (user, surface) — the one-default
+     * law cleared server-side in the same UoW). */
+    isDefault: z.boolean().optional(),
   })
   .strict();
 
@@ -62,6 +82,16 @@ export const updateViewSchema = z
     name: z.string().min(1).max(120).optional(),
     filters: z.record(z.string(), z.unknown()).optional(),
     shared: z.boolean().optional(),
+    columns: z.record(z.string(), z.unknown()).optional(),
+    sort: z
+      .array(
+        z
+          .object({ columnId: z.string().min(1).max(80), direction: z.enum(["asc", "desc"]) })
+          .strict(),
+      )
+      .max(10)
+      .optional(),
+    isDefault: z.boolean().optional(),
   })
   .strict();
 
@@ -118,7 +148,11 @@ function isUniqueViolation(error: unknown): boolean {
 
 /** The register's wire row — the caller's ownership flag rides the render
  * (own vs shared-of-another), never an exposure concern (the row carries
- * the owner's user id — the same register shape the schedules carry). */
+ * the owner's user id — the same register shape the schedules carry).
+ *
+ * PHASE-062 (W-213 — T-05, D-06): the row extends with the list plane —
+ * columns (the column-chooser state) · sort (the multi-column order) ·
+ * isDefault (the applied-on-entry flag). */
 export interface SavedView {
   readonly id: string;
   readonly userId: string;
@@ -126,6 +160,9 @@ export interface SavedView {
   readonly name: string;
   readonly filters: Record<string, unknown>;
   readonly shared: boolean;
+  readonly columns: Record<string, unknown>;
+  readonly sort: ReadonlyArray<{ columnId: string; direction: "asc" | "desc" }>;
+  readonly isDefault: boolean;
   readonly createdAt: string;
   readonly updatedAt: string;
   readonly version: number;
@@ -139,6 +176,9 @@ function toView(row: store.SavedViewRow): SavedView {
     name: row.name,
     filters: row.filters,
     shared: row.shared,
+    columns: row.columns,
+    sort: row.sort,
+    isDefault: row.isDefault,
     createdAt: row.createdAt,
     updatedAt: row.updatedAt,
     version: row.version,
@@ -155,12 +195,21 @@ export class ViewService {
    * shape-checked only (the surface's own gates own the reachability).
    * The name's uniqueness rides the register's own 4-column unique (the
    * pre-checked message, the 23505 race backstop).
+   *
+   * PHASE-062 (W-213 — T-05, D-06): the create carries the list plane —
+   * columns/sort stored verbatim; isDefault=true clears the caller's
+   * other defaults on the surface FIRST (the ONE-DEFAULT LAW: exactly
+   * one default per (user, surface), both writes in the same ambient
+   * UoW — never two defaults coexisting).
    */
   async createView(input: {
     surfaceKey: string;
     name: string;
     filters: Record<string, unknown>;
     shared: boolean;
+    columns?: Record<string, unknown>;
+    sort?: ReadonlyArray<{ columnId: string; direction: "asc" | "desc" }>;
+    isDefault?: boolean;
     actorId: string;
   }): Promise<SavedView> {
     if (input.surfaceKey.startsWith(BUILDER_SURFACE_PREFIX)) {
@@ -169,6 +218,12 @@ export class ViewService {
       await this.builder.getDefinition(
         input.surfaceKey.slice(BUILDER_SURFACE_PREFIX.length),
       );
+    }
+    if (input.isDefault === true) {
+      await store.clearDefaultViews({
+        userId: input.actorId,
+        surfaceKey: input.surfaceKey,
+      });
     }
     try {
       return toView(
@@ -179,6 +234,9 @@ export class ViewService {
           name: input.name,
           filters: input.filters,
           shared: input.shared,
+          columns: input.columns,
+          sort: input.sort,
+          isDefault: input.isDefault ?? false,
         }),
       );
     } catch (error) {
@@ -213,13 +271,31 @@ export class ViewService {
    * view of another user → the typed 403 (visible, never modifiable);
    * the owner's own row updates (the version bumps — never last-write-
    * wins without the honest race backstop below).
+   *
+   * PHASE-062 (W-213 — T-05, D-06): the patch carries the list plane
+   * (columns/sort/isDefault); the ONE-DEFAULT LAW clears the caller's
+   * other defaults on the SAME surface first (the existing row's own
+   * surface — both writes in the same ambient UoW).
    */
   async updateView(
     viewId: string,
-    patch: { name?: string; filters?: Record<string, unknown>; shared?: boolean },
+    patch: {
+      name?: string;
+      filters?: Record<string, unknown>;
+      shared?: boolean;
+      columns?: Record<string, unknown>;
+      sort?: ReadonlyArray<{ columnId: string; direction: "asc" | "desc" }>;
+      isDefault?: boolean;
+    },
     actorId: string,
   ): Promise<SavedView> {
-    await this.requireOwnView(viewId, actorId);
+    const existing = await this.requireOwnView(viewId, actorId);
+    if (patch.isDefault === true) {
+      await store.clearDefaultViews({
+        userId: actorId,
+        surfaceKey: existing.surfaceKey,
+      });
+    }
     try {
       const updated = await store.updateView(viewId, patch);
       if (updated === undefined) {

@@ -1534,6 +1534,11 @@ export interface SavedViewRow {
   name: string;
   filters: Record<string, unknown>;
   shared: boolean;
+  /** PHASE-062 (W-213 — T-05, D-06): the list plane — the column-chooser
+   * state, the multi-column sort order, and the applied-on-entry flag. */
+  columns: Record<string, unknown>;
+  sort: ReadonlyArray<{ columnId: string; direction: "asc" | "desc" }>;
+  isDefault: boolean;
   createdAt: string;
   updatedAt: string;
   version: number;
@@ -1546,12 +1551,16 @@ interface SavedViewShape {
   name: string;
   filters: Record<string, unknown>;
   shared: boolean;
+  columns: Record<string, unknown>;
+  sort: ReadonlyArray<{ columnId: string; direction: "asc" | "desc" }>;
+  is_default: boolean;
   created_at: string;
   updated_at: string;
   version: number;
 }
 
 const VIEW_COLUMNS = sql`id, user_id, surface_key, name, filters, shared,
+  columns, sort, is_default AS "isDefault",
   created_at, updated_at, version`;
 
 function toSavedViewRow(row: SavedViewShape): SavedViewRow {
@@ -1562,6 +1571,9 @@ function toSavedViewRow(row: SavedViewShape): SavedViewRow {
     name: row.name,
     filters: row.filters,
     shared: row.shared,
+    columns: row.columns ?? {},
+    sort: row.sort ?? [],
+    isDefault: row.is_default ?? false,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
     version: row.version,
@@ -1575,13 +1587,18 @@ export async function insertView(input: {
   name: string;
   filters: Record<string, unknown>;
   shared: boolean;
+  columns?: Record<string, unknown>;
+  sort?: ReadonlyArray<{ columnId: string; direction: "asc" | "desc" }>;
+  isDefault?: boolean;
 }): Promise<SavedViewRow> {
   const rows = await tenantTx().execute(sql`
     INSERT INTO report_views
-      (id, tenant_id, user_id, surface_key, name, filters, shared)
+      (id, tenant_id, user_id, surface_key, name, filters, shared, columns, sort, is_default)
     VALUES (${input.id}, erp.current_tenant_id(), ${input.userId},
             ${input.surfaceKey}, ${input.name},
-            ${JSON.stringify(input.filters)}::jsonb, ${input.shared})
+            ${JSON.stringify(input.filters)}::jsonb, ${input.shared},
+            ${JSON.stringify(input.columns ?? {})}::jsonb,
+            ${JSON.stringify(input.sort ?? [])}::jsonb, ${input.isDefault ?? false})
     RETURNING ${VIEW_COLUMNS}
   `);
   return toSavedViewRow(rows.rows[0] as unknown as SavedViewShape);
@@ -1620,6 +1637,9 @@ export async function updateView(
     name?: string;
     filters?: Record<string, unknown>;
     shared?: boolean;
+    columns?: Record<string, unknown>;
+    sort?: ReadonlyArray<{ columnId: string; direction: "asc" | "desc" }>;
+    isDefault?: boolean;
   },
 ): Promise<SavedViewRow | undefined> {
   const rows = await tenantTx().execute(sql`
@@ -1627,6 +1647,9 @@ export async function updateView(
       name = COALESCE(${patch.name ?? null}, name),
       filters = COALESCE(${patch.filters === undefined ? null : JSON.stringify(patch.filters)}::jsonb, filters),
       shared = COALESCE(${patch.shared ?? null}, shared),
+      columns = COALESCE(${patch.columns === undefined ? null : JSON.stringify(patch.columns)}::jsonb, columns),
+      sort = COALESCE(${patch.sort === undefined ? null : JSON.stringify(patch.sort)}::jsonb, sort),
+      is_default = COALESCE(${patch.isDefault ?? null}, is_default),
       updated_at = now(),
       version = version + 1
     WHERE id = ${id}
@@ -1634,6 +1657,22 @@ export async function updateView(
   `);
   const row = rows.rows[0] as unknown as SavedViewShape | undefined;
   return row === undefined ? undefined : toSavedViewRow(row);
+}
+
+/** PHASE-062 (W-213 — T-05, D-06): THE ONE-DEFAULT LAW'S CLEARING WRITE —
+ * the caller's own defaults on the surface drop the flag (the new
+ * default's INSERT/UPDATE lands after, both in the same ambient UoW:
+ * never two defaults coexisting, never a window with zero either).
+ * Another user's rows are NEVER touched (the WHERE carries the user).
+ */
+export async function clearDefaultViews(input: {
+  userId: string;
+  surfaceKey: string;
+}): Promise<void> {
+  await tenantTx().execute(sql`
+    UPDATE report_views SET is_default = false, updated_at = now(), version = version + 1
+    WHERE user_id = ${input.userId} AND surface_key = ${input.surfaceKey} AND is_default
+  `);
 }
 
 export async function deleteView(id: string): Promise<boolean> {
