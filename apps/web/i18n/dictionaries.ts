@@ -11398,6 +11398,45 @@ export interface Dictionary {
   syncConflictsRegisterTitle: string;
   syncConflictsRegisterEmpty: string;
   syncConflictsLink: string;
+  // PHASE-062 (W-224 — T-18; R-12): the shared worklist calendar's
+  // labels (the table↔calendar toggle on the date-bearing worklists).
+  calendarViewLabel: string;
+  calendarModeMonth: string;
+  calendarModeWeek: string;
+  calendarToday: string;
+  calendarPrev: string;
+  calendarNext: string;
+  calendarNoDate: string;
+  calendarEmptyDay: string;
+  calendarItemsCount: string;
+  // PHASE-062 (W-224 — T-18; R-13): the route & customer map's labels.
+  mapViewLabel: string;
+  mapNoProvider: string;
+  mapSelectRoute: string;
+  mapAllRoutes: string;
+  mapVisitOrder: string;
+  mapGeocodedCount: string;
+  mapWithoutLocation: string;
+  mapZoomIn: string;
+  mapZoomOut: string;
+  // PHASE-062 (W-224 — T-18; R-14): the paste-from-Excel dialog's labels.
+  pasteFromExcel: string;
+  pasteDialogTitle: string;
+  pasteHint: string;
+  pasteAreaLabel: string;
+  pasteAreaPlaceholder: string;
+  pasteParsedDimensions: string;
+  pasteColumnLabel: string;
+  pasteSkipColumn: string;
+  pasteSummary: string;
+  pasteRowErrors: string;
+  pasteRowLabel: string;
+  pasteApply: string;
+  pasteErrorEmpty: string;
+  pasteErrorPattern: string;
+  pasteErrorUnmatched: string;
+  pasteErrorTooLong: string;
+  pasteNoticeApplied: string;
 }
 
 const ar: Dictionary = {
@@ -22693,6 +22732,44 @@ const ar: Dictionary = {
   syncConflictsRegisterTitle: "سجل الحلول",
   syncConflictsRegisterEmpty: "لا حلول مسجلة بعد",
   syncConflictsLink: "حل تعارضات المزامنة",
+  // PHASE-062 (W-224 — T-18; R-12): the shared worklist calendar's labels.
+  calendarViewLabel: "تقويم",
+  calendarModeMonth: "شهري",
+  calendarModeWeek: "أسبوعي",
+  calendarToday: "اليوم",
+  calendarPrev: "السابق",
+  calendarNext: "التالي",
+  calendarNoDate: "بدون تاريخ",
+  calendarEmptyDay: "لا بنود في هذا اليوم",
+  calendarItemsCount: "{count} بند في {date}",
+  // PHASE-062 (W-224 — T-18; R-13): the route & customer map's labels.
+  mapViewLabel: "خريطة",
+  mapNoProvider: "لم يُعدّ مزوّد خرائط — عرض القائمة هو المتاح (لا اتصال خارجي مُختلَق)",
+  mapSelectRoute: "المسار",
+  mapAllRoutes: "كل المسارات",
+  mapVisitOrder: "ترتيب الزيارة",
+  mapGeocodedCount: "{count} عميل بموقع جغرافي",
+  mapWithoutLocation: "{count} عميل بدون موقع — لا يُرسَم بلا إحداثيات",
+  mapZoomIn: "تكبير",
+  mapZoomOut: "تصغير",
+  // PHASE-062 (W-224 — T-18; R-14): the paste-from-Excel dialog's labels.
+  pasteFromExcel: "لصق من Excel",
+  pasteDialogTitle: "لصق الأسطر من Excel",
+  pasteHint: "انسخ نطاقًا من ورقة Excel أو من أي جدول مفصول بمسافات جدولة، ثم الصقه في الحقل أدناه وطابق الأعمدة.",
+  pasteAreaLabel: "النطاق الملصوق",
+  pasteAreaPlaceholder: "الصق هنا (Ctrl+V)",
+  pasteParsedDimensions: "تم التحليل: {rows} صف × {columns} عمود",
+  pasteColumnLabel: "العمود",
+  pasteSkipColumn: "— تجاهل —",
+  pasteSummary: "صفوف صالحة: {accepted} · صفوف مرفوضة: {rejected} · صفوف فارغة متجاهلة: {skipped}",
+  pasteRowErrors: "الصفوف المرفوضة (لا صف يُسقط بصمت):",
+  pasteRowLabel: "الصف",
+  pasteApply: "إلحاق الصفوف الصالحة",
+  pasteErrorEmpty: "قيمة مطلوبة",
+  pasteErrorPattern: "الصيغة غير مطابقة لتحقق الشبكة",
+  pasteErrorUnmatched: "لا يطابق خيارًا معروفًا",
+  pasteErrorTooLong: "القيمة أطول من الحد المسموح",
+  pasteNoticeApplied: "أُلحقت {count} أسطر من النطاق الملصوق",
 };
 
 const en: Dictionary = {
@@ -34007,6 +34084,44 @@ const en: Dictionary = {
   syncConflictsRegisterTitle: "The resolutions register",
   syncConflictsRegisterEmpty: "No resolutions recorded yet",
   syncConflictsLink: "Resolve sync conflicts",
+  // PHASE-062 (W-224 — T-18; R-12): the shared worklist calendar's labels.
+  calendarViewLabel: "Calendar",
+  calendarModeMonth: "Month",
+  calendarModeWeek: "Week",
+  calendarToday: "Today",
+  calendarPrev: "Previous",
+  calendarNext: "Next",
+  calendarNoDate: "No date",
+  calendarEmptyDay: "No items on this day",
+  calendarItemsCount: "{count} items on {date}",
+  // PHASE-062 (W-224 — T-18; R-13): the route & customer map's labels.
+  mapViewLabel: "Map",
+  mapNoProvider: "No map provider configured — the list view stays available (never a fabricated external call)",
+  mapSelectRoute: "Route",
+  mapAllRoutes: "All routes",
+  mapVisitOrder: "Visit order",
+  mapGeocodedCount: "{count} geocoded customers",
+  mapWithoutLocation: "{count} customers without a location — never plotted without coordinates",
+  mapZoomIn: "Zoom in",
+  mapZoomOut: "Zoom out",
+  // PHASE-062 (W-224 — T-18; R-14): the paste-from-Excel dialog's labels.
+  pasteFromExcel: "Paste from Excel",
+  pasteDialogTitle: "Paste lines from Excel",
+  pasteHint: "Copy a range from an Excel sheet or any tab-separated table, paste it into the field below, then map the columns.",
+  pasteAreaLabel: "Pasted range",
+  pasteAreaPlaceholder: "Paste here (Ctrl+V)",
+  pasteParsedDimensions: "Parsed: {rows} rows × {columns} columns",
+  pasteColumnLabel: "Column",
+  pasteSkipColumn: "— skip —",
+  pasteSummary: "Valid rows: {accepted} · rejected rows: {rejected} · empty rows skipped: {skipped}",
+  pasteRowErrors: "Rejected rows (never a silent drop):",
+  pasteRowLabel: "Row",
+  pasteApply: "Append the valid rows",
+  pasteErrorEmpty: "required value",
+  pasteErrorPattern: "fails the grid's own validation",
+  pasteErrorUnmatched: "matches no known option",
+  pasteErrorTooLong: "longer than the allowed limit",
+  pasteNoticeApplied: "{count} lines appended from the pasted range",
 };
 
 export const dictionaries: Record<Locale, Dictionary> = { ar, en };

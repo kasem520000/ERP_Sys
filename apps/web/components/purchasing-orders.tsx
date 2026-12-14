@@ -28,9 +28,11 @@ import { localizedName, localizedPurchasingError, purchasingStatusLabel } from "
 import { IncotermSelector } from "./incoterm-selector";
 import { Card } from "./card";
 import { CustomFieldSurface } from "./custom-field-surface";
+import { GridPasteDialog } from "./grid-paste-dialog";
 import { ErrorNotice, SuccessNotice } from "./notices";
 import { activeLocaleHeader } from "./table-header";
 import { WorkflowTimeline } from "./workflow-timeline";
+import type { PasteGridSpec } from "../lib/grid-paste";
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const QTY_RE = /^\d+(\.\d{1,6})?$/;
@@ -72,6 +74,7 @@ export function PurchasingOrders({
   const [orders, setOrders] = useState<readonly PurchaseOrderRow[]>(initialOrders);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const [pasteOpen, setPasteOpen] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
   const [mode, setMode] = useState<"request" | "order">("order");
   // PHASE-052 (W-48 — T-12, PP-17): the PO chain view — the ?doc= landing
@@ -121,6 +124,30 @@ export function PurchasingOrders({
     }
     return map;
   }, [suppliers, locale]);
+
+  // PHASE-062 (W-224 — T-18; R-14): the paste-from-Excel spec — the
+  // PO grid's OWN machinery (QTY_RE/PRICE_RE + the item picker's own
+  // options) — never a bypass.
+  const pasteSpec: PasteGridSpec<DraftLine> = useMemo(
+    () => ({
+      fields: {
+        itemId: {
+          label: d.purchasingItem,
+          kind: "option",
+          required: true,
+          options: items.map((item) => ({ value: item.id, label: item.sku })),
+        },
+        qty: { label: d.purchasingQty, kind: "decimal", required: true, pattern: QTY_RE },
+        unitPrice: { label: d.purchasingUnitPrice, kind: "decimal", required: true, pattern: PRICE_RE },
+      },
+      makeLine: (cells) => ({
+        itemId: cells.itemId ?? "",
+        qty: cells.qty ?? "",
+        unitPrice: cells.unitPrice ?? "",
+      }),
+    }),
+    [d, items],
+  );
 
   const suppliersOnly = useMemo(
     () => suppliers.filter((p) => p.kind === "SUPPLIER" || p.kind === "BOTH"),
@@ -315,10 +342,25 @@ export function PurchasingOrders({
                 </div>
               </div>
             ))}
-            <Button variant="secondary" onClick={() => setLines((rows) => [...rows, { itemId: "", qty: "", unitPrice: "" }])}>
-              {d.purchasingAddLine}
-            </Button>
+            <div className="flex flex-wrap items-center gap-2">
+              <Button variant="secondary" onClick={() => setLines((rows) => [...rows, { itemId: "", qty: "", unitPrice: "" }])}>
+                {d.purchasingAddLine}
+              </Button>
+              <Button variant="secondary" onClick={() => setPasteOpen(true)}>
+                {d.pasteFromExcel}
+              </Button>
+            </div>
           </div>
+          <GridPasteDialog
+            locale={locale}
+            open={pasteOpen}
+            onClose={() => setPasteOpen(false)}
+            spec={pasteSpec}
+            onApply={(outcome) => {
+              setLines((rows) => [...rows, ...outcome.accepted]);
+              setNotice(d.pasteNoticeApplied.replace("{count}", String(outcome.accepted.length)));
+            }}
+          />
           {mode === "order" && (
             <div className="mt-4">
               <CustomFieldSurface

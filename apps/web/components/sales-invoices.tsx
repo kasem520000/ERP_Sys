@@ -27,9 +27,11 @@ import type {
 } from "../lib/api-types";
 import { bffFetch } from "../lib/client-api";
 import { localizedName, localizedSalesError, salesStatusLabel } from "../lib/messages";
+import type { PasteGridSpec } from "../lib/grid-paste";
 import { Card } from "./card";
 import { CustomFieldSurface } from "./custom-field-surface";
 import { ErrorNotice, SuccessNotice } from "./notices";
+import { GridPasteDialog } from "./grid-paste-dialog";
 import { activeLocaleHeader } from "./table-header";
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -110,6 +112,7 @@ export function SalesInvoices({
   const [invoices, setInvoices] = useState<readonly SalesInvoiceRow[]>(initialInvoices);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const [pasteOpen, setPasteOpen] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
 
   const [branchId, setBranchId] = useState("");
@@ -172,6 +175,55 @@ export function SalesInvoices({
 
   const effectiveCurrency = currencyCode.trim().toUpperCase();
   const isForeign = effectiveCurrency !== baseCurrency;
+
+  // PHASE-062 (W-224 — T-18; R-14): the paste-from-Excel spec — the
+  // grid's OWN validation machinery re-used verbatim (QTY_RE/PRICE_RE/
+  // MONEY_RE + the picker's own options; the either/or item-account
+  // law is the create() floor's own shape) — never a bypass.
+  const pasteSpec: PasteGridSpec<DraftLine> = useMemo(
+    () => ({
+      fields: {
+        itemId: {
+          label: d.salesItem,
+          kind: "option",
+          required: false,
+          options: items.map((item) => ({ value: item.id, label: item.sku })),
+        },
+        accountId: {
+          label: d.salesAccount,
+          kind: "option",
+          required: false,
+          options: revenueAccounts.map((a) => ({
+            value: a.id,
+            label: `${a.code} · ${localizedName(a.name, a.nameAr, locale)}`,
+          })),
+        },
+        qty: { label: d.salesQty, kind: "decimal", required: true, pattern: QTY_RE },
+        unitPrice: { label: d.salesUnitPrice, kind: "decimal", required: true, pattern: PRICE_RE },
+        discount: { label: d.salesDiscount, kind: "decimal", required: false, pattern: MONEY_RE },
+        taxCodeId: {
+          label: d.salesTaxCode,
+          kind: "option",
+          required: false,
+          options: taxCodes.map((code) => ({ value: code.id, label: code.code })),
+        },
+      },
+      rowValidator: (cells) => {
+        const hasItem = cells.itemId !== undefined && cells.itemId !== "";
+        const hasAccount = cells.accountId !== undefined && cells.accountId !== "";
+        return hasItem === hasAccount ? "item-or-account" : null;
+      },
+      makeLine: (cells) => ({
+        itemId: cells.itemId ?? "",
+        accountId: cells.accountId ?? "",
+        qty: cells.qty ?? "",
+        unitPrice: cells.unitPrice ?? "",
+        discount: cells.discount ?? "",
+        taxCodeId: cells.taxCodeId ?? "",
+      }),
+    }),
+    [d, items, revenueAccounts, taxCodes, locale],
+  );
 
   async function call<T>(
     key: string,
@@ -478,10 +530,25 @@ export function SalesInvoices({
                 </div>
               </div>
             ))}
-            <Button variant="secondary" onClick={() => setLines((rows) => [...rows, { ...EMPTY_LINE }])}>
-              {d.salesAddLine}
-            </Button>
+            <div className="flex flex-wrap items-center gap-2">
+              <Button variant="secondary" onClick={() => setLines((rows) => [...rows, { ...EMPTY_LINE }])}>
+                {d.salesAddLine}
+              </Button>
+              <Button variant="secondary" onClick={() => setPasteOpen(true)}>
+                {d.pasteFromExcel}
+              </Button>
+            </div>
           </div>
+          <GridPasteDialog
+            locale={locale}
+            open={pasteOpen}
+            onClose={() => setPasteOpen(false)}
+            spec={pasteSpec}
+            onApply={(outcome) => {
+              setLines((rows) => [...rows, ...outcome.accepted]);
+              setNotice(d.pasteNoticeApplied.replace("{count}", String(outcome.accepted.length)));
+            }}
+          />
           <div className="mt-4">
             <CustomFieldSurface
               key={surfaceEpoch}

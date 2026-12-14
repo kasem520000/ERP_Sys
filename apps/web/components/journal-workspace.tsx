@@ -26,8 +26,10 @@ import {
 import { getDictionary, type Locale } from "../i18n/dictionaries";
 import type { AccountRow, CostCenterRow, PartnerRow, PurposeRow } from "../lib/api-types";
 import { bffFetch } from "../lib/client-api";
+import type { PasteGridSpec } from "../lib/grid-paste";
 import { localizedAccountingError } from "../lib/messages";
 import { Card } from "./card";
+import { GridPasteDialog } from "./grid-paste-dialog";
 import { ErrorNotice, SuccessNotice } from "./notices";
 
 /** Exact 4-dp totals over canonical strings (BigInt minor units — ADR-0009). */
@@ -75,6 +77,7 @@ export function JournalWorkspace({
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [pasteOpen, setPasteOpen] = useState(false);
 
   const accountOptions = useMemo<PickerOption[]>(
     () =>
@@ -121,6 +124,40 @@ export function JournalWorkspace({
     }
     return ids;
   }, [purposes]);
+
+  // PHASE-062 (W-224 — T-18; R-14): the paste-from-Excel spec — the
+  // journal grid's OWN laws re-used verbatim (the money 2-dp shape the
+  // MoneyInput sanitizes to + the account picker's own options + the
+  // debit-XOR-credit row law the filledLines floor enforces) — never
+  // a bypass.
+  const pasteSpec: PasteGridSpec<JournalLineDraft> = useMemo(
+    () => ({
+      fields: {
+        accountId: {
+          label: d.accountingAccount,
+          kind: "option",
+          required: true,
+          options: accountOptions.map((option) => ({ value: option.id, label: option.label })),
+        },
+        memo: { label: d.accountingMemo, kind: "text", required: false, maxLength: 500 },
+        debit: { label: d.accountingColDebit, kind: "decimal", required: false, pattern: /^\d+(\.\d{1,2})?$/ },
+        credit: { label: d.accountingColCredit, kind: "decimal", required: false, pattern: /^\d+(\.\d{1,2})?$/ },
+      },
+      rowValidator: (cells) => {
+        const hasDebit = cells.debit !== undefined && cells.debit !== "";
+        const hasCredit = cells.credit !== undefined && cells.credit !== "";
+        return hasDebit === hasCredit ? "debit-or-credit" : null;
+      },
+      makeLine: (cells) => ({
+        id: `paste-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
+        accountId: cells.accountId ?? undefined,
+        memo: cells.memo ?? undefined,
+        debit: cells.debit ?? "",
+        credit: cells.credit ?? "",
+      }),
+    }),
+    [d, accountOptions],
+  );
 
   const gridLabels = useMemo<JournalEntryGridLabels>(
     () => ({
@@ -252,6 +289,22 @@ export function JournalWorkspace({
         labels={gridLabels}
         lines={lines}
         onLinesChange={setLines}
+      />
+
+      <div className="flex flex-wrap items-center gap-2">
+        <Button variant="secondary" onClick={() => setPasteOpen(true)}>
+          {d.pasteFromExcel}
+        </Button>
+      </div>
+      <GridPasteDialog
+        locale={locale}
+        open={pasteOpen}
+        onClose={() => setPasteOpen(false)}
+        spec={pasteSpec}
+        onApply={(outcome) => {
+          setLines((rows) => [...rows, ...outcome.accepted]);
+          setNotice(d.pasteNoticeApplied.replace("{count}", String(outcome.accepted.length)));
+        }}
       />
 
       <div className="flex flex-wrap items-center gap-2">
