@@ -1,0 +1,143 @@
+PHASE-062 W-225 (T-16 — the docs wave, step 3 — THE GATES WINDOW +
+the evidence envelope) — THE LOCAL GATES WINDOW at the head
+1090e054bd9625bd8d8138cd997e4eb225e761e7 (2026-12-14). The docs-wave
+shape: the touched-family gate (docs:validate) + the standing fast
+CLIs (id-ledger · drift · i18n both counts) + the install-free fast
+CLIs the W-222/W-224 precedent carries — the FULL battery/typecheck/
+lint/depcruise/DB sweep ride W-226 by the plan's own ledger split (§5:
+T-17 the full local gates; W-225 is T-16 the docs wave). Heap-2560 via
+NODE_OPTIONS, one CLI at a time, no parallelism.
+
+[1] docs:validate: 35/35 GREEN (python3 scripts/validate_docs.py —
+    the docs family's own gate, re-run at the final doc state the
+    wave's two steps landed: the catalog docs + the matrix §3.38 +
+    the entitlements note + the accessibility row + DR-062-01 + the
+    IMPLEMENTATION_STATUS prep).
+
+[2] id-ledger: 0 errors, 0 warnings — implemented G 78 · INV 44 ·
+    BR 108 (062 carries no reservations of its own, the D-19 law;
+    reservations: 8 phases, 2 ids — the standing pre-062 rows;
+    68 phase docs scanned, 95 claim ids, 2517 reference ids).
+
+[3] permissions drift: matrix 467 keys, seed 467 keys — 467 = 467,
+    zero-drift (the CLI re-run at the docs-wave head: the eight-key
+    0228 seed verified delivered exactly as seeded — the §3.38 dated
+    note's own number, re-proven here).
+
+[4] i18n both counts: ar=10,818 keys, en=10,818 keys — 10,818 =
+    10,818, no empty values + mobile ar=371 keys, en=371 keys —
+    371 = 371 (both counts green, unchanged since W-224 — the docs
+    wave touches no dictionaries).
+
+[5] check:observability: 19 alerts linked / 11 dashboards / 37
+    metrics conformant / retention documented (30 d hot / 1 y cold)
+    / redaction fail-closed (REDACT_PATHS + the pino censor).
+
+[6] check:capabilities-matrix: 25 PASS rows · DEFERRED 3 · n/a 16 —
+    cells PASS 42 · DEFERRED 8 (matrix-derived, annotated) ·
+    online-only 18 · — 108; the matrix and the fixture agree (every
+    implemented claim carries a gate, every ✓ row a fixture row,
+    every deferral annotated).
+
+[7] check:deps: 11 manifests scanned · 0 prod violations · 0 dev
+    warnings (no floating ranges on any production dependency).
+
+[8] check:token-contrast: all §16 pairs pass the AA floor (the
+    dark + light matrices; the one exempt pair — gray-400 inactive
+    placeholder, 2.54:1 — carries its documented inactive-use
+    exemption).
+
+[9] check:no-fabricated-rates: 63 production source files, 16,140
+    lines scanned, zero numeric rate literals (the statutory-zero
+    carriers exempt) — every rate stays tenant data with its cited
+    source.
+
+[10] check:mobile-tokens: parity 130/130 + derivations 50/50 —
+     canonical ⊆ mobile on every token family, the RN adaptations
+     derive from the canonical values.
+
+[11] validate:manifests: 13 manifest(s) valid against §3 — ids
+     unique, versions semver, required_feature_keys non-empty (the
+     one environment catch of the window, disclosed below).
+
+[12] check:mobile-shell PASS (the shell + screen surface
+     structurally valid; the expo toolchain itself compiles only in
+     the mobile-release CI job) · check:desktop-shell PASS (the
+     shell sources structurally valid; the Rust crate compiles only
+     in the desktop-release CI job).
+
+[13] THE BOUNDARY NEGATIVE (the parity checker's teeth, the
+     PHASE-005 meta-test class): the checker run on the committed
+     drifting fixture FAILS as required — exit 1, "missing in en:
+     shell.empty" + "empty values: shell.empty", 2 parity
+     violations (a feature ships only when both locales cover every
+     string — NFR-001). Proof complete.
+
+[14] THE STEP-2 NUMBERS RE-VERIFIED at the step-3 head (the
+     §3.38 dated note + the IMPLEMENTATION_STATUS constants — the
+     tsx recount over the registry files): ROUTE_PERMISSIONS 1,742 ·
+     SESSION_ROUTES 73 · PUBLIC_ROUTES 33 · PUBLIC_ROUTE_TABLE 1,593
+     · NAV_ITEMS 195 · NAV_GROUPS 17 — EVERY number the docs wave
+     pinned still holds, NO doc fix needed. The delivered constants
+     re-read with it: the migration chain 228 files on disk · the
+     ENTITY_CATALOG 484 rows parsed by the check-rls regex · the
+     drift 467 = 467 ([3]) · i18n 10,818/371 ([4]) · G 78 · INV 44
+     · BR 108 ([2]).
+
+THE HONEST DISCLOSURES:
+- NO full battery/typecheck/lint/depcruise/DB suite this window —
+  they ride the W-226 full-gates window by the plan's own ledger
+  split (§5: "the FULL battery … rides the gates wave W-226"; the
+  unit battery 3,394 standing from W-224). No local PostgreSQL in
+  this container either (the W-221 class) — the DB suite's 062
+  chunks + the RLS A1–A10 re-proof + the chain-from-zero ×2 ride
+  W-226 exactly as the wave ledger schedules them.
+- NO node_modules in this fresh container (a docs wave never needed
+  the install): every tsx CLI ran through `npx -y tsx` (adapted +
+  disclosed, the step-1/step-2 class); docs:validate is python3;
+  pnpm itself verified on PATH at 9.15.9 (the corepack shim) but
+  `pnpm exec` is unavailable without the install — hence the
+  adaptation.
+- THE MANIFESTS CATCH (the window's one red-first run, honest):
+  validate-manifests imports zod — the contracts package's own
+  runtime dependency — and the first run died MODULE_NOT_FOUND
+  without the workspace install. The ONE dependency was provided
+  via a temp install of zod@4.1.12 (the version the workspace
+  pins) on NODE_PATH; the re-run was GREEN 13/13. The same class
+  stops the report-registry 156 recount one step deeper (the
+  registry's @erp/domain-core workspace import is unrunnable
+  without the install): the registry count rides W-226's
+  boot-check window — the doc-pinned 156 UNCHANGED (the window 61)
+  verified doc-internal (REPORT_CATALOG's header 156 =
+  IMPLEMENTATION_STATUS's 156; the docs wave touched no reporting
+  code), never re-derived here — disclosed.
+- The ESLint-driven boundary negatives (boundary:negative-test +
+  boundary:negative-ui-test) need the workspace install (`pnpm
+  exec eslint` — eslint not found without node_modules): they ride
+  W-226; the i18n negative ran via the same npx-tsx adaptation and
+  proved the checker's teeth ([13]).
+- NO repo preview/dev-server runs in this container — nothing to
+  stop: the repo cannot even boot one without the install (the
+  §0a stop-the-preview law has no subject this window). The
+  sandbox's own unrelated agent-workspace preview (~0.9GB RSS,
+  /home/z/my-project — never the ERP repo) stayed resident
+  throughout; every gate ran GREEN under it, and this window runs
+  no tsc/battery memory-ceiling class anyway — disclosed for the
+  record.
+- No code anomalies this window: every gate GREEN, the one catch
+  being the manifests environment class above (re-run green, the
+  adaptation disclosed).
+
+W-225 CLOSED at this head — the docs wave fully landed in its three
+steps: step 1 `26a5b264` (the catalog docs: FEATURE_CATALOG's 062
+pack + ENTITY_CATALOG's four dated extension notes + NAVIGATION_
+MODEL's registry additions) · step 2 `1090e054` (the remaining docs:
+AUTHORIZATION_MATRIX §3.38 + the seed list · SUBSCRIPTION_AND_
+ENTITLEMENTS · the accessibility statement registered · DR-062-01
+the iOS deferral closed · IMPLEMENTATION_STATUS prep) · step 3 this
+window (the gates + the evidence envelope). Next per the wave
+ledger: W-226 (T-17 — the full local gates window: the standing
+isolates + the chain-from-zero ×2 at the 484 head + the full DB
+sweep with the 062 chunks + the battery + typecheck + lint + every
+CLI incl. depcruise + the RLS A1–A10 re-proven). NOT production
+approval — تسليم لا قبول.
