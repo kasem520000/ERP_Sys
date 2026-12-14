@@ -868,6 +868,48 @@ export interface AttachmentView {
   downloadUrl: string;
 }
 
+// -- PHASE-062 (W-216 — T-08, D-08): the record plane's wire types ---------------
+
+/** GET /ux/records/:recordType/:recordId/timeline — one audit_events entry
+ * (read-only over the delivered register — FD-14, zero mechanism change). */
+export interface RecordTimelineEntry {
+  id: string;
+  action: string;
+  at: string;
+  actorName: string | null;
+  actorEmail: string | null;
+  viaApiKey: boolean;
+  viaScimToken: boolean;
+}
+
+/** GET /ux/records/:recordType/:recordId/comments — one record_comments row
+ * (FD-15; deletedAt set = the honest tombstone). */
+export interface RecordCommentRow {
+  id: string;
+  body: string;
+  mentions: readonly string[];
+  authorId: string;
+  authorName: string | null;
+  authorEmail: string | null;
+  createdAt: string;
+  editedAt: string | null;
+  deletedAt: string | null;
+}
+
+/** GET /ux/records/:recordType/:recordId/attachments — one unified file_objects
+ * row (FD-17: the folder key + the supersedes version chain + a fresh signed
+ * download URL). */
+export interface UnifiedAttachmentRow {
+  id: string;
+  name: string;
+  contentType: string;
+  sizeBytes: number;
+  folder: string | null;
+  supersedes: string | null;
+  createdAt: string;
+  downloadUrl: string;
+}
+
 // -- PHASE-007: accounting ----------------------------------------------------
 
 /** GET /accounting/accounts → rows (mirrors the CoA store row). */

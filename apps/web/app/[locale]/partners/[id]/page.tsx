@@ -28,6 +28,7 @@ import { PartnerAddresses } from "../../../../components/partner-addresses";
 import { PartnerBalanceCard } from "../../../../components/partner-balance-card";
 import { PartnerContacts } from "../../../../components/partner-contacts";
 import { PartnerForm } from "../../../../components/partner-form";
+import { RecordPlane } from "../../../../components/record-plane";
 import {
   RelatedRecordsPanel,
   type RelatedRecordGroup,
@@ -39,6 +40,7 @@ import type {
   ArOpenItemRow,
   AttachmentView,
   CreditTermsRow,
+  CurrentSession,
   NoteListRow,
   PartnerAddressRow,
   PartnerBalanceRow,
@@ -147,6 +149,7 @@ export default async function PartnerDetailPage({
     addresses,
     balance,
     attachments,
+    session,
     // FD-13 — the chip reads (the EXISTING contracts): the AR open-items +
     // the receipts list. FD-12 — the related-records reads: the invoices,
     // returns, and cheques list contracts, composed at the page.
@@ -160,6 +163,7 @@ export default async function PartnerDetailPage({
     fetchApi<readonly PartnerAddressRow[]>(`partners/partners/${id}/addresses`),
     fetchApi<PartnerBalanceRow>(`partners/partners/${id}/balance`),
     fetchApi<readonly AttachmentView[]>(`partners/partners/${id}/attachments`),
+    fetchApi<CurrentSession>("identity/sessions/current"),
     fetchApi<readonly ArOpenItemRow[]>(`sales/ar/open-items?customerId=${id}&limit=200`),
     fetchApi<readonly TreasuryDocRow[]>(`treasury/receipts?partnerId=${id}&limit=200`),
     fetchApi<readonly SalesInvoiceRow[]>(`sales/sales-invoices?customerId=${id}&limit=50`),
@@ -171,6 +175,7 @@ export default async function PartnerDetailPage({
     (!addresses.ok && addresses.status === 401) ||
     (!balance.ok && balance.status === 401) ||
     (!attachments.ok && attachments.status === 401) ||
+    (!session.ok && session.status === 401) ||
     (!openItems.ok && openItems.status === 401) ||
     (!receipts.ok && receipts.status === 401) ||
     (!relatedInvoices.ok && relatedInvoices.status === 401) ||
@@ -275,6 +280,7 @@ export default async function PartnerDetailPage({
         items={[
           { value: "general", label: d.entityCardGeneralTab },
           { value: "related", label: d.relatedRecordsTitle },
+          { value: "record", label: d.entityCardRecordTab },
         ]}
       >
         <div data-slot="general" className="flex flex-col gap-6 pt-4">
@@ -324,6 +330,18 @@ export default async function PartnerDetailPage({
         </div>
         <div data-slot="related" className="pt-4">
           <RelatedRecordsPanel groups={relatedGroups} ariaLabel={d.relatedRecordsTitle} />
+        </div>
+        <div data-slot="record" className="pt-4">
+          <RecordPlane
+            locale={localeValue}
+            recordType="partner"
+            recordId={id}
+            canComment={session.ok ? session.data.permissions.includes("ux.comments.create") : false}
+            canManageAttachments={
+              session.ok ? session.data.permissions.includes("ux.attachments.manage") : false
+            }
+            currentUserId={session.ok ? session.data.user.id : ""}
+          />
         </div>
       </TabbedEntityCard>
     </AppShell>

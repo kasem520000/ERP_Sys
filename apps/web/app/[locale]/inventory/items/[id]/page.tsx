@@ -23,6 +23,7 @@ import { type KpiChipDatum } from "../../../../../components/kpi-chip";
 import { ItemBarcodes } from "../../../../../components/item-barcodes";
 import { ItemForm } from "../../../../../components/item-form";
 import { ItemPlanning } from "../../../../../components/item-planning";
+import { RecordPlane } from "../../../../../components/record-plane";
 import {
   RelatedRecordsPanel,
   type RelatedRecordGroup,
@@ -33,6 +34,7 @@ import { getDictionary, isLocale, type Locale } from "../../../../../i18n/dictio
 import type {
   AttachmentView,
   BarcodeRow,
+  CurrentSession,
   ItemCategoryRow,
   ItemRow,
   StockMoveRow,
@@ -84,7 +86,7 @@ export default async function ItemDetailPage({
     );
   }
 
-  const [uoms, categories, barcodes, attachments, stock, moves] = await Promise.all([
+  const [uoms, categories, barcodes, attachments, stock, moves, session] = await Promise.all([
     fetchApi<readonly UomRow[]>("items/uoms"),
     fetchApi<readonly ItemCategoryRow[]>("items/item-categories"),
     fetchApi<readonly BarcodeRow[]>(`items/barcodes?itemId=${id}`),
@@ -94,6 +96,7 @@ export default async function ItemDetailPage({
     // FD-12 — the related read: the item's own stock moves.
     fetchApi<readonly StockOnHandRow[]>(`inventory/stock?itemId=${id}`),
     fetchApi<readonly StockMoveRow[]>(`inventory/moves?itemId=${id}&limit=50`),
+    fetchApi<CurrentSession>("identity/sessions/current"),
   ]);
   if (
     (!uoms.ok && uoms.status === 401) ||
@@ -101,7 +104,8 @@ export default async function ItemDetailPage({
     (!barcodes.ok && barcodes.status === 401) ||
     (!attachments.ok && attachments.status === 401) ||
     (!stock.ok && stock.status === 401) ||
-    (!moves.ok && moves.status === 401)
+    (!moves.ok && moves.status === 401) ||
+    (!session.ok && session.status === 401)
   ) {
     redirect(`/${locale}/login`);
   }
@@ -183,6 +187,7 @@ export default async function ItemDetailPage({
           { value: "general", label: d.entityCardGeneralTab },
           { value: "planning", label: d.mfgPlanningTab },
           { value: "related", label: d.relatedRecordsTitle },
+          { value: "record", label: d.entityCardRecordTab },
         ]}
       >
         <div data-slot="general" className="flex flex-col gap-6 pt-4">
@@ -229,6 +234,18 @@ export default async function ItemDetailPage({
         </div>
         <div data-slot="related" className="pt-4">
           <RelatedRecordsPanel groups={relatedGroups} ariaLabel={d.relatedRecordsTitle} />
+        </div>
+        <div data-slot="record" className="pt-4">
+          <RecordPlane
+            locale={localeValue}
+            recordType="item"
+            recordId={id}
+            canComment={session.ok ? session.data.permissions.includes("ux.comments.create") : false}
+            canManageAttachments={
+              session.ok ? session.data.permissions.includes("ux.attachments.manage") : false
+            }
+            currentUserId={session.ok ? session.data.user.id : ""}
+          />
         </div>
       </TabbedEntityCard>
     </AppShell>

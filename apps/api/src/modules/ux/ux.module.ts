@@ -17,6 +17,11 @@ import {
 import { registerBulkOperationsJob } from "./infrastructure/bulk-operations.job";
 import { DocumentDraftsController } from "./presentation/document-drafts.controller";
 import { DocumentDraftsService } from "./application/document-drafts-service";
+import { RecordPlaneController } from "./presentation/record-plane.controller";
+import { RecordPlaneService } from "./application/record-plane-service";
+import { AuditModule } from "../audit/audit.module";
+import { NotificationsModule } from "../notifications/notifications.module";
+import { FilesModule } from "../files/files.module";
 
 /**
  * UX module (PHASE-062; CR-32): the UX Excellence & Document Design
@@ -42,13 +47,20 @@ import { DocumentDraftsService } from "./application/document-drafts-service";
  * cross-module-service precedent shape.
  */
 @Module({
-  imports: [PartnersModule],
-  controllers: [UiPreferencesController, TenantBrandingController, BulkOperationsController, DocumentDraftsController],
+  imports: [PartnersModule, AuditModule, NotificationsModule, FilesModule],
+  controllers: [
+    UiPreferencesController,
+    TenantBrandingController,
+    BulkOperationsController,
+    DocumentDraftsController,
+    RecordPlaneController,
+  ],
   providers: [
     UiPreferencesService,
     TenantBrandingService,
     BulkOperationsService,
     DocumentDraftsService,
+    RecordPlaneService,
     {
       provide: BULK_JOB_ENQUEUER_TOKEN,
       useFactory: (jobs: JobsService): BulkJobEnqueuer => {

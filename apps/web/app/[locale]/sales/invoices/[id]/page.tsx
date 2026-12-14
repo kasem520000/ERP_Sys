@@ -23,6 +23,7 @@ import { ErrorState } from "../../../../../components/client-ui";
 import { DefList } from "../../../../../components/def-list";
 import { InvoiceLinesTable } from "../../../../../components/invoice-lines-table";
 import { type KpiChipDatum } from "../../../../../components/kpi-chip";
+import { RecordPlane } from "../../../../../components/record-plane";
 import {
   RelatedRecordsPanel,
   type RelatedRecordGroup,
@@ -31,6 +32,7 @@ import { RetryButton } from "../../../../../components/retry-button";
 import { TabbedEntityCard } from "../../../../../components/tabbed-entity-card";
 import { getDictionary, isLocale, type Locale } from "../../../../../i18n/dictionaries";
 import type {
+  CurrentSession,
   PartnerRow,
   SalesInvoiceRow,
   SalesInvoiceWithLines,
@@ -82,15 +84,17 @@ export default async function SalesInvoiceDetailPage({
   }
 
   const detail = invoice.data;
-  const [customer, otherInvoices] = await Promise.all([
+  const [customer, otherInvoices, session] = await Promise.all([
     fetchApi<PartnerRow>(`partners/partners/${detail.customerId}`),
     fetchApi<readonly SalesInvoiceRow[]>(
       `sales/sales-invoices?customerId=${detail.customerId}&limit=50`,
     ),
+    fetchApi<CurrentSession>("identity/sessions/current"),
   ]);
   if (
     (!customer.ok && customer.status === 401) ||
-    (!otherInvoices.ok && otherInvoices.status === 401)
+    (!otherInvoices.ok && otherInvoices.status === 401) ||
+    (!session.ok && session.status === 401)
   ) {
     redirect(`/${locale}/login`);
   }
@@ -192,6 +196,7 @@ export default async function SalesInvoiceDetailPage({
         items={[
           { value: "general", label: d.entityCardGeneralTab },
           { value: "related", label: d.relatedRecordsTitle },
+          { value: "record", label: d.entityCardRecordTab },
         ]}
       >
         <div data-slot="general" className="flex flex-col gap-6 pt-4">
@@ -228,6 +233,16 @@ export default async function SalesInvoiceDetailPage({
         </div>
         <div data-slot="related" className="pt-4">
           <RelatedRecordsPanel groups={relatedGroups} ariaLabel={d.relatedRecordsTitle} />
+        </div>
+        <div data-slot="record" className="pt-4">
+          <RecordPlane
+            locale={localeValue}
+            recordType="sales_invoice"
+            recordId={id}
+            canComment={session.ok ? session.data.permissions.includes("ux.comments.create") : false}
+            canManageAttachments={false}
+            currentUserId={session.ok ? session.data.user.id : ""}
+          />
         </div>
       </TabbedEntityCard>
     </AppShell>

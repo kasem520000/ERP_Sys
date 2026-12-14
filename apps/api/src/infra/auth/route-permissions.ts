@@ -9583,6 +9583,26 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/billing/payment-webhook-events",
     permission: "billing.payment_links.manage",
   },
+  // PHASE-062 (W-216 — T-08, D-08): THE RECORD PLANE'S PERMISSIONED ACTS —
+  // the comment create (ux.comments.create — the 0228-seeded key) and
+  // the unified-attachments folder/supersede acts (ux.attachments.manage);
+  // every READ rides the SESSION_ROUTES above with the record's OWN view
+  // key enforced at the service seam. ROUTE_PERMISSIONS 1,724 → 1,727.
+  {
+    method: "POST",
+    path: "/api/v1/ux/records/:recordType/:recordId/comments",
+    permission: "ux.comments.create",
+  },
+  {
+    method: "PUT",
+    path: "/api/v1/ux/records/:recordType/:recordId/attachments/:attachmentId/folder",
+    permission: "ux.attachments.manage",
+  },
+  {
+    method: "PUT",
+    path: "/api/v1/ux/records/:recordType/:recordId/attachments/:attachmentId/supersede",
+    permission: "ux.attachments.manage",
+  },
 ];
 
 /**
@@ -9620,6 +9640,22 @@ export const SESSION_ROUTES: readonly { method: string; path: string }[] = [
   { method: "GET", path: "/api/v1/ux/drafts" },
   { method: "PUT", path: "/api/v1/ux/drafts" },
   { method: "DELETE", path: "/api/v1/ux/drafts" },
+  // PHASE-062 (W-216 — T-08, D-08): THE RECORD PLANE'S SESSION-ROUTES —
+  // the timeline read (FD-14), the comment thread read (FD-15), the
+  // comment edit/delete (the author's OWN act — the service's
+  // author-or-moderate floor), and the unified attachments read (FD-17).
+  // The record's OWN view permission is enforced at the SERVICE seam
+  // (the generic polymorphic surface never gets a blanket key — the
+  // phase doc's own law); the comment CREATE and the folder/supersede
+  // acts carry their own keys in ROUTE_PERMISSIONS below.
+  // SESSION_ROUTES 50 → 55 (the W-214 note's "51" was a narrative
+  // off-by-one — the file's actual standing count was 50, disclosed
+  // here; the count re-derived from the file both sides of this diff).
+  { method: "GET", path: "/api/v1/ux/records/:recordType/:recordId/timeline" },
+  { method: "GET", path: "/api/v1/ux/records/:recordType/:recordId/comments" },
+  { method: "PUT", path: "/api/v1/ux/records/:recordType/:recordId/comments/:commentId" },
+  { method: "DELETE", path: "/api/v1/ux/records/:recordType/:recordId/comments/:commentId" },
+  { method: "GET", path: "/api/v1/ux/records/:recordType/:recordId/attachments" },
   // PHASE-004: BR-039 derived-only UI payload — every tenant member reads it.
   { method: "GET", path: "/api/v1/tenancy/entitlements" },
   // PHASE-015: BR-039 derived-only effective config (L6 overlay + L9

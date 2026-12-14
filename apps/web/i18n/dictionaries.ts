@@ -2425,6 +2425,33 @@ export interface Dictionary {
   relatedRecordsCheques: string;
   relatedRecordsOtherInvoices: string;
   relatedRecordsEmpty: string;
+  // PHASE-062 (W-216 — T-08, D-08): the record plane's labels — the
+  // entity cards' record tab (the timeline + the comments + the unified
+  // attachments panel).
+  entityCardRecordTab: string;
+  recordTimelineTitle: string;
+  recordTimelineEmpty: string;
+  recordViaApiKey: string;
+  recordViaScimToken: string;
+  recordCommentsTitle: string;
+  recordCommentsEmpty: string;
+  recordCommentPlaceholder: string;
+  recordCommentMentionHint: string;
+  recordCommentSend: string;
+  recordCommentDelete: string;
+  recordCommentEdited: string;
+  recordCommentDeleted: string;
+  recordCommentFailed: string;
+  recordNoticeCommentPosted: string;
+  recordNoticeCommentDeleted: string;
+  recordNoticeFolderSaved: string;
+  recordNoticeVersionSaved: string;
+  recordAttachmentsTitle: string;
+  recordAttachmentsEmpty: string;
+  recordAttachmentFolder: string;
+  recordAttachmentSetFolder: string;
+  recordAttachmentSupersedes: string;
+  recordAttachmentLinkVersion: string;
   navSalesQuotes: string;
   navSalesOrders: string;
   navSalesDeliveries: string;
@@ -13424,6 +13451,30 @@ const ar: Dictionary = {
   relatedRecordsCheques: "الشيكات",
   relatedRecordsOtherInvoices: "فواتير أخرى لنفس العميل",
   relatedRecordsEmpty: "لا توجد سجلات",
+  entityCardRecordTab: "النشاط والتعاون",
+  recordTimelineTitle: "السجل الزمني",
+  recordTimelineEmpty: "لا توجد أحداث بعد",
+  recordViaApiKey: "عبر مفتاح API",
+  recordViaScimToken: "عبر رمز SCIM",
+  recordCommentsTitle: "التعليقات",
+  recordCommentsEmpty: "لا توجد تعليقات بعد",
+  recordCommentPlaceholder: "اكتب تعليقًا…",
+  recordCommentMentionHint: "استخدم @اسم-المستخدم للإشارة إلى زميل",
+  recordCommentSend: "إرسال",
+  recordCommentDelete: "حذف",
+  recordCommentEdited: "(معدّل)",
+  recordCommentDeleted: "تعليق محذوف",
+  recordCommentFailed: "تعذّر نشر التعليق",
+  recordNoticeCommentPosted: "تم نشر التعليق",
+  recordNoticeCommentDeleted: "تم حذف التعليق",
+  recordNoticeFolderSaved: "تم تحديث المجلد",
+  recordNoticeVersionSaved: "تم تحديث سلسلة الإصدارات",
+  recordAttachmentsTitle: "المرفقات",
+  recordAttachmentsEmpty: "لا توجد مرفقات",
+  recordAttachmentFolder: "المجلد",
+  recordAttachmentSetFolder: "تعيين المجلد",
+  recordAttachmentSupersedes: "يحل محل",
+  recordAttachmentLinkVersion: "ربط الإصدار",
   navSalesQuotes: "عروض الأسعار",
   navSalesOrders: "أوامر البيع",
   navSalesDeliveries: "سندات التسليم",
@@ -24395,6 +24446,30 @@ const en: Dictionary = {
   relatedRecordsCheques: "Cheques",
   relatedRecordsOtherInvoices: "Other invoices for this customer",
   relatedRecordsEmpty: "No records yet",
+  entityCardRecordTab: "Activity",
+  recordTimelineTitle: "Timeline",
+  recordTimelineEmpty: "No events yet",
+  recordViaApiKey: "via API key",
+  recordViaScimToken: "via SCIM token",
+  recordCommentsTitle: "Comments",
+  recordCommentsEmpty: "No comments yet",
+  recordCommentPlaceholder: "Write a comment…",
+  recordCommentMentionHint: "Use @handle to mention a colleague",
+  recordCommentSend: "Send",
+  recordCommentDelete: "Delete",
+  recordCommentEdited: "(edited)",
+  recordCommentDeleted: "Comment deleted",
+  recordCommentFailed: "Could not post the comment",
+  recordNoticeCommentPosted: "Comment posted",
+  recordNoticeCommentDeleted: "Comment deleted",
+  recordNoticeFolderSaved: "Folder updated",
+  recordNoticeVersionSaved: "Version chain updated",
+  recordAttachmentsTitle: "Attachments",
+  recordAttachmentsEmpty: "No attachments yet",
+  recordAttachmentFolder: "Folder",
+  recordAttachmentSetFolder: "Set folder",
+  recordAttachmentSupersedes: "Supersedes",
+  recordAttachmentLinkVersion: "Link version",
   navSalesQuotes: "Quotations",
   navSalesOrders: "Sales orders",
   navSalesDeliveries: "Delivery notes",
