@@ -116,9 +116,18 @@ export function Tabs(props: {
     unslotted = child;
   });
 
+  /* PHASE-062 (W-215 — the builder catch): the uncontrolled path never
+     seeded Radix's defaultValue, so the first render selected NO tab
+     (context value "" — every trigger inactive, every TabsContent
+     unmounted; the latent defect surfaced by the entity cards' data-slot
+     adoption). The controlled path (value defined) stays untouched —
+     Radix ignores defaultValue when the prop is controlled. */
+  const uncontrolledDefault = value === undefined ? (items[0]?.value ?? "") : undefined;
+
   return (
     <TabsRoot
       value={value}
+      defaultValue={uncontrolledDefault}
       onValueChange={(next) => {
         setInternal(next);
         onValueChange?.(next);

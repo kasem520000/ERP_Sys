@@ -17,6 +17,7 @@ import { DocumentStatusBadge } from "../../components/badge";
 import { DataTable } from "../../components/data-table/data-table";
 import { DirectionProvider } from "../../utils/direction";
 import { decodeListState, encodeListState } from "../../components/shell";
+import { Tabs } from "../../components/overlays";
 
 afterEach(cleanup);
 
@@ -234,5 +235,62 @@ describe("back-preserves-filters (NAVIGATION_MODEL §4)", () => {
     const state = { status: "POSTED", sort: "-date", page: "2" };
     const encoded = encodeListState(state);
     expect(decodeListState(encoded)).toEqual(state);
+  });
+});
+
+describe("Tabs (PHASE-062 W-215 — the uncontrolled initial-selection repair)", () => {
+  it("selects the FIRST tab on the first render (uncontrolled) — the slot content is visible immediately", () => {
+    render(
+      <Tabs
+        items={[
+          { value: "general", label: "General" },
+          { value: "related", label: "Related" },
+        ]}
+      >
+        <div data-slot="general">GENERAL_SLOT</div>
+        <div data-slot="related">RELATED_SLOT</div>
+      </Tabs>,
+    );
+    // The first trigger is selected; its content mounted. Before the repair
+    // Radix's context value was "" — every trigger inactive, every
+    // TabsContent unmounted on the first render.
+    expect(screen.getByRole("tab", { name: "General" }).getAttribute("aria-selected")).toBe("true");
+    expect(screen.getByText("GENERAL_SLOT")).toBeTruthy();
+    expect(screen.queryByText("RELATED_SLOT")).toBeNull();
+  });
+
+  it("keeps the CONTROLLED path untouched (value wins; defaultValue inert)", () => {
+    render(
+      <Tabs
+        value="related"
+        items={[
+          { value: "general", label: "General" },
+          { value: "related", label: "Related" },
+        ]}
+      >
+        <div data-slot="general">GENERAL_SLOT</div>
+        <div data-slot="related">RELATED_SLOT</div>
+      </Tabs>,
+    );
+    expect(screen.getByRole("tab", { name: "Related" }).getAttribute("aria-selected")).toBe("true");
+    expect(screen.getByText("RELATED_SLOT")).toBeTruthy();
+    expect(screen.queryByText("GENERAL_SLOT")).toBeNull();
+  });
+
+  it("switches the mounted slot on the Radix activation path (mouseDown)", () => {
+    render(
+      <Tabs
+        items={[
+          { value: "general", label: "General" },
+          { value: "related", label: "Related" },
+        ]}
+      >
+        <div data-slot="general">GENERAL_SLOT</div>
+        <div data-slot="related">RELATED_SLOT</div>
+      </Tabs>,
+    );
+    fireEvent.mouseDown(screen.getByRole("tab", { name: "Related" }));
+    expect(screen.getByText("RELATED_SLOT")).toBeTruthy();
+    expect(screen.queryByText("GENERAL_SLOT")).toBeNull();
   });
 });

@@ -6,6 +6,7 @@
   "description": "Design system per ADR-0016 / docs/ui/DESIGN_SYSTEM.md: token layer, Radix primitive wrappers, catalog components, app shell. RTL-first, Arabic-first, WCAG 2.1 AA.",
   "exports": {
     ".": "./src/index.ts",
+    "./money": "./src/utils/money.ts",
     "./tokens": "./src/tokens/tokens.ts",
     "./tokens.css": "./src/tokens/tokens.css",
     "./density.css": "./src/tokens/density.css",

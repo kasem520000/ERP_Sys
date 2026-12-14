@@ -2407,6 +2407,24 @@ export interface Dictionary {
   // copy-as-template act + its notice).
   salesDuplicateAction: string;
   salesNoticeDuplicated: string;
+  // PHASE-062 (W-215 — T-07, D-07): the entity cards' labels — the shared
+  // TabbedEntityCard's KPI chips (FD-13) + the related-records graph
+  // panel's groups (FD-12) + the invoice card's line-table headers.
+  entityCardKpiBalance: string;
+  entityCardKpiOverdueDays: string;
+  entityCardKpiLastPayment: string;
+  entityCardKpiOnHand: string;
+  entityCardKpiNegativeWarehouses: string;
+  entityCardKpiTurnover: string;
+  entityCardKpiDueInDays: string;
+  entityCardGeneralTab: string;
+  entityCardLineNo: string;
+  entityCardLineDescription: string;
+  relatedRecordsTitle: string;
+  relatedRecordsReturns: string;
+  relatedRecordsCheques: string;
+  relatedRecordsOtherInvoices: string;
+  relatedRecordsEmpty: string;
   navSalesQuotes: string;
   navSalesOrders: string;
   navSalesDeliveries: string;
@@ -13391,6 +13409,21 @@ const ar: Dictionary = {
   salesNoticePosted: "تم الترحيل",
   salesDuplicateAction: "نسخ كقالب",
   salesNoticeDuplicated: "تم إنشاء نسخة مسودة — عدّلها ثم أرسلها",
+  entityCardKpiBalance: "الرصيد المفتوح",
+  entityCardKpiOverdueDays: "أيام التأخير",
+  entityCardKpiLastPayment: "آخر سداد",
+  entityCardKpiOnHand: "المتوفر بالمخازن",
+  entityCardKpiNegativeWarehouses: "مخازن سالبة",
+  entityCardKpiTurnover: "الكمية الصادرة (حركة)",
+  entityCardKpiDueInDays: "أيام حتى الاستحقاق",
+  entityCardGeneralTab: "البيانات العامة",
+  entityCardLineNo: "السطر",
+  entityCardLineDescription: "الوصف",
+  relatedRecordsTitle: "السجلات المرتبطة",
+  relatedRecordsReturns: "مرتجعات البيع",
+  relatedRecordsCheques: "الشيكات",
+  relatedRecordsOtherInvoices: "فواتير أخرى لنفس العميل",
+  relatedRecordsEmpty: "لا توجد سجلات",
   navSalesQuotes: "عروض الأسعار",
   navSalesOrders: "أوامر البيع",
   navSalesDeliveries: "سندات التسليم",
@@ -24347,6 +24380,21 @@ const en: Dictionary = {
   salesNoticePosted: "Posted",
   salesDuplicateAction: "Copy as template",
   salesNoticeDuplicated: "A new draft was created — edit it, then submit",
+  entityCardKpiBalance: "Open balance",
+  entityCardKpiOverdueDays: "Overdue days",
+  entityCardKpiLastPayment: "Last payment",
+  entityCardKpiOnHand: "On hand",
+  entityCardKpiNegativeWarehouses: "Negative warehouses",
+  entityCardKpiTurnover: "Outbound qty (moves)",
+  entityCardKpiDueInDays: "Days to due",
+  entityCardGeneralTab: "General",
+  entityCardLineNo: "Line",
+  entityCardLineDescription: "Description",
+  relatedRecordsTitle: "Related records",
+  relatedRecordsReturns: "Customer returns",
+  relatedRecordsCheques: "Cheques",
+  relatedRecordsOtherInvoices: "Other invoices for this customer",
+  relatedRecordsEmpty: "No records yet",
   navSalesQuotes: "Quotations",
   navSalesOrders: "Sales orders",
   navSalesDeliveries: "Delivery notes",
