@@ -13,7 +13,7 @@
 
 import { EMBEDDED_FONTS } from "./fonts";
 
-export const PRINT_CSS_VERSION = 1;
+export const PRINT_CSS_VERSION = 2;
 
 function fontFace(key: string): string {
   const font = EMBEDDED_FONTS[key]!;
@@ -94,5 +94,46 @@ thead th.numeric, td.numeric { text-align: end; }
 .receipt .row { display: flex; justify-content: space-between; gap: 4mm; padding-block: 1mm; }
 .receipt .items .row { border-block-end: 0.25pt dashed #999; }
 .receipt-condensed .row { padding-block: 0.6mm; font-size: 8.5pt; }
+
+/* PHASE-062 (W-218 — T-10, FD-24): the watermark layer — a fixed full-page
+ * band behind the content (Chromium repeats fixed blocks on EVERY page of
+ * the run, which is exactly the watermark's own paper law). The opacity +
+ * the diagonal rotation are the CALLER's config (inline style on the inner
+ * span — the designer's 0.05..0.40 band, the diagonal toggle); the class
+ * carries only the placement. z-index -1 keeps the text selectable above
+ * it; pointer-events none keeps the artifact inert. */
+.print-watermark {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* PHASE-062 (W-218 — T-10, FD-24): the DRAFT stamp — the fixed bordered
+ * box at the top-end corner, mono LTR-isolated (a stamp is physical
+ * furniture — never mirrored by dir), rotated a fixed -8deg so the eye
+ * reads it as a stamp and never as a header. The fixed placement repeats
+ * on every printed page (the stamp's own law: a draft page cannot lose
+ * its stamp on page 2). */
+.print-draft-stamp {
+  position: fixed;
+  top: 8mm;
+  inset-inline-end: 8mm;
+  z-index: 1;
+  pointer-events: none;
+  border: 2pt solid #b3261e;
+  color: #b3261e;
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 700;
+  font-size: 16pt;
+  letter-spacing: 2pt;
+  padding: 2pt 6pt;
+  transform: rotate(-8deg);
+  background: rgb(255 255 255 / 0.35);
+  direction: ltr;
+}
 `;
 }

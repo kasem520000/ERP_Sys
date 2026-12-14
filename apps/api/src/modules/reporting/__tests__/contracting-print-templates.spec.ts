@@ -187,8 +187,11 @@ describe("PHASE-048 W-13 — the contracting print templates (AR/EN + RTL + dete
     expect(PRINT_TEMPLATE_VERSIONS["a4-progress-certificate"]).toBe(1);
     expect(PRINT_TEMPLATE_VERSIONS["a4-sub-certificate"]).toBe(1);
     expect(PRINT_TEMPLATE_VERSIONS["a4-retention-statement"]).toBe(1);
-    // The base four unchanged (the PHASE-037 freeze).
-    expect(PRINT_TEMPLATE_VERSIONS["a4-document"]).toBe(2);
+    // The base four unchanged (the PHASE-037 freeze) — except a4-document
+    // which PHASE-062 (W-218 — FD-21/FD-24) bumped v2 → v3 additively
+    // (the OPTIONAL overlay/layout members; undefined = the v2 render
+    // byte-identical, proven in the ux print-studio render spec).
+    expect(PRINT_TEMPLATE_VERSIONS["a4-document"]).toBe(3);
     expect(PRINT_TEMPLATE_VERSIONS["a4-report"]).toBe(1);
     expect(PRINT_TEMPLATE_VERSIONS["receipt-80"]).toBe(2);
     expect(PRINT_TEMPLATE_VERSIONS["receipt-58"]).toBe(2);

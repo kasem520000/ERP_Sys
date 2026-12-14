@@ -9603,6 +9603,29 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/ux/records/:recordType/:recordId/attachments/:attachmentId/supersede",
     permission: "ux.attachments.manage",
   },
+  // PHASE-062 (W-218 — T-10, D-09): THE PRINT STUDIO'S PERMISSIONED ACTS —
+  // the template designer's upsert (ux.print-templates.manage — the
+  // 0228-seeded key) + the label designer's pair (ux.labels.manage); the
+  // ux.print_studio flag (CR-36 f) rides the controller's RequireFeature
+  // decorator on all three. The READS and the RENDER/REGISTER acts ride
+  // the SESSION_ROUTES above (the payslip render's record gate —
+  // payroll.employees.view — is enforced at the SERVICE seam, the W-216
+  // record-read law). ROUTE_PERMISSIONS 1,727 → 1,730.
+  {
+    method: "PUT",
+    path: "/api/v1/ux/print/templates/:docType",
+    permission: "ux.print-templates.manage",
+  },
+  {
+    method: "PUT",
+    path: "/api/v1/ux/print/labels",
+    permission: "ux.labels.manage",
+  },
+  {
+    method: "DELETE",
+    path: "/api/v1/ux/print/labels/:id",
+    permission: "ux.labels.manage",
+  },
 ];
 
 /**
@@ -9656,6 +9679,23 @@ export const SESSION_ROUTES: readonly { method: string; path: string }[] = [
   { method: "PUT", path: "/api/v1/ux/records/:recordType/:recordId/comments/:commentId" },
   { method: "DELETE", path: "/api/v1/ux/records/:recordType/:recordId/comments/:commentId" },
   { method: "GET", path: "/api/v1/ux/records/:recordType/:recordId/attachments" },
+  // PHASE-062 (W-218 — T-10, D-09): THE PRINT STUDIO'S SESSION-ROUTES —
+  // the designer rows read (the branding-read precedent: every tenant
+  // member reads, the doc surfaces apply the templates), the print
+  // register's scan + the print act's own record (printed_by = the
+  // session's user, NEVER the body — the FD-26 register), the payslip
+  // render/batch/PDF (the record's OWN view key — payroll.employees.view —
+  // enforced at the SERVICE seam, the W-216 record-read law), and the
+  // label register read (the label print path picks templates). The
+  // designer's WRITES carry their keys in ROUTE_PERMISSIONS above.
+  // SESSION_ROUTES 55 → 62.
+  { method: "GET", path: "/api/v1/ux/print/templates" },
+  { method: "GET", path: "/api/v1/ux/print/events" },
+  { method: "POST", path: "/api/v1/ux/print/events" },
+  { method: "POST", path: "/api/v1/ux/print/payslip" },
+  { method: "POST", path: "/api/v1/ux/print/payslip/batch" },
+  { method: "POST", path: "/api/v1/ux/print/payslip/pdf" },
+  { method: "GET", path: "/api/v1/ux/print/labels" },
   // PHASE-004: BR-039 derived-only UI payload — every tenant member reads it.
   { method: "GET", path: "/api/v1/tenancy/entitlements" },
   // PHASE-015: BR-039 derived-only effective config (L6 overlay + L9

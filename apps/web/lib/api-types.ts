@@ -910,6 +910,52 @@ export interface UnifiedAttachmentRow {
   downloadUrl: string;
 }
 
+// -- PHASE-062 (W-218 — T-10, D-09): the print studio's wire types ---------------
+
+/** The designer's stored template row (GET /ux/print/templates — one per
+ * doc type per tenant; FD-21/FD-22). */
+export interface PrintDesignerTemplateRow {
+  id: string;
+  docType: string;
+  layout: Record<string, unknown> | null;
+  watermark: Record<string, unknown> | null;
+  draftStamp: boolean;
+  barcodeQr: Record<string, unknown> | null;
+  version: number;
+  updatedAt: string;
+}
+
+/** GET /ux/print/events — one print_events row (FD-26: the append-only
+ * register — a REPRINT always carries a reason). */
+export interface PrintEventRow {
+  id: string;
+  kind: "PRINT" | "REPRINT" | "BATCH" | "PDF_EXPORT" | "LABEL";
+  documentType: string;
+  documentId: string | null;
+  reason: string | null;
+  pages: number | null;
+  printedBy: string;
+  printedByName: string | null;
+  printedByEmail: string | null;
+  createdAt: string;
+}
+
+/** GET /ux/print/labels — one barcode_label_templates row (FD-29). */
+export interface PrintLabelTemplateRow {
+  id: string;
+  code: string;
+  name: string;
+  nameAr: string | null;
+  paper: string;
+  barcodeKind: string;
+  widthMm: string;
+  heightMm: string;
+  columnsPerRow: number;
+  fields: Record<string, unknown>;
+  isActive: boolean;
+  note: string | null;
+}
+
 // -- PHASE-007: accounting ----------------------------------------------------
 
 /** GET /accounting/accounts → rows (mirrors the CoA store row). */

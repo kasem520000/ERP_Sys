@@ -12,6 +12,7 @@ export {
   renderReceipt,
   renderReceipt80,
   renderReceipt58,
+  renderPayslip,
   pageFooterTemplate,
   PRINT_TEMPLATE_VERSIONS,
   printCss,
@@ -19,9 +20,12 @@ export {
   type A4DocumentPayload,
   type A4ReportPayload,
   type ReceiptPayload,
+  type PayslipPayload,
   type PrintBranding,
   type LegalFooter,
   type BilingualText,
+  type PrintOverlay,
+  type PrintLayout,
 } from "./templates";
 // PHASE-048 (W-13 — T-16, D-14): the three bilingual contracting print
 // templates (pure generators; the payload labels are the caller's —

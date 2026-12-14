@@ -12,6 +12,8 @@ import { describe, expect, it } from "vitest";
 import {
   DEFAULT_DISPLAY_COLUMNS,
   RECEIPT_COLUMNS,
+  barcodeCode128,
+  barcodeEan13,
   cut,
   displayClear,
   drawerKick,
@@ -19,6 +21,7 @@ import {
   init,
   justify,
   renderDisplayFrame,
+  renderLabelBytes,
   renderReceiptBytes,
   renderTestLabelBytes,
   renderTestReceiptBytes,
@@ -295,5 +298,92 @@ describe("renderTestReceiptBytes (the panel's standing bilingual test receipt)",
     expect(hex(first)).toBe(hex(second));
     const narrow = renderTestReceiptBytes({ width: 58, locale: "ar" });
     expect(hex(first)).not.toBe(hex(narrow));
+  });
+});
+
+describe("PHASE-062 (W-218 — FD-29): barcodeEan13 (GS k m=2 — the REAL EAN-13 block)", () => {
+  it("emits GS k 02 + the 13 digits + NUL (byte-exact golden)", () => {
+    const bytes = barcodeEan13("5901234123457");
+    expect(hex(bytes)).toBe("1d 6b 02 35 39 30 31 32 33 34 31 32 33 34 35 37 00");
+  });
+
+  it("REFUSES a malformed payload typed (never a silently blank label)", () => {
+    expect(() => barcodeEan13("590123412345")).toThrow(); // 12 digits
+    expect(() => barcodeEan13("59012341234570")).toThrow(); // 14 digits
+    expect(() => barcodeEan13("590123412345a")).toThrow(); // non-digit
+  });
+});
+
+describe("PHASE-062 (W-218 — FD-29): barcodeCode128 (GS k m=73 — the length-prefixed block)", () => {
+  it("emits GS k 49 + the length + the payload (byte-exact golden)", () => {
+    const bytes = barcodeCode128("{BITEM-001");
+    expect(hex(bytes)).toBe("1d 6b 49 0a 7b 42 49 54 45 4d 2d 30 30 31");
+  });
+
+  it("REFUSES an over-long or non-printable payload typed", () => {
+    expect(() => barcodeCode128("x".repeat(41))).toThrow();
+    expect(() => barcodeCode128("line\nbreak")).toThrow();
+    expect(() => barcodeCode128("")).toThrow();
+  });
+});
+
+describe("PHASE-062 (W-218 — FD-29): renderLabelBytes (the designer's label render)", () => {
+  const SPEC = { barcodeKind: "EAN13" as const, widthMm: 50 };
+
+  it("composes the field lines + the REAL barcode block + the final cut", () => {
+    const bytes = renderLabelBytes(SPEC, [
+      { barcode: "5901234123457", lines: ["ITEM-001", "رفوف A1"] },
+    ]);
+    // init first, the cut last.
+    expect(hex(bytes.slice(0, 2))).toBe("1b 40");
+    expect(tail(bytes, 3)).toBe("1d 56 00");
+    // The field lines and the REAL barcode block both present.
+    expect(contains(bytes, "ITEM-001")).toBe(true);
+    expect(contains(bytes, "رفوف A1")).toBe(true);
+    expect(hex(barcodeEan13("5901234123457"))).not.toBe("");
+    expect(hex(bytes)).toContain("1d 6b 02 35 39 30");
+  });
+
+  it("renders every row with its own barcode (the batch label run)", () => {
+    const bytes = renderLabelBytes(SPEC, [
+      { barcode: "5901234123457", lines: ["A"] },
+      { barcode: "5901234123457", lines: ["B"] },
+    ]);
+    expect(contains(bytes, "A")).toBe(true);
+    expect(contains(bytes, "B")).toBe(true);
+    // ONE cut at the end (never between labels — the roll's own law).
+    const cutCount = hex(bytes).split("1d 56 00").length - 1;
+    expect(cutCount).toBe(1);
+  });
+
+  it("the QR kind prints the payload as text (the W-200 honest boundary carried verbatim)", () => {
+    const bytes = renderLabelBytes({ barcodeKind: "QR", widthMm: 50 }, [
+      { barcode: "PAYSLIP|PR-1|EMP-1|100", lines: ["X"] },
+    ]);
+    expect(contains(bytes, "PAYSLIP|PR-1|EMP-1|100")).toBe(true);
+    // No GS k barcode block on the QR kind.
+    expect(hex(bytes)).not.toContain("1d 6b");
+  });
+
+  it("wraps a long line to the label's own column band (the 021 law)", () => {
+    const bytes = renderLabelBytes({ barcodeKind: "CODE128", widthMm: 50 }, [
+      {
+        barcode: "ITEM-9",
+        lines: ["0123456789012345678901234567890123456789"],
+      },
+    ]);
+    // The 50mm band is the 58mm roll's own 32 columns — the 40-char line
+    // wraps (the integer band table, never a float rounding).
+    expect(wrapText("0123456789012345678901234567890123456789", 32).length).toBe(2);
+    expect(contains(bytes, "0123456789012345678901234567890")).toBe(true);
+  });
+
+  it("REFUSES an empty rows list typed (never a blank feed)", () => {
+    expect(() => renderLabelBytes(SPEC, [])).toThrow();
+  });
+
+  it("is deterministic — two builds are byte-identical", () => {
+    const rows = [{ barcode: "5901234123457", lines: ["ITEM-001"] }];
+    expect(hex(renderLabelBytes(SPEC, rows))).toBe(hex(renderLabelBytes(SPEC, rows)));
   });
 });

@@ -306,3 +306,129 @@ export function renderTestLabelBytes(options: { readonly locale?: "ar" | "en" })
   parts.push(cut(false));
   return concat(parts);
 }
+
+// -- PHASE-062 (W-218 — T-10, FD-29): the label designer's barcode plane --------
+
+/** The EAN-13 floor: exactly 13 ASCII digits (the device computes the
+ * check digit's own rendering — the payload carries the stored 13). */
+const EAN13_RE = /^[0-9]{13}$/;
+
+/** The CODE128 floor: 1..40 printable ASCII chars (a label's own code
+ * payload; the {B start code is the caller's data prefix — the device
+ * owns the full code-set encoding). */
+const CODE128_RE = /^[\x20-\x7e]{1,40}$/;
+
+/**
+ * PHASE-062 (W-218 — FD-29): THE REAL EAN-13 BARCODE — `GS k m d1…dk
+ * NUL`, m=2 (the ESC/POS reference's legacy barcode set: 2 = EAN-13).
+ * A physical scannable barcode on the label paper (never the fake-text
+ * placeholder the audit found — FD-28's own letter). REFUSES typed on
+ * a malformed payload (never a silently blank label).
+ */
+export function barcodeEan13(payload: string): Uint8Array {
+  if (!EAN13_RE.test(payload)) {
+    throw new Error("barcodeEan13 requires exactly 13 digits (the device renders the check digit)");
+  }
+  return bytes(GS, 0x6b, 0x02, ...Array.from(payload, (character) => character.charCodeAt(0)), 0x00);
+}
+
+/**
+ * PHASE-062 (W-218 — FD-29): THE REAL CODE128 BARCODE — `GS k m n d1…dn`,
+ * m=73 (0x49 — the modern barcode set: length-prefixed, CODE-B). The
+ * caller prefixes the payload with its own start code when needed (the
+ * common driver convention "{B…" — the device owns the symbology).
+ */
+export function barcodeCode128(payload: string): Uint8Array {
+  if (!CODE128_RE.test(payload)) {
+    throw new Error("barcodeCode128 requires 1..40 printable ASCII characters");
+  }
+  const data = Array.from(payload, (character) => character.charCodeAt(0));
+  return bytes(GS, 0x6b, 0x49, data.length, ...data);
+}
+
+/** The label print path's data row (the fields the template's mapping
+ * feeds the paper — the item's own strings, never client-computed
+ * figures). */
+export interface LabelDataRow {
+  /** The barcode payload — the item's own EAN-13 (13 digits) or code
+   * (CODE128); the QR kind prints the payload as TEXT (the W-200 honest
+   * boundary carried verbatim: the scannable QR rides the HTML path). */
+  readonly barcode: string;
+  /** The field lines in the template's stored order (the caller maps
+   * the row's own fields — name/code/price — per the template config). */
+  readonly lines: readonly string[];
+}
+
+/** The label designer's stored template shape (the console's view of
+ * the barcode_label_templates row — the fields mapping + the kind). */
+export interface LabelTemplateSpec {
+  readonly barcodeKind: "CODE128" | "EAN13" | "QR";
+  /** The paper width in mm (the text wrap's own column budget derives
+   * from the width band — a 50mm label wraps at the 58mm roll's own
+   * 32-column class). */
+  readonly widthMm: number;
+}
+
+/**
+ * The label's text-column budget from its paper width — the integer
+ * BAND TABLE (ADR-0009's blanket float ban honored: never Math.round;
+ * the bands mirror the RECEIPT_COLUMNS classes — the 50–60mm labels
+ * wrap at the 58mm roll's own 32 columns, the 100mm class at 48).
+ */
+function labelColumns(widthMm: number): number {
+  if (widthMm <= 70) return 32;
+  return 48;
+}
+
+/**
+ * PHASE-062 (W-218 — FD-29): THE LABEL DESIGNER'S RENDER — the template
+ * + the data rows → the raw ESC/POS label bytes (the W-202 raw-bytes
+ * device path consumed verbatim — init · the per-row field lines
+ * (Arabic-aware wrap) · the REAL barcode block by the template's kind
+ * (EAN-13/CODE128 via GS k; QR prints the payload as text — the W-200
+ * honest boundary: the scannable QR rides the HTML path) · the per-label
+ * feed · the final cut). Deterministic: two builds of the same inputs
+ * produce byte-identical output.
+ */
+export function renderLabelBytes(
+  template: LabelTemplateSpec,
+  rows: readonly LabelDataRow[],
+  options: { readonly locale?: "ar" | "en" } = {},
+): Uint8Array {
+  if (rows.length === 0) {
+    throw new Error("renderLabelBytes requires at least one data row");
+  }
+  const columns = labelColumns(template.widthMm);
+  const parts: Uint8Array[] = [init()];
+  for (const row of rows) {
+    parts.push(justify("left"));
+    for (const line of row.lines) {
+      const wrapped = wrapText(line, columns);
+      for (const piece of wrapped) {
+        parts.push(utf8(`${piece}\n`));
+      }
+    }
+    if (template.barcodeKind === "EAN13") {
+      parts.push(feedLines(1));
+      parts.push(barcodeEan13(row.barcode));
+      parts.push(utf8("\n"));
+    } else if (template.barcodeKind === "CODE128") {
+      parts.push(feedLines(1));
+      parts.push(barcodeCode128(row.barcode));
+      parts.push(utf8("\n"));
+    } else {
+      // QR: the payload as text (the W-200 boundary — a real raster QR
+      // needs GS v 0, still the HTML path's own letter, carried here).
+      parts.push(justify("center"));
+      parts.push(utf8(`${row.barcode}\n`));
+      if (options.locale === "en") {
+        parts.push(utf8("(scan via the document print path)\n"));
+      } else {
+        parts.push(utf8("(المسح عبر مسار طباعة المستندات)\n"));
+      }
+    }
+    parts.push(feedLines(2));
+  }
+  parts.push(cut(false));
+  return concat(parts);
+}

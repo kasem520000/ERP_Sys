@@ -161,9 +161,10 @@ describe("receipt-58 / receipt-80 (POS roll prints, §1)", () => {
 });
 
 describe("template registry + fonts (§1–§2)", () => {
-  it("PRINT_TEMPLATE_VERSIONS freezes the four base templates (v2 for the QR-image templates) + the three W-13 contracting additions (v1)", () => {
+  it("PRINT_TEMPLATE_VERSIONS freezes the four base templates (v2 for the QR-image templates) + the three W-13 contracting additions (v1) + the W-218 payslip (v1)", () => {
     expect(Object.keys(PRINT_TEMPLATE_VERSIONS).sort()).toEqual([
       "a4-document",
+      "a4-payslip",
       "a4-progress-certificate",
       "a4-report",
       "a4-retention-statement",
@@ -173,10 +174,16 @@ describe("template registry + fonts (§1–§2)", () => {
     ]);
     // PHASE-037 (H-02): the three invoice-bearing templates gained the
     // pre-rendered QR image block → v2; a4-report is untouched → v1.
-    expect(PRINT_TEMPLATE_VERSIONS["a4-document"]).toBe(2);
+    // PHASE-062 (W-218 — T-10, FD-21/FD-24): a4-document v2 → v3 gains
+    // the OPTIONAL overlay (watermark + DRAFT stamp) + layout (section
+    // order/visibility) members — additive, undefined = the v2 render
+    // byte-identical (proven in the ux print-studio render spec); the
+    // payslip template enters at v1.
+    expect(PRINT_TEMPLATE_VERSIONS["a4-document"]).toBe(3);
     expect(PRINT_TEMPLATE_VERSIONS["receipt-80"]).toBe(2);
     expect(PRINT_TEMPLATE_VERSIONS["receipt-58"]).toBe(2);
     expect(PRINT_TEMPLATE_VERSIONS["a4-report"]).toBe(1);
+    expect(PRINT_TEMPLATE_VERSIONS["a4-payslip"]).toBe(1);
     // PHASE-048 (W-13 — T-16): the three bilingual contracting templates
     // (contracting-templates.ts) — v1 at introduction (additive registry
     // keys; the base four unchanged above).

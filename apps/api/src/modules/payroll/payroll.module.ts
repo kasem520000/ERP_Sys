@@ -47,6 +47,11 @@ import { PayrollController } from "./presentation/payroll.controller";
  * The bounded run-calculation job (ADR-0008 — ids-only payloads, no PII
  * in jobs per TENANT_ISOLATION §3) registers tolerant at boot
  * (degrade-the-feature-never-the-platform).
+ *
+ * PHASE-062 (W-218 — T-10, FD-23): PayoutService joins the exports — the
+ * ux print studio composes the payslips() READ seam (the same masked
+ * per-run batch the payroll surface renders; the ux module import is
+ * the partners-module cross-module-service precedent shape).
  */
 @Module({
   imports: [AccountingModule, AuditModule, HrModule],
@@ -68,7 +73,16 @@ import { PayrollController } from "./presentation/payroll.controller";
     // pattern — read-only + audited, BR-086).
     RemittanceExportService,
   ],
-  exports: [EmployeeService, RunCalculationService, EosService, StatutoryProfileService, PitEngine, EosbService],
+  exports: [
+    EmployeeService,
+    RunCalculationService,
+    EosService,
+    StatutoryProfileService,
+    PitEngine,
+    EosbService,
+    // PHASE-062 (W-218 — T-10, FD-23): the payslip print's read seam.
+    PayoutService,
+  ],
 })
 export class PayrollModule implements OnModuleInit {
   async onModuleInit(): Promise<void> {

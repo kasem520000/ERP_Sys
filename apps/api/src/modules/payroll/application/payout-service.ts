@@ -326,6 +326,11 @@ export class PayoutService {
    * the route; the payload never carries unmasked national_id/bank
    * fields). Payslip count = the run's lines (paid or not — the slip is
    * the statement of the period's math).
+   *
+   * PHASE-062 (W-218 — T-10, FD-23): the seam EXTENDS additively — each
+   * slip gains its line's own employerContributions + eosAccrual (the
+   * frozen snapshot strings the payslip PAPER renders; the web list
+   * consumers ignore the extra members — zero behavior change).
    */
   async payslips(
     runId: string,
@@ -347,6 +352,8 @@ export class PayoutService {
       gross: string;
       deductions: string;
       net: string;
+      employerContributions: string;
+      eosAccrual: string;
       components: { key: string; name: string; nameAr: string | null; kind: string; computed: string }[];
       loanDeductions: { amount: string }[];
     }[];
@@ -361,6 +368,8 @@ export class PayoutService {
       gross: string;
       deductions: string;
       net: string;
+      employerContributions: string;
+      eosAccrual: string;
       components: { key: string; name: string; nameAr: string | null; kind: string; computed: string }[];
       loanDeductions: { amount: string }[];
     }[] = [];
@@ -377,6 +386,8 @@ export class PayoutService {
         gross: line.grossAmount,
         deductions: line.deductionsAmount,
         net: line.netAmount,
+        employerContributions: line.employerContributions,
+        eosAccrual: line.eosAccrual,
         components: line.componentSnapshot.components.map((component) => ({
           key: component.key,
           name: component.key,

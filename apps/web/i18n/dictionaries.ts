@@ -40,6 +40,85 @@ export interface Dictionary {
   brandingSaved: string;
   brandingNeedsColorOrLogo: string;
   brandingHexHint: string;
+  // PHASE-062 (W-218 — T-10, D-09): the print studio console's labels
+  // (FD-21…FD-29 — the designer, the payslip print plane, the register,
+  // the barcode label designer).
+  printStudioTitle: string;
+  printStudioSubtitle: string;
+  printTabDesigner: string;
+  printTabPayslip: string;
+  printTabEvents: string;
+  printTabLabels: string;
+  printDocTypeLabel: string;
+  printDocTypeInvoice: string;
+  printDocTypeReceipt: string;
+  printDocTypeCheque: string;
+  printDocTypeStatement: string;
+  printDocTypePayslip: string;
+  printTemplateVersionNote: string;
+  printSectionsLabel: string;
+  printSectionOrder: string;
+  printSectionsHint: string;
+  printReceiptFixedLayout: string;
+  printWatermarkText: string;
+  printWatermarkPlaceholder: string;
+  printWatermarkHint: string;
+  printWatermarkOpacity: string;
+  printWatermarkDiagonal: string;
+  printDraftStamp: string;
+  printBarcodeToggle: string;
+  printSave: string;
+  printSaving: string;
+  printSaveFailed: string;
+  printNeedsManageKey: string;
+  printRunPicker: string;
+  printRunPickerEmpty: string;
+  printRunIdLabel: string;
+  printRunIdManualHint: string;
+  printLocaleLabel: string;
+  printReprintReason: string;
+  printReprintReasonHint: string;
+  printReprintNeedsReason: string;
+  printActPrint: string;
+  printActReprint: string;
+  printActBatch: string;
+  printActPdf: string;
+  printPayslipLaw: string;
+  printActFailed: string;
+  printNoticeTemplateSaved: string;
+  printNoticeActRecorded: string;
+  printNoticeBatchQueued: string;
+  printNoticePdfExported: string;
+  printRegisterTitle: string;
+  printRegisterRefresh: string;
+  printRegisterLoading: string;
+  printRegisterEmpty: string;
+  printRegisterKind: string;
+  printRegisterDocument: string;
+  printRegisterBy: string;
+  printRegisterReason: string;
+  printRegisterAt: string;
+  printLabelEditorTitle: string;
+  printLabelCode: string;
+  printLabelName: string;
+  printLabelPaper: string;
+  printLabelKind: string;
+  printLabelWidth: string;
+  printLabelHeight: string;
+  printLabelSpecimenBarcode: string;
+  printLabelSpecimenHint: string;
+  printLabelSpecimenLine: string;
+  printLabelNeedsCodeAndName: string;
+  printLabelNeedsManageKey: string;
+  printNoticeLabelSaved: string;
+  printNoticeLabelDeleted: string;
+  printLabelRegisterTitle: string;
+  printLabelRegisterEmpty: string;
+  printLabelActs: string;
+  printLabelTest: string;
+  printLabelDelete: string;
+  printLabelDeviceFailed: string;
+  printNoticeLabelPrinted: string;
   // PHASE-062 (W-212 — FD-01): the bulk actions plane's labels (the
   // L1-21 batch-operations home — the intersection menu, the live
   // progress, the reversal-only undo).
@@ -11126,6 +11205,83 @@ const ar: Dictionary = {
   brandingSaved: "تم الحفظ",
   brandingNeedsColorOrLogo: "يتطلب شعاراً أو لوناً أساسياً قبل التفعيل",
   brandingHexHint: "صيغة HEX من ستة أرقام تبدأ بالمربّع #",
+  // PHASE-062 (W-218 — T-10, D-09): the print studio console's labels.
+  printStudioTitle: "استوديو الطباعة",
+  printStudioSubtitle: "قوالب المستندات والعلامات المائية وكشوف الرواتب وملصقات الباركود",
+  printTabDesigner: "المصمم",
+  printTabPayslip: "طباعة كشف الراتب",
+  printTabEvents: "سجل الطباعة",
+  printTabLabels: "ملصقات الباركود",
+  printDocTypeLabel: "نوع المستند",
+  printDocTypeInvoice: "فاتورة",
+  printDocTypeReceipt: "إيصال",
+  printDocTypeCheque: "شيك",
+  printDocTypeStatement: "كشف حساب",
+  printDocTypePayslip: "كشف راتب",
+  printTemplateVersionNote: "النسخة المحفوظة: {version}",
+  printSectionsLabel: "أقسام القالب (الترتيب والظهور)",
+  printSectionOrder: "الترتيب",
+  printSectionsHint: "ترويسة المستند تبقى أول الورقة دائماً؛ رتّب بقية الأقسام أو أخفِها",
+  printReceiptFixedLayout: "الإيصال الحراري تخطيط ثابت — لا أقسام قابلة للترتيب",
+  printWatermarkText: "نص العلامة المائية",
+  printWatermarkPlaceholder: "مثال: نسخة غير نهائية",
+  printWatermarkHint: "حتى 60 حرفاً — تظهر خلف المحتوى في كل صفحة",
+  printWatermarkOpacity: "شفافية العلامة (0.05 إلى 0.40)",
+  printWatermarkDiagonal: "علامة مائية مائلة",
+  printDraftStamp: "ختم «مسودة» على الورقة",
+  printBarcodeToggle: "إظهار رمز الاستجابة السريعة في القالب",
+  printSave: "حفظ",
+  printSaving: "جارٍ الحفظ…",
+  printSaveFailed: "تعذّر الحفظ — تحقق من الحقول ثم أعد المحاولة",
+  printNeedsManageKey: "حفظ القوالب يتطلب صلاحية إدارة قوالب الطباعة",
+  printRunPicker: "دورة الرواتب",
+  printRunPickerEmpty: "اختر دورة…",
+  printRunIdLabel: "معرّف دورة الرواتب",
+  printRunIdManualHint: "انسخ المعرّف من شاشة دورات الرواتب",
+  printLocaleLabel: "لغة الورقة",
+  printReprintReason: "سبب إعادة الطباعة",
+  printReprintReasonHint: "إلزامي لإعادة الطباعة — يُدوَّن في السجل",
+  printReprintNeedsReason: "إعادة الطباعة تتطلب سبباً من حرفين على الأقل",
+  printActPrint: "طباعة",
+  printActReprint: "إعادة طباعة",
+  printActBatch: "طباعة جماعية",
+  printActPdf: "تصدير PDF",
+  printPayslipLaw: "الورقة تطابق المعاينة حرفياً — نفس القالب في الطباعة والتصدير",
+  printActFailed: "تعذّر تنفيذ العملية — تحقق من المعرّف والصلاحيات",
+  printNoticeTemplateSaved: "تم حفظ القالب",
+  printNoticeActRecorded: "تم تنفيذ الطباعة وتدوينها في السجل",
+  printNoticeBatchQueued: "تم تجهيز {count} كشفاً في حوار طباعة واحد",
+  printNoticePdfExported: "تم تصدير ملف PDF",
+  printRegisterTitle: "سجل الطباعة وإعادة الطباعة",
+  printRegisterRefresh: "تحديث",
+  printRegisterLoading: "جارٍ تحميل السجل…",
+  printRegisterEmpty: "لا توجد أحداث طباعة بعد",
+  printRegisterKind: "النوع",
+  printRegisterDocument: "المستند",
+  printRegisterBy: "المستخدم",
+  printRegisterReason: "السبب",
+  printRegisterAt: "التاريخ",
+  printLabelEditorTitle: "قالب ملصق جديد / تعديل",
+  printLabelCode: "رمز القالب",
+  printLabelName: "اسم القالب",
+  printLabelPaper: "مقاس الورق",
+  printLabelKind: "نوع الرمز",
+  printLabelWidth: "العرض (مم)",
+  printLabelHeight: "الارتفاع (مم)",
+  printLabelSpecimenBarcode: "نموذج الباركود",
+  printLabelSpecimenHint: "EAN-13: ثلاثة عشر رقماً — CODE128: حتى 40 حرفاً لاتينياً",
+  printLabelSpecimenLine: "سطر النموذج",
+  printLabelNeedsCodeAndName: "الرمز والاسم مطلوبان",
+  printLabelNeedsManageKey: "حفظ الملصقات يتطلب صلاحية إدارة الملصقات",
+  printNoticeLabelSaved: "تم حفظ قالب الملصق",
+  printNoticeLabelDeleted: "تم حذف قالب الملصق",
+  printLabelRegisterTitle: "قوالب الملصقات المحفوظة",
+  printLabelRegisterEmpty: "لا توجد قوالب ملصقات بعد",
+  printLabelActs: "إجراءات",
+  printLabelTest: "طباعة تجريبية",
+  printLabelDelete: "حذف",
+  printLabelDeviceFailed: "تعذّرت الطباعة على الجهاز",
+  printNoticeLabelPrinted: "تمت الطباعة التجريبية وتدوينها في السجل",
   bulkActionsTitle: "العمليات الجماعية",
   bulkSelectedCount: "تم تحديد {count} صفوف",
   bulkSelectionRequired: "حدّد صفاً واحداً على الأقل أولاً",
@@ -22150,6 +22306,83 @@ const en: Dictionary = {
   brandingSaved: "Saved",
   brandingNeedsColorOrLogo: "A logo or a primary color is required before enabling",
   brandingHexHint: "Six-digit HEX form starting with #",
+  // PHASE-062 (W-218 — T-10, D-09): the print studio console's labels.
+  printStudioTitle: "Print studio",
+  printStudioSubtitle: "Document templates, watermarks, payslips, and barcode labels",
+  printTabDesigner: "Designer",
+  printTabPayslip: "Payslip print",
+  printTabEvents: "Print register",
+  printTabLabels: "Barcode labels",
+  printDocTypeLabel: "Document type",
+  printDocTypeInvoice: "Invoice",
+  printDocTypeReceipt: "Receipt",
+  printDocTypeCheque: "Cheque",
+  printDocTypeStatement: "Statement",
+  printDocTypePayslip: "Payslip",
+  printTemplateVersionNote: "Saved version: {version}",
+  printSectionsLabel: "Template sections (order and visibility)",
+  printSectionOrder: "Order",
+  printSectionsHint: "The document header stays pinned first; reorder or hide the rest",
+  printReceiptFixedLayout: "The thermal receipt is a fixed layout — no movable sections",
+  printWatermarkText: "Watermark text",
+  printWatermarkPlaceholder: "e.g. INTERNAL COPY",
+  printWatermarkHint: "Up to 60 characters — renders behind the content on every page",
+  printWatermarkOpacity: "Watermark opacity (0.05 to 0.40)",
+  printWatermarkDiagonal: "Diagonal watermark",
+  printDraftStamp: "DRAFT stamp on the paper",
+  printBarcodeToggle: "Show the QR block in the template",
+  printSave: "Save",
+  printSaving: "Saving…",
+  printSaveFailed: "Save failed — check the fields and retry",
+  printNeedsManageKey: "Saving templates requires the print-templates manage permission",
+  printRunPicker: "Payroll run",
+  printRunPickerEmpty: "Pick a run…",
+  printRunIdLabel: "Payroll run id",
+  printRunIdManualHint: "Copy the id from the payroll runs screen",
+  printLocaleLabel: "Paper locale",
+  printReprintReason: "Reprint reason",
+  printReprintReasonHint: "Required for a reprint — recorded on the register",
+  printReprintNeedsReason: "A reprint requires a reason of at least 2 characters",
+  printActPrint: "Print",
+  printActReprint: "Reprint",
+  printActBatch: "Batch print",
+  printActPdf: "Export PDF",
+  printPayslipLaw: "The paper matches the preview exactly — the same template in print and export",
+  printActFailed: "The act failed — check the id and the permissions",
+  printNoticeTemplateSaved: "Template saved",
+  printNoticeActRecorded: "Printed and recorded on the register",
+  printNoticeBatchQueued: "{count} payslips queued in one print dialog",
+  printNoticePdfExported: "PDF exported",
+  printRegisterTitle: "The print and reprint register",
+  printRegisterRefresh: "Refresh",
+  printRegisterLoading: "Loading the register…",
+  printRegisterEmpty: "No print events yet",
+  printRegisterKind: "Kind",
+  printRegisterDocument: "Document",
+  printRegisterBy: "User",
+  printRegisterReason: "Reason",
+  printRegisterAt: "At",
+  printLabelEditorTitle: "New / edit label template",
+  printLabelCode: "Template code",
+  printLabelName: "Template name",
+  printLabelPaper: "Paper size",
+  printLabelKind: "Barcode kind",
+  printLabelWidth: "Width (mm)",
+  printLabelHeight: "Height (mm)",
+  printLabelSpecimenBarcode: "Specimen barcode",
+  printLabelSpecimenHint: "EAN-13: exactly 13 digits — CODE128: up to 40 ASCII characters",
+  printLabelSpecimenLine: "Specimen line",
+  printLabelNeedsCodeAndName: "The code and the name are required",
+  printLabelNeedsManageKey: "Saving labels requires the labels manage permission",
+  printNoticeLabelSaved: "Label template saved",
+  printNoticeLabelDeleted: "Label template deleted",
+  printLabelRegisterTitle: "Saved label templates",
+  printLabelRegisterEmpty: "No label templates yet",
+  printLabelActs: "Actions",
+  printLabelTest: "Test print",
+  printLabelDelete: "Delete",
+  printLabelDeviceFailed: "The device print failed",
+  printNoticeLabelPrinted: "Test printed and recorded on the register",
   bulkActionsTitle: "Bulk actions",
   bulkSelectedCount: "{count} rows selected",
   bulkSelectionRequired: "Select at least one row first",

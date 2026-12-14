@@ -4,6 +4,7 @@ import { JobsService } from "../../infra/jobs/boss";
 import { getBoss } from "../../infra/jobs/boss";
 import { PartnersModule } from "../partners/partners.module";
 import { PartnerService } from "../partners/application/partner-service";
+import { PayrollModule } from "../payroll/payroll.module";
 import { UiPreferencesController } from "./presentation/ui-preferences.controller";
 import { UiPreferencesService } from "./application/ui-preferences-service";
 import { TenantBrandingController } from "./presentation/tenant-branding.controller";
@@ -19,6 +20,8 @@ import { DocumentDraftsController } from "./presentation/document-drafts.control
 import { DocumentDraftsService } from "./application/document-drafts-service";
 import { RecordPlaneController } from "./presentation/record-plane.controller";
 import { RecordPlaneService } from "./application/record-plane-service";
+import { PrintStudioController } from "./presentation/print-studio.controller";
+import { PrintStudioService } from "./application/print-studio-service";
 import { AuditModule } from "../audit/audit.module";
 import { NotificationsModule } from "../notifications/notifications.module";
 import { FilesModule } from "../files/files.module";
@@ -44,16 +47,19 @@ import { FilesModule } from "../files/files.module";
  * The bulk executor composes the PARTNERS module's own service seam
  * (PartnerService.update/archive — the same act the single-row surface
  * performs, audit + CDC intact); the module import is the hr module's
- * cross-module-service precedent shape.
+ * cross-module-service precedent shape. The print studio (W-218)
+ * composes the PAYROLL module's PayoutService.payslips READ seam the
+ * same way (FD-23 — the audit's missing payslip template).
  */
 @Module({
-  imports: [PartnersModule, AuditModule, NotificationsModule, FilesModule],
+  imports: [PartnersModule, PayrollModule, AuditModule, NotificationsModule, FilesModule],
   controllers: [
     UiPreferencesController,
     TenantBrandingController,
     BulkOperationsController,
     DocumentDraftsController,
     RecordPlaneController,
+    PrintStudioController,
   ],
   providers: [
     UiPreferencesService,
@@ -61,6 +67,7 @@ import { FilesModule } from "../files/files.module";
     BulkOperationsService,
     DocumentDraftsService,
     RecordPlaneService,
+    PrintStudioService,
     {
       provide: BULK_JOB_ENQUEUER_TOKEN,
       useFactory: (jobs: JobsService): BulkJobEnqueuer => {

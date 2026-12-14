@@ -55,7 +55,10 @@ describe("PHASE-060 W-188 the navigation registry (T-15 — the OA-04 ⌘K audit
     // SAME increment — the SEVENTEENTH group `pos` (NAV_GROUPS 16 → 17) +
     // its THREE rows (NAV_ITEMS 188 → 191); the 061 arms live in their own
     // describe below (the W-188 precedent's shape — one audit per family).
-    expect(NAV_ITEMS).toHaveLength(192);
+    // PHASE-062 (W-218 — T-10, dated 2026-12-15): the pin extended in the
+    // SAME increment — the print-studio console row (192 → 193, the
+    // settings group; ux.print_studio + ux.print-templates.manage).
+    expect(NAV_ITEMS).toHaveLength(193);
     expect(NAV_GROUPS).toHaveLength(17);
     // No duplicate ids, no orphan rows (every item's parentGroup exists).
     const ids = new Set(NAV_ITEMS.map((item) => item.id));
@@ -157,7 +160,10 @@ const POS_PERMISSIONS = new Set(POS_CONSOLES.map((row) => row.permission));
 
 describe("PHASE-061 W-203 the pos navigation group (T-13 — the OA-04 ⌘K audit, the four arms)", () => {
   it("P1: the family's registry shape — 192 items + 17 groups, `pos` at the BINDING position 4 after crm", () => {
-    expect(NAV_ITEMS).toHaveLength(192);
+    // PHASE-062 (W-218 — T-10, dated 2026-12-15): 192 → 193 — the print-
+    // studio console row joins the settings group (the pos pins re-anchored
+    // in the same increment — the pin-site law).
+    expect(NAV_ITEMS).toHaveLength(193);
     expect(NAV_GROUPS).toHaveLength(17);
     expect(NAV_GROUPS.map((group) => group.id)).toEqual([
       "home",

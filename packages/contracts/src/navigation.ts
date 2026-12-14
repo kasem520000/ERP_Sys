@@ -2219,6 +2219,25 @@ export const NAV_ITEMS: readonly NavItem[] = [
     archetype: "settings",
     order: 137,
   },
+  // PHASE-062 (W-218 — T-10, D-09): the print studio console — the
+  // tenant's document-design home (the template designer + THE PAYSLIP
+  // TEMPLATE (FD-23) + the watermark/DRAFT stamps (FD-24) + the batch
+  // print (FD-25) + the reprint-with-reason register (FD-26) + the PDF
+  // export (FD-27) + the barcode label designer (FD-29)); plan-gated by
+  // ux.print_studio (CR-36 f) + the 0228-seeded ux.print-templates.manage
+  // key (the nav gates discovery; the reads ride the session plane).
+  {
+    id: "settings.printing",
+    parentGroup: "settings",
+    label: { ar: "استوديو الطباعة", en: "Print studio" },
+    icon: "printer",
+    route: "/settings/printing",
+    featureKey: "ux.print_studio",
+    permission: "ux.print-templates.manage",
+    branchScoped: false,
+    archetype: "settings",
+    order: 138,
+  },
   // PHASE-059 (W-168 — T-16, D-19, dated 2026-12-11): the tenant
   // session-plane IP allowlist's settings row — the owner's own
   // security surface over the 0200 register (the exact-match law:
