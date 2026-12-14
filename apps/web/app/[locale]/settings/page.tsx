@@ -100,6 +100,18 @@ export default async function SettingsPage({
             {d.settingsLegalLink}
           </a>
         </p>
+        {/* PHASE-062 (W-222 — T-14; H-23): the settings door to the
+            locales & numerals surface (the direct-route law: NAV_ITEMS
+            gains no row this wave — the surface rides the hub's door,
+            the W-221 legal-link precedent). */}
+        <p className="text-xs text-gray-500">
+          <a
+            href={`/${localeValue}/settings/locales`}
+            className="underline-offset-2 hover:text-gray-700 hover:underline"
+          >
+            {d.settingsLocalesLink}
+          </a>
+        </p>
       </div>
     );
   }

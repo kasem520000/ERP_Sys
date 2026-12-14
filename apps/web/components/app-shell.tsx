@@ -50,6 +50,11 @@ const FALLBACK_CRUMBS: Record<string, { group?: keyof Dictionary; label: keyof D
   roles: { group: "navSettings", label: "navRoles" },
   branches: { group: "navSettings", label: "navBranches" },
   settings: { group: "navSettings", label: "navSettings" },
+  // PHASE-062 (W-222 — T-14): the locales & numerals surface (direct
+  // route + the settings hub's door — the W-221 legal-link precedent;
+  // NAV_ITEMS gains no row this wave, crumbs only, the sidebar stays
+  // registry-driven).
+  "settings/locales": { group: "navSettings", label: "localesTitle" },
   "settings/password": { group: "navSettings", label: "navPassword" },
   sessions: { group: "navSettings", label: "navSessions" },
   mfa: { group: "navSettings", label: "navMfa" },

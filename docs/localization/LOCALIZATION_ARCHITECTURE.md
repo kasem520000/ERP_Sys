@@ -1,6 +1,6 @@
 # Localization Architecture
 
-> **Status:** STABLE · **Owner:** Localization & Experience Architecture · **Updated:** 2026-10-27
+> **Status:** STABLE · **Owner:** Localization & Experience Architecture · **Updated:** 2026-12-14
 
 The logical internationalization (i18n) model of the Platform: Arabic-first with complete
 English parity across web, print, API, and mobile. This file defines locale handling,
@@ -117,6 +117,21 @@ The locale does **not** change direction of data: `dir` derives from the active 
   telemetry — visible, not silent.
 - Missing-*string* handling is different from missing-*key*: a key present with an empty
   value is a catalog lint error.
+
+### 5.1 Locale packs — the pluggable additional locales (PHASE-062, H-23)
+
+Additional locales (Urdu, French, and any tenant-supplied pack) live **outside the code as
+installable data** in the per-tenant `locale_packs` register (migration 0225):
+
+| Law | Rule |
+|-----|------|
+| **AR/EN stay canonical** | The parity rule remains **AR/EN-only**: the CI key-parity check (§9) counts the `ar` and `en` dictionaries exclusively; a pack is `DATA`, never dictionary keys — `locale_packs.messages` is a flat key→string JSON map, and a pack named `ar` or `en` is **refused at the install seam** (the canonical dictionaries are the only ar/en plane) |
+| **The render ladder** | A pack renders through the dictionaries' **same get(key) seam** with its messages layered **over the `en` base**: `pack → en → the key itself`, never a crash (`apps/web/i18n/pack-render.ts`) |
+| **Unknown keys are inert** | A pack key the dictionary seam does not know is inert data — ignored at render (tomorrow's dictionary may know it), never an error |
+| **Direction** | Each pack carries `direction` (`ltr`/`rtl`); the Urdu substrate example proves RTL (TB-08) and the French example proves LTR; the render applies the `dir` attribute |
+| **The install plane** | Install = a row upload (`POST /api/v1/ux/locale-packs`); the writes gate on `platform.locales.manage` + the plan-gated flag `platform.theming.locales` (Business/Enterprise only); the reads (register, render probe, examples catalog) ride the session plane |
+| **The substrate examples** | The Urdu (rtl) + French (ltr) example payloads ship as installable data served by the examples read — one-click install through the same POST seam; seeds never carry tenant data ([../database/SEEDS/README.md](../database/SEEDS/README.md)) |
+| **Numerals** | The per-user numerals preference (`user_ui_preferences.numerals`: `western`/`arabic-indic`) is **stored** from this phase; the rendering completes in PHASE-063 (the phase doc's own boundary) |
 
 ## 6. Localized domain data (bilingual columns pattern)
 

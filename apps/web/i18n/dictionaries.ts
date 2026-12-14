@@ -10,6 +10,15 @@
  *      check script green" acceptance without a separate test runner.
  *
  * Arabic is the default locale (Arabic-first, docs/ui/RTL_DESIGN_RULES.md).
+ *
+ * PHASE-062 (W-222 — T-14; H-23) THE AR/EN CANONICAL BOUNDARY: these two
+ * dictionaries are the CANONICAL locale plane — the parity rule stays
+ * AR/EN-only and the CLI counts these keys exclusively. The pluggable
+ * additional locales (Urdu/French/tenant packs) live OUTSIDE this module as
+ * installable `locale_packs` DATA (never dictionary keys); their render
+ * rides the SAME get(key) seam with the messages layered over the EN base
+ * (pack → en → the key itself — never a crash): see pack-render.ts and
+ * docs/localization/LOCALIZATION_ARCHITECTURE.md §5.1.
  */
 export const locales = ["ar", "en"] as const;
 
@@ -11332,6 +11341,42 @@ export interface Dictionary {
   tenantIpAllowlistSavedEmptyToast: string;
   tenantIpAllowlistNotOnList: string;
   tenantIpAllowlistFootnote: string;
+  // PHASE-062 (W-222 — T-14; H-23/OA-01): the locales & numerals
+  // surface's labels (the packs register, the substrate examples, the
+  // render preview, the numerals preference picker).
+  localesTitle: string;
+  localesSubtitle: string;
+  localesInstalledTitle: string;
+  localesInstalledEmpty: string;
+  localesExamplesTitle: string;
+  localesCodeLabel: string;
+  localesNameLabel: string;
+  localesDirectionLabel: string;
+  localesDirectionLtr: string;
+  localesDirectionRtl: string;
+  localesVersionLabel: string;
+  localesKeysLabel: string;
+  localesEnabledLabel: string;
+  localesDisabledLabel: string;
+  localesEnableAction: string;
+  localesDisableAction: string;
+  localesInstallAction: string;
+  localesUninstallAction: string;
+  localesUninstallConfirm: string;
+  localesNoticeInstalled: string;
+  localesNoticeUpdated: string;
+  localesNoticeRemoved: string;
+  localesActionFailed: string;
+  localesCanonicalNote: string;
+  localesPreviewTitle: string;
+  localesPreviewNote: string;
+  localesPreviewAction: string;
+  localesNumeralsTitle: string;
+  localesNumeralsWestern: string;
+  localesNumeralsArabicIndic: string;
+  localesNumeralsSaved: string;
+  localesNumeralsRenderNote: string;
+  settingsLocalesLink: string;
 }
 
 const ar: Dictionary = {
@@ -22573,6 +22618,40 @@ const ar: Dictionary = {
   tenantIpAllowlistSavedEmptyToast: "أُفرغت القائمة — كل العناوين مسموحة الآن.",
   tenantIpAllowlistNotOnList: "عنوانك الحالي ليس على قائمة العناوين المسموحة لهذه المؤسسة — استخدم مسار الاستعادة الموثق (تشغيل WAF/DDoS §3): دخول عنوان داخل القائمة أو تفريغها عبر جلسة من عنوان مسموح.",
   tenantIpAllowlistFootnote: "تنبيه الإقفال: قائمة لا تتضمن عنوانك الحالي ستمنع جلساتك أنت أيضاً — أضف عنوانك الحالي قبل الحفظ، ومسار الاستعادة موثق في دليل WAF/DDoS §3.",
+  // PHASE-062 (W-222 — T-14; H-23/OA-01): the locales & numerals surface.
+  localesTitle: "اللغات والأرقام",
+  localesSubtitle: "حزم اللغات الإضافية القابلة للتثبيت — التثبيت يتطلب خطة مؤهلة",
+  localesInstalledTitle: "الحزم المثبتة",
+  localesInstalledEmpty: "لم تُثبَّت أي حزمة لغة بعد",
+  localesExamplesTitle: "حزم جاهزة للتثبيت",
+  localesCodeLabel: "الرمز",
+  localesNameLabel: "الاسم",
+  localesDirectionLabel: "الاتجاه",
+  localesDirectionLtr: "من اليسار إلى اليمين",
+  localesDirectionRtl: "من اليمين إلى اليسار",
+  localesVersionLabel: "الإصدار",
+  localesKeysLabel: "المفاتيح",
+  localesEnabledLabel: "مفعّلة",
+  localesDisabledLabel: "معطّلة",
+  localesEnableAction: "تفعيل",
+  localesDisableAction: "تعطيل",
+  localesInstallAction: "تثبيت",
+  localesUninstallAction: "إزالة",
+  localesUninstallConfirm: "هل تريد إزالة حزمة اللغة هذه؟ سيُحذف سجل البيانات القابل للتثبيت.",
+  localesNoticeInstalled: "تم تثبيت الحزمة",
+  localesNoticeUpdated: "تم تحديث الحزمة",
+  localesNoticeRemoved: "تمت إزالة الحزمة",
+  localesActionFailed: "تعذّر تنفيذ العملية",
+  localesCanonicalNote: "العربية والإنجليزية هما القاموسان الأساسيان؛ حزم اللغات بيانات إضافية تُطبَّق فوق الأساس ولا تغيّر قاعدة التكافؤ.",
+  localesPreviewTitle: "معاينة العرض",
+  localesPreviewNote: "السلاسل تُعرض عبر سلّم العرض: الحزمة ثم الأساس ثم المفتاح نفسه، مع تطبيق الاتجاه.",
+  localesPreviewAction: "معاينة",
+  localesNumeralsTitle: "شكل الأرقام",
+  localesNumeralsWestern: "غربية (123)",
+  localesNumeralsArabicIndic: "عربية هندية (١٢٣)",
+  localesNumeralsSaved: "تم حفظ تفضيل شكل الأرقام",
+  localesNumeralsRenderNote: "يُخزَّن التفضيل الآن ويكتمل عرضه في مرحلة قادمة.",
+  settingsLocalesLink: "اللغات والأرقام",
 };
 
 const en: Dictionary = {
@@ -33833,6 +33912,40 @@ const en: Dictionary = {
   tenantIpAllowlistSavedEmptyToast: "List cleared — every address is allowed now.",
   tenantIpAllowlistNotOnList: "Your current address is not on this tenant's session IP allowlist — use the documented recovery path (WAF/DDoS runbook §3): enter the list or clear it from an allowed address's session.",
   tenantIpAllowlistFootnote: "Lockout warning: a list that omits your own current address will refuse your sessions too — add your current address before saving; the recovery path is documented in the WAF/DDoS runbook §3.",
+  // PHASE-062 (W-222 — T-14; H-23/OA-01): the locales & numerals surface.
+  localesTitle: "Locales & numerals",
+  localesSubtitle: "The installable additional-locale packs — installing requires an entitled plan",
+  localesInstalledTitle: "Installed packs",
+  localesInstalledEmpty: "No locale pack is installed yet",
+  localesExamplesTitle: "Ready-to-install packs",
+  localesCodeLabel: "Code",
+  localesNameLabel: "Name",
+  localesDirectionLabel: "Direction",
+  localesDirectionLtr: "Left-to-right",
+  localesDirectionRtl: "Right-to-left",
+  localesVersionLabel: "Version",
+  localesKeysLabel: "Keys",
+  localesEnabledLabel: "Enabled",
+  localesDisabledLabel: "Disabled",
+  localesEnableAction: "Enable",
+  localesDisableAction: "Disable",
+  localesInstallAction: "Install",
+  localesUninstallAction: "Uninstall",
+  localesUninstallConfirm: "Remove this locale pack? The installable data row will be deleted.",
+  localesNoticeInstalled: "The pack is installed",
+  localesNoticeUpdated: "The pack is updated",
+  localesNoticeRemoved: "The pack is removed",
+  localesActionFailed: "The action failed",
+  localesCanonicalNote: "Arabic and English stay the canonical dictionaries; the locale packs are additive data layered over the base — the parity rule stays AR/EN-only.",
+  localesPreviewTitle: "Render preview",
+  localesPreviewNote: "The strings render through the ladder: the pack, then the base, then the key itself — with the direction applied.",
+  localesPreviewAction: "Preview",
+  localesNumeralsTitle: "Numerals",
+  localesNumeralsWestern: "Western (123)",
+  localesNumeralsArabicIndic: "Arabic-Indic (١٢٣)",
+  localesNumeralsSaved: "The numerals preference is saved",
+  localesNumeralsRenderNote: "The preference is stored now; its rendering completes in a coming phase.",
+  settingsLocalesLink: "Locales & numerals",
 };
 
 export const dictionaries: Record<Locale, Dictionary> = { ar, en };
