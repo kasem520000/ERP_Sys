@@ -20,6 +20,7 @@ import {
 } from "@erp/ui";
 
 import { getDictionary, type Locale } from "../i18n/dictionaries";
+import { isOutlier, type OutlierBand } from "../lib/accountant-polish";
 import type {
   AccountBalanceRow,
   GlMovementRow,
@@ -62,6 +63,13 @@ export function AccountingGl({
   const [to, setTo] = useState("");
   // PHASE-019 (T50): the optional project filter (T44's query param).
   const [projectId, setProjectId] = useState("");
+  // PHASE-062 (W-217 — T-09, PP-06): the configurable OUTLIER BAND over
+  // the trial-balance rows — the accountant's own lens (min/max), applied
+  // to the rows IN HAND; the figures stay the engine's own words.
+  const [bandEnabled, setBandEnabled] = useState(false);
+  const [bandMin, setBandMin] = useState("0.00");
+  const [bandMax, setBandMax] = useState("1000000.00");
+  const band: OutlierBand = { enabled: bandEnabled, min: bandMin, max: bandMax };
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -179,6 +187,49 @@ export function AccountingGl({
             {d.commonOpen}
           </Button>
         </div>
+        {/* PP-06 — the outlier band controls (the user's own thresholds;
+         * an invalid band input disables the lens honestly, never a
+         * fabricated comparison). */}
+        <div className="mb-3 flex flex-wrap items-end gap-3 rounded-sm border border-subtle bg-surface-card px-3 py-2">
+          <label className="flex items-center gap-2 text-sm">
+            <input
+              type="checkbox"
+              checked={bandEnabled}
+              onChange={(event) => setBandEnabled(event.target.checked)}
+              className="size-4 accent-primary-600"
+            />
+            {d.polishOutlierBand}
+          </label>
+          {bandEnabled ? (
+            <>
+              <div className="flex flex-col gap-1">
+                <label className="text-xs text-gray-600" htmlFor="outlier-band-min">
+                  {d.polishOutlierMin}
+                </label>
+                <input
+                  id="outlier-band-min"
+                  dir="ltr"
+                  className="h-9 w-32 rounded-sm border border-subtle bg-surface-card px-2 font-mono text-sm text-gray-900"
+                  value={bandMin}
+                  onChange={(event) => setBandMin(event.target.value)}
+                />
+              </div>
+              <div className="flex flex-col gap-1">
+                <label className="text-xs text-gray-600" htmlFor="outlier-band-max">
+                  {d.polishOutlierMax}
+                </label>
+                <input
+                  id="outlier-band-max"
+                  dir="ltr"
+                  className="h-9 w-32 rounded-sm border border-subtle bg-surface-card px-2 font-mono text-sm text-gray-900"
+                  value={bandMax}
+                  onChange={(event) => setBandMax(event.target.value)}
+                />
+              </div>
+              <span className="text-xs text-gray-600">{d.polishOutlierHint}</span>
+            </>
+          ) : null}
+        </div>
         <DataTable
           columns={[
             {
@@ -218,9 +269,19 @@ export function AccountingGl({
               header: activeLocaleHeader(d.accountingColBalance),
               accessor: (row) => row.balance,
               numeric: true,
-              render: (row) => (
-                <span className="font-mono tabular-nums" dir="ltr">{formatMoneyDisplay(row.balance, 2)}</span>
-              ),
+              render: (row) =>
+                isOutlier(band, row.balance) ? (
+                  <span
+                    className="inline-flex items-center gap-1.5 rounded-sm border border-warning-border bg-warning-bg px-1.5 py-0.5 font-mono text-sm tabular-nums text-warning-text"
+                    dir="ltr"
+                    title={d.polishOutlierFlagged}
+                  >
+                    {formatMoneyDisplay(row.balance, 2)}
+                    <span aria-hidden="true">▲</span>
+                  </span>
+                ) : (
+                  <span className="font-mono tabular-nums" dir="ltr">{formatMoneyDisplay(row.balance, 2)}</span>
+                ),
             },
           ]}
           rows={[...balances]}

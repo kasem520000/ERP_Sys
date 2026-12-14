@@ -18,10 +18,12 @@ import { AppShell } from "../../../../components/app-shell";
 import { RetryButton } from "../../../../components/retry-button";
 import { getDictionary, isLocale, type Locale } from "../../../../i18n/dictionaries";
 import type {
+  AccountRow,
   ClosingChecklistView,
   CurrentSession,
   FiscalPeriodRow,
   FiscalYearRow,
+  ReconciliationRunRow,
 } from "../../../../lib/api-types";
 import { localizedApiError } from "../../../../lib/messages";
 import { fetchApi, requireSessionToken } from "../../../../lib/server-api";
@@ -40,9 +42,18 @@ export default async function ClosingConsolePage({
 
   await requireSessionToken(localeValue);
 
-  const [years, session] = await Promise.all([
+  const [years, session, accounts, drafts, pending, approved, reconRuns] = await Promise.all([
     fetchApi<readonly FiscalYearRow[]>("accounting/fiscal-years"),
     fetchApi<CurrentSession>("identity/sessions/current"),
+    // PHASE-062 (W-217 — T-09): the polish panels' data-slot reads — the
+    // CoA pool (PP-07's what-if picker) + the health counts (PP-10:
+    // the draft-family reads + the reconciliation runs; every refused
+    // read degrades to its honest null, never a fabricated zero).
+    fetchApi<readonly AccountRow[]>("accounting/accounts?limit=500"),
+    fetchApi<readonly unknown[]>("accounting/journal-entries?status=DRAFT&limit=200"),
+    fetchApi<readonly unknown[]>("accounting/journal-entries?status=PENDING_APPROVAL&limit=200"),
+    fetchApi<readonly unknown[]>("accounting/journal-entries?status=APPROVED&limit=200"),
+    fetchApi<readonly ReconciliationRunRow[]>("accounting/reconciliation/runs"),
   ]);
   if ((!years.ok && years.status === 401) || (!session.ok && session.status === 401)) {
     redirect(`/${locale}/login`);
@@ -93,6 +104,15 @@ export default async function ClosingConsolePage({
         canAct={permissions.includes("accounting.periods.compare")}
         initialGroupStatus={null}
         groupStatusError={null}
+        polishAccounts={accounts.ok ? accounts.data.filter((account) => account.isPostable) : []}
+        healthCounts={{
+          unpostedDraft: drafts.ok ? drafts.data.length : null,
+          unpostedApproval: pending.ok ? pending.data.length : null,
+          unpostedApproved: approved.ok ? approved.data.length : null,
+          brokenRuns: reconRuns.ok
+            ? reconRuns.data.filter((run) => run.status === "BROKEN" || run.diffCount > 0).length
+            : null,
+        }}
       />
     );
   }

@@ -5,6 +5,13 @@
  * lines with account codes) and, once posted, the immutable ledger entry
  * (409 IMMUTABLE_DOCUMENT discipline — no edit affordance exists once
  * status leaves DRAFT; the reverse form is the only correction path).
+ *
+ * PHASE-062 (W-217 — T-09, D-16): THE ACCOUNTANT POLISH on the entry
+ * card — the DETERMINISTIC NARRATIVE (PP-08: the template renders the
+ * doc's own fields, no AI — its AI-assisted extension is PP-16 in
+ * PHASE-064) + THE POST PREVIEW COMPLETION (PP-03: the existing
+ * BR-034 seam — the approver preview IS the EXACT spec the engine
+ * will post — rendered read-only, zero new posting behavior).
  */
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -19,11 +26,13 @@ import {
   formatMoneyDisplay,
 } from "@erp/ui";
 
+import { journalNarrative } from "../lib/accountant-polish";
 import { getDictionary, type Locale } from "../i18n/dictionaries";
 import type {
   AccountRow,
   JournalEntryRow,
   JournalLineRow,
+  JournalSpecView,
   ManualJournalRow,
 } from "../lib/api-types";
 import { bffFetch } from "../lib/client-api";
@@ -73,6 +82,10 @@ export function JournalDetailPanel({
   const [reverseOpen, setReverseOpen] = useState(false);
   const [reverseDate, setReverseDate] = useState(new Date().toISOString().slice(0, 10));
   const [reverseReason, setReverseReason] = useState("");
+  // PP-03 — the post preview (BR-034's own seam; the canApprove holders —
+  // the endpoint's own key — the button renders for no one else).
+  const [preview, setPreview] = useState<JournalSpecView | null>(null);
+  const [previewBusy, setPreviewBusy] = useState(false);
 
   const accountCodeOf = useMemo(() => {
     const map = new Map(accounts.map((account) => [account.id, account.code]));
@@ -91,6 +104,36 @@ export function JournalDetailPanel({
     }
     return { debit: debit.toFixed(2), credit: credit.toFixed(2) };
   }, [draftLines]);
+
+  /** PP-08 — the deterministic narrative (the doc's own fields, no AI):
+   * the paragraph the reader can audit token-by-token against the row
+   * beneath it. */
+  const narrative = useMemo(
+    () =>
+      journalNarrative(d, locale, {
+        status: draft.status,
+        entryDate: draft.entryDate,
+        currencyCode: draft.currencyCode,
+        exchangeRate: draft.exchangeRate,
+        reference: draft.reference,
+        lineCount: draftLines.length,
+        totalDebit: totals.debit,
+        totalCredit: totals.credit,
+      }),
+    [d, locale, draft.entryDate, draft.currencyCode, draft.exchangeRate, draft.reference, draft.status, draftLines.length, totals.credit, totals.debit],
+  );
+
+  /** PP-03 — the EXACT-spec preview act (BR-034; read-only). */
+  async function loadPreview(): Promise<void> {
+    setPreviewBusy(true);
+    const result = await bffFetch<JournalSpecView>(`accounting/journal-entries/${journalId}/preview`);
+    setPreviewBusy(false);
+    if (result.ok) {
+      setPreview(result.data);
+    } else {
+      setError(localizedAccountingError(d, result.error, result.retryAfterSeconds));
+    }
+  }
 
   async function act(action: "submit" | "approve" | "post"): Promise<void> {
     setError(null);
@@ -160,6 +203,11 @@ export function JournalDetailPanel({
                 {d.accountingPost}
               </Button>
             ) : null}
+            {status !== "POSTED" && status !== "REVERSED" && canApprove ? (
+              <Button variant="secondary" size="sm" onClick={() => void loadPreview()} loading={previewBusy}>
+                {d.polishPreviewPost}
+              </Button>
+            ) : null}
             {(status === "POSTED" || status === "REVERSED") && canReverse ? (
               <Button variant="secondary" size="sm" onClick={() => setReverseOpen(true)}>
                 {d.accountingReverse}
@@ -205,6 +253,9 @@ export function JournalDetailPanel({
             </>
           ) : null}
         </dl>
+        {/* PP-08 — the deterministic narrative: every token the doc's own
+         * field (no AI; the audit paragraph rides the card itself). */}
+        <p className="mt-3 text-sm leading-6 text-gray-700">{narrative}</p>
       </Card>
 
       {reverseOpen ? (
@@ -292,6 +343,92 @@ export function JournalDetailPanel({
           {totals.debit === totals.credit ? d.accountingBalanced : d.accountingUnbalanced}
         </p>
       </Card>
+
+      {preview !== null ? (
+        <Card title={d.polishPreviewTitle} ariaLabel={d.polishPreviewTitle}>
+          {/* BR-034 — the EXACT spec the engine will post, read-only. */}
+          <p className="mb-3 text-xs text-muted-foreground">{d.polishPreviewNote}</p>
+          <dl className="grid gap-x-6 gap-y-1 text-sm sm:grid-cols-3">
+            <div className="flex gap-2">
+              <dt className="text-muted-foreground">{d.polishPreviewSource}:</dt>
+              <dd className="font-mono" dir="ltr">
+                {preview.source.docType}/{preview.source.operation}
+              </dd>
+            </div>
+            <div className="flex gap-2">
+              <dt className="text-muted-foreground">{d.accountingColEntryDate}:</dt>
+              <dd className="font-mono" dir="ltr">{preview.entryDate}</dd>
+            </div>
+            <div className="flex gap-2">
+              <dt className="text-muted-foreground">{d.accountingColCurrency}:</dt>
+              <dd className="font-mono" dir="ltr">
+                {preview.currency}
+                {preview.exchangeRate !== undefined ? ` @ ${preview.exchangeRate}` : ""}
+              </dd>
+            </div>
+            {preview.book !== undefined ? (
+              <div className="flex gap-2">
+                <dt className="text-muted-foreground">{d.polishPreviewBook}:</dt>
+                <dd>
+                  <Badge tone="neutral">{preview.book}</Badge>
+                </dd>
+              </div>
+            ) : null}
+          </dl>
+          <DataTable
+            columns={[
+              {
+                id: "no",
+                header: activeLocaleHeader("#"),
+                accessor: (row) => String(row.lineNo ?? ""),
+                render: (row) => <span className="font-mono text-xs">{row.lineNo ?? "—"}</span>,
+              },
+              {
+                id: "account",
+                header: activeLocaleHeader(d.accountingAccount),
+                accessor: (row) =>
+                  row.accountId !== undefined
+                    ? accountCodeOf(row.accountId)
+                    : (row.purpose ?? "—"),
+                render: (row) => (
+                  <span className="font-mono text-sm" dir="ltr">
+                    {row.accountId !== undefined
+                      ? accountCodeOf(row.accountId)
+                      : (row.purpose ?? "—")}
+                  </span>
+                ),
+              },
+              {
+                id: "direction",
+                header: activeLocaleHeader(d.accountingColDirection),
+                accessor: (row) => row.direction,
+                render: (row) =>
+                  row.direction === "DEBIT" ? d.accountingColDebit : d.accountingColCredit,
+              },
+              {
+                id: "amount",
+                header: activeLocaleHeader(d.accountingColAmount),
+                accessor: (row) => row.amount,
+                numeric: true,
+                render: (row) => (
+                  <span className="font-mono tabular-nums" dir="ltr">
+                    {formatMoneyDisplay(row.amount, 2)}
+                  </span>
+                ),
+              },
+              {
+                id: "memo",
+                header: activeLocaleHeader(d.accountingMemo),
+                accessor: (row) =>
+                  row.memo?.en ?? row.memo?.ar ?? "",
+                render: (row) => row.memo?.en ?? row.memo?.ar ?? "—",
+              },
+            ]}
+            rows={[...preview.lines.map((line, index) => ({ ...line, lineNo: line.lineNo ?? index + 1 }))]}
+            rowKey={(row) => `${row.lineNo}-${row.accountId ?? row.purpose ?? ""}`}
+          />
+        </Card>
+      ) : null}
 
       {posted !== null ? (
         <Card title={d.accountingSource}>

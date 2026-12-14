@@ -8,7 +8,7 @@
  * cancel prompts for a reason. The recurring section lists definitions with
  * pause/activate and the due-generation action (drafts only, never posts).
  */
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { JSX } from "react";
 
@@ -23,6 +23,7 @@ import {
 
 import { getDictionary, type Locale } from "../i18n/dictionaries";
 import type { ManualJournalRow, RecurringJournalRow } from "../lib/api-types";
+import { recentlyChangedIds, type RecentEventRow } from "../lib/accountant-polish";
 import { bffFetch } from "../lib/client-api";
 import {
   formatDateTime,
@@ -64,6 +65,40 @@ export function AccountingJournalsTable({
   const [cancelId, setCancelId] = useState<string | null>(null);
   const [cancelReason, setCancelReason] = useState("");
   const [recurring, setRecurring] = useState<readonly RecurringJournalRow[]>(recurringRows);
+
+  // PHASE-062 (W-217 — T-09, PP-18): THE RECENTLY-CHANGED HIGHLIGHT —
+  // the audit_events at-stamps (the W-216 record plane's own register)
+  // drive a subtle flag on the rows changed since this visitor's last
+  // stamp (localStorage, the W-214 local-first precedent). The read
+  // rides the audit console's own list seam gated on audit.view — a
+  // session without it simply sees the plain table (the honest
+  // degrade, never an error).
+  const [changedIds, setChangedIds] = useState<ReadonlySet<string>>(new Set());
+  const stampKey = "erp.recent-visit.manual-journals";
+  const stampRecorded = useRef(false);
+  useEffect(() => {
+    if (stampRecorded.current) {
+      return;
+    }
+    stampRecorded.current = true;
+    const stamp = window.localStorage.getItem(stampKey);
+    if (stamp === null) {
+      // The first visit carries no baseline — record it, flag nothing.
+      window.localStorage.setItem(stampKey, new Date().toISOString());
+      return;
+    }
+    void (async () => {
+      const result = await bffFetch<readonly RecentEventRow[]>(
+        `audit/events?entityType=manual_journal&fromAt=${encodeURIComponent(stamp)}&limit=500`,
+      );
+      if (result.ok) {
+        setChangedIds(recentlyChangedIds(result.data, stamp));
+      }
+      // The new baseline lands AFTER the fold — the visit's own reads
+      // count from the NEXT visit.
+      window.localStorage.setItem(stampKey, new Date().toISOString());
+    })();
+  }, [stampKey]);
 
   const filtered = useMemo(
     () => (statusFilter === "" ? rows : rows.filter((row) => row.status === statusFilter)),
@@ -258,7 +293,14 @@ export function AccountingJournalsTable({
               accessor: (row) => row.description ?? row.descriptionAr ?? "",
               render: (row) => {
                 const text = row.description ?? row.descriptionAr ?? "—";
-                return <span className="max-w-[24rem] truncate">{text}</span>;
+                return (
+                  <span className="flex items-center gap-1.5">
+                    <span className="max-w-[24rem] truncate">{text}</span>
+                    {changedIds.has(row.id) ? (
+                      <Badge tone="neutral">{d.polishRecentChanged}</Badge>
+                    ) : null}
+                  </span>
+                );
               },
             },
             {

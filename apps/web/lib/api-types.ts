@@ -1047,6 +1047,31 @@ export interface AccountBalanceRow {
   balance: string;
 }
 
+// -- PHASE-062 (W-217 — T-09, PP-03): the post-preview wire types --------------
+
+/** GET /accounting/journal-entries/:id/preview — BR-034: the EXACT spec
+ * the engine will post (the approver preview, the existing seam's UI
+ * completion; zero new posting behavior). */
+export interface JournalSpecLineView {
+  lineNo?: number;
+  purpose?: string;
+  accountId?: string;
+  direction: "DEBIT" | "CREDIT";
+  amount: string;
+  memo?: { en?: string | null; ar?: string | null };
+}
+
+export interface JournalSpecView {
+  source: { docType: string; docId: string | null; operation: string };
+  entryDate: string;
+  description?: { en?: string | null; ar?: string | null };
+  reference?: string;
+  currency: string;
+  exchangeRate?: string;
+  book?: "ZAKAT";
+  lines: JournalSpecLineView[];
+}
+
 /** GET /accounting/gl/accounts/:id/movements → data.movements rows. */
 export interface GlMovementRow {
   journalEntryId: string;

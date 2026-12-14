@@ -2452,6 +2452,44 @@ export interface Dictionary {
   recordAttachmentSetFolder: string;
   recordAttachmentSupersedes: string;
   recordAttachmentLinkVersion: string;
+  // PHASE-062 (W-217 — T-09, D-16): the accountant polish pack's labels —
+  // the deterministic narrative (PP-08) + the post preview (PP-03) + the
+  // outlier band (PP-06) + the what-if scratch simulation (PP-07) + the
+  // books health panel (PP-10) + the recently-changed flag (PP-18).
+  narrativeDraft: string;
+  narrativePending: string;
+  narrativeApproved: string;
+  narrativePosted: string;
+  narrativeDated: string;
+  narrativeIn: string;
+  narrativeLines: string;
+  narrativeTotals: string;
+  narrativeReference: string;
+  polishPreviewPost: string;
+  polishPreviewTitle: string;
+  polishPreviewNote: string;
+  polishPreviewSource: string;
+  polishPreviewBook: string;
+  polishOutlierBand: string;
+  polishOutlierMin: string;
+  polishOutlierMax: string;
+  polishOutlierHint: string;
+  polishOutlierFlagged: string;
+  polishWhatIfTitle: string;
+  polishWhatIfNeverPosted: string;
+  polishWhatIfAddLine: string;
+  polishWhatIfShowOutcome: string;
+  polishWhatIfHideOutcome: string;
+  polishWhatIfCopy: string;
+  polishWhatIfCopied: string;
+  polishWhatIfBalanced: string;
+  polishWhatIfNetIncome: string;
+  polishHealthTitle: string;
+  polishHealthUnposted: string;
+  polishHealthUnreconciled: string;
+  polishHealthUnclosed: string;
+  polishHealthNote: string;
+  polishRecentChanged: string;
   navSalesQuotes: string;
   navSalesOrders: string;
   navSalesDeliveries: string;
@@ -13475,6 +13513,40 @@ const ar: Dictionary = {
   recordAttachmentSetFolder: "تعيين المجلد",
   recordAttachmentSupersedes: "يحل محل",
   recordAttachmentLinkVersion: "ربط الإصدار",
+  narrativeDraft: "مسودة",
+  narrativePending: "بانتظار الاعتماد",
+  narrativeApproved: "معتمدة",
+  narrativePosted: "مقيّدة",
+  narrativeDated: "بتاريخ",
+  narrativeIn: "بالعملة",
+  narrativeLines: "الأسطر",
+  narrativeTotals: "الإجماليات",
+  narrativeReference: "المرجع",
+  polishPreviewPost: "معاينة الترحيل",
+  polishPreviewTitle: "معاينة المواصفة (BR-034)",
+  polishPreviewNote: "هذه هي المواصفة الدقيقة التي سيرحّلها المحرك — قراءة فقط، لا ترحيل.",
+  polishPreviewSource: "المصدر",
+  polishPreviewBook: "الدفتر",
+  polishOutlierBand: "نطاق الاستثناءات",
+  polishOutlierMin: "الحد الأدنى",
+  polishOutlierMax: "الحد الأعلى",
+  polishOutlierHint: "تُعلّم الأرصدة خارج النطاق [الأدنى، الأعلى] بالقدر المطلق",
+  polishOutlierFlagged: "رصيد خارج النطاق المحدد",
+  polishWhatIfTitle: "محاكاة افتراضية (ماذا لو)",
+  polishWhatIfNeverPosted: "محاكاة حسابية على السطح فقط — لا يُنشأ أي قيد ولا يُرحّل أي سطر.",
+  polishWhatIfAddLine: "إضافة سطر",
+  polishWhatIfShowOutcome: "عرض النتيجة",
+  polishWhatIfHideOutcome: "إخفاء النتيجة",
+  polishWhatIfCopy: "نسخ",
+  polishWhatIfCopied: "تم النسخ",
+  polishWhatIfBalanced: "متوازن؟",
+  polishWhatIfNetIncome: "أثر صافي الربح",
+  polishHealthTitle: "صحة الدفاتر",
+  polishHealthUnposted: "قيود غير مُرحّلة",
+  polishHealthUnreconciled: "مطابقات غير مكتملة",
+  polishHealthUnclosed: "فترات غير مُقفلة",
+  polishHealthNote: "تُجمع الأعداد من القراءات القائمة — القراءة المرفوضة تظهر «—» ولا تُفبرك صفرًا.",
+  polishRecentChanged: "مُغيّر حديثًا",
   navSalesQuotes: "عروض الأسعار",
   navSalesOrders: "أوامر البيع",
   navSalesDeliveries: "سندات التسليم",
@@ -24470,6 +24542,40 @@ const en: Dictionary = {
   recordAttachmentSetFolder: "Set folder",
   recordAttachmentSupersedes: "Supersedes",
   recordAttachmentLinkVersion: "Link version",
+  narrativeDraft: "A draft",
+  narrativePending: "Awaiting approval",
+  narrativeApproved: "An approved",
+  narrativePosted: "A posted",
+  narrativeDated: "entry dated",
+  narrativeIn: "in",
+  narrativeLines: "lines",
+  narrativeTotals: "totals",
+  narrativeReference: "reference",
+  polishPreviewPost: "Post preview",
+  polishPreviewTitle: "The spec preview (BR-034)",
+  polishPreviewNote: "This is the EXACT spec the engine will post — read-only, no posting happens here.",
+  polishPreviewSource: "Source",
+  polishPreviewBook: "Book",
+  polishOutlierBand: "Outlier band",
+  polishOutlierMin: "Minimum",
+  polishOutlierMax: "Maximum",
+  polishOutlierHint: "Balances outside [min, max] by absolute value are flagged",
+  polishOutlierFlagged: "Balance outside the configured band",
+  polishWhatIfTitle: "What-if scratch simulation",
+  polishWhatIfNeverPosted: "A scratch calculation only — no entry is created and no line is ever posted.",
+  polishWhatIfAddLine: "Add a line",
+  polishWhatIfShowOutcome: "Show the outcome",
+  polishWhatIfHideOutcome: "Hide the outcome",
+  polishWhatIfCopy: "Copy",
+  polishWhatIfCopied: "Copied",
+  polishWhatIfBalanced: "Balanced?",
+  polishWhatIfNetIncome: "Net income effect",
+  polishHealthTitle: "Books health",
+  polishHealthUnposted: "Unposted entries",
+  polishHealthUnreconciled: "Incomplete reconciliations",
+  polishHealthUnclosed: "Unclosed periods",
+  polishHealthNote: "The counts fold the EXISTING reads — a refused read shows “—”, never a fabricated zero.",
+  polishRecentChanged: "Recently changed",
   navSalesQuotes: "Quotations",
   navSalesOrders: "Sales orders",
   navSalesDeliveries: "Delivery notes",

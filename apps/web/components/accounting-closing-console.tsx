@@ -22,8 +22,10 @@ import { useCallback, useEffect, useState } from "react";
 import type { JSX } from "react";
 
 import { Button, DataTable, Dialog, Input, useToast, type DataTableColumn } from "@erp/ui";
+import { BooksHealthPanel, WhatIfPanel, type BooksHealthCounts } from "./accountant-polish-panels";
 import { getDictionary, type Locale } from "../i18n/dictionaries";
 import type {
+  AccountRow,
   ApiErrorBody,
   ClosingChecklistItemView,
   ClosingChecklistView,
@@ -73,6 +75,8 @@ export function AccountingClosingConsole({
   canAct,
   initialGroupStatus,
   groupStatusError,
+  polishAccounts,
+  healthCounts,
 }: {
   locale: Locale;
   initialYears: readonly FiscalYearRow[] | null;
@@ -82,6 +86,13 @@ export function AccountingClosingConsole({
   canAct: boolean;
   initialGroupStatus: GroupCloseStatusView | null;
   groupStatusError: ApiErrorBody | null;
+  /** PHASE-062 (W-217 — T-09, PP-07): the page's CoA read for the
+   * what-if scratch panel's account pool (optional — the honest empty
+   * picker when absent). */
+  polishAccounts?: readonly AccountRow[];
+  /** PHASE-062 (W-217 — T-09, PP-10): the page's folded health counts
+   * (optional — the honest "—" when absent). */
+  healthCounts?: BooksHealthCounts;
 }): JSX.Element {
   const d = getDictionary(locale);
   const { toast } = useToast();
@@ -419,6 +430,17 @@ export function AccountingClosingConsole({
     <div className="flex flex-col gap-4">
       {localizedError !== null ? <ErrorNotice>{localizedError}</ErrorNotice> : null}
       {notice !== null ? <SuccessNotice>{notice}</SuccessNotice> : null}
+
+      {/* PHASE-062 (W-217 — T-09, D-16): THE ACCOUNTANT POLISH on the
+       * closing console — the books-health panel (PP-10: the
+       * unposted/unreconciled/unclosed counts over the EXISTING reads)
+       * + the what-if scratch simulation (PP-07: NEVER a posted row). */}
+      <BooksHealthPanel
+        locale={locale}
+        periods={periods}
+        counts={healthCounts ?? { unpostedDraft: null, unpostedApproval: null, unpostedApproved: null, brokenRuns: null }}
+      />
+      <WhatIfPanel locale={locale} accounts={polishAccounts ?? []} />
 
       <Card title={d.accountingClosingHeading}>
         <div className="flex flex-wrap items-end gap-3">
