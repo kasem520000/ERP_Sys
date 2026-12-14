@@ -1,0 +1,91 @@
+PHASE-062 W-224 (T-18 — the v3.2 trio: the calendar view toggle + the
+route & customer maps + the paste-from-Excel) — THE LOCAL GATES
+WINDOW (the standing shape: heap-2560 via NODE_OPTIONS, --concurrency=1
+for the turbo packages, the preview stopped per the §0a law).
+
+[1] THE UNIT BATTERY: api 1,643/1,643 (133 files; +3 — the maps
+    service floor: the provider-port's unset→null honest degradation,
+    the disclosure shape's integer ceiling, the composition read's
+    ambient-context proof) · web 893/893 (148 files; +38 — the
+    paste engine's 16 + the paste dialog's 6 + the calendar's 11 +
+    the map board's 5; the W-218 print-studio full-suite flake
+    re-hit once in the first full-battery window and re-ran GREEN
+    (once standalone + the full suite + 3× stability re-runs — the
+    W-205 queue-drain class, the W-223 disclosure's own family) ·
+    mobile 398/398 · contracts 64 · ui 48 · domain-core 38 ·
+    sync-core 36 · desktop 274. TOTAL: 3,394 GREEN
+    (W-223: 3,353 → +3 api, +38 web).
+
+[2] TYPECHECK 8/8: all eight packages GREEN (--concurrency=1). The
+    W-170/W-192 environmental class re-hit at the api package's
+    window: the api tsc SIGKILL'd (exit 137) at the container
+    ceiling WITH the sandbox preview dev-server running (~0.95GB
+    RSS) — the standing law applied: the preview STOPPED for the
+    gates window (available memory 2.4GB → 3.4GB), the typecheck
+    re-run GREEN at heap-2560, the preview restarted + verified
+    serving (HTTP 200) after the window.
+
+[3] LINT 8/8: all eight packages GREEN (the same-increment catches
+    repaired at their own steps: the raw 10px/11px design values →
+    the text-xs token · the Math.floor/Math.trunc ban → pure
+    integer arithmetic (the shiftMonth remainder law + the floorDiv
+    negative arm) · the right-2 physical direction → the end-2
+    logical utility · the unused import — each re-proven GREEN in
+    the same increment).
+
+[4] docs:validate 35/35 · id-ledger 0 errors (G 78 · INV 44 ·
+    BR 108 — no reservations, the D-19 law) · drift 467 = 467
+    (the maps composition read gates on the EXISTING
+    distribution.routes.manage key — NO new permission;
+    ROUTE_PERMISSIONS 1,728 → 1,729 with the dated note) ·
+    SESSION_ROUTES 72 → 73 (the provider-port config read — the
+    realtime ticket's url-shape precedent) · i18n 10,818 = 10,818
+    (+48 over W-223's 10,770: the calendar month names 12 + the
+    table label + the maps' 9 + the paste dialog's 17 + the paste
+    notice — the day names ride the EXISTING distDay* axis,
+    reused never duplicated) + mobile 371 = 371 · depcruise 0
+    violations (3,259 modules, 24,172 dependencies) · capabilities
+    25 PASS rows · observability 37 metrics conformant ·
+    check-deps 0 prod violations · token-contrast all §16 pairs
+    AA · no-fabricated-rates 0 literals (63 files) · the three
+    boundary negative tests (ESLint boundary + the four UI rules +
+    the i18n parity drift) · check:mobile-shell PASS ·
+    check:desktop-shell PASS.
+
+THE HONEST DISCLOSURES:
+- NO database suite this window (no local PostgreSQL — the W-221
+  class): the map-points store's LATERAL geo read + the
+  without-location count ride the W-226 full DB sweep (the standing
+  isolation spec covers the partner_addresses + routes +
+  route_customers substrate from the earlier phases; the store's
+  ambient-tenant-context floor is unit-proven).
+- THE PROVIDER-PORT LAW (R-13, disclosed verbatim): the tile
+  provider arrives from the deployment's environment ONLY
+  (MAP_TILE_URL/MAP_TILE_ATTRIBUTION/MAP_TILE_MAX_ZOOM) — this
+  environment carries NO provider (unset → tileUrl: null) and the
+  board's own tests prove the OFFLINE-SAFE FALLBACK: the honest
+  mapNoProvider notice + the geocoded customers LIST (the surface
+  degrades to the list view, never a fabricated external call). A
+  deployment that sets a provider URL goes live with zero code
+  change (the interpolation proof pins the {z}/{x}/{y} seam).
+- THE GEOCODING BOUNDARY (honest): partner_addresses.geo is the
+  0009 register's own jsonb column — read here for the first time;
+  no geocoding WRITER ships this phase (the points arrive through
+  the substrate's own import planes or future integrations) — the
+  without-location disclosure carries the honest count, and a
+  customer without coordinates is NEVER plotted.
+- THE HIJRI BOUNDARY (R-12, disclosed verbatim in the component's
+  header): the calendar renders the GREGORIAN month grid now; the
+  Hijri secondary labels ride PHASE-063 (the numerals/Hijri wave's
+  own clock) — never a fabricated conversion here.
+- THE FLAKE CLASS (the W-218 print-studio full-suite window,
+  disclosed per the W-223 precedent): one full-suite failure of the
+  "posts the EXACT template body on save" law in the first battery
+  window; standalone + full-suite + 3× stability re-runs all GREEN
+  — the W-205 queue-drain class, disclosed here verbatim.
+
+W-224 CLOSED at this head — the v3.2 trio delivered: the calendar
+toggle (R-12 — four worklists), the route & customer maps (R-13 —
+the provider port + the mercator canvas + the offline fallback),
+the paste-from-Excel (R-14 — three line grids). Next per the wave
+ledger: W-225 (T-16 — the docs wave).
