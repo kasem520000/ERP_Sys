@@ -129,6 +129,18 @@ export class JournalsController {
     return paginatedEnvelope(page, { limit: page.length, hasMore: false });
   }
 
+  /**
+   * PHASE-062 (W-219 — T-11, D-10): the ⌘K palette's JOURNAL-ENTRY arm —
+   * the posted register's trigram search (the existing search-endpoint
+   * law; TB-12/UX-08: ⌘K finds journal entries, not only partners and
+   * items).
+   */
+  @Get("journal-entries/search")
+  @RequirePermissions("accounting.journal_entries.view")
+  async searchEntries(@Query("q") q?: string): Promise<unknown> {
+    return envelope(await this.journals.searchEntries(q ?? ""));
+  }
+
   @Get("journal-entries/:id")
   @RequirePermissions("accounting.journal_entries.view")
   async get(@Param("id") id: string): Promise<unknown> {

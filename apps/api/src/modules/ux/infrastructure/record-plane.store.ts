@@ -218,6 +218,49 @@ export async function listFileObjects(
   return rows.rows;
 }
 
+/**
+ * PHASE-062 (W-219 — T-11, D-10): the ⌘K palette's DOCUMENT arm — the
+ * tenant's file register searched by NAME (the R-08 central-DMS home's
+ * own surface; the existing search-endpoint law — the exact-0 results
+ * on an empty term; the owner axis rides the row so the palette maps
+ * the navigable records).
+ */
+export async function searchDocuments(
+  q: string,
+  limit = 20,
+): Promise<
+  readonly {
+    readonly id: string;
+    readonly name: string;
+    readonly contentType: string;
+    readonly ownerType: string;
+    readonly ownerId: string;
+    readonly createdAt: string;
+  }[]
+> {
+  const term = q.trim();
+  if (term === "") {
+    return [];
+  }
+  const rows = await tenantTx().execute<{
+    id: string;
+    name: string;
+    contentType: string;
+    ownerType: string;
+    ownerId: string;
+    createdAt: string;
+  }>(sql`
+    SELECT id, name, content_type AS "contentType",
+      owner_type AS "ownerType", owner_id AS "ownerId",
+      created_at AS "createdAt"
+    FROM file_objects
+    WHERE deleted_at IS NULL AND name ILIKE ${"%" + term + "%"}
+    ORDER BY created_at DESC, id DESC
+    LIMIT ${limit}
+  `);
+  return rows.rows;
+}
+
 /** ux.attachments.manage: the folder stamp (the '/'-rooted key the 0222
  * CHECK shape-limits — the service validates the shape BEFORE the write). */
 export async function setFileObjectFolder(fileId: string, folder: string | null): Promise<void> {

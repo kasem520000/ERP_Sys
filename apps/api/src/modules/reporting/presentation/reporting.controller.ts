@@ -14,7 +14,7 @@ import type { RunContext } from "../application/contract";
 import type { RunService } from "../application/run-service";
 import type { ExportService, ExportFormat } from "../application/export/export-service";
 import * as store from "../infrastructure/reporting.store";
-import { registrySnapshot } from "../registry";
+import { registrySnapshot, searchRegistrySnapshot } from "../registry";
 import { intersectBranchScope } from "../application/scope";
 
 /**
@@ -56,6 +56,27 @@ export class ReportingController {
   @RequireFeature("reporting.engine")
   async listReports() {
     return envelope(registrySnapshot(this.runs.contracts()));
+  }
+
+  /**
+   * PHASE-062 (W-219 — T-11, D-10): the ⌘K palette's REPORT arm — the
+   * registry searched by title with the searching user's OWN grants
+   * filtering the result set at the seam (TB-12/UX-08: ⌘K finds reports,
+   * not only partners and items; the entitlement vanishing — a row the
+   * caller cannot run never surfaces in their palette).
+   */
+  @Get("reports/search")
+  @RequirePermissions("reporting.reports.run")
+  @RequireFeature("reporting.engine")
+  async searchReports(@Req() request: Request, @Query("q") q?: string) {
+    const identity = requireIdentity(request);
+    const tenantId = identity.activeTenantId;
+    if (tenantId === null) {
+      throw new UnauthenticatedError();
+    }
+    const permissions =
+      identity.permissions ?? (await effectivePermissions(identity.userId, tenantId));
+    return envelope(searchRegistrySnapshot(this.runs.contracts(), q ?? "", permissions));
   }
 
   /** Execute a report (inline returns the envelope; heavy returns a run id). */

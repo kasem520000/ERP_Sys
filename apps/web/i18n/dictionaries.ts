@@ -1619,6 +1619,11 @@ export interface Dictionary {
   pickerEmptyText: string;
   commandGroupPartners: string;
   commandGroupItems: string;
+  // PHASE-062 (W-219 — T-11, D-10): the palette's four new arms.
+  commandGroupInvoices: string;
+  commandGroupJournals: string;
+  commandGroupDocuments: string;
+  commandGroupReports: string;
 
   // -- T15-UI: PHASE-009 tax screens ------------------------------------------------------
   // tax codes manager (+ the deterministic resolve preview)
@@ -12774,6 +12779,10 @@ const ar: Dictionary = {
   pickerEmptyText: "لا نتائج",
   commandGroupPartners: "الجهات",
   commandGroupItems: "الأصناف",
+  commandGroupInvoices: "الفواتير",
+  commandGroupJournals: "القيود",
+  commandGroupDocuments: "المستندات",
+  commandGroupReports: "التقارير",
 
   // -- T15-UI: PHASE-009 tax screens --------------------------------------------------------
   taxCodesTitle: "الرموز الضريبية",
@@ -23877,6 +23886,10 @@ const en: Dictionary = {
   pickerEmptyText: "No matches",
   commandGroupPartners: "Partners",
   commandGroupItems: "Items",
+  commandGroupInvoices: "Invoices",
+  commandGroupJournals: "Journal entries",
+  commandGroupDocuments: "Documents",
+  commandGroupReports: "Reports",
 
   // -- T15-UI: PHASE-009 tax screens --------------------------------------------------------
   taxCodesTitle: "Tax codes",

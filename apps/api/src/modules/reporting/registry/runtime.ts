@@ -388,6 +388,44 @@ export function registrySnapshot(
   }));
 }
 
+/**
+ * PHASE-062 (W-219 — T-11, D-10): the ⌘K palette's REPORT arm — the
+ * registry snapshot searched by TITLE with the searching user's OWN
+ * grants filtering the result set AT THE SEAM (the existing
+ * search-endpoint law's permission-scoped letter: a row the caller
+ * cannot run never surfaces in their palette — the entitlement
+ * vanishing, the OA-04 P3 arm). Pure: the callers are the reporting
+ * controller (the session's effective permissions) + the spec.
+ */
+export function searchRegistrySnapshot(
+  contracts: readonly ReportContract[],
+  q: string,
+  permissions: ReadonlySet<string>,
+  limit = 10,
+): readonly RegistrySnapshotRow[] {
+  const term = q.trim().toLowerCase();
+  return contracts
+    .filter((contract) => permissions.has(contract.requiredPermission))
+    .filter(
+      (contract) =>
+        term === "" ||
+        contract.title.ar.toLowerCase().includes(term) ||
+        contract.title.en.toLowerCase().includes(term) ||
+        contract.id.toLowerCase().includes(term),
+    )
+    .slice(0, limit)
+    .map((contract) => ({
+      id: contract.id,
+      title: contract.title,
+      category: contract.category,
+      requiredPermission: contract.requiredPermission,
+      version: contract.version,
+      executionClass: contract.executionClass,
+      exportFormats: [...contract.exportFormats],
+      semantics: contract.freshness.semantics,
+    }));
+}
+
 /** Find a contract by id (null-safe lookup used by the runner). */
 export function findContract(
   contracts: readonly ReportContract[],

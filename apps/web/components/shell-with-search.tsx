@@ -4,10 +4,20 @@
  * P6-T11a — ShellWithSearch: the client bridge that wires the CommandMenu to
  * the PHASE-006 trigram search endpoints. The server AppShell resolves the
  * navigation payload; THIS client component owns the debounced
- * (200ms, ≥2 chars) lazy fetch of `/api/bff/partners/search` +
- * `/api/bff/items/search` and feeds the grouped results into the @erp/ui
- * AppShell's additive remote-search props. 403s degrade silently (the user
- * simply sees navigation matches only) — server enforcement stays authoritative.
+ * (200ms, ≥2 chars) lazy fetch of the search arms and feeds the grouped
+ * results into the @erp/ui AppShell's additive remote-search props. 403s
+ * degrade silently (the user simply sees navigation matches only) — server
+ * enforcement stays authoritative.
+ *
+ * PHASE-062 (W-219 — T-11, D-10): the arms widen from partners/items to
+ * SIX — + invoices (sales-invoices/search), journal entries
+ * (journal-entries/search), documents (ux/records/documents/search), and
+ * reports (reporting/reports/search — the per-row requiredPermission
+ * filter at the seam enforces the entitlement vanishing; a user without
+ * reporting.reports.run sees nothing — the arm degrades silently like
+ * every 403). The palette's grouping/debounce/degrade semantics are
+ * UNCHANGED (the audit §21 "do not touch" law — extended, never
+ * rewritten).
  */
 import { useCallback, useRef, useState } from "react";
 import type { JSX } from "react";
@@ -20,7 +30,14 @@ import {
 } from "@erp/ui";
 
 import { getDictionary } from "../i18n/dictionaries";
-import type { ItemRow, PartnerRow } from "../lib/api-types";
+import type {
+  DocumentSearchRow,
+  InvoiceSearchRow,
+  ItemRow,
+  JournalSearchRow,
+  PartnerRow,
+  ReportSearchRow,
+} from "../lib/api-types";
 import { bffFetch } from "../lib/client-api";
 import { localizedName } from "../lib/messages";
 
@@ -45,9 +62,13 @@ export function ShellWithSearch({
   const runSearch = useCallback(
     async (query: string): Promise<void> => {
       setSearching(true);
-      const [partners, items] = await Promise.all([
+      const [partners, items, invoices, journals, documents, reports] = await Promise.all([
         bffFetch<readonly PartnerRow[]>(`partners/search?q=${encodeURIComponent(query)}`),
         bffFetch<readonly ItemRow[]>(`items/search?q=${encodeURIComponent(query)}`),
+        bffFetch<readonly InvoiceSearchRow[]>(`sales/sales-invoices/search?q=${encodeURIComponent(query)}`),
+        bffFetch<readonly JournalSearchRow[]>(`accounting/journal-entries/search?q=${encodeURIComponent(query)}`),
+        bffFetch<readonly DocumentSearchRow[]>(`ux/records/documents/search?q=${encodeURIComponent(query)}`),
+        bffFetch<readonly ReportSearchRow[]>(`reporting/reports/search?q=${encodeURIComponent(query)}`),
       ]);
       setSearching(false);
       if (latestQuery.current.trim() !== query.trim()) return; // stale response guard
@@ -71,6 +92,68 @@ export function ShellWithSearch({
             label: `${localizedName(item.name, item.nameAr, locale)} · ${item.sku}`,
             href: `/${locale}/inventory/items/${item.id}`,
             icon: "boxes",
+          })),
+        });
+      }
+      if (invoices.ok && invoices.data.length > 0) {
+        groups.push({
+          label: d.commandGroupInvoices,
+          items: invoices.data.slice(0, 5).map((invoice) => ({
+            id: invoice.id,
+            label:
+              `${invoice.invoiceNo ?? invoice.id.slice(0, 8)} · ` +
+              `${localizedName(invoice.customerName ?? "—", invoice.customerNameAr, locale)} · ${invoice.status}`,
+            href: `/${locale}/sales/invoices/${invoice.id}`,
+            icon: "receipt",
+          })),
+        });
+      }
+      if (journals.ok && journals.data.length > 0) {
+        groups.push({
+          label: d.commandGroupJournals,
+          items: journals.data.slice(0, 5).map((entry) => ({
+            id: entry.id,
+            label: `${entry.entryNo ?? entry.id.slice(0, 8)} · ${localizedName(
+              entry.description ?? entry.descriptionAr ?? "—",
+              entry.descriptionAr,
+              locale,
+            )}`,
+            href: `/${locale}/accounting/journals?id=${entry.id}`,
+            icon: "book-open",
+          })),
+        });
+      }
+      if (documents.ok && documents.data.length > 0) {
+        // THE NAVIGABLE OWNER LAW: the palette navigates the owner
+        // record's page (the entity card's attachments tab); owner
+        // types without a navigable record (OPENING_BALANCE_DOC) are
+        // skipped honestly — never a dead link.
+        const navigable = documents.data
+          .filter((doc) => doc.ownerType === "PARTNER" || doc.ownerType === "ITEM")
+          .slice(0, 5);
+        if (navigable.length > 0) {
+          groups.push({
+            label: d.commandGroupDocuments,
+            items: navigable.map((doc) => ({
+              id: doc.id,
+              label: `${doc.name} · ${doc.contentType}`,
+              href:
+                doc.ownerType === "PARTNER"
+                  ? `/${locale}/partners/${doc.ownerId}`
+                  : `/${locale}/inventory/items/${doc.ownerId}`,
+              icon: "file",
+            })),
+          });
+        }
+      }
+      if (reports.ok && reports.data.length > 0) {
+        groups.push({
+          label: d.commandGroupReports,
+          items: reports.data.slice(0, 5).map((report) => ({
+            id: report.id,
+            label: localizedName(report.title.en, report.title.ar, locale),
+            href: `/${locale}/reports?report=${encodeURIComponent(report.id)}`,
+            icon: "bar-chart",
           })),
         });
       }

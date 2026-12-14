@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, HttpCode, HttpStatus, Inject, Param, Post, Put, Req } from "@nestjs/common";
+import { Body, Controller, Delete, Get, HttpCode, HttpStatus, Inject, Param, Post, Put, Query, Req } from "@nestjs/common";
 import type { Request } from "express";
 
 import { identityOf } from "../../../infra/context/session-context";
@@ -47,6 +47,21 @@ export class RecordPlaneController {
         identity.permissions ??
         (await effectivePermissions(identity.userId, identity.activeTenantId ?? "")),
     };
+  }
+
+  /**
+   * PHASE-062 (W-219 — T-11, D-10): the ⌘K palette's DOCUMENT arm — the
+   * tenant's file register searched by name (TB-12/UX-08: ⌘K finds
+   * documents, not only partners and items). The existing
+   * search-endpoint law: the file reads' OWN key (files.view) gates the
+   * route; the owner axis rides the row (the palette maps the navigable
+   * records — the R-08 central-DMS home's own surface).
+   */
+  @Get("documents/search")
+  @RequirePermissions("files.view")
+  async searchDocuments(@Req() request: Request, @Query("q") q: unknown) {
+    const gate = await this.gate(request);
+    return envelope(await this.records.searchDocuments(gate, typeof q === "string" ? q : ""));
   }
 
   @Get(":recordType/:recordId/timeline")

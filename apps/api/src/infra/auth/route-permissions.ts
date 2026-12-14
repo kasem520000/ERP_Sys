@@ -9626,6 +9626,35 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/ux/print/labels/:id",
     permission: "ux.labels.manage",
   },
+  // PHASE-062 (W-219 — T-11, D-10): THE ⌘K EXPANSION'S FOUR ARMS — the
+  // palette's remote-search arms widen from partners/items to INVOICES
+  // (sales.invoices.view), JOURNAL ENTRIES (accounting.journal_entries.view),
+  // DOCUMENTS (files.view — the file register's own read key, the R-08
+  // central-DMS home's surface), and REPORTS (reporting.reports.run — the
+  // per-row requiredPermission filter at the seam enforces the
+  // entitlement vanishing). The existing search-endpoint law: each arm
+  // its family's own view key at the route. ROUTE_PERMISSIONS 1,730 →
+  // 1,734.
+  {
+    method: "GET",
+    path: "/api/v1/sales/sales-invoices/search",
+    permission: "sales.invoices.view",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/accounting/journal-entries/search",
+    permission: "accounting.journal_entries.view",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ux/records/documents/search",
+    permission: "files.view",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/reporting/reports/search",
+    permission: "reporting.reports.run",
+  },
 ];
 
 /**

@@ -634,4 +634,4 @@ export const REPORT_CONTRACTS: readonly ReportContract[] = Object.freeze([
   treasuryNettingStatementContract,
 ]);
 
-export { validateRegistry, registrySnapshot } from "./runtime";
+export { validateRegistry, registrySnapshot, searchRegistrySnapshot } from "./runtime";

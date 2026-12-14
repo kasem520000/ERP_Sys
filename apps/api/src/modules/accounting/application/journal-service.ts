@@ -89,6 +89,15 @@ export class JournalService {
     return journal.listManualJournals({ ...filter, limit: filter.limit ?? 50 });
   }
 
+  /**
+   * PHASE-062 (W-219 — T-11, D-10): the ⌘K palette's JOURNAL-ENTRY arm —
+   * the posted register's trigram search (the existing search-endpoint
+   * law; the permission gate rides the route).
+   */
+  async searchEntries(q: string) {
+    return journal.searchEntries(q);
+  }
+
   async get(id: string): Promise<{ draft: journal.ManualJournalRow; lines: journal.ManualJournalLine[] }> {
     const draft = await this.requireDraft(id);
     return { draft, lines: await journal.listManualJournalLines(id) };

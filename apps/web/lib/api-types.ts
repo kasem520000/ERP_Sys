@@ -956,6 +956,51 @@ export interface PrintLabelTemplateRow {
   note: string | null;
 }
 
+// -- PHASE-062 (W-219 — T-11, D-10): the ⌘K palette's four new arms --------------
+
+/** GET /sales/sales-invoices/search — one invoice row (the ⌘K arm; the
+ * customer's name joined for the result label). */
+export interface InvoiceSearchRow {
+  id: string;
+  invoiceNo: string | null;
+  status: string;
+  totalGross: string;
+  invoiceDate: string;
+  customerName: string | null;
+  customerNameAr: string | null;
+}
+
+/** GET /accounting/journal-entries/search — one posted entry row. */
+export interface JournalSearchRow {
+  id: string;
+  entryNo: string | null;
+  entryDate: string;
+  status: string;
+  description: string | null;
+  descriptionAr: string | null;
+}
+
+/** GET /ux/records/documents/search — one file_objects row (the owner
+ * axis rides the row — the palette maps the navigable records). */
+export interface DocumentSearchRow {
+  id: string;
+  name: string;
+  contentType: string;
+  ownerType: string;
+  ownerId: string;
+  createdAt: string;
+}
+
+/** GET /reporting/reports/search — one registry snapshot row (the
+ * per-row requiredPermission filter at the seam — the entitlement
+ * vanishing). */
+export interface ReportSearchRow {
+  id: string;
+  title: { ar: string; en: string };
+  category: string;
+  requiredPermission: string;
+}
+
 // -- PHASE-007: accounting ----------------------------------------------------
 
 /** GET /accounting/accounts → rows (mirrors the CoA store row). */

@@ -645,6 +645,17 @@ export class SalesController {
 
   // -- sales invoices (G-01/G-02/G-03; BR-001) --------------------------------------
 
+  /**
+   * PHASE-062 (W-219 — T-11, D-10): the ⌘K palette's INVOICE arm (the
+   * existing search-endpoint law — the family's own view key at the
+   * route; TB-12/UX-08: ⌘K finds invoices, not only partners and items).
+   */
+  @Get("sales-invoices/search")
+  @RequirePermissions("sales.invoices.view")
+  async searchInvoices(@Query("q") q?: string) {
+    return envelope(await this.invoices.search(q ?? ""));
+  }
+
   @Get("sales-invoices")
   @RequirePermissions("sales.invoices.view")
   async listInvoices(

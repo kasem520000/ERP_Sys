@@ -170,6 +170,15 @@ export class SalesInvoiceService {
     return store.listSalesInvoices(filter);
   }
 
+  /**
+   * PHASE-062 (W-219 — T-11, D-10): the ⌘K palette's INVOICE arm — the
+   * trigram search (the existing search-endpoint law; the permission
+   * gate rides the route).
+   */
+  async search(q: string) {
+    return store.searchSalesInvoices(q);
+  }
+
   async find(id: string) {
     const invoice = await store.findSalesInvoiceById(id);
     if (invoice === undefined) throw new SalesInvoiceNotFoundError(id);

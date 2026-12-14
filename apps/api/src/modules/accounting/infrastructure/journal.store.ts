@@ -123,6 +123,30 @@ export async function listEntries(filter: {
   return { rows: page, nextCursor: page.length < filter.limit ? null : page[page.length - 1]!.id };
 }
 
+/**
+ * PHASE-062 (W-219 — T-11, D-10): the ⌘K palette's JOURNAL-ENTRY arm —
+ * the entry-number/description trigram search (the existing
+ * search-endpoint law; the exact-0 results on an empty term).
+ */
+export async function searchEntries(
+  q: string,
+  limit = 20,
+): Promise<JournalEntryRow[]> {
+  const term = q.trim();
+  if (term === "") {
+    return [];
+  }
+  const rows = await tenantTx().execute(sql`
+    SELECT ${ENTRY_COLUMNS} FROM journal_entries
+     WHERE entry_no ILIKE ${"%" + term + "%"}
+        OR description ILIKE ${"%" + term + "%"}
+        OR coalesce(description_ar, '') ILIKE ${"%" + term + "%"}
+     ORDER BY (entry_no ILIKE ${term + "%"}) DESC, entry_date DESC, id
+     LIMIT ${limit}
+  `);
+  return rows.rows as unknown as JournalEntryRow[];
+}
+
 export async function listLines(entryId: string): Promise<JournalLineRow[]> {
   const rows = await tenantTx().execute(sql`
     SELECT ${LINE_COLUMNS} FROM journal_lines l JOIN accounts a ON a.id = l.account_id

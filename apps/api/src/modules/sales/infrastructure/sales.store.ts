@@ -1059,6 +1059,39 @@ export async function listSalesInvoices(filter: {
   return rows.rows as unknown as SalesInvoiceRow[];
 }
 
+/**
+ * PHASE-062 (W-219 — T-11, D-10): the ⌘K palette's INVOICE arm — the
+ * invoice-number trigram search with the customer's name joined for the
+ * result label (the existing search-endpoint law: the ILIKE prefix on
+ * the code + the substring on the names, the exact-0 results on an
+ * empty term — the caller degrades silently).
+ */
+export async function searchSalesInvoices(
+  q: string,
+  limit = 20,
+): Promise<(Pick<SalesInvoiceRow, "id" | "invoiceNo" | "status" | "totalGross" | "invoiceDate"> & {
+  customerName: string | null;
+  customerNameAr: string | null;
+})[]> {
+  const term = q.trim();
+  if (term === "") {
+    return [];
+  }
+  const rows = await tenantTx().execute(sql`
+    SELECT i.id, i.invoice_no AS "invoiceNo", i.status, i.total_gross AS "totalGross",
+           i.invoice_date AS "invoiceDate",
+           p.name AS "customerName", p.name_ar AS "customerNameAr"
+      FROM sales_invoices i
+      LEFT JOIN partners p ON p.id = i.customer_id AND p.deleted_at IS NULL
+     WHERE i.invoice_no ILIKE ${"%" + term + "%"}
+        OR p.name ILIKE ${"%" + term + "%"}
+        OR coalesce(p.name_ar, '') ILIKE ${"%" + term + "%"}
+     ORDER BY (i.invoice_no ILIKE ${term + "%"}) DESC, i.created_at DESC
+     LIMIT ${limit}
+  `);
+  return rows.rows as never;
+}
+
 // PHASE-019 (0027): infrastructure-level existence reads for the
 // service-billing provenance trio. These are SALES-OWNED, read-only probes
 // into the crm-owned tables (the composite FKs in the migration guarantee

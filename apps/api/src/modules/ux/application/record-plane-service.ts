@@ -120,6 +120,20 @@ export class RecordPlaneService {
     this.deps = { audit, inbox };
   }
 
+  /**
+   * PHASE-062 (W-219 — T-11, D-10): the ⌘K palette's DOCUMENT arm — the
+   * file register's name search. THE GATE (the W-216 record-read law's
+   * own letter applied to the register as a whole): the file reads' OWN
+   * key (files.view) — enforced at the ROUTE (the search-endpoint law);
+   * the term floor: 0..100 chars, the empty term returns the exact-0
+   * list (the palette's own degrade).
+   */
+  async searchDocuments(gate: RecordGateDeps, q: string) {
+    void gate; // the route's files.view key is the gate (the seam's own law)
+    const term = q.trim().slice(0, 100);
+    return store.searchDocuments(term);
+  }
+
   // -- the timeline (FD-14 — read-only over audit_events) -----------------------
 
   async timeline(deps: RecordGateDeps, recordType: string, recordId: string) {
