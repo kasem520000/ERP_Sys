@@ -259,15 +259,21 @@ async function checkBuildSurface(): Promise<void> {
     expect(appConfig.slug === "erp-field", 'slug is "erp-field"', String(appConfig.slug));
     expect(
       Array.isArray(appConfig.platforms) &&
-        appConfig.platforms.length === 1 &&
-        appConfig.platforms[0] === "android",
-      'platforms is exactly ["android"] (android-only this phase)',
+        appConfig.platforms.length === 2 &&
+        appConfig.platforms[0] === "android" &&
+        appConfig.platforms[1] === "ios",
+      'platforms is exactly ["android", "ios"] (the W-223 iOS target joins android — UX-11)',
       JSON.stringify(appConfig.platforms),
     );
     expect(
       appConfig.android?.package === "com.erp.field",
       'android.package is "com.erp.field"',
       String(appConfig.android?.package),
+    );
+    expect(
+      appConfig.ios?.bundleIdentifier === "com.erp.field",
+      'ios.bundleIdentifier is "com.erp.field" (the TestFlight track identifier — the reverse-DNS house shape)',
+      String(appConfig.ios?.bundleIdentifier),
     );
     expect(typeof appConfig.version === "string" && appConfig.version.length > 0, "version is a non-empty string", String(appConfig.version));
     expect(appConfig.jsEngine === "hermes", 'jsEngine is "hermes" (the RN 0.76/Expo 52 default, pinned)', String(appConfig.jsEngine));
@@ -311,9 +317,27 @@ async function checkBuildSurface(): Promise<void> {
   const cli = (eas.cli ?? {}) as Record<string, string>;
   if (typeof cli.version === "string" && cli.version.startsWith(">=")) pass(`cli.version floor: ${cli.version}`);
   else fail("cli.version must be a >= floor (e.g. \">= 12.0.0\")");
-  const submit = (eas.submit ?? {}) as Record<string, unknown>;
+  const submit = (eas.submit ?? {}) as Record<string, Record<string, unknown>>;
   if (submit.production !== undefined) pass("submit.production documented (the Play Store track placeholder)");
   else fail("eas.json: submit.production must be documented (never silently absent)");
+  // PHASE-062 (W-223 — T-15, UX-11): the TestFlight track — the pipeline
+  // definition (the honest headless class: the signed upload rides the
+  // owner's on-site checklist, never this check's claim).
+  const testflightIos = (submit.testflight?.ios ?? {}) as {
+    ascApiKeyPath?: string;
+    ascKeyId?: string;
+    ascKeyIssuerId?: string;
+  };
+  if (
+    typeof testflightIos.ascApiKeyPath === "string" &&
+    testflightIos.ascApiKeyPath.endsWith(".p8") &&
+    typeof testflightIos.ascKeyId === "string" &&
+    typeof testflightIos.ascKeyIssuerId === "string"
+  ) {
+    pass("submit.testflight.ios documented (the TestFlight-ready pipeline — the ASC key CI-injected, the S-15 family)");
+  } else {
+    fail(`eas.json: submit.testflight.ios must carry the ASC key shape (the W-223 TestFlight track): ${JSON.stringify(submit.testflight ?? {})}`);
+  }
 }
 
 // -- 4. the screen registry ---------------------------------------------------

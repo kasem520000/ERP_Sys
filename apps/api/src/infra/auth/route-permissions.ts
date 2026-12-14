@@ -6224,6 +6224,31 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/ux/locale-packs/:id",
     permission: "platform.locales.manage",
   },
+  // PHASE-062 (W-223 — T-15, D-14): THE SYNC CONFLICT RESOLUTION
+  // SURFACES (TB-34/OA-02): the conflict list (the inbox_commands
+  // REJECTED rows — the existing conflict machinery's own records)
+  // + the resolutions register read + the resolution act
+  // (KEEP_SERVER | KEEP_CLIENT | MANUAL_MERGE, the row + the audit
+  // event) — all gated on the sync-admin family's OWN existing key
+  // sync.settings.manage (the health console's key — the conflict
+  // console is the health plane's deeper drill; NO new permission
+  // key, the drift stays 467 = 467). ROUTE_PERMISSIONS
+  // 1,722 → 1,725.
+  {
+    method: "GET",
+    path: "/api/v1/ux/sync-conflicts",
+    permission: "sync.settings.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ux/sync-conflicts/resolutions",
+    permission: "sync.settings.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ux/sync-conflicts/resolutions",
+    permission: "sync.settings.manage",
+  },
   {
     method: "POST",
     path: "/api/v1/pos/hardware/profiles/:id/test-result",

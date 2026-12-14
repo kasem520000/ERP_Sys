@@ -71,6 +71,10 @@ const FALLBACK_CRUMBS: Record<string, { group?: keyof Dictionary; label: keyof D
   // registry-driven).
   "platform/devices": { group: "navPlatformSection", label: "syncDevicesTitle" },
   "platform/sync-health": { group: "navPlatformSection", label: "syncHealthTitle" },
+  // PHASE-062 (W-223 — T-15): the sync conflict resolution console
+  // (direct route + the sync-health door — NAV_ITEMS gains no row this
+  // phase; crumbs only, the sidebar stays registry-driven).
+  "platform/sync-conflicts": { group: "navPlatformSection", label: "syncConflictsTitle" },
   "platform/sync-reconciliation": { group: "navPlatformSection", label: "syncReconciliationTitle" },
   // -- PHASE-025 (T9d): the SLO / error-budget dashboard (registry-driven;
   // this fallback covers nav-fetch failure — the support-sessions rule).

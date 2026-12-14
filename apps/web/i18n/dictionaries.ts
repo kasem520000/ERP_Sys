@@ -11377,6 +11377,27 @@ export interface Dictionary {
   localesNumeralsSaved: string;
   localesNumeralsRenderNote: string;
   settingsLocalesLink: string;
+  // PHASE-062 (W-223 — T-15; TB-34/OA-02): the sync conflict
+  // resolution console's labels.
+  syncConflictsTitle: string;
+  syncConflictsSubtitle: string;
+  syncConflictsEmpty: string;
+  syncConflictsEntityLabel: string;
+  syncConflictsReasonLabel: string;
+  syncConflictsResolvedLabel: string;
+  syncConflictsUnresolvedLabel: string;
+  syncConflictsResolveAction: string;
+  syncConflictsKeepServer: string;
+  syncConflictsKeepClient: string;
+  syncConflictsManualMerge: string;
+  syncConflictsNoteLabel: string;
+  syncConflictsNotePlaceholder: string;
+  syncConflictsSubmit: string;
+  syncConflictsNoticeResolved: string;
+  syncConflictsActionFailed: string;
+  syncConflictsRegisterTitle: string;
+  syncConflictsRegisterEmpty: string;
+  syncConflictsLink: string;
 }
 
 const ar: Dictionary = {
@@ -22652,6 +22673,26 @@ const ar: Dictionary = {
   localesNumeralsSaved: "تم حفظ تفضيل شكل الأرقام",
   localesNumeralsRenderNote: "يُخزَّن التفضيل الآن ويكتمل عرضه في مرحلة قادمة.",
   settingsLocalesLink: "اللغات والأرقام",
+  // PHASE-062 (W-223 — T-15; TB-34/OA-02): the sync conflict resolution console.
+  syncConflictsTitle: "تعارضات المزامنة",
+  syncConflictsSubtitle: "قائمة الرفض غير المحلولة مع أعمال الحل — المفتاح لمدير المزامنة",
+  syncConflictsEmpty: "لا تعارضات في النافذة الحالية",
+  syncConflictsEntityLabel: "الكائن",
+  syncConflictsReasonLabel: "السبب",
+  syncConflictsResolvedLabel: "محلول",
+  syncConflictsUnresolvedLabel: "غير محلول",
+  syncConflictsResolveAction: "حل",
+  syncConflictsKeepServer: "إبقاء الخادم",
+  syncConflictsKeepClient: "إبقاء العميل",
+  syncConflictsManualMerge: "دمج يدوي",
+  syncConflictsNoteLabel: "ملاحظة الحل",
+  syncConflictsNotePlaceholder: "التعليل الموثق (اختياري)",
+  syncConflictsSubmit: "تسجيل الحل",
+  syncConflictsNoticeResolved: "تم تسجيل الحل",
+  syncConflictsActionFailed: "تعذّر تنفيذ العملية",
+  syncConflictsRegisterTitle: "سجل الحلول",
+  syncConflictsRegisterEmpty: "لا حلول مسجلة بعد",
+  syncConflictsLink: "حل تعارضات المزامنة",
 };
 
 const en: Dictionary = {
@@ -33946,6 +33987,26 @@ const en: Dictionary = {
   localesNumeralsSaved: "The numerals preference is saved",
   localesNumeralsRenderNote: "The preference is stored now; its rendering completes in a coming phase.",
   settingsLocalesLink: "Locales & numerals",
+  // PHASE-062 (W-223 — T-15; TB-34/OA-02): the sync conflict resolution console.
+  syncConflictsTitle: "Sync conflicts",
+  syncConflictsSubtitle: "The unresolved rejection list with the resolution acts — the sync admin's own key",
+  syncConflictsEmpty: "No conflicts in the current window",
+  syncConflictsEntityLabel: "Entity",
+  syncConflictsReasonLabel: "Reason",
+  syncConflictsResolvedLabel: "Resolved",
+  syncConflictsUnresolvedLabel: "Unresolved",
+  syncConflictsResolveAction: "Resolve",
+  syncConflictsKeepServer: "Keep server",
+  syncConflictsKeepClient: "Keep client",
+  syncConflictsManualMerge: "Manual merge",
+  syncConflictsNoteLabel: "Resolution note",
+  syncConflictsNotePlaceholder: "The reasoned explanation (optional)",
+  syncConflictsSubmit: "Record the resolution",
+  syncConflictsNoticeResolved: "The resolution is recorded",
+  syncConflictsActionFailed: "The action failed",
+  syncConflictsRegisterTitle: "The resolutions register",
+  syncConflictsRegisterEmpty: "No resolutions recorded yet",
+  syncConflictsLink: "Resolve sync conflicts",
 };
 
 export const dictionaries: Record<Locale, Dictionary> = { ar, en };

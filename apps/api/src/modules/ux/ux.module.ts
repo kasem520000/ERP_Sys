@@ -28,6 +28,8 @@ import { GuidanceController } from "./presentation/guidance.controller";
 import { GuidanceService } from "./application/guidance-service";
 import { LocalePacksController } from "./presentation/locale-packs.controller";
 import { LocalePacksService } from "./application/locale-packs-service";
+import { SyncConflictsController } from "./presentation/sync-conflicts.controller";
+import { SyncConflictsService } from "./application/sync-conflicts-service";
 import { CommunicationModule } from "../communication/communication.module";
 import { AuditModule } from "../audit/audit.module";
 import { NotificationsModule } from "../notifications/notifications.module";
@@ -74,6 +76,13 @@ import { FilesModule } from "../files/files.module";
  * platform.theming.locales flag (CR-36 f, fail-closed at the
  * decorator). The packs are DATA, never dictionary keys (the
  * AR/EN parity boundary — the phase doc §4's own law).
+ *
+ * W-223 (T-15 — D-14) adds THE SYNC CONFLICT RESOLUTION SURFACES
+ * (TB-34/OA-02): the conflict list over the EXISTING records (the
+ * inbox_commands REJECTED rows) + the 0227 resolutions register +
+ * the resolution act (KEEP_SERVER | KEEP_CLIENT | MANUAL_MERGE)
+ * with its audit event — the sync-admin family's own key
+ * (sync.settings.manage), NO new permission (the zero-drift law).
  */
 @Module({
   imports: [PartnersModule, PayrollModule, AuditModule, NotificationsModule, FilesModule, CommunicationModule],
@@ -87,6 +96,7 @@ import { FilesModule } from "../files/files.module";
     RealtimeController,
     GuidanceController,
     LocalePacksController,
+    SyncConflictsController,
   ],
   providers: [
     UiPreferencesService,
@@ -98,6 +108,7 @@ import { FilesModule } from "../files/files.module";
     RealtimeGateway,
     GuidanceService,
     LocalePacksService,
+    SyncConflictsService,
     {
       provide: BULK_JOB_ENQUEUER_TOKEN,
       useFactory: (jobs: JobsService): BulkJobEnqueuer => {

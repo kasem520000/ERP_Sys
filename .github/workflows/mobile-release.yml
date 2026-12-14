@@ -246,6 +246,114 @@ jobs:
           # their absence means the pipeline itself broke.
           if-no-files-found: error
 
+  # PHASE-062 (W-223 — T-15, UX-11; D-14): THE iOS RELEASE LEG — the
+  # TestFlight-ready pipeline over the same workspace gates. THE
+  # HONEST HEADLESS CLASS (the W-200 precedent, disclosed verbatim):
+  # the gates prove the config, the build definition, and the parity
+  # tests; the TestFlight UPLOAD itself rides the owner's on-site
+  # checklist (an Apple developer account + a signed upload cannot
+  # happen from this environment) — every seam WARNS AND CONTINUES
+  # when the Apple secrets are unset, never a silent skip. macOS
+  # runners are required for local iOS builds; the leg runs on real
+  # runners only (the k6 precedent).
+  ios-release:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.12
+          cache: pnpm
+
+      - name: Release version from the tag (CalVer v1.YY.MM.patch)
+        run: echo "RELEASE_VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
+
+      # The same frozen workspace install + the same gates the android
+      # leg runs (the parity suite is platform-independent TS).
+      - name: Workspace install (frozen)
+        run: pnpm install --frozen-lockfile
+
+      - name: The platform-independent gates (typecheck + lint + the parity suite + the shell/tokens/i18n CLIs)
+        run: |
+          pnpm --filter @erp/mobile typecheck
+          pnpm --filter @erp/mobile lint
+          pnpm --filter @erp/mobile test
+          pnpm check:mobile-shell
+          pnpm check:mobile-tokens
+          pnpm check:mobile-i18n
+
+      # The native toolchain install (DR-P22-01: the glue dir owns expo).
+      - name: Native toolchain install (apps/mobile/native — standalone, never the workspace)
+        working-directory: apps/mobile/native
+        run: pnpm install --no-frozen-lockfile
+
+      # The Apple ASC API key provisioning — the S-15 family, warn-and-continue
+      # (the android signtool precedent): an unsigned build is fine for the
+      # pipeline's own proof, the TestFlight submit leg needs the real key.
+      - name: Provision the ASC API key (from the Apple secrets, warn-and-continue)
+        working-directory: apps/mobile
+        env:
+          ASC_API_KEY_BASE64: ${{ secrets.ASC_API_KEY_BASE64 }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          if [ -n "$ASC_API_KEY_BASE64" ] && [ -n "$ASC_KEY_ID" ] && [ -n "$ASC_ISSUER_ID" ]; then
+            mkdir -p native/secrets
+            printf '%s' "$ASC_API_KEY_BASE64" | base64 --decode > native/secrets/AuthKey.p8
+            printf 'ascKeyId: %s\nascKeyIssuerId: %s\n' "$ASC_KEY_ID" "$ASC_ISSUER_ID" > native/secrets/asc-meta.env
+            echo "ASC API key provisioned (native/secrets/AuthKey.p8 from the Apple secrets)"
+          else
+            echo "::warning::ASC API key skipped (ASC_* not configured) — the TestFlight submit leg runs for real once the S-15 Apple secrets are provisioned; the build leg still proves the pipeline (SECRETS_MANAGEMENT)"
+          fi
+
+      # The iOS build — the production profile (the same profile the
+      # android leg builds: eas.json's production.ios). EXPO_TOKEN
+      # authenticates remote EAS credentials; warn-and-continue when
+      # unset (the android leg's own precedent).
+      - name: EAS build (ios, profile production — local build on the runner)
+        working-directory: apps/mobile
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          if [ -z "$EXPO_TOKEN" ]; then
+            echo "::warning::EAS ios build skipped (no EXPO_TOKEN) — the pipeline runs for real once the S-15 secrets are provisioned; the android signtool precedent"
+            exit 0
+          fi
+          npx eas-cli build --platform ios --profile production --local --non-interactive
+
+      # THE TESTFLIGHT SUBMIT LEG — the pipeline definition (eas.json's
+      # testflight profile); the signed upload runs only when the Apple
+      # secrets are present (the owner's on-site checklist carries the
+      # account + the first submission decision — the D-14 honest class).
+      - name: EAS submit (TestFlight track — the testflight profile, warn-and-continue)
+        working-directory: apps/mobile
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          if [ ! -f native/secrets/AuthKey.p8 ]; then
+            echo "::warning::TestFlight submit skipped (no ASC API key) — the track is defined (eas.json submit.testflight) and runs once the S-15 Apple secrets are provisioned; the owner's on-site checklist carries the first submission (UX-11: the public App Store launch remains an owner decision)"
+            exit 0
+          fi
+          npx eas-cli submit --platform ios --profile testflight --latest --non-interactive
+
+      - name: Collect release artifacts (the .ipa from the Xcode outputs)
+        run: |
+          mkdir -p mobile-release-artifacts
+          cp apps/mobile/native/ios/build/Build/Products/Release-iphoneos/*.ipa mobile-release-artifacts/ 2>/dev/null || true
+          ls -la mobile-release-artifacts/
+
+      - name: Upload release artifacts (ipa)
+        uses: actions/upload-artifact@v4
+        with:
+          name: erp-mobile-ios-${{ env.RELEASE_VERSION }}
+          path: mobile-release-artifacts/*
+          if-no-files-found: warn
+
   # HONEST PLACEHOLDER (the PHASE-021 Windows-CI precedent): the on-device
   # legs — chaos C-06 (kill during sync), C-07 (airplane-mode toggling),
   # C-13 (Doze/background-fetch) + D-02 on-device SQLCipher cipher inspection

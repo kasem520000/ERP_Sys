@@ -94,16 +94,20 @@ describe("mobile-release.yml — the Android release pipeline (PHASE-022 T-P22-4
     ]);
   });
 
-  it("builds the production EAS profile (the eas.json profile, non-interactive local build)", () => {
+  it("builds the production EAS profile (the eas.json profile, non-interactive local build — both platforms)", () => {
     // The EAS invocation runs from the project root (apps/mobile — eas.json,
-    // app.config.ts, metro.config.js) against the native/ glue dir.
+    // app.config.ts, metro.config.js) against the native/ glue dir. The
+    // android leg and the W-223 ios leg each carry their own platform flag.
     const easSteps = steps.match(/eas-cli build[^\n]*/g) ?? [];
-    expect(easSteps.length).toBeGreaterThanOrEqual(1);
+    expect(easSteps.length).toBeGreaterThanOrEqual(2);
+    const platforms = new Set<string>();
     for (const step of easSteps) {
-      expect(step).toContain("--platform android");
+      const platform = step.match(/--platform (\w+)/)?.[1] ?? "";
+      platforms.add(platform);
       expect(step).toContain("--profile production");
       expect(step).toContain("--non-interactive");
     }
+    expect(platforms).toEqual(new Set(["android", "ios"]));
   });
 
   it("wires the S-15 signing + FCM + EAS seams from secrets, warn-and-continue (the signtool precedent)", () => {
@@ -158,11 +162,11 @@ describe("mobile-release.yml — the Android release pipeline (PHASE-022 T-P22-4
     expect(keyLooking).toEqual([]);
   });
 
-  it("eas.json carries the real build profiles (preview + production)", () => {
+  it("eas.json carries the real build profiles (preview + production + the W-223 TestFlight submit track)", () => {
     const eas = JSON.parse(readFileSync(join(here, "../eas.json"), "utf8")) as {
       cli?: { version?: string };
       build?: Record<string, Record<string, unknown>>;
-      submit?: Record<string, unknown>;
+      submit?: Record<string, Record<string, unknown>>;
     };
     expect(eas.cli?.version).toMatch(/^>=\s*\d/);
     const preview = eas.build?.preview;
@@ -172,9 +176,17 @@ describe("mobile-release.yml — the Android release pipeline (PHASE-022 T-P22-4
     const production = eas.build?.production;
     expect(production?.autoIncrement).toBe(true);
     expect((production?.android as { buildType?: string } | undefined)?.buildType).toBe("app-bundle");
+    // PHASE-062 (W-223 — UX-11): the TestFlight-ready iOS build rides the
+    // SAME production profile (the ios key carries the D-14 disclosure).
+    expect(production?.ios).toBeDefined();
     const env = (production?.env ?? {}) as Record<string, string>;
     expect(env["EXPO_NO_TELEMETRY"]).toBe("1");
     expect(eas.submit?.production).toBeDefined();
+    // THE TESTFLIGHT TRACK (the pipeline definition; the signed upload
+    // rides the owner's on-site checklist — the honest headless class).
+    const testflight = eas.submit?.testflight;
+    expect(testflight?.ios).toBeDefined();
+    expect((testflight?.ios as { ascApiKeyPath?: string }).ascApiKeyPath).toContain(".p8");
   });
 
   it("native/package.json declares the expo toolchain at the DR-P22-01 pins", () => {
@@ -208,9 +220,12 @@ describe("mobile-release.yml — the Android release pipeline (PHASE-022 T-P22-4
     expect(nativePkg.packageManager).toBe("pnpm@9.15.9");
   });
 
-  it("app.config.ts carries the android platform + the com.erp.field package id", () => {
-    expect(appConfig.platforms).toEqual(["android"]);
+  it("app.config.ts carries BOTH platforms (the W-223 iOS target joins android) + the com.erp.field ids", () => {
+    expect(appConfig.platforms).toEqual(["android", "ios"]);
     expect(appConfig.android?.package).toBe("com.erp.field");
+    // PHASE-062 (W-223 — UX-11): the iOS bundle id mirrors the android
+    // applicationId (the reverse-DNS house shape).
+    expect(appConfig.ios?.bundleIdentifier).toBe("com.erp.field");
     expect(appConfig.slug).toBe("erp-field");
     expect(appConfig.name).toBe("ERP Field");
     expect(typeof appConfig.version).toBe("string");

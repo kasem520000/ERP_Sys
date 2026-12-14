@@ -158,6 +158,12 @@ var PULL_VUS = (STAGE_VUS * 0.6) | 0;
 var PUSH_VUS = (STAGE_VUS * 0.35) | 0;
 var REVOKED_VUS = Math.max(1, STAGE_VUS - PULL_VUS - PUSH_VUS);
 var REVOKED_RATE = Math.max(1, (STAGE_VUS * 0.05) | 0);
+// PHASE-062 (W-223 — OA-02): the conflict console slice's arrival rate
+// (per minute) + the optional admin session token (the console's
+// sync.settings.manage key — without it the slice degrades to the
+// anonymous auth-floor asserts).
+var CONFLICT_RATE = __ENV.CONFLICT_RATE === undefined ? 10 : parseInt(__ENV.CONFLICT_RATE, 10);
+var CONFLICT_ADMIN_TOKEN = __ENV.CONFLICT_ADMIN_TOKEN === undefined ? "" : __ENV.CONFLICT_ADMIN_TOKEN;
 
 // -- metrics -------------------------------------------------------------------
 
@@ -165,6 +171,9 @@ var REVOKED_RATE = Math.max(1, (STAGE_VUS * 0.05) | 0);
 var syncRoundtrip = new Trend("sync_roundtrip", false);
 // R-06 cheap-rejection assert: 1 when the revoked pull was rejected as expected.
 var revokedRejections = new Rate("revoked_rejections");
+// PHASE-062 (W-223 — OA-02): the conflict console slice's read success
+// rate (2xx with the admin token; the asserted 401 without it).
+var conflictReads = new Rate("conflict_reads");
 
 // -- options -------------------------------------------------------------------
 
@@ -195,6 +204,21 @@ export var options = {
       preAllocatedVUs: 5,
       maxVUs: REVOKED_VUS,
     },
+    conflict_slice: {
+      // (d) PHASE-062 (W-223 — T-15; OA-02): the sync-conflict console
+      // slice — the conflict list + the resolutions register reads (the
+      // ux plane's newest surfaces) at a light arrival rate; without the
+      // CONFLICT_ADMIN_TOKEN it degrades to the anonymous auth-floor
+      // asserts (the 401 — the console never serves without the
+      // sync.settings.manage key).
+      executor: "constant-arrival-rate",
+      exec: "conflictSlice",
+      rate: CONFLICT_RATE,
+      timeUnit: "1m",
+      duration: DURATION,
+      preAllocatedVUs: 2,
+      maxVUs: 5,
+    },
   },
   thresholds: {
     // http_req_failed counts every non-2xx EXCEPT the ones tagged
@@ -203,6 +227,7 @@ export var options = {
     http_req_failed: ["rate<0.05"],
     sync_roundtrip: ["p(95)<3000"],
     revoked_rejections: ["rate>0.99"],
+    conflict_reads: ["rate>0.99"],
   },
 };
 
@@ -528,4 +553,43 @@ export function revokedSlice(data) {
     console.log("k6 sync-fleet: revoked device " + device.deviceId + " was NOT rejected (status " + res.status + ") — R-06 violation");
   }
   revokedRejections.add(rejected);
+}
+
+// PHASE-062 (W-223 — T-15; OA-02): the sync-conflict console slice — the
+// conflict list + the resolutions register reads over the ux plane's
+// newest surfaces (the inbox_commands REJECTED rows with the resolution
+// state; the register's newest-first scan on the P9 index). With the
+// CONFLICT_ADMIN_TOKEN: assert 2xx on both reads (the admin's own key).
+// Without it: the anonymous auth floor — the uniform 401 (the console
+// never serves without the key; tagged expected:"true").
+export function conflictSlice(data) {
+  if (CONFLICT_ADMIN_TOKEN === "") {
+    var anon = http.get(BASE_URL + "/api/v1/ux/sync-conflicts", { tags: { expected: "true" } });
+    check(anon, {
+      "anonymous conflict read refused 401": function (r) {
+        return r.status === 401;
+      },
+    });
+    conflictReads.add(anon.status === 401);
+    return;
+  }
+  var params = {
+    headers: { Authorization: "Bearer " + CONFLICT_ADMIN_TOKEN },
+    tags: { expected: "true" },
+  };
+  var list = http.get(BASE_URL + "/api/v1/ux/sync-conflicts", params);
+  var register = http.get(BASE_URL + "/api/v1/ux/sync-conflicts/resolutions", params);
+  var ok = check(list, {
+    "conflict list 200": function (r) {
+      return r.status === 200;
+    },
+  }) && check(register, {
+    "resolutions register 200": function (r) {
+      return r.status === 200;
+    },
+  });
+  if (!ok) {
+    console.log("k6 sync-fleet: conflict console read failed (list " + list.status + ", register " + register.status + ")");
+  }
+  conflictReads.add(ok);
 }

@@ -14,10 +14,13 @@
       }
     },
     "production": {
-      "//": "Play Store AAB; autoIncrement bumps versionCode per build (the runbook records the mapping). env notes: no secrets ever live here — the Android keystore + FCM credentials are CI-injected (SECRETS_MANAGEMENT S-15 family: mobile-release.yml materializes native/credentials.json + google-services.json from GitHub secrets, warn-and-continue when unset); EXPO_NO_TELEMETRY keeps builds hermetic",
+      "//": "Play Store AAB + PHASE-062 (W-223 — T-15, UX-11) the TestFlight-ready iOS build (the same profile builds both stores' artifacts); autoIncrement bumps versionCode/versionBuild per build (the runbook records the mapping). env notes: no secrets ever live here — the Android keystore + FCM credentials + the Apple ASC API key are CI-injected (SECRETS_MANAGEMENT S-15 family: mobile-release.yml materializes native/credentials.json + google-services.json from GitHub secrets, warn-and-continue when unset); EXPO_NO_TELEMETRY keeps builds hermetic",
       "autoIncrement": true,
       "android": {
         "buildType": "app-bundle"
+      },
+      "ios": {
+        "//": "the TestFlight-ready iOS artifact — EAS builds the release .ipa from the same profile (the bundle id com.erp.field; the D-14 honest headless class: the pipeline definition is proven here, the signed upload rides the owner's on-site checklist)"
       },
       "env": {
         "EXPO_NO_TELEMETRY": "1"
@@ -27,6 +30,14 @@
   "submit": {
     "production": {
       "//": "Play Store production track — documented placeholder: submitting needs a real service-account key (S-15 family) plus the staged-rollout decision (10/50/100 at ≥99.5%/≥200 then ≥99.7%/≥500; halt <98.5% → publish minVersion=last-known-good). T-P22-4-a ships the build pipeline + the rollout config/manifest artifacts; the submit leg runs from a runner with the S-15 secrets — never silently skipped"
+    },
+    "testflight": {
+      "//": "PHASE-062 (W-223 — T-15, UX-11; D-14): the TestFlight distribution track — THE PIPELINE DEFINITION (the honest headless class: the gates prove the config, the build definition, and the parity tests; the UPLOAD itself rides the owner's on-site checklist — an Apple developer account + a signed upload cannot happen from this environment; the acceptance bar is the TestFlight-READY pipeline, never a fabricated submission claim). The ASC API key + Apple secrets are CI-injected (the S-15 family: mobile-release.yml's ios-release job carries them, warn-and-continue when unset)",
+      "ios": {
+        "ascApiKeyPath": "./native/secrets/AuthKey.p8",
+        "ascKeyId": "CI_INJECTED_ASC_KEY_ID",
+        "ascKeyIssuerId": "CI_INJECTED_ASC_ISSUER_ID"
+      }
     }
   }
 }

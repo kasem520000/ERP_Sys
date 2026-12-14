@@ -54,6 +54,17 @@ export default async function PlatformSyncHealthPage({
           {d.syncHealthSubtitle}
         </p>
         <SyncHealthPanels locale={localeValue} report={health.data} />
+        {/* PHASE-062 (W-223 — T-15; TB-34): the door to the conflict
+            resolution console (the direct-route law: NAV_ITEMS gains no
+            row this phase — the surface rides the sync-health door). */}
+        <p className="text-xs text-gray-500">
+          <a
+            href={`/${localeValue}/platform/sync-conflicts`}
+            className="underline-offset-2 hover:text-gray-700 hover:underline"
+          >
+            {d.syncConflictsLink}
+          </a>
+        </p>
       </div>
     );
   }
