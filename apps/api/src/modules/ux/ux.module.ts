@@ -26,6 +26,8 @@ import { RealtimeController } from "./presentation/realtime.controller";
 import { RealtimeGateway } from "./presentation/realtime.gateway";
 import { GuidanceController } from "./presentation/guidance.controller";
 import { GuidanceService } from "./application/guidance-service";
+import { LocalePacksController } from "./presentation/locale-packs.controller";
+import { LocalePacksService } from "./application/locale-packs-service";
 import { CommunicationModule } from "../communication/communication.module";
 import { AuditModule } from "../audit/audit.module";
 import { NotificationsModule } from "../notifications/notifications.module";
@@ -63,6 +65,15 @@ import { FilesModule } from "../files/files.module";
  * cross-module-service precedent shape. The print studio (W-218)
  * composes the PAYROLL module's PayoutService.payslips READ seam the
  * same way (FD-23 — the audit's missing payslip template).
+ *
+ * W-222 (T-14 — D-13) adds THE LOCALE PACKS PLANE (H-23): the
+ * pluggable additional-locale data register — the reads ride the
+ * SESSION plane (the register + the render probe + the substrate
+ * examples), the install/update/uninstall family gates on the
+ * 0228-seeded platform.locales.manage key + the plan-gated
+ * platform.theming.locales flag (CR-36 f, fail-closed at the
+ * decorator). The packs are DATA, never dictionary keys (the
+ * AR/EN parity boundary — the phase doc §4's own law).
  */
 @Module({
   imports: [PartnersModule, PayrollModule, AuditModule, NotificationsModule, FilesModule, CommunicationModule],
@@ -75,6 +86,7 @@ import { FilesModule } from "../files/files.module";
     PrintStudioController,
     RealtimeController,
     GuidanceController,
+    LocalePacksController,
   ],
   providers: [
     UiPreferencesService,
@@ -85,6 +97,7 @@ import { FilesModule } from "../files/files.module";
     PrintStudioService,
     RealtimeGateway,
     GuidanceService,
+    LocalePacksService,
     {
       provide: BULK_JOB_ENQUEUER_TOKEN,
       useFactory: (jobs: JobsService): BulkJobEnqueuer => {

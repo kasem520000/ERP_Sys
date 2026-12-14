@@ -6198,6 +6198,32 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/ux/bulk-operations/:id/cancel",
     permission: "ux.bulk-operations.execute",
   },
+  // PHASE-062 (W-222 — T-14, D-13): THE LOCALE PACKS PLANE'S WRITE
+  // FAMILY (H-23 — the pluggable additional-locale data register):
+  // the install-from-data upsert, the enable/disable metadata
+  // update, and the uninstall (a DELETE of installable data, never
+  // history) — all gated on the 0228-seeded platform.locales.manage
+  // key (matrix §3.38) + the plan-gated platform.theming.locales
+  // flag (CR-36 f, fail-closed at the decorator; BUSINESS+ENTERPRISE
+  // only — the F1 law). The reads (the register, the render probe,
+  // and the substrate examples catalog) ride SESSION_ROUTES below
+  // (every tenant member reads them — the branding read's own
+  // precedent). ROUTE_PERMISSIONS 1,719 → 1,722.
+  {
+    method: "POST",
+    path: "/api/v1/ux/locale-packs",
+    permission: "platform.locales.manage",
+  },
+  {
+    method: "PUT",
+    path: "/api/v1/ux/locale-packs/:id",
+    permission: "platform.locales.manage",
+  },
+  {
+    method: "DELETE",
+    path: "/api/v1/ux/locale-packs/:id",
+    permission: "platform.locales.manage",
+  },
   {
     method: "POST",
     path: "/api/v1/pos/hardware/profiles/:id/test-result",
@@ -9765,6 +9791,18 @@ export const SESSION_ROUTES: readonly { method: string; path: string }[] = [
   { method: "POST", path: "/api/v1/ux/onboarding/checklist/:act" },
   { method: "GET", path: "/api/v1/ux/changelog" },
   { method: "POST", path: "/api/v1/ux/problem-reports" },
+  // PHASE-062 (W-222 — T-14, D-13): THE LOCALE PACKS PLANE'S READS —
+  // every tenant member reads the installed register (the settings
+  // surface), the render probe (the tenant's ENABLED packs in one
+  // scan — the web render ladder's server seam), and the substrate
+  // examples catalog (the Urdu rtl + French ltr installable payloads
+  // — data only, never a tenant row). The WRITE family (install/
+  // update/uninstall) rides ROUTE_PERMISSIONS above on the
+  // platform.locales.manage key + the platform.theming.locales
+  // flag. SESSION_ROUTES 69 → 72.
+  { method: "GET", path: "/api/v1/ux/locale-packs" },
+  { method: "GET", path: "/api/v1/ux/locale-packs/enabled" },
+  { method: "GET", path: "/api/v1/ux/locale-packs/examples" },
   // PHASE-004: BR-039 derived-only UI payload — every tenant member reads it.
   { method: "GET", path: "/api/v1/tenancy/entitlements" },
   // PHASE-015: BR-039 derived-only effective config (L6 overlay + L9
