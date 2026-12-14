@@ -1,6 +1,6 @@
 # Feature Catalog
 
-> **Status:** STABLE · **Owner:** Product & Platform Architecture · **Updated:** 2026-12-08 (PHASE-057 W-128 — `reporting.scheduled_reports` closed-with-code at its owning phase: the 0179 `analytics.self_service` plan grants + the W-120 cron delivery engine are the consumer the enterprise grant awaited — DR-035-01's own closure note executed. Earlier: 2026-11-10 PHASE-035 truth restoration — DR-035-01/02/03 · PHASE-036 `platform.custom_fields` · PHASE-038 +5 purchasing sourcing features · PHASE-039 +4 returns & collections features) · 2026-11-12 (PHASE-042 +6 manufacturing-execution features, §27) · 2026-11-12 (PHASE-044 +8 WMS & inventory-intelligence features, §4) · 2026-11-13 (PHASE-043 +3 planning features, §27)
+> **Status:** STABLE · **Owner:** Product & Platform Architecture · **Updated:** 2026-12-14 (PHASE-062 W-225 — the PHASE-062 pack: the FOUR flags `ux.excellence_suite` · `ux.print_studio` · `platform.theming.branding` · `platform.theming.locales` — the 0228 §2 closed-catalog registration documented at its owning docs wave; all four business + enterprise, STARTER the declared neutral zero (the F1 law); the accessibility floor disclosed — dark mode, the core personalization planes, ⌘K, the realtime channel, the PWA shell, the guidance layer, saved views, and the column chooser ride NO flag, every plan, TB-13's own letter) · 2026-12-08 (PHASE-057 W-128 — `reporting.scheduled_reports` closed-with-code at its owning phase: the 0179 `analytics.self_service` plan grants + the W-120 cron delivery engine are the consumer the enterprise grant awaited — DR-035-01's own closure note executed. Earlier: 2026-11-10 PHASE-035 truth restoration — DR-035-01/02/03 · PHASE-036 `platform.custom_fields` · PHASE-038 +5 purchasing sourcing features · PHASE-039 +4 returns & collections features) · 2026-11-12 (PHASE-042 +6 manufacturing-execution features, §27) · 2026-11-12 (PHASE-044 +8 WMS & inventory-intelligence features, §4) · 2026-11-13 (PHASE-043 +3 planning features, §27)
 
 The canonical, exhaustive registry of product features. Every feature has exactly one
 **feature key** (`module.feature_name`). This file is the single source of truth referenced by:
@@ -902,3 +902,31 @@ partners directory — the loyalty accounts hang off partners).
 | key | Feature | Phase | Entitlement gate |
 |-----|---------|-------|------------------|
 | `pos.retail_suite` | The POS & Retail depth family — the loyalty programs with the tier ladder and the expiry sweeps (the `/pos/loyalty` console), the gift cards with the liability register (the `/pos/gift-cards` console), the hardware profiles + the e-receipt defaults + the api-token admin + the scale rules (the `/pos/hardware` panel's tabs), the e-receipt dispatch, the external POS API (the token-credentialed order push), and the offline redemption ceiling (the settings row) | 061 | business + enterprise |
+
+### PHASE-062 pack (W-209 — UX Excellence & Document Design; migration 0228 §2)
+
+The FOUR flags — seeded at migration 0228 §2 (the data-only grants block, the 0215 pattern
+verbatim) with **starter at the declared neutral zero and NO industry-template manifest
+enablements** (the standing pattern: the template-composable letter recorded). The `ux`
+module segment is this pack's own module addition (the 056 `billing`/`integrations`
+precedent — a horizontal capability plane); the `platform.theming.*` pair stays in the
+platform module. The closed catalog's dependency edges (`feature-catalog.ts`, the
+same-increment law — the registration rode W-209's foundation increment with the seed):
+`ux.excellence_suite` → [partners.directory] (the record-collaboration planes — comments,
+timeline, attachments — hang off the partner-facing entities' registers) ·
+`ux.print_studio` → [partners.directory] (the document-design family renders the trade
+documents' own registers) · `platform.theming.branding` → [] (the white-label studio
+rides the tenant's own files/settings planes — no feature adjacency; the PHASE-065
+partner program's substrate) · `platform.theming.locales` → [] (the packs are
+installable data — no feature adjacency). **THE ACCESSIBILITY FLOOR (the plan's own
+reading, disclosed — TB-13's own letter):** dark mode, the core personalization planes,
+⌘K, the realtime channel, the PWA shell, the guidance layer, saved views, and the
+column chooser ride NO flag — available on EVERY plan, core UX never a permission
+wall.
+
+| key | Feature | Phase | Entitlement gate |
+|-----|---------|-------|------------------|
+| `ux.excellence_suite` | The interaction-depth family — the bulk operations with the server-side per-row permission re-check + the live progress + the reversal-only undo (L1-21), the autosave drafts (local-first, then the server register — never posted), the quick row actions + copy-as-template/duplicate-with-edits, the tabbed entity cards + the related-records graph + the KPI chips, the audit-events timeline read, the record comments + @mentions, and the unified attachments panel (the ECM-style folders + the version chains — the R-08 central-DMS home) | 062 | business + enterprise |
+| `ux.print_studio` | The document-design family — the print-template designer (the per-doc-type layouts over the delivered reporting table; THE PAYSLIP template the audit named, FD-23), the watermarks + DRAFT stamps, the batch print, the reprint-with-reason register, the PDF export, and the barcode label designer riding the W-202 ESC/POS label builders (`/settings/printing`) | 062 | business + enterprise |
+| `platform.theming.branding` | The white-label studio — the tenant's own logo, the brand colors constrained to token slots with the automatic accessible fallback (WCAG AA in both modes), and the login-screen configuration; applied at the branded login link, the app-chrome accent, and the print templates (`/settings/branding`; the PHASE-065 partner program's substrate) | 062 | business + enterprise |
+| `platform.theming.locales` | The locale-pack plane — the installable additional-locale data (BCP-47 codes, ltr/rtl, the pack → en → key fallback ladder; AR/EN stay canonical — the parity boundary documented in the catalogs' headers) with the Urdu (rtl) + French (ltr) substrate examples (`/settings/locales` — the settings hub's direct-route door) | 062 | business + enterprise |

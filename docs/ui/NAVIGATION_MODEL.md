@@ -1,6 +1,6 @@
 # Navigation Model
 
-> **Status:** STABLE · **Owner:** Design System Architecture · **Updated:** 2026-12-14 (PHASE-061 W-205 — §1.19 the pos registry additions, NAV_ITEMS 188→191 · NAV_GROUPS 16→17) · 2026-11-11 (PHASE-035 / PHASE-036 / PHASE-038 / PHASE-039) · 2026-11-12 (PHASE-042 — the manufacturing execution group, §1.8) · 2026-11-13 (PHASE-043 — the planning surfaces, §1.10) · 2026-12-09 (PHASE-058 W-148 — the governance group + the settings federation trio, §1.17) · 2026-12-12 (PHASE-060 W-189 — the CRM + pricing groups + the nine sales-depth rows + the customer portal's own shell, §1.18)
+> **Status:** STABLE · **Owner:** Design System Architecture · **Updated:** 2026-12-14 (PHASE-062 W-225 — §1.20 the ux registry additions, NAV_ITEMS 191→195 · NAV_GROUPS 17 unchanged) · 2026-12-14 (PHASE-061 W-205 — §1.19 the pos registry additions, NAV_ITEMS 188→191 · NAV_GROUPS 16→17) · 2026-11-11 (PHASE-035 / PHASE-036 / PHASE-038 / PHASE-039) · 2026-11-12 (PHASE-042 — the manufacturing execution group, §1.8) · 2026-11-13 (PHASE-043 — the planning surfaces, §1.10) · 2026-12-09 (PHASE-058 W-148 — the governance group + the settings federation trio, §1.17) · 2026-12-12 (PHASE-060 W-189 — the CRM + pricing groups + the nine sales-depth rows + the customer portal's own shell, §1.18)
 
 How users move through the platform: the information architecture, the entitlement-driven
 navigation registry, the command menu as universal navigation, back/deep-link behavior,
@@ -16,7 +16,7 @@ Arabic is canonical; English is full parity.
 
 | # | Group (AR / EN) | Icon | Contains (examples) | Typical module |
 |---|------------------|------|---------------------|----------------|
-| 1 | الرئيسية / Home | home | Dashboard, approvals queue (if approver), reconciliation center | reporting, accounting |
+| 1 | الرئيسية / Home | home | Dashboard, approvals queue (if approver), reconciliation center, the help center (مركز المساعدة), what's new (ما الجديد — the PHASE-062 guidance pair, §1.20) | reporting, accounting |
 | 2 | المبيعات / Sales | receipt | Quotations, sales orders, deliveries, invoices, credit notes, receipts, AR aging, statements, installment plans (خطة الأقساط) | sales |
 | 3 | إدارة العملاء / CRM | user-plus | Opportunity pipeline (لوحة فرص البيع), campaigns (الحملات التسويقية) | crm |
 | 4 | نقاط البيع / POS & Retail | store | Loyalty programs, gift cards, the hardware settings panel (profiles + test actions + e-receipt defaults + API tokens + scale rules); the cashier counter/floor/reconciliation/terminals screens ride the retail template's L9 groups — never core rows (audit §21) | pos |
@@ -30,7 +30,7 @@ Arabic is canonical; English is full parity.
 | 12 | التحليلات وذكاء الأعمال / BI & Analytics | pie-chart | Report builder (منشئ التقارير), dashboards & KPI tiles (لوحات المعلومات), comparison surface (سطح المقارنة), schedules & delivery (الجدولة والتسليم), report alerts (تنبيهات التقارير) | analytics |
 | 13 | الحوكمة والامتثال / Governance & compliance | gavel | Internal audit (التدقيق الداخلي), risk register (سجل المخاطر), fraud engine (محرك الاحتيال), separation of duties (مصفوفة تضارب الصلاحيات), e-signatures (التوقيعات الإلكترونية), signing authority (مصفوفة صلاحيات التوقيع), board resolutions (قرارات مجلس الإدارة), contract obligations (التزامات العقود), data subject requests (طلبات أصحاب البيانات), consent register (سجل الموافقات), retention policies (سياسات الاحتفاظ) | governance |
 | 14 | الجهات / Partners | users | Customers, suppliers, credit terms, statements, balances, the credit-scoring console (وحدة تسجيل المخاطر الائتمانية) | partners |
-| 15 | الإعدادات / Settings | settings | Branches/warehouses, users & roles, tax codes, numbering, branding, subscription, industry template, API keys (مفاتيح الـ API), webhooks (الويب هوكس), store channels (قنوات المتاجر), carriers (شركات الشحن), SSO (الدخول الموحد SAML/OIDC), SCIM tokens (رموز SCIM), LDAP bridge (جسر LDAP) | tenancy, identity, tax, api, integrations |
+| 15 | الإعدادات / Settings | settings | Branches/warehouses, users & roles, tax codes, numbering, the branding studio (الهوية البصرية), subscription, industry template, API keys (مفاتيح الـ API), webhooks (الويب هوكس), store channels (قنوات المتاجر), carriers (شركات الشحن), SSO (الدخول الموحد SAML/OIDC), SCIM tokens (رموز SCIM), LDAP bridge (جسر LDAP), the print studio (استوديو الطباعة) | tenancy, identity, tax, api, integrations |
 | 16 | الموظفون والرواتب / HR & Payroll | users-round | Employees, salary structures, payroll runs, loans, attendance & exceptions (الحضور والغياب), leaves (الإجازات), shifts & roster (الورديات), self-service (الخدمة الذاتية) | payroll, hr |
 | 17 | التسعير / Pricing | scale | Price agreements (اتفاقيات الأسعار), sales channels (قنوات البيع), formula rules (قواعد الصيغ) | sales, pricing |
 
@@ -64,7 +64,13 @@ PHASE-061 (W-203, 2026-12-13) inserted the نقاط البيع / POS & Retail gr
 position 4 — after CRM, because the POS consoles read what partners/items define
 and feed what the checkout consumes (the same producer → consumer adjacency;
 the cashier screens stay on the retail template's L9 groups — audit §21's
-untouched list); the groups below it renumber accordingly (§1.19).
+untouched list); the groups below it renumber accordingly (§1.19). PHASE-062
+(W-211/W-218/W-221, 2026-12-13/14) adds NO new group — the settings group gains
+the branding studio + the print studio and the home group gains the guidance pair
+(the help center + what's new): NAV_ITEMS 191 → 195, NAV_GROUPS 17 UNCHANGED
+(§1.20; the master plan's own §0b reading named the settings pair 191 → 193 — the
+W-221 guidance wave then registered the home pair as the delivered shape,
+disclosed there).
 The customer portal at `/{locale}/portal` rides **OUTSIDE this table entirely** — its own
 shell outside the staff AppShell (§1.18), a contact-scoped plane, never a staff session.
 
@@ -191,6 +197,43 @@ The ⌘K OA-04 audit's four arms (the W-188 precedent): P1 the registry shape
 resolved payload — without `pos.retail_suite` the group vanishes entirely,
 without one key its own row vanishes while its sisters stand · P4 the
 cashier family outside.
+
+### 1.20 PHASE-062 registry additions (UX Excellence & Document Design, the web waves W-211/W-218/W-221)
+
+The FOUR rows — the settings pair (the W-211 white-label branding studio + the W-218
+print studio console) + the home guidance pair (the W-221 help center + the in-app
+changelog). Same resolution rule as every item —
+`entitlement(featureKey)` AND `permission(user, branch)`; the settings pair's feature keys
+are the 0228-seeded flags `platform.theming.branding` and `ux.print_studio`
+(template-composable, business + enterprise grant — STARTER the declared neutral zero,
+the F1 law) and the permissions are the 0228-seeded matrix rows (matrix §3.38 —
+`platform.branding.manage` · `ux.print-templates.manage`); the guidance pair carries
+NO key and NO permission — the SESSION-PLANE floor (the 0228 least-privilege letter's
+own reading: the guidance layer is core UX, every tenant, never a permission wall,
+never a feature gate — the accessibility floor, TB-13's own letter). Mirrors
+`packages/contracts/src/navigation.ts` (NAV_ITEMS 191 → 195 · NAV_GROUPS 17 UNCHANGED).
+⌘K + the sidebar + the mobile tabs all consume the same registry rows (OA-04).
+
+| id | Group | Label (AR / EN) | featureKey | permission | archetype |
+|----|-------|-----------------|------------|------------|-----------|
+| `settings.branding` | 15 الإعدادات | الهوية البصرية / Branding studio | `platform.theming.branding` | `platform.branding.manage` | Settings (§8) — route `/settings/branding`, order 137: THE WHITE-LABEL STUDIO (W-211, D-04/TB-03) — the tenant's own logo + the two accent colors (HEX-validated, constrained to TOKEN SLOTS at render with the AUTOMATIC ACCESSIBLE FALLBACK — the accent maps onto the primary token slot ONLY when white-on-accent passes AA, TB-13's own law) + the login-screen configuration (the closed vocabulary: tagline/taglineAr/background/legalLinks); the enable floor (a logo or a color before enabling — the DB CHECK's own letter surfaced friendly); applied at the branded login link (`?tenant=<name>` — the public shell's brand bar, PUBLIC_ROUTES 32 → 33), the app-chrome accent, and the print templates; the `palette` glyph is the family's ONE new registry icon (one-line review entry: non-directional, a color-picker concept, tested AR+EN) |
+| `settings.printing` | 15 الإعدادات | استوديو الطباعة / Print studio | `ux.print_studio` | `ux.print-templates.manage` | Settings (§8) — route `/settings/printing`, order 138: THE PRINT STUDIO CONSOLE (W-218, D-09) — the document-design home as tabs (the W-202 panel precedent): the template designer's five doc types (incl. THE PAYSLIP TEMPLATE the audit named, FD-23) + the watermarks/DRAFT stamps (FD-24) + the batch print (FD-25) + the reprint-with-reason register (FD-26) + the PDF export (FD-27) + the barcode label designer (FD-29 — the W-202 ESC/POS label path consumed); the `printer` glyph rides the W-203 registration; the nav gates discovery — the reads ride the session plane |
+| `home.whats-new` | 1 الرئيسية | ما الجديد / What's new | — (deliberately NONE — the session-plane floor) | — (deliberately NONE — the session-plane floor) | List + Search (§2) — route `/whats-new`, order 50: THE IN-APP CHANGELOG (W-221, TB-22) — the published `changelog_entries` feed; the 0228 least-privilege letter (the guidance layer is core UX, every tenant — never a permission wall, never a feature gate) |
+| `home.help` | 1 الرئيسية | مركز المساعدة / Help center | — (deliberately NONE — the session-plane floor) | — (deliberately NONE — the session-plane floor) | Settings (§8) — route `/help`, order 55: THE HELP CENTER (W-221, TB-17/UX-03) — the text-first kb-styled article surface + the contextual help widget; the same session-plane floor |
+
+**THE DIRECT-ROUTE FAMILY (never NAV_ITEMS rows):** the locales & numerals surface
+at `/settings/locales` rides the settings hub's own door (the W-222 direct-route law,
+the W-221 legal-link precedent); the guidance layer's other surfaces — the onboarding
+checklist, the report-a-problem register door, the product tours, the slow-query
+affordance — ride their owning surfaces and the shell. **THE ⌘K EXPANSION (W-219,
+D-10):** the palette's SIX arms — partners, items, invoices, journal entries,
+documents (the file register), and reports — each arm its family's own view key at
+the route, the results permission-scoped at the seam (a report the caller cannot run
+NEVER surfaces — the entitlement vanishing); the four-arm OA-04 audit re-run: P1 the
+registry shape · P2 the source-set resolution (the six-arm fetch) · P3 the
+entitlement vanishing (a 403 arm degrades silently — the group never renders, the
+sisters stand) · P4 the outside-the-registry arm (the non-navigable owner types
+skip honestly — never a dead link).
 
 ### 1.1 v2.0 registry additions (Blueprint v2.0)
 
@@ -584,7 +627,10 @@ sidebar because they are session / billing / shell flows, not workspace destinat
 ## 3. Command menu — universal navigation (⌘K / Ctrl+K)
 
 - Searches: navigation items (registry), recent documents (typed prefix `INV-`/`JE-`
-  matches numbers), partners, items, and reports (by AR or EN label — both indexes).
+  matches numbers), and the SIX arms (the PHASE-062 W-219 expansion, OA-04-audited):
+  partners, items, invoices, journal entries, documents (the file register), and
+  reports (by AR or EN label — both indexes; a report the caller cannot run never
+  surfaces — the entitlement vanishing at the seam).
 - Fuzzy match; results grouped (تنقل / Navigation, تقارير / Reports, مستندات / Documents,
   جهات التعامل / Partners); arrow keys + Enter; `Escape` closes and restores focus.
 - The command menu is the *only* global search surface — screens never add their own
@@ -690,3 +736,4 @@ hard-coded listeners in screens). POS terminal profiles define their own F-key m
 | **The four payments & commerce surfaces: the payment-links board + the payment-events console under الخزينة; the store-channels + carriers boards under الإعدادات** | PHASE-056 — **LIVE** (delivered 2026-12-07, W-110: `/billing/payment-links` (the link register with the lifecycle ladder + the issue dialog on the DR-002 provider candidates + the cancel confirm + the deliver dialog through the 041 channels + the refund dialog + the payer-URL copy affordance — the 64-hex token never leaves the server), `/billing/payment-webhooks` (the provider-events console — the W-101 ingestion ledger rows VERBATIM, the payload viewer, the filtered refresh, the append-evidence law: no resend/edit/delete), `/integrations/channels` (the connections register with the honest health state + the connect dialog + the token refresh + the health check + the disconnect confirm — the sealed triple never leaves the server), `/integrations/carriers` (the invoice-shipment panel + the quote dialog with the carrier's OWN rate + the label confirm + the track act + the milestones view)); NAV_ITEMS 147 → 151 (orders 115–116 after `treasury.vaults` (110); orders 131–132 after the api-platform pair); the ⌘K palette + the mobile tabs + the FALLBACK_CRUMBS ride the same NAV rows; the AR/EN parity by both counts (+193 keys — 8,436 → 8,629) + the RTL verification (the identifiers mono dir=ltr, never translated)) |
 | **The Sales & CRM Depth family: the CRM group (إدارة العملاء — the opportunity pipeline board + the campaigns console) + the targets/territories/forecast rows under المبيعات + the SIXTEENTH pricing group (التسعير — the price agreements + the channels + the formula-rules consoles) + the credit-scoring console under الجهات + the customer portal at its own shell** | PHASE-060 — **LIVE** (delivered 2026-12-12, W-176…W-188: NAV_GROUPS 14 → 16 + NAV_ITEMS 179 → 188 (the NINE rows: `crm.opportunities` · `crm.campaigns` · `sales.territories` · `sales.targets` · `sales.forecasts` · `pricing.agreements` · `pricing.channels` · `pricing.rules` · `partners.credit`); the scheduling lane + the drop-ship chain + the rebates plane ride their EXISTING surfaces (no new rows); the customer portal rides OUTSIDE the staff registry at `/{locale}/portal` — its own shell, the `sales.customer_portal` flag, never a NAV_ITEMS row; the `crm.depth` flag gates all NINE rows; the ⌘K palette + the sidebar + the mobile tabs consume the same registry rows (OA-04, the W-188 audit's four arms); the AR/EN parity by both counts (9,865 → 10,208) + the RTL verification (the identifiers mono dir=ltr, never translated)) |
 | **The POS & Retail Depth family: the SEVENTEENTH pos group (نقاط البيع — the loyalty console + the gift-card console + the hardware settings panel) + the cashier family outside the registry** | PHASE-061 — **LIVE** (delivered 2026-12-13, W-193…W-203: NAV_GROUPS 16 → 17 + NAV_ITEMS 188 → 191 (the THREE rows: `pos.loyalty` · `pos.gift_cards` · `pos.hardware`); the e-receipt defaults + the api-token admin + the scale prefix rules ride the hardware panel's tabs (no new rows); the CASHIER screens (counter/floor/reconciliation/terminals) stay on the retail template's L9 groups + the shell's documented fallback — audit §21 untouched, never a NAV_ITEMS row (the shell's merge repair: the entitled session's four cashier rows append INTO the registry's group, never a duplicate group id); the `pos.retail_suite` flag gates all THREE rows (the 0215-seeded flag, business + enterprise — STARTER the declared neutral zero; the 0219 retail-template manifest enablement composes the retail template by default); the ⌘K palette + the sidebar + the mobile tabs consume the same registry rows (OA-04, the W-203 audit's four arms); the AR/EN parity by both counts (10,272 → 10,378) + the RTL verification (the identifiers mono dir=ltr, never translated)) |
+| **The UX Excellence & Document Design family: the settings pair (الهوية البصرية — the white-label branding studio + استوديو الطباعة — the print studio console) + the home guidance pair (ما الجديد — the in-app changelog + مركز المساعدة — the help center)** | PHASE-062 — **LIVE** (delivered 2026-12-13/14, W-209…W-224: NAV_ITEMS 191 → 195 · NAV_GROUPS 17 UNCHANGED (the FOUR rows: `settings.branding` (W-211) · `settings.printing` (W-218) · `home.whats-new` + `home.help` (W-221 — the delivered shape of the plan's D-14 reading, disclosed: the guidance pair registered as SESSION-PLANE rows, never a permission wall, never a feature gate — the accessibility floor); the master plan's own §0b reading named the settings pair 191 → 193); the locales & numerals surface at `/settings/locales` rides the settings hub's direct-route door (the W-222 law — NAV_ITEMS gains NO row); the ⌘K palette's SIX arms (W-219: + invoices, journal entries, documents, reports — the four-arm OA-04 audit re-run: the registry shape · the source-set resolution · the entitlement vanishing · the outside-the-registry arm); the settings pair's flags are the 0228-seeded `platform.theming.branding` + `ux.print_studio` (business + enterprise — STARTER the declared neutral zero, the F1 law); the sidebar + the mobile tabs consume the same registry rows; the AR/EN parity by both counts (10,378 → 10,818) + the RTL verification (the identifiers mono dir=ltr, never translated)) |
