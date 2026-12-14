@@ -1,6 +1,7 @@
 # Product Decision Records
 
-> **Status:** STABLE · **Owner:** Product Owner · **Updated:** 2026-11-10
+> **Status:** STABLE · **Owner:** Product Owner · **Updated:** 2026-12-14 (PHASE-062 W-225 —
+> DR-062-01 filed, the iOS deferral closed; DR-P25-05 the slot CLOSED)
 
 Commercial and product-scope decisions: pricing, packaging, payment providers, and
 product commitments that bind roadmap phases. Process and format:
@@ -17,10 +18,11 @@ architecture owner.
 | [DR-003-platform-expansion-v2.md](DR-003-platform-expansion-v2.md) | Platform expansion v2.0 — full financial depth (stages 9–11) + five industry commercial shells | **ACCEPTED** 2026-10-28 | Decided — binds post-GA staging (PHASE-026…034); MVP/GA gates unchanged |
 | [DR-P25-02-support-sla.md](DR-P25-02-support-sla.md) | Support SLA commitments per plan (OQ-008) | **PROPOSED** (post-GA slot) | Post-GA review, once staffing for the first GA cohorts is known (target: before the first Enterprise cohort) |
 | [DR-P25-03-personal-payments.md](DR-P25-03-personal-payments.md) | Personal-account online payments (OQ-007) | **PROPOSED** (post-GA slot) | Demand signal + DR-002 resolution (whichever is later) |
-| [DR-P25-05-ios-client.md](DR-P25-05-ios-client.md) | iOS client decision slot (the ADR-0014 deferral) | **PROPOSED** (post-GA slot) | iOS demand signal in the KSA/UAE target market, or an enterprise procurement requirement |
+| [DR-P25-05-ios-client.md](DR-P25-05-ios-client.md) | iOS client decision slot (the ADR-0014 deferral) | **CLOSED — decided at PHASE-062 (W-223, 2026-12-14: the one-app iOS target delivered TestFlight-ready — [DR-062-01](DR-062-01-ios-deferral-closed.md); the public App Store launch remains the owner's decision)** | The KSA/UAE demand signal + the CR-32 phase doc — the trigger fired by the owner's own roadmap act |
 | [DR-035-01-scheduled-reports.md](DR-035-01-scheduled-reports.md) | Scheduled reports: DEFERRED to PHASE-057 (grant key preserved) | **ACCEPTED** 2026-11-10 | Decided — the PHASE-025-era "delivered" claim retracted; PHASE-057 intake consumes it |
 | [DR-035-02-customer-portal.md](DR-035-02-customer-portal.md) | Customer portal (S-20): PLANNED PHASE-060 | **ACCEPTED** 2026-11-10 | Decided — classification recorded (was unclassified "priority 3 / 023–025"); PHASE-060 intake consumes it |
 | [DR-035-03-platform-payouts.md](DR-035-03-platform-payouts.md) | platform.payouts: DEFERRED to PHASE-059; the SHIPPED-PHASE-023 claim retracted | **ACCEPTED** 2026-11-10 | Decided — substrate/surface split recorded; PHASE-059 intake consumes it |
+| [DR-062-01-ios-deferral-closed.md](DR-062-01-ios-deferral-closed.md) | The iOS client deferral closed: the one-app iOS target delivered TestFlight-ready at PHASE-062 (W-223; closes DR-P25-05) | **ACCEPTED** 2026-12-14 (recorded at the phase's docs wave W-225) | Decided — the TestFlight upload + the public App Store launch ride the owner's on-site checklist (the honest headless class disclosed) |
 | [DR-045-01-hr-simple-approval.md](DR-045-01-hr-simple-approval.md) | HR approvals: the simple one-step model (leave + overtime), PHASE-052 is the upgrade path | **ACCEPTED** 2026-11-16 | Decided — delivered with PHASE-045; PHASE-052's engine consumes the lifecycle tables without data migration |
 | [STATUTORY_VERIFICATION_REGISTER.md](STATUTORY_VERIFICATION_REGISTER.md) | The statutory verification register (every seeded statutory row: citation, status, reviewer/date, blocking effect) — BR-085's companion | **LIVING** (established 2026-11-17, PHASE-046 W-7) | Standing register — updated with every seed edit and every verify act; exactly two open items (the SANED 15,000 ceiling + the EOSB M/51 Art. 84 text) |
 

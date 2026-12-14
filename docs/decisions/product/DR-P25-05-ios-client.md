@@ -1,7 +1,10 @@
 # DR-P25-05 — iOS Client Decision Slot
 
-> **Status:** PROPOSED (post-GA decision slot — PHASE-025 T14; the record ADR-0014 says
-> this decision requires) · **Date:** 2026-11-06 (opened) · **Approver:** Product Owner
+> **Status:** **CLOSED — DECIDED AT PHASE-062 (W-223, 2026-12-14: the one-app iOS
+> target delivered TestFlight-ready; recorded at
+> [DR-062-01](DR-062-01-ios-deferral-closed.md))** — this slot's question is answered;
+> the record stays as the deferral's own context (opened) · **Date:** 2026-11-06 (opened)
+> · closed 2026-12-14 · **Approver:** Product Owner
 > (architecture owner counter-sign — client-platform impact) · **Related:**
 > [ADR-0014](../../architecture/ADR/ADR-0014-android-expo.md) ("iOS later = mostly
 > config + review of RN iOS specifics; not a rewrite (but out of scope until a decision
@@ -43,8 +46,16 @@ DR-P22-01 pattern).
 
 ## Decision
 
-**NOT YET MADE — this record is the owning slot.** The v1.1.0 release notes state the
-current posture ("iOS: not included at this time; the decision is documented").
+**CLOSED at PHASE-062 (W-223, 2026-12-14) — decided in the affirmative by shipping:**
+[DR-062-01](DR-062-01-ios-deferral-closed.md) records the closure. Option **B** (the
+ONE-app, both-capabilities iOS client over the existing mobile API surface) is
+delivered TestFlight-ready; option C was rejected (the one-app precedent held —
+capability gating at device registration, never build variants); the public App Store
+launch remains the owner's decision, with the KSA/UAE demand signal as its commercial
+monitor. The slot's original posture at filing, preserved verbatim:
+
+> **NOT YET MADE — this record is the owning slot.** The v1.1.0 release notes state the
+> current posture ("iOS: not included at this time; the decision is documented").
 
 ## Consequences
 

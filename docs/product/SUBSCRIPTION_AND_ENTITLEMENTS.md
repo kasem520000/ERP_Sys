@@ -1,6 +1,6 @@
 # Subscription and Entitlements
 
-> **Status:** STABLE · **Owner:** Product & Platform Architecture · **Updated:** 2026-11-10 (PHASE-035 truth restoration — DR-035-01/03)
+> **Status:** STABLE · **Owner:** Product & Platform Architecture · **Updated:** 2026-12-14 (PHASE-062 W-225 — the FOUR ux/platform.theming flags' wiring note: business + enterprise, STARTER the declared neutral zero, the accessibility floor disclosed) · 2026-11-10 (PHASE-035 truth restoration — DR-035-01/03)
 
 **Delivery status (PHASE-014, 2026-11-01):** the mechanics described in this file are
 **LIVE in the MVP release** — plan seeds, entitlement materialization with
@@ -160,6 +160,31 @@ creation blocked).
 > carries the key. The ZATCA/ETA adapter features stay
 > honestly UNVERIFIED/deferred (DR-001 OPEN option C; DR-003 draft) — no entitlement
 > can light up an unverified integration (the no-fabrication gate).
+
+> **Feature wiring (PHASE-062, migration `0228_ux_grants.sql` — the data-only grants
+> block, the 0215 pattern).** The UX Excellence & Document Design family's FOUR
+> feature flags join **business + enterprise**: migration 0228 §2 grants
+> `ux.excellence_suite` (the interaction-depth family — the bulk operations with the
+> per-row permission re-check + the reversal-only undo, the autosave drafts, the quick
+> row actions + copy-as-template, the tabbed entity cards + the related-records graph
+> + the KPI chips, the timeline read, the record comments + @mentions, the unified
+> attachments panel) · `ux.print_studio` (the document-design family — the
+> print-template designer incl. the payslip template, the watermarks/DRAFT stamps, the
+> batch print, the reprint-with-reason register, the PDF export, the barcode label
+> designer) · `platform.theming.branding` (the white-label studio — the PHASE-065
+> partner program's substrate) · `platform.theming.locales` (the locale-pack plane,
+> the Urdu/French substrate examples) to both plans (starter does NOT get them — the
+> declared neutral zero; the F1 law). NO industry-template manifest enablement lands
+> this wave (the template-composable letter; the closed-catalog registration at
+> `feature-catalog.ts` rode the SAME increment as the seed — the W-73/W-97 lesson):
+> [FEATURE_CATALOG.md](FEATURE_CATALOG.md) §the PHASE-062 pack carries the four rows
+> with their dependency edges. **THE ACCESSIBILITY FLOOR (the master plan's own
+> reading, disclosed):** dark mode, the core personalization planes, ⌘K, the realtime
+> channel, the PWA shell, the guidance layer, saved views, and the column chooser ride
+> NO flag — available on EVERY plan (core UX, never a paywall; TB-13's own letter —
+> [../legal/ACCESSIBILITY_STATEMENT.md](../legal/ACCESSIBILITY_STATEMENT.md)). Tier
+> placement is mechanism; per-plan prices remain PLACEHOLDER ⚠
+> ([OQ-002](../ASSUMPTIONS_AND_OPEN_QUESTIONS.md)).
 
 ### 3.1 Financial Depth Pack (Blueprint v2.0 — PLACEHOLDER pricing ⚠)
 

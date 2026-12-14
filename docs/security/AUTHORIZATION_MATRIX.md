@@ -1793,6 +1793,58 @@ route row); the PWA manifest is a static asset (never a route row).
 > (the 0228 least-privilege floor's own letter: the guidance layer rides the session
 > plane — the accessibility floor, every plan, TB-13's own reading).
 
+> **[Dated 2026-12-14 (PHASE-062 W-225 — T-16, the docs wave; the family's ledger
+> closed at the delivered head W-209…W-224): THE SEED LIST verified + the service
+> waves' route bindings documented — the drift 467 = 467 (matrix = seed, the CLI
+> re-run at the docs wave) · ROUTE_PERMISSIONS 1,742 · SESSION_ROUTES 73 ·
+> PUBLIC_ROUTES 33.]** The eight-key seed (0228 §1) verified delivered exactly as
+> seeded — the drift CLI reads matrix 467 = seed 467, zero-drift from the first
+> increment, seed = mirror. The guarded routes the service waves bound (keys-seed-first,
+> the 1,719 ledger discipline — every landing wave's dated note rode the code file's
+> own ledger at `route-permissions.ts`): `platform.branding.manage` →
+> `PUT /api/v1/ux/branding` (W-211) · `ux.bulk-operations.execute` → the batch
+> runner's three writes `POST /ux/bulk-operations` + `:id/undo` + `:id/cancel`
+> (W-212) · `ux.comments.create` → `POST /ux/records/:recordType/:recordId/comments`
+> (W-216) · `ux.attachments.manage` → the folder + supersede PUTs on the record's
+> attachment (W-216) · `ux.print-templates.manage` →
+> `PUT /ux/print/templates/:docType` (W-218) · `ux.labels.manage` → the
+> `PUT/DELETE /ux/print/labels[:id]` pair (W-218) · `platform.locales.manage` → the
+> install/update/uninstall family `POST/PUT/DELETE /ux/locale-packs[:id]` (W-222) ·
+> `ux.comments.moderate` carries NO route row by design — the moderation act rides
+> the session-plane comment edit/delete routes with the author-or-moderate floor
+> enforced AT THE SERVICE SEAM (the least-privilege floor's own letter). The 062
+> surfaces binding EXISTING families' keys (never new keys — the drift stayed
+> 467 = 467 at every wave): the copy-as-template act on `sales.invoices.create`
+> (W-214 — a duplicate IS a create) · the FOUR ⌘K search arms on their families'
+> own view keys — `sales.invoices.view` · `accounting.journal_entries.view` ·
+> `files.view` · `reporting.reports.run` (W-219; the search-endpoint law: each arm
+> its family's own view key AT THE ROUTE — the plan's session-plane reading honestly
+> re-bound by the delivered law, disclosed) · the read-only message-log window on
+> `communication.templates.manage` (W-220) · the sync-conflicts console on
+> `sync.settings.manage` (W-223) · the maps composition read on
+> `distribution.routes.manage` (W-224). The self/public planes: SESSION_ROUTES
+> 42 → 73 (the ux family's thirty-one self-plane rows: the preferences pair, the
+> branding read, the bulk reads, the drafts trio, the record timeline/comments/
+> attachments reads, the print studio's reads + payslip render/batch/PDF + the label
+> register, the realtime ticket/digest/seen-stamp, the guidance four, the
+> locale-packs reads, the maps config) and PUBLIC_ROUTES 32 → 33 (the ONE pre-auth
+> branding summary — public-safe fields only, never secrets; the master plan §0b's
+> "PUBLIC_ROUTES 32 UNCHANGED" reading honestly superseded by the delivered W-211
+> login-screen law, disclosed). THE HONEST DISCLOSURE (the narrative-count class the
+> file's own W-216 note disclosed once, re-hit and disclosed here): the later waves'
+> narrative route counts drifted — W-222's ledger note claimed "ROUTE_PERMISSIONS
+> 1,719 → 1,722" (the standing count was 1,735), W-223's "1,722 → 1,725" and
+> W-224's "1,728 → 1,729" chained on the wrong bases — the actual array counts run
+> 1,738 → 1,741 → 1,742; the counts re-derived from the file at this docs wave (the
+> tsx recount, both sides of the ledger): **ROUTE_PERMISSIONS 1,742 (1,719 + 23: the
+> eight-key family's thirteen route rows — ux.comments.moderate the only key with none,
+> by design — + the duplicate act + the four ⌘K arms + the message-log read + the
+> conflicts trio + the maps read) · SESSION_ROUTES 73 ·
+> PUBLIC_ROUTES 33**. The WS handshake rides the session plane inside the gateway
+> (never a route row — the 0226 disclosure); the PWA manifest is a static asset
+> (never a route row). The code file's own drifted narrative notes remain repairable
+> at the next code-bearing wave — never at a docs-only wave (disclosed).
+
 ## 4. Segregation of duties & approval limits
 
 1. **Creator ≠ approver** for every approval-separated action, unless the tenant enables

@@ -1,6 +1,9 @@
 # Documentation Index
 
-> **Status:** STABLE · **Owner:** Platform Architecture · **Updated:** 2026-10-28
+> **Status:** STABLE · **Owner:** Platform Architecture · **Updated:** 2026-12-14 (PHASE-062 W-225 — the WCAG 2.1 AA accessibility statement
+> `legal/ACCESSIBILITY_STATEMENT.md` registered in the index's legal/ row: published at
+> W-221 with the in-app reading at `/{locale}/accessibility`, the token-contrast
+> blocking gate its enforcement seam) · 2026-10-28
 
 This is the authoritative documentation set for the Universal Business ERP Platform
 ("the Platform"). Documentation is the product blueprint: implementation phases consume
@@ -67,7 +70,7 @@ conflict without a recorded DEF/CD correction, file a defect — do not silently
 | `reporting/` | Reporting architecture, report contract, report catalog, financial report rules, printing & export, report reconciliation | `REPORT_CONTRACT.md` |
 | `offline/` | Offline architecture, local database, sync protocol, conflict resolution, idempotency & retries, device management, capabilities matrix, failure recovery | `SYNC_PROTOCOL.md` |
 | `security/` | Threat model, authorization matrix, the platform security overview, the SSO provisioning guide, data protection, secrets management, security test plan, incident response | `THREAT_MODEL.md`, `AUTHORIZATION_MATRIX.md`, `SECURITY.md`, `SSO_PROVISIONING.md` |
-| `legal/` | Privacy notices, the governance suite operating model (DSR/retention/SoD/e-signature/authority) | `PRIVACY_NOTICES.md`, `GOVERNANCE.md` |
+| `legal/` | Privacy notices, the WCAG 2.1 AA accessibility statement, the governance suite operating model (DSR/retention/SoD/e-signature/authority) | `PRIVACY_NOTICES.md`, `ACCESSIBILITY_STATEMENT.md`, `GOVERNANCE.md` |
 | `testing/` | Test strategy and per-domain test plans (accounting, tenant isolation, sync, regression, performance) | `TEST_STRATEGY.md` |
 | `operations/` | Development setup, environments, CI/CD, deployment, backup/restore runbook, disaster recovery, monitoring, troubleshooting | `BACKUP_RESTORE_RUNBOOK.md` |
 | `implementation/` | Phase documents (29 mandatory sections each) and templates (phase, completion report, code review) | `phases/PHASE-001.md` … `PHASE-034.md` (026–034 per [EXPANSION_REGISTER.md](EXPANSION_REGISTER.md)) |
