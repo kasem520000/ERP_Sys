@@ -33,10 +33,11 @@ import type {
 import { bffFetch } from "../lib/client-api";
 import { localizedApiError } from "../lib/messages";
 import { Card } from "./card";
+import { ChannelMessageLog } from "./channel-message-log";
 import { ErrorNotice, InfoNotice, SuccessNotice } from "./notices";
 import { activeLocaleHeader } from "./table-header";
 
-type SettingsTab = "templates" | "providers" | "defaults";
+type SettingsTab = "templates" | "providers" | "defaults" | "logs";
 
 type OutboundChannel = "EMAIL" | "WHATSAPP" | "SMS";
 const CHANNELS: readonly OutboundChannel[] = ["EMAIL", "WHATSAPP", "SMS"];
@@ -373,6 +374,9 @@ export function CommunicationSettingsWorkspace({
           { value: "templates", label: d.commTabTemplates },
           { value: "providers", label: d.commTabProviders },
           { value: "defaults", label: d.commTabDefaults },
+          // PHASE-062 (W-220 — T-12; UX-09): the channel message log's
+          // read-only window (the 041 ledger surfaced in-app).
+          { value: "logs", label: d.commTabLogs },
         ]}
         value={tab}
         onValueChange={(value) => setTab(value as SettingsTab)}
@@ -719,6 +723,11 @@ export function CommunicationSettingsWorkspace({
         {tab === "defaults" && (
           <DefaultsTab locale={locale} canManage={canManageDefaults} initialDefaults={initialDefaults} />
         )}
+
+        {/* PHASE-062 (W-220 — T-12; UX-09): the 041 channel message log
+            surfaced read-only (the settings hub's own window; the
+            reporting delivery-log stays the analyst path). */}
+        {tab === "logs" && <ChannelMessageLog locale={locale} />}
       </Tabs>
     </div>
   );

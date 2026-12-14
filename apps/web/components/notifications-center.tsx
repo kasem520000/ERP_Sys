@@ -11,11 +11,19 @@
  * and a 60s poll that refreshes the list + unread count while the page is
  * open (aria-live status line). The routes stay usable during read-only
  * grace upstream (inbox management is exempt).
+ *
+ * PHASE-062 (W-220 — T-12, D-11; PP-13): THE LIVE FOLD-IN + THE
+ * ATTENTION-TODAY PANEL — the realtime context's notification stream
+ * prepends arriving rows live (dedupe by id — the dedupe_key law; the
+ * 60 s poll stays the floor, exactly the bell's own ladder), and the
+ * digest panel renders the provider's attention counts (the unread
+ * notifications + the 041 aggregates — the same counts the daily
+ * email composes; refreshed on the provider's own cadence).
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { JSX } from "react";
 
-import { Switch } from "@erp/ui";
+import { Badge, Switch } from "@erp/ui";
 
 import { getDictionary, type Locale } from "../i18n/dictionaries";
 import type {
@@ -28,6 +36,7 @@ import { formatDateTime, formatMessage, localizedApiError } from "../lib/message
 import { cx } from "../lib/cx";
 import { Card } from "./card";
 import { ErrorNotice, SuccessNotice } from "./notices";
+import { useRealtimeNotifications, useRealtime } from "./realtime-provider";
 
 type Category = NotificationPrefRow["category"];
 const CATEGORIES: readonly Category[] = [
@@ -72,6 +81,7 @@ export function NotificationsCenter({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const { digest, mode } = useRealtime();
   // Preferences: absent categories = both channels ON (the API default).
   const [prefs, setPrefs] = useState<Record<Category, { inApp: boolean; email: boolean }>>(() => {
     const base = {} as Record<Category, { inApp: boolean; email: boolean }>;
@@ -123,6 +133,30 @@ export function NotificationsCenter({
       window.clearInterval(timer);
     };
   }, [refresh, unreadOnly]);
+
+  // THE LIVE FOLD-IN (W-220): an arriving notification row prepends live
+  // (dedupe by id; the unread-filter view keeps only the unread ones — a
+  // read row never lands in it). The poll stays the floor.
+  useRealtimeNotifications((row) => {
+    setRows((current) => {
+      if (current.some((existing) => existing.id === row.id)) {
+        return current;
+      }
+      const asRow: NotificationRow = {
+        id: row.id,
+        userId: null,
+        category: row.category,
+        severity: row.severity as Severity,
+        title: row.title,
+        body: row.body ?? { ar: "", en: "" },
+        actionLabel: null,
+        actionUrl: row.actionUrl,
+        readAt: null,
+        createdAt: row.createdAt,
+      };
+      return [asRow, ...current];
+    });
+  });
 
   const shownRows = useMemo(
     () => (unreadOnly ? rows.filter((row) => row.readAt === null) : rows),
@@ -192,6 +226,22 @@ export function NotificationsCenter({
       {error !== null && <ErrorNotice>{error}</ErrorNotice>}
       {notice !== null && <SuccessNotice>{notice}</SuccessNotice>}
 
+      {/* THE ATTENTION-TODAY PANEL (W-220 — PP-13): the provider's
+          digest counts (the unread notifications + the 041 aggregates —
+          the daily email's own composition, refreshed on the provider's
+          cadence); hidden until the first resolve (never a zero lie). */}
+      {digest !== null && (
+        <Card title={d.notificationsDigestTitle} ariaLabel={d.notificationsDigestTitle}>
+          <div className="flex flex-wrap items-center gap-3">
+            <Badge tone="primary">{formatMessage(d.digestUnread, { count: digest.unread })}</Badge>
+            <Badge tone="neutral">{formatMessage(d.digestOverdue, { count: digest.overdueInvoices })}</Badge>
+            <Badge tone="neutral">{formatMessage(d.digestApprovals, { count: digest.pendingApprovals })}</Badge>
+            <Badge tone="neutral">{formatMessage(d.digestLowStock, { count: digest.lowStockItems })}</Badge>
+            <Badge tone="neutral">{formatMessage(d.digestWarranties, { count: digest.expiringWarranties })}</Badge>
+          </div>
+        </Card>
+      )}
+
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-3">
           <button
@@ -217,6 +267,20 @@ export function NotificationsCenter({
           >
             {d.notificationsRefresh}
           </button>
+          {/* The honest connection chip (W-220): live = the WS channel;
+              polling = the fallback floor — never a fabricated "live". */}
+          <span
+            aria-live="polite"
+            data-testid="realtime-mode"
+            className={cx(
+              "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium",
+              mode === "live"
+                ? "border-success-border bg-success-bg text-success-text"
+                : "border-subtle bg-gray-100 text-gray-600",
+            )}
+          >
+            {mode === "live" ? d.realtimeStatusLive : d.realtimeStatusPolling}
+          </span>
         </div>
         <p aria-live="polite" className="text-xs text-gray-500">
           {unreadCount !== null ? formatMessage(d.notificationsSyncLine, { count: unreadCount }) : ""}

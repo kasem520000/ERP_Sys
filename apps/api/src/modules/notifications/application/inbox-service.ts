@@ -4,6 +4,7 @@ import { generateUuidV7 } from "@erp/domain-core";
 
 import type { TenantDb } from "../../../infra/db/client";
 import { requireTenantContext } from "../../../infra/db/tenant-context";
+import { publishRealtimeEvent } from "../../../infra/realtime/notify";
 import type { EmailService } from "./email-service";
 
 /**
@@ -220,6 +221,33 @@ export class InboxService {
       RETURNING ${INBOX_COLUMNS}
     `);
     const row = (rows.rows as unknown as InboxRow[])[0];
+    if (row !== undefined) {
+      // PHASE-062 (W-220 — T-12, D-11): the REALTIME PUBLISH — inside
+      // the row's own UoW, so the NOTIFY fires exactly at COMMIT (an
+      // event and its row land atomically; a rolled-back UoW never
+      // emits — the phantom-push class is impossible by construction).
+      // The LISTEN bridge (API process) fans the event out to the
+      // tenant room / the aimed user's sockets; a worker-side record
+      // reaches the same sockets through the same channel. Delivery is
+      // the enhancement, never the critical path: a publish failure
+      // (the oversized-envelope class — guarded inside, never thrown)
+      // leaves the row landed and the bell's poll catches it.
+      await publishRealtimeEvent(tx, {
+        kind: "notification",
+        tenantId: row.tenantId,
+        userId: row.userId,
+        row: {
+          id: row.id,
+          category: row.category,
+          severity: row.severity,
+          title: row.title,
+          body: row.body,
+          actionUrl: row.actionUrl,
+          dedupeKey: input.dedupeKey ?? null,
+          createdAt: row.createdAt,
+        },
+      }).catch(() => undefined);
+    }
     return row === undefined ? { inserted: false } : { inserted: true, row };
   }
 
@@ -322,6 +350,22 @@ export class InboxService {
     const rows = await tx.execute(sql`
       UPDATE notifications SET read_at = now()
       WHERE id = ${id} AND (user_id IS NULL OR user_id = ${userId}) AND read_at IS NULL
+      RETURNING id
+    `);
+    return rows.rows.length > 0;
+  }
+
+  /**
+   * PHASE-062 (W-220 — T-12, D-11): the SURFACED stamp — seen_at marks
+   * the realtime delivery plane's acknowledgment (the bell/toast
+   * rendered the row); read_at stays the inbox's explicit act. The same
+   * own-rows guard as markRead.
+   */
+  async markSeen(id: string, userId: string): Promise<boolean> {
+    const tx = tenantTx();
+    const rows = await tx.execute(sql`
+      UPDATE notifications SET seen_at = now()
+      WHERE id = ${id} AND (user_id IS NULL OR user_id = ${userId}) AND seen_at IS NULL
       RETURNING id
     `);
     return rows.rows.length > 0;

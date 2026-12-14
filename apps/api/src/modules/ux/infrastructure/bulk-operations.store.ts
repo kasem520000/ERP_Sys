@@ -19,6 +19,7 @@
 import { sql } from "drizzle-orm";
 
 import { requireTenantContext, type TenantDb } from "../../../infra/db/tenant-context";
+import { publishRealtimeEvent } from "../../../infra/realtime/notify";
 
 function tenantTx(): TenantDb {
   const context = requireTenantContext();
@@ -116,30 +117,66 @@ export async function claimPendingBulkOperation(id: string): Promise<BulkOperati
 /**
  * THE LIVE PROGRESS BUMP: done+1 and the per-row result appended in the
  * SAME statement (the progress law — a consistent (done, total,
- * results) triple for every poll).
+ * results) triple for every poll). PHASE-062 (W-220 — T-12): the SAME
+ * UoW carries the REALTIME PROGRESS PUSH (PP-31) — the NOTIFY fires at
+ * the bump's COMMIT, the API process's LISTEN bridge fans it to the
+ * tenant's connected sockets, and the panel's poll (the floor) reads
+ * the same triple it always did (the realtime channel pushes the same
+ * counters — the store's own comment law, honored verbatim).
  */
 export async function bumpBulkProgress(
   id: string,
   result: Record<string, unknown>,
 ): Promise<void> {
-  await tenantTx().execute(sql`
+  const tx = tenantTx();
+  const rows = await tx.execute<{ progressDone: number; progressTotal: number; op: string }>(sql`
     UPDATE bulk_operations SET
       progress_done = progress_done + 1,
       results = results || ${JSON.stringify([result])}::jsonb,
       updated_at = now(), version = version + 1
-    WHERE id = ${id}`);
+    WHERE id = ${id}
+    RETURNING progress_done AS "progressDone", progress_total AS "progressTotal", op`);
+  const row = rows.rows[0];
+  if (row !== undefined) {
+    await publishRealtimeEvent(tx, {
+      kind: "bulk-progress",
+      tenantId: requireTenantContext().tenantId,
+      jobId: id,
+      op: row.op,
+      status: "running",
+      progressDone: Number(row.progressDone),
+      progressTotal: Number(row.progressTotal),
+    }).catch(() => undefined);
+  }
 }
 
-/** The terminal stamp (completed | completed_with_errors | cancelled). */
+/** The terminal stamp (completed | completed_with_errors | cancelled).
+ * PHASE-062 (W-220): the terminal transition pushes the SAME realtime
+ * frame — the panel's live badge lands the finished state without a
+ * poll tick (the poll still refreshes the history list). */
 export async function finishBulkOperation(
   id: string,
   status: "completed" | "completed_with_errors" | "cancelled",
   error?: string | null,
 ): Promise<void> {
-  await tenantTx().execute(sql`
+  const tx = tenantTx();
+  const rows = await tx.execute<{ progressDone: number; progressTotal: number; op: string }>(sql`
     UPDATE bulk_operations SET status = ${status}::text, error = ${error ?? null},
       finished_at = now(), updated_at = now(), version = version + 1
-    WHERE id = ${id}`);
+    WHERE id = ${id}
+    RETURNING progress_done AS "progressDone", progress_total AS "progressTotal", op`);
+  const row = rows.rows[0];
+  if (row !== undefined) {
+    await publishRealtimeEvent(tx, {
+      kind: "bulk-progress",
+      tenantId: requireTenantContext().tenantId,
+      jobId: id,
+      op: row.op,
+      status,
+      progressDone: Number(row.progressDone),
+      progressTotal: Number(row.progressTotal),
+    }).catch(() => undefined);
+  }
 }
 
 /** The cancel act — pending only, rowcount-guarded (a running job

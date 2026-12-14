@@ -1,0 +1,29 @@
+{
+  "name": "Universal Business ERP Platform",
+  "short_name": "ERP",
+  "description": "Multi-tenant, multi-industry SaaS ERP for MENA/GCC — Arabic-first.",
+  "id": "/",
+  "start_url": "/ar",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "dir": "auto",
+  "lang": "ar",
+  "background_color": "#f9fafb",
+  "theme_color": "#0f766e",
+  "categories": ["business", "productivity", "finance"],
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -103,6 +103,17 @@ const envSchema = z.object({
   /** Public origin of the web/BFF surface (links inside emails). */
   WEB_BASE_URL: z.string().default("http://localhost:3000"),
   /**
+   * PHASE-062 (W-220 — T-12, D-11; TB-05/UX-07): the BROWSER-REACHABLE
+   * WebSocket origin of the realtime channel (e.g.
+   * `wss://erp.example.com/realtime`). Unset ("") → the ticket endpoint
+   * answers url: null and the web client stays on the HONEST POLLING
+   * FALLBACK (the phase doc's own restrictive-proxy law: the app stays
+   * functional; the WS gateway still serves the desktop/server clients
+   * presenting X-Session-Token on the API's own origin). The value must
+   * carry the full ws(s)://…/realtime URL — never a bare host.
+   */
+  REALTIME_PUBLIC_URL: z.string().default(""),
+  /**
    * PHASE-014 billing webhook HMAC secret (provider adapter signature
    * scheme). Unset in dev/test → a documented LOCAL-ONLY default is derived
    * (same envelope as IDENTITY_SECRET_KEY); production sets it out-of-band.

@@ -54,6 +54,7 @@ import {
 } from "./column-chooser";
 import { LinkButton } from "./link-button";
 import { ListPagination, PAGE_SIZE_OPTIONS, type PageSize } from "./list-pagination";
+import { LastUpdatedStamp, useLastUpdated } from "./last-updated-stamp";
 import { ErrorNotice } from "./notices";
 import { activeLocaleHeader } from "./table-header";
 
@@ -116,6 +117,10 @@ export function PartnersTable({
   const [viewError, setViewError] = useState<string | null>(null);
   const runRef = useRef(0);
   const skipInitialLoad = useRef(true);
+  // PHASE-062 (W-220 — T-12, D-11; PP-29): THE LAST-UPDATED INDICATOR —
+  // the data-fetched-at stamp (every successful page load stamps; the
+  // shared surface — never a per-board re-implementation).
+  const lastUpdated = useLastUpdated();
 
   const loadPage = useCallback(
     async (cursor: string | undefined, options: { pushHistory: boolean }): Promise<void> => {
@@ -142,6 +147,7 @@ export function PartnersTable({
         setError(localizedMasterDataError(d, result.error, result.retryAfterSeconds));
         return;
       }
+      lastUpdated.stamp();
       setRows(result.data);
       setHasMore(result.meta?.hasMore ?? false);
       setNextCursor(result.meta?.nextCursor);
@@ -149,7 +155,7 @@ export function PartnersTable({
         setCursorStack((stack) => [...stack, cursor]);
       }
     },
-    [d, kind, appliedQuery, pageSize],
+    [d, kind, appliedQuery, pageSize, lastUpdated.stamp],
   );
 
   // Filter/search/page-size changes reset to page one. The server page already fetched
@@ -157,10 +163,13 @@ export function PartnersTable({
   useEffect(() => {
     if (skipInitialLoad.current) {
       skipInitialLoad.current = false;
+      // The server-rendered first page IS fresh data (the page's own
+      // fetch) — the stamp carries its moment (PP-29's own letter).
+      lastUpdated.stamp();
       return;
     }
     void loadPage(undefined, { pushHistory: false });
-  }, [kind, appliedQuery, pageSize, loadPage]);
+  }, [kind, appliedQuery, pageSize, loadPage, lastUpdated.stamp]);
 
   /**
    * PHASE-062 (W-213 — FD-03): THE APPLIED-ON-ENTRY READ — the user's
@@ -328,6 +337,7 @@ export function PartnersTable({
             lastVisibleFloor: d.columnsLastVisibleFloor,
           }}
         />
+        <LastUpdatedStamp at={lastUpdated.at} label={d.lastUpdatedLabel} locale={locale} />
         <Button variant="secondary" size="sm" onClick={exportCsv}>
           {d.listExport}
         </Button>

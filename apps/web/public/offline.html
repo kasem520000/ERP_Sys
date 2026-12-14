@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>غير متصل — Offline — Universal Business ERP</title>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+    background: #f9fafb;
+    color: #111827;
+    padding: 2rem;
+  }
+  main {
+    max-width: 28rem;
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 2.5rem;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(17, 24, 39, 0.06);
+  }
+  .dot { display: inline-block; width: 0.75rem; height: 0.75rem; border-radius: 9999px; background: #d97706; margin-inline-end: 0.5rem; }
+  h1 { font-size: 1.25rem; margin: 1.25rem 0 0.75rem; }
+  p { margin: 0.5rem 0; line-height: 1.7; color: #4b5563; font-size: 0.95rem; }
+  button {
+    margin-top: 1.75rem;
+    min-height: 44px;
+    padding: 0 1.5rem;
+    border-radius: 8px;
+    border: 1px solid #0f766e;
+    background: #0f766e;
+    color: #ffffff;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+  button:focus-visible { outline: 2px solid #115e59; outline-offset: 2px; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #111827; color: #f9fafb; }
+    main { background: #1f2937; border-color: #374151; }
+    p { color: #d1d5db; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <p><span class="dot" aria-hidden="true"></span><span lang="ar">لا يوجد اتصال بالإنترنت</span></p>
+  <h1 lang="ar">أنت غير متصل</h1>
+  <p lang="ar">الأنشطة التي تتطلب اتصالاً — مثل الفواتير والتقارير المباشرة — ستعمل فور عودة الاتصال. أعِد المحاولة بعد التحقق من الشبكة.</p>
+  <p lang="en" dir="ltr">You are offline. Online features — invoices, live reports — resume the moment the connection returns. Retry after checking your network.</p>
+  <button type="button" onclick="location.reload()" lang="ar">إعادة المحاولة</button>
+</main>
+</body>
+</html>

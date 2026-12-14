@@ -35,6 +35,7 @@ import { getDictionary, type Locale } from "../i18n/dictionaries";
 import type { BulkOperationJobView } from "../lib/api-types";
 import { bffFetch } from "../lib/client-api";
 import { formatMessage, localizedApiError } from "../lib/messages";
+import { useRealtimeBulkProgress } from "./realtime-provider";
 
 export interface BulkSelectableRow {
   readonly id: string;
@@ -116,6 +117,27 @@ export function BulkActionsBar({
   useEffect(() => {
     void loadHistory();
   }, [loadHistory]);
+
+  // PHASE-062 (W-220 — T-12, D-11; PP-31): THE LIVE PROGRESS PUSH — the
+  // realtime channel pushes the same counters the poll reads (the
+  // store's own in-UoW publish law); a frame for the ACTIVE job updates
+  // it without a poll tick, and the terminal transition lands the
+  // history + the parent's list refresh exactly like the poll's own
+  // finished transition (the poll stays the floor — live is the
+  // enhancement, the same honest ladder as the bell).
+  useRealtimeBulkProgress((progress) => {
+    setActiveJob((current) => {
+      if (current === null || current.id !== progress.jobId) {
+        return current;
+      }
+      return {
+        ...current,
+        status: progress.status,
+        progressDone: progress.progressDone,
+        progressTotal: progress.progressTotal,
+      };
+    });
+  });
 
   /** The live-progress poll (PP-32): while a job is pending/running,
    * poll the row; on the finished transition refresh the list + the

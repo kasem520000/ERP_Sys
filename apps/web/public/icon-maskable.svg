@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ERP">
+  <!-- PHASE-062 (W-220 — T-12; TB-02/DF-13): the maskable app icon —
+       the safe zone law (the glyph stays inside the inner 80%). -->
+  <rect width="64" height="64" fill="#0f766e"/>
+  <path d="M17 24h30M17 32h20M17 40h26" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
+</svg>

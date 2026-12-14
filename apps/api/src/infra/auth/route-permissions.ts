@@ -9655,6 +9655,19 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/reporting/reports/search",
     permission: "reporting.reports.run",
   },
+  // PHASE-062 (W-220 — T-12; UX-09 — the user-visible integration logs):
+  // the 041 channel message log's READ-ONLY window in the settings hub —
+  // the providers controller's own documented permission decision (the
+  // settings/communications back-office key: recipients' contact data +
+  // rendered bodies are the settings family's own visibility). The GET-only
+  // shape is read-only by construction; the ANALYST path stays the
+  // reporting module's delivery-log report (the registry contract — this
+  // read NEVER duplicates it). ROUTE_PERMISSIONS 1,734 → 1,735.
+  {
+    method: "GET",
+    path: "/api/v1/communication/messages",
+    permission: "communication.templates.manage",
+  },
 ];
 
 /**
@@ -9725,6 +9738,19 @@ export const SESSION_ROUTES: readonly { method: string; path: string }[] = [
   { method: "POST", path: "/api/v1/ux/print/payslip/batch" },
   { method: "POST", path: "/api/v1/ux/print/payslip/pdf" },
   { method: "GET", path: "/api/v1/ux/print/labels" },
+  // PHASE-062 (W-220 — T-12, D-11): THE REALTIME PLANE'S SELF-ROUTES —
+  // the ONE-TIME handshake ticket (the browser's same-session-plane
+  // credential for the WS upgrade: single-use, 60 s, minted from the
+  // caller's OWN session — never a second auth), the attention-today
+  // digest (PP-13 — the caller's unread count + the 041 attention
+  // aggregates), and the notification's SURFACED stamp (the 0226
+  // seen_at column's own write seam — the bell/toast's acknowledgment,
+  // never a read). The WS handshake itself rides the session plane
+  // inside the gateway (the 0226 disclosure: never a route row).
+  // SESSION_ROUTES 62 → 65.
+  { method: "POST", path: "/api/v1/ux/realtime/ticket" },
+  { method: "GET", path: "/api/v1/ux/realtime/digest" },
+  { method: "PATCH", path: "/api/v1/notifications/:id/seen" },
   // PHASE-004: BR-039 derived-only UI payload — every tenant member reads it.
   { method: "GET", path: "/api/v1/tenancy/entitlements" },
   // PHASE-015: BR-039 derived-only effective config (L6 overlay + L9

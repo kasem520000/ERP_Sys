@@ -29,6 +29,7 @@ import { LogoutButton } from "./logout-button";
 import { NotificationBell } from "./notification-bell";
 import { ThemeToggle } from "./theme-toggle";
 import { ShellWithSearch } from "./shell-with-search";
+import { RealtimeProvider } from "./realtime-provider";
 
 /** Registry routes are sidebar `route` values; pagePath is the URL segment. */
 function activePathFor(pagePath: string): string {
@@ -866,6 +867,11 @@ export async function AppShell({
       style={brandAccent !== null ? { ["--erp-color-primary-600" as string]: brandAccent } : undefined}
       className="contents"
     >
+    {/* PHASE-062 (W-220 — T-12, D-11): THE REALTIME PROVIDER — the shell's
+        single realtime context (the WS channel when reachable, the honest
+        polling fallback otherwise); wraps the WHOLE shell so the bell
+        (the user menu) and every page surface read the same client. */}
+    <RealtimeProvider>
     <ShellWithSearch
       locale={locale}
       dir={locale === "ar" ? "rtl" : "ltr"}
@@ -894,6 +900,7 @@ export async function AppShell({
         </div>
       </ReadOnlyProvider>
     </ShellWithSearch>
+    </RealtimeProvider>
     </div>
   );
 }

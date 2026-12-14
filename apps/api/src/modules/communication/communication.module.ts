@@ -23,6 +23,7 @@ import { ProvidersController } from "./presentation/providers.controller";
 import { TemplatesController } from "./presentation/templates.controller";
 import { PreferencesController } from "./presentation/preferences.controller";
 import { InboxController } from "./presentation/inbox.controller";
+import { MessagesController } from "./presentation/messages.controller";
 import { CalendarController } from "./presentation/calendar.controller";
 
 const log = childLogger({ module: "communication" });
@@ -58,6 +59,7 @@ export const NUDGE_CRON = "0 4 * * *";
     PreferencesController,
     InboxController,
     CalendarController,
+    MessagesController,
   ],
   providers: [
     ProviderConfigService,

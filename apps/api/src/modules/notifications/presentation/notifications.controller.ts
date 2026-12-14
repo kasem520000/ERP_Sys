@@ -74,6 +74,23 @@ export class NotificationsController {
     return envelope({ read: updated });
   }
 
+  /**
+   * PHASE-062 (W-220 — T-12, D-11): the SURFACED stamp (the 0226 seen_at
+   * column's own write seam) — the surfaced-not-seen distinction read_at
+   * never carried: the client's bell/toast marks a row SEEN when it
+   * renders it live (the realtime delivery plane's own acknowledgment —
+   * never a read: reading stays the inbox's explicit act). A session
+   * route: the caller marks only their OWN visible rows (the same
+   * (user_id IS NULL OR user_id = me) guard as markRead).
+   */
+  @Patch(":id/seen")
+  @HttpCode(HttpStatus.OK)
+  async markSeen(@Req() request: Request, @Param("id") id: string): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const updated = await this.inbox.markSeen(id, identity.userId);
+    return envelope({ seen: updated });
+  }
+
   /** The caller's per-category channel preferences (defaults on). */
   @Get("preferences")
   async preferences(@Req() request: Request): Promise<unknown> {

@@ -3092,8 +3092,12 @@ export interface JourneyStateValue {
 /** In-app notification row (self plane; content is row-bilingual, no dictionary). */
 export interface NotificationRow {
   id: string;
-  userId: string;
-  category: "limits" | "subscription" | "reconciliation" | "invoice_overdue";
+  /** Null = the tenant broadcast row (the inbox list's own union). */
+  userId: string | null;
+  /** The notifications table's own 26-member family (the 0226 union —
+   * the four billing-critical members were the PHASE-014 subset; the
+   * realtime plane delivers every category's rows). */
+  category: string;
   severity: "info" | "warning" | "critical";
   title: BillingBilingual;
   body: BillingBilingual;

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { JSX, ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { isLocale, locales, type Locale } from "../../i18n/dictionaries";
+import { PwaRegister } from "../../components/pwa-register";
 import "../globals.css";
 
 /**
@@ -17,6 +18,14 @@ export function generateStaticParams(): Array<{ locale: Locale }> {
 export const metadata: Metadata = {
   title: "Universal Business ERP Platform",
   description: "Multi-tenant, multi-industry SaaS ERP for MENA/GCC — Arabic-first.",
+  // PHASE-062 (W-220 — T-12, D-11; TB-02/DF-13): THE PWA SHELL — the
+  // installable app surface (the manifest + the offline-landing worker;
+  // the PWA is the shell, never a second offline engine).
+  manifest: "/manifest.webmanifest",
+  icons: {
+    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    apple: [{ url: "/icon.svg" }],
+  },
 };
 
 export default async function RootLayout({
@@ -58,6 +67,9 @@ export default async function RootLayout({
         />
       </head>
       <body>
+        {/* PHASE-062 (W-220): the PWA registration (production-only —
+            the dev HMR boundary; the manifest installs in every mode). */}
+        <PwaRegister />
         <main>{children}</main>
       </body>
     </html>

@@ -2939,6 +2939,35 @@ export interface Dictionary {
   notificationsEmpty: string;
   notificationsMarkRead: string;
   notificationsReadAt: string;
+  // PHASE-062 (W-220 — T-12, D-11): the realtime plane's chrome — the
+  // attention-today digest panel (PP-13), the honest connection chip,
+  // and the last-updated indicator (PP-29).
+  notificationsDigestTitle: string;
+  digestUnread: string;
+  digestOverdue: string;
+  digestApprovals: string;
+  digestLowStock: string;
+  digestWarranties: string;
+  realtimeStatusLive: string;
+  realtimeStatusPolling: string;
+  lastUpdatedLabel: string;
+  // The channel message log (UX-09 — the 041 ledger surfaced read-only).
+  commTabLogs: string;
+  commLogsHint: string;
+  commLogsFilterAll: string;
+  commLogsStatusQueued: string;
+  commLogsStatusSent: string;
+  commLogsStatusDelivered: string;
+  commLogsStatusFailed: string;
+  commLogsColAt: string;
+  commLogsColChannel: string;
+  commLogsColStatus: string;
+  commLogsColRecipient: string;
+  commLogsColModule: string;
+  commLogsColAttempts: string;
+  commLogsColSentAt: string;
+  commLogsColLastError: string;
+  commLogsEmpty: string;
   notificationsPrefsTitle: string;
   notificationsPrefsHint: string;
   notificationsPrefsCategory: string;
@@ -14103,6 +14132,32 @@ const ar: Dictionary = {
   notificationsEmpty: "لا توجد إشعارات.",
   notificationsMarkRead: "تحديد كمقروء",
   notificationsReadAt: "قُرئ:",
+  // PHASE-062 (W-220 — T-12, D-11): the realtime plane's chrome.
+  notificationsDigestTitle: "ما يحتاج انتباهك اليوم",
+  digestUnread: "غير مقروءة: {count}",
+  digestOverdue: "فواتير متأخرة: {count}",
+  digestApprovals: "بانتظار الاعتماد: {count}",
+  digestLowStock: "أصناف تحت حد الطلب: {count}",
+  digestWarranties: "ضمانات تنتهي قريباً: {count}",
+  realtimeStatusLive: "اتصال فوري",
+  realtimeStatusPolling: "تحديث دوري",
+  lastUpdatedLabel: "آخر تحديث:",
+  commTabLogs: "سجل الرسائل",
+  commLogsHint: "سجل قناة الاتصالات للقراءة فقط — كل إرسال صف بحالته ومزوّده ومحاولاته وآخر خطأ. مسار التحليل يبقى تقرير سجل التسليم.",
+  commLogsFilterAll: "الكل",
+  commLogsStatusQueued: "في الانتظار",
+  commLogsStatusSent: "أُرسلت",
+  commLogsStatusDelivered: "سُلّمت",
+  commLogsStatusFailed: "فشلت",
+  commLogsColAt: "أُنشئ في",
+  commLogsColChannel: "القناة",
+  commLogsColStatus: "الحالة",
+  commLogsColRecipient: "المستلم",
+  commLogsColModule: "الوحدة",
+  commLogsColAttempts: "المحاولات",
+  commLogsColSentAt: "أُرسلت في",
+  commLogsColLastError: "آخر خطأ",
+  commLogsEmpty: "لا توجد رسائل.",
   notificationsPrefsTitle: "تفضيلات الإشعارات",
   notificationsPrefsHint: "غياب الصف يعني تفعيل القناتين؛ التفضيلات تكبح فقط ولا تُنشئ إشعارات.",
   notificationsPrefsCategory: "الفئة",
@@ -25212,6 +25267,32 @@ const en: Dictionary = {
   notificationsEmpty: "No notifications.",
   notificationsMarkRead: "Mark as read",
   notificationsReadAt: "Read:",
+  // PHASE-062 (W-220 — T-12, D-11): the realtime plane's chrome.
+  notificationsDigestTitle: "What needs your attention today",
+  digestUnread: "Unread: {count}",
+  digestOverdue: "Overdue invoices: {count}",
+  digestApprovals: "Awaiting approval: {count}",
+  digestLowStock: "Items below reorder: {count}",
+  digestWarranties: "Warranties expiring soon: {count}",
+  realtimeStatusLive: "Live",
+  realtimeStatusPolling: "Polling",
+  lastUpdatedLabel: "Last updated:",
+  commTabLogs: "Message log",
+  commLogsHint: "The communications channel's read-only ledger — every send a row with its status, provider, attempts, and last error. The analyst path stays the delivery-log report.",
+  commLogsFilterAll: "All",
+  commLogsStatusQueued: "Queued",
+  commLogsStatusSent: "Sent",
+  commLogsStatusDelivered: "Delivered",
+  commLogsStatusFailed: "Failed",
+  commLogsColAt: "Created",
+  commLogsColChannel: "Channel",
+  commLogsColStatus: "Status",
+  commLogsColRecipient: "Recipient",
+  commLogsColModule: "Module",
+  commLogsColAttempts: "Attempts",
+  commLogsColSentAt: "Sent at",
+  commLogsColLastError: "Last error",
+  commLogsEmpty: "No messages.",
   notificationsPrefsTitle: "Notification preferences",
   notificationsPrefsHint: "An absent row means both channels are on; preferences suppress only, never fabricate.",
   notificationsPrefsCategory: "Category",

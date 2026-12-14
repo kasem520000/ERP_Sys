@@ -22,6 +22,9 @@ import { RecordPlaneController } from "./presentation/record-plane.controller";
 import { RecordPlaneService } from "./application/record-plane-service";
 import { PrintStudioController } from "./presentation/print-studio.controller";
 import { PrintStudioService } from "./application/print-studio-service";
+import { RealtimeController } from "./presentation/realtime.controller";
+import { RealtimeGateway } from "./presentation/realtime.gateway";
+import { CommunicationModule } from "../communication/communication.module";
 import { AuditModule } from "../audit/audit.module";
 import { NotificationsModule } from "../notifications/notifications.module";
 import { FilesModule } from "../files/files.module";
@@ -44,6 +47,14 @@ import { FilesModule } from "../files/files.module";
  * key) + the ux.excellence_suite flag, and every op's OWN key is
  * checked at the service floor at submit AND re-checked at execution.
  *
+ * W-220 (T-12 — D-11) adds THE REALTIME CHANNEL: the WS gateway
+ * (the session-authenticated handshake — the same session plane as
+ * HTTP, never a second auth) + the ticket/digest session routes. The
+ * gateway is registered as a PROVIDER (the @nestjs/websockets law:
+ * gateways are not controllers); the DigestService arrives through
+ * the CommunicationModule import (the 041 substrate — PP-13's own
+ * composition seam).
+ *
  * The bulk executor composes the PARTNERS module's own service seam
  * (PartnerService.update/archive — the same act the single-row surface
  * performs, audit + CDC intact); the module import is the hr module's
@@ -52,7 +63,7 @@ import { FilesModule } from "../files/files.module";
  * same way (FD-23 — the audit's missing payslip template).
  */
 @Module({
-  imports: [PartnersModule, PayrollModule, AuditModule, NotificationsModule, FilesModule],
+  imports: [PartnersModule, PayrollModule, AuditModule, NotificationsModule, FilesModule, CommunicationModule],
   controllers: [
     UiPreferencesController,
     TenantBrandingController,
@@ -60,6 +71,7 @@ import { FilesModule } from "../files/files.module";
     DocumentDraftsController,
     RecordPlaneController,
     PrintStudioController,
+    RealtimeController,
   ],
   providers: [
     UiPreferencesService,
@@ -68,6 +80,7 @@ import { FilesModule } from "../files/files.module";
     DocumentDraftsService,
     RecordPlaneService,
     PrintStudioService,
+    RealtimeGateway,
     {
       provide: BULK_JOB_ENQUEUER_TOKEN,
       useFactory: (jobs: JobsService): BulkJobEnqueuer => {

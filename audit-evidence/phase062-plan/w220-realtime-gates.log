@@ -1,0 +1,78 @@
+PHASE-062 W-220 (T-12 — the realtime channel) — THE LOCAL GATES WINDOW
+(the standing shape: --concurrency implicit serial, heap-2560 via
+NODE_OPTIONS, the preview stopped for the window per the §0a law)
+
+[1] THE UNIT BATTERY (per package, sequential):
+  api      1,607/1,607 GREEN (129 files; +18 over W-219's 1,589 — the
+           realtime validation floor: the hub's rooms/presence/fan-out,
+           the one-time tickets' single-use/TTL/fail-closed, the NOTIFY
+           parse floor + the payload-size degrade, the fan-out's
+           targeted-vs-room law)
+           (first pass: the zatca-qr-decode file RED on the fresh
+           container — the chromium-headless-shell v1248 provisioning
+           catch, the W-208 disclosed class, re-run GREEN after
+           `playwright install chromium`)
+  web        805/805 GREEN (135 files; +25 over W-219's 780 — the
+           realtime client's degrade ladder/frame laws, the provider's
+           context contract, the last-updated stamp's laws, the channel
+           message log's read-only window, the PWA shell's asset laws)
+  contracts   64/64 GREEN (3 files, unchanged)
+  ui          48/48 GREEN (3 files, unchanged)
+  domain-core 38/38 GREEN (6 files, unchanged)
+  sync-core   36/36 GREEN (5 files, unchanged)
+  mobile     393/393 GREEN (27 files, unchanged)
+  desktop    274/274 GREEN (16 files, unchanged)
+  TOTAL: 3,265 GREEN (W-219: 3,222 → +18 api, +25 web)
+
+[2] TYPECHECK 8/8: api · web · mobile · desktop · ui · contracts ·
+  domain-core · sync-core — all GREEN (the heap-2560 shape; the api's
+  first pass on the default heap OOM'd — the W-170 class, re-run green
+  in the standing shape with the preview stopped for the window)
+
+[3] LINT 8/8: all eight packages GREEN (two same-increment catches,
+  both repaired + re-proven: the realtime spec's unused `seen` array;
+  the web test's ApiResult shape carried retryAfterSeconds where the
+  error arm's type has it optional — the shape corrected; the
+  empty-interface DigestData removed for the direct RealtimeDigest)
+
+[4] docs:validate 35/35 GREEN
+
+[5] id-ledger: 0 errors (G 78 · INV 44 · BR 108 — 062 carries no
+  reservations of its own, the D-19 law)
+
+[6] permissions drift: matrix 467 keys, seed 467 keys — 467 = 467
+  (the message-log route rides the EXISTING communication.templates.
+  manage key — the providers controller's own documented decision; no
+  new key)
+
+[7] i18n parity: ar=10,609 keys, en=10,609 keys — 10,609 = 10,609
+  (W-219: 10,584 → +25 both counts: the digest panel (5), the honest
+  connection chip (2), the last-updated label (1), the channel message
+  log (17)) + mobile 371 = 371 (unchanged)
+
+[8] depcruise: 0 violations (3,200 modules, 23,894 dependencies —
+  W-219: 3,179 → 3,200: the hub + the notify bridge + the gateway +
+  the realtime service/controller + the web client/provider/stamp/
+  message-log/PWA-register)
+
+[9] capabilities matrix + observability + check-deps: GREEN
+  (25 PASS rows / observability 37 metrics conformant / 0 prod
+  dependency violations)
+
+THE HONEST DISCLOSURES:
+- NO database suite this window (no local PostgreSQL in the fresh
+  container): the delivered_at/seen_at stamps, the in-UoW NOTIFY
+  publish, and the resume-after-reconnect replay ride the W-226 full
+  DB sweep (the standing gates wave) exactly as the wave ledger
+  schedules them — the unit floor here proves every pure surface
+  (tickets, hub, parse, degrade, fan-out routing).
+- The REALTIME_PUBLIC_URL posture: unset (the documented default) →
+  the ticket endpoint answers url: null and every web client rides
+  the honest POLLING fallback; a deployment that exposes a
+  browser-reachable WS origin sets it and the same client goes live
+  with zero code change.
+- The WS gateway's browser reachability in the sandbox preview: the
+  preview gateway exposes the web origin only — the browser degrades
+  to polling exactly per the restrictive-proxy law (the phase doc's
+  own letter); the desktop/server clients (X-Session-Token on the
+  API origin) ride the socket directly.

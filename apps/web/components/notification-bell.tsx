@@ -8,6 +8,14 @@
  * silently (the inbox page is the authoritative surface, the server stays
  * the enforcer). ≥44px touch target; the registry ships no bell glyph, so
  * the "inbox" icon carries the affordance.
+ *
+ * PHASE-062 (W-220 — T-12, D-11; PP-29/PP-13): THE WIDENED BELL — the
+ * realtime context is the FIRST source (the live WS count when the
+ * channel is up, the provider's 30 s poll when it degraded — the
+ * polling-fallback law); the bell's OWN fetch remains the first-paint
+ * + focus-time floor (the provider boots async; a null count is never
+ * a wrong count). The attention-today digest (the provider's counts)
+ * rides the notifications center's panel, never the badge.
  */
 import { useCallback, useEffect, useState } from "react";
 import type { JSX } from "react";
@@ -18,9 +26,11 @@ import { getDictionary, type Locale } from "../i18n/dictionaries";
 import type { UnreadCountData } from "../lib/api-types";
 import { bffFetch } from "../lib/client-api";
 import { formatMessage } from "../lib/messages";
+import { useRealtime } from "./realtime-provider";
 
 export function NotificationBell({ locale }: { locale: Locale }): JSX.Element {
   const d = getDictionary(locale);
+  const { unreadCount: liveCount } = useRealtime();
   const [count, setCount] = useState<number | null>(null);
 
   const refresh = useCallback(async (): Promise<void> => {
@@ -42,12 +52,15 @@ export function NotificationBell({ locale }: { locale: Locale }): JSX.Element {
     };
   }, [refresh]);
 
-  const hasUnread = count !== null && count > 0;
+  // The realtime fold-in: the live/polling count wins when present (the
+  // provider's own poll is the fallback floor — the restrictive-proxy law).
+  const effective = liveCount ?? count;
+  const hasUnread = effective !== null && effective > 0;
   const label =
-    count === null
+    effective === null
       ? d.notificationsTitle
       : hasUnread
-        ? `${d.notificationsTitle} — ${formatMessage(d.notificationsUnreadCount, { count })}`
+        ? `${d.notificationsTitle} — ${formatMessage(d.notificationsUnreadCount, { count: effective })}`
         : d.notificationsTitle;
 
   return (
@@ -63,7 +76,7 @@ export function NotificationBell({ locale }: { locale: Locale }): JSX.Element {
           aria-hidden="true"
           className="absolute -top-1 -end-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-danger-bg px-1 font-mono text-xs font-semibold leading-none text-danger-text"
         >
-          {Math.min(count ?? 0, 99)}
+          {Math.min(effective ?? 0, 99)}
         </span>
       )}
     </a>
