@@ -30,6 +30,8 @@ import { LocalePacksController } from "./presentation/locale-packs.controller";
 import { LocalePacksService } from "./application/locale-packs-service";
 import { SyncConflictsController } from "./presentation/sync-conflicts.controller";
 import { SyncConflictsService } from "./application/sync-conflicts-service";
+import { MapsController } from "./presentation/maps.controller";
+import { MapsService } from "./application/maps-service";
 import { CommunicationModule } from "../communication/communication.module";
 import { AuditModule } from "../audit/audit.module";
 import { NotificationsModule } from "../notifications/notifications.module";
@@ -83,6 +85,16 @@ import { FilesModule } from "../files/files.module";
  * the resolution act (KEEP_SERVER | KEEP_CLIENT | MANUAL_MERGE)
  * with its audit event — the sync-admin family's own key
  * (sync.settings.manage), NO new permission (the zero-drift law).
+ *
+ * W-224 (T-18 — D-15) adds THE MAPS PLANE (R-13 — the v3.2 trio's
+ * second arm): the tile provider's PROVIDER-PORT disclosure (the
+ * {z}/{x}/{y} template from the deployment env ONLY — never a
+ * hard-coded third-party dependency; unset → tileUrl: null → the
+ * web map degrades to the list view honestly) + the route-points
+ * composition (the tenant's geocoded customer points over the
+ * EXISTING distribution substrate + the without-location
+ * disclosure) — the composition read rides the DISTRIBUTION
+ * family's own key (distribution.routes.manage), NO new permission.
  */
 @Module({
   imports: [PartnersModule, PayrollModule, AuditModule, NotificationsModule, FilesModule, CommunicationModule],
@@ -97,6 +109,7 @@ import { FilesModule } from "../files/files.module";
     GuidanceController,
     LocalePacksController,
     SyncConflictsController,
+    MapsController,
   ],
   providers: [
     UiPreferencesService,
@@ -109,6 +122,7 @@ import { FilesModule } from "../files/files.module";
     GuidanceService,
     LocalePacksService,
     SyncConflictsService,
+    MapsService,
     {
       provide: BULK_JOB_ENQUEUER_TOKEN,
       useFactory: (jobs: JobsService): BulkJobEnqueuer => {

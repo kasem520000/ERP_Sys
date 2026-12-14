@@ -11568,3 +11568,38 @@ export interface BulkOperationJobView {
   finishedAt: string | null;
   createdAt: string;
 }
+
+// -- PHASE-062 (W-224 — T-18; R-13): the maps plane's wire types ---------------
+
+/** GET /ux/maps/config → the map tile provider's disclosure (the
+ * PROVIDER-PORT law: env-derived deployment data only, never a tenant
+ * row; tileUrl null → the web map degrades to the list view honestly). */
+export interface MapsConfigView {
+  tileUrl: string | null;
+  attribution: string;
+  maxZoom: number;
+}
+
+/** GET /ux/maps/route-points → a geocoded customer point with its
+ * route composition (routeId null when the customer rides no route —
+ * the location overlay stands alone). */
+export interface MapPointRow {
+  partnerId: string;
+  code: string | null;
+  name: string;
+  nameAr: string | null;
+  lat: number;
+  lng: number;
+  routeId: string | null;
+  routeCode: string | null;
+  routeName: string | null;
+  routeOrder: number | null;
+}
+
+/** The route-points composition (the map board's one read): the
+ * geocoded points + the without-location disclosure (a customer
+ * without coordinates is NEVER plotted, never a guessed position). */
+export interface MapPointsView {
+  points: MapPointRow[];
+  withoutLocation: number;
+}

@@ -50,6 +50,7 @@ import {
 } from "../lib/messages";
 import { Card } from "./card";
 import { ErrorNotice, SuccessNotice } from "./notices";
+import { RouteMapBoard } from "./route-map-board";
 import { activeLocaleHeader } from "./table-header";
 
 const CODE_RE = /^[A-Za-z0-9._-]{2,30}$/;
@@ -398,6 +399,10 @@ export function DistributionRoutes({
     <div className="flex flex-col gap-4">
       {error !== null && <ErrorNotice>{error}</ErrorNotice>}
       {notice !== null && <SuccessNotice>{notice}</SuccessNotice>}
+      {/* PHASE-062 (W-224 — T-18; R-13): the route & customer map — the
+          provider-port discipline + the offline-safe fallback (a
+          provider-less deployment renders the honest list view). */}
+      <RouteMapBoard locale={locale} />
 
       <Card
         title={d.distributionRoutesTitle}

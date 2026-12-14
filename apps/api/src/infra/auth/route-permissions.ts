@@ -6249,6 +6249,22 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/ux/sync-conflicts/resolutions",
     permission: "sync.settings.manage",
   },
+  // PHASE-062 (W-224 — T-18, D-15): THE MAPS PLANE'S COMPOSITION READ
+  // (R-13 — the route & customer maps): the route-points composition
+  // (the tenant's geocoded customer points with their route composition
+  // + the without-location disclosure — the route-visit planning map)
+  // gated on the DISTRIBUTION family's OWN existing key
+  // distribution.routes.manage (the map surface rides the routes board,
+  // the board's own permission; NO new key — the 0228 least-privilege
+  // floor's own letter, the drift stays 467 = 467). The provider-port
+  // CONFIG read rides SESSION_ROUTES below (env-derived deployment
+  // data only, never a tenant row). ROUTE_PERMISSIONS
+  // 1,728 → 1,729.
+  {
+    method: "GET",
+    path: "/api/v1/ux/maps/route-points",
+    permission: "distribution.routes.manage",
+  },
   {
     method: "POST",
     path: "/api/v1/pos/hardware/profiles/:id/test-result",
@@ -9828,6 +9844,17 @@ export const SESSION_ROUTES: readonly { method: string; path: string }[] = [
   { method: "GET", path: "/api/v1/ux/locale-packs" },
   { method: "GET", path: "/api/v1/ux/locale-packs/enabled" },
   { method: "GET", path: "/api/v1/ux/locale-packs/examples" },
+  // PHASE-062 (W-224 — T-18, D-15): THE MAP PROVIDER PORT'S
+  // DISCLOSURE READ (R-13): the tile provider's configuration (the
+  // {z}/{x}/{y} template + the attribution + the zoom ceiling) —
+  // env-derived DEPLOYMENT data only, never a tenant row (the
+  // realtime ticket's url-shape precedent): unset → tileUrl: null →
+  // the web map surface degrades to the list view honestly (the
+  // offline-safe fallback — never a fabricated external call).
+  // The route-points COMPOSITION read rides ROUTE_PERMISSIONS above
+  // on the distribution family's own key.
+  // SESSION_ROUTES 72 → 73.
+  { method: "GET", path: "/api/v1/ux/maps/config" },
   // PHASE-004: BR-039 derived-only UI payload — every tenant member reads it.
   { method: "GET", path: "/api/v1/tenancy/entitlements" },
   // PHASE-015: BR-039 derived-only effective config (L6 overlay + L9

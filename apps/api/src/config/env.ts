@@ -114,6 +114,23 @@ const envSchema = z.object({
    */
   REALTIME_PUBLIC_URL: z.string().default(""),
   /**
+   * PHASE-062 (W-224 — T-18; R-13): the MAP TILE PROVIDER's
+   * configuration (the PROVIDER-PORT discipline — the 041 provider
+   * plane's own law: NO hard-coded third-party dependency). The URL
+   * is a tile template carrying {z}/{x}/{y} (the slippy-map
+   * convention every tile provider speaks). Unset ("") → the maps
+   * config endpoint answers tileUrl: null and the web map surface
+   * DEGRADES TO THE LIST VIEW HONESTLY (the offline-safe fallback —
+   * never a fabricated external call, the phase doc's own letter).
+   */
+  MAP_TILE_URL: z.string().default(""),
+  /** The tile provider's attribution line (rendered with the map —
+   * the provider's own license requirement; empty when unset). */
+  MAP_TILE_ATTRIBUTION: z.string().default(""),
+  /** The tile provider's zoom ceiling (the Web-Mercator lattice's
+   * own floor; 18 when unset). */
+  MAP_TILE_MAX_ZOOM: z.coerce.number().int().min(1).max(21).default(18),
+  /**
    * PHASE-014 billing webhook HMAC secret (provider adapter signature
    * scheme). Unset in dev/test → a documented LOCAL-ONLY default is derived
    * (same envelope as IDENTITY_SECRET_KEY); production sets it out-of-band.
