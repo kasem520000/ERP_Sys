@@ -11399,8 +11399,10 @@ export interface Dictionary {
   syncConflictsRegisterEmpty: string;
   syncConflictsLink: string;
   // PHASE-062 (W-224 — T-18; R-12): the shared worklist calendar's
-  // labels (the table↔calendar toggle on the date-bearing worklists).
+  // labels (the table↔calendar toggle on the date-bearing worklists —
+  // the day names ride the EXISTING distDay* axis, never duplicated).
   calendarViewLabel: string;
+  calendarListView: string;
   calendarModeMonth: string;
   calendarModeWeek: string;
   calendarToday: string;
@@ -11409,6 +11411,18 @@ export interface Dictionary {
   calendarNoDate: string;
   calendarEmptyDay: string;
   calendarItemsCount: string;
+  calendarMonthJan: string;
+  calendarMonthFeb: string;
+  calendarMonthMar: string;
+  calendarMonthApr: string;
+  calendarMonthMay: string;
+  calendarMonthJun: string;
+  calendarMonthJul: string;
+  calendarMonthAug: string;
+  calendarMonthSep: string;
+  calendarMonthOct: string;
+  calendarMonthNov: string;
+  calendarMonthDec: string;
   // PHASE-062 (W-224 — T-18; R-13): the route & customer map's labels.
   mapViewLabel: string;
   mapNoProvider: string;
@@ -22734,6 +22748,7 @@ const ar: Dictionary = {
   syncConflictsLink: "حل تعارضات المزامنة",
   // PHASE-062 (W-224 — T-18; R-12): the shared worklist calendar's labels.
   calendarViewLabel: "تقويم",
+  calendarListView: "قائمة",
   calendarModeMonth: "شهري",
   calendarModeWeek: "أسبوعي",
   calendarToday: "اليوم",
@@ -22742,6 +22757,18 @@ const ar: Dictionary = {
   calendarNoDate: "بدون تاريخ",
   calendarEmptyDay: "لا بنود في هذا اليوم",
   calendarItemsCount: "{count} بند في {date}",
+  calendarMonthJan: "يناير",
+  calendarMonthFeb: "فبراير",
+  calendarMonthMar: "مارس",
+  calendarMonthApr: "أبريل",
+  calendarMonthMay: "مايو",
+  calendarMonthJun: "يونيو",
+  calendarMonthJul: "يوليو",
+  calendarMonthAug: "أغسطس",
+  calendarMonthSep: "سبتمبر",
+  calendarMonthOct: "أكتوبر",
+  calendarMonthNov: "نوفمبر",
+  calendarMonthDec: "ديسمبر",
   // PHASE-062 (W-224 — T-18; R-13): the route & customer map's labels.
   mapViewLabel: "خريطة",
   mapNoProvider: "لم يُعدّ مزوّد خرائط — عرض القائمة هو المتاح (لا اتصال خارجي مُختلَق)",
@@ -34086,6 +34113,7 @@ const en: Dictionary = {
   syncConflictsLink: "Resolve sync conflicts",
   // PHASE-062 (W-224 — T-18; R-12): the shared worklist calendar's labels.
   calendarViewLabel: "Calendar",
+  calendarListView: "Table",
   calendarModeMonth: "Month",
   calendarModeWeek: "Week",
   calendarToday: "Today",
@@ -34094,6 +34122,18 @@ const en: Dictionary = {
   calendarNoDate: "No date",
   calendarEmptyDay: "No items on this day",
   calendarItemsCount: "{count} items on {date}",
+  calendarMonthJan: "January",
+  calendarMonthFeb: "February",
+  calendarMonthMar: "March",
+  calendarMonthApr: "April",
+  calendarMonthMay: "May",
+  calendarMonthJun: "June",
+  calendarMonthJul: "July",
+  calendarMonthAug: "August",
+  calendarMonthSep: "September",
+  calendarMonthOct: "October",
+  calendarMonthNov: "November",
+  calendarMonthDec: "December",
   // PHASE-062 (W-224 — T-18; R-13): the route & customer map's labels.
   mapViewLabel: "Map",
   mapNoProvider: "No map provider configured — the list view stays available (never a fabricated external call)",

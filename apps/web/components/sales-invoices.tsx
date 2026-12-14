@@ -32,6 +32,7 @@ import { Card } from "./card";
 import { CustomFieldSurface } from "./custom-field-surface";
 import { ErrorNotice, SuccessNotice } from "./notices";
 import { GridPasteDialog } from "./grid-paste-dialog";
+import { WorklistCalendar, WorklistViewToggle } from "./worklist-calendar";
 import { activeLocaleHeader } from "./table-header";
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -113,6 +114,8 @@ export function SalesInvoices({
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [pasteOpen, setPasteOpen] = useState(false);
+  // PHASE-062 (W-224 — T-18; R-12): the due-dates calendar toggle.
+  const [listMode, setListMode] = useState<"table" | "calendar">("table");
   const [busy, setBusy] = useState<string | null>(null);
 
   const [branchId, setBranchId] = useState("");
@@ -567,7 +570,17 @@ export function SalesInvoices({
         </Card>
       )}
 
-      <Card title={d.salesInvoicesTitle}>
+      <Card
+        title={d.salesInvoicesTitle}
+        actions={
+          <WorklistViewToggle
+            mode={listMode}
+            onModeChange={setListMode}
+            labels={{ table: d.calendarListView, calendar: d.calendarViewLabel }}
+          />
+        }
+      >
+        {listMode === "table" ? (
         <DataTable
           columns={[
             {
@@ -714,6 +727,19 @@ export function SalesInvoices({
           ]}
           empty={{ title: d.salesEmpty }}
         />
+        ) : (
+          <WorklistCalendar
+            locale={locale}
+            rows={invoices}
+            datesOf={(row) => [row.dueDate]}
+            eventOf={(row) => ({
+              main: row.invoiceNo ?? row.id.slice(0, 8),
+              secondary: customerNameById.get(row.customerId),
+              tone: row.status === "POSTED" ? "primary" : "warning",
+              href: `/${locale}/sales/invoices/${row.id}`,
+            })}
+          />
+        )}
         {/* §7 constraint: print/PDF arrives with PHASE-013 — honest disabled
             state, never a dead button that pretends. */}
         <div className="mt-3 flex flex-wrap items-center gap-2">

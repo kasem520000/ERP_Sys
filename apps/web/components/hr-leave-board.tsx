@@ -47,6 +47,7 @@ import {
 } from "../lib/messages";
 import { Card } from "./card";
 import { ErrorNotice, InfoNotice, SuccessNotice } from "./notices";
+import { WorklistCalendar, WorklistViewToggle, isoSpan } from "./worklist-calendar";
 import { activeLocaleHeader } from "./table-header";
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -94,6 +95,9 @@ export function HrLeaveBoard({
   const [reqBusy, setReqBusy] = useState(false);
   const [reqError, setReqError] = useState<string | null>(null);
   const [reqSort, setReqSort] = useState<DataTableSort[]>([]);
+  // PHASE-062 (W-224 — T-18; R-12): the leave calendar's toggle (the
+  // range law — a request covers its every spanned date).
+  const [reqMode, setReqMode] = useState<"table" | "calendar">("table");
   const reqRunRef = useRef(0);
 
   const loadRequests = useCallback(
@@ -413,7 +417,16 @@ export function HrLeaveBoard({
 
   return (
     <div className="flex flex-col gap-4">
-      <Card title={d.hrLeaveRequests}>
+      <Card
+        title={d.hrLeaveRequests}
+        actions={
+          <WorklistViewToggle
+            mode={reqMode}
+            onModeChange={setReqMode}
+            labels={{ table: d.calendarListView, calendar: d.calendarViewLabel }}
+          />
+        }
+      >
         <div className="flex flex-col gap-3">
           {reqError !== null && <ErrorNotice>{reqError}</ErrorNotice>}
           <div className="flex flex-wrap items-end gap-3">
@@ -475,6 +488,7 @@ export function HrLeaveBoard({
           <p className="text-xs text-gray-600" dir="ltr">
             {formatMessage(d.hrTotalRows, { count: reqTotal })}
           </p>
+          {reqMode === "table" && (
           <DataTable
             columns={[
               {
@@ -593,6 +607,19 @@ export function HrLeaveBoard({
               },
             ]}
           />
+          )}
+          {reqMode === "calendar" && (
+            <WorklistCalendar
+              locale={locale}
+              rows={reqRows}
+              datesOf={(row) => isoSpan(row.startDate, row.endDate)}
+              eventOf={(row) => ({
+                main: `${row.employeeCode} · ${row.employeeName}`,
+                secondary: row.leaveTypeCode,
+                tone: row.status === "PENDING" ? "warning" : "primary",
+              })}
+            />
+          )}
           <Pagination
             page={reqPage}
             pageSize={PAGE_SIZE}

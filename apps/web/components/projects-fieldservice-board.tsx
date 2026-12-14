@@ -50,6 +50,7 @@ import { bffFetch } from "../lib/client-api";
 import { localizedName } from "../lib/messages";
 import { Card } from "./card";
 import { DefList } from "./def-list";
+import { WorklistCalendar, WorklistViewToggle } from "./worklist-calendar";
 import { activeLocaleHeader } from "./table-header";
 import { TypedRefusalPanel } from "./typed-refusal-panel";
 
@@ -124,6 +125,9 @@ interface SlaState {
   busy: boolean;
 }
 
+// PHASE-062 (W-224 — T-18; R-12): the visits worklist's calendar toggle
+// (the service-visit board — the scheduledStart-bearing register).
+
 export function ProjectsFieldserviceBoard({
   locale,
   initialVisits,
@@ -135,6 +139,8 @@ export function ProjectsFieldserviceBoard({
 }): JSX.Element {
   const d = getDictionary(locale);
   const [statusFilter, setStatusFilter] = useState<string>("");
+  // PHASE-062 (W-224 — T-18; R-12): the visits worklist's calendar toggle.
+  const [listMode, setListMode] = useState<"table" | "calendar">("table");
   const [state, setState] = useState<BoardState>({
     visits: initialVisits,
     error: initialError,
@@ -335,11 +341,33 @@ export function ProjectsFieldserviceBoard({
         state.visits.length === 0 ? (
           <p className="text-sm text-gray-600">{d.projectsFieldserviceNoVisits}</p>
         ) : (
-          <DataTable
-            columns={columns}
-            rows={[...state.visits]}
-            rowKey={(row) => row.id}
-          />
+          <div className="flex flex-col gap-3">
+            <div className="flex justify-end">
+              <WorklistViewToggle
+                mode={listMode}
+                onModeChange={setListMode}
+                labels={{ table: d.calendarListView, calendar: d.calendarViewLabel }}
+              />
+            </div>
+            {listMode === "table" ? (
+              <DataTable
+                columns={columns}
+                rows={[...state.visits]}
+                rowKey={(row) => row.id}
+              />
+            ) : (
+              <WorklistCalendar
+                locale={locale}
+                rows={state.visits}
+                datesOf={(row) => [row.scheduledStart.slice(0, 10)]}
+                eventOf={(row) => ({
+                  main: row.serviceOrderId.slice(0, 8),
+                  secondary: row.status,
+                  tone: row.status === "COMPLETED" || row.status === "CLOSED" ? "primary" : "warning",
+                })}
+              />
+            )}
+          </div>
         )
       ) : null}
 

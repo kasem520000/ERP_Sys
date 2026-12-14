@@ -25,6 +25,7 @@ import { bffFetch } from "../lib/client-api";
 import { formatMessage, localizedName, localizedSalesError } from "../lib/messages";
 import { Card } from "./card";
 import { ErrorNotice, InfoNotice, SuccessNotice } from "./notices";
+import { WorklistCalendar, WorklistViewToggle } from "./worklist-calendar";
 import { activeLocaleHeader } from "./table-header";
 
 type View = "aging" | "statement" | "open";
@@ -64,6 +65,9 @@ export function SalesAr({
 }): JSX.Element {
   const d = getDictionary(locale);
   const [view, setView] = useState<View>("aging");
+  // PHASE-062 (W-224 — T-18; R-12): the commitments worklist's calendar
+  // toggle (the open-items view — the due-date-bearing register).
+  const [openMode, setOpenMode] = useState<"table" | "calendar">("table");
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -356,8 +360,18 @@ export function SalesAr({
       )}
 
       {view === "open" && (
-        <Card title={d.salesArOpenItems}>
+        <Card
+          title={d.salesArOpenItems}
+          actions={
+            <WorklistViewToggle
+              mode={openMode}
+              onModeChange={setOpenMode}
+              labels={{ table: d.calendarListView, calendar: d.calendarViewLabel }}
+            />
+          }
+        >
           <InfoNotice>{d.salesOpenItemsHint}</InfoNotice>
+          {openMode === "table" && (
           <DataTable
             columns={[
               {
@@ -418,6 +432,19 @@ export function SalesAr({
             rowKey={(row) => row.id}
             empty={{ title: d.salesEmpty }}
           />
+          )}
+          {openMode === "calendar" && (
+            <WorklistCalendar
+              locale={locale}
+              rows={openItems}
+              datesOf={(row) => (row.dueDate === null ? [] : [row.dueDate])}
+              eventOf={(row) => ({
+                main: row.sourceType,
+                secondary: row.memo ?? undefined,
+                tone: row.direction === "DEBIT" ? "warning" : "primary",
+              })}
+            />
+          )}
         </Card>
       )}
     </div>
