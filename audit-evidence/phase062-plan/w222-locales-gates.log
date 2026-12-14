@@ -1,0 +1,125 @@
+PHASE-062 W-222 (T-14 — the locales + numerals framework) — THE LOCAL
+GATES WINDOW (the standing shape: --concurrency implicit serial,
+heap-2560 via NODE_OPTIONS, the preview stopped for the window per
+the §0a law — the fresh container's own memory ceiling re-hit at
+the first api typecheck attempt: exit 137 with the sandbox preview
+server's ~1GB RSS; the server stopped, 2.3GB → 3.4GB available,
+the full window re-run GREEN — the W-170/W-192 class, disclosed
+verbatim).
+
+[1] THE UNIT BATTERY (per package, sequential):
+  api      1,632/1,632 GREEN (131 files; +18 over W-221's 1,614 —
+           the locale packs validation floor: the BCP-47 code
+           shape, THE CANONICAL ar/en BOUNDARY (a pack named ar/en
+           refused), the direction, the bilingual name, THE FLAT
+           STRING MAP LAW, the version floor, the payload ceilings,
+           the A7 not-found, the substrate examples' self-conformance
+           — both directions served + the install floor accepted +
+           the overlay targets are the seam's own keys)
+           (first pass: the zatca-qr-decode file RED on the fresh
+           container — the SAME chromium-headless-shell v1248
+           provisioning catch W-220/W-221 disclosed, re-run GREEN
+           after `playwright install chromium-headless-shell`)
+  web        855/855 GREEN (144 files; +21 over W-221's 834 —
+           pack-render's ladder arms (8), the board's laws (9: the
+           empty register, both directions, the install-from-data
+           VERBATIM POST, the typed 403 refusal, the confirm floor,
+           the delete+refresh, the metadata PUT, THE RENDER PROOF
+           dir=rtl for Urdu + dir=ltr for French), the numerals
+           picker (4: the stored flag's PUT shape, the refusal, the
+           boundary note))
+  contracts   64/64 GREEN (3 files; unchanged — no contracts types
+           this wave: the packs are DATA, the view types live at
+           the surfaces (the branding precedent), disclosed)
+  ui          48/48 GREEN (3 files, unchanged)
+  domain-core 38/38 GREEN (6 files, unchanged)
+  sync-core   36/36 GREEN (5 files, unchanged)
+  mobile     393/393 GREEN (27 files, unchanged)
+  desktop    274/274 GREEN (16 files, unchanged)
+  TOTAL: 3,340 GREEN (W-221: 3,301 → +18 api, +21 web)
+
+[2] TYPECHECK 8/8: api · web · mobile · desktop · ui · contracts ·
+  domain-core · sync-core — all GREEN (the heap-2560 shape). The
+  same-increment catches (all repaired + re-proven): the pack-render
+  casts ride the through-unknown form (the typed Dictionary carries
+  no index signature — the direct Record cast is a tsc refusal);
+  the board's action seam types as ApiResult<unknown> (the BFF
+  result's own shape); the specs' indexed accesses narrow with ?.
+  (noUncheckedIndexedAccess — the house floor).
+
+[3] LINT 8/8: all eight packages GREEN (zero catches this window).
+
+[4] docs:validate 35/35 GREEN (LOCALIZATION_ARCHITECTURE.md §5.1
+  added — the packs-are-data law, the AR/EN-canonical boundary, the
+  render ladder, the direction, the install plane, the substrate
+  examples, the numerals boundary — dated 2026-12-14).
+
+[5] id-ledger: 0 errors (G 78 · INV 44 · BR 108 — 062 carries no
+  reservations of its own, the D-19 law; the ledger row stays
+  empty).
+
+[6] permissions drift: matrix 467 keys, seed 467 keys — 467 = 467
+  (the locales plane rides the 0228-seeded platform.locales.manage
+  key — NO new key; ROUTE_PERMISSIONS 1,719 → 1,722 (the three
+  writes) + SESSION_ROUTES 69 → 72 (the three reads) with the
+  dated notes at the registry's own blocks; the drift CLI re-run
+  green in the same increment).
+
+[7] i18n parity: ar=10,751 keys, en=10,751 keys — 10,751 = 10,751
+  (W-221: 10,718 → +33 both counts: the locales surface's labels
+  — the register, the examples, the preview, the numerals picker,
+  the settings door) + mobile 371 = 371 (unchanged). THE BOUNDARY:
+  the +33 are the SURFACE's labels only — the packs stay DATA,
+  never dictionary keys (the parity rule stays AR/EN-only; the
+  canonical boundary documented at the dictionaries' header +
+  LOCALIZATION_ARCHITECTURE.md §5.1 — the phase doc §4's own
+  letter).
+
+[8] depcruise: 0 violations (3,239 modules, 24,075 dependencies —
+  W-221: 3,227 → 3,239: the locale-pack-examples domain module +
+  the store/service/controller + the web pack-render/board/picker/
+  page).
+
+[9] capabilities matrix + observability + check-deps + token-contrast
+  + manifests + no-fabricated-rates + the three boundary negative
+  tests + mobile tokens: GREEN (25 PASS rows / observability 37
+  metrics conformant / 0 prod dependency violations / all §16 AA
+  pairs / 13 manifests / zero rate literals / DEPENDENCY_RULES +
+  i18n + ui-rules fixtures all fail their violating fixtures as
+  required / tokens 50/50).
+
+THE HONEST DISCLOSURES:
+- NO database suite this window (no local PostgreSQL in the fresh
+  container — the W-221 class): the store's upsert-on-(tenant,code)
+  act, the metadata CASE update, the uninstall DELETE, and the RLS
+  isolation ride the W-226 full DB sweep exactly as the wave ledger
+  schedules them — the standing isolation spec already carries the
+  0225 table with the Urdu/French rows (registered at W-209, the
+  tables.registry + the identity-isolation fixture); the unit
+  floor here proves every pure surface (the validation floor, the
+  examples' self-conformance, the render ladder, the board's
+  laws).
+- THE NUMERALS BOUNDARY (OA-01): the flag's storage was already
+  complete at the preferences self-plane (W-209/W-210); this wave
+  adds the PICKER (the storage surface a user actually touches) +
+  the honest note that the rendering completes in PHASE-063 (the
+  phase doc's own boundary — never a fake immediate effect).
+- THE EXAMPLES' DELIVERY (D-13's own "seed rows" reading, bound
+  honestly): the seeds law forbids tenant data in migrations and
+  the 0225 tenant_id axis makes a global seed row impossible —
+  the Urdu/French substrate examples ship as the installable DATA
+  catalog the examples read serves (the one-click install posts
+  the payload VERBATIM through the same POST seam any
+  caller-supplied pack rides); both directions proven at the
+  render (dir=rtl / dir=ltr).
+- THE NAV LAW: no NAV_ITEMS row this wave (the phase's NAV budget
+  stayed branding + printing; the surface rides DIRECT ROUTES +
+  the settings hub's door — the W-221 legal-link precedent; the
+  FALLBACK_CRUMBS row added, crumbs only, the sidebar stays
+  registry-driven).
+- THE RENDER LADDER'S SCOPE: the overlay is served through the
+  seam (packLookup + getPackedDictionary) and proven at the
+  preview panel; the app's own [locale] routing stays AR/EN
+  (the canonical plane — a third route locale is never this
+  phase's letter; the packs render THROUGH the seam, never as
+  route locales).
