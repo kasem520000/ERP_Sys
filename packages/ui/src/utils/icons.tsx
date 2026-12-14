@@ -138,6 +138,11 @@ import {
   // PHASE-061 (W-203 — T-13) nav icon: the receipt printer — a hardware
   // concept, non-directional; never mirrors.
   Printer,
+  // PHASE-062 (W-221 — T-13) nav icons (one-line registry review entry
+  // each; non-directional — the what's-new sparkle glyph and the
+  // help-center question mark; never mirror).
+  Sparkles,
+  CircleHelp,
 } from "lucide-react";
 
 import { cn } from "./cn";
@@ -230,6 +235,8 @@ export const ICON_REGISTRY = {
   "truck": Truck,
   "boxes": Boxes,
   "activity": Activity,
+  "sparkles": Sparkles,
+  "help-circle": CircleHelp,
   "ledger": Landmark,
   "landmark": Landmark,
   "banknote": Banknote,

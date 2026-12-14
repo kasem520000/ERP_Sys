@@ -1,0 +1,119 @@
+PHASE-062 W-221 (T-13 — the guidance layer) — THE LOCAL GATES WINDOW
+(the standing shape: --concurrency implicit serial, heap-2560 via
+NODE_OPTIONS, the preview stopped for the window per the §0a law)
+
+[1] THE UNIT BATTERY (per package, sequential):
+  api      1,614/1,614 GREEN (130 files; +7 over W-220's 1,607 — the
+           guidance validation floor: the act trio's enum, the screen
+           route + the description + the user agent + the context
+           snapshot's 0224 CHECK shapes re-expressed at the seam, the
+           changelog limit's integer floor)
+           (first pass: the zatca-qr-decode file RED on the fresh
+           container — the SAME chromium-headless-shell v1248
+           provisioning catch W-220 disclosed, re-run GREEN after
+           `playwright install chromium`)
+  web        834/834 GREEN (141 files; +29 over W-220's 805 — the
+           checklist card's trio/stamps/all-done fold/honest degrade,
+           the what's-new view's entries/locale variants/directed
+           empty, the help registry's uniqueness/parity floor + the
+           view's search/no-results, the product tour's auto-start/
+           step engine/keyboard floor/persistence/AR parity, the
+           problem-report form's context attach/min-length/submitted
+           fold, the slow-query event→toast law, the unified states'
+           directed empty + the skeleton's shape, the kbd hint pair +
+           the dialog keyboard floor incl. the textarea's never-hijacked
+           Enter)
+  contracts   64/64 GREEN (3 files; the navigation-registry pins
+           re-anchored 193 → 195 IN THE SAME INCREMENT — the pin-site
+           law)
+  ui          48/48 GREEN (3 files, unchanged)
+  domain-core 38/38 GREEN (6 files, unchanged)
+  sync-core   36/36 GREEN (5 files, unchanged)
+  mobile     393/393 GREEN (27 files, unchanged)
+  desktop    274/274 GREEN (16 files, unchanged)
+  TOTAL: 3,301 GREEN (W-220: 3,265 → +7 api, +29 web)
+
+[2] TYPECHECK 8/8: api · web · mobile · desktop · ui · contracts ·
+  domain-core · sync-core — all GREEN (the heap-2560 shape).
+  THE W-220 CARRY-IN REPAIR (disclosed, the same-increment law): the
+  realtime spec's `notificationEvent` builder failed tsc on the
+  fresh container — `Partial<RealtimeEvent>` widens `kind` to both
+  union arms and the literal's own discrimination breaks; repaired by
+  narrowing the override parameter to Partial<RealtimeNotification
+  Event> (the builder-catch class; the W-220 gates log's own
+  "first pass" catch — the repair proven in THIS window's 8/8).
+
+[3] LINT 8/8: all eight packages GREEN (three same-increment catches,
+  all repaired + re-proven: the guidance service's Math.trunc —
+  ADR-0009's own ban, the limit now parses the integer string form
+  directly; the kbd chip's raw 11px → the text-xs token; the tour
+  ring's raw 10px/3px → the rounded-xl/ring-4 token classes; the
+  prose re-worded "right now" → "at the moment" — the physical-
+  direction rule's own trigger, the EN copy is this wave's own and
+  re-phrased rather than exempted).
+
+[4] docs:validate 35/35 GREEN (the ACCESSIBILITY_STATEMENT.md file
+  added under docs/legal/ — the in-app page's canonical source).
+
+[5] id-ledger: 0 errors (G 78 · INV 44 · BR 108 — 062 carries no
+  reservations of its own, the D-19 law)
+
+[6] permissions drift: matrix 467 keys, seed 467 keys — 467 = 467
+  (the guidance plane rides SESSION_ROUTES — NO new key: the 0228
+  least-privilege floor's own letter; ROUTE_PERMISSIONS stays 1,719;
+  SESSION_ROUTES 65 → 69 with the dated note at the matrix §3.38)
+
+[7] i18n parity: ar=10,718 keys, en=10,718 keys — 10,718 = 10,718
+  (W-220: 10,609 → +109 both counts: the checklist (13), the
+  changelog page (5), the help center + widget + topics (41), the
+  problem report (13), the tour engine + the home steps (15), the
+  slow query (2), the kbd hint (1), the accessibility statement
+  (11), the legal doors (8)) + mobile 371 = 371 (unchanged)
+
+[8] depcruise: 0 violations (3,227 modules, 24,024 dependencies —
+  W-220: 3,200 → 3,227: the guidance store/service/controller + the
+  web checklist/whats-new/help-center/help-topics/help-widget/
+  problem-report/product-tour/home-tour/replay-tours/slow-query-
+  notice/unified-states/form-keyboard)
+
+[9] capabilities matrix + observability + check-deps + token-contrast
+  + manifests + no-fabricated-rates + the three boundary negative
+  tests: GREEN (25 PASS rows / observability 37 metrics conformant /
+  0 prod dependency violations / all §16 AA pairs / 13 manifests /
+  zero rate literals / DEPENDENCY_RULES + erp-ui + i18n fixtures
+  all fail their violating fixtures as required)
+
+[10] NAV_ITEMS 193 → 195: home.whats-new + home.help — ALL FIVE
+  pin-sites re-anchored in the SAME increment (the contracts registry
+  tests ×2 + the three web nav-rows suites' titles AND assertions;
+  the W-189 pin-site sweep law honored).
+
+THE HONEST DISCLOSURES:
+- NO database suite this window (no local PostgreSQL in the fresh
+  container): the checklist stamp's COALESCE-first-completed law, the
+  rollup-on-the-third-act CTE, and the problem-report insert ride the
+  W-226 full DB sweep exactly as the wave ledger schedules them —
+  the unit floor here proves every pure surface (the validation
+  floor, the zero-state answer, the shapes the 0224 CHECKs enforce).
+- THE CHANGELOG AUTHORING PLANE: NOT in this wave — no key was
+  seeded at 0228 for it and the zero-drift law adds none; the page
+  renders the tenant's own published entries with the honest
+  directed empty when none exist; the authoring/publish acts ride
+  PHASE-065's public-feed binding (the phase doc's own letter).
+- THE CHECKLIST STAMP POSTURE: the surfaces stamp their own acts at
+  their success moments (the wizard's journey_state precedent — the
+  wizard's item/invoice steps + the report workspace's two SUCCEEDED
+  paths); the checklist is GUIDANCE state — it never gates a
+  permission, an entitlement, or a compliance path, so the
+  self-report is the honest floor (disclosed at the service seam and
+  the route ledger note).
+- THE TOUR TARGETS: the home tour rides STABLE selectors only (the
+  nav landmark + the surfaces' own data-testid hooks — the theme
+  toggle's standing hook, the bell's + the help widget's own new
+  hooks); a missing/zero-rect target degrades to the centered card
+  (the engine's own law — jsdom IS that proof surface in the tests).
+- THE PUBLIC LEGAL PAGES: UX-02's in-app reading ships (the login +
+  settings doors → /legal rendering the DRAFT-posture notices with
+  the pending-review banner — DR-024-02's own law: never presented
+  as final); the public pages complete in PHASE-065 as the phase
+  doc's own letter records.

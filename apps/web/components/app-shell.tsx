@@ -30,6 +30,8 @@ import { NotificationBell } from "./notification-bell";
 import { ThemeToggle } from "./theme-toggle";
 import { ShellWithSearch } from "./shell-with-search";
 import { RealtimeProvider } from "./realtime-provider";
+import { HelpWidget } from "./help-widget";
+import { SlowQueryNotice } from "./slow-query-notice";
 
 /** Registry routes are sidebar `route` values; pagePath is the URL segment. */
 function activePathFor(pagePath: string): string {
@@ -898,6 +900,16 @@ export async function AppShell({
           </div>
           {children}
         </div>
+        {/* PHASE-062 (W-221 — T-13): the guidance family's app-wide
+            mounts — the contextual help widget (TB-17/UX-15 — the
+            floating door to the same help-center registry + the
+            report-a-problem form FD-34) and the slow-query affordance
+            (FD-35 — the bffFetch duration observation's own toast
+            listener; inside the shell so the ToastProvider owns the
+            stack). Both ride the session plane — every authenticated
+            page, never a permission wall. */}
+        <HelpWidget locale={locale} />
+        <SlowQueryNotice locale={locale} />
       </ReadOnlyProvider>
     </ShellWithSearch>
     </RealtimeProvider>

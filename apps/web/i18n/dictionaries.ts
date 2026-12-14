@@ -2978,6 +2978,122 @@ export interface Dictionary {
   notificationsCategorySubscription: string;
   notificationsCategoryReconciliation: string;
   notificationsCategoryInvoiceOverdue: string;
+  // PHASE-062 (W-221 — T-13, D-12): the guidance family's chrome — the
+  // first-10-minutes checklist (TB-15), the in-app changelog (TB-22),
+  // the help center + the contextual widget (TB-17/TB-18/UX-03/UX-04),
+  // the report-a-problem form (FD-34), the product tours (TB-16), the
+  // slow-query affordance (FD-35), the keyboard hints (TB-14), the
+  // accessibility statement's in-app reading (TB-13), and the Terms/
+  // Privacy doors (UX-02).
+  checklistTitle: string;
+  checklistSubtitle: string;
+  checklistItem: string;
+  checklistItemHint: string;
+  checklistInvoice: string;
+  checklistInvoiceHint: string;
+  checklistReport: string;
+  checklistReportHint: string;
+  checklistGoAction: string;
+  checklistAllDone: string;
+  checklistDismiss: string;
+  checklistCompletedAt: string;
+  checklistUnavailable: string;
+  whatsNewTitle: string;
+  changelogUnavailable: string;
+  changelogEmptyTitle: string;
+  changelogEmptyBody: string;
+  changelogEmptyAction: string;
+  helpTitle: string;
+  helpSearchLabel: string;
+  helpSearchPlaceholder: string;
+  helpNoResultsTitle: string;
+  helpNoResultsBody: string;
+  helpNoResultsAction: string;
+  helpOpenLabel: string;
+  helpOpenCenter: string;
+  helpWidgetLabel: string;
+  helpWidgetTitle: string;
+  helpWidgetSubtitle: string;
+  helpMoreTitle: string;
+  helpMoreBody: string;
+  helpReplayTours: string;
+  helpReplayToursDone: string;
+  helpAccessibilityLink: string;
+  helpLegalLink: string;
+  helpTopicNavTitle: string;
+  helpTopicNavBody: string;
+  helpTopicChecklistTitle: string;
+  helpTopicChecklistBody: string;
+  helpTopicPartnersTitle: string;
+  helpTopicPartnersBody: string;
+  helpTopicItemsTitle: string;
+  helpTopicItemsBody: string;
+  helpTopicInvoicingTitle: string;
+  helpTopicInvoicingBody: string;
+  helpTopicReportsTitle: string;
+  helpTopicReportsBody: string;
+  helpTopicPrintingTitle: string;
+  helpTopicPrintingBody: string;
+  helpTopicNotificationsTitle: string;
+  helpTopicNotificationsBody: string;
+  helpTopicThemeTitle: string;
+  helpTopicThemeBody: string;
+  helpTopicBulkTitle: string;
+  helpTopicBulkBody: string;
+  helpTopicKeyboardTitle: string;
+  helpTopicKeyboardBody: string;
+  helpTopicProblemTitle: string;
+  helpTopicProblemBody: string;
+  problemReportButton: string;
+  problemReportTitle: string;
+  problemReportDescription: string;
+  problemReportContextLabel: string;
+  problemReportFieldLabel: string;
+  problemReportPlaceholder: string;
+  problemReportHint: string;
+  problemReportSubmit: string;
+  problemReportSubmitting: string;
+  problemReportSubmitted: string;
+  problemReportFailed: string;
+  problemReportCancel: string;
+  problemReportClose: string;
+  tourNext: string;
+  tourBack: string;
+  tourSkip: string;
+  tourDone: string;
+  tourProgress: string;
+  tourHomeWelcomeTitle: string;
+  tourHomeWelcomeBody: string;
+  tourHomeNavTitle: string;
+  tourHomeNavBody: string;
+  tourHomeThemeTitle: string;
+  tourHomeThemeBody: string;
+  tourHomeBellTitle: string;
+  tourHomeBellBody: string;
+  tourHomeHelpTitle: string;
+  tourHomeHelpBody: string;
+  slowQueryTitle: string;
+  slowQueryBody: string;
+  kbdSubmitLabel: string;
+  accessibilityTitle: string;
+  accessibilityIntroTitle: string;
+  accessibilityIntroBody: string;
+  accessibilityMeasuresTitle: string;
+  accessibilityMeasureContrast: string;
+  accessibilityMeasureKeyboard: string;
+  accessibilityMeasureMotion: string;
+  accessibilityMeasureRtl: string;
+  accessibilityMeasureScreenReader: string;
+  accessibilityLimitsTitle: string;
+  accessibilityLimitsBody: string;
+  legalTitle: string;
+  legalDraftNote: string;
+  legalPrivacyTitle: string;
+  legalPrivacyBody: string;
+  legalTermsTitle: string;
+  legalTermsBody: string;
+  loginTermsPrivacyLink: string;
+  settingsLegalLink: string;
 
   onboardingStepItem: string;
   onboardingStepCustomer: string;
@@ -14168,6 +14284,116 @@ const ar: Dictionary = {
   notificationsCategorySubscription: "الاشتراك",
   notificationsCategoryReconciliation: "المطابقات",
   notificationsCategoryInvoiceOverdue: "الفواتير المتأخرة",
+  // PHASE-062 (W-221 — T-13, D-12): the guidance family's chrome.
+  checklistTitle: "أول عشر دقائق",
+  checklistSubtitle: "ثلاث خطوات تقودك لأول قيمة: أنشئ صنفاً، وترحّل فاتورة، وشغّل تقريراً.",
+  checklistItem: "أنشئ صنفك الأول",
+  checklistItemHint: "الصنف هو وحدة البيع أو الشراء — بدونها لا فاتورة.",
+  checklistInvoice: "ترحّل أول فاتورة",
+  checklistInvoiceHint: "فاتورة مبيعات واحدة من الحالة مسودة إلى مرحّلة.",
+  checklistReport: "شغّل أول تقرير",
+  checklistReportHint: "أي تقرير من كتالوج التقارير يكفي الخطوة.",
+  checklistGoAction: "البدء",
+  checklistAllDone: "أتممت أول عشر دقائق — أحسنت!",
+  checklistDismiss: "إخفاء",
+  checklistCompletedAt: "أُكملت في {ts}",
+  checklistUnavailable: "تعذر تحميل القائمة الآن — يمكنك المتابعة والعودة لاحقاً.",
+  whatsNewTitle: "ما الجديد",
+  changelogUnavailable: "تعذر تحميل سجل التغييرات الآن.",
+  changelogEmptyTitle: "لا توجد إصدارات منشورة بعد",
+  changelogEmptyBody: "سجل تغييرات مساحتك يُنشر هنا فور صدور إصداراتك — صفحة الإصدارات العامة تكتمل في المرحلة القادمة.",
+  changelogEmptyAction: "استعرض مركز المساعدة",
+  helpTitle: "مركز المساعدة",
+  helpSearchLabel: "ابحث في المساعدة",
+  helpSearchPlaceholder: "ابحث عن موضوع… (مثال: فاتورة، طباعة، الوضع الداكن)",
+  helpNoResultsTitle: "لا نتائج مطابقة",
+  helpNoResultsBody: "جرّب كلمة أعم، أو أخبرنا بالمشكلة مباشرة — زر الإبلاغ أدناه يوصلنا بالشاشة والسياق.",
+  helpNoResultsAction: "إعادة تعيين البحث",
+  helpOpenLabel: "افتح",
+  helpOpenCenter: "مركز المساعدة الكامل",
+  helpWidgetLabel: "المساعدة (؟)",
+  helpWidgetTitle: "المساعدة السريعة",
+  helpWidgetSubtitle: "ابحث أو تصفح الموضوعات — نفس مركز المساعدة في كل صفحة.",
+  helpMoreTitle: "المزيد",
+  helpMoreBody: "أعد تشغيل الجولة التعريفية، أو أبلغ عن مشكلة، أو اقرأ بيان الوصول والشروط والخصوصية.",
+  helpReplayTours: "إعادة الجولة التعريفية",
+  helpReplayToursDone: "سيعرض زر «الجولة» في لوحة المعلومات عند زيارتها القادمة.",
+  helpAccessibilityLink: "بيان إمكانية الوصول",
+  helpLegalLink: "الشروط والخصوصية",
+  helpTopicNavTitle: "التنقل والاختصارات",
+  helpTopicNavBody: "الشريط الجانبي يجمع الوحدات بمجموعات؛ اضغط ⌘K (أو Ctrl+K) للبحث الشامل، و? للاختصارات، وg ثم ح للانتقال للوحة المعلومات.",
+  helpTopicChecklistTitle: "قائمة أول عشر دقائق",
+  helpTopicChecklistBody: "ثلاث خطوات — صنف وفاتورة مرحّلة وتقرير — تُختم من صفحة التهيئة؛ المعالج نفسه يختمها تلقائياً عند إنجازك الخطوات داخله.",
+  helpTopicPartnersTitle: "الجهات: العملاء والموردون",
+  helpTopicPartnersBody: "من دليل الجهات تُنشئ العميل والمورد بالحد الائتماني والشروط؛ بطاقة الجهة بتبويباتها تجمع فواتيره وسداداته وكفالاته في مكان واحد.",
+  helpTopicItemsTitle: "الأصناف والمخزون",
+  helpTopicItemsBody: "الصنف يحمل التسعير والوحدة والباركود؛ صفحة المخزون تعرض المتاح لكل فرع، والحركات تُقيد بالدفعات والأرقام التسلسلية عند التفعيل.",
+  helpTopicInvoicingTitle: "الفواتير والترحيل",
+  helpTopicInvoicingBody: "الفاتورة تمر بثلاث حالات: مسودة ثم معتمدة ثم مرحّلة — والترحيل هو القيد المحاسبي؛ لا تعديل بعد الترحيل إلا بإشعار دائن أو قيد عكسي.",
+  helpTopicReportsTitle: "التقارير والتصدير",
+  helpTopicReportsBody: "كتالوج التقارير يغطي المبيعات والمخزون والمحاسبة؛ كل تقرير يُصدَّر PDF أو Excel أو CSV، وطرق العرض المحفوظة تعيد الاستدعاء بضغطة.",
+  helpTopicPrintingTitle: "الطباعة والقوالب",
+  helpTopicPrintingBody: "مصمم قوالب الطباعة في الإعدادات يعدّل تخطيط الفاتورة والإيصال وكشف الراتب بالشعار والعلامة المائية؛ إعادة الطباعة تتطلب سبباً يُسجّل.",
+  helpTopicNotificationsTitle: "الإشعارات والقناة الفورية",
+  helpTopicNotificationsBody: "الجرس يجمع ما يحتاج انتباهك؛ القناة الفورية تصل في الخلفية ومعها اتصال مباشر — وإن تعذّر خلف وسيطٍ صارم يتحول النظام للتحديث الدوري تلقائياً.",
+  helpTopicThemeTitle: "الوضع الداكن والتخصيص",
+  helpTopicThemeBody: "زر القمر/الشمس في أعلى الصفحة يبدّل الوضع الداكن فوراً ويحفظ اختيارك لكل جلسة؛ الكثافة وصفحة البداية تتوفر من تفضيلاتك الشخصية.",
+  helpTopicBulkTitle: "الإجراءات الجماعية وطرق العرض",
+  helpTopicBulkBody: "حدد صفوفاً في أي قائمة لتظهر الإجراءات الجماعية بشريط تقدم حي وتراجع آمن حيث يجوز؛ اختر الأعمدة واحفظ طريقة العرض لكل قائمة.",
+  helpTopicKeyboardTitle: "العمل بلوحة المفاتيح",
+  helpTopicKeyboardBody: "كل نموذج يُدار كاملاً بلوحة المفاتيح: Enter للإرسال، و⌘/Ctrl+Enter للإرسال من حقل متعدد الأسطر، وEsc للإلغاء — وTab يمشي بالترتيب الطبيعي.",
+  helpTopicProblemTitle: "الإبلاغ عن مشكلة",
+  helpTopicProblemBody: "زر «الإبلاغ عن مشكلة» يسجل الشاشة والسياق تلقائياً مع وصفك — يصل فريق الدعم بسجل مفهرس بالحالة: مفتوحة، قيد المراجعة، محسومة.",
+  problemReportButton: "الإبلاغ عن مشكلة",
+  problemReportTitle: "الإبلاغ عن مشكلة",
+  problemReportDescription: "صف ما حدث — سنرفق الشاشة والسياق تلقائياً.",
+  problemReportContextLabel: "الشاشة المرفقة",
+  problemReportFieldLabel: "الوصف",
+  problemReportPlaceholder: "ما الذي حدث؟ وما كنت تحاول إنجازه؟",
+  problemReportHint: "٥ إلى ٥٠٠٠ حرف.",
+  problemReportSubmit: "إرسال البلاغ",
+  problemReportSubmitting: "جارٍ الإرسال…",
+  problemReportSubmitted: "تم استلام بلاغك — شكراً لك. رقم المتابعة في سجل الدعم.",
+  problemReportFailed: "تعذر إرسال البلاغ — حاول مرة أخرى.",
+  problemReportCancel: "إلغاء",
+  problemReportClose: "إغلاق",
+  tourNext: "التالي",
+  tourBack: "السابق",
+  tourSkip: "تخطي الجولة",
+  tourDone: "إنهاء",
+  tourProgress: "خطوة {n} من {total}",
+  tourHomeWelcomeTitle: "أهلاً بك في مساحتك",
+  tourHomeWelcomeBody: "جولة سريعة في خمس خطوات: التنقل، والوضع الداكن، والإشعارات، والمساعدة — تخطَّ الآن وشاهدها لاحقاً من مركز المساعدة.",
+  tourHomeNavTitle: "التنقل الرئيسي",
+  tourHomeNavBody: "كل الوحدات في مجموعاتها — العملاء، المبيعات، المخزون، المحاسبة… والاختصار g مع ح يوصلك للوحة المعلومات.",
+  tourHomeThemeTitle: "الوضع الداكن",
+  tourHomeThemeBody: "بضغطة واحدة تتبدّل الواجهة كاملة ويُحفظ اختيارك — والطباعة تبقى ورقية فاتحة دائماً.",
+  tourHomeBellTitle: "الإشعارات",
+  tourHomeBellBody: "الجرس يجمع ما يحتاج انتباهك اليوم: غير المقروء، المتأخر، بانتظار الاعتماد — ويصل مباشراً مع القناة الفورية.",
+  tourHomeHelpTitle: "المساعدة في كل صفحة",
+  tourHomeHelpBody: "زر علامة الاستفهام هذا يفتح البحث والموضوعات أينما كنت — ومنه زر الإبلاغ عن مشكلة ومركز المساعدة الكامل.",
+  slowQueryTitle: "استغرق هذا التحميل وقتاً أطول من المعتاد",
+  slowQueryBody: "قراءة بطيئة — إن تكررت أخبرنا عبر الإبلاغ عن مشكلة:",
+  kbdSubmitLabel: "للإرسال",
+  accessibilityTitle: "بيان إمكانية الوصول",
+  accessibilityIntroTitle: "التزامنا",
+  accessibilityIntroBody: "نستهدف مطابقة WCAG 2.1 مستوى AA في كامل الواجهة — بالوضعين الفاتح والداكن — ونتحقق من التباين آلياً في كل تغيير قبل تسليمه.",
+  accessibilityMeasuresTitle: "الإجراءات القائمة",
+  accessibilityMeasureContrast: "فحص تباين الرموز اللونية بوابة إلزامية في التسليم — AA في الفاتح والداكن معاً.",
+  accessibilityMeasureKeyboard: "كل النماذج والحوارات تعمل كاملة بلوحة المفاتيح — وTab يمشي بالترتيب المنطقي دون استثناء.",
+  accessibilityMeasureMotion: "الحركات تُخفض تلقائياً عند تفعيل تقليل الحركة في النظام.",
+  accessibilityMeasureRtl: "العربية أولاً: الاتجاه من اليمين لليسار أصيل في كل مكون، والأيقونات الاتجاهية تنعكس بقاعدة واحدة مركزية.",
+  accessibilityMeasureScreenReader: "علامات aria والأدوار الدلالية في كل سطح — وكل حالة تحميل أو خطأ معلنة للقارئ.",
+  accessibilityLimitsTitle: "حدود معروفة",
+  accessibilityLimitsBody: "إن واجهت عقبة في أي شاشة فالطريق مفتوح مباشرة: زر الإبلاغ عن مشكلة أدناه يسجل الشاشة والسياق ويصل فريق الوصول.",
+  legalTitle: "الشروط والخصوصية",
+  legalDraftNote: "هذه الصيغ مسودة قيد المراجعة القانونية (DR-024-02) — لا تُعد نافذة كمحتوى نهائي، وتُستكمل الصفحات العامة في مرحلة قادمة.",
+  legalPrivacyTitle: "إشعار الخصوصية (مسودة)",
+  legalPrivacyBody: "نعالج بيانات مساحتك — سجلاتك المالية وجهاتك وفواتيرك — لأغراض تشغيل الخدمة فقط، مع الاحتفاظ ٩٠ يوماً بعد الإنهاء ثم حذف نهائي ونافذة قراءة ١٤ يوماً. النسخة الكاملة ثنائية اللغة لدى فريقك القانوني وتُنشر هنا بعد الاعتماد.",
+  legalTermsTitle: "شروط الاستخدام (مسودة)",
+  legalTermsBody: "شروط الاستخدام العامة — مسؤوليات المشغّل والمستأجر، حدود الضمان، ومستويات الخدمة — بصيغة قيد المراجعة القانونية؛ تُنشر النسخة النافذة هنا وفي الموقع العام بعد الاعتماد.",
+  loginTermsPrivacyLink: "الشروط والخصوصية",
+  settingsLegalLink: "الشروط وإشعار الخصوصية",
 
   onboardingStepItem: "أول صنف",
   onboardingStepCustomer: "أول عميل",
@@ -25303,6 +25529,116 @@ const en: Dictionary = {
   notificationsCategorySubscription: "Subscription",
   notificationsCategoryReconciliation: "Reconciliation",
   notificationsCategoryInvoiceOverdue: "Overdue invoices",
+  // PHASE-062 (W-221 — T-13, D-12): the guidance family's chrome.
+  checklistTitle: "Your first ten minutes",
+  checklistSubtitle: "Three steps to your first value: create an item, post an invoice, run a report.",
+  checklistItem: "Create your first item",
+  checklistItemHint: "The item is the unit you sell or buy — no invoice without one.",
+  checklistInvoice: "Post your first invoice",
+  checklistInvoiceHint: "One sales invoice from DRAFT all the way to POSTED.",
+  checklistReport: "Run your first report",
+  checklistReportHint: "Any report from the catalog completes the step.",
+  checklistGoAction: "Start",
+  checklistAllDone: "Your first ten minutes are complete — well done!",
+  checklistDismiss: "Hide",
+  checklistCompletedAt: "Completed at {ts}",
+  checklistUnavailable: "The checklist could not load at the moment — you can continue and come back.",
+  whatsNewTitle: "What's new",
+  changelogUnavailable: "The changelog could not load at the moment.",
+  changelogEmptyTitle: "No published releases yet",
+  changelogEmptyBody: "Your workspace's changelog appears here as your releases publish — the public feed page completes in the coming phase.",
+  changelogEmptyAction: "Browse the help center",
+  helpTitle: "Help center",
+  helpSearchLabel: "Search help",
+  helpSearchPlaceholder: "Search a topic… (e.g. invoice, printing, dark mode)",
+  helpNoResultsTitle: "No matching topics",
+  helpNoResultsBody: "Try a broader word, or tell us directly — the report-a-problem button below reaches us with the screen and context attached.",
+  helpNoResultsAction: "Reset the search",
+  helpOpenLabel: "Open",
+  helpOpenCenter: "The full help center",
+  helpWidgetLabel: "Help (?)",
+  helpWidgetTitle: "Quick help",
+  helpWidgetSubtitle: "Search or browse the topics — the same help center on every page.",
+  helpMoreTitle: "More",
+  helpMoreBody: "Replay the product tour, report a problem, or read the accessibility statement and the Terms & Privacy pages.",
+  helpReplayTours: "Replay the product tour",
+  helpReplayToursDone: "The tour will show on your next visit to the dashboard.",
+  helpAccessibilityLink: "Accessibility statement",
+  helpLegalLink: "Terms & Privacy",
+  helpTopicNavTitle: "Navigation & shortcuts",
+  helpTopicNavBody: "The sidebar groups every module; press ⌘K (or Ctrl+K) for global search, ? for the shortcut sheet, and g then h to jump to the dashboard.",
+  helpTopicChecklistTitle: "The first-ten-minutes checklist",
+  helpTopicChecklistBody: "Three steps — an item, a posted invoice, and a report — tracked on the onboarding page; the wizard itself stamps them as you complete its steps.",
+  helpTopicPartnersTitle: "Partners: customers & suppliers",
+  helpTopicPartnersBody: "Create customers and suppliers with credit limits and terms from the partner directory; the partner card's tabs gather their invoices, receipts, and cheques in one place.",
+  helpTopicItemsTitle: "Items & inventory",
+  helpTopicItemsBody: "The item carries pricing, the unit of measure, and the barcode; the stock page shows per-branch availability, and moves record batches and serials when enabled.",
+  helpTopicInvoicingTitle: "Invoicing & posting",
+  helpTopicInvoicingBody: "An invoice moves through three states: DRAFT, then APPROVED, then POSTED — posting is the accounting entry; after posting only a credit note or a reversal entry can change the books.",
+  helpTopicReportsTitle: "Reports & export",
+  helpTopicReportsBody: "The report catalog covers sales, inventory, and accounting; every report exports to PDF, Excel, or CSV — and saved views re-run in one click.",
+  helpTopicPrintingTitle: "Printing & templates",
+  helpTopicPrintingBody: "The print-template designer in settings edits the invoice, receipt, and payslip layouts with your logo and watermark; a reprint requires a reason that is logged.",
+  helpTopicNotificationsTitle: "Notifications & the realtime channel",
+  helpTopicNotificationsBody: "The bell gathers what needs your attention; the realtime channel delivers live — and behind a restrictive proxy the app falls back to polling automatically.",
+  helpTopicThemeTitle: "Dark mode & personalization",
+  helpTopicThemeBody: "The moon/sun button at the top switches dark mode instantly and remembers your choice; density and your landing page live in your personal preferences.",
+  helpTopicBulkTitle: "Bulk actions & saved views",
+  helpTopicBulkBody: "Select rows on any list to reveal bulk actions with live progress and safe undo where allowed; choose columns and save the view per list.",
+  helpTopicKeyboardTitle: "Working with the keyboard",
+  helpTopicKeyboardBody: "Every form runs fully from the keyboard: Enter submits, ⌘/Ctrl+Enter submits from a multiline field, Esc cancels — and Tab walks the natural order.",
+  helpTopicProblemTitle: "Report a problem",
+  helpTopicProblemBody: "The report-a-problem button attaches the screen and context automatically with your description — support receives an indexed register with a status ladder: open, in review, resolved.",
+  problemReportButton: "Report a problem",
+  problemReportTitle: "Report a problem",
+  problemReportDescription: "Describe what happened — we attach the screen and context automatically.",
+  problemReportContextLabel: "Attached screen",
+  problemReportFieldLabel: "Description",
+  problemReportPlaceholder: "What happened? And what were you trying to do?",
+  problemReportHint: "5 to 5000 characters.",
+  problemReportSubmit: "Send the report",
+  problemReportSubmitting: "Sending…",
+  problemReportSubmitted: "Your report was received — thank you. Follow up through the support register.",
+  problemReportFailed: "The report could not be sent — please try again.",
+  problemReportCancel: "Cancel",
+  problemReportClose: "Close",
+  tourNext: "Next",
+  tourBack: "Back",
+  tourSkip: "Skip the tour",
+  tourDone: "Done",
+  tourProgress: "Step {n} of {total}",
+  tourHomeWelcomeTitle: "Welcome to your workspace",
+  tourHomeWelcomeBody: "A quick five-step tour: navigation, dark mode, notifications, and help — skip now and replay it any time from the help center.",
+  tourHomeNavTitle: "The main navigation",
+  tourHomeNavBody: "Every module in its group — partners, sales, inventory, accounting… and the g then h shortcut jumps to the dashboard.",
+  tourHomeThemeTitle: "Dark mode",
+  tourHomeThemeBody: "One click switches the whole interface and remembers your choice — printing always stays paper-light.",
+  tourHomeBellTitle: "Notifications",
+  tourHomeBellBody: "The bell gathers what needs your attention today: unread, overdue, awaiting approval — delivered live over the realtime channel.",
+  tourHomeHelpTitle: "Help on every page",
+  tourHomeHelpBody: "This question-mark button opens search and topics wherever you are — with the report-a-problem form and the full help center inside.",
+  slowQueryTitle: "This load took longer than usual",
+  slowQueryBody: "A slow read — if it keeps happening, tell us through report-a-problem:",
+  kbdSubmitLabel: "to submit",
+  accessibilityTitle: "Accessibility statement",
+  accessibilityIntroTitle: "Our commitment",
+  accessibilityIntroBody: "We target WCAG 2.1 level AA across the whole interface — in both light and dark modes — with contrast checked automatically on every change before it ships.",
+  accessibilityMeasuresTitle: "The standing measures",
+  accessibilityMeasureContrast: "The token-contrast check is a blocking gate — AA in light and dark alike.",
+  accessibilityMeasureKeyboard: "Every form and dialog runs fully from the keyboard — Tab walks the logical order without exception.",
+  accessibilityMeasureMotion: "Animations reduce automatically when your system requests reduced motion.",
+  accessibilityMeasureRtl: "Arabic-first: right-to-left is native in every component, and directional icons mirror through one central rule.",
+  accessibilityMeasureScreenReader: "aria landmarks and semantic roles on every surface — every loading and error state announced to screen readers.",
+  accessibilityLimitsTitle: "Known limits",
+  accessibilityLimitsBody: "If anything stands in your way, the door is open directly: the report-a-problem button below records the screen and context and reaches the access team.",
+  legalTitle: "Terms & Privacy",
+  legalDraftNote: "These drafts are pending legal review (DR-024-02) — they are not final binding content, and the public pages complete in a coming phase.",
+  legalPrivacyTitle: "Privacy notice (draft)",
+  legalPrivacyBody: "We process your workspace's data — your books, partners, and invoices — solely to operate the service, with 90-day retention after termination then hard delete and a 14-day read-only grace. The full bilingual copy is with your legal team and publishes here after sign-off.",
+  legalTermsTitle: "Terms of use (draft)",
+  legalTermsBody: "The general terms of use — operator and tenant responsibilities, warranty limits, and service levels — in legal-review draft form; the binding copy publishes here and on the public site after sign-off.",
+  loginTermsPrivacyLink: "Terms & Privacy",
+  settingsLegalLink: "Terms & the privacy notice",
 
   onboardingStepItem: "First item",
   onboardingStepCustomer: "First customer",
@@ -33499,7 +33835,7 @@ const en: Dictionary = {
   tenantIpAllowlistFootnote: "Lockout warning: a list that omits your own current address will refuse your sessions too — add your current address before saving; the recovery path is documented in the WAF/DDoS runbook §3.",
 };
 
-const dictionaries: Record<Locale, Dictionary> = { ar, en };
+export const dictionaries: Record<Locale, Dictionary> = { ar, en };
 
 /**
  * Gregorian month names (index 0 = January) for the fiscal-start-month

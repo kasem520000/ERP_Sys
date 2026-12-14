@@ -9,6 +9,7 @@ import {
   fanOutRealtimeEvent,
   parseRealtimeEvent,
   type RealtimeEvent,
+  type RealtimeNotificationEvent,
 } from "../../../infra/realtime/notify";
 import {
   newTicketStoreForTests,
@@ -31,7 +32,13 @@ function fakeSocket(sent: string[]): { readyState: number; send(data: string): v
   return { readyState: 1, send: (data: string) => sent.push(data) };
 }
 
-function notificationEvent(overrides: Partial<RealtimeEvent> = {}): RealtimeEvent {
+// PHASE-062 (W-221 — the builder-catch repair, the same-increment law):
+// the override parameter narrows to the NOTIFICATION arm — a
+// Partial<union> widens `kind` to both arms and fails the literal's
+// own discrimination (the W-220 first-pass catch repaired here).
+function notificationEvent(
+  overrides: Partial<RealtimeNotificationEvent> = {},
+): RealtimeEvent {
   return {
     kind: "notification",
     tenantId: "t1",
@@ -47,7 +54,7 @@ function notificationEvent(overrides: Partial<RealtimeEvent> = {}): RealtimeEven
       createdAt: "2026-12-13T00:00:00.000Z",
     },
     ...overrides,
-  };
+  } as RealtimeEvent;
 }
 
 describe("PHASE-062 W-220 the realtime hub (the rooms, the presence, the fan-out)", () => {

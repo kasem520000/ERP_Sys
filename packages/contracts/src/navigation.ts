@@ -297,6 +297,32 @@ export const NAV_ITEMS: readonly NavItem[] = [
     archetype: "dashboard",
     order: 45,
   },
+  // home group — PHASE-062 (W-221 — T-13, D-12): the guidance family's
+  // two home surfaces — the in-app changelog (TB-22 — "what's new") and
+  // the help center (TB-17/UX-03). Both are SESSION-PLANE reads (the
+  // 0228 least-privilege floor's own letter: the guidance layer rides
+  // the session plane — core UX, never new permission walls, never a
+  // feature gate: the accessibility floor renders for EVERY tenant).
+  {
+    id: "home.whats-new",
+    parentGroup: "home",
+    label: { ar: "ما الجديد", en: "What's new" },
+    icon: "sparkles",
+    route: "/whats-new",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 50,
+  },
+  {
+    id: "home.help",
+    parentGroup: "home",
+    label: { ar: "مركز المساعدة", en: "Help center" },
+    icon: "help-circle",
+    route: "/help",
+    branchScoped: false,
+    archetype: "settings",
+    order: 55,
+  },
   // sales group — PHASE-012 (T13-UI): the quote-to-cash chain. Quotes and
   // orders share ONE workspace (/sales/quotes); deliveries, invoices and
   // credit notes are separate transaction-entry screens; /sales/ar carries

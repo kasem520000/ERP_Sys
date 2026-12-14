@@ -67,6 +67,7 @@ export function NotificationBell({ locale }: { locale: Locale }): JSX.Element {
     <a
       href={`/${locale}/notifications`}
       aria-label={label}
+      data-testid="notification-bell"
       title={label}
       className="relative inline-flex h-11 w-11 items-center justify-center rounded-md border border-default bg-surface-card text-gray-700 outline-none transition-colors duration-150 ease-standard hover:border-strong hover:bg-surface-sunken"
     >

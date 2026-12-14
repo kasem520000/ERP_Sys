@@ -9751,6 +9751,20 @@ export const SESSION_ROUTES: readonly { method: string; path: string }[] = [
   { method: "POST", path: "/api/v1/ux/realtime/ticket" },
   { method: "GET", path: "/api/v1/ux/realtime/digest" },
   { method: "PATCH", path: "/api/v1/notifications/:id/seen" },
+  // PHASE-062 (W-221 — T-13, D-12): THE GUIDANCE PLANE'S SELF-ROUTES —
+  // the first-10-minutes checklist's own-state read + the idempotent
+  // act stamp (TB-15 — the caller's OWN row, the userId from the
+  // session; the stamp posture is the wizard's journey_state precedent:
+  // the surfaces stamp their own acts at their success moments —
+  // guidance state, never a gate), the in-app changelog's
+  // published-only read (TB-22 — every tenant member; the authoring
+  // plane rides 065's public-feed binding), and the problem-report
+  // insert (FD-34 — the caller's own register row; the status ladder
+  // belongs to the support workflow). SESSION_ROUTES 65 → 69.
+  { method: "GET", path: "/api/v1/ux/onboarding/checklist" },
+  { method: "POST", path: "/api/v1/ux/onboarding/checklist/:act" },
+  { method: "GET", path: "/api/v1/ux/changelog" },
+  { method: "POST", path: "/api/v1/ux/problem-reports" },
   // PHASE-004: BR-039 derived-only UI payload — every tenant member reads it.
   { method: "GET", path: "/api/v1/tenancy/entitlements" },
   // PHASE-015: BR-039 derived-only effective config (L6 overlay + L9

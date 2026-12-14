@@ -58,7 +58,11 @@ describe("PHASE-060 W-188 the navigation registry (T-15 — the OA-04 ⌘K audit
     // PHASE-062 (W-218 — T-10, dated 2026-12-15): the pin extended in the
     // SAME increment — the print-studio console row (192 → 193, the
     // settings group; ux.print_studio + ux.print-templates.manage).
-    expect(NAV_ITEMS).toHaveLength(193);
+    // PHASE-062 (W-221 — T-13, dated 2026-12-14): the pin extended in the
+    // SAME increment — the guidance family's TWO home rows (193 → 195:
+    // home.whats-new + home.help — the session-plane reads, no key, no
+    // flag — the 0228 least-privilege floor's own letter).
+    expect(NAV_ITEMS).toHaveLength(195);
     expect(NAV_GROUPS).toHaveLength(17);
     // No duplicate ids, no orphan rows (every item's parentGroup exists).
     const ids = new Set(NAV_ITEMS.map((item) => item.id));
@@ -163,7 +167,10 @@ describe("PHASE-061 W-203 the pos navigation group (T-13 — the OA-04 ⌘K audi
     // PHASE-062 (W-218 — T-10, dated 2026-12-15): 192 → 193 — the print-
     // studio console row joins the settings group (the pos pins re-anchored
     // in the same increment — the pin-site law).
-    expect(NAV_ITEMS).toHaveLength(193);
+    // PHASE-062 (W-221 — T-13, dated 2026-12-14): 193 → 195 — the guidance
+    // family's home rows (home.whats-new + home.help; the pos pins
+    // re-anchored in the same increment — the pin-site law).
+    expect(NAV_ITEMS).toHaveLength(195);
     expect(NAV_GROUPS).toHaveLength(17);
     expect(NAV_GROUPS.map((group) => group.id)).toEqual([
       "home",

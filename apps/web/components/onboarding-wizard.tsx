@@ -54,6 +54,7 @@ import type {
 } from "../lib/api-types";
 import { isRecord } from "../lib/api-types";
 import { bffFetch } from "../lib/client-api";
+import { stampChecklistAct } from "../lib/checklist";
 import {
   formatMessage,
   localizedName,
@@ -358,6 +359,10 @@ export function OnboardingWizard({
     setStep(4);
     setLastAchieved("first_item_created");
     void writeJourney({ step: "first_item_created", completed_at: null });
+    // PHASE-062 (W-221 — TB-15): the first-10-minutes checklist's own
+    // stamp at the wizard's success moment (the journey_state
+    // precedent — guidance state, fire-and-forget, never a gate).
+    stampChecklistAct("ITEM_CREATED");
   }
 
   async function createFirstCustomer(): Promise<void> {
@@ -505,6 +510,9 @@ export function OnboardingWizard({
     setStep(7);
     setLastAchieved("first_invoice_posted");
     void writeJourney({ step: "first_invoice_posted", completed_at: null });
+    // PHASE-062 (W-221 — TB-15): the checklist's invoice stamp at the
+    // post-success moment (the same fire-and-forget law).
+    stampChecklistAct("INVOICE_POSTED");
   }
 
   // A9 on resume: no session invoice — show the latest POSTED invoice honestly.

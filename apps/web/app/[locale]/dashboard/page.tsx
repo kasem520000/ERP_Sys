@@ -14,6 +14,7 @@ import { ErrorState } from "../../../components/client-ui";
 
 import { AppShell } from "../../../components/app-shell";
 import { OwnerDashboard } from "../../../components/owner-dashboard";
+import { HomeTour } from "../../../components/home-tour";
 import { RetryButton } from "../../../components/retry-button";
 import { getDictionary, isLocale, type Locale } from "../../../i18n/dictionaries";
 import type {
@@ -84,12 +85,19 @@ export default async function DashboardPage({
     // the card fetch re-enforces server-side regardless).
     const canCrm = session.data.permissions.includes("crm.leads.manage");
     content = (
-      <OwnerDashboard
-        locale={localeValue}
-        today={today}
-        usage={usage.ok ? usage.data : null}
-        canCrm={canCrm}
-      />
+      <>
+        <OwnerDashboard
+          locale={localeValue}
+          today={today}
+          usage={usage.ok ? usage.data : null}
+          canCrm={canCrm}
+        />
+        {/* PHASE-062 (W-221 — T-13; TB-16): the home tour — the
+            dashboard landing's own five-step spotlight (the generic
+            engine; auto-starts once per user, the replay door at the
+            help center). */}
+        <HomeTour locale={localeValue} />
+      </>
     );
   }
 

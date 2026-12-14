@@ -20,6 +20,7 @@ import { AppShell } from "../../../components/app-shell";
 import { DemoDataCard } from "../../../components/demo-data-card";
 import { InfoNotice } from "../../../components/notices";
 import { OnboardingWizard, isJourneyStateValue } from "../../../components/onboarding-wizard";
+import { OnboardingChecklistCard } from "../../../components/onboarding-checklist-card";
 import { RetryButton } from "../../../components/retry-button";
 import { getDictionary, isLocale, type Locale } from "../../../i18n/dictionaries";
 import { ONBOARDING_FEATURE_KEY } from "../../../lib/constants";
@@ -109,6 +110,13 @@ export default async function OnboardingPage({
     <AppShell locale={localeValue} pagePath="onboarding" title={d.onboardingTitle}>
       <div className="flex flex-col gap-6">
         {content}
+        {/* PHASE-062 (W-221 — T-13; TB-15): the first-10-minutes
+            checklist — the SHIPPED wizard's own extension (CR-04's
+            never-re-implemented law): the caller's own trio state
+            (create an item · post an invoice · run a report) with the
+            directed links; the wizard's own success moments stamp the
+            acts (the journey_state precedent). */}
+        <OnboardingChecklistCard locale={localeValue} />
         {/* PHASE-040 T-09: the one-click demo seed rides the onboarding home —
             trial tenants light up with realistic GL data (all plans carry
             platform.demo_data; the writes gate on the manage permission). */}

@@ -1780,6 +1780,19 @@ route row); the PWA manifest is a static asset (never a route row).
 > (NO manifest enablement this wave) and the closed-catalog registration riding the
 > SAME increment at feature-catalog.ts (the W-73/W-97 honest-catch lesson).
 
+> **[Dated 2026-12-14 (PHASE-062 W-221 — T-13, the guidance layer; SESSION_ROUTES 65
+> → 69): the guidance family's FOUR self-routes — ROUTE_PERMISSIONS stays 1,719.]**
+> The first-10-minutes checklist's own-state read + the idempotent act stamp
+> (`GET/POST /api/v1/ux/onboarding/checklist[/:act]` — the caller's OWN row, the
+> userId from the session; the stamp posture is the wizard's journey_state precedent:
+> guidance state, never a gate), the in-app changelog's published-only read
+> (`GET /api/v1/ux/changelog` — every tenant member; the authoring plane rides 065's
+> public-feed binding, NO key seeded and none added — the zero-drift law), and the
+> problem-report insert (`POST /api/v1/ux/problem-reports` — FD-34's register, the
+> status ladder belongs to the support workflow). NO permission key, NO feature flag
+> (the 0228 least-privilege floor's own letter: the guidance layer rides the session
+> plane — the accessibility floor, every plan, TB-13's own reading).
+
 ## 4. Segregation of duties & approval limits
 
 1. **Creator ≠ approver** for every approval-separated action, unless the tenant enables

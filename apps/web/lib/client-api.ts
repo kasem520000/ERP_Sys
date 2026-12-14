@@ -6,6 +6,10 @@
  * - every unsafe request sends a fresh `Idempotency-Key` (one per browser
  *   attempt; the BFF generates one when absent);
  * - responses are narrowed into the same `ApiResult` the server side uses.
+ *
+ * PHASE-062 (W-221 — T-13; FD-35): every READ is duration-observed —
+ * a call over SLOW_QUERY_BUDGET_MS dispatches SLOW_QUERY_EVENT (the
+ * SlowQueryNotice's own door); the observation never alters results.
  */
 import {
   CSRF_COOKIE,
@@ -45,6 +49,22 @@ function randomId(): string {
   return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
+/** PHASE-062 (W-221 — FD-35): the slow-read budget — a BFF read at or
+ * above this many milliseconds dispatches the slow-query event (the
+ * affordance's honest threshold: well past a normal list read, never
+ * a nag). */
+export const SLOW_QUERY_BUDGET_MS = 1500;
+
+/** The slow-query affordance's event name (`erp:slow-query`). */
+export const SLOW_QUERY_EVENT = "erp:slow-query";
+
+/** The event detail the SlowQueryNotice consumes (CustomEvent's detail). */
+export interface SlowQueryDetail {
+  readonly path: string;
+  readonly elapsed: number;
+  readonly status: number;
+}
+
 export async function bffFetch<T>(
   path: string,
   init: { method?: string; body?: unknown } = {},
@@ -64,10 +84,32 @@ export async function bffFetch<T>(
     body = JSON.stringify(init.body);
   }
 
+  // PHASE-062 (W-221 — T-13; FD-35 — the slow-query affordance): the
+  // DURATION OBSERVATION — every BFF call is timed and an over-budget
+  // read dispatches the `erp:slow-query` CustomEvent (the SlowQueryNotice
+  // toast listens; the threshold rides the event, never a hard-coded
+  // toast). Writes are exempt (a slow post is the idempotency plane's
+  // own story); the observer NEVER alters the call's own result.
+  const startedAt = Date.now();
+  const observeSlow = (status: number): void => {
+    const elapsed = Date.now() - startedAt;
+    if (
+      SAFE_METHODS.has(method) &&
+      elapsed >= SLOW_QUERY_BUDGET_MS &&
+      typeof window !== "undefined" &&
+      typeof window.dispatchEvent === "function"
+    ) {
+      window.dispatchEvent(
+        new CustomEvent(SLOW_QUERY_EVENT, { detail: { path, elapsed, status } }),
+      );
+    }
+  };
+
   let response: Response;
   try {
     response = await fetch(`/api/bff/${path}`, { method, headers, body, credentials: "same-origin" });
   } catch {
+    observeSlow(0);
     return {
       ok: false,
       status: 0,
@@ -83,14 +125,17 @@ export async function bffFetch<T>(
   // narrow into (the passthrough BFF now returns a proper empty 204 —
   // see the route's dated note).
   if (response.status === 204) {
+    observeSlow(response.status);
     return { ok: true, data: undefined as T, meta: undefined };
   }
   const json = parseJsonOrUndefined(await response.text());
   if (isSuccessEnvelope(json)) {
+    observeSlow(response.status);
     // P4-T12a: cursor-pagination meta (hasMore/nextCursor) rides along for
     // paginated endpoints; single-object endpoints simply carry no meta.
     return { ok: true, data: json.data as T, meta: paginatedMetaOf(json) };
   }
+  observeSlow(response.status);
   const error = errorBodyOf(json);
   return {
     ok: false,

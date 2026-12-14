@@ -89,6 +89,17 @@ export default async function SettingsPage({
             roles={roles.ok ? roles.data.tenantRoles : null}
           />
         )}
+        {/* PHASE-062 (W-221 — T-13; UX-02): the settings door to the
+            in-app Terms/Privacy statement (the public pages complete in
+            PHASE-065 per the phase doc's own letter). */}
+        <p className="text-xs text-gray-500">
+          <a
+            href={`/${localeValue}/legal`}
+            className="underline-offset-2 hover:text-gray-700 hover:underline"
+          >
+            {d.settingsLegalLink}
+          </a>
+        </p>
       </div>
     );
   }

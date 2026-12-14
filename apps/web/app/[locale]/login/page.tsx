@@ -104,6 +104,17 @@ export default async function LoginPage({
           {d.loginSecurityLink}
         </a>
       </p>
+      {/* PHASE-062 (W-221 — T-13; UX-02): the Terms/Privacy door — the
+          in-app statement's reading (the PUBLIC pages complete in
+          PHASE-065 per the phase doc's own letter). */}
+      <p className="text-xs text-gray-500">
+        <a
+          href={`/${locale}/legal`}
+          className="underline-offset-2 hover:text-gray-700 hover:underline"
+        >
+          {d.loginTermsPrivacyLink}
+        </a>
+      </p>
     </PublicShell>
   );
 }

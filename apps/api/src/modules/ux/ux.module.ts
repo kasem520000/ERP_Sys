@@ -24,6 +24,8 @@ import { PrintStudioController } from "./presentation/print-studio.controller";
 import { PrintStudioService } from "./application/print-studio-service";
 import { RealtimeController } from "./presentation/realtime.controller";
 import { RealtimeGateway } from "./presentation/realtime.gateway";
+import { GuidanceController } from "./presentation/guidance.controller";
+import { GuidanceService } from "./application/guidance-service";
 import { CommunicationModule } from "../communication/communication.module";
 import { AuditModule } from "../audit/audit.module";
 import { NotificationsModule } from "../notifications/notifications.module";
@@ -72,6 +74,7 @@ import { FilesModule } from "../files/files.module";
     RecordPlaneController,
     PrintStudioController,
     RealtimeController,
+    GuidanceController,
   ],
   providers: [
     UiPreferencesService,
@@ -81,6 +84,7 @@ import { FilesModule } from "../files/files.module";
     RecordPlaneService,
     PrintStudioService,
     RealtimeGateway,
+    GuidanceService,
     {
       provide: BULK_JOB_ENQUEUER_TOKEN,
       useFactory: (jobs: JobsService): BulkJobEnqueuer => {

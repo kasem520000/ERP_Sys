@@ -34,6 +34,7 @@ import {
   type ReportRunSummary,
 } from "../lib/api-types";
 import { bffFetch } from "../lib/client-api";
+import { stampChecklistAct } from "../lib/checklist";
 import { cx } from "../lib/cx";
 import { formatMessage, localizedApiError } from "../lib/messages";
 import { Card } from "./card";
@@ -514,6 +515,10 @@ export function ReportWorkspace({
       setCurrentRunId(outcome.data.runId);
       setBusy(null);
       void refreshRuns();
+      // PHASE-062 (W-221 — TB-15): the checklist's report stamp at the
+      // run's success moment (the fire-and-forget law — guidance
+      // state, never a gate).
+      stampChecklistAct("REPORT_RUN");
       return;
     }
     // job path — poll the run row every 2s up to 60s (stage display)
@@ -536,6 +541,9 @@ export function ReportWorkspace({
         setBusy(null);
         setPollStage(null);
         void refreshRuns();
+        // PHASE-062 (W-221 — TB-15): the job path's report stamp at the
+        // SUCCEEDED poll (the same fire-and-forget law).
+        stampChecklistAct("REPORT_RUN");
         if (!loaded) {
           return;
         }
