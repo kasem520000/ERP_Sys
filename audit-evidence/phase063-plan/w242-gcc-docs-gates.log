@@ -1,0 +1,186 @@
+PHASE-063 W-242 (T-12 — THE GCC MATRIX + OM/BH VAT + THE DOCS CANON, step 3 —
+THE GATES WINDOW + the evidence envelope) — the wave's gates at the final head
+46d801b7 (2026-12-15, tree clean, remote = local verified by ls-remote at the
+open AND at the close). The wave's commits: step 1 `8515d348` — the GCC
+e-invoicing readiness matrix's documentation completion (the JO reference row
+from the W-240 GATE record + the BH/KW/OM/QA staged reuse plan + the dated
+completion note) + the OM/BH VAT return-worksheet depth (§8a in om.md/bh.md on
+the EXISTING tax engine) + the jo.md stub row + the COUNTRY_PACKS dated note;
+step 2 `46d801b7` — the JoFotara NAV row (NAV_ITEMS 197 → 198, the D-15 bind
+closes: the plan's +3 = seasons W-236 + islamic-finance W-239 + jofotara
+W-242) + the gate-board web surface + the docs canon (NAVIGATION_MODEL §1.21 ·
+FEATURE_CATALOG the 063 pack · SUBSCRIPTION_AND_ENTITLEMENTS the five flags ·
+AUTHORIZATION_MATRIX §3.39 the ledger-closing note + the recount); step 3 this
+window — the gates + this evidence envelope ALONE. The wave shape: the touched
+families (web + contracts) + the standing fast CLIs + the typechecks/lint, one
+gate at a time, every verdict PARSED from the vitest/CLI summary lines (the
+W-170 law), the preview localhost:3000 RESIDENT + UNTOUCHED throughout (the
+durable /tmp-served prebuilt arrangement — HTTP 200 verified at the open, at
+the close, and six times at [15]).
+
+[1] THE NEW + TOUCHED WEB SUITES standalone (the wave's own increment first,
+    the standalone discipline): jofotara-gate-board 4/4 (the api's gate record
+    rendered VERBATIM — the adapter/country/REFUSED badge, the four unmet gate
+    items, the five owner-driven live-path steps, the gate law; the discipline
+    note; THE ABSENT AFFORDANCE — zero buttons on the board, the clearance act
+    lives only at the api seam where it ALWAYS refuses typed; the AR parity) ·
+    jofotara-nav-rows 2/2 (the declared row exact + the count 197 → 198) · the
+    five re-anchored nav-rows families (analytics 12 · governance 4 ·
+    payments-commerce 5 · season-packs 2 · islamic-finance 2) — TOGETHER 7
+    files / 31 tests ALL GREEN, exit 0.
+
+[2] THE CONTRACTS PACKAGE (the NAV row's own plane): the full suite Test
+    Files 3 passed (3) · Tests 70 passed (70) — exit 0, 1.22s (68 + the two
+    new J-pins; the navigation-registry suite alone 14/14 — the two flipped
+    198 pin sites + the new J1/J2 suite: the declared row exact + the
+    vanishing law — an unflagged tenant never sees the row, an unpermissioned
+    session on a flagged tenant sees neither the row NOR the board). The
+    contracts typecheck (direct tsc, heap-2560) exit 0 zero diagnostics.
+
+[3] THE FULL WEB BATTERY: Test Files 173 passed (173) · Tests 1,049 passed
+    (1,049) — exit 0, 184.01s — the W-241 baseline 171/1,043 + the wave's
+    EXACT parsed increment +2 files (jofotara-gate-board + jofotara-nav-rows)
+    / +6 tests (4 + 2).
+
+[4] THE WEB TYPECHECK — the pinned heap-2560 direct tsc (NODE_OPTIONS=
+    --max-old-space-size=2560, tsc --noEmit -p tsconfig.json at apps/web)
+    exit 0 FIRST RUN, ZERO diagnostics, beside the RESIDENT preview (the STOP
+    branch NOT needed this window).
+
+[5] THE WEB LINT: eslint . exit 0 — ZERO errors, ZERO warnings.
+
+[6] THE API TYPECHECK — the pinned heap-2560 direct tsc exit 0, ZERO
+    diagnostics (the shared @erp/contracts additive-row safety: the api's
+    only NAV_ITEMS references are docblock comments — no code consumer, no
+    pin; the api battery itself UNTOUCHED this wave — it stands at the W-241
+    baseline 145/1,792, no api file modified; the FULL battery rides W-244).
+
+[7] docs:validate: 35/35 checks passed — exit 0 (re-run at 20:52 UTC at the
+    final head, after EVERY docs edit of both steps; the GCC matrix + om/bh/
+    jo/COUNTRY_PACKS edits of step 1 and the NAVIGATION_MODEL/FEATURE_CATALOG/
+    SUBSCRIPTION/AUTHORIZATION_MATRIX edits of step 2 all re-proved).
+
+[8] check:id-ledger: 0 errors, 0 warnings — implemented G 79 · INV 44 ·
+    BR 108 | reservations 8 phases, 1 id (the ONE remaining reservation is
+    INV-045, PHASE-064's — never written here, لا كتابة خارجها) | 68 phase
+    docs scanned (95 claim ids, 2,517 reference ids). The implemented G 79
+    UNCHANGED — this wave adds NO golden row (G-79 stays the phase's one and
+    only; its golden rides W-244's full DB sweep).
+
+[9] check:permissions-drift: OK — matrix 472 keys, seed 472 keys — 472 = 472
+    zero-drift (the NAV row binds the country-pack family's 0231-seeded
+    EXISTING key localization.country-packs.manage — the §12 module-register
+    reuse rule: consumed never re-registered, NO new key; the GCC/OM/BH wave
+    adds ZERO keys and ZERO routes by design).
+
+[10] check:i18n-parity: ar=11,102 keys, en=11,102 keys — 11,102 = 11,102,
+    100% key parity, no empty values — THE PLAN'S OWN BAND: the W-241 baseline
+    11,090 + the wave's 12 new keys (the jofotara gate-board chrome — the
+    master plan §0b's own i18n budget line "JoFotara ~15"; every key present
+    on ALL THREE sides: interface + ar + en).
+
+[11] check:mobile-i18n: ar=371 keys, en=371 keys — 371 = 371, no empty
+    values — UNCHANGED (the canon spine assigns T-12 to docs/web; the mobile
+    parity suite stays standing).
+
+[12] check:capabilities-matrix: PASS — "capabilities matrix and fixture
+    agree: every implemented claim carries a gate, every ✓ row has a fixture
+    row, every deferral is annotated" (rows: PASS 25 · DEFERRED 3 · n/a 16).
+
+[13] THE NAV RECOUNT (the wave's own binding constant, tsx-re-derived from
+    the registry array): NAV_ITEMS = 198 · NAV_GROUPS = 17 — the D-15 bind
+    CLOSES at 198 (195 + seasons + islamic-finance + jofotara), no new group.
+
+[14] THE ROUTE_PERMISSIONS TSX RECOUNT (the W-225 discipline, both sides of
+    the ledger): ROUTE_PERMISSIONS = 1,769 · SESSION_ROUTES = 73 ·
+    PUBLIC_ROUTES = 33 — the 27 localization route rows re-derived and
+    re-split exactly as the §3.39 ledger documents them (seasons.manage 12 ·
+    the islamic-finance pair 12 · country-packs.manage 3); the matrix's
+    three dated route notes (W-236 1,742→1,754 · W-238 1,754→1,766 · W-240
+    1,766→1,769) RECONCILE the recounted 1,769 exactly — the dispatch's
+    matrix-vs-registry verification SATISFIED.
+
+[15] The sandbox preview at localhost:3000 (the canonical my-project app —
+    NEVER the ERP app): RESIDENT + UNTOUCHED the whole window — HTTP 200 at
+    the open, six consecutive 200s at the close (20:52:12 UTC). The durable
+    /tmp/myproject-preview arrangement held; the STOP branch never fired
+    (no typecheck OOM — first-run greens beside the live preview, the
+    envelope varies run-to-run, disclosed).
+
+THE HONEST DISCLOSURES (verbatim, the wave's own record):
+
+- THE D-09 COUNTRY-DATA LAW (binding on this wave's every cell — the master
+  plan's own letter): the GCC readiness matrix is DOCUMENTATION, never an
+  adapter — NO regime fact, date, threshold, or format is asserted beyond
+  the repo's own records: every Jordan fact in the JO row comes from the
+  W-240 GATE record itself (the four unmet gates, the DRAFTED/REFUSED
+  vocabulary, zero tables/credentials/live calls); every OM/BH rate/window
+  fact comes from the seeded PHASE-009 pack rows already carrying
+  REQUIRES_VERIFICATION with verified_at NULL; the KW/QA staging states
+  come from their compliance files' own baseline records. The BH/KW/OM/QA
+  staged reuse plan documents what the platform ALREADY SHIPS that a
+  future verified mandate would bind — it asserts NO mandate, NO date, NO
+  requirement for any jurisdiction. The OM/BH worksheet depth rides the
+  EXISTING tax engine (the tax.vat-return contract at jurisdiction OM/BH —
+  zero new engine surface, the 054 substrate); the official return form's
+  box structure, filing frequency, and threshold amounts are NOT asserted
+  anywhere and freeze only at the verification protocol.
+
+- THE WEB-SURFACE READING (disclosed — this wave's one plan-interpretation
+  decision): the master plan's NAV budget binds the third row (NAV_ITEMS
+  198, group 10, the ZATCA/ETA adjacency) and the row needs its route's own
+  surface — the gate-board page is the stub's HONEST minimal surface (the
+  api's ONLY status surface: GET /localization/jofotara/gate — the record
+  rendered VERBATIM, zero client-side recomputation; NO clearance
+  affordance ever renders, the absent affordance never a fake one). The
+  master plan's own i18n budget line "JoFotara ~15" anticipated exactly
+  this surface; the wave consumed 12 of the band. When verification lifts
+  the stub, the surface grows through the documented owner-driven path —
+  never before.
+
+- THE I18N COUNT DELTA (disclosed): the standing baseline 11,090 moved to
+  11,102 (+12, the jofotara keys on all three dictionary sides) — the
+  parity check itself green (100% parity, no empty values); the dispatch's
+  "(11,090)" line was the W-241 standing count, honestly superseded by this
+  wave's plan-budgeted keys. check:mobile-i18n 371 UNCHANGED.
+
+- THE API-BATTERY SCOPE (disclosed): the wave touches web + contracts +
+  docs only — ZERO api files modified (the api typecheck re-run as the
+  shared-package safety, exit 0). The FULL api battery stands at its W-241
+  baseline 145/1,792 and rides W-244's full sweep; the FULL web battery
+  is captured fresh at [3] (173/1,049).
+
+- THE BATTERY INVOCATION CATCH (a harness class, never a test failure):
+  the first full-battery attempt passed vitest the non-flag --concurrency=1
+  (CACError "Unknown option --concurrency" — that flag belongs to the
+  turbo/tsc plane, not the vitest CLI); the re-run the standing way (direct
+  vitest + the heap-2560 ceiling) parsed 173/1,049 exit 0.
+
+- NO-DB-WINDOW (zero migrations — the chain stays 231; zero DB specs
+  touched; the G-79 golden rides W-244's full DB sweep, the W-240 note
+  stands).
+
+- NOTHING ELSE hit this window — every gate GREEN on the FIRST RUN at the
+  final tree; no stop-branch, no restore, no lint catch, no drift, no
+  orphan; the disk floor comfortable (2.7G free against the 1.4G floor).
+
+THE DELIVERED CONSTANTS (the wave's ledger): the chain 231 · the drift
+472 = 472 · ROUTE_PERMISSIONS 1,769 (recounted, the §3.39 ledger reconciled)
+· SESSION_ROUTES 73 · PUBLIC_ROUTES 33 · NAV_ITEMS 197 → 198 (17 groups —
+the D-15 bind CLOSED) · the web battery 171/1,043 → 173/1,049 (+2 files +6
+tests) · the contracts suite 3/70 (+2) · the api battery 145/1,792 UNCHANGED
+(no api file touched) · i18n 11,090 → 11,102 (+12, the plan's own band) ·
+mobile 371 · docs 35/35 · the id-ledger implemented G 79 · the registry 159 /
+the window 62 UNCHANGED (the docs wave adds no report contract — the 063
+rows all landed at their own waves: W-237 + W-241, verified complete against
+the plan's canon list) · the GCC matrix DELIVERED as documentation (the JO
+row + the BH/KW/OM/QA staged reuse plan) · the OM/BH worksheet depth
+DOCUMENTED on the existing engine.
+
+W-242 CLOSED — T-12 delivered in the wave's three commits: 8515d348 (step 1
+the matrix + the country-pack depth) + 46d801b7 (step 2 the NAV row + the
+gate board + the docs canon) + this window (step 3 the gates + this evidence
+envelope). Next per the wave ledger: W-243 (T-13 — the Arabic-Indic numerals
+completion: ٠١٢٣٤٥٦٧٨٩ across all numeric surfaces per the 062-stored flag +
+the per-font digit-shape verification + the exports' ASCII-in-machine-fields
+law). NOT production approval — تسليم لا قبول.
