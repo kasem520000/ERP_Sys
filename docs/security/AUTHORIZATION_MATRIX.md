@@ -1896,6 +1896,28 @@ deferred-post + batch-print surfaces' own planes at W-233.
 > closed-catalog key is dead config under the L4-only law; its DEFAULT-OFF letter is
 > honored at the W-233 service floor, never at the entitlement plane).
 
+> **[Dated 2026-12-15 (PHASE-063 W-236 — T-06, the season packs; the family's FIRST
+> route rows): ROUTE_PERMISSIONS 1,742 → 1,754 — TWELVE routes, every one on the
+> STANDING 0231-seeded key `localization.seasons.manage`; NO new permission key (the
+> drift count stays 472 = 472).]** The seasonal register's own plane under
+> `/api/v1/localization/season-packs` (the pack CRUD POST/GET/GET:id/PATCH:id + the
+> frozen lifecycle acts `:id/activate` + `:id/archive` + the demand-profile register
+> GET/PUT `:id/demand-profiles` + DELETE `:id/demand-profiles/:itemId` + the seasonal
+> budget MATERIALIZATION `:id/budget` + the seasonal shift APPLY `:id/shift-pattern`)
+> and the Hijri window DERIVATION read `/api/v1/localization/season-windows` — the
+> Umm al-Qura single source (the W-231 service's own hijriMonthBounds, never duplicated
+> calendar math; the derived window carries its REQUIRES_VERIFICATION disclosure).
+> Every route rides the family flag `localization.seasons` at the controller's
+> RequireFeature (W-230's closed catalog, CONSUMED — an unflagged tenant gets the typed
+> feature refusal, never a half-family) + the family's single management key (the
+> plan's own family-key reading, the sales.rebates precedent). The engine-consumption
+> seams surface the EXISTING engines' own typed refusals — the budget materialization
+> through the standing budgeting services (a real DRAFT budget + grid, never a parallel
+> budgets table) and the shift apply through the 045 roster engine (never a second
+> roster engine); the 043 demand hook itself is a FLAG-GATED read inside the MRP run
+> (fail-closed inert when unflagged — NO route of its own). The web surfaces ride the
+> next step's own increment.
+
 ## 4. Segregation of duties & approval limits
 
 1. **Creator ≠ approver** for every approval-separated action, unless the tenant enables

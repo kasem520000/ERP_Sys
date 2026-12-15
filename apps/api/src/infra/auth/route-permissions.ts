@@ -9756,6 +9756,84 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/communication/messages",
     permission: "communication.templates.manage",
   },
+  // PHASE-063 (W-236 — T-06, D-05, dated 2026-12-15): THE SEASON PACKS —
+  // the localization family's FIRST routes (the family's earlier 063
+  // waves were pure services consumed at other modules' seams; the
+  // seasonal register is its own plane): the pack CRUD + the frozen
+  // lifecycle (activate/archive), the per-item demand profiles (the
+  // 043 reorder feed's authoring register), the seasonal budget
+  // MATERIALIZATION (a real DRAFT budget + grid through the EXISTING
+  // budgeting services), the seasonal shift APPLY (the EXISTING 045
+  // roster engine over the pack window), and the Hijri window
+  // DERIVATION read (the Umm al-Qura single source — the create
+  // form's picker). EVERY route rides the family's single
+  // 0231-seeded key localization.seasons.manage (the plan's own
+  // family-key reading, the sales.rebates precedent) + the family
+  // flag localization.seasons at the controller's RequireFeature (an
+  // unflagged tenant gets the typed feature refusal, never a
+  // half-family). ROUTE_PERMISSIONS 1,742 → 1,754 (the 063 API waves'
+  // first increment; the Islamic-finance family + the country-pack
+  // config + the JoFotara drafts ride their own waves).
+  {
+    method: "POST",
+    path: "/api/v1/localization/season-packs",
+    permission: "localization.seasons.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/localization/season-packs",
+    permission: "localization.seasons.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/localization/season-packs/:id",
+    permission: "localization.seasons.manage",
+  },
+  {
+    method: "PATCH",
+    path: "/api/v1/localization/season-packs/:id",
+    permission: "localization.seasons.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/localization/season-packs/:id/activate",
+    permission: "localization.seasons.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/localization/season-packs/:id/archive",
+    permission: "localization.seasons.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/localization/season-packs/:id/demand-profiles",
+    permission: "localization.seasons.manage",
+  },
+  {
+    method: "PUT",
+    path: "/api/v1/localization/season-packs/:id/demand-profiles",
+    permission: "localization.seasons.manage",
+  },
+  {
+    method: "DELETE",
+    path: "/api/v1/localization/season-packs/:id/demand-profiles/:itemId",
+    permission: "localization.seasons.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/localization/season-packs/:id/budget",
+    permission: "localization.seasons.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/localization/season-packs/:id/shift-pattern",
+    permission: "localization.seasons.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/localization/season-windows",
+    permission: "localization.seasons.manage",
+  },
 ];
 
 /**

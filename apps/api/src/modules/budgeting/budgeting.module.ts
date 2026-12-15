@@ -49,7 +49,12 @@ import { BudgetingController } from "./presentation/budgeting.controller";
   // PHASE-040: the grid import service joins the exports — the onboarding
   // module's BUDGETS kind delegates its dry-run/commit to this service
   // (the PHASE-028 whole-grid-replace contract, unchanged).
-  exports: [ControlGuard, ConsumptionService, BudgetGridService, ImportService],
+  // PHASE-063 (W-236 — T-06): the version service joins the exports — the
+  // localization module's seasonal budget MATERIALIZATION creates its DRAFT
+  // budget through THIS service (the existing budgeting planes' own create
+  // path: the natural key, the audit row, the DRAFT-only floor — the season
+  // pack is a consumer, never a parallel budgets table).
+  exports: [ControlGuard, ConsumptionService, BudgetGridService, ImportService, BudgetVersionService],
 })
 export class BudgetingModule implements OnModuleInit {
   constructor(

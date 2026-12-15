@@ -1,6 +1,7 @@
 import { DomainError } from "@erp/domain-core";
 
 import type { TafqeetCurrencyCode } from "./tafqeet-data";
+import type { SeasonStatus } from "./season-packs";
 
 /**
  * PHASE-063 (W-231 — T-01, D-03): the localization family's typed
@@ -149,5 +150,76 @@ export class TafqeetCurrencyUnknownError extends DomainError {
         `add the currency's data row (D-04: the map is extensible data, never a guessed unit)`,
       details,
     );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// PHASE-063 (W-236 — T-06, D-05): the season-packs family's typed errors —
+// the seasonal register's validation floor + the lifecycle gate + the
+// two engine-consumption refusals (the same typed fail-closed shape the
+// family has carried since W-231; the family's routes are the 063
+// service waves' own — the seasons CRUD + the demand profiles + the
+// budget materialize + the shift apply, all under
+// localization.seasons.manage).
+// ---------------------------------------------------------------------------
+
+/** A season pack's shape is not a registrable window (a bad kind, a
+ * malformed/inverted window, a bad name length, a bad template
+ * payload) or a demand profile's shape is not a registrable uplift —
+ * the validation floor; never a guessed season. */
+export class SeasonPackInvalidError extends DomainError {
+  constructor(reason: string) {
+    super("SEASON_PACK_INVALID", `Season pack refused: ${reason}`, { reason });
+  }
+}
+
+/** The pack id does not resolve (foreign/unknown ids are 404-shaped —
+ * A7: RLS makes them indistinguishable). */
+export class SeasonPackNotFoundError extends DomainError {
+  constructor(packId: string) {
+    super("SEASON_PACK_NOT_FOUND", `Season pack not found: ${packId}`, { packId });
+  }
+}
+
+/** The requested lifecycle move is not one of the frozen transitions
+ * (draft → active → archived; the audited moves only). */
+export class SeasonPackStateError extends DomainError {
+  constructor(details: { packId: string; from: SeasonStatus; to: SeasonStatus }) {
+    super(
+      "SEASON_PACK_STATE_INVALID",
+      `Season pack ${details.packId}: the move ${details.from} → ${details.to} is not a legal transition (draft → active → archived, the frozen machine)`,
+      details,
+    );
+  }
+}
+
+/** The seasonal budget template cannot be materialized into the target
+ * fiscal year (no period overlaps the pack window, or the window
+ * covers no day of the year) — the honest refusal; never a silently
+ * empty budget. */
+export class SeasonBudgetWindowError extends DomainError {
+  constructor(details: {
+    packId: string;
+    fiscalYearId: string;
+    windowStart: string;
+    windowEnd: string;
+    reason: "NO_OVERLAPPING_PERIOD";
+  }) {
+    super(
+      "SEASON_BUDGET_WINDOW_OUT_OF_YEAR",
+      `Season budget refused: the pack window ${details.windowStart}…${details.windowEnd} overlaps no period of fiscal year ${details.fiscalYearId} — pick the fiscal year the season falls in; never a silently empty budget`,
+      details,
+    );
+  }
+}
+
+/** The seasonal shift pattern is not a payload the 045 roster engine
+ * applies (not exactly 7 entries, a bad shift id, or the pack window
+ * exceeds the engine's rotation horizon cap) — the engine's own
+ * validation surfaced as the season family's typed refusal; the
+ * engine itself stays the single roster authority. */
+export class SeasonShiftPatternError extends DomainError {
+  constructor(reason: string) {
+    super("SEASON_SHIFT_PATTERN_INVALID", `Seasonal shift pattern refused: ${reason}`, { reason });
   }
 }

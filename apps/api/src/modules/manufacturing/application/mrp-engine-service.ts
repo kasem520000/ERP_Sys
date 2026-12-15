@@ -3,6 +3,11 @@ import { Decimal } from "@erp/domain-core";
 
 import { AuditService } from "../../audit/api/audit";
 import { requireActiveWarehouse } from "../../inventory/application/movement-core";
+import { tenantActiveEntitlements } from "../../tenancy/infrastructure/tenancy.store";
+import { requireTenantContext } from "../../../infra/db/tenant-context";
+import { liftDirectTerms } from "../../localization/application/season-demand";
+import { SEASONS_FEATURE_FLAG } from "../../localization/domain/season-packs";
+import * as seasonStore from "../../localization/infrastructure/season-packs.store";
 import * as store from "../infrastructure/planning.store";
 import {
   computeLowLevelCodes,
@@ -490,6 +495,26 @@ export class MrpEngineService {
         salesOrderLineId: line.salesOrderLineId,
       });
     }
+    // PHASE-063 (W-236 — T-06, D-05): THE SEASONAL DEMAND HOOK — the
+    // 043 engine's own demand assembly widened with the season packs'
+    // per-item uplift profiles. THE LAW: 063 never re-implements
+    // reorder math — the localization module's PURE lift helper
+    // (liftDirectTerms) multiplies the DIRECT demand already assembled
+    // above (MPS + unreserved firm sales) IN PLACE by the active
+    // season's multiplier (1 + upliftPct/100) × (demandFactor ?? 1) —
+    // a profiled item's suggestion is LIFTED exactly by its active
+    // season's multiplier (the acceptance's own law: a Ramadan
+    // profile lifts a seeded item's reorder suggestion), and the
+    // lifted term keeps its OWN kind + lineage (the committed 0076
+    // demand_kind catalog admits no parallel kind — the lift is a
+    // multiplier on the direct terms, never a second demand row).
+    // The store read is the gated one (ACTIVE packs whose Gregorian
+    // window covers the run's as-of date; ONE deterministic profile
+    // per item — two overlapping seasons never compound); the flag
+    // gate (localization.seasons — W-230's closed catalog, CONSUMED)
+    // and a failed read are FAIL-CLOSED INERT: no lift, the run
+    // itself NEVER breaks (the tafqeet-on-screen precedent).
+    await this.applySeasonalLift(asOfDate, demandByItem);
     for (const row of qualifiedOnHand) {
       if (!planningItems.has(row.itemId)) continue;
       pushSupply(row.itemId, {
@@ -876,5 +901,84 @@ export class MrpEngineService {
     if (supplyLineInserts.length > 0) await store.insertMrpSupplyLines(supplyLineInserts);
     const created = await store.insertMrpSuggestions(suggestionInserts);
     return created;
+  }
+
+  /**
+   * PHASE-063 (W-236 — T-06, D-05): THE SEASONAL DEMAND HOOK — the
+   * run's OWN direct demand lifted IN PLACE by the active season's
+   * multiplier. THE GATES, in order: (1) the family flag
+   * (localization.seasons — W-230's closed catalog, CONSUMED) — an
+   * unflagged tenant plans with NO seasonal lift, exactly the pre-wave
+   * engine; (2) the store read (ACTIVE packs whose Gregorian window
+   * covers the run's as-of date — the "the season is ON" gate; ONE
+   * deterministic profile per item, so two overlapping seasons never
+   * compound their lifts); (3) the localization module's PURE lift
+   * helper (liftDirectTerms) multiplies the profiled item's DIRECT
+   * terms (MPS + SALES_ORDER) IN PLACE — the lifted term KEEPS its own
+   * kind + lineage verbatim (the committed 0076 demand_kind catalog —
+   * MPS · SALES_ORDER · SAFETY_STOCK · BOM_EXPLOSION · SUBSTITUTION —
+   * admits no parallel kind: the lift is a multiplier on the direct
+   * terms, never a second demand row, and the run's snapshot stays the
+   * 043 evidence shape). FAIL-CLOSED INERT: the unflagged path, the
+   * no-profile path, and ANY failed read leave the terms untouched —
+   * the run itself NEVER breaks (the tafqeet-on-screen precedent).
+   */
+  private async applySeasonalLift(
+    asOf: string,
+    demandByItem: ReadonlyMap<string, DemandTerm[]>,
+  ): Promise<void> {
+    try {
+      if (demandByItem.size === 0) {
+        return;
+      }
+      const context = requireTenantContext();
+      const entitled = (
+        await tenantActiveEntitlements(context.tenantId)
+      ).some((row) => row.featureKey === SEASONS_FEATURE_FLAG);
+      if (!entitled) {
+        return;
+      }
+      const profiles = await seasonStore.listActiveSeasonProfiles(
+        [...demandByItem.keys()],
+        asOf,
+      );
+      if (profiles.length === 0) {
+        return;
+      }
+      const profileByItem = new Map(
+        profiles.map((profile) => [profile.itemId, profile]),
+      );
+      for (const [itemId, terms] of demandByItem) {
+        const profile = profileByItem.get(itemId);
+        if (profile === undefined) {
+          continue;
+        }
+        // The run's OWN direct demand only (MPS + SALES_ORDER): the
+        // lift multiplies the base demand in place — never a
+        // kernel-internal term (the safety gap, an explosion leg, or a
+        // substitution shift, which are not assembled yet at this
+        // point in the run and are never the season's to lift).
+        const direct = terms.filter(
+          (term) => term.kind === "MPS" || term.kind === "SALES_ORDER",
+        );
+        if (direct.length === 0) {
+          continue;
+        }
+        const lifted = liftDirectTerms(direct, profile);
+        // Splice the lifted terms back into the map's own arrays — the
+        // order and the array identity are preserved, so the leveled
+        // walk below reads the lifted demand verbatim.
+        let cursor = 0;
+        for (let index = 0; index < terms.length; index += 1) {
+          const term = terms[index]!;
+          if (term.kind === "MPS" || term.kind === "SALES_ORDER") {
+            terms[index] = lifted[cursor++]!;
+          }
+        }
+      }
+    } catch {
+      // The fail-closed degrade: a seasonal read never breaks the run —
+      // the un-lifted direct demand nets exactly as the pre-wave engine.
+    }
   }
 }

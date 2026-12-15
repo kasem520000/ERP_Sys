@@ -85,6 +85,7 @@ import { UxModule } from "./modules/ux/ux.module";
 import { SyncModule } from "./modules/sync/sync.module";
 import { GovernanceModule } from "./modules/governance/governance.module";
 import { PlatformOpsModule } from "./modules/platform_ops/platform_ops.module";
+import { LocalizationModule } from "./modules/localization/localization.module";
 import { AuditEventsController } from "./modules/audit/presentation/audit-events.controller";
 import { FeatureEntitlementsGuard } from "./infra/auth/feature-entitlements.guard";
 import { UsageLimitGuard } from "./infra/auth/usage-limit.guard";
@@ -154,6 +155,12 @@ import { UsageLimitGuard } from "./infra/auth/usage-limit.guard";
     // end-to-end timings — H-19's honest closure); the later 059
     // service waves join it.
     PlatformOpsModule,
+    // PHASE-063 (W-236 — T-06): the localization module's first controller
+    // plane — the season packs register (the family's pure services — the
+    // Umm al-Qura calendar, the prayer hints, the Tafqeet platform — ride
+    // other modules' seams; this wave's seasonal register owns the
+    // family's routes under localization.seasons.manage).
+    LocalizationModule,
   ],
   controllers: [HealthController, AuditEventsController],
   providers: [
