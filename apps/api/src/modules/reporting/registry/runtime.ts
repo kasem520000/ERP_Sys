@@ -84,6 +84,7 @@ const SOURCE_MODULES: readonly DataSourceModule[] = [
   "analytics", // PHASE-057 (W-128 — T-13, D-15, dated 2026-12-08): the analytics registers' own reads (report_schedules × report_runs.delivery — the F-7 closure's evidence ledger · kpi_definitions × kpi_snapshots — the materialized trend values; the surfaces the two W-128 contracts read verbatim)
   "governance", // PHASE-058 (W-148 — T-15, D-22, dated 2026-12-09): the governance registers' own reads (data_subject_requests — the SLA aging band folded at the DB's own clock · fraud_cases × fraud_rules — the rule briefs joined from the rules register's own labels; the evidence payloads never selected — the surfaces the two W-148 contracts read verbatim)
   "platform_ops", // PHASE-059 (W-157 — T-05, D-21, dated 2026-12-10): the platform-ops registers' own reads (tenant_quotas — the utilization bands folded in SQL at the DB's own clock · tenant_backup_jobs — the recorded-drill evidence with the drift record + the SQL-extracted restore/verify timings; the surfaces the two W-157 contracts read verbatim)
+  "localization", // PHASE-063 (W-237 — T-07, dated 2026-12-15): the localization registers' own reads (season_packs — the W-236 seasonal register with the budget-template lines + the Gregorian windows · season_demand_profiles — the 043 demand feed's per-(pack,item) uplift register; the surfaces the season-comparison contract reads verbatim with the same-kind LAG comparison folded inside the query)
 ];
 
 const dataSourceSchema = z.object({
@@ -232,9 +233,16 @@ const MODULE_DATA_PHASE: Readonly<Record<DataSourceModule, number>> = Object.fre
   analytics: 57, // PHASE-057 (W-128 — T-13, D-15, dated 2026-12-08): the analytics module's own registers (report_schedules × report_runs.delivery — the F-7 evidence ledger the W-120 sweep writes · kpi_definitions × kpi_snapshots — the W-119 engine's materialized values; the query surfaces the two W-128 contracts read verbatim)
   governance: 58, // PHASE-058 (W-148 — T-15, D-22, dated 2026-12-09): the governance module's own registers (data_subject_requests — the DSR register the W-140 intake/verification/fulfillment ladder writes · fraud_cases × fraud_rules — the W-143 engine's own case queue + rules register; the query surfaces the two W-148 contracts read verbatim — the evidence payloads never selected)
   platform_ops: 59, // PHASE-059 (W-157 — T-05, D-21, dated 2026-12-10): the platform-ops module's own registers (tenant_quotas — the quota register the W-157 engine/seams/sweep writes · tenant_backup_jobs — the backup + recorded-drill register the W-154/W-156 machinery writes; the query surfaces the two W-157 contracts read verbatim)
+  localization: 62, // PHASE-063 (W-237 — T-07, dated 2026-12-15): the localization
+  // module's own registers (season_packs + season_demand_profiles — the 0229
+  // slots the W-236 service writes) read verbatim by the season-comparison
+  // contract; the module's data phase is the master plan §0b's own declared
+  // data-source-module registration slot — the window 61 → 62 declared at
+  // T-07's wave per the plan's own letter (the 060/061 widening precedent:
+  // the declared registration phase, never a silent count drift).
 });
 
-const REGISTERED_PHASE_WINDOW = 61; // PHASE-013 window, widened by the
+const REGISTERED_PHASE_WINDOW = 62; // PHASE-013 window, widened by the
 // delivering phases that registered contracts over real query surfaces:
 // 15 (industry reports) + 16 (the POS set) + 17 (distribution) + 18
 // (manufacturing) + 19 (CRM) + 26 (fixed assets) + 27 (notes/installments) +
@@ -274,6 +282,14 @@ const REGISTERED_PHASE_WINDOW = 61; // PHASE-013 window, widened by the
 // registers over the pos module's own 0212 loyalty registers; the pos
 // module's data phase itself widens 16 → 61 in MODULE_DATA_PHASE the
 // same increment — the window and the module phase move TOGETHER,
+// declared, never silent) + 62 (the PHASE-063 declaration — the W-237
+// widening, dated 2026-12-15: the localization.season-comparison
+// contract registers over the localization module's own 0229 season
+// registers (season_packs + season_demand_profiles, the W-236
+// delivery); the localization module's data phase itself registers
+// at 62 in MODULE_DATA_PHASE the same increment — the master plan
+// §0b's own letter "the window 61 → 62 (the data-source-module
+// window, declared at T-07's wave)" and the W-237 row's own number,
 // declared, never silent).
 
 /** Financial reports must carry the §11 minimum assertion set (§16 checklist). */

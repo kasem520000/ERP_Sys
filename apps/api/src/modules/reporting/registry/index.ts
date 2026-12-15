@@ -296,6 +296,13 @@ import { governanceFraudCaseSummaryContract } from "./governance/fraud-case-summ
 // computation.
 import { platformBackupHistoryContract } from "./platform_ops/backup-history.contract";
 import { platformQuotaUsageContract } from "./platform_ops/quota-usage.contract";
+// PHASE-063 (W-237 — T-07, dated 2026-12-15): the ONE 063 report contract
+// (REPORT_CATALOG's PHASE-063 row; the registry 156 → 157 — ALL PIN SITES
+// TOGETHER at the wave, the W-157 pattern): the season-over-season analytics
+// surface over the season_packs history — the localization data-source
+// module's registration (the §13 window 61 → 62 declared in the same
+// increment per the master plan §0b's own letter).
+import { localizationSeasonComparisonContract } from "./localization/season-comparison.contract";
 
 export const REPORT_CONTRACTS: readonly ReportContract[] = Object.freeze([
   // §1 financial statements
@@ -619,6 +626,17 @@ export const REPORT_CONTRACTS: readonly ReportContract[] = Object.freeze([
   // record + the SQL-extracted restore/verify timings).
   platformQuotaUsageContract,
   platformBackupHistoryContract,
+  // PHASE-063 (W-237 — T-07, dated 2026-12-15): the season-comparison
+  // report (REPORT_CATALOG's PHASE-063 row; the registry 156 → 157 — ALL
+  // PIN SITES TOGETHER at the wave, the W-157 pattern; the §13 window
+  // 61 → 62 declared in the same increment — the localization
+  // data-source module registers per the master plan §0b's own letter):
+  // the season-over-season analytics surface over the season_packs history
+  // — one row per pack with the register's own window/budget/profile folds
+  // paired with the previous pack of the SAME kind (the LAG fold inside
+  // the SQL), permission the family's single 0231-seeded key
+  // localization.seasons.manage (NO new key — the sales.rebates precedent).
+  localizationSeasonComparisonContract,
   // PHASE-053 (W-64 — T-15, dated 2026-12-04): the accounting-depth +
   // treasury-depth sets (REPORT_CATALOG's PHASE-053 rows; registry
   // 128 → 136 — ALL PIN SITES TOGETHER, the D-15 pattern): every figure

@@ -291,6 +291,14 @@ const KNOWN_PERMISSION_KEYS: ReadonlySet<string> = new Set([
   // registry meta-test's copy already carried them.
   "sales.rebates",
   "sales.forecasts",
+  // PHASE-063 (W-237 — T-07, dated 2026-12-15): the season-comparison
+  // report's key (the same §12 module-register convention — the contract
+  // rides the 0231-seeded family key the twelve /localization/season-packs
+  // routes ride: localization.seasons.manage; NO new key — the sales
+  // rebates one-key precedent, the master plan §0b's own bind; the
+  // W-189 boot-set-lag class honored: this copy extends in the SAME
+  // increment as the contract).
+  "localization.seasons.manage",
 ]);
 
 @Module({

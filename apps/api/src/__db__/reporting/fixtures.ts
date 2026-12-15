@@ -248,6 +248,13 @@ export const ALL_KNOWN_PERMISSIONS: ReadonlySet<string> = new Set([
   // session-plane routes ride; the W-134 mirror class: this reader's
   // copy extends in the SAME increment as the contract).
   "sales.rebates",
+  // PHASE-063 (W-237 — T-07, dated 2026-12-15): the season-comparison
+  // contract key (the same §12 convention — the contract rides the
+  // 0231-seeded localization.seasons.manage family key the twelve
+  // /localization/season-packs routes ride; NO new key — the sales.rebates
+  // one-key precedent; the W-134 mirror class: this reader's copy extends
+  // in the SAME increment as the contract).
+  "localization.seasons.manage",
   // PHASE-053 (0142 §1 seed, matrix §3.30 — W-64, T-15, dated
   // 2026-12-04): the accounting-depth + treasury-depth report keys
   // (the same §12 convention — the eight contracts ride the modules'
@@ -258,6 +265,34 @@ export const ALL_KNOWN_PERMISSIONS: ReadonlySet<string> = new Set([
   "treasury.forecasts.manage",
   "treasury.position.view",
   "treasury.guarantees.manage",
+  // PHASE-063 (W-237 — T-07, dated 2026-12-15) — THIS WAVE'S OWN HONEST
+  // CATCH, the standing pin-site-lag class (the W-157/W-170/W-189 mirror
+  // mirrors): the season-comparison DB spec's S1 arm validates the FULL
+  // registry against this set — the first reader ever to do so — and it
+  // surfaced a SIXTEEN-KEY lag that no prior reader could see (the set's
+  // consumers grant their OWN contracts' keys, never the full catalog):
+  // the 053 depth keys' statement neighbors · the 054 tax-compliance
+  // quartet · the 026/027/028/029/034 module keys · the 038/039 sourcing
+  // + returns keys · the W-157 platform pair · the W-185 sales.forecasts
+  // key. All sixteen added HERE at the claim site, bringing this copy to
+  // exact parity with the ReportingModule boot set (the §2.1 catalog the
+  // module itself validates against — never a second authority).
+  "consolidation.reports.view",
+  "fixed_assets.reports.view",
+  "tax.provisions.view",
+  "tax.withholding.manage",
+  "tax.calendar.view",
+  "tax.transfer_pricing.view",
+  "notes.notes.view",
+  "installments.plans.view",
+  "budgeting.reports.view",
+  "payroll.reports.view",
+  "purchasing.rfqs.read",
+  "sales.rma.read",
+  "sales.dunning.manage",
+  "platform.quotas",
+  "platform.backups",
+  "sales.forecasts",
 ]);
 
 /** A full-grants RunContext (override permissions for the deny paths). */

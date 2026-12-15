@@ -64,6 +64,11 @@ import { GovernanceReportQueriesService } from "./governance/governance-queries"
 // surface (the quota register's own row with the utilization bands folded
 // in SQL · the backup + recorded-drill register with the drift record).
 import { PlatformOpsReportQueriesService } from "./platform_ops/platform-ops-queries";
+// PHASE-063 (W-237 — T-07, dated 2026-12-15): the localization query surface
+// (the season register's own history with the budget-template Σ + the
+// demand-profile folds + the same-kind LAG comparison folded in SQL — the
+// season-comparison contract's own reads).
+import { SeasonComparisonQueriesService } from "./localization/season-comparison-queries";
 import { SegmentStatementsService } from "../../accounting/application/segment-statements.service";
 import { ForecastService } from "../../treasury/application/forecast-service";
 import { CashPositionService } from "../../treasury/application/position-service";
@@ -243,6 +248,12 @@ export interface ReportingServices {
   // PHASE-059 (W-157 — T-05, D-21, dated 2026-12-10): the platform-ops
   // registers' own reads (the two W-157 contracts' surfaces).
   platformOpsQueries: PlatformOpsReportQueriesService;
+  /** PHASE-063 (W-237 — T-07, dated 2026-12-15) · the localization query
+   * surface — the season register's own history (the budget-template Σ +
+   * the demand-profile folds + the same-kind season-over-season LAG
+   * comparison, all folded inside the SQL; stateless, zero injected
+   * dependencies — the registry query-service convention). */
+  seasonComparisonQueries: SeasonComparisonQueriesService;
   /** PHASE-053 (W-64 — T-15, dated 2026-12-04) · the accounting-depth
    * query surface — the segment statements machinery (the W-55
    * engine the two segment contracts read VERBATIM, zero parallel
@@ -380,6 +391,10 @@ export function reportingServices(): ReportingServices {
       // platform-ops registers' own reads (stateless, zero injected
       // dependencies — the registry convention).
       platformOpsQueries: new PlatformOpsReportQueriesService(),
+      // PHASE-063 (W-237 — T-07, dated 2026-12-15): the localization
+      // registers' own reads (stateless, zero injected dependencies —
+      // the registry convention).
+      seasonComparisonQueries: new SeasonComparisonQueriesService(),
       // PHASE-053 (W-64 — T-15, dated 2026-12-04): the depth surfaces —
       // the same direct-construction graph the __db__ fixtures build
       // (the forecast service carries the audit; the position + segment
