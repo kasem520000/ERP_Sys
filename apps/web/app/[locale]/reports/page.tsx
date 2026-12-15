@@ -20,6 +20,7 @@ import { getDictionary, isLocale, type Locale } from "../../../i18n/dictionaries
 import type { CurrentSession, ReportRegistryItem, ReportRunSummary } from "../../../lib/api-types";
 import { localizedApiError } from "../../../lib/messages";
 import { resolveCalendarSurface } from "../../../lib/calendar-preference";
+import { resolveNumeralsPreference } from "../../../lib/numerals-preference";
 import { fetchApi, requireSessionToken } from "../../../lib/server-api";
 
 export default async function ReportsPage({
@@ -36,7 +37,7 @@ export default async function ReportsPage({
 
   await requireSessionToken(localeValue);
 
-  const [registry, runs, session, calendarSurface] = await Promise.all([
+  const [registry, runs, session, calendarSurface, numerals] = await Promise.all([
     fetchApi<readonly ReportRegistryItem[]>("reporting/reports"),
     fetchApi<readonly ReportRunSummary[]>("reporting/report-runs?limit=20"),
     fetchApi<CurrentSession>("identity/sessions/current"),
@@ -44,6 +45,12 @@ export default async function ReportsPage({
     // the family flag (the REPORT surface's dual render + the
     // Hijri-aware period filter).
     resolveCalendarSurface(),
+    // PHASE-063 (W-243 — T-13, OA-01): the per-user numerals
+    // preference (the REPORT surface's numeric cells + totals
+    // render ٠١٢٣٤٥٦٧٨٩ for an arabic-indic user — the 062-stored
+    // flag; the EXPORT paths stay ASCII by law, the api's own
+    // renderers never localize digits).
+    resolveNumeralsPreference(),
   ]);
   if (
     (!registry.ok && registry.status === 401) ||
@@ -77,6 +84,7 @@ export default async function ReportsPage({
         canExport={permissions.includes("reporting.reports.export")}
         calendar={calendarSurface.calendar}
         hijriFamily={calendarSurface.hijriFamily}
+        numerals={numerals}
       />
     );
   }

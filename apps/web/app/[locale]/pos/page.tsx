@@ -26,6 +26,7 @@ import type {
 import { localizedApiError } from "../../../lib/messages";
 import { fetchApi, requireSessionToken } from "../../../lib/server-api";
 import { resolvePrayerHintsSurface, resolveTafqeetSurface } from "../../../lib/calendar-preference";
+import { resolveNumeralsPreference } from "../../../lib/numerals-preference";
 
 export default async function PosCounterPage({
   params,
@@ -48,7 +49,7 @@ export default async function PosCounterPage({
   const initialCheckId =
     typeof checkIdParam === "string" && checkIdParam.trim() !== "" ? checkIdParam.trim() : null;
 
-  const [terminals, items, customers, cashAccounts, recentInvoices, prayerHints, tafqeetEnabled] = await Promise.all([
+  const [terminals, items, customers, cashAccounts, recentInvoices, prayerHints, tafqeetEnabled, numerals] = await Promise.all([
     fetchApi<readonly PosTerminalRow[]>("pos/terminals"),
     fetchApi<readonly ItemRow[]>("items/items?limit=100"),
     fetchApi<readonly PartnerRow[]>("partners/partners?kind=CUSTOMER&limit=100"),
@@ -64,6 +65,11 @@ export default async function PosCounterPage({
     // OFF — the tenant off-switch): the counter's live cart-total
     // narration rides the client mirror only when the tenant is flagged.
     resolveTafqeetSurface(),
+    // PHASE-063 (W-243 — T-13, OA-01): the per-user numerals preference
+    // (the 062-stored flag; the counter's on-screen money figures render
+    // ٠١٢٣٤٥٦٧٨٩ for an arabic-indic user — the hardware display lines
+    // stay ASCII, the pole display's own protocol).
+    resolveNumeralsPreference(),
   ]);
   if (!terminals.ok && terminals.status === 401) {
     redirect(`/${locale}/login`);
@@ -94,6 +100,7 @@ export default async function PosCounterPage({
         initialCheckId={initialCheckId}
         prayerHints={prayerHints}
         tafqeetEnabled={tafqeetEnabled}
+        numerals={numerals}
       />
     );
   }

@@ -114,6 +114,11 @@ export default async function Page({
             saved: d.localesNumeralsSaved,
             renderNote: d.localesNumeralsRenderNote,
             groupLabel: d.localesNumeralsTitle,
+            // PHASE-063 (W-243 — T-13, OA-01): the completion's two
+            // standing-law notes (the digit-shape law + the exports'
+            // ASCII law) — the plan's own letter, beside the preference.
+            shapeNote: d.localesNumeralsShapeNote,
+            exportNote: d.localesNumeralsExportNote,
           }}
         />
         {/* PHASE-063 (W-232 — T-02, D-02/D-03; CR-33 DF-01): the

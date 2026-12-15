@@ -1,12 +1,17 @@
 "use client";
 
 /**
- * PHASE-062 (W-222 — T-14, CR-32; OA-01): the numerals preference
+ * PHASE-062 (W-222 — T-14, CR-32; OA-01) — the numerals preference
  * picker — the per-user flag's STORAGE surface (user_ui_preferences.
- * numerals through the /api/v1/ux/preferences self-plane; the
- * phase doc's own boundary: the preference is STORED here, the
- * RENDERING completes in PHASE-063 — the note surfaces the
- * boundary honestly, never a fake immediate effect).
+ * numerals through the /api/v1/ux/preferences self-plane).
+ * PHASE-063 (W-243 — T-13, OA-01): THE COMPLETION — the stored flag
+ * now RENDERS: the note is the live rendering note (the 062
+ * boundary note honestly retired — the storage surface and the
+ * rendering plane the SAME preference), plus the two standing
+ * laws the plan's own letter mandates on this surface: the
+ * digit-shape law (Arabic-Indic ٠١٢٣٤٥٦٧٨٩ never the Eastern
+ * ۰۱۲۳۴۵۶۷۸۹ — verified per shipped font) and the exports' ASCII
+ * law (machine-readable export fields never localize digits).
  *
  * THE LAWS:
  * 1. THE SELF-PLANE: no permission key (SESSION_ROUTES — the
@@ -21,8 +26,12 @@ import { useCallback, useState } from "react";
 import type { JSX } from "react";
 
 import { bffFetch } from "../lib/client-api";
+import type { NumeralsPreference } from "../lib/numerals";
 
-export type NumeralsPreference = "western" | "arabic-indic";
+/** The preference type's own single source: the pure formatter
+ * module (the W-243 mirror law — the picker's storage shape and
+ * the rendering plane's shape are ONE type, never two). */
+export type { NumeralsPreference };
 
 export function NumeralsPicker({
   initial,
@@ -36,6 +45,13 @@ export function NumeralsPicker({
     readonly saved: string;
     readonly renderNote: string;
     readonly groupLabel: string;
+    /** PHASE-063 (W-243): the digit-shape law's disclosure (the
+     * Arabic-Indic shape shipped — the Eastern shape never emitted;
+     * the per-font verification). */
+    readonly shapeNote: string;
+    /** PHASE-063 (W-243): the exports' ASCII law's disclosure
+     * (machine-readable export fields never localize digits). */
+    readonly exportNote: string;
   };
 }): JSX.Element {
   const [pref, setPref] = useState<NumeralsPreference>(initial);
@@ -106,6 +122,13 @@ export function NumeralsPicker({
         </p>
       ) : null}
       <p className="text-xs text-gray-500">{labels.renderNote}</p>
+      {/* PHASE-063 (W-243 — T-13): the two standing laws the
+       * plan's own letter mandates beside the preference (D-10):
+       * the digit-shape law + the exports' ASCII law. */}
+      <ul className="flex flex-col gap-1 text-xs text-gray-500">
+        <li>{labels.shapeNote}</li>
+        <li>{labels.exportNote}</li>
+      </ul>
     </section>
   );
 }

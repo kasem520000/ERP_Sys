@@ -37,6 +37,7 @@ import type {
 } from "../lib/api-types";
 import { bffFetch } from "../lib/client-api";
 import { addExact, subtractExact } from "../lib/exact-money";
+import { formatNumerals, type NumeralsPreference } from "../lib/numerals";
 import {
   formatDateTime,
   formatMessage,
@@ -196,6 +197,7 @@ export function OwnerDashboard({
   today,
   usage,
   canCrm,
+  numerals = "western",
 }: {
   locale: Locale;
   /** Server-computed YYYY-MM-DD (pinned parameter for every binding). */
@@ -203,6 +205,13 @@ export function OwnerDashboard({
   usage: UsageSnapshotData | null;
   /** PHASE-019 (T50): the session holds crm.leads.manage — gates the CRM card. */
   canCrm: boolean;
+  /** PHASE-063 (W-243 — T-13, OA-01; D-10): the per-user numerals rendering
+   * preference (the 062-stored user_ui_preferences.numerals flag the page
+   * resolves through resolveNumeralsPreference) — the DASHBOARD's KPI figures
+   * (the money widgets' totals + the stock counts + the preview quantities)
+   * render ٠١٢٣٤٥٦٧٨٩ for an arabic-indic user; the DEFAULT 'western' keeps an
+   * un-wired embed byte-identical to today (the column's own DEFAULT). */
+  numerals?: NumeralsPreference;
 }): JSX.Element {
   const d = getDictionary(locale);
   const { readOnly } = useReadOnly();
@@ -365,8 +374,11 @@ export function OwnerDashboard({
                 </div>
               ) : (
                 <>
+                  {/* PHASE-063 (W-243 — T-13, OA-01): the KPI figure renders
+                   * through the per-user numerals preference (٠١٢٣٤٥٦٧٨٩ for
+                   * an arabic-indic user — the 062-stored flag). */}
                   <span dir="ltr" className="font-mono text-2xl tabular-nums text-gray-900">
-                    {state.data?.kpi ?? "—"}
+                    {formatNumerals(state.data?.kpi ?? "—", numerals)}
                   </span>
                   {state.data?.secondary != null && (
                     <span className="text-xs text-gray-600">{state.data.secondary}</span>
@@ -386,7 +398,11 @@ export function OwnerDashboard({
                           dir="ltr"
                           className="font-mono text-xs text-gray-600"
                         >
-                          {row.sku} · {row.warehouse} — {row.qty} / {row.reorder}
+                          {/* Identifiers (SKU · warehouse codes) stay ASCII
+                           * verbatim (the always-latn class — RTL_AND_LTR
+                           * §5); only the QUANTITY VALUES render through
+                           * the per-user numerals preference. */}
+                          {row.sku} · {row.warehouse} — {formatNumerals(row.qty, numerals)} / {formatNumerals(row.reorder, numerals)}
                         </li>
                       ))}
                     </ul>

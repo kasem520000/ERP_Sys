@@ -23,6 +23,7 @@ import type {
   UsageSnapshotData,
 } from "../../../lib/api-types";
 import { localizedApiError } from "../../../lib/messages";
+import { resolveNumeralsPreference } from "../../../lib/numerals-preference";
 import { fetchApi, requireSessionToken } from "../../../lib/server-api";
 
 export default async function DashboardPage({
@@ -39,10 +40,14 @@ export default async function DashboardPage({
 
   await requireSessionToken(localeValue);
 
-  const [session, entitlements, usage] = await Promise.all([
+  const [session, entitlements, usage, numerals] = await Promise.all([
     fetchApi<CurrentSession>("identity/sessions/current"),
     fetchApi<DerivedEntitlements>("tenancy/entitlements"),
     fetchApi<UsageSnapshotData>("tenancy/usage"),
+    // PHASE-063 (W-243 — T-13, OA-01): the per-user numerals preference
+    // (the 062-stored flag; the DASHBOARD's KPI figures render
+    // ٠١٢٣٤٥٦٧٨٩ for an arabic-indic user).
+    resolveNumeralsPreference(),
   ]);
   if (
     (!session.ok && session.status === 401) ||
@@ -91,6 +96,7 @@ export default async function DashboardPage({
           today={today}
           usage={usage.ok ? usage.data : null}
           canCrm={canCrm}
+          numerals={numerals}
         />
         {/* PHASE-062 (W-221 — T-13; TB-16): the home tour — the
             dashboard landing's own five-step spotlight (the generic

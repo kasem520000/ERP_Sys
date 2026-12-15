@@ -114,9 +114,14 @@ serials) MUST be isolated so the Unicode bidi algorithm cannot reorder the sente
 - Punctuation between Arabic and an LTR run (e.g., `فاتورة رقم INV-0001:`) is the classic
   corruption case; the helper places the punctuation outside the isolate so it renders on
   the correct side.
-- Numerals inside Arabic sentences remain Western digits at MVP (user preference for
+- Numerals inside Arabic sentences remain Western digits (user preference for
   Arabic-Indic applies to *presentation* of standalone numeric values, not identifiers —
   see [DESIGN_TOKENS.md](DESIGN_TOKENS.md) §6, [../localization/RTL_AND_LTR.md](../localization/RTL_AND_LTR.md)).
+  PHASE-063 (W-243 — T-13, OA-01): the standalone-numeric-value presentation now renders
+  per the per-user numerals preference (`user_ui_preferences.numerals`, the 062-stored
+  column — `western` default, `arabic-indic` renders ٠١٢٣٤٥٦٧٨٩ through the app-side
+  `formatNumerals` display formatter); identifiers and machine fields stay Western
+  ([../localization/RTL_AND_LTR.md](../localization/RTL_AND_LTR.md) §5).
 
 ## 6. Scrollbars
 

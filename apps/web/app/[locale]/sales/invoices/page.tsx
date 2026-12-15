@@ -26,6 +26,7 @@ import type {
 } from "../../../../lib/api-types";
 import { localizedApiError } from "../../../../lib/messages";
 import { resolveCalendarPreference } from "../../../../lib/calendar-preference";
+import { resolveNumeralsPreference } from "../../../../lib/numerals-preference";
 import { fetchApi, requireSessionToken } from "../../../../lib/server-api";
 
 export default async function SalesInvoicesPage({
@@ -42,7 +43,7 @@ export default async function SalesInvoicesPage({
 
   await requireSessionToken(localeValue);
 
-  const [invoices, customers, items, accounts, taxCodes, cashAccounts, branches, profile, session, calendar] =
+  const [invoices, customers, items, accounts, taxCodes, cashAccounts, branches, profile, session, calendar, numerals] =
     await Promise.all([
       fetchApi<readonly SalesInvoiceRow[]>("sales/sales-invoices?limit=200"),
       fetchApi<readonly PartnerRow[]>("partners?limit=500"),
@@ -56,6 +57,10 @@ export default async function SalesInvoicesPage({
       // PHASE-063 (W-232 — T-02): the flag-gated calendar preference
       // (the sampled LIST surface's dual render).
       resolveCalendarPreference(),
+      // PHASE-063 (W-243 — T-13, OA-01): the per-user numerals
+      // preference (the 062-stored flag; the LIST money cells
+      // render ٠١٢٣٤٥٦٧٨٩ for an arabic-indic user).
+      resolveNumeralsPreference(),
     ]);
   if ((!invoices.ok && invoices.status === 401) || (!session.ok && session.status === 401)) {
     redirect(`/${locale}/login`);
@@ -92,6 +97,7 @@ export default async function SalesInvoicesPage({
         canOverrideCredit={permissions.includes("sales.credit_check.override")}
         canPost={permissions.includes("sales.invoices.post")}
         calendar={calendar}
+        numerals={numerals}
       />
     );
   }

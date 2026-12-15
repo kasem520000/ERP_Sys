@@ -40,6 +40,7 @@ import type {
 } from "../../../../../lib/api-types";
 import { localizedApiError, localizedName } from "../../../../../lib/messages";
 import { resolveCalendarPreference } from "../../../../../lib/calendar-preference";
+import { formatNumerals, resolveNumeralsPreference } from "../../../../../lib/numerals-preference";
 import { fetchApi, requireSessionToken } from "../../../../../lib/server-api";
 
 const DAY_MS = 86_400_000;
@@ -86,7 +87,7 @@ export default async function SalesInvoiceDetailPage({
   }
 
   const detail = invoice.data;
-  const [customer, otherInvoices, session, calendar] = await Promise.all([
+  const [customer, otherInvoices, session, calendar, numerals] = await Promise.all([
     fetchApi<PartnerRow>(`partners/partners/${detail.customerId}`),
     fetchApi<readonly SalesInvoiceRow[]>(
       `sales/sales-invoices?customerId=${detail.customerId}&limit=50`,
@@ -95,6 +96,10 @@ export default async function SalesInvoiceDetailPage({
     // PHASE-063 (W-232 — T-02): the flag-gated calendar preference (the
     // invoice DOCUMENT surface's dual render — the sampled document).
     resolveCalendarPreference(),
+    // PHASE-063 (W-243 — T-13, OA-01): the per-user numerals preference
+    // (the DOCUMENT surface's KPI chips + the lines table render
+    // ٠١٢٣٤٥٦٧٨٩ for an arabic-indic user — the 062-stored flag).
+    resolveNumeralsPreference(),
   ]);
   if (
     (!customer.ok && customer.status === 401) ||
@@ -114,17 +119,20 @@ export default async function SalesInvoiceDetailPage({
     {
       id: "net",
       label: d.salesTotalNet,
-      value: formatMoneyDisplay(detail.totalNet, 2),
+      // PHASE-063 (W-243 — T-13, OA-01): the KPI chip values render
+      // through the per-user numerals preference (the 062-stored
+      // flag; 'western' the identity floor).
+      value: formatNumerals(formatMoneyDisplay(detail.totalNet, 2), numerals),
     },
     {
       id: "tax",
       label: d.salesTotalTax,
-      value: formatMoneyDisplay(detail.totalTax, 2),
+      value: formatNumerals(formatMoneyDisplay(detail.totalTax, 2), numerals),
     },
     {
       id: "gross",
       label: d.salesTotalGross,
-      value: formatMoneyDisplay(detail.totalGross, 2),
+      value: formatNumerals(formatMoneyDisplay(detail.totalGross, 2), numerals),
     },
   ];
   if (Number.isFinite(dueMs)) {
@@ -134,13 +142,13 @@ export default async function SalesInvoiceDetailPage({
         ? {
             id: "due-in-days",
             label: d.entityCardKpiDueInDays,
-            value: String(delta),
+            value: formatNumerals(String(delta), numerals),
             tone: delta <= 7 ? "warning" : "neutral",
           }
         : {
             id: "overdue-days",
             label: d.entityCardKpiOverdueDays,
-            value: String(-delta),
+            value: formatNumerals(String(-delta), numerals),
             tone: "danger",
           },
     );
@@ -265,7 +273,7 @@ export default async function SalesInvoiceDetailPage({
               ]}
             />
           </div>
-          <InvoiceLinesTable locale={localeValue} lines={detail.lines} />
+          <InvoiceLinesTable locale={localeValue} lines={detail.lines} numerals={numerals} />
         </div>
         <div data-slot="related" className="pt-4">
           <RelatedRecordsPanel groups={relatedGroups} ariaLabel={d.relatedRecordsTitle} />

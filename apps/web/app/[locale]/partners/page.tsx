@@ -15,6 +15,7 @@ import { RetryButton } from "../../../components/retry-button";
 import { getDictionary, isLocale, type Locale } from "../../../i18n/dictionaries";
 import type { CustomFieldDefinitionRow, CurrentSession, PartnerRow } from "../../../lib/api-types";
 import { localizedApiError } from "../../../lib/messages";
+import { resolveNumeralsPreference } from "../../../lib/numerals-preference";
 import { fetchApi, requireSessionToken } from "../../../lib/server-api";
 
 const PAGE_LIMIT = 25;
@@ -37,7 +38,7 @@ export default async function PartnersPage({
 
   await requireSessionToken(localeValue);
 
-  const [partners, customFields, session] = await Promise.all([
+  const [partners, customFields, session, numerals] = await Promise.all([
     fetchApi<readonly PartnerRow[]>(
       `partners/partners?limit=${PAGE_LIMIT}`,
     ),
@@ -50,6 +51,10 @@ export default async function PartnersPage({
     // plane's client intersection input (the session route; a failure
     // degrades to the plain table — the selection column never renders).
     fetchApi<CurrentSession>("identity/sessions/current"),
+    // PHASE-063 (W-243 — T-13, OA-01): the per-user numerals preference
+    // (the 062-stored flag; the credit-limit cell renders ٠١٢٣٤٥٦٧٨٩ for
+    // an arabic-indic user while the CSV export stays ASCII — the law).
+    resolveNumeralsPreference(),
   ]);
   if ((!partners.ok && partners.status === 401) || (!session.ok && session.status === 401)) {
     redirect(`/${locale}/login`);
@@ -79,6 +84,7 @@ export default async function PartnersPage({
         permissions={session.ok ? session.data.permissions : []}
         sessionUserId={session.ok ? session.data.user.id : ""}
         initialKind={initialKind}
+        numerals={numerals}
       />
     );
   }

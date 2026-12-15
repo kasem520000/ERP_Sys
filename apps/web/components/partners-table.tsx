@@ -38,6 +38,7 @@ import { getDictionary, type Locale } from "../i18n/dictionaries";
 import type { CustomFieldDefinitionRow, PartnerRow, SavedViewRowView } from "../lib/api-types";
 import { bffFetch } from "../lib/client-api";
 import { downloadCsv } from "../lib/list-export";
+import { formatNumerals, type NumeralsPreference } from "../lib/numerals";
 import {
   customFieldValueLabel,
   formatMessage,
@@ -69,6 +70,7 @@ export function PartnersTable({
   permissions = [],
   sessionUserId = "",
   initialKind = "",
+  numerals = "western",
 }: {
   locale: Locale;
   initialRows: readonly PartnerRow[];
@@ -86,6 +88,16 @@ export function PartnersTable({
   /** The caller's own user id (the default view's own-row law — another
    * user's default never applies to this entry). */
   sessionUserId?: string;
+  /** PHASE-063 (W-243 — T-13, OA-01; D-10): the per-user numerals
+   * rendering preference (the 062-stored user_ui_preferences.numerals
+   * flag the page resolves through resolveNumeralsPreference) — the LIST's
+   * money cell renders ٠١٢٣٤٥٦٧٨٩ for an arabic-indic user while the
+   * LIST'S OWN CSV EXPORT keeps the raw canonical ASCII string (the plan's
+   * export law — machine-readable fields never localize digits; this
+   * surface is the single-component proof of BOTH laws, asserted in the
+   * numerals-rendering suite). The DEFAULT 'western' keeps an un-wired
+   * embed byte-identical to today. */
+  numerals?: NumeralsPreference;
   /** The URL-carried kind filter (the W-127 URL-addressable law). */
   initialKind?: string;
 }): JSX.Element {
@@ -269,6 +281,11 @@ export function PartnersTable({
   ]);
 
   function exportCsv(): void {
+    // PHASE-063 (W-243 — T-13, OA-01) — THE EXPORT LAW (the plan's own
+    // letter): the CSV cells carry the RAW canonical ASCII strings —
+    // formatNumerals is NEVER applied on this path (machine-readable
+    // fields keep ASCII digits; parsability preserved — asserted in the
+    // numerals-rendering suite).
     const headers = visibleColumns.map((column) => column.label);
     const body = rows.map((row) =>
       visibleColumns.map((column) => {
@@ -413,11 +430,15 @@ export function PartnersTable({
             header: activeLocaleHeader(d.partnersColCreditLimit),
             accessor: (row: PartnerRow) => row.creditLimit ?? "",
             numeric: true,
+            // PHASE-063 (W-243 — T-13, OA-01): the DISPLAY cell renders
+            // through the per-user numerals preference; the EXPORT below
+            // keeps the raw canonical string (the export law — asserted
+            // in the numerals-rendering suite).
             render: (row: PartnerRow) =>
               row.creditLimit === null || row.creditLimit === "" ? (
                 <span className="text-gray-500">—</span>
               ) : (
-                formatMoneyDisplay(row.creditLimit, 2)
+                formatNumerals(formatMoneyDisplay(row.creditLimit, 2), numerals)
               ),
           },
           {

@@ -41,6 +41,7 @@ import {
   type CalendarPreference,
 } from "../lib/hijri-calendar";
 import { hijriMonthAsDateRange } from "../lib/hijri-period";
+import { formatNumerals, type NumeralsPreference } from "../lib/numerals";
 import { stampChecklistAct } from "../lib/checklist";
 import { cx } from "../lib/cx";
 import { formatMessage, localizedApiError } from "../lib/messages";
@@ -207,8 +208,17 @@ function localizedReportError(
   return localizedApiError(d, error, retryAfterSeconds);
 }
 
-/** One result cell: null → dash, numeric → mono tabular LTR run (RTL §8). */
-function resultCell(row: ReportResultRow, column: ReportResultColumn): ReactNode {
+/** One result cell: null → dash, numeric → mono tabular LTR run (RTL §8).
+ * PHASE-063 (W-243 — T-13, OA-01): the NUMERIC cell renders through
+ * the per-user numerals preference (٠١٢٣٤٥٦٧٨٩ for an arabic-indic
+ * user); the DATE cell stays the canonical ISO string (the report
+ * dates are the always-latn machine-matched class — RTL_AND_LTR §5).
+ * The text cell is untouched (identifiers never localize digits). */
+function resultCell(
+  row: ReportResultRow,
+  column: ReportResultColumn,
+  numerals: NumeralsPreference,
+): ReactNode {
   const value = row.values[column.id];
   if (value === null || value === undefined) {
     return <span className="text-gray-400">—</span>;
@@ -216,7 +226,7 @@ function resultCell(row: ReportResultRow, column: ReportResultColumn): ReactNode
   if (column.numeric === true) {
     return (
       <span className="font-mono tabular-nums" dir="ltr">
-        {String(value)}
+        {formatNumerals(String(value), numerals)}
       </span>
     );
   }
@@ -239,6 +249,7 @@ export function ReportWorkspace({
   reportKeyPrefix,
   calendar,
   hijriFamily = false,
+  numerals = "western",
 }: {
   locale: Locale;
   registry: readonly ReportRegistryItem[];
@@ -261,6 +272,13 @@ export function ReportWorkspace({
    * (gates the Hijri-aware period filter — the family's own floor;
    * default OFF keeps an un-wired embed byte-identical). */
   hijriFamily?: boolean;
+  /** PHASE-063 (W-243 — T-13, OA-01; D-10): the per-user numerals
+   * rendering preference (the 062-stored user_ui_preferences.numerals
+   * flag the page resolves through resolveNumeralsPreference) — the
+   * REPORT's numeric cells + the totals rows render ٠١٢٣٤٥٦٧٨٩ for an
+   * arabic-indic user; the DEFAULT 'western' keeps an un-wired embed
+   * byte-identical to today (the column's own DEFAULT). */
+  numerals?: NumeralsPreference;
 }): JSX.Element {
   const d = getDictionary(locale);
   const other = otherLocale(locale);
@@ -441,7 +459,7 @@ export function ReportWorkspace({
               key={column.id}
               className={cx("px-3 py-1.5", column.numeric === true ? "text-end" : "text-start")}
             >
-              {resultCell(row, column)}
+              {resultCell(row, column, numerals)}
             </td>
           ))}
           {hasDrill && (
@@ -461,7 +479,7 @@ export function ReportWorkspace({
       );
     });
     return out;
-  }, [result, hasDrill, locale]);
+  }, [result, hasDrill, locale, numerals]);
 
   const runReady =
     selected !== null &&
@@ -1083,7 +1101,10 @@ export function ReportWorkspace({
                                   </th>
                                   <td className="px-3 py-1.5 text-end">
                                     <span className="font-mono tabular-nums" dir="ltr">
-                                      {total.amount}
+                                      {/* PHASE-063 (W-243 — T-13, OA-01):
+                                       * the totals row renders through the
+                                       * per-user numerals preference. */}
+                                      {formatNumerals(total.amount, numerals)}
                                     </span>
                                   </td>
                                   {hasDrill && <td />}
@@ -1101,7 +1122,7 @@ export function ReportWorkspace({
                                   )}
                                   {total.label[locale]}:{" "}
                                   <span className="font-mono tabular-nums" dir="ltr">
-                                    {total.amount}
+                                    {formatNumerals(total.amount, numerals)}
                                   </span>
                                 </th>
                               )}

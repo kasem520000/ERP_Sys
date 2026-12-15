@@ -86,6 +86,7 @@ import type { PrayerReferenceCity } from "../lib/prayer-times";
 // keep the copy honest) so the browser-narrated cart total can NEVER
 // disagree with what the API narrates on the same sale's receipt.
 import { tafqeetOnScreenWords, type TafqeetOnScreenWords } from "../lib/tafqeet";
+import { formatNumerals, type NumeralsPreference } from "../lib/numerals";
 import { PrayerHintChip } from "./prayer-hint-chip";
 import { Card } from "./card";
 import { ErrorNotice, InfoNotice, SuccessNotice } from "./notices";
@@ -144,6 +145,7 @@ export function PosCounter({
   initialCheckId,
   prayerHints,
   tafqeetEnabled,
+  numerals = "western",
 }: {
   locale: Locale;
   terminals: readonly PosTerminalRow[];
@@ -167,6 +169,17 @@ export function PosCounter({
    * floor) — the cart, the tender act, and the sale all run
    * identically either way (a display line, never a wall). */
   tafqeetEnabled?: boolean;
+  /** PHASE-063 (W-243 — T-13, OA-01; D-10): the per-user numerals
+   * rendering preference (the 062-stored user_ui_preferences.numerals
+   * flag the page resolves through resolveNumeralsPreference) — the
+   * counter's on-screen money figures (item prices · cart line prices ×
+   * quantities · the live cart total · the offline outbox totals) render
+   * ٠١٢٣٤٥٦٧٨٩ for an arabic-indic user; the DEFAULT 'western' keeps an
+   * un-wired embed byte-identical to today. The HARDWARE display lines
+   * (the pole display's own `TOTAL: … SAR` protocol strings) stay ASCII
+   * — a machine protocol surface, never a display preference surface;
+   * the typed qty inputs stay canonical ASCII (RTL_AND_LTR §5). */
+  numerals?: NumeralsPreference;
 }): JSX.Element {
   const d = getDictionary(locale);
   const [error, setError] = useState<string | null>(null);
@@ -1208,7 +1221,10 @@ export function PosCounter({
                           {localizedName(item.name, item.nameAr, locale)}
                         </span>
                         <span className="font-mono text-xs tabular-nums text-gray-600" dir="ltr">
-                          {item.sku} · {formatMoneyDisplay(item.basePrice ?? "0", 2)}
+                          {/* The SKU identifier stays ASCII verbatim (the
+                           * always-latn class); the PRICE renders through
+                           * the per-user numerals preference. */}
+                          {item.sku} · {formatNumerals(formatMoneyDisplay(item.basePrice ?? "0", 2), numerals)}
                         </span>
                       </button>
                     ))}
@@ -1232,7 +1248,7 @@ export function PosCounter({
                                 {localizedName(line.name, line.nameAr, locale)}
                               </div>
                               <div className="font-mono text-xs tabular-nums text-gray-600" dir="ltr">
-                                {formatMoneyDisplay(line.unitPrice, 2)} × {line.qty}
+                                {formatNumerals(formatMoneyDisplay(line.unitPrice, 2), numerals)} × {formatNumerals(line.qty, numerals)}
                               </div>
                             </td>
                             <td className="py-2 pe-2">
@@ -1254,7 +1270,7 @@ export function PosCounter({
                               </div>
                             </td>
                             <td className="py-2 pe-2 text-end font-mono tabular-nums text-gray-900" dir="ltr">
-                              {formatMoneyDisplay(lineTotalOf(line), 2)}
+                              {formatNumerals(formatMoneyDisplay(lineTotalOf(line), 2), numerals)}
                             </td>
                             <td className="py-2 text-end">
                               <Button
@@ -1275,7 +1291,7 @@ export function PosCounter({
                   <div>
                     <p className="text-sm text-muted-foreground">{d.posCounterTotal}</p>
                     <p className="font-mono text-2xl font-semibold tabular-nums text-gray-900" dir="ltr">
-                      {formatMoneyDisplay(total, 2)}
+                      {formatNumerals(formatMoneyDisplay(total, 2), numerals)}
                     </p>
                     <p className="text-xs text-muted-foreground">{d.posCounterTaxNote}</p>
                     {tafqeetNarration !== null && (
@@ -1364,9 +1380,12 @@ export function PosCounter({
                           {entry.offlineReceiptNo}
                         </td>
                         <td className="py-2 pe-2 font-mono text-xs tabular-nums text-gray-600" dir="ltr">
-                          {formatMoneyDisplay(
-                            sumExact(entry.sale.lines.map((line) => mulQtyPriceExact(line.qty, line.unitPrice))),
-                            2,
+                          {formatNumerals(
+                            formatMoneyDisplay(
+                              sumExact(entry.sale.lines.map((line) => mulQtyPriceExact(line.qty, line.unitPrice))),
+                              2,
+                            ),
+                            numerals,
                           )}
                         </td>
                         <td className="py-2 pe-2">

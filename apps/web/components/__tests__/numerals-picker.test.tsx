@@ -4,11 +4,13 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
  * PHASE-062 (W-222 — T-14, OA-01): the numerals picker's LAWS —
  * the per-user flag's STORAGE surface (the PUT ux/preferences
  * self-plane with { numerals }), the saved feedback, the typed
- * refusal, and the honest render boundary (the note that the
- * rendering completes in a coming phase — never a fake immediate
- * effect). Rendered with @testing-library/react against jsdom;
- * bffFetch is mocked at the module seam (the onboarding-checklist
- * precedent).
+ * refusal, and the honest render boundary note. PHASE-063 (W-243 —
+ * T-13, OA-01): the COMPLETION — the boundary note is now the LIVE
+ * rendering note (the 062-stored preference renders at 063), plus
+ * the two standing-law notes (the digit-shape law + the exports'
+ * ASCII law) the plan's own letter mandates beside the preference.
+ * Rendered with @testing-library/react against jsdom; bffFetch is
+ * mocked at the module seam (the onboarding-checklist precedent).
  */
 import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -35,8 +37,10 @@ const labels = {
   western: "غربية (123)",
   arabicIndic: "عربية هندية (١٢٣)",
   saved: "تم الحفظ",
-  renderNote: "يُخزَّن الآن ويُعرض في مرحلة قادمة",
+  renderNote: "يُعرض هذا التفضيل فوراً على الأسطح الرقمية — خُزِّن في المرحلة 062 واكتمل عرضه في المرحلة 063.",
   groupLabel: "شكل الأرقام",
+  shapeNote: "الشكل المعتمد هو الأرقام العربية الهندية ٠١٢٣٤٥٦٧٨٩ — ولا يُعرض الشكل الشرقي ۰۱۲۳۴۵۶۷۸۹ إطلاقاً.",
+  exportNote: "تُبقي عمليات التصدير (CSV/Excel) الأرقام الغربية 0-9 في الحقول الآلية.",
 };
 
 describe("PHASE-062 W-222 the numerals picker", () => {
@@ -86,8 +90,16 @@ describe("PHASE-062 W-222 the numerals picker", () => {
     });
   });
 
-  it("carries the honest render boundary note (stored now — the rendering completes in a coming phase)", () => {
+  it("carries the LIVE rendering note (stored at 062 — the rendering completed at 063) + the two standing-law notes", () => {
     render(React.createElement(NumeralsPicker, { initial: "western", labels }));
-    expect(screen.getByText("يُخزَّن الآن ويُعرض في مرحلة قادمة")).toBeTruthy();
+    // The completion note (the OA-01 closure statement — the 062
+    // boundary note honestly retired).
+    expect(
+      screen.getByText(/خُزِّن في المرحلة 062 واكتمل عرضه في المرحلة 063/),
+    ).toBeTruthy();
+    // The digit-shape law's disclosure (the Arabic-Indic shape — the
+    // Eastern shape never rendered) + the exports' ASCII law.
+    expect(screen.getByText(/ولا يُعرض الشكل الشرقي ۰۱۲۳۴۵۶۷۸۹ إطلاقاً/)).toBeTruthy();
+    expect(screen.getByText(/تُبقي عمليات التصدير/)).toBeTruthy();
   });
 });

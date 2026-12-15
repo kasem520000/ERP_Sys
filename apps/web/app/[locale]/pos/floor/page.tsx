@@ -21,6 +21,7 @@ import type {
   PosFloorZone,
 } from "../../../../lib/api-types";
 import { localizedApiError } from "../../../../lib/messages";
+import { resolveNumeralsPreference } from "../../../../lib/numerals-preference";
 import { fetchApi, requireSessionToken } from "../../../../lib/server-api";
 
 export default async function PosFloorPage({
@@ -37,9 +38,13 @@ export default async function PosFloorPage({
 
   await requireSessionToken(localeValue);
 
-  const [branches, items] = await Promise.all([
+  const [branches, items, numerals] = await Promise.all([
     fetchApi<readonly BranchRow[]>("tenancy/branches"),
     fetchApi<readonly ItemRow[]>("items/items?limit=100"),
+    // PHASE-063 (W-243 — T-13, OA-01): the per-user numerals preference
+    // (the 062-stored flag; the check's money figures + the guest-check
+    // PRINT render ٠١٢٣٤٥٦٧٨٩ for an arabic-indic user).
+    resolveNumeralsPreference(),
   ]);
   if (!branches.ok && branches.status === 401) {
     redirect(`/${locale}/login`);
@@ -93,6 +98,7 @@ export default async function PosFloorPage({
         initialZones={zones.data}
         initialChecks={checks.ok ? checks.data : []}
         items={items.ok ? items.data : []}
+        numerals={numerals}
       />
     );
   }

@@ -131,7 +131,7 @@ installable data** in the per-tenant `locale_packs` register (migration 0225):
 | **Direction** | Each pack carries `direction` (`ltr`/`rtl`); the Urdu substrate example proves RTL (TB-08) and the French example proves LTR; the render applies the `dir` attribute |
 | **The install plane** | Install = a row upload (`POST /api/v1/ux/locale-packs`); the writes gate on `platform.locales.manage` + the plan-gated flag `platform.theming.locales` (Business/Enterprise only); the reads (register, render probe, examples catalog) ride the session plane |
 | **The substrate examples** | The Urdu (rtl) + French (ltr) example payloads ship as installable data served by the examples read — one-click install through the same POST seam; seeds never carry tenant data ([../database/SEEDS/README.md](../database/SEEDS/README.md)) |
-| **Numerals** | The per-user numerals preference (`user_ui_preferences.numerals`: `western`/`arabic-indic`) is **stored** from this phase; the rendering completes in PHASE-063 (the phase doc's own boundary) |
+| **Numerals** | The per-user numerals preference (`user_ui_preferences.numerals`: `western`/`arabic-indic`) is **stored** from this phase; the rendering completed at PHASE-063 (W-243 — T-13/OA-01): the numeric display surfaces render ٠١٢٣٤٥٦٧٨٩ for an `arabic-indic` user through the shared display formatter (`apps/web/lib/numerals.ts`), exports keep ASCII digits (see [RTL_AND_LTR.md](RTL_AND_LTR.md) §5) |
 
 ## 6. Localized domain data (bilingual columns pattern)
 
@@ -159,7 +159,7 @@ hand-rolled formatting functions. Configuration per tenant:
 
 | Aspect | Policy |
 |--------|--------|
-| Digit shape | Tenant setting `display.digits`: `latn` (Western, default) or `arab` (Arabic-Indic ٠١٢…); codes, phone numbers, document numbers are **always** `latn` regardless ([RTL_AND_LTR.md](RTL_AND_LTR.md) §5) |
+| Digit shape | **Per-user preference** (PHASE-063, the shipped substrate): `user_ui_preferences.numerals` — `western` (default) or `arabic-indic` (٠١٢٣٤٥٦٧٨٩, the Arabic-Indic block — never the Eastern ۰۱۲۳۴۵۶۷۸۹, verified per shipped font); codes, phone numbers, document numbers, and **every machine-readable export/API field** are **always** `latn` regardless ([RTL_AND_LTR.md](RTL_AND_LTR.md) §5 — the planning-time tenant-setting `display.digits` vocabulary is superseded by the shipped per-user column) |
 | Currency | `Intl.NumberFormat` with `currency` style; minor units from the ISO-4217 seed; symbol-vs-code policy in [CURRENCY_AND_PRECISION.md](CURRENCY_AND_PRECISION.md) §8 |
 | Amounts | Never re-parse a formatted value as input; inputs are decimal strings (ADR-0009) |
 | Dates | `Intl.DateTimeFormat` per locale; tenant date-order preference (`dd/MM/yyyy` default in the region) seeded from the jurisdiction pack |

@@ -27,6 +27,7 @@ import type {
 } from "../lib/api-types";
 import { bffFetch } from "../lib/client-api";
 import type { CalendarPreference } from "../lib/hijri-calendar";
+import { formatNumerals, type NumeralsPreference } from "../lib/numerals";
 import { localizedName, localizedSalesError, salesStatusLabel } from "../lib/messages";
 import type { PasteGridSpec } from "../lib/grid-paste";
 import { Card } from "./card";
@@ -96,6 +97,7 @@ export function SalesInvoices({
   canOverrideCredit,
   canPost,
   calendar,
+  numerals,
 }: {
   locale: Locale;
   initialInvoices: readonly SalesInvoiceRow[];
@@ -115,6 +117,13 @@ export function SalesInvoices({
    * 'gregorian' keeps an un-wired embed byte-identical to today — the
    * fail-closed floor). */
   calendar?: CalendarPreference;
+  /** PHASE-063 (W-243 — T-13, OA-01; D-10): the per-user numerals
+   * rendering preference (the 062-stored flag the page resolves
+   * through resolveNumeralsPreference) — the LIST's money cells
+   * render through formatNumerals; the DEFAULT 'western' keeps an
+   * un-wired embed byte-identical to today (the column's own
+   * DEFAULT; the fail-ASCII floor). */
+  numerals?: NumeralsPreference;
 }): JSX.Element {
   const d = getDictionary(locale);
   const router = useRouter();
@@ -636,8 +645,11 @@ export function SalesInvoices({
               id: "net",
               header: activeLocaleHeader(d.salesTotalNet),
               accessor: (row: SalesInvoiceRow) => row.totalNet,
+              // PHASE-063 (W-243 — T-13, OA-01): the LIST money cell
+              // renders through the per-user numerals preference (the
+              // 062-stored flag; 'western' the identity floor).
               render: (row: SalesInvoiceRow) => (
-                <span className="font-mono text-sm" dir="ltr">{row.totalNet}</span>
+                <span className="font-mono text-sm" dir="ltr">{formatNumerals(row.totalNet, numerals ?? "western")}</span>
               ),
             },
             {
@@ -645,7 +657,7 @@ export function SalesInvoices({
               header: activeLocaleHeader(d.salesTotalGross),
               accessor: (row: SalesInvoiceRow) => row.totalGross,
               render: (row: SalesInvoiceRow) => (
-                <span className="font-mono text-sm" dir="ltr">{row.totalGross}</span>
+                <span className="font-mono text-sm" dir="ltr">{formatNumerals(row.totalGross, numerals ?? "western")}</span>
               ),
             },
             {

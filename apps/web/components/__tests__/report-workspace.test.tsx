@@ -147,3 +147,112 @@ describe("PHASE-063 W-232 the report workspace's Hijri-aware period filter", () 
     expect(dateInputs).toContain("2026-03-19");
   });
 });
+
+describe("PHASE-063 W-243 the report workspace's numerals rendering (T-13, OA-01)", () => {
+  beforeAll(() => {
+    if (!Element.prototype.hasPointerCapture) {
+      Object.defineProperty(Element.prototype, "hasPointerCapture", {
+        value: () => false,
+        writable: true,
+        configurable: true,
+      });
+    }
+    if (!Element.prototype.setPointerCapture) {
+      Object.defineProperty(Element.prototype, "setPointerCapture", {
+        value: () => {},
+        writable: true,
+        configurable: true,
+      });
+    }
+    if (!Element.prototype.releasePointerCapture) {
+      Object.defineProperty(Element.prototype, "releasePointerCapture", {
+        value: () => {},
+        writable: true,
+        configurable: true,
+      });
+    }
+    if (typeof Element.prototype.scrollIntoView !== "function") {
+      Object.defineProperty(Element.prototype, "scrollIntoView", {
+        value: () => {},
+        writable: true,
+        configurable: true,
+      });
+    }
+  });
+  beforeEach(() => {
+    bffFetchMock.mockReset();
+    window.localStorage.clear();
+  });
+  afterEach(() => cleanup());
+
+  /** The run result: one numeric column (money), one date column, one
+   * identifier column — the three classes the numerals laws govern
+   * (numeric values map; ISO dates + identifiers stay ASCII), plus a
+   * totals row. */
+  const NUMERALS_ENVELOPE = {
+    runId: "run-1",
+    result: {
+      reportId: "test.report",
+      contractVersion: 1,
+      runId: "run-1",
+      paramsEcho: {},
+      columns: [
+        { id: "docNo", label: { ar: "المستند", en: "Document" }, type: "text", numeric: false },
+        { id: "docDate", label: { ar: "التاريخ", en: "Date" }, type: "date", numeric: false },
+        { id: "amount", label: { ar: "المبلغ", en: "Amount" }, type: "money", numeric: true },
+      ],
+      groups: [],
+      rows: [
+        {
+          key: "row-1",
+          values: { docNo: "INV-0042", docDate: "2026-02-18", amount: "1234.5600" },
+        },
+      ],
+      totals: [
+        { id: "total", kind: "sum", label: { ar: "الإجمالي", en: "Total" }, amount: "1234.5600" },
+      ],
+      assertions: [],
+      freshness: { computedAt: "2026-12-15T00:00:00Z", cacheState: "fresh" },
+      formatting: { baseCurrency: "SAR", numerals: "western", locale: "ar" },
+    },
+  };
+
+  function mockRun(): void {
+    bffFetchMock.mockImplementation(async (_path: string, init?: { method?: string }) => {
+      if (init?.method === "POST") {
+        return { ok: true, status: 200, data: NUMERALS_ENVELOPE } as never;
+      }
+      return { ok: false, status: 403 } as never;
+    });
+  }
+
+  it("renders the numeric cells + the totals in Arabic-Indic for an arabic-indic user, while the ISO date + the identifier stay ASCII (RTL_AND_LTR §5)", async () => {
+    const user = userEvent.setup();
+    mockRun();
+    renderWorkspace({ numerals: "arabic-indic" });
+
+    await user.click(await screen.findByText("Test report"));
+    await user.click(await screen.findByRole("button", { name: "Run report" }));
+
+    // The numeric cell 1234.5600 → ١٢٣٤.٥٦٠٠ (the preference-driven
+    // display) — the cell AND the totals row both map.
+    expect(await screen.findAllByText("١٢٣٤.٥٦٠٠")).not.toHaveLength(0);
+    // The ISO date stays the canonical ASCII string (the report dates
+    // are the always-latn machine-matched class) — and the document
+    // identifier never localizes its digits.
+    expect(screen.getAllByText("2026-02-18").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("INV-0042").length).toBeGreaterThan(0);
+  });
+
+  it("THE BYTE-IDENTICAL FLOOR — the DEFAULT 'western' renders the canonical ASCII cells (an un-wired embed unchanged)", async () => {
+    const user = userEvent.setup();
+    mockRun();
+    renderWorkspace({});
+
+    await user.click(await screen.findByText("Test report"));
+    await user.click(await screen.findByRole("button", { name: "Run report" }));
+
+    expect(await screen.findAllByText("1234.5600")).not.toHaveLength(0);
+    expect(screen.queryByText("١٢٣٤.٥٦٠٠")).toBeNull();
+  });
+});

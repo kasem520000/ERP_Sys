@@ -11402,6 +11402,13 @@ export interface Dictionary {
   localesNumeralsArabicIndic: string;
   localesNumeralsSaved: string;
   localesNumeralsRenderNote: string;
+  // PHASE-063 (W-243 — T-13, OA-01; D-10): the numerals rendering
+  // completion's two standing-law notes on the settings surface —
+  // the digit-shape law (Arabic-Indic ٠١٢٣٤٥٦٧٨٩ never the Eastern
+  // ۰۱۲۳۴۵۶۷۸۹, verified per shipped font) + the exports' ASCII law
+  // (machine-readable export fields never localize digits).
+  localesNumeralsShapeNote: string;
+  localesNumeralsExportNote: string;
   // PHASE-063 (W-232 — T-02, D-02; CR-33 DF-01): the dual-calendar
   // rendering family — the calendar preference picker + the Umm
   // al-Qura info panel (the settings surface) + the shared DualDate
@@ -23058,7 +23065,12 @@ const ar: Dictionary = {
   localesNumeralsWestern: "غربية (123)",
   localesNumeralsArabicIndic: "عربية هندية (١٢٣)",
   localesNumeralsSaved: "تم حفظ تفضيل شكل الأرقام",
-  localesNumeralsRenderNote: "يُخزَّن التفضيل الآن ويكتمل عرضه في مرحلة قادمة.",
+  localesNumeralsRenderNote:
+    "يُعرض هذا التفضيل فوراً على الأسطح الرقمية (القوائم والمستندات والطباعة والتقارير وشرائط المؤشرات) — خُزِّن في المرحلة 062 واكتمل عرضه في المرحلة 063.",
+  localesNumeralsShapeNote:
+    "الشكل المعتمد هو الأرقام العربية الهندية ٠١٢٣٤٥٦٧٨٩ — ولا يُعرض الشكل الشرقي ۰۱۲۳۴۵۶۷۸۹ إطلاقاً؛ تم التحقق من أشكال الأرقام في كل خط من خطوط النظام المُشحونة.",
+  localesNumeralsExportNote:
+    "تُبقي عمليات التصدير (CSV/Excel) الأرقام الغربية 0-9 في الحقول الآلية القابلة للتحليل — حفاظاً على قابليتها للمعالجة.",
   // PHASE-063 (W-232 — T-02, D-02; CR-33 DF-01): the dual-calendar
   // rendering family (the calendar preference picker + the Umm al-Qura
   // info panel + the shared DualDate renderer's labels).
@@ -34718,7 +34730,12 @@ const en: Dictionary = {
   localesNumeralsWestern: "Western (123)",
   localesNumeralsArabicIndic: "Arabic-Indic (١٢٣)",
   localesNumeralsSaved: "The numerals preference is saved",
-  localesNumeralsRenderNote: "The preference is stored now; its rendering completes in a coming phase.",
+  localesNumeralsRenderNote:
+    "The preference renders immediately on the numeric surfaces (lists, documents, prints, reports, KPI chips) — stored at PHASE-062, its rendering completed at PHASE-063.",
+  localesNumeralsShapeNote:
+    "The shipped shape is the Arabic-Indic digits ٠١٢٣٤٥٦٧٨٩ — the Eastern forms ۰۱۲۳۴۵۶۷۸۹ are never rendered; the digit shapes are verified for every shipped font.",
+  localesNumeralsExportNote:
+    "CSV/Excel exports keep Western 0-9 digits in machine-readable fields (parsability preserved).",
   // PHASE-063 (W-232 — T-02, D-02; CR-33 DF-01): the dual-calendar
   // rendering family (the calendar preference picker + the Umm al-Qura
   // info panel + the shared DualDate renderer's labels).

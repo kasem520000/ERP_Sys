@@ -16,6 +16,7 @@ import type { JSX } from "react";
 import { Badge, Button, Checkbox, Dialog, Input, Select, formatMoneyDisplay } from "@erp/ui";
 
 import { getDictionary, type Locale } from "../i18n/dictionaries";
+import { formatNumerals, type NumeralsPreference } from "../lib/numerals";
 import type {
   BranchRow,
   ItemRow,
@@ -80,6 +81,7 @@ export function PosFloor({
   initialZones,
   initialChecks,
   items,
+  numerals = "western",
 }: {
   locale: Locale;
   branches: readonly BranchRow[];
@@ -87,6 +89,15 @@ export function PosFloor({
   initialZones: readonly PosFloorZone[];
   initialChecks: readonly PosCheckRow[];
   items: readonly ItemRow[];
+  /** PHASE-063 (W-243 — T-13, OA-01; D-10): the per-user numerals rendering
+   * preference (the 062-stored user_ui_preferences.numerals flag the page
+   * resolves through resolveNumeralsPreference) — the check's on-screen
+   * money/quantity figures AND the guest-check PRINT payload (screen =
+   * paper, ADR-0011) render ٠١٢٣٤٥٦٧٨٩ for an arabic-indic user; the
+   * DEFAULT 'western' keeps an un-wired embed byte-identical to today.
+   * The typed INPUT fields stay canonical ASCII (RTL_AND_LTR §5 — typed
+   * amounts are parsed, never displayed digits). */
+  numerals?: NumeralsPreference;
 }): JSX.Element {
   const d = getDictionary(locale);
   const router = useRouter();
@@ -427,10 +438,14 @@ export function PosFloor({
     const rows = check.lines
       .map(
         (line: PosCheckLine) =>
+          // PHASE-063 (W-243 — T-13, OA-01): the PRINT face renders through
+          // the per-user numerals preference — the same digits the screen
+          // face shows (screen = paper, ADR-0011); the checkNo identifier
+          // stays ASCII verbatim (the always-latn class).
           `<tr><td>${escapeHtml(localizedName(line.name, line.nameAr, locale))}</td>` +
-          `<td class="n">${escapeHtml(line.qty)}</td>` +
-          `<td class="n">${escapeHtml(formatMoneyDisplay(line.unitPrice, 2))}</td>` +
-          `<td class="n">${escapeHtml(formatMoneyDisplay(mulQtyPriceExact(line.qty, line.unitPrice), 2))}</td></tr>`,
+          `<td class="n">${escapeHtml(formatNumerals(line.qty, numerals))}</td>` +
+          `<td class="n">${escapeHtml(formatNumerals(formatMoneyDisplay(line.unitPrice, 2), numerals))}</td>` +
+          `<td class="n">${escapeHtml(formatNumerals(formatMoneyDisplay(mulQtyPriceExact(line.qty, line.unitPrice), 2), numerals))}</td></tr>`,
       )
       .join("");
     return `<!doctype html><html dir="${dir}" lang="${locale}"><head><meta charset="utf-8"><title>${escapeHtml(
@@ -441,13 +456,13 @@ export function PosFloor({
       check.checkNo,
     )} · ${escapeHtml(d.posFloorOrderType)}: ${escapeHtml(localizedPosOrderType(d, check.orderType))} · ${escapeHtml(
       d.posFloorGuests,
-    )}: ${check.guestCount}</p><table><thead><tr><th>${escapeHtml(
+    )}: ${escapeHtml(formatNumerals(String(check.guestCount), numerals))}</p><table><thead><tr><th>${escapeHtml(
       d.posFloorLines,
     )}</th><th class="n">${escapeHtml(d.posCounterQty)}</th><th class="n">${escapeHtml(
       d.salesUnitPrice,
     )}</th><th class="n">${escapeHtml(d.salesTotalGross)}</th></tr></thead><tbody>${rows}</tbody></table><p class="total">${escapeHtml(
       d.posCounterTotal,
-    )}: <span class="n">${escapeHtml(formatMoneyDisplay(checkTotal, 2))}</span></p><p>${escapeHtml(
+    )}: <span class="n">${escapeHtml(formatNumerals(formatMoneyDisplay(checkTotal, 2), numerals))}</span></p><p>${escapeHtml(
       d.posCounterTaxNote,
     )}</p></body></html>`;
   }
@@ -563,7 +578,7 @@ export function PosFloor({
           <div className="flex flex-col gap-3">
             <div className="flex flex-wrap items-center gap-2 text-sm text-gray-700">
               <span>
-                {d.posFloorGuests}: {selectedCheck.guestCount}
+                {d.posFloorGuests}: {formatNumerals(String(selectedCheck.guestCount), numerals)}
               </span>
               {selectedTable !== null && (
                 <span className="font-mono" dir="ltr">
@@ -571,7 +586,7 @@ export function PosFloor({
                 </span>
               )}
               <span className="font-mono text-sm tabular-nums" dir="ltr">
-                {d.posCounterTotal}: {formatMoneyDisplay(checkTotal, 2)}
+                {d.posCounterTotal}: {formatNumerals(formatMoneyDisplay(checkTotal, 2), numerals)}
               </span>
             </div>
 
@@ -611,7 +626,7 @@ export function PosFloor({
                           )}
                         </div>
                         <div className="font-mono text-xs tabular-nums text-gray-600" dir="ltr">
-                          {formatMoneyDisplay(line.unitPrice, 2)} × {line.qty}
+                          {formatNumerals(formatMoneyDisplay(line.unitPrice, 2), numerals)} × {formatNumerals(line.qty, numerals)}
                         </div>
                       </td>
                       <td className="py-2 pe-2">
@@ -663,7 +678,7 @@ export function PosFloor({
                         )}
                       </td>
                       <td className="py-2 pe-2 text-end font-mono tabular-nums text-gray-900" dir="ltr">
-                        {formatMoneyDisplay(mulQtyPriceExact(line.qty, line.unitPrice), 2)}
+                        {formatNumerals(formatMoneyDisplay(mulQtyPriceExact(line.qty, line.unitPrice), 2), numerals)}
                       </td>
                       <td className="py-2 text-end">
                         {!splitMode && (

@@ -2,9 +2,15 @@
  * Money rendering helpers (ADR-0009: decimal strings only — never floats;
  * COMPONENT_CATALOG §6.2 MoneyInput contract).
  *
- * Decimal point is ALWAYS '.' and thousands separator ',' — Arabic-Indic or
- * comma-decimal display is FORBIDDEN at MVP (RTL_DESIGN_RULES §8); the digit
- * run itself is always LTR inside RTL.
+ * Decimal point is ALWAYS '.' and thousands separator ',' — comma-decimal
+ * display is FORBIDDEN (RTL_DESIGN_RULES §8); the digit run itself is always
+ * LTR inside RTL. PHASE-063 note (W-243 — T-13, OA-01): the ARABIC-INDIC
+ * DIGIT-SHAPE half of the MVP display ban is superseded by the per-user
+ * numerals preference (`user_ui_preferences.numerals` — the 062-stored
+ * column 063 renders): these helpers stay the canonical ASCII/grouping
+ * base and the app's display layer maps the DIGITS ONLY through
+ * `apps/web/lib/numerals.ts` (formatNumerals — display-only; exports and
+ * machine fields NEVER localize digits).
  */
 
 /** Canonical decimal string pattern (same shape as @erp/contracts MONEY_AMOUNT_PATTERN). */

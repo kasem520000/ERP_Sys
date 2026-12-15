@@ -75,17 +75,30 @@ templates, exports, and clients agree:
 
 ## 5. Digit policy per context (Arabic-Indic vs Western)
 
-Tenant setting `display.digits` (`latn` default, `arab` optional) governs *display-only*
-contexts ([LOCALIZATION_ARCHITECTURE.md](LOCALIZATION_ARCHITECTURE.md) §7). Regardless of
-the tenant setting, the following are **always Western (`latn`) digits, LTR-embedded**:
+> **PHASE-063 (W-243 — T-13, OA-01), dated 2026-12-15:** the display contexts are now governed
+> by the **per-user preference** `user_ui_preferences.numerals` (`western` default,
+> `arabic-indic` optional — the column PHASE-062 stored and 063 renders): the numeric display
+> surfaces (lists, documents, prints, reports, KPI chips) render ٠١٢٣٤٥٦٧٨٩ for an
+> `arabic-indic` user through the shared display formatter (`apps/web/lib/numerals.ts`);
+> the **machine-readable contexts stay Western (`latn`) ALWAYS — exports first** (the plan's
+> own law: CSV/Excel cells keep ASCII digits so parsability is preserved). The
+> **digit-shape** shipped is the Arabic-Indic block ٠١٢٣٤٥٦٧٨٩ (U+0660–U+0669), never the
+> Eastern Arabic-Indic ۰۱۲۳۴۵۶۷۸۹ (U+06F0–U+06F9) — verified per shipped font: IBM Plex Sans
+> Arabic carries both blocks as distinct glyphs; Inter and IBM Plex Mono carry neither
+> (Latin-only faces — Arabic-Indic digits in mono/Latin cells render through the browser's
+> fallback chain). The planning-time `display.digits` tenant-setting vocabulary above is
+> superseded by the shipped per-user column (the 062 substrate won).
+
+Regardless of the preference, the following are **always Western (`latn`) digits, LTR-embedded**:
 
 | Context | Digits | Rationale |
 |---------|--------|-----------|
-| Money amounts in ledgers, invoices, reports | `latn` | Amounts align in tabular columns; mixing digit shapes breaks comparison ([CURRENCY_AND_PRECISION.md](CURRENCY_AND_PRECISION.md) §8) |
+| CSV/Excel export cells, API fields, e-invoicing payloads, QR contents | `latn` | Machine-parsed formats — parsability preserved (the exports' ASCII law, asserted in the W-243 suites) |
 | Document numbers, batch/serial numbers, barcodes, SKUs | `latn` | Machine-matched identifiers |
 | Phone numbers, IBANs, tax numbers | `latn` | Copied/pasted/dialed values |
-| E-invoicing payloads, QR contents, API fields | `latn` | Authority systems consume machine formats |
-| Narrative text, quantities in prose, dashboards | per tenant setting | Presentation choice |
+| Typed amount/qty input fields | `latn` | Parsed values (canonical decimal strings — ADR-0009) |
+| Money amounts, quantities, counts, KPI figures on display surfaces (lists, documents, prints, reports, dashboards) | **per-user preference** (PHASE-063) | Presentation choice — `western` default, `arabic-indic` renders ٠١٢٣٤٥٦٧٨٩ through `formatNumerals` (display-only) |
+| Narrative text, quantities in prose | per-user preference | Presentation choice |
 
 Arabic-Indic digits are display-only: parsing, storage, and computation are always
 decimal strings (ADR-0009).
