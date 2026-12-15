@@ -1,0 +1,175 @@
+PHASE-063 W-234 (T-04 — THE TAFQEET PLATFORM, step 3 — THE GATES
+WINDOW + the evidence envelope) — the wave's gates re-run at the
+final head b5de1cee (2026-12-15, timestamps ~09:10–09:23 UTC; the
+wave's three steps: step 1 `cbb830a4` the versioned pure Arabic
+money-to-words service + the currency-unit map as data + the typed
+refusals + the 20-test four-arm suite · step 2 `b5de1cee` the
+machine-generated golden set (275 money + 34 number rows) + the
+independent Python derivation + the native-reviewer packet + the
+sign-off record (PENDING) · step 3 this window the gates + this
+evidence envelope). The wave shape: the touched family (the FULL
+api unit battery — the pure service + its two suites) + the
+standing fast CLIs + the api typecheck/lint (heap-2560 via
+NODE_OPTIONS, one gate at a time, every verdict PARSED from the
+vitest/CLI summary lines, the W-170 law). NO DB run this window
+(the wave is a pure computed service + its machine-proof — zero
+migrations, zero tables, zero registers, zero stores; the chain
+stays 231, the DB substrate frozen at the W-230 foundation; the
+standing DB isolates + the 063 chunks ride W-244's full sweep per
+the gates law, the W-224/W-233 no-DB-window precedent class).
+
+[1] THE WAVE'S OWN FAMILY, re-run at the final head b5de1cee:
+    (a) the FULL api unit battery: Test Files 137 passed (137) ·
+    Tests 1,707 passed (1,707) — 1,701 + the wave's +6 (the golden
+    suite tafqeet-golden.spec.ts: the honest inventory of the
+    fixture file's coverage bands — the 0.01–0.99 SAR feminine
+    minor sweep · the zero classes · D-04's anchors + the max
+    magnitude 999,999,999,999.99 · every one of the nine shipped
+    currencies · THE MACHINE-MATCH money + number (the TS service
+    renders EVERY fixture row exactly — words · chequeWords · the
+    canonical amount · the currency · TAFQEET_METHOD_VERSION — the
+    two independent implementations of the same disclosed grammar
+    machine-matched on EVERY run) · determinism across the whole
+    set · the PENDING-status gate (every result carries
+    PENDING_NATIVE_ARABIC_REVIEW)). The standalone runs this
+    window: the golden suite 6/6 GREEN (09:14:55) · the --check
+    ZERO-DRIFT gate MACHINE-MATCH GREEN — the committed fixtures
+    byte-identical to the independent Python derivation's own
+    output (275 money + 34 number rows, zero drift) — and the
+    committed review table regenerates byte-identical too (md5
+    e43c7bb14ec891aec8f423aff31e0c26); the battery itself ran
+    TWICE this window green (the step-2 verification run 09:15:09
+    on the identical tree, and the gates re-run at the committed
+    head 09:19:27 — both parsed 137/1,707).
+
+[2] docs:validate: 35/35 checks passed (python3
+    scripts/validate_docs.py — the wave touched no docs; the
+    localization docs canon rides W-242 per the wave ledger).
+
+[3] check:id-ledger: 0 errors, 0 warnings — implemented G 78 ·
+    INV 44 · BR 108 | reservations 8 phases, 2 ids (the live
+    pair: G-79 063's own, the canon row lands ATOMIC with the
+    T-08 writer at W-238 · INV-045 064's, never written here,
+    لا كتابة خارجها) | 68 phase docs scanned (95 claim ids,
+    2,517 reference ids).
+
+[4] check:permissions-drift: OK — matrix 472 keys, seed 472 keys
+    — 472 = 472 zero-drift (the 0231 authority standing; the wave
+    adds NO permission key: NO route, NO controller — the Tafqeet
+    platform is a pure domain service, its surfaces ride W-235's
+    existing print/report routes).
+
+[5] check:i18n-parity: ar=10,853 keys, en=10,853 keys — 10,853 =
+    10,853, no empty values (UNCHANGED this wave: the currency
+    AR/EN names are DOMAIN DATA in the service's own map per the
+    W-232/W-233 precedent — the plan's ~15 Tafqeet label keys are
+    W-235's SURFACE labels, never this platform's data).
+
+[6] check:mobile-i18n: ar=371 keys, en=371 keys — 371 = 371, no
+    empty values (mobile 371 UNCHANGED — the plan's own
+    disclosure: the canon assigns the localization tasks to web).
+
+[7] typecheck: GREEN — the api workspace (tsc --noEmit -p
+    tsconfig.json, exit 0, heap-2560 via NODE_OPTIONS; run at the
+    step-2 tree AND re-run at the committed head) · lint: GREEN —
+    the api (eslint ., exit 0, same discipline).
+
+[8] The sandbox preview at localhost:3000: found DOWN at the
+    window's open (HTTP 000 — no response), restarted FIRST —
+    with the honest disclosure that the canonical
+    .zcripts/dev.sh script had been WIPED from the workspace by
+    the environment lifecycle between sessions (the directory
+    gone; unrecoverable from the workspace checkpoint repo, which
+    never tracked the file's content), so the canonical boot was
+    RECONSTRUCTED at the same path from the workspace's own
+    package.json dev script + the prior dev.log shape (stop any
+    prior PID + free :3000 → `next dev -p 3000` detached → the
+    log to dev.log → the PID to .zcripts/dev.pid → the HTTP-200
+    wait loop) — HTTP 200 from ~09:11 through the window's close
+    (verified at every gate), ~2.5–2.7G RAM available, NO
+    exit-137 anywhere in the window (the memory law's
+    stop-the-preview branch never triggered — the preview stayed
+    resident the whole window per this wave's instruction, unlike
+    step 1's window which lawfully stopped it for the typecheck
+    after an OOM kill). Disk 3.0G free.
+
+THE HONEST DISCLOSURES:
+
+- THE PRIOR EXPIRY MID-BATTERY (the step's authorship history,
+  disclosed at every step): the step-2 authoring agent's session
+  expired at ~09:03 UTC mid-run of its FULL api battery
+  verification — the run was KILLED, its result NEVER CAPTURED (a
+  killed run is not a verdict), and the 5-file step-2 set sat
+  UNCOMMITTED at this window's open. This window re-ran
+  EVERYTHING from scratch — the standalone golden suite, the
+  --check zero-drift gate, the review-table regeneration identity,
+  the FULL api battery (twice: the step-2 tree and the committed
+  head), the api typecheck + lint, then the whole standing CLI
+  row — and every gate came back GREEN ON THE FIRST RUN. ZERO
+  catches this window (nothing merged unverified; the
+  uncommitted-authorship class is the W-232/W-233 precedent's own
+  — the authoring is the prior session's, the verification and
+  the proof are this window's).
+
+- THE PENDING SIGN-OFF PROTOCOL (the wave's own named gate,
+  honestly OPEN, never fabricated): the native-Arabic reviewer
+  sign-off BEFORE merge is a HUMAN dependency — the owner's own
+  review — that cannot be satisfied from this environment. The
+  sign-off record (audit-evidence/phase063-plan/
+  w234-tafqeet-signoff.md) therefore lands with Status PENDING,
+  the review packet fully prepared (the machine-generated
+  w234-tafqeet-review-table.md — every golden row human-readable)
+  and the TWELVE flagged ambiguous grammar cases enumerated as
+  the reviewer's own checklist; every service result carries
+  reviewStatus PENDING_NATIVE_ARABIC_REVIEW (the constant
+  mirrors the record — the suite's discipline arm proves it)
+  until the owner's review is recorded (W-245). What DID land
+  machine-proven: the TS service ≡ the independent Python
+  derivation on all 309 golden rows, every run, zero drift; the
+  HUMAN sign-off is what remains. The sign-off was never
+  fabricated, never self-signed (the TestFlight-class honest
+  handoff, the 062 W-223 precedent).
+
+- THE MEMORY LAW, honored both ways this window: the preview
+  stayed RESIDENT (HTTP 200) for every gate — vitest + tsc at
+  heap-2560 with the preview live never approached the OOM class
+  (no exit-137; ~2.5G free at the battery's peak), so the law's
+  stop branch never triggered. Step 1's window HAD to stop the
+  preview for its typecheck (an OOM kill with the preview live —
+  its own commit discloses it); this window's workload never
+  forced the choice.
+
+- NO ROUTE, NO KEY, NO FLAG REGISTRATION, NO TABLE (the
+  mandate's own letter): the localization.tafqeet flag (default-ON
+  with the tenant off-switch, D-04) rides W-230's closed catalog
+  — CONSUMED at W-235's surfaces, never re-registered; the golden
+  set adds zero surface. ROUTE_PERMISSIONS stays 1,742
+  keys-seed-first; the drift 472 = 472 standing; the chain stays
+  231; ZERO migrations. G-79 never here (the W-238 atomic
+  reservation untouched — the id-ledger's own 0-error verdict).
+
+- THE BATTERY COUNT (the plan's honest-inventory line): the api
+  family 1,681 → 1,707 (+26 the wave: +20 the service suite at
+  step 1 · +6 the golden suite at step 2) · web UNTOUCHED (964
+  standing) · ui 48 · mobile UNTOUCHED (371) — the full
+  8-workspace battery re-run rides W-244 per the gates law (this
+  window re-ran the touched family + the standing fast CLIs + the
+  touched workspace's typecheck/lint only).
+
+W-234 CLOSED at this head — T-04 delivered in three steps: step 1
+`cbb830a4` (the versioned pure service التفقيط + the
+currency-unit map as extensible data + the typed refusals + the
+20-test four-arm suite) · step 2 `b5de1cee` (the machine-generated
+golden set — 275 money + 34 number rows, the zero-drift gate — +
+the independent Python derivation + the native-reviewer packet +
+the PENDING sign-off record) · step 3 this window (the gates +
+this evidence envelope). THE DELIVERED CONSTANTS: the chain 231
+UNCHANGED · the drift 472 = 472 UNCHANGED · ROUTE_PERMISSIONS
+1,742 UNCHANGED (keys-seed-first) · i18n 10,853 = 10,853
+UNCHANGED · mobile 371 UNCHANGED · the api battery 1,707. Next
+per the wave ledger: W-235 (T-05 — TAFQEET ON MONEY SURFACES: the
+narration line on invoice prints, cheque prints, reports,
+receipts — the standard templates AND the tenant-designed
+templates, the Tafqeet block in the 062 designer's block palette
++ the tenant off-switch). NOT production approval — تسليم لا
+قبول.
