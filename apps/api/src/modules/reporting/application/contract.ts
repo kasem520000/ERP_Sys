@@ -237,6 +237,17 @@ export interface ReportParams {
   /** PHASE-053 (W-64 — T-15, dated 2026-12-04): the forecast document of
    * `treasury.cash-flow-forecast`. */
   readonly forecastId?: string;
+  /** PHASE-063 (W-241 — T-11, D-09, dated 2026-12-15): the Yemen
+   * worksheets' REQUIRED caller-supplied rate/threshold inputs — every
+   * rate and the nisab threshold are caller inputs under the D-09
+   * verification discipline (no defaults, never fabricated authority
+   * rates; the contracts' zod schemas enforce REQUIRED at run time —
+   * a missing or malformed input is the typed param refusal, never a
+   * silent default). */
+  readonly salesRatePct?: string;
+  readonly purchaseRatePct?: string;
+  readonly zakatRatePct?: string;
+  readonly nisabAmount?: string;
   readonly locale: "ar" | "en";
   readonly grouping?: string;
   readonly zeroSuppression?: boolean;

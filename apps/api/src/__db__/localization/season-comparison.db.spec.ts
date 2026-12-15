@@ -211,7 +211,7 @@ describe("PHASE-063 W-237 — the season-comparison report registration + accept
     });
     expect(result.ok).toBe(true);
     expect(result.errors).toEqual([]);
-    expect(result.count).toBe(157); // PHASE-063 (W-237 — T-07, dated 2026-12-15): 156 → 157 (+1 localization: localization.season-comparison — ALL PIN SITES TOGETHER at the wave; the localization data-source module registers, the §13 window 61 → 62 declared in the same increment per the master plan §0b's own letter);
+    expect(result.count).toBe(159); // PHASE-063 (W-241 — T-11, dated 2026-12-15): 157 → 159 (+2 localization: localization.yemen-sales-tax + localization.yemen-zakat-al-mal — the Yemen worksheets under the D-09 verification discipline; ALL PIN SITES TOGETHER at the wave, the W-237 law; this reader's copy extended in the SAME increment) // PHASE-063 (W-237 — T-07, dated 2026-12-15): 156 → 157 (+1 localization: localization.season-comparison — ALL PIN SITES TOGETHER at the wave; the localization data-source module registers, the §13 window 61 → 62 declared in the same increment per the master plan §0b's own letter);
     const contract = REPORT_CONTRACTS.find((row) => row.id === "localization.season-comparison");
     expect(contract).toBeDefined();
     expect(contract!.requiredPermission).toBe("localization.seasons.manage");

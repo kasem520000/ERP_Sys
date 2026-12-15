@@ -299,6 +299,15 @@ const KNOWN_PERMISSION_KEYS: ReadonlySet<string> = new Set([
   // W-189 boot-set-lag class honored: this copy extends in the SAME
   // increment as the contract).
   "localization.seasons.manage",
+  // PHASE-063 (W-241 — T-11, dated 2026-12-15): the Yemen pair's key (the
+  // same §12 module-register convention — BOTH contracts ride the
+  // 0231-seeded country-pack family key the /localization/jofotara routes
+  // ride: localization.country-packs.manage; NO new key — the sales
+  // rebates one-key precedent, the master plan §0b's own bind "the Yemen
+  // pair → localization.country-packs.manage"; the W-189 boot-set-lag
+  // class honored: this copy extends in the SAME increment as the
+  // contracts).
+  "localization.country-packs.manage",
 ]);
 
 @Module({

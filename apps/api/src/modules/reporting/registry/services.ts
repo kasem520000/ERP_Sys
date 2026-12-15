@@ -69,6 +69,12 @@ import { PlatformOpsReportQueriesService } from "./platform_ops/platform-ops-que
 // demand-profile folds + the same-kind LAG comparison folded in SQL — the
 // season-comparison contract's own reads).
 import { SeasonComparisonQueriesService } from "./localization/season-comparison-queries";
+// PHASE-063 (W-241 — T-11, dated 2026-12-15): the Yemen worksheet query
+// surface (the tenant's own posted-book base folds + the as-of balance
+// folds + the jurisdiction provenance row — every figure inside the SQL,
+// zero rates/thresholds in the query plane: the D-09 discipline's own
+// letter; the two Yemen contracts' reads).
+import { YemenWorksheetQueriesService } from "./localization/yemen-queries";
 import { SegmentStatementsService } from "../../accounting/application/segment-statements.service";
 import { ForecastService } from "../../treasury/application/forecast-service";
 import { CashPositionService } from "../../treasury/application/position-service";
@@ -254,6 +260,14 @@ export interface ReportingServices {
    * comparison, all folded inside the SQL; stateless, zero injected
    * dependencies — the registry query-service convention). */
   seasonComparisonQueries: SeasonComparisonQueriesService;
+  /** PHASE-063 (W-241 — T-11, dated 2026-12-15) · the Yemen worksheet query
+   * surface — the tenant's own posted-book folds (the sales-tax bases ·
+   * the as-of zakat balances · the jurisdiction provenance row), all
+   * folded inside the SQL with ZERO rates/thresholds in this plane (the
+   * D-09 law: every rate + the nisab is a caller-supplied contract input,
+   * echoed REQUIRES_VERIFICATION in the rendered output; stateless, zero
+   * injected dependencies — the registry query-service convention). */
+  yemenWorksheetQueries: YemenWorksheetQueriesService;
   /** PHASE-053 (W-64 — T-15, dated 2026-12-04) · the accounting-depth
    * query surface — the segment statements machinery (the W-55
    * engine the two segment contracts read VERBATIM, zero parallel
@@ -395,6 +409,10 @@ export function reportingServices(): ReportingServices {
       // registers' own reads (stateless, zero injected dependencies —
       // the registry convention).
       seasonComparisonQueries: new SeasonComparisonQueriesService(),
+      // PHASE-063 (W-241 — T-11, dated 2026-12-15): the Yemen worksheets'
+      // own reads (stateless, zero injected dependencies — the registry
+      // convention).
+      yemenWorksheetQueries: new YemenWorksheetQueriesService(),
       // PHASE-053 (W-64 — T-15, dated 2026-12-04): the depth surfaces —
       // the same direct-construction graph the __db__ fixtures build
       // (the forecast service carries the audit; the position + segment

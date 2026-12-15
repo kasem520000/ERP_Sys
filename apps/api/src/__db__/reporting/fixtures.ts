@@ -255,6 +255,13 @@ export const ALL_KNOWN_PERMISSIONS: ReadonlySet<string> = new Set([
   // one-key precedent; the W-134 mirror class: this reader's copy extends
   // in the SAME increment as the contract).
   "localization.seasons.manage",
+  // PHASE-063 (W-241 — T-11, dated 2026-12-15): the Yemen pair's key (the
+  // same §12 convention — BOTH contracts ride the 0231-seeded
+  // country-pack family key the /localization/jofotara routes ride;
+  // NO new key — the sales.rebates one-key precedent; the W-134 mirror
+  // class: this reader's copy extends in the SAME increment as the
+  // contracts).
+  "localization.country-packs.manage",
   // PHASE-053 (0142 §1 seed, matrix §3.30 — W-64, T-15, dated
   // 2026-12-04): the accounting-depth + treasury-depth report keys
   // (the same §12 convention — the eight contracts ride the modules'

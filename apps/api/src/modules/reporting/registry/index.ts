@@ -303,6 +303,16 @@ import { platformQuotaUsageContract } from "./platform_ops/quota-usage.contract"
 // module's registration (the §13 window 61 → 62 declared in the same
 // increment per the master plan §0b's own letter).
 import { localizationSeasonComparisonContract } from "./localization/season-comparison.contract";
+// PHASE-063 (W-241 — T-11, dated 2026-12-15): the Yemen pair (REPORT_CATALOG's
+// PHASE-063 rows; the registry 157 → 159 — ALL PIN SITES TOGETHER at the wave,
+// the W-237 pattern): the two Yemen-market worksheet contracts under the
+// D-09 verification discipline (computation shapes over the tenant's own
+// posted book; every rate + the nisab threshold a REQUIRED caller input,
+// echoed REQUIRES_VERIFICATION — no defaults, no fabricated authority
+// rates) — both riding the 0231-seeded country-pack family key
+// localization.country-packs.manage (the §12 reuse rule, NO new key).
+import { localizationYemenSalesTaxContract } from "./localization/yemen-sales-tax.contract";
+import { localizationYemenZakatAlMalContract } from "./localization/yemen-zakat-al-mal.contract";
 
 export const REPORT_CONTRACTS: readonly ReportContract[] = Object.freeze([
   // §1 financial statements
@@ -637,6 +647,19 @@ export const REPORT_CONTRACTS: readonly ReportContract[] = Object.freeze([
   // the SQL), permission the family's single 0231-seeded key
   // localization.seasons.manage (NO new key — the sales.rebates precedent).
   localizationSeasonComparisonContract,
+  // PHASE-063 (W-241 — T-11, dated 2026-12-15): the Yemen pair (REPORT_CATALOG's
+  // PHASE-063 rows; the registry 157 → 159 — ALL PIN SITES TOGETHER at the
+  // wave, the W-237 pattern): the sales-tax + zakat-al-mal worksheets under
+  // the D-09 verification discipline — the computation shapes over the
+  // tenant's own posted book with every rate + the nisab threshold a
+  // REQUIRED caller input echoed REQUIRES_VERIFICATION (no defaults, no
+  // fabricated authority rates), the zakat below-nisab arm rendering the
+  // honest 0.0000, permission the family's single 0231-seeded key
+  // localization.country-packs.manage (NO new key — the sales.rebates
+  // precedent; the §13 window 62 standing — the worksheets' data sources
+  // ride the already-registered accounting + tenancy modules).
+  localizationYemenSalesTaxContract,
+  localizationYemenZakatAlMalContract,
   // PHASE-053 (W-64 — T-15, dated 2026-12-04): the accounting-depth +
   // treasury-depth sets (REPORT_CATALOG's PHASE-053 rows; registry
   // 128 → 136 — ALL PIN SITES TOGETHER, the D-15 pattern): every figure
