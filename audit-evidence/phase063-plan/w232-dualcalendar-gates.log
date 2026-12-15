@@ -1,0 +1,174 @@
+PHASE-063 W-232 (T-02 — THE DUAL-CALENDAR RENDERING, step 3 — THE
+GATES WINDOW + the evidence envelope) — the wave's gates re-run at
+the final head 2fe7d7fb (2026-12-15, timestamps 06:48–07:09 UTC;
+the wave's three steps: step 1 `4603317b` the rendering plane +
+the preference wiring + the i18n +18 keys ×2 · step 2 `2fe7d7fb`
+the Hijri period filters + the closing labels + the i18n +10 keys
+×2 · step 3 this window the gates + the evidence envelope). The
+web-wave shape: the touched family (the FULL web unit battery +
+the FULL ui unit battery — the packages/ui date-picker was
+touched by the controlled-value sync — + the FULL api unit
+battery, run although NO apps/api file was touched this step
+because @erp/ui is the api's own dependency (the print-studio +
+print-templates render path) and the date-picker change is
+re-proven there) + the standing fast CLIs + typecheck/lint for
+BOTH touched workspaces (the web + the ui — heap-2560 via
+NODE_OPTIONS, one gate at a time, every verdict PARSED from the
+vitest/CLI summary lines, the W-170 law). NO DB run this window
+(the wave is display/filter/label rendering over the W-231
+shipped table — zero migrations, zero registers, zero stores;
+the chain stays 231, the DB substrate frozen at the W-230
+foundation; the standing DB isolates + the 063 chunks ride
+W-244's full sweep per the gates law).
+
+[1] THE WAVE'S OWN FAMILY, re-run at the final head:
+    (a) the FULL web unit battery: Test Files 154 passed (154) ·
+    Tests 944 passed (944) — 926 + the step-2 wave's +18 (the
+    hijri-period suite 12 · the report-workspace suite 2 · the
+    closing-console +4). The three new/extended specs standalone,
+    parsed: hijri-period 12/12 GREEN (the overlap law · the
+    inclusive boundary semantics · the same-year/cross-year/full-
+    year span labels · the honest nulls outside the shipped table
+    · the typed UMM_ALQURA_OUTSIDE_SHIPPED_TABLE refusals · the
+    shipped-table pins — Ramadan 1447 = 2026-02-18…2026-03-19 ·
+    Muharram 1448 = 2026-06-17…2026-07-16 · Muharram 1447 … Dhu
+    al-Hijjah 1447 = 2025-06-27…2026-06-16) · report-workspace
+    2/2 GREEN (the flag-OFF floor keeps the parameter bar
+    byte-identical · the flag-ON filter maps the picked month's
+    tabular window onto the EXISTING dateFrom/dateTo params with
+    the mapped-range note) · accounting-closing-console 9/9 GREEN
+    (5 standing + 4 new: the flag-OFF floor · the PP-09 Hijri
+    labels on the period options + the plan header + the
+    dual-rendered closing stamp (2026-02-05 = 17 Sha'ban 1447)
+    + the overlap mapping (Sha'ban 1447 overlaps FY2026-01 AND
+    FY2026-02, the first selected, the mapped-count note) · the
+    honest no-overlap (Muharram 1447 vs the 2026 fiscal year, NO
+    plan load)).
+    (b) the FULL ui unit battery: Test Files 3 passed (3) · Tests
+    48 passed (48) — UNCHANGED by the wave (the date-picker's
+    controlled-value sync carries no new ui spec; the web
+    report-workspace spec exercises it end-to-end through the
+    mapped dateFrom/dateTo values).
+    (c) the FULL api unit battery: Test Files 134 passed (134) ·
+    Tests 1,663 passed (1,663) — UNCHANGED this step (the wave's
+    step-1 +2 already in; run here for the @erp/ui dependency
+    disclosed above — the print-studio render + print-templates
+    suites green over the touched date-picker).
+
+[2] docs:validate: 35/35 checks passed (python3
+    scripts/validate_docs.py — the wave touched no docs; the
+    localization docs canon rides W-242 per the wave ledger).
+
+[3] check:id-ledger: 0 errors, 0 warnings — implemented G 78 ·
+    INV 44 · BR 108 | reservations 8 phases, 2 ids (the live
+    pair: G-79 063's own, the canon row lands ATOMIC with the
+    T-08 writer at W-238 · INV-045 064's, never written here,
+    لا كتابة خارجها) | 68 phase docs scanned (95 claim ids,
+    2,517 reference ids).
+
+[4] check:permissions-drift: OK — matrix 472 keys, seed 472 keys
+    — 472 = 472 zero-drift (the 0231 authority standing; the wave
+    adds NO permission key: NO route, NO controller — the
+    rendering rides the existing surfaces' own routes).
+
+[5] check:i18n-parity: ar=10,846 keys, en=10,846 keys — 10,846 =
+    10,846, no empty values (10,818 at the W-231 close · the
+    step-1 rendering keys +18 · the step-2 filter/closing keys
+    +10 — the hijriFilter* family ×8 + the closingHijri* family
+    ×2, AR/EN both).
+
+[6] check:mobile-i18n: ar=371 keys, en=371 keys — 371 = 371, no
+    empty values (mobile 371 UNCHANGED — the plan's own
+    disclosure: the canon assigns the calendar tasks to web).
+
+[7] typecheck: GREEN ×2 — the web workspace (tsc --noEmit -p
+    tsconfig.json, exit 0) AND the ui workspace (the date-picker
+    touched; tsc --noEmit -p tsconfig.json, exit 0), both
+    heap-2560 via NODE_OPTIONS · lint: GREEN ×2 — the web
+    (eslint ., exit 0) AND the ui (eslint ., exit 0).
+
+[8] The sandbox preview at localhost:3000 stayed resident
+    throughout (HTTP 200 verified at the window's open AND
+    close; ~2.5G RAM available; no exit-137 hit anywhere in the
+    window — the stop-the-preview law had no trigger, nothing
+    stopped or restarted). Disk 3.0G free.
+
+THE HONEST DISCLOSURES:
+
+- THE TWO PRIOR AGENT EXPIRIES (the wave's authorship history,
+  disclosed at every step): (1) step 1 was AUTHORED by a prior
+  agent under session expiry with the verification never run —
+  the step-1 increment itself verified + repaired + re-proved
+  everything (its catches disclosed in its own commit: FIVE
+  authored-test defects pinning real-world Umm al-Qura dates
+  instead of the SHIPPED TABULAR TABLE's output, fixed to the
+  mirror law + one lint catch on a raw design value). (2) step 2
+  was likewise AUTHORED UNCOMMITTED by a prior agent whose
+  session expired ~06:43 while its step-2 vitest was running —
+  the orphaned vitest (its stdout lost with the session) was
+  found ALREADY FINISHED at this window's open, nothing to kill;
+  every gate was re-run from scratch in this window. The
+  uncommitted-authorship class is the same in both steps: the
+  authoring is a prior session's, the verification/repair/re-proof
+  is this wave's own — nothing merged unverified.
+
+- THE STEP-2 AUTHORING CATCH, repaired + re-proven in the same
+  increment (the step-2 commit `2fe7d7fb`): web typecheck RED at
+  the first verification — report-workspace.test.tsx's UNUSED
+  @ts-expect-error directive on the loose overrides bag (TS2578:
+  the Record<string, unknown> spread types cleanly against the
+  component's own props) — removed, the typecheck re-proven
+  GREEN, and the spec re-run 2/2 GREEN.
+
+- THE ONE-OFF BATTERY FLAKE, disclosed with its honest limits:
+  the FIRST full web battery run of the verification window
+  returned 1 failed | 943 passed — the failing test's name was
+  LOST to the summary-only capture (the tail pipe); two
+  immediate identical re-runs came back 154/154 · 944/944 ALL
+  PASSED, and this gates window's final-head run makes THREE
+  consecutive fully-green full-battery runs (the flake never
+  reproduced — recorded as an unidentified one-off, green three
+  times consecutively at the final head).
+
+- NO ROUTE, NO KEY, NO FLAG, NO TABLE THIS STEP (the mandate's
+  own letter): the wave renders over the W-231 shipped table and
+  the W-230 calendar column — the period filters map ONTO THE
+  EXISTING Gregorian fiscal periods (the overlap law; the fiscal
+  machinery stays Gregorian, D-02: never a second engine, only
+  labels + selections over the existing periods) and the PP-09
+  closing checklist gains the Hijri labels + the closing notes.
+  ROUTE_PERMISSIONS stays 1,742 keys-seed-first (no
+  route-permissions.ts touch — zero routes added, the drift 472
+  = 472 standing). The five localization feature flags landed
+  at W-230 and are untouched. ZERO migrations/tables/registers/
+  stores — the chain stays 231, the catalog 489, the DB
+  substrate frozen at the W-230 foundation.
+
+- THE BATTERY COUNT (the plan's honest-inventory line): the web
+  unit family 926 → 944 (+18: the hijri-period suite 12 · the
+  report-workspace suite 2 · the closing-console +4) · the ui
+  family 48 UNCHANGED · the api family 1,663 UNCHANGED (its +2
+  landed at the wave's step 1) — the full 8-workspace battery
+  re-run rides W-244 per the gates law (this window re-ran the
+  touched family + the standing fast CLIs + both touched
+  workspaces' typecheck/lint only).
+
+W-232 CLOSED at this head — T-02 delivered in three steps: step 1
+`4603317b` (the client mirror + the shared DualDate renderer +
+the sampled surfaces — LIST · DOCUMENT · REPORT · TIMELINE · the
+preference surface — + the API preference wiring + the i18n +18
+keys ×2) · step 2 `2fe7d7fb` (the Hijri period-filter helpers as
+a thin mapper over the mirror + the report parameter-bar filter +
+the PP-09 closing labels and closing notes + the closing surface's
+own filter + the date-picker controlled-value sync + the i18n +10
+keys ×2) · step 3 this window (the gates + the evidence envelope).
+THE DELIVERED CONSTANTS: the chain 231 UNCHANGED · the drift 472 =
+472 UNCHANGED · ROUTE_PERMISSIONS 1,742 UNCHANGED (keys-seed-first)
+· PUBLIC_ROUTES 33 · SESSION_ROUTES 73 UNCHANGED · i18n 10,846 =
+10,846 (+28 this wave) · mobile 371 UNCHANGED · the web battery
+944 · the ui battery 48 · the api battery 1,663. Next per the wave
+ledger: W-233 (T-03 — the prayer-time hints: the
+localization.hijri.prayer-hints flag default OFF + the pure
+computed hint service + the hint chips on the deferred-post +
+batch-print surfaces — hints only, nothing blocked or automated).
+NOT production approval — تسليم لا قبول.
