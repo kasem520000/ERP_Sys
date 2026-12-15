@@ -36,6 +36,15 @@ export const HIJRI_FEATURE_FLAG = "localization.hijri";
  * blocking). */
 export const PRAYER_HINTS_FEATURE_FLAG = "localization.hijri.prayer-hints";
 
+/** PHASE-063 (W-235 — T-05, D-04): THE TAFQEET FLAG — the closed
+ * catalog's own key (default-ON for Arabic document prints with the
+ * TENANT off-switch; registered at W-230, CONSUMED at the surfaces —
+ * never re-registered). The on-screen money surfaces read it through
+ * its OWN entitlements read, fail-closed OFF: a failed read or an
+ * unflagged tenant keeps every narration surface silent (the absent
+ * line is the honest floor, never an error surface). */
+export const TAFQEET_FEATURE_FLAG = "localization.tafqeet";
+
 /** The flag-gated calendar preference for the calling user — the value
  * the sampled dual-calendar surfaces pass to their renderers. */
 export async function resolveCalendarPreference(): Promise<CalendarPreference> {
@@ -110,6 +119,31 @@ export async function resolvePrayerHintsSurface(): Promise<PrayerHintsSurface | 
   }
   const city = prayerReferenceCityForCountry(profile.ok ? profile.data.countryCode : null);
   return { city };
+}
+
+/** PHASE-063 (W-235 — T-05, D-04): THE ON-SCREEN TAFQEET SURFACE
+ * RESOLUTION — the localization.tafqeet entitlement read for the
+ * CLIENT-side money surfaces (the POS counter's live cart total —
+ * computed in the browser before any server document exists, so the
+ * narration rides the client mirror of the W-234 platform), the
+ * resolvePrayerHintsSurface precedent's own fail-closed shape:
+ *
+ * - a FAILED entitlements read → false (the narration stays OFF);
+ * - the flag ABSENT → false (the W-230 tenant off-switch — the
+ *   unflagged tenant renders NO line on any surface);
+ * - granted → true (the surfaces then narrate through the mirror
+ *   and degrade line-by-line at their own fail-closed floors — a
+ *   typed narrator refusal still renders NO line).
+ *
+ * The outcome never gates any operation: the cart, the tender act,
+ * and the sale all run identically either way (the narration is a
+ * display line, never a wall). */
+export async function resolveTafqeetSurface(): Promise<boolean> {
+  const entitlements = await fetchApi<DerivedEntitlements>("tenancy/entitlements");
+  if (!entitlements.ok) {
+    return false;
+  }
+  return entitlements.data.featureKeys.includes(TAFQEET_FEATURE_FLAG);
 }
 
 /** The re-export the page-level callers may use (the DEFAULT city —

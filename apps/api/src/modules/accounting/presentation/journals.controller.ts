@@ -21,6 +21,8 @@ import { UnauthenticatedError } from "../../identity/api/identity";
 import { JournalService } from "../application/journal-service";
 import { OpeningBalancesPostingService } from "../application/opening-balances-service";
 import { YearEndService } from "../application/year-end-service";
+import { addExact } from "../application/decimal-strings";
+import { tafqeetOnScreenLine } from "../../localization/application/tafqeet-on-screen";
 
 /**
  * Journal routes (PHASE-007 §4; matrix §3.1): manual-journal lifecycle
@@ -143,8 +145,26 @@ export class JournalsController {
 
   @Get("journal-entries/:id")
   @RequirePermissions("accounting.journal_entries.view")
-  async get(@Param("id") id: string): Promise<unknown> {
-    return envelope(await this.journals.get(id));
+  async get(@Req() request: Request, @Param("id") id: string): Promise<unknown> {
+    const identity = requireIdentity(request);
+    const view = await this.journals.get(id);
+    // PHASE-063 (W-235 — T-05, DF-03): the journal detail's on-screen
+    // amount-in-words row — the Σ DEBIT total (the document's own money
+    // magnitude, the totals row's own first figure) narrated in the
+    // entry's OWN currency through the W-234 platform, flag-gated on
+    // localization.tafqeet (the tenant off-switch) and fail-closed at
+    // the document boundary: an unflagged tenant, a failed read, or a
+    // typed narrator refusal each render NO member — the detail view
+    // never breaks (the absent line is the honest floor).
+    const totalDebit = view.lines
+      .filter((line) => line.direction === "DEBIT")
+      .reduce((sum, line) => addExact(sum, line.amount), "0");
+    const tafqeet = await tafqeetOnScreenLine(
+      identity.activeTenantId,
+      totalDebit,
+      view.draft.currencyCode,
+    );
+    return envelope(tafqeet === undefined ? view : { ...view, tafqeet });
   }
 
   @Post("journal-entries")

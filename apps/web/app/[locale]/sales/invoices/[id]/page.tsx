@@ -235,6 +235,33 @@ export default async function SalesInvoiceDetailPage({
                   term: d.salesCurrency,
                   children: <span className="font-mono">{detail.currencyCode}</span>,
                 },
+                // PHASE-063 (W-235 — T-05, DF-03): the invoice
+                // entity card's AMOUNT-IN-WORDS ROW — the gross
+                // total narrated in the invoice's own currency
+                // (the api's own server-side enrichment through
+                // the W-234 platform; the paper face's payload
+                // carries the SAME words through the SAME seam).
+                // Absent member = the honest floor (an unflagged
+                // tenant or a typed narrator refusal): NO row at
+                // all, never a guessed wording.
+                ...(detail.tafqeet !== undefined
+                  ? [
+                      {
+                        term: d.tafqeetAmountWords,
+                        children: (
+                          <span>
+                            <span dir="rtl">{detail.tafqeet.words}</span>
+                            {detail.tafqeet.pendingReview ? (
+                              <span className="text-xs text-muted-foreground">
+                                {" "}
+                                · {d.tafqeetPendingReviewNote}
+                              </span>
+                            ) : null}
+                          </span>
+                        ),
+                      },
+                    ]
+                  : []),
               ]}
             />
           </div>

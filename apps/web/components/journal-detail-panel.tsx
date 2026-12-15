@@ -34,6 +34,7 @@ import type {
   JournalLineRow,
   JournalSpecView,
   ManualJournalRow,
+  TafqeetLine,
 } from "../lib/api-types";
 import { bffFetch } from "../lib/client-api";
 import {
@@ -62,6 +63,7 @@ export function JournalDetailPanel({
   canApprove,
   canPost,
   canReverse,
+  tafqeet,
 }: {
   locale: Locale;
   journalId: string;
@@ -72,6 +74,13 @@ export function JournalDetailPanel({
   canApprove: boolean;
   canPost: boolean;
   canReverse: boolean;
+  /** PHASE-063 (W-235 — T-05, DF-03): the journal's on-screen
+   * amount-in-words line — the Σ DEBIT total narrated in the
+   * entry's own currency (the api's own server-side enrichment
+   * through the W-234 platform; null/absent = the honest floor: an
+   * unflagged tenant or a typed narrator refusal renders NO row —
+   * the pending rider rides while the sign-off record is PENDING). */
+  tafqeet?: TafqeetLine | null;
 }): JSX.Element {
   const d = getDictionary(locale);
   const router = useRouter();
@@ -342,6 +351,17 @@ export function JournalDetailPanel({
           Σ {d.accountingColDebit}: {totals.debit} · Σ {d.accountingColCredit}: {totals.credit} ·{" "}
           {totals.debit === totals.credit ? d.accountingBalanced : d.accountingUnbalanced}
         </p>
+        {/* PHASE-063 (W-235 — T-05, DF-03): the journal's own
+         * AMOUNT-IN-WORDS ROW — the Σ debit total narrated in the
+         * entry's currency under the totals line (the api's
+         * enrichment through the W-234 platform; absent member =
+         * NO row — the honest floor, never a guessed wording). */}
+        {tafqeet !== undefined && tafqeet !== null ? (
+          <p className="mt-2 text-xs text-muted-foreground" data-testid="journal-tafqeet-line">
+            {d.tafqeetAmountWords}: <span dir="rtl">{tafqeet.words}</span>
+            {tafqeet.pendingReview ? ` · ${d.tafqeetPendingReviewNote}` : null}
+          </p>
+        ) : null}
       </Card>
 
       {preview !== null ? (

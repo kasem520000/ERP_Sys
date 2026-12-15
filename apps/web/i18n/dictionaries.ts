@@ -75,6 +75,13 @@ export interface Dictionary {
   printTafqeetPendingNote: string;
   printTafqeetChequeGate: string;
   printTafqeetReceiptNote: string;
+  /** PHASE-063 (W-235 — T-05): the on-screen money surfaces' Tafqeet
+   * captions (the "المبلغ كتابةً" caption class — the document
+   * detail views' amount-in-words rows + the POS totals line; the
+   * honest pending-review rider that rides while the W-234 sign-off
+   * record is PENDING). */
+  tafqeetAmountWords: string;
+  tafqeetPendingReviewNote: string;
   printWatermarkText: string;
   printWatermarkPlaceholder: string;
   printWatermarkHint: string;
@@ -11549,6 +11556,8 @@ const ar: Dictionary = {
   printTafqeetPendingNote: "يُطبع سطر التفقيط حالياً مع ملاحظة «بانتظار المراجعة اللغوية» حتى اعتماد سجل المراجعة",
   printTafqeetChequeGate: "كتلة التفقيط على الشيك لا تُطبع إلا بعد اعتماد المراجعة اللغوية لصيغة الشيك — الوثيقة القانونية الحساسة",
   printTafqeetReceiptNote: "الإيصال الحراري يحمل سطر «المبلغ كتابةً» سطراً ثابتاً على البكر — لا كتلة قابلة للترتيب",
+  tafqeetAmountWords: "المبلغ كتابةً",
+  tafqeetPendingReviewNote: "التفقيط مولّد آلياً — بانتظار المراجعة اللغوية",
   printWatermarkText: "نص العلامة المائية",
   printWatermarkPlaceholder: "مثال: نسخة غير نهائية",
   printWatermarkHint: "حتى 60 حرفاً — تظهر خلف المحتوى في كل صفحة",
@@ -22940,6 +22949,8 @@ const en: Dictionary = {
   printTafqeetPendingNote: "The Tafqeet line currently prints with a pending-native-review notice until the Tafqeet review record is approved",
   printTafqeetChequeGate: "The cheque's Tafqeet block prints only after the native-Arabic review sign-off of the cheque wording — the legal-adjacent document",
   printTafqeetReceiptNote: "The thermal receipt carries the Amount-in-words line as a fixed row on the roll — never a movable block",
+  tafqeetAmountWords: "Amount in words",
+  tafqeetPendingReviewNote: "Auto-generated narration — pending the native Arabic review",
   printWatermarkText: "Watermark text",
   printWatermarkPlaceholder: "e.g. INTERNAL COPY",
   printWatermarkHint: "Up to 60 characters — renders behind the content on every page",

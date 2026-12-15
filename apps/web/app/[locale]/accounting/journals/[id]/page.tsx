@@ -20,6 +20,7 @@ import type {
   JournalEntryRow,
   JournalLineRow,
   ManualJournalRow,
+  TafqeetLine,
 } from "../../../../../lib/api-types";
 import { localizedApiError } from "../../../../../lib/messages";
 import { resolveCalendarPreference } from "../../../../../lib/calendar-preference";
@@ -40,9 +41,15 @@ export default async function JournalDetailPage({
   await requireSessionToken(localeValue);
 
   const [draft, entry, accounts, session, calendar] = await Promise.all([
-    fetchApi<{ draft: ManualJournalRow; lines: Array<{ direction: string; amount: string; accountId: string; memo: string | null }> }>(
-      `accounting/journal-entries/${id}`,
-    ),
+    // PHASE-063 (W-235 — T-05): the GET detail payload may carry the
+    // on-screen amount-in-words line (the api's flag-gated +
+    // fail-closed enrichment — the Σ debit total narrated in the
+    // entry's own currency through the W-234 platform).
+    fetchApi<{
+      draft: ManualJournalRow;
+      lines: Array<{ direction: string; amount: string; accountId: string; memo: string | null }>;
+      tafqeet?: TafqeetLine;
+    }>(`accounting/journal-entries/${id}`),
     // Posted view through the GL drill-down (works once the id is a ledger entry).
     fetchApi<{ entry: JournalEntryRow; lines: JournalLineRow[] }>(`accounting/gl/entries/${id}`),
     fetchApi<readonly AccountRow[]>("accounting/accounts?limit=500"),
@@ -86,6 +93,7 @@ export default async function JournalDetailPage({
           canApprove={permissions.includes("accounting.journal_entries.approve")}
           canPost={permissions.includes("accounting.journal_entries.post")}
           canReverse={permissions.includes("accounting.journal_entries.reverse")}
+          tafqeet={draft.data.tafqeet ?? null}
         />
         {/* PHASE-052 (W-48 — T-12, PP-17): the workflow timeline embedded
          * on the FIRST bound detail surface (the manual journals — the

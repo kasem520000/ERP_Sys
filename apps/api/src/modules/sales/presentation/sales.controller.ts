@@ -16,6 +16,7 @@ import { SalesReallocationService } from "../application/reallocations";
 import { ArQueriesService } from "../application/ar-queries";
 import { SalesRepService, InvoiceOverdueService } from "../application/reps";
 import { creditCheckPreview } from "../application/credit-limits";
+import { tafqeetOnScreenLine } from "../../localization/application/tafqeet-on-screen";
 import {
   attachValues,
   customFieldsPayloadSchema,
@@ -678,10 +679,24 @@ export class SalesController {
 
   @Get("sales-invoices/:id")
   @RequirePermissions("sales.invoices.view")
-  async getInvoice(@Param("id") id: string) {
-    return envelope(
-      await attachValues("sales_invoices", await this.invoices.findWithLines(id)),
+  async getInvoice(@Req() request: Request, @Param("id") id: string) {
+    const identity = requireIdentity(request);
+    const invoice = await attachValues("sales_invoices", await this.invoices.findWithLines(id));
+    // PHASE-063 (W-235 — T-05, DF-03): the on-screen invoice card's
+    // amount-in-words row — the GROSS total narrated in the invoice's
+    // OWN currency through the W-234 platform, flag-gated on
+    // localization.tafqeet (the tenant off-switch) and fail-closed at
+    // the document boundary (an unflagged tenant, a failed read, or a
+    // typed narrator refusal each render NO member — the detail view
+    // never breaks; the absent line is the honest floor). The paper
+    // face's payload carries the SAME words through the SAME seam, so
+    // the screen and the print never diverge (ADR-0011's law).
+    const tafqeet = await tafqeetOnScreenLine(
+      identity.activeTenantId,
+      invoice.totalGross,
+      invoice.currencyCode,
     );
+    return envelope(tafqeet === undefined ? invoice : { ...invoice, tafqeet });
   }
 
   @Post("sales-invoices")

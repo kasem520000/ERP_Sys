@@ -7191,8 +7191,24 @@ export interface SalesInvoiceLineRow {
 }
 
 /** GET sales/sales-invoices/:id → the invoice with its lines. */
+/** PHASE-063 (W-235 — T-05, DF-03): the on-screen Tafqeet narration
+ * line the api enriches the invoice detail payload with — the GROSS
+ * total narrated in the invoice's own currency, flag-gated on
+ * localization.tafqeet (the tenant off-switch) and fail-closed
+ * (absent whenever the honest floor applies; the pending rider rides
+ * while the W-234 sign-off record is PENDING). The SAME shape the
+ * print payloads carry — the screen face and the paper face of one
+ * document never diverge. */
+export interface TafqeetLine {
+  words: string;
+  pendingReview: boolean;
+}
+
 export interface SalesInvoiceWithLines extends SalesInvoiceRow {
   lines: readonly SalesInvoiceLineRow[];
+  /** The on-screen amount-in-words row's payload (W-235) — absent
+   * for an unflagged tenant or a typed narrator refusal. */
+  tafqeet?: TafqeetLine;
 }
 
 /** GET purchasing/purchase-orders/:id → one PO line (the SRMA create picker). */

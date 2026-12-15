@@ -80,6 +80,12 @@ import {
 import { renderReceiptBytes } from "../lib/hardware/escpos-builders";
 import { printHtmlDocument } from "../lib/print-frame";
 import type { PrayerReferenceCity } from "../lib/prayer-times";
+// PHASE-063 (W-235 — T-05, D-04): the Tafqeet client mirror — the
+// W-234 platform service reproduced verbatim (the hijri-calendar
+// mirror precedent; the anchor pins in lib/__tests__/tafqeet.test.ts
+// keep the copy honest) so the browser-narrated cart total can NEVER
+// disagree with what the API narrates on the same sale's receipt.
+import { tafqeetOnScreenWords, type TafqeetOnScreenWords } from "../lib/tafqeet";
 import { PrayerHintChip } from "./prayer-hint-chip";
 import { Card } from "./card";
 import { ErrorNotice, InfoNotice, SuccessNotice } from "./notices";
@@ -137,6 +143,7 @@ export function PosCounter({
   recentInvoices,
   initialCheckId,
   prayerHints,
+  tafqeetEnabled,
 }: {
   locale: Locale;
   terminals: readonly PosTerminalRow[];
@@ -151,6 +158,15 @@ export function PosCounter({
    * default-OFF floor). HINTS ONLY: the chip below never gates,
    * blocks, or automates the drain or any act on this plane. */
   prayerHints?: { city: PrayerReferenceCity } | null;
+  /** PHASE-063 (W-235 — T-05, D-04): the localization.tafqeet
+   * entitlement verdict (the page's resolveTafqeetSurface read —
+   * false keeps this counter byte-identical to its pre-W-235 form:
+   * the tenant off-switch). The live cart-total's amount-in-words
+   * line rides the client mirror only when the tenant is flagged;
+   * a typed narrator refusal still renders NO line (the fail-closed
+   * floor) — the cart, the tender act, and the sale all run
+   * identically either way (a display line, never a wall). */
+  tafqeetEnabled?: boolean;
 }): JSX.Element {
   const d = getDictionary(locale);
   const [error, setError] = useState<string | null>(null);
@@ -246,6 +262,23 @@ export function PosCounter({
   );
 
   const total = useMemo(() => sumExact(lines.map(lineTotalOf)), [lines]);
+
+  // PHASE-063 (W-235 — T-05, D-04): the live cart total's
+  // amount-in-words line — the client mirror narrates the
+  // browser-computed total in the terminal's own cash-account
+  // currency, flag-gated by the page's resolveTafqeetSurface read
+  // and fail-closed at every floor: an empty cart, a typed narrator
+  // refusal (an unmapped currency · a malformed amount · a real
+  // sub-minor digit), or an unflagged tenant each render NO line —
+  // never a guessed wording, never a broken counter (the printed
+  // receipt carries the SAME words through the api seam — one
+  // platform, two planes, zero divergence).
+  const tafqeetNarration = useMemo<TafqeetOnScreenWords | null>(() => {
+    if (tafqeetEnabled !== true || lines.length === 0) {
+      return null;
+    }
+    return tafqeetOnScreenWords(total, currency) ?? null;
+  }, [tafqeetEnabled, lines.length, total, currency]);
   const customerName = useMemo(() => {
     if (customerId === null) {
       return d.posCounterWalkIn;
@@ -1245,6 +1278,12 @@ export function PosCounter({
                       {formatMoneyDisplay(total, 2)}
                     </p>
                     <p className="text-xs text-muted-foreground">{d.posCounterTaxNote}</p>
+                    {tafqeetNarration !== null && (
+                      <p className="mt-1 text-xs text-muted-foreground" data-testid="pos-tafqeet-line">
+                        {d.tafqeetAmountWords}: <span dir="rtl">{tafqeetNarration.words}</span>
+                        {tafqeetNarration.pendingReview ? ` · ${d.tafqeetPendingReviewNote}` : null}
+                      </p>
+                    )}
                   </div>
                   <div className="flex gap-2">
                     <Button variant="secondary" onClick={() => setLines([])} disabled={lines.length === 0}>

@@ -25,7 +25,7 @@ import type {
 } from "../../../lib/api-types";
 import { localizedApiError } from "../../../lib/messages";
 import { fetchApi, requireSessionToken } from "../../../lib/server-api";
-import { resolvePrayerHintsSurface } from "../../../lib/calendar-preference";
+import { resolvePrayerHintsSurface, resolveTafqeetSurface } from "../../../lib/calendar-preference";
 
 export default async function PosCounterPage({
   params,
@@ -48,7 +48,7 @@ export default async function PosCounterPage({
   const initialCheckId =
     typeof checkIdParam === "string" && checkIdParam.trim() !== "" ? checkIdParam.trim() : null;
 
-  const [terminals, items, customers, cashAccounts, recentInvoices, prayerHints] = await Promise.all([
+  const [terminals, items, customers, cashAccounts, recentInvoices, prayerHints, tafqeetEnabled] = await Promise.all([
     fetchApi<readonly PosTerminalRow[]>("pos/terminals"),
     fetchApi<readonly ItemRow[]>("items/items?limit=100"),
     fetchApi<readonly PartnerRow[]>("partners/partners?kind=CUSTOMER&limit=100"),
@@ -59,6 +59,11 @@ export default async function PosCounterPage({
     // ungranted sub-flag keeps the counter byte-identical; hints
     // only — the chip never gates the drain or any act).
     resolvePrayerHintsSurface(),
+    // PHASE-063 (W-235 — T-05, D-04): the on-screen Tafqeet surface
+    // resolution (the localization.tafqeet entitlement read, fail-closed
+    // OFF — the tenant off-switch): the counter's live cart-total
+    // narration rides the client mirror only when the tenant is flagged.
+    resolveTafqeetSurface(),
   ]);
   if (!terminals.ok && terminals.status === 401) {
     redirect(`/${locale}/login`);
@@ -88,6 +93,7 @@ export default async function PosCounterPage({
         recentInvoices={recentInvoices.ok ? recentInvoices.data : []}
         initialCheckId={initialCheckId}
         prayerHints={prayerHints}
+        tafqeetEnabled={tafqeetEnabled}
       />
     );
   }
