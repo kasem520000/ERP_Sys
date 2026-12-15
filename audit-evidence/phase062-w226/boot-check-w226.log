@@ -1,0 +1,123 @@
+PHASE-062 W-226 (T-17 — THE FULL LOCAL GATES WAVE, step 1 — THE INSTALL +
+THE BOOT-CHECK + THE 156 RECOUNT) — the W-208 §0a fresh-container boot
+protocol executed at the wave's opening head
+9e6a0e395f66f19ee239b920d52f0b7abb19414b (2026-12-15T00:01Z), the
+tree clean before and after (only this log lands). The step's mandate:
+stand up the workspace BEFORE any gate runs — the install, the
+chromium-headless-shell floor, the toolchain verifications, and the
+W-225-deferred report-registry recount. NO DB suite / battery /
+typecheck / lint / depcruise this step (steps 2–4 of the wave, the
+plan's own ledger split).
+
+[1] THE ENVIRONMENT, BEFORE: fresh container, NO node_modules in the
+    repo (the standing W-225 disclosure class — the docs wave ran
+    install-free through npx; this wave cannot). node v24.23.0 ·
+    corepack 0.36.0 · pnpm 9.15.9 via the corepack shim at
+    /home/z/.local/bin/pnpm (PATH exported per the protocol;
+    `corepack enable` into /usr/bin hit EACCES — the standing shim
+    already lived in ~/.local/bin, so the enable re-ran in userspace:
+    `corepack enable --install-directory ~/.local/bin` +
+    `corepack prepare pnpm@9.15.9 --activate` — 9.15.9 verified).
+    Disk 2,192,952 KB free · RAM 2,410 MB available · the pnpm store
+    at ~/.local/share/pnpm/store/v3 (1.3G) pre-carried the IDENTICAL
+    lockfile's packages (package.json + pnpm-lock.yaml verified
+    byte-identical to the sibling clone /home/z/erp-work at 8625c85c
+    by diff — the sibling's 1.4G node_modules links from the same
+    store). Network to registry.npmjs.org available but unneeded
+    (see [2]).
+
+[2] THE INSTALL: `pnpm install --frozen-lockfile` — GREEN, exit 0.
+    +1,488 packages · REUSED 1,488 · DOWNLOADED 0 — every package
+    hardlinked from the store, zero network fetch, the frozen
+    lockfile honored exactly. Done in 6.2s. node_modules 1.4G
+    (1,490 entries in .pnpm) · the workspace links resolved
+    (@erp/contracts · @erp/desktop · @erp/sync-core at the root;
+    @erp/config · contracts · desktop · domain-core · ui under
+    apps/api). DISK DELTA: 2,192,952 → 2,129,760 KB free = 63,192 KB
+    (~62 MB) — the hardlink prediction held (<150MB; only metadata +
+    non-hardlinked files cost disk). RAM 2,409 MB available after —
+    no memory pressure.
+
+[3] THE CHROMIUM-HEADLESS-SHELL FLOOR (W-208 §0a verbatim): `pnpm
+    exec playwright install chromium-headless-shell` — GREEN, exit 0,
+    INSTALLATION_COMPLETE, ZERO new download (the ~/.cache/
+    ms-playwright cache steady at 891M: chromium_headless_shell-1248
+    — the 1.64.1 pin's own revision — plus the earlier-generation
+    1200-family and ffmpeg builds). THE LAUNCH PROOF beyond file
+    presence: a headless chromium.launch() through the api package's
+    own playwright 1.64.1 booted, rendered a page, and closed clean
+    (exit 0). The zatca-qr-decode suite's floor
+    (apps/api/src/modules/tax/__tests__/zatca-qr-decode.spec.ts) is
+    provisioned — its §0a RED class ("Executable doesn't exist …
+    chrome-headless-shell") cannot re-hit.
+
+[4] THE BOOT VERIFICATIONS (every CLI the wave's steps 2–4 run):
+    tsx v4.23.15 · drizzle-kit v0.31.11 (drizzle-orm v0.45.4) ·
+    embedded-postgres 16.14.0-beta.17 PRESENT with its
+    @embedded-postgres/linux-x64 native package in the store (the
+    chain-from-zero ×2 and the full DB sweep have their engine) ·
+    vitest 3.2.7 (api) · turbo 2.11.10 · eslint 9.39.5 ·
+    dependency-cruiser 16.10.4 · prettier 3.9.10 · tsc 5.9.3 — every
+    gates-wave binary resolves through `pnpm exec`.
+
+[5] THE REPORT-REGISTRY 156 RECOUNT (the W-225 step-3 deferral NOW
+    CLOSED — the recount the docs wave could not run: the registry's
+    @erp/domain-core workspace import was unrunnable install-free):
+    the tsx recount over the registry source at THIS head —
+    REPORT_CONTRACTS = 156 · unique ids = 156 (no duplicates) ·
+    REGISTERED_PHASE_WINDOW = 61 (the runtime.ts constant read at
+    the same run). The doc-pinned numbers verified at code level:
+    IMPLEMENTATION_STATUS's "the report registry 156 UNCHANGED (the
+    window 61)" and REPORT_CATALOG's header "registry 155 → 156,
+    the window 61 standing" — BOTH hold, the count re-derived here
+    exactly as W-225 promised ("rides W-226's boot-check window").
+    PHASE-062 touched no reporting code: 156/61 standing, zero
+    drift.
+
+THE HONEST DISCLOSURES:
+- THE SANDBOX PREVIEW LEFT RESIDENT this step (the §0a
+  stop-the-preview law NOT invoked): this is the INSTALL/boot-check
+  window, never a typecheck window — no tsc/battery
+  memory-ceiling class ran here (the heaviest acts: a 6.2s
+  file-linking install + one headless chromium launch). The
+  sandbox's own unrelated agent-workspace preview (next dev at
+  /home/z/my-project, ~420 MB node RSS over its 3 processes) stayed
+  up throughout, disclosed for the record; steps 2–4 re-assess the
+  W-170/W-192 class at their own windows per the standing law.
+- The corepack enable adaptation ([1]): the /usr/bin symlink needs
+  root the container does not grant (EACCES, captured verbatim) —
+  the standing ~/.local/bin shim is the protocol's own target, the
+  userspace re-enable landed it, 9.15.9 verified after.
+- THE HEADFUL-CHROMIUM NOTE (an anomaly-shaped fact, not a gap): the
+  cache carries the HEADLESS shell 1248 (the §0a floor, proven by
+  launch [3]) but NOT the headful chromium-1248 build (only the
+  older 1200 headful remains from the earlier generation). No gate
+  in this wave's ledger launches headful chromium through the
+  1.64.1 pin; if one ever must, `pnpm exec playwright install
+  chromium` fetches it (network OK).
+- THE /tmp PROBE WRINKLE (my own harness, no repo anomaly): the
+  launch-proof script's first pass ran from /tmp and died
+  ERR_MODULE_NOT_FOUND — the /tmp location cannot resolve the
+  workspace's bare package imports; re-run green through
+  createRequire anchored at apps/api/package.json. The 156-recount
+  script (absolute-import form) hit no such class.
+- NO DB suite · battery · typecheck · lint · depcruise · boundary
+  negatives this step — steps 2–4 of the wave carry them (the
+  W-225 log's own ledger split: the ESLint-driven boundary
+  negatives + the full everything ride THIS wave's later steps now
+  that the install exists).
+- Disk after the full step: 2,122,320 KB free (total step delta
+  ~69 MB) — the wave's later steps (turbo caches, tsc incremental
+  state, playwright artifacts) re-measure at their own openings.
+
+W-226 step 1 CLOSED at this head — the workspace booted, the floor
+proven, the 156 recount GREEN (156 · the window 61, the W-225
+deferral discharged exactly as scheduled). Next per the wave
+ledger: step 2 the standing isolates standalone-first + the
+chain-from-zero ×2 at the 484 head + the full DB sweep with the
+062 chunks (the embedded-PG engine verified present [4]) · step 3
+the battery + typecheck + lint + every CLI incl. depcruise (the
+heap-2560 / --concurrency=1 / preview-stopped shape re-assessed
+there per the W-170 law) · step 4 the RLS A1–A10 re-proof + the
+OA-06 pagination budget evidence. NOT production approval —
+تسليم لا قبول.
