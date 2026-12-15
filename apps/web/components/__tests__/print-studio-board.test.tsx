@@ -23,6 +23,7 @@ import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { ToastProvider } from "@erp/ui";
 
 import { bffFetch } from "../../lib/client-api";
+import { PRAYER_REFERENCE_CITIES } from "../../lib/prayer-times";
 import type { PayrollRunListRow, PrintDesignerTemplateRow, PrintEventRow, PrintLabelTemplateRow } from "../../lib/api-types";
 import { PrintStudioBoard } from "../print-studio-board";
 
@@ -353,5 +354,63 @@ describe("PHASE-062 W-218 — the labels tab (FD-29)", () => {
     expect(await screen.findByText("SHELF-50")).toBeTruthy();
     expect(screen.queryByRole("button", { name: "حذف" })).toBeNull();
     expect(screen.getByText("حفظ الملصقات يتطلب صلاحية إدارة الملصقات")).toBeTruthy();
+  });
+});
+
+/**
+ * PHASE-063 (W-233 — T-03, D-11; CR-33 DF-01): THE PRAYER-TIME HINT
+ * CHIP on the payslip tab — the batch-print plane's own informational
+ * surface. The D-11 law asserted as behavior: the chip renders as a
+ * passive status block AND the batch act fires byte-identically with
+ * it rendered — hints only, nothing blocked or automated.
+ */
+describe("PHASE-063 W-233 — the prayer-time hint chip on the batch-print plane (T-03, D-11)", () => {
+  const RIYADH = PRAYER_REFERENCE_CITIES.find((city) => city.countryCode === "SA")!;
+
+  async function openPayslipTab(): Promise<void> {
+    fireEvent.click(screen.getByRole("button", { name: "طباعة كشف الراتب" }));
+    fireEvent.change(await screen.findByLabelText("دورة الرواتب"), {
+      target: { value: RUN_ID },
+    });
+  }
+
+  it("renders the hint chip when the sub-flag resolution carries a city (Riyadh)", async () => {
+    await mountAndLoad({ prayerHints: { city: RIYADH } });
+    await openPayslipTab();
+    const chip = await screen.findByTestId("prayer-hint-chip");
+    expect(chip.getAttribute("data-hint-state")).toBe("ok");
+    expect(chip.getAttribute("role")).toBe("status");
+    expect(screen.getByText("أوقات الرياض")).toBeTruthy();
+    expect(screen.getByText("الصلاة القادمة:")).toBeTruthy();
+  });
+
+  it("THE D-11 PROOF: the batch act fires byte-identically WITH the chip rendered — hints only, never blocking", async () => {
+    await mountAndLoad({ prayerHints: { city: RIYADH } });
+    await openPayslipTab();
+    expect(screen.getByTestId("prayer-hint-chip")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "طباعة جماعية" }));
+    await waitFor(() =>
+      expect(bffFetchMock).toHaveBeenCalledWith("ux/print/payslip/batch", {
+        method: "POST",
+        body: { runId: RUN_ID, locale: "ar" },
+      }),
+    );
+    await waitFor(() =>
+      expect(printHtmlDocumentMock).toHaveBeenCalledWith("<html>bundle</html>"),
+    );
+  });
+
+  it("the flag-OFF floor keeps the payslip tab byte-identical — NO chip (the default-OFF sub-flag)", async () => {
+    await mountAndLoad();
+    await openPayslipTab();
+    expect(screen.queryByTestId("prayer-hint-chip")).toBeNull();
+    // The batch act still fires — the floor never gates anything.
+    fireEvent.click(screen.getByRole("button", { name: "طباعة جماعية" }));
+    await waitFor(() =>
+      expect(bffFetchMock).toHaveBeenCalledWith("ux/print/payslip/batch", {
+        method: "POST",
+        body: { runId: RUN_ID, locale: "ar" },
+      }),
+    );
   });
 });

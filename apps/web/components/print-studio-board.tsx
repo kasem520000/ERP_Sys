@@ -15,7 +15,10 @@
  * browser's print dialog — ADR-0011), the REPRINT act (the reason
  * REQUIRED — the register's own letter), the BATCH act (the run's every
  * employee in ONE print dialog), and the PDF export (the engine's own
- * render over the same template).
+ * render over the same template). PHASE-063 (W-233 — T-03, D-11): the
+ * payslip tab carries the flag-gated prayer-time HINT chip (the
+ * batch-print plane's own informational surface — hints only: the
+ * chip never gates, blocks, or automates any act on this console).
  * 3. THE REGISTER TAB (FD-26): the print_events history — the
  * append-only register the console reads (never edits).
  * 4. THE LABELS TAB (FD-29): the barcode label templates' register +
@@ -37,6 +40,8 @@ import type {
 } from "../lib/api-types";
 import { bffFetch } from "../lib/client-api";
 import { printHtmlDocument } from "../lib/print-frame";
+import type { PrayerReferenceCity } from "../lib/prayer-times";
+import { PrayerHintChip } from "./prayer-hint-chip";
 import {
   renderLabelBytes,
   type LabelDataRow,
@@ -103,6 +108,7 @@ export function PrintStudioBoard({
   canManageTemplates,
   canManageLabels,
   runs,
+  prayerHints,
 }: {
   locale: Locale;
   /** ux.print-templates.manage — the designer's write gate. */
@@ -112,6 +118,13 @@ export function PrintStudioBoard({
   /** The server-fetched payroll runs (the payslip tab's picker); null =
    * the runs read refused — the honest manual-id fallback renders. */
   runs: readonly PayrollRunListRow[] | null;
+  /** PHASE-063 (W-233 — T-03, D-11): the flag-gated prayer-hints
+   * plane payload (the page's resolvePrayerHintsSurface read — null
+   * keeps this console byte-identical to its pre-W-233 form: the
+   * default-OFF floor). HINTS ONLY: the chip on the payslip tab
+   * never gates, blocks, or automates the batch print or any act on
+   * this console. */
+  prayerHints?: { city: PrayerReferenceCity } | null;
 }): JSX.Element {
   const d = getDictionary(locale);
   const { toast } = useToast();
@@ -610,6 +623,11 @@ export function PrintStudioBoard({
               {d.printActPdf}
             </Button>
           </div>
+          {prayerHints != null && (
+            <div>
+              <PrayerHintChip locale={locale} city={prayerHints.city} />
+            </div>
+          )}
           <p className="text-xs text-gray-500">{d.printPayslipLaw}</p>
         </Card>
       ) : null}

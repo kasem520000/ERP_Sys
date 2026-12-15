@@ -10,6 +10,11 @@
  * picker (walk-in default), POS returns, and the offline outbox: offline
  * sales store locally with an OFF- number and PENDING_SYNC state, drain via
  * POST pos/sales when back online — never presented as posted.
+ * PHASE-063 (W-233 — T-03, D-11): the offline sync-queue card (the
+ * DEFERRED-POST plane — the offline sale that posts later, SYNC_PROTOCOL
+ * §7's own class) carries the flag-gated prayer-time HINT chip — an
+ * informational `role="status"` block only: the drain runs byte-identically
+ * with or without it (hints only, never blocking, never automated).
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { JSX } from "react";
@@ -74,6 +79,8 @@ import {
 } from "../lib/hardware/hardware-service";
 import { renderReceiptBytes } from "../lib/hardware/escpos-builders";
 import { printHtmlDocument } from "../lib/print-frame";
+import type { PrayerReferenceCity } from "../lib/prayer-times";
+import { PrayerHintChip } from "./prayer-hint-chip";
 import { Card } from "./card";
 import { ErrorNotice, InfoNotice, SuccessNotice } from "./notices";
 
@@ -129,6 +136,7 @@ export function PosCounter({
   cashAccounts,
   recentInvoices,
   initialCheckId,
+  prayerHints,
 }: {
   locale: Locale;
   terminals: readonly PosTerminalRow[];
@@ -137,6 +145,12 @@ export function PosCounter({
   cashAccounts: readonly CashAccountRow[];
   recentInvoices: readonly SalesInvoiceRow[];
   initialCheckId: string | null;
+  /** PHASE-063 (W-233 — T-03, D-11): the flag-gated prayer-hints
+   * plane payload (the page's resolvePrayerHintsSurface read — null
+   * keeps this counter byte-identical to its pre-W-233 form: the
+   * default-OFF floor). HINTS ONLY: the chip below never gates,
+   * blocks, or automates the drain or any act on this plane. */
+  prayerHints?: { city: PrayerReferenceCity } | null;
 }): JSX.Element {
   const d = getDictionary(locale);
   const [error, setError] = useState<string | null>(null);
@@ -1297,6 +1311,11 @@ export function PosCounter({
                 </Button>
               }
             >
+              {prayerHints != null && (
+                <div className="mb-3">
+                  <PrayerHintChip locale={locale} city={prayerHints.city} />
+                </div>
+              )}
               <div className="max-h-72 overflow-y-auto">
                 <table className="w-full text-sm">
                   <tbody>

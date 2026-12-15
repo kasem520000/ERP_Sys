@@ -11412,6 +11412,17 @@ export interface Dictionary {
   hijriFilterNoOverlap: string;
   closingHijriLabel: string;
   closingHijriNote: string;
+  // PHASE-063 (W-233 — T-03; D-11; CR-33 DF-01): the prayer-time hint
+  // chips' labels — the flag-gated informational surface on the
+  // deferred-post + batch-print planes (hints only, never blocking
+  // or automated, AR/EN both).
+  prayerHintNextLabel: string;
+  prayerHintTomorrow: string;
+  prayerHintCityTimes: string;
+  prayerHintMethodNote: string;
+  prayerHintVerifyTitle: string;
+  prayerHintOnlyNote: string;
+  prayerHintUnsupported: string;
   settingsLocalesLink: string;
   // PHASE-062 (W-223 — T-15; TB-34/OA-02): the sync conflict
   // resolution console's labels.
@@ -22794,6 +22805,14 @@ const ar: Dictionary = {
   hijriFilterNoOverlap: "لا تتقاطع أي فترة محاسبية ميلادية مع {month} في السنة المالية المختارة.",
   closingHijriLabel: "التقويم الهجري المقابل",
   closingHijriNote: "الفترات المحاسبية تبقى ميلادية؛ التسمية الهجرية طبقة عرض وتوثيق فقط، مشتقة من التقويم الجدولي التقديري لأم القرى وقد تختلف عن إعلانات الرؤية الرسمية قرب حدود الشهور.",
+  // PHASE-063 (W-233 — T-03; D-11): the prayer-time hint chips' labels.
+  prayerHintNextLabel: "الصلاة القادمة",
+  prayerHintTomorrow: "غداً",
+  prayerHintCityTimes: "أوقات {city}",
+  prayerHintMethodNote: "تقدير حسابي وفق قاعدة جامعة أم القرى على صيغ الموقع الشمسي المنشورة — يختلف عادةً عن المواقيت الرسمية المعلنة بدقائق معدودة؛ والمواقيت الرسمية هي المرجع.",
+  prayerHintVerifyTitle: "المواقيت المحسوبة تقديرٌ للاسترشاد فقط — يُرجى التحقق من المصدر الرسمي.",
+  prayerHintOnlyNote: "للاسترشاد فقط — لا توقف أي مهمة ولا تؤتمت شيئاً ولا تعتمد عليها أي عملية.",
+  prayerHintUnsupported: "تعذّر حساب مواقيت هذا اليوم لهذه المدينة.",
   settingsLocalesLink: "اللغات والأرقام",
   // PHASE-062 (W-223 — T-15; TB-34/OA-02): the sync conflict resolution console.
   syncConflictsTitle: "تعارضات المزامنة",
@@ -34192,6 +34211,14 @@ const en: Dictionary = {
   hijriFilterNoOverlap: "No Gregorian fiscal period overlaps {month} in the selected fiscal year.",
   closingHijriLabel: "Hijri correspondence",
   closingHijriNote: "Fiscal periods stay Gregorian; the Hijri label is a display and documentation layer only, derived from the tabular Umm al-Qura approximation and may diverge from official moon-sighting announcements near month boundaries.",
+  // PHASE-063 (W-233 — T-03; D-11): the prayer-time hint chips' labels.
+  prayerHintNextLabel: "Next prayer",
+  prayerHintTomorrow: "tomorrow",
+  prayerHintCityTimes: "{city} times",
+  prayerHintMethodNote: "A computed approximation per the Umm al-Qura University convention on the published solar-position formulas — typically differs from the officially announced times by a few minutes; the official announced times are authoritative.",
+  prayerHintVerifyTitle: "Computed times are an informational approximation — verify against the official source.",
+  prayerHintOnlyNote: "Informational only — never blocks or automates anything, and no operation depends on it.",
+  prayerHintUnsupported: "Prayer times could not be computed for this city today.",
   settingsLocalesLink: "Locales & numerals",
   // PHASE-062 (W-223 — T-15; TB-34/OA-02): the sync conflict resolution console.
   syncConflictsTitle: "Sync conflicts",

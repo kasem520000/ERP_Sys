@@ -25,6 +25,7 @@ import type {
 } from "../../../lib/api-types";
 import { localizedApiError } from "../../../lib/messages";
 import { fetchApi, requireSessionToken } from "../../../lib/server-api";
+import { resolvePrayerHintsSurface } from "../../../lib/calendar-preference";
 
 export default async function PosCounterPage({
   params,
@@ -47,12 +48,17 @@ export default async function PosCounterPage({
   const initialCheckId =
     typeof checkIdParam === "string" && checkIdParam.trim() !== "" ? checkIdParam.trim() : null;
 
-  const [terminals, items, customers, cashAccounts, recentInvoices] = await Promise.all([
+  const [terminals, items, customers, cashAccounts, recentInvoices, prayerHints] = await Promise.all([
     fetchApi<readonly PosTerminalRow[]>("pos/terminals"),
     fetchApi<readonly ItemRow[]>("items/items?limit=100"),
     fetchApi<readonly PartnerRow[]>("partners/partners?kind=CUSTOMER&limit=100"),
     fetchApi<readonly CashAccountRow[]>("treasury/cash-accounts"),
     fetchApi<readonly SalesInvoiceRow[]>("sales/sales-invoices?limit=20&kind=CASH"),
+    // PHASE-063 (W-233 — T-03, D-11): the prayer-hints plane's OWN
+    // entitlements read, fail-closed OFF (a failed read or an
+    // ungranted sub-flag keeps the counter byte-identical; hints
+    // only — the chip never gates the drain or any act).
+    resolvePrayerHintsSurface(),
   ]);
   if (!terminals.ok && terminals.status === 401) {
     redirect(`/${locale}/login`);
@@ -81,6 +87,7 @@ export default async function PosCounterPage({
         cashAccounts={cashAccounts.ok ? cashAccounts.data : []}
         recentInvoices={recentInvoices.ok ? recentInvoices.data : []}
         initialCheckId={initialCheckId}
+        prayerHints={prayerHints}
       />
     );
   }

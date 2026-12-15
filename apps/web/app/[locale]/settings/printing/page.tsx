@@ -18,6 +18,7 @@ import { AppShell } from "../../../../components/app-shell";
 import { getDictionary, isLocale, type Locale } from "../../../../i18n/dictionaries";
 import type { CurrentSession, PayrollRunListRow } from "../../../../lib/api-types";
 import { fetchApi, requireSessionToken } from "../../../../lib/server-api";
+import { resolvePrayerHintsSurface } from "../../../../lib/calendar-preference";
 
 export default async function Page({
   params,
@@ -32,9 +33,14 @@ export default async function Page({
   const d = getDictionary(localeValue);
 
   await requireSessionToken(localeValue);
-  const [session, runs] = await Promise.all([
+  const [session, runs, prayerHints] = await Promise.all([
     fetchApi<CurrentSession>("identity/sessions/current"),
     fetchApi<readonly PayrollRunListRow[]>("payroll/runs"),
+    // PHASE-063 (W-233 — T-03, D-11): the prayer-hints plane's OWN
+    // entitlements read, fail-closed OFF (a failed read or an
+    // ungranted sub-flag keeps the console byte-identical; hints
+    // only — the chip never gates the batch print or any act).
+    resolvePrayerHintsSurface(),
   ]);
   if ((!session.ok && session.status === 401) || (!runs.ok && runs.status === 401)) {
     redirect(`/${locale}/login`);
@@ -64,6 +70,7 @@ export default async function Page({
         canManageTemplates={canManageTemplates}
         canManageLabels={canManageLabels}
         runs={runRows}
+        prayerHints={prayerHints}
       />
     </AppShell>
   );
