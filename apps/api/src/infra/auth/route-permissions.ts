@@ -6209,6 +6209,13 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
   // and the substrate examples catalog) ride SESSION_ROUTES below
   // (every tenant member reads them — the branding read's own
   // precedent). ROUTE_PERMISSIONS 1,719 → 1,722.
+  // [dated 2026-12-14 — PHASE-063 W-230 (the W-225-deferred narrative
+  // repair, the code-bearing wave this class was waiting for): this
+  // wave's base/derived counts chained on the wrong ledger — the tsx
+  // recount at W-225 re-derived the actual array counts (the standing
+  // base was 1,735, NOT 1,719): the TRUE ledger is 1,735 → 1,738 for
+  // this wave's +3; the deltas themselves are correct, the bases were
+  // the drift. Never a silent edit.]
   {
     method: "POST",
     path: "/api/v1/ux/locale-packs",
@@ -6234,6 +6241,13 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
   // console is the health plane's deeper drill; NO new permission
   // key, the drift stays 467 = 467). ROUTE_PERMISSIONS
   // 1,722 → 1,725.
+  // [dated 2026-12-14 — PHASE-063 W-230 (the W-225-deferred narrative
+  // repair): this wave's base/derived counts chained on the wrong
+  // ledger — the tsx recount at W-225 re-derived the actual array
+  // counts: the TRUE ledger is 1,738 → 1,741 for this wave's +3 (the
+  // W-222 locale-packs close 1,738 was the real base, NOT 1,722); the
+  // deltas themselves are correct, the bases were the drift. Never a
+  // silent edit.]
   {
     method: "GET",
     path: "/api/v1/ux/sync-conflicts",
@@ -6260,6 +6274,13 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
   // CONFIG read rides SESSION_ROUTES below (env-derived deployment
   // data only, never a tenant row). ROUTE_PERMISSIONS
   // 1,728 → 1,729.
+  // [dated 2026-12-14 — PHASE-063 W-230 (the W-225-deferred narrative
+  // repair): this wave's base/derived counts chained on the wrong
+  // ledger — the tsx recount at W-225 re-derived the actual array
+  // counts: the TRUE ledger is 1,741 → 1,742 for this wave's +1 (the
+  // W-223 sync-conflicts close 1,741 was the real base, NOT 1,728);
+  // the delta itself is correct, the base was the drift. Never a
+  // silent edit.]
   {
     method: "GET",
     path: "/api/v1/ux/maps/route-points",
