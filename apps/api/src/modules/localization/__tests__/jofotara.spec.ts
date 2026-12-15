@@ -1,0 +1,425 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
+import { describe, expect, it } from "vitest";
+
+import { GENESIS_PIH } from "../../tax/application/zatca/hash-chain";
+import { tlvDecode } from "../../tax/application/zatca/tlv";
+import { ROUTE_PERMISSIONS } from "../../../infra/auth/route-permissions";
+import { JofotaraDraftInvalidError, JofotaraRequiresVerificationError } from "../domain/localization-errors";
+import {
+  JOFOTARA_ADAPTER_ID,
+  JOFOTARA_COUNTRY_CODE,
+  JOFOTARA_COUNTRY_PACKS_MANAGE_KEY,
+  JOFOTARA_DRAFT_HASH_SPEC_VERSION,
+  JOFOTARA_FEATURE_FLAG,
+  JOFOTARA_LIVE_INTEGRATION_PATH,
+  JOFOTARA_QR_DRAFT_SPEC_VERSION,
+  JOFOTARA_STUB_STATUS_VOCABULARY,
+  JOFOTARA_UNMET_GATE_ITEMS,
+  JOFOTARA_QR_DRAFT_TAGS,
+  buildJofotaraQrDraftPayload,
+  jofotaraDraftHash,
+  type JofotaraDraftSource,
+} from "../domain/jofotara";
+import { JofotaraStubService, jofotaraDraftSourceFloor } from "../application/jofotara-service";
+
+/**
+ * PHASE-063 (W-240 — T-10): THE JOFOTARA STUB SUITE — the ZATCA GATE
+ * discipline proven at every layer (the acceptance criterion §6.7's
+ * own letter: the stub produces a well-formed draft payload AND
+ * fails closed with a typed REQUIRES_VERIFICATION error on any
+ * clearance attempt):
+ *
+ * - (1) THE GATE DISCIPLINE: every clearance-shaped surface (submit ·
+ *   validate · status) refuses fail-closed with the typed error
+ *   naming ALL FOUR unmet gate items — zero residue, never a live
+ *   call, never a guessed wire;
+ * - (2) THE GATE RECORD: the documented integration path — what a
+ *   REAL deployment requires (the owner's on-site
+ *   credentials/endpoint, the TestFlight-class law — never in the
+ *   repo);
+ * - (3) THE WELL-FORMED DRAFT ACCEPTANCE: the generation side is
+ *   REAL (the UBL payload shapes + the counter stamp + the QR block
+ *   over the 037 real-QR substrate, round-tripped through the 037
+ *   TLV codec);
+ * - (4) THE CHAIN DISCIPLINE: the draft digest is deterministic,
+ *   covers every money fact (the tamper signal), and changes with
+ *   the counter;
+ * - (5) THE VALIDATION FLOORS: the typed refusals for every
+ *   malformed shape — never a guessed or silently-repaired draft;
+ * - (6) THE NO-NETWORK LAW (the GATE law's own teeth): the stub's
+ *   source files carry NO network client and NO URL — and ZERO
+ *   persistence (no tables, nothing imported from any store);
+ * - (7) THE REGISTRY ROWS: this wave's 3 route rows in
+ *   ROUTE_PERMISSIONS — the family flag + the country-pack family's
+ *   single 0231-seeded key.
+ */
+
+const SERVICE = new JofotaraStubService();
+
+/** The documented sample draft source (the spec's own pinned vector). */
+const SAMPLE_SOURCE: JofotaraDraftSource = {
+  invoiceNo: "JO-INV-2026-0001",
+  issueDate: "2026-12-15",
+  issueInstant: "2026-12-15T09:30:00Z",
+  currencyCode: "JOD",
+  sellerName: "Jordan Trading Company",
+  sellerTaxNumber: "123456789",
+  buyerName: "Amman Retail Store",
+  buyerTaxNumber: "987654321",
+  lines: [
+    {
+      lineNo: 1,
+      description: "Consulting services — December",
+      qty: "1.0000",
+      unitPrice: "100.0000",
+      netAmount: "100.0000",
+      taxAmount: "16.0000",
+    },
+    {
+      lineNo: 2,
+      description: "Delivery",
+      qty: "2.0000",
+      unitPrice: "5.0000",
+      netAmount: "10.0000",
+      taxAmount: "1.6000",
+    },
+  ],
+  totalNet: "110.0000",
+  totalTax: "17.6000",
+  totalGross: "127.6000",
+  counter: 7,
+  previousInvoiceHash: null,
+};
+
+describe("PHASE-063 W-240 — (1) the GATE discipline (fail-closed typed on every clearance surface)", () => {
+  it("submitForClearance ALWAYS refuses typed — the four unmet gates named verbatim, zero residue", async () => {
+    await expect(
+      SERVICE.submitForClearance({ invoiceNo: "JO-INV-2026-0001", draftDigest: "abcd" }),
+    ).rejects.toBeInstanceOf(JofotaraRequiresVerificationError);
+    const error = await SERVICE.submitForClearance({
+      invoiceNo: "JO-INV-2026-0001",
+      draftDigest: "abcd",
+    }).catch((caught: unknown) => caught as JofotaraRequiresVerificationError);
+    expect(error.code).toBe("JOFOTARA_REQUIRES_VERIFICATION");
+    expect(error.details).toEqual({
+      operation: "clearance submission",
+      unmetGateItems: JOFOTARA_UNMET_GATE_ITEMS.map((gate) => gate.item),
+    });
+    // The refusal names the gate law's own letter (stub-until-verified).
+    expect(error.message).toContain("STUB");
+    expect(error.message).toContain("fail-closed");
+    expect(JOFOTARA_UNMET_GATE_ITEMS).toHaveLength(4);
+    for (const gate of JOFOTARA_UNMET_GATE_ITEMS) {
+      expect(gate.status).toBe("NOT_VERIFIED");
+      expect(error.message).toContain(gate.item);
+    }
+  });
+
+  it("validateWithAuthority refuses identically (the authority-side validation is a live interaction)", async () => {
+    await expect(
+      SERVICE.validateWithAuthority({ invoiceNo: "JO-INV-2026-0001", draftDigest: "abcd" }),
+    ).rejects.toBeInstanceOf(JofotaraRequiresVerificationError);
+    const error = await SERVICE.validateWithAuthority({
+      invoiceNo: "JO-INV-2026-0001",
+      draftDigest: "abcd",
+    }).catch((caught: unknown) => caught as JofotaraRequiresVerificationError);
+    expect(error.code).toBe("JOFOTARA_REQUIRES_VERIFICATION");
+    expect(error.message).toContain("authority-side draft validation");
+  });
+
+  it("clearanceStatus refuses identically (there is NO authority state to read)", async () => {
+    await expect(
+      SERVICE.clearanceStatus({ invoiceNo: "JO-INV-2026-0001", submissionReference: null }),
+    ).rejects.toBeInstanceOf(JofotaraRequiresVerificationError);
+    await expect(
+      SERVICE.clearanceStatus({ invoiceNo: "JO-INV-2026-0001", submissionReference: "x" }),
+    ).rejects.toThrow(JofotaraRequiresVerificationError);
+  });
+
+  it("the honest vocabulary: DRAFTED/REFUSED only — never an authority-interaction outcome", () => {
+    expect(JOFOTARA_STUB_STATUS_VOCABULARY).toEqual(["DRAFTED", "REFUSED"]);
+    expect(SERVICE.gate().status).toBe("REFUSED");
+  });
+});
+
+describe("PHASE-063 W-240 — (2) the GATE record (the documented integration path)", () => {
+  it("gate() reads the stub's own honest status — the owner's on-site checklist, never a repo credential", () => {
+    const gate = SERVICE.gate();
+    expect(gate.adapterId).toBe(JOFOTARA_ADAPTER_ID);
+    expect(gate.adapterId).toBe("jofotara");
+    expect(gate.countryCode).toBe(JOFOTARA_COUNTRY_CODE);
+    expect(gate.countryCode).toBe("JO");
+    expect(gate.regimeVerified).toBe(false);
+    expect(gate.status).toBe("REFUSED");
+    expect(gate.unmetGateItems).toEqual(JOFOTARA_UNMET_GATE_ITEMS.map((gateItem) => gateItem.item));
+    // The documented live path: FIVE owner-driven steps, each naming
+    // its gate — the credentials/endpoint are the OWNER'S on-site
+    // configuration (the TestFlight-class law).
+    expect(gate.liveIntegrationPath).toEqual(JOFOTARA_LIVE_INTEGRATION_PATH);
+    expect(gate.liveIntegrationPath).toHaveLength(5);
+    expect(gate.liveIntegrationPath.join(" ")).toContain("never in this repo");
+    expect(gate.gateLaw).toContain("stub-until-verified");
+    expect(gate.gateLaw).toContain("no live clearance calls");
+    expect(gate.gateLaw).toContain("no tables");
+    expect(gate.gateLaw).toContain("no real credentials");
+  });
+
+  it("the four gates are the full checklist (documentation · owner enrollment · sandbox · the decision record)", () => {
+    const items = JOFOTARA_UNMET_GATE_ITEMS.map((gate) => gate.item);
+    expect(items[0]).toContain("GATE-1");
+    expect(items[0]).toContain("documentation");
+    expect(items[1]).toContain("GATE-2");
+    expect(items[1]).toContain("on-site");
+    expect(items[1]).toContain("never in this repo");
+    expect(items[2]).toContain("GATE-3");
+    expect(items[2]).toContain("sandbox");
+    expect(items[3]).toContain("GATE-4");
+    expect(items[3]).toContain("VERIFIED");
+  });
+});
+
+describe("PHASE-063 W-240 — (3) the well-formed draft acceptance (the generation side is real)", () => {
+  it("buildDraft assembles the well-formed draft: the UBL payload shapes + the counter stamp + the QR block", () => {
+    const result = SERVICE.buildDraft(SAMPLE_SOURCE);
+    expect(result.status).toBe("DRAFTED");
+    // The UBL payload shape (the public OASIS element vocabulary).
+    const ubl = result.draft.ublDocument;
+    expect(ubl.id).toBe("JO-INV-2026-0001");
+    expect(ubl.issueDate).toBe("2026-12-15");
+    expect(ubl.issueTime).toBe("09:30:00Z");
+    expect(ubl.documentCurrencyCode).toBe("JOD");
+    expect(ubl.accountingSupplierParty).toEqual({
+      registrationName: "Jordan Trading Company",
+      companyTaxId: "123456789",
+    });
+    expect(ubl.accountingCustomerParty).toEqual({
+      registrationName: "Amman Retail Store",
+      companyTaxId: "987654321",
+    });
+    expect(ubl.taxTotal).toBe("17.6000");
+    expect(ubl.legalMonetaryTotal).toEqual({
+      lineExtensionAmount: "110.0000",
+      taxInclusiveAmount: "127.6000",
+    });
+    expect(ubl.invoiceLines).toHaveLength(2);
+    expect(ubl.invoiceLines[0]).toEqual({
+      id: "1",
+      invoicedQuantity: "1.0000",
+      lineExtensionAmount: "100.0000",
+      taxAmount: "16.0000",
+      itemDescription: "Consulting services — December",
+      priceAmount: "100.0000",
+    });
+    // The draft carries its own REQUIRES_VERIFICATION marker — a
+    // local artifact, never a transmission claim.
+    expect(result.draft.verification).toBe("REQUIRES_VERIFICATION");
+    // The counter stamp: the caller's counter + the 037 genesis
+    // sentinel convention when no predecessor is declared.
+    expect(result.draft.stamp.counter).toBe(7);
+    expect(result.draft.stamp.previousInvoiceHash).toBe(GENESIS_PIH);
+    expect(result.draft.stamp.hashSpec).toBe(JOFOTARA_DRAFT_HASH_SPEC_VERSION);
+    expect(result.draft.stamp.hashSpec).toBe("jofotara-draft-hash-v1");
+    expect(result.draft.stamp.qrSpec).toBe(JOFOTARA_QR_DRAFT_SPEC_VERSION);
+    expect(result.draft.stamp.qrSpec).toBe("jofotara-qr-draft-v1");
+    expect(result.payloadDigest).toBe(result.draft.stamp.invoiceHash);
+    expect(result.generatedAt).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/);
+  });
+
+  it("the QR block rides the 037 real-QR substrate — the TLV round-trip over the five facts", () => {
+    const result = SERVICE.buildDraft(SAMPLE_SOURCE);
+    const decoded = tlvDecode(result.draft.stamp.qrPayload);
+    expect(decoded.get(JOFOTARA_QR_DRAFT_TAGS.SELLER_NAME)).toBe("Jordan Trading Company");
+    expect(decoded.get(JOFOTARA_QR_DRAFT_TAGS.SELLER_TAX_NUMBER)).toBe("123456789");
+    expect(decoded.get(JOFOTARA_QR_DRAFT_TAGS.TIMESTAMP)).toBe("2026-12-15T09:30:00Z");
+    expect(decoded.get(JOFOTARA_QR_DRAFT_TAGS.INVOICE_TOTAL)).toBe("127.6000");
+    expect(decoded.get(JOFOTARA_QR_DRAFT_TAGS.TAX_TOTAL)).toBe("17.6000");
+    expect(decoded.size).toBe(5);
+    // The pure builder is exported and consistent with the stamp.
+    expect(
+      buildJofotaraQrDraftPayload({
+        sellerName: "Jordan Trading Company",
+        sellerTaxNumber: "123456789",
+        timestamp: "2026-12-15T09:30:00Z",
+        invoiceTotal: "127.6000",
+        taxTotal: "17.6000",
+      }),
+    ).toBe(result.draft.stamp.qrPayload);
+  });
+
+  it("a declared predecessor rides verbatim (the caller's own chain link)", () => {
+    const result = SERVICE.buildDraft({
+      ...SAMPLE_SOURCE,
+      previousInvoiceHash: "cHJldmlvdXNfaGFzaA==",
+    });
+    expect(result.draft.stamp.previousInvoiceHash).toBe("cHJldmlvdXNfaGFzaA==");
+  });
+
+  it("a draft with no buyer renders the honest absence (the B2C shape)", () => {
+    const result = SERVICE.buildDraft({
+      ...SAMPLE_SOURCE,
+      buyerName: null,
+      buyerTaxNumber: null,
+    });
+    expect(result.draft.ublDocument.accountingCustomerParty).toBeNull();
+  });
+});
+
+describe("PHASE-063 W-240 — (4) the chain discipline (the draft digest)", () => {
+  it("deterministic over the same source; the tamper signal on every money fact", () => {
+    const first = jofotaraDraftHash(SAMPLE_SOURCE);
+    expect(jofotaraDraftHash(SAMPLE_SOURCE)).toBe(first);
+    expect(jofotaraDraftHash({ ...SAMPLE_SOURCE, totalGross: "127.6001" })).not.toBe(first);
+    expect(jofotaraDraftHash({ ...SAMPLE_SOURCE, totalTax: "17.6001" })).not.toBe(first);
+    expect(
+      jofotaraDraftHash({
+        ...SAMPLE_SOURCE,
+        lines: SAMPLE_SOURCE.lines.map((line, index) =>
+          index === 0 ? { ...line, netAmount: "101.0000" } : line,
+        ),
+      }),
+    ).not.toBe(first);
+  });
+
+  it("the counter is covered — the digest changes with the chain position", () => {
+    const first = jofotaraDraftHash(SAMPLE_SOURCE);
+    expect(jofotaraDraftHash({ ...SAMPLE_SOURCE, counter: 8 })).not.toBe(first);
+    expect(jofotaraDraftHash({ ...SAMPLE_SOURCE, previousInvoiceHash: "eA==" })).not.toBe(first);
+  });
+});
+
+describe("PHASE-063 W-240 — (5) the validation floors (typed, never a guessed draft)", () => {
+  it("every malformed shape refuses typed", () => {
+    expect(() => jofotaraDraftSourceFloor({ ...SAMPLE_SOURCE, invoiceNo: "" })).toThrow(
+      JofotaraDraftInvalidError,
+    );
+    expect(() => jofotaraDraftSourceFloor({ ...SAMPLE_SOURCE, issueDate: "2026-13-01" })).toThrow(
+      JofotaraDraftInvalidError,
+    );
+    expect(() => jofotaraDraftSourceFloor({ ...SAMPLE_SOURCE, issueDate: "2026-02-30" })).toThrow(
+      JofotaraDraftInvalidError,
+    );
+    expect(
+      () => jofotaraDraftSourceFloor({ ...SAMPLE_SOURCE, issueInstant: "2026-12-15 09:30:00" }),
+    ).toThrow(JofotaraDraftInvalidError);
+    expect(
+      () => jofotaraDraftSourceFloor({ ...SAMPLE_SOURCE, issueInstant: "2026-12-15T99:99:99Z" }),
+    ).toThrow(JofotaraDraftInvalidError);
+    expect(() => jofotaraDraftSourceFloor({ ...SAMPLE_SOURCE, currencyCode: "jod" })).toThrow(
+      JofotaraDraftInvalidError,
+    );
+    expect(() => jofotaraDraftSourceFloor({ ...SAMPLE_SOURCE, sellerName: "" })).toThrow(
+      JofotaraDraftInvalidError,
+    );
+    expect(() => jofotaraDraftSourceFloor({ ...SAMPLE_SOURCE, sellerTaxNumber: "" })).toThrow(
+      JofotaraDraftInvalidError,
+    );
+    expect(() => jofotaraDraftSourceFloor({ ...SAMPLE_SOURCE, lines: [] })).toThrow(
+      JofotaraDraftInvalidError,
+    );
+    expect(
+      () =>
+        jofotaraDraftSourceFloor({
+          ...SAMPLE_SOURCE,
+          lines: SAMPLE_SOURCE.lines.map((line, index) =>
+            index === 0 ? { ...line, qty: "-1.0000" } : line,
+          ),
+        }),
+    ).toThrow(JofotaraDraftInvalidError);
+    expect(
+      () => jofotaraDraftSourceFloor({ ...SAMPLE_SOURCE, totalNet: "1.2e5" }),
+    ).toThrow(JofotaraDraftInvalidError);
+    expect(
+      () => jofotaraDraftSourceFloor({ ...SAMPLE_SOURCE, totalTax: "17.60001" }),
+    ).toThrow(JofotaraDraftInvalidError);
+    expect(() => jofotaraDraftSourceFloor({ ...SAMPLE_SOURCE, counter: -1 })).toThrow(
+      JofotaraDraftInvalidError,
+    );
+    expect(() => jofotaraDraftSourceFloor({ ...SAMPLE_SOURCE, counter: 1.5 })).toThrow(
+      JofotaraDraftInvalidError,
+    );
+    expect(
+      () => jofotaraDraftSourceFloor({ ...SAMPLE_SOURCE, previousInvoiceHash: "" }),
+    ).toThrow(JofotaraDraftInvalidError);
+  });
+
+  it("the typed error's own voice (the code + the field naming)", () => {
+    try {
+      jofotaraDraftSourceFloor({ ...SAMPLE_SOURCE, currencyCode: "jod" });
+      expect.unreachable("the floor must throw");
+    } catch (error) {
+      expect(error).toBeInstanceOf(JofotaraDraftInvalidError);
+      const typed = error as JofotaraDraftInvalidError;
+      expect(typed.code).toBe("JOFOTARA_DRAFT_INVALID");
+      expect(typed.message).toContain("currencyCode");
+      expect(typed.details).toEqual({ reason: expect.stringContaining("currencyCode") });
+    }
+  });
+});
+
+describe("PHASE-063 W-240 — (6) THE NO-NETWORK LAW (the GATE law's own teeth)", () => {
+  const STUB_FILES = [
+    "domain/jofotara.ts",
+    "application/jofotara-service.ts",
+    "presentation/jofotara.controller.ts",
+  ] as const;
+
+  /** The stub's source, read from the family's module folder. */
+  function stubSource(relative: (typeof STUB_FILES)[number]): string {
+    return readFileSync(join(__dirname, "..", relative), "utf8");
+  }
+
+  it("ZERO network clients anywhere in the stub (no fetch/http/axios/undici — never a live call)", () => {
+    for (const file of STUB_FILES) {
+      const source = stubSource(file);
+      // No network-module import specifier anywhere in the stub (the
+      // specifier itself must be the network module — the family's
+      // own infra imports never match).
+      expect(source, file).not.toMatch(
+        /(["'])(node:)?(https?|http2|net|tls|dgram|undici|axios|got|node-fetch|ws|socket\.io)\1/,
+      );
+      // No network client invocation.
+      expect(source, file).not.toMatch(/\bfetch\s*\(/);
+      expect(source, file).not.toMatch(/\baxios\b|\bXMLHttpRequest\b|\bWebSocket\b/);
+      expect(source, file).not.toMatch(/\bnew\s+URL\b|\bURLSearchParams\b/);
+      // No endpoint address anywhere: the official endpoint is the
+      // owner's on-site configuration, never a repo literal.
+      expect(source, file).not.toMatch(/https?:\/\/|wss?:\/\//);
+    }
+  });
+
+  it("ZERO persistence (no tables, nothing imported from any store or db seam)", () => {
+    for (const file of STUB_FILES) {
+      const source = stubSource(file);
+      expect(source, file).not.toMatch(/from\s+"[^"]*(store|db)[^"]*"/);
+      expect(source, file).not.toMatch(/infra\/db|drizzle-orm|INSERT\s+INTO|\.insert\(/);
+    }
+  });
+});
+
+describe("PHASE-063 W-240 — (7) the registry rows", () => {
+  it("ROUTE_PERMISSIONS carries the three jofotara rows — the family flag + the country-pack family's single key", () => {
+    const rows = ROUTE_PERMISSIONS.filter((rule) =>
+      rule.path.startsWith("/api/v1/localization/jofotara/"),
+    );
+    // PHASE-063 (W-240): 1,766 → 1,769 — the draft build (the
+    // generation side) + the gate read (the stub's own status) + the
+    // clearance attempt (the fail-closed typed refusal). ALL THREE
+    // ride localization.country-packs.manage (the country-pack
+    // family's single 0231-seeded key — consumed, never re-registered).
+    expect(rows).toHaveLength(3);
+    expect(new Set(rows.map((rule) => rule.permission))).toEqual(
+      new Set([JOFOTARA_COUNTRY_PACKS_MANAGE_KEY]),
+    );
+    expect(rows.map((rule) => `${rule.method} ${rule.path}`)).toEqual([
+      "POST /api/v1/localization/jofotara/drafts",
+      "GET /api/v1/localization/jofotara/gate",
+      "POST /api/v1/localization/jofotara/clearance",
+    ]);
+    expect(JOFOTARA_COUNTRY_PACKS_MANAGE_KEY).toBe("localization.country-packs.manage");
+    expect(JOFOTARA_FEATURE_FLAG).toBe("localization.jofotara");
+    // The wave's own count re-proved: 1,766 + this wave's 3.
+    expect(ROUTE_PERMISSIONS).toHaveLength(1_769);
+  });
+});

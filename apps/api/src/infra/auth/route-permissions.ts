@@ -9920,6 +9920,40 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/localization/islamic-finance/contracts/:id/installments/:seqNo/settle",
     permission: "localization.islamic-finance.post",
   },
+  // PHASE-063 (W-240 — T-10, D-08, dated 2026-12-15): THE JOFOTARA
+  // (JORDAN) E-INVOICING STUB — the country-pack family's THIRD route
+  // plane, the plan's own "JoFotara draft endpoints" budget line. THE
+  // ZATCA GATE DISCIPLINE (stub-until-verified, the 037 pattern
+  // followed exactly): the draft endpoint is the GENERATION side
+  // (the UBL payload shapes + the counter stamp + the QR over the
+  // 037 real-QR substrate — pure computation, ZERO tables
+  // persisted); the gate read is the stub's own honest status; the
+  // clearance endpoint ALWAYS fails closed with the typed
+  // JOFOTARA_REQUIRES_VERIFICATION refusal (never a live call, never
+  // a partial submission). EVERY route rides the family flag
+  // localization.jofotara (W-230's closed catalog, CONSUMED never
+  // re-registered — an unflagged tenant gets the typed feature
+  // refusal, never a half-family) + the country-pack family's single
+  // 0231-seeded key localization.country-packs.manage (the plan's own
+  // family-key reading, consumed never re-registered — NO new key,
+  // the drift stays 472 = 472). The family has no second key: no
+  // financial act exists here to separate.
+  // ROUTE_PERMISSIONS 1,766 → 1,769 (the family's three rows).
+  {
+    method: "POST",
+    path: "/api/v1/localization/jofotara/drafts",
+    permission: "localization.country-packs.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/localization/jofotara/gate",
+    permission: "localization.country-packs.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/localization/jofotara/clearance",
+    permission: "localization.country-packs.manage",
+  },
 ];
 
 /**

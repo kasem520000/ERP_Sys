@@ -292,3 +292,43 @@ export class IslamicFinanceSodError extends DomainError {
     );
   }
 }
+
+// ---------------------------------------------------------------------------
+// PHASE-063 (W-240 — T-10, D-08 + DF-06/IN-05): the JoFotara (Jordan)
+// e-invoicing family's typed errors — THE ZATCA GATE DISCIPLINE
+// (stub-until-verified, fail-closed, typed REQUIRES_VERIFICATION
+// errors; no live clearance calls, no tables, no real credentials
+// ever in the repo — the 037 pattern followed exactly, the 054
+// no-fabrication law). Both codes ride the error filter's 422
+// fall-through default BY DESIGN (the family's documented
+// validation/fail-closed path).
+// ---------------------------------------------------------------------------
+
+/** THE GATE REFUSAL — the stub's explicit REQUIRES_VERIFICATION error
+ * failing CLOSED on ANY clearance attempt (submit · validate ·
+ * status): the operation names itself, the unmet gate items ride the
+ * typed payload verbatim, and the documented integration path points
+ * the owner at the on-site act (the TestFlight-class law: the
+ * credentials/endpoint are the owner's on-site configuration, never
+ * in the repo). Never a partial submission, never a guessed wire
+ * format, never a fabricated authority interaction. */
+export class JofotaraRequiresVerificationError extends DomainError {
+  constructor(details: { operation: string; unmetGateItems: readonly string[] }) {
+    super(
+      "JOFOTARA_REQUIRES_VERIFICATION",
+      `the JoFotara (Jordan e-invoicing) ${details.operation} is refused: the adapter is the documented STUB — the regime's verification gate is NOT passed — the unmet items are ${details.unmetGateItems.join("; ")} ` +
+        `(the ZATCA GATE discipline: stub-until-verified, fail-closed, no live clearance calls until the owner-driven verification lift against the verified published JoFotara documentation)`,
+      { operation: details.operation, unmetGateItems: details.unmetGateItems },
+    );
+  }
+}
+
+/** The draft generation's validation floor — the source's shape is
+ * not a well-formed draft (a bad number/date/currency/amount shape,
+ * an empty required fact, a counter below its floor, an empty line
+ * set): never a guessed or silently-repaired draft payload. */
+export class JofotaraDraftInvalidError extends DomainError {
+  constructor(reason: string) {
+    super("JOFOTARA_DRAFT_INVALID", `JoFotara draft refused: ${reason}`, { reason });
+  }
+}
