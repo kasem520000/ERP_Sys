@@ -25,6 +25,7 @@ import { NestFactory } from "@nestjs/core";
 import { ensureTestDb, superuserClient } from "./test-db";
 import { reloadEnv } from "../config/env";
 import { AppModule } from "../app.module";
+import { WsAdapter } from "@nestjs/platform-ws";
 import { withTenant, withPlatformScope } from "../infra/db/tenant-context";
 import { closeDb } from "../infra/db/client";
 import { stopBoss } from "../infra/jobs/boss";
@@ -64,7 +65,11 @@ beforeAll(async () => {
   ensureTestDb();
   __resetRegistrationLimitersForTests();
   reloadEnv();
+  // PHASE-062 (W-220 — dated 2026-12-15, the W-226 harness catch): the realtime
+  // gateway made the WS adapter mandatory at app.init() — the specs mount the
+  // SAME adapter main.ts mounts (never the socket.io default).
   const created = await NestFactory.create(AppModule, { logger: ["error", "warn"] });
+  created.useWebSocketAdapter(new WsAdapter(created));
   app = created;
   await created.init();
   sandboxes = created.get(SandboxService);

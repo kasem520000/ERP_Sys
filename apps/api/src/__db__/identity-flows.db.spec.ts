@@ -294,7 +294,17 @@ describe("seeds (acceptance 9)", () => {
     // keys-seed-first; the loyalty NINE routes bind at the W-194
     // controller, the rest at their own waves) — THIS reader's copy
     // extends in the SAME increment (the W-134 mirror class honored).
-    expect(result.rows[0]?.n).toBe(459);
+    // PHASE-062 (W-209 — dated 2026-12-15, the W-226 reconciliation): the
+    // 0228 ux_grants seed landed the EIGHT UX Excellence keys 459 → 467
+    // (ux.print-templates.manage · ux.labels.manage · ux.comments.create ·
+    // ux.comments.moderate · ux.bulk-operations.execute ·
+    // ux.attachments.manage + the TENANT white-label pair
+    // platform.branding.manage / platform.locales.manage — the OWNER
+    // template carries all eight, matrix §3.38; the ux-foundation
+    // acceptance spec pins the grants). No DB window ran inside W-209…
+    // W-224 (every wave disclosed as riding W-226), so THIS reader's pin
+    // rides the W-226 full-sweep reconciliation — never a silent edit.
+    expect(result.rows[0]?.n).toBe(467);
   });
 
   it("nine system templates with template grants; owner carries identity keys", async () => {
@@ -890,12 +900,27 @@ describe("route × role permission checklist (acceptance 5)", () => {
       // floor at the W-66 full sweep, the F1 law's own class).
       "treasury.position.view",
     ]);
+    // PHASE-062 (W-209 — dated 2026-12-15, the W-226 reconciliation): the
+    // platform.* namespace gained its FIRST tenant-plane pair — the
+    // white-label acts platform.branding.manage (PUT /ux/branding, W-211)
+    // and platform.locales.manage (the locale-pack family, W-222):
+    // migration 0228 seeds BOTH as OWNER-template grants (the tenant's own
+    // white-label acts, plan-gated platform.theming.branding/locales;
+    // matrix §3.38; the ux-foundation acceptance pins owner ALL EIGHT).
+    // The PHASE-004 law below (S-07: the platform-ops console keys are
+    // NEVER tenant-assignable) holds UNCHANGED for every OTHER platform.*
+    // key — the two white-label keys fall through to the tenant-plane
+    // branch (owner MUST hold them, viewer must not), keeping this
+    // checklist exhaustive over every guarded route.
+    const tenantWhiteLabelKeys = new Set(["platform.branding.manage", "platform.locales.manage"]);
     for (const rule of ROUTE_PERMISSIONS) {
-      const isPlatformRoute = rule.permission.startsWith("platform.");
+      const isPlatformRoute =
+        rule.permission.startsWith("platform.") && !tenantWhiteLabelKeys.has(rule.permission);
       if (isPlatformRoute) {
-        // PHASE-004 (matrix §3.10): platform.* keys are NEVER tenant-
-        // assignable — owner and viewer are both 403 (S-07); the keys live
-        // on the platform-operations tenant's platform_admin role only.
+        // PHASE-004 (matrix §3.10): the platform-ops console keys are
+        // NEVER tenant-assignable — owner and viewer are both 403 (S-07);
+        // the keys live on the platform-operations tenant's platform_admin
+        // role only.
         expect(ownerPerms.has(rule.permission), `owner must NOT hold ${rule.permission}`).toBe(
           false,
         );
@@ -923,13 +948,21 @@ describe("route × role permission checklist (acceptance 5)", () => {
     await su.end();
     const platformGrants = new Set(grants.rows.map((row) => row.permission_id));
     expect(platformGrants.size).toBe(20); // matrix §3.10 + §3.35: the platform key set (+PHASE-013 platform.reporting.read; +PHASE-059's ten ops keys — W-153, never tenant-assignable)
+    // PHASE-062 (W-209 — dated 2026-12-15, the W-226 reconciliation): the
+    // tenant white-label pair (platform.branding.manage /
+    // platform.locales.manage — the owner-template grants of migration
+    // 0228, matrix §3.38) resolves on the OWNER template over the ux
+    // routes, NEVER on platform_admin: the else branch pins exactly that
+    // while every OTHER platform.* key keeps its PHASE-004
+    // platform_admin-only binding (S-07 unchanged).
+    const tenantWhiteLabelKeys = new Set(["platform.branding.manage", "platform.locales.manage"]);
     for (const rule of ROUTE_PERMISSIONS) {
-      if (rule.permission.startsWith("platform.")) {
+      if (rule.permission.startsWith("platform.") && !tenantWhiteLabelKeys.has(rule.permission)) {
         expect(platformGrants.has(rule.permission), `platform_admin → ${rule.permission}`).toBe(
           true,
         );
       } else {
-        expect(platformGrants.has(rule.permission)).toBe(false); // never tenant-plane keys
+        expect(platformGrants.has(rule.permission), `platform_admin must NOT hold ${rule.permission}`).toBe(false); // never tenant-plane keys
       }
     }
   });

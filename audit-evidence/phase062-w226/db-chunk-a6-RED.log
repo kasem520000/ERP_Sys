@@ -1,0 +1,160 @@
+
+> @erp/api@0.1.0 test:db /home/z/ERP_Sys/apps/api
+> vitest run --config vitest.db.config.ts src/__db__/hr/overtime.spec.ts src/__db__/hr/self-service.spec.ts src/__db__/hr/shifts-roster.spec.ts src/__db__/hr/talent-bridges.db.spec.ts src/__db__/hr/talent-documents-sweep.db.spec.ts src/__db__/hr/talent-explain-budgets.db.spec.ts src/__db__/hr/talent-performance.db.spec.ts src/__db__/hr/talent-recruitment.db.spec.ts src/__db__/hr/talent-rls.db.spec.ts src/__db__/hr/talent-routes.spec.ts src/__db__/hr/talent-training-org.db.spec.ts src/__db__/identity-flows.db.spec.ts src/__db__/identity-http.db.spec.ts src/__db__/import-export.db.spec.ts src/__db__/import-toolkit.db.spec.ts src/__db__/installments/installments-rules.spec.ts src/__db__/installments/overdue-job.spec.ts src/__db__/installments/spoof.spec.ts src/__db__/integrations/connections.db.spec.ts src/__db__/integrations/writeback-push.db.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... ok
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-15 00:14:56.460 UTC [12500] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-15 00:14:56.460 UTC [12500] LOG:  listening on IPv6 address "::1", port 45379
+2026-12-15 00:14:56.460 UTC [12500] LOG:  listening on IPv4 address "127.0.0.1", port 45379
+
+2026-12-15 00:14:56.461 UTC [12500] LOG:  listening on Unix socket "/tmp/.s.PGSQL.45379"
+
+2026-12-15 00:14:56.462 UTC [12503] LOG:  database system was shut down at 2026-12-15 00:14:56 UTC
+
+2026-12-15 00:14:56.463 UTC [12500] LOG:  database system is ready to accept connections
+
+2026-12-15 00:15:02.794 UTC [12603] WARNING:  there is no transaction in progress
+
+ ✓ src/__db__/hr/talent-performance.db.spec.ts (14 tests) 674ms
+{"level":40,"time":1797293704936,"service":"erp-api","module":"identity","user_id":"01a2770d-8426-7000-a094-e6e23e219c91","msg":"temporary lockout engaged (R-01)"}
+{"level":40,"time":1797293705115,"service":"erp-api","module":"identity","email_hash":"405489a6a8e8","msg":"login attempt for unknown email"}
+{"level":40,"time":1797293705428,"service":"erp-api","module":"identity","email_hash":"fe90e9be6563","msg":"login attempt for unknown email"}
+{"level":40,"time":1797293705430,"service":"erp-api","module":"identity","email_hash":"236f1b9d195a","msg":"login attempt for unknown email"}
+{"level":40,"time":1797293705430,"service":"erp-api","module":"identity","email_hash":"0b62835181c6","msg":"login attempt for unknown email"}
+{"level":40,"time":1797293705431,"service":"erp-api","module":"identity","email_hash":"1c3ae17b41ed","msg":"login attempt for unknown email"}
+{"level":40,"time":1797293705432,"service":"erp-api","module":"identity","email_hash":"f794a635dbba","msg":"login attempt for unknown email"}
+{"level":40,"time":1797293705432,"service":"erp-api","module":"identity","email_hash":"a0a18e76e0be","msg":"login attempt for unknown email"}
+{"level":40,"time":1797293705433,"service":"erp-api","module":"identity","email_hash":"6411faf0d2b7","msg":"login attempt for unknown email"}
+{"level":40,"time":1797293705434,"service":"erp-api","module":"identity","email_hash":"3bea867b9b16","msg":"login attempt for unknown email"}
+{"level":40,"time":1797293705434,"service":"erp-api","module":"identity","email_hash":"3b789b5ed688","msg":"login attempt for unknown email"}
+{"level":40,"time":1797293705435,"service":"erp-api","module":"identity","email_hash":"2b71691224f2","msg":"login attempt for unknown email"}
+{"level":30,"time":1797293706540,"service":"erp-api","module":"identity","user_id":"01a2770d-8c8c-7000-8f5c-bbd65690c5cc","msg":"password reset consumed; all sessions revoked"}
+ ❯ src/__db__/identity-flows.db.spec.ts (21 tests | 3 failed) 5067ms
+   × seeds (acceptance 9) > permissions catalog = 300 keys matching AUTHORIZATION_MATRIX (drift green) 15ms
+     → expected 467 to be 459 // Object.is equality
+   ✓ seeds (acceptance 9) > nine system templates with template grants; owner carries identity keys 11ms
+   ✓ login + progressive lockout (R-01, R-02, acceptance 1/2) > argon2id-verified login issues a rotating session and records user.login  363ms
+   ✓ login + progressive lockout (R-01, R-02, acceptance 1/2) > progressive lockout: N failures → temporary lock, never permanent; counters reset on success (R-01)  1033ms
+   ✓ login + progressive lockout (R-01, R-02, acceptance 1/2) > wrong email and wrong password are the same shape (no existence oracle) 139ms
+   ✓ login + progressive lockout (R-01, R-02, acceptance 1/2) > per-IP credential-stuff spray → 429 with Retry-After (R-03) 186ms
+   ✓ session windows + rotation (M-01, M-02, M-04, M-10) > idle timeout: 30 minutes without use invalidates (M-01) 160ms
+   ✓ session windows + rotation (M-01, M-02, M-04, M-10) > absolute timeout: 12 h regardless of activity (M-02) 160ms
+   ✓ session windows + rotation (M-01, M-02, M-04, M-10) > rotation kills the old token and inherits the absolute window (M-04) 162ms
+   ✓ session windows + rotation (M-01, M-02, M-04, M-10) > owner revokes another user's session — dead immediately (M-10) 297ms
+   ✓ session windows + rotation (M-01, M-02, M-04, M-10) > password reset consume revokes every session (M-08 + AUTHENTICATION §4)  327ms
+   ✓ TOTP MFA (M-06, M-07, acceptance 3) > enroll → verify confirms; same-code replay rejected; recovery codes single-use  606ms
+   ✓ invitations (acceptance flow; single-use/expiry/revocation) > issue → accept creates membership + PENDING user path with password; token single-use  333ms
+   ✓ invitations (acceptance flow; single-use/expiry/revocation) > expired and revoked invitations are rejected with distinct reasons 191ms
+   ✓ S-01 / S-02 / S-03 — API spoof scenarios (acceptance 6) > S-01: switching to a non-member tenant → NotFoundError (404 shape), own tenant OK 184ms
+   ✓ S-01 / S-02 / S-03 — API spoof scenarios (acceptance 6) > S-02: suspended tenant blocks the active scope (enforcement; action ships PHASE-004) 193ms
+   ✓ S-01 / S-02 / S-03 — API spoof scenarios (acceptance 6) > S-03: client-supplied tenant claims never enter the resolution path (forged-header sweep) 173ms
+   × route × role permission checklist (acceptance 5) > every protected route: owner template grants it, viewer template does not (identity/audit plane) 332ms
+     → owner must NOT hold platform.branding.manage: expected true to be false // Object.is equality
+   × route × role permission checklist (acceptance 5) > PHASE-004 checklist: platform routes resolve ONLY on the platform-admin template 16ms
+     → platform_admin → platform.branding.manage: expected false to be true // Object.is equality
+   ✓ route × role permission checklist (acceptance 5) > self-scope: identity.mfa.manage is runtime-granted to every user, never via templates 7ms
+   ✓ role editor primitives (identity.roles.assign) > tenant roles read templates for cloning; grants adjust with before/after audit 177ms
+[Nest] 12578  - 12/15/2026, 12:15:21 AM   ERROR [ExceptionHandler] UndefinedDependencyException [Error]: Nest can't resolve dependencies of the RecordPlaneController (?, FilesService). Please make sure that the argument at index [0] is available in the current module.
+
+Potential solutions:
+- The dependency at index [0] appears to be undefined at runtime
+- This commonly occurs when using 'import type' instead of 'import' for injectable classes
+- Check your imports and change:
+  ❌ import type { SomeService } from './some.service';
+  ✅ import { SomeService } from './some.service';
+- Ensure the imported class is decorated with @Injectable() or is a valid provider
+- If using dynamic imports, ensure the class is available at runtime, not just for type checking
+
+For more common dependency resolution issues, see: https://docs.nestjs.com/faq/common-errors
+    at Injector.resolveSingleParam (/home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/injector/injector.js:250:19)
+    at resolveParam (/home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/injector/injector.js:166:49)
+    at Array.map (<anonymous>)
+    at Injector.resolveConstructorParams (/home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/injector/injector.js:195:58)
+    at Injector.loadInstance (/home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/injector/injector.js:76:24)
+    at Injector.loadController (/home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/injector/injector.js:98:20)
+    at /home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/injector/instance-loader.js:68:33
+    at Array.map (<anonymous>)
+    at InstanceLoader.createInstancesOfControllers (/home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/injector/instance-loader.js:67:36)
+    at /home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/injector/instance-loader.js:42:24
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 41)
+    at InstanceLoader.createInstances (/home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/injector/instance-loader.js:39:9)
+    at InstanceLoader.createInstancesOfDependencies (/home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/injector/instance-loader.js:22:13)
+    at /home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/nest-factory.js:113:17
+    at ExceptionsZone.asyncRun (/home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/errors/exceptions-zone.js:22:13)
+----- Native stack trace -----
+
+ 1: 0x9389d0  [node (vitest 1)]
+ 2: 0x9f2052  [node (vitest 1)]
+ 3: 0x1a5d08d  [node (vitest 1)]
+
+----- JavaScript stack trace -----
+
+1: handleInitializationError (/home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/nest-factory.js:123:21)
+2: initialize (/home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/nest-factory.js:118:18)
+3: processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: Channel closed
+ ❯ target.send node:internal/child_process:823:16
+ ❯ ProcessWorker.send ../../node_modules/.pnpm/tinypool@1.1.1/node_modules/tinypool/dist/index.js:140:41
+ ❯ MessagePort.<anonymous> ../../node_modules/.pnpm/tinypool@1.1.1/node_modules/tinypool/dist/index.js:149:62
+ ❯ [nodejs.internal.kHybridDispatch] node:internal/event_target:869:20
+ ❯ MessagePort.<anonymous> node:internal/per_context/messageport:23:28
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'ERR_IPC_CHANNEL_CLOSED' }
+
+
+
+ ELIFECYCLE  Command failed with exit code 1.
+EXIT=1 VERDICT=RED(exit=1 summary=0)

@@ -1,0 +1,224 @@
+
+> @erp/api@0.1.0 test:db /home/z/ERP_Sys/apps/api
+> vitest run --config vitest.db.config.ts src/__db__/reporting/render.spec.ts src/__db__/reporting/runs.spec.ts src/__db__/reporting/talent-reports.spec.ts src/__db__/reporting/wms-reports.spec.ts src/__db__/rls-attacks.db.spec.ts src/__db__/sales/commerce.spec.ts src/__db__/sales/commissions.spec.ts src/__db__/sales/composites-golden.spec.ts src/__db__/sales/dunning.db.spec.ts src/__db__/sales/golden.spec.ts src/__db__/sales/healthcare-claim-lifecycle.spec.ts src/__db__/sales/job-card-posting.spec.ts src/__db__/sales/job-cards.spec.ts src/__db__/sales/operations.spec.ts src/__db__/sales/returns.db.spec.ts src/__db__/sandbox-isolation.db.spec.ts src/__db__/secrets-rotation.db.spec.ts src/__db__/support-review-rls-canary.db.spec.ts src/__db__/sync/chaos-matrix.spec.ts src/__db__/sync/chaos-submissions.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... ok
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-15 00:18:13.537 UTC [14890] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-15 00:18:13.537 UTC [14890] LOG:  listening on IPv6 address "::1", port 46715
+2026-12-15 00:18:13.537 UTC [14890] LOG:  listening on IPv4 address "127.0.0.1", port 46715
+
+2026-12-15 00:18:13.537 UTC [14890] LOG:  listening on Unix socket "/tmp/.s.PGSQL.46715"
+
+2026-12-15 00:18:13.538 UTC [14893] LOG:  database system was shut down at 2026-12-15 00:18:13 UTC
+
+2026-12-15 00:18:13.539 UTC [14890] LOG:  database system is ready to accept connections
+
+stdout | src/__db__/sync/chaos-matrix.spec.ts > PHASE-020 chaos matrix C-01…C-16 (SYNC_TESTS §2; MASTER-PLAN §14) > C-01 duplicate batches: pos_sale ×4 deliveries → one ledger effect set, byte-equal replays, duplicate:true
+[C-01] seed=3073
+
+stdout | src/__db__/sync/chaos-matrix.spec.ts > PHASE-020 chaos matrix C-01…C-16 (SYNC_TESTS §2; MASTER-PLAN §14) > C-02 reorder: the dependent batch arrives first → VALIDATION_ERROR referencing the missing dependency, no orphans; resubmit after the predecessor lands
+[C-02] seed=3074
+
+stdout | src/__db__/sync/chaos-matrix.spec.ts > PHASE-020 chaos matrix C-01…C-16 (SYNC_TESTS §2; MASTER-PLAN §14) > C-03 partial batch: 5 commands, #3 PERIOD_LOCKED → 1,2,4,5 committed, #3 typed reject, zero residue
+[C-03] seed=3075
+
+stdout | src/__db__/sync/chaos-matrix.spec.ts > PHASE-020 chaos matrix C-01…C-16 (SYNC_TESTS §2; MASTER-PLAN §14) > C-04 crash post-commit pre-ack: the response is dropped, the re-push replays the original result — no second journal
+[C-04] seed=3076
+
+stdout | src/__db__/sync/chaos-matrix.spec.ts > PHASE-020 chaos matrix C-01…C-16 (SYNC_TESTS §2; MASTER-PLAN §14) > C-05 flap mid-pull: a fetched page is discarded → cursor not advanced; the re-pull serves the same page; the full drain equals the oracle
+[C-05] seed=3077
+
+stdout | src/__db__/sync/chaos-matrix.spec.ts > PHASE-020 chaos matrix C-01…C-16 (SYNC_TESTS §2; MASTER-PLAN §14) > C-06 revoke mid-queue: pull throws DEVICE_REVOKED, push per-item DEVICE_REVOKED, zero ledger, reconciliation lists the device
+[C-06] seed=3078
+
+stdout | src/__db__/sync/chaos-matrix.spec.ts > PHASE-020 chaos matrix C-01…C-16 (SYNC_TESTS §2; MASTER-PLAN §14) > C-07 clock skew ±48h: client timestamps advisory, server-authoritative ledger dates, same-second dedupe by id
+[C-07] seed=3079
+
+stdout | src/__db__/sync/chaos-matrix.spec.ts > PHASE-020 chaos matrix C-01…C-16 (SYNC_TESTS §2; MASTER-PLAN §14) > C-08 stale contract: per-item CONTRACT_VERSION_UNSUPPORTED, nothing executed/inbox; the sync-core store goes readOnly
+[C-08] seed=3080
+
+stdout | src/__db__/sync/chaos-matrix.spec.ts > PHASE-020 chaos matrix C-01…C-16 (SYNC_TESTS §2; MASTER-PLAN §14) > C-09 20 queued sales, 2 engineered rejects → 18 official numbers, typed rejects with user actions, PENDING_SYNC never posted
+[C-09] seed=3081
+
+stdout | src/__db__/sync/chaos-matrix.spec.ts > PHASE-020 chaos matrix C-01…C-16 (SYNC_TESTS §2; MASTER-PLAN §14) > C-09 20 queued sales, 2 engineered rejects → 18 official numbers, typed rejects with user actions, PENDING_SYNC never posted
+[C-09] engineered rejects: #16 (stock) #12 (inactive item)
+
+stdout | src/__db__/sync/chaos-matrix.spec.ts > PHASE-020 chaos matrix C-01…C-16 (SYNC_TESTS §2; MASTER-PLAN §14) > C-09b PRICE_CHANGED: a pos_sale pushed with a stale unit price (base 100, pushed 90, consistent tenders) rejects PRICE_CHANGED with details {itemId, resolved, provided} — zero residue (BR-003 gate now on the POS path)
+[C-09b] seed=3227
+
+stdout | src/__db__/sync/chaos-matrix.spec.ts > PHASE-020 chaos matrix C-01…C-16 (SYNC_TESTS §2; MASTER-PLAN §14) > C-10 two devices edit the same draft → non-owner FORBIDDEN, owner-stale STALE_VERSION, owner-current ACCEPTED (one resolution path)
+[C-10] seed=3082
+
+stdout | src/__db__/sync/chaos-matrix.spec.ts > PHASE-020 chaos matrix C-01…C-16 (SYNC_TESTS §2; MASTER-PLAN §14) > C-11 tombstone: soft-deleted item pulls op:DELETE + payload:null, stale pushes reject, unknown-row tombstones no-op
+[C-11] seed=3083
+
+stdout | src/__db__/sync/chaos-matrix.spec.ts > PHASE-020 chaos matrix C-01…C-16 (SYNC_TESTS §2; MASTER-PLAN §14) > C-11b: a pos_sale referencing a soft-deleted (tombstoned) item rejects ITEM_INACTIVE with resubmittable:false and action CANCEL_WITH_REASON (deactivated master data vocabulary)
+[C-11b] seed=3099
+
+stdout | src/__db__/sync/chaos-matrix.spec.ts > PHASE-020 chaos matrix C-01…C-16 (SYNC_TESTS §2; MASTER-PLAN §14) > C-12 cursor beyond the feed head → resync directive (fresh 0-cursor, zero changes); the client honors it; ledger untouched
+[C-12] seed=3084
+
+stdout | src/__db__/sync/chaos-matrix.spec.ts > PHASE-020 chaos matrix C-01…C-16 (SYNC_TESTS §2; MASTER-PLAN §14) > C-13 cross-tenant references: foreign ids reject with the SAME error shape as unknown ids, zero effects
+[C-13] seed=3085
+
+stdout | src/__db__/sync/chaos-matrix.spec.ts > PHASE-020 chaos matrix C-01…C-16 (SYNC_TESTS §2; MASTER-PLAN §14) > C-14 suspension mid-session: pushes TENANT_SUSPENDED per-item; restore → resume from cursor, no duplicates (inbox replay)
+[C-14] seed=3086
+
+stdout | src/__db__/sync/chaos-matrix.spec.ts > PHASE-020 chaos matrix C-01…C-16 (SYNC_TESTS §2; MASTER-PLAN §14) > C-15 tampered payloads: negative qty + price tamper → typed rejects, no partial ledger (INV-013/018)
+[C-15] seed=3087
+
+stdout | src/__db__/sync/chaos-matrix.spec.ts > PHASE-020 chaos matrix C-01…C-16 (SYNC_TESTS §2; MASTER-PLAN §14) > C-16 storage-full at capture: loud typed failure, queue persists, drains after recovery (C-09 semantics)
+[C-16] seed=3088
+
+ ✓ src/__db__/sync/chaos-matrix.spec.ts (19 tests) 2707ms
+   ✓ PHASE-020 chaos matrix C-01…C-16 (SYNC_TESTS §2; MASTER-PLAN §14) > C-01 duplicate batches: pos_sale ×4 deliveries → one ledger effect set, byte-equal replays, duplicate:true  314ms
+   ✓ PHASE-020 chaos matrix C-01…C-16 (SYNC_TESTS §2; MASTER-PLAN §14) > C-09 20 queued sales, 2 engineered rejects → 18 official numbers, typed rejects with user actions, PENDING_SYNC never posted  805ms
+{"level":30,"time":1797293905845,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a27710-976a-7000-a5f0-1daa4ee848b9","country":"SA","msg":"tenant registered via public flow"}
+ ✓ src/__db__/sales/healthcare-claim-lifecycle.spec.ts (10 tests) 815ms
+2026-12-15 00:18:28.447 UTC [15029] ERROR:  permission denied for table sales_reallocations
+2026-12-15 00:18:28.447 UTC [15029] STATEMENT:  UPDATE sales_reallocations SET reason = 'tamper' WHERE id = $1
+
+ ✓ src/__db__/sales/operations.spec.ts (17 tests) 4160ms
+   ✓ RC-01/RC-03 — AR subledger = AR_CONTROL exact, drift detected > RC-01: 20 randomized AR operations reconcile exactly (OK run)  733ms
+   ✓ CC-03 / INV-021 — 50 parallel posts → 50 unique official numbers > consumes 50 distinct contiguous SAL numbers with no gaps or collisions  2322ms
+2026-12-15 00:18:31.191 UTC [15039] ERROR:  new row for relation "dunning_policies" violates check constraint "ck_dunning_policies_late_fee_shape"
+2026-12-15 00:18:31.191 UTC [15039] STATEMENT:  insert into "dunning_policies" ("id", "created_at", "updated_at", "version", "created_by", "tenant_id", "name", "name_ar", "status", "partner_tier_ids", "is_default", "steps", "late_fee_mode", "late_fee_rate_pct", "late_fee_grace_days", "late_fee_max_amount", "late_fee_source", "note", "note_ar") values ($1, default, default, default, $2, erp.current_tenant_id(), $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15)
+
+ ✓ src/__db__/sales/dunning.db.spec.ts (8 tests) 479ms
+2026-12-15 00:18:32.090 UTC [15039] ERROR:  duplicate key value violates unique constraint "uq_journal_entries_tenant_source_op"
+2026-12-15 00:18:32.090 UTC [15039] STATEMENT:  
+	    INSERT INTO journal_entries (id, tenant_id, entry_no, entry_date, fiscal_period_id, currency_code,
+	                                 exchange_rate, status, source_type, source_id, operation,
+	                                 reversal_of_id, description, description_ar, post_reason, posted_by, book)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3,
+	            $4, $5, $6, 'POSTED',
+	            $7, $8, $9, $10,
+	            $11, $12,
+	            $13, $14, $15)
+	    RETURNING id, entry_no AS "entryNo", entry_date AS "entryDate",
+	  fiscal_period_id AS "fiscalPeriodId", currency_code AS "currencyCode", exchange_rate AS "exchangeRate",
+	  status, source_type AS "sourceType", source_id AS "sourceId", operation,
+	  reversal_of_id AS "reversalOfId", reversed_by_id AS "reversedById",
+	  description, description_ar AS "descriptionAr", post_reason AS "postReason",
+	  posted_at AS "postedAt", posted_by AS "postedBy"
+	  
+
+ ✓ src/__db__/sales/golden.spec.ts (10 tests) 711ms
+ ✓ src/__db__/reporting/talent-reports.spec.ts (12 tests) 136ms
+ ✓ src/__db__/sales/job-card-posting.spec.ts (5 tests) 492ms
+ ✓ src/__db__/sales/returns.db.spec.ts (5 tests) 705ms
+ ✓ src/__db__/sales/commissions.spec.ts (11 tests) 435ms
+ ✓ src/__db__/sales/job-cards.spec.ts (5 tests) 135ms
+2026-12-15 00:18:35.351 UTC [15097] FATAL:  password authentication failed for user "erp_app"
+2026-12-15 00:18:35.351 UTC [15097] DETAIL:  Password does not match for user "erp_app".
+	Connection matched file "/tmp/erp-api-testdb/pg_hba.conf" line 115: "host    all             all             127.0.0.1/32            password"
+
+stdout | src/__db__/secrets-rotation.db.spec.ts
+[secrets-rotation-drill] timings (ms): {"s01-db-app-credentials":32,"s03-identity-envelope":2,"s11-webhook-signer":1,"s10-certificate-rotation":188}
+
+ ✓ src/__db__/secrets-rotation.db.spec.ts (5 tests) 225ms
+ ✓ src/__db__/reporting/wms-reports.spec.ts (9 tests) 303ms
+[Nest] 14961  - 12/15/2026, 12:18:43 AM   ERROR [ExceptionHandler] UndefinedDependencyException [Error]: Nest can't resolve dependencies of the RecordPlaneController (?, FilesService). Please make sure that the argument at index [0] is available in the current module.
+
+Potential solutions:
+- The dependency at index [0] appears to be undefined at runtime
+- This commonly occurs when using 'import type' instead of 'import' for injectable classes
+- Check your imports and change:
+  ❌ import type { SomeService } from './some.service';
+  ✅ import { SomeService } from './some.service';
+- Ensure the imported class is decorated with @Injectable() or is a valid provider
+- If using dynamic imports, ensure the class is available at runtime, not just for type checking
+
+For more common dependency resolution issues, see: https://docs.nestjs.com/faq/common-errors
+    at Injector.resolveSingleParam (/home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/injector/injector.js:250:19)
+    at resolveParam (/home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/injector/injector.js:166:49)
+    at Array.map (<anonymous>)
+    at Injector.resolveConstructorParams (/home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/injector/injector.js:195:58)
+    at Injector.loadInstance (/home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/injector/injector.js:76:24)
+    at Injector.loadController (/home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/injector/injector.js:98:20)
+    at /home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/injector/instance-loader.js:68:33
+    at Array.map (<anonymous>)
+    at InstanceLoader.createInstancesOfControllers (/home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/injector/instance-loader.js:67:36)
+    at /home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/injector/instance-loader.js:42:24
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 41)
+    at InstanceLoader.createInstances (/home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/injector/instance-loader.js:39:9)
+    at InstanceLoader.createInstancesOfDependencies (/home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/injector/instance-loader.js:22:13)
+    at /home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/nest-factory.js:113:17
+    at ExceptionsZone.asyncRun (/home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/errors/exceptions-zone.js:22:13)
+----- Native stack trace -----
+
+ 1: 0x9389d0  [node (vitest 1)]
+ 2: 0x9f2052  [node (vitest 1)]
+ 3: 0x1a5d08d  [node (vitest 1)]
+
+----- JavaScript stack trace -----
+
+1: handleInitializationError (/home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/nest-factory.js:123:21)
+2: initialize (/home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/nest-factory.js:118:18)
+3: processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: Channel closed
+ ❯ target.send node:internal/child_process:823:16
+ ❯ ProcessWorker.send ../../node_modules/.pnpm/tinypool@1.1.1/node_modules/tinypool/dist/index.js:140:41
+ ❯ MessagePort.<anonymous> ../../node_modules/.pnpm/tinypool@1.1.1/node_modules/tinypool/dist/index.js:149:62
+ ❯ [nodejs.internal.kHybridDispatch] node:internal/event_target:869:20
+ ❯ MessagePort.<anonymous> node:internal/per_context/messageport:23:28
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'ERR_IPC_CHANNEL_CLOSED' }
+
+
+
+ ELIFECYCLE  Command failed with exit code 1.
+EXIT=1 VERDICT=RED(exit=1 summary=0)

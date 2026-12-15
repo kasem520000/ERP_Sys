@@ -18,6 +18,7 @@ import * as billingStore from "../../modules/tenancy/infrastructure/billing.stor
 import { ROUTE_PERMISSIONS, SESSION_ROUTES, PUBLIC_ROUTES } from "../../infra/auth/route-permissions";
 import { TENANT_LIMITER } from "../../modules/identity/infrastructure/rate-limiter";
 import { AppModule } from "../../app.module";
+import { WsAdapter } from "@nestjs/platform-ws";
 
 /**
  * PHASE-014 T5 db evidence (PHASE-014 §6 "Read-only mode tests"): a
@@ -259,7 +260,11 @@ beforeAll(async () => {
   expect(roState?.status).toBe("GRACE_READ_ONLY");
 
   const { NestFactory } = await import("@nestjs/core");
+  // PHASE-062 (W-220 — dated 2026-12-15, the W-226 harness catch): the realtime
+  // gateway made the WS adapter mandatory at app.init() — the specs mount the
+  // SAME adapter main.ts mounts (never the socket.io default).
   const server = await NestFactory.create(AppModule, { logger: ["error", "warn"] });
+  server.useWebSocketAdapter(new WsAdapter(server));
   await server.listen(0);
   const httpServer = server.getHttpServer() as import("node:http").Server;
   const port = (httpServer.address() as import("node:net").AddressInfo).port;

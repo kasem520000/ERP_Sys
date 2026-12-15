@@ -11,6 +11,7 @@ import { TalentPerformanceService } from "../../modules/hr/application/talent-pe
 import { TalentRecruitmentService } from "../../modules/hr/application/talent-recruitment-service";
 import { reloadEnv } from "../../config/env";
 import { AppModule } from "../../app.module";
+import { WsAdapter } from "@nestjs/platform-ws";
 import { closeDb } from "../../infra/db/client";
 import { stopBoss } from "../../infra/jobs/boss";
 import { PasswordService } from "../../modules/identity/application/password-service";
@@ -271,7 +272,11 @@ beforeAll(async () => {
 
   // Boot the real application (HTTP + guards + the error filter).
   const { NestFactory } = await import("@nestjs/core");
+  // PHASE-062 (W-220 — dated 2026-12-15, the W-226 harness catch): the realtime
+  // gateway made the WS adapter mandatory at app.init() — the specs mount the
+  // SAME adapter main.ts mounts (never the socket.io default).
   const server = await NestFactory.create(AppModule, { logger: false });
+  server.useWebSocketAdapter(new WsAdapter(server));
   await server.listen(0);
   const httpServer = server.getHttpServer() as import("node:http").Server;
   const port = (httpServer.address() as import("node:net").AddressInfo).port;

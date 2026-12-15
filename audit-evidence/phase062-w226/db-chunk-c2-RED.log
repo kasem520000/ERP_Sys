@@ -1,0 +1,92 @@
+
+> @erp/api@0.1.0 test:db /home/z/ERP_Sys/apps/api
+> vitest run --config vitest.db.config.ts src/__db__/platform-ops/status-page.db.spec.ts src/__db__/platform-ops/support-portal.db.spec.ts src/__db__/platform-ops/system-health.db.spec.ts src/__db__/support-review-rls-canary.db.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... ok
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-15 00:21:40.507 UTC [17952] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-15 00:21:40.507 UTC [17952] LOG:  listening on IPv6 address "::1", port 43859
+2026-12-15 00:21:40.507 UTC [17952] LOG:  listening on IPv4 address "127.0.0.1", port 43859
+
+2026-12-15 00:21:40.509 UTC [17952] LOG:  listening on Unix socket "/tmp/.s.PGSQL.43859"
+
+2026-12-15 00:21:40.510 UTC [17955] LOG:  database system was shut down at 2026-12-15 00:21:40 UTC
+
+2026-12-15 00:21:40.511 UTC [17952] LOG:  database system is ready to accept connections
+
+----- Native stack trace -----
+
+ 1: 0x9389d0  [node (vitest 1)]
+ 2: 0x9f2052  [node (vitest 1)]
+ 3: 0x1a5d08d  [node (vitest 1)]
+
+----- JavaScript stack trace -----
+
+1: handleInitializationError (/home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/nest-factory.js:123:21)
+2: initialize (/home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/nest-factory.js:118:18)
+3: processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: Channel closed
+ ❯ target.send node:internal/child_process:823:16
+ ❯ ProcessWorker.send ../../node_modules/.pnpm/tinypool@1.1.1/node_modules/tinypool/dist/index.js:140:41
+ ❯ MessagePort.<anonymous> ../../node_modules/.pnpm/tinypool@1.1.1/node_modules/tinypool/dist/index.js:149:62
+ ❯ [nodejs.internal.kHybridDispatch] node:internal/event_target:869:20
+ ❯ MessagePort.<anonymous> node:internal/per_context/messageport:23:28
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'ERR_IPC_CHANNEL_CLOSED' }
+
+
+
+ ELIFECYCLE  Command failed with exit code 1.
+EXIT=1 VERDICT=RED(exit=1 summary=0)

@@ -14,6 +14,7 @@ import { DeviceRegistryService } from "../../modules/sync/application/device-reg
 import { issueAccessToken } from "../../modules/sync/application/device-tokens";
 import { enrollDevice } from "../sync/_oracle";
 import { AppModule } from "../../app.module";
+import { WsAdapter } from "@nestjs/platform-ws";
 import { renderPushMessage } from "../../modules/notifications/application/fcm-templates";
 import { PushChannelService } from "../../modules/notifications/application/push-channel-service";
 import type { ChannelSendRequest } from "../../modules/notifications/application/channel-port";
@@ -217,6 +218,10 @@ beforeAll(async () => {
 
   const { NestFactory } = await import("@nestjs/core");
   const server = await NestFactory.create(AppModule, { logger: ["error", "warn"] });
+  // PHASE-062 (W-220 — dated 2026-12-15, the W-226 harness catch): the realtime
+  // gateway made the WS adapter mandatory at app.init() — the specs mount the
+  // SAME adapter main.ts mounts (never the socket.io default).
+  server.useWebSocketAdapter(new WsAdapter(server));
   await server.listen(0);
   const httpServer = server.getHttpServer() as import("node:http").Server;
   const port = (httpServer.address() as import("node:net").AddressInfo).port;

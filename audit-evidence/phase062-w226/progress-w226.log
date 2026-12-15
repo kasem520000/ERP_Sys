@@ -1,0 +1,142 @@
+[00:08:33] W-226 sweep start — the 484-catalog head (the chain 0228, the 062 ux-foundation part folded in: e2-ux-foundation)
+[00:08:33] PHASE 1 — the pre-isolation mandate (the NINETEEN standing isolates + isolate-pos-explain, standalone)
+[00:08:57]   isolate-soak FAILED
+[00:09:19]   isolate-fcm FAILED
+[00:09:35]   isolate-email GREEN:  Tests 5 passed (5)
+[00:09:44]   isolate-cmms-sweep GREEN:  Tests 4 passed (4)
+[00:09:54]   isolate-quality-sweep GREEN:  Tests 4 passed (4)
+[00:10:03]   isolate-trade-sweep GREEN:  Tests 6 passed (6)
+[00:10:11]   isolate-workflow-sweep GREEN:  Tests 9 passed (9)
+[00:10:20]   isolate-guarantees-sweep GREEN:  Tests 5 passed (5)
+[00:10:28]   isolate-tax-sweep GREEN:  Tests 4 passed (4)
+[00:10:50]   isolate-webhook-sweep FAILED
+[00:10:59]   isolate-store-import GREEN:  Tests 12 passed (12)
+[00:11:08]   isolate-carrier-poll GREEN:  Tests 8 passed (8)
+[00:11:17]   isolate-bank-feed-fetch GREEN:  Tests 5 passed (5)
+[00:11:26]   isolate-schedule-delivery-sweep GREEN:  Tests 6 passed (6)
+[00:11:35]   isolate-alert-eval-sweep GREEN:  Tests 6 passed (6)
+[00:11:44]   isolate-kpi-snapshot-sweep GREEN:  Tests 4 passed (4)
+[00:11:52]   isolate-retention-sweep GREEN:  Tests 7 passed (7)
+[00:12:00]   isolate-ldap-sync GREEN:  Tests 13 passed (13)
+[00:12:08]   isolate-fraud-eval-sweep GREEN:  Tests 6 passed (6)
+[00:12:15]   isolate-pos-explain GREEN:  Tests 8 passed (8)
+[00:12:15] PHASE 2 — the chain-from-zero proofs (the chain 0228 from zero, twice)
+[00:12:21]   chain-from-zero-1 GREEN: CHAIN_228_APPLIED — schema_version=228 · journal=228
+[00:12:27]   chain-from-zero-2 GREEN: CHAIN_228_APPLIED — schema_version=228 · journal=228
+[00:12:27] PHASE 3 — the chunked DB sweep (smoke + a1–a18 + b1–b3 + c1–c2 + d1–d4 + e1-pos-retail + e2-ux-foundation)
+[00:12:55]   chunk-smoke GREEN:  Tests 2754 passed (2754)
+[00:13:18]   chunk-a1 FAILED
+[00:13:38]   chunk-a2 FAILED
+[00:13:56]   chunk-a3 GREEN:  Tests 178 passed (178)
+[00:14:17]   chunk-a4 FAILED
+[00:14:54]   chunk-a5 FAILED
+[00:15:21]   chunk-a6 FAILED
+[00:15:54]   chunk-a7 GREEN:  Tests 115 passed (115)
+[00:16:11]   chunk-a8 GREEN:  Tests 105 passed (105)
+[00:16:39]   chunk-a9 FAILED
+[00:17:05]   chunk-a10 FAILED
+[00:17:28]   chunk-a11 FAILED
+[00:17:50]   chunk-a12 GREEN:  Tests 178 passed (178)
+[00:18:12]   chunk-a13 GREEN:  Tests 204 passed (204)
+[00:18:44]   chunk-a14 FAILED
+[00:19:25]   chunk-a15 GREEN:  Tests 172 passed (172)
+[00:19:45]   chunk-a16 GREEN:  Tests 140 passed (140)
+[00:20:12]   chunk-a17 FAILED
+[00:20:30]   chunk-a18 GREEN:  Tests 213 passed (213)
+[00:20:48]   chunk-b1 GREEN:  Tests 111 passed (111)
+[00:21:02]   chunk-b2 GREEN:  Tests 63 passed (63)
+[00:21:15]   chunk-b3 GREEN:  Tests 64 passed (64)
+[00:21:38]   chunk-c1 FAILED
+[00:21:58]   chunk-c2 FAILED
+[00:22:09]   chunk-d1 GREEN:  Tests 28 passed (28)
+[00:22:18]   chunk-d2 GREEN:  Tests 21 passed (21)
+[00:22:30]   chunk-d3 GREEN:  Tests 23 passed (23)
+[00:22:41]   chunk-d4 GREEN:  Tests 21 passed (21)
+[00:22:56]   e1-pos-retail GREEN:  Tests 60 passed (60)
+[00:23:03]   e2-ux-foundation GREEN:  Tests 21 passed (21)
+[00:23:03] PHASE 3 failed parts: chunk-a1 chunk-a2 chunk-a4 chunk-a5 chunk-a6 chunk-a9 chunk-a10 chunk-a11 chunk-a14 chunk-a17 chunk-c1 chunk-c2
+[00:23:03] W-226 sweep COMPLETE (phases 1–3) — the unit/CLI battery + typecheck + lint stand in the wave's step 3 (NOT this script's scope)
+[00:25:48] RERUN PASS — the RED parts standalone (the W-205 discipline; first logs preserved as *-RED.log)
+[00:26:09]   RERUN isolate-soak STILL RED (exit/summary per db-isolate-soak.log)
+[00:26:30]   RERUN isolate-fcm STILL RED (exit/summary per db-isolate-fcm.log)
+[00:26:51]   RERUN isolate-webhook-sweep STILL RED (exit/summary per db-isolate-webhook-sweep.log)
+[00:27:13]   RERUN chunk-a1 STILL RED (exit/summary per db-chunk-a1.log)
+[00:27:34]   RERUN chunk-a2 STILL RED (exit/summary per db-chunk-a2.log)
+[00:27:56]   RERUN chunk-a4 STILL RED (exit/summary per db-chunk-a4.log)
+[00:28:32]   RERUN chunk-a5 STILL RED (exit/summary per db-chunk-a5.log)
+[00:28:59]   RERUN chunk-a6 STILL RED (exit/summary per db-chunk-a6.log)
+[00:29:28]   RERUN chunk-a9 STILL RED (exit/summary per db-chunk-a9.log)
+[00:29:56]   RERUN chunk-a10 STILL RED (exit/summary per db-chunk-a10.log)
+[00:30:18]   RERUN chunk-a11 STILL RED (exit/summary per db-chunk-a11.log)
+[00:30:50]   RERUN chunk-a14 STILL RED (exit/summary per db-chunk-a14.log)
+[00:31:17]   RERUN chunk-a17 STILL RED (exit/summary per db-chunk-a17.log)
+[00:31:40]   RERUN chunk-c1 STILL RED (exit/summary per db-chunk-c1.log)
+[00:32:00]   RERUN chunk-c2 STILL RED (exit/summary per db-chunk-c2.log)
+[00:32:00] RERUN PASS complete — STILL RED: isolate-soak isolate-fcm isolate-webhook-sweep chunk-a1 chunk-a2 chunk-a4 chunk-a5 chunk-a6 chunk-a9 chunk-a10 chunk-a11 chunk-a14 chunk-a17 chunk-c1 chunk-c2
+[01:05:13] POST-FIX FULL RE-SWEEP — the W-216 DI fix (RecordPlaneController's explicit @Inject) + the W-220 WS-adapter harness mount (36 specs) + the identity-flows 0228 reconciliation landed at head 37473640+ (the working tree, committed after this sweep): the ENTIRE 50-part sweep re-runs fresh so every part's log sits at the fixed tree — the pre-fix first-failure copies stay at *-RED.log, the pre-fix standalone copies at db-*.log are overwritten by these fixed runs
+[01:05:13] W-226 sweep start — the 484-catalog head (the chain 0228, the 062 ux-foundation part folded in: e2-ux-foundation)
+[01:05:13] PHASE 1 — the pre-isolation mandate (the NINETEEN standing isolates + isolate-pos-explain, standalone)
+[01:09:11]   isolate-soak GREEN:  Tests 1 passed (1)
+[01:09:33]   isolate-fcm GREEN:  Tests 8 passed (8)
+[01:09:48]   isolate-email GREEN:  Tests 5 passed (5)
+[01:09:57]   isolate-cmms-sweep GREEN:  Tests 4 passed (4)
+[01:10:07]   isolate-quality-sweep GREEN:  Tests 4 passed (4)
+[01:10:16]   isolate-trade-sweep GREEN:  Tests 6 passed (6)
+[01:10:24]   isolate-workflow-sweep GREEN:  Tests 9 passed (9)
+[01:10:34]   isolate-guarantees-sweep GREEN:  Tests 5 passed (5)
+[01:10:42]   isolate-tax-sweep GREEN:  Tests 4 passed (4)
+[01:11:05]   isolate-webhook-sweep GREEN:  Tests 11 passed (11)
+[01:11:14]   isolate-store-import GREEN:  Tests 12 passed (12)
+[01:11:24]   isolate-carrier-poll GREEN:  Tests 8 passed (8)
+[01:11:33]   isolate-bank-feed-fetch GREEN:  Tests 5 passed (5)
+[01:11:43]   isolate-schedule-delivery-sweep GREEN:  Tests 6 passed (6)
+[01:11:52]   isolate-alert-eval-sweep GREEN:  Tests 6 passed (6)
+[01:12:01]   isolate-kpi-snapshot-sweep GREEN:  Tests 4 passed (4)
+[01:12:09]   isolate-retention-sweep GREEN:  Tests 7 passed (7)
+[01:12:17]   isolate-ldap-sync GREEN:  Tests 13 passed (13)
+[01:12:25]   isolate-fraud-eval-sweep GREEN:  Tests 6 passed (6)
+[01:12:33]   isolate-pos-explain GREEN:  Tests 8 passed (8)
+[01:12:33] PHASE 2 — the chain-from-zero proofs (the chain 0228 from zero, twice)
+[01:12:39]   chain-from-zero-1 GREEN: CHAIN_228_APPLIED — schema_version=228 · journal=228
+[01:12:45]   chain-from-zero-2 GREEN: CHAIN_228_APPLIED — schema_version=228 · journal=228
+[01:12:45] PHASE 3 — the chunked DB sweep (smoke + a1–a18 + b1–b3 + c1–c2 + d1–d4 + e1-pos-retail + e2-ux-foundation)
+[01:13:16]   chunk-smoke GREEN:  Tests 2754 passed (2754)
+[01:13:48]   chunk-a1 GREEN:  Tests 188 passed (188)
+[01:14:29]   chunk-a2 FAILED
+[01:14:47]   chunk-a3 GREEN:  Tests 178 passed (178)
+[01:15:29]   chunk-a4 GREEN:  Tests 143 passed (143)
+[01:16:20]   chunk-a5 GREEN:  Tests 156 passed (156)
+[01:17:35]   chunk-a6 GREEN:  Tests 190 passed (190)
+[01:18:09]   chunk-a7 GREEN:  Tests 115 passed (115)
+[01:18:27]   chunk-a8 GREEN:  Tests 105 passed (105)
+[01:19:05]   chunk-a9 GREEN:  Tests 140 passed (140)
+[01:19:46]   chunk-a10 GREEN:  Tests 171 passed (171)
+[01:21:20]   chunk-a11 GREEN:  Tests 167 passed (167)
+[01:21:42]   chunk-a12 GREEN:  Tests 178 passed (178)
+[01:22:04]   chunk-a13 GREEN:  Tests 204 passed (204)
+[01:22:42]   chunk-a14 GREEN:  Tests 157 passed (157)
+[01:23:23]   chunk-a15 GREEN:  Tests 172 passed (172)
+[01:23:41]   chunk-a16 GREEN:  Tests 140 passed (140)
+[01:24:16]   chunk-a17 GREEN:  Tests 158 passed (158)
+[01:24:34]   chunk-a18 GREEN:  Tests 213 passed (213)
+[01:24:51]   chunk-b1 GREEN:  Tests 111 passed (111)
+[01:25:04]   chunk-b2 GREEN:  Tests 63 passed (63)
+[01:25:17]   chunk-b3 GREEN:  Tests 64 passed (64)
+[01:25:49]   chunk-c1 GREEN:  Tests 70 passed (70)
+[01:26:12]   chunk-c2 GREEN:  Tests 15 passed (15)
+[01:26:22]   chunk-d1 GREEN:  Tests 28 passed (28)
+[01:26:32]   chunk-d2 GREEN:  Tests 21 passed (21)
+[01:26:45]   chunk-d3 GREEN:  Tests 23 passed (23)
+[01:26:55]   chunk-d4 GREEN:  Tests 21 passed (21)
+[01:27:10]   e1-pos-retail GREEN:  Tests 60 passed (60)
+[01:27:17]   e2-ux-foundation GREEN:  Tests 21 passed (21)
+[01:27:17] PHASE 3 failed parts: chunk-a2
+[01:27:17] W-226 sweep COMPLETE (phases 1–3) — the unit/CLI battery + typecheck + lint stand in the wave's step 3 (NOT this script's scope)
+[01:36:40] STEP-2 SUMMARY — the post-fix re-sweep verdicts + THE SECOND CATCH (all numbers parsed from the vitest summary lines of EVERY part log, never the exit codes alone — the W-170 law; the verdict line appended by run-part.sh derives from the same parse)
+[01:36:40] THE FIX SET (four code sites, the working tree, committed with this evidence): (1) the W-216 DI regression — apps/api/src/modules/ux/presentation/record-plane.controller.ts: the explicit @Inject(RecordPlaneService) (emitDecoratorMetadata absent under vitest/vite esbuild — the constructor-typed injection token resolved undefined, NestJS init crashed; it broke 15 DB parts) · (2) the W-220 WS-adapter harness mount — 36 __db__ spec files mount the WsAdapter (the realtime requirement; the app's bootstrap mounts it, the test harness did not) · (3) the a6 0228 reconciliation — identity-flows.db.spec.ts: the grants pin 459 → 467 + the tenant white-label pair exclusion in the platform.* checklist (matrix §3.38) · (4) THE SECOND CATCH (this window's own, disclosed below) — api-key-lifecycle.db.spec.ts:249 the same 459 → 467 pin reconciliation.
+[01:36:40] THE SECOND CATCH (the honest disclosure — caught BY the post-fix re-sweep, fixed at the claim site with the dated note, preserved at db-chunk-a2-RED2.log): the re-sweep's ONLY red. api-key-lifecycle.db.spec.ts:249 ("the matrix membership source: the seeded permissions table IS the catalog — the resolution's own floor") expected 459, received 467. NOT a product failure — the catalog IS 467: matrix §3.38 (459 → 467 at W-209), the 0228_ux_grants.sql seed, the drift CLI 467 = 467 zero-drift, BOTH chain-from-zero runs (permissions_total=467), and the sibling identity-flows pin (the a6 fix) all hold the same number. THIS reader's copy lagged the W-209…W-224 waves (no DB window ran — every wave disclosed as riding W-226) AND sat MASKED behind the W-216 DI worker crash (the pre-fix db-chunk-a2-RED.log shows ERR_IPC_CHANNEL_CLOSED, no test summary — the pin never even ran until the DI fix let the file execute) — the W-157/W-170/W-205 pin-site-lag class, this site's own prior precedent (its FIFTH lag: W-157, W-170, W-174, W-184, W-205), fixed exactly as its own dated notes prescribe: at the claim site, never a silent edit. Repo-scanned: NO other 459 pin remains. Re-run standalone (strictly sequential, no concurrent DB run, no orphaned embedded PG, the sweep long finished): chunk-a2 GREEN — Test Files 20 passed (20) · Tests 146 passed (146) · EXIT=0 VERDICT=GREEN(exit=0 summary=0).
+[01:36:40] PHASE 1 — 20/20 isolates GREEN (parsed: 132 passed / 132 total, 0 failed, 0 skipped): soak 1 · fcm 8 · webhook-sweep 11 · email 5 · cmms 4 · quality 4 · trade 6 · workflow 9 · guarantees 5 · tax 4 · store-import 12 · carrier-poll 8 · bank-feed 5 · schedule-delivery 6 · alert-eval 6 · kpi-snapshot 4 · retention 7 · ldap-sync 13 · fraud-eval 6 · pos-explain 8.
+[01:36:40] PHASE 2 — the chain-from-zero proofs ×2 GREEN (both runs identical): CHAIN_228_APPLIED — schema_version=228 · journal=228 · applied=228 · 0228 grants: permissions_total=467 · eight_keys=8 · owner=8 · accountant=1 · sales=1 · FOUR flags: business=[ux.excellence_suite,ux.print_studio,platform.theming.branding,platform.theming.locales] · enterprise=[same FOUR] · starter=[] · ux tables live 12/12 · check:rls OK — 484 catalog tables · SCRATCH_STOPPED exit=0.
+[01:36:40] PHASE 3 — 30/30 chunk parts GREEN (parsed: 6,172 passed / 6,172 total, 0 failed, 0 skipped — the W-205 skip floor holds): smoke 2754 (incl. the identity-isolation A1–A10 re-proof 2735) · a1 188 · a2 146 (the post-pin-fix standalone re-run) · a3 178 · a4 143 · a5 156 · a6 190 (the 0228-reconciled identity-flows) · a7 115 · a8 105 · a9 140 · a10 171 · a11 167 · a12 178 · a13 204 · a14 157 (incl. rls-attacks 9/9) · a15 172 · a16 140 · a17 158 · a18 213 · b1 111 · b2 63 · b3 64 · c1 70 · c2 15 · d1 28 · d2 21 · d3 23 · d4 21 · e1-pos-retail 60 · e2-ux-foundation 21 (U1–U8: the A1–A10 registry arm · the FOUR extensions · the category widening · the constraint floors · RLS A2/A3 · the grants A5 · the 0228 EIGHT keys + FOUR flags with drift 467 · the OA-06 EXPLAIN budgets P1–P5).
+[01:36:40] THE GRAND TOTAL (phases 1+3, fully parsed): 6,304 passed / 6,304 total — 0 failed · 0 skipped · 0 todo · 50/50 parts GREEN · plus the 2 chain-from-zero proofs with all their assertions above. The former-RED 15 (isolate-soak, isolate-fcm, isolate-webhook-sweep, chunks a1 a2 a4 a5 a6 a9 a10 a11 a14 a17 c1 c2): ALL GREEN at the fixed tree (a2 after its second-catch pin fix + standalone re-run, disclosed above).
+[01:36:40] W-226 step 2 CLOSED at this window — the DB gates hold at the 484-catalog / chain-228 / drift-467 head. Steps 3 (the battery + typecheck + lint + every CLI incl. depcruise) and 4 (the RLS A1–A10 re-proof envelope + the OA-06 pagination evidence) stand in the wave's own ledger. NOT production approval — تسليم لا قبول.

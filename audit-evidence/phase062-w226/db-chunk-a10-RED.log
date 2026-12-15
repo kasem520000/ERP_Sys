@@ -1,0 +1,237 @@
+
+> @erp/api@0.1.0 test:db /home/z/ERP_Sys/apps/api
+> vitest run --config vitest.db.config.ts src/__db__/notes/notes-rules.spec.ts src/__db__/notes/pdc-calendar-perf.db.spec.ts src/__db__/notes/pdc-calendar.spec.ts src/__db__/notes/rc-11.spec.ts src/__db__/notes/spoof.spec.ts src/__db__/notifications/inbox.db.spec.ts src/__db__/offboarding-purge.db.spec.ts src/__db__/partners/vehicles.spec.ts src/__db__/payments/bnpl.db.spec.ts src/__db__/payments/payment-links.db.spec.ts src/__db__/payments/proof-pack.db.spec.ts src/__db__/payments/provider-events.db.spec.ts src/__db__/payments/refunds.db.spec.ts src/__db__/payroll/eosb.spec.ts src/__db__/payroll/oa06-budgets.spec.ts src/__db__/payroll/payroll-rules.spec.ts src/__db__/payroll/payroll-writer-races.spec.ts src/__db__/payroll/pit.spec.ts src/__db__/payroll/run-statutory.spec.ts src/__db__/payroll/spoof.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... ok
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-15 00:16:41.043 UTC [13436] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-15 00:16:41.043 UTC [13436] LOG:  listening on IPv6 address "::1", port 44157
+2026-12-15 00:16:41.043 UTC [13436] LOG:  listening on IPv4 address "127.0.0.1", port 44157
+
+2026-12-15 00:16:41.043 UTC [13436] LOG:  listening on Unix socket "/tmp/.s.PGSQL.44157"
+
+2026-12-15 00:16:41.044 UTC [13439] LOG:  database system was shut down at 2026-12-15 00:16:41 UTC
+
+2026-12-15 00:16:41.046 UTC [13436] LOG:  database system is ready to accept connections
+
+ ✓ src/__db__/notes/notes-rules.spec.ts (25 tests) 1729ms
+2026-12-15 00:16:53.292 UTC [13585] ERROR:  new row violates row-level security policy for table "payment_links"
+2026-12-15 00:16:53.292 UTC [13585] STATEMENT:  INSERT INTO payment_links (id, tenant_id, link_no, invoice_id, provider_id, provider_ref, url, link_token, amount, currency_code, status, expires_at)
+	        VALUES ($1, $2, 'PL-9999-999999', $3, 'sandbox', 'forged-ref', 'https://forged.test/x', $4, 1.0000, 'SAR', 'ISSUED', now() + interval '30 days')
+
+2026-12-15 00:16:53.299 UTC [13586] ERROR:  new row violates row-level security policy for table "payment_provider_events"
+2026-12-15 00:16:53.299 UTC [13586] STATEMENT:  INSERT INTO payment_provider_events (id, tenant_id, provider_id, provider_event_id, link_id, event_type, payload, signature_valid, status)
+	        VALUES ($1, $2, 'sandbox', 'evt_forged_pp_1', $3, 'payment.paid', '{}', true, 'RECEIVED')
+
+2026-12-15 00:16:53.305 UTC [13587] ERROR:  new row violates row-level security policy for table "commerce_channel_connections"
+2026-12-15 00:16:53.305 UTC [13587] STATEMENT:  INSERT INTO commerce_channel_connections (id, tenant_id, connection_no, platform, store_name, store_url, access_token_ciphertext, access_token_iv, access_token_tag, status)
+	        VALUES ($1, $2, 'CC-9999-999999', 'salla', 'Forged Store', NULL, 'forgedcipher', 'forgediv00', 'forgedtag0', 'CONNECTED')
+
+2026-12-15 00:16:53.311 UTC [13588] ERROR:  new row violates row-level security policy for table "store_order_staging"
+2026-12-15 00:16:53.311 UTC [13588] STATEMENT:  INSERT INTO store_order_staging (id, tenant_id, connection_id, channel_order_id, order_date, currency_code, total_amount, raw, match_status, idempotency_key)
+	        VALUES ($1, $2, $3, 'PP-FORGED-1', now(), 'SAR', 1.0000, '{}', 'PENDING', 'forged-key')
+
+2026-12-15 00:16:53.317 UTC [13589] ERROR:  new row violates row-level security policy for table "carrier_shipments"
+2026-12-15 00:16:53.317 UTC [13589] STATEMENT:  INSERT INTO carrier_shipments (id, tenant_id, shipment_no, carrier, invoice_id, rate_quote, rate_amount, rate_currency, service_name, weight_grams, status)
+	        VALUES ($1, $2, 'CS-9999-999999', 'dhl', $3, '{}', 1.0000, 'SAR', 'FORGED', 100, 'QUOTED')
+
+2026-12-15 00:16:53.323 UTC [13590] ERROR:  new row violates row-level security policy for table "carrier_shipment_events"
+2026-12-15 00:16:53.323 UTC [13590] STATEMENT:  INSERT INTO carrier_shipment_events (id, tenant_id, shipment_id, milestone, milestone_description, occurred_at, raw)
+	        VALUES ($1, $2, $3, 'forged.milestone', 'forged', now(), '{}')
+
+2026-12-15 00:16:53.328 UTC [13591] ERROR:  new row violates row-level security policy for table "bank_feed_imports"
+2026-12-15 00:16:53.328 UTC [13591] STATEMENT:  INSERT INTO bank_feed_imports (id, tenant_id, import_no, source, cash_account_id, period_start, period_end, file_name, file_hash, format, line_count, status)
+	        VALUES ($1, $2, 'BF-9999-999999', 'agg.forged', $3, '2026-06-01', '2026-06-30', 'forged.csv', $4, 'csv', 0, 'FETCHING')
+
+2026-12-15 00:16:53.358 UTC [13595] ERROR:  permission denied for table payment_links
+2026-12-15 00:16:53.358 UTC [13595] STATEMENT:  DELETE FROM payment_links WHERE id = $1
+
+2026-12-15 00:16:53.364 UTC [13596] ERROR:  permission denied for table payment_provider_events
+2026-12-15 00:16:53.364 UTC [13596] STATEMENT:  DELETE FROM payment_provider_events WHERE tenant_id = $1
+
+2026-12-15 00:16:53.370 UTC [13597] ERROR:  permission denied for table commerce_channel_connections
+2026-12-15 00:16:53.370 UTC [13597] STATEMENT:  DELETE FROM commerce_channel_connections WHERE id = $1
+
+2026-12-15 00:16:53.376 UTC [13598] ERROR:  permission denied for table carrier_shipments
+2026-12-15 00:16:53.376 UTC [13598] STATEMENT:  DELETE FROM carrier_shipments WHERE id = $1
+
+2026-12-15 00:16:53.382 UTC [13599] ERROR:  permission denied for table carrier_shipment_events
+2026-12-15 00:16:53.382 UTC [13599] STATEMENT:  DELETE FROM carrier_shipment_events WHERE id = $1
+
+2026-12-15 00:16:53.388 UTC [13600] ERROR:  permission denied for table store_order_staging
+2026-12-15 00:16:53.388 UTC [13600] STATEMENT:  DELETE FROM store_order_staging WHERE id = $1
+
+2026-12-15 00:16:53.394 UTC [13601] ERROR:  permission denied for table bank_feed_imports
+2026-12-15 00:16:53.394 UTC [13601] STATEMENT:  DELETE FROM bank_feed_imports WHERE id = $1
+
+ ✓ src/__db__/payments/proof-pack.db.spec.ts (15 tests) 742ms
+2026-12-15 00:16:53.971 UTC [13621] ERROR:  permission denied for table payroll_run_lines
+2026-12-15 00:16:53.971 UTC [13621] STATEMENT:  UPDATE payroll_run_lines SET net_amount = 99999 WHERE run_id = $1
+
+ ✓ src/__db__/payroll/payroll-rules.spec.ts (14 tests) 720ms
+ ✓ src/__db__/payroll/payroll-writer-races.spec.ts (10 tests) 764ms
+ ✓ src/__db__/payroll/run-statutory.spec.ts (7 tests) 298ms
+ ✓ src/__db__/payments/payment-links.db.spec.ts (16 tests) 189ms
+ ✓ src/__db__/payments/refunds.db.spec.ts (6 tests) 541ms
+[oa06-budgets] P1 bracket-set resolution:
+Incremental Sort  (cost=8.18..8.22 rows=2 width=67)
+  Sort Key: code, sort
+  Presorted Key: code
+  ->  Index Scan using uq_payroll_tax_brackets_set_sort on payroll_tax_brackets  (cost=0.14..8.17 rows=1 width=67)
+        Index Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (jurisdiction_code = 'SA'::text) AND (effective_from <= '2026-03-31'::date))
+        Filter: ((effective_to IS NULL) OR (effective_to >= '2026-03-31'::date))
+[oa06-budgets] P2a the EOSB tier resolution:
+Sort  (cost=8.21..8.22 rows=1 width=54)
+  Sort Key: from_years
+  ->  Index Scan using ix_eosb_rules_tenant_jurisdiction_effective on eosb_rules  (cost=0.15..8.20 rows=1 width=54)
+        Index Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (jurisdiction_code = 'SA'::text) AND (effective_from <= '2026-06-30'::date))
+        Filter: (((effective_to IS NULL) OR (effective_to >= '2026-06-30'::date)) AND ((contract_type IS NULL) OR (contract_type = 'FULL_TIME'::text)))
+[oa06-budgets] P2b the per-employee calculations walk:
+Limit  (cost=7.33..7.34 rows=2 width=67)
+  ->  Sort  (cost=7.33..7.34 rows=2 width=67)
+        Sort Key: created_at DESC, id DESC
+        ->  Bitmap Heap Scan on eosb_calculations  (cost=4.17..7.32 rows=2 width=67)
+              Recheck Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (employee_id = 'f15969d3-0452-4625-bac7-c463758c26ab'::uuid))
+              ->  Bitmap Index Scan on ix_eosb_calculations_tenant_employee_kind  (cost=0.00..4.17 rows=2 width=0)
+                    Index Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (employee_id = 'f15969d3-0452-4625-bac7-c463758c26ab'::uuid))
+[oa06-budgets] P3 the statutory-summary walk:
+Sort  (cost=66.42..66.42 rows=3 width=106)
+  Sort Key: p.name, ((entry.value ->> 'code'::text))
+  ->  HashAggregate  (cost=66.30..66.39 rows=3 width=106)
+        Group Key: p.name, (entry.value ->> 'code'::text)
+        ->  Nested Loop  (cost=12.74..64.30 rows=80 width=74)
+              ->  Nested Loop  (cost=12.73..51.70 rows=80 width=509)
+                    ->  Hash Join  (cost=10.49..12.60 rows=2 width=26)
+                          Hash Cond: (r.fiscal_period_id = p.id)
+                          ->  Bitmap Heap Scan on payroll_runs r  (cost=4.18..6.28 rows=4 width=32)
+                                Recheck Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (status = ANY ('{PENDING_APPROVAL,POSTED}'::text[])))
+                                Filter: (status = 'POSTED'::text)
+                                ->  Bitmap Index Scan on uq_payroll_runs_one_live  (cost=0.00..4.18 rows=4 width=0)
+                                      Index Cond: (tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid)
+                          ->  Hash  (cost=6.27..6.27 rows=3 width=26)
+                                ->  Bitmap Heap Scan on fiscal_periods p  (cost=4.19..6.27 rows=3 width=26)
+                                      Recheck Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (start_date >= '2026-01-01'::date) AND (start_date <= '2026-06-30'::date))
+                                      ->  Bitmap Index Scan on ix_fiscal_periods_tenant_dates  (cost=0.00..4.19 rows=3 width=0)
+                                            Index Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (start_date >= '2026-01-01'::date) AND (start_date <= '2026-06-30'::date))
+                    ->  Bitmap Heap Scan on payroll_run_lines l  (cost=2.24..19.47 rows=8 width=515)
+                          Recheck Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (run_id = r.id))
+                          ->  Bitmap Index Scan on ix_payroll_run_lines_tenant_run  (cost=0.00..2.24 rows=8 width=0)
+                                Index Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (run_id = r.id))
+              ->  Memoize  (cost=0.01..1.51 rows=1 width=32)
+                    Cache Key: l.statutory_breakdown
+                    Cache Mode: binary
+                    ->  Function Scan on jsonb_array_elements entry  (cost=0.00..1.50 rows=1 width=32)
+                          Filter: ((value ->> 'kind'::text) = 'CONTRIBUTION'::text)
+[oa06-budgets] P4 the remittance liability read:
+Limit  (cost=4.20..6.35 rows=1 width=251)
+  ->  Bitmap Heap Scan on payroll_runs  (cost=4.20..6.35 rows=1 width=251)
+        Recheck Cond: (tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid)
+        Filter: (id = '9dcc40a9-aac7-494c-ae13-66e41bb91dc6'::uuid)
+        ->  Bitmap Index Scan on ix_payroll_runs_tenant_period_status  (cost=0.00..4.19 rows=6 width=0)
+              Index Cond: (tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid)
+ ✓ src/__db__/payroll/oa06-budgets.spec.ts (4 tests) 50ms
+ ✓ src/__db__/payroll/eosb.spec.ts (9 tests) 260ms
+{"level":30,"time":1797293824839,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+[Nest] 13495  - 12/15/2026, 12:17:05 AM   ERROR [ExceptionHandler] UndefinedDependencyException [Error]: Nest can't resolve dependencies of the RecordPlaneController (?, FilesService). Please make sure that the argument at index [0] is available in the current module.
+
+Potential solutions:
+- The dependency at index [0] appears to be undefined at runtime
+- This commonly occurs when using 'import type' instead of 'import' for injectable classes
+- Check your imports and change:
+  ❌ import type { SomeService } from './some.service';
+  ✅ import { SomeService } from './some.service';
+- Ensure the imported class is decorated with @Injectable() or is a valid provider
+- If using dynamic imports, ensure the class is available at runtime, not just for type checking
+
+For more common dependency resolution issues, see: https://docs.nestjs.com/faq/common-errors
+    at Injector.resolveSingleParam (/home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/injector/injector.js:250:19)
+    at resolveParam (/home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/injector/injector.js:166:49)
+    at Array.map (<anonymous>)
+    at Injector.resolveConstructorParams (/home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/injector/injector.js:195:58)
+    at Injector.loadInstance (/home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/injector/injector.js:76:24)
+    at Injector.loadController (/home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/injector/injector.js:98:20)
+    at /home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/injector/instance-loader.js:68:33
+    at Array.map (<anonymous>)
+    at InstanceLoader.createInstancesOfControllers (/home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/injector/instance-loader.js:67:36)
+    at /home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/injector/instance-loader.js:42:24
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 41)
+    at InstanceLoader.createInstances (/home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/injector/instance-loader.js:39:9)
+    at InstanceLoader.createInstancesOfDependencies (/home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/injector/instance-loader.js:22:13)
+    at /home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/nest-factory.js:113:17
+    at ExceptionsZone.asyncRun (/home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/errors/exceptions-zone.js:22:13)
+----- Native stack trace -----
+
+ 1: 0x9389d0  [node (vitest 1)]
+ 2: 0x9f2052  [node (vitest 1)]
+ 3: 0x1a5d08d  [node (vitest 1)]
+
+----- JavaScript stack trace -----
+
+1: handleInitializationError (/home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/nest-factory.js:123:21)
+2: initialize (/home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/nest-factory.js:118:18)
+3: processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: Channel closed
+ ❯ target.send node:internal/child_process:823:16
+ ❯ ProcessWorker.send ../../node_modules/.pnpm/tinypool@1.1.1/node_modules/tinypool/dist/index.js:140:41
+ ❯ MessagePort.<anonymous> ../../node_modules/.pnpm/tinypool@1.1.1/node_modules/tinypool/dist/index.js:149:62
+ ❯ [nodejs.internal.kHybridDispatch] node:internal/event_target:869:20
+ ❯ MessagePort.<anonymous> node:internal/per_context/messageport:23:28
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'ERR_IPC_CHANNEL_CLOSED' }
+
+
+
+ ELIFECYCLE  Command failed with exit code 1.
+EXIT=1 VERDICT=RED(exit=1 summary=0)

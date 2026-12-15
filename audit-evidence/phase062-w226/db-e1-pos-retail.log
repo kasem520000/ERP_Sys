@@ -1,0 +1,117 @@
+
+> @erp/api@0.1.0 test:db /home/z/ERP_Sys/apps/api
+> vitest run --config vitest.db.config.ts src/__db__/pos/gift-cards.db.spec.ts src/__db__/pos/gift-card-liability.db.spec.ts src/__db__/pos/e-receipts.db.spec.ts src/__db__/pos/pos-ext-api.db.spec.ts src/__db__/pos/hardware-profiles.db.spec.ts src/__db__/pos/scale-parse.db.spec.ts src/__db__/pos/offline-policy.db.spec.ts src/__db__/pos/loyalty-core.db.spec.ts src/__db__/pos/loyalty-sweep-tiers.db.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+
+creating directory /tmp/erp-api-testdb ... 
+ok
+
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-15 01:26:57.185 UTC [10997] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-15 01:26:57.185 UTC [10997] LOG:  listening on IPv6 address "::1", port 41687
+2026-12-15 01:26:57.185 UTC [10997] LOG:  listening on IPv4 address "127.0.0.1", port 41687
+
+2026-12-15 01:26:57.185 UTC [10997] LOG:  listening on Unix socket "/tmp/.s.PGSQL.41687"
+
+2026-12-15 01:26:57.187 UTC [11000] LOG:  database system was shut down at 2026-12-15 01:26:57 UTC
+
+2026-12-15 01:26:57.188 UTC [10997] LOG:  database system is ready to accept connections
+
+ ✓ src/__db__/pos/offline-policy.db.spec.ts (7 tests) 1013ms
+ ✓ src/__db__/pos/loyalty-sweep-tiers.db.spec.ts (6 tests) 274ms
+2026-12-15 01:27:08.838 UTC [11084] ERROR:  new row for relation "gift_cards" violates check constraint "ck_gift_cards_balance_floor"
+2026-12-15 01:27:08.838 UTC [11084] DETAIL:  Failing row contains (01a2774f-7fc5-7000-adc4-f6dde4b70f85, 88888888-8888-8888-8888-888888888888, 2026-12-15 01:27:08.484913+00, 2026-12-15 01:27:08.620471+00, 3, cccccccc-0000-4000-8000-0000000000c1, GC-W196-A, Season card, بطاقة الموسم, 100.0000, -1.0000, SAR, null, ACTIVE, 2026-12-15 01:27:08.484913+00, cccccccc-0000-4000-8000-0000000000c1, 01a2774f-7fb3-7000-b6c9-b6cedea43cfc, null, null).
+2026-12-15 01:27:08.838 UTC [11084] STATEMENT:  UPDATE gift_cards SET balance = '-1' WHERE id = $1
+
+2026-12-15 01:27:08.840 UTC [11084] ERROR:  new row for relation "gift_card_transactions" violates check constraint "ck_gift_card_transactions_balance_floor"
+2026-12-15 01:27:08.840 UTC [11084] DETAIL:  Failing row contains (01a2774f-733b-7000-a3bf-8d434ea190db, 88888888-8888-8888-8888-888888888888, 2026-12-15 01:27:05.271604+00, 2026-12-15 01:27:05.271604+00, 1, cccccccc-0000-4000-8000-0000000000c1, 01a2774f-7339-7000-bf8a-41db1b652c54, ISSUE, 100.0000, -1.0000, ADMIN, null, null, null, null, null, null).
+2026-12-15 01:27:08.840 UTC [11084] STATEMENT:  UPDATE gift_card_transactions SET balance_after = '-1' WHERE id = (
+	           SELECT id FROM gift_card_transactions WHERE tenant_id = $1 LIMIT 1
+	         )
+
+ ✓ src/__db__/pos/gift-cards.db.spec.ts (7 tests) 401ms
+ ✓ src/__db__/pos/gift-card-liability.db.spec.ts (4 tests) 248ms
+ ✓ src/__db__/pos/loyalty-core.db.spec.ts (8 tests) 139ms
+ ✓ src/__db__/pos/pos-ext-api.db.spec.ts (9 tests) 247ms
+ ✓ src/__db__/pos/e-receipts.db.spec.ts (6 tests) 339ms
+ ✓ src/__db__/pos/hardware-profiles.db.spec.ts (7 tests) 38ms
+ ✓ src/__db__/pos/scale-parse.db.spec.ts (6 tests) 26ms
+
+ Test Files  9 passed (9)
+      Tests  60 passed (60)
+   Start at  01:26:56
+   Duration  13.91s (transform 3.32s, setup 0ms, collect 5.37s, tests 2.73s, environment 0ms, prepare 59ms)
+
+2026-12-15 01:27:10.127 UTC [10997] LOG:  received fast shutdown request
+
+2026-12-15 01:27:10.127 UTC [10997] LOG:  aborting any active transactions
+2026-12-15 01:27:10.127 UTC [11089] FATAL:  terminating connection due to administrator command
+2026-12-15 01:27:10.127 UTC [11088] FATAL:  terminating connection due to administrator command
+2026-12-15 01:27:10.129 UTC [11078] FATAL:  terminating connection due to administrator command
+2026-12-15 01:27:10.130 UTC [11087] FATAL:  terminating connection due to administrator command
+2026-12-15 01:27:10.132 UTC [11086] FATAL:  terminating connection due to administrator command
+2026-12-15 01:27:10.132 UTC [11085] FATAL:  terminating connection due to administrator command
+2026-12-15 01:27:10.134 UTC [11083] FATAL:  terminating connection due to administrator command
+2026-12-15 01:27:10.136 UTC [11080] FATAL:  terminating connection due to administrator command
+2026-12-15 01:27:10.139 UTC [11079] FATAL:  terminating connection due to administrator command
+
+2026-12-15 01:27:10.143 UTC [11084] FATAL:  terminating connection due to administrator command
+
+2026-12-15 01:27:10.153 UTC [10997] LOG:  background worker "logical replication launcher" (PID 11003) exited with exit code 1
+
+2026-12-15 01:27:10.157 UTC [10998] LOG:  shutting down
+2026-12-15 01:27:10.157 UTC [10998] LOG:  checkpoint starting: shutdown immediate
+
+(node:11056) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:11056) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-12-15 01:27:10.192 UTC [10998] LOG:  checkpoint complete: wrote 4330 buffers (26.4%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.023 s, sync=0.013 s, total=0.036 s; sync files=3899, longest=0.001 s, average=0.001 s; distance=39710 kB, estimate=39710 kB; lsn=0/3BA61D0, redo lsn=0/3BA61D0
+
+2026-12-15 01:27:10.202 UTC [10997] LOG:  database system is shut down
+
+EXIT=0 VERDICT=GREEN(exit=0 summary=0)

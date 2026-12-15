@@ -1,0 +1,120 @@
+
+> @erp/api@0.1.0 test:db /home/z/ERP_Sys/apps/api
+> vitest run --config vitest.db.config.ts src/__db__/notifications/fcm-channel.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... ok
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-15 00:08:59.208 UTC [4475] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-15 00:08:59.209 UTC [4475] LOG:  listening on IPv6 address "::1", port 41089
+2026-12-15 00:08:59.209 UTC [4475] LOG:  listening on IPv4 address "127.0.0.1", port 41089
+
+2026-12-15 00:08:59.209 UTC [4475] LOG:  listening on Unix socket "/tmp/.s.PGSQL.41089"
+
+2026-12-15 00:08:59.210 UTC [4478] LOG:  database system was shut down at 2026-12-15 00:08:59 UTC
+
+2026-12-15 00:08:59.211 UTC [4475] LOG:  database system is ready to accept connections
+
+{"level":30,"time":1797293359350,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+[Nest] 4534  - 12/15/2026, 12:09:19 AM   ERROR [ExceptionHandler] UndefinedDependencyException [Error]: Nest can't resolve dependencies of the RecordPlaneController (?, FilesService). Please make sure that the argument at index [0] is available in the current module.
+
+Potential solutions:
+- The dependency at index [0] appears to be undefined at runtime
+- This commonly occurs when using 'import type' instead of 'import' for injectable classes
+- Check your imports and change:
+  ❌ import type { SomeService } from './some.service';
+  ✅ import { SomeService } from './some.service';
+- Ensure the imported class is decorated with @Injectable() or is a valid provider
+- If using dynamic imports, ensure the class is available at runtime, not just for type checking
+
+For more common dependency resolution issues, see: https://docs.nestjs.com/faq/common-errors
+    at Injector.resolveSingleParam (/home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/injector/injector.js:250:19)
+    at resolveParam (/home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/injector/injector.js:166:49)
+    at Array.map (<anonymous>)
+    at Injector.resolveConstructorParams (/home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/injector/injector.js:195:58)
+    at Injector.loadInstance (/home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/injector/injector.js:76:24)
+    at Injector.loadController (/home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/injector/injector.js:98:20)
+    at /home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/injector/instance-loader.js:68:33
+    at Array.map (<anonymous>)
+    at InstanceLoader.createInstancesOfControllers (/home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/injector/instance-loader.js:67:36)
+    at /home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/injector/instance-loader.js:42:24
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 41)
+    at InstanceLoader.createInstances (/home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/injector/instance-loader.js:39:9)
+    at InstanceLoader.createInstancesOfDependencies (/home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/injector/instance-loader.js:22:13)
+    at /home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/nest-factory.js:113:17
+    at ExceptionsZone.asyncRun (/home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/errors/exceptions-zone.js:22:13)
+----- Native stack trace -----
+
+ 1: 0x9389d0  [node (vitest 1)]
+ 2: 0x9f2052  [node (vitest 1)]
+ 3: 0x1a5d08d  [node (vitest 1)]
+
+----- JavaScript stack trace -----
+
+1: handleInitializationError (/home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/nest-factory.js:123:21)
+2: initialize (/home/z/ERP_Sys/node_modules/.pnpm/@nestjs+core@11.2.8_@nestjs+common@11.2.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+platform_ngzvjqiw4jbeteahwr3ljvnnym/node_modules/@nestjs/core/nest-factory.js:118:18)
+3: processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: Channel closed
+ ❯ target.send node:internal/child_process:823:16
+ ❯ ProcessWorker.send ../../node_modules/.pnpm/tinypool@1.1.1/node_modules/tinypool/dist/index.js:140:41
+ ❯ MessagePort.<anonymous> ../../node_modules/.pnpm/tinypool@1.1.1/node_modules/tinypool/dist/index.js:149:62
+ ❯ [nodejs.internal.kHybridDispatch] node:internal/event_target:869:20
+ ❯ MessagePort.<anonymous> node:internal/per_context/messageport:23:28
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'ERR_IPC_CHANNEL_CLOSED' }
+
+
+
+ ELIFECYCLE  Command failed with exit code 1.
+EXIT=1 VERDICT=RED(exit=1 summary=0)

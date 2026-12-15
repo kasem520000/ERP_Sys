@@ -7,6 +7,7 @@ import { sql } from "drizzle-orm";
 
 import { appClient, ensureTestDb, seedTenants, superuserClient, TENANT_A, TENANT_B } from "../test-db";
 import { AppModule } from "../../app.module";
+import { WsAdapter } from "@nestjs/platform-ws";
 import { closeDb } from "../../infra/db/client";
 import { withTenant } from "../../infra/db/tenant-context";
 import { getBoss, startBoss, stopBoss } from "../../infra/jobs/boss";
@@ -66,7 +67,11 @@ function uniqueKey(prefix: string): string {
 
 beforeAll(async () => {
   ensureTestDb();
+  // PHASE-062 (W-220 — dated 2026-12-15, the W-226 harness catch): the realtime
+  // gateway made the WS adapter mandatory at app.init() — the specs mount the
+  // SAME adapter main.ts mounts (never the socket.io default).
   app = await NestFactory.create(AppModule, { logger: false });
+  app.useWebSocketAdapter(new WsAdapter(app));
   await app.init();
 
   // The REAL boss catalog (the queue of record's own tables).

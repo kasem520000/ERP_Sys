@@ -22,6 +22,7 @@ import { PartnerSubledgerService } from "../../modules/partners/application/subl
 import type { JournalSpec } from "../../modules/accounting/domain/posting-engine/journal-spec";
 import { setupReportingFixture, newRunService, fullContext, TENANT_R } from "../reporting/fixtures";
 import { AppModule } from "../../app.module";
+import { WsAdapter } from "@nestjs/platform-ws";
 
 /**
  * PHASE-014 T6 db evidence (PHASE-014 §6 "Limit-behavior tests — the
@@ -188,7 +189,11 @@ beforeAll(async () => {
   await withTenant(TENANT_UL, () => subscriptions.completeCheckout({ sessionRef: session.ref }));
 
   const { NestFactory } = await import("@nestjs/core");
+  // PHASE-062 (W-220 — dated 2026-12-15, the W-226 harness catch): the realtime
+  // gateway made the WS adapter mandatory at app.init() — the specs mount the
+  // SAME adapter main.ts mounts (never the socket.io default).
   const server = await NestFactory.create(AppModule, { logger: ["error", "warn"] });
+  server.useWebSocketAdapter(new WsAdapter(server));
   await server.listen(0);
   const httpServer = server.getHttpServer() as import("node:http").Server;
   const port = (httpServer.address() as import("node:net").AddressInfo).port;

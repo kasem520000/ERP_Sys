@@ -1,0 +1,170 @@
+
+> @erp/api@0.1.0 test:db /home/z/ERP_Sys/apps/api
+> vitest run --config vitest.db.config.ts src/__db__/crm/tasks.spec.ts src/__db__/crm/time.spec.ts src/__db__/demo-data.db.spec.ts src/__db__/distribution/core.spec.ts src/__db__/distribution/settlements.spec.ts src/__db__/distribution/tiers-foc.spec.ts src/__db__/entitlements.db.spec.ts src/__db__/files.db.spec.ts src/__db__/fixed-assets/fixed-assets-rules.spec.ts src/__db__/fixed-assets/spoof.spec.ts src/__db__/hr/attendance-import.spec.ts src/__db__/hr/attendance.spec.ts src/__db__/hr/bridge.spec.ts src/__db__/hr/feed.spec.ts src/__db__/hr/holiday.spec.ts src/__db__/hr/hr-writer-races.spec.ts src/__db__/hr/inv031.spec.ts src/__db__/hr/leave-posting.spec.ts src/__db__/hr/leave.spec.ts src/__db__/hr/oa06-budgets.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... 
+ok
+
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-15 01:15:31.535 UTC [3848] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-15 01:15:31.535 UTC [3848] LOG:  listening on IPv6 address "::1", port 41897
+2026-12-15 01:15:31.535 UTC [3848] LOG:  listening on IPv4 address "127.0.0.1", port 41897
+
+2026-12-15 01:15:31.535 UTC [3848] LOG:  listening on Unix socket "/tmp/.s.PGSQL.41897"
+
+2026-12-15 01:15:31.536 UTC [3851] LOG:  database system was shut down at 2026-12-15 01:15:31 UTC
+
+2026-12-15 01:15:31.538 UTC [3848] LOG:  database system is ready to accept connections
+
+2026-12-15 01:15:39.887 UTC [3936] ERROR:  duplicate key value violates unique constraint "uq_employees_tenant_user"
+2026-12-15 01:15:39.887 UTC [3936] STATEMENT:  
+	    UPDATE employees SET user_id = $1::uuid, updated_at = now(), version = version + 1
+	    WHERE id = $2::uuid AND user_id IS NULL
+	    RETURNING id
+	  
+
+ ✓ src/__db__/hr/hr-writer-races.spec.ts (20 tests) 1556ms
+ ✓ src/__db__/distribution/tiers-foc.spec.ts (18 tests) 735ms
+ ✓ src/__db__/hr/inv031.spec.ts (7 tests) 2847ms
+   ✓ PHASE-045 T-17 — the INV-031 invariant suite + the BR-082…083 guards + the feed-totals tie > (P2) the balance-cap property matrix — 12 generated configurations through the real engine, INV-031 after every step  2474ms
+ ✓ src/__db__/hr/attendance.spec.ts (5 tests) 202ms
+{"level":30,"time":1797297345397,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1797297347405,"service":"erp-api","module":"notifications","template":"task_reminder","msg":"email delivered"}
+{"level":30,"time":1797297349403,"service":"erp-api","module":"notifications","template":"task_reminder","msg":"email delivered"}
+{"level":30,"time":1797297351402,"service":"erp-api","module":"notifications","template":"task_reminder","msg":"email delivered"}
+{"level":30,"time":1797297351492,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ✓ src/__db__/crm/tasks.spec.ts (10 tests) 6135ms
+   ✓ reminder sweep (§3 — the crm.task-reminders-sweep handler) > due remindAt → owner notification (crm) + email + notifiedAt stamp + system audit  1937ms
+   ✓ reminder sweep (§3 — the crm.task-reminders-sweep handler) > CLOSED tasks never sweep; a postponed remindAt re-arms under a fresh dedupe key  4032ms
+(node:3907) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/__db__/distribution/settlements.spec.ts (4 tests) 628ms
+   ✓ PHASE-017 T10 settlements: expected-cash math and the perfect count > seeds the §6 rep day and settles it exactly: components, expected_cash, no variance journal, POSTED with an STL- number  304ms
+ ✓ src/__db__/crm/time.spec.ts (7 tests) 196ms
+ ✓ src/__db__/fixed-assets/fixed-assets-rules.spec.ts (13 tests) 341ms
+ ✓ src/__db__/hr/leave.spec.ts (5 tests) 273ms
+ ✓ src/__db__/distribution/core.spec.ts (6 tests) 199ms
+ ✓ src/__db__/hr/attendance-import.spec.ts (5 tests) 89ms
+ ✓ src/__db__/hr/leave-posting.spec.ts (3 tests) 183ms
+ ✓ src/__db__/hr/feed.spec.ts (4 tests) 148ms
+ ✓ src/__db__/hr/holiday.spec.ts (3 tests) 65ms
+{"level":30,"time":1797297354477,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a27745-36a5-7000-bb90-442f2efbbd68","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1797297354671,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a27745-3773-7000-b36a-fe635affc28f","country":"AE","msg":"tenant registered via public flow"}
+ ✓ src/__db__/entitlements.db.spec.ts (11 tests) 497ms
+2026-12-15 01:15:54.840 UTC [4054] ERROR:  duplicate key value violates unique constraint "uq_employees_tenant_user"
+2026-12-15 01:15:54.840 UTC [4054] DETAIL:  Key (tenant_id, user_id)=(7a7a7a7a-7a7a-7a7a-7a7a-7a7a7a7a7a7a, 01a27745-3826-7000-a079-9d306aeff61f) already exists.
+2026-12-15 01:15:54.840 UTC [4054] STATEMENT:  UPDATE employees SET user_id = $1, updated_at = now(), version = version + 1
+	          WHERE id = $2 AND tenant_id = $3
+
+ ✓ src/__db__/hr/bridge.spec.ts (3 tests) 61ms
+ ✓ src/__db__/hr/oa06-budgets.spec.ts (6 tests) 342ms
+{"level":30,"time":1797297365814,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1797297365939,"service":"erp-api","module":"notifications","channel":"fcm","disabled":true,"msg":"fcm channel DISABLED (FCM_CREDENTIALS unset) — pushes are logged + dropped as ok:false"}
+{"level":30,"time":1797297365941,"service":"erp-api","module":"notifications","template":"task_reminder","msg":"email delivered"}
+{"level":30,"time":1797297366501,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a27745-659d-7000-9d92-cc908572e8d5","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1797297367529,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a27745-698b-7000-be5f-29a12dc5ac04","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1797297367941,"service":"erp-api","module":"notifications","template":"registration_welcome","msg":"email delivered"}
+{"level":30,"time":1797297368599,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a27745-6dc1-7000-be99-19fcc804f658","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1797297369551,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a27745-718d-7000-9ad2-f19e4ba176e0","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1797297369966,"service":"erp-api","module":"notifications","template":"registration_welcome","msg":"email delivered"}
+{"level":30,"time":1797297370777,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a27745-764d-7000-a5c3-33aafbd8e5c7","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1797297371719,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a27745-79f6-7000-821e-95bc4096b431","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1797297371962,"service":"erp-api","module":"notifications","template":"registration_welcome","msg":"email delivered"}
+{"level":30,"time":1797297372793,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a27745-7e34-7000-97da-036513be8e4b","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1797297373773,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a27745-820f-7000-b878-83942866dc72","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1797297373962,"service":"erp-api","module":"notifications","template":"registration_welcome","msg":"email delivered"}
+{"level":30,"time":1797297374734,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a27745-85d0-7000-857c-e382182e22a4","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1797297375642,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a27745-8951-7000-8f03-3f275eb7422a","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1797297375960,"service":"erp-api","module":"notifications","template":"registration_welcome","msg":"email delivered"}
+{"level":30,"time":1797297376610,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a27745-8d1a-7000-ab67-a467743eff93","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1797297377512,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a27745-90ab-7000-8bb0-4d714f1871fa","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1797297377960,"service":"erp-api","module":"notifications","template":"registration_welcome","msg":"email delivered"}
+{"level":30,"time":1797297378490,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a27745-947b-7000-bee6-8fa6926581ff","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1797297379431,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a27745-9827-7000-8b18-896b18fa7d06","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1797297379960,"service":"erp-api","module":"notifications","template":"registration_welcome","msg":"email delivered"}
+{"level":30,"time":1797297380176,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ✓ src/__db__/demo-data.db.spec.ts (15 tests) 14626ms
+   ✓ acceptance 7 — the 13-template one-click coverage > industry.professional_services: seeds, posts through the engine, re-run is a no-op  1016ms
+   ✓ acceptance 7 — the 13-template one-click coverage > industry.retail: seeds, posts through the engine, re-run is a no-op  1064ms
+   ✓ acceptance 7 — the 13-template one-click coverage > industry.restaurant: seeds, posts through the engine, re-run is a no-op  973ms
+   ✓ acceptance 7 — the 13-template one-click coverage > industry.grocery: seeds, posts through the engine, re-run is a no-op  1211ms
+   ✓ acceptance 7 — the 13-template one-click coverage > industry.wholesale: seeds, posts through the engine, re-run is a no-op  945ms
+   ✓ acceptance 7 — the 13-template one-click coverage > industry.electronics: seeds, posts through the engine, re-run is a no-op  1087ms
+   ✓ acceptance 7 — the 13-template one-click coverage > industry.rental_logistics: seeds, posts through the engine, re-run is a no-op  967ms
+   ✓ acceptance 7 — the 13-template one-click coverage > industry.healthcare: seeds, posts through the engine, re-run is a no-op  968ms
+   ✓ acceptance 7 — the 13-template one-click coverage > industry.education: seeds, posts through the engine, re-run is a no-op  895ms
+   ✓ acceptance 7 — the 13-template one-click coverage > industry.agriculture: seeds, posts through the engine, re-run is a no-op  970ms
+   ✓ acceptance 7 — the 13-template one-click coverage > industry.automotive: seeds, posts through the engine, re-run is a no-op  924ms
+   ✓ acceptance 7 — the 13-template one-click coverage > industry.distribution: seeds, posts through the engine, re-run is a no-op  961ms
+   ✓ acceptance 7 — the 13-template one-click coverage > industry.food_manufacturing: seeds, posts through the engine, re-run is a no-op  958ms
+   ✓ acceptance 7 — the 13-template one-click coverage > a tenant carrying posted real documents (no demo markers) refuses the seed  946ms
+ ✓ src/__db__/fixed-assets/spoof.spec.ts (7 tests) 73ms
+ ✓ src/__db__/files.db.spec.ts (4 tests) 77ms
+
+ Test Files  20 passed (20)
+      Tests  156 passed (156)
+   Start at  01:15:30
+   Duration  50.09s (transform 8.60s, setup 0ms, collect 14.82s, tests 29.27s, environment 0ms, prepare 60ms)
+
+2026-12-15 01:16:20.426 UTC [3848] LOG:  received fast shutdown request
+2026-12-15 01:16:20.426 UTC [3848] LOG:  aborting any active transactions
+2026-12-15 01:16:20.426 UTC [4115] FATAL:  terminating connection due to administrator command
+2026-12-15 01:16:20.427 UTC [3848] LOG:  background worker "logical replication launcher" (PID 3854) exited with exit code 1
+
+2026-12-15 01:16:20.430 UTC [3849] LOG:  shutting down
+2026-12-15 01:16:20.430 UTC [3849] LOG:  checkpoint starting: shutdown immediate
+
+(node:3907) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(node:3907) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-12-15 01:16:20.494 UTC [3849] LOG:  checkpoint complete: wrote 6683 buffers (40.8%); 0 WAL file(s) added, 0 removed, 4 recycled; write=0.050 s, sync=0.014 s, total=0.065 s; sync files=4498, longest=0.001 s, average=0.001 s; distance=71613 kB, estimate=71613 kB; lsn=0/5ACDDC0, redo lsn=0/5ACDDC0
+
+2026-12-15 01:16:20.508 UTC [3848] LOG:  database system is shut down
+
+EXIT=0 VERDICT=GREEN(exit=0 summary=0)

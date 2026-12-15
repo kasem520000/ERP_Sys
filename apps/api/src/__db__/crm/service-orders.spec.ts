@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { WsAdapter } from "@nestjs/platform-ws";
 
 import { generateUuidV7 } from "@erp/domain-core";
 
@@ -528,7 +529,11 @@ beforeAll(async () => {
   // The real pipeline: full AppModule + HTTP listener on a free port.
   const { NestFactory } = await import("@nestjs/core");
   const { AppModule } = await import("../../app.module");
+  // PHASE-062 (W-220 — dated 2026-12-15, the W-226 harness catch): the realtime
+  // gateway made the WS adapter mandatory at app.init() — the specs mount the
+  // SAME adapter main.ts mounts (never the socket.io default).
   const server = await NestFactory.create(AppModule, { logger: ["error", "warn"] });
+  server.useWebSocketAdapter(new WsAdapter(server));
   await server.listen(0);
   const httpServer = server.getHttpServer() as Server;
   const port = (httpServer.address() as import("node:net").AddressInfo).port;

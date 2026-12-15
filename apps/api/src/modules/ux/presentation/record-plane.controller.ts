@@ -31,7 +31,20 @@ import { RecordPlaneService } from "../application/record-plane-service";
 @Controller("api/v1/ux/records")
 export class RecordPlaneController {
   constructor(
-    private readonly records: RecordPlaneService,
+    // PHASE-062 (W-226 — dated 2026-12-15, the DI-regression catch): the
+    // EXPLICIT token. This was the app graph's ONLY constructor param that
+    // relied on emitDecoratorMetadata's design:paramtypes — tsc compiles the
+    // artifact with the metadata (main.ts/AppModule boot fine), but the DB
+    // suite's transform (vitest 3.2.7 → vite 7.3.7's esbuild) emits none:
+    // `NestFactory.create(AppModule)` died at `RecordPlaneController (?,
+    // FilesService)` in every DB spec that boots the real module (15 parts
+    // of the W-226 sweep, worker → ERR_IPC_CHANNEL_CLOSED, zero summary
+    // lines). Restoring the metadata at the harness level is not possible:
+    // vitest's own config layer rebuilds the esbuild options and discards
+    // `tsconfigRaw` (verified in cli-api's dist source) — so the house law
+    // everywhere else in the app applies here too: every DI site carries its
+    // explicit @Inject token (the adjacent FilesService param's own shape).
+    @Inject(RecordPlaneService) private readonly records: RecordPlaneService,
     @Inject(FilesService) private readonly files: FilesService,
   ) {}
 
