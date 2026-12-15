@@ -147,6 +147,30 @@ the INV-022 principle extends to them unchanged — no configuration, template, 
 can disable or alter any invariant on this list. The golden postings that exercise them are
 G-21…G-42 ([JOURNAL_RULES.md](JOURNAL_RULES.md) §7).
 
+## Islamic-finance structure integrity (PHASE-063 — the G-79 cross-reference)
+
+> **[Dated 2026-12-15 (PHASE-063 W-238 — T-08): the G-79 cross-reference — a
+> golden cross-reference, NEVER a new invariant id (INV-045 stays PHASE-064's —
+> never written here, لا كتابة خارجها).]** **G-79 — the murabaha non-interest
+> consistency** (the canon row + note 31 live in
+> [JOURNAL_RULES.md](JOURNAL_RULES.md) §7): every murabaha/tawarruq posting set
+> is interest-free BY CONSTRUCTION — cost + fixed markup posts to the designated
+> markup-receivable and Islamic-finance-profit accounts (the product-bound trio:
+> the cost account · the markup-receivable · the Islamic-finance-profit —
+> pairwise distinct, the 0230 CHECK floor), ZERO postings to any
+> interest-bearing purpose (no interest-bearing structure exists in the pack —
+> the phase doc's own design law; INV-001…INV-044 all ride the set unchanged
+> through the standing engine), and the deferred installment markup is
+> recognized ONCE as fixed profit and NEVER re-valued with time (the settle act
+> is a register flip — the GL is frozen from the post to the full settlement).
+> The SoD law (creator ≠ poster — the phase doc's own law) rides the posting
+> act: the service refuses the contract's OWN AUTHOR typed with zero residue.
+> The platform ships accounting structures, NOT religious rulings — the
+> Sharia-board disclaimer on every surface is W-239's letter. Proven by
+> `__db__/localization/islamic-finance-g79.db.spec.ts` (the G-79 golden suite)
+> + `__db__/localization/islamic-finance.db.spec.ts` (the lifecycle
+> acceptance), both over the REAL standing PostingService.
+
 ## Maintenance protocol
 
 1. Adding an invariant: propose in a decision record (accounting/), add test-first, then

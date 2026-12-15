@@ -936,16 +936,30 @@ function runSelfTest(): boolean {
   // G-79, reserved for PHASE-063 (the next still-reserved golden); the
   // mismatched claimant stays 057 — the W-15 precedent's THIRTEENTH
   // move, repaired in the same increment and re-verified against the
-  // tool.)
+  // tool.) PHASE-063's 2026-12-15 delivery (W-238 — G-79 the murabaha
+  // non-interest consistency, the ID_LEDGER flip ATOMIC with the T-08
+  // writer) flipped G-79 to implemented, so the still-G-79-leaning
+  // fixture went QUIET under checkCrossRefs's implemented-skip (the
+  // same honest-catch class as W-184/W-216's full self-test runs: the
+  // probe asserted ONE finding where the skip produced ZERO) — and NO
+  // still-reserved GOLDEN remains anywhere in the ladder (064 holds
+  // INV-045 alone; 065…068 claim none), so the probe moves for its
+  // FOURTEENTH time to the ledger's ONE remaining still-reserved id of
+  // ANY family — INV-045, reserved for PHASE-064 (the cross-ref
+  // owner-mismatch semantic is family-agnostic: a reference naming a
+  // different owner than the reservation's is the finding, whatever the
+  // family); the mismatched claimant stays 057 — the W-15 precedent's
+  // own letter, repaired at W-238 in the same increment and
+  // re-verified against the tool.
   const ownerMismatch = checkCrossRefs(
-    [{ inPhase: "PHASE-057", refs: ["G-79"], ownedBy: "PHASE-057" }],
+    [{ inPhase: "PHASE-057", refs: ["INV-045"], ownedBy: "PHASE-057" }],
     RESERVED_BY,
   );
   check(
     "(7) existing id referenced under a different owner — the cross-ref owner mismatch is flagged",
     ownerMismatch.length === 1 &&
       ownerMismatch[0]!.kind === "cross-ref-owner-mismatch" &&
-      ownerMismatch[0]!.detail.includes("owned by PHASE-063"),
+      ownerMismatch[0]!.detail.includes("owned by PHASE-064"),
   );
 
   // (8) A claim of an IMPLEMENTED id under a different meaning — the
