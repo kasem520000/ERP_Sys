@@ -1,0 +1,170 @@
+PHASE-063 W-231 (T-01 — THE UMM AL-QURA SERVICE, step 2 — THE GATES
+WINDOW + the evidence envelope) — the wave's gates at the final head
+d586ff93 (2026-12-15, timestamps 05:44–05:48 UTC; the wave's two
+steps: step 1 d586ff93 the service + the data + the suite · this
+window's closure commit). The service-wave shape (the 062 W-224
+precedent's own family): the touched family (the api unit battery)
++ the standing fast CLIs + typecheck/lint for the touched workspace
+(the api — the wave touched NOTHING outside apps/api/src/modules/
+localization) — heap-2560 via NODE_OPTIONS, one gate at a time, every
+verdict PARSED from the vitest/CLI summary lines (the W-170 law,
+never the exit codes alone). NO DB run this window by design (the
+wave is a PURE SERVICE on shipped data — zero migrations, zero
+registers, zero stores; the chain stays 231, the DB substrate frozen
+at the W-230 foundation; the standing DB isolates ride W-244's full
+sweep per the gates law).
+
+[1] THE WAVE'S OWN FAMILY (the api unit battery, re-run at the final
+    head): Test Files 134 passed (134) · Tests 1,661 passed (1,661) —
+    1,643 + the wave's +18 (the umm-alqura.spec.ts round-trip suite).
+    The new spec standalone: 18/18 GREEN (Test Files 1 passed · Tests
+    18 passed · Duration ~1.9s): (1) the provenance proof — the
+    shipped table EQUALS the documented construction's output for
+    every one of the 1,932 months (1340–1500 AH) + the end-sentinel
+    contiguity proof (1 Muharram 1501 = 2077-11-17) + the structural
+    invariants (29/30-day months · 354/355-day years · the arithmetic
+    leap rule cross-proved against the elapsed-days formula for every
+    shipped year) · (2) THE FULL-RANGE ROUND-TRIP both reading orders
+    — EVERY one of the 57,053 covered days: Hijri→Gregorian→Hijri
+    identity AND Gregorian→Hijri→Gregorian identity (the acceptance
+    criterion #2 read literally: every date in the shipped tabular
+    range converts identically) · (3) the known anchors — the
+    published epoch constants cross-proof (1 Muharram 1 AH = 19 July
+    622 CE proleptic Gregorian = 16 July 622 CE Julian = JDN 1948440,
+    daysFromCivil(622,7,19) = ISLAMIC_EPOCH_DN = −492,148) + the two
+    cross-verified public anchors both directions (1 Muharram 1400 AH
+    = 1979-11-21 · 1 Ramadan 1442 AH = 2021-04-13) + the shipped
+    table's boundary regression pins (1340-01-01 = 1921-09-04 ·
+    1500-12-29 = 2077-11-16) · (4) the full-range edge-marker sweep —
+    every month's 1st + last day carries the REQUIRES_VERIFICATION
+    marker with the official source linked, mid-month days never ·
+    (5) the edge refusals — below/above the shipped range, both
+    directions, the typed UMM_ALQURA_OUTSIDE_SHIPPED_TABLE error
+    carrying the shipped range + the official-source pointer (code,
+    message, details), NEVER an extrapolated conversion · (6) the
+    input validation floor (2021-02-30 · month 13 · day beyond the
+    table's month length · non-integers) · (7) the canonical AR/EN
+    month names + hijriMonthBounds (the W-232 period-filter handoff)
+    + ummAlQuraCalendarInfo (the in-product API metadata surface).
+
+[2] docs:validate: 35/35 GREEN (python3 scripts/validate_docs.py —
+    the wave touched no docs; the localization docs canon rides
+    W-242 per the wave ledger).
+
+[3] check:id-ledger: 0 errors, 0 warnings — implemented G 78 · INV
+    44 · BR 108 | reservations 8 phases, 2 ids (the live pair: G-79
+    063's own, the canon row lands ATOMIC with the T-08 writer at
+    W-238 · INV-045 064's, never written here, لا كتابة خارجها) |
+    68 phase docs scanned (95 claim ids, 2,517 reference ids).
+
+[4] check:permissions-drift: OK — matrix 472 keys, seed 472 keys —
+    472 = 472 zero-drift (the 0231 authority standing; the wave adds
+    NO permission key — the service is a pure domain module, no
+    route, no controller, no store).
+
+[5] check:i18n-parity: ar=10,818 keys, en=10,818 keys — 10,818 =
+    10,818, no empty values (unchanged — the Hijri rendering keys
+    are the W-232 web wave's own; the service's canonical AR/EN
+    month names ship as domain data, never as web i18n keys).
+
+[6] check:mobile-i18n: ar=371 keys, en=371 keys — 371 = 371, no
+    empty values (mobile 371 UNCHANGED — the plan's own disclosure:
+    the canon assigns the calendar tasks to web).
+
+[7] typecheck: GREEN (the api workspace — the wave's only touched
+    workspace; tsc --noEmit -p tsconfig.json, exit 0, heap-2560 via
+    NODE_OPTIONS) · lint: GREEN (eslint ., exit 0 — the localization
+    module explicitly re-linted standalone: 5 files, 0 errors,
+    0 warnings).
+
+[8] The sandbox preview at localhost:3000 stayed resident throughout
+    (HTTP 200 verified at the window's open AND close; ~2.6G RAM
+    available; no exit-137 hit anywhere in the window — the
+    stop-the-preview law had no trigger, nothing stopped or
+    restarted). Disk 3.0G free.
+
+THE HONEST DISCLOSURES:
+
+- THE PROVENANCE (the wave's central honesty — read with the data
+  file's own header, machine-checked by arm (1) of the suite): the
+  shipped table is the output of the committed documented ARITHMETIC
+  (TABULAR) ISLAMIC CALENDAR construction (Dershowitz & Reingold,
+  the "Kuwaiti algorithm" family) — NOT a copy of the official KACST
+  Umm al-Qura publication, and labeled exactly what it is: the
+  TABULAR APPROXIMATION D-03 itself binds this wave to ("the tabular
+  approximation diverges from the official moon-sighting
+  announcements near month boundaries"). No external dataset was
+  fetched or recalled-and-typed (that would be fabrication); every
+  one of the 161 year-rows is generated by the pure integer
+  arithmetic in umm-alqura-construction.ts and the suite re-derives
+  the whole table and asserts equality — the provenance is
+  machine-checked, never narrative. Cross-verified against publicly
+  announced Umm al-Qura dates at the two pinned anchors (both agree);
+  the known divergence class (±1 day near other months' boundaries)
+  is exactly what EVERY month-boundary day's REQUIRES_VERIFICATION
+  marker carries, with the official source (ummulqura.org.sa,
+  BASELINE_DOMAIN_REQUIRES_VERIFICATION per the official-sources
+  register discipline) linked in-product through the marker payload,
+  every range refusal, and the ummAlQuraCalendarInfo() API-metadata
+  surface. The verification lift (an owner-verified KACST-sourced
+  table replacing the approximation) is a deliberate future change
+  with the table version bump (v1 now) — never a silent edit.
+
+- THE ONE AUTHORING CATCH, repaired + re-proven in the same
+  increment (the suite's structural arm caught it — the FIRST
+  standalone run RED, 2 failed / 16 passed): (a) the construction's
+  leap rule was authored as floorDiv(11·y+14, 30) < 11 (the
+  QUOTIENT) instead of the published REMAINDER form (11·y+14) % 30 <
+  11 — the shipped month-START table was UNAFFECTED (month starts
+  never read month 12's own length; all anchors, the full
+  provenance arm, and the generated table stood), but the
+  year-length walk exposed the inconsistency at AH 1341 (a 355-day
+  year against a not-leap verdict); fixed to the remainder form, the
+  structural arm re-proven across all 161 years GREEN. (b) the two
+  full-range sweep tests' month-12 successor was authored against
+  the global end sentinel instead of the next YEAR's row — the
+  service itself was right (the error was the suite's own length
+  derivation); fixed to the next-row close with the sentinel only
+  for the final year. The final verdict: 18/18 GREEN standalone AND
+  in the full battery.
+
+- NO ROUTE, NO KEY, NO FLAG, NO TABLE THIS WAVE (the mandate's own
+  letter): the master plan's W-231 entry wires no route — the
+  in-product official-source link surfaces through the marker
+  payload + the API metadata surface (the conversion results and the
+  typed refusals are the payload the product renders), and the
+  rendering surfaces ride W-232 (the plan's own split: T-01 api ·
+  T-02 web). ROUTE_PERMISSIONS stays 1,742 keys-seed-first (no
+  route-permissions.ts touch at all — the wave adds zero routes and
+  zero permission keys, the drift 472 = 472 standing). The five
+  localization feature flags landed at W-230 and are untouched. ZERO
+  migrations/tables/registers/stores — the chain stays 231, the
+  catalog 489, the DB substrate frozen at the W-230 foundation.
+
+- THE BATTERY COUNT (the plan's §0b honest-inventory line): the api
+  unit family 1,643 → 1,661 (+18, the round-trip suite); the
+  platform-wide battery total re-bases 3,394 → 3,412 at the wave's
+  own family run — the full 8-workspace battery re-run rides W-244
+  per the gates law (this window re-ran the touched family + the
+  standing fast CLIs + the touched workspace's typecheck/lint only).
+
+- NO DB suite this window (the pure-service wave's own consequence:
+  nothing in the DB plane was touched; the standing DB isolates +
+  the 063 chunks ride W-244's full sweep — the W-224 no-DB-window
+  precedent class).
+
+W-231 CLOSED at this head — T-01 delivered as a pure service in one
+step + this gates window: step 1 `d586ff93` (the shipped tabular
+data 1340–1500 AH + the documented construction + the conversion
+service both directions + the REQUIRES_VERIFICATION month-boundary
+markers + the official-source link in-product + the round-trip
+suite over the FULL 57,053-day shipped range) · step 2 this window
+(the gates + the evidence envelope). THE DELIVERED CONSTANTS: the
+chain 231 UNCHANGED · the drift 472 = 472 UNCHANGED ·
+ROUTE_PERMISSIONS 1,742 UNCHANGED (keys-seed-first) · PUBLIC_ROUTES
+33 · SESSION_ROUTES 73 UNCHANGED · i18n 10,818 + mobile 371
+UNCHANGED · the api battery 1,643 → 1,661. Next per the wave ledger:
+W-232 (T-02 — the dual-calendar rendering: the calendar preference
+consumed + the dual render + the Hijri-aware period filters over
+this service's hijriMonthBounds + the closing-checklist Hijri labels
++ AR/EN parity). NOT production approval — تسليم لا قبول.
