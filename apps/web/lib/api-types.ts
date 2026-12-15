@@ -101,6 +101,26 @@ export interface CurrentSession {
   permissions: string[];
 }
 
+/**
+ * PHASE-063 (W-232 — T-02, D-02): GET/PUT /ux/preferences → data — the
+ * hand-written mirror of the API's UiPreferencesView (apps/api
+ * ux/application/ui-preferences-service.ts; the store row over
+ * user_ui_preferences). The `calendar` member is the W-230-delivered
+ * column this wave's rendering consumes ('gregorian' | 'hijri' |
+ * 'dual', DEFAULT 'dual' — the honest fallback the
+ * calendarPreferenceOf parser applies to anything else).
+ */
+export interface UiPreferencesView {
+  theme: "light" | "dark" | "system";
+  numerals: "western" | "arabic-indic";
+  density: "comfortable" | "compact";
+  calendar: "gregorian" | "hijri" | "dual";
+  defaultLanding: string | null;
+  sidebarOrder: string[];
+  tourStates: Record<string, unknown>;
+}
+
+
 /** POST /identity/sessions/switch-tenant → data (token stripped by the BFF). */
 export interface SwitchTenantResult {
   token: string;

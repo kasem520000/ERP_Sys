@@ -21,6 +21,7 @@ import { formatMoneyDisplay } from "@erp/ui/money";
 import { AppShell } from "../../../../../components/app-shell";
 import { ErrorState } from "../../../../../components/client-ui";
 import { DefList } from "../../../../../components/def-list";
+import { DualDate } from "../../../../../components/dual-date";
 import { InvoiceLinesTable } from "../../../../../components/invoice-lines-table";
 import { type KpiChipDatum } from "../../../../../components/kpi-chip";
 import { RecordPlane } from "../../../../../components/record-plane";
@@ -38,6 +39,7 @@ import type {
   SalesInvoiceWithLines,
 } from "../../../../../lib/api-types";
 import { localizedApiError, localizedName } from "../../../../../lib/messages";
+import { resolveCalendarPreference } from "../../../../../lib/calendar-preference";
 import { fetchApi, requireSessionToken } from "../../../../../lib/server-api";
 
 const DAY_MS = 86_400_000;
@@ -84,12 +86,15 @@ export default async function SalesInvoiceDetailPage({
   }
 
   const detail = invoice.data;
-  const [customer, otherInvoices, session] = await Promise.all([
+  const [customer, otherInvoices, session, calendar] = await Promise.all([
     fetchApi<PartnerRow>(`partners/partners/${detail.customerId}`),
     fetchApi<readonly SalesInvoiceRow[]>(
       `sales/sales-invoices?customerId=${detail.customerId}&limit=50`,
     ),
     fetchApi<CurrentSession>("identity/sessions/current"),
+    // PHASE-063 (W-232 — T-02): the flag-gated calendar preference (the
+    // invoice DOCUMENT surface's dual render — the sampled document).
+    resolveCalendarPreference(),
   ]);
   if (
     (!customer.ok && customer.status === 401) ||
@@ -216,11 +221,15 @@ export default async function SalesInvoiceDetailPage({
                 },
                 {
                   term: d.salesInvoiceDate,
-                  children: <span className="font-mono">{detail.invoiceDate}</span>,
+                  // PHASE-063 (W-232 — T-02): the dual-calendar document
+                  // dates (the sampled invoice DOCUMENT surface).
+                  children: (
+                    <DualDate iso={detail.invoiceDate} calendar={calendar} locale={localeValue} />
+                  ),
                 },
                 {
                   term: d.salesDueDate,
-                  children: <span className="font-mono">{detail.dueDate}</span>,
+                  children: <DualDate iso={detail.dueDate} calendar={calendar} locale={localeValue} />,
                 },
                 {
                   term: d.salesCurrency,

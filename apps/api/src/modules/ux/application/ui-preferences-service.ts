@@ -36,10 +36,24 @@ function isDensity(value: unknown): value is store.UiDensity {
   return typeof value === "string" && DENSITIES.has(value);
 }
 
+/** PHASE-063 (W-232 — T-02, D-02): the calendar preference's enum
+ * floor (the 0229 CHECK constraint's own vocabulary — 'julian' and any
+ * other member refuse typed, never a silent default). */
+const CALENDARS: ReadonlySet<string> = new Set(["gregorian", "hijri", "dual"]);
+
+function isCalendar(value: unknown): value is store.UiCalendar {
+  return typeof value === "string" && CALENDARS.has(value);
+}
+
 export interface UiPreferencesView {
   readonly theme: store.UiTheme;
   readonly numerals: store.UiNumerals;
   readonly density: store.UiDensity;
+  /** PHASE-063 (W-232 — T-02, D-02): the calendar rendering preference
+   * ('gregorian' | 'hijri' | 'dual'; DEFAULT 'dual' — the dual-calendar
+   * display is the phase's own letter; a DISPLAY layer only, the
+   * fiscal periods stay Gregorian). */
+  readonly calendar: store.UiCalendar;
   readonly defaultLanding: string | null;
   readonly sidebarOrder: ReadonlyArray<string>;
   readonly tourStates: Record<string, unknown>;
@@ -51,6 +65,7 @@ export async function readPreferences(userId: string): Promise<UiPreferencesView
     theme: row.theme,
     numerals: row.numerals,
     density: row.density,
+    calendar: row.calendar,
     defaultLanding: row.defaultLanding,
     sidebarOrder: row.sidebarOrder,
     tourStates: row.tourStates,
@@ -61,6 +76,7 @@ export interface UpdatePreferencesInput {
   readonly theme?: unknown;
   readonly numerals?: unknown;
   readonly density?: unknown;
+  readonly calendar?: unknown;
   readonly defaultLanding?: unknown;
   readonly sidebarOrder?: unknown;
   readonly tourStates?: unknown;
@@ -77,6 +93,7 @@ export async function updatePreferences(
     theme?: store.UiTheme;
     numerals?: store.UiNumerals;
     density?: store.UiDensity;
+    calendar?: store.UiCalendar;
     defaultLanding?: string | null;
     sidebarOrder?: ReadonlyArray<string>;
     tourStates?: Record<string, unknown>;
@@ -107,6 +124,15 @@ export async function updatePreferences(
       );
     }
     patch.density = input.density;
+  }
+
+  if (input.calendar !== undefined) {
+    if (!isCalendar(input.calendar)) {
+      throw new UiPreferencesInvalidError(
+        `calendar must be one of gregorian|hijri|dual (got ${JSON.stringify(input.calendar)})`,
+      );
+    }
+    patch.calendar = input.calendar;
   }
 
   if (input.defaultLanding !== undefined && input.defaultLanding !== null) {
@@ -150,6 +176,7 @@ export async function updatePreferences(
     theme: row.theme,
     numerals: row.numerals,
     density: row.density,
+    calendar: row.calendar,
     defaultLanding: row.defaultLanding,
     sidebarOrder: row.sidebarOrder,
     tourStates: row.tourStates,

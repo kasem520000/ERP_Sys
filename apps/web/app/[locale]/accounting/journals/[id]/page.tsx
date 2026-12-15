@@ -22,6 +22,7 @@ import type {
   ManualJournalRow,
 } from "../../../../../lib/api-types";
 import { localizedApiError } from "../../../../../lib/messages";
+import { resolveCalendarPreference } from "../../../../../lib/calendar-preference";
 import { fetchApi, requireSessionToken } from "../../../../../lib/server-api";
 
 export default async function JournalDetailPage({
@@ -38,7 +39,7 @@ export default async function JournalDetailPage({
 
   await requireSessionToken(localeValue);
 
-  const [draft, entry, accounts, session] = await Promise.all([
+  const [draft, entry, accounts, session, calendar] = await Promise.all([
     fetchApi<{ draft: ManualJournalRow; lines: Array<{ direction: string; amount: string; accountId: string; memo: string | null }> }>(
       `accounting/journal-entries/${id}`,
     ),
@@ -46,6 +47,9 @@ export default async function JournalDetailPage({
     fetchApi<{ entry: JournalEntryRow; lines: JournalLineRow[] }>(`accounting/gl/entries/${id}`),
     fetchApi<readonly AccountRow[]>("accounting/accounts?limit=500"),
     fetchApi<CurrentSession>("identity/sessions/current"),
+    // PHASE-063 (W-232 — T-02): the flag-gated calendar preference (the
+    // sampled TIMELINE surface's dual render).
+    resolveCalendarPreference(),
   ]);
   if (
     (!draft.ok && draft.status === 401) ||
@@ -89,7 +93,12 @@ export default async function JournalDetailPage({
          * (the 0130-seeded matrix §3.30 key — the section never renders for
          * a reader without it; the flag floor rides the API's own gate). */}
         {permissions.includes("workflow.history.view") ? (
-          <WorkflowTimeline locale={localeValue} triggerEntity="manual_journal" documentId={id} />
+          <WorkflowTimeline
+            locale={localeValue}
+            triggerEntity="manual_journal"
+            documentId={id}
+            calendar={calendar}
+          />
         ) : null}
       </div>
     );

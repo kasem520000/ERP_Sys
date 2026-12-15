@@ -26,10 +26,12 @@ import type {
   TaxCodeRow,
 } from "../lib/api-types";
 import { bffFetch } from "../lib/client-api";
+import type { CalendarPreference } from "../lib/hijri-calendar";
 import { localizedName, localizedSalesError, salesStatusLabel } from "../lib/messages";
 import type { PasteGridSpec } from "../lib/grid-paste";
 import { Card } from "./card";
 import { CustomFieldSurface } from "./custom-field-surface";
+import { DualDate } from "./dual-date";
 import { ErrorNotice, SuccessNotice } from "./notices";
 import { GridPasteDialog } from "./grid-paste-dialog";
 import { WorklistCalendar, WorklistViewToggle } from "./worklist-calendar";
@@ -93,6 +95,7 @@ export function SalesInvoices({
   canApprove,
   canOverrideCredit,
   canPost,
+  calendar,
 }: {
   locale: Locale;
   initialInvoices: readonly SalesInvoiceRow[];
@@ -107,6 +110,11 @@ export function SalesInvoices({
   canApprove: boolean;
   canOverrideCredit: boolean;
   canPost: boolean;
+  /** PHASE-063 (W-232 — T-02, D-02): the calendar rendering preference
+   * (the page resolves the flag-gated effective preference; the DEFAULT
+   * 'gregorian' keeps an un-wired embed byte-identical to today — the
+   * fail-closed floor). */
+  calendar?: CalendarPreference;
 }): JSX.Element {
   const d = getDictionary(locale);
   const router = useRouter();
@@ -609,11 +617,20 @@ export function SalesInvoices({
               id: "date",
               header: activeLocaleHeader(d.salesInvoiceDate),
               accessor: (row: SalesInvoiceRow) => row.invoiceDate,
+              // PHASE-063 (W-232 — T-02): the dual-calendar date cell
+              // (the sampled LIST surface — the invoice + due dates
+              // render per the calendar preference).
+              render: (row: SalesInvoiceRow) => (
+                <DualDate iso={row.invoiceDate} calendar={calendar} locale={locale} />
+              ),
             },
             {
               id: "due",
               header: activeLocaleHeader(d.salesDueDate),
               accessor: (row: SalesInvoiceRow) => row.dueDate,
+              render: (row: SalesInvoiceRow) => (
+                <DualDate iso={row.dueDate} calendar={calendar} locale={locale} />
+              ),
             },
             {
               id: "net",

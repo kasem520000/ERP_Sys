@@ -25,6 +25,7 @@ import type {
   TenantProfile,
 } from "../../../../lib/api-types";
 import { localizedApiError } from "../../../../lib/messages";
+import { resolveCalendarPreference } from "../../../../lib/calendar-preference";
 import { fetchApi, requireSessionToken } from "../../../../lib/server-api";
 
 export default async function SalesInvoicesPage({
@@ -41,7 +42,7 @@ export default async function SalesInvoicesPage({
 
   await requireSessionToken(localeValue);
 
-  const [invoices, customers, items, accounts, taxCodes, cashAccounts, branches, profile, session] =
+  const [invoices, customers, items, accounts, taxCodes, cashAccounts, branches, profile, session, calendar] =
     await Promise.all([
       fetchApi<readonly SalesInvoiceRow[]>("sales/sales-invoices?limit=200"),
       fetchApi<readonly PartnerRow[]>("partners?limit=500"),
@@ -52,6 +53,9 @@ export default async function SalesInvoicesPage({
       fetchApi<readonly BranchRow[]>("tenancy/branches"),
       fetchApi<TenantProfile>("tenancy/profile"),
       fetchApi<CurrentSession>("identity/sessions/current"),
+      // PHASE-063 (W-232 — T-02): the flag-gated calendar preference
+      // (the sampled LIST surface's dual render).
+      resolveCalendarPreference(),
     ]);
   if ((!invoices.ok && invoices.status === 401) || (!session.ok && session.status === 401)) {
     redirect(`/${locale}/login`);
@@ -87,6 +91,7 @@ export default async function SalesInvoicesPage({
         canApprove={permissions.includes("sales.invoices.approve")}
         canOverrideCredit={permissions.includes("sales.credit_check.override")}
         canPost={permissions.includes("sales.invoices.post")}
+        calendar={calendar}
       />
     );
   }

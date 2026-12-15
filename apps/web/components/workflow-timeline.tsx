@@ -24,14 +24,15 @@ import { Button, DataTable, type DataTableColumn } from "@erp/ui";
 import { getDictionary, type Locale } from "../i18n/dictionaries";
 import type { ApiErrorBody, WorkflowTimelineStepRow, WorkflowTimelineView } from "../lib/api-types";
 import { bffFetch } from "../lib/client-api";
+import type { CalendarPreference } from "../lib/hijri-calendar";
 import {
-  formatDateTime,
   localizedName,
   workflowInstanceStatusLabel,
   workflowStepStateLabel,
   workflowStepTypeLabel,
 } from "../lib/messages";
 import { Card } from "./card";
+import { DualDate } from "./dual-date";
 import { ErrorNotice } from "./notices";
 import { activeLocaleHeader } from "./table-header";
 import { TypedRefusalPanel } from "./typed-refusal-panel";
@@ -106,10 +107,16 @@ export function WorkflowTimeline({
   locale,
   triggerEntity,
   documentId,
+  calendar,
 }: {
   locale: Locale;
   triggerEntity: string;
   documentId: string;
+  /** PHASE-063 (W-232 — T-02, D-02): the calendar rendering preference
+   * (the page resolves the flag-gated effective preference; the DEFAULT
+   * 'gregorian' keeps an un-wired embed byte-identical to today — the
+   * fail-closed floor). */
+  calendar?: CalendarPreference;
 }): JSX.Element {
   const d = getDictionary(locale);
   const [view, setView] = useState<WorkflowTimelineView | null>(null);
@@ -214,9 +221,10 @@ export function WorkflowTimeline({
           <span className="text-xs text-gray-500">—</span>
         ) : (
           <div className="flex flex-col">
-            <span className="text-xs" dir="ltr">
-              {formatDateTime(row.actedAt, locale)}
-            </span>
+            {/* PHASE-063 (W-232 — T-02): the dual-calendar datetime cell
+             * (the sampled TIMELINE surface — the frozen history's own
+             * stamps render per the calendar preference). */}
+            <DualDate iso={row.actedAt} calendar={calendar} locale={locale} datetime />
             {row.actedByName !== null ? (
               <span className="text-xs text-gray-500">{row.actedByName}</span>
             ) : null}
@@ -231,9 +239,7 @@ export function WorkflowTimeline({
         row.dueAt === null ? (
           <span className="text-xs text-gray-500">{d.workflowNoDue}</span>
         ) : (
-          <span className="text-xs" dir="ltr">
-            {formatDateTime(row.dueAt, locale)}
-          </span>
+          <DualDate iso={row.dueAt} calendar={calendar} locale={locale} datetime />
         ),
     },
     {
@@ -291,8 +297,9 @@ export function WorkflowTimeline({
                 {workflowInstanceStatusLabel(d, view.instance.status)}
               </Chip>
               {view.instance.completedAt !== null ? (
-                <span className="text-xs text-gray-500" dir="ltr">
-                  {d.workflowTimelineCompletedAt}: {formatDateTime(view.instance.completedAt, locale)}
+                <span className="text-xs text-gray-500">
+                  {`${d.workflowTimelineCompletedAt}: `}
+                  <DualDate iso={view.instance.completedAt} calendar={calendar} locale={locale} datetime />
                 </span>
               ) : null}
               <a

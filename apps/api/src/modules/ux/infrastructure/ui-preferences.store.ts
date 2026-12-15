@@ -26,6 +26,10 @@ function tenantTx(): TenantDb {
 export type UiTheme = "light" | "dark" | "system";
 export type UiNumerals = "western" | "arabic-indic";
 export type UiDensity = "comfortable" | "compact";
+/** PHASE-063 (W-232 — T-02, D-02): the calendar rendering preference
+ * (the 0229 additive column — 'gregorian' | 'hijri' | 'dual', the
+ * column's own DEFAULT 'dual'). */
+export type UiCalendar = "gregorian" | "hijri" | "dual";
 
 export interface UserUiPreferencesRow {
   /** Drizzle's execute<T extends Record<string, unknown>> constraint. */
@@ -33,13 +37,14 @@ export interface UserUiPreferencesRow {
   readonly theme: UiTheme;
   readonly numerals: UiNumerals;
   readonly density: UiDensity;
+  readonly calendar: UiCalendar;
   readonly defaultLanding: string | null;
   readonly sidebarOrder: ReadonlyArray<string>;
   readonly tourStates: Record<string, unknown>;
   readonly updatedAt: string;
 }
 
-const SELECT_COLUMNS = sql`theme, numerals, density, default_landing AS "defaultLanding",
+const SELECT_COLUMNS = sql`theme, numerals, density, calendar, default_landing AS "defaultLanding",
   sidebar_order AS "sidebarOrder", tour_states AS "tourStates",
   updated_at AS "updatedAt"`;
 
@@ -47,6 +52,7 @@ const DEFAULTS: UserUiPreferencesRow = {
   theme: "system",
   numerals: "western",
   density: "comfortable",
+  calendar: "dual",
   defaultLanding: null,
   sidebarOrder: [],
   tourStates: {},
@@ -83,6 +89,7 @@ export interface UpdateUserUiPreferencesInput {
   readonly theme?: UiTheme;
   readonly numerals?: UiNumerals;
   readonly density?: UiDensity;
+  readonly calendar?: UiCalendar;
   readonly defaultLanding?: string | null;
   readonly sidebarOrder?: ReadonlyArray<string>;
   readonly tourStates?: Record<string, unknown>;
@@ -93,19 +100,21 @@ export async function upsertForUser(input: UpdateUserUiPreferencesInput): Promis
   const theme = input.theme ?? DEFAULTS.theme;
   const numerals = input.numerals ?? DEFAULTS.numerals;
   const density = input.density ?? DEFAULTS.density;
+  const calendar = input.calendar ?? DEFAULTS.calendar;
   const defaultLanding = input.defaultLanding === undefined ? null : input.defaultLanding;
   const sidebarOrder = JSON.stringify(input.sidebarOrder ?? DEFAULTS.sidebarOrder);
   const tourStates = JSON.stringify(input.tourStates ?? DEFAULTS.tourStates);
   const rows = await tenantTx().execute<UserUiPreferencesRow>(sql`
-    INSERT INTO user_ui_preferences (id, tenant_id, user_id, theme, numerals, density,
+    INSERT INTO user_ui_preferences (id, tenant_id, user_id, theme, numerals, density, calendar,
       default_landing, sidebar_order, tour_states)
     VALUES (gen_random_uuid(), (SELECT tenant_id FROM users WHERE id = ${input.userId}), ${input.userId},
-      ${theme}::text, ${numerals}::text, ${density}::text, ${defaultLanding},
+      ${theme}::text, ${numerals}::text, ${density}::text, ${calendar}::text, ${defaultLanding},
       ${sidebarOrder}::jsonb, ${tourStates}::jsonb)
     ON CONFLICT (user_id) DO UPDATE SET
       theme = EXCLUDED.theme,
       numerals = EXCLUDED.numerals,
       density = EXCLUDED.density,
+      calendar = EXCLUDED.calendar,
       default_landing = EXCLUDED.default_landing,
       sidebar_order = EXCLUDED.sidebar_order,
       tour_states = EXCLUDED.tour_states,

@@ -34,10 +34,12 @@ import {
   type ReportRunSummary,
 } from "../lib/api-types";
 import { bffFetch } from "../lib/client-api";
+import type { CalendarPreference } from "../lib/hijri-calendar";
 import { stampChecklistAct } from "../lib/checklist";
 import { cx } from "../lib/cx";
 import { formatMessage, localizedApiError } from "../lib/messages";
 import { Card } from "./card";
+import { DualDate } from "./dual-date";
 import { ErrorNotice, InfoNotice, SuccessNotice } from "./notices";
 import { activeLocaleHeader } from "./table-header";
 
@@ -229,6 +231,7 @@ export function ReportWorkspace({
   permissions,
   canExport,
   reportKeyPrefix,
+  calendar,
 }: {
   locale: Locale;
   registry: readonly ReportRegistryItem[];
@@ -242,6 +245,11 @@ export function ReportWorkspace({
    * whole registry (the /reports default — behavior unchanged).
    */
   reportKeyPrefix?: string;
+  /** PHASE-063 (W-232 — T-02, D-02): the calendar rendering preference
+   * (the page resolves the flag-gated effective preference; the DEFAULT
+   * 'gregorian' keeps an un-wired embed byte-identical to today — the
+   * fail-closed floor). */
+  calendar?: CalendarPreference;
 }): JSX.Element {
   const d = getDictionary(locale);
   const other = otherLocale(locale);
@@ -861,10 +869,19 @@ export function ReportWorkspace({
                   <span aria-hidden="true">·</span>
                   {result.freshness.asOf != null && result.freshness.asOf !== "" && (
                     <>
+                      {/* PHASE-063 (W-232 — T-02): the sampled REPORT
+                       * surface's dual render — the as-of date renders per
+                       * the calendar preference (the label template's own
+                       * {date} slot is carried by the DualDate itself; the
+                       * computedAt stamp is the engine's own string,
+                       * untouched). */}
                       <span>
-                        {formatMessage(d.reportWorkspaceAsOf, {
-                          date: result.freshness.asOf,
-                        })}
+                        {formatMessage(d.reportWorkspaceAsOf, { date: "" }).trim()}{" "}
+                        <DualDate
+                          iso={result.freshness.asOf}
+                          calendar={calendar}
+                          locale={locale}
+                        />
                       </span>
                       <span aria-hidden="true">·</span>
                     </>

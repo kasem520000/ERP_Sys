@@ -29,6 +29,26 @@ describe("PHASE-062 W-210 the ui preferences validation floor", () => {
     });
   });
 
+  // PHASE-063 (W-232 — T-02, D-02): the calendar preference's enum
+  // floor — the 0229 CHECK constraint's own vocabulary ('julian' and
+  // any other member refuse typed; the three legal members pass).
+  it("REFUSES an unknown calendar member (the dual-calendar floor — 'julian' is not a member)", () => {
+    expect(updatePreferences("u1", { calendar: "julian" })).rejects.toMatchObject({
+      code: "UI_PREFERENCES_INVALID",
+    });
+    expect(updatePreferences("u1", { calendar: "both" })).rejects.toMatchObject({
+      code: "UI_PREFERENCES_INVALID",
+    });
+  });
+
+  it("the three legal calendar members PASS validation (the store context error — never the validation error — proves the floor accepted)", () => {
+    for (const calendar of ["gregorian", "hijri", "dual"] as const) {
+      expect(updatePreferences("u1", { calendar })).rejects.not.toMatchObject({
+        code: "UI_PREFERENCES_INVALID",
+      });
+    }
+  });
+
   it("REFUSES a malformed landing route key", () => {
     expect(updatePreferences("u1", { defaultLanding: "/sales/invoices" })).rejects.toMatchObject({
       code: "UI_PREFERENCES_INVALID",

@@ -19,9 +19,12 @@ import { notFound, redirect } from "next/navigation";
 import type { JSX } from "react";
 
 import { AppShell } from "../../../../components/app-shell";
+import { CalendarPicker } from "../../../../components/calendar-picker";
+import { HijriCalendarInfoPanel } from "../../../../components/hijri-calendar-info-panel";
 import { LocalePacksBoard, type LocalePackExampleView, type LocalePackView } from "../../../../components/locale-packs-board";
 import { NumeralsPicker, type NumeralsPreference } from "../../../../components/numerals-picker";
 import { getDictionary, isLocale, type Locale } from "../../../../i18n/dictionaries";
+import { calendarPreferenceOf, type CalendarPreference } from "../../../../lib/hijri-calendar";
 import { fetchApi, requireSessionToken } from "../../../../lib/server-api";
 
 export default async function Page({
@@ -40,7 +43,7 @@ export default async function Page({
   const [packsResult, examplesResult, preferencesResult] = await Promise.all([
     fetchApi<readonly LocalePackView[]>("ux/locale-packs"),
     fetchApi<readonly LocalePackExampleView[]>("ux/locale-packs/examples"),
-    fetchApi<{ numerals?: unknown }>("ux/preferences"),
+    fetchApi<{ numerals?: unknown; calendar?: unknown }>("ux/preferences"),
   ]);
   if (
     (!packsResult.ok && packsResult.status === 401) ||
@@ -58,6 +61,12 @@ export default async function Page({
     preferencesResult.ok && preferencesResult.data.numerals === "arabic-indic"
       ? "arabic-indic"
       : "western";
+  // PHASE-063 (W-232 — T-02, D-02): the calendar preference read (the
+  // self-plane's own column; the honest DEFAULT 'dual' when the read
+  // degrades — never a crash, never a fabricated member).
+  const calendar: CalendarPreference = preferencesResult.ok
+    ? calendarPreferenceOf(preferencesResult.data.calendar)
+    : "dual";
 
   return (
     <AppShell locale={localeValue} pagePath="settings/locales" title={d.localesTitle}>
@@ -107,6 +116,25 @@ export default async function Page({
             groupLabel: d.localesNumeralsTitle,
           }}
         />
+        {/* PHASE-063 (W-232 — T-02, D-02/D-03; CR-33 DF-01): the
+         * dual-calendar family on the settings surface — the calendar
+         * preference picker (the self-plane's own column) + the Umm
+         * al-Qura info panel (the shipped range + the provenance + the
+         * official source + the edge policy — the disclosure surface
+         * the phase doc's honesty laws mandate). */}
+        <CalendarPicker
+          initial={calendar}
+          labels={{
+            title: d.localesCalendarTitle,
+            gregorian: d.localesCalendarGregorian,
+            hijri: d.localesCalendarHijri,
+            dual: d.localesCalendarDual,
+            saved: d.localesCalendarSaved,
+            renderNote: d.localesCalendarRenderNote,
+            groupLabel: d.localesCalendarTitle,
+          }}
+        />
+        <HijriCalendarInfoPanel locale={localeValue} />
       </div>
     </AppShell>
   );

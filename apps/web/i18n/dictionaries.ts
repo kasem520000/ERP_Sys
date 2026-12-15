@@ -11376,6 +11376,29 @@ export interface Dictionary {
   localesNumeralsArabicIndic: string;
   localesNumeralsSaved: string;
   localesNumeralsRenderNote: string;
+  // PHASE-063 (W-232 — T-02, D-02; CR-33 DF-01): the dual-calendar
+  // rendering family — the calendar preference picker + the Umm
+  // al-Qura info panel (the settings surface) + the shared DualDate
+  // renderer's marker/refusal labels + the closing/report period
+  // filters' labels (the wave's own render keys, AR/EN both).
+  localesCalendarTitle: string;
+  localesCalendarGregorian: string;
+  localesCalendarHijri: string;
+  localesCalendarDual: string;
+  localesCalendarSaved: string;
+  localesCalendarRenderNote: string;
+  hijriInfoTitle: string;
+  hijriInfoRangeLabel: string;
+  hijriInfoRangeValue: string;
+  hijriInfoProvenanceLabel: string;
+  hijriInfoSourceLabel: string;
+  hijriInfoEdgePolicyLabel: string;
+  hijriInfoEdgePolicyValue: string;
+  hijriInfoStatus: string;
+  hijriDateChip: string;
+  hijriDateChipTitle: string;
+  hijriDateOfficialSource: string;
+  hijriDateOutsideRange: string;
   settingsLocalesLink: string;
   // PHASE-062 (W-223 — T-15; TB-34/OA-02): the sync conflict
   // resolution console's labels.
@@ -22725,6 +22748,27 @@ const ar: Dictionary = {
   localesNumeralsArabicIndic: "عربية هندية (١٢٣)",
   localesNumeralsSaved: "تم حفظ تفضيل شكل الأرقام",
   localesNumeralsRenderNote: "يُخزَّن التفضيل الآن ويكتمل عرضه في مرحلة قادمة.",
+  // PHASE-063 (W-232 — T-02, D-02; CR-33 DF-01): the dual-calendar
+  // rendering family (the calendar preference picker + the Umm al-Qura
+  // info panel + the shared DualDate renderer's labels).
+  localesCalendarTitle: "التقويم المعروض",
+  localesCalendarGregorian: "ميلادي",
+  localesCalendarHijri: "هجري",
+  localesCalendarDual: "مزدوج (ميلادي + هجري)",
+  localesCalendarSaved: "تم حفظ تفضيل التقويم",
+  localesCalendarRenderNote: "التقويم الهجري طبقة عرض فقط؛ الفترات المحاسبية تبقى ميلادية، وتُعرض التواريخ الهجرية عبر تقويم أم القرى التقديري مع علامة «يتطلب التحقق» عند حدود الشهور.",
+  hijriInfoTitle: "تقويم أم القرى",
+  hijriInfoRangeLabel: "النطاق المشمول",
+  hijriInfoRangeValue: "من 1340-01-01 إلى 1500-12-29 هـ (161 سنة هجرية · 1,932 شهراً) = من 1921-09-04 إلى 2077-11-16 م (57,053 يوماً)",
+  hijriInfoProvenanceLabel: "المنهجية",
+  hijriInfoSourceLabel: "المصدر الرسمي",
+  hijriInfoEdgePolicyLabel: "سياسة أيام حدود الشهور",
+  hijriInfoEdgePolicyValue: "كل يوم من أول وآخر أيام الشهر الهجري يحمل علامة «يتطلب التحقق» مع رابط المصدر الرسمي؛ وما خرج عن النطاق المشمول يُرفض رفضاً صريحاً ولا يُخمَّن أبداً.",
+  hijriInfoStatus: "يتطلب التحقق",
+  hijriDateChip: "يتطلب التحقق",
+  hijriDateChipTitle: "التقويم الجدولي تقديرٌ لأم القرى قد يختلف عن إعلانات رؤية الهلال الرسمية قرب حدود الشهور — يُرجى التحقق من المصدر الرسمي.",
+  hijriDateOfficialSource: "المصدر الرسمي",
+  hijriDateOutsideRange: "خارج النطاق المشمول:",
   settingsLocalesLink: "اللغات والأرقام",
   // PHASE-062 (W-223 — T-15; TB-34/OA-02): the sync conflict resolution console.
   syncConflictsTitle: "تعارضات المزامنة",
@@ -34090,6 +34134,27 @@ const en: Dictionary = {
   localesNumeralsArabicIndic: "Arabic-Indic (١٢٣)",
   localesNumeralsSaved: "The numerals preference is saved",
   localesNumeralsRenderNote: "The preference is stored now; its rendering completes in a coming phase.",
+  // PHASE-063 (W-232 — T-02, D-02; CR-33 DF-01): the dual-calendar
+  // rendering family (the calendar preference picker + the Umm al-Qura
+  // info panel + the shared DualDate renderer's labels).
+  localesCalendarTitle: "Displayed calendar",
+  localesCalendarGregorian: "Gregorian",
+  localesCalendarHijri: "Hijri",
+  localesCalendarDual: "Dual (Gregorian + Hijri)",
+  localesCalendarSaved: "The calendar preference is saved",
+  localesCalendarRenderNote: "The Hijri calendar is a display layer only — fiscal periods stay Gregorian; Hijri dates render through the tabular Umm al-Qura approximation with the REQUIRES_VERIFICATION marker at month boundaries.",
+  hijriInfoTitle: "Umm al-Qura calendar",
+  hijriInfoRangeLabel: "Shipped range",
+  hijriInfoRangeValue: "1340-01-01 … 1500-12-29 AH (161 Hijri years · 1,932 months) = 1921-09-04 … 2077-11-16 CE (57,053 days)",
+  hijriInfoProvenanceLabel: "Method",
+  hijriInfoSourceLabel: "Official source",
+  hijriInfoEdgePolicyLabel: "Month-boundary policy",
+  hijriInfoEdgePolicyValue: "Every first and last day of a Hijri month carries the REQUIRES_VERIFICATION marker with the official source linked; anything outside the shipped range is refused explicitly and never guessed.",
+  hijriInfoStatus: "Requires verification",
+  hijriDateChip: "Requires verification",
+  hijriDateChipTitle: "The tabular calendar approximates Umm al-Qura and can diverge from official moon-sighting announcements near month boundaries — verify against the official source.",
+  hijriDateOfficialSource: "Official source",
+  hijriDateOutsideRange: "Outside the shipped range:",
   settingsLocalesLink: "Locales & numerals",
   // PHASE-062 (W-223 — T-15; TB-34/OA-02): the sync conflict resolution console.
   syncConflictsTitle: "Sync conflicts",
