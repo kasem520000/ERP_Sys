@@ -1,0 +1,41 @@
+import { describe, expect, it } from "vitest";
+
+/**
+ * PHASE-063 (W-236 — T-06, D-15) — the season packs row's registry tests
+ * (the NAV_ITEMS contract is BINDING data: the sidebar, the command menu
+ * and the mobile tabs all consume it — these pins keep the localization
+ * family's first row exactly as the wave declared it):
+ *
+ * - THE DECLARED ROW: localization.seasons — the exact W-230
+ *   closed-catalog family flag + the family's single 0231-seeded
+ *   management key (the sales.rebates one-key precedent), group 8
+ *   accounting (the budgets adjacency).
+ * - BOTH LABEL SIDES present (real Arabic on the ar side — Arabic-first).
+ * - THE COUNT: NAV_ITEMS 195 → 196 (the plan's NAV budget's first of
+ *   the +3 — المواسم / Season packs).
+ */
+import { NAV_ITEMS } from "@erp/contracts";
+
+describe("PHASE-063 W-236 — the season packs navigation row (the localization family's first)", () => {
+  it("the declared row carries its exact id, route, feature key and the family's single management key", () => {
+    const row = NAV_ITEMS.find((item) => item.id === "localization.seasons");
+    expect(row, "the localization.seasons registry row exists").toBeDefined();
+    expect(row).toMatchObject({
+      id: "localization.seasons",
+      parentGroup: "accounting",
+      route: "/accounting/season-packs",
+      featureKey: "localization.seasons",
+      permission: "localization.seasons.manage",
+      branchScoped: false,
+      archetype: "list-search",
+    });
+    // BOTH LABEL SIDES (Arabic-first — the nav payload carries both so
+    // a locale switch never refetches).
+    expect(row!.label.ar).toBe("المواسم");
+    expect(row!.label.en).toBe("Season packs");
+  });
+
+  it("the registry count: NAV_ITEMS 195 → 196 (the plan's NAV budget's first of the +3)", () => {
+    expect(NAV_ITEMS).toHaveLength(196);
+  });
+});

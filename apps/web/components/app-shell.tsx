@@ -320,6 +320,11 @@ const FALLBACK_CRUMBS: Record<string, { group?: keyof Dictionary; label: keyof D
   "budgeting/new": { group: "navAccounting", label: "budgetsNewTitle" },
   "budgeting/import": { group: "navAccounting", label: "budgetsImportTitle" },
   "budgeting/reports": { group: "navAccounting", label: "budgetReportsTitle" },
+  // -- PHASE-063 (W-236 — T-06, D-15): the season packs board (the
+  // seasonal register's own surface — the registry row
+  // `localization.seasons` drives the sidebar; this fallback covers
+  // nav-fetch failure, the support-sessions rule — crumbs only).
+  "accounting/season-packs": { group: "navAccounting", label: "seasonPacksTitle" },
   // -- PHASE-029 (T11): the payroll module surfaces (the hr group 10). The
   // registry rows `hr.*` (contracts NAV_ITEMS) drive the sidebar; these
   // fallbacks cover nav-fetch failure for the module's sub-surfaces (the
@@ -545,6 +550,13 @@ function fallbackCrumbsFor(
     pagePath !== "budgeting/reports"
   ) {
     return { groupLabel: d.navAccounting, label: d.navBudgets };
+  }
+  // PHASE-063 (W-236 — T-06, D-15) — season pack detail routes
+  // (accounting/season-packs/:id): the module label is the honest leaf
+  // crumb (the budgeting/:id rule; the board's own static route resolves
+  // via the exact map above).
+  if (pagePath.startsWith("accounting/season-packs/")) {
+    return { groupLabel: d.navAccounting, label: d.seasonPacksTitle };
   }
   // PHASE-029 (T11) — payroll detail routes (payroll/employees/:id,
   // payroll/structures/:id, payroll/runs/:id, payroll/loans/:id): the

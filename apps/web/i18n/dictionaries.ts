@@ -11511,6 +11511,130 @@ export interface Dictionary {
   pasteErrorUnmatched: string;
   pasteErrorTooLong: string;
   pasteNoticeApplied: string;
+  /** PHASE-063 (W-236 — T-06, DF-02): the season packs board's labels —
+   * the seasonal register's own management surface (the pack CRUD + the
+   * frozen lifecycle + the demand-profiles authoring + the budget
+   * materialization + the seasonal shift apply + the Umm al-Qura
+   * season-windows readout). */
+  seasonPacksTitle: string;
+  seasonPacksSubtitle: string;
+  seasonPacksHint: string;
+  seasonPacksEmpty: string;
+  seasonPacksColName: string;
+  seasonPacksColKind: string;
+  seasonPacksColWindow: string;
+  seasonPacksColStatus: string;
+  seasonPacksColProfiles: string;
+  seasonPacksKindRamadan: string;
+  seasonPacksKindHajj: string;
+  seasonPacksKindEid: string;
+  seasonPacksKindCustom: string;
+  seasonPacksStatusDraft: string;
+  seasonPacksStatusActive: string;
+  seasonPacksStatusArchived: string;
+  seasonPacksKindFilterLabel: string;
+  seasonPacksStatusFilterLabel: string;
+  seasonPacksFilterAll: string;
+  seasonPacksRefresh: string;
+  seasonPacksActivate: string;
+  seasonPacksArchive: string;
+  seasonPacksActivateConfirm: string;
+  seasonPacksArchiveConfirm: string;
+  seasonPacksActivatedNotice: string;
+  seasonPacksArchivedNotice: string;
+  seasonPacksActionFailed: string;
+  seasonPacksOpen: string;
+  seasonPacksWindowDays: string;
+  seasonPacksFlagOffTitle: string;
+  seasonPacksFlagOffNote: string;
+  seasonPacksCreateTitle: string;
+  seasonPacksNameLabel: string;
+  seasonPacksNameArLabel: string;
+  seasonPacksKindLabel: string;
+  seasonPacksWindowStartLabel: string;
+  seasonPacksWindowEndLabel: string;
+  seasonPacksNoteLabel: string;
+  seasonPacksNoteArLabel: string;
+  seasonPacksCreateAction: string;
+  seasonPacksCreatedNotice: string;
+  seasonPacksDerivationTitle: string;
+  seasonPacksDerivationHint: string;
+  seasonPacksDerivationAhLabel: string;
+  seasonPacksDerivationLoadAction: string;
+  seasonPacksDerivationWindowLabel: string;
+  seasonPacksDerivationLengthLabel: string;
+  seasonPacksDerivationHijriMonthLabel: string;
+  seasonPacksDerivationApplyAction: string;
+  seasonPacksDerivationCustomNote: string;
+  seasonPacksDerivationFailed: string;
+  seasonPacksDerivationChip: string;
+  seasonPacksTemplateTitle: string;
+  seasonPacksTemplateAccountLabel: string;
+  seasonPacksTemplateAmountLabel: string;
+  seasonPacksTemplateAddLine: string;
+  seasonPacksTemplateRemoveLine: string;
+  seasonPacksTemplateEmpty: string;
+  seasonPacksTemplateLinesCount: string;
+  seasonPacksPatternTitle: string;
+  seasonPacksPatternHint: string;
+  seasonPacksPatternDayOff: string;
+  seasonPacksPatternMon: string;
+  seasonPacksPatternTue: string;
+  seasonPacksPatternWed: string;
+  seasonPacksPatternThu: string;
+  seasonPacksPatternFri: string;
+  seasonPacksPatternSat: string;
+  seasonPacksPatternSun: string;
+  seasonPacksCardOverviewTab: string;
+  seasonPacksCardProfilesTab: string;
+  seasonPacksCardBudgetTab: string;
+  seasonPacksCardShiftTab: string;
+  seasonPacksCardBackLink: string;
+  seasonPacksProfilesTitle: string;
+  seasonPacksProfilesHint: string;
+  seasonPacksProfilesEmpty: string;
+  seasonPacksProfilesItemLabel: string;
+  seasonPacksProfilesUpliftLabel: string;
+  seasonPacksProfilesUpliftHint: string;
+  seasonPacksProfilesFactorLabel: string;
+  seasonPacksProfilesFactorHint: string;
+  seasonPacksProfilesNoteLabel: string;
+  seasonPacksProfilesUpsertAction: string;
+  seasonPacksProfilesUpsertedNotice: string;
+  seasonPacksProfilesRemoveAction: string;
+  seasonPacksProfilesRemoveConfirm: string;
+  seasonPacksProfilesRemovedNotice: string;
+  seasonPacksProfilesArchivedNote: string;
+  seasonPacksProfilesCountLabel: string;
+  seasonPacksBudgetTitle: string;
+  seasonPacksBudgetHint: string;
+  seasonPacksBudgetYearLabel: string;
+  seasonPacksBudgetNameLabel: string;
+  seasonPacksBudgetNoteLabel: string;
+  seasonPacksBudgetMaterializeAction: string;
+  seasonPacksBudgetMaterializedNotice: string;
+  seasonPacksBudgetResultCode: string;
+  seasonPacksBudgetResultLines: string;
+  seasonPacksBudgetResultTotal: string;
+  seasonPacksBudgetOpenAction: string;
+  seasonPacksBudgetNoLines: string;
+  seasonPacksShiftTitle: string;
+  seasonPacksShiftAuthorTitle: string;
+  seasonPacksShiftAuthorHint: string;
+  seasonPacksShiftSaveAction: string;
+  seasonPacksShiftSavedNotice: string;
+  seasonPacksShiftApplyTitle: string;
+  seasonPacksShiftApplyHint: string;
+  seasonPacksShiftEmployeesLabel: string;
+  seasonPacksShiftApplyAction: string;
+  seasonPacksShiftAppliedNotice: string;
+  seasonPacksShiftResultCells: string;
+  seasonPacksShiftResultManual: string;
+  seasonPacksShiftResultDays: string;
+  seasonPacksShiftPatternUnauthored: string;
+  seasonPacksShiftArchivedNote: string;
+  seasonPacksManualIdLabel: string;
+  seasonPacksManualIdHint: string;
 }
 
 const ar: Dictionary = {
@@ -22904,6 +23028,126 @@ const ar: Dictionary = {
   pasteErrorUnmatched: "لا يطابق خيارًا معروفًا",
   pasteErrorTooLong: "القيمة أطول من الحد المسموح",
   pasteNoticeApplied: "أُلحقت {count} أسطر من النطاق الملصوق",
+  // PHASE-063 (W-236 — T-06, DF-02): the season packs board's labels — the seasonal register's own management surface (the pack CRUD + the frozen lifecycle + the demand-profiles authoring + the budget materialization + the seasonal shift apply + the Umm al-Qura season-windows readout).
+  seasonPacksTitle: "المواسم",
+  seasonPacksSubtitle: "سجل حزم المواسم — رمضان والحج والعيد والنوافذ المخصصة، بموازناتها الموسمية وملفات الطلب ونُظم المناوبات",
+  seasonPacksHint: "الحزمة النشطة التي تغطي نافذتها اليوم هي التي تغذّي محرك إعادة الطلب (043) بملفات الطلب",
+  seasonPacksEmpty: "لا حزم مواسم بعد",
+  seasonPacksColName: "الاسم",
+  seasonPacksColKind: "النوع",
+  seasonPacksColWindow: "النافذة",
+  seasonPacksColStatus: "الحالة",
+  seasonPacksColProfiles: "ملفات الطلب",
+  seasonPacksKindRamadan: "رمضان",
+  seasonPacksKindHajj: "الحج",
+  seasonPacksKindEid: "العيد",
+  seasonPacksKindCustom: "مخصص",
+  seasonPacksStatusDraft: "مسودة",
+  seasonPacksStatusActive: "نشطة",
+  seasonPacksStatusArchived: "مؤرشفة",
+  seasonPacksKindFilterLabel: "نوع الموسم",
+  seasonPacksStatusFilterLabel: "حالة الحزمة",
+  seasonPacksFilterAll: "الكل",
+  seasonPacksRefresh: "تحديث",
+  seasonPacksActivate: "تفعيل",
+  seasonPacksArchive: "أرشفة",
+  seasonPacksActivateConfirm: "تفعيل هذه الحزمة؟ تبدأ ملفات الطلب في تغذية اقتراحات إعادة الطلب متى غطّت النافذة اليوم.",
+  seasonPacksArchiveConfirm: "أرشفة هذه الحزمة؟ لا يمكن التراجع — تُغلق الخطة نهائياً وتتوقف ملفات الطلب عن التغذية.",
+  seasonPacksActivatedNotice: "تم تفعيل الحزمة",
+  seasonPacksArchivedNotice: "تمت أرشفة الحزمة",
+  seasonPacksActionFailed: "فشلت العملية",
+  seasonPacksOpen: "فتح",
+  seasonPacksWindowDays: "{count} يوماً",
+  seasonPacksFlagOffTitle: "المواسم غير مفعّلة",
+  seasonPacksFlagOffNote: "حزم المواسم غير مفعّلة لهذا النطاق — راجع ميزات الخطة",
+  seasonPacksCreateTitle: "حزمة موسم جديدة",
+  seasonPacksNameLabel: "الاسم (إنجليزي)",
+  seasonPacksNameArLabel: "الاسم (عربي)",
+  seasonPacksKindLabel: "نوع الموسم",
+  seasonPacksWindowStartLabel: "بداية النافذة (ميلادي)",
+  seasonPacksWindowEndLabel: "نهاية النافذة (ميلادي)",
+  seasonPacksNoteLabel: "ملاحظة (إنجليزية)",
+  seasonPacksNoteArLabel: "ملاحظة (عربية)",
+  seasonPacksCreateAction: "إنشاء الحزمة",
+  seasonPacksCreatedNotice: "تم إنشاء الحزمة (مسودة)",
+  seasonPacksDerivationTitle: "النافذة المشتقة (أم القرى)",
+  seasonPacksDerivationHint: "جدول أم القرى هو المصدر الوحيد — رمضان الشهر التاسع كاملاً، والعيد أول ثلاثة أيام من شوال، والحج أول ثلاثة عشر يوماً من ذي الحجة",
+  seasonPacksDerivationAhLabel: "السنة الهجرية",
+  seasonPacksDerivationLoadAction: "اشتقاق النافذة",
+  seasonPacksDerivationWindowLabel: "النافذة الميلادية المشتقة",
+  seasonPacksDerivationLengthLabel: "عدد الأيام",
+  seasonPacksDerivationHijriMonthLabel: "الشهر الهجري",
+  seasonPacksDerivationApplyAction: "تطبيق النافذة المشتقة",
+  seasonPacksDerivationCustomNote: "النافذة المخصصة لا تُشتق أبداً — يكتبها المالك بنفسه",
+  seasonPacksDerivationFailed: "تعذّر اشتقاق النافذة",
+  seasonPacksDerivationChip: "يتطلب التحقق",
+  seasonPacksTemplateTitle: "قالب الموازنة الموسمية",
+  seasonPacksTemplateAccountLabel: "الحساب",
+  seasonPacksTemplateAmountLabel: "المبلغ",
+  seasonPacksTemplateAddLine: "إضافة سطر",
+  seasonPacksTemplateRemoveLine: "حذف السطر",
+  seasonPacksTemplateEmpty: "لا أسطر في القالب بعد",
+  seasonPacksTemplateLinesCount: "أسطر القالب",
+  seasonPacksPatternTitle: "نمط المناوبات الأسبوعي",
+  seasonPacksPatternHint: "سبع خانات من الاثنين إلى الأحد — كل خانة قالب مناوبة أو يوم راحة (الخانة الفارغة = يوم راحة)",
+  seasonPacksPatternDayOff: "يوم راحة",
+  seasonPacksPatternMon: "الاثنين",
+  seasonPacksPatternTue: "الثلاثاء",
+  seasonPacksPatternWed: "الأربعاء",
+  seasonPacksPatternThu: "الخميس",
+  seasonPacksPatternFri: "الجمعة",
+  seasonPacksPatternSat: "السبت",
+  seasonPacksPatternSun: "الأحد",
+  seasonPacksCardOverviewTab: "التفاصيل",
+  seasonPacksCardProfilesTab: "ملفات الطلب",
+  seasonPacksCardBudgetTab: "الموازنة الموسمية",
+  seasonPacksCardShiftTab: "نمط المناوبات",
+  seasonPacksCardBackLink: "العودة إلى المواسم",
+  seasonPacksProfilesTitle: "ملفات الطلب الموسمية",
+  seasonPacksProfilesHint: "كل ملف يرفع الطلب المباشر للصنف داخل اقتراحات إعادة الطلب (المحرك 043) — ملف واحد لكل صنف، وموسمان متداخلان لا يتراكبان أبداً",
+  seasonPacksProfilesEmpty: "لا ملفات طلب بعد",
+  seasonPacksProfilesItemLabel: "الصنف",
+  seasonPacksProfilesUpliftLabel: "نسبة الرفع ٪",
+  seasonPacksProfilesUpliftHint: "رقم عشري غير سالب ≤ 10000",
+  seasonPacksProfilesFactorLabel: "معامل الطلب (اختياري)",
+  seasonPacksProfilesFactorHint: "رقم موجب ≤ 100 — مضاعف الموسم كاملاً",
+  seasonPacksProfilesNoteLabel: "ملاحظة",
+  seasonPacksProfilesUpsertAction: "حفظ الملف",
+  seasonPacksProfilesUpsertedNotice: "تم حفظ ملف الطلب",
+  seasonPacksProfilesRemoveAction: "إزالة",
+  seasonPacksProfilesRemoveConfirm: "إزالة ملف الطلب لهذا الصنف؟",
+  seasonPacksProfilesRemovedNotice: "تمت إزالة ملف الطلب",
+  seasonPacksProfilesArchivedNote: "الحزمة مؤرشفة — سجل ملفات الطلب مُغلق",
+  seasonPacksProfilesCountLabel: "ملفات الطلب",
+  seasonPacksBudgetTitle: "تجسيد الموازنة الموسمية",
+  seasonPacksBudgetHint: "يتحوّل القالب إلى نسخة موازنة مسودة حقيقية عبر منظومات الموازنة القائمة — توزيع نسبي على أيام الفترات المتداخلة مع النافذة",
+  seasonPacksBudgetYearLabel: "السنة المالية",
+  seasonPacksBudgetNameLabel: "اسم الموازنة (اختياري)",
+  seasonPacksBudgetNoteLabel: "ملاحظة (اختيارية)",
+  seasonPacksBudgetMaterializeAction: "تجسيد الموازنة",
+  seasonPacksBudgetMaterializedNotice: "تم تجسيد الموازنة الموسمية",
+  seasonPacksBudgetResultCode: "رمز الموازنة",
+  seasonPacksBudgetResultLines: "عدد الأسطر",
+  seasonPacksBudgetResultTotal: "إجمالي السنة",
+  seasonPacksBudgetOpenAction: "فتح الموازنة",
+  seasonPacksBudgetNoLines: "القالب بلا أسطر — أضف أسطر القالب أولاً",
+  seasonPacksShiftTitle: "نمط المناوبات الموسمية",
+  seasonPacksShiftAuthorTitle: "تحرير النمط",
+  seasonPacksShiftAuthorHint: "تحرير النمط وحده يبقى جائزاً على حزمة نشطة (إعداد العمل الحي للجدول) — وكل ما عدا النمط يُجمَّد عند التفعيل",
+  seasonPacksShiftSaveAction: "حفظ النمط",
+  seasonPacksShiftSavedNotice: "تم حفظ النمط",
+  seasonPacksShiftApplyTitle: "تطبيق النمط على الموظفين",
+  seasonPacksShiftApplyHint: "يطبّق محرك الجولات (045) النمط كما هو على نافذة الحزمة — تُحفظ الخلايا اليدوية كما هي",
+  seasonPacksShiftEmployeesLabel: "الموظفون",
+  seasonPacksShiftApplyAction: "تطبيق النمط",
+  seasonPacksShiftAppliedNotice: "تم تطبيق النمط الموسمي",
+  seasonPacksShiftResultCells: "الخلايا المكتوبة",
+  seasonPacksShiftResultManual: "خلايا محفوظة (يدوية)",
+  seasonPacksShiftResultDays: "أيام النافذة",
+  seasonPacksShiftPatternUnauthored: "النمط غير مؤلَّف — كل الأيام أيام راحة (الافتراضي غير المؤلَّف)؛ ألِّف الدورة الموسمية أولاً",
+  seasonPacksShiftArchivedNote: "الحزمة مؤرشفة — النمط للعرض فقط",
+  seasonPacksManualIdLabel: "المعرّف (يدوياً)",
+  seasonPacksManualIdHint: "تعذّرت قراءة سجل الاختيار — أدخل المعرّف الخام",
 };
 
 const en: Dictionary = {
@@ -34316,6 +34560,126 @@ const en: Dictionary = {
   pasteErrorUnmatched: "matches no known option",
   pasteErrorTooLong: "longer than the allowed limit",
   pasteNoticeApplied: "{count} lines appended from the pasted range",
+  // PHASE-063 (W-236 — T-06, DF-02): the season packs board's labels — the seasonal register's own management surface (the pack CRUD + the frozen lifecycle + the demand-profiles authoring + the budget materialization + the seasonal shift apply + the Umm al-Qura season-windows readout).
+  seasonPacksTitle: "Season packs",
+  seasonPacksSubtitle: "The seasonal register — Ramadan, Hajj, Eid, and custom windows with their seasonal budgets, demand profiles, and shift patterns",
+  seasonPacksHint: "The ACTIVE pack whose window covers today is the one whose demand profiles feed the 043 reorder engine",
+  seasonPacksEmpty: "No season packs yet",
+  seasonPacksColName: "Name",
+  seasonPacksColKind: "Kind",
+  seasonPacksColWindow: "Window",
+  seasonPacksColStatus: "Status",
+  seasonPacksColProfiles: "Demand profiles",
+  seasonPacksKindRamadan: "Ramadan",
+  seasonPacksKindHajj: "Hajj",
+  seasonPacksKindEid: "Eid",
+  seasonPacksKindCustom: "Custom",
+  seasonPacksStatusDraft: "Draft",
+  seasonPacksStatusActive: "Active",
+  seasonPacksStatusArchived: "Archived",
+  seasonPacksKindFilterLabel: "Season kind",
+  seasonPacksStatusFilterLabel: "Pack status",
+  seasonPacksFilterAll: "All",
+  seasonPacksRefresh: "Refresh",
+  seasonPacksActivate: "Activate",
+  seasonPacksArchive: "Archive",
+  seasonPacksActivateConfirm: "Activate this pack? Its demand profiles start feeding the reorder suggestions the moment the window covers the day.",
+  seasonPacksArchiveConfirm: "Archive this pack? There is no way back — the plan closes for good and its profiles stop feeding.",
+  seasonPacksActivatedNotice: "Pack activated",
+  seasonPacksArchivedNotice: "Pack archived",
+  seasonPacksActionFailed: "The action failed",
+  seasonPacksOpen: "Open",
+  seasonPacksWindowDays: "{count} days",
+  seasonPacksFlagOffTitle: "Season packs not enabled",
+  seasonPacksFlagOffNote: "The seasonal family is not enabled for this tenant — check the plan's feature catalog",
+  seasonPacksCreateTitle: "New season pack",
+  seasonPacksNameLabel: "Name (English)",
+  seasonPacksNameArLabel: "Name (Arabic)",
+  seasonPacksKindLabel: "Season kind",
+  seasonPacksWindowStartLabel: "Window start (Gregorian)",
+  seasonPacksWindowEndLabel: "Window end (Gregorian)",
+  seasonPacksNoteLabel: "Note (English)",
+  seasonPacksNoteArLabel: "Note (Arabic)",
+  seasonPacksCreateAction: "Create pack",
+  seasonPacksCreatedNotice: "Pack created (draft)",
+  seasonPacksDerivationTitle: "The derived window (Umm al-Qura)",
+  seasonPacksDerivationHint: "The Umm al-Qura tabular table is the single source — Ramadan is the whole month 9, Eid is the first three days of Shawwal, Hajj is the first thirteen days of Dhul-Hijjah",
+  seasonPacksDerivationAhLabel: "Hijri year (AH)",
+  seasonPacksDerivationLoadAction: "Derive window",
+  seasonPacksDerivationWindowLabel: "Derived Gregorian window",
+  seasonPacksDerivationLengthLabel: "Length (days)",
+  seasonPacksDerivationHijriMonthLabel: "Hijri month",
+  seasonPacksDerivationApplyAction: "Apply the derived window",
+  seasonPacksDerivationCustomNote: "A custom window is never derived — the owner types it",
+  seasonPacksDerivationFailed: "The window could not be derived",
+  seasonPacksDerivationChip: "requires verification",
+  seasonPacksTemplateTitle: "Seasonal budget template",
+  seasonPacksTemplateAccountLabel: "Account",
+  seasonPacksTemplateAmountLabel: "Amount",
+  seasonPacksTemplateAddLine: "Add line",
+  seasonPacksTemplateRemoveLine: "Remove line",
+  seasonPacksTemplateEmpty: "No template lines yet",
+  seasonPacksTemplateLinesCount: "Template lines",
+  seasonPacksPatternTitle: "Weekly shift pattern",
+  seasonPacksPatternHint: "Seven slots, Monday…Sunday — each a shift template or a rostered day off (a null slot = a day off)",
+  seasonPacksPatternDayOff: "Day off",
+  seasonPacksPatternMon: "Monday",
+  seasonPacksPatternTue: "Tuesday",
+  seasonPacksPatternWed: "Wednesday",
+  seasonPacksPatternThu: "Thursday",
+  seasonPacksPatternFri: "Friday",
+  seasonPacksPatternSat: "Saturday",
+  seasonPacksPatternSun: "Sunday",
+  seasonPacksCardOverviewTab: "Overview",
+  seasonPacksCardProfilesTab: "Demand profiles",
+  seasonPacksCardBudgetTab: "Seasonal budget",
+  seasonPacksCardShiftTab: "Shift pattern",
+  seasonPacksCardBackLink: "Back to season packs",
+  seasonPacksProfilesTitle: "Seasonal demand profiles",
+  seasonPacksProfilesHint: "Each profile lifts the item's direct demand inside the 043 reorder suggestions — one profile per item; two overlapping seasons never compound",
+  seasonPacksProfilesEmpty: "No demand profiles yet",
+  seasonPacksProfilesItemLabel: "Item",
+  seasonPacksProfilesUpliftLabel: "Uplift %",
+  seasonPacksProfilesUpliftHint: "A non-negative decimal ≤ 10000",
+  seasonPacksProfilesFactorLabel: "Demand factor (optional)",
+  seasonPacksProfilesFactorHint: "A positive decimal ≤ 100 — the whole-season multiplier",
+  seasonPacksProfilesNoteLabel: "Note",
+  seasonPacksProfilesUpsertAction: "Save profile",
+  seasonPacksProfilesUpsertedNotice: "Demand profile saved",
+  seasonPacksProfilesRemoveAction: "Remove",
+  seasonPacksProfilesRemoveConfirm: "Remove this item's demand profile?",
+  seasonPacksProfilesRemovedNotice: "Demand profile removed",
+  seasonPacksProfilesArchivedNote: "The pack is archived — its profile register is closed",
+  seasonPacksProfilesCountLabel: "Demand profiles",
+  seasonPacksBudgetTitle: "Materialize the seasonal budget",
+  seasonPacksBudgetHint: "The template becomes a real DRAFT budget through the existing budgeting planes — spread day-proportionally over the fiscal periods overlapping the window",
+  seasonPacksBudgetYearLabel: "Fiscal year",
+  seasonPacksBudgetNameLabel: "Budget name (optional)",
+  seasonPacksBudgetNoteLabel: "Note (optional)",
+  seasonPacksBudgetMaterializeAction: "Materialize budget",
+  seasonPacksBudgetMaterializedNotice: "The seasonal budget was materialized",
+  seasonPacksBudgetResultCode: "Budget code",
+  seasonPacksBudgetResultLines: "Lines",
+  seasonPacksBudgetResultTotal: "Year total",
+  seasonPacksBudgetOpenAction: "Open the budget",
+  seasonPacksBudgetNoLines: "The template carries no lines — author the template lines first",
+  seasonPacksShiftTitle: "The seasonal shift pattern",
+  seasonPacksShiftAuthorTitle: "Edit the pattern",
+  seasonPacksShiftAuthorHint: "A pure pattern patch stays legal on an ACTIVE pack (the roster's live working config) — everything else freezes at activation",
+  seasonPacksShiftSaveAction: "Save pattern",
+  seasonPacksShiftSavedNotice: "Pattern saved",
+  seasonPacksShiftApplyTitle: "Apply the pattern to employees",
+  seasonPacksShiftApplyHint: "The 045 roster engine applies the pattern verbatim over the pack window — MANUAL cells are preserved",
+  seasonPacksShiftEmployeesLabel: "Employees",
+  seasonPacksShiftApplyAction: "Apply pattern",
+  seasonPacksShiftAppliedNotice: "The seasonal pattern was applied",
+  seasonPacksShiftResultCells: "Cells written",
+  seasonPacksShiftResultManual: "Manual cells preserved",
+  seasonPacksShiftResultDays: "Window days",
+  seasonPacksShiftPatternUnauthored: "The pattern is un-authored — every day is a rostered day off (the shipped default); author the seasonal rotation first",
+  seasonPacksShiftArchivedNote: "The pack is archived — the pattern is read-only",
+  seasonPacksManualIdLabel: "Id (manual)",
+  seasonPacksManualIdHint: "The picker's register read was unavailable — enter the raw id",
 };
 
 export const dictionaries: Record<Locale, Dictionary> = { ar, en };

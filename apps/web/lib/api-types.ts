@@ -11639,3 +11639,87 @@ export interface MapPointsView {
   points: MapPointRow[];
   withoutLocation: number;
 }
+
+// -- PHASE-063 (W-236 — T-06, DF-02): the season packs surface types -----------
+
+/** The season kinds (the 0229 CHECK re-expressed at the view seam). */
+export type SeasonKind = "ramadan" | "hajj" | "eid" | "custom";
+
+/** The pack lifecycle (draft → active → archived, the frozen machine
+ * with NO way back — the board's own action gating renders it). */
+export type SeasonStatus = "draft" | "active" | "archived";
+
+/** GET/POST localization/season-packs → rows (the seasonal register's
+ * own projection: the kind, the Gregorian window, the budget-template
+ * payload, the 7-entry weekly shift pattern, the frozen lifecycle
+ * state, and the demand-profile count). */
+export interface SeasonPackView {
+  id: string;
+  name: string;
+  nameAr: string | null;
+  kind: SeasonKind;
+  windowStart: string;
+  windowEnd: string;
+  budgetTemplate: { lines: readonly { accountId: string; amount: string }[] };
+  shiftPattern: readonly (string | null)[];
+  status: SeasonStatus;
+  note: string | null;
+  noteAr: string | null;
+  version: number;
+  createdAt: string;
+  updatedAt: string;
+  profileCount: number;
+}
+
+/** GET localization/season-packs/:id/demand-profiles → rows (the 043
+ * feed's own authoring register — one profile per (pack, item)). */
+export interface SeasonDemandProfileView {
+  id: string;
+  packId: string;
+  itemId: string;
+  itemSku: string;
+  itemName: string;
+  itemNameAr: string | null;
+  upliftPct: string;
+  demandFactor: string | null;
+  note: string | null;
+  noteAr: string | null;
+  version: number;
+}
+
+/** GET localization/season-windows?kind=&ah= — the Hijri window
+ * DERIVATION read (the Umm al-Qura single source; the create form's
+ * picker). The REQUIRES_VERIFICATION disclosure rides the payload
+ * VERBATIM (the tabular approximation can diverge from official
+ * moon-sighting announcements near month boundaries). */
+export interface SeasonWindowSuggestion {
+  kind: SeasonKind;
+  ah: number;
+  startIso: string;
+  endIso: string;
+  lengthDays: number;
+  source: "umm-alqura-tabular";
+  hijriMonth: { ah: number; month: number; nameEn: string; nameAr: string };
+  requiresVerification: true;
+  noteEn: string;
+  noteAr: string;
+}
+
+/** POST localization/season-packs/:id/budget → the seasonal budget
+ * MATERIALIZATION result (a REAL DRAFT budget through the existing
+ * budgeting planes — the code the owner opens in the workspace). */
+export interface SeasonBudgetMaterialized {
+  budgetId: string;
+  code: string;
+  lineCount: number;
+  yearTotal: string;
+}
+
+/** POST localization/season-packs/:id/shift-pattern → the seasonal
+ * shift APPLY result (the 045 roster engine's own stats — cells
+ * written, MANUAL cells preserved, window days). */
+export interface SeasonShiftApplied {
+  cellsWritten: number;
+  manualPreserved: number;
+  days: number;
+}

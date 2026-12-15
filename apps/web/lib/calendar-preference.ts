@@ -45,6 +45,23 @@ export const PRAYER_HINTS_FEATURE_FLAG = "localization.hijri.prayer-hints";
  * line is the honest floor, never an error surface). */
 export const TAFQEET_FEATURE_FLAG = "localization.tafqeet";
 
+/** PHASE-063 (W-236 — T-06, D-05): THE SEASONS FLAG — the closed
+ * catalog's own family key `localization.seasons` (W-230's
+ * registration, CONSUMED at the season surfaces — never
+ * re-registered). The seasonal board reads it through its OWN
+ * entitlements read, fail-closed OFF (the resolveTafqeetSurface
+ * precedent):
+ *
+ * - a FAILED entitlements read → false (the board renders the honest
+ *   not-enabled state, never an error page);
+ * - the flag ABSENT → false (the W-230 closed catalog's own tenant
+ *   off-switch — an unflagged tenant gets NO seasonal surfaces);
+ * - granted → true (the board renders; the API's own
+ *   RequireFeature/RequirePermissions gates stay the WRITE floor —
+ *   the page's flag read is the honest display floor, never the
+ *   enforcement). */
+export const SEASONS_FEATURE_FLAG = "localization.seasons";
+
 /** The flag-gated calendar preference for the calling user — the value
  * the sampled dual-calendar surfaces pass to their renderers. */
 export async function resolveCalendarPreference(): Promise<CalendarPreference> {
@@ -144,6 +161,29 @@ export async function resolveTafqeetSurface(): Promise<boolean> {
     return false;
   }
   return entitlements.data.featureKeys.includes(TAFQEET_FEATURE_FLAG);
+}
+
+/** PHASE-063 (W-236 — T-06, D-05): THE SEASONS SURFACE RESOLUTION —
+ * the localization.seasons family-flag entitlement read for the
+ * seasonal board's pages (the resolveTafqeetSurface precedent's own
+ * fail-closed OFF shape):
+ *
+ * - a FAILED entitlements read → false (the honest not-enabled
+ *   state, never an error page — the API's own gates stay the
+ *   enforcement floor either way);
+ * - the flag ABSENT → false (the W-230 closed catalog's tenant
+ *   off-switch — an unflagged tenant gets NO seasonal surfaces);
+ * - granted → true (the board + the pack cards render).
+ *
+ * The page's own permission read (localization.seasons.manage from
+ * the session payload) governs the WRITE affordances independently —
+ * the flag gates the FAMILY, the permission gates the ACTS. */
+export async function resolveSeasonsSurface(): Promise<boolean> {
+  const entitlements = await fetchApi<DerivedEntitlements>("tenancy/entitlements");
+  if (!entitlements.ok) {
+    return false;
+  }
+  return entitlements.data.featureKeys.includes(SEASONS_FEATURE_FLAG);
 }
 
 /** The re-export the page-level callers may use (the DEFAULT city —

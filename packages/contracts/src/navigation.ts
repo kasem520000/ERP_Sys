@@ -1342,6 +1342,28 @@ export const NAV_ITEMS: readonly NavItem[] = [
     archetype: "list-search",
     order: 80,
   },
+  // PHASE-063 (W-236 — T-06, D-15): the season packs board — the seasonal
+  // register's own surface (the plan's NAV budget's first of the +3:
+  // المواسم / Season packs, group 8 المحاسبة — the budgets adjacency).
+  // FeatureKey the exact W-230 closed-catalog family flag
+  // `localization.seasons` (BUSINESS+ENTERPRISE, the F1 law); permission
+  // the family's single 0231-seeded management key
+  // `localization.seasons.manage` (the sales.rebates one-key precedent —
+  // one key for the whole family's acts). The pack detail surfaces ride
+  // the same /accounting/season-packs route tree (the one-item-many-
+  // screens shape; the registry row's own route is the board).
+  {
+    id: "localization.seasons",
+    parentGroup: "accounting",
+    label: { ar: "المواسم", en: "Season packs" },
+    icon: "calendar-days",
+    route: "/accounting/season-packs",
+    featureKey: "localization.seasons",
+    permission: "localization.seasons.manage",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 81,
+  },
   // PHASE-048 (W-12 — T-14): the projects WBS board — the tree with the
   // dependencies and the BR-095 leaf-recomputed %-complete rollup, the
   // Gantt-ish timeline, and the EVM tab (the engine's own figures
