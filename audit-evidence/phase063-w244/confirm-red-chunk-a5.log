@@ -1,0 +1,1098 @@
+
+> @erp/api@0.1.0 test:db /home/z/ERP_Sys/apps/api
+> vitest run --config vitest.db.config.ts src/__db__/entitlements.db.spec.ts src/__db__/demo-data.db.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... 
+ok
+
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-15 22:14:15.305 UTC [17619] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-15 22:14:15.306 UTC [17619] LOG:  listening on IPv6 address "::1", port 33939
+2026-12-15 22:14:15.306 UTC [17619] LOG:  listening on IPv4 address "127.0.0.1", port 33939
+
+2026-12-15 22:14:15.306 UTC [17619] LOG:  listening on Unix socket "/tmp/.s.PGSQL.33939"
+
+2026-12-15 22:14:15.308 UTC [17622] LOG:  database system was shut down at 2026-12-15 22:14:15 UTC
+
+2026-12-15 22:14:15.309 UTC [17619] LOG:  database system is ready to accept connections
+
+{"level":30,"time":1797372875005,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1797372875128,"service":"erp-api","module":"notifications","channel":"fcm","disabled":true,"msg":"fcm channel DISABLED (FCM_CREDENTIALS unset) — pushes are logged + dropped as ok:false"}
+2026-12-15 22:14:35.911 UTC [17707] ERROR:  new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+2026-12-15 22:14:35.911 UTC [17707] STATEMENT:  
+	    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+	    VALUES ($1, erp.current_tenant_id(), $2,
+	            $3, $4)
+	    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+	      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+	          updated_at = now(), version = entitlements.version + 1
+	    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+	  source, expires_at AS "expiresAt"
+	  
+
+2026-12-15 22:14:36.179 UTC [17707] ERROR:  new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+2026-12-15 22:14:36.179 UTC [17707] STATEMENT:  
+	    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+	    VALUES ($1, erp.current_tenant_id(), $2,
+	            $3, $4)
+	    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+	      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+	          updated_at = now(), version = entitlements.version + 1
+	    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+	  source, expires_at AS "expiresAt"
+	  
+
+2026-12-15 22:14:36.387 UTC [17707] ERROR:  new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+2026-12-15 22:14:36.387 UTC [17707] STATEMENT:  
+	    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+	    VALUES ($1, erp.current_tenant_id(), $2,
+	            $3, $4)
+	    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+	      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+	          updated_at = now(), version = entitlements.version + 1
+	    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+	  source, expires_at AS "expiresAt"
+	  
+
+2026-12-15 22:14:36.597 UTC [17707] ERROR:  new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+2026-12-15 22:14:36.597 UTC [17707] STATEMENT:  
+	    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+	    VALUES ($1, erp.current_tenant_id(), $2,
+	            $3, $4)
+	    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+	      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+	          updated_at = now(), version = entitlements.version + 1
+	    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+	  source, expires_at AS "expiresAt"
+	  
+
+2026-12-15 22:14:36.797 UTC [17707] ERROR:  new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+2026-12-15 22:14:36.797 UTC [17707] STATEMENT:  
+	    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+	    VALUES ($1, erp.current_tenant_id(), $2,
+	            $3, $4)
+	    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+	      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+	          updated_at = now(), version = entitlements.version + 1
+	    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+	  source, expires_at AS "expiresAt"
+	  
+
+2026-12-15 22:14:37.003 UTC [17707] ERROR:  new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+2026-12-15 22:14:37.003 UTC [17707] STATEMENT:  
+	    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+	    VALUES ($1, erp.current_tenant_id(), $2,
+	            $3, $4)
+	    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+	      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+	          updated_at = now(), version = entitlements.version + 1
+	    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+	  source, expires_at AS "expiresAt"
+	  
+
+2026-12-15 22:14:37.211 UTC [17707] ERROR:  new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+2026-12-15 22:14:37.211 UTC [17707] STATEMENT:  
+	    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+	    VALUES ($1, erp.current_tenant_id(), $2,
+	            $3, $4)
+	    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+	      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+	          updated_at = now(), version = entitlements.version + 1
+	    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+	  source, expires_at AS "expiresAt"
+	  
+
+2026-12-15 22:14:37.435 UTC [17707] ERROR:  new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+2026-12-15 22:14:37.435 UTC [17707] STATEMENT:  
+	    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+	    VALUES ($1, erp.current_tenant_id(), $2,
+	            $3, $4)
+	    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+	      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+	          updated_at = now(), version = entitlements.version + 1
+	    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+	  source, expires_at AS "expiresAt"
+	  
+
+2026-12-15 22:14:37.643 UTC [17707] ERROR:  new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+2026-12-15 22:14:37.643 UTC [17707] STATEMENT:  
+	    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+	    VALUES ($1, erp.current_tenant_id(), $2,
+	            $3, $4)
+	    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+	      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+	          updated_at = now(), version = entitlements.version + 1
+	    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+	  source, expires_at AS "expiresAt"
+	  
+
+2026-12-15 22:14:37.852 UTC [17707] ERROR:  new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+2026-12-15 22:14:37.852 UTC [17707] STATEMENT:  
+	    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+	    VALUES ($1, erp.current_tenant_id(), $2,
+	            $3, $4)
+	    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+	      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+	          updated_at = now(), version = entitlements.version + 1
+	    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+	  source, expires_at AS "expiresAt"
+	  
+
+2026-12-15 22:14:38.063 UTC [17707] ERROR:  new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+2026-12-15 22:14:38.063 UTC [17707] STATEMENT:  
+	    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+	    VALUES ($1, erp.current_tenant_id(), $2,
+	            $3, $4)
+	    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+	      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+	          updated_at = now(), version = entitlements.version + 1
+	    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+	  source, expires_at AS "expiresAt"
+	  
+
+2026-12-15 22:14:38.278 UTC [17707] ERROR:  new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+2026-12-15 22:14:38.278 UTC [17707] STATEMENT:  
+	    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+	    VALUES ($1, erp.current_tenant_id(), $2,
+	            $3, $4)
+	    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+	      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+	          updated_at = now(), version = entitlements.version + 1
+	    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+	  source, expires_at AS "expiresAt"
+	  
+
+2026-12-15 22:14:38.477 UTC [17707] ERROR:  new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+2026-12-15 22:14:38.477 UTC [17707] STATEMENT:  
+	    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+	    VALUES ($1, erp.current_tenant_id(), $2,
+	            $3, $4)
+	    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+	      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+	          updated_at = now(), version = entitlements.version + 1
+	    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+	  source, expires_at AS "expiresAt"
+	  
+
+2026-12-15 22:14:38.679 UTC [17707] ERROR:  new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+2026-12-15 22:14:38.679 UTC [17707] STATEMENT:  
+	    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+	    VALUES ($1, erp.current_tenant_id(), $2,
+	            $3, $4)
+	    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+	      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+	          updated_at = now(), version = entitlements.version + 1
+	    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+	  source, expires_at AS "expiresAt"
+	  
+
+{"level":30,"time":1797372878691,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ❯ src/__db__/demo-data.db.spec.ts (15 tests | 14 failed) 3991ms
+   ✓ acceptance 7 — the 13-template one-click coverage > the registry exposes exactly these 13 keys (drift guard) 19ms
+   × acceptance 7 — the 13-template one-click coverage > industry.professional_services: seeds, posts through the engine, re-run is a no-op 395ms
+     → Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bc5-9487-7000-a2fb-0d05cff006c1,localization.hijri.prayer-hints,TRIAL,2026-12-29T22:14:35.670Z
+   × acceptance 7 — the 13-template one-click coverage > industry.retail: seeds, posts through the engine, re-run is a no-op 259ms
+     → Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bc5-9592-7004-ac6d-6cb5c4161be3,localization.hijri.prayer-hints,TRIAL,2026-12-29T22:14:36.083Z
+   × acceptance 7 — the 13-template one-click coverage > industry.restaurant: seeds, posts through the engine, re-run is a no-op 211ms
+     → Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bc5-9663-7005-88e5-b04a1c8abb5e,localization.hijri.prayer-hints,TRIAL,2026-12-29T22:14:36.314Z
+   × acceptance 7 — the 13-template one-click coverage > industry.grocery: seeds, posts through the engine, re-run is a no-op 207ms
+     → Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bc5-9735-7000-99c9-cd9fcc92c433,localization.hijri.prayer-hints,TRIAL,2026-12-29T22:14:36.535Z
+   × acceptance 7 — the 13-template one-click coverage > industry.wholesale: seeds, posts through the engine, re-run is a no-op 200ms
+     → Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bc5-97fd-7003-87c2-b00dc1c36916,localization.hijri.prayer-hints,TRIAL,2026-12-29T22:14:36.733Z
+   × acceptance 7 — the 13-template one-click coverage > industry.electronics: seeds, posts through the engine, re-run is a no-op 206ms
+     → Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bc5-98ca-7004-8bc2-02324afdba3b,localization.hijri.prayer-hints,TRIAL,2026-12-29T22:14:36.936Z
+   × acceptance 7 — the 13-template one-click coverage > industry.rental_logistics: seeds, posts through the engine, re-run is a no-op 209ms
+     → Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bc5-999b-7002-8055-11b88df2af09,localization.hijri.prayer-hints,TRIAL,2026-12-29T22:14:37.138Z
+   × acceptance 7 — the 13-template one-click coverage > industry.healthcare: seeds, posts through the engine, re-run is a no-op 223ms
+     → Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bc5-9a7a-7005-ba2f-97b473df7085,localization.hijri.prayer-hints,TRIAL,2026-12-29T22:14:37.351Z
+   × acceptance 7 — the 13-template one-click coverage > industry.education: seeds, posts through the engine, re-run is a no-op 208ms
+     → Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bc5-9b4b-7000-8daf-9937994503ab,localization.hijri.prayer-hints,TRIAL,2026-12-29T22:14:37.571Z
+   × acceptance 7 — the 13-template one-click coverage > industry.agriculture: seeds, posts through the engine, re-run is a no-op 209ms
+     → Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bc5-9c1c-7004-9336-ecb16b4085a3,localization.hijri.prayer-hints,TRIAL,2026-12-29T22:14:37.775Z
+   × acceptance 7 — the 13-template one-click coverage > industry.automotive: seeds, posts through the engine, re-run is a no-op 211ms
+     → Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bc5-9cef-7001-8301-b3eaf056c6ab,localization.hijri.prayer-hints,TRIAL,2026-12-29T22:14:37.985Z
+   × acceptance 7 — the 13-template one-click coverage > industry.distribution: seeds, posts through the engine, re-run is a no-op 216ms
+     → Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bc5-9dc6-7002-9234-ff698ec90250,localization.hijri.prayer-hints,TRIAL,2026-12-29T22:14:38.220Z
+   × acceptance 7 — the 13-template one-click coverage > industry.food_manufacturing: seeds, posts through the engine, re-run is a no-op 198ms
+     → Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bc5-9e8d-7001-97ec-71e224626649,localization.hijri.prayer-hints,TRIAL,2026-12-29T22:14:38.416Z
+   × acceptance 7 — the 13-template one-click coverage > a tenant carrying posted real documents (no demo markers) refuses the seed 202ms
+     → Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bc5-9f57-7002-bc76-9d7e57f4c9ac,localization.hijri.prayer-hints,TRIAL,2026-12-29T22:14:38.617Z
+2026-12-15 22:14:39.010 UTC [17709] ERROR:  new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+2026-12-15 22:14:39.010 UTC [17709] STATEMENT:  
+	    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+	    VALUES ($1, erp.current_tenant_id(), $2,
+	            $3, $4)
+	    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+	      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+	          updated_at = now(), version = entitlements.version + 1
+	    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+	  source, expires_at AS "expiresAt"
+	  
+
+ ❯ src/__db__/entitlements.db.spec.ts (11 tests | 11 skipped) 257ms
+   ↓ entitlements.spec (BR-039 — server-side only, derived UI) > materialization matches the plan's feature_keys exactly
+   ↓ entitlements.spec (BR-039 — server-side only, derived UI) > manual override wins over plan re-materialization while active (§9)
+   ↓ entitlements.spec (BR-039 — server-side only, derived UI) > expiry drops the grant (TRIAL/PROMO expire → inactive)
+   ↓ entitlements.spec (BR-039 — server-side only, derived UI) > revoke removes the key and audits it; unknown keys are rejected loudly
+   ↓ entitlements.spec (BR-039 — server-side only, derived UI) > the enforcement guard 403s a missing key with the typed error (per action)
+   ↓ entitlements.spec (BR-039 — server-side only, derived UI) > platform-scoped routes skip the feature gate (platform plane ≠ plan plane)
+   ↓ dependency-closure.spec (BR-040 — first enforcement) > POS-style activation without its closure lists the SPECIFIC missing keys
+   ↓ dependency-closure.spec (BR-040 — first enforcement) > full closure passes (the positive shape)
+   ↓ dependency-closure.spec (BR-040 — first enforcement) > every catalog edge references a known key (no orphan deps)
+   ↓ dependency-closure.spec (BR-040 — first enforcement) > the seeded plans satisfy BR-040 against the catalog (seed guarantee)
+   ↓ dependency-closure.spec (BR-040 — first enforcement) > plan assignment validates the whole-set closure at apply time
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__db__/entitlements.db.spec.ts [ src/__db__/entitlements.db.spec.ts ]
+Error: Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bc5-a0a1-7005-9ecf-fd6b11a9ba13,localization.hijri.prayer-hints,TRIAL,2026-12-29T22:14:38.907Z
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:73:11
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+    625| }): Promise<EntitlementRow> {
+    626|   const tx = tenantTx();
+    627|   const rows = await tx.execute(sql`
+       |                ^
+    628|     INSERT INTO entitlements (id, tenant_id, feature_key, source, expi…
+    629|     VALUES (${generateUuidV7()}, erp.current_tenant_id(), ${input.feat…
+ ❯ src/modules/tenancy/application/registration-service.ts:248:11
+ ❯ src/modules/tenancy/application/registration-service.ts:202:27
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ RegistrationService.register src/modules/tenancy/application/registration-service.ts:156:20
+ ❯ src/__db__/entitlements.db.spec.ts:61:13
+
+Caused by: error: new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+ ❯ ../../node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+ ❯ ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:149:14
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:71:12
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+ ❯ src/modules/tenancy/application/registration-service.ts:248:11
+ ❯ src/modules/tenancy/application/registration-service.ts:202:27
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ RegistrationService.register src/modules/tenancy/application/registration-service.ts:156:20
+ ❯ src/__db__/entitlements.db.spec.ts:61:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 217, severity: 'ERROR', code: '23514', detail: undefined, hint: undefined, position: undefined, internalPosition: undefined, internalQuery: undefined, where: undefined, schema: 'public', table: 'entitlements', dataType: undefined, constraint: 'ck_entitlements_feature_key_shape', file: 'execMain.c', routine: 'ExecConstraints' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/15]⎯
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 14 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__db__/demo-data.db.spec.ts > acceptance 7 — the 13-template one-click coverage > industry.professional_services: seeds, posts through the engine, re-run is a no-op
+Error: Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bc5-9487-7000-a2fb-0d05cff006c1,localization.hijri.prayer-hints,TRIAL,2026-12-29T22:14:35.670Z
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:73:11
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+    625| }): Promise<EntitlementRow> {
+    626|   const tx = tenantTx();
+    627|   const rows = await tx.execute(sql`
+       |                ^
+    628|     INSERT INTO entitlements (id, tenant_id, feature_key, source, expi…
+    629|     VALUES (${generateUuidV7()}, erp.current_tenant_id(), ${input.feat…
+ ❯ src/modules/tenancy/application/registration-service.ts:248:11
+ ❯ src/modules/tenancy/application/registration-service.ts:202:27
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ RegistrationService.register src/modules/tenancy/application/registration-service.ts:156:20
+ ❯ registerShowcaseTenant src/__db__/demo-data.db.spec.ts:62:22
+ ❯ src/__db__/demo-data.db.spec.ts:134:37
+
+Caused by: error: new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+ ❯ ../../node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+ ❯ ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:149:14
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:71:12
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+ ❯ src/modules/tenancy/application/registration-service.ts:248:11
+ ❯ src/modules/tenancy/application/registration-service.ts:202:27
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ RegistrationService.register src/modules/tenancy/application/registration-service.ts:156:20
+ ❯ registerShowcaseTenant src/__db__/demo-data.db.spec.ts:62:22
+ ❯ src/__db__/demo-data.db.spec.ts:134:37
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 217, severity: 'ERROR', code: '23514', detail: undefined, hint: undefined, position: undefined, internalPosition: undefined, internalQuery: undefined, where: undefined, schema: 'public', table: 'entitlements', dataType: undefined, constraint: 'ck_entitlements_feature_key_shape', file: 'execMain.c', routine: 'ExecConstraints' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/15]⎯
+
+ FAIL  src/__db__/demo-data.db.spec.ts > acceptance 7 — the 13-template one-click coverage > industry.retail: seeds, posts through the engine, re-run is a no-op
+Error: Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bc5-9592-7004-ac6d-6cb5c4161be3,localization.hijri.prayer-hints,TRIAL,2026-12-29T22:14:36.083Z
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:73:11
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+    625| }): Promise<EntitlementRow> {
+    626|   const tx = tenantTx();
+    627|   const rows = await tx.execute(sql`
+       |                ^
+    628|     INSERT INTO entitlements (id, tenant_id, feature_key, source, expi…
+    629|     VALUES (${generateUuidV7()}, erp.current_tenant_id(), ${input.feat…
+ ❯ src/modules/tenancy/application/registration-service.ts:248:11
+ ❯ src/modules/tenancy/application/registration-service.ts:202:27
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ RegistrationService.register src/modules/tenancy/application/registration-service.ts:156:20
+ ❯ registerShowcaseTenant src/__db__/demo-data.db.spec.ts:62:22
+ ❯ src/__db__/demo-data.db.spec.ts:134:37
+
+Caused by: error: new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+ ❯ ../../node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+ ❯ ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:149:14
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:71:12
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+ ❯ src/modules/tenancy/application/registration-service.ts:248:11
+ ❯ src/modules/tenancy/application/registration-service.ts:202:27
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ RegistrationService.register src/modules/tenancy/application/registration-service.ts:156:20
+ ❯ registerShowcaseTenant src/__db__/demo-data.db.spec.ts:62:22
+ ❯ src/__db__/demo-data.db.spec.ts:134:37
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 217, severity: 'ERROR', code: '23514', detail: undefined, hint: undefined, position: undefined, internalPosition: undefined, internalQuery: undefined, where: undefined, schema: 'public', table: 'entitlements', dataType: undefined, constraint: 'ck_entitlements_feature_key_shape', file: 'execMain.c', routine: 'ExecConstraints' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/15]⎯
+
+ FAIL  src/__db__/demo-data.db.spec.ts > acceptance 7 — the 13-template one-click coverage > industry.restaurant: seeds, posts through the engine, re-run is a no-op
+Error: Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bc5-9663-7005-88e5-b04a1c8abb5e,localization.hijri.prayer-hints,TRIAL,2026-12-29T22:14:36.314Z
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:73:11
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+    625| }): Promise<EntitlementRow> {
+    626|   const tx = tenantTx();
+    627|   const rows = await tx.execute(sql`
+       |                ^
+    628|     INSERT INTO entitlements (id, tenant_id, feature_key, source, expi…
+    629|     VALUES (${generateUuidV7()}, erp.current_tenant_id(), ${input.feat…
+ ❯ src/modules/tenancy/application/registration-service.ts:248:11
+ ❯ src/modules/tenancy/application/registration-service.ts:202:27
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ RegistrationService.register src/modules/tenancy/application/registration-service.ts:156:20
+ ❯ registerShowcaseTenant src/__db__/demo-data.db.spec.ts:62:22
+ ❯ src/__db__/demo-data.db.spec.ts:134:37
+
+Caused by: error: new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+ ❯ ../../node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+ ❯ ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:149:14
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:71:12
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+ ❯ src/modules/tenancy/application/registration-service.ts:248:11
+ ❯ src/modules/tenancy/application/registration-service.ts:202:27
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ RegistrationService.register src/modules/tenancy/application/registration-service.ts:156:20
+ ❯ registerShowcaseTenant src/__db__/demo-data.db.spec.ts:62:22
+ ❯ src/__db__/demo-data.db.spec.ts:134:37
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 217, severity: 'ERROR', code: '23514', detail: undefined, hint: undefined, position: undefined, internalPosition: undefined, internalQuery: undefined, where: undefined, schema: 'public', table: 'entitlements', dataType: undefined, constraint: 'ck_entitlements_feature_key_shape', file: 'execMain.c', routine: 'ExecConstraints' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/15]⎯
+
+ FAIL  src/__db__/demo-data.db.spec.ts > acceptance 7 — the 13-template one-click coverage > industry.grocery: seeds, posts through the engine, re-run is a no-op
+Error: Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bc5-9735-7000-99c9-cd9fcc92c433,localization.hijri.prayer-hints,TRIAL,2026-12-29T22:14:36.535Z
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:73:11
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+    625| }): Promise<EntitlementRow> {
+    626|   const tx = tenantTx();
+    627|   const rows = await tx.execute(sql`
+       |                ^
+    628|     INSERT INTO entitlements (id, tenant_id, feature_key, source, expi…
+    629|     VALUES (${generateUuidV7()}, erp.current_tenant_id(), ${input.feat…
+ ❯ src/modules/tenancy/application/registration-service.ts:248:11
+ ❯ src/modules/tenancy/application/registration-service.ts:202:27
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ RegistrationService.register src/modules/tenancy/application/registration-service.ts:156:20
+ ❯ registerShowcaseTenant src/__db__/demo-data.db.spec.ts:62:22
+ ❯ src/__db__/demo-data.db.spec.ts:134:37
+
+Caused by: error: new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+ ❯ ../../node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+ ❯ ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:149:14
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:71:12
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+ ❯ src/modules/tenancy/application/registration-service.ts:248:11
+ ❯ src/modules/tenancy/application/registration-service.ts:202:27
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ RegistrationService.register src/modules/tenancy/application/registration-service.ts:156:20
+ ❯ registerShowcaseTenant src/__db__/demo-data.db.spec.ts:62:22
+ ❯ src/__db__/demo-data.db.spec.ts:134:37
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 217, severity: 'ERROR', code: '23514', detail: undefined, hint: undefined, position: undefined, internalPosition: undefined, internalQuery: undefined, where: undefined, schema: 'public', table: 'entitlements', dataType: undefined, constraint: 'ck_entitlements_feature_key_shape', file: 'execMain.c', routine: 'ExecConstraints' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/15]⎯
+
+ FAIL  src/__db__/demo-data.db.spec.ts > acceptance 7 — the 13-template one-click coverage > industry.wholesale: seeds, posts through the engine, re-run is a no-op
+Error: Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bc5-97fd-7003-87c2-b00dc1c36916,localization.hijri.prayer-hints,TRIAL,2026-12-29T22:14:36.733Z
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:73:11
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+    625| }): Promise<EntitlementRow> {
+    626|   const tx = tenantTx();
+    627|   const rows = await tx.execute(sql`
+       |                ^
+    628|     INSERT INTO entitlements (id, tenant_id, feature_key, source, expi…
+    629|     VALUES (${generateUuidV7()}, erp.current_tenant_id(), ${input.feat…
+ ❯ src/modules/tenancy/application/registration-service.ts:248:11
+ ❯ src/modules/tenancy/application/registration-service.ts:202:27
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ RegistrationService.register src/modules/tenancy/application/registration-service.ts:156:20
+ ❯ registerShowcaseTenant src/__db__/demo-data.db.spec.ts:62:22
+ ❯ src/__db__/demo-data.db.spec.ts:134:37
+
+Caused by: error: new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+ ❯ ../../node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+ ❯ ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:149:14
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:71:12
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+ ❯ src/modules/tenancy/application/registration-service.ts:248:11
+ ❯ src/modules/tenancy/application/registration-service.ts:202:27
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ RegistrationService.register src/modules/tenancy/application/registration-service.ts:156:20
+ ❯ registerShowcaseTenant src/__db__/demo-data.db.spec.ts:62:22
+ ❯ src/__db__/demo-data.db.spec.ts:134:37
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 217, severity: 'ERROR', code: '23514', detail: undefined, hint: undefined, position: undefined, internalPosition: undefined, internalQuery: undefined, where: undefined, schema: 'public', table: 'entitlements', dataType: undefined, constraint: 'ck_entitlements_feature_key_shape', file: 'execMain.c', routine: 'ExecConstraints' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/15]⎯
+
+ FAIL  src/__db__/demo-data.db.spec.ts > acceptance 7 — the 13-template one-click coverage > industry.electronics: seeds, posts through the engine, re-run is a no-op
+Error: Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bc5-98ca-7004-8bc2-02324afdba3b,localization.hijri.prayer-hints,TRIAL,2026-12-29T22:14:36.936Z
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:73:11
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+    625| }): Promise<EntitlementRow> {
+    626|   const tx = tenantTx();
+    627|   const rows = await tx.execute(sql`
+       |                ^
+    628|     INSERT INTO entitlements (id, tenant_id, feature_key, source, expi…
+    629|     VALUES (${generateUuidV7()}, erp.current_tenant_id(), ${input.feat…
+ ❯ src/modules/tenancy/application/registration-service.ts:248:11
+ ❯ src/modules/tenancy/application/registration-service.ts:202:27
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ RegistrationService.register src/modules/tenancy/application/registration-service.ts:156:20
+ ❯ registerShowcaseTenant src/__db__/demo-data.db.spec.ts:62:22
+ ❯ src/__db__/demo-data.db.spec.ts:134:37
+
+Caused by: error: new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+ ❯ ../../node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+ ❯ ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:149:14
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:71:12
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+ ❯ src/modules/tenancy/application/registration-service.ts:248:11
+ ❯ src/modules/tenancy/application/registration-service.ts:202:27
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ RegistrationService.register src/modules/tenancy/application/registration-service.ts:156:20
+ ❯ registerShowcaseTenant src/__db__/demo-data.db.spec.ts:62:22
+ ❯ src/__db__/demo-data.db.spec.ts:134:37
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 217, severity: 'ERROR', code: '23514', detail: undefined, hint: undefined, position: undefined, internalPosition: undefined, internalQuery: undefined, where: undefined, schema: 'public', table: 'entitlements', dataType: undefined, constraint: 'ck_entitlements_feature_key_shape', file: 'execMain.c', routine: 'ExecConstraints' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/15]⎯
+
+ FAIL  src/__db__/demo-data.db.spec.ts > acceptance 7 — the 13-template one-click coverage > industry.rental_logistics: seeds, posts through the engine, re-run is a no-op
+Error: Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bc5-999b-7002-8055-11b88df2af09,localization.hijri.prayer-hints,TRIAL,2026-12-29T22:14:37.138Z
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:73:11
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+    625| }): Promise<EntitlementRow> {
+    626|   const tx = tenantTx();
+    627|   const rows = await tx.execute(sql`
+       |                ^
+    628|     INSERT INTO entitlements (id, tenant_id, feature_key, source, expi…
+    629|     VALUES (${generateUuidV7()}, erp.current_tenant_id(), ${input.feat…
+ ❯ src/modules/tenancy/application/registration-service.ts:248:11
+ ❯ src/modules/tenancy/application/registration-service.ts:202:27
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ RegistrationService.register src/modules/tenancy/application/registration-service.ts:156:20
+ ❯ registerShowcaseTenant src/__db__/demo-data.db.spec.ts:62:22
+ ❯ src/__db__/demo-data.db.spec.ts:134:37
+
+Caused by: error: new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+ ❯ ../../node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+ ❯ ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:149:14
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:71:12
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+ ❯ src/modules/tenancy/application/registration-service.ts:248:11
+ ❯ src/modules/tenancy/application/registration-service.ts:202:27
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ RegistrationService.register src/modules/tenancy/application/registration-service.ts:156:20
+ ❯ registerShowcaseTenant src/__db__/demo-data.db.spec.ts:62:22
+ ❯ src/__db__/demo-data.db.spec.ts:134:37
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 217, severity: 'ERROR', code: '23514', detail: undefined, hint: undefined, position: undefined, internalPosition: undefined, internalQuery: undefined, where: undefined, schema: 'public', table: 'entitlements', dataType: undefined, constraint: 'ck_entitlements_feature_key_shape', file: 'execMain.c', routine: 'ExecConstraints' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/15]⎯
+
+ FAIL  src/__db__/demo-data.db.spec.ts > acceptance 7 — the 13-template one-click coverage > industry.healthcare: seeds, posts through the engine, re-run is a no-op
+Error: Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bc5-9a7a-7005-ba2f-97b473df7085,localization.hijri.prayer-hints,TRIAL,2026-12-29T22:14:37.351Z
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:73:11
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+    625| }): Promise<EntitlementRow> {
+    626|   const tx = tenantTx();
+    627|   const rows = await tx.execute(sql`
+       |                ^
+    628|     INSERT INTO entitlements (id, tenant_id, feature_key, source, expi…
+    629|     VALUES (${generateUuidV7()}, erp.current_tenant_id(), ${input.feat…
+ ❯ src/modules/tenancy/application/registration-service.ts:248:11
+ ❯ src/modules/tenancy/application/registration-service.ts:202:27
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ RegistrationService.register src/modules/tenancy/application/registration-service.ts:156:20
+ ❯ registerShowcaseTenant src/__db__/demo-data.db.spec.ts:62:22
+ ❯ src/__db__/demo-data.db.spec.ts:134:37
+
+Caused by: error: new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+ ❯ ../../node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+ ❯ ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:149:14
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:71:12
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+ ❯ src/modules/tenancy/application/registration-service.ts:248:11
+ ❯ src/modules/tenancy/application/registration-service.ts:202:27
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ RegistrationService.register src/modules/tenancy/application/registration-service.ts:156:20
+ ❯ registerShowcaseTenant src/__db__/demo-data.db.spec.ts:62:22
+ ❯ src/__db__/demo-data.db.spec.ts:134:37
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 217, severity: 'ERROR', code: '23514', detail: undefined, hint: undefined, position: undefined, internalPosition: undefined, internalQuery: undefined, where: undefined, schema: 'public', table: 'entitlements', dataType: undefined, constraint: 'ck_entitlements_feature_key_shape', file: 'execMain.c', routine: 'ExecConstraints' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/15]⎯
+
+ FAIL  src/__db__/demo-data.db.spec.ts > acceptance 7 — the 13-template one-click coverage > industry.education: seeds, posts through the engine, re-run is a no-op
+Error: Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bc5-9b4b-7000-8daf-9937994503ab,localization.hijri.prayer-hints,TRIAL,2026-12-29T22:14:37.571Z
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:73:11
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+    625| }): Promise<EntitlementRow> {
+    626|   const tx = tenantTx();
+    627|   const rows = await tx.execute(sql`
+       |                ^
+    628|     INSERT INTO entitlements (id, tenant_id, feature_key, source, expi…
+    629|     VALUES (${generateUuidV7()}, erp.current_tenant_id(), ${input.feat…
+ ❯ src/modules/tenancy/application/registration-service.ts:248:11
+ ❯ src/modules/tenancy/application/registration-service.ts:202:27
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ RegistrationService.register src/modules/tenancy/application/registration-service.ts:156:20
+ ❯ registerShowcaseTenant src/__db__/demo-data.db.spec.ts:62:22
+ ❯ src/__db__/demo-data.db.spec.ts:134:37
+
+Caused by: error: new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+ ❯ ../../node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+ ❯ ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:149:14
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:71:12
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+ ❯ src/modules/tenancy/application/registration-service.ts:248:11
+ ❯ src/modules/tenancy/application/registration-service.ts:202:27
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ RegistrationService.register src/modules/tenancy/application/registration-service.ts:156:20
+ ❯ registerShowcaseTenant src/__db__/demo-data.db.spec.ts:62:22
+ ❯ src/__db__/demo-data.db.spec.ts:134:37
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 217, severity: 'ERROR', code: '23514', detail: undefined, hint: undefined, position: undefined, internalPosition: undefined, internalQuery: undefined, where: undefined, schema: 'public', table: 'entitlements', dataType: undefined, constraint: 'ck_entitlements_feature_key_shape', file: 'execMain.c', routine: 'ExecConstraints' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/15]⎯
+
+ FAIL  src/__db__/demo-data.db.spec.ts > acceptance 7 — the 13-template one-click coverage > industry.agriculture: seeds, posts through the engine, re-run is a no-op
+Error: Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bc5-9c1c-7004-9336-ecb16b4085a3,localization.hijri.prayer-hints,TRIAL,2026-12-29T22:14:37.775Z
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:73:11
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+    625| }): Promise<EntitlementRow> {
+    626|   const tx = tenantTx();
+    627|   const rows = await tx.execute(sql`
+       |                ^
+    628|     INSERT INTO entitlements (id, tenant_id, feature_key, source, expi…
+    629|     VALUES (${generateUuidV7()}, erp.current_tenant_id(), ${input.feat…
+ ❯ src/modules/tenancy/application/registration-service.ts:248:11
+ ❯ src/modules/tenancy/application/registration-service.ts:202:27
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ RegistrationService.register src/modules/tenancy/application/registration-service.ts:156:20
+ ❯ registerShowcaseTenant src/__db__/demo-data.db.spec.ts:62:22
+ ❯ src/__db__/demo-data.db.spec.ts:134:37
+
+Caused by: error: new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+ ❯ ../../node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+ ❯ ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:149:14
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:71:12
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+ ❯ src/modules/tenancy/application/registration-service.ts:248:11
+ ❯ src/modules/tenancy/application/registration-service.ts:202:27
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ RegistrationService.register src/modules/tenancy/application/registration-service.ts:156:20
+ ❯ registerShowcaseTenant src/__db__/demo-data.db.spec.ts:62:22
+ ❯ src/__db__/demo-data.db.spec.ts:134:37
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 217, severity: 'ERROR', code: '23514', detail: undefined, hint: undefined, position: undefined, internalPosition: undefined, internalQuery: undefined, where: undefined, schema: 'public', table: 'entitlements', dataType: undefined, constraint: 'ck_entitlements_feature_key_shape', file: 'execMain.c', routine: 'ExecConstraints' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/15]⎯
+
+ FAIL  src/__db__/demo-data.db.spec.ts > acceptance 7 — the 13-template one-click coverage > industry.automotive: seeds, posts through the engine, re-run is a no-op
+Error: Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bc5-9cef-7001-8301-b3eaf056c6ab,localization.hijri.prayer-hints,TRIAL,2026-12-29T22:14:37.985Z
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:73:11
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+    625| }): Promise<EntitlementRow> {
+    626|   const tx = tenantTx();
+    627|   const rows = await tx.execute(sql`
+       |                ^
+    628|     INSERT INTO entitlements (id, tenant_id, feature_key, source, expi…
+    629|     VALUES (${generateUuidV7()}, erp.current_tenant_id(), ${input.feat…
+ ❯ src/modules/tenancy/application/registration-service.ts:248:11
+ ❯ src/modules/tenancy/application/registration-service.ts:202:27
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ RegistrationService.register src/modules/tenancy/application/registration-service.ts:156:20
+ ❯ registerShowcaseTenant src/__db__/demo-data.db.spec.ts:62:22
+ ❯ src/__db__/demo-data.db.spec.ts:134:37
+
+Caused by: error: new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+ ❯ ../../node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+ ❯ ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:149:14
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:71:12
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+ ❯ src/modules/tenancy/application/registration-service.ts:248:11
+ ❯ src/modules/tenancy/application/registration-service.ts:202:27
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ RegistrationService.register src/modules/tenancy/application/registration-service.ts:156:20
+ ❯ registerShowcaseTenant src/__db__/demo-data.db.spec.ts:62:22
+ ❯ src/__db__/demo-data.db.spec.ts:134:37
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 217, severity: 'ERROR', code: '23514', detail: undefined, hint: undefined, position: undefined, internalPosition: undefined, internalQuery: undefined, where: undefined, schema: 'public', table: 'entitlements', dataType: undefined, constraint: 'ck_entitlements_feature_key_shape', file: 'execMain.c', routine: 'ExecConstraints' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/15]⎯
+
+ FAIL  src/__db__/demo-data.db.spec.ts > acceptance 7 — the 13-template one-click coverage > industry.distribution: seeds, posts through the engine, re-run is a no-op
+Error: Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bc5-9dc6-7002-9234-ff698ec90250,localization.hijri.prayer-hints,TRIAL,2026-12-29T22:14:38.220Z
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:73:11
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+    625| }): Promise<EntitlementRow> {
+    626|   const tx = tenantTx();
+    627|   const rows = await tx.execute(sql`
+       |                ^
+    628|     INSERT INTO entitlements (id, tenant_id, feature_key, source, expi…
+    629|     VALUES (${generateUuidV7()}, erp.current_tenant_id(), ${input.feat…
+ ❯ src/modules/tenancy/application/registration-service.ts:248:11
+ ❯ src/modules/tenancy/application/registration-service.ts:202:27
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ RegistrationService.register src/modules/tenancy/application/registration-service.ts:156:20
+ ❯ registerShowcaseTenant src/__db__/demo-data.db.spec.ts:62:22
+ ❯ src/__db__/demo-data.db.spec.ts:134:37
+
+Caused by: error: new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+ ❯ ../../node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+ ❯ ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:149:14
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:71:12
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+ ❯ src/modules/tenancy/application/registration-service.ts:248:11
+ ❯ src/modules/tenancy/application/registration-service.ts:202:27
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ RegistrationService.register src/modules/tenancy/application/registration-service.ts:156:20
+ ❯ registerShowcaseTenant src/__db__/demo-data.db.spec.ts:62:22
+ ❯ src/__db__/demo-data.db.spec.ts:134:37
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 217, severity: 'ERROR', code: '23514', detail: undefined, hint: undefined, position: undefined, internalPosition: undefined, internalQuery: undefined, where: undefined, schema: 'public', table: 'entitlements', dataType: undefined, constraint: 'ck_entitlements_feature_key_shape', file: 'execMain.c', routine: 'ExecConstraints' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/15]⎯
+
+ FAIL  src/__db__/demo-data.db.spec.ts > acceptance 7 — the 13-template one-click coverage > industry.food_manufacturing: seeds, posts through the engine, re-run is a no-op
+Error: Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bc5-9e8d-7001-97ec-71e224626649,localization.hijri.prayer-hints,TRIAL,2026-12-29T22:14:38.416Z
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:73:11
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+    625| }): Promise<EntitlementRow> {
+    626|   const tx = tenantTx();
+    627|   const rows = await tx.execute(sql`
+       |                ^
+    628|     INSERT INTO entitlements (id, tenant_id, feature_key, source, expi…
+    629|     VALUES (${generateUuidV7()}, erp.current_tenant_id(), ${input.feat…
+ ❯ src/modules/tenancy/application/registration-service.ts:248:11
+ ❯ src/modules/tenancy/application/registration-service.ts:202:27
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ RegistrationService.register src/modules/tenancy/application/registration-service.ts:156:20
+ ❯ registerShowcaseTenant src/__db__/demo-data.db.spec.ts:62:22
+ ❯ src/__db__/demo-data.db.spec.ts:134:37
+
+Caused by: error: new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+ ❯ ../../node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+ ❯ ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:149:14
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:71:12
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+ ❯ src/modules/tenancy/application/registration-service.ts:248:11
+ ❯ src/modules/tenancy/application/registration-service.ts:202:27
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ RegistrationService.register src/modules/tenancy/application/registration-service.ts:156:20
+ ❯ registerShowcaseTenant src/__db__/demo-data.db.spec.ts:62:22
+ ❯ src/__db__/demo-data.db.spec.ts:134:37
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 217, severity: 'ERROR', code: '23514', detail: undefined, hint: undefined, position: undefined, internalPosition: undefined, internalQuery: undefined, where: undefined, schema: 'public', table: 'entitlements', dataType: undefined, constraint: 'ck_entitlements_feature_key_shape', file: 'execMain.c', routine: 'ExecConstraints' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/15]⎯
+
+ FAIL  src/__db__/demo-data.db.spec.ts > acceptance 7 — the 13-template one-click coverage > a tenant carrying posted real documents (no demo markers) refuses the seed
+Error: Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bc5-9f57-7002-bc76-9d7e57f4c9ac,localization.hijri.prayer-hints,TRIAL,2026-12-29T22:14:38.617Z
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:73:11
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+    625| }): Promise<EntitlementRow> {
+    626|   const tx = tenantTx();
+    627|   const rows = await tx.execute(sql`
+       |                ^
+    628|     INSERT INTO entitlements (id, tenant_id, feature_key, source, expi…
+    629|     VALUES (${generateUuidV7()}, erp.current_tenant_id(), ${input.feat…
+ ❯ src/modules/tenancy/application/registration-service.ts:248:11
+ ❯ src/modules/tenancy/application/registration-service.ts:202:27
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ RegistrationService.register src/modules/tenancy/application/registration-service.ts:156:20
+ ❯ registerShowcaseTenant src/__db__/demo-data.db.spec.ts:62:22
+ ❯ src/__db__/demo-data.db.spec.ts:190:35
+
+Caused by: error: new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+ ❯ ../../node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+ ❯ ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:149:14
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:71:12
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+ ❯ src/modules/tenancy/application/registration-service.ts:248:11
+ ❯ src/modules/tenancy/application/registration-service.ts:202:27
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ RegistrationService.register src/modules/tenancy/application/registration-service.ts:156:20
+ ❯ registerShowcaseTenant src/__db__/demo-data.db.spec.ts:62:22
+ ❯ src/__db__/demo-data.db.spec.ts:190:35
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 217, severity: 'ERROR', code: '23514', detail: undefined, hint: undefined, position: undefined, internalPosition: undefined, internalQuery: undefined, where: undefined, schema: 'public', table: 'entitlements', dataType: undefined, constraint: 'ck_entitlements_feature_key_shape', file: 'execMain.c', routine: 'ExecConstraints' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/15]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  14 failed | 1 passed | 11 skipped (26)
+   Start at  22:14:14
+   Duration  24.67s (transform 8.36s, setup 0ms, collect 14.71s, tests 4.25s, environment 0ms, prepare 54ms)
+
+2026-12-15 22:14:39.045 UTC [17619] LOG:  received fast shutdown request
+2026-12-15 22:14:39.045 UTC [17619] LOG:  aborting any active transactions
+2026-12-15 22:14:39.045 UTC [17709] FATAL:  terminating connection due to administrator command
+2026-12-15 22:14:39.047 UTC [17619] LOG:  background worker "logical replication launcher" (PID 17625) exited with exit code 1
+2026-12-15 22:14:39.049 UTC [17620] LOG:  shutting down
+2026-12-15 22:14:39.049 UTC [17620] LOG:  checkpoint starting: shutdown immediate
+
+(node:17679) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:17679) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-12-15 22:14:39.085 UTC [17620] LOG:  checkpoint complete: wrote 4404 buffers (26.9%); 0 WAL file(s) added, 0 removed, 3 recycled; write=0.021 s, sync=0.015 s, total=0.037 s; sync files=4486, longest=0.001 s, average=0.001 s; distance=48324 kB, estimate=48324 kB; lsn=0/440F9D8, redo lsn=0/440F9D8
+
+2026-12-15 22:14:39.094 UTC [17619] LOG:  database system is shut down
+

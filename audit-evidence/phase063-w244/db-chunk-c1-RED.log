@@ -1,0 +1,439 @@
+
+> @erp/api@0.1.0 test:db /home/z/ERP_Sys/apps/api
+> vitest run --config vitest.db.config.ts src/__db__/platform-ops/archival-jobs.db.spec.ts src/__db__/platform-ops/backup-restore-drill.db.spec.ts src/__db__/platform-ops/export-bundle-reconstruction.db.spec.ts src/__db__/platform-ops/finops-allocation.db.spec.ts src/__db__/platform-ops/jobs-console.db.spec.ts src/__db__/platform-ops/quota-engine.db.spec.ts src/__db__/platform-ops/sandbox-expiry.db.spec.ts src/__db__/platform-ops/tenant-ip-allowlist.db.spec.ts src/__db__/platform-ops/auto-drill-sweep.db.spec.ts src/__db__/platform-ops/ops-explain-budgets.db.spec.ts src/__db__/secrets-rotation.db.spec.ts src/__db__/infra/cache-parity.db.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... 
+ok
+
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-15 22:00:17.055 UTC [13695] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-15 22:00:17.056 UTC [13695] LOG:  listening on IPv6 address "::1", port 46575
+2026-12-15 22:00:17.056 UTC [13695] LOG:  listening on IPv4 address "127.0.0.1", port 46575
+
+2026-12-15 22:00:17.056 UTC [13695] LOG:  listening on Unix socket "/tmp/.s.PGSQL.46575"
+
+2026-12-15 22:00:17.057 UTC [13698] LOG:  database system was shut down at 2026-12-15 22:00:17 UTC
+
+2026-12-15 22:00:17.059 UTC [13695] LOG:  database system is ready to accept connections
+
+{"level":30,"time":1797372024155,"service":"erp-api","module":"platform-backups","action":"backup-completed","jobNo":"BK-2026-000001","rows":28,"exportMs":19,"msg":"per-tenant snapshot sealed"}
+{"level":30,"time":1797372024354,"service":"erp-api","module":"platform-backups","action":"drill-record","jobNo":"BK-2026-000002","drillTenantId":"01a27bb8-9574-7000-bc1d-4e62e0e62c26","rows":28,"restoreMs":56,"verifyMs":99,"totalMs":164,"canonicalSha256":"11ccc6e16a983277ed6d28b82b459f62c6dd9d6875b8fb9f3edbc0ac7144210e","sumsParity":true,"msg":"RESTORE DRILL RECORD — restore/verify timings end-to-end with row/sum parity"}
+stdout | src/__db__/platform-ops/backup-restore-drill.db.spec.ts > PHASE-059 W-154 — THE BACKUP/RESTORE SERVICE (H-19 — the recorded drill) > B4 — THE RECORDED DRILL: restore into the fresh sandbox target, verify, record the timings + the zero drift
+=== RESTORE DRILL RECORD (PHASE-059 W-154 — H-19) ===
+source job:              BK-2026-000001
+drill job:              BK-2026-000002
+drill target tenant:    01a27bb8-9574-7000-bc1d-4e62e0e62c26 (DRILL-BK-2026-000001, SANDBOX, 7-day expiry)
+rows restored:           28
+export phase (source):  19ms
+restore phase:          56ms
+verify phase:            99ms
+end-to-end wall:        164ms
+drift (rows):           0 (0 = faithful)
+canonical digest:       11ccc6e16a983277ed6d28b82b459f62c6dd9d6875b8fb9f3edbc0ac7144210e
+sums parity:            true
+verdict:                DRILL PASSED — row/sum parity reconciled
+=========================================================
+
+{"level":50,"time":1797372024408,"service":"erp-api","module":"platform-backups","action":"drill-failed","drillJobId":"01a27bb8-9638-7001-a59c-80614ba2499a","err":{"type":"BackupTargetNotFreshError","message":"restore target '01a27bb8-9638-7000-af2b-0ee345a378c9' already holds catalog data (partners=1) — a restore requires a fresh target","code":"platform_ops/backup-target-not-fresh","name":"BackupTargetNotFreshError"},"msg":"recorded restore drill failed"}
+{"level":30,"time":1797372024442,"service":"erp-api","module":"platform-backups","action":"backup-completed","jobNo":"BK-2026-000005","rows":4,"exportMs":2,"msg":"per-tenant snapshot sealed"}
+{"level":30,"time":1797372024480,"service":"erp-api","module":"platform-backups","action":"drill-record","jobNo":"BK-2026-000006","drillTenantId":"01a27bb8-9685-7000-92a1-2587cb244388","rows":4,"restoreMs":8,"verifyMs":5,"totalMs":20,"canonicalSha256":"f3db4f65b7cf90fd03096f5a33828fbca5db6d8b431ac9dfb07b1f497e2ea9f8","sumsParity":true,"msg":"RESTORE DRILL RECORD — restore/verify timings end-to-end with row/sum parity"}
+ ✓ src/__db__/platform-ops/backup-restore-drill.db.spec.ts (7 tests) 479ms
+{"level":30,"time":1797372024580,"service":"erp-api","module":"platform-backups","action":"backup-completed","jobNo":"BK-2026-000001","rows":28,"exportMs":7,"msg":"per-tenant snapshot sealed"}
+{"level":30,"time":1797372024592,"service":"erp-api","module":"platform-backups","action":"auto-drill-launched","tenantId":"01a27bb8-94d6-7000-93ad-524fbcf8b711","jobNo":"BK-2026-000007","drillTenantId":"01a27bb8-970c-7000-b8f3-bc3415ade634","msg":"auto-DR verification drill launched"}
+{"level":30,"time":1797372024600,"service":"erp-api","module":"platform-backups","action":"auto-drill-launched","tenantId":"01a27bb8-96ce-7000-9eaf-b5327908f8e9","jobNo":"BK-2026-000002","drillTenantId":"01a27bb8-9716-7000-a02b-a1425bd65677","msg":"auto-DR verification drill launched"}
+{"level":30,"time":1797372024684,"service":"erp-api","module":"platform-backups","action":"drill-record","jobNo":"BK-2026-000002","drillTenantId":"01a27bb8-9716-7000-a02b-a1425bd65677","rows":28,"restoreMs":27,"verifyMs":41,"totalMs":75,"canonicalSha256":"d1f1f032bff494773f0a61f370b6d7e20a57eaf03cd39bd131674cd678f286d4","sumsParity":true,"msg":"RESTORE DRILL RECORD — restore/verify timings end-to-end with row/sum parity"}
+stdout | src/__db__/platform-ops/auto-drill-sweep.db.spec.ts > PHASE-059 W-156 — THE AUTO-DR VERIFICATION DRILLS (PL-16 — the scheduled sweep + the drift alerting) > A1 — THE SCHEDULED SWEEP: the latest COMPLETED snapshot drills through the SAME machinery, quiet on success
+=== AUTO-DR DRILL RECORD (PHASE-059 W-156 — PL-16) ===
+tenant:                   01a27bb8-96ce-7000-9eaf-b5327908f8e9
+source backup:            BK-2026-000001
+auto drill job:           BK-2026-000002 (created_by NULL, auto=true)
+drill target tenant:      01a27bb8-9716-7000-a02b-a1425bd65677 (SANDBOX)
+rows restored:            28
+restore phase:            27ms
+verify phase:             41ms
+end-to-end wall:          75ms
+drift (rows):             0 (0 = faithful)
+window (days):            7
+verdict:                  SCHEDULED DRILL PASSED — quiet (no alert)
+==========================================================
+
+{"level":30,"time":1797372024743,"service":"erp-api","module":"platform-backups","action":"backup-completed","jobNo":"BK-2026-000001","rows":28,"exportMs":4,"msg":"per-tenant snapshot sealed"}
+{"level":30,"time":1797372024769,"service":"erp-api","module":"platform-backups","action":"auto-drill-launched","tenantId":"01a27bb8-96e3-7000-bf29-320b32df5f9c","jobNo":"BK-2026-000002","drillTenantId":"01a27bb8-97be-7000-bccd-20571c8ac310","msg":"auto-DR verification drill launched"}
+{"level":50,"time":1797372024867,"service":"erp-api","module":"platform-backups","action":"drill-failed","drillJobId":"01a27bb8-97bf-7000-b999-f71ed2e52bab","err":{"type":"BackupDriftError","message":"restore drift detected: row delta 0, source canonical 8d8b293e5c2a8d1048e18d62241e43fa8cd85b3286595948fa88dea9398d3bea, target canonical 551b37d9868f1ed595aacf4784909d4ddbb29e9401b3d0a20b61d7fc0b417f36","code":"platform_ops/backup-drift","name":"BackupDriftError"},"msg":"recorded restore drill failed"}
+stdout | src/__db__/platform-ops/auto-drill-sweep.db.spec.ts > PHASE-059 W-156 — THE AUTO-DR VERIFICATION DRILLS (PL-16 — the scheduled sweep + the drift alerting) > A3 — THE DRIFT ALERT: a tampered artifact (the S4 class) fails the drill on the DIGEST arm and alerts CRITICAL under the 'platform' category
+=== AUTO-DRIFT ALERT RECORD (PHASE-059 W-156 — the S4 tamper class) ===
+tenant:                   01a27bb8-96e3-7000-bf29-320b32df5f9c
+auto drill job:           BK-2026-000002 — FAILED (drift)
+drift (rows):             0 (the digest arm's own catch)
+expected digest:          8d8b293e5c2a8d1048e18d62241e43fa8cd85b3286595948fa88dea9398d3bea
+recorded digest:          551b37d9868f1ed595aacf4784909d4ddbb29e9401b3d0a20b61d7fc0b417f36
+alert:                    category=platform severity=critical
+dedupe key:               auto-drill-drift-BK-2026-000002
+=================================================================
+
+{"level":30,"time":1797372024890,"service":"erp-api","module":"platform-backups","action":"backup-completed","jobNo":"BK-2026-000001","rows":0,"exportMs":5,"msg":"per-tenant snapshot sealed"}
+{"level":40,"time":1797372024911,"service":"erp-api","module":"files","action":"delete-objects","count":1,"msg":"storage objects deleted (purge)"}
+{"level":30,"time":1797372024924,"service":"erp-api","module":"platform-backups","action":"auto-drill-launched","tenantId":"01a27bb8-96eb-7001-a9b5-c2c298c2af20","jobNo":"BK-2026-000002","drillTenantId":"01a27bb8-9859-7000-a584-f16b95c80537","msg":"auto-DR verification drill launched"}
+{"level":50,"time":1797372024935,"service":"erp-api","module":"platform-backups","action":"drill-failed","drillJobId":"01a27bb8-985a-7000-af6b-9e8248ae9f8d","err":{"type":"NoSuchKey","message":"The specified key does not exist.","$fault":"client","$metadata":{"httpStatusCode":404,"attempts":1,"totalRetryDelay":0},"name":"NoSuchKey","Code":"NoSuchKey","Key":"01a27bb8-96eb-7001-a9b5-c2c298c2af20/backup_snapshot/01a27bb8-9832-7000-898b-82ce123aee1b/BK-2026-000001.snapshot.json"},"msg":"recorded restore drill failed"}
+{"level":30,"time":1797372025034,"service":"erp-api","module":"platform-backups","action":"drill-record","jobNo":"BK-2026-000003","drillTenantId":"01a27bb8-9870-7000-9d11-7c177b4fb264","rows":28,"restoreMs":30,"verifyMs":47,"totalMs":83,"canonicalSha256":"d1f1f032bff494773f0a61f370b6d7e20a57eaf03cd39bd131674cd678f286d4","sumsParity":true,"msg":"RESTORE DRILL RECORD — restore/verify timings end-to-end with row/sum parity"}
+ ✓ src/__db__/platform-ops/auto-drill-sweep.db.spec.ts (6 tests) 523ms
+{"level":30,"time":1797372025303,"service":"erp-api","module":"platform-exports","action":"export-completed","jobNo":"EXP-2026-000001","rows":29,"format":"BOTH","msg":"the portability bundle sealed"}
+{"level":30,"time":1797372025386,"service":"erp-api","module":"platform-exports","action":"reconstruction-record","targetTenantId":"01a27bb8-99f8-7000-b8de-7abf4316c95e","rows":29,"restoreMs":25,"verifyMs":21,"canonicalSha256":"8200a34c8646e0334b2823fe5ef34ae2baf273f04f8213a4926ee79056c193f0","sumsParity":true,"driftRowCount":0,"msg":"EXPORT RECONSTRUCTION RECORD — the fresh-tenant rebuild reconciled"}
+stdout | src/__db__/platform-ops/export-bundle-reconstruction.db.spec.ts > PHASE-059 W-155 — THE EXPORT BUNDLE + THE RECONSTRUCTION (TB-32) > X3 — THE RECONSTRUCTION DRILL (TB-32): a FRESH tenant rebuilt from the bundle, reconciled against the register's own evidence
+=== EXPORT RECONSTRUCTION RECORD (PHASE-059 W-155 — TB-32) ===
+source job:              EXP-2026-000001 (BOTH)
+rebuilt tenant:         01a27bb8-99f8-7000-b8de-7abf4316c95e (fresh, from the bundle's machine rows)
+rows rebuilt:            29
+entity-counts parity:    21 classes reconciled against the register's own evidence
+canonical digest:        8200a34c8646e0334b2823fe5ef34ae2baf273f04f8213a4926ee79056c193f0 (== the bundle's own)
+sums parity:             true (credit_limit 15000.2500 · journal 1357.8000)
+verdict:                 RECONSTRUCTION PASSED — TB-32 closed on evidence
+=========================================================
+
+{"level":30,"time":1797372025585,"service":"erp-api","module":"platform-exports","action":"export-completed","jobNo":"EXP-2026-000004","rows":29,"format":"CSV","msg":"the portability bundle sealed"}
+ ✓ src/__db__/platform-ops/export-bundle-reconstruction.db.spec.ts (5 tests) 523ms
+{"level":30,"time":1797372026633,"service":"erp-api","module":"platform-finops","action":"finops-ingested","source":"aws-2026-11","lines":5,"inserted":5,"skipped":0,"msg":"the billing export ingested"}
+{"level":30,"time":1797372026640,"service":"erp-api","module":"platform-finops","action":"finops-ingested","source":"aws-2026-11","lines":2,"inserted":0,"skipped":2,"msg":"the billing export ingested"}
+{"level":30,"time":1797372026643,"service":"erp-api","module":"platform-finops","action":"finops-ingested","source":"aws-2026-11-r1","lines":2,"inserted":2,"skipped":0,"msg":"the billing export ingested"}
+ ✓ src/__db__/platform-ops/finops-allocation.db.spec.ts (7 tests) 158ms
+ ✓ src/__db__/platform-ops/ops-explain-budgets.db.spec.ts (9 tests) 450ms
+{"level":30,"time":1797372039940,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1797372040088,"service":"erp-api","module":"notifications","channel":"fcm","disabled":true,"msg":"fcm channel DISABLED (FCM_CREDENTIALS unset) — pushes are logged + dropped as ok:false"}
+{"level":30,"time":1797372040767,"service":"erp-api","module":"http","correlation_id":"01a27bb8-d593-7000-a68f-3019bd753dfe","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":172,"msg":"request completed"}
+{"level":30,"time":1797372040920,"service":"erp-api","module":"http","correlation_id":"01a27bb8-d648-7000-95d2-9ef5ba0f959f","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":144,"msg":"request completed"}
+{"level":30,"time":1797372040936,"service":"erp-api","module":"http","correlation_id":"01a27bb8-d6db-7000-9a45-3e94efa17536","action":"request","method":"GET","path":"/api/v1/tenancy/ip-allowlist","status":200,"duration_ms":13,"msg":"request completed"}
+{"level":30,"time":1797372040952,"service":"erp-api","module":"http","correlation_id":"01a27bb8-d6ea-7000-a7b6-feb00f9c4f08","action":"request","method":"PUT","path":"/api/v1/tenancy/ip-allowlist","status":200,"duration_ms":14,"msg":"request completed"}
+{"level":30,"time":1797372040958,"service":"erp-api","module":"http","correlation_id":"01a27bb8-d6fb-7000-944b-56e7acd4e5c4","action":"request","method":"PUT","path":"/api/v1/tenancy/ip-allowlist","status":403,"duration_ms":3,"msg":"request completed"}
+{"level":30,"time":1797372040973,"service":"erp-api","module":"http","correlation_id":"01a27bb8-d700-7000-991e-45957bcf8612","action":"request","method":"PUT","path":"/api/v1/tenancy/ip-allowlist","status":422,"duration_ms":13,"msg":"request completed"}
+{"level":30,"time":1797372040982,"service":"erp-api","module":"http","correlation_id":"01a27bb8-d70f-7000-a5bf-772f3b710562","action":"request","method":"PUT","path":"/api/v1/tenancy/ip-allowlist","status":422,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1797372040992,"service":"erp-api","module":"http","correlation_id":"01a27bb8-d718-7000-ab8e-423acf8e42a9","action":"request","method":"PUT","path":"/api/v1/tenancy/ip-allowlist","status":422,"duration_ms":8,"msg":"request completed"}
+{"level":30,"time":1797372041000,"service":"erp-api","module":"http","correlation_id":"01a27bb8-d721-7000-9e2a-49b51855a722","action":"request","method":"GET","path":"/api/v1/tenancy/ip-allowlist","status":200,"duration_ms":7,"msg":"request completed"}
+{"level":30,"time":1797372041015,"service":"erp-api","module":"http","correlation_id":"01a27bb8-d72a-7000-805a-3b9e0b1b5497","action":"request","method":"GET","path":"/api/v1/tenancy/profile","status":200,"duration_ms":13,"msg":"request completed"}
+{"level":30,"time":1797372041020,"service":"erp-api","module":"http","correlation_id":"01a27bb8-d738-7000-9bf9-494228ca3fc9","action":"request","method":"GET","path":"/api/v1/tenancy/profile","status":403,"duration_ms":4,"msg":"request completed"}
+{"level":30,"time":1797372041023,"service":"erp-api","module":"http","correlation_id":"01a27bb8-d73d-7000-8d48-f7ef0b64477e","action":"request","method":"GET","path":"/api/v1/public/plans","status":200,"duration_ms":2,"msg":"request completed"}
+{"level":30,"time":1797372041026,"service":"erp-api","module":"http","correlation_id":"01a27bb8-d740-7000-9cca-022b4835cee2","action":"request","method":"GET","path":"/api/v1/tenancy/profile","status":401,"duration_ms":2,"msg":"request completed"}
+{"level":30,"time":1797372041035,"service":"erp-api","module":"http","correlation_id":"01a27bb8-d744-7000-8939-eeada5712b44","action":"request","method":"GET","path":"/api/v1/tenancy/profile","status":200,"duration_ms":7,"msg":"request completed"}
+{"level":30,"time":1797372041047,"service":"erp-api","module":"http","correlation_id":"01a27bb8-d74d-7000-8c72-73bc68781fc7","action":"request","method":"PUT","path":"/api/v1/tenancy/ip-allowlist","status":200,"duration_ms":10,"msg":"request completed"}
+{"level":30,"time":1797372041058,"service":"erp-api","module":"http","correlation_id":"01a27bb8-d759-7000-847b-eae9ac6f685e","action":"request","method":"PUT","path":"/api/v1/tenancy/ip-allowlist","status":200,"duration_ms":9,"msg":"request completed"}
+{"level":30,"time":1797372041064,"service":"erp-api","module":"http","correlation_id":"01a27bb8-d763-7000-afbb-67e0b75cc68d","action":"request","method":"GET","path":"/api/v1/tenancy/profile","status":200,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1797372041076,"service":"erp-api","module":"http","correlation_id":"01a27bb8-d76a-7000-976a-a056be8f686b","action":"request","method":"PUT","path":"/api/v1/tenancy/ip-allowlist","status":200,"duration_ms":10,"msg":"request completed"}
+2026-12-15 22:00:41.085 UTC [13798] ERROR:  new row for relation "tenant_ip_allowlists" violates check constraint "ck_tenant_ip_allowlists_ipv4_shape"
+2026-12-15 22:00:41.085 UTC [13798] DETAIL:  Failing row contains (01a27bb8-d77c-7000-9804-6c78cbefa9f6, 01a27bb8-d15a-7000-9046-b8effd982c64, 2026-12-15 22:00:41.084878+00, 2026-12-15 22:00:41.084878+00, 1, null, null, 10.0.0.0/8, null, null).
+2026-12-15 22:00:41.085 UTC [13798] STATEMENT:  INSERT INTO tenant_ip_allowlists (id, tenant_id, ip_address)
+	         VALUES ($1, $2, '10.0.0.0/8')
+
+2026-12-15 22:00:41.086 UTC [13798] ERROR:  duplicate key value violates unique constraint "uq_tenant_ip_allowlists_tenant_ip"
+2026-12-15 22:00:41.086 UTC [13798] DETAIL:  Key (tenant_id, ip_address)=(01a27bb8-d15a-7000-9046-b8effd982c64, 192.0.2.44) already exists.
+2026-12-15 22:00:41.086 UTC [13798] STATEMENT:  INSERT INTO tenant_ip_allowlists (id, tenant_id, ip_address)
+	         VALUES ($1, $2, $3)
+
+{"level":30,"time":1797372041264,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ✓ src/__db__/platform-ops/tenant-ip-allowlist.db.spec.ts (6 tests) 1931ms
+ ✓ src/__db__/platform-ops/quota-engine.db.spec.ts (7 tests) 178ms
+2026-12-15 22:00:41.552 UTC [13810] FATAL:  password authentication failed for user "erp_app"
+2026-12-15 22:00:41.552 UTC [13810] DETAIL:  Password does not match for user "erp_app".
+	Connection matched file "/tmp/erp-api-testdb/pg_hba.conf" line 115: "host    all             all             127.0.0.1/32            password"
+
+stdout | src/__db__/secrets-rotation.db.spec.ts
+[secrets-rotation-drill] timings (ms): {"s01-db-app-credentials":31,"s03-identity-envelope":2,"s11-webhook-signer":1,"s10-certificate-rotation":169}
+
+ ✓ src/__db__/secrets-rotation.db.spec.ts (5 tests) 205ms
+{"level":30,"time":1797372041787,"service":"erp-api","module":"platform-archival","action":"archival-completed","jobNo":"ARC-2026-000001","rows":3,"msg":"the cold bundle sealed"}
+ ✓ src/__db__/platform-ops/archival-jobs.db.spec.ts (5 tests) 70ms
+{"level":30,"time":1797372041989,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1797372042024,"service":"erp-api","module":"notifications","channel":"fcm","disabled":true,"msg":"fcm channel DISABLED (FCM_CREDENTIALS unset) — pushes are logged + dropped as ok:false"}
+{"level":30,"time":1797372042028,"service":"erp-api","module":"notifications","template":"login_notification","correlation_id":"01a27bb8-d593-7000-a68f-3019bd753dfe","msg":"email delivered"}
+2026-12-15 22:00:42.442 UTC [13806] ERROR:  new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+2026-12-15 22:00:42.442 UTC [13806] STATEMENT:  
+	    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+	    VALUES ($1, erp.current_tenant_id(), $2,
+	            $3, $4)
+	    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+	      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+	          updated_at = now(), version = entitlements.version + 1
+	    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+	  source, expires_at AS "expiresAt"
+	  
+
+2026-12-15 22:00:42.658 UTC [13806] ERROR:  new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+2026-12-15 22:00:42.658 UTC [13806] STATEMENT:  
+	    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+	    VALUES ($1, erp.current_tenant_id(), $2,
+	            $3, $4)
+	    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+	      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+	          updated_at = now(), version = entitlements.version + 1
+	    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+	  source, expires_at AS "expiresAt"
+	  
+
+2026-12-15 22:00:42.863 UTC [13806] ERROR:  new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+2026-12-15 22:00:42.863 UTC [13806] STATEMENT:  
+	    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+	    VALUES ($1, erp.current_tenant_id(), $2,
+	            $3, $4)
+	    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+	      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+	          updated_at = now(), version = entitlements.version + 1
+	    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+	  source, expires_at AS "expiresAt"
+	  
+
+ ❯ src/__db__/platform-ops/sandbox-expiry.db.spec.ts (5 tests | 4 failed) 1021ms
+   × PHASE-059 W-161 — the sandbox auto-expiry sweep (D-09's three acts) > E1 — an expired sandbox: the rule-6 suspend + the platform notice + the demo-data cleanup through the substrate 220ms
+     → Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bb8-dcca-7005-8467-ed0a0d6124da,localization.hijri.prayer-hints,TRIAL,2026-12-16T22:00:42.368Z
+   ✓ PHASE-059 W-161 — the sandbox auto-expiry sweep (D-09's three acts) > E2 — THE IDEMPOTENCY SEAL: the second sweep picks nothing (the suspended sandbox left the candidate set) 2ms
+   × PHASE-059 W-161 — the sandbox auto-expiry sweep (D-09's three acts) > E3 — THE HONEST DEGRADATION: no MIGRATE_DATABASE_URL → the suspend + the notice stand, the data waits 203ms
+     → Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bb8-dda2-7004-bc72-92912a824d34,localization.hijri.prayer-hints,TRIAL,2026-12-16T22:00:42.590Z
+   × PHASE-059 W-161 — the sandbox auto-expiry sweep (D-09's three acts) > E4 — THE BOARD: the purge evidence folds from the platform audit ledger 3ms
+     → expected undefined to be defined
+   × PHASE-059 W-161 — the sandbox auto-expiry sweep (D-09's three acts) > E5 — THE 040 FENCE: an un-expired sandbox stays ACTIVE with its demo data intact 202ms
+     → Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bb8-de6f-7003-b11d-50f007ba4aa0,localization.hijri.prayer-hints,TRIAL,2026-12-16T22:00:42.798Z
+{"level":30,"time":1797372042869,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+{"level":30,"time":1797372042942,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1797372046048,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ✓ src/__db__/platform-ops/jobs-console.db.spec.ts (5 tests) 3125ms
+ ✓ src/__db__/infra/cache-parity.db.spec.ts (3 tests) 53ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__db__/platform-ops/sandbox-expiry.db.spec.ts > PHASE-059 W-161 — the sandbox auto-expiry sweep (D-09's three acts) > E1 — an expired sandbox: the rule-6 suspend + the platform notice + the demo-data cleanup through the substrate
+Error: Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bb8-dcca-7005-8467-ed0a0d6124da,localization.hijri.prayer-hints,TRIAL,2026-12-16T22:00:42.368Z
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:73:11
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+    625| }): Promise<EntitlementRow> {
+    626|   const tx = tenantTx();
+    627|   const rows = await tx.execute(sql`
+       |                ^
+    628|     INSERT INTO entitlements (id, tenant_id, feature_key, source, expi…
+    629|     VALUES (${generateUuidV7()}, erp.current_tenant_id(), ${input.feat…
+ ❯ src/modules/onboarding/application/sandbox-service.ts:154:11
+ ❯ src/modules/onboarding/application/sandbox-service.ts:124:27
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ SandboxService.provision src/modules/onboarding/application/sandbox-service.ts:78:20
+ ❯ provisionSandbox src/__db__/platform-ops/sandbox-expiry.db.spec.ts:69:19
+ ❯ src/__db__/platform-ops/sandbox-expiry.db.spec.ts:144:26
+
+Caused by: error: new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+ ❯ ../../node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+ ❯ ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:149:14
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:71:12
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+ ❯ src/modules/onboarding/application/sandbox-service.ts:154:11
+ ❯ src/modules/onboarding/application/sandbox-service.ts:124:27
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ SandboxService.provision src/modules/onboarding/application/sandbox-service.ts:78:20
+ ❯ provisionSandbox src/__db__/platform-ops/sandbox-expiry.db.spec.ts:69:19
+ ❯ src/__db__/platform-ops/sandbox-expiry.db.spec.ts:144:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 217, severity: 'ERROR', code: '23514', detail: undefined, hint: undefined, position: undefined, internalPosition: undefined, internalQuery: undefined, where: undefined, schema: 'public', table: 'entitlements', dataType: undefined, constraint: 'ck_entitlements_feature_key_shape', file: 'execMain.c', routine: 'ExecConstraints' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/__db__/platform-ops/sandbox-expiry.db.spec.ts > PHASE-059 W-161 — the sandbox auto-expiry sweep (D-09's three acts) > E3 — THE HONEST DEGRADATION: no MIGRATE_DATABASE_URL → the suspend + the notice stand, the data waits
+Error: Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bb8-dda2-7004-bc72-92912a824d34,localization.hijri.prayer-hints,TRIAL,2026-12-16T22:00:42.590Z
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:73:11
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+    625| }): Promise<EntitlementRow> {
+    626|   const tx = tenantTx();
+    627|   const rows = await tx.execute(sql`
+       |                ^
+    628|     INSERT INTO entitlements (id, tenant_id, feature_key, source, expi…
+    629|     VALUES (${generateUuidV7()}, erp.current_tenant_id(), ${input.feat…
+ ❯ src/modules/onboarding/application/sandbox-service.ts:154:11
+ ❯ src/modules/onboarding/application/sandbox-service.ts:124:27
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ SandboxService.provision src/modules/onboarding/application/sandbox-service.ts:78:20
+ ❯ provisionSandbox src/__db__/platform-ops/sandbox-expiry.db.spec.ts:69:19
+ ❯ src/__db__/platform-ops/sandbox-expiry.db.spec.ts:209:26
+
+Caused by: error: new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+ ❯ ../../node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+ ❯ ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:149:14
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:71:12
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+ ❯ src/modules/onboarding/application/sandbox-service.ts:154:11
+ ❯ src/modules/onboarding/application/sandbox-service.ts:124:27
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ SandboxService.provision src/modules/onboarding/application/sandbox-service.ts:78:20
+ ❯ provisionSandbox src/__db__/platform-ops/sandbox-expiry.db.spec.ts:69:19
+ ❯ src/__db__/platform-ops/sandbox-expiry.db.spec.ts:209:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 217, severity: 'ERROR', code: '23514', detail: undefined, hint: undefined, position: undefined, internalPosition: undefined, internalQuery: undefined, where: undefined, schema: 'public', table: 'entitlements', dataType: undefined, constraint: 'ck_entitlements_feature_key_shape', file: 'execMain.c', routine: 'ExecConstraints' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/__db__/platform-ops/sandbox-expiry.db.spec.ts > PHASE-059 W-161 — the sandbox auto-expiry sweep (D-09's three acts) > E4 — THE BOARD: the purge evidence folds from the platform audit ledger
+AssertionError: expected undefined to be defined
+ ❯ src/__db__/platform-ops/sandbox-expiry.db.spec.ts:256:16
+    254|     }[];
+    255|     const e1 = provisioned[0];
+    256|     expect(e1).toBeDefined();
+       |                ^
+    257|     const purged = board.find((candidate) => candidate.tenantId === e1…
+    258|     expect(purged).toBeDefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/__db__/platform-ops/sandbox-expiry.db.spec.ts > PHASE-059 W-161 — the sandbox auto-expiry sweep (D-09's three acts) > E5 — THE 040 FENCE: an un-expired sandbox stays ACTIVE with its demo data intact
+Error: Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bb8-de6f-7003-b11d-50f007ba4aa0,localization.hijri.prayer-hints,TRIAL,2026-12-16T22:00:42.798Z
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:73:11
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+    625| }): Promise<EntitlementRow> {
+    626|   const tx = tenantTx();
+    627|   const rows = await tx.execute(sql`
+       |                ^
+    628|     INSERT INTO entitlements (id, tenant_id, feature_key, source, expi…
+    629|     VALUES (${generateUuidV7()}, erp.current_tenant_id(), ${input.feat…
+ ❯ src/modules/onboarding/application/sandbox-service.ts:154:11
+ ❯ src/modules/onboarding/application/sandbox-service.ts:124:27
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ SandboxService.provision src/modules/onboarding/application/sandbox-service.ts:78:20
+ ❯ provisionSandbox src/__db__/platform-ops/sandbox-expiry.db.spec.ts:69:19
+ ❯ src/__db__/platform-ops/sandbox-expiry.db.spec.ts:268:26
+
+Caused by: error: new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+ ❯ ../../node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+ ❯ ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:149:14
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:71:12
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+ ❯ src/modules/onboarding/application/sandbox-service.ts:154:11
+ ❯ src/modules/onboarding/application/sandbox-service.ts:124:27
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ SandboxService.provision src/modules/onboarding/application/sandbox-service.ts:78:20
+ ❯ provisionSandbox src/__db__/platform-ops/sandbox-expiry.db.spec.ts:69:19
+ ❯ src/__db__/platform-ops/sandbox-expiry.db.spec.ts:268:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 217, severity: 'ERROR', code: '23514', detail: undefined, hint: undefined, position: undefined, internalPosition: undefined, internalQuery: undefined, where: undefined, schema: 'public', table: 'entitlements', dataType: undefined, constraint: 'ck_entitlements_feature_key_shape', file: 'execMain.c', routine: 'ExecConstraints' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed | 11 passed (12)
+      Tests  4 failed | 66 passed (70)
+   Start at  22:00:16
+   Duration  29.96s (transform 8.19s, setup 0ms, collect 14.75s, tests 8.72s, environment 0ms, prepare 59ms)
+
+2026-12-15 22:00:46.150 UTC [13695] LOG:  received fast shutdown request
+2026-12-15 22:00:46.150 UTC [13695] LOG:  aborting any active transactions
+2026-12-15 22:00:46.150 UTC [13826] FATAL:  terminating connection due to administrator command
+2026-12-15 22:00:46.150 UTC [13824] FATAL:  terminating connection due to administrator command
+2026-12-15 22:00:46.152 UTC [13695] LOG:  background worker "logical replication launcher" (PID 13701) exited with exit code 1
+
+2026-12-15 22:00:46.155 UTC [13696] LOG:  shutting down
+2026-12-15 22:00:46.155 UTC [13696] LOG:  checkpoint starting: shutdown immediate
+
+(node:13754) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:13754) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-12-15 22:00:46.197 UTC [13696] LOG:  checkpoint complete: wrote 5725 buffers (34.9%); 0 WAL file(s) added, 0 removed, 4 recycled; write=0.028 s, sync=0.014 s, total=0.043 s; sync files=4537, longest=0.001 s, average=0.001 s; distance=61695 kB, estimate=61695 kB; lsn=0/511E738, redo lsn=0/511E738
+
+2026-12-15 22:00:46.208 UTC [13695] LOG:  database system is shut down
+
+EXIT=0 VERDICT=RED(exit=0 summary=1)

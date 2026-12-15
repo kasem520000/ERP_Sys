@@ -867,7 +867,22 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // grant, disclosed — the 0215/0228 precedent). The catalog 484 → 489
     // (+5 tables + the extended user_ui_preferences); the chain
     // 228 → 231.
-    expect(files.at(-1)?.tag).toBe("0231_localization_grants");
+    // PHASE-063 (W-244 — the full local gates DB sweep, dated 2026-12-15):
+    // 0232 the DATA-ONLY KEY-SHAPE CORRECTION (the 0028/0030/0031
+    // correction pattern): 0231's hyphenated sub-flag
+    // `localization.hijri.prayer-hints` violated the entitlements
+    // key-shape floor ck_entitlements_feature_key_shape (0006 — underscore
+    // segments ONLY, the F1 law; the third instance of the class after
+    // the 0122-era `ic-trade` → `ic_trade` at W-52's first full-envelope
+    // run and the 0152 `bi-feeds` → `bi_feeds`) — the W-244 full DB
+    // sweep's eight RED chunks all traced to the one constraint
+    // violation at every entitlement-materialization path; the
+    // correction renames the key `prayer_hints` at every site (0232 +
+    // feature-catalog.ts + the e3 spec pin + the web flag constant + the
+    // product docs — the 0152/W-134 same-increment law). Data-only:
+    // zero tables, the drift 472 and the catalog 489 UNCHANGED; the
+    // chain 231 → 232.
+    expect(files.at(-1)?.tag).toBe("0232_localization_prayer_hints_key");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {

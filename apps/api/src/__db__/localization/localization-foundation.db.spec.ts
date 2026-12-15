@@ -9,7 +9,13 @@ import { ensureTestDb, seedTenants, superuserClient, appClient, TENANT_A, TENANT
  * ux-foundation precedent's shape; the master plan's §0b honest
  * inventory): the FIVE new registers + the user_ui_preferences calendar
  * EXTENSION + the 0231 data-only grants block, proven at the migrated
- * head (schema_version 231).
+ * head (schema_version 231 at W-230; 232 after the 2026-12-15 W-244
+ * key-shape correction — migration 0232, the data-only rename of the
+ * prayer-hints sub-flag `prayer-hints` → `prayer_hints`: the 0006
+ * entitlements key-shape floor admits underscore segments ONLY (the F1
+ * law's third instance after `ic_trade`/`bi_feeds`), and the W-244 full
+ * DB sweep caught every entitlement-materialization path failing on
+ * the hyphen).
  *
  * - L1 the structural floor: every register exists with tenant_id, RLS
  *   ENABLED + FORCE, the tenant policy applied (the A1–A10 family's
@@ -33,7 +39,8 @@ import { ensureTestDb, seedTenants, superuserClient, appClient, TENANT_A, TENANT
  *   (owner ALL FIVE · accountant the closing-calendar + SoD-poster pair
  *   · the other templates NONE) + the flags on business+enterprise
  *   (starter none — the F1 law; the prayer-hints sub-flag riding its
- *   parent family's grant, disclosed);
+ *   parent family's grant, disclosed; the 0232 underscore spelling
+ *   pinned below — the W-244 key-shape correction);
  * - L7 the money-decimals floor: every Islamic-finance amount column is
  *   numeric(19,4) (ADR-0009's own law);
  * - L8 the OA-06 EXPLAIN budgets P1–P5: the new hot paths ride their
@@ -495,9 +502,16 @@ describe("PHASE-063 W-230 L6 — the 0231 seeds (the FIVE keys + the flags)", ()
       "SELECT key, feature_keys FROM plans WHERE key IN ('starter', 'business', 'enterprise')",
     );
     const byPlan = new Map(rows.map((row) => [row.key, row.feature_keys]));
+    // The 2026-12-15 W-244 key-shape correction (the F1 underscore law,
+    // migration 0232): the sub-flag's spelling is `prayer_hints` — the
+    // 0006 entitlements key-shape floor refuses hyphenated segments, and
+    // the hyphenated 0231 spelling broke every entitlement
+    // materialization (the eight RED chunks of the W-244 sweep). The
+    // assertion pins the corrected reality; the hyphen form is asserted
+    // ABSENT — never weakened, the rename proven.
     for (const flag of [
       "localization.hijri",
-      "localization.hijri.prayer-hints",
+      "localization.hijri.prayer_hints",
       "localization.tafqeet",
       "localization.seasons",
       "localization.islamic_finance",
@@ -506,6 +520,12 @@ describe("PHASE-063 W-230 L6 — the 0231 seeds (the FIVE keys + the flags)", ()
       expect(byPlan.get("starter")).not.toContain(flag);
       expect(byPlan.get("business")).toContain(flag);
       expect(byPlan.get("enterprise")).toContain(flag);
+    }
+    // The corrected key's own shape law: the underscore form present on
+    // business + enterprise, the hyphenated 0231 form GONE from every
+    // plan (the migration's rename, asserted — never trusted).
+    for (const plan of ["starter", "business", "enterprise"]) {
+      expect(byPlan.get(plan)).not.toContain("localization.hijri.prayer-hints");
     }
     await su.end();
   });

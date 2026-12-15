@@ -1,0 +1,18 @@
+=== CONFIRM chunk-a2 (failing spec files standalone, untouched tree) ===
+  chunk-a2 CONFIRMED RED (deterministic):  Tests 14 failed | 1 passed | 21 skipped (36)
+=== CONFIRM chunk-a4 (failing spec files standalone, untouched tree) ===
+  chunk-a4 CONFIRMED RED (deterministic):  Tests 59 skipped (59)
+=== CONFIRM chunk-a5 (failing spec files standalone, untouched tree) ===
+  chunk-a5 CONFIRMED RED (deterministic):  Tests 14 failed | 1 passed | 11 skipped (26)
+=== CONFIRM chunk-a6 (failing spec files standalone, untouched tree) ===
+  chunk-a6 CONFIRMED RED (deterministic):  Tests 12 skipped (12)
+=== CONFIRM chunk-a11 (failing spec files standalone, untouched tree) ===
+  chunk-a11 CONFIRMED RED (deterministic):  Tests 21 skipped (21)
+=== CONFIRM chunk-a14 (failing spec files standalone, untouched tree) ===
+  chunk-a14 CONFIRMED RED (deterministic):  Tests 17 skipped (17)
+=== CONFIRM chunk-a17 (failing spec files standalone, untouched tree) ===
+  chunk-a17 CONFIRMED RED (deterministic):  Tests 18 failed | 2 passed (20)
+=== CONFIRM chunk-c1 (failing spec files standalone, untouched tree) ===
+  chunk-c1 CONFIRMED RED (deterministic):  Tests 4 failed | 1 passed (5)
+CONFIRMATION PASS complete — deterministic RED: chunk-a2 chunk-a4 chunk-a5 chunk-a6 chunk-a11 chunk-a14 chunk-a17 chunk-c1
+CONFIRMATION PASS flakes (passed at the untouched tree): NONE

@@ -1,0 +1,998 @@
+
+> @erp/api@0.1.0 test:db /home/z/ERP_Sys/apps/api
+> vitest run --config vitest.db.config.ts src/__db__/tax/tax-provision.db.spec.ts src/__db__/tax/tax-rls.db.spec.ts src/__db__/tax/tax-statements.db.spec.ts src/__db__/tax/vat-return.spec.ts src/__db__/tax/withholding.db.spec.ts src/__db__/tax/zatca-clearance.db.spec.ts src/__db__/tax/zatca-csid-signing.db.spec.ts src/__db__/tax/zatca-phase1.spec.ts src/__db__/tax/zatca-ubl.db.spec.ts src/__db__/tenancy-http.db.spec.ts src/__db__/tenancy-provisioning.db.spec.ts src/__db__/tenant-context.db.spec.ts src/__db__/trade/trade-bonded.db.spec.ts src/__db__/trade/trade-certificate-print-render.db.spec.ts src/__db__/trade/trade-collections.db.spec.ts src/__db__/trade/trade-customs.db.spec.ts src/__db__/trade/trade-drawback.db.spec.ts src/__db__/trade/trade-explain-budgets.db.spec.ts src/__db__/trade/trade-goldens.db.spec.ts src/__db__/trade/trade-incoterms.db.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... 
+ok
+
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-15 21:58:40.787 UTC [12036] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-15 21:58:40.787 UTC [12036] LOG:  listening on IPv6 address "::1", port 45479
+2026-12-15 21:58:40.787 UTC [12036] LOG:  listening on IPv4 address "127.0.0.1", port 45479
+
+2026-12-15 21:58:40.788 UTC [12036] LOG:  listening on Unix socket "/tmp/.s.PGSQL.45479"
+
+2026-12-15 21:58:40.789 UTC [12039] LOG:  database system was shut down at 2026-12-15 21:58:40 UTC
+
+2026-12-15 21:58:40.791 UTC [12036] LOG:  database system is ready to accept connections
+
+ ✓ src/__db__/trade/trade-goldens.db.spec.ts (9 tests) 1691ms
+   ✓ PHASE-051 W-41 — T-16: THE BONDED BLOCKING-MATRIX GOLDEN + THE OFFLINE-REJECTION SHAPE (D-20) > THE BONDED BLOCKING-MATRIX GOLDEN — the suspended stock refused on EVERY baseline path IN ONE ARM (the raw plan, the manual issue, the sales-delivery post, the transfer dispatch), every payload pinned, ZERO residue per path, then the release + the GREEN re-run of the very issue that was refused  711ms
+ ✓ src/__db__/trade/trade-bonded.db.spec.ts (14 tests) 817ms
+ ✓ src/__db__/trade/trade-customs.db.spec.ts (10 tests) 718ms
+2026-12-15 21:58:52.008 UTC [12170] ERROR:  new row violates row-level security policy for table "tax_provision_runs"
+2026-12-15 21:58:52.008 UTC [12170] STATEMENT:  INSERT INTO tax_provision_runs
+	       (id, tenant_id, run_no, fiscal_period_id, jurisdiction, rate, rate_source,
+	        computed_base, provision_amount, status)
+	     VALUES (gen_random_uuid(), $1, 'TPR-2026-9001', $2, 'SA', 20.0000,
+	             'W80R rls probe rate source citation', 1400, 280, 'COMPUTED') RETURNING id
+
+2026-12-15 21:58:52.015 UTC [12171] ERROR:  new row violates row-level security policy for table "tax_provision_lines"
+2026-12-15 21:58:52.015 UTC [12171] STATEMENT:  INSERT INTO tax_provision_lines
+	       (id, tenant_id, run_id, line_no, component, account_id, amount)
+	     VALUES (gen_random_uuid(), $1, $2, 1, 'REVENUE', $3, 1400) RETURNING id
+
+2026-12-15 21:58:52.021 UTC [12172] ERROR:  new row violates row-level security policy for table "tax_declarations"
+2026-12-15 21:58:52.021 UTC [12172] STATEMENT:  INSERT INTO tax_declarations
+	       (id, tenant_id, declaration_no, tax_kind, jurisdiction, fiscal_period_id,
+	        base_amount, adjustments_amount, final_base_amount, status)
+	     VALUES (gen_random_uuid(), $1, 'W80R-DEC-1', 'WHT', 'SA', $2, 150, 0, 150, 'DRAFT')
+	     RETURNING id
+
+2026-12-15 21:58:52.027 UTC [12173] ERROR:  new row violates row-level security policy for table "withholding_tax_rules"
+2026-12-15 21:58:52.027 UTC [12173] STATEMENT:  INSERT INTO withholding_tax_rules
+	       (id, tenant_id, rule_no, jurisdiction, nature, partner_id, rate, effective_from,
+	        account_id, status)
+	     VALUES (gen_random_uuid(), $1, 'W80R-WHT-1', 'SA', 'SERVICES', NULL, 5, '2026-01-01',
+	             $2, 'ACTIVE') RETURNING id
+
+2026-12-15 21:58:52.034 UTC [12174] ERROR:  new row violates row-level security policy for table "withholding_certificates"
+2026-12-15 21:58:52.034 UTC [12174] STATEMENT:  INSERT INTO withholding_certificates
+	       (id, tenant_id, certificate_no, rule_id, partner_id, source_type, source_id,
+	        certificate_date, currency_code, amount_deducted, status)
+	     VALUES (gen_random_uuid(), $1, 'W80R-WHTC-1', $2, $3, 'supplier_invoice',
+	             gen_random_uuid(), '2026-08-10', 'SAR', 50, 'ISSUED') RETURNING id
+
+2026-12-15 21:58:52.040 UTC [12175] ERROR:  new row violates row-level security policy for table "excise_positions"
+2026-12-15 21:58:52.040 UTC [12175] STATEMENT:  INSERT INTO excise_positions
+	       (id, tenant_id, position_no, item_id, jurisdiction, rate, effective_from, status)
+	     VALUES (gen_random_uuid(), $1, 'W80R-EXC-1', $2, 'SA', 50, '2026-01-01', 'ACTIVE')
+	     RETURNING id
+
+2026-12-15 21:58:52.046 UTC [12176] ERROR:  new row violates row-level security policy for table "stamp_duty_registers"
+2026-12-15 21:58:52.046 UTC [12176] STATEMENT:  INSERT INTO stamp_duty_registers
+	       (id, tenant_id, register_no, document_kind, jurisdiction, rate, effective_from, status)
+	     VALUES (gen_random_uuid(), $1, 'W80R-STP-1', 'CONTRACT', 'SA', 0.4000, '2026-01-01',
+	             'ACTIVE') RETURNING id
+
+2026-12-15 21:58:52.052 UTC [12177] ERROR:  new row violates row-level security policy for table "tax_calendar"
+2026-12-15 21:58:52.052 UTC [12177] STATEMENT:  INSERT INTO tax_calendar
+	       (id, tenant_id, code, jurisdiction, tax_kind, obligation_kind, title, title_ar,
+	        due_day, months_after_period_end, reminder_lead_days, status)
+	     VALUES (gen_random_uuid(), $1, 'W80R-CAL-1', 'SA', 'VAT', 'RETURN', 'RLS VAT return',
+	             'إقرار القيمة المضافة للفصل', 15, 1, 30, 'ACTIVE') RETURNING id
+
+2026-12-15 21:58:52.058 UTC [12178] ERROR:  new row violates row-level security policy for table "tax_obligations"
+2026-12-15 21:58:52.058 UTC [12178] STATEMENT:  INSERT INTO tax_obligations
+	       (id, tenant_id, calendar_id, fiscal_period_id, period_label, due_date, status)
+	     VALUES (gen_random_uuid(), $1, $2, $3, '2026-08', '2026-09-15', 'PENDING') RETURNING id
+
+2026-12-15 21:58:52.064 UTC [12179] ERROR:  new row violates row-level security policy for table "zatca_certificates"
+2026-12-15 21:58:52.064 UTC [12179] STATEMENT:  INSERT INTO zatca_certificates
+	       (id, tenant_id, serial_no, environment, not_before, not_after, certificate_pem,
+	        secret_key_ref, status)
+	     VALUES (gen_random_uuid(), $1, 'W80R-ZC-1', 'SIMULATION', '2026-01-01T00:00:00Z',
+	             '2027-01-01T00:00:00Z', '-----BEGIN CERTIFICATE-----W80R-----END CERTIFICATE-----',
+	             'secrets://w80r/zc/1', 'ENROLLING') RETURNING id
+
+2026-12-15 21:58:52.071 UTC [12180] ERROR:  new row violates row-level security policy for table "zatca_submissions"
+2026-12-15 21:58:52.071 UTC [12180] STATEMENT:  INSERT INTO zatca_submissions
+	       (id, tenant_id, submission_no, source_type, source_id, invoice_no, certificate_id,
+	        invoice_counter, ubl_digest, ubl_artifact_uri, status)
+	     VALUES (gen_random_uuid(), $1, 'W80R-ZSUB-1', 'sales_invoice', gen_random_uuid(),
+	             'W80R-INV-1', $2, 1,
+	             'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+	             's3://w80r/zsub/1', 'SUBMITTED') RETURNING id
+
+2026-12-15 21:58:52.077 UTC [12181] ERROR:  new row violates row-level security policy for table "eta_submissions"
+2026-12-15 21:58:52.077 UTC [12181] STATEMENT:  INSERT INTO eta_submissions
+	       (id, tenant_id, submission_no, source_type, source_id, invoice_no, document_digest,
+	        document_artifact_uri, status)
+	     VALUES (gen_random_uuid(), $1, 'W80R-ESUB-1', 'sales_invoice', gen_random_uuid(),
+	             'W80R-INV-1',
+	             'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb',
+	             's3://w80r/esub/1', 'SUBMITTED') RETURNING id
+
+2026-12-15 21:58:52.083 UTC [12182] ERROR:  new row violates row-level security policy for table "asset_impairments"
+2026-12-15 21:58:52.083 UTC [12182] STATEMENT:  INSERT INTO asset_impairments
+	       (id, tenant_id, impairment_no, asset_id, fiscal_period_id, carrying_amount,
+	        recoverable_amount, impairment_amount, currency_code, status)
+	     VALUES (gen_random_uuid(), $1, 'W80R-AIM-1', $2, $3, 5000, 3000, 2000, 'SAR', 'DRAFT')
+	     RETURNING id
+
+2026-12-15 21:58:52.090 UTC [12183] ERROR:  new row violates row-level security policy for table "equity_share_movements"
+2026-12-15 21:58:52.090 UTC [12183] STATEMENT:  INSERT INTO equity_share_movements
+	       (id, tenant_id, movement_no, movement_date, movement_kind, quantity, consideration,
+	        currency_code, source_ref)
+	     VALUES (gen_random_uuid(), $1, 'W80R-EQM-1', '2026-06-16', 'ISSUE', 300, 30000, 'SAR',
+	             'W80R rls source evidence 2026-06-16') RETURNING id
+
+2026-12-15 21:58:52.124 UTC [12186] ERROR:  permission denied for table tax_provision_runs
+2026-12-15 21:58:52.124 UTC [12186] STATEMENT:  WITH deleted AS (DELETE FROM tax_provision_runs WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-15 21:58:52.131 UTC [12187] ERROR:  permission denied for table tax_provision_lines
+2026-12-15 21:58:52.131 UTC [12187] STATEMENT:  WITH deleted AS (DELETE FROM tax_provision_lines WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-15 21:58:52.137 UTC [12188] ERROR:  permission denied for table tax_declarations
+2026-12-15 21:58:52.137 UTC [12188] STATEMENT:  WITH deleted AS (DELETE FROM tax_declarations WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-15 21:58:52.144 UTC [12189] ERROR:  permission denied for table withholding_tax_rules
+2026-12-15 21:58:52.144 UTC [12189] STATEMENT:  WITH deleted AS (DELETE FROM withholding_tax_rules WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-15 21:58:52.151 UTC [12190] ERROR:  permission denied for table withholding_certificates
+2026-12-15 21:58:52.151 UTC [12190] STATEMENT:  WITH deleted AS (DELETE FROM withholding_certificates WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-15 21:58:52.157 UTC [12191] ERROR:  permission denied for table excise_positions
+2026-12-15 21:58:52.157 UTC [12191] STATEMENT:  WITH deleted AS (DELETE FROM excise_positions WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-15 21:58:52.164 UTC [12192] ERROR:  permission denied for table stamp_duty_registers
+2026-12-15 21:58:52.164 UTC [12192] STATEMENT:  WITH deleted AS (DELETE FROM stamp_duty_registers WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-15 21:58:52.170 UTC [12193] ERROR:  permission denied for table tax_calendar
+2026-12-15 21:58:52.170 UTC [12193] STATEMENT:  WITH deleted AS (DELETE FROM tax_calendar WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-15 21:58:52.176 UTC [12194] ERROR:  permission denied for table tax_obligations
+2026-12-15 21:58:52.176 UTC [12194] STATEMENT:  WITH deleted AS (DELETE FROM tax_obligations WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-15 21:58:52.184 UTC [12195] ERROR:  permission denied for table zatca_certificates
+2026-12-15 21:58:52.184 UTC [12195] STATEMENT:  WITH deleted AS (DELETE FROM zatca_certificates WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-15 21:58:52.191 UTC [12196] ERROR:  permission denied for table zatca_submissions
+2026-12-15 21:58:52.191 UTC [12196] STATEMENT:  WITH deleted AS (DELETE FROM zatca_submissions WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-15 21:58:52.197 UTC [12197] ERROR:  permission denied for table eta_submissions
+2026-12-15 21:58:52.197 UTC [12197] STATEMENT:  WITH deleted AS (DELETE FROM eta_submissions WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-15 21:58:52.204 UTC [12198] ERROR:  permission denied for table asset_impairments
+2026-12-15 21:58:52.204 UTC [12198] STATEMENT:  WITH deleted AS (DELETE FROM asset_impairments WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-15 21:58:52.210 UTC [12199] ERROR:  permission denied for table equity_share_movements
+2026-12-15 21:58:52.210 UTC [12199] STATEMENT:  WITH deleted AS (DELETE FROM equity_share_movements WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-15 21:58:52.267 UTC [12202] ERROR:  insert or update on table "tax_provision_lines" violates foreign key constraint "fk_tax_provision_lines_run"
+2026-12-15 21:58:52.267 UTC [12202] DETAIL:  Key (run_id, tenant_id)=(ac0e92bc-1620-406c-9722-650c2c4f4d56, 80808080-8080-4808-8808-808080808281) is not present in table "tax_provision_runs".
+2026-12-15 21:58:52.267 UTC [12202] STATEMENT:  INSERT INTO tax_provision_lines
+	           (id, tenant_id, run_id, line_no, component, account_id, amount)
+	         VALUES (gen_random_uuid(), $1, $2, 2, 'REVENUE', $3, 1400)
+
+ ✓ src/__db__/tax/tax-rls.db.spec.ts (9 tests) 454ms
+ ✓ src/__db__/tax/tax-statements.db.spec.ts (6 tests) 490ms
+ ✓ src/__db__/trade/trade-incoterms.db.spec.ts (13 tests) 1225ms
+   ✓ PHASE-051 W-35 — BR-106'S MANDATE AT THE ORDERS' OWN POSTING (the owner's ruling (ج) VERBATIM: currency ≠ base, or the import/export tag) > THE SALES LEG (the export side): a foreign-currency SO without an incoterm refuses at its own posting; with the selection it issues GREEN — the same gate, the same typed refusal  1008ms
+ ✓ src/__db__/tax/zatca-phase1.spec.ts (11 tests) 669ms
+{"level":30,"time":1797371946327,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1797371946490,"service":"erp-api","module":"notifications","channel":"fcm","disabled":true,"msg":"fcm channel DISABLED (FCM_CREDENTIALS unset) — pushes are logged + dropped as ok:false"}
+{"level":30,"time":1797371946961,"service":"erp-api","module":"http","correlation_id":"01a27bb7-67c0-7000-91ce-d1f4f16767a0","action":"request","method":"GET","path":"/api/v1/platform/register/options","status":200,"duration_ms":17,"msg":"request completed"}
+2026-12-15 21:59:07.219 UTC [12246] ERROR:  new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+2026-12-15 21:59:07.219 UTC [12246] STATEMENT:  
+	    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+	    VALUES ($1, erp.current_tenant_id(), $2,
+	            $3, $4)
+	    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+	      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+	          updated_at = now(), version = entitlements.version + 1
+	    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+	  source, expires_at AS "expiresAt"
+	  
+
+[Nest] 12095  - 12/15/2026, 9:59:07 PM   ERROR [http-errors] Error: Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bb7-68d3-7000-b5f7-d150e65a53cd,localization.hijri.prayer-hints,TRIAL,2026-12-29T21:59:07.125Z
+    at NodePgPreparedQuery.queryWithCache (file:///home/z/ERP_Sys/node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:73:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Module.insertEntitlement (/home/z/ERP_Sys/apps/api/src/modules/tenancy/infrastructure/tenancy.store.ts:627:16)
+    at /home/z/ERP_Sys/apps/api/src/modules/tenancy/application/registration-service.ts:248:11
+    at /home/z/ERP_Sys/apps/api/src/modules/tenancy/application/registration-service.ts:202:27
+    at NodePgSession.transaction (file:///home/z/ERP_Sys/node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19)
+    at RegistrationService.register (/home/z/ERP_Sys/apps/api/src/modules/tenancy/application/registration-service.ts:156:20)
+    at RegistrationController.register (/home/z/ERP_Sys/apps/api/src/modules/tenancy/presentation/public/registration.controller.ts:74:20)
+{"level":30,"time":1797371947227,"service":"erp-api","module":"http","correlation_id":"01a27bb7-67e2-7000-935f-f37850148103","action":"request","method":"POST","path":"/api/v1/platform/register","status":500,"duration_ms":249,"msg":"request completed"}
+2026-12-15 21:59:07.447 UTC [12246] ERROR:  new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+2026-12-15 21:59:07.447 UTC [12246] STATEMENT:  
+	    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+	    VALUES ($1, erp.current_tenant_id(), $2,
+	            $3, $4)
+	    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+	      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+	          updated_at = now(), version = entitlements.version + 1
+	    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+	  source, expires_at AS "expiresAt"
+	  
+
+[Nest] 12095  - 12/15/2026, 9:59:07 PM   ERROR [http-errors] Error: Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bb7-69b7-7001-bd25-d49eeb5eb902,localization.hijri.prayer-hints,TRIAL,2026-12-29T21:59:07.373Z
+    at NodePgPreparedQuery.queryWithCache (file:///home/z/ERP_Sys/node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:73:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Module.insertEntitlement (/home/z/ERP_Sys/apps/api/src/modules/tenancy/infrastructure/tenancy.store.ts:627:16)
+    at /home/z/ERP_Sys/apps/api/src/modules/tenancy/application/registration-service.ts:248:11
+    at /home/z/ERP_Sys/apps/api/src/modules/tenancy/application/registration-service.ts:202:27
+    at NodePgSession.transaction (file:///home/z/ERP_Sys/node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19)
+    at RegistrationService.register (/home/z/ERP_Sys/apps/api/src/modules/tenancy/application/registration-service.ts:156:20)
+    at RegistrationController.register (/home/z/ERP_Sys/apps/api/src/modules/tenancy/presentation/public/registration.controller.ts:74:20)
+{"level":30,"time":1797371947449,"service":"erp-api","module":"http","correlation_id":"01a27bb7-68e3-7000-a90e-e5a34406625c","action":"request","method":"POST","path":"/api/v1/platform/register","status":500,"duration_ms":214,"msg":"request completed"}
+2026-12-15 21:59:07.663 UTC [12246] ERROR:  new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+2026-12-15 21:59:07.663 UTC [12246] STATEMENT:  
+	    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+	    VALUES ($1, erp.current_tenant_id(), $2,
+	            $3, $4)
+	    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+	      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+	          updated_at = now(), version = entitlements.version + 1
+	    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+	  source, expires_at AS "expiresAt"
+	  
+
+[Nest] 12095  - 12/15/2026, 9:59:07 PM   ERROR [http-errors] Error: Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bb7-6a8f-7001-85d2-07ed57ad4121,localization.hijri.prayer-hints,TRIAL,2026-12-29T21:59:07.593Z
+    at NodePgPreparedQuery.queryWithCache (file:///home/z/ERP_Sys/node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:73:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Module.insertEntitlement (/home/z/ERP_Sys/apps/api/src/modules/tenancy/infrastructure/tenancy.store.ts:627:16)
+    at /home/z/ERP_Sys/apps/api/src/modules/tenancy/application/registration-service.ts:248:11
+    at /home/z/ERP_Sys/apps/api/src/modules/tenancy/application/registration-service.ts:202:27
+    at NodePgSession.transaction (file:///home/z/ERP_Sys/node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19)
+    at RegistrationService.register (/home/z/ERP_Sys/apps/api/src/modules/tenancy/application/registration-service.ts:156:20)
+    at RegistrationController.register (/home/z/ERP_Sys/apps/api/src/modules/tenancy/presentation/public/registration.controller.ts:74:20)
+{"level":30,"time":1797371947664,"service":"erp-api","module":"http","correlation_id":"01a27bb7-69bb-7000-adce-b420d6ce95b7","action":"request","method":"POST","path":"/api/v1/platform/register","status":500,"duration_ms":213,"msg":"request completed"}
+2026-12-15 21:59:07.882 UTC [12246] ERROR:  new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+2026-12-15 21:59:07.882 UTC [12246] STATEMENT:  
+	    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+	    VALUES ($1, erp.current_tenant_id(), $2,
+	            $3, $4)
+	    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+	      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+	          updated_at = now(), version = entitlements.version + 1
+	    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+	  source, expires_at AS "expiresAt"
+	  
+
+[Nest] 12095  - 12/15/2026, 9:59:07 PM   ERROR [http-errors] Error: Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bb7-6b6a-7003-b7c6-5143ce547cbf,localization.hijri.prayer-hints,TRIAL,2026-12-29T21:59:07.807Z
+    at NodePgPreparedQuery.queryWithCache (file:///home/z/ERP_Sys/node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:73:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Module.insertEntitlement (/home/z/ERP_Sys/apps/api/src/modules/tenancy/infrastructure/tenancy.store.ts:627:16)
+    at /home/z/ERP_Sys/apps/api/src/modules/tenancy/application/registration-service.ts:248:11
+    at /home/z/ERP_Sys/apps/api/src/modules/tenancy/application/registration-service.ts:202:27
+    at NodePgSession.transaction (file:///home/z/ERP_Sys/node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19)
+    at RegistrationService.register (/home/z/ERP_Sys/apps/api/src/modules/tenancy/application/registration-service.ts:156:20)
+    at RegistrationController.register (/home/z/ERP_Sys/apps/api/src/modules/tenancy/presentation/public/registration.controller.ts:74:20)
+{"level":30,"time":1797371947884,"service":"erp-api","module":"http","correlation_id":"01a27bb7-6a92-7000-ac17-f08fbc12c892","action":"request","method":"POST","path":"/api/v1/platform/register","status":500,"duration_ms":218,"msg":"request completed"}
+2026-12-15 21:59:08.111 UTC [12246] ERROR:  new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+2026-12-15 21:59:08.111 UTC [12246] STATEMENT:  
+	    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+	    VALUES ($1, erp.current_tenant_id(), $2,
+	            $3, $4)
+	    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+	      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+	          updated_at = now(), version = entitlements.version + 1
+	    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+	  source, expires_at AS "expiresAt"
+	  
+
+[Nest] 12095  - 12/15/2026, 9:59:08 PM   ERROR [http-errors] Error: Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bb7-6c4f-7003-9c01-0ed7a186960e,localization.hijri.prayer-hints,TRIAL,2026-12-29T21:59:08.039Z
+    at NodePgPreparedQuery.queryWithCache (file:///home/z/ERP_Sys/node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:73:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Module.insertEntitlement (/home/z/ERP_Sys/apps/api/src/modules/tenancy/infrastructure/tenancy.store.ts:627:16)
+    at /home/z/ERP_Sys/apps/api/src/modules/tenancy/application/registration-service.ts:248:11
+    at /home/z/ERP_Sys/apps/api/src/modules/tenancy/application/registration-service.ts:202:27
+    at NodePgSession.transaction (file:///home/z/ERP_Sys/node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19)
+    at RegistrationService.register (/home/z/ERP_Sys/apps/api/src/modules/tenancy/application/registration-service.ts:156:20)
+    at RegistrationController.register (/home/z/ERP_Sys/apps/api/src/modules/tenancy/presentation/public/registration.controller.ts:74:20)
+{"level":30,"time":1797371948113,"service":"erp-api","module":"http","correlation_id":"01a27bb7-6b6e-7000-9a13-68a6dc26b247","action":"request","method":"POST","path":"/api/v1/platform/register","status":500,"duration_ms":227,"msg":"request completed"}
+{"level":30,"time":1797371948137,"service":"erp-api","module":"http","correlation_id":"01a27bb7-6c60-7000-8f0b-f5de78f237d5","action":"request","method":"POST","path":"/api/v1/platform/register","status":429,"duration_ms":9,"msg":"request completed"}
+{"level":40,"time":1797371948148,"service":"erp-api","module":"identity","email_hash":"c6468ffb8cef","msg":"login attempt for unknown email"}
+{"level":30,"time":1797371948149,"service":"erp-api","module":"http","correlation_id":"01a27bb7-6c6f-7000-8888-0a6065be1191","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":401,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1797371948156,"service":"erp-api","module":"http","correlation_id":"01a27bb7-6c7a-7000-9fa5-19a336339859","action":"request","method":"POST","path":"/api/v1/tenancy/onboarding/provision","status":401,"duration_ms":2,"msg":"request completed"}
+2026-12-15 21:59:08.325 UTC [12247] ERROR:  invalid input syntax for type uuid: ""
+2026-12-15 21:59:08.325 UTC [12247] CONTEXT:  unnamed portal parameter $1 = ''
+2026-12-15 21:59:08.325 UTC [12247] STATEMENT:  SELECT id FROM roles WHERE tenant_id = $1 AND key = 'viewer'
+
+{"level":30,"time":1797371948330,"service":"erp-api","module":"http","correlation_id":"01a27bb7-6d28-7000-8608-280c014123a9","action":"request","method":"POST","path":"/api/v1/tenancy/branches","status":401,"duration_ms":2,"msg":"request completed"}
+{"level":30,"time":1797371948333,"service":"erp-api","module":"http","correlation_id":"01a27bb7-6d2c-7000-a548-09f4a28c08f6","action":"request","method":"GET","path":"/api/v1/tenancy/settings","status":401,"duration_ms":1,"msg":"request completed"}
+{"level":30,"time":1797371948336,"service":"erp-api","module":"http","correlation_id":"01a27bb7-6d2f-7000-980f-b14a92232187","action":"request","method":"GET","path":"/api/v1/tenancy/entitlements","status":401,"duration_ms":1,"msg":"request completed"}
+{"level":30,"time":1797371948556,"service":"erp-api","module":"http","correlation_id":"01a27bb7-6d32-7000-acc4-3d613080320c","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":218,"msg":"request completed"}
+{"level":30,"time":1797371948574,"service":"erp-api","module":"http","correlation_id":"01a27bb7-6e0d-7001-ab60-410a8a21d30a","action":"request","method":"GET","path":"/api/v1/platform/tenants?limit=200","status":200,"duration_ms":16,"msg":"request completed"}
+{"level":30,"time":1797371948588,"service":"erp-api","module":"http","correlation_id":"01a27bb7-6e23-7000-959c-b2abac545106","action":"request","method":"GET","path":"/api/v1/platform/tenants/","status":200,"duration_ms":9,"msg":"request completed"}
+{"level":30,"time":1797371948621,"service":"erp-api","module":"http","correlation_id":"01a27bb7-6e2f-7000-b08e-53ac54cd85d4","action":"request","method":"POST","path":"/api/v1/platform/tenants//entitlements","status":404,"duration_ms":30,"msg":"request completed"}
+{"level":30,"time":1797371948637,"service":"erp-api","module":"http","correlation_id":"01a27bb7-6e51-7000-abf7-32534acd13ce","action":"request","method":"GET","path":"/api/v1/platform/audit/events?platformOnly=true&limit=200","status":200,"duration_ms":12,"msg":"request completed"}
+{"level":30,"time":1797371948656,"service":"erp-api","module":"http","correlation_id":"01a27bb7-6e5f-7000-90f7-367a1a2379bb","action":"request","method":"POST","path":"/api/v1/platform/tenants//suspend","status":404,"duration_ms":17,"msg":"request completed"}
+{"level":30,"time":1797371948664,"service":"erp-api","module":"http","correlation_id":"01a27bb7-6e73-7000-a7df-d9a799530813","action":"request","method":"POST","path":"/api/v1/platform/tenants//restore","status":404,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1797371948667,"service":"erp-api","module":"http","correlation_id":"01a27bb7-6e7a-7000-8c35-0c9ce034dad6","action":"request","method":"PUT","path":"/api/v1/tenancy/settings/platform.support.opt_in","status":401,"duration_ms":1,"msg":"request completed"}
+{"level":30,"time":1797371948674,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ❯ src/__db__/tenancy-http.db.spec.ts (16 tests | 15 failed) 2773ms
+   ✓ public registration (anonymous, rate-limited) > GET register/options exposes the seeded reference data 36ms
+   × public registration (anonymous, rate-limited) > POST register creates the tenant + owner (anonymous) 265ms
+     → expected 500 to be 200 // Object.is equality
+   × public registration (anonymous, rate-limited) > per-IP rate limit caps anonymous registrations (429 + Retry-After) 907ms
+     → expected 500 to be 200 // Object.is equality
+   × owner journey: login → onboarding → branches → settings > owner logs in (the first workspace session) 11ms
+     → login failed: 401 {"error":{"code":"INVALID_CREDENTIALS","message":"email or password is incorrect","retryable":false,"traceId":"01a27bb7-6c6f-7000-8888-0a6065be1191"}}
+   × owner journey: login → onboarding → branches → settings > onboarding provision instantiates the workspace (feature-gated route) 8ms
+     → expected 401 to be 200 // Object.is equality
+   × owner journey: login → onboarding → branches → settings > the viewer joins on the instantiated viewer role (provision made it exist) 167ms
+     → invalid input syntax for type uuid: ""
+   × owner journey: login → onboarding → branches → settings > branches CRUD + deactivation; viewer (no key) → 403 5ms
+     → expected 401 to be 200 // Object.is equality
+   × owner journey: login → onboarding → branches → settings > settings: defaults resolve; valid write 200; unknown key 422 (fail loud) 3ms
+     → expected 401 to be 200 // Object.is equality
+   × owner journey: login → onboarding → branches → settings > derived entitlements payload: every member reads it (BR-39 UI visibility) 3ms
+     → expected 401 to be 200 // Object.is equality
+   × platform console (S-07 at the HTTP plane) > platform admin logs in and lists the fleet; owner is 403-ed + audited 241ms
+     → expected [ …(11) ] to include ''
+   × platform console (S-07 at the HTTP plane) > tenant detail + plan assignment re-materialize entitlements 11ms
+     → expected undefined to be 'business' // Object.is equality
+   × platform console (S-07 at the HTTP plane) > entitlement edit: MANUAL grant + revoke through the console (audited) 34ms
+     → expected 404 to be 200 // Object.is equality
+   × platform console (S-07 at the HTTP plane) > cross-tenant audit review shows tenant + platform rows 15ms
+     → expected false to be true // Object.is equality
+   × suspend/restore over HTTP (rule 6 full semantics) > suspend kills the owner session: next request 401, re-login blocked 19ms
+     → expected 404 to be 200 // Object.is equality
+   × suspend/restore over HTTP (rule 6 full semantics) > restore revives: owner logs in again 7ms
+     → expected 404 to be 200 // Object.is equality
+   × support access over HTTP (matrix §7) > owner opts in; platform admin opens, reads, and the tenant terminates 3ms
+     → expected 401 to be 200 // Object.is equality
+2026-12-15 21:59:09.151 UTC [12255] ERROR:  permission denied for table tax_document_summaries
+2026-12-15 21:59:09.151 UTC [12255] STATEMENT:  UPDATE tax_document_summaries SET tax_amount = 28 WHERE tenant_id = $1
+
+2026-12-15 21:59:09.240 UTC [12260] ERROR:  permission denied for table jurisdictions
+2026-12-15 21:59:09.240 UTC [12260] STATEMENT:  INSERT INTO jurisdictions (id, country_code, country_name, country_name_ar, currency_code, minor_units, vat_status, pack_version, descriptor, source_ref)
+	       VALUES ('99999999-0000-4000-8000-000000000001', 'ZZ', 'X', 'س', 'SAR', 2, 'NO_VAT', '1', '{}', 'x')
+
+2026-12-15 21:59:09.241 UTC [12260] ERROR:  permission denied for table jurisdictions
+2026-12-15 21:59:09.241 UTC [12260] STATEMENT:  UPDATE jurisdictions SET pack_version = '9' WHERE country_code = 'SA'
+
+2026-12-15 21:59:09.242 UTC [12260] ERROR:  permission denied for table jurisdiction_tax_rates
+2026-12-15 21:59:09.242 UTC [12260] STATEMENT:  DELETE FROM jurisdiction_tax_rates WHERE rate = 15
+
+2026-12-15 21:59:09.243 UTC [12260] ERROR:  permission denied for table tax_treatments
+2026-12-15 21:59:09.243 UTC [12260] STATEMENT:  UPDATE tax_treatments SET name = 'X' WHERE key = 'EXEMPT'
+
+2026-12-15 21:59:09.243 UTC [12260] ERROR:  permission denied for table tax_treatments
+2026-12-15 21:59:09.243 UTC [12260] STATEMENT:  INSERT INTO tax_treatments (key, name, name_ar, taxable, sort_order) VALUES ('X', 'X', 'س', true, 9)
+
+ ✓ src/__db__/tax/vat-return.spec.ts (13 tests) 522ms
+2026-12-15 21:59:10.106 UTC [12249] ERROR:  duplicate key value violates unique constraint "uq_zatca_submissions_tenant_no"
+2026-12-15 21:59:10.106 UTC [12249] STATEMENT:  
+	        INSERT INTO zatca_submissions (id, tenant_id, created_by, submission_no, source_type,
+	          source_id, invoice_no, certificate_id, invoice_counter, previous_invoice_hash,
+	          ubl_digest, ubl_artifact_uri, status, response_bag, retry_of_submission_id)
+	        VALUES ($1, erp.current_tenant_id(), $2, $3,
+	          $4, $5, $6, $7,
+	          $8, $9,
+	          $10, $11, 'SUBMITTED', '{}'::jsonb,
+	          $12)
+	      
+
+ ✓ src/__db__/tax/zatca-clearance.db.spec.ts (6 tests) 814ms
+ ✓ src/__db__/tax/withholding.db.spec.ts (5 tests) 294ms
+ ✓ src/__db__/trade/trade-collections.db.spec.ts (9 tests) 187ms
+2026-12-15 21:59:10.939 UTC [12276] ERROR:  new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+2026-12-15 21:59:10.939 UTC [12276] STATEMENT:  
+	    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+	    VALUES ($1, erp.current_tenant_id(), $2,
+	            $3, $4)
+	    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+	      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+	          updated_at = now(), version = entitlements.version + 1
+	    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+	  source, expires_at AS "expiresAt"
+	  
+
+2026-12-15 21:59:11.167 UTC [12276] ERROR:  new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+2026-12-15 21:59:11.167 UTC [12276] STATEMENT:  
+	    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+	    VALUES ($1, erp.current_tenant_id(), $2,
+	            $3, $4)
+	    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+	      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+	          updated_at = now(), version = entitlements.version + 1
+	    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+	  source, expires_at AS "expiresAt"
+	  
+
+2026-12-15 21:59:11.382 UTC [12276] ERROR:  new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+2026-12-15 21:59:11.382 UTC [12276] STATEMENT:  
+	    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+	    VALUES ($1, erp.current_tenant_id(), $2,
+	            $3, $4)
+	    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+	      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+	          updated_at = now(), version = entitlements.version + 1
+	    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+	  source, expires_at AS "expiresAt"
+	  
+
+ ❯ src/__db__/tenancy-provisioning.db.spec.ts (4 tests | 3 failed) 655ms
+   × public registration (acceptance 1) > creates tenant + owner + membership + trial subscription + entitlements + audit, atomically 213ms
+     → Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bb7-775a-7005-98f6-34f07899102c,localization.hijri.prayer-hints,TRIAL,2026-12-29T21:59:10.870Z
+   × public registration (acceptance 1) > duplicate owner email → 409 shape and zero partial state 228ms
+     → Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bb7-783f-7004-b4c7-4f9b9211dc29,localization.hijri.prayer-hints,TRIAL,2026-12-29T21:59:11.094Z
+   ✓ public registration (acceptance 1) > invalid inputs → typed 422 shapes (country/currency/template/tax) 5ms
+   × provisionWorkspace (acceptance 2) > instantiates CoA (64 accounts, 41 markers) + 8 system roles + defaults — idempotently 208ms
+     → Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bb7-7915-7004-a239-05979de59705,localization.hijri.prayer-hints,TRIAL,2026-12-29T21:59:11.311Z
+ ✓ src/__db__/tax/zatca-ubl.db.spec.ts (5 tests) 506ms
+ ✓ src/__db__/trade/trade-drawback.db.spec.ts (7 tests) 154ms
+[trade-explain-budgets] P1 the declaration-lines read (the tenant+declaration index-driven law):
+Sort  (cost=8.70..8.77 rows=30 width=320)
+  Sort Key: line_no, id
+  ->  Bitmap Heap Scan on customs_declaration_lines  (cost=4.46..7.96 rows=30 width=320)
+        Recheck Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (declaration_id = '01a27bb7-7c02-7000-a645-79c9a8842856'::uuid))
+        ->  Bitmap Index Scan on ix_customs_declaration_lines_tenant_decl  (cost=0.00..4.45 rows=30 width=0)
+              Index Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (declaration_id = '01a27bb7-7c02-7000-a645-79c9a8842856'::uuid))
+[trade-explain-budgets] P2 the tracking-events read by the bill of lading:
+Limit  (cost=0.68..14.23 rows=30 width=257)
+  ->  Incremental Sort  (cost=0.68..14.23 rows=30 width=257)
+        Sort Key: event_at, id
+        Presorted Key: event_at
+        ->  Index Scan using ix_shipment_tracking_events_tenant_bl on shipment_tracking_events  (cost=0.15..13.05 rows=30 width=257)
+              Index Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (bill_of_lading_id = '01a27bb7-7c19-7000-839b-370d68bda2de'::uuid))
+[trade-explain-budgets] P3 the tracking-events read by the declaration link (the customs leg):
+Limit  (cost=12.25..12.26 rows=3 width=257)
+  ->  Sort  (cost=12.25..12.26 rows=3 width=257)
+        Sort Key: event_at, id
+        ->  Index Scan using ix_shipment_tracking_events_tenant_declaration on shipment_tracking_events  (cost=0.14..12.23 rows=3 width=257)
+              Index Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (declaration_id = '01a27bb7-7c02-7000-a645-79c9a8842856'::uuid))
+ ✓ src/__db__/trade/trade-explain-budgets.db.spec.ts (4 tests) 151ms
+ ✓ src/__db__/tax/tax-provision.db.spec.ts (7 tests) 172ms
+ ✓ src/__db__/tax/zatca-csid-signing.db.spec.ts (3 tests) 83ms
+ ✓ src/__db__/trade/trade-certificate-print-render.db.spec.ts (3 tests) 1159ms
+   ✓ PHASE-051 W-39 — the certificate print in the REAL browser (both directions, the frozen snapshot) > DETERMINISM — two builds byte-identical; two renders byte-identical modulo the renderer's own clock stamps (AR + EN)  479ms
+ ✓ src/__db__/tenant-context.db.spec.ts (4 tests) 32ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 18 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__db__/tenancy-http.db.spec.ts > public registration (anonymous, rate-limited) > POST register creates the tenant + owner (anonymous)
+AssertionError: expected 500 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 500
+
+ ❯ src/__db__/tenancy-http.db.spec.ts:157:29
+    155|       ownerPassword: BASE_PASSWORD,
+    156|     });
+    157|     expect(response.status).toBe(200);
+       |                             ^
+    158|     businessTenantId = (response.body.data as { tenantId: string }).te…
+    159|     expect(businessTenantId).toBeTruthy();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/18]⎯
+
+ FAIL  src/__db__/tenancy-http.db.spec.ts > public registration (anonymous, rate-limited) > per-IP rate limit caps anonymous registrations (429 + Retry-After)
+AssertionError: expected 500 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 500
+
+ ❯ src/__db__/tenancy-http.db.spec.ts:183:34
+    181|       responses.push(await make());
+    182|     }
+    183|     expect(responses[3]!.status).toBe(200);
+       |                                  ^
+    184|     const capped = responses[4]!;
+    185|     expect(capped.status).toBe(429);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/18]⎯
+
+ FAIL  src/__db__/tenancy-http.db.spec.ts > owner journey: login → onboarding → branches → settings > owner logs in (the first workspace session)
+Error: login failed: 401 {"error":{"code":"INVALID_CREDENTIALS","message":"email or password is incorrect","retryable":false,"traceId":"01a27bb7-6c6f-7000-8888-0a6065be1191"}}
+ ❯ login src/__db__/tenancy-http.db.spec.ts:122:11
+    120|   const response = await request("POST", "/api/v1/identity/sessions", …
+    121|   if (response.status !== 200) {
+    122|     throw new Error(`login failed: ${response.status} ${JSON.stringify…
+       |           ^
+    123|   }
+    124|   const data = response.body.data as { token: string; memberships: { t…
+ ❯ src/__db__/tenancy-http.db.spec.ts:193:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/18]⎯
+
+ FAIL  src/__db__/tenancy-http.db.spec.ts > owner journey: login → onboarding → branches → settings > onboarding provision instantiates the workspace (feature-gated route)
+AssertionError: expected 401 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 401
+
+ ❯ src/__db__/tenancy-http.db.spec.ts:205:26
+    203|       withToken(owner.token),
+    204|     );
+    205|     expect(first.status).toBe(200);
+       |                          ^
+    206|     const diff = first.body.data as { accounts: { created: number }; p…
+    207|     // 42 accounts / 16 purposes at PHASE-015; 0024 adds the 1151
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/18]⎯
+
+ FAIL  src/__db__/tenancy-http.db.spec.ts > owner journey: login → onboarding → branches → settings > the viewer joins on the instantiated viewer role (provision made it exist)
+error: invalid input syntax for type uuid: ""
+ ❯ ../../node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+ ❯ src/__db__/tenancy-http.db.spec.ts:254:24
+    252|     );
+    253|     viewer.userId = viewerUser.rows[0]!.id;
+    254|     const viewerRole = await su.query<{ id: string }>(
+       |                        ^
+    255|       `SELECT id FROM roles WHERE tenant_id = $1 AND key = 'viewer'`,
+    256|       [businessTenantId],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/18]⎯
+
+ FAIL  src/__db__/tenancy-http.db.spec.ts > owner journey: login → onboarding → branches → settings > branches CRUD + deactivation; viewer (no key) → 403
+AssertionError: expected 401 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 401
+
+ ❯ src/__db__/tenancy-http.db.spec.ts:275:28
+    273|       withToken(owner.token),
+    274|     );
+    275|     expect(created.status).toBe(200);
+       |                            ^
+    276|     const branch = created.body.data as { id: string };
+    277|     const viewerAttempt = await request(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/18]⎯
+
+ FAIL  src/__db__/tenancy-http.db.spec.ts > owner journey: login → onboarding → branches → settings > settings: defaults resolve; valid write 200; unknown key 422 (fail loud)
+AssertionError: expected 401 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 401
+
+ ❯ src/__db__/tenancy-http.db.spec.ts:304:25
+    302|   it("settings: defaults resolve; valid write 200; unknown key 422 (fa…
+    303|     const read = await request("GET", "/api/v1/tenancy/settings", unde…
+    304|     expect(read.status).toBe(200);
+       |                         ^
+    305|     const config = read.body.data as Record<string, unknown>;
+    306|     expect(config["general.default_locale"]).toBe("ar");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/18]⎯
+
+ FAIL  src/__db__/tenancy-http.db.spec.ts > owner journey: login → onboarding → branches → settings > derived entitlements payload: every member reads it (BR-39 UI visibility)
+AssertionError: expected 401 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 401
+
+ ❯ src/__db__/tenancy-http.db.spec.ts:339:29
+    337|       withToken(viewer.token),
+    338|     );
+    339|     expect(response.status).toBe(200);
+       |                             ^
+    340|     const payload = response.body.data as { featureKeys: string[] };
+    341|     expect(payload.featureKeys).toContain("platform.onboarding");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/18]⎯
+
+ FAIL  src/__db__/tenancy-http.db.spec.ts > platform console (S-07 at the HTTP plane) > platform admin logs in and lists the fleet; owner is 403-ed + audited
+AssertionError: expected [ …(11) ] to include ''
+ ❯ src/__db__/tenancy-http.db.spec.ts:359:18
+    357|     expect(list.status).toBe(200);
+    358|     const rows = (list.body.data as { id: string }[]).map((row) => row…
+    359|     expect(rows).toContain(businessTenantId);
+       |                  ^
+    360|     expect(rows).toContain(PLATFORM_TENANT_ID);
+    361| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/18]⎯
+
+ FAIL  src/__db__/tenancy-http.db.spec.ts > platform console (S-07 at the HTTP plane) > tenant detail + plan assignment re-materialize entitlements
+AssertionError: expected undefined to be 'business' // Object.is equality
+
+- Expected: 
+"business"
+
++ Received: 
+undefined
+
+ ❯ src/__db__/tenancy-http.db.spec.ts:385:28
+    383|       memberships: unknown[];
+    384|     };
+    385|     expect(data.plan?.key).toBe("business");
+       |                            ^
+    386|     expect(data.entitlements.length).toBeGreaterThan(70);
+    387|     expect(data.memberships.length).toBe(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/18]⎯
+
+ FAIL  src/__db__/tenancy-http.db.spec.ts > platform console (S-07 at the HTTP plane) > entitlement edit: MANUAL grant + revoke through the console (audited)
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ src/__db__/tenancy-http.db.spec.ts:420:28
+    418|       withToken(platformAdmin.token),
+    419|     );
+    420|     expect(granted.status).toBe(200);
+       |                            ^
+    421| 
+    422|     // BR-040 rejection at the HTTP plane: POS activation without clos…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/18]⎯
+
+ FAIL  src/__db__/tenancy-http.db.spec.ts > platform console (S-07 at the HTTP plane) > cross-tenant audit review shows tenant + platform rows
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/__db__/tenancy-http.db.spec.ts:458:65
+    456|     const rows = response.body.data as { action: string; tenantId: str…
+    457|     expect(rows.some((row) => row.tenantId === null)).toBe(true);
+    458|     expect(rows.some((row) => row.action === "tenant.created")).toBe(t…
+       |                                                                 ^
+    459|   });
+    460| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/18]⎯
+
+ FAIL  src/__db__/tenancy-http.db.spec.ts > suspend/restore over HTTP (rule 6 full semantics) > suspend kills the owner session: next request 401, re-login blocked
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ src/__db__/tenancy-http.db.spec.ts:470:30
+    468|       withToken(platformAdmin.token),
+    469|     );
+    470|     expect(suspended.status).toBe(200);
+       |                              ^
+    471|     expect((suspended.body.data as { killedSessions: number }).killedS…
+    472| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/18]⎯
+
+ FAIL  src/__db__/tenancy-http.db.spec.ts > suspend/restore over HTTP (rule 6 full semantics) > restore revives: owner logs in again
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ src/__db__/tenancy-http.db.spec.ts:505:29
+    503|       withToken(platformAdmin.token),
+    504|     );
+    505|     expect(restored.status).toBe(200);
+       |                             ^
+    506|     const session = await login(owner.email, BASE_PASSWORD);
+    507|     owner.token = session.token;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/18]⎯
+
+ FAIL  src/__db__/tenancy-http.db.spec.ts > support access over HTTP (matrix §7) > owner opts in; platform admin opens, reads, and the tenant terminates
+AssertionError: expected 401 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 401
+
+ ❯ src/__db__/tenancy-http.db.spec.ts:521:26
+    519|       withToken(owner.token),
+    520|     );
+    521|     expect(optIn.status).toBe(200);
+       |                          ^
+    522| 
+    523|     const denied = await request(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/18]⎯
+
+ FAIL  src/__db__/tenancy-provisioning.db.spec.ts > public registration (acceptance 1) > creates tenant + owner + membership + trial subscription + entitlements + audit, atomically
+Error: Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bb7-775a-7005-98f6-34f07899102c,localization.hijri.prayer-hints,TRIAL,2026-12-29T21:59:10.870Z
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:73:11
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+    625| }): Promise<EntitlementRow> {
+    626|   const tx = tenantTx();
+    627|   const rows = await tx.execute(sql`
+       |                ^
+    628|     INSERT INTO entitlements (id, tenant_id, feature_key, source, expi…
+    629|     VALUES (${generateUuidV7()}, erp.current_tenant_id(), ${input.feat…
+ ❯ src/modules/tenancy/application/registration-service.ts:248:11
+ ❯ src/modules/tenancy/application/registration-service.ts:202:27
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ RegistrationService.register src/modules/tenancy/application/registration-service.ts:156:20
+ ❯ src/__db__/tenancy-provisioning.db.spec.ts:57:20
+
+Caused by: error: new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+ ❯ ../../node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+ ❯ ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:149:14
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:71:12
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+ ❯ src/modules/tenancy/application/registration-service.ts:248:11
+ ❯ src/modules/tenancy/application/registration-service.ts:202:27
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ RegistrationService.register src/modules/tenancy/application/registration-service.ts:156:20
+ ❯ src/__db__/tenancy-provisioning.db.spec.ts:57:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 217, severity: 'ERROR', code: '23514', detail: undefined, hint: undefined, position: undefined, internalPosition: undefined, internalQuery: undefined, where: undefined, schema: 'public', table: 'entitlements', dataType: undefined, constraint: 'ck_entitlements_feature_key_shape', file: 'execMain.c', routine: 'ExecConstraints' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/18]⎯
+
+ FAIL  src/__db__/tenancy-provisioning.db.spec.ts > public registration (acceptance 1) > duplicate owner email → 409 shape and zero partial state
+Error: Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bb7-783f-7004-b4c7-4f9b9211dc29,localization.hijri.prayer-hints,TRIAL,2026-12-29T21:59:11.094Z
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:73:11
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+    625| }): Promise<EntitlementRow> {
+    626|   const tx = tenantTx();
+    627|   const rows = await tx.execute(sql`
+       |                ^
+    628|     INSERT INTO entitlements (id, tenant_id, feature_key, source, expi…
+    629|     VALUES (${generateUuidV7()}, erp.current_tenant_id(), ${input.feat…
+ ❯ src/modules/tenancy/application/registration-service.ts:248:11
+ ❯ src/modules/tenancy/application/registration-service.ts:202:27
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ RegistrationService.register src/modules/tenancy/application/registration-service.ts:156:20
+ ❯ src/__db__/tenancy-provisioning.db.spec.ts:143:19
+
+Caused by: error: new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+ ❯ ../../node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+ ❯ ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:149:14
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:71:12
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+ ❯ src/modules/tenancy/application/registration-service.ts:248:11
+ ❯ src/modules/tenancy/application/registration-service.ts:202:27
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ RegistrationService.register src/modules/tenancy/application/registration-service.ts:156:20
+ ❯ src/__db__/tenancy-provisioning.db.spec.ts:143:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 217, severity: 'ERROR', code: '23514', detail: undefined, hint: undefined, position: undefined, internalPosition: undefined, internalQuery: undefined, where: undefined, schema: 'public', table: 'entitlements', dataType: undefined, constraint: 'ck_entitlements_feature_key_shape', file: 'execMain.c', routine: 'ExecConstraints' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/18]⎯
+
+ FAIL  src/__db__/tenancy-provisioning.db.spec.ts > provisionWorkspace (acceptance 2) > instantiates CoA (64 accounts, 41 markers) + 8 system roles + defaults — idempotently
+Error: Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bb7-7915-7004-a239-05979de59705,localization.hijri.prayer-hints,TRIAL,2026-12-29T21:59:11.311Z
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:73:11
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+    625| }): Promise<EntitlementRow> {
+    626|   const tx = tenantTx();
+    627|   const rows = await tx.execute(sql`
+       |                ^
+    628|     INSERT INTO entitlements (id, tenant_id, feature_key, source, expi…
+    629|     VALUES (${generateUuidV7()}, erp.current_tenant_id(), ${input.feat…
+ ❯ src/modules/tenancy/application/registration-service.ts:248:11
+ ❯ src/modules/tenancy/application/registration-service.ts:202:27
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ RegistrationService.register src/modules/tenancy/application/registration-service.ts:156:20
+ ❯ src/__db__/tenancy-provisioning.db.spec.ts:238:21
+
+Caused by: error: new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+ ❯ ../../node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+ ❯ ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:149:14
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:71:12
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+ ❯ src/modules/tenancy/application/registration-service.ts:248:11
+ ❯ src/modules/tenancy/application/registration-service.ts:202:27
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ RegistrationService.register src/modules/tenancy/application/registration-service.ts:156:20
+ ❯ src/__db__/tenancy-provisioning.db.spec.ts:238:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 217, severity: 'ERROR', code: '23514', detail: undefined, hint: undefined, position: undefined, internalPosition: undefined, internalQuery: undefined, where: undefined, schema: 'public', table: 'entitlements', dataType: undefined, constraint: 'ck_entitlements_feature_key_shape', file: 'execMain.c', routine: 'ExecConstraints' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/18]⎯
+
+
+ Test Files  2 failed | 18 passed (20)
+      Tests  18 failed | 140 passed (158)
+   Start at  21:58:39
+   Duration  34.02s (transform 8.52s, setup 0ms, collect 13.93s, tests 13.57s, environment 0ms, prepare 56ms)
+
+2026-12-15 21:59:13.876 UTC [12036] LOG:  received fast shutdown request
+2026-12-15 21:59:13.876 UTC [12036] LOG:  aborting any active transactions
+2026-12-15 21:59:13.876 UTC [12430] FATAL:  terminating connection due to administrator command
+2026-12-15 21:59:13.876 UTC [12247] FATAL:  terminating connection due to administrator command
+2026-12-15 21:59:13.879 UTC [12036] LOG:  background worker "logical replication launcher" (PID 12042) exited with exit code 1
+
+2026-12-15 21:59:13.879 UTC [12037] LOG:  shutting down
+2026-12-15 21:59:13.879 UTC [12037] LOG:  checkpoint starting: shutdown immediate
+
+(node:12095) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:12095) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-12-15 21:59:13.920 UTC [12037] LOG:  checkpoint complete: wrote 5377 buffers (32.8%); 0 WAL file(s) added, 0 removed, 3 recycled; write=0.028 s, sync=0.013 s, total=0.041 s; sync files=4513, longest=0.001 s, average=0.001 s; distance=49960 kB, estimate=49960 kB; lsn=0/45A88B0, redo lsn=0/45A88B0
+
+2026-12-15 21:59:13.931 UTC [12036] LOG:  database system is shut down
+
+EXIT=0 VERDICT=RED(exit=0 summary=1)

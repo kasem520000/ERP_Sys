@@ -33,8 +33,16 @@ export const HIJRI_FEATURE_FLAG = "localization.hijri";
  * a failed read, an ungranted sub-flag, or an ungranted parent
  * family keeps every hint surface silent — and NOTHING operational
  * ever depends on the outcome either way (hints only, never
- * blocking). */
-export const PRAYER_HINTS_FEATURE_FLAG = "localization.hijri.prayer-hints";
+ * blocking).
+ *
+ * THE 2026-12-15 W-244 KEY-SHAPE CORRECTION (the F1 underscore law):
+ * the underscore spelling `prayer_hints` — the 0006 entitlements
+ * key-shape floor refuses hyphenated segments, and the W-244 full DB
+ * sweep caught every registration/trial entitlement materialization
+ * failing on the W-230 hyphenated spelling (migration 0232's data-only
+ * rename at every site, the third instance of the class after
+ * `ic_trade` and `bi_feeds`). */
+export const PRAYER_HINTS_FEATURE_FLAG = "localization.hijri.prayer_hints";
 
 /** PHASE-063 (W-235 — T-05, D-04): THE TAFQEET FLAG — the closed
  * catalog's own key (default-ON for Arabic document prints with the

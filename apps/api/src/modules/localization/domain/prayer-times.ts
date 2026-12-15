@@ -1,9 +1,13 @@
 /**
  * PHASE-063 (W-233 — T-03, D-11, dated 2026-12-15): THE PURE PRAYER-TIMES
  * HINT SERVICE — the computed approximation behind the flag-gated
- * informational hints (the `localization.hijri.prayer-hints` sub-flag,
- * default OFF). PURE: no clock, no locale, no store, no table, no route
- * (the chain stays 231; ROUTE_PERMISSIONS stays 1,742).
+ * informational hints (the `localization.hijri.prayer_hints` sub-flag,
+ * default OFF; the 2026-12-15 W-244 key-shape correction — the
+ * entitlements key-shape floor admits underscore segments ONLY, the F1
+ * law's third instance after `ic_trade`/`bi_feeds`). PURE: no clock, no
+ * locale, no store, no table, no route of its own (W-233's own law held
+ * then and holds now: neither the chain nor ROUTE_PERMISSIONS ever moved
+ * for this service).
  *
  * THE DISCLOSED METHOD (the verification discipline — W-231's pattern
  * applied to a COMPUTED approximation, D-11's own letter: "the

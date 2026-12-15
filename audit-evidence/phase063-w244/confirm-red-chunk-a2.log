@@ -1,0 +1,779 @@
+
+> @erp/api@0.1.0 test:db /home/z/ERP_Sys/apps/api
+> vitest run --config vitest.db.config.ts src/__db__/billing/lifecycle.db.spec.ts src/__db__/billing/readonly-sweep.db.spec.ts src/__db__/billing/usage-limits.db.spec.ts src/__db__/billing/webhook-http.db.spec.ts src/__db__/billing/payout-reconciliation.db.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... ok
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-15 22:13:41.093 UTC [17283] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-15 22:13:41.094 UTC [17283] LOG:  listening on IPv6 address "::1", port 46793
+2026-12-15 22:13:41.094 UTC [17283] LOG:  listening on IPv4 address "127.0.0.1", port 46793
+
+2026-12-15 22:13:41.094 UTC [17283] LOG:  listening on Unix socket "/tmp/.s.PGSQL.46793"
+
+2026-12-15 22:13:41.095 UTC [17286] LOG:  database system was shut down at 2026-12-15 22:13:41 UTC
+
+2026-12-15 22:13:41.096 UTC [17283] LOG:  database system is ready to accept connections
+
+{"level":30,"time":1797372840095,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+2026-12-15 22:14:00.557 UTC [17371] ERROR:  new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+2026-12-15 22:14:00.557 UTC [17371] STATEMENT:  
+	    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+	    VALUES ($1, erp.current_tenant_id(), $2,
+	            $3, $4)
+	    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+	      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+	          updated_at = now(), version = entitlements.version + 1
+	    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+	  source, expires_at AS "expiresAt"
+	  
+
+{"level":30,"time":1797372840569,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ❯ src/__db__/billing/readonly-sweep.db.spec.ts (6 tests | 6 skipped) 512ms
+   ↓ read-only grace sweep (T5) > every state-changing registered route returns 403 tenancy/subscription-read-only
+   ↓ read-only grace sweep (T5) > the typed error names the resolving action (bilingual detail)
+   ↓ read-only grace sweep (T5) > reads stay open: GET routes work for every member (owner + viewer)
+   ↓ read-only grace sweep (T5) > reports, exports, and printing continue in grace (the product state)
+   ↓ read-only grace sweep (T5) > the billing surfaces themselves stay usable (the resolving action)
+   ↓ read-only grace sweep (T5) > a control tenant (ACTIVE) is untouched — no false positives
+{"level":30,"time":1797372840645,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+2026-12-15 22:14:00.824 UTC [17375] ERROR:  new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+2026-12-15 22:14:00.824 UTC [17375] STATEMENT:  
+	    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+	    VALUES ($1, erp.current_tenant_id(), $2,
+	            $3, $4)
+	    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+	      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+	          updated_at = now(), version = entitlements.version + 1
+	    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+	  source, expires_at AS "expiresAt"
+	  
+
+2026-12-15 22:14:00.916 UTC [17375] ERROR:  new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+2026-12-15 22:14:00.916 UTC [17375] STATEMENT:  
+	    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+	    VALUES ($1, erp.current_tenant_id(), $2,
+	            $3, $4)
+	    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+	      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+	          updated_at = now(), version = entitlements.version + 1
+	    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+	  source, expires_at AS "expiresAt"
+	  
+
+2026-12-15 22:14:00.976 UTC [17375] ERROR:  new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+2026-12-15 22:14:00.976 UTC [17375] STATEMENT:  
+	    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+	    VALUES ($1, erp.current_tenant_id(), $2,
+	            $3, $4)
+	    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+	      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+	          updated_at = now(), version = entitlements.version + 1
+	    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+	  source, expires_at AS "expiresAt"
+	  
+
+2026-12-15 22:14:01.083 UTC [17375] ERROR:  new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+2026-12-15 22:14:01.083 UTC [17375] STATEMENT:  
+	    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+	    VALUES ($1, erp.current_tenant_id(), $2,
+	            $3, $4)
+	    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+	      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+	          updated_at = now(), version = entitlements.version + 1
+	    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+	  source, expires_at AS "expiresAt"
+	  
+
+{"level":30,"time":1797372841109,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ❯ src/__db__/billing/payout-reconciliation.db.spec.ts (6 tests | 5 failed) 473ms
+   × refund flow (T6) > refunds a provider-settled payment with an auditable event 159ms
+     → Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bc5-0b76-7001-b801-8ea155694ac2,localization.hijri.prayer-hints,TRIAL,2026-12-29T22:14:00.689Z
+   × refund flow (T6) > refuses non-provider payments and out-of-range amounts 90ms
+     → Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bc5-0bd3-7003-8002-8205abfd1ce1,localization.hijri.prayer-hints,TRIAL,2026-12-29T22:14:00.835Z
+   × payout sync + reconciliation (T6) > syncs provider batches idempotently and reconciles them 59ms
+     → Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bc5-0c10-7000-a595-3ee1458f81a5,localization.hijri.prayer-hints,TRIAL,2026-12-29T22:14:00.920Z
+   ✓ payout sync + reconciliation (T6) > drift is REPORTED (DRIFT status + detail), never auto-corrected 51ms
+   × webhook-storm idempotence (INV-013 discipline — re-proven for T6) > a duplicate webhook delivery is a no-op (one subscription activation per invoice) 57ms
+     → Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bc5-0c7b-7001-afe2-0591bf1aa70b,localization.hijri.prayer-hints,TRIAL,2026-12-29T22:14:01.030Z
+   × manual fallback with adapter disabled (A-009/RISK-022 proof) > manual payment recording works while the provider adapter is untouched 24ms
+     → subscription substrate missing
+{"level":30,"time":1797372841160,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+2026-12-15 22:14:01.403 UTC [17380] ERROR:  new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+2026-12-15 22:14:01.403 UTC [17380] STATEMENT:  
+	    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+	    VALUES ($1, erp.current_tenant_id(), $2,
+	            $3, $4)
+	    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+	      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+	          updated_at = now(), version = entitlements.version + 1
+	    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+	  source, expires_at AS "expiresAt"
+	  
+
+{"level":30,"time":1797372841409,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ❯ src/__db__/billing/usage-limits.db.spec.ts (8 tests | 8 skipped) 258ms
+   ↓ §6 matrix — users (soft 80/100 + hard block on invitations only) > at 8/10 (80%): in-app warning row + owner email job enqueued
+   ↓ §6 matrix — users (soft 80/100 + hard block on invitations only) > at 10/10 (100%): the critical warning fires (deduped — 80% not repeated)
+   ↓ §6 matrix — users (soft 80/100 + hard block on invitations only) > the hard block: invitation #11 while AT the ceiling → 422 tenancy/limit-exceeded
+   ↓ §6 matrix — users (soft 80/100 + hard block on invitations only) > a new session after the block is unaffected (people are never locked out)
+   ↓ §6 matrix — branches/warehouses (creation blocked at ceiling) > branch creation is blocked at the business ceiling (3) with the typed error
+   ↓ §6 matrix — branches/warehouses (creation blocked at ceiling) > warehouse creation is blocked at the business ceiling (6)
+   ↓ §6 matrix — documents/month NEVER blocks posting (INV-022) > posting succeeds with the counter at 3× the plan ceiling; the counter increments
+   ↓ §6 matrix — documents/month NEVER blocks posting (INV-022) > INV-022 fuzz: flipping the plan changes no posting math and no statement byte
+{"level":30,"time":1797372841447,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+2026-12-15 22:14:01.543 UTC [17384] ERROR:  new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+2026-12-15 22:14:01.543 UTC [17384] STATEMENT:  
+	    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+	    VALUES ($1, erp.current_tenant_id(), $2,
+	            $3, $4)
+	    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+	      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+	          updated_at = now(), version = entitlements.version + 1
+	    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+	  source, expires_at AS "expiresAt"
+	  
+
+2026-12-15 22:14:01.642 UTC [17384] ERROR:  new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+2026-12-15 22:14:01.642 UTC [17384] STATEMENT:  
+	    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+	    VALUES ($1, erp.current_tenant_id(), $2,
+	            $3, $4)
+	    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+	      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+	          updated_at = now(), version = entitlements.version + 1
+	    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+	  source, expires_at AS "expiresAt"
+	  
+
+{"level":30,"time":1797372841660,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ❯ src/__db__/billing/lifecycle.db.spec.ts (9 tests | 9 failed) 220ms
+   × PHASE-014 subscription lifecycle (T4) > registers a TRIAL subscription (PHASE-014 model) + the billing event 68ms
+     → Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bc5-0e47-7004-b36c-2dd01dbb0599,localization.hijri.prayer-hints,TRIAL,2026-12-29T22:14:01.491Z
+   × PHASE-014 subscription lifecycle (T4) > change-plan upgrade creates an OPEN checkout invoice (sandbox provider) 2ms
+     → Cannot change_plan from NONE
+   × PHASE-014 subscription lifecycle (T4) > payment.succeeded activates + re-materializes entitlements transactionally 3ms
+     → expected undefined to be defined
+   × PHASE-014 subscription lifecycle (T4) > payment failure advances dunning (PAST_DUE) with a warning notification 4ms
+     → Cannot read properties of undefined (reading 'id')
+   × PHASE-014 subscription lifecycle (T4) > payment failure ×2 exhausts dunning → read-only grace (first-class state) 1ms
+     → expected undefined to be defined
+   × PHASE-014 subscription lifecycle (T4) > daily pass: grace expiry → suspension through the PHASE-004 semantics 9ms
+     → expected 0 to be greater than or equal to 1
+   × PHASE-014 subscription lifecycle (T4) > manual payment while suspended (A-009) → restore re-enables everything 2ms
+     → expected undefined to be defined
+   × PHASE-014 subscription lifecycle (T4) > trial expiry without payment → grace + entitlements with grace expiry 77ms
+     → Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bc5-0eaa-7002-ad55-c361509c2053,localization.hijri.prayer-hints,TRIAL,2026-12-29T22:14:01.568Z
+   × PHASE-014 subscription lifecycle (T4) > downgrade blocked while usage exceeds the target plan (§8) with named blockers 16ms
+     → expected 'Cannot change_plan from NONE' to contain 'Downgrade blocked'
+{"level":30,"time":1797372841719,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+2026-12-15 22:14:01.847 UTC [17391] ERROR:  new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+2026-12-15 22:14:01.847 UTC [17391] STATEMENT:  
+	    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+	    VALUES ($1, erp.current_tenant_id(), $2,
+	            $3, $4)
+	    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+	      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+	          updated_at = now(), version = entitlements.version + 1
+	    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+	  source, expires_at AS "expiresAt"
+	  
+
+{"level":30,"time":1797372841850,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ❯ src/__db__/billing/webhook-http.db.spec.ts (7 tests | 7 skipped) 139ms
+   ↓ webhook pipeline over the real HTTP route (T2) > rejects a forged signature with 400 billing/webhook-signature-invalid
+   ↓ webhook pipeline over the real HTTP route (T2) > rejects a stale timestamp with 400 billing/webhook-replay
+   ↓ webhook pipeline over the real HTTP route (T2) > processes a valid delivery: invoice PAID + subscription ACTIVE (payment.succeeded)
+   ↓ webhook pipeline over the real HTTP route (T2) > a duplicate delivery of the SAME event is an idempotent no-op (INV-013)
+   ↓ webhook pipeline over the real HTTP route (T2) > an unknown session ref is 404 billing/checkout-session-not-found
+   ↓ A-009 parity: webhook path vs manual path (T3) > both paths produce IDENTICAL entitlement sets and billing-history shapes
+   ↓ A-009 parity: webhook path vs manual path (T3) > manual payment requires reason + reference (422) and rejects non-OPEN invoices
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__db__/billing/readonly-sweep.db.spec.ts [ src/__db__/billing/readonly-sweep.db.spec.ts ]
+Error: Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bc5-0a6d-7000-b144-c51d4bebb73f,localization.hijri.prayer-hints,TRIAL,2026-12-29T22:14:00.443Z
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:73:11
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+    625| }): Promise<EntitlementRow> {
+    626|   const tx = tenantTx();
+    627|   const rows = await tx.execute(sql`
+       |                ^
+    628|     INSERT INTO entitlements (id, tenant_id, feature_key, source, expi…
+    629|     VALUES (${generateUuidV7()}, erp.current_tenant_id(), ${input.feat…
+ ❯ SubscriptionService.startTrial src/modules/tenancy/application/billing/subscription-service.ts:107:7
+ ❯ src/__db__/billing/readonly-sweep.db.spec.ts:214:7
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ src/__db__/billing/readonly-sweep.db.spec.ts:213:21
+
+Caused by: error: new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+ ❯ ../../node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+ ❯ ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:149:14
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:71:12
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+ ❯ SubscriptionService.startTrial src/modules/tenancy/application/billing/subscription-service.ts:107:7
+ ❯ src/__db__/billing/readonly-sweep.db.spec.ts:214:7
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ src/__db__/billing/readonly-sweep.db.spec.ts:213:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 217, severity: 'ERROR', code: '23514', detail: undefined, hint: undefined, position: undefined, internalPosition: undefined, internalQuery: undefined, where: undefined, schema: 'public', table: 'entitlements', dataType: undefined, constraint: 'ck_entitlements_feature_key_shape', file: 'execMain.c', routine: 'ExecConstraints' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/17]⎯
+
+ FAIL  src/__db__/billing/usage-limits.db.spec.ts [ src/__db__/billing/usage-limits.db.spec.ts ]
+Error: Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bc5-0dba-7005-9c59-12e240ea0389,localization.hijri.prayer-hints,TRIAL,2026-12-29T22:14:01.343Z
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:73:11
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+    625| }): Promise<EntitlementRow> {
+    626|   const tx = tenantTx();
+    627|   const rows = await tx.execute(sql`
+       |                ^
+    628|     INSERT INTO entitlements (id, tenant_id, feature_key, source, expi…
+    629|     VALUES (${generateUuidV7()}, erp.current_tenant_id(), ${input.feat…
+ ❯ SubscriptionService.startTrial src/modules/tenancy/application/billing/subscription-service.ts:107:7
+ ❯ src/__db__/billing/usage-limits.db.spec.ts:184:5
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ src/__db__/billing/usage-limits.db.spec.ts:183:19
+
+Caused by: error: new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+ ❯ ../../node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+ ❯ ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:149:14
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:71:12
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+ ❯ SubscriptionService.startTrial src/modules/tenancy/application/billing/subscription-service.ts:107:7
+ ❯ src/__db__/billing/usage-limits.db.spec.ts:184:5
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ src/__db__/billing/usage-limits.db.spec.ts:183:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 217, severity: 'ERROR', code: '23514', detail: undefined, hint: undefined, position: undefined, internalPosition: undefined, internalQuery: undefined, where: undefined, schema: 'public', table: 'entitlements', dataType: undefined, constraint: 'ck_entitlements_feature_key_shape', file: 'execMain.c', routine: 'ExecConstraints' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/17]⎯
+
+ FAIL  src/__db__/billing/webhook-http.db.spec.ts [ src/__db__/billing/webhook-http.db.spec.ts ]
+Error: Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bc5-0f77-7001-aefe-89531418a7cd,localization.hijri.prayer-hints,TRIAL,2026-12-29T22:14:01.789Z
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:73:11
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+    625| }): Promise<EntitlementRow> {
+    626|   const tx = tenantTx();
+    627|   const rows = await tx.execute(sql`
+       |                ^
+    628|     INSERT INTO entitlements (id, tenant_id, feature_key, source, expi…
+    629|     VALUES (${generateUuidV7()}, erp.current_tenant_id(), ${input.feat…
+ ❯ SubscriptionService.startTrial src/modules/tenancy/application/billing/subscription-service.ts:107:7
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ src/__db__/billing/webhook-http.db.spec.ts:132:3
+
+Caused by: error: new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+ ❯ ../../node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+ ❯ ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:149:14
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:71:12
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+ ❯ SubscriptionService.startTrial src/modules/tenancy/application/billing/subscription-service.ts:107:7
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ src/__db__/billing/webhook-http.db.spec.ts:132:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 217, severity: 'ERROR', code: '23514', detail: undefined, hint: undefined, position: undefined, internalPosition: undefined, internalQuery: undefined, where: undefined, schema: 'public', table: 'entitlements', dataType: undefined, constraint: 'ck_entitlements_feature_key_shape', file: 'execMain.c', routine: 'ExecConstraints' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/17]⎯
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 14 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__db__/billing/lifecycle.db.spec.ts > PHASE-014 subscription lifecycle (T4) > registers a TRIAL subscription (PHASE-014 model) + the billing event
+Error: Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bc5-0e47-7004-b36c-2dd01dbb0599,localization.hijri.prayer-hints,TRIAL,2026-12-29T22:14:01.491Z
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:73:11
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+    625| }): Promise<EntitlementRow> {
+    626|   const tx = tenantTx();
+    627|   const rows = await tx.execute(sql`
+       |                ^
+    628|     INSERT INTO entitlements (id, tenant_id, feature_key, source, expi…
+    629|     VALUES (${generateUuidV7()}, erp.current_tenant_id(), ${input.feat…
+ ❯ SubscriptionService.startTrial src/modules/tenancy/application/billing/subscription-service.ts:107:7
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ src/__db__/billing/lifecycle.db.spec.ts:131:21
+
+Caused by: error: new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+ ❯ ../../node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+ ❯ ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:149:14
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:71:12
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+ ❯ SubscriptionService.startTrial src/modules/tenancy/application/billing/subscription-service.ts:107:7
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ src/__db__/billing/lifecycle.db.spec.ts:131:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 217, severity: 'ERROR', code: '23514', detail: undefined, hint: undefined, position: undefined, internalPosition: undefined, internalQuery: undefined, where: undefined, schema: 'public', table: 'entitlements', dataType: undefined, constraint: 'ck_entitlements_feature_key_shape', file: 'execMain.c', routine: 'ExecConstraints' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/17]⎯
+
+ FAIL  src/__db__/billing/lifecycle.db.spec.ts > PHASE-014 subscription lifecycle (T4) > change-plan upgrade creates an OPEN checkout invoice (sandbox provider)
+InvalidSubscriptionTransitionError: Cannot change_plan from NONE
+ ❯ SubscriptionService.changePlan src/modules/tenancy/application/billing/subscription-service.ts:122:13
+    120|     const current = await store.currentSubscriptionRow();
+    121|     if (current === undefined) {
+    122|       throw new InvalidSubscriptionTransitionError("NONE", "change_pla…
+       |             ^
+    123|     }
+    124|     if (current.status === "SUSPENDED") {
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ src/__db__/billing/lifecycle.db.spec.ts:149:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/17]⎯
+
+ FAIL  src/__db__/billing/lifecycle.db.spec.ts > PHASE-014 subscription lifecycle (T4) > payment.succeeded activates + re-materializes entitlements transactionally
+AssertionError: expected undefined to be defined
+ ❯ src/__db__/billing/lifecycle.db.spec.ts:169:20
+    167|     const open = await withTenant(TENANT_BL, () => billingStore.listIn…
+    168|     const target = open.find((row) => row.status === "OPEN" && row.pla…
+    169|     expect(target).toBeDefined();
+       |                    ^
+    170|     const outcome = await withTenant(TENANT_BL, () =>
+    171|       subscriptions.completeCheckout({ sessionRef: target!.providerRef…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/17]⎯
+
+ FAIL  src/__db__/billing/lifecycle.db.spec.ts > PHASE-014 subscription lifecycle (T4) > payment failure advances dunning (PAST_DUE) with a warning notification
+TypeError: Cannot read properties of undefined (reading 'id')
+ ❯ SubscriptionService.createCheckoutSession src/modules/tenancy/application/billing/subscription-service.ts:224:31
+    222|     const dueDate = plusDays(new Date(), INVOICE_DUE_DAYS).toISOString…
+    223|     const invoice = await store.insertSubscriptionInvoice({
+    224|       subscriptionId: current.id,
+       |                               ^
+    225|       number,
+    226|       planKey: plan.key,
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ src/__db__/billing/lifecycle.db.spec.ts:209:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/17]⎯
+
+ FAIL  src/__db__/billing/lifecycle.db.spec.ts > PHASE-014 subscription lifecycle (T4) > payment failure ×2 exhausts dunning → read-only grace (first-class state)
+AssertionError: expected undefined to be defined
+ ❯ src/__db__/billing/lifecycle.db.spec.ts:234:20
+    232|     const open = await withTenant(TENANT_BL, () => billingStore.listIn…
+    233|     const target = open.find((row) => row.status === "OPEN" && row.sou…
+    234|     expect(target).toBeDefined();
+       |                    ^
+    235|     const failed2 = await withTenant(TENANT_BL, () =>
+    236|       subscriptions.completeCheckout({ sessionRef: target!.providerRef…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/17]⎯
+
+ FAIL  src/__db__/billing/lifecycle.db.spec.ts > PHASE-014 subscription lifecycle (T4) > daily pass: grace expiry → suspension through the PHASE-004 semantics
+AssertionError: expected 0 to be greater than or equal to 1
+ ❯ src/__db__/billing/lifecycle.db.spec.ts:263:33
+    261|     await su.end();
+    262|     const outcome = await subscriptions.runDailyPass({ runMode: "NIGHT…
+    263|     expect(outcome.suspensions).toBeGreaterThanOrEqual(1);
+       |                                 ^
+    264|     const subscription = await withTenant(TENANT_BL, () => billingStor…
+    265|     expect(subscription?.status).toBe("SUSPENDED");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/17]⎯
+
+ FAIL  src/__db__/billing/lifecycle.db.spec.ts > PHASE-014 subscription lifecycle (T4) > manual payment while suspended (A-009) → restore re-enables everything
+AssertionError: expected undefined to be defined
+ ❯ src/__db__/billing/lifecycle.db.spec.ts:276:20
+    274|     const open = await withTenant(TENANT_BL, () => billingStore.listIn…
+    275|     const target = open.find((row) => row.status === "OPEN" && row.sou…
+    276|     expect(target).toBeDefined();
+       |                    ^
+    277|     const paid = await withTenant(TENANT_BL, () =>
+    278|       subscriptions.recordManualPayment({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/17]⎯
+
+ FAIL  src/__db__/billing/lifecycle.db.spec.ts > PHASE-014 subscription lifecycle (T4) > trial expiry without payment → grace + entitlements with grace expiry
+Error: Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bc5-0eaa-7002-ad55-c361509c2053,localization.hijri.prayer-hints,TRIAL,2026-12-29T22:14:01.568Z
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:73:11
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+    625| }): Promise<EntitlementRow> {
+    626|   const tx = tenantTx();
+    627|   const rows = await tx.execute(sql`
+       |                ^
+    628|     INSERT INTO entitlements (id, tenant_id, feature_key, source, expi…
+    629|     VALUES (${generateUuidV7()}, erp.current_tenant_id(), ${input.feat…
+ ❯ SubscriptionService.startTrial src/modules/tenancy/application/billing/subscription-service.ts:107:7
+ ❯ src/__db__/billing/lifecycle.db.spec.ts:314:7
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ src/__db__/billing/lifecycle.db.spec.ts:313:5
+
+Caused by: error: new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+ ❯ ../../node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+ ❯ ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:149:14
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:71:12
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+ ❯ SubscriptionService.startTrial src/modules/tenancy/application/billing/subscription-service.ts:107:7
+ ❯ src/__db__/billing/lifecycle.db.spec.ts:314:7
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ src/__db__/billing/lifecycle.db.spec.ts:313:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 217, severity: 'ERROR', code: '23514', detail: undefined, hint: undefined, position: undefined, internalPosition: undefined, internalQuery: undefined, where: undefined, schema: 'public', table: 'entitlements', dataType: undefined, constraint: 'ck_entitlements_feature_key_shape', file: 'execMain.c', routine: 'ExecConstraints' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/17]⎯
+
+ FAIL  src/__db__/billing/lifecycle.db.spec.ts > PHASE-014 subscription lifecycle (T4) > downgrade blocked while usage exceeds the target plan (§8) with named blockers
+AssertionError: expected 'Cannot change_plan from NONE' to contain 'Downgrade blocked'
+
+Expected: "Downgrade blocked"
+Received: "Cannot change_plan from NONE"
+
+ ❯ src/__db__/billing/lifecycle.db.spec.ts:351:29
+    349|       subscriptions.changePlan({ planKey: "starter" }).catch((error: u…
+    350|     )) as { details?: { blockers?: unknown }; message?: string };
+    351|     expect(attempt.message).toContain("Downgrade blocked");
+       |                             ^
+    352|     expect(attempt.details?.blockers).toEqual([{ limit: "branches", us…
+    353|     expect((await eventsOf("downgrade.blocked")).length).toBeGreaterTh…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/17]⎯
+
+ FAIL  src/__db__/billing/payout-reconciliation.db.spec.ts > refund flow (T6) > refunds a provider-settled payment with an auditable event
+Error: Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bc5-0b76-7001-b801-8ea155694ac2,localization.hijri.prayer-hints,TRIAL,2026-12-29T22:14:00.689Z
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:73:11
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+    625| }): Promise<EntitlementRow> {
+    626|   const tx = tenantTx();
+    627|   const rows = await tx.execute(sql`
+       |                ^
+    628|     INSERT INTO entitlements (id, tenant_id, feature_key, source, expi…
+    629|     VALUES (${generateUuidV7()}, erp.current_tenant_id(), ${input.feat…
+ ❯ SubscriptionService.startTrial src/modules/tenancy/application/billing/subscription-service.ts:107:7
+ ❯ src/__db__/billing/payout-reconciliation.db.spec.ts:127:7
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ settleOneCheckout src/__db__/billing/payout-reconciliation.db.spec.ts:119:19
+ ❯ src/__db__/billing/payout-reconciliation.db.spec.ts:147:39
+
+Caused by: error: new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+ ❯ ../../node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+ ❯ ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:149:14
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:71:12
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+ ❯ SubscriptionService.startTrial src/modules/tenancy/application/billing/subscription-service.ts:107:7
+ ❯ src/__db__/billing/payout-reconciliation.db.spec.ts:127:7
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ settleOneCheckout src/__db__/billing/payout-reconciliation.db.spec.ts:119:19
+ ❯ src/__db__/billing/payout-reconciliation.db.spec.ts:147:39
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 217, severity: 'ERROR', code: '23514', detail: undefined, hint: undefined, position: undefined, internalPosition: undefined, internalQuery: undefined, where: undefined, schema: 'public', table: 'entitlements', dataType: undefined, constraint: 'ck_entitlements_feature_key_shape', file: 'execMain.c', routine: 'ExecConstraints' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/17]⎯
+
+ FAIL  src/__db__/billing/payout-reconciliation.db.spec.ts > refund flow (T6) > refuses non-provider payments and out-of-range amounts
+Error: Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bc5-0bd3-7003-8002-8205abfd1ce1,localization.hijri.prayer-hints,TRIAL,2026-12-29T22:14:00.835Z
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:73:11
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+    625| }): Promise<EntitlementRow> {
+    626|   const tx = tenantTx();
+    627|   const rows = await tx.execute(sql`
+       |                ^
+    628|     INSERT INTO entitlements (id, tenant_id, feature_key, source, expi…
+    629|     VALUES (${generateUuidV7()}, erp.current_tenant_id(), ${input.feat…
+ ❯ SubscriptionService.startTrial src/modules/tenancy/application/billing/subscription-service.ts:107:7
+ ❯ src/__db__/billing/payout-reconciliation.db.spec.ts:127:7
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ settleOneCheckout src/__db__/billing/payout-reconciliation.db.spec.ts:119:19
+ ❯ src/__db__/billing/payout-reconciliation.db.spec.ts:178:31
+
+Caused by: error: new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+ ❯ ../../node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+ ❯ ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:149:14
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:71:12
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+ ❯ SubscriptionService.startTrial src/modules/tenancy/application/billing/subscription-service.ts:107:7
+ ❯ src/__db__/billing/payout-reconciliation.db.spec.ts:127:7
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ settleOneCheckout src/__db__/billing/payout-reconciliation.db.spec.ts:119:19
+ ❯ src/__db__/billing/payout-reconciliation.db.spec.ts:178:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 217, severity: 'ERROR', code: '23514', detail: undefined, hint: undefined, position: undefined, internalPosition: undefined, internalQuery: undefined, where: undefined, schema: 'public', table: 'entitlements', dataType: undefined, constraint: 'ck_entitlements_feature_key_shape', file: 'execMain.c', routine: 'ExecConstraints' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/17]⎯
+
+ FAIL  src/__db__/billing/payout-reconciliation.db.spec.ts > payout sync + reconciliation (T6) > syncs provider batches idempotently and reconciles them
+Error: Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bc5-0c10-7000-a595-3ee1458f81a5,localization.hijri.prayer-hints,TRIAL,2026-12-29T22:14:00.920Z
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:73:11
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+    625| }): Promise<EntitlementRow> {
+    626|   const tx = tenantTx();
+    627|   const rows = await tx.execute(sql`
+       |                ^
+    628|     INSERT INTO entitlements (id, tenant_id, feature_key, source, expi…
+    629|     VALUES (${generateUuidV7()}, erp.current_tenant_id(), ${input.feat…
+ ❯ SubscriptionService.startTrial src/modules/tenancy/application/billing/subscription-service.ts:107:7
+ ❯ src/__db__/billing/payout-reconciliation.db.spec.ts:127:7
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ settleOneCheckout src/__db__/billing/payout-reconciliation.db.spec.ts:119:19
+ ❯ src/__db__/billing/payout-reconciliation.db.spec.ts:194:5
+
+Caused by: error: new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+ ❯ ../../node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+ ❯ ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:149:14
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:71:12
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+ ❯ SubscriptionService.startTrial src/modules/tenancy/application/billing/subscription-service.ts:107:7
+ ❯ src/__db__/billing/payout-reconciliation.db.spec.ts:127:7
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ settleOneCheckout src/__db__/billing/payout-reconciliation.db.spec.ts:119:19
+ ❯ src/__db__/billing/payout-reconciliation.db.spec.ts:194:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 217, severity: 'ERROR', code: '23514', detail: undefined, hint: undefined, position: undefined, internalPosition: undefined, internalQuery: undefined, where: undefined, schema: 'public', table: 'entitlements', dataType: undefined, constraint: 'ck_entitlements_feature_key_shape', file: 'execMain.c', routine: 'ExecConstraints' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/17]⎯
+
+ FAIL  src/__db__/billing/payout-reconciliation.db.spec.ts > webhook-storm idempotence (INV-013 discipline — re-proven for T6) > a duplicate webhook delivery is a no-op (one subscription activation per invoice)
+Error: Failed query: 
+    INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)
+    VALUES ($1, erp.current_tenant_id(), $2,
+            $3, $4)
+    ON CONFLICT (tenant_id, feature_key) DO UPDATE
+      SET source = EXCLUDED.source, expires_at = EXCLUDED.expires_at,
+          updated_at = now(), version = entitlements.version + 1
+    RETURNING id, tenant_id AS "tenantId", feature_key AS "featureKey",
+  source, expires_at AS "expiresAt"
+  
+params: 01a27bc5-0c7b-7001-afe2-0591bf1aa70b,localization.hijri.prayer-hints,TRIAL,2026-12-29T22:14:01.030Z
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:73:11
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+    625| }): Promise<EntitlementRow> {
+    626|   const tx = tenantTx();
+    627|   const rows = await tx.execute(sql`
+       |                ^
+    628|     INSERT INTO entitlements (id, tenant_id, feature_key, source, expi…
+    629|     VALUES (${generateUuidV7()}, erp.current_tenant_id(), ${input.feat…
+ ❯ SubscriptionService.startTrial src/modules/tenancy/application/billing/subscription-service.ts:107:7
+ ❯ src/__db__/billing/payout-reconciliation.db.spec.ts:127:7
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ settleOneCheckout src/__db__/billing/payout-reconciliation.db.spec.ts:119:19
+ ❯ src/__db__/billing/payout-reconciliation.db.spec.ts:240:31
+
+Caused by: error: new row for relation "entitlements" violates check constraint "ck_entitlements_feature_key_shape"
+ ❯ ../../node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+ ❯ ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:149:14
+ ❯ NodePgPreparedQuery.queryWithCache ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/pg-core/session.ts:71:12
+ ❯ Module.insertEntitlement src/modules/tenancy/infrastructure/tenancy.store.ts:627:16
+ ❯ SubscriptionService.startTrial src/modules/tenancy/application/billing/subscription-service.ts:107:7
+ ❯ src/__db__/billing/payout-reconciliation.db.spec.ts:127:7
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ settleOneCheckout src/__db__/billing/payout-reconciliation.db.spec.ts:119:19
+ ❯ src/__db__/billing/payout-reconciliation.db.spec.ts:240:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 217, severity: 'ERROR', code: '23514', detail: undefined, hint: undefined, position: undefined, internalPosition: undefined, internalQuery: undefined, where: undefined, schema: 'public', table: 'entitlements', dataType: undefined, constraint: 'ck_entitlements_feature_key_shape', file: 'execMain.c', routine: 'ExecConstraints' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/17]⎯
+
+ FAIL  src/__db__/billing/payout-reconciliation.db.spec.ts > manual fallback with adapter disabled (A-009/RISK-022 proof) > manual payment recording works while the provider adapter is untouched
+Error: subscription substrate missing
+ ❯ src/__db__/billing/payout-reconciliation.db.spec.ts:263:15
+    261|       const current = await billingStore.currentSubscriptionRow();
+    262|       if (current === undefined) {
+    263|         throw new Error("subscription substrate missing");
+       |               ^
+    264|       }
+    265|       const session = await subscriptions.createCheckoutSession(plan, …
+ ❯ NodePgSession.transaction ../../node_modules/.pnpm/drizzle-orm@0.45.4_@opentelemetry+api@1.10.0_@types+better-sqlite3@7.6.13_@types+pg@8.23.1_be_o2jkjssbajtoipfiuh23ib7hwa/node_modules/src/node-postgres/session.ts:259:19
+ ❯ src/__db__/billing/payout-reconciliation.db.spec.ts:256:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/17]⎯
+
+
+ Test Files  5 failed (5)
+      Tests  14 failed | 1 passed | 21 skipped (36)
+   Start at  22:13:40
+   Duration  21.53s (transform 8.67s, setup 0ms, collect 14.79s, tests 1.60s, environment 0ms, prepare 56ms)
+
+2026-12-15 22:14:01.888 UTC [17283] LOG:  received fast shutdown request
+2026-12-15 22:14:01.888 UTC [17283] LOG:  aborting any active transactions
+2026-12-15 22:14:01.890 UTC [17283] LOG:  background worker "logical replication launcher" (PID 17289) exited with exit code 1
+
+2026-12-15 22:14:01.907 UTC [17284] LOG:  shutting down
+
+2026-12-15 22:14:01.907 UTC [17284] LOG:  checkpoint starting: shutdown immediate
+
+2026-12-15 22:14:01.939 UTC [17284] LOG:  checkpoint complete: wrote 3976 buffers (24.3%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.019 s, sync=0.013 s, total=0.032 s; sync files=3953, longest=0.001 s, average=0.001 s; distance=41534 kB, estimate=41534 kB; lsn=0/3D6E348, redo lsn=0/3D6E348
+
+2026-12-15 22:14:01.947 UTC [17283] LOG:  database system is shut down
+

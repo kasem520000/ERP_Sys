@@ -1445,9 +1445,26 @@ export const MIGRATIONS: readonly string[] = [
   // (with the localization.hijri.prayer-hints sub-flag riding its
   // parent family's grant, disclosed) — the 0215/0228 precedent). The
   // catalog 484 → 489; the chain 228 → 231.
+  //
+  // PHASE-063 (W-244 — the full local gates DB sweep, dated 2026-12-15):
+  // 0232 the DATA-ONLY KEY-SHAPE CORRECTION (the 0028/0030/0031
+  // correction pattern): the 0231 hyphenated sub-flag
+  // `localization.hijri.prayer-hints` violated the entitlements
+  // key-shape floor ck_entitlements_feature_key_shape (0006 — underscore
+  // segments ONLY, the F1 law; the third instance of the class after
+  // the 0122-era `ic-trade` → `ic_trade` and the 0152 `bi-feeds` →
+  // `bi_feeds`) — every entitlement materialization on the
+  // business/enterprise plans failed (registration/trial/sandbox/plan
+  // change; the W-244 sweep's eight RED chunks, all one root cause);
+  // the correction renames the key `prayer_hints` at every site (this
+  // chain + feature-catalog.ts + the e3 spec pin + the web flag
+  // constant + the product docs — the 0152/W-134 same-increment law).
+  // Data-only: zero tables, the drift 472 and the catalog 489 unchanged;
+  // the chain 231 → 232.
   "0229_localization_seasons",
   "0230_localization_islamic_finance",
   "0231_localization_grants",
+  "0232_localization_prayer_hints_key",
 ];
 
 /**

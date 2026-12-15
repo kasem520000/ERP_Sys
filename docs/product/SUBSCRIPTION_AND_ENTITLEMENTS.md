@@ -202,10 +202,17 @@ creation blocked).
 > errors failing CLOSED on every clearance-shaped surface until verification lifts the
 > stub, the 037 ZATCA GATE discipline) to both plans (starter does NOT get them — the
 > declared neutral zero; the F1 law). The OPTIONAL sub-flag
-> `localization.hijri.prayer-hints` (default OFF) rides its parent family's
+> `localization.hijri.prayer_hints` (default OFF) rides its parent family's
 > BUSINESS+ENTERPRISE grant (an ungranted closed-catalog key is dead config under the
 > L4-only law; its DEFAULT-OFF letter is honored at the W-233 service floor, never at
-> the entitlement plane). NO industry-template manifest enablement (the
+> the entitlement plane). **THE 2026-12-15 W-244 KEY-SHAPE CORRECTION (the F1
+> underscore law's third instance — the 0122-era `ic-trade` → `ic_trade` and the
+> 0152 `bi-feeds` → `bi_feeds` before it): the W-230 hyphenated spelling
+> `prayer-hints` violated the entitlements key-shape floor
+> `ck_entitlements_feature_key_shape` (0006 — underscore segments ONLY); the W-244
+> full DB sweep caught every entitlement-materialization path failing on it (the
+> sweep's eight RED chunks, one root cause), and migration 0232's data-only rename
+> fixed the key at every site with the dated note.** NO industry-template manifest enablement (the
 > template-composable letter; the closed-catalog registration at `feature-catalog.ts`
 > rode the SAME increment as the seed — the W-73/W-97 lesson):
 > [FEATURE_CATALOG.md](FEATURE_CATALOG.md) §the PHASE-063 pack carries the rows with

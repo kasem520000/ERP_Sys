@@ -1,0 +1,10 @@
+[22:20:47] W-244 TRIAGE — THE POST-FIX RERUN PASS (the 8 RED parts standby-style at the fixed head: the 0232 key-shape correction; first failures preserved at db-<part>-RED.log, the pre-fix deterministic confirmations at confirm-red-<part>.log)
+[22:21:28]   POST-FIX RERUN chunk-a2 GREEN:  Tests 146 passed (146)
+[22:22:08]   POST-FIX RERUN chunk-a4 GREEN:  Tests 143 passed (143)
+[22:23:12]   POST-FIX RERUN chunk-a5 GREEN:  Tests 156 passed (156)
+[22:24:27]   POST-FIX RERUN chunk-a6 GREEN:  Tests 190 passed (190)
+[22:26:16]   POST-FIX RERUN chunk-a11 GREEN:  Tests 167 passed (167)
+[22:26:55]   POST-FIX RERUN chunk-a14 GREEN:  Tests 157 passed (157)
+[22:27:30]   POST-FIX RERUN chunk-a17 GREEN:  Tests 158 passed (158)
+[22:28:09]   POST-FIX RERUN chunk-c1 GREEN:  Tests 70 passed (70)
+[22:28:09] POST-FIX RERUN PASS complete — ALL 8 GREEN

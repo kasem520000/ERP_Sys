@@ -1861,7 +1861,7 @@ islamic-finance.post` (the posting plane — an accountant posting an owner-auth
 contract is exactly the SoD shape the phase doc's own law names); the sales/purchasing/
 warehouse/cashier/viewer/payroll_officer templates get NONE. The entitlement/authorization
 divergence: the FIVE FEATURE FLAGS — `localization.hijri` (+ the
-`localization.hijri.prayer-hints` sub-flag riding its parent family's grant, disclosed)
+`localization.hijri.prayer_hints` sub-flag riding its parent family's grant, disclosed)
 · `localization.tafqeet` · `localization.seasons` · `localization.islamic_finance` ·
 `localization.jofotara` — are the ENTITLEMENT keys: business + enterprise (0231 §2;
 STARTER gets none — the 062 F1 law; template-composable, NO manifest enablement this
@@ -1891,7 +1891,12 @@ deferred-post + batch-print surfaces' own planes at W-233.
 > DECLARED NEUTRAL ZERO — with the template-composable letter recorded (NO manifest
 > enablement this wave) and the closed-catalog registration riding the SAME increment at
 > feature-catalog.ts (the W-73/W-97 honest-catch lesson). **The sub-flag disclosure:**
-> `localization.hijri.prayer-hints` rides its parent family's BUSINESS+ENTERPRISE grant
+> `localization.hijri.prayer_hints` rides its parent family's BUSINESS+ENTERPRISE grant
+> (the 2026-12-15 W-244 key-shape correction applies here too: the 0006 entitlements
+> key-shape floor admits underscore segments ONLY — the F1 law's third instance
+> after `ic_trade`/`bi_feeds`; the W-230 hyphenated spelling broke every entitlement
+> materialization until migration 0232's data-only rename, caught by the W-244 full
+> DB sweep's eight RED chunks)
 > (D-11's "the flag rides the feature-catalog closed registration" — an ungranted
 > closed-catalog key is dead config under the L4-only law; its DEFAULT-OFF letter is
 > honored at the W-233 service floor, never at the entitlement plane).

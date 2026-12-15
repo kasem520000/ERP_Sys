@@ -1,0 +1,4 @@
+=== W-244 chain-from-zero preflight (the journal preconditions, 2026-12-15 21:41:00 UTC) ===
+journal entries: 231
+last tag: 0231_localization_grants
+expected by the w244 harness: CHAIN_231 — applied = journal = schema_version = 231 · permissions_total=472 · five_keys=5 · owner=5 · accountant=2 · sales=0 · business/enterprise 6 flags each, starter 0 · 5/5 localization tables · check-rls '489 catalog tables'

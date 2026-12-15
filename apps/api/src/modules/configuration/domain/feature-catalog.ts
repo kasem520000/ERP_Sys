@@ -147,7 +147,7 @@ export const FEATURE_DEPS: Readonly<Record<string, readonly string[]>> = Object.
   // the closed-catalog law): the Gulf & Arabic Differentiators family
   // (CR-33). localization.hijri is the dual-calendar + period-filter +
   // closing-notes switch (a DISPLAY layer only — the fiscal periods
-  // stay Gregorian); localization.hijri.prayer-hints is the OPTIONAL
+  // stay Gregorian); localization.hijri.prayer_hints is the OPTIONAL
   // sub-flag (default OFF at the W-233 service floor — "optional" by
   // the phase doc's own letter; it rides its parent family's
   // BUSINESS+ENTERPRISE grant, disclosed: an ungranted closed-catalog
@@ -160,8 +160,19 @@ export const FEATURE_DEPS: Readonly<Record<string, readonly string[]>> = Object.
   // verified — the 037 GATE discipline). The per-user rendering
   // preference itself (calendar mode, numerals) rides the session
   // plane on every plan — never a flag wall.
+  //
+  // THE 2026-12-15 W-244 KEY-SHAPE CORRECTION (the F1 underscore law —
+  // the entitlements key-shape floor `ck_entitlements_feature_key_shape`
+  // (0006) admits `[a-z][a-z0-9_]*` underscore segments ONLY; the W-230
+  // intake authored this sub-flag hyphenated `prayer-hints`, which NO
+  // entitlement materialization could ever store — the W-244 full DB
+  // sweep caught every registration/trial/sandbox/plan-change path
+  // failing on it; the correction is migration 0232's data-only rename
+  // at every site with the dated note, the third instance of the class:
+  // the 0122-era `ic-trade` → `ic_trade` (W-52's first full-envelope
+  // run) and the 0152 `bi-feeds` → `bi_feeds` corrections before it).
   "localization.hijri": [],
-  "localization.hijri.prayer-hints": ["localization.hijri"],
+  "localization.hijri.prayer_hints": ["localization.hijri"],
   "localization.tafqeet": [],
   "localization.seasons": [],
   "localization.islamic_finance": [],
