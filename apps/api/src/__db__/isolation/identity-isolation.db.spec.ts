@@ -147,7 +147,11 @@ const EXPECTED_ROWS_PER_TENANT: Record<string, number> = {
   // PHASE-008: two GL hosts (the 1:1 cash-account link needs distinct
   // accounts) + two treasury accounts (CASH + BANK — transfers require
   // from ≠ to).
-  accounts: 2,
+  // PHASE-063 (W-230, dated 2026-12-14): +THREE murabaha accounts per
+  // tenant (cost · markup-receivable · Islamic-finance-profit — the
+  // islamic_finance_products' pairwise-distinct CHECK needs THREE
+  // distinct refs): 2 → 5.
+  accounts: 5,
   cash_accounts: 2,
   // PHASE-010: two warehouses per tenant (transfers require from ≠ to).
   warehouses: 2,
@@ -5592,6 +5596,80 @@ async function seedFixtures(superuser: {
     [TENANT_A, TENANT_B],
   );
 
+  // PHASE-063 (W-230, dated 2026-12-14 — same increment as the registry
+  // widening, the 056 W-97/057 W-117/058 W-133/062 W-209 lesson honored
+  // from the FIRST increment): the Gulf & Arabic Differentiators
+  // family's FIVE tenant-scoped tables' fixture rows (the 6300000N id
+  // block; the FK refs point at the standing fixtures — the babababa
+  // items · the b5b5b5b5 partners — plus the 063 block's own three
+  // murabaha accounts per tenant, seeded FIRST so the products'
+  // pairwise-distinct CHECK resolves).
+  await superuser.query(
+    `INSERT INTO accounts (id, tenant_id, code, name, name_ar, type, is_postable)
+     VALUES
+       ('63000006-0000-4000-8000-000000000001', $1, '3901', 'Murabaha Cost A', 'تكلفة المرابحة أ', 'ASSET', false),
+       ('63000006-1000-4000-8000-000000000001', $1, '3902', 'Markup Receivable A', 'ذمم الربح أ', 'ASSET', false),
+       ('63000007-0000-4000-8000-000000000001', $1, '3903', 'Islamic Profit A', 'ربح التمويل أ', 'REVENUE', false),
+       ('63000006-0000-4000-8000-000000000002', $2, '3901', 'Murabaha Cost B', 'تكلفة المرابحة ب', 'ASSET', false),
+       ('63000006-1000-4000-8000-000000000002', $2, '3902', 'Markup Receivable B', 'ذمم الربح ب', 'ASSET', false),
+       ('63000007-0000-4000-8000-000000000002', $2, '3903', 'Islamic Profit B', 'ربح التمويل ب', 'REVENUE', false)
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO season_packs (id, tenant_id, name, name_ar, kind, window_start, window_end)
+     VALUES
+       ('63000001-0000-4000-8000-000000000001', $1, 'Ramadan A', 'رمضان أ', 'ramadan', '2027-02-10', '2027-03-11'),
+       ('63000001-0000-4000-8000-000000000002', $2, 'Ramadan B', 'رمضان ب', 'ramadan', '2027-02-10', '2027-03-11')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO season_demand_profiles (id, tenant_id, pack_id, item_id, uplift_pct)
+     VALUES
+       ('63000002-0000-4000-8000-000000000001', $1, '63000001-0000-4000-8000-000000000001',
+        'babababa-0000-4000-8000-000000000001', 40.0),
+       ('63000002-0000-4000-8000-000000000002', $2, '63000001-0000-4000-8000-000000000002',
+        'babababa-0000-4000-8000-000000000002', 40.0)
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO islamic_finance_products (id, tenant_id, code, name, structure,
+        cost_account_id, markup_receivable_account_id, profit_account_id)
+     VALUES
+       ('63000003-0000-4000-8000-000000000001', $1, 'MUR-A', 'Murabaha A', 'murabaha',
+        '63000006-0000-4000-8000-000000000001', '63000006-1000-4000-8000-000000000001',
+        '63000007-0000-4000-8000-000000000001'),
+       ('63000003-0000-4000-8000-000000000002', $2, 'MUR-B', 'Murabaha B', 'murabaha',
+        '63000006-0000-4000-8000-000000000002', '63000006-1000-4000-8000-000000000002',
+        '63000007-0000-4000-8000-000000000002')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO islamic_finance_contracts (id, tenant_id, contract_no, customer_id, product_id,
+        cost_amount, markup_amount, installment_count, start_date)
+     VALUES
+       ('63000004-0000-4000-8000-000000000001', $1, 'IF-2027-0001', 'b5b5b5b5-0000-4000-8000-000000000001',
+        '63000003-0000-4000-8000-000000000001', 100000.0, 5000.0, 12, '2027-01-01'),
+       ('63000004-0000-4000-8000-000000000002', $2, 'IF-2027-0001', 'b5b5b5b5-0000-4000-8000-000000000002',
+        '63000003-0000-4000-8000-000000000002', 100000.0, 5000.0, 12, '2027-01-01')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO islamic_finance_installments (id, tenant_id, contract_id, seq_no, due_date,
+        total_amount, cost_amount, markup_amount)
+     VALUES
+       ('63000005-0000-4000-8000-000000000001', $1, '63000004-0000-4000-8000-000000000001',
+        1, '2027-02-01', 8750.0, 8333.33, 416.67),
+       ('63000005-0000-4000-8000-000000000002', $2, '63000004-0000-4000-8000-000000000002',
+        1, '2027-02-01', 8750.0, 8333.33, 416.67)
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+
   // -- seedFixtures end --
 
 }
@@ -5648,6 +5726,30 @@ const OWN_ROW: Record<string, [string, string]> = {
   sync_conflict_resolutions: [
     "6200000c-0000-4000-8000-000000000001",
     "6200000c-0000-4000-8000-000000000002",
+  ],
+  // PHASE-063 (W-230, dated 2026-12-14 — same increment as the registry
+  // widening, the missed-triple lesson honored FROM THE FIRST
+  // increment): the Gulf & Arabic Differentiators family's FIVE tables'
+  // own-row pair (the 6300000N id block).
+  season_packs: [
+    "63000001-0000-4000-8000-000000000001",
+    "63000001-0000-4000-8000-000000000002",
+  ],
+  season_demand_profiles: [
+    "63000002-0000-4000-8000-000000000001",
+    "63000002-0000-4000-8000-000000000002",
+  ],
+  islamic_finance_products: [
+    "63000003-0000-4000-8000-000000000001",
+    "63000003-0000-4000-8000-000000000002",
+  ],
+  islamic_finance_contracts: [
+    "63000004-0000-4000-8000-000000000001",
+    "63000004-0000-4000-8000-000000000002",
+  ],
+  islamic_finance_installments: [
+    "63000005-0000-4000-8000-000000000001",
+    "63000005-0000-4000-8000-000000000002",
   ],
   // PHASE-059 (W-153, dated 2026-12-09 — same increment as the registry
   // widening, the 056 W-97/057 W-117/058 W-133 lesson honored): the
@@ -6859,6 +6961,42 @@ const MISMATCHED_INSERT: Record<string, string> = {
      VALUES ('6200000c-3000-4000-8000-000000000003', $1,
              'eeeeeeee-0000-4000-8000-000000000002',
              'sales_invoice', 'REJECTION', 'KEEP_SERVER')`,
+  // PHASE-063 (W-230, dated 2026-12-14 — same increment as the registry
+  // widening): the FIVE mismatched-tenant attack rows (the 6300000N-3000
+  // id block; the FK refs point at TENANT B's own fixtures so the FKs
+  // resolve and the RLS mismatch is the actual 42501 — the 058 W-133
+  // composite-FK pattern carried; the products row points at TENANT B's
+  // OWN three murabaha accounts so the pairwise-distinct CHECK resolves
+  // and the RLS denial is the failure).
+  season_packs: `INSERT INTO season_packs
+     (id, tenant_id, name, kind, window_start, window_end)
+     VALUES ('63000001-3000-4000-8000-000000000003', $1, 'attack pack',
+             'ramadan', '2027-02-10', '2027-03-11')`,
+  season_demand_profiles: `INSERT INTO season_demand_profiles
+     (id, tenant_id, pack_id, item_id, uplift_pct)
+     VALUES ('63000002-3000-4000-8000-000000000003', $1,
+             '63000001-0000-4000-8000-000000000002',
+             'babababa-0000-4000-8000-000000000002', 10.0)`,
+  islamic_finance_products: `INSERT INTO islamic_finance_products
+     (id, tenant_id, code, name, structure, cost_account_id,
+      markup_receivable_account_id, profit_account_id)
+     VALUES ('63000003-3000-4000-8000-000000000003', $1, 'MUR-X',
+             'attack product', 'murabaha',
+             '63000006-0000-4000-8000-000000000002',
+             '63000006-1000-4000-8000-000000000002',
+             '63000007-0000-4000-8000-000000000002')`,
+  islamic_finance_contracts: `INSERT INTO islamic_finance_contracts
+     (id, tenant_id, contract_no, customer_id, product_id, cost_amount,
+      markup_amount, installment_count, start_date)
+     VALUES ('63000004-3000-4000-8000-000000000003', $1, 'IF-ATTACK-1',
+             'b5b5b5b5-0000-4000-8000-000000000002',
+             '63000003-0000-4000-8000-000000000002', 500.0, 50.0, 6, '2027-01-01')`,
+  islamic_finance_installments: `INSERT INTO islamic_finance_installments
+     (id, tenant_id, contract_id, seq_no, due_date, total_amount,
+      cost_amount, markup_amount)
+     VALUES ('63000005-3000-4000-8000-000000000003', $1,
+             '63000004-0000-4000-8000-000000000002', 99, '2027-03-01',
+             100.0, 90.0, 10.0)`,
   // PHASE-059 (W-153, dated 2026-12-09 — same increment as the registry
   // widening): the mismatched-tenant attack rows (the 5900000N-3000 id
   // block; the quotas row attacks the strict tenant unique's OWN GUC

@@ -932,6 +932,24 @@ export const TENANT_TABLES_REGISTRY: readonly RegisteredTenantTable[] = [
   { table: "problem_reports" },
   { table: "locale_packs", deleteGranted: true },
   { table: "sync_conflict_resolutions" },
+  // PHASE-063 (W-230 — migrations 0229/0230, the same-increment law
+  // carried): the Gulf & Arabic Differentiators family's FIVE
+  // tenant-scoped tables — the seasonal registers (the pack register +
+  // the per-item demand profiles feeding the 043 reorder engine) · the
+  // Islamic-finance family (the murabaha/tawarruq template pack + the
+  // contracts + the installment schedules — no interest by
+  // construction, G-79's own register). THREE registers hold the
+  // app-role DELETE (the live-config management planes: the packs, the
+  // profiles, the products); the FINANCIAL-RECORD pair —
+  // islamic_finance_contracts + islamic_finance_installments — carry
+  // NO app-role DELETE (a contract is cancelled, never deleted — the
+  // reversals-only spirit; the installments ride the contract). The A5
+  // arm asserts the grant-denial shape on the two DELETE-less tables.
+  { table: "season_packs", deleteGranted: true },
+  { table: "season_demand_profiles", deleteGranted: true },
+  { table: "islamic_finance_products", deleteGranted: true },
+  { table: "islamic_finance_contracts" },
+  { table: "islamic_finance_installments" },
 ];
 
 export const TENANT_TABLE_NAMES: readonly string[] = TENANT_TABLES_REGISTRY.map(
