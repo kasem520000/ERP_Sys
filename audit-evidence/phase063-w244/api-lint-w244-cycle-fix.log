@@ -1,0 +1,5 @@
+
+> @erp/api@0.1.0 lint /home/z/ERP_Sys/apps/api
+> eslint .
+
+EXIT_CODE=0

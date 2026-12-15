@@ -1,7 +1,13 @@
 import { DomainError } from "@erp/domain-core";
 
+// PHASE-063 (W-244, dated 2026-12-15): the SeasonStatus import moved
+// DOWN to the season-status leaf — THE EXTRACTION PRECEDENT (a cyclic
+// need moves the shared responsibility down, DEPENDENCY_RULES §2.1).
+// The W-236 edge errors → season-packs closed the cycle season-packs →
+// umm-alqura → errors the depcruise gate caught at this wave's full
+// local gates; importing the leaf breaks it with zero API change.
+import type { SeasonStatus } from "./season-status";
 import type { TafqeetCurrencyCode } from "./tafqeet-data";
-import type { SeasonStatus } from "./season-packs";
 
 /**
  * PHASE-063 (W-231 — T-01, D-03): the localization family's typed

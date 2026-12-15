@@ -27,15 +27,22 @@
  *   active pack whose window covers the day is the one whose demand
  *   profiles feed the 043 engine).
  */
+import type { SeasonStatus } from "./season-status";
 import { hijriMonthBounds, toGregorian } from "./umm-alqura";
 
 /** The season kinds (the 0229 CHECK re-expressed at the seam). */
 export const SEASON_KINDS = ["ramadan", "hajj", "eid", "custom"] as const;
 export type SeasonKind = (typeof SEASON_KINDS)[number];
 
-/** The pack lifecycle (the 0229 CHECK re-expressed). */
-export const SEASON_STATUSES = ["draft", "active", "archived"] as const;
-export type SeasonStatus = (typeof SEASON_STATUSES)[number];
+/** The pack lifecycle (the 0229 CHECK re-expressed) — PHASE-063
+ * (W-244, dated 2026-12-15): the vocabulary itself moved DOWN to the
+ * season-status leaf (THE EXTRACTION PRECEDENT — a cyclic need moves
+ * the shared responsibility down, DEPENDENCY_RULES §2.1; the W-236
+ * errors-edge cycle the depcruise gate caught at this wave's full
+ * local gates); re-exported here so this module's own API surface
+ * stays UNCHANGED — the ONE definition of the union lives in the
+ * leaf, never duplicated. */
+export { SEASON_STATUSES, type SeasonStatus } from "./season-status";
 
 /** The legal lifecycle transitions (the pack's own frozen machine). */
 export const SEASON_TRANSITIONS: Readonly<Record<SeasonStatus, readonly SeasonStatus[]>> =

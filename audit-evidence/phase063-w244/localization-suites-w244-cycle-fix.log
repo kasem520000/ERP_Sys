@@ -1,0 +1,12 @@
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+ ✓ src/modules/localization/__tests__/prayer-times.spec.ts (18 tests) 11ms
+ ✓ src/modules/localization/__tests__/season-packs.spec.ts (11 tests) 9ms
+
+ Test Files  2 passed (2)
+      Tests  29 passed (29)
+   Start at  23:43:48
+   Duration  2.18s (transform 742ms, setup 0ms, collect 1.78s, tests 20ms, environment 0ms, prepare 110ms)
+
+EXIT_CODE=0

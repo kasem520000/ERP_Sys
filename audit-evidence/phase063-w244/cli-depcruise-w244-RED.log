@@ -1,0 +1,14 @@
+
+> erp-platform@0.1.0 lint:depcruise /home/z/ERP_Sys
+> dependency-cruiser apps packages --config .dependency-cruiser.cjs
+
+
+  error no-circular: apps/api/src/modules/localization/domain/localization-errors.ts → 
+      apps/api/src/modules/localization/domain/season-packs.ts →
+      apps/api/src/modules/localization/domain/umm-alqura.ts →
+      apps/api/src/modules/localization/domain/localization-errors.ts
+
+x 1 dependency violations (1 errors, 0 warnings). 3366 modules, 24888 dependencies cruised.
+
+ ELIFECYCLE  Command failed with exit code 1.
+EXIT_CODE=1

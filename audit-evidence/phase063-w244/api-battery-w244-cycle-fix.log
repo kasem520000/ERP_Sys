@@ -1,0 +1,280 @@
+
+> @erp/api@0.1.0 test /home/z/ERP_Sys/apps/api
+> vitest run
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+ ✓ src/modules/localization/__tests__/umm-alqura.spec.ts (18 tests) 1577ms
+   ✓ PHASE-063 W-231 — the Umm al-Qura round-trip suite (T-01, DF-01) > EVERY Hijri date in the shipped range converts Hijri → Gregorian → Hijri identically (all 57,053 days)  1088ms
+   ✓ PHASE-063 W-231 — the Umm al-Qura round-trip suite (T-01, DF-01) > EVERY Gregorian day in the shipped range converts Gregorian → Hijri → Gregorian identically (both bounds included)  390ms
+ ✓ src/modules/fixed_assets/application/depreciation-math.spec.ts (17 tests) 1255ms
+   ✓ INV-023 — STRAIGHT_LINE: Σ over the life = cost − salvage EXACTLY > absorbs the final-period residual across randomized (cost, salvage, life) tuples  617ms
+   ✓ INV-023 — DECLINING_BALANCE: floor-capped decay, residual absorbed > rate = 12 / useful_life_months on opening NBV (DR-002 default); Σ = base exactly  593ms
+{"level":40,"time":1797378065490,"service":"erp-api","module":"otel","action":"otel-no-endpoint","endpoint":null,"msg":"OTEL_ENABLED=1 without a resolvable OTLP endpoint — telemetry stays in-process (no export); set OTEL_EXPORTER_OTLP_ENDPOINT"}
+{"level":30,"time":1797378065502,"service":"erp-api","module":"otel","action":"otel-exporting","service_name":"erp-api","traces_endpoint":"http://127.0.0.1:44883/v1/traces","metrics_endpoint":"http://127.0.0.1:44883/v1/metrics","sampler":"always_on","ratio":null,"export_interval_ms":1000,"msg":"OpenTelemetry OTLP export started (traces + metrics)"}
+ ✓ src/infra/observability/otel.spec.ts (15 tests) 1235ms
+   ✓ THE LIVE RECEIVER ARM (the honest end-to-end proof) > the real OTLP export reaches the wire: the span through tracer() + the registry-bridged erp_ metrics, with service.name, the auth header, and the name contract  1228ms
+ ✓ src/modules/configuration/__tests__/config-resolution.spec.ts (47 tests) 579ms
+   ✓ determinism: identical inputs ⇒ identical config + stable hash > property: randomized layer combinations resolve identically across runs  301ms
+ ✓ src/modules/tax/__tests__/zatca-qr-decode.spec.ts (3 tests) 386ms
+ ✓ src/modules/pos/__tests__/receipt-tafqeet.spec.ts (4 tests) 292ms
+ ✓ src/modules/configuration/__tests__/golden-effective-configs.spec.ts (41 tests) 201ms
+ ✓ src/modules/payroll/__tests__/statutory-properties.spec.ts (6 tests) 167ms
+ ✓ src/modules/communication/__tests__/adapter-contract.spec.ts (26 tests) 146ms
+ ✓ src/modules/manufacturing/domain/mrp/netting.spec.ts (23 tests) 148ms
+ ✓ src/modules/reporting/__tests__/reporting-unit.spec.ts (42 tests) 93ms
+ ✓ src/modules/accounting/domain/property.spec.ts (5 tests) 78ms
+ ✓ src/modules/inventory/domain/valuation/valuation.spec.ts (12 tests) 108ms
+ ✓ src/infra/db/migrations.spec.ts (4 tests) 44ms
+ ✓ src/modules/quality/domain/spc-statistics.spec.ts (13 tests) 40ms
+ ✓ src/modules/configuration/__tests__/template-prerequisites.spec.ts (37 tests) 38ms
+ ✓ src/modules/quality/domain/supplier-score.spec.ts (10 tests) 34ms
+ ✓ src/modules/ux/__tests__/realtime-service.spec.ts (18 tests) 35ms
+ ✓ src/infra/observability/slo.burn.spec.ts (24 tests) 32ms
+ ✓ src/modules/ux/__tests__/locale-packs-service.spec.ts (18 tests) 11ms
+ ✓ src/modules/localization/__tests__/tafqeet-golden.spec.ts (6 tests) 30ms
+ ✓ src/modules/reporting/__tests__/contracting-print-templates.spec.ts (6 tests) 25ms
+{"level":30,"time":1797378080890,"service":"erp-api","module":"secrets","action":"secrets-resolved","keys":["PAYMENTS_MOYASAR_SECRET_KEY"],"count":1,"msg":"secret references resolved at boot"}
+ ✓ src/infra/secrets/__tests__/secrets.spec.ts (25 tests) 25ms
+ ✓ src/modules/identity/infrastructure/permissions-drift.spec.ts (5 tests) 27ms
+ ✓ src/modules/ux/__tests__/print-studio-service.spec.ts (25 tests) 21ms
+ ✓ src/modules/reporting/__tests__/print-templates.spec.ts (14 tests) 22ms
+ ✓ src/modules/ux/__tests__/print-studio-render.spec.ts (16 tests) 21ms
+ ✓ src/modules/payments/__tests__/payment-links.spec.ts (14 tests) 20ms
+ ✓ src/modules/analytics/__tests__/view-list-plane.spec.ts (8 tests) 8ms
+ ✓ src/modules/platform_ops/__tests__/deploy-observability.spec.ts (15 tests) 13ms
+ ✓ src/modules/analytics/__tests__/datasets-assembler.spec.ts (18 tests) 18ms
+stderr | src/modules/ux/__tests__/ui-preferences-service.spec.ts > PHASE-062 W-210 the ui preferences validation floor > REFUSES an unknown theme member (the 422 floor)
+Promise returned by `expect(actual).rejects.toMatchObject(expected)` was not awaited. Vitest currently auto-awaits hanging assertions at the end of the test, but this will cause the test to fail in Vitest 3. Please remember to await the assertion.
+    at /home/z/ERP_Sys/apps/api/src/modules/ux/__tests__/ui-preferences-service.spec.ts:15:54
+
+stderr | src/modules/ux/__tests__/ui-preferences-service.spec.ts > PHASE-062 W-210 the ui preferences validation floor > REFUSES an unknown numerals member (the OA-01 flag's own floor)
+Promise returned by `expect(actual).rejects.toMatchObject(expected)` was not awaited. Vitest currently auto-awaits hanging assertions at the end of the test, but this will cause the test to fail in Vitest 3. Please remember to await the assertion.
+    at /home/z/ERP_Sys/apps/api/src/modules/ux/__tests__/ui-preferences-service.spec.ts:21:58
+
+stderr | src/modules/ux/__tests__/ui-preferences-service.spec.ts > PHASE-062 W-210 the ui preferences validation floor > REFUSES an unknown density member
+Promise returned by `expect(actual).rejects.toMatchObject(expected)` was not awaited. Vitest currently auto-awaits hanging assertions at the end of the test, but this will cause the test to fail in Vitest 3. Please remember to await the assertion.
+    at /home/z/ERP_Sys/apps/api/src/modules/ux/__tests__/ui-preferences-service.spec.ts:27:56
+
+stderr | src/modules/ux/__tests__/ui-preferences-service.spec.ts > PHASE-062 W-210 the ui preferences validation floor > REFUSES an unknown calendar member (the dual-calendar floor — 'julian' is not a member)
+Promise returned by `expect(actual).rejects.toMatchObject(expected)` was not awaited. Vitest currently auto-awaits hanging assertions at the end of the test, but this will cause the test to fail in Vitest 3. Please remember to await the assertion.
+    at /home/z/ERP_Sys/apps/api/src/modules/ux/__tests__/ui-preferences-service.spec.ts:39:57
+
+stderr | src/modules/ux/__tests__/ui-preferences-service.spec.ts > PHASE-062 W-210 the ui preferences validation floor > REFUSES an unknown calendar member (the dual-calendar floor — 'julian' is not a member)
+Promise returned by `expect(actual).rejects.toMatchObject(expected)` was not awaited. Vitest currently auto-awaits hanging assertions at the end of the test, but this will cause the test to fail in Vitest 3. Please remember to await the assertion.
+    at /home/z/ERP_Sys/apps/api/src/modules/ux/__tests__/ui-preferences-service.spec.ts:36:59
+
+stderr | src/modules/ux/__tests__/ui-preferences-service.spec.ts > PHASE-062 W-210 the ui preferences validation floor > the three legal calendar members PASS validation (the store context error — never the validation error — proves the floor accepted)
+Promise returned by `expect(actual).rejects.not.toMatchObject(expected)` was not awaited. Vitest currently auto-awaits hanging assertions at the end of the test, but this will cause the test to fail in Vitest 3. Please remember to await the assertion.
+    at /home/z/ERP_Sys/apps/api/src/modules/ux/__tests__/ui-preferences-service.spec.ts:46:51
+
+stderr | src/modules/ux/__tests__/ui-preferences-service.spec.ts > PHASE-062 W-210 the ui preferences validation floor > the three legal calendar members PASS validation (the store context error — never the validation error — proves the floor accepted)
+Promise returned by `expect(actual).rejects.not.toMatchObject(expected)` was not awaited. Vitest currently auto-awaits hanging assertions at the end of the test, but this will cause the test to fail in Vitest 3. Please remember to await the assertion.
+    at /home/z/ERP_Sys/apps/api/src/modules/ux/__tests__/ui-preferences-service.spec.ts:46:51
+
+stderr | src/modules/ux/__tests__/ui-preferences-service.spec.ts > PHASE-062 W-210 the ui preferences validation floor > the three legal calendar members PASS validation (the store context error — never the validation error — proves the floor accepted)
+Promise returned by `expect(actual).rejects.not.toMatchObject(expected)` was not awaited. Vitest currently auto-awaits hanging assertions at the end of the test, but this will cause the test to fail in Vitest 3. Please remember to await the assertion.
+    at /home/z/ERP_Sys/apps/api/src/modules/ux/__tests__/ui-preferences-service.spec.ts:46:51
+
+stderr | src/modules/ux/__tests__/ui-preferences-service.spec.ts > PHASE-062 W-210 the ui preferences validation floor > REFUSES a malformed landing route key
+Promise returned by `expect(actual).rejects.toMatchObject(expected)` was not awaited. Vitest currently auto-awaits hanging assertions at the end of the test, but this will cause the test to fail in Vitest 3. Please remember to await the assertion.
+    at /home/z/ERP_Sys/apps/api/src/modules/ux/__tests__/ui-preferences-service.spec.ts:53:74
+
+stderr | src/modules/ux/__tests__/ui-preferences-service.spec.ts > PHASE-062 W-210 the ui preferences validation floor > REFUSES a non-array sidebar order and oversized arrays
+Promise returned by `expect(actual).rejects.toMatchObject(expected)` was not awaited. Vitest currently auto-awaits hanging assertions at the end of the test, but this will cause the test to fail in Vitest 3. Please remember to await the assertion.
+    at /home/z/ERP_Sys/apps/api/src/modules/ux/__tests__/ui-preferences-service.spec.ts:64:5
+
+stderr | src/modules/ux/__tests__/ui-preferences-service.spec.ts > PHASE-062 W-210 the ui preferences validation floor > REFUSES a non-array sidebar order and oversized arrays
+Promise returned by `expect(actual).rejects.toMatchObject(expected)` was not awaited. Vitest currently auto-awaits hanging assertions at the end of the test, but this will cause the test to fail in Vitest 3. Please remember to await the assertion.
+    at /home/z/ERP_Sys/apps/api/src/modules/ux/__tests__/ui-preferences-service.spec.ts:59:62
+
+stderr | src/modules/ux/__tests__/ui-preferences-service.spec.ts > PHASE-062 W-210 the ui preferences validation floor > REFUSES a non-flat tour states record and oversized records
+Promise returned by `expect(actual).rejects.toMatchObject(expected)` was not awaited. Vitest currently auto-awaits hanging assertions at the end of the test, but this will cause the test to fail in Vitest 3. Please remember to await the assertion.
+    at /home/z/ERP_Sys/apps/api/src/modules/ux/__tests__/ui-preferences-service.spec.ts:77:5
+
+stderr | src/modules/ux/__tests__/ui-preferences-service.spec.ts > PHASE-062 W-210 the ui preferences validation floor > REFUSES a non-flat tour states record and oversized records
+Promise returned by `expect(actual).rejects.toMatchObject(expected)` was not awaited. Vitest currently auto-awaits hanging assertions at the end of the test, but this will cause the test to fail in Vitest 3. Please remember to await the assertion.
+    at /home/z/ERP_Sys/apps/api/src/modules/ux/__tests__/ui-preferences-service.spec.ts:68:61
+
+stderr | src/modules/ux/__tests__/ui-preferences-service.spec.ts > PHASE-062 W-210 the ui preferences validation floor > the three legal theme members PASS validation (the store context error — never the validation error — proves the floor accepted)
+Promise returned by `expect(actual).rejects.not.toMatchObject(expected)` was not awaited. Vitest currently auto-awaits hanging assertions at the end of the test, but this will cause the test to fail in Vitest 3. Please remember to await the assertion.
+    at /home/z/ERP_Sys/apps/api/src/modules/ux/__tests__/ui-preferences-service.spec.ts:82:48
+
+stderr | src/modules/ux/__tests__/ui-preferences-service.spec.ts > PHASE-062 W-210 the ui preferences validation floor > the three legal theme members PASS validation (the store context error — never the validation error — proves the floor accepted)
+Promise returned by `expect(actual).rejects.not.toMatchObject(expected)` was not awaited. Vitest currently auto-awaits hanging assertions at the end of the test, but this will cause the test to fail in Vitest 3. Please remember to await the assertion.
+    at /home/z/ERP_Sys/apps/api/src/modules/ux/__tests__/ui-preferences-service.spec.ts:82:48
+
+stderr | src/modules/ux/__tests__/ui-preferences-service.spec.ts > PHASE-062 W-210 the ui preferences validation floor > the three legal theme members PASS validation (the store context error — never the validation error — proves the floor accepted)
+Promise returned by `expect(actual).rejects.not.toMatchObject(expected)` was not awaited. Vitest currently auto-awaits hanging assertions at the end of the test, but this will cause the test to fail in Vitest 3. Please remember to await the assertion.
+    at /home/z/ERP_Sys/apps/api/src/modules/ux/__tests__/ui-preferences-service.spec.ts:82:48
+
+ ✓ src/modules/ux/__tests__/ui-preferences-service.spec.ts (9 tests) 35ms
+ ✓ src/modules/consolidation/__tests__/consolidation-contracts.spec.ts (6 tests) 15ms
+ ✓ src/modules/notifications/application/templates.spec.ts (10 tests) 6ms
+ ✓ src/modules/accounting/domain/posting-engine/posting-engine.spec.ts (30 tests) 15ms
+ ✓ src/modules/payments/__tests__/payments-adapters.spec.ts (11 tests) 15ms
+ ✓ src/modules/fixed_assets/domain/cmms-tag-code.spec.ts (8 tests) 15ms
+{"level":40,"time":1797378088809,"service":"erp-api","module":"cache-redis","action":"cache-redis-degraded-open","coolDownMs":30000,"consecutiveFailures":3,"err":{"type":"Error","message":"ECONNREFUSED"},"msg":"redis cache degraded mode OPEN — passthrough (the DB re-read serves every request)"}
+{"level":30,"time":1797378119809,"service":"erp-api","module":"cache-redis","action":"cache-redis-degraded-closed","msg":"redis cache degraded mode CLOSED — the driver re-armed"}
+ ✓ src/infra/cache/__tests__/cache.spec.ts (12 tests) 15ms
+ ✓ src/modules/platform_ops/__tests__/finops-csv.spec.ts (6 tests) 14ms
+ ✓ src/modules/accounting/domain/cost-center-closure.spec.ts (7 tests) 13ms
+ ✓ src/modules/configuration/__tests__/healthcare-no-clinical-surfaces.spec.ts (7 tests) 13ms
+{"level":30,"time":1797378091984,"service":"erp-api","module":"secrets","action":"secrets-resolved","keys":["PAYMENTS_MOYASAR_SECRET_KEY"],"count":1,"msg":"secret references resolved at boot"}
+stdout | src/infra/secrets/__tests__/file-rotation-drill.spec.ts > the file-mode rotation drill (the runbook §7, executed once as evidence + the regression battery) > provision → boot 1 → rotate → boot 2 → the canary — with the timings printed
+[secrets-file-rotation-drill] timings (ms) {
+  provision: '0.69',
+  boot1: '5.04',
+  rotate: '0.33',
+  boot2: '0.63',
+  total: '6.83',
+  key: 'payments_moyasar',
+  pickup: 'boot-2 (the restart IS the pickup — the snapshot law)'
+}
+
+{"level":30,"time":1797378091986,"service":"erp-api","module":"secrets","action":"secrets-resolved","keys":["PAYMENTS_MOYASAR_SECRET_KEY"],"count":1,"msg":"secret references resolved at boot"}
+{"level":30,"time":1797378091988,"service":"erp-api","module":"secrets","action":"secrets-resolved","keys":["BILLING_WEBHOOK_SECRET"],"count":1,"msg":"secret references resolved at boot"}
+{"level":30,"time":1797378091988,"service":"erp-api","module":"secrets","action":"secrets-resolved","keys":["BILLING_WEBHOOK_SECRET"],"count":1,"msg":"secret references resolved at boot"}
+ ✓ src/infra/secrets/__tests__/file-rotation-drill.spec.ts (2 tests) 11ms
+ ✓ src/modules/localization/__tests__/jofotara.spec.ts (17 tests) 12ms
+ ✓ src/modules/trade/domain/incoterm-matrix.spec.ts (10 tests) 11ms
+stderr | src/modules/ux/__tests__/tenant-branding-service.spec.ts > PHASE-062 W-211 the branding validation floor > REFUSES a malformed primary accent
+Promise returned by `expect(actual).rejects.toMatchObject(expected)` was not awaited. Vitest currently auto-awaits hanging assertions at the end of the test, but this will cause the test to fail in Vitest 3. Please remember to await the assertion.
+    at /home/z/ERP_Sys/apps/api/src/modules/ux/__tests__/tenant-branding-service.spec.ts:13:59
+
+stderr | src/modules/ux/__tests__/tenant-branding-service.spec.ts > PHASE-062 W-211 the branding validation floor > REFUSES a short HEX (the 6-digit floor)
+Promise returned by `expect(actual).rejects.toMatchObject(expected)` was not awaited. Vitest currently auto-awaits hanging assertions at the end of the test, but this will cause the test to fail in Vitest 3. Please remember to await the assertion.
+    at /home/z/ERP_Sys/apps/api/src/modules/ux/__tests__/tenant-branding-service.spec.ts:20:61
+
+stderr | src/modules/ux/__tests__/tenant-branding-service.spec.ts > PHASE-062 W-211 the branding validation floor > REFUSES a non-boolean enabled
+Promise returned by `expect(actual).rejects.toMatchObject(expected)` was not awaited. Vitest currently auto-awaits hanging assertions at the end of the test, but this will cause the test to fail in Vitest 3. Please remember to await the assertion.
+    at /home/z/ERP_Sys/apps/api/src/modules/ux/__tests__/tenant-branding-service.spec.ts:26:52
+
+stderr | src/modules/ux/__tests__/tenant-branding-service.spec.ts > PHASE-062 W-211 the branding validation floor > REFUSES an unknown loginConfig key (the closed config vocabulary)
+Promise returned by `expect(actual).rejects.toMatchObject(expected)` was not awaited. Vitest currently auto-awaits hanging assertions at the end of the test, but this will cause the test to fail in Vitest 3. Please remember to await the assertion.
+    at /home/z/ERP_Sys/apps/api/src/modules/ux/__tests__/tenant-branding-service.spec.ts:32:80
+
+stderr | src/modules/ux/__tests__/tenant-branding-service.spec.ts > PHASE-062 W-211 the branding validation floor > REFUSES an empty logo storage key (null clears, empty never)
+Promise returned by `expect(actual).rejects.toMatchObject(expected)` was not awaited. Vitest currently auto-awaits hanging assertions at the end of the test, but this will cause the test to fail in Vitest 3. Please remember to await the assertion.
+    at /home/z/ERP_Sys/apps/api/src/modules/ux/__tests__/tenant-branding-service.spec.ts:38:56
+
+stderr | src/modules/ux/__tests__/tenant-branding-service.spec.ts > PHASE-062 W-211 the branding validation floor > the legal shapes pass validation (the store context error — never the validation error — proves the floor accepted)
+Promise returned by `expect(actual).rejects.not.toMatchObject(expected)` was not awaited. Vitest currently auto-awaits hanging assertions at the end of the test, but this will cause the test to fail in Vitest 3. Please remember to await the assertion.
+    at /home/z/ERP_Sys/apps/api/src/modules/ux/__tests__/tenant-branding-service.spec.ts:51:5
+
+ ✓ src/modules/ux/__tests__/tenant-branding-service.spec.ts (6 tests) 13ms
+ ✓ src/modules/accounting/domain/intercompany-pairing.spec.ts (7 tests) 4ms
+ ✓ src/modules/localization/__tests__/prayer-times.spec.ts (18 tests) 10ms
+ ✓ src/modules/ux/__tests__/record-plane-service.spec.ts (15 tests) 11ms
+ ✓ src/modules/identity/infrastructure/secret-envelope-rotation.spec.ts (8 tests) 11ms
+ ✓ src/modules/ux/__tests__/bulk-operations-service.spec.ts (18 tests) 11ms
+ ✓ src/modules/localization/__tests__/tafqeet.spec.ts (20 tests) 10ms
+ ✓ src/modules/trade/domain/collections-lifecycle.spec.ts (11 tests) 7ms
+ ✓ src/health/health.controller.spec.ts (4 tests) 10ms
+ ✓ src/modules/localization/__tests__/season-packs.spec.ts (11 tests) 9ms
+ ✓ src/modules/fixed_assets/application/disposal-math.spec.ts (19 tests) 9ms
+ ✓ src/modules/communication/__tests__/template-service.spec.ts (10 tests) 9ms
+ ✓ src/modules/localization/__tests__/islamic-finance.spec.ts (8 tests) 9ms
+ ✓ src/modules/payroll/__tests__/statutory-math.spec.ts (26 tests) 9ms
+ ✓ src/modules/trade/domain/bonded-fold.spec.ts (21 tests) 8ms
+{"level":40,"time":1797378102040,"service":"erp-api","module":"identity","account_hash":"bd7662a5eeb41614e720d477abfcb2272e19a8a70a93b7e3bc8560d44ad326e9","msg":"reset email suppressed (per-account flood limit R-05)"}
+{"level":30,"time":1797378102041,"service":"erp-api","module":"identity","email_domain":"example.com","msg":"reset requested for unknown email"}
+{"level":40,"time":1797378102042,"service":"erp-api","module":"identity","account_hash":"b454f82c5857ebabf342b7258e5cf7def78b7cd975814119462973de9a38df10","msg":"reset email suppressed (per-account flood limit R-05)"}
+{"level":40,"time":1797378102043,"service":"erp-api","module":"identity","account_hash":"bd7662a5eeb41614e720d477abfcb2272e19a8a70a93b7e3bc8560d44ad326e9","msg":"reset email suppressed (per-account flood limit R-05)"}
+ ✓ src/modules/identity/application/recovery-flood.spec.ts (5 tests) 8ms
+ ✓ src/infra/http/tenant-ip-allowlist.spec.ts (12 tests) 7ms
+ ✓ src/modules/manufacturing/domain/mrp/explosion.spec.ts (17 tests) 8ms
+ ✓ src/modules/crm/__tests__/evm-math.spec.ts (37 tests) 7ms
+ ✓ src/modules/payroll/__tests__/variable-lines.spec.ts (9 tests) 7ms
+ ✓ src/modules/fixed_assets/domain/cmms-plan-math.spec.ts (23 tests) 8ms
+ ✓ src/modules/consolidation/__tests__/snapshot.spec.ts (12 tests) 8ms
+ ✓ src/modules/hr/__tests__/talent-bridge.spec.ts (19 tests) 9ms
+ ✓ src/modules/crm/__tests__/credit-scoring.spec.ts (10 tests) 7ms
+ ✓ src/modules/workflow/domain/action-token.spec.ts (13 tests) 7ms
+ ✓ src/modules/integrations/__tests__/commerce-adapters.spec.ts (17 tests) 8ms
+ ✓ src/modules/trade/domain/lc-lifecycle.spec.ts (18 tests) 7ms
+ ✓ src/modules/trade/domain/duty-vat-fold.spec.ts (11 tests) 7ms
+ ✓ src/modules/trade/domain/tracking-fold.spec.ts (10 tests) 7ms
+ ✓ src/infra/http/tenant-rate-limit.spec.ts (7 tests) 7ms
+ ✓ src/modules/workflow/domain/definition-input.spec.ts (18 tests) 7ms
+ ✓ src/modules/communication/__tests__/provider-config.spec.ts (10 tests) 8ms
+ ✓ src/modules/tenancy/__tests__/webhook-rotation.spec.ts (7 tests) 7ms
+ ✓ src/modules/sales/__tests__/dunning-ladder.spec.ts (15 tests) 6ms
+ ✓ src/modules/identity/domain/identity-unit.spec.ts (9 tests) 17ms
+ ✓ src/modules/purchasing/__tests__/sourcing-math.spec.ts (16 tests) 6ms
+ ✓ src/modules/workflow/domain/condition-evaluator.spec.ts (20 tests) 7ms
+ ✓ src/modules/payments/__tests__/payment-webhook.spec.ts (13 tests) 6ms
+ ✓ src/modules/localization/__tests__/season-demand.spec.ts (11 tests) 7ms
+ ✓ src/modules/tax/__tests__/zatca-phase1.unit.spec.ts (9 tests) 7ms
+ ✓ src/modules/hr/__tests__/talent-math.spec.ts (26 tests) 7ms
+ ✓ src/modules/tenancy/__tests__/billing-unit.spec.ts (11 tests) 6ms
+ ✓ src/modules/accounting/domain/fx-revaluation-math.spec.ts (12 tests) 6ms
+ ✓ src/modules/inventory/__tests__/reservation-sweep.spec.ts (5 tests) 7ms
+ ✓ src/modules/crm/__tests__/projects-math.spec.ts (27 tests) 7ms
+ ✓ src/modules/files/application/files.service.spec.ts (5 tests) 6ms
+ ✓ src/modules/quality/domain/recall-scope.spec.ts (10 tests) 6ms
+ ✓ src/modules/pos/__tests__/pos-external-tokens.spec.ts (9 tests) 7ms
+ ✓ src/modules/ux/__tests__/guidance-service.spec.ts (7 tests) 6ms
+ ✓ src/modules/items/__tests__/composites.spec.ts (19 tests) 6ms
+ ✓ src/modules/consolidation/__tests__/fx-translation.spec.ts (14 tests) 6ms
+ ✓ src/modules/trade/domain/drawback-fold.spec.ts (11 tests) 6ms
+ ✓ src/modules/quality/domain/calibration-sweep-math.spec.ts (11 tests) 6ms
+ ✓ src/modules/accounting/domain/netting-math.spec.ts (12 tests) 6ms
+ ✓ src/modules/ux/__tests__/document-drafts-service.spec.ts (5 tests) 6ms
+ ✓ src/modules/quality/domain/capa-lifecycle.spec.ts (16 tests) 6ms
+ ✓ src/modules/ux/__tests__/sync-conflicts-service.spec.ts (8 tests) 5ms
+ ✓ src/modules/reporting/__tests__/report-pack-wiring.spec.ts (5 tests) 6ms
+ ✓ src/modules/trade/domain/lc-sweep-math.spec.ts (13 tests) 9ms
+ ✓ src/modules/crm/__tests__/fieldservice-math.spec.ts (18 tests) 6ms
+ ✓ src/modules/hr/__tests__/rotation-schema.spec.ts (5 tests) 5ms
+ ✓ src/modules/crm/__tests__/contracting-math.spec.ts (16 tests) 6ms
+ ✓ src/modules/consolidation/__tests__/elimination-lines.spec.ts (11 tests) 6ms
+ ✓ src/modules/workflow/domain/delegation-graph.spec.ts (16 tests) 6ms
+ ✓ src/modules/pos/__tests__/scale-barcode.spec.ts (13 tests) 6ms
+ ✓ src/modules/configuration/__tests__/capability-matrix-reconciliation.spec.ts (6 tests) 5ms
+ ✓ src/modules/accounting/domain/dimension-completeness.spec.ts (13 tests) 5ms
+ ✓ src/modules/quality/domain/coa-gate.spec.ts (11 tests) 5ms
+ ✓ src/modules/quality/domain/hold-blocking.spec.ts (10 tests) 5ms
+{"level":30,"time":1797378122785,"service":"erp-api","module":"http","correlation_id":"01a27c15-a41f-7000-a86a-52e7c6c0c0ac","action":"request","method":"GET","path":"/health/live","status":200,"duration_ms":0,"msg":"request completed"}
+{"level":30,"time":1797378122786,"service":"erp-api","module":"http","correlation_id":"aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee","action":"request","method":"GET","path":"/health/live","status":200,"duration_ms":0,"msg":"request completed"}
+{"level":30,"time":1797378122786,"service":"erp-api","module":"http","correlation_id":"01a27c15-a422-7000-a89a-1733be75c234","action":"request","method":"GET","path":"/health/live","status":200,"duration_ms":0,"msg":"request completed"}
+ ✓ src/infra/observability/request-id.middleware.spec.ts (3 tests) 5ms
+ ✓ src/modules/analytics/__tests__/comparison-variance.spec.ts (6 tests) 4ms
+ ✓ src/modules/communication/__tests__/calendar-matching.spec.ts (6 tests) 5ms
+ ✓ src/modules/platform_ops/__tests__/deploy-pipelines.spec.ts (20 tests) 4ms
+ ✓ src/modules/configuration/__tests__/activity-mapping.spec.ts (5 tests) 5ms
+ ✓ src/modules/workflow/domain/instance-state-machine.spec.ts (17 tests) 5ms
+ ✓ src/modules/integrations/__tests__/store-order-staging.spec.ts (11 tests) 4ms
+ ✓ src/modules/payments/__tests__/payment-refunds.spec.ts (7 tests) 4ms
+ ✓ src/modules/workflow/domain/sla-fold.spec.ts (9 tests) 5ms
+ ✓ src/config/env.spec.ts (3 tests) 5ms
+ ✓ src/modules/identity/domain/totp.spec.ts (7 tests) 4ms
+ ✓ src/modules/consolidation/__tests__/consolidation-math.spec.ts (7 tests) 5ms
+ ✓ src/modules/sales/__tests__/portal-session.spec.ts (6 tests) 4ms
+ ✓ src/modules/quality/domain/complaint-lifecycle.spec.ts (12 tests) 5ms
+ ✓ src/modules/audit/application/audit.service.spec.ts (4 tests) 6ms
+ ✓ src/modules/localization/__tests__/tafqeet-on-screen.spec.ts (8 tests) 5ms
+ ✓ src/modules/quality/domain/ncr-lifecycle.spec.ts (12 tests) 4ms
+ ✓ src/modules/fixed_assets/domain/cmms-sweep-math.spec.ts (10 tests) 5ms
+ ✓ src/modules/treasury/domain/forecast-assembly.spec.ts (5 tests) 5ms
+ ✓ src/modules/quality/domain/spec-tolerance.spec.ts (14 tests) 4ms
+ ✓ src/modules/reporting/__tests__/reports-search.spec.ts (4 tests) 6ms
+ ✓ src/modules/localization/__tests__/tafqeet-print.spec.ts (7 tests) 4ms
+ ✓ src/modules/notifications/application/fcm-templates.spec.ts (6 tests) 4ms
+ ✓ src/modules/ux/__tests__/maps-service.spec.ts (3 tests) 4ms
+ ✓ src/modules/reporting/__tests__/print-narration.spec.ts (5 tests) 3ms
+ ✓ src/modules/sales/__tests__/rma-bounding.spec.ts (7 tests) 3ms
+ ✓ src/modules/workflow/domain/alert-rules.spec.ts (5 tests) 3ms
+ ✓ src/infra/observability/request-context.spec.ts (3 tests) 4ms
+ ✓ src/infra/db/tenant-context.spec.ts (3 tests) 4ms
+ ✓ src/infra/http/security-headers.spec.ts (4 tests) 3ms
+ ✓ src/modules/hr/__tests__/attendance-classification.spec.ts (5 tests) 3ms
+ ✓ src/modules/configuration/__tests__/template-drift.spec.ts (3 tests) 3ms
+
+ Test Files  145 passed (145)
+      Tests  1792 passed (1792)
+   Start at  23:41:00
+   Duration  75.29s (transform 5.40s, setup 0ms, collect 43.72s, tests 7.56s, environment 20ms, prepare 7.51s)
+
+EXIT_CODE=0
