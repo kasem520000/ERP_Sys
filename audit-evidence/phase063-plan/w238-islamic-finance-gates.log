@@ -1,0 +1,301 @@
+PHASE-063 W-238 (T-08 — THE ISLAMIC FINANCE PACK, step 3 —
+THE GATES WINDOW + the evidence envelope) — the wave's gates re-run
+at the final head 17aaaf79 (2026-12-15, timestamps 15:52:27–15:59:20
+UTC; the wave's three steps: step 1 `94d4fda4` the murabaha/tawarruq
+plane — the domain 276 lines + the service 665 + the store 555 + the
+controller 272 + the TWELVE routes (ROUTE_PERMISSIONS 1,754 → 1,766)
++ the SoD author/post separation + the unit spec 8/8 (the battery
+143/1,767 → 144/1,775 · the drift 472 = 472 · the AUTHORIZATION_
+MATRIX §3.39 dated note · the ADR-0009 lint catch + the api-tsc
+stop-branch cycle both disclosed at the step) · step 2 `17aaaf79`
+G-79 ATOMIC — the golden spec 5/5 + the DB acceptance suite 8/8 +
+the id-ledger flip implemented G 78 → 79 (reservations 2 → 1 ids,
+only INV-045 remains) + the JOURNAL_RULES §7 G-79 row + note 31 +
+the ACCOUNTING_INVARIANTS cross-reference + the checker self-test
+repair (all disclosed at the step) · step 3 this window the gates +
+this evidence envelope). The wave shape: the FULL api battery + the
+G-79 golden standalone + the islamic-finance DB acceptance standalone
++ the FULL localization DB family (the wave's own DB windows, the
+sequential embedded PostgreSQL 16, zero migrations, the chain stays
+231) + the standing fast CLIs + the api typecheck/lint (one gate at
+a time, every verdict PARSED from the vitest/CLI summary lines, the
+W-170 law, the preview localhost:3000 RESIDENT + UNTOUCHED for every
+gate — HTTP 200 at the open, after every gate, and at the close, NO
+stop-branch cycle this window).
+
+[1] THE FULL api battery: Test Files 144 passed (144) · Tests 1,775
+    passed (1,775) — exit 0, 77.71s, 15:52:27–15:53:45 UTC. The
+    W-238 step-1 baseline re-proved at the final head: the W-237
+    baseline 143/1,767 → +1 file +8 (the one new suite
+    modules/localization/__tests__/islamic-finance.spec.ts — 8 tests,
+    GREEN inside the full run: the shape floors · the validation
+    refusals · THE SCHEDULE LAW (the 115,000/6 remainder split
+    Σ=115,000.0000 EXACT · the identity per installment · the 100/7
+    odd split · the zero-markup instrument · the month clamping +
+    the leap year) · the recognition legs · the registry rows (the
+    12 rows, 10 manage + 2 post) · the SoD error shape); the
+    localization unit family 9 files/107 tests all green inside
+    (umm-alqura 18 · tafqeet-golden 6 · tafqeet 20 · prayer-times 18
+    · season-packs 11 · islamic-finance 8 · season-demand 11 ·
+    tafqeet-on-screen 8 · tafqeet-print 7).
+
+[2] THE G-79 GOLDEN STANDALONE (the phase's golden, the wave's own
+    DB window, the sequential embedded PostgreSQL 16):
+    islamic-finance-g79.db.spec.ts — 1 file passed (1) · 5 tests
+    passed (5), exit 0, 7.18s, 15:53:50–15:53:58 UTC. The embedded
+    PG 16 booted on its own Unix socket against the migrated head
+    (the chain 231) and tore down CLEAN — zero /tmp/erp-* orphans at
+    the open (verified BEFORE the run) and zero left behind after the
+    teardown (verified at the close). The five layers green at the
+    final head: T5+T1 THE SoD ENFORCEMENT + THE WALKTHROUGH (the
+    phase doc §6 criterion 5's own letter) — the creator's own post
+    attempts refuse typed ISLAMIC_FINANCE_SOD_REFUSED with ZERO
+    residue (no journal at the source key for either instrument), a
+    DIFFERENT poster posts both the murabaha AND the tawarruq, and
+    EVERY generated journal set satisfies G-79: exactly ONE journal
+    per contract, every line on the product's THREE
+    pairwise-distinct designated accounts, the receivable leg = cost
+    + markup EXACTLY (115,000.0000 / 57,777.7700), the profit leg =
+    the fixed markup recognized ONCE (15,000.0000 / 7,777.7700),
+    balanced in document AND base currency, the customer subledger
+    stamp · T2 THE SCHEDULE IDENTITY — Σ the installments = cost +
+    markup EXACTLY at the SQL floor (the 6-row remainder split
+    5 × 19,166.6667 + 19,166.6665 = 115,000.0000; the 13-row odd
+    split) · T4 NEVER RE-VALUED WITH TIME — the FULL settlement posts
+    NOTHING (the journal count stays 2, the line count stays 6) and
+    the three designated GL balances stay frozen from the post to
+    the full settlement · T3 ZERO INTEREST — the structural proof
+    over the whole tenant corpus · T6 THE RLS ISOLATION.
+
+[3] THE ISLAMIC-FINANCE DB ACCEPTANCE STANDALONE (the wave's own DB
+    window, the sequential embedded PostgreSQL 16):
+    islamic-finance.db.spec.ts — 1 file passed (1) · 8 tests passed
+    (8), exit 0, 7.42s, 15:54:08–15:54:16 UTC. Clean boot + clean
+    teardown, zero /tmp/erp-* orphans at the open and at the close.
+    The lifecycle create→author→post→settle green through the REAL
+    service + engine: L1 the product board · L2 the authoring act ·
+    L3 THE SoD REFUSAL (zero residue) · L4 THE POSTING ACT (the ONE
+    balanced journal DR 115,000 · CR 100,000 · CR 15,000 with the
+    partner stamp + the SoD stamps posted_by ≠ created_by · the
+    CONVERGED REPLAY returning the SAME entry id with zero new lines
+    — INV-013) · L5 THE SETTLE ACT (the settle posts NO journal ·
+    the LAST settle flips completed) · L6 the RLS isolation.
+
+[4] THE FULL localization DB FAMILY: Test Files 5 passed (5) ·
+    Tests 49 passed (49) — exit 0, 12.68s, 15:54:19–15:54:33 UTC,
+    the five specs sequential on ONE embedded PG 16 boot, clean
+    boot + clean teardown, zero /tmp/erp-* orphans at the open and
+    at the close: localization-foundation 18 (the W-230 foundation)
+    · season-packs 13 (the W-236 season packs) · season-comparison
+    5 (the W-237 season comparison) · islamic-finance 8 +
+    islamic-finance-g79 5 (the wave's two new specs) — the prior
+    waves' specs re-proven green beside the wave's own, no
+    interference.
+
+[5] docs:validate: 35/35 checks passed — exit 0, 15:54:39–15:54:40
+    UTC (the wave's docs — JOURNAL_RULES §7's G-79 row + note 31 +
+    the Status line, ACCOUNTING_INVARIANTS' dated G-79
+    cross-reference section, CHART_OF_ACCOUNTS' purposes rows, the
+    AUTHORIZATION_MATRIX §3.39 dated note — re-validated at the
+    final head).
+
+[6] check:id-ledger: 0 errors, 0 warnings — implemented G 79 ·
+    INV 44 · BR 108 | reservations 8 phases, 1 ids (the ONE
+    remaining reservation is INV-045, PHASE-064's — never written
+    here, لا كتابة خارجها) | 68 phase docs scanned (95 claim ids,
+    2,517 reference ids) — exit 0, 15:54:43 UTC. THE ID-LEDGER
+    FLIP re-proved at the final head: implemented G 78 → 79 (step
+    2's flip, ID_LEDGER §2's PHASE-063 row G-79 IMPLEMENTED, dated
+    2026-12-15) + reservations 2 → 1 ids (the G-79 reservation
+    RETIRED at the flip).
+
+[7] check:permissions-drift: OK — matrix 472 keys, seed 472 keys —
+    472 = 472 zero-drift (the wave's TWELVE routes bind the TWO
+    0231-seeded family keys — TEN on localization.islamic-finance.
+    manage + the TWO financial acts (the contract post + the
+    installment settle) on the SoD poster key localization.
+    islamic-finance.post — consumed never re-registered, NO new
+    key, no matrix edit) — exit 0, 15:54:47 UTC. ROUTE_PERMISSIONS
+    1,766 re-proved at the final head (the 12 islamic-finance rows
+    counted live: 10 manage + 2 post).
+
+[8] check:i18n-parity: ar=10,979 keys, en=10,979 keys — 10,979 =
+    10,979, 100% key parity, no empty values (UNCHANGED from
+    W-237's 10,979 — the wave is an api-plane wave, zero new i18n
+    keys; the murabaha surfaces + their keys are W-239's) — exit 0,
+    15:54:51–15:54:52 UTC.
+
+[9] check:mobile-i18n: ar=371 keys, en=371 keys — 371 = 371, no
+    empty values (mobile 371 UNCHANGED — the canon's own
+    disclosure: the localization tasks are assigned to web) — exit
+    0, 15:54:52 UTC.
+
+[10] typecheck: api GREEN — the pinned heap-2560 (NODE_OPTIONS=--
+     max-old-space-size=2560, the direct tsc binary, tsc --noEmit
+     -p tsconfig.json) passed FIRST RUN beside the RESIDENT preview
+     — exit 0 in ~37s (15:55:06–15:55:43 UTC), ZERO diagnostics,
+     HTTP 200 verified before the run and after the run. NO
+     STOP-BRANCH CYCLE this window: the standing OOM class (tsc RSS
+     peaks ~2.4–2.5G against ~2.4G available beside the resident
+     preview — step 1's own disclosure) did NOT recur — the
+     envelope varies run-to-run (step 1's window hit the kill, step
+     2's window and THIS window passed first run), disclosed each
+     window, an infra-memory class, NEVER a product defect.
+
+[11] lint: api RED — exit 1, 15:55:47–15:56:21 UTC, exactly ONE
+     error, zero warnings: apps/api/src/__db__/localization/
+     islamic-finance-g79.db.spec.ts 287:9 — 'residue' is never
+     reassigned. Use 'const' instead (prefer-const). THE WINDOW'S
+     OWN HONEST CATCH, first caught HERE at the gates window —
+     disclosed in full below. (The web battery/web lint/web
+     typecheck are NOT this window's gates — the wave's steps
+     touched the api plane only; the murabaha surfaces are W-239's.)
+
+[12] The sandbox preview at localhost:3000: RESIDENT + UNTOUCHED
+     for every gate (NO stop-branch cycle this window) — HTTP 200
+     at the open (15:52:27 UTC), after the typecheck, and at the
+     close (15:59:20 UTC); the preview never touched at all this
+     window. Zero /tmp/erp-* orphans at every open and close.
+     Disk 3.0G free. The tree was CLEAN at the open (only this
+     evidence envelope is added by this commit).
+
+THE HONEST DISCLOSURES (verbatim, the wave's own record):
+
+- THE G-79 ATOMIC STATEMENT (the wave-level atomicity, the phase's
+  own ID_LEDGER §2 allocation): THE WRITER PRECEDES THE GOLDEN —
+  step 1's `94d4fda4` (the murabaha/tawarruq plane: the products/
+  contracts/installments services + the posting template on the
+  EXISTING engine) precedes step 2's `17aaaf79` (the golden test +
+  the canon rows) — the golden test + the canon rows + the writer's
+  services in the SAME wave, the 061 D-20 binding-at-the-delivery
+  precedent; the golden NEVER ships without its writer in the
+  wave's own commits. INV-045 stays PHASE-064's — never written
+  here, لا كتابة خارجها.
+
+- THE SoD LAW (the phase doc §6 criterion 5's own letter): the
+  creator NEVER posts what they authored — the creator's own post
+  refuses typed ISLAMIC_FINANCE_SOD_REFUSED with ZERO residue (no
+  journal at the source key, verified by [2]'s residue query and
+  [3]'s L3), a DIFFERENT poster posts, and the stamps carry the
+  proof (posted_by ≠ created_by + posted_at); the authoring plane
+  rides localization.islamic-finance.manage while the TWO
+  financial acts (the contract post + the installment settle) ride
+  the SoD poster key localization.islamic-finance.post — an
+  accountant posting an owner-authored contract is exactly the SoD
+  shape ([7]'s 472 = 472 holds: both keys 0231-seeded, consumed
+  never re-registered).
+
+- THE ENGINE-MONOPOLY PROOF: the ONE recognition journal rides the
+  STANDING PostingService (ADR-0007 — never a second posting path):
+  DR the designated markup-receivable at cost + markup · CR the
+  designated cost · CR the designated Islamic-finance-profit (a
+  zero leg OMITTED, never a zero line), INV-013-idempotent on
+  islamic_finance_contract:{id}:post — the converged re-run replays
+  the SAME entry id with zero new lines ([3]'s L4 + [2]'s T1: no
+  second set, no partial set); the settle act posts NOTHING — the
+  fixed markup recognized ONCE at the post is NEVER re-valued with
+  time ([2]'s T4).
+
+- THE ID-LEDGER FLIP G 78 → 79 + THE CHECKER SELF-TEST REPAIR (step
+  2's record, re-proved by [6] this window): ID_LEDGER §2's
+  PHASE-063 row G-79 IMPLEMENTED (W-238, dated 2026-12-15, the
+  canon-row binding named) + the checker's live inventory
+  implemented G 78 → 79 + reservations 8 phases / 2 → 1 ids (only
+  INV-045 remains, 064's) + THE HONEST CATCH, self-caught +
+  repaired in the same increment (the W-15 precedent's FOURTEENTH
+  move): the checker's own --self-test probe (7) (the cross-ref
+  owner-mismatch probe) went BROKEN at the flip — the
+  still-G-79-leaning fixture went QUIET under checkCrossRefs's
+  implemented-skip (the probe asserted ONE finding where the skip
+  produced ZERO — the same honest-catch class as W-184/W-216's
+  full self-test runs) and NO still-reserved GOLDEN remains
+  anywhere in the ladder, so the probe moved to the ledger's ONE
+  remaining still-reserved id of ANY family (INV-045, 064's — the
+  mismatched claimant stays 057), re-verified against the tool: the
+  full self-test ALL PROBES OK ✓ + the plain run 0 errors 0
+  warnings.
+
+- THE STEP-1 API-TSC STOP-BRANCH HISTORY (and its non-recurrence
+  this window): at step 1 the pinned heap-2560 first attempt was
+  KERNEL-OOM-KILLED (exit 137 at ~34s — a killed run is not a
+  verdict; tsc RSS peaks ~2.4–2.5G beside the resident preview, and
+  step 1 proved NO ceiling in the 2200–2560 band fits beside the
+  preview — the 2200 floor V8-fatals at ~2186MB live) → the memory
+  law's STOP branch invoked at step 1 (the preview stopped through
+  the canonical dev.sh stop logic → the SAME heap-2560 tsc exit 0
+  in ~35s → the preview restored via .zcripts/dev.sh, HTTP 200
+  verified); step 2's window: NO stop branch (heap-2560 exit 0
+  first run ~36s); THIS window: NO stop branch — heap-2560 exit 0
+  FIRST RUN ~37s zero diagnostics beside the RESIDENT preview
+  ([10] above) — the envelope varies run-to-run, disclosed each
+  window, an infra-memory class, NEVER a product defect.
+
+- THE API LINT CATCH — THIS WINDOW'S OWN HONEST CATCH, first caught
+  HERE at the gates window ([11] above): api lint RED exit 1 —
+  exactly ONE error, zero warnings — apps/api/src/__db__/
+  localization/islamic-finance-g79.db.spec.ts 287:9 — 'residue' is
+  never reassigned. Use 'const' instead (prefer-const). THE ORIGIN:
+  the error entered at step 2 (`17aaaf79`, the golden spec's own
+  birth commit — step 2's verification ran the golden standalone
+  5/5 + the DB acceptance 8/8 + the localization family + the FULL
+  battery + the id-ledger CLI + docs:validate + the drift CLI + the
+  api typecheck, but NOT the api lint) and was first caught by THIS
+  window's lint gate. THE CLASSIFICATION: a TEST-HYGIENE catch in
+  the golden spec's zero-residue assertion (a `let` that should be
+  a `const`), the same class as step 2's own entry_no re-bind and
+  step 1's ADR-0009 Math.floor catch — never a product defect,
+  never a money path, zero runtime effect (the spec itself is 5/5
+  GREEN standalone at [2] and the battery 1,775 GREEN at [1]; the
+  typecheck [10] is clean — this is the LINT plane alone). THE
+  DISPOSITION, per this window's own law (the gates window commits
+  ONLY the evidence envelope — never a code change): the ONE-WORD
+  fix (`let` → `const` at the golden spec's 287) is NOT applied
+  here and is left DISCLOSED for the next window's agent (W-239's
+  wave, which touches the islamic-finance plane anyway) — the wave
+  closes with every FUNCTIONAL gate green ([1]–[10]) and this one
+  lint-plane error on the record, honestly parsed, never hidden.
+
+- THE STEP-1 + STEP-2 TEST-HYGIENE CATCHES (self-caught + fixed in
+  their own increments, never product defects, re-proven green by
+  this window's gates): step 1's ADR-0009 no-restricted-properties
+  catch (Math.floor in the date clamp replaced with pure integer
+  remainder arithmetic — re-proven by [1], the schedule law green
+  inside the battery) · step 2's journal_entries-has-no-reference-
+  column catch (the SQL re-bound to the engine's own entry_no —
+  re-proven by [2] + [3] + [4], all green).
+
+- NO-DB-WINDOW beyond the wave's own specs (the standing precedent,
+  the chain 231): ZERO migrations this wave (the 0230 registers are
+  W-230's; [2]/[3]/[4] ran against the migrated head on the
+  embedded PG, nothing new authored — the migration chain counted
+  live at 231); the full DB sweep + the 063 chunks ride W-244's
+  sweep per the gates law.
+
+- NOTHING ELSE hit this window: every gate except the api lint was
+  GREEN ON THE FIRST RUN — the api battery, the golden standalone,
+  the DB acceptance standalone, the localization DB family,
+  docs:validate, the id-ledger CLI, the drift CLI, both i18n CLIs,
+  and the api typecheck (heap-2560 FIRST RUN beside the resident
+  preview, no stop branch); the only catch is the disclosed api
+  lint error (a killed run class it is not — a real parsed RED,
+  one error, disclosed in full above); the tree was CLEAN at the
+  open (only this evidence envelope is added by this commit).
+
+W-238 CLOSED at this head — T-08 delivered in three steps: step 1
+`94d4fda4` (the murabaha/tawarruq plane — the domain + the errors +
+the store + the service + the TWELVE routes + the unit suite) · step
+2 `17aaaf79` (G-79 ATOMIC — the golden suite + the DB acceptance
+suite + the canon rows + the id-ledger flip 78 → 79) · step 3 this
+window (the gates + this evidence envelope). THE DELIVERED
+CONSTANTS: the chain 231 UNCHANGED · the drift 472 = 472 UNCHANGED ·
+ROUTE_PERMISSIONS 1,754 → 1,766 (+12 the wave) · the id-ledger
+implemented G 79 (the flip G 78 → 79 · reservations 2 → 1 ids, only
+INV-045 064's) · the api battery 143/1,767 → 144/1,775 (+1 file +8
+the wave) · the golden 5/5 · the DB acceptance 8/8 · the
+localization DB family 5/49 (18 + 13 + 5 + 8 + 5) · i18n 10,979 =
+10,979 UNCHANGED · mobile 371 UNCHANGED · docs 35/35. Next per the
+wave ledger: W-239 (T-09 — the murabaha/tawarruq surfaces: the
+authoring surfaces + the Sharia-board disclaimer on every surface
+and document + the documented-structures pages — the api-lint
+one-word fix disclosed above rides that wave's opening). NOT
+production approval — تسليم لا قبول.
