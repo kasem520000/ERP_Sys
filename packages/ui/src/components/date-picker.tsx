@@ -12,7 +12,7 @@
  * - Range announced as ONE announcement; presets are the common path.
  */
 import type { JSX } from "react";
-import { useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 
 import { cn } from "../utils/cn";
 import {
@@ -185,6 +185,16 @@ export function DatePicker({
   const { view, setView, today } = useCalendar(value);
   const [open, setOpen] = useState(false);
   const [typed, setTyped] = useState(value ?? "");
+  // Controlled-value sync (PHASE-063 W-232 — the honest display floor):
+  // an EXTERNAL value change (a saved view's apply · the Hijri-aware
+  // period filter mapping a Hijri month onto the dateFrom/dateTo
+  // params) reflects in the typed field — the input is the parent's
+  // own value's display, never a stale copy. While the user types, the
+  // parent's value only changes when the typed text parses, so the
+  // sync never fights the keystrokes.
+  useEffect(() => {
+    setTyped(value ?? "");
+  }, [value]);
   return (
     <div className={cn("flex w-full flex-col gap-1", className)}>
       {label !== undefined && (

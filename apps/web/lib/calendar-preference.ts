@@ -27,6 +27,23 @@ export const HIJRI_FEATURE_FLAG = "localization.hijri";
 /** The flag-gated calendar preference for the calling user — the value
  * the sampled dual-calendar surfaces pass to their renderers. */
 export async function resolveCalendarPreference(): Promise<CalendarPreference> {
+  const { calendar } = await resolveCalendarSurface();
+  return calendar;
+}
+
+/** The full W-232 step-2 surface resolution — the flag-gated calendar
+ * preference PLUS the family flag itself: the localization.hijri flag
+ * gates the WHOLE family (the master plan §0b's own words — the
+ * dual-calendar + PERIOD-FILTER + CLOSING-NOTES family), so the
+ * Hijri-aware period filters and the PP-09 closing labels render only
+ * for a flagged tenant, INDEPENDENT of the per-user display preference
+ * (a flagged tenant whose user renders Gregorian-only may still FILTER
+ * by a Hijri month — the preference governs the display, the flag
+ * governs the family). */
+export async function resolveCalendarSurface(): Promise<{
+  calendar: CalendarPreference;
+  hijriFamily: boolean;
+}> {
   const [preferences, entitlements] = await Promise.all([
     fetchApi<UiPreferencesView>("ux/preferences"),
     fetchApi<DerivedEntitlements>("tenancy/entitlements"),
@@ -36,5 +53,8 @@ export async function resolveCalendarPreference(): Promise<CalendarPreference> {
     : "dual";
   const hasFlag =
     entitlements.ok && entitlements.data.featureKeys.includes(HIJRI_FEATURE_FLAG);
-  return effectiveCalendarPreference(hasFlag, preference);
+  return {
+    calendar: effectiveCalendarPreference(hasFlag, preference),
+    hijriFamily: hasFlag,
+  };
 }

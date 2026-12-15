@@ -26,6 +26,7 @@ import type {
   ReconciliationRunRow,
 } from "../../../../lib/api-types";
 import { localizedApiError } from "../../../../lib/messages";
+import { resolveCalendarSurface } from "../../../../lib/calendar-preference";
 import { fetchApi, requireSessionToken } from "../../../../lib/server-api";
 
 export default async function ClosingConsolePage({
@@ -42,7 +43,7 @@ export default async function ClosingConsolePage({
 
   await requireSessionToken(localeValue);
 
-  const [years, session, accounts, drafts, pending, approved, reconRuns] = await Promise.all([
+  const [years, session, accounts, drafts, pending, approved, reconRuns, calendarSurface] = await Promise.all([
     fetchApi<readonly FiscalYearRow[]>("accounting/fiscal-years"),
     fetchApi<CurrentSession>("identity/sessions/current"),
     // PHASE-062 (W-217 — T-09): the polish panels' data-slot reads — the
@@ -54,6 +55,10 @@ export default async function ClosingConsolePage({
     fetchApi<readonly unknown[]>("accounting/journal-entries?status=PENDING_APPROVAL&limit=200"),
     fetchApi<readonly unknown[]>("accounting/journal-entries?status=APPROVED&limit=200"),
     fetchApi<readonly ReconciliationRunRow[]>("accounting/reconciliation/runs"),
+    // PHASE-063 (W-232 — T-02): the flag-gated calendar preference +
+    // the family flag (the PP-09 closing labels + closing notes + the
+    // Hijri month filter on the closing checklist surface).
+    resolveCalendarSurface(),
   ]);
   if ((!years.ok && years.status === 401) || (!session.ok && session.status === 401)) {
     redirect(`/${locale}/login`);
@@ -105,6 +110,8 @@ export default async function ClosingConsolePage({
         initialGroupStatus={null}
         groupStatusError={null}
         polishAccounts={accounts.ok ? accounts.data.filter((account) => account.isPostable) : []}
+        calendar={calendarSurface.calendar}
+        hijriFamily={calendarSurface.hijriFamily}
         healthCounts={{
           unpostedDraft: drafts.ok ? drafts.data.length : null,
           unpostedApproval: pending.ok ? pending.data.length : null,

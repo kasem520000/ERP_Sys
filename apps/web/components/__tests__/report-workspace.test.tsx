@@ -1,0 +1,149 @@
+import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+
+/**
+ * PHASE-063 (W-232 — T-02, D-02; CR-33 DF-01): THE REPORT WORKSPACE'S
+ * HIJRI-AWARE PERIOD FILTER — the parameter bar accepts a Hijri range
+ * (the shipped table's own years + the canonical month names) and maps
+ * it ONTO THE EXISTING dateFrom/dateTo params the report engine
+ * already consumes: the filter NEVER creates a second engine (the
+ * fiscal machinery stays Gregorian — D-02), and the family flag gates
+ * the whole control (default OFF keeps an un-wired embed
+ * byte-identical to today).
+ */
+import { ReportWorkspace } from "../../components/report-workspace";
+import { bffFetch } from "../../lib/client-api";
+import type { ReportRegistryItem } from "../../lib/api-types";
+
+vi.mock("../../lib/client-api", () => ({
+  bffFetch: vi.fn(),
+}));
+
+const bffFetchMock = vi.mocked(bffFetch);
+
+const REGISTRY: readonly ReportRegistryItem[] = [
+  {
+    id: "test.report",
+    title: { ar: "تقرير اختباري", en: "Test report" },
+    category: "TEST",
+    requiredPermission: "test.reports.view",
+    version: 1,
+    executionClass: "inline",
+    exportFormats: ["csv"],
+    semantics: "current",
+  },
+];
+
+function renderWorkspace(overrides: Record<string, unknown> = {}): void {
+  // The loose overrides bag spreads AFTER the required props — the
+  // component's own required props are all provided above.
+  render(
+    <ReportWorkspace
+      locale="en"
+      registry={REGISTRY}
+      initialRuns={[]}
+      permissions={["test.reports.view"]}
+      canExport={false}
+      {...overrides}
+    />,
+  );
+}
+
+describe("PHASE-063 W-232 the report workspace's Hijri-aware period filter", () => {
+  beforeAll(() => {
+    // The ui Select (Radix) pointer-capture + scroll seams (the
+    // grid-paste precedent's own mocks).
+    if (!Element.prototype.hasPointerCapture) {
+      Object.defineProperty(Element.prototype, "hasPointerCapture", {
+        value: () => false,
+        writable: true,
+        configurable: true,
+      });
+    }
+    if (!Element.prototype.setPointerCapture) {
+      Object.defineProperty(Element.prototype, "setPointerCapture", {
+        value: () => {},
+        writable: true,
+        configurable: true,
+      });
+    }
+    if (!Element.prototype.releasePointerCapture) {
+      Object.defineProperty(Element.prototype, "releasePointerCapture", {
+        value: () => {},
+        writable: true,
+        configurable: true,
+      });
+    }
+    if (typeof Element.prototype.scrollIntoView !== "function") {
+      Object.defineProperty(Element.prototype, "scrollIntoView", {
+        value: () => {},
+        writable: true,
+        configurable: true,
+      });
+    }
+  });
+  beforeEach(() => {
+    bffFetchMock.mockReset();
+    window.localStorage.clear();
+  });
+  afterEach(() => cleanup());
+
+  it("the family flag OFF keeps the parameter bar byte-identical (no Hijri filter — the fail-closed floor)", async () => {
+    const user = userEvent.setup();
+    renderWorkspace({ hijriFamily: false });
+
+    // A report is selected through the registry catalog.
+    await waitFor(() => {
+      expect(screen.getByText("Test report")).toBeTruthy();
+    });
+    await user.click(screen.getByText("Test report"));
+
+    await waitFor(() => {
+      expect(screen.getByText("Run report")).toBeTruthy();
+    });
+    expect(screen.queryByTestId("hijri-month-filter")).toBeNull();
+  });
+
+  it("the family flag ON renders the Hijri month filter; applying it maps the month's tabular window onto the EXISTING dateFrom/dateTo params", async () => {
+    const user = userEvent.setup();
+    renderWorkspace({ hijriFamily: true });
+
+    await waitFor(() => {
+      expect(screen.getByText("Test report")).toBeTruthy();
+    });
+    await user.click(screen.getByText("Test report"));
+
+    const filter = await screen.findByTestId("hijri-month-filter");
+    expect(filter).toBeTruthy();
+    // The note's resting state is the D-02 boundary note.
+    expect(screen.getByTestId("hijri-filter-note").textContent).toContain(
+      "fiscal periods stay Gregorian",
+    );
+
+    // Pick Ramadan 1447 (= 2026-02-18 … 2026-03-19 in the shipped
+    // tabular table) through the year + month Selects — the month's
+    // window becomes the parameter bar's own dateFrom/dateTo values
+    // (the engine's Gregorian range).
+    await user.click(screen.getByRole("combobox", { name: /Hijri year/ }));
+    await user.click(await screen.findByText("1447هـ"));
+    await user.click(screen.getByRole("combobox", { name: /Hijri month/ }));
+    await user.click(await screen.findByText("Ramadan"));
+    await user.click(screen.getByRole("button", { name: "Apply Hijri month" }));
+
+    await waitFor(() => {
+      expect(screen.getByTestId("hijri-filter-note").textContent).toContain(
+        "Ramadan 1447 AH: 2026-02-18 … 2026-03-19",
+      );
+    });
+    // The dateFrom/dateTo inputs themselves now carry the mapped
+    // Gregorian window (the engine's own params — the user-visible
+    // truth, the DatePicker's controlled-value sync).
+    const dateInputs = screen
+      .getAllByRole("textbox")
+      .map((input) => (input as HTMLInputElement).value)
+      .filter((value) => value.startsWith("2026-"));
+    expect(dateInputs).toContain("2026-02-18");
+    expect(dateInputs).toContain("2026-03-19");
+  });
+});

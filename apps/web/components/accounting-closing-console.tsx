@@ -34,8 +34,16 @@ import type {
   GroupCloseStatusView,
 } from "../lib/api-types";
 import { bffFetch } from "../lib/client-api";
-import { formatDateTime, localizedAccountingError } from "../lib/messages";
+import {
+  HIJRI_MONTH_NAMES,
+  UMM_ALQURA_TABLE_FIRST_AH,
+  UMM_ALQURA_TABLE_LAST_AH,
+  type CalendarPreference,
+} from "../lib/hijri-calendar";
+import { fiscalPeriodsOverlappingHijriMonth, hijriWindowLabelOf } from "../lib/hijri-period";
+import { formatDateTime, formatMessage, localizedAccountingError } from "../lib/messages";
 import { Card } from "./card";
+import { DualDate } from "./dual-date";
 import { ErrorNotice, SuccessNotice } from "./notices";
 import { activeLocaleHeader } from "./table-header";
 
@@ -77,6 +85,8 @@ export function AccountingClosingConsole({
   groupStatusError,
   polishAccounts,
   healthCounts,
+  calendar,
+  hijriFamily = false,
 }: {
   locale: Locale;
   initialYears: readonly FiscalYearRow[] | null;
@@ -93,6 +103,15 @@ export function AccountingClosingConsole({
   /** PHASE-062 (W-217 — T-09, PP-10): the page's folded health counts
    * (optional — the honest "—" when absent). */
   healthCounts?: BooksHealthCounts;
+  /** PHASE-063 (W-232 — T-02, D-02): the flag-gated calendar rendering
+   * preference (the page resolves it; the DEFAULT 'gregorian' keeps an
+   * un-wired embed byte-identical to today — the fail-closed floor). */
+  calendar?: CalendarPreference;
+  /** PHASE-063 (W-232 — T-02, D-02): the localization.hijri family flag
+   * (gates the PP-09 Hijri labels + the closing notes + the Hijri month
+   * filter — the family's own floor; default OFF keeps an un-wired
+   * embed byte-identical). */
+  hijriFamily?: boolean;
 }): JSX.Element {
   const d = getDictionary(locale);
   const { toast } = useToast();
@@ -123,6 +142,12 @@ export function AccountingClosingConsole({
   const [groupId, setGroupId] = useState(initialGroupStatus?.group.id ?? "");
   const [groupFrom, setGroupFrom] = useState(initialGroupStatus?.window.start ?? "");
   const [groupTo, setGroupTo] = useState(initialGroupStatus?.window.end ?? "");
+
+  // PHASE-063 (W-232 — T-02, D-02): the Hijri month filter's own state
+  // ("" = unset; the mapped note is the filter's honest answer).
+  const [hijriYear, setHijriYear] = useState("");
+  const [hijriMonth, setHijriMonth] = useState("");
+  const [hijriNote, setHijriNote] = useState<string | null>(null);
 
   const loadPeriods = useCallback(
     async (year: FiscalYearRow): Promise<void> => {
@@ -305,10 +330,54 @@ export function AccountingClosingConsole({
     setGroupStatus(status.data);
   }
 
+  /** PHASE-063 (W-232 — T-02, D-02): THE HIJRI MONTH FILTER — the
+   * picker accepts a Hijri range and maps it ONTO THE EXISTING
+   * Gregorian fiscal periods of the selected year (the overlap law;
+   * the existing periods are only ever SELECTED — never a second
+   * engine, never a re-derivation; D-02). The first overlapping
+   * period is selected; the note names the mapped count. */
+  function applyHijriMonthFilter(): void {
+    if (hijriYear === "" || hijriMonth === "") return;
+    const ah = Number.parseInt(hijriYear, 10);
+    const month = Number.parseInt(hijriMonth, 10);
+    const monthLabel =
+      locale === "ar"
+        ? `${HIJRI_MONTH_NAMES[month - 1]?.nameAr ?? month} ${ah}هـ`
+        : `${HIJRI_MONTH_NAMES[month - 1]?.nameEn ?? month} ${ah} AH`;
+    let overlapping: readonly FiscalPeriodRow[];
+    try {
+      overlapping = fiscalPeriodsOverlappingHijriMonth(ah, month, periods);
+    } catch {
+      // The typed range refusal (never reachable from the picker's own
+      // shipped-range options — the honest floor anyway, never a crash).
+      setHijriNote(d.hijriFilterOutsideTable);
+      return;
+    }
+    if (overlapping.length === 0) {
+      setHijriNote(formatMessage(d.hijriFilterNoOverlap, { month: monthLabel }));
+      return;
+    }
+    setHijriNote(
+      formatMessage(d.hijriFilterMappedCount, {
+        month: monthLabel,
+        count: String(overlapping.length),
+      }),
+    );
+    void loadPlan(overlapping[0]!);
+  }
+
   const localizedError =
     error === null ? null : localizedAccountingError(d, error);
   const localizedGroupError =
     groupError === null ? null : localizedAccountingError(d, groupError);
+
+  /** PHASE-063 (W-232 — T-02, D-02): the selected plan's period Hijri
+   * window label (null = the period falls outside the shipped tabular
+   * table — the honest no-label, the period's own name alone). */
+  const planPeriodHijri =
+    hijriFamily && plan !== null
+      ? hijriWindowLabelOf(plan.period.startDate, plan.period.endDate, locale)
+      : null;
 
   const itemColumns: DataTableColumn<ClosingChecklistItemView>[] = [
     {
@@ -478,13 +547,87 @@ export function AccountingClosingConsole({
               disabled={periods.length === 0}
               className="rounded-md border border-input bg-background px-3 py-2"
             >
-              {periods.map((period) => (
-                <option key={period.id} value={period.id}>
-                  {period.name}
-                </option>
-              ))}
+              {periods.map((period) => {
+                // PHASE-063 (W-232 — T-02, D-02): the PP-09 Hijri labels —
+                // every fiscal period option gains its Hijri window
+                // label (the shipped table's own output; a period
+                // outside the table renders its own name alone — never a
+                // fabricated label).
+                const hijri = hijriFamily
+                  ? hijriWindowLabelOf(period.startDate, period.endDate, locale)
+                  : null;
+                return (
+                  <option key={period.id} value={period.id}>
+                    {hijri === null ? period.name : `${period.name} — ${hijri.label}`}
+                  </option>
+                );
+              })}
             </select>
           </label>
+          {hijriFamily ? (
+            <div className="flex flex-col gap-1" data-testid="hijri-month-filter">
+              {/* PHASE-063 (W-232 — T-02, D-02): THE HIJRI-AWARE PERIOD
+               * FILTER — the picker accepts a Hijri range and maps it
+               * ONTO THE EXISTING Gregorian fiscal periods (the overlap
+               * law; the fiscal machinery stays Gregorian — D-02).
+               * Options come from the shipped table's own range + the
+               * canonical month names (domain data, never i18n keys). */}
+              <span className="text-sm">{d.hijriFilterHeading}</span>
+              <div className="flex flex-wrap items-center gap-2">
+                <select
+                  aria-label={d.hijriFilterYearLabel}
+                  value={hijriYear}
+                  onChange={(event) => {
+                    setHijriYear(event.target.value);
+                    setHijriNote(null);
+                  }}
+                  className="rounded-md border border-input bg-background px-3 py-2"
+                  data-testid="hijri-filter-year"
+                >
+                  <option value="">{d.hijriFilterYearLabel}</option>
+                  {Array.from(
+                    { length: UMM_ALQURA_TABLE_LAST_AH - UMM_ALQURA_TABLE_FIRST_AH + 1 },
+                    (_, index) => UMM_ALQURA_TABLE_FIRST_AH + index,
+                  ).map((ah) => (
+                    <option key={ah} value={String(ah)}>
+                      {`${ah}هـ`}
+                    </option>
+                  ))}
+                </select>
+                <select
+                  aria-label={d.hijriFilterMonthLabel}
+                  value={hijriMonth}
+                  onChange={(event) => {
+                    setHijriMonth(event.target.value);
+                    setHijriNote(null);
+                  }}
+                  className="rounded-md border border-input bg-background px-3 py-2"
+                  data-testid="hijri-filter-month"
+                >
+                  <option value="">{d.hijriFilterMonthLabel}</option>
+                  {HIJRI_MONTH_NAMES.map((name) => (
+                    <option key={name.month} value={String(name.month)}>
+                      {locale === "ar" ? name.nameAr : name.nameEn}
+                    </option>
+                  ))}
+                </select>
+                <Button
+                  variant="secondary"
+                  onClick={applyHijriMonthFilter}
+                  disabled={hijriYear === "" || hijriMonth === ""}
+                >
+                  {d.hijriFilterApply}
+                </Button>
+              </div>
+              {hijriNote !== null ? (
+                <p role="status" className="text-xs text-gray-600" data-testid="hijri-filter-note">
+                  {hijriNote}
+                </p>
+              ) : (
+                <p className="text-xs text-gray-500">{d.hijriFilterNote}</p>
+              )}
+            </div>
+          ) : null}
           {plan === null && selectedPeriod !== null && canAct ? (
             <Button onClick={() => void createPlan()} disabled={busy}>
               {d.accountingClosingCreatePlan}
@@ -501,7 +644,11 @@ export function AccountingClosingConsole({
         ) : null
       ) : (
         <Card
-          title={`${d.accountingClosingItems} — ${plan.period.name}`}
+          title={
+            planPeriodHijri === null
+              ? `${d.accountingClosingItems} — ${plan.period.name}`
+              : `${d.accountingClosingItems} — ${plan.period.name} · ${planPeriodHijri.label}`
+          }
           actions={
             canAct && plan.checklist.status === "OPEN" ? (
               <span className="flex gap-2">
@@ -522,10 +669,46 @@ export function AccountingClosingConsole({
             <span className="text-gray-500">{plan.period.status}</span>
             {plan.checklist.completedAt !== null ? (
               <span className="text-gray-500">
-                {`${d.accountingClosingCompletedAt}: ${formatDateTime(plan.checklist.completedAt, locale)}`}
+                {/* PHASE-063 (W-232 — T-02, D-02): the closing stamp's
+                 * dual render — the completedAt date renders per the
+                 * calendar preference (the PP-09 closing note's own
+                 * date). */}
+                {`${d.accountingClosingCompletedAt}: `}
+                <DualDate
+                  iso={plan.checklist.completedAt}
+                  calendar={calendar}
+                  locale={locale}
+                  datetime
+                />
               </span>
             ) : null}
           </p>
+          {hijriFamily ? (
+            /* PHASE-063 (W-232 — T-02, D-02/D-03; CR-33 DF-01): THE
+             * PP-09 CLOSING NOTE — the selected period's Hijri
+             * correspondence (the shipped table's own window, rendered
+             * per the calendar preference through the shared DualDate)
+             * + the D-02 boundary note + the tabular-approximation
+             * disclosure. A period outside the shipped table renders
+             * the boundary note alone (never a fabricated label). */
+            <div
+              className="mb-3 flex flex-col gap-1 rounded-md border border-subtle bg-surface-sunken p-3 text-xs text-gray-600"
+              data-testid="closing-hijri-note"
+            >
+              <span className="font-medium text-gray-700">{d.closingHijriLabel}</span>
+              {planPeriodHijri === null ? (
+                <span className="font-mono" dir="ltr">{`${plan.period.startDate} … ${plan.period.endDate}`}</span>
+              ) : (
+                <span className="flex flex-wrap items-baseline gap-2">
+                  <span className="font-semibold text-gray-700">{planPeriodHijri.label}</span>
+                  <DualDate iso={plan.period.startDate} calendar={calendar} locale={locale} />
+                  <span aria-hidden="true">…</span>
+                  <DualDate iso={plan.period.endDate} calendar={calendar} locale={locale} />
+                </span>
+              )}
+              <span>{d.closingHijriNote}</span>
+            </div>
+          ) : null}
           <DataTable
             columns={itemColumns}
             rows={[...plan.items]}

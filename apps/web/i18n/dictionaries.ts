@@ -11399,6 +11399,19 @@ export interface Dictionary {
   hijriDateChipTitle: string;
   hijriDateOfficialSource: string;
   hijriDateOutsideRange: string;
+  // PHASE-063 (W-232 — T-02, step 2; D-02; CR-33 DF-01): the
+  // Hijri-aware period filters' labels + the PP-09 closing labels
+  // and closing notes (the wave's own render keys, AR/EN both).
+  hijriFilterHeading: string;
+  hijriFilterYearLabel: string;
+  hijriFilterMonthLabel: string;
+  hijriFilterApply: string;
+  hijriFilterNote: string;
+  hijriFilterOutsideTable: string;
+  hijriFilterMappedCount: string;
+  hijriFilterNoOverlap: string;
+  closingHijriLabel: string;
+  closingHijriNote: string;
   settingsLocalesLink: string;
   // PHASE-062 (W-223 — T-15; TB-34/OA-02): the sync conflict
   // resolution console's labels.
@@ -22769,6 +22782,18 @@ const ar: Dictionary = {
   hijriDateChipTitle: "التقويم الجدولي تقديرٌ لأم القرى قد يختلف عن إعلانات رؤية الهلال الرسمية قرب حدود الشهور — يُرجى التحقق من المصدر الرسمي.",
   hijriDateOfficialSource: "المصدر الرسمي",
   hijriDateOutsideRange: "خارج النطاق المشمول:",
+  // PHASE-063 (W-232 — T-02, step 2): the Hijri-aware period filters
+  // + the PP-09 closing labels and closing notes.
+  hijriFilterHeading: "تصفية بالشهر الهجري",
+  hijriFilterYearLabel: "السنة الهجرية",
+  hijriFilterMonthLabel: "الشهر الهجري",
+  hijriFilterApply: "طبّق الشهر الهجري",
+  hijriFilterNote: "يُطبَّق الشهر الهجري كنطاق ميلادي (من/إلى) على الفترات الميلادية القائمة — الفترات المحاسبية تبقى ميلادية.",
+  hijriFilterOutsideTable: "الشهر الهجري المختار خارج النطاق المشمول من تقويم أم القرى الجدولي (1340–1500هـ).",
+  hijriFilterMappedCount: "الفترات المحاسبية الميلادية المتقاطعة مع {month}: {count} — اختيرت الأولى.",
+  hijriFilterNoOverlap: "لا تتقاطع أي فترة محاسبية ميلادية مع {month} في السنة المالية المختارة.",
+  closingHijriLabel: "التقويم الهجري المقابل",
+  closingHijriNote: "الفترات المحاسبية تبقى ميلادية؛ التسمية الهجرية طبقة عرض وتوثيق فقط، مشتقة من التقويم الجدولي التقديري لأم القرى وقد تختلف عن إعلانات الرؤية الرسمية قرب حدود الشهور.",
   settingsLocalesLink: "اللغات والأرقام",
   // PHASE-062 (W-223 — T-15; TB-34/OA-02): the sync conflict resolution console.
   syncConflictsTitle: "تعارضات المزامنة",
@@ -34155,6 +34180,18 @@ const en: Dictionary = {
   hijriDateChipTitle: "The tabular calendar approximates Umm al-Qura and can diverge from official moon-sighting announcements near month boundaries — verify against the official source.",
   hijriDateOfficialSource: "Official source",
   hijriDateOutsideRange: "Outside the shipped range:",
+  // PHASE-063 (W-232 — T-02, step 2): the Hijri-aware period filters
+  // + the PP-09 closing labels and closing notes.
+  hijriFilterHeading: "Filter by Hijri month",
+  hijriFilterYearLabel: "Hijri year",
+  hijriFilterMonthLabel: "Hijri month",
+  hijriFilterApply: "Apply Hijri month",
+  hijriFilterNote: "The Hijri month is applied as the existing Gregorian from/to range over the existing Gregorian fiscal periods — fiscal periods stay Gregorian.",
+  hijriFilterOutsideTable: "The selected Hijri month is outside the shipped tabular Umm al-Qura range (1340–1500 AH).",
+  hijriFilterMappedCount: "Gregorian fiscal periods overlapping {month}: {count} — the first is selected.",
+  hijriFilterNoOverlap: "No Gregorian fiscal period overlaps {month} in the selected fiscal year.",
+  closingHijriLabel: "Hijri correspondence",
+  closingHijriNote: "Fiscal periods stay Gregorian; the Hijri label is a display and documentation layer only, derived from the tabular Umm al-Qura approximation and may diverge from official moon-sighting announcements near month boundaries.",
   settingsLocalesLink: "Locales & numerals",
   // PHASE-062 (W-223 — T-15; TB-34/OA-02): the sync conflict resolution console.
   syncConflictsTitle: "Sync conflicts",

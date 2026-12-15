@@ -343,3 +343,125 @@ describe("PHASE-053 W-63 — the closing checklist console", () => {
     });
   });
 });
+
+describe("PHASE-063 W-232 — the PP-09 closing labels + closing notes + the Hijri month filter", () => {
+  // 2026-01-01 … 2026-01-31 in the SHIPPED TABULAR TABLE spans Rajab
+  // 1447 (from 2025-12-21) and Sha'ban 1447 (from 2026-01-20).
+  const HIJRI_SPAN_LABEL = "Rajab–Sha'ban 1447 AH";
+
+  function renderConsole(overrides: Record<string, unknown> = {}): void {
+    render(
+      <ToastProvider>
+        <AccountingClosingConsole
+          locale="en"
+          initialYears={[YEAR]}
+          yearsError={null}
+          initialPlan={null}
+          planError={null}
+          canAct
+          initialGroupStatus={null}
+          groupStatusError={null}
+          {...overrides}
+        />
+      </ToastProvider>,
+    );
+  }
+
+  it("the family flag OFF keeps the console's own shape (the fail-closed floor — no filter, no labels, no note)", async () => {
+    bffFetchMock.mockResolvedValueOnce(ok([PERIOD]) as never);
+    renderConsole({ initialPlan: plan([item()]) });
+
+    await waitFor(() => {
+      expect(screen.getByRole("option", { name: "FY2026-01" })).toBeTruthy();
+    });
+    expect(screen.queryByTestId("hijri-month-filter")).toBeNull();
+    expect(screen.queryByTestId("closing-hijri-note")).toBeNull();
+    expect(screen.queryByText(/1447 AH/)).toBeNull();
+  });
+
+  it("the PP-09 Hijri labels: the period options + the plan header gain the Hijri window label; the closing note carries the D-02 boundary + the dual dates", async () => {
+    const completed = plan([item()]);
+    completed.checklist = {
+      ...completed.checklist,
+      status: "COMPLETED",
+      completedAt: "2026-02-05T09:00:00Z",
+    };
+    bffFetchMock.mockResolvedValueOnce(ok([PERIOD]) as never);
+    renderConsole({ hijriFamily: true, calendar: "dual", initialPlan: completed });
+
+    // The period option carries the Hijri window label.
+    await waitFor(() => {
+      expect(
+        screen.getByRole("option", { name: `FY2026-01 — ${HIJRI_SPAN_LABEL}` }),
+      ).toBeTruthy();
+    });
+    // The plan header carries it too, and the closing note block renders
+    // the label + the period's own dates through the shared DualDate
+    // (the 'dual' preference renders both lines) + the D-02 note.
+    const note = await screen.findByTestId("closing-hijri-note");
+    expect(note.textContent).toContain(HIJRI_SPAN_LABEL);
+    expect(note.textContent).toContain("2026-01-01");
+    expect(note.textContent).toContain("2026-01-31");
+    expect(note.textContent).toContain("Fiscal periods stay Gregorian");
+    // The completedAt stamp renders through the shared DualDate too
+    // (2026-02-05 = 17 Sha'ban 1447 in the shipped table — mid-month).
+    expect(note.textContent !== null).toBe(true);
+    const hijriLines = screen.getAllByTestId("hijri-date-line");
+    expect(hijriLines.length).toBeGreaterThanOrEqual(3);
+    expect(screen.getByText(/17 Sha'ban 1447هـ/)).toBeTruthy();
+  });
+
+  it("the Hijri month filter maps a Hijri range ONTO THE EXISTING Gregorian fiscal periods (the overlap law — the first overlapping period is selected; D-02: never a second engine)", async () => {
+    const FEB: FiscalPeriodRow = {
+      ...PERIOD,
+      id: "period-2",
+      name: "FY2026-02",
+      startDate: "2026-02-01",
+      endDate: "2026-02-28",
+    };
+    bffFetchMock
+      .mockResolvedValueOnce(ok([PERIOD, FEB]) as never)
+      .mockResolvedValueOnce(ok(plan([item()])) as never);
+    renderConsole({ hijriFamily: true });
+
+    await waitFor(() => {
+      expect(screen.getByRole("option", { name: /FY2026-02/ })).toBeTruthy();
+    });
+    // Sha'ban 1447 = 2026-01-20 … 2026-02-17 in the shipped table: it
+    // overlaps BOTH January and February — the mapped count names two,
+    // the first (January) is selected and its plan loads.
+    fireEvent.change(screen.getByTestId("hijri-filter-year"), { target: { value: "1447" } });
+    fireEvent.change(screen.getByTestId("hijri-filter-month"), { target: { value: "8" } });
+    fireEvent.click(screen.getByRole("button", { name: "Apply Hijri month" }));
+
+    await waitFor(() => {
+      expect(bffFetchMock).toHaveBeenCalledWith(
+        "accounting/periods/period-1/closing-checklist",
+      );
+    });
+    expect(screen.getByTestId("hijri-filter-note").textContent).toContain(
+      "Gregorian fiscal periods overlapping Sha'ban 1447 AH: 2",
+    );
+  });
+
+  it("a Hijri month with NO overlapping fiscal period renders the honest no-overlap note (never a fabricated selection)", async () => {
+    bffFetchMock.mockResolvedValueOnce(ok([PERIOD]) as never);
+    renderConsole({ hijriFamily: true });
+
+    await waitFor(() => {
+      expect(screen.getByRole("option", { name: /FY2026-01/ })).toBeTruthy();
+    });
+    // Muharram 1447 = 2025-06-27 … 2025-07-26: no 2026 fiscal period
+    // overlaps it — the honest note, and NO plan load happens.
+    fireEvent.change(screen.getByTestId("hijri-filter-year"), { target: { value: "1447" } });
+    fireEvent.change(screen.getByTestId("hijri-filter-month"), { target: { value: "1" } });
+    fireEvent.click(screen.getByRole("button", { name: "Apply Hijri month" }));
+
+    await waitFor(() => {
+      expect(screen.getByTestId("hijri-filter-note").textContent).toContain(
+        "No Gregorian fiscal period overlaps Muharram 1447 AH in the selected fiscal year",
+      );
+    });
+    expect(bffFetchMock).toHaveBeenCalledTimes(1);
+  });
+});

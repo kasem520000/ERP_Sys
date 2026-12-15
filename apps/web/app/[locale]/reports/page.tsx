@@ -19,7 +19,7 @@ import { RetryButton } from "../../../components/retry-button";
 import { getDictionary, isLocale, type Locale } from "../../../i18n/dictionaries";
 import type { CurrentSession, ReportRegistryItem, ReportRunSummary } from "../../../lib/api-types";
 import { localizedApiError } from "../../../lib/messages";
-import { resolveCalendarPreference } from "../../../lib/calendar-preference";
+import { resolveCalendarSurface } from "../../../lib/calendar-preference";
 import { fetchApi, requireSessionToken } from "../../../lib/server-api";
 
 export default async function ReportsPage({
@@ -36,13 +36,14 @@ export default async function ReportsPage({
 
   await requireSessionToken(localeValue);
 
-  const [registry, runs, session, calendar] = await Promise.all([
+  const [registry, runs, session, calendarSurface] = await Promise.all([
     fetchApi<readonly ReportRegistryItem[]>("reporting/reports"),
     fetchApi<readonly ReportRunSummary[]>("reporting/report-runs?limit=20"),
     fetchApi<CurrentSession>("identity/sessions/current"),
-    // PHASE-063 (W-232 — T-02): the flag-gated calendar preference (the
-    // sampled REPORT surface's dual render).
-    resolveCalendarPreference(),
+    // PHASE-063 (W-232 — T-02): the flag-gated calendar preference +
+    // the family flag (the REPORT surface's dual render + the
+    // Hijri-aware period filter).
+    resolveCalendarSurface(),
   ]);
   if (
     (!registry.ok && registry.status === 401) ||
@@ -74,7 +75,8 @@ export default async function ReportsPage({
         initialRuns={runs.ok ? runs.data : []}
         permissions={permissions}
         canExport={permissions.includes("reporting.reports.export")}
-        calendar={calendar}
+        calendar={calendarSurface.calendar}
+        hijriFamily={calendarSurface.hijriFamily}
       />
     );
   }

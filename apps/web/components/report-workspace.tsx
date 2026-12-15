@@ -34,7 +34,13 @@ import {
   type ReportRunSummary,
 } from "../lib/api-types";
 import { bffFetch } from "../lib/client-api";
-import type { CalendarPreference } from "../lib/hijri-calendar";
+import {
+  HIJRI_MONTH_NAMES,
+  UMM_ALQURA_TABLE_FIRST_AH,
+  UMM_ALQURA_TABLE_LAST_AH,
+  type CalendarPreference,
+} from "../lib/hijri-calendar";
+import { hijriMonthAsDateRange } from "../lib/hijri-period";
 import { stampChecklistAct } from "../lib/checklist";
 import { cx } from "../lib/cx";
 import { formatMessage, localizedApiError } from "../lib/messages";
@@ -232,6 +238,7 @@ export function ReportWorkspace({
   canExport,
   reportKeyPrefix,
   calendar,
+  hijriFamily = false,
 }: {
   locale: Locale;
   registry: readonly ReportRegistryItem[];
@@ -250,6 +257,10 @@ export function ReportWorkspace({
    * 'gregorian' keeps an un-wired embed byte-identical to today — the
    * fail-closed floor). */
   calendar?: CalendarPreference;
+  /** PHASE-063 (W-232 — T-02, D-02): the localization.hijri family flag
+   * (gates the Hijri-aware period filter — the family's own floor;
+   * default OFF keeps an un-wired embed byte-identical). */
+  hijriFamily?: boolean;
 }): JSX.Element {
   const d = getDictionary(locale);
   const other = otherLocale(locale);
@@ -260,6 +271,39 @@ export function ReportWorkspace({
   const [dateTo, setDateTo] = useState(bounds.end);
   const [asOf, setAsOf] = useState(bounds.end);
   const [runLocale, setRunLocale] = useState<"ar" | "en">(locale);
+
+  // PHASE-063 (W-232 — T-02, D-02): the Hijri-aware period filter's own
+  // state ("" = unset) — the picked Hijri month is mapped onto the
+  // EXISTING dateFrom/dateTo params (the engine's own Gregorian range —
+  // never a second engine, D-02).
+  const [hijriYear, setHijriYear] = useState("");
+  const [hijriMonth, setHijriMonth] = useState("");
+  const [hijriApplied, setHijriApplied] = useState<string | null>(null);
+
+  /** PHASE-063 (W-232 — T-02, D-02): THE HIJRI-AWARE PERIOD FILTER —
+   * the picked Hijri month's tabular window becomes the EXISTING
+   * dateFrom/dateTo parameter values (the engine's own Gregorian range
+   * — the filter maps a Hijri range onto the existing machinery,
+   * never a second engine; D-02). The picker's own options come from
+   * the shipped table (1340–1500 AH), so the typed refusal is
+   * unreachable — the catch renders the honest note anyway. */
+  function applyHijriMonthFilter(): void {
+    if (hijriYear === "" || hijriMonth === "") return;
+    const ah = Number.parseInt(hijriYear, 10);
+    const month = Number.parseInt(hijriMonth, 10);
+    const monthLabel =
+      locale === "ar"
+        ? `${HIJRI_MONTH_NAMES[month - 1]?.nameAr ?? month} ${ah}هـ`
+        : `${HIJRI_MONTH_NAMES[month - 1]?.nameEn ?? month} ${ah} AH`;
+    try {
+      const range = hijriMonthAsDateRange(ah, month);
+      setDateFrom(range.dateFrom);
+      setDateTo(range.dateTo);
+      setHijriApplied(`${monthLabel}: ${range.dateFrom} … ${range.dateTo}`);
+    } catch {
+      setHijriApplied(d.hijriFilterOutsideTable);
+    }
+  }
 
   const [result, setResult] = useState<ReportResultEnvelope | null>(null);
   const [currentRunId, setCurrentRunId] = useState<string | null>(null);
@@ -789,6 +833,68 @@ export function ReportWorkspace({
                     {d.reportWorkspaceRun}
                   </Button>
                 </div>
+                {hijriFamily ? (
+                  /* PHASE-063 (W-232 — T-02, D-02; CR-33 DF-01): THE
+                   * HIJRI-AWARE PERIOD FILTER — the parameter bar
+                   * accepts a Hijri range (the shipped table's own
+                   * years 1340–1500 AH + the canonical month names) and
+                   * maps it ONTO THE EXISTING dateFrom/dateTo params the
+                   * report engine already consumes (the fiscal
+                   * machinery stays Gregorian — never a second engine;
+                   * D-02). */
+                  <div
+                    className="mt-3 flex flex-col gap-2"
+                    data-testid="hijri-month-filter"
+                  >
+                    <div className="flex flex-wrap items-end gap-2">
+                      <Select
+                        label={d.hijriFilterYearLabel}
+                        value={hijriYear}
+                        onValueChange={(next) => {
+                          setHijriYear(next);
+                          setHijriApplied(null);
+                        }}
+                        options={Array.from(
+                          {
+                            length:
+                              UMM_ALQURA_TABLE_LAST_AH - UMM_ALQURA_TABLE_FIRST_AH + 1,
+                          },
+                          (_, index) => ({
+                            value: String(UMM_ALQURA_TABLE_FIRST_AH + index),
+                            label: `${UMM_ALQURA_TABLE_FIRST_AH + index}هـ`,
+                          }),
+                        )}
+                      />
+                      <Select
+                        label={d.hijriFilterMonthLabel}
+                        value={hijriMonth}
+                        onValueChange={(next) => {
+                          setHijriMonth(next);
+                          setHijriApplied(null);
+                        }}
+                        options={HIJRI_MONTH_NAMES.map((name) => ({
+                          value: String(name.month),
+                          label: locale === "ar" ? name.nameAr : name.nameEn,
+                        }))}
+                      />
+                      <Button
+                        variant="secondary"
+                        onClick={applyHijriMonthFilter}
+                        disabled={hijriYear === "" || hijriMonth === ""}
+                        className="self-start"
+                      >
+                        {d.hijriFilterApply}
+                      </Button>
+                    </div>
+                    <p
+                      role={hijriApplied !== null ? "status" : undefined}
+                      className="text-xs text-gray-500"
+                      data-testid="hijri-filter-note"
+                    >
+                      {hijriApplied ?? d.hijriFilterNote}
+                    </p>
+                  </div>
+                ) : null}
                 {busy === "run" && pollStage !== null && (
                   <p aria-live="polite" className="mt-3 text-sm text-gray-600">
                     {runStatusLabel(d, pollStage.status)}
