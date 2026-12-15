@@ -11637,6 +11637,122 @@ export interface Dictionary {
   seasonPacksManualIdHint: string;
   /** PHASE-063 (W-237 — T-07): the season-comparison report's family entry. */
   seasonPacksCompareAction: string;
+  /** PHASE-063 (W-239 — T-09, DF-10): the murabaha/tawarruq family's
+   * own surfaces (the instruments/contracts board with the
+   * create/author forms + the SoD-gated acts, the contract card with
+   * the installment schedule grid + the documented-structures
+   * readout, and the Sharia-board disclaimer on every surface). */
+  islamicFinanceTitle: string;
+  islamicFinanceSubtitle: string;
+  islamicFinanceHint: string;
+  islamicFinanceFlagOffTitle: string;
+  islamicFinanceFlagOffNote: string;
+  islamicFinanceTabProducts: string;
+  islamicFinanceTabContracts: string;
+  islamicFinanceProductsTitle: string;
+  islamicFinanceProductsEmpty: string;
+  islamicFinanceContractsTitle: string;
+  islamicFinanceContractsHint: string;
+  islamicFinanceContractsEmpty: string;
+  islamicFinanceFilterAll: string;
+  islamicFinanceRefresh: string;
+  islamicFinanceStructureFilterLabel: string;
+  islamicFinanceStatusFilterLabel: string;
+  islamicFinancePickerNone: string;
+  islamicFinanceManualIdHint: string;
+  islamicFinanceActionFailed: string;
+  islamicFinanceColCode: string;
+  islamicFinanceColName: string;
+  islamicFinanceColStructure: string;
+  islamicFinanceColAccounts: string;
+  islamicFinanceColStatus: string;
+  islamicFinanceColContractNo: string;
+  islamicFinanceColCustomer: string;
+  islamicFinanceColProduct: string;
+  islamicFinanceColCost: string;
+  islamicFinanceColMarkup: string;
+  islamicFinanceColCount: string;
+  islamicFinanceColStart: string;
+  islamicFinanceColSeq: string;
+  islamicFinanceColDueDate: string;
+  islamicFinanceColTotal: string;
+  islamicFinanceColPaidOn: string;
+  islamicFinanceStructureMurabaha: string;
+  islamicFinanceStructureTawarruq: string;
+  islamicFinanceProductStatusActive: string;
+  islamicFinanceProductStatusRetired: string;
+  islamicFinanceContractStatusDraft: string;
+  islamicFinanceContractStatusActive: string;
+  islamicFinanceContractStatusCompleted: string;
+  islamicFinanceContractStatusCancelled: string;
+  islamicFinanceInstallmentStatusScheduled: string;
+  islamicFinanceInstallmentStatusDue: string;
+  islamicFinanceInstallmentStatusPaid: string;
+  islamicFinanceInstallmentStatusWaived: string;
+  islamicFinanceInstallmentStatusCancelled: string;
+  islamicFinanceProductCreateTitle: string;
+  islamicFinanceProductCodeLabel: string;
+  islamicFinanceProductNameLabel: string;
+  islamicFinanceProductNameArLabel: string;
+  islamicFinanceStructureLabel: string;
+  islamicFinanceCostAccountLabel: string;
+  islamicFinanceReceivableAccountLabel: string;
+  islamicFinanceProfitAccountLabel: string;
+  islamicFinanceNoteLabel: string;
+  islamicFinanceNoteArLabel: string;
+  islamicFinanceAccountsDistinctHint: string;
+  islamicFinanceAccountsNotDistinct: string;
+  islamicFinanceProductCreateAction: string;
+  islamicFinanceProductCreatedNotice: string;
+  islamicFinanceRetireAction: string;
+  islamicFinanceRetireConfirm: string;
+  islamicFinanceContractCreateTitle: string;
+  islamicFinanceContractFormHint: string;
+  islamicFinanceContractNoLabel: string;
+  islamicFinanceCustomerLabel: string;
+  islamicFinanceProductLabel: string;
+  islamicFinanceCostAmountLabel: string;
+  islamicFinanceMarkupAmountLabel: string;
+  islamicFinanceInstallmentCountLabel: string;
+  islamicFinanceStartDateLabel: string;
+  islamicFinanceScheduleDerivedNote: string;
+  islamicFinanceSodAuthorNote: string;
+  islamicFinanceContractCreateAction: string;
+  islamicFinanceContractCreatedNotice: string;
+  islamicFinancePostAction: string;
+  islamicFinancePostConfirm: string;
+  islamicFinanceCancelAction: string;
+  islamicFinanceCancelConfirm: string;
+  islamicFinanceSodNote: string;
+  islamicFinanceScheduleTitle: string;
+  islamicFinanceScheduleHint: string;
+  islamicFinanceScheduleEmpty: string;
+  islamicFinanceSettleAction: string;
+  islamicFinanceSettleConfirm: string;
+  islamicFinanceSettledNotice: string;
+  islamicFinanceScheduleTotalRow: string;
+  islamicFinanceScheduleIdentityNote: string;
+  islamicFinanceCardBackLink: string;
+  islamicFinanceCardOverviewTab: string;
+  islamicFinanceCardScheduleTab: string;
+  islamicFinanceCardStructuresTab: string;
+  islamicFinanceCreatedByLabel: string;
+  islamicFinancePostedByLabel: string;
+  islamicFinanceNotPostedYet: string;
+  islamicFinanceScheduleTotalKpi: string;
+  islamicFinanceStructuresTitle: string;
+  islamicFinanceStructuresHint: string;
+  islamicFinanceRecognitionTitle: string;
+  islamicFinanceRecognitionOnceNote: string;
+  islamicFinanceRecognitionDr: string;
+  islamicFinanceRecognitionCrCost: string;
+  islamicFinanceRecognitionCrProfit: string;
+  islamicFinanceScheduleLawTitle: string;
+  islamicFinanceScheduleLawNote: string;
+  islamicFinanceNoInterestNote: string;
+  islamicFinanceStructuresUnavailable: string;
+  islamicFinanceDisclaimerTitle: string;
+  islamicFinanceDisclaimer: string;
 }
 
 const ar: Dictionary = {
@@ -23151,6 +23267,120 @@ const ar: Dictionary = {
   seasonPacksManualIdLabel: "المعرّف (يدوياً)",
   seasonPacksManualIdHint: "تعذّرت قراءة سجل الاختيار — أدخل المعرّف الخام",
   seasonPacksCompareAction: "مقارنة المواسم",
+  // PHASE-063 (W-239 — T-09, DF-10): the murabaha/tawarruq family's
+  // own surfaces — the board + the contract card + the Sharia-board
+  // disclaimer (the honest-scope product statement, never a fatwa).
+  islamicFinanceTitle: "التمويل الإسلامي",
+  islamicFinanceSubtitle: "قوالب المرابحة/التورق وعقودها وجداول أقساطها",
+  islamicFinanceHint: "هيكل بلا فوائد بطبيعة تصميمه: تكلفة البضاعة وهامش ربح ثابت يُعترف به مرة واحدة عند الترحيل — القاعدة الذهبية G-79",
+  islamicFinanceFlagOffTitle: "ميزة التمويل الإسلامي غير مفعّلة",
+  islamicFinanceFlagOffNote: "هذه العائلة تتطلب ميزة localization.islamic_finance — راسل مدير النظام لتفعيلها ضمن خطة الأعمال أو المؤسسات",
+  islamicFinanceTabProducts: "القوالب",
+  islamicFinanceTabContracts: "العقود",
+  islamicFinanceProductsTitle: "قوالب الأدوات",
+  islamicFinanceProductsEmpty: "لا توجد قوالب بعد",
+  islamicFinanceContractsTitle: "سجل العقود",
+  islamicFinanceContractsHint: "عقود التمويل: مسودة ← سارية عبر فعل الترحيل فقط ← مكتملة عند سداد آخر قسط",
+  islamicFinanceContractsEmpty: "لا توجد عقود بعد",
+  islamicFinanceFilterAll: "الكل",
+  islamicFinanceRefresh: "تحديث",
+  islamicFinanceStructureFilterLabel: "الهيكل",
+  islamicFinanceStatusFilterLabel: "الحالة",
+  islamicFinancePickerNone: "اختر…",
+  islamicFinanceManualIdHint: "أدخل المعرّف (UUID) يدوياً",
+  islamicFinanceActionFailed: "تعذّرت العملية",
+  islamicFinanceColCode: "الرمز",
+  islamicFinanceColName: "الاسم",
+  islamicFinanceColStructure: "الهيكل",
+  islamicFinanceColAccounts: "الحسابات المعينة",
+  islamicFinanceColStatus: "الحالة",
+  islamicFinanceColContractNo: "رقم العقد",
+  islamicFinanceColCustomer: "العميل",
+  islamicFinanceColProduct: "القالب",
+  islamicFinanceColCost: "التكلفة",
+  islamicFinanceColMarkup: "هامش الربح",
+  islamicFinanceColCount: "عدد الأقساط",
+  islamicFinanceColStart: "تاريخ البدء",
+  islamicFinanceColSeq: "القسط",
+  islamicFinanceColDueDate: "تاريخ الاستحقاق",
+  islamicFinanceColTotal: "إجمالي القسط",
+  islamicFinanceColPaidOn: "تاريخ السداد",
+  islamicFinanceStructureMurabaha: "مرابحة",
+  islamicFinanceStructureTawarruq: "تورق",
+  islamicFinanceProductStatusActive: "نشط",
+  islamicFinanceProductStatusRetired: "متوقف",
+  islamicFinanceContractStatusDraft: "مسودة",
+  islamicFinanceContractStatusActive: "سارية",
+  islamicFinanceContractStatusCompleted: "مكتملة",
+  islamicFinanceContractStatusCancelled: "ملغاة",
+  islamicFinanceInstallmentStatusScheduled: "مجدولة",
+  islamicFinanceInstallmentStatusDue: "مستحقة",
+  islamicFinanceInstallmentStatusPaid: "مدفوعة",
+  islamicFinanceInstallmentStatusWaived: "معفاة",
+  islamicFinanceInstallmentStatusCancelled: "ملغاة",
+  islamicFinanceProductCreateTitle: "قالب أداة جديد",
+  islamicFinanceProductCodeLabel: "رمز القالب",
+  islamicFinanceProductNameLabel: "الاسم",
+  islamicFinanceProductNameArLabel: "الاسم بالعربية",
+  islamicFinanceStructureLabel: "الهيكل",
+  islamicFinanceCostAccountLabel: "حساب التكلفة",
+  islamicFinanceReceivableAccountLabel: "حساب الذمة (التكلفة + الهامش)",
+  islamicFinanceProfitAccountLabel: "حساب ربح التمويل الإسلامي",
+  islamicFinanceNoteLabel: "ملاحظة",
+  islamicFinanceNoteArLabel: "ملاحظة بالعربية",
+  islamicFinanceAccountsDistinctHint: "الحسابات الثلاثة المعينة متمايزة أزواجاً بحكم التصميم (G-79): حساب التكلفة ≠ حساب الذمة ≠ حساب ربح التمويل — والتحقق النهائي عند الخادم",
+  islamicFinanceAccountsNotDistinct: "الحسابات الثلاثة المعينة يجب أن تكون متمايزة أزواجاً — أعِد الاختيار",
+  islamicFinanceProductCreateAction: "إنشاء القالب",
+  islamicFinanceProductCreatedNotice: "تم إنشاء القالب",
+  islamicFinanceRetireAction: "إيقاف القالب",
+  islamicFinanceRetireConfirm: "إيقاف قالب الأداة نهائياً؟ لا يُنشأ على قالب متوقف أي عقد جديد (وسجله يبقى)",
+  islamicFinanceContractCreateTitle: "عقد تمويل جديد",
+  islamicFinanceContractFormHint: "الإنشاء يوثّق عقداً بصيغة مسودة مع جدول أقساطه المشتق — والترحيل فعلٌ منفصل بمفتاح الترحيل (فصل المهام)",
+  islamicFinanceContractNoLabel: "رقم العقد",
+  islamicFinanceCustomerLabel: "العميل",
+  islamicFinanceProductLabel: "القالب",
+  islamicFinanceCostAmountLabel: "مبلغ التكلفة",
+  islamicFinanceMarkupAmountLabel: "هامش الربح الثابت",
+  islamicFinanceInstallmentCountLabel: "عدد الأقساط",
+  islamicFinanceStartDateLabel: "تاريخ البدء",
+  islamicFinanceScheduleDerivedNote: "يُشتق جدول الأقساط عند الإنشاء من (التكلفة، الهامش، العدد، تاريخ البدء): استحقاقات شهرية بتواريخ ذكرى شهرية، القسمة دقيقة عشرياً على 4 منازل والباقي على القسط الأخير، وهوية المرابحة لكل قسط: الإجمالي = التكلفة + الهامش — الاشتقاق مصدره الخادم وحده ولا يُعاد حسابه في المتصفح",
+  islamicFinanceSodAuthorNote: "فصل المهام: منشئ العقد لا يستطيع ترحيله — يرحّله مستخدم آخر يحمل مفتاح الترحيل localization.islamic-finance.post",
+  islamicFinanceContractCreateAction: "إنشاء العقد (مسودة)",
+  islamicFinanceContractCreatedNotice: "تم إنشاء العقد بصيغة مسودة مع جدول أقساطه المشتق",
+  islamicFinancePostAction: "ترحيل العقد",
+  islamicFinancePostConfirm: "سيُرحَّل قيد الاعتراف الوحيد عبر محرك الترحيل القائم: مدين حساب الذمة (التكلفة + الهامش) · دائن حساب التكلفة · دائن حساب ربح التمويل — الهامش الثابت يُعترف به مرة واحدة ولا يُعاد تقييمه بمرور الزمن. هل تريد المتابعة؟",
+  islamicFinanceCancelAction: "إلغاء المسودة",
+  islamicFinanceCancelConfirm: "إلغاء مسودة العقد نهائياً؟ يُلغى جدول أقساطها معها — والعقد السارية لا تُلغى من هنا (قيدُها يُعكس عبر محرك الترحيل)",
+  islamicFinanceSodNote: "منشئ العقد لا يرحّل ما أنشأه (فصل المهام) — يرحّله مستخدم آخر",
+  islamicFinanceScheduleTitle: "جدول الأقساط",
+  islamicFinanceScheduleHint: "الجدول المشتق كما أنشأه الخادم — كل قسط يحمل حصة التكلفة وحصة الهامش والإجمالي",
+  islamicFinanceScheduleEmpty: "لا أقساط",
+  islamicFinanceSettleAction: "سداد القسط",
+  islamicFinanceSettleConfirm: "تسجيل سداد هذا القسط؟ السداد لا يرحّل أي قيد — الهامش اعتُرف به مرة واحدة عند الترحيل؛ وسداد آخر قسط يُكمل العقد",
+  islamicFinanceSettledNotice: "تم تسجيل السداد",
+  islamicFinanceScheduleTotalRow: "المجموع",
+  islamicFinanceScheduleIdentityNote: "Σ الأقساط = التكلفة + الهامش بالضبط (الباقي على القسط الأخير)",
+  islamicFinanceCardBackLink: "العودة إلى التمويل الإسلامي",
+  islamicFinanceCardOverviewTab: "نظرة عامة",
+  islamicFinanceCardScheduleTab: "جدول الأقساط",
+  islamicFinanceCardStructuresTab: "الهياكل الموثقة",
+  islamicFinanceCreatedByLabel: "أنشأه",
+  islamicFinancePostedByLabel: "رحّله",
+  islamicFinanceNotPostedYet: "لم يُرحَّل بعد",
+  islamicFinanceScheduleTotalKpi: "مجموع الأقساط",
+  islamicFinanceStructuresTitle: "الحسابات المعينة الموثقة",
+  islamicFinanceStructuresHint: "هيكل G-79: الحسابات الثلاثة المعينة لهذا القالب — متمايزة أزواجاً بحكم التصميم، وكل قيد يمر عبرها فقط",
+  islamicFinanceRecognitionTitle: "قيد الاعتراف (يُرحَّل مرة واحدة)",
+  islamicFinanceRecognitionOnceNote: "الهامش الثابت يُعترف به مرة واحدة عند الترحيل ولا يُعاد تقييمه بمرور الزمن — سداد الأقساط لا يرحّل أي قيد",
+  islamicFinanceRecognitionDr: "مدين: حساب الذمة (التكلفة + الهامش)",
+  islamicFinanceRecognitionCrCost: "دائن: حساب التكلفة",
+  islamicFinanceRecognitionCrProfit: "دائن: حساب ربح التمويل الإسلامي",
+  islamicFinanceScheduleLawTitle: "قانون الجدولة",
+  islamicFinanceScheduleLawNote: "استحقاقات شهرية من تاريخ البدء (بتثبيت نهاية الشهر) · القسمة دقيقة عشرياً على 4 منازل والباقي على القسط الأخير · هوية المرابحة لكل قسط: الإجمالي = التكلفة + الهامش",
+  islamicFinanceNoInterestNote: "لا فوائد بأي هيكل: كل قيد على الحسابات الثلاثة المعينة فقط، ولا يوجد أي مفتاح غرض يحمل فائدة في عائلة التمويل هذه",
+  islamicFinanceStructuresUnavailable: "تعذّرت قراءة قالب الأداة — الهياكل الموثقة غير متاحة الآن",
+  islamicFinanceDisclaimerTitle: "إخلاء مسؤولية — بيان نطاق المنتج",
+  islamicFinanceDisclaimer: "تقدّم هذه المنصة هياكل محاسبية لتمويل المرابحة والتورق (تكلفة وهامش ربح ثابت بلا فوائد بطبيعة التصميم) — وهي ليست فتوى ولا رأياً شرعياً ولا شهادة توافق. يُرجى الرجوع إلى هيئة شرعية مؤهلة قبل اعتماد أي هيكل.",
 };
 
 const en: Dictionary = {
@@ -34684,6 +34914,120 @@ const en: Dictionary = {
   seasonPacksManualIdLabel: "Id (manual)",
   seasonPacksManualIdHint: "The picker's register read was unavailable — enter the raw id",
   seasonPacksCompareAction: "Season comparison",
+  // PHASE-063 (W-239 — T-09, DF-10): the murabaha/tawarruq family's
+  // own surfaces — the board + the contract card + the Sharia-board
+  // disclaimer (the honest-scope product statement, never a fatwa).
+  islamicFinanceTitle: "Islamic finance",
+  islamicFinanceSubtitle: "Murabaha/tawarruq instruments, contracts, and installment schedules",
+  islamicFinanceHint: "Zero interest by construction: cost of goods plus a fixed markup recognized once at posting — golden rule G-79",
+  islamicFinanceFlagOffTitle: "The Islamic finance feature is not enabled",
+  islamicFinanceFlagOffNote: "This family requires the localization.islamic_finance feature — ask your administrator to enable it on the Business or Enterprise plans",
+  islamicFinanceTabProducts: "Instruments",
+  islamicFinanceTabContracts: "Contracts",
+  islamicFinanceProductsTitle: "Instrument templates",
+  islamicFinanceProductsEmpty: "No instrument templates yet",
+  islamicFinanceContractsTitle: "Contracts register",
+  islamicFinanceContractsHint: "Financing contracts: draft → active only through the posting act → completed when the last installment settles",
+  islamicFinanceContractsEmpty: "No contracts yet",
+  islamicFinanceFilterAll: "All",
+  islamicFinanceRefresh: "Refresh",
+  islamicFinanceStructureFilterLabel: "Structure",
+  islamicFinanceStatusFilterLabel: "Status",
+  islamicFinancePickerNone: "Pick…",
+  islamicFinanceManualIdHint: "Type the id (UUID) manually",
+  islamicFinanceActionFailed: "The action failed",
+  islamicFinanceColCode: "Code",
+  islamicFinanceColName: "Name",
+  islamicFinanceColStructure: "Structure",
+  islamicFinanceColAccounts: "Designated accounts",
+  islamicFinanceColStatus: "Status",
+  islamicFinanceColContractNo: "Contract no.",
+  islamicFinanceColCustomer: "Customer",
+  islamicFinanceColProduct: "Instrument",
+  islamicFinanceColCost: "Cost",
+  islamicFinanceColMarkup: "Markup",
+  islamicFinanceColCount: "Installments",
+  islamicFinanceColStart: "Start date",
+  islamicFinanceColSeq: "Installment",
+  islamicFinanceColDueDate: "Due date",
+  islamicFinanceColTotal: "Total",
+  islamicFinanceColPaidOn: "Paid on",
+  islamicFinanceStructureMurabaha: "Murabaha",
+  islamicFinanceStructureTawarruq: "Tawarruq",
+  islamicFinanceProductStatusActive: "Active",
+  islamicFinanceProductStatusRetired: "Retired",
+  islamicFinanceContractStatusDraft: "Draft",
+  islamicFinanceContractStatusActive: "Active",
+  islamicFinanceContractStatusCompleted: "Completed",
+  islamicFinanceContractStatusCancelled: "Cancelled",
+  islamicFinanceInstallmentStatusScheduled: "Scheduled",
+  islamicFinanceInstallmentStatusDue: "Due",
+  islamicFinanceInstallmentStatusPaid: "Paid",
+  islamicFinanceInstallmentStatusWaived: "Waived",
+  islamicFinanceInstallmentStatusCancelled: "Cancelled",
+  islamicFinanceProductCreateTitle: "New instrument template",
+  islamicFinanceProductCodeLabel: "Template code",
+  islamicFinanceProductNameLabel: "Name",
+  islamicFinanceProductNameArLabel: "Name (Arabic)",
+  islamicFinanceStructureLabel: "Structure",
+  islamicFinanceCostAccountLabel: "Cost account",
+  islamicFinanceReceivableAccountLabel: "Markup-receivable account (cost + markup)",
+  islamicFinanceProfitAccountLabel: "Islamic-finance-profit account",
+  islamicFinanceNoteLabel: "Note",
+  islamicFinanceNoteArLabel: "Note (Arabic)",
+  islamicFinanceAccountsDistinctHint: "The three designated accounts are pairwise distinct by construction (G-79): cost ≠ markup receivable ≠ Islamic-finance-profit — the server enforces the final floor",
+  islamicFinanceAccountsNotDistinct: "The three designated accounts must be pairwise distinct — choose again",
+  islamicFinanceProductCreateAction: "Create template",
+  islamicFinanceProductCreatedNotice: "Instrument template created",
+  islamicFinanceRetireAction: "Retire template",
+  islamicFinanceRetireConfirm: "Retire this instrument template for good? A retired template never authors new contracts (its history stays)",
+  islamicFinanceContractCreateTitle: "New financing contract",
+  islamicFinanceContractFormHint: "Authoring creates a DRAFT contract with its derived installment schedule — posting is a separate act on the poster key (separation of duties)",
+  islamicFinanceContractNoLabel: "Contract no.",
+  islamicFinanceCustomerLabel: "Customer",
+  islamicFinanceProductLabel: "Instrument",
+  islamicFinanceCostAmountLabel: "Cost amount",
+  islamicFinanceMarkupAmountLabel: "Fixed markup amount",
+  islamicFinanceInstallmentCountLabel: "Installment count",
+  islamicFinanceStartDateLabel: "Commencement date",
+  islamicFinanceScheduleDerivedNote: "The installment schedule is DERIVED at authoring from (cost, markup, count, start): monthly anniversary due dates, the split exact at 4 decimals with the remainder on the last installment, the murabaha identity per installment (total = cost + markup) — the derivation is the server's alone, never re-computed in the browser",
+  islamicFinanceSodAuthorNote: "Separation of duties: the contract's creator cannot post it — a different user carrying the localization.islamic-finance.post key posts",
+  islamicFinanceContractCreateAction: "Author contract (draft)",
+  islamicFinanceContractCreatedNotice: "Draft contract authored with its derived installment schedule",
+  islamicFinancePostAction: "Post contract",
+  islamicFinancePostConfirm: "This posts the ONE recognition journal through the standing engine: debit the markup-receivable (cost + markup) · credit the cost account · credit the Islamic-finance-profit — the fixed markup is recognized ONCE and never re-valued with time. Continue?",
+  islamicFinanceCancelAction: "Cancel draft",
+  islamicFinanceCancelConfirm: "Abort this draft contract for good? Its derived schedule is cancelled with it — an ACTIVE contract is never cancelled here (its journal reverses through the standing engine)",
+  islamicFinanceSodNote: "The contract's creator never posts what they authored (separation of duties) — a different poster posts it",
+  islamicFinanceScheduleTitle: "Installment schedule",
+  islamicFinanceScheduleHint: "The derived schedule as the server authored it — each installment carries its cost share, markup share, and total",
+  islamicFinanceScheduleEmpty: "No installments",
+  islamicFinanceSettleAction: "Settle",
+  islamicFinanceSettleConfirm: "Record this installment's settlement? Settlement posts NO journal — the markup was recognized once at posting; the last settle completes the contract",
+  islamicFinanceSettledNotice: "Settlement recorded",
+  islamicFinanceScheduleTotalRow: "Sum",
+  islamicFinanceScheduleIdentityNote: "Σ installments = cost + markup exactly (the remainder on the last installment)",
+  islamicFinanceCardBackLink: "Back to Islamic finance",
+  islamicFinanceCardOverviewTab: "Overview",
+  islamicFinanceCardScheduleTab: "Installment schedule",
+  islamicFinanceCardStructuresTab: "Documented structures",
+  islamicFinanceCreatedByLabel: "Created by",
+  islamicFinancePostedByLabel: "Posted by",
+  islamicFinanceNotPostedYet: "Not posted yet",
+  islamicFinanceScheduleTotalKpi: "Schedule total",
+  islamicFinanceStructuresTitle: "The documented designated accounts",
+  islamicFinanceStructuresHint: "G-79's shape: the template's THREE designated accounts — pairwise distinct by construction, and every posting rides them only",
+  islamicFinanceRecognitionTitle: "The recognition journal (posted once)",
+  islamicFinanceRecognitionOnceNote: "The fixed markup is recognized ONCE at posting and never re-valued with time — settling installments posts NO journal",
+  islamicFinanceRecognitionDr: "Debit: markup receivable (cost + markup)",
+  islamicFinanceRecognitionCrCost: "Credit: cost account",
+  islamicFinanceRecognitionCrProfit: "Credit: Islamic-finance-profit",
+  islamicFinanceScheduleLawTitle: "The schedule law",
+  islamicFinanceScheduleLawNote: "Monthly due dates from the commencement (clamped at month ends) · the split exact at 4 decimals with the remainder on the last installment · the murabaha identity per installment: total = cost + markup",
+  islamicFinanceNoInterestNote: "Zero interest by construction: every posting rides the product's three designated accounts only — no interest-bearing purpose key exists in this family",
+  islamicFinanceStructuresUnavailable: "The instrument template read failed — the documented structures are unavailable right now",
+  islamicFinanceDisclaimerTitle: "Disclaimer — product scope statement",
+  islamicFinanceDisclaimer: "This platform provides accounting structures for murabaha and tawarruq financing (cost plus a fixed markup, zero interest by construction) — it is not a fatwa, a Sharia ruling, or a compliance certification. Consult a qualified Sharia board before adopting any structure.",
 };
 
 export const dictionaries: Record<Locale, Dictionary> = { ar, en };

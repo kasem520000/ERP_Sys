@@ -36,6 +36,10 @@ describe("PHASE-063 W-236 — the season packs navigation row (the localization 
   });
 
   it("the registry count: NAV_ITEMS 195 → 196 (the plan's NAV budget's first of the +3)", () => {
-    expect(NAV_ITEMS).toHaveLength(196);
+    // PHASE-063 (W-239 — T-09, dated 2026-12-15): the pin re-anchored
+    // in the SAME increment — the islamic finance board row (196 →
+    // 197: localization.islamic-finance, the accounting group — the
+    // pin-site law).
+    expect(NAV_ITEMS).toHaveLength(197);
   });
 });

@@ -1364,6 +1364,31 @@ export const NAV_ITEMS: readonly NavItem[] = [
     archetype: "list-search",
     order: 81,
   },
+  // PHASE-063 (W-239 — T-09, D-15): the islamic finance board — the
+  // murabaha/tawarruq family's own surface (the plan's NAV budget's
+  // second of the +3: التمويل الإسلامي / Islamic finance, group 8
+  // المحاسبة — the budgets/seasons adjacency). FeatureKey the exact
+  // W-230 closed-catalog family flag `localization.islamic_finance`
+  // (the 0231 underscore spelling; BUSINESS+ENTERPRISE, the F1 law);
+  // permission the family's AUTHORING key
+  // `localization.islamic-finance.manage` (the register read's own
+  // floor — the TWO financial acts ride the SoD poster key at the
+  // api's RequirePermissions, never a nav row). The contract card
+  // surfaces ride the same /accounting/islamic-finance route tree
+  // (the one-item-many-screens shape; the registry row's own route is
+  // the board).
+  {
+    id: "localization.islamic-finance",
+    parentGroup: "accounting",
+    label: { ar: "التمويل الإسلامي", en: "Islamic finance" },
+    icon: "landmark",
+    route: "/accounting/islamic-finance",
+    featureKey: "localization.islamic_finance",
+    permission: "localization.islamic-finance.manage",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 82,
+  },
   // PHASE-048 (W-12 — T-14): the projects WBS board — the tree with the
   // dependencies and the BR-095 leaf-recomputed %-complete rollup, the
   // Gantt-ish timeline, and the EVM tab (the engine's own figures

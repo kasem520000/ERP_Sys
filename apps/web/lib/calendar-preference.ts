@@ -62,6 +62,27 @@ export const TAFQEET_FEATURE_FLAG = "localization.tafqeet";
  *   enforcement). */
 export const SEASONS_FEATURE_FLAG = "localization.seasons";
 
+/** PHASE-063 (W-239 — T-09, D-06): THE ISLAMIC FINANCE FLAG — the
+ * closed catalog's own family key `localization.islamic_finance`
+ * (W-230's registration with the 0231 underscore spelling, CONSUMED
+ * at the murabaha/tawarruq surfaces — never re-registered). The
+ * family's boards read it through their OWN entitlements read,
+ * fail-closed OFF (the resolveSeasonsSurface precedent):
+ *
+ * - a FAILED entitlements read → false (the honest not-enabled
+ *   state, never an error page — the api's own RequireFeature
+ *   gates stay the enforcement floor either way);
+ * - the flag ABSENT → false (the W-230 closed catalog's tenant
+ *   off-switch — an unflagged tenant gets NO islamic-finance
+ *   surfaces);
+ * - granted → true (the board + the contract card render).
+ *
+ * The pages' own permission reads (the session payload's
+ * localization.islamic-finance.manage / .post keys) govern the WRITE
+ * affordances independently — the flag gates the FAMILY, the two keys
+ * gate the ACTS (the SoD author/post split at the affordance floor). */
+export const ISLAMIC_FINANCE_FEATURE_FLAG = "localization.islamic_finance";
+
 /** The flag-gated calendar preference for the calling user — the value
  * the sampled dual-calendar surfaces pass to their renderers. */
 export async function resolveCalendarPreference(): Promise<CalendarPreference> {
@@ -189,3 +210,28 @@ export async function resolveSeasonsSurface(): Promise<boolean> {
 /** The re-export the page-level callers may use (the DEFAULT city —
  * the honest fallback the failed profile read resolves to). */
 export { PRAYER_DEFAULT_CITY };
+
+/** PHASE-063 (W-239 — T-09, D-06): THE ISLAMIC FINANCE SURFACE
+ * RESOLUTION — the localization.islamic_finance family-flag entitlement
+ * read for the murabaha/tawarruq board + contract card pages (the
+ * resolveSeasonsSurface precedent's own fail-closed OFF shape):
+ *
+ * - a FAILED entitlements read → false (the honest not-enabled state,
+ *   never an error page — the api's own RequireFeature gates stay the
+ *   enforcement floor either way);
+ * - the flag ABSENT → false (the W-230 closed catalog's tenant
+ *   off-switch — an unflagged tenant gets NO islamic-finance surfaces);
+ * - granted → true (the board + the card render).
+ *
+ * The pages' own permission reads govern the acts independently: the
+ * AUTHORING affordances ride localization.islamic-finance.manage, the
+ * TWO financial acts (the contract post + the installment settle) ride
+ * the SoD poster key localization.islamic-finance.post — the flag
+ * gates the FAMILY, the two keys gate the ACTS. */
+export async function resolveIslamicFinanceSurface(): Promise<boolean> {
+  const entitlements = await fetchApi<DerivedEntitlements>("tenancy/entitlements");
+  if (!entitlements.ok) {
+    return false;
+  }
+  return entitlements.data.featureKeys.includes(ISLAMIC_FINANCE_FEATURE_FLAG);
+}

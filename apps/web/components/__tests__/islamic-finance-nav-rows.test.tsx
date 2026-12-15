@@ -1,0 +1,45 @@
+import { describe, expect, it } from "vitest";
+
+/**
+ * PHASE-063 (W-239 — T-09, D-15) — the islamic finance row's registry
+ * tests (the NAV_ITEMS contract is BINDING data: the sidebar, the
+ * command menu and the mobile tabs all consume it — these pins keep
+ * the localization family's second row exactly as the wave declared
+ * it):
+ *
+ * - THE DECLARED ROW: localization.islamic-finance — the exact W-230
+ *   closed-catalog family flag `localization.islamic_finance` (the
+ *   0231 underscore spelling) + the family's AUTHORING key
+ *   `localization.islamic-finance.manage` (the register read's own
+ *   floor; the TWO financial acts ride the SoD poster key at the api's
+ *   RequirePermissions — never a nav row), group 8 accounting (the
+ *   budgets/seasons adjacency).
+ * - BOTH LABEL SIDES present (real Arabic on the ar side — Arabic-first).
+ * - THE COUNT: NAV_ITEMS 196 → 197 (the plan's NAV budget's second of
+ *   the +3 — التمويل الإسلامي / Islamic finance).
+ */
+import { NAV_ITEMS } from "@erp/contracts";
+
+describe("PHASE-063 W-239 — the islamic finance navigation row (the localization family's second)", () => {
+  it("the declared row carries its exact id, route, feature key and the family's authoring key", () => {
+    const row = NAV_ITEMS.find((item) => item.id === "localization.islamic-finance");
+    expect(row, "the localization.islamic-finance registry row exists").toBeDefined();
+    expect(row).toMatchObject({
+      id: "localization.islamic-finance",
+      parentGroup: "accounting",
+      route: "/accounting/islamic-finance",
+      featureKey: "localization.islamic_finance",
+      permission: "localization.islamic-finance.manage",
+      branchScoped: false,
+      archetype: "list-search",
+    });
+    // BOTH LABEL SIDES (Arabic-first — the nav payload carries both so
+    // a locale switch never refetches).
+    expect(row!.label.ar).toBe("التمويل الإسلامي");
+    expect(row!.label.en).toBe("Islamic finance");
+  });
+
+  it("the registry count: NAV_ITEMS 196 → 197 (the plan's NAV budget's second of the +3)", () => {
+    expect(NAV_ITEMS).toHaveLength(197);
+  });
+});

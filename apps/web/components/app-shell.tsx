@@ -325,6 +325,12 @@ const FALLBACK_CRUMBS: Record<string, { group?: keyof Dictionary; label: keyof D
   // `localization.seasons` drives the sidebar; this fallback covers
   // nav-fetch failure, the support-sessions rule — crumbs only).
   "accounting/season-packs": { group: "navAccounting", label: "seasonPacksTitle" },
+  // -- PHASE-063 (W-239 — T-09, D-15): the islamic finance board (the
+  // murabaha/tawarruq family's own surface — the registry row
+  // `localization.islamic-finance` drives the sidebar; this fallback
+  // covers nav-fetch failure, the support-sessions rule — crumbs
+  // only).
+  "accounting/islamic-finance": { group: "navAccounting", label: "islamicFinanceTitle" },
   // -- PHASE-029 (T11): the payroll module surfaces (the hr group 10). The
   // registry rows `hr.*` (contracts NAV_ITEMS) drive the sidebar; these
   // fallbacks cover nav-fetch failure for the module's sub-surfaces (the
@@ -557,6 +563,13 @@ function fallbackCrumbsFor(
   // via the exact map above).
   if (pagePath.startsWith("accounting/season-packs/")) {
     return { groupLabel: d.navAccounting, label: d.seasonPacksTitle };
+  }
+  // PHASE-063 (W-239 — T-09, D-15) — islamic finance contract card
+  // routes (accounting/islamic-finance/contracts/:id): the module
+  // label is the honest leaf crumb (the season-packs/:id rule; the
+  // board's own static route resolves via the exact map above).
+  if (pagePath.startsWith("accounting/islamic-finance/")) {
+    return { groupLabel: d.navAccounting, label: d.islamicFinanceTitle };
   }
   // PHASE-029 (T11) — payroll detail routes (payroll/employees/:id,
   // payroll/structures/:id, payroll/runs/:id, payroll/loans/:id): the

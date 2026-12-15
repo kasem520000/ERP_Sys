@@ -11723,3 +11723,101 @@ export interface SeasonShiftApplied {
   manualPreserved: number;
   days: number;
 }
+
+// -- PHASE-063 (W-239 — T-09, DF-10): the islamic finance surface types ---------
+
+/** The instrument structures (the 0230 CHECK re-expressed at the view
+ * seam — a murabaha cost-plus-disclosed-markup template or a tawarruq
+ * commodity-deferred-sale template). */
+export type IslamicFinanceStructure = "murabaha" | "tawarruq";
+
+/** The product-template lifecycle (the template board's own machine:
+ * active → retired, never back — a retired template never authors). */
+export type IslamicFinanceProductStatus = "active" | "retired";
+
+/** The contract lifecycle (the frozen machine whose ONLY draft →
+ * active entry is the POSTING act — the SoD stamps land with the
+ * journal; completed lands when the last installment settles;
+ * cancelled is the draft abort alone — an active contract's journals
+ * reverse through the standing engine, never a register flip). */
+export type IslamicFinanceContractStatus = "draft" | "active" | "completed" | "cancelled";
+
+/** The installment lifecycle (the deferred schedule register's own
+ * states, the 0230 CHECK re-expressed). */
+export type IslamicFinanceInstallmentStatus =
+  | "scheduled"
+  | "due"
+  | "paid"
+  | "waived"
+  | "cancelled";
+
+/** GET/POST localization/islamic-finance/products → rows (the
+ * instrument-template register's own projection: the structure + the
+ * THREE pairwise-distinct designated account refs — the cost account,
+ * the markup-receivable account, the Islamic-finance-profit account —
+ * G-79's own shape at the view seam). */
+export interface IslamicFinanceProductView {
+  id: string;
+  code: string;
+  name: string;
+  nameAr: string | null;
+  structure: IslamicFinanceStructure;
+  costAccountId: string;
+  markupReceivableAccountId: string;
+  profitAccountId: string;
+  status: IslamicFinanceProductStatus;
+  note: string | null;
+  noteAr: string | null;
+  version: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+/** GET/POST localization/islamic-finance/contracts → rows (the customer
+ * financing register's own projection: the derived-schedule inputs,
+ * the SoD stamps (created_by the authoring anchor · posted_by/posted_at
+ * the poster's own proof), and the product's structure carried with
+ * the row — the board renders the register without a second join). */
+export interface IslamicFinanceContractView {
+  id: string;
+  contractNo: string;
+  customerId: string;
+  customerName: string;
+  customerNameAr: string | null;
+  productId: string;
+  productCode: string;
+  productStructure: IslamicFinanceStructure;
+  costAmount: string;
+  markupAmount: string;
+  installmentCount: number;
+  startDate: string;
+  status: IslamicFinanceContractStatus;
+  createdBy: string | null;
+  postedBy: string | null;
+  postedAt: string | null;
+  note: string | null;
+  noteAr: string | null;
+  version: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+/** GET localization/islamic-finance/contracts/:id/installments → rows
+ * (the deferred schedule's own projection: the monthly-anniversary due
+ * dates, the cost/markup/total split with the murabaha identity per
+ * installment (total = cost + markup — the 0230 CHECK), the register
+ * states, and the settle act's paid_on stamp). */
+export interface IslamicFinanceInstallmentView {
+  id: string;
+  contractId: string;
+  seqNo: number;
+  dueDate: string;
+  totalAmount: string;
+  costAmount: string;
+  markupAmount: string;
+  status: IslamicFinanceInstallmentStatus;
+  paidOn: string | null;
+  note: string | null;
+  noteAr: string | null;
+  version: number;
+}

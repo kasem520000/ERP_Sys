@@ -66,7 +66,11 @@ describe("PHASE-060 W-188 the navigation registry (T-15 — the OA-04 ⌘K audit
     // SAME increment — the season packs board row (195 → 196:
     // localization.seasons — the localization family flag + the 0231-seeded
     // localization.seasons.manage key, group 8 accounting).
-    expect(NAV_ITEMS).toHaveLength(196);
+    // PHASE-063 (W-239 — T-09, dated 2026-12-15): the pin extended in the
+    // SAME increment — the islamic finance board row (196 → 197:
+    // localization.islamic-finance — the W-230 family flag with the 0231
+    // underscore spelling + the authoring key, group 8 accounting).
+    expect(NAV_ITEMS).toHaveLength(197);
     expect(NAV_GROUPS).toHaveLength(17);
     // No duplicate ids, no orphan rows (every item's parentGroup exists).
     const ids = new Set(NAV_ITEMS.map((item) => item.id));
@@ -177,7 +181,11 @@ describe("PHASE-061 W-203 the pos navigation group (T-13 — the OA-04 ⌘K audi
     // PHASE-063 (W-236 — T-06, dated 2026-12-15): 195 → 196 — the season
     // packs board row (localization.seasons, the accounting group — the
     // pos pins re-anchored in the same increment, the pin-site law).
-    expect(NAV_ITEMS).toHaveLength(196);
+    // PHASE-063 (W-239 — T-09, dated 2026-12-15): 196 → 197 — the islamic
+    // finance board row (localization.islamic-finance, the accounting
+    // group — the pos pins re-anchored in the same increment, the
+    // pin-site law).
+    expect(NAV_ITEMS).toHaveLength(197);
     expect(NAV_GROUPS).toHaveLength(17);
     expect(NAV_GROUPS.map((group) => group.id)).toEqual([
       "home",
@@ -314,5 +322,80 @@ describe("PHASE-063 W-236 the season packs navigation row (T-06 — the NAV budg
       unpermissioned.groups.flatMap((group) => group.items.map((item) => item.id)),
     );
     expect(unpermissionedIds.has("localization.seasons")).toBe(false);
+  });
+});
+
+/**
+ * PHASE-063 (W-239 — T-09, D-15): THE ISLAMIC FINANCE ROW — the
+ * murabaha/tawarruq family's own NAV row (the plan's NAV budget's
+ * second of the +3):
+ *
+ * - THE DECLARED ROW: localization.islamic-finance — the exact W-230
+ *   closed-catalog family flag `localization.islamic_finance` (the
+ *   0231 underscore spelling, BUSINESS+ENTERPRISE) + the family's
+ *   AUTHORING key `localization.islamic-finance.manage` (the register
+ *   read's own floor — the TWO financial acts ride the SoD poster key
+ *   at the api's RequirePermissions, never a nav row), group 8
+ *   accounting (the budgets/seasons adjacency).
+ * - THE VANISHING LAW: an unflagged tenant NEVER sees the row (the
+ *   closed catalog's own tenant off-switch); a flagged tenant without
+ *   the authoring key sees NEITHER the row NOR the board.
+ */
+describe("PHASE-063 W-239 the islamic finance navigation row (T-09 — the NAV budget's second of the +3)", () => {
+  it("IF1: the declared row carries its exact route + the family flag + the authoring key + the accounting group", () => {
+    const row = NAV_ITEMS.find((item) => item.id === "localization.islamic-finance");
+    expect(row).toBeDefined();
+    expect(row!.route).toBe("/accounting/islamic-finance");
+    expect(row!.parentGroup).toBe("accounting");
+    expect(row!.featureKey).toBe("localization.islamic_finance");
+    expect(row!.permission).toBe("localization.islamic-finance.manage");
+    expect(row!.label).toEqual({ ar: "التمويل الإسلامي", en: "Islamic finance" });
+  });
+
+  it("IF2: the vanishing law — an unflagged tenant never sees the row; an unpermissioned session on a flagged tenant sees neither", () => {
+    // The flagged + permissioned session: the row renders in the
+    // accounting group (the budgets/seasons adjacency, order 82 —
+    // after localization.seasons at 81).
+    const entitled = resolveNavigation(NAV_ITEMS, {
+      featureKeys: new Set(["localization.islamic_finance", "localization.seasons", "budgeting.budgets"]),
+      permissions: new Set([
+        "localization.islamic-finance.manage",
+        "localization.seasons.manage",
+        "budgeting.budgets.view",
+      ]),
+    });
+    const accounting = entitled.groups.find((group) => group.id === "accounting");
+    expect(accounting).toBeDefined();
+    const ids = accounting!.items.map((item) => item.id);
+    expect(ids).toContain("localization.islamic-finance");
+    expect(ids.indexOf("localization.islamic-finance")).toBeGreaterThan(
+      ids.indexOf("localization.seasons"),
+    );
+    // A session WITHOUT the localization.islamic_finance entitlement:
+    // the row vanishes (the closed catalog's tenant off-switch) while
+    // the seasons row still stands (never a half-broken group).
+    const unflagged = resolveNavigation(NAV_ITEMS, {
+      featureKeys: new Set(["localization.seasons", "budgeting.budgets"]),
+      permissions: new Set([
+        "localization.islamic-finance.manage",
+        "localization.seasons.manage",
+        "budgeting.budgets.view",
+      ]),
+    });
+    const unflaggedIds = new Set(
+      unflagged.groups.flatMap((group) => group.items.map((item) => item.id)),
+    );
+    expect(unflaggedIds.has("localization.islamic-finance")).toBe(false);
+    expect(unflaggedIds.has("localization.seasons")).toBe(true);
+    // A flagged session WITHOUT the authoring key: the row vanishes
+    // too (the family's authoring key is the row's own viewer floor).
+    const unpermissioned = resolveNavigation(NAV_ITEMS, {
+      featureKeys: new Set(["localization.islamic_finance", "budgeting.budgets"]),
+      permissions: new Set(["budgeting.budgets.view"]),
+    });
+    const unpermissionedIds = new Set(
+      unpermissioned.groups.flatMap((group) => group.items.map((item) => item.id)),
+    );
+    expect(unpermissionedIds.has("localization.islamic-finance")).toBe(false);
   });
 });
