@@ -1431,6 +1431,23 @@ export const MIGRATIONS: readonly string[] = [
   "0226_ux_realtime",
   "0227_ux_sync_conflicts",
   "0228_ux_grants",
+  // PHASE-063 (W-230 — the plan-own foundation wave, dated 2026-12-14):
+  // the Gulf & Arabic Differentiators foundation's THREE slots (the
+  // master plan's §0b honest inventory — FIVE new tables + ONE additive
+  // extension): 0229 the localization seasons (season_packs +
+  // season_demand_profiles + the user_ui_preferences EXTENSION — the
+  // additive calendar column, D-02's honest re-bind: 062 stored the
+  // numerals flag only, rendered nothing) · 0230 the Islamic finance
+  // (islamic_finance_products + islamic_finance_contracts +
+  // islamic_finance_installments — no interest by construction, G-79's
+  // own register) · 0231 the data-only grants block (the FIVE
+  // localization keys, the drift 467 → 472, + the FIVE feature flags
+  // (with the localization.hijri.prayer-hints sub-flag riding its
+  // parent family's grant, disclosed) — the 0215/0228 precedent). The
+  // catalog 484 → 489; the chain 228 → 231.
+  "0229_localization_seasons",
+  "0230_localization_islamic_finance",
+  "0231_localization_grants",
 ];
 
 /**

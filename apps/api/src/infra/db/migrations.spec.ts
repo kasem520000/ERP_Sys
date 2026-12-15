@@ -849,7 +849,25 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // (the EIGHT ux./platform. keys, the drift 459 → 467, + the FOUR
     // feature flags — the 0215 precedent). TWELVE new tables + FOUR
     // additive extensions: the catalog 472 → 484.
-    expect(files.at(-1)?.tag).toBe("0228_ux_grants");
+    // PHASE-063 (W-230 — the plan-own foundation wave, dated 2026-12-14):
+    // the Gulf & Arabic Differentiators foundation's THREE slots (the
+    // master plan §0b's honest inventory — FIVE new tables + ONE additive
+    // extension): 0229 the localization seasons (season_packs +
+    // season_demand_profiles + the user_ui_preferences EXTENSION — the
+    // additive `calendar` column, D-02's honest re-bind: the phase doc
+    // cites a 062-delivered preference that was never delivered — 062
+    // stored the numerals flag only, rendered nothing; the column itself
+    // lands here, DEFAULT 'dual', additive) · 0230 the Islamic finance
+    // (islamic_finance_products + islamic_finance_contracts +
+    // islamic_finance_installments — no interest by construction, G-79's
+    // own register, numeric(19,4) throughout) · 0231 the data-only grants
+    // block (the FIVE localization keys — the drift 467 → 472 zero-drift
+    // from the first increment + the FIVE feature flags, with the
+    // localization.hijri.prayer-hints sub-flag riding its parent family's
+    // grant, disclosed — the 0215/0228 precedent). The catalog 484 → 489
+    // (+5 tables + the extended user_ui_preferences); the chain
+    // 228 → 231.
+    expect(files.at(-1)?.tag).toBe("0231_localization_grants");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {

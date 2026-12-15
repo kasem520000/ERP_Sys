@@ -1,0 +1,77 @@
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-w230-chain-2 ... ok
+
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-w230-chain-2 -l logfile start
+
+
+2026-12-15 04:53:23.182 UTC [6756] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-15 04:53:23.182 UTC [6756] LOG:  listening on IPv6 address "::1", port 16047
+2026-12-15 04:53:23.182 UTC [6756] LOG:  listening on IPv4 address "127.0.0.1", port 16047
+
+2026-12-15 04:53:23.183 UTC [6756] LOG:  listening on Unix socket "/tmp/.s.PGSQL.16047"
+
+2026-12-15 04:53:23.184 UTC [6759] LOG:  database system was shut down at 2026-12-15 04:53:23 UTC
+
+2026-12-15 04:53:23.186 UTC [6756] LOG:  database system is ready to accept connections
+
+[chain-run-2] CHAIN_231_APPLIED — schema_version=231 · journal=231
+[chain-run-2] 0231 grants: permissions_total=472 · five_keys=5 · owner=5 · accountant=2 · sales=0
+[chain-run-2] flags: business=[localization.hijri,localization.hijri.prayer-hints,localization.tafqeet,localization.seasons,localization.islamic_finance,localization.jofotara] · enterprise=[localization.hijri,localization.hijri.prayer-hints,localization.tafqeet,localization.seasons,localization.islamic_finance,localization.jofotara] · starter=[]
+[chain-run-2] localization tables live: 5/5 (ALL FIVE)
+[chain-run-2] calendar column: calendar text default='dual'::text
+[chain-run-2] [check-rls] exit=0 :: > tsx scripts/check-rls.ts | [check-rls] OK — 489 catalog tables
+2026-12-15 04:53:28.412 UTC [6756] LOG:  received fast shutdown request
+
+2026-12-15 04:53:28.412 UTC [6756] LOG:  aborting any active transactions
+
+2026-12-15 04:53:28.414 UTC [6756] LOG:  background worker "logical replication launcher" (PID 6762) exited with exit code 1
+
+2026-12-15 04:53:28.415 UTC [6757] LOG:  shutting down
+
+2026-12-15 04:53:28.415 UTC [6757] LOG:  checkpoint starting: shutdown immediate
+
+2026-12-15 04:53:28.443 UTC [6757] LOG:  checkpoint complete: wrote 3718 buffers (22.7%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.017 s, sync=0.012 s, total=0.029 s; sync files=3924, longest=0.001 s, average=0.001 s; distance=38843 kB, estimate=38843 kB; lsn=0/3ACD780, redo lsn=0/3ACD780
+
+2026-12-15 04:53:28.452 UTC [6756] LOG:  database system is shut down
+
+[chain-run-2] SCRATCH_STOPPED exit=0

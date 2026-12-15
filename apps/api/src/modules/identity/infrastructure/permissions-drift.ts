@@ -332,6 +332,13 @@ const PERMISSION_SEED_MIGRATIONS: readonly string[] = [
   // grants-block shape, keys-seed-first; the routes bind at the service
   // waves).
   "apps/api/migrations/0228_ux_grants.sql",
+  // PHASE-063 (W-230 — the plan-own foundation wave, 2026-12-14): 0231
+  // seeds the FIVE localization keys (matrix §3.39; 467 → 472) —
+  // localization.seasons.manage · localization.calendar.manage ·
+  // localization.islamic-finance.manage · localization.islamic-finance.post
+  // · localization.country-packs.manage (the 0215/0228 grants-block shape,
+  // keys-seed-first; the routes bind at the service waves).
+  "apps/api/migrations/0231_localization_grants.sql",
 ];
 
 export async function main(): Promise<void> {

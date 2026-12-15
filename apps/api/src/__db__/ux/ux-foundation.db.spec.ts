@@ -28,10 +28,12 @@ import { ensureTestDb, seedTenants, superuserClient, appClient, TENANT_A, TENANT
  *   writes refuse (the A2/A3 arms over the new registers);
  * - U6 the grants shape: the FIVE delete-less registers deny the
  *   app-role DELETE (the A5 arm — the append-only/history disciplines);
- * - U7 the 0228 seeds: the EIGHT keys + the drift 467 + the role grants
- *   (owner ALL EIGHT · accountant the print studio · sales the comments
- *   create) + the FOUR flags on business+enterprise (starter none — the
- *   F1 law);
+ * - U7 the 0228 seeds: the EIGHT keys + the drift 467 (the 062-era
+ *   baseline; the standing count now 472 after the 063 W-230 five-key
+ *   localization seed — the dated note at the assertion site) + the role
+ *   grants (owner ALL EIGHT · accountant the print studio · sales the
+ *   comments create) + the FOUR flags on business+enterprise (starter
+ *   none — the F1 law);
  * - U8 the OA-06 EXPLAIN budgets: the new hot paths ride their
  *   dedicated indexes (the corpus law — a realistic load + ANALYZE
  *   before every probe).
@@ -391,12 +393,18 @@ describe("PHASE-062 W-209 U7 — the 0228 seeds (the EIGHT keys + the FOUR flags
     "platform.locales.manage",
   ];
 
-  it("the EIGHT keys exist; the drift count is 467 (the zero-drift floor)", async () => {
+  it("the EIGHT keys exist; the drift count is 472 (the zero-drift floor)", async () => {
     const su = await superuserClient();
     const { rows } = await su.query<{ n: number }>(
       "SELECT count(*)::int AS n FROM permissions",
     );
-    expect(rows[0]?.n).toBe(467);
+    // [dated 2026-12-14 — PHASE-063 W-230: the 0231_localization_grants seed
+    // (this wave) landed the FIVE localization.* keys 467 → 472 — THIS
+    // reader's copy extends in the SAME increment (the W-134 mirror class
+    // honored from the FIRST increment; the 467 that was this spec's OWN
+    // zero-drift floor at W-209 is now the 062-era baseline, kept in the
+    // history above).]
+    expect(rows[0]?.n).toBe(472);
     for (const key of EIGHT_KEYS) {
       const found = await su.query<{ key: string }>(
         "SELECT key FROM permissions WHERE key = $1",

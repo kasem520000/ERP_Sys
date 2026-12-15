@@ -1845,6 +1845,57 @@ route row); the PWA manifest is a static asset (never a route row).
 > (never a route row). The code file's own drifted narrative notes remain repairable
 > at the next code-bearing wave — never at a docs-only wave (disclosed).
 
+### §3.39 `localization` — Gulf & Arabic Differentiators (PHASE-063; catalog 467 → 472 at W-230)
+
+The FIVE keys of the localization family (CR-33 — DF-01…DF-06 · DF-10 · DF-54 · IN-05 ·
+OA-01; the master plan's §0b honest inventory). **The least-privilege floor (the plan's
+own reading, disclosed): the per-user rendering — calendar mode, numerals, the Tafqeet
+line on prints — rides the session plane + the 062 preference surfaces on EVERY plan,
+NEVER a permission wall (the 062 accessibility-floor precedent); the FIVE keys gate the
+admin/management planes only.**
+
+**Role grants — the tenant-plane family:** the OWNER template gets ALL FIVE (the 0056
+owner law); the ACCOUNTANT gets `localization.calendar.manage` (the closing checklist's
+Hijri labels + the period mapping are the close's own surface) + `localization.
+islamic-finance.post` (the posting plane — an accountant posting an owner-authored
+contract is exactly the SoD shape the phase doc's own law names); the sales/purchasing/
+warehouse/cashier/viewer/payroll_officer templates get NONE. The entitlement/authorization
+divergence: the FIVE FEATURE FLAGS — `localization.hijri` (+ the
+`localization.hijri.prayer-hints` sub-flag riding its parent family's grant, disclosed)
+· `localization.tafqeet` · `localization.seasons` · `localization.islamic_finance` ·
+`localization.jofotara` — are the ENTITLEMENT keys: business + enterprise (0231 §2;
+STARTER gets none — the 062 F1 law; template-composable, NO manifest enablement this
+wave). The per-user rendering preference itself rides the session plane on every plan.
+
+| Key | Description / الوصف | Template grants | Scope | Notes |
+|---|---|---|---|---|
+| `localization.seasons.manage` | Manage the season packs — the Ramadan/Hajj/Eid/custom windows, the seasonal budget templates consumed by the existing budgeting planes, the demand profiles feeding the 043 reorder suggestions, and the shift patterns the 045 roster engine consumes (DF-02) / إدارة حزم المواسم: نوافذ رمضان والحج والعيد والقوالب الموسمية وملفات الطلب وأنماط الوردية الموسمية | owner | tenant | yes (the budget templates + shift patterns are DATA the EXISTING engines consume through their own hooks — never a parallel budgets table, never a second roster engine; the demand profiles feed the EXISTING MRP engine, 063 never re-implements reorder math) |
+| `localization.calendar.manage` | Manage the dual-calendar tenant configuration + the closing-checklist Hijri labels and notes (DF-01; the per-USER calendar preference rides the session plane — never this key's wall) / إدارة إعدادات التقويم المزدوج وملصقات التقويم الهجري في قائمة الإقفال المالي | owner, accountant | tenant | yes (a DISPLAY + filtering layer ONLY — the fiscal periods stay Gregorian, the phase doc's own out-of-scope law: no second fiscal-calendar engine; the accountant's grant is the close's own surface — the Hijri closing labels + the period mapping) |
+| `localization.islamic-finance.manage` | Manage the Islamic-finance structures — the murabaha/tawarruq product templates, the contracts, and the installment schedules; the AUTHORING plane, never the posting act (DF-10, the SoD law: creator ≠ poster) / إدارة هياكل التمويل الإسلامي: القوالب والعقود وجداول الأقساط — مستوى التأليف لا الترحيل | owner | tenant | yes (no interest by construction — G-79's register; the Sharia-board disclaimer on every surface and document; the platform ships accounting structures, not religious rulings) |
+| `localization.islamic-finance.post` | Post the Islamic-finance contract sets through the standing posting engine — the SoD poster act (DF-10, the phase doc's own law: the creator never posts what they authored) / ترحيل عقود التمويل الإسلامي عبر محرك الترحيل القائم — فصل الإنشاء عن الترحيل | owner, accountant | tenant | **yes (approval-separated — the SoD shape: creator ≠ poster; every posting set rides the EXISTING posting engine, the INV-001…022 monopoly — never a second posting path; zero interest-bearing postings by construction)** |
+| `localization.country-packs.manage` | Manage the country packs — the JoFotara draft configuration + the Yemen/GCC worksheet settings under the verification discipline (unverified rates are never mistakable for confirmed ones, DF-05/DF-06/DF-54) / إدارة حزم الدول: إعداد فوترة الأردن وأوراق اليمن ودول الخليج وفق انضباط التحقق | owner | tenant | yes (the JoFotara plane ships stub-gated — typed REQUIRES_VERIFICATION errors failing closed on any clearance attempt, the 037 ZATCA GATE discipline; zero tables/credentials/live calls until verification lifts the stub) |
+
+**Guarded routes** (ROUTE_PERMISSIONS — the keys-seed-first discipline, the §3.36/§3.37/
+§3.38 precedent): ZERO route rows this wave — the keys land first (0231 §1) and the
+families bind them as the service waves ship (every future route-row addition carries
+its own dated note here, the 1,742 ledger discipline). The Umm al-Qura + Tafqeet services
+are pure services on shipped data (zero routes this wave); the prayer-hints chips ride the
+deferred-post + batch-print surfaces' own planes at W-233.
+
+> **[Dated 2026-12-14 (PHASE-063 W-230 — the plan-own foundation wave; the owner's launch
+> dispatch): the five keys seeded; ROUTE_PERMISSIONS stays 1,742 = 1,742.]** Migration
+> 0231 §1 seeds the catalog 467 → 472 with ZERO route rows added — the keys land first
+> and the families bind them as the service waves ship (every future route-row addition
+> carries its own dated note here, the 1,742 ledger discipline). The FIVE FEATURE FLAGS
+> (the ENTITLEMENT plane) grant business + enterprise per 0231 §2 — starter at the
+> DECLARED NEUTRAL ZERO — with the template-composable letter recorded (NO manifest
+> enablement this wave) and the closed-catalog registration riding the SAME increment at
+> feature-catalog.ts (the W-73/W-97 honest-catch lesson). **The sub-flag disclosure:**
+> `localization.hijri.prayer-hints` rides its parent family's BUSINESS+ENTERPRISE grant
+> (D-11's "the flag rides the feature-catalog closed registration" — an ungranted
+> closed-catalog key is dead config under the L4-only law; its DEFAULT-OFF letter is
+> honored at the W-233 service floor, never at the entitlement plane).
+
 ## 4. Segregation of duties & approval limits
 
 1. **Creator ≠ approver** for every approval-separated action, unless the tenant enables

@@ -16104,7 +16104,12 @@ export const posHardwareProfiles = pgTable(
 /** PHASE-062 (0220 §1; D-03): the per-user UI preferences — one row per
  * user: the theme, the numerals preference flag (stored here, rendered
  * in PHASE-063 — OA-01), the density, the default landing, the sidebar
- * order, the tour-completion stamps. */
+ * order, the tour-completion stamps.
+ * PHASE-063 (0229 §3; D-02 — the honest re-bind): the additive
+ * `calendar` column — gregorian/hijri/dual, DEFAULT dual (the phase
+ * doc cites a 062-delivered preference that was never delivered; the
+ * column itself lands at 063); a display layer only — the fiscal
+ * periods stay Gregorian. */
 export const userUiPreferences = pgTable(
   "user_ui_preferences",
   {
@@ -16114,6 +16119,7 @@ export const userUiPreferences = pgTable(
     theme: text("theme").notNull().default("system"),
     numerals: text("numerals").notNull().default("western"),
     density: text("density").notNull().default("comfortable"),
+    calendar: text("calendar").notNull().default("dual"),
     defaultLanding: text("default_landing"),
     sidebarOrder: jsonb("sidebar_order").notNull().default(sql`'[]'::jsonb`),
     tourStates: jsonb("tour_states").notNull().default(sql`'{}'::jsonb`),
@@ -16438,5 +16444,169 @@ export const syncConflictResolutions = pgTable(
     uniqueIndex("uq_sync_conflict_resolutions_id_tenant").on(table.id, table.tenantId),
     index("ix_sync_conflict_resolutions_tenant_created").on(table.tenantId, table.createdAt),
     index("ix_sync_conflict_resolutions_tenant_device").on(table.tenantId, table.deviceId),
+  ],
+);
+
+// ---------------------------------------------------------------------------
+// PHASE-063 · Gulf & Arabic Differentiators (migrations
+// 0229_localization_seasons.sql + 0230_localization_islamic_finance.sql +
+// the 0231 data-only grants block; the master plan's §0b honest inventory —
+// FIVE new tables + the ONE additive user_ui_preferences calendar extension
+// mirrored above at its own table): the season packs + their per-item demand
+// profiles (DF-02 — the 043 reorder feed) · the murabaha/tawarruq template
+// pack + the contracts + the installment schedules (DF-10 — no interest by
+// construction, G-79's own register).
+// ---------------------------------------------------------------------------
+
+/** PHASE-063 (0229 §1; D-05): the season packs — Ramadan/Hajj/Eid/custom
+ * windows with the seasonal budget templates (consumed by the EXISTING
+ * budgeting planes, never a parallel budgets table) + the shift patterns
+ * (the payload the 045 roster engine consumes, never a second roster
+ * engine). */
+export const seasonPacks = pgTable(
+  "season_packs",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    name: text("name").notNull(),
+    nameAr: text("name_ar"),
+    kind: text("kind").notNull(),
+    windowStart: date("window_start").notNull(),
+    windowEnd: date("window_end").notNull(),
+    budgetTemplate: jsonb("budget_template").notNull().default(sql`'{}'::jsonb`),
+    shiftPattern: jsonb("shift_pattern").notNull().default(sql`'{}'::jsonb`),
+    status: text("status").notNull().default("draft"),
+    note: text("note"),
+    noteAr: text("note_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_season_packs_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_season_packs_tenant_name").on(table.tenantId, table.name),
+    index("ix_season_packs_tenant_kind_window").on(table.tenantId, table.kind, table.windowStart),
+  ],
+);
+
+/** PHASE-063 (0229 §2; D-05): the per-item seasonal demand profiles — the
+ * uplift/factor fields feeding the 043 reorder suggestions through the
+ * EXISTING MRP engine's demand hooks (063 never re-implements reorder
+ * math). */
+export const seasonDemandProfiles = pgTable(
+  "season_demand_profiles",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    packId: uuid("pack_id").notNull(),
+    itemId: uuid("item_id").notNull(),
+    upliftPct: numeric("uplift_pct", { precision: 9, scale: 4 }).notNull().default("0"),
+    demandFactor: numeric("demand_factor", { precision: 9, scale: 4 }),
+    note: text("note"),
+    noteAr: text("note_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_season_demand_profiles_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_season_demand_profiles_pack_item").on(
+      table.tenantId,
+      table.packId,
+      table.itemId,
+    ),
+  ],
+);
+
+/** PHASE-063 (0230 §1; D-06): the murabaha/tawarruq template pack — the
+ * three account refs (cost · markup-receivable · Islamic-finance-profit)
+ * bound to the chart of accounts, pairwise distinct (G-79's own shape);
+ * the platform ships accounting structures, not religious rulings. */
+export const islamicFinanceProducts = pgTable(
+  "islamic_finance_products",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    code: text("code").notNull(),
+    name: text("name").notNull(),
+    nameAr: text("name_ar"),
+    structure: text("structure").notNull(),
+    costAccountId: uuid("cost_account_id").notNull(),
+    markupReceivableAccountId: uuid("markup_receivable_account_id").notNull(),
+    profitAccountId: uuid("profit_account_id").notNull(),
+    status: text("status").notNull().default("active"),
+    note: text("note"),
+    noteAr: text("note_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_islamic_finance_products_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_islamic_finance_products_tenant_code").on(table.tenantId, table.code),
+    index("ix_islamic_finance_products_tenant_structure").on(
+      table.tenantId,
+      table.structure,
+      table.status,
+    ),
+  ],
+);
+
+/** PHASE-063 (0230 §2; D-06): the Islamic-finance contracts — customer +
+ * product + cost amount + FIXED markup (recognized ONCE as profit, never
+ * re-valued with time) + the installment count + the SoD stamps (creator ≠
+ * poster — the phase doc's own law). */
+export const islamicFinanceContracts = pgTable(
+  "islamic_finance_contracts",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    contractNo: text("contract_no").notNull(),
+    customerId: uuid("customer_id").notNull(),
+    productId: uuid("product_id").notNull(),
+    costAmount: numeric("cost_amount", { precision: 19, scale: 4 }).notNull(),
+    markupAmount: numeric("markup_amount", { precision: 19, scale: 4 }).notNull(),
+    installmentCount: integer("installment_count").notNull(),
+    startDate: date("start_date").notNull(),
+    status: text("status").notNull().default("draft"),
+    createdBy: uuid("created_by"),
+    postedBy: uuid("posted_by"),
+    postedAt: timestamp("posted_at", { withTimezone: true, mode: "string" }),
+    note: text("note"),
+    noteAr: text("note_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_islamic_finance_contracts_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_islamic_finance_contracts_tenant_no").on(table.tenantId, table.contractNo),
+    index("ix_islamic_finance_contracts_tenant_status_customer").on(
+      table.tenantId,
+      table.status,
+      table.customerId,
+    ),
+  ],
+);
+
+/** PHASE-063 (0230 §3; D-06): the installment schedules — the cost/markup/
+ * total split with the murabaha identity at the SQL floor (total = cost +
+ * markup); every posting set rides the EXISTING posting engine. */
+export const islamicFinanceInstallments = pgTable(
+  "islamic_finance_installments",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    contractId: uuid("contract_id").notNull(),
+    seqNo: integer("seq_no").notNull(),
+    dueDate: date("due_date").notNull(),
+    totalAmount: numeric("total_amount", { precision: 19, scale: 4 }).notNull(),
+    costAmount: numeric("cost_amount", { precision: 19, scale: 4 }).notNull(),
+    markupAmount: numeric("markup_amount", { precision: 19, scale: 4 }).notNull(),
+    status: text("status").notNull().default("scheduled"),
+    paidOn: date("paid_on"),
+    note: text("note"),
+    noteAr: text("note_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_islamic_finance_installments_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_islamic_finance_installments_contract_seq").on(
+      table.tenantId,
+      table.contractId,
+      table.seqNo,
+    ),
+    index("ix_islamic_finance_installments_tenant_contract_due").on(
+      table.tenantId,
+      table.contractId,
+      table.dueDate,
+    ),
   ],
 );

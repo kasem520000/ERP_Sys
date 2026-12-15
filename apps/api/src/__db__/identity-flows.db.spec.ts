@@ -304,7 +304,15 @@ describe("seeds (acceptance 9)", () => {
     // acceptance spec pins the grants). No DB window ran inside W-209…
     // W-224 (every wave disclosed as riding W-226), so THIS reader's pin
     // rides the W-226 full-sweep reconciliation — never a silent edit.
-    expect(result.rows[0]?.n).toBe(467);
+    // PHASE-063 (W-230 — dated 2026-12-14, the plan-own foundation wave):
+    // the 0231 localization_grants seed landed the FIVE localization keys
+    // 467 → 472 (localization.seasons.manage ·
+    // localization.calendar.manage · localization.islamic-finance.manage ·
+    // localization.islamic-finance.post · localization.country-packs.manage
+    // — the OWNER template all five + the ACCOUNTANT the closing-calendar
+    // + SoD-poster pair, matrix §3.39) — THIS reader's copy extends in
+    // the SAME increment (the W-134 mirror class honored).
+    expect(result.rows[0]?.n).toBe(472);
   });
 
   it("nine system templates with template grants; owner carries identity keys", async () => {

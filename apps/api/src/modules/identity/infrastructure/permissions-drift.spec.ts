@@ -161,6 +161,13 @@ const SEED_PATHS = [
   // ux.attachments.manage · platform.branding.manage ·
   // platform.locales.manage.
   join(process.cwd(), "migrations", "0228_ux_grants.sql"),
+  // PHASE-063 (W-230 — the plan-own foundation wave, 2026-12-14): 0231
+  // seeds the FIVE localization keys (matrix §3.39, 467 → 472) — the
+  // SAME-increment copy extension (the W-134 mirror class carried by
+  // construction): localization.seasons.manage ·
+  // localization.calendar.manage · localization.islamic-finance.manage ·
+  // localization.islamic-finance.post · localization.country-packs.manage.
+  join(process.cwd(), "migrations", "0231_localization_grants.sql"),
 ] as const;
 
 const matrixMarkdown = readFileSync(MATRIX_PATH, "utf8");

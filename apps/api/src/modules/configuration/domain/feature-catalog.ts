@@ -143,6 +143,29 @@ export const FEATURE_DEPS: Readonly<Record<string, readonly string[]>> = Object.
   "ux.print_studio": ["partners.directory"],
   "platform.theming.branding": [],
   "platform.theming.locales": [],
+  // PHASE-063 intake (migration 0231 registered the keys + plan grants —
+  // the closed-catalog law): the Gulf & Arabic Differentiators family
+  // (CR-33). localization.hijri is the dual-calendar + period-filter +
+  // closing-notes switch (a DISPLAY layer only — the fiscal periods
+  // stay Gregorian); localization.hijri.prayer-hints is the OPTIONAL
+  // sub-flag (default OFF at the W-233 service floor — "optional" by
+  // the phase doc's own letter; it rides its parent family's
+  // BUSINESS+ENTERPRISE grant, disclosed: an ungranted closed-catalog
+  // key is dead config under the L4-only law); localization.tafqeet is
+  // the money-to-Arabic-words switch (default-ON for Arabic document
+  // prints with the tenant off-switch — D-04); localization.seasons is
+  // the season-packs/planning switch; localization.islamic_finance is
+  // the murabaha/tawarruq structures switch; localization.jofotara is
+  // the JoFotara stub switch (typed REQUIRES_VERIFICATION errors until
+  // verified — the 037 GATE discipline). The per-user rendering
+  // preference itself (calendar mode, numerals) rides the session
+  // plane on every plan — never a flag wall.
+  "localization.hijri": [],
+  "localization.hijri.prayer-hints": ["localization.hijri"],
+  "localization.tafqeet": [],
+  "localization.seasons": [],
+  "localization.islamic_finance": [],
+  "localization.jofotara": [],
   // purchasing
   "purchasing.requests": ["items.item_master"],
   "purchasing.orders": ["purchasing.requests", "partners.directory"],
