@@ -1,0 +1,177 @@
+PHASE-063 W-230 (the plan-own foundation wave, step 4 — THE GATES WINDOW +
+the evidence envelope) — THE WAVE'S GATES at the final head
+2ee62025bb56e16b6b2f3fda59c1ebcea86a343d (2026-12-15, timestamps
+05:09–06:20 UTC; the wave's four steps: 9ed7f395 the migrations ·
+affc4926 the A1–A10 registry extension · 2ee62025 the DB spec + the
+narrative repair · this window's closure commit). The foundation-wave
+shape (the 062 W-209 precedent's own family): the wave's DB spec
+standalone + the identity-isolation standalone at the 489 head + the
+standing fast CLIs + typecheck/lint all workspaces — heap-2560 via
+NODE_OPTIONS, --concurrency=1 for the turbo packages, one gate at a
+time, sequential DB runs only (no other DB process; no orphaned
+embedded PG in /tmp at the window's open — verified), every verdict
+PARSED from the vitest/CLI summary lines (the W-170 law, never the
+exit codes alone).
+
+[1] docs:validate: 35/35 GREEN (python3 scripts/validate_docs.py —
+    the docs family's gate re-run at the final head: the catalog 489
+    + the matrix §3.39 + the dated notes all standing).
+
+[2] check:id-ledger: 0 errors, 0 warnings — implemented G 78 · INV
+    44 · BR 108 | reservations 8 phases, 2 ids (the live pair verified
+    in the phase docs themselves: G-79 the murabaha non-interest
+    consistency — PHASE-063's OWN reservation, the canon row lands
+    ATOMIC with the T-08 writer at W-238, never written before it ·
+    INV-045 — PHASE-064's, never written here, لا كتابة خارجها) |
+    68 phase docs scanned (95 claim ids, 2517 reference ids).
+
+[3] check:permissions-drift: OK — matrix 472 keys, seed 472 keys —
+    472 = 472 zero-drift (THE NEW AUTHORITY: the five localization
+    keys' 467 → 472 at the 0231 data-only slot, re-anchored at this
+    head; the FIVE keys: seasons.manage · calendar.manage ·
+    islamic-finance.manage · islamic-finance.post ·
+    country-packs.manage).
+
+[4] check:i18n-parity: ar=10,818 keys, en=10,818 keys — 10,818 =
+    10,818, no empty values (unchanged at the foundation wave — the
+    service waves carry the +~240 ×2; the 062 substrate consumed).
+
+[5] check:mobile-i18n: ar=371 keys, en=371 keys — 371 = 371, no
+    empty values (mobile 371 UNCHANGED — the plan's own disclosure:
+    the canon assigns T-02/T-13 to the web).
+
+[6] THE WAVE'S OWN DB SPEC standalone (the step-3 deliverable,
+    re-run at the final head):
+    localization-foundation.db.spec — Test Files 1 passed · Tests
+    18 passed (18/18 GREEN): L1 the structural floor (FIVE registers ×
+    tenant_id + RLS ENABLED+FORCE + tenant_isolation) · L2 the
+    calendar column (DEFAULT 'dual' + the CHECK domain + the 062
+    columns untouched) · L3 the constraint floors (season + murabaha
+    pairwise-distinct + contract SoD posted-pair + the installment
+    identity total = cost + markup + the paid pair) · L4 the RLS
+    isolation (A2/A3: own GUC > 0 · foreign GUC 0 · no GUC 0 · the
+    cross-tenant INSERT refuses 42501) · L5 the grants shape (the
+    FINANCIAL-RECORD pair NO app-role DELETE; the three live-config
+    registers full CRUD) · L6 the 0231 seeds (472 exact + owner 5 +
+    accountant 2 + the others NONE + the SIX flags business+enterprise
+    with starter at the declared neutral zero) · L7 numeric(19,4) on
+    every Islamic-finance amount column · L8 the OA-06 EXPLAIN
+    budgets P1–P5 ALL riding their dedicated indexes (P1
+    ix_season_packs_tenant_kind_window · P2
+    uq_season_demand_profiles_pack_item · P3
+    ix_islamic_finance_contracts_tenant_status_customer · P4
+    ix_islamic_finance_installments_tenant_contract_due · P5
+    ix_islamic_finance_products_tenant_structure — the corpus law:
+    400 packs + 400 profiles + 400 products + 400 contracts + 400
+    installments with SELECTIVITY on every probed axis + ANALYZE).
+
+[7] identity-isolation.db.spec standalone: 2,765/2,765 GREEN — the
+    A1–A10 generated suite over the 489-table registry incl. the
+    FIVE new tables (the step-2 registry extension's +30 = five
+    tables × six arms, re-proven at this head).
+
+[8] THE STANDING ISOLATES (the 062 W-209 foundation-window shape):
+    rls-attacks.db.spec 9/9 GREEN · migrations.db.spec 7/7 GREEN
+    (the journal 231 + the dated notes) ·
+    identity/permissions-drift.spec 5/5 GREEN (the SEED_PATHS copy
+    re-proven at the 472 authority).
+
+[9] check:observability: 19 alerts linked / 11 dashboards / 37
+    metrics conformant / retention documented (30 d hot / 1 y cold)
+    / redaction fail-closed (REDACT_PATHS + the pino censor).
+
+[10] check:capabilities-matrix: rows PASS 25 · DEFERRED 3 · n/a 16 —
+     cells PASS 42 · DEFERRED 8 (matrix-derived, annotated) ·
+     online-only 18 · — 108; the matrix and the fixture agree.
+
+[11] check:deps: 11 manifests scanned · 0 prod violations · 0 dev
+     warnings (no floating ranges on any production dependency).
+
+[12] check:token-contrast: all §16 pairs pass the AA floor (the dark
+     + light matrices; the one exempt pair — gray-400 inactive
+     placeholder, 2.54:1 — carries its documented inactive-use
+     exemption).
+
+[13] validate:manifests: 13 manifest(s) valid against §3 — ids
+     unique, versions semver, required_feature_keys non-empty.
+
+[14] typecheck 8/8 · lint 8/8 (turbo --concurrency=1, heap-2560 via
+     NODE_OPTIONS — the W-209 foundation-wave precedent's own shape;
+     typecheck 8 successful/8 total in 1m25s · lint 8 successful/8
+     total in 58s; the api workspace's own typecheck also verified
+     standalone at step 3 against the new spec).
+
+THE HONEST DISCLOSURES:
+
+- THE STEP-3 AUTHORSHIP-UNDER-SESSION-EXPIRY CATCHES (both repaired +
+  re-proven in the same increment, NEVER weakenings — the assertions
+  untouched; the full narrative rides the step-3 commit 2ee62025):
+  (1) the L8 corpus's floor() resolved to double precision and died
+  at the '%' (dp % int has no operator) — the FIRST standalone run
+  was RED with the five P-tests skipped (the skip was the failure's
+  symptom, never a chosen skip); repaired to INTEGER division
+  throughout. (2) the products corpus was authored 40 rows ALL active
+  — the planner kept its seq scan and P5 refused (the W-209 corpus
+  selectivity class verbatim); widened to the 400-template REALISTIC
+  lifecycle (the long retired tail + the ~20 active offerings — a real
+  tenant's live financing templates), the probed axis (structure ×
+  status) given the SELECTIVITY the corpus law itself demands; P5
+  then rode the dedicated index as mandated. The final verdict: 18/18
+  GREEN twice (the step-3 run + this window's [6] re-run).
+
+- THE NARRATIVE REPAIR (step 3, +21 comment-only lines, zero rule
+  changes): the W-225-deferred ledger-drift disclosure — THREE dated
+  2026-12-14 W-230 blocks in route-permissions.ts narrating the TRUE
+  ROUTE_PERMISSIONS ledger chain (1,735 → 1,738 · 1,738 → 1,741 ·
+  1,741 → 1,742): the W-221/W-222/W-223 base/derived counts chained
+  on the wrong ledger; the deltas were correct, the bases were the
+  drift. ROUTE_PERMISSIONS stays 1,742 (keys-seed-first), verified
+  unchanged by the comment-only diff (git diff: 21 insertions, 0
+  deletions, every line a // comment).
+
+- NO chain-from-zero ×2 / check:rls re-run THIS window — they are
+  the wave's OWN step-1 deliverables, already committed at
+  9ed7f395 with their evidence envelopes
+  (chain-from-zero-{1,2}.log + chain-from-zero-w230.mjs: both runs
+  CHAIN_231_APPLIED — schema_version=231 = journal=231 = applied
+  231 · permissions_total=472 · five_keys=5 · owner=5/accountant=2/
+  sales=0 · the flags business=[6] enterprise=[6] starter=[] · the
+  FIVE localization tables live 5/5 · check:rls OK — 489 catalog
+  tables). Steps 2–4 added no migrations and no registry rows beyond
+  the step-2 commit the head carries — the head's migration state is
+  IDENTICAL to step 1's; re-booting the chain would re-prove the
+  same committed evidence. The 489-table RLS isolation itself IS
+  re-proven live at this window by [7] (identity-isolation 2,765
+  over the full registry).
+
+- THE PIN-SWEEP + the family re-runs ride step 1's own committed
+  runs (48/48 across the ux-foundation U7 + identity-flows +
+  api-key-lifecycle pins at the migrated head — re-run sequentially
+  standalone GREEN there); this window re-ran the two the wave's
+  gates law requires at the final head ([6] + [7]) plus the standing
+  isolates ([8]).
+
+- The sandbox preview at localhost:3000 stayed resident throughout
+  (HTTP 200 at the window's open; ~2.6G RAM available; no exit-137
+  hit — the stop-the-preview law had no trigger, nothing stopped or
+  restarted).
+
+W-230 CLOSED at this head — the plan-own foundation wave fully landed
+in its four steps: step 1 `9ed7f395` (the migrations 0229–0231 + the
+Drizzle mirror + the journal 231 + the grants 467→472 + the five
+flags + the matrix §3.39 + the catalog 484→489 + the pin-site sweep +
+the chain-from-zero ×2 both CHAIN_231_APPLIED + drift 472=472) · step
+2 `affc4926` (the A1–A10 registry extension at the 489 head —
+TENANT_TABLES_REGISTRY +5 + the generated triple + identity-isolation
+2,735 → 2,765 GREEN) · step 3 `2ee62025` (the
+localization-foundation DB spec 18/18 + the route-permissions
+narrative repair) · step 4 this window (the gates + the evidence
+envelope). THE FOUNDATION'S DELIVERED CONSTANTS: the chain 228 → 231
+· the catalog 484 → 489 · the drift 467 → 472 · the five flags
+BUSINESS+ENTERPRISE · ROUTE_PERMISSIONS 1,742 UNCHANGED ·
+PUBLIC_ROUTES 33 UNCHANGED · SESSION_ROUTES 73 UNCHANGED · i18n
+10,818 + mobile 371 UNCHANGED. Next per the wave ledger: W-231
+(T-01 — the Umm al-Qura service: the tabular data as data + the pure
+conversion service + the REQUIRES_VERIFICATION edges + the round-trip
+suite over the full shipped range). NOT production approval —
+تسليم لا قبول.
