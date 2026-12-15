@@ -92,12 +92,39 @@ where required, qty, unit price, discounts, line net, line tax + rate, totals, c
 - Tax-account ledgers and document tax summaries; compliance-archive export
   (non-authoritative label).
 
+### 8a. The VAT return-worksheet depth (PHASE-063 W-242 — T-12, documented on the EXISTING engine)
+
+The Bahraini worksheet depth is **the existing tax engine's own return computation — zero
+new engine surface** (the D-09 law: the return-worksheet depth on the EXISTING tax
+engine, the 054 substrate): the shipped report contract `tax.vat-return`
+([../../reporting/REPORT_CATALOG.md](../../reporting/REPORT_CATALOG.md) §6) run with
+`jurisdiction = BH` computes **both sides** — the document side (the posted documents'
+tax summaries folded by direction/treatment/rate: taxable base + tax amount at the BHD
+**3-decimal fils** money law) against the GL side (the `VAT_PAYABLE` ·
+`VAT_RECOVERABLE` · `VAT_EXPENSED` purpose-account movements) — side-by-side with the
+INV-012 tie assertion (a mismatch blocks the ready-to-file state, never a silent pass).
+The jurisdiction substrate underneath: the seeded pack's own **BOTH effective-dated
+rate windows** (5% 2019-01-01→2021-12-31 and 10% from 2022-01-01, `verified_at NULL`) —
+every document carries its date-of-issue rate snapshot, so a return spanning the
+boundary renders each window's documents at their own pinned rate (the pack's own
+day-before/day-after boundary fixture). The bilingual RTL output renders the engine's
+own treatment/rate grouping VERBATIM — humans file (no filing API claim without a
+verified official integration).
+
+**The verification discipline (D-09, binding):** every rate, threshold, and the official
+return form's own box structure stay **REQUIRES_VERIFICATION** until confirmed against
+nbr.gov.bh — the worksheet renders the ENGINE's treatment/rate grouping, never a
+fabricated authority form; the filing frequency, the registration threshold amount, and
+the official box mapping are **not asserted here** (§2 above) and freeze only at the
+verification protocol.
+
 ## 9. Platform implementation status
 
 | feature | status | phase |
 |---------|--------|-------|
 | Jurisdiction pack `bh` | **SEEDED (PHASE-009 2026-10-30)** — BOTH asserted windows: 5% 2019-01-01→2021-12-31 and 10% from 2022-01-01, `verified_at NULL` — the rate-change boundary fixture | [PHASE-009](../../implementation/phases/PHASE-009.md) |
 | VAT return report for BH | **SHIPPED (PHASE-009 v1)** — 3-dp BHD rounding fixtures green | PHASE-009 |
+| VAT return-worksheet depth for BH | **DOCUMENTED (PHASE-063 W-242 — T-12, §8a)** — the `tax.vat-return` contract's both-sides computation at jurisdiction BH on the EXISTING engine (zero new engine surface), the BOTH-window rate snapshots carried; the rates/thresholds/box-structure stay REQUIRES_VERIFICATION | PHASE-063 |
 | Per-pack fixture suite | **GREEN (PHASE-009)** — `pack-bh.spec.ts`: the 7 classes incl. the real day-before/day-after boundary (5%→10% snapshots) + rounding 3-dp half-up tie + determinism + return-prepare | PHASE-009 |
 | Scenarios deferred | invoice field sets/print → 012/013 | 012/013 |
 

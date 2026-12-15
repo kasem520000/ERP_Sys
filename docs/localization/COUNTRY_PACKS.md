@@ -1,6 +1,6 @@
 # Country Packs (Jurisdiction Packs)
 
-> **Status:** STABLE · **Owner:** Tax & Compliance Architecture · **Updated:** 2026-10-27
+> **Status:** STABLE · **Owner:** Tax & Compliance Architecture · **Updated:** 2026-12-15 (PHASE-063 W-242 — the OM/BH VAT return-worksheet depth + the JoFotara stub row: the om/bh/jo compliance files' §8a/§9 rows; the GCC staged reuse plan at [../tax/GCC_EINVOICING_READINESS.md](../tax/GCC_EINVOICING_READINESS.md) §2 — documentation, never adapters; every regulatory value stays REQUIRES_VERIFICATION) · 2026-10-27
 
 The specification of **jurisdiction packs** — the versioned configuration that makes the
 Platform operate correctly in a country without hard-coding that country into the core
@@ -169,6 +169,16 @@ VAT postings occur, and treatments record `NOT_SUBJECT`
 Jordan's GST is *modeled* as VAT (same engine, same treatments); the pack's
 `regulatory_notes` record the local naming (ضريبة المبيعات / General Sales Tax) so
 documents and reports show correct terminology.
+
+**[Dated 2026-12-15 (PHASE-063 W-242 — T-12):]** the OM/BH VAT return-worksheet depth —
+the existing engine's `tax.vat-return` computation at jurisdiction OM/BH (zero new engine
+surface) — is documented at [compliance-matrix/om.md](compliance-matrix/om.md) §8a and
+[bh.md](compliance-matrix/bh.md) §8a under the D-09 verification discipline (rates,
+thresholds, and the official box structure stay REQUIRES_VERIFICATION); the Jordan
+e-invoicing stub's implementation row landed at [compliance-matrix/jo.md](compliance-matrix/jo.md) §9
+(the ZATCA GATE discipline — stub-until-verified, fail-closed, typed errors); the GCC
+e-invoicing staged reuse plan (BH/KW/OM/QA — which platform pieces each future verified
+mandate reuses) is documented at [../tax/GCC_EINVOICING_READINESS.md](../tax/GCC_EINVOICING_READINESS.md) §2.
 
 ## 6. Pack lifecycle
 

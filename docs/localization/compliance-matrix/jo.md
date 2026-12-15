@@ -105,6 +105,7 @@ where required, qty, unit price, discounts, line net, line tax + rate, totals, c
 |---------|--------|-------|
 | Jurisdiction pack `jo` | **SEEDED (PHASE-009 2026-10-30)** — rate row 16% from 2018-01-01, `verified_at NULL`; GST modeled as VAT with the local terminology (ضريبة المبيعات) in the pack descriptor | [PHASE-009](../../implementation/phases/PHASE-009.md) |
 | VAT return report for JO | **SHIPPED (PHASE-009 v1)** — 3-dp JOD fixtures green | PHASE-009 |
+| JoFotara e-invoicing stub | **SHIPPED AS STUB (PHASE-063 W-240 — T-10, D-08)** — the generation-side scaffolding at the api seam (`/api/v1/localization/jofotara`: the draft build + the GATE record read + the ALWAYS-refused clearance attempt) under the ZATCA GATE discipline: typed `JOFOTARA_REQUIRES_VERIFICATION` failures closing every clearance-shaped surface, ZERO tables/credentials/live calls; the honest vocabulary `DRAFTED`/`REFUSED` only (BR-061); the verification lift is a future owner-driven change against the verified published JoFotara documentation — see [../../tax/GCC_EINVOICING_READINESS.md](../../tax/GCC_EINVOICING_READINESS.md) §1 (the JO reference row) | PHASE-063 |
 | Per-pack fixture suite | **GREEN (PHASE-009)** — `pack-jo.spec.ts`: the 7 classes (boundary = fail-closed before 2018-01) + rounding 3-dp half-up tie + determinism + return-prepare | PHASE-009 |
 | Scenarios deferred | invoice field sets/print → 012/013 | 012/013 |
 
