@@ -1,0 +1,13 @@
+
+> erp-platform@0.1.0 boundary:negative-i18n-test /home/z/ERP_Sys
+> bash scripts/ci/negative-i18n-parity-test.sh
+
+NEGATIVE-I18N: parity checker fails its drifting fixture (proof complete)
+HARNESS_EXIT_CODE=0
+=== SUPPLEMENT: the checker's own verdict on the drifting fixture ===
+== i18n key parity: ar=3 keys, en=2 keys ==
+FAIL  missing in en: shell.empty
+FAIL  empty values: shell.empty
+
+2 parity violation(s) — a feature ships only when both locales cover every string (NFR-001).
+CHECKER_EXIT_CODE=1

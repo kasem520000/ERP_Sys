@@ -1,0 +1,28 @@
+
+> erp-platform@0.1.0 boundary:negative-ui-test /home/z/ERP_Sys
+> bash scripts/ci/negative-ui-rules-test.sh
+
+NEGATIVE-UI-RULES: all four rules fail their fixtures (proof complete)
+HARNESS_EXIT_CODE=0
+=== SUPPLEMENT: eslint's own verdicts on the two UI fixtures ===
+
+/home/z/ERP_Sys/packages/ui/src/__ui-violations__/ui-rule-fixtures.tsx
+   4:7   error  Expected an assignment or function call and instead saw an expression                                                                                                                                                                                   @typescript-eslint/no-unused-expressions
+   8:1   error  Raw '@radix-ui' import is forbidden outside packages/ui/src/primitives. Import the catalog component from '@erp/ui' instead (DESIGN_SYSTEM §4; the primitive layer is the only legal Radix site)                                                        erp-ui/no-raw-radix
+  11:25  error  Physical direction utility 'pl-4' is forbidden in design-system and shared component code. Use logical utilities (ms-/me-/ps-/pe-/text-start/text-end/start-*/end-*) or add a sanctioned `// rtl-exempt:` exception with both-direction visual tests    erp-ui/no-physical-direction
+  11:25  error  Physical direction utility 'pl-4' is forbidden in design-system and shared component code. Use logical utilities (ms-/me-/ps-/pe-/text-start/text-end/start-*/end-*) or add a sanctioned `// rtl-exempt:` exception with both-direction visual tests    erp-ui/no-physical-direction
+  15:25  error  Physical direction utility 'left-0' is forbidden in design-system and shared component code. Use logical utilities (ms-/me-/ps-/pe-/text-start/text-end/start-*/end-*) or add a sanctioned `// rtl-exempt:` exception with both-direction visual tests  erp-ui/no-physical-direction
+  15:25  error  Physical direction utility 'left-0' is forbidden in design-system and shared component code. Use logical utilities (ms-/me-/ps-/pe-/text-start/text-end/start-*/end-*) or add a sanctioned `// rtl-exempt:` exception with both-direction visual tests  erp-ui/no-physical-direction
+  19:31  error  Raw design value '#0F766E' is forbidden outside packages/ui/src/tokens — read a token (CSS custom property / theme utility) instead. Value changes need the DESIGN_TOKENS governance path                                                               erp-ui/no-raw-design-values
+  19:51  error  Raw design value '12px' is forbidden outside packages/ui/src/tokens — read a token (CSS custom property / theme utility) instead. Value changes need the DESIGN_TOKENS governance path                                                                  erp-ui/no-raw-design-values
+
+✖ 8 problems (8 errors, 0 warnings)
+
+UI_FIXTURE_EXIT_CODE=1
+
+/home/z/ERP_Sys/apps/web/app/__ui-violations__/app-rule-fixtures.ts
+  5:1  error  Deep import from '@erp/ui' ('@erp/ui/src/components/button') is forbidden — import the public surface ('@erp/ui', '@erp/ui/print', '@erp/ui/tokens', '@erp/ui/tokens.css', '@erp/ui/theme.css', '@erp/ui/fonts.css', '@erp/ui/density.css', '@erp/ui/lint', '@erp/ui/fixtures')  erp-ui/import-path
+
+✖ 1 problem (1 error, 0 warnings)
+
+APP_FIXTURE_EXIT_CODE=1

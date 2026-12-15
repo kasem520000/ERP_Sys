@@ -1,0 +1,210 @@
+PHASE-062 W-226 (T-17 — THE FULL LOCAL GATES, step 4 — the closure: every
+CLI + depcruise + the boundary negatives + the wave's evidence envelope) —
+THE WAVE CLOSED at the gates head
+b4becb6d7780d880c0161fb7fceb4f3f8fa836b4 (2026-12-15; the step-4 CLI family
+ran at that head, timestamps 02:37–03:06 UTC, and this closure commit —
+the wave's final head — lands the evidence envelope on top of it; the wave's
+four steps: 37473640 · 20a0e82e · b4becb6d · this commit). The full-gates
+shape: everything the plan's own §5 ledger split schedules to T-17 — the
+install/boot floor + the standing isolates + the chain-from-zero ×2 + the
+full 50-part DB sweep with the 062 chunks + the RLS A1–A10 re-proof + the
+OA-06 pagination evidence + the 8-package battery + typecheck + lint + every
+CLI incl. depcruise + the three boundary negatives — heap-2560 via
+NODE_OPTIONS, --concurrency=1 for the turbo packages, one part at a time,
+every verdict parsed from the vitest/CLI summary lines (the W-170 law,
+never the exit codes alone — the vitest 3.2.7 exit-0 pathology).
+
+[1] THE BOOT CHECK (step 1, commit 37473640; log
+    audit-evidence/phase062-w226/boot-check-w226.log): pnpm install
+    --frozen-lockfile +1,488 packages, REUSED 1,488, DOWNLOADED 0 (all
+    hardlinked from the 1.3G store, Done in 6.2s, node_modules 1.4G at ~62
+    MB disk) · the chromium-headless-shell-1248 floor + the headless LAUNCH
+    PROOF (the zatca-qr-decode §0a class cannot re-hit) · the binary floor:
+    tsx 4.23.15 · drizzle-kit 0.31.11 · embedded-postgres 16.14.0-beta.17
+    with its linux-x64 native package · vitest 3.2.7 · turbo 2.11.10 ·
+    eslint 9.39.5 · dependency-cruiser 16.10.4 · tsc 5.9.3 · THE 156
+    RECOUNT (the W-225 deferral discharged exactly as its log scheduled):
+    REPORT_CONTRACTS 156 · unique ids 156 · REGISTERED_PHASE_WINDOW 61 —
+    zero drift.
+
+[2] THE DB GATES (step 2, commit 20a0e82e; harness sweep-w226.sh /
+    run-part.sh / parts.json; the run sweep-w226.out; the ledger
+    progress-w226.log; every part log in audit-evidence/phase062-w226/):
+    PHASE 1 the 20 isolates standalone-first 20/20 GREEN, 132/132 tests ·
+    PHASE 2 the chain-from-zero proofs ×2 BOTH GREEN and IDENTICAL —
+    CHAIN_228_APPLIED (applied 228 = journal 228 = schema_version 228,
+    twice from a zero scratch PG), the 0228 EIGHT-keys+FOUR-flags proof
+    (permissions_total=467 · eight_keys=8 · owner=8/accountant=1/sales=1 ·
+    business + enterprise each [ux.excellence_suite, ux.print_studio,
+    platform.theming.branding, platform.theming.locales] · starter the
+    declared neutral zero, the F1 law), ux tables 12/12, check:rls OK —
+    484 catalog tables, SCRATCH_STOPPED exit=0 both runs · PHASE 3 the 30
+    chunk parts 30/30 GREEN, 6,172/6,172 (smoke 2,754 incl. the
+    identity-isolation A1–A10 re-proof 2,735 over the 484-table registry ·
+    a1 188 · a2 146 · a3 178 · a4 143 · a5 156 · a6 190 · a7 115 · a8 105
+    · a9 140 · a10 171 · a11 167 · a12 178 · a13 204 · a14 157 incl.
+    rls-attacks 9/9 · a15 172 · a16 140 · a17 158 · a18 213 · b1 111 ·
+    b2 63 · b3 64 · c1 70 · c2 15 · d1 28 · d2 21 · d3 23 · d4 21 ·
+    e1-pos-retail 60 · e2-ux-foundation 21 with U1–U8 — the A1–A10
+    registry arm, the FOUR extensions, the category widening, the
+    constraint floors, RLS A2/A3, the grants A5, the 0228 EIGHT keys +
+    FOUR flags at drift 467, the OA-06 EXPLAIN budgets P1–P5) — THE GRAND
+    TOTAL 6,304/6,304, 0 failed, 0 skipped (the W-205 skip floor), 0
+    todo, 50/50 parts GREEN.
+
+[3] THE UNIT BATTERY + TYPECHECK + LINT (step 3, commit b4becb6d; logs
+    unit-<pkg>-w226.log ×8 + typecheck-w226.log + lint-w226.log): THE
+    BATTERY 3,394/3,394 GREEN, 8 packages SEQUENTIAL — api 1,643/1,643
+    (133 files, 70.10s) · web 893/893 (148 files, 155.28s) · contracts
+    64/64 · ui 48/48 · domain-core 38/38 · sync-core 36/36 · mobile
+    398/398 (28 files, 28.99s) · desktop 274/274 — 0 failed · 0 skipped ·
+    0 todo, EVERY per-package number EXACTLY at the W-224 expectation
+    (the step-2 fix touched 1 production controller + DB-only spec files
+    — the unit counts held, zero drift), the known flake classes did NOT
+    re-hit (print-studio GREEN on the first window, web clean with its
+    memory headroom). TYPECHECK 8/8 GREEN (Tasks: 8 successful, 8 total,
+    1m24.127s, 0 cached, zero error lines, ZERO exit-137 — the preview
+    non-resident). LINT 8/8 GREEN (the same shape, 1m0.020s, 0 cached,
+    zero error lines, no lint catch this window — the W-224 repaired
+    classes stayed fixed).
+
+[4] THE CLI FAMILY (step 4, this window; logs cli-*-w226.log +
+    boundary-negative-*-w226.log + history-secrets.state.jsonl, timestamps
+    02:37–03:06 UTC): docs:validate 35/35 · id-ledger 0 errors (implemented
+    G 78 · INV 44 · BR 108; reservations 8 phases/2 ids; 68 phase docs, 95
+    claim ids, 2,517 reference ids) · permissions-drift 467 = 467 ·
+    i18n-parity ar = en = 10,818, no empty values · mobile-i18n ar = en =
+    371 · mobile-tokens parity 130/130 + derivations 50/50 ·
+    token-contrast all §16 pairs AA (29 PASS pairs + the one documented
+    EXEMPT: gray-400 placeholder 2.54:1, inactive use; two informational
+    WARNs — danger-700 computed 6.47 vs documented ~5.9, info-700 computed
+    6.7 vs documented ~6.3 — token-drift decision-record notes, both
+    pairs still PASS AA, disclosed below) · ui-catalog 39 component
+    exports ↔ 62 catalog rows · capabilities-matrix rows PASS 25 ·
+    DEFERRED 3 · n/a 16 (cells: PASS 42 · DEFERRED 8, annotated 0 +
+    matrix-derived 8 · online-only 18 · — 108; the matrix and the fixture
+    agree) · history-secrets 0 violations, 14,206 allowlisted fixture
+    hits across 13 documented allowlist paths — 207/581 commits sampled
+    (the last 200 + the 16 tag anchors phase/046–061), sliced 6/6 cold
+    windows (35+35+35+34+34+34 = 207 commits; 2,895+2,618+2,308+2,179+
+    2,176+2,030 = 14,206 allowlisted, 0 raw hits each slice), coverage
+    asserted EXACT, the resume state 207 per-commit records; the
+    authoritative full-history gate remains the CI gitleaks job (this
+    local substitute documents the pattern set + the fixture allowlist)
+    · observability 19 alerts linked / 11 dashboards / 37 metrics
+    conformant / retention documented (30 d hot / 1 y cold) / redaction
+    fail-closed · deps 11 manifests, 0 prod violations, 0 dev warnings ·
+    no-fabricated-rates 0 numeric rate literals (63 production files,
+    16,140 lines, the statutory-zero carriers exempt) · validate-manifests
+    13/13 (ids unique, versions semver, required_feature_keys non-empty)
+    · desktop-shell PASS (16 DesktopBridge members ↔ 15 Rust
+    #[tauri::command] fns ↔ 15 generate_handler! registrations, reverse
+    parity, 2/2 manifest routes, no key material — the crate compiles in
+    the desktop-release CI job) · mobile-shell PASS (9 toolchain packages
+    at the DR-P22-01 pins, 11/11 screens registered with no orphans, 139
+    imports validated, native/ never in the lockfile — the expo toolchain
+    compiles in the mobile-release CI job) · depcruise 0 dependency
+    violations — 3,259 modules, 24,208 dependencies cruised.
+
+[5] THE BOUNDARY NEGATIVES (step 4, this window — the W-225 ESLint
+    deferral CLOSED): boundary:negative-test — ESLint exits 1 on the
+    committed violating fixture ("apps-web importing apps-api violates
+    DEPENDENCY_RULES.md, boundaries/element-types" — ✖ 1 problem),
+    HARNESS_EXIT 0: the boundary's teeth proven ACTIVE ·
+    boundary:negative-i18n-test — the parity checker FAILS its committed
+    drifting fixture (missing in en: shell.empty + empty values:
+    shell.empty, 2 parity violations, CHECKER_EXIT=1, HARNESS_EXIT 0 —
+    NFR-001) · boundary:negative-ui-test — all FOUR rules fail their
+    fixtures (the UI fixture's 8 errors: no-raw-radix ·
+    no-physical-direction ×4 · no-raw-design-values ×2 ·
+    no-unused-expressions, exit 1; the app fixture's 1 error:
+    erp-ui/import-path on a deep '@erp/ui' import, exit 1; HARNESS_EXIT
+    0). W-225's log had scheduled the two ESLint-driven negatives onto
+    this wave ("they need the install") — both ran green-of-teeth here.
+
+THE HONEST DISCLOSURES:
+- THE CATCH — the W-216 RecordPlaneController DI regression: 15 parts RED
+  at the first sweep (isolate-soak, isolate-fcm, isolate-webhook-sweep +
+  chunks a1 a2 a4 a5 a6 a9 a10 a11 a14 a17 c1 c2; the standalone rerun
+  pass — rerun-red-w226.out — proved all 15 STILL RED: a real failure,
+  never a flake). The root cause: RecordPlaneController's constructor
+  injection WITHOUT an explicit @Inject(RecordPlaneService) —
+  emitDecoratorMetadata is absent under vitest/vite esbuild, the DI token
+  resolved undefined, NestJS init crashed the worker (ERR_IPC_CHANNEL_
+  CLOSED, no summaries — the *-RED.log specimens). It slipped through
+  the W-209…W-224 waves because NO DB window ran in any of them (the
+  W-221/W-223/W-224 no-local-PostgreSQL class — every wave disclosed its
+  DB gates as riding W-226; this wave was the first DB window since the
+  W-216 record-plane code landed). The fix: the explicit @Inject at the
+  controller + the W-220 WS-adapter harness mounts (36 __db__ spec files
+  — the app bootstrap mounts the WsAdapter, the test harness did not) +
+  the a6 identity-flows grants-pin reconciliation + the api-key-
+  lifecycle pin (below), committed with step 2's evidence; the post-fix
+  FULL re-sweep re-ran all 50 parts fresh (01:05–01:27 UTC) so every
+  green log sits at the fixed tree, the pre-fix failures preserved as
+  *-RED.log ×16.
+- THE SECOND CATCH — the 459 → 467 pin reconciliation (preserved at
+  db-chunk-a2-RED2.log): the post-fix re-sweep's ONLY red —
+  api-key-lifecycle.db.spec.ts:249 expected 459, received 467. NOT a
+  product failure (the catalog IS 467: matrix §3.38, the 0228 seed, the
+  drift CLI 467 = 467, both chain runs, and the sibling identity-flows
+  pin all hold 467) — the site lagged the same no-DB-window waves AND
+  sat MASKED behind the DI worker crash (the pin never even ran pre-fix;
+  EXIT=0 VERDICT=RED(exit=0 summary=1) — the W-170 law's own specimen).
+  The W-157/W-170/W-205 pin-site-lag class, this site's FIFTH lag —
+  fixed at the claim site with the dated note (never a silent edit),
+  repo-scanned clean of any other 459 pin, re-run strictly sequentially
+  standalone: GREEN 146/146, Test Files 20/20.
+- THE CONTAINER RESET between step 3 and step 4: the sandbox container was
+  RESET after step 3's push — the first step-4 attempt left ZERO
+  artifacts (no logs, no state). The recovery: remote main verified =
+  b4becb6d, the repo re-cloned, node_modules cold-reinstalled through the
+  pnpm store (24.1s, the store 1.3G — the hardlink floor held), and the
+  CLI family re-run in full at the recovered head (the 02:37–03:06
+  evidence). No gate rode the reset: every number in this log comes from
+  the recovered-tree runs.
+- THE PREVIEW SHAPE (disclosed in step 3's commit b4becb6d, carried
+  verbatim): the gates window opened with the sandbox preview
+  (/home/z/my-project — the SANDBOX's own Next dev server, not the
+  repo's) ALREADY DOWN — no listener on :3000, zero next/bun processes,
+  stale dev.pid, node_modules absent at the opening — the stop was NOT
+  ours to perform; the preview-stopped law held by MEASURED STATE through
+  every run; dmesg showed the container's own OOM-kill activity in the
+  step-2 window (a 2.27GB python MainThread killed ~01:04), the exit
+  cause not attributable from inside the container. The restoration rode
+  the sandbox's canonical .zcripts/dev.sh (bun install → db:push
+  in-sync → bun run dev → wait-for-3000 → the curl health check), the
+  server back up, HTTP/1.1 200 OK verified on localhost:3000 (repeated
+  200s in dev.log) — and re-verified healthy (200) at this step-4 close.
+- THE BOUNDARY-NEGATIVE DEFERRAL CLOSED: W-225's gates window had no
+  node_modules, so its two ESLint-driven boundary negatives
+  (boundary:negative-test + boundary:negative-ui-test) were deferred to
+  this wave ("they need the install") — both ran here with their teeth
+  proven ([5]); the i18n negative had already proven the checker class
+  at W-225.
+- THE TAILS' OWN ANOMALIES (disclosed, all sub-RED): the token-contrast
+  log carries two informational WARNs (danger-700 computed 6.47 vs
+  documented ~5.9; info-700 computed 6.7 vs documented ~6.3 — token
+  drift needing a decision record IF intended; both pairs PASS the AA
+  floor, exit 0) · the desktop-shell log's honest note: the Rust crate
+  compiles only in the desktop-release CI job (the export not built
+  locally — PASS with note) · the mobile-shell log's honest note: the
+  expo toolchain compiles only in the mobile-release CI job · the
+  history-secrets log's own note: the authoritative full-history gate is
+  the CI gitleaks job — the local substitute documents the pattern set +
+  fixture allowlist. Zero actual REDs in any tail: every verdict line
+  GREEN, every boundary fixture RED exactly as its proof requires.
+
+W-226 CLOSED at this head — the full local gates wave fully landed in its
+four steps: step 1 `37473640` (the boot-check + the 156 recount) · step 2
+`20a0e82e` (the DB gates 6,304/6,304 + THE CATCH + the fix) · step 3
+`b4becb6d` (the battery 3,394/3,394 + typecheck 8/8 + lint 8/8) · step 4
+this commit (the CLI family — 20 gates GREEN incl. depcruise 3,259
+modules / 24,208 deps — + the three boundary negatives with their teeth
+proven + the evidence envelope: GATES-SUMMARY.md + README.md, the 27
+new files + the 88 standing). Next per the wave ledger: W-227 (the
+closure — the completion report + THE TRIPLE FLIP: the
+IMPLEMENTATION_STATUS row → COMPLETE, the phase doc header, NEXT_ACTION
+→ PHASE-063, both planes + the docs canon CHANGELOG · CURRENT_STATE),
+then W-228 (the archive ERP_PLATFORM_PHASE062.zip + the tag phase/062).
+NOT production approval — تسليم لا قبول.
