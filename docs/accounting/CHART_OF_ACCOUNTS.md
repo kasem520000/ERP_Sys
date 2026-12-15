@@ -1,6 +1,6 @@
 # Chart of Accounts
 
-> **Status:** STABLE · **Owner:** Accounting Domain Architecture · **Updated:** 2026-10-28 · 2026-11-12 (PHASE-042 — purposes REWORK_EXPENSE/DOWNTIME_EXPENSE/PURCHASE_PRICE_VARIANCE/STANDARD_REVALUATION)
+> **Status:** STABLE · **Owner:** Accounting Domain Architecture · **Updated:** 2026-10-28 · 2026-11-12 (PHASE-042 — purposes REWORK_EXPENSE/DOWNTIME_EXPENSE/PURCHASE_PRICE_VARIANCE/STANDARD_REVALUATION) · 2026-12-15 (PHASE-063 W-238 — the Islamic-finance product-bound designated-account purposes ISLAMIC_FINANCE_COST/RECEIVABLE/PROFIT)
 
 ## 1. Structure
 
@@ -69,6 +69,9 @@ the tenant's accounts via `account_purposes` (1 active account per purpose per t
 | `DOWNTIME_EXPENSE` | Downtime (idle capacity) expense / مصروف التوقف (الطاقة المعطّلة) | Manufacturing (PHASE-042; template 5430, migration 0065 — required only when `manufacturing.downtime_posting = 'post'` and a record closes; fails closed `PURPOSE_NOT_MAPPED` — the G-42 policy-gated posting, BR-070) |
 | `PURCHASE_PRICE_VARIANCE` | Purchase price variance / انحراف سعر الشراء | Manufacturing standard costing (PHASE-042 L2-12/CR-45; template 5990, migration 0066 — the GRN variance leg when the received item carries an ACTIVE standard; standard-less receipts keep the legacy two-line shape) |
 | `STANDARD_REVALUATION` | Standard cost revaluation / إعادة تقييم التكلفة المعيارية | Manufacturing standard costing (PHASE-042 L2-12/CR-45; template 5995, migration 0066 — the contra on standard activate with `revaluateStock` over on-hand qty) |
+| `ISLAMIC_FINANCE_COST` | Islamic-finance cost account (the murabaha/tawarruq goods carrying account) / حساب تكلفة التمويل الإسلامي (حساب حامل البضاعة) | Islamic-finance module (PHASE-063 W-238, migration 0230 — a PRODUCT-BOUND designated ref, never a tenant-level `account_purposes` key: each `islamic_finance_products` row binds its own cost account, credited at the goods' cost in the recognition journal — G-79's own shape) |
+| `ISLAMIC_FINANCE_RECEIVABLE` | Islamic-finance markup-receivable account (the customer's deferred receivable at cost + FIXED markup) / حساب مديونية التمويل الإسلامي المؤجلة (التكلفة والربح الثابت) | Islamic-finance module (PHASE-063 W-238, migration 0230 — a PRODUCT-BOUND designated ref: debited at cost + fixed markup in the ONE recognition journal; the fixed markup is recognized ONCE and NEVER re-valued with time — G-79) |
+| `ISLAMIC_FINANCE_PROFIT` | Islamic-finance profit account (the fixed markup recognized once as profit) / حساب أرباح التمويل الإسلامي (الربح الثابت المعترف به مرة واحدة) | Islamic-finance module (PHASE-063 W-238, migration 0230 — a PRODUCT-BOUND designated ref: credited at the fixed markup in the recognition journal; zero interest by construction — no interest-bearing purpose exists in the pack, G-79's own register) |
 
 **Rules:** required purposes must be mapped before any module that uses them can post
 (the engine fails closed with `PURPOSE_NOT_MAPPED`, never posts to a fallback). Purposes

@@ -223,3 +223,72 @@ export class SeasonShiftPatternError extends DomainError {
     super("SEASON_SHIFT_PATTERN_INVALID", `Seasonal shift pattern refused: ${reason}`, { reason });
   }
 }
+
+// ---------------------------------------------------------------------------
+// PHASE-063 (W-238 — T-08, D-06 + D-07): the Islamic-finance family's
+// typed errors — the murabaha/tawarruq pack's validation floor + the
+// frozen lifecycle gate + THE SoD REFUSAL (the phase doc's own law:
+// creator ≠ poster — the creator never posts what they authored).
+// The family's two 0231-seeded keys are consumed at the routes (the
+// authoring plane vs the SoD poster key); the service floor below is
+// the SECOND separation — the register's own created_by stamp.
+// ---------------------------------------------------------------------------
+
+/** A product template or contract or settlement input is not a
+ * registrable shape (a bad structure, a colliding code/contract_no, a
+ * malformed amount, an unknown account/partner ref, a bad schedule
+ * bound) — the validation floor; never a guessed instrument. */
+export class IslamicFinanceInvalidError extends DomainError {
+  constructor(reason: string) {
+    super("ISLAMIC_FINANCE_INVALID", `Islamic finance refused: ${reason}`, { reason });
+  }
+}
+
+/** The instrument id does not resolve (foreign/unknown ids are
+ * 404-shaped — A7: RLS makes them indistinguishable). */
+export class IslamicFinanceNotFoundError extends DomainError {
+  constructor(kind: "product" | "contract" | "installment", id: string) {
+    super(
+      "ISLAMIC_FINANCE_NOT_FOUND",
+      `Islamic finance ${kind} not found: ${id}`,
+      { kind, id },
+    );
+  }
+}
+
+/** The requested lifecycle move is not one of the frozen transitions
+ * (the posting act is the ONLY draft → active entry; the settle act
+ * the only active → completed entry; the draft abort the only
+ * cancellation — an ACTIVE contract's journals reverse through the
+ * standing engine, never a register flip). */
+export class IslamicFinanceStateError extends DomainError {
+  constructor(details: {
+    contractId?: string;
+    productId?: string;
+    from: string;
+    to: string;
+  }) {
+    super(
+      "ISLAMIC_FINANCE_STATE_INVALID",
+      `Islamic finance ${details.contractId !== undefined ? `contract ${details.contractId}` : `product ${details.productId}`}: the move ${details.from} → ${details.to} is not a legal transition (the posting act is the only draft → active entry; an active contract's journals reverse through the standing engine — the reversals-only undo law)`,
+      details,
+    );
+  }
+}
+
+/** THE SoD REFUSAL (the phase doc's own law: creator ≠ poster): the
+ * posting act is refused for the contract's OWN AUTHOR — the creator
+ * never posts what they authored, with ZERO residue (no journal row,
+ * the contract stays draft). The permission plane's second key
+ * (localization.islamic-finance.post — an accountant posting an
+ * owner-authored contract is exactly the SoD shape) is the first
+ * separation; this register floor is the second. */
+export class IslamicFinanceSodError extends DomainError {
+  constructor(details: { contractId: string; createdBy: string; actorId: string }) {
+    super(
+      "ISLAMIC_FINANCE_SOD_REFUSED",
+      `Islamic finance posting refused (separation of duties): contract ${details.contractId} was authored by ${details.createdBy} — the creator never posts what they authored (a different poster holding localization.islamic-finance.post must post it)`,
+      details,
+    );
+  }
+}

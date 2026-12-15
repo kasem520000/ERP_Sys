@@ -9834,6 +9834,92 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/localization/season-windows",
     permission: "localization.seasons.manage",
   },
+  // PHASE-063 (W-238 — T-08, D-06 + D-07, dated 2026-12-15): THE
+  // ISLAMIC FINANCE PACK — the family's SECOND route plane (the
+  // murabaha/tawarruq registers): the product-template board (the
+  // CRUD + the retire move — the THREE pairwise-distinct account
+  // refs bound to the chart of accounts, G-79's own shape) + the
+  // contract register (the AUTHORING act with the DERIVED installment
+  // schedule + the reads + the DRAFT abort) + the deferred schedule's
+  // reads + settle. THE SOD LAW (the phase doc's own law: creator ≠
+  // poster) splits the keys at the routes: the AUTHORING plane rides
+  // the family's 0231-seeded localization.islamic-finance.manage
+  // ("never the posting act") while the two FINANCIAL acts — the
+  // contract POST (the ONE recognition journal through the standing
+  // posting engine: DR the designated markup-receivable at cost +
+  // fixed markup · CR the designated cost · CR the designated
+  // Islamic-finance-profit — zero interest by construction) + the
+  // installment SETTLE (the register flip that never re-values
+  // anything) — ride the SoD poster key
+  // localization.islamic-finance.post (an accountant posting an
+  // owner-authored contract is exactly the SoD shape; the service
+  // floor refuses the creator's own post typed, with zero residue).
+  // Every route rides the family flag localization.islamic_finance at
+  // the controller's RequireFeature (an unflagged tenant gets the
+  // typed feature refusal, never a half-family). NO new permission
+  // key (the drift count stays 472 = 472; BOTH keys are W-230's
+  // 0231-seeded grants, consumed never re-registered).
+  // ROUTE_PERMISSIONS 1,754 → 1,766 (the family's twelve rows).
+  {
+    method: "POST",
+    path: "/api/v1/localization/islamic-finance/products",
+    permission: "localization.islamic-finance.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/localization/islamic-finance/products",
+    permission: "localization.islamic-finance.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/localization/islamic-finance/products/:id",
+    permission: "localization.islamic-finance.manage",
+  },
+  {
+    method: "PATCH",
+    path: "/api/v1/localization/islamic-finance/products/:id",
+    permission: "localization.islamic-finance.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/localization/islamic-finance/products/:id/retire",
+    permission: "localization.islamic-finance.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/localization/islamic-finance/contracts",
+    permission: "localization.islamic-finance.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/localization/islamic-finance/contracts",
+    permission: "localization.islamic-finance.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/localization/islamic-finance/contracts/:id",
+    permission: "localization.islamic-finance.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/localization/islamic-finance/contracts/:id/post",
+    permission: "localization.islamic-finance.post",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/localization/islamic-finance/contracts/:id/cancel",
+    permission: "localization.islamic-finance.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/localization/islamic-finance/contracts/:id/installments",
+    permission: "localization.islamic-finance.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/localization/islamic-finance/contracts/:id/installments/:seqNo/settle",
+    permission: "localization.islamic-finance.post",
+  },
 ];
 
 /**

@@ -1918,6 +1918,32 @@ deferred-post + batch-print surfaces' own planes at W-233.
 > (fail-closed inert when unflagged — NO route of its own). The web surfaces ride the
 > next step's own increment.
 
+> **[Dated 2026-12-15 (PHASE-063 W-238 — T-08, the Islamic finance pack; the family's
+> SECOND route plane): ROUTE_PERMISSIONS 1,754 → 1,766 — TWELVE routes, split across the
+> family's TWO 0231-seeded keys by THE SoD LAW (the phase doc's own law: creator ≠
+> poster). NO new permission key (the drift count stays 472 = 472).]** The murabaha/
+> tawarruq registers' own plane under `/api/v1/localization/islamic-finance` — the
+> product-template board (`products` POST/GET/GET:id/PATCH:id + `:id/retire` — the
+> THREE pairwise-distinct account refs bound to the chart of accounts, G-79's own
+> shape) + the contract register (`contracts` author/GET/GET:id/`:id/post`/`:id/cancel`)
+> + the deferred schedule (`:id/installments` GET + `:id/installments/:seqNo/settle`).
+> TEN rows ride `localization.islamic-finance.manage` (the AUTHORING plane — the
+> 0231 seed's own letter: "never the posting act"); the TWO financial acts — the
+> contract POST (the ONE recognition journal through the STANDING posting engine: DR
+> the designated markup-receivable at cost + fixed markup · CR the designated cost ·
+> CR the designated Islamic-finance-profit, zero interest by construction) + the
+> installment SETTLE (the register flip that never re-values anything — the fixed
+> markup was recognized once at the post) — ride the SoD poster key
+> `localization.islamic-finance.post` (an accountant posting an owner-authored
+> contract is exactly the SoD shape). The service floor beneath: the posting act
+> refuses the contract's OWN AUTHOR typed (`ISLAMIC_FINANCE_SOD_REFUSED`) with ZERO
+> residue — the register's `created_by` stamp is the second separation, the keys the
+> first. Every route rides the family flag `localization.islamic_finance` at the
+> controller's RequireFeature (W-230's closed catalog, CONSUMED — an unflagged tenant
+> gets the typed feature refusal, never a half-family). The G-79 golden + the DB
+> acceptance land at the wave's step 2 (the house ATOMIC law — the golden + its
+> writer in the same wave).
+
 ## 4. Segregation of duties & approval limits
 
 1. **Creator ≠ approver** for every approval-separated action, unless the tenant enables
