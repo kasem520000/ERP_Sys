@@ -1,0 +1,283 @@
+PHASE-063 W-243 (T-13 — THE ARABIC-INDIC NUMERALS COMPLETION, step 2 — THE
+GATES WINDOW + the evidence envelope) — the wave's gates at the final head
+3514e3e9 (2026-12-15, tree clean, remote = local: the step-1 push receipt
+aab1d713..3514e3e9 main -> main, re-verified by fetch at the close). The
+wave's commits: step 1 `3514e3e9` — the rendering plane (NEW
+apps/web/lib/numerals.ts 147 + NEW apps/web/lib/numerals-preference.ts 37)
++ the fourteen wired surfaces (7 pages: dashboard · partners · pos ·
+pos/floor · reports · sales/invoices + the [id] detail; 7 components:
+owner-dashboard · partners-table · pos-counter · pos-floor ·
+report-workspace · sales-invoices · invoice-lines-table) + the picker
+completion (the type re-exported from the single pure source + the two
+standing-law notes) + i18n +2 keys + the two new suites + the picker/
+report-workspace updates + the packages/ui money.ts doc-note + the three
+RTL/LOCALIZATION docs notes — 27 entries; step 2 this window — the gates +
+this evidence envelope ALONE. THE FORWARD REFERENCE HONORED: lib/numerals.ts
+lines 61-65 point HERE for the per-font digit-shape verification record —
+the LIVE fontTools run's output is recorded VERBATIM below (never
+fabricated; the authored NUMERALS_FONT_VERIFICATION record CONFIRMED by
+the run, glyph-for-glyph). The wave shape: the touched families (web +
+packages/ui) + the standing fast CLIs + the typechecks/lint, one gate at a
+time, every verdict PARSED from the vitest/CLI summary lines (the W-170
+law), the preview localhost:3000 RESIDENT + UNTOUCHED throughout (HTTP 200
+at the open 21:29:29 UTC and at the close 21:34:36 UTC; the STOP branch
+never fired — both typechecks first-run green beside the live preview).
+
+[1] THE NEW + TOUCHED WEB SUITES standalone (the wave's own increment
+    first, the standalone discipline): numerals 8/8 (the digit-shape law
+    at the codepoint level — the Arabic-Indic block exactly U+0660-U+0669
+    in digit order, the Eastern U+06F0-U+06F9, the two blocks disjoint ·
+    every ASCII digit mapped to its exact form · THE EASTERN NEVER-EMITTED
+    LAW · the western identity floor · the honest preference read · the
+    two block checkers · THE EXPORT LAW — the CSV builder keeps ASCII for
+    values the formatter maps · the per-font record pinned as data) ·
+    numerals-rendering 10/10 (the document surface 3 · the list surface 3
+    — THE EXPORTS' ASCII LAW: the SAME row whose display cell renders
+    Arabic-Indic exports RAW canonical ASCII · the print surface 3 —
+    screen = paper, checkNo stays ASCII · the dashboard surface 2 · each
+    with the byte-identical DEFAULT floor) · numerals-picker 4/4 (the
+    live rendering note — stored at 062, rendered at 063 + the two
+    standing-law notes) · report-workspace 4/4 (the Arabic-Indic
+    cells/totals with the ISO date + identifier ASCII — RTL_AND_LTR §5)
+    — TOGETHER 4 files / 26 tests ALL GREEN, exit 0, 5.89s.
+
+[2] THE FULL WEB BATTERY: Test Files 175 passed (175) · Tests 1,069
+    passed (1,069) — exit 0, 183.03s — the W-242 baseline 173/1,049 + the
+    wave's EXACT parsed increment +2 files (numerals + numerals-rendering)
+    / +20 tests (8 + 10 + the report-workspace +2; the picker's one test
+    REWRITTEN in place — count unchanged 4, the storage-note test became
+    the live-rendering-note test).
+
+[3] THE UI BATTERY (money.ts touched — the doc-note): Test Files 3
+    passed (3) · Tests 48 passed (48) — exit 0, 2.77s — UNCHANGED from
+    the standing 3/48 baseline (the helpers' canonical ASCII/grouping
+    base intact; the display layer maps digits through formatNumerals).
+
+[4] THE WEB TYPECHECK — the pinned heap-2560 direct tsc (NODE_OPTIONS=
+    --max-old-space-size=2560, tsc --noEmit -p tsconfig.json at apps/web)
+    exit 0 FIRST RUN, ZERO diagnostics, beside the RESIDENT preview (the
+    STOP branch NOT needed this window).
+
+[5] THE API TYPECHECK — the pinned heap-2560 direct tsc exit 0, ZERO
+    diagnostics (zero api files touched this wave; the api battery stands
+    at the W-241 baseline 145/1,792 — the FULL sweep rides W-244).
+
+[6] THE WEB LINT: eslint . exit 0 — ZERO errors, ZERO warnings.
+
+[7] docs:validate: 35/35 checks passed — exit 0 (the three RTL/
+    LOCALIZATION docs notes re-proved; re-run at the final head).
+
+[8] check:id-ledger: 0 errors, 0 warnings — implemented G 79 · INV 44 ·
+    BR 108 | reservations 8 phases, 1 id (the ONE remaining reservation
+    is INV-045, PHASE-064's — never written here, لا كتابة خارجها) | 68
+    phase docs scanned (95 claim ids, 2,517 reference ids). The
+    implemented G 79 UNCHANGED — this wave adds NO golden row (G-79 stays
+    the phase's one and only; its golden rides W-244's full DB sweep).
+
+[9] check:permissions-drift: OK — matrix 472 keys, seed 472 keys —
+    472 = 472 zero-drift (the numerals preference rides the SESSION
+    plane by design — NO permission key, NO route: the master plan §0b's
+    own per-user rendering floor, the 062 accessibility-floor precedent;
+    the wave adds ZERO keys and ZERO routes).
+
+[10] check:i18n-parity: ar=11,104 keys, en=11,104 keys — 11,104 =
+     11,104, 100% key parity, no empty values — the W-242 baseline
+     11,102 + the wave's 2 new keys (localesNumeralsShapeNote +
+     localesNumeralsExportNote — the two standing-law notes the plan's
+     own letter mandates beside the preference; the picker's
+     localesNumeralsRenderNote REWORDED in place — a value edit, not a
+     new key; every key present on ALL THREE sides: interface + ar +
+     en; the dispatch's "11,102 + 2 = 11,104?" question answered by
+     BOTH parsed sides: ar=11,104 AND en=11,104).
+
+[11] check:mobile-i18n: ar=371 keys, en=371 keys — 371 = 371, no empty
+     values — UNCHANGED (the canon spine assigns T-13 to the web
+     display plane; the mobile parity suite stays standing).
+
+[12] The sandbox preview at localhost:3000 (the canonical my-project
+     app — NEVER the ERP app): RESIDENT + UNTOUCHED the whole window —
+     HTTP 200 at the open (21:29:29 UTC) and at the close (21:34:36
+     UTC). The durable arrangement held; the STOP branch never fired
+     (no typecheck OOM — first-run greens beside the live preview).
+
+THE FONT VERIFICATION — the live run's output VERBATIM (the forward
+reference honored; python3 fontTools 4.62.1 getBestCmap() over every
+normal-style subset face of the weights packages/ui/src/fonts.css
+imports, the shipped @fontsource 5.3.0 set; the run happened BEFORE
+the step-1 commit, against the identical tree that became 3514e3e9):
+
+W-243 PER-FONT DIGIT-SHAPE VERIFICATION - shipped @fontsource 5.3.0 set
+blocks: Arabic-Indic U+0660-U+0669 (exactly ten digits) | Eastern Arabic-Indic U+06F0-U+06F9 (exactly ten digits)
+faces scanned: every normal-style subset file of the weights packages/ui/src/fonts.css imports
+tool: python3 fontTools 4.62.1 getBestCmap() per woff2 face
+
+=== IBM Plex Sans Arabic ===
+  ibm-plex-sans-arabic-arabic-400-normal.woff2 [arabic]: arabic-indic 10/10, eastern 10/10  [glyphs: uni0660,uni0661,uni0662,uni0663,uni0664,uni0665,uni0666,uni0667,uni0668,uni0669]  [glyphs: uni06F0,uni06F1,uni06F2,uni06F3,uni06F4,uni06F5,uni06F6,uni06F7,uni06F8,uni06F9]
+  ibm-plex-sans-arabic-cyrillic-ext-400-normal.woff2 [cyrillic-ext]: arabic-indic 0/10, eastern 0/10
+  ibm-plex-sans-arabic-latin-400-normal.woff2 [latin]: arabic-indic 0/10, eastern 0/10
+  ibm-plex-sans-arabic-latin-ext-400-normal.woff2 [latin-ext]: arabic-indic 0/10, eastern 0/10
+  ibm-plex-sans-arabic-arabic-500-normal.woff2 [arabic]: arabic-indic 10/10, eastern 10/10  [glyphs: uni0660,uni0661,uni0662,uni0663,uni0664,uni0665,uni0666,uni0667,uni0668,uni0669]  [glyphs: uni06F0,uni06F1,uni06F2,uni06F3,uni06F4,uni06F5,uni06F6,uni06F7,uni06F8,uni06F9]
+  ibm-plex-sans-arabic-cyrillic-ext-500-normal.woff2 [cyrillic-ext]: arabic-indic 0/10, eastern 0/10
+  ibm-plex-sans-arabic-latin-500-normal.woff2 [latin]: arabic-indic 0/10, eastern 0/10
+  ibm-plex-sans-arabic-latin-ext-500-normal.woff2 [latin-ext]: arabic-indic 0/10, eastern 0/10
+  ibm-plex-sans-arabic-arabic-600-normal.woff2 [arabic]: arabic-indic 10/10, eastern 10/10  [glyphs: uni0660,uni0661,uni0662,uni0663,uni0664,uni0665,uni0666,uni0667,uni0668,uni0669]  [glyphs: uni06F0,uni06F1,uni06F2,uni06F3,uni06F4,uni06F5,uni06F6,uni06F7,uni06F8,uni06F9]
+  ibm-plex-sans-arabic-cyrillic-ext-600-normal.woff2 [cyrillic-ext]: arabic-indic 0/10, eastern 0/10
+  ibm-plex-sans-arabic-latin-600-normal.woff2 [latin]: arabic-indic 0/10, eastern 0/10
+  ibm-plex-sans-arabic-latin-ext-600-normal.woff2 [latin-ext]: arabic-indic 0/10, eastern 0/10
+  ibm-plex-sans-arabic-arabic-700-normal.woff2 [arabic]: arabic-indic 10/10, eastern 10/10  [glyphs: uni0660,uni0661,uni0662,uni0663,uni0664,uni0665,uni0666,uni0667,uni0668,uni0669]  [glyphs: uni06F0,uni06F1,uni06F2,uni06F3,uni06F4,uni06F5,uni06F6,uni06F7,uni06F8,uni06F9]
+  ibm-plex-sans-arabic-cyrillic-ext-700-normal.woff2 [cyrillic-ext]: arabic-indic 0/10, eastern 0/10
+  ibm-plex-sans-arabic-latin-700-normal.woff2 [latin]: arabic-indic 0/10, eastern 0/10
+  ibm-plex-sans-arabic-latin-ext-700-normal.woff2 [latin-ext]: arabic-indic 0/10, eastern 0/10
+  FAMILY VERDICT: arabic-indic 10/10, eastern 10/10, ten-distinct-glyphs-per-block=YES, blocks-glyph-disjoint=YES
+
+=== Inter ===
+  inter-cyrillic-400-normal.woff2 [cyrillic]: arabic-indic 0/10, eastern 0/10
+  inter-cyrillic-ext-400-normal.woff2 [cyrillic-ext]: arabic-indic 0/10, eastern 0/10
+  inter-greek-400-normal.woff2 [greek]: arabic-indic 0/10, eastern 0/10
+  inter-greek-ext-400-normal.woff2 [greek-ext]: arabic-indic 0/10, eastern 0/10
+  inter-latin-400-normal.woff2 [latin]: arabic-indic 0/10, eastern 0/10
+  inter-latin-ext-400-normal.woff2 [latin-ext]: arabic-indic 0/10, eastern 0/10
+  inter-vietnamese-400-normal.woff2 [vietnamese]: arabic-indic 0/10, eastern 0/10
+  inter-cyrillic-500-normal.woff2 [cyrillic]: arabic-indic 0/10, eastern 0/10
+  inter-cyrillic-ext-500-normal.woff2 [cyrillic-ext]: arabic-indic 0/10, eastern 0/10
+  inter-greek-500-normal.woff2 [greek]: arabic-indic 0/10, eastern 0/10
+  inter-greek-ext-500-normal.woff2 [greek-ext]: arabic-indic 0/10, eastern 0/10
+  inter-latin-500-normal.woff2 [latin]: arabic-indic 0/10, eastern 0/10
+  inter-latin-ext-500-normal.woff2 [latin-ext]: arabic-indic 0/10, eastern 0/10
+  inter-vietnamese-500-normal.woff2 [vietnamese]: arabic-indic 0/10, eastern 0/10
+  inter-cyrillic-600-normal.woff2 [cyrillic]: arabic-indic 0/10, eastern 0/10
+  inter-cyrillic-ext-600-normal.woff2 [cyrillic-ext]: arabic-indic 0/10, eastern 0/10
+  inter-greek-600-normal.woff2 [greek]: arabic-indic 0/10, eastern 0/10
+  inter-greek-ext-600-normal.woff2 [greek-ext]: arabic-indic 0/10, eastern 0/10
+  inter-latin-600-normal.woff2 [latin]: arabic-indic 0/10, eastern 0/10
+  inter-latin-ext-600-normal.woff2 [latin-ext]: arabic-indic 0/10, eastern 0/10
+  inter-vietnamese-600-normal.woff2 [vietnamese]: arabic-indic 0/10, eastern 0/10
+  inter-cyrillic-700-normal.woff2 [cyrillic]: arabic-indic 0/10, eastern 0/10
+  inter-cyrillic-ext-700-normal.woff2 [cyrillic-ext]: arabic-indic 0/10, eastern 0/10
+  inter-greek-700-normal.woff2 [greek]: arabic-indic 0/10, eastern 0/10
+  inter-greek-ext-700-normal.woff2 [greek-ext]: arabic-indic 0/10, eastern 0/10
+  inter-latin-700-normal.woff2 [latin]: arabic-indic 0/10, eastern 0/10
+  inter-latin-ext-700-normal.woff2 [latin-ext]: arabic-indic 0/10, eastern 0/10
+  inter-vietnamese-700-normal.woff2 [vietnamese]: arabic-indic 0/10, eastern 0/10
+  FAMILY VERDICT: arabic-indic 0/10, eastern 0/10, ten-distinct-glyphs-per-block=NO, blocks-glyph-disjoint=YES
+
+=== IBM Plex Mono ===
+  ibm-plex-mono-cyrillic-400-normal.woff2 [cyrillic]: arabic-indic 0/10, eastern 0/10
+  ibm-plex-mono-cyrillic-ext-400-normal.woff2 [cyrillic-ext]: arabic-indic 0/10, eastern 0/10
+  ibm-plex-mono-latin-400-normal.woff2 [latin]: arabic-indic 0/10, eastern 0/10
+  ibm-plex-mono-latin-ext-400-normal.woff2 [latin-ext]: arabic-indic 0/10, eastern 0/10
+  ibm-plex-mono-vietnamese-400-normal.woff2 [vietnamese]: arabic-indic 0/10, eastern 0/10
+  ibm-plex-mono-cyrillic-500-normal.woff2 [cyrillic]: arabic-indic 0/10, eastern 0/10
+  ibm-plex-mono-cyrillic-ext-500-normal.woff2 [cyrillic-ext]: arabic-indic 0/10, eastern 0/10
+  ibm-plex-mono-latin-500-normal.woff2 [latin]: arabic-indic 0/10, eastern 0/10
+  ibm-plex-mono-latin-ext-500-normal.woff2 [latin-ext]: arabic-indic 0/10, eastern 0/10
+  ibm-plex-mono-vietnamese-500-normal.woff2 [vietnamese]: arabic-indic 0/10, eastern 0/10
+  FAMILY VERDICT: arabic-indic 0/10, eastern 0/10, ten-distinct-glyphs-per-block=NO, blocks-glyph-disjoint=YES
+
+=== SUMMARY (the NUMERALS_FONT_VERIFICATION ground truth) ===
+  IBM Plex Sans Arabic: arabicIndic=true, eastern=true (ten distinct glyphs each, blocks glyph-disjoint: YES)
+  Inter: arabicIndic=false, eastern=false
+  IBM Plex Mono: arabicIndic=false, eastern=false
+
+THE FONT-VERIFICATION VERDICT (parsed from the run above, the authored
+NUMERALS_FONT_VERIFICATION record CONFIRMED — never fabricated):
+- IBM Plex Sans Arabic (the AR default): ALL TEN Arabic-Indic digits
+  (U+0660-U+0669) AND all ten Eastern forms (U+06F0-U+06F9) present in
+  the arabic-subset face of EVERY shipped weight (400/500/600/700), as
+  DISTINCT glyphs — ten distinct glyph names per block, the two blocks
+  glyph-disjoint (uni0660..uni0669 never shares a glyph with
+  uni06F0..uni06F9) — the two shapes NEVER conflate in the shipped
+  Arabic face. The numerals.ts record {arabicIndic:true, eastern:true}
+  is TRUE.
+- Inter (Latin) AND IBM Plex Mono (the amounts face): NEITHER block in
+  ANY shipped subset face (0/10 across every weight and subset) —
+  Latin-only faces; Arabic-Indic digits in Latin/mono cells render
+  through the browser's own fallback chain (the digits still render —
+  the fallback law — but not from the Latin faces' glyphs). The
+  numerals.ts record {arabicIndic:false, eastern:false} ×2 is TRUE.
+- THE FIRST-RUN SCRIPT CATCH (disclosed, a harness class never a
+  finding): the verification script's first pass carried a fencepost
+  bug (the scanned ranges ran 0x0660-0x066F/0x06F0-0x06FF — sixteen
+  codepoints each, folding the Arabic percent sign/decimal separator/
+  thousands separator glyphs into the count); the corrected run (the
+  exact ten-digit ranges above) is the recorded output. The bug
+  affected only the FIRST script's counting, never the tree (zero
+  repo files involved) and never the verdict — both runs' glyph sets
+  contain all ten digit glyphs of both blocks in IBM Plex Sans Arabic.
+
+THE HONEST DISCLOSURES (verbatim, the wave's own record):
+
+- THE OA-01 CLOSURE STATEMENT: OA-01 is CLOSED at this wave — the
+  062-stored per-user flag (user_ui_preferences.numerals, the W-209
+  column, the W-222 picker's storage surface) now RENDERS: an
+  arabic-indic user sees ٠١٢٣٤٥٦٧٨٩ across the numeric display plane
+  (the fourteen surfaces: the dashboards, the partner lists, the POS
+  counters + floor guest checks, the report workspace's cells and
+  totals, the invoice lists + the invoice detail's line table), while
+  identifiers and ISO dates stay ASCII (RTL_AND_LTR §5's always-latn
+  class) and the DEFAULT 'western' renders byte-identical to before
+  (the un-wired-embed floor). The master plan §427's own line — "OA-01
+  numerals: W-243 (the 062-stored flag consumed, exports
+  ASCII-preserved)" — is delivered exactly.
+
+- THE ASCII-EXPORT LAW (asserted in the suite, not just documented):
+  machine-readable export fields NEVER localize digits — the same
+  partners row whose DISPLAY cell renders Arabic-Indic exports RAW
+  canonical ASCII (the export button's CSV payload asserted
+  codepoint-level in numerals-rendering.test.tsx), and the pure
+  module's own CSV-builder test in numerals.test.ts pins the law at
+  the builder seam. Parsability preserved — an arabic-indic user's
+  exports still parse by every machine consumer.
+
+- THE EASTERN-SHAPE NEVER-EMITTED LAW: the formatter maps to the
+  Arabic-Indic block U+0660-U+0669 ONLY; the Eastern Arabic-Indic
+  ۰۱۲۳۴۵۶۷۸۹ (U+06F0-U+06F9 — the Persian/Urdu vocabulary) is
+  documented in the module and DELIBERATELY NEVER EMITTED — pinned at
+  the codepoint level (the digit-shape law test + the never-emitted
+  test), and the shipped-font verification proves the two shapes are
+  glyph-distinct in the Arabic face (they can never silently conflate
+  into the wrong numerals).
+
+- THE I18N COUNT DELTA (disclosed): the standing baseline 11,102 moved
+  to 11,104 (+2, the two standing-law note keys on all three
+  dictionary sides); the render-note key was reworded IN PLACE (a
+  value edit, not a new key) — the parity check itself green (100%
+  parity, no empty values). check:mobile-i18n 371 UNCHANGED.
+
+- THE API-BATTERY SCOPE (disclosed): the wave touches web +
+  packages/ui (one doc-note) + docs only — ZERO api files modified
+  (the api typecheck re-run as the shared safety, exit 0). The FULL
+  api battery stands at its W-241 baseline 145/1,792 and rides W-244's
+  full sweep; the FULL web battery is captured fresh at [2] (175/1,069).
+
+- NO-DB-WINDOW (zero migrations — the chain stays 231; zero DB specs
+  touched; the G-79 golden rides W-244's full DB sweep, the W-240 note
+  stands). The 062-stored column is CONSUMED read-only — no schema
+  change this wave by design.
+
+- NOTHING ELSE hit this window — every gate GREEN on the FIRST RUN at
+  the final tree; no stop-branch, no restore, no lint catch, no drift,
+  no orphan; the step-1 verification itself was also all-first-run
+  green (the expected authored-defect pattern did NOT materialize —
+  disclosed honestly, the only catches this wave were the disclosed
+  first-pass script fencepost above and nothing in the tree); the disk
+  floor comfortable (2.7G free against the 1.4G floor).
+
+THE DELIVERED CONSTANTS (the wave's ledger): the chain 231 · the drift
+472 = 472 · ROUTE_PERMISSIONS 1,769 · SESSION_ROUTES 73 · PUBLIC_ROUTES
+33 · NAV_ITEMS 198 (17 groups) — ALL UNCHANGED (the wave adds no
+route/permission/nav surface) · the web battery 173/1,049 → 175/1,069
+(+2 files +20 tests) · the ui battery 3/48 UNCHANGED · the api battery
+145/1,792 UNCHANGED (no api file touched) · i18n 11,102 → 11,104 (+2)
+· mobile 371 · docs 35/35 · the id-ledger implemented G 79 · the
+registry 159 / the window 62 UNCHANGED · THE FONT VERIFICATION: IBM
+Plex Sans Arabic arabicIndic=true/eastern=true (ten distinct glyphs
+each, blocks glyph-disjoint), Inter + IBM Plex Mono false/false
+(Latin-only — the browser-fallback law).
+
+W-243 CLOSED — T-13 delivered in the wave's two commits: 3514e3e9
+(step 1 — the rendering plane + the fourteen surfaces + the picker +
+the font verification) + this window (step 2 — the gates + this
+evidence envelope, the forward reference honored). Next per the wave
+ledger: W-244 (the full local gates wave — T-14). NOT production
+approval — تسليم لا قبول.
