@@ -1,0 +1,206 @@
+PHASE-063 W-233 (T-03 — THE PRAYER-TIME HINTS, step 2 — THE GATES
+WINDOW + the evidence envelope) — the wave's gates re-run at the
+final head 4c7427fb (2026-12-15, timestamps 08:14–08:31 UTC; the
+wave's two steps: step 1 `4c7427fb` the api pure service + the
+verbatim web mirror + the hint chip + the two job planes + the
+fail-closed flag read + the i18n +7 keys ×2 + the provenance
+artifact · step 2 this window the gates + the evidence envelope).
+The wave shape: the touched family (the FULL api unit battery —
+the new pure service + its spec — + the FULL web unit battery —
+the mirror + the chip + the two extended surfaces) + the standing
+fast CLIs + typecheck/lint for BOTH touched workspaces (heap-2560
+via NODE_OPTIONS, one gate at a time, every verdict PARSED from
+the vitest/CLI summary lines, the W-170 law). NO DB run this
+window (the wave is a pure computed service + flag-gated
+informational rendering — zero migrations, zero tables, zero
+registers, zero stores; the chain stays 231, the DB substrate
+frozen at the W-230 foundation; the standing DB isolates + the
+063 chunks ride W-244's full sweep per the gates law, the W-224
+no-DB-window precedent class).
+
+[1] THE WAVE'S OWN FAMILY, re-run at the final head:
+    (a) the FULL api unit battery: Test Files 135 passed (135) ·
+    Tests 1,681 passed (1,681) — 1,663 + the wave's +18 (the
+    prayer-times suite, four arms: the ANCHORS — the disclosed
+    algorithm's independently derived output (Mecca 2026-12-15
+    all six · Riyadh solstice · the equinoxes · Sana'a below the
+    band · Cairo winter · Amman · the leap-day 2028-02-29) · the
+    INVARIANTS — schedule order · equinox symmetry on ROUNDED
+    minutes · the Isha interval rule in-band (exactly Maghrib +
+    90) + angular out-band · determinism · coordinate form ≡ city
+    form · the offset shift · the order sweep across every shipped
+    city at the seasonal extremes · the EDGES — the polar day/night
+    typed refusals + the input floor (the shipped computation
+    range 1900–2200, the coordinate bounds, the clock bounds) ·
+    the DISCIPLINE — the REQUIRES_VERIFICATION marker + the
+    official source travel with every result + the capitals-table
+    resolution (unknown → the DEFAULT Mecca, never a guess)). The
+    standalone runs this window: 18/18 GREEN (run at the authoring
+    verification AND re-run after the provenance-note comment
+    edit — both parsed green).
+    (b) the FULL web unit battery: Test Files 157 passed (157) ·
+    Tests 964 passed (964) — 944 + the wave's +20 (the mirror
+    suite 8 — incl. the CROSS-SUITE ANCHOR IDENTITY: Mecca
+    2026-12-15 EQUALS the api suite's pins · the chip suite 5 —
+    the AR/EN informational status block · the past-Isha
+    tomorrow's-Fajr labeling · the polar-day typed refusal caught
+    → the honest unsupported note + the official source · the
+    snapshot derivation · the pos-counter suite 4 — incl. THE D-11
+    DRAIN PROOF (the offline sync-queue drain fires WITH the chip
+    rendered — hints only, never blocking) + the flag-OFF floor
+    (the queue card byte-identical, the drain still fires) + the
+    no-deferred-posts floor (no card → no chip even flag-ON) · the
+    print-studio-board +3 (11 standing → 14: the chip on the
+    payslip tab · THE D-11 BATCH PROOF (the batch act fires
+    byte-identically WITH the chip) · the flag-OFF floor)).
+
+[2] docs:validate: 35/35 checks passed (python3
+    scripts/validate_docs.py — the wave touched no docs; the
+    localization docs canon rides W-242 per the wave ledger).
+
+[3] check:id-ledger: 0 errors, 0 warnings — implemented G 78 ·
+    INV 44 · BR 108 | reservations 8 phases, 2 ids (the live
+    pair: G-79 063's own, the canon row lands ATOMIC with the
+    T-08 writer at W-238 · INV-045 064's, never written here,
+    لا كتابة خارجها) | 68 phase docs scanned (95 claim ids,
+    2,517 reference ids).
+
+[4] check:permissions-drift: OK — matrix 472 keys, seed 472 keys
+    — 472 = 472 zero-drift (the 0231 authority standing; the wave
+    adds NO permission key: NO route, NO controller — the hints
+    render on the EXISTING surfaces' own routes).
+
+[5] check:i18n-parity: ar=10,853 keys, en=10,853 keys — 10,853 =
+    10,853, no empty values (10,846 + the wave's +7 — the
+    prayerHint* family: nextLabel · tomorrow · cityTimes ·
+    methodNote · verifyTitle · onlyNote · unsupported, AR/EN
+    both). PARSED REALITY: the task dispatch's "+27" was the raw
+    diff-LINE count on dictionaries.ts (interface + comments +
+    both catalogs); the KEY count is +7 per side (10,846 →
+    10,853) — the pin here is the CLI's own parsed output.
+
+[6] check:mobile-i18n: ar=371 keys, en=371 keys — 371 = 371, no
+    empty values (mobile 371 UNCHANGED — the plan's own
+    disclosure: the canon assigns the localization tasks to web).
+
+[7] typecheck: GREEN ×2 — the api workspace (tsc --noEmit -p
+    tsconfig.json, exit 0) AND the web workspace (tsc --noEmit
+    -p tsconfig.json, exit 0), both heap-2560 via NODE_OPTIONS ·
+    lint: GREEN ×2 — the api (eslint ., exit 0) AND the web
+    (eslint ., exit 0).
+
+[8] The sandbox preview at localhost:3000: found DOWN at the
+    window's open (HTTP 000 — no response), restarted FIRST via
+    the canonical boot (.zscripts/dev.sh: bun install →
+    db:push → bun run dev → the wait loop + health check — HTTP
+    200 at 08:14:07 UTC), then resident throughout the gates
+    window (HTTP 200 verified at the window's close 08:31; ~2.5G
+    RAM available; no exit-137 anywhere in the window — the
+    stop-the-preview law had no trigger). Disk 3.0G free.
+
+THE HONEST DISCLOSURES:
+
+- THE TWO PRIOR AGENT EXPIRIES (the wave's authorship history,
+  disclosed at every step): (1) the first prior agent authored
+  step 1 fully; (2) the second verified + repaired it
+  (07:24–08:10, including an api↔web computation-identity check
+  via /tmp/cmp.sh — whose extraction at its last write differed
+  by ONE trailing `};` line, suspected an extraction artifact)
+  but its session expired BEFORE the final tests ran and BEFORE
+  the commit — its last edits (08:07–08:09) were NEVER run, and
+  the 17-entry step-1 set sat UNCOMMITTED at this window's open.
+  This window (the third): re-ran EVERYTHING from scratch — both
+  full batteries, every standalone spec, typecheck/lint ×2, the
+  mirror check re-derived independently, the CLIs — and every
+  gate came back GREEN ON THE FIRST RUN. ZERO new catches this
+  window (the prior agent's repairs hold; nothing merged
+  unverified — the uncommitted-authorship class is the same
+  W-232 precedent's: the authoring is prior sessions', the
+  verification/re-proof is this wave's own).
+
+- THE MIRROR LAW VERIFICATION (finished at this window's open):
+  the one trailing `};` difference RESOLVED as the extraction
+  artifact it was suspected to be — the api file's re-export
+  block close (`export { … };`, the seam's own closing brace)
+  that the extraction filter (`rg -v '^export {'`, removing only
+  the block's OPENING line) left behind. Proven by DIRECT READ
+  of both files + the re-run with the re-export seam excluded:
+  the computation section (from the `// -- the shipped computation
+  range` marker to the end, comments stripped) is CODE-IDENTICAL
+  — 324/324 lines, ZERO diff. The data substrate likewise
+  identical (73/73 lines: the names · the nine-city capitals
+  table + the DEFAULT Mecca · the official-source pointer · the
+  resolver), and the two error classes (PRAYER_TIMES_INPUT_INVALID
+  · PRAYER_TIMES_NOT_COMPUTABLE) are inlined in the mirror
+  VERBATIM from localization-errors.ts. No file changes were
+  needed — the mirror law holds as authored.
+
+- THE PROVENANCE SCRIPT PLACEMENT (the dispatch's own question,
+  answered against the repo's conventions): agent-ctx/ carries
+  ONLY the planning/handoff .md canon — git ls-files shows NO
+  script ever tracked there, and its gitignore only carves
+  agent-ctx/local/ (workspace-local); the one-off
+  verification-artifact precedent IS the evidence envelope
+  (audit-evidence/phase063-plan/chain-from-zero-w230.mjs, W-230).
+  The provenance script therefore MOVED:
+  agent-ctx/tmp/prayer_anchors.py → audit-evidence/phase063-plan/
+  w233-prayer-anchors.py, with the placement note in its header
+  (and the spec's fixture-provenance note updated to point at
+  the committed path). The script is the INDEPENDENT Python
+  implementation of the same published NOAA formulas used ONCE
+  at authoring time to derive the spec's anchor fixtures — its
+  output re-verified HERE at the final head (Mecca 2026-12-15:
+  fajr 05:29 · dhuhr 12:16 · isha 19:11 — machine-matching BOTH
+  suites' pins, api and web). W-231's table provenance was the
+  committed documented construction itself (the generator as
+  module code, machine-checked by the suite's provenance arm);
+  W-233's class is the one-off derivation aid, and the evidence
+  envelope is its home — the choice disclosed here and in the
+  step-1 commit.
+
+- NO ROUTE, NO KEY, NO FLAG REGISTRATION, NO TABLE (the
+  mandate's own letter): the localization.hijri.prayer-hints
+  sub-flag rides W-230's closed catalog — CONSUMED here (the
+  hints plane's OWN entitlements read, fail-closed OFF: a failed
+  read · an absent sub-flag · an absent PARENT family flag each
+  → null and the surface renders byte-identical to its
+  pre-W-233 form), never re-registered. ROUTE_PERMISSIONS stays
+  1,742 keys-seed-first; the drift 472 = 472 standing; the chain
+  stays 231; ZERO migrations. G-79 never here (the W-238 atomic
+  reservation untouched — the id-ledger's own 0-error verdict).
+
+- THE D-11 LAW, SPEC-ASSERTED (not narrated): both job planes
+  carry the never-blocking proof IN THE SUITE — the pos-counter
+  suite's THE D-11 DRAIN PROOF (the offline drain fires WITH the
+  chip rendered) + the print-studio suite's THE D-11 BATCH PROOF
+  (the batch act fires byte-identically WITH the chip) + both
+  planes' flag-OFF floors — parsed green above.
+
+- THE BATTERY COUNT (the plan's honest-inventory line): the api
+  family 1,663 → 1,681 (+18) · the web family 944 → 964 (+20:
+  the mirror suite 8 · the chip suite 5 · the pos-counter suite 4
+  · the print-studio-board +3) · ui 48 · mobile UNTOUCHED — the
+  full 8-workspace battery re-run rides W-244 per the gates law
+  (this window re-ran the touched family + the standing fast
+  CLIs + both touched workspaces' typecheck/lint only).
+
+W-233 CLOSED at this head — T-03 delivered in two steps: step 1
+`4c7427fb` (the api pure prayer-times service + the shipped
+data substrate + the typed refusals + the 18-test four-arm
+spec · the verbatim web mirror + its cross-suite anchor test ·
+the passive PrayerHintChip · the two job planes wired — the
+DEFERRED-POST sync-queue card + the BATCH-PRINT payslip tab ·
+the fail-closed flag read resolvePrayerHintsSurface · the i18n
++7 keys ×2 · the provenance artifact
+audit-evidence/phase063-plan/w233-prayer-anchors.py) · step 2
+this window (the gates + this evidence envelope). THE DELIVERED
+CONSTANTS: the chain 231 UNCHANGED · the drift 472 = 472
+UNCHANGED · ROUTE_PERMISSIONS 1,742 UNCHANGED
+(keys-seed-first) · i18n 10,853 = 10,853 (+7 this wave) ·
+mobile 371 UNCHANGED · the web battery 964 · the api battery
+1,681. Next per the wave ledger: W-234 (T-04 — the Tafqeet
+platform: the versioned pure service (the currency-unit map as
+data, fractions, dual/plural grammar) + the golden test set
+(numbers → exact Arabic strings incl. the legal-adjacent cheque
+amounts) + the native-Arabic reviewer sign-off BEFORE merge).
+NOT production approval — تسليم لا قبول.
