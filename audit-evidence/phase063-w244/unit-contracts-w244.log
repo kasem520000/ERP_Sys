@@ -1,0 +1,16 @@
+
+> @erp/contracts@0.1.0 test /home/z/ERP_Sys/packages/contracts
+> vitest run
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/packages/contracts
+
+ ✓ src/__tests__/industry-manifests.test.ts (45 tests) 83ms
+ ✓ src/__tests__/navigation-registry.test.ts (14 tests) 11ms
+ ✓ src/__tests__/contracts.test.ts (11 tests) 6ms
+
+ Test Files  3 passed (3)
+      Tests  70 passed (70)
+   Start at  23:15:13
+   Duration  1.15s (transform 292ms, setup 0ms, collect 537ms, tests 100ms, environment 0ms, prepare 161ms)
+

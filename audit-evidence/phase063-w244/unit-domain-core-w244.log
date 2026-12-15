@@ -1,0 +1,19 @@
+
+> @erp/domain-core@0.1.0 test /home/z/ERP_Sys/packages/domain-core
+> vitest run
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/packages/domain-core
+
+ ✓ src/__tests__/money.test.ts (11 tests) 6ms
+ ✓ src/__tests__/property.test.ts (6 tests) 80ms
+ ✓ src/__tests__/quantity-rate.test.ts (7 tests) 5ms
+ ✓ src/__tests__/calendar-date.test.ts (6 tests) 16ms
+ ✓ src/__tests__/uuidv7.test.ts (4 tests) 23ms
+ ✓ src/__tests__/result-errors.test.ts (4 tests) 3ms
+
+ Test Files  6 passed (6)
+      Tests  38 passed (38)
+   Start at  23:15:24
+   Duration  1.42s (transform 159ms, setup 0ms, collect 322ms, tests 133ms, environment 1ms, prepare 317ms)
+
