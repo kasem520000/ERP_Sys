@@ -1,0 +1,13 @@
+W-228 THE ARCHIVE + THE TAG — the verification record (same-session at the closure head 2aebba9a)
+
+BUILD: 8,799 tracked files at 2aebba9a − the TWENTY-EIGHT standing zips (034_FINAL…061) = 8,771 members + THE COMMIT_HASH FILE FIRST (2aebba9a0297300a18932e70a76370c00b5b6dea...) = 8,772 entries · 40,604,380 bytes (38.7 MB) ZIP_DEFLATED per explicit ZipInfo entry · ZERO directory entries — FLAT · no zip comment · unzip -t: No errors detected
+
+BYTE-VERIFICATION (from the zip side, against the git blobs at the closure head): 8,771/8,771 ALL BYTE-IDENTICAL
+COMMIT_HASH FIRST: verified (names[0] == COMMIT_HASH, its content == the closure head's full hash)
+NO ZIP INSIDE THE ZIP: verified (أرشفة الأرشيف ممنوعة)
+
+THE CROSS-ARCHIVE PROOF vs the 061 zip: 8,475 common members — 8,325 byte-identical + 150 differing == EXACTLY the git-modified set 584da29f..2aebba9a (zero unexpected mutations) · 296 new (the W-208…W-228 additions, git-added minus the standing 061 zip) · 1 retired (apps/web/components/item-detail-tabs.tsx — the W-215 absorption)
+
+THE STANDING ZIPS UNTOUCHED: TWENTY-EIGHT standing zips (034_FINAL…061) compared against their state at the phase/061 tag — 28/28 IDENTICAL (no archive-in-archive, no re-compression)
+
+THE TAG phase/062 at the archive commit (DELIVERY, never acceptance — the standing ruling)
