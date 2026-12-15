@@ -1,0 +1,233 @@
+PHASE-063 W-241 (T-11 — THE YEMEN WORKSHEETS, step 2 — THE GATES
+WINDOW + the evidence envelope) — the wave's gates at the final head
+91ebb373 (2026-12-15; the prior session's g1–g7 captures 19:22:33–
+19:24:35 UTC + this successor session's fresh g9 lint ~20:06 UTC +
+fresh g8 typecheck ~20:07 UTC — the IDENTICAL head, tree clean,
+remote = local verified by ls-remote). The wave's commits: step 1
+`91ebb373` — the two report contracts (the sales-tax fold contract +
+the zakat-al-mal contract) + the query surface + the registration
+(the registry 157 → 159, the §13 window 62 standing) + the DB spec
+S1–S6 + the 14 pin flips + the D-09 discipline; step 2 this window —
+the gates + this evidence envelope ALONE. The wave shape: the touched
+family's FULL api battery + the wave's NEW DB spec standalone (the
+DB plane — disclosed below) + the standing fast CLIs + the api
+typecheck/lint, one gate at a time, every verdict PARSED from the
+vitest/CLI summary lines (the W-170 law). WINDOW CONTINUITY
+(disclosed first): the gates window spans TWO agent sessions — the
+prior session ran g1–g7 GREEN at this head, then EXPIRED MID-GATE
+(g8's exit-0 left CLAIMED-BUT-UNCAPTURED — its capture file landed 0
+bytes; g9 NEVER invoked; this envelope never written; the step-1
+commit left UNPUSHED at the expiry); this successor session verified
+the head + the clean tree, confirmed the push carried through
+(ls-remote 91ebb373 = local, no force), restored the broken preview
+(below), then finished g8 + g9 with real captures — the two sessions'
+verdicts are the wave's ONE continuous gates record at the identical
+head.
+
+[1] THE FULL api battery: Test Files 145 passed (145) · Tests 1,792
+    passed (1,792) — exit 0, 76.82s, 19:22:33–19:23:50 UTC (the
+    capture /tmp/w241-g1-battery.log). THE HONEST CORRECTION carried
+    from step 1, verbatim: the dispatch's expectation 146/1,798
+    counted the yemen suite inside the unit battery, but the suite is
+    a DB-PLANE spec (src/__db__/localization/) that vitest.config's
+    own CI split excludes from the unit battery — src/__db__/** runs
+    through test:db only — so the wave's parsed increment rides the
+    DB plane standalone ([2] below) and the battery HOLDS at the
+    W-240 baseline 145/1,792 (the estimate-band class, the W-239
+    precedent of the +17-vs-~40 correction). NEVER a unit-suite
+    regression — the increment accounted at the DB plane.
+
+[2] THE NEW yemen DB spec standalone (test:db — the embedded
+    PostgreSQL 16 at the migrated head 231; clean boot + clean
+    fast-shutdown teardown, zero /tmp/erp-* orphans at the open and
+    at the close): Test Files 1 passed (1) · Tests 6 passed (6) —
+    exit 0, 10.09s, 19:23:55–19:24:06 UTC (the capture
+    /tmp/w241-g2-yemen.log; the re-run via the DIRECT vitest binary
+    after the killed-invocation catch, disclosed below) — the wave's
+    six S1–S6 proofs: S1 the registration (the registry validates 159
+    against the boot rule's known-permission catalog, the window 62
+    standing) · S2 the sales-tax computation on the real
+    PostingService-seeded Yemeni book (four balanced journals over a
+    Yemeni chart — the per-account bases VERBATIM from the SQL fold,
+    the Decimal-exact totals: sales base 300,000 · purchases base
+    70,000 · output tax 15,000 · input credit 3,500 · net payable
+    11,500) · S3 the zakat computation incl. THE BELOW-NISAB HONEST
+    0.0000 (the above-nisab arm 230,000 × 2.5% = 5,750.0000 EXACTLY;
+    the real 20,000 small book under the same 85,000 caller-supplied
+    nisab renders the HONEST 0.0000, the nisab law's own
+    re-derivation compared 0.0000 = 0.0000) · S4 the param floor
+    (every missing or malformed rate/nisab input refused typed at
+    the run seam, never silently defaulted) · S5 the permission floor
+    (a session without the family key refused) · S6 the honest empty
+    board + the isolation floor (a Yemeni tenant with NO posted
+    entries renders the empty board all-PASS; the three tenants' run
+    rows never cross — RLS). (Step 1's own window also carried the
+    MIRROR TRIO standalone — consolidation-contracts + reporting-unit
+    + report-pack-wiring — Test Files 3 passed (3) · Tests 53 passed
+    (53) exit 0; the battery at [1] subsumes the trio at the head.)
+
+[3] docs:validate: 35/35 checks passed — exit 0, 19:24:28 UTC (the
+    capture /tmp/w241-g3-docs.log; REPORT_CATALOG.md's two rows + the
+    dated head note from the step-1 increment re-proved here).
+
+[4] check:id-ledger: 0 errors, 0 warnings — implemented G 79 ·
+    INV 44 · BR 108 | reservations 8 phases, 1 id (the ONE remaining
+    reservation is INV-045, PHASE-064's — never written here, لا
+    كتابة خارجها) | 68 phase docs scanned (95 claim ids, 2,517
+    reference ids) — exit 0, 19:24:28 UTC (the capture
+    /tmp/w241-g4-ledger.log). The implemented G 79 UNCHANGED — this
+    wave adds NO golden row (G-79 stays the phase's one and only; the
+    G-79 golden rides W-244's full DB sweep).
+
+[5] check:permissions-drift: OK — matrix 472 keys, seed 472 keys —
+    472 = 472 zero-drift (both contracts ride the country-pack
+    family's 0231-seeded EXISTING key localization.country-packs.
+    manage — the §12 module-register reuse rule: consumed never
+    re-registered, NO new key, no matrix edit) — exit 0, 19:24:34
+    UTC (the capture /tmp/w241-g5-drift.log).
+
+[6] check:i18n-parity: ar=11,090 keys, en=11,090 keys — 11,090 =
+    11,090, 100% key parity, no empty values — exit 0, 19:24:35 UTC
+    (the capture /tmp/w241-g6-i18n.log; UNCHANGED — the wave is the
+    api plane alone, zero dictionary lines; the worksheets' web/i18n
+    surfaces ride their own waves per the plan's NAV budget).
+
+[7] check:mobile-i18n: ar=371 keys, en=371 keys — 371 = 371, no
+    empty values — exit 0, 19:24:35 UTC (the capture
+    /tmp/w241-g7-mobile.log; UNCHANGED — the canon spine assigns
+    T-11 to api).
+
+[8] typecheck: api GREEN — the pinned heap-2560 direct tsc
+    (NODE_OPTIONS=--max-old-space-size=2560, the direct tsc binary,
+    tsc --noEmit -p tsconfig.json at apps/api) exit 0 FIRST RUN in
+    37.9s, ZERO diagnostics (the capture /tmp/w241-g8-tsc.log: 0
+    bytes) — RE-CAPTURED THIS WINDOW at ~20:07 UTC: the prior
+    session's exit-0-in-~59s was CLAIMED-BUT-UNCAPTURED at the
+    mid-gate expiry (its capture file landed 0 bytes); this
+    successor's fresh run at the identical head carries the real
+    captured verdict. THE STOP BRANCH NOT NEEDED — no memory-law kill
+    this run (the envelope varies run-to-run, disclosed; W-240's
+    window passed first run beside the same preview too).
+
+[9] lint: api GREEN — eslint . exit 0, ZERO errors ZERO warnings
+    (the capture /tmp/w241-g9-lint.log: the four pnpm header lines
+    alone, no eslint finding) — CAPTURED THIS WINDOW at ~20:06 UTC:
+    g9 was NEVER invoked at the prior session's expiry; this
+    successor's run is the wave's own FIRST real captured verdict.
+    Both fresh gates GREEN on the FIRST RUN — no retry, no catch.
+
+[10] The sandbox preview at localhost:3000 (the canonical my-project
+    app — NEVER the ERP app): BROKEN AT THE OPEN — the prior
+    session's leftover `next dev --webpack -p 3000` was serving
+    HTTP 500 off a half-baked .next (ENOENT manifests; behind it an
+    earlier turbopack panic on a corrupted task db). THE
+    RESTORATION, in full (this window's biggest catch, all of it
+    infra, ZERO repo effect): the canonical procedure first (kill
+    the dev processes + full .next + node_modules/.cache wipe +
+    fresh `bun run dev`) → HTTP 200 verified — then the corrupted-
+    task-db panic class STRUCK AGAIN mid-window (turbopack's redb
+    task db losing its .sst files: "Failed to restore task data
+    (corrupted database or bug)" on the /_error compile); the
+    mission's retry-once (kill + wipe + fresh start + 60s warmup)
+    → HTTP 200 verified TWICE — then the class struck a THIRD time
+    at the close check. THE ROOT CAUSE, isolated forensically: the
+    environment PRUNES the workspace .next mid-run (probe files
+    planted in .next/dev survive minutes, but whole build trees
+    vanish within ~a minute of being written — a fresh production
+    build's .next/standalone vanished between build-exit-0 and the
+    start attempt); the missing-.sst/ENOENT-manifest failures in
+    BOTH bundlers (turbopack AND the prior session's webpack run)
+    are that pruner racing the dev server's on-demand compiles —
+    the same environment class, never a repo or product defect.
+    THE DURABLE CURE: the production build (next build, exit 0 in
+    12.4s) + the standalone output copied OUT of the pruned
+    workspace to /tmp/myproject-preview (self-contained, 74M) +
+    `bun server.js` on :3000 → HTTP 200 in 2–40ms, the unknown
+    route the prebuilt 404 in 10ms, static assets 200, STABLE
+    across the 60s+ re-check — and when the pruner struck the
+    workspace .next AGAIN, the /tmp-served preview never flinched.
+    The preview is the user's panel surface only — the ERP app
+    itself was NEVER touched by any of this.
+
+THE HONEST DISCLOSURES (verbatim, the wave's own record):
+
+- THE RE-AUTHORING DISCLOSURE (carried verbatim from step 1's own
+  commit record — the environment's own record): the environment's
+  pfs-bootstrap DELETED the prior uncommitted authoring — the remote
+  NEVER carried it; this is the plan-faithful re-authoring (the
+  25-file shape: 4 new — the two contracts + the query surface + the
+  DB spec — and 21 modified +107/−22, the W-237 pattern + the D-09
+  discipline held throughout; nothing else carried).
+
+- THE D-09 RATE-LABEL LAW (binding — the master plan's own letter):
+  the Yemen worksheets = two report contracts under the verification
+  discipline — computation shapes shipped, rates and thresholds
+  REQUIRES_VERIFICATION until confirmed against official sources,
+  labels that make unverified rates impossible to mistake for
+  confirmed ones; EVERY rate input and the nisab threshold are
+  REQUIRED caller params with NO default, never a fabricated
+  authority figure, and the below-nisab base renders the honest
+  0.0000 — never a blank, never a fabricated minimum, never a
+  pro-rated figure. THE JURISDICTION PROVENANCE: the tenant's own
+  registered country + base currency — a label, never an authority.
+  THE SHARIA BOUNDARY (the W-239 D-06/DF-10 precedent verbatim): the
+  platform ships ACCOUNTING STRUCTURES, NOT RELIGIOUS RULINGS — the
+  zakatable-asset determination, the hawl convention, and the
+  deductions are the owner's own Sharia-board ruling to confirm
+  against the official sources.
+
+- THE 146/1,798 → 145/1,792 HONEST CORRECTION (at [1]): the yemen
+  suite is a DB-plane spec through test:db — never a unit-battery
+  regression; the battery holds at the W-240 baseline, the increment
+  accounted at the DB plane (1/6).
+
+- THE MID-GATE AGENT EXPIRY + THE UNPUSHED-COMMIT CATCH (this
+  window's own continuity record): the prior gates session expired
+  mid-gate (g8 claimed-but-uncaptured, g9 never run, the envelope
+  unwritten) AND the step-1 commit sat UNPUSHED at the expiry — the
+  successor session pushed it (no force), verified ls-remote = local
+  (91ebb373), and finished the gates with real captures. Every
+  verdict above is a real parsed capture at the one head.
+
+- THE STEP-1 INFRA CATCHES (carried verbatim, all INFRA/HARNESS
+  classes, never product defects): (a) THE STALE DATADIR — the prior
+  died run's 1.2G dead PG datadir /tmp/erp-api-testdb + its socket +
+  state file removed BEFORE any DB run (the postmaster long gone —
+  the mission's own law); (b) THE PNPM-SHIM CATCH — the environment's
+  rebuilt PATH lost the global pnpm binary: the DB global-setup's
+  spawnSync("pnpm") died exit null (ENOENT — the migrate step never
+  spawned); the working shim ~/.npm-global/bin/pnpm created over the
+  corepack 9.15.9 cache entry (the same binary `corepack pnpm`
+  resolves to; `pnpm --version` → 9.15.9 re-verified this window);
+  (c) THE KILLED FULL-DB INVOCATION — the first `pnpm --filter
+  @erp/api run test:db -- <file>` did NOT forward the file filter
+  (the ENTIRE DB suite launched), hit the harness's 600s timeout and
+  was killed mid-soak; the killed run's datadir orphans removed
+  before the clean re-run, and the re-run via the direct vitest
+  binary applied the filter properly: 1/6 exit 0 — an invocation
+  class, never a test failure.
+
+- THE BROKEN-PREVIEW RESTORATION CLASS (this window's own catch, the
+  full record at [10]): the environment's workspace-.next pruner
+  broke BOTH bundlers' dev servers; restored durably via the
+  /tmp-served production standalone — the preview healthy, the ERP
+  app never touched.
+
+- NO-DB-WINDOW (carried): zero migrations — the chain stays 231; the
+  G-79 golden rides W-244's full DB sweep (the W-240 note stands).
+
+- NOTHING ELSE hit this window — the fresh g8 + g9 both GREEN on the
+  FIRST RUN; no drift, no orphan, no lint catch, no DB residue.
+
+THE DELIVERED CONSTANTS (the wave's own ledger): the chain 231 · the
+drift 472 = 472 · the registry 157 → 159 (the 14 pin flips) · the §13
+window 62 standing · ROUTE_PERMISSIONS 1,769 UNCHANGED (the
+worksheets ride the report engine's own routes — no new route this
+wave) · the api battery 145/1,792 UNCHANGED (the honest correction;
+the wave's increment at the DB plane 1/6) · i18n 11,090 = 11,090
+UNCHANGED · mobile 371 · docs 35/35 · the id-ledger implemented G 79 ·
+NAV_ITEMS 197 UNCHANGED (the worksheets' nav rows ride W-242's NAV
+budget per the plan). W-241 CLOSED — T-11 delivered in the wave's two
+commits: 91ebb373 (step 1) + this window (the gates + this evidence
+envelope). Next per the wave ledger: W-242 (T-12 — the GCC matrix +
+OM/BH VAT + the docs canon). NOT production approval — تسليم لا قبول.
