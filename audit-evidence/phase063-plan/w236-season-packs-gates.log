@@ -1,0 +1,299 @@
+PHASE-063 W-236 (T-06 — THE SEASON PACKS, step 3 — THE GATES
+WINDOW + the evidence envelope) — the wave's gates re-run at the
+final head 231f6117 (2026-12-15, timestamps 14:00:03–14:12:39 UTC;
+the wave's three steps: step 1 `765ddac3` the season domain + the
+api plane + the 043/045 hooks + the 12 routes (the api battery
+143/1,767 · the season db spec 13/13 · ROUTE_PERMISSIONS 1,742 →
+1,754) · step 2 `231f6117` the web surfaces + the NAV row + the
+i18n keys (the web battery 167/1,021 · i18n 10,978) · step 3 this
+window the gates + this evidence envelope). The wave shape: the
+FULL api battery + the FULL web battery + the contracts battery +
+the season-packs DB spec standalone (the sequential embedded
+PostgreSQL 16 — the wave's own ONE DB window, zero migrations, the
+chain stays 231) + the standing fast CLIs + the api/web
+typecheck/lint (one gate at a time, every verdict PARSED from the
+vitest/CLI summary lines, the W-170 law, the preview localhost:3000
+RESIDENT + UNTOUCHED, HTTP 200 throughout).
+
+[1] THE FULL api unit battery: Test Files 143 passed (143) ·
+    Tests 1,767 passed (1,767) — exit 0, 76.40s, 14:00:04–14:01:21
+    UTC. The W-236 step-1 baseline 143/1,767 re-proved at the final
+    head: the W-235 baseline 141/1,745 → +2 files +22 (the two new
+    season suites), exactly the plan's api-plane increment. The
+    wave's api suites ride inside: season-packs 11 (the floors +
+    the Umm al-Qura derivation pins + the day-proportional spread +
+    the 12 route rows) · season-demand 11 (the in-place lift law:
+    100 → 140.000000 exact, kind + lineage preserved, the inert
+    floors, the 6dp exactness, the no-double-lift, the
+    determinism).
+
+[2] THE FULL web battery: Test Files 167 passed (167) · Tests
+    1,021 passed (1,021) — exit 0, 185.33s, 14:01:30–14:04:35 UTC.
+    The step-2 baseline 167/1,021 re-proved at the final head: the
+    W-235 baseline 160/987 → +7 files +34 (the seven new season
+    suites — seasons-surface 4 · season-pack-shift 6 ·
+    season-packs-board 7 · season-pack-form 5 · season-pack-profiles
+    6 · season-pack-budget 4 · season-packs-nav-rows 2 — the
+    brief's own +~60 parse corrected to the reality +34 at step 2).
+
+[3] THE contracts battery: Test Files 3 passed (3) · Tests 66
+    passed (66) — exit 0, 1.21s, 14:04:44–14:04:45 UTC
+    (navigation-registry 10 — the NAV_ITEMS 195 → 196 constant
+    re-proved at BOTH pin sites, the row's own declared-row exact +
+    the count; industry-manifests 45 · contracts 11).
+
+[4] THE SEASON-PACKS DB SPEC standalone (the wave's own DB window,
+    the sequential embedded PostgreSQL 16): season-packs.db.spec.ts
+    — 1 file passed (1) · 13 tests passed (13), exit 0, 7.51s,
+    14:05:00–14:05:08 UTC. The embedded PG 16 booted on its own
+    Unix socket against the migrated head and tore down CLEAN —
+    zero /tmp/erp-* orphans at the open (verified BEFORE the run)
+    and zero left behind after the teardown (verified again). The
+    five layers green at the final head: L1 the register through
+    the REAL service with the Umm al-Qura-derived window · L2 THE
+    SEEDED RAMADAN ACCEPTANCE — the control run 100, THE LIFT 140
+    through the same reorder kernel (the in-place law's own
+    evidence, the lifted MPS line as the run's own drill-down),
+    the window/lifecycle gates INERT (the MPS line stays EXACTLY
+    100), the FLAG GATE inert-then-lifted, the profile remove
+    stops the feed · L3 the shift pattern through the REAL 045
+    engine — 30 days, MANUAL preserved, the weekday mapping exact +
+    the typed refusals · L4 the DRAFT budget + the exact 4dp spread
+    11000/3666.6667/19000/6333.3333 + the out-of-year refusal ·
+    L5 THE OA-06 043-REORDER-JOIN EXPLAIN EVIDENCE — the hook's
+    own join riding its dedicated season index on the realistic
+    400-pack + 400-profile corpus (RUNS, not skips — the skip floor
+    honored, nothing skipped).
+
+[5] docs:validate: 35/35 checks passed — exit 0, 14:05:11–14:05:12
+    UTC (the wave touched no docs; the localization docs canon
+    rides W-242 per the wave ledger).
+
+[6] check:id-ledger: 0 errors, 0 warnings — implemented G 78 ·
+    INV 44 · BR 108 | reservations 8 phases, 2 ids (the live pair
+    unchanged: G-79 lands ATOMIC with the T-08 writer at W-238 ·
+    INV-045 064's, never written here, لا كتابة خارجها) | 68 phase
+    docs scanned (95 claim ids, 2,517 reference ids) — exit 0,
+    14:05:23 UTC.
+
+[7] check:permissions-drift: OK — matrix 472 keys, seed 472 keys —
+    472 = 472 zero-drift (the twelve new routes bind the EXISTING
+    0231-seeded key localization.seasons.manage — NO new key, no
+    matrix edit needed; the flag rides W-230's closed catalog,
+    CONSUMED never re-registered) — exit 0, 14:05:25 UTC.
+
+[8] check:i18n-parity: ar=10,978 keys, en=10,978 keys — 10,978 =
+    10,978, 100% key parity, no empty values (10,859 + the wave's
+    +119 seasonPacks* keys — the board + the card + the form + the
+    derivations + the acts + the confirms + the honest floors — both
+    dictionaries) — exit 0, 14:05:27 UTC.
+
+[9] check:mobile-i18n: ar=371 keys, en=371 keys — 371 = 371, no
+    empty values (mobile 371 UNCHANGED — the canon's own
+    disclosure: the localization tasks are assigned to web) — exit
+    0, 14:05:31 UTC.
+
+[10] typecheck: api GREEN — with the honest ESCALATION
+     disclosure: the pinned heap-2560 run (NODE_OPTIONS=--max-old-
+     space-size=2560, tsc --noEmit -p tsconfig.json) was
+     KERNEL-OOM-KILLED 1× this window (exit 137 at 14:05:42–
+     14:06:12 — a killed run is not a verdict), the standing
+     W-235 / W-236-step-1 class: tsc RSS peaks ~2.40–2.45G against
+     ~2.45G available BESIDE THE RESIDENT PREVIEW — AND THE
+     ESCALATION BEYOND THE STEP-1 FIT: the step-1-disclosed honest
+     fit heap-2300 was ITSELF KERNEL-OOM-KILLED 3× this window
+     (exit 137 at 14:06:16–14:06:53 · 14:07:42–14:08:23 ·
+     14:09:18–14:10:00 — the third via the direct
+     node_modules/.bin/tsc binary, one fewer wrapper process,
+     still killed: this window's envelope is tighter than step
+     1's — at the 2300 ceiling V8 delays GC until the old space
+     approaches 2300 and the ~2.48G RSS peak exceeds the ~2.45G
+     available with the preview live; the step-1 window fit 2300,
+     this window does not) — and the honest fit THIS window:
+     --max-old-space-size=2250 completed exit 0 in 52s
+     (14:10:05–14:10:57), the same tsc, the same tsconfig, the
+     preview RESIDENT + UNTOUCHED (HTTP 200 verified immediately
+     before and after — the memory law's stop-the-preview branch
+     NEVER triggered, the preview never stopped, never restarted);
+     the 2200 pincer stands from step 1 (the tree has grown past
+     the 2200 JS-heap ceiling — the W-235 fallback heap-2200
+     V8-heap-OOMs, FATAL at ~2186 MB used — so the live set needs
+     > 2200 and the fit window is narrow: 2250 is this window's
+     honest fit) — an infra-memory class, NEVER a product defect ·
+     web GREEN — heap-2560, exit 0, FIRST RUN (14:11:04–14:11:34
+     UTC).
+
+[11] lint: api GREEN (eslint ., exit 0, 14:11:44–14:12:19 UTC) ·
+     web GREEN (eslint ., exit 0, 14:12:21–14:12:39 UTC).
+
+[12] The sandbox preview at localhost:3000: RESIDENT + UNTOUCHED
+     the whole window — HTTP 200 at the open, verified again after
+     every memory-heavy gate (after every killed api tsc run, and
+     after both green typechecks), HTTP 200 at the close (~2.4–
+     2.5G available throughout; the memory law's stop-the-preview
+     branch NEVER triggered — the heap-2250 api fit ran beside the
+     live preview, so the preview was never stopped, never
+     restarted, no exit-137 anywhere except the four disclosed
+     api tsc kills). Disk 3.0G free.
+
+THE HONEST DISCLOSURES:
+
+- THE WAVE'S TWO PRIOR AGENT EXPIRIES + THE UNCOMMITTED-AUTHORSHIP
+  CLASS (the wave's authorship history, disclosed at every step):
+  two prior agent sessions EXPIRED across this wave's authoring
+  windows — STEP 1's MID-FIX expiry (the prior agent expired with
+  the L2 db-spec fix in flight: its 12:44–12:45 mid-flight L2 edits
+  were NEVER re-run by that session — the successor completed the
+  repairs and re-verified EVERYTHING from scratch at the final
+  head, zero reliance on the expired session's unverified output)
+  + STEP 2's AUTHORED-UNVERIFIED expiry (the step-2 window's
+  authored tree landed unverified — the successor re-ran the full
+  web battery and every web gate from scratch before the commit,
+  the step-2 commit's own verification narrative). The class is the
+  W-232/W-233/W-234/W-235 precedent's own: the authorship is the
+  prior session's, the verification and the proof are the
+  successor's; THIS gates window re-ran every gate from scratch at
+  the final head 231f6117 with ZERO reliance on any prior
+  session's captured output, and the tree was CLEAN at the open
+  (only this evidence envelope is added by this commit).
+
+- THE SIX STEP-1 DB CATCHES + THEIR FIXES (every one repaired +
+  re-proven inside step 1's own window — the standing W-226
+  discipline; all re-proved green by [4] this window):
+  (a) THE IN-PLACE LIFT LAW (the L2 run-failed class): the first
+      db-spec run died at ck_mrp_demand_lines_kind — the
+      originally-authored hook pushed demand_kind='SEASONAL' rows
+      the committed 0076 catalog REFUSES (the constraint violation
+      aborted the UoW and the run FAILED for BOTH the flagged lift
+      arm AND the unflagged flag-gate arm) — a seasonal lift is a
+      multiplier on the direct terms, never a parallel demand kind;
+      THE FIX: the completed in-place lift — the profiled item's
+      MPS + SALES_ORDER terms multiplied IN PLACE by (1 +
+      upliftPct/100) × (demandFactor ?? 1), kind + lineage
+      preserved VERBATIM (100 → 140.000000 exact through the SAME
+      netting kernel), and the L2 evidence assertions re-authored
+      to the in-place law (the lifted MPS line qty 140 IS the run's
+      own drill-down evidence; the window/lifecycle gate asserts
+      the MPS line stays EXACTLY 100 — the inert proof in the
+      run's own snapshot).
+  (b) THE IN-STATE SHIFT-PATTERN LAW (the L3 freeze catch): the
+      apply flow routed its own pattern-authoring step through
+      update, which froze EVERYTHING at activation — authoring a
+      shift pattern on an already-ACTIVE pack died as "active →
+      active is not a legal transition"; THE FIX: the in-state
+      operations law — the lifecycle stays draft→active→archived
+      (the frozen machine, no move ever happens through update),
+      but apply/materialize are IN-STATE operations on an ACTIVE
+      pack, so a PURE shiftPattern patch on an active pack is now
+      legal (the roster's live working config); name/window/note/
+      budget-template stay FROZEN at activation (the locked plan).
+  (c) THE WINDOW/ALL-NULL FLOOR (the L3 seam-floor catch): the
+      off-window pack's apply RESOLVED {cellsWritten: 30} instead
+      of rejecting — the pack carries the shipped all-days-off
+      DEFAULT pattern (never authored), which the old floor's
+      shape-only check waved through to the engine (30 explicit
+      day-off cells for a rotation nobody authored); THE FIX: the
+      apply floor now refuses the un-authored all-null pattern
+      with the typed SeasonShiftPatternError (author it on the
+      pack first) — the deterministic choice over a time-fragile
+      clock gate that would ALSO have broken the spec's own
+      REQUIRED past-window Ramadan apply; the same arm's authored
+      /Shift not found/ regex (which matches NOTHING in the
+      codebase) corrected to the ENGINE's own typed refusal
+      (rejects.toThrow(ShiftNotFoundError)), and the arm's read
+      range extended to cover its asserted 2026-03-02 MANUAL cell
+      (the cells-range repair).
+  (d) THE SU-READS-AFTER-COMMIT VISIBILITY CLASS (the L4 "budget
+      never created" + the L2/L3 evidence reads): the first run's
+      assertions queried mrp_demand_lines / budgets /
+      shift_rotations through a superuser connection INSIDE the
+      open withTenant UoW — the ambient transaction's own
+      uncommitted rows can NEVER be seen on another connection
+      (the materialization itself was NEVER broken: lineCount 4 +
+      yearTotal 40000 returned all along); THE FIX: the house
+      pattern restored — the runs/applies/materializations capture
+      their results inside the UoW, the su reads move AFTER the
+      commit (the committed DRAFT budget + the committed ROTATION
+      cells + the committed lifted MPS lines all asserted at the
+      final head; the MANUAL cell + the entitlements delete/
+      restore are su WRITES, committed immediately, correctly
+      visible to the ambient UoW).
+  (e) THE UUID CAST (the L5 seed, part one): the item_id CASE over
+      two text params bound the uuid column as text; THE FIX: the
+      ::uuid cast added.
+  (f) THE PROFILE-UNIQUENESS CORPUS REPAIR (the L5 seed, part
+      two): the corpus profile axis violated
+      uq_season_demand_profiles_pack_item (40 packs × a
+      parity-constant item = the 2nd profile per (pack, item)
+      died at the unique key); THE FIX: one profile per corpus
+      pack over ALL 400 packs (the item alternating on g's parity
+      — the authored 400-profiles-on-the-probed-items corpus,
+      distinct by construction) → the L5 now RUNS (not skips — the
+      skip floor honored) and the 043-reorder join rides its
+      dedicated season index on the realistic corpus.
+
+- THE TYPECHECK HEAP ESCALATION CLASS (2560 → 2300 → 2250,
+  disclosed in [10], the honest class): the pinned heap-2560 api
+  tsc cannot complete beside the resident preview in this
+  sandbox's ~4.0G envelope (~2.45G available with the preview
+  live; kernel-killed 1× this window), and the step-1 fit heap-2300
+  no longer fits either (kernel-killed 3× this window — this
+  window's envelope is tighter than step 1's), while the W-235
+  fallback heap-2200 V8-heap-OOMs (the tree has grown past the
+  2200 JS-heap ceiling, FATAL at ~2186 MB — step 1's own
+  disclosure); the standing memory law demands the preview stay UP
+  (localhost:3000, HTTP 200) unless the law's own stop branch
+  forces otherwise — it NEVER did this window, because the
+  heap-2250 re-run (the same tsc, the same tsconfig, a tighter GC
+  ceiling that fits the available RAM) completed exit 0 in 52s with
+  the preview live. An infra-memory class, never a product defect;
+  every killed run is disclosed and none of them is a verdict.
+
+- THE NAV 195→196 CONSTANT (step 2's delivered increment, re-proved
+  by [3] this window): NAV_ITEMS 195 → 196 — route
+  /accounting/season-packs, group 8 accounting (the budgets
+  adjacency, order 81 after accounting.budgets), featureKey the
+  W-230 closed-catalog family flag localization.seasons,
+  permission the family's single 0231-seeded management key
+  localization.seasons.manage (NO new key — the sales.rebates
+  one-key precedent) · NAV_GROUPS 17 UNCHANGED — the plan's NAV
+  budget's first of the +3 (D-15); the constant-update law's pins
+  all updated + green: navigation-registry.test.ts both pin sites +
+  the row's own S1/S2 tests + the three nav-rows pin sites
+  (analytics · governance · payments-commerce) + app-shell.tsx the
+  fallback crumbs.
+
+- NO-DB-WINDOW beyond the wave's own spec (the standing
+  precedent, the chain 231): ZERO migrations this wave (the
+  registers were W-230's own 0229 delivery; this wave is the
+  services + surfaces plane over them; the chain verified
+  UNCHANGED at 231 — the db spec ran against the migrated head on
+  the embedded PG, nothing new authored); the full DB sweep + the
+  063 chunks ride W-244's sweep per the gates law.
+
+- NOTHING ELSE hit this window: every gate except the api
+  typecheck was GREEN ON THE FIRST RUN — the api battery, the web
+  battery, the contracts battery, the season-packs db spec,
+  docs:validate, the id-ledger CLI, the drift CLI, both i18n CLIs,
+  the web typecheck (heap-2560 FIRST RUN), and both lints; the
+  only catch is the disclosed api-tsc escalation class (infra-
+  memory, never a product defect; four killed runs — a killed run
+  is not a verdict — before the 2250 fit completed exit 0); the
+  tree was clean at the open (only this evidence envelope is added
+  by this commit).
+
+W-236 CLOSED at this head — T-06 delivered in three steps: step 1
+`765ddac3` (the season domain + the api plane + the 043/045 hooks
++ the 12 routes) · step 2 `231f6117` (the web surfaces + the NAV
+row + the i18n keys) · step 3 this window (the gates + this
+evidence envelope). THE DELIVERED CONSTANTS: the chain 231
+UNCHANGED · the drift 472 = 472 UNCHANGED · ROUTE_PERMISSIONS
+1,742 → 1,754 (+12) · NAV_ITEMS 195 → 196 (17 groups UNCHANGED) ·
+i18n 10,978 = 10,978 (+119 the wave) · mobile 371 UNCHANGED · the
+api battery 143/1,767 · the web battery 167/1,021 · the contracts
+battery 3/66 · the season db spec 13/13. Next per the wave ledger:
+W-237 (T-07 — THE SEASON-COMPARISON REPORT: the
+localization.season-comparison registration on the report engine +
+the REPORT_CATALOG row — the registry 156 → 157, the window 61 →
+62 — the season-over-season analytics surface over season_packs
+history). NOT production approval — تسليم لا قبول.
