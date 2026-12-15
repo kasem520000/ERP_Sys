@@ -1,0 +1,203 @@
+PHASE-063 W-235 (T-05 — THE TAFQEET MONEY SURFACES, step 3 — THE
+GATES WINDOW + the evidence envelope) — the wave's gates re-run at
+the final head 66a918d8 (2026-12-15, timestamps 11:32–11:40 UTC; the
+wave's three steps: step 1 `b30a7f6d` the print documents + the
+designer tokens + the cheque gate — the narration line on the money
+print documents (standard AND tenant-designed templates), the
+Tafqeet block in the 062 designer's palette, the tenant off-switch,
+the cheque sign-off gate honored in-code · step 2 `66a918d8` the
+on-screen surfaces + the verbatim client mirror + the i18n keys
+(api 141/1,745 · web 160/987 · i18n 10,859) · step 3 this window
+the gates + this evidence envelope). The wave shape: the FULL api
+battery + the FULL web battery + the @erp/ui battery + the standing
+fast CLIs + the api/web typecheck/lint (one gate at a time, every
+verdict PARSED from the vitest/CLI summary lines, the W-170 law,
+the preview localhost:3000 RESIDENT + UNTOUCHED, HTTP 200
+throughout). NO DB run this window (the standing pure-surface
+precedent — W-224/W-233/W-234's class: the wave added ZERO
+migrations, zero tables, zero registers, zero stores; the chain
+verified UNCHANGED at 231; the standing DB isolates + the 063 chunks
+ride W-244's full sweep per the gates law).
+
+[1] THE FULL api unit battery: Test Files 141 passed (141) ·
+    Tests 1,745 passed (1,745) — exit 0, 73.43s, 11:32:10–11:33:24
+    UTC. The W-235 step-2 baseline 141/1,745 re-proved at the final
+    head: the step-1 baseline 140/1,737 → +1 file +8 (the on-screen
+    seam spec tafqeet-on-screen.spec.ts), exactly the plan. The
+    wave's api suites ride inside: tafqeet-print 7 · receipt-
+    tafqeet 4 · print-narration 5 · tafqeet-on-screen 8 · the
+    golden suite 6 · the modified specs' own additions — the
+    step-2 disclosed coverage note stands: NO sales/journals
+    controller spec covers the enriched GET detail endpoints
+    directly (searched — no spec imports the controllers or
+    references the routes); the enrichment's coverage lives in the
+    on-screen seam spec + the web suites.
+
+[2] THE FULL web battery: Test Files 160 passed (160) · Tests 987
+    passed (987) — exit 0, 174.53s, 11:33:34–11:36:29 UTC. The
+    step-2 baseline 160/987 re-proved at the final head: the step-1
+    baseline 157/968 → +3 files +19 (the mirror spec
+    lib/__tests__/tafqeet.test.ts 10 · journal-detail-tafqeet 4 ·
+    pos-counter-tafqeet 5). The verbatim client mirror
+    (apps/web/lib/tafqeet.ts, 737 ln) compiles + passes inside the
+    battery — the mirror-law proof re-proved green at the final
+    head.
+
+[3] THE @erp/ui battery: Test Files 3 passed (3) · Tests 48 passed
+    (48) — exit 0, 2.91s, 11:36:33 UTC (the W-235 step-1 PRINT_
+    TEMPLATE_VERSIONS bumps — a4-document v4 · a4-report v2 ·
+    receipt-80 v3 · receipt-58 v3 · a4-payslip v2 + the PrintTafqeet
+    member — re-proved; the baseline unchanged since W-234).
+
+[4] docs:validate: 35/35 checks passed — exit 0 (the wave touched
+    no docs; the localization docs canon rides W-242 per the wave
+    ledger).
+
+[5] check:id-ledger: 0 errors, 0 warnings — implemented G 78 ·
+    INV 44 · BR 108 | reservations 8 phases, 2 ids (the live pair
+    unchanged: G-79 lands ATOMIC with the T-08 writer at W-238 ·
+    INV-045 064's, never written here, لا كتابة خارجها) | 68 phase
+    docs scanned (95 claim ids, 2,517 reference ids).
+
+[6] check:permissions-drift: OK — matrix 472 keys, seed 472 keys —
+    472 = 472 zero-drift (the 0231 authority standing; the wave
+    adds NO permission key: NO route, NO controller — the surfaces
+    ride the EXISTING print/report/detail endpoints; the flag rides
+    W-230's closed catalog, CONSUMED never re-registered).
+
+[7] check:i18n-parity: ar=10,859 keys, en=10,859 keys — 10,859 =
+    10,859, no empty values (10,853 + the wave's +6: step 1's +4
+    printTafqeet* labels + step 2's +2 tafqeetAmountWords ·
+    tafqeetPendingReviewNote, both ×ar/en).
+
+[8] check:mobile-i18n: ar=371 keys, en=371 keys — 371 = 371, no
+    empty values (mobile 371 UNCHANGED — the plan's own
+    disclosure: the canon assigns the localization tasks to web).
+
+[9] typecheck: api GREEN — with the honest OOM disclosure: the
+    pinned heap-2560 run (NODE_OPTIONS=--max-old-space-size=2560,
+    tsc --noEmit -p tsconfig.json) was KERNEL-OOM-KILLED 1× this
+    window (exit 137 at 11:37:34 UTC — a killed run is not a
+    verdict), the step-2 disclosed infra-memory class: tsc RSS
+    peaks ~2.40–2.45G against ~2.49G available BESIDE THE RESIDENT
+    PREVIEW (V8 delays GC under the higher ceiling), and the honest
+    re-run at --max-old-space-size=2200 (the same tsc, the same
+    tsconfig, a tighter GC ceiling that fits the available RAM
+    beside the live preview) completed exit 0 in 62s (11:37:39–
+    11:38:41 UTC) — an infra-memory class, NEVER a product defect;
+    the step-2 window hit the same class 3×, this window 1× ·
+    web GREEN — heap-2560, exit 0, FIRST RUN (11:38:43–11:39:13
+    UTC).
+
+[10] lint: api GREEN (eslint ., exit 0, 11:39:18–11:39:52 UTC) ·
+     web GREEN (eslint ., exit 0, 11:39:55–11:40:12 UTC).
+
+[11] The sandbox preview at localhost:3000: RESIDENT + UNTOUCHED
+     the whole window — HTTP 200 at the open, verified again after
+     every memory-heavy gate, HTTP 200 at the close (~2.4–2.5G
+     available throughout; the memory law's stop-the-preview branch
+     NEVER triggered — the heap-2200 api re-run fit beside the live
+     preview, so the preview was never stopped, never restarted,
+     no exit-137 anywhere except the disclosed api tsc kill).
+     Disk 3.0G free.
+
+THE HONEST DISCLOSURES:
+
+- THE WAVE'S THREE PRIOR AGENT EXPIRIES + THE UNCOMMITTED-
+  AUTHORSHIP CLASS (the wave's authorship history, disclosed at
+  every step): three prior agent sessions EXPIRED across this
+  wave's authoring windows — each expiry left its authored tree
+  UNCOMMITTED and its verification incomplete (a killed or
+  expired run is not a verdict), and a successor agent picked the
+  tree up, re-verified EVERYTHING from scratch, and committed:
+  step 1 landed as `b30a7f6d` (its battery + typechecks re-run by
+  the successor window — the step-1 commit's own verification
+  narrative), step 2 landed as `66a918d8` (the successor re-ran
+  the full api + web batteries from scratch after the authoring
+  expiry — its commit's own narrative), and the step-3 gates
+  window itself re-dispatched after its predecessor's expiry —
+  THIS window's run. The class is the W-232/W-233/W-234
+  precedent's own: the authorship is the prior session's, the
+  verification and the proof are the successor's; this window
+  re-ran every gate from scratch at the final head 66a918d8 with
+  ZERO reliance on any prior session's captured output, and the
+  tree was CLEAN at the open — every gate green on the first run
+  except the disclosed api-tsc OOM class (infra-memory, never a
+  product defect; nothing merged unverified).
+
+- THE STEP-2 MIRROR-LAW PROOF (the wave's own named proof,
+  re-proved green at the final head by [2] + [9]): the client
+  mirror apps/web/lib/tafqeet.ts is the VERBATIM mirror of the
+  W-234 platform per the sign-off record §6's own mirror law (the
+  hijri-calendar precedent), proven by the seam-excluded diff
+  (the W-233 prayer-mirror method): the DATA SUBSTRATE
+  (tafqeet-data.ts's whole body — the nine-currency map ·
+  TAFQEET_METHOD_VERSION · TAFQEET_REVIEW_STATUS · the paths ·
+  tafqeetUnitAccusative · the 12-digit ceiling) IDENTICAL · the
+  TYPED REFUSALS (TafqeetInputInvalidError +
+  TafqeetCurrencyUnknownError, the same codes + the same
+  messages) IDENTICAL · the COMPUTATION (the grammar tables
+  UNITS/TEENS/TENS/HUNDREDS/SCALES + parseDecimalAmount +
+  prepareAmountString + parseMoneyAmount + narrateGroup +
+  narrateWithNoun + groupsOf + narrateScaleGroup +
+  narrateIntegerWithNoun + narratePureInteger + tafqeetMoney +
+  tafqeetNumber) IDENTICAL — the only differences are seam-level:
+  the reviewStatus member spells TafqeetReviewStatus directly
+  (the same resolved type the api's typeof TAFQEET_REVIEW_STATUS
+  resolves to) and the api-only informational metadata surface
+  (tafqeetMethodInfo) is not mirrored (the hijri mirror's own
+  exclusion — a static payload, never computation); the mirror
+  ADDS the client seam tafqeetOnScreenWords — the fail-closed
+  bare-words helper whose {words, pendingReview} payload matches
+  the api's TafqeetOnScreenLine shape. The browser-narrated POS
+  cart total can therefore NEVER disagree with what the api
+  narrates on the same sale's receipt (one law, one wording).
+
+- THE HEAP-2560→2200 API-TSC OOM CLASS + WHY (disclosed in [9],
+  the honest class): the pinned heap-2560 api typecheck cannot
+  complete BESIDE THE RESIDENT PREVIEW in this sandbox's memory
+  envelope (~4.0G total, ~2.5G available with the preview live) —
+  tsc's RSS peaks ~2.40–2.45G and V8 delays GC under the higher
+  ceiling, so the kernel kills the run (exit 137; 1× this
+  window, 3× at step 2); the standing memory law demands the
+  preview stay UP (localhost:3000, HTTP 200) unless the law's own
+  stop branch forces otherwise — it never did this window,
+  because the heap-2200 re-run (same tsc, same tsconfig, a
+  tighter GC ceiling that fits the available RAM) completed exit 0
+  with the preview live. An infra-memory class, never a product
+  defect; a killed run is not a verdict.
+
+- NO-DB-WINDOW per the standing pure-surface precedent (the
+  W-224/W-233/W-234 class): the wave is pure surfaces over the
+  W-234 platform — ZERO migrations (the chain verified UNCHANGED
+  at 231 sql files, the journal untouched), zero tables, zero
+  registers, zero stores, zero new routes/keys; the standing DB
+  isolates + the 063 chunks ride W-244's full sweep per the gates
+  law.
+
+- NOTHING ELSE hit this window: the api battery, the web battery,
+  the ui battery, docs:validate, the four standing CLIs, the web
+  typecheck, and both lints were GREEN ON THE FIRST RUN; the only
+  catch is the disclosed api-tsc OOM class; the tree was clean at
+  the open (only this evidence envelope is added by this commit);
+  the pending-review rider law stands until W-245 (every
+  narration line carries the honest pending notice while the
+  W-234 sign-off record is PENDING — never fabricated, never
+  self-signed; the cheque legal form renders ONLY after the
+  sign-off flip).
+
+W-235 CLOSED at this head — T-05 delivered in three steps: step 1
+`b30a7f6d` (the print documents + the designer tokens + the cheque
+gate) · step 2 `66a918d8` (the on-screen surfaces + the verbatim
+client mirror + the i18n keys) · step 3 this window (the gates +
+this evidence envelope). THE DELIVERED CONSTANTS: the chain 231
+UNCHANGED · the drift 472 = 472 UNCHANGED · ROUTE_PERMISSIONS
+1,742 UNCHANGED (keys-seed-first, per W-234's standing record) ·
+i18n 10,859 = 10,859 (+6 the wave, the honest inventory: +4 step 1
+· +2 step 2) · mobile 371 UNCHANGED · the api battery 141/1,745 ·
+the web battery 160/987 · the ui battery 3/48. Next per the wave
+ledger: W-236 (T-06 — SEASON PACKS: the pack CRUD + the seasonal
+budget templates + the demand profiles feeding the 043 reorder
+suggestions + the seasonal shift patterns over the 045 roster
+engine + the seeded Ramadan acceptance). NOT production approval —
+تسليم لا قبول.
