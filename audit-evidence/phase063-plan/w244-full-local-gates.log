@@ -1,0 +1,364 @@
+PHASE-063 W-244 (T-14 — THE FULL LOCAL GATES — the closure: every CLI +
+depcruise + the boundary negatives + the wave's evidence envelope) —
+THE WAVE CLOSED at the gates head 44dd303cca004214279c7adff47924d85beb1a6a
+(2026-12-15; the CLI family ran its fifteen standing gates at that head's
+parent 1a9d81ac, depcruise first RED at 1a9d81ac then GREEN at the fixed
+head 44dd303c, the boundary negatives at 44dd303c; this closure commit —
+the wave's final head — lands the CLI evidence + the closing files on top;
+the wave's four commits: f75ea55b · 1a9d81ac · 44dd303c · this commit).
+The full-gates shape: everything the phase's own ledger schedules to T-14 —
+the standing isolates + the chain-from-zero ×2 + the full 56-part DB sweep
+with the 063 localization parts e3–e8 + the 8-workspace battery + typecheck
++ lint + every CLI incl. depcruise + the three boundary negatives —
+heap-2560 via NODE_OPTIONS, --concurrency=1 for the turbo packages, one part
+at a time (the shared-state-file law — never two DB runs concurrently),
+every verdict parsed from the vitest/CLI summary lines (the W-170 law,
+never the exit codes alone — the vitest 3.2.7 exit-0 pathology hardened
+against in the sweep runner itself).
+
+[1] THE DB SWEEP + THE REAL CATCH (part 1, commit f75ea55b; harness
+    sweep-w244.sh / run-part.sh / parts.json; the run sweep-w244.out; the
+    ledger progress-w244.log; every log in audit-evidence/phase063-w244/):
+    THE FIRST FULL MASTER SWEEP (21:41:02–22:03:16, the 489-catalog head,
+    the chain 231) — PHASE 1 the TWENTY isolates standalone 20/20 GREEN,
+    132/132 tests (soak 1 · fcm 8 · email 5 · cmms-sweep 4 · quality-sweep
+    4 · trade-sweep 6 · workflow-sweep 9 · guarantees-sweep 5 · tax-sweep
+    4 · webhook-sweep 11 · store-import 12 · carrier-poll 8 ·
+    bank-feed-fetch 5 · schedule-delivery-sweep 6 · alert-eval-sweep 6 ·
+    kpi-snapshot-sweep 4 · retention-sweep 7 · ldap-sync 13 ·
+    fraud-eval-sweep 6 · pos-explain 8) · PHASE 2 the chain-from-zero
+    proofs ×2 BOTH GREEN and IDENTICAL — CHAIN_231_APPLIED,
+    schema_version=231 = journal=231 · PHASE 3 the 36 chunk parts 28 GREEN
+    + EIGHT RED — chunk-a2 (Tests 14 failed | 111 passed | 21 skipped, 146
+    total; 27 ck_entitlements_feature_key_shape occurrences) · chunk-a4 (84
+    passed | 59 skipped, 143; 30) · chunk-a5 (14 failed | 131 passed | 11
+    skipped, 156; 45) · chunk-a6 (178 passed | 12 skipped, 190; 3) ·
+    chunk-a11 (146 passed | 21 skipped, 167; 6) · chunk-a14 (140 passed |
+    17 skipped, 157; 6) · chunk-a17 (18 failed | 140 passed, 158; 14) ·
+    chunk-c1 (4 failed | 66 passed, 70; 9) — 140 constraint-violation
+    occurrences across the eight first-failure logs (preserved at
+    db-chunk-<part>-RED.log). THE ROOT CAUSE (the triage): the 0231 §2
+    plan-grants block appended the hyphenated sub-flag
+    'localization.hijri.prayer-hints' to business + enterprise
+    plans.feature_keys; the entitlements key-shape floor
+    ck_entitlements_feature_key_shape (0006 — feature_key ~
+    '^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*){1,2}$', underscore segments ONLY)
+    can never materialize a hyphenated key into the entitlements table, so
+    EVERY entitlement-materialization path on those plans FAILED at the 063
+    head — public registration (500), trial start, payment.succeeded
+    re-materialization, plan assignment, sandbox provisioning, the sandbox
+    auto-expiry sweep's own provision step — the eight RED chunks one
+    single cascade; the THIRD instance of the F1 underscore-law class (the
+    0122 ic-trade → ic_trade caught at W-52's FIRST FULL-ENVELOPE run —
+    the identical discovery mode, the full-sweep gates as the honest-catch
+    phase; the 0152 bi-feeds → bi_feeds correction before it). THE
+    CONFIRMATION PASS (confirm-red-w244 — the failing spec files re-run
+    standalone at the UNTOUCHED head, strictly sequential, the
+    shared-state-file law): ALL EIGHT DETERMINISTIC, never
+    sweep-environment flakes — a2 14 failed | 1 passed | 21 skipped (36) ·
+    a4 59 skipped (59) · a5 14 failed | 1 passed | 11 skipped (26) · a6 12
+    skipped (12) · a11 21 skipped (21) · a14 17 skipped (17) · a17 18
+    failed | 2 passed (20) · c1 4 failed | 1 passed (5) — the skips the
+    aborted-suite cascade of the same root cause, the failures identical
+    on re-run, "CONFIRMATION PASS flakes (passed at the untouched tree):
+    NONE". THE FIX (the twelve tree paths + the envelope): NEW migration
+    0232_localization_prayer_hints_key.sql — the DATA-ONLY key-shape
+    correction (the 0028/0030/0031 append-only follow-up pattern, the
+    offending 0231 row corrected by a dated follow-up, never a rewrite of
+    the landed chain): array_remove the hyphenated key from every plans row
+    carrying it, array_cat 'localization.hijri.prayer_hints' onto the SAME
+    business + enterprise rows (the exact 0231 shape, guarded idempotent) —
+    STARTER stays the declared neutral zero (the F1 law; the migration
+    touches business + enterprise rows only), the dependency edge (the
+    sub-flag rides its parent localization.hijri grant) UNCHANGED, the
+    W-233 service floor (default OFF, hints only) UNCHANGED, schema_version
+    231 → 232; the ELEVEN pin-sites moved in the SAME increment (the
+    0152/W-134 lesson — the seed and the reader copies move together):
+    migrations.ts the chain 232 · meta/_journal.json · feature-catalog.ts
+    FEATURE_DEPS · web calendar-preference.ts PRAYER_HINTS_FEATURE_FLAG ·
+    prayer-times.ts the note · migrations.spec + the e3
+    localization-foundation.db.spec pin (the underscore key asserted
+    PRESENT, the hyphen form asserted ABSENT at the line level) · the four
+    docs (ENTITY_CATALOG 489 UNCHANGED — data-only, zero tables ·
+    FEATURE_CATALOG · SUBSCRIPTION_AND_ENTITLEMENTS · AUTHORIZATION_MATRIX);
+    the D-01/D-14 disclosures: the permissions drift 472 = 472 UNCHANGED (a
+    feature flag, never a permission key) · ROUTE_PERMISSIONS 1,769
+    UNCHANGED. THE POST-FIX RERUN PASS (rerun-red-w244, 22:20:47–22:28:09,
+    standby-style at the fixed head, strictly sequential, first failures
+    preserved): ALL 8/8 GREEN — chunk-a2 146 · a4 143 · a5 156 · a6 190 ·
+    a11 167 · a14 157 · a17 158 · c1 70 (0 failed, 0 skipped on every
+    part). THE SECOND FULL MASTER SWEEP at the fixed head (22:28:16–22:51:36,
+    ~23 min, the post-fix re-sweep so every log sits at the fixed tree —
+    the W-226 re-run discipline; sweep-w244-fixed.out): PHASE 1 the TWENTY
+    isolates 19/20 GREEN, 131/131 tests on the greens — isolate-soak the
+    ONE red, THE ADJUDICATED WRINKLE below · PHASE 2 the chain-from-zero
+    proofs ×2 BOTH GREEN and IDENTICAL — CHAIN_232_APPLIED,
+    schema_version=232 = journal=232, the flags proof: business +
+    enterprise each [localization.hijri, localization.hijri.prayer_hints,
+    localization.tafqeet, localization.seasons, localization.islamic_finance,
+    localization.jofotara], starter the declared neutral zero [],
+    hyphenated-0231-key-remains-on [NONE] — the rename fully consumed (the
+    script's phase-2 prose label still reads 'the chain 0231' — authored
+    pre-fix, stale prose, never the verdict; the PARSED proof line the
+    truth, the W-170 law) · the 0231 grants permissions_total=472,
+    five_keys=5, owner=5/accountant=2/sales=0 · check-rls OK — 489 catalog
+    tables · PHASE 3 ALL 36 chunk parts GREEN, 6,257/6,257, 0 failed, 0
+    skipped, 0 todo (the W-205 skip floor): chunk-smoke 2784 · a1 188 · a2
+    146 · a3 178 · a4 143 · a5 156 · a6 190 · a7 115 · a8 105 · a9 140 ·
+    a10 171 · a11 167 · a12 178 · a13 204 · a14 157 · a15 172 · a16 140 ·
+    a17 158 · a18 213 · b1 111 · b2 63 · b3 64 · c1 70 · c2 15 · d1 28 ·
+    d2 21 · d3 23 · d4 21 · e1-pos-retail 60 · e2-ux-foundation 21 ·
+    e3-localization-foundation 18 · e4-season-packs 13 ·
+    e5-season-comparison 5 · e6-islamic-finance 8 ·
+    e7-islamic-finance-g79 5 · e8-yemen-worksheets 6 — THE RECONCILIATION:
+    the W-226 baseline 30 parts/6,172 + the 063 increments (smoke 2754 →
+    2784 = +30; the SIX new parts e3–e8 = +55) = 6,257 EXACTLY, zero
+    drift.
+
+[2] THE UNIT BATTERY + TYPECHECK + LINT (part 2, commit 1a9d81ac; logs
+    unit-<pkg>-w244.log ×8 + typecheck-w244.log + lint-w244.log): THE
+    BATTERY 8 workspaces SEQUENTIAL at the fixed f75ea55b head
+    (NODE_OPTIONS=--max-old-space-size=2560 on every run; the house
+    command pnpm --filter @erp/<pkg> run test): api 145 files / 1,792 ·
+    76.57s · web 175 / 1,069 · 184.73s · contracts 3 / 70 · 1.15s · ui 3 /
+    48 · 2.83s · domain-core 6 / 38 · 1.42s · sync-core 5 / 36 · 2.18s ·
+    mobile 28 / 398 · 28.23s · desktop 16 / 274 · 5.55s — GRAND TOTAL 381
+    files / 3,725 passed / 3,725, 0 failed · 0 skipped · 0 todo (the W-205
+    skip floor; every log grep-clean of failed/skipped/todo). EVERY
+    per-package number EXACTLY at the delivered W-243+0232 baselines, ZERO
+    drift: api 145/1,792 (migrations.spec still 4 tests — the 0232 pin was
+    line-level, the spec count UNCHANGED, the '+1-2 with the 232 pin'
+    possibility did NOT materialize, disclosed) · web 175/1,069 ·
+    contracts 3/70 (the W-226 64 + the 063 +6) · ui 3/48 · domain-core
+    6/38 · sync-core 5/36 · mobile 28/398 · desktop 16/274 — the battery
+    total 3,725 vs the W-226 3,394 (+331: api +149 · web +176 · contracts
+    +6, the 061–063 increments, the brief's '~3,400' the W-226-era
+    approximation, the per-package pins the authority). TYPECHECK —
+    NODE_OPTIONS=--max-old-space-size=2560 pnpm typecheck --force
+    --concurrency=1 → 'Tasks: 8 successful, 8 total' · 1m24.101s · 0 cached
+    (the --force law) · ZERO error/failed lines in the log. LINT — the
+    same shape → 'Tasks: 8 successful, 8 total' · 59.89s · 0 cached · ZERO
+    error/warning lines (grep-clean). THE CATCHES: NONE — every gate GREEN
+    FIRST RUN, no token-law class surfaced, no known flake class re-hit
+    (the web print-studio full-suite GREEN in-suite, no standalone re-run
+    owed; the box idle load ~0.29 at the open).
+
+[3] THE CLI FAMILY + THE DEPCRUISE CATCH + THE BOUNDARY NEGATIVES (parts
+    3/3a; the fifteen standing gates green at 1a9d81ac, the catch + the
+    fix + the negatives at 44dd303c; logs cli-*-w244.log + the six slices
+    + boundary-negative-*-w244.log + history-secrets.state.jsonl; every
+    verdict PARSED from the CLI summary lines — the W-170 law): docs:validate
+    35/35 · id-ledger 0 errors 0 warnings (implemented G 79 · INV 44 · BR
+    108; reservations 8 phases, 1 id; 68 phase docs, 95 claim ids, 2,517
+    reference ids) · permissions-drift 472 = 472 · i18n-parity ar = en =
+    11,104, no empty values · mobile-i18n ar = en = 371 · mobile-tokens
+    parity 130/130 + derivations 50/50 · token-contrast all §16 pairs AA
+    (29 PASS pairs + the one documented EXEMPT: gray-400 placeholder
+    2.54:1, inactive use; two informational WARNs — danger-700 computed
+    6.47 vs documented ~5.9, info-700 computed 6.7 vs documented ~6.3 —
+    token-drift decision-record notes, both pairs still PASS AA,
+    disclosed below) · ui-catalog 39 component exports ↔ 62 catalog rows ·
+    capabilities-matrix rows PASS 25 · DEFERRED 3 · n/a 16 (cells: PASS 42
+    · DEFERRED 8, annotated 0 + matrix-derived 8 · online-only 18 · — 108;
+    the matrix and the fixture agree) · history-secrets 0 violations,
+    15,256 allowlisted fixture hits across 13 documented allowlist paths —
+    209/625 commits sampled (the last 200 + the 17 tag anchors
+    phase/046–062), sliced 6/6 cold windows (35+35+35+35+35+34 = 209
+    commits; 2,977+2,921+2,710+2,366+2,252+2,030 = 15,256 allowlisted, 0
+    raw hits each slice), coverage asserted EXACT, the resume state 209
+    per-commit records; the authoritative full-history gate remains the CI
+    gitleaks job (this local substitute documents the pattern set + the
+    fixture allowlist) · observability 19 alerts linked / 11 dashboards /
+    37 metrics conformant / retention documented (30 d hot / 1 y cold) /
+    redaction fail-closed · deps 11 manifests, 0 prod violations, 0 dev
+    warnings · no-fabricated-rates 0 numeric rate literals (63 production
+    files, 16,140 lines, the statutory-zero carriers exempt) ·
+    validate-manifests 13/13 (ids unique, versions semver,
+    required_feature_keys non-empty) · desktop-shell PASS (16
+    DesktopBridge members ↔ 15 Rust #[tauri::command] fns ↔ 15
+    generate_handler! registrations, reverse parity, 2/2 manifest routes,
+    no key material — the crate compiles in the desktop-release CI job) ·
+    mobile-shell PASS (9 toolchain packages at the DR-P22-01 pins, 11/11
+    screens registered with no orphans, 139 imports validated, native/
+    never in the lockfile — the expo toolchain compiles in the
+    mobile-release CI job). THE DEPCRUISE CATCH (gate 16 — the first RED
+    of part 3, the first-failure copy preserved at cli-depcruise-w244-RED.log):
+    lint:depcruise at the head 1a9d81ac → "error no-circular:
+    localization-errors.ts → season-packs.ts → umm-alqura.ts →
+    localization-errors.ts" · "x 1 dependency violations (1 errors, 0
+    warnings). 3366 modules, 24888 dependencies cruised" · EXIT_CODE=1 —
+    the edges: localization-errors.ts:4 the TYPE-ONLY import { SeasonStatus
+    } from ./season-packs (used at :187 in SeasonPackStateError's payload {
+    packId, from: SeasonStatus, to: SeasonStatus }) · season-packs.ts:30
+    the VALUE import { hijriMonthBounds, toGregorian } from ./umm-alqura ·
+    umm-alqura.ts:42 the VALUE import { HijriDateInvalidError,
+    UmmAlQuraOutsideShippedTableError } from ./localization-errors —
+    introduced at W-236 (765ddac3) AFTER the W-226-era green depcruise, no
+    061–063 window re-ran the gate until this closure (the
+    tsPreCompilationDeps:true law — a type-only edge COUNTS, no exemption;
+    the W-52 full-sweep discovery mode, part 1's hyphenated-key catch the
+    sibling instance). THE ADJUDICATION: a REAL failure, never the
+    stale-expectation class — a live DEPENDENCY_RULES §2.1 violation in
+    production api domain code; the honest fix class is structural (move
+    responsibility DOWN — duplicating the literal union would violate the
+    single-source law). THE FIX (part 3a, the tight mission W244-CYCLE-FIX,
+    commit 44dd303c — THE EXTRACTION PRECEDENT, the W-157/PHASE-060 class):
+    the NEW LEAF apps/api/src/modules/localization/domain/season-status.ts
+    carrying SEASON_STATUSES + the SeasonStatus type — the ONE definition
+    of the frozen lifecycle union, NEVER duplicated (the single-source law;
+    the dated 2026-12-15 W-244 header carries the extraction law);
+    season-packs.ts re-exports from the leaf so its own API surface is
+    UNCHANGED — every importer untouched, proven by the full battery below;
+    SEASON_TRANSITIONS stays in season-packs (the register's own domain
+    law, not the vocabulary's); localization-errors.ts imports the leaf —
+    the errors→season-packs edge DIES. The graph after: errors →
+    season-status · season-packs → season-status + umm-alqura · umm-alqura
+    → errors — every edge plain, the cycle dead. DEPCRUISE re-run at the
+    fixed head → "✔ no dependency violations found (3367 modules, 24890
+    dependencies cruised)" EXIT_CODE=0 — THE MODULE-COUNT MOVE 3,366 →
+    3,367 (the new leaf) · 24,888 → 24,890 (the two fresh edges into it);
+    cli-depcruise-w244.log OVERWRITTEN with the green run, the RED copy
+    untouched. THE RE-PROOFS at the fixed head (each its own log
+    *-w244-cycle-fix.log): the FULL api battery pnpm --filter @erp/api run
+    test → Test Files 145 passed (145) · Tests 1,792 passed (1,792) ·
+    75.29s EXACTLY the W-243+0232 baseline, zero drift, the log grep-clean
+    of failed/skipped/todo · the api typecheck the pinned heap-2560 direct
+    tsc (tsc --noEmit -p tsconfig.json) exit 0 ZERO diagnostics FIRST RUN
+    · the api lint eslint . exit 0 zero errors/warnings · the touched
+    localization suites standalone: season-packs.spec + prayer-times.spec
+    together 2 files / 29 tests GREEN exit 0 · the e3
+    localization-foundation DB spec (the 0232 hyphen-pin owner) standalone
+    on the sequential embedded PostgreSQL 16 → 1 file / 18 tests GREEN
+    exit 0, the hyphen pins INTACT (clean boot + clean teardown, zero
+    /tmp/erp-* orphans before and after — the extraction never touches the
+    DB plane). THE THREE BOUNDARY NEGATIVES (the part-3 debt, gates 17–19,
+    each its own log, teeth proven): boundary:negative-test → "PASS: ESLint
+    exited 1 on the violating fixture (expected failure)" + "Boundary
+    enforcement is active (DEPENDENCY_RULES.md §3)" — the fixture's eslint
+    exit 1 BY DESIGN, the harness exit 0 · boundary:negative-ui-test →
+    "NEGATIVE-UI-RULES: all four rules fail their fixtures (proof
+    complete)" · boundary:negative-i18n-test → "NEGATIVE-I18N: parity
+    checker fails its drifting fixture (proof complete)" — all three
+    first-run green, no honest catch.
+
+THE HONEST DISCLOSURES:
+- THE REAL CATCH — the 0231 hyphenated sub-flag key (part 1): the F1/0006
+  key-shape floor violation breaking EVERY entitlement materialization on
+  the business + enterprise plans — 140 ck_entitlements_feature_key_shape
+  occurrences across the eight RED chunk logs, one single cascade
+  (registration 500 · trial start · payment.succeeded re-materialization ·
+  plan assignment · sandbox provisioning · the auto-expiry sweep's own
+  provision step). The full-sweep gates as the honest-catch phase — the
+  third instance of the F1 underscore-law class (W-52's ic_trade, 0152's
+  bi_feeds, now 0231's prayer-hints).
+- THE 0232 FIX + THE CONFIRM/RERUN DISCIPLINE: the confirmation pass FIRST
+  (all eight RED chunks re-run standalone at the UNTOUCHED head — all eight
+  DETERMINISTIC, zero flakes, the fix never written against an unconfirmed
+  red) → the data-only correction (array_remove the hyphen · array_cat the
+  underscore onto the same rows · starter stays the F1 zero ·
+  schema_version 232) + the eleven pin-sites moved together (the 0152/W-134
+  lesson) → the post-fix rerun 8/8 GREEN → the FULL second master sweep so
+  every green log sits at the fixed tree (the W-226 re-run discipline);
+  the reconciliation disclosures: drift 472 = 472 · ROUTE_PERMISSIONS
+  1,769 · ENTITY_CATALOG 489 all UNCHANGED (data-only, zero tables).
+- THE SOAK LOAD-FLAKE ADJUDICATION (the wrinkle CLOSED, every re-run
+  disclosed verbatim in the triage log progress-w244.log [23:05:31]): the
+  timeline — GREEN in sweep #1 (21:44:59, the pre-fix head, the sweep's
+  own second part on a ~4-min-warm box) → RED in sweep #2 (22:32:13, the
+  fixed head: maxDepth 10 > baselineDepth 1 + 4 = 5, soak-shaped.db.spec.ts:315,
+  ONE transient sample, duration 236.55s, EXIT=0 VERDICT=RED summary=1) →
+  STANDALONE rerun #1 (22:52:18 — 42 s after the second master ended, the
+  box still hot, 15-min load average 0.77): STILL RED — maxDepth 7 vs
+  floor 5, the SAME one-sample spike shape (sampled depths
+  0,0,0,3,0,4,0,0,0,7,0,0,0,0,0 — fully drained by the next sample;
+  queue-health baseline-depth=1 sampled max=7 last=0 failed 0/0; heap-drift
+  ratio 0.996; 0 5xx), preserved at db-isolate-soak-RED2.log → rerun #2 on
+  the SETTLED box (23:01:47, ~10 min after the sweep, load average 0.04):
+  GREEN — queue-health baseline-depth=1 sampled max=3 last=0 failed 0/0
+  (margin 2 BELOW the floor), heap-drift ratio 1.000, error-budget 5xx=0/449
+  http reads, the mix reads=449 posts=185 reports=111, total ops=745 over
+  200s. THE CAUSAL ANALYSIS: NO path from the data-only 0232 rename into
+  the soak's queue — the GA fixtures provision the soak tenant WITHOUT
+  plan-grants materialization (no business/enterprise feature_keys ever
+  read), the posting/reporting/maintenance job paths never consult
+  plans.feature_keys, and the wave's code edits all sit off the queue path;
+  the class is the T-19-documented transient-peak load sensitivity in the
+  spec's own comment — the box ran TWO FULL masters back-to-back + the
+  8-part rerun pass, the in-sweep soak ~50 min into continuous DB churn;
+  the load curve: W-226's own soak GREEN max=4 (margin 1 below the +4
+  floor) → today 10 in-sweep (two-masters-hot) / 7 (42 s post-master) / 3
+  (settled box) — the transient peak tracks box load while the STRICT
+  runaway signals NEVER moved (last-depth 0 ≤ baseline+2 and dead-letter
+  delta 0 held in EVERY run, green or red). THE VERDICT: a LOAD-INDUCED
+  FLAKE, never a product defect — NO tree change made.
+- THE SOAK FORWARD MARGIN NOTE (for the next full-sweep window): under
+  back-to-back-master heat the transient peak reached baseline+9 — a
+  T-19-style dated margin accommodation on the TRANSIENT peak ONLY (the
+  strict signals never move) may be warranted, disclosed in the triage
+  log, never silently applied.
+- THE EVIDENCE SLIP (the honest preservation wrinkle): sweep #2's own
+  db-isolate-soak.log (the maxDepth-10 failure detail — expected 10 to be
+  less than or equal to 5, at soak-shaped.db.spec.ts:315, duration 236.55s,
+  Start at 22:28:17, EXIT=0 VERDICT=RED summary=1) was OVERWRITTEN by the
+  adjudication rerun BEFORE a -RED copy was taken — the parsed failure
+  numbers recorded VERBATIM in the triage log entry [23:05:31]; sweep #1's
+  soak GREEN log was likewise overwritten by sweep #2's own rerun (green,
+  no copy owed); the RED2 (maxDepth 7) copy + the final GREEN log (max=3)
+  both sit in the envelope.
+- THE DEPCRUISE CYCLE CATCH + THE EXTRACTION + THE MODULE-COUNT MOVE: the
+  W-236 no-circular cycle (localization-errors → season-packs → umm-alqura
+  → localization-errors, the type-only SeasonStatus edge COUNTING under
+  tsPreCompilationDeps:true) — caught HERE because no 061–063 window had
+  re-run the gate since W-226's green; fixed by the season-status leaf
+  extraction (the single-source law kept — one definition of the frozen
+  lifecycle union, never duplicated); the module-count move 3,366 → 3,367
+  and 24,888 → 24,890 dependencies (the new leaf + its two fresh in-edges)
+  — the green log overwritten with the re-run, the RED copy preserved.
+- THE STOP-BRANCH HISTORY (the wave's own gate discipline): part 3 caught
+  a REAL failure at gate 16 → STOP + report verbatim per the part-3
+  mandate — the tree UNTOUCHED, the boundary negatives (gates 17–19) not
+  run in that window, the fix shape disclosed in the triage log [23:38:10]
+  for the owning window; part 3a (the tight mission W244-CYCLE-FIX, commit
+  44dd303c) adjudicated and applied exactly that disclosed shape — the
+  extraction — with the full re-proof battery + the three boundary
+  negatives riding the same window. The STOP branch itself (the
+  memory-law SIGKILL class) never fired: no exit-137 anywhere in the wave.
+- THE W-244 AGENT-EXPIRY CLASS (the operational disclosure): the wave ran
+  across FIVE agent windows — part 1 (the DB sweep + the catch + the fix)
+  · part 2 (the battery) · part 3 (the CLI family, ended at the depcruise
+  STOP) · part 3a (the cycle fix + the boundary negatives) · this
+  closeout — the expiry class the house logs disclose when a dispatch dies
+  before its work lands: a part-3 dispatch died on a NETWORK FAILURE
+  (re-dispatched, no work lost, no gate rode it) and the depcruise-catch
+  triage dispatch EXPIRED MID-VERIFICATION (its triage preserved complete
+  in progress-w244.log [23:38:10] — the root cause, the house law, the
+  fix shape all on record — with the fix itself owed to the next window,
+  exactly what part 3a delivered); no gate ever rode a dead dispatch —
+  every number in this log comes from a completed run's parsed summary.
+- THE TOKEN-CONTRAST TAILS (informational, both pairs still PASS AA):
+  danger-700 computed 6.47 vs documented ~5.9 · info-700 computed 6.7 vs
+  documented ~6.3 — token-drift decision-record notes, carried verbatim
+  from the W-226 window, unchanged this wave. The shell logs' own honest
+  notes carried: the Rust crate + the expo toolchain compile only in
+  their CI release jobs. Zero actual REDs in the CLI family: every
+  verdict line GREEN, every boundary fixture RED exactly as its proof
+  requires.
+- THE MEMORY-LAW SHAPE: the durable prebuilt preview localhost:3000
+  RESIDENT + UNTOUCHED all wave (HTTP 200 verified before, between, and
+  after every gate; never stopped, never restarted, nothing to restore) —
+  the STOP branch never fired, no exit-137 anywhere.
+
+W-244 CLOSED at this head — the full local gates wave fully landed in its
+four commits: part 1 `f75ea55b` (the DB sweep + THE REAL CATCH (the 0231
+hyphenated key) + the 0232 data-only fix + the re-sweep: the chain 232 ×2 ·
+the 36 chunks 6,257/6,257 · the soak adjudication) · part 2 `1a9d81ac` (the
+battery 381 files/3,725 exact at baselines + typecheck 8/8 + lint 8/8, zero
+catches) · part 3a `44dd303c` (THE DEPCRUISE CATCH (the W-236 cycle) + the
+season-status leaf extraction + the boundary negatives + the re-proofs) ·
+this closure commit (the 19-gate CLI family's evidence — the 22 standing
+cli logs + the history-secrets state file — + GATES-SUMMARY.md + README.md
++ this wave log; 132 evidence files in the envelope). Next per the wave
+ledger: W-245 (the closure wave — the completion report + THE TRIPLE FLIP:
+the IMPLEMENTATION_STATUS row → COMPLETE, the phase doc header, NEXT_ACTION
+→ PHASE-064, both planes + the docs canon CHANGELOG · CURRENT_STATE). NOT
+production approval — تسليم لا قبول.
