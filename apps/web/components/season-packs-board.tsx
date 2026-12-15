@@ -65,6 +65,34 @@ import {
 
 const SURFACE_KEY = "localization.seasons.list";
 
+/**
+ * PHASE-063 (W-237 — T-07, DF-02, dated 2026-12-15): the season-comparison
+ * report's own key — the season-over-season analytics surface over THIS
+ * register (the report engine's registered contract, step 1's api plane).
+ * The web surface rides the EXISTING report workspace (the group-11
+ * catalog surface — the master plan §0b's own letter: the localization
+ * reports ride the registry's catalog surfaces, no new item), and THIS
+ * board is the family's entry point that registers the report into it.
+ */
+export const SEASON_COMPARISON_REPORT_KEY = "localization.season-comparison";
+
+/**
+ * PHASE-063 (W-237 — T-07): the entry window handed to the report
+ * workspace by the family deep link — the prior year's January 1 through
+ * the current year's December 31 (the T19-WEB deep-link mechanism, the
+ * owner-dashboard precedent). The honest default: the seasons recur
+ * ANNUALLY, so a season-over-season fold needs the window to span at
+ * least two occurrences of a kind — the workspace's own current-month
+ * floor would render an empty register for most of the year, and the
+ * two-year window is exactly the acceptance's own shape (the two seeded
+ * Ramadans 1446 + 1447). The engine's overlap law still decides what
+ * renders; the server stays the enforcer of every row.
+ */
+export function seasonComparisonEntryWindow(now = new Date()): { from: string; to: string } {
+  const year = now.getFullYear();
+  return { from: `${year - 1}-01-01`, to: `${year}-12-31` };
+}
+
 export function SeasonPacksBoard({
   locale,
   initialPacks,
@@ -220,6 +248,10 @@ export function SeasonPacksBoard({
     [visibleColumns],
   );
 
+  // PHASE-063 (W-237 — T-07): the comparison entry's own window (the
+  // family deep link's honest default — the helper's own law above).
+  const entryWindow = seasonComparisonEntryWindow();
+
   return (
     <div className="flex flex-col gap-4">
       <Card title={d.seasonPacksTitle} description={d.seasonPacksSubtitle}>
@@ -259,6 +291,19 @@ export function SeasonPacksBoard({
           <Button variant="secondary" size="sm" disabled={busy} onClick={() => void refresh()}>
             {d.seasonPacksRefresh}
           </Button>
+          {/* PHASE-063 (W-237 — T-07): the family's own entry into the
+           * season-comparison report — the deep link registers the report
+           * into the report workspace (its catalog + run + export path),
+           * preselected with the honest two-year window. The workspace's
+           * own permission filter stays the enforcement: a session
+           * without the family key resolves to no selection there. */}
+          <LinkButton
+            href={`/${locale}/reports?report=${encodeURIComponent(SEASON_COMPARISON_REPORT_KEY)}&dateFrom=${entryWindow.from}&dateTo=${entryWindow.to}`}
+            variant="secondary"
+            className="text-sm"
+          >
+            {d.seasonPacksCompareAction}
+          </LinkButton>
         </div>
         <div className="mt-3 flex flex-wrap items-end gap-2 border-t border-subtle pt-3">
           <div className="w-56">

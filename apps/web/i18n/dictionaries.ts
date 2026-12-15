@@ -11635,6 +11635,8 @@ export interface Dictionary {
   seasonPacksShiftArchivedNote: string;
   seasonPacksManualIdLabel: string;
   seasonPacksManualIdHint: string;
+  /** PHASE-063 (W-237 — T-07): the season-comparison report's family entry. */
+  seasonPacksCompareAction: string;
 }
 
 const ar: Dictionary = {
@@ -23148,6 +23150,7 @@ const ar: Dictionary = {
   seasonPacksShiftArchivedNote: "الحزمة مؤرشفة — النمط للعرض فقط",
   seasonPacksManualIdLabel: "المعرّف (يدوياً)",
   seasonPacksManualIdHint: "تعذّرت قراءة سجل الاختيار — أدخل المعرّف الخام",
+  seasonPacksCompareAction: "مقارنة المواسم",
 };
 
 const en: Dictionary = {
@@ -34680,6 +34683,7 @@ const en: Dictionary = {
   seasonPacksShiftArchivedNote: "The pack is archived — the pattern is read-only",
   seasonPacksManualIdLabel: "Id (manual)",
   seasonPacksManualIdHint: "The picker's register read was unavailable — enter the raw id",
+  seasonPacksCompareAction: "Season comparison",
 };
 
 export const dictionaries: Record<Locale, Dictionary> = { ar, en };
