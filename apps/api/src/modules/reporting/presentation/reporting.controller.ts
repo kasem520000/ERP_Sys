@@ -10,6 +10,10 @@ import { effectivePermissions } from "../../identity/infrastructure/identity.sto
 import { ownTenantBaseCurrency } from "../../../infra/settings/setting-reader";
 import { envelope } from "../../../infra/http/envelope";
 import { withTenant } from "../../../infra/db/tenant-context";
+import { TAFQEET_FEATURE_FLAG } from "../../localization/application/tafqeet-print";
+import { reportBottomLineTafqeet } from "../application/print-narration";
+import { tenantActiveEntitlements } from "../../tenancy/infrastructure/tenancy.store";
+import type { PrintTafqeet } from "@erp/ui/print";
 import type { RunContext } from "../application/contract";
 import type { RunService } from "../application/run-service";
 import type { ExportService, ExportFormat } from "../application/export/export-service";
@@ -179,7 +183,7 @@ export class ReportingController {
   @RequirePermissions("reporting.reports.run")
   @RequireFeature("reporting.print_templates")
   async printPreview(@Req() request: Request, @Param("id") id: string) {
-    requireIdentity(request);
+    const identity = requireIdentity(request);
     const { renderA4Report, pageFooterTemplate } = await import("@erp/ui/print");
     const row = await withTenantOf(request, () => store.findRunById(id));
     if (row === undefined || row.result === null) {
@@ -187,7 +191,7 @@ export class ReportingController {
     }
     const result = row.result as {
       reportId: string;
-      formatting: { locale: "ar" | "en" };
+      formatting: { locale: "ar" | "en"; baseCurrency: string };
       paramsEcho: Record<string, unknown>;
       columns: { id: string; label: { ar: string; en: string }; numeric?: boolean }[];
       groups: { key: string; label: { ar: string; en: string } }[];
@@ -196,6 +200,31 @@ export class ReportingController {
       assertions: { id: string; status: string }[];
       freshness: { asOf?: string; computedAt: string };
     };
+    // PHASE-063 (W-235 — T-05, DF-03): the report print's bottom-line
+    // narration (the plan's own reports surface) — the LAST check-kind
+    // total narrated in the run's base currency through the pure
+    // composition (application/print-narration.ts), flag-gated on
+    // localization.tafqeet (the tenant off-switch) and fail-closed at
+    // the document boundary: an unflagged tenant, a failed read, or a
+    // typed narrator refusal each render NO line — the report itself
+    // never breaks (the absent line is the honest floor).
+    let tafqeet: PrintTafqeet | undefined;
+    try {
+      const tenantId = identity.activeTenantId;
+      if (tenantId !== null) {
+        const entitled = (await tenantActiveEntitlements(tenantId)).some(
+          (row) => row.featureKey === TAFQEET_FEATURE_FLAG,
+        );
+        tafqeet = reportBottomLineTafqeet({
+          totals: result.totals,
+          baseCurrency: result.formatting.baseCurrency,
+          tafqeetEntitled: entitled,
+        });
+      }
+    } catch {
+      // The fail-closed degrade: the narration never breaks the preview.
+      tafqeet = undefined;
+    }
     const html = renderA4Report({
       template: "a4-report",
       locale: result.formatting.locale,
@@ -226,6 +255,7 @@ export class ReportingController {
         id: assertion.id,
         status: assertion.status === "FAIL" ? "FAIL" : "PASS",
       })),
+      ...(tafqeet === undefined ? {} : { tafqeet }),
       asOf: result.freshness.asOf,
       computedAt: result.freshness.computedAt,
     });

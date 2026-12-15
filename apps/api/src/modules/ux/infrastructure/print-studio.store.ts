@@ -39,6 +39,21 @@ export async function ownTenantName(): Promise<string> {
   return row.name;
 }
 
+/** PHASE-063 (W-235 — T-05, DF-03): the ambient tenant's base currency
+ * — the Tafqeet narration's own unit (the payslip figures are the
+ * payroll seam's own base-currency strings, the frozen snapshot's
+ * law; the own-tenant read pattern the reporting module's seam
+ * already uses). */
+export async function ownTenantBaseCurrency(): Promise<string> {
+  const rows = await tenantTx().execute<{ baseCurrency: string }>(sql`
+    SELECT base_currency AS "baseCurrency" FROM tenants WHERE id = erp.current_tenant_id() LIMIT 1`);
+  const row = rows.rows[0];
+  if (row === undefined) {
+    throw new Error("the ambient tenant row was not found");
+  }
+  return row.baseCurrency;
+}
+
 // ---------------------------------------------------------------------------
 // The designer templates (print_templates, doc_type NOT NULL)
 // ---------------------------------------------------------------------------

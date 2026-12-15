@@ -31,31 +31,63 @@ export interface PrintDocTypeShape {
 
 const RECEIPT_SECTIONS: readonly string[] = [];
 
+/** PHASE-063 (W-235 — T-05, DF-03): THE TAFQEET BLOCK — the movable
+ * `tafqeet` section key every MONEY doc type's block palette carries
+ * (the master plan's own words: "the Tafqeet block in the 062
+ * designer's block palette"). The narration block renders between the
+ * totals and the qr on the A4 family's own default order; the tenant
+ * re-orders/hides it like any movable section. THE RECEIPT EXCEPTION
+ * (disclosed): the thermal roll keeps the W-200 fixed-layout law — no
+ * movable sections at all, the narration is a FIXED line on the roll
+ * (the render's own line), so RECEIPT_SECTIONS stays empty here.
+ *
+ * THE CHEQUE SIGN-OFF BINDING (D-04 + the phase doc §7's own risk law
+ * + the W-234 sign-off record audit-evidence/phase063-plan/
+ * w234-tafqeet-signoff.md §6): the cheque is the LEGAL-ADJACENT
+ * plane — its narration is the legal «فقط … لا غير» form. While the
+ * record is PENDING the cheque print plane renders NO narration at
+ * all (the record's own words: "the legal-adjacent cheque print plane
+ * renders the narration while the record is PENDING only per the
+ * owner's explicit call" — no such call exists): the block is
+ * REGISTERED here (the tenant designs it) but the render seam gates
+ * it on TAFQEET_REVIEW_STATUS, so it only renders once the record
+ * flips to REVIEWED (the sign-off protocol's own same-commit flip).
+ * The non-cheque money surfaces render the BARE words form with the
+ * pending notice (the honest disclosure), never the legal framing. */
+const TAFQEET_SECTION = "tafqeet";
+
 export const PRINT_DOC_TYPE_SHAPES: Readonly<Record<PrintDocType, PrintDocTypeShape>> = Object.freeze({
   invoice: {
     template: "a4-document",
-    sections: ["parties", "lines", "totals", "qr", "legal"],
+    sections: ["parties", "lines", "totals", TAFQEET_SECTION, "qr", "legal"],
   },
   // The receipt roll: a fixed thermal layout (the W-200 builder's own
   // letter — the roll has no movable A4 sections; the designer's
   // receipt config is the overlay plane: the draft stamp + the QR
-  // payload — the watermark never rides a thermal roll).
+  // payload — the watermark never rides a thermal roll). W-235: the
+  // Tafqeet narration is a FIXED line on the roll (the payload member),
+  // never a movable block — the same fixed-layout law.
   receipt: {
     template: "receipt-80",
     sections: RECEIPT_SECTIONS,
   },
   cheque: {
     template: "a4-document",
-    sections: ["parties", "lines", "totals", "legal"],
+    // W-235: the tafqeet block is REGISTERED (the tenant designs its
+    // placement) — but the CHEQUE RENDER SEAM gates it on the sign-off
+    // record (the comment block above): while PENDING the legal form
+    // never renders.
+    sections: ["parties", "lines", "totals", TAFQEET_SECTION, "legal"],
   },
   statement: {
     template: "a4-document",
-    sections: ["parties", "lines", "totals", "qr", "legal"],
+    sections: ["parties", "lines", "totals", TAFQEET_SECTION, "qr", "legal"],
   },
-  // FD-23 — THE PAYSLIP: the audit's missing template.
+  // FD-23 — THE PAYSLIP: the audit's missing template. W-235: the
+  // tafqeet block rides the payslip's own palette (after the totals).
   payslip: {
     template: "a4-payslip",
-    sections: ["employee", "components", "totals", "contributions", "qr", "legal"],
+    sections: ["employee", "components", "totals", TAFQEET_SECTION, "contributions", "qr", "legal"],
   },
 });
 

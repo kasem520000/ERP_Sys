@@ -191,9 +191,13 @@ describe("PHASE-048 W-13 — the contracting print templates (AR/EN + RTL + dete
     // which PHASE-062 (W-218 — FD-21/FD-24) bumped v2 → v3 additively
     // (the OPTIONAL overlay/layout members; undefined = the v2 render
     // byte-identical, proven in the ux print-studio render spec).
-    expect(PRINT_TEMPLATE_VERSIONS["a4-document"]).toBe(3);
-    expect(PRINT_TEMPLATE_VERSIONS["a4-report"]).toBe(1);
-    expect(PRINT_TEMPLATE_VERSIONS["receipt-80"]).toBe(2);
-    expect(PRINT_TEMPLATE_VERSIONS["receipt-58"]).toBe(2);
+    // PHASE-063 (W-235 — T-05, DF-03): every money template gains the
+    // OPTIONAL tafqeet narration member — a4-document v3 → v4, the two
+    // rolls v2 → v3, a4-report v1 → v2 (additive, undefined = the prior
+    // render byte-identical — proven in the print-templates spec).
+    expect(PRINT_TEMPLATE_VERSIONS["a4-document"]).toBe(4);
+    expect(PRINT_TEMPLATE_VERSIONS["a4-report"]).toBe(2);
+    expect(PRINT_TEMPLATE_VERSIONS["receipt-80"]).toBe(3);
+    expect(PRINT_TEMPLATE_VERSIONS["receipt-58"]).toBe(3);
   });
 });

@@ -69,6 +69,12 @@ export interface Dictionary {
   printSectionOrder: string;
   printSectionsHint: string;
   printReceiptFixedLayout: string;
+  /** PHASE-063 (W-235 — T-05): the designer console's Tafqeet block
+   * disclosures (the block palette's own notes). */
+  printTafqeetBlockHint: string;
+  printTafqeetPendingNote: string;
+  printTafqeetChequeGate: string;
+  printTafqeetReceiptNote: string;
   printWatermarkText: string;
   printWatermarkPlaceholder: string;
   printWatermarkHint: string;
@@ -11539,6 +11545,10 @@ const ar: Dictionary = {
   printSectionOrder: "الترتيب",
   printSectionsHint: "ترويسة المستند تبقى أول الورقة دائماً؛ رتّب بقية الأقسام أو أخفِها",
   printReceiptFixedLayout: "الإيصال الحراري تخطيط ثابت — لا أقسام قابلة للترتيب",
+  printTafqeetBlockHint: "كتلة «المبلغ كتابةً»: سطر التفقيط العربي لإجمالي المستند — تحكمها ميزة التفقيط (متاحة مع خيار إيقاف للمستأجر)",
+  printTafqeetPendingNote: "يُطبع سطر التفقيط حالياً مع ملاحظة «بانتظار المراجعة اللغوية» حتى اعتماد سجل المراجعة",
+  printTafqeetChequeGate: "كتلة التفقيط على الشيك لا تُطبع إلا بعد اعتماد المراجعة اللغوية لصيغة الشيك — الوثيقة القانونية الحساسة",
+  printTafqeetReceiptNote: "الإيصال الحراري يحمل سطر «المبلغ كتابةً» سطراً ثابتاً على البكر — لا كتلة قابلة للترتيب",
   printWatermarkText: "نص العلامة المائية",
   printWatermarkPlaceholder: "مثال: نسخة غير نهائية",
   printWatermarkHint: "حتى 60 حرفاً — تظهر خلف المحتوى في كل صفحة",
@@ -22926,6 +22936,10 @@ const en: Dictionary = {
   printSectionOrder: "Order",
   printSectionsHint: "The document header stays pinned first; reorder or hide the rest",
   printReceiptFixedLayout: "The thermal receipt is a fixed layout — no movable sections",
+  printTafqeetBlockHint: "The Amount-in-words block: the Arabic Tafqeet line for the document's total — governed by the Tafqeet feature flag (a tenant off-switch is available)",
+  printTafqeetPendingNote: "The Tafqeet line currently prints with a pending-native-review notice until the Tafqeet review record is approved",
+  printTafqeetChequeGate: "The cheque's Tafqeet block prints only after the native-Arabic review sign-off of the cheque wording — the legal-adjacent document",
+  printTafqeetReceiptNote: "The thermal receipt carries the Amount-in-words line as a fixed row on the roll — never a movable block",
   printWatermarkText: "Watermark text",
   printWatermarkPlaceholder: "e.g. INTERNAL COPY",
   printWatermarkHint: "Up to 60 characters — renders behind the content on every page",

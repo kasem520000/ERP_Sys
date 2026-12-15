@@ -191,6 +191,21 @@ async function mountAndLoad(overrides: Partial<Parameters<typeof PrintStudioBoar
   // wait: the draft's hydration cannot race the acts in a slow battery).
   await waitFor(() => expect(bffFetchMock).toHaveBeenCalledWith("ux/print/templates"));
   await screen.findByText("النسخة المحفوظة: 2");
+  // THE DRAFT-HYDRATION WAIT (the W-235 catch's own repair, disclosed):
+  // the version note is the loaded ROW's own signal — the draft's
+  // setDraft effect commits on a LATER tick, and under a loaded full
+  // battery the save act could race that hydration (the W-218 save
+  // test's standing flake, caught at W-235's battery run: the click
+  // posted the UNHYDRATED default draft — draftStamp:false — beside the
+  // fixture's stored true). The stored row's draftStamp:true is the
+  // hydration's data-dependent proof: the checkbox carries it before
+  // any act may click.
+  await waitFor(() => {
+    const stamp = screen.getByRole("checkbox", {
+      name: "ختم «مسودة» على الورقة",
+    }) as HTMLInputElement;
+    expect(stamp.checked).toBe(true);
+  });
   return view;
 }
 
@@ -203,6 +218,49 @@ describe("PHASE-062 W-218 — the designer tab", () => {
     expect(screen.getByText("contributions")).toBeTruthy();
     // The stored watermark band renders in the editor (the row's own values).
     await screen.findByDisplayValue("نسخة داخلية");
+  });
+
+  /**
+   * PHASE-063 (W-235 — T-05, DF-03): THE TAFQEET BLOCK IN THE DESIGNER'S
+   * PALETTE — the money doc types' own `tafqeet` section key (the api
+   * registry's lists mirrored here), the block's disclosures (the
+   * flag-gated narration · the cheque's SIGN-OFF GATE · the receipt's
+   * fixed-thermal law · the honest pending-review notice).
+   */
+  it("PHASE-063 W-235: renders the tafqeet block key in the money doc types' palette", async () => {
+    await mountAndLoad();
+    // The payslip (the default doc type) carries the tafqeet block key.
+    expect(screen.getByText("tafqeet")).toBeTruthy();
+    // The invoice palette carries it too (the registry's own mirror).
+    const select = screen.getByLabelText("نوع المستند") as unknown as HTMLSelectElement;
+    fireEvent.change(select, { target: { value: "invoice" } });
+    expect(screen.getByText("tafqeet")).toBeTruthy();
+    expect(screen.getByText("كتلة «المبلغ كتابةً»: سطر التفقيط العربي لإجمالي المستند — تحكمها ميزة التفقيط (متاحة مع خيار إيقاف للمستأجر)")).toBeTruthy();
+    expect(screen.getByText("يُطبع سطر التفقيط حالياً مع ملاحظة «بانتظار المراجعة اللغوية» حتى اعتماد سجل المراجعة")).toBeTruthy();
+  });
+
+  it("PHASE-063 W-235: the cheque palette carries the SIGN-OFF GATE disclosure (the legal-adjacent plane)", async () => {
+    await mountAndLoad();
+    const select = screen.getByLabelText("نوع المستند") as unknown as HTMLSelectElement;
+    fireEvent.change(select, { target: { value: "cheque" } });
+    expect(screen.getByText("tafqeet")).toBeTruthy();
+    expect(
+      screen.getByText(
+        "كتلة التفقيط على الشيك لا تُطبع إلا بعد اعتماد المراجعة اللغوية لصيغة الشيك — الوثيقة القانونية الحساسة",
+      ),
+    ).toBeTruthy();
+  });
+
+  it("PHASE-063 W-235: the receipt keeps the fixed-thermal disclosure (the narration is a fixed line, never a block)", async () => {
+    await mountAndLoad();
+    const select = screen.getByLabelText("نوع المستند") as unknown as HTMLSelectElement;
+    fireEvent.change(select, { target: { value: "receipt" } });
+    expect(screen.queryByText("tafqeet")).toBeNull();
+    expect(
+      screen.getByText(
+        "الإيصال الحراري يحمل سطر «المبلغ كتابةً» سطراً ثابتاً على البكر — لا كتلة قابلة للترتيب",
+      ),
+    ).toBeTruthy();
   });
 
   it("posts the EXACT template body on save (the plain-object convention)", async () => {

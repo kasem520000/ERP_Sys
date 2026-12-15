@@ -10,6 +10,7 @@ import {
   type A4DocumentPayload,
   type PayslipPayload,
 } from "@erp/ui/print";
+import { PRINT_DOC_TYPE_SHAPES } from "../domain/print-studio-registry";
 
 /**
  * PHASE-062 (W-218 — T-10): the print-template layer's own contracts —
@@ -59,7 +60,7 @@ describe("PHASE-062 W-218 — the default byte-identity law (the callers' paper 
     expect(lines).toBeGreaterThan(-1);
     expect(totals).toBeGreaterThan(lines);
     expect(legal).toBeGreaterThan(totals);
-    expect(PRINT_TEMPLATE_VERSIONS["a4-document"]).toBe(3);
+    expect(PRINT_TEMPLATE_VERSIONS["a4-document"]).toBe(4);
   });
 
   it("deterministically renders — two builds of the same payload are byte-identical", () => {
@@ -180,10 +181,80 @@ describe("PHASE-062 W-218 — THE PAYSLIP TEMPLATE (FD-23 — the audit's missin
   });
 
   it("registers at v1 in the frozen version registry", () => {
-    expect(PRINT_TEMPLATE_VERSIONS["a4-payslip"]).toBe(1);
+    expect(PRINT_TEMPLATE_VERSIONS["a4-payslip"]).toBe(2);
   });
 
   it("keeps the footer template stable (the house furniture)", () => {
     expect(pageFooterTemplate("ar")).toContain("pageNumber");
+  });
+});
+
+/**
+ * PHASE-063 (W-235 — T-05, DF-03): THE TAFQEET BLOCK IN THE DESIGNER'S
+ * OWN PALETTE — the payslip doc-type's movable `tafqeet` section (the
+ * master plan's own words: "the Tafqeet block in the 062 designer's
+ * block palette"), rendered between the totals and the contributions
+ * note; the registry's own shapes (print-studio-registry.ts) name the
+ * legal keys, so the designer's palette and the renderer's sections
+ * cannot drift. The pending-review notice is the honest disclosure
+ * (the W-234 sign-off record PENDING) and dies at the flip.
+ */
+describe("PHASE-063 W-235 — the payslip's Tafqeet block (the designer's palette)", () => {
+  // The payslip payload builder (the FD-23 shape — the NET is the
+  // paper's own money bottom line the seam narrates).
+  function tafqeetPayslipPayload(): PayslipPayload {
+    return {
+      template: "a4-payslip",
+      locale: "ar",
+      title: { ar: "كشف راتب", en: "Payslip" },
+      runNo: "PR-0001",
+      periodName: "2026-12",
+      branding: { tenantName: "شركة الاختبار" },
+      employee: { code: "EMP-001", fullName: "سارة أحمد" },
+      earnings: [
+        { label: "BASIC", amount: "10000.0000" },
+        { label: "HOUSING", amount: "1000.0000" },
+      ],
+      deductions: [{ label: "GOSI", amount: "1000.0000" }],
+      totals: { gross: "11000.0000", deductions: "1000.0000", net: "10000.0000" },
+      employerContributions: "1100.0000",
+    };
+  }
+
+  it("renders the NET narration between the totals and the contributions note", () => {
+    const html = renderPayslip({
+      ...tafqeetPayslipPayload(),
+      tafqeet: { words: "عشرة آلاف ريال", pendingReview: true },
+    });
+    expect(html).toContain("المبلغ كتابةً");
+    expect(html).toContain("عشرة آلاف ريال");
+    expect(html).toContain("بانتظار المراجعة اللغوية");
+    const totals = html.indexOf('class="totals');
+    const tafqeet = html.indexOf('class="tafqeet');
+    const contributions = html.indexOf("حصة المنشأة");
+    expect(tafqeet).toBeGreaterThan(totals);
+    expect(contributions).toBeGreaterThan(tafqeet);
+    // The member-less render carries NO block (the additive law).
+    expect(renderPayslip(tafqeetPayslipPayload())).not.toContain('class="tafqeet');
+  });
+
+  it("the designer's layout hides the tafqeet block like any movable section", () => {
+    const html = renderPayslip({
+      ...tafqeetPayslipPayload(),
+      tafqeet: { words: "عشرة آلاف ريال", pendingReview: true },
+      layout: { sections: { tafqeet: { visible: false, order: 4 } } },
+    });
+    expect(html).not.toContain('class="tafqeet');
+    expect(html).not.toContain("عشرة آلاف ريال");
+  });
+
+  it("the registry names the tafqeet key in every MONEY doc type's palette (the receipt keeps the fixed thermal law)", () => {
+    expect(PRINT_DOC_TYPE_SHAPES.payslip.sections).toContain("tafqeet");
+    expect(PRINT_DOC_TYPE_SHAPES.invoice.sections).toContain("tafqeet");
+    expect(PRINT_DOC_TYPE_SHAPES.cheque.sections).toContain("tafqeet");
+    expect(PRINT_DOC_TYPE_SHAPES.statement.sections).toContain("tafqeet");
+    // The W-200 fixed-thermal law: the roll has NO movable sections —
+    // the narration is the payload's own fixed line, never a block.
+    expect(PRINT_DOC_TYPE_SHAPES.receipt.sections).toEqual([]);
   });
 });

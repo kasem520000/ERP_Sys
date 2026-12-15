@@ -39,8 +39,13 @@ import { DomainError } from "@erp/domain-core";
 
 import { PayoutService } from "../../payroll/application/payout-service";
 import { qrDataUri } from "../../tax/application/zatca/qr-renderer";
-import { renderPayslip, type PayslipPayload } from "@erp/ui/print";
+import { renderPayslip, type PayslipPayload, type PrintTafqeet } from "@erp/ui/print";
 import { getRenderEngine } from "../../reporting/application/render/engine-holder";
+import {
+  tafqeetPrintLine,
+  TAFQEET_FEATURE_FLAG,
+} from "../../localization/application/tafqeet-print";
+import { tenantActiveEntitlements } from "../../tenancy/infrastructure/tenancy.store";
 import * as store from "../infrastructure/print-studio.store";
 import {
   isPrintDocType,
@@ -85,6 +90,32 @@ const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-
  * payslips read's OWN key (the W-216 record-read law: the record's own
  * view permission is the gate, never a blanket key). */
 const PAYSLIP_VIEW_KEY = "payroll.employees.view";
+
+/** PHASE-063 (W-235 — T-05, DF-03): THE TAFQEET SEAM — the payslip's
+ * money-total narration (the NET pay, the paper's own bottom line),
+ * flag-gated (localization.tafqeet — default-ON with the tenant
+ * off-switch, D-04) and fail-closed at the document boundary: an
+ * unflagged tenant, a failed entitlement read, an unmapped base
+ * currency, or a typed narrator refusal each render NO narration
+ * line — the payslip itself NEVER breaks (the absent line is the
+ * honest floor, the W-234 handoff's own letter). */
+async function tafqeetLineFor(amount: string): Promise<PrintTafqeet | undefined> {
+  try {
+    const tenantId = store.currentTenantId();
+    const entitled = (await tenantActiveEntitlements(tenantId)).some(
+      (row) => row.featureKey === TAFQEET_FEATURE_FLAG,
+    );
+    if (!entitled) {
+      return undefined;
+    }
+    const currency = await store.ownTenantBaseCurrency();
+    const line = tafqeetPrintLine(amount, currency);
+    return line === null ? undefined : line;
+  } catch {
+    // The fail-closed degrade: the narration never breaks the print.
+    return undefined;
+  }
+}
 
 function requireUuid(field: string, value: unknown): string {
   if (typeof value !== "string" || !UUID_RE.test(value)) {
@@ -304,6 +335,7 @@ function payslipPayload(
     readonly loanDeductions: readonly { readonly amount: string }[];
   },
   qrImageUri: string | undefined,
+  tafqeet: PrintTafqeet | undefined,
 ): PayslipPayload {
   const earnings = slip.components
     .filter((component) => component.kind !== "DEDUCTION")
@@ -338,6 +370,7 @@ function payslipPayload(
     },
     employerContributions: slip.employerContributions,
     ...(barcodeEnabled && qrImageUri !== undefined ? { qrImageUri } : {}),
+    ...(tafqeet === undefined ? {} : { tafqeet }),
     ...(overlayOf(config) === undefined ? {} : { overlay: overlayOf(config) }),
     ...(layoutOf(config) === undefined ? {} : { layout: layoutOf(config) }),
   };
@@ -386,6 +419,7 @@ async function renderPayslipHtml(
     { runNo: batch.run.runNo, periodName: batch.run.periodName },
     first,
     qrImageUri,
+    await tafqeetLineFor(first.net),
   );
   return {
     html: renderPayslip(payload),
@@ -657,7 +691,7 @@ export class PrintStudioService {
           : undefined;
       pages.push(
         renderPayslip(
-          payslipPayload(locale, tenantName, config, run, slip, qrImageUri),
+          payslipPayload(locale, tenantName, config, run, slip, qrImageUri, await tafqeetLineFor(slip.net)),
         ),
       );
     }

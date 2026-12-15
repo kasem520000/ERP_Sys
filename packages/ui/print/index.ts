@@ -26,6 +26,7 @@ export {
   type BilingualText,
   type PrintOverlay,
   type PrintLayout,
+  type PrintTafqeet,
 } from "./templates";
 // PHASE-048 (W-13 — T-16, D-14): the three bilingual contracting print
 // templates (pure generators; the payload labels are the caller's —

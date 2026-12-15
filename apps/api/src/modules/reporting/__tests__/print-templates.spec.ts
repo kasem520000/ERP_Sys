@@ -144,6 +144,111 @@ describe("a4-document (invoice/voucher prints, §1)", () => {
   });
 });
 
+/**
+ * PHASE-063 (W-235 — T-05, DF-03): THE TAFQEET NARRATION BLOCK — the
+ * money templates' own contracts. The block renders ONLY when the
+ * payload carries the pre-computed member (the templates never
+ * compute — the api print seams narrate through the platform's
+ * versioned service); the honest pending-review notice renders
+ * under the narration while the W-234 sign-off record is open and
+ * dies at the flip; an ABSENT member keeps the prior render
+ * byte-identical (the additive law).
+ */
+describe("PHASE-063 W-235 — the Tafqeet narration block (the money templates)", () => {
+  it("a4-document renders the caption + the words + the pending notice between totals and qr", () => {
+    const html = renderA4Document({
+      ...documentPayload,
+      tafqeet: { words: "ألف وثلاثمائة واثنان وعشرون ريالاً وخمسون هللةً", pendingReview: true },
+    });
+    expect(html).toContain("المبلغ كتابةً");
+    expect(html).toContain("ألف وثلاثمائة واثنان وعشرون ريالاً وخمسون هللةً");
+    expect(html).toContain("بانتظار المراجعة اللغوية");
+    // The block sits between the totals and the legal footer (the
+    // registry's own default order: parties · lines · totals · tafqeet
+    // · qr · legal).
+    const totals = html.indexOf('class="totals');
+    const tafqeet = html.indexOf('class="tafqeet');
+    const legal = html.indexOf('class="legal-footer"');
+    expect(totals).toBeGreaterThan(-1);
+    expect(tafqeet).toBeGreaterThan(totals);
+    expect(legal).toBeGreaterThan(tafqeet);
+    // The legacy amountInWords line still renders (additive — both
+    // members are the caller's own choice).
+    expect(html).toContain("ألف وثلاثمائة واثنان وعشرون ريالاً سعودياً وخمسون هللة");
+  });
+
+  it("a4-document with NO tafqeet member renders byte-identically (the additive law)", () => {
+    const withBlock = renderA4Document({
+      ...documentPayload,
+      tafqeet: { words: "كلمات", pendingReview: false },
+    });
+    expect(withBlock).toContain('class="tafqeet');
+    const without = renderA4Document(documentPayload);
+    expect(without).not.toContain('class="tafqeet');
+    // A reviewed narration carries NO pending notice.
+    const reviewed = renderA4Document({
+      ...documentPayload,
+      tafqeet: { words: "كلمات", pendingReview: false },
+    });
+    expect(reviewed).not.toContain("بانتظار المراجعة اللغوية");
+  });
+
+  it("the designer's layout hides/re-orders the tafqeet section like any movable block", () => {
+    const hidden = renderA4Document({
+      ...documentPayload,
+      tafqeet: { words: "كلمات", pendingReview: false },
+      layout: { sections: { tafqeet: { visible: false, order: 4 } } },
+    });
+    expect(hidden).not.toContain('class="tafqeet');
+    // An ABSENT layout entry for a member-less payload renders no
+    // dead section (the undefined-layout join stays byte-identical).
+    expect(renderA4Document(documentPayload)).not.toContain('class="tafqeet');
+  });
+
+  it("the EN locale renders the EN caption + the EN pending notice", () => {
+    const html = renderA4Document({
+      ...documentPayload,
+      locale: "en",
+      tafqeet: { words: "one thousand riyal", pendingReview: true },
+    });
+    expect(html).toContain("Amount in words");
+    expect(html).toContain("pending the native Arabic review");
+    expect(html).not.toContain("المبلغ كتابةً");
+  });
+
+  it("a4-report renders the narration line under the totals (the report's bottom line)", () => {
+    const html = renderA4Report({
+      ...reportPayload("ar"),
+      tafqeet: { words: "صفر ريال", pendingReview: true },
+    });
+    expect(html).toContain("المبلغ كتابةً");
+    expect(html).toContain("صفر ريال");
+    expect(html).toContain("بانتظار المراجعة اللغوية");
+    const totals = html.indexOf('class="totals');
+    const tafqeet = html.indexOf('class="tafqeet');
+    const assertions = html.indexOf('class="assertions"');
+    expect(tafqeet).toBeGreaterThan(totals);
+    expect(assertions).toBeGreaterThan(tafqeet);
+    // The member-less report render carries no line.
+    expect(renderA4Report(reportPayload("ar"))).not.toContain('class="tafqeet');
+  });
+
+  it("the thermal receipts render the FIXED narration line (no movable sections — the W-200 law)", () => {
+    const html = renderReceipt80(
+      receiptPayload({
+        template: "receipt-80",
+        tafqeet: { words: "ستة وخمسون ريالاً وخمسون هللةً", pendingReview: true },
+      }),
+    );
+    expect(html).toContain("المبلغ كتابةً");
+    expect(html).toContain("ستة وخمسون ريالاً وخمسون هللةً");
+    expect(html).toContain("بانتظار المراجعة اللغوية");
+    // The member-less receipt render carries no line.
+    expect(renderReceipt80(receiptPayload({ template: "receipt-80" }))).not.toContain("المبلغ كتابةً");
+    expect(renderReceipt58(receiptPayload())).not.toContain("المبلغ كتابةً");
+  });
+});
+
 describe("receipt-58 / receipt-80 (POS roll prints, §1)", () => {
   it("receipt-58 marks offline documents with OFF- and the pending-sync line", () => {
     const html = renderReceipt58(receiptPayload({ offlineNo: "20260115-0007" }));
@@ -179,11 +284,14 @@ describe("template registry + fonts (§1–§2)", () => {
     // order/visibility) members — additive, undefined = the v2 render
     // byte-identical (proven in the ux print-studio render spec); the
     // payslip template enters at v1.
-    expect(PRINT_TEMPLATE_VERSIONS["a4-document"]).toBe(3);
-    expect(PRINT_TEMPLATE_VERSIONS["receipt-80"]).toBe(2);
-    expect(PRINT_TEMPLATE_VERSIONS["receipt-58"]).toBe(2);
-    expect(PRINT_TEMPLATE_VERSIONS["a4-report"]).toBe(1);
-    expect(PRINT_TEMPLATE_VERSIONS["a4-payslip"]).toBe(1);
+    // PHASE-063 (W-235 — T-05, DF-03): every money template gains the
+    // OPTIONAL tafqeet narration member (additive, undefined = the
+    // prior render byte-identical — proven above).
+    expect(PRINT_TEMPLATE_VERSIONS["a4-document"]).toBe(4);
+    expect(PRINT_TEMPLATE_VERSIONS["receipt-80"]).toBe(3);
+    expect(PRINT_TEMPLATE_VERSIONS["receipt-58"]).toBe(3);
+    expect(PRINT_TEMPLATE_VERSIONS["a4-report"]).toBe(2);
+    expect(PRINT_TEMPLATE_VERSIONS["a4-payslip"]).toBe(2);
     // PHASE-048 (W-13 — T-16): the three bilingual contracting templates
     // (contracting-templates.ts) — v1 at introduction (additive registry
     // keys; the base four unchanged above).

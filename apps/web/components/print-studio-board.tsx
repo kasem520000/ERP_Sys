@@ -53,13 +53,18 @@ import { ErrorNotice } from "./notices";
 /** The movable sections per doc type — the console's display map of the
  * API's own print-studio-registry (pinned here: the section keys are
  * the template contracts' own keys; an unknown key refuses at the
- * service floor, so the two lists cannot drift silently). */
+ * service floor, so the two lists cannot drift silently).
+ * PHASE-063 (W-235 — T-05, DF-03): the TAFQEET block joins every MONEY
+ * doc type's palette (the api registry's own lists mirrored — invoice ·
+ * cheque · statement · payslip); the receipt keeps the W-200 fixed
+ * thermal law (no movable sections — the narration is the payload's
+ * own fixed line). */
 const DOC_TYPE_SECTIONS: Readonly<Record<string, readonly string[]>> = {
-  invoice: ["parties", "lines", "totals", "qr", "legal"],
+  invoice: ["parties", "lines", "totals", "tafqeet", "qr", "legal"],
   receipt: [],
-  cheque: ["parties", "lines", "totals", "legal"],
-  statement: ["parties", "lines", "totals", "qr", "legal"],
-  payslip: ["employee", "components", "totals", "contributions", "qr", "legal"],
+  cheque: ["parties", "lines", "totals", "tafqeet", "legal"],
+  statement: ["parties", "lines", "totals", "tafqeet", "qr", "legal"],
+  payslip: ["employee", "components", "totals", "tafqeet", "contributions", "qr", "legal"],
 };
 
 /** The designer's five doc types (the API registry's own keys). */
@@ -504,6 +509,25 @@ export function PrintStudioBoard({
           ) : (
             <p className="text-xs text-gray-500">{d.printReceiptFixedLayout}</p>
           )}
+
+          {/* PHASE-063 (W-235 — T-05, DF-03): THE TAFQEET BLOCK'S OWN
+              DISCLOSURES — the block palette's notes: what the block
+              renders (the flag-gated narration), the cheque's sign-off
+              gate (the legal-adjacent plane prints no narration while
+              the W-234 review record is PENDING), the receipt's
+              fixed-thermal law, and the honest pending-review notice
+              that rides every narration until the record flips. */}
+          <div className="flex flex-col gap-1">
+            {docType !== "receipt" ? (
+              <p className="text-xs text-gray-500">{d.printTafqeetBlockHint}</p>
+            ) : (
+              <p className="text-xs text-gray-500">{d.printTafqeetReceiptNote}</p>
+            )}
+            {docType === "cheque" ? (
+              <p className="text-xs text-gray-500">{d.printTafqeetChequeGate}</p>
+            ) : null}
+            <p className="text-xs text-gray-500">{d.printTafqeetPendingNote}</p>
+          </div>
 
           <div className="grid gap-4 md:grid-cols-2">
             <Input

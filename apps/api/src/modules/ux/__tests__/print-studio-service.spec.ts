@@ -7,6 +7,7 @@ import {
   PrintStudioService,
 } from "../application/print-studio-service";
 import * as store from "../infrastructure/print-studio.store";
+import * as tenancyStore from "../../tenancy/infrastructure/tenancy.store";
 
 /**
  * PHASE-062 (W-218 — T-10, D-09): the print-studio service's VALIDATION
@@ -57,10 +58,21 @@ vi.mock("../infrastructure/print-studio.store", () => ({
   })),
   deleteLabelTemplate: vi.fn().mockResolvedValue(true),
   ownTenantName: vi.fn().mockResolvedValue("شركة الاختبار"),
+  // PHASE-063 (W-235 — T-05): the payslip narration's own unit read.
+  ownTenantBaseCurrency: vi.fn().mockResolvedValue("SAR"),
   currentTenantId: vi.fn().mockReturnValue("018f8000-0000-7000-8000-0000000000b"),
 }));
 
+// PHASE-063 (W-235 — T-05): the localization.tafqeet entitlement read —
+// the TENANT off-switch (default-ON; the revocation test flips it OFF).
+vi.mock("../../tenancy/infrastructure/tenancy.store", () => ({
+  tenantActiveEntitlements: vi.fn().mockResolvedValue([
+    { id: "e1", tenantId: "018f8000-0000-7000-8000-0000000000b", featureKey: "localization.tafqeet", source: "plan", expiresAt: null },
+  ]),
+}));
+
 const storeMock = vi.mocked(store);
+const tenancyMock = vi.mocked(tenancyStore);
 
 const RUN_ID = "018f8000-0000-7000-8000-0000000000a1";
 const EMPLOYEE_ID = "018f8000-0000-7000-8000-0000000000e1";
@@ -152,6 +164,13 @@ beforeEach(() => {
       version: 2,
       updatedAt: "2026-12-15T00:00:00Z",
     },
+  ]);
+  // PHASE-063 (W-235): the tafqeet seam's own defaults — restored per
+  // test (the override tests below flip them per-case; clearAllMocks
+  // clears the calls but NOT the per-test implementations).
+  vi.mocked(store.ownTenantBaseCurrency).mockResolvedValue("SAR");
+  tenancyMock.tenantActiveEntitlements.mockResolvedValue([
+    { id: "e1", tenantId: "018f8000-0000-7000-8000-0000000000b", featureKey: "localization.tafqeet", source: "plan", expiresAt: null },
   ]);
 });
 
@@ -278,6 +297,70 @@ describe("PHASE-062 W-218 — the payslip render (FD-23) — the record-read law
     await expect(
       makeService().payslipBatch(gateWith(["payroll.employees.view"]), { runId: RUN_ID }),
     ).rejects.toBeInstanceOf(PrintStudioNotFoundError);
+  });
+});
+
+/**
+ * PHASE-063 (W-235 — T-05, DF-03): THE TAFQEET SEAM — the payslip's
+ * NET narration (the plan's own money surface), composed through the
+ * designer's payslip doc-type with the `tafqeet` block (the designer's
+ * own palette key): the platform service's words + the honest pending
+ * notice; flag-gated (localization.tafqeet — the tenant off-switch)
+ * and fail-closed (an unflagged tenant or an unmapped base currency
+ * renders NO line, the payslip itself never breaks).
+ */
+describe("PHASE-063 W-235 — the payslip's Tafqeet narration (the money surface)", () => {
+  it("RENDERS the NET narration + the pending notice in the payslip html (the designer's block)", async () => {
+    const result = await makeService().payslipRender(gateWith(["payroll.employees.view"]), {
+      runId: RUN_ID,
+    });
+    expect(result.html).toContain("المبلغ كتابةً");
+    // The frozen snapshot's NET (10000.0000 SAR) narrated by the
+    // platform service: «عشرة آلاف ريال».
+    expect(result.html).toContain("عشرة آلاف ريال");
+    // The honest pending-review notice (the W-234 sign-off record
+    // PENDING — the notice dies at the flip).
+    expect(result.html).toContain("بانتظار المراجعة اللغوية");
+    expect(result.html).toContain('class="tafqeet');
+  });
+
+  it("keeps the narration OFF for a tenant without the localization.tafqeet flag (the off-switch)", async () => {
+    tenancyMock.tenantActiveEntitlements.mockResolvedValue([
+      { id: "e2", tenantId: "018f8000-0000-7000-8000-0000000000b", featureKey: "ux.print_studio", source: "plan", expiresAt: null },
+    ]);
+    const result = await makeService().payslipRender(gateWith(["payroll.employees.view"]), {
+      runId: RUN_ID,
+    });
+    expect(result.html).not.toContain('class="tafqeet');
+    expect(result.html).not.toContain("المبلغ كتابةً");
+    // The payslip itself never breaks — the frozen figures still render.
+    expect(result.html).toContain("10000.0000");
+  });
+
+  it("degrades honestly on an unmapped base currency — NO line, the payslip never breaks", async () => {
+    vi.mocked(store.ownTenantBaseCurrency).mockResolvedValue("USD");
+    const result = await makeService().payslipRender(gateWith(["payroll.employees.view"]), {
+      runId: RUN_ID,
+    });
+    expect(result.html).not.toContain('class="tafqeet');
+    expect(result.html).toContain("كشف راتب");
+  });
+
+  it("carries the batch's per-slip narration (each employee's own NET)", async () => {
+    const result = await makeService().payslipBatch(gateWith(["payroll.employees.view"]), {
+      runId: RUN_ID,
+    });
+    // EMP-001 net 10000.0000 · EMP-002 net 9500.0000.
+    expect(result.html).toContain("عشرة آلاف ريال");
+    expect(result.html).toContain("تسعة آلاف وخمسمائة ريال");
+  });
+
+  it("ACCEPTS the tafqeet section key on the designer floor (the palette's own key)", async () => {
+    const row = await makeService().upsertTemplate("t1", "invoice", {
+      layout: { sections: { tafqeet: { visible: true, order: 4 } } },
+      draftStamp: false,
+    });
+    expect(row.docType).toBe("invoice");
   });
 });
 

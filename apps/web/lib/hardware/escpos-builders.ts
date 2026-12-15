@@ -217,6 +217,12 @@ export function renderDisplayFrame(
  * payload as TEXT when present (see the honest note) · feed + full cut.
  * Deterministic: same payload + width ⇒ identical bytes.
  *
+ * PHASE-063 (W-235 — T-05): the TAFQEET narration line (the payload's
+ * own `tafqeet` member — the server seam's flag-gated computation; the
+ * pending-review notice rides it while the sign-off record is open).
+ * One data path: the same member the HTML receipt template renders —
+ * absent member ⇒ no line (the prior bytes byte-identical).
+ *
  * THE HONEST QR NOTE (the raw-path class, disclosed in the envelope): the
  * thermal plane cannot raster the pre-rendered QR image (no GS v 0 image
  * rastering this wave); when the payload carries `qrPayload` the raw path
@@ -247,6 +253,16 @@ export function renderReceiptBytes(payload: ReceiptPayload, options: { readonly 
   parts.push(justify("right"));
   for (const total of payload.totals) {
     parts.push(textLine(`${total.label}: ${total.amount}`, options));
+  }
+  if (payload.tafqeet !== undefined) {
+    // The narration line — centered under the totals (المبلغ كتابةً),
+    // the pending-review notice under it while the record is open.
+    parts.push(justify("center"));
+    parts.push(textLine(`المبلغ كتابةً: ${payload.tafqeet.words}`, options));
+    if (payload.tafqeet.pendingReview) {
+      parts.push(textLine("التفقيط بانتظار المراجعة اللغوية", options));
+    }
+    parts.push(justify("right"));
   }
   parts.push(justify("center"));
   parts.push(textLine(payload.paymentMethod, options));

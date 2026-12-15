@@ -272,6 +272,33 @@ describe("renderReceiptBytes (the SAME ReceiptPayload contract the HTML path con
     const bytes = renderReceiptBytes(payload, { width: 80 });
     expect(tail(bytes, 6)).toBe("1b 64 03 1d 56 00");
   });
+
+  /**
+   * PHASE-063 (W-235 — T-05, DF-03): THE TAFQEET NARRATION LINE on the
+   * raw thermal plane — the SAME payload member the HTML receipt
+   * template renders (one data path; the server seam computes, the
+   * bytes never re-derive). Absent member ⇒ no line (the prior bytes
+   * byte-identical — the additive law).
+   */
+  it("renders the Tafqeet narration line + the pending notice when the payload carries them (W-235)", () => {
+    const withTafqeet = renderReceiptBytes(
+      { ...payload, tafqeet: { words: "ستة ريالات وأربع هللات", pendingReview: true } },
+      { width: 80 },
+    );
+    expect(contains(withTafqeet, "المبلغ كتابةً: ستة ريالات وأربع هللات")).toBe(true);
+    expect(contains(withTafqeet, "التفقيط بانتظار المراجعة اللغوية")).toBe(true);
+    // The member-less payload stays byte-identical (no line, no notice).
+    const without = renderReceiptBytes(payload, { width: 80 });
+    expect(contains(without, "المبلغ كتابةً")).toBe(false);
+    expect(contains(without, "التفقيط بانتظار المراجعة اللغوية")).toBe(false);
+    // Deterministic with the member present too.
+    expect(hex(withTafqeet)).toBe(
+      hex(renderReceiptBytes(
+        { ...payload, tafqeet: { words: "ستة ريالات وأربع هللات", pendingReview: true } },
+        { width: 80 },
+      )),
+    );
+  });
 });
 
 describe("renderTestReceiptBytes (the panel's standing bilingual test receipt)", () => {

@@ -58,6 +58,61 @@ export interface PrintLayout {
   readonly sections: Readonly<Record<string, { readonly visible: boolean; readonly order: number }>>;
 }
 
+/** PHASE-063 (W-235 — T-05, DF-03): THE TAFQEET NARRATION BLOCK
+ * (التفقيط) — the Arabic money-to-words line the money print payloads
+ * carry. THE TEMPLATE NEVER COMPUTES (this family's one law): the
+ * caller — the api print seams — narrates through the platform's
+ * versioned Tafqeet service (the W-234 platform, TAFQEET_METHOD_VERSION)
+ * and passes the rendered words + the review rider; an ABSENT member
+ * renders NOTHING (every existing caller's paper stays byte-identical —
+ * the additive law). The bare `words` form travels here — the legal
+ * cheque framing («فقط … لا غير») is the sign-off-gated plane's own
+ * member, never this block. */
+export interface PrintTafqeet {
+  /** The narration — «ألف ومائتان وأربعة وثلاثون ريالاً وست وخمسون
+   * هللةً». */
+  readonly words: string;
+  /** The honest review rider: true while the native-Arabic reviewer
+   * sign-off (W-234's record — PENDING) is open; the pending NOTICE
+   * renders under the narration while true and dies at the flip. */
+  readonly pendingReview: boolean;
+}
+
+/** The narration line's bilingual caption + the pending-review notice
+ * (the template family's own inline bilingual convention — domain
+ * text, never i18n keys) + the shared block html. */
+function tafqeetBlock(tafqeet: PrintTafqeet, locale: "ar" | "en"): string {
+  const caption = locale === "ar" ? "المبلغ كتابةً" : "Amount in words";
+  const notice = locale === "ar"
+    ? "التفقيط مولّد آلياً — بانتظار المراجعة اللغوية النهائية"
+    : "Auto-generated narration — pending the native Arabic review";
+  return (
+    `<div class="tafqeet avoid-break" style="margin-block-start: 6pt; padding-block-start: 4pt; border-block-start: 0.5pt solid #cfcfcf;">` +
+    `<div style="font-weight: 600;">${esc(caption)}: ${esc(tafqeet.words)}</div>` +
+    (tafqeet.pendingReview
+      ? `<div style="font-size: 8pt; color: #555; margin-block-start: 1pt;">${esc(notice)}</div>`
+      : "") +
+    `</div>`
+  );
+}
+
+/** The thermal roll's own narration line — the fixed layout's compact
+ * form (the receipt has no movable sections, the W-200 fixed-thermal
+ * law; the narration is a fixed line on the roll, flag-gated at the
+ * seam). */
+function tafqeetReceiptLine(tafqeet: PrintTafqeet, locale: "ar" | "en"): string {
+  const caption = locale === "ar" ? "المبلغ كتابةً" : "Amount in words";
+  const notice = locale === "ar"
+    ? "التفقيط بانتظار المراجعة اللغوية"
+    : "Narration pending native Arabic review";
+  return (
+    `<div style="margin-block-start: 1mm; font-size: 8.5pt;">${esc(caption)}: ${esc(tafqeet.words)}</div>` +
+    (tafqeet.pendingReview
+      ? `<div style="font-size: 7.5pt; color: #555;">${esc(notice)}</div>`
+      : "")
+  );
+}
+
 /** The overlay's HTML — the fixed watermark band + the DRAFT stamp
  * (PHASE-062 W-218, FD-24). Rendered as the document's LAST body blocks:
  * fixed placement paints above the static flow in every engine (the
@@ -116,6 +171,11 @@ export interface A4DocumentPayload {
   readonly totals: readonly { readonly label: BilingualText; readonly amount: string; readonly isCheck?: boolean }[];
   /** Pre-computed tafqit (amountToWords) — templates never compute. */
   readonly amountInWords?: string;
+  /** PHASE-063 (W-235 — T-05): the Tafqeet narration block — the
+   * designer's movable `tafqeet` section (the block palette's own key,
+   * between totals and qr); undefined renders nothing (the additive
+   * law — the legacy amountInWords member above is untouched). */
+  readonly tafqeet?: PrintTafqeet;
   readonly legalFooter?: LegalFooter;
   /** PHASE-037 (H-02): the PRE-RENDERED QR image (a data URI over the
    * stored TLV payload) — templates never compute a QR; the caller
@@ -145,6 +205,10 @@ export interface A4ReportPayload {
   }[];
   readonly totals: readonly { readonly label: BilingualText; readonly amount: string; readonly isCheck?: boolean }[];
   readonly assertions: readonly { readonly id: string; readonly status: "PASS" | "FAIL" }[];
+  /** PHASE-063 (W-235 — T-05): the Tafqeet narration line under the
+   * totals block — the report's bottom-line narration (the check-kind
+   * total the caller narrated server-side); undefined renders nothing. */
+  readonly tafqeet?: PrintTafqeet;
   readonly asOf?: string;
   readonly computedAt: string;
 }
@@ -170,6 +234,12 @@ export interface ReceiptPayload {
   readonly qrPayload?: string;
   readonly offlineNo?: string;
   readonly legalLine?: string;
+  /** PHASE-063 (W-235 — T-05): the Tafqeet narration line — the FIXED
+   * thermal line (the roll has no movable sections, the W-200 law;
+   * the same payload drives the ESC/POS raw path — one data path,
+   * screen and raw bytes never diverge on CONTENT); undefined renders
+   * nothing. */
+  readonly tafqeet?: PrintTafqeet;
   readonly condensed?: boolean;
 }
 
@@ -181,10 +251,15 @@ export const PRINT_TEMPLATE_VERSIONS: Readonly<Record<string, number>> = Object.
   // gains the OPTIONAL overlay (watermark + DRAFT stamp) + layout (section
   // order/visibility) members — additive, undefined = the v2 render
   // byte-identical; the payslip template enters at v1.
-  "a4-document": 3,
-  "a4-report": 1,
-  "receipt-80": 2,
-  "receipt-58": 2,
+  // PHASE-063 (W-235 — T-05, DF-03): every money template gains the
+  // OPTIONAL tafqeet narration member (the pre-computed التفقيط line —
+  // the movable `tafqeet` section on the A4 family, the fixed line on
+  // the thermal rolls) — additive, undefined = the prior render
+  // byte-identical (the amountInWords legacy member untouched).
+  "a4-document": 4,
+  "a4-report": 2,
+  "receipt-80": 3,
+  "receipt-58": 3,
   // PHASE-048 (W-13 — T-16, D-14): the three bilingual contracting
   // templates (the pure generators in contracting-templates.ts) — v1
   // at introduction; additive registry keys, the base four unchanged.
@@ -193,8 +268,10 @@ export const PRINT_TEMPLATE_VERSIONS: Readonly<Record<string, number>> = Object.
   "a4-retention-statement": 1,
   // PHASE-062 (W-218 — T-10, FD-23): THE PAYSLIP TEMPLATE — the audit's
   // missing template; the payroll run's payslip through the designer's
-  // payslip doc-type.
-  "a4-payslip": 1,
+  // payslip doc-type. PHASE-063 (W-235 — T-05): v2 gains the optional
+  // tafqeet narration member (the movable `tafqeet` section after the
+  // totals) — additive, undefined = the v1 render byte-identical.
+  "a4-payslip": 2,
 });
 
 /**
@@ -320,6 +397,16 @@ ${payload.legalFooter.notices.map((notice) => `<div>${esc(notice)}</div>`).join(
   ${payload.amountInWords ? `<div style="margin-block-start: 6pt;">${esc(payload.amountInWords)}</div>` : ""}
 </div>`,
     },
+  );
+  // PHASE-063 (W-235 — T-05): the Tafqeet narration section — pushed
+  // ONLY when the payload carries it (the additive law: an absent
+  // member keeps the undefined-layout "\n" join byte-identical for
+  // every existing caller); the designer's `tafqeet` block (the block
+  // palette's own key) re-orders/hides it like any movable section.
+  if (payload.tafqeet !== undefined) {
+    sections.push({ key: "tafqeet", html: tafqeetBlock(payload.tafqeet, locale) });
+  }
+  sections.push(
     { key: "qr", html: qr },
     { key: "legal", html: legal },
   );
@@ -392,6 +479,7 @@ export function renderA4Report(payload: A4ReportPayload): string {
   <tbody>${bodyRows.join("")}</tbody>
 </table>
 <div class="totals avoid-break"><table>${totals}</table></div>
+${payload.tafqeet === undefined ? "" : tafqeetBlock(payload.tafqeet, locale)}
 <div class="assertions">${assertions}</div>
 <div class="freshness">
   ${payload.asOf ? `${locale === "ar" ? "كما في" : "as of"} <span class="num">${esc(payload.asOf)}</span> · ` : ""}${locale === "ar" ? "وقت الاحتساب" : "computed at"} <span class="num">${esc(payload.computedAt)}</span>
@@ -442,6 +530,7 @@ export function renderReceipt(payload: ReceiptPayload): string {
 <div class="items" style="margin-block: 2mm;">${items}</div>
 <div style="border-block: 0.5pt dashed #666; margin-block: 1.5mm;"></div>
 <div>${totals}</div>
+${payload.tafqeet === undefined ? "" : tafqeetReceiptLine(payload.tafqeet, locale)}
 <div style="margin-block-start: 1.5mm;">${esc(payload.paymentMethod)}</div>
 ${qr}${offline}
 ${payload.legalLine ? `<div style="text-align: center; margin-block-start: 2mm; font-size: 8pt;">${esc(payload.legalLine)}</div>` : ""}
@@ -502,6 +591,11 @@ export interface PayslipPayload {
   };
   /** The line's own employer-contribution string (frozen snapshot). */
   readonly employerContributions: string;
+  /** PHASE-063 (W-235 — T-05): the Tafqeet narration block — the
+   * designer's movable `tafqeet` section (the payslip doc-type's own
+   * key, after the totals); the caller narrates the NET pay through
+   * the platform service; undefined renders nothing. */
+  readonly tafqeet?: PrintTafqeet;
   readonly legalFooter?: LegalFooter;
   /** PHASE-037's QR renderer output — the verification payload the
    * caller pre-rendered (templates never compute). */
@@ -549,6 +643,13 @@ export function renderPayslip(payload: PayslipPayload): string {
   ${totalsRow({ ar: "الصافي المستحق", en: "Net pay" }, payload.totals.net, true)}
 </table></div>`,
     },
+    // PHASE-063 (W-235 — T-05): the Tafqeet narration section — pushed
+    // ONLY when the payload carries it (the additive law, the a4-document
+    // family's own); the designer's payslip block palette re-orders/hides
+    // it like any movable section.
+    ...(payload.tafqeet === undefined
+      ? []
+      : [{ key: "tafqeet", html: tafqeetBlock(payload.tafqeet, locale) }]),
     {
       key: "contributions",
       html: `<div class="freshness">${locale === "ar" ? "حصة المنشأة (التأمينات وما في حكمها)" : "Employer contributions"}: <span class="num">${esc(payload.employerContributions)}</span></div>`,

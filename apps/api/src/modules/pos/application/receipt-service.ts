@@ -1,10 +1,18 @@
 import { Injectable } from "@nestjs/common";
+import { sql } from "drizzle-orm";
 import { renderReceipt58, renderReceipt80, type ReceiptPayload } from "@erp/ui/print";
 
 import { ZatcaQrPayloadRequiredError } from "../../tax/domain/zatca/zatca-errors";
 import { findTaxRegistrationByCountry } from "../../tax/infrastructure/tax.store";
 import { listZatcaDevices } from "../../tax/infrastructure/zatca.store";
 import { qrDataUri } from "../../tax/application/zatca/qr-renderer";
+import {
+  tafqeetPrintLine,
+  TAFQEET_FEATURE_FLAG,
+  type TafqeetPrintLine,
+} from "../../localization/application/tafqeet-print";
+import { tenantActiveEntitlements } from "../../tenancy/infrastructure/tenancy.store";
+import { requireTenantContext } from "../../../infra/db/tenant-context";
 import * as posStore from "../infrastructure/pos.store";
 import * as salesStore from "../../sales/infrastructure/sales.store";
 import { PosTerminalNotFoundError } from "../domain/pos-errors";
@@ -26,6 +34,39 @@ import { PosTerminalNotFoundError } from "../domain/pos-errors";
  */
 @Injectable()
 export class PosReceiptService {
+  /** PHASE-063 (W-235 — T-05, DF-03): THE TAFQEET SEAM — the receipt's
+   * grand-total narration (المبلغ كتابةً — the plan's own receipts
+   * surface), flag-gated on localization.tafqeet (default-ON with the
+   * TENANT off-switch, D-04) and fail-closed at the document boundary:
+   * an unflagged tenant, a failed read, an unmapped base currency, or a
+   * typed narrator refusal each render NO line — the receipt itself
+   * NEVER breaks (the absent line is the honest floor). The same
+   * payload member drives the HTML template AND the ESC/POS raw path
+   * (one data path — screen and raw bytes never diverge on content). */
+  private async tafqeetLineFor(amount: string): Promise<TafqeetPrintLine | undefined> {
+    try {
+      const context = requireTenantContext();
+      const entitled = (await tenantActiveEntitlements(context.tenantId)).some(
+        (row) => row.featureKey === TAFQEET_FEATURE_FLAG,
+      );
+      if (!entitled) {
+        return undefined;
+      }
+      // The own-tenant base-currency read (the integrations module's
+      // seam pattern — DEPENDENCY_RULES: each module carries its own
+      // reader helper, never a cross-module store import).
+      const rows = await context.tx!.execute<{ baseCurrency: string }>(
+        sql`SELECT base_currency AS "baseCurrency" FROM tenants WHERE id = erp.current_tenant_id() LIMIT 1`,
+      );
+      const currency = rows.rows[0]?.baseCurrency ?? "SAR";
+      const line = tafqeetPrintLine(amount, currency);
+      return line === null ? undefined : line;
+    } catch {
+      // The fail-closed degrade: the narration never breaks the print.
+      return undefined;
+    }
+  }
+
   /** Render a POSTED invoice as a receipt (print + reprint path). */
   async renderForInvoice(input: { invoiceId: string; locale?: "ar" | "en" }): Promise<{
     html: string;
@@ -120,6 +161,11 @@ export class PosReceiptService {
     // whether that is legal (non-KSA-VAT tenants: yes).
     const qrImageUri = invoice.qrPayload !== null ? await qrDataUri(invoice.qrPayload) : undefined;
 
+    // PHASE-063 (W-235 — T-05): the Tafqeet narration line (the plan's
+    // receipts surface — the grand total المبلغ كتابةً); flag-gated +
+    // fail-closed (the absent line, never a broken receipt).
+    const tafqeet = await this.tafqeetLineFor(invoice.totalGross);
+
     const payload: ReceiptPayload = {
       template,
       locale,
@@ -130,6 +176,7 @@ export class PosReceiptService {
       paymentMethod,
       ...(qrImageUri === undefined ? {} : { qrImageUri }),
       ...(terminal === undefined ? {} : { terminal: terminal.code }),
+      ...(tafqeet === undefined ? {} : { tafqeet }),
       legalLine:
         locale === "ar"
           ? "هذه فاتورة مبسطة وفق نظام ضريبة القيمة المضافة"
