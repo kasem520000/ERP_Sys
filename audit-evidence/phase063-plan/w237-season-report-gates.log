@@ -1,0 +1,250 @@
+PHASE-063 W-237 (T-07 — THE SEASON-COMPARISON REPORT, step 3 —
+THE GATES WINDOW + the evidence envelope) — the wave's gates re-run
+at the final head 4d644bbb (2026-12-15, timestamps 15:09:13–15:18:04
+UTC; the wave's three steps: step 1 `77b11734` the report contract +
+the registry registration 156 → 157 + the window 61 → 62 + the DB
+acceptance 5/5 (the api battery 143/1,767 · the sixteen pin-sweep
+sites · the sixteen-key fixture-lag catch + the api-tsc STOP-branch
+cycle both disclosed at the step) · step 2 `4d644bbb` the web surface
++ the family entry deep link + the generic renderer + the i18n
+10,978 → 10,979 (the web battery 167/1,021 → 168/1,026 · the two
+test-hygiene catches disclosed at the step) · step 3 this window the
+gates + this evidence envelope). The wave shape: the FULL api battery
++ the FULL web battery + the season-comparison DB spec standalone
+(the sequential embedded PostgreSQL 16 — the wave's own ONE DB
+window, zero migrations, the chain stays 231) + the standing fast
+CLIs + the api/web typecheck/lint (one gate at a time, every verdict
+PARSED from the vitest/CLI summary lines, the W-170 law, the preview
+localhost:3000 RESIDENT for every gate except the ONE disclosed
+api-tsc stop-branch cycle below).
+
+[1] THE FULL api battery: Test Files 143 passed (143) · Tests 1,767
+    passed (1,767) — exit 0, 75.59s, 15:09:13–15:10:30 UTC. The
+    W-237 step-1 baseline re-proved at the final head (the W-236
+    baseline 143/1,767 UNCHANGED in file/test count — the report
+    registration re-pins the existing meta-tests; the acceptance
+    proof rides the DB spec [3], the W-157 house shape; the step-1
+    pin sweep's three touched unit families all green inside:
+    reporting-unit 42 · report-pack-wiring 5 · consolidation-contracts
+    6).
+
+[2] THE FULL web battery: Test Files 168 passed (168) · Tests 1,026
+    passed (1,026) — exit 0, 185.56s, 15:10:40–15:13:47 UTC. The
+    step-2 baseline re-proved at the final head: 167/1,021 at W-236
+    → +1 file +5 (the one new suite
+    components/__tests__/season-comparison-report.test.tsx — 5 tests,
+    509ms, GREEN inside the full run: the catalog law · the renderer
+    · the export floor · the family entry).
+
+[3] THE SEASON-COMPARISON DB SPEC standalone (the wave's own DB
+    window, the sequential embedded PostgreSQL 16):
+    season-comparison.db.spec.ts — 1 file passed (1) · 5 tests
+    passed (5), exit 0, 10.13s, 15:13:57–15:14:08 UTC. The embedded
+    PG 16 booted on its own Unix socket against the migrated head
+    and tore down CLEAN — zero /tmp/erp-* orphans at the open
+    (verified BEFORE the run) and zero left behind after the
+    teardown (verified again at the close). The five layers green at
+    the final head: S1 the registration (validateRegistry ok · count
+    157 · the contract's own row) · S2 THE TWO-SEEDED-SEASONS
+    ACCEPTANCE (the phase doc §6 criterion 6's own letter): two
+    Ramadan packs (1446 + 1447, windows DERIVED from the W-231 Umm
+    al-Qura service — the single source, never fabricated) + the
+    Eid kind-partition pack seeded through the REAL
+    SeasonPacksService, the report run through the REAL RunService —
+    the same-kind LAG fold (prevName + gapDays 325 + daysDelta 0 +
+    budgetDelta 15000.0000 + upliftDelta 15.00 — the acceptance's own
+    figures), the honest first-of-kind dash (never a fabricated
+    baseline), the kind groups, the Decimal-exact totals, the drill
+    route, the run rows in the tenant's own register · S3 the window
+    filter (the 2026-only range renders only the overlapping packs,
+    the comparison re-derived over the FILTERED set — never the
+    filtered-out baseline) · S4 the permission floor (a session
+    without the family key refused at the run seam) · S5 the honest
+    empty board + the RLS isolation (a flagged tenant with no packs
+    renders zero rows, assertions PASS; the tenants' run rows never
+    cross).
+
+[4] docs:validate: 35/35 checks passed — exit 0, 15:14:16–15:14:18
+    UTC (the wave's docs — REPORT_CATALOG's Status line + the §9
+    catalog row + the §13 PHASE-063 data-phase row — re-validated
+    at the final head).
+
+[5] check:id-ledger: 0 errors, 0 warnings — implemented G 78 ·
+    INV 44 · BR 108 | reservations 8 phases, 2 ids (the live pair
+    unchanged: G-79 lands ATOMIC with the T-08 writer at W-238 ·
+    INV-045 064's, never written here, لا كتابة خارجها) | 68 phase
+    docs scanned (95 claim ids, 2,517 reference ids) — exit 0,
+    15:14:20–15:14:21 UTC.
+
+[6] check:permissions-drift: OK — matrix 472 keys, seed 472 keys —
+    472 = 472 zero-drift (the report binds the 0231-seeded family
+    key localization.seasons.manage — NO new key, no matrix edit;
+    the drift UNCHANGED from W-236's 472 = 472) — exit 0, 15:14:24
+    UTC.
+
+[7] check:i18n-parity: ar=10,979 keys, en=10,979 keys — 10,979 =
+    10,979, 100% key parity, no empty values (10,978 at W-236 + the
+    wave's +1 seasonPacksCompareAction key × interface+ar+en —
+    "مقارنة المواسم" / "Season comparison" — both dictionaries) —
+    exit 0, 15:14:27–15:14:28 UTC.
+
+[8] check:mobile-i18n: ar=371 keys, en=371 keys — 371 = 371, no
+    empty values (mobile 371 UNCHANGED — the canon's own disclosure:
+    the localization tasks are assigned to web) — exit 0,
+    15:14:30–15:14:31 UTC.
+
+[9] typecheck: api GREEN — with the honest STOP-BRANCH disclosure
+    (the standing class, re-encountered THIS window exactly as
+    step 1 disclosed): the pinned heap-2560 first attempt (NODE_
+    OPTIONS=--max-old-space-size=2560, the direct tsc binary, tsc
+    --noEmit -p tsconfig.json, the preview RESIDENT) was
+    KERNEL-OOM-KILLED 1× (exit 137 at 15:14:48–15:15:22, ~34s in —
+    a killed run is not a verdict; the standing W-235/W-236/W-237-
+    step-1 class: tsc RSS peaks ~2.4–2.5G against ~2.4G available
+    beside the resident preview, and step 1 already proved NO
+    ceiling in the 2200–2560 band fits beside the preview — the
+    2200 floor V8-fatals at ~2186 MB live, and every band ceiling
+    up to 2560 kernel-kills beside the preview's grown postcss
+    child) → THE MEMORY LAW'S STOP BRANCH INVOKED, step 1's own
+    W-244 gates shape, this window: (a) the preview STOPPED through
+    the canonical dev.sh stop logic (the .zcripts/dev.pid kill +
+    the fuser 3000/tcp backstop) at 15:15:34 — HTTP 000 verified,
+    zero next/next-server/postcss processes remaining; (b) the SAME
+    tsc, the SAME tsconfig, the same pinned heap-2560 re-run with
+    the preview down → exit 0 in ~38s (15:15:37–15:16:15 UTC, zero
+    diagnostics); (c) the preview RESTORED through the canonical
+    .zcripts/dev.sh — HTTP 200 verified (pid 17529, up in ~6s) at
+    15:16:28, never touched otherwise — the same tsc, the same
+    tsconfig, the same heap ceiling that killed beside the preview
+    passes cleanly with it stopped: an infra-memory class, NEVER a
+    product defect · web GREEN — heap-2560, exit 0, FIRST RUN
+    beside the restored preview (15:16:34–15:17:02 UTC, zero
+    diagnostics; HTTP 200 immediately after).
+
+[10] lint: api GREEN (eslint ., exit 0, 15:17:11–15:17:44 UTC) ·
+     web GREEN (eslint ., exit 0, 15:17:47–15:18:04 UTC).
+
+[11] The sandbox preview at localhost:3000: RESIDENT for every
+     gate except the ONE disclosed api-tsc stop-branch cycle ([9]
+     above) — HTTP 200 at the open, verified again after the killed
+     first attempt, after the stop-branch green re-run (via the
+     restored preview), after the web typecheck, and at the close;
+     the preview never touched outside the canonical stop/restore
+     pair. Zero /tmp/erp-* orphans at the close. Disk 3.0G free.
+
+THE HONEST DISCLOSURES (verbatim, the wave's own record):
+
+- THE STEP-1 SIXTEEN-KEY FIXTURE LAG (the wave's first honest
+  catch, self-caught + fixed inside step 1's own window, re-proved
+  green by [1] + [3] this window): the DB spec's S1 arm validates
+  the FULL registry against ALL_KNOWN_PERMISSIONS (the first
+  reader ever to do so) and surfaced a pre-existing lag no prior
+  reader could see (the set's consumers grant their OWN contracts'
+  keys, never the full catalog): the 053/054/026/027/028/029/034/
+  038/039 module keys + the W-157 platform pair + the W-185
+  sales.forecasts — all sixteen added at the claim site with the
+  dated note, the copy now at exact parity with the
+  ReportingModule boot set (the W-157/W-170/W-189 pin-site-lag
+  class).
+
+- THE STEP-1 API-TSC STOP-BRANCH CYCLE (the wave's second honest
+  disclosure, re-encountered THIS window — [9] above): at step 1
+  the pinned heap-2560 run KERNEL-OOM-KILLED (exit 137) and the
+  W-236 honest fit heap-2250 ITSELF KERNEL-OOM-KILLED 3× + heap-
+  2300 once + heap-2200 once (the envelope tighter than W-236's —
+  the preview's postcss child grew; no ceiling in the 2200–2560
+  band fits beside the resident preview; the 2200 floor V8-fatals
+  since W-236 at ~2186MB live) — the memory law's STOP branch
+  invoked at step 1 (preview stopped through the canonical dev.sh
+  stop logic, the typecheck at the pinned heap-2560 → exit 0 in
+  36.5s, the preview restored through the canonical .zcripts/
+  dev.sh — HTTP 200 verified, never touched otherwise); THIS
+  gates window honored the same law: the one killed first attempt
+  (exit 137, disclosed in [9], a killed run is not a verdict) →
+  the stop branch → the same pinned heap-2560 exit 0 → the
+  canonical restore → HTTP 200 → the web typecheck green beside
+  the restored preview.
+
+- THE STEP-2 TWO TEST-HYGIENE CATCHES (both self-caught + fixed in
+  the same step-2 increment, never product defects, re-proved
+  green by [2] this window): (a) THE CATALOG-LAW ARM's first run
+  RED — the workspace renders the honest no-report note in BOTH
+  empty states (the catalog card + the workspace column) and the
+  getByText query matched both → the assertion re-bound to
+  getAllByText(...).toHaveLength(2); (b) THE ASSERTION-CHIP ARM's
+  first run RED — closest("span") from the assertion id's own mono
+  span returns the span ITSELF (never the chip), so the PASS/FAIL
+  assertion read the id alone → re-bound to the chip's own
+  parentElement (the id span + the status span — the chip's whole
+  text).
+
+- THE REGISTRY 157 / WINDOW 62 CONSTANT (the wave's delivered
+  increment, step 1): the registry 156 → 157 —
+  localization.season-comparison on the report engine, ALL PIN
+  SITES TOGETHER at the wave (the W-157 pattern — 18 sites in 14
+  files: reporting-unit ×2 · report-pack-wiring ·
+  consolidation-contracts ×2 · golden ×2 · depth-reports ·
+  analytics-reports · api_platform/proof-pack · cmms-reports ·
+  governance/reports ×2 · payments/proof-pack · quality-reviews ·
+  industry-018 · industry-019 · trade-reports) · the window 61 →
+  62 (the localization data-source module registers per the master
+  plan §0b's own letter "the window 61 → 62 (the data-source-module
+  window, declared at T-07's wave)" — SOURCE_MODULES/
+  MODULE_DATA_PHASE localization: 62 + REGISTERED_PHASE_WINDOW
+  61 → 62 in runtime.ts, dated at every site) — both constants
+  re-proved at the final head by [1]'s pin-pinned unit families and
+  [3]'s S1 (count 157).
+
+- THE REPORT'S FAMILY-ENTRY DEEP-LINK LAW (step 2's delivered
+  surface, re-proved green by [2] this window): the register's own
+  toolbar (components/season-packs-board.tsx) carries the report's
+  own entry — the T19-WEB deep link (the owner-dashboard
+  precedent) into /{locale}/reports?report=localization.
+  season-comparison&dateFrom=…&dateTo=…, preselected with the
+  HONEST TWO-YEAR WINDOW (the prior year's Jan 1 → the current
+  year's Dec 31 — seasonComparisonEntryWindow: the seasons recur
+  annually, so a season-over-season fold needs two occurrences of a
+  kind inside the window; the workspace's own current-month floor
+  would render an empty register for most of the year; the
+  two-year window is exactly the acceptance's own
+  2025-01-01 → 2026-12-31 shape over the two seeded Ramadans 1446
+  + 1447); the workspace's own permission filter stays the
+  enforcement — a session without the family key resolves to no
+  selection there (never a feature-existence leak); the report
+  rides the EXISTING report workspace (the registry row + the
+  generic envelope renderer — group 11, NO new item, zero new
+  routes, zero workspace forks — the master plan §0b's own letter).
+
+- NO-DB-WINDOW beyond the wave's own spec (the standing precedent,
+  the chain 231): ZERO migrations this wave (the report is a
+  services-plane read over W-236's registers; [3] ran against the
+  migrated head on the embedded PG, nothing new authored); the
+  full DB sweep + the 063 chunks ride W-244's sweep per the gates
+  law.
+
+- NOTHING ELSE hit this window: every gate except the api typecheck
+  was GREEN ON THE FIRST RUN — the api battery, the web battery,
+  the season-comparison db spec, docs:validate, the id-ledger CLI,
+  the drift CLI, both i18n CLIs, the web typecheck (heap-2560
+  FIRST RUN), and both lints; the only catch is the disclosed
+  api-tsc stop-branch cycle (infra-memory, never a product defect;
+  one killed run — a killed run is not a verdict — before the
+  stop-branch green re-run); the tree was CLEAN at the open (only
+  this evidence envelope is added by this commit).
+
+W-237 CLOSED at this head — T-07 delivered in three steps: step 1
+`77b11734` (the report contract + the registry registration + the
+window widening + the DB acceptance) · step 2 `4d644bbb` (the web
+surface + the family entry + the generic renderer + the i18n key)
+· step 3 this window (the gates + this evidence envelope). THE
+DELIVERED CONSTANTS: the chain 231 UNCHANGED · the registry 156 →
+157 (the window 61 → 62) · the drift 472 = 472 UNCHANGED ·
+ROUTE_PERMISSIONS 1,754 UNCHANGED (the report rides the EXISTING
+reporting engine routes) · NAV_ITEMS 196 (17 groups) UNCHANGED ·
+i18n 10,978 → 10,979 (+1 the wave) · mobile 371 UNCHANGED · the api
+battery 143/1,767 · the web battery 167 → 168/1,021 → 1,026 (+1
+file +5 the wave) · the season-comparison db spec 5/5. Next per the
+wave ledger: W-238 (T-08 — THE ISLAMIC FINANCE PACK: the products/
+contracts/installments services + the posting templates + G-79
+ATOMIC + the SoD + the Murabaha walkthrough proof). NOT production
+approval — تسليم لا قبول.
