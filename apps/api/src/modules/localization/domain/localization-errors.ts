@@ -1,5 +1,7 @@
 import { DomainError } from "@erp/domain-core";
 
+import type { TafqeetCurrencyCode } from "./tafqeet-data";
+
 /**
  * PHASE-063 (W-231 — T-01, D-03): the localization family's typed
  * errors — the verification-discipline refusals (the statutory-errors
@@ -13,6 +15,11 @@ import { DomainError } from "@erp/domain-core";
  * family — the pure computed hint service's own refusals (a
  * malformed input and the polar-geometry refusal), the same
  * fail-closed shape: hints only, never a guessed time.
+ *
+ * PHASE-063 (W-234 — T-04, D-04): the Tafqeet pair joins the family
+ * — the LEGAL-ADJACENT narration service's own refusals (a malformed
+ * amount and an unknown currency), the same fail-closed shape: a
+ * cheque line is never a guessed or silently rounded wording.
  */
 
 /** The input's shape is not a convertible date (a malformed Gregorian
@@ -89,6 +96,57 @@ export class PrayerTimesNotComputableError extends DomainError {
       `Prayer-times computation refused (${details.prayer}, ${details.year}-${String(details.month).padStart(2, "0")}-${String(details.day).padStart(2, "0")} at ${details.latitude}, ${details.longitude}): ` +
         `${details.reason} — REQUIRES_VERIFICATION: this disclosed approximation never guesses or wraps a time it cannot compute; ` +
         `verify the day against the official prayer-times source: ${details.officialSourceUrl}`,
+      details,
+    );
+  }
+}
+
+/** PHASE-063 (W-234 — T-04, D-04): the Tafqeet input's shape is not a
+ * narratable money amount — a malformed decimal string, a negative
+ * amount (a cheque narration never renders a minus — the Saudi
+ * business-standard refusal, disclosed), a magnitude beyond the
+ * shipped grammar's ceiling (twelve integer digits — never an
+ * invented تريليون), a precision finer than the currency's minor
+ * grid (a sub-halala string — never a SILENTLY ROUNDED legal line:
+ * the caller rounds at the money boundary, never the narrator), or a
+ * fraction on the integer-only pure-number form — the validation
+ * floor; never a guessed or rounded wording. */
+export class TafqeetInputInvalidError extends DomainError {
+  constructor(details: {
+    reason:
+      | "MALFORMED_AMOUNT_STRING"
+      | "NEGATIVE_AMOUNT_REFUSED"
+      | "BEYOND_SHIPPED_GRAMMAR_RANGE"
+      | "PRECISION_BEYOND_CURRENCY_MINOR_UNIT"
+      | "FRACTION_NOT_SUPPORTED";
+    amount: string;
+    currency?: TafqeetCurrencyCode;
+  }) {
+    const guidance: Record<typeof details.reason, string> = {
+      MALFORMED_AMOUNT_STRING: "pass a plain decimal string like 1234.56 (digits and at most one point; a canonical string, never exponent or localized forms)",
+      NEGATIVE_AMOUNT_REFUSED: "a legal money narration never renders a negative — pass the absolute amount or refuse at the document boundary",
+      BEYOND_SHIPPED_GRAMMAR_RANGE: "the shipped grammar narrates at most twelve integer digits (999,999,999,999) — larger magnitudes are a typed refusal, never an invented scale word",
+      PRECISION_BEYOND_CURRENCY_MINOR_UNIT: "the amount carries more fraction digits than the currency's minor grid — round at the money boundary; the narrator never silently rounds a legal line",
+      FRACTION_NOT_SUPPORTED: "the pure-number form narrates integers only — the money form (tafqeetMoney) is the fraction path",
+    };
+    super(
+      "TAFQEET_INPUT_INVALID",
+      `Tafqeet narration refused (${details.amount}${details.currency ? ` ${details.currency}` : ""}): ${details.reason} — ${guidance[details.reason]}`,
+      details,
+    );
+  }
+}
+
+/** PHASE-063 (W-234 — T-04, D-04): the currency code is not in the
+ * shipped currency-unit map — the extensible data row must exist
+ * before the grammar applies (a narration is never guessed for an
+ * unmapped currency). */
+export class TafqeetCurrencyUnknownError extends DomainError {
+  constructor(details: { currency: string; supported: readonly TafqeetCurrencyCode[] }) {
+    super(
+      "TAFQEET_CURRENCY_UNKNOWN",
+      `Tafqeet narration refused: ${details.currency} is not in the shipped currency-unit map — supported: ${details.supported.join(", ")}; ` +
+        `add the currency's data row (D-04: the map is extensible data, never a guessed unit)`,
       details,
     );
   }
