@@ -1,0 +1,193 @@
+PHASE-063 W-240 (T-10 — THE JOFOTARA ADAPTER STUB, step 2 — THE GATES
+WINDOW + the evidence envelope) — the wave's gates re-run at the
+final head f4865c97 (2026-12-15, timestamps 17:11:50–17:16:09 UTC;
+the wave's commits: step 1 `f4865c97` the stub + its proofs — the
+typed interface (the UBL payload shapes + the counter-chain stamp +
+the QR block over the 037 real-QR substrate) + the fail-closed typed
+REQUIRES_VERIFICATION refusals on every clearance surface + the
+GATE record (the documented integration path) + the three draft
+endpoints (ROUTE_PERMISSIONS 1,766 → 1,769) + the unit suite 17/17 +
+the api battery 144/1,775 → 145/1,792 (+1 file +17 tests) + ZERO
+catches at the step; step 2 this window the gates + the
+AUTHORIZATION_MATRIX §3.39 dated route note + this evidence
+envelope). The wave shape: the touched family's FULL api battery +
+the standing fast CLIs + the api typecheck/lint (one gate at a time,
+every verdict PARSED from the vitest/CLI summary lines, the W-170
+law, the preview localhost:3000 RESIDENT for every gate — NO
+stop-branch cycle needed this window, disclosed below). The wave is
+the API PLANE ALONE (T-10's canon layer: api) — zero web files, zero
+i18n keys, zero DB specs, zero migrations (the chain stays 231; the
+GATE law's zero-tables letter: NOTHING persisted by the stub, no
+store import anywhere in the three stub files).
+
+[1] THE FULL api battery: Test Files 145 passed (145) · Tests 1,792
+    passed (1,792) — exit 0, 77.33s, 17:13:18–17:14:36 UTC. The
+    step-1 baseline re-proved at the final head: the W-239 baseline
+    144/1,775 → +1 file +17 tests (the wave's exact parsed increment
+    — the jofotara suite: the GATE discipline (every clearance
+    surface refuses typed, the four gates named verbatim) · the GATE
+    record shape (the owner's on-site checklist + the five-step live
+    path) · the well-formed draft acceptance (the UBL shapes + the
+    counter stamp + the genesis PIH + the QR round-trip through the
+    037 TLV codec decode) · the chain discipline (determinism + the
+    tamper signal + the counter coverage) · the validation floors
+    (the typed JOFOTARA_DRAFT_INVALID refusals, the calendar/clock
+    floors included) · THE NO-NETWORK LAW (the source-scan teeth
+    over all three stub files) · the registry rows (the wave's 3 +
+    the count 1,769)). (Operational note, disclosed: the battery was
+    invoked TWICE this window — the first invocation 17:11:52–
+    17:13:10 completed exit 0 with the same 1,792 tests passed, but
+    its tail trimmed the Test Files summary line, so the verdict
+    above is the second run's fully-parsed summary — an
+    output-capture miss in the harness window, NEVER a test failure;
+    both runs green.) The step-1 window's own run (17:09:50–
+    17:11:10, exit 0, 79.10s, the same 145/1,792 at the identical
+    tree before the commit) stands beside.
+
+[2] docs:validate: 35/35 checks passed — exit 0, 17:17:14–17:17:15
+    UTC. The window's own run (17:14:40–17:14:41, 35/35) re-proved
+    at the tree WITH this wave's AUTHORIZATION_MATRIX §3.39 dated
+    route note (the matrix is a docs file — the docs gate re-run
+    after the note, both green).
+
+[3] check:id-ledger: 0 errors, 0 warnings — implemented G 79 ·
+    INV 44 · BR 108 | reservations 8 phases, 1 id (the ONE remaining
+    reservation is INV-045, PHASE-064's — never written here, لا
+    كتابة خارجها) | 68 phase docs scanned (95 claim ids, 2,517
+    reference ids) — exit 0, 17:17:16–17:17:17 UTC (the window's own
+    run 17:14:44 re-proved beside at the post-note tree). The
+    implemented G 79 (W-238's flip) UNCHANGED — this wave adds NO
+    golden/INV/BR row (the phase doc §4's own law: G-79 is the
+    phase's one and only).
+
+[4] check:permissions-drift: OK — matrix 472 keys, seed 472 keys —
+    472 = 472 zero-drift (the wave's three routes bind the
+    country-pack family's 0231-seeded EXISTING key
+    localization.country-packs.manage — consumed never
+    re-registered, NO new key, no matrix edit; the family flag
+    localization.jofotara rides the controller's RequireFeature —
+    the closed-catalog registration, never a permission) — exit 0,
+    17:14:47–17:14:48 UTC.
+
+[5] check:i18n-parity: ar=11,090 keys, en=11,090 keys — 11,090 =
+    11,090, 100% key parity, no empty values — exit 0, 17:14:49 UTC
+    (UNCHANGED — the wave is the api plane alone, zero dictionary
+    lines; the canon spine assigns T-10 to api, no web surface this
+    wave — the NAV row 197 → 198 and the family's web/i18n surfaces
+    ride their own waves per the plan's NAV budget).
+
+[6] check:mobile-i18n: ar=371 keys, en=371 keys — 371 = 371, no
+    empty values (mobile 371 UNCHANGED — the canon spine assigns
+    T-10 to api; the mobile parity suite stays standing) — exit 0,
+    17:14:49 UTC.
+
+[7] typecheck: api GREEN — the pinned heap-2560 (NODE_OPTIONS=--
+    max-old-space-size=2560, the direct tsc binary, tsc --noEmit
+    -p tsconfig.json) passed FIRST RUN beside the RESIDENT preview —
+    exit 0 in ~37s (17:14:55–17:15:32 UTC), ZERO diagnostics, HTTP
+    200 verified before the run and after the run. THE STOP BRANCH
+    NOT NEEDED THIS WINDOW (the standing memory-law class NOT
+    re-encountered: the envelope varies run-to-run — W-239's window
+    hit the kernel kill, THIS window passed first run beside the
+    same preview; the step-1 window's run 17:07:50–17:08:27 exit 0
+    first run too — two clean passes at the identical tree).
+
+[8] lint: api GREEN (eslint ., exit 0, zero errors zero warnings —
+    the output log 0 lines — 17:15:36–17:16:09 UTC; the step-1
+    window's own run 17:08:30–17:09:04 exit 0 beside).
+
+[9] The sandbox preview at localhost:3000: RESIDENT for EVERY gate
+    — HTTP 200 at the open (17:11:50 UTC), after the battery, after
+    the typecheck, and at the close (17:16:09 UTC); the preview
+    NEVER touched this window (no stop branch, no restore cycle).
+    Zero /tmp/erp-* orphans verified at the open and at the close.
+    Disk 2.9G free. The tree was CLEAN at the open (this commit adds
+    the AUTHORIZATION_MATRIX §3.39 dated route note + this evidence
+    envelope only).
+
+THE HONEST DISCLOSURES (verbatim, the wave's own record):
+
+- THE GATE DISCIPLINE STATEMENT (D-08, binding — the ZATCA GATE law):
+  the JoFotara adapter ships as a STUB ONLY — ZERO tables (the chain
+  stays 231; the stub persists NOTHING — no store/db import anywhere
+  in its three files, the source-scan test's own teeth), ZERO
+  credentials (the owner's on-site enrollment — the TestFlight-class
+  law: the credentials/endpoint are the owner's on-site
+  configuration at the deployment's environment seam, never in the
+  repo — the GATE record documents the five owner-driven steps of
+  the live path), ZERO live calls (the no-network law asserted by
+  the source-scan test: zero network-module import specifiers,
+  zero client invocations, zero endpoint addresses). EVERY
+  clearance-shaped surface (submit · validate · status) fails
+  CLOSED with the typed JOFOTARA_REQUIRES_VERIFICATION error naming
+  all four unmet gate items — the acceptance criterion §6.7's own
+  letter (the well-formed draft payload produced + the fail-closed
+  typed refusal on any clearance attempt) proven at the service
+  floor AND reachable through the API (POST
+  /api/v1/localization/jofotara/clearance → the 422 fall-through).
+  A future configured deployment goes live through the DOCUMENTED
+  integration path (the GATE record's five owner-driven steps); the
+  verification lift swaps the refusal floor at the service seam —
+  the typed interface stays, never the interface rewrite.
+
+- THE NO-FABRICATION SCOPE (the 054 discipline, D-08's own letter):
+  the generation side carries ONLY verified-public shapes — the
+  OASIS UBL 2.1 element vocabulary as a typed structured draft (the
+  invoice's OWN facts verbatim), the 037 TLV codec substrate for the
+  QR block (reused verbatim through the cross-module seam, the
+  scaffold's own tags), and the caller's own counter facts (the
+  stub is tableless — it carries the chain stamp's SHAPE, never a
+  claimed authority chain). NO JoFotara-specific binding is encoded
+  anywhere (no profile literal, no subtype code, no official XML
+  serialization, no national TIN format rule — every one of those
+  is REQUIRES_VERIFICATION until the official documentation review
+  closes GATE-1).
+
+- THE AUTHORIZATION_MATRIX §3.39 DATED NOTE lands at THIS step (step
+  2), not step 1 — the W-236/W-238 precedents carried theirs at the
+  routes' own step; this wave's routes landed at step 1 but the
+  matrix note rode the gates window (the docs plane is this step's
+  own envelope). Disclosed as the step's own composition; the docs
+  gates re-run AFTER the note ([2]/[3] above) — both green.
+
+- THE DOUBLE BATTERY INVOCATION (an output-capture miss, disclosed
+  above at [1]): the first run's tail trimmed the Test Files summary
+  line — the parsed verdict is the second run's fully-captured
+  summary; both runs exit 0 at the same 1,792 tests — never a test
+  failure, the same class the W-239 window disclosed for the golden
+  harness.
+
+- THE TEST-SIDE OPENING ITERATION (disclosed at step 1's own
+  window, before any commit): the suite's FIRST standalone run
+  failed 3 of 17 — ALL THREE test-side shape issues, never stub
+  defects: (a) two toThrow(regex) assertions matched the ERROR
+  MESSAGE, not the typed code (JOFOTARA_REQUIRES_VERIFICATION lives
+  in .code — the assertions re-shaped to the caught-error code
+  check); (b) the issueDate floor's shape-only regex accepted
+  2026-13-01 (a non-calendar date) — the floor STRENGTHENED to the
+  real calendar + clock check (the prayer-times floor's own law,
+  a STRICTER stub, never a weaker one). The fixed suite 17/17, the
+  api typecheck + lint + the FULL battery all green at the fixed
+  tree — the failures were caught by the wave's own standalone-first
+  discipline before any commit, never in the battery.
+
+- NO-DB-WINDOW (zero migrations — the chain 231; the wave touches
+  zero DB specs: no golden re-run needed — the G-79 golden rides
+  W-244's full DB sweep, the W-239 re-proof stands).
+
+- NOTHING ELSE hit this window — every gate GREEN on the FIRST RUN;
+  no stop-branch cycle, no preview restore, no lint catch, no
+  drift, no orphan.
+
+THE DELIVERED CONSTANTS (the wave's own ledger): the chain 231 ·
+the drift 472 = 472 · ROUTE_PERMISSIONS 1,766 → 1,769 (the family's
+three rows) · the api battery 144/1,775 → 145/1,792 (+1 file +17
+tests) · i18n 11,090 = 11,090 UNCHANGED · mobile 371 · docs 35/35
+· the id-ledger implemented G 79 · NAV_ITEMS 197 UNCHANGED (the
+JoFotara nav row rides its own wave per the plan's NAV budget —
+W-242's canon). W-240 CLOSED — T-10 delivered in the wave's two
+commits: f4865c97 (step 1 the stub + its proofs) + this window
+(the gates + the matrix note + this evidence envelope). Next per
+the wave ledger: W-241 (T-11 — the Yemen worksheets: the two
+REQUIRES_VERIFICATION-labeled report contracts on the report
+engine). NOT production approval — تسليم لا قبول.

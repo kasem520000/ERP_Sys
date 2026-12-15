@@ -1944,6 +1944,26 @@ deferred-post + batch-print surfaces' own planes at W-233.
 > acceptance land at the wave's step 2 (the house ATOMIC law — the golden + its
 > writer in the same wave).
 
+> **[Dated 2026-12-15 (PHASE-063 W-240 — T-10, the JoFotara adapter stub; the family's
+> THIRD route plane): ROUTE_PERMISSIONS 1,766 → 1,769 — THREE routes, every one on the
+> country-pack family's single 0231-seeded key `localization.country-packs.manage`; NO
+> new permission key (the drift count stays 472 = 472).]** The Jordan e-invoicing
+> stub's own plane under `/api/v1/localization/jofotara` — the draft build
+> `POST drafts` (the GENERATION side: the UBL payload shapes + the counter-chain
+> stamp + the QR block over the 037 real-QR substrate — pure computation, ZERO tables
+> persisted), the GATE record read `GET gate` (the stub's own honest status: the four
+> unmet gate items + the documented integration path — the owner's on-site
+> credentials/endpoint, the TestFlight-class law: never in the repo), and the
+> clearance attempt `POST clearance` (ALWAYS the typed
+> `JOFOTARA_REQUIRES_VERIFICATION` refusal failing CLOSED — never a live call, never
+> a partial submission). THE ZATCA GATE DISCIPLINE (D-08, the 037 pattern followed
+> exactly, the 054 no-fabrication law): the family has NO second key — no financial
+> act exists on the stub plane to separate (the SoD law has no poster plane here).
+> Every route rides the family flag `localization.jofotara` at the controller's
+> RequireFeature (W-230's closed catalog, CONSUMED — an unflagged tenant gets the
+> typed feature refusal, never a half-family). The verification lift is a future
+> owner-driven change against the verified published JoFotara documentation.
+
 ## 4. Segregation of duties & approval limits
 
 1. **Creator ≠ approver** for every approval-separated action, unless the tenant enables
