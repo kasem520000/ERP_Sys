@@ -1,6 +1,6 @@
 # Subscription and Entitlements
 
-> **Status:** STABLE · **Owner:** Product & Platform Architecture · **Updated:** 2026-12-14 (PHASE-062 W-225 — the FOUR ux/platform.theming flags' wiring note: business + enterprise, STARTER the declared neutral zero, the accessibility floor disclosed) · 2026-11-10 (PHASE-035 truth restoration — DR-035-01/03)
+> **Status:** STABLE · **Owner:** Product & Platform Architecture · **Updated:** 2026-12-15 (PHASE-063 W-242 — the FIVE localization family flags' wiring note: business + enterprise, STARTER the declared neutral zero, the per-user rendering floor disclosed) · 2026-12-14 (PHASE-062 W-225 — the FOUR ux/platform.theming flags' wiring note: business + enterprise, STARTER the declared neutral zero, the accessibility floor disclosed) · 2026-11-10 (PHASE-035 truth restoration — DR-035-01/03)
 
 **Delivery status (PHASE-014, 2026-11-01):** the mechanics described in this file are
 **LIVE in the MVP release** — plan seeds, entitlement materialization with
@@ -185,6 +185,37 @@ creation blocked).
 > [../legal/ACCESSIBILITY_STATEMENT.md](../legal/ACCESSIBILITY_STATEMENT.md)). Tier
 > placement is mechanism; per-plan prices remain PLACEHOLDER ⚠
 > ([OQ-002](../ASSUMPTIONS_AND_OPEN_QUESTIONS.md)).
+
+> **Feature wiring (PHASE-063, migration `0231_localization_grants.sql` — the data-only
+> grants block, the 0228 pattern).** The Gulf & Arabic Differentiators family's FIVE
+> feature flags join **business + enterprise**: migration 0231 §2 grants
+> `localization.hijri` (the dual-calendar family — the Umm al-Qura service + the dual
+> display + the Hijri-aware period filters + the closing-checklist Hijri labels, a
+> DISPLAY layer only — the fiscal periods stay Gregorian) · `localization.tafqeet` (the
+> money-to-Arabic-words family on every money surface, default-ON for Arabic document
+> prints with the tenant off-switch) · `localization.seasons` (the Ramadan/Hajj/Eid pack
+> register + the seasonal budget templates consumed by the EXISTING budgeting planes +
+> the demand profiles feeding the 043 reorder suggestions + the shift patterns over the
+> 045 roster engine) · `localization.islamic_finance` (the murabaha/tawarruq structures
+> — zero interest by construction, G-79, the SoD creator ≠ poster law) ·
+> `localization.jofotara` (the Jordan e-invoicing stub — typed REQUIRES_VERIFICATION
+> errors failing CLOSED on every clearance-shaped surface until verification lifts the
+> stub, the 037 ZATCA GATE discipline) to both plans (starter does NOT get them — the
+> declared neutral zero; the F1 law). The OPTIONAL sub-flag
+> `localization.hijri.prayer-hints` (default OFF) rides its parent family's
+> BUSINESS+ENTERPRISE grant (an ungranted closed-catalog key is dead config under the
+> L4-only law; its DEFAULT-OFF letter is honored at the W-233 service floor, never at
+> the entitlement plane). NO industry-template manifest enablement (the
+> template-composable letter; the closed-catalog registration at `feature-catalog.ts`
+> rode the SAME increment as the seed — the W-73/W-97 lesson):
+> [FEATURE_CATALOG.md](FEATURE_CATALOG.md) §the PHASE-063 pack carries the rows with
+> their dependency edges. **THE PER-USER RENDERING FLOOR (the master plan's own
+> reading, disclosed):** the calendar mode, the numerals, and the Tafqeet line on
+> prints ride the session plane + the 062 preference surfaces on EVERY plan — never a
+> flag wall (the 062 accessibility-floor precedent). **The Yemen/GCC country-pack
+> worksheets ride the EXISTING report-engine + tax-engine entitlements — NO sixth
+> flag** (the plan's own §0b bind). Tier placement is mechanism; per-plan prices
+> remain PLACEHOLDER ⚠ ([OQ-002](../ASSUMPTIONS_AND_OPEN_QUESTIONS.md)).
 
 ### 3.1 Financial Depth Pack (Blueprint v2.0 — PLACEHOLDER pricing ⚠)
 

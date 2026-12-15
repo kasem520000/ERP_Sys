@@ -3010,6 +3010,32 @@ export const NAV_ITEMS: readonly NavItem[] = [
     archetype: "dashboard",
     order: 100,
   },
+  // PHASE-063 (W-242 — T-12, D-15): the Jordan e-invoicing gate board —
+  // the plan's NAV budget's third of the +3: فوترة الأردن JoFotara /
+  // Jordan e-invoicing, group 10 الضرائب والامتثال (the ZATCA Phase-2 +
+  // Egypt ETA adjacency — the gated e-invoicing rails' own row). The
+  // surface is the stub's HONEST gate readout (the api's ONLY status
+  // surface while the GATE law holds: GET /localization/jofotara/gate —
+  // the four unmet gate items + the owner-driven live path, rendered
+  // verbatim; the clearance act ALWAYS refuses typed). FeatureKey the
+  // exact W-230 closed-catalog family flag `localization.jofotara`
+  // (BUSINESS+ENTERPRISE, the F1 law; stub-gated — an unflagged tenant
+  // gets the typed feature refusal, never a half-family); permission the
+  // country-pack family's single 0231-seeded key
+  // `localization.country-packs.manage` (the §12 module-register reuse —
+  // consumed never re-registered, NO new key; the drift stays 472 = 472).
+  {
+    id: "localization.jofotara",
+    parentGroup: "tax",
+    label: { ar: "فوترة الأردن — JoFotara", en: "Jordan e-invoicing (JoFotara)" },
+    icon: "receipt-text",
+    route: "/tax/jofotara",
+    featureKey: "localization.jofotara",
+    permission: "localization.country-packs.manage",
+    branchScoped: false,
+    archetype: "dashboard",
+    order: 110,
+  },
   // governance group — PHASE-058 (W-147 — T-14, D-21, dated 2026-12-09):
   // the governance suite's eleven boards (the 054/055 DATA-SLOT board
   // conventions — the register rows render VERBATIM, zero client-side

@@ -1,6 +1,6 @@
 # Navigation Model
 
-> **Status:** STABLE · **Owner:** Design System Architecture · **Updated:** 2026-12-14 (PHASE-062 W-225 — §1.20 the ux registry additions, NAV_ITEMS 191→195 · NAV_GROUPS 17 unchanged) · 2026-12-14 (PHASE-061 W-205 — §1.19 the pos registry additions, NAV_ITEMS 188→191 · NAV_GROUPS 16→17) · 2026-11-11 (PHASE-035 / PHASE-036 / PHASE-038 / PHASE-039) · 2026-11-12 (PHASE-042 — the manufacturing execution group, §1.8) · 2026-11-13 (PHASE-043 — the planning surfaces, §1.10) · 2026-12-09 (PHASE-058 W-148 — the governance group + the settings federation trio, §1.17) · 2026-12-12 (PHASE-060 W-189 — the CRM + pricing groups + the nine sales-depth rows + the customer portal's own shell, §1.18)
+> **Status:** STABLE · **Owner:** Design System Architecture · **Updated:** 2026-12-15 (PHASE-063 W-242 — §1.21 the localization registry additions, NAV_ITEMS 195→198 · NAV_GROUPS 17 unchanged — the three rows landed at their own waves W-236/W-239/W-242, documented at the phase's docs canon) · 2026-12-14 (PHASE-062 W-225 — §1.20 the ux registry additions, NAV_ITEMS 191→195 · NAV_GROUPS 17 unchanged) · 2026-12-14 (PHASE-061 W-205 — §1.19 the pos registry additions, NAV_ITEMS 188→191 · NAV_GROUPS 16→17) · 2026-11-11 (PHASE-035 / PHASE-036 / PHASE-038 / PHASE-039) · 2026-11-12 (PHASE-042 — the manufacturing execution group, §1.8) · 2026-11-13 (PHASE-043 — the planning surfaces, §1.10) · 2026-12-09 (PHASE-058 W-148 — the governance group + the settings federation trio, §1.17) · 2026-12-12 (PHASE-060 W-189 — the CRM + pricing groups + the nine sales-depth rows + the customer portal's own shell, §1.18)
 
 How users move through the platform: the information architecture, the entitlement-driven
 navigation registry, the command menu as universal navigation, back/deep-link behavior,
@@ -23,9 +23,9 @@ Arabic is canonical; English is full parity.
 | 5 | المشتريات / Purchasing | truck | Purchase requests/orders, GRN, supplier invoices, debit notes, payments, AP aging | purchasing |
 | 6 | المخزون / Inventory | boxes | Items & barcodes, stock on hand, movements, transfers, counts, batches/expiry, warehouses | inventory, items |
 | 7 | الإنتاج والتصنيع / Manufacturing | layers | Work centers, routings, shop-floor terminal (طرفية أرضية المصنع), downtime log, standard costs | manufacturing |
-| 8 | المحاسبة / Accounting | ledger | Chart of accounts, journal entries, fiscal calendar & periods, trial balance & statements, period close, fixed assets (الأصول الثابتة), budgets (الموازنات) | accounting |
+| 8 | المحاسبة / Accounting | ledger | Chart of accounts, journal entries, fiscal calendar & periods, trial balance & statements, period close, fixed assets (الأصول الثابتة), budgets (الموازنات), season packs (المواسم — the PHASE-063 seasonal register, §1.21), Islamic finance (التمويل الإسلامي — the murabaha/tawarruq family, §1.21) | accounting, localization |
 | 9 | الخزينة / Treasury | banknote | Cash/bank accounts, receipts/disbursements, expenses, petty cash, transfers, cashier shifts, bank reconciliation, cheques & notes (الشيكات والأوراق التجارية), maturity calendar (تقويم الاستحقاق), payment links (روابط الدفع), payment events (سجل أحداث الدفع) | treasury |
-| 10 | الضرائب والامتثال / Tax & compliance | landmark | Tax provisions (الاحتياطي الضريبي), tax declarations (الإقرارات الضريبية), equity & EPS (رأس المال وربح السهم), withholding tax (ضريبة الاستقطاع), excise (الضريبة الانتقائية), stamp duty (رسوم الدمغة), tax calendar (التقويم الضريبي), audit file (ملف التدقيق), ZATCA Phase-2 (فوترة ZATCA — المرحلة الثانية), Egypt ETA | tax |
+| 10 | الضرائب والامتثال / Tax & compliance | landmark | Tax provisions (الاحتياطي الضريبي), tax declarations (الإقرارات الضريبية), equity & EPS (رأس المال وربح السهم), withholding tax (ضريبة الاستقطاع), excise (الضريبة الانتقائية), stamp duty (رسوم الدمغة), tax calendar (التقويم الضريبي), audit file (ملف التدقيق), ZATCA Phase-2 (فوترة ZATCA — المرحلة الثانية), Egypt ETA, Jordan e-invoicing (فوترة الأردن — JoFotara, the PHASE-063 gate board, §1.21) | tax, localization |
 | 11 | التقارير / Reports | bar-chart | Saved reports, all catalog reports, VAT returns, exports, consolidated statements (القوائم الموحدة) | reporting |
 | 12 | التحليلات وذكاء الأعمال / BI & Analytics | pie-chart | Report builder (منشئ التقارير), dashboards & KPI tiles (لوحات المعلومات), comparison surface (سطح المقارنة), schedules & delivery (الجدولة والتسليم), report alerts (تنبيهات التقارير) | analytics |
 | 13 | الحوكمة والامتثال / Governance & compliance | gavel | Internal audit (التدقيق الداخلي), risk register (سجل المخاطر), fraud engine (محرك الاحتيال), separation of duties (مصفوفة تضارب الصلاحيات), e-signatures (التوقيعات الإلكترونية), signing authority (مصفوفة صلاحيات التوقيع), board resolutions (قرارات مجلس الإدارة), contract obligations (التزامات العقود), data subject requests (طلبات أصحاب البيانات), consent register (سجل الموافقات), retention policies (سياسات الاحتفاظ) | governance |
@@ -70,7 +70,12 @@ the branding studio + the print studio and the home group gains the guidance pai
 (the help center + what's new): NAV_ITEMS 191 → 195, NAV_GROUPS 17 UNCHANGED
 (§1.20; the master plan's own §0b reading named the settings pair 191 → 193 — the
 W-221 guidance wave then registered the home pair as the delivered shape,
-disclosed there).
+disclosed there). PHASE-063 (W-236/W-239/W-242, 2026-12-15) adds NO new group — the
+localization family's three rows compose into the EXISTING groups (the module, not
+a workspace pillar): the accounting group gains the season packs + islamic
+finance rows and the tax group gains the Jordan e-invoicing gate board —
+NAV_ITEMS 195 → 198, NAV_GROUPS 17 UNCHANGED (§1.21; the D-15 reading: the surfaces
+compose into the existing groups).
 The customer portal at `/{locale}/portal` rides **OUTSIDE this table entirely** — its own
 shell outside the staff AppShell (§1.18), a contact-scoped plane, never a staff session.
 
@@ -234,6 +239,37 @@ registry shape · P2 the source-set resolution (the six-arm fetch) · P3 the
 entitlement vanishing (a 403 arm degrades silently — the group never renders, the
 sisters stand) · P4 the outside-the-registry arm (the non-navigable owner types
 skip honestly — never a dead link).
+
+### 1.21 PHASE-063 registry additions (Gulf & Arabic Differentiators, the waves W-236/W-239/W-242)
+
+The THREE rows of the localization family — the plan's NAV budget's own +3 (D-15: the
+surfaces compose into the EXISTING groups — the localization family is a module, never a
+workspace pillar; NO new group). Same resolution rule as every item —
+`entitlement(featureKey)` AND `permission(user, branch)`; the feature keys are the
+W-230 closed-catalog family flags seeded at migration 0231 §2 (template-composable,
+business + enterprise grant — STARTER the declared neutral zero, the F1 law) and the
+permissions are the 0231-seeded matrix rows (matrix §3.39 — the `localization.*`
+family). Mirrors `packages/contracts/src/navigation.ts` (NAV_ITEMS 195 → 198 ·
+NAV_GROUPS 17 UNCHANGED — the three rows landed at their own waves with their own
+surfaces, the pin-site law at every one). ⌘K + the sidebar + the mobile tabs all
+consume the same registry rows (OA-04); the calendar/numerals preferences ride the
+EXISTING settings surfaces (no row) and the Yemen/GCC worksheets ride the report
+registry's catalog surfaces (no row — the plan's own §0b bind).
+
+| id | Group | Label (AR / EN) | featureKey | permission | archetype |
+|----|-------|-----------------|------------|------------|-----------|
+| `localization.seasons` | 8 المحاسبة | المواسم / Season packs | `localization.seasons` | `localization.seasons.manage` | List + Search (§2) — route `/accounting/season-packs`, order 81 (the budgets adjacency): THE SEASON PACKS BOARD (W-236 — the seasonal register's own management surface: the kind/status filters, the create editor with the Umm al-Qura-derived Hijri window SUGGESTION carrying its REQUIRES_VERIFICATION disclosure, the pack card's profiles/budget/shift tabs — the demand profiles feeding the 043 reorder suggestions, the budget templates consumed by the EXISTING budgeting planes, the shift patterns over the 045 roster engine) |
+| `localization.islamic-finance` | 8 المحاسبة | التمويل الإسلامي / Islamic finance | `localization.islamic_finance` (the 0231 underscore spelling) | `localization.islamic-finance.manage` | List + Search (§2) — route `/accounting/islamic-finance`, order 82 (the budgets/seasons adjacency): THE ISLAMIC FINANCE BOARD (W-239 — the murabaha/tawarruq authoring surfaces: the products/contracts tabs, the contract card's schedule + documented-structures tabs, the Sharia-board disclaimer on every surface, the SoD act gating — the POST act only for the poster key, the honest SoD note when the session user IS the creator) |
+| `localization.jofotara` | 10 الضرائب والامتثال | فوترة الأردن — JoFotara / Jordan e-invoicing (JoFotara) | `localization.jofotara` | `localization.country-packs.manage` | Dashboard (§1) — route `/tax/jofotara`, order 110 (the ZATCA Phase-2 + Egypt ETA adjacency — the gated e-invoicing rails): THE JOFOTARA GATE BOARD (W-242 — the stub's own honest status readout over `GET /localization/jofotara/gate`: the four unmet gate items, the five-step owner-driven live-integration path, the gate law, rendered VERBATIM — the api's ONLY status surface while the GATE law holds; NO clearance affordance ever renders — the act ALWAYS refuses typed at the api seam; the `receipt-text` glyph is a non-directional document concept, tested AR+EN like every nav icon) |
+
+**THE VANISHING LAW (all three rows, proven per wave):** an unflagged tenant NEVER sees
+the row (the W-230 closed catalog's own tenant off-switch — an unflagged tenant gets the
+typed feature refusal at the api, never a half-family); a flagged tenant without the
+family key sees NEITHER the row NOR the board. **THE PER-USER RENDERING FLOOR (the
+plan's own reading, disclosed):** the calendar mode, the numerals, the Tafqeet line on
+prints — the localization family's per-user rendering preferences ride the session
+plane + the 062 preference surfaces on EVERY plan, never a permission wall (the 062
+accessibility-floor precedent).
 
 ### 1.1 v2.0 registry additions (Blueprint v2.0)
 

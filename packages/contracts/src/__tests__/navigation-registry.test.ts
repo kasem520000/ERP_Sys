@@ -70,7 +70,13 @@ describe("PHASE-060 W-188 the navigation registry (T-15 — the OA-04 ⌘K audit
     // SAME increment — the islamic finance board row (196 → 197:
     // localization.islamic-finance — the W-230 family flag with the 0231
     // underscore spelling + the authoring key, group 8 accounting).
-    expect(NAV_ITEMS).toHaveLength(197);
+    // PHASE-063 (W-242 — T-12, dated 2026-12-15): the pin extended in the
+    // SAME increment — the Jordan e-invoicing gate board row (197 → 198:
+    // localization.jofotara — the W-230 family flag + the country-pack
+    // family's single 0231-seeded key localization.country-packs.manage,
+    // group 10 tax, the ZATCA/ETA adjacency; the plan's NAV budget's third
+    // of the +3 — the D-15 bind closes at 198).
+    expect(NAV_ITEMS).toHaveLength(198);
     expect(NAV_GROUPS).toHaveLength(17);
     // No duplicate ids, no orphan rows (every item's parentGroup exists).
     const ids = new Set(NAV_ITEMS.map((item) => item.id));
@@ -185,7 +191,10 @@ describe("PHASE-061 W-203 the pos navigation group (T-13 — the OA-04 ⌘K audi
     // finance board row (localization.islamic-finance, the accounting
     // group — the pos pins re-anchored in the same increment, the
     // pin-site law).
-    expect(NAV_ITEMS).toHaveLength(197);
+    // PHASE-063 (W-242 — T-12, dated 2026-12-15): 197 → 198 — the Jordan
+    // e-invoicing gate board row (localization.jofotara, the tax group —
+    // the pos pins re-anchored in the same increment, the pin-site law).
+    expect(NAV_ITEMS).toHaveLength(198);
     expect(NAV_GROUPS).toHaveLength(17);
     expect(NAV_GROUPS.map((group) => group.id)).toEqual([
       "home",
@@ -322,6 +331,70 @@ describe("PHASE-063 W-236 the season packs navigation row (T-06 — the NAV budg
       unpermissioned.groups.flatMap((group) => group.items.map((item) => item.id)),
     );
     expect(unpermissionedIds.has("localization.seasons")).toBe(false);
+  });
+});
+
+/**
+ * PHASE-063 (W-242 — T-12, D-15): THE JOFOTARA ROW — the Jordan
+ * e-invoicing family's own NAV row (the plan's NAV budget's third of
+ * the +3 — the D-15 bind closes at 198):
+ *
+ * - THE DECLARED ROW: localization.jofotara — the exact W-230
+ *   closed-catalog family flag (stub-gated, BUSINESS+ENTERPRISE) + the
+ *   country-pack family's single 0231-seeded management key
+ *   (localization.country-packs.manage — the §12 module-register reuse:
+ *   consumed never re-registered, NO new key), group 10 tax (the ZATCA
+ *   Phase-2 + Egypt ETA adjacency — the gated e-invoicing rails).
+ * - THE VANISHING LAW: an unflagged tenant NEVER sees the row (the
+ *   closed catalog's own tenant off-switch); a flagged tenant without
+ *   the family key sees NEITHER the row NOR the board.
+ */
+describe("PHASE-063 W-242 the jofotara navigation row (T-12 — the NAV budget's third of the +3)", () => {
+  it("J1: the declared row carries its exact route + the family flag + the country-pack family key + the tax group", () => {
+    const row = NAV_ITEMS.find((item) => item.id === "localization.jofotara");
+    expect(row).toBeDefined();
+    expect(row!.route).toBe("/tax/jofotara");
+    expect(row!.parentGroup).toBe("tax");
+    expect(row!.featureKey).toBe("localization.jofotara");
+    expect(row!.permission).toBe("localization.country-packs.manage");
+    expect(row!.label).toEqual({ ar: "فوترة الأردن — JoFotara", en: "Jordan e-invoicing (JoFotara)" });
+  });
+
+  it("J2: the vanishing law — an unflagged tenant never sees the row; an unpermissioned session on a flagged tenant sees neither", () => {
+    // The flagged + permissioned session: the row renders in the tax
+    // group (the ZATCA/ETA adjacency, order 110 — after tax.eta at 100).
+    const entitled = resolveNavigation(NAV_ITEMS, {
+      featureKeys: new Set(["localization.jofotara", "tax.zatca_phase2"]),
+      permissions: new Set(["localization.country-packs.manage", "tax.zatca.submit"]),
+    });
+    const tax = entitled.groups.find((group) => group.id === "tax");
+    expect(tax).toBeDefined();
+    const ids = tax!.items.map((item) => item.id);
+    expect(ids).toContain("localization.jofotara");
+    expect(ids.indexOf("localization.jofotara")).toBeGreaterThan(ids.indexOf("tax.eta"));
+    // A session WITHOUT the localization.jofotara entitlement: the row
+    // vanishes (the closed catalog's tenant off-switch) while the ZATCA
+    // row still stands (never a half-broken group).
+    const unflagged = resolveNavigation(NAV_ITEMS, {
+      featureKeys: new Set(["tax.zatca_phase2"]),
+      permissions: new Set(["localization.country-packs.manage", "tax.zatca.submit"]),
+    });
+    const unflaggedIds = new Set(
+      unflagged.groups.flatMap((group) => group.items.map((item) => item.id)),
+    );
+    expect(unflaggedIds.has("localization.jofotara")).toBe(false);
+    expect(unflaggedIds.has("tax.zatca")).toBe(true);
+    // A flagged session WITHOUT the family key: the row vanishes too
+    // (the family's single key is the row's own viewer floor).
+    const unpermissioned = resolveNavigation(NAV_ITEMS, {
+      featureKeys: new Set(["localization.jofotara", "tax.zatca_phase2"]),
+      permissions: new Set(["tax.zatca.submit"]),
+    });
+    const unpermissionedIds = new Set(
+      unpermissioned.groups.flatMap((group) => group.items.map((item) => item.id)),
+    );
+    expect(unpermissionedIds.has("localization.jofotara")).toBe(false);
+    expect(unpermissionedIds.has("tax.zatca")).toBe(true);
   });
 });
 

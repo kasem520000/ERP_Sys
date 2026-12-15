@@ -11821,3 +11821,18 @@ export interface IslamicFinanceInstallmentView {
   noteAr: string | null;
   version: number;
 }
+
+/** GET localization/jofotara/gate → the stub's own honest status
+ * record (the ONLY status surface while the GATE law holds — the
+ * api's JofotaraGateRecord mirrored verbatim: the four unmet gate
+ * items, the owner-driven live-integration path, the gate law; the
+ * status vocabulary is DRAFTED/REFUSED only, BR-061). */
+export interface JofotaraGateRecord {
+  adapterId: string;
+  countryCode: string;
+  regimeVerified: false;
+  status: "DRAFTED" | "REFUSED";
+  unmetGateItems: readonly string[];
+  liveIntegrationPath: readonly string[];
+  gateLaw: string;
+}

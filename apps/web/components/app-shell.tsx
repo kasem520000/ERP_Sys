@@ -401,6 +401,12 @@ const FALLBACK_CRUMBS: Record<string, { group?: keyof Dictionary; label: keyof D
   "tax/audit-file": { group: "navTax", label: "taxAuditFileTitle" },
   "tax/zatca": { group: "navTax", label: "taxZatcaTitle" },
   "tax/eta": { group: "navTax", label: "taxEtaTitle" },
+  // PHASE-063 (W-242 — T-12, D-15): the Jordan e-invoicing gate board.
+  // The registry row localization.jofotara (contracts NAV_ITEMS, the
+  // tax group) drives the sidebar + ⌘K; this fallback covers
+  // nav-fetch failure (the support-sessions rule — crumbs only; the
+  // sidebar stays registry-driven).
+  "tax/jofotara": { group: "navTax", label: "taxJofotaraTitle" },
   // -- PHASE-055 (W-91 — T-11, D-15): the public API platform's two settings
   // screens. The registry rows settings.api_keys / settings.webhooks
   // (contracts NAV_ITEMS, the settings group) drive the sidebar + ⌘K; these

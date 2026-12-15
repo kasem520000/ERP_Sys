@@ -1,6 +1,6 @@
 # Authorization Matrix
 
-> **Status:** STABLE · **Owner:** Security Architecture · **Updated:** 2026-11-22 (PHASE-048 W-14 — §3.26 the four projects report contracts on the module keys; the reporting registry 110 → 114, no key/route delta) · 2026-11-19 (PHASE-047 W-6 — §3.25 the four talent report contracts on the module keys; the reporting registry 106 → 110, no key/route delta) · 2026-11-18 (PHASE-047 W-1 — §3.25 the twelve talent keys; catalog 300 → 312, migration 0098 §1; the four template compositions per 0098 §3) · 2026-11-16 (PHASE-046 W-1 — §3.24 the payroll compliance keys; catalog 297 → 300, migration 0092 §1) · 2026-11-16 (PHASE-045 T-16/T-18 — the three hr report contracts documented on their module keys in §3.23; catalog stays 297; the simple-approval decision record DR-045-01 filed) · 2026-11-15 (PHASE-045 T-09 — the employee ↔ user identity bridge's SoD note in §3.23's guarded routes; the phase runs in parallel with the 043-completion review per the owner's directive)
+> **Status:** STABLE · **Owner:** Security Architecture · **Updated:** 2026-12-15 (PHASE-063 W-242 — §3.39 the localization family's ledger closed: the five-key seed verified + the three route planes documented + the ROUTE_PERMISSIONS tsx recount 1,769 · the drift 472 = 472) · 2026-11-22 (PHASE-048 W-14 — §3.26 the four projects report contracts on the module keys; the reporting registry 110 → 114, no key/route delta) · 2026-11-19 (PHASE-047 W-6 — §3.25 the four talent report contracts on the module keys; the reporting registry 106 → 110, no key/route delta) · 2026-11-18 (PHASE-047 W-1 — §3.25 the twelve talent keys; catalog 300 → 312, migration 0098 §1; the four template compositions per 0098 §3) · 2026-11-16 (PHASE-046 W-1 — §3.24 the payroll compliance keys; catalog 297 → 300, migration 0092 §1) · 2026-11-16 (PHASE-045 T-16/T-18 — the three hr report contracts documented on their module keys in §3.23; catalog stays 297; the simple-approval decision record DR-045-01 filed) · 2026-11-15 (PHASE-045 T-09 — the employee ↔ user identity bridge's SoD note in §3.23's guarded routes; the phase runs in parallel with the 043-completion review per the owner's directive)
 
 The normative permission catalog: every permission key, its description (EN + AR), the
 minimal role template(s) that carry it, its scope, and whether it is approval-separated
@@ -1963,6 +1963,34 @@ deferred-post + batch-print surfaces' own planes at W-233.
 > RequireFeature (W-230's closed catalog, CONSUMED — an unflagged tenant gets the
 > typed feature refusal, never a half-family). The verification lift is a future
 > owner-driven change against the verified published JoFotara documentation.
+
+> **[Dated 2026-12-15 (PHASE-063 W-242 — T-12, the docs canon; the localization family's
+> ledger closed at the delivered head W-230…W-242): THE SEED LIST verified + the
+> service waves' route bindings documented + THE ROUTE_PERMISSIONS RECOUNT — the drift
+> 472 = 472 (matrix = seed, the CLI re-run at the docs wave) · ROUTE_PERMISSIONS
+> 1,769 · SESSION_ROUTES 73 · PUBLIC_ROUTES 33.]** The five-key seed (0231 §1)
+> verified delivered exactly as seeded — the drift CLI reads matrix 472 = seed 472,
+> zero-drift from the first increment, seed = mirror. The guarded routes the service
+> waves bound (keys-seed-first, the 1,742 ledger discipline — every landing wave's
+> dated note rode the code file's own ledger at `route-permissions.ts`):
+> `localization.seasons.manage` → the TWELVE season-packs/season-windows routes
+> (W-236; ROUTE_PERMISSIONS 1,742 → 1,754) · `localization.islamic-finance.manage` +
+> the SoD poster key `localization.islamic-finance.post` → the TWELVE
+> islamic-finance routes split by THE SoD LAW (W-238; 1,754 → 1,766 — ten on the
+> authoring key, the TWO financial acts on the poster key) ·
+> `localization.country-packs.manage` → the THREE jofotara routes (W-240; 1,766 →
+> 1,769). THE TSX RECOUNT (the W-225 discipline, both sides of the ledger):
+> **ROUTE_PERMISSIONS 1,769** (1,742 + the 27 localization rows — 12 + 12 + 3,
+> re-derived from the array at this docs wave) · **SESSION_ROUTES 73** (the 063 waves
+> added NO session-plane row) · **PUBLIC_ROUTES 33** (no public endpoints — the plan's
+> own invariant). The pure services carry ZERO routes (the Umm al-Qura + Tafqeet +
+> the prayer-hints chips ride their owning surfaces' own planes — the W-230 note
+> stands); the Yemen worksheets ride the report engine's own `/reports/run` route (NO
+> route row — the reporting family's own key floor). The W-242 jofotara NAV row
+> binds the country-pack family key at the registry (consumed never re-registered —
+> NO new key; the drift stays 472 = 472). The GCC/OM/BH documentation wave adds ZERO
+> keys and ZERO routes by design (D-09: documentation, never adapters — the OM/BH
+> worksheet depth rides the EXISTING tax engine's own report routes).
 
 ## 4. Segregation of duties & approval limits
 

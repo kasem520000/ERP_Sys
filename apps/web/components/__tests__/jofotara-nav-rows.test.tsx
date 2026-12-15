@@ -1,0 +1,45 @@
+import { describe, expect, it } from "vitest";
+
+/**
+ * PHASE-063 (W-242 — T-12, D-15) — the jofotara row's registry
+ * tests (the NAV_ITEMS contract is BINDING data: the sidebar, the
+ * command menu and the mobile tabs all consume it — these pins keep
+ * the localization family's third row exactly as the wave declared
+ * it):
+ *
+ * - THE DECLARED ROW: localization.jofotara — the exact W-230
+ *   closed-catalog family flag + the country-pack family's single
+ *   0231-seeded key `localization.country-packs.manage` (the §12
+ *   module-register reuse: consumed never re-registered, NO new key
+ *   — the drift stays 472 = 472), group 10 tax (the ZATCA Phase-2 +
+ *   Egypt ETA adjacency — the gated e-invoicing rails' own row).
+ * - BOTH LABEL SIDES present (real Arabic on the ar side — Arabic-first).
+ * - THE COUNT: NAV_ITEMS 197 → 198 (the plan's NAV budget's third of
+ *   the +3 — فوترة الأردن JoFotara / Jordan e-invoicing — the D-15
+ *   bind closes at 198).
+ */
+import { NAV_ITEMS } from "@erp/contracts";
+
+describe("PHASE-063 W-242 — the jofotara navigation row (the localization family's third)", () => {
+  it("the declared row carries its exact id, route, feature key and the country-pack family key", () => {
+    const row = NAV_ITEMS.find((item) => item.id === "localization.jofotara");
+    expect(row, "the localization.jofotara registry row exists").toBeDefined();
+    expect(row).toMatchObject({
+      id: "localization.jofotara",
+      parentGroup: "tax",
+      route: "/tax/jofotara",
+      featureKey: "localization.jofotara",
+      permission: "localization.country-packs.manage",
+      branchScoped: false,
+      archetype: "dashboard",
+    });
+    // BOTH LABEL SIDES (Arabic-first — the nav payload carries both so
+    // a locale switch never refetches).
+    expect(row!.label.ar).toBe("فوترة الأردن — JoFotara");
+    expect(row!.label.en).toBe("Jordan e-invoicing (JoFotara)");
+  });
+
+  it("the registry count: NAV_ITEMS 197 → 198 (the plan's NAV budget's third of the +3 — the D-15 bind closes at 198)", () => {
+    expect(NAV_ITEMS).toHaveLength(198);
+  });
+});

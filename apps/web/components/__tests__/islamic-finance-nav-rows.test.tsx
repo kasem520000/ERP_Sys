@@ -39,7 +39,11 @@ describe("PHASE-063 W-239 — the islamic finance navigation row (the localizati
     expect(row!.label.en).toBe("Islamic finance");
   });
 
-  it("the registry count: NAV_ITEMS 196 → 197 (the plan's NAV budget's second of the +3)", () => {
-    expect(NAV_ITEMS).toHaveLength(197);
+  it("the registry count: NAV_ITEMS 196 → 197 (the plan's NAV budget's second of the +3; re-anchored 197 → 198 at W-242 — the jofotara row, the pin-site law)", () => {
+    // PHASE-063 (W-242 — T-12, dated 2026-12-15): the pin re-anchored in
+    // the SAME increment — the Jordan e-invoicing gate board row (197 →
+    // 198: localization.jofotara, the tax group — the plan's NAV budget's
+    // third of the +3, the D-15 bind closes at 198).
+    expect(NAV_ITEMS).toHaveLength(198);
   });
 });

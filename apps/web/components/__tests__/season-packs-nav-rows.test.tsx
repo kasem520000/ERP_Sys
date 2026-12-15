@@ -40,6 +40,7 @@ describe("PHASE-063 W-236 — the season packs navigation row (the localization 
     // in the SAME increment — the islamic finance board row (196 →
     // 197: localization.islamic-finance, the accounting group — the
     // pin-site law).
-    expect(NAV_ITEMS).toHaveLength(197);
+    // PHASE-063 (W-242 — T-12, dated 2026-12-15): the pin re-anchored in the SAME increment — the Jordan e-invoicing gate board row (197 → 198: localization.jofotara, the tax group — the pin-site law).
+    expect(NAV_ITEMS).toHaveLength(198);
   });
 });

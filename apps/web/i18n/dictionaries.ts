@@ -2173,6 +2173,19 @@ export interface Dictionary {
   taxEtaRetry: string;
   taxEtaRejectionCodes: string;
   taxEtaGateNote: string;
+  // /tax/jofotara — the Jordan e-invoicing gate board (PHASE-063 W-242)
+  taxJofotaraTitle: string;
+  jofotaraGateTitle: string;
+  jofotaraGateSubtitle: string;
+  jofotaraGateAdapter: string;
+  jofotaraGateCountry: string;
+  jofotaraGateRegimeVerified: string;
+  jofotaraGateNotVerified: string;
+  jofotaraGateUnmetTitle: string;
+  jofotaraGatePathTitle: string;
+  jofotaraGatePathSubtitle: string;
+  jofotaraGateLawTitle: string;
+  jofotaraGateDisciplineNote: string;
 
   // -- T14-UI (PHASE-010): inventory & warehousing ---------------------------------
   // navigation
@@ -13880,6 +13893,19 @@ const ar: Dictionary = {
   taxEtaRetry: "إعادة إرسال (صف جديد)",
   taxEtaRejectionCodes: "رموز الرفض",
   taxEtaGateNote: "المحوّل كـ stub موثّق — يرفض الإرسال الفعلي حتى إتمام بوابات التحقق",
+  // /tax/jofotara — the Jordan e-invoicing gate board (PHASE-063 W-242)
+  taxJofotaraTitle: "فوترة الأردن — JoFotara",
+  jofotaraGateTitle: "سجل البوابة — حالة الكعب الموثّق",
+  jofotaraGateSubtitle: "سطح الحالة الوحيد للكعب حتى إتمام بوابات التحقق — لا إرسال فعلي ولا اعتماد ولا بيانات اعتماد في المستودع",
+  jofotaraGateAdapter: "المحوّل",
+  jofotaraGateCountry: "الدولة",
+  jofotaraGateRegimeVerified: "حالة التحقق",
+  jofotaraGateNotVerified: "غير مُتحقّق منه —",
+  jofotaraGateUnmetTitle: "بوابات التحقق الأربع غير المكتملة",
+  jofotaraGatePathTitle: "مسار التشغيل الفعلي (خطوات يقوم بها المالك)",
+  jofotaraGatePathSubtitle: "الاعتماد ونقطة النهاية إعدادات المالك في موضع النشر — لا تُخزَّن في المستودع أبداً",
+  jofotaraGateLawTitle: "قاعدة البوابة",
+  jofotaraGateDisciplineNote: "انضباط بوابات ZATCA: الكعب حتى التحقق، كل طلب اعتماد يُرفض برسالة نوعية، ولا تُرفع الواجهة الحية إلا بتغيير يقوده المالك بعد التحقق من توثيق JoFotara الرسمي المنشور — النظام يوثّق حالة المنتج، ولا يدّعي أي متطلب عن هيئة الضرائب الأردنية قبل التحقق الرسمي",
 
   // -- T14-UI (PHASE-010): inventory & warehousing (AR canonical per GLOSSARY) ----
   navInventoryWarehouses: "المستودعات",
@@ -25511,6 +25537,19 @@ const en: Dictionary = {
   taxEtaRetry: "Resubmit (a new row)",
   taxEtaRejectionCodes: "Rejection codes",
   taxEtaGateNote: "The adapter is a documented stub — live submission is refused until the verification gates close",
+  // /tax/jofotara — the Jordan e-invoicing gate board (PHASE-063 W-242)
+  taxJofotaraTitle: "Jordan e-invoicing (JoFotara)",
+  jofotaraGateTitle: "Gate record — the documented stub's status",
+  jofotaraGateSubtitle: "The stub's only status surface until the verification gates close — no live submission, no credentials, nothing persisted in the repo",
+  jofotaraGateAdapter: "Adapter",
+  jofotaraGateCountry: "Country",
+  jofotaraGateRegimeVerified: "Verification state",
+  jofotaraGateNotVerified: "NOT verified —",
+  jofotaraGateUnmetTitle: "The four unmet verification gates",
+  jofotaraGatePathTitle: "The live-integration path (owner-driven steps)",
+  jofotaraGatePathSubtitle: "The credentials and the endpoint are the owner's on-site configuration at the deployment seam — never stored in this repo",
+  jofotaraGateLawTitle: "The gate law",
+  jofotaraGateDisciplineNote: "The ZATCA GATE discipline: stub-until-verified, every clearance attempt refused with a typed error, and the live surface lifts only through an owner-driven change after verifying the official published JoFotara documentation — this states the product's own status and asserts no requirement of the Jordanian tax authority before official verification",
 
   // -- T14-UI (PHASE-010): inventory & warehousing --------------------------------
   navInventoryWarehouses: "Warehouses",
