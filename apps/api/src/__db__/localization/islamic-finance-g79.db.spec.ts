@@ -284,7 +284,7 @@ describe("PHASE-063 W-238 the murabaha non-interest consistency (T-08 — G-79, 
     await expect(
       withTenant(TENANT_G79, () => islamicFinance.postContract(tawarruqContractId, G79_AUTHOR)),
     ).rejects.toBeInstanceOf(IslamicFinanceSodError);
-    let residue = await suClient.query<{ n: string }>(
+    const residue = await suClient.query<{ n: string }>(
       `SELECT count(*)::text AS n FROM journal_entries
        WHERE tenant_id = $1 AND source_type = 'islamic_finance_contract'`,
       [TENANT_G79],
