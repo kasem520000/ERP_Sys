@@ -1,4 +1,80 @@
-> **Status:** LIVING DOCUMENT — append-only, newest first · **Updated:** 2026-12-13 (**PHASE-061 COMPLETE — POS & RETAIL DEPTH CLOSED; THE SECOND WAVE-4 PILLAR DELIVERED (CR-31)** — the newest entry below; the ID_LEDGER flip **implemented G 78 · INV 44 · BR 108**; earlier: PHASE-060 COMPLETE 2026-12-12 (the Wave-4 opener — CR-30; the honest gap note recorded there: the 049…058 closure entries were never recorded in this changelog — each phase's canonical record is its completion report) · PHASE-059 COMPLETE 2026-12-11 (the Stage-14 "enterprise" gate — CR-38's four pillars))
+> **Status:** LIVING DOCUMENT — append-only, newest first · **Updated:** 2026-12-15 (**PHASE-062 COMPLETE — UX EXCELLENCE & DOCUMENT DESIGN CLOSED; THE THIRD WAVE-4 PILLAR DELIVERED (CR-32)** — the newest entry below; the ID_LEDGER verified **implemented G 78 · INV 44 · BR 108 UNCHANGED** — 062 carried no reservations (the D-19 law); earlier: PHASE-061 COMPLETE 2026-12-13 (the second Wave-4 pillar — CR-31) · PHASE-060 COMPLETE 2026-12-12 (the Wave-4 opener — CR-30; the honest gap note recorded there: the 049…058 closure entries were never recorded in this changelog — each phase's canonical record is its completion report) · PHASE-059 COMPLETE 2026-12-11 (the Stage-14 "enterprise" gate — CR-38's four pillars))
+
+- 2026-12-15 — **PHASE-062 COMPLETE — UX EXCELLENCE & DOCUMENT DESIGN CLOSED; THE
+  THIRD WAVE-4 PILLAR DELIVERED (CR-32)**
+  (W-208…W-226, every step pushed at its own commit under the standing order
+  «عند الانتهاء من أي خطوة ادفعها إلى المستودع»; the W-227 closure on the
+  W-226 gates head `526cf0ec`). **The UX-excellence plane now exists**: the
+  migration chain **0220–0228** (the chain 219 → 228 — the EIGHT schema
+  slots + the 0228 data-only grants block, the grants ALWAYS last) — the
+  **TWELVE new tables** (tenant_branding · user_ui_preferences ·
+  document_drafts · bulk_operations · record_comments · print_events ·
+  barcode_label_templates · locale_packs · onboarding_checklist_states ·
+  changelog_entries · problem_reports · sync_conflict_resolutions) + the
+  **FOUR extended with the dated catalog notes** (print_templates ·
+  notifications · report_views · file_objects — the delivered substrates,
+  extended additively, never parallel tables) — **dark mode** (the html.dark
+  instant switch + the per-user persistence + prints-always-light + the
+  density toggle + the token-contrast AA blocking gate); **the white-label
+  studio** (the plan-gated branding on login/chrome/print with the
+  accessible fallback — PUBLIC_ROUTES 32 → 33, the login-screen law); **the
+  bulk-actions framework** (the intersection menu + the per-row permission
+  re-check at execution + the pg-boss runner with live progress + the
+  reversal-only undo); **the list framework** (the column chooser with
+  custom fields + the saved-views extension + the list export + the unified
+  server-side pagination on the OA-06 budgets); **the quick actions + the
+  autosave drafts** + the idempotency double-submit guard; **the entity
+  cards** (the TabbedEntityCard + the related-records graph + the KPI
+  chips); **the record plane** (the audit-events timeline over audit_events
+  (a missing READ surface only) + record_comments + @mentions + the unified
+  attachments panel with folders/versions); **the accountant polish pack**
+  (PP-01…PP-10/PP-18 over the existing seams — zero new posting behavior);
+  **the print studio** (the tenant template designer + THE PAYSLIP TEMPLATE
+  (the audit's missing template) + the watermarks/DRAFT stamps + the batch
+  print + the reprint-with-reason register (print_events append-only) + the
+  PDF export + the barcode label designer over the W-202 ESC/POS path);
+  **the ⌘K six arms** (the four new, permission-scoped, the OA-04 four-arm
+  re-audit); **the realtime channel** (the session-authenticated WS +
+  presence + the polling fallback + the attention-today digest + the
+  resume-after-reconnect + the integration logs) + **the PWA shell** (the
+  shell, never a second offline engine); **the guidance layer** (the tours +
+  the onboarding checklist + the help center + the user guide + the
+  changelog + report-a-problem + the skeleton/empty-state unification + the
+  form keyboard floor + **the accessibility statement published** at
+  docs/legal/ACCESSIBILITY_STATEMENT.md + the /legal in-app page); **the
+  locales framework** (the locale_packs install-from-data + the render
+  ladder (pack → en → the key itself, never a crash) + the Urdu/French
+  substrate examples + the numerals flag stored, rendered in 063) + **the
+  iOS target** (the TestFlight-READY pipeline + the parity suite — the
+  honest headless class: the upload rides the owner's on-site checklist) +
+  **the sync-conflict resolution surfaces** (the list over the existing
+  conflict machinery + the append-only resolutions register + the audit
+  event per act, no new permission) + **the v3.2 trio** (the calendar toggle
+  over the date-bearing worklists + the route/customer maps behind the
+  provider-port discipline with the offline-safe fallback + the Excel paste
+  into line grids with per-row errors that never silently drop a row). The
+  final constants: the chain **228** · the catalog **484** · the drift
+  **467 = 467** (the EIGHT keys, zero-drift from the first increment) ·
+  ROUTE_PERMISSIONS **1,742** + SESSION_ROUTES **73** + PUBLIC_ROUTES
+  **33** (the docs-wave tsx recount — the waves' narrative drift disclosed
+  + reconciled) · NAV_ITEMS **195** (the groups **17** unchanged) · the
+  report registry **156** (the window 61 — zero new contracts) · i18n
+  **10,378 → 10,818 = 10,818** (+440) + mobile 371 standing · the battery
+  **3,035 → 3,394** · the DB suite **446 → 447 file-entries · 6,304
+  GREEN** · implemented **G 78 · INV 44 · BR 108** unchanged (no
+  reservations, the D-19 law). **THE DEEPEST CATCH (the W-226 honesty
+  record)**: the W-216 RecordPlaneController DI regression — the
+  constructor-injected token resolved undefined under vitest/vite esbuild
+  (no explicit @Inject), NestJS init crashed the worker, 15 sweep parts
+  RED — it slipped through the W-209…W-224 waves because NO DB window ran
+  in them; caught at the W-226 first DB window, fixed via the explicit
+  @Inject + the WsAdapter harness mounts across 36 __db__ specs, every
+  green log re-sat at the fixed tree (the pre-fix RED logs preserved) +
+  the api-key-lifecycle 459 → 467 pin reconciliation (the site's fifth
+  lag, masked behind the crash, fixed at the claim site with the dated
+  note). The archive `ERP_PLATFORM_PHASE062.zip` + the tag `phase/062`
+  follow as the closure's last step. NOT production approval — تسليم لا
+  قبول.
 
 - 2026-12-13 — **PHASE-061 COMPLETE — POS & RETAIL DEPTH CLOSED; THE
   SECOND WAVE-4 PILLAR DELIVERED (CR-31)**

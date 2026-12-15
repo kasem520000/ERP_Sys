@@ -1,6 +1,77 @@
 # Current State
 
-> **Status:** LIVING DOCUMENT — updated at every phase completion · **Updated:** 2026-12-13 (**PHASE-061 — POS & Retail Depth delivered; the second Wave-4 pillar closed (CR-31)** — the 061 section below; the ID_LEDGER flip: implemented **G 78 · INV 44 · BR 108**; earlier: PHASE-060 delivered 2026-12-12 (the Wave-4 opener — CR-30) · PHASE-059 delivered 2026-12-11 (the Stage-14 gate closed — CR-38's four pillars); the honest gap note carried: the 039…058 sections were never recorded here (the doc-drift the 059 master plan §0b named) — each phase's canonical record is its completion report under docs/implementation/phases/reports/; the section backfill rides the owner's dispatch; earliest recorded: PHASE-038 delivered 2026-11-10)
+> **Status:** LIVING DOCUMENT — updated at every phase completion · **Updated:** 2026-12-15 (**PHASE-062 — UX Excellence & Document Design delivered; the third Wave-4 pillar closed (CR-32)** — the 062 section below; the ID_LEDGER verified: implemented **G 78 · INV 44 · BR 108 unchanged** — 062 carried no reservations (the D-19 law); earlier: PHASE-061 delivered 2026-12-13 (the second Wave-4 pillar — CR-31) · PHASE-060 delivered 2026-12-12 (the Wave-4 opener — CR-30) · PHASE-059 delivered 2026-12-11 (the Stage-14 gate closed — CR-38's four pillars); the honest gap note carried: the 039…058 sections were never recorded here (the doc-drift the 059 master plan §0b named) — each phase's canonical record is its completion report under docs/implementation/phases/reports/; the section backfill rides the owner's dispatch; earliest recorded: PHASE-038 delivered 2026-11-10)
+
+> **PHASE-062 (2026-12-13…15) — UX Excellence & Document Design — COMPLETE**
+> (Blueprint v3.0 wave 4 / CR-32 — the third Wave-4 pillar): migrations
+> **0220–0228** (schema_version 228 — the EIGHT schema slots + the 0228
+> data-only grants block with the EIGHT keys + FOUR flags, the grants
+> ALWAYS last) — the TWELVE tenant-scoped tables: `tenant_branding` (the
+> white-label studio's register — logo/colors/login config, plan-gated
+> behind `platform.theming.branding`) + `user_ui_preferences` (one row per
+> user — theme light/dark/system · **numerals western/arabic-indic (stored
+> here, RENDERED in 063 — OA-01)** · density · default_landing ·
+> sidebar_order; the per-user RLS policy — a user reads/writes ONLY their
+> own row) + `document_drafts` (the autosave local-first→server ladder) +
+> `bulk_operations` (the pg-boss runs with live progress + the
+> reversal-only undo) + `record_comments` (the @mentions with the 041
+> inbox fallback) + `print_events` (the append-only
+> reprint-with-reason register) + `barcode_label_templates` (over the
+> W-202 ESC/POS path) + `locale_packs` (the install-from-data plane with
+> the render ladder pack → en → the key itself) +
+> `onboarding_checklist_states` + `changelog_entries` (the 065
+> public-feed substrate) + `problem_reports` + `sync_conflict_resolutions`
+> (the append-only resolutions register over the EXISTING conflict
+> records); the FOUR extended with the dated notes: `print_templates`
+> (doc_type/layout/watermark/draft_stamp/barcode_qr — the existing
+> pipeline EXTENDED) · `notifications` (the realtime delivery columns) ·
+> `report_views` (columns/sort/is_default — the 057 table) ·
+> `file_objects` (folder + supersedes). The delivered planes: dark mode
+> (the html.dark instant switch + prints-always-light + the density
+> toggle + the token-contrast AA blocking gate) · the white-label studio
+> (login/chrome/print application + the accessible fallback — brand
+> colors constrained to token slots) · the bulk-actions framework (the
+> intersection menu + the per-row permission re-check at execution) ·
+> the list framework (the column chooser with custom fields + the saved
+> views + the list export + the unified server-side pagination on the
+> OA-06 budgets) · the quick actions + drafts + the idempotency guard ·
+> the entity cards (the related-records graph + the KPI chips) · the
+> record plane (the audit-events timeline + comments + mentions + the
+> unified attachments) · the accountant polish pack (zero new posting
+> behavior) · the print studio (the designer + THE PAYSLIP + the
+> watermarks/DRAFT stamps + batch + the reprint register + the PDF
+> export + the label designer) · the ⌘K six arms (the four new,
+> OA-04-audited) · the realtime channel (the session-authenticated WS +
+> presence + the polling fallback + the digest + the resume) + the PWA
+> shell · the guidance layer (the tours + the onboarding checklist + the
+> help center + the changelog + report-a-problem + **the accessibility
+> statement at docs/legal/ACCESSIBILITY_STATEMENT.md + the /legal page**)
+> · the locales framework (the Urdu/French substrate examples) · the iOS
+> target (the TestFlight-READY pipeline + the parity suite — the honest
+> headless class) · the sync-conflict resolution surfaces + the v3.2
+> trio (the calendar toggle · the maps behind the provider port · the
+> Excel paste). Permissions 459 → 467 (the EIGHT keys, zero-drift); the
+> FOUR flags (ux.excellence_suite · ux.print_studio ·
+> platform.theming.branding · platform.theming.locales — ALL
+> BUSINESS+ENTERPRISE, STARTER the declared neutral zero; dark mode and
+> the core UX planes ride NO flag — the accessibility floor); ROUTE
+> permissions 1,719 → 1,742 + SESSION_ROUTES 42 → 73 + PUBLIC_ROUTES 32
+> → 33 (the docs-wave tsx recount); NAV_ITEMS 191 → 195 (the groups 17
+> unchanged — settings.branding · settings.printing · home.whats-new +
+> home.help); the report registry 156 UNCHANGED (the window 61 — zero
+> new contracts); i18n 10,378 → 10,818 = 10,818 (+440) + mobile 371
+> standing; ENTITY_CATALOG 472 → 484; the DB suite 446 → 447
+> file-entries · 6,304 GREEN (the e2-ux-foundation chunk 21 — U1–U8 +
+> the OA-06 budgets P1–P5); the unit battery 3,035 → 3,394; the honest
+> records: **the W-216 RecordPlaneController DI regression the deepest of
+> the phase — caught + fixed at the W-226 first DB window (15 parts RED;
+> the explicit @Inject + the WsAdapter mounts across 36 __db__ specs; it
+> slipped through the no-DB-window waves W-209…W-224)** + the
+> api-key-lifecycle 459 → 467 pin reconciliation (the site's fifth lag) +
+> the route-count narrative drift reconciled at the docs wave + the
+> container-reset recovery + the W-225 ESLint-negative deferral closed
+> at W-226. Next: PHASE-063 — evidence:
+> [../implementation/phases/reports/PHASE-062-COMPLETION.md](../implementation/phases/reports/PHASE-062-COMPLETION.md).
 
 > **PHASE-061 (2026-12-12…13) — POS & Retail Depth — COMPLETE**
 > (Blueprint v3.0 wave 4 / CR-31 — the second Wave-4 pillar): migrations
