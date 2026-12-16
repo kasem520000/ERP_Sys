@@ -29,7 +29,8 @@ export type ReportCategory =
   | "billing" // PHASE-056 (W-111 — D-16, dated 2026-12-07): the billing registers (the payment-links register with the ingestion-ledger counts)
   | "integrations" // PHASE-056 (W-111 — D-16, dated 2026-12-07): the integrations registers (the store-order staging · the carrier shipments with the append-only milestone counts)
   | "analytics" // PHASE-057 (W-128 — T-13, D-15, dated 2026-12-08): the BI registers (the schedule-delivery audit log over report_schedules × report_runs.delivery · the KPI snapshot trend export)
-  | "governance"; // PHASE-058 (W-148 — T-15, D-22, dated 2026-12-09): the governance registers (the data-subject-request register export with the SLA aging · the fraud case queue summary)
+  | "governance" // PHASE-058 (W-148 — T-15, D-22, dated 2026-12-09): the governance registers (the data-subject-request register export with the SLA aging · the fraud case queue summary)
+  | "ai"; // PHASE-064 (W-263 — T-15, dated 2026-12-18): the AI family's own registers (the tenant-admin review of the interactions · suggestions · cost over a period)
 
 export type DataSourceModule =
   | "accounting"
@@ -64,7 +65,8 @@ export type DataSourceModule =
   | "analytics" // PHASE-057 (W-128 — T-13, D-15, dated 2026-12-08): the analytics module's own registers (report_schedules × report_runs.delivery · kpi_definitions × kpi_snapshots) read verbatim by the two W-128 contracts — the DATA-SLOT law, zero parallel computation
   | "governance" // PHASE-058 (W-148 — T-15, D-22, dated 2026-12-09): the governance module's own registers (data_subject_requests — the SLA aging band folded at the DB's own clock · fraud_cases × fraud_rules — the rule briefs joined from the rules register's own labels; the evidence payloads never selected) read verbatim by the two W-148 contracts — the DATA-SLOT law, zero parallel computation
   | "platform_ops" // PHASE-059 (W-157 — T-05, dated 2026-12-10): the platform-ops module's own registers (tenant_quotas — the utilization bands folded in SQL at the DB's own clock · tenant_backup_jobs — the recorded-drill evidence: the drift record + the SQL-extracted restore/verify timings) read verbatim by the two W-157 contracts — the DATA-SLOT law, zero parallel computation
-  | "localization"; // PHASE-063 (W-237 — T-07, dated 2026-12-15): the localization module's own registers (season_packs — the W-236 seasonal register · season_demand_profiles — the 043 demand feed) read verbatim by the season-comparison contract with the same-kind LAG comparison folded inside the query — the DATA-SLOT law, zero parallel computation
+  | "localization" // PHASE-063 (W-237 — T-07, dated 2026-12-15): the localization module's own registers (season_packs — the W-236 seasonal register · season_demand_profiles — the 043 demand feed) read verbatim by the season-comparison contract with the same-kind LAG comparison folded inside the query — the DATA-SLOT law, zero parallel computation
+  | "ai"; // PHASE-064 (W-263 — T-15, dated 2026-12-18): the ai module's own registers (ai_interactions — the append-only audit ledger · ai_suggestions — the D-05 staged-suggestions register · ai_cost_ledgers — the append-only cost ledger) read verbatim by the activity-report contract with the per-(feature, period) cost folds inside the query — the DATA-SLOT law, zero parallel computation
 
 export interface DataSourceDecl {
   readonly module: DataSourceModule;

@@ -1634,6 +1634,97 @@ export interface VoiceTranscript {
   confidence: number;
 }
 
+/**
+ * PHASE-064 (W-263 — T-15): one staged suggestion row from the SHARED
+ * review-plane queue read (GET /ai/suggestions?type=&status= — every
+ * staged type: gl_account · bank_match · reorder_recommendation ·
+ * ocr_invoice_draft). The payload renders generically on the review
+ * board (each family's own typed payload — the W-258 reorder row
+ * shape and the W-254 OCR row shape stay their boards' own); the
+ * resolve act rides POST /ai/suggestions/:id/resolve.
+ */
+export interface AiSuggestionQueueRow {
+  id: string;
+  type: string;
+  status: string;
+  /** The deterministic score (0..1, the api's canonical decimal string). */
+  confidence: string | null;
+  source: string;
+  created_at: string;
+  payload: Record<string, unknown>;
+}
+
+/**
+ * PHASE-064 (W-263 — T-15): the tenant AI settings view (GET
+ * /ai/settings) — the owner's control plane's read shape: the opt-in
+ * (DEFAULT OFF), the provider as data (the apiKey NEVER returned —
+ * only the configured flag; the write path keeps a missing key on
+ * PUT), the cap + threshold + currency, and the no-training ack the
+ * live provider demands.
+ */
+export interface AiSettingsView {
+  optIn: boolean;
+  providerId: string;
+  providerLabel: string;
+  providerLabelAr: string;
+  model: string;
+  baseUrl: string | null;
+  apiKeyConfigured: boolean;
+  monthlyCostCap: string;
+  alertThresholdPct: string;
+  costCurrency: string;
+  note: string | null;
+  noteAr: string | null;
+  requiresNoTrainingAck: boolean;
+}
+
+/**
+ * PHASE-064 (W-263 — T-15): one audit-ledger row (GET
+ * /ai/audit/interactions — the append-only ai_interactions register,
+ * the SELECT * snake_case columns verbatim): every model call's
+ * actor, feature, provider/model, tokens, disposition, and the
+ * outcome blob (INV-045 clause (3)).
+ */
+export interface AiAuditInteractionRow {
+  id: string;
+  created_at: string;
+  actor_user_id: string | null;
+  feature: string;
+  provider_id: string;
+  model: string;
+  prompt_tokens: number | null;
+  completion_tokens: number | null;
+  disposition: string;
+  duration_ms: number | null;
+  outcome: Record<string, unknown>;
+}
+
+/**
+ * PHASE-064 (W-263 — T-15): one cost-ledger row (GET
+ * /ai/audit/costs?period= — the append-only ai_cost_ledgers register,
+ * the SELECT * snake_case columns verbatim): the per-call cost
+ * accounting (INV-045 clause (4)) on the period_start axis.
+ */
+export interface AiAuditCostRow {
+  id: string;
+  created_at: string;
+  ai_interaction_id: string | null;
+  feature: string;
+  provider_id: string;
+  model: string;
+  input_tokens: number;
+  output_tokens: number;
+  cost_amount: string;
+  currency_code: string;
+  period_start: string;
+}
+
+/** The month-to-date spend summary (GET /ai/audit/summary). */
+export interface AiAuditSummary {
+  spent: string;
+  periodStart: string;
+}
+
 /** POST /treasury/bank-statements/import → data. */
 export interface StatementImportResult {
   statement: StatementRow;

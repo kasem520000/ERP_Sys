@@ -3249,6 +3249,83 @@ export const NAV_ITEMS: readonly NavItem[] = [
     archetype: "list-search",
     order: 20,
   },
+  // PHASE-064 (W-263 — T-15, dated 2026-12-18): THE SUGGESTIONS REVIEW
+  // BOARD — the AI family's THIRD item (the plan's NAV budget's third of
+  // the +5): مراجعة الاقتراحات / Suggestions review — the shared review
+  // plane over GET /api/v1/ai/suggestions?type=&status= (EVERY staged
+  // type: gl_account · bank_match · reorder_recommendation ·
+  // ocr_invoice_draft) with the resolve act (POST
+  // /ai/suggestions/:id/resolve {status, note?}) under the reviewing
+  // user's identity — the review-pair law (only pending rows transition;
+  // the recorded row IS the deterministic loop's learning signal, D-05 +
+  // D-06). featureKey the W-248-registered closed-catalog flag
+  // `ai.suggest` (default OFF, BUSINESS+ENTERPRISE, the F1 underscore
+  // law — the family flag the shared GET/resolve routes ride);
+  // permission the 0234-seeded review key `ai.suggestions.review`. The
+  // `clipboard-check` glyph is an EXISTING registry icon
+  // (non-directional, tested AR+EN like every nav icon). NAV_ITEMS
+  // 200 → 203 (this wave lands the family's remaining THREE rows).
+  {
+    id: "ai.suggestions",
+    parentGroup: "ai",
+    label: { ar: "مراجعة الاقتراحات", en: "Suggestions review" },
+    icon: "clipboard-check",
+    route: "/ai/suggestions",
+    featureKey: "ai.suggest",
+    permission: "ai.suggestions.review",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 30,
+  },
+  // PHASE-064 (W-263 — T-15, dated 2026-12-18): THE AI SETTINGS — the
+  // AI family's FOURTH item: إعدادات الذكاء الاصطناعي / AI settings —
+  // the owner's control plane over GET/PUT /api/v1/ai/settings (the
+  // opt-in toggle DEFAULT OFF — INV-045's own floor; the provider
+  // select from the model-adapter registry — scripted/http-openai, the
+  // apiKey WRITE-ONLY and SEALED at the api, never returned; the
+  // monthly cost cap + the alert threshold + the currency; the
+  // no-training ack the live provider demands). NO featureKey — the
+  // plan's own reading at W-250: the settings are the owner's control
+  // plane (an unentitled tenant configures but never uses: the flags +
+  // the opt_in + the cap stand together, INV-045's three floors);
+  // permission the 0234-seeded owner key `ai.settings.manage`. The
+  // `settings` glyph is the settings group's own EXISTING registry
+  // icon (non-directional). NAV_ITEMS 200 → 203.
+  {
+    id: "ai.settings",
+    parentGroup: "ai",
+    label: { ar: "إعدادات الذكاء الاصطناعي", en: "AI settings" },
+    icon: "settings",
+    route: "/ai/settings",
+    permission: "ai.settings.manage",
+    branchScoped: false,
+    archetype: "create-edit",
+    order: 40,
+  },
+  // PHASE-064 (W-263 — T-15, dated 2026-12-18): THE AI AUDIT — the AI
+  // family's FIFTH item (the plan's NAV budget's last of the +5):
+  // تدقيق الذكاء الاصطناعي / AI audit — the audit view over the trio
+  // GET /api/v1/ai/audit/summary (the month-to-date spend) +
+  // /audit/interactions?limit=50 (the append-only ledger: every model
+  // call's actor, feature, provider/model, tokens, disposition +
+  // outcome — INV-045 clause (3)) + /audit/costs?period= (the
+  // per-period cost ledger — clause (4)). NO featureKey — the audit
+  // reads ride their own permission only (the one-key law, the
+  // W-250 controller's own disclosed reading); permission the
+  // 0234-seeded owner key `ai.audit.view`. The `activity` glyph is an
+  // EXISTING registry icon (non-directional, tested AR+EN like every
+  // nav icon). NAV_ITEMS 200 → 203.
+  {
+    id: "ai.audit",
+    parentGroup: "ai",
+    label: { ar: "تدقيق الذكاء الاصطناعي", en: "AI audit" },
+    icon: "activity",
+    route: "/ai/audit",
+    permission: "ai.audit.view",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 50,
+  },
 ];
 
 /**

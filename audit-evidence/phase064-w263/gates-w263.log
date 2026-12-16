@@ -1,0 +1,38 @@
+=== PHASE-064 W-263 GATES LOG — 2026-12-16T23:49:12Z — the activity report + the docs canon wave ===
+
+THE TOUCHED UNIT SUITES (parsed from the vitest summary lines, the W-170 verdict law):
+1. api reporting family: reporting-unit.spec.ts + report-pack-wiring.spec.ts + consolidation-contracts.spec.ts — Test Files 3 passed (3) · Tests 53 passed (53)
+2. contracts navigation-registry: Test Files 1 passed (1) · Tests 17 passed (17)
+3. web boards + nav-rows (11 files): FIRST RUN 1 failed | 44 passed — THE W-263 TEST CATCH: ai-audit-board 'the summary + the two ledgers render honestly' — TestingLibraryElementError: Found multiple elements with the text: 2026-12-01 (the summary period <p> + the cost row's period_start <span> — the bare getByText query ambiguous). REPAIRED IN THE SAME INCREMENT: the board's summary period <p> carries data-testid=audit-summary-period (the board's own testid discipline — audit-interaction-row/audit-outcome/audit-cost-row) + the test's assertion scoped by testid (never a weakened getAllByText). RE-RUN: Test Files 3 passed (3) · Tests 12 passed (12) — the three boards; THE FULL 11-FILE SET RE-RUN AT THE FINAL HEAD: Test Files 11 passed (11) · Tests 45 passed (45).
+
+THE DB TOUCHED-FAMILY WINDOW (db-touched-family.log — the parsed summary): Test Files 14 passed (14) · Tests 117 passed (117) — the NEW ai/activity-report.db.spec.ts + golden + industry-018/019 + the thirteen re-anchored reporting/db spec families (the registry 159 → 160 re-pin wave).
+
+TYPECHECK (turbo run typecheck, NODE_OPTIONS=--max-old-space-size=2560): Tasks: 8 successful, 8 total — typecheck-8pkgs.log
+LINT (turbo run lint): Tasks: 8 successful, 8 total — lint-8pkgs.log
+
+THE STANDING FAST CLIs (re-run AFTER every docs edit):
+docs:validate — 35/35 checks passed
+check:id-ledger — 0 errors 0 warnings (implemented G 79 · INV 45 · BR 108; reservations 8 phases, 0 ids — INV-045 discharged at W-250, no golden row this wave)
+check:permissions-drift — OK — matrix 477 keys, seed 477 keys (the activity report rides the 0234-seeded ai.audit.view, NO new key)
+check:i18n-parity — ar=en=11397 keys, 100% parity, no empty values (the 064 waves 11,104 → 11,397; W-263's boards + nav + report titles + api-types the last increment)
+check:mobile-i18n — ar=en=371 keys, 100% parity, UNCHANGED (AI features online-only, the CR-36 g N/A-recorded at OFFLINE_CAPABILITIES_MATRIX row #45)
+check:capabilities-matrix — PASS (rows: PASS 25 · DEFERRED 3 · n/a 17 [the new #45]; cells agree with the fixture — NO fixture row for the AI family, nothing offline implemented or deferred)
+
+THE RECOUNTS (the W-242 discipline — every number re-derived from the registry files at this head):
+NAV_ITEMS 203 (198 + 5: copilot W-252 · ocr W-254 · suggestions + settings + audit W-263) · NAV_GROUPS 18 (the EIGHTEENTH group ai) — node recount over packages/contracts/src/navigation.ts
+ROUTE_PERMISSIONS 1,792 = 1,769 + 23 AI family rows (W-250 +5 settings/audit · W-252 +1 copilot · W-253/254 +6 ocr · W-256 +3 suggestions · W-257 +2 bank-match · W-258 +1 reorder · W-259 +1 cash-flow · W-260 +1 anomaly · W-261 +2 narration · W-262 +1 voice — reconciled exact vs the 063-close count re-derived from the d4fde932 blob)
+SESSION_ROUTES 73 UNCHANGED · PUBLIC_ROUTES 34 (33 → 34 — the D-09 intake webhook, signature-verified, NO permission row)
+the report registry 160 (159 + the ai.activity-report) · the window 63 (62 → 63 — the ai data-source module registers, MODULE_DATA_PHASE ai: 63 in runtime.ts)
+
+HONEST DISCLOSURES:
+(a) THE TEST CATCH above — repaired + re-proven in the same increment (the W-226 discipline).
+(b) NO full battery / DB sweep / depcruise / chain-from-zero this window — they ride the W-264 gates wave per the master plan §5 ledger split (the docs-wave shape, the W-225/W-242 precedent).
+(c) NO api unit-battery re-run this window — the api battery stands at the W-262 baseline; the wave touched the api's reporting registry family (proven above) + the web boards + contracts; the full battery rides W-264.
+(d) THE UNCOMMITTED-INHERITANCE DISCLOSURE: this wave's code (the activity report + the three boards + the nav rows) was authored in the PRIOR session (W-262's context-loss interruption — the tree carried 45 uncommitted files); THIS session verified every file (typecheck 8/8 + lint 8/8 + the touched suites + the DB family 117/117), repaired the ONE authored-test catch (the audit-board ambiguous query), completed the docs canon, and lands the wave whole — nothing unverified carried.
+
+VERDICT: W-263's own gates GREEN — the wave lands at its own commit, pushed at its own completion.
+ Test Files  11 passed (11)
+      Tests  45 passed (45)
+   Start at  23:49:19
+   Duration  10.42s (transform 1.10s, setup 0ms, collect 3.43s, tests 1.59s, environment 3.38s, prepare 593ms)
+

@@ -49,6 +49,7 @@ const CATEGORIES: readonly ReportCategory[] = [
   "integrations", // PHASE-056 (W-111 — D-16, dated 2026-12-07): the integrations registers (the store-order staging · the carrier shipments with the append-only milestone counts)
   "analytics", // PHASE-057 (W-128 — T-13, D-15, dated 2026-12-08): the BI registers (the schedule-delivery audit log · the KPI snapshot trend export)
   "governance", // PHASE-058 (W-148 — T-15, D-22, dated 2026-12-09): the governance registers (the DSR register export with the SLA aging · the fraud case queue summary)
+  "ai", // PHASE-064 (W-263 — T-15, dated 2026-12-18): the AI family's own registers (the tenant-admin review of the interactions · suggestions · cost over a period — the 058 governance category precedent's own shape)
 ];
 
 const SOURCE_MODULES: readonly DataSourceModule[] = [
@@ -85,6 +86,7 @@ const SOURCE_MODULES: readonly DataSourceModule[] = [
   "governance", // PHASE-058 (W-148 — T-15, D-22, dated 2026-12-09): the governance registers' own reads (data_subject_requests — the SLA aging band folded at the DB's own clock · fraud_cases × fraud_rules — the rule briefs joined from the rules register's own labels; the evidence payloads never selected — the surfaces the two W-148 contracts read verbatim)
   "platform_ops", // PHASE-059 (W-157 — T-05, D-21, dated 2026-12-10): the platform-ops registers' own reads (tenant_quotas — the utilization bands folded in SQL at the DB's own clock · tenant_backup_jobs — the recorded-drill evidence with the drift record + the SQL-extracted restore/verify timings; the surfaces the two W-157 contracts read verbatim)
   "localization", // PHASE-063 (W-237 — T-07, dated 2026-12-15): the localization registers' own reads (season_packs — the W-236 seasonal register with the budget-template lines + the Gregorian windows · season_demand_profiles — the 043 demand feed's per-(pack,item) uplift register; the surfaces the season-comparison contract reads verbatim with the same-kind LAG comparison folded inside the query)
+  "ai", // PHASE-064 (W-263 — T-15, dated 2026-12-18): the ai module's own registers (ai_interactions — the append-only audit ledger of every model call · ai_suggestions — the D-05 staged-suggestions register · ai_cost_ledgers — the append-only cost ledger; the surfaces the activity-report contract reads verbatim with the per-(feature, period) cost folds inside the query)
 ];
 
 const dataSourceSchema = z.object({
@@ -240,9 +242,17 @@ const MODULE_DATA_PHASE: Readonly<Record<DataSourceModule, number>> = Object.fre
   // data-source-module registration slot — the window 61 → 62 declared at
   // T-07's wave per the plan's own letter (the 060/061 widening precedent:
   // the declared registration phase, never a silent count drift).
+  ai: 63, // PHASE-064 (W-263 — T-15, dated 2026-12-18): the ai module's own
+  // registers (ai_interactions + ai_suggestions + ai_cost_ledgers — the
+  // 0233 slots the module's services write) read verbatim by the
+  // activity-report contract; the module's data phase is the master plan
+  // §0b's own declared data-source-module registration slot — the window
+  // 62 → 63 declared at T-15's wave per the plan's own letter (the
+  // 060/061/063 widening precedent: the declared registration phase,
+  // never a silent count drift).
 });
 
-const REGISTERED_PHASE_WINDOW = 62; // PHASE-013 window, widened by the
+const REGISTERED_PHASE_WINDOW = 63; // PHASE-013 window, widened by the
 // delivering phases that registered contracts over real query surfaces:
 // 15 (industry reports) + 16 (the POS set) + 17 (distribution) + 18
 // (manufacturing) + 19 (CRM) + 26 (fixed assets) + 27 (notes/installments) +
@@ -290,7 +300,14 @@ const REGISTERED_PHASE_WINDOW = 62; // PHASE-013 window, widened by the
 // at 62 in MODULE_DATA_PHASE the same increment — the master plan
 // §0b's own letter "the window 61 → 62 (the data-source-module
 // window, declared at T-07's wave)" and the W-237 row's own number,
-// declared, never silent).
+// declared, never silent) + 63 (the PHASE-064 declaration — the W-263
+// widening, dated 2026-12-18: the ai.activity-report contract registers
+// over the ai module's own 0233 registers (ai_interactions +
+// ai_suggestions + ai_cost_ledgers, the 064 family's own registers);
+// the ai module's data phase itself registers at 63 in MODULE_DATA_PHASE
+// the same increment — the master plan §0b's own letter "the window
+// 62 → 63 (the ai data-source module registers at T-15's wave)" and
+// the W-263 row's own number, declared, never silent).
 
 /** Financial reports must carry the §11 minimum assertion set (§16 checklist). */
 const FINANCIAL_MINIMUM_ASSERTIONS: Readonly<Record<string, readonly string[]>> = Object.freeze({

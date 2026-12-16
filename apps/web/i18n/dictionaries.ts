@@ -12012,6 +12012,122 @@ export interface Dictionary {
   voiceAssistPartnerLookup: string;
   voiceAssistFilterApplied: string;
   voiceAssistClear: string;
+  /** PHASE-064 (W-263 — T-15, dated 2026-12-18): the suggestions review
+   * board's labels — the SHARED review plane over the staged
+   * ai_suggestions rows (every type: gl_account · bank_match ·
+   * reorder_recommendation · ocr_invoice_draft) with the resolve act
+   * under the reviewing user's identity (the review-pair law — the
+   * recorded row IS the deterministic loop's learning signal). */
+  aiSuggestionsTitle: string;
+  aiSuggestionsSubtitle: string;
+  aiSuggestionsFlagOffTitle: string;
+  aiSuggestionsFlagOffNote: string;
+  aiSuggestionsErrForbidden: string;
+  aiSuggestionsHint: string;
+  aiSuggestionsStatusFilterLabel: string;
+  aiSuggestionsTypeFilterLabel: string;
+  aiSuggestionsStatusAll: string;
+  aiSuggestionsTypeAll: string;
+  aiSuggestionsTypeGlAccount: string;
+  aiSuggestionsTypeBankMatch: string;
+  aiSuggestionsTypeReorder: string;
+  aiSuggestionsTypeOcr: string;
+  aiSuggestionsStatusPending: string;
+  aiSuggestionsStatusAccepted: string;
+  aiSuggestionsStatusRejected: string;
+  aiSuggestionsStatusDismissed: string;
+  aiSuggestionsLoading: string;
+  aiSuggestionsEmpty: string;
+  aiSuggestionsRefreshAction: string;
+  aiSuggestionsRowCreatedLabel: string;
+  aiSuggestionsRowConfidenceLabel: string;
+  aiSuggestionsPayloadTitle: string;
+  aiSuggestionsPayloadProposalLabel: string;
+  aiSuggestionsPayloadArmLabel: string;
+  aiSuggestionsPayloadTargetLabel: string;
+  aiSuggestionsPayloadRawTitle: string;
+  aiSuggestionsReviewAction: string;
+  aiSuggestionsNoteLabel: string;
+  aiSuggestionsAcceptAction: string;
+  aiSuggestionsRejectAction: string;
+  aiSuggestionsDismissAction: string;
+  aiSuggestionsResolvedToast: string;
+  aiSuggestionsErrorTitle: string;
+  aiSuggestionsErrGeneric: string;
+  aiSuggestionsErrNetwork: string;
+  aiSuggestionsErrValidation: string;
+  aiSuggestionsErrState: string;
+  aiSuggestionsErrNotFound: string;
+  /** PHASE-064 (W-263 — T-15, dated 2026-12-18): the AI settings board's
+   * labels — the owner's control plane (the opt-in DEFAULT OFF —
+   * INV-045's own floor; the provider select from the model-adapter
+   * registry; the WRITE-ONLY apiKey; the cap + threshold + currency;
+   * the no-training ack the live provider demands). */
+  aiSettingsTitle: string;
+  aiSettingsSubtitle: string;
+  aiSettingsErrForbidden: string;
+  aiSettingsOptInLabel: string;
+  aiSettingsOptInOffNote: string;
+  aiSettingsOptInWarning: string;
+  aiSettingsProviderLabel: string;
+  aiSettingsProviderScripted: string;
+  aiSettingsProviderHttpOpenai: string;
+  aiSettingsProviderHint: string;
+  aiSettingsModelLabel: string;
+  aiSettingsBaseUrlLabel: string;
+  aiSettingsBaseUrlInvalid: string;
+  aiSettingsApiKeyLabel: string;
+  aiSettingsApiKeyConfiguredBadge: string;
+  aiSettingsApiKeyMissingBadge: string;
+  aiSettingsApiKeyHint: string;
+  aiSettingsMonthlyCapLabel: string;
+  aiSettingsMonthlyCapHint: string;
+  aiSettingsMonthlyCapInvalid: string;
+  aiSettingsThresholdLabel: string;
+  aiSettingsThresholdHint: string;
+  aiSettingsThresholdInvalid: string;
+  aiSettingsCurrencyLabel: string;
+  aiSettingsCurrencyInvalid: string;
+  aiSettingsNoteLabel: string;
+  aiSettingsNoteArLabel: string;
+  aiSettingsNoTrainingLabel: string;
+  aiSettingsNoTrainingRequired: string;
+  aiSettingsSaveAction: string;
+  aiSettingsSaving: string;
+  aiSettingsSavedNotice: string;
+  aiSettingsErrorTitle: string;
+  aiSettingsErrGeneric: string;
+  aiSettingsErrProvider: string;
+  aiSettingsErrValidation: string;
+  /** PHASE-064 (W-263 — T-15, dated 2026-12-18): the AI audit board's
+   * labels — the month-to-date spend summary + the append-only
+   * interactions ledger (every model call's actor, feature,
+   * provider/model, tokens, disposition — INV-045 clause (3)) + the
+   * per-period cost ledger (clause (4)). */
+  aiAuditTitle: string;
+  aiAuditSubtitle: string;
+  aiAuditErrForbidden: string;
+  aiAuditSummaryTitle: string;
+  aiAuditSummarySpentLabel: string;
+  aiAuditSummaryPeriodLabel: string;
+  aiAuditInteractionsTitle: string;
+  aiAuditInteractionsEmpty: string;
+  aiAuditRowCreatedLabel: string;
+  aiAuditRowFeatureLabel: string;
+  aiAuditRowProviderLabel: string;
+  aiAuditRowModelLabel: string;
+  aiAuditRowDispositionLabel: string;
+  aiAuditRowTokensLabel: string;
+  aiAuditRowOutcomeLabel: string;
+  aiAuditOutcomeRawTitle: string;
+  aiAuditCostsTitle: string;
+  aiAuditCostsEmpty: string;
+  aiAuditPeriodFilterLabel: string;
+  aiAuditPeriodAll: string;
+  aiAuditCostRowCostLabel: string;
+  aiAuditCostRowCurrencyLabel: string;
+  aiAuditCostRowPeriodLabel: string;
+  aiAuditLoading: string;
 }
 
 const ar: Dictionary = {
@@ -23871,6 +23987,112 @@ const ar: Dictionary = {
   voiceAssistPartnerLookup: "بحث صوتي عن الشريك",
   voiceAssistFilterApplied: "عامل التصفية الصوتي",
   voiceAssistClear: "مسح",
+  // PHASE-064 (W-263 — T-15, dated 2026-12-18): the suggestions review
+  // board's labels (the shared review plane over the staged rows).
+  aiSuggestionsTitle: "مراجعة اقتراحات الذكاء الاصطناعي",
+  aiSuggestionsSubtitle: "قائمة الاقتراحات المدرجة عبر الميزات — كل اقتراح يُقبل أو يُرفض أو يُستبعد بيد الإنسان، والصف المسجَّل هو حلقة التعلّم الحتمية.",
+  aiSuggestionsFlagOffTitle: "عائلة الاقتراحات غير مفعّلة",
+  aiSuggestionsFlagOffNote: "هذه اللوحة تتطلب مفتاح الميزة ai.suggest وصلاحية المراجعة ai.suggestions.review — راجع خطة المستأجر أو مدير النظام.",
+  aiSuggestionsErrForbidden: "لا تملك صلاحية مراجعة اقتراحات الذكاء الاصطناعي.",
+  aiSuggestionsHint: "مرشّحا الحالة والنوع يقرآن من نقطة القراءة المشتركة نفسها عند المزوّد.",
+  aiSuggestionsStatusFilterLabel: "الحالة",
+  aiSuggestionsTypeFilterLabel: "النوع",
+  aiSuggestionsStatusAll: "كل الحالات",
+  aiSuggestionsTypeAll: "كل الأنواع",
+  aiSuggestionsTypeGlAccount: "تصنيف الحساب",
+  aiSuggestionsTypeBankMatch: "مطابقة الحسابات البنكية",
+  aiSuggestionsTypeReorder: "توصيات إعادة الطلب",
+  aiSuggestionsTypeOcr: "مسودات فواتير الموردين",
+  aiSuggestionsStatusPending: "معلّق",
+  aiSuggestionsStatusAccepted: "مقبول",
+  aiSuggestionsStatusRejected: "مرفوض",
+  aiSuggestionsStatusDismissed: "مستبعد",
+  aiSuggestionsLoading: "جارٍ تحميل القائمة…",
+  aiSuggestionsEmpty: "لا اقتراحات تحت هذا المرشّح — تُدرَج الصفوف عند توليد الميزات لها اقتراحات.",
+  aiSuggestionsRefreshAction: "تحديث",
+  aiSuggestionsRowCreatedLabel: "أُنشئ",
+  aiSuggestionsRowConfidenceLabel: "الثقة",
+  aiSuggestionsPayloadTitle: "موجز الحمولة",
+  aiSuggestionsPayloadProposalLabel: "الحساب المقترح",
+  aiSuggestionsPayloadArmLabel: "ذراع الترتيب",
+  aiSuggestionsPayloadTargetLabel: "هدف الاقتراح",
+  aiSuggestionsPayloadRawTitle: "الحمولة الكاملة (JSON)",
+  aiSuggestionsReviewAction: "مراجعة",
+  aiSuggestionsNoteLabel: "ملاحظة المراجعة (اختياري)",
+  aiSuggestionsAcceptAction: "قبول",
+  aiSuggestionsRejectAction: "رفض",
+  aiSuggestionsDismissAction: "استبعاد",
+  aiSuggestionsResolvedToast: "سُجِّل قرار المراجعة في سجل الاقتراحات.",
+  aiSuggestionsErrorTitle: "تعذّر إتمام المراجعة",
+  aiSuggestionsErrGeneric: "حدث خطأ غير متوقع في قراءة الاقتراحات أو مراجعتها.",
+  aiSuggestionsErrNetwork: "تعذّر الوصول إلى الخدمة — تحقق من الاتصال ثم أعد المحاولة.",
+  aiSuggestionsErrValidation: "طلب غير صالح — راجع المدخلات ثم أعد المحاولة.",
+  aiSuggestionsErrState: "الاقتراح لم يعد معلّقاً — ربما راجعه مستخدم آخر؛ تُحدَّث القائمة الآن.",
+  aiSuggestionsErrNotFound: "الاقتراح غير موجود — ربما حُذف أو أُغلق من سطح آخر.",
+  // PHASE-064 (W-263 — T-15, dated 2026-12-18): the AI settings board's
+  // labels (the owner's control plane).
+  aiSettingsTitle: "إعدادات الذكاء الاصطناعي",
+  aiSettingsSubtitle: "لوحة تحكم المالك: التفعيل والمزوّد والسقف الشهري للتكلفة — كل كتابة تُسجَّل في سجل التدقيق، ولا يُعاد مفتاح الواجهة أبداً بعد حفظه.",
+  aiSettingsErrForbidden: "لا تملك صلاحية إدارة إعدادات الذكاء الاصطناعي.",
+  aiSettingsOptInLabel: "تفعيل الذكاء الاصطناعي",
+  aiSettingsOptInOffNote: "معطّل افتراضياً — لا يُنفَّذ أي نداء نموذج قبل تفعيل المالك (INV-045).",
+  aiSettingsOptInWarning: "بتفعيلك تقبل أن تُسجَّل كل نداءات النموذج في سجلي التدقيق والتكاليف الخاصين بالمستأجر، وأن يُطبَّق السقف الشهري للتكلفة بنداءات صارمة عند بلوغه.",
+  aiSettingsProviderLabel: "المزوّد",
+  aiSettingsProviderScripted: "المبرمَج (حتمي — الاختبارات والوضع المتدهور الافتراضي)",
+  aiSettingsProviderHttpOpenai: "نقطة HTTP متوافقة مع OpenAI",
+  aiSettingsProviderHint: "المعرّفات المسجّلة لدى المزوّد: scripted و http-openai.",
+  aiSettingsModelLabel: "الطراز",
+  aiSettingsBaseUrlLabel: "عنوان الخدمة (baseUrl)",
+  aiSettingsBaseUrlInvalid: "يجب أن يكون عنوان الخدمة رابطاً صالحاً (https://…).",
+  aiSettingsApiKeyLabel: "مفتاح الواجهة (كتابة فقط)",
+  aiSettingsApiKeyConfiguredBadge: "مفتاح مضبوط",
+  aiSettingsApiKeyMissingBadge: "لا مفتاح",
+  aiSettingsApiKeyHint: "لا يُعاد المفتاح أبداً بعد الحفظ (يُختم عند المزوّد) — اتركه فارغاً للإبقاء على المفتاح الحالي.",
+  aiSettingsMonthlyCapLabel: "السقف الشهري للتكلفة",
+  aiSettingsMonthlyCapHint: "رقم عشري بأربع منازل كحد أقصى، مثل 250.0000 — صفر يعني منعاً كاملاً.",
+  aiSettingsMonthlyCapInvalid: "أدخل رقماً عشرياً صالحاً (حتى ٤ منازل)، مثل 250.0000.",
+  aiSettingsThresholdLabel: "حد التنبيه ٪",
+  aiSettingsThresholdHint: "نسبة بمنزلتين عشريتين، مثل 80.00 — عندها يُرسل تنبيه للمالك.",
+  aiSettingsThresholdInvalid: "أدخل نسبة صالحة بمنزلتين عشريتين، مثل 80.00.",
+  aiSettingsCurrencyLabel: "عملة احتساب التكلفة",
+  aiSettingsCurrencyInvalid: "رمز عملة من ثلاثة أحرف، مثل SAR أو USD.",
+  aiSettingsNoteLabel: "ملاحظة (إنجليزي)",
+  aiSettingsNoteArLabel: "ملاحظة (عربي)",
+  aiSettingsNoTrainingLabel: "أُقرّ بالبند التعاقدي: لا تُستخدم بيانات المستأجر لتدريب مزوّد النموذج",
+  aiSettingsNoTrainingRequired: "هذا المزوّد يشترط الإقرار بعدم التدريب قبل الحفظ — علّم البند أولاً.",
+  aiSettingsSaveAction: "حفظ الإعدادات",
+  aiSettingsSaving: "جارٍ الحفظ…",
+  aiSettingsSavedNotice: "حُفظت الإعدادات — كل كتابة مسجَّلة في سجل التدقيق.",
+  aiSettingsErrorTitle: "تعذّر حفظ الإعدادات",
+  aiSettingsErrGeneric: "حدث خطأ غير متوقع أثناء قراءة الإعدادات أو حفظها.",
+  aiSettingsErrProvider: "إعداد المزوّد غير مكتمل — تحقق من الطراز وعنوان الخدمة ومفتاح الواجهة والإقرار المطلوب.",
+  aiSettingsErrValidation: "قيم غير صالحة — راجع الحقول ثم أعد الحفظ.",
+  // PHASE-064 (W-263 — T-15, dated 2026-12-18): the AI audit board's
+  // labels (the summary + the two append-only ledgers).
+  aiAuditTitle: "تدقيق الذكاء الاصطناعي",
+  aiAuditSubtitle: "المُنفق منذ بداية الشهر + سجل نداءات النماذج (الفاعل والميزة والمزوّد والرموز والنتيجة) + سجل التكاليف لكل فترة — سجلان ملحقان لا يُحذف منهما شيء.",
+  aiAuditErrForbidden: "لا تملك صلاحية عرض تدقيق الذكاء الاصطناعي.",
+  aiAuditSummaryTitle: "منذ بداية الشهر",
+  aiAuditSummarySpentLabel: "المُنفق حتى تاريخه",
+  aiAuditSummaryPeriodLabel: "بداية الفترة",
+  aiAuditInteractionsTitle: "سجل التدقيق (آخر ٥٠ نداءً)",
+  aiAuditInteractionsEmpty: "لا نداءات نموذج مسجّلة بعد.",
+  aiAuditRowCreatedLabel: "الوقت",
+  aiAuditRowFeatureLabel: "الميزة",
+  aiAuditRowProviderLabel: "المزوّد",
+  aiAuditRowModelLabel: "الطراز",
+  aiAuditRowDispositionLabel: "النتيجة",
+  aiAuditRowTokensLabel: "الرموز (دخل/خروج)",
+  aiAuditRowOutcomeLabel: "المخرج",
+  aiAuditOutcomeRawTitle: "المخرج الكامل (JSON)",
+  aiAuditCostsTitle: "سجل التكاليف",
+  aiAuditCostsEmpty: "لا صفوف تكلفة تحت هذا المرشّح.",
+  aiAuditPeriodFilterLabel: "الفترة المحاسبية",
+  aiAuditPeriodAll: "كل الفترات",
+  aiAuditCostRowCostLabel: "التكلفة",
+  aiAuditCostRowCurrencyLabel: "العملة",
+  aiAuditCostRowPeriodLabel: "بداية الفترة",
+  aiAuditLoading: "جارٍ تحميل السجلات…",
 };
 
 const en: Dictionary = {
@@ -35749,6 +35971,112 @@ const en: Dictionary = {
   voiceAssistPartnerLookup: "Voice partner lookup",
   voiceAssistFilterApplied: "Voice filter applied",
   voiceAssistClear: "Clear",
+  // PHASE-064 (W-263 — T-15, dated 2026-12-18): the suggestions review
+  // board's labels (the shared review plane over the staged rows).
+  aiSuggestionsTitle: "AI suggestions review",
+  aiSuggestionsSubtitle: "The staged suggestions across the features — every suggestion is accepted, rejected, or dismissed by the human hand, and the recorded row is the deterministic learning loop.",
+  aiSuggestionsFlagOffTitle: "The suggestions family is not enabled",
+  aiSuggestionsFlagOffNote: "This board requires the ai.suggest feature flag and the ai.suggestions.review permission — check the tenant plan or the administrator.",
+  aiSuggestionsErrForbidden: "You do not have permission to review AI suggestions.",
+  aiSuggestionsHint: "The status and type filters read through the same shared endpoint at the provider.",
+  aiSuggestionsStatusFilterLabel: "Status",
+  aiSuggestionsTypeFilterLabel: "Type",
+  aiSuggestionsStatusAll: "All statuses",
+  aiSuggestionsTypeAll: "All types",
+  aiSuggestionsTypeGlAccount: "GL account classification",
+  aiSuggestionsTypeBankMatch: "Bank-match pairing",
+  aiSuggestionsTypeReorder: "Reorder recommendations",
+  aiSuggestionsTypeOcr: "Supplier invoice OCR drafts",
+  aiSuggestionsStatusPending: "Pending",
+  aiSuggestionsStatusAccepted: "Accepted",
+  aiSuggestionsStatusRejected: "Rejected",
+  aiSuggestionsStatusDismissed: "Dismissed",
+  aiSuggestionsLoading: "Loading the queue…",
+  aiSuggestionsEmpty: "No suggestions under this filter — rows stage as the features generate them.",
+  aiSuggestionsRefreshAction: "Refresh",
+  aiSuggestionsRowCreatedLabel: "Created",
+  aiSuggestionsRowConfidenceLabel: "Confidence",
+  aiSuggestionsPayloadTitle: "Payload summary",
+  aiSuggestionsPayloadProposalLabel: "Proposed account",
+  aiSuggestionsPayloadArmLabel: "Ranking arm",
+  aiSuggestionsPayloadTargetLabel: "Suggestion target",
+  aiSuggestionsPayloadRawTitle: "Full payload (JSON)",
+  aiSuggestionsReviewAction: "Review",
+  aiSuggestionsNoteLabel: "Review note (optional)",
+  aiSuggestionsAcceptAction: "Accept",
+  aiSuggestionsRejectAction: "Reject",
+  aiSuggestionsDismissAction: "Dismiss",
+  aiSuggestionsResolvedToast: "The review decision was recorded in the suggestions ledger.",
+  aiSuggestionsErrorTitle: "The review could not complete",
+  aiSuggestionsErrGeneric: "An unexpected error occurred reading or reviewing the suggestions.",
+  aiSuggestionsErrNetwork: "The service could not be reached — check the connection and retry.",
+  aiSuggestionsErrValidation: "An invalid request — review the inputs and retry.",
+  aiSuggestionsErrState: "The suggestion is no longer pending — another reviewer may have acted; the queue refreshes now.",
+  aiSuggestionsErrNotFound: "The suggestion was not found — it may have been removed or closed by another surface.",
+  // PHASE-064 (W-263 — T-15, dated 2026-12-18): the AI settings board's
+  // labels (the owner's control plane).
+  aiSettingsTitle: "AI settings",
+  aiSettingsSubtitle: "The owner's control plane: the opt-in, the provider, and the monthly cost cap — every write lands in the audit ledger, and the API key is never returned after it is saved.",
+  aiSettingsErrForbidden: "You do not have permission to manage the AI settings.",
+  aiSettingsOptInLabel: "Enable AI",
+  aiSettingsOptInOffNote: "Off by default — no model call runs before the owner opts in (INV-045).",
+  aiSettingsOptInWarning: "By enabling, every model call is recorded in the tenant's own audit and cost ledgers, and the monthly cost cap hard-stops the calls when it is reached.",
+  aiSettingsProviderLabel: "Provider",
+  aiSettingsProviderScripted: "Scripted (deterministic — tests + the degraded default)",
+  aiSettingsProviderHttpOpenai: "OpenAI-compatible HTTP endpoint",
+  aiSettingsProviderHint: "The registered provider ids: scripted and http-openai.",
+  aiSettingsModelLabel: "Model",
+  aiSettingsBaseUrlLabel: "Service URL (baseUrl)",
+  aiSettingsBaseUrlInvalid: "The service URL must be a valid URL (https://…).",
+  aiSettingsApiKeyLabel: "API key (write-only)",
+  aiSettingsApiKeyConfiguredBadge: "Key configured",
+  aiSettingsApiKeyMissingBadge: "No key",
+  aiSettingsApiKeyHint: "The key is never returned after saving (it is sealed at the provider) — leave it empty to keep the current key.",
+  aiSettingsMonthlyCapLabel: "Monthly cost cap",
+  aiSettingsMonthlyCapHint: "A decimal with up to 4 places, e.g. 250.0000 — zero means a full block.",
+  aiSettingsMonthlyCapInvalid: "Enter a valid decimal (up to 4 places), e.g. 250.0000.",
+  aiSettingsThresholdLabel: "Alert threshold %",
+  aiSettingsThresholdHint: "A percentage with 2 decimals, e.g. 80.00 — the owner is notified there.",
+  aiSettingsThresholdInvalid: "Enter a valid percentage with 2 decimals, e.g. 80.00.",
+  aiSettingsCurrencyLabel: "Cost currency",
+  aiSettingsCurrencyInvalid: "A three-letter currency code, e.g. SAR or USD.",
+  aiSettingsNoteLabel: "Note (English)",
+  aiSettingsNoteArLabel: "Note (Arabic)",
+  aiSettingsNoTrainingLabel: "I acknowledge the contractual clause: the tenant's data is never used to train the model provider",
+  aiSettingsNoTrainingRequired: "This provider requires the no-training acknowledgment before saving — tick the clause first.",
+  aiSettingsSaveAction: "Save settings",
+  aiSettingsSaving: "Saving…",
+  aiSettingsSavedNotice: "The settings were saved — every write is recorded in the audit ledger.",
+  aiSettingsErrorTitle: "The settings could not be saved",
+  aiSettingsErrGeneric: "An unexpected error occurred reading or saving the settings.",
+  aiSettingsErrProvider: "The provider configuration is incomplete — check the model, the service URL, the API key, and the required acknowledgment.",
+  aiSettingsErrValidation: "Invalid values — review the fields and save again.",
+  // PHASE-064 (W-263 — T-15, dated 2026-12-18): the AI audit board's
+  // labels (the summary + the two append-only ledgers).
+  aiAuditTitle: "AI audit",
+  aiAuditSubtitle: "The month-to-date spend + the model-call ledger (actor, feature, provider, tokens, disposition) + the per-period cost ledger — two append-only registers nothing is ever deleted from.",
+  aiAuditErrForbidden: "You do not have permission to view the AI audit.",
+  aiAuditSummaryTitle: "Month to date",
+  aiAuditSummarySpentLabel: "Spent to date",
+  aiAuditSummaryPeriodLabel: "Period start",
+  aiAuditInteractionsTitle: "The audit ledger (the last 50 calls)",
+  aiAuditInteractionsEmpty: "No model calls recorded yet.",
+  aiAuditRowCreatedLabel: "Time",
+  aiAuditRowFeatureLabel: "Feature",
+  aiAuditRowProviderLabel: "Provider",
+  aiAuditRowModelLabel: "Model",
+  aiAuditRowDispositionLabel: "Disposition",
+  aiAuditRowTokensLabel: "Tokens (in/out)",
+  aiAuditRowOutcomeLabel: "Outcome",
+  aiAuditOutcomeRawTitle: "Full outcome (JSON)",
+  aiAuditCostsTitle: "The cost ledger",
+  aiAuditCostsEmpty: "No cost rows under this filter.",
+  aiAuditPeriodFilterLabel: "Accounting period",
+  aiAuditPeriodAll: "All periods",
+  aiAuditCostRowCostLabel: "Cost",
+  aiAuditCostRowCurrencyLabel: "Currency",
+  aiAuditCostRowPeriodLabel: "Period start",
+  aiAuditLoading: "Loading the ledgers…",
 };
 
 export const dictionaries: Record<Locale, Dictionary> = { ar, en };

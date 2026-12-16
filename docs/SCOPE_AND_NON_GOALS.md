@@ -1,6 +1,6 @@
 # Scope and Non-Goals
 
-> **Status:** STABLE · **Owner:** Product & Platform Architecture · **Updated:** 2026-10-28
+> **Status:** STABLE · **Owner:** Product & Platform Architecture · **Updated:** 2026-12-18 (PHASE-064 W-263 — the non-goal #9 AMENDMENT by register decision CR-34: the AI arm formally reversed [the guarded AI copilot & intelligent-automation family delivered as PHASE-064, default OFF, INV-045]; the social/network arm + the unscoped chat interfaces STAY non-goals)
 
 This document defines what the Platform will and will not do, per release tier. It exists to
 prevent scope creep and to keep the first commercial release achievable. Anything not listed
@@ -83,8 +83,19 @@ Full detail in [PRODUCT_REQUIREMENTS.md](PRODUCT_REQUIREMENTS.md) and
    ([ADR-0001](architecture/ADR/ADR-0001-modular-monolith.md)).
 8. **Running on customer-owned infrastructure (on-premise)** at launch. The deployment
    architecture keeps this possible, but the commercial model is SaaS.
-9. **Social/network features, AI copilots, and chat interfaces** — not part of the core
-   platform promise; may be revisited post-GA.
+9. **Social/network features, and unscoped chat interfaces** — not part of the core
+    platform promise; may be revisited post-GA. ~~**AI copilots**~~ **AMENDED 2026-12-18
+    (the formal reversal — [CR-34](planning/COMPLETENESS_REGISTER.md), the register-recorded
+    decision, never a silent deletion): the AI arm is REVERSED and delivered as
+    PHASE-064** ([AI Copilot & Intelligent Automation](implementation/phases/PHASE-064.md))
+    — the guarded, opt-in, permission-scoped family (the conversational copilot over the
+    whitelisted READ tools · the supplier-invoice OCR with the human confirmation gate ·
+    the deterministic suggesters · the narration + voice assists), default OFF on every
+    plan, INV-045's four guardrail invariants structural (no AI posting authority;
+    mandatory human confirmation under the confirming user's identity; every call
+    permission-scoped and audited; every call cost-accounted with the tenant-cap hard
+    stop). The social/network arm and any chat surface OUTSIDE the guarded copilot
+    family STAY non-goals.
 10. **Supporting languages beyond Arabic and English in the MVP.** The i18n architecture
     supports adding languages; only AR and EN are produced and tested initially.
 11. **Interest-bearing installment computation (riba).** Installment late fees are flat,

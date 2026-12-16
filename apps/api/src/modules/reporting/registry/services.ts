@@ -75,6 +75,12 @@ import { SeasonComparisonQueriesService } from "./localization/season-comparison
 // zero rates/thresholds in the query plane: the D-09 discipline's own
 // letter; the two Yemen contracts' reads).
 import { YemenWorksheetQueriesService } from "./localization/yemen-queries";
+// PHASE-064 (W-263 — T-15, dated 2026-12-18): the ai query surface (the
+// module's own three registers — the bounded audit ledger + the bounded
+// staged suggestions + the per-(feature, period) cost folds with the
+// grand total, all folded inside the SQL — the activity-report
+// contract's own reads).
+import { AiActivityQueriesService } from "./ai/activity-queries";
 import { SegmentStatementsService } from "../../accounting/application/segment-statements.service";
 import { ForecastService } from "../../treasury/application/forecast-service";
 import { CashPositionService } from "../../treasury/application/position-service";
@@ -268,6 +274,13 @@ export interface ReportingServices {
    * echoed REQUIRES_VERIFICATION in the rendered output; stateless, zero
    * injected dependencies — the registry query-service convention). */
   yemenWorksheetQueries: YemenWorksheetQueriesService;
+  /** PHASE-064 (W-263 — T-15, dated 2026-12-18) · the ai query surface —
+   * the module's own three registers (the bounded audit ledger with the
+   * full in-window count · the bounded staged-suggestions register · the
+   * per-(feature, period) cost folds with the grand total, all inside
+   * the SQL; stateless, zero injected dependencies — the registry
+   * query-service convention, the 063 localization pattern verbatim). */
+  aiActivityQueries: AiActivityQueriesService;
   /** PHASE-053 (W-64 — T-15, dated 2026-12-04) · the accounting-depth
    * query surface — the segment statements machinery (the W-55
    * engine the two segment contracts read VERBATIM, zero parallel
@@ -413,6 +426,10 @@ export function reportingServices(): ReportingServices {
       // own reads (stateless, zero injected dependencies — the registry
       // convention).
       yemenWorksheetQueries: new YemenWorksheetQueriesService(),
+      // PHASE-064 (W-263 — T-15, dated 2026-12-18): the ai registers' own
+      // reads (stateless, zero injected dependencies — the registry
+      // convention).
+      aiActivityQueries: new AiActivityQueriesService(),
       // PHASE-053 (W-64 — T-15, dated 2026-12-04): the depth surfaces —
       // the same direct-construction graph the __db__ fixtures build
       // (the forecast service carries the audit; the position + segment

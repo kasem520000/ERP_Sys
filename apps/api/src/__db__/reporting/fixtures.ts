@@ -112,6 +112,13 @@ export const ALL_KNOWN_PERMISSIONS: ReadonlySet<string> = new Set([
   "reports.financial.close.read",
   "reports.accounting.cost-centers.read",
   "accounting.journals.read",
+  // PHASE-064 (W-263 — T-15, dated 2026-12-18): the activity report's key
+  // (the §12 module-register convention — the contract rides the
+  // 0234-seeded ai.audit.view owner key the audit + cost-ledger review
+  // plane rides; NO new key — D-11's own letter, the sales.rebates
+  // one-key precedent; the W-134 mirror class: this reader's copy extends
+  // in the SAME increment as the contract).
+  "ai.audit.view",
   "reports.ar.aging.read",
   "reports.ap.aging.read",
   "sales.statements.read",

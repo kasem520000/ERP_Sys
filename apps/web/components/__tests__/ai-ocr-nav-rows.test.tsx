@@ -45,17 +45,31 @@ describe("PHASE-064 W-254 — the OCR review board navigation row (the AI family
     expect(row!.order).toBeGreaterThan(NAV_ITEMS.find((item) => item.id === "ai.copilot")!.order);
   });
 
-  it("the EIGHTEENTH group carries BOTH family rows (the copilot + the OCR board)", () => {
+  it("the EIGHTEENTH group carries ALL FIVE family rows (the copilot + the OCR board + the suggestions review + the settings + the audit)", () => {
     const group = NAV_GROUPS.find((entry) => entry.id === "ai");
     expect(group).toBeDefined();
     expect(group!.label.ar).toBe("الذكاء الاصطناعي");
     expect(group!.label.en).toBe("AI");
     const familyRows = NAV_ITEMS.filter((item) => item.parentGroup === "ai");
-    expect(familyRows.map((row) => row.id)).toEqual(["ai.copilot", "ai.ocr"]);
+    // PHASE-064 (W-263 — T-15, dated 2026-12-18): the family's remaining
+    // THREE rows joined (the shared suggestions review board + the
+    // owner's settings control plane + the audit trio) — the honest
+    // family-membership re-anchor (the same-increment pin-site law).
+    expect(familyRows.map((row) => row.id)).toEqual([
+      "ai.copilot",
+      "ai.ocr",
+      "ai.suggestions",
+      "ai.settings",
+      "ai.audit",
+    ]);
   });
 
-  it("the counts: NAV_ITEMS 199 → 200 (the plan's NAV budget's second of the +5) · NAV_GROUPS 18 unchanged", () => {
-    expect(NAV_ITEMS).toHaveLength(200);
+  it("the counts: NAV_ITEMS 200 → 203 (the plan's NAV budget's last three of the +5) · NAV_GROUPS 18 unchanged", () => {
+    // PHASE-064 (W-263 — T-15, dated 2026-12-18): re-anchored 200 → 203
+    // (+3 ai — ai.suggestions + ai.settings + ai.audit, the AI family's
+    // remaining three rows; the pin-site sweep law honored in the SAME
+    // increment).
+    expect(NAV_ITEMS).toHaveLength(203);
     expect(NAV_GROUPS).toHaveLength(18);
   });
 });

@@ -1,6 +1,6 @@
 # Offline Capabilities Matrix
 
-> **Status:** STABLE · **Owner:** Offline & API Architecture · **Updated:** 2026-11-05
+> **Status:** STABLE · **Owner:** Offline & API Architecture · **Updated:** 2026-12-18 (PHASE-064 W-263 — row #45 the AI family added: all five surfaces ONLINE-ONLY, the CR-36 g sync-surface assessment N/A-recorded [no offline plane — the model calls, the OCR pipeline, and the suggestion review states are server-side by construction])
 
 The authoritative operation × device-class matrix required by directive §12 and
 [ADR-0012](../architecture/ADR/ADR-0012-offline-sync.md). UI gating, sync scope, and test
@@ -103,6 +103,7 @@ fail closed).
 | 42 | Installment collection (receipt against an installment line) | — | **OFFLINE-DRAFT** | **OFFLINE-COMPLETE** (row #9 path) | — | SD | as rows #6/#9 — a collection is an ordinary sales receipt allocated to the line | PHASE-027 |
 | 43 | Payroll (employees, structures, runs, loans, EOS) | — | **ONLINE-ONLY** | — | — | n/a | n/a — sensitivity-critical back office | PHASE-029 |
 | 44 | Consolidation (groups, eliminations, runs, consolidated statements) | — | **ONLINE-ONLY** | — | — | n/a | n/a — cross-tenant reads via the audited service only | PHASE-034 |
+| 45 | AI surfaces (copilot, supplier-invoice OCR queue/review, suggestions review, AI settings, AI audit) | — | **ONLINE-ONLY** | — | — | n/a | n/a — every model call is a live provider round-trip audited server-side (ai_interactions + ai_cost_ledgers, INV-045 clauses 3+4); the staged suggestion rows (ai_suggestions) are server-side review states with no offline plane; the quick-form voice capture needs the transcribe API | PHASE-064 |
 
 † LOCAL-VALID = LOCALLY-VALIDATED-PENDING-SERVER: local pre-validation against pulled
 snapshots (prices, van stock, tax rates) for immediate feedback; the server decision at
@@ -191,6 +192,18 @@ sync is final and may still reject.
   low-frequency surfaces; #42 reuses the existing receipts offline path (rows #6/#9)
   because a collection is a sales receipt
   ([../EXPANSION_REGISTER.md](../EXPANSION_REGISTER.md) §O).
+- **#45 (PHASE-064 — the CR-36 g sync-surface assessment, N/A-recorded)**: the AI
+  family is ONLINE-ONLY by construction — the model-adapter calls (copilot · OCR
+  extraction · narration · voice transcription) are live provider round-trips with
+  per-call permission re-checks, audit rows, and cost accounting that cannot exist
+  on a device (INV-045 clauses 3+4); the deterministic suggesters write nothing
+  financial at all and their review states (`ai_suggestions`) are server-side
+  registers (no offline plane — the mobile clients stay untouched, the mobile i18n
+  371 standing); the owner's settings + audit planes are online control/reading
+  surfaces. Decision record: [CR-34](../planning/COMPLETENESS_REGISTER.md) +
+  [PHASE-064](../implementation/phases/PHASE-064.md) (D-14/D-17); the phase's
+  completion report §7 carries the standing record. NO fixture row — nothing offline
+  is implemented or deferred for this family (the checker's agreement stands).
 
 ## 4. Device-class scope summary (derivable check)
 

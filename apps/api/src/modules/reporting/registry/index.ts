@@ -313,6 +313,18 @@ import { localizationSeasonComparisonContract } from "./localization/season-comp
 // localization.country-packs.manage (the §12 reuse rule, NO new key).
 import { localizationYemenSalesTaxContract } from "./localization/yemen-sales-tax.contract";
 import { localizationYemenZakatAlMalContract } from "./localization/yemen-zakat-al-mal.contract";
+// PHASE-064 (W-263 — T-15, dated 2026-12-18): the ONE 064 activity report
+// (REPORT_CATALOG's PHASE-064 row; the registry 159 → 160 — ALL PIN SITES
+// TOGETHER at the wave, the W-241 Yemen pattern): the tenant-admin review
+// of the AI family's own three registers over a period (the append-only
+// audit ledger + the staged-suggestions register + the append-only cost
+// ledger folded per feature and period with the grand total, every fold
+// inside the SQL) — the ai data-source module's registration (the §13
+// window 62 → 63 declared in the same increment per the master plan
+// §0b's own letter), riding the 0234-seeded owner key ai.audit.view
+// (D-11's own letter: NO new permission key — the one-key precedent;
+// the drift stays 477 = 477).
+import { aiActivityReportContract } from "./ai/activity-report.contract";
 
 export const REPORT_CONTRACTS: readonly ReportContract[] = Object.freeze([
   // §1 financial statements
@@ -673,6 +685,18 @@ export const REPORT_CONTRACTS: readonly ReportContract[] = Object.freeze([
   treasuryCashPositionContract,
   treasuryGuaranteesRegisterContract,
   treasuryNettingStatementContract,
+  // PHASE-064 (W-263 — T-15, dated 2026-12-18): the activity report
+  // (REPORT_CATALOG's PHASE-064 row; the registry 159 → 160 — ALL PIN
+  // SITES TOGETHER at the wave, the W-241 Yemen pattern; the §13 window
+  // 62 → 63 declared in the same increment — the ai data-source module
+  // registers per the master plan §0b's own letter): the tenant-admin
+  // review of the AI family's own three registers over a period — the
+  // bounded audit ledger (with the FULL in-window count) + the bounded
+  // staged-suggestions register + the per-(feature, period) cost folds
+  // with the grand total, the disposition closed-set law over the read
+  // rows, permission the 0234-seeded owner key ai.audit.view (D-11 — NO
+  // new key, the sales.rebates one-key precedent; drift 477 = 477).
+  aiActivityReportContract,
 ]);
 
 export { validateRegistry, registrySnapshot, searchRegistrySnapshot } from "./runtime";

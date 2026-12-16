@@ -85,7 +85,12 @@ describe("PHASE-060 W-188 the navigation registry (T-15 — the OA-04 ⌘K audit
     // 199 → 200 — the family's SECOND row ai.ocr (the supplier-invoice
     // OCR review queue; the pin-site sweep law honored in the SAME
     // increment as the nav row).
-    expect(NAV_ITEMS).toHaveLength(200);
+    // PHASE-064 (W-263 — T-15, dated 2026-12-18): the pin extended in
+    // the SAME increment — the AI family's remaining THREE rows
+    // (200 → 203: ai.suggestions + ai.settings + ai.audit — the shared
+    // suggestions review board + the owner's settings control plane +
+    // the audit trio; D-12's NAV budget's last three of the +5).
+    expect(NAV_ITEMS).toHaveLength(203);
     expect(NAV_GROUPS).toHaveLength(18);
     // No duplicate ids, no orphan rows (every item's parentGroup exists).
     const ids = new Set(NAV_ITEMS.map((item) => item.id));
@@ -209,7 +214,10 @@ describe("PHASE-061 W-203 the pos navigation group (T-13 — the OA-04 ⌘K audi
     // increment, the pin-site law).
     // PHASE-064 (W-254 — T-07, dated 2026-12-16): re-anchored 199 → 200
     // (the family's second row ai.ocr — the same-increment pin-site law).
-    expect(NAV_ITEMS).toHaveLength(200);
+    // PHASE-064 (W-263 — T-15, dated 2026-12-18): re-anchored 200 → 203
+    // (the family's remaining THREE rows — ai.suggestions + ai.settings
+    // + ai.audit — the same-increment pin-site law).
+    expect(NAV_ITEMS).toHaveLength(203);
     expect(NAV_GROUPS).toHaveLength(18);
     expect(NAV_GROUPS.map((group) => group.id)).toEqual([
       "home",
@@ -486,5 +494,124 @@ describe("PHASE-063 W-239 the islamic finance navigation row (T-09 — the NAV b
       unpermissioned.groups.flatMap((group) => group.items.map((item) => item.id)),
     );
     expect(unpermissionedIds.has("localization.islamic-finance")).toBe(false);
+  });
+});
+
+/**
+ * PHASE-064 (W-263 — T-15, dated 2026-12-18) ·
+ * `navigation-registry.test` — THE AI FAMILY'S REMAINING THREE ROWS (the
+ * W-252/W-254 copilot + ocr rows' own pins live in the web battery's
+ * ai-copilot-nav-rows/ai-ocr-nav-rows; these are the trio this wave
+ * lands, pinned here at the registry source — the family-arm shape the
+ * 061 pos precedent set):
+ *
+ * - A1 THE DECLARED ROWS: the exact id/route/permission triples —
+ *   ai.suggestions (featureKey ai.suggest + ai.suggestions.review),
+ *   ai.settings (NO featureKey + ai.settings.manage — the owner's
+ *   control plane, the W-250 controller's own disclosed reading),
+ *   ai.audit (NO featureKey + ai.audit.view — the one-key law).
+ * - A2 THE GROUP MEMBERSHIP + ORDER: the EIGHTEENTH group carries all
+ *   FIVE family rows in the binding order 10–50.
+ * - A3 THE RESOLVED PAYLOAD: with the entitlement + the keys the trio
+ *   renders; without the ai.suggest entitlement the suggestions row
+ *   vanishes while its two unflagged sisters stand (the settings +
+ *   audit rows ride their OWN permission keys only — an unentitled
+ *   tenant configures but never uses, INV-045's three floors).
+ */
+describe("PHASE-064 W-263 the AI family's remaining three rows (T-15 — the registry arms)", () => {
+  it("A1: the declared rows carry their exact routes + gates (the suggestions flag rides its row only; the settings + audit rows ride their own keys)", () => {
+    const suggestions = NAV_ITEMS.find((item) => item.id === "ai.suggestions");
+    expect(suggestions, "the ai.suggestions registry row exists").toBeDefined();
+    expect(suggestions).toMatchObject({
+      id: "ai.suggestions",
+      parentGroup: "ai",
+      route: "/ai/suggestions",
+      featureKey: "ai.suggest",
+      permission: "ai.suggestions.review",
+      branchScoped: false,
+      archetype: "list-search",
+    });
+    expect(suggestions!.label.ar).toBe("مراجعة الاقتراحات");
+    expect(suggestions!.label.en).toBe("Suggestions review");
+
+    const settings = NAV_ITEMS.find((item) => item.id === "ai.settings");
+    expect(settings, "the ai.settings registry row exists").toBeDefined();
+    expect(settings).toMatchObject({
+      id: "ai.settings",
+      parentGroup: "ai",
+      route: "/ai/settings",
+      permission: "ai.settings.manage",
+      branchScoped: false,
+      archetype: "create-edit",
+    });
+    // The owner's control plane carries NO family flag (the W-250 law).
+    expect(settings!.featureKey).toBeUndefined();
+    expect(settings!.label.ar).toBe("إعدادات الذكاء الاصطناعي");
+    expect(settings!.label.en).toBe("AI settings");
+
+    const audit = NAV_ITEMS.find((item) => item.id === "ai.audit");
+    expect(audit, "the ai.audit registry row exists").toBeDefined();
+    expect(audit).toMatchObject({
+      id: "ai.audit",
+      parentGroup: "ai",
+      route: "/ai/audit",
+      permission: "ai.audit.view",
+      branchScoped: false,
+      archetype: "list-search",
+    });
+    expect(audit!.featureKey).toBeUndefined();
+    expect(audit!.label.ar).toBe("تدقيق الذكاء الاصطناعي");
+    expect(audit!.label.en).toBe("AI audit");
+  });
+
+  it("A2: the EIGHTEENTH group carries ALL FIVE family rows in the binding order (the copilot 10 → the audit 50)", () => {
+    const familyRows = NAV_ITEMS.filter((item) => item.parentGroup === "ai");
+    expect(familyRows.map((row) => row.id)).toEqual([
+      "ai.copilot",
+      "ai.ocr",
+      "ai.suggestions",
+      "ai.settings",
+      "ai.audit",
+    ]);
+    const orders = familyRows.map((row) => row.order);
+    expect(orders).toEqual([10, 20, 30, 40, 50]);
+  });
+
+  it("A3: the resolved payload — without the ai.suggest entitlement the suggestions row vanishes while its two unflagged sisters stand (the owner's control plane + the audit read stay)", () => {
+    const entitled = resolveNavigation(NAV_ITEMS, {
+      featureKeys: new Set(["ai.suggest", "ai.copilot"]),
+      permissions: new Set([
+        "ai.copilot.use",
+        "ai.suggestions.review",
+        "ai.settings.manage",
+        "ai.audit.view",
+      ]),
+    });
+    const aiGroup = entitled.groups.find((group) => group.id === "ai");
+    expect(aiGroup).toBeDefined();
+    expect(aiGroup!.items.map((item) => item.id)).toEqual([
+      "ai.copilot",
+      "ai.suggestions",
+      "ai.settings",
+      "ai.audit",
+    ]);
+    // The unentitled session: the suggestions row vanishes (the closed
+    // catalog's tenant off-switch) while the settings + audit rows
+    // stand (their own permission keys only — INV-045's three floors).
+    const unentitled = resolveNavigation(NAV_ITEMS, {
+      featureKeys: new Set(["ai.copilot"]),
+      permissions: new Set([
+        "ai.copilot.use",
+        "ai.suggestions.review",
+        "ai.settings.manage",
+        "ai.audit.view",
+      ]),
+    });
+    const unentitledGroup = unentitled.groups.find((group) => group.id === "ai");
+    expect(unentitledGroup!.items.map((item) => item.id)).toEqual([
+      "ai.copilot",
+      "ai.settings",
+      "ai.audit",
+    ]);
   });
 });

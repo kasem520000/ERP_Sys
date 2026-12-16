@@ -2061,6 +2061,27 @@ route row + its dated note.
 > entitlements key-shape floor's fourth-instance class prevented at the FIRST authoring
 > (the 0232 correction lesson carried by construction).
 
+> **[Dated 2026-12-18 (PHASE-064 W-263 — T-15, the activity-report + docs-canon wave;
+> the ROUTE_LEDGER CLOSE — the tsx recount reconciled): the family's +23 route rows all
+> landed at their own waves; ROUTE_PERMISSIONS 1,769 → 1,792 (the AI ledger:
+> W-250 the settings pair + the audit trio +5 · W-252 the copilot ask +1 ·
+> W-253/W-254 the OCR family +6 · W-256 the suggestions trio +3 · W-257 the
+> bank-match pair +2 · W-258 the reorder generate +1 · W-259 the cash-flow
+> prediction +1 · W-260 the anomaly run +1 · W-261 the narration pair +2 ·
+> W-262 the voice transcribe +1 — every row with its own dated block in
+> `route-permissions.ts`); PUBLIC_ROUTES 33 → 34 (the ONE widening this phase —
+> the D-09 signature-verified intake webhook `POST /api/v1/ai/intake/email`, the
+> billing-webhook precedent, NO permission row — the public plane's own floor);
+> SESSION_ROUTES 73 UNCHANGED. The activity report's Perm cell rides
+> `ai.audit.view` — the 0234-seeded owner key the audit + cost-ledger review plane
+> rides, NO new key (the one-key sales.rebates precedent; the drift 477 = 477
+> standing at the recount).]** The recount re-derived from the registry files at the
+> W-263 gates window: the AI family's rows counted per wave exactly as the dated
+> blocks in `route-permissions.ts` document them, reconciled against the total
+> (1,769 + 23 = 1,792 exact). The web's three admin surfaces (the suggestions
+> board · the settings board · the audit board) ride the EXISTING family routes —
+> no new rows at W-263 (the one-owner-per-surface law).
+
 
 ## 4. Segregation of duties & approval limits
 

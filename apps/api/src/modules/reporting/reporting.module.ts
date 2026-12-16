@@ -308,6 +308,13 @@ const KNOWN_PERMISSION_KEYS: ReadonlySet<string> = new Set([
   // class honored: this copy extends in the SAME increment as the
   // contracts).
   "localization.country-packs.manage",
+  // PHASE-064 (W-263 — T-15, dated 2026-12-18): the activity report's key
+  // (the §12 module-register convention — the contract rides the
+  // 0234-seeded ai.audit.view owner key the audit + cost-ledger review
+  // plane rides; NO new key — D-11's own letter, the sales.rebates
+  // one-key precedent; the W-189 boot-set-lag class honored: this copy
+  // extends in the SAME increment as the contract).
+  "ai.audit.view",
 ]);
 
 @Module({
