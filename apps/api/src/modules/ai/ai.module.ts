@@ -52,6 +52,11 @@ import { ClassificationService } from "./application/classification-service";
 // (the deterministic scorer + the ephemeral read + the accept through
 // the EXISTING manualMatch).
 import { BankMatchService } from "./application/bank-match-service";
+// PHASE-064 (W-258 — T-10): the smart reorder recommendations service
+// (the 063 season profiles layered on the 043 engine — the deterministic
+// staging of reviewable rows pointing at the engine's own suggestions;
+// D-06: no model call, no interaction row, no cost row).
+import { ReorderRecommendationService } from "./application/reorder-recommendation-service";
 // PHASE-064 (W-255 — the plan-own R-15 wave): the intake service + the
 // inbound email port's default provider (the 041 channel substrate's
 // INBOUND arm — the webhook payload parser).
@@ -74,6 +79,7 @@ import { MODEL_ADAPTER_REGISTRY, resolveAdapterFamily } from "./application/mode
     OcrService,
     ClassificationService,
     BankMatchService,
+    ReorderRecommendationService,
     IntakeService,
     // PHASE-064 (W-255): the inbound email port — the 041 provider-port
     // family's inbound arm. The default provider (the webhook payload

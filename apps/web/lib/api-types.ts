@@ -1526,6 +1526,42 @@ export interface AiBankMatchSuggestions {
   suggestions: readonly AiBankMatchSuggestionRow[];
 }
 
+/**
+ * PHASE-064 (W-258 — T-10): one pending smart-reorder recommendation
+ * row (the shared suggestions queue read
+ * GET /ai/suggestions?type=reorder_recommendation&status=pending) —
+ * the 063 season profiles layered on the 043 engine: the payload is
+ * SELF-CONTAINED (the item/warehouse/season enrichments render
+ * verbatim); the review rides the family's SHARED resolve.
+ */
+export interface AiReorderRecommendationRow {
+  id: string;
+  status: string;
+  /** The seasonality signal strength (0..1 — the profile's multiplier above identity). */
+  confidence: string | null;
+  payload: {
+    run: { id: string; asOfDate: string; runMode: string; bucketSize: string };
+    item: { id: string; sku: string; name: string; nameAr: string | null };
+    warehouse: { id: string; code: string; name: string };
+    season: {
+      packId: string;
+      packName: string;
+      packNameAr: string | null;
+      windowStart: string;
+      windowEnd: string;
+      upliftPct: string;
+      demandFactor: string | null;
+    };
+    mrpSuggestion: {
+      id: string;
+      suggestionType: string;
+      qty: string;
+      dueDate: string;
+      releaseDate: string;
+    };
+  };
+}
+
 /** POST /treasury/bank-statements/import → data. */
 export interface StatementImportResult {
   statement: StatementRow;

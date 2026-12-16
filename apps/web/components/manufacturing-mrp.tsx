@@ -37,6 +37,7 @@ import {
 
 import { getDictionary, type Locale } from "../i18n/dictionaries";
 import type {
+  AiReorderRecommendationRow,
   ItemRow,
   MrpRunRow,
   MrpSuggestionRow,
@@ -69,12 +70,22 @@ export function ManufacturingMrp({
   initialSuggestions,
   warehouses,
   items,
+  recommendationsEnabled = false,
+  initialRecommendations = [],
 }: {
   locale: Locale;
   initialRuns: readonly MrpRunRow[];
   initialSuggestions: readonly MrpSuggestionRow[];
   warehouses: readonly WarehouseRow[];
   items: readonly ItemRow[];
+  /** PHASE-064 (W-258 — T-10): the smart reorder recommendations
+   * adjacency's own floor (the page computes it: the ai.suggest family
+   * flag + the session's ai.suggestions.review key; default OFF keeps
+   * the board exactly as before for unflagged tenants). */
+  recommendationsEnabled?: boolean;
+  /** The pending recommendations pre-load (the panel refreshes its own
+   * queue client-side; a failed read degrades to the empty panel). */
+  initialRecommendations?: readonly AiReorderRecommendationRow[];
 }): JSX.Element {
   const d = getDictionary(locale);
   const { toast } = useToast();
@@ -105,6 +116,15 @@ export function ManufacturingMrp({
   const [dismissRow, setDismissRow] = useState<MrpSuggestionRow | null>(null);
   const [dismissReason, setDismissReason] = useState("");
   const [dismissError, setDismissError] = useState<string | null>(null);
+
+  // PHASE-064 (W-258 — T-10): the smart reorder recommendations — the
+  // seasonality-aware adjacency (the pending queue + the generate +
+  // the review through the family's SHARED resolve; the payload is
+  // self-contained — no item join needed).
+  const [recommendations, setRecommendations] =
+    useState<readonly AiReorderRecommendationRow[]>(initialRecommendations);
+  const [recsBusy, setRecsBusy] = useState(false);
+  const [recsError, setRecsError] = useState<string | null>(null);
 
   const itemById = useMemo(() => {
     const map = new Map<string, ItemRow>();
@@ -304,6 +324,61 @@ export function ManufacturingMrp({
     setDismissReason("");
     toast({ tone: "success", title: d.mfgMrpDismissedToast });
     await loadSuggestions();
+  }
+
+  // -- PHASE-064 (W-258 — T-10): the smart reorder recommendations ---------------------------
+
+  /**
+   * THE GENERATE (on-demand, idempotent): the api stages the
+   * seasonality-aware rows over the LATEST COMPLETED run's SUGGESTED
+   * suggestions × the ACTIVE season profiles (deterministic — no model
+   * call; the response carries the fresh pending queue).
+   */
+  async function generateRecommendations(): Promise<void> {
+    setRecsBusy(true);
+    setRecsError(null);
+    const result = await bffFetch<{ runId: string | null; staged: number; recommendations: AiReorderRecommendationRow[] }>(
+      "ai/suggestions/reorder-recommendations/generate",
+      { method: "POST" },
+    );
+    setRecsBusy(false);
+    if (!result.ok) {
+      setRecsError(localizedManufacturingError(d, result.error, result.retryAfterSeconds));
+      return;
+    }
+    setRecommendations(result.data.recommendations);
+    toast({
+      tone: "success",
+      title: formatMessage(d.aiReorderGeneratedToast, { staged: result.data.staged }),
+    });
+  }
+
+  /**
+   * THE REVIEW: the family's SHARED resolve — the disposition lands in
+   * the recorded ledger (the recommendation NEVER reorders on its
+   * own; the act of reordering stays THIS board's own accept — the
+   * INV-030 conversion).
+   */
+  async function resolveRecommendation(
+    row: AiReorderRecommendationRow,
+    status: "accepted" | "rejected",
+  ): Promise<void> {
+    setRecsBusy(true);
+    setRecsError(null);
+    const result = await bffFetch<unknown>(`ai/suggestions/${row.id}/resolve`, {
+      method: "POST",
+      body: { status },
+    });
+    setRecsBusy(false);
+    if (!result.ok) {
+      setRecsError(localizedManufacturingError(d, result.error, result.retryAfterSeconds));
+      return;
+    }
+    setRecommendations((current) => current.filter((item) => item.id !== row.id));
+    toast({
+      tone: "success",
+      title: status === "accepted" ? d.aiReorderAcceptedToast : d.aiReorderRejectedToast,
+    });
   }
 
   // -- render --------------------------------------------------------------------------------
@@ -640,6 +715,112 @@ export function ManufacturingMrp({
           />
         </div>
       </Card>
+
+      {/* -- PHASE-064 (W-258 — T-10): the smart reorder recommendations — the board's
+          seasonality-aware ADJACENCY (one-owner-per-surface: NO new nav item; the
+          floor is the page's own flag + permission computation). -------------------- */}
+      {recommendationsEnabled && (
+        <Card title={d.aiReorderTitle} description={d.aiReorderHint}>
+          <div className="flex flex-col gap-3" data-testid="reorder-recommendations">
+            <p className="text-xs text-muted-foreground">{d.aiReorderDeterministicNote}</p>
+            {recsError !== null && <ErrorNotice>{recsError}</ErrorNotice>}
+            <DataTable
+              loading={recsBusy}
+              columns={[
+                {
+                  id: "item",
+                  header: activeLocaleHeader(d.mfgBomItem),
+                  accessor: (row) => row.payload.item.sku,
+                  render: (row) => (
+                    <span>
+                      {row.payload.item.sku} ·{" "}
+                      {localizedName(row.payload.item.name, row.payload.item.nameAr, locale)}
+                    </span>
+                  ),
+                },
+                {
+                  id: "warehouse",
+                  header: activeLocaleHeader(d.stockFilterWarehouse),
+                  accessor: (row) => row.payload.warehouse.code,
+                  render: (row) => row.payload.warehouse.code,
+                },
+                {
+                  id: "season",
+                  header: activeLocaleHeader(d.aiReorderSeasonLabel),
+                  accessor: (row) => row.payload.season.packName,
+                  render: (row) => (
+                    <span className="flex flex-wrap items-center gap-1">
+                      <Badge tone="primary">
+                        {localizedName(
+                          row.payload.season.packName,
+                          row.payload.season.packNameAr,
+                          locale,
+                        )}
+                      </Badge>
+                      <span className="font-mono text-xs" dir="ltr">
+                        +{row.payload.season.upliftPct}%
+                      </span>
+                    </span>
+                  ),
+                },
+                {
+                  id: "qty",
+                  header: activeLocaleHeader(d.mfgMrpQty),
+                  accessor: (row) => row.payload.mrpSuggestion.qty,
+                  numeric: true,
+                  render: (row) => monoCell(row.payload.mrpSuggestion.qty),
+                },
+                {
+                  id: "dueDate",
+                  header: activeLocaleHeader(d.mfgMrpDue),
+                  accessor: (row) => row.payload.mrpSuggestion.dueDate,
+                  render: (row) => monoCell(row.payload.mrpSuggestion.dueDate),
+                },
+                {
+                  id: "confidence",
+                  header: activeLocaleHeader(d.aiReorderConfidenceLabel),
+                  accessor: (row) => row.confidence ?? "",
+                  numeric: true,
+                  render: (row) => (
+                    <span
+                      data-testid={`reorder-confidence-${row.id}`}
+                      className="font-mono tabular-nums"
+                      dir="ltr"
+                    >
+                      {row.confidence === null ? "—" : row.confidence}
+                    </span>
+                  ),
+                },
+              ]}
+              rows={[...recommendations]}
+              rowKey={(row) => row.id}
+              rowActions={[
+                {
+                  id: "accept",
+                  label: d.aiReorderAcceptAction,
+                  onSelect: (row) => void resolveRecommendation(row, "accepted"),
+                },
+                {
+                  id: "reject",
+                  label: d.aiReorderRejectAction,
+                  danger: true,
+                  onSelect: (row) => void resolveRecommendation(row, "rejected"),
+                },
+              ]}
+              empty={{ title: d.aiReorderEmpty }}
+            />
+            <div className="flex flex-wrap gap-2">
+              <Button
+                variant="secondary"
+                loading={recsBusy}
+                onClick={() => void generateRecommendations()}
+              >
+                {d.aiReorderGenerateAction}
+              </Button>
+            </div>
+          </div>
+        </Card>
+      )}
 
       {/* -- dismiss dialog (the reason is REQUIRED — BR-079) ------------------------- */}
       <Dialog

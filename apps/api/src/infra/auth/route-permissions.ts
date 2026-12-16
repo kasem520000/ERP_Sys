@@ -10128,6 +10128,32 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/ai/suggestions/bank-match/accept",
     permission: "ai.suggestions.review",
   },
+  // PHASE-064 (W-258 — T-10, dated 2026-12-18): THE SMART REORDER
+  // RECOMMENDATIONS ROUTE — the MRP suggestions board's adjacency (the
+  // phase doc §2 item 3 + DF-30 + acceptance #6): POST
+  // /api/v1/ai/suggestions/reorder-recommendations/generate (the
+  // on-demand, IDEMPOTENT staging — the 063 season profiles layered on
+  // the 043 engine: the latest COMPLETED run's SUGGESTED suggestions ×
+  // the ACTIVE profiles at the RUN'S OWN as-of date → ONE pending
+  // ai_suggestions row of type reorder_recommendation per profiled,
+  // not-yet-staged suggestion [the dedupe: one row per MRP suggestion,
+  // EVER — read across ALL statuses]; the confidence the deterministic
+  // seasonality strength [the profile's multiplier above identity,
+  // capped 1.0]; the row PROPOSES ONLY — the act of reordering stays
+  // the MRP board's own accept [the existing INV-030 conversion];
+  // BR-019's no-PO law + INV-045 clause (1) hold). The panel's QUEUE
+  // read rides the W-256 SHARED GET /api/v1/ai/suggestions with the
+  // type filter; the REVIEW rides the W-256 SHARED
+  // POST /api/v1/ai/suggestions/:id/resolve. The flag floor: the
+  // family flag ai.suggest (RequireFeature, default OFF) + the
+  // 0234-seeded key ai.suggestions.review; NO opt-in/cap pre-call gate
+  // (D-06: no model call, no cost row — nothing to spend).
+  // ROUTE_PERMISSIONS 1,786 → 1,787 (+1).
+  {
+    method: "POST",
+    path: "/api/v1/ai/suggestions/reorder-recommendations/generate",
+    permission: "ai.suggestions.review",
+  },
 ];
 
 /**

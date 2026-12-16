@@ -56,6 +56,9 @@ import { envelope } from "../../../infra/http/envelope";
 import { ClassificationService } from "../application/classification-service";
 // PHASE-064 (W-257 — T-09): the bank-match fuzzy-suggestions service.
 import { BankMatchService } from "../application/bank-match-service";
+// PHASE-064 (W-258 — T-10): the smart reorder recommendations service
+// (the 063 season profiles layered on the 043 engine).
+import { ReorderRecommendationService } from "../application/reorder-recommendation-service";
 
 function requireTenantIdentity(request: Request): SessionContext & { activeTenantId: string } {
   const identity = identityOf(request);
@@ -109,6 +112,7 @@ export class SuggestionsController {
   constructor(
     private readonly classification: ClassificationService,
     private readonly bankMatch: BankMatchService,
+    private readonly reorderRecommendations: ReorderRecommendationService,
   ) {}
 
   @Post("suggestions/classification")
@@ -189,5 +193,22 @@ export class SuggestionsController {
         movementId: input.movementId,
       }),
     );
+  }
+
+  // ---------------------------------------------------------------------
+  // PHASE-064 (W-258 — T-10, dated 2026-12-18): the smart reorder
+  // recommendations (the MRP suggestions board's adjacency — the 063
+  // season profiles layered on the 043 engine, surfaced as reviewable
+  // rows; the review rides the SHARED resolve above, the queue read
+  // rides the SHARED GET above with the type filter).
+  // ---------------------------------------------------------------------
+
+  @Post("suggestions/reorder-recommendations/generate")
+  @HttpCode(HttpStatus.OK)
+  @RequireFeature("ai.suggest")
+  @RequirePermissions("ai.suggestions.review")
+  async generateReorderRecommendations(@Req() request: Request) {
+    requireTenantIdentity(request);
+    return envelope(await this.reorderRecommendations.generate());
   }
 }

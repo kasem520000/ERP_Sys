@@ -11946,6 +11946,24 @@ export interface Dictionary {
   aiBankMatchRefreshAction: string;
   aiBankMatchLoading: string;
   aiBankMatchEmpty: string;
+  /** PHASE-064 (W-258 — T-10): the smart reorder recommendations
+   * panel's labels — the MRP board's seasonality-aware adjacency (the
+   * 063 season profiles layered on the 043 engine, surfaced as
+   * reviewable rows; the panel reuses the board's own column
+   * vocabulary [item/qty/due] — only the affordance's own keys land
+   * here). */
+  aiReorderTitle: string;
+  aiReorderHint: string;
+  aiReorderDeterministicNote: string;
+  aiReorderSeasonLabel: string;
+  aiReorderConfidenceLabel: string;
+  aiReorderAcceptAction: string;
+  aiReorderRejectAction: string;
+  aiReorderGenerateAction: string;
+  aiReorderEmpty: string;
+  aiReorderGeneratedToast: string;
+  aiReorderAcceptedToast: string;
+  aiReorderRejectedToast: string;
 }
 
 const ar: Dictionary = {
@@ -23749,6 +23767,20 @@ const ar: Dictionary = {
   aiBankMatchRefreshAction: "إعادة الاحتساب",
   aiBankMatchLoading: "جارٍ احتساب الاقتراحات…",
   aiBankMatchEmpty: "لا اقتراحات لهذا السطر — استخدم المطابقة اليدوية.",
+  // PHASE-064 (W-258 — T-10): the smart reorder recommendations
+  // panel's labels (the MRP board's adjacency).
+  aiReorderTitle: "توصيات إعادة الطلب الموسمية",
+  aiReorderHint: "ملامح الطلب الموسمي فوق محرك التخطيط — توصيات قابلة للمراجعة لاقتراحات التزويد خلال الموسم النشط.",
+  aiReorderDeterministicNote: "التوصية قراءة حتمية لمخرجات محرك التخطيط نفسه بعد رفع الموسم للطلب — لا نموذج ذكاء اصطناعي، ولا يُنشأ أي أمر شراء تلقائياً (BR-019).",
+  aiReorderSeasonLabel: "الموسم",
+  aiReorderConfidenceLabel: "قوة الإشارة الموسمية",
+  aiReorderAcceptAction: "قبول التوصية",
+  aiReorderRejectAction: "رفض التوصية",
+  aiReorderGenerateAction: "احتساب التوصيات",
+  aiReorderEmpty: "لا توصيات معلّقة — شغّل التخطيط ثم احتسب التوصيات.",
+  aiReorderGeneratedToast: "تم التدوين: {staged} توصية جديدة.",
+  aiReorderAcceptedToast: "قُبلت التوصية — سُجّلت في سجل الاقتراحات.",
+  aiReorderRejectedToast: "رُفضت التوصية — سُجّلت في سجل الاقتراحات.",
 };
 
 const en: Dictionary = {
@@ -35571,6 +35603,20 @@ const en: Dictionary = {
   aiBankMatchRefreshAction: "Recompute",
   aiBankMatchLoading: "Computing the suggestions…",
   aiBankMatchEmpty: "No suggestions for this line — use the manual match.",
+  // PHASE-064 (W-258 — T-10): the smart reorder recommendations
+  // panel's labels (the MRP board's adjacency).
+  aiReorderTitle: "Seasonal reorder recommendations",
+  aiReorderHint: "The season demand profiles layered on the planning engine — reviewable recommendations for the replenishment suggestions inside the active season.",
+  aiReorderDeterministicNote: "The recommendation is a deterministic read of the planning engine's own output after the seasonal demand lift — no AI model, and no purchase order is ever created automatically (BR-019).",
+  aiReorderSeasonLabel: "Season",
+  aiReorderConfidenceLabel: "Seasonality strength",
+  aiReorderAcceptAction: "Accept",
+  aiReorderRejectAction: "Reject",
+  aiReorderGenerateAction: "Compute recommendations",
+  aiReorderEmpty: "No pending recommendations — run the planner, then compute.",
+  aiReorderGeneratedToast: "Recorded: {staged} new recommendation(s).",
+  aiReorderAcceptedToast: "The recommendation was accepted — recorded in the suggestions ledger.",
+  aiReorderRejectedToast: "The recommendation was rejected — recorded in the suggestions ledger.",
 };
 
 export const dictionaries: Record<Locale, Dictionary> = { ar, en };

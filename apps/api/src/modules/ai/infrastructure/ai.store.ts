@@ -426,3 +426,71 @@ export async function listSupplierCandidates(limit: number): Promise<
   };
   return rows.rows;
 }
+
+// ---------------------------------------------------------------------------
+// PHASE-064 (W-258 — T-10, dated 2026-12-18): THE SMART REORDER
+// RECOMMENDATIONS' READS (D-06 — the 043 engine's own output + the
+// tenant's item/warehouse display context; READ-ONLY probes riding the
+// ambient tenant UoW, the cross-module read precedent the OCR
+// partner-probe and the classification posting-history established).
+// ---------------------------------------------------------------------------
+
+/** The item display context (the recommendation payload's own
+ * enrichment — the panel renders the payload verbatim, no second
+ * join). */
+export async function listReorderItems(
+  itemIds: readonly string[],
+): Promise<readonly { id: string; sku: string; name: string; nameAr: string | null }[]> {
+  if (itemIds.length === 0) {
+    return [];
+  }
+  const tenantId = requireTenantContext().tenantId;
+  const rows = (await tenantTx().execute(sql`
+    SELECT id, sku, name, name_ar AS "nameAr" FROM items
+     WHERE tenant_id = ${tenantId}
+       AND id IN (${sql.join(
+         itemIds.map((id) => sql`${id}`),
+         sql`, `,
+       )})
+  `)) as unknown as { rows: { id: string; sku: string; name: string; nameAr: string | null }[] };
+  return rows.rows;
+}
+
+/** The warehouse display context (the same shape the engine's own
+ * suggestions board renders). */
+export async function listReorderWarehouses(
+  warehouseIds: readonly string[],
+): Promise<readonly { id: string; code: string; name: string }[]> {
+  if (warehouseIds.length === 0) {
+    return [];
+  }
+  const tenantId = requireTenantContext().tenantId;
+  const rows = (await tenantTx().execute(sql`
+    SELECT id, code, name FROM warehouses
+     WHERE tenant_id = ${tenantId}
+       AND id IN (${sql.join(
+         warehouseIds.map((id) => sql`${id}`),
+         sql`, `,
+       )})
+  `)) as unknown as { rows: { id: string; code: string; name: string }[] };
+  return rows.rows;
+}
+
+/**
+ * THE DEDUPE SET: the MRP suggestion ids that already carry a
+ * reorder_recommendation row — read across ALL statuses (ONE
+ * ai_suggestions row per MRP suggestion, EVER — a re-generate is a
+ * no-op, never a duplicate; a NEW run's new ids stage naturally). The
+ * payload's own mrpSuggestion.id projection is the anchor.
+ */
+export async function listStagedReorderMrpIds(): Promise<readonly string[]> {
+  const tenantId = requireTenantContext().tenantId;
+  const rows = (await tenantTx().execute(sql`
+    SELECT DISTINCT payload->'mrpSuggestion'->>'id' AS "mrpSuggestionId"
+      FROM ai_suggestions
+     WHERE tenant_id = ${tenantId} AND type = 'reorder_recommendation'
+  `)) as unknown as { rows: { mrpSuggestionId: string | null }[] };
+  return rows.rows
+    .map((row) => row.mrpSuggestionId)
+    .filter((id): id is string => id !== null);
+}

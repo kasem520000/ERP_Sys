@@ -438,6 +438,10 @@ describe("PHASE-063 W-240 — (7) the registry rows", () => {
     // 1,786 — the bank-match fuzzy suggestions' TWO rows (the rec
     // screen's ephemeral read + the accept through the EXISTING
     // manualMatch).
-    expect(ROUTE_PERMISSIONS).toHaveLength(1_786);
+    // PHASE-064 (W-258, dated 2026-12-18): the pin re-anchored 1,786 →
+    // 1,787 — the smart reorder recommendations' generate row (the
+    // 063 season profiles layered on the 043 engine; the queue read +
+    // the review ride the W-256 SHARED endpoints).
+    expect(ROUTE_PERMISSIONS).toHaveLength(1_787);
   });
 });

@@ -1,0 +1,33 @@
+== W-258 (T-10 — the smart reorder recommendations, api + web) — gates ==
+Wed Dec 16 05:48:00 UTC 2026
+-- the route registry (the jofotara pin inside the unit window) --
+ROUTE_PERMISSIONS 1,786 → 1,787 (+1 — POST /api/v1/ai/suggestions/reorder-recommendations/generate; the panel's QUEUE read rides the W-256 SHARED GET /api/v1/ai/suggestions?type= + the REVIEW rides the W-256 SHARED POST /api/v1/ai/suggestions/:id/resolve)
+PUBLIC_ROUTES 34 (unchanged) · SESSION_ROUTES 73 (unchanged)
+-- api unit (ai + localization: 20 files) --
+ Test Files  20 passed (20)
+      Tests  204 passed (204)
+(ai 80/80 in 10 files — the new reorder-recommendation-service.spec 5/5 [the seasonality strength (the pure confidence): the multiplier above identity capped 1.0 · the identity + malformed → the honest 0 · the honest empties (no run / no SUGGESTED suggestions / no profiles) · the staging (the self-contained payload + the deterministic confidence + the unprofiled item never stages + the profiles read at the RUN'S OWN as-of) · the dedupe (one row per MRP suggestion EVER) · the seasons flag gate (an unflagged tenant → the honest empty — a seasonality-aware claim on an un-lifted run would be false)] · localization 124/124 in 10 files — the jofotara ROUTE_PERMISSIONS pin re-anchored 1,786 → 1,787 with the dated note)
+-- the wave's DB window --
+ ✓ src/__db__/ai/reorder-recommendations.db.spec.ts (4 tests)
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+(the fixture tenant 64090000 — the REAL MrpEngineService run over the seeded MPS demand inside the DERIVED Ramadan 1447 window: (i) the honest empty (no run, no recommendations) · (ii) the generate — the 40%-uplifted item's suggestion netted at the LIFTED 140.000000 stages as ONE pending row [the control item NEVER stages — no profile]; the self-contained payload verified end-to-end [the item sku + the warehouse code + the bilingual pack name + the derived window 2026-02-18…2026-03-19 + the uplift]; the confidence 0.4000; the target mrp_suggestion/<id>; the source mrp_engine · (iii) the dedupe idempotence — a re-generate stages NOTHING (1 skipped) + a SECOND engine run's fresh suggestion id stages naturally (the engine's own coverage netting SUPERSEDES the first run's suggestion, disclosed + asserted — the recommendation rows honestly ride that lifecycle) · (iv) the SHARED resolve records the disposition while the target MRP suggestion STAYS SUGGESTED (never bypassed — the act of reordering remains the MRP board's own INV-030 conversion) + BR-019's no-PO law (count 0) + THE D-06 PROOF [no ai_interactions row, no ai_cost_ledgers row])
+-- api typecheck (the heap-2560 window; no dev preview running in this sandbox — disclosed) --
+exit 0 (after the two catches below)
+-- api lint --
+exit 0
+-- contracts --
+ Tests 70 passed (70) (the W-257 window's standing — unchanged this wave; re-verified at the commit head)
+-- web --
+typecheck 0 · lint 0 · the FULL web battery 178 files / 1,081 tests GREEN
+-- fast CLIs --
+docs:validate 35/35 checks passed.
+[check-id-ledger] 0 errors — implemented G 79 · INV 45 · BR 108 (reservations 0 ids)
+[permissions-drift] OK — matrix 477 keys, seed 477 keys
+check:i18n-parity ar=11,262 en=11,262 (+12 per side — the W-258 reorder panel keys: the title + the hint + the deterministic note + the season label + the confidence label + the accept/reject/generate actions + the empty + the three toasts)
+-- the catches (disclosed) --
+1. THE NON-HEX FIXTURE IDS (the first two DB runs): the 6409 fixture block initially carried 'w1'/'u1'/'i1'/'i2' suffixes — NOT valid hex digits (a uuid column refuses them); re-anchored to e1/e2/f1/f2 — the first run failed at the warehouses insert, the second at the items insert, the third run GREEN (each failure honestly surfaced by PostgreSQL's own uuid CHECK, never bypassed).
+2. THE `as const` RUN FIXTURE (the api typecheck's catch): the unit spec's RUN fixture carried `as const` — scopeItemIds then read `readonly [ITEM_A]`, incompatible with MrpRunRow's mutable string[]; re-typed as the store's own row interface (the as-const pattern dropped for the typed fixture).
+3. THE SHIFT-PATTERN SHAPE (the same window's second catch): the packRow fixture wrapped the shift pattern as { days: [] } — the PERSISTENCE wrapper's shape, not the domain's BARE array (the 0229 wrapper unwraps at the projection); re-anchored to the bare array.
+4. THE ENGINE'S SUPERSEDE LIFECYCLE (a design learning, disclosed — not a code defect): the first DB spec draft expected the first run's suggestion to stay SUGGESTED after a second run — the 043 coverage netting SUPERSEDES prior-run suggestions by design; the spec restructured to assert the lifecycle honestly (the supersede asserted; the resolve arm rides the LATEST run's live suggestion; the recommendations' rows ride whatever lifecycle the engine's own output carries).
+5. THE SEASONS FLAG GATE (a design addition mid-wave): the initial service had NO localization.seasons entitlement check — on an unflagged tenant the run's suggestions were NEVER lifted, so a "seasonality-aware" row would have been a FALSE claim; the honest-substrate gate added (the same fail-closed-inert law the engine's own W-236 hook follows) + the (v) unit negative.
