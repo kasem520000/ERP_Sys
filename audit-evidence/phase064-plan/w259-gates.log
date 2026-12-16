@@ -1,0 +1,33 @@
+== W-259 (T-11 — the cash-flow prediction, api + web) — gates ==
+Wed Dec 16 06:13:00 UTC 2026
+-- the route registry (the jofotara pin inside the unit window) --
+ROUTE_PERMISSIONS 1,787 → 1,788 (+1 — GET /api/v1/ai/cash-flow/prediction?asOf=&horizonEnd= [the ADVISORY ephemeral read]; the flag floor ai.suggest + the forecasts surface's own 0142-seeded treasury.forecasts.manage key — the one-owner-per-surface law])
+PUBLIC_ROUTES 34 (unchanged) · SESSION_ROUTES 73 (unchanged)
+-- api unit (ai + localization: 21 files) --
+ Test Files  21 passed (21)
+      Tests  210 passed (210)
+(ai 86/86 in 11 files — the new cash-flow-prediction.spec 6/6 [the nearest-rank percentile + the ISO week key + the scenario mapping (optimistic = AR P25 + AP P75 · median P50/P50 · conservative AR P75 + AP P25) + the projection (due + delay buckets · the undated fallback UNshifted · the outside-horizon exclusion counted · the recurring legs verbatim · the Decimal-exact weeks) + the thin history (< 5 samples → the due-date-only projection with the honest flags) + the service over the faked feeds (the samples + the open items + the recurring walk + the base currency + the advisory marker)] · localization 124/124 in 10 files — the jofotara ROUTE_PERMISSIONS pin re-anchored 1,787 → 1,788 with the dated note)
+-- the wave's DB window --
+ ✓ src/__db__/ai/cash-flow-prediction.db.spec.ts (4 tests)
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+(the fixture tenant 640a0000 — the REAL PostingService + the REAL ReceiptService/PaymentService (allocated + posted) over the REAL fiscal year: (i) the confidence block [the AR delays {p25 3 · p50 5 · p75 12} from five settled invoices · the AP delays {p25 2 · p50 2 · p75 4}] · (ii) THE THREE SCENARIOS DIVERGE on the open AR item's week [the optimistic +3 lands 2026-12-07 · the median +5 lands 2026-12-14 · the conservative +12 lands 2026-12-21 — the explicit confidence range] with the open AP in the 2026-12-14 week in every scenario · (iii) the undated fallback + the recurring (a FIXED cash template at its own machinery date) ride the as-of week in EVERY scenario, the recurring never delay-calibrated · (iv) THE EPHEMERAL LAW — no ai_suggestions row, no ai_interactions row, no ai_cost_ledgers row [the D-06 proof] — ADVISORY ONLY)
+-- api typecheck (the heap-2560 window; no dev preview running in this sandbox — disclosed) --
+exit 0 (after the controller name-clash catch)
+-- api lint --
+exit 0 (after the ADR-0009 catch)
+-- contracts --
+ Tests 70 passed (70)
+-- web --
+typecheck 0 · lint 0 (after the RTL catch) · the FULL web battery 178 files / 1,081 tests GREEN
+-- fast CLIs --
+docs:validate 35/35 checks passed.
+[check-id-ledger] 0 errors — implemented G 79 · INV 45 · BR 108 (reservations 0 ids)
+[permissions-drift] OK — matrix 477 keys, seed 477 keys
+check:i18n-parity ar=11,280 en=11,280 (+18 per side — the W-259 prediction panel keys: the title + the hint + the advisory note + the two window labels + the compute action + the three scenario labels + the four column labels + the confidence title + the delay label + the thin + the method + the empty)
+-- the catches (disclosed) --
+1. THE PERCENTILE RANK ARITHMETIC (the test battery's catch — MY OWN expectation first, then the lint's): the initial test expectations used hand-computed ranks that were WRONG (the rank-4 of [0,1,2,3,14] is 3, not 14 — a badly chosen sample set), fixed by re-choosing the samples ([0,1,2,14,14]); then the ADR-0009 lint floor caught Math.ceil/Math.round in the kernel — replaced with the Decimal helpers.
+2. THE decimal.js ROUND_CEILING QUIRK (the probe's catch, disclosed): decimal.js's ROUND_CEILING on 1.25 at 0dp returns 1 (the library's own ceiling behavior — verified by a direct probe), NOT the mathematical 2; the rank computation uses ROUND_UP (away-from-zero = the ceiling for the always-non-negative p × n: 1.25 → 2 · 2.5 → 3 · 3.75 → 4), disclosed at the kernel's own comment.
+3. THE CONTROLLER NAME CLASH (the W-256 catch class recurring): the route handler named cashFlowPrediction collided with the injected service property — renamed to predictCashFlow (the W-256 precedent).
+4. THE RTL PHYSICAL-DIRECTION LINT (the web window): ml-2 in the panel → ms-2 (the logical-utility law).
+5. THE DB FIXTURE'S FOUR-RUN LADDER (all disclosed, all fixed in the same increment): (a) the import paths (PartnerSubledgerService/PostingBudgetGuard/SettlementCore live elsewhere than my first draft — three runs); (b) the NESTED withTenant visibility trap (the outer ambient transaction's periods invisible to nested withTenant transactions — the helpers de-nested to ride the ambient tx); (c) the ck_sales_invoices_due_after_invoice CHECK (the settled invoices' due dates moved after the invoice date); (d) the su-plane FK blindness (the invoice FACES re-ridden on the AMBIENT transaction — the W-59 su-plane lesson inverted for the single-tx fixture); (e) the sales_invoices.due_date NOT NULL column (the UNDATED item re-shaped as a FACELESS manual AR posting — the arOpenItemsAsOf read's own NULL-due-date shape, disclosed at the fixture).

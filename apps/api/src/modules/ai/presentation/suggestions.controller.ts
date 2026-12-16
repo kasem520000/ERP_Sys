@@ -59,6 +59,9 @@ import { BankMatchService } from "../application/bank-match-service";
 // PHASE-064 (W-258 — T-10): the smart reorder recommendations service
 // (the 063 season profiles layered on the 043 engine).
 import { ReorderRecommendationService } from "../application/reorder-recommendation-service";
+// PHASE-064 (W-259 — T-11): the cash-flow prediction service (the
+// history-calibrated advisory projection).
+import { CashFlowPredictionService } from "../application/cash-flow-prediction-service";
 
 function requireTenantIdentity(request: Request): SessionContext & { activeTenantId: string } {
   const identity = identityOf(request);
@@ -107,12 +110,25 @@ const bankMatchAcceptSchema = z.object({
 
 const QUEUE_STATUSES = new Set(["pending", "accepted", "rejected", "dismissed"]);
 
+/** PHASE-064 (W-259 — T-11): the prediction query — the window's two
+ * ISO dates (the forecast assembly's own validation shape: the as-of
+ * date + the horizon end, the horizon-end-later law). */
+const predictionQuerySchema = z
+  .object({
+    asOf: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    horizonEnd: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  })
+  .refine((value) => value.horizonEnd >= value.asOf, {
+    message: "horizonEnd must not precede asOf (the horizon law)",
+  });
+
 @Controller("api/v1/ai")
 export class SuggestionsController {
   constructor(
     private readonly classification: ClassificationService,
     private readonly bankMatch: BankMatchService,
     private readonly reorderRecommendations: ReorderRecommendationService,
+    private readonly cashFlowPrediction: CashFlowPredictionService,
   ) {}
 
   @Post("suggestions/classification")
@@ -210,5 +226,31 @@ export class SuggestionsController {
   async generateReorderRecommendations(@Req() request: Request) {
     requireTenantIdentity(request);
     return envelope(await this.reorderRecommendations.generate());
+  }
+
+  // ---------------------------------------------------------------------
+  // PHASE-064 (W-259 — T-11, dated 2026-12-18): the cash-flow prediction
+  // (the treasury forecasts adjacency's advisory panel — the
+  // history-calibrated three-scenario projection; ADVISORY ONLY: never
+  // a posting, never a commitment, never a staged row — a computed
+  // ephemeral read).
+  // ---------------------------------------------------------------------
+
+  @Get("cash-flow/prediction")
+  @RequireFeature("ai.suggest")
+  @RequirePermissions("treasury.forecasts.manage")
+  async predictCashFlow(
+    @Req() request: Request,
+    @Query("asOf") asOf?: string,
+    @Query("horizonEnd") horizonEnd?: string,
+  ) {
+    requireTenantIdentity(request);
+    const input = predictionQuerySchema.parse({ asOf, horizonEnd });
+    return envelope(
+      await this.cashFlowPrediction.predict({
+        asOf: input.asOf,
+        horizonEnd: input.horizonEnd,
+      }),
+    );
   }
 }

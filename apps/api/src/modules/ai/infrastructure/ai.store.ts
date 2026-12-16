@@ -494,3 +494,93 @@ export async function listStagedReorderMrpIds(): Promise<readonly string[]> {
     .map((row) => row.mrpSuggestionId)
     .filter((id): id is string => id !== null);
 }
+
+// ---------------------------------------------------------------------------
+// PHASE-064 (W-259 — T-11, dated 2026-12-18): THE CASH-FLOW PREDICTION'S
+// SETTLEMENT-HISTORY READS (D-06 — the tenant's OWN payment behavior:
+// the fully-settled dated invoices' (settlement date − due date) delay
+// samples; READ-ONLY probes riding the ambient tenant UoW, the
+// arOpenItemsAsOf/apOpenItemsAsOf reads' own join shapes — never a
+// parallel computation path).
+// ---------------------------------------------------------------------------
+
+/** The AR settlement-delay samples: the tenant's fully-settled posted
+ * sales invoices with a due date — the delay = (the latest posted
+ * receipt/payment allocation's value date − the due date), whole
+ * days (negative = EARLY). The most recent `limit` settled invoices;
+ * a note-settled item without a dated cash allocation skips (a
+ * settlement date that does not exist is not a delay sample). */
+export async function listArSettlementDelays(
+  limit: number,
+): Promise<readonly number[]> {
+  const tenantId = requireTenantContext().tenantId;
+  const rows = (await tenantTx().execute(sql`
+    SELECT (sett.settled_on - i.due_date)::int AS "delayDays"
+      FROM partner_subledger_entries s
+      JOIN journal_lines l ON l.id = s.journal_line_id
+      JOIN sales_invoices i ON i.posted_journal_id = s.journal_entry_id
+       AND i.due_date IS NOT NULL
+      JOIN LATERAL (
+        SELECT MAX(COALESCE(r.value_date, p.value_date)) AS settled_on
+          FROM treasury_allocations a
+          LEFT JOIN receipts r ON r.id = a.receipt_id AND r.status = 'POSTED'
+          LEFT JOIN payments p ON p.id = a.payment_id AND p.status = 'POSTED'
+         WHERE a.open_item_id = s.id
+           AND (a.receipt_id IS NOT NULL OR a.payment_id IS NOT NULL)
+      ) sett ON sett.settled_on IS NOT NULL
+     WHERE s.tenant_id = ${tenantId}
+       AND s.direction = 'DEBIT'
+       AND l.account_id = (SELECT account_id FROM account_purposes
+                           WHERE purpose_key = 'AR_CONTROL' AND active_to IS NULL LIMIT 1)
+       AND s.amount <= (
+         SELECT COALESCE(SUM(a2.amount), 0) FROM treasury_allocations a2
+          WHERE a2.open_item_id = s.id
+            AND ((a2.receipt_id IS NOT NULL AND EXISTS (SELECT 1 FROM receipts r2
+                     WHERE r2.id = a2.receipt_id AND r2.status = 'POSTED'))
+              OR (a2.payment_id IS NOT NULL AND EXISTS (SELECT 1 FROM payments p2
+                     WHERE p2.id = a2.payment_id AND p2.status = 'POSTED'))
+              OR a2.note_id IS NOT NULL))
+     ORDER BY s.entry_date DESC, s.id DESC
+     LIMIT ${limit}
+  `)) as unknown as { rows: { delayDays: number }[] };
+  return rows.rows.map((row) => row.delayDays);
+}
+
+/** The AP settlement-delay samples: the same shape on the supplier
+ * side — the fully-settled posted supplier invoices with a due date
+ * (the delay the TENANT itself pays with, its own payment behavior). */
+export async function listApSettlementDelays(
+  limit: number,
+): Promise<readonly number[]> {
+  const tenantId = requireTenantContext().tenantId;
+  const rows = (await tenantTx().execute(sql`
+    SELECT (sett.settled_on - i.due_date)::int AS "delayDays"
+      FROM partner_subledger_entries s
+      JOIN journal_lines l ON l.id = s.journal_line_id
+      JOIN supplier_invoices i ON i.posted_journal_id = s.journal_entry_id
+       AND i.due_date IS NOT NULL
+      JOIN LATERAL (
+        SELECT MAX(COALESCE(r.value_date, p.value_date)) AS settled_on
+          FROM treasury_allocations a
+          LEFT JOIN receipts r ON r.id = a.receipt_id AND r.status = 'POSTED'
+          LEFT JOIN payments p ON p.id = a.payment_id AND p.status = 'POSTED'
+         WHERE a.open_item_id = s.id
+           AND (a.receipt_id IS NOT NULL OR a.payment_id IS NOT NULL)
+      ) sett ON sett.settled_on IS NOT NULL
+     WHERE s.tenant_id = ${tenantId}
+       AND s.direction = 'CREDIT'
+       AND l.account_id = (SELECT account_id FROM account_purposes
+                           WHERE purpose_key = 'AP_CONTROL' AND active_to IS NULL LIMIT 1)
+       AND s.amount <= (
+         SELECT COALESCE(SUM(a2.amount), 0) FROM treasury_allocations a2
+          WHERE a2.open_item_id = s.id
+            AND ((a2.receipt_id IS NOT NULL AND EXISTS (SELECT 1 FROM receipts r2
+                     WHERE r2.id = a2.receipt_id AND r2.status = 'POSTED'))
+              OR (a2.payment_id IS NOT NULL AND EXISTS (SELECT 1 FROM payments p2
+                     WHERE p2.id = a2.payment_id AND p2.status = 'POSTED'))
+              OR a2.note_id IS NOT NULL))
+     ORDER BY s.entry_date DESC, s.id DESC
+     LIMIT ${limit}
+  `)) as unknown as { rows: { delayDays: number }[] };
+  return rows.rows.map((row) => row.delayDays);
+}

@@ -11964,6 +11964,28 @@ export interface Dictionary {
   aiReorderGeneratedToast: string;
   aiReorderAcceptedToast: string;
   aiReorderRejectedToast: string;
+  /** PHASE-064 (W-259 — T-11): the cash-flow prediction panel's
+   * labels — the treasury forecasts board's ADVISORY adjacency (the
+   * three explicit delay scenarios + the confidence block; advisory
+   * only — never a posting, never a commitment). */
+  aiCashFlowTitle: string;
+  aiCashFlowHint: string;
+  aiCashFlowAdvisoryNote: string;
+  aiCashFlowAsOfLabel: string;
+  aiCashFlowHorizonLabel: string;
+  aiCashFlowComputeAction: string;
+  aiCashFlowScenarioOptimistic: string;
+  aiCashFlowScenarioMedian: string;
+  aiCashFlowScenarioConservative: string;
+  aiCashFlowWeekLabel: string;
+  aiCashFlowInflowLabel: string;
+  aiCashFlowOutflowLabel: string;
+  aiCashFlowNetLabel: string;
+  aiCashFlowConfidenceTitle: string;
+  aiCashFlowDelayLabel: string;
+  aiCashFlowThinNote: string;
+  aiCashFlowMethodNote: string;
+  aiCashFlowEmpty: string;
 }
 
 const ar: Dictionary = {
@@ -23781,6 +23803,26 @@ const ar: Dictionary = {
   aiReorderGeneratedToast: "تم التدوين: {staged} توصية جديدة.",
   aiReorderAcceptedToast: "قُبلت التوصية — سُجّلت في سجل الاقتراحات.",
   aiReorderRejectedToast: "رُفضت التوصية — سُجّلت في سجل الاقتراحات.",
+  // PHASE-064 (W-259 — T-11): the cash-flow prediction panel's labels
+  // (the forecasts board's advisory adjacency).
+  aiCashFlowTitle: "توقع التدفق النقدي (استشاري)",
+  aiCashFlowHint: "إسقاط الأسابيع بمعاينة سلوك السداد الفعلي من سجل التسويات — ثلاثة سيناريوهات صريحة مع نطاقات ثقة معلنة.",
+  aiCashFlowAdvisoryNote: "هذه اللوحة استشارية فقط — لا تُنشئ وثيقة توقعات ولا قيداً ولا التزاماً؛ وثائق التوقعات تبقى من تجميع المحلل نفسه.",
+  aiCashFlowAsOfLabel: "تاريخ البدء",
+  aiCashFlowHorizonLabel: "نهاية الأفق",
+  aiCashFlowComputeAction: "احتساب التوقع",
+  aiCashFlowScenarioOptimistic: "السيناريو المتفائل",
+  aiCashFlowScenarioMedian: "السيناريو الوسيط",
+  aiCashFlowScenarioConservative: "السيناريو المتحفظ",
+  aiCashFlowWeekLabel: "الأسبوع (بدء الاثنين)",
+  aiCashFlowInflowLabel: "التدفقات الداخلة",
+  aiCashFlowOutflowLabel: "التدفقات الخارجة",
+  aiCashFlowNetLabel: "الصافي",
+  aiCashFlowConfidenceTitle: "نطاقات الثقة",
+  aiCashFlowDelayLabel: "التأخير",
+  aiCashFlowThinNote: "السجل قليل (أقل من ٥ عيّنات مسددة على أحد الجانبين) — يبقى الإسقاط عند تواريخ الاستحقاق نفسها دون معاينة.",
+  aiCashFlowMethodNote: "المنهج: مئينات الرتبة الأقرب على سجل التسويات الفعلي للمستأجر نفسه.",
+  aiCashFlowEmpty: "أدخل نافذة صحيحة (تاريخ بدء وأفق لاحق) ثم احتسب.",
 };
 
 const en: Dictionary = {
@@ -35617,6 +35659,26 @@ const en: Dictionary = {
   aiReorderGeneratedToast: "Recorded: {staged} new recommendation(s).",
   aiReorderAcceptedToast: "The recommendation was accepted — recorded in the suggestions ledger.",
   aiReorderRejectedToast: "The recommendation was rejected — recorded in the suggestions ledger.",
+  // PHASE-064 (W-259 — T-11): the cash-flow prediction panel's labels
+  // (the forecasts board's advisory adjacency).
+  aiCashFlowTitle: "Cash-flow prediction (advisory)",
+  aiCashFlowHint: "The weekly projection calibrated by the actual settlement behavior from the tenant's own history — three explicit scenarios with the confidence ranges disclosed.",
+  aiCashFlowAdvisoryNote: "This panel is ADVISORY ONLY — it never creates a forecast document, a posting, or a commitment; the assembled forecast documents remain the analyst's own act.",
+  aiCashFlowAsOfLabel: "As-of date",
+  aiCashFlowHorizonLabel: "Horizon end",
+  aiCashFlowComputeAction: "Compute",
+  aiCashFlowScenarioOptimistic: "Optimistic",
+  aiCashFlowScenarioMedian: "Median",
+  aiCashFlowScenarioConservative: "Conservative",
+  aiCashFlowWeekLabel: "Week (Monday start)",
+  aiCashFlowInflowLabel: "Inflows",
+  aiCashFlowOutflowLabel: "Outflows",
+  aiCashFlowNetLabel: "Net",
+  aiCashFlowConfidenceTitle: "Confidence ranges",
+  aiCashFlowDelayLabel: "delay",
+  aiCashFlowThinNote: "The history is thin (fewer than 5 settled samples on a side) — that side stays at the due dates themselves, uncalibrated.",
+  aiCashFlowMethodNote: "The method: nearest-rank percentiles over the tenant's own settlement history.",
+  aiCashFlowEmpty: "Enter a valid window (an as-of date and a later horizon) and compute.",
 };
 
 export const dictionaries: Record<Locale, Dictionary> = { ar, en };

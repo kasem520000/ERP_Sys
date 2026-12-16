@@ -1562,6 +1562,50 @@ export interface AiReorderRecommendationRow {
   };
 }
 
+/**
+ * PHASE-064 (W-259 — T-11): one predicted week of one scenario — the
+ * cash-flow prediction read (GET /ai/cash-flow/prediction): the
+ * Monday-start ISO week with the Decimal-exact 4dp base sums (the
+ * panel renders them verbatim, zero client-side math).
+ */
+export interface PredictedWeek {
+  weekStart: string;
+  inflowBase: string;
+  outflowBase: string;
+  netBase: string;
+}
+
+/** One of the three explicit delay scenarios (the confidence range). */
+export interface PredictionScenario {
+  name: "optimistic" | "median" | "conservative";
+  arDelayDays: number;
+  apDelayDays: number;
+  weeks: readonly PredictedWeek[];
+  excludedOutsideHorizon: number;
+  undatedFallback: number;
+}
+
+/** The EXPLICIT confidence block (the acceptance's own demand). */
+export interface PredictionConfidence {
+  arSampleCount: number;
+  apSampleCount: number;
+  arDelay: { p25: number; p50: number; p75: number };
+  apDelay: { p25: number; p50: number; p75: number };
+  arThin: boolean;
+  apThin: boolean;
+  method: string;
+  advisory: true;
+}
+
+/** The full advisory prediction (GET /ai/cash-flow/prediction). */
+export interface CashFlowPrediction {
+  asOf: string;
+  horizonEnd: string;
+  baseCurrency: string;
+  scenarios: readonly PredictionScenario[];
+  confidence: PredictionConfidence;
+}
+
 /** POST /treasury/bank-statements/import → data. */
 export interface StatementImportResult {
   statement: StatementRow;

@@ -10154,6 +10154,29 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/ai/suggestions/reorder-recommendations/generate",
     permission: "ai.suggestions.review",
   },
+  // PHASE-064 (W-259 — T-11, dated 2026-12-18): THE CASH-FLOW
+  // PREDICTION ROUTE — the treasury forecasts adjacency's ADVISORY
+  // panel (the phase doc §2 item 4 + DF-31): GET
+  // /api/v1/ai/cash-flow/prediction?asOf=&horizonEnd= (the
+  // EPHEMERAL computed read — NEVER a posting, NEVER a commitment,
+  // NEVER a staged row; the three explicit delay scenarios [optimistic
+  // P25 · median P50 · conservative P75 — the nearest-rank percentiles
+  // over the tenant's OWN fully-settled dated invoices' delay samples]
+  // + the recurring cash legs at their own machinery cadence + the
+  // confidence block [the sample counts · the percentiles · the
+  // thin-history flags < 5 samples → the due-date-only projection with
+  // the honest disclosure]). The flag floor: the family flag ai.suggest
+  // (RequireFeature, default OFF) + the forecasts surface's own
+  // 0142-seeded treasury.forecasts.manage key (the panel rides the
+  // forecasts adjacency — the one-owner-per-surface law); NO opt-in/cap
+  // pre-call gate (D-06: no model call, no cost row — nothing to
+  // spend).
+  // ROUTE_PERMISSIONS 1,787 → 1,788 (+1).
+  {
+    method: "GET",
+    path: "/api/v1/ai/cash-flow/prediction",
+    permission: "treasury.forecasts.manage",
+  },
 ];
 
 /**

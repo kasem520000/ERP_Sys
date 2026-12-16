@@ -442,6 +442,10 @@ describe("PHASE-063 W-240 — (7) the registry rows", () => {
     // 1,787 — the smart reorder recommendations' generate row (the
     // 063 season profiles layered on the 043 engine; the queue read +
     // the review ride the W-256 SHARED endpoints).
-    expect(ROUTE_PERMISSIONS).toHaveLength(1_787);
+    // PHASE-064 (W-259, dated 2026-12-18): the pin re-anchored 1,787 →
+    // 1,788 — the cash-flow prediction's read row (the treasury
+    // forecasts adjacency's advisory panel; the forecasts surface's
+    // own key).
+    expect(ROUTE_PERMISSIONS).toHaveLength(1_788);
   });
 });
