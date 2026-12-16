@@ -456,6 +456,10 @@ describe("PHASE-063 W-240 — (7) the registry rows", () => {
     // key] + the PP-16 journal-entry narrative from the source
     // documents [the journal detail's own key]; a narration IS a model
     // call — the pre-call gate applies, D-08).
-    expect(ROUTE_PERMISSIONS).toHaveLength(1_791);
+    // PHASE-064 (W-262, dated 2026-12-18): the pin re-anchored 1,791 →
+    // 1,792 — the voice transcribe route (the Arabic speech-to-text
+    // suggestion into the quick payment form — the transcript fills
+    // the field, the user confirms; the quick form's own key).
+    expect(ROUTE_PERMISSIONS).toHaveLength(1_792);
   });
 });

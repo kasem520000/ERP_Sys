@@ -1,0 +1,31 @@
+== W-262 (T-14 — the voice entry assist, api + web) — gates ==
+Wed Dec 16 22:23:42 UTC 2026
+-- the route registry --
+ROUTE_PERMISSIONS 1,791 → 1,792 (+1 — POST /api/v1/ai/voice/transcribe [the quick payment form's own purchasing.payments.create key — the one-owner-per-surface law]; the family flag ai.suggest rides RequireFeature, default OFF — D-10: the voice assist rides the suggest family; the pre-call gate INSIDE the service: a transcription IS a model call, D-13 — the typed AI_NOT_OPTED_IN / AI_COST_CAP_EXCEEDED apply)
+PUBLIC_ROUTES 34 (unchanged) · SESSION_ROUTES 73 (unchanged)
+-- api unit (ai + localization: 24 files) --
+ Test Files  24 passed (24)
+      Tests  228 passed (228)
+(ai 104/104 in 14 files — the new voice-service.spec 3/3 [the transcribe act {ONE recorded call — feature "voice", the outcome's locale/mimeType/textLength, the D-19 transcriptionPerCall cost} · the audio-bytes law {the recorded outcome carries NO audio member — the transcript is the record} · the three fail-closed floors {the opt-in refusal propagates · the unconfigured adapter refuses — never a guessed transcript · an EMPTY transcript is the typed AiTranscriptEmptyError — never an empty suggestion wearing the confirmation chip}] · localization 124/124 in 10 files — the jofotara ROUTE_PERMISSIONS pin re-anchored 1,791 → 1,792 with the dated note)
+-- the wave's DB window --
+ ✓ src/__db__/ai/voice-assist.db.spec.ts (3 tests)
+      Tests  3 passed (3)
+(the fixture tenant 640d0000 — the REAL VoiceService over the REAL registers with the scripted STT adapter: (i) THE FAIL-CLOSED FLOOR FIRST [the tenant BEFORE the opt-in — no ai_settings row, the fail-closed default OFF → the typed AiNotOptedInError, ZERO rows — nothing was spent] · (ii) THE TRANSCRIBE ACT after the owner's opt-in [the transcript SUGGESTION {the text + the provider's own 0.92 confidence} + ONE audited ai_interactions row {feature "voice", disposition "answered" — the 0233 CHECK's own closed set, the outcome's locale + mimeType + textLength — never the audio bytes, the tokens null/42} + ONE ai_cost_ledgers row {0.0025 USD — the transcriptionPerCall floor, D-19: a transcription IS a model call}] · (iii) THE AUDIO-BYTES LAW on the STORED outcome [the keys pinned to locale/mimeType/textLength — the serialized outcome carries neither the base64 audio nor any "audioBase64" member — THE TRANSCRIPT IS THE RECORD, D-13])
+-- api typecheck (the heap-2560 window; the sandbox preview stopped for the window — restarted after, 200 verified) --
+exit 0
+-- api lint --
+exit 0
+-- web --
+typecheck exit 0 · lint exit 0 (after the catch below)
+the FULL web battery: 180 files / 1,092 tests GREEN
+(+1 file/+4 tests — the new voice-assist.test 4/4 [the flag floor — an un-wired embed renders NO mic, the form stays byte-identical · the capture → the suggestion chip — the stop event feeds the blob → the transcribe call → the chip {the text + the 92% confidence + the confirm note; applied stays EMPTY on arrival} · the MANDATORY CONFIRMATION — the Apply click fires onApply with the transcript; the Discard clears without firing (D-13's own law) · the fail-closed refusal — the honest notice surfaces, the form never breaks] on the standing 179 files incl. the treasury-doc-form mounts [the partner VOICE LOOKUP — the Apply sets the confirmed filter that narrows the Select's options + the chip with the Clear act; the NOTE FILL — the Apply fills the description field; both gated by voiceAssistEnabled — the payments page's own floor {the tenant's ai.suggest family flag AND the session's purchasing.payments.create key}; the receipts form stays untouched]; the standing files' regressions all GREEN)
+-- contracts --
+70 passed (70)
+-- fast CLIs --
+docs:validate 35/35 checks passed.
+[check-id-ledger] 0 errors — implemented G 79 · INV 45 · BR 108 (reservations 0 ids)
+[permissions-drift] OK — matrix 477 keys, seed 477 keys
+check:i18n-parity ar=11,297 en=11,297 (+11 ×2 — the voice-assist family's labels: the mic + the confirm note + the apply/discard acts, bilingual by law)
+-- the catches (disclosed) --
+1. THE ADR-0009 MATH.ROUND BAN (the web lint's first run): the new voice-assist.tsx rendered the confidence percent via Math.round(transcript.confidence * 100) — the no-restricted-properties rule bans every floating-point rounding intrinsic (use the @erp/domain-core decimal helpers, ADR-0009 half-up); re-shaped to the house integer-arithmetic form (the confidencePct/floorDiv pair — the prayer-times mirror's own law), the rendered percent byte-identical (0.92 → 92%); the web typecheck + lint + the FULL battery re-run GREEN after the fix.
+2. THE OOM-KILL WINDOW NOTE: the sandbox's next dev preview was stopped before the gates (the memory window) and restarted after them — the 200 verified below.

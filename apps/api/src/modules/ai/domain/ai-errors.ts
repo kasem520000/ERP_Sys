@@ -188,3 +188,16 @@ export class AiNarrationEmptyError extends Error {
     this.name = "AiNarrationEmptyError";
   }
 }
+
+/** PHASE-064 (W-262 — T-14, D-13): the transcription provider
+ * returned no text — the voice suggestion is refused rather than
+ * rendered empty (fail closed: never an empty suggestion wearing the
+ * confirmation chip). */
+export class AiTranscriptEmptyError extends Error {
+  constructor() {
+    super(
+      "The transcription provider returned no text — the voice suggestion is refused rather than rendered empty / لم يُرجع مزوّد التفريغ نصاً — يُرفض الاقتراح الصوتي بدلاً من عرضه فارغاً",
+    );
+    this.name = "AiTranscriptEmptyError";
+  }
+}

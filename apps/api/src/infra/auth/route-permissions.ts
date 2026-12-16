@@ -10250,6 +10250,35 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/ai/narration/journal/:entryId",
     permission: "accounting.journal_entries.view",
   },
+  // PHASE-064 (W-262 — T-14, dated 2026-12-18): THE VOICE TRANSCRIBE
+  // ROUTE (the master plan's D-13 THE VOICE LAW; the phase doc §2
+  // item 4 + DF-33 + acceptance #9): POST /api/v1/ai/voice/transcribe
+  // (one audio capture in → ONE transcript SUGGESTION out [the text
+  // + the provider's own confidence] — THE TRANSCRIPT IS A
+  // SUGGESTION: the consuming quick form fills its field ONLY through
+  // the user's own confirmation act, never auto-applied; NO AUDIO
+  // BYTES PERSIST — the audio rides the request envelope to the
+  // adapter and dies there, the transcript is the record; a
+  // transcription IS a model call: the pre-call gate [the opt-in
+  // floor + the cost hard stop] + ONE audited interaction row
+  // [feature "voice" — the outcome carries the locale + the mime
+  // type + the text length, never the audio bytes] + ONE cost row
+  // [the transcriptionPerCall floor, D-19] apply). The flag floor:
+  // the family flag ai.suggest (RequireFeature, default OFF — D-10:
+  // the voice assist rides the suggest family) + the quick payment
+  // form's own purchasing.payments.create key (the W-262 consumer
+  // surface — the one-owner-per-surface law). The typed refusals:
+  // AI_NOT_OPTED_IN / AI_COST_CAP_EXCEEDED (the pre-call gate) ·
+  // AI_TRANSCRIPT_EMPTY (the degraded adapter — fail closed, never
+  // an empty suggestion wearing the confirmation chip).
+  // ROUTE_PERMISSIONS 1,791 → 1,792 (+1 — the voice transcribe route;
+  // the web seam rides the EXISTING quick payment form, NO new
+  // surface).
+  {
+    method: "POST",
+    path: "/api/v1/ai/voice/transcribe",
+    permission: "purchasing.payments.create",
+  },
 ];
 
 /**

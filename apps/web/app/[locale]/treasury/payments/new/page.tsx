@@ -13,7 +13,13 @@ import { AppShell } from "../../../../../components/app-shell";
 import { RetryButton } from "../../../../../components/retry-button";
 import { TreasuryDocForm } from "../../../../../components/treasury-doc-form";
 import { getDictionary, isLocale, type Locale } from "../../../../../i18n/dictionaries";
-import type { CashAccountRow, PartnerRow, TenantProfile } from "../../../../../lib/api-types";
+import type {
+  CashAccountRow,
+  CurrentSession,
+  DerivedEntitlements,
+  PartnerRow,
+  TenantProfile,
+} from "../../../../../lib/api-types";
 import { localizedApiError } from "../../../../../lib/messages";
 import { fetchApi, requireSessionToken } from "../../../../../lib/server-api";
 
@@ -31,10 +37,13 @@ export default async function NewPaymentPage({
 
   await requireSessionToken(localeValue);
 
-  const [cashAccounts, partners, profile] = await Promise.all([
+  const [cashAccounts, partners, profile, session, entitlements] = await Promise.all([
     fetchApi<readonly CashAccountRow[]>("treasury/cash-accounts"),
     fetchApi<readonly PartnerRow[]>("partners/partners?limit=100"),
     fetchApi<TenantProfile>("tenancy/profile"),
+    // PHASE-064 (W-262 — T-14): the voice-assist plane's own floor — the session + entitlements reads degrade the mic OFF (the fail-closed law; the api re-checks both at every call).
+    fetchApi<CurrentSession>("identity/sessions/current"),
+    fetchApi<DerivedEntitlements>("tenancy/entitlements"),
   ]);
   if (
     (!cashAccounts.ok && cashAccounts.status === 401) ||
@@ -57,6 +66,12 @@ export default async function NewPaymentPage({
       />
     );
   } else {
+    // PHASE-064 (W-262 — T-14, D-13): THE VOICE FLOOR — fail-closed OFF: the mic renders only for an ai.suggest-flagged tenant + the quick payment form's own key (the triple gate's first two legs; the third rides the service's pre-call gate).
+    const permissions = session.ok ? session.data.permissions : [];
+    const voiceAssistEnabled =
+      entitlements.ok &&
+      entitlements.data.featureKeys.includes("ai.suggest") &&
+      permissions.includes("purchasing.payments.create");
     content = (
       <TreasuryDocForm
         locale={localeValue}
@@ -65,6 +80,7 @@ export default async function NewPaymentPage({
         baseCurrency={profile.ok ? profile.data.baseCurrency : ""}
         cashAccounts={cashAccounts.data}
         partners={partners.ok ? partners.data : []}
+        voiceAssistEnabled={voiceAssistEnabled}
       />
     );
   }

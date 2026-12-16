@@ -11,6 +11,7 @@
  * FIFO suggestion applies, and the live totals bar shows allocated vs
  * amount vs the on-account remainder. Saving creates the DRAFT (POST) then
  * PUTs the allocations and routes to the document detail.
+ * PHASE-064 (W-262 — T-14, D-13): the VOICE ENTRY ASSIST on the quick payment form — the partner voice lookup (the transcript filters the Select's options, the user's Apply is the confirmation) + the note fill (the Apply fills the description field); the transcript is a SUGGESTION, never auto-applied.
  */
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -25,6 +26,7 @@ import { localizedName, localizedTreasuryError, localizedTreasuryMethod } from "
 import { isPositiveDecimal, isZeroExact } from "../lib/exact-money";
 import { Card } from "./card";
 import { ErrorNotice } from "./notices";
+import { VoiceAssist } from "./voice-assist";
 import {
   TreasuryAllocationEditor,
   type AllocationDraft,
@@ -39,6 +41,7 @@ export function TreasuryDocForm({
   baseCurrency,
   cashAccounts,
   partners,
+  voiceAssistEnabled = false,
 }: {
   locale: Locale;
   /** "receipts" | "payments" — wire path + numbering prefix. */
@@ -48,6 +51,8 @@ export function TreasuryDocForm({
   baseCurrency: string;
   cashAccounts: readonly CashAccountRow[];
   partners: readonly PartnerRow[];
+  /** PHASE-064 (W-262 — T-14, D-13): the voice-assist floor — FAIL-CLOSED OFF: the mic renders ONLY on the quick PAYMENT form (kind === "payments") for a tenant carrying the ai.suggest family flag AND a session carrying the quick payment form's own purchasing.payments.create key (a failed read keeps the form EXACTLY as before; the api re-checks both at every call). */
+  voiceAssistEnabled?: boolean;
 }): JSX.Element {
   const d = getDictionary(locale);
   const router = useRouter();
@@ -64,6 +69,7 @@ export function TreasuryDocForm({
   const [description, setDescription] = useState("");
   const [descriptionAr, setDescriptionAr] = useState("");
   const [allocations, setAllocations] = useState<AllocationDraft[]>([]);
+  const [partnerVoiceFilter, setPartnerVoiceFilter] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -71,6 +77,19 @@ export function TreasuryDocForm({
     () => cashAccounts.filter((account) => account.status === "ACTIVE"),
     [cashAccounts],
   );
+
+  // PHASE-064 (W-262 — T-14, D-13): the partner voice lookup's own
+  // projection — the confirmed transcript narrows the Select's options
+  // (code/name/nameAr, case-insensitive); no transcript, no filter.
+  const partnerOptions = useMemo(() => {
+    const filter = partnerVoiceFilter?.trim().toLowerCase() ?? "";
+    if (filter === "") {
+      return partners;
+    }
+    return partners.filter((partner) =>
+      `${partner.code} ${partner.name} ${partner.nameAr ?? ""}`.toLowerCase().includes(filter),
+    );
+  }, [partners, partnerVoiceFilter]);
 
   const counterpartyLabel = isReceipt ? d.treasuryColPayer : d.treasuryColPayee;
   const formReady =
@@ -149,12 +168,37 @@ export function TreasuryDocForm({
             value={partnerId}
             onValueChange={setPartnerId}
             placeholder="—"
-            options={partners.map((partner) => ({
+            options={partnerOptions.map((partner) => ({
               value: partner.id,
               label: partner.code === "" ? partner.name : `${partner.code} · ${partner.name}`,
             }))}
             required
           />
+          {kind === "payments" && voiceAssistEnabled ? (
+            <div className="sm:col-span-2 lg:col-span-1">
+              <p className="mb-1 text-xs text-muted-foreground" data-testid="voice-partner-lookup">
+                {d.voiceAssistPartnerLookup}
+              </p>
+              <VoiceAssist
+                locale={locale}
+                enabled
+                label={d.voiceAssistPartnerLookup}
+                onApply={(text) => setPartnerVoiceFilter(text)}
+              />
+              {partnerVoiceFilter !== null ? (
+                <p className="mt-1 flex items-center gap-2 text-xs text-muted-foreground">
+                  <span data-testid="voice-partner-filter">{`${d.voiceAssistFilterApplied}: ${partnerVoiceFilter}`}</span>
+                  <button
+                    type="button"
+                    className="underline hover:text-gray-900"
+                    onClick={() => setPartnerVoiceFilter(null)}
+                  >
+                    {d.voiceAssistClear}
+                  </button>
+                </p>
+              ) : null}
+            </div>
+          ) : null}
           <Select
             label={d.treasuryDocMethod}
             value={method}
@@ -208,6 +252,16 @@ export function TreasuryDocForm({
           />
           <Input label={d.treasuryDocReference} value={reference} onValueChange={setReference} />
           <Input label={d.treasuryDocDescription} value={description} onValueChange={setDescription} />
+          {kind === "payments" && voiceAssistEnabled ? (
+            <div className="sm:col-span-2 lg:col-span-1" data-testid="voice-note-fill">
+              <VoiceAssist
+                locale={locale}
+                enabled
+                label={d.treasuryDocDescription}
+                onApply={(text) => setDescription(text)}
+              />
+            </div>
+          ) : null}
           <Input
             label={d.treasuryDocDescriptionAr}
             value={descriptionAr}

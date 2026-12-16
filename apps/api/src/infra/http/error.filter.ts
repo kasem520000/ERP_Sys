@@ -1022,6 +1022,10 @@ import {
   AiNarrationEmptyError,
   AiNarrationRunUnavailableError,
   AiNarrationSourceUnsupportedError,
+  // PHASE-064 (W-262 — T-14, D-13): the voice assist's typed refusal —
+  // the degraded empty transcript (fail closed: never an empty
+  // suggestion wearing the confirmation chip).
+  AiTranscriptEmptyError,
 } from "../../modules/ai/domain/ai-errors";
 
 /**
@@ -1140,7 +1144,8 @@ export class ErrorModelFilter implements ExceptionFilter {
       exception instanceof AiIntakeNotConfiguredError ||
       exception instanceof AiNarrationRunUnavailableError ||
       exception instanceof AiNarrationSourceUnsupportedError ||
-      exception instanceof AiNarrationEmptyError
+      exception instanceof AiNarrationEmptyError ||
+      exception instanceof AiTranscriptEmptyError
     ) {
       return aiRefusal(exception);
     }
@@ -1172,7 +1177,9 @@ function aiRefusal(
     // PHASE-064 (W-261 — T-13): the narration family's refusals (below).
     | AiNarrationRunUnavailableError
     | AiNarrationSourceUnsupportedError
-    | AiNarrationEmptyError,
+    | AiNarrationEmptyError
+    // PHASE-064 (W-262 — T-14): the voice assist's refusal (below).
+    | AiTranscriptEmptyError,
 ): { status: number; body: ErrorBody } {
   // PHASE-064 (W-255 — the plan-own R-15 wave, dated 2026-12-17): the
   // intake webhook's signature refusal — 401 on the PUBLIC plane (the
@@ -1215,6 +1222,16 @@ function aiRefusal(
     return {
       status: HttpStatus.SERVICE_UNAVAILABLE,
       body: { code: "AI_NARRATION_EMPTY", message: error.message, retryable: true },
+    };
+  }
+  // PHASE-064 (W-262 — T-14, dated 2026-12-18): the voice assist's
+  // degraded empty transcript — the fail-closed 503 (retryable: the
+  // provider may recover; never an empty suggestion wearing the
+  // confirmation chip).
+  if (error instanceof AiTranscriptEmptyError) {
+    return {
+      status: HttpStatus.SERVICE_UNAVAILABLE,
+      body: { code: "AI_TRANSCRIPT_EMPTY", message: error.message, retryable: true },
     };
   }
   if (error instanceof AiProviderUnavailableError) {

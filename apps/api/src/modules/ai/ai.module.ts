@@ -73,10 +73,18 @@ import { AnomalyService } from "./application/anomaly-service";
 // numbers stay the contract output, the PP-08 deterministic floor
 // stays beneath the entry narrative).
 import { NarrationService } from "./application/narration-service";
+// PHASE-064 (W-262 — T-14): the voice entry assist service (the
+// transcribe act over the speech port — one audited + cost-accounted
+// call; the transcript is the record, never the audio).
+import { VoiceService } from "./application/voice-service";
 // PHASE-064 (W-261 — T-13): the narration routes (the reports
 // workspace's + the journal detail's own seams — the
 // one-owner-per-surface law; NO new web surface).
 import { NarrationController } from "./presentation/narration.controller";
+// PHASE-064 (W-262 — T-14): the voice transcribe route (the quick
+// payment form's own seam — the transcript is a SUGGESTION, the user
+// confirms; no audio bytes persist).
+import { VoiceController } from "./presentation/voice.controller";
 // PHASE-064 (W-255 — the plan-own R-15 wave): the intake service + the
 // inbound email port's default provider (the 041 channel substrate's
 // INBOUND arm — the webhook payload parser).
@@ -92,6 +100,7 @@ import { MODEL_ADAPTER_REGISTRY, resolveAdapterFamily } from "./application/mode
     IntakeController,
     SuggestionsController,
     NarrationController,
+    VoiceController,
   ],
   providers: [
     AiSettingsService,
@@ -104,6 +113,7 @@ import { MODEL_ADAPTER_REGISTRY, resolveAdapterFamily } from "./application/mode
     CashFlowPredictionService,
     AnomalyService,
     NarrationService,
+    VoiceService,
     IntakeService,
     // PHASE-064 (W-255): the inbound email port — the 041 provider-port
     // family's inbound arm. The default provider (the webhook payload

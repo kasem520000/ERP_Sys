@@ -1623,6 +1623,17 @@ export interface AiNarrationResult {
   subject: string;
 }
 
+/**
+ * PHASE-064 (W-262 — T-14, D-13): the voice entry assist's transcript
+ * — the SUGGESTION the quick form renders (POST /ai/voice/transcribe
+ * { mimeType, audioBase64, locale }): the text fills the field ONLY
+ * through the user's own confirmation act, never auto-applied.
+ */
+export interface VoiceTranscript {
+  text: string;
+  confidence: number;
+}
+
 /** POST /treasury/bank-statements/import → data. */
 export interface StatementImportResult {
   statement: StatementRow;

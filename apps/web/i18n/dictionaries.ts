@@ -11997,6 +11997,21 @@ export interface Dictionary {
   narrationNote: string;
   narrationEntryAct: string;
   narrationEntryNote: string;
+  /** PHASE-064 (W-262 — T-14, D-13): the voice entry assist's labels —
+   * the mic + the capture states + THE MANDATORY CONFIRMATION chip
+   * (the transcript is a suggestion; it applies only by the user's
+   * own click) + the partner voice lookup on the quick payment form. */
+  voiceAssistMic: string;
+  voiceAssistStop: string;
+  voiceAssistTranscribing: string;
+  voiceAssistApply: string;
+  voiceAssistDiscard: string;
+  voiceAssistConfirmNote: string;
+  voiceAssistUnsupported: string;
+  voiceAssistMicError: string;
+  voiceAssistPartnerLookup: string;
+  voiceAssistFilterApplied: string;
+  voiceAssistClear: string;
 }
 
 const ar: Dictionary = {
@@ -23843,6 +23858,19 @@ const ar: Dictionary = {
   narrationNote: "الأرقام أعلاه هي المخرج التعاقدي — هذا السرد نصٌ مولَّد يُعرض تحتها ولا يُغيّر فيها قيمة.",
   narrationEntryAct: "لماذا وُجد هذا القيد؟",
   narrationEntryNote: "سردٌ مولَّد من حقائق المستند المصدر؛ القصة الحتمية أعلاه (PP-08) تبقى هي الأساس المرجعي.",
+  // PHASE-064 (W-262 — T-14, D-13): the voice entry assist's labels
+  // (the quick payment form's mic + the mandatory confirmation chip).
+  voiceAssistMic: "تعبئة صوتية",
+  voiceAssistStop: "إيقاف التسجيل",
+  voiceAssistTranscribing: "جارٍ التفريغ…",
+  voiceAssistApply: "تطبيق",
+  voiceAssistDiscard: "تجاهل",
+  voiceAssistConfirmNote: "اقتراح مولَّد — لا يُطبَّق إلا بضغطك",
+  voiceAssistUnsupported: "هذا المتصفح لا يدعم التقاط الصوت",
+  voiceAssistMicError: "تعذّر الوصول إلى الميكروفون",
+  voiceAssistPartnerLookup: "بحث صوتي عن الشريك",
+  voiceAssistFilterApplied: "عامل التصفية الصوتي",
+  voiceAssistClear: "مسح",
 };
 
 const en: Dictionary = {
@@ -35708,6 +35736,19 @@ const en: Dictionary = {
   narrationNote: "The numbers above are the contract output — this generated narration rides beneath them and never changes a value.",
   narrationEntryAct: "Why does this entry exist?",
   narrationEntryNote: "Generated from the source document's own facts; the deterministic narrative above (PP-08) stays the authoritative floor.",
+  // PHASE-064 (W-262 — T-14, D-13): the voice entry assist's labels
+  // (the quick payment form's mic + the mandatory confirmation chip).
+  voiceAssistMic: "Voice fill",
+  voiceAssistStop: "Stop recording",
+  voiceAssistTranscribing: "Transcribing…",
+  voiceAssistApply: "Apply",
+  voiceAssistDiscard: "Discard",
+  voiceAssistConfirmNote: "A generated suggestion — it applies only by your click",
+  voiceAssistUnsupported: "This browser does not support audio capture",
+  voiceAssistMicError: "Microphone access failed",
+  voiceAssistPartnerLookup: "Voice partner lookup",
+  voiceAssistFilterApplied: "Voice filter applied",
+  voiceAssistClear: "Clear",
 };
 
 export const dictionaries: Record<Locale, Dictionary> = { ar, en };
