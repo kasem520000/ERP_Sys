@@ -895,7 +895,7 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // ai.ocr/ai.suggest on business+enterprise — the F1/0232 law
     // re-pinned at the FIRST authoring, never a re-learned class). The
     // catalog 489 → 493; the chain 232 → 234.
-    expect(files.at(-1)?.tag).toBe("0234_ai_grants");
+    expect(files.at(-1)?.tag).toBe("0235_ai_outbox_source_type");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {

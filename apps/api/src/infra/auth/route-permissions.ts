@@ -9954,6 +9954,45 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/localization/jofotara/clearance",
     permission: "localization.country-packs.manage",
   },
+  // PHASE-064 (W-250 — T-03, dated 2026-12-16): THE AI SETTINGS + AUDIT
+  // ROUTES — the family's FIRST route rows (the family's earlier wave
+  // was the model-adapter port, a pure plane): the settings pair rides
+  // ai.settings.manage (the owner's control plane — the opt-in, the
+  // provider config with the SEALED key, the cost caps; every write
+  // audited; the no-training ack REQUIRED for the live provider); the
+  // audit trio rides ai.audit.view (the interactions ledger + the cost
+  // ledger + the month-to-date summary — INV-045 clauses (3)+(4)'s own
+  // review surface). NO family flag this wave (the plan's own D-10
+  // reading, disclosed: the entitlement flags gate the FEATURE surfaces
+  // at their waves; the settings are the owner's control plane — an
+  // unentitled tenant configures but never uses: the flags + the
+  // opt_in + the cap stand together, INV-045's three floors).
+  // ROUTE_PERMISSIONS 1,769 → 1,774 (+5).
+  {
+    method: "GET",
+    path: "/api/v1/ai/settings",
+    permission: "ai.settings.manage",
+  },
+  {
+    method: "PUT",
+    path: "/api/v1/ai/settings",
+    permission: "ai.settings.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ai/audit/interactions",
+    permission: "ai.audit.view",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ai/audit/costs",
+    permission: "ai.audit.view",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ai/audit/summary",
+    permission: "ai.audit.view",
+  },
 ];
 
 /**

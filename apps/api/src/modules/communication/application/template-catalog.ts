@@ -836,6 +836,81 @@ function posEReceiptTemplates(): BuiltinTemplate[] {
  * (saved dunning ladders reference templateKey values; the completion
  * report lists the full catalog).
  */
+// PHASE-064 (W-250 — T-03, D-19): the AI cost-cap operator notice —
+// the threshold-fraction alert + the hard-stop crossing edge (the
+// crossing-edge law: at most one notice per kind per period, by
+// construction). EMAIL ar/en (the owner's own notice surface).
+// THE 2026-12-16 W-250 KEY-SHAPE CATCH (the F1 underscore law's FOURTH
+// instance class — caught at the first DB run, repaired in the same
+// increment): the template-key shape floor
+// ck_outbound_messages_template_key_shape (0064) admits
+// ^[a-z][a-z0-9_.]{2,80}$ — underscore segments ONLY; the first
+// authoring's `ai.cost-cap` (hyphenated) was refused at the first
+// notice insert; the key is `ai.cost_cap` everywhere (the 0232
+// prayer_hints / 0122 ic_trade / 0152 bi_feeds class).
+export const AI_COST_CAP_TEMPLATE_KEY = "ai.cost_cap";
+
+function aiCostCapTemplates(): BuiltinTemplate[] {
+  const SPENT_AMOUNT: TemplateVariable = {
+    name: "spent_amount",
+    required: true,
+    description: "The month-to-date spend / المبلغ المستهلك هذا الشهر",
+  };
+  const CAP_AMOUNT: TemplateVariable = {
+    name: "cap_amount",
+    required: true,
+    description: "The monthly cap / السقف الشهري",
+  };
+  const COST_CURRENCY: TemplateVariable = {
+    name: "cost_currency",
+    required: true,
+    description: "The cost currency / عملة التكلفة",
+  };
+  const PERIOD: TemplateVariable = {
+    name: "period",
+    required: true,
+    description: "The accounting period (YYYY-MM) / الفترة المحاسبية",
+  };
+  const ALERT_KIND: TemplateVariable = {
+    name: "alert_kind",
+    required: true,
+    description: "The alert kind (threshold or hard cap) / نوع التنبيه",
+  };
+  return [
+    {
+      key: AI_COST_CAP_TEMPLATE_KEY,
+      channel: "EMAIL",
+      locale: "ar",
+      module: "ai",
+      subject: `تنبيه تكلفة الذكاء الاصطناعي ({{alert_kind}}) — {{period}}`,
+      body:
+        `مرحباً،\n\n` +
+        `استُهلك من ميزانية الذكاء الاصطناعي لهذا الشهر ({{period}}) مبلغ ` +
+        `{{spent_amount}} {{cost_currency}} من سقف {{cap_amount}} {{cost_currency}} — ` +
+        `{{alert_kind}}.\n\n` +
+        `يمكن للمالك رفع السقف من إعدادات الذكاء الاصطناعي؛ الوصول إلى السقف الصارم ` +
+        `يوقف كل نداء خاضع للفاتورة فوراً.\n\n` +
+        `مع خالص التقدير،\nمنصة ERP`,
+      variables: [SPENT_AMOUNT, CAP_AMOUNT, COST_CURRENCY, PERIOD, ALERT_KIND],
+    },
+    {
+      key: AI_COST_CAP_TEMPLATE_KEY,
+      channel: "EMAIL",
+      locale: "en",
+      module: "ai",
+      subject: `AI cost alert ({{alert_kind}}) — {{period}}`,
+      body:
+        `Hello,\n\n` +
+        `The AI spend for {{period}} has reached {{spent_amount}} {{cost_currency}} ` +
+        `of the {{cap_amount}} {{cost_currency}} monthly cap — {{alert_kind}}.\n\n` +
+        `The owner can raise the cap in the AI settings; reaching the hard cap ` +
+        `stops every billable call immediately.\n\n` +
+        `Kind regards,\nThe ERP platform`,
+      variables: [SPENT_AMOUNT, CAP_AMOUNT, COST_CURRENCY, PERIOD, ALERT_KIND],
+    },
+  ];
+}
+
 export const BUILTIN_TEMPLATES: readonly BuiltinTemplate[] = Object.freeze([
   ...dunningTemplates(),
   ...digestTemplates(),
@@ -845,6 +920,7 @@ export const BUILTIN_TEMPLATES: readonly BuiltinTemplate[] = Object.freeze([
   ...shipmentMilestoneTemplates(),
   ...scheduleDeliveryTemplates(),
   ...reportAlertTemplates(),
+  ...aiCostCapTemplates(),
 ]);
 
 const BUILTIN_INDEX = new Map(

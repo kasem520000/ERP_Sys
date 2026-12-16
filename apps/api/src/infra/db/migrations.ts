@@ -1479,6 +1479,16 @@ export const MIGRATIONS: readonly string[] = [
   // The catalog 489 → 493; the chain 232 → 234.
   "0233_ai_core",
   "0234_ai_grants",
+  // PHASE-064 (W-250 — T-03, dated 2026-12-16): 0235 the DATA-ONLY outbox
+  // source-type extension (the 0170 correction pattern) — the AI
+  // cost-cap operator notice's seam 'AI_COST_ALERT' joins the
+  // delivery-evidence source catalog. THE HONEST CATCH: the plan's own
+  // D-01 said TWO slots (the chain 232 → 234); the W-250 DB window
+  // caught the closed CHECK refusing the new member at the first
+  // notice insert — the third data-only slot lands in the SAME
+  // increment as the writer that needs it. Zero tables; the catalog
+  // 493 and the drift 477 unchanged; the chain 234 → 235.
+  "0235_ai_outbox_source_type",
 ];
 
 /**

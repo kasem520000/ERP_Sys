@@ -101,7 +101,16 @@ export type OutboxSourceType =
   // evidence law). The sends are TRANSACTIONAL: no consentPurpose is
   // ever declared on them (the 058 seam's own letter — a WITHDRAWN
   // marketing row never suppresses a receipt).
-  | "POS_E_RECEIPT";
+  | "POS_E_RECEIPT"
+  // PHASE-064 (W-250 — T-03, D-19): the AI cost-cap operator notice —
+  // the threshold-fraction alert + the hard-stop crossing edge (the
+  // crossing-edge law: at most one notice per kind per period, by
+  // construction — the spend only grows inside a period). The kind and
+  // the period ride the SAFE DATA payload (source_id stays NULL — the
+  // notice is not bound to a source document, the 056/057/061
+  // delivery-evidence seams carry document ids; this seam carries the
+  // tenant's own cost state).
+  | "AI_COST_ALERT";
 
 /** The enqueue input: everything RESOLVED (the caller renders templates). */
 export interface OutboxEnqueueInput {

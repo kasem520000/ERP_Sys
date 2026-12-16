@@ -1,0 +1,14 @@
+== W-250 (T-03) the settings + cost + audit plane — gates ==
+Wed Dec 16 02:39:14 UTC 2026
+-- unit (ai + communication + migrations + drift: 9 files) --
+Tests 76 passed (76)
+-- the INV-045 negative teeth DB window (ai-guardrails) --
+Tests 4 passed (4) — after the three honest catches repaired + re-proven in the same increment
+-- the W-250 catches (disclosed) --
+1. migration 0235 (the outbox source-type closed CHECK refused 'AI_COST_ALERT' at the first notice insert — the 0170 drop-and-readd correction pattern, the chain 234 → 235)
+2. the template-key shape correction ai.cost-cap → ai.cost_cap (the F1 underscore law's FOURTH instance class — ck_outbound_messages_template_key_shape admits underscore segments only)
+3. the store's uuid id generation (generateUuidV7 — the 063 store precedent; the tables carry no SQL default) + the memberships/roles seeding (the cmms precedent) + the payload nesting (alert_kind rides payload->'data')
+-- api typecheck --
+exit 0 (0 errors; the tenantTx ambient-scope arms fixed in the same increment)
+-- api lint --
+exit 0
