@@ -1,0 +1,36 @@
+== PHASE-064 W-247 — the PHASE-063 closure verification (the standing §0a law) ==
+Wed Dec 16 01:57:42 UTC 2026
+
+-- git state --
+d4fde9321828410ca08fdd8cd5f35a278362c098
+1
+d4fde9321828410ca08fdd8cd5f35a278362c098	refs/heads/main
+d4fde9321828410ca08fdd8cd5f35a278362c098	refs/tags/phase/063
+
+-- docs:validate --
+PASS  8c. the three first-round audit reports + the two v3.1 layer files + the v3.2 residual file preserved under planning/gap-analysis/
+PASS  8d. v3.2 residual-layer artifacts (Layer-3 file R-01..R-15 + directive + CR-49..52 + roadmap §6.5/548)
+
+35/35 checks passed.
+
+-- id-ledger --
+
+> erp-platform@0.1.0 check:id-ledger /home/z/ERP_Sys
+> tsx scripts/check-id-ledger.ts
+
+[check-id-ledger] implemented: G 79 · INV 44 · BR 108 | reservations: 8 phases, 1 ids | phase docs scanned: 68 (95 claim ids, 2517 reference ids)
+[check-id-ledger] 0 errors, 0 warning(s) — OK
+
+-- permissions-drift --
+
+[permissions-drift] OK — matrix 472 keys, seed 472 keys
+
+-- i18n-parity --
+== i18n key parity: ar=11104 keys, en=11104 keys ==
+ar/en catalogs at 100% key parity; no empty values.
+
+-- mobile-i18n --
+== mobile i18n parity: ar=371 keys, en=371 keys ==
+ar/en mobile catalogs at 100% key parity; no empty values.
+
+== the standing constants at the 063 closure head (the §0a re-proof) ==
