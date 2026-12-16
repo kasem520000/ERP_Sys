@@ -427,6 +427,9 @@ describe("PHASE-063 W-240 — (7) the registry rows", () => {
     // re-runs the touched-family suites; the W-189/W-134 pin-site law).
     // PHASE-064 (W-252, dated 2026-12-16): the pin re-anchored 1,774 →
     // 1,775 — the copilot chat row (POST /api/v1/ai/copilot/ask).
-    expect(ROUTE_PERMISSIONS).toHaveLength(1_775);
+    // PHASE-064 (W-253, dated 2026-12-17): the pin re-anchored 1,775 →
+    // 1,781 — the OCR family's SIX rows (the upload path + the queue +
+    // the drawer read + the confirm/discard/reject review acts).
+    expect(ROUTE_PERMISSIONS).toHaveLength(1_781);
   });
 });

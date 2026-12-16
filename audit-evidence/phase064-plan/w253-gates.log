@@ -1,0 +1,22 @@
+== W-253 (T-06 — the OCR pipeline, api) — gates ==
+Wed Dec 16 03:50:45 UTC 2026
+-- api unit (ai + localization: 16 files) --
+ Test Files  16 passed (16)
+      Tests  164 passed (164)
+-- the OCR pipeline DB window --
+ ✓ src/__db__/ai/ocr-pipeline.db.spec.ts (4 tests) 169ms
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+-- api typecheck (the heap-2560 window, preview stopped) --
+exit 0
+-- api lint --
+exit 0
+-- fast CLIs --
+35/35 checks passed.
+[check-id-ledger] 0 errors, 0 warning(s) — OK
+-- the catches (disclosed) --
+1. THE TWO-SIDED PROVENANCE ORDER: the plan's own (e)/(f) sketch staged the suggestion carrying aiInteractionId BEFORE recordCall (whose outcome carries suggestionId) — mechanically impossible in one pass; resolved with the tiny attachSuggestionInteraction store link (insert the suggestion -> recordCall (outcome.suggestionId) -> link the row's ai_interaction_id) so BOTH directions hold; disclosed at the store + the service.
+2. THE FIRST TYPECHECK OOM (exit 134, the 137-class memory window) — retried clean under NODE_OPTIONS=--max-old-space-size=2560 with the preview already stopped (the W-248 precedent).
+3. THE FIXTURE SHAPE MISS: the golden InvoiceExtraction fixtures initially omitted vatTotalConfidence + netTotalConfidence (the port's per-field law) — caught by the api typecheck, fixed in BOTH specs + re-proven in the same increment.
+4. THE NON-HEX UUID FIXTURE IDS: the first DB-spec seeding used 'p1' ids pg refuses as uuid — caught at the first DB run, re-numbered to hex ids, re-proven.
+5. THE CONFIRM'S BRANCH/SUPPLIER/EXCHANGE-RATE ADAPTATION: SupplierInvoiceService.create() requires branchId (never extractable) + a supplierId (the proposal never assigns — the user disposes) + a positive exchangeRate when the currency is non-base; the confirm's edits carry all three (branchId + supplierId required, exchangeRate optional) — the D-05 sketch's edits shape extended to satisfy the EXISTING validation, disclosed at the service + the controller.

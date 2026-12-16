@@ -188,3 +188,152 @@ export async function listCostLedger(filter: {
   `)) as unknown as { rows: { n: number }[] };
   return { rows: rows.rows, total: total.rows[0]?.n ?? 0 };
 }
+
+// ---------------------------------------------------------------------------
+// PHASE-064 (W-253 — T-06, dated 2026-12-17): the staged-suggestions
+// register (D-05 THE STAGING LAW — the OCR draft stages HERE, never a
+// write; the review-pair law: only pending rows transition) + the
+// OCR partner-match probe (the supplier candidates the deterministic
+// fuzzy match scores — a READ-ONLY partners probe, the purchasing
+// store's own cross-module partner-read precedent: findSupplierById +
+// suppliersWithApActivity query partners from the purchasing store).
+// ---------------------------------------------------------------------------
+
+export interface AiSuggestionRow {
+  readonly id: string;
+  readonly tenant_id: string;
+  readonly created_at: string;
+  readonly updated_at: string;
+  readonly version: number;
+  readonly type: string;
+  readonly payload: Record<string, unknown>;
+  readonly status: string;
+  readonly confidence: string | null;
+  readonly target_entity_type: string | null;
+  readonly target_entity_id: string | null;
+  readonly ai_interaction_id: string | null;
+  readonly source: string;
+  readonly reviewed_by: string | null;
+  readonly reviewed_at: string | null;
+  readonly review_note: string | null;
+}
+
+export interface InsertSuggestionInput {
+  readonly type: string;
+  readonly payload: Record<string, unknown>;
+  readonly status: string;
+  readonly confidence: number | null;
+  readonly targetEntityType: string | null;
+  readonly targetEntityId: string | null;
+  readonly aiInteractionId: string | null;
+  readonly source: string;
+}
+
+export async function insertSuggestion(input: InsertSuggestionInput): Promise<AiSuggestionRow> {
+  const tenantId = requireTenantContext().tenantId;
+  const rows = (await tenantTx().execute(sql`
+    INSERT INTO ai_suggestions (id, tenant_id, type, payload, status, confidence,
+        target_entity_type, target_entity_id, ai_interaction_id, source)
+    VALUES (${generateUuidV7()}, ${tenantId}, ${input.type},
+            ${JSON.stringify(input.payload)}::jsonb, ${input.status}, ${input.confidence},
+            ${input.targetEntityType}, ${input.targetEntityId}, ${input.aiInteractionId},
+            ${input.source})
+    RETURNING *
+  `)) as unknown as { rows: AiSuggestionRow[] };
+  return rows.rows[0]!;
+}
+
+/** The two-way provenance link: the staged row carries the interaction
+ * id it was extracted under (the interaction's own outcome already
+ * carries the suggestion id — both directions auditable). */
+export async function attachSuggestionInteraction(
+  id: string,
+  aiInteractionId: string,
+): Promise<void> {
+  const tenantId = requireTenantContext().tenantId;
+  await tenantTx().execute(sql`
+    UPDATE ai_suggestions SET ai_interaction_id = ${aiInteractionId}, updated_at = now(),
+                             version = version + 1
+     WHERE id = ${id} AND tenant_id = ${tenantId}
+  `);
+}
+
+/** The review board's queue probe (the ix_ai_suggestions_tenant_type_status
+ * index's own axis — the OA-06 budget row P3). */
+export async function listSuggestions(filter: {
+  readonly status?: string;
+  readonly type?: string;
+  readonly limit: number;
+}): Promise<{ rows: AiSuggestionRow[]; total: number }> {
+  const tenantId = requireTenantContext().tenantId;
+  const statusClause = filter.status === undefined ? sql`TRUE` : sql`status = ${filter.status}`;
+  const typeClause = filter.type === undefined ? sql`TRUE` : sql`type = ${filter.type}`;
+  const rows = (await tenantTx().execute(sql`
+    SELECT * FROM ai_suggestions
+     WHERE tenant_id = ${tenantId} AND ${statusClause} AND ${typeClause}
+     ORDER BY created_at DESC LIMIT ${filter.limit}
+  `)) as unknown as { rows: AiSuggestionRow[] };
+  const total = (await tenantTx().execute(sql`
+    SELECT count(*)::int AS n FROM ai_suggestions
+     WHERE tenant_id = ${tenantId} AND ${statusClause} AND ${typeClause}
+  `)) as unknown as { rows: { n: number }[] };
+  return { rows: rows.rows, total: total.rows[0]?.n ?? 0 };
+}
+
+export async function getSuggestion(id: string): Promise<AiSuggestionRow | undefined> {
+  const tenantId = requireTenantContext().tenantId;
+  const rows = (await tenantTx().execute(sql`
+    SELECT * FROM ai_suggestions WHERE tenant_id = ${tenantId} AND id = ${id} LIMIT 1
+  `)) as unknown as { rows: AiSuggestionRow[] };
+  return rows.rows[0];
+}
+
+/** THE REVIEW-PAIR LAW (D-05 + INV-045 clause (1)): an UPDATE of
+ * status/reviewed_by/reviewed_at/review_note ONLY, guarded — only
+ * 'pending' rows transition to accepted/rejected/dismissed. Returns
+ * undefined when the row is not pending (or absent) — the caller
+ * throws the typed refusal. */
+export async function reviewSuggestion(
+  id: string,
+  input: {
+    readonly status: "accepted" | "rejected" | "dismissed";
+    readonly reviewedBy: string;
+    readonly note: string | null;
+  },
+): Promise<AiSuggestionRow | undefined> {
+  const tenantId = requireTenantContext().tenantId;
+  const rows = (await tenantTx().execute(sql`
+    UPDATE ai_suggestions SET status = ${input.status}, reviewed_by = ${input.reviewedBy},
+                              reviewed_at = now(), review_note = ${input.note},
+                              updated_at = now(), version = version + 1
+     WHERE id = ${id} AND tenant_id = ${tenantId} AND status = 'pending'
+    RETURNING *
+  `)) as unknown as { rows: AiSuggestionRow[] };
+  return rows.rows[0];
+}
+
+/** The OCR partner-match probe (D-05: PROPOSES only — the user
+ * disposes): the tenant's ACTIVE suppliers (kind SUPPLIER or BOTH),
+ * code-ordered (the deterministic scoring's own stable order). */
+export async function listSupplierCandidates(limit: number): Promise<
+  readonly {
+    readonly id: string;
+    readonly code: string;
+    readonly name: string;
+    readonly nameAr: string | null;
+    readonly taxNumber: string | null;
+  }[]
+> {
+  const tenantId = requireTenantContext().tenantId;
+  const rows = (await tenantTx().execute(sql`
+    SELECT id, code, name, name_ar AS "nameAr", tax_number AS "taxNumber"
+      FROM partners
+     WHERE tenant_id = ${tenantId} AND kind IN ('SUPPLIER', 'BOTH')
+       AND status = 'ACTIVE' AND deleted_at IS NULL
+     ORDER BY code ASC
+     LIMIT ${limit}
+  `)) as unknown as {
+    rows: { id: string; code: string; name: string; nameAr: string | null; taxNumber: string | null }[];
+  };
+  return rows.rows;
+}

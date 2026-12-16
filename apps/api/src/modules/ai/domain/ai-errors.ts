@@ -3,6 +3,7 @@
  * error law: every failure a typed DomainError, never a string — the
  * localization-errors precedent).
  */
+import { DomainError } from "@erp/domain-core";
 
 /** The tenant has not opted in (INV-045's opt-in floor — default OFF). */
 export class AiNotOptedInError extends Error {
@@ -78,5 +79,38 @@ export class AiToolPermissionRefusedError extends Error {
     this.name = "AiToolPermissionRefusedError";
     this.toolName = toolName;
     this.requiredPermission = requiredPermission;
+  }
+}
+
+/**
+ * PHASE-064 (W-253 — T-06, dated 2026-12-17): the staged-suggestion
+ * review refusals — the OCR confirmation gate's own typed errors. Two
+ * lifecycle classes (the PurchasingDocumentStateError precedent — the
+ * platform's code-carrying DomainError family, mapped 404/409 at the
+ * error model with the dated note; the six guardrail refusals above
+ * stay the plain-Error stable-code family — their own W-252 design).
+ */
+/** The staged suggestion id is unknown in this tenant (404; A7 parity). */
+export class AiSuggestionNotFoundError extends DomainError {
+  constructor(suggestionId: string) {
+    super(
+      "AI_SUGGESTION_NOT_FOUND",
+      `The staged AI suggestion '${suggestionId}' does not exist in this tenant / لا يوجد اقتراح ذكاء اصطناعي بهذا المعرّف في هذا المستأجر`,
+      { suggestionId },
+    );
+  }
+}
+
+/** The staged suggestion is not in the pending review state — the
+ * review-pair law: ONLY pending rows transition to
+ * accepted/rejected/dismissed (409, the lifecycle-conflict class). */
+export class AiSuggestionStateError extends DomainError {
+  constructor(suggestionId: string, status: string, detail?: string) {
+    super(
+      "AI_SUGGESTION_STATE",
+      detail ??
+        `The staged AI suggestion '${suggestionId}' is '${status}' — only pending suggestions can be reviewed / الاقتراح المُخزَّن ليس في حالة الانتظار — لا تُراجَع إلا الاقتراحات المنتظرة`,
+      { suggestionId, status },
+    );
   }
 }

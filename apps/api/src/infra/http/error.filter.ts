@@ -1002,6 +1002,10 @@ import {
   AiOutOfCoverageError,
   AiProviderMisconfiguredError,
   AiProviderUnavailableError,
+  // PHASE-064 (W-253 — T-06): the staged-suggestion review refusals —
+  // DomainError subclasses (the lifecycle classes; 404/409 below).
+  AiSuggestionNotFoundError,
+  AiSuggestionStateError,
   AiToolPermissionRefusedError,
 } from "../../modules/ai/domain/ai-errors";
 
@@ -1601,6 +1605,18 @@ function domainStatus(error: DomainError): number {
   // immutable posted documents, duplicate invoices (BR-011), GRN over-
   // receipt, PO state.
   if (error instanceof PurchasingDocumentStateError) {
+    return HttpStatus.CONFLICT;
+  }
+  // PHASE-064 (W-253 — T-06): the staged-suggestion review refusals —
+  // the OCR confirmation gate's own lifecycle classes: an unknown
+  // suggestion id is 404 (A7 parity — no existence disclosure), a
+  // not-pending row is the 409 conflict (the review-pair law: only
+  // pending rows transition — the PurchasingDocumentStateError
+  // precedent applied to the AI staged-drafts register).
+  if (error instanceof AiSuggestionNotFoundError) {
+    return HttpStatus.NOT_FOUND;
+  }
+  if (error instanceof AiSuggestionStateError) {
     return HttpStatus.CONFLICT;
   }
   // BR-022 fixed: the period lock + the reconcile-once rule are conflicts.

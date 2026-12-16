@@ -10013,6 +10013,51 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/ai/copilot/ask",
     permission: "ai.copilot.use",
   },
+  // PHASE-064 (W-253 — T-06, dated 2026-12-17): THE OCR ROUTES — the
+  // supplier-invoice pipeline (D-05 THE STAGING LAW): the upload path
+  // (POST /ai/ocr/ingest — a photo/PDF in, the STAGED ai_suggestions
+  // row + the extraction with per-field confidences + the partner-match
+  // PROPOSAL out — never a financial write), the review board's queue
+  // + the drawer read, and the review acts (confirm — THE HUMAN
+  // CONFIRMATION GATE: the user's edits over the staged extraction →
+  // the AP DRAFT through the EXISTING SupplierInvoiceService under
+  // the confirming user's identity, INV-045 clauses (1)+(2), a DRAFT
+  // never auto-posted; discard; reject — the review-pair law: only
+  // pending rows transition). Every route rides the W-248-registered
+  // family flag ai.ocr (RequireFeature, default OFF) + the
+  // 0234-seeded surface key ai.ocr.use; the ingest's own floors ride
+  // the service (the opt-in + the cost cap — the typed refusals).
+  // ROUTE_PERMISSIONS 1,775 → 1,781 (+6).
+  {
+    method: "POST",
+    path: "/api/v1/ai/ocr/ingest",
+    permission: "ai.ocr.use",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ai/ocr/queue",
+    permission: "ai.ocr.use",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ai/ocr/suggestions/:id",
+    permission: "ai.ocr.use",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ai/ocr/suggestions/:id/confirm",
+    permission: "ai.ocr.use",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ai/ocr/suggestions/:id/discard",
+    permission: "ai.ocr.use",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ai/ocr/suggestions/:id/reject",
+    permission: "ai.ocr.use",
+  },
 ];
 
 /**
