@@ -1,0 +1,13 @@
+W-246 THE ARCHIVE + THE TAG — the verification record (same-session at the closure head 4dacc930)
+
+BUILD: 9,073 tracked files at 4dacc930 − the TWENTY-NINE standing zips (034_FINAL…062) = 9,044 members + THE COMMIT_HASH FILE FIRST (4dacc9304aa8071608617e961ad4216b3c3cce66...) = 9,045 entries · 41,872,060 bytes (39.9 MB) ZIP_DEFLATED per explicit ZipInfo entry · ZERO directory entries — FLAT · no zip comment · unzip -t: No errors detected
+
+BYTE-VERIFICATION (from the zip side, against the git blobs at the closure head): 9,044/9,044 ALL BYTE-IDENTICAL
+COMMIT_HASH FIRST: verified (names[0] == COMMIT_HASH, its content == the closure head's full hash)
+NO ZIP INSIDE THE ZIP: verified (أرشفة الأرشيف ممنوعة)
+
+THE CROSS-ARCHIVE PROOF vs the 062 zip: 8,771 common members — 8,656 byte-identical + 115 differing == EXACTLY the git-modified set 47f0ef30..4dacc930 (zero unexpected mutations) · 273 new (the window's git-added minus the standing 062 zip itself — the 271 W-229…W-245 additions + the 062 W-228 evidence pair) · 0 retired (no tracked deletion this phase, disclosed)
+
+THE STANDING ZIPS UNTOUCHED: TWENTY-NINE standing zips (034_FINAL…062) compared against their state at the phase/062 tag — 29/29 IDENTICAL (no archive-in-archive, no re-compression)
+
+THE TAG phase/063 at the archive commit (DELIVERY, never acceptance — the standing ruling)
