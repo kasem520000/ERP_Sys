@@ -93,6 +93,12 @@ import { TreasuryController } from "./presentation/treasury.controller";
     // (never a new engine; the integrations module's bank-feed service
     // consumes it through the module boundary).
     StatementImportService,
+    // PHASE-064 (W-257 — T-09, dated 2026-12-18): BankRecService joined the
+    // exports — the AI family's bank-match suggestions ACCEPT through the
+    // EXISTING manualMatch flow UNCHANGED (never a second match engine;
+    // the module boundary stays the only seam — treasury never imports
+    // the AI family, no circular edge).
+    BankRecService,
     AllocationService,
     ReceiptService,
     PaymentService,

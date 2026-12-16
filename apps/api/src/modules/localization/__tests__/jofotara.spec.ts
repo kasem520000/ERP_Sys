@@ -434,6 +434,10 @@ describe("PHASE-063 W-240 — (7) the registry rows", () => {
     // 1,784 — the GL classification suggester's THREE rows (the
     // classification proposal + the family's SHARED :id/resolve review
     // endpoint + the board's queue read).
-    expect(ROUTE_PERMISSIONS).toHaveLength(1_784);
+    // PHASE-064 (W-257, dated 2026-12-18): the pin re-anchored 1,784 →
+    // 1,786 — the bank-match fuzzy suggestions' TWO rows (the rec
+    // screen's ephemeral read + the accept through the EXISTING
+    // manualMatch).
+    expect(ROUTE_PERMISSIONS).toHaveLength(1_786);
   });
 });

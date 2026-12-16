@@ -1,0 +1,33 @@
+== W-257 (T-09 — the bank-match fuzzy suggestions, api + web) — gates ==
+Wed Dec 16 05:26:00 UTC 2026
+-- the route registry (the jofotara pin inside the unit window) --
+ROUTE_PERMISSIONS 1,784 → 1,786 (+2 — GET /api/v1/ai/suggestions/bank-match/:statementId [the rec screen's EPHEMERAL read] · POST /api/v1/ai/suggestions/bank-match/accept [the EXISTING manualMatch under the user's identity + the accept-site record])
+PUBLIC_ROUTES 34 (unchanged) · SESSION_ROUTES 73 (unchanged)
+-- api unit (ai + localization: 19 files) --
+ Test Files  19 passed (19)
+      Tests  199 passed (199)
+(ai 75/75 in 9 files — the new bank-match-service.spec 8/8 [the amount gate exact-only + the scale variance · the direction gate · the ±7-day window + the 0.4/0.3/0.3 weights + both window sides · the reference/memo overlap incl. the AR memo side · the recorded-loop boost/cap + the projection (malformed/foreign rows skip) · the ephemeral read (top-3, the 0.3 floor, the deterministic sort, RECONCILED → empty, unknown → the typed refusal) · the accept (the EXISTING manualMatch UNCHANGED + ONE created-as-accepted record)] · localization 124/124 in 10 files — the jofotara ROUTE_PERMISSIONS pin re-anchored 1,784 → 1,786 with the dated note)
+-- the wave's DB window --
+ ✓ src/__db__/ai/bank-match-suggestions.db.spec.ts (4 tests)
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+(the fixture tenant 64080000 — the statement + 4 lines + 5 movements seeded through the treasury STORE's own writers: (i) the ephemeral read's exact arithmetic [L1's golden pairing 0.575 first + the weaker text-overlap 0.3486 second · L2's OUT pairing 0.7 · L3's amount-gated NONE · L4's shape ranking] + NOTHING staged · (ii) the accept executes the REAL BankRecService.manualMatch [matched_movement_id + MANUAL + matched_by the human + the existing audit row] + ONE created-as-accepted record + NO pending row + THE D-06 PROOF [no ai_interactions row, no ai_cost_ledgers row] · (iii) the deterministic loop — the recorded acceptance boosts a similar future pairing +0.1 and CHANGES the ranking · (iv) the typed refusals ride the EXISTING flow [the amount mismatch → TreasuryDocumentStateError · the double match → MovementAlreadyMatchedError] + no record on a refused accept)
+-- api typecheck (the heap-2560 window; no dev preview was running in this sandbox — the machine idle, disclosed) --
+exit 0
+-- api lint --
+exit 0
+-- contracts --
+ Test Files  3 passed (3)
+      Tests  70 passed (70)
+-- web --
+typecheck 0 · lint 0 · the FULL web battery 178 files / 1,081 tests GREEN (the seven nav-rows pin re-anchors included — THE CATCH below)
+-- fast CLIs --
+docs:validate 35/35 checks passed.
+[check-id-ledger] 0 errors — implemented G 79 · INV 45 · BR 108 (reservations 0 ids)
+[permissions-drift] OK — matrix 477 keys, seed 477 keys
+check:i18n-parity ar=11,250 en=11,250 (+11 per side — the W-257 bank-match panel keys: the action + the title + the hint + the deterministic note + the line label + the score label + the accept action + the accepted toast + the refresh action + the loading + the empty)
+-- the catches (disclosed) --
+1. THE W-254 PIN-SITE MISS (the full battery's own catch — the biggest one of this window): the W-254 OCR wave added its ai.ocr nav row (NAV_ITEMS 199 → 200) and re-anchored ONLY the two CONTRACTS pin sites (R1 + the pos P1 — its evidence discloses exactly those two); its web window ran ONLY the ocr specs (9 tests), never the full battery — so the SEVEN web 199-pins (ai-copilot · analytics · governance · payments-commerce · jofotara · season-packs · islamic-finance nav-rows specs) were left behind at 199 while the registry stood at 200; THIS wave's first full-battery run caught all seven (7 failed), and the re-anchors landed in this increment with the dated notes (the pin-site law — every wave that grows the registry re-anchors EVERY pin site in the same increment, the W-252 precedent); re-run 178 files / 1,081 GREEN.
+2. THE scorePct MISSING TYPE FIELD: the handoff WIP's web api-type (AiBankMatchSuggestionRow) lacked the scorePct field the board's data-testid renders — a web typecheck failure by construction; the field added (the api computes the Decimal-derived display string once; the web renders it verbatim — the ADR-0009 floor).
+3. THE PAGE SEAM (the handoff WIP's own gap): the component carried the suggestionsEnabled prop (default OFF) but the page never computed it — the seam completed in this increment: the bank-rec page fetches identity/sessions/current + tenancy/entitlements and computes the floor FAIL-CLOSED (a failed read keeps the board EXACTLY as before — the OCR page's own law); the api re-checks RequireFeature ai.suggest + RequirePermissions ai.suggestions.review at every call either way.
+4. THE rg DISPLAY ARTIFACT (a false alarm, disclosed for the record): the shell's rg rendering of the destructured useState line (`const [matchLineId, …]`) displayed without the opening bracket — the od -c byte dump proved the file byte-exact; no fix needed, no corruption existed.

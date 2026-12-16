@@ -12,6 +12,13 @@ import { Module } from "@nestjs/common";
 import { AuditModule } from "../audit/audit.module";
 import { CommunicationModule } from "../communication/communication.module";
 import { IdentityModule } from "../identity/identity.module";
+// PHASE-064 (W-257 — T-09): TreasuryModule joined the imports — the
+// bank-match suggestions' ACCEPT executes the EXISTING
+// BankRecService.manualMatch UNCHANGED through the module boundary
+// (the W-253 purchasing precedent: the existing service is the ONLY
+// creation path; treasury never imports the AI family, no circular
+// edge).
+import { TreasuryModule } from "../treasury/treasury.module";
 // PHASE-064 (W-253 — T-06): the OCR confirmation gate creates the AP
 // DRAFT through the EXISTING SupplierInvoiceService (D-05 THE STAGING
 // LAW — the ONLY creation path; PurchasingModule exports the service,
@@ -41,6 +48,10 @@ import { CopilotService } from "./application/copilot-service";
 import { OcrService } from "./application/ocr-service";
 // PHASE-064 (W-256 — T-08): the GL classification suggester's service.
 import { ClassificationService } from "./application/classification-service";
+// PHASE-064 (W-257 — T-09): the bank-match fuzzy-suggestions service
+// (the deterministic scorer + the ephemeral read + the accept through
+// the EXISTING manualMatch).
+import { BankMatchService } from "./application/bank-match-service";
 // PHASE-064 (W-255 — the plan-own R-15 wave): the intake service + the
 // inbound email port's default provider (the 041 channel substrate's
 // INBOUND arm — the webhook payload parser).
@@ -48,7 +59,7 @@ import { IntakeService, WebhookInboundEmailProvider } from "./application/intake
 import { MODEL_ADAPTER_REGISTRY, resolveAdapterFamily } from "./application/model-adapter-registry";
 
 @Module({
-  imports: [AuditModule, CommunicationModule, IdentityModule, PurchasingModule],
+  imports: [AuditModule, CommunicationModule, IdentityModule, PurchasingModule, TreasuryModule],
   controllers: [
     AiSettingsController,
     CopilotController,
@@ -62,6 +73,7 @@ import { MODEL_ADAPTER_REGISTRY, resolveAdapterFamily } from "./application/mode
     CopilotService,
     OcrService,
     ClassificationService,
+    BankMatchService,
     IntakeService,
     // PHASE-064 (W-255): the inbound email port — the 041 provider-port
     // family's inbound arm. The default provider (the webhook payload

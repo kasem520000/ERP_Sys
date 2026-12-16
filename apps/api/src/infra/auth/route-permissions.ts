@@ -10093,6 +10093,41 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/ai/suggestions",
     permission: "ai.suggestions.review",
   },
+  // PHASE-064 (W-257 — T-09, dated 2026-12-18): THE BANK-MATCH FUZZY
+  // SUGGESTIONS ROUTES — the reconciliation screen's own seam (the
+  // phase doc §2 item 3's second arm + acceptance #6): GET
+  // /api/v1/ai/suggestions/bank-match/:statementId (the EPHEMERAL
+  // read — the unmatched statement lines × the account's unmatched
+  // movements, the deterministic scoring [the amount-exact gate
+  // (BR-022's no-tolerance law holds), the direction, the ±7-day
+  // window wider than autoMatch's 3, the reference/memo token
+  // similarity, the recorded accepted-pattern boost], top 3 per
+  // line, min score 0.3 — computed on demand, NOTHING staged — the
+  // disclosed reading: a rec screen's suggestions are a view over
+  // live data, never durable artifacts) + POST
+  // /api/v1/ai/suggestions/bank-match/accept ({lineId, movementId} →
+  // the EXISTING BankRecService.manualMatch UNCHANGED under the
+  // user's identity — never a second match engine; every floor it
+  // owns stands [the exact amount, the direction, the account, the
+  // period lock, the double-match refusal] + ONE ai_suggestions row
+  // of type bank_match recorded AT THE ACCEPT SITE — status
+  // accepted, created-as-reviewed, reviewed_by the user, target the
+  // statement line — the recorded ledger feeding the deterministic
+  // loop). Both routes ride the family flag ai.suggest
+  // (RequireFeature, default OFF) + the 0234-seeded surface key
+  // ai.suggestions.review; NO opt-in/cap pre-call gate (D-06: no
+  // model call, no cost row — nothing to spend).
+  // ROUTE_PERMISSIONS 1,784 → 1,786 (+2).
+  {
+    method: "GET",
+    path: "/api/v1/ai/suggestions/bank-match/:statementId",
+    permission: "ai.suggestions.review",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ai/suggestions/bank-match/accept",
+    permission: "ai.suggestions.review",
+  },
 ];
 
 /**

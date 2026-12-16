@@ -19,6 +19,22 @@
  * - GET  /api/v1/ai/suggestions?type=&status= — the review board's
  *   queue (W-263's board consumes this read).
  *
+ * PHASE-064 (W-257 — T-09, dated 2026-12-18): THE BANK-MATCH FUZZY
+ * SUGGESTIONS (the phase doc §2 item 3's second arm + acceptance #6):
+ *
+ * - GET  /api/v1/ai/suggestions/bank-match/:statementId — the
+ *   reconciliation screen's EPHEMERAL read: the unmatched statement
+ *   lines × the account's unmatched movements → the scored pairings
+ *   (top 3 per line, min score 0.3, the ±7-day window wider than
+ *   autoMatch's 3) — computed on demand, NOTHING staged (the
+ *   disclosed reading at the service header).
+ * - POST /api/v1/ai/suggestions/bank-match/accept — {lineId,
+ *   movementId} → the EXISTING BankRecService.manualMatch UNCHANGED
+ *   under the user's identity (never a second match engine) + ONE
+ *   ai_suggestions row of type bank_match recorded AT THE ACCEPT SITE
+ *   (status accepted, created-as-reviewed, reviewed_by the user — the
+ *   recorded ledger feeding the deterministic loop).
+ *
  * THE TRIPLE GATE'S first two legs ride these routes (the OCR
  * precedent): the family flag `ai.suggest` (the W-248-registered
  * closed-catalog flag, default OFF) + the permission
@@ -38,6 +54,8 @@ import { RequirePermissions } from "../../../infra/auth/require-permissions.deco
 import { RequireFeature } from "../../../infra/auth/require-feature.decorator";
 import { envelope } from "../../../infra/http/envelope";
 import { ClassificationService } from "../application/classification-service";
+// PHASE-064 (W-257 — T-09): the bank-match fuzzy-suggestions service.
+import { BankMatchService } from "../application/bank-match-service";
 
 function requireTenantIdentity(request: Request): SessionContext & { activeTenantId: string } {
   const identity = identityOf(request);
@@ -75,11 +93,23 @@ const resolveSchema = z.object({
   note: z.string().min(1).max(500).nullable().optional(),
 });
 
+/** PHASE-064 (W-257 — T-09): the bank-match accept — the pairing ids
+ * carried to the EXISTING manualMatch flow (every floor it owns
+ * stands: the exact amount, the direction, the account, the period
+ * lock, the double-match refusal). */
+const bankMatchAcceptSchema = z.object({
+  lineId: UUID,
+  movementId: UUID,
+});
+
 const QUEUE_STATUSES = new Set(["pending", "accepted", "rejected", "dismissed"]);
 
 @Controller("api/v1/ai")
 export class SuggestionsController {
-  constructor(private readonly classification: ClassificationService) {}
+  constructor(
+    private readonly classification: ClassificationService,
+    private readonly bankMatch: BankMatchService,
+  ) {}
 
   @Post("suggestions/classification")
   @HttpCode(HttpStatus.OK)
@@ -127,5 +157,37 @@ export class SuggestionsController {
         ? { status, type }
         : { status: undefined, type };
     return envelope(await this.classification.queue(filter));
+  }
+
+  // ---------------------------------------------------------------------
+  // PHASE-064 (W-257 — T-09, dated 2026-12-18): the bank-match fuzzy
+  // suggestions (the reconciliation screen's own seam).
+  // ---------------------------------------------------------------------
+
+  @Get("suggestions/bank-match/:statementId")
+  @RequireFeature("ai.suggest")
+  @RequirePermissions("ai.suggestions.review")
+  async bankMatchSuggestions(
+    @Req() request: Request,
+    @Param("statementId") statementId: string,
+  ) {
+    requireTenantIdentity(request);
+    return envelope(await this.bankMatch.suggestionsForStatement(statementId));
+  }
+
+  @Post("suggestions/bank-match/accept")
+  @HttpCode(HttpStatus.OK)
+  @RequireFeature("ai.suggest")
+  @RequirePermissions("ai.suggestions.review")
+  async bankMatchAccept(@Req() request: Request, @Body() body: unknown) {
+    const identity = requireTenantIdentity(request);
+    const input = bankMatchAcceptSchema.parse(body);
+    return envelope(
+      await this.bankMatch.accept({
+        actorId: identity.userId,
+        lineId: input.lineId,
+        movementId: input.movementId,
+      }),
+    );
   }
 }

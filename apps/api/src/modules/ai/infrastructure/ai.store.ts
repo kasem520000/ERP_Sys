@@ -368,6 +368,39 @@ export async function listReviewedSuggestions(
   return rows.rows;
 }
 
+/** PHASE-064 (W-257 — T-09, dated 2026-12-18): THE ACCEPT-SITE RECORD —
+ * a suggestion row CREATED AS REVIEWED (status accepted, the review
+ * pair landing together: reviewed_by + reviewed_at + review_note). The
+ * bank-match suggestions are EPHEMERAL PER READ (computed on demand,
+ * never staged pending — the disclosed reading at the service header);
+ * the accepting act executes the EXISTING flow and records its
+ * completed disposition HERE. The 0233 review-pair CHECK holds by
+ * construction (both members set together). */
+export async function recordReviewedSuggestion(input: {
+  readonly type: string;
+  readonly payload: Record<string, unknown>;
+  readonly status: "accepted" | "rejected";
+  readonly confidence: number | null;
+  readonly targetEntityType: string | null;
+  readonly targetEntityId: string | null;
+  readonly reviewedBy: string;
+  readonly reviewNote: string | null;
+  readonly source: string;
+}): Promise<AiSuggestionRow> {
+  const tenantId = requireTenantContext().tenantId;
+  const rows = (await tenantTx().execute(sql`
+    INSERT INTO ai_suggestions (id, tenant_id, type, payload, status, confidence,
+        target_entity_type, target_entity_id, ai_interaction_id, source,
+        reviewed_by, reviewed_at, review_note)
+    VALUES (${generateUuidV7()}, ${tenantId}, ${input.type},
+            ${JSON.stringify(input.payload)}::jsonb, ${input.status}, ${input.confidence},
+            ${input.targetEntityType}, ${input.targetEntityId}, NULL, ${input.source},
+            ${input.reviewedBy}, now(), ${input.reviewNote})
+    RETURNING *
+  `)) as unknown as { rows: AiSuggestionRow[] };
+  return rows.rows[0]!;
+}
+
 /** The OCR partner-match probe (D-05: PROPOSES only — the user
  * disposes): the tenant's ACTIVE suppliers (kind SUPPLIER or BOTH),
  * code-ordered (the deterministic scoring's own stable order). */

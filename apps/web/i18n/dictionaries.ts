@@ -11928,6 +11928,24 @@ export interface Dictionary {
   aiSuggestDismissAction: string;
   aiSuggestErrState: string;
   aiSuggestErrNotFound: string;
+  /** PHASE-064 (W-257 — T-09): the bank-match suggestions panel's
+   * labels — the reconciliation board's suggested-matches affordance
+   * (per unmatched line: the scored open-movement pairings + the
+   * accept button that runs the EXISTING match flow through the
+   * suggestions accept endpoint). The panel reuses the treasury
+   * column vocabulary (the dates/directions/amounts/memos) — only the
+   * affordance's own keys land here (no duplicated column labels). */
+  aiBankMatchSuggestionsAction: string;
+  aiBankMatchTitle: string;
+  aiBankMatchHint: string;
+  aiBankMatchDeterministicNote: string;
+  aiBankMatchLineLabel: string;
+  aiBankMatchScoreLabel: string;
+  aiBankMatchAcceptAction: string;
+  aiBankMatchAcceptedToast: string;
+  aiBankMatchRefreshAction: string;
+  aiBankMatchLoading: string;
+  aiBankMatchEmpty: string;
 }
 
 const ar: Dictionary = {
@@ -23718,6 +23736,19 @@ const ar: Dictionary = {
   aiSuggestDismissAction: "استبعاد",
   aiSuggestErrState: "الاقتراح لم يعد في حالة الانتظار — ربما راجعه مستخدم آخر؛ حدّث القائمة.",
   aiSuggestErrNotFound: "الاقتراح غير موجود — حدّث القائمة.",
+  // PHASE-064 (W-257 — T-09): the bank-match suggestions panel's labels
+  // (the reconciliation board's suggested-matches affordance).
+  aiBankMatchSuggestionsAction: "الاقتراحات",
+  aiBankMatchTitle: "المطابقات المقترحة",
+  aiBankMatchHint: "الأزواج المرجّحة بين سطر الكشف غير المطابق والحركات المفتوحة — أعلى ثلاث درجات لكل سطر، ولا يُرحَّل شيء تلقائياً.",
+  aiBankMatchDeterministicNote: "الدرجة حساب حتمي على بيانات المستأجر نفسها (التاريخ والمرجع والبيان) — لا نموذج ذكاء اصطناعي.",
+  aiBankMatchLineLabel: "سطر الكشف رقم {lineNo}",
+  aiBankMatchScoreLabel: "الدرجة",
+  aiBankMatchAcceptAction: "قبول المطابقة",
+  aiBankMatchAcceptedToast: "قُبلت المطابقة المقترحة — سُجّلت في سجل الاقتراحات.",
+  aiBankMatchRefreshAction: "إعادة الاحتساب",
+  aiBankMatchLoading: "جارٍ احتساب الاقتراحات…",
+  aiBankMatchEmpty: "لا اقتراحات لهذا السطر — استخدم المطابقة اليدوية.",
 };
 
 const en: Dictionary = {
@@ -35527,6 +35558,19 @@ const en: Dictionary = {
   aiSuggestDismissAction: "Dismiss",
   aiSuggestErrState: "The suggestion is no longer pending — another reviewer may have acted on it; refresh the queue.",
   aiSuggestErrNotFound: "The suggestion does not exist — refresh the queue.",
+  // PHASE-064 (W-257 — T-09): the bank-match suggestions panel's labels
+  // (the reconciliation board's suggested-matches affordance).
+  aiBankMatchSuggestionsAction: "Suggestions",
+  aiBankMatchTitle: "Suggested matches",
+  aiBankMatchHint: "The probable pairings between this unmatched statement line and the open movements — the top three scores; nothing is ever matched automatically.",
+  aiBankMatchDeterministicNote: "The score is a deterministic computation over the tenant's own data (the date, the reference, and the memo) — no AI model.",
+  aiBankMatchLineLabel: "Statement line {lineNo}",
+  aiBankMatchScoreLabel: "Score",
+  aiBankMatchAcceptAction: "Accept match",
+  aiBankMatchAcceptedToast: "The suggested match was accepted — recorded in the suggestions ledger.",
+  aiBankMatchRefreshAction: "Recompute",
+  aiBankMatchLoading: "Computing the suggestions…",
+  aiBankMatchEmpty: "No suggestions for this line — use the manual match.",
 };
 
 export const dictionaries: Record<Locale, Dictionary> = { ar, en };

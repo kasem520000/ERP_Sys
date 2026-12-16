@@ -40,6 +40,6 @@ describe("PHASE-063 W-242 — the jofotara navigation row (the localization fami
   });
 
   it("the registry count: NAV_ITEMS 197 → 198 (the plan's NAV budget's third of the +3 — the D-15 bind closes at 198)", () => {
-    expect(NAV_ITEMS).toHaveLength(199); // PHASE-064 (W-252 — T-04, dated 2026-12-16): 198 → 199 (+1 ai — ai.copilot, the AI copilot board, the EIGHTEENTH group's first item: the W-248-registered ai.copilot flag + the 0234-seeded ai.copilot.use key);
+    expect(NAV_ITEMS).toHaveLength(200); // PHASE-064 (W-254 — T-07, dated 2026-12-16): 199 → 200 (+1 ai — ai.ocr, the OCR review board, the AI group's second item: the W-248-registered ai.ocr flag + the 0234-seeded ai.ocr.use key — the re-anchor missed at W-254's ocr-only window, caught at the W-257 full battery, the pin-site law honored in this increment); // PHASE-064 (W-252 — T-04, dated 2026-12-16): 198 → 199 (+1 ai — ai.copilot, the AI copilot board, the EIGHTEENTH group's first item: the W-248-registered ai.copilot flag + the 0234-seeded ai.copilot.use key);
   });
 });

@@ -51,7 +51,12 @@ describe("PHASE-064 W-252 — the AI copilot navigation row (the AI family's fir
   });
 
   it("the counts: NAV_ITEMS 198 → 199 (the plan's NAV budget's first of the +5) · NAV_GROUPS 17 → 18 (the EIGHTEENTH)", () => {
-    expect(NAV_ITEMS).toHaveLength(199);
+    // PHASE-064 (W-254 — T-07, dated 2026-12-16): re-anchored 199 → 200
+    // (+1 ai — ai.ocr, the OCR review board, the AI group's second
+    // item) — the re-anchor was missed at W-254's ocr-only test window
+    // and caught at THIS wave's (W-257) full web battery; the pin-site
+    // law honored in this increment (disclosed in w257-gates.log).
+    expect(NAV_ITEMS).toHaveLength(200);
     expect(NAV_GROUPS).toHaveLength(18);
   });
 });

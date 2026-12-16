@@ -8,6 +8,16 @@
  * state, auto-match, manual match/unmatch against the account's unmatched
  * movements, the unmatched-aging panel (two aged lists), reconcile (locks
  * the period), and the INV-019 on-demand cash reconciliation check.
+ *
+ * PHASE-064 (W-257 — T-09): THE SUGGESTED-MATCHES AFFORDANCE — per
+ * unmatched line, the deterministic bank-match suggestions (the score
+ * chip + the accept button that runs the EXISTING match flow through
+ * the suggestions accept endpoint, never a second engine). The
+ * affordance rides the `suggestionsEnabled` prop (the page computes
+ * it from the tenant's ai.suggest entitlement flag + the session's
+ * ai.suggestions.review permission — the OCR board's own floors; the
+ * api re-checks both at every call either way); a tenant without the
+ * flag sees the board exactly as before (no affordance rendered).
  */
 import { useMemo, useRef, useState } from "react";
 import type { ChangeEvent, JSX } from "react";
@@ -24,6 +34,7 @@ import {
 import { getDictionary, type Locale } from "../i18n/dictionaries";
 import type {
   AgedCashMovementRow,
+  AiBankMatchSuggestionRow,
   CashAccountRow,
   ImportAdapterRow,
   StatementLineRow,
@@ -67,11 +78,17 @@ export function TreasuryBankRec({
   cashAccounts,
   adapters,
   initialStatements,
+  suggestionsEnabled = false,
 }: {
   locale: Locale;
   cashAccounts: readonly CashAccountRow[];
   adapters: readonly ImportAdapterRow[];
   initialStatements: readonly StatementRow[];
+  /** PHASE-064 (W-257): the deterministic suggestions affordance's own
+   * floor (the page computes it: the ai.suggest entitlement flag + the
+   * session's ai.suggestions.review permission; default OFF keeps the
+   * board exactly as before for unflagged tenants). */
+  suggestionsEnabled?: boolean;
 }): JSX.Element {
   const d = getDictionary(locale);
   const [statements, setStatements] = useState<readonly StatementRow[]>(initialStatements);
@@ -103,6 +120,15 @@ export function TreasuryBankRec({
   const [matchLineId, setMatchLineId] = useState<string | null>(null);
   const [matchMovementId, setMatchMovementId] = useState("");
 
+  // PHASE-064 (W-257 — T-09): the suggested-matches state — one open
+  // line at a time, the pairings fetched LAZILY on open (the ephemeral
+  // read; nothing is staged server-side).
+  const [suggestionsLineId, setSuggestionsLineId] = useState<string | null>(null);
+  const [bankSuggestions, setBankSuggestions] = useState<readonly AiBankMatchSuggestionRow[]>([]);
+  const [suggestionsBusy, setSuggestionsBusy] = useState(false);
+  const [suggestionsError, setSuggestionsError] = useState<string | null>(null);
+  const [suggestionsLoadedFor, setSuggestionsLoadedFor] = useState<string | null>(null);
+
   const selected = statements.find((row) => row.id === selectedId) ?? null;
 
   const accountNameById = useMemo(() => {
@@ -125,6 +151,11 @@ export function TreasuryBankRec({
   async function selectStatement(id: string): Promise<void> {
     setSelectedId(id);
     setMatchLineId(null);
+    // The open suggestions panel closes with the statement switch (the
+    // pairings belong to the previously selected statement's lines).
+    setSuggestionsLineId(null);
+    setSuggestionsError(null);
+    setSuggestionsLoadedFor(null);
     setError(null);
     setBusy("lines");
     const loaded = await bffFetch<readonly StatementLineRow[]>(`treasury/bank-statements/${id}/lines`);
@@ -230,6 +261,65 @@ export function TreasuryBankRec({
     setNotice(d.treasuryBankRecMatchedToast);
     setMatchLineId(null);
     setMatchMovementId("");
+    await selectStatement(selectedId);
+  }
+
+  /**
+   * PHASE-064 (W-257 — T-09): open one line's suggested pairings — the
+   * LAZY read (GET /ai/suggestions/bank-match/:statementId, filtered to
+   * the open line; the pairings recompute server-side on every open —
+   * the ephemeral suggestions, never staged rows).
+   */
+  async function openSuggestions(lineId: string): Promise<void> {
+    if (selectedId === null) {
+      return;
+    }
+    setSuggestionsLineId(lineId);
+    setSuggestionsError(null);
+    if (suggestionsLoadedFor === selectedId && bankSuggestions.length > 0) {
+      // Already loaded for this statement — reuse the fetch (the panel
+      // filters to the open line client-side; the accept refreshes it).
+      return;
+    }
+    setSuggestionsBusy(true);
+    const loaded = await bffFetch<{ suggestions: AiBankMatchSuggestionRow[] }>(
+      `ai/suggestions/bank-match/${selectedId}`,
+    );
+    setSuggestionsBusy(false);
+    if (!loaded.ok) {
+      setSuggestionsError(localizedTreasuryError(d, loaded.error, loaded.retryAfterSeconds));
+      return;
+    }
+    setBankSuggestions(loaded.data.suggestions);
+    setSuggestionsLoadedFor(selectedId);
+  }
+
+  /**
+   * THE ACCEPTING ACT: the suggestions accept endpoint — the api runs
+   * the EXISTING manualMatch flow under the signed-in user's identity
+   * (never a second engine here), then the board refreshes its state
+   * through the same selectStatement path the manual match rides.
+   */
+  async function acceptSuggestion(lineId: string, movementId: string): Promise<void> {
+    if (selectedId === null) {
+      return;
+    }
+    setError(null);
+    setNotice(null);
+    setSuggestionsBusy(true);
+    const accepted = await bffFetch<{ matched: boolean; suggestionId: string }>(
+      "ai/suggestions/bank-match/accept",
+      { method: "POST", body: { lineId, movementId } },
+    );
+    setSuggestionsBusy(false);
+    if (!accepted.ok) {
+      setSuggestionsError(localizedTreasuryError(d, accepted.error, accepted.retryAfterSeconds));
+      return;
+    }
+    setNotice(d.aiBankMatchAcceptedToast);
+    setSuggestionsLineId(null);
+    setSuggestionsLoadedFor(null);
+    setBankSuggestions([]);
     await selectStatement(selectedId);
   }
 
@@ -549,6 +639,24 @@ export function TreasuryBankRec({
                           setMatchLineId(row.id);
                         },
                       },
+                      // PHASE-064 (W-257 — T-09): the suggested-matches
+                      // affordance — ONLY on unmatched lines of an IMPORTED
+                      // statement, and only when the page enabled the plane
+                      // (the ai.suggest flag + the review key; the api
+                      // re-checks both at every call).
+                      ...(suggestionsEnabled
+                        ? [
+                            {
+                              id: "suggestions",
+                              label: d.aiBankMatchSuggestionsAction,
+                              onSelect: (row: StatementLineRow) => {
+                                if (row.matchedMovementId === null) {
+                                  void openSuggestions(row.id);
+                                }
+                              },
+                            },
+                          ]
+                        : []),
                       {
                         id: "unmatch",
                         label: d.treasuryBankRecUnmatchBtn,
@@ -560,6 +668,131 @@ export function TreasuryBankRec({
               empty={{ title: d.treasuryBankRecEmpty }}
             />
           </Card>
+
+          {suggestionsEnabled && suggestionsLineId !== null && (
+            <Card
+              title={d.aiBankMatchTitle}
+              description={formatMessage(d.aiBankMatchLineLabel, {
+                lineNo: lines.find((row) => row.id === suggestionsLineId)?.lineNo ?? "—",
+              })}
+            >
+              <div className="flex flex-col gap-3" data-testid="bank-match-suggestions">
+                <p className="text-xs text-muted-foreground">{d.aiBankMatchHint}</p>
+                <p className="text-xs text-muted-foreground">{d.aiBankMatchDeterministicNote}</p>
+                {suggestionsError !== null && <ErrorNotice>{suggestionsError}</ErrorNotice>}
+                {suggestionsBusy ? (
+                  <p className="text-sm text-muted-foreground">{d.aiBankMatchLoading}</p>
+                ) : (
+                  (() => {
+                    const pairings = bankSuggestions.filter(
+                      (suggestion) => suggestion.lineId === suggestionsLineId,
+                    );
+                    if (pairings.length === 0) {
+                      return <InfoNotice>{d.aiBankMatchEmpty}</InfoNotice>;
+                    }
+                    return (
+                      <DataTable
+                        columns={[
+                          {
+                            id: "date",
+                            header: activeLocaleHeader(d.treasuryColValueDate),
+                            accessor: (row: AiBankMatchSuggestionRow) => row.movementDate,
+                            mono: true,
+                            sortable: true,
+                            render: (row: AiBankMatchSuggestionRow) => (
+                              <span className="font-mono text-sm" dir="ltr">{row.movementDate}</span>
+                            ),
+                          },
+                          {
+                            id: "direction",
+                            header: activeLocaleHeader(d.accountingColDirection),
+                            accessor: (row: AiBankMatchSuggestionRow) => row.movementDirection,
+                            render: (row: AiBankMatchSuggestionRow) => (
+                              <Badge tone={row.movementDirection === "IN" ? "primary" : "neutral"}>
+                                {row.movementDirection === "IN"
+                                  ? d.treasuryColDirectionIn
+                                  : d.treasuryColDirectionOut}
+                              </Badge>
+                            ),
+                          },
+                          {
+                            id: "amount",
+                            header: activeLocaleHeader(d.treasuryColAmount),
+                            accessor: (row: AiBankMatchSuggestionRow) => row.movementAmount,
+                            numeric: true,
+                            sortable: true,
+                            render: (row: AiBankMatchSuggestionRow) => (
+                              <span className="font-mono tabular-nums" dir="ltr">
+                                {formatMoneyDisplay(row.movementAmount, 2)}
+                              </span>
+                            ),
+                          },
+                          {
+                            id: "memo",
+                            header: activeLocaleHeader(d.treasuryColMemo),
+                            accessor: (row: AiBankMatchSuggestionRow) => row.movementMemo ?? "",
+                            render: (row: AiBankMatchSuggestionRow) => (
+                              <span className="max-w-[16rem] truncate">{row.movementMemo ?? "—"}</span>
+                            ),
+                          },
+                          {
+                            id: "score",
+                            header: activeLocaleHeader(d.aiBankMatchScoreLabel),
+                            accessor: (row: AiBankMatchSuggestionRow) => String(row.score),
+                            numeric: true,
+                            sortable: true,
+                            render: (row: AiBankMatchSuggestionRow) => (
+                              <span
+                                data-testid={`bank-match-score-${row.scorePct}`}
+                                className="font-mono tabular-nums"
+                                dir="ltr"
+                              >
+                                {row.score.toFixed(2)}
+                              </span>
+                            ),
+                          },
+                        ]}
+                        rows={[...pairings]}
+                        rowKey={(row: AiBankMatchSuggestionRow) => row.movementId}
+                        rowActions={[
+                          {
+                            id: "accept",
+                            label: d.aiBankMatchAcceptAction,
+                            onSelect: (row: AiBankMatchSuggestionRow) =>
+                              void acceptSuggestion(suggestionsLineId, row.movementId),
+                          },
+                        ]}
+                        empty={{ title: d.aiBankMatchEmpty }}
+                      />
+                    );
+                  })()
+                )}
+                <div className="flex flex-wrap gap-2">
+                  <Button
+                    variant="secondary"
+                    onClick={() => {
+                      setSuggestionsLoadedFor(null);
+                      setBankSuggestions([]);
+                      if (suggestionsLineId !== null) {
+                        void openSuggestions(suggestionsLineId);
+                      }
+                    }}
+                  >
+                    {d.aiBankMatchRefreshAction}
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    onClick={() => {
+                      setSuggestionsLineId(null);
+                      setSuggestionsError(null);
+                    }}
+                  >
+                    {d.commonCancel}
+                  </Button>
+                </div>
+              </div>
+            </Card>
+          )}
 
           {matchLineId !== null && (
             <Card title={d.treasuryBankRecManualMatch}>

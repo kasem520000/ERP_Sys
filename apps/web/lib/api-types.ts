@@ -1498,6 +1498,34 @@ export interface UnmatchedAgingData {
   unmatchedMovements: CashMovementRow[];
 }
 
+/**
+ * PHASE-064 (W-257 — T-09): one proposed bank-match pairing — the
+ * reconciliation screen's EPHEMERAL suggestions read
+ * (GET /api/v1/ai/suggestions/bank-match/:statementId): the scored
+ * statement-line ↔ open-movement pairings (top 3 per line, min score
+ * 0.3); the accept carries the ids to the EXISTING match flow.
+ */
+export interface AiBankMatchSuggestionRow {
+  lineId: string;
+  lineNo: number;
+  movementId: string;
+  movementDate: string;
+  movementDirection: "IN" | "OUT";
+  movementAmount: string;
+  movementMemo: string | null;
+  score: number;
+  /** The display percentage (a Decimal-derived string — the ADR-0009
+   * floor bans JS floating rounding everywhere, the web included; the
+   * api computes it once and the web renders the string verbatim). */
+  scorePct: string;
+}
+
+/** The same read's envelope. */
+export interface AiBankMatchSuggestions {
+  statementId: string;
+  suggestions: readonly AiBankMatchSuggestionRow[];
+}
+
 /** POST /treasury/bank-statements/import → data. */
 export interface StatementImportResult {
   statement: StatementRow;
