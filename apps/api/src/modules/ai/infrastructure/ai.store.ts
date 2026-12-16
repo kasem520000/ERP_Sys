@@ -312,6 +312,62 @@ export async function reviewSuggestion(
   return rows.rows[0];
 }
 
+// ---------------------------------------------------------------------------
+// PHASE-064 (W-256 — T-08, dated 2026-12-18): THE GL CLASSIFICATION
+// SUGGESTER'S READS (D-06 THE DETERMINISTIC SUBSTRATE — the tenant's OWN
+// posting history + the recorded suggestion ledger; both READ-ONLY
+// probes riding the ambient tenant UoW, the OCR partner-probe's own
+// cross-module read precedent extended to the accounting tables).
+// ---------------------------------------------------------------------------
+
+/** One posting-history line (journal_lines ⋈ journal_entries — the
+ * deterministic scorer's own input shape). Only POSTED entries feed
+ * the history (a REVERSED entry's lines are not the tenant's standing
+ * pattern). */
+export interface PostingHistoryLine {
+  readonly accountId: string;
+  readonly partnerId: string | null;
+  readonly itemId: string | null;
+  readonly memo: string | null;
+  readonly memoAr: string | null;
+  readonly entryDate: string;
+}
+
+/** The tenant's recent posting history — the last `limit` journal
+ * lines of POSTED entries, newest first (the classification arms'
+ * own read; ~500 lines is the suggester's working window). */
+export async function listPostingHistory(limit: number): Promise<PostingHistoryLine[]> {
+  const tenantId = requireTenantContext().tenantId;
+  const rows = (await tenantTx().execute(sql`
+    SELECT jl.account_id AS "accountId", jl.partner_id AS "partnerId", jl.item_id AS "itemId",
+           jl.memo AS "memo", jl.memo_ar AS "memoAr", je.entry_date AS "entryDate"
+      FROM journal_lines jl
+      JOIN journal_entries je ON je.id = jl.journal_entry_id AND je.tenant_id = jl.tenant_id
+     WHERE jl.tenant_id = ${tenantId} AND je.status = 'POSTED'
+     ORDER BY je.entry_date DESC, je.posted_at DESC, jl.journal_entry_id DESC, jl.line_no DESC
+     LIMIT ${limit}
+  `)) as unknown as { rows: PostingHistoryLine[] };
+  return rows.rows;
+}
+
+/** The recorded reviews the LEARNING LOOP reads (D-06: the ledger IS
+ * the loop — the accepted AND rejected rows of a suggestion type; the
+ * pending/dismissed rows carry no learning signal, the dismiss is the
+ * no-op act). */
+export async function listReviewedSuggestions(
+  type: string,
+  limit: number,
+): Promise<AiSuggestionRow[]> {
+  const tenantId = requireTenantContext().tenantId;
+  const rows = (await tenantTx().execute(sql`
+    SELECT * FROM ai_suggestions
+     WHERE tenant_id = ${tenantId} AND type = ${type} AND status IN ('accepted', 'rejected')
+     ORDER BY reviewed_at DESC, created_at DESC
+     LIMIT ${limit}
+  `)) as unknown as { rows: AiSuggestionRow[] };
+  return rows.rows;
+}
+
 /** The OCR partner-match probe (D-05: PROPOSES only — the user
  * disposes): the tenant's ACTIVE suppliers (kind SUPPLIER or BOTH),
  * code-ordered (the deterministic scoring's own stable order). */

@@ -1,0 +1,32 @@
+== W-256 (T-08 — the GL classification suggester, api) — gates ==
+Wed Dec 16 04:55:00 UTC 2026
+-- the route registry (the tsx recount at the wave head) --
+ROUTE_PERMISSIONS 1,781 → 1,784 (+3 — POST /api/v1/ai/suggestions/classification · POST /api/v1/ai/suggestions/:id/resolve [the family's SHARED review endpoint, any type] · GET /api/v1/ai/suggestions [the board's queue — W-263's board consumes it])
+PUBLIC_ROUTES 34 (unchanged) · SESSION_ROUTES 73 (unchanged)
+-- api unit (ai + localization: 18 files) --
+ Test Files  18 passed (18)
+      Tests  191 passed (191)
+(ai 58/58 in 8 files — the new classification-service.spec 10/10 [the partner/item/memo arms + the loop boost/penalize/drop + the no-proposal null + the staged shape + the shared resolve's typed refusals + the loop projection] · localization 133/133 in 10 files — the jofotara ROUTE_PERMISSIONS pin re-anchored 1,781 → 1,784 with the dated note)
+-- the wave's DB window --
+ ✓ src/__db__/ai/classification-suggester.db.spec.ts (5 tests)
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+(the fixture tenant 64070000 — the posting history seeded through the REAL PostingService [partner A: 3 of 4 lines to account X]: the golden partner pattern proposes X at 0.75 arm partner + the staged row's own shape + THE D-06 PROOF [NO ai_interactions row, NO ai_cost_ledgers row — the deterministic scoring is not a model call] + NO journal write · the accept loop: the resolve's review pair + a NEW suggestion boosts 0.75 → 1.0 through the recorded ledger · the accepted-loop arm: a history-less partner's recorded disposition proposes on its own at 0.85 · the rejection path: two recorded rejections drive the ranking 0.75 + 0.25 − 0.5 = 0.5 · the no-proposal case + the queue read)
+-- api typecheck (the heap-2560 window, preview stopped) --
+exit 0
+-- api lint --
+exit 0
+-- fast CLIs --
+docs:validate 35/35 checks passed.
+[check-id-ledger] 0 errors — implemented G 79 · INV 45 · BR 108 (reservations 0 ids)
+[permissions-drift] OK — matrix 477 keys, seed 477 keys (zero drift re-anchored)
+check:i18n-parity ar=11,239 en=11,239 (+16 per side — the W-256 classification-card keys: the arms + the score + the review states + the review acts + the typed API errors; the cards ride W-263's board, the keys land now per the wave's own choice)
+-- the preview restored --
+HTTP 200 after the restart
+-- the catches (disclosed) --
+1. THE RUNNER-UP VISIBILITY (the first unit run's catch): the distribution arms initially offered ONLY the best account per arm — a penalized top account then kept the proposal by default (its runner-up was never a candidate, so the recorded rejections could never yield to it); resolved by offering EVERY account in the distribution at its own share (count/total) so the loop's penalty arithmetic is observable end-to-end — caught by the unit battery's (iv)(c) arm, fixed + re-proven 10/10 in the same increment.
+2. THE DISMISSED-ROW LEAK (the same first run): the pure loopEntriesFromRecorded mapped ANY row with a proposal payload — a dismissed row would have counted as a rejection (accepted:false); fixed with the status filter (only accepted/rejected rows carry a learning signal; a dismissed row is the no-op act) — the store's listReviewedSuggestions already selects the pair, the pure function now stays defensive on its own.
+3. THE TS NARROWING CLASS: the DB spec's `let x: T | null = null` + closure-assignment pattern narrowed to never at the typecheck (the assignment inside withTenant's callback is invisible to control-flow analysis); resolved by riding withTenant's OWN generic return (const result = await withTenant(..., () => service.call(...))) — the fixture pattern simplified, zero casts.
+4. THE CONTROLLER NAME CLASH: the route handler named `classification` collided with the injected `private readonly classification` service property (TS2300 duplicate identifier) — renamed the handler to `propose` (the route path is the contract, the handler name is not).
+5. THE MEMO-ARM INTERFERENCE AT THE DB PLANE: the golden partner-pattern test initially carried a memo on its target — the seeded memos overlapped it at Jaccard 1.0, so the memo arm outscored the partner arm (X at 1.0 arm memo, not 0.75 arm partner); the DB test's target trimmed to the partner alone (the memo arm's own proof lives in the unit battery) — the golden pattern asserts exactly what it seeds.
+6. THE NO-OPT-IN DISCLOSURE (a design reading, not a catch): the deterministic suggester carries NO opt-in/cap pre-call gate (the OCR triple gate's third leg) — D-06's own letter: no model call, nothing to spend against the cap; the surface's floors are the family flag ai.suggest (RequireFeature, default OFF) + the 0234-seeded key ai.suggestions.review, and the staged suggestion row itself is the record (D-05 staging law); disclosed at the service header + the route rows.

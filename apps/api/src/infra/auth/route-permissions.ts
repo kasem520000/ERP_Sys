@@ -10058,6 +10058,41 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/ai/ocr/suggestions/:id/reject",
     permission: "ai.ocr.use",
   },
+  // PHASE-064 (W-256 — T-08, dated 2026-12-18): THE GL CLASSIFICATION
+  // SUGGESTER ROUTES — the family's SHARED suggestions plane (D-06 THE
+  // DETERMINISTIC SUBSTRATE): POST /api/v1/ai/suggestions/classification
+  // (the proposal API on a document line — the deterministic ranking
+  // over the tenant's own posting history + the recorded accept/reject
+  // ledger → the STAGED ai_suggestions row of type gl_account, status
+  // pending; the proposal NEVER bypasses the account validation rules,
+  // INV-045 clause (1) — the accepting act applies the account at the
+  // document surface, which posts through the existing flows) +
+  // POST /api/v1/ai/suggestions/:id/resolve (the family's SHARED review
+  // endpoint — ANY suggestion type, the review-pair law: only pending
+  // rows transition; the recorded row IS the learning loop) +
+  // GET /api/v1/ai/suggestions?type=&status= (the review board's queue
+  // — W-263's board consumes it). Every route rides the W-248-registered
+  // family flag ai.suggest (RequireFeature, default OFF) + the
+  // 0234-seeded surface key ai.suggestions.review; NO opt-in/cap
+  // pre-call gate exists on this plane — the deterministic scoring
+  // makes NO model call (no ai_interactions row, no cost row; the
+  // staged suggestion itself is the record, the D-05 staging law).
+  // ROUTE_PERMISSIONS 1,781 → 1,784 (+3).
+  {
+    method: "POST",
+    path: "/api/v1/ai/suggestions/classification",
+    permission: "ai.suggestions.review",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ai/suggestions/:id/resolve",
+    permission: "ai.suggestions.review",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ai/suggestions",
+    permission: "ai.suggestions.review",
+  },
 ];
 
 /**

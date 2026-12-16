@@ -11906,6 +11906,28 @@ export interface Dictionary {
   aiOcrErrGeneric: string;
   aiOcrFlagOffTitle: string;
   aiOcrFlagOffNote: string;
+  /** PHASE-064 (W-256 — T-08): the GL classification suggestion cards'
+   * labels — the deterministic suggester's review vocabulary (the
+   * arms + the score + the review states + the review acts + the typed
+   * API error surfaces). The cards ride W-263's suggestions board; the
+   * keys land now so the API's surfaces localize from the first
+   * increment (the AR/EN parity law — both counts at every wave). */
+  aiSuggestQueueTitle: string;
+  aiSuggestClassificationCard: string;
+  aiSuggestArmPartner: string;
+  aiSuggestArmItem: string;
+  aiSuggestArmMemo: string;
+  aiSuggestArmAcceptedLoop: string;
+  aiSuggestScoreLabel: string;
+  aiSuggestStatusPending: string;
+  aiSuggestStatusAccepted: string;
+  aiSuggestStatusRejected: string;
+  aiSuggestStatusDismissed: string;
+  aiSuggestAcceptAction: string;
+  aiSuggestRejectAction: string;
+  aiSuggestDismissAction: string;
+  aiSuggestErrState: string;
+  aiSuggestErrNotFound: string;
 }
 
 const ar: Dictionary = {
@@ -23678,6 +23700,24 @@ const ar: Dictionary = {
   aiOcrErrGeneric: "حدث خطأ غير متوقع — أعد المحاولة.",
   aiOcrFlagOffTitle: "القراءة الضوئية للفواتير غير مفعّلة",
   aiOcrFlagOffNote: "خطة هذا المستأجر لا تشمل ميزة القراءة الضوئية — يفعّلها المالك من إعدادات الذكاء الاصطناعي بعد ترقية الخطة.",
+  // PHASE-064 (W-256 — T-08): the GL classification suggestion cards'
+  // labels (the deterministic suggester's review vocabulary).
+  aiSuggestQueueTitle: "اقتراحات الذكاء الاصطناعي",
+  aiSuggestClassificationCard: "اقتراح تصنيف حساب",
+  aiSuggestArmPartner: "نمط الشريك",
+  aiSuggestArmItem: "نمط الصنف",
+  aiSuggestArmMemo: "تشابه البيان",
+  aiSuggestArmAcceptedLoop: "سجل القبول",
+  aiSuggestScoreLabel: "درجة الثقة",
+  aiSuggestStatusPending: "منتظر",
+  aiSuggestStatusAccepted: "مقبول",
+  aiSuggestStatusRejected: "مرفوض",
+  aiSuggestStatusDismissed: "مستبعد",
+  aiSuggestAcceptAction: "قبول",
+  aiSuggestRejectAction: "رفض",
+  aiSuggestDismissAction: "استبعاد",
+  aiSuggestErrState: "الاقتراح لم يعد في حالة الانتظار — ربما راجعه مستخدم آخر؛ حدّث القائمة.",
+  aiSuggestErrNotFound: "الاقتراح غير موجود — حدّث القائمة.",
 };
 
 const en: Dictionary = {
@@ -35469,6 +35509,24 @@ const en: Dictionary = {
   aiOcrErrGeneric: "An unexpected error occurred — retry.",
   aiOcrFlagOffTitle: "Invoice OCR is not enabled",
   aiOcrFlagOffNote: "This tenant's plan does not include the OCR feature — the owner enables it in the AI settings after upgrading the plan.",
+  // PHASE-064 (W-256 — T-08): the GL classification suggestion cards'
+  // labels (the deterministic suggester's review vocabulary).
+  aiSuggestQueueTitle: "AI suggestions",
+  aiSuggestClassificationCard: "GL account classification suggestion",
+  aiSuggestArmPartner: "Partner pattern",
+  aiSuggestArmItem: "Item pattern",
+  aiSuggestArmMemo: "Memo similarity",
+  aiSuggestArmAcceptedLoop: "Acceptance record",
+  aiSuggestScoreLabel: "Confidence score",
+  aiSuggestStatusPending: "Pending",
+  aiSuggestStatusAccepted: "Accepted",
+  aiSuggestStatusRejected: "Rejected",
+  aiSuggestStatusDismissed: "Dismissed",
+  aiSuggestAcceptAction: "Accept",
+  aiSuggestRejectAction: "Reject",
+  aiSuggestDismissAction: "Dismiss",
+  aiSuggestErrState: "The suggestion is no longer pending — another reviewer may have acted on it; refresh the queue.",
+  aiSuggestErrNotFound: "The suggestion does not exist — refresh the queue.",
 };
 
 export const dictionaries: Record<Locale, Dictionary> = { ar, en };

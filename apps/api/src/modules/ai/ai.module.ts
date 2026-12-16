@@ -2,9 +2,10 @@
  * PHASE-064 (the module — the waves register their surfaces as they
  * ship; W-249 the port + the registry, W-250 the settings + usage +
  * audit plane, W-252 the copilot chat, W-253 the OCR pipeline, W-254
- * the OCR review board, W-255 the invoice-by-email intake): the AI
- * Copilot & Intelligent Automation family (CR-34 — the
- * register-recorded reversal of the documented non-goal #9).
+ * the OCR review board, W-255 the invoice-by-email intake, W-256 the
+ * GL classification suggester): the AI Copilot & Intelligent
+ * Automation family (CR-34 — the register-recorded reversal of the
+ * documented non-goal #9).
  */
 import { Module } from "@nestjs/common";
 
@@ -28,11 +29,18 @@ import { OcrController } from "./presentation/ocr.controller";
 // billing-webhook precedent, signature-verified) whose handoff lands
 // the attachment in the OCR queue (the SAME confirmation gate).
 import { IntakeController } from "./presentation/intake.controller";
+// PHASE-064 (W-256 — T-08): the suggestions routes — the GL classification
+// proposal + the family's SHARED review plane (the resolve + the board's
+// queue). The deterministic substrate (D-06): no model adapter, no
+// ai_interactions, no cost rows — the staged suggestion is the record.
+import { SuggestionsController } from "./presentation/suggestions.controller";
 import { AiSettingsService } from "./application/ai-settings-service";
 import { AiUsageService } from "./application/ai-usage-service";
 import { CopilotService } from "./application/copilot-service";
 // PHASE-064 (W-253 — T-06): the OCR pipeline service.
 import { OcrService } from "./application/ocr-service";
+// PHASE-064 (W-256 — T-08): the GL classification suggester's service.
+import { ClassificationService } from "./application/classification-service";
 // PHASE-064 (W-255 — the plan-own R-15 wave): the intake service + the
 // inbound email port's default provider (the 041 channel substrate's
 // INBOUND arm — the webhook payload parser).
@@ -41,12 +49,19 @@ import { MODEL_ADAPTER_REGISTRY, resolveAdapterFamily } from "./application/mode
 
 @Module({
   imports: [AuditModule, CommunicationModule, IdentityModule, PurchasingModule],
-  controllers: [AiSettingsController, CopilotController, OcrController, IntakeController],
+  controllers: [
+    AiSettingsController,
+    CopilotController,
+    OcrController,
+    IntakeController,
+    SuggestionsController,
+  ],
   providers: [
     AiSettingsService,
     AiUsageService,
     CopilotService,
     OcrService,
+    ClassificationService,
     IntakeService,
     // PHASE-064 (W-255): the inbound email port — the 041 provider-port
     // family's inbound arm. The default provider (the webhook payload

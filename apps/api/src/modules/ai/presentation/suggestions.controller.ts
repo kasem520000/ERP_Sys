@@ -1,0 +1,131 @@
+/**
+ * PHASE-064 (W-256 — T-08): THE SUGGESTIONS ROUTES — the GL
+ * classification proposal + the family's SHARED review plane (the
+ * phase doc §2 item 3 + acceptance #6):
+ *
+ * - POST /api/v1/ai/suggestions/classification — the proposal API on a
+ *   document line ({partnerId?, itemId?, memo?, memoAr?}) → the
+ *   deterministic ranking over the tenant's own posting history + the
+ *   recorded accept/reject ledger → the STAGED ai_suggestions row
+ *   (type gl_account, status pending) + the proposal back. The
+ *   proposal NEVER bypasses the account validation rules (INV-045
+ *   clause (1) — the accepting act applies the account at the document
+ *   surface, which posts through the existing flows).
+ * - POST /api/v1/ai/suggestions/:id/resolve — THE SHARED review
+ *   endpoint (any suggestion type): {status: accepted|rejected|
+ *   dismissed, note?} under the reviewing user's identity — the
+ *   review-pair law (only pending rows transition); the recorded row
+ *   IS the learning loop.
+ * - GET  /api/v1/ai/suggestions?type=&status= — the review board's
+ *   queue (W-263's board consumes this read).
+ *
+ * THE TRIPLE GATE'S first two legs ride these routes (the OCR
+ * precedent): the family flag `ai.suggest` (the W-248-registered
+ * closed-catalog flag, default OFF) + the permission
+ * `ai.suggestions.review` (the 0234-seeded surface key). The third leg
+ * (the opt-in/cap pre-call gate) DOES NOT APPLY — the deterministic
+ * substrate makes no model call (D-06: no ai_interactions row, no cost
+ * row; the staged suggestion itself is the record), so there is
+ * nothing to spend against the cap.
+ */
+import { Body, Controller, Get, HttpCode, HttpStatus, Param, Post, Query, Req } from "@nestjs/common";
+import type { Request } from "express";
+import { z } from "zod";
+
+import { identityOf, type SessionContext } from "../../../infra/context/session-context";
+import { UnauthenticatedError } from "../../identity/api/identity";
+import { RequirePermissions } from "../../../infra/auth/require-permissions.decorator";
+import { RequireFeature } from "../../../infra/auth/require-feature.decorator";
+import { envelope } from "../../../infra/http/envelope";
+import { ClassificationService } from "../application/classification-service";
+
+function requireTenantIdentity(request: Request): SessionContext & { activeTenantId: string } {
+  const identity = identityOf(request);
+  if (identity === undefined || identity.activeTenantId === null) {
+    throw new UnauthenticatedError();
+  }
+  return identity as SessionContext & { activeTenantId: string };
+}
+
+const UUID = z.string().uuid();
+
+/** The proposal target: the NEW document line's own context — the
+ * partner/item as typed on the line + the bilingual memo. At least one
+ * member is required (an empty target has nothing to rank). */
+const classificationSchema = z
+  .object({
+    partnerId: UUID.optional(),
+    itemId: UUID.optional(),
+    memo: z.string().min(1).max(1000).optional(),
+    memoAr: z.string().min(1).max(1000).optional(),
+  })
+  .refine(
+    (value) =>
+      value.partnerId !== undefined ||
+      value.itemId !== undefined ||
+      value.memo !== undefined ||
+      value.memoAr !== undefined,
+    { message: "at least one of partnerId/itemId/memo/memoAr is required" },
+  );
+
+/** The shared resolve: the review states the 0233 CHECK owns (the
+ * review-pair law — only pending rows transition). */
+const resolveSchema = z.object({
+  status: z.enum(["accepted", "rejected", "dismissed"]),
+  note: z.string().min(1).max(500).nullable().optional(),
+});
+
+const QUEUE_STATUSES = new Set(["pending", "accepted", "rejected", "dismissed"]);
+
+@Controller("api/v1/ai")
+export class SuggestionsController {
+  constructor(private readonly classification: ClassificationService) {}
+
+  @Post("suggestions/classification")
+  @HttpCode(HttpStatus.OK)
+  @RequireFeature("ai.suggest")
+  @RequirePermissions("ai.suggestions.review")
+  async propose(@Req() request: Request, @Body() body: unknown) {
+    const identity = requireTenantIdentity(request);
+    const input = classificationSchema.parse(body);
+    return envelope(
+      await this.classification.suggest({
+        actorId: identity.userId,
+        target: input,
+      }),
+    );
+  }
+
+  @Post("suggestions/:id/resolve")
+  @HttpCode(HttpStatus.OK)
+  @RequireFeature("ai.suggest")
+  @RequirePermissions("ai.suggestions.review")
+  async resolve(@Req() request: Request, @Param("id") id: string, @Body() body: unknown) {
+    const identity = requireTenantIdentity(request);
+    const input = resolveSchema.parse(body ?? {});
+    return envelope(
+      await this.classification.resolve({
+        suggestionId: id,
+        status: input.status,
+        actorId: identity.userId,
+        note: input.note ?? null,
+      }),
+    );
+  }
+
+  @Get("suggestions")
+  @RequireFeature("ai.suggest")
+  @RequirePermissions("ai.suggestions.review")
+  async queue(
+    @Req() request: Request,
+    @Query("status") status?: string,
+    @Query("type") type?: string,
+  ) {
+    requireTenantIdentity(request);
+    const filter =
+      status !== undefined && QUEUE_STATUSES.has(status)
+        ? { status, type }
+        : { status: undefined, type };
+    return envelope(await this.classification.queue(filter));
+  }
+}
