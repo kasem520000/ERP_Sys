@@ -62,6 +62,9 @@ import { ReorderRecommendationService } from "../application/reorder-recommendat
 // PHASE-064 (W-259 — T-11): the cash-flow prediction service (the
 // history-calibrated advisory projection).
 import { CashFlowPredictionService } from "../application/cash-flow-prediction-service";
+// PHASE-064 (W-260 — T-12): the anomaly detection service (the
+// four-axis outlier scoring feeding the 058 fraud queue).
+import { AnomalyService } from "../application/anomaly-service";
 
 function requireTenantIdentity(request: Request): SessionContext & { activeTenantId: string } {
   const identity = identityOf(request);
@@ -129,6 +132,7 @@ export class SuggestionsController {
     private readonly bankMatch: BankMatchService,
     private readonly reorderRecommendations: ReorderRecommendationService,
     private readonly cashFlowPrediction: CashFlowPredictionService,
+    private readonly anomaly: AnomalyService,
   ) {}
 
   @Post("suggestions/classification")
@@ -252,5 +256,24 @@ export class SuggestionsController {
         horizonEnd: input.horizonEnd,
       }),
     );
+  }
+
+  // ---------------------------------------------------------------------
+  // PHASE-064 (W-260 — T-12, dated 2026-12-18): the anomaly detection
+  // run (the four-axis outlier scoring — amounts · accounts · timing ·
+  // partners vs the tenant's own history — feeding the 058 fraud queue
+  // through its OWN case substrate; ADVISORY ONLY: the run reads the
+  // posted ledger and opens cases, it NEVER blocks a posting, never
+  // writes the GL; the cases render on the EXISTING governance fraud
+  // board — the one-owner-per-surface law).
+  // ---------------------------------------------------------------------
+
+  @Post("anomaly/run")
+  @HttpCode(HttpStatus.OK)
+  @RequireFeature("ai.suggest")
+  @RequirePermissions("governance.fraud")
+  async runAnomalyDetection(@Req() request: Request) {
+    const identity = requireTenantIdentity(request);
+    return envelope(await this.anomaly.run({ actorId: identity.userId }));
   }
 }

@@ -446,6 +446,10 @@ describe("PHASE-063 W-240 — (7) the registry rows", () => {
     // 1,788 — the cash-flow prediction's read row (the treasury
     // forecasts adjacency's advisory panel; the forecasts surface's
     // own key).
-    expect(ROUTE_PERMISSIONS).toHaveLength(1_788);
+    // PHASE-064 (W-260, dated 2026-12-18): the pin re-anchored 1,788 →
+    // 1,789 — the anomaly detection run row (the four-axis outlier
+    // scoring feeding the 058 fraud queue; the fraud surface's own
+    // key).
+    expect(ROUTE_PERMISSIONS).toHaveLength(1_789);
   });
 });

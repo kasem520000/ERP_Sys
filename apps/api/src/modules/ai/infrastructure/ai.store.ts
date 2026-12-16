@@ -584,3 +584,38 @@ export async function listApSettlementDelays(
   `)) as unknown as { rows: { delayDays: number }[] };
   return rows.rows.map((row) => row.delayDays);
 }
+
+// ---------------------------------------------------------------------------
+// PHASE-064 (W-260 — T-12, dated 2026-12-18): THE ANOMALY DETECTION'S
+// HISTORY READ (D-06 — the tenant's recent POSTED journal lines with
+// the amounts; the posting-history read's own join shape widened with
+// the amount column — never a parallel computation path).
+// ---------------------------------------------------------------------------
+
+/** One posted journal line as the anomaly kernel reads it (the
+ * account, the partner, the amount, the entry date — the outlier
+ * scoring's own input shape). */
+export interface AnomalyHistoryRow {
+  readonly accountId: string;
+  readonly partnerId: string | null;
+  readonly amount: string;
+  readonly entryDate: string;
+}
+
+/** The tenant's recent POSTED journal lines (newest first — the
+ * caller slices its own evaluation/baseline windows). */
+export async function listAnomalyHistory(
+  limit: number,
+): Promise<readonly AnomalyHistoryRow[]> {
+  const tenantId = requireTenantContext().tenantId;
+  const rows = (await tenantTx().execute(sql`
+    SELECT jl.account_id AS "accountId", jl.partner_id AS "partnerId",
+           jl.amount::text AS amount, je.entry_date AS "entryDate"
+      FROM journal_lines jl
+      JOIN journal_entries je ON je.id = jl.journal_entry_id AND je.tenant_id = jl.tenant_id
+     WHERE jl.tenant_id = ${tenantId} AND je.status = 'POSTED'
+     ORDER BY je.entry_date DESC, je.posted_at DESC, jl.journal_entry_id DESC, jl.line_no DESC
+     LIMIT ${limit}
+  `)) as unknown as { rows: AnomalyHistoryRow[] };
+  return rows.rows;
+}

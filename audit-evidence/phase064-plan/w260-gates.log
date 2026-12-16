@@ -1,0 +1,32 @@
+== W-260 (T-12 — the anomaly detection, api-only) — gates ==
+Wed Dec 16 06:25:00 UTC 2026
+-- the route registry (the jofotara pin inside the unit window) --
+ROUTE_PERMISSIONS 1,788 → 1,789 (+1 — POST /api/v1/ai/anomaly/run; the flag floor ai.suggest + the fraud surface's own 0184-seeded governance.fraud key — the one-owner-per-surface law: the cases render on the EXISTING governance fraud board, NO new web surface)
+PUBLIC_ROUTES 34 (unchanged) · SESSION_ROUTES 73 (unchanged)
+-- api unit (ai + localization: 22 files) --
+ Test Files  22 passed (22)
+      Tests  217 passed (217)
+(ai 93/93 in 12 files — the new anomaly-detection.spec 7/7 [the amount axis (the z-band |z| ≤ 2 → 0 · ≥ 6 → 1 · the linear band between · the thin floor · σ = 0 → 0 · malformed → 0) · the account + partner novelty axes (the partner's OWN history never used this account / the account's OWN history never saw this partner — each thin-floored, the null partner never scores the account axis) · the timing axis (the weekday rarity vs the tenant's own distribution, thin-floored at 20) · the combined = the MAX single signal + the disclosed cut 0.75 + the input-order detection · the service over the fakes (the honest empty < 10 lines · the rule find-or-create by the fixed NAME · the per-account case opens with the dedupe + the audit row per open · the rule never re-created)] · localization 124/124 in 10 files — the jofotara ROUTE_PERMISSIONS pin re-anchored 1,788 → 1,789 with the dated note)
+-- the wave's DB window --
+ ✓ src/__db__/ai/anomaly-detection.db.spec.ts (3 tests)
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+(the fixture tenant 640b0000 — the REAL PostingService: (i) 30 familiar posted lines + the newest anomalous line (a brand-new partner — the partner-axis novelty 1.0) → the run scores the newest 25 against the 6-line baseline, opens ONE case on the account through the 058 queue's OWN substrate [insertCase] referencing the find-or-created AI rule [kind DEVIATION · target GL · the closed params shape], the detail carrying the source + the per-axis scores + the lines · (ii) THE DEDUPE LAW — the second run opens NOTHING (skipped, counted); the rule never re-created · (iii) THE D-06 PROOF [no ai_interactions row, no ai_cost_ledgers row] + THE ADVISORY LAW [the run never wrote a journal line of its own — the fixture's own 62 lines are the whole journal, asserted])
+-- api typecheck (the heap-2560 window; no dev preview running in this sandbox — disclosed) --
+exit 0 (after the catches below)
+-- api lint --
+exit 0
+-- web --
+UNTOUCHED this wave (the cases ride the EXISTING governance fraud board — the one-owner-per-surface law; the standing battery 178 files/1,081 tests at the W-259 head)
+-- fast CLIs --
+docs:validate 35/35 checks passed.
+[check-id-ledger] 0 errors — implemented G 79 · INV 45 · BR 108 (reservations 0 ids)
+[permissions-drift] OK — matrix 477 keys, seed 477 keys
+check:i18n-parity ar=11,280 en=11,280 (unchanged — no web keys this wave)
+-- the catches (disclosed) --
+1. THE MISSING @Inject IMPORT (the first unit run): the service's constructor decorator referenced Inject without the import — the ReferenceError caught at the first run, fixed.
+2. MY OWN WRONG THIN-FLOOR SLICE (the unit battery's catch): the first thin-floor assertion sliced the wrong partner's lines out (history.slice(0, 9) removed a B line, not an A line — partner A still carried 5 lines so the axis rightly stayed 1); fixed with the explicit 4×A + 5×B thin history — the kernel was RIGHT, my test was wrong.
+3. THE MOCK-ARG INDEX (the same run): insertRule's first argument is the tx — the input is calls[0][1], not calls[0][0].
+4. THE READONLY-ARRAY PUSH CLASS (the api typecheck's catch): the byAccount map's value typed as `typeof anomalies` (a readonly array — no push) + the evidence envelope's same shape; re-typed as the explicit mutable arrays.
+5. THE noUncheckedIndexedAccess FLOOR (the same window): weekdayCounts[weekday] += 1 → the ?? 0 belt (the domain's own defensive law).
+6. THE NON-UUID SOURCE IDS (the DB window's catch): the fixture's journal source docIds were plain strings ("hist-0") — the journal_entries.source_id column is uuid-typed; re-anchored to generateUuidV7().

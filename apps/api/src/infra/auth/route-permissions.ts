@@ -10177,6 +10177,34 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/ai/cash-flow/prediction",
     permission: "treasury.forecasts.manage",
   },
+  // PHASE-064 (W-260 — T-12, dated 2026-12-18): THE ANOMALY DETECTION
+  // RUN ROUTE (the phase doc §2 item 5 + G-07 + acceptance #6): POST
+  // /api/v1/ai/anomaly/run (the four-axis deterministic outlier
+  // scoring — amounts [the line's amount vs its OWN account's
+  // population mean + σ, the z-band |z| ≤ 2 → 0 · |z| ≥ 6 → 1] ·
+  // accounts [the partner's OWN history never used this account — the
+  // novelty signal] · timing [the rarity of the line's weekday against
+  // the tenant's own weekday distribution] · partners [the account's
+  // OWN history never saw this partner — the mirror novelty], each
+  // axis thin-history-floored [< 5 samples → 0 · timing < 20 → 0], the
+  // combined = the MAX single signal, the disclosed cut ≥ 0.75] over
+  // the most recent 25 posted lines against the 500-line baseline →
+  // ONE case per anomalous ACCOUNT in the 058 fraud queue through its
+  // OWN substrate [insertCase + the open-case dedupe law — an
+  // ACTIVE-state case for the same rule + subject never duplicates] +
+  // the per-open audit rows; ADVISORY ONLY: the run READS the posted
+  // ledger and opens cases — it NEVER blocks a posting, never writes
+  // the GL [the G-07 feed]; the cases render on the EXISTING
+  // governance fraud board — the one-owner-per-surface law). The flag
+  // floor: the family flag ai.suggest (RequireFeature, default OFF) +
+  // the fraud surface's own 0184-seeded governance.fraud key; NO
+  // opt-in/cap pre-call gate (D-06: no model call, no cost row).
+  // ROUTE_PERMISSIONS 1,788 → 1,789 (+1).
+  {
+    method: "POST",
+    path: "/api/v1/ai/anomaly/run",
+    permission: "governance.fraud",
+  },
 ];
 
 /**

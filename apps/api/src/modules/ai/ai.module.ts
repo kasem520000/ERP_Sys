@@ -62,6 +62,11 @@ import { ReorderRecommendationService } from "./application/reorder-recommendati
 // percentiles over the tenant's own history; D-06: no model call, no
 // interaction row, no cost row).
 import { CashFlowPredictionService } from "./application/cash-flow-prediction-service";
+// PHASE-064 (W-260 — T-12): the anomaly detection service (the
+// four-axis outlier scoring feeding the 058 fraud queue through its
+// OWN case substrate; D-06: no model call, advisory only — never
+// blocks a posting).
+import { AnomalyService } from "./application/anomaly-service";
 // PHASE-064 (W-255 — the plan-own R-15 wave): the intake service + the
 // inbound email port's default provider (the 041 channel substrate's
 // INBOUND arm — the webhook payload parser).
@@ -86,6 +91,7 @@ import { MODEL_ADAPTER_REGISTRY, resolveAdapterFamily } from "./application/mode
     BankMatchService,
     ReorderRecommendationService,
     CashFlowPredictionService,
+    AnomalyService,
     IntakeService,
     // PHASE-064 (W-255): the inbound email port — the 041 provider-port
     // family's inbound arm. The default provider (the webhook payload
