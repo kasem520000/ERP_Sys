@@ -1,0 +1,14 @@
+== W-254 (T-07) the OCR review surface — gates ==
+Wed Dec 16 04:04:41 UTC 2026
+-- contracts --
+Tests 70 passed (70) — after the two NAV_ITEMS pin re-anchors (199 → 200, the W-252 sites, the same-increment pin-site law)
+-- web --
+typecheck 0 (after the ConfidenceChip extra-prop catch) · lint 0
+-- the ocr web specs --
+Tests 9 passed (9) — the nav-rows + the board specs
+-- fast CLIs --
+i18n 11,223 = 11,223 (+69 ×2) · docs 35/35
+-- the catches (disclosed) --
+1. THE NAV-REGISTRY PIN SITES: the two 199-pins (R1 + the pos P1) not yet re-anchored by the wave's author — re-anchored with the dated notes in this increment
+2. THE CONFIDENCECHIP EXTRA PROP (fieldId not in the component's props) — the web typecheck caught it; removed
+3. THE WEB TEST PATH CLASS: the web tests live at components/__tests__ (NO src prefix) — the direct vitest filter must drop the src/ (the no-test-files-found trap)

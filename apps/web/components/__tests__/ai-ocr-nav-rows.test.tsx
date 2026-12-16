@@ -1,0 +1,61 @@
+import { describe, expect, it } from "vitest";
+
+/**
+ * PHASE-064 (W-254 — T-07, D-12) — the OCR review board's registry row
+ * (the NAV_ITEMS contract is BINDING data: the sidebar, the command
+ * menu and the mobile tabs all consume it — these pins keep the AI
+ * family's second row exactly as the wave declared it):
+ *
+ * - THE DECLARED ROW: ai.ocr — the W-248-registered closed-catalog flag
+ *   `ai.ocr` (default OFF, BUSINESS+ENTERPRISE) + the family's
+ *   0234-seeded surface key `ai.ocr.use`, the EIGHTEENTH group الذكاء
+ *   الاصطناعي (the second of the plan's NAV budget +5).
+ * - BOTH LABEL SIDES present (real Arabic on the ar side — Arabic-first).
+ * - THE COUNTS: NAV_ITEMS 199 → 200 · NAV_GROUPS 18 unchanged (the
+ *   group itself landed at W-252).
+ * - THE NO-AUTO-WRITE NOTE: the row's surface is the REVIEW queue —
+ *   the accept act creates an AP DRAFT through the existing AP service
+ *   under the confirming user's identity (the registry row is never a
+ *   posting authority, INV-045 clause (1)).
+ */
+import { NAV_GROUPS, NAV_ITEMS } from "@erp/contracts";
+
+describe("PHASE-064 W-254 — the OCR review board navigation row (the AI family's second)", () => {
+  it("the declared row carries its exact id, route, feature key and the family's surface key", () => {
+    const row = NAV_ITEMS.find((item) => item.id === "ai.ocr");
+    expect(row, "the ai.ocr registry row exists").toBeDefined();
+    expect(row).toMatchObject({
+      id: "ai.ocr",
+      parentGroup: "ai",
+      route: "/ai/ocr",
+      featureKey: "ai.ocr",
+      permission: "ai.ocr.use",
+      branchScoped: false,
+      archetype: "list-search",
+    });
+    // BOTH LABEL SIDES (Arabic-first — the nav payload carries both so
+    // a locale switch never refetches).
+    expect(row!.label.ar).toBe("فواتير الموردين الواردة");
+    expect(row!.label.en).toBe("Supplier invoice OCR");
+    // The file-up glyph is an EXISTING registry icon (the imports-hub's
+    // own document-upload glyph — the registry carries no file-scan
+    // glyph; non-directional, never mirrors).
+    expect(row!.icon).toBe("file-up");
+    // The AI family's binding order: the copilot first, the OCR second.
+    expect(row!.order).toBeGreaterThan(NAV_ITEMS.find((item) => item.id === "ai.copilot")!.order);
+  });
+
+  it("the EIGHTEENTH group carries BOTH family rows (the copilot + the OCR board)", () => {
+    const group = NAV_GROUPS.find((entry) => entry.id === "ai");
+    expect(group).toBeDefined();
+    expect(group!.label.ar).toBe("الذكاء الاصطناعي");
+    expect(group!.label.en).toBe("AI");
+    const familyRows = NAV_ITEMS.filter((item) => item.parentGroup === "ai");
+    expect(familyRows.map((row) => row.id)).toEqual(["ai.copilot", "ai.ocr"]);
+  });
+
+  it("the counts: NAV_ITEMS 199 → 200 (the plan's NAV budget's second of the +5) · NAV_GROUPS 18 unchanged", () => {
+    expect(NAV_ITEMS).toHaveLength(200);
+    expect(NAV_GROUPS).toHaveLength(18);
+  });
+});

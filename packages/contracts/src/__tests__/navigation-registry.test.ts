@@ -81,7 +81,11 @@ describe("PHASE-060 W-188 the navigation registry (T-15 — the OA-04 ⌘K audit
     // 17 → 18) + its FIRST row (NAV_ITEMS 198 → 199: ai.copilot — the AI
     // copilot board, the W-248-registered ai.copilot flag + the
     // 0234-seeded ai.copilot.use key, D-12's NAV budget's first of the +5).
-    expect(NAV_ITEMS).toHaveLength(199);
+    // PHASE-064 (W-254 — T-07, dated 2026-12-16): the pin re-anchored
+    // 199 → 200 — the family's SECOND row ai.ocr (the supplier-invoice
+    // OCR review queue; the pin-site sweep law honored in the SAME
+    // increment as the nav row).
+    expect(NAV_ITEMS).toHaveLength(200);
     expect(NAV_GROUPS).toHaveLength(18);
     // No duplicate ids, no orphan rows (every item's parentGroup exists).
     const ids = new Set(NAV_ITEMS.map((item) => item.id));
@@ -203,7 +207,9 @@ describe("PHASE-061 W-203 the pos navigation group (T-13 — the OA-04 ⌘K audi
     // AI family's EIGHTEENTH group `ai` (inserted LAST, after pricing) +
     // its first row ai.copilot (the pos pins re-anchored in the same
     // increment, the pin-site law).
-    expect(NAV_ITEMS).toHaveLength(199);
+    // PHASE-064 (W-254 — T-07, dated 2026-12-16): re-anchored 199 → 200
+    // (the family's second row ai.ocr — the same-increment pin-site law).
+    expect(NAV_ITEMS).toHaveLength(200);
     expect(NAV_GROUPS).toHaveLength(18);
     expect(NAV_GROUPS.map((group) => group.id)).toEqual([
       "home",

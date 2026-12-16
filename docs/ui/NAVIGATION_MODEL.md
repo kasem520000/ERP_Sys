@@ -1,6 +1,6 @@
 # Navigation Model
 
-> **Status:** STABLE · **Owner:** Design System Architecture · **Updated:** 2026-12-16 (PHASE-064 W-252 — §1.22 the AI registry additions, NAV_ITEMS 198→199 · NAV_GROUPS 17→18 — the EIGHTEENTH group الذكاء الاصطناعي/AI + the copilot board, the first of the plan's NAV budget +5) · 2026-12-15 (PHASE-063 W-242 — §1.21 the localization registry additions, NAV_ITEMS 195→198 · NAV_GROUPS 17 unchanged — the three rows landed at their own waves W-236/W-239/W-242, documented at the phase's docs canon) · 2026-12-14 (PHASE-062 W-225 — §1.20 the ux registry additions, NAV_ITEMS 191→195 · NAV_GROUPS 17 unchanged) · 2026-12-14 (PHASE-061 W-205 — §1.19 the pos registry additions, NAV_ITEMS 188→191 · NAV_GROUPS 16→17) · 2026-11-11 (PHASE-035 / PHASE-036 / PHASE-038 / PHASE-039) · 2026-11-12 (PHASE-042 — the manufacturing execution group, §1.8) · 2026-11-13 (PHASE-043 — the planning surfaces, §1.10) · 2026-12-09 (PHASE-058 W-148 — the governance group + the settings federation trio, §1.17) · 2026-12-12 (PHASE-060 W-189 — the CRM + pricing groups + the nine sales-depth rows + the customer portal's own shell, §1.18)
+> **Status:** STABLE · **Owner:** Design System Architecture · **Updated:** 2026-12-17 (PHASE-064 W-254 — §1.22 the AI registry additions extended, NAV_ITEMS 199→200 — the OCR review board, the second of the plan's NAV budget +5) · 2026-12-16 (PHASE-064 W-252 — §1.22 the AI registry additions, NAV_ITEMS 198→199 · NAV_GROUPS 17→18 — the EIGHTEENTH group الذكاء الاصطناعي/AI + the copilot board, the first of the plan's NAV budget +5) · 2026-12-15 (PHASE-063 W-242 — §1.21 the localization registry additions, NAV_ITEMS 195→198 · NAV_GROUPS 17 unchanged — the three rows landed at their own waves W-236/W-239/W-242, documented at the phase's docs canon) · 2026-12-14 (PHASE-062 W-225 — §1.20 the ux registry additions, NAV_ITEMS 191→195 · NAV_GROUPS 17 unchanged) · 2026-12-14 (PHASE-061 W-205 — §1.19 the pos registry additions, NAV_ITEMS 188→191 · NAV_GROUPS 16→17) · 2026-11-11 (PHASE-035 / PHASE-036 / PHASE-038 / PHASE-039) · 2026-11-12 (PHASE-042 — the manufacturing execution group, §1.8) · 2026-11-13 (PHASE-043 — the planning surfaces, §1.10) · 2026-12-09 (PHASE-058 W-148 — the governance group + the settings federation trio, §1.17) · 2026-12-12 (PHASE-060 W-189 — the CRM + pricing groups + the nine sales-depth rows + the customer portal's own shell, §1.18)
 
 How users move through the platform: the information architecture, the entitlement-driven
 navigation registry, the command menu as universal navigation, back/deep-link behavior,
@@ -277,10 +277,10 @@ prints — the localization family's per-user rendering preferences ride the ses
 plane + the 062 preference surfaces on EVERY plan, never a permission wall (the 062
 accessibility-floor precedent).
 
-### 1.22 PHASE-064 registry additions (AI Copilot & Intelligent Automation, the wave W-252)
+### 1.22 PHASE-064 registry additions (AI Copilot & Intelligent Automation, the waves W-252 + W-254)
 
-THE EIGHTEENTH GROUP + the family's first row (D-12's own NAV budget: five items at
-their waves — the copilot at W-252; the OCR queue, the suggestions review, the AI
+THE EIGHTEENTH GROUP + the family's first two rows (D-12's own NAV budget: five items at
+their waves — the copilot at W-252; the OCR queue at W-254; the suggestions review, the AI
 settings + the audit at theirs). Same resolution rule as every item —
 `entitlement(featureKey)` AND `permission(user, branch)`; the feature keys are the
 W-248-registered closed-catalog flags (migration 0234 §2 — template-composable,
@@ -288,7 +288,8 @@ BUSINESS+ENTERPRISE grant, STARTER the declared neutral zero, ALL default OFF: t
 tenant opt-in + the flags + the cap stand together, INV-045's three floors) and the
 permissions are the 0234-seeded matrix rows (matrix §3.40 — the `ai.*` family).
 Mirrors `packages/contracts/src/navigation.ts` (NAV_ITEMS 198 → 199 · NAV_GROUPS
-17 → 18 — the first group insertion since PHASE-061's SEVENTEENTH). ⌘K + the sidebar
+17 → 18 — the first group insertion since PHASE-061's SEVENTEENTH; W-254 extends
+199 → 200, the family's second row). ⌘K + the sidebar
 + the mobile tabs all consume the same registry rows (OA-04); the anomaly cases ride
 the 058 governance board, the cash-flow panel the treasury forecasts adjacency, the
 bank-match the existing reconciliation screen, the reorder the MRP board — NO items
@@ -297,6 +298,7 @@ for those (the one-owner-per-surface law, D-12's own letter).
 | id | Group | Label (AR / EN) | featureKey | permission | archetype |
 |----|-------|-----------------|------------|------------|-----------|
 | `ai.copilot` | 18 الذكاء الاصطناعي | المساعد الذكي / AI Copilot | `ai.copilot` | `ai.copilot.use` | Dashboard (§1) — route `/ai/copilot`, order 10 (the family's first row): THE AI COPILOT BOARD (W-252 — the chat surface over `POST /api/v1/ai/copilot/ask`: the question + the tool-backed answer cards with their SOURCE LINKS [the executed tools' report anchors, the drill-down into the report workspace at the exact window the tool ran] + the distinct refusal cards [the copilot refuses rather than improvises — acceptance #4's refusal law: every answer is tool-backed] + the typed AI error surfaces localized [the opt-in floor · the cost cap · the degraded provider] + the no-financial-advice disclaimer + the audit transparency note; the `sparkles` glyph is a NON-DIRECTIONAL registry icon, tested AR+EN like every nav icon) |
+| `ai.ocr` | 18 الذكاء الاصطناعي | فواتير الموردين الواردة / Supplier invoice OCR | `ai.ocr` | `ai.ocr.use` | List-Search (§2) — route `/ai/ocr`, order 20 (the family's second row): THE OCR REVIEW BOARD (W-254 — the review queue over the staged `ai_suggestions` rows [type `ocr_invoice_draft`, GET `/api/v1/ai/ocr/queue`]: the supplier-match PROPOSAL card + the overall confidence badge per row, the review drawer with THE FIELD-LEVEL CONFIDENCE HIGHLIGHTING [each field's confidence < 0.8 → the amber highlight + the confidence badge; ≥ 0.8 → the green badge], the editable fields [the supplier picker — the proposal pre-filled + a manual supplier id · the invoice no/date/due/currency · the branch · the lines editor with the expense account per line], and the accept/reject/dismiss acts [POST `/ocr/suggestions/:id/confirm|discard|reject`] — the accept creates the AP DRAFT through the EXISTING SupplierInvoiceService under the confirming user's identity [INV-045's no-auto-write floor — the DRAFT, never auto-posted; posting rides the existing AP flow], the upload path over POST `/api/v1/ai/ocr/ingest`; the `file-up` glyph is an EXISTING NON-DIRECTIONAL registry icon [the imports-hub's own document-upload glyph], tested AR+EN like every nav icon) |
 
 **THE VANISHING LAW (the AI row):** an unflagged tenant NEVER sees the group (the
 0234 flags' default OFF — an unflagged tenant gets the typed feature refusal at the
@@ -305,7 +307,12 @@ NEITHER the row NOR the board. **THE DUAL-SCOPING LAW (INV-045 clause (3), the r
 own disclosure):** the row's permission gates the SURFACE only — every tool call
 inside the copilot re-checks the acting user's OWN data permissions (a user without
 `sales.statements.read` can open the board but a customer-statement ask REFUSES with
-no data leak; the registry row is never a data grant).
+no data leak; the registry row is never a data grant). **THE W-254 EXTENSION (the
+OCR row, the same law):** a flagged tenant whose session lacks `ai.ocr.use` sees
+NEITHER the OCR row NOR the board — and the board's own accept act executes under
+the confirming user's identity with the surface key re-checked at the api (the
+confirm creates a DRAFT only; the suggestion review states are the tenant's own
+ledger, never a client-side guess).
 
 ### 1.1 v2.0 registry additions (Blueprint v2.0)
 

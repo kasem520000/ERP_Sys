@@ -3216,6 +3216,39 @@ export const NAV_ITEMS: readonly NavItem[] = [
     archetype: "dashboard",
     order: 10,
   },
+  // PHASE-064 (W-254 — T-07, D-12, dated 2026-12-17): THE OCR REVIEW
+  // BOARD — the AI family's SECOND item (the plan's NAV budget's second
+  // of the +5): فواتير الموردين الواردة / Supplier invoice OCR — the
+  // review queue over the staged ai_suggestions (type
+  // ocr_invoice_draft): the supplier-match PROPOSAL card + the overall
+  // confidence per row, the review drawer with THE FIELD-LEVEL
+  // CONFIDENCE HIGHLIGHTING (each field's confidence < 0.8 → the amber
+  // highlight + the badge; ≥ 0.8 → the green badge), the editable
+  // fields (the supplier picker [the proposal + a manual id] · the
+  // invoice no/date/due/currency · the lines editor with the expense
+  // account per line), and the accept/reject/dismiss acts — the accept
+  // creates the AP DRAFT through the EXISTING SupplierInvoiceService
+  // under the confirming user's identity (INV-045's no-auto-write floor
+  // proven at the W-253 DB spec; posting rides the existing AP flow).
+  // featureKey the W-248-registered closed-catalog flag `ai.ocr`
+  // (default OFF, BUSINESS+ENTERPRISE, the F1 underscore law);
+  // permission the family's 0234-seeded surface key `ai.ocr.use`. The
+  // `file-up` glyph is an EXISTING registry icon (the imports-hub's own
+  // document-upload glyph — non-directional, tested AR+EN like every
+  // nav icon; the registry carries no file-scan glyph, the task's own
+  // existing-icon fallback). NAV_ITEMS 199 → 200.
+  {
+    id: "ai.ocr",
+    parentGroup: "ai",
+    label: { ar: "فواتير الموردين الواردة", en: "Supplier invoice OCR" },
+    icon: "file-up",
+    route: "/ai/ocr",
+    featureKey: "ai.ocr",
+    permission: "ai.ocr.use",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 20,
+  },
 ];
 
 /**

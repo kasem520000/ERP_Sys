@@ -11828,6 +11828,84 @@ export interface Dictionary {
   aiCopilotFlagOffNote: string;
   aiCopilotDisclaimerTitle: string;
   aiCopilotDisclaimer: string;
+  /** PHASE-064 (W-254 — T-07): the OCR review board's labels — the
+   * review queue over the staged ai_suggestions (type
+   * ocr_invoice_draft): the supplier-match proposal card + the overall
+   * confidence, the review drawer with the FIELD-LEVEL CONFIDENCE
+   * HIGHLIGHTING (each field's confidence < 0.8 → the amber highlight +
+   * the badge; ≥ 0.8 → the green badge), the editable fields, the
+   * accept/reject/dismiss acts (the accept creates the AP DRAFT through
+   * the existing AP flow), the upload path, and the typed AI error
+   * surfaces localized. */
+  aiOcrTitle: string;
+  aiOcrSubtitle: string;
+  aiOcrAuditNote: string;
+  aiOcrEmpty: string;
+  aiOcrStatusFilterLabel: string;
+  aiOcrStatusAll: string;
+  aiOcrStatusPending: string;
+  aiOcrStatusAccepted: string;
+  aiOcrStatusRejected: string;
+  aiOcrStatusDismissed: string;
+  aiOcrSourceInline: string;
+  aiOcrSourceEmailIntake: string;
+  aiOcrRowSupplierLabel: string;
+  aiOcrRowInvoiceNoLabel: string;
+  aiOcrRowDateLabel: string;
+  aiOcrRowAmountLabel: string;
+  aiOcrRowConfidenceLabel: string;
+  aiOcrProposalTitle: string;
+  aiOcrProposalNone: string;
+  aiOcrProposalScoreLabel: string;
+  aiOcrReviewAction: string;
+  aiOcrDrawerTitle: string;
+  aiOcrFieldConfidenceLabel: string;
+  aiOcrFieldLowConfidenceNote: string;
+  aiOcrTotalsTitle: string;
+  aiOcrNetTotalLabel: string;
+  aiOcrVatTotalLabel: string;
+  aiOcrGrossTotalLabel: string;
+  aiOcrSupplierLabel: string;
+  aiOcrSupplierManualLabel: string;
+  aiOcrSupplierManualHint: string;
+  aiOcrBranchLabel: string;
+  aiOcrInvoiceNoLabel: string;
+  aiOcrInvoiceDateLabel: string;
+  aiOcrDueDateLabel: string;
+  aiOcrCurrencyLabel: string;
+  aiOcrLinesTitle: string;
+  aiOcrLineDescriptionLabel: string;
+  aiOcrLineQtyLabel: string;
+  aiOcrLineUnitPriceLabel: string;
+  aiOcrLineAccountLabel: string;
+  aiOcrLineAccountRequired: string;
+  aiOcrAcceptAction: string;
+  aiOcrRejectAction: string;
+  aiOcrDismissAction: string;
+  aiOcrReasonLabel: string;
+  aiOcrAcceptBusy: string;
+  aiOcrDraftCreatedTitle: string;
+  aiOcrDraftCreatedNote: string;
+  aiOcrDismissedNotice: string;
+  aiOcrRejectedNotice: string;
+  aiOcrUploadTitle: string;
+  aiOcrUploadHint: string;
+  aiOcrUploadAction: string;
+  aiOcrUploadBusy: string;
+  aiOcrUploadWrongType: string;
+  aiOcrUploadDone: string;
+  aiOcrLoadingQueue: string;
+  aiOcrErrorTitle: string;
+  aiOcrErrNotOptedIn: string;
+  aiOcrErrCostCap: string;
+  aiOcrErrProviderUnavailable: string;
+  aiOcrErrProviderMisconfigured: string;
+  aiOcrErrState: string;
+  aiOcrErrNotFound: string;
+  aiOcrErrForbidden: string;
+  aiOcrErrGeneric: string;
+  aiOcrFlagOffTitle: string;
+  aiOcrFlagOffNote: string;
 }
 
 const ar: Dictionary = {
@@ -23527,6 +23605,79 @@ const ar: Dictionary = {
   aiCopilotFlagOffNote: "خطة هذا المستأجر لا تشمل ميزة المساعد الذكي — يفعّلها المالك من إعدادات الذكاء الاصطناعي بعد ترقية الخطة.",
   aiCopilotDisclaimerTitle: "إخلاء مسؤولية — لا نصيحة مالية",
   aiCopilotDisclaimer: "يعمل المساعد الذكي كأداة استعلام عن وقائع محاسبية موثقة فقط — وهو ليس مستشاراً مالياً ولا استثمارياً ولا ائتمانياً، ولا تُعدّ إجاباته توصية أو قراراً. القرارات المالية مسؤوليتك أنت أو مستشارك المؤهل.",
+  // PHASE-064 (W-254 — T-07): the OCR review board's labels (the review
+  // queue over the staged ai_suggestions — the proposal card + the
+  // field-level confidence highlighting + the accept/reject/dismiss acts
+  // + the upload path + the typed AI error surfaces localized).
+  aiOcrTitle: "فواتير الموردين الواردة (قراءة ضوئية)",
+  aiOcrSubtitle: "قائمة مراجعة الفواتير المستخرجة ضوئياً — مطابقة المورد مقترحة لا أكثر، والحسم للمستخدم، والقبول ينشئ مسودة فاتورة مورد عبر مسار الذمة القائم",
+  aiOcrAuditNote: "الشفافية: كل استخراج يُسجَّل في سجل تدقيق الذكاء الاصطناعي الخاص بالمستأجر مع تكلفته، ولا تُنشأ أي قيمة محاسبية إلا بقبولك أنت.",
+  aiOcrEmpty: "لا فواتير في قائمة المراجعة — ارفع صورة فاتورة أو PDF لبدء الاستخراج.",
+  aiOcrStatusFilterLabel: "حالة المراجعة",
+  aiOcrStatusAll: "الكل",
+  aiOcrStatusPending: "منتظرة",
+  aiOcrStatusAccepted: "مقبولة",
+  aiOcrStatusRejected: "مرفوضة",
+  aiOcrStatusDismissed: "متجاهلة",
+  aiOcrSourceInline: "رفع مباشر",
+  aiOcrSourceEmailIntake: "بريد وارد",
+  aiOcrRowSupplierLabel: "المورد",
+  aiOcrRowInvoiceNoLabel: "رقم الفاتورة",
+  aiOcrRowDateLabel: "التاريخ",
+  aiOcrRowAmountLabel: "الإجمالي",
+  aiOcrRowConfidenceLabel: "الثقة الكلية",
+  aiOcrProposalTitle: "مطابقة المورد المقترحة",
+  aiOcrProposalNone: "لا اقتراح مطابقة — اختر المورد يدوياً عند المراجعة",
+  aiOcrProposalScoreLabel: "درجة المطابقة",
+  aiOcrReviewAction: "مراجعة",
+  aiOcrDrawerTitle: "مراجعة الفاتورة المستخرجة",
+  aiOcrFieldConfidenceLabel: "الثقة",
+  aiOcrFieldLowConfidenceNote: "حقول منخفضة الثقة (أقل من 0.8) معلَّمة بالكهرماني — راجعها قبل القبول.",
+  aiOcrTotalsTitle: "الإجماليات المستخرجة",
+  aiOcrNetTotalLabel: "الصافي",
+  aiOcrVatTotalLabel: "الضريبة",
+  aiOcrGrossTotalLabel: "الإجمالي مع الضريبة",
+  aiOcrSupplierLabel: "المورد",
+  aiOcrSupplierManualLabel: "معرّف مورد يدوي (اختياري — يتجاوز القائمة)",
+  aiOcrSupplierManualHint: "استخدمه إذا كان المورد غير مدرج في القائمة أعلاه.",
+  aiOcrBranchLabel: "الفرع",
+  aiOcrInvoiceNoLabel: "رقم الفاتورة",
+  aiOcrInvoiceDateLabel: "تاريخ الفاتورة",
+  aiOcrDueDateLabel: "تاريخ الاستحقاق",
+  aiOcrCurrencyLabel: "العملة",
+  aiOcrLinesTitle: "بنود الفاتورة",
+  aiOcrLineDescriptionLabel: "الوصف",
+  aiOcrLineQtyLabel: "الكمية",
+  aiOcrLineUnitPriceLabel: "سعر الوحدة",
+  aiOcrLineAccountLabel: "حساب المصروف",
+  aiOcrLineAccountRequired: "اختر حساب المصروف لكل بند قبل القبول — الاستخراج لا يعرفه.",
+  aiOcrAcceptAction: "قبول وإنشاء مسودة",
+  aiOcrRejectAction: "رفض",
+  aiOcrDismissAction: "تجاهل",
+  aiOcrReasonLabel: "السبب (اختياري)",
+  aiOcrAcceptBusy: "جارٍ إنشاء المسودة…",
+  aiOcrDraftCreatedTitle: "أُنشئت مسودة فاتورة المورد",
+  aiOcrDraftCreatedNote: "الترحيل لا يتم من هنا — تابع المسودة عبر مسار الحسابات الدائنة القائم (المطابقة الثلاثية ثم الاعتماد ثم الترحيل).",
+  aiOcrDismissedNotice: "تم تجاهل الاقتراح — لا قيمة محاسبية أُنشئت.",
+  aiOcrRejectedNotice: "تم رفض الاقتراح — لا قيمة محاسبية أُنشئت.",
+  aiOcrUploadTitle: "رفع فاتورة مورد",
+  aiOcrUploadHint: "صورة (PNG/JPEG) أو PDF — يُستخرج المحتوى بدرجات ثقة لكل حقل ثم ينضم لقائمة المراجعة.",
+  aiOcrUploadAction: "رفع صورة أو PDF",
+  aiOcrUploadBusy: "جارٍ الاستخراج…",
+  aiOcrUploadWrongType: "نوع الملف غير مدعوم — استخدم PNG أو JPEG أو PDF.",
+  aiOcrUploadDone: "تم الاستخراج — انضمت الفاتورة لقائمة المراجعة بانتظار مراجعتك.",
+  aiOcrLoadingQueue: "جارٍ تحميل القائمة…",
+  aiOcrErrorTitle: "تعذّر إتمام العملية",
+  aiOcrErrNotOptedIn: "الذكاء الاصطناعي غير مفعّل لهذا المستأجر — يفعّله المالك من إعدادات الذكاء الاصطناعي.",
+  aiOcrErrCostCap: "استُهلك السقف الشهري لتكلفة الذكاء الاصطناعي للمستأجر — يرفعه المالك.",
+  aiOcrErrProviderUnavailable: "مزوّد القراءة الضوئية غير متاح — لا تُختلق فاتورة أبداً، أعد المحاولة لاحقاً.",
+  aiOcrErrProviderMisconfigured: "إعداد مزوّد الذكاء الاصطناعي غير مكتمل — راجع إعدادات الذكاء الاصطناعي.",
+  aiOcrErrState: "الاقتراح لم يعد في حالة الانتظار — ربما راجعه مستخدم آخر؛ حدِّث القائمة.",
+  aiOcrErrNotFound: "الاقتراح غير موجود — ربما حُذف أو أن المعرّف غير صحيح؛ حدِّث القائمة.",
+  aiOcrErrForbidden: "لا تحمل صلاحية استخدام القراءة الضوئية (ai.ocr.use) — تواصل مع مالك المستأجر.",
+  aiOcrErrGeneric: "حدث خطأ غير متوقع — أعد المحاولة.",
+  aiOcrFlagOffTitle: "القراءة الضوئية للفواتير غير مفعّلة",
+  aiOcrFlagOffNote: "خطة هذا المستأجر لا تشمل ميزة القراءة الضوئية — يفعّلها المالك من إعدادات الذكاء الاصطناعي بعد ترقية الخطة.",
 };
 
 const en: Dictionary = {
@@ -35245,6 +35396,79 @@ const en: Dictionary = {
   aiCopilotFlagOffNote: "This tenant's plan does not include the AI copilot — the owner enables it in the AI settings after upgrading the plan.",
   aiCopilotDisclaimerTitle: "Disclaimer — no financial advice",
   aiCopilotDisclaimer: "The AI copilot is a factual accounting query tool only — it is not a financial, investment, or credit advisor, and its answers are never a recommendation or a decision. Financial decisions are yours and your qualified advisor's.",
+  // PHASE-064 (W-254 — T-07): the OCR review board's labels (the review
+  // queue over the staged ai_suggestions — the proposal card + the
+  // field-level confidence highlighting + the accept/reject/dismiss acts
+  // + the upload path + the typed AI error surfaces localized).
+  aiOcrTitle: "Supplier invoice OCR (inbound)",
+  aiOcrSubtitle: "The review queue of the optically-extracted invoices — the supplier match is a proposal only, you dispose, and the accept creates a supplier-invoice DRAFT through the existing AP flow",
+  aiOcrAuditNote: "Transparency: every extraction lands in the tenant's AI audit ledger with its cost, and no accounting value is ever created except by your own acceptance.",
+  aiOcrEmpty: "No invoices in the review queue — upload an invoice photo or PDF to start an extraction.",
+  aiOcrStatusFilterLabel: "Review status",
+  aiOcrStatusAll: "All",
+  aiOcrStatusPending: "Pending",
+  aiOcrStatusAccepted: "Accepted",
+  aiOcrStatusRejected: "Rejected",
+  aiOcrStatusDismissed: "Dismissed",
+  aiOcrSourceInline: "Direct upload",
+  aiOcrSourceEmailIntake: "Inbound email",
+  aiOcrRowSupplierLabel: "Supplier",
+  aiOcrRowInvoiceNoLabel: "Invoice no.",
+  aiOcrRowDateLabel: "Date",
+  aiOcrRowAmountLabel: "Total",
+  aiOcrRowConfidenceLabel: "Overall confidence",
+  aiOcrProposalTitle: "Proposed supplier match",
+  aiOcrProposalNone: "No match proposal — pick the supplier manually at review",
+  aiOcrProposalScoreLabel: "Match score",
+  aiOcrReviewAction: "Review",
+  aiOcrDrawerTitle: "Review the extracted invoice",
+  aiOcrFieldConfidenceLabel: "Confidence",
+  aiOcrFieldLowConfidenceNote: "Low-confidence fields (below 0.8) are amber-highlighted — review them before accepting.",
+  aiOcrTotalsTitle: "Extracted totals",
+  aiOcrNetTotalLabel: "Net",
+  aiOcrVatTotalLabel: "VAT",
+  aiOcrGrossTotalLabel: "Gross (incl. VAT)",
+  aiOcrSupplierLabel: "Supplier",
+  aiOcrSupplierManualLabel: "Manual supplier id (optional — overrides the list)",
+  aiOcrSupplierManualHint: "Use it when the supplier is not listed above.",
+  aiOcrBranchLabel: "Branch",
+  aiOcrInvoiceNoLabel: "Invoice no.",
+  aiOcrInvoiceDateLabel: "Invoice date",
+  aiOcrDueDateLabel: "Due date",
+  aiOcrCurrencyLabel: "Currency",
+  aiOcrLinesTitle: "Invoice lines",
+  aiOcrLineDescriptionLabel: "Description",
+  aiOcrLineQtyLabel: "Qty",
+  aiOcrLineUnitPriceLabel: "Unit price",
+  aiOcrLineAccountLabel: "Expense account",
+  aiOcrLineAccountRequired: "Pick the expense account for every line before accepting — the extraction cannot know it.",
+  aiOcrAcceptAction: "Accept and create draft",
+  aiOcrRejectAction: "Reject",
+  aiOcrDismissAction: "Dismiss",
+  aiOcrReasonLabel: "Reason (optional)",
+  aiOcrAcceptBusy: "Creating the draft…",
+  aiOcrDraftCreatedTitle: "The supplier-invoice DRAFT was created",
+  aiOcrDraftCreatedNote: "Posting never happens here — carry the draft through the existing AP flow (the three-way match, then approval, then posting).",
+  aiOcrDismissedNotice: "The suggestion was dismissed — no accounting value was created.",
+  aiOcrRejectedNotice: "The suggestion was rejected — no accounting value was created.",
+  aiOcrUploadTitle: "Upload a supplier invoice",
+  aiOcrUploadHint: "A photo (PNG/JPEG) or a PDF — the content is extracted with per-field confidences and joins the review queue.",
+  aiOcrUploadAction: "Upload a photo or PDF",
+  aiOcrUploadBusy: "Extracting…",
+  aiOcrUploadWrongType: "Unsupported file type — use PNG, JPEG, or PDF.",
+  aiOcrUploadDone: "Extraction done — the invoice joined the review queue awaiting your review.",
+  aiOcrLoadingQueue: "Loading the queue…",
+  aiOcrErrorTitle: "The operation could not complete",
+  aiOcrErrNotOptedIn: "AI is not enabled for this tenant — the owner enables it in the AI settings.",
+  aiOcrErrCostCap: "The tenant's monthly AI cost cap is exhausted — the owner raises it.",
+  aiOcrErrProviderUnavailable: "The OCR provider is unavailable — an invoice is never fabricated; retry later.",
+  aiOcrErrProviderMisconfigured: "The AI provider configuration is incomplete — review the AI settings.",
+  aiOcrErrState: "The suggestion is no longer pending — another reviewer may have acted on it; refresh the queue.",
+  aiOcrErrNotFound: "The suggestion does not exist — refresh the queue.",
+  aiOcrErrForbidden: "You do not carry the OCR permission (ai.ocr.use) — contact the tenant owner.",
+  aiOcrErrGeneric: "An unexpected error occurred — retry.",
+  aiOcrFlagOffTitle: "Invoice OCR is not enabled",
+  aiOcrFlagOffNote: "This tenant's plan does not include the OCR feature — the owner enables it in the AI settings after upgrading the plan.",
 };
 
 export const dictionaries: Record<Locale, Dictionary> = { ar, en };
