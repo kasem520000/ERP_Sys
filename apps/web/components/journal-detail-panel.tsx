@@ -30,6 +30,7 @@ import { journalNarrative } from "../lib/accountant-polish";
 import { getDictionary, type Locale } from "../i18n/dictionaries";
 import type {
   AccountRow,
+  AiNarrationResult,
   JournalEntryRow,
   JournalLineRow,
   JournalSpecView,
@@ -64,6 +65,7 @@ export function JournalDetailPanel({
   canPost,
   canReverse,
   tafqeet,
+  narrationEnabled = false,
 }: {
   locale: Locale;
   journalId: string;
@@ -81,6 +83,15 @@ export function JournalDetailPanel({
    * unflagged tenant or a typed narrator refusal renders NO row —
    * the pending rider rides while the sign-off record is PENDING). */
   tafqeet?: TafqeetLine | null;
+  /** PHASE-064 (W-261 — T-13, PP-16): the entry-narrative floor —
+   * FAIL-CLOSED OFF: the «why this entry exists» act renders ONLY
+   * for a tenant carrying the ai.suggest family flag AND a session
+   * carrying the journal surface's own view key (a failed/un-wired
+   * read keeps the panel EXACTLY as before; the api re-checks both
+   * at every call either way). The AI-assisted narrative renders
+   * BENEATH the PP-08 deterministic floor — the EXTENSION, never a
+   * replacement (D-08's own letter). */
+  narrationEnabled?: boolean;
 }): JSX.Element {
   const d = getDictionary(locale);
   const router = useRouter();
@@ -95,6 +106,36 @@ export function JournalDetailPanel({
   // the endpoint's own key — the button renders for no one else).
   const [preview, setPreview] = useState<JournalSpecView | null>(null);
   const [previewBusy, setPreviewBusy] = useState(false);
+
+  // PHASE-064 (W-261 — T-13, PP-16): the entry-narrative state — the
+  // «why this entry exists» paragraph + its act's busy/error (the
+  // PP-08 deterministic floor above stays BENEATH it — the AI-assisted
+  // EXTENSION, never a replacement).
+  const [narrative, setNarrative] = useState<string | null>(null);
+  const [narrativeBusy, setNarrativeBusy] = useState(false);
+  const [narrativeError, setNarrativeError] = useState<string | null>(null);
+
+  /** PHASE-064 (W-261 — T-13, PP-16): THE ENTRY-NARRATIVE ACT — one
+   * model call composing «why this entry exists» from the posted
+   * entry's OWN SOURCE DOCUMENTS (the api's closed core-financial
+   * set); a typed refusal surfaces the honest notice, the panel
+   * itself never breaks (the fail-closed floor). */
+  async function narrateEntry(): Promise<void> {
+    if (posted === null) return;
+    setNarrativeBusy(true);
+    setNarrativeError(null);
+    const result = await bffFetch<AiNarrationResult>(
+      `ai/narration/journal/${posted.entry.id}`,
+      { method: "POST", body: { locale } },
+    );
+    setNarrativeBusy(false);
+    if (result.ok) {
+      setNarrative(result.data.narration);
+    } else {
+      setNarrative(null);
+      setNarrativeError(localizedAccountingError(d, result.error, result.retryAfterSeconds));
+    }
+  }
 
   const accountCodeOf = useMemo(() => {
     const map = new Map(accounts.map((account) => [account.id, account.code]));
@@ -116,8 +157,10 @@ export function JournalDetailPanel({
 
   /** PP-08 — the deterministic narrative (the doc's own fields, no AI):
    * the paragraph the reader can audit token-by-token against the row
-   * beneath it. */
-  const narrative = useMemo(
+   * beneath it. (Renamed narrativePp08 at W-261: the PP-16 AI-assisted
+   * EXTENSION's own state rides BENEATH it as `narrative` — the floor
+   * keeps its place, the extension takes the act's own name.) */
+  const narrativePp08 = useMemo(
     () =>
       journalNarrative(d, locale, {
         status: draft.status,
@@ -264,7 +307,51 @@ export function JournalDetailPanel({
         </dl>
         {/* PP-08 — the deterministic narrative: every token the doc's own
          * field (no AI; the audit paragraph rides the card itself). */}
-        <p className="mt-3 text-sm leading-6 text-gray-700">{narrative}</p>
+        <p className="mt-3 text-sm leading-6 text-gray-700">{narrativePp08}</p>
+        {/* PHASE-064 (W-261 — T-13, PP-16): THE AI-ASSISTED ENTRY
+         * NARRATIVE — «why this entry exists» composed from the posted
+         * entry's OWN SOURCE DOCUMENTS, BENEATH the PP-08 deterministic
+         * floor above (the EXTENSION, never a replacement — D-08's own
+         * letter; the source-doc facts remain the ground truth).
+         * FAIL-CLOSED OFF: the act renders only for an ai.suggest-flagged
+         * tenant + the journal surface's own view key (the page's
+         * narrationEnabled floor); a typed refusal surfaces the honest
+         * notice, the panel itself never breaks. */}
+        {narrationEnabled && posted !== null ? (
+          <div
+            className="mt-3 rounded-md border border-subtle bg-surface-sunken p-3"
+            data-testid="entry-narration-block"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="text-xs font-semibold text-gray-700" dir="rtl">
+                {d.narrationLabel} · <span dir="ltr">Generated narration</span>
+              </p>
+              <Button
+                size="sm"
+                variant="secondary"
+                loading={narrativeBusy}
+                onClick={() => void narrateEntry()}
+              >
+                {d.narrationEntryAct}
+              </Button>
+            </div>
+            <p className="mt-1 text-xs text-gray-500">{d.narrationEntryNote}</p>
+            {narrativeError !== null ? (
+              <p className="mt-2 text-sm text-red-700" data-testid="entry-narration-error">
+                {narrativeError}
+              </p>
+            ) : null}
+            {narrative !== null ? (
+              <p
+                className="mt-2 text-sm leading-6 text-gray-800"
+                dir="rtl"
+                data-testid="entry-narration-text"
+              >
+                {narrative}
+              </p>
+            ) : null}
+          </div>
+        ) : null}
       </Card>
 
       {reverseOpen ? (

@@ -144,3 +144,47 @@ export class AiSuggestionStateError extends DomainError {
     );
   }
 }
+
+// ---------------------------------------------------------------------------
+// PHASE-064 (W-261 — T-13, D-08 THE NARRATION LAW): the narration
+// family's typed refusals (the same plain-Error family the filter maps —
+// a refusal is the honest verdict, never a server fault).
+// ---------------------------------------------------------------------------
+
+/** The report run a narration asks for is unknown, or not a completed
+ * SUCCESS (a QUEUED/RUNNING/FAILED run carries no contract numbers to
+ * narrate — 404/409-shaped as 422: the honest refusal, never a guessed
+ * paragraph over a half-computed envelope). */
+export class AiNarrationRunUnavailableError extends Error {
+  constructor(detail: string) {
+    super(
+      `The report run cannot be narrated (${detail}) — narration is available only over a completed successful run whose numbers are the contract output / لا يمكن سرد هذا التقرير — السرد متاح فقط على تشغيل مكتمل ناجح تُعدّ أرقامه هي المخرج التعاقدي`,
+    );
+    this.name = "AiNarrationRunUnavailableError";
+  }
+}
+
+/** The entry's source type carries no supported source-document
+ * narration (the closed NARRATION_SOURCE_TYPES set — the typed refusal;
+ * the 062 PP-08 deterministic floor stays beneath, never replaced by a
+ * guessed narrative). */
+export class AiNarrationSourceUnsupportedError extends Error {
+  constructor(sourceType: string) {
+    super(
+      `This entry's source type '${sourceType}' has no source-document narration — the supported set is the core financial documents, and the deterministic PP-08 narrative stays the floor beneath / لا يوجد سرد للمستند المصدر لهذا النوع — تبقى القصة الحتمية (PP-08) هي الأساس`,
+    );
+    this.name = "AiNarrationSourceUnsupportedError";
+  }
+}
+
+/** The adapter returned an empty narration text (the degraded floor —
+ * fail closed: NO narration renders, never an empty paragraph wearing
+ * the label). */
+export class AiNarrationEmptyError extends Error {
+  constructor() {
+    super(
+      "The narration provider returned no text — the narration is refused rather than rendered empty / لم يُرجع مزوّد السرد نصاً — يُرفض السرد بدلاً من عرض فقرة فارغة",
+    );
+    this.name = "AiNarrationEmptyError";
+  }
+}

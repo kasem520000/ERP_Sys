@@ -256,3 +256,144 @@ describe("PHASE-063 W-243 the report workspace's numerals rendering (T-13, OA-01
     expect(screen.queryByText("١٢٣٤.٥٦٠٠")).toBeNull();
   });
 });
+
+describe("PHASE-064 W-261 the report workspace's narration block (T-13, DF-32)", () => {
+  beforeAll(() => {
+    if (!Element.prototype.hasPointerCapture) {
+      Object.defineProperty(Element.prototype, "hasPointerCapture", {
+        value: () => false,
+        writable: true,
+        configurable: true,
+      });
+    }
+    if (!Element.prototype.setPointerCapture) {
+      Object.defineProperty(Element.prototype, "setPointerCapture", {
+        value: () => {},
+        writable: true,
+        configurable: true,
+      });
+    }
+    if (!Element.prototype.releasePointerCapture) {
+      Object.defineProperty(Element.prototype, "releasePointerCapture", {
+        value: () => {},
+        writable: true,
+        configurable: true,
+      });
+    }
+    if (typeof Element.prototype.scrollIntoView !== "function") {
+      Object.defineProperty(Element.prototype, "scrollIntoView", {
+        value: () => {},
+        writable: true,
+        configurable: true,
+      });
+    }
+  });
+  beforeEach(() => {
+    bffFetchMock.mockReset();
+    window.localStorage.clear();
+  });
+  afterEach(() => cleanup());
+
+  /** The run result (the same envelope shape the numerals spec rides —
+   * the narration's own subject). */
+  const NARRATION_ENVELOPE = {
+    runId: "run-1",
+    result: {
+      reportId: "test.report",
+      contractVersion: 1,
+      runId: "run-1",
+      paramsEcho: {},
+      columns: [
+        { id: "docNo", label: { ar: "المستند", en: "Document" }, type: "text", numeric: false },
+        { id: "amount", label: { ar: "المبلغ", en: "Amount" }, type: "money", numeric: true },
+      ],
+      groups: [],
+      rows: [
+        { key: "row-1", values: { docNo: "INV-0042", amount: "1234.5600" } },
+      ],
+      totals: [
+        { id: "total", kind: "sum", label: { ar: "الإجمالي", en: "Total" }, amount: "1234.5600" },
+      ],
+      assertions: [],
+      freshness: { computedAt: "2026-12-15T00:00:00Z", cacheState: "fresh" },
+      formatting: { baseCurrency: "SAR", numerals: "western", locale: "en" },
+    },
+  };
+
+  function mockRunAndNarration(narration: string | null, error?: { code: string }) {
+    bffFetchMock.mockImplementation(async (path: string, init?: { method?: string; body?: unknown }) => {
+      if (typeof path === "string" && path.startsWith("ai/narration/report")) {
+        if (error !== undefined) {
+          return { ok: false, status: 422, error, retryAfterSeconds: null } as never;
+        }
+        return {
+          ok: true,
+          status: 200,
+          data: {
+            narration,
+            labelAr: "سرد مولَّد",
+            labelEn: "Generated narration",
+            subject: "test.report",
+          },
+        } as never;
+      }
+      if (init?.method === "POST") {
+        return { ok: true, status: 200, data: NARRATION_ENVELOPE } as never;
+      }
+      return { ok: false, status: 403 } as never;
+    });
+  }
+
+  /** The narration act rides a completed run: select → run → narrate. */
+  async function runAndOpenNarration(user: ReturnType<typeof userEvent.setup>) {
+    await user.click(await screen.findByText("Test report"));
+    await user.click(await screen.findByRole("button", { name: "Run report" }));
+    await user.click(await screen.findByRole("button", { name: "Narrate this report" }));
+  }
+
+  it("the flag floor OFF renders NO narration block — the workspace stays byte-identical (the fail-closed law)", async () => {
+    const user = userEvent.setup();
+    mockRunAndNarration("فقرة سردية");
+    renderWorkspace({ narrationEnabled: false });
+
+    await user.click(await screen.findByText("Test report"));
+    await user.click(await screen.findByRole("button", { name: "Run report" }));
+    expect(await screen.findAllByText("1234.5600")).not.toHaveLength(0);
+
+    expect(screen.queryByTestId("report-narration-block")).toBeNull();
+    expect(screen.queryByRole("button", { name: "Narrate this report" })).toBeNull();
+  });
+
+  it("the flag floor ON + the act: the paragraph renders BENEATH the numbers with the bilingual «سرد مولَّد» label — the numbers stay the contract output", async () => {
+    const user = userEvent.setup();
+    mockRunAndNarration("يُظهر التقرير مستند INV-0042 بمبلغ 1234.5600، والإجمالي مطابق.");
+    renderWorkspace({ narrationEnabled: true });
+
+    await runAndOpenNarration(user);
+
+    const block = await screen.findByTestId("report-narration-block");
+    expect(block.textContent).toContain("سرد مولَّد");
+    expect(block.textContent).toContain("Generated narration");
+    const text = await screen.findByTestId("report-narration-text");
+    expect(text.textContent).toContain("1234.5600");
+    // THE NUMBERS STAY: the result table above still renders its own
+    // canonical cell (the contract output never moves).
+    expect(screen.getAllByText("1234.5600").length).toBeGreaterThan(0);
+    // The act button flips to the regenerate label.
+    expect(screen.getByRole("button", { name: "Re-narrate" })).toBeTruthy();
+  });
+
+  it("a typed refusal surfaces the honest notice — the workspace itself never breaks (the fail-closed floor)", async () => {
+    const user = userEvent.setup();
+    mockRunAndNarration(null, { code: "AI_NOT_OPTED_IN" });
+    renderWorkspace({ narrationEnabled: true });
+
+    await runAndOpenNarration(user);
+
+    const error = await screen.findByTestId("report-narration-error");
+    expect(error.textContent).toBeTruthy();
+    expect(screen.queryByTestId("report-narration-text")).toBeNull();
+    // The result table stays intact (the numbers are still there).
+    expect(screen.getAllByText("1234.5600").length).toBeGreaterThan(0);
+  });
+});

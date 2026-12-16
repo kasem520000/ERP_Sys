@@ -11986,6 +11986,17 @@ export interface Dictionary {
   aiCashFlowThinNote: string;
   aiCashFlowMethodNote: string;
   aiCashFlowEmpty: string;
+  /** PHASE-064 (W-261 — T-13, D-08): the narration family's labels —
+   * the report narration (DF-32 — the bilingual «سرد مولَّد» label
+   * BENEATH the numbers, which stay the contract output) + the PP-16
+   * entry narrative («why this entry exists» from the source
+   * documents; the PP-08 deterministic floor stays beneath). */
+  narrationLabel: string;
+  narrationAct: string;
+  narrationRegenerate: string;
+  narrationNote: string;
+  narrationEntryAct: string;
+  narrationEntryNote: string;
 }
 
 const ar: Dictionary = {
@@ -23823,6 +23834,15 @@ const ar: Dictionary = {
   aiCashFlowThinNote: "السجل قليل (أقل من ٥ عيّنات مسددة على أحد الجانبين) — يبقى الإسقاط عند تواريخ الاستحقاق نفسها دون معاينة.",
   aiCashFlowMethodNote: "المنهج: مئينات الرتبة الأقرب على سجل التسويات الفعلي للمستأجر نفسه.",
   aiCashFlowEmpty: "أدخل نافذة صحيحة (تاريخ بدء وأفق لاحق) ثم احتسب.",
+  // PHASE-064 (W-261 — T-13, D-08): the narration family's labels
+  // (the report + the PP-16 entry narrative — the fail-closed
+  // adjacities on the reports workspace + the journal detail).
+  narrationLabel: "سرد مولَّد",
+  narrationAct: "سرّد هذا التقرير",
+  narrationRegenerate: "أعد السرد",
+  narrationNote: "الأرقام أعلاه هي المخرج التعاقدي — هذا السرد نصٌ مولَّد يُعرض تحتها ولا يُغيّر فيها قيمة.",
+  narrationEntryAct: "لماذا وُجد هذا القيد؟",
+  narrationEntryNote: "سردٌ مولَّد من حقائق المستند المصدر؛ القصة الحتمية أعلاه (PP-08) تبقى هي الأساس المرجعي.",
 };
 
 const en: Dictionary = {
@@ -35679,6 +35699,15 @@ const en: Dictionary = {
   aiCashFlowThinNote: "The history is thin (fewer than 5 settled samples on a side) — that side stays at the due dates themselves, uncalibrated.",
   aiCashFlowMethodNote: "The method: nearest-rank percentiles over the tenant's own settlement history.",
   aiCashFlowEmpty: "Enter a valid window (an as-of date and a later horizon) and compute.",
+  // PHASE-064 (W-261 — T-13, D-08): the narration family's labels
+  // (the report + the PP-16 entry narrative — the fail-closed
+  // adjacities on the reports workspace + the journal detail).
+  narrationLabel: "سرد مولَّد",
+  narrationAct: "Narrate this report",
+  narrationRegenerate: "Re-narrate",
+  narrationNote: "The numbers above are the contract output — this generated narration rides beneath them and never changes a value.",
+  narrationEntryAct: "Why does this entry exist?",
+  narrationEntryNote: "Generated from the source document's own facts; the deterministic narrative above (PP-08) stays the authoritative floor.",
 };
 
 export const dictionaries: Record<Locale, Dictionary> = { ar, en };

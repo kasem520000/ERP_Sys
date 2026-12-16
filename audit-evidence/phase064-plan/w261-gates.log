@@ -1,0 +1,39 @@
+== W-261 (T-13 — the narration, api + web) — gates ==
+Wed Dec 16 21:58:00 UTC 2026
+-- the route registry (the jofotara pin inside the unit window) --
+ROUTE_PERMISSIONS 1,789 → 1,791 (+2 — POST /api/v1/ai/narration/report [the reports workspace's own reporting.reports.run key] + POST /api/v1/ai/narration/journal/:entryId [the journal detail's own accounting.journal_entries.view key — the one-owner-per-surface law]; the family flag ai.suggest rides RequireFeature, default OFF — D-10: the narration rides the suggest family; the pre-call gate INSIDE the service: a narration IS a model call, D-08 — the typed AI_NOT_OPTED_IN / AI_COST_CAP_EXCEEDED apply)
+PUBLIC_ROUTES 34 (unchanged) · SESSION_ROUTES 73 (unchanged)
+-- api unit (ai + localization: 23 files) --
+ Test Files  23 passed (23)
+      Tests  225 passed (225)
+(ai 101/101 in 13 files — the new narration-service.spec 8/8 [the golden report narration {ONE recorded call — feature "narration", disposition "answered" [the 0233 CHECK's own closed set — a narration IS an answer], the outcome's reportKey + runId, the D-19 cost 0.0004} · the bounded excerpt (pure — the report's own rows.values verbatim, at most NARRATION_MAX_ROWS=12 rows, the totals' label/amount) · the PP-16 entry narrative over the sales-invoice dispatch {the entry's own fields + lines + the source doc's own facts → the recorded call carrying the entryId + sourceType} · the unsupported source type (the typed refusal BEFORE any spend + the closed-set predicate pinned) · the subject floors (an unknown run / a QUEUED run / an unknown entry → the typed unavailability) · the fail-closed floors (the opt-in refusal propagates + the EMPTY adapter text → the typed empty-refusal — never an empty paragraph wearing the label) + the PP-16 ground-truth prompt (pure — the source facts verbatim + the honest absence line)] · localization 124/124 in 10 files — the jofotara ROUTE_PERMISSIONS pin re-anchored 1,789 → 1,791 with the dated note)
+-- the wave's DB window --
+ ✓ src/__db__/ai/narration.db.spec.ts (4 tests)
+      Tests  4 passed (4)
+(the fixture tenant 640c0000 — the REAL PostingService + the REAL source-doc row + the REAL RunService: (i) the PP-16 entry narrative [a REAL posted entry with sourceType sales_invoice + the sales_invoices row — the read arm resolves the doc's OWN fields] over the scripted adapter → the paragraph + ONE audited ai_interactions row [feature "narration", disposition "answered", the outcome's entryId + sourceType, the tokens 180/35] + ONE ai_cost_ledgers row [0.0005 — the D-19 law: a narration IS a model call] + THE ADVISORY LAW [the narration never wrote a journal line of its own — the fixture's own 2 lines are the whole journal, asserted] + THE FAIL-CLOSED FLOOR asserted FIRST [the same tenant BEFORE the opt-in → the typed AiNotOptedInError, ZERO rows] · (ii) the report narration [a REAL completed trial-balance run through the REAL RunService — the stored envelope, you narrate what you saw] → the second interaction row carrying the reportKey + runId · (iii) the unsupported-source negative [an entry with docType na_other_engine → the typed AiNarrationSourceUnsupportedError; ZERO new rows — the refusal spent nothing] · (iv) the subject floor [an unknown run id → the typed unavailability])
+-- api typecheck (the heap-2560 window; the sandbox preview stopped for the window — restarted after) --
+exit 0 (after the catches below)
+-- api lint --
+exit 0
+-- web --
+typecheck exit 0 · lint exit 0
+the FULL web battery: 179 files / 1,088 tests GREEN
+(+1 file/+7 tests — the new journal-detail-narration.test 4/4 [the flag floor OFF renders NO block — the panel byte-identical · the posted-entry gate — a draft-only view carries NO source chain · the act — the paragraph renders BENEATH the PP-08 deterministic floor with the bilingual «سرد مولَّد» label + the call posts to the ENTRY's own route · the typed refusal surfaces the honest notice — the panel never breaks] + the report-workspace narration describe 3/3 [the flag floor OFF renders NO block · the act — the paragraph renders BENEATH the numbers with the label + the numbers stay the contract output + the regenerate flip · the typed refusal — the workspace never breaks]; the standing 174 files' regressions all GREEN incl. the tafqeet/numerals/season-comparison neighbors)
+-- contracts --
+70 passed (70)
+-- fast CLIs --
+docs:validate 35/35 checks passed.
+[check-id-ledger] 0 errors — implemented G 79 · INV 45 · BR 108 (reservations 0 ids)
+[permissions-drift] OK — matrix 477 keys, seed 477 keys
+check:i18n-parity ar=11,286 en=11,286 (+6 ×2 — the narration family's labels: «سرد مولَّد» itself bilingual by law)
+-- the catches (disclosed) --
+1. MY OWN WRONG ROW SHAPE (the first unit run): the first reportNarrationUserPrompt draft read `row[columnId]` — the REAL stored envelope carries `rows[].values[columnId]` (the REPORT_CONTRACT §2 shape) + the totals are {id, label, amount} rows, not column-keyed cells; the domain + the service's envelope mapping re-shaped to the REAL contract (rows.values + totals.label/amount), the spec's fixture re-shaped with it.
+2. THE FAKE GATE'S OPT-IN FLOOR (the same run): the buildService fake's assertCanSpend always allowed — the opt-out case reached the adapter and threw AiProviderUnavailableError instead of AiNotOptedInError; the fake's pre-call gate now carries the opt-in floor (the real service's own law — the settings' optIn feeds the gate).
+3. THE NON-HEX FIXTURE IDS (the DB window's first run — the W-260 catch class AGAIN): '…0000000000i1' is not valid uuid hex (i is not a hex digit); re-anchored …0d1.
+4. THE SALES-INVOICE CHECK CONSTRAINTS (the same run): kind 'STANDARD' is not in ck_sales_invoices_kind_values {CASH, CREDIT} → 'CREDIT'; the POSTED status obligates the full posted-shape columns (posting_date + posted_by + posted_at + posted_journal_id) → 'APPROVED' (the source facts read carries the doc's own status verbatim — the status is a fact, not a floor).
+5. THE SU-PLANE FK BLINDNESS (the same run — the W-259 catch class): the sales_invoices INSERT through the SUPERUSER connection could neither SEE insertBranch's uncommitted branch row (the SELECT returned empty) nor satisfy the FK against it (the 23503); BOTH the branch read AND the insert re-ridden on the AMBIENT tenant transaction.
+6. THE DISPOSITION'S CLOSED SET (the first GREEN-adjacent run): the 0233 CHECK allows {answered, refused, error, staged, suggested, skipped} — my first draft recorded disposition 'narrated' (the 23514); re-anchored to 'answered' (a narration IS an answer — the closed set's own letter, never a schema change).
+7. THE GROUP-NODE ACCOUNT (test iii's first run): findAccountByCode("1100") resolves the AR GROUP node — only active leaf accounts accept lines (INV-004); re-anchored to the fixture's own arControlId/revenueGlId.
+8. THE CONTROL-LINE PARTNER (the same run): the unsupported-entry draft's AR control line carried no partner — INV-009's own law (MISSING_PARTNER_ON_CONTROL); the partnerId added.
+9. THE TS SHARP EDGES (the typecheck window): the readonly-Record unknown→string|number|null map belt at the envelope mapping · the JournalLineRow mock's W-53 analytic stamps (departmentId/regionId/channelId/employeeId/dimensions/memoAr — the 0132 additive columns) · the completedRun literal's status widened for the QUEUED case ({...completedRun(), status: "QUEUED" as const}) · the mountPanel's posted param re-typed never[] · one let→const + one unused-variable drop.
+10. THE WEB SPEC'S OWN CATCHES (the web window): the multi-match 1234.5600 (the cell + the totals row → findAllByText) · the PP-08 status word is «مقيّدة» not «مُرحَّل» (the dictionary's own value) · the localizedAccountingError fallback renders error.message for unknown codes (the mock's error shape needed the message member).

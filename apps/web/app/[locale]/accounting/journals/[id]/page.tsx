@@ -17,6 +17,7 @@ import { getDictionary, isLocale, type Locale } from "../../../../../i18n/dictio
 import type {
   AccountRow,
   CurrentSession,
+  DerivedEntitlements,
   JournalEntryRow,
   JournalLineRow,
   ManualJournalRow,
@@ -40,7 +41,7 @@ export default async function JournalDetailPage({
 
   await requireSessionToken(localeValue);
 
-  const [draft, entry, accounts, session, calendar] = await Promise.all([
+  const [draft, entry, accounts, session, calendar, entitlements] = await Promise.all([
     // PHASE-063 (W-235 — T-05): the GET detail payload may carry the
     // on-screen amount-in-words line (the api's flag-gated +
     // fail-closed enrichment — the Σ debit total narrated in the
@@ -57,6 +58,11 @@ export default async function JournalDetailPage({
     // PHASE-063 (W-232 — T-02): the flag-gated calendar preference (the
     // sampled TIMELINE surface's dual render).
     resolveCalendarPreference(),
+    // PHASE-064 (W-261 — T-13, PP-16): the entry-narrative plane's own
+    // floor — the entitlements read degrades the PP-16 act OFF (the
+    // fail-closed law; the api re-checks the family flag + the
+    // journal surface's own key at every call either way).
+    fetchApi<DerivedEntitlements>("tenancy/entitlements"),
   ]);
   if (
     (!draft.ok && draft.status === 401) ||
@@ -81,6 +87,16 @@ export default async function JournalDetailPage({
     );
   } else {
     const permissions = session.ok ? session.data.permissions : [];
+    // PHASE-064 (W-261 — T-13, PP-16): THE ENTRY-NARRATIVE FLOOR —
+    // fail-closed OFF: the «why this entry exists» act renders ONLY for
+    // a tenant carrying the ai.suggest family flag AND a session
+    // carrying the journal surface's own view key (a failed read keeps
+    // the panel EXACTLY as before; the api re-checks both at every
+    // call either way — the triple gate).
+    const narrationEnabled =
+      entitlements.ok &&
+      entitlements.data.featureKeys.includes("ai.suggest") &&
+      permissions.includes("accounting.journal_entries.view");
     content = (
       <div className="flex flex-col gap-4">
         <JournalDetailPanel
@@ -94,6 +110,7 @@ export default async function JournalDetailPage({
           canPost={permissions.includes("accounting.journal_entries.post")}
           canReverse={permissions.includes("accounting.journal_entries.reverse")}
           tafqeet={draft.data.tafqeet ?? null}
+          narrationEnabled={narrationEnabled}
         />
         {/* PHASE-052 (W-48 — T-12, PP-17): the workflow timeline embedded
          * on the FIRST bound detail surface (the manual journals — the

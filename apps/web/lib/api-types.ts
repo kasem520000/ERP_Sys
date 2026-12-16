@@ -1606,6 +1606,23 @@ export interface CashFlowPrediction {
   confidence: PredictionConfidence;
 }
 
+/**
+ * PHASE-064 (W-261 — T-13, D-08): the narration family's result —
+ * the model-generated paragraph + the bilingual generated-narration
+ * label (POST /ai/narration/report { runId, locale } + POST
+ * /ai/narration/journal/:entryId { locale }): the numbers are the
+ * contract output; the paragraph renders BENEATH them, never a
+ * replacement (the PP-08 deterministic floor stays beneath the entry
+ * narrative).
+ */
+export interface AiNarrationResult {
+  narration: string;
+  labelAr: string;
+  labelEn: string;
+  /** The narrated subject's own key (the report key or the source type). */
+  subject: string;
+}
+
 /** POST /treasury/bank-statements/import → data. */
 export interface StatementImportResult {
   statement: StatementRow;

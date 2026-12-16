@@ -1015,6 +1015,13 @@ import {
   // surfaces as a 500 INTERNAL_ERROR).
   AiIntakeNotConfiguredError,
   AiIntakeSignatureInvalidError,
+  // PHASE-064 (W-261 — T-13, D-08): the narration family's typed
+  // refusals — the run/subject unavailability · the unsupported
+  // source type · the degraded empty adapter text (fail closed —
+  // never an empty paragraph wearing the label).
+  AiNarrationEmptyError,
+  AiNarrationRunUnavailableError,
+  AiNarrationSourceUnsupportedError,
 } from "../../modules/ai/domain/ai-errors";
 
 /**
@@ -1130,7 +1137,10 @@ export class ErrorModelFilter implements ExceptionFilter {
       exception instanceof AiOutOfCoverageError ||
       exception instanceof AiToolPermissionRefusedError ||
       exception instanceof AiIntakeSignatureInvalidError ||
-      exception instanceof AiIntakeNotConfiguredError
+      exception instanceof AiIntakeNotConfiguredError ||
+      exception instanceof AiNarrationRunUnavailableError ||
+      exception instanceof AiNarrationSourceUnsupportedError ||
+      exception instanceof AiNarrationEmptyError
     ) {
       return aiRefusal(exception);
     }
@@ -1158,7 +1168,11 @@ function aiRefusal(
     | AiToolPermissionRefusedError
     // PHASE-064 (W-255): the intake's public-webhook refusals (below).
     | AiIntakeSignatureInvalidError
-    | AiIntakeNotConfiguredError,
+    | AiIntakeNotConfiguredError
+    // PHASE-064 (W-261 — T-13): the narration family's refusals (below).
+    | AiNarrationRunUnavailableError
+    | AiNarrationSourceUnsupportedError
+    | AiNarrationEmptyError,
 ): { status: number; body: ErrorBody } {
   // PHASE-064 (W-255 — the plan-own R-15 wave, dated 2026-12-17): the
   // intake webhook's signature refusal — 401 on the PUBLIC plane (the
@@ -1176,6 +1190,31 @@ function aiRefusal(
     return {
       status: HttpStatus.SERVICE_UNAVAILABLE,
       body: { code: "AI_INTAKE_NOT_CONFIGURED", message: error.message, retryable: true },
+    };
+  }
+  // PHASE-064 (W-261 — T-13, dated 2026-12-18): the narration family —
+  // the subject unavailability (a run not found/queued/failed, or a
+  // missing source doc) + the unsupported source type are the honest
+  // 422 refusals (the PP-08 deterministic floor stays beneath); the
+  // degraded empty adapter text is the fail-closed 503 (retryable —
+  // the provider may recover; NEVER an empty paragraph wearing the
+  // label).
+  if (error instanceof AiNarrationRunUnavailableError) {
+    return {
+      status: HttpStatus.UNPROCESSABLE_ENTITY,
+      body: { code: "AI_NARRATION_UNAVAILABLE", message: error.message, retryable: false },
+    };
+  }
+  if (error instanceof AiNarrationSourceUnsupportedError) {
+    return {
+      status: HttpStatus.UNPROCESSABLE_ENTITY,
+      body: { code: "AI_NARRATION_SOURCE_UNSUPPORTED", message: error.message, retryable: false },
+    };
+  }
+  if (error instanceof AiNarrationEmptyError) {
+    return {
+      status: HttpStatus.SERVICE_UNAVAILABLE,
+      body: { code: "AI_NARRATION_EMPTY", message: error.message, retryable: true },
     };
   }
   if (error instanceof AiProviderUnavailableError) {

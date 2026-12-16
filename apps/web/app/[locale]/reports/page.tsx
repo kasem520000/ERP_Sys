@@ -17,7 +17,12 @@ import { AppShell } from "../../../components/app-shell";
 import { ReportWorkspace } from "../../../components/report-workspace";
 import { RetryButton } from "../../../components/retry-button";
 import { getDictionary, isLocale, type Locale } from "../../../i18n/dictionaries";
-import type { CurrentSession, ReportRegistryItem, ReportRunSummary } from "../../../lib/api-types";
+import type {
+  CurrentSession,
+  DerivedEntitlements,
+  ReportRegistryItem,
+  ReportRunSummary,
+} from "../../../lib/api-types";
 import { localizedApiError } from "../../../lib/messages";
 import { resolveCalendarSurface } from "../../../lib/calendar-preference";
 import { resolveNumeralsPreference } from "../../../lib/numerals-preference";
@@ -37,7 +42,7 @@ export default async function ReportsPage({
 
   await requireSessionToken(localeValue);
 
-  const [registry, runs, session, calendarSurface, numerals] = await Promise.all([
+  const [registry, runs, session, calendarSurface, numerals, entitlements] = await Promise.all([
     fetchApi<readonly ReportRegistryItem[]>("reporting/reports"),
     fetchApi<readonly ReportRunSummary[]>("reporting/report-runs?limit=20"),
     fetchApi<CurrentSession>("identity/sessions/current"),
@@ -51,6 +56,11 @@ export default async function ReportsPage({
     // flag; the EXPORT paths stay ASCII by law, the api's own
     // renderers never localize digits).
     resolveNumeralsPreference(),
+    // PHASE-064 (W-261 — T-13, DF-32): the narration plane's own
+    // floor — the entitlements read degrades the narration act OFF
+    // (the fail-closed law; the api re-checks the family flag + the
+    // workspace's own key at every call either way).
+    fetchApi<DerivedEntitlements>("tenancy/entitlements"),
   ]);
   if (
     (!registry.ok && registry.status === 401) ||
@@ -75,6 +85,16 @@ export default async function ReportsPage({
     );
   } else {
     const permissions = session.ok ? session.data.permissions : [];
+    // PHASE-064 (W-261 — T-13, DF-32): THE NARRATION FLOOR — fail-closed
+    // OFF: the narration act renders ONLY for a tenant carrying the
+    // ai.suggest family flag AND a session already inside the
+    // workspace's own reporting.reports.run key (a failed read keeps
+    // the workspace EXACTLY as before; the api re-checks both at
+    // every call either way — the triple gate).
+    const narrationEnabled =
+      entitlements.ok &&
+      entitlements.data.featureKeys.includes("ai.suggest") &&
+      permissions.includes("reporting.reports.run");
     content = (
       <ReportWorkspace
         locale={localeValue}
@@ -85,6 +105,7 @@ export default async function ReportsPage({
         calendar={calendarSurface.calendar}
         hijriFamily={calendarSurface.hijriFamily}
         numerals={numerals}
+        narrationEnabled={narrationEnabled}
       />
     );
   }

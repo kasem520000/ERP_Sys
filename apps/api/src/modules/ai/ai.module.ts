@@ -67,6 +67,16 @@ import { CashFlowPredictionService } from "./application/cash-flow-prediction-se
 // OWN case substrate; D-06: no model call, advisory only — never
 // blocks a posting).
 import { AnomalyService } from "./application/anomaly-service";
+// PHASE-064 (W-261 — T-13): the narration service (the report
+// narration + the PP-16 entry narrative — a MODEL CALL through the
+// adapter port, one audited interaction + cost row per call; the
+// numbers stay the contract output, the PP-08 deterministic floor
+// stays beneath the entry narrative).
+import { NarrationService } from "./application/narration-service";
+// PHASE-064 (W-261 — T-13): the narration routes (the reports
+// workspace's + the journal detail's own seams — the
+// one-owner-per-surface law; NO new web surface).
+import { NarrationController } from "./presentation/narration.controller";
 // PHASE-064 (W-255 — the plan-own R-15 wave): the intake service + the
 // inbound email port's default provider (the 041 channel substrate's
 // INBOUND arm — the webhook payload parser).
@@ -81,6 +91,7 @@ import { MODEL_ADAPTER_REGISTRY, resolveAdapterFamily } from "./application/mode
     OcrController,
     IntakeController,
     SuggestionsController,
+    NarrationController,
   ],
   providers: [
     AiSettingsService,
@@ -92,6 +103,7 @@ import { MODEL_ADAPTER_REGISTRY, resolveAdapterFamily } from "./application/mode
     ReorderRecommendationService,
     CashFlowPredictionService,
     AnomalyService,
+    NarrationService,
     IntakeService,
     // PHASE-064 (W-255): the inbound email port — the 041 provider-port
     // family's inbound arm. The default provider (the webhook payload

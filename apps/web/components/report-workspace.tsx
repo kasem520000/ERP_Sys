@@ -22,6 +22,7 @@ import { Button, DataTable, DatePicker, Dialog, Input, Select } from "@erp/ui";
 import { getDictionary, otherLocale, type Dictionary, type Locale } from "../i18n/dictionaries";
 import {
   isRecord,
+  type AiNarrationResult,
   type ApiErrorBody,
   type ReportExportResult,
   type ReportPrintPreview,
@@ -250,6 +251,7 @@ export function ReportWorkspace({
   calendar,
   hijriFamily = false,
   numerals = "western",
+  narrationEnabled = false,
 }: {
   locale: Locale;
   registry: readonly ReportRegistryItem[];
@@ -279,6 +281,16 @@ export function ReportWorkspace({
    * arabic-indic user; the DEFAULT 'western' keeps an un-wired embed
    * byte-identical to today (the column's own DEFAULT). */
   numerals?: NumeralsPreference;
+  /** PHASE-064 (W-261 — T-13, DF-32): the REPORT NARRATION floor —
+   * FAIL-CLOSED OFF: the narration act renders ONLY for a tenant
+   * carrying the ai.suggest family flag AND a session carrying the
+   * workspace's own reporting.reports.run key (a failed/un-wired
+   * read keeps the workspace EXACTLY as before; the api re-checks
+   * both at every call either way — the triple gate). The narration
+   * itself renders BENEATH THE NUMBERS with the bilingual «سرد مولَّد
+   * / Generated narration» label — the numbers stay the contract
+   * output. */
+  narrationEnabled?: boolean;
 }): JSX.Element {
   const d = getDictionary(locale);
   const other = otherLocale(locale);
@@ -339,6 +351,36 @@ export function ReportWorkspace({
 
   const [printOpen, setPrintOpen] = useState(false);
   const [printHtml, setPrintHtml] = useState<string | null>(null);
+
+  // PHASE-064 (W-261 — T-13, DF-32): the report narration's own state —
+  // the paragraph + its act's busy/error (a new result/run resets it:
+  // the narration belongs to ITS OWN run's numbers, never carried over).
+  const [narration, setNarration] = useState<string | null>(null);
+  const [narrationBusy, setNarrationBusy] = useState(false);
+  const [narrationError, setNarrationError] = useState<string | null>(null);
+
+  /** PHASE-064 (W-261 — T-13, DF-32): THE REPORT NARRATION ACT — one
+   * model-generated Arabic paragraph over the loaded run's OWN stored
+   * envelope, rendered BENEATH the numbers with the bilingual label
+   * (the numbers are the contract output). A typed refusal surfaces
+   * the honest notice — the workspace itself never breaks (the
+   * fail-closed floor). */
+  async function narrateResult(): Promise<void> {
+    if (result === null) return;
+    setNarrationBusy(true);
+    setNarrationError(null);
+    const fetched = await bffFetch<AiNarrationResult>("ai/narration/report", {
+      method: "POST",
+      body: { runId: result.runId, locale },
+    });
+    setNarrationBusy(false);
+    if (fetched.ok) {
+      setNarration(fetched.data.narration);
+    } else {
+      setNarration(null);
+      setNarrationError(localizedApiError(d, fetched.error, fetched.retryAfterSeconds));
+    }
+  }
 
   // Saved views load once on mount (localStorage is client-only).
   useEffect(() => {
@@ -504,6 +546,10 @@ export function ReportWorkspace({
     setPollStage(null);
     setError(null);
     setNotice(null);
+    // PHASE-064 (W-261): the narration belongs to its own run — a
+    // cleared selection clears it too.
+    setNarration(null);
+    setNarrationError(null);
   }
 
   function selectReport(id: string): void {
@@ -513,6 +559,9 @@ export function ReportWorkspace({
     setPollStage(null);
     setError(null);
     setNotice(null);
+    // PHASE-064 (W-261): same — a new selection resets the paragraph.
+    setNarration(null);
+    setNarrationError(null);
   }
 
   /**
@@ -552,6 +601,10 @@ export function ReportWorkspace({
     }
     setResult(fetched.data);
     setCurrentRunId(runId);
+    // PHASE-064 (W-261): a loaded stored result is a NEW subject — the
+    // narration resets with it (never carried across runs).
+    setNarration(null);
+    setNarrationError(null);
     return true;
   }
 
@@ -1154,6 +1207,51 @@ export function ReportWorkspace({
                     ))
                   )}
                 </div>
+
+                {/* PHASE-064 (W-261 — T-13, DF-32): THE REPORT NARRATION
+                 * — BENEATH THE NUMBERS with the bilingual «سرد مولَّد /
+                 * Generated narration» label (the numbers above are the
+                 * contract output — the paragraph never replaces them).
+                 * FAIL-CLOSED OFF: the act renders only for a tenant
+                 * carrying the ai.suggest family flag + the workspace's
+                 * own key (the page's narrationEnabled floor); a typed
+                 * refusal surfaces the honest notice, the workspace
+                 * itself never breaks. */}
+                {narrationEnabled ? (
+                  <div
+                    className="rounded-md border border-subtle bg-surface-sunken p-3"
+                    data-testid="report-narration-block"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <p className="text-xs font-semibold text-gray-700" dir="rtl">
+                        {d.narrationLabel} · <span dir="ltr">Generated narration</span>
+                      </p>
+                      <Button
+                        size="sm"
+                        variant="secondary"
+                        loading={narrationBusy}
+                        onClick={() => void narrateResult()}
+                      >
+                        {narration === null ? d.narrationAct : d.narrationRegenerate}
+                      </Button>
+                    </div>
+                    <p className="mt-1 text-xs text-gray-500">{d.narrationNote}</p>
+                    {narrationError !== null ? (
+                      <p className="mt-2 text-sm text-red-700" data-testid="report-narration-error">
+                        {narrationError}
+                      </p>
+                    ) : null}
+                    {narration !== null ? (
+                      <p
+                        className="mt-2 text-sm leading-6 text-gray-800"
+                        dir="rtl"
+                        data-testid="report-narration-text"
+                      >
+                        {narration}
+                      </p>
+                    ) : null}
+                  </div>
+                ) : null}
               </div>
             </Card>
           )}

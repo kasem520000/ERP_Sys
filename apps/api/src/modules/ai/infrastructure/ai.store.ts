@@ -619,3 +619,202 @@ export async function listAnomalyHistory(
   `)) as unknown as { rows: AnomalyHistoryRow[] };
   return rows.rows;
 }
+
+// ---------------------------------------------------------------------------
+// PHASE-064 (W-261 — T-13, D-08): THE PP-16 SOURCE-DOCUMENT FACT READS —
+// the entry's own sourceType/sourceId resolved to the doc's OWN fields
+// (read-only, the tables' own columns; every member a column's own
+// value — the ground-truth block the narration composes from; the
+// supported closed set mirrors NARRATION_SOURCE_TYPES).
+// ---------------------------------------------------------------------------
+
+/** The sales-invoice source facts (the AR doc's own columns + the
+ * customer's own name). */
+export interface SalesInvoiceSourceRow {
+  readonly invoiceNo: string | null;
+  readonly invoiceDate: string;
+  readonly dueDate: string;
+  readonly status: string;
+  readonly currencyCode: string;
+  readonly totalNet: string;
+  readonly totalTax: string;
+  readonly totalGross: string;
+  readonly customerName: string;
+  readonly customerNameAr: string | null;
+}
+
+export async function readSalesInvoiceSource(
+  id: string,
+): Promise<SalesInvoiceSourceRow | undefined> {
+  const tenantId = requireTenantContext().tenantId;
+  const rows = (await tenantTx().execute(sql`
+    SELECT si.invoice_no AS "invoiceNo", si.invoice_date::text AS "invoiceDate",
+           si.due_date::text AS "dueDate", si.status, si.currency_code AS "currencyCode",
+           si.total_net::text AS "totalNet", si.total_tax::text AS "totalTax",
+           si.total_gross::text AS "totalGross",
+           p.name AS "customerName", p.name_ar AS "customerNameAr"
+      FROM sales_invoices si
+      JOIN partners p ON p.id = si.customer_id AND p.tenant_id = si.tenant_id
+     WHERE si.tenant_id = ${tenantId} AND si.id = ${id}
+     LIMIT 1
+  `)) as unknown as { rows: SalesInvoiceSourceRow[] };
+  return rows.rows[0];
+}
+
+/** The supplier-invoice source facts (the AP doc's own columns + the
+ * supplier's own name). */
+export interface SupplierInvoiceSourceRow {
+  readonly invoiceNo: string;
+  readonly invoiceDate: string;
+  readonly dueDate: string;
+  readonly status: string;
+  readonly currencyCode: string;
+  readonly totalNet: string;
+  readonly totalTax: string;
+  readonly totalGross: string;
+  readonly supplierName: string;
+  readonly supplierNameAr: string | null;
+}
+
+export async function readSupplierInvoiceSource(
+  id: string,
+): Promise<SupplierInvoiceSourceRow | undefined> {
+  const tenantId = requireTenantContext().tenantId;
+  const rows = (await tenantTx().execute(sql`
+    SELECT si.invoice_no AS "invoiceNo", si.invoice_date::text AS "invoiceDate",
+           si.due_date::text AS "dueDate", si.status, si.currency_code AS "currencyCode",
+           si.total_net::text AS "totalNet", si.total_tax::text AS "totalTax",
+           si.total_gross::text AS "totalGross",
+           p.name AS "supplierName", p.name_ar AS "supplierNameAr"
+      FROM supplier_invoices si
+      JOIN partners p ON p.id = si.supplier_id AND p.tenant_id = si.tenant_id
+     WHERE si.tenant_id = ${tenantId} AND si.id = ${id}
+     LIMIT 1
+  `)) as unknown as { rows: SupplierInvoiceSourceRow[] };
+  return rows.rows[0];
+}
+
+/** The receipt source facts (the treasury inflow doc's own columns +
+ * the partner's own name). */
+export interface ReceiptSourceRow {
+  readonly receiptNo: string | null;
+  readonly valueDate: string;
+  readonly method: string;
+  readonly status: string;
+  readonly currencyCode: string;
+  readonly amount: string;
+  readonly payerName: string | null;
+  readonly partnerName: string;
+  readonly partnerNameAr: string | null;
+  readonly description: string | null;
+}
+
+export async function readReceiptSource(
+  id: string,
+): Promise<ReceiptSourceRow | undefined> {
+  const tenantId = requireTenantContext().tenantId;
+  const rows = (await tenantTx().execute(sql`
+    SELECT r.receipt_no AS "receiptNo", r.value_date::text AS "valueDate",
+           r.method, r.status, r.currency_code AS "currencyCode",
+           r.amount::text AS amount, r.payer_name AS "payerName",
+           p.name AS "partnerName", p.name_ar AS "partnerNameAr",
+           r.description
+      FROM receipts r
+      JOIN partners p ON p.id = r.partner_id AND p.tenant_id = r.tenant_id
+     WHERE r.tenant_id = ${tenantId} AND r.id = ${id}
+     LIMIT 1
+  `)) as unknown as { rows: ReceiptSourceRow[] };
+  return rows.rows[0];
+}
+
+/** The payment source facts (the treasury outflow doc's own columns +
+ * the partner's own name). */
+export interface PaymentSourceRow {
+  readonly paymentNo: string | null;
+  readonly valueDate: string;
+  readonly method: string;
+  readonly status: string;
+  readonly currencyCode: string;
+  readonly amount: string;
+  readonly payeeName: string | null;
+  readonly partnerName: string;
+  readonly partnerNameAr: string | null;
+  readonly description: string | null;
+}
+
+export async function readPaymentSource(
+  id: string,
+): Promise<PaymentSourceRow | undefined> {
+  const tenantId = requireTenantContext().tenantId;
+  const rows = (await tenantTx().execute(sql`
+    SELECT pay.payment_no AS "paymentNo", pay.value_date::text AS "valueDate",
+           pay.method, pay.status, pay.currency_code AS "currencyCode",
+           pay.amount::text AS amount, pay.payee_name AS "payeeName",
+           p.name AS "partnerName", p.name_ar AS "partnerNameAr",
+           pay.description
+      FROM payments pay
+      JOIN partners p ON p.id = pay.partner_id AND p.tenant_id = pay.tenant_id
+     WHERE pay.tenant_id = ${tenantId} AND pay.id = ${id}
+     LIMIT 1
+  `)) as unknown as { rows: PaymentSourceRow[] };
+  return rows.rows[0];
+}
+
+/** The cash-transfer source facts (the treasury transfer doc's own
+ * columns + the two cash accounts' own codes/names). */
+export interface CashTransferSourceRow {
+  readonly transferNo: string | null;
+  readonly valueDate: string;
+  readonly status: string;
+  readonly currencyCode: string;
+  readonly amount: string;
+  readonly feeAmount: string;
+  readonly fromAccount: string;
+  readonly toAccount: string;
+  readonly description: string | null;
+}
+
+export async function readCashTransferSource(
+  id: string,
+): Promise<CashTransferSourceRow | undefined> {
+  const tenantId = requireTenantContext().tenantId;
+  const rows = (await tenantTx().execute(sql`
+    SELECT ct.transfer_no AS "transferNo", ct.value_date::text AS "valueDate",
+           ct.status, ct.currency_code AS "currencyCode",
+           ct.amount::text AS amount, ct.fee_amount::text AS "feeAmount",
+           (acc_from.code || ' — ' || acc_from.name) AS "fromAccount",
+           (acc_to.code || ' — ' || acc_to.name) AS "toAccount",
+           ct.description
+      FROM cash_transfers ct
+      JOIN cash_accounts acc_from ON acc_from.id = ct.from_account_id AND acc_from.tenant_id = ct.tenant_id
+      JOIN cash_accounts acc_to ON acc_to.id = ct.to_account_id AND acc_to.tenant_id = ct.tenant_id
+     WHERE ct.tenant_id = ${tenantId} AND ct.id = ${id}
+     LIMIT 1
+  `)) as unknown as { rows: CashTransferSourceRow[] };
+  return rows.rows[0];
+}
+
+/** The manual-journal source facts (the entry's own document — the
+ * manual journal's own columns; a manual entry IS its own source). */
+export interface ManualJournalSourceRow {
+  readonly status: string;
+  readonly entryDate: string;
+  readonly currencyCode: string;
+  readonly reference: string | null;
+  readonly description: string;
+  readonly descriptionAr: string | null;
+}
+
+export async function readManualJournalSource(
+  id: string,
+): Promise<ManualJournalSourceRow | undefined> {
+  const tenantId = requireTenantContext().tenantId;
+  const rows = (await tenantTx().execute(sql`
+    SELECT status, entry_date::text AS "entryDate", currency_code AS "currencyCode",
+           reference, description, description_ar AS "descriptionAr"
+      FROM manual_journals
+     WHERE tenant_id = ${tenantId} AND id = ${id}
+     LIMIT 1
+  `)) as unknown as { rows: ManualJournalSourceRow[] };
+  return rows.rows[0];
+}

@@ -10205,6 +10205,51 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/ai/anomaly/run",
     permission: "governance.fraud",
   },
+  // PHASE-064 (W-261 — T-13, dated 2026-12-18): THE NARRATION ROUTES
+  // (the master plan's D-08 THE NARRATION LAW; the phase doc §2 item 4
+  // + DF-32 + PP-16 + acceptance #9):
+  // - POST /api/v1/ai/narration/report — the Arabic report narration
+  //   over a COMPLETED run's own stored envelope (the bounded excerpt —
+  //   the report's own columns/totals/first rows — feeds the model
+  //   adapter; the returned paragraph renders on the web seam BENEATH
+  //   THE NUMBERS with the bilingual label «سرد مولَّد / Generated
+  //   narration»; THE NUMBERS ARE THE CONTRACT — never edited, never
+  //   recomputed; a narration IS a model call: the pre-call gate [the
+  //   opt-in floor + the cost hard stop] + ONE audited interaction row
+  //   [feature "narration"] + ONE cost row apply, INV-045 clauses
+  //   (3)+(4)); the reports workspace's own seam (the result card).
+  // - POST /api/v1/ai/narration/journal/:entryId — the PP-16
+  //   journal-entry narrative («why this entry exists») composed from
+  //   the SOURCE DOCUMENTS (the entry's own sourceType/sourceId over
+  //   the closed core-financial set: the sales invoice · the supplier
+  //   invoice · the receipt · the payment · the cash transfer · the
+  //   manual journal itself); the 062 PP-08 DETERMINISTIC NARRATIVE
+  //   STAYS THE FLOOR BENEATH (the AI-assisted EXTENSION, never a
+  //   replacement); the journal detail's own seam (the block beneath
+  //   the PP-08 paragraph). THE FLAG FLOOR: the family flag ai.suggest
+  //   (RequireFeature, default OFF — D-10: the narration rides the
+  //   suggest family) + each surface's OWN permission key (the
+  //   one-owner-per-surface law: reporting.reports.run ·
+  //   accounting.journal_entries.view) + the pre-call gate inside the
+  //   service (the typed AI_NOT_OPTED_IN / AI_COST_CAP_EXCEEDED —
+  //   unlike W-256…W-260, a narration IS a model call, D-08). The
+  //   typed refusals: AI_NARRATION_UNAVAILABLE (the run/subject) ·
+  //   AI_NARRATION_SOURCE_UNSUPPORTED (the closed set) ·
+  //   AI_NARRATION_EMPTY (the degraded adapter — fail closed, never an
+  //   empty paragraph wearing the label).
+  // ROUTE_PERMISSIONS 1,789 → 1,791 (+2 — the two narration routes;
+  // NO new web surface: the seams ride the EXISTING reports workspace
+  // result card + the EXISTING journal detail panel).
+  {
+    method: "POST",
+    path: "/api/v1/ai/narration/report",
+    permission: "reporting.reports.run",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ai/narration/journal/:entryId",
+    permission: "accounting.journal_entries.view",
+  },
 ];
 
 /**

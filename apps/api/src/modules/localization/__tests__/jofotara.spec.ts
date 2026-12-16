@@ -450,6 +450,12 @@ describe("PHASE-063 W-240 — (7) the registry rows", () => {
     // 1,789 — the anomaly detection run row (the four-axis outlier
     // scoring feeding the 058 fraud queue; the fraud surface's own
     // key).
-    expect(ROUTE_PERMISSIONS).toHaveLength(1_789);
+    // PHASE-064 (W-261, dated 2026-12-18): the pin re-anchored 1,789 →
+    // 1,791 — the two narration routes (the Arabic report narration
+    // over a completed run's own envelope [the reports workspace's own
+    // key] + the PP-16 journal-entry narrative from the source
+    // documents [the journal detail's own key]; a narration IS a model
+    // call — the pre-call gate applies, D-08).
+    expect(ROUTE_PERMISSIONS).toHaveLength(1_791);
   });
 });
