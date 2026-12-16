@@ -1,0 +1,12 @@
+== W-251 (T-05) the tool whitelist — gates ==
+Wed Dec 16 02:51:05 UTC 2026
+-- unit (the ai family: 4 files) --
+Tests 19 passed (19)
+-- the tools DB window (copilot-tools) --
+Tests 6 passed (6) — after the honest catches repaired + re-proven in the same increment
+-- THE ONHAND LATENT-BUG CATCH (the deepest of the wave, disclosed): the copilot's stock_availability tool was the FIRST caller ever to take inventory.onHand's undefined-warehouseIds branch — the branch produced 'IN ()' (a PARSE error the un-exercised path never surfaced); repaired + re-proven in the same increment (the conditional-fragment fix, semantics identical: undefined/empty = all warehouses) + the consumers re-verified green (cmms-workorders + quality-ncr 26/26, mrp-planning 5/5)
+-- the smaller catches: the asOf:null required field (the drizzle undefined-param SQL corruption — the same class the StatementScope type itself warns about) + the AR_CONTROL purpose link (the AR reads resolve the control account through the purposes register) + the stock-moves fixture shapes (moved_at + the CHECK-kind/source values) --
+-- api typecheck --
+exit 0 (0 errors)
+-- api lint --
+exit 0

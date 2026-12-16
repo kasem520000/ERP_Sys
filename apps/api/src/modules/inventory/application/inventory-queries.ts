@@ -113,8 +113,25 @@ export interface ReorderCandidateRow {
 
 @Injectable()
 export class InventoryQueriesService {
-  /** Stock on hand per (item, warehouse) with WAC/FIFO value. */
+  /**
+   * Stock on hand per (item, warehouse) with WAC/FIFO value.
+   *
+   * [Dated 2026-12-16 — PHASE-064 W-251 (T-05): the honest catch — the
+   * undefined-warehouseIds path produced `IN ()` (a PARSE error the
+   * un-exercised path never surfaced; the copilot's stock_availability
+   * tool called it with NO warehouse filter — the first caller ever to
+   * take the branch). Repaired + re-proven in the same increment: the
+   * clause is now a conditional fragment (undefined/empty = all
+   * warehouses — the same semantics, never a broken SQL shape).]
+   */
   async onHand(filter: { warehouseIds?: readonly string[] } = {}): Promise<OnHandRow[]> {
+    const warehouseClause =
+      filter.warehouseIds === undefined || filter.warehouseIds.length === 0
+        ? sql`TRUE`
+        : sql`m.warehouse_id IN (${sql.join(
+            filter.warehouseIds.map((id) => sql`${id}`),
+            sql`, `,
+          )})`;
     const rows = await tenantTx().execute(sql`
       SELECT it.id AS "itemId", it.sku, it.name AS "itemName", it.name_ar AS "itemNameAr",
              w.id AS "warehouseId", w.code AS "warehouseCode",
@@ -123,10 +140,7 @@ export class InventoryQueriesService {
       FROM stock_moves m
       JOIN items it ON it.id = m.item_id
       JOIN warehouses w ON w.id = m.warehouse_id
-      WHERE (${filter.warehouseIds === undefined} OR m.warehouse_id IN (${sql.join(
-        (filter.warehouseIds ?? []).map((id) => sql`${id}`),
-        sql`, `,
-      )}))
+      WHERE (${warehouseClause})
       GROUP BY it.id, it.sku, it.name, it.name_ar, w.id, w.code
       HAVING SUM(CASE WHEN m.direction = 'IN' THEN m.qty ELSE -m.qty END) <> 0
       ORDER BY it.sku, w.code
