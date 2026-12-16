@@ -1,6 +1,6 @@
 # PHASE-063 — Gulf & Arabic Differentiators
 
-> **Status:** NOT_STARTED — PLANNED (Blueprint v3.0) · **Wave:** 4 / Stage 15 · **Register:** [CR-33](../../planning/COMPLETENESS_REGISTER.md)
+> **Status:** COMPLETE — DELIVERED 2026-12-15 (W-229…W-244 every step pushed at its own commit under the standing order «عند الانتهاء من أي خطوة ادفعها إلى المستودع»; the closure W-245; the archive + the tag `phase/063` the W-246 last step — the completion report [reports/PHASE-063-COMPLETION.md](reports/PHASE-063-COMPLETION.md): #1…#10 ALL CLOSED, the id-ledger verified **implemented G 79 · INV 44 · BR 108** — **G-79 the murabaha non-interest consistency landed ATOMIC with its W-238 writer; INV-045 stays PHASE-064's, never written here, لا كتابة خارجها**) · **Wave:** 4 / Stage 15 · **Register:** [CR-33](../../planning/COMPLETENESS_REGISTER.md)
 > **Evidence base:** [gap-analysis/ERP_FULL_GAP_ANALYSIS.md](../../planning/gap-analysis/ERP_FULL_GAP_ANALYSIS.md) DF-01…DF-06 · DF-08 · DF-10 · DF-54 · IN-05 · [COMPLETENESS_REGISTER.md](../../planning/COMPLETENESS_REGISTER.md) §D (OA-01) · [COMPLETENESS_ROADMAP.md](../../planning/COMPLETENESS_ROADMAP.md) §6.3
 
 ## 1. Phase Overview

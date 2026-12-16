@@ -1,4 +1,83 @@
-> **Status:** LIVING DOCUMENT — append-only, newest first · **Updated:** 2026-12-15 (**PHASE-062 COMPLETE — UX EXCELLENCE & DOCUMENT DESIGN CLOSED; THE THIRD WAVE-4 PILLAR DELIVERED (CR-32)** — the newest entry below; the ID_LEDGER verified **implemented G 78 · INV 44 · BR 108 UNCHANGED** — 062 carried no reservations (the D-19 law); earlier: PHASE-061 COMPLETE 2026-12-13 (the second Wave-4 pillar — CR-31) · PHASE-060 COMPLETE 2026-12-12 (the Wave-4 opener — CR-30; the honest gap note recorded there: the 049…058 closure entries were never recorded in this changelog — each phase's canonical record is its completion report) · PHASE-059 COMPLETE 2026-12-11 (the Stage-14 "enterprise" gate — CR-38's four pillars))
+> **Status:** LIVING DOCUMENT — append-only, newest first · **Updated:** 2026-12-15 (**PHASE-063 COMPLETE — GULF & ARABIC DIFFERENTIATORS CLOSED; THE FOURTH WAVE-4 PILLAR DELIVERED (CR-33)** — the newest entry below; the ID_LEDGER verified **implemented G 79 · INV 44 · BR 108** — G-79 (the murabaha non-interest consistency) landed ATOMIC with its W-238 writer; INV-045 stays PHASE-064's; earlier: PHASE-062 COMPLETE 2026-12-13…15 (the third Wave-4 pillar — CR-32) · PHASE-061 COMPLETE 2026-12-13 (the second Wave-4 pillar — CR-31) · PHASE-060 COMPLETE 2026-12-12 (the Wave-4 opener — CR-30; the honest gap note recorded there: the 049…058 closure entries were never recorded in this changelog — each phase's canonical record is its completion report) · PHASE-059 COMPLETE 2026-12-11 (the Stage-14 "enterprise" gate — CR-38's four pillars))
+
+- 2026-12-15 — **PHASE-063 COMPLETE — GULF & ARABIC DIFFERENTIATORS CLOSED;
+  THE FOURTH WAVE-4 PILLAR DELIVERED (CR-33)**
+  (W-229…W-244, every step pushed at its own commit under the standing order
+  «عند الانتهاء من أي خطوة ادفعها إلى المستودع»; the W-245 closure on the
+  W-244 gates head `880ee474`). **The Gulf-differentiator plane now exists**:
+  the migration chain **0229–0232** (the chain 228 → 232 — the THREE schema
+  slots 0229–0231 + the **0232 data-only key-shape fix** disclosed at its
+  claim site) — the **FIVE new tenant-scoped tables**
+  (season_packs · season_demand_profiles + the Islamic-finance trio
+  islamic_finance_products/contracts/installments) + the ONE extended with
+  the dated note (user_ui_preferences — the calendar column, the D-02 honest
+  re-bind) — **the Umm al-Qura Hijri service** (the tabular data shipped as
+  data 1340–1500 AH · 57,053 days · the fully-disclosed construction
+  provenance machine-checked · the REQUIRES_VERIFICATION edge markers with
+  the official source · the full-range round-trip both reading orders
+  18/18); **the dual-calendar rendering everywhere** (the per-user calendar
+  preference consumed on the sampled list/document/report/timeline set +
+  the client mirror byte-identical + the Hijri-aware period filters mapped
+  onto the EXISTING Gregorian fiscal periods + the PP-09 closing labels);
+  the **prayer-time hints** (the pure computed service on the published
+  NOAA/USNO formulas, D-11 hints-only — the drain proof, the fail-closed
+  flag floor); **the Tafqeet platform** (the versioned pure Arabic
+  money-to-words service, the NINE-currency unit map as data, the golden
+  set **309 rows MACHINE-MATCHED** against the independent Python
+  derivation + **the native-reviewer sign-off record honestly PENDING —
+  the owner's own act**, the legal cheque line renders nothing until it
+  flips) **on every money surface** (invoice/cheque/reports/receipts/payslip
+  prints + the 062 designer's movable tafqeet block + the on-screen seam +
+  the POS client mirror + the tenant off-switch); **the season packs** (the
+  frozen lifecycle + the demand profiles + the 043 in-place reorder lift —
+  fail-closed inert, never a second demand row + the shift apply through
+  the EXISTING 045 roster engine + the budget materialization through the
+  EXISTING budgeting planes) + the **season-comparison report**; **the
+  Islamic-finance pack** (murabaha/tawarruq with zero interest by
+  construction, the posting act through the STANDING PostingService, the
+  SoD creator ≠ poster, **G-79 ATOMIC** — the golden suite through the REAL
+  engine, the id-ledger flip G 78 → 79) + its **authoring surfaces with the
+  Sharia-board disclaimer on every surface** (the factual product
+  statement, never a fabricated fatwa); **the JoFotara (Jordan) e-invoicing
+  stub under the ZATCA GATE discipline** (the typed UBL draft shapes + the
+  counter chain + the QR over the 037 substrate; EVERY clearance-shaped
+  surface FAILS CLOSED with the typed REQUIRES_VERIFICATION error naming the
+  four unmet gates — zero tables/credentials/live calls); **the Yemen
+  worksheets** (sales-tax + Zakat al-Mal under the D-09 rate-label law —
+  every rate + the nisab a REQUIRED caller param with NO default, never a
+  fabricated authority figure); **the GCC e-invoicing readiness matrix**
+  (BH/KW/OM/QA staged reuse plan, zero fabricated dates) + the OM/BH VAT
+  worksheet depth; **the Arabic-Indic numerals completion (OA-01 CLOSED)**
+  (the one pure display formatter + the FOURTEEN surfaces + the exports'
+  ASCII law + the per-font digit-shape verification RUN). The final
+  constants: the chain **232** · the catalog **489** · the drift **472 =
+  472** (the FIVE localization keys, zero-drift from the first increment) ·
+  ROUTE_PERMISSIONS **1,769** + SESSION_ROUTES **73** + PUBLIC_ROUTES
+  **33** (the W-242 tsx recount — the reconciled authority) · NAV_ITEMS
+  **198** (the groups **17** unchanged) · the report registry **159** (the
+  window 62 — the three localization contracts) · i18n **10,818 → 11,104 =
+  11,104** (+286) + mobile 371 standing · the battery **3,394 → 3,725** ·
+  the DB sweep **6,257 GREEN** (the 36 chunk parts, the reconciliation
+  exact) · implemented **G 79 · INV 44 · BR 108** (INV-045 untouched —
+  064's). **THE TWO DEEPEST CATCHES (the W-244 honesty record)**: the 0231
+  hyphenated sub-flag key (the F1/0006 key-shape floor — 140
+  constraint-violation occurrences, EIGHT deterministic RED chunks, EVERY
+  entitlement-materialization path on those plans broken; the third instance
+  of the F1 underscore-law class; fixed by the 0232 data-only correction
+  with the ELEVEN pin-sites moved together, the post-fix rerun 8/8 + the
+  second full master sweep 6,257/6,257 with every green log at the fixed
+  tree) + the W-236 no-circular depcruise cycle (the type-only edge
+  introduced after the W-226-era green — no 061–063 window re-ran the gate
+  until W-244; the STOP-branch discipline honored; the season-status leaf
+  extraction — the module count 3,366 → 3,367). **The phase's own honest
+  classes**: the Tafqeet PENDING native-review sign-off (the TestFlight
+  precedent) · the W-241 re-authoring disclosure (the environment's
+  pfs-bootstrap deleted the prior uncommitted authoring — the remote never
+  carried it) · the agent-expiry class across W-232/W-233/W-244 (every gate
+  re-run, no number from a dead dispatch) · the W-231 leap-rule catch ·
+  the soak transient-peak adjudication with the forward margin note. The
+  archive `ERP_PLATFORM_PHASE063.zip` + the tag `phase/063` follow as the
+  closure's last step. NOT production approval — تسليم لا قبول.
 
 - 2026-12-15 — **PHASE-062 COMPLETE — UX EXCELLENCE & DOCUMENT DESIGN CLOSED; THE
   THIRD WAVE-4 PILLAR DELIVERED (CR-32)**
