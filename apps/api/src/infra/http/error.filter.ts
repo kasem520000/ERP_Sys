@@ -1007,6 +1007,14 @@ import {
   AiSuggestionNotFoundError,
   AiSuggestionStateError,
   AiToolPermissionRefusedError,
+  // PHASE-064 (W-255 — the plan-own R-15 wave, dated 2026-12-17): the
+  // invoice-by-email intake's public-webhook refusals — the signature
+  // IS the authentication on the public plane (401, the billing-webhook
+  // precedent) and the unset platform secret is the fail-closed 503
+  // (the JoFotara GATE class; mapped here so a typed refusal never
+  // surfaces as a 500 INTERNAL_ERROR).
+  AiIntakeNotConfiguredError,
+  AiIntakeSignatureInvalidError,
 } from "../../modules/ai/domain/ai-errors";
 
 /**
@@ -1120,7 +1128,9 @@ export class ErrorModelFilter implements ExceptionFilter {
       exception instanceof AiProviderUnavailableError ||
       exception instanceof AiProviderMisconfiguredError ||
       exception instanceof AiOutOfCoverageError ||
-      exception instanceof AiToolPermissionRefusedError
+      exception instanceof AiToolPermissionRefusedError ||
+      exception instanceof AiIntakeSignatureInvalidError ||
+      exception instanceof AiIntakeNotConfiguredError
     ) {
       return aiRefusal(exception);
     }
@@ -1145,8 +1155,29 @@ function aiRefusal(
     | AiProviderUnavailableError
     | AiProviderMisconfiguredError
     | AiOutOfCoverageError
-    | AiToolPermissionRefusedError,
+    | AiToolPermissionRefusedError
+    // PHASE-064 (W-255): the intake's public-webhook refusals (below).
+    | AiIntakeSignatureInvalidError
+    | AiIntakeNotConfiguredError,
 ): { status: number; body: ErrorBody } {
+  // PHASE-064 (W-255 — the plan-own R-15 wave, dated 2026-12-17): the
+  // intake webhook's signature refusal — 401 on the PUBLIC plane (the
+  // presented HMAC IS the authentication, the billing-webhook
+  // precedent; never a 500, never a processed payload) and the unset
+  // platform secret — the 503 fail-closed unavailability (retryable:
+  // the operator sets the env and the very next delivery passes).
+  if (error instanceof AiIntakeSignatureInvalidError) {
+    return {
+      status: HttpStatus.UNAUTHORIZED,
+      body: { code: "AI_INTAKE_SIGNATURE_INVALID", message: error.message, retryable: false },
+    };
+  }
+  if (error instanceof AiIntakeNotConfiguredError) {
+    return {
+      status: HttpStatus.SERVICE_UNAVAILABLE,
+      body: { code: "AI_INTAKE_NOT_CONFIGURED", message: error.message, retryable: true },
+    };
+  }
   if (error instanceof AiProviderUnavailableError) {
     return {
       status: HttpStatus.SERVICE_UNAVAILABLE,

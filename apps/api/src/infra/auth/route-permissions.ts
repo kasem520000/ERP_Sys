@@ -10480,6 +10480,26 @@ export const PUBLIC_ROUTES: readonly { method: string; path: string }[] = [
   // session-creating §1.5 class — the global POST guard's
   // Idempotency-Key requirement rides it. PUBLIC_ROUTES 31 → 32.
   { method: "POST", path: "/api/v1/pos/external/orders" },
+  // PHASE-064 (W-255 — the plan-own R-15 wave, dated 2026-12-17): the
+  // invoice-by-email intake webhook — `POST /api/v1/ai/intake/email` —
+  // PUBLIC by necessity (an email provider cannot hold a session; the
+  // presented HMAC-SHA256 signature over the raw body with the
+  // platform-level AI_INTAKE_WEBHOOK_SECRET IS the authentication —
+  // the PHASE-014 billing-webhook precedent verbatim, D-09 THE INTAKE
+  // LAW: THE ONE PUBLIC widening this phase, disclosed at the master
+  // plan's own D-09/D-15 and here). The tenant resolution rides the
+  // intake address's embedded uuid (the honest v1 reading), the
+  // ai.ocr entitlement + the opt-in/cap guardrails live INSIDE the
+  // service after the signature verifies, spam/bounce/no-attachment
+  // deliveries are logged + dropped (never a guessed invoice), and
+  // every disposition shape renders the identical 202-style envelope —
+  // no tenant-existence oracle, the address space is not enumerable.
+  // Idempotency-exempt per IDEMPOTENCY §1.5's provider-delivery class
+  // (a duplicate delivery stages a second SUGGESTION row — never a
+  // financial write; the review board's human gate disposes of both).
+  // PUBLIC_ROUTES 33 → 34; ROUTE_PERMISSIONS UNCHANGED (1,781 — a
+  // public row is not a permission row).
+  { method: "POST", path: "/api/v1/ai/intake/email" },
 ];
 
 /** Routes whose POSTs require an Idempotency-Key header (IDEMPOTENCY §1). */

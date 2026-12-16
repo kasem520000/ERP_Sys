@@ -1,0 +1,35 @@
+== W-255 (the plan-own R-15 wave — the invoice-by-email intake, the v3.2/CR-50 extension) — gates ==
+Wed Dec 16 04:22:00 UTC 2026
+-- the route registry (the tsx recount at the wave head) --
+ROUTE_PERMISSIONS 1,781 (UNCHANGED — a public row is not a permission row)
+PUBLIC_ROUTES 33 → 34 (the ONE widening this phase, D-09 — the last row POST /api/v1/ai/intake/email)
+SESSION_ROUTES 73 (unchanged)
+-- api unit (ai + localization: 17 files) --
+ Test Files  17 passed (17)
+      Tests  181 passed (181)
+(ai 57/57 in 7 files — the new intake-service.spec 17/17 · localization 124/124 in 10 files — the jofotara ROUTE_PERMISSIONS pin 1,781 still green)
+-- the intake DB window --
+ ✓ src/__db__/ai/intake-email.db.spec.ts (4 tests) 125ms
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+(the golden intake: the signed webhook → the tenant resolution → the handoff → the staged row [source email_intake, the proposal at 1.0] + the system-initiated ocr interaction [actor NULL] + the 0.0125 cost row · the spam arm: the skipped intake row, NO suggestion · the unknown-address arm: the identical drop, no row in any tenant · the unsigned delivery refuses)
+-- the standing route-registry specs (the membership classes touched by PUBLIC_ROUTES +1) --
+payment-webhook + payment-links + infra/http (security-headers, tenant-ip-allowlist, tenant-rate-limit): 5 files / 50 tests passed — no PUBLIC_ROUTES 33-length pin exists anywhere (grep-verified: only membership asserts; the historical 33 notes in the docs canon are the W-263 docs wave's own ledger, never a spec pin)
+-- the AppModule boot proof (the DI wiring of the new controller + the AI_INBOUND_EMAIL_PORT token) --
+openapi-parity.db.spec 4/4 — the full AppModule boots with the IntakeController registered (the public route never enters the 055 PUBLIC_ROUTE_TABLE mirror by derivation, so the parity contract holds)
+-- api typecheck (the heap-2560 window, preview stopped) --
+exit 0
+-- api lint --
+exit 0
+-- fast CLIs --
+docs:validate 35/35 checks passed.
+[check-id-ledger] 0 errors — implemented G 79 · INV 45 · BR 108 (reservations 0 ids)
+check:i18n-parity ar=11,223 en=11,223 — UNCHANGED this wave (no web keys; the count stands)
+-- the preview restored --
+HTTP 200 after the restart
+-- the catches (disclosed) --
+1. THE SPAM-ARM AUDIT ROW'S TENANT: the plan's D-09 letter says every intake event is audited, but ai_interactions.tenant_id carries the tenants FK — the unknown-address drop has NO tenant to audit under, so the row is mechanically impossible on that arm (never a fabricated row under a guessed tenant); the spam/bounce + not-entitled + guardrail + no-attachment drops all land their skipped rows under the tenant the recipient address resolves to; disclosed at the service + proven at the DB spec (the unknown-address arm asserts NO row in any tenant).
+2. THE 202-STYLE ENVELOPE READING: the billing webhook returns 200 OK, the task's letter says "a generic 202-style envelope" — resolved as HttpStatus.ACCEPTED (202) for EVERY disposition shape (staged AND every skipped drop), uniform so the address space is not enumerable (one status for all shapes, the no-oracle law made literal); disclosed at the controller.
+3. THE UNIT-SPEC MOCK SEAMS: the intake service opens its OWN withTenant/withPlatformScope scopes (the public share-resolve class — no session interceptor exists on the public plane), so the unit spec mocks infra/db/tenant-context (pass-throughs + the tenant-existence fixture behind the platform scope) + the tenancy entitlement projection — the reservation-sweep + tafqeet precedents; the FIRST run failed on a stale mock-property reference (state.tenantsPresent → the hoisted mock object's own field), re-proven 17/17.
+4. THE ENTITLEMENT SEED AT THE DB PLANE: the session guards read ai.ocr through the 0006 definer projection, so the DB fixture seeds the direct MANUAL grant (the bnpl fixture precedent) — the plan-template path is the production shape, the direct grant the fixture act; the golden intake proves the pre-GUC check rides the SAME projection the FeatureEntitlementsGuard uses.
+5. THE HTTP-PLANE SMOKE DISCLOSURE: no dev postgres exists in this sandbox (the DB suite boots an embedded PostgreSQL 16 per run), so the public route's HTTP shapes are proven at the service plane (verifySignature + handleIntake over the real DB) + the AppModule boot (openapi-parity 4/4) + the controller as the billing-webhook-shaped shim — the W-253 family's own evidence class; the malformed-payload parse refusal rides the typed signature class (the 401 — one refusal family on the public plane, disclosed at the provider).

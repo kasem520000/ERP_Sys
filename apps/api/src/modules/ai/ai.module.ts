@@ -1,7 +1,8 @@
 /**
  * PHASE-064 (the module — the waves register their surfaces as they
  * ship; W-249 the port + the registry, W-250 the settings + usage +
- * audit plane, W-252 the copilot chat, W-253 the OCR pipeline): the AI
+ * audit plane, W-252 the copilot chat, W-253 the OCR pipeline, W-254
+ * the OCR review board, W-255 the invoice-by-email intake): the AI
  * Copilot & Intelligent Automation family (CR-34 — the
  * register-recorded reversal of the documented non-goal #9).
  */
@@ -22,21 +23,37 @@ import { CopilotController } from "./presentation/copilot.controller";
 // PHASE-064 (W-253 — T-06): the OCR routes — the upload path + the
 // review-queue family (the confirm gate creates the AP DRAFT).
 import { OcrController } from "./presentation/ocr.controller";
+// PHASE-064 (W-255 — the plan-own R-15 wave): the invoice-by-email
+// intake webhook — the PUBLIC route (PUBLIC_ROUTES 33 → 34, the
+// billing-webhook precedent, signature-verified) whose handoff lands
+// the attachment in the OCR queue (the SAME confirmation gate).
+import { IntakeController } from "./presentation/intake.controller";
 import { AiSettingsService } from "./application/ai-settings-service";
 import { AiUsageService } from "./application/ai-usage-service";
 import { CopilotService } from "./application/copilot-service";
 // PHASE-064 (W-253 — T-06): the OCR pipeline service.
 import { OcrService } from "./application/ocr-service";
+// PHASE-064 (W-255 — the plan-own R-15 wave): the intake service + the
+// inbound email port's default provider (the 041 channel substrate's
+// INBOUND arm — the webhook payload parser).
+import { IntakeService, WebhookInboundEmailProvider } from "./application/intake-service";
 import { MODEL_ADAPTER_REGISTRY, resolveAdapterFamily } from "./application/model-adapter-registry";
 
 @Module({
   imports: [AuditModule, CommunicationModule, IdentityModule, PurchasingModule],
-  controllers: [AiSettingsController, CopilotController, OcrController],
+  controllers: [AiSettingsController, CopilotController, OcrController, IntakeController],
   providers: [
     AiSettingsService,
     AiUsageService,
     CopilotService,
     OcrService,
+    IntakeService,
+    // PHASE-064 (W-255): the inbound email port — the 041 provider-port
+    // family's inbound arm. The default provider (the webhook payload
+    // parser) is the registry-style single construction site; a second
+    // provider replaces THIS useValue, never the feature code (the
+    // BR-067 channel-port isolation law applied to inbound).
+    { provide: "AI_INBOUND_EMAIL_PORT", useValue: new WebhookInboundEmailProvider() },
     { provide: "AI_MODEL_ADAPTER_REGISTRY", useValue: MODEL_ADAPTER_REGISTRY },
     { provide: "AI_ADAPTER_FAMILY_RESOLVER", useValue: resolveAdapterFamily },
   ],

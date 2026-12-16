@@ -90,6 +90,36 @@ export class AiToolPermissionRefusedError extends Error {
  * error model with the dated note; the six guardrail refusals above
  * stay the plain-Error stable-code family — their own W-252 design).
  */
+// PHASE-064 (W-255 — the plan-own R-15 wave, dated 2026-12-17): the
+// invoice-by-email intake's OWN typed refusal classes (the plain-Error
+// stable-code family this file's W-252 head established; mapped at the
+// error filter's AI family — a signature refusal NEVER surfaces as a
+// 500, and an unconfigured platform NEVER accepts an unsigned intake).
+/** The webhook signature is absent or does not match the HMAC over the
+ * raw body (401 — the presented signature IS the authentication, the
+ * billing-webhook precedent; no payload is processed). */
+export class AiIntakeSignatureInvalidError extends Error {
+  constructor() {
+    super(
+      "The intake webhook signature is invalid (HMAC-SHA256 over the raw body with the platform intake secret) — the delivery is refused / توقيع استلام الفواتير بالبريد غير صالح — يُرفض التسليم",
+    );
+    this.name = "AiIntakeSignatureInvalidError";
+  }
+}
+
+/** The platform intake secret is not configured (AI_INTAKE_WEBHOOK_SECRET
+ * unset) — FAIL CLOSED: the surface refuses every delivery rather than
+ * accepting one unsigned (503 — the JoFotara GATE class; the operator
+ * sets the env, never the repo). */
+export class AiIntakeNotConfiguredError extends Error {
+  constructor() {
+    super(
+      "The invoice-by-email intake is not configured (AI_INTAKE_WEBHOOK_SECRET unset) — the webhook refuses every delivery until the platform secret is set / بوابة استلام الفواتير بالبريد غير مُعدَّة — ترفض كل تسليم حتى يُعيَّن المفتاح",
+    );
+    this.name = "AiIntakeNotConfiguredError";
+  }
+}
+
 /** The staged suggestion id is unknown in this tenant (404; A7 parity). */
 export class AiSuggestionNotFoundError extends DomainError {
   constructor(suggestionId: string) {
