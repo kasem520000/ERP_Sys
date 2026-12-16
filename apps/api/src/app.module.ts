@@ -85,6 +85,7 @@ import { UxModule } from "./modules/ux/ux.module";
 import { SyncModule } from "./modules/sync/sync.module";
 import { GovernanceModule } from "./modules/governance/governance.module";
 import { PlatformOpsModule } from "./modules/platform_ops/platform_ops.module";
+import { AiModule } from "./modules/ai/ai.module";
 import { LocalizationModule } from "./modules/localization/localization.module";
 import { AuditEventsController } from "./modules/audit/presentation/audit-events.controller";
 import { FeatureEntitlementsGuard } from "./infra/auth/feature-entitlements.guard";
@@ -160,6 +161,7 @@ import { UsageLimitGuard } from "./infra/auth/usage-limit.guard";
     // Umm al-Qura calendar, the prayer hints, the Tafqeet platform — ride
     // other modules' seams; this wave's seasonal register owns the
     // family's routes under localization.seasons.manage).
+    AiModule,
     LocalizationModule,
   ],
   controllers: [HealthController, AuditEventsController],

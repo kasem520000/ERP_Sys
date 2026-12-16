@@ -1,0 +1,12 @@
+== W-249 (T-02) the model-adapter port — gates ==
+Wed Dec 16 02:22:41 UTC 2026
+-- unit (model-adapter + http-openai) --
+Test Files 2 passed (2) / Tests 11 passed (11)
+-- api typecheck --
+exit 0 (0 errors; three first-pass catches fixed in the same increment: the spec's transport import path + two strict-null arms)
+-- api lint --
+exit 0 (0 errors)
+-- depcruise --
+no dependency violations found (3377 modules, 24914 dependencies cruised)
+-- the live-path attempt --
+FAILS CLOSED (401 missing X-Token) — the honest record in w249-live-model-transcript.md; the two-provider proof rides the hermetic arms
