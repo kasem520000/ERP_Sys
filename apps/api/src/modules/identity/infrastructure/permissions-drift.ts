@@ -339,6 +339,12 @@ const PERMISSION_SEED_MIGRATIONS: readonly string[] = [
   // · localization.country-packs.manage (the 0215/0228 grants-block shape,
   // keys-seed-first; the routes bind at the service waves).
   "apps/api/migrations/0231_localization_grants.sql",
+  // PHASE-064 (W-248 — T-01, the foundation wave, 2026-12-16): 0234
+  // seeds the FIVE AI keys (matrix §3.40; 472 → 477) —
+  // ai.copilot.use · ai.ocr.use · ai.suggestions.review ·
+  // ai.settings.manage · ai.audit.view (the 0215/0228/0231 grants-block
+  // shape, keys-seed-first; the routes bind at the service waves).
+  "apps/api/migrations/0234_ai_grants.sql",
 ];
 
 export async function main(): Promise<void> {

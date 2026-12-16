@@ -1624,6 +1624,20 @@
       "when": 1797212400000,
       "tag": "0232_localization_prayer_hints_key",
       "breakpoints": true
+    },
+    {
+      "idx": 233,
+      "version": "7",
+      "when": 1797386400000,
+      "tag": "0233_ai_core",
+      "breakpoints": true
+    },
+    {
+      "idx": 234,
+      "version": "7",
+      "when": 1797390000000,
+      "tag": "0234_ai_grants",
+      "breakpoints": true
     }
   ],
   "version": "7"

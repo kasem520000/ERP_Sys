@@ -974,3 +974,31 @@ entitlements — no sixth flag** (the plan's own §0b bind).
 | `localization.seasons` | The season-planning family — the Ramadan/Hajj/Eid/custom pack register with the seasonal budget templates consumed by the EXISTING budgeting planes, the demand profiles feeding the 043 reorder suggestions through the EXISTING MRP engine's demand hooks, the seasonal shift patterns over the 045 roster engine, and the season-comparison report contract (NAV row `localization.seasons`, group 8) | 063 | business + enterprise |
 | `localization.islamic_finance` | The murabaha/tawarruq structures family — the product templates with the THREE pairwise-distinct designated accounts (cost · markup-receivable · Islamic-finance-profit, bound to the chart-of-accounts purposes), the contracts + installment schedules, the posting sets on the STANDING posting engine (zero interest by construction — G-79), the SoD creator ≠ poster law, and the authoring surfaces with the Sharia-board disclaimer on every surface (NAV row `localization.islamic-finance`, group 8) | 063 | business + enterprise |
 | `localization.jofotara` | The Jordan e-invoicing stub family — the generation-side scaffolding under the ZATCA GATE discipline (the UBL payload shapes + the counter-chain stamp + the QR block over the 037 real-QR substrate at `/api/v1/localization/jofotara`), typed REQUIRES_VERIFICATION errors failing CLOSED on every clearance-shaped surface, ZERO tables/credentials/live calls until verification lifts the stub, and the gate board's own honest status surface (NAV row `localization.jofotara`, group 10 — the ZATCA/ETA adjacency) | 063 | business + enterprise |
+
+### PHASE-064 pack (W-248 — AI Copilot & Intelligent Automation; migration 0234 §2)
+
+The THREE family flags — seeded at migration 0234 §2 (the data-only grants block, the
+0215/0228/0231 pattern verbatim) with **starter at the declared neutral zero and NO
+industry-template manifest enablements** (CR-34 — the register-recorded formal reversal
+of the documented non-goal #9; the guardrails are INVARIANTS, not preferences:
+INV-045). The `ai` module segment is this pack's own module addition (the 056
+`billing`/`integrations` + the 063 `localization` precedent — a horizontal capability
+plane). **ALL THREE underscore segments** (the F1/0006 key-shape floor re-pinned at
+the FIRST authoring — the 0232 correction class never re-hit; the phase doc's
+`ai.copilot.*` notation is the FAMILY, satisfied by the three keys, D-10). **THE DUAL
+DEFAULT-OFF FLOOR (INV-045): the flags grant the ENTITLEMENT while the tenant's own
+`ai_settings.opt_in` DEFAULT FALSE is the operational switch — BOTH floors stand
+together: a fresh tenant is OFF by construction on every plan; only the owner flips
+the opt-in (and the monthly cost cap DEFAULT 0 hard-stops every billable call until
+the owner raises it).** The closed catalog's dependency edges (`feature-catalog.ts`,
+the same-increment law — the registration rode W-248's foundation increment with the
+seed): `ai.copilot` → [] · `ai.ocr` → [] · `ai.suggest` → [] (the tools call the
+EXISTING read surfaces; the reorder suggester consumes the 063 season profiles
+through the EXISTING MRP demand hooks; the anomaly feed rides the EXISTING 058 case
+queue — no feature edges by design, the deterministic substrate law D-06).
+
+| key | Feature | Phase | Entitlement gate |
+|-----|---------|-------|------------------|
+| `ai.copilot` | The Arabic-first conversational copilot family — the in-app chat surface (RTL-native, AR/EN) answering tenant questions through tool-calling over the WHITELISTED READ tools (GL balance, customer statement, stock availability, top items, aging summary — the explicit + versioned whitelist; no free-form SQL, no arbitrary endpoints), every tool call re-checking the acting user's OWN data permissions (the 245-discipline law applied to AI), the answers citing source records with drill-down links, the typed refusal when the tools are insufficient (the copilot refuses rather than improvises), no financial advice — facts with provenance only (the model-adapter port underneath: pluggable providers, no vendor lock, the no-training data term a contract clause) | 064 | business + enterprise |
+| `ai.ocr` | The supplier-invoice OCR family — photo/PDF → staged AP drafts with per-field confidence scores and the human confirmation gate (the draft is created through the EXISTING AP flow only, never auto-posted; low-confidence fields highlighted for review; partner matching proposes, the user disposes; every extraction an audited `ai_interactions` row) + the invoice-by-email intake front door (R-15, the v3.2/CR-50 extension: forwarding to the tenant's intake address lands the attachment in the OCR queue over the 041 channel substrate with the same confirmation gate; spam/bounce handling documented; every intake event audited) | 064 | business + enterprise |
+| `ai.suggest` | The suggestion-producing family — the GL account classification suggester (learning from the tenant's own posting history; accept/reject one click, feeding the recorded ledger; never bypassing the account validation rules), the bank-match fuzzy suggestions (scored pairings on the reconciliation screen executing the EXISTING match flow), the smart reorder recommendations (the 063 season demand profiles layered on the 043 engine, reviewable in the existing reorder surfaces), the cash-flow prediction panel (AR/AP history + recurring patterns with explicit confidence ranges, never a posting), the anomaly detection on journal entries (deterministic outlier scoring feeding the 058 fraud case queue — advisory, never blocking), the Arabic report narration (labeled «سرد مولَّد» beneath the contract numbers, fail-closed when off), and the Arabic voice entry assist into quick forms (the transcript fills the field as a suggestion, the user confirms) | 064 | business + enterprise |

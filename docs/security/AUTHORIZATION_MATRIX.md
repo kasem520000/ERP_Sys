@@ -1997,6 +1997,71 @@ deferred-post + batch-print surfaces' own planes at W-233.
 > keys and ZERO routes by design (D-09: documentation, never adapters — the OM/BH
 > worksheet depth rides the EXISTING tax engine's own report routes).
 
+### §3.40 `ai` — AI Copilot & Intelligent Automation (PHASE-064; catalog 472 → 477 at W-248)
+
+The FIVE keys of the AI family (CR-34 — the register-recorded formal reversal of the
+documented non-goal #9; DF-25…DF-35 · UX-20 · PP-16 · G-07 consumed + R-15 the
+v3.2/CR-50 extension; the master plan's §0b honest inventory). **The dual-scoping law
+(the phase doc §4's own letter): the feature key gates the surface, and EVERY tool call
+re-checks the acting user's OWN data permissions — the 245-discipline keys applied to
+AI exactly as to humans; a user without the AR read cannot pull a customer statement
+through the copilot (the refusal is typed + audited, INV-045).** The guardrails are
+INVARIANTS, not preferences (INV-045 — this phase's own ID_LEDGER allocation, landing
+ATOMIC with the T-03 writer wave): no AI subsystem holds posting authority; human
+confirmation is mandatory and executes under the confirming user's own identity; every
+call recorded in `ai_interactions`; every call's cost in `ai_cost_ledgers` with the
+tenant-cap hard stop.
+
+**Role grants — the tenant-plane family:** the OWNER template gets ALL FIVE (the 0056
+owner law); the ACCOUNTANT gets the THREE working keys (`ai.copilot.use` +
+`ai.ocr.use` + `ai.suggestions.review` — the copilot, the OCR queue, and the
+suggestions review are the daily-work surfaces; a working accountant holding the
+financial read permissions is exactly the copilot's user); the sales/purchasing/
+warehouse/cashier/viewer/payroll_officer templates get NONE (the five tools are
+accounting-flavored — the plan's own D-11 reading, disclosed). The entitlement/
+authorization divergence: the THREE FEATURE FLAGS — `ai.copilot` · `ai.ocr` ·
+`ai.suggest` — are the ENTITLEMENT keys: business + enterprise (0234 §2; STARTER gets
+none — the 062 F1 law; ALL underscore segments — the F1/0006 key-shape floor re-pinned
+at the first authoring, the 0232 correction class never re-hit; template-composable,
+NO manifest enablement this wave). **The dual default-OFF floor (INV-045):** the flags
+grant the ENTITLEMENT while the tenant's own `ai_settings.opt_in` DEFAULT FALSE is the
+operational switch — BOTH floors stand together (a fresh tenant is OFF by construction
+on every plan; narration and voice ride `ai.suggest` as suggestion-producing surfaces —
+the phase doc §4's own letter).
+
+| Key | Description / الوصف | Template grants | Scope | Notes |
+|---|---|---|---|---|
+| `ai.copilot.use` | Use the Arabic-first conversational copilot over the whitelisted READ tools (GL balance, customer statement, stock availability, top items, aging summary) — every tool call re-checks the acting user's OWN data permissions and the copilot refuses rather than improvises; answers carry source links, never financial advice (DF-25/DF-31, INV-045) / استخدام المساعد المحادثي العربي أولاً عبر أدوات القراءة البيضاء: كل نداء أداة يتحقق من صلاحيات المستخدم نفسه، والإجابات بمصادرها بلا نصيحة مالية | owner, accountant | tenant | **yes (the refusal contract is an invariant: a question outside the closed tool whitelist produces the typed refusal — never an improvised answer; the per-call permission re-check is the 245-discipline law applied to AI; the whitelist is explicit + versioned, no free-form SQL, no arbitrary endpoints)** |
+| `ai.ocr.use` | Use the supplier-invoice OCR queue — photo/PDF to staged AP drafts with per-field confidence scores and the human confirmation gate; the confirmation creates a DRAFT through the existing AP flow only, never a posting (DF-26/UX-20, INV-045) / استخدام قائمة قراءة فواتير الموردين ضوئياً: مسودات بدرجات ثقة لكل حقل وتأكيد بشري إلزامي — إنشاء المسودة عبر مسار الذمة القائم فقط ولا ترحيل تلقائي أبداً | owner, accountant | tenant | **yes (the staging law D-05: partner matching PROPOSES, the user disposes; the ONLY creation path is the EXISTING SupplierInvoiceService under the confirming user's identity — the store-order-staging precedent; the email intake path (R-15) governs identically)** |
+| `ai.suggestions.review` | Review the staged AI suggestions — the one-click accept/reject plane over the GL classification, bank-match, and reorder recommendations; the accepting act executes the EXISTING underlying flows under the confirming user's own identity (DF-27/DF-34/DF-30, INV-045) / مراجعة الاقتراحات المدرجة: قبول أو رفض بضغطة واحدة، والقبول ينفذ المسارات القائمة بهوية المؤكد نفسه | owner, accountant | tenant | **yes (the deterministic substrate D-06: the suggesters are deterministic scoring over the tenant's own data — the 058 fence precedent; the learning loop is the RECORDED ledger in ai_suggestions, never silent model weights; suggestions never bypass the account validation rules)** |
+| `ai.settings.manage` | Manage the tenant AI settings — the opt-in (default OFF), the provider configuration as data (the port law — credentials sealed per the 041 envelope discipline, never in the repo), and the cost caps with the hard-stop floor (D-02/D-19, INV-045) / إدارة إعدادات الذكاء الاصطناعي للمستأجر: الاشتراك المعطل افتراضياً وإعداد المزود وسقوف التكلفة الصارمة | owner | tenant | yes (the model-adapter port law D-02: pluggable provider config, NO vendor-specific code paths in the features — the two-provider acceptance proves the port; the no-training data term is a contract clause of the adapter port) |
+| `ai.audit.view` | View the AI audit and cost ledgers — every model call's actor, tools, and disposition plus the per-call cost accounting and the cap consumption (INV-045 clauses 3+4) / عرض سجلات تدقيق الذكاء الاصطناعي وتكاليفه: الفاعل والأدوات والنتيجة والتكلفة واستهلاك السقف | owner | tenant | yes (the append-only ledgers — INSERT + SELECT only at the grants floor; the `ai.activity-report` contract's Perm cell rides this key) |
+
+**Guarded routes** (ROUTE_PERMISSIONS — the keys-seed-first discipline, the §3.36…§3.39
+precedent): ZERO route rows this wave — the keys land first (0234 §1) and the family
+binds them as the service waves ship (every future route-row addition carries its own
+dated note here, the 1,769 ledger discipline). The invoice-by-email intake webhook
+(D-09 — the v3.2/CR-50 R-15 extension) is the ONE planned PUBLIC_ROUTES widening (33 →
+34, the billing-webhook precedent, signature-verified) landing at its own wave with its
+route row + its dated note.
+
+> **[Dated 2026-12-16 (PHASE-064 W-248 — T-01, the foundation wave; the owner's launch
+> dispatch): the five keys seeded; ROUTE_PERMISSIONS stays 1,769 = 1,769.]** Migration
+> 0234 §1 seeds the catalog 472 → 477 with ZERO route rows added — the keys land first
+> and the family binds them as the service waves ship (every future route-row addition
+> carries its own dated note here, the 1,769 ledger discipline). The THREE FEATURE FLAGS
+> (the ENTITLEMENT plane) grant business + enterprise per 0234 §2 — starter at the
+> DECLARED NEUTRAL ZERO — with the template-composable letter recorded (NO manifest
+> enablement this wave) and the closed-catalog registration riding the SAME increment at
+> feature-catalog.ts (the W-73/W-97 honest-catch lesson). **The dual default-OFF floor
+> (INV-045):** `ai_settings.opt_in` DEFAULT FALSE stands with the flags' default-OFF
+> service floor — a fresh tenant is OFF by construction on every plan; only the owner
+> flips the opt-in. **The underscore law re-pinned:** every 064 flag key carries
+> underscore segments ONLY (`ai.copilot` · `ai.ocr` · `ai.suggest`) — the F1/0006
+> entitlements key-shape floor's fourth-instance class prevented at the FIRST authoring
+> (the 0232 correction lesson carried by construction).
+
+
 ## 4. Segregation of duties & approval limits
 
 1. **Creator ≠ approver** for every approval-separated action, unless the tenant enables

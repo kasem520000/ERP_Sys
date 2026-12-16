@@ -1465,6 +1465,20 @@ export const MIGRATIONS: readonly string[] = [
   "0230_localization_islamic_finance",
   "0231_localization_grants",
   "0232_localization_prayer_hints_key",
+  // PHASE-064 (W-248 — T-01, the foundation wave, dated 2026-12-16): the
+  // AI Copilot & Intelligent Automation family (CR-34 — the
+  // register-recorded reversal of the documented non-goal #9): 0233 the
+  // AI core (the FOUR tenant-scoped tables ai_settings/ai_interactions/
+  // ai_suggestions/ai_cost_ledgers — the INV-045 guardrails as schema
+  // floors: the opt-in DEFAULT FALSE, the append-only audit + cost
+  // ledgers INSERT+SELECT only, the fail-closed zero cap) · 0234 the
+  // data-only grants block (the FIVE ai.* keys — the drift 472 → 477
+  // zero-drift from the first increment + the THREE underscore-segment
+  // feature flags ai.copilot/ai.ocr/ai.suggest on business+enterprise,
+  // default OFF at the service floor — the 0215/0228/0231 precedent).
+  // The catalog 489 → 493; the chain 232 → 234.
+  "0233_ai_core",
+  "0234_ai_grants",
 ];
 
 /**

@@ -35,7 +35,7 @@ import { ensureTestDb, seedTenants, superuserClient, appClient, TENANT_A, TENANT
  *   installments) deny the app-role DELETE (the A5 arm — a contract is
  *   cancelled, never deleted; the reversals-only spirit); the three
  *   live-config registers carry full CRUD;
- * - L6 the 0231 seeds: the FIVE keys + the drift 472 + the role grants
+ * - L6 the 0231 seeds: the FIVE keys + the drift 472 (now 477 after the 064 W-248 five ai.* keys — every reader extends in the same increment) + the role grants
  *   (owner ALL FIVE · accountant the closing-calendar + SoD-poster pair
  *   · the other templates NONE) + the flags on business+enterprise
  *   (starter none — the F1 law; the prayer-hints sub-flag riding its
@@ -458,12 +458,17 @@ describe("PHASE-063 W-230 L6 — the 0231 seeds (the FIVE keys + the flags)", ()
     "localization.country-packs.manage",
   ];
 
-  it("the FIVE keys exist; the drift count is 472 (the zero-drift floor)", async () => {
+  it("the FIVE keys exist; the drift count is 477 (the zero-drift floor)", async () => {
+    // [dated 2026-12-16 — PHASE-064 W-248: the 0234_ai_grants seed landed the
+    // FIVE ai.* keys (ai.copilot.use · ai.ocr.use · ai.suggestions.review ·
+    // ai.settings.manage · ai.audit.view) 472 → 477 — every reader of the
+    // standing count extends in the SAME increment (the W-134 mirror class
+    // honored from the FIRST increment, never a re-learned lag).]
     const su = await superuserClient();
     const { rows } = await su.query<{ n: number }>(
       "SELECT count(*)::int AS n FROM permissions",
     );
-    expect(rows[0]?.n).toBe(472);
+    expect(rows[0]?.n).toBe(477);
     for (const key of FIVE_KEYS) {
       const found = await su.query<{ key: string }>(
         "SELECT key FROM permissions WHERE key = $1",

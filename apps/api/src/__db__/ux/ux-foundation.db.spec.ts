@@ -29,7 +29,7 @@ import { ensureTestDb, seedTenants, superuserClient, appClient, TENANT_A, TENANT
  * - U6 the grants shape: the FIVE delete-less registers deny the
  *   app-role DELETE (the A5 arm — the append-only/history disciplines);
  * - U7 the 0228 seeds: the EIGHT keys + the drift 467 (the 062-era
- *   baseline; the standing count now 472 after the 063 W-230 five-key
+ *   baseline; the standing count now 477 after the 064 W-248 five-key
  *   localization seed — the dated note at the assertion site) + the role
  *   grants (owner ALL EIGHT · accountant the print studio · sales the
  *   comments create) + the FOUR flags on business+enterprise (starter
@@ -393,7 +393,12 @@ describe("PHASE-062 W-209 U7 — the 0228 seeds (the EIGHT keys + the FOUR flags
     "platform.locales.manage",
   ];
 
-  it("the EIGHT keys exist; the drift count is 472 (the zero-drift floor)", async () => {
+  it("the EIGHT keys exist; the drift count is 477 (the zero-drift floor)", async () => {
+    // [dated 2026-12-16 — PHASE-064 W-248: the 0234_ai_grants seed landed the FIVE
+    // ai.* keys (ai.copilot.use · ai.ocr.use · ai.suggestions.review ·
+    // ai.settings.manage · ai.audit.view) 472 → 477 — THIS reader copy extends
+    // in the SAME increment (the W-134 mirror class honored from the FIRST
+    // increment, never a re-learned lag).]
     const su = await superuserClient();
     const { rows } = await su.query<{ n: number }>(
       "SELECT count(*)::int AS n FROM permissions",
@@ -404,7 +409,7 @@ describe("PHASE-062 W-209 U7 — the 0228 seeds (the EIGHT keys + the FOUR flags
     // honored from the FIRST increment; the 467 that was this spec's OWN
     // zero-drift floor at W-209 is now the 062-era baseline, kept in the
     // history above).]
-    expect(rows[0]?.n).toBe(472);
+    expect(rows[0]?.n).toBe(477);
     for (const key of EIGHT_KEYS) {
       const found = await su.query<{ key: string }>(
         "SELECT key FROM permissions WHERE key = $1",

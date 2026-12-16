@@ -950,6 +950,24 @@ export const TENANT_TABLES_REGISTRY: readonly RegisteredTenantTable[] = [
   { table: "islamic_finance_products", deleteGranted: true },
   { table: "islamic_finance_contracts" },
   { table: "islamic_finance_installments" },
+  // PHASE-064 (W-248 — migrations 0233/0234, the same-increment law
+  // carried): the AI Copilot & Intelligent Automation family's FOUR
+  // tenant-scoped tables (CR-34 — the register-recorded reversal of
+  // the documented non-goal #9): the tenant settings (the opt-in
+  // DEFAULT FALSE — INV-045's own floor) + the append-only audit
+  // ledger (every model call recorded) + the staged-drafts
+  // suggestions ledger + the append-only cost ledger. NO app-role
+  // DELETE on any of the four (the audit and cost ledgers are
+  // append-only facts — INSERT + SELECT only; the settings row and
+  // the suggestions ledger are the tenant's retained records, never
+  // app-deleted). The A5 arm asserts the grant-denial shape on all
+  // four; the A4 UPDATE-denial arm carries ai_interactions +
+  // ai_cost_ledgers in the NO_UPDATE_GRANT set (the print_events/
+  // finops_cost_records append-only precedent).
+  { table: "ai_settings" },
+  { table: "ai_interactions" },
+  { table: "ai_suggestions" },
+  { table: "ai_cost_ledgers" },
 ];
 
 export const TENANT_TABLE_NAMES: readonly string[] = TENANT_TABLES_REGISTRY.map(

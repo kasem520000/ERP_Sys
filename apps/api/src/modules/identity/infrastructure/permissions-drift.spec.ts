@@ -168,6 +168,12 @@ const SEED_PATHS = [
   // localization.calendar.manage · localization.islamic-finance.manage ·
   // localization.islamic-finance.post · localization.country-packs.manage.
   join(process.cwd(), "migrations", "0231_localization_grants.sql"),
+  // PHASE-064 (W-248 — T-01, the foundation wave, 2026-12-16): 0234
+  // seeds the FIVE AI keys (matrix §3.40, 472 → 477) — the
+  // SAME-increment copy extension (the W-134 mirror class carried by
+  // construction): ai.copilot.use · ai.ocr.use ·
+  // ai.suggestions.review · ai.settings.manage · ai.audit.view.
+  join(process.cwd(), "migrations", "0234_ai_grants.sql"),
 ] as const;
 
 const matrixMarkdown = readFileSync(MATRIX_PATH, "utf8");

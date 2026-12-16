@@ -882,7 +882,20 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // product docs — the 0152/W-134 same-increment law). Data-only:
     // zero tables, the drift 472 and the catalog 489 UNCHANGED; the
     // chain 231 → 232.
-    expect(files.at(-1)?.tag).toBe("0232_localization_prayer_hints_key");
+    // PHASE-064 (W-248 — T-01, the foundation wave, dated 2026-12-16):
+    // the AI Copilot & Intelligent Automation family (CR-34 — the
+    // register-recorded reversal of the documented non-goal #9): 0233
+    // the AI core (the FOUR tenant-scoped tables ai_settings/
+    // ai_interactions/ai_suggestions/ai_cost_ledgers — INV-045's
+    // guardrails as schema floors: the opt-in DEFAULT FALSE, the
+    // append-only audit + cost ledgers INSERT+SELECT only, the
+    // fail-closed zero cap) · 0234 the data-only grants block (the
+    // FIVE ai.* keys — the drift 472 → 477 zero-drift from the first
+    // increment + the THREE underscore-segment flags ai.copilot/
+    // ai.ocr/ai.suggest on business+enterprise — the F1/0232 law
+    // re-pinned at the FIRST authoring, never a re-learned class). The
+    // catalog 489 → 493; the chain 232 → 234.
+    expect(files.at(-1)?.tag).toBe("0234_ai_grants");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {

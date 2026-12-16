@@ -306,13 +306,13 @@ describe("seeds (acceptance 9)", () => {
     // rides the W-226 full-sweep reconciliation — never a silent edit.
     // PHASE-063 (W-230 — dated 2026-12-14, the plan-own foundation wave):
     // the 0231 localization_grants seed landed the FIVE localization keys
-    // 467 → 472 (localization.seasons.manage ·
+    // [dated 2026-12-16 — PHASE-064 W-248: the 0234 seed landed the FIVE ai.* keys 472 → 477 — THIS reader copy extends in the SAME increment (the W-134 mirror class).] // 467 → 472 (localization.seasons.manage ·
     // localization.calendar.manage · localization.islamic-finance.manage ·
     // localization.islamic-finance.post · localization.country-packs.manage
     // — the OWNER template all five + the ACCOUNTANT the closing-calendar
     // + SoD-poster pair, matrix §3.39) — THIS reader's copy extends in
     // the SAME increment (the W-134 mirror class honored).
-    expect(result.rows[0]?.n).toBe(472);
+    expect(result.rows[0]?.n).toBe(477);
   });
 
   it("nine system templates with template grants; owner carries identity keys", async () => {

@@ -177,6 +177,27 @@ export const FEATURE_DEPS: Readonly<Record<string, readonly string[]>> = Object.
   "localization.seasons": [],
   "localization.islamic_finance": [],
   "localization.jofotara": [],
+  // PHASE-064 (W-248 — T-01, the foundation wave, dated 2026-12-16): the
+  // AI Copilot & Intelligent Automation family (CR-34 — the
+  // register-recorded reversal of the documented non-goal #9): THREE
+  // family flags, ALL underscore-segment keys (the F1/0006
+  // key-shape floor — the 0232 correction class pinned at the FIRST
+  // authoring, never a re-learned lesson): ai.copilot is the
+  // conversational-assistant family (the copilot chat surface + the
+  // whitelisted READ tools) · ai.ocr is the supplier-invoice OCR family
+  // (the upload path + the email intake front door + the review
+  // surface) · ai.suggest is the suggestion-producing family (the GL
+  // classification + bank-match + smart reorder suggesters + the
+  // cash-flow prediction panel + the anomaly detection feed + the
+  // narration and voice surfaces riding it as suggestion-producing
+  // planes — the phase doc §4's own letter). ALL THREE default OFF at
+  // the service floor — the ENTITLEMENT grants business+enterprise
+  // (0234 §2) while the tenant's own ai_settings.opt_in DEFAULT FALSE
+  // is the operational switch: BOTH floors stand together (INV-045 —
+  // a fresh tenant is OFF by construction on every plan).
+  "ai.copilot": [],
+  "ai.ocr": [],
+  "ai.suggest": [],
   // purchasing
   "purchasing.requests": ["items.item_master"],
   "purchasing.orders": ["purchasing.requests", "partners.directory"],

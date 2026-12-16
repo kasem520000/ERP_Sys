@@ -1,0 +1,15 @@
+== W-248 DB windows (parsed-summary verdicts) ==
+-- ai-foundation (first run: 2 failed 14 passed — the money-scale + the corpus-selectivity catches, repaired + re-proven in the same increment) --
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+-- ai-foundation (re-run) --
+ Test Files  1 passed (1)
+      Tests  16 passed (16)
+-- identity-isolation (the extended A1-A10 suite at the 493 head) --
+ Test Files  1 passed (1)
+      Tests  2789 passed (2789)
+-- unit (migrations + drift specs) --
+Test Files 2 passed (2) / Tests 9 passed (9)
+-- api typecheck (preview-stopped window, the memory law) --
+> tsc --noEmit -p tsconfig.json
+

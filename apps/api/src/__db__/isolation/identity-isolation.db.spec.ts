@@ -67,6 +67,13 @@ const NO_UPDATE_GRANT = new Set([
   // corrections arrive as new lines — the ingestion idempotence's own
   // law; any UPDATE is grant-denied outright).
   "finops_cost_records",
+  // PHASE-064 (W-248, migration 0233): the AI family's append-only
+  // pair — the audit ledger of every model call (INV-045 clause (3)) +
+  // the cost ledger (clause (4)) — INSERT + SELECT only (an audit row
+  // is a fact; a cost line is never edited; the print_events/
+  // finops_cost_records precedent class).
+  "ai_interactions",
+  "ai_cost_ledgers",
   // PHASE-058 (W-133, migration 0185): the append-only signature evidence
   // ledger — INSERT + SELECT only, the 055 webhook-deliveries class
   // verbatim (any UPDATE is grant-denied outright).
@@ -5670,6 +5677,56 @@ async function seedFixtures(superuser: {
     [TENANT_A, TENANT_B],
   );
 
+  // PHASE-064 (W-248, dated 2026-12-16 — same increment as the registry
+  // widening, the missed-triple lesson honored FROM THE FIRST
+  // increment): the AI Copilot & Intelligent Automation family's FOUR
+  // tables' fixture rows (the 6400000N id block — CR-34: the
+  // register-recorded reversal of the documented non-goal #9, INV-045's
+  // own register). The settings row rides the DEFAULT-OFF opt-in
+  // floor; the interaction row carries the audit shape; the
+  // suggestion row stages a draft (never a write); the cost row
+  // carries the clause-(4) accounting.
+  await superuser.query(
+    `INSERT INTO ai_settings (id, tenant_id, opt_in, provider_id, monthly_cost_cap)
+     VALUES
+       ('64000001-0000-4000-8000-000000000001', $1, false, 'scripted', 0),
+       ('64000001-0000-4000-8000-000000000002', $2, false, 'scripted', 0)
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO ai_interactions (id, tenant_id, actor_user_id, feature, provider_id, model, disposition)
+     VALUES
+       ('64000002-0000-4000-8000-000000000001', $1, 'eeeeeeee-0000-4000-8000-000000000001',
+        'copilot', 'scripted', 'scripted-fixtures', 'answered'),
+       ('64000002-0000-4000-8000-000000000002', $2, 'eeeeeeee-0000-4000-8000-000000000002',
+        'copilot', 'scripted', 'scripted-fixtures', 'answered')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO ai_suggestions (id, tenant_id, type, status, confidence,
+        ai_interaction_id, source)
+     VALUES
+       ('64000003-0000-4000-8000-000000000001', $1, 'gl_account', 'pending', 0.8750,
+        '64000002-0000-4000-8000-000000000001', 'inline'),
+       ('64000003-0000-4000-8000-000000000002', $2, 'gl_account', 'pending', 0.8750,
+        '64000002-0000-4000-8000-000000000002', 'inline')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO ai_cost_ledgers (id, tenant_id, ai_interaction_id, feature, provider_id,
+        model, input_tokens, output_tokens, cost_amount, period_start)
+     VALUES
+       ('64000004-0000-4000-8000-000000000001', $1, '64000002-0000-4000-8000-000000000001',
+        'copilot', 'scripted', 'scripted-fixtures', 120, 45, 0.0017, '2027-01-01'),
+       ('64000004-0000-4000-8000-000000000002', $2, '64000002-0000-4000-8000-000000000002',
+        'copilot', 'scripted', 'scripted-fixtures', 120, 45, 0.0017, '2027-01-01')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+
   // -- seedFixtures end --
 
 }
@@ -5750,6 +5807,26 @@ const OWN_ROW: Record<string, [string, string]> = {
   islamic_finance_installments: [
     "63000005-0000-4000-8000-000000000001",
     "63000005-0000-4000-8000-000000000002",
+  ],
+  // PHASE-064 (W-248, dated 2026-12-16 — same increment as the registry
+  // widening, the missed-triple lesson honored FROM THE FIRST
+  // increment): the AI family's FOUR tables' own-row pair (the
+  // 6400000N id block).
+  ai_settings: [
+    "64000001-0000-4000-8000-000000000001",
+    "64000001-0000-4000-8000-000000000002",
+  ],
+  ai_interactions: [
+    "64000002-0000-4000-8000-000000000001",
+    "64000002-0000-4000-8000-000000000002",
+  ],
+  ai_suggestions: [
+    "64000003-0000-4000-8000-000000000001",
+    "64000003-0000-4000-8000-000000000002",
+  ],
+  ai_cost_ledgers: [
+    "64000004-0000-4000-8000-000000000001",
+    "64000004-0000-4000-8000-000000000002",
   ],
   // PHASE-059 (W-153, dated 2026-12-09 — same increment as the registry
   // widening, the 056 W-97/057 W-117/058 W-133 lesson honored): the
@@ -6997,6 +7074,30 @@ const MISMATCHED_INSERT: Record<string, string> = {
      VALUES ('63000005-3000-4000-8000-000000000003', $1,
              '63000004-0000-4000-8000-000000000002', 99, '2027-03-01',
              100.0, 90.0, 10.0)`,
+  // PHASE-064 (W-248, dated 2026-12-16 — same increment as the registry
+  // widening): the AI family's FOUR mismatched-tenant attack rows (the
+  // 6400000N-3000 id block; the FK refs point at TENANT B's own
+  // fixtures so the FKs resolve and the RLS mismatch is the actual
+  // 42501 — the 058 W-133 composite-FK pattern carried).
+  ai_settings: `INSERT INTO ai_settings
+     (id, tenant_id, opt_in, provider_id, monthly_cost_cap)
+     VALUES ('64000001-3000-4000-8000-000000000003', $1, true,
+             'scripted', 250.0)`,
+  ai_interactions: `INSERT INTO ai_interactions
+     (id, tenant_id, actor_user_id, feature, provider_id, model, disposition)
+     VALUES ('64000002-3000-4000-8000-000000000003', $1,
+             'eeeeeeee-0000-4000-8000-000000000002',
+             'copilot', 'scripted', 'scripted-fixtures', 'answered')`,
+  ai_suggestions: `INSERT INTO ai_suggestions
+     (id, tenant_id, type, status, confidence, ai_interaction_id, source)
+     VALUES ('64000003-3000-4000-8000-000000000003', $1, 'gl_account',
+             'pending', 0.5, '64000002-0000-4000-8000-000000000002', 'inline')`,
+  ai_cost_ledgers: `INSERT INTO ai_cost_ledgers
+     (id, tenant_id, ai_interaction_id, feature, provider_id, model,
+      input_tokens, output_tokens, cost_amount, period_start)
+     VALUES ('64000004-3000-4000-8000-000000000003', $1,
+             '64000002-0000-4000-8000-000000000002', 'copilot', 'scripted',
+             'scripted-fixtures', 10, 5, 0.0001, '2027-01-01')`,
   // PHASE-059 (W-153, dated 2026-12-09 — same increment as the registry
   // widening): the mismatched-tenant attack rows (the 5900000N-3000 id
   // block; the quotas row attacks the strict tenant unique's OWN GUC

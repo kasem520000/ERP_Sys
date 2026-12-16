@@ -224,6 +224,35 @@ creation blocked).
 > flag** (the plan's own §0b bind). Tier placement is mechanism; per-plan prices
 > remain PLACEHOLDER ⚠ ([OQ-002](../ASSUMPTIONS_AND_OPEN_QUESTIONS.md)).
 
+> **Feature wiring (PHASE-064, migration `0234_ai_grants.sql` — the data-only grants
+> block, the 0215/0228/0231 pattern).** The AI Copilot & Intelligent Automation family's
+> THREE feature flags join **business + enterprise** (CR-34 — the register-recorded formal
+> reversal of the documented non-goal #9; the resolved pricing table OQ-002's enterprise +
+> business add-on reading): migration 0234 §2 grants `ai.copilot` (the Arabic-first
+> conversational assistant over the whitelisted READ tools — GL balance, customer
+> statement, stock availability, top items, aging summary; every tool call re-checks the
+> acting user's OWN data permissions; the copilot refuses rather than improvises) ·
+> `ai.ocr` (the supplier-invoice OCR family — the upload path + the invoice-by-email
+> intake front door (R-15, the v3.2/CR-50 extension) + the review surface with per-field
+> confidence and the human confirmation gate; the confirmation creates an AP DRAFT
+> through the existing AP flow only, never a posting) · `ai.suggest` (the
+> suggestion-producing family — the GL classification + bank-match + smart reorder
+> suggesters + the cash-flow prediction panel + the anomaly detection feed to the 058
+> queue + the narration and voice surfaces riding it, the phase doc §4's own letter) to
+> both plans (starter does NOT get them — the declared neutral zero; the F1 law; ALL
+> underscore segments — the F1/0006 key-shape floor re-pinned at the FIRST authoring,
+> the 0232 correction class never re-hit). **THE DUAL DEFAULT-OFF FLOOR (INV-045 — the
+> guardrails are invariants, not preferences): the flags grant the ENTITLEMENT while the
+> tenant's own `ai_settings.opt_in` DEFAULT FALSE is the operational switch — BOTH
+> floors stand together: a fresh tenant is OFF by construction on every plan; only the
+> owner flips the opt-in (and the monthly cost cap DEFAULT 0 hard-stops every billable
+> call until the owner raises it — the fail-closed floor).** NO industry-template
+> manifest enablement (the template-composable letter; the closed-catalog registration
+> at `feature-catalog.ts` rode the SAME increment as the seed — the W-73/W-97 lesson):
+> [FEATURE_CATALOG.md](FEATURE_CATALOG.md) §the PHASE-064 pack carries the rows with
+> their dependency edges. Tier placement is mechanism; per-plan prices remain
+> PLACEHOLDER ⚠ ([OQ-002](../ASSUMPTIONS_AND_OPEN_QUESTIONS.md)).
+
 ### 3.1 Financial Depth Pack (Blueprint v2.0 — PLACEHOLDER pricing ⚠)
 
 The Blueprint v2.0 financial-depth modules ship as a single add-on pack — **Financial

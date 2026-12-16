@@ -16610,3 +16610,124 @@ export const islamicFinanceInstallments = pgTable(
     ),
   ],
 );
+
+// ---------------------------------------------------------------------------
+// PHASE-064 · AI Copilot & Intelligent Automation (migrations
+// 0233_ai_core.sql + the 0234 data-only grants block; the master plan's
+// §0b honest inventory — CR-34: the register-recorded reversal of the
+// documented non-goal #9, the guardrails as INVARIANTS, INV-045's own
+// register): the tenant settings + the append-only audit ledger + the
+// staged-drafts suggestions ledger + the append-only cost ledger.
+// ---------------------------------------------------------------------------
+
+/** PHASE-064 (0233 §1; D-02/D-19): the tenant AI settings — the opt-in
+ * DEFAULT FALSE (a fresh tenant is OFF by construction), the provider
+ * configuration as data (the port law: secret fields sealed per the 041
+ * envelope discipline at the service plane), and the cost caps with the
+ * hard-stop floor (a cap of zero stops every billable call). */
+export const aiSettings = pgTable(
+  "ai_settings",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    optIn: boolean("opt_in").notNull().default(false),
+    providerId: text("provider_id").notNull().default("scripted"),
+    providerConfig: jsonb("provider_config").notNull().default(sql`'{}'::jsonb`),
+    monthlyCostCap: numeric("monthly_cost_cap", { precision: 19, scale: 4 }).notNull().default("0"),
+    alertThresholdPct: numeric("alert_threshold_pct", { precision: 5, scale: 2 })
+      .notNull()
+      .default("80.00"),
+    costCurrency: text("cost_currency").notNull().default("USD"),
+    note: text("note"),
+    noteAr: text("note_ar"),
+  },
+  (table) => [
+    uniqueIndex("uq_ai_settings_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_ai_settings_tenant").on(table.tenantId),
+  ],
+);
+
+/** PHASE-064 (0233 §2; INV-045 clause (3)): the append-only audit ledger
+ * of every model call — the actor, the feature, the provider/model, the
+ * prompt shape, the tools invoked, the result disposition; INSERT +
+ * SELECT only at the grants floor (an audit row is a fact). */
+export const aiInteractions = pgTable(
+  "ai_interactions",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    actorUserId: uuid("actor_user_id"),
+    feature: text("feature").notNull(),
+    providerId: text("provider_id").notNull(),
+    model: text("model").notNull(),
+    promptTokens: integer("prompt_tokens"),
+    completionTokens: integer("completion_tokens"),
+    toolCalls: jsonb("tool_calls").notNull().default(sql`'[]'::jsonb`),
+    outcome: jsonb("outcome").notNull().default(sql`'{}'::jsonb`),
+    disposition: text("disposition").notNull(),
+    durationMs: integer("duration_ms"),
+  },
+  (table) => [
+    uniqueIndex("uq_ai_interactions_id_tenant").on(table.id, table.tenantId),
+    index("ix_ai_interactions_tenant_created").on(table.tenantId, table.createdAt),
+    index("ix_ai_interactions_tenant_actor").on(table.tenantId, table.actorUserId),
+  ],
+);
+
+/** PHASE-064 (0233 §3; D-05/D-06 + INV-045 clause (1)): the staged-drafts
+ * and suggestions ledger — every AI output that would mutate a financial
+ * record lands HERE as a staged draft for human confirmation, never as a
+ * write; the deterministic suggesters carry no model call (the 058 fence
+ * precedent — the provenance link is present only where a model call
+ * produced the suggestion). */
+export const aiSuggestions = pgTable(
+  "ai_suggestions",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    type: text("type").notNull(),
+    payload: jsonb("payload").notNull().default(sql`'{}'::jsonb`),
+    status: text("status").notNull().default("pending"),
+    confidence: numeric("confidence", { precision: 9, scale: 4 }),
+    targetEntityType: text("target_entity_type"),
+    targetEntityId: uuid("target_entity_id"),
+    aiInteractionId: uuid("ai_interaction_id"),
+    source: text("source").notNull().default("inline"),
+    reviewedBy: uuid("reviewed_by"),
+    reviewedAt: timestamp("reviewed_at", { withTimezone: true, mode: "string" }),
+    reviewNote: text("review_note"),
+  },
+  (table) => [
+    uniqueIndex("uq_ai_suggestions_id_tenant").on(table.id, table.tenantId),
+    index("ix_ai_suggestions_tenant_type_status").on(table.tenantId, table.type, table.status),
+    index("ix_ai_suggestions_tenant_target").on(
+      table.tenantId,
+      table.targetEntityType,
+      table.targetEntityId,
+    ),
+  ],
+);
+
+/** PHASE-064 (0233 §4; INV-045 clause (4)): the append-only cost ledger —
+ * every call's tokens + cost + the accounting period; the tenant cap
+ * hard-stop's own source (a cost line is never edited). */
+export const aiCostLedgers = pgTable(
+  "ai_cost_ledgers",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    aiInteractionId: uuid("ai_interaction_id"),
+    feature: text("feature").notNull(),
+    providerId: text("provider_id").notNull(),
+    model: text("model").notNull(),
+    inputTokens: integer("input_tokens").notNull().default(0),
+    outputTokens: integer("output_tokens").notNull().default(0),
+    costAmount: numeric("cost_amount", { precision: 19, scale: 4 }).notNull(),
+    currencyCode: text("currency_code").notNull().default("USD"),
+    periodStart: date("period_start").notNull(),
+  },
+  (table) => [
+    uniqueIndex("uq_ai_cost_ledgers_id_tenant").on(table.id, table.tenantId),
+    index("ix_ai_cost_ledgers_tenant_period").on(table.tenantId, table.periodStart),
+  ],
+);
