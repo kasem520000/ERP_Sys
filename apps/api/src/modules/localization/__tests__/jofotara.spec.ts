@@ -420,6 +420,13 @@ describe("PHASE-063 W-240 — (7) the registry rows", () => {
     expect(JOFOTARA_COUNTRY_PACKS_MANAGE_KEY).toBe("localization.country-packs.manage");
     expect(JOFOTARA_FEATURE_FLAG).toBe("localization.jofotara");
     // The wave's own count re-proved: 1,766 + this wave's 3.
-    expect(ROUTE_PERMISSIONS).toHaveLength(1_769);
+    // PHASE-064 (W-250, dated 2026-12-16): the pin re-anchored 1,769 →
+    // 1,774 — the AI settings/audit family's FIVE rows landed at W-250
+    // WITHOUT re-anchoring this standing-count pin (the pin-site sweep
+    // miss, caught + repaired at the W-252 window whose own gates law
+    // re-runs the touched-family suites; the W-189/W-134 pin-site law).
+    // PHASE-064 (W-252, dated 2026-12-16): the pin re-anchored 1,774 →
+    // 1,775 — the copilot chat row (POST /api/v1/ai/copilot/ask).
+    expect(ROUTE_PERMISSIONS).toHaveLength(1_775);
   });
 });

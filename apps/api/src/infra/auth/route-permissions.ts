@@ -9993,6 +9993,26 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/ai/audit/summary",
     permission: "ai.audit.view",
   },
+  // PHASE-064 (W-252 — T-04, dated 2026-12-16): THE COPILOT CHAT ROUTE —
+  // the family's FIRST FEATURE surface (W-250's settings pair was the
+  // owner's control plane; this is the working plane the accountants
+  // ask their questions at). POST /api/v1/ai/copilot/ask — one question
+  // in, one TOOL-BACKED answer out (the answer + the source links +
+  // the disposition), every ask audited + cost-accounted (INV-045
+  // clauses (3)+(4) at the copilot's own service). The route rides its
+  // OWN seeded 0234 key ai.copilot.use (the surface gate) + the
+  // ai.copilot ENTITLEMENT FLAG at the controller's RequireFeature
+  // (the plan's D-10 reading: the flags gate the FEATURE surfaces at
+  // their waves — this is the wave); the DUAL-SCOPING LAW rides the
+  // service's tool loop — every tool call re-checks the acting user's
+  // OWN data permissions (the surface key alone never unlocks a
+  // customer statement, acceptance #2's answer-path arm).
+  // ROUTE_PERMISSIONS 1,774 → 1,775 (+1).
+  {
+    method: "POST",
+    path: "/api/v1/ai/copilot/ask",
+    permission: "ai.copilot.use",
+  },
 ];
 
 /**

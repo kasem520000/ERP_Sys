@@ -44,7 +44,13 @@ export type NavGroupId =
   | "hr"
   | "governance"
   // PHASE-060 (W-180 — T-07, D-01): the pricing shell — the sixteenth group.
-  | "pricing";
+  | "pricing"
+  // PHASE-064 (W-252 — T-04, D-12): the AI family — the EIGHTEENTH group
+  // (الذكاء الاصطناعي — the copilot + the upcoming OCR queue, the
+  // suggestions review, the settings, the audit surfaces; the plan's own
+  // NAV budget: five items at their waves, THIS wave the first — the
+  // copilot).
+  | "ai";
 
 export type ArchetypeId =
   | "dashboard"
@@ -91,6 +97,7 @@ export const NAV_GROUP_IDS: readonly NavGroupId[] = [
   "hr",
   "governance",
   "pricing",
+  "ai",
 ];
 
 export function isArchetypeId(value: string): value is ArchetypeId {
@@ -208,6 +215,17 @@ export const NAV_GROUPS: readonly NavGroup[] = [
   // delivery carries the channels item — the W-188 wave carries the
   // remaining rules console only).
   { id: "pricing", label: { ar: "التسعير", en: "Pricing" }, icon: "scale" },
+  // PHASE-064 (W-252 — T-04, D-12): THE EIGHTEENTH GROUP — the AI family
+  // (الذكاء الاصطناعي — the fifth Wave-4 pillar, CR-34's own
+  // register-recorded reversal of the documented non-goal #9). Inserted
+  // LAST — the AI surfaces READ the operating modules' registers through
+  // the whitelisted tools (the DATA-SLOT law the 058 governance insertion
+  // pinned) and assist the human acts under INV-045's four clauses; the
+  // family's items land at their own waves (the copilot THIS wave; the OCR
+  // queue, the suggestions review, the settings + audit at theirs). The
+  // `sparkles` glyph is a NON-DIRECTIONAL registry icon (one-line review
+  // entry, tested AR+EN like every nav icon).
+  { id: "ai", label: { ar: "الذكاء الاصطناعي", en: "AI" }, icon: "sparkles" },
 ];
 
 /**
@@ -3175,6 +3193,28 @@ export const NAV_ITEMS: readonly NavItem[] = [
     branchScoped: false,
     archetype: "list-search",
     order: 110,
+  },
+  // PHASE-064 (W-252 — T-04, D-12): the AI copilot board — the family's
+  // FIRST item (the plan's NAV budget's first of the +5: المساعد الذكي /
+  // AI Copilot, the EIGHTEENTH group الذكاء الاصطناعي). FeatureKey the
+  // W-248-registered closed-catalog flag `ai.copilot` (default OFF,
+  // BUSINESS+ENTERPRISE, the F1 underscore law); permission the family's
+  // 0234-seeded surface key `ai.copilot.use` — and the DUAL-SCOPING LAW
+  // rides the tool loop beyond it (every tool call re-checks the acting
+  // user's OWN data permissions, INV-045 clause (3)). The board is the
+  // chat surface over POST /api/v1/ai/copilot/ask (the questions + the
+  // tool-backed answer cards with the source links + the refusal cards).
+  {
+    id: "ai.copilot",
+    parentGroup: "ai",
+    label: { ar: "المساعد الذكي", en: "AI Copilot" },
+    icon: "sparkles",
+    route: "/ai/copilot",
+    featureKey: "ai.copilot",
+    permission: "ai.copilot.use",
+    branchScoped: false,
+    archetype: "dashboard",
+    order: 10,
   },
 ];
 

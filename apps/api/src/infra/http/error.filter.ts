@@ -986,6 +986,24 @@ import {
   VacancyNotFoundError,
   VacancyStateConflictError,
 } from "../../modules/hr/domain/talent-errors";
+// PHASE-064 (W-252 — T-04): the AI family's typed refusals — the plane
+// the copilot's guardrails surface at (INV-045's own floors, mapped at
+// the FIRST feature surface that throws them at a controller): the
+// opt-in floor + the cost hard stop (403 — a refusal of the TENANT's
+// own recorded state, never a client fault and never a server fault),
+// the degraded/misconfigured provider floor (503 — the fail-closed
+// unavailability, retryable only in the unavailable arm), the
+// out-of-coverage refusal (422 — the honest refusal shape), and the
+// tool-permission refusal (403 — the dual-scoping law's answer-path
+// arm; the audit row, never the answer text, carries the details).
+import {
+  AiCostCapExceededError,
+  AiNotOptedInError,
+  AiOutOfCoverageError,
+  AiProviderMisconfiguredError,
+  AiProviderUnavailableError,
+  AiToolPermissionRefusedError,
+} from "../../modules/ai/domain/ai-errors";
 
 /**
  * ERROR_MODEL exception filter: the single error envelope —
@@ -1087,6 +1105,21 @@ export class ErrorModelFilter implements ExceptionFilter {
     if (exception instanceof DomainError) {
       return { status: domainStatus(exception), body: fromDomain(exception), retryAfter: retryAfterOf(exception) };
     }
+    // PHASE-064 (W-252 — T-04): the AI family's typed refusals — plain
+    // Errors by design (the domain's own module error law), mapped
+    // here so the copilot's typed guardrails NEVER surface as a 500
+    // INTERNAL_ERROR (a refusal is the honest verdict, never a server
+    // fault — the LDAP-connection precedent's own reading).
+    if (
+      exception instanceof AiNotOptedInError ||
+      exception instanceof AiCostCapExceededError ||
+      exception instanceof AiProviderUnavailableError ||
+      exception instanceof AiProviderMisconfiguredError ||
+      exception instanceof AiOutOfCoverageError ||
+      exception instanceof AiToolPermissionRefusedError
+    ) {
+      return aiRefusal(exception);
+    }
     return internal();
   }
 }
@@ -1095,6 +1128,64 @@ function internal(): { status: number; body: ErrorBody } {
   return {
     status: HttpStatus.INTERNAL_SERVER_ERROR,
     body: { code: "INTERNAL_ERROR", message: "internal server error", retryable: true },
+  };
+}
+
+/** PHASE-064 (W-252 — T-04): the AI family's refusal mapping — the
+ * typed errors carry stable codes the web board localizes; the
+ * messages stay the errors' own bilingual texts (display-only). */
+function aiRefusal(
+  error:
+    | AiNotOptedInError
+    | AiCostCapExceededError
+    | AiProviderUnavailableError
+    | AiProviderMisconfiguredError
+    | AiOutOfCoverageError
+    | AiToolPermissionRefusedError,
+): { status: number; body: ErrorBody } {
+  if (error instanceof AiProviderUnavailableError) {
+    return {
+      status: HttpStatus.SERVICE_UNAVAILABLE,
+      body: { code: "AI_PROVIDER_UNAVAILABLE", message: error.message, retryable: true },
+    };
+  }
+  if (error instanceof AiProviderMisconfiguredError) {
+    return {
+      status: HttpStatus.SERVICE_UNAVAILABLE,
+      body: { code: "AI_PROVIDER_MISCONFIGURED", message: error.message, retryable: false },
+    };
+  }
+  if (error instanceof AiCostCapExceededError) {
+    return {
+      status: HttpStatus.FORBIDDEN,
+      body: {
+        code: "AI_COST_CAP_EXCEEDED",
+        message: error.message,
+        details: { spent: error.spent, cap: error.cap },
+        retryable: false,
+      },
+    };
+  }
+  if (error instanceof AiNotOptedInError) {
+    return {
+      status: HttpStatus.FORBIDDEN,
+      body: { code: "AI_NOT_OPTED_IN", message: error.message, retryable: false },
+    };
+  }
+  if (error instanceof AiOutOfCoverageError) {
+    return {
+      status: HttpStatus.UNPROCESSABLE_ENTITY,
+      body: { code: "AI_OUT_OF_COVERAGE", message: error.message, retryable: false },
+    };
+  }
+  return {
+    status: HttpStatus.FORBIDDEN,
+    body: {
+      code: "AI_TOOL_PERMISSION_REFUSED",
+      message: error.message,
+      details: { toolName: error.toolName, requiredPermission: error.requiredPermission },
+      retryable: false,
+    },
   };
 }
 

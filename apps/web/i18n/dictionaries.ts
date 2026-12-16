@@ -11773,6 +11773,61 @@ export interface Dictionary {
   islamicFinanceStructuresUnavailable: string;
   islamicFinanceDisclaimerTitle: string;
   islamicFinanceDisclaimer: string;
+  /** PHASE-064 (W-252 — T-04): the AI copilot board's labels — the chat
+   * surface over POST /api/v1/ai/copilot/ask (the question + the
+   * tool-backed answer cards with their source links + the distinct
+   * refusal cards + the typed AI error surfaces localized + the
+   * no-financial-advice disclaimer + the audit transparency note). */
+  aiCopilotTitle: string;
+  aiCopilotSubtitle: string;
+  aiCopilotHint: string;
+  aiCopilotAuditNote: string;
+  aiCopilotConversationTitle: string;
+  aiCopilotConversationAriaLabel: string;
+  aiCopilotEmpty: string;
+  aiCopilotYouLabel: string;
+  aiCopilotAssistantLabel: string;
+  aiCopilotQuestionAriaLabel: string;
+  aiCopilotAnswerAriaLabel: string;
+  aiCopilotDispositionAnswered: string;
+  aiCopilotDispositionRefused: string;
+  aiCopilotGeneratedLabel: string;
+  aiCopilotSourcesTitle: string;
+  aiCopilotSourceOpenLabel: string;
+  aiCopilotAnsweredNote: string;
+  aiCopilotRefusalTitle: string;
+  aiCopilotRefusalNote: string;
+  aiCopilotInputLabel: string;
+  aiCopilotInputPlaceholder: string;
+  aiCopilotInputAriaLabel: string;
+  aiCopilotInputDescription: string;
+  aiCopilotAskAction: string;
+  aiCopilotAsking: string;
+  aiCopilotBusyAriaLabel: string;
+  aiCopilotClearAction: string;
+  aiCopilotMaxLengthNote: string;
+  aiCopilotQuestionTooShort: string;
+  aiCopilotExamplesTitle: string;
+  aiCopilotExamplesHint: string;
+  aiCopilotExampleGlBalance: string;
+  aiCopilotExampleCustomerStatement: string;
+  aiCopilotExampleStock: string;
+  aiCopilotExampleTopItems: string;
+  aiCopilotExampleAging: string;
+  aiCopilotErrorTitle: string;
+  aiCopilotErrNotOptedIn: string;
+  aiCopilotErrCostCap: string;
+  aiCopilotErrProviderUnavailable: string;
+  aiCopilotErrProviderMisconfigured: string;
+  aiCopilotErrForbidden: string;
+  aiCopilotErrNetwork: string;
+  aiCopilotErrValidation: string;
+  aiCopilotErrGeneric: string;
+  aiCopilotRetryAction: string;
+  aiCopilotFlagOffTitle: string;
+  aiCopilotFlagOffNote: string;
+  aiCopilotDisclaimerTitle: string;
+  aiCopilotDisclaimer: string;
 }
 
 const ar: Dictionary = {
@@ -23419,6 +23474,59 @@ const ar: Dictionary = {
   islamicFinanceStructuresUnavailable: "تعذّرت قراءة قالب الأداة — الهياكل الموثقة غير متاحة الآن",
   islamicFinanceDisclaimerTitle: "إخلاء مسؤولية — بيان نطاق المنتج",
   islamicFinanceDisclaimer: "تقدّم هذه المنصة هياكل محاسبية لتمويل المرابحة والتورق (تكلفة وهامش ربح ثابت بلا فوائد بطبيعة التصميم) — وهي ليست فتوى ولا رأياً شرعياً ولا شهادة توافق. يُرجى الرجوع إلى هيئة شرعية مؤهلة قبل اعتماد أي هيكل.",
+  // PHASE-064 (W-252 — T-04): the AI copilot board's labels (the chat
+  // surface + the answer/refusal cards + the typed error surfaces +
+  // the no-advice disclaimer — Arabic-first, RTL-native).
+  aiCopilotTitle: "المساعد الذكي",
+  aiCopilotSubtitle: "اسأل عن رصيد الأستاذ العام وكشوف حساب العملاء وتوافر المخزون وأفضل الأصناف وأعمار الديون — كل إجابة مسندة إلى أدوات موثقة",
+  aiCopilotHint: "يجيب المساعد عن أسئلتك المحاسبية من بياناتك الفعلية عبر أدوات استعلام موثقة، ويستشهد بمصادر إجابته، ويعتذر بدل التخمين عندما يخرج السؤال عن نطاق أدواته.",
+  aiCopilotAuditNote: "الشفافية: كل سؤال يُسجَّل في سجل تدقيق الذكاء الاصطناعي الخاص بالمستأجر مع الأدوات التي استُخدمت ونتيجتها.",
+  aiCopilotConversationTitle: "المحادثة",
+  aiCopilotConversationAriaLabel: "محادثة المساعد الذكي",
+  aiCopilotEmpty: "لا رسائل بعد — اكتب سؤالك أدناه أو جرّب أحد الأسئلة الجاهزة.",
+  aiCopilotYouLabel: "أنت",
+  aiCopilotAssistantLabel: "المساعد",
+  aiCopilotQuestionAriaLabel: "سؤالك للمساعد الذكي",
+  aiCopilotAnswerAriaLabel: "إجابات المساعد الذكي",
+  aiCopilotDispositionAnswered: "إجابة موثقة",
+  aiCopilotDispositionRefused: "اعتذار",
+  aiCopilotGeneratedLabel: "إجابة مولَّدة",
+  aiCopilotSourcesTitle: "مصادر الإجابة",
+  aiCopilotSourceOpenLabel: "فتح التقرير: {label}",
+  aiCopilotAnsweredNote: "كل إجابة مستمدة من أدوات الاستعلام الموثقة — اضغط المصدر لفتح التقرير بالنافذة نفسها.",
+  aiCopilotRefusalTitle: "لا يمكنني الإجابة على هذا السؤال",
+  aiCopilotRefusalNote: "اعتذر المساعد بدل التخمين — أعد صياغة سؤالك ضمن الأدوات المتاحة (الأستاذ العام، كشف حساب عميل، توافر المخزون، أفضل الأصناف، أعمار الديون).",
+  aiCopilotInputLabel: "سؤالك",
+  aiCopilotInputPlaceholder: "اكتب سؤالك هنا… مثال: ما رصيد الأستاذ العام؟",
+  aiCopilotInputAriaLabel: "حقل سؤال المساعد الذكي",
+  aiCopilotInputDescription: "اضغط زر السؤال للإرسال (Enter يضيف سطراً جديداً).",
+  aiCopilotAskAction: "اسأل",
+  aiCopilotAsking: "جارٍ صياغة الإجابة…",
+  aiCopilotBusyAriaLabel: "جارٍ توليد الإجابة",
+  aiCopilotClearAction: "محادثة جديدة",
+  aiCopilotMaxLengthNote: "الحد الأقصى 2000 حرف.",
+  aiCopilotQuestionTooShort: "السؤال قصير جداً — اكتب حرفين على الأقل.",
+  aiCopilotExamplesTitle: "أسئلة جاهزة",
+  aiCopilotExamplesHint: "جرّب أحد هذه الأسئلة للبدء — كل واحد منها داخل نطاق أدوات المساعد.",
+  aiCopilotExampleGlBalance: "ما رصيد الأستاذ العام لهذا العام؟",
+  aiCopilotExampleCustomerStatement: "ما كشف حساب العميل حتى نهاية الشهر؟",
+  aiCopilotExampleStock: "ما الكميات المتوفرة من المخزون في المستودعات؟",
+  aiCopilotExampleTopItems: "ما أفضل الأصناف مبيعاً هذا العام؟",
+  aiCopilotExampleAging: "ما ملخص أعمار الديون حتى اليوم؟",
+  aiCopilotErrorTitle: "تعذّر إرسال السؤال",
+  aiCopilotErrNotOptedIn: "الذكاء الاصطناعي غير مفعّل لهذا المستأجر — يمكن للمالك تفعيله من إعدادات الذكاء الاصطناعي.",
+  aiCopilotErrCostCap: "استُهلك السقف الشهري لتكلفة الذكاء الاصطناعي — يوقف النظام كل نداء جديد حتى يرفع المالك السقف.",
+  aiCopilotErrProviderUnavailable: "مزوّد الذكاء الاصطناعي غير متاح حالياً — تتعطل الميزة ولا تُختلق إجابة أبداً. أعد المحاولة لاحقاً.",
+  aiCopilotErrProviderMisconfigured: "إعداد مزوّد الذكاء الاصطناعي غير مكتمل — راجع إعدادات الذكاء الاصطناعي.",
+  aiCopilotErrForbidden: "لا تحمل صلاحية استخدام المساعد الذكي (ai.copilot.use) — تواصل مع مالك المستأجر.",
+  aiCopilotErrNetwork: "تعذّر الوصول إلى الخادم — تحقق من الاتصال ثم أعد المحاولة.",
+  aiCopilotErrValidation: "السؤال غير صالح — اكتب سؤالاً بين حرفين و2000 حرف.",
+  aiCopilotErrGeneric: "حدث خطأ غير متوقع أثناء توليد الإجابة — أعد المحاولة.",
+  aiCopilotRetryAction: "إعادة المحاولة",
+  aiCopilotFlagOffTitle: "المساعد الذكي غير مفعّل",
+  aiCopilotFlagOffNote: "خطة هذا المستأجر لا تشمل ميزة المساعد الذكي — يفعّلها المالك من إعدادات الذكاء الاصطناعي بعد ترقية الخطة.",
+  aiCopilotDisclaimerTitle: "إخلاء مسؤولية — لا نصيحة مالية",
+  aiCopilotDisclaimer: "يعمل المساعد الذكي كأداة استعلام عن وقائع محاسبية موثقة فقط — وهو ليس مستشاراً مالياً ولا استثمارياً ولا ائتمانياً، ولا تُعدّ إجاباته توصية أو قراراً. القرارات المالية مسؤوليتك أنت أو مستشارك المؤهل.",
 };
 
 const en: Dictionary = {
@@ -35084,6 +35192,59 @@ const en: Dictionary = {
   islamicFinanceStructuresUnavailable: "The instrument template read failed — the documented structures are unavailable right now",
   islamicFinanceDisclaimerTitle: "Disclaimer — product scope statement",
   islamicFinanceDisclaimer: "This platform provides accounting structures for murabaha and tawarruq financing (cost plus a fixed markup, zero interest by construction) — it is not a fatwa, a Sharia ruling, or a compliance certification. Consult a qualified Sharia board before adopting any structure.",
+  // PHASE-064 (W-252 — T-04): the AI copilot board's labels (the chat
+  // surface + the answer/refusal cards + the typed error surfaces +
+  // the no-advice disclaimer — the EN parity side).
+  aiCopilotTitle: "AI Copilot",
+  aiCopilotSubtitle: "Ask about the GL balance, customer statements, stock availability, top items, and aging — every answer backed by cited tools",
+  aiCopilotHint: "The copilot answers your accounting questions from your actual data through whitelisted query tools, cites its answer's sources, and refuses rather than guesses when a question falls outside its tool coverage.",
+  aiCopilotAuditNote: "Transparency: every question is recorded in the tenant's AI audit ledger with the tools used and the outcome.",
+  aiCopilotConversationTitle: "Conversation",
+  aiCopilotConversationAriaLabel: "AI copilot conversation",
+  aiCopilotEmpty: "No messages yet — type your question below or try one of the ready questions.",
+  aiCopilotYouLabel: "You",
+  aiCopilotAssistantLabel: "Copilot",
+  aiCopilotQuestionAriaLabel: "Your question to the AI copilot",
+  aiCopilotAnswerAriaLabel: "AI copilot answers",
+  aiCopilotDispositionAnswered: "Answered with sources",
+  aiCopilotDispositionRefused: "Refused",
+  aiCopilotGeneratedLabel: "Generated answer",
+  aiCopilotSourcesTitle: "Answer sources",
+  aiCopilotSourceOpenLabel: "Open the report: {label}",
+  aiCopilotAnsweredNote: "Every answer derives from the whitelisted query tools — click a source to open the report at the same window.",
+  aiCopilotRefusalTitle: "I cannot answer this question",
+  aiCopilotRefusalNote: "The copilot refused rather than guess — rephrase within the available tools (the GL balance, a customer statement, stock availability, top items, the aging summary).",
+  aiCopilotInputLabel: "Your question",
+  aiCopilotInputPlaceholder: "Type your question here… e.g. What is the general-ledger balance?",
+  aiCopilotInputAriaLabel: "AI copilot question field",
+  aiCopilotInputDescription: "Press the ask button to send (Enter adds a new line).",
+  aiCopilotAskAction: "Ask",
+  aiCopilotAsking: "Composing the answer…",
+  aiCopilotBusyAriaLabel: "Generating the answer",
+  aiCopilotClearAction: "New conversation",
+  aiCopilotMaxLengthNote: "2000 characters at most.",
+  aiCopilotQuestionTooShort: "The question is too short — write at least 2 characters.",
+  aiCopilotExamplesTitle: "Ready questions",
+  aiCopilotExamplesHint: "Try one of these to start — each sits inside the copilot's tool coverage.",
+  aiCopilotExampleGlBalance: "What is this year's general-ledger balance?",
+  aiCopilotExampleCustomerStatement: "What is a customer's statement as of month end?",
+  aiCopilotExampleStock: "What quantities are on hand across the warehouses?",
+  aiCopilotExampleTopItems: "What are this year's top-selling items?",
+  aiCopilotExampleAging: "What is the aging summary as of today?",
+  aiCopilotErrorTitle: "The question could not be sent",
+  aiCopilotErrNotOptedIn: "AI is not enabled for this tenant — the owner can enable it in the AI settings.",
+  aiCopilotErrCostCap: "The tenant's monthly AI cost cap is exhausted — every new call hard-stops until the owner raises the cap.",
+  aiCopilotErrProviderUnavailable: "The AI provider is unavailable right now — the surface degrades and never fabricates an answer. Please retry later.",
+  aiCopilotErrProviderMisconfigured: "The AI provider configuration is incomplete — check the AI settings.",
+  aiCopilotErrForbidden: "You do not carry the AI copilot permission (ai.copilot.use) — contact the tenant owner.",
+  aiCopilotErrNetwork: "The server could not be reached — check the connection and retry.",
+  aiCopilotErrValidation: "The question is not valid — write between 2 and 2000 characters.",
+  aiCopilotErrGeneric: "An unexpected error occurred while composing the answer — please retry.",
+  aiCopilotRetryAction: "Retry",
+  aiCopilotFlagOffTitle: "AI copilot not enabled",
+  aiCopilotFlagOffNote: "This tenant's plan does not include the AI copilot — the owner enables it in the AI settings after upgrading the plan.",
+  aiCopilotDisclaimerTitle: "Disclaimer — no financial advice",
+  aiCopilotDisclaimer: "The AI copilot is a factual accounting query tool only — it is not a financial, investment, or credit advisor, and its answers are never a recommendation or a decision. Financial decisions are yours and your qualified advisor's.",
 };
 
 export const dictionaries: Record<Locale, Dictionary> = { ar, en };

@@ -1,0 +1,57 @@
+import { describe, expect, it } from "vitest";
+
+/**
+ * PHASE-064 (W-252 — T-04, D-12) — the AI copilot row's registry tests
+ * (the NAV_ITEMS contract is BINDING data: the sidebar, the command menu
+ * and the mobile tabs all consume it — these pins keep the AI family's
+ * first row exactly as the wave declared it):
+ *
+ * - THE DECLARED ROW: ai.copilot — the exact W-248-registered
+ *   closed-catalog flag `ai.copilot` (default OFF, BUSINESS+ENTERPRISE)
+ *   + the family's 0234-seeded surface key `ai.copilot.use`, the
+ *   EIGHTEENTH group الذكاء الاصطناعي (the first of the plan's NAV
+ *   budget +5).
+ * - BOTH LABEL SIDES present (real Arabic on the ar side — Arabic-first).
+ * - THE COUNTS: NAV_ITEMS 198 → 199 · NAV_GROUPS 17 → 18 (the
+ *   EIGHTEENTH group — the first group insertion since PHASE-061's
+ *   SEVENTEENTH).
+ * - THE DUAL-SCOPING LAW NOTE: the row's permission gates the SURFACE
+ *   only — every tool call inside the copilot re-checks the acting
+ *   user's OWN data permissions (the registry row is not a data grant).
+ */
+import { NAV_GROUPS, NAV_ITEMS } from "@erp/contracts";
+
+describe("PHASE-064 W-252 — the AI copilot navigation row (the AI family's first)", () => {
+  it("the declared row carries its exact id, route, feature key and the family's surface key", () => {
+    const row = NAV_ITEMS.find((item) => item.id === "ai.copilot");
+    expect(row, "the ai.copilot registry row exists").toBeDefined();
+    expect(row).toMatchObject({
+      id: "ai.copilot",
+      parentGroup: "ai",
+      route: "/ai/copilot",
+      featureKey: "ai.copilot",
+      permission: "ai.copilot.use",
+      branchScoped: false,
+      archetype: "dashboard",
+    });
+    // BOTH LABEL SIDES (Arabic-first — the nav payload carries both so
+    // a locale switch never refetches).
+    expect(row!.label.ar).toBe("المساعد الذكي");
+    expect(row!.label.en).toBe("AI Copilot");
+  });
+
+  it("the EIGHTEENTH group: ai ships LAST (after pricing) with its bilingual label + the sparkles icon", () => {
+    const group = NAV_GROUPS.find((entry) => entry.id === "ai");
+    expect(group).toBeDefined();
+    expect(group!.label.ar).toBe("الذكاء الاصطناعي");
+    expect(group!.label.en).toBe("AI");
+    // The binding order: pricing stays the seventeenth, ai the last.
+    expect(NAV_GROUPS.indexOf(group!)).toBe(NAV_GROUPS.length - 1);
+    expect(NAV_GROUPS.findIndex((entry) => entry.id === "pricing")).toBe(NAV_GROUPS.length - 2);
+  });
+
+  it("the counts: NAV_ITEMS 198 → 199 (the plan's NAV budget's first of the +5) · NAV_GROUPS 17 → 18 (the EIGHTEENTH)", () => {
+    expect(NAV_ITEMS).toHaveLength(199);
+    expect(NAV_GROUPS).toHaveLength(18);
+  });
+});

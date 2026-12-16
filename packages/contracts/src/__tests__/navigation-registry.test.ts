@@ -76,8 +76,13 @@ describe("PHASE-060 W-188 the navigation registry (T-15 — the OA-04 ⌘K audit
     // family's single 0231-seeded key localization.country-packs.manage,
     // group 10 tax, the ZATCA/ETA adjacency; the plan's NAV budget's third
     // of the +3 — the D-15 bind closes at 198).
-    expect(NAV_ITEMS).toHaveLength(198);
-    expect(NAV_GROUPS).toHaveLength(17);
+    // PHASE-064 (W-252 — T-04, dated 2026-12-16): the pin extended in the
+    // SAME increment — the AI family's EIGHTEENTH group `ai` (NAV_GROUPS
+    // 17 → 18) + its FIRST row (NAV_ITEMS 198 → 199: ai.copilot — the AI
+    // copilot board, the W-248-registered ai.copilot flag + the
+    // 0234-seeded ai.copilot.use key, D-12's NAV budget's first of the +5).
+    expect(NAV_ITEMS).toHaveLength(199);
+    expect(NAV_GROUPS).toHaveLength(18);
     // No duplicate ids, no orphan rows (every item's parentGroup exists).
     const ids = new Set(NAV_ITEMS.map((item) => item.id));
     expect(ids.size).toBe(NAV_ITEMS.length);
@@ -194,8 +199,12 @@ describe("PHASE-061 W-203 the pos navigation group (T-13 — the OA-04 ⌘K audi
     // PHASE-063 (W-242 — T-12, dated 2026-12-15): 197 → 198 — the Jordan
     // e-invoicing gate board row (localization.jofotara, the tax group —
     // the pos pins re-anchored in the same increment, the pin-site law).
-    expect(NAV_ITEMS).toHaveLength(198);
-    expect(NAV_GROUPS).toHaveLength(17);
+    // PHASE-064 (W-252 — T-04, dated 2026-12-16): 198 → 199 + 17 → 18 — the
+    // AI family's EIGHTEENTH group `ai` (inserted LAST, after pricing) +
+    // its first row ai.copilot (the pos pins re-anchored in the same
+    // increment, the pin-site law).
+    expect(NAV_ITEMS).toHaveLength(199);
+    expect(NAV_GROUPS).toHaveLength(18);
     expect(NAV_GROUPS.map((group) => group.id)).toEqual([
       "home",
       "sales",
@@ -214,6 +223,7 @@ describe("PHASE-061 W-203 the pos navigation group (T-13 — the OA-04 ⌘K audi
       "settings",
       "hr",
       "pricing",
+      "ai",
     ]);
     // No orphan rows for the new group (R1's own law at the family).
     const posRows = NAV_ITEMS.filter((item) => item.parentGroup === "pos");

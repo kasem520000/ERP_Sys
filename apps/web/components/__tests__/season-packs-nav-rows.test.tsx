@@ -41,6 +41,6 @@ describe("PHASE-063 W-236 — the season packs navigation row (the localization 
     // 197: localization.islamic-finance, the accounting group — the
     // pin-site law).
     // PHASE-063 (W-242 — T-12, dated 2026-12-15): the pin re-anchored in the SAME increment — the Jordan e-invoicing gate board row (197 → 198: localization.jofotara, the tax group — the pin-site law).
-    expect(NAV_ITEMS).toHaveLength(198);
+    expect(NAV_ITEMS).toHaveLength(199); // PHASE-064 (W-252 — T-04, dated 2026-12-16): 198 → 199 (+1 ai — ai.copilot, the AI copilot board, the EIGHTEENTH group's first item: the W-248-registered ai.copilot flag + the 0234-seeded ai.copilot.use key);
   });
 });

@@ -1,0 +1,18 @@
+== W-252 (T-04) the copilot service + the chat surface — gates ==
+Wed Dec 16 03:29:35 UTC 2026
+-- unit (ai + localization: 15 files) --
+Tests 150 passed (150)
+-- the copilot conversation DB window --
+Tests 3 passed (3) — the golden Arabic tool-backed answer with sources + the refusal + THE PERMISSION NEGATIVE (the answer text leaks no data)
+-- api typecheck/lint --
+exit 0 / exit 0
+-- contracts --
+Tests 70 passed (70)
+-- web --
+typecheck 0 · lint 0 · the FULL web battery 176 files / 1,072 tests GREEN (the new nav-rows spec included: 1,069 → 1,072)
+-- fast CLIs --
+i18n 11,154 = 11,154 (+50 ×2) · docs 35/35 · id-ledger 0 errors (implemented G 79 · INV 45 · BR 108 — the INV-045 ledger flip) · drift 477 = 477
+-- the catches (disclosed) --
+1. THE W-250 PIN-SITE MISS caught at this window: jofotara.spec.ts's ROUTE_PERMISSIONS 1,769 pin was not re-anchored at W-250 (+5 → 1,774) — the W-189/W-134 law honored with the dated note + the W-252 re-anchor (1,775)
+2. THE INV-045 LEDGER FLIP: the W-250 canon row landed without the ID_LEDGER §2 row flip — the checker's reserved-but-implemented hygiene, the 055 W-94 atomic-flip precedent re-applied in this increment
+3. THE ERROR-FILTER MAPPING: the AI typed refusals (plain Errors by the domain's module error law) mapped at the error model so a refusal NEVER surfaces as 500 (the opt-in/cap → 403 · unavailable → 503 · out-of-coverage → 422 · tool-permission → 403)
