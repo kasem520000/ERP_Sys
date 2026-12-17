@@ -5,6 +5,17 @@
  * refusals are the work order's own named pair; the invoice-not-found
  * refusal reuses the tenancy subscription domain's own class (the
  * pos-external-order-service cross-module domain-error precedent).
+ *
+ * PHASE-065 (W-270 — T-03) extension: THE PARTNER PROGRAM's typed
+ * family — the create/update input floors (PartnerCodeInvalidError ·
+ * PartnerCodeConflictError · PartnerMarginInvalidError), the status
+ * ladder's guard (PartnerStatusInvalidError), the console plane's
+ * honest not-founds (PartnerNotFoundError · PartnerLinkNotFoundError ·
+ * StatementNotFoundError — A7 parity), the sealed-statement guard
+ * (StatementFinalizedError), and the portal credential plane's
+ * shape-uniform refusal (PartnerLoginError — the 060
+ * PortalLoginInvalidError class: malformed, unknown, and
+ * retired/suspended render IDENTICALLY, no existence oracle).
  */
 import { DomainError } from "@erp/domain-core";
 
@@ -62,6 +73,140 @@ export class InvalidReferralCodeConfigError extends DomainError {
       "REFERRAL_CODE_CONFIG_INVALID",
       `The referral-code configuration input is invalid: ${detail} / إعداد رمز الإحالة غير صالح`,
       { detail },
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// PHASE-065 (W-270 — T-03): the partner program's typed family (D-09 —
+// the reseller channel; the work order's own named pair + the console
+// plane's honest floors).
+// ---------------------------------------------------------------------------
+
+/** An explicitly-supplied partner code missed the register's own shape
+ * floor ^[A-Z0-9]{4,20}$ (0236's CHECK mirrored at the service — the
+ * input floor, never a DB error surfaced raw; 422). */
+export class PartnerCodeInvalidError extends DomainError {
+  constructor(code: string) {
+    super(
+      "PARTNER_CODE_INVALID",
+      `The partner code '${code}' does not match the ^[A-Z0-9]{4,20}$ shape / رمز الشريك لا يطابق الشكل المطلوب`,
+      { code },
+    );
+  }
+}
+
+/** The create act's explicit partner code is already taken (the uq
+ * register — the honest conflict, never a silent overwrite; 409). */
+export class PartnerCodeConflictError extends DomainError {
+  constructor(code: string) {
+    super(
+      "PARTNER_CODE_CONFLICT",
+      `A partner account already exists with the code '${code}' / يوجد حساب شريك بهذا الرمز بالفعل`,
+      { code },
+    );
+  }
+}
+
+/** The margin percent missed the 0..100 band or the numeric(5,2) scale
+ * floor (0236's CHECK mirrored at the service; 422). */
+export class PartnerMarginInvalidError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "PARTNER_MARGIN_INVALID",
+      `The partner margin percent is invalid: ${detail} (the band is 0..100 with at most two decimals) / نسبة هامش الشريك غير صالحة: النطاق من ٠ إلى ١٠٠ بمنزلتين عشريتين على الأكثر`,
+      { detail },
+    );
+  }
+}
+
+/** The console act's partner id does not resolve (A7 parity: unknown
+ * and foreign render identically — no existence oracle; 404). */
+export class PartnerNotFoundError extends DomainError {
+  constructor(partnerId: string) {
+    super(
+      "PARTNER_NOT_FOUND",
+      `No partner account resolves for '${partnerId}' / لا يوجد حساب شريك بهذا المعرف`,
+      { partnerId },
+    );
+  }
+}
+
+/** An illegal status-ladder move (the 060 portal-account ladder class:
+ * RETIRED is terminal — a retired partner never re-enters the ladder;
+ * the legal moves are the documented map at the service; 409). */
+export class PartnerStatusInvalidError extends DomainError {
+  constructor(from: string, to: string) {
+    super(
+      "PARTNER_STATUS_INVALID",
+      `A ${from} partner cannot move to ${to} (the ladder: ACTIVE ⇄ SUSPENDED, either → RETIRED terminal; a retired partner never re-enters) / لا يمكن لشريك بحالة ${from} الانتقال إلى ${to}: التقاعد نهائي`,
+      { from, to },
+    );
+  }
+}
+
+/** The consent/attribution act's tenant link does not exist for the
+ * pair (the record-consent act requires the attribution first — the
+ * honest order, typed; 404). */
+export class PartnerLinkNotFoundError extends DomainError {
+  constructor(partnerId: string, tenantId: string) {
+    super(
+      "PARTNER_LINK_NOT_FOUND",
+      `No attribution link exists between the partner and the tenant (consent records ride an existing link) / لا يوجد ربط إسناد بين الشريك والمستأجر — تسجيل الموافقة يتطلب ربطًا قائمًا`,
+      { partnerId, tenantId },
+    );
+  }
+}
+
+/** The consent input floor (the review-pair law's service-side mirror:
+ * a consent requires a non-empty attested identity and a scope from the
+ * closed STATUS_ONLY vocabulary; 422). */
+export class PartnerConsentInvalidError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "PARTNER_CONSENT_INVALID",
+      `The recorded consent is invalid: ${detail} (the review-pair law — a non-empty granted-by identity and a closed-vocabulary scope) / الموافقة المسجلة غير صالحة: هوية موثقة غير فارغة ونطاق من المفردات المغلقة`,
+      { detail },
+    );
+  }
+}
+
+/** A FINAL statement is sealed: it never recomputes and never
+ * re-finalizes (the CR-29 statements-are-statements discipline's own
+ * typed guard — the compute act refuses, the ladder's terminal state;
+ * 409). */
+export class StatementFinalizedError extends DomainError {
+  constructor(partnerId: string, periodStart: string, periodEnd: string) {
+    super(
+      "PARTNER_STATEMENT_FINALIZED",
+      `The commission statement for the period ${periodStart}..${periodEnd} is FINAL — a finalized statement never recomputes / كشف العمولة لهذه الفترة نهائي ولا يُعاد حسابه`,
+      { partnerId, periodStart, periodEnd },
+    );
+  }
+}
+
+/** The statement id does not resolve on the partner's own register
+ * (A7 parity; 404). */
+export class StatementNotFoundError extends DomainError {
+  constructor(statementId: string) {
+    super(
+      "PARTNER_STATEMENT_NOT_FOUND",
+      `No commission statement resolves for '${statementId}' / لا يوجد كشف عمولات بهذا المعرف`,
+      { statementId },
+    );
+  }
+}
+
+/** The partner portal credential refusal — SHAPE-UNIFORM by
+ * construction (the 060 PortalLoginInvalidError class): a malformed
+ * credential, an unknown hash, and a retired/suspended partner render
+ * the IDENTICAL typed refusal (no oracle — an attacker learns nothing
+ * about which floor fired; W-271's login consumes it; 401). */
+export class PartnerLoginError extends DomainError {
+  constructor() {
+    super(
+      "PARTNER_LOGIN_INVALID",
+      "The partner credential is invalid or the partner is not active / بيانات دخول الشريك غير صالحة أو الشريك غير نشط",
     );
   }
 }

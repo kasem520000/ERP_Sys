@@ -710,11 +710,26 @@ import {
 // PHASE-065 (W-269 — T-02): the growth family's typed refusals — the
 // referral engine's DomainError classes (the ai-errors + tenancy-errors
 // precedent: every failure a typed error, never a 500).
+// PHASE-065 (W-270 — T-03): the partner program's typed family — the
+// console's input floors + the honest not-founds + the statement seal
+// + the portal credential's shape-uniform refusal (the 060 portal
+// statuses' exact class: 401 login · 409 conflict/ladder/seal ·
+// 404 A7 parity · 422 input floors).
 import {
   InvalidReferralCodeConfigError,
   ReferralCodeExhaustedError,
   ReferralCodeNotFoundError,
   RewardCreditLedgerReadOnlyError,
+  PartnerCodeConflictError,
+  PartnerCodeInvalidError,
+  PartnerConsentInvalidError,
+  PartnerLinkNotFoundError,
+  PartnerLoginError,
+  PartnerMarginInvalidError,
+  PartnerNotFoundError as GrowthPartnerNotFoundError,
+  PartnerStatusInvalidError,
+  StatementFinalizedError,
+  StatementNotFoundError,
 } from "../../modules/growth/domain/growth-errors";
 import {
   BatchNotActiveError,
@@ -1390,7 +1405,17 @@ function domainStatus(error: DomainError): number {
     // PHASE-065 (W-269 — T-02): the referral code's resolution refusal —
     // unknown, retired, and shape-invalid render IDENTICALLY to the
     // anonymous signup surface (A7 parity — no existence oracle).
-    error instanceof ReferralCodeNotFoundError
+    error instanceof ReferralCodeNotFoundError ||
+    // PHASE-065 (W-270 — T-03): the partner program's honest not-founds —
+    // the partner register, the attribution link (the consent act's own
+    // order floor), and the commission statement (A7 parity — unknown and
+    // foreign render identically, no existence oracle). NOTE the alias:
+    // the trade plane's PartnerNotFoundError (partners/partner-errors,
+    // line ~365) is the standing import — the growth family's own
+    // same-named refusal takes the Growth- prefix at the import.
+    error instanceof GrowthPartnerNotFoundError ||
+    error instanceof PartnerLinkNotFoundError ||
+    error instanceof StatementNotFoundError
   ) {
     return HttpStatus.NOT_FOUND;
   }
@@ -2174,6 +2199,35 @@ function domainStatus(error: DomainError): number {
   // max-redemption cap's own shape — a whole number >= 1 or null).
   if (error instanceof InvalidReferralCodeConfigError) {
     return HttpStatus.UNPROCESSABLE_ENTITY;
+  }
+  // PHASE-065 (W-270 — T-03): the partner program's conflict family —
+  // the taken code (the uq register's own state), the status ladder's
+  // illegal move (RETIRED terminal — the 060 portal-account class), and
+  // the sealed statement's guard (a FINAL statement never recomputes —
+  // CR-29's own typed seal).
+  if (
+    error instanceof PartnerCodeConflictError ||
+    error instanceof PartnerStatusInvalidError ||
+    error instanceof StatementFinalizedError
+  ) {
+    return HttpStatus.CONFLICT;
+  }
+  // PHASE-065 (W-270 — T-03): the partner console's input floors — the
+  // code shape, the margin band (0..100, two decimals), and the consent
+  // review-pair's service mirror (a non-empty granted-by + the closed
+  // scope vocabulary).
+  if (
+    error instanceof PartnerCodeInvalidError ||
+    error instanceof PartnerMarginInvalidError ||
+    error instanceof PartnerConsentInvalidError
+  ) {
+    return HttpStatus.UNPROCESSABLE_ENTITY;
+  }
+  // PHASE-065 (W-270 — T-03): the partner portal credential plane (401 —
+  // the 060 PortalLoginInvalidError class: malformed, unknown, and
+  // retired/suspended render the IDENTICAL refusal, no oracle).
+  if (error instanceof PartnerLoginError) {
+    return HttpStatus.UNAUTHORIZED;
   }
   // PHASE-020 (the sync plane; MASTER-PLAN §1.6 — codes double as the
   // push rejection registry, these are the request-level spellings): the

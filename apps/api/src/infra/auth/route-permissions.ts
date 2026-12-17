@@ -10302,6 +10302,63 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/tenancy/referral",
     permission: "tenancy.subscription.manage",
   },
+  // PHASE-065 (W-270 — T-03, dated 2026-12-17): THE PARTNER PROGRAM
+  // CONSOLE (the master plan's D-09 partner plane + the wave ledger's
+  // W-270 row — CR-35 DF-37, the reseller channel with margin
+  // management): the platform-OPERATOR family over the 0236
+  // platform-scoped partner registers, ALL on the 0239-seeded
+  // growth.partners.manage key (matrix §3.41 — the phase doc §4 law:
+  // platform_admin template ONLY, never tenant-assignable) + @PlatformScope
+  // (the console plane's GUC — the platform_ops pattern): the partners
+  // board (list + search) · the CREATE act (the ONE-TIME portal
+  // credential — "{salt}.{secret}", shown once, only its sha256 digest
+  // persists) · the UPDATE act (the margin band + the ACTIVE/SUSPENDED/
+  // RETIRED ladder + the contact) · the attribution + RECORDED-CONSENT
+  // board (the acceptance #3 write side — the read-side floor is the
+  // 0241 consent-gated portal projection, W-271's plane) · the
+  // attribute/consent act (idempotent per partner × tenant;
+  // multi-partner attribution allowed — the honest reseller reading) ·
+  // the commission statement compute (the D-04 fold through the 0241
+  // definer aggregate; statements, NEVER payouts — CR-29) · the
+  // statements board. The FINALIZE act is the service's own floor this
+  // wave (its console route rides a later wave — the order's exact +7).
+  // ROUTE_PERMISSIONS 1,793 → 1,800 (+7 — the partner console family;
+  // api only, NO web surface, NO portal login route this wave).
+  {
+    method: "GET",
+    path: "/api/v1/platform/growth/partners",
+    permission: "growth.partners.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/platform/growth/partners",
+    permission: "growth.partners.manage",
+  },
+  {
+    method: "PATCH",
+    path: "/api/v1/platform/growth/partners/:id",
+    permission: "growth.partners.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/platform/growth/partners/:id/links",
+    permission: "growth.partners.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/platform/growth/partners/:id/links",
+    permission: "growth.partners.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/platform/growth/partners/:id/statements",
+    permission: "growth.partners.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/platform/growth/partners/:id/statements",
+    permission: "growth.partners.manage",
+  },
 ];
 
 /**

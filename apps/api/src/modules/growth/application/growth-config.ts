@@ -39,3 +39,34 @@ export const REFERRAL_CODE_LENGTH = 8;
  * (32^8 space + the exact-match pre-check + the 23505 guard — the bound
  * is a defense-in-depth floor, never an expected path). */
 export const REFERRAL_CODE_MAX_ATTEMPTS = 5;
+
+// ---------------------------------------------------------------------------
+// PHASE-065 (W-270 — T-03, D-09): the partner program's configuration —
+// every monetary/registry constant carries its own disclosure; the
+// pricing decisions stay the owner's (OQ-002), never fabricated.
+// ---------------------------------------------------------------------------
+
+/** The partner-code generator's alphabet + length (the 0236 register's
+ * own shape floor ^[A-Z0-9]{4,20}$ — 8 chars sits inside it with room
+ * on both sides; the unambiguous referral alphabet's class, no 0/O,
+ * no 1/I: a spoken or re-typed code never guesses wrong). */
+export const PARTNER_CODE_ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ" as const;
+export const PARTNER_CODE_LENGTH = 8;
+
+/** Bounded regeneration attempts against the uq_partner_accounts_code
+ * collision (the exact-match pre-check + the 23505 guard — the same
+ * defense-in-depth floor as the referral codes). */
+export const PARTNER_CODE_MAX_ATTEMPTS = 5;
+
+/** The commission statement's currency fallback when the revenue fold
+ * matches ZERO invoices in the period (the fold returns the dominant
+ * currency group's code; an empty period has no group). ⚠ PLACEHOLDER
+ * bound to the 0008-seeded plans' billing currency — OQ-002 owns the
+ * real billing-currency decision; changing a code here is
+ * configuration, never architecture (RISK-003). */
+export const PARTNER_STATEMENT_CURRENCY_FALLBACK = "SAR";
+
+/** The closed consent-scope vocabulary (0236's CHECK — the single
+ * member STATUS_ONLY: the partner portal sees status/health ONLY, never
+ * business data; the vocabulary's growth is its own dated migration). */
+export const PARTNER_CONSENT_SCOPES = ["STATUS_ONLY"] as const;

@@ -1680,6 +1680,13 @@
       "when": 1797560400000,
       "tag": "0240_referral_signup_resolution",
       "breakpoints": true
+    },
+    {
+      "idx": 241,
+      "version": "7",
+      "when": 1797488400000,
+      "tag": "0241_partner_aggregate_resolution",
+      "breakpoints": true
     }
   ],
   "version": "7"

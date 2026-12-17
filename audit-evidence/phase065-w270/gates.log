@@ -1,0 +1,23 @@
+=== PHASE-065 W-270 (T-03 — the partner program) GATES — 2026-12-17 (every verdict parsed from the summary lines) ===
+=== the growth unit battery ===
+src/modules/growth (2 files: referral-service.spec + partner-service.spec) — Test Files 2 passed (2), Tests 43 passed (43) GREEN
+=== the DB specs ===
+src/__db__/growth/partner-program.db.spec.ts — Test Files 1 passed (1), Tests 17 passed (17) GREEN (after the CATCH below)
+src/__db__/growth/growth-foundation.db.spec.ts — 18/18 GREEN (the chain 241 pin re-bound)
+src/__db__/migrations.db.spec.ts — 7/7 GREEN (the manifest↔journal↔files parity at the 241 head)
+src/__db__/identity-flows.db.spec.ts — 21/21 GREEN (after the CATCH below)
+=== typecheck + lint ===
+api typecheck 0 errors · api lint 0 errors (after the CATCH below)
+=== the standing fast CLIs ===
+permissions-drift OK — matrix 483 keys, seed 483 keys (UNCHANGED)
+id-ledger 0 errors — implemented G 79 · INV 45 · BR 108 (065 claims nothing)
+docs:validate 35/35
+=== the route ledger ===
+ROUTE_PERMISSIONS 1,793 → 1,800 (+7: the partner console family, the dated block) · PUBLIC_ROUTES 34 · SESSION_ROUTES 73 UNCHANGED
+=== the in-flight slot ===
+0241_partner_aggregate_resolution.sql — the chain 240 → 241 (ZERO table delta: the erp.growth_partner_commission_revenue platform-guarded fold + the erp.growth_partner_portal_tenants CONSENT-GATED projection)
+=== THE THREE CATCHES (each repaired + re-proven in the same increment) ===
+(1) THE char(3)/text RETURN MISMATCH — the fold's currency column (subscription_invoices.currency_code is character(3), 0021) returned into a text RETURNS TABLE column → PG 42804 at RETURN QUERY; repaired with the ::text cast at the return site, re-run 17/17;
+(2) THE identity-flows grantedKeys PIN LAG — the permissions-catalog pin 477 → 483 (the W-268 six growth keys; the prior session's partial edit caught mid-flight at THIS verification window — the W-189 lag class), re-run 21/21;
+(3) THE PartnerNotFoundError IMPORT COLLISION — the trade plane's standing import (partners/partner-errors) vs the growth family's same-named refusal → the Growth- alias at the import (typecheck + lint clean).
+W-270 CLOSED.

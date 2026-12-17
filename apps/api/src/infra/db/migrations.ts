@@ -1528,6 +1528,29 @@ export const MIGRATIONS: readonly string[] = [
   // catalog 504 unchanged; ROUTE_PERMISSIONS 1,792 → 1,793 lands in the
   // same increment.
   "0240_referral_signup_resolution",
+  // PHASE-065 (W-270 — T-03, dated 2026-12-17): 0241 the partner
+  // aggregate resolution (the in-flight addition law — the 0198/0240
+  // precedent verbatim: ZERO TABLE DELTA, functions only, the chain
+  // 240 → 241; ENTITY_CATALOG stays 504, the drift 483 unchanged):
+  // §1 erp.growth_partner_commission_revenue(uuid, date, date) — THE
+  // PLATFORM-GUARDED COMMISSION REVENUE FOLD (D-04: the attributed
+  // tenants' subscription_invoices PAID/OPEN inside the window ride a
+  // SECURITY DEFINER projection — never a policy widening on a tenant
+  // table — with the in-body erp.platform_scope_active() guard: the
+  // cross-tenant fold REFUSES outside a platform-scope transaction;
+  // the single-currency assumption documented at the function's own
+  // COMMENT — the max-revenue currency group, the PLACEHOLDER billing
+  // reality is single-currency) · §2 erp.growth_partner_portal_tenants
+  // (uuid) — THE CONSENT-GATED PORTAL PROJECTION (D-09, acceptance #3's
+  // own floor: the consent join INSIDE the function — a link without a
+  // recorded consent row NEVER returns tenant data, structurally; the
+  // return columns are name/plan/lifecycle stage/health band ONLY —
+  // no business data by construction, asserted by the W-270 DB spec's
+  // column-set check). Both functions erp_definer-owned (the BYPASSRLS
+  // definer role — the 0240 ownership law), EXECUTE to erp_app only.
+  // ROUTE_PERMISSIONS 1,793 → 1,800 (+7 — the partner console API)
+  // lands in the same increment.
+  "0241_partner_aggregate_resolution",
 ];
 
 /**

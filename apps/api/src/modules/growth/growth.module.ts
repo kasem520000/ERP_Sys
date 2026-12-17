@@ -2,8 +2,11 @@
  * PHASE-065 (W-269 — T-02, CR-35) — the growth family's module (the
  * ai.module registration shape): the referral engine's service +
  * tenant-plane read surface. The waves that follow register their own
- * surfaces here as they ship (W-270 the partner program, W-272 the
- * telemetry emit, …).
+ * surfaces here as they ship (W-272 the telemetry emit, …).
+ *
+ * PHASE-065 (W-270 — T-03): the partner program's service + the
+ * platform console API (the reseller channel — the partner accounts,
+ * the attribution/consent links, the commission statements).
  *
  * The module carries NO imports by design (the store pattern — the
  * growth store + the tenancy billing store are plain module imports,
@@ -16,12 +19,14 @@
 import { Module } from "@nestjs/common";
 
 import { TenantReferralController } from "./presentation/tenant-referral.controller";
+import { PartnerConsoleController } from "./presentation/partner-console.controller";
 import { ReferralService } from "./application/referral-service";
+import { PartnerService } from "./application/partner-service";
 
 @Module({
   imports: [],
-  controllers: [TenantReferralController],
-  providers: [ReferralService],
-  exports: [ReferralService],
+  controllers: [TenantReferralController, PartnerConsoleController],
+  providers: [ReferralService, PartnerService],
+  exports: [ReferralService, PartnerService],
 })
 export class GrowthModule {}

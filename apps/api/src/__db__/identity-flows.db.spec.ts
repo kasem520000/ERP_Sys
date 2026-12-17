@@ -306,13 +306,15 @@ describe("seeds (acceptance 9)", () => {
     // rides the W-226 full-sweep reconciliation — never a silent edit.
     // PHASE-063 (W-230 — dated 2026-12-14, the plan-own foundation wave):
     // the 0231 localization_grants seed landed the FIVE localization keys
-    // [dated 2026-12-16 — PHASE-064 W-248: the 0234 seed landed the FIVE ai.* keys 472 → 477 — THIS reader copy extends in the SAME increment (the W-134 mirror class).] // 467 → 472 (localization.seasons.manage ·
+    // [dated 2026-12-16 — PHASE-064 W-248: the 0234 seed landed the FIVE ai.* keys 472 → 477 — THIS reader copy extends in the SAME increment (the W-134 mirror class).]
+    // [dated 2026-12-17 — PHASE-065 W-268: the 0239 seed landed the SIX growth-plane keys (growth.referrals.manage · growth.partners.manage · growth.campaigns.manage · growth.analytics.view · growth.feedback.moderate · platform.trust.manage — platform_admin template only, matrix §3.41) 477 → 483 — the pin extended at the W-270 verification window after the subagent's partial edit was caught mid-flight (the W-189 lag class, disclosed), re-proven in the same increment.]
+    // // 467 → 472 (localization.seasons.manage ·
     // localization.calendar.manage · localization.islamic-finance.manage ·
     // localization.islamic-finance.post · localization.country-packs.manage
     // — the OWNER template all five + the ACCOUNTANT the closing-calendar
     // + SoD-poster pair, matrix §3.39) — THIS reader's copy extends in
     // the SAME increment (the W-134 mirror class honored).
-    expect(result.rows[0]?.n).toBe(477);
+    expect(result.rows[0]?.n).toBe(483);
   });
 
   it("nine system templates with template grants; owner carries identity keys", async () => {
@@ -921,9 +923,23 @@ describe("route × role permission checklist (acceptance 5)", () => {
     // branch (owner MUST hold them, viewer must not), keeping this
     // checklist exhaustive over every guarded route.
     const tenantWhiteLabelKeys = new Set(["platform.branding.manage", "platform.locales.manage"]);
+    // PHASE-065 (W-270 — dated 2026-12-17, the W-189 boot-set-lag class): the
+    // growth.* operator family joined the NEVER-tenant-assignable plane —
+    // migration 0239 seeded the SIX growth-family keys on the
+    // PLATFORM_ADMIN template ONLY (the phase doc §4 law: the
+    // tenant-plane surfaces [the referral card, the tips, the voting, the
+    // trust pages, the changelog] need NO new tenant keys; the console
+    // rows are the platform plane's own). The W-270 partner console API
+    // (growth.partners.manage) is the family's first ROUTE_PERMISSIONS
+    // consumer — the classification extends to the whole growth.*
+    // operator namespace (the growth.referrals.manage console wave that
+    // follows rides the same branch), keeping this checklist exhaustive
+    // over every guarded route.
+    const isPlatformPlaneKey = (permission: string): boolean =>
+      (permission.startsWith("platform.") || permission.startsWith("growth.")) &&
+      !tenantWhiteLabelKeys.has(permission);
     for (const rule of ROUTE_PERMISSIONS) {
-      const isPlatformRoute =
-        rule.permission.startsWith("platform.") && !tenantWhiteLabelKeys.has(rule.permission);
+      const isPlatformRoute = isPlatformPlaneKey(rule.permission);
       if (isPlatformRoute) {
         // PHASE-004 (matrix §3.10): the platform-ops console keys are
         // NEVER tenant-assignable — owner and viewer are both 403 (S-07);
@@ -955,7 +971,17 @@ describe("route × role permission checklist (acceptance 5)", () => {
     );
     await su.end();
     const platformGrants = new Set(grants.rows.map((row) => row.permission_id));
-    expect(platformGrants.size).toBe(20); // matrix §3.10 + §3.35: the platform key set (+PHASE-013 platform.reporting.read; +PHASE-059's ten ops keys — W-153, never tenant-assignable)
+    // PHASE-065 (W-270 — dated 2026-12-17, the W-189 boot-set-lag class,
+    // honestly disclosed): this pin lagged the 0239 grants block — the
+    // SIX growth-family keys (growth.referrals.manage ·
+    // growth.partners.manage · growth.campaigns.manage ·
+    // growth.analytics.view · growth.feedback.moderate ·
+    // platform.trust.manage) joined the platform_admin template at
+    // W-268, and no wave's gates re-ran this spec between W-268 and the
+    // W-270 partner console (the family's first growth.* route consumer
+    // — the pin re-binds 20 → 26 in the same increment that would have
+    // tripped it).
+    expect(platformGrants.size).toBe(26); // matrix §3.10 + §3.35 + §3.41: the platform key set (+PHASE-013 platform.reporting.read; +PHASE-059's ten ops keys; +PHASE-065's six growth-family keys — never tenant-assignable)
     // PHASE-062 (W-209 — dated 2026-12-15, the W-226 reconciliation): the
     // tenant white-label pair (platform.branding.manage /
     // platform.locales.manage — the owner-template grants of migration
@@ -964,8 +990,15 @@ describe("route × role permission checklist (acceptance 5)", () => {
     // while every OTHER platform.* key keeps its PHASE-004
     // platform_admin-only binding (S-07 unchanged).
     const tenantWhiteLabelKeys = new Set(["platform.branding.manage", "platform.locales.manage"]);
+    // PHASE-065 (W-270 — dated 2026-12-17): the growth.* operator family
+    // resolves ONLY on platform_admin (the 0239 grants — matrix §3.41;
+    // the same isPlatformPlaneKey classification as the tenant-plane
+    // checklist above, extended in the same increment).
+    const isPlatformPlaneKey = (permission: string): boolean =>
+      (permission.startsWith("platform.") || permission.startsWith("growth.")) &&
+      !tenantWhiteLabelKeys.has(permission);
     for (const rule of ROUTE_PERMISSIONS) {
-      if (rule.permission.startsWith("platform.") && !tenantWhiteLabelKeys.has(rule.permission)) {
+      if (isPlatformPlaneKey(rule.permission)) {
         expect(platformGrants.has(rule.permission), `platform_admin → ${rule.permission}`).toBe(
           true,
         );
