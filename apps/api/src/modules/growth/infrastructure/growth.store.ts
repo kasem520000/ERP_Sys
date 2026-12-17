@@ -930,3 +930,284 @@ export async function insertUsageEvent(
   `);
   return (rows.rows as unknown as UsageEventRow[])[0]!;
 }
+
+// ---------------------------------------------------------------------------
+// PHASE-065 (W-273 — T-06, D-13): THE CUSTOMER-HEALTH REGISTER — the
+// three axes' reads + the sweep's tenant fleet + the uq-tenant upsert +
+// the console board (the ADVISORY register's ONLY writer). THE
+// TX-PASSING SHAPE (the finops.store precedent, disclosed): unlike the
+// partner functions above — which wrap their own withPlatformScope —
+// the health functions take the caller's tx EXPLICITLY, because the
+// D-13 compute act is ORCHESTRATED at the service: the platform UoW's
+// handle is the SAME handle the per-tenant lane (withTenantOnTx — the
+// identity login path's own platform-service lane) sets the tenant GUC
+// on, so the tenant-plane reads (audit_events + usage_events — RLS:
+// tenant_id = erp.current_tenant_id()) must run INSIDE the caller's
+// platform transaction, never in a second one.
+//
+// The access-plane law per read (the registers' own RLS):
+// - audit_events + usage_events reads ride the TENANT lane (the caller
+//   enters withTenantOnTx first — the per-tenant act, never an
+//   aggregate: D-04);
+// - support_tickets + customer_health_scores + tenants reads/ writes
+//   ride the PLATFORM lane (the 0193/0237 platform_scope_only law);
+// - every function below runs on the caller's transaction — the store
+//   never opens a UoW of its own for this family.
+// ---------------------------------------------------------------------------
+
+/** The login-cadence axis' day folds: the distinct active days with a
+ * login-success audit row inside the cadence window (days30) and inside
+ * the shorter no-recent-logins window (days14) — ONE query, the two
+ * FILTER arms (the D-13 login-cadence axis + its flag's own window). */
+export interface HealthLoginDayCounts {
+  days30: number;
+  days14: number;
+}
+
+/**
+ * THE LOGIN-CADENCE READ (the tenant lane — audit_events under the
+ * tenant GUC): the distinct UTC days carrying a LOGIN-SUCCESS audit row
+ * inside the windows. The action vocabulary is the caller's (the health
+ * service's LOGIN_AUDIT_ACTIONS — the identity login path's own closed
+ * set, passed in so the store owns SQL and the service owns the domain
+ * vocabulary; bound per-literal, never interpolated).
+ */
+export async function readLoginDayCounts(
+  tx: TenantDb,
+  since30: string,
+  since14: string,
+  loginActions: readonly string[],
+): Promise<HealthLoginDayCounts> {
+  // drizzle binds a raw JS array as ONE flattened param — the ARRAY[]
+  // constructor with individually-bound literals is the injection-safe
+  // shape (the custom-fields.store precedent).
+  const actions = sql`ARRAY[${sql.join(
+    loginActions.map((action) => sql`${action}`),
+    sql`, `,
+  )}]::text[]`;
+  // NB (the W-273 L1 catch, repaired in the same increment): the
+  // 0006 audit_events policy carries a PLATFORM ARM ("tenant_id =
+  // current_tenant_id() OR erp.platform_scope_active()" — the platform
+  // audit review surface's own law), so on the platform tx the tenant
+  // GUC alone does NOT confine the read. The health lane wants the
+  // TENANT'S OWN login days — the explicit tenant_id predicate is the
+  // honest confinement (the platform arm stays for its own surface,
+  // never here).
+  const rows = await tx.execute<{ days30: number; days14: number }>(sql`
+    SELECT
+      count(DISTINCT date_trunc('day', at))::int AS "days30",
+      (count(DISTINCT date_trunc('day', at)) FILTER (WHERE at >= ${since14}::timestamptz))::int AS "days14"
+    FROM audit_events
+    WHERE tenant_id = erp.current_tenant_id()
+      AND action = ANY(${actions}) AND at >= ${since30}::timestamptz
+  `);
+  return rows.rows[0] ?? { days30: 0, days14: 0 };
+}
+
+/**
+ * THE MODULE-BREADTH READ (the tenant lane — usage_events under the
+ * tenant GUC): the distinct NON-NULL module dims inside the cadence
+ * window — every event shape carries the dim (the session arm's
+ * module.activity + the report-run arm's report.run both name a product
+ * module), so the distinct-module fold is the honest breadth signal.
+ */
+export async function readActiveModuleCount(
+  tx: TenantDb,
+  since30: string,
+): Promise<number> {
+  const rows = await tx.execute<{ n: number }>(sql`
+    SELECT count(DISTINCT module)::int AS n FROM usage_events
+    WHERE module IS NOT NULL AND occurred_at >= ${since30}::timestamptz
+  `);
+  return rows.rows[0]?.n ?? 0;
+}
+
+/**
+ * THE SUPPORT-SIGNAL READ (the platform lane — support_tickets under
+ * the platform GUC, the 0193 law): the tenant's OPEN ticket count —
+ * the status ladder's non-terminal members NEW · OPEN · IN_PROGRESS
+ * (the support console board's own open predicate; RESOLVED/CLOSED/SPAM
+ * never count — a resolved ticket is not an open signal).
+ */
+export async function readOpenSupportTicketCount(
+  tx: TenantDb,
+  tenantId: string,
+): Promise<number> {
+  const rows = await tx.execute<{ n: number }>(sql`
+    SELECT count(*)::int AS n FROM support_tickets
+    WHERE tenant_id = ${tenantId}::uuid
+      AND status IN ('NEW', 'OPEN', 'IN_PROGRESS')
+  `);
+  return rows.rows[0]?.n ?? 0;
+}
+
+/** One page of the sweep's tenant fleet (the keyset cursor: the page's
+ * last (createdAt, tenantId) — the pages cover the whole fleet, the
+ * batch bound holds the working set). */
+export type HealthSweepTenantRow = {
+  tenantId: string;
+  createdAt: string;
+}
+
+/**
+ * THE SWEEP FLEET READ (the platform lane — tenants under the platform
+ * GUC): the ACTIVE tenants, keyset-paginated on (created_at, id).
+ * "The ACTIVE + TRIAL fleet" reads as THIS single predicate: TRIAL is
+ * the SUBSCRIPTION plane's status (a trial tenant is an ACTIVE tenant
+ * row carrying a TRIAL subscription — every TRIAL tenant is admitted
+ * here), while a SUSPENDED tenant — trial or not — keeps its pools
+ * frozen per the standing sweep fleet law (the retention-sweep +
+ * quota-sweep convention; their last computed row stands as-is).
+ */
+export async function readHealthSweepTenantBatch(
+  tx: TenantDb,
+  after: { createdAt: string; tenantId: string } | undefined,
+  limit: number,
+): Promise<HealthSweepTenantRow[]> {
+  // The cursor is a literal branch, never a NULL-parameter dance (the
+  // listReferralCodes precedent).
+  const rows =
+    after === undefined
+      ? await tx.execute<HealthSweepTenantRow>(sql`
+          SELECT id AS "tenantId", created_at::text AS "createdAt"
+          FROM tenants
+          WHERE status = 'ACTIVE'
+          ORDER BY created_at, id
+          LIMIT ${limit}
+        `)
+      : await tx.execute<HealthSweepTenantRow>(sql`
+          SELECT id AS "tenantId", created_at::text AS "createdAt"
+          FROM tenants
+          WHERE status = 'ACTIVE'
+            AND (created_at, id) > (${after.createdAt}::timestamptz, ${after.tenantId}::uuid)
+          ORDER BY created_at, id
+          LIMIT ${limit}
+        `);
+  return rows.rows;
+}
+
+/** The manual act's tenant-existence probe (the platform lane — the
+ * finops.store platformTenantExists precedent, kept local to this
+ * family's store: business modules never import each other's stores). */
+export async function platformTenantExists(
+  tx: TenantDb,
+  tenantId: string,
+): Promise<boolean> {
+  const rows = await tx.execute<{ exists: boolean }>(sql`
+    SELECT EXISTS (SELECT 1 FROM tenants WHERE id = ${tenantId}::uuid) AS exists
+  `);
+  return rows.rows[0]?.exists === true;
+}
+
+/** The stored advisory row (numeric columns as canonical text — the
+ * numeric-column law; never a JS float on the wire). */
+export type CustomerHealthScoreRow = {
+  id: string;
+  tenantId: string;
+  score: string;
+  band: "HEALTHY" | "WATCH" | "AT_RISK";
+  loginCadenceScore: string;
+  breadthScore: string;
+  supportScore: string;
+  riskFlags: string[];
+  computedAt: string;
+  computedBy: "SWEEP" | "MANUAL";
+}
+
+/** The console board's row — the stored row + the tenant's name (the
+ * platform plane's own join; a tenant row cannot vanish under the FK). */
+export type CustomerHealthBoardRow = CustomerHealthScoreRow & {
+  tenantName: string | null;
+};
+
+const HEALTH_STORED_COLUMNS = sql`id, tenant_id AS "tenantId",
+  score::text AS score, band,
+  login_cadence_score::text AS "loginCadenceScore",
+  breadth_score::text AS "breadthScore",
+  support_score::text AS "supportScore", risk_flags AS "riskFlags",
+  computed_at::text AS "computedAt", computed_by AS "computedBy"`;
+
+/** The upsert act's input — every numeric member a canonical 2-decimal
+ * string (numeric(5,2); the service derives them, the store binds
+ * them). */
+export interface UpsertCustomerHealthScoreInput {
+  tenantId: string;
+  score: string;
+  band: "HEALTHY" | "WATCH" | "AT_RISK";
+  loginCadenceScore: string;
+  breadthScore: string;
+  supportScore: string;
+  riskFlags: readonly string[];
+  computedBy: "SWEEP" | "MANUAL";
+}
+
+/**
+ * THE REGISTER WRITER (the platform lane — customer_health_scores under
+ * the platform GUC): the uq-tenant UPSERT — INSERT on the first compute,
+ * refresh IN PLACE on every recompute (ONE row per tenant by
+ * construction; computed_at carries the act's own stamp, computed_by the
+ * act's lane — the SWEEP job or the MANUAL act). ADVISORY ONLY: this
+ * is the register's ONLY writer, and it touches NOTHING else — never a
+ * subscription, never an entitlement, never a lifecycle row.
+ */
+export async function upsertCustomerHealthScore(
+  tx: TenantDb,
+  input: UpsertCustomerHealthScoreInput,
+): Promise<CustomerHealthScoreRow> {
+  // The text[] bind: the ARRAY[] constructor with individually-bound
+  // literals (the wms-store statusArray precedent; an empty flag set
+  // binds as ARRAY[]::text[] — valid, the empty array).
+  const flags = sql`ARRAY[${sql.join(
+    input.riskFlags.map((flag) => sql`${flag}`),
+    sql`, `,
+  )}]::text[]`;
+  const rows = await tx.execute<CustomerHealthScoreRow>(sql`
+    INSERT INTO customer_health_scores (
+      id, tenant_id, score, band, login_cadence_score, breadth_score,
+      support_score, risk_flags, computed_by
+    ) VALUES (
+      ${generateUuidV7()}, ${input.tenantId}::uuid, ${input.score}::numeric(5,2),
+      ${input.band}, ${input.loginCadenceScore}::numeric(5,2),
+      ${input.breadthScore}::numeric(5,2), ${input.supportScore}::numeric(5,2),
+      ${flags}, ${input.computedBy}
+    )
+    ON CONFLICT (tenant_id) DO UPDATE SET
+      score = EXCLUDED.score,
+      band = EXCLUDED.band,
+      login_cadence_score = EXCLUDED.login_cadence_score,
+      breadth_score = EXCLUDED.breadth_score,
+      support_score = EXCLUDED.support_score,
+      risk_flags = EXCLUDED.risk_flags,
+      computed_at = now(),
+      computed_by = EXCLUDED.computed_by,
+      updated_at = now(),
+      version = customer_health_scores.version + 1
+    RETURNING ${HEALTH_STORED_COLUMNS}
+  `);
+  return (rows.rows as unknown as CustomerHealthScoreRow[])[0]!;
+}
+
+/**
+ * THE CONSOLE BOARD (the platform lane): the per-tenant scores with
+ * bands + flags, newest computed first, bounded by the caller's LIMIT
+ * (the paginated-reader floor) — the platform-scope read the
+ * growth.analytics.view console renders.
+ */
+export async function listCustomerHealthScores(
+  tx: TenantDb,
+  limit: number,
+): Promise<CustomerHealthBoardRow[]> {
+  const rows = await tx.execute<CustomerHealthBoardRow>(sql`
+    SELECT h.id, h.tenant_id AS "tenantId", t.name AS "tenantName",
+      h.score::text AS score, h.band,
+      h.login_cadence_score::text AS "loginCadenceScore",
+      h.breadth_score::text AS "breadthScore",
+      h.support_score::text AS "supportScore", h.risk_flags AS "riskFlags",
+      h.computed_at::text AS "computedAt", h.computed_by AS "computedBy"
+    FROM customer_health_scores h
+    LEFT JOIN tenants t ON t.id = h.tenant_id
+    ORDER BY h.computed_at DESC, h.tenant_id
+    LIMIT ${limit}
+  `);
+  return rows.rows;
+}

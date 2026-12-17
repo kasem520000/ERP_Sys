@@ -10388,6 +10388,38 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/tenancy/telemetry/opt-out",
     permission: "tenancy.settings.manage",
   },
+  // PHASE-065 (W-273 — T-06, dated 2026-12-18): THE CUSTOMER HEALTH
+  // CONSOLE (the master plan's D-13 — THE HEALTH LAW: the advisory
+  // register's platform-OPERATOR pair): POST
+  // /api/v1/platform/growth/health/recompute — the manual all-tenants
+  // recompute act (the run-now: the SAME implementation the daily
+  // pg-boss sweep rides, the F-7 one-path law; the isolation law inside
+  // — one tenant's failure never kills the batch; the rows' own
+  // computed_by 'SWEEP' + computed_at stamps are the act's evidence,
+  // the quota run-now precedent) · GET /api/v1/platform/growth/health
+  // — the board read (the per-tenant scores with bands + the
+  // risk_flags closed vocabulary, newest computed first, the honest
+  // LIMIT). Both on the 0239-seeded growth.analytics.view key (matrix
+  // §3.41: platform_admin template ONLY, never tenant-assignable) +
+  // @PlatformScope (the console plane's GUC) + ZERO new permission
+  // keys (the 0239 drift 483 unchanged) + NO feature flag (the console
+  // plane is never feature-gated — the 059 law). ADVISORY ONLY (D-13 +
+  // the phase doc §7): the scores are NEVER an entitlement input, NEVER
+  // a billing input, NEVER a suspension trigger. ROUTE_PERMISSIONS
+  // 1,802 → 1,804 (+2 — the health console pair; api only, NO web
+  // surface this wave — the health board rides W-275's dashboards wave
+  // on the 057 framework; the per-tenant MANUAL act stays the service's
+  // own floor this wave, the W-270 finalize precedent).
+  {
+    method: "POST",
+    path: "/api/v1/platform/growth/health/recompute",
+    permission: "growth.analytics.view",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/platform/growth/health",
+    permission: "growth.analytics.view",
+  },
 ];
 
 /**

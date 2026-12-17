@@ -95,3 +95,80 @@ export const TELEMETRY_THROTTLE_WINDOW_MS = 15 * 60 * 1000;
  * read (no row = telemetry ON) is cached under the same bound.
  */
 export const TELEMETRY_OPT_OUT_CACHE_TTL_MS = 60 * 1000;
+
+// ---------------------------------------------------------------------------
+// PHASE-065 (W-273 — T-06, D-13): THE CUSTOMER-HEALTH RUBRIC — the plan's
+// own DEFAULT scoring arithmetic, disclosed number by number. None of
+// these values is a market rate or a measured constant: they are the
+// plan's own reading of D-13's three documented axes («the score
+// computes from the three documented axes … → score 0–100 + band … +
+// risk_flags closed vocabulary»), each carrying its own disclosure
+// below. Changing a number here is configuration, never architecture
+// (RISK-003) — the rubric stays the owner's, never a fabricated signal.
+// ADVISORY ONLY (D-13 + the phase doc §7 telemetry-privacy mitigation):
+// the score is NEVER an entitlement input, NEVER a billing input, NEVER
+// a suspension trigger — the constants below feed an advisory register
+// and nothing else.
+// ---------------------------------------------------------------------------
+
+/** The login-cadence + module-breadth observation window, in days
+ * (D-13's «over 30/90d windows» read as the plan's own default: ONE
+ * 30-day cadence window for the axis — the 14-day flag window below is
+ * the second window the law names). A tenant logging in every day of
+ * the window scores 100 on the axis; a never-seen tenant scores 0. */
+export const HEALTH_CADENCE_WINDOW_DAYS = 30;
+
+/** The no_recent_logins risk flag's window, in days (D-13's own flag
+ * letter: «0 login days in 14d» — the flag fires when the tenant has
+ * ZERO login-audit days inside this shorter window; a tenant seen once
+ * inside it carries no flag, however quiet the rest of the month was). */
+export const HEALTH_NO_RECENT_LOGINS_WINDOW_DAYS = 14;
+
+/** The composite's LOGIN-CADENCE weight (the plan's default rubric:
+ * engagement cadence and product breadth carry the score together at
+ * 0.4 each, the support signal holds the balancing 0.2 — disclosed as
+ * the default, never as a measured constant). */
+export const HEALTH_WEIGHT_LOGIN = 0.4;
+
+/** The composite's MODULE-BREADTH weight (see HEALTH_WEIGHT_LOGIN). */
+export const HEALTH_WEIGHT_BREADTH = 0.4;
+
+/** The composite's SUPPORT-SIGNAL weight (see HEALTH_WEIGHT_LOGIN). */
+export const HEALTH_WEIGHT_SUPPORT = 0.2;
+
+/** The HEALTHY band's inclusive floor: score ≥ 75 → HEALTHY. */
+export const HEALTH_BAND_HEALTHY_FLOOR = 75;
+
+/** The WATCH band's inclusive floor: 50 ≤ score < 75 → WATCH; below it
+ * AT_RISK (the two constants ARE the whole ladder — HEALTHY · WATCH ·
+ * AT_RISK, 0237's CHECK floor). */
+export const HEALTH_BAND_WATCH_FLOOR = 50;
+
+/** The support axis's LINEAR SLIDE per OPEN support ticket (the plan's
+ * own PLACEHOLDER-free arithmetic reading, a scoring rubric not a
+ * market rate): support = max(0, 100 − 20 × openCount) — 0 open tickets
+ * = 100, each open ticket slides the axis 20 points, 5 open tickets
+ * floor it at 0. */
+export const HEALTH_SUPPORT_SLIDE_PER_TICKET = 20;
+
+/** The narrow_module_use risk flag's breadth floor (the flag fires when
+ * the breadth axis is BELOW 25 — the plan's own «breadth < 25» letter:
+ * a tenant active in fewer than a quarter of the frozen module
+ * universe's breadth-equivalent score is a single-module tenant by
+ * reading, whatever the universe's cardinality). */
+export const HEALTH_NARROW_MODULE_USE_FLOOR = 25;
+
+/** The open_support_tickets risk flag's open-count floor (the flag
+ * fires at ≥ 3 open tickets — the plan's own «≥ 3 open» letter). */
+export const HEALTH_OPEN_TICKETS_FLAG_FLOOR = 3;
+
+/** The sweep's bounded batch size — the platform UoW's keyset pages
+ * over the tenant fleet (the bounded-batch read; the pages cover the
+ * whole fleet, the bound holds the working set, never the fleet's
+ * size). */
+export const HEALTH_SWEEP_BATCH_SIZE = 200;
+
+/** The console board's honest cap (the paginated-reader floor — the
+ * platform-scope read's LIMIT; the same 200-class bound as every
+ * platform console board). */
+export const HEALTH_BOARD_LIMIT = 200;

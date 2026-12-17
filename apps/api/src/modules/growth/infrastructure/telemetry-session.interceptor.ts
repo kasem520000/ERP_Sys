@@ -92,6 +92,32 @@ export function moduleOfRoute(path: string): string | undefined {
   return ROUTE_FAMILY_MODULES[family];
 }
 
+/**
+ * PHASE-065 (W-273 — T-06, D-13): THE FROZEN MODULE UNIVERSE — the
+ * DISTINCT module dim values of the family map above, derived AT LOAD
+ * from the SAME map the interceptor reads (never a second list, never a
+ * copy: the map's growth is a dated disclosed edit, and this constant
+ * moves with it by construction). The D-13 health engine's
+ * module-breadth axis divides the tenant's distinct active modules by
+ * THIS universe's cardinality — importing this constant (never
+ * re-listing the modules) keeps the denominator exactly the emit
+ * surface: a tenant active in every product module the session
+ * interceptor can name scores 100, structurally.
+ *
+ * The DISTINCT VALUES, not the family-key count (25, not 27): the
+ * module dim records the map's VALUES — pricing folds into sales and
+ * bi folds into analytics — so a tenant's distinct-module ceiling is
+ * the distinct value set. Counting families would cap the honest
+ * breadth axis below 100; counting values cannot.
+ */
+export const TELEMETRY_MODULE_UNIVERSE: readonly string[] = Object.freeze([
+  ...new Set(Object.values(ROUTE_FAMILY_MODULES)),
+]);
+
+/** The universe's cardinality — the breadth axis's denominator (derived,
+ * never a literal). */
+export const TELEMETRY_MODULE_UNIVERSE_SIZE = TELEMETRY_MODULE_UNIVERSE.length;
+
 @Injectable()
 export class TelemetrySessionInterceptor implements NestInterceptor {
   constructor(@Inject(TelemetryService) private readonly telemetry: TelemetryService) {}

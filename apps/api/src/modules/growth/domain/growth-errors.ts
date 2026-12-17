@@ -28,6 +28,12 @@
  * mirrored at the service BEFORE the insert, belt + braces over the 0237
  * CHECK constraint; the same law as every closed-vocabulary family: the
  * typed refusal at the seam, the constraint as the final floor).
+ *
+ * PHASE-065 (W-273 — T-06) extension: THE HEALTH SCORING's typed
+ * not-found (HealthTenantNotFoundError — the manual recompute act's
+ * honest refusal when the tenant id resolves to no register row; the
+ * advisory register never fabricates a score for a tenant that does
+ * not exist, never surfaces the FK violation raw).
  */
 import { DomainError } from "@erp/domain-core";
 
@@ -273,6 +279,28 @@ export class TelemetryEventKeyError extends DomainError {
       "TELEMETRY_EVENT_KEY_INVALID",
       `The telemetry event key '${eventKey}' is not a member of the closed usage_events vocabulary (module.activity · report.run · entity.created · feature.adopted) / مفتاح حدث القياس ليس من المفردات المغلقة لأحداث الاستخدام`,
       { eventKey },
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// PHASE-065 (W-273 — T-06, D-13): the customer-health family's typed
+// guard.
+// ---------------------------------------------------------------------------
+
+/**
+ * The manual recompute act's tenant id resolves to no tenants register
+ * row (the honest not-found — the advisory health register never
+ * fabricates a score for a tenant that does not exist; the upsert's
+ * tenant FK would refuse, and this typed refusal fires BEFORE the
+ * compute, never as a raw DB error; 404).
+ */
+export class HealthTenantNotFoundError extends DomainError {
+  constructor(tenantId: string) {
+    super(
+      "HEALTH_TENANT_NOT_FOUND",
+      `No tenant resolves for the health recompute ('${tenantId}') / لا يوجد مستأجر بهذا المعرف لإعادة حساب الصحة`,
+      { tenantId },
     );
   }
 }

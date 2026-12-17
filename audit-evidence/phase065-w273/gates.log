@@ -1,0 +1,17 @@
+=== PHASE-065 W-273 (T-06 — the health scoring) GATES — 2026-12-17 (every verdict parsed from the summary lines) ===
+=== the growth unit battery ===
+src/modules/growth (5 files) — Tests 90 passed (90) GREEN
+=== the DB specs ===
+src/__db__/growth/health.db.spec.ts — Tests 9 passed (9) GREEN (after the catches below)
+=== typecheck + lint ===
+api typecheck 0 errors · api lint 0 errors
+=== the standing fast CLIs ===
+permissions-drift OK — matrix 483 keys, seed 483 keys (UNCHANGED — the console surface binds growth.analytics.view)
+docs:validate 35/35
+=== the route ledger ===
+ROUTE_PERMISSIONS 1,802 → 1,804 (+2: the health console pair, the dated block) · PUBLIC_ROUTES 35 · SESSION_ROUTES 73 UNCHANGED
+=== THE THREE CATCHES (each repaired + re-proven in the same increment) ===
+(1) THE PLATFORM-ARM LEAK (the deepest of the wave): audit_events' 0006 policy carries the platform review arm (tenant_id = current_tenant_id() OR erp.platform_scope_active()) — the login-cadence read, run on the platform tx inside the tenant lane, saw the WHOLE FLEET's login days (every tenant's score inflated to 100) — the exact-row spec assertion caught it; repaired with the explicit tenant_id = erp.current_tenant_id() predicate in the fold (the platform arm stays for its own surface, never the health lane); re-run 9/9. THE LANE NOTE: usage_events (the breadth axis) is pure-tenant-policy — correctly confined without the explicit predicate; the two tables differ BY LAW, the fold now says so at its own site;
+(2) THE ADR-0009 DECIMAL LAW: Math.round/Math.floor in the rubric + the specs → the Decimal.toDecimalPlaces(2, ROUND_HALF_UP) path (the asset-service precedent) + the |0 integer-truncation convention for the LIMIT clamp; the hundredths/axisNumber semantics kept byte-equivalent (the stored rows unchanged);
+(3) THE INTERFACE-VS-RECORD CONSTRAINT: drizzle's execute<T> generic demands Record<string, unknown> — TypeScript interfaces carry no implicit index signature; the three new row shapes converted to type aliases.
+W-273 CLOSED.

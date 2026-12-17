@@ -467,6 +467,11 @@ describe("PHASE-063 W-240 — (7) the registry rows", () => {
     // pin-site sweep miss, the W-252 window's own class, caught +
     // repaired in the SAME increment that would have tripped it:
     // ROUTE_PERMISSIONS is this wave's touched file).
-    expect(ROUTE_PERMISSIONS).toHaveLength(1_802);
+    // PHASE-065 (W-273, dated 2026-12-18): the pin re-anchored 1,802 →
+    // 1,804 — this wave's customer-health console pair (the run-now act
+    // + the board read, both on the 0239-seeded growth.analytics.view
+    // key) — re-anchored in the SAME increment that adds the rows (the
+    // W-272 discipline, now standing).
+    expect(ROUTE_PERMISSIONS).toHaveLength(1_804);
   });
 });
