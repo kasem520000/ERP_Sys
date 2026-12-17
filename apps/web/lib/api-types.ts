@@ -23,6 +23,17 @@ export const CSRF_COOKIE = "erp_csrf";
  */
 export const PORTAL_SESSION_COOKIE = "erp_portal_session";
 export const PORTAL_CSRF_COOKIE = "erp_portal_csrf";
+/**
+ * PHASE-065 (W-271 — T-04, D-09): the PARTNER portal's OWN cookie plane
+ * — a THIRD name from both the staff `erp_session` and the customer
+ * `erp_portal_session` by construction (the same isolation law: the
+ * generic BFF never forwards it, a partner login NEVER mints a staff
+ * session, and the customer-portal proxy never carries it — the
+ * dedicated partner BFF pair carries it as the Bearer session
+ * upstream).
+ */
+export const PARTNER_SESSION_COOKIE = "erp_partner_session";
+export const PARTNER_CSRF_COOKIE = "erp_partner_csrf";
 
 /** Methods that must not be CSRF-checked nor carry Idempotency-Key. */
 export const SAFE_METHODS: ReadonlySet<string> = new Set(["GET", "HEAD", "OPTIONS"]);
@@ -12100,4 +12111,60 @@ export interface ReferralSummaryData {
   codes: readonly ReferralCodeView[];
   balance: string;
   history: readonly RewardCreditView[];
+}
+
+// -- the partner portal (PHASE-065 W-271 — T-04, D-09/D-10) -----------
+
+/** The reseller's own white-label brand (the 0242 partner_accounts
+ * column — the 062 tenant_branding shape precedent: a color or a
+ * logo). */
+export interface PartnerBrandView {
+  readonly primaryColor: string | null;
+  readonly logoUrl: string | null;
+  readonly tagline: string | null;
+}
+
+/** The partner's own identity tuple (GET /partner/me). */
+export interface PartnerMeView {
+  readonly id: string;
+  readonly code: string;
+  readonly name: string;
+  readonly contactName: string | null;
+  readonly contactEmail: string;
+  readonly marginPercent: string;
+  readonly status: string;
+  readonly brand: PartnerBrandView | null;
+}
+
+/** ONE consented attributed-tenant row on the board — name/plan/stage/
+ * health ONLY (the 0241 consent-gated projection's own shape; NO
+ * business data exists in the wire by construction). */
+export interface PartnerPortalTenantRow {
+  readonly tenantName: string;
+  readonly planKey: string | null;
+  readonly lifecycleStage: string | null;
+  readonly healthBand: string | null;
+  readonly consentGrantedAt: string | null;
+}
+
+/** The tenants board (GET /partner/tenants): the consented rows + the
+ * unconsented COUNT (a number ONLY — no data about the unconsented
+ * tenants, the honest reseller UX). */
+export interface PartnerTenantsBoardView {
+  readonly tenants: readonly PartnerPortalTenantRow[];
+  readonly unconsentedCount: number;
+}
+
+/** One commission statement row (GET /partner/statements — statements,
+ * never payouts; the API's canonical numeric strings). */
+export interface PartnerStatementView {
+  readonly id: string;
+  readonly periodStart: string;
+  readonly periodEnd: string;
+  readonly attributedRevenue: string;
+  readonly marginPercent: string;
+  readonly commissionAmount: string;
+  readonly currencyCode: string;
+  readonly status: "DRAFT" | "FINAL";
+  readonly computedAt: string | null;
 }

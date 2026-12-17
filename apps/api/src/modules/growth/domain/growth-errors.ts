@@ -16,6 +16,12 @@
  * shape-uniform refusal (PartnerLoginError — the 060
  * PortalLoginInvalidError class: malformed, unknown, and
  * retired/suspended render IDENTICALLY, no existence oracle).
+ *
+ * PHASE-065 (W-271 — T-04) extension: THE PARTNER PORTAL's typed pair
+ * — the session plane's shape-uniform refusal (PartnerSessionInvalidError
+ * — the 060 PortalSessionInvalidError class) + the white-label brand's
+ * input floor (PartnerBrandInvalidError — the 062 tenant_branding shape
+ * precedent: the HEX color + the "a color or a logo" enabled floor).
  */
 import { DomainError } from "@erp/domain-core";
 
@@ -207,6 +213,38 @@ export class PartnerLoginError extends DomainError {
     super(
       "PARTNER_LOGIN_INVALID",
       "The partner credential is invalid or the partner is not active / بيانات دخول الشريك غير صالحة أو الشريك غير نشط",
+    );
+  }
+}
+
+/** The partner portal session refusal — SHAPE-UNIFORM by construction
+ * (the 060 PortalSessionInvalidError class, the SCIM bearer family):
+ * a missing, malformed, tampered, expired, or post-issuance-suspended
+ * partner session renders the IDENTICAL typed refusal on EVERY
+ * partner-plane route (the per-request re-read is the revocation
+ * floor — a suspended/retired partner's live session dies at its next
+ * request, never at the 12h lapse; no oracle; 401). */
+export class PartnerSessionInvalidError extends DomainError {
+  constructor() {
+    super(
+      "PARTNER_SESSION_INVALID",
+      "The partner portal session token is missing, invalid, or expired / جلسة بوابة الشريك مفقودة أو غير صالحة أو منتهية",
+    );
+  }
+}
+
+/** The partner brand input floor (D-10 — the 062 tenant_branding shape
+ * precedent mirrored at the service): the primaryColor must be a
+ * 6-digit HEX (#RRGGBB) when present, the logoUrl a non-empty
+ * reference (≤ 300 chars), the tagline ≤ 200 chars, and the enabled
+ * floor "a color or a logo" holds — one of primaryColor/logoUrl must
+ * be present when a brand is set (422). */
+export class PartnerBrandInvalidError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "PARTNER_BRAND_INVALID",
+      `The partner brand is invalid: ${detail} (the shape is {primaryColor (HEX #RRGGBB), logoUrl, tagline} and a brand requires a color or a logo) / علامة الشريك غير صالحة: الشكل لون بترميز سداسي أو شعار على الأقل`,
+      { detail },
     );
   }
 }

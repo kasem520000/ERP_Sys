@@ -16800,7 +16800,11 @@ export const rewardCredits = pgTable(
 /** PHASE-065 (0236 §3; D-09 — the platform-scoped partner register):
  * the code shape floor + the margin band (0..100) + the status ladder
  * + the hashed portal credential (the "{salt}.{secret}" shape's
- * hashed side — length >= 64 when present, never plaintext). */
+ * hashed side — length >= 64 when present, never plaintext).
+ * PHASE-065 (W-271 — 0242 §1; D-10): the white-label brand jsonb
+ * {primaryColor (HEX), logoUrl, tagline} — the 062 tenant_branding
+ * shape precedent (the CHECK floors live in the migration; a column
+ * extension, never a new register). */
 export const partnerAccounts = pgTable(
   "partner_accounts",
   {
@@ -16812,6 +16816,7 @@ export const partnerAccounts = pgTable(
     marginPercent: numeric("margin_percent", { precision: 5, scale: 2 }).notNull(),
     status: varchar("status", { length: 20 }).notNull().default("ACTIVE"),
     loginSecretHash: varchar("login_secret_hash", { length: 200 }),
+    brand: jsonb("brand"),
   },
   (table) => [
     uniqueIndex("uq_partner_accounts_code").on(table.code),

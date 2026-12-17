@@ -19,10 +19,10 @@ import {
  * FOUNDATION's structural + isolation + seeds + budgets spec (the
  * W-248 ai-foundation precedent's shape; the master plan's §0b honest
  * inventory): the ELEVEN registers + the 0239 data-only grants block,
- * proven at the migrated head (schema_version 241 — the W-270 pin).
+ * proven at the migrated head (schema_version 242 — the W-271 pin).
  *
- * - L0 the chain: schema_version 241 (the W-269/W-270 pins) · the
- *   journal's SIX growth entries (236…241) · the manifest tail parity
+ * - L0 the chain: schema_version 242 (the W-269/W-270/W-271 pins) · the
+ *   journal's SEVEN growth entries (236…242) · the manifest tail parity
  *   (the manifest↔journal↔files law);
  * - L1 the structural floor: the FOUR tenant-scoped registers carry
  *   tenant_id + RLS ENABLED + FORCE + the tenant_isolation policy + the
@@ -192,38 +192,49 @@ describe("PHASE-065 W-268 L0 — the chain + the manifest parity", () => {
   // revenue fold + the CONSENT-GATED portal projection; ZERO table
   // delta — functions only, the 0198/0240 precedent class). The growth
   // block is now SIX slots (236…241); the tail-1 is the W-270 slot.
-  it("schema_version 241; erp.schema_version() equals the manifest length; the manifest tail is the growth slots", async () => {
+  //
+  // PHASE-065 (W-271 — T-04, dated 2026-12-17): the chain pins moved
+  // 241 → 242 — the partner portal surface's own in-flight slot
+  // (0242_partner_branding: the partner_accounts."brand" column + the
+  // pre-auth public branding resolution projection erp.public_branding_
+  // by_name — D-10's white-label bind; ZERO TABLE DELTA — a column on
+  // the 0236 register + a function, the 0198/0240/0241 precedent
+  // class). The growth block is now SEVEN slots (236…242); the tail-1
+  // is the W-271 slot.
+  it("schema_version 242; erp.schema_version() equals the manifest length; the manifest tail is the growth slots", async () => {
     const su = await superuserClient();
     const state = await su.query<{ v: string }>(
       "SELECT erp.schema_version()::text AS v",
     );
-    expect(Number(state.rows[0]?.v)).toBe(241);
-    // The manifest carries exactly 241 tags — the applied chain is the
+    expect(Number(state.rows[0]?.v)).toBe(242);
+    // The manifest carries exactly 242 tags — the applied chain is the
     // manifest, byte for byte (the manifest↔files parity the migrations
     // spec proves exhaustively; the tail pin here is the growth bind).
-    expect(MIGRATIONS.length).toBe(241);
-    expect(MIGRATIONS[MIGRATIONS.length - 6]).toBe("0236_growth_channel");
-    expect(MIGRATIONS[MIGRATIONS.length - 5]).toBe("0237_growth_telemetry");
-    expect(MIGRATIONS[MIGRATIONS.length - 4]).toBe("0238_growth_feedback");
-    expect(MIGRATIONS[MIGRATIONS.length - 3]).toBe("0239_growth_grants");
-    expect(MIGRATIONS[MIGRATIONS.length - 2]).toBe("0240_referral_signup_resolution");
-    expect(MIGRATIONS[MIGRATIONS.length - 1]).toBe("0241_partner_aggregate_resolution");
+    expect(MIGRATIONS.length).toBe(242);
+    expect(MIGRATIONS[MIGRATIONS.length - 7]).toBe("0236_growth_channel");
+    expect(MIGRATIONS[MIGRATIONS.length - 6]).toBe("0237_growth_telemetry");
+    expect(MIGRATIONS[MIGRATIONS.length - 5]).toBe("0238_growth_feedback");
+    expect(MIGRATIONS[MIGRATIONS.length - 4]).toBe("0239_growth_grants");
+    expect(MIGRATIONS[MIGRATIONS.length - 3]).toBe("0240_referral_signup_resolution");
+    expect(MIGRATIONS[MIGRATIONS.length - 2]).toBe("0241_partner_aggregate_resolution");
+    expect(MIGRATIONS[MIGRATIONS.length - 1]).toBe("0242_partner_branding");
     await su.end();
   });
 
-  it("the journal carries the SIX growth entries (idx 236…241, breakpoints true, version 7)", () => {
+  it("the journal carries the SEVEN growth entries (idx 236…242, breakpoints true, version 7)", () => {
     const journal = JSON.parse(
       readFileSync(join(process.cwd(), "migrations", "meta", "_journal.json"), "utf8"),
     ) as { entries: { idx: number; tag: string; breakpoints: boolean; version: string }[] };
     const byIdx = new Map(journal.entries.map((entry) => [entry.idx, entry]));
-    expect(journal.entries).toHaveLength(241);
+    expect(journal.entries).toHaveLength(242);
     expect(byIdx.get(236)?.tag).toBe("0236_growth_channel");
     expect(byIdx.get(237)?.tag).toBe("0237_growth_telemetry");
     expect(byIdx.get(238)?.tag).toBe("0238_growth_feedback");
     expect(byIdx.get(239)?.tag).toBe("0239_growth_grants");
     expect(byIdx.get(240)?.tag).toBe("0240_referral_signup_resolution");
     expect(byIdx.get(241)?.tag).toBe("0241_partner_aggregate_resolution");
-    for (const idx of [236, 237, 238, 239, 240, 241]) {
+    expect(byIdx.get(242)?.tag).toBe("0242_partner_branding");
+    for (const idx of [236, 237, 238, 239, 240, 241, 242]) {
       expect(byIdx.get(idx)?.breakpoints).toBe(true);
       expect(byIdx.get(idx)?.version).toBe("7");
     }

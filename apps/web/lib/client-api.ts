@@ -13,6 +13,7 @@
  */
 import {
   CSRF_COOKIE,
+  PARTNER_CSRF_COOKIE,
   PORTAL_CSRF_COOKIE,
   SAFE_METHODS,
   errorBodyOf,
@@ -201,4 +202,114 @@ export async function portalFetch<T>(
     retryAfterSeconds:
       retrySecondsFrom(error.details) ?? retrySecondsFromHeader(response.headers.get("retry-after")) ?? undefined,
   };
+}
+
+/**
+ * PHASE-065 (W-271 — T-04, D-09): the PARTNER portal's fetch wrapper —
+ * the portalFetch law mirrored onto the partner's DEDICATED BFF pair:
+ * - the path rides `/api/bff/partner/*` (the partner proxy forwards
+ *   the httpOnly `erp_partner_session` cookie as the Bearer session —
+ *   the browser NEVER reads the token);
+ * - unsafe methods echo the readable `erp_partner_csrf` cookie in
+ *   `X-CSRF-Token` (double-submit on the PARTNER pair — never the
+ *   staff `erp_csrf`, never the customer `erp_portal_csrf`) + a fresh
+ *   `Idempotency-Key`;
+ * - the 204/no-body/empty-envelope laws match `portalFetch` verbatim.
+ */
+export async function partnerFetch<T>(
+  path: string,
+  init: { method?: string; body?: unknown } = {},
+): Promise<ApiResult<T>> {
+  const method = init.method ?? "GET";
+  const headers = new Headers();
+  if (!SAFE_METHODS.has(method)) {
+    const csrf = readCookie(PARTNER_CSRF_COOKIE);
+    if (csrf !== undefined && csrf !== "") {
+      headers.set("x-csrf-token", csrf);
+    }
+    headers.set("idempotency-key", randomId());
+  }
+  let body: string | undefined;
+  if (init.body !== undefined) {
+    headers.set("content-type", "application/json");
+    body = JSON.stringify(init.body);
+  }
+
+  let response: Response;
+  try {
+    response = await fetch(`/api/bff/partner/${path}`, { method, headers, body, credentials: "same-origin" });
+  } catch {
+    return {
+      ok: false,
+      status: 0,
+      error: { code: "NETWORK_ERROR", message: "network request failed" },
+    };
+  }
+  if (response.status === 204) {
+    return { ok: true, data: undefined as T, meta: undefined };
+  }
+  const json = parseJsonOrUndefined(await response.text());
+  if (isSuccessEnvelope(json)) {
+    return { ok: true, data: json.data as T, meta: paginatedMetaOf(json) };
+  }
+  const error = errorBodyOf(json);
+  return {
+    ok: false,
+    status: response.status,
+    error,
+    retryAfterSeconds:
+      retrySecondsFrom(error.details) ?? retrySecondsFromHeader(response.headers.get("retry-after")) ?? undefined,
+  };
+}
+
+/**
+ * PHASE-065 (W-271 — T-04, D-09): the partner portal's login act — the
+ * customer portal's portalLogin law, mirrored onto the partner's OWN
+ * BFF session route: the credential posts, the httpOnly cookie lands,
+ * and the STRIPPED payload (the partner identity tuple — the raw
+ * session token NEVER reaches the browser JSON) returns. Exported so
+ * the component suite can drive the login flow through the same seam.
+ */
+export async function partnerLogin(
+  credential: string,
+): Promise<ApiResult<{ partner: unknown }>> {
+  const headers = new Headers({ "content-type": "application/json" });
+  headers.set("idempotency-key", randomId());
+  let response: Response;
+  try {
+    response = await fetch("/api/bff/partner/session", {
+      method: "POST",
+      headers,
+      body: JSON.stringify({ credential }),
+      credentials: "same-origin",
+    });
+  } catch {
+    return {
+      ok: false,
+      status: 0,
+      error: { code: "NETWORK_ERROR", message: "network request failed" },
+    };
+  }
+  if (response.status === 204) {
+    return { ok: true, data: { partner: {} }, meta: undefined };
+  }
+  const json = parseJsonOrUndefined(await response.text());
+  if (isSuccessEnvelope(json)) {
+    return { ok: true, data: json.data as { partner: unknown }, meta: paginatedMetaOf(json) };
+  }
+  const error = errorBodyOf(json);
+  return {
+    ok: false,
+    status: response.status,
+    error,
+    retryAfterSeconds:
+      retrySecondsFrom(error.details) ?? retrySecondsFromHeader(response.headers.get("retry-after")) ?? undefined,
+  };
+}
+
+/** The partner portal's logout (the cookie clear — the session is stateless). */
+export async function partnerLogout(): Promise<void> {
+  await fetch("/api/bff/partner/session", { method: "DELETE", credentials: "same-origin" }).catch(
+    () => undefined,
+  );
 }

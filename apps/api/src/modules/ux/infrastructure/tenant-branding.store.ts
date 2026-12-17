@@ -28,6 +28,10 @@ export interface TenantBrandingRow {
   readonly updatedAt: string;
 }
 
+/** The 062 public summary's field shape (superseded as the direct
+ * return type by the W-271 three-way composition — kept as the wire
+ * shape the login screen consumes; the application layer's
+ * PublicBrandedSummary extends it with the additive source marker). */
 export interface PublicBrandingView {
   [column: string]: unknown;
   readonly logoStorageKey: string | null;
@@ -105,32 +109,80 @@ export async function upsertForTenant(input: UpdateTenantBrandingInput): Promise
   return { ...row, loginConfig: isRecord(row.loginConfig) ? row.loginConfig : {} };
 }
 
-/** The PUBLIC summary (the login screen's pre-auth read — by tenant NAME
- * — the tenants table carries no slug axis; the branded login link
- * carries the tenant's own name: /login?tenant=Acme; public-safe fields
- * ONLY: the logo reference, the two accent colors, the tagline — never
- * secrets, never the full login config). */
-export async function readPublicSummaryByName(
+/** The PUBLIC materials read (the login screen's pre-auth read — by
+ * tenant NAME; the 0242 SECURITY DEFINER projection
+ * erp.public_branding_by_name resolves the tenant + its OWN enabled
+ * branding + the attributed ACTIVE partner's brand + the plan-allow
+ * flag in ONE call).
+ *
+ * PHASE-065 (W-271 — T-04, D-10/D-17) — THE HONEST REBIND (disclosed):
+ * the 062 shipped read was a plain two-table join under the app role —
+ * pre-auth (no tenant GUC, no platform GUC) FORCE RLS filters BOTH
+ * tables to zero rows, so the branded login link has been resolving
+ * null for every anonymous visitor since W-211 (the 062 shape was
+ * inert, never wrong). The definer projection is both the fix and the
+ * white-label fallback's own read path (the D-17 public-surfaces law:
+ * the data-driven public surfaces ride definer projections — the 0199
+ * public_kb class). The THREE-WAY composition (own wins / the partner
+ * fallback / nothing) lives at the application service's pure floor
+ * (resolvePublicSummary) — never here. */
+export async function readPublicBrandingMaterialsByName(
   db: import("drizzle-orm/node-postgres").NodePgDatabase<typeof import("../../../db/schema")>,
   tenantName: string,
-): Promise<PublicBrandingView | null> {
-  const rows = await db.execute<PublicBrandingView & { tagline: string | null }>(sql`
-    SELECT b.logo_storage_key AS "logoStorageKey", b.accent_primary AS "accentPrimary",
-           b.accent_secondary AS "accentSecondary", b.enabled,
-           b.login_config ->> 'tagline' AS tagline
-      FROM tenant_branding b
-      JOIN tenants t ON t.id = b.tenant_id
-     WHERE lower(t.name) = lower(${tenantName}) AND b.enabled = true
-     LIMIT 1`);
+): Promise<import("../application/tenant-branding-service").PublicBrandingMaterials | null> {
+  const rows = await db.execute<{
+    ownLogo: string | null;
+    ownPrimary: string | null;
+    ownSecondary: string | null;
+    ownTagline: string | null;
+    partnerBrand: unknown;
+    planAllows: boolean | null;
+  }>(sql`
+    SELECT own_logo AS "ownLogo", own_primary AS "ownPrimary",
+           own_secondary AS "ownSecondary", own_tagline AS "ownTagline",
+           partner_brand AS "partnerBrand", plan_allows AS "planAllows"
+      FROM erp.public_branding_by_name(${tenantName})`);
   const row = rows.rows[0];
   if (row === undefined) {
     return null;
   }
+  // The own presence floor: the projection returns the branding row's
+  // columns ONLY when enabled (the 062 read's own law) — by the
+  // ck_tenant_branding_enabled_shape CHECK, an enabled row carries a
+  // logo or a primary color, so all-NULL ⇔ no own branding.
+  const own =
+    row.ownLogo === null && row.ownPrimary === null && row.ownSecondary === null
+      ? null
+      : {
+          logoStorageKey: row.ownLogo,
+          accentPrimary: row.ownPrimary,
+          accentSecondary: row.ownSecondary,
+          tagline: row.ownTagline,
+        };
+  const raw = row.partnerBrand;
+  const partnerBrand =
+    typeof raw === "object" && raw !== null && !Array.isArray(raw)
+      ? (() => {
+          const record = raw as Record<string, unknown>;
+          const pick = (key: string): string | null =>
+            typeof record[key] === "string" ? (record[key] as string) : null;
+          const candidate = {
+            primaryColor: pick("primaryColor"),
+            logoUrl: pick("logoUrl"),
+            tagline: pick("tagline"),
+          };
+          // The projection's brand candidate is a stored brand row —
+          // the 0242 CHECKs guarantee "a color or a logo"; the
+          // all-null shape still guards here (never a fabricated
+          // candidate).
+          return candidate.primaryColor === null && candidate.logoUrl === null
+            ? null
+            : candidate;
+        })()
+      : null;
   return {
-    logoStorageKey: row.logoStorageKey,
-    accentPrimary: row.accentPrimary,
-    accentSecondary: row.accentSecondary,
-    tagline: row.tagline,
-    enabled: row.enabled,
+    own,
+    partnerBrand,
+    planAllows: row.planAllows === true,
   };
 }

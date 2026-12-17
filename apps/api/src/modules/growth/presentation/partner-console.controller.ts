@@ -74,6 +74,19 @@ const updatePartnerSchema = z.object({
   status: z.enum(["ACTIVE", "SUSPENDED", "RETIRED"]).optional(),
   contactName: z.string().max(120).nullable().optional(),
   contactEmail: z.string().email().max(254).optional(),
+  /** PHASE-065 (W-271 — D-10): the white-label brand patch — the loose
+   * wire shape here; the SERVICE's own zod + typed floors own the real
+   * validation (the HEX color, the enabled floor "a color or a
+   * logo" — the PartnerBrandInvalidError 422, never a raw zod error). */
+  brand: z
+    .object({
+      primaryColor: z.string().max(7).nullable().optional(),
+      logoUrl: z.string().max(300).nullable().optional(),
+      tagline: z.string().max(200).nullable().optional(),
+    })
+    .strict()
+    .nullable()
+    .optional(),
 });
 
 const attributeSchema = z.object({
@@ -130,7 +143,9 @@ export class PartnerConsoleController {
     return envelope(created);
   }
 
-  /** THE UPDATE ACT — margin/status (the ladder) /contact. */
+  /** THE UPDATE ACT — margin/status (the ladder) /contact/brand (the
+   * white-label patch — D-10, W-271's extension on the CONSOLE plane
+   * only; the partner portal is read-only by law). */
   @Patch("partners/:id")
   @RequirePermissions("growth.partners.manage")
   async update(
@@ -145,6 +160,7 @@ export class PartnerConsoleController {
         status: input.status,
         contactName: input.contactName,
         contactEmail: input.contactEmail,
+        brand: input.brand,
       }),
     );
   }

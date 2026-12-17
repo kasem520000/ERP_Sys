@@ -11215,6 +11215,46 @@ export interface Dictionary {
   customerPortalDisputeTicketNo: string;
   customerPortalDisputeThreadNote: string;
   customerPortalDisputeThreadOpen: string;
+
+  // PHASE-065 (W-271 — T-04, D-09/D-10): the partner portal (the
+  // reseller's own read-only plane — the login, the consent-gated
+  // tenants board, the commission statements, the white-label brand
+  // header).
+  partnerPortalTitle: string;
+  partnerPortalIntro: string;
+  partnerPortalCredentialLabel: string;
+  partnerPortalLoginAction: string;
+  partnerPortalLoginBusy: string;
+  partnerPortalLoginRefused: string;
+  partnerPortalLogout: string;
+  partnerPortalSessionExpired: string;
+  partnerPortalBrandBadge: string;
+  partnerPortalCodeLabel: string;
+  partnerPortalContactLabel: string;
+  partnerPortalMarginLabel: string;
+  partnerPortalTenantsTitle: string;
+  partnerPortalTenantsIntro: string;
+  partnerPortalTenantsEmpty: string;
+  partnerPortalColTenant: string;
+  partnerPortalColPlan: string;
+  partnerPortalColStage: string;
+  partnerPortalColHealth: string;
+  partnerPortalUnconsentedNotice: string;
+  partnerPortalHealthHealthy: string;
+  partnerPortalHealthWatch: string;
+  partnerPortalHealthAtRisk: string;
+  partnerPortalHealthUnknown: string;
+  partnerPortalStatementsTitle: string;
+  partnerPortalStatementsIntro: string;
+  partnerPortalStatementsEmpty: string;
+  partnerPortalStatementPeriod: string;
+  partnerPortalStatementRevenue: string;
+  partnerPortalStatementCommission: string;
+  partnerPortalStatementMargin: string;
+  partnerPortalStatementStatus: string;
+  partnerPortalStatementFinal: string;
+  partnerPortalStatementDraft: string;
+  partnerPortalBoardError: string;
   kbPublicTitle: string;
   kbPublicIntro: string;
   kbPublicEmpty: string;
@@ -23251,6 +23291,43 @@ const ar: Dictionary = {
   customerPortalDisputeTicketNo: "رقم التذكرة",
   customerPortalDisputeThreadNote: "رابط المتابعة يُعرض مرة واحدة فقط — احفظه الآن أو استخدم رقم التذكرة مع فريق الدعم.",
   customerPortalDisputeThreadOpen: "فتح رابط المتابعة",
+
+  // PHASE-065 (W-271): بوابة الشريك.
+  partnerPortalTitle: "بوابة الشركاء",
+  partnerPortalIntro: "سجّل الدخول برمز الدخول الذي أصدره لك فريق المنصة لترى حالة المستأجرين المسندين إليك (من أجازوا الاطلاع فقط) وكشوف عمولاتك.",
+  partnerPortalCredentialLabel: "رمز الدخول",
+  partnerPortalLoginAction: "دخول",
+  partnerPortalLoginBusy: "جارٍ التحقق...",
+  partnerPortalLoginRefused: "رمز الدخول غير صالح أو حساب الشريك غير نشط.",
+  partnerPortalLogout: "خروج",
+  partnerPortalSessionExpired: "انتهت جلسة البوابة — سجّل الدخول من جديد.",
+  partnerPortalBrandBadge: "علامتك التجارية",
+  partnerPortalCodeLabel: "رمز الشريك",
+  partnerPortalContactLabel: "جهة الاتصال",
+  partnerPortalMarginLabel: "نسبة العمولة",
+  partnerPortalTenantsTitle: "المستأجرون المسندون",
+  partnerPortalTenantsIntro: "تظهر هنا حالة المستأجرين الذين سُجِّلت موافقتهم على اطلاعك فقط — الاسم والخطة ومرحلة الاشتراك ونطاق الصحة، دون أي بيانات أعمال.",
+  partnerPortalTenantsEmpty: "لا يوجد مستأجرون مسجَّلة موافقتهم بعد.",
+  partnerPortalColTenant: "المستأجر",
+  partnerPortalColPlan: "الخطة",
+  partnerPortalColStage: "مرحلة الاشتراك",
+  partnerPortalColHealth: "الصحة",
+  partnerPortalUnconsentedNotice: "لديك {count} من المستأجرين المسندين دون موافقة مسجَّلة — لا تظهر بياناتهم هنا.",
+  partnerPortalHealthHealthy: "سليم",
+  partnerPortalHealthWatch: "مراقبة",
+  partnerPortalHealthAtRisk: "معرّض للخطر",
+  partnerPortalHealthUnknown: "غير مقيَّم",
+  partnerPortalStatementsTitle: "كشوف العمولة",
+  partnerPortalStatementsIntro: "كشوف العمولة بيانات حسابية للإيراد المسند × نسبتك — وليست مدفوعات؛ التنفيذ يبقى عند مشغّل المنصة.",
+  partnerPortalStatementsEmpty: "لا كشوف بعد.",
+  partnerPortalStatementPeriod: "الفترة",
+  partnerPortalStatementRevenue: "الإيراد المسند",
+  partnerPortalStatementCommission: "العمولة",
+  partnerPortalStatementMargin: "الهامش",
+  partnerPortalStatementStatus: "الحالة",
+  partnerPortalStatementFinal: "نهائي",
+  partnerPortalStatementDraft: "مسودة",
+  partnerPortalBoardError: "تعذّر تحميل البيانات — أعد المحاولة.",
   kbPublicTitle: "قاعدة المعرفة",
   kbPublicIntro: "مقالات ثنائية اللغة عن تشغيل المنصة — المنشور فقط يظهر هنا.",
   kbPublicEmpty: "لا مقالات منشورة بعد",
@@ -35248,6 +35325,43 @@ const en: Dictionary = {
   customerPortalDisputeTicketNo: "Ticket no.",
   customerPortalDisputeThreadNote: "The follow-up link is shown only once — save it now, or reference your ticket number with the support team.",
   customerPortalDisputeThreadOpen: "Open the follow-up link",
+
+  // PHASE-065 (W-271): the partner portal.
+  partnerPortalTitle: "Partner portal",
+  partnerPortalIntro: "Sign in with the portal credential issued by the platform team to view the status of your attributed tenants (only those with recorded consent) and your commission statements.",
+  partnerPortalCredentialLabel: "Portal credential",
+  partnerPortalLoginAction: "Sign in",
+  partnerPortalLoginBusy: "Verifying...",
+  partnerPortalLoginRefused: "The credential is invalid or the partner is not active.",
+  partnerPortalLogout: "Sign out",
+  partnerPortalSessionExpired: "Your portal session has ended — please sign in again.",
+  partnerPortalBrandBadge: "Your brand",
+  partnerPortalCodeLabel: "Partner code",
+  partnerPortalContactLabel: "Contact",
+  partnerPortalMarginLabel: "Commission margin",
+  partnerPortalTenantsTitle: "Attributed tenants",
+  partnerPortalTenantsIntro: "Only the tenants whose consent to your visibility is recorded appear here — name, plan, lifecycle stage, and health band; never business data.",
+  partnerPortalTenantsEmpty: "No tenants with recorded consent yet.",
+  partnerPortalColTenant: "Tenant",
+  partnerPortalColPlan: "Plan",
+  partnerPortalColStage: "Lifecycle stage",
+  partnerPortalColHealth: "Health band",
+  partnerPortalUnconsentedNotice: "You have {count} attributed tenant(s) without recorded consent — their data does not appear here.",
+  partnerPortalHealthHealthy: "Healthy",
+  partnerPortalHealthWatch: "Watch",
+  partnerPortalHealthAtRisk: "At risk",
+  partnerPortalHealthUnknown: "Not scored",
+  partnerPortalStatementsTitle: "Commission statements",
+  partnerPortalStatementsIntro: "Commission statements are computed records of attributed revenue × your margin — never payouts; execution stays with the platform operator.",
+  partnerPortalStatementsEmpty: "No statements yet.",
+  partnerPortalStatementPeriod: "Period",
+  partnerPortalStatementRevenue: "Attributed revenue",
+  partnerPortalStatementCommission: "Commission",
+  partnerPortalStatementMargin: "Margin",
+  partnerPortalStatementStatus: "Status",
+  partnerPortalStatementFinal: "Final",
+  partnerPortalStatementDraft: "Draft",
+  partnerPortalBoardError: "Could not load the board — try again.",
   kbPublicTitle: "Knowledge base",
   kbPublicIntro: "Bilingual articles on operating the platform — only published articles appear here.",
   kbPublicEmpty: "No published articles yet",

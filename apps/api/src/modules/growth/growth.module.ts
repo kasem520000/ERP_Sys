@@ -8,6 +8,10 @@
  * platform console API (the reseller channel — the partner accounts,
  * the attribution/consent links, the commission statements).
  *
+ * PHASE-065 (W-271 — T-04): THE PARTNER PORTAL — the public token login
+ * + the consent-gated views (the 060 portal precedent's own scoped
+ * plane; read-only by law — the console plane owns the writes).
+ *
  * The module carries NO imports by design (the store pattern — the
  * growth store + the tenancy billing store are plain module imports,
  * never Nest dependencies), which keeps the module graph acyclic:
@@ -20,13 +24,15 @@ import { Module } from "@nestjs/common";
 
 import { TenantReferralController } from "./presentation/tenant-referral.controller";
 import { PartnerConsoleController } from "./presentation/partner-console.controller";
+import { PartnerPortalController } from "./presentation/partner-portal.controller";
 import { ReferralService } from "./application/referral-service";
 import { PartnerService } from "./application/partner-service";
+import { PartnerPortalService } from "./application/partner-portal-service";
 
 @Module({
   imports: [],
-  controllers: [TenantReferralController, PartnerConsoleController],
-  providers: [ReferralService, PartnerService],
-  exports: [ReferralService, PartnerService],
+  controllers: [TenantReferralController, PartnerConsoleController, PartnerPortalController],
+  providers: [ReferralService, PartnerService, PartnerPortalService],
+  exports: [ReferralService, PartnerService, PartnerPortalService],
 })
 export class GrowthModule {}

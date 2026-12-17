@@ -10801,6 +10801,26 @@ export const PUBLIC_ROUTES: readonly { method: string; path: string }[] = [
   // PUBLIC_ROUTES 33 → 34; ROUTE_PERMISSIONS UNCHANGED (1,781 — a
   // public row is not a permission row).
   { method: "POST", path: "/api/v1/ai/intake/email" },
+  // PHASE-065 (W-271 — T-04, dated 2026-12-17): THE PARTNER PORTAL'S
+  // ONE PUBLIC SURFACE — POST /api/v1/partner/login (the reseller's
+  // scoped login; the 060 customer-portal precedent EXACTLY — D-09:
+  // the presented "{salt}.{secret}" credential resolves through the
+  // platform-UoW probe [partner_accounts is a platform-scoped register
+  // — the 0193 law — so the platform UoW IS the pre-session read path,
+  // disclosed at the partner-portal service]; a SUSPENDED/RETIRED
+  // partner NEVER logs in — the shape-uniform typed refusal, no
+  // oracle; per-IP rate-limited through the portal LOGIN_LIMITER's
+  // own Map class). The session routes NEVER join here — they resolve
+  // their OWN Bearer plane (the SCIM class: partner token ≠ staff
+  // session, ≠ device JWT, ≠ customer-portal session — its own HMAC
+  // domain "partner-session:"; the staff route table is unreachable
+  // from the partner plane; the permissions guard's session-only path
+  // admits the controller's OWN token resolution, the portal's own
+  // standing). Idempotency-exempt per §1.5's session-creating class
+  // (the PUBLIC_ROUTES blanket — the portal login's own lane).
+  // PUBLIC_ROUTES 34 → 35; ROUTE_PERMISSIONS UNCHANGED (1,800 — the
+  // partner plane carries no permission key, the master plan's D-09).
+  { method: "POST", path: "/api/v1/partner/login" },
 ];
 
 /** Routes whose POSTs require an Idempotency-Key header (IDEMPOTENCY §1). */

@@ -409,7 +409,14 @@ describe("PHASE-062 W-209 U7 — the 0228 seeds (the EIGHT keys + the FOUR flags
     // honored from the FIRST increment; the 467 that was this spec's OWN
     // zero-drift floor at W-209 is now the 062-era baseline, kept in the
     // history above).]
-    expect(rows[0]?.n).toBe(477);
+    // [dated 2026-12-17 — PHASE-065 W-268: the 0239_growth_grants seed landed
+    // the SIX growth-plane keys 477 → 483 (platform_admin template only,
+    // matrix §3.41) — the pin extended at the W-271 verification window
+    // (the W-268 window's gate list missed this reader — the W-189 lag
+    // class, disclosed; the branding fallback's W-271 touch of the ux
+    // family re-ran this spec and caught it), re-proven in the same
+    // increment.]
+    expect(rows[0]?.n).toBe(483);
     for (const key of EIGHT_KEYS) {
       const found = await su.query<{ key: string }>(
         "SELECT key FROM permissions WHERE key = $1",

@@ -231,6 +231,18 @@ const envSchema = z.object({
   /** The portal session's rotation window PREVIOUS secret (the S-11 class). */
   PORTAL_SESSION_SECRET_PREVIOUS: z.string().optional(),
   /**
+   * PHASE-065 (W-271 — T-04, D-09): the PARTNER portal's session-plane
+   * HMAC key — the customer-portal seal's own class, mirrored onto the
+   * reseller plane with ITS OWN domain ("partner-session:{partnerId}:
+   * {unix}" — a partner token never verifies as a portal token and
+   * vice versa, the cross-plane contamination structurally impossible).
+   * Unset in dev/test → the documented LOCAL-ONLY default (the envelope
+   * law). The dual-secret rotation window keeps revocations orderly.
+   */
+  PARTNER_SESSION_SECRET: z.string().optional(),
+  /** The partner session's rotation window PREVIOUS secret (the S-11 class). */
+  PARTNER_SESSION_SECRET_PREVIOUS: z.string().optional(),
+  /**
    * PHASE-056 (W-104 — T-09, D-10): the commerce OAuth tokens' own seal key
    * (the AES-256-GCM sealed-token envelope — the webhook-secret pattern's
    * own law; the identity fallback holds when unset, the einvoicing/

@@ -17,6 +17,8 @@ import { NextResponse, type NextRequest } from "next/server";
 
 import {
   CSRF_COOKIE,
+  PARTNER_CSRF_COOKIE,
+  PARTNER_SESSION_COOKIE,
   PORTAL_CSRF_COOKIE,
   PORTAL_SESSION_COOKIE,
   SAFE_METHODS,
@@ -329,4 +331,57 @@ export function readRawString(body: Record<string, unknown>, key: string): strin
 /** Rejects path segments that could escape the /api/v1/<path> namespace. */
 export function isSafePathSegment(segment: string): boolean {
   return /^[A-Za-z0-9._~-]+$/.test(segment);
+}
+
+/**
+ * PHASE-065 (W-271 — T-04, D-09): the PARTNER portal's OWN cookie pair —
+ * the customer portal's applyPortalCookies law, mirrored onto the
+ * partner's DEDICATED cookie names (the same isolation law, the third
+ * plane: the generic BFF's defense-in-depth `hasToken` strip only ever
+ * touches the staff cookie; a partner login NEVER mints a staff
+ * session, and the customer-portal pair never intersects the partner
+ * pair). Same httpOnly/Secure/SameSite=Lax discipline + the same 12h
+ * maxAge (the API's own partner session window).
+ */
+export function applyPartnerCookies(response: NextResponse, partnerSessionToken: string): void {
+  response.cookies.set({
+    name: PARTNER_SESSION_COOKIE,
+    value: partnerSessionToken,
+    httpOnly: true,
+    sameSite: "lax",
+    secure: secureCookies,
+    path: "/",
+    maxAge: SESSION_MAX_AGE_SECONDS,
+  });
+  response.cookies.set({
+    name: PARTNER_CSRF_COOKIE,
+    value: newCsrfToken(),
+    httpOnly: false,
+    sameSite: "lax",
+    secure: secureCookies,
+    path: "/",
+    maxAge: SESSION_MAX_AGE_SECONDS,
+  });
+}
+
+/** Clears the partner pair (partner logout / dead session). */
+export function clearPartnerCookies(response: NextResponse): void {
+  response.cookies.set({
+    name: PARTNER_SESSION_COOKIE,
+    value: "",
+    httpOnly: true,
+    sameSite: "lax",
+    secure: secureCookies,
+    path: "/",
+    maxAge: 0,
+  });
+  response.cookies.set({
+    name: PARTNER_CSRF_COOKIE,
+    value: "",
+    httpOnly: false,
+    sameSite: "lax",
+    secure: secureCookies,
+    path: "/",
+    maxAge: 0,
+  });
 }

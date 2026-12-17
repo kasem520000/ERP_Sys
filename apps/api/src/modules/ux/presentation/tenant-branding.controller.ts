@@ -7,8 +7,11 @@ import { UnauthenticatedError } from "../../identity/api/identity";
 import { RequireFeature } from "../../../infra/auth/require-feature.decorator";
 import { RequirePermissions } from "../../../infra/auth/require-permissions.decorator";
 import { envelope } from "../../../infra/http/envelope";
-import { TenantBrandingService } from "../application/tenant-branding-service";
-import { readPublicSummaryByName } from "../infrastructure/tenant-branding.store";
+import {
+  resolvePublicSummary,
+  TenantBrandingService,
+} from "../application/tenant-branding-service";
+import { readPublicBrandingMaterialsByName } from "../infrastructure/tenant-branding.store";
 
 /**
  * PHASE-062 (W-211 — T-03, D-04): the white-label branding plane —
@@ -26,6 +29,16 @@ import { readPublicSummaryByName } from "../infrastructure/tenant-branding.store
  *   screen's pre-auth read; public-safe fields ONLY: the logo
  *   reference, the two accents, the tagline — never secrets; the
  *   branded login link carries the tenant's own name).
+ *
+ * PHASE-065 (W-271 — T-04, D-10): the public read rides the 0242
+ * definer projection erp.public_branding_by_name (the pre-auth
+ * resolution — the D-17 public-surfaces law) + the service's
+ * THREE-WAY composition (the tenant's OWN enabled branding always
+ * wins; the attributed ACTIVE partner's brand when the tenant has
+ * none and the plan carries platform.theming.branding — the additive
+ * `source: "partner"` marker; the default brand otherwise). NEVER a
+ * second theming engine — the SAME 062 rendering path consumes the
+ * summary whichever source it carries.
  */
 @Controller("api/v1/ux/branding")
 export class TenantBrandingController {
@@ -61,14 +74,15 @@ export class TenantBrandingController {
     return envelope(await this.branding.update(identity.activeTenantId, input));
   }
 
-  /** The login screen's pre-auth read — public-safe fields only. */
+  /** The login screen's pre-auth read — public-safe fields only; the
+   * 0242 projection + the three-way composition (D-10). */
   @Get("public")
   @HttpCode(HttpStatus.OK)
   async publicSummary(@Query("tenant") tenant: unknown) {
     if (typeof tenant !== "string" || tenant.length === 0 || tenant.length > 200) {
       return envelope(null);
     }
-    const summary = await readPublicSummaryByName(getDb(), tenant);
-    return envelope(summary);
+    const materials = await readPublicBrandingMaterialsByName(getDb(), tenant);
+    return envelope(resolvePublicSummary(materials));
   }
 }

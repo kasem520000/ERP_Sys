@@ -102,6 +102,9 @@ function partnerRow(
     contactEmail: "reseller@partner.test",
     marginPercent: "15.00",
     status: "ACTIVE",
+    // PHASE-065 (W-271 — 0242's brand column on the row shape; the W-270
+    // factory extends in the same increment).
+    brand: null,
     loginSecretHash: "a".repeat(64),
     createdAt: "2026-12-17T00:00:00.000Z",
     updatedAt: "2026-12-17T00:00:00.000Z",

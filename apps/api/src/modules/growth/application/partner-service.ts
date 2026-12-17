@@ -48,10 +48,12 @@ import { createHash, randomBytes, randomInt } from "node:crypto";
 
 import { Injectable } from "@nestjs/common";
 import { Decimal } from "@erp/domain-core";
+import { z } from "zod";
 
 import { childLogger } from "../../../infra/observability/logger";
 import * as store from "../infrastructure/growth.store";
 import {
+  PartnerBrandInvalidError,
   PartnerCodeConflictError,
   PartnerCodeInvalidError,
   PartnerConsentInvalidError,
@@ -210,6 +212,95 @@ export interface UpdatePartnerInput {
   status?: store.PartnerStatus;
   contactName?: string | null;
   contactEmail?: string;
+  /** The white-label brand patch (0242, D-10): undefined = keep; an
+   * object = validate + set. Set from the CONSOLE plane only. */
+  brand?: PartnerBrandInput | null;
+}
+
+/**
+ * PHASE-065 (W-271 — T-04, D-10): THE PARTNER BRAND's zod shape —
+ * validated AT THE SERVICE (the work order's own letter): the optional
+ * {primaryColor, logoUrl, tagline} triple with the string caps; the
+ * typed floors (the HEX regex, the enabled floor "a color or a logo",
+ * the non-empty logo reference) are normalizePartnerBrand's own — the
+ * 062 tenant_branding shape precedent (the CHECK twins live at the
+ * 0242 column).
+ */
+const PARTNER_BRAND_SHAPE = z
+  .object({
+    primaryColor: z.string().max(7).nullable().optional(),
+    logoUrl: z.string().max(300).nullable().optional(),
+    tagline: z.string().max(200).nullable().optional(),
+  })
+  .strict();
+
+export interface PartnerBrandInput {
+  primaryColor?: string | null;
+  logoUrl?: string | null;
+  tagline?: string | null;
+}
+
+/** The normalized partner brand (the canonical wire + storage shape). */
+export interface PartnerBrand {
+  primaryColor: string | null;
+  logoUrl: string | null;
+  tagline: string | null;
+}
+
+const BRAND_HEX = /^#[0-9A-Fa-f]{6}$/;
+
+/**
+ * THE BRAND FLOOR (the 062 tenant_branding service precedent mirrored):
+ * a brand is the {primaryColor, logoUrl, tagline} triple — the color a
+ * 6-digit HEX (#RRGGBB), the logo a non-empty reference (≤ 300 chars),
+ * the tagline ≤ 200 chars — and the ENABLED FLOOR holds: a brand
+ * requires a color or a logo (a tagline alone is not a brand). Returns
+ * the canonical triple + the store's jsonb literal, or throws the
+ * typed PartnerBrandInvalidError (never a zod error surfaced raw).
+ */
+export function normalizePartnerBrand(
+  input: PartnerBrandInput | null | undefined,
+): { brand: PartnerBrand; brandSql: string } {
+  const parsed = PARTNER_BRAND_SHAPE.safeParse(input ?? {});
+  if (!parsed.success) {
+    throw new PartnerBrandInvalidError(
+      "the brand object carries unknown members or non-string values",
+    );
+  }
+  const color =
+    parsed.data.primaryColor === undefined || parsed.data.primaryColor === null
+      ? null
+      : parsed.data.primaryColor.trim();
+  if (color !== null && !BRAND_HEX.test(color)) {
+    throw new PartnerBrandInvalidError(
+      "primaryColor must be a 6-digit HEX color (#RRGGBB) or null",
+    );
+  }
+  const logo =
+    parsed.data.logoUrl === undefined || parsed.data.logoUrl === null
+      ? null
+      : parsed.data.logoUrl.trim();
+  if (logo !== null && logo === "") {
+    throw new PartnerBrandInvalidError("logoUrl must be a non-empty reference or null");
+  }
+  const tagline =
+    parsed.data.tagline === undefined || parsed.data.tagline === null
+      ? null
+      : parsed.data.tagline.trim();
+  if (tagline === "") {
+    // An all-whitespace tagline is the honest null, never a stored blank.
+    return {
+      brand: { primaryColor: color, logoUrl: logo, tagline: null },
+      brandSql: JSON.stringify({ primaryColor: color, logoUrl: logo, tagline: null }),
+    };
+  }
+  if (color === null && logo === null) {
+    throw new PartnerBrandInvalidError(
+      "the enabled floor — a brand requires a color or a logo (a tagline alone is not a brand)",
+    );
+  }
+  const brand: PartnerBrand = { primaryColor: color, logoUrl: logo, tagline };
+  return { brand, brandSql: JSON.stringify(brand) };
 }
 
 export interface AttributionInput {
@@ -325,9 +416,12 @@ export class PartnerService {
   }
 
   /**
-   * THE UPDATE ACT: margin/status/contact on the existing row. The
-   * status ladder is the typed floor (RETIRED terminal); a margin patch
-   * re-validates the band. A same-status PATCH is the idempotent no-op.
+   * THE UPDATE ACT: margin/status/contact/brand on the existing row.
+   * The status ladder is the typed floor (RETIRED terminal); a margin
+   * patch re-validates the band; a brand patch validates through the
+   * 062-shape floor (the HEX color + the enabled floor "a color or a
+   * logo" — W-271's D-10 extension, the CONSOLE plane's own write).
+   * A same-status PATCH is the idempotent no-op.
    */
   async updatePartner(
     partnerId: string,
@@ -348,6 +442,10 @@ export class PartnerService {
     ) {
       throw new PartnerStatusInvalidError(before.status, input.status);
     }
+    const brand =
+      input.brand === undefined || input.brand === null
+        ? undefined
+        : normalizePartnerBrand(input.brand);
     const after = await store.updatePartner(partnerId, {
       marginPercent,
       status: input.status,
@@ -358,12 +456,13 @@ export class PartnerService {
             ? null
             : input.contactName,
       contactEmail: input.contactEmail,
+      brandSql: brand?.brandSql,
     });
     if (after === undefined) {
       throw new PartnerNotFoundError(partnerId);
     }
     log.info(
-      { partner: partnerId, from: before.status, to: after.status },
+      { partner: partnerId, from: before.status, to: after.status, brand: brand !== undefined },
       "partner account updated",
     );
     return after;

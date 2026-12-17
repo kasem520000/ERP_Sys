@@ -1,0 +1,30 @@
+=== PHASE-065 W-271 (T-04 — the partner portal surface) GATES — 2026-12-17 (every verdict parsed from the summary lines) ===
+=== the growth unit battery ===
+src/modules/growth (3 files: referral + partner + partner-portal) — Test Files 3 passed (3), Tests 57 passed (57) GREEN
+=== the DB specs ===
+src/__db__/growth/partner-portal.db.spec.ts — Test Files 1 passed (1), Tests 10 passed (10) GREEN (after the catches below)
+src/__db__/ux/ux-foundation.db.spec.ts — 21/21 GREEN (after the permissions-catalog pin 477 → 483 repair — the W-268 lag class, disclosed)
+src/__db__/growth/growth-foundation.db.spec.ts — 18/18 GREEN (the chain 242 pin)
+src/__db__/migrations.db.spec.ts — 7/7 GREEN (the manifest parity at the 242 head)
+=== the web battery ===
+components/__tests__/partner-portal-view.test.tsx — 6/6 GREEN
+components/__tests__/referral-card.test.tsx — 7/7 GREEN (the regression re-proof)
+=== typecheck + lint (heap-2560 windows) ===
+api typecheck 0 errors · api lint 0 errors · web typecheck 0 errors · web lint 0 errors
+=== the standing fast CLIs ===
+permissions-drift OK — matrix 483 keys, seed 483 keys (UNCHANGED)
+id-ledger 0 errors (G 79 · INV 45 · BR 108 — 065 claims nothing)
+docs:validate 35/35
+i18n parity 11,445 = 11,445 (11,410 → 11,445, +35 ×2)
+=== the route ledger ===
+PUBLIC_ROUTES 34 → 35 (+1: POST /api/v1/partner/login — the ONE public pre-session row, the 060 portal precedent) · ROUTE_PERMISSIONS 1,800 UNCHANGED (the partner plane rides its own Bearer resolution like the portal) · SESSION_ROUTES 73 UNCHANGED
+=== the in-flight slot ===
+0242_partner_branding.sql — the chain 241 → 242 (the brand jsonb column on partner_accounts — ZERO new tables)
+=== THE CATCHES (each repaired + re-proven in the same increment) ===
+(1) THE SKIPPED-PLACEHOLDER SEED — the beforeAll invoice INSERT skipped $3 (PG cannot infer an unreferenced parameter's type — 'could not determine data type of parameter $3'); renumbered $1..$10 consecutively, re-run 10/10;
+(2) THE INPUT-FLOOR STATUS GUESS — the malformed-shape refusal expected 400; the house zod floor is 422 (the registration controller's own convention); aligned, re-run 10/10;
+(3) THE ux-foundation DRIFT PIN — 477 → 483 (the W-268 six keys; the W-189 lag class, caught at this window's ux-family re-run), re-run 21/21;
+(4) THE RAW-DESIGN-VALUE LINT CLASS — the new spec fixtures' brand hexes trip erp-ui/no-raw-design-values; the file-level payload-fixture disables (the tenant-branding-service.spec precedent);
+(5) THE NONEXISTENT-RULE DISABLE — the @next/next/no-img-element eslint-disable comment itself errored (the rule is not registered in this repo's config); replaced with the plain justified comment;
+(6) THE WEB-TYPE MISSING FIELD — the test fixture missed consentGrantedAt on PartnerPortalTenantRow (the 0241 projection's own shape); added.
+W-271 CLOSED.

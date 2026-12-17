@@ -715,11 +715,16 @@ import {
 // + the portal credential's shape-uniform refusal (the 060 portal
 // statuses' exact class: 401 login · 409 conflict/ladder/seal ·
 // 404 A7 parity · 422 input floors).
+// PHASE-065 (W-271 — T-04): the partner portal's typed pair — the
+// session plane's shape-uniform refusal (the 060
+// PortalSessionInvalidError class, 401) + the white-label brand's input
+// floor (the 062 tenant_branding class, 422).
 import {
   InvalidReferralCodeConfigError,
   ReferralCodeExhaustedError,
   ReferralCodeNotFoundError,
   RewardCreditLedgerReadOnlyError,
+  PartnerBrandInvalidError,
   PartnerCodeConflictError,
   PartnerCodeInvalidError,
   PartnerConsentInvalidError,
@@ -727,6 +732,7 @@ import {
   PartnerLoginError,
   PartnerMarginInvalidError,
   PartnerNotFoundError as GrowthPartnerNotFoundError,
+  PartnerSessionInvalidError,
   PartnerStatusInvalidError,
   StatementFinalizedError,
   StatementNotFoundError,
@@ -2226,8 +2232,21 @@ function domainStatus(error: DomainError): number {
   // PHASE-065 (W-270 — T-03): the partner portal credential plane (401 —
   // the 060 PortalLoginInvalidError class: malformed, unknown, and
   // retired/suspended render the IDENTICAL refusal, no oracle).
-  if (error instanceof PartnerLoginError) {
+  // PHASE-065 (W-271 — T-04): the partner portal SESSION plane (401 —
+  // the 060 PortalSessionInvalidError class: missing, malformed,
+  // tampered, expired, and post-issuance-suspended render the
+  // IDENTICAL refusal on every partner-plane route, no oracle).
+  if (
+    error instanceof PartnerLoginError ||
+    error instanceof PartnerSessionInvalidError
+  ) {
     return HttpStatus.UNAUTHORIZED;
+  }
+  // PHASE-065 (W-271 — T-04, D-10): the partner brand's input floor
+  // (422 — the 062 tenant_branding class: the HEX color, the logo
+  // reference, and the enabled floor "a color or a logo").
+  if (error instanceof PartnerBrandInvalidError) {
+    return HttpStatus.UNPROCESSABLE_ENTITY;
   }
   // PHASE-020 (the sync plane; MASTER-PLAN §1.6 — codes double as the
   // push rejection registry, these are the request-level spellings): the

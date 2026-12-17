@@ -34,6 +34,99 @@ export interface BrandingView {
   readonly enabled: boolean;
 }
 
+/**
+ * PHASE-065 (W-271 — T-04, D-10): THE PUBLIC SUMMARY's own shape — the
+ * 062 PublicBrandingView + the additive `source` marker ("tenant" |
+ * "partner"): the existing consumers (the login page + the public
+ * shell) default to their current behavior; the marker exists so a
+ * consumer CAN tell the tenant's own brand from the partner fallback
+ * (the white-label reading — never a second theming engine: the SAME
+ * 062 rendering path consumes both).
+ */
+export interface PublicBrandedSummary {
+  readonly logoStorageKey: string | null;
+  readonly accentPrimary: string | null;
+  readonly accentSecondary: string | null;
+  readonly tagline: string | null;
+  readonly enabled: boolean;
+  readonly source: "tenant" | "partner";
+}
+
+/** The pre-auth resolution materials (the 0242 definer projection
+ * erp.public_branding_by_name's own return shape — the store maps the
+ * row onto this; the composition is THIS module's pure floor). */
+export interface PublicBrandingMaterials {
+  /** The tenant's OWN enabled branding row (the 062 enabled floor held
+   * inside the projection — null when none). */
+  readonly own: {
+    readonly logoStorageKey: string | null;
+    readonly accentPrimary: string | null;
+    readonly accentSecondary: string | null;
+    readonly tagline: string | null;
+  } | null;
+  /** The attributed ACTIVE partner's brand candidate (the earliest
+   * attribution — the projection's deterministic multi-partner pick). */
+  readonly partnerBrand: {
+    readonly primaryColor: string | null;
+    readonly logoUrl: string | null;
+    readonly tagline: string | null;
+  } | null;
+  /** True only when the tenant's CURRENT subscription's plan carries
+   * the platform.theming.branding feature key (the plan floor — the
+   * projection's own bind, disclosed at the function). */
+  readonly planAllows: boolean;
+}
+
+/**
+ * THE THREE-WAY COMPOSITION (D-10's own law, the pure floor —
+ * unit-proven, consumed by the public branding read):
+ *
+ * 1. THE TENANT'S OWN BRANDING ALWAYS WINS when set (the fallback is a
+ *    FALLBACK — never overriding an explicit tenant choice; the plan's
+ *    own reading of "partner-branded login/chrome where the plan
+ *    allows" never reaches an enabled tenant row);
+ * 2. THE PARTNER FALLBACK when the tenant has NO own enabled branding
+ *    AND the attributed ACTIVE partner carries a brand AND the plan
+ *    allows (the partner's color/logoUrl/tagline mapped onto the SAME
+ *    062 slots — the SAME rendering path consumes them; source
+ *    "partner");
+ * 3. NOTHING when the plan forbids or no partner brand exists (the
+ *    default brand renders — the 062 behavior verbatim).
+ */
+export function resolvePublicSummary(
+  materials: PublicBrandingMaterials | null,
+): PublicBrandedSummary | null {
+  if (materials === null) {
+    // An unknown tenant name — the honest null (no existence oracle).
+    return null;
+  }
+  if (materials.own !== null) {
+    return {
+      logoStorageKey: materials.own.logoStorageKey,
+      accentPrimary: materials.own.accentPrimary,
+      accentSecondary: materials.own.accentSecondary,
+      tagline: materials.own.tagline,
+      enabled: true,
+      source: "tenant",
+    };
+  }
+  if (materials.partnerBrand !== null && materials.planAllows) {
+    // The white-label fallback: the partner's brand mapped onto the
+    // SAME 062 slots (primaryColor → accentPrimary; logoUrl → the logo
+    // reference slot — the same rendering path consumes both; the
+    // partner carries no secondary accent).
+    return {
+      logoStorageKey: materials.partnerBrand.logoUrl,
+      accentPrimary: materials.partnerBrand.primaryColor,
+      accentSecondary: null,
+      tagline: materials.partnerBrand.tagline,
+      enabled: true,
+      source: "partner",
+    };
+  }
+  return null;
+}
+
 export interface UpdateBrandingInput {
   readonly logoStorageKey?: unknown;
   readonly accentPrimary?: unknown;

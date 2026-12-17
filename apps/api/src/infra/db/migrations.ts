@@ -1551,6 +1551,31 @@ export const MIGRATIONS: readonly string[] = [
   // ROUTE_PERMISSIONS 1,793 → 1,800 (+7 — the partner console API)
   // lands in the same increment.
   "0241_partner_aggregate_resolution",
+  // PHASE-065 (W-271 — T-04, dated 2026-12-17): 0242 the partner
+  // branding (the in-flight addition law — the 0198/0240/0241
+  // precedent verbatim: ZERO TABLE DELTA — ONE COLUMN on the 0236
+  // partner_accounts register + ONE definer projection, the chain
+  // 241 → 242; ENTITY_CATALOG stays 504 — the partner_accounts row's
+  // columns summary extended in the same increment; the drift 483
+  // unchanged — no keys): §1 partner_accounts."brand" jsonb — the
+  // reseller's own white-label brand {primaryColor, logoUrl, tagline}
+  // (D-10: the 062 tenant_branding shape precedent — the HEX floor +
+  // the enabled floor "a color or a logo", BOTH as CHECKs here; set
+  // from the console plane only, the partner portal is read-only) ·
+  // §2 erp.public_branding_by_name(text) — THE PRE-AUTH PUBLIC
+  // BRANDING RESOLUTION (D-10's seam + D-17's definer law; the 062
+  // plain-SQL read was inert pre-auth under FORCE RLS — the W-271
+  // catch, disclosed at the projection's own site: this function is
+  // both the fix and the white-label fallback's read path, returning
+  // the resolution materials — the tenant's own enabled branding +
+  // the earliest-attributed ACTIVE partner's brand + the plan-allow
+  // flag; the three-way composition is the ux service's pure floor).
+  // The definer role owns it (the 0240 ownership law), EXECUTE to
+  // erp_app only. PUBLIC_ROUTES 34 → 35 (+1 — POST /api/v1/partner/
+  // login) lands in the same increment; ROUTE_PERMISSIONS unchanged
+  // (the partner plane rides its own Bearer resolution — the 060
+  // portal class).
+  "0242_partner_branding",
 ];
 
 /**

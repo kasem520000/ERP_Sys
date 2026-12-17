@@ -306,6 +306,41 @@ export async function listRewardCredits(limit: number): Promise<RewardCreditRow[
 
 export type PartnerStatus = "ACTIVE" | "SUSPENDED" | "RETIRED";
 
+/** The partner's own white-label brand (the 0242 column — D-10: the
+ * 062 tenant_branding shape precedent {primaryColor, logoUrl,
+ * tagline}; the CHECK floors + the service's typed floor hold the
+ * shape — a brand requires a color or a logo). */
+export interface PartnerBrand {
+  primaryColor: string | null;
+  logoUrl: string | null;
+  tagline: string | null;
+}
+
+/** The raw jsonb column's runtime shape (the store's own normalization:
+ * unknown members dropped, nulls normalized — never a fabricated
+ * field). */
+function normalizePartnerBrand(raw: unknown): PartnerBrand | null {
+  if (typeof raw !== "object" || raw === null || Array.isArray(raw)) {
+    return null;
+  }
+  const record = raw as Record<string, unknown>;
+  const pick = (key: string): string | null =>
+    typeof record[key] === "string" ? (record[key] as string) : null;
+  const brand: PartnerBrand = {
+    primaryColor: pick("primaryColor"),
+    logoUrl: pick("logoUrl"),
+    tagline: pick("tagline"),
+  };
+  if (
+    brand.primaryColor === null &&
+    brand.logoUrl === null &&
+    brand.tagline === null
+  ) {
+    return null;
+  }
+  return brand;
+}
+
 export interface PartnerAccountRow {
   id: string;
   code: string;
@@ -315,14 +350,24 @@ export interface PartnerAccountRow {
   marginPercent: string;
   status: PartnerStatus;
   loginSecretHash: string | null;
+  /** The white-label brand (0242 — null when never set or an empty
+   * object); normalized, never raw. */
+  brand: PartnerBrand | null;
   createdAt: string;
   updatedAt: string;
 }
 
 const PARTNER_COLUMNS = sql`id, code, name, contact_name AS "contactName",
   contact_email AS "contactEmail", margin_percent::text AS "marginPercent",
-  status, login_secret_hash AS "loginSecretHash",
+  status, login_secret_hash AS "loginSecretHash", brand,
   created_at AS "createdAt", updated_at AS "updatedAt"`;
+
+/** Normalizes one raw partner row (the jsonb brand column's runtime
+ * shape normalized — the raw cast never surfaces to a consumer). */
+function partnerRow(raw: unknown): PartnerAccountRow {
+  const row = raw as PartnerAccountRow & { brand: unknown };
+  return { ...row, brand: normalizePartnerBrand(row.brand) };
+}
 
 /** The console's partners board (search over code/name/contact email,
  * newest first; the LIMIT is the caller's honest bound). */
@@ -345,7 +390,7 @@ export async function listPartners(
                OR contact_email ILIKE ${"%" + term + "%"}
             ORDER BY created_at DESC LIMIT ${limit}
           `);
-    return rows.rows as unknown as PartnerAccountRow[];
+    return rows.rows.map((row) => partnerRow(row));
   });
 }
 
@@ -355,7 +400,7 @@ export async function findPartnerById(partnerId: string): Promise<PartnerAccount
     const rows = await tx.execute(sql`
       SELECT ${PARTNER_COLUMNS} FROM partner_accounts WHERE id = ${partnerId}::uuid
     `);
-    return (rows.rows as unknown as PartnerAccountRow[])[0];
+    return (rows.rows as unknown[]).map(partnerRow)[0];
   });
 }
 
@@ -365,7 +410,7 @@ export async function findPartnerByCode(code: string): Promise<PartnerAccountRow
     const rows = await tx.execute(sql`
       SELECT ${PARTNER_COLUMNS} FROM partner_accounts WHERE code = ${code}
     `);
-    return (rows.rows as unknown as PartnerAccountRow[])[0];
+    return (rows.rows as unknown[]).map(partnerRow)[0];
   });
 }
 
@@ -380,7 +425,7 @@ export async function findPartnerByLoginHash(
       SELECT ${PARTNER_COLUMNS} FROM partner_accounts
       WHERE login_secret_hash = ${loginSecretHash}
     `);
-    return (rows.rows as unknown as PartnerAccountRow[])[0];
+    return (rows.rows as unknown[]).map(partnerRow)[0];
   });
 }
 
@@ -407,7 +452,7 @@ export async function insertPartner(input: InsertPartnerInput): Promise<PartnerA
       )
       RETURNING ${PARTNER_COLUMNS}
     `);
-    return (rows.rows as unknown as PartnerAccountRow[])[0]!;
+    return (rows.rows as unknown[]).map(partnerRow)[0]!;
   });
 }
 
@@ -416,10 +461,16 @@ export interface PartnerPatch {
   status?: PartnerStatus;
   contactName?: string | null;
   contactEmail?: string;
+  /** The white-label brand patch (0242): undefined = keep, a validated
+   * object = set (the W-270 COALESCE patch class — the service's typed
+   * floor owns the shape; the brand lands as a canonical jsonb string
+   * built by the SERVICE, never here). */
+  brandSql?: string | null;
 }
 
-/** The update act (margin/status/contact — the COALESCE patch shape; the
- * status ladder's legality is the SERVICE's own typed floor). */
+/** The update act (margin/status/contact/brand — the COALESCE patch
+ * shape; the status ladder's legality + the brand's shape are the
+ * SERVICE's own typed floors). */
 export async function updatePartner(
   partnerId: string,
   patch: PartnerPatch,
@@ -431,11 +482,12 @@ export async function updatePartner(
         status = COALESCE(${patch.status ?? null}, status),
         contact_name = COALESCE(${patch.contactName ?? null}, contact_name),
         contact_email = COALESCE(${patch.contactEmail ?? null}, contact_email),
+        brand = COALESCE(${patch.brandSql ?? null}::jsonb, brand),
         updated_at = now(), version = version + 1
       WHERE id = ${partnerId}::uuid
       RETURNING ${PARTNER_COLUMNS}
     `);
-    return (rows.rows as unknown as PartnerAccountRow[])[0];
+    return (rows.rows as unknown[]).map(partnerRow)[0];
   });
 }
 
@@ -692,5 +744,72 @@ export async function readPartnerRevenueFold(
       )
     `);
     return (rows.rows as unknown as PartnerRevenueFold[])[0]!;
+  });
+}
+
+// ---------------------------------------------------------------------------
+// PHASE-065 (W-271 — T-04): the partner portal plane (D-09 — the 060
+// customer-portal precedent; read-only by law — the writes live on the
+// console plane).
+// ---------------------------------------------------------------------------
+
+/** One consented attributed-tenant row on the partner's board — the
+ * 0241 projection's own shape (name/plan/lifecycle stage/health band
+ * ONLY — NO business data columns exist in the function's return shape
+ * by construction, the acceptance #3 floor asserted by the W-270 DB
+ * spec's column-set check). */
+export interface PartnerPortalTenantRow {
+  tenantName: string;
+  planKey: string | null;
+  lifecycleStage: string | null;
+  healthBand: string | null;
+  consentGrantedAt: string | null;
+}
+
+/**
+ * THE CONSENT-GATED BOARD (D-09): the partner's portal view over the
+ * attributed tenants through the 0241 SECURITY DEFINER projection
+ * erp.growth_partner_portal_tenants — the consent join INSIDE the
+ * function is the floor (a link without a recorded consent row NEVER
+ * surfaces tenant data, structurally). NO platform-scope guard on this
+ * one by design (the 0241 record): the function is the partner
+ * plane's own consumer surface — the caller resolves the partner
+ * identity through its OWN Bearer plane first (the portal service's
+ * per-request re-read), so the store call rides the plain app-role
+ * connection (pre-GUC — the same class as the 0240 referral code
+ * resolution; the definer grant to erp_app is the read path).
+ */
+export async function readPartnerPortalTenants(
+  partnerId: string,
+): Promise<PartnerPortalTenantRow[]> {
+  const handle = ambientAnyTx() ?? db();
+  const rows = await handle.execute(sql`
+    SELECT tenant_name AS "tenantName", plan_key AS "planKey",
+           lifecycle_stage AS "lifecycleStage", health_band AS "healthBand",
+           consent_granted_at AS "consentGrantedAt"
+    FROM erp.growth_partner_portal_tenants(${partnerId}::uuid)
+  `);
+  return rows.rows as unknown as PartnerPortalTenantRow[];
+}
+
+/**
+ * THE UNCONSENTED COUNT (the honest reseller UX): a SINGLE count of the
+ * partner's attribution links whose consent_granted_at IS NULL — the
+ * partner sees THAT there are N attributed tenants without recorded
+ * consent and NOTHING else about them (no name, no stage, no band —
+ * never the link rows themselves, never the tenant ids on the wire).
+ * Rides the platform UoW (the link register is platform-scoped — the
+ * partner's OWN register's own scope, the same lane as the statements
+ * read below).
+ */
+export async function countPartnerUnconsentedLinks(
+  partnerId: string,
+): Promise<number> {
+  return withPlatformScope(async (tx) => {
+    const rows = await tx.execute<{ n: number }>(sql`
+      SELECT count(*)::int AS n FROM partner_tenant_links
+      WHERE partner_id = ${partnerId}::uuid AND consent_granted_at IS NULL
+    `);
+    return rows.rows[0]?.n ?? 0;
   });
 }
