@@ -50,8 +50,22 @@ const DELETE_GRANTED = new Set(
  * excluded from the registry-completeness scan by this documented set —
  * a new member requires a dated row here + the check-rls.ts twin + the
  * attack arms, the same-increment law.
+ *
+ * PHASE-065 (W-268, dated 2026-12-17 — the class's platform-attribution
+ * extension, disclosed): the Growth Platform family's TWO
+ * tenant_id-bearing platform-scoped registers join the documented set —
+ * customer_health_scores (ONE advisory row per tenant, D-13) +
+ * partner_tenant_links (the attribution + RECORDED-CONSENT link, D-09).
+ * Their tenant_id is a PLATFORM-OWNED attribution axis, never
+ * tenant-owned data (a tenant GUC reads 0 rows on both — the
+ * growth-foundation platform arms prove it; the check-rls.ts twin
+ * carries the same dated extension).
  */
-const PLATFORM_VARIANT_TABLES = new Set(["support_tickets"]);
+const PLATFORM_VARIANT_TABLES = new Set([
+  "support_tickets",
+  "customer_health_scores",
+  "partner_tenant_links",
+]);
 
 /** Tables with NO app-role UPDATE grant at all (A4: the denial itself proves
  * the row cannot be touched — journal_lines/partner_subledger_entries are
@@ -74,6 +88,16 @@ const NO_UPDATE_GRANT = new Set([
   // finops_cost_records precedent class).
   "ai_interactions",
   "ai_cost_ledgers",
+  // PHASE-065 (W-268, migrations 0236/0237 — the 0233 append-only
+  // precedent class carried): the growth family's TWO append-only
+  // ledgers — the reward-credit ledger (D-07: grant rows positive,
+  // application rows negative; a ledger line is a fact, never edited)
+  // + the usage-event register (D-11: the high-write telemetry facts;
+  // the retention sweep is the platform's own act, never an app-role
+  // UPDATE) — INSERT + SELECT only (any UPDATE is grant-denied
+  // outright).
+  "reward_credits",
+  "usage_events",
   // PHASE-058 (W-133, migration 0185): the append-only signature evidence
   // ledger — INSERT + SELECT only, the 055 webhook-deliveries class
   // verbatim (any UPDATE is grant-denied outright).
@@ -5727,6 +5751,51 @@ async function seedFixtures(superuser: {
     [TENANT_A, TENANT_B],
   );
 
+  // PHASE-065 (W-268, dated 2026-12-17 — same increment as the registry
+  // widening, the missed-triple lesson honored FROM THE FIRST
+  // increment): the Growth Platform family's FOUR tenant-scoped
+  // tables' fixture rows (the 6500000N id block — CR-35, the D-03
+  // split): the referrer's own code register + the append-only credit
+  // ledger's grant row (positive, the referral shape complete) + the
+  // one-row-per-tenant telemetry opt-out floor (DEFAULT FALSE) + the
+  // closed-vocabulary usage event.
+  await superuser.query(
+    `INSERT INTO referral_codes (id, tenant_id, code, label, status)
+     VALUES
+       ('65000001-0000-4000-8000-000000000001', $1, 'GRWTHA', 'Referral A', 'ACTIVE'),
+       ('65000001-0000-4000-8000-000000000002', $2, 'GRWTHB', 'Referral B', 'ACTIVE')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO reward_credits (id, tenant_id, amount, currency_code, source_type,
+        source_referral_code, attributed_tenant_id, note)
+     VALUES
+       ('65000002-0000-4000-8000-000000000001', $1, 25.0000, 'SAR', 'REFERRAL_GRANT',
+        'GRWTHA', $2, 'the referral grant fixture'),
+       ('65000002-0000-4000-8000-000000000002', $2, 25.0000, 'SAR', 'REFERRAL_GRANT',
+        'GRWTHB', $1, 'the referral grant fixture')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO growth_settings (id, tenant_id, telemetry_opt_out)
+     VALUES
+       ('65000003-0000-4000-8000-000000000001', $1, false),
+       ('65000003-0000-4000-8000-000000000002', $2, false)
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO usage_events (id, tenant_id, event_key, module, feature_key)
+     VALUES
+       ('65000004-0000-4000-8000-000000000001', $1, 'feature.adopted', 'billing',
+        'growth.referrals'),
+       ('65000004-0000-4000-8000-000000000002', $2, 'module.activity', 'billing', NULL)
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+
   // -- seedFixtures end --
 
 }
@@ -5827,6 +5896,26 @@ const OWN_ROW: Record<string, [string, string]> = {
   ai_cost_ledgers: [
     "64000004-0000-4000-8000-000000000001",
     "64000004-0000-4000-8000-000000000002",
+  ],
+  // PHASE-065 (W-268, dated 2026-12-17 — same increment as the registry
+  // widening, the missed-triple lesson honored FROM THE FIRST
+  // increment): the Growth Platform family's FOUR tenant-scoped
+  // tables' own-row pair (the 6500000N id block).
+  referral_codes: [
+    "65000001-0000-4000-8000-000000000001",
+    "65000001-0000-4000-8000-000000000002",
+  ],
+  reward_credits: [
+    "65000002-0000-4000-8000-000000000001",
+    "65000002-0000-4000-8000-000000000002",
+  ],
+  growth_settings: [
+    "65000003-0000-4000-8000-000000000001",
+    "65000003-0000-4000-8000-000000000002",
+  ],
+  usage_events: [
+    "65000004-0000-4000-8000-000000000001",
+    "65000004-0000-4000-8000-000000000002",
   ],
   // PHASE-059 (W-153, dated 2026-12-09 — same increment as the registry
   // widening, the 056 W-97/057 W-117/058 W-133 lesson honored): the
@@ -7098,6 +7187,27 @@ const MISMATCHED_INSERT: Record<string, string> = {
      VALUES ('64000004-3000-4000-8000-000000000003', $1,
              '64000002-0000-4000-8000-000000000002', 'copilot', 'scripted',
              'scripted-fixtures', 10, 5, 0.0001, '2027-01-01')`,
+  // PHASE-065 (W-268, dated 2026-12-17 — same increment as the registry
+  // widening): the Growth Platform family's FOUR mismatched-tenant
+  // attack rows (the 6500000N-3000 id block; the fresh GRWTHC code and
+  // the fresh grant row keep the uniques clear so the RLS mismatch is
+  // the actual 42501 — the 063 composite-FK pattern carried).
+  referral_codes: `INSERT INTO referral_codes
+     (id, tenant_id, code, label, status)
+     VALUES ('65000001-3000-4000-8000-000000000003', $1, 'GRWTHC',
+             'attack referral code', 'ACTIVE')`,
+  reward_credits: `INSERT INTO reward_credits
+     (id, tenant_id, amount, currency_code, source_type, source_referral_code,
+      attributed_tenant_id)
+     VALUES ('65000002-3000-4000-8000-000000000003', $1, 10.0000, 'SAR',
+             'REFERRAL_GRANT', 'GRWTHC', $1)`,
+  growth_settings: `INSERT INTO growth_settings
+     (id, tenant_id, telemetry_opt_out)
+     VALUES ('65000003-3000-4000-8000-000000000003', $1, true)`,
+  usage_events: `INSERT INTO usage_events
+     (id, tenant_id, event_key, module)
+     VALUES ('65000004-3000-4000-8000-000000000003', $1, 'module.activity',
+             'billing')`,
   // PHASE-059 (W-153, dated 2026-12-09 — same increment as the registry
   // widening): the mismatched-tenant attack rows (the 5900000N-3000 id
   // block; the quotas row attacks the strict tenant unique's OWN GUC

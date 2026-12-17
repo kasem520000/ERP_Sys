@@ -16731,3 +16731,299 @@ export const aiCostLedgers = pgTable(
     index("ix_ai_cost_ledgers_tenant_period").on(table.tenantId, table.periodStart),
   ],
 );
+
+// ---------------------------------------------------------------------------
+// PHASE-065 · Growth Platform & Customer Success (migrations
+// 0236_growth_channel.sql + 0237_growth_telemetry.sql +
+// 0238_growth_feedback.sql + the 0239 data-only grants block; the
+// master plan's §0b honest inventory — CR-35: the referral program +
+// the partner program + the telemetry + the health scores + the
+// campaigns + the public voting board; the D-03 tenant/platform RLS
+// split is the law, not a style choice): the ELEVEN tables — the
+// channel five, the telemetry four, the public feedback two. The
+// append-only ledgers (reward_credits · usage_events ·
+// feature_request_votes) carry INSERT + SELECT only at the grants
+// floor; the usage_events privacy law is STRUCTURAL (the closed
+// vocabulary CHECK + dimension columns only + NO payload column —
+// D-11).
+// ---------------------------------------------------------------------------
+
+/** PHASE-065 (0236 §1; D-03/D-08): the tenant's own referral-code
+ * register — the public code shape floor (^[A-Z0-9]{6,24}$), the
+ * ACTIVE/RETIRED ladder, and the redemption cap arithmetic (NULL cap
+ * = unlimited; the count never exceeds the cap). */
+export const referralCodes = pgTable(
+  "referral_codes",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    code: varchar("code", { length: 24 }).notNull(),
+    label: varchar("label", { length: 120 }),
+    status: varchar("status", { length: 20 }).notNull().default("ACTIVE"),
+    maxRedemptions: integer("max_redemptions"),
+    redemptionCount: integer("redemption_count").notNull().default(0),
+  },
+  (table) => [
+    uniqueIndex("uq_referral_codes_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_referral_codes_code").on(table.code),
+    index("ix_referral_codes_tenant").on(table.tenantId),
+  ],
+);
+
+/** PHASE-065 (0236 §2; D-07 — the append-only credit ledger): grant
+ * rows positive + application rows negative; the balance is a SUM,
+ * never a mutated column; the source-shape CHECKs make the two row
+ * kinds structurally disjoint (a REFERRAL_GRANT carries the code +
+ * the attributed tenant; an INVOICE_APPLICATION carries the applied
+ * invoice); the price tables are NEVER touched. */
+export const rewardCredits = pgTable(
+  "reward_credits",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    amount: numeric("amount", { precision: 19, scale: 4 }).notNull(),
+    currencyCode: varchar("currency_code", { length: 3 }).notNull(),
+    sourceType: varchar("source_type", { length: 30 }).notNull(),
+    sourceReferralCode: varchar("source_referral_code", { length: 24 }),
+    attributedTenantId: uuid("attributed_tenant_id"),
+    appliedInvoiceId: uuid("applied_invoice_id"),
+    grantedBy: varchar("granted_by", { length: 100 }),
+    note: varchar("note", { length: 200 }),
+  },
+  (table) => [
+    uniqueIndex("uq_reward_credits_id_tenant").on(table.id, table.tenantId),
+    index("ix_reward_credits_tenant").on(table.tenantId),
+    index("ix_reward_credits_application").on(table.tenantId, table.appliedInvoiceId),
+  ],
+);
+
+/** PHASE-065 (0236 §3; D-09 — the platform-scoped partner register):
+ * the code shape floor + the margin band (0..100) + the status ladder
+ * + the hashed portal credential (the "{salt}.{secret}" shape's
+ * hashed side — length >= 64 when present, never plaintext). */
+export const partnerAccounts = pgTable(
+  "partner_accounts",
+  {
+    ...standardColumns,
+    code: varchar("code", { length: 20 }).notNull(),
+    name: varchar("name", { length: 120 }).notNull(),
+    contactName: varchar("contact_name", { length: 120 }),
+    contactEmail: varchar("contact_email", { length: 254 }).notNull(),
+    marginPercent: numeric("margin_percent", { precision: 5, scale: 2 }).notNull(),
+    status: varchar("status", { length: 20 }).notNull().default("ACTIVE"),
+    loginSecretHash: varchar("login_secret_hash", { length: 200 }),
+  },
+  (table) => [
+    uniqueIndex("uq_partner_accounts_code").on(table.code),
+    index("ix_partner_accounts_status").on(table.status),
+  ],
+);
+
+/** PHASE-065 (0236 §4; D-02/D-09 — the attribution + RECORDED-CONSENT
+ * link): acceptance #3's own letter "no tenant data access without
+ * recorded consent" rides this row — the review-pair law
+ * (consent_granted_at ⇔ consent_granted_by complete together) + the
+ * closed consent_scope vocabulary (STATUS_ONLY); a partner without a
+ * recorded consent row sees NOTHING. */
+export const partnerTenantLinks = pgTable(
+  "partner_tenant_links",
+  {
+    ...standardColumns,
+    partnerId: uuid("partner_id").notNull(),
+    tenantId: uuid("tenant_id").notNull(),
+    attributedAt: timestamp("attributed_at", { withTimezone: true, mode: "string" })
+      .notNull()
+      .defaultNow(),
+    consentGrantedAt: timestamp("consent_granted_at", { withTimezone: true, mode: "string" }),
+    consentGrantedBy: varchar("consent_granted_by", { length: 100 }),
+    consentScope: varchar("consent_scope", { length: 20 }),
+  },
+  (table) => [
+    uniqueIndex("uq_partner_tenant_links_pair").on(table.partnerId, table.tenantId),
+    index("ix_partner_tenant_links_tenant").on(table.tenantId),
+  ],
+);
+
+/** PHASE-065 (0236 §5; D-09/CR-29 — the monthly margin statements):
+ * statements, NEVER payouts or postings (the posting-engine monopoly
+ * held); the tie CHECK pins commission_amount to the revenue × margin
+ * product at the money-decimals scale — the D-15 reconciliation
+ * discipline at the schema floor. */
+export const partnerCommissionStatements = pgTable(
+  "partner_commission_statements",
+  {
+    ...standardColumns,
+    partnerId: uuid("partner_id").notNull(),
+    periodStart: date("period_start").notNull(),
+    periodEnd: date("period_end").notNull(),
+    attributedRevenue: numeric("attributed_revenue", { precision: 19, scale: 4 })
+      .notNull()
+      .default("0"),
+    marginPercent: numeric("margin_percent", { precision: 5, scale: 2 }).notNull(),
+    commissionAmount: numeric("commission_amount", { precision: 19, scale: 4 })
+      .notNull()
+      .default("0"),
+    currencyCode: varchar("currency_code", { length: 3 }).notNull(),
+    status: varchar("status", { length: 20 }).notNull().default("DRAFT"),
+    computedAt: timestamp("computed_at", { withTimezone: true, mode: "string" }),
+    computedBy: varchar("computed_by", { length: 100 }),
+  },
+  (table) => [
+    uniqueIndex("uq_partner_commission_period").on(
+      table.partnerId,
+      table.periodStart,
+      table.periodEnd,
+    ),
+  ],
+);
+
+/** PHASE-065 (0237 §1; D-11 — the ai_settings precedent's exact
+ * shape): ONE row per tenant carrying the telemetry opt-out floor
+ * (DEFAULT FALSE: telemetry on, the tenant's own switch — an
+ * opted-out tenant produces ZERO usage_events rows; the emit path
+ * drops before the write). */
+export const growthSettings = pgTable(
+  "growth_settings",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    telemetryOptOut: boolean("telemetry_opt_out").notNull().default(false),
+  },
+  (table) => [
+    uniqueIndex("uq_growth_settings_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_growth_settings_tenant").on(table.tenantId),
+  ],
+);
+
+/** PHASE-065 (0237 §2; D-11 — THE PRIVACY LAW, structural): the
+ * append-only high-write telemetry register with the closed event
+ * vocabulary (module.activity · report.run · entity.created ·
+ * feature.adopted — a CHECK constraint) and dimension columns ONLY
+ * (module/entity_type/feature_key/locale/plan_key — closed sets) —
+ * NO payload, jsonb, or free-text column AT ALL; INSERT + SELECT
+ * only at the grants floor. */
+export const usageEvents = pgTable(
+  "usage_events",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    eventKey: varchar("event_key", { length: 40 }).notNull(),
+    module: varchar("module", { length: 30 }),
+    entityType: varchar("entity_type", { length: 40 }),
+    featureKey: varchar("feature_key", { length: 60 }),
+    locale: varchar("locale", { length: 8 }),
+    planKey: varchar("plan_key", { length: 30 }),
+    occurredAt: timestamp("occurred_at", { withTimezone: true, mode: "string" })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [
+    uniqueIndex("uq_usage_events_id_tenant").on(table.id, table.tenantId),
+    index("ix_usage_events_tenant_key_time").on(
+      table.tenantId,
+      table.eventKey,
+      table.occurredAt.desc(),
+    ),
+    // The retention sweep's BRIN probe (the created_at range scan) —
+    // mirrored as the plain created_at index (the 0223 partial-index
+    // mirror precedent: the modifier lives in the SQL, the mirror
+    // carries the shape).
+    index("ix_usage_events_created_brin").on(table.createdAt),
+  ],
+);
+
+/** PHASE-065 (0237 §3; D-13 — the advisory health register): ONE row
+ * per tenant, the three documented axes (login cadence + module
+ * breadth + support signals, each 0..100) + the band ladder
+ * (HEALTHY/WATCH/AT_RISK) + the risk_flags closed vocabulary;
+ * ADVISORY ONLY — never an entitlement, never a billing input, never
+ * a suspension trigger. */
+export const customerHealthScores = pgTable(
+  "customer_health_scores",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    score: numeric("score", { precision: 5, scale: 2 }).notNull(),
+    band: varchar("band", { length: 10 }).notNull(),
+    loginCadenceScore: numeric("login_cadence_score", { precision: 5, scale: 2 }).notNull(),
+    breadthScore: numeric("breadth_score", { precision: 5, scale: 2 }).notNull(),
+    supportScore: numeric("support_score", { precision: 5, scale: 2 }).notNull(),
+    riskFlags: text("risk_flags").array().notNull().default([]),
+    computedAt: timestamp("computed_at", { withTimezone: true, mode: "string" })
+      .notNull()
+      .defaultNow(),
+    computedBy: varchar("computed_by", { length: 20 }).notNull().default("SWEEP"),
+  },
+  (table) => [
+    uniqueIndex("uq_customer_health_scores_tenant").on(table.tenantId),
+    index("ix_customer_health_scores_band").on(table.band),
+  ],
+);
+
+/** PHASE-065 (0237 §4; D-16 — the bilingual campaign register):
+ * ANNOUNCEMENT | TIP with the jsonb segment (plans/locales/usage
+ * floors), the DRAFT → SCHEDULED → ACTIVE → COMPLETED/RETIRED ladder
+ * with the published-shape law (ACTIVE/COMPLETED ⇔ published_at),
+ * and the channel vocabulary (the 062 inbox + the 041 outbox ONLY —
+ * never a second notification engine). */
+export const announcementCampaigns = pgTable(
+  "announcement_campaigns",
+  {
+    ...standardColumns,
+    kind: varchar("kind", { length: 15 }).notNull(),
+    title: jsonb("title").notNull(),
+    body: jsonb("body").notNull(),
+    segment: jsonb("segment").notNull(),
+    status: varchar("status", { length: 20 }).notNull().default("DRAFT"),
+    channel: varchar("channel", { length: 15 }).notNull().default("IN_APP"),
+    scheduledAt: timestamp("scheduled_at", { withTimezone: true, mode: "string" }),
+    publishedAt: timestamp("published_at", { withTimezone: true, mode: "string" }),
+    completedAt: timestamp("completed_at", { withTimezone: true, mode: "string" }),
+    deliveredCount: integer("delivered_count").notNull().default(0),
+    createdBy: varchar("created_by", { length: 100 }).notNull(),
+  },
+  (table) => [
+    index("ix_announcement_campaigns_board").on(table.status, table.scheduledAt),
+  ],
+);
+
+/** PHASE-065 (0238 §1; D-19 — the public feedback board register):
+ * the bilingual title/body pair, the OPEN → PLANNED → IN_PROGRESS →
+ * SHIPPED | DECLINED | HIDDEN ladder, and the maintained vote_count
+ * aggregate (updated in the vote transaction, reconciled by the
+ * definer projection at read). */
+export const featureRequests = pgTable(
+  "feature_requests",
+  {
+    ...standardColumns,
+    title: varchar("title", { length: 140 }).notNull(),
+    body: varchar("body", { length: 2000 }).notNull(),
+    category: varchar("category", { length: 30 }),
+    status: varchar("status", { length: 20 }).notNull().default("OPEN"),
+    submitterFingerprint: varchar("submitter_fingerprint", { length: 64 }),
+    voteCount: integer("vote_count").notNull().default(0),
+  },
+  (table) => [
+    index("ix_feature_requests_board").on(table.status, table.voteCount.desc()),
+  ],
+);
+
+/** PHASE-065 (0238 §2; D-19 — the append-only vote ledger): the
+ * fingerprint-deduped votes — ONE vote per request per fingerprint
+ * (the unique pair law); the SHA-256 of IP + UA + day hashed at the
+ * edge, no raw PII stored; INSERT + SELECT only at the grants
+ * floor. */
+export const featureRequestVotes = pgTable(
+  "feature_request_votes",
+  {
+    ...standardColumns,
+    featureRequestId: uuid("feature_request_id").notNull(),
+    voterFingerprint: varchar("voter_fingerprint", { length: 64 }).notNull(),
+  },
+  (table) => [
+    uniqueIndex("uq_feature_request_votes_pair").on(
+      table.featureRequestId,
+      table.voterFingerprint,
+    ),
+  ],
+);

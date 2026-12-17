@@ -968,6 +968,26 @@ export const TENANT_TABLES_REGISTRY: readonly RegisteredTenantTable[] = [
   { table: "ai_interactions" },
   { table: "ai_suggestions" },
   { table: "ai_cost_ledgers" },
+  // PHASE-065 (W-268 — migrations 0236/0237/0239, the same-increment
+  // law carried): the Growth Platform & Customer Success family's FOUR
+  // tenant-scoped tables (CR-35 — D-03's tenant/platform split): the
+  // referrer tenant's own referral-code register + the append-only
+  // reward-credit ledger (D-07: grant rows positive, application rows
+  // negative — the balance is a SUM, never a mutated column) + the
+  // one-row-per-tenant telemetry opt-out floor (D-11) + the
+  // append-only closed-vocabulary usage-event register (D-11: the
+  // structural privacy law — NO payload column at all). NO app-role
+  // DELETE on any of the four (the credit and usage ledgers are
+  // append-only facts — INSERT + SELECT only; the codes register and
+  // the settings row are the tenant's retained records, never
+  // app-deleted). The A5 arm asserts the grant-denial shape on all
+  // four; the A4 UPDATE-denial arm carries reward_credits +
+  // usage_events in the NO_UPDATE_GRANT set (the 0233
+  // ai_interactions/ai_cost_ledgers append-only precedent).
+  { table: "referral_codes" },
+  { table: "reward_credits" },
+  { table: "growth_settings" },
+  { table: "usage_events" },
 ];
 
 export const TENANT_TABLE_NAMES: readonly string[] = TENANT_TABLES_REGISTRY.map(

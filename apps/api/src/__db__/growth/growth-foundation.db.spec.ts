@@ -1,0 +1,686 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
+import { beforeAll, describe, expect, it } from "vitest";
+
+import { MIGRATIONS } from "../../infra/db/migrations";
+import {
+  appClient,
+  ensureTestDb,
+  seedTenants,
+  superuserClient,
+  TENANT_A,
+  TENANT_B,
+} from "../test-db";
+
+/**
+ * PHASE-065 (W-268 — T-01, the foundation wave, 2026-12-17) ·
+ * `growth-foundation.db.spec` — THE Growth Platform & Customer Success
+ * FOUNDATION's structural + isolation + seeds + budgets spec (the
+ * W-248 ai-foundation precedent's shape; the master plan's §0b honest
+ * inventory): the ELEVEN registers + the 0239 data-only grants block,
+ * proven at the migrated head (schema_version 239).
+ *
+ * - L0 the chain: schema_version 239 · the journal's four growth
+ *   entries · the manifest tail parity (the manifest↔journal↔files law);
+ * - L1 the structural floor: the FOUR tenant-scoped registers carry
+ *   tenant_id + RLS ENABLED + FORCE + the tenant_isolation policy + the
+ *   purge_path pair; the SEVEN platform-scoped registers carry the
+ *   0193 platform_scope_only law (both predicates
+ *   erp.platform_scope_active());
+ * - L2 the RLS teeth: a TENANT_B row never reads under the TENANT_A GUC
+ *   · foreign INSERTs refuse (42501) · the platform GUC matrix (no GUC
+ *   0 rows · tenant GUC only 0 rows · the platform GUC opens them);
+ * - L3 the CHECK teeth: the closed usage vocabulary · the credit
+ *   amount <> 0 floor · the grant/application shapes · the commission
+ *   tie · the consent review-pair law;
+ * - L4 the grants shape: the append-only trio (reward_credits +
+ *   usage_events + feature_request_votes) carries NO app-role UPDATE and
+ *   NO DELETE — INSERT + SELECT only; NO app-role DELETE on any of the
+ *   eleven; the platform registers carry S/I/U under the platform GUC;
+ * - L5 the D-11 privacy law, structural: the usage_events column set is
+ *   EXACTLY the closed dimension set — introspected, no payload column
+ *   at all;
+ * - L6 the 0239 seeds: the SIX keys (the drift 477 → 483) + the
+ *   platform_admin template grants ONLY + the TWO all-plans flags;
+ * - L8 the OA-06 EXPLAIN budget P6: the adoption fold rides
+ *   ix_usage_events_tenant_key_time (the corpus law — a realistic load
+ *   with selectivity + ANALYZE before the probe).
+ */
+
+const TENANT_TABLES = [
+  "referral_codes",
+  "reward_credits",
+  "growth_settings",
+  "usage_events",
+] as const;
+
+const PLATFORM_TABLES = [
+  "partner_accounts",
+  "partner_tenant_links",
+  "partner_commission_statements",
+  "customer_health_scores",
+  "announcement_campaigns",
+  "feature_requests",
+  "feature_request_votes",
+] as const;
+
+const ALL_ELEVEN = [...TENANT_TABLES, ...PLATFORM_TABLES] as const;
+
+/** The growth-foundation probe id block (the 66010000 series — disjoint
+ * from the identity-isolation 6500000N fixtures and the ai-foundation
+ * 64010000 probes). */
+const P = (slot: string, serial: string): string =>
+  `66010000-${slot}-4000-8000-${serial.padStart(12, "0")}`;
+
+const SIX_KEYS = [
+  "growth.referrals.manage",
+  "growth.partners.manage",
+  "growth.campaigns.manage",
+  "growth.analytics.view",
+  "growth.feedback.moderate",
+  "platform.trust.manage",
+] as const;
+
+beforeAll(async () => {
+  ensureTestDb();
+  const su = await superuserClient();
+  await seedTenants(su);
+  // The tenant-side probe rows (idempotent): the referrer's own code +
+  // one grant row per tenant (the referral shape complete) + the
+  // one-row-per-tenant settings floor + one usage event per tenant.
+  await su.query(
+    `INSERT INTO referral_codes (id, tenant_id, code, label, status)
+     VALUES
+       ($1, $2, 'GRW65A', 'Growth Probe A', 'ACTIVE'),
+       ($3, $4, 'GRW65B', 'Growth Probe B', 'ACTIVE')
+     ON CONFLICT (id) DO NOTHING`,
+    [P("0001", "1"), TENANT_A, P("0001", "2"), TENANT_B],
+  );
+  await su.query(
+    `INSERT INTO reward_credits (id, tenant_id, amount, currency_code, source_type,
+        source_referral_code, attributed_tenant_id, note)
+     VALUES
+       ($1, $2, 40.0000, 'SAR', 'REFERRAL_GRANT', 'GRW65A', $4, 'the probe grant'),
+       ($3, $4, 40.0000, 'SAR', 'REFERRAL_GRANT', 'GRW65B', $2, 'the probe grant')
+     ON CONFLICT (id) DO NOTHING`,
+    [P("0002", "1"), TENANT_A, P("0002", "2"), TENANT_B],
+  );
+  await su.query(
+    `INSERT INTO growth_settings (id, tenant_id, telemetry_opt_out)
+     VALUES
+       ($1, $2, false),
+       ($3, $4, false)
+     ON CONFLICT (id) DO NOTHING`,
+    [P("0003", "1"), TENANT_A, P("0003", "2"), TENANT_B],
+  );
+  await su.query(
+    `INSERT INTO usage_events (id, tenant_id, event_key, module, feature_key)
+     VALUES
+       ($1, $2, 'feature.adopted', 'billing', 'growth.referrals'),
+       ($3, $4, 'module.activity', 'billing', NULL)
+     ON CONFLICT (id) DO NOTHING`,
+    [P("0004", "1"), TENANT_A, P("0004", "2"), TENANT_B],
+  );
+  // The platform-side probe rows (idempotent): one partner account + the
+  // attribution/consent link (the recorded consent complete) + one tied
+  // commission statement + one health row for TENANT_A + one campaign +
+  // the voting board pair.
+  await su.query(
+    `INSERT INTO partner_accounts (id, code, name, contact_email, margin_percent, status)
+     VALUES ($1, 'GRW01', 'Growth Partner One', 'partner@grw.test', 12.50, 'ACTIVE')
+     ON CONFLICT (id) DO NOTHING`,
+    [P("0005", "1")],
+  );
+  await su.query(
+    `INSERT INTO partner_tenant_links (id, partner_id, tenant_id,
+        consent_granted_at, consent_granted_by, consent_scope)
+     VALUES ($1, $2, $3, now(), 'growth-foundation-probe', 'STATUS_ONLY')
+     ON CONFLICT (id) DO NOTHING`,
+    [P("0006", "1"), P("0005", "1"), TENANT_A],
+  );
+  await su.query(
+    `INSERT INTO partner_commission_statements (id, partner_id, period_start, period_end,
+        attributed_revenue, margin_percent, commission_amount, currency_code, status)
+     VALUES ($1, $2, '2027-01-01', '2027-01-31', 1000.0000, 12.50, 125.0000, 'SAR', 'DRAFT')
+     ON CONFLICT (id) DO NOTHING`,
+    [P("0007", "1"), P("0005", "1")],
+  );
+  await su.query(
+    `INSERT INTO customer_health_scores (id, tenant_id, score, band, login_cadence_score,
+        breadth_score, support_score, risk_flags)
+     VALUES ($1, $2, 82.50, 'HEALTHY', 80.00, 85.00, 82.50, '{}')
+     ON CONFLICT (id) DO NOTHING`,
+    [P("0008", "1"), TENANT_A],
+  );
+  await su.query(
+    `INSERT INTO announcement_campaigns (id, kind, title, body, segment, status, channel,
+        published_at, created_by)
+     VALUES ($1, 'ANNOUNCEMENT', '{"ar": "إعلان", "en": "Announcement"}',
+             '{"ar": "نص", "en": "Body"}', '{"plans": ["starter"]}', 'ACTIVE', 'IN_APP',
+             now(), 'growth-foundation-probe')
+     ON CONFLICT (id) DO NOTHING`,
+    [P("0009", "1")],
+  );
+  await su.query(
+    `INSERT INTO feature_requests (id, title, body, category, status, submitter_fingerprint)
+     VALUES ($1, 'The growth probe request', 'Probe body', 'GROWTH', 'OPEN', $2)
+     ON CONFLICT (id) DO NOTHING`,
+    [P("000a", "1"), "a".repeat(64)],
+  );
+  await su.query(
+    `INSERT INTO feature_request_votes (id, feature_request_id, voter_fingerprint)
+     VALUES ($1, $2, $3)
+     ON CONFLICT (id) DO NOTHING`,
+    [P("000b", "1"), P("000a", "1"), "b".repeat(64)],
+  );
+  await su.end();
+});
+
+describe("PHASE-065 W-268 L0 — the chain + the manifest parity", () => {
+  it("schema_version 239; erp.schema_version() equals the manifest length; the manifest tail is the four growth slots", async () => {
+    const su = await superuserClient();
+    const state = await su.query<{ v: string }>(
+      "SELECT erp.schema_version()::text AS v",
+    );
+    expect(Number(state.rows[0]?.v)).toBe(239);
+    // The manifest carries exactly 239 tags — the applied chain is the
+    // manifest, byte for byte (the manifest↔files parity the migrations
+    // spec proves exhaustively; the tail pin here is the growth bind).
+    expect(MIGRATIONS.length).toBe(239);
+    expect(MIGRATIONS[MIGRATIONS.length - 4]).toBe("0236_growth_channel");
+    expect(MIGRATIONS[MIGRATIONS.length - 3]).toBe("0237_growth_telemetry");
+    expect(MIGRATIONS[MIGRATIONS.length - 2]).toBe("0238_growth_feedback");
+    expect(MIGRATIONS[MIGRATIONS.length - 1]).toBe("0239_growth_grants");
+    await su.end();
+  });
+
+  it("the journal carries the FOUR growth entries (idx 236…239, breakpoints true, version 7)", () => {
+    const journal = JSON.parse(
+      readFileSync(join(process.cwd(), "migrations", "meta", "_journal.json"), "utf8"),
+    ) as { entries: { idx: number; tag: string; breakpoints: boolean; version: string }[] };
+    const byIdx = new Map(journal.entries.map((entry) => [entry.idx, entry]));
+    expect(journal.entries).toHaveLength(239);
+    expect(byIdx.get(236)?.tag).toBe("0236_growth_channel");
+    expect(byIdx.get(237)?.tag).toBe("0237_growth_telemetry");
+    expect(byIdx.get(238)?.tag).toBe("0238_growth_feedback");
+    expect(byIdx.get(239)?.tag).toBe("0239_growth_grants");
+    for (const idx of [236, 237, 238, 239]) {
+      expect(byIdx.get(idx)?.breakpoints).toBe(true);
+      expect(byIdx.get(idx)?.version).toBe("7");
+    }
+  });
+});
+
+describe("PHASE-065 W-268 L1 — the structural floor (the D-03 split)", () => {
+  it("the FOUR tenant registers: tenant_id + RLS ENABLED + FORCE + tenant_isolation + the purge_path pair", async () => {
+    const su = await superuserClient();
+    for (const table of TENANT_TABLES) {
+      const cols = await su.query<{ attname: string }>(
+        `SELECT attname FROM pg_attribute
+          WHERE attrelid = $1::regclass AND attname = 'tenant_id' AND NOT attisdropped`,
+        [`"${table}"`],
+      );
+      expect(cols.rows, `${table} carries tenant_id`).toHaveLength(1);
+      const rls = await su.query<{ relrowsecurity: boolean; relforcerowsecurity: boolean }>(
+        `SELECT relrowsecurity, relforcerowsecurity FROM pg_class WHERE relname = $1`,
+        [table],
+      );
+      expect(rls.rows[0]?.relrowsecurity, `${table} RLS enabled`).toBe(true);
+      expect(rls.rows[0]?.relforcerowsecurity, `${table} RLS forced`).toBe(true);
+      const policies = await su.query<{ policyname: string; roles: string[] }>(
+        `SELECT policyname, roles FROM pg_policies WHERE tablename = $1`,
+        [table],
+      );
+      const names = policies.rows.map((row) => row.policyname);
+      expect(names, `${table} tenant_isolation policy`).toContain("tenant_isolation");
+      expect(names, `${table} purge_path_delete policy`).toContain("purge_path_delete");
+      expect(names, `${table} purge_path_update policy`).toContain("purge_path_update");
+      const purge = policies.rows.find((row) => row.policyname === "purge_path_delete");
+      expect(purge?.roles, `${table} purge path is erp_migrate's`).toContain("erp_migrate");
+    }
+    await su.end();
+  });
+
+  it("the SEVEN platform registers: RLS ENABLED + FORCE + platform_scope_only (both predicates platform_scope_active, to erp_app)", async () => {
+    const su = await superuserClient();
+    for (const table of PLATFORM_TABLES) {
+      const rls = await su.query<{ relrowsecurity: boolean; relforcerowsecurity: boolean }>(
+        `SELECT relrowsecurity, relforcerowsecurity FROM pg_class WHERE relname = $1`,
+        [table],
+      );
+      expect(rls.rows[0]?.relrowsecurity, `${table} RLS enabled`).toBe(true);
+      expect(rls.rows[0]?.relforcerowsecurity, `${table} RLS forced`).toBe(true);
+      const policy = await su.query<{ qual: string; with_check: string; roles: string[] }>(
+        `SELECT qual, with_check, roles FROM pg_policies
+          WHERE tablename = $1 AND policyname = 'platform_scope_only'`,
+        [table],
+      );
+      expect(policy.rows, `${table} platform_scope_only policy`).toHaveLength(1);
+      expect(policy.rows[0]?.roles, `${table} policy TO erp_app`).toContain("erp_app");
+      expect(policy.rows[0]?.qual).toMatch(/platform_scope_active\(\)/);
+      expect(policy.rows[0]?.with_check).toMatch(/platform_scope_active\(\)/);
+      // The tenant_isolation policy is NEVER present on a platform
+      // register (the D-03 split — no policy widening, ever).
+      const tenantPolicy = await su.query<{ policyname: string }>(
+        `SELECT policyname FROM pg_policies
+          WHERE tablename = $1 AND policyname = 'tenant_isolation'`,
+        [table],
+      );
+      expect(tenantPolicy.rows, `${table} never carries tenant_isolation`).toHaveLength(0);
+    }
+    await su.end();
+  });
+});
+
+describe("PHASE-065 W-268 L2 — the RLS teeth", () => {
+  it("the tenant registers: own rows visible under the own GUC; the TENANT_B row never reads", async () => {
+    const app = await appClient();
+    for (const table of TENANT_TABLES) {
+      await app.query("BEGIN");
+      await app.query("SELECT set_config('erp.tenant_id', $1, true)", [TENANT_A]);
+      const own = await app.query<{ n: number }>(
+        `SELECT count(*)::int AS n FROM ${table} WHERE tenant_id = $1`,
+        [TENANT_A],
+      );
+      const foreign = await app.query<{ n: number }>(
+        `SELECT count(*)::int AS n FROM ${table} WHERE tenant_id = $1`,
+        [TENANT_B],
+      );
+      await app.query("COMMIT");
+      expect(own.rows[0]?.n, `${table} own rows visible`).toBeGreaterThan(0);
+      expect(foreign.rows[0]?.n, `${table} the foreign row never reads`).toBe(0);
+    }
+    await app.end();
+  });
+
+  it("a foreign-tenant INSERT under the TENANT_A GUC is policy-denied (A3 — 42501)", async () => {
+    const attacker = await appClient();
+    // Each denial rides its own transaction — a rejected statement poisons
+    // the surrounding tx (25P02); the per-statement BEGIN/ROLLBACK pair
+    // keeps every rejection its own clean 42501 (the ai-foundation A3
+    // shape).
+    const arms: { sql: string; params: unknown[] }[] = [
+      {
+        sql: `INSERT INTO referral_codes (id, tenant_id, code, label)
+              VALUES ($1, $2, 'GWFRA1', 'attack')`,
+        params: [P("0101", "1"), TENANT_B],
+      },
+      {
+        sql: `INSERT INTO reward_credits (id, tenant_id, amount, currency_code, source_type,
+              source_referral_code, attributed_tenant_id)
+              VALUES ($1, $2, 5.0000, 'SAR', 'REFERRAL_GRANT', 'GWFRA1', $3)`,
+        params: [P("0102", "1"), TENANT_B, TENANT_A],
+      },
+      {
+        sql: `INSERT INTO growth_settings (id, tenant_id, telemetry_opt_out)
+              VALUES ($1, $2, true)`,
+        params: [P("0103", "1"), TENANT_B],
+      },
+      {
+        sql: `INSERT INTO usage_events (id, tenant_id, event_key, module)
+              VALUES ($1, $2, 'module.activity', 'billing')`,
+        params: [P("0104", "1"), TENANT_B],
+      },
+    ];
+    for (const arm of arms) {
+      await attacker.query("BEGIN");
+      await attacker.query("SELECT set_config('erp.tenant_id', $1, true)", [TENANT_A]);
+      await expect(attacker.query(arm.sql, arm.params)).rejects.toMatchObject({
+        code: "42501",
+      });
+      await attacker.query("ROLLBACK");
+    }
+    await attacker.end();
+  });
+
+  it("the platform registers: no GUC 0 rows; a tenant GUC only 0 rows; the platform GUC opens them", async () => {
+    // No GUC: everything invisible (fail closed).
+    const fresh = await appClient();
+    for (const table of PLATFORM_TABLES) {
+      const rows = await fresh.query<{ n: number }>(
+        `SELECT count(*)::int AS n FROM ${table}`,
+      );
+      expect(rows.rows[0]?.n, `${table} without GUC reads 0`).toBe(0);
+    }
+    await fresh.end();
+    // A tenant GUC is NOT a platform GUC (the 0193 law).
+    const tenantSession = await appClient();
+    await tenantSession.query("BEGIN");
+    await tenantSession.query("SELECT set_config('erp.tenant_id', $1, true)", [TENANT_A]);
+    for (const table of PLATFORM_TABLES) {
+      const rows = await tenantSession.query<{ n: number }>(
+        `SELECT count(*)::int AS n FROM ${table}`,
+      );
+      expect(rows.rows[0]?.n, `${table} under a tenant GUC reads 0`).toBe(0);
+    }
+    await tenantSession.query("COMMIT");
+    await tenantSession.end();
+    // The platform GUC opens the console plane (the S-07 substrate).
+    const platformSession = await appClient();
+    await platformSession.query("BEGIN");
+    await platformSession.query("SELECT set_config('erp.platform_scope', 'on', true)");
+    for (const table of PLATFORM_TABLES) {
+      const rows = await platformSession.query<{ n: number }>(
+        `SELECT count(*)::int AS n FROM ${table}`,
+      );
+      expect(rows.rows[0]?.n, `${table} under the platform GUC opens`).toBeGreaterThan(0);
+    }
+    await platformSession.query("COMMIT");
+    await platformSession.end();
+  });
+});
+
+describe("PHASE-065 W-268 L3 — the CHECK teeth (the schema floors)", () => {
+  it("usage_events: the closed vocabulary refuses unknown members (D-11)", async () => {
+    const su = await superuserClient();
+    await expect(
+      su.query(
+        `INSERT INTO usage_events (id, tenant_id, event_key)
+         VALUES ($1, $2, 'page.viewed')`,
+        [P("0201", "1"), TENANT_A],
+      ),
+    ).rejects.toThrow();
+    await su.end();
+  });
+
+  it("reward_credits: amount <> 0; the grant shape; the application shape (D-07)", async () => {
+    const su = await superuserClient();
+    // The amount floor: a zero line is neither a grant nor an application.
+    await expect(
+      su.query(
+        `INSERT INTO reward_credits (id, tenant_id, amount, currency_code, source_type,
+            source_referral_code, attributed_tenant_id)
+         VALUES ($1, $2, 0.0000, 'SAR', 'REFERRAL_GRANT', 'GRW65A', $3)`,
+        [P("0202", "1"), TENANT_A, TENANT_B],
+      ),
+    ).rejects.toThrow();
+    // The grant shape: REFERRAL_GRANT without the attributed tenant refuses.
+    await expect(
+      su.query(
+        `INSERT INTO reward_credits (id, tenant_id, amount, currency_code, source_type,
+            source_referral_code)
+         VALUES ($1, $2, 25.0000, 'SAR', 'REFERRAL_GRANT', 'GRW65A')`,
+        [P("0203", "1"), TENANT_A],
+      ),
+    ).rejects.toThrow();
+    // The application shape: INVOICE_APPLICATION without the applied
+    // invoice refuses.
+    await expect(
+      su.query(
+        `INSERT INTO reward_credits (id, tenant_id, amount, currency_code, source_type)
+         VALUES ($1, $2, -10.0000, 'SAR', 'INVOICE_APPLICATION')`,
+        [P("0204", "1"), TENANT_A],
+      ),
+    ).rejects.toThrow();
+    await su.end();
+  });
+
+  it("the commission tie + the consent review-pair law (D-09/D-15)", async () => {
+    const su = await superuserClient();
+    // The tie: commission != revenue × margin / 100 refuses.
+    await expect(
+      su.query(
+        `INSERT INTO partner_commission_statements (id, partner_id, period_start, period_end,
+            attributed_revenue, margin_percent, commission_amount, currency_code)
+         VALUES ($1, $2, '2027-02-01', '2027-02-28', 1000.0000, 12.50, 130.0000, 'SAR')`,
+        [P("0205", "1"), P("0005", "1")],
+      ),
+    ).rejects.toThrow();
+    // The consent review-pair: consent_granted_at without the by-stamp refuses.
+    await expect(
+      su.query(
+        `INSERT INTO partner_tenant_links (id, partner_id, tenant_id, consent_granted_at,
+            consent_scope)
+         VALUES ($1, $2, $3, now(), 'STATUS_ONLY')`,
+        [P("0206", "1"), P("0005", "1"), TENANT_B],
+      ),
+    ).rejects.toThrow();
+    await su.end();
+  });
+});
+
+describe("PHASE-065 W-268 L4 — the grants shape (the append-only floors)", () => {
+  it("the append-only trio carries INSERT + SELECT only; NO app-role DELETE on ANY of the eleven", async () => {
+    const su = await superuserClient();
+    for (const table of ALL_ELEVEN) {
+      const { rows } = await su.query<{ privilege_type: string }>(
+        `SELECT privilege_type FROM information_schema.role_table_grants
+          WHERE grantee = 'erp_app' AND table_name = $1 AND privilege_type IN ('DELETE', 'INSERT', 'SELECT', 'UPDATE')`,
+        [table],
+      );
+      const privs = rows.map((r) => r.privilege_type).sort();
+      if (
+        table === "reward_credits"
+        || table === "usage_events"
+        || table === "feature_request_votes"
+      ) {
+        expect(
+          privs,
+          `${table} carries INSERT + SELECT ONLY (the append-only floor — a ledger line / an event / a vote is a fact)`,
+        ).toEqual(["INSERT", "SELECT"]);
+      } else {
+        expect(
+          privs,
+          `${table} carries S/I/U with NO DELETE (the retained-records discipline — the RETIRED/HIDDEN/DECLINED terminals are UPDATEs)`,
+        ).toEqual(["INSERT", "SELECT", "UPDATE"]);
+      }
+    }
+    await su.end();
+  });
+
+  it("the append-only denials proven live: UPDATEs as erp_app are grant-denied (42501)", async () => {
+    const app = await appClient();
+    // Each denial rides its own transaction — a rejected statement poisons
+    // the surrounding tx (25P02); the per-statement BEGIN/ROLLBACK pair
+    // keeps every rejection its own clean 42501 (the ai-foundation A3
+    // shape).
+    await app.query("BEGIN");
+    await app.query("SELECT set_config('erp.tenant_id', $1, true)", [TENANT_A]);
+    await expect(
+      app.query(`UPDATE reward_credits SET note = note WHERE tenant_id = $1`, [TENANT_A]),
+    ).rejects.toMatchObject({ code: "42501" });
+    await app.query("ROLLBACK");
+    await app.query("BEGIN");
+    await app.query("SELECT set_config('erp.tenant_id', $1, true)", [TENANT_A]);
+    await expect(
+      app.query(`UPDATE usage_events SET module = module WHERE tenant_id = $1`, [TENANT_A]),
+    ).rejects.toMatchObject({ code: "42501" });
+    await app.query("ROLLBACK");
+    await app.end();
+    // feature_request_votes: the platform plane (the platform GUC).
+    const platformSession = await appClient();
+    await platformSession.query("BEGIN");
+    await platformSession.query("SELECT set_config('erp.platform_scope', 'on', true)");
+    await expect(
+      platformSession.query(
+        `UPDATE feature_request_votes SET voter_fingerprint = voter_fingerprint`,
+      ),
+    ).rejects.toMatchObject({ code: "42501" });
+    await platformSession.query("ROLLBACK");
+    await platformSession.end();
+  });
+
+  it("erp_readonly + erp_definer carry SELECT on the eleven (the 0200 §3 shape)", async () => {
+    const su = await superuserClient();
+    for (const grantee of ["erp_readonly", "erp_definer"]) {
+      for (const table of ALL_ELEVEN) {
+        const { rows } = await su.query<{ privilege_type: string }>(
+          `SELECT privilege_type FROM information_schema.role_table_grants
+            WHERE grantee = $1 AND table_name = $2 AND privilege_type IN ('DELETE', 'INSERT', 'SELECT', 'UPDATE')`,
+          [grantee, table],
+        );
+        expect(
+          rows.map((r) => r.privilege_type).sort(),
+          `${grantee} on ${table}`,
+        ).toEqual(["SELECT"]);
+      }
+    }
+    await su.end();
+  });
+});
+
+describe("PHASE-065 W-268 L5 — the D-11 privacy law (structural, introspected)", () => {
+  it("the usage_events column set is EXACTLY the closed dimension set — no payload column at all", async () => {
+    const su = await superuserClient();
+    const { rows } = await su.query<{ column_name: string; data_type: string }>(
+      `SELECT column_name, data_type FROM information_schema.columns
+        WHERE table_schema = 'public' AND table_name = 'usage_events'
+        ORDER BY column_name`,
+    );
+    const columns = rows.map((row) => row.column_name);
+    // The exact closed set (alphabetical — the query orders by
+    // column_name): the standard columns + the event key + the five
+    // dimension columns + the occurred_at axis. NOTHING else — no
+    // jsonb, no text payload, no free-form column (the inspection IS
+    // the proof: nothing to inspect by construction).
+    expect(columns).toEqual([
+      "created_at",
+      "entity_type",
+      "event_key",
+      "feature_key",
+      "id",
+      "locale",
+      "module",
+      "occurred_at",
+      "plan_key",
+      "tenant_id",
+      "updated_at",
+      "version",
+    ]);
+    const jsonColumns = rows.filter(
+      (row) => row.data_type === "jsonb" || row.data_type === "json",
+    );
+    expect(jsonColumns, "NO jsonb/json column on usage_events").toEqual([]);
+    await su.end();
+  });
+});
+
+describe("PHASE-065 W-268 L6 — the 0239 seeds (the zero-drift floor)", () => {
+  it("the SIX keys exist; the permissions count is 483 (the drift 477 → 483)", async () => {
+    const su = await superuserClient();
+    const { rows } = await su.query<{ n: number }>(
+      "SELECT count(*)::int AS n FROM permissions",
+    );
+    expect(rows[0]?.n).toBe(483);
+    for (const key of SIX_KEYS) {
+      const found = await su.query<{ key: string }>(
+        "SELECT key FROM permissions WHERE key = $1",
+        [key],
+      );
+      expect(found.rows, `${key} seeded`).toHaveLength(1);
+    }
+    await su.end();
+  });
+
+  it("the platform_admin template holds ALL SIX; every other template NONE (the phase doc §4 law)", async () => {
+    const su = await superuserClient();
+    const grants = await su.query<{ role_key: string; n: number }>(
+      `SELECT r.key AS role_key, count(*)::int AS n
+         FROM role_permissions rp
+         JOIN roles r ON r.id = rp.role_id
+         JOIN permissions p ON p.key = rp.permission_id
+        WHERE r.tenant_id IS NULL AND p.key = ANY($1)
+        GROUP BY r.key`,
+      [[...SIX_KEYS]],
+    );
+    const byRole = new Map(grants.rows.map((row) => [row.role_key, row.n]));
+    expect(byRole.get("platform_admin")).toBe(6);
+    for (const other of [
+      "owner",
+      "accountant",
+      "sales",
+      "purchasing",
+      "warehouse",
+      "cashier",
+      "viewer",
+      "payroll_officer",
+    ]) {
+      expect(byRole.has(other), `${other} template gets NONE`).toBe(false);
+    }
+    await su.end();
+  });
+
+  it("the TWO flags on ALL THREE plans (starter + business + enterprise — the all-plans reading)", async () => {
+    const su = await superuserClient();
+    const flags = await su.query<{ key: string; feature_keys: string[] }>(
+      `SELECT key, feature_keys FROM plans WHERE key IN ('starter', 'business', 'enterprise')`,
+    );
+    const byPlan = new Map(flags.rows.map((row) => [row.key, row.feature_keys]));
+    for (const plan of ["starter", "business", "enterprise"]) {
+      expect(
+        byPlan.get(plan),
+        `${plan} carries both growth flags (the public-plane all-plans reading)`,
+      ).toEqual(expect.arrayContaining(["growth.referrals", "growth.tips"]));
+    }
+    await su.end();
+  });
+});
+
+describe("PHASE-065 W-268 L8 — the OA-06 EXPLAIN budget (the adoption fold)", () => {
+  /**
+   * The corpus law (the 063/064 world-building precedent): the planner
+   * prefers seq scans over tiny tables AND over non-selective probes —
+   * the register carries a realistic load with SELECTIVITY on the
+   * probed axis (a working tenant's adoption fold: four event keys ×
+   * a 28-day window, plus the neighbor tenant's own rows) + ANALYZE
+   * before the probe.
+   */
+  beforeAll(async () => {
+    const su = await superuserClient();
+    await su.query(
+      `INSERT INTO usage_events (id, tenant_id, event_key, module, feature_key, occurred_at)
+       SELECT ('66010010-0000-4000-8000-' || lpad(g::text, 12, '0'))::uuid,
+              $1,
+              (ARRAY['feature.adopted','module.activity','report.run','entity.created'])[1 + (g % 4)],
+              (ARRAY['billing','reporting','inventory','crm'])[1 + (g % 4)],
+              CASE WHEN g % 4 = 0 THEN 'growth.referrals' ELSE NULL END,
+              ('2027-01-01'::timestamptz + (((g % 28)) || ' days')::interval)
+         FROM generate_series(1, 400) g`,
+      [TENANT_A],
+    );
+    await su.query(
+      `INSERT INTO usage_events (id, tenant_id, event_key, module, occurred_at)
+       SELECT ('66010011-0000-4000-8000-' || lpad(g::text, 12, '0'))::uuid,
+              $1, 'module.activity', 'billing',
+              ('2027-01-01'::timestamptz + (((g % 28)) || ' days')::interval)
+         FROM generate_series(1, 40) g`,
+      [TENANT_B],
+    );
+    await su.query("ANALYZE usage_events");
+    await su.end();
+  });
+
+  interface PlanNode {
+    "Index Name"?: string;
+    Plans?: PlanNode[];
+    "Node Type"?: string;
+  }
+  interface ExplainRow {
+    "QUERY PLAN": { Plan: PlanNode }[];
+  }
+
+  async function indexesUsed(sqlText: string): Promise<string[]> {
+    const su = await superuserClient();
+    const rows = await su.query<ExplainRow>(`EXPLAIN (FORMAT JSON) ${sqlText}`);
+    await su.end();
+    const names: string[] = [];
+    const walk = (node: PlanNode | undefined): void => {
+      if (node === undefined) return;
+      if (node["Index Name"] !== undefined) names.push(node["Index Name"]);
+      for (const child of node.Plans ?? []) walk(child);
+    };
+    walk(rows.rows[0]?.["QUERY PLAN"]?.[0]?.Plan);
+    return names;
+  }
+
+  it("P6 the adoption fold rides ix_usage_events_tenant_key_time", async () => {
+    const names = await indexesUsed(
+      `SELECT * FROM usage_events
+        WHERE tenant_id = '${TENANT_A}' AND event_key = 'feature.adopted'
+          AND occurred_at >= '2027-01-01'
+        ORDER BY occurred_at DESC LIMIT 50`,
+    );
+    expect(names).toContain("ix_usage_events_tenant_key_time");
+  });
+});

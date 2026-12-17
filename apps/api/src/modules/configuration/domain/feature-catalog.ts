@@ -198,6 +198,24 @@ export const FEATURE_DEPS: Readonly<Record<string, readonly string[]>> = Object.
   "ai.copilot": [],
   "ai.ocr": [],
   "ai.suggest": [],
+  // PHASE-065 (W-268 — T-01, the foundation wave, dated 2026-12-17):
+  // the Growth Platform & Customer Success family (CR-35): TWO family
+  // flags, BOTH underscore-segment keys (the F1/0006 key-shape floor
+  // — the 0232 correction class pinned at the FIRST authoring, never
+  // a re-learned lesson) · BOTH ALL-PLANS (starter + business +
+  // enterprise — the phase doc §4's own letter: referrals and the
+  // voting board are public-plane features available to all plans):
+  // growth.referrals is the referral program's tenant family (the
+  // referral card on /billing + the code register) · growth.tips is
+  // the in-app tips engine family (the FROZEN tips registry at
+  // GET /api/v1/growth/tips). The voting board + the trust pages +
+  // the public changelog are PUBLIC surfaces with NO flag; the
+  // operator-plane surfaces skip feature gating entirely (the
+  // platform-plane rule, the matrix §3.10 law — the console nav rows
+  // carry the platform.ops_console entitlement key, the 059 dual-gate
+  // precedent).
+  "growth.referrals": [],
+  "growth.tips": [],
   // purchasing
   "purchasing.requests": ["items.item_master"],
   "purchasing.orders": ["purchasing.requests", "partners.directory"],

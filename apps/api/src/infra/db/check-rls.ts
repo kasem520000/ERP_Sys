@@ -92,8 +92,26 @@ const PLATFORM_TABLE = "tenants";
  * tenant's FK SET NULLs; the row survives as platform evidence). A new
  * member requires a dated row here + the ENTITY_CATALOG row + the
  * platform-scope attack arms — the same-increment law.
+ *
+ * PHASE-065 (W-268, dated 2026-12-17 — the class's platform-attribution
+ * extension, disclosed): the Growth Platform family adds TWO members whose
+ * `tenant_id` is a PLATFORM-OWNED attribution axis, not optional context —
+ * `customer_health_scores` (ONE advisory row per tenant, D-13) and
+ * `partner_tenant_links` (the attribution + RECORDED-CONSENT link, D-09).
+ * Both are platform-scoped per the phase doc's own D-03 law (a tenant GUC
+ * NEVER opens them; the platform GUC is the only policy axis) and both
+ * carry the same platform_scope_only floor as the 059 class; the purge
+ * path never touches them (the health row is platform evidence; the
+ * partner link's tenant FK is ON DELETE RESTRICT — the offboarding flow
+ * resolves links before the tenant, never a SET-NULL survival question).
+ * Attacked by the growth-foundation platform arms (a tenant GUC reads 0
+ * rows on both).
  */
-const PLATFORM_VARIANT_TABLES = new Set(["support_tickets"]);
+const PLATFORM_VARIANT_TABLES = new Set([
+  "support_tickets",
+  "customer_health_scores",
+  "partner_tenant_links",
+]);
 
 export async function runChecks(
   migrateUrl: string,

@@ -2082,6 +2082,71 @@ route row + its dated note.
 > board · the settings board · the audit board) ride the EXISTING family routes —
 > no new rows at W-263 (the one-owner-per-surface law).
 
+### §3.41 `growth`/`platform` — Growth Platform & Customer Success (PHASE-065; catalog 477 → 483 at W-268)
+
+The SIX keys of the Growth Platform family (CR-35 — the final Wave-4 pillar;
+DF-36…DF-50 · TB-26…TB-30 · UX-02 public completion; the master plan's §0b honest
+inventory + D-05 bind). **ALL SIX are platform-plane operator keys (the phase doc
+§4's own letter): the growth family's console surfaces are platform staff's
+instruments — the matrix §3.10 platform-staff law (growth.* is the growth family's
+platform namespace, the 060 portal precedent's exact grant shape; `platform.trust.manage`
+rides the never-tenant-assignable §3.10 namespace itself). The OWNER/tenant templates
+get NONE (disclosed — the phase doc §4's own letter): the tenant-plane surfaces (the
+referral card on /billing, the tips read, the voting board, the trust pages, the
+public changelog) need NO new tenant keys — the referral card rides
+`tenancy.subscription.manage`, the tips read rides the session plane (SESSION + the
+`growth.tips` flag), and the voting + the trust + the changelog are public surfaces.**
+The growth math NEVER posts (D-21: the credit application rides the billing payment
+seam, the commission statements are statements) — no growth key confers posting
+authority; the telemetry register is structurally private (D-11: the closed vocabulary
++ NO payload column) and the health scores are ADVISORY ONLY (D-13 — never an
+entitlement, never a billing input, never a suspension trigger).
+
+**Role grants — the platform-plane family:** the PLATFORM_ADMIN template ONLY (the
+phase doc §4 law — the 0195 grants-block precedent's exact grant shape); the
+owner/accountant/sales/purchasing/warehouse/cashier/viewer/payroll_officer templates
+get NONE. The entitlement/authorization divergence: the TWO FEATURE FLAGS —
+`growth.referrals` · `growth.tips` — are the ENTITLEMENT keys, BOTH ALL-PLANS
+(STARTER + BUSINESS + ENTERPRISE, 0239 §2 — the phase doc §4's "available to all
+plans" reading; the voting board + the trust pages + the public changelog are public
+surfaces with NO flag; the operator-plane console surfaces skip feature gating — the
+platform-plane rule, the matrix §3.10 law — and carry the `platform.ops_console`
+entitlement key on the console nav rows, the 059 dual-gate precedent). ALL
+underscore segments — the F1/0006 key-shape floor re-pinned at the first authoring
+(the 0232 correction class never re-hit).
+
+| Key | Description / الوصف | Template grants | Scope | Notes |
+|---|---|---|---|---|
+| `growth.referrals.manage` | Manage the referral program console — the referral-code register and the reward-credit ledger review (the append-only grant/application rows; the price tables are never touched) / إدارة برنامج الإحالة: رموز الإحالة ومراجعة سجل أرصدة المكافآت دون المساس بجداول الأسعار | platform_admin | platform | **yes (the ledger is append-only: grants are facts, applications ride the EXISTING billing payment seam — paidVia 'REWARD_CREDIT'; the credit amount is the platform's referral config, PLACEHOLDER ⚠ per OQ-002's pricing reservation — never a fabricated market rate; no key confers a price mutation)** |
+| `growth.partners.manage` | Manage the partner program console — the partner accounts with their margins, the attribution links with the RECORDED consent, and the commission statements (statements, never payouts) / إدارة برنامج الشركاء: الحسابات والهوامش وروابط الإسناد بالموافقة الموثقة وكشوف العمولات | platform_admin | platform | **yes (the consent law is acceptance #3's own letter: no tenant data access without a recorded consent row — the partner portal reads are CONSENT-GATED definer projections, a partner without consent sees NOTHING; the commission statements are statements, never postings — CR-29's deferred-payouts decision held; the tie CHECK pins commission = revenue × margin / 100 at the schema floor)** |
+| `growth.campaigns.manage` | Author and deliver in-app announcement campaigns — the bilingual ANNOUNCEMENT/TIP register, the segment targeting, and the delivery ladder through the inbox + outbox only / تأليف حملات الإعلانات داخل التطبيق وإيصالها عبر البريد والصندوق القائمين فقط | platform_admin | platform | **yes (delivery rides the 062 InboxService + the 041 outbox ONLY — never a second notification engine; the delivery sweep is a per-tenant act through withTenantOnTx; mobile delivery degrades to the next online session — CR-36 g N/A)** |
+| `growth.analytics.view` | View the growth analytics dashboards — the MRR/ARR/churn revenue overview with the reconciliation tie, the feature-adoption folds, and the customer health scores (advisory only) / عرض لوحات تحليلات النمو: الإيرادات الشهرية والسنوية والتسرب وتبنّي الميزات وصحة العملاء الاستشارية | platform_admin | platform | yes (the MRR reconciliation tie is block-on-fail — both folds computed inside the definer SQL, the money never touches a JS float, D-15; the health scores are ADVISORY ONLY — never an entitlement, never a billing input, never a suspension trigger, D-13) |
+| `growth.feedback.moderate` | Moderate the feature-request voting board — the status ladder (PLANNED/IN_PROGRESS/SHIPPED), the spam hides, and the public roadmap curation / إشراف لوحة طلبات الميزات: سلم الحالات وإخفاء المزعجات وتنظيم خارطة الطريق العامة | platform_admin | platform | yes (the public submit/vote surfaces are rate-limited + honeypotted definer projections — the 059 support-portal precedent; ONE vote per fingerprint per request — the unique pair; the HIDDEN/DECLINED terminals are UPDATEs, never deletes; the vote_count aggregate is reconciled by the projection at read) |
+| `platform.trust.manage` | Manage the public trust center and the legal content — the legal document library (Terms/DPA/SLA/AUP), the trust badges, and the platform changelog entries (the never-tenant-assignable namespace) / إدارة مركز الثقة والمحتوى القانوني العام ومقالات سجل التغييرات | platform_admin | platform | **yes (the trust badges are placeholder-honest — recorded evidence never a promise, the owner's sign-off gate before publication; the static trust/legal pages are content as code — NO API rows; the changelog authoring writes the platform-operations tenant's own `changelog_entries` through the existing validation shapes — D-18)** |
+
+**Guarded routes** (ROUTE_PERMISSIONS — the keys-seed-first discipline, the §3.36…§3.40
+precedent): ZERO route rows this wave — the keys land first (0239 §1) and the family
+binds them as the service waves ship (every future route-row addition carries its own
+dated note here, the 1,792 ledger discipline). PUBLIC_ROUTES STAY 34 this wave (the
+FIVE planned widenings — the public changelog feed + the feature-requests trio + the
+partner login — land at their own waves with their route rows + their dated notes,
+D-17). SESSION_ROUTES 73 (+1 at the tips wave, disclosed).
+
+> **[Dated 2026-12-17 (PHASE-065 W-268 — T-01, the foundation wave; the owner's launch
+> dispatch): the six keys seeded; ROUTE_PERMISSIONS stays 1,792 = 1,792.]** Migration
+> 0239 §1 seeds the catalog 477 → 483 with ZERO route rows added — the keys land first
+> and the family binds them as the service waves ship (every future route-row addition
+> carries its own dated note here, the 1,792 ledger discipline). **The platform_admin
+> template grants (the ONLY template):** the 0195 grants-block precedent's exact grant
+> shape — six rows, platform_admin only, the OWNER/tenant templates NONE per the phase
+> doc §4's own letter (disclosed above). The TWO FEATURE FLAGS (the ENTITLEMENT plane)
+> grant ALL THREE plans per 0239 §2 — `growth.referrals` + `growth.tips` on starter +
+> business + enterprise (the public-plane reading; ALL underscore segments — the F1
+> key-shape law re-pinned at the first authoring; the closed-catalog registration rode
+> the SAME increment at feature-catalog.ts). NO industry-template manifest enablement
+> (the template-composable letter). **The reward-credit + partner-margin mechanics ride
+> the service waves** (W-269 the referral engine · W-270 the partner program): the keys
+> seed first, the surfaces bind them as they ship.
 
 ## 4. Segregation of duties & approval limits
 

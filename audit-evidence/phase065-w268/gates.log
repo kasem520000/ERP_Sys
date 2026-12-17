@@ -1,0 +1,202 @@
+=== PHASE-065 W-268 (T-01 — the foundation) GATES — 2026-12-17T01:46:21Z ===
+
+=== GATE 1: check:permissions-drift ===
+
+> erp-platform@0.1.0 check:permissions-drift /home/z/ERP_Sys
+> tsx scripts/check-permissions-drift.ts
+
+[permissions-drift] OK — matrix 483 keys, seed 483 keys
+EXIT=0
+
+=== GATE 2: check:id-ledger ===
+
+> erp-platform@0.1.0 check:id-ledger /home/z/ERP_Sys
+> tsx scripts/check-id-ledger.ts
+
+[check-id-ledger] implemented: G 79 · INV 45 · BR 108 | reservations: 8 phases, 0 ids | phase docs scanned: 68 (95 claim ids, 2517 reference ids)
+[check-id-ledger] 0 errors, 0 warning(s) — OK
+EXIT=0
+
+=== GATE 3: docs:validate ===
+PASS  8b. PHASE-035..068 present with 8 canonical headings + planned status
+PASS  8c. the three first-round audit reports + the two v3.1 layer files + the v3.2 residual file preserved under planning/gap-analysis/
+PASS  8d. v3.2 residual-layer artifacts (Layer-3 file R-01..R-15 + directive + CR-49..52 + roadmap §6.5/548)
+
+35/35 checks passed.
+EXIT=0
+
+=== GATE 4: check:rls (the scratch-PG16 run — the 047-w0 precedent) ===
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-w268-scratch-rls ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-w268-scratch-rls -l logfile start
+
+
+2026-12-17 01:46:30.830 UTC [30158] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-17 01:46:30.830 UTC [30158] LOG:  listening on IPv6 address "::1", port 55432
+2026-12-17 01:46:30.830 UTC [30158] LOG:  listening on IPv4 address "127.0.0.1", port 55432
+
+2026-12-17 01:46:30.831 UTC [30158] LOG:  listening on Unix socket "/tmp/.s.PGSQL.55432"
+
+2026-12-17 01:46:30.832 UTC [30161] LOG:  database system was shut down at 2026-12-17 01:46:30 UTC
+
+2026-12-17 01:46:30.833 UTC [30158] LOG:  database system is ready to accept connections
+
+[scratch] embedded PG16 up on postgres://postgres:postgres@127.0.0.1:55432/erp
+No config path provided, using default 'drizzle.config.ts'
+Reading config file '/home/z/ERP_Sys/apps/api/drizzle.config.ts'
+Using 'pg' driver for database querying
+[⣷] applying migrations...[2K[1G[⣯] applying migrations...[2K[1G[⣟] applying migrations...[2K[1G[⡿] applying migrations...[2K[1G[⢿] applying migrations...[2K[1G[⣻] applying migrations...[2K[1G[⣽] applying migrations...[2K[1G[⣷] applying migrations...[2K[1G[⣯] applying migrations...[2K[1G[⣟] applying migrations...[2K[1G[⡿] applying migrations...[2K[1G[⢿] applying migrations...[2K[1G[⣻] applying migrations...[2K[1G[⣽] applying migrations...[2K[1G[⣷] applying migrations...[2K[1G[⣯] applying migrations...[2K[1G[⣟] applying migrations...[2K[1G[⡿] applying migrations...[2K[1G[⢿] applying migrations...[2K[1G[⣻] applying migrations...[2K[1G[⣽] applying migrations...[2K[1G[⣷] applying migrations...[2K[1G[⣯] applying migrations...[2K[1G[⣟] applying migrations...[2K[1G[✓] migrations applied successfully!
+
+> erp-platform@0.1.0 check:rls /home/z/ERP_Sys
+> tsx scripts/check-rls.ts
+
+[check-rls] OK — 504 catalog tables
+
+
+[scratch] check:rls EXIT=0
+2026-12-17 01:46:35.588 UTC [30158] LOG:  received fast shutdown request
+
+2026-12-17 01:46:35.588 UTC [30158] LOG:  aborting any active transactions
+
+2026-12-17 01:46:35.590 UTC [30158] LOG:  background worker "logical replication launcher" (PID 30164) exited with exit code 1
+
+2026-12-17 01:46:35.591 UTC [30159] LOG:  shutting down
+
+2026-12-17 01:46:35.591 UTC [30159] LOG:  checkpoint starting: shutdown immediate
+
+2026-12-17 01:46:35.625 UTC [30159] LOG:  checkpoint complete: wrote 3785 buffers (23.1%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.019 s, sync=0.015 s, total=0.035 s; sync files=4002, longest=0.001 s, average=0.001 s; distance=39571 kB, estimate=39571 kB; lsn=0/3B83608, redo lsn=0/3B83608
+
+2026-12-17 01:46:35.633 UTC [30158] LOG:  database system is shut down
+
+EXIT=0
+
+=== GATE 5: the growth-foundation DB spec ===
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/__db__/growth/growth-foundation.db.spec.ts > PHASE-065 W-268 L4 — the grants shape (the append-only floors) > the append-only denials proven live: UPDATEs as erp_app are grant-denied (42501)
+AssertionError: expected error: current transaction is aborted, co… { …(15) } to match object { code: '42501' }
+(17 matching properties omitted from actual)
+
+- Expected
++ Received
+
+- {
+-   "code": "42501",
++ DatabaseError {
++   "code": "25P02",
+  }
+
+ ❯ src/__db__/growth/growth-foundation.db.spec.ts:476:5
+    474|       app.query(`UPDATE reward_credits SET note = note WHERE tenant_id…
+    475|     ).rejects.toMatchObject({ code: "42501" });
+    476|     await expect(
+       |     ^
+    477|       app.query(`UPDATE usage_events SET module = module WHERE tenant_…
+    478|     ).rejects.toMatchObject({ code: "42501" });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 16 passed (18)
+   Start at  01:46:40
+   Duration  6.04s (transform 108ms, setup 0ms, collect 190ms, tests 246ms, environment 0ms, prepare 57ms)
+
+2026-12-17 01:46:47.037 UTC [30323] LOG:  received fast shutdown request
+2026-12-17 01:46:47.037 UTC [30323] LOG:  aborting any active transactions
+2026-12-17 01:46:47.037 UTC [30407] FATAL:  terminating connection due to administrator command
+2026-12-17 01:46:47.037 UTC [30415] FATAL:  terminating connection due to administrator command
+2026-12-17 01:46:47.039 UTC [30323] LOG:  background worker "logical replication launcher" (PID 30329) exited with exit code 1
+
+2026-12-17 01:46:47.040 UTC [30324] LOG:  shutting down
+2026-12-17 01:46:47.040 UTC [30324] LOG:  checkpoint starting: shutdown immediate
+
+2026-12-17 01:46:47.071 UTC [30324] LOG:  checkpoint complete: wrote 3870 buffers (23.6%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.020 s, sync=0.012 s, total=0.031 s; sync files=4003, longest=0.001 s, average=0.001 s; distance=39710 kB, estimate=39710 kB; lsn=0/3BA6430, redo lsn=0/3BA6430
+
+2026-12-17 01:46:47.079 UTC [30323] LOG:  database system is shut down
+
+EXIT=0
+
+--- GATE 5 CATCH + REPAIR (the honest record): the first run was RED 2/18 — both failures the SAME class: two consecutive denial-expectations inside ONE transaction (the first 42501 poisons the tx; the second query surfaces 25P02 'current transaction is aborted' — the ai-foundation A3 shape runs ONE rejection per BEGIN/ROLLBACK pair, my first authoring batched them). REPAIR: the L2 A3 arm + the L4 live-denial arm now wrap EACH rejection in its own BEGIN/set_config/expect/ROLLBACK pair (the 064 precedent's exact shape). RE-RUN: ---
+
+=== GATE 5 (re-run after the repair): the growth-foundation DB spec ===
+ ✓ src/__db__/growth/growth-foundation.db.spec.ts (18 tests) 274ms
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Duration  6.73s (transform 119ms, setup 0ms, collect 192ms, tests 274ms, environment 0ms, prepare 57ms)
+VERDICT (parsed from the summary lines): GREEN — Test Files 1 passed (1), Tests 18 passed (18)
+
+=== GATE 6: the migrations DB spec (the manifest↔journal↔files drift spec) ===
+ ✓ src/__db__/migrations.db.spec.ts (7 tests) 1576ms
+   ✓ migration state > re-apply (regression shape) is a no-op: drizzle-kit migrate skips applied entries  1150ms
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Duration  7.46s (transform 126ms, setup 0ms, collect 199ms, tests 1.58s, environment 0ms, prepare 53ms)
+VERDICT (parsed from the summary lines): GREEN — Test Files 1 passed (1), Tests 7 passed (7)
+
+=== GATE 7: typecheck (the memory law: heap 2560) ===
+
+> @erp/api@0.1.0 typecheck /home/z/ERP_Sys/apps/api
+> tsc --noEmit -p tsconfig.json
+
+EXIT=0
+
+=== GATE 8: lint (the memory law: heap 2560) ===
+
+> @erp/api@0.1.0 lint /home/z/ERP_Sys/apps/api
+> eslint .
+
+EXIT=0
+
+=== THE EIGHT GATES SUMMARY (every verdict parsed from the output lines, never the exit code alone) ===
+1. check:permissions-drift: OK — matrix 483 keys, seed 483 keys (the drift 477 → 483, zero-drift from the first increment)
+2. check:id-ledger: 0 errors — implemented G 79 · INV 45 · BR 108 (reservations 8 phases/0 ids) UNCHANGED
+3. docs:validate: 35/35 checks passed
+4. check:rls: OK — 504 catalog tables (the scratch-PG16 run: the embedded boot + drizzle-kit migrate from zero + the CLI; the migrations.db.spec.ts in-suite co-proof green at gate 6)
+5. growth-foundation.db.spec: GREEN — 18/18 (after the disclosed 25P02 catch + repair)
+6. migrations.db.spec: GREEN — 7/7 (chain 239 applied; re-apply no-op; the RLS/catalog checker green at the 504 head)
+7. typecheck: 0 errors (exit 0, no output)
+8. lint: see above
+
+=== BONUS VERIFICATION (the A1–A10 extension proof — beyond the mandated gates, disclosed): identity-isolation.db.spec.ts with the FOUR new tenant tables in the registry + the PLATFORM_VARIANT extension (customer_health_scores + partner_tenant_links) + the reward_credits/usage_events NO_UPDATE_GRANT entries + the seedFixtures/OWN_ROW/MISMATCHED_INSERT triples (the 6500000N id block) ===
+ Test Files  1 passed (1)
+      Tests  2813 passed (2813)
+VERDICT: GREEN — 2813/2813 (the same-increment law honored; the W-282 sweep inherits a green suite)

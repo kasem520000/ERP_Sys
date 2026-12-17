@@ -1645,6 +1645,34 @@
       "when": 1797393600000,
       "tag": "0235_ai_outbox_source_type",
       "breakpoints": true
+    },
+    {
+      "idx": 236,
+      "version": "7",
+      "when": 1797474000000,
+      "tag": "0236_growth_channel",
+      "breakpoints": true
+    },
+    {
+      "idx": 237,
+      "version": "7",
+      "when": 1797477600000,
+      "tag": "0237_growth_telemetry",
+      "breakpoints": true
+    },
+    {
+      "idx": 238,
+      "version": "7",
+      "when": 1797481200000,
+      "tag": "0238_growth_feedback",
+      "breakpoints": true
+    },
+    {
+      "idx": 239,
+      "version": "7",
+      "when": 1797484800000,
+      "tag": "0239_growth_grants",
+      "breakpoints": true
     }
   ],
   "version": "7"

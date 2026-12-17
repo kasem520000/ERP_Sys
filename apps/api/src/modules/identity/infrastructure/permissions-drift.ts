@@ -345,6 +345,15 @@ const PERMISSION_SEED_MIGRATIONS: readonly string[] = [
   // ai.settings.manage · ai.audit.view (the 0215/0228/0231 grants-block
   // shape, keys-seed-first; the routes bind at the service waves).
   "apps/api/migrations/0234_ai_grants.sql",
+  // PHASE-065 (W-268 — T-01, the foundation wave, 2026-12-17): 0239
+  // seeds the SIX growth keys (matrix §3.41; 477 → 483) —
+  // growth.referrals.manage · growth.partners.manage ·
+  // growth.campaigns.manage · growth.analytics.view ·
+  // growth.feedback.moderate · platform.trust.manage (the
+  // 0215/0228/0231/0234 grants-block shape, keys-seed-first; the
+  // platform_admin template grants ONLY per the phase doc §4 law —
+  // the routes bind at the service waves).
+  "apps/api/migrations/0239_growth_grants.sql",
 ];
 
 export async function main(): Promise<void> {

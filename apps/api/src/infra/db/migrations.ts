@@ -1489,6 +1489,28 @@ export const MIGRATIONS: readonly string[] = [
   // increment as the writer that needs it. Zero tables; the catalog
   // 493 and the drift 477 unchanged; the chain 234 → 235.
   "0235_ai_outbox_source_type",
+  // PHASE-065 (W-268 — T-01, the foundation wave, dated 2026-12-17):
+  // the FOUR growth slots (the master plan's D-01 bind — CR-35, the
+  // Growth Platform & Customer Success family): 0236 the channel
+  // family (FIVE tables: referral_codes + reward_credits
+  // tenant-scoped via apply_tenant_policy; partner_accounts +
+  // partner_tenant_links + partner_commission_statements
+  // platform-scoped via the 0193 platform_scope_only law) · 0237 the
+  // telemetry family (FOUR tables: growth_settings + usage_events
+  // tenant-scoped — the closed-vocabulary CHECK + NO payload column,
+  // the D-11 structural privacy law; customer_health_scores +
+  // announcement_campaigns platform-scoped) · 0238 the public
+  // feedback family (TWO tables: feature_requests +
+  // feature_request_votes — the one-vote-per-fingerprint uq) · 0239
+  // the data-only grants block (the SIX keys → the drift 477 → 483
+  // zero-drift from the first increment; platform_admin template
+  // grants ONLY; the TWO all-plans flags growth.referrals +
+  // growth.tips — the 0215/0228/0231/0234 precedent, keys-seed-first).
+  // The catalog 493 → 504; the chain 235 → 239.
+  "0236_growth_channel",
+  "0237_growth_telemetry",
+  "0238_growth_feedback",
+  "0239_growth_grants",
 ];
 
 /**

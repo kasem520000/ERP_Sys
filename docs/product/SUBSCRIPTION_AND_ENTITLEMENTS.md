@@ -60,6 +60,7 @@ includes everything of the plan to its left):
 | treasury & tax | `treasury.accounts`, `treasury.receipts_disbursements`, `treasury.expenses`, `treasury.expense_categories`, `tax.engine`, `tax.codes`, `tax.registrations`, `tax.jurisdiction_packs`, `tax.vat_return` | `treasury.petty_cash`, `treasury.cash_transfers`, `treasury.bank_reconciliation`, `treasury.cashier_shifts`, `treasury.cheques` | `tax.einvoicing_framework` (adapters per jurisdiction add-on) |
 | reporting | `reporting.engine`, `reporting.financial_statements`, `reporting.operational_reports` (core), `reporting.print_templates`, `reporting.exports` | `reporting.dashboards` | `reporting.scheduled_reports` (consumer DEFERRED PHASE-057 — [DR-035-01](../decisions/product/DR-035-01-scheduled-reports.md); the key is preserved) |
 | growth tier | — | `pos.terminals`, `pos.sales`, `pos.shifts`, `pos.receipts`, `pos.barcode_scanning`, `pos.offline_queue`, `industry.template_engine`, `industry.terminology`, one industry add-on of choice, `sales.job_cards` + `distribution.*` (routes, van_stock, settlements, customer_tiers, free_goods — PHASE-017 grants), `crm.*` (leads, tasks_activities, service_contracts, recurring_billing, service_orders — PHASE-019 grant), `manufacturing.*` (PHASE-018 grant) | `industry.addons` (3), `offline.desktop_app`, `offline.android_app`, `offline.mobile_accounts`, `offline.device_management` |
+| growth (referrals & tips) | `growth.referrals`, `growth.tips` (PHASE-065 grant — ALL plans, the public-plane reading) | — | — |
 
 ## 3. Industry add-ons (PLACEHOLDER pricing ⚠)
 
@@ -252,6 +253,29 @@ creation blocked).
 > [FEATURE_CATALOG.md](FEATURE_CATALOG.md) §the PHASE-064 pack carries the rows with
 > their dependency edges. Tier placement is mechanism; per-plan prices remain
 > PLACEHOLDER ⚠ ([OQ-002](../ASSUMPTIONS_AND_OPEN_QUESTIONS.md)).
+
+> **Feature wiring (PHASE-065, migration `0239_growth_grants.sql` — the data-only grants
+> block, the 0215/0228/0231/0234 pattern).** The Growth Platform & Customer Success
+> family's TWO feature flags join **ALL THREE plans** (CR-35 — the phase doc §4's own
+> letter: "referrals and the voting board are public-plane features available to all
+> plans unless the pricing table says otherwise"): migration 0239 §2 grants
+> `growth.referrals` (the referral program's tenant surfaces — the referral card on
+> /billing, the code register, the balance history) · `growth.tips` (the in-app tips
+> engine — the FROZEN tips registry evaluated at the session-plane tips read) to
+> starter + business + enterprise (the idempotent array_cat guard; ALL underscore
+> segments — the F1/0006 key-shape floor re-pinned at the FIRST authoring). The
+> voting board + the trust center + the legal library + the public changelog are
+> PUBLIC surfaces with NO flag, and the operator-plane console surfaces skip feature
+> gating entirely (the platform-plane rule — the console nav rows carry the
+> `platform.ops_console` entitlement key, the 059 dual-gate precedent). The
+> closed-catalog registration at `feature-catalog.ts` rode the SAME increment (the
+> W-73/W-97 lesson). **THE REWARD-CREDIT + PARTNER-MARGIN MECHANICS RIDE THE SERVICE
+> WAVES (disclosed):** the credit-amount config is PLACEHOLDER ⚠ per OQ-002's pricing
+> reservation (never a fabricated market rate), the reward-credit application rides
+> the EXISTING billing payment seam (W-269 — the price tables never mutated), and the
+> partner commission statements land with the partner program wave (W-270 —
+> statements, never payouts, CR-29 held). Tier placement is mechanism; per-plan
+> prices remain PLACEHOLDER ⚠ ([OQ-002](../ASSUMPTIONS_AND_OPEN_QUESTIONS.md)).
 
 ### 3.1 Financial Depth Pack (Blueprint v2.0 — PLACEHOLDER pricing ⚠)
 
