@@ -11275,6 +11275,32 @@ export interface Dictionary {
   growthBoardColCohort: string;
   growthBoardColTenants: string;
   growthBoardColRetainedMrr: string;
+  campaignsPageTitle: string;
+  campaignsBoardTitle: string;
+  campaignsBoardIntro: string;
+  campaignsBoardError: string;
+  campaignsLoading: string;
+  campaignsEmpty: string;
+  campaignsColTitle: string;
+  campaignsColStatus: string;
+  campaignsColChannel: string;
+  campaignsColDelivered: string;
+  campaignsColActs: string;
+  campaignsCreateTitle: string;
+  campaignsTitleAr: string;
+  campaignsTitleEn: string;
+  campaignsBodyAr: string;
+  campaignsBodyEn: string;
+  campaignsChannelLabel: string;
+  campaignsScheduleLabel: string;
+  campaignsCreate: string;
+  campaignsActivate: string;
+  campaignsDeliver: string;
+  campaignsRetire: string;
+  campaignsActDone: string;
+  campaignsActFailed: string;
+  campaignsDeliveryNote: string;
+  tipsStripTitle: string;
   growthBoardAdoptionTitle: string;
   growthBoardAdoptionEmpty: string;
   growthBoardColModule: string;
@@ -23383,6 +23409,32 @@ const ar: Dictionary = {
   growthBoardColCohort: "شهر الفوج",
   growthBoardColTenants: "المستأجرون",
   growthBoardColRetainedMrr: "الإيراد المحتفظ به",
+  campaignsPageTitle: "حملات الإعلانات",
+  campaignsBoardTitle: "سجل الحملات",
+  campaignsBoardIntro: "الحملات الموجهة تُسلَّم عبر ركيزة الإشعارات القائمة — في التطبيق و/أو البريد — وفق القطاع المحدد (الخطة والاستخدام واللغة).",
+  campaignsBoardError: "تعذّر تحميل الحملات — أعد المحاولة.",
+  campaignsLoading: "جارٍ التحميل...",
+  campaignsEmpty: "لا حملات بعد.",
+  campaignsColTitle: "العنوان",
+  campaignsColStatus: "الحالة",
+  campaignsColChannel: "القناة",
+  campaignsColDelivered: "المُسلَّمة",
+  campaignsColActs: "الإجراءات",
+  campaignsCreateTitle: "حملة جديدة",
+  campaignsTitleAr: "العنوان (عربي)",
+  campaignsTitleEn: "العنوان (إنجليزي)",
+  campaignsBodyAr: "المتن (عربي)",
+  campaignsBodyEn: "المتن (إنجليزي)",
+  campaignsChannelLabel: "القناة",
+  campaignsScheduleLabel: "الجدولة (اختياري)",
+  campaignsCreate: "إنشاء الحملة",
+  campaignsActivate: "تنشيط",
+  campaignsDeliver: "تسليم",
+  campaignsRetire: "إحالة للتقاعد",
+  campaignsActDone: "تم الإجراء.",
+  campaignsActFailed: "فشل الإجراء — أعد المحاولة.",
+  campaignsDeliveryNote: "التسليم يمر عبر ركيزة الإشعارات القائمة فقط — محرك ثانٍ لا يُبنى أبداً؛ إعادة التشغيل لا تُكرر التسليم (المفتاح الهيكلي لكل مستخدم).",
+  tipsStripTitle: "نصائح سريعة",
   growthBoardAdoptionTitle: "تبنّي الميزات",
   growthBoardAdoptionEmpty: "لا أحداث استخدام لهذه النافذة.",
   growthBoardColModule: "الوحدة",
@@ -35452,6 +35504,32 @@ const en: Dictionary = {
   growthBoardColCohort: "Cohort month",
   growthBoardColTenants: "Tenants",
   growthBoardColRetainedMrr: "Retained MRR",
+  campaignsPageTitle: "Announcement campaigns",
+  campaignsBoardTitle: "Campaigns register",
+  campaignsBoardIntro: "Targeted campaigns deliver through the existing notification substrate — in-app and/or email — per the segment (plan, usage, locale).",
+  campaignsBoardError: "Failed to load the campaigns — try again.",
+  campaignsLoading: "Loading...",
+  campaignsEmpty: "No campaigns yet.",
+  campaignsColTitle: "Title",
+  campaignsColStatus: "Status",
+  campaignsColChannel: "Channel",
+  campaignsColDelivered: "Delivered",
+  campaignsColActs: "Actions",
+  campaignsCreateTitle: "New campaign",
+  campaignsTitleAr: "Title (Arabic)",
+  campaignsTitleEn: "Title (English)",
+  campaignsBodyAr: "Body (Arabic)",
+  campaignsBodyEn: "Body (English)",
+  campaignsChannelLabel: "Channel",
+  campaignsScheduleLabel: "Schedule (optional)",
+  campaignsCreate: "Create campaign",
+  campaignsActivate: "Activate",
+  campaignsDeliver: "Deliver",
+  campaignsRetire: "Retire",
+  campaignsActDone: "Done.",
+  campaignsActFailed: "The action failed — try again.",
+  campaignsDeliveryNote: "Delivery rides the existing notification substrate only — never a second engine; a re-run never double-delivers (the structural per-user key).",
+  tipsStripTitle: "Quick tips",
   growthBoardAdoptionTitle: "Feature adoption",
   growthBoardAdoptionEmpty: "No usage events for this window.",
   growthBoardColModule: "Module",

@@ -172,3 +172,73 @@ export const HEALTH_SWEEP_BATCH_SIZE = 200;
  * platform-scope read's LIMIT; the same 200-class bound as every
  * platform console board). */
 export const HEALTH_BOARD_LIMIT = 200;
+
+// ---------------------------------------------------------------------------
+// PHASE-065 (W-276 — T-09, D-16 THE CAMPAIGN LAW): the announcement
+// campaigns' configuration — the delivery sweep's cadence + bounds and
+// the segment's usage window, each with its own disclosure. Changing a
+// number here is configuration, never architecture (RISK-003).
+// ---------------------------------------------------------------------------
+
+/** The campaign console board's honest cap (the same 200-class bound as
+ * every platform console board read). */
+export const CAMPAIGN_BOARD_LIMIT = 200;
+
+/** The delivery pass's bounded fleet batch (the health-sweep keyset
+ * class: the pages cover the whole ACTIVE fleet, the bound holds the
+ * working set, never the fleet's size). */
+export const CAMPAIGN_DELIVERY_BATCH_SIZE = 200;
+
+/** The segment's usage arm's observation window, in days (the W-273
+ * cadence window's own reading: the minUsageModules arm measures the
+ * distinct-module breadth over the SAME 30-day window the health axis
+ * reads — one window per family, never two). */
+export const CAMPAIGN_USAGE_WINDOW_DAYS = 30;
+
+/** The campaign title's per-locale length floor (1..200 — the console
+ * authoring shape; the bilingual pair is zod-validated at the service,
+ * the jsonb column is the storage floor only). */
+export const CAMPAIGN_TITLE_MAX = 200;
+
+/** The campaign body's per-locale length floor (1..4000). */
+export const CAMPAIGN_BODY_MAX = 4000;
+
+// ---------------------------------------------------------------------------
+// PHASE-065 (W-276 — T-09): THE TIPS ENGINE's configuration — the frozen
+// registry's own numeric floors (each tip's trigger bound, disclosed at
+// its registry member; the numbers here are the ones two or more members
+// share). The registry itself is CLOSED (tips-service.ts) — a new tip is
+// a dated edit at the registry, never a configuration flip here.
+// ---------------------------------------------------------------------------
+
+/** The tips' observation window, in days (the SAME 30-day window the
+ * health cadence + the campaign usage arm read — one window per family:
+ * the tip predicates are pure over the tenant's own usage signals
+ * inside it). */
+export const TIPS_WINDOW_DAYS = 30;
+
+/** The module_discovery tip's breadth floor (the tenant is active in at
+ * most this many distinct modules — the W-273 narrow_module_use
+ * threshold's own reading: a single-module tenant by breadth-equivalent
+ * score). */
+export const TIPS_MODULE_BREADTH_LOW = 2;
+
+/** The feature_discovery tip's breadth floor (the tenant is active in
+ * at least this many modules but has adopted no cataloged feature). */
+export const TIPS_FEATURE_BREADTH_FLOOR = 3;
+
+/** The bulk_operations tip's entity-created floor (the tenant created
+ * at least this many records inside the window — the bulk import
+ * saves time at this cadence). */
+export const TIPS_ENTITY_BULK_FLOOR = 50;
+
+/** The saved_views tip's report-run floor (the tenant runs at least
+ * this many reports inside the window — the saved-views surface pays
+ * for itself at this cadence). */
+export const TIPS_REPORTS_POWER_FLOOR = 10;
+
+/** The tips strip's honest render cap (the frozen registry's members —
+ * the surface renders at most this many triggered one-liners; the
+ * registry itself carries TEN members, so the cap never truncates an
+ * honest evaluation, it only bounds the wire). */
+export const TIPS_RENDER_LIMIT = 10;

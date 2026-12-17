@@ -1,0 +1,26 @@
+=== PHASE-065 W-276 (T-09 — the campaigns + the tips) GATES — 2026-12-18 (every verdict parsed from the summary lines) ===
+=== the unit battery ===
+src/modules/growth (7 files) — Tests 122 passed (122) GREEN (the campaign service 32/32: the bilingual floors [trim-aware] + the status ladder + the five segment arms + THE DELIVERY ACT [the per-owner inbox rows through the 062 substrate + the 041 outbox EMAIL leg + the per-user dedupe key growth-campaign:{id}:{userId} — the STRUCTURAL idempotence: uq_notifications_dedupe + ON CONFLICT DO NOTHING + the email probe] + THE ISOLATION LAW + the tips registry)
+=== the DB specs ===
+src/__db__/growth/campaigns.db.spec.ts — Tests 6 passed (6) GREEN (THE ACCEPTANCE #6 SHAPE: a plan × usage × locale segment delivers to EXACTLY the matching tenants' OWNER users · delivered_count 2 · COMPLETED · the idempotent re-run zero doubles · the tips arms over the REAL service · THE RLS LAW: the tenant lane reads ZERO campaign rows + the INSERT refuses 42501)
+src/__db__/growth/growth-foundation.db.spec.ts — 18/18 GREEN (the chain 245 pin)
+src/__db__/migrations.db.spec.ts — 7/7 GREEN
+=== the web battery ===
+components/__tests__/platform-campaigns-nav-rows.test.tsx + platform-growth-nav-rows.test.tsx — 6/6 GREEN
+=== typecheck + lint ===
+api typecheck 0 · api lint 0 · web typecheck 0 · web lint 0
+=== the standing fast CLIs ===
+permissions-drift 483 = 483 · id-ledger 0 errors · docs:validate 35/35 · i18n parity 100%
+=== the route ledger ===
+ROUTE_PERMISSIONS 1,808 → 1,812 (+4: the campaigns console family, the dated block) · SESSION_ROUTES 73 → 74 (+1: GET /growth/tips — the session tips read, no key, the dated note) · PUBLIC_ROUTES 35 · NAV_ITEMS 204 → 205 (platform.growth-campaigns)
+=== the in-flight slot ===
+0245_growth_campaign_delivery.sql — the chain 244 → 245 (the campaign delivery's additive vocabulary members — the 0235 precedent)
+=== THE CATCHES (each repaired + re-proven in the same increment) ===
+(1) THE TRUNCATED ERROR MESSAGES (the terminal-echo corruption class, THREE messages in growth-errors.ts — the closing backticks eaten): repaired with the complete bilingual texts;
+(2) THE TRIM-AWARE BILINGUAL FLOOR — z.string().min(1) accepted whitespace-only members (a blank is not a body): the .trim() transform added, the typed refusal now honest;
+(3) THE TIPS reports_first TRIGGER — the zero-activity tenant was nagged (the reports gap fired on a brand-new tenant): the trigger now requires activity (entityCreated > 0 OR distinctModules > 0 — the live-honest arm since the entity.created emit arm is the deferred W-272 disclosure);
+(4) THE RE-RUN COMPLETION EXPECTATION — the first pass legitimately completes an all-covered register (the authored test expected 0 calls; corrected to the honest 1);
+(5) THE ISOLATION-TEST SEAM — the failing mock rode the plan-arm read which never fires without a plans arm; moved to the owners read (guaranteed per matching tenant);
+(6) THE MISS_C STALE EXPECTATION + the drizzle-cause assertion shape (the pg 42501 rides error.cause);
+(7) THE CAMPAIGNS PAGE import depths (the deeper route) + the toast tone union + the CampaignRow/TenantOwnerUser/TipUsageSignals type aliases (the interface-vs-Record class).
+W-276 CLOSED.

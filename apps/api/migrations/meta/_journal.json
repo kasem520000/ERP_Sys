@@ -1708,6 +1708,13 @@
       "when": 1797504000000,
       "tag": "0244_growth_adoption_folds",
       "breakpoints": true
+    },
+    {
+      "idx": 245,
+      "version": "7",
+      "when": 1797507600000,
+      "tag": "0245_growth_campaign_delivery",
+      "breakpoints": true
     }
   ],
   "version": "7"

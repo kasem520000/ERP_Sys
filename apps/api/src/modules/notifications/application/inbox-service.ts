@@ -150,7 +150,17 @@ export type NotificationCategory =
   // progress notices, the attention-today digest — the writer lands
   // with the W-220 realtime wave). The DB domain floor widened by
   // migration 0226 (the union 25 → 26, both domains).
-  | "ux";
+  | "ux"
+  // PHASE-065 (W-276 — T-09, D-16, 0245 category widening — the declared
+  // additive slot ordered WITH THE WRITER, the 0118/0123/0131/0143/
+  // 0155/0177/0191/0196/0226 same-increment law): the growth family —
+  // the announcement campaigns' in-app inbox rows (the campaign
+  // delivery's in-app leg rides THIS substrate under the category
+  // 'growth'; the per-user channel preferences ride the same member —
+  // an owner who turns the category off suppresses the campaign leg
+  // honestly, the substrate's own prefs law). The DB domain floor
+  // widened by migration 0245 (the union 26 → 27, both domains).
+  | "growth";
 
 export type NotificationSeverity = "info" | "warning" | "critical";
 

@@ -1211,3 +1211,505 @@ export async function listCustomerHealthScores(
   `);
   return rows.rows;
 }
+
+// ---------------------------------------------------------------------------
+// PHASE-065 (W-276 — T-09, D-16 THE CAMPAIGN LAW): THE ANNOUNCEMENT
+// CAMPAIGN REGISTER — the 0237 platform-scoped register's ONLY
+// reader/writer (announcement_campaigns: the bilingual jsonb pair + the
+// jsonb segment + the DRAFT → SCHEDULED → ACTIVE → COMPLETED | RETIRED
+// ladder with the published-shape CHECK status IN (ACTIVE, COMPLETED)
+// ⇔ published_at IS NOT NULL) + the segment's per-tenant matching reads
+// + the delivery's owner-user enumeration. THE TX-PASSING SHAPE (the
+// health family's own precedent, disclosed at its section head): every
+// function takes the caller's tx EXPLICITLY — the delivery act is
+// ORCHESTRATED at the service, where the platform UoW's handle is the
+// SAME handle the per-tenant lane (withTenantOnTx) sets the tenant GUC
+// on, so the tenant-plane matching reads (subscriptions, tenant_settings,
+// usage_events, memberships/users/roles, notifications, outbound_messages)
+// must run INSIDE the caller's platform transaction, never a second one.
+//
+// The access-plane law per read (the registers' own RLS):
+// - announcement_campaigns + tenants reads/ writes ride the PLATFORM
+//   lane (the 0237 platform_scope_only law — the policy honors the
+//   platform GUC, which withTenantOnTx never clears);
+// - the segment arms' reads (the plan key, the plan feature keys, the
+//   locale, the module breadth, the owner users) + the delivery legs
+//   (the inbox dedupe probe + the outbox email probe) ride the TENANT
+//   lane — the caller enters withTenantOnTx FIRST (the per-tenant act,
+//   never an aggregate: D-04/D-16's own letter).
+// ---------------------------------------------------------------------------
+
+/** The 0237 register's own status ladder (the CHECK's own vocabulary). */
+export type CampaignStatus =
+  | "DRAFT"
+  | "SCHEDULED"
+  | "ACTIVE"
+  | "COMPLETED"
+  | "RETIRED";
+
+/** The campaign's delivery channel (0237's CHECK: the in-app leg rides
+ * the 062 InboxService; IN_APP_EMAIL adds the 041 outbox EMAIL leg). */
+export type CampaignChannel = "IN_APP" | "IN_APP_EMAIL";
+
+/** The bilingual jsonb pair as the register stores it (both locales
+ * REQUIRED at the service's zod floor; the column itself is only the
+ * storage shape). */
+export interface CampaignBilingualText {
+  ar: string;
+  en: string;
+}
+
+/** The segment jsonb's OWNED shape (the closed five arms — zod-
+ * validated at the service, this is the canonical parsed form; every
+ * arm optional, an EMPTY segment matches the whole ACTIVE fleet). */
+export interface CampaignSegment {
+  /** Plan-key match: the tenant's current subscription's plan.key. */
+  readonly plans?: readonly string[];
+  /** Locale match: the tenant's own general.default_locale setting. */
+  readonly locales?: readonly string[];
+  /** Usage match: the tenant's distinct usage modules over the 30d
+   * window (the W-273 breadth read) is AT LEAST this number. */
+  readonly minUsageModules?: number;
+  /** Feature match: the tenant's current plan's feature_keys carry the
+   * key (the plan-gated feature arms). */
+  readonly featureKeys?: readonly string[];
+  /** Kind match: the tenants.kind dim (STANDARD | SANDBOX). */
+  readonly tenantKinds?: readonly string[];
+}
+
+/** The stored campaign row (the console board's own shape). */
+export type CampaignRow = {
+  id: string;
+  kind: "ANNOUNCEMENT" | "TIP";
+  title: CampaignBilingualText;
+  body: CampaignBilingualText;
+  segment: CampaignSegment;
+  status: CampaignStatus;
+  channel: CampaignChannel;
+  scheduledAt: string | null;
+  publishedAt: string | null;
+  completedAt: string | null;
+  deliveredCount: number;
+  createdBy: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+const CAMPAIGN_COLUMNS = sql`id, kind, title::jsonb AS "title", body::jsonb AS "body",
+  segment::jsonb AS "segment", status, channel,
+  scheduled_at::text AS "scheduledAt", published_at::text AS "publishedAt",
+  completed_at::text AS "completedAt", delivered_count AS "deliveredCount",
+  created_by AS "createdBy", created_at::text AS "createdAt",
+  updated_at::text AS "updatedAt"`;
+
+/** THE CREATE ACT's writer (the platform lane): the DRAFT row lands
+ * with the bilingual pair + the segment + the channel + the optional
+ * schedule — published_at stays NULL (the published-shape CHECK's own
+ * DRAFT arm), delivered_count 0. */
+export async function insertCampaign(
+  tx: TenantDb,
+  input: {
+    kind: "ANNOUNCEMENT" | "TIP";
+    title: CampaignBilingualText;
+    body: CampaignBilingualText;
+    segment: CampaignSegment;
+    channel: CampaignChannel;
+    scheduledAt: string | null;
+    createdBy: string;
+  },
+): Promise<CampaignRow> {
+  const rows = await tx.execute<CampaignRow>(sql`
+    INSERT INTO announcement_campaigns (
+      id, kind, title, body, segment, status, channel, scheduled_at, created_by
+    ) VALUES (
+      ${generateUuidV7()}, ${input.kind}, ${JSON.stringify(input.title)}::jsonb,
+      ${JSON.stringify(input.body)}::jsonb, ${JSON.stringify(input.segment)}::jsonb,
+      ${input.scheduledAt === null ? "DRAFT" : "SCHEDULED"}, ${input.channel},
+      ${input.scheduledAt}, ${input.createdBy}
+    )
+    RETURNING ${CAMPAIGN_COLUMNS}
+  `);
+  return rows.rows[0]!;
+}
+
+/** The id probe (the console's every act + the delivery's read). */
+export async function findCampaignById(
+  tx: TenantDb,
+  campaignId: string,
+): Promise<CampaignRow | undefined> {
+  const rows = await tx.execute<CampaignRow>(sql`
+    SELECT ${CAMPAIGN_COLUMNS} FROM announcement_campaigns
+    WHERE id = ${campaignId}::uuid LIMIT 1
+  `);
+  return rows.rows[0];
+}
+
+/** The console board (newest first; the status filter is a literal
+ * branch, never a NULL-parameter dance — the listReferralCodes
+ * precedent). */
+export async function listCampaigns(
+  tx: TenantDb,
+  status?: CampaignStatus,
+  limit: number = 200,
+): Promise<CampaignRow[]> {
+  const rows =
+    status === undefined
+      ? await tx.execute<CampaignRow>(sql`
+          SELECT ${CAMPAIGN_COLUMNS} FROM announcement_campaigns
+          ORDER BY created_at DESC
+          LIMIT ${limit}
+        `)
+      : await tx.execute<CampaignRow>(sql`
+          SELECT ${CAMPAIGN_COLUMNS} FROM announcement_campaigns
+          WHERE status = ${status}
+          ORDER BY created_at DESC
+          LIMIT ${limit}
+        `);
+  return rows.rows;
+}
+
+/** THE AUTHORING UPDATE's writer (the platform lane — the DRAFT-plane
+ * patch: title/body/segment/channel/scheduled_at; the guarded UPDATE
+ * refuses a non-DRAFT row by matching the status in the WHERE clause,
+ * returning undefined for the caller's typed ladder refusal). */
+export async function updateCampaignDraft(
+  tx: TenantDb,
+  campaignId: string,
+  patch: {
+    title?: CampaignBilingualText;
+    body?: CampaignBilingualText;
+    segment?: CampaignSegment;
+    channel?: CampaignChannel;
+    scheduledAt?: string | null;
+  },
+): Promise<CampaignRow | undefined> {
+  const rows = await tx.execute<CampaignRow>(sql`
+    UPDATE announcement_campaigns SET
+      title = COALESCE(${patch.title === undefined ? null : sql`${JSON.stringify(patch.title)}::jsonb`}, title),
+      body = COALESCE(${patch.body === undefined ? null : sql`${JSON.stringify(patch.body)}::jsonb`}, body),
+      segment = COALESCE(${patch.segment === undefined ? null : sql`${JSON.stringify(patch.segment)}::jsonb`}, segment),
+      channel = COALESCE(${patch.channel ?? null}, channel),
+      scheduled_at = CASE
+        WHEN ${patch.scheduledAt === undefined} THEN scheduled_at
+        ELSE ${patch.scheduledAt ?? null}
+      END,
+      updated_at = now(), version = version + 1
+    WHERE id = ${campaignId}::uuid AND status = 'DRAFT'
+    RETURNING ${CAMPAIGN_COLUMNS}
+  `);
+  return rows.rows[0];
+}
+
+/**
+ * THE ACTIVATE ACT's writer (the platform lane): DRAFT or SCHEDULED →
+ * ACTIVE + the published_at stamp (the published-shape CHECK's own
+ * required shape — the guarded UPDATE lands published_at exactly when
+ * the status lands ACTIVE; a retired/completed row never matches, the
+ * caller's typed ladder refusal fires).
+ */
+export async function activateCampaign(
+  tx: TenantDb,
+  campaignId: string,
+): Promise<CampaignRow | undefined> {
+  const rows = await tx.execute<CampaignRow>(sql`
+    UPDATE announcement_campaigns SET
+      status = 'ACTIVE', published_at = now(),
+      updated_at = now(), version = version + 1
+    WHERE id = ${campaignId}::uuid AND status IN ('DRAFT', 'SCHEDULED')
+    RETURNING ${CAMPAIGN_COLUMNS}
+  `);
+  return rows.rows[0];
+}
+
+/** THE RETIRE ACT's writer (the platform lane): ACTIVE → RETIRED, the
+ * honest manual terminal (published_at KEPT — a retired campaign's
+ * delivery evidence stands). */
+export async function retireCampaign(
+  tx: TenantDb,
+  campaignId: string,
+): Promise<CampaignRow | undefined> {
+  const rows = await tx.execute<CampaignRow>(sql`
+    UPDATE announcement_campaigns SET
+      status = 'RETIRED', completed_at = now(),
+      updated_at = now(), version = version + 1
+    WHERE id = ${campaignId}::uuid AND status = 'ACTIVE'
+    RETURNING ${CAMPAIGN_COLUMNS}
+  `);
+  return rows.rows[0];
+}
+
+/**
+ * THE COMPLETE ACT's writer (the platform lane): ACTIVE → COMPLETED +
+ * the completed_at stamp — the delivery act's own terminal when every
+ * matching tenant of the pass is covered (published_at KEPT; the
+ * completed campaign stays deliverable for NEW matching tenants — the
+ * re-run is idempotent by the inbox dedupe law).
+ */
+export async function completeCampaign(
+  tx: TenantDb,
+  campaignId: string,
+): Promise<CampaignRow | undefined> {
+  const rows = await tx.execute<CampaignRow>(sql`
+    UPDATE announcement_campaigns SET
+      status = 'COMPLETED', completed_at = now(),
+      updated_at = now(), version = version + 1
+    WHERE id = ${campaignId}::uuid AND status = 'ACTIVE'
+    RETURNING ${CAMPAIGN_COLUMNS}
+  `);
+  return rows.rows[0];
+}
+
+/** The delivered_count increment (the platform lane — the delivery act's
+ * own counter: +1 per tenant whose pass landed at least one new
+ * delivery row; the evidence rows are the inbox/outbox registers' own). */
+export async function incrementCampaignDelivered(
+  tx: TenantDb,
+  campaignId: string,
+): Promise<void> {
+  await tx.execute(sql`
+    UPDATE announcement_campaigns SET
+      delivered_count = delivered_count + 1,
+      updated_at = now(), version = version + 1
+    WHERE id = ${campaignId}::uuid
+  `);
+}
+
+/** The sweep's ACTIVATION lane (the platform lane): the SCHEDULED
+ * campaigns whose scheduled_at has arrived (scheduled_at <= now),
+ * oldest schedule first — the daily sweep activates each of them in
+ * turn (the manual activate act shares the same writer). */
+export async function readDueScheduledCampaigns(
+  tx: TenantDb,
+  now: string,
+): Promise<CampaignRow[]> {
+  const rows = await tx.execute<CampaignRow>(sql`
+    SELECT ${CAMPAIGN_COLUMNS} FROM announcement_campaigns
+    WHERE status = 'SCHEDULED' AND scheduled_at IS NOT NULL
+      AND scheduled_at <= ${now}::timestamptz
+    ORDER BY scheduled_at, id
+  `);
+  return rows.rows;
+}
+
+/** The sweep's DELIVERY lane (the platform lane): the ACTIVE campaigns
+ * (the daily pass delivers each; the per-tenant dedupe makes the pass
+ * idempotent, so a growing fleet's NEW matching tenants receive the
+ * campaign on the next pass — the D-20 trial-nudge class's own
+ * reading). */
+export async function listActiveCampaigns(tx: TenantDb): Promise<CampaignRow[]> {
+  const rows = await tx.execute<CampaignRow>(sql`
+    SELECT ${CAMPAIGN_COLUMNS} FROM announcement_campaigns
+    WHERE status = 'ACTIVE'
+    ORDER BY published_at, id
+  `);
+  return rows.rows;
+}
+
+/** One page of the delivery pass's tenant fleet (the platform lane —
+ * the health sweep's own keyset shape, extended with the tenants.kind
+ * dim the segment's kind arm reads; the pages cover the whole ACTIVE
+ * fleet, the batch bound holds the working set). */
+export type CampaignFleetRow = {
+  tenantId: string;
+  createdAt: string;
+  kind: string;
+};
+
+export async function readCampaignFleetBatch(
+  tx: TenantDb,
+  after: { createdAt: string; tenantId: string } | undefined,
+  limit: number,
+): Promise<CampaignFleetRow[]> {
+  const rows =
+    after === undefined
+      ? await tx.execute<CampaignFleetRow>(sql`
+          SELECT id AS "tenantId", created_at::text AS "createdAt", kind
+          FROM tenants
+          WHERE status = 'ACTIVE'
+          ORDER BY created_at, id
+          LIMIT ${limit}
+        `)
+      : await tx.execute<CampaignFleetRow>(sql`
+          SELECT id AS "tenantId", created_at::text AS "createdAt", kind
+          FROM tenants
+          WHERE status = 'ACTIVE'
+            AND (created_at, id) > (${after.createdAt}::timestamptz, ${after.tenantId}::uuid)
+          ORDER BY created_at, id
+          LIMIT ${limit}
+        `);
+  return rows.rows;
+}
+
+// ---------------------------------------------------------------------------
+// PHASE-065 (W-276 — T-09, D-16): THE SEGMENT ARMS' PER-TENANT READS +
+// THE OWNER-USER ENUMERATION — every read below runs on the caller's
+// tx INSIDE the withTenantOnTx lane (the tenant GUC set on the shared
+// platform handle; subscriptions/tenant_settings/usage_events/
+// memberships are RLS tenant-isolated — the lane is what makes the
+// arms real, structurally).
+// ---------------------------------------------------------------------------
+
+/** The plan arm's read (the tenant lane): the CURRENT subscription's
+ * plan key — the newest non-CANCELLED subscription (the
+ * config-repository's findCurrentPlan precedent; a tenant with no
+ * subscription carries the honest NULL). */
+export async function readTenantPlanKey(
+  tx: TenantDb,
+): Promise<string | null> {
+  const rows = await tx.execute<{ planKey: string | null }>(sql`
+    SELECT p.key AS "planKey"
+    FROM subscriptions s
+    JOIN plans p ON p.id = s.plan_id
+    WHERE s.status <> 'CANCELLED'
+    ORDER BY s.created_at DESC LIMIT 1
+  `);
+  return rows.rows[0]?.planKey ?? null;
+}
+
+/** The feature arm's read (the tenant lane): the current plan's
+ * feature_keys (the plan-gated feature arms — the entitlement
+ * derivation's own source column; the newest non-CANCELLED
+ * subscription's plan). */
+export async function readTenantPlanFeatureKeys(
+  tx: TenantDb,
+): Promise<string[]> {
+  const rows = await tx.execute<{ featureKeys: string[] }>(sql`
+    SELECT p.feature_keys AS "featureKeys"
+    FROM subscriptions s
+    JOIN plans p ON p.id = s.plan_id
+    WHERE s.status <> 'CANCELLED'
+    ORDER BY s.created_at DESC LIMIT 1
+  `);
+  return rows.rows[0]?.featureKeys ?? [];
+}
+
+/** The locale arm's read (the tenant lane): the tenant's own
+ * general.default_locale setting (the registration's country-derived
+ * default — the tenant's own locale, the value the segment's locales
+ * arm matches; absent row = the honest 'ar' default the settings plane
+ * itself declares). */
+export async function readTenantLocale(tx: TenantDb): Promise<string> {
+  const rows = await tx.execute<{ locale: string | null }>(sql`
+    SELECT value#>>'{}' AS locale FROM tenant_settings
+    WHERE key = 'general.default_locale' LIMIT 1
+  `);
+  const locale = rows.rows[0]?.locale;
+  return locale === null || locale === undefined || locale === "" ? "ar" : locale;
+}
+
+/**
+ * THE OWNER-USER ENUMERATION (the tenant lane — the delivery's own
+ * audience): EVERY ACTIVE owner membership's user (id + email + locale),
+ * oldest membership first — the InboxService.ownerTarget read's own
+ * vocabulary WITHOUT its LIMIT 1 (a tenant may carry several owners;
+ * the campaign addresses them ALL — each owner's row deduped per
+ * (campaign, user), the uq_notifications_dedupe law).
+ */
+export type TenantOwnerUser = {
+  userId: string;
+  email: string;
+  locale: string;
+}
+
+export async function readTenantOwnerUsers(
+  tx: TenantDb,
+): Promise<TenantOwnerUser[]> {
+  const rows = await tx.execute<TenantOwnerUser>(sql`
+    SELECT u.id AS "userId", u.email, u.locale
+    FROM memberships m
+    JOIN users u ON u.id = m.user_id
+    JOIN roles r ON r.id = m.role_id AND r.tenant_id = m.tenant_id
+    WHERE m.tenant_id = erp.current_tenant_id() AND r.key = 'owner'
+      AND m.status = 'ACTIVE'
+    ORDER BY m.created_at
+  `);
+  return rows.rows;
+}
+
+/** The campaign email leg's idempotence probe (the tenant lane): has
+ * the (campaign, recipient) pair already enqueued an outbox row? (The
+ * inbox leg's idempotence is STRUCTURAL — uq_notifications_dedupe;
+ * the email leg's is THIS probe + the outbox's own documented
+ * at-least-once law; the probe runs inside the same per-tenant UoW,
+ * so the normal daily pass never double-enqueues.) */
+export async function campaignEmailAlreadyEnqueued(
+  tx: TenantDb,
+  campaignId: string,
+  recipient: string,
+): Promise<boolean> {
+  const rows = await tx.execute<{ exists: boolean }>(sql`
+    SELECT EXISTS (
+      SELECT 1 FROM outbound_messages
+      WHERE source_type = 'GROWTH_CAMPAIGN'
+        AND source_id = ${campaignId}::uuid
+        AND recipient = ${recipient}
+    ) AS exists
+  `);
+  return rows.rows[0]?.exists === true;
+}
+
+// ---------------------------------------------------------------------------
+// PHASE-065 (W-276 — T-09): THE TIPS SIGNAL READS — the frozen registry's
+// own closed signal set, resolved per tenant on the caller's tx INSIDE
+// the withTenantOnTx lane (the dashboard's session read enters the
+// caller's own tenant scope the same way).
+// ---------------------------------------------------------------------------
+
+/** The tenant's usage signals over the 30-day window (ONE query over
+ * usage_events — the distinct non-null module SET (the tips' own module
+ * arms — the breadth count derives at the service) + the per-key event
+ * counts of the closed vocabulary the tips predicates read). */
+export type TipUsageSignals = {
+  modules: string[];
+  reportRuns: number;
+  entityCreated: number;
+  featureAdopted: number;
+}
+
+export async function readTipUsageSignals(
+  tx: TenantDb,
+  since30: string,
+): Promise<TipUsageSignals> {
+  const rows = await tx.execute<TipUsageSignals>(sql`
+    SELECT
+      array_agg(DISTINCT module) FILTER (WHERE module IS NOT NULL) AS modules,
+      count(*) FILTER (WHERE event_key = 'report.run')::int AS "reportRuns",
+      count(*) FILTER (WHERE event_key = 'entity.created')::int AS "entityCreated",
+      count(*) FILTER (WHERE event_key = 'feature.adopted')::int AS "featureAdopted"
+    FROM usage_events
+    WHERE occurred_at >= ${since30}::timestamptz
+  `);
+  return rows.rows[0] ?? { modules: [], reportRuns: 0, entityCreated: 0, featureAdopted: 0 };
+}
+
+/** The first-invoice flag (the tenant lane): the tenant has at least
+ * one POSTED sales invoice (the reports-after-invoice tip's own
+ * signal — the posting engine's own truth, never a telemetry guess). */
+export async function readTenantHasPostedInvoice(tx: TenantDb): Promise<boolean> {
+  const rows = await tx.execute<{ exists: boolean }>(sql`
+    SELECT EXISTS (
+      SELECT 1 FROM sales_invoices WHERE status = 'POSTED'
+    ) AS exists
+  `);
+  return rows.rows[0]?.exists === true;
+}
+
+/** The stock-counts signal (the tenant lane): the tenant's stock-count
+ * rows ever (any status — the inventory tip's own "you use inventory
+ * but never counted" gap reads the register's existence, not its
+ * status ladder). */
+export async function readTenantStockCountCount(tx: TenantDb): Promise<number> {
+  const rows = await tx.execute<{ n: number }>(sql`
+    SELECT count(*)::int AS n FROM stock_counts
+  `);
+  return rows.rows[0]?.n ?? 0;
+}
+
+/** The active-user signal (the tenant lane): the tenant's ACTIVE
+ * memberships (the invite-team tip's own "a one-user tenant" gap). */
+export async function readTenantActiveUserCount(tx: TenantDb): Promise<number> {
+  const rows = await tx.execute<{ n: number }>(sql`
+    SELECT count(*)::int AS n FROM memberships WHERE status = 'ACTIVE'
+  `);
+  return rows.rows[0]?.n ?? 0;
+}

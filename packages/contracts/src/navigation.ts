@@ -2713,6 +2713,23 @@ export const NAV_ITEMS: readonly NavItem[] = [
     archetype: "dashboard",
     order: 106,
   },
+  // PHASE-065 (W-276 — T-09, dated 2026-12-18): the campaigns console's
+  // nav row — the operator's authoring + delivery board over the
+  // announcement campaigns (the D-16 law: the 062 substrate + the 041
+  // outbox only, never a second notification engine). The 059
+  // platform-console dual gates carried verbatim.
+  {
+    id: "platform.growth-campaigns",
+    parentGroup: "settings",
+    label: { ar: "حملات الإعلانات", en: "Announcement campaigns" },
+    icon: "megaphone",
+    route: "/platform/growth/campaigns",
+    permission: "growth.campaigns.manage",
+    featureKey: "platform.ops_console",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 107,
+  },
   // PHASE-029 (T11): the payroll module fills the pre-registered `hr` group
   // (NAVIGATION_MODEL §1 group 10 — الموظفون والرواتب / HR & Payroll; the
   // group row shipped at PHASE-013 with zero items, waiting for this

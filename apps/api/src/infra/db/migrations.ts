@@ -1634,6 +1634,26 @@ export const MIGRATIONS: readonly string[] = [
   // owned (the BYPASSRLS definer role — the 0240 ownership law),
   // EXECUTE to erp_app only.
   "0244_growth_adoption_folds",
+  // PHASE-065 (W-276 — T-09, dated 2026-12-18): 0245 the growth
+  // campaign-delivery DATA-ONLY slot (the 0235 data-only-correction
+  // precedent class; ZERO TABLES, ZERO FUNCTIONS — only the two closed
+  // CHECK vocabularies the campaign writer needs, widened WITH the
+  // writer per the same-increment law; the chain 244 → 245):
+  // §1 the notifications category union 26 → 27 — 'growth' joins BOTH
+  // CHECK domains (notifications.category +
+  // notification_prefs.category, the 0226 both-domains law): the
+  // campaign's in-app inbox rows ride the 062 InboxService under the
+  // category 'growth', the per-user channel preferences riding the
+  // SAME member (in-app off → no row; email off → no send — the
+  // substrate's own prefs law) · §2 the outbox source-type catalog —
+  // 'GROWTH_CAMPAIGN' joins ck_outbound_messages_source_type (the
+  // 0170/0235 precedent): the campaign's EMAIL leg carries
+  // (source_type, source_id) = ('GROWTH_CAMPAIGN', the campaign id) —
+  // the outbox row IS the campaign's email delivery evidence (the
+  // PAYMENT_LINK/CARRIER_SHIPMENT/REPORT_ALERT/POS_E_RECEIPT/
+  // AI_COST_ALERT delivery-evidence seam class), the idempotence
+  // probe reading on the triple (source_type, source_id, recipient).
+  "0245_growth_campaign_delivery",
 ];
 
 /**

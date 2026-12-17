@@ -1,0 +1,37 @@
+import { describe, expect, it } from "vitest";
+
+/**
+ * PHASE-065 (W-276 — T-09) — THE CAMPAIGNS CONSOLE'S NAV ROW (the
+ * platform-growth-nav-rows pattern verbatim — the NAV_ITEMS contract is
+ * BINDING data): the declared row's exact shape + the successor slot
+ * after platform.growth-analytics.
+ */
+import { NAV_ITEMS } from "@erp/contracts";
+
+function rowByRoute(route: string) {
+  return NAV_ITEMS.find((item) => item.route === route);
+}
+
+describe("PHASE-065 W-276 — the campaigns console's navigation row (NAV_ITEMS)", () => {
+  it("(a) the declared row carries the exact id, route, feature key and permission", () => {
+    expect(rowByRoute("/platform/growth/campaigns")).toMatchObject({
+      id: "platform.growth-campaigns",
+      parentGroup: "settings",
+      permission: "growth.campaigns.manage",
+      featureKey: "platform.ops_console",
+      branchScoped: false,
+      archetype: "list-search",
+    });
+  });
+
+  it("(b) the row orders after platform.growth-analytics (the W-274 row's successor slot)", () => {
+    const analytics = NAV_ITEMS.find((item) => item.id === "platform.growth-analytics");
+    const campaigns = NAV_ITEMS.find((item) => item.id === "platform.growth-campaigns");
+    expect(analytics?.order).toBe(106);
+    expect(campaigns?.order).toBe(107);
+  });
+
+  it("(c) the row count pins 205 (the 065 growth additions: +1 W-274, +1 W-276)", () => {
+    expect(NAV_ITEMS).toHaveLength(205);
+  });
+});

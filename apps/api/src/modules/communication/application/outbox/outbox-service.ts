@@ -110,7 +110,20 @@ export type OutboxSourceType =
   // notice is not bound to a source document, the 056/057/061
   // delivery-evidence seams carry document ids; this seam carries the
   // tenant's own cost state).
-  | "AI_COST_ALERT";
+  | "AI_COST_ALERT"
+  // PHASE-065 (W-276 — T-09, D-16, migration 0245 — the 0170/0235
+  // data-only widening precedent, ordered WITH THE WRITER): the growth
+  // campaign EMAIL leg's delivery-evidence seam — every campaign email
+  // carries (source_type, source_id) = ('GROWTH_CAMPAIGN', the
+  // campaign's id); the outbox row IS the campaign's email delivery
+  // evidence (the PAYMENT_LINK/CARRIER_SHIPMENT/REPORT_ALERT/
+  // POS_E_RECEIPT delivery-evidence seam class), and the delivery's
+  // idempotence probe reads on the triple (source_type, source_id,
+  // recipient). The generic 'NOTIFICATION' member deliberately does
+  // NOT carry this seam: a campaign email is a platform-authored
+  // broadcast act with its own evidence row class, never a
+  // notification-driven transactional send.
+  | "GROWTH_CAMPAIGN";
 
 /** The enqueue input: everything RESOLVED (the caller renders templates). */
 export interface OutboxEnqueueInput {

@@ -34,6 +34,14 @@
  * honest refusal when the tenant id resolves to no register row; the
  * advisory register never fabricates a score for a tenant that does
  * not exist, never surfaces the FK violation raw).
+ *
+ * PHASE-065 (W-276 — T-09, D-16) extension: THE CAMPAIGN family's
+ * typed floors — the authoring input floor (CampaignContentInvalidError:
+ * the bilingual pair + the caps + the segment arms), the status
+ * ladder's guards (CampaignStatusInvalidError: the typed refusal for
+ * every illegal move on the DRAFT → SCHEDULED → ACTIVE → COMPLETED |
+ * RETIRED ladder, the published-shape CHECK's own runtime arm), and
+ * the honest not-found (CampaignNotFoundError — A7 parity).
  */
 import { DomainError } from "@erp/domain-core";
 
@@ -301,6 +309,62 @@ export class HealthTenantNotFoundError extends DomainError {
       "HEALTH_TENANT_NOT_FOUND",
       `No tenant resolves for the health recompute ('${tenantId}') / لا يوجد مستأجر بهذا المعرف لإعادة حساب الصحة`,
       { tenantId },
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// PHASE-065 (W-276 — T-09, D-16): the announcement campaign family's
+// typed guards (the authoring floor + the status ladder + the honest
+// not-found).
+// ---------------------------------------------------------------------------
+
+/**
+ * The campaign authoring input floor (the bilingual pair + the caps +
+ * the segment arms — the zod-validated shape's own typed refusal: a
+ * missing locale, an over-cap member, or an unknown segment arm is
+ * refused typed at the service, never a raw zod error at the wire or a
+ * DB CHECK surfaced raw; 422).
+ */
+export class CampaignContentInvalidError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "CAMPAIGN_CONTENT_INVALID",
+      `The campaign content is invalid: ${detail} (the bilingual {ar,en} title/body pair is required in full, both locales, within the caps; the segment carries only the known arms) / محتوى الحملة غير صالح: الزوج الثنائي للعنوان والمتن مطلوب كاملًا بلغتيه ضمن الحدود المسموحة",`,
+      { detail },
+    );
+  }
+}
+
+/**
+ * The status ladder's typed guard (0237's own DRAFT → SCHEDULED →
+ * ACTIVE → COMPLETED | RETIRED ladder + the published-shape CHECK's
+ * runtime arm: activate lands published_at exactly when the status
+ * lands ACTIVE/COMPLETED, retire/completed never clear it; every
+ * illegal move — authoring a non-DRAFT row, retiring a DRAFT,
+ * activating a RETIRED row — is refused typed, never a silent
+ * no-op; 409).
+ */
+export class CampaignStatusInvalidError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "CAMPAIGN_STATUS_INVALID",
+      `The campaign status transition is invalid: ${detail} (the ladder is DRAFT → SCHEDULED → ACTIVE → COMPLETED | RETIRED; published campaigns never re-enter the authoring plane) / انتقال حالة الحملة غير صالح: السلم مسودة فمجدولة فنشطة فمكتملة أو متقاعدة",`,
+      { detail },
+    );
+  }
+}
+
+/**
+ * The campaign id does not resolve on the 0237 register (A7 parity —
+ * the console's every act probes the row first; 404).
+ */
+export class CampaignNotFoundError extends DomainError {
+  constructor(campaignId: string) {
+    super(
+      "CAMPAIGN_NOT_FOUND",
+      `No announcement campaign resolves for '${campaignId}' / لا توجد حملة إعلانات بهذا المعرف`,
+      { campaignId },
     );
   }
 }

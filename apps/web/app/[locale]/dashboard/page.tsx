@@ -15,6 +15,7 @@ import { ErrorState } from "../../../components/client-ui";
 import { AppShell } from "../../../components/app-shell";
 import { OwnerDashboard } from "../../../components/owner-dashboard";
 import { HomeTour } from "../../../components/home-tour";
+import { TipsStrip } from "../../../components/tips-strip";
 import { RetryButton } from "../../../components/retry-button";
 import { getDictionary, isLocale, type Locale } from "../../../i18n/dictionaries";
 import type {
@@ -103,6 +104,10 @@ export default async function DashboardPage({
             engine; auto-starts once per user, the replay door at the
             help center). */}
         <HomeTour locale={localeValue} />
+        {/* PHASE-065 (W-276 — T-09): the usage-signal tips strip (the
+            growth.tips flag gates the API — a feature-off read renders
+            nothing). */}
+        <TipsStrip locale={localeValue} />
       </>
     );
   }

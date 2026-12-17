@@ -10485,6 +10485,56 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/platform/growth/health-board",
     permission: "growth.analytics.view",
   },
+  // PHASE-065 (W-276 — T-09, D-16 THE CAMPAIGN LAW, dated 2026-12-18):
+  // THE ANNOUNCEMENT CAMPAIGNS CONSOLE — the platform-OPERATOR plane
+  // over the 0237 announcement_campaigns register (the bilingual
+  // campaign authoring + the segment builder + the delivery ladder):
+  // GET /api/v1/platform/growth/campaigns — the board (the closed
+  // status ladder's own ?status filter, newest first) · POST
+  // /api/v1/platform/growth/campaigns — the authoring act (the
+  // bilingual {ar,en} title/body pair, BOTH locales required — the
+  // typed content refusal on a missing locale; the five-arm segment
+  // {plans, locales, minUsageModules, featureKeys, tenantKinds}; the
+  // IN_APP | IN_APP_EMAIL channel; the optional schedule → DRAFT or
+  // SCHEDULED) · PATCH /api/v1/platform/growth/campaigns/:id — the
+  // DRAFT-plane authoring update + the ladder's manual transition acts
+  // (the action field: activate — DRAFT/SCHEDULED → ACTIVE +
+  // published_at, the 0237 published-shape CHECK's own required shape
+  // — and retire — ACTIVE → RETIRED, the honest manual terminal) ·
+  // POST /api/v1/platform/growth/campaigns/:id/deliver — THE MANUAL
+  // DELIVERY ACT (the same implementation the daily 06:00 UTC sweep
+  // rides, the F-7 one-path law: the matching tenants' OWNER users get
+  // the 062 InboxService in-app rows under the 0245-seeded 'growth'
+  // category + the 041 outbox EMAIL leg where the channel says
+  // IN_APP_EMAIL — ('GROWTH_CAMPAIGN', the campaign id) — never a
+  // second notification engine; idempotent per (campaign, user) by the
+  // uq_notifications_dedupe law). All four on the 0239-seeded
+  // growth.campaigns.manage key (matrix §3.41: platform_admin template
+  // ONLY, never tenant-assignable) + @PlatformScope (the console
+  // plane's GUC) + ZERO new permission keys (the 0239 drift 483
+  // unchanged) + NO feature flag (the console plane is never
+  // feature-gated — the 059 law). ROUTE_PERMISSIONS 1,808 → 1,812
+  // (+4 — the campaigns console family).
+  {
+    method: "GET",
+    path: "/api/v1/platform/growth/campaigns",
+    permission: "growth.campaigns.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/platform/growth/campaigns",
+    permission: "growth.campaigns.manage",
+  },
+  {
+    method: "PATCH",
+    path: "/api/v1/platform/growth/campaigns/:id",
+    permission: "growth.campaigns.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/platform/growth/campaigns/:id/deliver",
+    permission: "growth.campaigns.manage",
+  },
 ];
 
 /**
@@ -10605,6 +10655,24 @@ export const SESSION_ROUTES: readonly { method: string; path: string }[] = [
   // on the distribution family's own key.
   // SESSION_ROUTES 72 → 73.
   { method: "GET", path: "/api/v1/ux/maps/config" },
+  // PHASE-065 (W-276 — T-09, D-16, dated 2026-12-18): THE TIPS
+  // SELF-SURFACE — the tenant dashboard's contextual one-liner strip:
+  // GET /api/v1/growth/tips evaluates the FROZEN TIPS REGISTRY (TEN
+  // members, bilingual, closed trigger conditions — no registry overlap
+  // with the 062 help center) over the CALLER'S OWN tenant signals
+  // (the active tenant of the session, never a body member — the
+  // notifications self-plane pattern). SESSION route + the
+  // growth.tips FEATURE FLAG (the 0239-seeded all-plans flag — a
+  // flag-off tenant's read fails closed at the decorator and the web
+  // strip renders NOTHING, never a half shell); NO permission key
+  // (the BR-039 derived-only class: every tenant member reads their
+  // own tenant's advisory one-liners). ADVISORY ONLY — never an
+  // entitlement input, never a billing input, never a workflow
+  // trigger. SESSION_ROUTES 74 → 75 (the standing file count was
+  // verified at 74 before this edit — the work order's "73 → 74"
+  // premise was off by one, disclosed here; the count re-derived from
+  // the file both sides of this diff).
+  { method: "GET", path: "/api/v1/growth/tips" },
   // PHASE-004: BR-039 derived-only UI payload — every tenant member reads it.
   { method: "GET", path: "/api/v1/tenancy/entitlements" },
   // PHASE-015: BR-039 derived-only effective config (L6 overlay + L9

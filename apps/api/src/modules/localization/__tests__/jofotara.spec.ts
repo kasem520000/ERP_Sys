@@ -485,6 +485,13 @@ describe("PHASE-063 W-240 — (7) the registry rows", () => {
     // reporting engine in the operator's session on the same
     // growth.analytics.view key) — re-anchored in the SAME increment
     // that adds the rows (the standing discipline).
-    expect(ROUTE_PERMISSIONS).toHaveLength(1_808);
+    // PHASE-065 (W-276, dated 2026-12-18): the pin re-anchored 1,808 →
+    // 1,812 — this wave's announcement campaigns console family (the
+    // board + the authoring act + the update/transition act + the
+    // manual delivery act, all four on the 0239-seeded
+    // growth.campaigns.manage key under @PlatformScope) — re-anchored
+    // in the SAME increment that adds the rows (the standing
+    // discipline).
+    expect(ROUTE_PERMISSIONS).toHaveLength(1_812);
   });
 });

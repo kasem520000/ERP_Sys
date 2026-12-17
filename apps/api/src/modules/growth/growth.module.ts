@@ -58,6 +58,19 @@
  * ROUTE_PERMISSIONS 1,806 → 1,808). No new imports: the engine edge
  * is the W-274 ReportingCoreModule one, the one-import law stands.
  *
+ * PHASE-065 (W-276 — T-09, D-16): THE CAMPAIGNS + TIPS join — the
+ * announcement campaign service (the authoring + the activate/retire
+ * ladder + THE DELIVERY ACT through the 062 InboxService in-app leg
+ * and the 041 outbox EMAIL leg — never a second notification engine)
+ * + the tips engine (the FROZEN registry's evaluation at the session
+ * surface) + the campaigns console API (@PlatformScope + the 0239-
+ * seeded growth.campaigns.manage key, ROUTE_PERMISSIONS 1,808 → 1,812)
+ * + the delivery sweep's registration (the daily 06:00 UTC lane —
+ * this module's OnModuleInit now registers the family's SECOND
+ * queue; the campaign substrate is instantiated INSIDE the service
+ * (new InboxService + new OutboxService — the pos-sale-service
+ * precedent), so NO new Nest module edge: the one-import law stands).
+ *
  * The module's import law, amended ONCE and disclosed (W-272), then
  * amended a second time under the W-189 engine-down precedent
  * (W-274, above): the family carries exactly TWO imports —
@@ -83,13 +96,18 @@ import { TelemetrySettingsController } from "./presentation/telemetry-settings.c
 import { HealthConsoleController } from "./presentation/health-console.controller";
 import { RevenueConsoleController } from "./presentation/revenue-console.controller";
 import { AdoptionConsoleController } from "./presentation/adoption-console.controller";
+import { CampaignConsoleController } from "./presentation/campaign-console.controller";
+import { TipsController } from "./presentation/tips.controller";
 import { ReferralService } from "./application/referral-service";
 import { PartnerService } from "./application/partner-service";
 import { PartnerPortalService } from "./application/partner-portal-service";
 import { TelemetryService } from "./application/telemetry-service";
 import { HealthScoringService } from "./application/health-service";
+import { CampaignService } from "./application/campaign-service";
+import { TipsService } from "./application/tips-service";
 import { TelemetrySessionInterceptor } from "./infrastructure/telemetry-session.interceptor";
 import { registerGrowthHealthSweepJob } from "./infrastructure/health-sweep.job";
+import { registerGrowthCampaignsSweepJob } from "./infrastructure/campaign-sweep.job";
 
 @Module({
   imports: [AuditModule, ReportingCoreModule],
@@ -101,6 +119,8 @@ import { registerGrowthHealthSweepJob } from "./infrastructure/health-sweep.job"
     HealthConsoleController,
     RevenueConsoleController,
     AdoptionConsoleController,
+    CampaignConsoleController,
+    TipsController,
   ],
   providers: [
     ReferralService,
@@ -111,6 +131,13 @@ import { registerGrowthHealthSweepJob } from "./infrastructure/health-sweep.job"
     // board read (dependency-free: the store + the tenant-context lanes
     // + the frozen module universe constant).
     HealthScoringService,
+    // PHASE-065 (W-276 — T-09, D-16): the announcement campaign engine —
+    // the authoring + the status ladder + THE DELIVERY ACT (the 062
+    // in-app leg + the 041 EMAIL leg instantiated INSIDE the service —
+    // never a Nest module edge) + the sweep lane + the tips engine (the
+    // frozen registry's evaluation — both plain providers).
+    CampaignService,
+    TipsService,
     // The audited settings instance (the factory injects the existing
     // trail's service; the emit-only TELEMETRY_EMITTER singleton lives
     // at the application module's own scope for the non-Nest seams).
@@ -123,11 +150,12 @@ import { registerGrowthHealthSweepJob } from "./infrastructure/health-sweep.job"
     // APP_INTERCEPTOR mount, order-independent by construction.
     { provide: APP_INTERCEPTOR, useClass: TelemetrySessionInterceptor },
   ],
-  exports: [ReferralService, PartnerService, PartnerPortalService, TelemetryService, HealthScoringService],
+  exports: [ReferralService, PartnerService, PartnerPortalService, TelemetryService, HealthScoringService, CampaignService],
 })
 export class GrowthModule implements OnModuleInit {
   constructor(
     @Inject(HealthScoringService) private readonly health: HealthScoringService,
+    @Inject(CampaignService) private readonly campaigns: CampaignService,
   ) {}
 
   /**
@@ -138,8 +166,16 @@ export class GrowthModule implements OnModuleInit {
    * takes the module down, the next boot re-registers; the worker
    * entry runs the SAME implementation the console's run-now + the
    * specs drive — the F-7 one-path law).
+   *
+   * PHASE-065 (W-276 — T-09, D-16): THE CAMPAIGN DELIVERY SWEEP joins —
+   * the daily 06:00 UTC lane (the scheduled campaigns activate at
+   * their scheduled_at + the ACTIVE campaigns deliver, the same
+   * degraded-boot discipline; the worker entry runs the SAME
+   * implementation the console's manual acts drive — the F-7
+   * one-path law).
    */
   async onModuleInit(): Promise<void> {
     await registerGrowthHealthSweepJob(this.health).catch(() => undefined);
+    await registerGrowthCampaignsSweepJob(this.campaigns).catch(() => undefined);
   }
 }
