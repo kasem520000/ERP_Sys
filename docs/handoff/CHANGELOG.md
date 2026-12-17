@@ -1,4 +1,44 @@
-> **Status:** LIVING DOCUMENT — append-only, newest first · **Updated:** 2026-12-15 (**PHASE-063 COMPLETE — GULF & ARABIC DIFFERENTIATORS CLOSED; THE FOURTH WAVE-4 PILLAR DELIVERED (CR-33)** — the newest entry below; the ID_LEDGER verified **implemented G 79 · INV 44 · BR 108** — G-79 (the murabaha non-interest consistency) landed ATOMIC with its W-238 writer; INV-045 stays PHASE-064's; earlier: PHASE-062 COMPLETE 2026-12-13…15 (the third Wave-4 pillar — CR-32) · PHASE-061 COMPLETE 2026-12-13 (the second Wave-4 pillar — CR-31) · PHASE-060 COMPLETE 2026-12-12 (the Wave-4 opener — CR-30; the honest gap note recorded there: the 049…058 closure entries were never recorded in this changelog — each phase's canonical record is its completion report) · PHASE-059 COMPLETE 2026-12-11 (the Stage-14 "enterprise" gate — CR-38's four pillars))
+> **Status:** LIVING DOCUMENT — append-only, newest first · **Updated:** 2026-12-18 (**PHASE-064 COMPLETE — AI COPILOT & INTELLIGENT AUTOMATION CLOSED; THE FIFTH WAVE-4 PILLAR DELIVERED (CR-34 — THE FORMAL NON-GOAL-#9 REVERSAL)** — the newest entry below; the ID_LEDGER verified **implemented G 79 · INV 45 · BR 108** — INV-045 (the AI guardrail invariants) landed ATOMIC with its W-250 writer; no other id written this phase; earlier: PHASE-063 COMPLETE 2026-12-15 (the fourth Wave-4 pillar — CR-33); PHASE-062 COMPLETE 2026-12-13…15 (the third Wave-4 pillar — CR-32) · PHASE-061 COMPLETE 2026-12-13 (the second Wave-4 pillar — CR-31) · PHASE-060 COMPLETE 2026-12-12 (the Wave-4 opener — CR-30; the honest gap note recorded there: the 049…058 closure entries were never recorded in this changelog — each phase's canonical record is its completion report) · PHASE-059 COMPLETE 2026-12-11 (the Stage-14 "enterprise" gate — CR-38's four pillars))
+
+- 2026-12-18 — **PHASE-064 COMPLETE — AI COPILOT & INTELLIGENT
+  AUTOMATION CLOSED; THE FIFTH WAVE-4 PILLAR DELIVERED (CR-34 — THE FORMAL
+  NON-GOAL-#9 REVERSAL)**
+  (W-247…W-264, every step pushed at its own commit under the standing order
+  «عند الانتهاء من أي خطوة ادفعها إلى المستودع»; the W-265 closure on the
+  W-264 gates head `b83b4757`). **The guarded AI family now exists**: the
+  migration chain **0233–0235** (the chain 232 → **235** — the FOUR
+  tenant-scoped tables + the data-only grants block + the honest outbox
+  source-type extension, every slot disclosed) — **INV-045 ATOMIC at
+  W-250**: no AI posting authority; mandatory human confirmation under the
+  confirming user's identity; every call permission-scoped + audited
+  (`ai_interactions`); every call cost-accounted with the tenant-cap hard
+  stop (`ai_cost_ledgers`); the opt-in DEFAULT OFF on every plan. The
+  **model-adapter port** (provider config as data; the scripted +
+  http-openai providers; the two-provider golden proof with zero
+  feature-code changes; the no-training contract clause) beneath the
+  **Arabic-first copilot** (the five whitelisted READ tools with per-call
+  permission re-checks, source links + drill-down, the typed refusal, no
+  financial advice), the **supplier-invoice OCR** (per-field confidence →
+  the AP DRAFT through the EXISTING service — never auto-posted), the
+  **invoice-by-email intake** (the signature-verified PUBLIC webhook —
+  PUBLIC_ROUTES 33 → 34, the one widening), the **deterministic
+  suggesters** (GL classification · bank-match · seasonality-aware
+  reorder · cash-flow prediction · anomaly detection feeding the 058
+  queue — the recorded accept/reject ledger the learning loop), the
+  **narration + voice assists** (the labeled «سرد مولَّد» beneath the
+  numbers; the quick-form fill with mandatory confirmation — no audio
+  bytes persisted), the **three admin boards** (suggestions review · AI
+  settings · AI audit — NAV_ITEMS 198 → **203**, the EIGHTEENTH group),
+  and the **ai.activity-report** (the registry 159 → **160**, the window
+  62 → **63**). The final constants: the drift **477 = 477** ·
+  ROUTE_PERMISSIONS **1,792** + SESSION_ROUTES 73 + PUBLIC_ROUTES 34 ·
+  i18n **11,397 = 11,397** + mobile **371** (the AI family online-only —
+  CR-36 g N/A-recorded) · the battery **3,867** · the DB sweep
+  **6,482/6,482** at the final head. The full history in the completion
+  report `docs/implementation/phases/reports/PHASE-064-COMPLETION.md`
+  (the wave ledger with every commit; the W-264 seven honest disclosures
+  each repaired + re-proven in the same increment). NOT production
+  approval — تسليم لا قبول.
 
 - 2026-12-15 — **PHASE-063 COMPLETE — GULF & ARABIC DIFFERENTIATORS CLOSED;
   THE FOURTH WAVE-4 PILLAR DELIVERED (CR-33)**

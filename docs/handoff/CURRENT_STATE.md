@@ -1,6 +1,44 @@
 # Current State
 
-> **Status:** LIVING DOCUMENT — updated at every phase completion · **Updated:** 2026-12-15 (**PHASE-063 — Gulf & Arabic Differentiators delivered; the fourth Wave-4 pillar closed (CR-33)** — the 063 section below; the ID_LEDGER verified: implemented **G 79 · INV 44 · BR 108** — G-79 (the murabaha non-interest consistency) landed ATOMIC with its W-238 writer, INV-045 stays 064's; earlier: PHASE-062 delivered 2026-12-13…15 (the third Wave-4 pillar — CR-32) · PHASE-061 delivered 2026-12-13 (the second Wave-4 pillar — CR-31) · PHASE-060 delivered 2026-12-12 (the Wave-4 opener — CR-30) · PHASE-059 delivered 2026-12-11 (the Stage-14 gate closed — CR-38's four pillars); the honest gap note carried: the 039…058 sections were never recorded here (the doc-drift the 059 master plan §0b named) — each phase's canonical record is its completion report under docs/implementation/phases/reports/; the section backfill rides the owner's dispatch; earliest recorded: PHASE-038 delivered 2026-11-10)
+> **Status:** LIVING DOCUMENT — updated at every phase completion · **Updated:** 2026-12-18 (**PHASE-064 — AI Copilot & Intelligent Automation delivered; the fifth Wave-4 pillar closed (CR-34 — the formal non-goal-#9 reversal)** — the 064 section below; the ID_LEDGER verified: implemented **G 79 · INV 45 · BR 108** — INV-045 (the AI guardrail invariants) landed ATOMIC with its W-250 writer; earlier: PHASE-063 delivered 2026-12-15 (the fourth Wave-4 pillar — CR-33) — the 063 section below; the ID_LEDGER verified: implemented **G 79 · INV 44 · BR 108** — G-79 (the murabaha non-interest consistency) landed ATOMIC with its W-238 writer, INV-045 stays 064's; earlier: PHASE-062 delivered 2026-12-13…15 (the third Wave-4 pillar — CR-32) · PHASE-061 delivered 2026-12-13 (the second Wave-4 pillar — CR-31) · PHASE-060 delivered 2026-12-12 (the Wave-4 opener — CR-30) · PHASE-059 delivered 2026-12-11 (the Stage-14 gate closed — CR-38's four pillars); the honest gap note carried: the 039…058 sections were never recorded here (the doc-drift the 059 master plan §0b named) — each phase's canonical record is its completion report under docs/implementation/phases/reports/; the section backfill rides the owner's dispatch; earliest recorded: PHASE-038 delivered 2026-11-10)
+
+> **PHASE-064 (2026-12-18) — AI Copilot & Intelligent Automation — COMPLETE**
+> (Blueprint v3.0 wave 4 / CR-34 — the fifth Wave-4 pillar, the formal
+> reversal of the documented non-goal #9): migrations **0233–0235**
+> (schema_version **235** — the FOUR-table core 0233 [ai_settings ·
+> ai_interactions · ai_suggestions · ai_cost_ledgers, all RLS-monopolized
+> with the OA-06 EXPLAIN budgets] + the data-only grants 0234 [the FIVE
+> permission keys + the THREE underscore feature flags, owner 5 /
+> accountant 3 / the other templates none] + the data-only outbox
+> source-type extension 0235 [the cost-cap operator notice's seam — the
+> honest D-01 re-bind disclosed at its claim site]) — **INV-045 (the AI
+> guardrail invariants) landed ATOMIC with its W-250 writer**: no AI
+> subsystem holds posting authority; human confirmation mandatory under
+> the confirming user's identity; every call permission-scoped and
+> recorded; every call cost-accounted with the tenant-cap hard stop; the
+> opt-in DEFAULT OFF on every plan. **The model-adapter port** (the
+> scripted + http-openai providers, config as data, the no-training
+> contract clause, the two-provider golden proof) beneath the
+> **Arabic-first copilot** (the whitelisted READ tools with per-call
+> permission re-checks + source links + the typed refusal), the **OCR
+> pipeline + review board** (per-field confidence → the AP DRAFT through
+> the EXISTING service, never auto-posted), the **invoice-by-email
+> intake** (the signature-verified PUBLIC webhook — PUBLIC_ROUTES' one
+> widening 33 → 34), the **deterministic suggesters** (GL classification ·
+> bank-match · seasonality-aware reorder · cash-flow prediction · anomaly
+> detection feeding the 058 queue — the recorded accept/reject ledger the
+> learning loop, never silent weights), **narration + voice** (the labeled
+> «سرد مولَّد» narration; the quick-form fill with mandatory confirmation —
+> the transcript IS the record), the **three admin boards** (suggestions ·
+> settings · audit — NAV_ITEMS 198 → 203, the EIGHTEENTH group), and the
+> **ai.activity-report** (the registry 159 → 160, the window 62 → 63). The
+> W-264 full gates at the 493 head: the chain 235 from zero ×2 + the DB
+> sweep **6,482/6,482** + the battery **3,867** + typecheck/lint 8/8 +
+> every CLI incl. depcruise 0/3,449 + the three boundary negatives + the
+> INV-045 teeth re-proven — the W-264 seven honest disclosures each
+> repaired + re-proven in the same increment. The live-provider
+> configuration is the owner's own operational act; the mobile clients
+> untouched (the AI family online-only — CR-36 g N/A-recorded, row #45).
 
 > **PHASE-063 (2026-12-15) — Gulf & Arabic Differentiators — COMPLETE**
 > (Blueprint v3.0 wave 4 / CR-33 — the fourth Wave-4 pillar): migrations

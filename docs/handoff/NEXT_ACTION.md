@@ -1,8 +1,27 @@
 # Next Action
 
 > **Status:** LIVING DOCUMENT — updated at every phase completion ·
-> **Updated:** 2026-12-15 (**PHASE-063 (Gulf & Arabic Differentiators) COMPLETE —
-> DELIVERED 2026-12-15** (W-229…W-244, every step pushed at its own commit under
+> **Updated:** 2026-12-18 (**PHASE-064 (AI Copilot & Intelligent Automation) COMPLETE —
+> DELIVERED 2026-12-18** (W-247…W-264, every step pushed at its own commit under
+> the standing order «عند الانتهاء من أي خطوة ادفعها إلى المستودع»; the W-265
+> closure + the W-266 archive `ERP_PLATFORM_PHASE064.zip` + the tag `phase/064`;
+> the W-264 full local gates at the **493-catalog head** — the TWENTY isolates
+> standalone-first + the **235-chain from zero twice** (both CHAIN_235_APPLIED
+> with the 0234 grants + three-flags proof at drift 477) + the 63-part DB sweep
+> **6,482 GREEN**, 0 failed, 0 skipped (the reconciliation exact: the 063 close
+> 6,257 + smoke +24 + the seven AI parts e9–e15 +69) + the battery 3,867 +
+> typecheck 8/8 + lint 8/8 + every CLI incl. depcruise 0 violations/3,449
+> modules clean + the three boundary negatives' teeth proven + **the W-264 seven
+> disclosures each repaired + re-proven in the same increment** (the
+> tax-calendar date-boundary membership catch · the chromium-headless-shell
+> provisioning miss · the T-04 statement-tier transient adjudicated per the
+> W-244 soak class · the ui 17-group pin-site lag · the W-263 chain-count
+> authoring error corrected · the history-secrets state dedup · the tax-sweep
+> evidence slip); **the ID_LEDGER verified: implemented G 79 · INV 45 · BR 108 —
+> INV-045 (the AI guardrail invariants) landed ATOMIC with its W-250 writer
+> (لا كتابة خارجها)**; the live-provider configuration the owner's own
+> operational act; earlier: the PHASE-063 closure 2026-12-15 (the archive + the
+> tag `phase/063` at `d4fde932`))** (W-229…W-244, every step pushed at its own commit under
 > the standing order «عند الانتهاء من أي خطوة ادفعها إلى المستودع»; the W-245
 > closure + the W-246 archive `ERP_PLATFORM_PHASE063.zip` + the tag `phase/063`;
 > the W-244 full local gates at the **489-catalog head** — the TWENTY isolates
@@ -24,65 +43,60 @@
 
 ## The single next action
 
-**PHASE-064 (AI Copilot & Intelligent Automation) — the owner's dispatch
+**PHASE-065 (Growth Platform & Customer Success) — the owner's dispatch
 awaited**, each step pushed at its own commit under the owner's standing
 orders («عند الانتهاء من أي خطوة ادفعها إلى المستودع» · «تسليم لا قبول»):
 
-1. **The master-plan-first protocol** on the PHASE-063 closure head —
-   `agent-ctx/PHASE-064-MASTER-PLAN.md` (the plan-first precedent: the canon
+1. **The master-plan-first protocol** on the PHASE-064 closure head —
+   `agent-ctx/PHASE-065-MASTER-PLAN.md` (the plan-first precedent: the canon
    task spine + the settled readings + the honest migration inventory + the
-   reservations per the ID_LEDGER §2 row — **INV-045 (the AI suggestion
-   ledger's auditable provenance, per its reservation wording) is 064's own
-   allocation; the neighbor phases' ids are never written there, لا كتابة
+   reservations per the ID_LEDGER §2 — **065 writes only its own allocated
+   ids; the neighbor phases' ids are never written there, لا كتابة
    خارجها**);
-2. **The register's scope** (COMPLETENESS_ROADMAP §6.3, Wave 4 — CR-34: the
-   formal reversal of the documented non-goal #9 — DF-25…DF-35 · UX-20 ·
-   PP-16 · G-07 + **R-15 (invoice-by-email, the v3.2/CR-50 extension)**):
-   the **Arabic-first copilot** (the conversational assistant over
-   whitelisted READ tool-calling — GL balance, customer statement, stock
-   availability, top items, aging — every answer with source links +
-   drill-down; the copilot refuses rather than improvises; no free-form SQL,
-   no financial advice) + **the OCR supplier-invoice ingestion** (photo/PDF →
-   AP **drafts** with per-field confidence scores + human confirmation —
-   never auto-posted; partner matching proposes, the user disposes; every
-   extraction an audited `ai_suggestions` row) + the **suggesters** (GL
-   account classification from the tenant's own history · bank-match fuzzy
-   pairings executing the EXISTING reconciliation flow · **smart reorder
-   recommendations via the 063 season demand profiles layered on the 043
-   engine** · cash-flow prediction as an advisory forecast panel · anomaly
-   detection feeding the 058 fraud case queue — advisory, never blocking) +
-   the **narration & voice** (Arabic report narration beneath the numbers ·
-   the «why this entry exists» narrative as the AI-assisted extension of the
-   062 deterministic narrative · Arabic voice entry assist into quick forms)
-   + **invoice-by-email** (the inbound front door to the OCR queue);
-3. **The transferred open items ride their records** (the 063 completion
-   report §5): **the Tafqeet native-Arabic reviewer sign-off — the owner's
-   own act** (the golden set is machine-green; the review packet prepared at
-   `audit-evidence/phase063-plan/w234-tafqeet-review-table.md`; the sign-off
-   flips only through the record's §4 protocol — the legal cheque line
-   renders nothing until it does) + **the JoFotara GATE's owner-driven live
-   path** (the four unmet gates recorded at the stub's own GATE surface —
-   the verification lift never a silent one) + the standing transfers (the
-   physical hardware acks + the TestFlight upload as the owner's on-site
-   checklist · the hosted-load obligations riding PERFORMANCE_TEST_PLAN
-   §10.4 · the SOC 2/ISO 27001 readiness-matrix generator · the hardened
-   runner as the standing evidence floor) + **the soak transient-peak margin
-   note** (a T-19-style dated accommodation on the TRANSIENT peak only may
-   be warranted in the next full-sweep window, disclosed, never silently
-   applied).
+2. **The register's scope** (COMPLETENESS_ROADMAP §6.3, Wave 4 — CR-35: the
+   program's final gap family, closing Blueprint v3.0 and satisfying the
+   Stage-15 «differentiated» gate — DF-36…DF-50 · TB-26…TB-30 · UX-16):
+   **referrals** (referral_codes + attribution + reward credits applied to
+   subscription invoices) · a **partner/reseller program** (partner_accounts
+   with margin %, attributed sub-tenants, commission statements — leveraging
+   the 062 white-label theming, a partner portal with NO tenant data
+   without consent) · **product analytics** (privacy-scrubbed usage_events
+   + health scores + feature-adoption dashboards — the 064 registers
+   ai_suggestions/ai_interactions are potential telemetry sources,
+   opt-in respected) · **revenue visibility** (MRR/ARR/churn/cohorts on the
+   platform plane from the existing subscription/billing data) ·
+   **in-app messaging** (targeted campaigns segmented by plan/usage/locale
+   — the copilot surface the natural delivery vehicle + a tips engine) ·
+   the **trust & legal layer** (the public trust center with
+   placeholder-honest badges + the legal document library completing
+   UX-02 + the feature-request voting board + the public changelog feed
+   reusing the 062 table) + **self-serve conversion** (trial-expiry
+   nudges + the self-upgrade checkout path extending /checkout + the
+   sandbox-to-paid migration wizard over the 059 sandbox tenants);
+3. **The transferred open items ride their records** (the 064 completion
+   report §5): **the live-provider configuration — the owner's own
+   operational act** (the http-openai adapter is production-shaped; the
+   credentials never in the repo; the scripted provider stays the default)
+   + the carried 063 transfers (the Tafqeet native-Arabic reviewer sign-off
+   · the JoFotara GATE's owner-driven live path · the hardware acks + the
+   TestFlight upload · the hosted-load obligations · the SOC 2/ISO 27001
+   readiness-matrix generator · the hardened runner floor) + **the soak
+   transient-peak margin note** (the W-244 class; the W-264 T-04
+   adjudication joins it — a dated accommodation on the TRANSIENT peak only
+   may be warranted in the next full-sweep window, disclosed, never
+   silently applied).
 
-The closed phase's master plan: `agent-ctx/PHASE-063-MASTER-PLAN.md`
-(W-229 — the wave ledger T-00…T-14 + the settled readings D-01…D-16 + the
-honest inventory + the G-79 reservation law); the completion report:
-`docs/implementation/phases/reports/PHASE-063-COMPLETION.md` (the wave
-ledger W-229…W-246 with every commit, the ten criteria CLOSED, the honesty
-record — the 0231 hyphenated-key catch + the depcruise cycle the phase's
-two deepest, the open-items transfer, the OA-02 sync-surface assessment
-(the prayer-hint chip — hints only, the drain proof), the mandatory
-code-evidence checklist).
+The closed phase's master plan: `agent-ctx/PHASE-064-MASTER-PLAN.md`
+(W-247 — the wave ledger T-00…T-16 + the settled readings D-01…D-20 + the
+honest inventory + the INV-045 reservation law); the completion report:
+`docs/implementation/phases/reports/PHASE-064-COMPLETION.md` (the wave
+ledger W-247…W-266 with every commit, the ten criteria CLOSED, the honesty
+record — the W-264 seven disclosures the phase's own, the open-items
+transfer, the OA-02 sync-surface assessment [the AI family online-only,
+the CR-36 g N/A-recorded], the mandatory code-evidence checklist).
 
-**Then: PHASE-064 is the next eligible phase** — the owner continues
-with «ابدأ تنفيذ المرحلة PHASE-064» — NOT production approval —
+**Then: PHASE-065 is the next eligible phase** — the owner continues
+with «ابدأ تنفيذ المرحلة PHASE-065» — NOT production approval —
 تسليم لا قبول.
 
 ## Post-PHASE-063 context for the next author (2026-12-15)
