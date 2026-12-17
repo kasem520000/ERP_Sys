@@ -49,6 +49,15 @@
  * contracts' files are read through the registry's own static
  * modules, never a services.ts edge.
  *
+ * PHASE-065 (W-275 — T-08): THE ADOPTION CONSOLE joins — the pair
+ * that drives the platform-plane pair's second wave through the
+ * reporting engine (growth.feature-adoption — the 0244 usage_events
+ * definer fold; growth.customer-health — the W-273 advisory board
+ * read, bounded 200, ADVISORY ONLY per D-13; the same @PlatformScope
+ * + growth.analytics.view + platformDriven run-context pattern —
+ * ROUTE_PERMISSIONS 1,806 → 1,808). No new imports: the engine edge
+ * is the W-274 ReportingCoreModule one, the one-import law stands.
+ *
  * The module's import law, amended ONCE and disclosed (W-272), then
  * amended a second time under the W-189 engine-down precedent
  * (W-274, above): the family carries exactly TWO imports —
@@ -73,6 +82,7 @@ import { PartnerPortalController } from "./presentation/partner-portal.controlle
 import { TelemetrySettingsController } from "./presentation/telemetry-settings.controller";
 import { HealthConsoleController } from "./presentation/health-console.controller";
 import { RevenueConsoleController } from "./presentation/revenue-console.controller";
+import { AdoptionConsoleController } from "./presentation/adoption-console.controller";
 import { ReferralService } from "./application/referral-service";
 import { PartnerService } from "./application/partner-service";
 import { PartnerPortalService } from "./application/partner-portal-service";
@@ -90,6 +100,7 @@ import { registerGrowthHealthSweepJob } from "./infrastructure/health-sweep.job"
     TelemetrySettingsController,
     HealthConsoleController,
     RevenueConsoleController,
+    AdoptionConsoleController,
   ],
   providers: [
     ReferralService,

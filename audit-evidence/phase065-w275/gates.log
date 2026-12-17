@@ -1,0 +1,22 @@
+=== PHASE-065 W-275 (T-08 — the adoption dashboards) GATES — 2026-12-18 (every verdict parsed from the summary lines) ===
+=== the unit battery ===
+src/modules/reporting + growth + localization (21 files) — Tests 290 passed (290) GREEN (the 164-registry pin re-anchored)
+=== the DB specs ===
+src/__db__/growth/adoption-folds.db.spec.ts — Tests 3 passed (3) GREEN (the fold's EXACT rows: the counts, the distinct tenants, the dominant plan dim + the tie-to-lowest + the all-NULL honest absent · the platform guard · the plane markers ×2) — after the swapped-binding seed catch
+src/__db__/growth/growth-foundation.db.spec.ts — 18/18 GREEN (the chain 244 pin)
+src/__db__/migrations.db.spec.ts — 7/7 GREEN
+=== the web battery ===
+components/__tests__/platform-growth-nav-rows.test.tsx — 3/3 GREEN
+=== typecheck + lint ===
+api typecheck 0 · api lint 0 · web typecheck 0 · web lint 0
+=== the standing fast CLIs ===
+permissions-drift 483 = 483 · id-ledger 0 errors · docs:validate 35/35 · i18n parity 100% no empty values
+=== the route ledger ===
+ROUTE_PERMISSIONS 1,806 → 1,808 (+2: the adoption + health-board console pair, the dated block) · PUBLIC_ROUTES 35 · SESSION_ROUTES 73 · NAV unchanged (the platform.growth-analytics row already points here)
+=== the in-flight slot ===
+0244_growth_adoption_folds.sql — the chain 243 → 244 (ZERO new tables: the erp.growth_feature_adoption_fold definer)
+=== THE CATCHES (each repaired + re-proven in the same increment) ===
+(1) THE SWAPPED-BINDING SEED — the spec's helper bound (module, eventKey) into (event_key, module) column order — the module dim landed in event_key and the 0237 vocabulary CHECK refused it; the params follow the SQL's own order now, re-run 3/3;
+(2) THE [m TERMINAL-ECHO CORRUPTION (the second instance of this container class — disclosed): the board component's `const [month` and `const [health` lines were mangled at authoring (the eaten ESC-class bytes); repaired + the band default `?? "—"`;
+(3) THE band param types widened (string | undefined).
+W-275 CLOSED.

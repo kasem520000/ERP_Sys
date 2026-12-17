@@ -344,6 +344,28 @@ import { aiActivityReportContract } from "./ai/activity-report.contract";
 // platform.quota-usage precedent's platformDriven exemption class).
 import { growthRevenueOverviewContract } from "./growth/revenue-overview.contract";
 import { growthChurnCohortsContract } from "./growth/churn-cohorts.contract";
+// PHASE-065 (W-275 — T-08, dated 2026-12-18): THE ADOPTION PAIR (the
+// platform-plane pair's second wave; the registry 162 → 164 — ALL
+// PIN SITES TOGETHER at the wave, the W-263/W-274 pattern; the §13
+// window 65 STANDING — the growth data-source module registered at
+// W-274, the new contracts ride the SAME module over the 0244
+// platform-guarded adoption fold + the W-273 health board read):
+// the feature-adoption board (the 0244 usage_events fold — per
+// (module, event_key): the event count + the distinct active
+// tenants + the dominant plan_key dim at occurrence, the half-open
+// [from, to+1) UTC window disclosed at the function's own COMMENT)
+// and the customer-health board (the W-273 advisory register's own
+// board read — the three documented axes + the band ladder + the
+// closed risk-flag vocabulary, the bounded register law's LIMIT 200
+// disclosed; ADVISORY ONLY — never an entitlement, never a billing
+// input, never a suspension trigger, D-13), both riding the
+// 0239-seeded growth.analytics.view key (NO new key — the drift 483
+// unchanged) + the contract shape's own plane: "platform" marker
+// (D-14 — the run path executes in the operator's session through
+// the @PlatformScope console route, the platform.quota-usage
+// precedent's platformDriven exemption class).
+import { growthFeatureAdoptionContract } from "./growth/feature-adoption.contract";
+import { growthCustomerHealthContract } from "./growth/customer-health.contract";
 
 export const REPORT_CONTRACTS: readonly ReportContract[] = Object.freeze([
   // §1 financial statements
@@ -724,6 +746,17 @@ export const REPORT_CONTRACTS: readonly ReportContract[] = Object.freeze([
   // definer folds' own through the platform-scope UoW (the D-04 law).
   growthRevenueOverviewContract,
   growthChurnCohortsContract,
+  // PHASE-065 (W-275 — T-08, dated 2026-12-18): the adoption pair —
+  // the platform-plane pair's second wave (the registry 162 → 164,
+  // ALL PIN SITES TOGETHER at the wave): growth.feature-adoption
+  // (the 0244 usage_events fold with the dominant plan dim) +
+  // growth.customer-health (the W-273 advisory board read, bounded
+  // 200 — the same growth.analytics.view key, the same growth
+  // data-source module at the window 65 standing); every figure the
+  // definer fold's own or the register's own through the
+  // platform-scope UoW (the D-04 law).
+  growthFeatureAdoptionContract,
+  growthCustomerHealthContract,
 ]);
 
 export { validateRegistry, registrySnapshot, searchRegistrySnapshot } from "./runtime";

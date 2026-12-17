@@ -86,6 +86,12 @@ import { AiActivityQueriesService } from "./ai/activity-queries";
 // fold + the churn/cohorts fold + the D-15 reconciliation, read through
 // the platform-scope UoW — the two growth revenue contracts' own reads).
 import { GrowthRevenueQueriesService } from "./growth/growth-revenue-queries";
+// PHASE-065 (W-275 — T-08, dated 2026-12-18): the growth adoption query
+// surface (the 0244 platform-guarded definer fold over the usage_events
+// telemetry register + the W-273 health board's own read through the
+// growth module's HealthScoringService — the platform-scope UoW reads —
+// the two growth adoption contracts' own reads).
+import { GrowthAdoptionQueriesService } from "./growth/growth-adoption-queries";
 import { SegmentStatementsService } from "../../accounting/application/segment-statements.service";
 import { ForecastService } from "../../treasury/application/forecast-service";
 import { CashPositionService } from "../../treasury/application/position-service";
@@ -294,6 +300,15 @@ export interface ReportingServices {
    * platform-lane precedent; stateless, zero injected dependencies —
    * the registry query-service convention, the 064 ai pattern verbatim). */
   growthRevenueQueries: GrowthRevenueQueriesService;
+  /** PHASE-065 (W-275 — T-08, dated 2026-12-18) · the growth adoption
+   * query surface — the 0244 platform-guarded definer fold
+   * (erp.growth_feature_adoption_fold over usage_events) + the W-273
+   * health board's OWN read (HealthScoringService.board over
+   * customer_health_scores through the growth store; both read through
+   * the platform-scope UoW — the D-04 law; stateless, zero injected
+   * dependencies — the registry query-service convention, the W-274
+   * growth pattern verbatim). */
+  growthAdoptionQueries: GrowthAdoptionQueriesService;
   /** PHASE-053 (W-64 — T-15, dated 2026-12-04) · the accounting-depth
    * query surface — the segment statements machinery (the W-55
    * engine the two segment contracts read VERBATIM, zero parallel
@@ -447,6 +462,11 @@ export function reportingServices(): ReportingServices {
       // own platform-guarded folds read through the platform-scope UoW
       // (stateless, zero injected dependencies — the registry convention).
       growthRevenueQueries: new GrowthRevenueQueriesService(),
+      // PHASE-065 (W-275 — T-08, dated 2026-12-18): the growth module's
+      // adoption fold + the W-273 health board read, both through the
+      // platform-scope UoW (stateless, zero injected dependencies —
+      // the registry convention).
+      growthAdoptionQueries: new GrowthAdoptionQueriesService(),
       // PHASE-053 (W-64 — T-15, dated 2026-12-04): the depth surfaces —
       // the same direct-construction graph the __db__ fixtures build
       // (the forecast service carries the audit; the position + segment

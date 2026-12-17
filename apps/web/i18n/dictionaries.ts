@@ -11275,6 +11275,21 @@ export interface Dictionary {
   growthBoardColCohort: string;
   growthBoardColTenants: string;
   growthBoardColRetainedMrr: string;
+  growthBoardAdoptionTitle: string;
+  growthBoardAdoptionEmpty: string;
+  growthBoardColModule: string;
+  growthBoardColEventKey: string;
+  growthBoardColEvents: string;
+  growthBoardColPlan: string;
+  growthBoardHealthTitle: string;
+  growthBoardHealthEmpty: string;
+  growthBoardColTenant: string;
+  growthBoardColBand: string;
+  growthBoardColScore: string;
+  growthBoardColFlags: string;
+  growthBoardBandHealthy: string;
+  growthBoardBandWatch: string;
+  growthBoardBandAtRisk: string;
   kbPublicTitle: string;
   kbPublicIntro: string;
   kbPublicEmpty: string;
@@ -23368,6 +23383,21 @@ const ar: Dictionary = {
   growthBoardColCohort: "شهر الفوج",
   growthBoardColTenants: "المستأجرون",
   growthBoardColRetainedMrr: "الإيراد المحتفظ به",
+  growthBoardAdoptionTitle: "تبنّي الميزات",
+  growthBoardAdoptionEmpty: "لا أحداث استخدام لهذه النافذة.",
+  growthBoardColModule: "الوحدة",
+  growthBoardColEventKey: "مفتاح الحدث",
+  growthBoardColEvents: "الأحداث",
+  growthBoardColPlan: "الخطة المهيمنة",
+  growthBoardHealthTitle: "صحة العملاء",
+  growthBoardHealthEmpty: "لا صفوف صحة محسوبة بعد.",
+  growthBoardColTenant: "المستأجر",
+  growthBoardColBand: "النطاق",
+  growthBoardColScore: "الدرجة",
+  growthBoardColFlags: "مؤشرات الخطر",
+  growthBoardBandHealthy: "سليم",
+  growthBoardBandWatch: "متابعة",
+  growthBoardBandAtRisk: "معرّض للخطر",
   kbPublicTitle: "قاعدة المعرفة",
   kbPublicIntro: "مقالات ثنائية اللغة عن تشغيل المنصة — المنشور فقط يظهر هنا.",
   kbPublicEmpty: "لا مقالات منشورة بعد",
@@ -35422,6 +35452,21 @@ const en: Dictionary = {
   growthBoardColCohort: "Cohort month",
   growthBoardColTenants: "Tenants",
   growthBoardColRetainedMrr: "Retained MRR",
+  growthBoardAdoptionTitle: "Feature adoption",
+  growthBoardAdoptionEmpty: "No usage events for this window.",
+  growthBoardColModule: "Module",
+  growthBoardColEventKey: "Event key",
+  growthBoardColEvents: "Events",
+  growthBoardColPlan: "Dominant plan",
+  growthBoardHealthTitle: "Customer health",
+  growthBoardHealthEmpty: "No computed health rows yet.",
+  growthBoardColTenant: "Tenant",
+  growthBoardColBand: "Band",
+  growthBoardColScore: "Score",
+  growthBoardColFlags: "Risk flags",
+  growthBoardBandHealthy: "Healthy",
+  growthBoardBandWatch: "Watch",
+  growthBoardBandAtRisk: "At risk",
   kbPublicTitle: "Knowledge base",
   kbPublicIntro: "Bilingual articles on operating the platform — only published articles appear here.",
   kbPublicEmpty: "No published articles yet",

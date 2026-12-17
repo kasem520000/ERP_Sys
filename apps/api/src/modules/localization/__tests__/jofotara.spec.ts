@@ -478,6 +478,13 @@ describe("PHASE-063 W-240 — (7) the registry rows", () => {
     // engine in the operator's session on growth.analytics.view) —
     // re-anchored in the SAME increment that adds the rows (the
     // standing discipline).
-    expect(ROUTE_PERMISSIONS).toHaveLength(1_806);
+    // PHASE-065 (W-275, dated 2026-12-18): the pin re-anchored 1,806 →
+    // 1,808 — this wave's adoption console pair (the feature-adoption
+    // board on the 0244 usage_events fold + the customer-health board
+    // on the W-273 advisory register's own read, both driving the
+    // reporting engine in the operator's session on the same
+    // growth.analytics.view key) — re-anchored in the SAME increment
+    // that adds the rows (the standing discipline).
+    expect(ROUTE_PERMISSIONS).toHaveLength(1_808);
   });
 });

@@ -10451,6 +10451,40 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/platform/growth/revenue/churn",
     permission: "growth.analytics.view",
   },
+  // PHASE-065 (W-275 — T-08, dated 2026-12-18): THE GROWTH ADOPTION
+  // CONSOLE (the platform-plane pair's second wave, D-14/D-13): GET
+  // /api/v1/platform/growth/adoption?from=&to= — the feature-adoption
+  // board (the 0244 definer fold over the usage_events telemetry
+  // register: per (module, event key) — the event count + the
+  // distinct active tenants + the dominant plan_key dim at occurrence,
+  // the half-open [from, to+1) UTC window disclosed at the function's
+  // own COMMENT) · GET /api/v1/platform/growth/health-board?limit= —
+  // the customer-health board (the W-273 advisory register's own
+  // board read through the reporting engine — the three documented
+  // axes + the band ladder + the closed risk-flag vocabulary, the rows
+  // bounded at the honest LIMIT 200 — the bounded register law
+  // disclosed at the contract; ADVISORY ONLY, D-13: never an
+  // entitlement input, never a billing input, never a suspension
+  // trigger). Both drive the reporting ENGINE in the operator's
+  // session (the W-274 revenue console's own platformDriven exemption
+  // class — the operator's acts are never tenant usage; the run rows
+  // land in the platform tenant's register, the D-18 class). Both on
+  // the 0239-seeded growth.analytics.view key (matrix §3.41:
+  // platform_admin template ONLY, never tenant-assignable) +
+  // @PlatformScope (the console plane's GUC) + ZERO new permission
+  // keys (the 0239 drift 483 unchanged) + NO feature flag (the
+  // console plane is never feature-gated — the 059 law).
+  // ROUTE_PERMISSIONS 1,806 → 1,808 (+2 — the adoption console pair).
+  {
+    method: "GET",
+    path: "/api/v1/platform/growth/adoption",
+    permission: "growth.analytics.view",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/platform/growth/health-board",
+    permission: "growth.analytics.view",
+  },
 ];
 
 /**

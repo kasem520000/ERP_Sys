@@ -1608,6 +1608,32 @@ export const MIGRATIONS: readonly string[] = [
   // erp_definer-owned (the BYPASSRLS definer role — the 0240 ownership
   // law), EXECUTE to erp_app only.
   "0243_growth_revenue_folds",
+  // PHASE-065 (W-275 — T-08, dated 2026-12-18): 0244 the growth
+  // adoption fold (the in-flight addition law — the 0198/0240/0241/
+  // 0242/0243 precedent verbatim: ZERO TABLE DELTA, functions only,
+  // the chain 243 → 244; ENTITY_CATALOG stays 504, the drift 483
+  // unchanged): §1 erp.growth_feature_adoption_fold(timestamptz,
+  // timestamptz) — THE PLATFORM-GUARDED FEATURE-ADOPTION FOLD (D-04:
+  // the usage_events 0237 telemetry register's cross-tenant fold —
+  // per (module, event_key): the event count + the distinct active
+  // tenants + the dominant plan_key dim at occurrence — rides a
+  // SECURITY DEFINER projection with the in-body
+  // erp.platform_scope_active() guard; THE WINDOW — half-open
+  // [p_from, p_to) over occurred_at, the caller binding the
+  // from-date's UTC start-of-day + the to-date's next-day UTC
+  // start-of-day so the to-day is covered in full; THE DOMINANT
+  // PLAN DIM — the most-frequent NON-NULL plan_key, ties by the
+  // lowest code for a stable pick, a group with no non-null dim
+  // rendering the honest NULL [the W-272 disclosure: the live emit
+  // arms omit planKey]; the NULL module dim renders as its own
+  // group — the honest absent, never a silently dropped row) ·
+  // §2 NO NEW FUNCTION FOR HEALTH: the growth.customer-health
+  // contract reads customer_health_scores through the W-273 store's
+  // own board read (listCustomerHealthScores — ONE path; this slot
+  // adds no health function, no health table contact). erp_definer-
+  // owned (the BYPASSRLS definer role — the 0240 ownership law),
+  // EXECUTE to erp_app only.
+  "0244_growth_adoption_folds",
 ];
 
 /**

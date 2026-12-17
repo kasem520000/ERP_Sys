@@ -324,6 +324,16 @@ export interface ReportParams {
    * `hr.document-expiry` (PASSPORT/IQAMA/VISA/CONTRACT/CERTIFICATE/
    * OTHER — the HR-10 vocabulary). */
   readonly kind?: string;
+  /** PHASE-065 (W-275 — T-08): the adoption window of
+   * `growth.feature-adoption` (ISO dates, from ≤ to — the 0244 fold
+   * reads the half-open [from, to+1) UTC window over occurred_at,
+   * the to-day covered in full). */
+  readonly from?: string;
+  readonly to?: string;
+  /** PHASE-065 (W-275 — T-08): the board bound of
+   * `growth.customer-health` (the W-273 board's own honest LIMIT —
+   * int 1..200 at the contract's zod, the default 200). */
+  readonly limit?: number;
   [key: string]: unknown;
 }
 
