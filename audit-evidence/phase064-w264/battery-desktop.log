@@ -1,0 +1,48 @@
+
+> @erp/desktop@0.1.0 test /home/z/ERP_Sys/apps/desktop
+> vitest run
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/desktop
+
+ ✓ __tests__/sync-host.test.ts (12 tests) 83ms
+ ✓ __tests__/updater.test.ts (75 tests) 63ms
+ ✓ __tests__/auth.test.ts (13 tests) 14ms
+ ✓ __tests__/sync-triggers.test.ts (6 tests) 45ms
+ ✓ __tests__/sync-transport.test.ts (18 tests) 15ms
+ ✓ __tests__/store-prune.test.ts (9 tests) 67ms
+ ✓ __tests__/print.test.ts (20 tests) 13ms
+ ✓ __tests__/store.test.ts (11 tests) 37ms
+ ✓ __tests__/store-corruption.test.ts (7 tests) 90ms
+ ✓ __tests__/minisign.test.ts (24 tests) 12ms
+ ✓ __tests__/sync-revocation.test.ts (4 tests) 33ms
+ ✓ __tests__/telemetry.test.ts (19 tests) 7ms
+stdout | __tests__/updater-manifest.test.ts > sign CLI — manifest mode + bundle mode round-trips > signs the canonical manifest JSON and round-trip verifies (file-based, real key)
+signed /tmp/updater-manifest-test-JVh5fg/manifest.json (mode manifest, key 18d4edf54aef1f27)
+
+stdout | __tests__/updater-manifest.test.ts > sign CLI — manifest mode + bundle mode round-trips > signs the BUNDLE bytes (Tauri shape) and the round-trip verifies against the same bytes
+signed /tmp/updater-manifest-test-sDtBdM/manifest.json (mode bundle, key 5510a6a109215009)
+
+stdout | __tests__/updater-manifest.test.ts > publish CLI — the hosting layout (deploy/updater/README.md) > writes the immutable versioned dir + the mutable latest.json and copies artifacts
+signed /tmp/updater-manifest-test-xAZplt/artifacts/manifest.json (mode manifest, key 07af24c380049ad6)
+verified manifest signature (mode manifest, key 07af24c380049ad6)
+published layout under /tmp/updater-manifest-test-xAZplt/out/stable/3.0.0 (2 artifact(s) copied)
+
+Runbook — finish the release (deploy/updater/README.md):
+  1. Upload stable/3.0.0/ (manifest + artifacts) to the CDN — IMMUTABLE (never overwrite a versioned dir).
+  2. Point stable/latest.json at this release (the file above) — this is the ONLY mutable object.
+  3. Verify: curl https://updates.erp.example/stable/{{target}}/{{current_version}} returns the manifest (the updater endpoint template).
+  4. Rollout: keep rollout.stagePercent from the manifest (10 → 50 → 100, crash-free gates; stable channel).
+  5. HALT path (crash-free < 98.5%): publish a latest.json with minVersion = 3.0.0 (force-update remedy, DR-P21-05).
+
+
+ ✓ __tests__/updater-manifest.test.ts (7 tests) 32ms
+ ✓ __tests__/desktop-release-ci.test.ts (8 tests) 5ms
+ ✓ __tests__/webview2.test.ts (22 tests) 5ms
+ ✓ __tests__/bridge.test.ts (19 tests) 5ms
+
+ Test Files  16 passed (16)
+      Tests  274 passed (274)
+   Start at  00:27:52
+   Duration  5.92s (transform 735ms, setup 0ms, collect 2.63s, tests 525ms, environment 2ms, prepare 883ms)
+

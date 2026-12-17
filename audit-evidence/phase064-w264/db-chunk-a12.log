@@ -1,0 +1,249 @@
+
+> @erp/api@0.1.0 test:db /home/z/ERP_Sys/apps/api
+> vitest run --config vitest.db.config.ts src/__db__/projects/projects-rls.db.spec.ts src/__db__/projects/projects-wbs.db.spec.ts src/__db__/purchasing/ap.spec.ts src/__db__/purchasing/golden.spec.ts src/__db__/purchasing/landed-costs.spec.ts src/__db__/purchasing/matching.spec.ts src/__db__/purchasing/operations.spec.ts src/__db__/purchasing/sourcing.spec.ts src/__db__/purchasing/supplier-returns.db.spec.ts src/__db__/quality/quality-calibration.db.spec.ts src/__db__/quality/quality-capa.db.spec.ts src/__db__/quality/quality-coa-print-render.db.spec.ts src/__db__/quality/quality-coa.db.spec.ts src/__db__/quality/quality-complaints.db.spec.ts src/__db__/quality/quality-explain-budgets.db.spec.ts src/__db__/quality/quality-goldens.db.spec.ts src/__db__/quality/quality-holds.db.spec.ts src/__db__/quality/quality-ncr.db.spec.ts src/__db__/quality/quality-recall.db.spec.ts src/__db__/quality/quality-reviews-hazards.db.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... 
+ok
+
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-17 00:09:16.874 UTC [16839] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-17 00:09:16.874 UTC [16839] LOG:  listening on IPv6 address "::1", port 38265
+2026-12-17 00:09:16.874 UTC [16839] LOG:  listening on IPv4 address "127.0.0.1", port 38265
+
+2026-12-17 00:09:16.874 UTC [16839] LOG:  listening on Unix socket "/tmp/.s.PGSQL.38265"
+
+2026-12-17 00:09:16.875 UTC [16842] LOG:  database system was shut down at 2026-12-17 00:09:16 UTC
+
+2026-12-17 00:09:16.876 UTC [16839] LOG:  database system is ready to accept connections
+
+ ✓ src/__db__/purchasing/sourcing.spec.ts (19 tests) 1244ms
+ ✓ src/__db__/quality/quality-goldens.db.spec.ts (7 tests) 791ms
+   ✓ PHASE-050 W-31 — T-18a: THE INV-035 BLOCKING-MATRIX GOLDEN + THE OFFLINE-REJECTION SHAPE > THE INV-035 GOLDEN — a held batch refused on EVERY baseline path IN ONE ARM (the raw plan, the manual issue, the delivery post, the transfer dispatch), every payload pinned, ZERO residue per path, then the release + the GREEN re-run  308ms
+ ✓ src/__db__/purchasing/golden.spec.ts (10 tests) 577ms
+2026-12-17 00:09:29.883 UTC [17007] ERROR:  new row violates row-level security policy for table "project_wbs_tasks"
+2026-12-17 00:09:29.883 UTC [17007] STATEMENT:  INSERT INTO project_wbs_tasks (id, tenant_id, project_id, wbs_code, name, is_milestone, percent_complete)
+	         VALUES (gen_random_uuid(), $1, $2, 'X', 'forged', false, 0)
+
+2026-12-17 00:09:29.890 UTC [17008] ERROR:  new row violates row-level security policy for table "project_budgets"
+2026-12-17 00:09:29.890 UTC [17008] STATEMENT:  INSERT INTO project_budgets (id, tenant_id, project_id, name, status, approved_at)
+	         VALUES (gen_random_uuid(), $1, $2, 'PB-FORGE', 'APPROVED', now())
+
+2026-12-17 00:09:29.897 UTC [17009] ERROR:  new row violates row-level security policy for table "project_budget_lines"
+2026-12-17 00:09:29.897 UTC [17009] STATEMENT:  INSERT INTO project_budget_lines (id, tenant_id, budget_id, cost_type, period_start, period_end, planned_amount)
+	         VALUES (gen_random_uuid(), $1, $2, 'LABOR', '2026-02-01', '2026-02-28', 100)
+
+2026-12-17 00:09:29.904 UTC [17010] ERROR:  new row violates row-level security policy for table "project_resource_allocations"
+2026-12-17 00:09:29.904 UTC [17010] STATEMENT:  INSERT INTO project_resource_allocations (id, tenant_id, project_id, resource_kind, employee_id, start_date, end_date, allocation_percent)
+	         VALUES (gen_random_uuid(), $1, $2, 'EMPLOYEE', $3, '2026-02-01', '2026-02-28', 10)
+
+2026-12-17 00:09:29.911 UTC [17011] ERROR:  new row violates row-level security policy for table "change_orders"
+2026-12-17 00:09:29.911 UTC [17011] STATEMENT:  INSERT INTO change_orders (id, tenant_id, project_id, co_no, title, price_delta, status)
+	         VALUES (gen_random_uuid(), $1, $2, 'CO-FORGE', 'forged', 100, 'DRAFT')
+
+2026-12-17 00:09:29.917 UTC [17012] ERROR:  new row violates row-level security policy for table "subcontractor_agreements"
+2026-12-17 00:09:29.917 UTC [17012] STATEMENT:  INSERT INTO subcontractor_agreements (id, tenant_id, project_id, partner_id, agreement_no, title, agreement_value, currency_code, retention_percent, status)
+	         VALUES (gen_random_uuid(), $1, $2, $3, 'SA-FORGE', 'forged', 1000, 'SAR', 10, 'DRAFT')
+
+2026-12-17 00:09:29.924 UTC [17013] ERROR:  new row violates row-level security policy for table "subcontractor_certificates"
+2026-12-17 00:09:29.924 UTC [17013] STATEMENT:  INSERT INTO subcontractor_certificates (id, tenant_id, agreement_id, certificate_date, progress_percent, gross_value, retention_withheld, net_payable, status)
+	         VALUES (gen_random_uuid(), $1, $2, '2026-03-02', 10, 100, 10, 90, 'DRAFT')
+
+2026-12-17 00:09:29.933 UTC [17014] ERROR:  new row violates row-level security policy for table "retention_accounts"
+2026-12-17 00:09:29.933 UTC [17014] STATEMENT:  INSERT INTO retention_accounts (id, tenant_id, project_id, kind, contract_value, currency_code, hold_percent, status)
+	         VALUES (gen_random_uuid(), $1, $2, 'CUSTOMER', 1000, 'SAR', 10, 'ACTIVE')
+
+2026-12-17 00:09:29.949 UTC [17015] ERROR:  new row violates row-level security policy for table "progress_certificates"
+2026-12-17 00:09:29.949 UTC [17015] STATEMENT:  INSERT INTO progress_certificates (id, tenant_id, project_id, certificate_date, kind, cumulative_percent, gross_value, retention_amount, net_value, currency_code, status)
+	         VALUES (gen_random_uuid(), $1, $2, '2026-04-02', 'PROGRESS', 10, 100, 10, 90, 'SAR', 'DRAFT')
+
+2026-12-17 00:09:29.958 UTC [17016] ERROR:  new row violates row-level security policy for table "service_visits"
+2026-12-17 00:09:29.958 UTC [17016] STATEMENT:  INSERT INTO service_visits (id, tenant_id, service_order_id, scheduled_start, scheduled_end, status)
+	         VALUES (gen_random_uuid(), $1, $2, '2026-11-22T08:00:00Z', '2026-11-22T12:00:00Z', 'NEW')
+
+2026-12-17 00:09:29.965 UTC [17017] ERROR:  new row violates row-level security policy for table "ias23_capitalizations"
+2026-12-17 00:09:29.965 UTC [17017] STATEMENT:  INSERT INTO ias23_capitalizations (id, tenant_id, project_id, budget_line_id, window_start, window_end, expenditures_amount, capitalized_amount, expensed_amount, rate_snapshot, status)
+	         VALUES (gen_random_uuid(), $1, $2, $3, '2026-02-01', '2026-02-28', 100, 5, 95, '0.050000', 'POSTED')
+
+2026-12-17 00:09:30.079 UTC [17032] ERROR:  permission denied for table project_budgets
+2026-12-17 00:09:30.079 UTC [17032] STATEMENT:  WITH deleted AS (DELETE FROM project_budgets WHERE tenant_id = $1 RETURNING 1) SELECT count(*)::int AS n FROM deleted
+
+2026-12-17 00:09:30.099 UTC [17035] ERROR:  permission denied for table change_orders
+2026-12-17 00:09:30.099 UTC [17035] STATEMENT:  WITH deleted AS (DELETE FROM change_orders WHERE tenant_id = $1 RETURNING 1) SELECT count(*)::int AS n FROM deleted
+
+2026-12-17 00:09:30.113 UTC [17037] ERROR:  permission denied for table subcontractor_certificates
+2026-12-17 00:09:30.113 UTC [17037] STATEMENT:  WITH deleted AS (DELETE FROM subcontractor_certificates WHERE tenant_id = $1 RETURNING 1) SELECT count(*)::int AS n FROM deleted
+
+2026-12-17 00:09:30.119 UTC [17038] ERROR:  permission denied for table retention_accounts
+2026-12-17 00:09:30.119 UTC [17038] STATEMENT:  WITH deleted AS (DELETE FROM retention_accounts WHERE tenant_id = $1 RETURNING 1) SELECT count(*)::int AS n FROM deleted
+
+2026-12-17 00:09:30.125 UTC [17039] ERROR:  permission denied for table progress_certificates
+2026-12-17 00:09:30.125 UTC [17039] STATEMENT:  WITH deleted AS (DELETE FROM progress_certificates WHERE tenant_id = $1 RETURNING 1) SELECT count(*)::int AS n FROM deleted
+
+2026-12-17 00:09:30.132 UTC [17040] ERROR:  permission denied for table service_visits
+2026-12-17 00:09:30.132 UTC [17040] STATEMENT:  WITH deleted AS (DELETE FROM service_visits WHERE tenant_id = $1 RETURNING 1) SELECT count(*)::int AS n FROM deleted
+
+2026-12-17 00:09:30.138 UTC [17041] ERROR:  permission denied for table ias23_capitalizations
+2026-12-17 00:09:30.138 UTC [17041] STATEMENT:  WITH deleted AS (DELETE FROM ias23_capitalizations WHERE tenant_id = $1 RETURNING 1) SELECT count(*)::int AS n FROM deleted
+
+2026-12-17 00:09:30.213 UTC [17050] ERROR:  insert or update on table "project_budget_lines" violates foreign key constraint "fk_project_budget_lines_budget"
+2026-12-17 00:09:30.213 UTC [17050] DETAIL:  Key (budget_id, tenant_id)=(fc1397b0-f7f5-4a6e-acec-435a3aab91ae, 6b6b6b6b-0000-4000-8000-00000000611b) is not present in table "project_budgets".
+2026-12-17 00:09:30.213 UTC [17050] STATEMENT:  INSERT INTO project_budget_lines (id, tenant_id, budget_id, cost_type, period_start, period_end, planned_amount)
+	         VALUES (gen_random_uuid(), $1, $2, 'LABOR', '2026-03-01', '2026-03-31', 100)
+
+ ✓ src/__db__/projects/projects-rls.db.spec.ts (10 tests) 701ms
+ ✓ src/__db__/quality/quality-ncr.db.spec.ts (13 tests) 584ms
+ ✓ src/__db__/purchasing/ap.spec.ts (12 tests) 857ms
+   ✓ RC-02/RC-03 — AP subledger = AP_CONTROL exact, drift detected > RC-02: 20 randomized AP operations reconcile exactly (OK run)  509ms
+ ✓ src/__db__/quality/quality-reviews-hazards.db.spec.ts (8 tests) 188ms
+ ✓ src/__db__/quality/quality-capa.db.spec.ts (17 tests) 181ms
+ ✓ src/__db__/quality/quality-coa.db.spec.ts (9 tests) 369ms
+ ✓ src/__db__/purchasing/landed-costs.spec.ts (6 tests) 477ms
+ ✓ src/__db__/purchasing/supplier-returns.db.spec.ts (2 tests) 267ms
+ ✓ src/__db__/quality/quality-holds.db.spec.ts (8 tests) 459ms
+2026-12-17 00:09:34.259 UTC [16921] ERROR:  duplicate key value violates unique constraint "uq_project_wbs_tasks_tenant_project_code"
+2026-12-17 00:09:34.259 UTC [16921] STATEMENT:  
+	    INSERT INTO project_wbs_tasks (id, tenant_id, created_by, project_id, parent_task_id,
+	                                   predecessor_task_id, wbs_code, name, name_ar, is_milestone,
+	                                   start_date, end_date, weight, percent_complete, note, note_ar)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3,
+	            $4, $5, $6, $7,
+	            $8, $9, $10, $11,
+	            $12, $13, $14, $15)
+	  
+
+(node:16898) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/__db__/projects/projects-wbs.db.spec.ts (15 tests) 164ms
+2026-12-17 00:09:34.471 UTC [16921] ERROR:  duplicate key value violates unique constraint "uq_journal_entries_tenant_source_op"
+2026-12-17 00:09:34.471 UTC [16921] STATEMENT:  
+	    INSERT INTO journal_entries (id, tenant_id, entry_no, entry_date, fiscal_period_id, currency_code,
+	                                 exchange_rate, status, source_type, source_id, operation,
+	                                 reversal_of_id, description, description_ar, post_reason, posted_by, book)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3,
+	            $4, $5, $6, 'POSTED',
+	            $7, $8, $9, $10,
+	            $11, $12,
+	            $13, $14, $15)
+	    RETURNING id, entry_no AS "entryNo", entry_date AS "entryDate",
+	  fiscal_period_id AS "fiscalPeriodId", currency_code AS "currencyCode", exchange_rate AS "exchangeRate",
+	  status, source_type AS "sourceType", source_id AS "sourceId", operation,
+	  reversal_of_id AS "reversalOfId", reversed_by_id AS "reversedById",
+	  description, description_ar AS "descriptionAr", post_reason AS "postReason",
+	  posted_at AS "postedAt", posted_by AS "postedBy"
+	  
+
+ ✓ src/__db__/purchasing/operations.spec.ts (9 tests) 145ms
+ ✓ src/__db__/purchasing/matching.spec.ts (7 tests) 283ms
+ ✓ src/__db__/quality/quality-calibration.db.spec.ts (10 tests) 162ms
+[quality-explain-budgets] P1 the drill's where-used leg (the stock_moves batch scan):
+Sort  (cost=8.50..8.50 rows=1 width=129)
+  Sort Key: moved_at, id
+  ->  Bitmap Heap Scan on stock_moves  (cost=4.18..8.49 rows=1 width=129)
+        Recheck Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (batch_id = '6d7e23be-ca08-4a9f-aef1-8a91de5dd924'::uuid))
+        Filter: ((source_type = ANY ('{sales_invoice,delivery_note}'::text[])) AND (direction = 'OUT'::text))
+        ->  Bitmap Index Scan on ix_stock_moves_tenant_batch  (cost=0.00..4.18 rows=3 width=0)
+              Index Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (batch_id = '6d7e23be-ca08-4a9f-aef1-8a91de5dd924'::uuid))
+[quality-explain-budgets] P2 the drill's doc→customer resolution:
+Nested Loop  (cost=0.29..17.93 rows=4 width=120)
+  ->  Index Scan using ix_delivery_notes_tenant_customer on delivery_notes dn  (cost=0.14..12.30 rows=4 width=64)
+        Index Cond: (tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid)
+        Filter: (id = ANY ('{01a28155-366d-7000-bf36-ac721737aa29,01a28155-3685-7000-a316-d12eb86e269e,01a28155-369f-7000-b002-aadcf5eae82b,01a28155-36b4-7000-9e20-71ebad57c341}'::uuid[]))
+  ->  Memoize  (cost=0.15..3.17 rows=1 width=72)
+        Cache Key: dn.customer_id
+        Cache Mode: logical
+        ->  Index Scan using pk_partners on partners p  (cost=0.14..3.16 rows=1 width=72)
+              Index Cond: (id = dn.customer_id)
+              Filter: (tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid)
+[quality-explain-budgets] P3 the SPC chart read:
+Limit  (cost=0.78..14.13 rows=25 width=227)
+  ->  Incremental Sort  (cost=0.78..14.13 rows=25 width=227)
+        Sort Key: sampled_at DESC, id DESC
+        Presorted Key: sampled_at
+        ->  Index Scan Backward using ix_spc_measurements_tenant_spec_sampled on spc_measurements  (cost=0.15..13.15 rows=25 width=227)
+              Index Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (spec_id = '01a28155-36d2-7000-b397-e193f99a93cc'::uuid))
+ ✓ src/__db__/quality/quality-explain-budgets.db.spec.ts (4 tests) 304ms
+ ✓ src/__db__/quality/quality-recall.db.spec.ts (4 tests) 285ms
+ ✓ src/__db__/quality/quality-coa-print-render.db.spec.ts (3 tests) 1283ms
+   ✓ PHASE-050 W-29 — the COA print in the REAL browser (both directions, the frozen snapshot) > the REAL Chromium render: a multi-kilobyte %PDF in both locales  358ms
+   ✓ PHASE-050 W-29 — the COA print in the REAL browser (both directions, the frozen snapshot) > DETERMINISM — two builds byte-identical; two renders byte-identical modulo the renderer's own clock stamps (AR + EN)  464ms
+ ✓ src/__db__/quality/quality-complaints.db.spec.ts (5 tests) 128ms
+
+ Test Files  20 passed (20)
+      Tests  178 passed (178)
+   Start at  00:09:15
+   Duration  21.32s (transform 3.65s, setup 0ms, collect 6.40s, tests 9.45s, environment 0ms, prepare 54ms)
+
+2026-12-17 00:09:37.199 UTC [16839] LOG:  received fast shutdown request
+
+2026-12-17 00:09:37.199 UTC [16839] LOG:  aborting any active transactions
+2026-12-17 00:09:37.199 UTC [17122] FATAL:  terminating connection due to administrator command
+2026-12-17 00:09:37.199 UTC [17041] FATAL:  terminating connection due to administrator command
+2026-12-17 00:09:37.200 UTC [17039] FATAL:  terminating connection due to administrator command
+2026-12-17 00:09:37.200 UTC [17040] FATAL:  terminating connection due to administrator command
+2026-12-17 00:09:37.201 UTC [17037] FATAL:  terminating connection due to administrator command
+2026-12-17 00:09:37.202 UTC [16922] FATAL:  terminating connection due to administrator command
+2026-12-17 00:09:37.202 UTC [17035] FATAL:  terminating connection due to administrator command
+2026-12-17 00:09:37.203 UTC [17038] FATAL:  terminating connection due to administrator command
+2026-12-17 00:09:37.205 UTC [17032] FATAL:  terminating connection due to administrator command
+
+2026-12-17 00:09:37.206 UTC [16921] FATAL:  terminating connection due to administrator command
+2026-12-17 00:09:37.207 UTC [16839] LOG:  background worker "logical replication launcher" (PID 16845) exited with exit code 1
+
+(node:16898) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(node:16898) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-12-17 00:09:37.219 UTC [16840] LOG:  shutting down
+
+2026-12-17 00:09:37.219 UTC [16840] LOG:  checkpoint starting: shutdown immediate
+
+2026-12-17 00:09:37.261 UTC [16840] LOG:  checkpoint complete: wrote 5109 buffers (31.2%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.029 s, sync=0.014 s, total=0.043 s; sync files=3964, longest=0.001 s, average=0.001 s; distance=42969 kB, estimate=42969 kB; lsn=0/3ED4F48, redo lsn=0/3ED4F48
+
+2026-12-17 00:09:37.272 UTC [16839] LOG:  database system is shut down
+
+EXIT=0 VERDICT=GREEN(exit=0 summary=0)

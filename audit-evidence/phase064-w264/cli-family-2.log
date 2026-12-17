@@ -1,0 +1,16 @@
+=== docs:validate ===
+35/35 checks passed.
+=== check:id-ledger ===
+[check-id-ledger] 0 errors, 0 warning(s) — OK
+=== check:permissions-drift ===
+[permissions-drift] OK — matrix 477 keys, seed 477 keys
+=== check:i18n-parity ===
+== i18n key parity: ar=11397 keys, en=11397 keys ==
+ar/en catalogs at 100% key parity; no empty values.
+=== check:mobile-i18n ===
+== mobile i18n parity: ar=371 keys, en=371 keys ==
+ar/en mobile catalogs at 100% key parity; no empty values.
+=== check:capabilities-matrix ===
+capabilities matrix and fixture agree: every implemented claim carries a gate, every ✓ row has a fixture row, every deferral is annotated.
+=== check:ui-catalog ===
+export↔row parity green.

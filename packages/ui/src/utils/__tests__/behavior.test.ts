@@ -161,6 +161,11 @@ describe("navigation resolution (NAVIGATION_MODEL §2 — server-only)", () => {
     // PHASE-061 (W-203 — T-13, dated 2026-12-13): the pin extended in the
     // SAME increment — the SEVENTEENTH group `pos` ships its first items
     // (the loyalty/gift-card/hardware registry rows); 17 groups now.
+    // PHASE-064 (W-264 — T-16, dated 2026-12-17 — THE PIN-SITE CATCH,
+    // repaired in the same increment): the EIGHTEENTH group `ai`
+    // (W-252's copilot row, the D-12 NAV budget's first of +5) was never
+    // pinned here — the W-252…W-263 waves ran no ui battery (the pin-site
+    // lag class, the W-189/W-226/W-244 precedent); 18 groups now.
     expect(resolved.groups.map((g) => g.id)).toEqual([
       "home",
       "sales",
@@ -179,6 +184,7 @@ describe("navigation resolution (NAVIGATION_MODEL §2 — server-only)", () => {
       "settings",
       "hr",
       "pricing",
+      "ai",
     ]);
     const order = NAV_GROUPS.map((g) => g.id);
     const indices = resolved.groups.map((g) => order.indexOf(g.id));
@@ -250,7 +256,7 @@ describe("navigation resolution (NAVIGATION_MODEL §2 — server-only)", () => {
     expect(resolved.shortcuts["g h"]?.id).toBe("home.dashboard");
   });
 
-  it("a fully-entitled future registry renders all 16 groups in binding order (structural proof)", () => {
+  it("a fully-entitled future registry renders all 18 groups in binding order (structural proof)", () => {
     const synthetic: NavItem[] = [...NAV_ITEMS];
     for (const group of NAV_GROUPS) {
       if (group.id === "home" || group.id === "settings") continue;
@@ -275,7 +281,10 @@ describe("navigation resolution (NAVIGATION_MODEL §2 — server-only)", () => {
     // were never pinned here (the waves ran no ui battery); 16 groups now.
     // PHASE-061 (W-203 — T-13, dated 2026-12-13): the pin extended in the
     // SAME increment — the seventeenth group `pos` joins the binding order.
-    expect(resolved.groups).toHaveLength(17);
+    // PHASE-064 (W-264 — T-16, dated 2026-12-17 — the same pin-site catch
+    // as the structural test above, repaired in the same increment): the
+    // EIGHTEENTH group `ai` joins the binding order; 18 groups now.
+    expect(resolved.groups).toHaveLength(18);
     expect(resolved.groups.map((g) => g.id)).toEqual(NAV_GROUPS.map((g) => g.id));
   });
 });

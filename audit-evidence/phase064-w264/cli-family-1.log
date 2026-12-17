@@ -1,0 +1,24 @@
+=== check:observability ===
+redaction: fail-closed serializer present (REDACT_PATHS + pino redact censor)
+observability audit: 19 alerts linked / 11 dashboards / 37 metrics conformant / retention documented / redaction fail-closed
+=== check:deps ===
+
+check-deps: 11 manifests scanned · 0 prod violations · 0 dev warnings
+=== check:desktop-shell ===
+check:desktop-shell: PASS — shell sources structurally valid
+  (honest note: the Rust crate is compiled only by .github/workflows/desktop-release.yml)
+=== check:mobile-shell ===
+check:mobile-shell: PASS — mobile shell + screen surface structurally valid
+  (honest note: the expo toolchain is compiled only by .github/workflows/mobile-release.yml)
+=== check:mobile-tokens ===
+== mobile token derivations: 50/50 ==
+canonical ⊆ mobile on every token family; RN adaptations derive from the canonical values.
+=== check:token-contrast ===
+
+all §16 pairs pass the AA floor.
+=== check:no-fabricated-rates ===
+
+NO-FABRICATED-RATES: OK — 63 production source file(s), 16140 line(s) scanned, zero numeric rate literals (the statutory-zero carriers exempt); every rate is tenant data with its cited source.
+=== validate:manifests ===
+
+OK — 13 manifest(s) valid against §3; ids unique; versions semver; required_feature_keys non-empty.

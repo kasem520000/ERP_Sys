@@ -1,0 +1,218 @@
+
+> @erp/api@0.1.0 test:db /home/z/ERP_Sys/apps/api
+> vitest run --config vitest.db.config.ts src/__db__/configuration/degraded-entitlement.spec.ts src/__db__/configuration/dependency-closure.spec.ts src/__db__/configuration/engine.db.spec.ts src/__db__/configuration/template-apply.spec.ts src/__db__/configuration/template-switch.spec.ts src/__db__/configuration/templates-017.spec.ts src/__db__/configuration/templates-018.spec.ts src/__db__/configuration/templates-019.spec.ts src/__db__/configuration/templates-030.spec.ts src/__db__/configuration/templates-031.spec.ts src/__db__/consolidation/br-056-runs.spec.ts src/__db__/consolidation/fx-translation.spec.ts src/__db__/consolidation/g32-elimination.spec.ts src/__db__/consolidation/inv-026-reconciliation.spec.ts src/__db__/consolidation/isolation.spec.ts src/__db__/crm/billing.spec.ts src/__db__/crm/contracts.spec.ts src/__db__/crm/deferral.spec.ts src/__db__/crm/leads.spec.ts src/__db__/crm/service-orders.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... 
+ok
+
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-17 00:01:44.279 UTC [13789] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-17 00:01:44.279 UTC [13789] LOG:  listening on IPv6 address "::1", port 41635
+2026-12-17 00:01:44.279 UTC [13789] LOG:  listening on IPv4 address "127.0.0.1", port 41635
+
+2026-12-17 00:01:44.280 UTC [13789] LOG:  listening on Unix socket "/tmp/.s.PGSQL.41635"
+
+2026-12-17 00:01:44.281 UTC [13792] LOG:  database system was shut down at 2026-12-17 00:01:44 UTC
+
+2026-12-17 00:01:44.282 UTC [13789] LOG:  database system is ready to accept connections
+
+{"level":30,"time":1797465724168,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1797465724401,"service":"erp-api","module":"notifications","channel":"fcm","disabled":true,"msg":"fcm channel DISABLED (FCM_CREDENTIALS unset) — pushes are logged + dropped as ok:false"}
+{"level":30,"time":1797465725061,"service":"erp-api","module":"http","correlation_id":"01a2814e-57e2-7000-9e11-3e432e6c3179","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":163,"msg":"request completed"}
+(node:13848) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+{"level":30,"time":1797465725658,"service":"erp-api","module":"http","correlation_id":"01a2814e-5aaf-7000-b78a-1d1d3bfda5ad","action":"request","method":"POST","path":"/api/v1/crm/contracts","status":201,"duration_ms":43,"msg":"request completed"}
+{"level":30,"time":1797465725681,"service":"erp-api","module":"http","correlation_id":"01a2814e-5adc-7000-b0ee-5d8ccd1468af","action":"request","method":"PUT","path":"/api/v1/crm/contracts/01a2814e-5ad4-7000-8f70-04b9f4d49d39","status":200,"duration_ms":21,"msg":"request completed"}
+{"level":30,"time":1797465725694,"service":"erp-api","module":"http","correlation_id":"01a2814e-5af3-7000-bd33-9f9167c2289c","action":"request","method":"POST","path":"/api/v1/crm/contracts/01a2814e-5ad4-7000-8f70-04b9f4d49d39/activate","status":201,"duration_ms":11,"msg":"request completed"}
+{"level":30,"time":1797465725705,"service":"erp-api","module":"http","correlation_id":"01a2814e-5aff-7000-bb21-5c22de2489f5","action":"request","method":"GET","path":"/api/v1/crm/contracts/01a2814e-5ad4-7000-8f70-04b9f4d49d39/schedule","status":200,"duration_ms":10,"msg":"request completed"}
+{"level":30,"time":1797465725716,"service":"erp-api","module":"http","correlation_id":"01a2814e-5b0a-7000-8fef-c782194f7521","action":"request","method":"GET","path":"/api/v1/crm/contracts/01a2814e-5ad4-7000-8f70-04b9f4d49d39/billing-preview?asOf=2026-02-01","status":200,"duration_ms":10,"msg":"request completed"}
+{"level":30,"time":1797465725727,"service":"erp-api","module":"http","correlation_id":"01a2814e-5b15-7000-aa09-b28d10e2ad13","action":"request","method":"GET","path":"/api/v1/crm/contracts/01a2814e-5ad4-7000-8f70-04b9f4d49d39/advances","status":200,"duration_ms":9,"msg":"request completed"}
+{"level":30,"time":1797465725734,"service":"erp-api","module":"http","correlation_id":"01a2814e-5b20-7000-a9d1-ce6ed1d874d3","action":"request","method":"GET","path":"/api/v1/crm/contract-invoices?contractId=01a2814e-5ad4-7000-8f70-04b9f4d49d39&status=GENERATED","status":200,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1797465725749,"service":"erp-api","module":"http","correlation_id":"01a2814e-5b27-7000-9fb2-ce7038eb2570","action":"request","method":"GET","path":"/api/v1/crm/contracts?status=ACTIVE&limit=10","status":200,"duration_ms":14,"msg":"request completed"}
+{"level":30,"time":1797465725760,"service":"erp-api","module":"http","correlation_id":"01a2814e-5b37-7000-aa56-66382572e89e","action":"request","method":"PUT","path":"/api/v1/crm/contracts/01a2814e-5ad4-7000-8f70-04b9f4d49d39","status":409,"duration_ms":9,"msg":"request completed"}
+{"level":30,"time":1797465725774,"service":"erp-api","module":"http","correlation_id":"01a2814e-5b42-7000-9b21-ce88146444f8","action":"request","method":"POST","path":"/api/v1/crm/contracts","status":422,"duration_ms":12,"msg":"request completed"}
+{"level":30,"time":1797465725780,"service":"erp-api","module":"http","correlation_id":"01a2814e-5b4f-7000-9af2-3e2b4f6cb27e","action":"request","method":"GET","path":"/api/v1/crm/contracts/99999999-9999-4999-8999-999999999991","status":404,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1797465725789,"service":"erp-api","module":"http","correlation_id":"01a2814e-5b56-7000-af87-9125c4b5cf38","action":"request","method":"POST","path":"/api/v1/crm/contracts/01a2814e-5ad4-7000-8f70-04b9f4d49d39/cancel","status":201,"duration_ms":7,"msg":"request completed"}
+{"level":30,"time":1797465725795,"service":"erp-api","module":"http","correlation_id":"01a2814e-5b5e-7000-be5b-d77f68b07072","action":"request","method":"GET","path":"/api/v1/crm/contracts?status=ACTIVE&limit=10","status":200,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1797465725801,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ✓ src/__db__/crm/contracts.spec.ts (20 tests) 15103ms
+{"level":30,"time":1797465726125,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2814e-5c50-7000-b6d8-d4e80fb78f00","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1797465726339,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2814e-5d2e-7000-9fc7-5c53d7ee21bd","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1797465726546,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2814e-5e03-7000-ab6f-fee4819fd5c9","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1797465726922,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2814e-5f89-7000-9b1e-101601cfa7fd","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1797465727288,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2814e-60ee-7000-8596-88beb6e325f0","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1797465727514,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2814e-61d1-7000-b9f3-98896e0e8b51","country":"SA","msg":"tenant registered via public flow"}
+ ✓ src/__db__/configuration/templates-030.spec.ts (8 tests) 2195ms
+{"level":30,"time":1797465728534,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1797465728570,"service":"erp-api","module":"notifications","channel":"fcm","disabled":true,"msg":"fcm channel DISABLED (FCM_CREDENTIALS unset) — pushes are logged + dropped as ok:false"}
+{"level":30,"time":1797465728573,"service":"erp-api","module":"notifications","template":"login_notification","correlation_id":"01a2814e-57e2-7000-9e11-3e432e6c3179","msg":"email delivered"}
+{"level":30,"time":1797465728793,"service":"erp-api","module":"http","correlation_id":"01a2814e-668e-7000-8a48-5aa7982fc35a","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":139,"msg":"request completed"}
+{"level":30,"time":1797465729256,"service":"erp-api","module":"http","correlation_id":"01a2814e-68df-7000-8d92-036e26a2eb64","action":"request","method":"GET","path":"/api/v1/crm/service-orders?status=IN_PROGRESS&contractId=01a2814e-658e-7000-a6f7-f41888b6c726&limit=5","status":200,"duration_ms":9,"msg":"request completed"}
+{"level":30,"time":1797465729269,"service":"erp-api","module":"http","correlation_id":"01a2814e-68ea-7000-b14e-f6bd4d8fd82a","action":"request","method":"POST","path":"/api/v1/crm/service-orders","status":201,"duration_ms":11,"msg":"request completed"}
+{"level":30,"time":1797465729276,"service":"erp-api","module":"http","correlation_id":"01a2814e-68f6-7000-94e8-10518d46da84","action":"request","method":"GET","path":"/api/v1/crm/service-orders/01a2814e-68f3-7000-a69a-7676948dcbe1","status":200,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1797465729288,"service":"erp-api","module":"http","correlation_id":"01a2814e-68fe-7000-b4ec-2812632ed804","action":"request","method":"PUT","path":"/api/v1/crm/service-orders/01a2814e-68f3-7000-a69a-7676948dcbe1","status":200,"duration_ms":10,"msg":"request completed"}
+{"level":30,"time":1797465729301,"service":"erp-api","module":"http","correlation_id":"01a2814e-6909-7000-890c-4a672c136e0a","action":"request","method":"POST","path":"/api/v1/crm/service-orders/01a2814e-68f3-7000-a69a-7676948dcbe1/approve","status":201,"duration_ms":12,"msg":"request completed"}
+{"level":30,"time":1797465729308,"service":"erp-api","module":"http","correlation_id":"01a2814e-6916-7000-9e6c-3db42fa2d71c","action":"request","method":"GET","path":"/api/v1/crm/service-orders/01a2814e-68f3-7000-a69a-7676948dcbe1","status":200,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1797465729332,"service":"erp-api","module":"http","correlation_id":"01a2814e-691d-7001-9065-03ed138dfc20","action":"request","method":"POST","path":"/api/v1/crm/service-orders/01a2814e-68f3-7000-a69a-7676948dcbe1/log-hours","status":201,"duration_ms":23,"msg":"request completed"}
+{"level":30,"time":1797465729341,"service":"erp-api","module":"http","correlation_id":"01a2814e-6936-7000-9947-42230bba67bf","action":"request","method":"POST","path":"/api/v1/crm/service-orders/01a2814e-68f3-7000-a69a-7676948dcbe1/complete","status":201,"duration_ms":7,"msg":"request completed"}
+{"level":30,"time":1797465729411,"service":"erp-api","module":"http","correlation_id":"01a2814e-693f-7000-9906-cbb4bfedda03","action":"request","method":"POST","path":"/api/v1/crm/service-orders/01a2814e-68f3-7000-a69a-7676948dcbe1/invoice","status":201,"duration_ms":68,"msg":"request completed"}
+{"level":30,"time":1797465729440,"service":"erp-api","module":"http","correlation_id":"01a2814e-6998-7000-bc3d-5127e0d8e696","action":"request","method":"POST","path":"/api/v1/crm/service-orders/01a2814e-68f3-7000-a69a-7676948dcbe1/cancel","status":409,"duration_ms":8,"msg":"request completed"}
+{"level":30,"time":1797465729449,"service":"erp-api","module":"http","correlation_id":"01a2814e-69a1-7001-af98-d9e64f45a241","action":"request","method":"GET","path":"/api/v1/crm/service-orders/01a2814e-69a1-7000-891a-53a0ee0a4716","status":404,"duration_ms":8,"msg":"request completed"}
+{"level":30,"time":1797465729458,"service":"erp-api","module":"http","correlation_id":"01a2814e-69aa-7000-951f-5c9e3617724f","action":"request","method":"POST","path":"/api/v1/crm/service-orders","status":422,"duration_ms":7,"msg":"request completed"}
+{"level":30,"time":1797465729464,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ✓ src/__db__/crm/service-orders.spec.ts (15 tests) 1345ms
+{"level":30,"time":1797465730056,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1797465730102,"service":"erp-api","module":"notifications","channel":"fcm","disabled":true,"msg":"fcm channel DISABLED (FCM_CREDENTIALS unset) — pushes are logged + dropped as ok:false"}
+{"level":30,"time":1797465730105,"service":"erp-api","module":"notifications","template":"login_notification","correlation_id":"01a2814e-668e-7000-8a48-5aa7982fc35a","msg":"email delivered"}
+{"level":30,"time":1797465730336,"service":"erp-api","module":"http","correlation_id":"01a2814e-6c8f-7000-851d-b1369b24dcfd","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":144,"msg":"request completed"}
+2026-12-17 00:02:10.600 UTC [14001] ERROR:  duplicate key value violates unique constraint "uq_contract_invoices_tenant_period"
+2026-12-17 00:02:10.600 UTC [14001] STATEMENT:  
+	    INSERT INTO contract_invoices (id, tenant_id, created_by, contract_id, invoice_id,
+	                                   period_key, milestone_schedule_id, status)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4,
+	            $5, $6, 'GENERATED')
+	  
+
+2026-12-17 00:02:10.653 UTC [14001] ERROR:  duplicate key value violates unique constraint "uq_contract_invoices_tenant_period"
+2026-12-17 00:02:10.653 UTC [14001] STATEMENT:  
+	    INSERT INTO contract_invoices (id, tenant_id, created_by, contract_id, invoice_id,
+	                                   period_key, milestone_schedule_id, status)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4,
+	            $5, $6, 'GENERATED')
+	  
+
+{"level":30,"time":1797465730944,"service":"erp-api","module":"http","correlation_id":"01a2814e-6f78-7000-94db-db5f74bf9a28","action":"request","method":"GET","path":"/api/v1/crm/billing-runs?limit=50","status":200,"duration_ms":8,"msg":"request completed"}
+{"level":30,"time":1797465730970,"service":"erp-api","module":"http","correlation_id":"01a2814e-6f82-7000-ab31-95e4fb3a9f8c","action":"request","method":"POST","path":"/api/v1/crm/billing-runs","status":201,"duration_ms":24,"msg":"request completed"}
+{"level":30,"time":1797465730979,"service":"erp-api","module":"http","correlation_id":"01a2814e-6f9c-7000-8eae-c64de6465599","action":"request","method":"POST","path":"/api/v1/crm/billing-runs","status":422,"duration_ms":7,"msg":"request completed"}
+{"level":30,"time":1797465730983,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ✓ src/__db__/crm/billing.spec.ts (12 tests) 1474ms
+{"level":30,"time":1797465731252,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2814e-706f-7000-ae98-7a0c43747337","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1797465731449,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2814e-7136-7000-97a6-bf18de70b4d1","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1797465731836,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2814e-72b0-7000-b8c4-e23f2223a74e","country":"SA","msg":"tenant registered via public flow"}
+ ✓ src/__db__/configuration/templates-031.spec.ts (7 tests) 1371ms
+{"level":30,"time":1797465732717,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2814e-7626-7000-9878-fff93ce088c9","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1797465732934,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2814e-76f5-7000-b797-9c926b756bcd","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1797465733363,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2814e-78b0-7000-a8c2-17ddb465d411","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1797465733566,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2814e-797c-7000-9772-d9f63fc7d95d","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1797465733857,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2814e-7a9f-7000-afd3-4090232a264a","country":"SA","msg":"tenant registered via public flow"}
+ ✓ src/__db__/configuration/templates-018.spec.ts (7 tests) 1629ms
+ ✓ src/__db__/crm/deferral.spec.ts (7 tests) 897ms
+{"level":30,"time":1797465735262,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2814e-801c-7000-9bf1-62b694052c0b","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1797465735450,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2814e-80dd-7000-85f1-91d30a566a71","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1797465735804,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2814e-823b-7000-97e3-2f83f78d310a","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1797465736024,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2814e-8306-7000-b649-ab1678ac6866","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1797465736256,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2814e-83fe-7000-b43e-7fce2729476b","country":"SA","msg":"tenant registered via public flow"}
+ ✓ src/__db__/configuration/templates-019.spec.ts (7 tests) 1442ms
+{"level":30,"time":1797465736734,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2814e-85dc-7000-9747-f7603a106419","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1797465736928,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2814e-869d-7000-a104-2331544b272c","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1797465737128,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2814e-8760-7000-98fd-26c7f7abdf9b","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1797465737432,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2814e-889b-7000-a245-8e5a46eecf41","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1797465737628,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2814e-895c-7000-8817-a339c3461cf0","country":"SA","msg":"tenant registered via public flow"}
+ ✓ src/__db__/configuration/templates-017.spec.ts (6 tests) 1301ms
+ ✓ src/__db__/crm/leads.spec.ts (8 tests) 132ms
+{"level":30,"time":1797465738257,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2814e-8bcc-7000-aa74-8197ce473e60","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1797465738453,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2814e-8c8d-7000-a684-15e532533ada","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1797465738642,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2814e-8d53-7000-8e72-3d9f1a43b69b","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1797465738956,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2814e-8e8a-7000-af42-03c2c0f20fc6","country":"SA","msg":"tenant registered via public flow"}
+ ✓ src/__db__/configuration/template-apply.spec.ts (6 tests) 1085ms
+   ✓ template-apply — golden onboarding fixtures (README §8 #3) > apply on a tenant WITH existing data changes NOTHING existing (R3/INV-022)  343ms
+{"level":30,"time":1797465739349,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2814e-9015-7000-b57a-48396f101a9f","country":"SA","msg":"tenant registered via public flow"}
+ ✓ src/__db__/configuration/template-switch.spec.ts (7 tests) 505ms
+ ✓ src/__db__/consolidation/g32-elimination.spec.ts (5 tests) 342ms
+{"level":30,"time":1797465740275,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2814e-93af-7000-82d3-b60812888cae","country":"SA","msg":"tenant registered via public flow"}
+ ✓ src/__db__/configuration/engine.db.spec.ts (5 tests) 298ms
+2026-12-17 00:02:20.537 UTC [14262] ERROR:  permission denied for table journal_lines
+2026-12-17 00:02:20.537 UTC [14262] STATEMENT:  SET ROLE erp_consolidation_reader; INSERT INTO journal_lines (id) VALUES (gen_random_uuid()); RESET ROLE;
+
+2026-12-17 00:02:20.538 UTC [14262] ERROR:  permission denied for table accounts
+2026-12-17 00:02:20.538 UTC [14262] STATEMENT:  SET ROLE erp_consolidation_reader; UPDATE accounts SET name = 'x' WHERE false; RESET ROLE;
+
+2026-12-17 00:02:20.539 UTC [14262] ERROR:  permission denied for table journal_entries
+2026-12-17 00:02:20.539 UTC [14262] STATEMENT:  SET ROLE erp_consolidation_reader; DELETE FROM journal_entries WHERE false; RESET ROLE;
+
+ ✓ src/__db__/consolidation/isolation.spec.ts (5 tests) 198ms
+{"level":30,"time":1797465740805,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2814e-95c8-7000-9936-8a6c0bdc4ea4","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1797465741013,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2814e-969b-7000-a7bc-722a627e5402","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1797465741210,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2814e-9759-7000-9c7e-0074b0a2d58e","country":"SA","msg":"tenant registered via public flow"}
+ ✓ src/__db__/configuration/degraded-entitlement.spec.ts (3 tests) 752ms
+ ✓ src/__db__/consolidation/inv-026-reconciliation.spec.ts (5 tests) 280ms
+2026-12-17 00:02:22.008 UTC [14306] ERROR:  consolidation_runs snapshots are immutable: a completed run's identity/snapshot columns cannot change (re-run instead)
+2026-12-17 00:02:22.008 UTC [14306] CONTEXT:  PL/pgSQL function erp.consolidation_runs_guard() line 12 at RAISE
+2026-12-17 00:02:22.008 UTC [14306] STATEMENT:  UPDATE consolidation_runs SET snapshot = '{"tampered": true}'::jsonb WHERE id = $1
+
+ ✓ src/__db__/consolidation/br-056-runs.spec.ts (5 tests) 320ms
+ ✓ src/__db__/consolidation/fx-translation.spec.ts (2 tests) 176ms
+{"level":30,"time":1797465742439,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a2814e-9c16-7000-975c-8a04aabe58fb","country":"SA","msg":"tenant registered via public flow"}
+ ✓ src/__db__/configuration/dependency-closure.spec.ts (3 tests) 255ms
+
+ Test Files  20 passed (20)
+      Tests  143 passed (143)
+   Start at  00:01:43
+   Duration  39.25s (transform 8.52s, setup 0ms, collect 2.33s, tests 31.10s, environment 0ms, prepare 50ms)
+
+2026-12-17 00:02:22.488 UTC [13789] LOG:  received fast shutdown request
+
+2026-12-17 00:02:22.488 UTC [13789] LOG:  aborting any active transactions
+2026-12-17 00:02:22.488 UTC [14202] FATAL:  terminating connection due to administrator command
+2026-12-17 00:02:22.488 UTC [14199] FATAL:  terminating connection due to administrator command
+
+2026-12-17 00:02:22.489 UTC [14195] FATAL:  terminating connection due to administrator command
+2026-12-17 00:02:22.490 UTC [14196] FATAL:  terminating connection due to administrator command
+2026-12-17 00:02:22.491 UTC [13789] LOG:  background worker "logical replication launcher" (PID 13795) exited with exit code 1
+
+2026-12-17 00:02:22.493 UTC [13790] LOG:  shutting down
+2026-12-17 00:02:22.493 UTC [13790] LOG:  checkpoint starting: shutdown immediate
+
+(node:13848) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(node:13848) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-12-17 00:02:22.539 UTC [13790] LOG:  checkpoint complete: wrote 5738 buffers (35.0%); 0 WAL file(s) added, 0 removed, 3 recycled; write=0.033 s, sync=0.014 s, total=0.047 s; sync files=4542, longest=0.001 s, average=0.001 s; distance=59984 kB, estimate=59984 kB; lsn=0/4F729E0, redo lsn=0/4F729E0
+
+2026-12-17 00:02:22.550 UTC [13789] LOG:  database system is shut down
+
+EXIT=0 VERDICT=GREEN(exit=0 summary=0)

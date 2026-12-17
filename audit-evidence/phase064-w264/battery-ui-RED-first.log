@@ -1,0 +1,90 @@
+
+> @erp/ui@1.0.0 test /home/z/ERP_Sys/packages/ui
+> vitest run
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/packages/ui
+
+ ✓ src/tokens/__tests__/tokens.test.ts (6 tests) 7ms
+ ❯ src/utils/__tests__/behavior.test.ts (22 tests | 2 failed) 32ms
+   ✓ money semantics (ADR-0009 + DESIGN_TOKENS §4) > formats grouping on blur with fixed minor units 1ms
+   ✓ money semantics (ADR-0009 + DESIGN_TOKENS §4) > sanitizes pasted junk to digits/dot/leading-minus only 0ms
+   ✓ money semantics (ADR-0009 + DESIGN_TOKENS §4) > strips grouping for raw editing on focus 0ms
+   ✓ money semantics (ADR-0009 + DESIGN_TOKENS §4) > classifies sign BY VALUE — never by debit/credit context (§4) 0ms
+   ✓ money semantics (ADR-0009 + DESIGN_TOKENS §4) > renders the SAR chip as ISO + Arabic symbol 0ms
+   ✓ bidi isolation (RTL_DESIGN_RULES §5) > wraps LTR runs in LRI…PDI isolates 0ms
+   ✓ bidi isolation (RTL_DESIGN_RULES §5) > builds logical-order mixed strings with isolated embeds 0ms
+   ✓ bidi isolation (RTL_DESIGN_RULES §5) > auto isolation uses FSI 0ms
+   ✓ icon direction registry (RTL §4) > keeps the verbatim DIRECTIONAL set 0ms
+   ✓ document lifecycle vocabulary (§6.4 fixed tone map) > maps the 7 statuses to their binding tones 0ms
+   ✓ document lifecycle vocabulary (§6.4 fixed tone map) > derives DocumentActions transitions from the same table (§2) 1ms
+   ✓ date helpers (Gregorian canonical + Hijri display) > round-trips ISO ↔ YMD canonically 0ms
+   ✓ date helpers (Gregorian canonical + Hijri display) > month grid keeps 6×7 stable geometry with the week start first 1ms
+   ✓ date helpers (Gregorian canonical + Hijri display) > renders Hijri captions via islamic-umalqura (display-only) 12ms
+   ✓ date helpers (Gregorian canonical + Hijri display) > preset ranges: this month / quarter / fiscal year 0ms
+   × navigation resolution (NAVIGATION_MODEL §2 — server-only) > renders everything when entitled and permitted, in binding group order 8ms
+     → expected [ Array(18) ] to deeply equal [ Array(17) ]
+   ✓ navigation resolution (NAVIGATION_MODEL §2 — server-only) > hides items the entitlement lacks (derived-only visibility) 0ms
+   ✓ navigation resolution (NAVIGATION_MODEL §2 — server-only) > PHASE-047 (W-5 — D-10/D-13): the four talent rows ride their feature flags — each flag hides its own row, all four flags render the family 1ms
+   ✓ navigation resolution (NAVIGATION_MODEL §2 — server-only) > hides items the permission lacks (404-opaque discipline) 0ms
+   ✓ navigation resolution (NAVIGATION_MODEL §2 — server-only) > never renders an empty group 0ms
+   ✓ navigation resolution (NAVIGATION_MODEL §2 — server-only) > collects g-prefix shortcuts into the registry 0ms
+   × navigation resolution (NAVIGATION_MODEL §2 — server-only) > a fully-entitled future registry renders all 16 groups in binding order (structural proof) 3ms
+     → expected [ { id: 'home', …(3) }, …(17) ] to have a length of 17 but got 18
+ ✓ src/utils/__tests__/components.test.tsx (20 tests) 330ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/utils/__tests__/behavior.test.ts > navigation resolution (NAVIGATION_MODEL §2 — server-only) > renders everything when entitled and permitted, in binding group order
+AssertionError: expected [ Array(18) ] to deeply equal [ Array(17) ]
+
+- Expected
++ Received
+
+@@ -14,6 +14,7 @@
+    "governance",
+    "partners",
+    "settings",
+    "hr",
+    "pricing",
++   "ai",
+  ]
+
+ ❯ src/utils/__tests__/behavior.test.ts:164:46
+    162|     // SAME increment — the SEVENTEENTH group `pos` ships its first it…
+    163|     // (the loyalty/gift-card/hardware registry rows); 17 groups now.
+    164|     expect(resolved.groups.map((g) => g.id)).toEqual([
+       |                                              ^
+    165|       "home",
+    166|       "sales",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/utils/__tests__/behavior.test.ts > navigation resolution (NAVIGATION_MODEL §2 — server-only) > a fully-entitled future registry renders all 16 groups in binding order (structural proof)
+AssertionError: expected [ { id: 'home', …(3) }, …(17) ] to have a length of 17 but got 18
+
+- Expected
++ Received
+
+- 17
++ 18
+
+ ❯ src/utils/__tests__/behavior.test.ts:278:29
+    276|     // PHASE-061 (W-203 — T-13, dated 2026-12-13): the pin extended in…
+    277|     // SAME increment — the seventeenth group `pos` joins the binding …
+    278|     expect(resolved.groups).toHaveLength(17);
+       |                             ^
+    279|     expect(resolved.groups.map((g) => g.id)).toEqual(NAV_GROUPS.map((g…
+    280|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  2 failed | 46 passed (48)
+   Start at  00:28:01
+   Duration  2.72s (transform 381ms, setup 0ms, collect 921ms, tests 369ms, environment 835ms, prepare 162ms)
+
+/home/z/ERP_Sys/packages/ui:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @erp/ui@1.0.0 test: `vitest run`
+Exit status 1

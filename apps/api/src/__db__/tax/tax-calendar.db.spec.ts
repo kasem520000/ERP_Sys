@@ -258,11 +258,24 @@ describe("PHASE-054 W-71 — the tax calendar + the obligations tracker (the acc
     const whtRow = obligations.find((o) => o.dueDate === "2026-12-05")!;
     const exciseRow = obligations.find((o) => o.dueDate === "2026-12-03")!;
     const stampRow = obligations.find((o) => o.dueDate === "2026-12-15")!;
+    // PHASE-064 (W-264 — T-16, dated 2026-12-17 — THE HONEST TEST CATCH,
+    // repaired in the same increment): the materialization test's own CIT
+    // instalment (due 2027-01-15, lead 30) is a FIFTH pending row in this
+    // tenant — the W-60 date-robust law's own letter ("the assertions from
+    // the computed membership") demands the membership model cover EVERY
+    // pending row, never only the four this test seeds. At 2026-12-16 the
+    // CIT row crossed into band 30 (daysToDue 30 ∈ [8,30], the lead gate
+    // 30 ≤ 30 passing) — the in-sweep RED (flagged 2 vs the modeled 1)
+    // exposed the gap. The model completes: the CIT row computed EXACTLY
+    // as the others (the same expectedBand — the same law, no special
+    // case).
+    const citRow = obligations.find((o) => o.dueDate === "2027-01-15")!;
     const expected = [
       expectedBand("2026-12-20", 30), // VAT
       expectedBand("2026-12-05", 30), // WHT
       expectedBand("2026-12-03", 30), // EXCISE
       expectedBand("2026-12-15", 10), // STAMP — the lead gate's own arm
+      expectedBand("2027-01-15", 30), // CIT — the materialization test's own instalment (the W-264 catch: the membership model covers EVERY pending row)
     ];
     const expectedCount = expected.filter((band) => band !== null).length;
     // THE SWEEP PASS — the outcome matches the computed membership EXACTLY.
@@ -275,6 +288,7 @@ describe("PHASE-054 W-71 — the tax calendar + the obligations tracker (the acc
     expect(await notificationCountFor(whtRow.id)).toBe(expected[1] === null ? 0 : 1);
     expect(await notificationCountFor(exciseRow.id)).toBe(expected[2] === null ? 0 : 1);
     expect(await notificationCountFor(stampRow.id)).toBe(expected[3] === null ? 0 : 1);
+    expect(await notificationCountFor(citRow.id)).toBe(expected[4] === null ? 0 : 1);
     const suClient = await su();
     const severities = await suClient.query<{ category: string }>(
       `SELECT category FROM notifications WHERE tenant_id = $1 AND dedupe_key LIKE 'tax:%'`,
