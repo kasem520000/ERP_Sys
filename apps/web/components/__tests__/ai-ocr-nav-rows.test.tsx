@@ -69,7 +69,11 @@ describe("PHASE-064 W-254 — the OCR review board navigation row (the AI family
     // (+3 ai — ai.suggestions + ai.settings + ai.audit, the AI family's
     // remaining three rows; the pin-site sweep law honored in the SAME
     // increment).
-    expect(NAV_ITEMS).toHaveLength(203);
+    // PHASE-065 (W-277 — T-10, dated 2026-12-18): re-anchored 203 → 206
+    // (+2 — the W-274/W-276 growth console rows whose pin-site sweep
+    // was missed [the W-189 lag class] + this wave's platform.trust row
+    // — the pin-site law honored in THIS increment).
+    expect(NAV_ITEMS).toHaveLength(206);
     expect(NAV_GROUPS).toHaveLength(18);
   });
 });

@@ -31,7 +31,7 @@ describe("PHASE-065 W-276 — the campaigns console's navigation row (NAV_ITEMS)
     expect(campaigns?.order).toBe(107);
   });
 
-  it("(c) the row count pins 205 (the 065 growth additions: +1 W-274, +1 W-276)", () => {
-    expect(NAV_ITEMS).toHaveLength(205);
+  it("(c) the row count pins 206 (the 065 growth additions: +1 W-274, +1 W-276, +1 W-277 — the trust content console's row, this reader's own increment)", () => {
+    expect(NAV_ITEMS).toHaveLength(206);
   });
 });

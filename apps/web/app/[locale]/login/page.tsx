@@ -115,6 +115,17 @@ export default async function LoginPage({
           {d.loginTermsPrivacyLink}
         </a>
       </p>
+      {/* PHASE-065 (W-277 — T-10; CR-35/D-17): the trust center door —
+          the public placeholder-honest commitment surface (posture +
+          telemetry + sub-processors + badges + the status link). */}
+      <p className="text-xs text-gray-500">
+        <a
+          href={`/${locale}/trust`}
+          className="underline-offset-2 hover:text-gray-700 hover:underline"
+        >
+          {d.trustPageTitle}
+        </a>
+      </p>
     </PublicShell>
   );
 }

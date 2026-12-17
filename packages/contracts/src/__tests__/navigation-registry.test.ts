@@ -90,7 +90,23 @@ describe("PHASE-060 W-188 the navigation registry (T-15 — the OA-04 ⌘K audit
     // (200 → 203: ai.suggestions + ai.settings + ai.audit — the shared
     // suggestions review board + the owner's settings control plane +
     // the audit trio; D-12's NAV budget's last three of the +5).
-    expect(NAV_ITEMS).toHaveLength(203);
+    // PHASE-065 (W-274 — T-07, dated 2026-12-18): the pin extended in the
+    // SAME increment — the growth analytics console row (203 → 204:
+    // platform.growth-analytics, the settings group — the FIRST
+    // platform-plane report console; growth.analytics.view +
+    // platform.ops_console, the 059 dual-gate precedent).
+    // PHASE-065 (W-276 — T-09, dated 2026-12-18): the pin extended in the
+    // SAME increment — the campaigns console row (204 → 205:
+    // platform.growth-campaigns, the settings group; growth.campaigns.
+    // manage + platform.ops_console).
+    // PHASE-065 (W-277 — T-10, dated 2026-12-18): the pin extended in the
+    // SAME increment — the trust content console row (205 → 206:
+    // platform.trust, the settings group; platform.trust.manage +
+    // platform.ops_console — the owner sign-off gate over the trust
+    // center; this reader also repairs the W-274/W-276 pin-site sweep
+    // MISS in the web family tests — the W-189 lag class, caught +
+    // repaired + re-proven in THIS increment).
+    expect(NAV_ITEMS).toHaveLength(206);
     expect(NAV_GROUPS).toHaveLength(18);
     // No duplicate ids, no orphan rows (every item's parentGroup exists).
     const ids = new Set(NAV_ITEMS.map((item) => item.id));
@@ -217,7 +233,15 @@ describe("PHASE-061 W-203 the pos navigation group (T-13 — the OA-04 ⌘K audi
     // PHASE-064 (W-263 — T-15, dated 2026-12-18): re-anchored 200 → 203
     // (the family's remaining THREE rows — ai.suggestions + ai.settings
     // + ai.audit — the same-increment pin-site law).
-    expect(NAV_ITEMS).toHaveLength(203);
+    // PHASE-065 (W-274 — T-07, dated 2026-12-18): extended 203 → 204 — the
+    // growth analytics console row (platform.growth-analytics).
+    // PHASE-065 (W-276 — T-09, dated 2026-12-18): extended 204 → 205 — the
+    // campaigns console row (platform.growth-campaigns).
+    // PHASE-065 (W-277 — T-10, dated 2026-12-18): extended 205 → 206 — the
+    // trust content console row (platform.trust; the W-274/W-276 rows'
+    // pin-site sweep miss in the web family tests repaired in the SAME
+    // increment — the W-189 lag class).
+    expect(NAV_ITEMS).toHaveLength(206);
     expect(NAV_GROUPS).toHaveLength(18);
     expect(NAV_GROUPS.map((group) => group.id)).toEqual([
       "home",

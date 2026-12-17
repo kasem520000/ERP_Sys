@@ -109,6 +109,18 @@ export default async function SecurityDisclosurePage({
           {d.disclosureBountyNote}
         </p>
       </section>
+      {/* PHASE-065 (W-277 — T-10; CR-35/D-17): the door to the public
+          trust center — the posture + the telemetry description + the
+          sub-processors + the placeholder-honest badge register + the
+          live status link (the security page's own successor surface). */}
+      <p className="text-sm text-gray-700">
+        <a
+          href={`/${localeValue}/trust`}
+          className="font-medium underline-offset-2 hover:underline"
+        >
+          {d.trustStatusLink}
+        </a>
+      </p>
     </PublicShell>
   );
 }

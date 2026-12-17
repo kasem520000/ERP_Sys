@@ -1,0 +1,107 @@
+=== PHASE-065 W-277 (T-10 — the trust center) GATES — 2026-12-18 (every verdict parsed from the summary lines) ===
+
+=== the delivered surface ===
+THE PUBLIC TRUST CENTER (D-17 — content as code/i18n, NO api rows, NO new public routes):
+  apps/web/app/[locale]/(marketing)/trust/page.tsx — the public bilingual page (the PublicShell
+  "page" layout, the pricing-page pattern; NO session): the security-posture section (the SIX
+  documented controls — SECURITY_ARCHITECTURE.md's own facts only) + THE TELEMETRY DESCRIPTION
+  (D-11's public mirror: the closed four-key event vocabulary rendered VERBATIM + the five
+  dimension columns + the no-payload structural statement + the 15-minute throttle + the tenant
+  opt-out floor — the W-272 telemetry service's own description, the same register) + the
+  sub-processor categories (THREE rows, every one "pending owner disclosure" — no fabricated
+  vendor names) + THE COMPLIANCE BADGES (FIVE rows, every one "Planned" — evidenceUrl: null on
+  every row: NO unevidenced badge renders, the acceptance #7 law) + the door to the live status
+  page (the 059 public surface).
+  apps/web/lib/trust-content.ts — the typed registry (TRUST_BADGES 5 · TRUST_SUBPROCESSORS 3 ·
+  TRUST_TELEMETRY_EVENT_VOCABULARY 4 · TRUST_TELEMETRY_DIMENSIONS 5) — the placeholder-honest
+  law STRUCTURAL (a badge NEVER renders "Evidenced" without the owner-supplied evidenceUrl).
+  apps/web/components/trust-center-board.tsx — the shared board (the public page + the console
+  render the SAME component — one content source; the console never shows a different truth).
+  THE DOORS: the login footer's trust link (the legal-link precedent) + the public security
+    disclosure page's trust door (the security page's own successor surface).
+THE OWNER SIGN-OFF GATE (platform.trust.manage): apps/web/app/[locale]/platform/trust/page.tsx —
+  the platform console (the session's own permission set read through GET
+  /identity/sessions/current; an honest platformNoAccess notice without the key, never a half
+  board): the sign-off protocol stated plainly (evidence first · publication by sign-off — a
+  reviewed content change through the registry, this console never flips anything itself · the
+  telemetry description mirrors the shipped register) + the registry's current state + the
+  public page door. The W-278 changelog authoring act joins this console per the ledger.
+THE NAV ROW: packages/contracts/src/navigation.ts — platform.trust (settings group, order 108
+  after platform.growth-campaigns; the 059 dual gates: platform.trust.manage + the
+  platform.ops_console entitlement key; icon shield; NAV_ITEMS 205 → 206). The D-12 budget's
+  trust row; the partners/referrals/feedback rows ride their own waves.
+i18n: +49 ×2 (trust family — 11,506 → 11,555 both counts, 100% parity, no empty values).
+
+=== the web battery ===
+The FULL suite — Test Files 189 passed (189) · Tests 1131 passed (1131) GREEN — including the
+  new trust pair: components/__tests__/trust-content-registry.test.tsx 4/4 (the
+  placeholder-honest law pinned: (a) NO badge row carries evidence today + the closed id
+  vocabulary · (b) the telemetry mirror EXACTLY the 0237 closed set · (c) the five dimension
+  columns + NO payload member · (d) every sub-processor category undisclosed) +
+  components/__tests__/platform-trust-nav-rows.test.tsx 4/4 (the declared row's exact shape +
+  the order slot 108 after the campaigns row 107 + both label sides + the count pin 206).
+
+=== the contracts battery ===
+packages/contracts — Test Files 3 passed (3) · Tests 73 passed (73) GREEN (the
+  navigation-registry test re-anchored at BOTH pin sites with the dated W-274/W-276/W-277 notes
+  — the pin-site law honored in THIS increment).
+
+=== typecheck + lint ===
+turbo run typecheck --concurrency=1 — Tasks: 8 successful, 8 total (api · web · desktop ·
+  mobile · contracts · ui · sync-core · domain-core)
+turbo run lint --concurrency=1 — Tasks: 8 successful, 8 total
+(the preview-stopped window honored for the api's tsc — the standing memory law; see the
+  catch (2) disclosure below)
+
+=== the standing fast CLIs ===
+docs:validate — 35/35 checks passed
+id-ledger — 0 errors, 0 warnings (implemented G 79 · INV 45 · BR 108 UNCHANGED — 065 claims
+  nothing; the neighbor phases' ids never written)
+permissions-drift — OK — matrix 483 keys, seed 483 keys (UNCHANGED — platform.trust.manage
+  was seeded at 0239 with the W-268 zero-drift increment; this wave adds NO key)
+i18n parity — ar=11555 keys, en=11555 keys — 100% parity, no empty values
+mobile i18n — ar=371 keys, en=371 keys — 100% parity (UNCHANGED — CR-36 g: the growth
+  features are platform-plane/online, explicitly N/A for the offline clients)
+
+=== the route ledger ===
+ROUTE_PERMISSIONS 1,812 UNCHANGED (no api rows this wave — D-17's own letter: the trust
+  center is static content; the console's gate rides the existing session read) ·
+SESSION_ROUTES 74 UNCHANGED · PUBLIC_ROUTES 35 UNCHANGED (the W-278 changelog feed +
+  W-279 voting board carry the D-17 five) · NAV_ITEMS 205 → 206 (platform.trust) ·
+NAV_GROUPS 18 UNCHANGED.
+
+=== THE CATCHES (each disclosed + repaired + re-proven in the same increment) ===
+(1) THE W-274/W-276 PIN-SITE SWEEP MISS (the W-189 lag class, caught at this wave's first
+    gate run): the W-274 (platform.growth-analytics, 203 → 204) + W-276
+    (platform.growth-campaigns, 204 → 205) rows landed WITHOUT extending the older family
+    pins — the contracts navigation-registry test (BOTH pin sites at 203: 2 failing tests)
+    + EIGHT web family nav tests (analytics · governance · payments-commerce ·
+    islamic-finance · season-packs · jofotara · ai-copilot · ai-ocr — all pinning 203) —
+    i.e. the delivered W-276 head FAILED its own nav-family tests. Repaired: every pin
+    re-anchored to 206 with the dated W-274/W-276/W-277 notes (the campaigns test's own 205
+    pin re-anchored too); re-proven: contracts 73/73 + the web full battery 1,131/1,131.
+(2) THE API TSC OOM CLASS (the §0a memory law, disclosed): the api typecheck OOM-killed at
+    heap 1536 (Ineffective mark-compacts) AND kernel-killed at heap 2560 — the sandbox
+    preview server held ~1 GB. The standing law honored: the preview STOPPED for the gates
+    window, the typecheck re-run clean at heap 2560, the preview restarted after.
+(3) THE IMPORT-DEPTH + EXPORT-NAME CLASS (caught by web typecheck, the W-276 catch class):
+    the trust console page's relative imports one level too deep (the campaigns page's
+    5-dot shape copied into a 4-dot route) + the TrustSubProcessorId type not exported —
+    both repaired, typecheck 0 + lint 0 re-proven.
+
+=== the disclosures ===
+- THE SIGN-OFF GATE'S SHAPE (the honest reading): the trust content is content-as-code
+  (D-17); the sign-off gate is STRUCTURAL (the registry's evidenceUrl field is the only
+  flip path; the console documents the protocol + renders the same board; the repo IS the
+  owner's sign-off channel) — NO runtime trust state exists, by the D-17 design, and the
+  W-278 changelog authoring act will join this console next wave.
+- THE NAVIGATION_MODEL DOC LAG (the docs-wave law): NAVIGATION_MODEL.md's header still
+  documents NAV_ITEMS 200 → 203 (the W-263 state) — the W-274/W-276/W-277 rows' §1.23
+  documentation rides the W-281 docs canon per the master plan's own wave ledger (the
+  count block closes 203 → 209 there); docs:validate passes 35/35 (no cross-check exists).
+- THE REMAINING D-12 ROWS: platform.partners + platform.referrals + platform.feedback
+  (NAV_ITEMS 206 → 209 at their own waves — the feedback row at W-279; the partners +
+  referrals console rows land with their console surfaces) — the D-12 budget closes at 209.
+
+W-277 CLOSED. Next per the wave ledger: W-278 (T-11 — the legal library + the public changelog feed).
+NOT production approval — تسليم لا قبول.

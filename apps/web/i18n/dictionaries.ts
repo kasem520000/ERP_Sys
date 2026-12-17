@@ -11316,6 +11316,61 @@ export interface Dictionary {
   growthBoardBandHealthy: string;
   growthBoardBandWatch: string;
   growthBoardBandAtRisk: string;
+
+  // PHASE-065 (W-277 — T-10, CR-35/D-17): the public trust center + the
+  // trust content console — the placeholder-honest commitment surface
+  // (the security posture · the telemetry description · the
+  // sub-processors · the compliance badges) + the owner sign-off
+  // protocol (no badge without evidence).
+  trustPageTitle: string;
+  trustPageIntro: string;
+  trustSecurityHeading: string;
+  trustSecurityIntro: string;
+  trustPostureIsolation: string;
+  trustPostureAuthn: string;
+  trustPostureAudit: string;
+  trustPostureSupport: string;
+  trustPostureDevices: string;
+  trustPostureEdges: string;
+  trustTelemetryHeading: string;
+  trustTelemetryIntro: string;
+  trustTelemetryVocabLabel: string;
+  trustTelemetryDimsLabel: string;
+  trustTelemetryNoPayload: string;
+  trustTelemetryThrottle: string;
+  trustTelemetryOptOut: string;
+  trustSubprocessorsHeading: string;
+  trustSubprocessorsIntro: string;
+  trustSubPending: string;
+  trustColCategory: string;
+  trustColDisclosure: string;
+  trustSubHosting: string;
+  trustSubEmail: string;
+  trustSubErrors: string;
+  trustBadgesHeading: string;
+  trustBadgesIntro: string;
+  trustColBadge: string;
+  trustColStatus: string;
+  trustColEvidence: string;
+  trustBadgePlanned: string;
+  trustBadgeEvidenced: string;
+  trustBadgePendingEvidence: string;
+  trustBadgeSoc2: string;
+  trustBadgeIso: string;
+  trustBadgeGdpr: string;
+  trustBadgeResidency: string;
+  trustBadgePentest: string;
+  trustBadgesNote: string;
+  trustStatusLink: string;
+  trustStatusNote: string;
+  trustConsoleTitle: string;
+  trustProtocolHeading: string;
+  trustProtocolIntro: string;
+  trustProtocolStepEvidence: string;
+  trustProtocolStepPublication: string;
+  trustProtocolStepTelemetry: string;
+  trustConsoleStateNote: string;
+  trustConsolePublicLink: string;
   kbPublicTitle: string;
   kbPublicIntro: string;
   kbPublicEmpty: string;
@@ -23450,6 +23505,71 @@ const ar: Dictionary = {
   growthBoardBandHealthy: "سليم",
   growthBoardBandWatch: "متابعة",
   growthBoardBandAtRisk: "معرّض للخطر",
+  // PHASE-065 (W-277 — T-10, CR-35/D-17): مركز الثقة العام + لوحة
+  // المحتوى — سطح الالتزام الصادق (بلا شارة بلا دليل).
+  trustPageTitle: "مركز الثقة",
+  trustPageIntro:
+    "التزاماتنا العلنية حول الأمان والخصوصية: وضعنا الأمني الموثَّق، وما يجمعه قياس المنتج بالضبط، ومعالجاتنا الفرعية — لا شارة بلا دليل.",
+  trustSecurityHeading: "الوضع الأمني",
+  trustSecurityIntro:
+    "الضوابط المنفَّذة في المنصة اليوم — كل بند أدناه موثَّق في عمارة الأمان، ولا نُدرج ما لا ننفّذه:",
+  trustPostureIsolation:
+    "عزل البيانات على مستوى الصفوف: كل جدول مِلك مستأجر محكوم بسياسات العزل، وتُثبته مجموعة اختبارات الهجوم A1–A10 في كل مرحلة.",
+  trustPostureAuthn:
+    "المصادقة: تجزئة كلمات المرور argon2id مع الإقفال التصاعدي، ودعم المصادقة متعددة العوامل (TOTP).",
+  trustPostureAudit:
+    "سجل تدقيق غير قابل للتعديل: كل فعل حساس يُسجَّل بالقيمة قبل وبعد ومعرّف الارتباط.",
+  trustPostureSupport:
+    "وصول فريق الدعم محدود زمنيًا ومُدقَّق بالكامل — لا اطلاع صامت على بيانات المستأجرين.",
+  trustPostureDevices: "سجل أجهزة مع إمكانية الإلغاء الفوري للأجهزة غير الموثوقة.",
+  trustPostureEdges: "تحديد المعدل والتحقق الصارم من المدخلات عند كل حدّ خارجي.",
+  trustTelemetryHeading: "قياس المنتج — ما يُجمع بالضبط",
+  trustTelemetryIntro:
+    "نجمع قياسًا للأبعاد فقط عن الاستخدام لتحسين المنتج: مفاتيح أحداث من مفردة مغلقة مع أعمدة أبعاد قليلة ثابتة — لا محتوى مستخدم إطلاقًا:",
+  trustTelemetryVocabLabel: "مفردة أحداث الاستخدام المغلقة (كاملة):",
+  trustTelemetryDimsLabel: "أعمدة الأبعاد (مجموعات مغلقة فقط):",
+  trustTelemetryNoPayload:
+    "لا يوجد عمود حمولة إطلاقًا في السجل — بنية الجدول نفسها تمنع تسجيل محتوى المستندات أو نص حر أو محتوى المستخدم.",
+  trustTelemetryThrottle: "يُسجَّل الشكل الواحد للحدث مرة واحدة على الأكثر لكل نافذة 15 دقيقة لكل مستأجر.",
+  trustTelemetryOptOut:
+    "لكل مستأجر مفتاح إيقاف كامل للقياس — عند تفعيله لا يُكتب أي صف قياس لهذا المستأجر.",
+  trustSubprocessorsHeading: "المعالجات الفرعية",
+  trustSubprocessorsIntro:
+    "فئات الخدمات التي قد تعالج بيانات بالنيابة عنّا — سيُفصَح عن كل مورّد بالاسم عند اعتماده من المالك:",
+  trustSubPending: "بانتظار إفصاح المالك",
+  trustColCategory: "الفئة",
+  trustColDisclosure: "حالة الإفصاح",
+  trustSubHosting: "الاستضافة والبنية التحتية",
+  trustSubEmail: "تسليم البريد الإلكتروني",
+  trustSubErrors: "مراقبة الأخطاء",
+  trustBadgesHeading: "الشهادات والامتثال",
+  trustBadgesIntro:
+    "لا نعرض أي شارة بلا دليل — اليوم كل الصفوف «مخطط»، ولا تتحول أي شارة إلى «موثقة» إلا بدليل موثَّق وتوقيع المالك.",
+  trustColBadge: "الشارة",
+  trustColStatus: "الحالة",
+  trustColEvidence: "الدليل",
+  trustBadgePlanned: "مخطط",
+  trustBadgeEvidenced: "موثقة",
+  trustBadgePendingEvidence: "بانتظار دليل موثَّق وتوقيع المالك",
+  trustBadgeSoc2: "SOC 2 Type II",
+  trustBadgeIso: "ISO/IEC 27001",
+  trustBadgeGdpr: "مواءمة اللائحة العامة لحماية البيانات واتفاقية معالجة البيانات",
+  trustBadgeResidency: "إقامة البيانات داخل المنطقة (الخليج/الشرق الأوسط)",
+  trustBadgePentest: "اختبار اختراق مستقل",
+  trustBadgesNote:
+    "مصفوفة جاهزية الامتثال تُبنى وتُوثَّق عند المالك — الشارات أعلاه تُعرض «مخطط» بصدق حتى ورود الدليل.",
+  trustStatusLink: "حالة المنصة المباشرة",
+  trustStatusNote: "توفر المكوّنات والأحداث الجارية من سجل التشغيل.",
+  trustConsoleTitle: "الثقة والمحتوى العام",
+  trustProtocolHeading: "بروتوكول التوقيع",
+  trustProtocolIntro: "كيف تتحول ادعاءات الثقة إلى منشورة — القانون صريح:",
+  trustProtocolStepEvidence: "الدليل أولًا: لا تتحول أي شارة إلى «موثقة» إلا بدليل موثَّق يقدّمه المالك.",
+  trustProtocolStepPublication:
+    "النشر بتوقيع: التغيير يمر كتعديل محتوى مُراجَع عبر سجل الثقة — هذه اللوحة نفسها لا تُغيّر شيئًا.",
+  trustProtocolStepTelemetry: "وصف القياس أعلاه يطابق السجل المنفَّذ حرفيًا — ليس ادعاءً تسويقيًا.",
+  trustConsoleStateNote:
+    "الحالة الحالية: كل الشارات «مخطط» وكل فئات المعالجات «بانتظار الإفصاح» — لا استثناءات.",
+  trustConsolePublicLink: "افتح مركز الثقة العام",
   kbPublicTitle: "قاعدة المعرفة",
   kbPublicIntro: "مقالات ثنائية اللغة عن تشغيل المنصة — المنشور فقط يظهر هنا.",
   kbPublicEmpty: "لا مقالات منشورة بعد",
@@ -35545,6 +35665,75 @@ const en: Dictionary = {
   growthBoardBandHealthy: "Healthy",
   growthBoardBandWatch: "Watch",
   growthBoardBandAtRisk: "At risk",
+  // PHASE-065 (W-277 — T-10, CR-35/D-17): the public trust center + the
+  // trust content console — the placeholder-honest commitment surface
+  // (no badge without evidence).
+  trustPageTitle: "Trust center",
+  trustPageIntro:
+    "Our public commitments on security and privacy: the documented security posture, exactly what product telemetry collects, and our sub-processors — no badge without evidence.",
+  trustSecurityHeading: "Security posture",
+  trustSecurityIntro:
+    "The controls the platform carries today — every item below is documented in the security architecture; nothing is listed that we do not implement:",
+  trustPostureIsolation:
+    "Row-level security isolation: every tenant-owned table is governed by isolation policies, proven by the A1–A10 attack-test suite every phase.",
+  trustPostureAuthn:
+    "Authentication: argon2id password hashing with progressive lockout, plus multi-factor authentication (TOTP) support.",
+  trustPostureAudit:
+    "An immutable audit trail: every sensitive act recorded with before/after values and correlation ids.",
+  trustPostureSupport:
+    "Support access is time-boxed and fully audited — no silent reads of tenant data.",
+  trustPostureDevices: "A device registry with immediate revocation for untrusted devices.",
+  trustPostureEdges: "Rate limiting and strict input validation at every external edge.",
+  trustTelemetryHeading: "Product telemetry — exactly what is collected",
+  trustTelemetryIntro:
+    "We collect dimension-only usage telemetry to improve the product: event keys from a closed vocabulary with a small fixed set of dimension columns — never user content:",
+  trustTelemetryVocabLabel: "The closed usage-event vocabulary (complete):",
+  trustTelemetryDimsLabel: "Dimension columns (closed sets only):",
+  trustTelemetryNoPayload:
+    "There is no payload column at all on the register — the table structure itself prevents recording document content, free text, or user content.",
+  trustTelemetryThrottle:
+    "A given event shape is recorded at most once per 15-minute window per tenant.",
+  trustTelemetryOptOut:
+    "Every tenant holds a full telemetry opt-out switch — when enabled, zero telemetry rows are written for that tenant.",
+  trustSubprocessorsHeading: "Sub-processors",
+  trustSubprocessorsIntro:
+    "The service categories that may process data on our behalf — each vendor is disclosed by name upon the owner's adoption:",
+  trustSubPending: "Pending owner disclosure",
+  trustColCategory: "Category",
+  trustColDisclosure: "Disclosure state",
+  trustSubHosting: "Hosting & infrastructure",
+  trustSubEmail: "Email delivery",
+  trustSubErrors: "Error monitoring",
+  trustBadgesHeading: "Compliance & certifications",
+  trustBadgesIntro:
+    "We show no badge without evidence — today every row is Planned, and a badge only flips to Evidenced with documented evidence and the owner's sign-off.",
+  trustColBadge: "Badge",
+  trustColStatus: "Status",
+  trustColEvidence: "Evidence",
+  trustBadgePlanned: "Planned",
+  trustBadgeEvidenced: "Evidenced",
+  trustBadgePendingEvidence: "Pending documented evidence and owner sign-off",
+  trustBadgeSoc2: "SOC 2 Type II",
+  trustBadgeIso: "ISO/IEC 27001",
+  trustBadgeGdpr: "GDPR alignment & DPA",
+  trustBadgeResidency: "Regional (GCC/MENA) data residency",
+  trustBadgePentest: "Independent penetration testing",
+  trustBadgesNote:
+    "The compliance readiness matrix is built and owned by the owner — the badges above render honestly as Planned until evidenced.",
+  trustStatusLink: "Live platform status",
+  trustStatusNote: "Component availability and live incidents from the operations register.",
+  trustConsoleTitle: "Trust & public content",
+  trustProtocolHeading: "The sign-off protocol",
+  trustProtocolIntro: "How trust claims become published — the law stated plainly:",
+  trustProtocolStepEvidence:
+    "Evidence first: no badge flips to Evidenced without documented evidence supplied by the owner.",
+  trustProtocolStepPublication:
+    "Publication by sign-off: the change rides a reviewed content change through the trust registry — this console never flips anything itself.",
+  trustProtocolStepTelemetry:
+    "The telemetry description above mirrors the shipped register (0237) verbatim — it is not a marketing claim.",
+  trustConsoleStateNote:
+    "Current state: every badge Planned, every sub-processor category pending disclosure — no exceptions.",
+  trustConsolePublicLink: "Open the public trust center",
   kbPublicTitle: "Knowledge base",
   kbPublicIntro: "Bilingual articles on operating the platform — only published articles appear here.",
   kbPublicEmpty: "No published articles yet",

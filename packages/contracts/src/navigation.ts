@@ -2730,6 +2730,30 @@ export const NAV_ITEMS: readonly NavItem[] = [
     archetype: "list-search",
     order: 107,
   },
+  // PHASE-065 (W-277 — T-10, CR-35/D-17, dated 2026-12-18): the trust
+  // content console's nav row — the owner sign-off gate over the trust
+  // center + the legal library + the public changelog feed (the D-12
+  // budget's trust row; the W-278 changelog authoring act joins this
+  // same console). The 059 platform-console dual gates carried
+  // verbatim: the `platform.ops_console` ENTITLEMENT key + the
+  // 0239-seeded `platform.trust.manage` permission key (matrix §3.41:
+  // platform_admin template ONLY — the 0060 law). The PUBLIC /trust
+  // page (the marketing group) is ungated — this row points at the
+  // CONSOLE only. NAV_ITEMS 205 → 206 (this wave's ONE row; the
+  // partners/referrals/feedback rows ride their own waves per the
+  // D-12 budget).
+  {
+    id: "platform.trust",
+    parentGroup: "settings",
+    label: { ar: "الثقة والمحتوى العام", en: "Trust & public content" },
+    icon: "shield",
+    route: "/platform/trust",
+    permission: "platform.trust.manage",
+    featureKey: "platform.ops_console",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 108,
+  },
   // PHASE-029 (T11): the payroll module fills the pre-registered `hr` group
   // (NAVIGATION_MODEL §1 group 10 — الموظفون والرواتب / HR & Payroll; the
   // group row shipped at PHASE-013 with zero items, waiting for this
