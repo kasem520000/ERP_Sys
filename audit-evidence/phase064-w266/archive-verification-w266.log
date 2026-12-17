@@ -1,0 +1,17 @@
+W-266 THE ARCHIVE + THE TAG — the verification record (same-session at the closure head bc1021e9)
+
+BUILD: 9,292 tracked files at bc1021e9 − the THIRTY standing zips (034_FINAL…063) = 9,262 members + THE COMMIT_HASH FILE FIRST (bc1021e9683f582e55f263941e999ef7ce6ec0e6) = 9,263 entries · 42,807,749 bytes (40.8 MB) ZIP_DEFLATED per explicit ZipInfo entry · ZERO directory entries — FLAT · no zip comment · unzip -t: No errors detected
+
+BYTE-VERIFICATION (from the zip side, against the git blobs at the closure head): 9,262/9,262 ALL BYTE-IDENTICAL
+COMMIT_HASH FIRST: verified (names[0] == COMMIT_HASH, its content == the closure head's full hash)
+NO ZIP INSIDE THE ZIP: verified (أرشفة الأرشيف ممنوعة)
+
+THE CROSS-ARCHIVE PROOF vs the 063 zip: 9,044 common members (excl COMMIT_HASH) — 8,959 byte-identical + the 85 differing == the git-modified window d4fde932..bc1021e9 EXACTLY (zero unexpected mutations; every window-modified common file appears in the differing set) · 218 new members (the window's 216 git-added files + THE W-246 EVIDENCE PAIR audit-evidence/phase063-w246/README.md + archive-verification-w246.log — added at the W-246 commit itself, after the 063 zip's own 4dacc930 content cut — the same class the W-246 proof disclosed for the 062 W-228 pair) · 0 retired (no tracked deletion this phase, disclosed)
+
+THE STANDING ZIPS UNTOUCHED: THIRTY standing zips (034_FINAL…063) compared against their state at the phase/063 tag — 30/30 IDENTICAL (no archive-in-archive, no re-compression)
+
+THE THIRTY-FIRST STANDING ZIP: ERP_PLATFORM_PHASE064.zip itself lands at this W-266 commit (never inside itself)
+
+THE TAG phase/064 at the archive commit (DELIVERY, never acceptance — the standing ruling)
+
+The builder's own honest notes (the W-151 compression catch carried by construction — every explicit ZipInfo carries ZIP_DEFLATED; the 40.8 MB artifact comfortably inside the 100 MB pre-receive floor; the first cross-archive pass's one "unexpected" was COMMIT_HASH itself — each archive's own closure-head stamp, excluded from the common-member comparison exactly as the W-246 proof's own shape implies).
