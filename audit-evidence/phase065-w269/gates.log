@@ -1,0 +1,23 @@
+=== PHASE-065 W-269 (T-02 — the referral engine) GATES — 2026-12-17 (every verdict parsed from the summary lines) ===
+=== the growth unit battery ===
+src/modules/growth/__tests__/referral-service.spec.ts — Test Files 1 passed (1), Tests 16 passed (16) GREEN
+=== the DB specs ===
+src/__db__/growth/referral-loop.db.spec.ts — Test Files 1 passed (1), Tests 9 passed (9) GREEN (after the L4 catch: the billing_events closed type vocabulary refused 'reward_credit.applied' — repaired by the 0240 §2b additive CHECK re-expression, the 0035 precedent class, re-proven in the same increment)
+src/__db__/growth/growth-foundation.db.spec.ts — Test Files 1 passed (1), Tests 18 passed (18) GREEN (the chain 240 pin re-bound in the same increment)
+src/__db__/migrations.db.spec.ts — Test Files 1 passed (1), Tests 7 passed (7) GREEN (the manifest↔journal↔files parity at the 240 head)
+src/__db__/billing (5 files) — all GREEN (the touched billing family: lifecycle · payout-reconciliation · readonly-sweep · usage-limits · webhook-http)
+src/__db__/tenancy-http.db.spec.ts — Test Files 1 passed (1), Tests 16 passed (16) GREEN (after the pin catch: the grantedKeys 60 → 62 — the W-268 all-plans growth flags moved starter's feature-key count; the W-268 window's own gate list had missed this pin [the W-189 boot-set-lag class], caught at the W-269 billing-family run, fixed at the claim site with the dated note)
+=== the web battery ===
+components/__tests__/referral-card.test.tsx — Test Files 1 passed (1), Tests 7 passed (7) GREEN
+=== typecheck + lint (heap-2560 windows) ===
+api typecheck 0 errors · api lint 0 errors · web typecheck 0 errors · web lint 0 errors
+=== the standing fast CLIs ===
+permissions-drift OK — matrix 483 keys, seed 483 keys (UNCHANGED this wave)
+id-ledger 0 errors — implemented G 79 · INV 45 · BR 108 (065 claims nothing)
+i18n-parity ar=11410 keys, en=11410 keys — 100% parity, no empty values (11,397 → 11,410, +13 ×2)
+docs:validate 35/35 checks passed
+=== the route ledger ===
+ROUTE_PERMISSIONS 1,792 → 1,793 (+1: GET /api/v1/tenancy/referral, the dated block) · PUBLIC_ROUTES 34 UNCHANGED · SESSION_ROUTES 73 UNCHANGED
+=== the in-flight slot ===
+0240_referral_signup_resolution.sql — the chain 239 → 240 (the pre-GUC referral_code_by_code definer projection [the 0170 precedent] + the paid_via 'reward_credit' member + the billing_events 'reward_credit.applied' member [the §2b same-increment repair])
+W-269 CLOSED.

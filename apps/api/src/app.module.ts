@@ -87,6 +87,11 @@ import { GovernanceModule } from "./modules/governance/governance.module";
 import { PlatformOpsModule } from "./modules/platform_ops/platform_ops.module";
 import { AiModule } from "./modules/ai/ai.module";
 import { LocalizationModule } from "./modules/localization/localization.module";
+// PHASE-065 (W-269 — T-02, CR-35): the growth module — the referral
+// engine (the code→signup→credit→invoice loop). TenancyModule imports
+// it too for the checkout hook's service injection (the same module
+// instance — the NotificationsModule double-listing precedent).
+import { GrowthModule } from "./modules/growth/growth.module";
 import { AuditEventsController } from "./modules/audit/presentation/audit-events.controller";
 import { FeatureEntitlementsGuard } from "./infra/auth/feature-entitlements.guard";
 import { UsageLimitGuard } from "./infra/auth/usage-limit.guard";
@@ -163,6 +168,10 @@ import { UsageLimitGuard } from "./infra/auth/usage-limit.guard";
     // family's routes under localization.seasons.manage).
     AiModule,
     LocalizationModule,
+    // PHASE-065 (W-269 — T-02): the growth family opens with the referral
+    // engine — the tenant referral read (ROUTE_PERMISSIONS 1,792 → 1,793)
+    // + the service the register seam and the checkout hook ride.
+    GrowthModule,
   ],
   controllers: [HealthController, AuditEventsController],
   providers: [

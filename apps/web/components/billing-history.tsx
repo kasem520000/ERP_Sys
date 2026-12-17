@@ -99,6 +99,10 @@ function paidViaLabel(
       return d.billingPaidViaWebhook;
     case "manual_recorded":
       return d.billingPaidViaManual;
+    // PHASE-065 (W-269 — T-02, D-07): the reward-credit payment channel
+    // (0240's additive paid_via member) — the credit ledger's own label.
+    case "reward_credit":
+      return d.billingPaidViaRewardCredit;
     default:
       return "—";
   }

@@ -13,9 +13,14 @@ import { ErrorState } from "../../../components/client-ui";
 
 import { AppShell } from "../../../components/app-shell";
 import { BillingHistory } from "../../../components/billing-history";
+import { ReferralCard } from "../../../components/referral-card";
 import { RetryButton } from "../../../components/retry-button";
 import { getDictionary, isLocale, type Locale } from "../../../i18n/dictionaries";
-import type { BillingHistoryData, UsageSnapshotData } from "../../../lib/api-types";
+import type {
+  BillingHistoryData,
+  ReferralSummaryData,
+  UsageSnapshotData,
+} from "../../../lib/api-types";
 import { localizedApiError } from "../../../lib/messages";
 import { fetchApi, requireSessionToken } from "../../../lib/server-api";
 
@@ -33,9 +38,13 @@ export default async function BillingPage({
 
   await requireSessionToken(localeValue);
 
-  const [billing, usage] = await Promise.all([
+  const [billing, usage, referral] = await Promise.all([
     fetchApi<BillingHistoryData>("tenancy/subscriptions"),
     fetchApi<UsageSnapshotData>("tenancy/usage"),
+    // PHASE-065 (W-269 — T-02): the referral card's own feed — the
+    // best-effort fetch (the growth.referrals flag off or the billing key
+    // absent renders NO card at all, never a half-rendered shell).
+    fetchApi<ReferralSummaryData>("tenancy/referral"),
   ]);
   if ((!billing.ok && billing.status === 401) || (!usage.ok && usage.status === 401)) {
     redirect(`/${locale}/login`);
@@ -63,7 +72,10 @@ export default async function BillingPage({
     );
   } else {
     content = (
-      <BillingHistory locale={localeValue} billing={billing.data} usage={usage.data} />
+      <>
+        <BillingHistory locale={localeValue} billing={billing.data} usage={usage.data} />
+        {referral.ok && <ReferralCard locale={localeValue} summary={referral.data} />}
+      </>
     );
   }
 

@@ -10279,6 +10279,29 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/ai/voice/transcribe",
     permission: "purchasing.payments.create",
   },
+  // PHASE-065 (W-269 — T-02, dated 2026-12-17): THE TENANT REFERRAL
+  // READ (the master plan's D-07/D-08 referral engine + the wave
+  // ledger's W-269 row — CR-35 DF-36/DF-43): GET
+  // /api/v1/tenancy/referral — the referrer's own ONE-surface summary:
+  // their ACTIVE code board (the console plane owns every write —
+  // growth.referrals.manage rides its own console waves per the
+  // keys-seed-first law) + the credit balance fold (the D-07 SUM over
+  // the append-only reward_credits ledger — grants positive,
+  // applications negative, never a mutated column) + the recent
+  // ledger history (LIMIT 50). The permission is the billing home's
+  // own key (tenancy.subscription.manage — the referral card is the
+  // billing plane's member surface, the same owner wall as
+  // subscriptions/usage); the growth.referrals ENTITLEMENT FLAG gates
+  // at the controller's RequireFeature (the 0239 all-plans reading —
+  // starter + business + enterprise, so every materialized entitlement
+  // set carries it; TRIAL included by the plan-source materialization).
+  // ROUTE_PERMISSIONS 1,792 → 1,793 (+1 — the referral read; the web
+  // seam rides the EXISTING /billing page, NO new surface).
+  {
+    method: "GET",
+    path: "/api/v1/tenancy/referral",
+    permission: "tenancy.subscription.manage",
+  },
 ];
 
 /**

@@ -303,7 +303,10 @@ export interface SubscriptionInvoiceRow {
   providerRef: string | null;
   dueDate: string;
   paidAt: string | null;
-  paidVia: "provider_webhook" | "manual_recorded" | null;
+  // PHASE-065 (W-269 — T-02, D-07): 'reward_credit' joins the settlement
+  // channel vocabulary (migration 0240's additive CHECK re-expression —
+  // the application rides the EXISTING payment path).
+  paidVia: "provider_webhook" | "manual_recorded" | "reward_credit" | null;
   paidReference: string | null;
   recordedBy: string | null;
   reason: string | null;
@@ -373,7 +376,7 @@ export async function listInvoices(limit = 50): Promise<SubscriptionInvoiceRow[]
 
 export async function markInvoicePaid(input: {
   id: string;
-  paidVia: "provider_webhook" | "manual_recorded";
+  paidVia: "provider_webhook" | "manual_recorded" | "reward_credit";
   paidReference: string;
   recordedBy?: string | null;
   reason?: string | null;

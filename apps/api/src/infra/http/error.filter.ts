@@ -707,6 +707,15 @@ import {
   PlanUnchangedError,
   SubscriptionInvoiceNotFoundError,
 } from "../../modules/tenancy/domain/subscription-errors";
+// PHASE-065 (W-269 — T-02): the growth family's typed refusals — the
+// referral engine's DomainError classes (the ai-errors + tenancy-errors
+// precedent: every failure a typed error, never a 500).
+import {
+  InvalidReferralCodeConfigError,
+  ReferralCodeExhaustedError,
+  ReferralCodeNotFoundError,
+  RewardCreditLedgerReadOnlyError,
+} from "../../modules/growth/domain/growth-errors";
 import {
   BatchNotActiveError,
   BatchNotQuarantinedError,
@@ -1377,7 +1386,11 @@ function domainStatus(error: DomainError): number {
     error instanceof ConversionNotFoundError ||
     // PHASE-014 billing not-founds (404; A7 parity).
     error instanceof CheckoutSessionNotFoundError ||
-    error instanceof SubscriptionInvoiceNotFoundError
+    error instanceof SubscriptionInvoiceNotFoundError ||
+    // PHASE-065 (W-269 — T-02): the referral code's resolution refusal —
+    // unknown, retired, and shape-invalid render IDENTICALLY to the
+    // anonymous signup surface (A7 parity — no existence oracle).
+    error instanceof ReferralCodeNotFoundError
   ) {
     return HttpStatus.NOT_FOUND;
   }
@@ -2150,6 +2163,17 @@ function domainStatus(error: DomainError): number {
   }
   if (error instanceof WebhookSignatureInvalidError || error instanceof WebhookReplayError) {
     return HttpStatus.BAD_REQUEST;
+  }
+  // PHASE-065 (W-269 — T-02): the referral engine's conflict family —
+  // the redemption-cap exhaustion (409 — the register's own state) and
+  // the append-only ledger guard (the D-07 law's typed refusal).
+  if (error instanceof ReferralCodeExhaustedError || error instanceof RewardCreditLedgerReadOnlyError) {
+    return HttpStatus.CONFLICT;
+  }
+  // PHASE-065 (W-269 — T-02): the console act's input floor (the
+  // max-redemption cap's own shape — a whole number >= 1 or null).
+  if (error instanceof InvalidReferralCodeConfigError) {
+    return HttpStatus.UNPROCESSABLE_ENTITY;
   }
   // PHASE-020 (the sync plane; MASTER-PLAN §1.6 — codes double as the
   // push rejection registry, these are the request-level spellings): the

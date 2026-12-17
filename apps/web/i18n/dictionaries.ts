@@ -2929,6 +2929,19 @@ export interface Dictionary {
   billingColPaidVia: string;
   billingPaidViaWebhook: string;
   billingPaidViaManual: string;
+  billingPaidViaRewardCredit: string;
+  referralCardTitle: string;
+  referralCodeLabel: string;
+  referralCopy: string;
+  referralCopied: string;
+  referralRedemptionsLabel: string;
+  referralNoCode: string;
+  referralBalanceLabel: string;
+  referralBalanceNote: string;
+  referralHistoryTitle: string;
+  referralHistoryEmpty: string;
+  referralGrantLabel: string;
+  referralApplicationLabel: string;
   billingEventsTitle: string;
   billingNoEvents: string;
   billingViaPlatformAdmin: string;
@@ -15017,6 +15030,19 @@ const ar: Dictionary = {
   billingColPaidVia: "طريقة السداد",
   billingPaidViaWebhook: "بوابة الدفع",
   billingPaidViaManual: "تسجيل يدوي",
+  billingPaidViaRewardCredit: "رصيد مكافآت",
+  referralCardTitle: "برنامج الإحالة والمكافآت",
+  referralCodeLabel: "رمز الإحالة:",
+  referralCopy: "نسخ الرمز",
+  referralCopied: "تم نسخ رمز الإحالة",
+  referralRedemptionsLabel: "استبدال",
+  referralNoCode: "لا يوجد رمز إحالة نشط — يُصدره مشغّل المنصة لحسابك.",
+  referralBalanceLabel: "رصيد المكافآت المتاح:",
+  referralBalanceNote: "يُطبَّق الرصيد تلقائياً على فواتير الاشتراك عبر محرّك الفوترة القائم — ولا تُعدَّل جداول الأسعار أبداً.",
+  referralHistoryTitle: "سجل حركات الرصيد",
+  referralHistoryEmpty: "لا حركات بعد.",
+  referralGrantLabel: "مكافأة إحالة",
+  referralApplicationLabel: "تطبيق على فاتورة اشتراك",
   billingEventsTitle: "أحداث الفواتير",
   billingNoEvents: "لا توجد أحداث بعد.",
   billingViaPlatformAdmin: "عبر مسؤول المنصة",
@@ -26986,6 +27012,19 @@ const en: Dictionary = {
   billingColPaidVia: "Paid via",
   billingPaidViaWebhook: "Payment provider",
   billingPaidViaManual: "Manual recording",
+  billingPaidViaRewardCredit: "Reward credit",
+  referralCardTitle: "Referrals & rewards",
+  referralCodeLabel: "Referral code:",
+  referralCopy: "Copy code",
+  referralCopied: "Referral code copied",
+  referralRedemptionsLabel: "redemptions",
+  referralNoCode: "No active referral code yet — the platform operator issues one for your account.",
+  referralBalanceLabel: "Available reward credit:",
+  referralBalanceNote: "The credit applies to subscription invoices automatically through the existing billing engine — price tables are never mutated.",
+  referralHistoryTitle: "Credit history",
+  referralHistoryEmpty: "No movements yet.",
+  referralGrantLabel: "Referral reward",
+  referralApplicationLabel: "Applied to a subscription invoice",
   billingEventsTitle: "Billing events",
   billingNoEvents: "No events yet.",
   billingViaPlatformAdmin: "via platform admin",

@@ -1,4 +1,4 @@
-import { Inject, Injectable } from "@nestjs/common";
+import { Inject, Injectable, Optional } from "@nestjs/common";
 import { sql } from "drizzle-orm";
 
 import { AuditService } from "../../../audit/api/audit";
@@ -31,6 +31,12 @@ import * as store from "../../infrastructure/billing.store";
 import * as tenancyStore from "../../infrastructure/tenancy.store";
 import { GRACE_DAYS, MAX_DUNNING_STEPS, INVOICE_DUE_DAYS, plusDays, limitOf } from "./billing-config";
 import { LifecycleService } from "../lifecycle-service";
+// PHASE-065 (W-269 — T-02, D-07): the referral credit application act —
+// the growth family's own service, injected OPTIONALLY so the six
+// existing DB-spec constructions of this class stay byte-green (their
+// tenants carry zero reward credits: the hook is a no-op either way —
+// the minimal-diff law, disclosed in the wave's commit message).
+import { ReferralService } from "../../../growth/application/referral-service";
 
 const log = childLogger({ module: "billing-subscriptions" });
 
@@ -69,6 +75,10 @@ export class SubscriptionService {
     @Inject(InboxService) private readonly inbox: InboxService,
     @Inject(EMAIL_SERVICE) private readonly email: EmailService,
     @Inject(LifecycleService) private readonly lifecycle: LifecycleService,
+    // PHASE-065 (W-269 — T-02): OPTIONAL by the minimal-diff law — see the
+    // import note above; production always wires it (TenancyModule
+    // imports GrowthModule).
+    @Optional() @Inject(ReferralService) private readonly referrals?: ReferralService,
   ) {
     this.provider = new SandboxProviderAdapter({ webBaseUrl: env.WEB_BASE_URL });
   }
@@ -241,6 +251,42 @@ export class SubscriptionService {
       type: "checkout.created",
       payload: { session: session.ref, invoice: number, plan: plan.key, amount: plan.priceAmount },
     });
+    // PHASE-065 (W-269 — T-02, D-07 — THE CHECKOUT CREDIT APPLICATION
+    // HOOK): after the subscription invoice is inserted, an available
+    // reward-credit balance applies to it through the EXISTING payment
+    // path (the settle port binds THIS service's settleFromInvoice with
+    // paidVia 'reward_credit' — never a second settlement engine). The
+    // hook is flag-gated (growth.referrals rides the plan's own
+    // feature_keys — the entitlement floor) + opt-in safe: a zero
+    // balance — the overwhelming default — is a zero-overhead no-op,
+    // and the act itself is best-effort (a skipped application NEVER
+    // breaks the checkout the tenant came for; the D-07 application
+    // act's own reasons — zero-balance · insufficient-balance ·
+    // currency-mismatch — surface in the log).
+    if (
+      this.referrals !== undefined &&
+      plan.featureKeys.includes("growth.referrals")
+    ) {
+      await this.referrals
+        .applyToInvoice({
+          invoiceId: invoice.id,
+          actor: null,
+          settle: (invoiceRow, paidReference, actor) =>
+            this.settleFromInvoice(
+              invoiceRow,
+              "reward_credit",
+              paidReference,
+              actor,
+              "referral reward credit applied to the subscription invoice",
+            ),
+        })
+        .catch((error: unknown) => {
+          log.warn(
+            { err: error, invoice: invoice.number, tenant_id: context.tenantId },
+            "reward credit application skipped at checkout",
+          );
+        });
+    }
     return {
       ref: session.ref,
       url: session.url,
@@ -372,7 +418,7 @@ export class SubscriptionService {
 
   async settleFromInvoice(
     invoice: store.SubscriptionInvoiceRow,
-    paidVia: "provider_webhook" | "manual_recorded",
+    paidVia: "provider_webhook" | "manual_recorded" | "reward_credit",
     paidReference: string,
     recordedBy: string | null,
     reason: string | null,

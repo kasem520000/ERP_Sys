@@ -3238,7 +3238,7 @@ export interface SubscriptionInvoiceRow {
   providerRef: string | null;
   dueDate: string;
   paidAt: string | null;
-  paidVia: "provider_webhook" | "manual_recorded" | null;
+  paidVia: "provider_webhook" | "manual_recorded" | "reward_credit" | null;
   paidReference: string | null;
   recordedBy: string | null;
   reason: string | null;
@@ -12062,4 +12062,42 @@ export interface JofotaraGateRecord {
   unmetGateItems: readonly string[];
   liveIntegrationPath: readonly string[];
   gateLaw: string;
+}
+
+/**
+ * PHASE-065 (W-269 — T-02): the referral card's own view shapes —
+ * GET /tenancy/referral → data (the tenant's own code board + the credit
+ * balance fold + the recent ledger history; the append-only ledger's
+ * grant rows are positive, the application rows negative — the balance is
+ * the SUM, never a mutated column; D-07/D-08).
+ */
+export interface ReferralCodeView {
+  id: string;
+  tenantId: string;
+  code: string;
+  label: string | null;
+  status: "ACTIVE" | "RETIRED";
+  maxRedemptions: number | null;
+  redemptionCount: number;
+  createdAt: string;
+}
+
+export interface RewardCreditView {
+  id: string;
+  tenantId: string;
+  amount: string;
+  currencyCode: string;
+  sourceType: "REFERRAL_GRANT" | "INVOICE_APPLICATION";
+  sourceReferralCode: string | null;
+  attributedTenantId: string | null;
+  appliedInvoiceId: string | null;
+  grantedBy: string | null;
+  note: string | null;
+  createdAt: string;
+}
+
+export interface ReferralSummaryData {
+  codes: readonly ReferralCodeView[];
+  balance: string;
+  history: readonly RewardCreditView[];
 }

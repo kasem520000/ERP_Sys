@@ -895,7 +895,12 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // ai.ocr/ai.suggest on business+enterprise — the F1/0232 law
     // re-pinned at the FIRST authoring, never a re-learned class). The
     // catalog 489 → 493; the chain 232 → 234.
-    expect(files.at(-1)?.tag).toBe("0235_ai_outbox_source_type");
+    // PHASE-065 (W-269 — T-02, dated 2026-12-17): 0240 the referral
+    // signup resolution + the reward-credit payment channel — the
+    // in-flight addition slot the referral engine itself needs (the
+    // 0170 precedent: the anonymous register DTO's code resolution +
+    // D-07's paidVia member; ZERO table delta, the chain 239 → 240).
+    expect(files.at(-1)?.tag).toBe("0240_referral_signup_resolution");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {

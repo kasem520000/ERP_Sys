@@ -401,7 +401,14 @@ describe("platform console (S-07 at the HTTP plane)", () => {
     // this pin (the rot is recorded as a PHASE-042 completion-report repair;
     // 042's own 0066 grants touch business + enterprise only, starter is
     // untouched here).
-    expect((assigned.body.data as { grantedKeys: number }).grantedKeys).toBe(60);
+    // 60 → 62 (PHASE-065, migration 0239 §3 — dated 2026-12-17): the two
+    // all-plans growth flags (growth.referrals + growth.tips — the phase
+    // doc §4's own "available to all plans" reading) move starter to 62;
+    // the W-268 foundation window's own gate list missed this pin (the
+    // W-189 boot-set-lag class), caught at the W-269 billing-family run —
+    // fixed at the claim site with the dated note, re-proven in the same
+    // increment.
+    expect((assigned.body.data as { grantedKeys: number }).grantedKeys).toBe(62);
   });
 
   it("entitlement edit: MANUAL grant + revoke through the console (audited)", async () => {

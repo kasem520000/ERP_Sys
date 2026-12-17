@@ -3,6 +3,12 @@ import { Module, OnModuleInit } from "@nestjs/common";
 import { AuditModule } from "../audit/audit.module";
 import { AuditService } from "../audit/api/audit";
 import { ConfigurationModule } from "../configuration/configuration.module";
+// PHASE-065 (W-269 — T-02, D-07): the growth module joined the imports —
+// the checkout credit hook injects the ReferralService through the
+// module boundary (growth never imports tenancy: its application act
+// binds the EXISTING settle path through the caller-side port — no
+// circular edge, the MODULE_BOUNDARIES law).
+import { GrowthModule } from "../growth/growth.module";
 import { IdentityModule } from "../identity/identity.module";
 import { NotificationsModule } from "../notifications/notifications.module";
 import { RegistrationService } from "./application/registration-service";
@@ -42,7 +48,7 @@ import {
  * settings schema, §9 events) + notifications (registration email).
  */
 @Module({
-  imports: [AuditModule, ConfigurationModule, FilesModule, IdentityModule, NotificationsModule],
+  imports: [AuditModule, ConfigurationModule, FilesModule, GrowthModule, IdentityModule, NotificationsModule],
   controllers: [
     RegistrationController,
     PublicPlansController,

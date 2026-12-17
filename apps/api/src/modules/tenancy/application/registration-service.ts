@@ -1,4 +1,4 @@
-import { Inject, Injectable } from "@nestjs/common";
+import { Inject, Injectable, Optional } from "@nestjs/common";
 
 import { env } from "../../../config/env";
 import {
@@ -26,6 +26,12 @@ import type { EmailService } from "../../notifications/application/email-service
 import { AuditService } from "../../audit/api/audit";
 import { withPlatformScope, withTenantOnTx } from "../../../infra/db/tenant-context";
 import { childLogger } from "../../../infra/observability/logger";
+// PHASE-065 (W-269 — T-02, D-08): the referral attribution act — the
+// growth family's own service, injected OPTIONALLY so the six existing
+// DB-spec constructions of this class stay byte-green (the provisioning
+// harness passes no code; the attribution seam no-ops without the
+// service, disclosed in the wave's commit message).
+import { ReferralService } from "../../growth/application/referral-service";
 
 /**
  * Public registration flow (PHASE-004 §2.2/T4): one rate-limited anonymous
@@ -76,6 +82,9 @@ export interface RegistrationInput {
   ownerEmail: string;
   ownerFullName: string;
   ownerPassword: string;
+  /** PHASE-065 (W-269 — T-02, D-08): the OPTIONAL referrer's public code
+   * carried on the anonymous register DTO (null/absent = a plain signup). */
+  referralCode?: string | null;
   ip?: string;
 }
 
@@ -91,6 +100,10 @@ export class RegistrationService {
     @Inject(PasswordService) private readonly passwords: PasswordService,
     @Inject(AuditService) private readonly audit: AuditService,
     @Inject(EMAIL_SERVICE) private readonly email: EmailService,
+    // PHASE-065 (W-269 — T-02): OPTIONAL by the minimal-diff law — the
+    // existing provisioning spec constructions stay green; production
+    // always wires it (TenancyModule imports GrowthModule).
+    @Optional() @Inject(ReferralService) private readonly referrals?: ReferralService,
   ) {}
 
   private readonly clock = systemClock;
@@ -320,6 +333,38 @@ export class RegistrationService {
       { tenant_id: result.tenantId, country: country.code },
       "tenant registered via public flow",
     );
+    // PHASE-065 (W-269 — T-02, D-08 THE ATTRIBUTION LAW): the BEST-EFFORT
+    // post-commit attribution — the signup IS the product; the
+    // attribution is idempotent + optional (an unknown/exhausted/failed
+    // code logs + continues, NEVER failing the registration — the
+    // code→signup→tenant loop's own letter). The act opens its OWN
+    // platform UoW (the registration's transaction is already committed:
+    // the attribution can never roll a tenant back) and enters the
+    // referrer's tenant plane per-operation (the withTenantOnTx pattern
+    // this service itself uses for cross-plane writes — disclosed in the
+    // wave's commit message).
+    if (input.referralCode != null && this.referrals !== undefined) {
+      try {
+        const attribution = await this.referrals.attributeSignup({
+          referralCode: input.referralCode,
+          newTenantId: result.tenantId,
+        });
+        log.info(
+          {
+            tenant_id: result.tenantId,
+            referrer_tenant: attribution.referrerTenantId,
+            code: input.referralCode,
+            granted: attribution.granted,
+          },
+          "referral attribution resolved at signup",
+        );
+      } catch (error) {
+        log.warn(
+          { err: error, code: input.referralCode, tenant_id: result.tenantId },
+          "referral attribution skipped (best-effort — the signup stands)",
+        );
+      }
+    }
     return {
       tenantId: result.tenantId,
       ownerUserId: result.userId,

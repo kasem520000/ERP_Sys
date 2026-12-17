@@ -23,6 +23,12 @@ const registerSchema = z.object({
   ownerEmail: z.string().email().max(200),
   ownerFullName: z.string().min(1).max(200),
   ownerPassword: z.string().min(10).max(200),
+  // PHASE-065 (W-269 — T-02, D-08 THE ATTRIBUTION LAW): the OPTIONAL
+  // referral code on the public register DTO — the referrer's public
+  // code (the ^[A-Z0-9]{6,24}$ shape floor, 0236's own CHECK mirrored
+  // at the zod floor; the best-effort attribution NEVER fails the
+  // signup itself — the service's own law).
+  referralCode: z.string().regex(/^[A-Z0-9]{6,24}$/).optional(),
 });
 
 @Controller("api/v1/platform")
@@ -82,6 +88,7 @@ export class RegistrationController {
       ownerEmail: input.ownerEmail,
       ownerFullName: input.ownerFullName,
       ownerPassword: input.ownerPassword,
+      referralCode: input.referralCode ?? null,
       ip: request.ip,
     });
     // No session is issued: the owner signs in through the normal flow

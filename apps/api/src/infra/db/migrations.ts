@@ -1511,6 +1511,23 @@ export const MIGRATIONS: readonly string[] = [
   "0237_growth_telemetry",
   "0238_growth_feedback",
   "0239_growth_grants",
+  // PHASE-065 (W-269 — T-02, dated 2026-12-17): 0240 the referral
+  // signup resolution + the reward-credit payment channel (the in-flight
+  // addition law — the 0170/0235 precedents verbatim: the W-268
+  // foundation declared FOUR slots 0236–0239; this slot is the referral
+  // engine's own addition, ZERO table delta, the chain 239 → 240):
+  // §1 erp.referral_code_by_code(text) — the pre-GUC signup resolution
+  // (the register DTO's anonymous code cannot resolve through RLS: the
+  // referrer's tenant is the resolution's OUTPUT — the 0170
+  // payment_link_by_token + 0159 api_key_by_hash class, erp_definer
+  // BYPASSRLS owner, EXECUTE to erp_app only, the ACTIVE floor AT the
+  // function); §2 the subscription_invoices paid_via CHECK gains
+  // 'reward_credit' (D-07: the application rides the EXISTING
+  // settlement path, paidReference = the ledger row id — the additive
+  // CHECK re-expression, the 0162/0170 class). The drift 483 and the
+  // catalog 504 unchanged; ROUTE_PERMISSIONS 1,792 → 1,793 lands in the
+  // same increment.
+  "0240_referral_signup_resolution",
 ];
 
 /**
