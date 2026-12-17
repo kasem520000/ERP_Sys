@@ -119,6 +119,12 @@ export const ALL_KNOWN_PERMISSIONS: ReadonlySet<string> = new Set([
   // one-key precedent; the W-134 mirror class: this reader's copy extends
   // in the SAME increment as the contract).
   "ai.audit.view",
+  // PHASE-065 (W-274 — T-07, dated 2026-12-18): the growth revenue pair's
+  // key (the same §12 convention — BOTH contracts ride the
+  // 0239-seeded growth.analytics.view key the growth console family
+  // rides; NO new key; the W-134 mirror class: this reader's copy
+  // extends in the SAME increment as the contracts).
+  "growth.analytics.view",
   "reports.ar.aging.read",
   "reports.ap.aging.read",
   "sales.statements.read",

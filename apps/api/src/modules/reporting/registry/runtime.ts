@@ -50,6 +50,7 @@ const CATEGORIES: readonly ReportCategory[] = [
   "analytics", // PHASE-057 (W-128 — T-13, D-15, dated 2026-12-08): the BI registers (the schedule-delivery audit log · the KPI snapshot trend export)
   "governance", // PHASE-058 (W-148 — T-15, D-22, dated 2026-12-09): the governance registers (the DSR register export with the SLA aging · the fraud case queue summary)
   "ai", // PHASE-064 (W-263 — T-15, dated 2026-12-18): the AI family's own registers (the tenant-admin review of the interactions · suggestions · cost over a period — the 058 governance category precedent's own shape)
+  "growth", // PHASE-065 (W-274 — T-07, dated 2026-12-18): the growth family's own registers (the MRR/ARR revenue overview with the D-15 reconciliation tie · the churn/cohorts fold — the first PLATFORM-PLANE pair, D-14: the category's rows render on the platform console, never the tenant analytics area)
 ];
 
 const SOURCE_MODULES: readonly DataSourceModule[] = [
@@ -87,6 +88,7 @@ const SOURCE_MODULES: readonly DataSourceModule[] = [
   "platform_ops", // PHASE-059 (W-157 — T-05, D-21, dated 2026-12-10): the platform-ops registers' own reads (tenant_quotas — the utilization bands folded in SQL at the DB's own clock · tenant_backup_jobs — the recorded-drill evidence with the drift record + the SQL-extracted restore/verify timings; the surfaces the two W-157 contracts read verbatim)
   "localization", // PHASE-063 (W-237 — T-07, dated 2026-12-15): the localization registers' own reads (season_packs — the W-236 seasonal register with the budget-template lines + the Gregorian windows · season_demand_profiles — the 043 demand feed's per-(pack,item) uplift register; the surfaces the season-comparison contract reads verbatim with the same-kind LAG comparison folded inside the query)
   "ai", // PHASE-064 (W-263 — T-15, dated 2026-12-18): the ai module's own registers (ai_interactions — the append-only audit ledger of every model call · ai_suggestions — the D-05 staged-suggestions register · ai_cost_ledgers — the append-only cost ledger; the surfaces the activity-report contract reads verbatim with the per-(feature, period) cost folds inside the query)
+  "growth", // PHASE-065 (W-274 — T-07, dated 2026-12-18): the growth module's own platform-guarded definer folds (erp.growth_mrr_fold — the MRR/ARR fold over subscription_invoices · erp.growth_churn_cohorts_fold — the churn + cohorts fold over subscriptions × tenants · erp.growth_revenue_reconcile — the D-15 line-by-line reconciliation; the 0243 slots the module's platform plane reads through the platform-scope UoW — the D-04 law)
 ];
 
 const dataSourceSchema = z.object({
@@ -111,6 +113,14 @@ const contractShapeSchema = z.object({
   title: bilingualSchema,
   category: z.enum(CATEGORIES as [ReportCategory, ...ReportCategory[]]),
   description: bilingualSchema,
+  // PHASE-065 (W-274 — T-07, D-14, dated 2026-12-18): THE CONTRACT
+  // PLANE MARKER — optional, exactly the two values ("tenant" the
+  // implicit default the kit's defineReport materializes — the 160
+  // existing contracts' own plane, unchanged; "platform" the first
+  // platform-plane pair: the growth revenue dashboards driven through
+  // the @PlatformScope console route). Boot-validated: any other value
+  // fails startup (the meta-test pins the refusal).
+  plane: z.enum(["tenant", "platform"]).optional(),
   parameters: z.custom<z.ZodType>((value) => value instanceof z.ZodType, {
     message: "parameters must be a zod schema",
   }),
@@ -250,9 +260,22 @@ const MODULE_DATA_PHASE: Readonly<Record<DataSourceModule, number>> = Object.fre
   // 62 → 63 declared at T-15's wave per the plan's own letter (the
   // 060/061/063 widening precedent: the declared registration phase,
   // never a silent count drift).
+  growth: 65, // PHASE-065 (W-274 — T-07, dated 2026-12-18): the growth
+  // module's own platform-guarded definer folds (erp.growth_mrr_fold +
+  // erp.growth_churn_cohorts_fold + erp.growth_revenue_reconcile — the
+  // 0243 slots the module's platform plane reads through the
+  // platform-scope UoW over subscription_invoices · subscriptions ·
+  // tenants) read verbatim by the two growth contracts; the module's
+  // data phase is the master plan §0b's own declared data-source-module
+  // registration slot — the window 63 → 65 declared at T-07's wave per
+  // the plan's own letter "the window 63 → 65" (the 060/061/063/064
+  // widening precedent: the declared registration phase, never a
+  // silent count drift; the +2 skip past 64 is the plan's own numbering
+  // — 064's ai module registered at 63, the growth window widened
+  // straight to the phase's own number 65).
 });
 
-const REGISTERED_PHASE_WINDOW = 63; // PHASE-013 window, widened by the
+const REGISTERED_PHASE_WINDOW = 65; // PHASE-013 window, widened by the
 // delivering phases that registered contracts over real query surfaces:
 // 15 (industry reports) + 16 (the POS set) + 17 (distribution) + 18
 // (manufacturing) + 19 (CRM) + 26 (fixed assets) + 27 (notes/installments) +
@@ -307,7 +330,18 @@ const REGISTERED_PHASE_WINDOW = 63; // PHASE-013 window, widened by the
 // the ai module's data phase itself registers at 63 in MODULE_DATA_PHASE
 // the same increment — the master plan §0b's own letter "the window
 // 62 → 63 (the ai data-source module registers at T-15's wave)" and
-// the W-263 row's own number, declared, never silent).
+// the W-263 row's own number, declared, never silent) + 65 (the
+// PHASE-065 declaration — the W-274 widening, dated 2026-12-18: the
+// growth.revenue-overview + growth.churn-cohorts contracts register
+// over the growth module's own 0243 platform-guarded definer folds
+// (erp.growth_mrr_fold + erp.growth_churn_cohorts_fold +
+// erp.growth_revenue_reconcile, read through the platform-scope UoW —
+// the D-04 law); the growth module's data phase itself registers at 65
+// in MODULE_DATA_PHASE the same increment — the master plan §0b's own
+// letter "the window 63 → 65" and the W-274 row's own number,
+// declared, never silent; the skip past 64 is the plan's own
+// numbering — 064's ai module registered at 63, so the growth window
+// widens straight to the phase's own number 65).
 
 /** Financial reports must carry the §11 minimum assertion set (§16 checklist). */
 const FINANCIAL_MINIMUM_ASSERTIONS: Readonly<Record<string, readonly string[]>> = Object.freeze({

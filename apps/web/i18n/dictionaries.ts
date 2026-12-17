@@ -11255,6 +11255,26 @@ export interface Dictionary {
   partnerPortalStatementFinal: string;
   partnerPortalStatementDraft: string;
   partnerPortalBoardError: string;
+  growthBoardTitle: string;
+  growthBoardOverviewTitle: string;
+  growthBoardMonthLabel: string;
+  growthBoardRefresh: string;
+  growthBoardError: string;
+  growthBoardMrr: string;
+  growthBoardArr: string;
+  growthBoardActiveTenants: string;
+  growthBoardTiePassed: string;
+  growthBoardTieFailed: string;
+  growthBoardChurnTitle: string;
+  growthBoardChurnEmpty: string;
+  growthBoardColMonth: string;
+  growthBoardColActiveStart: string;
+  growthBoardColChurned: string;
+  growthBoardColChurnRate: string;
+  growthBoardCohortsTitle: string;
+  growthBoardColCohort: string;
+  growthBoardColTenants: string;
+  growthBoardColRetainedMrr: string;
   kbPublicTitle: string;
   kbPublicIntro: string;
   kbPublicEmpty: string;
@@ -23328,6 +23348,26 @@ const ar: Dictionary = {
   partnerPortalStatementFinal: "نهائي",
   partnerPortalStatementDraft: "مسودة",
   partnerPortalBoardError: "تعذّر تحميل البيانات — أعد المحاولة.",
+  growthBoardTitle: "النمو — لوحة الإيراد",
+  growthBoardOverviewTitle: "نظرة الإيراد",
+  growthBoardMonthLabel: "الشهر",
+  growthBoardRefresh: "تحديث",
+  growthBoardError: "تعذّر تحميل لوحة النمو — أعد المحاولة.",
+  growthBoardMrr: "الإيراد الشهري المتكرر (MRR)",
+  growthBoardArr: "الإيراد السنوي المتكرر (ARR)",
+  growthBoardActiveTenants: "المستأجرون النشطون",
+  growthBoardTiePassed: "مُطابَق: طيّ المحرك يساوي مجموع فواتير الاشتراك الخام للشهر — سطرًا بسطر.",
+  growthBoardTieFailed: "تعذّر التطابق بين طيّ المحرك ومجموع الفواتير الخام — رُفض العرض (لا رقم صامت منزلق).",
+  growthBoardChurnTitle: "التسرّب شهريًا",
+  growthBoardChurnEmpty: "لا صفوف لهذا الشباك.",
+  growthBoardColMonth: "الشهر",
+  growthBoardColActiveStart: "النشطون في البداية",
+  growthBoardColChurned: "المتسربون",
+  growthBoardColChurnRate: "نسبة التسرّب",
+  growthBoardCohortsTitle: "الفوجات",
+  growthBoardColCohort: "شهر الفوج",
+  growthBoardColTenants: "المستأجرون",
+  growthBoardColRetainedMrr: "الإيراد المحتفظ به",
   kbPublicTitle: "قاعدة المعرفة",
   kbPublicIntro: "مقالات ثنائية اللغة عن تشغيل المنصة — المنشور فقط يظهر هنا.",
   kbPublicEmpty: "لا مقالات منشورة بعد",
@@ -35362,6 +35402,26 @@ const en: Dictionary = {
   partnerPortalStatementFinal: "Final",
   partnerPortalStatementDraft: "Draft",
   partnerPortalBoardError: "Could not load the board — try again.",
+  growthBoardTitle: "Growth — revenue board",
+  growthBoardOverviewTitle: "Revenue overview",
+  growthBoardMonthLabel: "Month",
+  growthBoardRefresh: "Refresh",
+  growthBoardError: "Failed to load the growth board — try again.",
+  growthBoardMrr: "MRR",
+  growthBoardArr: "ARR",
+  growthBoardActiveTenants: "Active tenants",
+  growthBoardTiePassed: "Reconciled: the engine's fold ties to the month's raw subscription-invoice sum, line by line.",
+  growthBoardTieFailed: "The engine's fold does not tie to the raw invoice sum — rendering refused (never a silently-drifted figure).",
+  growthBoardChurnTitle: "Monthly churn",
+  growthBoardChurnEmpty: "No rows for this window.",
+  growthBoardColMonth: "Month",
+  growthBoardColActiveStart: "Active at start",
+  growthBoardColChurned: "Churned",
+  growthBoardColChurnRate: "Churn rate",
+  growthBoardCohortsTitle: "Cohorts",
+  growthBoardColCohort: "Cohort month",
+  growthBoardColTenants: "Tenants",
+  growthBoardColRetainedMrr: "Retained MRR",
   kbPublicTitle: "Knowledge base",
   kbPublicIntro: "Bilingual articles on operating the platform — only published articles appear here.",
   kbPublicEmpty: "No published articles yet",

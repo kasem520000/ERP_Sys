@@ -1576,6 +1576,38 @@ export const MIGRATIONS: readonly string[] = [
   // (the partner plane rides its own Bearer resolution — the 060
   // portal class).
   "0242_partner_branding",
+  // PHASE-065 (W-274 — T-07, dated 2026-12-18): 0243 the growth revenue
+  // folds (the in-flight addition law — the 0198/0240/0241/0242
+  // precedent verbatim: ZERO TABLE DELTA, functions only, the chain
+  // 242 → 243; ENTITY_CATALOG stays 504, the drift 483 unchanged):
+  // §1 erp.growth_mrr_fold(date) — THE PLATFORM-GUARDED MRR/ARR FOLD
+  // (D-04: the subscription_invoices PAID/OPEN covering the month ride
+  // a SECURITY DEFINER projection with the in-body
+  // erp.platform_scope_active() guard; THE MRR NORMALIZATION — the
+  // monthly share = amount ÷ GREATEST(1, ROUND((period_end −
+  // period_start + 1) ÷ 30)), the engine's own 30-day-month arithmetic:
+  // monthly invoices count their full amount, ANNUAL invoices count
+  // amount ÷ 12 amortized, odd lengths the nearest 30-day multiple,
+  // all disclosed at the function's own COMMENT; ARR = MRR × 12;
+  // active_tenants = the distinct covering tenants; currency = the
+  // max-MRR currency group — the 0241 single-currency assumption) ·
+  // §2 erp.growth_churn_cohorts_fold(date, date) — THE CHURN + COHORTS
+  // FOLD (the shared two-shape table: month rows [active_at_start ·
+  // churned — the current-state ladder's own status IN (SUSPENDED,
+  // CANCELLED), SUSPENDED counts as churned for the dashboard, dated
+  // by the row's own updated_at — the only dating a current-state
+  // register carries, disclosed] + cohort rows [the tenants'
+  // created_at month with the retained-MRR fold at the window's anchor
+  // month — the same 30-day normalization]) · §3
+  // erp.growth_revenue_reconcile(date) — THE D-15 MRR RECONCILIATION
+  // (invoice_sum = the raw line-by-line monthly-share sum of the
+  // covering invoices OF the dominant currency vs fold_mrr = the
+  // fold's aggregate; tie = exact equality — a genuinely
+  // mixed-currency month breaks the tie and the tie is the caller's
+  // block-on-fail growth.mrr-tie assertion's own input). All three
+  // erp_definer-owned (the BYPASSRLS definer role — the 0240 ownership
+  // law), EXECUTE to erp_app only.
+  "0243_growth_revenue_folds",
 ];
 
 /**

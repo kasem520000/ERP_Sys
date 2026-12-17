@@ -136,6 +136,12 @@ export function defineReport(input: {
   description: Bilingual;
   parameters: z.ZodType<ReportParams>;
   requiredPermission: string;
+  /** PHASE-065 (W-274 — T-07, D-14): the contract plane marker —
+   * "tenant" (the materialized default — the 160 existing contracts'
+   * own plane, unchanged) or "platform" (the first platform-plane
+   * pair: the growth revenue dashboards). Boot-validated to exactly
+   * the two values at runtime.ts contractShapeSchema. */
+  plane?: "tenant" | "platform";
   dataSources: readonly DataSourceDecl[];
   assertions: readonly AssertionDecl[];
   drillTargets?: readonly DrillTargetDecl[];
@@ -155,6 +161,12 @@ export function defineReport(input: {
     title: input.title,
     category: input.category,
     description: input.description,
+    // PHASE-065 (W-274 — T-07, D-14): THE PLANE MARKER'S MATERIALIZED
+    // DEFAULT — every kit-authored contract carries an explicit plane
+    // ("tenant" unless declared otherwise), so the registry's marker is
+    // universal while the 160 existing contract FILES stay unchanged
+    // (their own plane was tenant all along — semantics byte-identical).
+    plane: input.plane ?? "tenant",
     parameters: input.parameters,
     scopeRules: {
       tenant: true,

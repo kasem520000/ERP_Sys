@@ -2685,6 +2685,34 @@ export const NAV_ITEMS: readonly NavItem[] = [
     archetype: "list-search",
     order: 105,
   },
+  // PHASE-065 (W-274 — T-07, D-12/D-14, dated 2026-12-18): the growth
+  // ANALYTICS console's nav row — the operator's revenue dashboards
+  // (the MRR/ARR overview board with THE D-15 RECONCILIATION BADGE +
+  // the churn/cohorts board), the FIRST PLATFORM-PLANE report pair
+  // rendered through the reporting engine on the platform console
+  // (D-14: the @PlatformScope console route drives the engine with the
+  // operator's own session + the platformDriven exemption). The
+  // W-159 precedent's own dual gates carried verbatim: the
+  // `platform.ops_console` ENTITLEMENT key + the 0239-seeded
+  // `growth.analytics.view` permission key (matrix §3.41:
+  // platform_admin template ONLY — the 0060 law). The `trending-up`
+  // glyph is an EXISTING registry icon (non-directional — the
+  // sales-forecasts row's own glyph, tested AR+EN like every nav
+  // icon). NAV_ITEMS 203 → 204 (this wave's ONE row — the master
+  // plan's D-12 budget's first landing; the partners/campaigns/
+  // referrals/feedback/trust rows ride their own waves).
+  {
+    id: "platform.growth-analytics",
+    parentGroup: "settings",
+    label: { ar: "تحليلات النمو — الإيرادات", en: "Growth analytics" },
+    icon: "trending-up",
+    route: "/platform/growth",
+    permission: "growth.analytics.view",
+    featureKey: "platform.ops_console",
+    branchScoped: false,
+    archetype: "dashboard",
+    order: 106,
+  },
   // PHASE-029 (T11): the payroll module fills the pre-registered `hr` group
   // (NAVIGATION_MODEL §1 group 10 — الموظفون والرواتب / HR & Payroll; the
   // group row shipped at PHASE-013 with zero items, waiting for this

@@ -30,7 +30,8 @@ export type ReportCategory =
   | "integrations" // PHASE-056 (W-111 — D-16, dated 2026-12-07): the integrations registers (the store-order staging · the carrier shipments with the append-only milestone counts)
   | "analytics" // PHASE-057 (W-128 — T-13, D-15, dated 2026-12-08): the BI registers (the schedule-delivery audit log over report_schedules × report_runs.delivery · the KPI snapshot trend export)
   | "governance" // PHASE-058 (W-148 — T-15, D-22, dated 2026-12-09): the governance registers (the data-subject-request register export with the SLA aging · the fraud case queue summary)
-  | "ai"; // PHASE-064 (W-263 — T-15, dated 2026-12-18): the AI family's own registers (the tenant-admin review of the interactions · suggestions · cost over a period)
+  | "ai" // PHASE-064 (W-263 — T-15, dated 2026-12-18): the AI family's own registers (the tenant-admin review of the interactions · suggestions · cost over a period)
+  | "growth"; // PHASE-065 (W-274 — T-07, dated 2026-12-18): the growth family's own registers (the MRR/ARR revenue overview with the D-15 reconciliation tie · the churn/cohorts fold — the first PLATFORM-PLANE pair, D-14)
 
 export type DataSourceModule =
   | "accounting"
@@ -66,7 +67,8 @@ export type DataSourceModule =
   | "governance" // PHASE-058 (W-148 — T-15, D-22, dated 2026-12-09): the governance module's own registers (data_subject_requests — the SLA aging band folded at the DB's own clock · fraud_cases × fraud_rules — the rule briefs joined from the rules register's own labels; the evidence payloads never selected) read verbatim by the two W-148 contracts — the DATA-SLOT law, zero parallel computation
   | "platform_ops" // PHASE-059 (W-157 — T-05, dated 2026-12-10): the platform-ops module's own registers (tenant_quotas — the utilization bands folded in SQL at the DB's own clock · tenant_backup_jobs — the recorded-drill evidence: the drift record + the SQL-extracted restore/verify timings) read verbatim by the two W-157 contracts — the DATA-SLOT law, zero parallel computation
   | "localization" // PHASE-063 (W-237 — T-07, dated 2026-12-15): the localization module's own registers (season_packs — the W-236 seasonal register · season_demand_profiles — the 043 demand feed) read verbatim by the season-comparison contract with the same-kind LAG comparison folded inside the query — the DATA-SLOT law, zero parallel computation
-  | "ai"; // PHASE-064 (W-263 — T-15, dated 2026-12-18): the ai module's own registers (ai_interactions — the append-only audit ledger · ai_suggestions — the D-05 staged-suggestions register · ai_cost_ledgers — the append-only cost ledger) read verbatim by the activity-report contract with the per-(feature, period) cost folds inside the query — the DATA-SLOT law, zero parallel computation
+  | "ai" // PHASE-064 (W-263 — T-15, dated 2026-12-18): the ai module's own registers (ai_interactions — the append-only audit ledger · ai_suggestions — the D-05 staged-suggestions register · ai_cost_ledgers — the append-only cost ledger) read verbatim by the activity-report contract with the per-(feature, period) cost folds inside the query — the DATA-SLOT law, zero parallel computation
+  | "growth"; // PHASE-065 (W-274 — T-07, dated 2026-12-18): the growth module's own platform-guarded definer folds (erp.growth_mrr_fold + erp.growth_churn_cohorts_fold + erp.growth_revenue_reconcile — the 0243 slots over subscription_invoices · subscriptions · tenants) read verbatim by the two growth contracts through the platform-scope UoW — the DATA-SLOT law, zero parallel computation
 
 export interface DataSourceDecl {
   readonly module: DataSourceModule;
@@ -107,6 +109,23 @@ export interface ReportContract {
   readonly title: Bilingual;
   readonly category: ReportCategory;
   readonly description: Bilingual;
+
+  /**
+   * PHASE-065 (W-274 — T-07, D-14, dated 2026-12-18): THE CONTRACT
+   * PLANE MARKER — which session plane the contract's run path
+   * executes on. "tenant" (the default — the 160 existing contracts'
+   * own plane: the session-plane reporting controller, the run row
+   * landing in the caller's own tenant register) or "platform" (the
+   * first platform-plane pair: the growth revenue dashboards, driven
+   * through the @PlatformScope console route with the operator's own
+   * session permission set + the platformDriven exemption — the
+   * platform.quota-usage precedent's class; the folds read the fleet
+   * through the platform-scope definer projections, the run row
+   * landing in the platform tenant's register). Optional at the
+   * shape level — the kit's defineReport materializes the "tenant"
+   * default — and boot-validated to exactly the two values.
+   */
+  readonly plane?: "tenant" | "platform";
 
   /** Zod schema for the run parameters (validated before execution). */
   readonly parameters: z.ZodType<ReportParams>;

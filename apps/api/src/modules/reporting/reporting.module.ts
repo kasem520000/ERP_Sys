@@ -315,6 +315,14 @@ const KNOWN_PERMISSION_KEYS: ReadonlySet<string> = new Set([
   // one-key precedent; the W-189 boot-set-lag class honored: this copy
   // extends in the SAME increment as the contract).
   "ai.audit.view",
+  // PHASE-065 (W-274 — T-07, dated 2026-12-18): the growth revenue pair's
+  // key (the same §12 module-register convention — BOTH contracts ride
+  // the 0239-seeded growth.analytics.view key the growth console family
+  // rides: the MRR/ARR overview + the churn/cohorts board; NO new key —
+  // the platform.quota-usage one-key pair precedent; the W-189
+  // boot-set-lag class honored: this copy extends in the SAME increment
+  // as the contracts).
+  "growth.analytics.view",
 ]);
 
 @Module({

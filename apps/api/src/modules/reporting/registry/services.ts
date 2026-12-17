@@ -81,6 +81,11 @@ import { YemenWorksheetQueriesService } from "./localization/yemen-queries";
 // grand total, all folded inside the SQL — the activity-report
 // contract's own reads).
 import { AiActivityQueriesService } from "./ai/activity-queries";
+// PHASE-065 (W-274 — T-07, dated 2026-12-18): the growth query surface
+// (the module's own 0243 platform-guarded definer folds — the MRR/ARR
+// fold + the churn/cohorts fold + the D-15 reconciliation, read through
+// the platform-scope UoW — the two growth revenue contracts' own reads).
+import { GrowthRevenueQueriesService } from "./growth/growth-revenue-queries";
 import { SegmentStatementsService } from "../../accounting/application/segment-statements.service";
 import { ForecastService } from "../../treasury/application/forecast-service";
 import { CashPositionService } from "../../treasury/application/position-service";
@@ -281,6 +286,14 @@ export interface ReportingServices {
    * the SQL; stateless, zero injected dependencies — the registry
    * query-service convention, the 063 localization pattern verbatim). */
   aiActivityQueries: AiActivityQueriesService;
+  /** PHASE-065 (W-274 — T-07, dated 2026-12-18) · the growth query surface
+   * — the module's own 0243 platform-guarded definer folds (the MRR/ARR
+   * fold over subscription_invoices · the churn/cohorts fold over
+   * subscriptions × tenants · the D-15 line-by-line reconciliation; read
+   * through the platform-scope UoW — the D-04 law, the health service's
+   * platform-lane precedent; stateless, zero injected dependencies —
+   * the registry query-service convention, the 064 ai pattern verbatim). */
+  growthRevenueQueries: GrowthRevenueQueriesService;
   /** PHASE-053 (W-64 — T-15, dated 2026-12-04) · the accounting-depth
    * query surface — the segment statements machinery (the W-55
    * engine the two segment contracts read VERBATIM, zero parallel
@@ -430,6 +443,10 @@ export function reportingServices(): ReportingServices {
       // reads (stateless, zero injected dependencies — the registry
       // convention).
       aiActivityQueries: new AiActivityQueriesService(),
+      // PHASE-065 (W-274 — T-07, dated 2026-12-18): the growth module's
+      // own platform-guarded folds read through the platform-scope UoW
+      // (stateless, zero injected dependencies — the registry convention).
+      growthRevenueQueries: new GrowthRevenueQueriesService(),
       // PHASE-053 (W-64 — T-15, dated 2026-12-04): the depth surfaces —
       // the same direct-construction graph the __db__ fixtures build
       // (the forecast service carries the audit; the position + segment

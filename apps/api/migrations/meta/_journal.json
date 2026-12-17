@@ -1694,6 +1694,13 @@
       "when": 1797492000000,
       "tag": "0242_partner_branding",
       "breakpoints": true
+    },
+    {
+      "idx": 243,
+      "version": "7",
+      "when": 1797495600000,
+      "tag": "0243_growth_revenue_folds",
+      "breakpoints": true
     }
   ],
   "version": "7"

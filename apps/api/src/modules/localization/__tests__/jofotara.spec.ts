@@ -472,6 +472,12 @@ describe("PHASE-063 W-240 — (7) the registry rows", () => {
     // + the board read, both on the 0239-seeded growth.analytics.view
     // key) — re-anchored in the SAME increment that adds the rows (the
     // W-272 discipline, now standing).
-    expect(ROUTE_PERMISSIONS).toHaveLength(1_804);
+    // PHASE-065 (W-274, dated 2026-12-18): the pin re-anchored 1,804 →
+    // 1,806 — this wave's revenue console pair (the MRR/ARR overview
+    // board + the churn/cohorts board, both driving the reporting
+    // engine in the operator's session on growth.analytics.view) —
+    // re-anchored in the SAME increment that adds the rows (the
+    // standing discipline).
+    expect(ROUTE_PERMISSIONS).toHaveLength(1_806);
   });
 });

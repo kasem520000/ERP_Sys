@@ -1,0 +1,25 @@
+=== PHASE-065 W-274 (T-07 — the revenue dashboards) GATES — 2026-12-17/18 (every verdict parsed from the summary lines) ===
+=== the unit battery ===
+src/modules/reporting + growth + localization (21 files) — Tests 290 passed (290) GREEN (incl. the plane-marker boot-validation + the contracts' shape + the 162-registry pin re-anchored)
+=== the DB specs ===
+src/__db__/growth/revenue-folds.db.spec.ts — Tests 4 passed (4) GREEN (the MRR fold EXACT [monthly 180 + OPEN 120 + ANNUAL 2400÷12=200 → 500.0000] · the D-15 tie TRUE · the churn fold · the platform guard: the raw pool refuses the definer outside the platform scope · the contract registration: plane "platform" ×2 + the permission)
+src/__db__/growth/growth-foundation.db.spec.ts — 18/18 GREEN (the chain 243 pin)
+src/__db__/migrations.db.spec.ts — 7/7 GREEN
+=== the web battery ===
+components/__tests__/platform-growth-nav-rows.test.tsx — 3/3 GREEN
+=== typecheck + lint ===
+api typecheck 0 · api lint 0 · web typecheck 0 · web lint 0
+=== the standing fast CLIs ===
+permissions-drift 483 = 483 · id-ledger 0 errors · docs:validate 35/35 · i18n 11,466 = 11,466
+=== the route ledger ===
+ROUTE_PERMISSIONS 1,804 → 1,806 (+2: the revenue console pair, the dated block) · PUBLIC_ROUTES 35 · SESSION_ROUTES 73 · NAV_ITEMS 203 → 204 (platform.growth-analytics, the settings group, the dual gates)
+=== the in-flight slot ===
+0243_growth_revenue_folds.sql — the chain 242 → 243 (ZERO new tables: the three definer folds — growth_mrr_fold + growth_churn_cohorts_fold + growth_revenue_reconcile)
+=== THE CATCHES (each repaired + re-proven in the same increment) ===
+(1) THE PAID-SHAPE SEED — the DB spec's PAID invoices missed paid_at (the 0021 CHECK); the seeder stamps it; 
+(2) TWO SKIPPED-PLACEHOLDER SEEDS (the $3-class again — renumbered consecutively);
+(3) THE POOL IMPORT — the guard test used a nonexistent { pool } export; getPool() is the law;
+(4) THE 148-REGISTRY PIN — the report-pack-wiring pin 160 → 162 (the W-189 lag class, this reader re-anchored with the dated note);
+(5) THE MATH.FLOOR LINT CLASS — the churn-rate 4dp integer path → the |0 truncation convention;
+(6) THE UNUSED IMPORTS + the Input type="month" union (the repo's Input supports text/email/password/tel/url — the month picker degrades to the text input with the placeholder).
+W-274 CLOSED.

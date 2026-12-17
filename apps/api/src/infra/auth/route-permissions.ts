@@ -10420,6 +10420,37 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/platform/growth/health",
     permission: "growth.analytics.view",
   },
+  // PHASE-065 (W-274 — T-07, dated 2026-12-18): THE GROWTH REVENUE
+  // CONSOLE (the master plan's D-14 + D-15 — the FIRST PLATFORM-PLANE
+  // report pair): GET /api/v1/platform/growth/revenue/overview?month=
+  // — the MRR/ARR/active-tenants fold + THE D-15 RECONCILIATION TIE
+  // (the block-on-fail growth.mrr-tie rides the run envelope's
+  // assertions; the board renders the GREEN "reconciled to the billing
+  // records" badge on PASS or the honest refusal state on FAIL — a
+  // mixed-currency month is refused, never silently summed) · GET
+  // /api/v1/platform/growth/revenue/churn?from=&to= — the churn-month
+  // ladder + the signup cohorts (the current-state churn reading
+  // disclosed at the 0243 fold's own COMMENT). Both drive the reporting
+  // ENGINE in the operator's session (the platform.quota-usage
+  // precedent's platformDriven exemption class — the operator's acts
+  // are never tenant usage; the run rows land in the platform
+  // tenant's register, the D-18 class). Both on the 0239-seeded
+  // growth.analytics.view key (matrix §3.41: platform_admin template
+  // ONLY, never tenant-assignable) + @PlatformScope (the console
+  // plane's GUC) + ZERO new permission keys (the 0239 drift 483
+  // unchanged) + NO feature flag (the console plane is never
+  // feature-gated — the 059 law). ROUTE_PERMISSIONS 1,804 → 1,806
+  // (+2 — the revenue console pair).
+  {
+    method: "GET",
+    path: "/api/v1/platform/growth/revenue/overview",
+    permission: "growth.analytics.view",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/platform/growth/revenue/churn",
+    permission: "growth.analytics.view",
+  },
 ];
 
 /**

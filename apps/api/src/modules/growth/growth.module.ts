@@ -31,25 +31,48 @@
  * boss singleton, an infra import that is NOT a Nest module edge —
  * the ONE-IMPORT law below still holds: imports: [AuditModule]).
  *
- * The module's import law, amended ONCE and disclosed (W-272): the
- * family carries exactly ONE import — AuditModule (the ai.module's own
- * precedent for its settings writes; AuditModule imports NOTHING
- * itself, so the graph stays acyclic: TenancyModule imports GrowthModule
- * for the checkout hook's ReferralService injection; growth imports
- * neither tenancy nor reporting; the report-run seam binds the
+ * PHASE-065 (W-274 — T-07): THE REVENUE CONSOLE joins — the pair that
+ * drives the TWO FIRST PLATFORM-PLANE report contracts through the
+ * reporting engine (D-14: the @PlatformScope console route + the
+ * operator's own session + the platformDriven exemption — the
+ * platform.quota-usage precedent's class; growth.revenue-overview +
+ * growth.churn-cohorts, the run rows landing in the PLATFORM
+ * tenant's register). THE ONE-IMPORT LAW AMENDED ONCE MORE, disclosed
+ * (the W-189 precedent class verbatim: «cyclic needs move
+ * responsibility down»): the module gains its SECOND import —
+ * ReportingCoreModule, the dependency-lean ENGINE-ONLY extraction
+ * (audit + files + the infra job queue — it imports neither growth
+ * nor anything that imports growth, so the graph stays acyclic; the
+ * 060 gates wave's own fix for the platform_ops→reporting edge,
+ * re-pointed DOWN). The full registry plane (whose queries import
+ * every module's services) is NEVER imported here — the growth
+ * contracts' files are read through the registry's own static
+ * modules, never a services.ts edge.
+ *
+ * The module's import law, amended ONCE and disclosed (W-272), then
+ * amended a second time under the W-189 engine-down precedent
+ * (W-274, above): the family carries exactly TWO imports —
+ * AuditModule (the ai.module's own precedent for its settings writes;
+ * AuditModule imports NOTHING itself, so the graph stays acyclic:
+ * TenancyModule imports GrowthModule for the checkout hook's
+ * ReferralService injection; growth imports neither tenancy nor the
+ * upper reporting plane; the report-run seam binds the
  * TELEMETRY_EMITTER singleton by a ONE-WAY module import from the
- * reporting side, never a DI edge here).
+ * reporting side, never a DI edge here) and ReportingCoreModule (the
+ * engine alone, W-274).
  */
 import { Inject, Module, type OnModuleInit } from "@nestjs/common";
 import { APP_INTERCEPTOR } from "@nestjs/core";
 
 import { AuditModule } from "../audit/audit.module";
 import { AuditService } from "../audit/application/audit.service";
+import { ReportingCoreModule } from "../reporting/reporting-core.module";
 import { TenantReferralController } from "./presentation/tenant-referral.controller";
 import { PartnerConsoleController } from "./presentation/partner-console.controller";
 import { PartnerPortalController } from "./presentation/partner-portal.controller";
 import { TelemetrySettingsController } from "./presentation/telemetry-settings.controller";
 import { HealthConsoleController } from "./presentation/health-console.controller";
+import { RevenueConsoleController } from "./presentation/revenue-console.controller";
 import { ReferralService } from "./application/referral-service";
 import { PartnerService } from "./application/partner-service";
 import { PartnerPortalService } from "./application/partner-portal-service";
@@ -59,13 +82,14 @@ import { TelemetrySessionInterceptor } from "./infrastructure/telemetry-session.
 import { registerGrowthHealthSweepJob } from "./infrastructure/health-sweep.job";
 
 @Module({
-  imports: [AuditModule],
+  imports: [AuditModule, ReportingCoreModule],
   controllers: [
     TenantReferralController,
     PartnerConsoleController,
     PartnerPortalController,
     TelemetrySettingsController,
     HealthConsoleController,
+    RevenueConsoleController,
   ],
   providers: [
     ReferralService,

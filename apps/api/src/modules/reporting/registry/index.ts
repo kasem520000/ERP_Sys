@@ -325,6 +325,25 @@ import { localizationYemenZakatAlMalContract } from "./localization/yemen-zakat-
 // (D-11's own letter: NO new permission key — the one-key precedent;
 // the drift stays 477 = 477).
 import { aiActivityReportContract } from "./ai/activity-report.contract";
+// PHASE-065 (W-274 — T-07, dated 2026-12-18): the FIRST PLATFORM-PLANE
+// PAIR (REPORT_CATALOG's PHASE-065 rows; the registry 160 → 162 — ALL
+// PIN SITES TOGETHER at the wave, the W-263 pattern; the §13 window
+// 63 → 65 declared in the same increment per the master plan §0b's own
+// letter "the window 63 → 65" — the growth data-source module registers
+// over the 0243 platform-guarded definer folds): the revenue overview
+// (the MRR/ARR fold + THE D-15 RECONCILIATION TIE — the block-on-fail
+// growth.mrr-tie: the fold's aggregate must tie EXACTLY to the raw
+// line-by-line dominant-currency invoice sum, a mixed-currency month
+// refused) and the churn/cohorts board (the current-state churn ladder
+// + the signup cohorts with the retained-MRR fold at the window's
+// anchor — the churn reading disclosed at the 0243 fold's own
+// COMMENT), both riding the 0239-seeded growth.analytics.view key
+// (NO new key — the drift 483 unchanged) + the contract shape's OWN
+// plane: "platform" marker (D-14 — the run path executes in the
+// operator's session through the @PlatformScope console route, the
+// platform.quota-usage precedent's platformDriven exemption class).
+import { growthRevenueOverviewContract } from "./growth/revenue-overview.contract";
+import { growthChurnCohortsContract } from "./growth/churn-cohorts.contract";
 
 export const REPORT_CONTRACTS: readonly ReportContract[] = Object.freeze([
   // §1 financial statements
@@ -697,6 +716,14 @@ export const REPORT_CONTRACTS: readonly ReportContract[] = Object.freeze([
   // rows, permission the 0234-seeded owner key ai.audit.view (D-11 — NO
   // new key, the sales.rebates one-key precedent; drift 477 = 477).
   aiActivityReportContract,
+  // PHASE-065 (W-274 — T-07, dated 2026-12-18): the revenue pair —
+  // THE FIRST PLATFORM-PLANE CONTRACTS (the registry 160 → 162, ALL
+  // PIN SITES TOGETHER at the wave): growth.revenue-overview (the
+  // MRR/ARR fold + the D-15 reconciliation tie) + growth.churn-cohorts
+  // (the churn ladder + the signup cohorts); every figure the 0243
+  // definer folds' own through the platform-scope UoW (the D-04 law).
+  growthRevenueOverviewContract,
+  growthChurnCohortsContract,
 ]);
 
 export { validateRegistry, registrySnapshot, searchRegistrySnapshot } from "./runtime";
