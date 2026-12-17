@@ -11451,6 +11451,44 @@ export interface Dictionary {
   legalAupFairUseBody: string;
   legalAupEnforcementHeading: string;
   legalAupEnforcementBody: string;
+
+  // PHASE-065 (W-279 — T-12, CR-35/D-17/D-19): the public feature-request
+  // voting board + the roadmap + the feedback moderation console.
+  feedbackTitle: string;
+  feedbackIntro: string;
+  feedbackBoardError: string;
+  feedbackLoading: string;
+  feedbackEmpty: string;
+  feedbackSectionOpen: string;
+  feedbackSectionPlanned: string;
+  feedbackSectionInProgress: string;
+  feedbackSectionShipped: string;
+  feedbackVote: string;
+  feedbackVoteDone: string;
+  feedbackVoteFailed: string;
+  feedbackSubmitTitle: string;
+  feedbackTitleLabel: string;
+  feedbackBodyLabel: string;
+  feedbackCategoryLabel: string;
+  feedbackSubmit: string;
+  feedbackSubmitDone: string;
+  feedbackSubmitFailed: string;
+  feedbackSubmitNote: string;
+  feedbackConsoleTitle: string;
+  feedbackQueueTitle: string;
+  feedbackQueueIntro: string;
+  feedbackColTitle: string;
+  feedbackColStatus: string;
+  feedbackColVotes: string;
+  feedbackColActs: string;
+  feedbackPlan: string;
+  feedbackDecline: string;
+  feedbackStart: string;
+  feedbackReopen: string;
+  feedbackShip: string;
+  feedbackHide: string;
+  feedbackActDone: string;
+  feedbackActFailed: string;
   kbPublicTitle: string;
   kbPublicIntro: string;
   kbPublicEmpty: string;
@@ -23744,6 +23782,44 @@ const ar: Dictionary = {
   legalAupEnforcementHeading: "الإنفاذ",
   legalAupEnforcementBody:
     "الإنفاذ تدريجي: التنبيه ثم التقييد ثم الإيقاف — مع إشعار مالك الحساب عبر قنوات الدعم في كل درجة.",
+  // PHASE-065 (W-279 — T-12): لوحة الاقتراحات العامة + خارطة الطريق + لوحة الإشراف.
+  feedbackTitle: "لوحة الاقتراحات",
+  feedbackIntro:
+    "اقترح ميزة وصوّت لما يهمك — الاقتراحات المفتوحة تُصوَّت، وخارطة الطريق تعرض ما هو مخطط وقيد التنفيذ ومنجز.",
+  feedbackBoardError: "تعذّر تحميل اللوحة — أعد المحاولة.",
+  feedbackLoading: "جارٍ التحميل...",
+  feedbackEmpty: "لا اقتراحات بعد — كن الأول.",
+  feedbackSectionOpen: "مفتوحة للتصويت",
+  feedbackSectionPlanned: "مخطط لها",
+  feedbackSectionInProgress: "قيد التنفيذ",
+  feedbackSectionShipped: "منجزة",
+  feedbackVote: "صوّت",
+  feedbackVoteDone: "تم التصويت — صوتك محسوب مرة واحدة فقط.",
+  feedbackVoteFailed: "فشل التصويت — أعد المحاولة.",
+  feedbackSubmitTitle: "اقتراح جديد",
+  feedbackTitleLabel: "العنوان",
+  feedbackBodyLabel: "الوصف",
+  feedbackCategoryLabel: "التصنيف (اختياري)",
+  feedbackSubmit: "إرسال الاقتراح",
+  feedbackSubmitDone: "تم الإرسال — سيظهر الاقتراح مفتوحًا للتصويت.",
+  feedbackSubmitFailed: "فشل الإرسال — أعد المحاولة.",
+  feedbackSubmitNote: "الاقتراح علني ومجهول — لا يُخزّن أي معرّف شخصي، فقط بصمة مجزأة للتصويت مرة واحدة.",
+  feedbackConsoleTitle: "لوحة الاقتراحات — الإشراف",
+  feedbackQueueTitle: "طابور الإشراف",
+  feedbackQueueIntro:
+    "كل الحالات بما فيها المخفية والمرفوضة — سلم الحالات: مفتوحة ← مخططة ← قيد التنفيذ ← منجزة، والإخفاء لمعالجة الرسائل المزعجة.",
+  feedbackColTitle: "الاقتراح",
+  feedbackColStatus: "الحالة",
+  feedbackColVotes: "الأصوات",
+  feedbackColActs: "الإجراءات",
+  feedbackPlan: "تخطيط",
+  feedbackDecline: "رفض",
+  feedbackStart: "بدء التنفيذ",
+  feedbackReopen: "إعادة فتح",
+  feedbackShip: "إنجاز",
+  feedbackHide: "إخفاء",
+  feedbackActDone: "تم الإجراء.",
+  feedbackActFailed: "فشل الإجراء — أعد المحاولة.",
   kbPublicTitle: "قاعدة المعرفة",
   kbPublicIntro: "مقالات ثنائية اللغة عن تشغيل المنصة — المنشور فقط يظهر هنا.",
   kbPublicEmpty: "لا مقالات منشورة بعد",
@@ -36003,6 +36079,46 @@ const en: Dictionary = {
   legalAupEnforcementHeading: "Enforcement",
   legalAupEnforcementBody:
     "Enforcement is gradual: notice, then restriction, then suspension — with the account owner notified through the support channels at every step.",
+  // PHASE-065 (W-279 — T-12): the public voting board + the roadmap + the
+  // moderation console.
+  feedbackTitle: "Feature requests",
+  feedbackIntro:
+    "Suggest a feature and vote for what matters — the open requests take the votes, and the roadmap shows what is planned, in progress, and shipped.",
+  feedbackBoardError: "Failed to load the board — try again.",
+  feedbackLoading: "Loading...",
+  feedbackEmpty: "No requests yet — be the first.",
+  feedbackSectionOpen: "Open for voting",
+  feedbackSectionPlanned: "Planned",
+  feedbackSectionInProgress: "In progress",
+  feedbackSectionShipped: "Shipped",
+  feedbackVote: "Vote",
+  feedbackVoteDone: "Voted — your vote counts exactly once.",
+  feedbackVoteFailed: "The vote failed — try again.",
+  feedbackSubmitTitle: "New request",
+  feedbackTitleLabel: "Title",
+  feedbackBodyLabel: "Description",
+  feedbackCategoryLabel: "Category (optional)",
+  feedbackSubmit: "Submit the request",
+  feedbackSubmitDone: "Submitted — the request renders open for voting.",
+  feedbackSubmitFailed: "The submission failed — try again.",
+  feedbackSubmitNote:
+    "Requests are public and anonymous — no personal identifier is stored, only a hashed one-vote fingerprint.",
+  feedbackConsoleTitle: "Feedback moderation",
+  feedbackQueueTitle: "The moderation queue",
+  feedbackQueueIntro:
+    "Every status including the hidden and declined — the ladder: open → planned → in progress → shipped, with the hide for spam handling.",
+  feedbackColTitle: "Request",
+  feedbackColStatus: "Status",
+  feedbackColVotes: "Votes",
+  feedbackColActs: "Actions",
+  feedbackPlan: "Plan",
+  feedbackDecline: "Decline",
+  feedbackStart: "Start",
+  feedbackReopen: "Reopen",
+  feedbackShip: "Ship",
+  feedbackHide: "Hide",
+  feedbackActDone: "Done.",
+  feedbackActFailed: "The action failed — try again.",
   kbPublicTitle: "Knowledge base",
   kbPublicIntro: "Bilingual articles on operating the platform — only published articles appear here.",
   kbPublicEmpty: "No published articles yet",

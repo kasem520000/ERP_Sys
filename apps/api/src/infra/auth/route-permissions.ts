@@ -10573,6 +10573,35 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/platform/trust/changelog/:id",
     permission: "platform.trust.manage",
   },
+  // PHASE-065 (W-279 — T-12, D-19 THE VOTE LAW, dated 2026-12-18): THE
+  // FEEDBACK MODERATION CONSOLE — the platform-OPERATOR plane over the
+  // 0238 feature_requests register (the campaigns-console pattern
+  // verbatim): GET /api/v1/platform/feedback — the moderation queue
+  // (every status — the HIDDEN and DECLINED rows are the operators' own
+  // view; the vote-rank order) · PATCH /api/v1/platform/feedback/:id —
+  // THE TRANSITION ACT (the status ladder: OPEN → PLANNED/DECLINED ·
+  // PLANNED → IN_PROGRESS/OPEN · IN_PROGRESS → SHIPPED · the spam hide
+  // HIDDEN from any visible row — the terminal; every act audited on
+  // the platform ledger platform.feedback.transitioned). Both on the
+  // 0239-seeded growth.feedback.moderate key (matrix §3.41:
+  // platform_admin template ONLY, never tenant-assignable) +
+  // @PlatformScope + ZERO new permission keys (the drift 483
+  // unchanged). The PUBLIC lane (the feature-requests trio — the board
+  // read + the honeypotted submit + the fingerprint-deduped vote, all
+  // through the 0247 SECURITY DEFINER functions) joins PUBLIC_ROUTES
+  // below (36 → 39 — THE D-17 FIVE COMPLETE).
+  // ROUTE_PERMISSIONS 1,815 → 1,817 (+2 — the feedback console family:
+  // the queue + the transition act).
+  {
+    method: "GET",
+    path: "/api/v1/platform/feedback",
+    permission: "growth.feedback.moderate",
+  },
+  {
+    method: "PATCH",
+    path: "/api/v1/platform/feedback/:id",
+    permission: "growth.feedback.moderate",
+  },
 ];
 
 /**
@@ -11064,6 +11093,27 @@ export const PUBLIC_ROUTES: readonly { method: string; path: string }[] = [
   // landing, disclosed here per row (the trust center + the legal
   // library ride STATIC web pages — no API rows). PUBLIC_ROUTES 35 → 36.
   { method: "GET", path: "/api/v1/public/changelog" },
+  // PHASE-065 (W-279 — T-12, D-17/D-19, dated 2026-12-18): THE PUBLIC
+  // FEATURE-REQUEST TRIO — the voting board's anonymous lane, all
+  // through the 0247 SECURITY DEFINER functions (the 059 support-portal
+  // precedent's own anti-abuse arms: every input-accepting route
+  // rate-limited per-IP + HONEYPOTTED at the zod seam; the voter
+  // fingerprint is the edge-hashed SHA-256 of IP + UA + day — no raw PII
+  // ever stored; the unknown/hidden/declined vote renders the
+  // IDENTICAL no-op — A7 parity, no existence oracle):
+  // GET /api/v1/public/feature-requests — the board (the visible
+  // statuses ONLY — a HIDDEN or DECLINED row NEVER renders; the
+  // vote-rank order); POST /api/v1/public/feature-requests — the
+  // honeypotted submit (one OPEN row, the bilingual-capped title/body);
+  // POST /api/v1/public/feature-requests/:id/votes — the fingerprint-
+  // deduped vote (ONE vote per request per fingerprint inside the
+  // function's own transaction; the maintained vote_count aggregate).
+  // PUBLIC_ROUTES 36 → 39 — THE D-17 FIVE COMPLETE (the partner login +
+  // the changelog feed + this trio; the trust center + the legal
+  // library ride STATIC web pages — no API rows, per D-17's own letter).
+  { method: "GET", path: "/api/v1/public/feature-requests" },
+  { method: "POST", path: "/api/v1/public/feature-requests" },
+  { method: "POST", path: "/api/v1/public/feature-requests/:id/votes" },
 ];
 
 /** Routes whose POSTs require an Idempotency-Key header (IDEMPOTENCY §1). */

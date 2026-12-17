@@ -498,6 +498,11 @@ describe("PHASE-063 W-240 — (7) the registry rows", () => {
     // three on the 0239-seeded platform.trust.manage key under
     // @PlatformScope — D-18's bind) — re-anchored in the SAME increment
     // that adds the rows (the standing discipline).
-    expect(ROUTE_PERMISSIONS).toHaveLength(1_815);
+    // PHASE-065 (W-279, dated 2026-12-18): the pin re-anchored 1,815 →
+    // 1,817 — the feedback moderation console's family (the queue + the
+    // status-ladder transition act, both on the 0239-seeded
+    // growth.feedback.moderate key under @PlatformScope — D-19's bind)
+    // — re-anchored in the SAME increment that adds the rows.
+    expect(ROUTE_PERMISSIONS).toHaveLength(1_817);
   });
 });

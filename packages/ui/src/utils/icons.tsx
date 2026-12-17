@@ -21,6 +21,22 @@ import {
   // (one-line registry review entry): non-directional (a color-picker
   // concept, never a playback directional; tested AR+EN).
   Palette,
+  // PHASE-065 (W-279 — T-12): the campaigns console's broadcast glyph
+  // (the W-276 registry-miss repair) + the feedback moderation row's
+  // speech bubble (one-line registry review entries: non-directional,
+  // tested AR+EN).
+  Megaphone,
+  MessageSquare,
+  // PHASE-065 (W-279 — the registry-coverage guard's SEVEN older
+  // repairs: nav glyphs that rode NAV_ROWS for phases without their
+  // registry entries — file-minus, wrench, percent, car, gauge,
+  // graduation-cap; all non-directional, tested AR+EN).
+  FileMinus,
+  Wrench,
+  Percent,
+  Car,
+  Gauge,
+  GraduationCap,
   Boxes,
   Building2,
   Calendar,
@@ -340,6 +356,30 @@ export const ICON_REGISTRY = {
   // branding studio's palette glyph — non-directional (a color-picker
   // concept, never a playback directional; tested AR+EN).
   "palette": Palette,
+  // PHASE-065 (W-279 — T-12, dated 2026-12-18) nav icons (one-line registry
+  // review entry each; non-directional, never mirror — a broadcast horn and
+  // a speech bubble, tested AR+EN like every nav icon): the MEGAPHONE is the
+  // W-276 campaigns row's own glyph — its registry entry was MISSED at
+  // W-276's window (the icon-name registry-review law never ran there; the
+  // sidebar's Icon render would have crashed on the campaigns row — caught
+  // at THIS wave's registry-coverage guard, repaired in the SAME increment);
+  // the message-square is the feedback moderation row's glyph.
+  "megaphone": Megaphone,
+  "message-square": MessageSquare,
+  // PHASE-065 (W-279): the registry-coverage guard's SEVEN older
+  // repairs (one-line registry review entries: non-directional,
+  // never mirror — a minus-page, a wrench, a percent sign, a car,
+  // a gauge dial, a graduation cap; tested AR+EN like every nav
+  // icon): sales.credit_notes + purchasing.debit_notes (file-minus),
+  // sales.job_cards (wrench), sales.commissions (percent),
+  // partners.vehicles (car), hr.performance (gauge),
+  // hr.training (graduation-cap).
+  "file-minus": FileMinus,
+  "wrench": Wrench,
+  "percent": Percent,
+  "car": Car,
+  "gauge": Gauge,
+  "graduation-cap": GraduationCap,
 } as const;
 
 export type IconName = keyof typeof ICON_REGISTRY;

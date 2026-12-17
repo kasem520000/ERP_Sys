@@ -66,7 +66,8 @@ describe("PHASE-064 W-252 — the AI copilot navigation row (the AI family's fir
     // (+2 — the W-274/W-276 growth console rows whose pin-site sweep
     // was missed [the W-189 lag class] + this wave's platform.trust row
     // — the pin-site law honored in THIS increment).
-    expect(NAV_ITEMS).toHaveLength(206);
+    expect(NAV_ITEMS).toHaveLength(207);    // PHASE-065 (W-279 — T-12, dated 2026-12-18): re-anchored 206 → 207 (this wave's platform.feedback row — the D-12 budget's fifth landing);
+
     expect(NAV_GROUPS).toHaveLength(18);
   });
 });

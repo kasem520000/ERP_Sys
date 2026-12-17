@@ -97,6 +97,12 @@ import { HealthConsoleController } from "./presentation/health-console.controlle
 import { RevenueConsoleController } from "./presentation/revenue-console.controller";
 import { AdoptionConsoleController } from "./presentation/adoption-console.controller";
 import { CampaignConsoleController } from "./presentation/campaign-console.controller";
+// PHASE-065 (W-279 — T-12, D-19): the feature-request voting board — the
+// public lane (the 0247 definer functions) + the moderation console
+// (growth.feedback.moderate).
+import { PublicFeedbackController } from "./presentation/public-feedback.controller";
+import { FeedbackConsoleController } from "./presentation/feedback-console.controller";
+import { FeedbackService } from "./application/feedback-service";
 import { TipsController } from "./presentation/tips.controller";
 import { ReferralService } from "./application/referral-service";
 import { PartnerService } from "./application/partner-service";
@@ -121,6 +127,8 @@ import { registerGrowthCampaignsSweepJob } from "./infrastructure/campaign-sweep
     AdoptionConsoleController,
     CampaignConsoleController,
     TipsController,
+    PublicFeedbackController,
+    FeedbackConsoleController,
   ],
   providers: [
     ReferralService,
@@ -138,6 +146,11 @@ import { registerGrowthCampaignsSweepJob } from "./infrastructure/campaign-sweep
     // frozen registry's evaluation — both plain providers).
     CampaignService,
     TipsService,
+    // PHASE-065 (W-279 — T-12, D-19): the feature-request voting board's
+    // service — the public lane (the 0247 definer functions: the board
+    // read + the submit + the vote) + the moderation ladder (the
+    // status transitions + the spam hide, every act audited).
+    FeedbackService,
     // The audited settings instance (the factory injects the existing
     // trail's service; the emit-only TELEMETRY_EMITTER singleton lives
     // at the application module's own scope for the non-Nest seams).

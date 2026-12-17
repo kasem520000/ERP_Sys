@@ -50,6 +50,7 @@ describe("PHASE-065 W-277 — the trust content console's navigation row (NAV_IT
   });
 
   it("(d) the registry count — NAV_ITEMS 205 → 206 (this wave's ONE row; the W-274/W-276 lag re-anchored here: their rows landed 203 → 205 with the older family pins missed — the W-189 pin-site lag class, caught + repaired + re-proven in THIS increment)", () => {
-    expect(NAV_ITEMS).toHaveLength(206);
+    expect(NAV_ITEMS).toHaveLength(207);    // PHASE-065 (W-279 — T-12, dated 2026-12-18): re-anchored 206 → 207 (this wave's platform.feedback row — the D-12 budget's fifth landing);
+
   });
 });

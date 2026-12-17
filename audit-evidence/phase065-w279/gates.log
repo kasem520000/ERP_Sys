@@ -1,0 +1,123 @@
+=== PHASE-065 W-279 (T-12 — the feature-request voting board) GATES — 2026-12-18 (every verdict parsed from the summary lines) ===
+
+=== the delivered surface ===
+THE PUBLIC VOTING BOARD + THE ROADMAP (D-19 — the 0238 registers' public lane):
+  migrations/0247_feedback_public_surfaces.sql (the chain 246 → 247, ZERO tables — the 0238 header's
+  own deferred projections, functions only): erp.public_feature_requests(p_limit) — the board read
+  (the visible statuses ONLY: OPEN/PLANNED/IN_PROGRESS/SHIPPED, a HIDDEN or DECLINED row NEVER
+  renders; the vote-rank order with the stable created-at tiebreak; the limit clamped in-function
+  1..100) + erp.public_feature_request_submit(...) — the public submit act (one OPEN row; the caps
+  re-proven in-body — belt + braces with the service seam; the edge-hashed submitter fingerprint)
+  + erp.public_feature_request_vote(request_id, fingerprint) — the public vote act (the fingerprint
+  dedupe inside the function's own transaction + the maintained vote_count aggregate + the A7
+  no-oracle: the unknown/hidden/declined id renders the IDENTICAL 0) + THE DEFINER WRITE GRANTS
+  (feature_requests INSERT+UPDATE · feature_request_votes INSERT — the narrow legs the two write
+  functions need; every other grantee/table pair stays the read-only 0200 §3 shape).
+  apps/api modules/growth: feedback.store.ts (the definer reads + the two definer write calls + the
+  platform-lane queue + the moderation transitions) + feedback-service.ts (the trim-aware text
+  floors: title ≤ 140, body ≤ 2,000, category ≤ 30, blanks refused; the status ladder: OPEN →
+  PLANNED/DECLINED/HIDDEN · PLANNED → IN_PROGRESS/OPEN/HIDDEN · IN_PROGRESS → SHIPPED/HIDDEN · the
+  terminals refuse; every act audited platform.feedback.submitted/.transitioned) +
+  public-feedback.controller.ts (THE EDGE FINGERPRINT: the SHA-256 of IP + UA + day, hashed at the
+  controller — no raw PII stored; the HONEYPOT at the zod seam — the 059 support-portal precedent;
+  three rate limiters: board 60/h · submit 5/h · vote 30/h) + feedback-console.controller.ts
+  (@PlatformScope + growth.feedback.moderate).
+THE WEB: (marketing)/feedback/page.tsx + components/public-feedback-board.tsx — the public board
+  (the roadmap sections OPEN/PLANNED/IN_PROGRESS/SHIPPED + the vote buttons + the honeypotted
+  submit form, bilingual) + platform/feedback/page.tsx + components/platform-feedback-board.tsx —
+  the moderation console (every status, the ladder acts incl. the spam hide).
+THE NAV ROW: platform.feedback (settings group, order 109; growth.feedback.moderate +
+  platform.ops_console — the 059 dual gates; icon message-square; NAV_ITEMS 206 → 207 — the D-12
+  budget's fifth landing; the partners/referrals console rows ride their own waves).
+i18n: +35 ×2 (11,630 → 11,665 both counts, 100% parity, no empty values).
+
+=== the api unit battery ===
+src/modules/growth — Test Files 7 passed (7) · Tests 127 passed (127) GREEN — including the new
+  feedback-service.spec 6/6: the text floors (the trim-aware caps, the category law) · the board
+  limit law (default 50, 1–100) · the transition ladder (the legal passes, the illegal moves +
+  the terminals + the unknown status refuse typed, the unknown id the typed not-found) · the vote
+  pass-through (no service-side oracle) · the audit trail.
+src/infra/db/migrations.spec.ts 4/4 + the jofotara route-count pin (re-anchored 1,815 → 1,817).
+
+=== the DB specs ===
+src/__db__/growth/feedback.db.spec.ts — 6/6 GREEN (L1 the board arms: the visible four render in
+  the vote-rank order, the HIDDEN + DECLINED never; L2 the submit act renders OPEN immediately;
+  L3 THE VOTE LAW: the fresh vote increments 3 → 4, the same fingerprint's re-vote the identical
+  no-op, the different fingerprint rides to 5, the ledger exactly one row per pair; L4 the A7
+  no-oracle: unknown/hidden/declined all return the IDENTICAL 0; L5 the moderation lane: the legal
+  transition audited, the illegal move typed-refused, the HIDDEN hide removes the row at once,
+  HIDDEN terminal; L6 the RLS law: the raw app pool reads ZERO rows off both base tables while
+  the definer board read serves the visible rows).
+src/__db__/growth/growth-foundation.db.spec.ts — 18/18 GREEN (the chain pin schema_version 247 ·
+  the manifest tail TWELVE growth slots 236…247 · the grants pin re-anchored with the 0247
+  definer write grants disclosed).
+src/__db__/migrations.db.spec.ts — 7/7 GREEN (the chain-from-zero applies 0247 cleanly).
+src/__db__/ux/trust-changelog.db.spec.ts — 6/6 GREEN (the W-278 spec re-proven at the 247 head).
+
+=== the web battery ===
+The FULL suite — Test Files 191 passed (191) · Tests 1137 passed (1137) GREEN — including the new
+  platform-feedback-nav-rows 4/4 + THE NAV-ICONS REGISTRY-COVERAGE GUARD 2/2 (see the catches).
+
+=== typecheck + lint ===
+turbo run typecheck --concurrency=1 --force — Tasks: 8 successful, 8 total
+turbo run lint --concurrency=1 --force — Tasks: 8 successful, 8 total
+(the preview-stopped window honored for the DB/typecheck runs — the standing memory law)
+
+=== the standing fast CLIs ===
+docs:validate — 35/35 checks passed · id-ledger — 0 errors, 0 warnings (G 79 · INV 45 · BR 108
+UNCHANGED) · permissions-drift — OK — matrix 483 keys, seed 483 keys (no new keys —
+growth.feedback.moderate seeded at 0239) · i18n parity — ar=11665 keys, en=11665 keys — 100% parity,
+no empty values · mobile i18n — ar=371 keys, en=371 keys.
+
+=== the route ledger ===
+ROUTE_PERMISSIONS 1,815 → 1,817 (+2: the feedback console family — the queue + the transition) ·
+PUBLIC_ROUTES 36 → 39 (+3: the feature-requests trio — THE D-17 FIVE COMPLETE: the partner login +
+  the changelog feed + the board read + the honeypotted submit + the fingerprint-deduped vote) ·
+SESSION_ROUTES 74 UNCHANGED · NAV_ITEMS 206 → 207 (platform.feedback) · the chain 246 → 247
+  (the in-flight slot 0247).
+
+=== THE CATCHES (each disclosed + repaired + re-proven in the same increment) ===
+(1) THE W-276 MEGAPHONE REGISTRY MISS (a latent sidebar-crash defect in the delivered W-276
+    head, caught at this wave's new registry-coverage guard): the campaigns row declared icon
+    "megaphone" — a name never added to @erp/ui's ICON_REGISTRY (the one-line registry review law
+    never ran at that window); the sidebar's <Icon name=…/> renders ICON_REGISTRY[name] — an
+    unregistered name is undefined and the shell crashes for every operator whose nav includes
+    the row. Repaired: megaphone registered (with the review entry) + THE GUARD ITSELF (the
+    nav-icons-registry test: every NAV_ITEMS icon name resolves in the registry) — the class is
+    closed forever.
+(2) THE GUARD'S SEVEN OLDER REPAIRS: the new guard immediately surfaced SEVEN MORE unregistered
+    nav icons from older phases — sales.credit_notes + purchasing.debit_notes (file-minus) ·
+    sales.job_cards (wrench) · sales.commissions (percent) · partners.vehicles (car) ·
+    hr.performance (gauge) · hr.training (graduation-cap) — the same crash class, standing since
+    their phases. All seven registered (non-directional review entries, tested AR+EN); re-proven
+    ui 48/48 + web 1,137/1,137.
+(3) THE DEFINER GRANTS MISS (caught at the first DB run): the 0238 grants block gave erp_definer
+    SELECT only — the two 0247 write functions need their own narrow write legs; the grants
+    (feature_requests INSERT+UPDATE · feature_request_votes INSERT) ship IN the same slot; the
+    foundation spec's grants pin re-anchored with the disclosure.
+(4) THE AUDIT ACTOR FK (caught at the same DB run): the platform ledger's actor_id is a real
+    USER FK — the spec's "actor-1" string violated it; the spec passes null (the system-path
+    class, the trust-changelog spec's shape).
+(5) THE +3 ILLUSION (caught by the jofotara route-count pin): the wave's own comment claimed +3
+    console rows while the family is TWO (the queue + the transition); the pin and the comments
+    corrected to +2 (1,815 → 1,817) — the pin-site law doing its job against its own author.
+(6) THE ASYNC MOCK SIGNATURE (caught at the first unit run): the spec's withPlatformScope mock
+    returned the fn's value instead of a promise, breaking the service's fire-and-forget audit
+    seam (.catch on undefined); the mock made async (the real signature).
+
+=== the disclosures ===
+- THE D-17 FIVE COMPLETE: PUBLIC_ROUTES stands at 39 — every public API row now declared per the
+  master plan's D-17 bind (the partner login · the changelog feed · the feedback trio); the
+  trust center + the legal library ride STATIC web pages (no API rows, per D-17's own letter).
+- THE VOTE FINGERPRINT: hashed at the edge (the controller), 64 hex chars, day-scoped — no raw
+  PII stored anywhere; the vote ledger is append-only (INSERT-only grants; the platform lane
+  UPDATE-refused, re-proven in the foundation spec).
+- THE D-12 NAV BUDGET REMAINING: the partners + referrals console rows (207 → 209) ride their
+  own waves — the master plan's D-12 bind closes at 209 (the W-281 docs wave carries the count).
+- THE 0238 AUTHORING-NOTE'S "(W-278)" REFERENCE: the 0238 header's planning-time note expected
+  the projections "WITH the T-12 public-surfaces wave (W-278)" — the authoritative W-267 master
+  plan's ledger places T-12 at W-279 (where they landed); the 0238 note is the planning-time
+  slip, disclosed here, never edited post-hoc.
+
+W-279 CLOSED. Next per the wave ledger: W-280 (T-13 — the self-serve conversion).
+NOT production approval — تسليم لا قبول.

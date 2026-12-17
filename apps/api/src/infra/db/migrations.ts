@@ -1661,6 +1661,12 @@ export const MIGRATIONS: readonly string[] = [
   // functions only; D-18's bind: the feed REUSES the 062 register,
   // never a second register).
   "0246_trust_public_changelog",
+  // PHASE-065 (W-279 — T-12, dated 2026-12-18): the feedback board's
+  // public surfaces' own in-flight slot — the 0238 header's own deferred
+  // projections (the public board read + the public submit + the public
+  // vote acts, D-19; ZERO tables — functions only, the 0006 definer-write
+  // precedent class for the two public acts).
+  "0247_feedback_public_surfaces",
 ];
 
 /**

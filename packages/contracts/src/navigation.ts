@@ -2754,6 +2754,28 @@ export const NAV_ITEMS: readonly NavItem[] = [
     archetype: "list-search",
     order: 108,
   },
+  // PHASE-065 (W-279 — T-12, CR-35/D-19, dated 2026-12-18): the
+  // feedback moderation console's nav row — the operator's queue over
+  // the 0238 feature_requests register (the status ladder + the spam
+  // hide under growth.feedback.moderate; the PUBLIC voting board rides
+  // the marketing group, ungated). The 059 platform-console dual gates
+  // carried verbatim: the `platform.ops_console` ENTITLEMENT key + the
+  // 0239-seeded `growth.feedback.moderate` permission key (matrix
+  // §3.41: platform_admin template ONLY — the 0060 law). NAV_ITEMS
+  // 206 → 207 (this wave's ONE row — the D-12 budget's fifth landing;
+  // the partners/referrals console rows ride their own waves).
+  {
+    id: "platform.feedback",
+    parentGroup: "settings",
+    label: { ar: "لوحة الاقتراحات — الإشراف", en: "Feedback moderation" },
+    icon: "message-square",
+    route: "/platform/feedback",
+    permission: "growth.feedback.moderate",
+    featureKey: "platform.ops_console",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 109,
+  },
   // PHASE-029 (T11): the payroll module fills the pre-registered `hr` group
   // (NAVIGATION_MODEL §1 group 10 — الموظفون والرواتب / HR & Payroll; the
   // group row shipped at PHASE-013 with zero items, waiting for this
