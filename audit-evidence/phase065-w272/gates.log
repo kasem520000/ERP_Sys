@@ -1,0 +1,15 @@
+=== PHASE-065 W-272 (T-05 — the telemetry) GATES — 2026-12-17 (every verdict parsed from the summary lines) ===
+=== the growth unit battery ===
+src/modules/growth (4 files) — Test Files 4 passed (4), Tests 70 passed (70) GREEN
+=== the touched families ===
+src/modules/reporting + src/modules/localization (the report.run arm + the jofotara pin) — Test Files 16 passed (16), Tests 200 passed (200) GREEN
+=== the DB specs ===
+src/__db__/growth/telemetry.db.spec.ts — Test Files 1 passed (1), Tests 7 passed (7) GREEN (the payload-inspection acceptance arm)
+=== typecheck + lint ===
+api typecheck 0 errors (after the unused-param catch) · api lint 0 errors
+=== the standing fast CLIs ===
+permissions-drift OK — matrix 483 keys, seed 483 keys (UNCHANGED — the settings surface binds the existing tenancy.settings.manage)
+docs:validate 35/35
+=== the route ledger ===
+ROUTE_PERMISSIONS 1,800 → 1,802 (+2: the telemetry settings pair, the dated block) · PUBLIC_ROUTES 35 · SESSION_ROUTES 73 UNCHANGED
+W-272 CLOSED.

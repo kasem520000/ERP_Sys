@@ -813,3 +813,120 @@ export async function countPartnerUnconsentedLinks(
     return rows.rows[0]?.n ?? 0;
   });
 }
+
+// ---------------------------------------------------------------------------
+// PHASE-065 (W-272 — T-05, D-11): THE TELEMETRY REGISTERS — growth_settings
+// (the tenant's own opt-out floor; SELECT/INSERT/UPDATE at the grants
+// floor) + usage_events (THE APPEND-ONLY PRIVACY REGISTER: the closed
+// event vocabulary + the five dimension columns ONLY — NO payload column
+// exists by construction, so the store has nothing but closed-set dims to
+// write; INSERT + SELECT only — there is NO update/delete function for
+// usage_events here, EVER: a row is a fact). Both ride the ambient tenant
+// UoW like every tenant-plane register above; the EMIT service opens its
+// own withTenant for the write (the fire-and-forget law — never on the
+// caller's transaction).
+// ---------------------------------------------------------------------------
+
+/** The tenant's own growth settings row (ONE row per tenant by the uq
+ * floor; every column, no projection games). */
+export interface GrowthSettingsRow {
+  id: string;
+  tenantId: string;
+  telemetryOptOut: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+const GROWTH_SETTINGS_COLUMNS = sql`id, tenant_id AS "tenantId",
+  telemetry_opt_out AS "telemetryOptOut", created_at AS "createdAt",
+  updated_at AS "updatedAt"`;
+
+/**
+ * The tenant's own settings row (ONE row per tenant by the uq floor;
+ * undefined = the DEFAULT state: telemetry_opt_out FALSE — telemetry ON,
+ * the 0237 §1 law — the emit path treats a missing row as the default,
+ * never as a refusal).
+ */
+export async function findGrowthSettings(): Promise<GrowthSettingsRow | undefined> {
+  const tx = tenantTx();
+  const rows = await tx.execute(sql`
+    SELECT ${GROWTH_SETTINGS_COLUMNS} FROM growth_settings LIMIT 1
+  `);
+  return (rows.rows as unknown as GrowthSettingsRow[])[0];
+}
+
+/**
+ * THE SETTINGS UPSERT (the tenant's own floor act): INSERT on the first
+ * flip; on the uq tenant conflict the flag refreshes IN PLACE (one row
+ * per tenant by construction — the ai_settings upsert class; updated_at
+ * + version carry the change's own timing).
+ */
+export async function upsertGrowthSettings(
+  telemetryOptOut: boolean,
+): Promise<GrowthSettingsRow> {
+  const tx = tenantTx();
+  const rows = await tx.execute(sql`
+    INSERT INTO growth_settings (id, tenant_id, telemetry_opt_out)
+    VALUES (${generateUuidV7()}, erp.current_tenant_id(), ${telemetryOptOut})
+    ON CONFLICT (tenant_id) DO UPDATE SET
+      telemetry_opt_out = EXCLUDED.telemetry_opt_out,
+      updated_at = now(),
+      version = growth_settings.version + 1
+    RETURNING ${GROWTH_SETTINGS_COLUMNS}
+  `);
+  return (rows.rows as unknown as GrowthSettingsRow[])[0]!;
+}
+
+/** The emit act's input — every member of the closed vocabulary is a
+ * plain column value; there is NO payload member because there is NO
+ * payload column (D-11's structural law, mirrored at the type itself). */
+export interface InsertUsageEventInput {
+  /** The closed vocabulary (0237's CHECK — the service mirrors the set
+   * BEFORE the insert; the DB constraint is the final guard). */
+  eventKey: string;
+  module: string | null;
+  entityType: string | null;
+  featureKey: string | null;
+  locale: string | null;
+  planKey: string | null;
+}
+
+export interface UsageEventRow {
+  id: string;
+  tenantId: string;
+  eventKey: string;
+  module: string | null;
+  entityType: string | null;
+  featureKey: string | null;
+  locale: string | null;
+  planKey: string | null;
+  occurredAt: string;
+}
+
+const USAGE_EVENT_COLUMNS = sql`id, tenant_id AS "tenantId",
+  event_key AS "eventKey", module, entity_type AS "entityType",
+  feature_key AS "featureKey", locale, plan_key AS "planKey",
+  occurred_at AS "occurredAt"`;
+
+/**
+ * ONE append-only telemetry row under the ambient tenant GUC — the emit
+ * path's single write (the service's own withTenant UoW; INSERT ONLY —
+ * usage_events carries no UPDATE/DELETE grant for erp_app, and this
+ * store exposes none either).
+ */
+export async function insertUsageEvent(
+  input: InsertUsageEventInput,
+): Promise<UsageEventRow> {
+  const tx = tenantTx();
+  const rows = await tx.execute(sql`
+    INSERT INTO usage_events (
+      id, tenant_id, event_key, module, entity_type, feature_key, locale, plan_key
+    ) VALUES (
+      ${generateUuidV7()}, erp.current_tenant_id(), ${input.eventKey},
+      ${input.module}, ${input.entityType}, ${input.featureKey},
+      ${input.locale}, ${input.planKey}
+    )
+    RETURNING ${USAGE_EVENT_COLUMNS}
+  `);
+  return (rows.rows as unknown as UsageEventRow[])[0]!;
+}

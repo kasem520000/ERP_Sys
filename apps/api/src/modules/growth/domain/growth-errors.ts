@@ -22,6 +22,12 @@
  * — the 060 PortalSessionInvalidError class) + the white-label brand's
  * input floor (PartnerBrandInvalidError — the 062 tenant_branding shape
  * precedent: the HEX color + the "a color or a logo" enabled floor).
+ *
+ * PHASE-065 (W-272 — T-05) extension: THE TELEMETRY's typed vocabulary
+ * guard (TelemetryEventKeyError — the closed usage_events event-key set
+ * mirrored at the service BEFORE the insert, belt + braces over the 0237
+ * CHECK constraint; the same law as every closed-vocabulary family: the
+ * typed refusal at the seam, the constraint as the final floor).
  */
 import { DomainError } from "@erp/domain-core";
 
@@ -245,6 +251,28 @@ export class PartnerBrandInvalidError extends DomainError {
       "PARTNER_BRAND_INVALID",
       `The partner brand is invalid: ${detail} (the shape is {primaryColor (HEX #RRGGBB), logoUrl, tagline} and a brand requires a color or a logo) / علامة الشريك غير صالحة: الشكل لون بترميز سداسي أو شعار على الأقل`,
       { detail },
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// PHASE-065 (W-272 — T-05, D-11): the telemetry family's typed guard.
+// ---------------------------------------------------------------------------
+
+/**
+ * The emit act's event key is not a member of the CLOSED usage_events
+ * vocabulary (module.activity · report.run · entity.created ·
+ * feature.adopted — 0237's CHECK constraint mirrored at the service BEFORE
+ * the insert: the typed refusal at the seam, the constraint as the final
+ * floor; the caller's bug surfaces typed, never as a raw DB error; 422 by
+ * shape — the direct service consumer's typed verdict).
+ */
+export class TelemetryEventKeyError extends DomainError {
+  constructor(eventKey: string) {
+    super(
+      "TELEMETRY_EVENT_KEY_INVALID",
+      `The telemetry event key '${eventKey}' is not a member of the closed usage_events vocabulary (module.activity · report.run · entity.created · feature.adopted) / مفتاح حدث القياس ليس من المفردات المغلقة لأحداث الاستخدام`,
+      { eventKey },
     );
   }
 }

@@ -10359,6 +10359,35 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/platform/growth/partners/:id/statements",
     permission: "growth.partners.manage",
   },
+  // PHASE-065 (W-272 — T-05, dated 2026-12-17): THE TENANT TELEMETRY
+  // SETTINGS (the master plan's D-11 opt-out floor — the tenant's OWN
+  // owner-surface act over growth_settings): GET
+  // /api/v1/tenancy/telemetry — the opt-out state + the bilingual
+  // description of EXACTLY what is collected (the closed event-key
+  // vocabulary + the five dimension columns + the structural "no
+  // payload column ever" statement + the 15-minute throttle window —
+  // the trust-center mirror W-277's public page renders); PUT
+  // /api/v1/tenancy/telemetry/opt-out — {optOut} — the tenant's own
+  // floor act (an opted-out tenant produces ZERO usage_events rows —
+  // the emit path drops before the write; every write audited through
+  // the existing trail, the ai-settings standing law). Both ride the
+  // EXISTING owner key tenancy.settings.manage (the tenancy settings
+  // controller's own key — ZERO new permission keys, the 0239 drift 483
+  // unchanged) + NO feature flag (the ai.settings precedent: the
+  // settings are the owner's control plane, never a feature surface).
+  // ROUTE_PERMISSIONS 1,800 → 1,802 (+2 — the telemetry settings pair;
+  // api only, NO web surface this wave — the trust-center page rides
+  // W-277's own wave).
+  {
+    method: "GET",
+    path: "/api/v1/tenancy/telemetry",
+    permission: "tenancy.settings.manage",
+  },
+  {
+    method: "PUT",
+    path: "/api/v1/tenancy/telemetry/opt-out",
+    permission: "tenancy.settings.manage",
+  },
 ];
 
 /**

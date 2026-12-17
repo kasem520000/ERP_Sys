@@ -460,6 +460,13 @@ describe("PHASE-063 W-240 — (7) the registry rows", () => {
     // 1,792 — the voice transcribe route (the Arabic speech-to-text
     // suggestion into the quick payment form — the transcript fills
     // the field, the user confirms; the quick form's own key).
-    expect(ROUTE_PERMISSIONS).toHaveLength(1_792);
+    // PHASE-065 (W-272, dated 2026-12-17): the pin re-anchored 1,792 →
+    // 1,802 — the growth waves' +10 landed without re-anchoring this
+    // standing-count pin (the W-269 referral read +1 · the W-270 partner
+    // console +7 · this wave's telemetry settings pair +2 — the
+    // pin-site sweep miss, the W-252 window's own class, caught +
+    // repaired in the SAME increment that would have tripped it:
+    // ROUTE_PERMISSIONS is this wave's touched file).
+    expect(ROUTE_PERMISSIONS).toHaveLength(1_802);
   });
 });

@@ -70,3 +70,28 @@ export const PARTNER_STATEMENT_CURRENCY_FALLBACK = "SAR";
  * member STATUS_ONLY: the partner portal sees status/health ONLY, never
  * business data; the vocabulary's growth is its own dated migration). */
 export const PARTNER_CONSENT_SCOPES = ["STATUS_ONLY"] as const;
+
+// ---------------------------------------------------------------------------
+// PHASE-065 (W-272 — T-05, D-11): the telemetry configuration — the
+// throttle window + the opt-out floor's cache TTL. Changing either number
+// here is configuration, never architecture (RISK-003).
+// ---------------------------------------------------------------------------
+
+/**
+ * THE THROTTLE WINDOW (D-11): per (tenant, event_key, dims digest) — a
+ * module.activity burst writes ONE row per window; the high-write
+ * register never sees a write storm. In-memory per process (the
+ * RateLimiter's own PHASE-003 substrate class: deliberately cheap on the
+ * hot path; multi-instance deployments hold one window per process —
+ * disclosed, the same reading as the identity limiters).
+ */
+export const TELEMETRY_THROTTLE_WINDOW_MS = 15 * 60 * 1000;
+
+/**
+ * The opt-out floor's per-process cache TTL — the HONEST STALENESS BOUND
+ * (D-11's own disclosure): a tenant's opt-out flip reaches the emit path
+ * of THIS process immediately (the settings write invalidates the entry
+ * in-process) and of every other process within this TTL. The default
+ * read (no row = telemetry ON) is cached under the same bound.
+ */
+export const TELEMETRY_OPT_OUT_CACHE_TTL_MS = 60 * 1000;

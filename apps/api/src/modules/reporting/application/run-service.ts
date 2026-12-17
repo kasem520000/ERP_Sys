@@ -17,6 +17,12 @@ import { assertContractPermission } from "./scope";
 // PHASE-059 (W-157 — T-05, D-05): the report-run seam's quota floors
 // (the dependency-lean seam module — never the service class).
 import { enforceReportRunQuota } from "../../platform_ops/application/quota-seams";
+// PHASE-065 (W-272 — T-05, D-11): the report.run telemetry arm's emit
+// singleton (the quota-seams precedent: a plain module-level instance
+// bound by a ONE-WAY import — reporting imports growth, growth never
+// imports reporting; both manual `new RunService(...)` instantiation
+// paths and the Nest plane share the same seam).
+import { TELEMETRY_EMITTER } from "../../growth/application/telemetry-service";
 import { onLedgerEvent } from "../../accounting/application/ledger-events";
 import { processMetrics } from "../../../infra/observability/metrics";
 import * as store from "../infrastructure/reporting.store";
@@ -129,6 +135,32 @@ export class RunService {
       );
     }
     const params = parsed.data as ReportParams;
+
+    // PHASE-065 (W-272 — T-05, D-11): THE REPORT-RUN EMISSION ARM — the
+    // single choke point every accepted run REQUEST passes (the worker
+    // path is the continuation of a run that already passed here; a
+    // cache hit is still a use of the report). Best-effort,
+    // fire-and-forget with a caught promise: a telemetry failure NEVER
+    // fails the run (the same law as the cache write below). The module
+    // dim is the contract's PRIMARY data-source module (the registry's
+    // own closed vocabulary — the category as the fallback), the locale
+    // the run's own locale param; entityType/featureKey/planKey are null
+    // (no plan key rides the run context — disclosed at the service
+    // header). PLATFORM-DRIVEN runs NEVER emit: the operator's console
+    // export is not tenant usage (the quota seam's own operator-exemption
+    // reading — the same law, the same marker).
+    if (request.ctx.platformDriven !== true) {
+      void TELEMETRY_EMITTER.record({
+        tenantId: request.ctx.tenantId,
+        eventKey: "report.run",
+        module: contract.dataSources[0]?.module ?? contract.category,
+        entityType: null,
+        featureKey: null,
+        locale: typeof params.locale === "string" ? params.locale : null,
+        planKey: null,
+      }).catch(() => undefined);
+    }
+
     const paramsHash = ReportCache.paramsHash(params as Record<string, unknown>);
     const cacheKey = ReportCache.cacheKey({
       tenantId: request.ctx.tenantId,
