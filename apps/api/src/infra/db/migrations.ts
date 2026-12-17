@@ -1654,6 +1654,13 @@ export const MIGRATIONS: readonly string[] = [
   // AI_COST_ALERT delivery-evidence seam class), the idempotence
   // probe reading on the triple (source_type, source_id, recipient).
   "0245_growth_campaign_delivery",
+  // PHASE-065 (W-278 — T-11, dated 2026-12-18): the public changelog
+  // feed's own in-flight slot — the published-only SECURITY DEFINER
+  // projection over the platform tenant's own 062 changelog_entries
+  // rows (the 0198/0199 public-lane precedent class; ZERO tables —
+  // functions only; D-18's bind: the feed REUSES the 062 register,
+  // never a second register).
+  "0246_trust_public_changelog",
 ];
 
 /**

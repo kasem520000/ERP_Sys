@@ -1,0 +1,124 @@
+=== PHASE-065 W-278 (T-11 — the legal library + the public changelog feed) GATES — 2026-12-18 (every verdict parsed from the summary lines) ===
+
+=== the delivered surface ===
+THE PUBLIC CHANGELOG FEED (D-18 — the 062 changelog_entries register REUSED, never a second register):
+  migrations/0246_trust_public_changelog.sql — the published-only SECURITY DEFINER projection
+    erp.public_changelog_feed(p_limit) over the PLATFORM tenant's own rows (the 0198/0199
+    public-lane precedent class; ZERO tables; the limit clamped IN-FUNCTION 1…100) + the
+    journal entry (idx 246) + the manifest pin (the chain 245 → 246) + schema_state 246.
+  apps/api modules/ux: trust-changelog.store.ts (the definer read + the withTenant(PLATFORM_
+    TENANT_ID) authoring lane) + trust-changelog-service.ts (the TRIM-AWARE bilingual pair —
+    both locales required, a blank is not a body, the W-276 floor as a standing law; the
+    entry_version the 0224 CHECK's own regex; the unique-per-tenant typed refusal incl. the
+    drizzle-cause class; the publish/unpublish ladder — publish stamps published_at, unpublish
+    NULLs it per the 0224 published-shape CHECK; every act audited platform.trust.changelog.*)
+    + public-changelog.controller.ts (GET /api/v1/public/changelog — PUBLIC_ROUTES 35 → 36, the
+    D-17 five's FIRST landing; per-IP rate-limited) + trust-changelog-console.controller.ts
+    (GET/POST /api/v1/platform/trust/changelog + PATCH /:id — @PlatformScope +
+    platform.trust.manage; ROUTE_PERMISSIONS 1,812 → 1,815) + the ux.module registration.
+  THE WEB: (marketing)/changelog/page.tsx — the public feed page (the kb-page pattern; the
+    bilingual title/body + the published date; the honest fallback member) + the trust
+    console's changelog authoring board (components/platform-trust-changelog-board.tsx — the
+    register + the create form + the publish/unpublish acts; extends platform/trust/page.tsx,
+    the W-277 row's own extension seat) + the trust center's changelog door.
+THE LEGAL LIBRARY (D-17 — UX-02's public completion): (marketing)/legal/page.tsx — the public
+  library index (the five doc doors + the DRAFT-pending-legal-review banner per DR-024-02) +
+  (marketing)/legal/[doc]/page.tsx — the five bilingual doc pages (privacy · terms · DPA ·
+  SLA · AUP; the closed set — anything else 404s; the honest summaries of what the platform
+  DOES: the four data classes, the placeholder retention numbers documented as placeholders,
+  the controller/processor roles, the status-page SLA source, the AUP ladder) — SUPERSEDING
+  the 062 W-221 interim in-app /legal page (its own header said the public pages complete in
+  PHASE-065; the login footer + the settings + help doors keep the same path, now public).
+i18n: +75 ×2 (11,555 → 11,630 both counts, 100% parity, no empty values).
+
+=== the api unit battery ===
+src/modules/ux — Test Files 13 passed (13) · Tests 154 passed (154) GREEN — including the new
+  trust-changelog-service.spec 6/6: the 0224 entry-version shapes ("1.2.3.4" is a LEGAL
+  shape — the fourth segment rides the ([-.][0-9A-Za-z]+) suffix arm, honestly mirrored,
+  never corrected past the register) · the trim-aware bilingual pair (a whitespace member
+  refuses) · the uq typed refusal · the transition ladder + the typed not-found · the three
+  audit actions · the feed limit law (default 50, 1–100).
+src/infra/db/migrations.spec.ts — 4/4 GREEN (the tail pin re-anchored; see the catches).
+src/modules/localization/__tests__/jofotara.spec.ts + the payments trio — 51/51 GREEN (the
+  ROUTE_PERMISSIONS count pin re-anchored 1,812 → 1,815).
+
+=== the DB specs ===
+src/__db__/ux/trust-changelog.db.spec.ts — 6/6 GREEN (L1 the feed arms: the platform tenant's
+  published rows ONLY newest-first — the DRAFT never renders, TENANT_B's published row
+  structurally invisible; L2 the REAL service lane: create DRAFT → publish (published_at
+  stamped, the feed renders it) → unpublish (published_at NULL per the 0224 CHECK, the feed
+  hides it) + the platform ledger's three audit actions; L3 the version-taken typed refusal
+  over the real uq; L4 THE RLS LAW: the raw app-role pool reads ZERO rows off the base table
+  while the definer projection serves the published rows; L4b the platform audit rows carry
+  tenant_id NULL; L5 the in-function limit clamp).
+src/__db__/growth/growth-foundation.db.spec.ts — 18/18 GREEN (the chain re-pinned
+  schema_version 246 · the manifest tail ELEVEN growth slots 236…246 · the journal parity).
+src/__db__/migrations.db.spec.ts — 7/7 GREEN (the chain-from-zero applies 0246 cleanly).
+
+=== the web battery ===
+The FULL suite — Test Files 189 passed (189) · Tests 1131 passed (1131) GREEN.
+
+=== typecheck + lint ===
+turbo run typecheck --concurrency=1 (forced full) — Tasks: 8 successful, 8 total
+turbo run lint --concurrency=1 — Tasks: 8 successful, 8 total
+(the preview-stopped window honored for the DB/typecheck runs — the standing memory law)
+
+=== the standing fast CLIs ===
+docs:validate — 35/35 checks passed · id-ledger — 0 errors (implemented G 79 · INV 45 ·
+BR 108 UNCHANGED — 065 claims nothing) · permissions-drift — OK — matrix 483 keys, seed
+483 keys (UNCHANGED — platform.trust.manage was seeded at 0239; this wave adds NO key) ·
+i18n parity — ar=11630 keys, en=11630 keys — 100% parity, no empty values · mobile i18n —
+ar=371 keys, en=371 keys (UNCHANGED — CR-36 g).
+
+=== the route ledger ===
+ROUTE_PERMISSIONS 1,812 → 1,815 (+3: the trust changelog console family, the dated block) ·
+PUBLIC_ROUTES 35 → 36 (+1: GET /api/v1/public/changelog — the D-17 five's first landing,
+disclosed per row) · SESSION_ROUTES 74 UNCHANGED · NAV_ITEMS 206 UNCHANGED (no nav row this
+wave — the platform.trust row landed at W-277) · the migration chain 245 → 246 (the
+in-flight slot 0246).
+
+=== THE CATCHES (each disclosed + repaired + re-proven in the same increment) ===
+(1) THE UNIT MIGRATIONS SPEC'S TAIL-PIN LAG (the W-189 pin-site lag class, caught at this
+    wave's first unit run): the src/infra/db/migrations.spec.ts tail pin was last re-anchored
+    at W-269 (expecting 0240 at the tail) while FOUR in-flight slots landed without the
+    re-anchor — W-271's 0242 · W-274's 0243 · W-275's 0244 · W-276's 0245 — leaving the
+    assertion stale-RED at every one of those heads. Re-anchored to 0246 with the dated
+    disclosure; re-proven 4/4.
+(2) THE JOFOTARA ROUTE-COUNT PIN: the ROUTE_PERMISSIONS length pin (1,812, the W-276
+    anchor) — re-anchored 1,812 → 1,815 with the dated note; re-proven 51/51.
+(3) THE W-276 CAMPAIGNS BOARD DOUBLE-ENCODING (a latent RUNTIME defect in the delivered
+    W-276 head, caught while studying the board pattern for the changelog board): the
+    campaigns act() PRE-STRINGIFIED its body before bffFetch — which owns the JSON encoding
+    (the house law; every other board passes the object) — so the CREATE act's payload was
+    double-encoded into a JSON string the zod seam rightly refused (a 400 the operator saw
+    as the generic failure toast). Repaired: the body passes as the object; the commit
+    carries the disclosure.
+(4) THE 0224 VERSION-SHAPE TEST ILLUSION (caught at the first DB-informed unit run): the
+    spec's invalid list included "1.2.3.4" — which the 0224 CHECK's own regex ACCEPTS (the
+    fourth segment rides the ([-.][0-9A-Za-z]+) suffix arm); the SERVICE was right and the
+    TEST was wrong. The expectation corrected to the register's own letter (the honest
+    mirror, never a correction past the schema); "1.2.3.4.5" carries the four-segment
+    refusal arm.
+(5) THE DRIZZLE-CAUSE CLASS (the W-276 catch (6) re-applied): the real uq violation's
+    constraint text rides error.cause when drizzle wraps the failed query — the service's
+    typed refusal now walks the cause chain; re-proven over the real DB (L3 6/6).
+(6) THE AUDIT TRAIL COLUMN (caught by the DB run): audit_events carries `at`, not
+    occurred_at — the spec's trail read corrected; re-proven.
+(7) THE DUPLICATE I18N KEY (caught by web typecheck + lint): trustChangelogNote declared
+    twice with different meanings (the cross-link note + the form note) — the form note
+    renamed trustChangelogFormNote at all three sites; typecheck 0 + lint 0 re-proven.
+
+=== the disclosures ===
+- THE LEGAL LIBRARY'S POSTURE (DR-024-02): every page renders the DRAFT-pending-legal-review
+  banner; the retention numbers are documented placeholders; the canonical sources are
+  docs/legal/* — no fabricated legal commitments (the no-fabrication discipline).
+- THE /legal SUPERSESSION: the 062 interim in-app page is replaced by the public library at
+  the same path (the 062 page's own documented plan — "the PUBLIC pages complete in
+  PHASE-065"); the login footer + settings + help doors unchanged.
+- THE D-17 LEDGER REMAINING: four of the five public rows now stand (the changelog feed);
+  W-279 carries the feature-requests trio (GET + POST + the votes POST).
+- The unpublish act NULLs published_at (the 0224 published-shape CHECK's own law — the
+  notifications substrate's "published_at KEPT" class does NOT apply to this register).
+
+W-278 CLOSED. Next per the wave ledger: W-279 (T-12 — the feature-request voting board).
+NOT production approval — تسليم لا قبول.

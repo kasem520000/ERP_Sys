@@ -11371,6 +11371,86 @@ export interface Dictionary {
   trustProtocolStepTelemetry: string;
   trustConsoleStateNote: string;
   trustConsolePublicLink: string;
+
+  // PHASE-065 (W-278 — T-11, CR-35/D-17/D-18): the public changelog feed
+  // + the trust console's changelog authoring board + the public legal
+  // library (UX-02's public completion — the five doc readings with the
+  // DRAFT-pending-legal-review posture honestly rendered).
+  changelogPublicTitle: string;
+  changelogPublicIntro: string;
+  changelogPublicEmpty: string;
+  changelogPublishedOn: string;
+  trustChangelogLink: string;
+  trustChangelogNote: string;
+  trustConsoleChangelogLink: string;
+  trustChangelogBoardTitle: string;
+  trustChangelogBoardIntro: string;
+  trustChangelogBoardError: string;
+  trustChangelogLoading: string;
+  trustChangelogEmpty: string;
+  trustChangelogColVersion: string;
+  trustChangelogColTitle: string;
+  trustChangelogColStatus: string;
+  trustChangelogColPublishedAt: string;
+  trustChangelogColActs: string;
+  trustChangelogPublished: string;
+  trustChangelogDraft: string;
+  trustChangelogPublish: string;
+  trustChangelogUnpublish: string;
+  trustChangelogCreateTitle: string;
+  trustChangelogVersionLabel: string;
+  trustChangelogTitleAr: string;
+  trustChangelogTitleEn: string;
+  trustChangelogBodyAr: string;
+  trustChangelogBodyEn: string;
+  trustChangelogNoteLabel: string;
+  trustChangelogCreate: string;
+  trustChangelogActDone: string;
+  trustChangelogActFailed: string;
+  trustChangelogFormNote: string;
+  legalLibraryTitle: string;
+  legalLibraryIntro: string;
+  legalDocTitlePrivacy: string;
+  legalDocTitleTerms: string;
+  legalDocTitleDpa: string;
+  legalDocTitleSla: string;
+  legalDocTitleAup: string;
+  legalDocSummaryPrivacy: string;
+  legalDocSummaryTerms: string;
+  legalDocSummaryDpa: string;
+  legalDocSummarySla: string;
+  legalDocSummaryAup: string;
+  legalBackToLibrary: string;
+  legalPrivacyDataHeading: string;
+  legalPrivacyDataBody: string;
+  legalPrivacyRetentionHeading: string;
+  legalPrivacyRetentionBody: string;
+  legalPrivacyRightsHeading: string;
+  legalPrivacyRightsBody: string;
+  legalTermsServiceHeading: string;
+  legalTermsServiceBody: string;
+  legalTermsBoundariesHeading: string;
+  legalTermsBoundariesBody: string;
+  legalTermsChangesHeading: string;
+  legalTermsChangesBody: string;
+  legalDpaRolesHeading: string;
+  legalDpaRolesBody: string;
+  legalDpaSubprocessorsHeading: string;
+  legalDpaSubprocessorsBody: string;
+  legalDpaSecurityHeading: string;
+  legalDpaSecurityBody: string;
+  legalSlaTargetsHeading: string;
+  legalSlaTargetsBody: string;
+  legalSlaMeasurementHeading: string;
+  legalSlaMeasurementBody: string;
+  legalSlaSupportHeading: string;
+  legalSlaSupportBody: string;
+  legalAupProhibitedHeading: string;
+  legalAupProhibitedBody: string;
+  legalAupFairUseHeading: string;
+  legalAupFairUseBody: string;
+  legalAupEnforcementHeading: string;
+  legalAupEnforcementBody: string;
   kbPublicTitle: string;
   kbPublicIntro: string;
   kbPublicEmpty: string;
@@ -23570,6 +23650,100 @@ const ar: Dictionary = {
   trustConsoleStateNote:
     "الحالة الحالية: كل الشارات «مخطط» وكل فئات المعالجات «بانتظار الإفصاح» — لا استثناءات.",
   trustConsolePublicLink: "افتح مركز الثقة العام",
+  // PHASE-065 (W-278 — T-11): سجل التغييرات العام + لوحة التأليف + المكتبة القانونية العامة.
+  changelogPublicTitle: "سجل التغييرات",
+  changelogPublicIntro:
+    "ما الجديد في المنصة — الإدخالات المنشورة فقط، الأحدث أولًا، من سجل عمليات المنصة.",
+  changelogPublicEmpty: "لا إدخالات منشورة بعد.",
+  changelogPublishedOn: "نُشر في",
+  trustChangelogLink: "ما الجديد — سجل التغييرات",
+  trustChangelogNote: "الإدخالات المنشورة فقط؛ المسودات لا تُعرض أبدًا.",
+  trustConsoleChangelogLink: "لوحة سجل التغييرات",
+  trustChangelogBoardTitle: "سجل التغييرات — سجل التأليف",
+  trustChangelogBoardIntro:
+    "الإدخالات تُنشأ مسودات ثم تُنشر — النشر يضع تاريخ النشر، وإلغاء النشر يخفي الإدخال عن التغذية العامة فورًا.",
+  trustChangelogBoardError: "تعذّر تحميل الإدخالات — أعد المحاولة.",
+  trustChangelogLoading: "جارٍ التحميل...",
+  trustChangelogEmpty: "لا إدخالات بعد.",
+  trustChangelogColVersion: "الإصدار",
+  trustChangelogColTitle: "العنوان",
+  trustChangelogColStatus: "الحالة",
+  trustChangelogColPublishedAt: "تاريخ النشر",
+  trustChangelogColActs: "الإجراءات",
+  trustChangelogPublished: "منشور",
+  trustChangelogDraft: "مسودة",
+  trustChangelogPublish: "نشر",
+  trustChangelogUnpublish: "إلغاء النشر",
+  trustChangelogCreateTitle: "إدخال جديد",
+  trustChangelogVersionLabel: "الإصدار (مثل 1.2.3)",
+  trustChangelogTitleAr: "العنوان (عربي)",
+  trustChangelogTitleEn: "العنوان (إنجليزي)",
+  trustChangelogBodyAr: "المتن (عربي)",
+  trustChangelogBodyEn: "المتن (إنجليزي)",
+  trustChangelogNoteLabel: "ملاحظة (اختياري)",
+  trustChangelogCreate: "إنشاء المسودة",
+  trustChangelogActDone: "تم الإجراء.",
+  trustChangelogActFailed: "فشل الإجراء — أعد المحاولة.",
+  trustChangelogFormNote: "الإدخال يُنشأ مسودة — انشره ليظهر في التغذية العامة.",
+  legalLibraryTitle: "المكتبة القانونية",
+  legalLibraryIntro:
+    "قراءات ثنائية اللغة لالتزاماتنا القانونية — كل صفحة موجز صادق لما تفعله المنصة، بانتظار المراجعة القانونية النهائية.",
+  legalDocTitlePrivacy: "إشعار الخصوصية",
+  legalDocTitleTerms: "شروط الخدمة",
+  legalDocTitleDpa: "اتفاقية معالجة البيانات (DPA)",
+  legalDocTitleSla: "اتفاقية مستوى الخدمة (SLA)",
+  legalDocTitleAup: "سياسة الاستخدام المقبول (AUP)",
+  legalDocSummaryPrivacy: "ما نجمعه من بيانات، ومدة الاحتفاظ، وحقوقك — الأرقام مواضع مؤقتة موثقة بانتظار الاعتماد.",
+  legalDocSummaryTerms: "الخدمة وحدود الاستخدام والمسؤوليات — مسودة بانتظار المراجعة.",
+  legalDocSummaryDpa: "أدوار المتحكم والمعالج والمعالجات الفرعية والتدابير الأمنية.",
+  legalDocSummarySla: "أهداف التوفر المقاسة وحدود الدعم — من سجل الحالة المنشور.",
+  legalDocSummaryAup: "الاستخدامات الممنوعة والاستخدام العادل ودرجات الإنفاذ.",
+  legalBackToLibrary: "العودة إلى المكتبة",
+  legalPrivacyDataHeading: "البيانات التي نعالجها",
+  legalPrivacyDataBody:
+    "نعالج أربع فئات: بيانات أعمال المستأجر (الدفاتر والمستندات التي يديرها بنفسه)، بيانات حسابات المستخدمين (الاسم والبريد وبيانات الدخول المجزأة وإعدادات المصادقة الثنائية)، بيانات الأجهزة المسجلة (معرّف الجهاز وبيانات المزامنة)، وسجل التدقيق (من فعل ماذا ومتى — معرّفات مجزأة بعد انتهاء العلاقة). لا نبيع بيانات المستأجرين إطلاقًا.",
+  legalPrivacyRetentionHeading: "الاحتفاظ",
+  legalPrivacyRetentionBody:
+    "الافتراض العامل الموثق: الاحتفاظ طوال مدة الاشتراك ثم حذف نهائي خلال 90 يومًا مع نافذة قراءة 14 يومًا — أرقام مؤقتة موثقة بانتظار اعتماد المستشار القانوني (DR-024-02)، لا التزامًا نهائيًا.",
+  legalPrivacyRightsHeading: "حقوقك",
+  legalPrivacyRightsBody:
+    "تصدير بيانات أعمالك في أي وقت من داخل المنصة، وطلب الحذف عبر قناة الدعم — مع إشعار الخصوصية الكامل في المستندات المرجعية بانتظار المراجعة.",
+  legalTermsServiceHeading: "الخدمة",
+  legalTermsServiceBody:
+    "منصة ERP متعددة المستأجرين بالاشتراك — بيانات أعمال المستأجر ملكه، معزولة على مستوى الصفوف، ويصل فريق الدعم إليها فقط عبر وصول محدود زمنيًا ومُدقَّق بالكامل.",
+  legalTermsBoundariesHeading: "الحدود",
+  legalTermsBoundariesBody:
+    "مالك الحساب مسؤول عن مستخدميه وبياناته؛ الاستخدام ضمن حدود الخطة ومخصصاتها؛ يُمنع الاستخدام غير القانوني أو إساءة الاستخدام أو تجاوز حدود الاستخدام الموثقة.",
+  legalTermsChangesHeading: "التغييرات",
+  legalTermsChangesBody:
+    "أي تغيير على الشروط يُعلن عبر سجل التغييرات العام قبل سريانه — هذه القراءة مسودة بانتظار المراجعة القانونية النهائية.",
+  legalDpaRolesHeading: "الأدوار",
+  legalDpaRolesBody:
+    "المنظمة المشتركة هي المتحكم على بياناتها، ومشغّل المنصة معالجٌ يعالجها بتوجيهها ولمدة تقديم الخدمة فقط.",
+  legalDpaSubprocessorsHeading: "المعالجات الفرعية",
+  legalDpaSubprocessorsBody:
+    "فئات المعالجات الفرعية (الاستضافة، تسليم البريد، مراقبة الأخطاء) معلنة في مركز الثقة — كل مورد يُفصح عنه بالإسم عند اعتماده من المالك.",
+  legalDpaSecurityHeading: "التدابير الأمنية",
+  legalDpaSecurityBody:
+    "العزل على مستوى الصفوف، تشفير النقل، المصادقة الثنائية، سجل تدقيق غير قابل للتعديل، ووصول دعم محدود زمنيًا ومُدقَّق — موثقة في مركز الثقة مع التزام بالإبلاغ عن الحوادث عبر قنوات الدعم.",
+  legalSlaTargetsHeading: "أهداف التوفر",
+  legalSlaTargetsBody:
+    "أهداف التوفر المنشورة لكل مكوّن تُعرض في صفحة الحالة العامة — المصدر هو سجل التشغيل نفسه، لا وعود منفصلة.",
+  legalSlaMeasurementHeading: "القياس",
+  legalSlaMeasurementBody:
+    "توفر 90 يومًا لكل مكوّن يقاس من سجل الحوادث المنشور ويُحدَّث في صفحة الحالة — القياس علني وقابل للتحقق.",
+  legalSlaSupportHeading: "الدعم",
+  legalSlaSupportBody:
+    "قنوات الدعم عبر البوابة العامة وساعات الاستجابة أهداف بانتظار اعتماد المالك — المسودة الحالية لا تلتزم بأرقام نهائية.",
+  legalAupProhibitedHeading: "الممنوعات",
+  legalAupProhibitedBody:
+    "لا محتوى غير قانوني، لا حمولة ضارة أو تجريف مسيء، لا تجاوز لحدود الاستخدام أو هندسة عكسية خارج الواجهات الموثقة.",
+  legalAupFairUseHeading: "الاستخدام العادل",
+  legalAupFairUseBody:
+    "حدود المعدل مطبقة على كل الواجهات، ومخصصات الخطة تحدد الاستخدام — الاستخدام ضمنها عادل بالتعريف.",
+  legalAupEnforcementHeading: "الإنفاذ",
+  legalAupEnforcementBody:
+    "الإنفاذ تدريجي: التنبيه ثم التقييد ثم الإيقاف — مع إشعار مالك الحساب عبر قنوات الدعم في كل درجة.",
   kbPublicTitle: "قاعدة المعرفة",
   kbPublicIntro: "مقالات ثنائية اللغة عن تشغيل المنصة — المنشور فقط يظهر هنا.",
   kbPublicEmpty: "لا مقالات منشورة بعد",
@@ -35734,6 +35908,101 @@ const en: Dictionary = {
   trustConsoleStateNote:
     "Current state: every badge Planned, every sub-processor category pending disclosure — no exceptions.",
   trustConsolePublicLink: "Open the public trust center",
+  // PHASE-065 (W-278 — T-11): the public changelog feed + the authoring
+  // board + the public legal library.
+  changelogPublicTitle: "Changelog",
+  changelogPublicIntro:
+    "What's new on the platform — the published entries only, newest first, from the operations register.",
+  changelogPublicEmpty: "No published entries yet.",
+  changelogPublishedOn: "Published on",
+  trustChangelogLink: "What's new — the changelog",
+  trustChangelogNote: "Published entries only; drafts never render.",
+  trustConsoleChangelogLink: "The changelog board",
+  trustChangelogBoardTitle: "Changelog — the authoring register",
+  trustChangelogBoardIntro:
+    "Entries are created as drafts then published — publishing stamps the published date, unpublishing hides the entry from the public feed at once.",
+  trustChangelogBoardError: "Failed to load the entries — try again.",
+  trustChangelogLoading: "Loading...",
+  trustChangelogEmpty: "No entries yet.",
+  trustChangelogColVersion: "Version",
+  trustChangelogColTitle: "Title",
+  trustChangelogColStatus: "Status",
+  trustChangelogColPublishedAt: "Published at",
+  trustChangelogColActs: "Actions",
+  trustChangelogPublished: "Published",
+  trustChangelogDraft: "Draft",
+  trustChangelogPublish: "Publish",
+  trustChangelogUnpublish: "Unpublish",
+  trustChangelogCreateTitle: "New entry",
+  trustChangelogVersionLabel: "Version (e.g. 1.2.3)",
+  trustChangelogTitleAr: "Title (Arabic)",
+  trustChangelogTitleEn: "Title (English)",
+  trustChangelogBodyAr: "Body (Arabic)",
+  trustChangelogBodyEn: "Body (English)",
+  trustChangelogNoteLabel: "Note (optional)",
+  trustChangelogCreate: "Create draft",
+  trustChangelogActDone: "Done.",
+  trustChangelogActFailed: "The action failed — try again.",
+  trustChangelogFormNote: "The entry is created as a draft — publish it to render on the public feed.",
+  legalLibraryTitle: "Legal library",
+  legalLibraryIntro:
+    "Bilingual readings of our legal commitments — every page an honest summary of what the platform does, pending final legal review.",
+  legalDocTitlePrivacy: "Privacy notice",
+  legalDocTitleTerms: "Terms of service",
+  legalDocTitleDpa: "Data processing agreement (DPA)",
+  legalDocTitleSla: "Service level agreement (SLA)",
+  legalDocTitleAup: "Acceptable use policy (AUP)",
+  legalDocSummaryPrivacy: "What data we process, how long we keep it, and your rights — placeholder numbers documented pending adoption.",
+  legalDocSummaryTerms: "The service, the boundaries of use, and responsibilities — a draft pending review.",
+  legalDocSummaryDpa: "The controller/processor roles, sub-processors, and the security measures.",
+  legalDocSummarySla: "The measured availability targets and support boundaries — from the published status register.",
+  legalDocSummaryAup: "Prohibited uses, fair use, and the enforcement ladder.",
+  legalBackToLibrary: "Back to the library",
+  legalPrivacyDataHeading: "The data we process",
+  legalPrivacyDataBody:
+    "Four classes: tenant business data (the books and records the tenant manages itself), user account data (name, email, hashed credentials, two-factor settings), registered device data (device identifier and sync metadata), and audit events (who did what, when — identifiers hashed after the relationship ends). We never sell tenant data.",
+  legalPrivacyRetentionHeading: "Retention",
+  legalPrivacyRetentionBody:
+    "The documented working assumption: retention through the subscription then hard deletion within 90 days with a 14-day read-only window — placeholder numbers documented pending counsel adoption (DR-024-02), not a final commitment.",
+  legalPrivacyRightsHeading: "Your rights",
+  legalPrivacyRightsBody:
+    "Export your business data at any time from inside the platform, and request deletion through the support channel — the full privacy notice lives in the reference documents pending review.",
+  legalTermsServiceHeading: "The service",
+  legalTermsServiceBody:
+    "A multi-tenant subscription ERP — the tenant's business data is its own, row-level isolated, and reachable by the support team only through time-boxed, fully audited access.",
+  legalTermsBoundariesHeading: "Boundaries",
+  legalTermsBoundariesBody:
+    "The account owner is responsible for their users and data; use stays within the plan's entitlements and quotas; unlawful use, abuse, or circumventing the documented usage limits are prohibited.",
+  legalTermsChangesHeading: "Changes",
+  legalTermsChangesBody:
+    "Any change to the terms is announced on the public changelog before it takes effect — this reading is a draft pending final legal review.",
+  legalDpaRolesHeading: "Roles",
+  legalDpaRolesBody:
+    "The subscribing organization is the controller of its data; the platform operator is a processor acting on its instructions, for the duration of the service only.",
+  legalDpaSubprocessorsHeading: "Sub-processors",
+  legalDpaSubprocessorsBody:
+    "The sub-processor categories (hosting, email delivery, error monitoring) are declared on the trust center — each vendor is disclosed by name upon the owner's adoption.",
+  legalDpaSecurityHeading: "Security measures",
+  legalDpaSecurityBody:
+    "Row-level isolation, transport encryption, multi-factor authentication, an immutable audit trail, and time-boxed audited support access — documented on the trust center, with an incident-notification commitment through the support channels.",
+  legalSlaTargetsHeading: "Availability targets",
+  legalSlaTargetsBody:
+    "The published per-component availability targets render on the public status page — the source is the operations register itself, never separate promises.",
+  legalSlaMeasurementHeading: "Measurement",
+  legalSlaMeasurementBody:
+    "The 90-day per-component uptime is measured from the published incident register and updated on the status page — public, verifiable measurement.",
+  legalSlaSupportHeading: "Support",
+  legalSlaSupportBody:
+    "Support channels ride the public portal; response-time targets await the owner's adoption — this draft commits to no final numbers.",
+  legalAupProhibitedHeading: "Prohibited use",
+  legalAupProhibitedBody:
+    "No unlawful content, no abusive scraping or hostile payloads, no exceeding the usage limits or reverse engineering beyond the documented interfaces.",
+  legalAupFairUseHeading: "Fair use",
+  legalAupFairUseBody:
+    "Rate limits apply on every interface and the plan's quotas bound usage — use within them is fair by definition.",
+  legalAupEnforcementHeading: "Enforcement",
+  legalAupEnforcementBody:
+    "Enforcement is gradual: notice, then restriction, then suspension — with the account owner notified through the support channels at every step.",
   kbPublicTitle: "Knowledge base",
   kbPublicIntro: "Bilingual articles on operating the platform — only published articles appear here.",
   kbPublicEmpty: "No published articles yet",

@@ -26,6 +26,12 @@ import { RealtimeController } from "./presentation/realtime.controller";
 import { RealtimeGateway } from "./presentation/realtime.gateway";
 import { GuidanceController } from "./presentation/guidance.controller";
 import { GuidanceService } from "./application/guidance-service";
+// PHASE-065 (W-278 — T-11, D-18): the public changelog feed + the trust
+// authoring console over the 062 changelog_entries register (the 0246
+// definer projection + the withTenant(PLATFORM_TENANT_ID) authoring lane).
+import { PublicChangelogController } from "./presentation/public-changelog.controller";
+import { TrustChangelogConsoleController } from "./presentation/trust-changelog-console.controller";
+import { TrustChangelogService } from "./application/trust-changelog-service";
 import { LocalePacksController } from "./presentation/locale-packs.controller";
 import { LocalePacksService } from "./application/locale-packs-service";
 import { SyncConflictsController } from "./presentation/sync-conflicts.controller";
@@ -107,6 +113,8 @@ import { FilesModule } from "../files/files.module";
     PrintStudioController,
     RealtimeController,
     GuidanceController,
+    PublicChangelogController,
+    TrustChangelogConsoleController,
     LocalePacksController,
     SyncConflictsController,
     MapsController,
@@ -120,6 +128,7 @@ import { FilesModule } from "../files/files.module";
     PrintStudioService,
     RealtimeGateway,
     GuidanceService,
+    TrustChangelogService,
     LocalePacksService,
     SyncConflictsService,
     MapsService,

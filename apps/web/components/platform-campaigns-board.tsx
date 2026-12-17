@@ -81,9 +81,13 @@ export function PlatformCampaignsBoard({ locale }: { locale: Locale }): JSX.Elem
 
   async function act(path: string, body?: unknown): Promise<void> {
     setBusy(true);
+    // PHASE-065 (W-278 — the W-226 catch repair): the body passes as the
+    // OBJECT — bffFetch owns the JSON encoding (the house law; this line
+    // pre-stringified at W-276, which double-encoded the create act's
+    // payload into a JSON string the zod seam rightly refused).
     const result = await bffFetch<unknown>(path, {
-      method: body === undefined ? "POST" : "POST",
-      body: body === undefined ? undefined : JSON.stringify(body),
+      method: "POST",
+      body,
     });
     setBusy(false);
     if (result.ok) {

@@ -1715,6 +1715,13 @@
       "when": 1797507600000,
       "tag": "0245_growth_campaign_delivery",
       "breakpoints": true
+    },
+    {
+      "idx": 246,
+      "version": "7",
+      "when": 1797511200000,
+      "tag": "0246_trust_public_changelog",
+      "breakpoints": true
     }
   ],
   "version": "7"

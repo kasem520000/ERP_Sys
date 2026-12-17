@@ -10535,6 +10535,44 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/platform/growth/campaigns/:id/deliver",
     permission: "growth.campaigns.manage",
   },
+  // PHASE-065 (W-278 — T-11, D-18 THE CHANGELOG BIND, dated 2026-12-18):
+  // THE TRUST CHANGELOG AUTHORING CONSOLE — the platform-OPERATOR plane
+  // over the 062 changelog_entries register (the kb authoring console
+  // pattern verbatim): GET /api/v1/platform/trust/changelog — the board
+  // (the platform tenant's own entries, every state, newest created-first)
+  // · POST /api/v1/platform/trust/changelog — THE CREATE ACT (one DRAFT:
+  // the TRIM-AWARE bilingual {ar,en} title/body pair, BOTH locales
+  // required — a blank is not a body, the W-276 floor as a standing law;
+  // the entry_version the 0224 shape; the unique-per-tenant law's typed
+  // refusal) · PATCH /api/v1/platform/trust/changelog/:id — THE TRANSITION
+  // ACT (PUBLISH stamps published_at; UNPUBLISH NULLs it — the 0224
+  // published-shape CHECK's own law). All three on the 0239-seeded
+  // platform.trust.manage key (matrix §3.41: platform_admin template
+  // ONLY, never tenant-assignable) + @PlatformScope + ZERO new permission
+  // keys (the drift 483 unchanged — the key was seeded at W-268) + NO
+  // feature flag (the console plane is never feature-gated — the 059
+  // law). The writes ride the register's OWN tenant lane
+  // (withTenant(PLATFORM_TENANT_ID) — never a policy widening, never a
+  // second register); the PUBLIC feed (GET /api/v1/public/changelog —
+  // the 0246 definer projection, published rows only) joins PUBLIC_ROUTES
+  // below (35 → 36, the D-17 five's first landing).
+  // ROUTE_PERMISSIONS 1,812 → 1,815 (+3 — the trust changelog console
+  // family).
+  {
+    method: "GET",
+    path: "/api/v1/platform/trust/changelog",
+    permission: "platform.trust.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/platform/trust/changelog",
+    permission: "platform.trust.manage",
+  },
+  {
+    method: "PATCH",
+    path: "/api/v1/platform/trust/changelog/:id",
+    permission: "platform.trust.manage",
+  },
 ];
 
 /**
@@ -11015,6 +11053,17 @@ export const PUBLIC_ROUTES: readonly { method: string; path: string }[] = [
   // PUBLIC_ROUTES 34 → 35; ROUTE_PERMISSIONS UNCHANGED (1,800 — the
   // partner plane carries no permission key, the master plan's D-09).
   { method: "POST", path: "/api/v1/partner/login" },
+  // PHASE-065 (W-278 — T-11, D-17/D-18, dated 2026-12-18): THE PUBLIC
+  // CHANGELOG FEED — GET /api/v1/public/changelog (the published-only
+  // anonymous read over the platform tenant's own 062 changelog_entries
+  // rows — the 0246 SECURITY DEFINER projection, the 0198/0199
+  // public-lane precedent class verbatim: a DRAFT or UNPUBLISHED entry
+  // NEVER renders; another tenant's rows are structurally invisible; the
+  // limit clamped 1–100 at the seam and re-clamped IN-FUNCTION; the read
+  // rate-limited per-IP at the controller). The D-17 five's FIRST
+  // landing, disclosed here per row (the trust center + the legal
+  // library ride STATIC web pages — no API rows). PUBLIC_ROUTES 35 → 36.
+  { method: "GET", path: "/api/v1/public/changelog" },
 ];
 
 /** Routes whose POSTs require an Idempotency-Key header (IDEMPOTENCY §1). */

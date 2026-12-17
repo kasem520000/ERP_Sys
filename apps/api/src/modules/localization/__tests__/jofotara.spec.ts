@@ -492,6 +492,12 @@ describe("PHASE-063 W-240 — (7) the registry rows", () => {
     // growth.campaigns.manage key under @PlatformScope) — re-anchored
     // in the SAME increment that adds the rows (the standing
     // discipline).
-    expect(ROUTE_PERMISSIONS).toHaveLength(1_812);
+    // PHASE-065 (W-278, dated 2026-12-18): the pin re-anchored 1,812 →
+    // 1,815 — the trust changelog authoring console's family (the board
+    // + the create act + the publish/unpublish transition act, all
+    // three on the 0239-seeded platform.trust.manage key under
+    // @PlatformScope — D-18's bind) — re-anchored in the SAME increment
+    // that adds the rows (the standing discipline).
+    expect(ROUTE_PERMISSIONS).toHaveLength(1_815);
   });
 });

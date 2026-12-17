@@ -49,6 +49,17 @@ export default async function TrustCenterPage({
         </a>
         <span className="ms-2 text-xs text-gray-600">{d.trustStatusNote}</span>
       </p>
+      {/* PHASE-065 (W-278 — T-11; D-18): the door to the public changelog
+          feed — the platform's published "what's new" reading. */}
+      <p className="text-sm text-gray-700">
+        <a
+          href={`/${localeValue}/changelog`}
+          className="font-medium underline-offset-2 hover:underline"
+        >
+          {d.trustChangelogLink}
+        </a>
+        <span className="ms-2 text-xs text-gray-600">{d.trustChangelogNote}</span>
+      </p>
     </PublicShell>
   );
 }

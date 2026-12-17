@@ -16,9 +16,11 @@
  *   content source, the D-17 content-as-code law; the console never
  *   shows a different truth than the street page) — every badge
  *   honestly "Planned" today.
- * - THE W-278 EXTENSION SEAT — the public changelog authoring act
- *   (POST/PATCH platform changelog entries under this same key) joins
- *   this console at the next wave per the master plan's ledger.
+ * - THE W-278 EXTENSION — THE CHANGELOG AUTHORING BOARD: the public
+ *   changelog feed's authoring plane (the 062 register's deferred
+ *   binding — D-18): the entry list + the create form + the
+ *   publish/unpublish ladder, riding the platform.trust.manage family
+ *   at /api/v1/platform/trust/changelog.
  *
  * The gate: the session's own permission set (GET
  * /identity/sessions/current) — an honest 403 notice for anyone without
@@ -31,6 +33,7 @@ import type { JSX } from "react";
 import { AppShell } from "../../../../components/app-shell";
 import { InfoNotice } from "../../../../components/notices";
 import { TrustCenterBoard } from "../../../../components/trust-center-board";
+import { PlatformTrustChangelogBoard } from "../../../../components/platform-trust-changelog-board";
 import { getDictionary, isLocale, type Locale } from "../../../../i18n/dictionaries";
 import type { CurrentSession } from "../../../../lib/api-types";
 import { fetchApi, requireSessionToken } from "../../../../lib/server-api";
@@ -78,6 +81,7 @@ export default async function PlatformTrustPage({
         <p className="mt-3 text-xs text-gray-600">{d.trustConsoleStateNote}</p>
       </section>
       <TrustCenterBoard locale={localeValue} />
+      <PlatformTrustChangelogBoard locale={localeValue} />
       <p className="text-sm text-gray-700">
         <a
           href={`/${localeValue}/trust`}
@@ -85,6 +89,14 @@ export default async function PlatformTrustPage({
         >
           {d.trustConsolePublicLink}
         </a>
+        <span className="ms-3">
+          <a
+            href={`/${localeValue}/changelog`}
+            className="font-medium underline-offset-2 hover:underline"
+          >
+            {d.trustConsoleChangelogLink}
+          </a>
+        </span>
       </p>
     </div>
   ) : (

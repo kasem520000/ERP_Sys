@@ -900,7 +900,20 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // in-flight addition slot the referral engine itself needs (the
     // 0170 precedent: the anonymous register DTO's code resolution +
     // D-07's paidVia member; ZERO table delta, the chain 239 → 240).
-    expect(files.at(-1)?.tag).toBe("0240_referral_signup_resolution");
+    // PHASE-065 (W-278 — T-11, dated 2026-12-18): THE TAIL-PIN RE-ANCHOR
+    // (the W-189 pin-site lag class, caught at this wave's first unit
+    // run): the tail pin was last re-anchored at W-269 (0240) while the
+    // four in-flight slots landed without it — W-271's 0242_partner_
+    // branding · W-274's 0243_growth_revenue_folds · W-275's
+    // 0244_growth_adoption_folds · W-276's 0245_growth_campaign_delivery
+    // — leaving this assertion stale-RED at every one of those heads.
+    // Re-anchored here to THIS wave's own slot (the chain 245 → 246):
+    // 0246 the public changelog feed's published-only SECURITY DEFINER
+    // projection (D-18 — ZERO tables, functions only, the 0198/0199
+    // public-lane precedent class). The pin-site law honored in THIS
+    // increment; the full DB-side chain pins live in the
+    // growth-foundation spec (the W-278 re-anchor, schema_version 246).
+    expect(files.at(-1)?.tag).toBe("0246_trust_public_changelog");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {

@@ -19,11 +19,12 @@ import {
  * FOUNDATION's structural + isolation + seeds + budgets spec (the
  * W-248 ai-foundation precedent's shape; the master plan's §0b honest
  * inventory): the ELEVEN registers + the 0239 data-only grants block,
- * proven at the migrated head (schema_version 245 — the W-276 pin).
+ * proven at the migrated head (schema_version 246 — the W-278 pin).
  *
- * - L0 the chain: schema_version 245 (the W-269/W-270/W-271/W-274/
- *   W-275/W-276 pins) · the journal's TEN growth entries (236…245) ·
- *   the manifest tail parity (the manifest↔journal↔files law);
+ * - L0 the chain: schema_version 246 (the W-269/W-270/W-271/W-274/
+ *   W-275/W-276/W-278 pins) · the journal's ELEVEN growth entries
+ *   (236…246) · the manifest tail parity (the manifest↔journal↔files
+ *   law);
  * - L1 the structural floor: the FOUR tenant-scoped registers carry
  *   tenant_id + RLS ENABLED + FORCE + the tenant_isolation policy + the
  *   purge_path pair; the SEVEN platform-scoped registers carry the
@@ -229,35 +230,44 @@ describe("PHASE-065 W-268 L0 — the chain + the manifest parity", () => {
   // outbox source-type member 'GROWTH_CAMPAIGN' — D-16's substrate
   // widenings, ordered WITH the writer). The growth block is now TEN
   // slots (236…245); the tail-1 is the W-276 slot.
-  it("schema_version 245; erp.schema_version() equals the manifest length; the manifest tail is the growth slots", async () => {
+  //
+  // PHASE-065 (W-278 — T-11, dated 2026-12-18): the chain pins moved
+  // 245 → 246 — the public changelog feed's own in-flight slot
+  // (0246_trust_public_changelog: the published-only SECURITY DEFINER
+  // projection over the platform tenant's own 062 changelog_entries
+  // rows — D-18's bind; ZERO TABLE DELTA — functions only, the
+  // 0198/0199/0240/0241/0242/0243/0244 precedent class). The growth
+  // block is now ELEVEN slots (236…246); the tail-1 is the W-278 slot.
+  it("schema_version 246; erp.schema_version() equals the manifest length; the manifest tail is the growth slots", async () => {
     const su = await superuserClient();
     const state = await su.query<{ v: string }>(
       "SELECT erp.schema_version()::text AS v",
     );
-    expect(Number(state.rows[0]?.v)).toBe(245);
-    // The manifest carries exactly 245 tags — the applied chain is the
+    expect(Number(state.rows[0]?.v)).toBe(246);
+    // The manifest carries exactly 246 tags — the applied chain is the
     // manifest, byte for byte (the manifest↔files parity the migrations
     // spec proves exhaustively; the tail pin here is the growth bind).
-    expect(MIGRATIONS.length).toBe(245);
-    expect(MIGRATIONS[MIGRATIONS.length - 10]).toBe("0236_growth_channel");
-    expect(MIGRATIONS[MIGRATIONS.length - 9]).toBe("0237_growth_telemetry");
-    expect(MIGRATIONS[MIGRATIONS.length - 8]).toBe("0238_growth_feedback");
-    expect(MIGRATIONS[MIGRATIONS.length - 7]).toBe("0239_growth_grants");
-    expect(MIGRATIONS[MIGRATIONS.length - 6]).toBe("0240_referral_signup_resolution");
-    expect(MIGRATIONS[MIGRATIONS.length - 5]).toBe("0241_partner_aggregate_resolution");
-    expect(MIGRATIONS[MIGRATIONS.length - 4]).toBe("0242_partner_branding");
-    expect(MIGRATIONS[MIGRATIONS.length - 3]).toBe("0243_growth_revenue_folds");
-    expect(MIGRATIONS[MIGRATIONS.length - 2]).toBe("0244_growth_adoption_folds");
-    expect(MIGRATIONS[MIGRATIONS.length - 1]).toBe("0245_growth_campaign_delivery");
+    expect(MIGRATIONS.length).toBe(246);
+    expect(MIGRATIONS[MIGRATIONS.length - 11]).toBe("0236_growth_channel");
+    expect(MIGRATIONS[MIGRATIONS.length - 10]).toBe("0237_growth_telemetry");
+    expect(MIGRATIONS[MIGRATIONS.length - 9]).toBe("0238_growth_feedback");
+    expect(MIGRATIONS[MIGRATIONS.length - 8]).toBe("0239_growth_grants");
+    expect(MIGRATIONS[MIGRATIONS.length - 7]).toBe("0240_referral_signup_resolution");
+    expect(MIGRATIONS[MIGRATIONS.length - 6]).toBe("0241_partner_aggregate_resolution");
+    expect(MIGRATIONS[MIGRATIONS.length - 5]).toBe("0242_partner_branding");
+    expect(MIGRATIONS[MIGRATIONS.length - 4]).toBe("0243_growth_revenue_folds");
+    expect(MIGRATIONS[MIGRATIONS.length - 3]).toBe("0244_growth_adoption_folds");
+    expect(MIGRATIONS[MIGRATIONS.length - 2]).toBe("0245_growth_campaign_delivery");
+    expect(MIGRATIONS[MIGRATIONS.length - 1]).toBe("0246_trust_public_changelog");
     await su.end();
   });
 
-  it("the journal carries the TEN growth entries (idx 236…245, breakpoints true, version 7)", () => {
+  it("the journal carries the ELEVEN growth entries (idx 236…246, breakpoints true, version 7)", () => {
     const journal = JSON.parse(
       readFileSync(join(process.cwd(), "migrations", "meta", "_journal.json"), "utf8"),
     ) as { entries: { idx: number; tag: string; breakpoints: boolean; version: string }[] };
     const byIdx = new Map(journal.entries.map((entry) => [entry.idx, entry]));
-    expect(journal.entries).toHaveLength(245);
+    expect(journal.entries).toHaveLength(246);
     expect(byIdx.get(236)?.tag).toBe("0236_growth_channel");
     expect(byIdx.get(237)?.tag).toBe("0237_growth_telemetry");
     expect(byIdx.get(238)?.tag).toBe("0238_growth_feedback");
@@ -268,7 +278,8 @@ describe("PHASE-065 W-268 L0 — the chain + the manifest parity", () => {
     expect(byIdx.get(243)?.tag).toBe("0243_growth_revenue_folds");
     expect(byIdx.get(244)?.tag).toBe("0244_growth_adoption_folds");
     expect(byIdx.get(245)?.tag).toBe("0245_growth_campaign_delivery");
-    for (const idx of [236, 237, 238, 239, 240, 241, 242, 243, 244, 245]) {
+    expect(byIdx.get(246)?.tag).toBe("0246_trust_public_changelog");
+    for (const idx of [236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246]) {
       expect(byIdx.get(idx)?.breakpoints).toBe(true);
       expect(byIdx.get(idx)?.version).toBe("7");
     }
