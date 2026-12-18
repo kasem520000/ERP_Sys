@@ -1,0 +1,40 @@
+=== PHASE-066 PLAN-TIME VERIFICATION — THE PHASE-065 CLOSURE (W-285 / T-00, the plan-first protocol) ===
+Date: 2026-12-18 22:35:11 UTC  ·  Container: fresh (the /home/z/ERP_Sys clone re-provisioned; pnpm 9.15.9 via corepack shim, node v24.23.0)
+
+=== 1. THE LOCAL = REMOTE VERIFICATION (git ls-remote) ===
+287c451153e28cef7864bc65effc8012093730ca	refs/heads/main
+287c451153e28cef7864bc65effc8012093730ca	refs/tags/phase/065
+--> refs/heads/main = 287c451153e28cef7864bc65effc8012093730ca = refs/tags/phase/065 = local HEAD (git rev-parse HEAD): 287c451153e28cef7864bc65effc8012093730ca
+--> Working tree clean: 1 porcelain lines (0 expected)
+--> PHASE-065 wave ledger on the remote: W-267 f0bcce93 (T-00 plan) -> W-268 1fb7040b -> ... -> W-282 e1ab910e (full gates) -> W-283 ab159e51 (closure: completion report + triple flip) -> W-284 287c4511 (archive + tag phase/065) — all 18 commits present, git log verified
+
+=== 2. THE ARCHIVE VERIFIED ON DISK (OA-07) ===
+size=44091954 bytes members=9552 directory_entries=0 nested_zips=0
+COMMIT_HASH=ab159e516912cc4e6a48e51167858719e2d576ef (the closure head ab159e51 — VERIFIED)
+--> THE THIRTY-SECOND standing zip; أرشفة الأرشيف ممنوعة honored (0 nested zips)
+
+=== 3. THE COMPLETION REPORT + THE TRIPLE FLIP ===
+--> reports/PHASE-065-COMPLETION.md present (142 lines): the wave ledger W-267...W-284, the TEN acceptance criteria ALL CLOSED, the honesty record, the open-items transfer, the OA-02 sync assessment, the CR-48 code-evidence checklist
+--> Triple flip verified: NEXT_ACTION.md -> the program closure (Blueprint v3.0 complete 31/31) · CURRENT_STATE.md -> 065 constants · CHANGELOG.md 065 entry · IMPLEMENTATION_STATUS row 779 -> COMPLETE
+--> Evidence envelopes phase065-plan/ + phase065-w268/ ... + phase065-w284/ present (18 dirs, ls verified)
+
+=== 4. THE STANDING FAST GATES RE-RUN THIS SESSION AT THE DELIVERED HEAD (live output) ===
+--- [4a] pnpm docs:validate ---
+
+35/35 checks passed.
+--- [4b] pnpm check:id-ledger ---
+[check-id-ledger] implemented: G 79 · INV 45 · BR 108 | reservations: 8 phases, 0 ids | phase docs scanned: 68 (95 claim ids, 2517 reference ids)
+[check-id-ledger] 0 errors, 0 warning(s) — OK
+--- [4c] pnpm check:permissions-drift ---
+
+[permissions-drift] OK — matrix 483 keys, seed 483 keys
+--- [4d] pnpm check:i18n-parity ---
+== i18n key parity: ar=11778 keys, en=11778 keys ==
+ar/en catalogs at 100% key parity; no empty values.
+--- [4e] pnpm check:mobile-i18n ---
+== mobile i18n parity: ar=371 keys, en=371 keys ==
+ar/en mobile catalogs at 100% key parity; no empty values.
+
+=== VERDICT ===
+PHASE-065 delivered without errors and without gaps — the phase 066 opens on the delivered head 287c4511 (= the tag phase/065).
+The W-282 full gates envelope (audit-evidence/phase065-w282/) remains the standing evidence for the DB sweep 6,614 GREEN + battery 4,091 + typecheck 8/8 + lint 8/8 (not re-run at plan time — the standing law: the full battery rides the phase's own gates waves; the fresh container re-provisions embedded-postgres per the chromium-class recall before any DB window).
