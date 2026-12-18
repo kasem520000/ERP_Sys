@@ -1,6 +1,50 @@
 # Current State
 
-> **Status:** LIVING DOCUMENT — updated at every phase completion · **Updated:** 2026-12-18 (**PHASE-064 — AI Copilot & Intelligent Automation delivered; the fifth Wave-4 pillar closed (CR-34 — the formal non-goal-#9 reversal)** — the 064 section below; the ID_LEDGER verified: implemented **G 79 · INV 45 · BR 108** — INV-045 (the AI guardrail invariants) landed ATOMIC with its W-250 writer; earlier: PHASE-063 delivered 2026-12-15 (the fourth Wave-4 pillar — CR-33) — the 063 section below; the ID_LEDGER verified: implemented **G 79 · INV 44 · BR 108** — G-79 (the murabaha non-interest consistency) landed ATOMIC with its W-238 writer, INV-045 stays 064's; earlier: PHASE-062 delivered 2026-12-13…15 (the third Wave-4 pillar — CR-32) · PHASE-061 delivered 2026-12-13 (the second Wave-4 pillar — CR-31) · PHASE-060 delivered 2026-12-12 (the Wave-4 opener — CR-30) · PHASE-059 delivered 2026-12-11 (the Stage-14 gate closed — CR-38's four pillars); the honest gap note carried: the 039…058 sections were never recorded here (the doc-drift the 059 master plan §0b named) — each phase's canonical record is its completion report under docs/implementation/phases/reports/; the section backfill rides the owner's dispatch; earliest recorded: PHASE-038 delivered 2026-11-10)
+> **Status:** LIVING DOCUMENT — updated at every phase completion · **Updated:** 2026-12-18 (**PHASE-065 — Growth Platform & Customer Success delivered; the sixth and final Wave-4 pillar closed (CR-35) — BLUEPRINT v3.0 COMPLETE 31/31: every phase 035…065 delivered, the stages 12–15 closed** — the 065 section below; the ID_LEDGER verified: implemented **G 79 · INV 45 · BR 108** — 065 claimed nothing, no new ids; earlier: PHASE-064 delivered 2026-12-18 (the fifth Wave-4 pillar — CR-34) — the 064 section below; the ID_LEDGER verified: implemented **G 79 · INV 45 · BR 108** — INV-045 (the AI guardrail invariants) landed ATOMIC with its W-250 writer; earlier: PHASE-063 delivered 2026-12-15 (the fourth Wave-4 pillar — CR-33) — the 063 section below; the ID_LEDGER verified: implemented **G 79 · INV 44 · BR 108** — G-79 (the murabaha non-interest consistency) landed ATOMIC with its W-238 writer, INV-045 stays 064's; earlier: PHASE-062 delivered 2026-12-13…15 (the third Wave-4 pillar — CR-32) · PHASE-061 delivered 2026-12-13 (the second Wave-4 pillar — CR-31) · PHASE-060 delivered 2026-12-12 (the Wave-4 opener — CR-30) · PHASE-059 delivered 2026-12-11 (the Stage-14 gate closed — CR-38's four pillars); the honest gap note carried: the 039…058 sections were never recorded here (the doc-drift the 059 master plan §0b named) — each phase's canonical record is its completion report under docs/implementation/phases/reports/; the section backfill rides the owner's dispatch; earliest recorded: PHASE-038 delivered 2026-11-10)
+
+> **PHASE-065 (2026-12-18) — Growth Platform & Customer Success — COMPLETE**
+> (Blueprint v3.0 wave 4 / CR-35 — the sixth and final Wave-4 pillar, the
+> program's final gap family): migrations **0236–0248** (schema_version
+> **248** — the thirteen-slot growth tail: the FOUR foundation slots
+> 0236–0239 [the ELEVEN RLS-monopolized growth tables + the data-only
+> grants block — the SIX platform keys + the TWO all-plans flags,
+> zero-drift from the first increment] + the referral 0240 + the partner
+> 0241 + the brand 0242 + the revenue/adoption folds 0243/0244 + the
+> campaigns 0245 + the public surfaces 0246/0247 + the referral-console
+> register 0248 — the catalog 493 → **504**). **The growth loop
+> end-to-end**: the **referral engine** (the code → signup → credit →
+> invoice loop through the EXISTING billing settle seam — `paidVia
+> 'reward_credit'`, the price tables untouched) · the **partner program
+> + the reseller portal** (margins + attributed tenants + commission
+> STATEMENTS never payouts — the consent teeth: no tenant business data
+> without recorded consent; the token-login portal over the 060
+> precedent — PUBLIC_ROUTES 34 → 39, the D-17 FIVE complete) · the
+> **privacy-scrubbed telemetry + the health scoring** (the
+> closed-vocabulary usage_events with NO payload column + the opt-out
+> floor + the throttle; the three-axis health register — advisory
+> only, never a subscription mutation) · the **revenue + adoption
+> dashboards** (the FOUR platform-plane contracts — the registry 160 →
+> **164**, the window 63 → **65**) · the **in-app campaigns + tips**
+> (the 062 substrate + the 041 outbox only; SESSION_ROUTES 73 → 74) ·
+> the **trust center + the legal library + the public changelog + the
+> voting board** (the public commitment planes — placeholder-honest
+> badges, no unevidenced claim) · the **self-serve conversion** (the
+> trial T-7/T-3/T-1/T+0 nudges + the /checkout extension + the
+> sandbox→paid wizard over the EXISTING provisioning seam) + the
+> **referrals console** — the **D-12 nav closure** (NAV_ITEMS 203 →
+> **209**, the groups 18, NAVIGATION_MODEL §1.23). The W-282 full gates
+> at the 504 head: the chain 248 from zero ×2 + typecheck/lint 8/8 +
+> every CLI incl. depcruise 0/3,554 + the three boundary negatives —
+> the W-282 five catches each repaired + re-proven in the same
+> increment. The final constants: the drift **483 = 483** ·
+> ROUTE_PERMISSIONS **1,822** + SESSION_ROUTES 74 + PUBLIC_ROUTES 39 ·
+> i18n **11,778 = 11,778** + mobile **371** (the growth family
+> platform-plane/online — CR-36 g N/A-recorded, row #46) · the report
+> registry **164** (the window 65) · the battery **4,091** · the DB
+> sweep **6,614/6,614** GREEN at the final head. **THE PROGRAM LINE:
+> Blueprint v3.0 complete 31/31 — every phase 035…065 delivered, the
+> stages 12–15 closed** — the canonical record:
+> [../implementation/phases/reports/PHASE-065-COMPLETION.md](../implementation/phases/reports/PHASE-065-COMPLETION.md).
 
 > **PHASE-064 (2026-12-18) — AI Copilot & Intelligent Automation — COMPLETE**
 > (Blueprint v3.0 wave 4 / CR-34 — the fifth Wave-4 pillar, the formal

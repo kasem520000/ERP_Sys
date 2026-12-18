@@ -60,10 +60,13 @@ own gate defined in [MASTER_ROADMAP.md](MASTER_ROADMAP.md) §Release gates:
 - **Stage 15 — Differentiation & Growth (060–065)**: sales/CRM depth, POS & retail
   depth, UX excellence & document design, Gulf & Arabic differentiators, AI copilot
   (opt-in), growth platform. Gate: differentiated — the Arabic/AI/growth advantages
-  live (CR-38). Delivered state (W-281): PHASE-060…064 COMPLETE + PHASE-065 delivered
-  through its final waves (the D-12 nav + growth closure at W-281); the formal
-  Stage-15 gate review is recorded by the W-283 closure (the completion report +
-  the gate review + the triple flip).
+  live (CR-38). **The Stage-15 gate review (RECORDED at the PHASE-065 closure, W-283,
+  2026-12-18)**: PHASE-060…065 ALL COMPLETE — the three differentiation pillars
+  delivered (the Gulf/Arabic differentiators [063] · the AI copilot family [064] ·
+  the growth platform [065]); the gate verdict "differentiated" is DELIVERED for
+  the owner's release-gate acceptance (the acceptance remains the owner's act —
+  تسليم لا قبول). With this, Blueprint v3.0 is complete: all 31 phases (035…065,
+  stages 12–15) delivered; the v3.1 phases (066–068) await the owner's dispatch.
 
 Every v3.0 phase ships with the CR-36 discipline gates (SQL+Drizzle+catalog parity,
 permission zero-drift, AR/EN parity, docs:validate, RLS attack tests, feature flags,

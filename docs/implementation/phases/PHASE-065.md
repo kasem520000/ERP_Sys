@@ -1,6 +1,6 @@
 # PHASE-065 — Growth Platform & Customer Success
 
-> **Status:** NOT_STARTED — PLANNED (Blueprint v3.0) · **Wave:** 4 / Stage 15 · **Register:** [CR-35](../../planning/COMPLETENESS_REGISTER.md)
+> **Status:** COMPLETE — DELIVERED 2026-12-18 (W-267…W-282, every step pushed at its own commit — the standing order «عند الانتهاء من أي خطوة ادفعها إلى المستودع» honored; the gates at W-282's head `e1ab910e`; the closure W-283; the archive + the tag `phase/065` the W-284 last step — OA-07; the completion report [PHASE-065-COMPLETION](reports/PHASE-065-COMPLETION.md): #1…#10 ALL CLOSED, the id-ledger verified **implemented G 79 · INV 45 · BR 108** — 065 claimed NOTHING, no new ids — لا كتابة خارجها) · **Wave:** 4 / Stage 15 · **Register:** [CR-35](../../planning/COMPLETENESS_REGISTER.md)
 > **Evidence base:** [gap-analysis/ERP_FULL_GAP_ANALYSIS.md](../../planning/gap-analysis/ERP_FULL_GAP_ANALYSIS.md) DF-36…DF-50 · TB-26…TB-30 · UX-16 · [gap-analysis/PROJECT_EVALUATION_2026-11-10.md](../../planning/gap-analysis/PROJECT_EVALUATION_2026-11-10.md) §5.1 (shipped subscription/billing + checkout stay prerequisites per CR-04) · [COMPLETENESS_ROADMAP.md](../../planning/COMPLETENESS_ROADMAP.md) §6.3
 
 ## 1. Phase Overview

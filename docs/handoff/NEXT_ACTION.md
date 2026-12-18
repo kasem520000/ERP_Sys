@@ -1,8 +1,33 @@
 # Next Action
 
 > **Status:** LIVING DOCUMENT — updated at every phase completion ·
-> **Updated:** 2026-12-18 (**PHASE-064 (AI Copilot & Intelligent Automation) COMPLETE —
-> DELIVERED 2026-12-18** (W-247…W-264, every step pushed at its own commit under
+> **Updated:** 2026-12-18 (**PHASE-065 (Growth Platform & Customer Success) COMPLETE —
+> DELIVERED 2026-12-18 — BLUEPRINT v3.0 COMPLETE 31/31** (W-267…W-282, every step
+> pushed at its own commit under the standing order
+> «عند الانتهاء من أي خطوة ادفعها إلى المستودع»; the W-283 closure + the W-284
+> archive `ERP_PLATFORM_PHASE065.zip` + the tag `phase/065` — the program's final
+> archive; the W-282 full local gates at the **504-catalog head** — the standing
+> isolates standalone-first 20/20 (the NINETEEN standing + isolate-pos-explain) +
+> the **248-chain from zero twice** (both CHAIN_248_APPLIED with the 0239 grants
+> proof at drift 483 — the ELEVEN growth tables verified live) + the 74-part DB
+> sweep **6,614 GREEN**, 0 failed, 0 skipped (the reconciliation exact: the 064
+> close 6,482 + the ELEVEN growth parts e16–e26 +108 + the standing smoke +24) +
+> the battery **4,091** + typecheck 8/8 + lint 8/8 + every CLI incl. depcruise 0
+> violations/3,554 modules clean + history-secrets 0 violations/211 commits + the
+> three boundary negatives' teeth proven + **the W-282 five catches each
+> repaired + re-proven in the same increment** (the chromium-1248 regression
+> re-provisioned pre-sweep · THE PIN-SITE LAG CLASS — 12 parts first-pass RED
+> [REPORT_CONTRACTS 160 → 164 at 18 sites/16 files · the seeded permissions
+> 477 → 483 at 3 sites · the notifications union + growth], repaired mid-sweep,
+> all 12 re-run GREEN · the soak flake — the transient-contention reading, the
+> solo re-run GREEN · the two api battery mirror lags · the depcruise cycle —
+> the W-271 type-only store→service edge moved DOWN into the store); **the
+> ID_LEDGER verified: implemented G 79 · INV 45 · BR 108 — 065 claimed NOTHING,
+> no new ids (لا كتابة خارجها)**; THE PROGRAM LINE: **Blueprint v3.0 complete
+> 31/31** — every phase 035…065 delivered, the stages 12–15 closed, the Stage-15
+> «differentiated» gate review (CR-38) recorded in RELEASE_STRATEGY; earlier: the
+> PHASE-064 closure 2026-12-18 (the archive + the tag `phase/064` at
+> `98e75baf`))** (W-247…W-264, every step pushed at its own commit under
 > the standing order «عند الانتهاء من أي خطوة ادفعها إلى المستودع»; the W-265
 > closure + the W-266 archive `ERP_PLATFORM_PHASE064.zip` + the tag `phase/064`;
 > the W-264 full local gates at the **493-catalog head** — the TWENTY isolates
@@ -41,62 +66,51 @@
 > JoFotara GATE's live path owner-driven; earlier: the PHASE-062 closure
 > 2026-12-13…15 (the archive + the tag `phase/062` at `47f0ef30`))**
 
-## The single next action
+## PHASE-065 (Growth Platform & Customer Success) — COMPLETE — DELIVERED 2026-12-18 (W-267…W-282, every step pushed at its own commit under the standing order «عند الانتهاء من أي خطوة ادفعها إلى المستودع»; the W-283 closure + the W-284 archive `ERP_PLATFORM_PHASE065.zip` + the tag `phase/065`)
 
-**PHASE-065 (Growth Platform & Customer Success) — the owner's dispatch
-awaited**, each step pushed at its own commit under the owner's standing
-orders («عند الانتهاء من أي خطوة ادفعها إلى المستودع» · «تسليم لا قبول»):
+**THE PROGRAM CLOSURE — the owner's dispatch awaited** (Blueprint v3.0
+complete 31/31 — PHASE-035…065 ALL DELIVERED, the stages 12–15 closed),
+each step pushed at its own commit under the owner's standing orders
+(«عند الانتهاء من أي خطوة ادفعها إلى المستودع» · «تسليم لا قبول»):
 
-1. **The master-plan-first protocol** on the PHASE-064 closure head —
-   `agent-ctx/PHASE-065-MASTER-PLAN.md` (the plan-first precedent: the canon
-   task spine + the settled readings + the honest migration inventory + the
-   reservations per the ID_LEDGER §2 — **065 writes only its own allocated
-   ids; the neighbor phases' ids are never written there, لا كتابة
-   خارجها**);
-2. **The register's scope** (COMPLETENESS_ROADMAP §6.3, Wave 4 — CR-35: the
-   program's final gap family, closing Blueprint v3.0 and satisfying the
-   Stage-15 «differentiated» gate — DF-36…DF-50 · TB-26…TB-30 · UX-16):
-   **referrals** (referral_codes + attribution + reward credits applied to
-   subscription invoices) · a **partner/reseller program** (partner_accounts
-   with margin %, attributed sub-tenants, commission statements — leveraging
-   the 062 white-label theming, a partner portal with NO tenant data
-   without consent) · **product analytics** (privacy-scrubbed usage_events
-   + health scores + feature-adoption dashboards — the 064 registers
-   ai_suggestions/ai_interactions are potential telemetry sources,
-   opt-in respected) · **revenue visibility** (MRR/ARR/churn/cohorts on the
-   platform plane from the existing subscription/billing data) ·
-   **in-app messaging** (targeted campaigns segmented by plan/usage/locale
-   — the copilot surface the natural delivery vehicle + a tips engine) ·
-   the **trust & legal layer** (the public trust center with
-   placeholder-honest badges + the legal document library completing
-   UX-02 + the feature-request voting board + the public changelog feed
-   reusing the 062 table) + **self-serve conversion** (trial-expiry
-   nudges + the self-upgrade checkout path extending /checkout + the
-   sandbox-to-paid migration wizard over the 059 sandbox tenants);
-3. **The transferred open items ride their records** (the 064 completion
-   report §5): **the live-provider configuration — the owner's own
-   operational act** (the http-openai adapter is production-shaped; the
-   credentials never in the repo; the scripted provider stays the default)
-   + the carried 063 transfers (the Tafqeet native-Arabic reviewer sign-off
-   · the JoFotara GATE's owner-driven live path · the hardware acks + the
-   TestFlight upload · the hosted-load obligations · the SOC 2/ISO 27001
-   readiness-matrix generator · the hardened runner floor) + **the soak
-   transient-peak margin note** (the W-244 class; the W-264 T-04
-   adjudication joins it — a dated accommodation on the TRANSIENT peak only
-   may be warranted in the next full-sweep window, disclosed, never
-   silently applied).
+1. **The release-gate review** (CR-38 — the Stage-15 «differentiated»
+   gate): the three differentiation pillars delivered (the Gulf/Arabic
+   differentiators [063] · the AI copilot family [064] · the growth
+   platform [065]) — the gate verdict delivered for the owner's
+   release-gate acceptance; RELEASE_STRATEGY records the review (the
+   acceptance remains the owner's own act);
+2. **The post-program backlog** (the master plan §7 transfers, verbatim):
+   the live-provider configuration (the owner's own operational act) +
+   the Tafqeet native-reviewer sign-off + the JoFotara GATE's
+   owner-driven live path + the hardware acks/TestFlight + the
+   hosted-load obligations + the SOC 2/ISO 27001 readiness-matrix
+   generator + the OQ-002 pricing decision (the PLACEHOLDER floors this
+   phase's referral config rides) · the optional DF-40/DF-42
+   marketing-website follow-ups (noted in the post-program backlog,
+   never committed);
+3. **The v3.1 disposition** — the phases 066–068 (IFRS Advanced
+   Compliance I/II + the Accrual Engine, Revenue Recognition & Recurring
+   Commerce) stand NOT_STARTED — awaiting the owner's dispatch, never
+   auto-started;
+4. **The standing recalls**: the pnpm-on-PATH shim · the
+   chromium-headless-shell provisioning · the parsed-summary verdict
+   floor · the `--concurrency=1` + heap-2560 + preview-stopped gates
+   window.
 
-The closed phase's master plan: `agent-ctx/PHASE-064-MASTER-PLAN.md`
-(W-247 — the wave ledger T-00…T-16 + the settled readings D-01…D-20 + the
-honest inventory + the INV-045 reservation law); the completion report:
-`docs/implementation/phases/reports/PHASE-064-COMPLETION.md` (the wave
-ledger W-247…W-266 with every commit, the ten criteria CLOSED, the honesty
-record — the W-264 seven disclosures the phase's own, the open-items
-transfer, the OA-02 sync-surface assessment [the AI family online-only,
-the CR-36 g N/A-recorded], the mandatory code-evidence checklist).
+The closed phase's master plan: `agent-ctx/PHASE-065-MASTER-PLAN.md`
+(W-267 — the wave ledger T-00…T-15 + the settled readings D-00…D-21 +
+the honest inventory + the fences §8 — 065 writes NOTHING to the
+id-ledger); the completion report:
+`docs/implementation/phases/reports/PHASE-065-COMPLETION.md` (the wave
+ledger W-267…W-284 with every commit, the ten criteria ALL CLOSED, the
+honesty record — the W-282 five catches the phase's own, the open-items
+transfer, the OA-02 sync-surface assessment [the growth family
+platform-plane/online by construction — the CR-36 g N/A-recorded, row
+#46], the mandatory code-evidence checklist).
 
-**Then: PHASE-065 is the next eligible phase** — the owner continues
-with «ابدأ تنفيذ المرحلة PHASE-065» — NOT production approval —
+**Then: no phase is next-eligible — Blueprint v3.0 closes with this
+delivery; the v3.1 phases (066–068) stand NOT_STARTED, awaiting the
+owner's dispatch, never auto-started** — NOT production approval —
 تسليم لا قبول.
 
 ## Post-PHASE-063 context for the next author (2026-12-15)
