@@ -297,7 +297,7 @@ describe("PHASE-064 W-263 — the ai activity-report registration + acceptance",
     });
     expect(result.ok).toBe(true);
     expect(result.errors).toEqual([]);
-    expect(result.count).toBe(160); // PHASE-064 (W-263 — T-15, dated 2026-12-18): 159 → 160 (+1 ai: ai.activity-report — the ai data-source module registers; the window 62 → 63) — ALL PIN SITES TOGETHER at the wave, the W-241 law; this reader's copy extended in the SAME increment
+    expect(result.count).toBe(164); // PHASE-065 (W-282, dated 2026-12-18): re-anchored 160 → 164 — the four growth report contracts (W-274/W-275: growth.revenue-overview · growth.churn-cohorts · growth.feature-adoption · growth.customer-health), the W-189 all-pin-sites law honored at the gates wave // PHASE-064 (W-263 — T-15, dated 2026-12-18): 159 → 160 (+1 ai: ai.activity-report — the ai data-source module registers; the window 62 → 63) — ALL PIN SITES TOGETHER at the wave, the W-241 law; this reader's copy extended in the SAME increment
     const contract = REPORT_CONTRACTS.find((row) => row.id === "ai.activity-report");
     expect(contract).toBeDefined();
     expect(contract!.requiredPermission).toBe("ai.audit.view");

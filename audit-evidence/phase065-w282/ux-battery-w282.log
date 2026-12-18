@@ -1,0 +1,124 @@
+
+> @erp/api@0.1.0 test /home/z/ERP_Sys/apps/api
+> vitest run src/modules/ux
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+ ✓ src/modules/ux/__tests__/realtime-service.spec.ts (18 tests) 33ms
+ ✓ src/modules/ux/__tests__/print-studio-service.spec.ts (25 tests) 19ms
+ ✓ src/modules/ux/__tests__/print-studio-render.spec.ts (16 tests) 20ms
+stderr | src/modules/ux/__tests__/ui-preferences-service.spec.ts > PHASE-062 W-210 the ui preferences validation floor > REFUSES an unknown theme member (the 422 floor)
+Promise returned by `expect(actual).rejects.toMatchObject(expected)` was not awaited. Vitest currently auto-awaits hanging assertions at the end of the test, but this will cause the test to fail in Vitest 3. Please remember to await the assertion.
+    at /home/z/ERP_Sys/apps/api/src/modules/ux/__tests__/ui-preferences-service.spec.ts:15:54
+
+stderr | src/modules/ux/__tests__/ui-preferences-service.spec.ts > PHASE-062 W-210 the ui preferences validation floor > REFUSES an unknown numerals member (the OA-01 flag's own floor)
+Promise returned by `expect(actual).rejects.toMatchObject(expected)` was not awaited. Vitest currently auto-awaits hanging assertions at the end of the test, but this will cause the test to fail in Vitest 3. Please remember to await the assertion.
+    at /home/z/ERP_Sys/apps/api/src/modules/ux/__tests__/ui-preferences-service.spec.ts:21:58
+
+stderr | src/modules/ux/__tests__/ui-preferences-service.spec.ts > PHASE-062 W-210 the ui preferences validation floor > REFUSES an unknown density member
+Promise returned by `expect(actual).rejects.toMatchObject(expected)` was not awaited. Vitest currently auto-awaits hanging assertions at the end of the test, but this will cause the test to fail in Vitest 3. Please remember to await the assertion.
+    at /home/z/ERP_Sys/apps/api/src/modules/ux/__tests__/ui-preferences-service.spec.ts:27:56
+
+stderr | src/modules/ux/__tests__/ui-preferences-service.spec.ts > PHASE-062 W-210 the ui preferences validation floor > REFUSES an unknown calendar member (the dual-calendar floor — 'julian' is not a member)
+Promise returned by `expect(actual).rejects.toMatchObject(expected)` was not awaited. Vitest currently auto-awaits hanging assertions at the end of the test, but this will cause the test to fail in Vitest 3. Please remember to await the assertion.
+    at /home/z/ERP_Sys/apps/api/src/modules/ux/__tests__/ui-preferences-service.spec.ts:39:57
+
+stderr | src/modules/ux/__tests__/ui-preferences-service.spec.ts > PHASE-062 W-210 the ui preferences validation floor > REFUSES an unknown calendar member (the dual-calendar floor — 'julian' is not a member)
+Promise returned by `expect(actual).rejects.toMatchObject(expected)` was not awaited. Vitest currently auto-awaits hanging assertions at the end of the test, but this will cause the test to fail in Vitest 3. Please remember to await the assertion.
+    at /home/z/ERP_Sys/apps/api/src/modules/ux/__tests__/ui-preferences-service.spec.ts:36:59
+
+stderr | src/modules/ux/__tests__/ui-preferences-service.spec.ts > PHASE-062 W-210 the ui preferences validation floor > the three legal calendar members PASS validation (the store context error — never the validation error — proves the floor accepted)
+Promise returned by `expect(actual).rejects.not.toMatchObject(expected)` was not awaited. Vitest currently auto-awaits hanging assertions at the end of the test, but this will cause the test to fail in Vitest 3. Please remember to await the assertion.
+    at /home/z/ERP_Sys/apps/api/src/modules/ux/__tests__/ui-preferences-service.spec.ts:46:51
+
+stderr | src/modules/ux/__tests__/ui-preferences-service.spec.ts > PHASE-062 W-210 the ui preferences validation floor > the three legal calendar members PASS validation (the store context error — never the validation error — proves the floor accepted)
+Promise returned by `expect(actual).rejects.not.toMatchObject(expected)` was not awaited. Vitest currently auto-awaits hanging assertions at the end of the test, but this will cause the test to fail in Vitest 3. Please remember to await the assertion.
+    at /home/z/ERP_Sys/apps/api/src/modules/ux/__tests__/ui-preferences-service.spec.ts:46:51
+
+stderr | src/modules/ux/__tests__/ui-preferences-service.spec.ts > PHASE-062 W-210 the ui preferences validation floor > the three legal calendar members PASS validation (the store context error — never the validation error — proves the floor accepted)
+Promise returned by `expect(actual).rejects.not.toMatchObject(expected)` was not awaited. Vitest currently auto-awaits hanging assertions at the end of the test, but this will cause the test to fail in Vitest 3. Please remember to await the assertion.
+    at /home/z/ERP_Sys/apps/api/src/modules/ux/__tests__/ui-preferences-service.spec.ts:46:51
+
+stderr | src/modules/ux/__tests__/ui-preferences-service.spec.ts > PHASE-062 W-210 the ui preferences validation floor > REFUSES a malformed landing route key
+Promise returned by `expect(actual).rejects.toMatchObject(expected)` was not awaited. Vitest currently auto-awaits hanging assertions at the end of the test, but this will cause the test to fail in Vitest 3. Please remember to await the assertion.
+    at /home/z/ERP_Sys/apps/api/src/modules/ux/__tests__/ui-preferences-service.spec.ts:53:74
+
+stderr | src/modules/ux/__tests__/ui-preferences-service.spec.ts > PHASE-062 W-210 the ui preferences validation floor > REFUSES a non-array sidebar order and oversized arrays
+Promise returned by `expect(actual).rejects.toMatchObject(expected)` was not awaited. Vitest currently auto-awaits hanging assertions at the end of the test, but this will cause the test to fail in Vitest 3. Please remember to await the assertion.
+    at /home/z/ERP_Sys/apps/api/src/modules/ux/__tests__/ui-preferences-service.spec.ts:64:5
+
+stderr | src/modules/ux/__tests__/ui-preferences-service.spec.ts > PHASE-062 W-210 the ui preferences validation floor > REFUSES a non-array sidebar order and oversized arrays
+Promise returned by `expect(actual).rejects.toMatchObject(expected)` was not awaited. Vitest currently auto-awaits hanging assertions at the end of the test, but this will cause the test to fail in Vitest 3. Please remember to await the assertion.
+    at /home/z/ERP_Sys/apps/api/src/modules/ux/__tests__/ui-preferences-service.spec.ts:59:62
+
+stderr | src/modules/ux/__tests__/ui-preferences-service.spec.ts > PHASE-062 W-210 the ui preferences validation floor > REFUSES a non-flat tour states record and oversized records
+Promise returned by `expect(actual).rejects.toMatchObject(expected)` was not awaited. Vitest currently auto-awaits hanging assertions at the end of the test, but this will cause the test to fail in Vitest 3. Please remember to await the assertion.
+    at /home/z/ERP_Sys/apps/api/src/modules/ux/__tests__/ui-preferences-service.spec.ts:77:5
+
+stderr | src/modules/ux/__tests__/ui-preferences-service.spec.ts > PHASE-062 W-210 the ui preferences validation floor > REFUSES a non-flat tour states record and oversized records
+Promise returned by `expect(actual).rejects.toMatchObject(expected)` was not awaited. Vitest currently auto-awaits hanging assertions at the end of the test, but this will cause the test to fail in Vitest 3. Please remember to await the assertion.
+    at /home/z/ERP_Sys/apps/api/src/modules/ux/__tests__/ui-preferences-service.spec.ts:68:61
+
+stderr | src/modules/ux/__tests__/ui-preferences-service.spec.ts > PHASE-062 W-210 the ui preferences validation floor > the three legal theme members PASS validation (the store context error — never the validation error — proves the floor accepted)
+Promise returned by `expect(actual).rejects.not.toMatchObject(expected)` was not awaited. Vitest currently auto-awaits hanging assertions at the end of the test, but this will cause the test to fail in Vitest 3. Please remember to await the assertion.
+    at /home/z/ERP_Sys/apps/api/src/modules/ux/__tests__/ui-preferences-service.spec.ts:82:48
+
+stderr | src/modules/ux/__tests__/ui-preferences-service.spec.ts > PHASE-062 W-210 the ui preferences validation floor > the three legal theme members PASS validation (the store context error — never the validation error — proves the floor accepted)
+Promise returned by `expect(actual).rejects.not.toMatchObject(expected)` was not awaited. Vitest currently auto-awaits hanging assertions at the end of the test, but this will cause the test to fail in Vitest 3. Please remember to await the assertion.
+    at /home/z/ERP_Sys/apps/api/src/modules/ux/__tests__/ui-preferences-service.spec.ts:82:48
+
+stderr | src/modules/ux/__tests__/ui-preferences-service.spec.ts > PHASE-062 W-210 the ui preferences validation floor > the three legal theme members PASS validation (the store context error — never the validation error — proves the floor accepted)
+Promise returned by `expect(actual).rejects.not.toMatchObject(expected)` was not awaited. Vitest currently auto-awaits hanging assertions at the end of the test, but this will cause the test to fail in Vitest 3. Please remember to await the assertion.
+    at /home/z/ERP_Sys/apps/api/src/modules/ux/__tests__/ui-preferences-service.spec.ts:82:48
+
+ ✓ src/modules/ux/__tests__/ui-preferences-service.spec.ts (9 tests) 16ms
+stderr | src/modules/ux/__tests__/tenant-branding-service.spec.ts > PHASE-062 W-211 the branding validation floor > REFUSES a malformed primary accent
+Promise returned by `expect(actual).rejects.toMatchObject(expected)` was not awaited. Vitest currently auto-awaits hanging assertions at the end of the test, but this will cause the test to fail in Vitest 3. Please remember to await the assertion.
+    at /home/z/ERP_Sys/apps/api/src/modules/ux/__tests__/tenant-branding-service.spec.ts:13:59
+
+stderr | src/modules/ux/__tests__/tenant-branding-service.spec.ts > PHASE-062 W-211 the branding validation floor > REFUSES a short HEX (the 6-digit floor)
+Promise returned by `expect(actual).rejects.toMatchObject(expected)` was not awaited. Vitest currently auto-awaits hanging assertions at the end of the test, but this will cause the test to fail in Vitest 3. Please remember to await the assertion.
+    at /home/z/ERP_Sys/apps/api/src/modules/ux/__tests__/tenant-branding-service.spec.ts:20:61
+
+stderr | src/modules/ux/__tests__/tenant-branding-service.spec.ts > PHASE-062 W-211 the branding validation floor > REFUSES a non-boolean enabled
+Promise returned by `expect(actual).rejects.toMatchObject(expected)` was not awaited. Vitest currently auto-awaits hanging assertions at the end of the test, but this will cause the test to fail in Vitest 3. Please remember to await the assertion.
+    at /home/z/ERP_Sys/apps/api/src/modules/ux/__tests__/tenant-branding-service.spec.ts:26:52
+
+stderr | src/modules/ux/__tests__/tenant-branding-service.spec.ts > PHASE-062 W-211 the branding validation floor > REFUSES an unknown loginConfig key (the closed config vocabulary)
+Promise returned by `expect(actual).rejects.toMatchObject(expected)` was not awaited. Vitest currently auto-awaits hanging assertions at the end of the test, but this will cause the test to fail in Vitest 3. Please remember to await the assertion.
+    at /home/z/ERP_Sys/apps/api/src/modules/ux/__tests__/tenant-branding-service.spec.ts:32:80
+
+stderr | src/modules/ux/__tests__/tenant-branding-service.spec.ts > PHASE-062 W-211 the branding validation floor > REFUSES an empty logo storage key (null clears, empty never)
+Promise returned by `expect(actual).rejects.toMatchObject(expected)` was not awaited. Vitest currently auto-awaits hanging assertions at the end of the test, but this will cause the test to fail in Vitest 3. Please remember to await the assertion.
+    at /home/z/ERP_Sys/apps/api/src/modules/ux/__tests__/tenant-branding-service.spec.ts:38:56
+
+stderr | src/modules/ux/__tests__/tenant-branding-service.spec.ts > PHASE-062 W-211 the branding validation floor > the legal shapes pass validation (the store context error — never the validation error — proves the floor accepted)
+Promise returned by `expect(actual).rejects.not.toMatchObject(expected)` was not awaited. Vitest currently auto-awaits hanging assertions at the end of the test, but this will cause the test to fail in Vitest 3. Please remember to await the assertion.
+    at /home/z/ERP_Sys/apps/api/src/modules/ux/__tests__/tenant-branding-service.spec.ts:51:5
+
+ ✓ src/modules/ux/__tests__/tenant-branding-service.spec.ts (6 tests) 12ms
+ ✓ src/modules/ux/__tests__/locale-packs-service.spec.ts (18 tests) 15ms
+ ✓ src/modules/ux/__tests__/record-plane-service.spec.ts (15 tests) 10ms
+ ✓ src/modules/ux/__tests__/bulk-operations-service.spec.ts (18 tests) 11ms
+{"level":30,"time":1797568562066,"service":"erp-api","module":"trust-changelog","entryVersion":"1.2.3","msg":"changelog entry created (draft)"}
+{"level":30,"time":1797568562067,"service":"erp-api","module":"trust-changelog","entryVersion":"0.0.1","msg":"changelog entry created (draft)"}
+{"level":30,"time":1797568562067,"service":"erp-api","module":"trust-changelog","entryVersion":"10.20.30-rc1","msg":"changelog entry created (draft)"}
+{"level":30,"time":1797568562067,"service":"erp-api","module":"trust-changelog","entryVersion":"2.1.0.beta","msg":"changelog entry created (draft)"}
+{"level":30,"time":1797568562067,"service":"erp-api","module":"trust-changelog","entryVersion":"1.2.3.4","msg":"changelog entry created (draft)"}
+{"level":30,"time":1797568562069,"service":"erp-api","module":"trust-changelog","id":"entry-1","published":true,"msg":"changelog entry transitioned"}
+{"level":30,"time":1797568562070,"service":"erp-api","module":"trust-changelog","id":"entry-1","published":false,"msg":"changelog entry transitioned"}
+{"level":30,"time":1797568562071,"service":"erp-api","module":"trust-changelog","entryVersion":"1.2.3","msg":"changelog entry created (draft)"}
+{"level":30,"time":1797568562072,"service":"erp-api","module":"trust-changelog","id":"entry-1","published":true,"msg":"changelog entry transitioned"}
+{"level":30,"time":1797568562072,"service":"erp-api","module":"trust-changelog","id":"entry-1","published":false,"msg":"changelog entry transitioned"}
+ ✓ src/modules/ux/__tests__/trust-changelog-service.spec.ts (6 tests) 9ms
+ ✓ src/modules/ux/__tests__/document-drafts-service.spec.ts (5 tests) 6ms
+ ✓ src/modules/ux/__tests__/guidance-service.spec.ts (7 tests) 6ms
+ ✓ src/modules/ux/__tests__/sync-conflicts-service.spec.ts (8 tests) 5ms
+ ✓ src/modules/ux/__tests__/maps-service.spec.ts (3 tests) 4ms
+
+ Test Files  13 passed (13)
+      Tests  154 passed (154)
+   Start at  04:35:54
+   Duration  10.83s (transform 1.05s, setup 0ms, collect 8.49s, tests 167ms, environment 2ms, prepare 665ms)
+

@@ -1,0 +1,82 @@
+[03:09:15] W-282 sweep start — the 504-catalog head (the chain 248, the 065 growth parts folded in: e16–e26)
+[03:09:15] PHASE 1 — the pre-isolation mandate (the NINETEEN standing isolates + isolate-pos-explain, standalone)
+[03:13:11]   isolate-soak FAILED
+[03:13:33]   isolate-fcm GREEN:  Tests 8 passed (8)
+[03:13:49]   isolate-email GREEN:  Tests 5 passed (5)
+[03:13:58]   isolate-cmms-sweep GREEN:  Tests 4 passed (4)
+[03:14:07]   isolate-quality-sweep GREEN:  Tests 4 passed (4)
+[03:14:16]   isolate-trade-sweep GREEN:  Tests 6 passed (6)
+[03:14:25]   isolate-workflow-sweep GREEN:  Tests 9 passed (9)
+[03:14:33]   isolate-guarantees-sweep GREEN:  Tests 5 passed (5)
+[03:14:42]   isolate-tax-sweep GREEN:  Tests 4 passed (4)
+[03:15:05]   isolate-webhook-sweep GREEN:  Tests 11 passed (11)
+[03:15:15]   isolate-store-import GREEN:  Tests 12 passed (12)
+[03:15:25]   isolate-carrier-poll GREEN:  Tests 8 passed (8)
+[03:15:34]   isolate-bank-feed-fetch GREEN:  Tests 5 passed (5)
+[03:15:43]   isolate-schedule-delivery-sweep GREEN:  Tests 6 passed (6)
+[03:15:53]   isolate-alert-eval-sweep GREEN:  Tests 6 passed (6)
+[03:16:02]   isolate-kpi-snapshot-sweep GREEN:  Tests 4 passed (4)
+[03:16:10]   isolate-retention-sweep GREEN:  Tests 7 passed (7)
+[03:16:18]   isolate-ldap-sync GREEN:  Tests 13 passed (13)
+[03:16:26]   isolate-fraud-eval-sweep GREEN:  Tests 6 passed (6)
+[03:16:34]   isolate-pos-explain GREEN:  Tests 8 passed (8)
+[03:16:34] PHASE 2 — the chain-from-zero proofs (the chain 248 from zero, twice)
+[03:16:41]   chain-from-zero-1 GREEN: CHAIN_248_APPLIED — schema_version=248 · journal=248
+[03:16:48]   chain-from-zero-2 GREEN: CHAIN_248_APPLIED — schema_version=248 · journal=248
+[03:16:48] PHASE 3 — the chunked DB sweep (smoke + a1–a18 + b1–b3 + c1–c2 + d1–d4 + e1-pos-retail + e2-ux-foundation + e3–e8 the 063 localization parts + e9–e15 the 064 AI parts + e16–e26 the 065 growth parts)
+[03:17:16]   chunk-smoke GREEN:  Tests 2832 passed (2832)
+[03:17:47]   chunk-a1 FAILED
+[03:18:28]   chunk-a2 FAILED
+[03:18:45]   chunk-a3 FAILED
+[03:19:26]   chunk-a4 GREEN:  Tests 143 passed (143)
+[03:20:16]   chunk-a5 GREEN:  Tests 156 passed (156)
+[03:21:32]   chunk-a6 GREEN:  Tests 190 passed (190)
+[03:22:07]   chunk-a7 GREEN:  Tests 115 passed (115)
+[03:22:24]   chunk-a8 GREEN:  Tests 105 passed (105)
+[03:23:01]   chunk-a9 GREEN:  Tests 140 passed (140)
+[03:23:42]   chunk-a10 FAILED
+[03:25:12]   chunk-a11 GREEN:  Tests 167 passed (167)
+[03:25:35]   chunk-a12 FAILED
+[03:25:57]   chunk-a13 FAILED
+[03:26:34]   chunk-a14 GREEN:  Tests 157 passed (157)
+[03:27:14]   chunk-a15 GREEN:  Tests 172 passed (172)
+[03:27:31]   chunk-a16 GREEN:  Tests 140 passed (140)
+[03:28:06]   chunk-a17 GREEN:  Tests 158 passed (158)
+[03:28:23]   chunk-a18 FAILED
+[03:28:40]   chunk-b1 GREEN:  Tests 111 passed (111)
+[03:28:54]   chunk-b2 FAILED
+[03:29:06]   chunk-b3 GREEN:  Tests 64 passed (64)
+[03:29:38]   chunk-c1 GREEN:  Tests 70 passed (70)
+[03:30:02]   chunk-c2 GREEN:  Tests 15 passed (15)
+[03:30:13]   chunk-d1 GREEN:  Tests 28 passed (28)
+[03:30:23]   chunk-d2 GREEN:  Tests 21 passed (21)
+[03:30:35]   chunk-d3 GREEN:  Tests 23 passed (23)
+[03:30:46]   chunk-d4 GREEN:  Tests 21 passed (21)
+[03:31:01]   e1-pos-retail GREEN:  Tests 60 passed (60)
+[03:31:08]   e2-ux-foundation GREEN:  Tests 21 passed (21)
+[03:31:16]   e3-localization-foundation FAILED
+[03:31:25]   e4-season-packs GREEN:  Tests 13 passed (13)
+[03:31:37]   e5-season-comparison FAILED
+[03:31:45]   e6-islamic-finance GREEN:  Tests 8 passed (8)
+[03:31:54]   e7-islamic-finance-g79 GREEN:  Tests 5 passed (5)
+[03:32:05]   e8-yemen-worksheets FAILED
+[03:32:13]   e9-ai-foundation FAILED
+[03:32:21]   e10-ai-guardrails GREEN:  Tests 4 passed (4)
+[03:32:32]   e11-ai-copilot GREEN:  Tests 9 passed (9)
+[03:32:40]   e12-ai-ocr GREEN:  Tests 4 passed (4)
+[03:32:49]   e13-ai-intake GREEN:  Tests 4 passed (4)
+[03:32:59]   e14-ai-suggesters GREEN:  Tests 20 passed (20)
+[03:33:11]   e15-ai-assists-report GREEN:  Tests 12 passed (12)
+[03:33:18]   e16-foundation-isolation GREEN:  Tests 18 passed (18)
+[03:33:28]   e17-referral-loop GREEN:  Tests 14 passed (14)
+[03:33:36]   e18-partner-consent-teeth-program GREEN:  Tests 17 passed (17)
+[03:33:59]   e19-partner-consent-teeth-portal GREEN:  Tests 10 passed (10)
+[03:34:08]   e20-telemetry-privacy GREEN:  Tests 7 passed (7)
+[03:34:16]   e21-health GREEN:  Tests 9 passed (9)
+[03:34:28]   e22-analytics-reconciliation-revenue GREEN:  Tests 4 passed (4)
+[03:34:40]   e23-analytics-reconciliation-adoption GREEN:  Tests 3 passed (3)
+[03:34:49]   e24-campaigns GREEN:  Tests 6 passed (6)
+[03:34:58]   e25-public-surfaces GREEN:  Tests 12 passed (12)
+[03:35:07]   e26-conversion GREEN:  Tests 8 passed (8)
+[03:35:07] PHASE 3 failed parts: chunk-a1 chunk-a2 chunk-a3 chunk-a10 chunk-a12 chunk-a13 chunk-a18 chunk-b2 e3-localization-foundation e5-season-comparison e8-yemen-worksheets e9-ai-foundation
+[03:35:07] W-282 sweep COMPLETE (phases 1–3) — the unit/CLI battery + typecheck + lint stand in the wave's part 2 (NOT this script's scope)

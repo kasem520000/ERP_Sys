@@ -1,0 +1,110 @@
+
+> @erp/api@0.1.0 test:db /home/z/ERP_Sys/apps/api
+> vitest run --config vitest.db.config.ts src/__db__/localization/season-comparison.db.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... ok
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-18 03:31:26.857 UTC [4144] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-18 03:31:26.857 UTC [4144] LOG:  listening on IPv6 address "::1", port 37047
+2026-12-18 03:31:26.857 UTC [4144] LOG:  listening on IPv4 address "127.0.0.1", port 37047
+
+2026-12-18 03:31:26.857 UTC [4144] LOG:  listening on Unix socket "/tmp/.s.PGSQL.37047"
+
+2026-12-18 03:31:26.858 UTC [4147] LOG:  database system was shut down at 2026-12-18 03:31:26 UTC
+
+2026-12-18 03:31:26.860 UTC [4144] LOG:  database system is ready to accept connections
+
+ ❯ src/__db__/localization/season-comparison.db.spec.ts (5 tests | 1 failed) 223ms
+   × PHASE-063 W-237 — the season-comparison report registration + acceptance > S1 — the registry 156 → 157: the contract validates against the boot rule's known-permission catalog (localization.seasons.manage present, the window 61 → 62) 20ms
+     → expected 164 to be 160 // Object.is equality
+   ✓ PHASE-063 W-237 — the season-comparison report registration + acceptance > S2 — THE TWO-SEEDED-SEASONS ACCEPTANCE: the report renders season-over-season for the two seeded Ramadans through the REAL RunService (the same-kind LAG fold, the SQL's own decimals) 24ms
+   ✓ PHASE-063 W-237 — the season-comparison report registration + acceptance > S3 — the window filter: a 2026-only range renders only the overlapping packs, and the comparison re-derives over the FILTERED set (the honest dash, never the filtered-out baseline) 15ms
+   ✓ PHASE-063 W-237 — the season-comparison report registration + acceptance > S4 — the permission floor: a session without the family key is refused at the run seam (the contract's own requiredPermission) 28ms
+   ✓ PHASE-063 W-237 — the season-comparison report registration + acceptance > S5 — the honest empty board + the isolation floor: a flagged tenant with NO packs renders the empty board, and the first tenant's seasons never surface (RLS) 51ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__db__/localization/season-comparison.db.spec.ts > PHASE-063 W-237 — the season-comparison report registration + acceptance > S1 — the registry 156 → 157: the contract validates against the boot rule's known-permission catalog (localization.seasons.manage present, the window 61 → 62)
+AssertionError: expected 164 to be 160 // Object.is equality
+
+- Expected
++ Received
+
+- 160
++ 164
+
+ ❯ src/__db__/localization/season-comparison.db.spec.ts:214:26
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  03:31:26
+   Duration  11.17s (transform 2.76s, setup 0ms, collect 5.08s, tests 223ms, environment 0ms, prepare 51ms)
+
+2026-12-18 03:31:37.253 UTC [4144] LOG:  received fast shutdown request
+2026-12-18 03:31:37.253 UTC [4144] LOG:  aborting any active transactions
+2026-12-18 03:31:37.253 UTC [4277] FATAL:  terminating connection due to administrator command
+
+2026-12-18 03:31:37.256 UTC [4276] FATAL:  terminating connection due to administrator command
+2026-12-18 03:31:37.256 UTC [4144] LOG:  background worker "logical replication launcher" (PID 4150) exited with exit code 1
+2026-12-18 03:31:37.260 UTC [4278] FATAL:  terminating connection due to administrator command
+2026-12-18 03:31:37.262 UTC [4145] LOG:  shutting down
+2026-12-18 03:31:37.262 UTC [4145] LOG:  checkpoint starting: shutdown immediate
+
+(node:4229) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:4229) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-12-18 03:31:37.299 UTC [4145] LOG:  checkpoint complete: wrote 3910 buffers (23.9%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.017 s, sync=0.020 s, total=0.037 s; sync files=4002, longest=0.008 s, average=0.001 s; distance=39657 kB, estimate=39657 kB; lsn=0/3B98E28, redo lsn=0/3B98E28
+
+2026-12-18 03:31:37.308 UTC [4144] LOG:  database system is shut down
+
+EXIT=0 VERDICT=RED(exit=0 summary=1)

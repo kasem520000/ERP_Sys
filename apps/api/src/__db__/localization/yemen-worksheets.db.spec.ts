@@ -279,7 +279,7 @@ describe("PHASE-063 W-241 — the Yemen worksheets: the registration + the D-09 
     });
     expect(result.ok).toBe(true);
     expect(result.errors).toEqual([]);
-    expect(result.count).toBe(160); // PHASE-064 (W-263 — T-15, dated 2026-12-18): 159 → 160 (+1 ai: ai.activity-report — the ai data-source module registers; the window 62 → 63) // PHASE-063 (W-241 — T-11, dated 2026-12-15): 157 → 159 (+2 localization: localization.yemen-sales-tax + localization.yemen-zakat-al-mal — the Yemen worksheets under the D-09 verification discipline; ALL PIN SITES TOGETHER at the wave, the W-237 law; the §13 window 62 STANDING — the worksheets' data sources ride the already-registered accounting + tenancy modules);
+    expect(result.count).toBe(164); // PHASE-065 (W-282, dated 2026-12-18): re-anchored 160 → 164 — the four growth report contracts (W-274/W-275), the W-189 all-pin-sites law honored at the gates wave // PHASE-064 (W-263 — T-15, dated 2026-12-18): 159 → 160 (+1 ai: ai.activity-report — the ai data-source module registers; the window 62 → 63) // PHASE-063 (W-241 — T-11, dated 2026-12-15): 157 → 159 (+2 localization: localization.yemen-sales-tax + localization.yemen-zakat-al-mal — the Yemen worksheets under the D-09 verification discipline; ALL PIN SITES TOGETHER at the wave, the W-237 law; the §13 window 62 STANDING — the worksheets' data sources ride the already-registered accounting + tenancy modules);
     const salesTax = REPORT_CONTRACTS.find((row) => row.id === "localization.yemen-sales-tax");
     expect(salesTax).toBeDefined();
     expect(salesTax!.requiredPermission).toBe("localization.country-packs.manage");

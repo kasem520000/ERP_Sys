@@ -1,0 +1,12 @@
+
+> erp-platform@0.1.0 lint:depcruise /home/z/ERP_Sys
+> dependency-cruiser apps packages --config .dependency-cruiser.cjs
+
+
+  error no-circular: apps/api/src/modules/ux/application/tenant-branding-service.ts → 
+      apps/api/src/modules/ux/infrastructure/tenant-branding.store.ts →
+      apps/api/src/modules/ux/application/tenant-branding-service.ts
+
+x 1 dependency violations (1 errors, 0 warnings). 3554 modules, 26236 dependencies cruised.
+
+ ELIFECYCLE  Command failed with exit code 1.

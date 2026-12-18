@@ -1,0 +1,275 @@
+
+> @erp/api@0.1.0 test:db /home/z/ERP_Sys/apps/api
+> vitest run --config vitest.db.config.ts src/__db__/notes/notes-rules.spec.ts src/__db__/notes/pdc-calendar-perf.db.spec.ts src/__db__/notes/pdc-calendar.spec.ts src/__db__/notes/rc-11.spec.ts src/__db__/notes/spoof.spec.ts src/__db__/notifications/inbox.db.spec.ts src/__db__/offboarding-purge.db.spec.ts src/__db__/partners/vehicles.spec.ts src/__db__/payments/bnpl.db.spec.ts src/__db__/payments/payment-links.db.spec.ts src/__db__/payments/proof-pack.db.spec.ts src/__db__/payments/provider-events.db.spec.ts src/__db__/payments/refunds.db.spec.ts src/__db__/payroll/eosb.spec.ts src/__db__/payroll/oa06-budgets.spec.ts src/__db__/payroll/payroll-rules.spec.ts src/__db__/payroll/payroll-writer-races.spec.ts src/__db__/payroll/pit.spec.ts src/__db__/payroll/run-statutory.spec.ts src/__db__/payroll/spoof.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... ok
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-18 03:23:03.350 UTC [29309] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-18 03:23:03.350 UTC [29309] LOG:  listening on IPv6 address "::1", port 36269
+
+2026-12-18 03:23:03.350 UTC [29309] LOG:  listening on IPv4 address "127.0.0.1", port 36269
+
+2026-12-18 03:23:03.351 UTC [29309] LOG:  listening on Unix socket "/tmp/.s.PGSQL.36269"
+
+2026-12-18 03:23:03.352 UTC [29312] LOG:  database system was shut down at 2026-12-18 03:23:03 UTC
+
+2026-12-18 03:23:03.353 UTC [29309] LOG:  database system is ready to accept connections
+
+ ✓ src/__db__/notes/notes-rules.spec.ts (25 tests) 1659ms
+2026-12-18 03:23:16.593 UTC [29428] ERROR:  new row violates row-level security policy for table "payment_links"
+2026-12-18 03:23:16.593 UTC [29428] STATEMENT:  INSERT INTO payment_links (id, tenant_id, link_no, invoice_id, provider_id, provider_ref, url, link_token, amount, currency_code, status, expires_at)
+	        VALUES ($1, $2, 'PL-9999-999999', $3, 'sandbox', 'forged-ref', 'https://forged.test/x', $4, 1.0000, 'SAR', 'ISSUED', now() + interval '30 days')
+
+2026-12-18 03:23:16.599 UTC [29429] ERROR:  new row violates row-level security policy for table "payment_provider_events"
+2026-12-18 03:23:16.599 UTC [29429] STATEMENT:  INSERT INTO payment_provider_events (id, tenant_id, provider_id, provider_event_id, link_id, event_type, payload, signature_valid, status)
+	        VALUES ($1, $2, 'sandbox', 'evt_forged_pp_1', $3, 'payment.paid', '{}', true, 'RECEIVED')
+
+2026-12-18 03:23:16.605 UTC [29430] ERROR:  new row violates row-level security policy for table "commerce_channel_connections"
+2026-12-18 03:23:16.605 UTC [29430] STATEMENT:  INSERT INTO commerce_channel_connections (id, tenant_id, connection_no, platform, store_name, store_url, access_token_ciphertext, access_token_iv, access_token_tag, status)
+	        VALUES ($1, $2, 'CC-9999-999999', 'salla', 'Forged Store', NULL, 'forgedcipher', 'forgediv00', 'forgedtag0', 'CONNECTED')
+
+2026-12-18 03:23:16.611 UTC [29431] ERROR:  new row violates row-level security policy for table "store_order_staging"
+2026-12-18 03:23:16.611 UTC [29431] STATEMENT:  INSERT INTO store_order_staging (id, tenant_id, connection_id, channel_order_id, order_date, currency_code, total_amount, raw, match_status, idempotency_key)
+	        VALUES ($1, $2, $3, 'PP-FORGED-1', now(), 'SAR', 1.0000, '{}', 'PENDING', 'forged-key')
+
+2026-12-18 03:23:16.617 UTC [29432] ERROR:  new row violates row-level security policy for table "carrier_shipments"
+2026-12-18 03:23:16.617 UTC [29432] STATEMENT:  INSERT INTO carrier_shipments (id, tenant_id, shipment_no, carrier, invoice_id, rate_quote, rate_amount, rate_currency, service_name, weight_grams, status)
+	        VALUES ($1, $2, 'CS-9999-999999', 'dhl', $3, '{}', 1.0000, 'SAR', 'FORGED', 100, 'QUOTED')
+
+2026-12-18 03:23:16.623 UTC [29433] ERROR:  new row violates row-level security policy for table "carrier_shipment_events"
+2026-12-18 03:23:16.623 UTC [29433] STATEMENT:  INSERT INTO carrier_shipment_events (id, tenant_id, shipment_id, milestone, milestone_description, occurred_at, raw)
+	        VALUES ($1, $2, $3, 'forged.milestone', 'forged', now(), '{}')
+
+2026-12-18 03:23:16.630 UTC [29434] ERROR:  new row violates row-level security policy for table "bank_feed_imports"
+2026-12-18 03:23:16.630 UTC [29434] STATEMENT:  INSERT INTO bank_feed_imports (id, tenant_id, import_no, source, cash_account_id, period_start, period_end, file_name, file_hash, format, line_count, status)
+	        VALUES ($1, $2, 'BF-9999-999999', 'agg.forged', $3, '2026-06-01', '2026-06-30', 'forged.csv', $4, 'csv', 0, 'FETCHING')
+
+2026-12-18 03:23:16.659 UTC [29438] ERROR:  permission denied for table payment_links
+2026-12-18 03:23:16.659 UTC [29438] STATEMENT:  DELETE FROM payment_links WHERE id = $1
+
+2026-12-18 03:23:16.666 UTC [29439] ERROR:  permission denied for table payment_provider_events
+2026-12-18 03:23:16.666 UTC [29439] STATEMENT:  DELETE FROM payment_provider_events WHERE tenant_id = $1
+
+2026-12-18 03:23:16.672 UTC [29440] ERROR:  permission denied for table commerce_channel_connections
+2026-12-18 03:23:16.672 UTC [29440] STATEMENT:  DELETE FROM commerce_channel_connections WHERE id = $1
+
+2026-12-18 03:23:16.679 UTC [29441] ERROR:  permission denied for table carrier_shipments
+2026-12-18 03:23:16.679 UTC [29441] STATEMENT:  DELETE FROM carrier_shipments WHERE id = $1
+
+2026-12-18 03:23:16.685 UTC [29442] ERROR:  permission denied for table carrier_shipment_events
+2026-12-18 03:23:16.685 UTC [29442] STATEMENT:  DELETE FROM carrier_shipment_events WHERE id = $1
+
+2026-12-18 03:23:16.691 UTC [29443] ERROR:  permission denied for table store_order_staging
+2026-12-18 03:23:16.691 UTC [29443] STATEMENT:  DELETE FROM store_order_staging WHERE id = $1
+
+2026-12-18 03:23:16.698 UTC [29444] ERROR:  permission denied for table bank_feed_imports
+2026-12-18 03:23:16.698 UTC [29444] STATEMENT:  DELETE FROM bank_feed_imports WHERE id = $1
+
+ ❯ src/__db__/payments/proof-pack.db.spec.ts (15 tests | 1 failed) 743ms
+   × the three report contracts (registry 143 → 146 — D-16) > the registry carries the 150 contracts; the three W-111 rows render the registers' own rows 9ms
+     → expected [ { …(21) }, { …(21) }, …(162) ] to have a length of 160 but got 164
+   ✓ the three report contracts (registry 143 → 146 — D-16) > the §12 module-register convention: a session without the module key is denied 2ms
+   ✓ the RLS matrix A1–A10 over the SEVEN new tables > A1 — no-GUC reads fail closed (0 rows through the app role, every table) 8ms
+   ✓ the RLS matrix A1–A10 over the SEVEN new tables > A2 — the attacker's GUC never exposes the victim's rows (the paired witness) 17ms
+   ✓ the RLS matrix A1–A10 over the SEVEN new tables > A3 — forged-tenant INSERTs reject 42501 with zero residue 60ms
+   ✓ the RLS matrix A1–A10 over the SEVEN new tables > A4 — staged UPDATE hijacks touch 0 rows byte-identically 15ms
+   ✓ the RLS matrix A1–A10 over the SEVEN new tables > A5 — DELETEs of the other tenant's rows are DENIED (no DELETE grant by design) 58ms
+   ✓ the RLS matrix A1–A10 over the SEVEN new tables > A7 — id-probes leak no existence (the foreign id and the absent id render identically) 10ms
+   ✓ the RLS matrix A1–A10 over the SEVEN new tables > A8 — THE COMPOSITE-FK LAW (every child FK is (id, tenant_id) or the tenants root) 7ms
+   ✓ the RLS matrix A1–A10 over the SEVEN new tables > A9 + A10 — the FK-chain joins + UNION ALL + a recursive CTE stay confined 8ms
+   ✓ the INV-041 attack pack (the wave's invariant) > the duplicate-delivery inert replay — the SAME event id re-delivered re-reads the recorded outcome, Σ receipts never moves 15ms
+   ✓ the INV-041 attack pack (the wave's invariant) > the cross-tenant link attack — the attacker's session acts on the victim's link and receives the typed 404 (no existence oracle) 7ms
+   ✓ the INV-041 attack pack (the wave's invariant) > the tamper refusal — a tampered signature is RECORDED REJECTED with its detail (the ledger never lies) 52ms
+   ✓ the G-73/G-74 golden proofs > G-73's zero-variance tie — Σ PROCESSED provider events − Σ receipts = 0; the invoice's AR open item settles by the receipt 14ms
+   ✓ the G-73/G-74 golden proofs > G-74's BNPL cost entries line-by-line — the balanced fee entry, the movement OUT, the plan recorded verbatim, and the settlement tie 9ms
+2026-12-18 03:23:17.358 UTC [29464] ERROR:  permission denied for table payroll_run_lines
+2026-12-18 03:23:17.358 UTC [29464] STATEMENT:  UPDATE payroll_run_lines SET net_amount = 99999 WHERE run_id = $1
+
+ ✓ src/__db__/payroll/payroll-rules.spec.ts (14 tests) 764ms
+ ✓ src/__db__/payroll/payroll-writer-races.spec.ts (10 tests) 785ms
+ ✓ src/__db__/payroll/run-statutory.spec.ts (7 tests) 349ms
+ ✓ src/__db__/payments/payment-links.db.spec.ts (16 tests) 203ms
+ ✓ src/__db__/payments/refunds.db.spec.ts (6 tests) 546ms
+[oa06-budgets] P1 bracket-set resolution:
+Incremental Sort  (cost=8.18..8.22 rows=2 width=67)
+  Sort Key: code, sort
+  Presorted Key: code
+  ->  Index Scan using uq_payroll_tax_brackets_set_sort on payroll_tax_brackets  (cost=0.14..8.17 rows=1 width=67)
+        Index Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (jurisdiction_code = 'SA'::text) AND (effective_from <= '2026-03-31'::date))
+        Filter: ((effective_to IS NULL) OR (effective_to >= '2026-03-31'::date))
+[oa06-budgets] P2a the EOSB tier resolution:
+Sort  (cost=8.21..8.22 rows=1 width=54)
+  Sort Key: from_years
+  ->  Index Scan using ix_eosb_rules_tenant_jurisdiction_effective on eosb_rules  (cost=0.15..8.20 rows=1 width=54)
+        Index Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (jurisdiction_code = 'SA'::text) AND (effective_from <= '2026-06-30'::date))
+        Filter: (((effective_to IS NULL) OR (effective_to >= '2026-06-30'::date)) AND ((contract_type IS NULL) OR (contract_type = 'FULL_TIME'::text)))
+[oa06-budgets] P2b the per-employee calculations walk:
+Limit  (cost=7.33..7.34 rows=2 width=67)
+  ->  Sort  (cost=7.33..7.34 rows=2 width=67)
+        Sort Key: created_at DESC, id DESC
+        ->  Bitmap Heap Scan on eosb_calculations  (cost=4.17..7.32 rows=2 width=67)
+              Recheck Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (employee_id = '1fed7ea6-f67e-4cb1-8a11-5d46da6e5726'::uuid))
+              ->  Bitmap Index Scan on ix_eosb_calculations_tenant_employee_kind  (cost=0.00..4.17 rows=2 width=0)
+                    Index Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (employee_id = '1fed7ea6-f67e-4cb1-8a11-5d46da6e5726'::uuid))
+[oa06-budgets] P3 the statutory-summary walk:
+Sort  (cost=67.05..67.06 rows=3 width=106)
+  Sort Key: p.name, ((entry.value ->> 'code'::text))
+  ->  HashAggregate  (cost=66.93..67.03 rows=3 width=106)
+        Group Key: p.name, (entry.value ->> 'code'::text)
+        ->  Nested Loop  (cost=12.74..64.93 rows=80 width=74)
+              ->  Nested Loop  (cost=12.73..52.33 rows=80 width=509)
+                    ->  Hash Join  (cost=10.49..13.60 rows=2 width=26)
+                          Hash Cond: (r.fiscal_period_id = p.id)
+                          ->  Bitmap Heap Scan on payroll_runs r  (cost=4.18..7.28 rows=4 width=32)
+                                Recheck Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (status = ANY ('{PENDING_APPROVAL,POSTED}'::text[])))
+                                Filter: (status = 'POSTED'::text)
+                                ->  Bitmap Index Scan on uq_payroll_runs_one_live  (cost=0.00..4.18 rows=4 width=0)
+                                      Index Cond: (tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid)
+                          ->  Hash  (cost=6.27..6.27 rows=3 width=26)
+                                ->  Bitmap Heap Scan on fiscal_periods p  (cost=4.19..6.27 rows=3 width=26)
+                                      Recheck Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (start_date >= '2026-01-01'::date) AND (start_date <= '2026-06-30'::date))
+                                      ->  Bitmap Index Scan on ix_fiscal_periods_tenant_dates  (cost=0.00..4.19 rows=3 width=0)
+                                            Index Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (start_date >= '2026-01-01'::date) AND (start_date <= '2026-06-30'::date))
+                    ->  Bitmap Heap Scan on payroll_run_lines l  (cost=2.24..19.29 rows=8 width=515)
+                          Recheck Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (run_id = r.id))
+                          ->  Bitmap Index Scan on ix_payroll_run_lines_tenant_run  (cost=0.00..2.24 rows=8 width=0)
+                                Index Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (run_id = r.id))
+              ->  Memoize  (cost=0.01..1.51 rows=1 width=32)
+                    Cache Key: l.statutory_breakdown
+                    Cache Mode: binary
+                    ->  Function Scan on jsonb_array_elements entry  (cost=0.00..1.50 rows=1 width=32)
+                          Filter: ((value ->> 'kind'::text) = 'CONTRIBUTION'::text)
+[oa06-budgets] P4 the remittance liability read:
+Limit  (cost=4.20..7.35 rows=1 width=251)
+  ->  Bitmap Heap Scan on payroll_runs  (cost=4.20..7.35 rows=1 width=251)
+        Recheck Cond: (tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid)
+        Filter: (id = '663958a8-ce2a-4d56-8928-c1d031011de6'::uuid)
+        ->  Bitmap Index Scan on ix_payroll_runs_tenant_period_status  (cost=0.00..4.19 rows=6 width=0)
+              Index Cond: (tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid)
+ ✓ src/__db__/payroll/oa06-budgets.spec.ts (4 tests) 51ms
+ ✓ src/__db__/payroll/eosb.spec.ts (9 tests) 289ms
+{"level":30,"time":1797564208829,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1797564209371,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1797564209545,"service":"erp-api","module":"notifications","channel":"fcm","disabled":true,"msg":"fcm channel DISABLED (FCM_CREDENTIALS unset) — pushes are logged + dropped as ok:false"}
+{"level":30,"time":1797564210176,"service":"erp-api","module":"http","correlation_id":"01a2872d-1b57-7000-8637-faca266f502c","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":169,"msg":"request completed"}
+{"level":30,"time":1797564210322,"service":"erp-api","module":"http","correlation_id":"01a2872d-1c09-7000-893a-7030a6c50522","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":137,"msg":"request completed"}
+{"level":30,"time":1797564210358,"service":"erp-api","module":"http","correlation_id":"01a2872d-1cae-7000-95f9-1284fbe5cc74","action":"request","method":"GET","path":"/api/v1/notifications/unread-count","status":200,"duration_ms":8,"msg":"request completed"}
+{"level":30,"time":1797564210367,"service":"erp-api","module":"http","correlation_id":"01a2872d-1cb8-7000-a1ee-f3a67726bf49","action":"request","method":"GET","path":"/api/v1/notifications?limit=50","status":200,"duration_ms":7,"msg":"request completed"}
+{"level":30,"time":1797564210374,"service":"erp-api","module":"http","correlation_id":"01a2872d-1cc1-7000-a579-5ee0541be14c","action":"request","method":"PATCH","path":"/api/v1/notifications/01a2872d-1c96-7000-89af-1b460c80ae77/read","status":200,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1797564210380,"service":"erp-api","module":"http","correlation_id":"01a2872d-1cc7-7000-b54d-01b2dd50fdfb","action":"request","method":"GET","path":"/api/v1/notifications/unread-count","status":200,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1797564210387,"service":"erp-api","module":"http","correlation_id":"01a2872d-1cce-7000-ad3a-06f9425b0dad","action":"request","method":"PATCH","path":"/api/v1/notifications/01a2872d-1c96-7000-89af-1b460c80ae77/read","status":200,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1797564210394,"service":"erp-api","module":"http","correlation_id":"01a2872d-1cd5-7000-9729-4427adeaca38","action":"request","method":"PUT","path":"/api/v1/notifications/preferences","status":200,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1797564210401,"service":"erp-api","module":"http","correlation_id":"01a2872d-1cdc-7000-9a97-7a2d90040f2b","action":"request","method":"GET","path":"/api/v1/notifications/preferences","status":200,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1797564210409,"service":"erp-api","module":"http","correlation_id":"01a2872d-1ce4-7000-901b-475441bf8ebc","action":"request","method":"GET","path":"/api/v1/notifications?limit=50","status":200,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1797564210417,"service":"erp-api","module":"http","correlation_id":"01a2872d-1ceb-7000-9d42-39e00fb766d2","action":"request","method":"GET","path":"/api/v1/notifications/unread-count","status":200,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1797564210425,"service":"erp-api","module":"http","correlation_id":"01a2872d-1cf3-7000-9445-7aa2e7b8c22a","action":"request","method":"GET","path":"/api/v1/notifications?unread=true&limit=50","status":200,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1797564210439,"service":"erp-api","module":"http","correlation_id":"01a2872d-1d03-7000-96a5-457e667f0056","action":"request","method":"PUT","path":"/api/v1/notifications/preferences","status":200,"duration_ms":4,"msg":"request completed"}
+{"level":30,"time":1797564210445,"service":"erp-api","module":"http","correlation_id":"01a2872d-1d08-7000-b55f-4004aa9e3dbc","action":"request","method":"GET","path":"/api/v1/notifications/preferences","status":200,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1797564210455,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ✓ src/__db__/notifications/inbox.db.spec.ts (8 tests) 1683ms
+ ✓ src/__db__/payments/provider-events.db.spec.ts (7 tests) 224ms
+ ✓ src/__db__/payments/bnpl.db.spec.ts (4 tests) 401ms
+ ✓ src/__db__/partners/vehicles.spec.ts (13 tests) 128ms
+{"level":40,"time":1797564211680,"service":"erp-api","module":"tenancy-lifecycle","tenant_id":"01a2872d-2094-7000-9ef2-5feb7ee4bea7","killed_sessions":0,"msg":"tenant suspended"}
+{"level":40,"time":1797564212033,"service":"erp-api","module":"tenancy-lifecycle","tenant_id":"01a2872d-22a9-7000-8438-12d151337185","killed_sessions":0,"msg":"tenant suspended"}
+{"level":40,"time":1797564212378,"service":"erp-api","module":"files","action":"delete-objects","count":11,"msg":"storage objects deleted (purge)"}
+{"level":40,"time":1797564212447,"service":"erp-api","module":"offboarding-purge","tenant_id":"01a2872d-2094-7000-9ef2-5feb7ee4bea7","tables":6,"rows":6,"storage_objects":11,"audit_rows_anonymized":3,"msg":"tenant purged (deletion certificate written)"}
+{"level":40,"time":1797564212457,"service":"erp-api","module":"offboarding-purge","tenant_id":"01a2872d-22a9-7000-8438-12d151337185","msg":"purge blocked by legal hold (audited)"}
+{"level":40,"time":1797564212791,"service":"erp-api","module":"identity","user_id":"01a2872d-211f-7000-b3b4-ed9449b183cd","msg":"authenticated user has no active membership"}
+{"level":40,"time":1797564212800,"service":"erp-api","module":"offboarding-purge","tenant_id":"01a2872d-22a9-7000-8438-12d151337185","msg":"purge blocked by legal hold (audited)"}
+ ✓ src/__db__/offboarding-purge.db.spec.ts (7 tests) 1459ms
+   ✓ Journey H — offboarding end-to-end (the staging drill) > H5: the purge sweep — verification, certificate, anonymization, restore impossible  747ms
+ ✓ src/__db__/notes/rc-11.spec.ts (2 tests) 207ms
+ ✓ src/__db__/notes/pdc-calendar.spec.ts (7 tests) 460ms
+ ✓ src/__db__/notes/spoof.spec.ts (5 tests) 97ms
+ ✓ src/__db__/payroll/pit.spec.ts (6 tests) 48ms
+ ✓ src/__db__/payroll/spoof.spec.ts (5 tests) 34ms
+ ✓ src/__db__/notes/pdc-calendar-perf.db.spec.ts (1 test) 8260ms
+   ✓ PDC calendar volume bound (100k notes, p95 < 30 s) > computePdcCalendar folds 100k notes with p95 < 30 s  4887ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__db__/payments/proof-pack.db.spec.ts > the three report contracts (registry 143 → 146 — D-16) > the registry carries the 150 contracts; the three W-111 rows render the registers' own rows
+AssertionError: expected [ { …(21) }, { …(21) }, …(162) ] to have a length of 160 but got 164
+
+- Expected
++ Received
+
+- 160
++ 164
+
+ ❯ src/__db__/payments/proof-pack.db.spec.ts:575:30
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 19 passed (20)
+      Tests  1 failed | 170 passed (171)
+   Start at  03:23:02
+   Duration  39.56s (transform 8.27s, setup 0ms, collect 14.80s, tests 18.39s, environment 0ms, prepare 54ms)
+
+2026-12-18 03:23:42.111 UTC [29309] LOG:  received fast shutdown request
+
+2026-12-18 03:23:42.111 UTC [29309] LOG:  aborting any active transactions
+2026-12-18 03:23:42.111 UTC [29619] FATAL:  terminating connection due to administrator command
+2026-12-18 03:23:42.111 UTC [29603] FATAL:  terminating connection due to administrator command
+
+2026-12-18 03:23:42.115 UTC [29309] LOG:  background worker "logical replication launcher" (PID 29315) exited with exit code 1
+
+2026-12-18 03:23:42.123 UTC [29310] LOG:  shutting down
+2026-12-18 03:23:42.124 UTC [29310] LOG:  checkpoint starting: shutdown immediate
+
+(node:29368) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:29368) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-12-18 03:23:42.195 UTC [29310] LOG:  checkpoint complete: wrote 9057 buffers (55.3%); 0 WAL file(s) added, 0 removed, 8 recycled; write=0.056 s, sync=0.016 s, total=0.072 s; sync files=4619, longest=0.001 s, average=0.001 s; distance=130956 kB, estimate=130956 kB; lsn=0/94C1940, redo lsn=0/94C1940
+
+2026-12-18 03:23:42.210 UTC [29309] LOG:  database system is shut down
+
+EXIT=0 VERDICT=RED(exit=0 summary=1)

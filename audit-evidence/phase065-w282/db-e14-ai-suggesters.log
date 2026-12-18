@@ -1,0 +1,95 @@
+
+> @erp/api@0.1.0 test:db /home/z/ERP_Sys/apps/api
+> vitest run --config vitest.db.config.ts src/__db__/ai/classification-suggester.db.spec.ts src/__db__/ai/bank-match-suggestions.db.spec.ts src/__db__/ai/reorder-recommendations.db.spec.ts src/__db__/ai/cash-flow-prediction.db.spec.ts src/__db__/ai/anomaly-detection.db.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... ok
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-18 03:32:50.447 UTC [5814] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-18 03:32:50.447 UTC [5814] LOG:  listening on IPv6 address "::1", port 43109
+2026-12-18 03:32:50.447 UTC [5814] LOG:  listening on IPv4 address "127.0.0.1", port 43109
+
+2026-12-18 03:32:50.447 UTC [5814] LOG:  listening on Unix socket "/tmp/.s.PGSQL.43109"
+
+2026-12-18 03:32:50.448 UTC [5817] LOG:  database system was shut down at 2026-12-18 03:32:50 UTC
+
+2026-12-18 03:32:50.450 UTC [5814] LOG:  database system is ready to accept connections
+
+(node:5873) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/__db__/ai/cash-flow-prediction.db.spec.ts (4 tests) 679ms
+ ✓ src/__db__/ai/bank-match-suggestions.db.spec.ts (4 tests) 66ms
+ ✓ src/__db__/ai/classification-suggester.db.spec.ts (5 tests) 141ms
+ ✓ src/__db__/ai/reorder-recommendations.db.spec.ts (4 tests) 132ms
+ ✓ src/__db__/ai/anomaly-detection.db.spec.ts (3 tests) 438ms
+
+ Test Files  5 passed (5)
+      Tests  20 passed (20)
+   Start at  03:32:49
+   Duration  9.74s (transform 1.23s, setup 0ms, collect 2.45s, tests 1.46s, environment 0ms, prepare 52ms)
+
+2026-12-18 03:32:59.421 UTC [5814] LOG:  received fast shutdown request
+2026-12-18 03:32:59.421 UTC [5814] LOG:  aborting any active transactions
+2026-12-18 03:32:59.421 UTC [5913] FATAL:  terminating connection due to administrator command
+2026-12-18 03:32:59.421 UTC [5894] FATAL:  terminating connection due to administrator command
+2026-12-18 03:32:59.423 UTC [5895] FATAL:  terminating connection due to administrator command
+
+2026-12-18 03:32:59.426 UTC [5893] FATAL:  terminating connection due to administrator command
+
+2026-12-18 03:32:59.426 UTC [5814] LOG:  background worker "logical replication launcher" (PID 5820) exited with exit code 1
+
+2026-12-18 03:32:59.428 UTC [5815] LOG:  shutting down
+
+2026-12-18 03:32:59.428 UTC [5815] LOG:  checkpoint starting: shutdown immediate
+
+(node:5873) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(node:5873) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-12-18 03:32:59.466 UTC [5815] LOG:  checkpoint complete: wrote 4233 buffers (25.8%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.025 s, sync=0.013 s, total=0.038 s; sync files=4010, longest=0.001 s, average=0.001 s; distance=40346 kB, estimate=40346 kB; lsn=0/3C45118, redo lsn=0/3C45118
+
+2026-12-18 03:32:59.475 UTC [5814] LOG:  database system is shut down
+
+EXIT=0 VERDICT=GREEN(exit=0 summary=0)

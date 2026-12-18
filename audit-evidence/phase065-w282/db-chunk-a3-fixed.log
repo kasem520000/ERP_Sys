@@ -1,0 +1,394 @@
+
+> @erp/api@0.1.0 test:db /home/z/ERP_Sys/apps/api
+> vitest run --config vitest.db.config.ts src/__db__/budgeting/budgeting-rules.spec.ts src/__db__/budgeting/spoof.spec.ts src/__db__/cmms/cmms-explain-budgets.db.spec.ts src/__db__/cmms/cmms-goldens.db.spec.ts src/__db__/cmms/cmms-meters.db.spec.ts src/__db__/cmms/cmms-plans.db.spec.ts src/__db__/cmms/cmms-reports.db.spec.ts src/__db__/cmms/cmms-rls.db.spec.ts src/__db__/cmms/cmms-schema.db.spec.ts src/__db__/cmms/cmms-spares.db.spec.ts src/__db__/cmms/cmms-tags.db.spec.ts src/__db__/cmms/cmms-transfers.db.spec.ts src/__db__/cmms/cmms-workorders.db.spec.ts src/__db__/communication/calendar.db.spec.ts src/__db__/communication/digest-nudges.db.spec.ts src/__db__/communication/explain-budgets.db.spec.ts src/__db__/communication/inbox.db.spec.ts src/__db__/communication/outbox.db.spec.ts src/__db__/communication/preferences.db.spec.ts src/__db__/configuration/custom-fields.db.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... ok
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-18 03:42:30.012 UTC [11098] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-18 03:42:30.012 UTC [11098] LOG:  listening on IPv6 address "::1", port 43183
+2026-12-18 03:42:30.012 UTC [11098] LOG:  listening on IPv4 address "127.0.0.1", port 43183
+
+2026-12-18 03:42:30.012 UTC [11098] LOG:  listening on Unix socket "/tmp/.s.PGSQL.43183"
+
+2026-12-18 03:42:30.013 UTC [11101] LOG:  database system was shut down at 2026-12-18 03:42:29 UTC
+
+2026-12-18 03:42:30.015 UTC [11098] LOG:  database system is ready to accept connections
+
+2026-12-18 03:42:36.527 UTC [11179] ERROR:  new row for relation "maintenance_work_orders" violates check constraint "ck_maintenance_work_orders_stamps"
+2026-12-18 03:42:36.527 UTC [11179] DETAIL:  Failing row contains (13333bd7-b964-4374-a0f5-19c5e44101ab, 3c3c3c3c-3c3c-3c3c-3c3c-3c3c3c3c3c3c, 2026-12-18 03:42:36.527196+00, 2026-12-18 03:42:36.527196+00, 1, 3c3c3c3c-0000-4000-8000-0000000003c1, null, 6fba1337-3d0d-4fcd-8484-caafaceacfdc, MO-REQ-STAMP, Won't start, null, null, null, MEDIUM, null, REQUESTED, null, 2026-02-01 08:00:00+00, null, null, 0.0000, 0.0000, 0.0000, null, null, null).
+2026-12-18 03:42:36.527 UTC [11179] STATEMENT:  INSERT INTO maintenance_work_orders
+	       (id, tenant_id, asset_id, order_no, problem, priority, status, plan_id,
+	        planned_at, started_at, completed_at, labor_total, parts_total,
+	        external_total, journal_entry_id, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15)
+
+2026-12-18 03:42:36.537 UTC [11179] ERROR:  new row for relation "maintenance_work_orders" violates check constraint "ck_maintenance_work_orders_stamps"
+2026-12-18 03:42:36.537 UTC [11179] DETAIL:  Failing row contains (4bd33110-9ced-484a-b77d-691952824783, 3c3c3c3c-3c3c-3c3c-3c3c-3c3c3c3c3c3c, 2026-12-18 03:42:36.537185+00, 2026-12-18 03:42:36.537185+00, 1, 3c3c3c3c-0000-4000-8000-0000000003c1, null, d2309d04-d2ca-45a0-b0d7-98f2a184265e, MO-PLN-STAMP, Won't start, null, null, null, MEDIUM, null, PLANNED, null, 2026-02-01 08:00:00+00, 2026-02-01 09:00:00+00, null, 0.0000, 0.0000, 0.0000, null, null, null).
+2026-12-18 03:42:36.537 UTC [11179] STATEMENT:  INSERT INTO maintenance_work_orders
+	       (id, tenant_id, asset_id, order_no, problem, priority, status, plan_id,
+	        planned_at, started_at, completed_at, labor_total, parts_total,
+	        external_total, journal_entry_id, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15)
+
+2026-12-18 03:42:36.547 UTC [11179] ERROR:  new row for relation "maintenance_work_orders" violates check constraint "ck_maintenance_work_orders_stamps"
+2026-12-18 03:42:36.547 UTC [11179] DETAIL:  Failing row contains (9e0f4e93-dc23-47b2-9762-a09545158e4e, 3c3c3c3c-3c3c-3c3c-3c3c-3c3c3c3c3c3c, 2026-12-18 03:42:36.547481+00, 2026-12-18 03:42:36.547481+00, 1, 3c3c3c3c-0000-4000-8000-0000000003c1, null, 29519e1f-7f00-452a-bf04-c6004e6a7d6e, MO-CMP-NOSTAMP, Won't start, null, null, null, MEDIUM, null, COMPLETED, null, 2026-02-01 08:00:00+00, 2026-02-01 09:00:00+00, null, 0.0000, 0.0000, 0.0000, 11111111-1111-4111-8111-111111111111, null, null).
+2026-12-18 03:42:36.547 UTC [11179] STATEMENT:  INSERT INTO maintenance_work_orders
+	       (id, tenant_id, asset_id, order_no, problem, priority, status, plan_id,
+	        planned_at, started_at, completed_at, labor_total, parts_total,
+	        external_total, journal_entry_id, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15)
+
+2026-12-18 03:42:36.557 UTC [11179] ERROR:  new row for relation "maintenance_work_orders" violates check constraint "ck_maintenance_work_orders_journal_gated"
+2026-12-18 03:42:36.557 UTC [11179] DETAIL:  Failing row contains (faf19633-9516-47cb-9f35-9e651a08e7c8, 3c3c3c3c-3c3c-3c3c-3c3c-3c3c3c3c3c3c, 2026-12-18 03:42:36.557646+00, 2026-12-18 03:42:36.557646+00, 1, 3c3c3c3c-0000-4000-8000-0000000003c1, null, f6628949-2288-4727-86f1-6d5ccc873dba, MO-JOURNAL-GATE, Won't start, null, null, null, MEDIUM, null, REQUESTED, null, null, null, null, 0.0000, 0.0000, 0.0000, 11111111-1111-4111-8111-111111111112, null, null).
+2026-12-18 03:42:36.557 UTC [11179] STATEMENT:  INSERT INTO maintenance_work_orders
+	       (id, tenant_id, asset_id, order_no, problem, priority, status, plan_id,
+	        planned_at, started_at, completed_at, labor_total, parts_total,
+	        external_total, journal_entry_id, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15)
+
+2026-12-18 03:42:36.567 UTC [11179] ERROR:  new row for relation "maintenance_work_orders" violates check constraint "ck_maintenance_work_orders_stamps"
+2026-12-18 03:42:36.567 UTC [11179] DETAIL:  Failing row contains (34294a71-5a4d-4670-8e81-f0dbc99de14c, 3c3c3c3c-3c3c-3c3c-3c3c-3c3c3c3c3c3c, 2026-12-18 03:42:36.567357+00, 2026-12-18 03:42:36.567357+00, 1, 3c3c3c3c-0000-4000-8000-0000000003c1, null, 2193474c-fe49-4036-96c3-c86ea3bd832f, MO-BAD-STATUS, x, null, null, null, MEDIUM, null, CANCELLED, null, null, null, null, 0.0000, 0.0000, 0.0000, null, null, null).
+2026-12-18 03:42:36.567 UTC [11179] STATEMENT:  INSERT INTO maintenance_work_orders
+	             (id, tenant_id, asset_id, order_no, problem, status, created_by)
+	           VALUES (gen_random_uuid(), $1, $2, 'MO-BAD-STATUS', 'x', 'CANCELLED', $3)
+
+2026-12-18 03:42:36.579 UTC [11179] ERROR:  duplicate key value violates unique constraint "uq_maintenance_work_orders_tenant_plan_open"
+2026-12-18 03:42:36.579 UTC [11179] DETAIL:  Key (tenant_id, asset_id, plan_id)=(3c3c3c3c-3c3c-3c3c-3c3c-3c3c3c3c3c3c, e3aa4198-b14b-4d81-80fb-11b52f186be0, 711ffb1f-a7fc-4a16-beda-84325a83199d) already exists.
+2026-12-18 03:42:36.579 UTC [11179] STATEMENT:  INSERT INTO maintenance_work_orders
+	       (id, tenant_id, asset_id, order_no, problem, priority, status, plan_id,
+	        planned_at, started_at, completed_at, labor_total, parts_total,
+	        external_total, journal_entry_id, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15)
+
+2026-12-18 03:42:36.603 UTC [11179] ERROR:  new row for relation "maintenance_plans" violates check constraint "ck_maintenance_plans_trigger_shape"
+2026-12-18 03:42:36.603 UTC [11179] DETAIL:  Failing row contains (7286f7e0-8752-4062-9039-159544e14f48, 3c3c3c3c-3c3c-3c3c-3c3c-3c3c3c3c3c3c, 2026-12-18 03:42:36.603536+00, 2026-12-18 03:42:36.603536+00, 1, 3c3c3c3c-0000-4000-8000-0000000003c1, null, 1282398f-dce8-4a41-8e90-67eb849ed6de, Mixed plan, null, null, null, CALENDAR, 30, 2026-03-01, 6ccac950-794a-42d2-9ed5-318560bd171a, 100.000000, null, null, t, null, null).
+2026-12-18 03:42:36.603 UTC [11179] STATEMENT:  INSERT INTO maintenance_plans
+	         (id, tenant_id, asset_id, name, trigger_type, interval_days, next_due_date,
+	          meter_id, threshold_delta, last_anchor_value, created_by)
+	       VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+
+2026-12-18 03:42:36.614 UTC [11179] ERROR:  new row for relation "maintenance_plans" violates check constraint "ck_maintenance_plans_trigger_shape"
+2026-12-18 03:42:36.614 UTC [11179] DETAIL:  Failing row contains (86ca0f44-cfb7-4f04-b0a3-250acecd5921, 3c3c3c3c-3c3c-3c3c-3c3c-3c3c3c3c3c3c, 2026-12-18 03:42:36.614224+00, 2026-12-18 03:42:36.614224+00, 1, 3c3c3c3c-0000-4000-8000-0000000003c1, null, 282f57b8-b0b4-4ac6-ba86-6145c7feff3f, Thresholdless plan, null, null, null, METER, null, null, 22c92063-3e3b-44f3-b47e-01f5286350fa, null, null, null, t, null, null).
+2026-12-18 03:42:36.614 UTC [11179] STATEMENT:  INSERT INTO maintenance_plans
+	         (id, tenant_id, asset_id, name, trigger_type, interval_days, next_due_date,
+	          meter_id, threshold_delta, last_anchor_value, created_by)
+	       VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+
+2026-12-18 03:42:36.648 UTC [11179] ERROR:  new row for relation "maintenance_plans" violates check constraint "ck_maintenance_plans_trigger_shape"
+2026-12-18 03:42:36.648 UTC [11179] DETAIL:  Failing row contains (3522d9c8-fa7c-4362-b398-b6dc6de0ed83, 3c3c3c3c-3c3c-3c3c-3c3c-3c3c3c3c3c3c, 2026-12-18 03:42:36.64796+00, 2026-12-18 03:42:36.64796+00, 1, 3c3c3c3c-0000-4000-8000-0000000003c1, null, a4c3826e-c4e0-441c-b23f-6a5fabe70c23, Over-carried plan, null, null, null, METER, 30, 2026-03-01, fb1ade3e-5e68-4002-8669-f9d765d19a54, 250.000000, null, null, t, null, null).
+2026-12-18 03:42:36.648 UTC [11179] STATEMENT:  INSERT INTO maintenance_plans
+	         (id, tenant_id, asset_id, name, trigger_type, interval_days, next_due_date,
+	          meter_id, threshold_delta, last_anchor_value, created_by)
+	       VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+
+2026-12-18 03:42:36.658 UTC [11179] ERROR:  new row for relation "maintenance_plans" violates check constraint "ck_maintenance_plans_anchor_gated"
+2026-12-18 03:42:36.658 UTC [11179] DETAIL:  Failing row contains (87c703f1-b240-4fbe-9522-6ba76f14fc15, 3c3c3c3c-3c3c-3c3c-3c3c-3c3c3c3c3c3c, 2026-12-18 03:42:36.658112+00, 2026-12-18 03:42:36.658112+00, 1, 3c3c3c3c-0000-4000-8000-0000000003c1, null, d20c1e86-31d8-42d6-be15-36ae69674d7a, Anchored calendar plan, null, null, null, CALENDAR, 30, 2026-03-01, null, null, 1000.000000, null, t, null, null).
+2026-12-18 03:42:36.658 UTC [11179] STATEMENT:  INSERT INTO maintenance_plans
+	         (id, tenant_id, asset_id, name, trigger_type, interval_days, next_due_date,
+	          meter_id, threshold_delta, last_anchor_value, created_by)
+	       VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+
+2026-12-18 03:42:36.667 UTC [11179] ERROR:  new row for relation "asset_meters" violates check constraint "ck_asset_meters_odometer_gated"
+2026-12-18 03:42:36.667 UTC [11179] DETAIL:  Failing row contains (5d911037-c806-4ecc-ae63-ef87b48f2194, 3c3c3c3c-3c3c-3c3c-3c3c-3c3c3c3c3c3c, 2026-12-18 03:42:36.667575+00, 2026-12-18 03:42:36.667575+00, 1, 3c3c3c3c-0000-4000-8000-0000000003c1, null, 7f63635b-bd1d-4eb2-9c99-938410a9edca, Engine hours, null, HOURS, h, t, 0.000000, null, null, null).
+2026-12-18 03:42:36.667 UTC [11179] STATEMENT:  INSERT INTO asset_meters (id, tenant_id, asset_id, name, type, unit, is_odometer, created_by)
+	           VALUES (gen_random_uuid(), $1, $2, 'Engine hours', 'HOURS', 'h', true, $3)
+
+2026-12-18 03:42:36.678 UTC [11179] ERROR:  duplicate key value violates unique constraint "uq_asset_meters_tenant_asset_odometer"
+2026-12-18 03:42:36.678 UTC [11179] DETAIL:  Key (tenant_id, asset_id)=(3c3c3c3c-3c3c-3c3c-3c3c-3c3c3c3c3c3c, cd1cefc7-7852-4885-bca2-252b897ad7e5) already exists.
+2026-12-18 03:42:36.678 UTC [11179] STATEMENT:  INSERT INTO asset_meters (id, tenant_id, asset_id, name, type, unit, is_odometer, created_by)
+	           VALUES (gen_random_uuid(), $1, $2, 'Second odometer', 'KM', 'km', true, $3)
+
+2026-12-18 03:42:36.689 UTC [11179] ERROR:  new row for relation "asset_meter_readings" violates check constraint "ck_asset_meter_readings_value"
+2026-12-18 03:42:36.689 UTC [11179] DETAIL:  Failing row contains (6a507aec-003d-4801-8e01-fdbcc5e64d4c, 3c3c3c3c-3c3c-3c3c-3c3c-3c3c3c3c3c3c, 2026-12-18 03:42:36.689707+00, 2026-12-18 03:42:36.689707+00, 1, 3c3c3c3c-0000-4000-8000-0000000003c1, null, 584da1f9-ef8f-4cb3-a4d3-4b1b5d5d55c1, -5.000000, 2026-02-01, MANUAL, null, null, null).
+2026-12-18 03:42:36.689 UTC [11179] STATEMENT:  INSERT INTO asset_meter_readings (id, tenant_id, meter_id, value, effective_date, source, created_by)
+	           VALUES (gen_random_uuid(), $1, $2, -5, '2026-02-01', 'MANUAL', $3)
+
+2026-12-18 03:42:36.700 UTC [11179] ERROR:  new row for relation "asset_meter_readings" violates check constraint "ck_asset_meter_readings_job_link"
+2026-12-18 03:42:36.700 UTC [11179] DETAIL:  Failing row contains (682b1476-574c-45bc-acf9-9d70035545d2, 3c3c3c3c-3c3c-3c3c-3c3c-3c3c3c3c3c3c, 2026-12-18 03:42:36.700637+00, 2026-12-18 03:42:36.700637+00, 1, 3c3c3c3c-0000-4000-8000-0000000003c1, null, 0607cc7d-c9da-45a8-99f8-663080166caf, 100.000000, 2026-02-01, JOB, null, null, null).
+2026-12-18 03:42:36.700 UTC [11179] STATEMENT:  INSERT INTO asset_meter_readings (id, tenant_id, meter_id, value, effective_date, source, created_by)
+	           VALUES (gen_random_uuid(), $1, $2, 100, '2026-02-01', 'JOB', $3)
+
+2026-12-18 03:42:36.711 UTC [11179] ERROR:  new row for relation "asset_meter_readings" violates check constraint "ck_asset_meter_readings_job_link"
+2026-12-18 03:42:36.711 UTC [11179] DETAIL:  Failing row contains (9b5751d1-5557-4d25-98aa-7345dae4922a, 3c3c3c3c-3c3c-3c3c-3c3c-3c3c3c3c3c3c, 2026-12-18 03:42:36.711722+00, 2026-12-18 03:42:36.711722+00, 1, 3c3c3c3c-0000-4000-8000-0000000003c1, null, 69ab4f41-f678-4eb7-8496-d0ac8645aa95, 100.000000, 2026-02-01, MANUAL, a86a7b12-4e50-4a58-866d-d8e3a76684ab, null, null).
+2026-12-18 03:42:36.711 UTC [11179] STATEMENT:  INSERT INTO asset_meter_readings (id, tenant_id, meter_id, value, effective_date, source, work_order_id, created_by)
+	           VALUES (gen_random_uuid(), $1, $2, 100, '2026-02-01', 'MANUAL', $3, $4)
+
+2026-12-18 03:42:36.724 UTC [11179] ERROR:  new row for relation "asset_spares" violates check constraint "ck_asset_spares_qty"
+2026-12-18 03:42:36.724 UTC [11179] DETAIL:  Failing row contains (e30caaa9-f22e-47eb-8293-6571206ef601, 3c3c3c3c-3c3c-3c3c-3c3c-3c3c3c3c3c3c, 2026-12-18 03:42:36.724659+00, 2026-12-18 03:42:36.724659+00, 1, 3c3c3c3c-0000-4000-8000-0000000003c1, null, 76a0f1bb-bf36-4e21-a28a-7e53eb760a78, a607379f-6935-4344-a769-4cd81480624e, 0.000000, null, null).
+2026-12-18 03:42:36.724 UTC [11179] STATEMENT:  INSERT INTO asset_spares (id, tenant_id, asset_id, item_id, qty, created_by)
+	           VALUES (gen_random_uuid(), $1, $2, $3, 0, $4)
+
+2026-12-18 03:42:36.736 UTC [11179] ERROR:  duplicate key value violates unique constraint "uq_asset_spares_tenant_asset_item"
+2026-12-18 03:42:36.736 UTC [11179] DETAIL:  Key (tenant_id, asset_id, item_id)=(3c3c3c3c-3c3c-3c3c-3c3c-3c3c3c3c3c3c, 84136caf-0aa7-47ed-9e1d-be41494533f1, 0263cb9c-b35c-4cf4-ad18-a553327d4540) already exists.
+2026-12-18 03:42:36.736 UTC [11179] STATEMENT:  INSERT INTO asset_spares (id, tenant_id, asset_id, item_id, qty, created_by)
+	           VALUES (gen_random_uuid(), $1, $2, $3, 3, $4)
+
+2026-12-18 03:42:36.745 UTC [11179] ERROR:  new row for relation "asset_tags" violates check constraint "ck_asset_tags_code"
+2026-12-18 03:42:36.745 UTC [11179] DETAIL:  Failing row contains (efee9820-bba8-4453-9261-c2d35ce97c88, 3c3c3c3c-3c3c-3c3c-3c3c-3c3c3c3c3c3c, 2026-12-18 03:42:36.744892+00, 2026-12-18 03:42:36.744892+00, 1, 3c3c3c3c-0000-4000-8000-0000000003c1, null, 6fbff433-bebb-4e47-9300-dcefbe1c2ec5, short, null, null, null).
+2026-12-18 03:42:36.745 UTC [11179] STATEMENT:  INSERT INTO asset_tags (id, tenant_id, asset_id, code, created_by)
+	           VALUES (gen_random_uuid(), $1, $2, 'short', $3)
+
+2026-12-18 03:42:36.763 UTC [11179] ERROR:  duplicate key value violates unique constraint "uq_asset_tags_tenant_code"
+2026-12-18 03:42:36.763 UTC [11179] DETAIL:  Key (tenant_id, code)=(3c3c3c3c-3c3c-3c3c-3c3c-3c3c3c3c3c3c, tag-dup-fixed-signed-token-payload-0123456789abcdef) already exists.
+2026-12-18 03:42:36.763 UTC [11179] STATEMENT:  INSERT INTO asset_tags (id, tenant_id, asset_id, code, created_by)
+	           VALUES (gen_random_uuid(), $1, $2, $3, $4)
+
+2026-12-18 03:42:36.784 UTC [11179] ERROR:  new row for relation "asset_transfers" violates check constraint "ck_asset_transfers_branches"
+2026-12-18 03:42:36.784 UTC [11179] DETAIL:  Failing row contains (83e42770-6e62-4ee8-a884-dec52ac9a48a, 3c3c3c3c-3c3c-3c3c-3c3c-3c3c3c3c3c3c, 2026-12-18 03:42:36.783907+00, 2026-12-18 03:42:36.783907+00, 1, 3c3c3c3c-0000-4000-8000-0000000003c1, null, bc1628e8-e7b2-496d-a00b-51de512dde36, d6e2d0dd-98c6-4830-be24-ae8e143290b6, d6e2d0dd-98c6-4830-be24-ae8e143290b6, Relocation, null, DRAFT, null, null, null, null, null, null, null, null, null, null).
+2026-12-18 03:42:36.784 UTC [11179] STATEMENT:  INSERT INTO asset_transfers
+	         (id, tenant_id, asset_id, from_branch_id, to_branch_id, reason, status,
+	          submitted_at, submitted_by, approved_at, approved_by, rejected_at,
+	          rejected_by, reject_reason, created_by)
+	       VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)
+
+2026-12-18 03:42:36.794 UTC [11179] ERROR:  new row for relation "asset_transfers" violates check constraint "ck_asset_transfers_stamps"
+2026-12-18 03:42:36.794 UTC [11179] DETAIL:  Failing row contains (a7112474-983e-4d4a-90d5-40b43de5cf03, 3c3c3c3c-3c3c-3c3c-3c3c-3c3c3c3c3c3c, 2026-12-18 03:42:36.79393+00, 2026-12-18 03:42:36.79393+00, 1, 3c3c3c3c-0000-4000-8000-0000000003c1, null, e6cd2e69-35c7-4a17-a3ec-f70d8ddb4c39, d6e2d0dd-98c6-4830-be24-ae8e143290b6, e28eec35-d538-456d-b339-51ff9bc351aa, Relocation, null, DRAFT, null, null, 2026-02-01 10:00:00+00, 3c3c3c3c-0000-4000-8000-0000000003c1, null, null, null, null, null, null).
+2026-12-18 03:42:36.794 UTC [11179] STATEMENT:  INSERT INTO asset_transfers
+	         (id, tenant_id, asset_id, from_branch_id, to_branch_id, reason, status,
+	          submitted_at, submitted_by, approved_at, approved_by, rejected_at,
+	          rejected_by, reject_reason, created_by)
+	       VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)
+
+2026-12-18 03:42:36.804 UTC [11179] ERROR:  new row for relation "asset_transfers" violates check constraint "ck_asset_transfers_stamps"
+2026-12-18 03:42:36.804 UTC [11179] DETAIL:  Failing row contains (5f43890d-ab79-4988-a8ba-76b5365594ad, 3c3c3c3c-3c3c-3c3c-3c3c-3c3c3c3c3c3c, 2026-12-18 03:42:36.804206+00, 2026-12-18 03:42:36.804206+00, 1, 3c3c3c3c-0000-4000-8000-0000000003c1, null, b62ca444-8933-4441-aa68-f830b3167b09, d6e2d0dd-98c6-4830-be24-ae8e143290b6, 40acdf67-d0f1-4c4a-b7dd-e6e382dc4188, Relocation, null, APPROVED, null, null, null, null, null, null, null, null, null, null).
+2026-12-18 03:42:36.804 UTC [11179] STATEMENT:  INSERT INTO asset_transfers
+	         (id, tenant_id, asset_id, from_branch_id, to_branch_id, reason, status,
+	          submitted_at, submitted_by, approved_at, approved_by, rejected_at,
+	          rejected_by, reject_reason, created_by)
+	       VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)
+
+2026-12-18 03:42:36.814 UTC [11179] ERROR:  new row for relation "asset_transfers" violates check constraint "ck_asset_transfers_stamps"
+2026-12-18 03:42:36.814 UTC [11179] DETAIL:  Failing row contains (a5927e7f-6758-4811-b4b6-33576e364366, 3c3c3c3c-3c3c-3c3c-3c3c-3c3c3c3c3c3c, 2026-12-18 03:42:36.814487+00, 2026-12-18 03:42:36.814487+00, 1, 3c3c3c3c-0000-4000-8000-0000000003c1, null, 7c3658d1-9be8-4241-bfc3-f062e0727fd7, d6e2d0dd-98c6-4830-be24-ae8e143290b6, 403b65ec-e972-4800-a9da-c5dfb8067eab, Relocation, null, REJECTED, 2026-02-01 08:00:00+00, 3c3c3c3c-0000-4000-8000-0000000003c1, null, null, 2026-02-01 09:00:00+00, 3c3c3c3c-0000-4000-8000-0000000003c1, null, null, null, null).
+2026-12-18 03:42:36.814 UTC [11179] STATEMENT:  INSERT INTO asset_transfers
+	         (id, tenant_id, asset_id, from_branch_id, to_branch_id, reason, status,
+	          submitted_at, submitted_by, approved_at, approved_by, rejected_at,
+	          rejected_by, reject_reason, created_by)
+	       VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)
+
+2026-12-18 03:42:36.824 UTC [11179] ERROR:  new row for relation "asset_transfers" violates check constraint "ck_asset_transfers_stamps"
+2026-12-18 03:42:36.824 UTC [11179] DETAIL:  Failing row contains (09d99529-92f8-40dc-8a73-aaf0eba9ba2a, 3c3c3c3c-3c3c-3c3c-3c3c-3c3c3c3c3c3c, 2026-12-18 03:42:36.824282+00, 2026-12-18 03:42:36.824282+00, 1, 3c3c3c3c-0000-4000-8000-0000000003c1, null, 18c7f48a-2358-4c0b-ba00-af6b1f6f5af3, d6e2d0dd-98c6-4830-be24-ae8e143290b6, 390eed5e-fc8c-4e6e-af82-5b988d4efb35, Relocation, null, APPROVED, 2026-02-01 08:00:00+00, 3c3c3c3c-0000-4000-8000-0000000003c1, 2026-02-01 09:00:00+00, 3c3c3c3c-0000-4000-8000-0000000003c1, 2026-02-01 10:00:00+00, 3c3c3c3c-0000-4000-8000-0000000003c1, both, null, null, null).
+2026-12-18 03:42:36.824 UTC [11179] STATEMENT:  INSERT INTO asset_transfers
+	         (id, tenant_id, asset_id, from_branch_id, to_branch_id, reason, status,
+	          submitted_at, submitted_by, approved_at, approved_by, rejected_at,
+	          rejected_by, reject_reason, created_by)
+	       VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)
+
+2026-12-18 03:42:36.833 UTC [11179] ERROR:  new row for relation "assets" violates check constraint "ck_assets_parent_not_self"
+2026-12-18 03:42:36.833 UTC [11179] DETAIL:  Failing row contains (9259d24a-608a-4d63-b511-478c2882ca3c, 3c3c3c3c-3c3c-3c3c-3c3c-3c3c3c3c3c3c, 2026-12-18 03:42:36.828944+00, 2026-12-18 03:42:36.828944+00, 1, 3c3c3c3c-0000-4000-8000-0000000003c1, EXT-SELF, Asset EXT-SELF, أصل EXT-SELF, 6045353f-f54e-4fe5-a15e-284530c54169, 2026-01-15, 100000.0000, 0.0000, 0.0000, 60, STRAIGHT_LINE, null, d6e2d0dd-98c6-4830-be24-ae8e143290b6, null, ACTIVE, null, null, null, null, null, null, 2027-01-15, null, null, null, null, 9259d24a-608a-4d63-b511-478c2882ca3c).
+2026-12-18 03:42:36.833 UTC [11179] STATEMENT:  UPDATE assets SET parent_asset_id = id WHERE id = $1
+
+2026-12-18 03:42:36.835 UTC [11179] ERROR:  insert or update on table "assets" violates foreign key constraint "fk_assets_cost_center"
+2026-12-18 03:42:36.835 UTC [11179] DETAIL:  Key (cost_center_id, tenant_id)=(00000000-0000-4000-8000-00000000dead, 3c3c3c3c-3c3c-3c3c-3c3c-3c3c3c3c3c3c) is not present in table "cost_centers".
+2026-12-18 03:42:36.835 UTC [11179] STATEMENT:  INSERT INTO assets (id, tenant_id, code, name, name_ar, category_id,
+	              acquisition_date, cost, useful_life_months, branch_id, cost_center_id, created_by)
+	           VALUES (gen_random_uuid(), $1, 'EXT-BADCC', 'x', 'س', $2, '2026-01-15', 100, 60, $3,
+	              '00000000-0000-4000-8000-00000000dead', $4)
+
+ ✓ src/__db__/cmms/cmms-schema.db.spec.ts (32 tests) 435ms
+ ✓ src/__db__/cmms/cmms-reports.db.spec.ts (8 tests) 506ms
+ ✓ src/__db__/cmms/cmms-goldens.db.spec.ts (7 tests) 395ms
+2026-12-18 03:42:41.515 UTC [11266] ERROR:  new row violates row-level security policy for table "maintenance_work_orders"
+2026-12-18 03:42:41.515 UTC [11266] STATEMENT:  INSERT INTO maintenance_work_orders (id, tenant_id, asset_id, order_no, problem, status)
+	         VALUES (gen_random_uuid(), $1, $2, 'MO-FORGE', 'forged', 'REQUESTED')
+
+2026-12-18 03:42:41.521 UTC [11267] ERROR:  new row violates row-level security policy for table "maintenance_plans"
+2026-12-18 03:42:41.521 UTC [11267] STATEMENT:  INSERT INTO maintenance_plans (id, tenant_id, asset_id, name, trigger_type, interval_days, next_due_date)
+	         VALUES (gen_random_uuid(), $1, $2, 'forged plan', 'CALENDAR', 30, '2026-12-31')
+
+2026-12-18 03:42:41.527 UTC [11268] ERROR:  new row violates row-level security policy for table "maintenance_plan_tasks"
+2026-12-18 03:42:41.527 UTC [11268] STATEMENT:  INSERT INTO maintenance_plan_tasks (id, tenant_id, plan_id, seq, title)
+	         VALUES (gen_random_uuid(), $1, $2, 2, 'forged task')
+
+2026-12-18 03:42:41.534 UTC [11269] ERROR:  new row violates row-level security policy for table "maintenance_cost_lines"
+2026-12-18 03:42:41.534 UTC [11269] STATEMENT:  INSERT INTO maintenance_cost_lines (id, tenant_id, work_order_id, line_no, leg_type, partner_id, amount)
+	         VALUES (gen_random_uuid(), $1, $2, 2, 'EXTERNAL', $3, 50)
+
+2026-12-18 03:42:41.540 UTC [11270] ERROR:  new row violates row-level security policy for table "maintenance_work_order_steps"
+2026-12-18 03:42:41.540 UTC [11270] STATEMENT:  INSERT INTO maintenance_work_order_steps (id, tenant_id, work_order_id, source_task_id, seq, title)
+	         VALUES (gen_random_uuid(), $1, $2, $3, 2, 'forged step')
+
+2026-12-18 03:42:41.546 UTC [11271] ERROR:  new row violates row-level security policy for table "asset_meters"
+2026-12-18 03:42:41.546 UTC [11271] STATEMENT:  INSERT INTO asset_meters (id, tenant_id, asset_id, name, type, unit)
+	         VALUES (gen_random_uuid(), $1, $2, 'forged meter', 'HOURS', 'h')
+
+2026-12-18 03:42:41.552 UTC [11272] ERROR:  new row violates row-level security policy for table "asset_meter_readings"
+2026-12-18 03:42:41.552 UTC [11272] STATEMENT:  INSERT INTO asset_meter_readings (id, tenant_id, meter_id, value, effective_date, source)
+	         VALUES (gen_random_uuid(), $1, $2, 300, '2026-04-01', 'MANUAL')
+
+2026-12-18 03:42:41.558 UTC [11273] ERROR:  new row violates row-level security policy for table "asset_spares"
+2026-12-18 03:42:41.558 UTC [11273] STATEMENT:  INSERT INTO asset_spares (id, tenant_id, asset_id, item_id, qty)
+	         VALUES (gen_random_uuid(), $1, $2, $3, 1)
+
+2026-12-18 03:42:41.564 UTC [11274] ERROR:  new row violates row-level security policy for table "asset_transfers"
+2026-12-18 03:42:41.564 UTC [11274] STATEMENT:  INSERT INTO asset_transfers (id, tenant_id, asset_id, from_branch_id, to_branch_id, reason, status)
+	         VALUES (gen_random_uuid(), $1, $2, $3, $4, 'forged move', 'DRAFT')
+
+2026-12-18 03:42:41.572 UTC [11275] ERROR:  new row violates row-level security policy for table "asset_tags"
+2026-12-18 03:42:41.572 UTC [11275] STATEMENT:  INSERT INTO asset_tags (id, tenant_id, asset_id, code)
+	         VALUES (gen_random_uuid(), $1, $2, 'forged-tag-0123456789abcdef')
+
+2026-12-18 03:42:41.658 UTC [11288] ERROR:  permission denied for table maintenance_work_orders
+2026-12-18 03:42:41.658 UTC [11288] STATEMENT:  WITH deleted AS (DELETE FROM maintenance_work_orders WHERE tenant_id = $1 RETURNING 1) SELECT count(*)::int AS n FROM deleted
+
+2026-12-18 03:42:41.685 UTC [11292] ERROR:  permission denied for table maintenance_work_order_steps
+2026-12-18 03:42:41.685 UTC [11292] STATEMENT:  WITH deleted AS (DELETE FROM maintenance_work_order_steps WHERE tenant_id = $1 RETURNING 1) SELECT count(*)::int AS n FROM deleted
+
+2026-12-18 03:42:41.696 UTC [11294] ERROR:  permission denied for table asset_meter_readings
+2026-12-18 03:42:41.696 UTC [11294] STATEMENT:  WITH deleted AS (DELETE FROM asset_meter_readings WHERE tenant_id = $1 RETURNING 1) SELECT count(*)::int AS n FROM deleted
+
+2026-12-18 03:42:41.708 UTC [11296] ERROR:  permission denied for table asset_transfers
+2026-12-18 03:42:41.708 UTC [11296] STATEMENT:  WITH deleted AS (DELETE FROM asset_transfers WHERE tenant_id = $1 RETURNING 1) SELECT count(*)::int AS n FROM deleted
+
+2026-12-18 03:42:41.804 UTC [11310] ERROR:  insert or update on table "maintenance_cost_lines" violates foreign key constraint "fk_maintenance_cost_lines_work_order"
+2026-12-18 03:42:41.804 UTC [11310] DETAIL:  Key (work_order_id, tenant_id)=(f85a3348-0bda-45b4-9035-ec283c4da959, 3c3c3c3c-0000-4000-8000-00000000711b) is not present in table "maintenance_work_orders".
+2026-12-18 03:42:41.804 UTC [11310] STATEMENT:  INSERT INTO maintenance_cost_lines (id, tenant_id, work_order_id, line_no, leg_type, partner_id, amount)
+	         VALUES (gen_random_uuid(), $1, $2, 3, 'EXTERNAL', $3, 10)
+
+ ✓ src/__db__/cmms/cmms-rls.db.spec.ts (10 tests) 605ms
+2026-12-18 03:42:42.362 UTC [11322] ERROR:  duplicate key value violates unique constraint "uq_budgets_one_active"
+2026-12-18 03:42:42.362 UTC [11322] DETAIL:  Key (tenant_id, fiscal_year_id, scope)=(8e8e8e8e-8e8e-8e8e-8e8e-8e8e8e8e8e8e, 01a2873e-b03b-7000-8248-0700295b0789, ACCOUNTS) already exists.
+2026-12-18 03:42:42.362 UTC [11322] STATEMENT:  INSERT INTO budgets (id, tenant_id, code, fiscal_year_id, scope, name, revision_no, status, activated_at, activated_by)
+	         VALUES (gen_random_uuid(), $1, 'BUD-2026-99', $2, 'ACCOUNTS', 'Second active', 1, 'ACTIVE', now(), $3)
+
+ ✓ src/__db__/budgeting/budgeting-rules.spec.ts (20 tests) 483ms
+ ✓ src/__db__/cmms/cmms-workorders.db.spec.ts (13 tests) 349ms
+ ✓ src/__db__/communication/outbox.db.spec.ts (8 tests) 305ms
+ ✓ src/__db__/cmms/cmms-plans.db.spec.ts (11 tests) 279ms
+ ✓ src/__db__/cmms/cmms-transfers.db.spec.ts (8 tests) 165ms
+ ✓ src/__db__/communication/digest-nudges.db.spec.ts (4 tests) 163ms
+ ✓ src/__db__/cmms/cmms-tags.db.spec.ts (7 tests) 112ms
+ ✓ src/__db__/budgeting/spoof.spec.ts (7 tests) 137ms
+ ✓ src/__db__/cmms/cmms-meters.db.spec.ts (6 tests) 123ms
+2026-12-18 03:42:44.973 UTC [11211] ERROR:  new row for relation "custom_field_values" violates check constraint "ck_custom_field_values_one_typed_value"
+2026-12-18 03:42:44.973 UTC [11211] STATEMENT:  
+	          INSERT INTO custom_field_values
+	            (id, tenant_id, entity_type, entity_id, field_id, value_text, value_boolean)
+	          VALUES ($1, erp.current_tenant_id(), 'partners', $2,
+	                  $3, 'text', true)
+	        
+
+2026-12-18 03:42:44.975 UTC [11211] ERROR:  new row for relation "custom_field_values" violates check constraint "ck_custom_field_values_multiselect_shape"
+2026-12-18 03:42:44.975 UTC [11211] STATEMENT:  
+	          INSERT INTO custom_field_values
+	            (id, tenant_id, entity_type, entity_id, field_id, value_json)
+	          VALUES ($1, erp.current_tenant_id(), 'partners', $2,
+	                  $3, '{"not":"an array"}'::jsonb)
+	        
+
+ ✓ src/__db__/configuration/custom-fields.db.spec.ts (14 tests) 112ms
+ ✓ src/__db__/cmms/cmms-spares.db.spec.ts (3 tests) 72ms
+[cmms-explain-budgets] P0 the readings insert:
+Insert on asset_meter_readings  (cost=0.00..0.03 rows=0 width=0)
+  ->  Result  (cost=0.00..0.03 rows=1 width=236)
+[cmms-explain-budgets] P1 the readings log read:
+Limit  (cost=23.88..24.00 rows=49 width=130)
+  ->  Sort  (cost=23.88..24.00 rows=49 width=130)
+        Sort Key: effective_date DESC, created_at DESC
+        ->  Bitmap Heap Scan on asset_meter_readings  (cost=4.79..22.50 rows=49 width=130)
+              Recheck Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (meter_id = '9d8ce9ca-710c-4f64-a89d-73d219de2970'::uuid))
+              ->  Bitmap Index Scan on ix_asset_meter_readings_tenant_meter  (cost=0.00..4.78 rows=49 width=0)
+                    Index Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (meter_id = '9d8ce9ca-710c-4f64-a89d-73d219de2970'::uuid))
+[cmms-explain-budgets] P2 the orders board (status filter):
+Limit  (cost=37.70..37.95 rows=100 width=72)
+  ->  Sort  (cost=37.70..38.45 rows=300 width=72)
+        Sort Key: created_at DESC
+        ->  Bitmap Heap Scan on maintenance_work_orders  (cost=10.48..26.23 rows=300 width=72)
+              Recheck Cond: (tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid)
+              ->  Bitmap Index Scan on ix_maintenance_work_orders_tenant_status  (cost=0.00..10.41 rows=300 width=0)
+                    Index Cond: (tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid)
+[cmms-explain-budgets] P3 the asset-filtered orders leg:
+Limit  (cost=36.99..37.24 rows=100 width=74)
+  ->  Sort  (cost=36.99..37.64 rows=262 width=74)
+        Sort Key: created_at DESC
+        ->  Bitmap Heap Scan on maintenance_work_orders  (cost=10.47..26.97 rows=262 width=74)
+              Recheck Cond: (tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid)
+              Filter: (asset_id = '00d88cf8-86cb-468c-b83d-5867b7bdcc33'::uuid)
+              ->  Bitmap Index Scan on ix_maintenance_work_orders_tenant_status  (cost=0.00..10.41 rows=300 width=0)
+                    Index Cond: (tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid)
+[cmms-explain-budgets] P4 the transfers leg:
+Limit  (cost=13.74..13.89 rows=60 width=101)
+  ->  Sort  (cost=13.74..13.89 rows=60 width=101)
+        Sort Key: created_at DESC
+        ->  Bitmap Heap Scan on asset_transfers  (cost=8.62..11.97 rows=60 width=101)
+              Recheck Cond: (tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid)
+              ->  Bitmap Index Scan on ix_asset_transfers_tenant_to_branch  (cost=0.00..8.60 rows=60 width=0)
+                    Index Cond: (tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid)
+ ✓ src/__db__/cmms/cmms-explain-budgets.db.spec.ts (5 tests) 60ms
+ ✓ src/__db__/communication/explain-budgets.db.spec.ts (4 tests) 53ms
+ ✓ src/__db__/communication/calendar.db.spec.ts (4 tests) 36ms
+ ✓ src/__db__/communication/preferences.db.spec.ts (4 tests) 40ms
+ ✓ src/__db__/communication/inbox.db.spec.ts (3 tests) 16ms
+
+ Test Files  20 passed (20)
+      Tests  178 passed (178)
+   Start at  03:42:29
+   Duration  16.27s (transform 3.10s, setup 0ms, collect 5.77s, tests 4.45s, environment 0ms, prepare 56ms)
+
+2026-12-18 03:42:45.420 UTC [11098] LOG:  received fast shutdown request
+
+2026-12-18 03:42:45.420 UTC [11098] LOG:  aborting any active transactions
+2026-12-18 03:42:45.420 UTC [11288] FATAL:  terminating connection due to administrator command
+2026-12-18 03:42:45.420 UTC [11296] FATAL:  terminating connection due to administrator command
+2026-12-18 03:42:45.421 UTC [11212] FATAL:  terminating connection due to administrator command
+2026-12-18 03:42:45.422 UTC [11294] FATAL:  terminating connection due to administrator command
+2026-12-18 03:42:45.422 UTC [11292] FATAL:  terminating connection due to administrator command
+2026-12-18 03:42:45.423 UTC [11179] FATAL:  terminating connection due to administrator command
+2026-12-18 03:42:45.425 UTC [11098] LOG:  background worker "logical replication launcher" (PID 11104) exited with exit code 1
+2026-12-18 03:42:45.425 UTC [11211] FATAL:  terminating connection due to administrator command
+2026-12-18 03:42:45.432 UTC [11099] LOG:  shutting down
+2026-12-18 03:42:45.432 UTC [11099] LOG:  checkpoint starting: shutdown immediate
+
+(node:11157) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:11157) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-12-18 03:42:45.464 UTC [11099] LOG:  checkpoint complete: wrote 4721 buffers (28.8%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.021 s, sync=0.011 s, total=0.032 s; sync files=4020, longest=0.001 s, average=0.001 s; distance=42796 kB, estimate=42796 kB; lsn=0/3EA9AB8, redo lsn=0/3EA9AB8
+
+2026-12-18 03:42:45.473 UTC [11098] LOG:  database system is shut down
+
+EXIT=0 VERDICT=GREEN(exit=0 summary=0)

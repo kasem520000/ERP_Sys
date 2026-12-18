@@ -459,6 +459,10 @@ describe("PHASE-063 W-230 L6 — the 0231 seeds (the FIVE keys + the flags)", ()
   ];
 
   it("the FIVE keys exist; the drift count is 477 (the zero-drift floor)", async () => {
+    // [dated 2026-12-18 — PHASE-065 W-282: the 0239_growth_grants seed (W-274)
+    // landed the six growth keys (the five growth.* family +
+    // platform.trust.manage) 477 → 483 — this reader's copy lagged the 065
+    // growth waves, the W-189 all-pin-sites law honored at the gates wave.]
     // [dated 2026-12-16 — PHASE-064 W-248: the 0234_ai_grants seed landed the
     // FIVE ai.* keys (ai.copilot.use · ai.ocr.use · ai.suggestions.review ·
     // ai.settings.manage · ai.audit.view) 472 → 477 — every reader of the
@@ -468,7 +472,7 @@ describe("PHASE-063 W-230 L6 — the 0231 seeds (the FIVE keys + the flags)", ()
     const { rows } = await su.query<{ n: number }>(
       "SELECT count(*)::int AS n FROM permissions",
     );
-    expect(rows[0]?.n).toBe(477);
+    expect(rows[0]?.n).toBe(483);
     for (const key of FIVE_KEYS) {
       const found = await su.query<{ key: string }>(
         "SELECT key FROM permissions WHERE key = $1",

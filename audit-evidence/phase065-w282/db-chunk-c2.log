@@ -1,0 +1,124 @@
+
+> @erp/api@0.1.0 test:db /home/z/ERP_Sys/apps/api
+> vitest run --config vitest.db.config.ts src/__db__/platform-ops/status-page.db.spec.ts src/__db__/platform-ops/support-portal.db.spec.ts src/__db__/platform-ops/system-health.db.spec.ts src/__db__/support-review-rls-canary.db.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... ok
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-18 03:29:40.177 UTC [2449] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-18 03:29:40.177 UTC [2449] LOG:  listening on IPv6 address "::1", port 44385
+2026-12-18 03:29:40.177 UTC [2449] LOG:  listening on IPv4 address "127.0.0.1", port 44385
+
+2026-12-18 03:29:40.177 UTC [2449] LOG:  listening on Unix socket "/tmp/.s.PGSQL.44385"
+
+2026-12-18 03:29:40.178 UTC [2452] LOG:  database system was shut down at 2026-12-18 03:29:40 UTC
+
+2026-12-18 03:29:40.180 UTC [2449] LOG:  database system is ready to accept connections
+
+{"level":30,"time":1797564599947,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1797564600121,"service":"erp-api","module":"notifications","channel":"fcm","disabled":true,"msg":"fcm channel DISABLED (FCM_CREDENTIALS unset) — pushes are logged + dropped as ok:false"}
+{"level":30,"time":1797564600728,"service":"erp-api","module":"platform-status","component_key":"w162-api-mxsfjurwjn6w","msg":"status component created"}
+{"level":30,"time":1797564600734,"service":"erp-api","module":"platform-status","component_key":"w162-internal-mxsfjus97qzh","msg":"status component created"}
+{"level":40,"time":1797564600742,"service":"erp-api","module":"platform-status","incident_no":"INC-2026-000001","component_key":"w162-api-mxsfjurwjn6w","msg":"status incident opened"}
+{"level":40,"time":1797564600749,"service":"erp-api","module":"platform-status","incident_no":"INC-2026-000002","component_key":"w162-internal-mxsfjus97qzh","msg":"status incident opened"}
+{"level":30,"time":1797564600783,"service":"erp-api","module":"platform-status","component_id":"01a28733-118f-7000-bd0b-ff913d8b782c","status":"DEGRADED","msg":"status component updated"}
+{"level":40,"time":1797564600804,"service":"erp-api","module":"platform-status","incident_no":"INC-2026-000001","from":"INVESTIGATING","to":"IDENTIFIED","msg":"status incident transitioned"}
+{"level":30,"time":1797564600813,"service":"erp-api","module":"platform-status","incident_no":"INC-2026-000001","msg":"status incident update appended"}
+{"level":40,"time":1797564600818,"service":"erp-api","module":"platform-status","incident_no":"INC-2026-000001","from":"IDENTIFIED","to":"RESOLVED","msg":"status incident transitioned"}
+{"level":30,"time":1797564600848,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ✓ src/__db__/platform-ops/status-page.db.spec.ts (5 tests) 1216ms
+{"level":30,"time":1797564601046,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1797564601225,"service":"erp-api","module":"notifications","channel":"fcm","disabled":true,"msg":"fcm channel DISABLED (FCM_CREDENTIALS unset) — pushes are logged + dropped as ok:false"}
+{"level":30,"time":1797564601468,"service":"erp-api","module":"platform-support","ticket_no":"TCK-2026-000001","msg":"support ticket submitted (public portal)"}
+{"level":30,"time":1797564601483,"service":"erp-api","module":"platform-support","ticket_no":"TCK-2026-000001","msg":"requester reply appended (public portal)"}
+{"level":30,"time":1797564601494,"service":"erp-api","module":"platform-support","ticket_no":"TCK-2026-000002","msg":"support ticket submitted (public portal)"}
+{"level":30,"time":1797564601510,"service":"erp-api","module":"platform-support","ticket_no":"TCK-2026-000001","from":"NEW","to":"OPEN","msg":"support ticket transitioned"}
+{"level":30,"time":1797564601516,"service":"erp-api","module":"platform-support","ticket_no":"TCK-2026-000001","msg":"agent reply appended"}
+{"level":30,"time":1797564601522,"service":"erp-api","module":"platform-support","ticket_no":"TCK-2026-000001","from":"OPEN","to":"RESOLVED","msg":"support ticket transitioned"}
+{"level":30,"time":1797564601526,"service":"erp-api","module":"platform-support","ticket_no":"TCK-2026-000001","from":"RESOLVED","to":"CLOSED","msg":"support ticket transitioned"}
+{"level":30,"time":1797564601543,"service":"erp-api","module":"platform-kb","slug":"w163-kb-probe-mxsfjvepr3j","msg":"kb article created (draft)"}
+{"level":30,"time":1797564601549,"service":"erp-api","module":"platform-kb","slug":"w163-kb-probe-mxsfjvepr3j","from":"DRAFT","to":"PUBLISHED","msg":"kb article transitioned"}
+{"level":30,"time":1797564601565,"service":"erp-api","module":"platform-kb","slug":"w163-kb-probe-mxsfjvepr3j","from":"PUBLISHED","to":"ARCHIVED","msg":"kb article transitioned"}
+{"level":30,"time":1797564601587,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ✓ src/__db__/platform-ops/support-portal.db.spec.ts (4 tests) 707ms
+{"level":30,"time":1797564601801,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1797564601847,"service":"erp-api","module":"notifications","channel":"fcm","disabled":true,"msg":"fcm channel DISABLED (FCM_CREDENTIALS unset) — pushes are logged + dropped as ok:false"}
+{"level":30,"time":1797564601929,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1797564602160,"service":"erp-api","module":"platform-status","component_key":"w164-api-mxsfjvvuh455","msg":"status component created"}
+{"level":40,"time":1797564602166,"service":"erp-api","module":"platform-status","incident_no":"INC-2026-000001","component_key":"w164-api-mxsfjvvuh455","msg":"status incident opened"}
+{"level":40,"time":1797564602171,"service":"erp-api","module":"platform-status","incident_no":"INC-2026-000002","component_key":"w164-api-mxsfjvvuh455","msg":"status incident opened"}
+{"level":40,"time":1797564602177,"service":"erp-api","module":"platform-status","incident_no":"INC-2026-000003","component_key":"w164-api-mxsfjvvuh455","msg":"status incident opened"}
+{"level":40,"time":1797564602182,"service":"erp-api","module":"platform-status","incident_no":"INC-2026-000003","from":"INVESTIGATING","to":"RESOLVED","msg":"status incident transitioned"}
+2026-12-18 03:30:02.330 UTC [2563] ERROR:  update or delete on table "users" violates foreign key constraint "fk_audit_events_actor" on table "audit_events"
+2026-12-18 03:30:02.330 UTC [2563] DETAIL:  Key (id)=(01a28733-16d9-7000-aaea-3f18dda1985c) is still referenced from table "audit_events".
+2026-12-18 03:30:02.330 UTC [2563] STATEMENT:  DELETE FROM users WHERE id = $1
+
+{"level":30,"time":1797564602343,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ✓ src/__db__/platform-ops/system-health.db.spec.ts (4 tests) 727ms
+ ✓ src/__db__/support-review-rls-canary.db.spec.ts (2 tests) 221ms
+
+ Test Files  4 passed (4)
+      Tests  15 passed (15)
+   Start at  03:29:39
+   Duration  23.18s (transform 8.12s, setup 0ms, collect 14.12s, tests 2.87s, environment 0ms, prepare 55ms)
+
+2026-12-18 03:30:02.602 UTC [2449] LOG:  received fast shutdown request
+
+2026-12-18 03:30:02.602 UTC [2449] LOG:  aborting any active transactions
+
+2026-12-18 03:30:02.604 UTC [2449] LOG:  background worker "logical replication launcher" (PID 2455) exited with exit code 1
+
+2026-12-18 03:30:02.605 UTC [2450] LOG:  shutting down
+2026-12-18 03:30:02.605 UTC [2450] LOG:  checkpoint starting: shutdown immediate
+
+2026-12-18 03:30:02.637 UTC [2450] LOG:  checkpoint complete: wrote 4271 buffers (26.1%); 0 WAL file(s) added, 0 removed, 3 recycled; write=0.018 s, sync=0.014 s, total=0.033 s; sync files=4598, longest=0.001 s, average=0.001 s; distance=44836 kB, estimate=44836 kB; lsn=0/40A79D8, redo lsn=0/40A79D8
+
+2026-12-18 03:30:02.647 UTC [2449] LOG:  database system is shut down
+
+EXIT=0 VERDICT=GREEN(exit=0 summary=0)

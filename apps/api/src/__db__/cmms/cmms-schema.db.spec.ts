@@ -1017,6 +1017,13 @@ describe("PHASE-049 W-19 — THE NOTIFICATIONS-CATEGORY UNION ARM (the shared-sc
     // writer lands with the W-220 realtime wave — the 0196 keys-seed-
     // first class: the domain floor + this reader's copy widened in
     // the same increment as the substrate)];
+    // [dated 2026-12-18 — PHASE-065 W-282 (the 065 pin-site-lag repair,
+    // this arm's own law working exactly as authored): the union grows
+    // 26 → 27 members — `growth` joins with 0245 (the announcement
+    // campaigns' in-app inbox rows via the 062 InboxService, D-16's own
+    // surface; both CHECK domains widened at W-276 WITH the writer —
+    // this reader's copy lagged the growth waves, the 065 class, fixed
+    // at the claim site with the dated note)];
     expect([...union].sort()).toEqual([
       "analytics",
       "assets",
@@ -1025,6 +1032,7 @@ describe("PHASE-049 W-19 — THE NOTIFICATIONS-CATEGORY UNION ARM (the shared-sc
       "crm",
       "einvoicing",
       "governance",
+      "growth",
       "hr",
       "installments",
       "invoice_overdue",

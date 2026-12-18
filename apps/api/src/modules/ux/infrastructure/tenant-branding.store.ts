@@ -109,6 +109,39 @@ export async function upsertForTenant(input: UpdateTenantBrandingInput): Promise
   return { ...row, loginConfig: isRecord(row.loginConfig) ? row.loginConfig : {} };
 }
 
+/** The pre-auth resolution materials (the 0242 definer projection
+ * erp.public_branding_by_name's own return shape — THIS store maps the
+ * projection row onto this; the application service's pure composition
+ * floor — resolvePublicSummary — consumes it).
+ *
+ * PHASE-065 (W-282 — the depcruise repair): THIS shape lives HERE —
+ * the store's own return type, reached DOWNWARD by the service (the
+ * store.UserRow class — every sibling service's own pattern). The
+ * W-271 wave had authored it at the application service and THIS
+ * store reached UP for it (a type-only import — still a cycle;
+ * DEPENDENCY_RULES §2.1: cyclic needs move responsibility DOWN). */
+export interface PublicBrandingMaterials {
+  /** The tenant's OWN enabled branding row (the 062 enabled floor held
+   * inside the projection — null when none). */
+  readonly own: {
+    readonly logoStorageKey: string | null;
+    readonly accentPrimary: string | null;
+    readonly accentSecondary: string | null;
+    readonly tagline: string | null;
+  } | null;
+  /** The attributed ACTIVE partner's brand candidate (the earliest
+   * attribution — the projection's deterministic multi-partner pick). */
+  readonly partnerBrand: {
+    readonly primaryColor: string | null;
+    readonly logoUrl: string | null;
+    readonly tagline: string | null;
+  } | null;
+  /** True only when the tenant's CURRENT subscription's plan carries
+   * the platform.theming.branding feature key (the plan floor — the
+   * projection's own bind, disclosed at the function). */
+  readonly planAllows: boolean;
+}
+
 /** The PUBLIC materials read (the login screen's pre-auth read — by
  * tenant NAME; the 0242 SECURITY DEFINER projection
  * erp.public_branding_by_name resolves the tenant + its OWN enabled
@@ -129,7 +162,7 @@ export async function upsertForTenant(input: UpdateTenantBrandingInput): Promise
 export async function readPublicBrandingMaterialsByName(
   db: import("drizzle-orm/node-postgres").NodePgDatabase<typeof import("../../../db/schema")>,
   tenantName: string,
-): Promise<import("../application/tenant-branding-service").PublicBrandingMaterials | null> {
+): Promise<PublicBrandingMaterials | null> {
   const rows = await db.execute<{
     ownLogo: string | null;
     ownPrimary: string | null;

@@ -52,30 +52,14 @@ export interface PublicBrandedSummary {
   readonly source: "tenant" | "partner";
 }
 
-/** The pre-auth resolution materials (the 0242 definer projection
- * erp.public_branding_by_name's own return shape — the store maps the
- * row onto this; the composition is THIS module's pure floor). */
-export interface PublicBrandingMaterials {
-  /** The tenant's OWN enabled branding row (the 062 enabled floor held
-   * inside the projection — null when none). */
-  readonly own: {
-    readonly logoStorageKey: string | null;
-    readonly accentPrimary: string | null;
-    readonly accentSecondary: string | null;
-    readonly tagline: string | null;
-  } | null;
-  /** The attributed ACTIVE partner's brand candidate (the earliest
-   * attribution — the projection's deterministic multi-partner pick). */
-  readonly partnerBrand: {
-    readonly primaryColor: string | null;
-    readonly logoUrl: string | null;
-    readonly tagline: string | null;
-  } | null;
-  /** True only when the tenant's CURRENT subscription's plan carries
-   * the platform.theming.branding feature key (the plan floor — the
-   * projection's own bind, disclosed at the function). */
-  readonly planAllows: boolean;
-}
+/** The pre-auth resolution materials shape (the 0242 definer projection
+ * erp.public_branding_by_name's own return shape) lives DOWN at the
+ * store since PHASE-065 W-282 — the store's own return type
+ * (`store.PublicBrandingMaterials`). The W-271 wave first authored it
+ * HERE and the store's reach UP for it closed a type-only cycle
+ * (DEPENDENCY_RULES §2.1: cyclic needs move responsibility DOWN); this
+ * floor now consumes it through the same downward store import every
+ * sibling service rides (the store.UserRow class). */
 
 /**
  * THE THREE-WAY COMPOSITION (D-10's own law, the pure floor —
@@ -94,7 +78,7 @@ export interface PublicBrandingMaterials {
  *    default brand renders — the 062 behavior verbatim).
  */
 export function resolvePublicSummary(
-  materials: PublicBrandingMaterials | null,
+  materials: store.PublicBrandingMaterials | null,
 ): PublicBrandedSummary | null {
   if (materials === null) {
     // An unknown tenant name — the honest null (no existence oracle).
