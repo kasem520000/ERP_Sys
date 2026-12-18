@@ -1,0 +1,18 @@
+W-284 THE ARCHIVE + THE TAG — the verification record (same-session at the closure head ab159e51 — the program's final archive)
+
+BUILD: 9,582 tracked files at ab159e51 − the THIRTY-ONE standing zips (034_FINAL…064) = 9,551 members + THE COMMIT_HASH FILE FIRST (ab159e516912cc4e6a48e51167858719e2d576ef) = 9,552 entries · 44,091,954 bytes (44.1 MB) ZIP_DEFLATED per explicit ZipInfo entry · ZERO directory entries — FLAT · no zip comment · unzip -t: No errors detected
+
+BYTE-VERIFICATION (from the zip side, against the git blobs at the closure head): 9,551/9,551 ALL BYTE-IDENTICAL (one pass, every member's extracted bytes vs its blob read in order through a single git cat-file --batch stream)
+COMMIT_HASH FIRST: verified (names[0] == COMMIT_HASH, its content == the closure head's full hash ab159e516912cc4e6a48e51167858719e2d576ef — 41 bytes, 40 hex + \n, the 064 shape)
+NO ZIP INSIDE THE ZIP: verified (أرشفة الأرشيف ممنوع) — 0 of 9,552 members end in .zip; the tracked *.zip set == the THIRTY-ONE standing zips exactly, each excluded
+MEMBER COUNT: 9,552 == tracked 9,582 − standing zips 31 + COMMIT_HASH 1 · members sorted, every entry date_time (1980,1,1,0,0,0), every entry compress_type ZIP_DEFLATED (the 064 shape, the W-151 catch carried by construction)
+
+THE CROSS-ARCHIVE PROOF vs the 064 zip: 9,261 common members (excl COMMIT_HASH) — 9,161 byte-identical + the 100 differing == the git-modified window bc1021e9..ab159e51 EXACTLY (zero unexpected mutations; every window-modified common file appears in the differing set) · 290 new members (the window's 291 git-added files − ERP_PLATFORM_PHASE064.zip itself — added at the W-266 commit inside the window, excluded from every archive by the standing-zip law أرشفة الأرشيف ممنوعة; every non-zip window-added file is a new member, EXACTLY — the same disclosure class the W-266 proof carried for its W-246 evidence pair) · 1 retired (the window's one git-deleted file, disclosed: apps/web/app/[locale]/legal/page.tsx — the W-278 legal-library consolidation, the retired member reported, zero silent drops)
+
+THE STANDING ZIPS UNTOUCHED: the THIRTY-ONE standing zips (034_FINAL…064) each compared byte-for-byte against its blob at the closure head AND against its state at the phase/064 tag (every zip's blob identical at both) — 31/31 IDENTICAL (no archive-in-archive, no re-compression); the standing 064 zip's own COMMIT_HASH re-read from disk still equals its content cut bc1021e9 — the standing archive's stamp intact
+
+THE THIRTY-SECOND STANDING ZIP: ERP_PLATFORM_PHASE065.zip itself lands at this W-284 commit (never inside itself)
+
+THE TAG phase/065 at the archive commit (DELIVERY, never acceptance — the standing ruling)
+
+The builder's own honest notes (the 44.1 MB artifact comfortably inside the 100 MB pre-receive floor; the one structural offset in the cross-archive proof is the 064 zip itself — a window-added file the standing-zip law excludes from every archive, disclosed above; the first pass's one "unexpected" was COMMIT_HASH itself — each archive's own closure-head stamp, excluded from the common-member comparison exactly as the W-266 proof's own shape implies; the builder + verifier were ad-hoc python3/zipfile scripts run outside the repo — only this log is the record; the program's first retired member appears this phase and is disclosed above, not dropped).
