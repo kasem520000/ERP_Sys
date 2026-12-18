@@ -216,6 +216,22 @@ export const FEATURE_DEPS: Readonly<Record<string, readonly string[]>> = Object.
   // precedent).
   "growth.referrals": [],
   "growth.tips": [],
+  // PHASE-066 (W-286 — T-01, the foundation wave, dated 2026-12-18):
+  // the IFRS Advanced Compliance I family (CR-42 — the measurement/
+  // provision family): TWO family flags, BOTH underscore-segment keys
+  // (the F1/0006 key-shape floor — the 0232 correction class pinned
+  // at the FIRST authoring, never a re-learned lesson): ifrs.
+  // measurements is the measurement family (the related parties ·
+  // the government grants · the HFS/IP asset extensions · the goodwill
+  // · the impairment · the provisions · the going concern · the ECL
+  // engine — BUSINESS + ENTERPRISE, 0253 §2; the starter tier is the
+  // declared neutral zero) · ifrs.disclosures is the disclosure-pack
+  // family (the IFRS report contracts' read plane — ENTERPRISE ONLY,
+  // 0253 §2). The permissions themselves ride the ELEVEN ifrs.* keys
+  // (0253 §1 — hyphens the standing permission convention; the F1 law
+  // binds these FEATURE keys only).
+  "ifrs.measurements": [],
+  "ifrs.disclosures": [],
   // purchasing
   "purchasing.requests": ["items.item_master"],
   "purchasing.orders": ["purchasing.requests", "partners.directory"],

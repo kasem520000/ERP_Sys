@@ -354,6 +354,20 @@ const PERMISSION_SEED_MIGRATIONS: readonly string[] = [
   // platform_admin template grants ONLY per the phase doc §4 law —
   // the routes bind at the service waves).
   "apps/api/migrations/0239_growth_grants.sql",
+  // PHASE-066 (W-286 — T-01, the foundation wave, 2026-12-18): 0253
+  // seeds the ELEVEN IFRS keys (matrix §3.42; 483 → 494) —
+  // ifrs.related-parties.manage · ifrs.grants.manage ·
+  // ifrs.held-for-sale.manage · ifrs.investment-property.manage ·
+  // ifrs.goodwill.manage · ifrs.provisions.manage ·
+  // ifrs.impairment.manage · ifrs.impairment.approve ·
+  // ifrs.going-concern.manage · ifrs.disclosures.read ·
+  // ifrs.ecl.manage (the 0215/0228/0231/0234/0239 grants-block shape,
+  // keys-seed-first; the routes bind at the service waves). Role
+  // grants: the owner template holds ALL ELEVEN; the accountant the
+  // TEN manage/read keys (the SoD split: ifrs.impairment.approve rides
+  // the owner ONLY); ifrs.disclosures.read also rides the viewer
+  // template — the D-10 law.
+  "apps/api/migrations/0253_ifrs_grants.sql",
 ];
 
 export async function main(): Promise<void> {

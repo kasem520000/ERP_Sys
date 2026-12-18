@@ -98,6 +98,19 @@ const NO_UPDATE_GRANT = new Set([
   // outright).
   "reward_credits",
   "usage_events",
+  // PHASE-066 (W-286, migrations 0249/0250/0252 — the 065 growth-ledger
+  // append-only precedent class carried): the IFRS family's THREE
+  // append-only fact ledgers — the provision-movement ledger (D-03:
+  // addition/use/release/reversal movements; corrections are reversing
+  // movements, never edits) + the impairment-test result ledger (D-03:
+  // a test row is a result written once — re-tests and corrections are
+  // NEW rows, the no-last-write-wins law) + the ECL run ledger (D-03:
+  // a run row is a fact — the DRAFT worksheet snapshot, the COMPLETED
+  // run with its engine journal, or the BR-113 REFUSED row) — INSERT +
+  // SELECT only (any UPDATE is grant-denied outright).
+  "provision_movements",
+  "impairment_tests",
+  "ecl_runs",
   // PHASE-058 (W-133, migration 0185): the append-only signature evidence
   // ledger — INSERT + SELECT only, the 055 webhook-deliveries class
   // verbatim (any UPDATE is grant-denied outright).
@@ -5796,6 +5809,190 @@ async function seedFixtures(superuser: {
     [TENANT_A, TENANT_B],
   );
 
+  // PHASE-066 (W-286, dated 2026-12-18 — same increment as the registry
+  // widening, the missed-triple lesson honored FROM THE FIRST
+  // increment): the IFRS Advanced Compliance I family's ELEVEN
+  // tenant-scoped tables' fixture rows (the 6600000N id block — CR-42,
+  // the D-02 tenant-plane law): the estimate-family five (the IAS 24
+  // relation + the IAS 20 grant + the IAS 37 provision + its append-
+  // only ADDITION movement + the disclosure-only contingency) + the
+  // impairment family three (the approved CGU + the append-only
+  // COMPLETED asset test over the 0037 isolation truck [carrying
+  // 12,000 vs recoverable 11,000 → the 1,000 impairment shape] + the
+  // D-07 zero goodwill row [the honest empty-capable state until 067])
+  // + the IAS 1 assessment over the 2026-01 period + the ECL pair (the
+  // evidenced not_due rate + the DRAFT worksheet-snapshot run).
+  await superuser.query(
+    `INSERT INTO related_party_relations (id, tenant_id, created_by, code, party_type,
+        party_ref, related_type, related_party_ref, relation_details, share_pct,
+        evidence, status)
+     VALUES
+       ('66000001-0000-4000-8000-000000000001', $1,
+        'eeeeeeee-0000-4000-8000-000000000001', 'RPR-001', 'PARTNER',
+        'b5b5b5b5-0000-4000-8000-000000000001', 'OWNERSHIP', NULL,
+        'the fixture relation', 55.00, 'the fixture relation evidence', 'ACTIVE'),
+       ('66000001-0000-4000-8000-000000000002', $2,
+        'eeeeeeee-0000-4000-8000-000000000002', 'RPR-001', 'PARTNER',
+        'b5b5b5b5-0000-4000-8000-000000000002', 'OWNERSHIP', NULL,
+        'the fixture relation', 55.00, 'the fixture relation evidence', 'ACTIVE')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO government_grants (id, tenant_id, created_by, code, grantor,
+        description, amount, currency_code, recognition_method, vesting_months,
+        conditions, condition_status, forfeiture_risk, source_evidence, status)
+     VALUES
+       ('66000002-0000-4000-8000-000000000001', $1,
+        'eeeeeeee-0000-4000-8000-000000000001', 'GRANT-001',
+        'the fixture ministry', 'the fixture grant', 100000, 'SAR',
+        'DEFERRED_INCOME', 24, '{}'::jsonb, 'MET', false,
+        'the fixture grant evidence', 'ACTIVE'),
+       ('66000002-0000-4000-8000-000000000002', $2,
+        'eeeeeeee-0000-4000-8000-000000000002', 'GRANT-001',
+        'the fixture ministry', 'the fixture grant', 100000, 'SAR',
+        'DEFERRED_INCOME', 24, '{}'::jsonb, 'MET', false,
+        'the fixture grant evidence', 'ACTIVE')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO provisions (id, tenant_id, created_by, code, type, description,
+        measurement_basis, amount, currency_code, recognition_checklist,
+        source_evidence, status)
+     VALUES
+       ('66000003-0000-4000-8000-000000000001', $1,
+        'eeeeeeee-0000-4000-8000-000000000001', 'PROV-001', 'litigation',
+        'the fixture provision', 'the expected-value basis', 50000, 'SAR',
+        '{}'::jsonb, 'the fixture provision evidence', 'ACTIVE'),
+       ('66000003-0000-4000-8000-000000000002', $2,
+        'eeeeeeee-0000-4000-8000-000000000002', 'PROV-001', 'litigation',
+        'the fixture provision', 'the expected-value basis', 50000, 'SAR',
+        '{}'::jsonb, 'the fixture provision evidence', 'ACTIVE')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO provision_movements (id, tenant_id, provision_id, kind, amount,
+        note, moved_at)
+     VALUES
+       ('66000004-0000-4000-8000-000000000001', $1,
+        '66000003-0000-4000-8000-000000000001', 'ADDITION', 50000,
+        'the fixture addition', '2026-01-31T00:00:00Z'),
+       ('66000004-0000-4000-8000-000000000002', $2,
+        '66000003-0000-4000-8000-000000000002', 'ADDITION', 50000,
+        'the fixture addition', '2026-01-31T00:00:00Z')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO contingencies (id, tenant_id, created_by, code, nature,
+        description, possible_outflow, amount_estimate, currency_code,
+        source_evidence, status)
+     VALUES
+       ('66000005-0000-4000-8000-000000000001', $1,
+        'eeeeeeee-0000-4000-8000-000000000001', 'CTG-001', 'the fixture claim',
+        'the fixture contingency', 'POSSIBLE', 25000, 'SAR',
+        'the fixture contingency evidence', 'ACTIVE'),
+       ('66000005-0000-4000-8000-000000000002', $2,
+        'eeeeeeee-0000-4000-8000-000000000002', 'CTG-001', 'the fixture claim',
+        'the fixture contingency', 'POSSIBLE', 25000, 'SAR',
+        'the fixture contingency evidence', 'ACTIVE')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO cgus (id, tenant_id, created_by, code, name, name_ar, description,
+        status, approved_by, approved_at)
+     VALUES
+       ('66000006-0000-4000-8000-000000000001', $1,
+        'eeeeeeee-0000-4000-8000-000000000001', 'CGU-001', 'Fixture unit',
+        'وحدة قياس', 'the fixture CGU', 'ACTIVE',
+        'eeeeeeee-0000-4000-8000-000000000001', '2026-01-05T00:00:00Z'),
+       ('66000006-0000-4000-8000-000000000002', $2,
+        'eeeeeeee-0000-4000-8000-000000000002', 'CGU-001', 'Fixture unit',
+        'وحدة قياس', 'the fixture CGU', 'ACTIVE',
+        'eeeeeeee-0000-4000-8000-000000000002', '2026-01-05T00:00:00Z')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO impairment_tests (id, tenant_id, created_by, code, test_type,
+        asset_id, cgu_id, indicator_checklist, fvlcts_amount, viu_amount,
+        recoverable_amount, carrying_amount, impairment_amount, reversal_amount,
+        result_rows, status)
+     VALUES
+       ('66000007-0000-4000-8000-000000000001', $1,
+        'eeeeeeee-0000-4000-8000-000000000001', 'IMP-001', 'ASSET',
+        'fa1a1a1a-0000-4000-8000-000000000001', NULL, '{}'::jsonb, 11000, NULL,
+        11000, 12000, 1000, 0, '[]'::jsonb, 'COMPLETED'),
+       ('66000007-0000-4000-8000-000000000002', $2,
+        'eeeeeeee-0000-4000-8000-000000000002', 'IMP-001', 'ASSET',
+        'fa1a1a1a-0000-4000-8000-000000000002', NULL, '{}'::jsonb, 11000, NULL,
+        11000, 12000, 1000, 0, '[]'::jsonb, 'COMPLETED')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO goodwill_records (id, tenant_id, created_by, code, cgu_id,
+        description, gross_amount, accumulated_impairment, status)
+     VALUES
+       ('66000008-0000-4000-8000-000000000001', $1,
+        'eeeeeeee-0000-4000-8000-000000000001', 'GW-001',
+        '66000006-0000-4000-8000-000000000001', 'the fixture goodwill', 0, 0,
+        'ACTIVE'),
+       ('66000008-0000-4000-8000-000000000002', $2,
+        'eeeeeeee-0000-4000-8000-000000000002', 'GW-001',
+        '66000006-0000-4000-8000-000000000002', 'the fixture goodwill', 0, 0,
+        'ACTIVE')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO going_concern_assessments (id, tenant_id, created_by, code,
+        period_id, indicator_checklist, management_evaluation, evidence,
+        conclusion, disclosure_draft, risk_register_link, status)
+     VALUES
+       ('66000009-0000-4000-8000-000000000001', $1,
+        'eeeeeeee-0000-4000-8000-000000000001', 'GC-001',
+        'c2c2c2c2-0000-4000-8000-000000000001', '{}'::jsonb,
+        'the fixture management evaluation', '{}'::jsonb, 'GOING_CONCERN', NULL,
+        'the fixture risk-register link', 'COMPLETED'),
+       ('66000009-0000-4000-8000-000000000002', $2,
+        'eeeeeeee-0000-4000-8000-000000000002', 'GC-001',
+        'c2c2c2c2-0000-4000-8000-000000000002', '{}'::jsonb,
+        'the fixture management evaluation', '{}'::jsonb, 'GOING_CONCERN', NULL,
+        'the fixture risk-register link', 'COMPLETED')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO ecl_rates (id, tenant_id, created_by, bucket, loss_rate,
+        source_evidence, effective_from)
+     VALUES
+       ('6600000a-0000-4000-8000-000000000001', $1,
+        'eeeeeeee-0000-4000-8000-000000000001', 'not_due', 1.500000,
+        'the fixture evidenced rate', '2026-01-01'),
+       ('6600000a-0000-4000-8000-000000000002', $2,
+        'eeeeeeee-0000-4000-8000-000000000002', 'not_due', 1.500000,
+        'the fixture evidenced rate', '2026-01-01')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO ecl_runs (id, tenant_id, created_by, code, as_of, status,
+        total_allowance, charge_amount, release_amount, journal_id, matrix_snapshot)
+     VALUES
+       ('6600000b-0000-4000-8000-000000000001', $1,
+        'eeeeeeee-0000-4000-8000-000000000001', 'ECL-001', '2026-01-31', 'DRAFT',
+        0, 0, 0, NULL, '{}'::jsonb),
+       ('6600000b-0000-4000-8000-000000000002', $2,
+        'eeeeeeee-0000-4000-8000-000000000002', 'ECL-001', '2026-01-31', 'DRAFT',
+        0, 0, 0, NULL, '{}'::jsonb)
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+
   // -- seedFixtures end --
 
 }
@@ -5916,6 +6113,54 @@ const OWN_ROW: Record<string, [string, string]> = {
   usage_events: [
     "65000004-0000-4000-8000-000000000001",
     "65000004-0000-4000-8000-000000000002",
+  ],
+  // PHASE-066 (W-286, dated 2026-12-18 — same increment as the registry
+  // widening, the missed-triple lesson honored FROM THE FIRST
+  // increment): the IFRS Advanced Compliance I family's ELEVEN
+  // tables' own-row pair (the 6600000N id block).
+  related_party_relations: [
+    "66000001-0000-4000-8000-000000000001",
+    "66000001-0000-4000-8000-000000000002",
+  ],
+  government_grants: [
+    "66000002-0000-4000-8000-000000000001",
+    "66000002-0000-4000-8000-000000000002",
+  ],
+  provisions: [
+    "66000003-0000-4000-8000-000000000001",
+    "66000003-0000-4000-8000-000000000002",
+  ],
+  provision_movements: [
+    "66000004-0000-4000-8000-000000000001",
+    "66000004-0000-4000-8000-000000000002",
+  ],
+  contingencies: [
+    "66000005-0000-4000-8000-000000000001",
+    "66000005-0000-4000-8000-000000000002",
+  ],
+  cgus: [
+    "66000006-0000-4000-8000-000000000001",
+    "66000006-0000-4000-8000-000000000002",
+  ],
+  impairment_tests: [
+    "66000007-0000-4000-8000-000000000001",
+    "66000007-0000-4000-8000-000000000002",
+  ],
+  goodwill_records: [
+    "66000008-0000-4000-8000-000000000001",
+    "66000008-0000-4000-8000-000000000002",
+  ],
+  going_concern_assessments: [
+    "66000009-0000-4000-8000-000000000001",
+    "66000009-0000-4000-8000-000000000002",
+  ],
+  ecl_rates: [
+    "6600000a-0000-4000-8000-000000000001",
+    "6600000a-0000-4000-8000-000000000002",
+  ],
+  ecl_runs: [
+    "6600000b-0000-4000-8000-000000000001",
+    "6600000b-0000-4000-8000-000000000002",
   ],
   // PHASE-059 (W-153, dated 2026-12-09 — same increment as the registry
   // widening, the 056 W-97/057 W-117/058 W-133 lesson honored): the
@@ -7208,6 +7453,86 @@ const MISMATCHED_INSERT: Record<string, string> = {
      (id, tenant_id, event_key, module)
      VALUES ('65000004-3000-4000-8000-000000000003', $1, 'module.activity',
              'billing')`,
+  // PHASE-066 (W-286, dated 2026-12-18 — same increment as the registry
+  // widening): the IFRS family's ELEVEN mismatched-tenant attack rows
+  // (the 6600000N-3000 id block; the FK refs point at TENANT B's own
+  // fixtures — the 054 partner, the 0037 isolation truck, the IFRS
+  // provision/CGU fixtures, the 0009 fiscal period — so the composite
+  // FKs resolve and the RLS mismatch is the actual 42501, the 058
+  // W-133 pattern carried; the fresh codes/buckets keep the uniques
+  // clear so the denial is never the unique).
+  related_party_relations: `INSERT INTO related_party_relations
+     (id, tenant_id, created_by, code, party_type, party_ref, related_type,
+      relation_details, share_pct, evidence, status)
+     VALUES ('66000001-3000-4000-8000-000000000003', $1,
+             'eeeeeeee-0000-4000-8000-000000000002', 'RPR-ATTACK', 'PARTNER',
+             'b5b5b5b5-0000-4000-8000-000000000002', 'OWNERSHIP',
+             'injected relation', 10.00, 'attack evidence', 'ACTIVE')`,
+  government_grants: `INSERT INTO government_grants
+     (id, tenant_id, created_by, code, grantor, description, amount,
+      currency_code, recognition_method, source_evidence, status)
+     VALUES ('66000002-3000-4000-8000-000000000003', $1,
+             'eeeeeeee-0000-4000-8000-000000000002', 'GRANT-X',
+             'the attack ministry', 'injected grant', 1000, 'SAR',
+             'DEDUCTION_FROM_ASSET', 'attack evidence', 'DRAFT')`,
+  provisions: `INSERT INTO provisions
+     (id, tenant_id, created_by, code, type, description, measurement_basis,
+      amount, currency_code, source_evidence, status)
+     VALUES ('66000003-3000-4000-8000-000000000003', $1,
+             'eeeeeeee-0000-4000-8000-000000000002', 'PROV-X', 'restructuring',
+             'injected provision', 'the attack basis', 1000, 'SAR',
+             'attack evidence', 'DRAFT')`,
+  provision_movements: `INSERT INTO provision_movements
+     (id, tenant_id, provision_id, kind, amount, note, moved_at)
+     VALUES ('66000004-3000-4000-8000-000000000003', $1,
+             '66000003-0000-4000-8000-000000000002', 'ADDITION', 1000,
+             'injected movement', '2026-02-01T00:00:00Z')`,
+  contingencies: `INSERT INTO contingencies
+     (id, tenant_id, created_by, code, nature, description, possible_outflow,
+      amount_estimate, currency_code, source_evidence, status)
+     VALUES ('66000005-3000-4000-8000-000000000003', $1,
+             'eeeeeeee-0000-4000-8000-000000000002', 'CTG-X', 'the attack claim',
+             'injected contingency', 'POSSIBLE', 1000, 'SAR',
+             'attack evidence', 'DRAFT')`,
+  cgus: `INSERT INTO cgus
+     (id, tenant_id, created_by, code, name, description, status, approved_by,
+      approved_at)
+     VALUES ('66000006-3000-4000-8000-000000000003', $1,
+             'eeeeeeee-0000-4000-8000-000000000002', 'CGU-X', 'attack unit',
+             'injected CGU', 'DRAFT', NULL, NULL)`,
+  impairment_tests: `INSERT INTO impairment_tests
+     (id, tenant_id, created_by, code, test_type, asset_id, cgu_id,
+      indicator_checklist, recoverable_amount, carrying_amount, status)
+     VALUES ('66000007-3000-4000-8000-000000000003', $1,
+             'eeeeeeee-0000-4000-8000-000000000002', 'IMP-X', 'ASSET',
+             'fa1a1a1a-0000-4000-8000-000000000002', NULL, '{}'::jsonb, 500,
+             600, 'DRAFT')`,
+  goodwill_records: `INSERT INTO goodwill_records
+     (id, tenant_id, created_by, code, cgu_id, description, gross_amount,
+      accumulated_impairment, status)
+     VALUES ('66000008-3000-4000-8000-000000000003', $1,
+             'eeeeeeee-0000-4000-8000-000000000002', 'GW-X',
+             '66000006-0000-4000-8000-000000000002', 'injected goodwill', 0, 0,
+             'DRAFT')`,
+  going_concern_assessments: `INSERT INTO going_concern_assessments
+     (id, tenant_id, created_by, code, period_id, indicator_checklist,
+      management_evaluation, evidence, conclusion, status)
+     VALUES ('66000009-3000-4000-8000-000000000003', $1,
+             'eeeeeeee-0000-4000-8000-000000000002', 'GC-X',
+             'c2c2c2c2-0000-4000-8000-000000000002', '{}'::jsonb,
+             'injected evaluation', '{}'::jsonb, 'GOING_CONCERN', 'DRAFT')`,
+  ecl_rates: `INSERT INTO ecl_rates
+     (id, tenant_id, created_by, bucket, loss_rate, source_evidence,
+      effective_from)
+     VALUES ('6600000a-3000-4000-8000-000000000003', $1,
+             'eeeeeeee-0000-4000-8000-000000000002', '1_30', 2.500000,
+             'attack evidenced rate', '2026-02-01')`,
+  ecl_runs: `INSERT INTO ecl_runs
+     (id, tenant_id, created_by, code, as_of, status, total_allowance,
+      charge_amount, release_amount, journal_id, matrix_snapshot)
+     VALUES ('6600000b-3000-4000-8000-000000000003', $1,
+             'eeeeeeee-0000-4000-8000-000000000002', 'ECL-ATTACK-1',
+             '2026-02-28', 'DRAFT', 0, 0, 0, NULL, '{}'::jsonb)`,
   // PHASE-059 (W-153, dated 2026-12-09 — same increment as the registry
   // widening): the mismatched-tenant attack rows (the 5900000N-3000 id
   // block; the quotas row attacks the strict tenant unique's OWN GUC

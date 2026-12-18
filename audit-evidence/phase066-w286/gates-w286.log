@@ -1,0 +1,41 @@
+=== PHASE-066 W-286 (T-01 — the foundation) THE VERIFICATION GATES — 2026-12-18T23:05:00Z ===
+=== GATE 1: check:permissions-drift (the zero-drift law — seed = matrix, both sides together) ===
+
+> erp-platform@0.1.0 check:permissions-drift /home/z/ERP_Sys
+> tsx scripts/check-permissions-drift.ts
+
+[permissions-drift] OK — matrix 494 keys, seed 494 keys
+EXIT=0
+
+=== GATE 2: docs:validate (the 35-check canon) ===
+PASS  8c. the three first-round audit reports + the two v3.1 layer files + the v3.2 residual file preserved under planning/gap-analysis/
+PASS  8d. v3.2 residual-layer artifacts (Layer-3 file R-01..R-15 + directive + CR-49..52 + roadmap §6.5/548)
+
+35/35 checks passed.
+
+=== GATE 3: check:id-ledger (the claims G-81...G-84 + BR-109...BR-113 reserved ATOMIC with the W-296 writer) ===
+
+[check-id-ledger] implemented: G 79 · INV 45 · BR 108 | reservations: 9 phases, 9 ids | phase docs scanned: 68 (95 claim ids, 2517 reference ids)
+[check-id-ledger] 0 errors, 0 warning(s) — OK
+
+=== GATE 4: typecheck (the heap-2560 memory law, the preview-stopped gates window) ===
+$ cd apps/api && NODE_OPTIONS=--max-old-space-size=2560 ./node_modules/.bin/tsc --noEmit -p tsconfig.json
+EXIT=0 — 0 errors (zero output)
+
+=== THE W-286 CONSTANTS (verified from the live CLIs above) ===
+- the migration chain 248 → 253 (FIVE slots: 0249_ifrs_measurement_core · 0250_ifrs_impairment_family · 0251_ifrs_going_concern · 0252_ifrs_ecl · 0253_ifrs_grants)
+- ELEVEN RLS'd tenant tables + the assets additive columns (IFRS 5 HFS + IAS 40 IP)
+- ENTITY_CATALOG 504 → 515 · TENANT_TABLES_REGISTRY 466 → 477 · the permissions drift 483 → 494 (matrix 494 = seed 494)
+- the ELEVEN ifrs keys + the TWO feature flags (ifrs.measurements business+enterprise · ifrs.disclosures enterprise only)
+- the journal: 253 entries, idx continues from 248, manifest = files = journal (parity verified)
+- DB suites NOT run (the embedded-postgres provisioning rides the full-gates wave W-298 per the master plan §5)
+
+=== THE BONUS GATES (beyond the mandated four, disclosed — the touched-family law) ===
+- lint (the touched TS files — the six changed files): eslint exit 0, zero problems
+  (apps/api: schema.ts · migrations.ts · feature-catalog.ts · permissions-drift.ts · tables.registry.ts · identity-isolation.db.spec.ts)
+- check:no-fabricated-rates: OK — 63 production source files scanned, zero numeric rate
+  literals (the new ifrs migrations carry NO default rates; every loss rate is tenant
+  data with its NOT-NULL cited source — the D-05/BR-113 law at the schema floor)
+- the SQL sanity fold: all FIVE migrations paren-balanced (code + comments); the journal
+  = the manifest = the files on disk (253 tags, parity verified); 11 apply_tenant_policy
+  calls across 0249/0250/0251/0252; the schema_version markers 249…253 all present

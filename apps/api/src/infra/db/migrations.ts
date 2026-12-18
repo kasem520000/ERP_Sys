@@ -1691,6 +1691,31 @@ export const MIGRATIONS: readonly string[] = [
   // ZERO table grants). erp_definer-owned (the BYPASSRLS definer
   // role — the 0240 ownership law), EXECUTE to erp_app only.
   "0248_referral_console_register",
+  // PHASE-066 (W-286 — T-01, the foundation wave, dated 2026-12-18;
+  // CR-42 — the master plan's D-01 envelope, the 065 four-slot
+  // precedent): the FIVE slots 0249…0253, strictly increasing, this
+  // same increment with the _journal.json entries + the Drizzle
+  // mirrors — 0249 the estimate-family core (related_party_relations ·
+  // government_grants · provisions · provision_movements [append-only,
+  // D-03] · contingencies [disclosure-only, never recognized]) · 0250
+  // the impairment family (cgus + impairment_tests [append-only result
+  // rows, D-03] + goodwill_records [D-07 empty-capable] + the assets
+  // additive columns for IFRS 5 held-for-sale + IAS 40 investment
+  // property) · 0251 the going-concern assessment register (D-16) ·
+  // 0252 the ECL pair (ecl_rates [the ar.aging buckets VERBATIM, the
+  // D-13 DATA-SLOT law + the NOT-NULL source evidence — the BR-113
+  // worksheet law] + ecl_runs [append-only, D-03]) · 0253 the
+  // data-only grants block (the ELEVEN ifrs keys + the TWO feature
+  // flags ifrs.measurements + ifrs.disclosures + the role-template
+  // grants + the plan array_cat — the 0239 pattern verbatim). The
+  // catalog 504 → 515 · TENANT_TABLES_REGISTRY 466 → 477 · the drift
+  // 483 → 494 (zero-drift from the first increment) · ROUTE_PERMISSIONS
+  // 1,822 UNCHANGED (keys-seed-first).
+  "0249_ifrs_measurement_core",
+  "0250_ifrs_impairment_family",
+  "0251_ifrs_going_concern",
+  "0252_ifrs_ecl",
+  "0253_ifrs_grants",
 ];
 
 /**

@@ -1736,6 +1736,41 @@
       "when": 1797518400000,
       "tag": "0248_referral_console_register",
       "breakpoints": true
+    },
+    {
+      "idx": 249,
+      "version": "7",
+      "when": 1797564000000,
+      "tag": "0249_ifrs_measurement_core",
+      "breakpoints": true
+    },
+    {
+      "idx": 250,
+      "version": "7",
+      "when": 1797567600000,
+      "tag": "0250_ifrs_impairment_family",
+      "breakpoints": true
+    },
+    {
+      "idx": 251,
+      "version": "7",
+      "when": 1797571200000,
+      "tag": "0251_ifrs_going_concern",
+      "breakpoints": true
+    },
+    {
+      "idx": 252,
+      "version": "7",
+      "when": 1797574800000,
+      "tag": "0252_ifrs_ecl",
+      "breakpoints": true
+    },
+    {
+      "idx": 253,
+      "version": "7",
+      "when": 1797578400000,
+      "tag": "0253_ifrs_grants",
+      "breakpoints": true
     }
   ],
   "version": "7"

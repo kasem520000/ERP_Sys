@@ -988,6 +988,38 @@ export const TENANT_TABLES_REGISTRY: readonly RegisteredTenantTable[] = [
   { table: "reward_credits" },
   { table: "growth_settings" },
   { table: "usage_events" },
+  // PHASE-066 (W-286 — migrations 0249/0250/0251/0252, the same-increment
+  // law carried): the IFRS Advanced Compliance I family's ELEVEN
+  // tenant-scoped tables (CR-42 — the D-02 tenant-plane law: ALL ELEVEN
+  // are the tenant's own compliance data; NO platform-plane register
+  // this phase): the estimate-family five (the IAS 24 relation graph +
+  // the IAS 20 grants + the IAS 37 provisions + the append-only
+  // provision-movement ledger + the disclosure-only contingencies) +
+  // the impairment family three (the CGU register with the D-15
+  // approval gate + the append-only impairment-test result ledger +
+  // the D-07 empty-capable goodwill register — the assets additive
+  // columns for IFRS 5/IAS 40 ride the EXISTING assets row above,
+  // never a new registry member) + the IAS 1 going-concern assessment +
+  // the ECL pair (the evidenced rate register + the append-only run
+  // ledger). NO app-role DELETE on any of the eleven (the three
+  // append-only fact ledgers — provision_movements · impairment_tests
+  // · ecl_runs — are INSERT + SELECT only, the reward_credits/
+  // usage_events class; the eight registers carry RETIRED/CLOSED
+  // terminals as UPDATEs, never deletes). The A5 arm asserts the
+  // grant-denial shape on all eleven; the A4 UPDATE-denial arm carries
+  // the three append-only ledgers in the NO_UPDATE_GRANT set (the
+  // 065 growth-ledger precedent).
+  { table: "related_party_relations" },
+  { table: "government_grants" },
+  { table: "provisions" },
+  { table: "provision_movements" },
+  { table: "contingencies" },
+  { table: "cgus" },
+  { table: "impairment_tests" },
+  { table: "goodwill_records" },
+  { table: "going_concern_assessments" },
+  { table: "ecl_rates" },
+  { table: "ecl_runs" },
 ];
 
 export const TENANT_TABLE_NAMES: readonly string[] = TENANT_TABLES_REGISTRY.map(
