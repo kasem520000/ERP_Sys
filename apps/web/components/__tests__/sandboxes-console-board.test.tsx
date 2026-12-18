@@ -6,12 +6,27 @@
  * without the purge (the credential-unset shape), and the live row),
  * the refresh re-reads through the BFF, the typed refusal renders the
  * localized error, and the AR parity renders Arabic-first.
+ *
+ * PHASE-065 (W-280 — T-13, D-20, dated 2026-12-18): RE-ANCHORED at the
+ * conversion wave — the board gained the sandbox→paid WIZARD (the
+ * per-row convert act + the guided plan pick + the dry-run panel + the
+ * cutover toast), so the specs wrap in <ToastProvider> (the board's
+ * new useToast — the consent-board test convention) and carry the
+ * plans pick fixture (the public plans read the page pre-fetches);
+ * the verbatim arms additionally pin the wizard's door (the per-row
+ * convert act) — the pin-site law honored in the SAME increment that
+ * extends the board.
  */
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import { ToastProvider } from "@erp/ui";
 
 import { bffFetch } from "../../lib/client-api";
-import { SandboxesConsoleBoard, type SandboxRowWire } from "../sandboxes-console-board";
+import {
+  SandboxesConsoleBoard,
+  type SandboxPlanPick,
+  type SandboxRowWire,
+} from "../sandboxes-console-board";
 
 vi.mock("../../lib/client-api", () => ({
   bffFetch: vi.fn(),
@@ -90,10 +105,27 @@ const LIVE: SandboxRowWire = {
   demoDataPurged: false,
 };
 
+/** The wizard's plan pick list (W-280 — the public plans read the page
+ * pre-fetches; the placeholder prices ride the OQ-002 badge upstream). */
+const PLANS: readonly SandboxPlanPick[] = [
+  { key: "starter", name: "Starter", nameAr: "المبتدئة", priceAmount: "149.0000", currencyCode: "SAR" },
+  { key: "business", name: "Business", nameAr: "الأعمال", priceAmount: "299.0000", currencyCode: "SAR" },
+];
+
+/** The board under its toast host (W-280's useToast seam — the
+ * consent-board convention). */
+function renderBoard(locale: "en" | "ar", sandboxes: readonly SandboxRowWire[]): void {
+  render(
+    <ToastProvider>
+      <SandboxesConsoleBoard locale={locale} sandboxes={sandboxes} plans={PLANS} />
+    </ToastProvider>,
+  );
+}
+
 describe("PHASE-059 W-161 — the sandbox lifecycle console board", () => {
   it("renders the board verbatim: the three lifecycle shapes side by side", () => {
     bffFetchMock.mockResolvedValue(ok([PURGED, DEGRADED, LIVE]));
-    render(<SandboxesConsoleBoard locale="en" sandboxes={[PURGED, DEGRADED, LIVE]} />);
+    renderBoard("en", [PURGED, DEGRADED, LIVE]);
 
     expect(screen.getByText("Acme Demo")).toBeTruthy();
     expect(screen.getByText("Degraded Demo")).toBeTruthy();
@@ -107,11 +139,14 @@ describe("PHASE-059 W-161 — the sandbox lifecycle console board", () => {
     // The state column's honest split — the owner emails ride the name cell.
     expect(screen.getByText("acme@sandbox-expiry.test")).toBeTruthy();
     expect(screen.getAllByText("industry.retail")).toHaveLength(2);
+    // W-280: THE WIZARD'S DOOR — every row carries the convert act (the
+    // platform console's guided migration entry, D-20).
+    expect(screen.getAllByText("Convert to paid")).toHaveLength(3);
   });
 
   it("the refresh re-reads through the BFF and re-folds the board", async () => {
     bffFetchMock.mockResolvedValue(ok([PURGED]));
-    render(<SandboxesConsoleBoard locale="en" sandboxes={[LIVE]} />);
+    renderBoard("en", [LIVE]);
     expect(screen.getByText("Live Demo")).toBeTruthy();
 
     bffFetchMock.mockResolvedValue(ok([PURGED, DEGRADED, LIVE]));
@@ -124,7 +159,7 @@ describe("PHASE-059 W-161 — the sandbox lifecycle console board", () => {
 
   it("the typed refusal renders the localized error (the FORBIDDEN shape)", async () => {
     bffFetchMock.mockResolvedValue(ok([LIVE]));
-    render(<SandboxesConsoleBoard locale="en" sandboxes={[LIVE]} />);
+    renderBoard("en", [LIVE]);
     bffFetchMock.mockResolvedValue(refused(403));
     fireEvent.click(screen.getByRole("button", { name: "Refresh" }));
     await waitFor(() => {
@@ -134,9 +169,11 @@ describe("PHASE-059 W-161 — the sandbox lifecycle console board", () => {
 
   it("AR parity: the Arabic dictionary drives the board Arabic-first", () => {
     bffFetchMock.mockResolvedValue(ok([PURGED]));
-    render(<SandboxesConsoleBoard locale="ar" sandboxes={[PURGED]} />);
+    renderBoard("ar", [PURGED]);
     expect(screen.getByText("الصناديق المعزولة")).toBeTruthy();
     expect(screen.getByText("بياناتها محذوفة")).toBeTruthy();
     expect(screen.getByText("منتهية")).toBeTruthy();
+    // W-280: the wizard's door renders Arabic-first too.
+    expect(screen.getByText("تحويل إلى مدفوع")).toBeTruthy();
   });
 });

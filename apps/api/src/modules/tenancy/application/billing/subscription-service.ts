@@ -1,6 +1,8 @@
 import { Inject, Injectable, Optional } from "@nestjs/common";
 import { sql } from "drizzle-orm";
 
+import { Decimal } from "@erp/domain-core";
+
 import { AuditService } from "../../../audit/api/audit";
 import { EMAIL_SERVICE, type EmailService } from "../../../notifications/notifications.module";
 import { InboxService } from "../../../notifications/application/inbox-service";
@@ -64,6 +66,40 @@ export interface ChangePlanOutcome {
   checkoutUrl?: string;
   invoiceNumber?: string;
   message: { ar: string; en: string };
+}
+
+/**
+ * PHASE-065 (W-280 — T-13, D-20): the change-plan PREVIEW's wire shape —
+ * a PURE READ (no session, no invoice, no billing event: the preview
+ * never writes a row, the confirm act above does). The direction is
+ * resolved by the changePlan act's own logic (upgrade vs downgrade vs
+ * the TRIAL → paid first step), the prorationPreview is the PLACEHOLDER
+ * ⚠ OQ-002 computation over the current periodStart/periodEnd (the
+ * remaining-day fraction × the target price, integer micro-unit
+ * arithmetic rendered as the canonical four-decimal string — never a
+ * JS float on the money itself), and the blockers are the SAME §8
+ * downgrade gate read the confirm act enforces (passed through
+ * untyped-refused here: the preview INFORMS, the confirm REFUSES).
+ */
+export interface ChangePlanPreview {
+  direction: "upgrade" | "downgrade" | "trial_step" | "same";
+  currentPlanKey: string;
+  targetPlanKey: string;
+  targetPriceAmount: string;
+  currencyCode: string;
+  prorationPreview: {
+    /** The prorated amount ⚠ PLACEHOLDER (OQ-002) — four decimals. */
+    amount: string;
+    remainingDays: number;
+    periodDays: number;
+    /** ALWAYS true — the whole proration posture is the OQ-002 reservation. */
+    placeholder: true;
+  };
+  /** The §8 gate's read (downgrades only; empty for every other direction). */
+  blockers: ReadonlyArray<{ limit: string; usage: number; limitValue: number }>;
+  periodMonths: number;
+  /** ALWAYS true — mirrors the invoice row's placeholder_price flag. */
+  placeholderPrice: true;
 }
 
 @Injectable()
@@ -184,6 +220,94 @@ export class SubscriptionService {
         ar: `سيتم تطبيق خطة ${target.nameAr} في نهاية الدورة الحالية (${current.periodEnd}).`,
         en: `Plan ${target.name} will apply at the end of the current period (${current.periodEnd}).`,
       },
+    };
+  }
+
+  /**
+   * PHASE-065 (W-280 — T-13, D-20): THE CHANGE-PLAN PREVIEW — the
+   * self-serve upgrade path's honest pre-confirm read (the /checkout
+   * extension: CR-04 extended, never re-implemented). A PURE READ by
+   * construction: it resolves the SAME rows the confirm act reads
+   * (the current subscription + both plans) and computes the
+   * direction + the PLACEHOLDER proration + the §8 blockers, but
+   * NEVER writes a billing event, NEVER opens a checkout session,
+   * NEVER mutates a subscription row — the preview informs, the
+   * confirm act decides. The direction mirrors the confirm act's own
+   * branch exactly: TRIAL → "trial_step" (the first paid step, the
+   * FULL price preview — the trial's remaining time is the trial's
+   * own, a first paid period is never prorated against it);
+   * sortOrder-up → "upgrade"; the same plan (with no pending
+   * downgrade) → "same" (the confirm act's PlanUnchangedError read
+   * honestly here as a verdict, never a refusal — the picker marks
+   * the current plan anyway); everything else → "downgrade" with the
+   * same blockers read the confirm act enforces.
+   *
+   * THE PRORATION POSTURE ⚠ PLACEHOLDER (OQ-002, the standing
+   * reservation): the amount is the remaining-day fraction × the
+   * target plan's price_amount over the CURRENT periodStart/
+   * periodEnd — integer micro-unit arithmetic (the price parsed at
+   * its four-decimal scale into whole micro-units; remainingMs/
+   * periodMs as whole milliseconds; ONE final round to the 4-dp
+   * string — the money itself never rides a JS float). The real
+   * proration policy (the provider's own credit arithmetic) is the
+   * OQ-002 commercial pass's decision; this computation ships the
+   * MECHANISM with the placeholder posture disclosed on the wire
+   * (placeholderPrice: true — the invoice row's own flag shape).
+   */
+  async previewChangePlan(input: {
+    planKey: string;
+    periodMonths?: number;
+  }): Promise<ChangePlanPreview> {
+    const current = await store.currentSubscriptionRow();
+    if (current === undefined) {
+      // The honest typed refusal (the same read the confirm act makes —
+      // a tenant with no subscription has nothing to preview).
+      throw new InvalidSubscriptionTransitionError("NONE", "preview_change_plan");
+    }
+    if (current.status === "SUSPENDED") {
+      throw new InvalidSubscriptionTransitionError(current.status, "preview_change_plan");
+    }
+    const target = await store.findBillingPlanByKey(input.planKey);
+    if (target === undefined || !target.isActive) {
+      throw new PlanNotFoundError(input.planKey);
+    }
+    const currentPlan = await store.findBillingPlanById(current.planId);
+    const currentKey = currentPlan?.key ?? "unknown";
+    const periodMonths = input.periodMonths ?? 1;
+    const samePlan = target.id === current.planId && current.pendingPlanId === null;
+    // The direction (the confirm act's own branch, verbatim).
+    let direction: ChangePlanPreview["direction"];
+    if (samePlan) {
+      direction = "same";
+    } else if (current.status === "TRIAL") {
+      direction = "trial_step";
+    } else if (target.sortOrder > (currentPlan?.sortOrder ?? 0)) {
+      direction = "upgrade";
+    } else {
+      direction = "downgrade";
+    }
+    // THE PRORATION ⚠ PLACEHOLDER (OQ-002): the remaining-day fraction ×
+    // the target price over the current period; a trial_step previews
+    // the FULL price (the first paid period is never prorated).
+    const prorationPreview = prorationPlaceholderFor({
+      targetPriceAmount: target.priceAmount,
+      periodStart: current.periodStart,
+      periodEnd: current.periodEnd,
+      fullPrice: direction === "trial_step",
+    });
+    // The §8 blockers read (downgrades only — the confirm act's own gate).
+    const blockers =
+      direction === "downgrade" ? await this.downgradeBlockers(target) : [];
+    return {
+      direction,
+      currentPlanKey: currentKey,
+      targetPlanKey: target.key,
+      targetPriceAmount: target.priceAmount,
+      currencyCode: target.currencyCode,
+      prorationPreview,
+      blockers,
+      periodMonths,
+      placeholderPrice: true,
     };
   }
 
@@ -865,4 +989,65 @@ export class SubscriptionService {
 /** The ambient tenant transaction for owner-actor resolution. */
 function txOfScope() {
   return requireTenantContext().tx!;
+}
+
+/**
+ * PHASE-065 (W-280 — T-13, D-20): THE PLACEHOLDER PRORATION COMPUTATION ⚠
+ * OQ-002 — the remaining-day fraction × the target plan's price over the
+ * current periodStart/periodEnd, rendered as the canonical four-decimal
+ * numeric string (the money-decimals law — the fx-translation
+ * precedent's own price × ratio shape: the price parsed EXACTLY at its
+ * 4-dp scale through the house Decimal, the remaining/total span
+ * measured in whole millisecond integers, ONE half-up round at the 4-dp
+ * rendering: the amount never rides a JS float). A first paid step out
+ * of TRIAL previews the FULL price (the trial's remaining time is the
+ * trial's own — a first paid period is never prorated against it). The
+ * REAL proration policy is the OQ-002 commercial pass's decision; this
+ * mechanism ships with the placeholder posture disclosed on the wire
+ * (placeholder: true), never a fabricated market credit.
+ */
+function prorationPlaceholderFor(input: {
+  targetPriceAmount: string;
+  periodStart: string;
+  periodEnd: string;
+  fullPrice: boolean;
+}): ChangePlanPreview["prorationPreview"] {
+  // The price parsed exactly at its four-decimal scale through the house
+  // Decimal (ADR-0009 — never a JS float on the money itself).
+  const price = new Decimal(input.targetPriceAmount);
+  const start = Date.parse(`${input.periodStart}T00:00:00.000Z`);
+  const end = Date.parse(`${input.periodEnd}T00:00:00.000Z`);
+  const now = Date.now();
+  if (input.fullPrice || !Number.isFinite(start) || !Number.isFinite(end) || end <= start) {
+    // The full-price arm (a first paid step) + the degenerate-period
+    // guard: a period the dates cannot span renders the honest full
+    // price, never a fabricated fraction.
+    return {
+      amount: price.toDecimalPlaces(4, Decimal.ROUND_HALF_UP).toFixed(4),
+      remainingDays: 0,
+      periodDays: 0,
+      placeholder: true,
+    };
+  }
+  const periodMs = end - start;
+  const remainingMs = Math.max(0, end - now);
+  // The prorated amount: price × remaining/period — exact decimal
+  // arithmetic over the integer millisecond spans, ONE half-up round at
+  // the 4-dp rendering (the money-decimals law; the fx-translation
+  // precedent's own amount × ratio shape).
+  const prorated = price
+    .times(new Decimal(remainingMs))
+    .div(new Decimal(periodMs))
+    .toDecimalPlaces(4, Decimal.ROUND_HALF_UP);
+  // Day counts: integer floor division of integer millisecond spans via
+  // the house bitwise pattern (ADR-0009 bans Math.floor; the quotient is
+  // a bounded day count ≤ 372, far inside the 2^31 safe range — the
+  // attendance minutesFromMs precedent).
+  const dayMs = 24 * 60 * 60 * 1000;
+  return {
+    amount: prorated.toFixed(4),
+    remainingDays: (remainingMs / dayMs) | 0,
+    periodDays: (periodMs / dayMs) | 0,
+    placeholder: true,
+  };
 }

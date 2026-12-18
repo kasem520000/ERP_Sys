@@ -10,6 +10,7 @@ import {
   Patch,
   Post,
   Put,
+  Query,
   Req,
 } from "@nestjs/common";
 import type { Request } from "express";
@@ -79,6 +80,19 @@ const provisionSchema = z.object({
 const changePlanSchema = z.object({
   planKey: z.enum(["starter", "business", "enterprise"]),
   periodMonths: z.number().int().min(1).max(12).optional(),
+});
+
+/**
+ * PHASE-065 (W-280 — T-13, D-20): the change-plan preview's QUERY floor —
+ * the confirm act's own body shape loosened to the honest read floor (the
+ * preview resolves ANY plan key the catalog carries, ≤ 40 chars — the
+ * typed PlanNotFoundError is the preview's own honest verdict for an
+ * unknown key, never the zod seam's business) + the same optional
+ * 1..12 period months, coerced from the query string at the seam.
+ */
+const changePlanPreviewQuerySchema = z.object({
+  planKey: z.string().trim().min(1).max(40),
+  periodMonths: z.coerce.number().int().min(1).max(12).optional(),
 });
 
 const completeCheckoutSchema = z.object({
@@ -375,6 +389,35 @@ export class TenancyController {
       periodMonths: input.periodMonths,
     });
     return envelope(outcome);
+  }
+
+  /**
+   * PHASE-065 (W-280 — T-13, D-20): THE CHANGE-PLAN PREVIEW — the
+   * self-serve upgrade path's pre-confirm read (the /checkout
+   * extension's own API: the checkout workspace fetches it when a
+   * DIFFERENT plan is selected, before the confirm POST above). A PURE
+   * READ: the direction + the PLACEHOLDER ⚠ OQ-002 proration over the
+   * current periodStart/periodEnd + the same §8 blockers read the
+   * confirm act enforces — no session, no invoice, no billing event.
+   * The query floor mirrors the confirm act's own body floor (the
+   * planKey's non-empty ≤ 40 shape + the optional 1..12 period months,
+   * coerced from the query string at the zod seam).
+   */
+  @Get("subscriptions/change-plan/preview")
+  @RequirePermissions("tenancy.subscription.manage")
+  async previewChangePlan(
+    @Req() request: Request,
+    @Query("planKey") planKey?: string,
+    @Query("periodMonths") periodMonths?: string,
+  ): Promise<unknown> {
+    requireIdentity(request);
+    const input = changePlanPreviewQuerySchema.parse({ planKey, periodMonths });
+    return envelope(
+      await this.subscriptions.previewChangePlan({
+        planKey: input.planKey,
+        periodMonths: input.periodMonths,
+      }),
+    );
   }
 
   @Post("subscriptions/checkout/:ref/complete")

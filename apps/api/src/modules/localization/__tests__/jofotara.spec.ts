@@ -503,6 +503,12 @@ describe("PHASE-063 W-240 — (7) the registry rows", () => {
     // status-ladder transition act, both on the 0239-seeded
     // growth.feedback.moderate key under @PlatformScope — D-19's bind)
     // — re-anchored in the SAME increment that adds the rows.
-    expect(ROUTE_PERMISSIONS).toHaveLength(1_817);
+    // PHASE-065 (W-280, dated 2026-12-18): the pin re-anchored 1,817 →
+  // 1,820 — the self-serve conversion wave's rows (the change-plan
+  // preview read on tenancy.subscription.manage + the sandbox→paid
+  // conversion wizard's pair on platform.sandboxes — D-20's bind) —
+  // re-anchored in the SAME increment that adds the rows (the standing
+  // discipline).
+  expect(ROUTE_PERMISSIONS).toHaveLength(1_820);
   });
 });

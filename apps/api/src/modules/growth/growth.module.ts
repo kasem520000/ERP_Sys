@@ -114,6 +114,11 @@ import { TipsService } from "./application/tips-service";
 import { TelemetrySessionInterceptor } from "./infrastructure/telemetry-session.interceptor";
 import { registerGrowthHealthSweepJob } from "./infrastructure/health-sweep.job";
 import { registerGrowthCampaignsSweepJob } from "./infrastructure/campaign-sweep.job";
+// PHASE-065 (W-280 — T-13, D-20): the trial-expiry nudge lane — the frozen
+// four-mark registry's daily pass (the campaign delivery pattern, the
+// growth family's second scheduled outbound lane).
+import { TrialNudgeService } from "./application/trial-nudge-service";
+import { registerGrowthTrialNudgesSweepJob } from "./infrastructure/trial-nudge-sweep.job";
 
 @Module({
   imports: [AuditModule, ReportingCoreModule],
@@ -146,6 +151,12 @@ import { registerGrowthCampaignsSweepJob } from "./infrastructure/campaign-sweep
     // frozen registry's evaluation — both plain providers).
     CampaignService,
     TipsService,
+    // PHASE-065 (W-280 — T-13, D-20): the trial-expiry nudge engine — the
+    // frozen four-mark registry (T-7/T-3/T-1/T+0) + the daily delivery
+    // pass through the 062 inbox + the 041 NUDGE outbox legs (the
+    // campaign substrate instantiated INSIDE the service — never a Nest
+    // module edge) + the sweep lane's registration below.
+    TrialNudgeService,
     // PHASE-065 (W-279 — T-12, D-19): the feature-request voting board's
     // service — the public lane (the 0247 definer functions: the board
     // read + the submit + the vote) + the moderation ladder (the
@@ -169,6 +180,7 @@ export class GrowthModule implements OnModuleInit {
   constructor(
     @Inject(HealthScoringService) private readonly health: HealthScoringService,
     @Inject(CampaignService) private readonly campaigns: CampaignService,
+    @Inject(TrialNudgeService) private readonly trialNudges: TrialNudgeService,
   ) {}
 
   /**
@@ -190,5 +202,11 @@ export class GrowthModule implements OnModuleInit {
   async onModuleInit(): Promise<void> {
     await registerGrowthHealthSweepJob(this.health).catch(() => undefined);
     await registerGrowthCampaignsSweepJob(this.campaigns).catch(() => undefined);
+    // PHASE-065 (W-280 — T-13, D-20): THE TRIAL-EXPIRY NUDGE SWEEP joins —
+    // the daily 06:15 UTC lane (the frozen registry's four marks resolve
+    // per trial through the day-granular window function; the same
+    // degraded-boot discipline; the worker entry runs the SAME
+    // implementation the specs drive — the F-7 one-path law).
+    await registerGrowthTrialNudgesSweepJob(this.trialNudges).catch(() => undefined);
   }
 }

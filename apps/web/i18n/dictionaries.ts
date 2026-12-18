@@ -2904,6 +2904,19 @@ export interface Dictionary {
   checkoutErrorTransition: string;
   checkoutErrorLimitExceeded: string;
   checkoutErrorNoSessionRef: string;
+  // PHASE-065 (W-280 — T-13, D-20): the change-plan preview panel (the
+  // /checkout extension's own keys — the direction chip + the PLACEHOLDER
+  // proration + the blocker preview).
+  checkoutPreviewLoading: string;
+  checkoutPreviewDirectionUpgrade: string;
+  checkoutPreviewDirectionDowngrade: string;
+  checkoutPreviewDirectionTrialStep: string;
+  checkoutPreviewDirectionSame: string;
+  checkoutPreviewPlans: string;
+  checkoutPreviewProrated: string;
+  checkoutPreviewFullPrice: string;
+  checkoutPreviewBasis: string;
+  checkoutPreviewBlockersTitle: string;
 
   billingTitle: string;
   billingGraceNote: string;
@@ -11045,6 +11058,35 @@ export interface Dictionary {
   sandboxesConsoleLiveRow: string;
   sandboxesConsoleEmpty: string;
   sandboxesConsoleFootnote: string;
+  // PHASE-065 (W-280 â T-13, D-20): the sandboxâpaid conversion wizard
+  // (the platform console's guided migration act â the dry-run
+  // verification panel + the cutover).
+  sandboxesConsoleColActs: string;
+  sandboxConvertAct: string;
+  sandboxConvertTitle: string;
+  sandboxConvertIntro: string;
+  sandboxConvertPlanLabel: string;
+  sandboxConvertRunDryRun: string;
+  sandboxConvertEligible: string;
+  sandboxConvertBlocked: string;
+  sandboxConvertBlockerTenantUnknown: string;
+  sandboxConvertBlockerNotSandbox: string;
+  sandboxConvertBlockerNotActive: string;
+  sandboxConvertBlockerPlanUnknown: string;
+  sandboxConvertBlockerQuota: string;
+  sandboxConvertDemoPending: string;
+  sandboxConvertQuotaTitle: string;
+  sandboxConvertCheckOk: string;
+  sandboxConvertCheckBlocked: string;
+  sandboxConvertDiffTitle: string;
+  sandboxConvertGranted: string;
+  sandboxConvertDropped: string;
+  sandboxConvertEmptyDiff: string;
+  sandboxConvertPricePreview: string;
+  sandboxConvertCutoverButton: string;
+  sandboxConvertCancel: string;
+  sandboxConvertDone: string;
+  sandboxConvertCurrentPlan: string;
 
   // PHASE-059 (W-162 — T-10, CR-29/PL-19): the public status page — the
   // anonymous trust surface (uptime + the incidents feed + the published
@@ -15278,6 +15320,17 @@ const ar: Dictionary = {
   checkoutErrorLimitExceeded:
     "حد الخطة: {limit} — الاستخدام {usage} من {limitValue}. قم بترقية الخطة أو حرّر مقعدًا.",
   checkoutErrorNoSessionRef: "تعذر استخراج مرجع جلسة الدفع من رابط المزود.",
+  // PHASE-065 (W-280 — T-13, D-20): لوحة معاينة تغيير الخطة.
+  checkoutPreviewLoading: "جارٍ حساب المعاينة…",
+  checkoutPreviewDirectionUpgrade: "ترقية",
+  checkoutPreviewDirectionDowngrade: "تنزيل إلى خطة أدنى",
+  checkoutPreviewDirectionTrialStep: "أول خطوة مدفوعة بعد التجربة",
+  checkoutPreviewDirectionSame: "الخطة الحالية نفسها",
+  checkoutPreviewPlans: "من {from} إلى {to}",
+  checkoutPreviewProrated: "المبلغ المحسوب بالتناسب:",
+  checkoutPreviewFullPrice: "سعر الفترة كاملة:",
+  checkoutPreviewBasis: "الأساس: متبقٍ {remaining} من {total} يومًا من فترة الخطة الحالية.",
+  checkoutPreviewBlockersTitle: "تنبيه: التنزيل محجوب بالحدود التالية",
 
   billingTitle: "الفواتير والاشتراك",
   billingGraceNote:
@@ -23361,6 +23414,35 @@ const ar: Dictionary = {
   sandboxesConsoleEmpty: "لا صناديق معزولة بعد",
   sandboxesConsoleFootnote:
     "المسح المجدول يعمل كل يوم في 02:45 UTC مسبقًا؛ إذا ظهر صندوق معلّقًا دون أمارة الحذف فإن المعتمد ذهب عن محو البيانات غير مهيأ— المسار التدميري لا يعمل على تجمع التطبيق أبدًا.",
+  // PHASE-065 (W-280 — T-13, D-20): معالج تحويل الصندوق المعزول إلى خطة مدفوعة.
+  sandboxesConsoleColActs: "الإجراءات",
+  sandboxConvertAct: "تحويل إلى مدفوع",
+  sandboxConvertTitle: "معالج التحويل إلى خطة مدفوعة",
+  sandboxConvertIntro:
+    "اختر الخطة الهدف ثم شغّل فحص الجاهزية: التحقق من الحدود والفروق في الصلاحيات وحالة البيانات التجريبية قبل التنفيذ النهائي — التحويل يمر عبر مسار التزويد المعتمد نفسه.",
+  sandboxConvertPlanLabel: "الخطة الهدف",
+  sandboxConvertRunDryRun: "شغّل فحص الجاهزية",
+  sandboxConvertEligible: "جاهز للتحويل",
+  sandboxConvertBlocked: "محجوب",
+  sandboxConvertBlockerTenantUnknown: "لا يوجد مستأجر بهذا المعرف",
+  sandboxConvertBlockerNotSandbox: "المستأجر ليس صندوقًا معزولًا (ربما حُوّل سابقًا)",
+  sandboxConvertBlockerNotActive: "حالة المستأجر ليست نشطة",
+  sandboxConvertBlockerPlanUnknown: "الخطة الهدف غير معروفة أو غير مفعّلة",
+  sandboxConvertBlockerQuota: "تجاوز حد الخطة",
+  sandboxConvertDemoPending:
+    "البيانات التجريبية ما تزال قائمة — لا يوجد دليل حذف على سجل التدقيق؛ هذا تنبيه استشاري يظهر المشغّل الحالة قبل القرار.",
+  sandboxConvertQuotaTitle: "فحوصات الحدود مقابل الخطة الهدف",
+  sandboxConvertCheckOk: "ضمن الحد",
+  sandboxConvertCheckBlocked: "تجاوز",
+  sandboxConvertDiffTitle: "فرق الصلاحيات عن الخطة الحالية",
+  sandboxConvertGranted: "ميزات تُمنح",
+  sandboxConvertDropped: "ميزات تُسحب",
+  sandboxConvertEmptyDiff: "لا فرق",
+  sandboxConvertPricePreview: "السعر التمهيدي:",
+  sandboxConvertCutoverButton: "تنفيذ التحويل الآن",
+  sandboxConvertCancel: "إلغاء",
+  sandboxConvertDone: "تم تحويل الصندوق المعزول إلى خطة مدفوعة",
+  sandboxConvertCurrentPlan: "الخطة الحالية",
   // PHASE-059 (W-162 — T-10, CR-29/PL-19): صفحة الحالة العامة.
   statusPageTitle: "حالة المنصة",
   statusPageIntro:
@@ -27555,6 +27637,17 @@ const en: Dictionary = {
   checkoutErrorLimitExceeded:
     "Plan limit: {limit} — usage {usage} of {limitValue}. Upgrade the plan or free a seat.",
   checkoutErrorNoSessionRef: "Could not extract the checkout session ref from the provider URL.",
+  // PHASE-065 (W-280 — T-13, D-20): the change-plan preview panel.
+  checkoutPreviewLoading: "Computing the preview…",
+  checkoutPreviewDirectionUpgrade: "Upgrade",
+  checkoutPreviewDirectionDowngrade: "Downgrade",
+  checkoutPreviewDirectionTrialStep: "First paid step out of the trial",
+  checkoutPreviewDirectionSame: "The current plan",
+  checkoutPreviewPlans: "from {from} to {to}",
+  checkoutPreviewProrated: "Prorated amount:",
+  checkoutPreviewFullPrice: "Full-period price:",
+  checkoutPreviewBasis: "Basis: {remaining} of {total} days left in the current plan period.",
+  checkoutPreviewBlockersTitle: "Heads-up: the downgrade is blocked by",
 
   billingTitle: "Billing & subscription",
   billingGraceNote:
@@ -35653,6 +35746,35 @@ const en: Dictionary = {
   sandboxesConsoleEmpty: "No sandbox tenants yet",
   sandboxesConsoleFootnote:
     "The auto-expiry sweep runs daily at 02:45 UTC; a sandbox shown suspended without the purge badge means the data-wipe credential is not configured — the destructive path never runs on the app pool.",
+  // PHASE-065 (W-280 â T-13, D-20): the sandboxâpaid conversion wizard.
+  sandboxesConsoleColActs: "Actions",
+  sandboxConvertAct: "Convert to paid",
+  sandboxConvertTitle: "Convert to a paid plan",
+  sandboxConvertIntro:
+    "Pick the target plan, then run the readiness checks: quotas, the entitlement diff, and the demo-data state are verified before the final act â the conversion itself rides the same approved provisioning path.",
+  sandboxConvertPlanLabel: "Target plan",
+  sandboxConvertRunDryRun: "Run the readiness checks",
+  sandboxConvertEligible: "Ready to convert",
+  sandboxConvertBlocked: "Blocked",
+  sandboxConvertBlockerTenantUnknown: "No tenant resolves for this id",
+  sandboxConvertBlockerNotSandbox: "The tenant is not a sandbox (it may already be converted)",
+  sandboxConvertBlockerNotActive: "The tenant is not active",
+  sandboxConvertBlockerPlanUnknown: "The target plan is unknown or inactive",
+  sandboxConvertBlockerQuota: "Plan limit exceeded",
+  sandboxConvertDemoPending:
+    "The demo-seeded data is still live â no purge evidence on the audit ledger; this advisory surfaces the state to the operator before the decision.",
+  sandboxConvertQuotaTitle: "Quota checks against the target plan",
+  sandboxConvertCheckOk: "within limit",
+  sandboxConvertCheckBlocked: "over limit",
+  sandboxConvertDiffTitle: "Entitlement diff vs the current plan",
+  sandboxConvertGranted: "Granted features",
+  sandboxConvertDropped: "Dropped features",
+  sandboxConvertEmptyDiff: "no difference",
+  sandboxConvertPricePreview: "Price preview:",
+  sandboxConvertCutoverButton: "Convert now",
+  sandboxConvertCancel: "Cancel",
+  sandboxConvertDone: "The sandbox was converted to a paid plan",
+  sandboxConvertCurrentPlan: "Current plan",
   // PHASE-059 (W-162 — T-10, CR-29/PL-19): the public status page.
   statusPageTitle: "Platform status",
   statusPageIntro:

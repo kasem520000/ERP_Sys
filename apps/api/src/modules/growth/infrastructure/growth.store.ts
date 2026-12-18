@@ -1649,6 +1649,99 @@ export async function campaignEmailAlreadyEnqueued(
 }
 
 // ---------------------------------------------------------------------------
+// PHASE-065 (W-280 — T-13, D-20 THE CONVERSION LAW): THE TRIAL-EXPIRY
+// NUDGE READS — the daily pass's platform-lane candidates read + the
+// email leg's idempotence probe (the campaign delivery pattern's own
+// vocabulary, this family's scheduled-mark reading).
+// ---------------------------------------------------------------------------
+
+/**
+ * One TRIAL subscription in the sweep's outer window (the platform lane):
+ * the tenant + the subscription + the trial's own end stamp — the
+ * service's pure window function resolves WHICH mark (T-7/T-3/T-1/T+0)
+ * the candidate falls in, never the read (the read carries the OUTER
+ * bound only — every trial whose end DATE is within today..today+8; the
+ * day-granular mark resolution is a pure function the spec pins).
+ */
+export type TrialNudgeCandidateRow = {
+  tenantId: string;
+  subscriptionId: string;
+  trialEndsAt: string;
+};
+
+/**
+ * THE DAILY PASS'S CANDIDATES (the platform lane): every TRIAL
+ * subscription whose trial_ends_at falls inside the sweep's outer bound
+ * — [fromIso, toIso] — on an ACTIVE tenant (the campaign fleet's own
+ * delivery-audience law: the platform's outbound lane addresses the
+ * ACTIVE fleet, never a suspended tenant's inbox).
+ *
+ * THE DEFINER SEAM (the W-280 DB-spec catch, disclosed + repaired in the
+ * same increment): `subscriptions` is tenant-RLS'd, so the platform GUC
+ * CANNOT list it — a raw subscriptions read under withPlatformScope is
+ * silently RLS-filtered to ZERO rows (the first DB run of this wave
+ * proved it: matched 0, no nudges, the silent no-op). The read rides
+ * migration 0021's own sanctioned cross-tenant scheduler projection
+ * `erp.subscriptions_needing_attention()` (its header's exact letter:
+ * "subscriptions are tenant-RLS'd so the platform GUC cannot list them
+ * — this definer projection is the sanctioned cross-tenant read for the
+ * billing scheduler") — the trial-nudge pass IS a billing-scheduler-class
+ * daily read, the same worklist the billing daily pass itself walks. The
+ * projection carries each tenant's LATEST non-CANCELLED subscription
+ * (DISTINCT ON tenant_id), so the status filter is the honest corpus
+ * floor (a non-TRIAL tenant structurally never appears — the
+ * acceptance's own negative arm) and the `tenants` join (platform-visible
+ * under the platform GUC) enforces the ACTIVE-fleet law.
+ */
+export async function readTrialNudgeCandidates(
+  tx: TenantDb,
+  fromIso: string,
+  toIso: string,
+): Promise<TrialNudgeCandidateRow[]> {
+  const rows = await tx.execute<TrialNudgeCandidateRow>(sql`
+    SELECT s.tenant_id AS "tenantId", s.subscription_id AS "subscriptionId",
+           s.trial_ends_at::text AS "trialEndsAt"
+    FROM erp.subscriptions_needing_attention() s
+    JOIN tenants t ON t.id = s.tenant_id
+    WHERE s.status = 'TRIAL' AND s.trial_ends_at IS NOT NULL
+      AND t.status = 'ACTIVE'
+      AND s.trial_ends_at >= ${fromIso}::timestamptz
+      AND s.trial_ends_at <= ${toIso}::timestamptz
+    ORDER BY s.trial_ends_at, s.tenant_id
+  `);
+  return rows.rows;
+}
+
+/**
+ * The trial-nudge email leg's idempotence probe (the tenant lane — the
+ * campaignEmailAlreadyEnqueued shape, adapted to the NUDGE seam's own
+ * evidence law): the (mark, tenant) pair's composite key
+ * `trial-nudge:{mark}:{tenantId}` rides the outbox row's correlation_id
+ * (source_id is a UUID COLUMN — migration 0064 — so it carries the
+ * TENANT's own id, the digest-nudge precedent's subject-entity shape:
+ * the 041 digest nudges bind source_id to the invoice/task/contract
+ * they are ABOUT, this nudge is ABOUT the tenant's trial); the probe
+ * reads the pair (source_type 'NUDGE', correlation_id, recipient)
+ * inside the same per-tenant UoW, so the normal daily pass never
+ * double-enqueues.
+ */
+export async function trialNudgeEmailAlreadyEnqueued(
+  tx: TenantDb,
+  dedupeKey: string,
+  recipient: string,
+): Promise<boolean> {
+  const rows = await tx.execute<{ exists: boolean }>(sql`
+    SELECT EXISTS (
+      SELECT 1 FROM outbound_messages
+      WHERE source_type = 'NUDGE'
+        AND correlation_id = ${dedupeKey}
+        AND recipient = ${recipient}
+    ) AS exists
+  `);
+  return rows.rows[0]?.exists === true;
+}
+
+// ---------------------------------------------------------------------------
 // PHASE-065 (W-276 — T-09): THE TIPS SIGNAL READS — the frozen registry's
 // own closed signal set, resolved per tenant on the caller's tx INSIDE
 // the withTenantOnTx lane (the dashboard's session read enters the

@@ -3286,6 +3286,29 @@ export interface ChangePlanOutcome {
   message: BillingBilingual;
 }
 
+/**
+ * PHASE-065 (W-280 — T-13, D-20): GET /tenancy/subscriptions/change-plan/
+ * preview → data — the change-plan PRE-CONFIRM read (a PURE read: the
+ * direction verdict + the PLACEHOLDER ⚠ OQ-002 proration over the current
+ * period + the same §8 downgrade blockers the confirm POST enforces).
+ */
+export interface ChangePlanPreviewData {
+  direction: "upgrade" | "downgrade" | "trial_step" | "same";
+  currentPlanKey: string;
+  targetPlanKey: string;
+  targetPriceAmount: string;
+  currencyCode: string;
+  prorationPreview: {
+    amount: string;
+    remainingDays: number;
+    periodDays: number;
+    placeholder: true;
+  };
+  blockers: readonly DowngradeBlocker[];
+  periodMonths: number;
+  placeholderPrice: true;
+}
+
 /** POST /tenancy/subscriptions/checkout/:ref/complete → data. */
 export interface CompleteCheckoutOutcome {
   processed: "payment.succeeded" | "payment.failed" | "duplicate" | "no-op";

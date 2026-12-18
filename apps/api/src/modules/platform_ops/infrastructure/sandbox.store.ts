@@ -1,5 +1,6 @@
 import { sql } from "drizzle-orm";
 
+import type { TenantDb } from "../../../infra/db/client";
 import { withPlatformScope } from "../../../infra/db/tenant-context";
 
 /**
@@ -117,4 +118,114 @@ export async function listSandboxBoard(limit: number): Promise<readonly SandboxB
       demoDataPurged: purged.has(row.id),
     }));
   });
+}
+
+// ---------------------------------------------------------------------------
+// PHASE-065 (W-280 — T-13, D-20 THE CONVERSION LAW): THE SANDBOX→PAID
+// CONVERSION READS + THE CUTOVER WRITER — the wizard's platform-console
+// acts over the 0060 SANDBOX plane (the dry-run verification + the kind
+// cutover; the plan assignment itself rides the EXISTING provisioning
+// seam — tenancy's EntitlementsService.assignPlan through the
+// platform-console assignPlan shape, never a second provisioning path).
+// ---------------------------------------------------------------------------
+
+/** The conversion's tenant read (the 0060 plane's own columns + the
+ * demo-data-purge evidence fold — the board's own axes). */
+export interface SandboxTenantStateRow {
+  readonly tenantId: string;
+  readonly name: string;
+  readonly kind: string;
+  readonly status: string;
+  readonly expiresAt: string;
+  readonly demoDataPurged: boolean;
+}
+
+/**
+ * THE CONVERSION'S TENANT READ (the platform lane): the sandbox's own
+ * row + the demo-data-purge evidence from the platform audit ledger
+ * (the board's own fold — SANDBOX_DEMO_PURGED_AUDIT_ACTION rows; no
+ * evidence + no expiry-sweep purge means the demo-seeded data is still
+ * live, reported honestly by the dry-run's demoDataPending).
+ */
+export async function readSandboxTenantState(
+  tx: TenantDb,
+  tenantId: string,
+): Promise<SandboxTenantStateRow | undefined> {
+  const tenants = await tx.execute<{
+    id: string;
+    name: string;
+    kind: string;
+    status: string;
+    expires_at: string;
+  }>(sql`
+    SELECT id, name, kind, status, sandbox_expires_at::text AS expires_at
+    FROM tenants WHERE id = ${tenantId}::uuid LIMIT 1
+  `);
+  const tenant = tenants.rows[0];
+  if (tenant === undefined) {
+    return undefined;
+  }
+  const evidence = await tx.execute<{ exists: boolean }>(sql`
+    SELECT EXISTS (
+      SELECT 1 FROM audit_events
+      WHERE tenant_id IS NULL AND action = ${SANDBOX_DEMO_PURGED_AUDIT_ACTION}
+        AND entity_type = 'tenant' AND entity_id = ${tenantId}::uuid
+    ) AS exists
+  `);
+  return {
+    tenantId: tenant.id,
+    name: tenant.name,
+    kind: tenant.kind,
+    status: tenant.status,
+    expiresAt: tenant.expires_at,
+    demoDataPurged: evidence.rows[0]?.exists === true,
+  };
+}
+
+/**
+ * THE CURRENT-PLAN READ (the TENANT lane — subscriptions carries the
+ * strict tenant_isolation policy, so the read rides withTenantOnTx on
+ * the caller's platform tx): the newest non-CANCELLED subscription's
+ * plan key + feature_keys — the entitlement diff's own BEFORE side.
+ */
+export async function readSandboxCurrentPlan(
+  tx: TenantDb,
+): Promise<{ key: string; featureKeys: string[] } | null> {
+  const rows = await tx.execute<{ key: string; featureKeys: string[] }>(sql`
+    SELECT p.key, p.feature_keys AS "featureKeys"
+    FROM subscriptions s
+    JOIN plans p ON p.id = s.plan_id
+    WHERE s.status <> 'CANCELLED'
+    ORDER BY s.created_at DESC LIMIT 1
+  `);
+  return rows.rows[0] ?? null;
+}
+
+/**
+ * THE CUTOVER WRITER (the platform lane): the GUARDED kind transition —
+ * UPDATE … WHERE kind = 'SANDBOX' (the transition guard IS the
+ * idempotency seal: a converted tenant left the candidate shape, a
+ * re-run refuses typed at the service). The 0060 CHECK constraint
+ * (ck_tenants_sandbox_shape) demands ALL THREE sandbox columns NULL on
+ * a STANDARD row, so the cutover clears sandbox_expires_at +
+ * sandbox_max_users + sandbox_owner_email together (the owner-email
+ * contact was the sales-demo contact — the sales-demo plane it named is
+ * itself gone; the column semantics live at migration 0060 §"tenants
+ * markers").
+ */
+export async function convertSandboxTenant(
+  tx: TenantDb,
+  tenantId: string,
+): Promise<boolean> {
+  const rows = await tx.execute<{ id: string }>(sql`
+    UPDATE tenants SET
+      kind = 'STANDARD',
+      sandbox_expires_at = NULL,
+      sandbox_max_users = NULL,
+      sandbox_owner_email = NULL,
+      updated_at = now(), version = version + 1
+    WHERE id = ${tenantId}::uuid AND kind = 'SANDBOX'
+    RETURNING id
+  `);
+  return rows.rows.length === 1;
 }

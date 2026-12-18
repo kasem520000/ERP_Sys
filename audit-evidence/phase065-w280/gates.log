@@ -1,0 +1,102 @@
+=== PHASE-065 W-280 (T-13 — the self-serve conversion) GATES — 2026-12-18 (every verdict parsed from the summary lines) ===
+
+=== the delivered surface ===
+THE CONVERSION LAW (D-20 — the growth-loop family's closing leg):
+  (1) THE TRIAL-EXPIRY NUDGES — the scheduled campaigns at the trial's T-7/T-3/T-1/T+0 marks
+  through the announcement engine (T-09's campaign engine consumed — the canon order held; the
+  041 outbox EMAIL + the in-app inbox through the 062 substrate): modules/growth
+  trial-nudge-service + the daily 06:15 UTC sweep job wired through the growth
+  module + the growth store.
+  (2) THE SELF-UPGRADE PATH (CR-04 — the /checkout EXTENDED, never re-implemented): the plan
+  selection + the proration preview computed over periodStart/periodEnd through the existing
+  change-plan seam — previewChangePlan in the subscription service + GET
+  /api/v1/tenancy/subscriptions/change-plan/preview (a PURE READ on the same
+  tenancy.subscription.manage key the confirm POST rides) + the checkout workspace's extension.
+  (3) THE SANDBOX-TO-PAID MIGRATION WIZARD (a PLATFORM CONSOLE act over the 0060 SANDBOX plane):
+  the guided plan selection + the DRY-RUN verification (the pre-cutover checks: no demo data
+  pending, quotas within the target plan, the entitlement diff preview) + the cutover (kind
+  SANDBOX → STANDARD + the plan assignment + the entitlement re-materialization through the
+  EXISTING provisioning seam — the lifecycle precedent, never a second provisioning path):
+  modules/platform_ops sandbox-conversion-service + the narrow error taxonomy + POST
+  /api/v1/platform/sandboxes/:id/convert/preview + POST /api/v1/platform/sandboxes/:id/convert +
+  the console wizard board (web).
+  (4) ROUTE_PERMISSIONS 1,817 → 1,820 (+3 — the convert preview + the cutover keyed
+  platform.sandboxes, the change-plan preview keyed tenancy.subscription.manage; the jofotara
+  route-count pin re-anchored 1,817 → 1,820). NAV_ITEMS 207 UNCHANGED (the wizard rides the
+  existing platform.sandboxes console row).
+  (5) i18n +36 ×2 (11,665 → 11,701 both counts, 100% parity, no empty values — the conversion
+  wizard band; CR-36 c closes at this last web wave).
+
+=== the api unit battery ===
+src/modules/growth — Test Files 8 passed (8) · Tests 143 passed (143) GREEN — including the new
+  trial-nudge-service.spec 16/16 ((i) the frozen registry (four bilingual marks) · (ii) the
+  day-granular window computation · (iii) the delivery + the dedupe key law · (iv) the sweep's
+  isolation + counting).
+src/modules/platform_ops — Test Files 4 passed (4) · Tests 51 passed (51) GREEN — including the new
+  sandbox-conversion.spec 10/10 ((i) the dry-run checks · (ii) the cutover refusals · (iii) the
+  cutover happy path).
+src/modules/tenancy — Test Files 3 passed (3) · Tests 31 passed (31) GREEN — including the new
+  change-plan-preview.spec 13/13 ((i) the direction resolution · (ii) the PLACEHOLDER proration
+  shape · (iii) the blockers pass-through · (iv) the pure-read law).
+src/infra/db/migrations.spec.ts 4/4 + the jofotara route-count pin (re-anchored 1,817 → 1,820).
+
+=== the DB specs ===
+src/__db__/growth/trial-nudges.db.spec.ts — 4/4 GREEN (L1 the sweep delivers the per-owner inbox
+  rows with the per-user dedupe keys; the landing day carries the warning severity · L2 the
+  second pass at the same now delivers nothing new: the same single row per owner · L3 every
+  matching owner's email leg carries the NUDGE evidence pair: source_id the tenant uuid + the
+  composite correlation key · L4 a non-trial subscription gets NOTHING; a trial in the no-mark
+  gap (now+5d) gets NOTHING).
+src/__db__/growth/sandbox-conversion.db.spec.ts — 4/4 GREEN (L1 the within-quota sandbox resolves
+  eligible with every check ok + the entitlement diff + the PLACEHOLDER price · L2 converts
+  SANDBOX → STANDARD, clears ALL THREE 0060 columns, materializes the plan's entitlements,
+  writes the platform audit row · L3 the converted tenant's dry-run is NOT eligible anymore
+  (kind no longer SANDBOX) + the second cutover refuses typed · L4 5 users over the starter
+  plan's cap of 3: the dry-run resolves the exact quota blocker + the cutover refuses typed
+  (no partial write)).
+src/__db__/growth/growth-foundation.db.spec.ts — 18/18 GREEN (the chain pin schema_version 247 ·
+  the manifest tail TWELVE growth slots 236…247 · the grants pin).
+src/__db__/migrations.db.spec.ts — 7/7 GREEN (the chain-from-zero applies cleanly; the re-apply
+  no-op regression shape).
+
+=== the web battery ===
+The FULL suite — Test Files 191 passed (191) · Tests 1137 passed (1137) GREEN — including the
+  re-anchored sandboxes-console-board 4/4 (the wizard board) + sandboxes-console-nav-rows 3/3.
+
+=== typecheck + lint ===
+turbo run typecheck --concurrency=1 --force — Tasks: 8 successful, 8 total
+turbo run lint --concurrency=1 --force — Tasks: 8 successful, 8 total
+(the preview-stopped window honored for the DB/typecheck runs — the standing memory law; port
+  3000 verified DOWN through the whole gate window)
+
+=== the standing fast CLIs ===
+docs:validate — 35/35 checks passed · id-ledger — 0 errors, 0 warnings (G 79 · INV 45 · BR 108
+  UNCHANGED) · permissions-drift — OK — matrix 483 keys, seed 483 keys (no new keys — the convert
+  rows ride platform.sandboxes, the preview row rides tenancy.subscription.manage, both seeded at
+  their slots) · i18n parity — ar=11701 keys, en=11701 keys — 100% parity, no empty values ·
+  mobile i18n — ar=371 keys, en=371 keys.
+
+=== the route ledger ===
+ROUTE_PERMISSIONS 1,817 → 1,820 (+3: the sandbox conversion family — the dry-run preview + the
+  cutover; the tenancy change-plan preview) · the chain UNCHANGED at 247 (no new slot this wave —
+  D-20 rides the 0236–0239 growth slots + the 0060 sandbox plane).
+
+=== THE CATCHES (each disclosed + repaired + re-proven in the same increment) ===
+(none at this gate window — every gate parsed GREEN on its first run; the authoring-session
+  interruption disclosed below)
+
+=== the disclosures ===
+- THE AUTHORING-SESSION GAP: the wave's authoring session was interrupted (the container session
+  ended mid-wave after the last file write at 01:04); the gate window resumed at 01:15 with the
+  working tree verified intact (24 files, balanced braces, no truncation, no stray temp files) —
+  every gate green on its first parsed run.
+- THE CHECKOUT SPEC SHAPE: no dedicated checkout web spec exists (never did) — the /checkout
+  extension's proration math is proven at the API seam (the change-plan-preview unit spec 13/13)
+  and the console board re-anchored 4/4.
+- THE NAV BUDGET: NAV_ITEMS 207 unchanged this wave; the partners + referrals console rows
+  (207 → 209) ride the W-281 docs wave's count per the D-12 bind.
+- PREVIEW STATE: port 3000 verified DOWN through the whole gate window (the standing memory law
+  honored); left down — W-282's full battery window wants it stopped as well.
+
+W-280 CLOSED. Next per the wave ledger: W-281 (T-14 — the docs canon).
+NOT production approval — تسليم لا قبول.

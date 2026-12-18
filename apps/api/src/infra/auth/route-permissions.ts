@@ -1191,6 +1191,39 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/platform/sandboxes",
     permission: "platform.sandboxes",
   },
+  // PHASE-065 (W-280 — T-13, D-20 THE CONVERSION LAW, dated 2026-12-18):
+  // THE SANDBOX→PAID CONVERSION WIZARD — the platform console's guided
+  // migration act over the 0060 SANDBOX plane (D-20's own letter: the
+  // dry-run verification + the cutover through the EXISTING provisioning
+  // seam — EntitlementsService.assignPlan, the platform-console
+  // assignPlan act's own shape, never a second provisioning path):
+  // POST /api/v1/platform/sandboxes/:id/convert/preview — THE DRY-RUN
+  // (a pure read: the eligibility verdict + the honest blocker list +
+  // the three quota checks [users/branches/warehouses vs the target
+  // plan's limits — the §8 downgradeBlockers shape, read on the
+  // platform scope] + the entitlement diff preview [grants + drops] +
+  // the demo-data state + the PLACEHOLDER ⚠ OQ-002 price preview) ·
+  // POST /api/v1/platform/sandboxes/:id/convert — THE CUTOVER (the
+  // guarded kind transition SANDBOX → STANDARD + the three 0060
+  // sandbox columns cleared [the CHECK constraint's own law] + the
+  // plan assignment + the platform audit row "platform.sandbox.
+  // converted"; refused typed when the dry-run carries blockers).
+  // Both on the SAME 0195-seeded platform.sandboxes key the board
+  // rides (matrix §3.35; platform_admin only — the 0060 law; zero new
+  // permission keys, the drift 483 unchanged; the 040 provisioning
+  // routes stand untouched on platform.subscriptions.manage).
+  // ROUTE_PERMISSIONS 1,818 → 1,820 (+2 — the wizard's pair: the
+  // dry-run preview + the cutover act).
+  {
+    method: "POST",
+    path: "/api/v1/platform/sandboxes/:id/convert/preview",
+    permission: "platform.sandboxes",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/platform/sandboxes/:id/convert",
+    permission: "platform.sandboxes",
+  },
   // PHASE-059 (W-162 — T-10, CR-29/PL-19, dated 2026-12-10; the
   // 0195-seeded platform.status key — matrix §3.35): the status ops
   // console's session-plane family over the 0193 trust registers —
@@ -4533,6 +4566,25 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
   // completion, usage) + platform-plane billing console.
   { method: "GET", path: "/api/v1/tenancy/subscriptions", permission: "tenancy.subscription.manage" },
   { method: "POST", path: "/api/v1/tenancy/subscriptions/change-plan", permission: "tenancy.subscription.manage" },
+  // PHASE-065 (W-280 — T-13, D-20 THE CONVERSION LAW, dated 2026-12-18):
+  // THE SELF-SERVE UPGRADE PATH'S PRE-CONFIRM READ — GET
+  // /api/v1/tenancy/subscriptions/change-plan/preview (the /checkout
+  // extension's own API: the checkout workspace fetches it when a
+  // DIFFERENT plan is selected, before the change-plan POST — CR-04
+  // extended, never re-implemented). A PURE READ on the SAME
+  // tenancy.subscription.manage key the confirm POST rides: the
+  // direction verdict (upgrade | downgrade | the TRIAL first paid
+  // step | same) + the PLACEHOLDER ⚠ OQ-002 proration over the
+  // current periodStart/periodEnd + the SAME §8 downgrade blockers
+  // read the confirm act enforces (the preview INFORMS, the confirm
+  // REFUSES) — no session, no invoice, no billing event, no new
+  // permission key (the drift 483 unchanged).
+  // ROUTE_PERMISSIONS 1,817 → 1,818 (+1 — the preview read).
+  {
+    method: "GET",
+    path: "/api/v1/tenancy/subscriptions/change-plan/preview",
+    permission: "tenancy.subscription.manage",
+  },
   {
     method: "POST",
     path: "/api/v1/tenancy/subscriptions/checkout/:ref/complete",

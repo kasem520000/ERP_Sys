@@ -19,7 +19,7 @@
  * (d) read-only grace: the checkout routes are exempt upstream (the resolving
  *     action) — this surface keeps working and says so.
  */
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { JSX } from "react";
 
@@ -30,6 +30,7 @@ import {
   isRecord,
   type BillingHistoryData,
   type ChangePlanOutcome,
+  type ChangePlanPreviewData,
   type CompleteCheckoutOutcome,
   type DowngradeBlocker,
   type PublicPlanRow,
@@ -73,6 +74,37 @@ function limitLabel(d: ReturnType<typeof getDictionary>, limit: string): string 
   }
 }
 
+/** The direction chip's localized label (the preview's own verdict). */
+function directionLabel(
+  d: ReturnType<typeof getDictionary>,
+  direction: ChangePlanPreviewData["direction"],
+): string {
+  switch (direction) {
+    case "upgrade":
+      return d.checkoutPreviewDirectionUpgrade;
+    case "downgrade":
+      return d.checkoutPreviewDirectionDowngrade;
+    case "trial_step":
+      return d.checkoutPreviewDirectionTrialStep;
+    default:
+      return d.checkoutPreviewDirectionSame;
+  }
+}
+
+/** The direction chip's tone class (info for the paid-step class, warning
+ * for the downgrade, neutral for the same-plan verdict). */
+function directionClass(direction: ChangePlanPreviewData["direction"]): string {
+  switch (direction) {
+    case "upgrade":
+    case "trial_step":
+      return "bg-info-weak text-info-text";
+    case "downgrade":
+      return "bg-warning-weak text-warning-text";
+    default:
+      return "bg-surface-sunken text-gray-600";
+  }
+}
+
 export function CheckoutWorkspace({
   locale,
   plans,
@@ -108,6 +140,12 @@ export function CheckoutWorkspace({
   const [blockers, setBlockers] = useState<readonly DowngradeBlocker[]>([]);
   const [outcomeNotice, setOutcomeNotice] = useState<string | null>(null);
   const [paidInvoice, setPaidInvoice] = useState<SubscriptionInvoiceRow | null>(null);
+  // PHASE-065 (W-280 — T-13, D-20): the change-plan PREVIEW — fetched when a
+  // DIFFERENT plan is selected (the pre-confirm read: the direction verdict +
+  // the PLACEHOLDER ⚠ OQ-002 proration + the §8 blocker preview, all from
+  // the same PURE read the confirm POST's checks ride).
+  const [preview, setPreview] = useState<ChangePlanPreviewData | null>(null);
+  const [previewBusy, setPreviewBusy] = useState(false);
 
   const selected = ordered.find((plan) => plan.key === selectedKey) ?? null;
   const targetPlan = (key: string): PublicPlanRow | undefined =>
@@ -132,6 +170,34 @@ export function CheckoutWorkspace({
   }, [billing.invoices, sessionRef, invoiceNumber]);
 
   const invoicePlan = invoice !== null ? targetPlan(invoice.planKey) ?? null : null;
+
+  // THE PREVIEW FETCH (W-280 — D-20): when a DIFFERENT plan is selected, the
+  // pre-confirm read rides the same PURE GET (the direction + the PLACEHOLDER
+  // proration + the blocker preview); re-fetched when the period months change
+  // (the period rides the query). A failed preview NEVER blocks the picker —
+  // the confirm POST's own honest states own the error plane.
+  useEffect(() => {
+    if (selectedKey === null || selectedKey === currentPlanKey) {
+      setPreview(null);
+      return;
+    }
+    let cancelled = false;
+    setPreviewBusy(true);
+    bffFetch<ChangePlanPreviewData>(
+      `tenancy/subscriptions/change-plan/preview?planKey=${encodeURIComponent(selectedKey)}&periodMonths=${encodeURIComponent(periodMonths)}`,
+    ).then((result) => {
+      if (cancelled) return;
+      setPreviewBusy(false);
+      if (result.ok) {
+        setPreview(result.data);
+      } else {
+        setPreview(null);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedKey, periodMonths, currentPlanKey]);
 
   /** POST change-plan; navigate on checkout_created, honest states otherwise. */
   async function confirmChange(): Promise<void> {
@@ -444,6 +510,77 @@ export function CheckoutWorkspace({
                   onValueChange={setPeriodMonths}
                   options={periodOptions}
                 />
+                {/* PHASE-065 (W-280 — T-13, D-20): THE CHANGE PREVIEW PANEL —
+                    the direction chip + the PLACEHOLDER ⚠ OQ-002 prorated
+                    amount (the same badge posture the plan cards carry) +
+                    the remaining-days basis + the §8 blocker preview for
+                    downgrades (the same blockersOf rendering the confirm
+                    POST's typed refusal carries). */}
+                {previewBusy && (
+                  <p className="text-sm text-gray-500">{d.checkoutPreviewLoading}</p>
+                )}
+                {!previewBusy && preview !== null && (
+                  <div className="flex flex-col gap-3 rounded-lg border border-subtle bg-surface-sunken p-4">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span
+                        className={`inline-flex items-center rounded-full px-3 py-0.5 text-xs font-medium ${directionClass(preview.direction)}`}
+                      >
+                        {directionLabel(d, preview.direction)}
+                      </span>
+                      <span className="text-xs text-gray-600">
+                        {formatMessage(d.checkoutPreviewPlans, {
+                          from: preview.currentPlanKey,
+                          to: preview.targetPlanKey,
+                        })}
+                      </span>
+                    </div>
+                    <div className="flex flex-wrap items-baseline gap-2">
+                      <span className="text-sm text-gray-600">
+                        {preview.direction === "trial_step"
+                          ? d.checkoutPreviewFullPrice
+                          : d.checkoutPreviewProrated}
+                      </span>
+                      <span dir="ltr" className="font-mono text-xl tabular-nums text-gray-900">
+                        {preview.prorationPreview.amount} {preview.currencyCode}
+                      </span>
+                      {preview.placeholderPrice && (
+                        <span className="inline-flex w-fit items-center rounded-sm border border-warning-border bg-warning-bg px-1.5 py-0.5 text-xs leading-4 text-warning-text">
+                          {d.pricingPlaceholderBadge}
+                        </span>
+                      )}
+                    </div>
+                    {preview.prorationPreview.periodDays > 0 && (
+                      <p className="text-xs text-gray-500">
+                        {formatMessage(d.checkoutPreviewBasis, {
+                          remaining: preview.prorationPreview.remainingDays,
+                          total: preview.prorationPreview.periodDays,
+                        })}
+                      </p>
+                    )}
+                    {preview.blockers.length > 0 && (
+                      <div className="flex flex-col gap-1">
+                        <p className="text-xs font-medium text-warning-text">
+                          {d.checkoutPreviewBlockersTitle}
+                        </p>
+                        <ul className="flex flex-col gap-1">
+                          {preview.blockers.map((blocker) => (
+                            <li
+                              key={`${blocker.limit}:${blocker.limitValue}`}
+                              className="text-xs text-gray-700"
+                            >
+                              {formatMessage(d.checkoutBlockerLine, {
+                                usage: blocker.usage,
+                                limit: limitLabel(d, blocker.limit),
+                                plan: localizedName(selected.name, selected.nameAr, locale),
+                                limitValue: blocker.limitValue,
+                              })}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                  </div>
+                )}
                 <div className="flex flex-wrap gap-3">
                   <Button variant="primary" loading={busy} onClick={() => void confirmChange()}>
                     {d.checkoutConfirmButton}

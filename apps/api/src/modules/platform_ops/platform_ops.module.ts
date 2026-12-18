@@ -17,6 +17,11 @@ import { BackupService } from "./application/backup-service";
 import { ExportService } from "./application/export-service";
 import { QuotaService } from "./application/quota-service";
 import { SandboxExpiryService } from "./application/sandbox-expiry-service";
+// PHASE-065 (W-280 — T-13, D-20): the sandbox→paid conversion wizard's
+// service — the dry-run verification + the cutover through the EXISTING
+// provisioning seam (EntitlementsService from the imported TenancyModule
+// — the lifecycle-service edge the module already carries).
+import { SandboxConversionService } from "./application/sandbox-conversion-service";
 import { StatusService } from "./application/status-service";
 import { SupportService } from "./application/support-service";
 import { KbService } from "./application/kb-service";
@@ -159,6 +164,10 @@ import { PlatformArchivalController } from "./presentation/archival.controller";
     // the 0195-seeded platform.sandboxes key (matrix §3.35; platform_admin
     // only; ROUTE_PERMISSIONS 1,581 → 1,582 — the board; the 040
     // provisioning routes stand untouched on their own key).
+    // PHASE-065 (W-280 — T-13, D-20): the console gains the conversion
+    // wizard's pair (the dry-run preview + the cutover act —
+    // ROUTE_PERMISSIONS 1,818 → 1,820; the same platform.sandboxes key,
+    // zero new permission keys).
     PlatformSandboxesController,
     // PHASE-059 (W-162 — T-10): the status ops console's session-plane
     // family on the 0195-seeded platform.status key (matrix §3.35;
@@ -233,6 +242,13 @@ import { PlatformArchivalController } from "./presentation/archival.controller";
     // cleanup through the extracted offboarding substrate) + the
     // console board read.
     SandboxExpiryService,
+    // PHASE-065 (W-280 — T-13, D-20): the sandbox→paid conversion
+    // service — the platform console's guided migration act (the dry-run
+    // verification + the cutover through the EXISTING provisioning seam
+    // — EntitlementsService rides the TenancyModule import the
+    // lifecycle service already opened; the module dependency direction
+    // stands: platform_ops → tenancy, never the reverse).
+    SandboxConversionService,
     // PHASE-059 (W-162 — T-10, D-10): the status/SLA service — the public
     // page's read (the 0198 definer projections) + the console's acts
     // (the component create/update, the incident manual entry, the

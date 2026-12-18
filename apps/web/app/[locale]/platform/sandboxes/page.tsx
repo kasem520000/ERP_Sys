@@ -11,6 +11,14 @@
  * expiry seam is the pg-boss scheduled lane (infrastructure/
  * sandbox-expiry.job.ts), never a console button (the 040 provisioning
  * plane stands untouched; no extend/act surface is bound).
+ *
+ * PHASE-065 (W-280 — T-13, D-20): THE CONVERSION WIZARD joins — the
+ * board's rows gain the convert-to-paid act (the guided plan selection
+ * + the dry-run verification + the cutover through the EXISTING
+ * provisioning seam). The page pre-fetches the PUBLIC plans read
+ * server-side (the /checkout picker's own source — CR-04's public
+ * plans row, never a second plans surface) and hands the pick list to
+ * the client board.
  */
 import { notFound, redirect } from "next/navigation";
 import type { JSX } from "react";
@@ -18,12 +26,17 @@ import type { JSX } from "react";
 import { ErrorState } from "../../../../components/client-ui";
 
 import { AppShell } from "../../../../components/app-shell";
-import { SandboxesConsoleBoard, type SandboxRowWire } from "../../../../components/sandboxes-console-board";
+import {
+  SandboxesConsoleBoard,
+  type SandboxPlanPick,
+  type SandboxRowWire,
+} from "../../../../components/sandboxes-console-board";
 import { InfoNotice } from "../../../../components/notices";
 import { RetryButton } from "../../../../components/retry-button";
 import { getDictionary, isLocale, type Locale } from "../../../../i18n/dictionaries";
 import { localizedApiError } from "../../../../lib/messages";
 import { fetchApi, requireSessionToken } from "../../../../lib/server-api";
+import type { PublicPlanRow } from "../../../../lib/api-types";
 
 export default async function PlatformSandboxesPage({
   params,
@@ -39,8 +52,14 @@ export default async function PlatformSandboxesPage({
 
   await requireSessionToken(localeValue);
 
-  const board = await fetchApi<readonly SandboxRowWire[]>("platform/sandboxes");
-  if (!board.ok && board.status === 401) {
+  const [board, plansResult] = await Promise.all([
+    fetchApi<readonly SandboxRowWire[]>("platform/sandboxes"),
+    // PHASE-065 (W-280 — T-13, D-20): the wizard's plan pick list —
+    // the PUBLIC plans read (the /checkout picker's own source; the
+    // placeholder prices ride the OQ-002 badge at the panel).
+    fetchApi<readonly PublicPlanRow[]>("public/plans"),
+  ]);
+  if ((!board.ok && board.status === 401) || (!plansResult.ok && plansResult.status === 401)) {
     redirect(`/${locale}/login`);
   }
 
@@ -56,12 +75,30 @@ export default async function PlatformSandboxesPage({
       />
     );
   } else {
+    // The wizard degrades honestly when the public plans read fails:
+    // the board renders without the convert act's pick list (the
+    // error state carries the plans error, never a silent empty).
+    const plans: readonly SandboxPlanPick[] = plansResult.ok
+      ? plansResult.data.map((plan) => ({
+          key: plan.key,
+          name: plan.name,
+          nameAr: plan.nameAr,
+          priceAmount: plan.priceAmount,
+          currencyCode: plan.currencyCode,
+        }))
+      : [];
     content = (
       <div className="flex flex-col gap-4">
         <p lang={localeValue} className="max-w-3xl text-sm text-gray-600">
           {d.sandboxesConsoleSubtitle}
         </p>
-        <SandboxesConsoleBoard locale={localeValue} sandboxes={board.data} />
+        {!plansResult.ok && (
+          <ErrorState
+            title={localizedApiError(d, plansResult.error, plansResult.retryAfterSeconds)}
+            retry={<RetryButton label={d.retryLabel} />}
+          />
+        )}
+        <SandboxesConsoleBoard locale={localeValue} sandboxes={board.data} plans={plans} />
       </div>
     );
   }
