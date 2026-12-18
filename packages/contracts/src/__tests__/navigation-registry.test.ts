@@ -110,7 +110,12 @@ describe("PHASE-060 W-188 the navigation registry (T-15 — the OA-04 ⌘K audit
     // increment — the feedback moderation console row (206 → 207:
     // platform.feedback, the settings group; growth.feedback.moderate +
     // platform.ops_console — the D-12 budget's fifth landing).
-    expect(NAV_ITEMS).toHaveLength(207);
+    // PHASE-065 (W-281 — T-14, D-12 THE NAV BIND, dated 2026-12-18): the pin
+    // extended in the SAME increment — the growth family's CLOSING pair
+    // (207 → 209: platform.partners + platform.referrals, the settings
+    // group; growth.partners.manage + growth.referrals.manage, both on
+    // platform.ops_console — THE D-12 BUDGET'S CLOSURE).
+    expect(NAV_ITEMS).toHaveLength(209);
     expect(NAV_GROUPS).toHaveLength(18);
     // No duplicate ids, no orphan rows (every item's parentGroup exists).
     const ids = new Set(NAV_ITEMS.map((item) => item.id));
@@ -245,7 +250,13 @@ describe("PHASE-061 W-203 the pos navigation group (T-13 — the OA-04 ⌘K audi
     // trust content console row (platform.trust; the W-274/W-276 rows'
     // pin-site sweep miss in the web family tests repaired in the SAME
     // increment — the W-189 lag class).
-    expect(NAV_ITEMS).toHaveLength(207);
+    // PHASE-065 (W-279 — T-12, dated 2026-12-18): extended 206 → 207 — the
+    // feedback moderation console row (platform.feedback).
+    // PHASE-065 (W-281 — T-14, D-12 THE NAV BIND, dated 2026-12-18): extended
+    // 207 → 209 — the growth family's closing pair (platform.partners +
+    // platform.referrals — THE D-12 BUDGET'S CLOSURE; NAV_GROUPS 18
+    // UNCHANGED, both rows ride the settings group).
+    expect(NAV_ITEMS).toHaveLength(209);
     expect(NAV_GROUPS).toHaveLength(18);
     expect(NAV_GROUPS.map((group) => group.id)).toEqual([
       "home",

@@ -1667,6 +1667,30 @@ export const MIGRATIONS: readonly string[] = [
   // vote acts, D-19; ZERO tables — functions only, the 0006 definer-write
   // precedent class for the two public acts).
   "0247_feedback_public_surfaces",
+  // PHASE-065 (W-281 — T-14, dated 2026-12-18): the referrals console
+  // register's own in-flight slot — the W-269 referral engine's own
+  // deferred console wave (the referral-service header's own letter
+  // «the console routes ride their own console waves»; the 0198/0240/
+  // 0241/0242/0243/0244/0245/0246/0247 precedent verbatim: ZERO TABLE
+  // DELTA, functions only, the chain 247 → 248; the ENTITY_CATALOG
+  // stays 504, the drift 483 unchanged — the growth.referrals.manage
+  // key was seeded at 0239): §1 erp.platform_referral_register(integer)
+  // — THE PLATFORM-GUARDED CROSS-TENANT REGISTER READ (D-04: the
+  // referral_codes + reward_credits registers are tenant-scoped by the
+  // 0236 RLS law, so the console's cross-tenant board rides a SECURITY
+  // DEFINER projection with the in-body erp.platform_scope_active()
+  // guard — the visible columns [the code row's own shape + the
+  // referrer's credit SUM — the D-07 fold over the append-only
+  // ledger] · the created_at DESC order with the id tiebreak · the
+  // limit clamped in-function 1..100 / default 50, the 0247 board's
+  // own belt) · §2 NO DEFINER WRITE (disclosed — the D-04
+  // per-operation reading: the console's generate act is a per-tenant
+  // act; the W-269 generateCode already enters the target tenant's
+  // plane through withPlatformScope + withTenantOnTx, so RLS admits
+  // the insert by construction — no definer write, no write grant,
+  // ZERO table grants). erp_definer-owned (the BYPASSRLS definer
+  // role — the 0240 ownership law), EXECUTE to erp_app only.
+  "0248_referral_console_register",
 ];
 
 /**

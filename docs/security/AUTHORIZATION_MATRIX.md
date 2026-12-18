@@ -1,6 +1,6 @@
 # Authorization Matrix
 
-> **Status:** STABLE · **Owner:** Security Architecture · **Updated:** 2026-12-15 (PHASE-063 W-242 — §3.39 the localization family's ledger closed: the five-key seed verified + the three route planes documented + the ROUTE_PERMISSIONS tsx recount 1,769 · the drift 472 = 472) · 2026-11-22 (PHASE-048 W-14 — §3.26 the four projects report contracts on the module keys; the reporting registry 110 → 114, no key/route delta) · 2026-11-19 (PHASE-047 W-6 — §3.25 the four talent report contracts on the module keys; the reporting registry 106 → 110, no key/route delta) · 2026-11-18 (PHASE-047 W-1 — §3.25 the twelve talent keys; catalog 300 → 312, migration 0098 §1; the four template compositions per 0098 §3) · 2026-11-16 (PHASE-046 W-1 — §3.24 the payroll compliance keys; catalog 297 → 300, migration 0092 §1) · 2026-11-16 (PHASE-045 T-16/T-18 — the three hr report contracts documented on their module keys in §3.23; catalog stays 297; the simple-approval decision record DR-045-01 filed) · 2026-11-15 (PHASE-045 T-09 — the employee ↔ user identity bridge's SoD note in §3.23's guarded routes; the phase runs in parallel with the 043-completion review per the owner's directive)
+> **Status:** STABLE · **Owner:** Security Architecture · **Updated:** 2026-12-18 (PHASE-065 W-281 — §3.41's ledger closed: the growth route planes documented + the ROUTE_PERMISSIONS tsx recount 1,822 · the drift 483 = 483) · 2026-12-15 (PHASE-063 W-242 — §3.39 the localization family's ledger closed: the five-key seed verified + the three route planes documented + the ROUTE_PERMISSIONS tsx recount 1,769 · the drift 472 = 472) · 2026-11-22 (PHASE-048 W-14 — §3.26 the four projects report contracts on the module keys; the reporting registry 110 → 114, no key/route delta) · 2026-11-19 (PHASE-047 W-6 — §3.25 the four talent report contracts on the module keys; the reporting registry 106 → 110, no key/route delta) · 2026-11-18 (PHASE-047 W-1 — §3.25 the twelve talent keys; catalog 300 → 312, migration 0098 §1; the four template compositions per 0098 §3) · 2026-11-16 (PHASE-046 W-1 — §3.24 the payroll compliance keys; catalog 297 → 300, migration 0092 §1) · 2026-11-16 (PHASE-045 T-16/T-18 — the three hr report contracts documented on their module keys in §3.23; catalog stays 297; the simple-approval decision record DR-045-01 filed) · 2026-11-15 (PHASE-045 T-09 — the employee ↔ user identity bridge's SoD note in §3.23's guarded routes; the phase runs in parallel with the 043-completion review per the owner's directive)
 
 The normative permission catalog: every permission key, its description (EN + AR), the
 minimal role template(s) that carry it, its scope, and whether it is approval-separated
@@ -2147,6 +2147,31 @@ D-17). SESSION_ROUTES 73 (+1 at the tips wave, disclosed).
 > (the template-composable letter). **The reward-credit + partner-margin mechanics ride
 > the service waves** (W-269 the referral engine · W-270 the partner program): the keys
 > seed first, the surfaces bind them as they ship.
+
+> **[Dated 2026-12-18 (PHASE-065 W-281 — T-14, the referrals-console + docs-canon
+> wave; the ROUTE_LEDGER CLOSE — the per-wave dated-note promise reconciled, the tsx
+> recount exact): the family's +30 route rows all landed at their own waves;
+> ROUTE_PERMISSIONS 1,792 → 1,822 (the growth ledger: W-269 the tenant referral read +1
+> [the referral engine's tenant seam — `tenancy.subscription.manage`, the billing
+> home's own key] · W-270 the partner console family +7 [the partners board + the
+> create/update acts + the attribution/consent pair + the statement compute + the
+> statements board] · W-272 the telemetry pair +2 · W-273 the health pair +2 · W-274
+> the revenue console pair +2 · W-275 the adoption console pair +2 · W-276 the
+> campaigns console family +4 · W-278 the trust/content console family +3 · W-279
+> the feedback console pair +2 · W-280 the self-serve conversion trio +3 [the
+> /checkout preview read +1 + the sandbox wizard pair +2] · W-281 the referrals
+> console pair +2 [GET+POST `/api/v1/platform/growth/referrals` on
+> `growth.referrals.manage` — the W-269 deferral closed] — every row with its own
+> dated block in `route-permissions.ts`). PUBLIC_ROUTES 34 → 39 (the D-17 five:
+> W-271 the partner login +1 · W-278 the public changelog feed +1 · W-279 the
+> feature-requests trio +3 — the FIVE complete); SESSION_ROUTES 73 → 74 (the W-276
+> tips self-read, the session-plane advisory strip on the `growth.tips` flag). The
+> recount re-derived from the registry files at the W-281 gates window: the growth
+> family's rows counted per wave exactly as the dated blocks in
+> `route-permissions.ts` document them, reconciled against the total
+> (1,792 + 30 = 1,822 exact) — the master plan's §0b ~+30 service-wave band CLOSED;
+> the drift 483 = 483 standing at the recount (zero new permission keys beyond the
+> 0239 seed — the family's keys complete at the seed).]**
 
 ## 4. Segregation of duties & approval limits
 

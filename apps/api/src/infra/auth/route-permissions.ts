@@ -10654,6 +10654,47 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/platform/feedback/:id",
     permission: "growth.feedback.moderate",
   },
+  // PHASE-065 (W-281 — T-14, dated 2026-12-18): THE REFERRALS CONSOLE —
+  // the W-269 referral engine's own deferred console wave closes (the
+  // referral-service header's own letter «the console routes ride their
+  // own console waves»; the §0b band's referrals-console family, the
+  // last growth key's first route consumer): GET
+  // /api/v1/platform/growth/referrals — THE REGISTER READ (D-04: every
+  // code row across the fleet with the referrer tenant's own credit
+  // SUM — the D-07 fold over the append-only reward_credits ledger —
+  // through the 0248 SECURITY DEFINER projection
+  // erp.platform_referral_register, guarded in-body on
+  // erp.platform_scope_active() [never a policy widening on the
+  // tenant-scoped 0236 registers, never an app-level tenant iteration];
+  // the created_at DESC order with the id tiebreak; the limit law 1..100
+  // whole with the 50 default, typed at the service + clamped
+  // in-function as the second belt) · POST
+  // /api/v1/platform/growth/referrals — THE GENERATE ACT (the
+  // pass-through to the W-269 service's own generateCode — its
+  // platform UoW + the target tenant's withTenantOnTx lane, RLS admits
+  // the insert by construction, NO definer write [the D-04
+  // per-tenant-act reading, disclosed at the 0248 slot]; the console's
+  // typed floors [the label cap + the tenant shape + the honest tenant
+  // not-found] + every act audited on the platform ledger
+  // platform.referrals.generated; the register read carries no audit
+  // row — the SLO precedent, reads never audit). Both on the
+  // 0239-seeded growth.referrals.manage key (matrix §3.41:
+  // platform_admin template ONLY, never tenant-assignable) +
+  // @PlatformScope + ZERO new permission keys (the drift 483 unchanged
+  // — the key was seeded at W-268; the family's last route consumer,
+  // the SIX growth keys all now carry their console surfaces).
+  // ROUTE_PERMISSIONS 1,820 → 1,822 (+2 — the referrals console
+  // family; the ~+30 service-wave band closes).
+  {
+    method: "GET",
+    path: "/api/v1/platform/growth/referrals",
+    permission: "growth.referrals.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/platform/growth/referrals",
+    permission: "growth.referrals.manage",
+  },
 ];
 
 /**

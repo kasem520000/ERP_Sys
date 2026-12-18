@@ -2776,6 +2776,47 @@ export const NAV_ITEMS: readonly NavItem[] = [
     archetype: "list-search",
     order: 109,
   },
+  // PHASE-065 (W-281 — T-14, D-12 THE NAV BIND, dated 2026-12-18): the
+  // growth-plane family's CLOSING pair — the partner program console
+  // (the reseller accounts + the attribution links with the RECORDED
+  // consent + the commission statements — the W-270 API's own web
+  // seat) and the referrals console (the cross-tenant referral-code
+  // register + the generate act — the W-269 engine's deferred console
+  // wave). Both rows ride the 059 platform-console dual gates carried
+  // verbatim: the `platform.ops_console` ENTITLEMENT key + the
+  // 0239-seeded permission keys (growth.partners.manage ·
+  // growth.referrals.manage — matrix §3.41: platform_admin template
+  // ONLY, the 0060 law). The `users` + `link` glyphs are EXISTING
+  // registry icons (non-directional; the partners group's own glyph
+  // class and the attribution link's own shape; tested AR+EN like
+  // every nav icon). NAV_ITEMS 207 → 209 — THE D-12 BUDGET'S CLOSURE
+  // (the master plan's own count lands here; the growth family is
+  // complete). NAV_GROUPS 18 UNCHANGED — both rows ride the existing
+  // settings group (the console family's own parent since W-274).
+  {
+    id: "platform.partners",
+    parentGroup: "settings",
+    label: { ar: "برنامج الشركاء", en: "Partner program" },
+    icon: "users",
+    route: "/platform/partners",
+    permission: "growth.partners.manage",
+    featureKey: "platform.ops_console",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 110,
+  },
+  {
+    id: "platform.referrals",
+    parentGroup: "settings",
+    label: { ar: "برنامج الإحالات", en: "Referral program" },
+    icon: "link",
+    route: "/platform/referrals",
+    permission: "growth.referrals.manage",
+    featureKey: "platform.ops_console",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 111,
+  },
   // PHASE-029 (T11): the payroll module fills the pre-registered `hr` group
   // (NAVIGATION_MODEL §1 group 10 — الموظفون والرواتب / HR & Payroll; the
   // group row shipped at PHASE-013 with zero items, waiting for this

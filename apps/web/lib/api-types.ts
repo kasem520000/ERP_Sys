@@ -12191,3 +12191,134 @@ export interface PartnerStatementView {
   readonly status: "DRAFT" | "FINAL";
   readonly computedAt: string | null;
 }
+
+// -- the growth-plane consoles (PHASE-065 W-281 — T-14, D-12) -----------
+// The operator's own two console boards: the referrals register (the
+// 0248 cross-tenant projection) and the partner program console (the
+// W-270 API's own web seat).
+
+/**
+ * One row on the referrals console's CROSS-TENANT register
+ * (GET /platform/growth/referrals — the 0248 definer projection's own
+ * shape: every code row across the fleet with the referrer tenant's
+ * own credit-balance fold — the append-only ledger's SUM, never a
+ * mutated balance column; the API's canonical numeric string).
+ */
+export interface ReferralConsoleRegisterRow {
+  readonly id: string;
+  readonly tenantId: string;
+  readonly code: string;
+  readonly label: string | null;
+  readonly status: "ACTIVE" | "RETIRED";
+  readonly maxRedemptions: number | null;
+  readonly redemptionCount: number;
+  readonly creditBalance: string;
+  readonly createdAt: string;
+}
+
+/**
+ * The referrals console's generate payload
+ * (POST /platform/growth/referrals — the W-269 engine's own generate
+ * act through the console's typed floors; maxRedemptions absent/null =
+ * unlimited). The act's 201 response is the code row itself — the
+ * existing `ReferralCodeView` shape (no creditBalance on a fresh row).
+ */
+export interface ReferralConsoleGenerateInput {
+  readonly tenantId: string;
+  readonly label?: string | null;
+  readonly maxRedemptions?: number | null;
+}
+
+/**
+ * One partner account row on the console's board
+ * (GET/POST/PATCH /platform/growth/partners — the W-270 wire). The
+ * `loginSecretHash` is the sha256 DIGEST only (never the secret — the
+ * raw "{salt}.{secret}" credential returns EXACTLY ONCE in the create
+ * response and never persists); the console board never renders it.
+ */
+export interface PartnerConsoleAccount {
+  readonly id: string;
+  readonly code: string;
+  readonly name: string;
+  readonly contactName: string | null;
+  readonly contactEmail: string;
+  readonly marginPercent: string;
+  readonly status: "ACTIVE" | "SUSPENDED" | "RETIRED";
+  readonly loginSecretHash: string | null;
+  readonly brand: PartnerBrandView | null;
+  readonly createdAt: string;
+  readonly updatedAt: string;
+}
+
+/**
+ * THE CREATE ACT'S RESPONSE — the one-time portal credential
+ * ("{salt}.{secret}") rides `credential` and is shown here and NEVER
+ * again (only its sha256 digest persists on the account row).
+ */
+export interface PartnerConsoleCreateResult {
+  readonly account: PartnerConsoleAccount;
+  readonly credential: string;
+}
+
+/**
+ * One attribution link row on the console's board
+ * (GET/POST /platform/growth/partners/:id/links — the OPERATOR's
+ * whole-board view: every link, consented or not; the partner's own
+ * portal view is the consent-gated 0241 projection).
+ */
+export interface PartnerConsoleLinkRow {
+  readonly id: string;
+  readonly partnerId: string;
+  readonly tenantId: string;
+  readonly attributedAt: string;
+  readonly consentGrantedAt: string | null;
+  readonly consentGrantedBy: string | null;
+  readonly consentScope: string | null;
+}
+
+/**
+ * The attribution act's payload (POST /platform/growth/partners/:id/
+ * links — idempotent per partner × tenant; the optional operator-
+ * recorded consent lands WITH the attribution, grantedBy carries the
+ * attested identity).
+ */
+export interface PartnerConsoleAttributeInput {
+  readonly tenantId: string;
+  readonly consent?: {
+    readonly grantedBy: string;
+    readonly scope: "STATUS_ONLY";
+  } | null;
+}
+
+/**
+ * One commission statement row on the console's board
+ * (GET/POST /platform/growth/partners/:id/statements — the attributed
+ * revenue fold × the margin; statements, NEVER payouts — CR-29's
+ * deferred-payouts decision held; the API's canonical numeric
+ * strings).
+ */
+export interface PartnerConsoleStatementRow {
+  readonly id: string;
+  readonly partnerId: string;
+  readonly periodStart: string;
+  readonly periodEnd: string;
+  readonly attributedRevenue: string;
+  readonly marginPercent: string;
+  readonly commissionAmount: string;
+  readonly currencyCode: string;
+  readonly status: "DRAFT" | "FINAL";
+  readonly computedAt: string | null;
+  readonly computedBy: string | null;
+  readonly createdAt: string;
+  readonly updatedAt: string;
+}
+
+/**
+ * The compute-statement act's payload (POST /platform/growth/
+ * partners/:id/statements — the ISO-date period pair; one DRAFT
+ * statement on the uq (partner, period) pair; FINAL is terminal).
+ */
+export interface PartnerConsoleStatementInput {
+  readonly periodStart: string;
+  readonly periodEnd: string;
+}

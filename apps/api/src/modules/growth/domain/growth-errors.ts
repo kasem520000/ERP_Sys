@@ -368,3 +368,42 @@ export class CampaignNotFoundError extends DomainError {
     );
   }
 }
+
+// ---------------------------------------------------------------------------
+// PHASE-065 (W-281 — T-14): the referrals console family's typed guards
+// (the W-269 referral engine's own deferred console wave).
+// ---------------------------------------------------------------------------
+
+/**
+ * The console plane's input floor (the register read's limit law — 1..100
+ * whole, the 50 default when absent — + the generate act's label cap, the
+ * 0236 varchar(120) register floor mirrored at the service seam BEFORE
+ * the insert: the typed refusal at the seam, the constraint as the final
+ * floor; 422 — never a guessed default, never a raw DB error).
+ */
+export class ReferralConsoleInvalidError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "REFERRAL_CONSOLE_INVALID",
+      `The referrals console input is invalid: ${detail} / مدخل وحدة تحكم الإحالات غير صالح`,
+      { detail },
+    );
+  }
+}
+
+/**
+ * The console generate act's tenant id resolves to no tenants register row
+ * (the honest typed not-found — the register never fabricates a code for a
+ * tenant that does not exist; the referral_codes tenant FK would refuse,
+ * and this typed refusal fires BEFORE the insert, never as a raw DB error;
+ * the HealthTenantNotFoundError precedent class; 404).
+ */
+export class ReferralTenantNotFoundError extends DomainError {
+  constructor(tenantId: string) {
+    super(
+      "REFERRAL_TENANT_NOT_FOUND",
+      `No tenant resolves for the referral code generation ('${tenantId}') / لا يوجد مستأجر بهذا المعرف لإنشاء رمز الإحالة`,
+      { tenantId },
+    );
+  }
+}

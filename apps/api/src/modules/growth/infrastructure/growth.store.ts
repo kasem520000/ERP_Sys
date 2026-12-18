@@ -27,6 +27,16 @@
  * platform-aggregate law (never a policy widening, the in-body
  * platform-scope guard AT the function), which is why the fold's store
  * call rides the platform UoW too: the guard reads the caller's GUC.
+ *
+ * PHASE-065 (W-281 — T-14) extension: THE REFERRALS CONSOLE REGISTER —
+ * the cross-tenant board over the tenant-scoped referral registers
+ * rides the 0248 SECURITY DEFINER projection
+ * erp.platform_referral_register (the D-04 definer law verbatim — the
+ * same platform-UoW class as the 0241 fold, the guard reads the
+ * caller's GUC); the console's generate act needs NO definer write —
+ * the W-269 service's own withTenantOnTx lane enters the target
+ * tenant's plane on the platform UoW (RLS admits the insert by
+ * construction, the per-tenant-act reading of D-04's own letter).
  */
 import { sql } from "drizzle-orm";
 
@@ -1805,4 +1815,50 @@ export async function readTenantActiveUserCount(tx: TenantDb): Promise<number> {
     SELECT count(*)::int AS n FROM memberships WHERE status = 'ACTIVE'
   `);
   return rows.rows[0]?.n ?? 0;
+}
+
+// ---------------------------------------------------------------------------
+// PHASE-065 (W-281 — T-14): the referrals console register (the platform
+// plane's cross-tenant board — the D-04 definer law; the W-269 referral
+// engine's own deferred console wave).
+// ---------------------------------------------------------------------------
+
+/** The console register's row (the 0248 definer projection's own
+ * shape): the code row's register columns + the referrer tenant's own
+ * credit SUM (the D-07 fold over the append-only ledger — grants
+ * positive, applications negative, never a mutated balance column). */
+export interface PlatformReferralRegisterRow {
+  /** Drizzle's execute<T extends Record<string, unknown>> constraint. */
+  [column: string]: unknown;
+  readonly id: string;
+  readonly tenantId: string;
+  readonly code: string;
+  readonly label: string | null;
+  readonly status: "ACTIVE" | "RETIRED";
+  readonly maxRedemptions: number | null;
+  readonly redemptionCount: number;
+  readonly creditBalance: string;
+  readonly createdAt: string;
+}
+
+/**
+ * THE CONSOLE REGISTER READ (D-04 — migration 0248): the cross-tenant
+ * board over the tenant-scoped referral_codes + reward_credits
+ * registers rides the SECURITY DEFINER projection
+ * erp.platform_referral_register, NEVER a policy widening and never an
+ * app-level tenant iteration — the in-body erp.platform_scope_active()
+ * guard reads the caller's GUC, which is why this call rides the
+ * platform UoW (the 0241 fold's own disclosure verbatim). The
+ * created_at DESC order with the id tiebreak; the limit clamped
+ * in-function 1..100 (the service seam validates first — the function
+ * is the second belt).
+ */
+export async function platformReferralRegister(
+  limit: number,
+): Promise<readonly PlatformReferralRegisterRow[]> {
+  return withPlatformScope(async (tx) => {
+    const rows = await tx.execute<PlatformReferralRegisterRow>(sql`
+      SELECT * FROM erp.platform_referral_register(${limit})`);
+    return rows.rows;
+  });
 }

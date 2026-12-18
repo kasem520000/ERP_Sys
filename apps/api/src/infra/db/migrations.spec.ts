@@ -906,7 +906,15 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // the public board read + the public submit + the public vote acts,
     // D-19; ZERO tables, functions only, the 0006 definer-write
     // precedent class). The pin-site law honored in THIS increment.
-    expect(files.at(-1)?.tag).toBe("0247_feedback_public_surfaces");
+    // PHASE-065 (W-281 — T-14, dated 2026-12-18): re-anchored to THIS
+    // wave's own slot (the chain 247 → 248): 0248 the referrals console
+    // register (the W-269 referral engine's own deferred console wave —
+    // the platform-guarded cross-tenant register read
+    // erp.platform_referral_register, D-04; ZERO tables, ONE function
+    // only, NO definer write [the generate act's per-tenant
+    // withTenantOnTx lane admits the insert by construction], ZERO
+    // table grants). The pin-site law honored in THIS increment.
+    expect(files.at(-1)?.tag).toBe("0248_referral_console_register");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {

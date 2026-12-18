@@ -509,6 +509,13 @@ describe("PHASE-063 W-240 — (7) the registry rows", () => {
   // conversion wizard's pair on platform.sandboxes — D-20's bind) —
   // re-anchored in the SAME increment that adds the rows (the standing
   // discipline).
-  expect(ROUTE_PERMISSIONS).toHaveLength(1_820);
+  // PHASE-065 (W-281, dated 2026-12-18): the pin re-anchored 1,820 →
+  // 1,822 — the referrals console's family (the W-269 engine's own
+  // deferred console wave closing on the 0239-seeded
+  // growth.referrals.manage key: the cross-tenant register read +
+  // the generate act — the ~+30 service-wave band closes at 1,822) —
+  // re-anchored in the SAME increment that adds the rows (the
+  // standing discipline).
+  expect(ROUTE_PERMISSIONS).toHaveLength(1_822);
   });
 });

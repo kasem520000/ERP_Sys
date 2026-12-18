@@ -1,0 +1,127 @@
+=== PHASE-065 W-281 (T-14 — the docs canon + the D-12 nav closure) GATES — 2026-12-18 (every verdict parsed from the summary lines) ===
+
+=== the delivered surface ===
+THE NAV BUDGET CLOSED (D-12 — the growth console pair, the budget's closing legs):
+  packages/contracts navigation.ts — platform.partners (the partners board: settings group, order
+  110, /platform/partners, growth.partners.manage + platform.ops_console, icon users) +
+  platform.referrals (the referrals console: order 111, /platform/referrals,
+  growth.referrals.manage + platform.ops_console, icon link) — NAV_ITEMS 207 → 209, NAV_GROUPS 18
+  UNCHANGED, the D-12 bind (203 → 209) CLOSED; the 13 pin-sites re-anchored in the SAME increment
+  (the contracts registry test ×2 + the 11 web nav-rows tests); the ⌘K palette DERIVED from
+  NAV_ITEMS (no static registry — nothing to add).
+THE REFERRALS CONSOLE (the W-269 deferral closed): migrations/0248_referral_console_register.sql
+  (the chain 247 → 248, ZERO tables, ZERO new grants — the D-04 definer READ
+  erp.platform_referral_register(p_limit): the cross-tenant register with the D-07 credit SUM
+  fold, the limit clamped in-function 1..100; generateCode rides the EXISTING withTenantOnTx
+  platform lane per D-04's own letter — the definer-write class does not apply) +
+  referral-console-service (the audited generate act platform.referrals.generated; the reads never
+  audit — the SLO law) + referral-console.controller (GET+POST /api/v1/platform/growth/referrals,
+  @PlatformScope + growth.referrals.manage seeded at 0239 — zero new keys) + the typed tenant
+  pre-check (the REFERRAL_TENANT_NOT_FOUND class).
+THE WEB BOARDS: platform/partners + platform/referrals (the W-279 console-board pattern: the
+  server shells with the 403/401 lanes + the client boards — the partners board: the list+search +
+  the create with the show-once one-time credential + the suspend/reactivate/retire ladder + the
+  attribution+consent links + the statements board + the compute act; the referrals board: the
+  register table + the generate form with the typed refusal surfacing) + the nav-rows specs ×2 +
+  api-types (+8 interfaces) + i18n +77 ×2 (11,701 → 11,778 both counts — 52 partners + 25
+  referrals; 100% parity, no empty values).
+THE DOCS CANON: NAVIGATION_MODEL §1.23 (the six-row table + the count block 203 → 209 CLOSED) ·
+  FEATURE_CATALOG (the PHASE-065 pack: the growth module segment + the two ALL-PLANS flags
+  growth.referrals/growth.tips + the 064 header-lag repaired in the same increment) ·
+  SUBSCRIPTION_AND_ENTITLEMENTS (the reward-credit + partner-margin mechanics DELIVERED — the
+  OQ-002 credit-amount placeholder stays disclosed, rides its own disposition) · RELEASE_STRATEGY
+  (the Stage-15 gate row per CR-38) · OFFLINE_CAPABILITIES_MATRIX row #46 (CR-36 g N/A-recorded —
+  ONLINE-ONLY, campaign delivery degrades to the next session) · IMPLEMENTATION_STATUS (the 065
+  row IN_PROGRESS through W-281) · AUTHORIZATION_MATRIX (§3.41's dated ledger closed 1,792 →
+  1,822 + the tsx recount 1,822).
+
+=== the api unit battery ===
+src/modules/growth — Test Files 9 passed (9) · Tests 154 passed (154) GREEN — including the new
+  referral-console.spec 11/11 (the limit law · the pass-throughs · the audit trail · the typed
+  refusals).
+src/modules/platform_ops — Test Files 4 passed (4) · Tests 51 passed (51) GREEN.
+src/modules/tenancy — Test Files 3 passed (3) · Tests 31 passed (31) GREEN.
+src/infra/db/migrations.spec.ts 4/4 + src/modules/localization jofotara.spec 17/17 + the
+  ROUTE_PERMISSIONS pin (re-anchored 1,820 → 1,822).
+
+=== the DB specs (the wave-family set, one instance) ===
+src/__db__/growth/referral-console.db.spec.ts — 5/5 GREEN (the definer arms: the register read
+  across tenants · the generate act · the RLS law — the raw pool reads ZERO rows · the typed
+  refusals).
+src/__db__/growth/referral-loop.db.spec.ts — 9/9 GREEN (the W-269 family re-proven at the 248
+  head).
+src/__db__/growth/trial-nudges.db.spec.ts — 4/4 + src/__db__/growth/sandbox-conversion.db.spec.ts
+  — 4/4 GREEN (the W-280 pair re-proven at the 248 head).
+src/__db__/growth/growth-foundation.db.spec.ts — 18/18 GREEN (the chain pin schema_version 248 ·
+  the manifest tail THIRTEEN growth slots 236…248 · the journal · the grants pin UNCHANGED).
+src/__db__/migrations.db.spec.ts — 7/7 GREEN (the chain-from-zero applies 0248 cleanly; the
+  re-apply no-op).
+
+=== the web battery ===
+The FULL suite — Test Files 193 passed (193) · Tests 1145 passed (1145) GREEN — including the new
+  platform-partners-nav-rows 4/4 + platform-referrals-nav-rows 4/4 + THE NAV-ICONS
+  REGISTRY-COVERAGE GUARD 2/2 (users + link pre-verified in ICON_REGISTRY).
+
+=== typecheck + lint ===
+turbo run typecheck --concurrency=1 --force — Tasks: 8 successful, 8 total
+turbo run lint --concurrency=1 --force — Tasks: 8 successful, 8 total
+(the preview-stopped window honored — port 3000 verified DOWN through the window)
+
+=== the standing fast CLIs ===
+docs:validate — 35/35 checks passed · id-ledger — 0 errors, 0 warnings (G 79 · INV 45 · BR 108
+  UNCHANGED) · permissions-drift — OK — matrix 483 keys, seed 483 keys (zero new keys — the
+  referrals console rides growth.referrals.manage seeded at 0239) · i18n parity — ar=11778 keys,
+  en=11778 keys — 100% parity, no empty values (11,701 → 11,778, +77 ×2) · mobile i18n — ar=371
+  keys, en=371 keys · the offline capabilities-matrix check — PASS (the n/a rows agree with the
+  fixture, 18 n/a rows).
+
+=== the ui + contracts batteries ===
+packages/ui — Test Files 3 passed (3) · Tests 48 passed (48) · packages/contracts — Test Files 3
+  passed (3) · Tests 73 passed (73) (the navigation-registry pins re-anchored 209).
+
+=== the route ledger ===
+ROUTE_PERMISSIONS 1,820 → 1,822 (+2: GET+POST /api/v1/platform/growth/referrals keyed
+  growth.referrals.manage — the §0b ~+30 service-wave band CLOSED: 1,792 + 30 = 1,822 exact, the
+  per-wave dated blocks reconciled in AUTHORIZATION_MATRIX §3.41) · PUBLIC_ROUTES 39 UNCHANGED ·
+  SESSION_ROUTES 74 UNCHANGED · the chain 247 → 248 (0248_referral_console_register) · NAV_ITEMS
+  207 → 209 (the D-12 bind 203 → 209 CLOSED) · NAV_GROUPS 18 UNCHANGED.
+
+=== THE CATCHES (each disclosed + repaired + re-proven in the same increment) ===
+(1) THE P6-T11a KEY COLLISION (caught at the first typecheck): the ancient tenant-plane partner
+    directory band already owned partnersColCode + partnersEmpty — the console band renamed
+    partnersConsoleColCode/partnersConsoleEmpty; re-proven typecheck + the full web battery.
+(2) THE UNIT SPEC'S STATIC-CODE ILLUSION (caught at the first unit run): the fixture expected
+    "CONSOLE1" but the real W-269 pass-through returns the crypto-random generated code —
+    repaired to the row-shape + shape-regex assertions.
+(3) TS6133 (REGISTER_LIMIT_DEFAULT unused — the default lives inside the normalizer's
+    absent-arm): removed.
+(4) THE 064-PACK HEADER LAG (caught at the docs canon): the FEATURE_CATALOG's PHASE-064 pack
+    section landed without its header entry at W-248 — repaired here with the dated in-line
+    disclosure.
+(5) THE WHOLE-DIRECTORY DB INVOCATION (caught at this wave's own first DB attempt, disclosed):
+    the 14-file one-instance run cross-contaminates (the seed-collision class:
+    uq_growth_settings_tenant · uq_customer_health_scores_tenant · the MRR fold reading foreign
+    subscription rows) — the DB suite is chunk-isolated BY DESIGN; the wave-family set (6 files,
+    one instance) is the gate shape and proved GREEN; the full chunked sweep rides W-282. NOT a
+    product defect.
+
+=== the disclosures ===
+- THE DEFINER-READ-ONLY DECISION: 0248 carries the definer READ only — generateCode already rides
+  the withTenantOnTx per-operation tenant lane on the platform UoW (D-04's own letter); the 0247
+  definer-write class does not apply; zero table grants (erp_definer's standing SELECT serves the
+  read — re-proven by the foundation grants-shape pin).
+- THE W-276 SESSION-COUNT AUTHORING NOTE: route-permissions.ts's W-276 dated block claims
+  "SESSION_ROUTES 74 → 75" while the live file counts 74 — the comment's own off-by-one (the
+  original "73 → 74" was right); left as-authored (never edited post-hoc), reconciled in the docs
+  canon; flagged for the W-282 window's attention.
+- THE NAVIGATION_MODEL §9 PHASING-TABLE LAG: no literal PHASE-064 row exists (the table ends at
+  062) — the PHASE-065 LIVE row added now mirrors the 062 row's shape; the 064 gap disclosed, not
+  silently back-filled.
+- THE PARTNER CREATE CREDENTIAL: the create response's account row carries loginSecretHash (the
+  sha256 digest, never the secret) — typed with a never-rendered disclosure; the one-time
+  credential shows once at create.
+- NAVIGATION_MODEL §1.23 cites AR/EN parity 11,397 → 11,778 + mobile 371 UNCHANGED per the
+  family-row convention.
+
+W-281 CLOSED. Next per the wave ledger: W-282 (T-15 — the full local gates).
+NOT production approval — تسليم لا قبول.

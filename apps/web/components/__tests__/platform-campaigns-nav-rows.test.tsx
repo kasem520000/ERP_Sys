@@ -32,7 +32,7 @@ describe("PHASE-065 W-276 — the campaigns console's navigation row (NAV_ITEMS)
   });
 
   it("(c) the row count pins 206 (the 065 growth additions: +1 W-274, +1 W-276, +1 W-277 — the trust content console's row, this reader's own increment)", () => {
-    expect(NAV_ITEMS).toHaveLength(207);    // PHASE-065 (W-279 — T-12, dated 2026-12-18): re-anchored 206 → 207 (this wave's platform.feedback row — the D-12 budget's fifth landing);
+    expect(NAV_ITEMS).toHaveLength(209);    // PHASE-065 (W-279 — T-12, dated 2026-12-18): re-anchored 206 → 207 (this wave's platform.feedback row — the D-12 budget's fifth landing); // PHASE-065 (W-281 — T-14, D-12 THE NAV BIND, dated 2026-12-18): re-anchored 207 → 209 (+2 — the growth family's closing pair platform.partners + platform.referrals, the settings group — THE D-12 BUDGET'S CLOSURE);
 
   });
 });

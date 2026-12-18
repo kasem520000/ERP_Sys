@@ -11531,6 +11531,88 @@ export interface Dictionary {
   feedbackHide: string;
   feedbackActDone: string;
   feedbackActFailed: string;
+  // PHASE-065 (W-281 — T-14, D-12 THE NAV BIND, dated 2026-12-18): the
+  // growth-plane family's closing pair — the partner program console
+  // (the W-270 API's web seat: the reseller accounts + the attribution
+  // links with the recorded consent + the commission statements) + the
+  // referrals console (the W-269 engine's deferred register board).
+  partnersConsoleTitle: string;
+  partnersBoardTitle: string;
+  partnersBoardIntro: string;
+  partnersBoardError: string;
+  partnersLoading: string;
+  partnersConsoleEmpty: string;
+  partnersSearchLabel: string;
+  partnersSearchAct: string;
+  partnersConsoleColCode: string;
+  partnersColName: string;
+  partnersColContact: string;
+  partnersColMargin: string;
+  partnersColStatus: string;
+  partnersColActs: string;
+  partnersCreateTitle: string;
+  partnersCodeLabel: string;
+  partnersNameLabel: string;
+  partnersContactNameLabel: string;
+  partnersContactEmailLabel: string;
+  partnersMarginLabel: string;
+  partnersCreateAct: string;
+  partnersCreateDone: string;
+  partnersCreateFailed: string;
+  partnersCredentialTitle: string;
+  partnersCredentialNote: string;
+  partnersActDone: string;
+  partnersActFailed: string;
+  partnersSuspend: string;
+  partnersReactivate: string;
+  partnersRetire: string;
+  partnersLinksTitle: string;
+  partnersLinksEmpty: string;
+  partnersLinksColTenant: string;
+  partnersLinksColAttributed: string;
+  partnersLinksColConsent: string;
+  partnersConsentRecorded: string;
+  partnersConsentNone: string;
+  partnersAttributeTitle: string;
+  partnersAttributeTenantLabel: string;
+  partnersAttributeConsentByLabel: string;
+  partnersAttributeAct: string;
+  partnersStatementsTitle: string;
+  partnersStatementsEmpty: string;
+  partnersStatementsColPeriod: string;
+  partnersStatementsColRevenue: string;
+  partnersStatementsColMargin: string;
+  partnersStatementsColCommission: string;
+  partnersStatementsColStatus: string;
+  partnersComputeTitle: string;
+  partnersPeriodStartLabel: string;
+  partnersPeriodEndLabel: string;
+  partnersComputeAct: string;
+  referralsConsoleTitle: string;
+  referralsBoardTitle: string;
+  referralsBoardIntro: string;
+  referralsBoardError: string;
+  referralsLoading: string;
+  referralsEmpty: string;
+  referralsColCode: string;
+  referralsColTenant: string;
+  referralsColLabel: string;
+  referralsColStatus: string;
+  referralsColMax: string;
+  referralsColCount: string;
+  referralsColBalance: string;
+  referralsColCreated: string;
+  referralsGenerateTitle: string;
+  referralsTenantLabel: string;
+  referralsLabelLabel: string;
+  referralsMaxLabel: string;
+  referralsGenerateAct: string;
+  referralsGenerateDone: string;
+  referralsGenerateFailed: string;
+  referralsErrTenantNotFound: string;
+  referralsErrCodeConfig: string;
+  referralsErrConsoleInvalid: string;
+  referralsUnlimited: string;
   kbPublicTitle: string;
   kbPublicIntro: string;
   kbPublicEmpty: string;
@@ -23902,6 +23984,88 @@ const ar: Dictionary = {
   feedbackHide: "إخفاء",
   feedbackActDone: "تم الإجراء.",
   feedbackActFailed: "فشل الإجراء — أعد المحاولة.",
+  // PHASE-065 (W-281 — T-14, D-12 THE NAV BIND, dated 2026-12-18): لوحتا
+  // برنامج الشركاء وبرنامج الإحالات.
+  partnersConsoleTitle: "برنامج الشركاء",
+  partnersBoardTitle: "حسابات الشركاء",
+  partnersBoardIntro:
+    "لوحة مشغّل المنصة لحسابات الشركاء: هوامش العمولة، وروابط الإسناد بالموافقة الموثقة، وكشوف العمولات — كشوف لا مدفوعات أبدًا.",
+  partnersBoardError: "تعذّر تحميل حسابات الشركاء — أعد المحاولة.",
+  partnersLoading: "جارٍ التحميل...",
+  partnersConsoleEmpty: "لا حسابات شركاء بعد.",
+  partnersSearchLabel: "البحث (الرمز أو الاسم أو البريد)",
+  partnersSearchAct: "ابحث",
+  partnersConsoleColCode: "الرمز",
+  partnersColName: "الشريك",
+  partnersColContact: "جهة الاتصال",
+  partnersColMargin: "الهامش ٪",
+  partnersColStatus: "الحالة",
+  partnersColActs: "الإجراءات",
+  partnersCreateTitle: "حساب شريك جديد",
+  partnersCodeLabel: "الرمز (اختياري — يولَّد تلقائيًا عند تركه فارغًا)",
+  partnersNameLabel: "اسم الشريك",
+  partnersContactNameLabel: "اسم جهة الاتصال (اختياري)",
+  partnersContactEmailLabel: "بريد جهة الاتصال",
+  partnersMarginLabel: "نسبة الهامش ٪ (0–100)",
+  partnersCreateAct: "أنشئ الحساب",
+  partnersCreateDone: "أُنشئ حساب الشريك.",
+  partnersCreateFailed: "فشل إنشاء الحساب — راجع الحقول وأعد المحاولة.",
+  partnersCredentialTitle: "مفتاح دخول البوابة (لمرة واحدة)",
+  partnersCredentialNote:
+    "يظهر هذا المفتاح الآن ولن يظهر مرة أخرى أبدًا — انسخه واحفظه فورًا؛ لا يُخزَّن منه سوى بصمة مشتقة.",
+  partnersActDone: "تم الإجراء.",
+  partnersActFailed: "فشل الإجراء — أعد المحاولة.",
+  partnersSuspend: "تعليق",
+  partnersReactivate: "إعادة تنشيط",
+  partnersRetire: "تقاعد",
+  partnersLinksTitle: "روابط الإسناد والموافقة",
+  partnersLinksEmpty: "لا روابط إسناد لهذا الشريك بعد.",
+  partnersLinksColTenant: "المستأجر",
+  partnersLinksColAttributed: "تاريخ الإسناد",
+  partnersLinksColConsent: "الموافقة",
+  partnersConsentRecorded: "موثقة",
+  partnersConsentNone: "غير موثقة",
+  partnersAttributeTitle: "إسناد مستأجر إلى الشريك",
+  partnersAttributeTenantLabel: "معرّف المستأجر (UUID)",
+  partnersAttributeConsentByLabel: "الموافقة الموثقة عن (اسم الموثِّق) — اختياري",
+  partnersAttributeAct: "أسند",
+  partnersStatementsTitle: "كشوف العمولات",
+  partnersStatementsEmpty: "لا كشوف بعد لهذا الشريك.",
+  partnersStatementsColPeriod: "الفترة",
+  partnersStatementsColRevenue: "الإيراد المسند",
+  partnersStatementsColMargin: "الهامش ٪",
+  partnersStatementsColCommission: "العمولة",
+  partnersStatementsColStatus: "الحالة",
+  partnersComputeTitle: "احتساب كشف فترة",
+  partnersPeriodStartLabel: "بداية الفترة (YYYY-MM-DD)",
+  partnersPeriodEndLabel: "نهاية الفترة (YYYY-MM-DD)",
+  partnersComputeAct: "احسب الكشف",
+  referralsConsoleTitle: "برنامج الإحالات",
+  referralsBoardTitle: "سجل رموز الإحالة",
+  referralsBoardIntro:
+    "كل رموز الإحالة على مستوى المنصة مع رصيد مكافآت المستأجر المُحيل (مجموع الأستاذية الملحقة — المنح موجبة والتطبيقات سالبة)؛ لا يُنشأ رمز إلا لمستأجر قائم.",
+  referralsBoardError: "تعذّر تحميل سجل الإحالات — أعد المحاولة.",
+  referralsLoading: "جارٍ التحميل...",
+  referralsEmpty: "لا رموز إحالة بعد — أنشئ أول رمز من النموذج أدناه.",
+  referralsColCode: "الرمز",
+  referralsColTenant: "المستأجر المُحيل",
+  referralsColLabel: "الوسم",
+  referralsColStatus: "الحالة",
+  referralsColMax: "سقف الاستخدام",
+  referralsColCount: "الاستخدامات",
+  referralsColBalance: "رصيد المكافآت",
+  referralsColCreated: "أُنشئ في",
+  referralsGenerateTitle: "إنشاء رمز إحالة",
+  referralsTenantLabel: "معرّف المستأجر المُحيل (UUID)",
+  referralsLabelLabel: "الوسم (اختياري — حتى 120 حرفًا)",
+  referralsMaxLabel: "سقف الاستخدامات (اختياري — رقم صحيح ≥ 1)",
+  referralsGenerateAct: "أنشئ الرمز",
+  referralsGenerateDone: "أُنشئ رمز الإحالة.",
+  referralsGenerateFailed: "فشل إنشاء الرمز — راجع المعرّف وأعد المحاولة.",
+  referralsErrTenantNotFound: "لا يوجد مستأجر بهذا المعرّف — لا يُنشأ رمز لمستأجر غير موجود.",
+  referralsErrCodeConfig: "إعداد رمز الإحالة غير صالح — راجع الحقول وأعد المحاولة.",
+  referralsErrConsoleInvalid: "مدخل اللوحة غير صالح — راجع الحقول وأعد المحاولة.",
+  referralsUnlimited: "غير محدود",
   kbPublicTitle: "قاعدة المعرفة",
   kbPublicIntro: "مقالات ثنائية اللغة عن تشغيل المنصة — المنشور فقط يظهر هنا.",
   kbPublicEmpty: "لا مقالات منشورة بعد",
@@ -36241,6 +36405,89 @@ const en: Dictionary = {
   feedbackHide: "Hide",
   feedbackActDone: "Done.",
   feedbackActFailed: "The action failed — try again.",
+  // PHASE-065 (W-281 — T-14, D-12 THE NAV BIND, dated 2026-12-18): the
+  // partner program + referrals console boards.
+  partnersConsoleTitle: "Partner program",
+  partnersBoardTitle: "Partner accounts",
+  partnersBoardIntro:
+    "The operator's board over the reseller accounts: the commission margins, the attribution links with the recorded consent, and the commission statements — statements, never payouts.",
+  partnersBoardError: "The partner accounts failed to load — try again.",
+  partnersLoading: "Loading...",
+  partnersConsoleEmpty: "No partner accounts yet.",
+  partnersSearchLabel: "Search (code, name, or email)",
+  partnersSearchAct: "Search",
+  partnersConsoleColCode: "Code",
+  partnersColName: "Partner",
+  partnersColContact: "Contact",
+  partnersColMargin: "Margin %",
+  partnersColStatus: "Status",
+  partnersColActs: "Actions",
+  partnersCreateTitle: "New partner account",
+  partnersCodeLabel: "Code (optional — generated when blank)",
+  partnersNameLabel: "Partner name",
+  partnersContactNameLabel: "Contact name (optional)",
+  partnersContactEmailLabel: "Contact email",
+  partnersMarginLabel: "Margin percent (0–100)",
+  partnersCreateAct: "Create the account",
+  partnersCreateDone: "The partner account was created.",
+  partnersCreateFailed: "The creation failed — check the fields and try again.",
+  partnersCredentialTitle: "One-time portal credential",
+  partnersCredentialNote:
+    "This credential shows now and never again — copy it immediately; only a derived digest is stored.",
+  partnersActDone: "Done.",
+  partnersActFailed: "The action failed — try again.",
+  partnersSuspend: "Suspend",
+  partnersReactivate: "Reactivate",
+  partnersRetire: "Retire",
+  partnersLinksTitle: "Attribution & consent links",
+  partnersLinksEmpty: "No attribution links for this partner yet.",
+  partnersLinksColTenant: "Tenant",
+  partnersLinksColAttributed: "Attributed",
+  partnersLinksColConsent: "Consent",
+  partnersConsentRecorded: "Recorded",
+  partnersConsentNone: "None",
+  partnersAttributeTitle: "Attribute a tenant to the partner",
+  partnersAttributeTenantLabel: "Tenant id (UUID)",
+  partnersAttributeConsentByLabel: "Recorded consent by (attester name) — optional",
+  partnersAttributeAct: "Attribute",
+  partnersStatementsTitle: "Commission statements",
+  partnersStatementsEmpty: "No statements for this partner yet.",
+  partnersStatementsColPeriod: "Period",
+  partnersStatementsColRevenue: "Attributed revenue",
+  partnersStatementsColMargin: "Margin %",
+  partnersStatementsColCommission: "Commission",
+  partnersStatementsColStatus: "Status",
+  partnersComputeTitle: "Compute a period statement",
+  partnersPeriodStartLabel: "Period start (YYYY-MM-DD)",
+  partnersPeriodEndLabel: "Period end (YYYY-MM-DD)",
+  partnersComputeAct: "Compute the statement",
+  referralsConsoleTitle: "Referral program",
+  referralsBoardTitle: "The referral-code register",
+  referralsBoardIntro:
+    "Every referral code across the fleet with the referrer tenant's own reward-credit balance (the append-only ledger's fold — grants positive, applications negative); a code is never minted for a tenant that does not exist.",
+  referralsBoardError: "The register failed to load — try again.",
+  referralsLoading: "Loading...",
+  referralsEmpty: "No referral codes yet — generate the first one below.",
+  referralsColCode: "Code",
+  referralsColTenant: "Referrer tenant",
+  referralsColLabel: "Label",
+  referralsColStatus: "Status",
+  referralsColMax: "Redemption cap",
+  referralsColCount: "Redemptions",
+  referralsColBalance: "Credit balance",
+  referralsColCreated: "Created",
+  referralsGenerateTitle: "Generate a referral code",
+  referralsTenantLabel: "Referrer tenant id (UUID)",
+  referralsLabelLabel: "Label (optional — at most 120 chars)",
+  referralsMaxLabel: "Redemption cap (optional — a whole number ≥ 1)",
+  referralsGenerateAct: "Generate the code",
+  referralsGenerateDone: "The referral code was generated.",
+  referralsGenerateFailed: "The generation failed — check the tenant id and try again.",
+  referralsErrTenantNotFound:
+    "No tenant resolves for this id — a code is never minted for a tenant that does not exist.",
+  referralsErrCodeConfig: "The referral-code configuration is invalid — check the fields and try again.",
+  referralsErrConsoleInvalid: "The console input is invalid — check the fields and try again.",
+  referralsUnlimited: "Unlimited",
   kbPublicTitle: "Knowledge base",
   kbPublicIntro: "Bilingual articles on operating the platform — only published articles appear here.",
   kbPublicEmpty: "No published articles yet",

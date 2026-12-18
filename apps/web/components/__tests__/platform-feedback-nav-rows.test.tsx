@@ -49,6 +49,6 @@ describe("PHASE-065 W-279 — the feedback moderation console's navigation row (
   });
 
   it("(d) the registry count — NAV_ITEMS 206 → 207 (this wave's ONE row — the D-12 budget's fifth landing; the partners/referrals console rows ride their own waves)", () => {
-    expect(NAV_ITEMS).toHaveLength(207);
+    expect(NAV_ITEMS).toHaveLength(209); // PHASE-065 (W-281 — T-14, D-12 THE NAV BIND, dated 2026-12-18): re-anchored 207 → 209 (+2 — the growth family's closing pair platform.partners + platform.referrals, the settings group — THE D-12 BUDGET'S CLOSURE);
   });
 });

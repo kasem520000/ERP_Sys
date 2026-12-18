@@ -71,6 +71,19 @@
  * (new InboxService + new OutboxService — the pos-sale-service
  * precedent), so NO new Nest module edge: the one-import law stands).
  *
+ * PHASE-065 (W-281 — T-14): THE REFERRALS CONSOLE joins — the W-269
+ * referral engine's own deferred console wave closes (the
+ * referral-service header's own letter): the cross-tenant register
+ * read through the 0248 SECURITY DEFINER projection (D-04) + the
+ * generate act's pass-through to the W-269 service act (its own
+ * withTenantOnTx lane — NO definer write) + the audited trail
+ * (platform.referrals.generated), both routes on the 0239-seeded
+ * growth.referrals.manage key under @PlatformScope —
+ * ROUTE_PERMISSIONS 1,820 → 1,822. No new imports: the audit edge is
+ * the standing AuditModule one (the ReferralConsoleService binds the
+ * W-269 ReferralService locally — never a second generation engine,
+ * the F-7 one-path law).
+ *
  * The module's import law, amended ONCE and disclosed (W-272), then
  * amended a second time under the W-189 engine-down precedent
  * (W-274, above): the family carries exactly TWO imports —
@@ -119,6 +132,11 @@ import { registerGrowthCampaignsSweepJob } from "./infrastructure/campaign-sweep
 // growth family's second scheduled outbound lane).
 import { TrialNudgeService } from "./application/trial-nudge-service";
 import { registerGrowthTrialNudgesSweepJob } from "./infrastructure/trial-nudge-sweep.job";
+// PHASE-065 (W-281 — T-14): the referrals console — the W-269 engine's
+// own deferred console wave (the 0248 register read + the audited
+// generate pass-through, on growth.referrals.manage).
+import { ReferralConsoleController } from "./presentation/referral-console.controller";
+import { ReferralConsoleService } from "./application/referral-console-service";
 
 @Module({
   imports: [AuditModule, ReportingCoreModule],
@@ -134,6 +152,7 @@ import { registerGrowthTrialNudgesSweepJob } from "./infrastructure/trial-nudge-
     TipsController,
     PublicFeedbackController,
     FeedbackConsoleController,
+    ReferralConsoleController,
   ],
   providers: [
     ReferralService,
@@ -162,6 +181,11 @@ import { registerGrowthTrialNudgesSweepJob } from "./infrastructure/trial-nudge-
     // read + the submit + the vote) + the moderation ladder (the
     // status transitions + the spam hide, every act audited).
     FeedbackService,
+    // PHASE-065 (W-281 — T-14): the referrals console's service — the
+    // 0248 cross-tenant register read (D-04) + the audited generate
+    // pass-through to the W-269 referral service act (never a second
+    // generation engine — ONE path, the F-7 law).
+    ReferralConsoleService,
     // The audited settings instance (the factory injects the existing
     // trail's service; the emit-only TELEMETRY_EMITTER singleton lives
     // at the application module's own scope for the non-Nest seams).

@@ -59,7 +59,11 @@ own gate defined in [MASTER_ROADMAP.md](MASTER_ROADMAP.md) §Release gates:
   BI & analytics, identity & governance, platform operations & trust.
 - **Stage 15 — Differentiation & Growth (060–065)**: sales/CRM depth, POS & retail
   depth, UX excellence & document design, Gulf & Arabic differentiators, AI copilot
-  (opt-in), growth platform.
+  (opt-in), growth platform. Gate: differentiated — the Arabic/AI/growth advantages
+  live (CR-38). Delivered state (W-281): PHASE-060…064 COMPLETE + PHASE-065 delivered
+  through its final waves (the D-12 nav + growth closure at W-281); the formal
+  Stage-15 gate review is recorded by the W-283 closure (the completion report +
+  the gate review + the triple flip).
 
 Every v3.0 phase ships with the CR-36 discipline gates (SQL+Drizzle+catalog parity,
 permission zero-drift, AR/EN parity, docs:validate, RLS attack tests, feature flags,

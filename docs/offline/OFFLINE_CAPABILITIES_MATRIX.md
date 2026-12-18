@@ -1,6 +1,6 @@
 # Offline Capabilities Matrix
 
-> **Status:** STABLE · **Owner:** Offline & API Architecture · **Updated:** 2026-12-18 (PHASE-064 W-263 — row #45 the AI family added: all five surfaces ONLINE-ONLY, the CR-36 g sync-surface assessment N/A-recorded [no offline plane — the model calls, the OCR pipeline, and the suggestion review states are server-side by construction])
+> **Status:** STABLE · **Owner:** Offline & API Architecture · **Updated:** 2026-12-18 (PHASE-065 W-281 — row #46 the growth family added: the family ONLINE-ONLY — platform-plane/online by construction (the consoles read cross-tenant definer projections; the public surfaces read published rows), the campaign delivery degrading to the next online session; the CR-36 g sync-surface assessment N/A-recorded [no offline plane — mobile 371 UNCHANGED]) · 2026-12-18 (PHASE-064 W-263 — row #45 the AI family added: all five surfaces ONLINE-ONLY, the CR-36 g sync-surface assessment N/A-recorded [no offline plane — the model calls, the OCR pipeline, and the suggestion review states are server-side by construction])
 
 The authoritative operation × device-class matrix required by directive §12 and
 [ADR-0012](../architecture/ADR/ADR-0012-offline-sync.md). UI gating, sync scope, and test
@@ -104,6 +104,7 @@ fail closed).
 | 43 | Payroll (employees, structures, runs, loans, EOS) | — | **ONLINE-ONLY** | — | — | n/a | n/a — sensitivity-critical back office | PHASE-029 |
 | 44 | Consolidation (groups, eliminations, runs, consolidated statements) | — | **ONLINE-ONLY** | — | — | n/a | n/a — cross-tenant reads via the audited service only | PHASE-034 |
 | 45 | AI surfaces (copilot, supplier-invoice OCR queue/review, suggestions review, AI settings, AI audit) | — | **ONLINE-ONLY** | — | — | n/a | n/a — every model call is a live provider round-trip audited server-side (ai_interactions + ai_cost_ledgers, INV-045 clauses 3+4); the staged suggestion rows (ai_suggestions) are server-side review states with no offline plane; the quick-form voice capture needs the transcribe API | PHASE-064 |
+| 46 | Growth family (referrals, partner program/portal, telemetry, health, revenue/adoption dashboards, campaigns, tips, trust/legal/changelog, voting, self-serve conversion) | — | **ONLINE-ONLY** | — | — | n/a | n/a — platform-plane/online by construction: the consoles read cross-tenant SECURITY DEFINER projections + the public surfaces read published rows server-side; the referral card + the reward-credit application ride the live billing settle seam (paidVia 'reward_credit'); campaign delivery degrades to the next online session (the inbox/outbox are server-side); no mobile plane — the mobile dictionaries stay 371 | PHASE-065 |
 
 † LOCAL-VALID = LOCALLY-VALIDATED-PENDING-SERVER: local pre-validation against pulled
 snapshots (prices, van stock, tax rates) for immediate feedback; the server decision at
@@ -204,6 +205,27 @@ sync is final and may still reject.
   [PHASE-064](../implementation/phases/PHASE-064.md) (D-14/D-17); the phase's
   completion report §7 carries the standing record. NO fixture row — nothing offline
   is implemented or deferred for this family (the checker's agreement stands).
+- **#46 (PHASE-065 — the CR-36 g sync-surface assessment, N/A-recorded)**: the growth
+  family is ONLINE-ONLY by construction — the operator consoles (the referral-code
+  register · the partner program · telemetry · health · the revenue/adoption
+  dashboards · the campaigns console · the feedback moderation · the trust/content
+  console) read platform-scope SECURITY DEFINER projections over cross-tenant
+  registers that cannot exist on a device (the 0198/0241/0248 definer-projection
+  guard class); the public surfaces (the voting board · the trust center · the legal
+  library · the public changelog) read published rows through the rate-limited public
+  lanes; the tenant planes ride the EXISTING online seams (the referral card on
+  /billing + the reward-credit application through the billing settle seam — `paidVia
+  'reward_credit'`, never a price mutation); the tips read rides the session plane
+  (SESSION + the `growth.tips` flag); CAMPAIGN DELIVERY DEGRADES TO THE NEXT ONLINE
+  SESSION — the 062 InboxService substrate + the 041 outbox are server-side, so an
+  offline member simply sees the campaign at the next connected session (the honest
+  degrade, never a queued local write); the self-serve conversion plane (the trial
+  nudges + the /checkout extension + the sandbox wizard) is billing-plane online. The
+  mobile clients stay untouched — the mobile i18n 371 standing. Decision record:
+  [CR-35](../planning/COMPLETENESS_REGISTER.md) +
+  [PHASE-065](../implementation/phases/PHASE-065.md) (CR-36 g); the phase's completion
+  report §7 carries the standing record. NO fixture row — nothing offline is
+  implemented or deferred for this family (the checker's agreement stands).
 
 ## 4. Device-class scope summary (derivable check)
 
