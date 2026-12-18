@@ -10695,6 +10695,75 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/platform/growth/referrals",
     permission: "growth.referrals.manage",
   },
+  // PHASE-066 (W-287 — T-02, dated 2026-12-18): THE RELATED-PARTY
+  // REGISTER — the IFRS family's FIRST route family (the keys were
+  // seeded at the W-286 foundation [0253 §1 — keys-seed-first]; this
+  // wave's routes are their first consumers): POST
+  // /api/v1/ifrs/related-parties — THE AUTHORING ACT (the IAS 24 typed
+  // taxonomy: party PARTNER/EMPLOYEE/GROUP_ENTITY × relation
+  // OWNERSHIP/CONTROL/KMP/FAMILY; the D-05 REQUIRES_VERIFICATION law —
+  // no relation without its cited source evidence, the typed refusal
+  // zero writes; the row lands DRAFT with created_by = the author, the
+  // SoD anchor) · GET /api/v1/ifrs/related-parties — the register
+  // board (the status/partyType/relatedType filters' own vocabulary
+  // floors) · PATCH /api/v1/ifrs/related-parties/:id — the DRAFT-only
+  // metadata edit (an approved row's facts are frozen — corrections
+  // are new relations) · POST /api/v1/ifrs/related-parties/:id/approve
+  // — THE APPROVAL ACT (the SoD register floor, the
+  // ISLAMIC_FINANCE_SOD_REFUSED precedent: the author of a relation
+  // row can never be its approver — the typed refusal with ZERO
+  // residue, the row stays DRAFT; a different approver holding the
+  // key activates it — the 0253 key set carries NO separate
+  // related-parties.approve key [the D-10 disclosure], so the register
+  // floor holds the separation alone) · POST
+  // /api/v1/ifrs/related-parties/:id/retire — the terminal (ACTIVE →
+  // RETIRED, an UPDATE never a delete — the D-03 register law; a
+  // retired relation never re-enters the ladder). ALL FIVE on the
+  // 0253-seeded ifrs.related-parties.manage key (matrix §3.42: OWNER +
+  // ACCOUNTANT templates — the tenant-plane accountant-work law) +
+  // every route of the family feature-gated on ifrs.measurements (the
+  // 0253-seeded closed-catalog flag — business + enterprise).
+  // The SIXTH route — GET /api/v1/ifrs/related-parties/disclosure —
+  // THE RP TRANSACTION/BALANCE DERIVATION (the IAS 24 disclosure data
+  // per counterparty: the relation graph + the per-partner-year
+  // transaction totals from the 054 TP EXTRACT FEED called through
+  // its existing service API [never a second extraction] + the balance
+  // totals from the standing partner_balances read model — the W-295
+  // report contract's own data shape) rides the READ-ONLY
+  // ifrs.disclosures.read key (matrix §3.42: OWNER + ACCOUNTANT + the
+  // VIEWER template — the 0142 §1 viewer law; the disclosure surface,
+  // never a register act) on the same family flag.
+  // ROUTE_PERMISSIONS 1,822 → 1,828 (+6 — this wave's family).
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/related-parties",
+    permission: "ifrs.related-parties.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/related-parties",
+    permission: "ifrs.related-parties.manage",
+  },
+  {
+    method: "PATCH",
+    path: "/api/v1/ifrs/related-parties/:id",
+    permission: "ifrs.related-parties.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/related-parties/:id/approve",
+    permission: "ifrs.related-parties.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/related-parties/:id/retire",
+    permission: "ifrs.related-parties.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/related-parties/disclosure",
+    permission: "ifrs.disclosures.read",
+  },
 ];
 
 /**

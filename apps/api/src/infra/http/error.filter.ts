@@ -737,6 +737,24 @@ import {
   StatementFinalizedError,
   StatementNotFoundError,
 } from "../../modules/growth/domain/growth-errors";
+// PHASE-066 (W-287 — T-02, CR-42): the IFRS family's first typed set —
+// the IAS 24 related-party graph's refusals (the W-186 same-increment
+// law: every typed refusal registers in the filter at the SAME wave
+// — never the silent fall-through drift class). The SoD refusal + the
+// register conflicts (409), the A7 not-found (404), the taxonomy/share/
+// evidence floors (422 — the D-05 REQUIRES_VERIFICATION refusal rides
+// the 422 validation class, the no-fabricated-rates CLI's own family).
+import {
+  RelatedPartyCodeConflictError,
+  RelatedPartyCodeInvalidError,
+  RelatedPartyEvidenceRequiredError,
+  RelatedPartyNotFoundError,
+  RelatedPartyPartyTypeError,
+  RelatedPartyRelationTypeError,
+  RelatedPartyShareInvalidError,
+  RelatedPartySodRefusedError,
+  RelatedPartyStatusInvalidError,
+} from "../../modules/ifrs/domain/ifrs-errors";
 import {
   BatchNotActiveError,
   BatchNotQuarantinedError,
@@ -2246,6 +2264,39 @@ function domainStatus(error: DomainError): number {
   // (422 — the 062 tenant_branding class: the HEX color, the logo
   // reference, and the enabled floor "a color or a logo").
   if (error instanceof PartnerBrandInvalidError) {
+    return HttpStatus.UNPROCESSABLE_ENTITY;
+  }
+  // PHASE-066 (W-287 — T-02, CR-42): the IFRS related-party register's
+  // conflict family — the taken code (the uq register's own state), the
+  // STATUS LADDER's illegal move (RETIRED terminal — the D-03 register
+  // law), and **THE SoD REFUSAL** (the author of a relation row can
+  // never be its approver — the ISLAMIC_FINANCE_SOD_REFUSED register-
+  // floor class: the separation-of-duties refusal is a state conflict,
+  // zero residue).
+  if (
+    error instanceof RelatedPartyCodeConflictError ||
+    error instanceof RelatedPartyStatusInvalidError ||
+    error instanceof RelatedPartySodRefusedError
+  ) {
+    return HttpStatus.CONFLICT;
+  }
+  // PHASE-066 (W-287 — T-02): the related-party register's honest
+  // not-found (A7 parity — unknown and foreign render identically under
+  // RLS, no existence oracle).
+  if (error instanceof RelatedPartyNotFoundError) {
+    return HttpStatus.NOT_FOUND;
+  }
+  // PHASE-066 (W-287 — T-02): the related-party authoring floors (422 —
+  // the closed taxonomy's two vocabulary guards, the code shape, the
+  // 0..100 ≤2dp share band with the OWNERSHIP quantification, and **THE
+  // D-05 EVIDENCE LAW** — no relation without its cited source).
+  if (
+    error instanceof RelatedPartyCodeInvalidError ||
+    error instanceof RelatedPartyPartyTypeError ||
+    error instanceof RelatedPartyRelationTypeError ||
+    error instanceof RelatedPartyShareInvalidError ||
+    error instanceof RelatedPartyEvidenceRequiredError
+  ) {
     return HttpStatus.UNPROCESSABLE_ENTITY;
   }
   // PHASE-020 (the sync plane; MASTER-PLAN §1.6 — codes double as the

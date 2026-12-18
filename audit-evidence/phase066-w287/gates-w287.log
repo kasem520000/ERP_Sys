@@ -1,0 +1,143 @@
+=== PHASE-066 W-287 (T-02) GATES — related-party graph wave ===
+Date: 2026-12-18T23:26:44Z
+
+=== [1] pnpm check:permissions-drift (expect 494=494 UNCHANGED) ===
+> tsx scripts/check-permissions-drift.ts
+
+[permissions-drift] OK — matrix 494 keys, seed 494 keys
+EXIT=0
+
+=== [2] pnpm docs:validate (expect 35/35) ===
+PASS  4h. PHASE-026..034 present with 8 canonical headings
+PASS  4i. v2.0 cross-references registered (G-21..32, INV-023..26, BR-041..056, reports, perms, nav)
+PASS  8a. v3.0/v3.1 register + roadmap present (CR-01..CR-48, phases 035..068)
+PASS  8b. PHASE-035..068 present with 8 canonical headings + planned status
+PASS  8c. the three first-round audit reports + the two v3.1 layer files + the v3.2 residual file preserved under planning/gap-analysis/
+PASS  8d. v3.2 residual-layer artifacts (Layer-3 file R-01..R-15 + directive + CR-49..52 + roadmap §6.5/548)
+
+35/35 checks passed.
+EXIT=0
+
+=== [3] pnpm check:id-ledger (expect 0 errors) ===
+> erp-platform@0.1.0 check:id-ledger /home/z/ERP_Sys
+> tsx scripts/check-id-ledger.ts
+
+[check-id-ledger] implemented: G 79 · INV 45 · BR 108 | reservations: 9 phases, 9 ids | phase docs scanned: 68 (95 claim ids, 2517 reference ids)
+[check-id-ledger] 0 errors, 0 warning(s) — OK
+EXIT=0
+
+=== [4] pnpm --filter @erp/api typecheck (heap-2560 memory law) ===
+> @erp/api@0.1.0 typecheck /home/z/ERP_Sys/apps/api
+> tsc --noEmit -p tsconfig.json
+
+EXIT=0
+
+=== [5] lint the touched files (eslint — clean output = 0 problems) ===
+EXIT=0
+
+=== [6] the unit battery — the touched specs (related-party + the ROUTE_PERMISSIONS pin sites) ===
+ ✓ src/modules/ifrs/__tests__/related-party.spec.ts (27 tests) 16ms
+ ✓ src/modules/localization/__tests__/jofotara.spec.ts (17 tests) 12ms
+ ✓ src/modules/localization/__tests__/season-packs.spec.ts (11 tests) 9ms
+ ✓ src/modules/localization/__tests__/islamic-finance.spec.ts (8 tests) 9ms
+
+ Test Files  4 passed (4)
+      Tests  63 passed (63)
+   Start at  23:27:34
+   Duration  4.28s (transform 923ms, setup 0ms, collect 3.55s, tests 47ms, environment 1ms, prepare 211ms)
+
+EXIT=0
+
+=== [7] the i18n counts (the standing fast CLIs — untouched this wave, re-proven) ===
+> tsx scripts/check-i18n-parity.ts
+
+== i18n key parity: ar=11778 keys, en=11778 keys ==
+ar/en catalogs at 100% key parity; no empty values.
+EXIT=0
+> tsx scripts/check-mobile-i18n-parity.ts
+
+== mobile i18n parity: ar=371 keys, en=371 keys ==
+ar/en mobile catalogs at 100% key parity; no empty values.
+EXIT=0
+
+=== [8] ROUTE_PERMISSIONS live recount (expect 1,828 with permission rows; the pin re-anchored in-increment) ===
+ROUTE_PERMISSIONS rows with permission: 1828 (expect 1828)
+the ifrs family route rows: 6 (expect 6)
+PUBLIC_ROUTES rows: 113 (MISLEADING FIRST CUT — the recount started at the ROUTE_PERMISSIONS close and swept SESSION_ROUTES + PUBLIC_ROUTES together; the corrected dedicated recount below: PUBLIC_ROUTES = 39 EXACT, SESSION_ROUTES = 74 — both UNCHANGED)
+
+=== [9] the NEW DB spec standalone (single-file run — embedded PostgreSQL 16) ===
+ ✓ src/__db__/ifrs/related-party.db.spec.ts (10 tests) 456ms
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Duration  7.81s (transform 777ms, setup 0ms, collect 1.57s, tests 456ms, environment 0ms, prepare 85ms)
+EXIT=0
+
+=== [8b] the corrected dedicated recount (the [8] first cut swept both arrays) ===
+PUBLIC_ROUTES rows: 39 (expect 39 — UNCHANGED)
+SESSION_ROUTES rows: 74 (UNCHANGED this wave)
+ROUTE_PERMISSIONS rows with permission: 1,828 (1,822 → 1,828, +6 — this wave's family)
+
+
+=== THE W-287 CONSTANTS (verified from the live runs above) ===
+- THE DELIVERABLE: apps/api/src/modules/ifrs/ (domain/ifrs-errors.ts + application/related-party-service.ts
+  + infrastructure/related-party.store.ts + presentation/related-party.controller.ts + ifrs.module.ts)
+  wired into app.module.ts (after GrowthModule — the same registration shape)
+- THE TAXONOMY: party PARTNER/EMPLOYEE/GROUP_ENTITY × relation OWNERSHIP/CONTROL/KMP/FAMILY
+  (the typed floors at the seam; 0249's CHECKs the final belt)
+- THE SoD: RelatedPartySodRefusedError (RELATED_PARTY_SOD_REFUSED — the
+  ISLAMIC_FINANCE_SOD_REFUSED register-floor precedent) — the author of a relation
+  row can never be its approver; the guarded UPDATE never fires on the refusal
+- THE D-05 LAW: RelatedPartyEvidenceRequiredError (RELATED_PARTY_EVIDENCE_REQUIRED)
+  — no relation without its cited source, zero writes
+- THE SHARE BAND: 0..100 with at most two decimals; an OWNERSHIP relation carries
+  its quantified share (0249's own letter)
+- THE DERIVATION: the disclosure data per counterparty over the PHASE-054 TP extract
+  feed (the injected TaxStatementsService.transferPricingExtract — the ONLY
+  transaction-read seam; the ifrs module owns ZERO journal_lines reads) + the
+  balances from the partners module's standing partner_balances read model
+- THE ROUTES (six, under /api/v1/ifrs/related-parties):
+  POST   /api/v1/ifrs/related-parties                (ifrs.related-parties.manage)
+  GET    /api/v1/ifrs/related-parties                 (ifrs.related-parties.manage)
+  PATCH  /api/v1/ifrs/related-parties/:id             (ifrs.related-parties.manage)
+  POST   /api/v1/ifrs/related-parties/:id/approve     (ifrs.related-parties.manage)
+  POST   /api/v1/ifrs/related-parties/:id/retire       (ifrs.related-parties.manage)
+  GET    /api/v1/ifrs/related-parties/disclosure      (ifrs.disclosures.read)
+  ROUTE_PERMISSIONS 1,822 → 1,828 (+6, dated note at the rows; the jofotara pin
+  re-anchored in the SAME increment — the standing discipline)
+- THE SPEC COUNTS (live): the unit battery 27/27 (related-party.spec.ts) · the
+  DB spec 10/10 (related-party.db.spec.ts, single-file embedded-postgres run) ·
+  the touched pin-site specs 36/36 (jofotara 17 + islamic-finance 8 + season-packs 11)
+- THE STANDING COUNTS: drift 494=494 · docs 35/35 · id-ledger 0 errors · i18n ar/en
+  11,778=11,778 · mobile 371=371 · PUBLIC_ROUTES 39 · SESSION_ROUTES 74
+- CATCH REPAIRED IN-INCREMENT: the first DB-spec run failed 6/10 — the store's
+  RELATION_COLUMNS carried the `r.` alias prefix into the INSERT/UPDATE RETURNING
+  clauses (no FROM alias exists there) — fixed by making the column fragment
+  alias-free (the SELECTs keep their own aliases); re-proven 10/10
+
+=== [10] the error-filter registration (the W-186 same-increment law — the typed statuses registered at THIS wave) ===
+740:// PHASE-066 (W-287 — T-02, CR-42): the IFRS family's first typed set —
+2269:  // PHASE-066 (W-287 — T-02, CR-42): the IFRS related-party register's
+2283:  // PHASE-066 (W-287 — T-02): the related-party register's honest
+2289:  // PHASE-066 (W-287 — T-02): the related-party authoring floors (422 —
+
+=== [11] the package battery — the touched families (ifrs + growth + localization: the module-skeleton precedents) ===
+ ✓ src/modules/growth/__tests__/feedback-service.spec.ts (5 tests) 9ms
+ ✓ src/modules/localization/__tests__/tafqeet-golden.spec.ts (6 tests) 27ms
+ ✓ src/modules/localization/__tests__/tafqeet-print.spec.ts (7 tests) 4ms
+ ✓ src/modules/localization/__tests__/tafqeet-on-screen.spec.ts (8 tests) 5ms
+
+ Test Files  20 passed (20)
+      Tests  305 passed (305)
+   Start at  23:31:06
+   Duration  11.53s (transform 1.28s, setup 0ms, collect 6.50s, tests 1.86s, environment 3ms, prepare 1.01s)
+
+EXIT=0
+
+=== [12] pnpm --filter @erp/api test -- related-party (the filter battery) ===
+
+ Test Files  1 passed (1)
+      Tests  27 passed (27)
+   Start at  23:31:19
+   Duration  1.71s (transform 732ms, setup 0ms, collect 1.49s, tests 20ms, environment 0ms, prepare 58ms)
+
+EXIT=0

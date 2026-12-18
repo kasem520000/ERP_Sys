@@ -1,0 +1,553 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+import { ROUTE_PERMISSIONS } from "../../../infra/auth/route-permissions";
+import {
+  RELATED_PARTY_CODE_SHAPE,
+  RelatedPartyService,
+  relatedPartyEvidenceFloor,
+  relatedPartyPartyTypeFloor,
+  relatedPartyRelationTypeFloor,
+  relatedPartyShareFloor,
+} from "../application/related-party-service";
+import {
+  RelatedPartyCodeConflictError,
+  RelatedPartyCodeInvalidError,
+  RelatedPartyEvidenceRequiredError,
+  RelatedPartyNotFoundError,
+  RelatedPartyPartyTypeError,
+  RelatedPartyRelationTypeError,
+  RelatedPartyShareInvalidError,
+  RelatedPartySodRefusedError,
+  RelatedPartyStatusInvalidError,
+} from "../domain/ifrs-errors";
+import type { RelatedPartyRelationRow } from "../infrastructure/related-party.store";
+
+/**
+ * PHASE-066 (W-287 — T-02, CR-42, L2-01/IAS 24) · `related-party.spec` —
+ * THE RELATED-PARTY GRAPH SERVICE's unit battery (the unit law: no DB,
+ * no Nest container — the referral-service.spec + islamic-finance.spec
+ * precedents: the store plane faked, the service constructed direct
+ * with the audit + TP-feed mocks):
+ *
+ * - (i) THE TYPED TAXONOMY: the closed party_type × related_type
+ *   vocabularies refuse typed at the seam (never a raw DB CHECK), zero
+ *   writes;
+ * - (ii) THE SHARE BAND: 0..100 with at most two decimals — the
+ *   out-of-band shapes refuse typed; an OWNERSHIP relation carries its
+ *   quantified share (the migration's own letter), a CONTROL/KMP/FAMILY
+ *   relation may omit it;
+ * - (iii) THE D-05 EVIDENCE LAW: absent/blank evidence refuses typed
+ *   with ZERO writes (no relation without its cited source);
+ * - (iv) THE AUTHORING ACT: the valid shape lands DRAFT with
+ *   created_by = the author (the SoD anchor) + the audit row;
+ * - (v) THE SoD REFUSAL: the author approving their own row is the
+ *   typed RelatedPartySodRefusedError with ZERO residue (the
+ *   ISLAMIC_FINANCE_SOD_REFUSED precedent — the guarded UPDATE never
+ *   fires, the row stays DRAFT); a different actor activates it;
+ * - (vi) THE STATUS LADDER: the DRAFT-only metadata edit, the ACTIVE →
+ *   RETIRED terminal, and every illegal move's typed refusal;
+ * - (vii) THE DERIVATION: the per-counterparty disclosure fold over
+ *   the 054 TP EXTRACT FEED (called through its existing API with the
+ *   ACTIVE relations' deduped partner ids — never a second extraction;
+ *   DRAFT relations never disclose) + the balances from the standing
+ *   partner_balances read model + the honest empty graph;
+ * - (viii) THE ROUTES REGISTRY: the six rows ride the 0253-seeded keys.
+ */
+
+// The mocked store plane (the referral-service.spec shape): every
+// function faked; the service's module-level import binds here.
+vi.mock("../infrastructure/related-party.store", () => ({
+  insertRelation: vi.fn(),
+  findRelationByCode: vi.fn(),
+  findRelationById: vi.fn(),
+  listRelations: vi.fn(),
+  updateRelation: vi.fn(),
+  approveRelation: vi.fn(),
+  retireRelation: vi.fn(),
+  findPartnerOpenBalances: vi.fn(),
+}));
+
+import * as store from "../infrastructure/related-party.store";
+
+const insertRelationMock = vi.mocked(store.insertRelation);
+const findRelationByCodeMock = vi.mocked(store.findRelationByCode);
+const findRelationByIdMock = vi.mocked(store.findRelationById);
+const listRelationsMock = vi.mocked(store.listRelations);
+const updateRelationMock = vi.mocked(store.updateRelation);
+const approveRelationMock = vi.mocked(store.approveRelation);
+const retireRelationMock = vi.mocked(store.retireRelation);
+const findPartnerOpenBalancesMock = vi.mocked(store.findPartnerOpenBalances);
+
+const AUTHOR = "66020000-0000-4000-8000-0000000000aa";
+const APPROVER = "66020000-0000-4000-8000-0000000000bb";
+const PARTNER_A = "66020000-0000-4000-8000-0000000000c1";
+const PARTNER_B = "66020000-0000-4000-8000-0000000000c2";
+const EMPLOYEE_E = "66020000-0000-4000-8000-0000000000c3";
+const RELATION_ID = "66020000-0000-4000-8000-0000000000d1";
+
+function relationRow(overrides?: Partial<RelatedPartyRelationRow>): RelatedPartyRelationRow {
+  return {
+    id: RELATION_ID,
+    code: "RP-OWN-A",
+    partyType: "PARTNER",
+    partyRef: PARTNER_A,
+    relatedType: "OWNERSHIP",
+    relatedPartyRef: null,
+    relationDetails: null,
+    sharePct: "55.00",
+    evidence: "the W-287 fixtures: the shareholders register extract",
+    status: "DRAFT",
+    createdBy: AUTHOR,
+    version: 1,
+    createdAt: "2026-12-18T00:00:00.000Z",
+    updatedAt: "2026-12-18T00:00:00.000Z",
+    ...overrides,
+  };
+}
+
+/** The fresh service with the audit + the 054 TP-feed mocks (the
+ * direct-construction shape). */
+function newService() {
+  const audit = { record: vi.fn() };
+  const tpExtract = vi.fn();
+  return {
+    audit,
+    tpExtract,
+    service: new RelatedPartyService(audit as never, { transferPricingExtract: tpExtract } as never),
+  };
+}
+
+const VALID_CREATE = {
+  code: "RP-OWN-A",
+  partyType: "PARTNER",
+  partyRef: PARTNER_A,
+  relatedType: "OWNERSHIP",
+  relatedPartyRef: null,
+  relationDetails: null,
+  sharePct: "55.00",
+  evidence: "the W-287 fixtures: the shareholders register extract",
+} as const;
+
+beforeEach(() => {
+  vi.clearAllMocks();
+});
+
+describe("PHASE-066 W-287 (i) — the typed taxonomy (the closed vocabularies at the seam)", () => {
+  it("a non-member party_type refuses typed, zero writes", async () => {
+    const { service } = newService();
+    await expect(
+      service.createRelation({ ...VALID_CREATE, partyType: "SHAREHOLDER" }, AUTHOR),
+    ).rejects.toBeInstanceOf(RelatedPartyPartyTypeError);
+    expect(insertRelationMock).not.toHaveBeenCalled();
+  });
+
+  it("a non-member related_type refuses typed, zero writes", async () => {
+    const { service } = newService();
+    await expect(
+      service.createRelation({ ...VALID_CREATE, relatedType: "PARENT" }, AUTHOR),
+    ).rejects.toBeInstanceOf(RelatedPartyRelationTypeError);
+    expect(insertRelationMock).not.toHaveBeenCalled();
+  });
+
+  it("every taxonomy member passes the pure floors (the standard's own criteria)", () => {
+    for (const partyType of ["PARTNER", "EMPLOYEE", "GROUP_ENTITY"]) {
+      expect(() => relatedPartyPartyTypeFloor(partyType)).not.toThrow();
+    }
+    for (const relatedType of ["OWNERSHIP", "CONTROL", "KMP", "FAMILY"]) {
+      expect(() => relatedPartyRelationTypeFloor(relatedType)).not.toThrow();
+    }
+    expect(() => relatedPartyPartyTypeFloor("SUPPLIER")).toThrow(RelatedPartyPartyTypeError);
+    expect(() => relatedPartyRelationTypeFloor("SPOUSE")).toThrow(RelatedPartyRelationTypeError);
+  });
+
+  it("a malformed party_ref (non-uuid) refuses typed at the shape floor", async () => {
+    const { service } = newService();
+    await expect(
+      service.createRelation({ ...VALID_CREATE, partyRef: "not-a-uuid" }, AUTHOR),
+    ).rejects.toBeInstanceOf(RelatedPartyCodeInvalidError);
+    expect(insertRelationMock).not.toHaveBeenCalled();
+  });
+});
+
+describe("PHASE-066 W-287 (ii) — the share band (0249's CHECK mirrored at the service)", () => {
+  it("the out-of-band / over-scale shapes refuse typed", () => {
+    for (const bad of ["-1.00", "100.01", "33.333", "abc", "120", ""]) {
+      expect(() => relatedPartyShareFloor(bad, "OWNERSHIP")).toThrow(RelatedPartyShareInvalidError);
+    }
+  });
+
+  it("the in-band shapes pass (0 and 100 included — the band is the migration's own, never a narrowed threshold)", () => {
+    expect(relatedPartyShareFloor("0", "OWNERSHIP")).toBe("0");
+    expect(relatedPartyShareFloor("55.5", "OWNERSHIP")).toBe("55.5");
+    expect(relatedPartyShareFloor("100.00", "OWNERSHIP")).toBe("100.00");
+  });
+
+  it("an OWNERSHIP relation REQUIRES its quantified share (the migration's «present where the relation is an OWNERSHIP» letter)", () => {
+    expect(() => relatedPartyShareFloor(null, "OWNERSHIP")).toThrow(RelatedPartyShareInvalidError);
+    // a CONTROL/KMP/FAMILY relation may omit it — never an invented requirement
+    expect(relatedPartyShareFloor(null, "KMP")).toBeNull();
+    expect(relatedPartyShareFloor(null, "FAMILY")).toBeNull();
+  });
+
+  it("the authoring act enforces the share floors (a bad share never inserts)", async () => {
+    const { service } = newService();
+    await expect(
+      service.createRelation({ ...VALID_CREATE, sharePct: "100.01" }, AUTHOR),
+    ).rejects.toBeInstanceOf(RelatedPartyShareInvalidError);
+    await expect(
+      service.createRelation({ ...VALID_CREATE, sharePct: null }, AUTHOR),
+    ).rejects.toBeInstanceOf(RelatedPartyShareInvalidError);
+    expect(insertRelationMock).not.toHaveBeenCalled();
+  });
+
+  it("a KMP relation authors WITHOUT a share (the optional arm inserts null)", async () => {
+    const { service } = newService();
+    insertRelationMock.mockResolvedValue(
+      relationRow({
+        code: "RP-KMP-E",
+        partyType: "EMPLOYEE",
+        partyRef: EMPLOYEE_E,
+        relatedType: "KMP",
+        sharePct: null,
+      }),
+    );
+    findRelationByCodeMock.mockResolvedValue(undefined);
+    const row = await service.createRelation(
+      {
+        code: "RP-KMP-E",
+        partyType: "EMPLOYEE",
+        partyRef: EMPLOYEE_E,
+        relatedType: "KMP",
+        relatedPartyRef: null,
+        relationDetails: null,
+        sharePct: null,
+        evidence: "the executive register extract",
+      },
+      AUTHOR,
+    );
+    expect(row.sharePct).toBeNull();
+    expect(insertRelationMock).toHaveBeenCalledWith(
+      expect.objectContaining({ relatedType: "KMP", sharePct: null }),
+    );
+  });
+});
+
+describe("PHASE-066 W-287 (iii) — THE D-05 EVIDENCE LAW (REQUIRES_VERIFICATION)", () => {
+  it("absent, blank, and whitespace-only evidence refuse typed with ZERO writes", () => {
+    for (const bad of [undefined, null, "", "   "]) {
+      expect(() => relatedPartyEvidenceFloor(bad, "RP-OWN-A")).toThrow(
+        RelatedPartyEvidenceRequiredError,
+      );
+    }
+  });
+
+  it("the authoring act refuses typed without the citation (never a DRAFT unaudited)", async () => {
+    const { service } = newService();
+    await expect(
+      service.createRelation({ ...VALID_CREATE, evidence: "   " }, AUTHOR),
+    ).rejects.toBeInstanceOf(RelatedPartyEvidenceRequiredError);
+    expect(insertRelationMock).not.toHaveBeenCalled();
+    expect(findRelationByCodeMock).not.toHaveBeenCalled();
+  });
+
+  it("a cited source passes the floor verbatim (the documented citation)", () => {
+    expect(relatedPartyEvidenceFloor("commercial register extract 2026-12-01", "RP")).toBe(
+      "commercial register extract 2026-12-01",
+    );
+  });
+});
+
+describe("PHASE-066 W-287 (iv) — THE AUTHORING ACT (the valid shape lands DRAFT)", () => {
+  it("the row lands DRAFT with created_by = the author (the SoD anchor) + the audit row", async () => {
+    const { service, audit } = newService();
+    findRelationByCodeMock.mockResolvedValue(undefined);
+    insertRelationMock.mockResolvedValue(relationRow());
+    const row = await service.createRelation({ ...VALID_CREATE }, AUTHOR);
+    expect(row.status).toBe("DRAFT");
+    expect(row.createdBy).toBe(AUTHOR);
+    expect(insertRelationMock).toHaveBeenCalledWith(
+      expect.objectContaining({
+        code: "RP-OWN-A",
+        partyType: "PARTNER",
+        partyRef: PARTNER_A,
+        relatedType: "OWNERSHIP",
+        sharePct: "55.00",
+        evidence: "the W-287 fixtures: the shareholders register extract",
+        createdBy: AUTHOR,
+      }),
+    );
+    expect(audit.record).toHaveBeenCalledWith(
+      expect.objectContaining({
+        action: "ifrs.related_party_created",
+        entityType: "related_party_relation",
+        entityId: RELATION_ID,
+      }),
+    );
+  });
+
+  it("a taken code refuses typed (the honest conflict — never a silent overwrite)", async () => {
+    const { service } = newService();
+    findRelationByCodeMock.mockResolvedValue(relationRow());
+    await expect(service.createRelation({ ...VALID_CREATE }, AUTHOR)).rejects.toBeInstanceOf(
+      RelatedPartyCodeConflictError,
+    );
+    expect(insertRelationMock).not.toHaveBeenCalled();
+  });
+
+  it("a malformed code refuses typed at the shape floor", async () => {
+    const { service } = newService();
+    await expect(
+      service.createRelation({ ...VALID_CREATE, code: "bad code!" }, AUTHOR),
+    ).rejects.toBeInstanceOf(RelatedPartyCodeInvalidError);
+    expect(RELATED_PARTY_CODE_SHAPE.test("RP-OWN-A")).toBe(true);
+    expect(RELATED_PARTY_CODE_SHAPE.test("bad code!")).toBe(false);
+  });
+});
+
+describe("PHASE-066 W-287 (v) — THE SoD REFUSAL (the author ≠ the approver)", () => {
+  it("the author approving their own relation is the typed refusal with ZERO residue (the guarded UPDATE never fires)", async () => {
+    const { service, audit } = newService();
+    findRelationByIdMock.mockResolvedValue(relationRow());
+    await expect(service.approveRelation(RELATION_ID, AUTHOR)).rejects.toBeInstanceOf(
+      RelatedPartySodRefusedError,
+    );
+    expect(approveRelationMock).not.toHaveBeenCalled();
+    expect(audit.record).not.toHaveBeenCalled();
+  });
+
+  it("a different actor activates the relation (the SoD-compliant path)", async () => {
+    const { service, audit } = newService();
+    findRelationByIdMock.mockResolvedValue(relationRow());
+    approveRelationMock.mockResolvedValue(relationRow({ status: "ACTIVE", version: 2 }));
+    const row = await service.approveRelation(RELATION_ID, APPROVER);
+    expect(row.status).toBe("ACTIVE");
+    expect(approveRelationMock).toHaveBeenCalledWith(RELATION_ID);
+    expect(audit.record).toHaveBeenCalledWith(
+      expect.objectContaining({ action: "ifrs.related_party_approved" }),
+    );
+  });
+
+  it("a system-authored row (created_by null) approves for any actor (no author to separate from)", async () => {
+    const { service } = newService();
+    findRelationByIdMock.mockResolvedValue(relationRow({ createdBy: null }));
+    approveRelationMock.mockResolvedValue(relationRow({ status: "ACTIVE", createdBy: null }));
+    const row = await service.approveRelation(RELATION_ID, APPROVER);
+    expect(row.status).toBe("ACTIVE");
+  });
+});
+
+describe("PHASE-066 W-287 (vi) — the status ladder (the D-03 register law)", () => {
+  it("the DRAFT-only metadata edit: an ACTIVE row's facts are frozen (the typed ladder refusal)", async () => {
+    const { service } = newService();
+    findRelationByIdMock.mockResolvedValue(relationRow({ status: "ACTIVE" }));
+    await expect(
+      service.updateRelation(RELATION_ID, { relationDetails: "an edit" }, AUTHOR),
+    ).rejects.toBeInstanceOf(RelatedPartyStatusInvalidError);
+    expect(updateRelationMock).not.toHaveBeenCalled();
+  });
+
+  it("a DRAFT row's metadata edits (the floors re-proven: the share band + the D-05 evidence)", async () => {
+    const { service } = newService();
+    findRelationByIdMock.mockResolvedValue(relationRow());
+    updateRelationMock.mockResolvedValue(relationRow({ relationDetails: "an edit", version: 2 }));
+    const row = await service.updateRelation(
+      RELATION_ID,
+      { relationDetails: "an edit", sharePct: "60.00" },
+      AUTHOR,
+    );
+    expect(row.relationDetails).toBe("an edit");
+    expect(updateRelationMock).toHaveBeenCalledWith(RELATION_ID, {
+      relationDetails: "an edit",
+      sharePct: "60.00",
+    });
+    await expect(
+      service.updateRelation(RELATION_ID, { sharePct: "101" }, AUTHOR),
+    ).rejects.toBeInstanceOf(RelatedPartyShareInvalidError);
+    await expect(
+      service.updateRelation(RELATION_ID, { evidence: " " }, AUTHOR),
+    ).rejects.toBeInstanceOf(RelatedPartyEvidenceRequiredError);
+  });
+
+  it("the retire terminal: DRAFT refuses typed (approve first), ACTIVE retires, RETIRED never re-enters", async () => {
+    const { service } = newService();
+    findRelationByIdMock.mockResolvedValue(relationRow({ status: "DRAFT" }));
+    await expect(service.retireRelation(RELATION_ID, AUTHOR)).rejects.toBeInstanceOf(
+      RelatedPartyStatusInvalidError,
+    );
+    expect(retireRelationMock).not.toHaveBeenCalled();
+
+    findRelationByIdMock.mockResolvedValue(relationRow({ status: "ACTIVE" }));
+    retireRelationMock.mockResolvedValue(relationRow({ status: "RETIRED", version: 2 }));
+    const retired = await service.retireRelation(RELATION_ID, AUTHOR);
+    expect(retired.status).toBe("RETIRED");
+
+    findRelationByIdMock.mockResolvedValue(relationRow({ status: "RETIRED" }));
+    await expect(service.approveRelation(RELATION_ID, APPROVER)).rejects.toBeInstanceOf(
+      RelatedPartyStatusInvalidError,
+    );
+    await expect(service.retireRelation(RELATION_ID, AUTHOR)).rejects.toBeInstanceOf(
+      RelatedPartyStatusInvalidError,
+    );
+  });
+
+  it("an unknown id is the honest typed not-found (A7 parity)", async () => {
+    const { service } = newService();
+    findRelationByIdMock.mockResolvedValue(undefined);
+    await expect(service.approveRelation(RELATION_ID, APPROVER)).rejects.toBeInstanceOf(
+      RelatedPartyNotFoundError,
+    );
+    await expect(
+      service.updateRelation(RELATION_ID, { relationDetails: "x" }, AUTHOR),
+    ).rejects.toBeInstanceOf(RelatedPartyNotFoundError);
+    await expect(service.retireRelation(RELATION_ID, AUTHOR)).rejects.toBeInstanceOf(
+      RelatedPartyNotFoundError,
+    );
+  });
+
+  it("a bad board filter refuses typed (never an empty-board silent pass)", async () => {
+    const { service } = newService();
+    await expect(service.listRelations({ status: "ARCHIVED" })).rejects.toBeInstanceOf(
+      RelatedPartyStatusInvalidError,
+    );
+    await expect(service.listRelations({ partyType: "SUPPLIER" })).rejects.toBeInstanceOf(
+      RelatedPartyPartyTypeError,
+    );
+    await expect(service.listRelations({ relatedType: "SPOUSE" })).rejects.toBeInstanceOf(
+      RelatedPartyRelationTypeError,
+    );
+    expect(listRelationsMock).not.toHaveBeenCalled();
+  });
+});
+
+describe("PHASE-066 W-287 (vii) — THE DERIVATION (the disclosure fold over the 054 TP feed)", () => {
+  it("the ACTIVE relations' deduped partner ids drive the TP feed call — NEVER a second extraction", async () => {
+    const { service, tpExtract } = newService();
+    listRelationsMock.mockResolvedValue([
+      relationRow({ id: "r1", status: "ACTIVE", partyRef: PARTNER_A }),
+      relationRow({ id: "r2", code: "RP-CTRL-A2", status: "ACTIVE", partyRef: PARTNER_A, relatedType: "CONTROL" }),
+      relationRow({ id: "r3", code: "RP-OWN-B", status: "ACTIVE", partyRef: PARTNER_B }),
+      // the DRAFT row NEVER discloses (unapproved facts are not facts)
+      relationRow({ id: "r4", code: "RP-OWN-C", status: "DRAFT", partyRef: PARTNER_B }),
+      // the non-partner arms (the graph's own disclosure plane)
+      relationRow({
+        id: "r5",
+        code: "RP-KMP-E",
+        partyType: "EMPLOYEE",
+        partyRef: EMPLOYEE_E,
+        relatedType: "KMP",
+        sharePct: null,
+        status: "ACTIVE",
+      }),
+    ]);
+    tpExtract.mockResolvedValue({
+      rows: [],
+      bandThresholds: [],
+      partnerYearTotals: [
+        {
+          partnerId: PARTNER_A,
+          partnerCode: "RP-A",
+          partnerName: "Related Party A",
+          yearName: "FY2026",
+          lineCount: 2,
+          debitTotal: "0.0000",
+          creditTotal: "1250.0000",
+        },
+      ],
+    });
+    findPartnerOpenBalancesMock.mockResolvedValue(new Map([[PARTNER_A, "-1250.0000"]]));
+
+    const disclosure = await service.disclosure({ fromDate: "2026-01-01", toDate: "2026-12-31" });
+
+    // THE FEED CALL — the 054 API with the deduped ACTIVE partner ids
+    // (PARTNER_B appears once — its ACTIVE relation carries it; the
+    // DRAFT row adds nothing) and NO band ladder (the ALL band).
+    expect(tpExtract).toHaveBeenCalledTimes(1);
+    expect(tpExtract).toHaveBeenCalledWith({
+      fromDate: "2026-01-01",
+      toDate: "2026-12-31",
+      partnerIds: [PARTNER_A, PARTNER_B],
+    });
+    // the balances read the standing read model (never a second derivation)
+    expect(findPartnerOpenBalancesMock).toHaveBeenCalledWith([PARTNER_A, PARTNER_B]);
+
+    // the per-counterparty shape: A carries its relations + the fold +
+    // the balance; B carries its relation with the honest empty fold
+    // (the relationship itself is disclosed; null name — the feed never
+    // saw it, never a fabricated name).
+    expect(disclosure.counterparties).toHaveLength(2);
+    const a = disclosure.counterparties[0]!;
+    expect(a.partnerId).toBe(PARTNER_A);
+    expect(a.partnerCode).toBe("RP-A");
+    expect(a.relations).toHaveLength(2);
+    expect(a.years).toEqual([
+      {
+        yearName: "FY2026",
+        lineCount: 2,
+        debitTotal: "0.0000",
+        creditTotal: "1250.0000",
+      },
+    ]);
+    expect(a.balance).toBe("-1250.0000");
+    const b = disclosure.counterparties[1]!;
+    expect(b.partnerId).toBe(PARTNER_B);
+    expect(b.years).toEqual([]);
+    expect(b.balance).toBeNull();
+    expect(b.partnerCode).toBeNull();
+
+    // the non-partner relations ride the graph's own disclosure plane
+    expect(disclosure.nonPartnerRelations).toHaveLength(1);
+    expect(disclosure.nonPartnerRelations[0]!.partyType).toBe("EMPLOYEE");
+  });
+
+  it("an EMPTY relation graph is the honest empty disclosure — the feed is never called", async () => {
+    const { service, tpExtract } = newService();
+    listRelationsMock.mockResolvedValue([]);
+    const disclosure = await service.disclosure({ fromDate: "2026-01-01", toDate: "2026-12-31" });
+    expect(disclosure.counterparties).toEqual([]);
+    expect(disclosure.nonPartnerRelations).toEqual([]);
+    expect(tpExtract).not.toHaveBeenCalled();
+    expect(findPartnerOpenBalancesMock).toHaveBeenCalledWith([]);
+  });
+
+  it("the passthrough filters ride the 054 service's own arms (the book clause + the segment picker's both-or-neither)", async () => {
+    const { service, tpExtract } = newService();
+    listRelationsMock.mockResolvedValue([relationRow({ status: "ACTIVE" })]);
+    tpExtract.mockResolvedValue({ rows: [], bandThresholds: [], partnerYearTotals: [] });
+    findPartnerOpenBalancesMock.mockResolvedValue(new Map());
+    await service.disclosure({
+      fromDate: "2026-01-01",
+      toDate: "2026-12-31",
+      book: "ZAKAT",
+      dimensionCode: "segment",
+      valueId: PARTNER_B,
+    });
+    expect(tpExtract).toHaveBeenCalledWith({
+      fromDate: "2026-01-01",
+      toDate: "2026-12-31",
+      partnerIds: [PARTNER_A],
+      book: "ZAKAT",
+      dimensionCode: "segment",
+      valueId: PARTNER_B,
+    });
+  });
+});
+
+describe("PHASE-066 W-287 (viii) — the routes registry (the ledger rows)", () => {
+  it("ROUTE_PERMISSIONS carries the six related-party rows on the 0253-seeded keys", () => {
+    const rows = ROUTE_PERMISSIONS.filter((rule) =>
+      rule.path.startsWith("/api/v1/ifrs/related-parties"),
+    );
+    expect(rows).toHaveLength(6);
+    expect(rows.map((rule) => `${rule.method} ${rule.path} → ${rule.permission}`)).toEqual([
+      "POST /api/v1/ifrs/related-parties → ifrs.related-parties.manage",
+      "GET /api/v1/ifrs/related-parties → ifrs.related-parties.manage",
+      "PATCH /api/v1/ifrs/related-parties/:id → ifrs.related-parties.manage",
+      "POST /api/v1/ifrs/related-parties/:id/approve → ifrs.related-parties.manage",
+      "POST /api/v1/ifrs/related-parties/:id/retire → ifrs.related-parties.manage",
+      "GET /api/v1/ifrs/related-parties/disclosure → ifrs.disclosures.read",
+    ]);
+    // the standing count pin re-anchored in the SAME increment (the
+    // jofotara.spec site carries the dated note — 1,822 → 1,828).
+    expect(ROUTE_PERMISSIONS).toHaveLength(1_828);
+  });
+});

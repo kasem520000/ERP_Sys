@@ -516,6 +516,14 @@ describe("PHASE-063 W-240 — (7) the registry rows", () => {
   // the generate act — the ~+30 service-wave band closes at 1,822) —
   // re-anchored in the SAME increment that adds the rows (the
   // standing discipline).
-  expect(ROUTE_PERMISSIONS).toHaveLength(1_822);
+  // PHASE-066 (W-287 — T-02, dated 2026-12-18): the pin re-anchored
+  // 1,822 → 1,828 — the IFRS family's FIRST route family (the IAS 24
+  // related-party register's five acts on ifrs.related-parties.manage
+  // [the authoring + the board + the DRAFT metadata edit + the SoD
+  // approval + the retire terminal] + the RP transaction/balance
+  // disclosure derivation read on ifrs.disclosures.read — the 0253-
+  // seeded keys' first route consumers, keys-seed-first) — re-anchored
+  // in the SAME increment that adds the rows (the standing discipline).
+  expect(ROUTE_PERMISSIONS).toHaveLength(1_828);
   });
 });

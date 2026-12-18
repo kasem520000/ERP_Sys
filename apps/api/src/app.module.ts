@@ -92,6 +92,12 @@ import { LocalizationModule } from "./modules/localization/localization.module";
 // it too for the checkout hook's service injection (the same module
 // instance — the NotificationsModule double-listing precedent).
 import { GrowthModule } from "./modules/growth/growth.module";
+// PHASE-066 (W-287 — T-02, CR-42): the IFRS module — the IAS 24
+// related-party relation register (the typed taxonomy + the D-05
+// evidence law + the SoD approval floor) + the RP transaction/balance
+// derivation over the 054 TP extract feed (never a second extraction).
+// ROUTE_PERMISSIONS 1,822 → 1,828 (this wave's six-route family).
+import { IfrsModule } from "./modules/ifrs/ifrs.module";
 import { AuditEventsController } from "./modules/audit/presentation/audit-events.controller";
 import { FeatureEntitlementsGuard } from "./infra/auth/feature-entitlements.guard";
 import { UsageLimitGuard } from "./infra/auth/usage-limit.guard";
@@ -172,6 +178,10 @@ import { UsageLimitGuard } from "./infra/auth/usage-limit.guard";
     // engine — the tenant referral read (ROUTE_PERMISSIONS 1,792 → 1,793)
     // + the service the register seam and the checkout hook ride.
     GrowthModule,
+    // PHASE-066 (W-287 — T-02): the IFRS family opens with the IAS 24
+    // related-party register + the disclosure derivation (the family's
+    // first route family — ROUTE_PERMISSIONS 1,822 → 1,828).
+    IfrsModule,
   ],
   controllers: [HealthController, AuditEventsController],
   providers: [
