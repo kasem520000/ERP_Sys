@@ -111,6 +111,24 @@ const NO_UPDATE_GRANT = new Set([
   "provision_movements",
   "impairment_tests",
   "ecl_runs",
+  // PHASE-067 (W-302, migrations 0260/0262/0263/0264 — the 065/066
+  // growth-ledger append-only precedent class carried): the IFRS
+  // Advanced Compliance II family's FOUR append-only fact ledgers —
+  // the PPA worksheet ledger (D-03: an allocation line is a fact;
+  // corrections are REVERSAL rows referencing the negated line,
+  // never edits) + the actuarial run-history ledger (D-03: a
+  // valuation run is a fact — the consumed assumption snapshot with
+  // its COMPLETED ⇔ journal shape; re-runs are NEW rows) + the
+  // hyperinflation restatement run register (D-03: a bounded run is
+  // a fact — the index snapshot, the net-monetary gain/loss, or the
+  // D-08 REFUSED row) + the XBRL tagged-fact run artifact (D-03/D-09:
+  // a generation run is a fact — the tagged fact set with its
+  // validation report; the export gate refuses, never rewrites) —
+  // INSERT + SELECT only (any UPDATE is grant-denied outright).
+  "ppa_allocations",
+  "actuarial_runs",
+  "hyperinflation_runs",
+  "xbrl_tagged_facts",
   // PHASE-058 (W-133, migration 0185): the append-only signature evidence
   // ledger — INSERT + SELECT only, the 055 webhook-deliveries class
   // verbatim (any UPDATE is grant-denied outright).
@@ -213,6 +231,14 @@ const EXPECTED_ROWS_PER_TENANT: Record<string, number> = {
   // law needs a SECOND branch per tenant (the abababab-2000 pair — the
   // warehouses/warehouses-2 precedent).
   branches: 2,
+  // PHASE-067 (W-302, migrations 0260/0264): the acquirer ≠ acquiree
+  // CHECK on business_combinations needs a SECOND group entity per
+  // tenant (the b0410411-2000 pair — the cross-member the 0041 design
+  // sanctions: the member is another tenant BY DESIGN); the NCI
+  // presentation additive columns (nci_percentage + ownership_evidence
+  // + ownership_formalized_at) land NULL on both rows — the honest
+  // not-yet-formalized state.
+  group_entities: 2,
 };
 function expectedRowsFor(table: string): number {
   return EXPECTED_ROWS_PER_TENANT[table] ?? 1;
@@ -6037,6 +6063,232 @@ async function seedFixtures(superuser: {
     [TENANT_A, TENANT_B],
   );
 
+  // PHASE-067 (W-302, dated 2026-12-19 — same increment as the registry
+  // widening, the missed-triple lesson honored FROM THE FIRST
+  // increment): the SECOND group entities (the acquirer ≠ acquiree
+  // CHECK's own need — the cross-member the 0041 design sanctions:
+  // the member is another tenant BY DESIGN; the NCI presentation
+  // additive columns land NULL, the honest not-yet-formalized state).
+  await superuser.query(
+    `INSERT INTO group_entities (id, tenant_id, group_id, member_tenant_id,
+        ownership_percent)
+     VALUES
+       ('b0410411-0000-4000-8000-000000000003', $1,
+        'a0410411-0000-4000-8000-000000000001', $2, 55),
+       ('b0410411-0000-4000-8000-000000000004', $2,
+        'a0410411-0000-4000-8000-000000000002', $1, 55)
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+
+  // PHASE-067 (W-302, dated 2026-12-19 — same increment as the registry
+  // widening): the IFRS Advanced Compliance II family's ELEVEN
+  // tenant-scoped tables' fixture rows (the 6700000N id block — CR-43,
+  // the D-02 tenant-plane law): the IFRS 3 combination pair (the
+  // acquisition register over the group entities + the append-only PPA
+  // worksheet line) + the IFRS 2 SBP pair (the equity-settled plan +
+  // the grant over the 0043 employee with its sourced model inputs) +
+  // the IAS 19 family three (the plan + the evidenced assumption set +
+  // the DRAFT run) + the IAS 29 pair (the designated index series + the
+  // DRAFT restatement run) + the L2-18 XBRL pair (the mapping + the
+  // DRAFT tagged-fact run over the 0009 period).
+  await superuser.query(
+    `INSERT INTO business_combinations (id, tenant_id, created_by, code,
+        acquirer_entity_id, acquiree_entity_id, acquisition_date, description,
+        cash_consideration, equity_consideration, other_consideration,
+        contingent_consideration_fv, currency_code, source_evidence, status)
+     VALUES
+       ('67000001-0000-4000-8000-000000000001', $1,
+        'eeeeeeee-0000-4000-8000-000000000001', 'BC-001',
+        'b0410411-0000-4000-8000-000000000001',
+        'b0410411-0000-4000-8000-000000000003', '2026-01-15',
+        'the fixture acquisition', 100000, 0, 0, 0, 'SAR',
+        'the fixture agreement evidence', 'DRAFT'),
+       ('67000001-0000-4000-8000-000000000002', $2,
+        'eeeeeeee-0000-4000-8000-000000000002', 'BC-001',
+        'b0410411-0000-4000-8000-000000000002',
+        'b0410411-0000-4000-8000-000000000004', '2026-01-15',
+        'the fixture acquisition', 100000, 0, 0, 0, 'SAR',
+        'the fixture agreement evidence', 'DRAFT')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO ppa_allocations (id, tenant_id, created_by, combination_id,
+        line_kind, asset_liability_type, description, carrying_amount,
+        fair_value, source_evidence)
+     VALUES
+       ('67000002-0000-4000-8000-000000000001', $1,
+        'eeeeeeee-0000-4000-8000-000000000001',
+        '67000001-0000-4000-8000-000000000001', 'ORIGINAL', 'ASSET',
+        'the fixture allocation: the identified plant', 80000, 90000,
+        'the fixture valuation evidence'),
+       ('67000002-0000-4000-8000-000000000002', $2,
+        'eeeeeeee-0000-4000-8000-000000000002',
+        '67000001-0000-4000-8000-000000000002', 'ORIGINAL', 'ASSET',
+        'the fixture allocation: the identified plant', 80000, 90000,
+        'the fixture valuation evidence')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO sbp_plans (id, tenant_id, created_by, code, name, name_ar,
+        description, settlement_type, vesting_months, vesting_conditions,
+        status)
+     VALUES
+       ('67000003-0000-4000-8000-000000000001', $1,
+        'eeeeeeee-0000-4000-8000-000000000001', 'SBP-001', 'Fixture option plan',
+        'خطة خيارات', 'the fixture plan', 'EQUITY_SETTLED', 24,
+        '[]'::jsonb, 'ACTIVE'),
+       ('67000003-0000-4000-8000-000000000002', $2,
+        'eeeeeeee-0000-4000-8000-000000000002', 'SBP-001', 'Fixture option plan',
+        'خطة خيارات', 'the fixture plan', 'EQUITY_SETTLED', 24,
+        '[]'::jsonb, 'ACTIVE')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO sbp_grants (id, tenant_id, created_by, code, plan_id,
+        employee_id, grant_date, units, fair_value_per_unit, model_inputs,
+        source_evidence, vesting_start_date, vesting_end_date, conditions_met,
+        status)
+     VALUES
+       ('67000004-0000-4000-8000-000000000001', $1,
+        'eeeeeeee-0000-4000-8000-000000000001', 'SBPG-001',
+        '67000003-0000-4000-8000-000000000001',
+        'c0290291-0000-4000-8000-000000000001', '2026-01-01', 1000, 12.500000,
+        '{}'::jsonb, 'the fixture valuation citation', '2026-01-01',
+        '2027-12-31', '[]'::jsonb, 'ACTIVE'),
+       ('67000004-0000-4000-8000-000000000002', $2,
+        'eeeeeeee-0000-4000-8000-000000000002', 'SBPG-001',
+        '67000003-0000-4000-8000-000000000002',
+        'c0290291-0000-4000-8000-000000000002', '2026-01-01', 1000, 12.500000,
+        '{}'::jsonb, 'the fixture valuation citation', '2026-01-01',
+        '2027-12-31', '[]'::jsonb, 'ACTIVE')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO db_plans (id, tenant_id, created_by, code, name, name_ar,
+        description, benefit_formula, currency_code, status)
+     VALUES
+       ('67000005-0000-4000-8000-000000000001', $1,
+        'eeeeeeee-0000-4000-8000-000000000001', 'DBP-001', 'Fixture DB plan',
+        'خطة مزايا محددة', 'the fixture plan',
+        'final salary x service years x 2 percent', 'SAR', 'ACTIVE'),
+       ('67000005-0000-4000-8000-000000000002', $2,
+        'eeeeeeee-0000-4000-8000-000000000002', 'DBP-001', 'Fixture DB plan',
+        'خطة مزايا محددة', 'the fixture plan',
+        'final salary x service years x 2 percent', 'SAR', 'ACTIVE')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO actuarial_assumptions (id, tenant_id, created_by, code,
+        plan_id, effective_from, discount_rate, salary_growth_rate,
+        mortality_table, turnover_rate, source_evidence, status)
+     VALUES
+       ('67000006-0000-4000-8000-000000000001', $1,
+        'eeeeeeee-0000-4000-8000-000000000001', 'ASM-001',
+        '67000005-0000-4000-8000-000000000001', '2026-01-01', 4.250000,
+        3.000000, 'the cited fixture mortality table', 5.000000,
+        'the fixture assumption evidence', 'ACTIVE'),
+       ('67000006-0000-4000-8000-000000000002', $2,
+        'eeeeeeee-0000-4000-8000-000000000002', 'ASM-001',
+        '67000005-0000-4000-8000-000000000002', '2026-01-01', 4.250000,
+        3.000000, 'the cited fixture mortality table', 5.000000,
+        'the fixture assumption evidence', 'ACTIVE')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO actuarial_runs (id, tenant_id, created_by, code, plan_id,
+        assumptions_id, as_of, status, assumptions_snapshot,
+        sensitivity_results)
+     VALUES
+       ('67000007-0000-4000-8000-000000000001', $1,
+        'eeeeeeee-0000-4000-8000-000000000001', 'IAR-001',
+        '67000005-0000-4000-8000-000000000001',
+        '67000006-0000-4000-8000-000000000001', '2026-01-31', 'DRAFT',
+        '{}'::jsonb, '[]'::jsonb),
+       ('67000007-0000-4000-8000-000000000002', $2,
+        'eeeeeeee-0000-4000-8000-000000000002', 'IAR-001',
+        '67000005-0000-4000-8000-000000000002',
+        '67000006-0000-4000-8000-000000000002', '2026-01-31', 'DRAFT',
+        '{}'::jsonb, '[]'::jsonb)
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO inflation_indices (id, tenant_id, created_by, code, name,
+        name_ar, currency_code, basis, observations, designation_evidence,
+        source_evidence, status)
+     VALUES
+       ('67000008-0000-4000-8000-000000000001', $1,
+        'eeeeeeee-0000-4000-8000-000000000001', 'IDX-001',
+        'the fixture general price index', 'مؤشر الأسعار', 'SAR',
+        'GENERAL_PRICE_INDEX', '{"2026-01": 100}'::jsonb,
+        'the fixture official designation citation',
+        'the fixture official statistics source', 'ACTIVE'),
+       ('67000008-0000-4000-8000-000000000002', $2,
+        'eeeeeeee-0000-4000-8000-000000000002', 'IDX-001',
+        'the fixture general price index', 'مؤشر الأسعار', 'SAR',
+        'GENERAL_PRICE_INDEX', '{"2026-01": 100}'::jsonb,
+        'the fixture official designation citation',
+        'the fixture official statistics source', 'ACTIVE')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO hyperinflation_runs (id, tenant_id, created_by, code,
+        entity_id, index_id, as_of, currency_code, status,
+        restatement_snapshot, results)
+     VALUES
+       ('67000009-0000-4000-8000-000000000001', $1,
+        'eeeeeeee-0000-4000-8000-000000000001', 'HI-001',
+        'b0410411-0000-4000-8000-000000000001',
+        '67000008-0000-4000-8000-000000000001', '2026-01-31', 'SAR', 'DRAFT',
+        '{}'::jsonb, '{}'::jsonb),
+       ('67000009-0000-4000-8000-000000000002', $2,
+        'eeeeeeee-0000-4000-8000-000000000002', 'HI-001',
+        'b0410411-0000-4000-8000-000000000002',
+        '67000008-0000-4000-8000-000000000002', '2026-01-31', 'SAR', 'DRAFT',
+        '{}'::jsonb, '{}'::jsonb)
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO xbrl_mappings (id, tenant_id, created_by, code, statement_key,
+        line_key, taxonomy, concept, label, label_ar, status)
+     VALUES
+       ('6700000a-0000-4000-8000-000000000001', $1,
+        'eeeeeeee-0000-4000-8000-000000000001', 'XBM-001', 'BALANCE_SHEET',
+        'assets_total', 'ifrs-full-2026', 'ifrs-full_Assets',
+        'Total assets', 'إجمالي الأصول', 'ACTIVE'),
+       ('6700000a-0000-4000-8000-000000000002', $2,
+        'eeeeeeee-0000-4000-8000-000000000002', 'XBM-001', 'BALANCE_SHEET',
+        'assets_total', 'ifrs-full-2026', 'ifrs-full_Assets',
+        'Total assets', 'إجمالي الأصول', 'ACTIVE')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO xbrl_tagged_facts (id, tenant_id, created_by, code, period_id,
+        statement_key, taxonomy, status, unmapped_count, failed_count, facts,
+        validation_report)
+     VALUES
+       ('6700000b-0000-4000-8000-000000000001', $1,
+        'eeeeeeee-0000-4000-8000-000000000001', 'XBF-001',
+        'c2c2c2c2-0000-4000-8000-000000000001', 'BALANCE_SHEET',
+        'ifrs-full-2026', 'DRAFT', 0, 0, '[]'::jsonb, '{}'::jsonb),
+       ('6700000b-0000-4000-8000-000000000002', $2,
+        'eeeeeeee-0000-4000-8000-000000000002', 'XBF-001',
+        'c2c2c2c2-0000-4000-8000-000000000002', 'BALANCE_SHEET',
+        'ifrs-full-2026', 'DRAFT', 0, 0, '[]'::jsonb, '{}'::jsonb)
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+
   // -- seedFixtures end --
 
 }
@@ -6209,6 +6461,54 @@ const OWN_ROW: Record<string, [string, string]> = {
   cgu_asset_allocations: [
     "6600000c-0000-4000-8000-000000000001",
     "6600000c-0000-4000-8000-000000000002",
+  ],
+  // PHASE-067 (W-302, dated 2026-12-19 — same increment as the registry
+  // widening, the missed-triple lesson honored FROM THE FIRST
+  // increment): the IFRS Advanced Compliance II family's ELEVEN
+  // tables' own-row pair (the 6700000N id block).
+  business_combinations: [
+    "67000001-0000-4000-8000-000000000001",
+    "67000001-0000-4000-8000-000000000002",
+  ],
+  ppa_allocations: [
+    "67000002-0000-4000-8000-000000000001",
+    "67000002-0000-4000-8000-000000000002",
+  ],
+  sbp_plans: [
+    "67000003-0000-4000-8000-000000000001",
+    "67000003-0000-4000-8000-000000000002",
+  ],
+  sbp_grants: [
+    "67000004-0000-4000-8000-000000000001",
+    "67000004-0000-4000-8000-000000000002",
+  ],
+  db_plans: [
+    "67000005-0000-4000-8000-000000000001",
+    "67000005-0000-4000-8000-000000000002",
+  ],
+  actuarial_assumptions: [
+    "67000006-0000-4000-8000-000000000001",
+    "67000006-0000-4000-8000-000000000002",
+  ],
+  actuarial_runs: [
+    "67000007-0000-4000-8000-000000000001",
+    "67000007-0000-4000-8000-000000000002",
+  ],
+  inflation_indices: [
+    "67000008-0000-4000-8000-000000000001",
+    "67000008-0000-4000-8000-000000000002",
+  ],
+  hyperinflation_runs: [
+    "67000009-0000-4000-8000-000000000001",
+    "67000009-0000-4000-8000-000000000002",
+  ],
+  xbrl_mappings: [
+    "6700000a-0000-4000-8000-000000000001",
+    "6700000a-0000-4000-8000-000000000002",
+  ],
+  xbrl_tagged_facts: [
+    "6700000b-0000-4000-8000-000000000001",
+    "6700000b-0000-4000-8000-000000000002",
   ],
   // PHASE-066 (W-298, dated 2026-12-20 — the W-291 missed-triple
   // repair, same increment as the seed + the attack arm above): the
@@ -7609,6 +7909,101 @@ const MISMATCHED_INSERT: Record<string, string> = {
              '66000008-0000-4000-8000-000000000002',
              '66000006-0000-4000-8000-000000000002', '2026-02-01T00:00:00Z',
              NULL, 'attack goodwill allocation')`,
+  // PHASE-067 (W-302, dated 2026-12-19 — same increment as the registry
+  // widening): the IFRS Advanced Compliance II family's ELEVEN
+  // mismatched-tenant attack rows (the 6700000N-3000 id block; the FK
+  // refs point at TENANT B's own fixtures — the 0041 group entities,
+  // the 0043 employee, the 0009 fiscal period, the 067 family fixtures
+  // — so the composite FKs resolve and the RLS mismatch is the actual
+  // 42501, the 058 W-133 pattern carried; the fresh codes keep the
+  // uniques clear so the denial is never the unique).
+  business_combinations: `INSERT INTO business_combinations
+     (id, tenant_id, created_by, code, acquirer_entity_id, acquiree_entity_id,
+      acquisition_date, description, cash_consideration, equity_consideration,
+      other_consideration, contingent_consideration_fv, currency_code,
+      source_evidence, status)
+     VALUES ('67000001-3000-4000-8000-000000000003', $1,
+             'eeeeeeee-0000-4000-8000-000000000002', 'BC-ATTACK',
+             'b0410411-0000-4000-8000-000000000002',
+             'b0410411-0000-4000-8000-000000000004', '2026-02-01',
+             'injected acquisition', 1000, 0, 0, 0, 'SAR',
+             'attack agreement evidence', 'DRAFT')`,
+  ppa_allocations: `INSERT INTO ppa_allocations
+     (id, tenant_id, created_by, combination_id, line_kind,
+      asset_liability_type, description, carrying_amount, fair_value,
+      source_evidence)
+     VALUES ('67000002-3000-4000-8000-000000000003', $1,
+             'eeeeeeee-0000-4000-8000-000000000002',
+             '67000001-0000-4000-8000-000000000002', 'ORIGINAL', 'ASSET',
+             'injected allocation', 400, 500, 'attack valuation evidence')`,
+  sbp_plans: `INSERT INTO sbp_plans
+     (id, tenant_id, created_by, code, name, description, settlement_type,
+      vesting_months, vesting_conditions, status)
+     VALUES ('67000003-3000-4000-8000-000000000003', $1,
+             'eeeeeeee-0000-4000-8000-000000000002', 'SBP-X',
+             'attack plan', 'injected plan', 'CASH_SETTLED', 12,
+             '[]'::jsonb, 'DRAFT')`,
+  sbp_grants: `INSERT INTO sbp_grants
+     (id, tenant_id, created_by, code, plan_id, employee_id, grant_date,
+      units, fair_value_per_unit, model_inputs, source_evidence, status)
+     VALUES ('67000004-3000-4000-8000-000000000003', $1,
+             'eeeeeeee-0000-4000-8000-000000000002', 'SBPG-X',
+             '67000003-0000-4000-8000-000000000002',
+             'c0290291-0000-4000-8000-000000000002', '2026-02-01', 10, 1,
+             '{}'::jsonb, 'attack valuation evidence', 'DRAFT')`,
+  db_plans: `INSERT INTO db_plans
+     (id, tenant_id, created_by, code, name, description, benefit_formula,
+      currency_code, status)
+     VALUES ('67000005-3000-4000-8000-000000000003', $1,
+             'eeeeeeee-0000-4000-8000-000000000002', 'DBP-X',
+             'attack plan', 'injected plan', 'attack formula', 'SAR', 'DRAFT')`,
+  actuarial_assumptions: `INSERT INTO actuarial_assumptions
+     (id, tenant_id, created_by, code, plan_id, effective_from, discount_rate,
+      salary_growth_rate, mortality_table, turnover_rate, source_evidence,
+      status)
+     VALUES ('67000006-3000-4000-8000-000000000003', $1,
+             'eeeeeeee-0000-4000-8000-000000000002', 'ASM-X',
+             '67000005-0000-4000-8000-000000000002', '2026-02-01', 5, 3,
+             'the attack mortality table', 6, 'attack assumption evidence',
+             'DRAFT')`,
+  actuarial_runs: `INSERT INTO actuarial_runs
+     (id, tenant_id, created_by, code, plan_id, assumptions_id, as_of, status,
+      assumptions_snapshot, sensitivity_results)
+     VALUES ('67000007-3000-4000-8000-000000000003', $1,
+             'eeeeeeee-0000-4000-8000-000000000002', 'IAR-ATTACK-1',
+             '67000005-0000-4000-8000-000000000002',
+             '67000006-0000-4000-8000-000000000002', '2026-02-28', 'DRAFT',
+             '{}'::jsonb, '[]'::jsonb)`,
+  inflation_indices: `INSERT INTO inflation_indices
+     (id, tenant_id, created_by, code, name, currency_code, basis,
+      observations, designation_evidence, source_evidence, status)
+     VALUES ('67000008-3000-4000-8000-000000000003', $1,
+             'eeeeeeee-0000-4000-8000-000000000002', 'IDX-X',
+             'attack index', 'USD', 'GENERAL_PRICE_INDEX',
+             '{"2026-02": 110}'::jsonb, 'attack designation citation',
+             'attack statistics source', 'ACTIVE')`,
+  hyperinflation_runs: `INSERT INTO hyperinflation_runs
+     (id, tenant_id, created_by, code, entity_id, index_id, as_of,
+      currency_code, status, restatement_snapshot, results)
+     VALUES ('67000009-3000-4000-8000-000000000003', $1,
+             'eeeeeeee-0000-4000-8000-000000000002', 'HI-ATTACK-1',
+             'b0410411-0000-4000-8000-000000000002',
+             '67000008-0000-4000-8000-000000000002', '2026-02-28', 'USD',
+             'DRAFT', '{}'::jsonb, '{}'::jsonb)`,
+  xbrl_mappings: `INSERT INTO xbrl_mappings
+     (id, tenant_id, created_by, code, statement_key, line_key, taxonomy,
+      concept, status)
+     VALUES ('6700000a-3000-4000-8000-000000000003', $1,
+             'eeeeeeee-0000-4000-8000-000000000002', 'XBM-X',
+             'INCOME_STATEMENT', 'revenue_total', 'ifrs-full-2026',
+             'ifrs-full_Revenue', 'ACTIVE')`,
+  xbrl_tagged_facts: `INSERT INTO xbrl_tagged_facts
+     (id, tenant_id, created_by, code, period_id, statement_key, taxonomy,
+      status, unmapped_count, failed_count, facts, validation_report)
+     VALUES ('6700000b-3000-4000-8000-000000000003', $1,
+             'eeeeeeee-0000-4000-8000-000000000002', 'XBF-ATTACK-1',
+             'c2c2c2c2-0000-4000-8000-000000000002', 'INCOME_STATEMENT',
+             'ifrs-full-2026', 'DRAFT', 0, 0, '[]'::jsonb, '{}'::jsonb)`,
   // PHASE-059 (W-153, dated 2026-12-09 — same increment as the registry
   // widening): the mismatched-tenant attack rows (the 5900000N-3000 id
   // block; the quotas row attacks the strict tenant unique's OWN GUC

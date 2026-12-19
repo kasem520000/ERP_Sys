@@ -1,6 +1,6 @@
 # Authorization Matrix
 
-> **Status:** STABLE · **Owner:** Security Architecture · **Updated:** 2026-12-18 (PHASE-066 W-286 — §3.42 the IFRS Advanced Compliance I family's ELEVEN-key seed: the matrix rows + the role-template grants [owner ALL ELEVEN · accountant the TEN manage/read keys · viewer the disclosures read · ifrs.impairment.approve owner-only, the SoD split] + the TWO feature flags ifrs.measurements [business+enterprise] + ifrs.disclosures [enterprise only]; the drift 494 = 494 — zero-drift from the first increment, seed = matrix, both sides together) · 2026-12-18 (PHASE-065 W-281 — §3.41's ledger closed: the growth route planes documented + the ROUTE_PERMISSIONS tsx recount 1,822 · the drift 483 = 483) · 2026-12-15 (PHASE-063 W-242 — §3.39 the localization family's ledger closed: the five-key seed verified + the three route planes documented + the ROUTE_PERMISSIONS tsx recount 1,769 · the drift 472 = 472) · 2026-11-22 (PHASE-048 W-14 — §3.26 the four projects report contracts on the module keys; the reporting registry 110 → 114, no key/route delta) · 2026-11-19 (PHASE-047 W-6 — §3.25 the four talent report contracts on the module keys; the reporting registry 106 → 110, no key/route delta) · 2026-11-18 (PHASE-047 W-1 — §3.25 the twelve talent keys; catalog 300 → 312, migration 0098 §1; the four template compositions per 0098 §3) · 2026-11-16 (PHASE-046 W-1 — §3.24 the payroll compliance keys; catalog 297 → 300, migration 0092 §1) · 2026-11-16 (PHASE-045 T-16/T-18 — the three hr report contracts documented on their module keys in §3.23; catalog stays 297; the simple-approval decision record DR-045-01 filed) · 2026-11-15 (PHASE-045 T-09 — the employee ↔ user identity bridge's SoD note in §3.23's guarded routes; the phase runs in parallel with the 043-completion review per the owner's directive)
+> **Status:** STABLE · **Owner:** Security Architecture · **Updated:** 2026-12-19 (PHASE-067 W-302 — §3.43 the IFRS Advanced Compliance II family's NINE-key seed: the matrix rows + the role-template grants [owner ALL NINE · accountant the EIGHT manage keys · viewer none — the read surfaces ride the 066 disclosure key · ifrs.combinations.approve owner-only, the SoD split] + the TWO enterprise-only feature flags ifrs.ownership + ifrs.structured-reporting; the drift 494 → 503 — zero-drift from the first increment, seed = matrix, both sides together) · 2026-12-18 (PHASE-066 W-286 — §3.42 the IFRS Advanced Compliance I family's ELEVEN-key seed: the matrix rows + the role-template grants [owner ALL ELEVEN · accountant the TEN manage/read keys · viewer the disclosures read · ifrs.impairment.approve owner-only, the SoD split] + the TWO feature flags ifrs.measurements [business+enterprise] + ifrs.disclosures [enterprise only]; the drift 494 = 494 — zero-drift from the first increment, seed = matrix, both sides together) · 2026-12-18 (PHASE-065 W-281 — §3.41's ledger closed: the growth route planes documented + the ROUTE_PERMISSIONS tsx recount 1,822 · the drift 483 = 483) · 2026-12-15 (PHASE-063 W-242 — §3.39 the localization family's ledger closed: the five-key seed verified + the three route planes documented + the ROUTE_PERMISSIONS tsx recount 1,769 · the drift 472 = 472) · 2026-11-22 (PHASE-048 W-14 — §3.26 the four projects report contracts on the module keys; the reporting registry 110 → 114, no key/route delta) · 2026-11-19 (PHASE-047 W-6 — §3.25 the four talent report contracts on the module keys; the reporting registry 106 → 110, no key/route delta) · 2026-11-18 (PHASE-047 W-1 — §3.25 the twelve talent keys; catalog 300 → 312, migration 0098 §1; the four template compositions per 0098 §3) · 2026-11-16 (PHASE-046 W-1 — §3.24 the payroll compliance keys; catalog 297 → 300, migration 0092 §1) · 2026-11-16 (PHASE-045 T-16/T-18 — the three hr report contracts documented on their module keys in §3.23; catalog stays 297; the simple-approval decision record DR-045-01 filed) · 2026-11-15 (PHASE-045 T-09 — the employee ↔ user identity bridge's SoD note in §3.23's guarded routes; the phase runs in parallel with the 043-completion review per the owner's directive)
 
 The normative permission catalog: every permission key, its description (EN + AR), the
 minimal role template(s) that carry it, its scope, and whether it is approval-separated
@@ -2245,6 +2245,77 @@ console). SESSION_ROUTES STAY 74.
 > related parties · W-288 the grants · W-289 the HFS/IP · W-290 the CGU/impairment ·
 > W-291 the goodwill · W-292 the provisions · W-293 the going concern · W-294 the ECL
 > engine): the keys seed first, the surfaces bind them as they ship.
+
+### §3.43 `ifrs` — IFRS Advanced Compliance II — Business, Ownership & Disclosure (PHASE-067; catalog 494 → 503 at W-302)
+
+The NINE keys of the IFRS Advanced Compliance II family (CR-43 — the transaction/ownership
+family; the phase doc §4's own list, the master plan's D-12 bind). **ALL NINE are tenant-plane
+keys (the D-12 law: the IFRS transaction/ownership family is the tenant's own compliance work
+— combinations, SBP, DB plans, actuarial, hyperinflation, NCI, XBRL are the accounting
+plane's own registers; NO platform_admin grants, NO platform-plane register this phase,
+disclosed at D-02).** Hyphens in the keys are the standing codebase convention
+(`localization.country-packs.manage` · `ifrs.related-parties.manage` — grep verified); the
+F1 underscore law binds FEATURE keys only. **The SoD split (D-05/D-12):
+`ifrs.combinations.approve` rides the OWNER template ONLY — the approver ≠ the author class
+(arbitrary allocations distort goodwill, the 066 CGU-gate precedent class: every
+combination's PPA completeness — the BR-114 law — rides this authority before the posting
+act). The VIEWER template gets NO new key this family** (the disclosure surfaces ride the
+066 `ifrs.disclosures.read` key + the five report contracts [D-14], binding at the W-312
+wave). No key confers a posting authority of its own: every combination/SBP/DB/hyperinflation
+posting rides the EXISTING posting engine under the standing accounting keys (D-04 — the
+goldens G-85…G-88 landing at W-314); the REQUIRES_VERIFICATION law (D-05) rides the schema
+floor (no PPA fair value, actuarial rate, or designation citation without its NOT-NULL
+source — the worksheet refuses to post).
+
+**Role grants — the tenant-plane family:** the OWNER template holds ALL NINE (the 0056 owner
+law); the ACCOUNTANT template holds the EIGHT manage keys (the 0142 §1 "the accountant is
+these surfaces' daily user" precedent — the IFRS transaction family is the accountant's
+compliance work) EXCEPT `ifrs.combinations.approve` (OWNER ONLY, the SoD split); the VIEWER
+template holds NONE (the read surfaces ride the 066 disclosure key); sales/purchasing/
+warehouse/cashier/payroll_officer get NONE. The entitlement/authorization divergence: the TWO
+FEATURE FLAGS — `ifrs.ownership` (enterprise only — the business/ownership family:
+combinations · SBP · DB plans · actuarial · hyperinflation · NCI) ·
+`ifrs.structured-reporting` (enterprise only — the XBRL structured-reporting family) — are
+the ENTITLEMENT keys (0265 §2; ALL underscore segments — the F1/0006 key-shape floor
+re-pinned at the first authoring; the closed-catalog registration at `feature-catalog.ts`
+rode the SAME increment).
+
+| Key | Description / الوصف | Template grants | Scope | Notes |
+|---|---|---|---|---|
+| `ifrs.combinations.manage` | Manage the business combinations — the IFRS 3 acquisition register (the acquirer/acquiree group entities, the acquisition date, the consideration breakdown with the contingent-consideration fields) and the PPA allocation worksheet with its source-evidenced fair values (the D-05 worksheet law: no line without its citation); the combination journal and the consolidation entry ride the posting engine at the writer waves / إدارة اندماج الأعمال: سجل الاستحواذ بتفصيل المقابل مع البدل المشروط، وجدول توزيع ثمن الشراء بقيم عادلة موثقة المصدر، والقيد عبر المحرك | owner, accountant | tenant | yes (the PPA worksheet ledger is APPEND-ONLY [D-03: corrections are REVERSAL rows referencing the negated line, never edits]; the BR-114 completeness gate — the combination journal balances only against a COMPLETE allocation; the goodwill computation feeds the 066 `goodwill_records` register [D-07 — the landing zone, never a fabricated balance]; the consolidation entry extends the 034 machinery additively [D-10, INV-026 respected]) |
+| `ifrs.combinations.approve` | Approve the business combinations — the SoD approval gate (the approver never the author class): arbitrary allocations distort goodwill, so every combination's PPA completeness (the BR-114 law) rides this authority before the posting act / اعتماد اندماج الأعمال — فصل الموافقة عن الإعداد: لا قيد إلا بعد اكتمال التوزيع الموثق | owner | tenant | **yes (THE SoD APPROVAL KEY — OWNER ONLY [D-05/D-12]: the accountant authors the register + the worksheet, the owner approves the combination before the W-304 posting act; the register's approved_by/approved_at pair is the gate's own stamp [0260 §1 — the review-pair law])** |
+| `ifrs.sbp.manage` | Manage the share-based payments — the IFRS 2 plans (equity-settled and cash-settled with the vesting terms) and the grants (the grant-date fair value from sourced model inputs, never a fabricated price; the vesting-condition tracking; the forfeiture reversal of the remaining schedule; the cash-settled remeasurement through the engine) / إدارة المدفوعات على أساس الأسهم: الخطط والمنح بقيمة عادلة موثقة وتتبع الاستحقاق والمصادرة وإعادة القياس النقدي عبر المحرك | owner, accountant | tenant | yes (the vesting recognition PREFERS the 068 schedule engine and SHIPS the manual fallback with the same journals [D-06 — never a blocker]; the equity class NEVER remeasures after grant [IFRS 2.13]; the G-86 vesting slice lands at the W-306 writer) |
+| `ifrs.db-plans.manage` | Manage the defined-benefit plans — the IAS 19 plan register (the benefit formula per plan) and the net-DB-liability computation (the service cost + the net interest in P&L, the remeasurements in the equity reserve), reconciling read-only against the payroll EOS data — the feed, never a duplication / إدارة خطط المزايا المحددة: السجل والمعادلة والمركز بخدماته وفوائده وإعادة قياسه في الاحتياطي، ومطابقة نهاية الخدمة قراءة فقط | owner, accountant | tenant | yes (the payroll EOS data is consumed READ-ONLY [D-16 — never a duplication]; the position computation over payroll history rides BOUNDED runs + the EXPLAIN budgets; the G-87 service/interest + remeasurement shape lands at the W-307 writer) |
+| `ifrs.actuarial.manage` | Manage the actuarial assumptions — the versioned register (the discount rate, the salary growth, the mortality table, the turnover — every rate with its cited source), the append-only run history, and the ±reasonable-shift sensitivity disclosure / إدارة الافتراضات الاكتوارية: السجل المرقم بمصادر موثقة وسجل التشغيلات وإفصاح تحليل الحساسية | owner, accountant | tenant | yes (every rate carries its NOT-NULL source evidence at the schema floor [D-05, the ecl_rates/BR-113 class]; the run history is APPEND-ONLY [D-03 — re-runs are new rows]; ONE active version per plan; the G-87 writer lands at W-307/W-308) |
+| `ifrs.hyperinflation.manage` | Manage the hyperinflation mode — the IAS 29 index series register with its NOT-NULL official designation evidence and the designation-gated restatement run mode (the typed refusal without the verified designation — no tenant flagged by guesswork; the net-monetary gain/loss posting through the engine) / إدارة اقتصادات التضخم المفرط: سجل المؤشرات بدليل التصنيف الرسمي ووضع إعادة العرض المقيّد بالتصنيف الموثق، وربح المركز النقدي عبر المحرك | owner, accountant | tenant | yes (THE DESIGNATION GATE [D-08/BR-115]: the restatement mode REFUSES with a typed error unless the entity carries a verified official designation of its functional-currency economy — no guesswork flags; the index series register carries the NOT-NULL designation + statistics citations at the schema floor; the G-88 restatement posting lands at the W-309 writer) |
+| `ifrs.nci.manage` | Manage the ownership register — the IFRS 10/IFRS 3 non-controlling-interest presentation over the group entities (the additive ownership register, source-evidenced), the NCI share of profit and equity in the consolidated statements, and the partial-goodwill allocation consistent with the goodwill register / إدارة سجل الملكية: عرض الحصص غير المسيطرة على كيانات المجموعة ونصيبها من الربح والحقوق والشهرة الجزئية بما يطابق السجل | owner, accountant | tenant | yes (the ownership register extends `group_entities` ADDITIVELY [D-10: nci_percentage + ownership_evidence + ownership_formalized_at, all landing NULL — never a destructive ALTER]; ownership_percent stays the single ownership source per DR-006, no waterfall automation; INV-026 respected — consolidated = Σ member statements − eliminations, cited never re-numbered; the partial goodwill is consistent with the 066 register [D-07]) |
+| `ifrs.xbrl.manage` | Manage the XBRL layer — the taxonomy mapping register (the statement line → taxonomy concept) and the tagged-fact generation with its validation report (unmapped/failing facts block the export with typed errors — the report lists every failure) / إدارة طبقة XBRL: ربط المفاهيم وتوليد الحقائق الموسومة وتقرير التحقق الذي يفصل كل فشل ويحجب التصدير | owner, accountant | tenant | yes (the mapping layer rides the SHIPPED statement engine — never a second statement surface; the tagged-fact run artifact is APPEND-ONLY [D-03]; the export gate: COMPLETED ⇔ zero unmapped + zero failing [D-09/BR-116]) |
+| `ifrs.xbrl.export` | Export the XBRL-tagged statutory statements — the structured-reporting export act through the export wizard surface (the SAF-T precedent: never a second export surface); the export refuses past a failing validation / تصدير القوائم المالية الموسومة عبر معالج التصدير — يرفض عند أي فشل تحقق | owner, accountant | tenant | yes (the export surface registers with the export wizard at W-311 — the 054 SAF-T precedent [D-09: never a second export surface]; the export BLOCKS on validation failure with the typed errors [BR-116 — the refusal is the report's own shape]) |
+
+**Guarded routes** (ROUTE_PERMISSIONS — the keys-seed-first discipline, the §3.36…§3.42
+precedent): ZERO route rows this wave — the keys land first (0265 §1) and the family binds
+them as the service waves ship (every future route-row addition carries its own dated note
+here, the 1,907 ledger discipline). PUBLIC_ROUTES STAY 39 (NO public IFRS surface — the
+D-15 law: all the family's surfaces ride the authenticated tenant console). SESSION_ROUTES
+STAY 74.
+
+> **[Dated 2026-12-19 (PHASE-067 W-302 — T-01, the foundation wave): the nine keys seeded;
+> ROUTE_PERMISSIONS stays 1,907 = 1,907.]** Migration 0265 §1 seeds the catalog 494 → 503
+> with ZERO route rows added — the keys land first and the family binds them as the service
+> waves ship (every future route-row addition carries its own dated note here, the 1,907
+> ledger discipline). **The role-template grants (the D-12 law):** the OWNER template holds
+> ALL NINE; the ACCOUNTANT the EIGHT manage keys; the VIEWER NONE (the read surfaces ride
+> the 066 `ifrs.disclosures.read` key) — `ifrs.combinations.approve` rides the OWNER ONLY
+> (the SoD split: the approver ≠ the author class). The TWO FEATURE FLAGS (the ENTITLEMENT
+> plane) grant per 0265 §2 — `ifrs.ownership` on enterprise ONLY ·
+> `ifrs.structured-reporting` on enterprise ONLY (the closed-catalog registration rode the
+> SAME increment at feature-catalog.ts; ALL underscore segments — the F1 key-shape law
+> re-pinned at the first authoring). NO industry-template manifest enablement (the
+> template-composable letter). **The registers + the append-only ledgers ride the service
+> waves** (W-303 the combination workflow · W-304 the posting engine · W-305 the contingent
+> consideration · W-306 the SBP · W-307 the DB plans · W-308 the actuarial · W-309 the
+> hyperinflation · W-310 the NCI · W-311 the XBRL): the keys seed first, the surfaces bind
+> them as they ship.
 
 ## 4. Segregation of duties & approval limits
 

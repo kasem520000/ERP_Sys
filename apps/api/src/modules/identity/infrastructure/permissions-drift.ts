@@ -368,6 +368,21 @@ const PERMISSION_SEED_MIGRATIONS: readonly string[] = [
   // the owner ONLY); ifrs.disclosures.read also rides the viewer
   // template — the D-10 law.
   "apps/api/migrations/0253_ifrs_grants.sql",
+  // PHASE-067 (W-302 — T-01, the foundation wave, dated 2026-12-19):
+  // 0265 seeds the NINE IFRS Advanced Compliance II keys (matrix
+  // §3.43; 494 → 503) — ifrs.combinations.manage ·
+  // ifrs.combinations.approve · ifrs.sbp.manage ·
+  // ifrs.db-plans.manage · ifrs.actuarial.manage ·
+  // ifrs.hyperinflation.manage · ifrs.nci.manage ·
+  // ifrs.xbrl.manage · ifrs.xbrl.export (the 0215/0228/0231/0234/
+  // 0239/0253 grants-block shape, keys-seed-first; the routes bind
+  // at the W-313 band). Role grants: the owner template holds ALL
+  // NINE; the accountant the EIGHT manage keys (the SoD split:
+  // ifrs.combinations.approve rides the owner ONLY — the approver ≠
+  // the author class, the D-05/D-12 law); the viewer template holds
+  // NONE (the disclosure surfaces ride the 066 ifrs.disclosures.read
+  // key + the five report contracts).
+  "apps/api/migrations/0265_ifrs_ownership_grants.sql",
 ];
 
 export async function main(): Promise<void> {

@@ -1034,6 +1034,46 @@ export const TENANT_TABLES_REGISTRY: readonly RegisteredTenantTable[] = [
   // (effective_to ONCE — the goodwill_records register's own S/I/U
   // family, the identity facts INSERT-only, NO app-role DELETE).
   { table: "goodwill_cgu_allocations" },
+  // PHASE-067 (W-302 — migrations 0260/0261/0262/0263/0264, the
+  // same-increment law carried): the IFRS Advanced Compliance II
+  // family's ELEVEN tenant-scoped tables (CR-43 — the D-02
+  // tenant-plane law: ALL ELEVEN are the tenant's own compliance
+  // data; NO platform-plane register this phase): the IFRS 3
+  // combination pair (the acquisition register with the SoD approval
+  // pair + the append-only PPA worksheet ledger — corrections are
+  // REVERSAL rows, never edits) + the IFRS 2 SBP pair (the plan
+  // register with the settlement class + the grant register with the
+  // sourced model inputs) + the IAS 19 family three (the plan
+  // register + the versioned assumption register with its NOT-NULL
+  // source evidence + the append-only run-history ledger) + the IAS
+  // 29 pair (the index series register with the NOT-NULL designation
+  // evidence + the append-only restatement run register with the
+  // D-08 REFUSED row) + the L2-18 XBRL pair (the mapping register +
+  // the append-only tagged-fact run artifact with the D-09 export
+  // gate). The group_entities OWNERSHIP ADDITIVE COLUMNS (nci_
+  // percentage + ownership_evidence + ownership_formalized_at) ride
+  // the EXISTING group_entities row above, never a new registry
+  // member (the 0250 assets-additive precedent). NO app-role DELETE
+  // on any of the eleven (the FOUR append-only fact ledgers —
+  // ppa_allocations + actuarial_runs + hyperinflation_runs +
+  // xbrl_tagged_facts — are INSERT + SELECT only, the provision_
+  // movements/impairment_tests/ecl_runs class; the seven registers
+  // carry RETIRED/CLOSED/FORFEITED terminals as UPDATEs, never
+  // deletes). The A5 arm asserts the grant-denial shape on all
+  // eleven; the A4 UPDATE-denial arm carries the four append-only
+  // ledgers in the NO_UPDATE_GRANT set (the 065/066 growth-ledger
+  // precedent).
+  { table: "business_combinations" },
+  { table: "ppa_allocations" },
+  { table: "sbp_plans" },
+  { table: "sbp_grants" },
+  { table: "db_plans" },
+  { table: "actuarial_assumptions" },
+  { table: "actuarial_runs" },
+  { table: "inflation_indices" },
+  { table: "hyperinflation_runs" },
+  { table: "xbrl_mappings" },
+  { table: "xbrl_tagged_facts" },
 ];
 
 export const TENANT_TABLE_NAMES: readonly string[] = TENANT_TABLES_REGISTRY.map(

@@ -1813,6 +1813,48 @@
       "when": 1797600000000,
       "tag": "0259_ecl_purposes",
       "breakpoints": true
+    },
+    {
+      "idx": 260,
+      "version": "7",
+      "when": 1797603600000,
+      "tag": "0260_ifrs_combinations",
+      "breakpoints": true
+    },
+    {
+      "idx": 261,
+      "version": "7",
+      "when": 1797607200000,
+      "tag": "0261_ifrs_sbp",
+      "breakpoints": true
+    },
+    {
+      "idx": 262,
+      "version": "7",
+      "when": 1797610800000,
+      "tag": "0262_ifrs_db_plans",
+      "breakpoints": true
+    },
+    {
+      "idx": 263,
+      "version": "7",
+      "when": 1797614400000,
+      "tag": "0263_ifrs_hyperinflation",
+      "breakpoints": true
+    },
+    {
+      "idx": 264,
+      "version": "7",
+      "when": 1797618000000,
+      "tag": "0264_ifrs_xbrl",
+      "breakpoints": true
+    },
+    {
+      "idx": 265,
+      "version": "7",
+      "when": 1797621600000,
+      "tag": "0265_ifrs_ownership_grants",
+      "breakpoints": true
     }
   ],
   "version": "7"

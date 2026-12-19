@@ -232,6 +232,23 @@ export const FEATURE_DEPS: Readonly<Record<string, readonly string[]>> = Object.
   // binds these FEATURE keys only).
   "ifrs.measurements": [],
   "ifrs.disclosures": [],
+  // PHASE-067 (W-302 — T-01, the foundation wave, dated 2026-12-19):
+  // the IFRS Advanced Compliance II family (CR-43 — the business/
+  // ownership/disclosure family): TWO family flags, BOTH
+  // underscore-segment keys (the F1/0006 key-shape floor — the 0232
+  // correction class pinned at the FIRST authoring, never a
+  // re-learned lesson), BOTH ENTERPRISE-ONLY (the phase doc §4's own
+  // letter): ifrs.ownership is the business/ownership family (the
+  // IFRS 3 combinations · the IFRS 2 SBP · the IAS 19 DB plans +
+  // actuarial · the IAS 29 hyperinflation · the IFRS 10/IFRS 3 NCI
+  // presentation — 0265 §2) · ifrs.structured-reporting is the XBRL
+  // structured-reporting family (the taxonomy mapping + the
+  // tagged-fact validation/export surface — 0265 §2). The
+  // permissions themselves ride the NINE ifrs.* keys (0265 §1 —
+  // hyphens the standing permission convention; the F1 law binds
+  // these FEATURE keys only).
+  "ifrs.ownership": [],
+  "ifrs.structured-reporting": [],
   // purchasing
   "purchasing.requests": ["items.item_master"],
   "purchasing.orders": ["purchasing.requests", "partners.directory"],

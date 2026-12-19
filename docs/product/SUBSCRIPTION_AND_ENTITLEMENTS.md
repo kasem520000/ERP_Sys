@@ -1,6 +1,6 @@
 # Subscription and Entitlements
 
-> **Status:** STABLE · **Owner:** Product & Platform Architecture · **Updated:** 2026-12-20 (PHASE-066 W-298 — the full-gates closure note: the §2 tiered row + the feature-wiring note below VERIFIED at the phase's full local gates — the chain-from-zero proofs ×2 render the live flags verbatim [starter=[] · business=[ifrs.measurements] · enterprise=[ifrs.measurements,ifrs.disclosures] · the 0253 grants: permissions_total=494 · eleven_keys=11 · owner=11 · accountant=10 · viewer=1 — ifrs.disclosures.read the D-10 viewer pure-read], the ELEVEN ifrs.* permission keys' 494-key seed floor green at the drift CLI [494 = 494] and the full DB sweep [the a6 pin-site lag + the battery's drift-spec mirror repaired at the same increment]; the separate-planes posture re-proven: the flags gate the family surfaces, the keys gate the console acts) · 2026-12-18 (PHASE-066 W-286 — the IFRS Advanced Compliance I family's TWO flags' wiring note: ifrs.measurements business + enterprise [the declared neutral zero on starter] · ifrs.disclosures enterprise only, the closed-catalog registration riding the same increment; the ELEVEN ifrs.* permission keys separate on the authorization plane, matrix §3.42) · 2026-12-18 (PHASE-065 W-281 — the growth family's W-268 "ride the service waves" disclosure CONVERTED to the delivered state: W-269's `applyToInvoice` through the EXISTING billing settle seam — `paidVia 'reward_credit'`, the price tables never mutated · W-270's partner margin → the commission statements (statements, never payouts — CR-29 held); the credit-amount config STAYS PLACEHOLDER ⚠ per OQ-002 — the pricing reservation rides its own disposition, never closed here) · 2026-12-15 (PHASE-063 W-242 — the FIVE localization family flags' wiring note: business + enterprise, STARTER the declared neutral zero, the per-user rendering floor disclosed) · 2026-12-14 (PHASE-062 W-225 — the FOUR ux/platform.theming flags' wiring note: business + enterprise, STARTER the declared neutral zero, the accessibility floor disclosed) · 2026-11-10 (PHASE-035 truth restoration — DR-035-01/03)
+> **Status:** STABLE · **Owner:** Product & Platform Architecture · **Updated:** 2026-12-19 (PHASE-067 W-302 — the IFRS Advanced Compliance II family's TWO flags' wiring note: ifrs.ownership + ifrs.structured-reporting, BOTH enterprise only, the closed-catalog registration riding the same increment; the NINE ifrs.* permission keys separate on the authorization plane, matrix §3.43) · 2026-12-20 (PHASE-066 W-298 — the full-gates closure note: the §2 tiered row + the feature-wiring note below VERIFIED at the phase's full local gates — the chain-from-zero proofs ×2 render the live flags verbatim [starter=[] · business=[ifrs.measurements] · enterprise=[ifrs.measurements,ifrs.disclosures] · the 0253 grants: permissions_total=494 · eleven_keys=11 · owner=11 · accountant=10 · viewer=1 — ifrs.disclosures.read the D-10 viewer pure-read], the ELEVEN ifrs.* permission keys' 494-key seed floor green at the drift CLI [494 = 494] and the full DB sweep [the a6 pin-site lag + the battery's drift-spec mirror repaired at the same increment]; the separate-planes posture re-proven: the flags gate the family surfaces, the keys gate the console acts) · 2026-12-18 (PHASE-066 W-286 — the IFRS Advanced Compliance I family's TWO flags' wiring note: ifrs.measurements business + enterprise [the declared neutral zero on starter] · ifrs.disclosures enterprise only, the closed-catalog registration riding the same increment; the ELEVEN ifrs.* permission keys separate on the authorization plane, matrix §3.42) · 2026-12-18 (PHASE-065 W-281 — the growth family's W-268 "ride the service waves" disclosure CONVERTED to the delivered state: W-269's `applyToInvoice` through the EXISTING billing settle seam — `paidVia 'reward_credit'`, the price tables never mutated · W-270's partner margin → the commission statements (statements, never payouts — CR-29 held); the credit-amount config STAYS PLACEHOLDER ⚠ per OQ-002 — the pricing reservation rides its own disposition, never closed here) · 2026-12-15 (PHASE-063 W-242 — the FIVE localization family flags' wiring note: business + enterprise, STARTER the declared neutral zero, the per-user rendering floor disclosed) · 2026-12-14 (PHASE-062 W-225 — the FOUR ux/platform.theming flags' wiring note: business + enterprise, STARTER the declared neutral zero, the accessibility floor disclosed) · 2026-11-10 (PHASE-035 truth restoration — DR-035-01/03)
 
 **Delivery status (PHASE-014, 2026-11-01):** the mechanics described in this file are
 **LIVE in the MVP release** — plan seeds, entitlement materialization with
@@ -62,6 +62,7 @@ includes everything of the plan to its left):
 | growth tier | — | `pos.terminals`, `pos.sales`, `pos.shifts`, `pos.receipts`, `pos.barcode_scanning`, `pos.offline_queue`, `industry.template_engine`, `industry.terminology`, one industry add-on of choice, `sales.job_cards` + `distribution.*` (routes, van_stock, settlements, customer_tiers, free_goods — PHASE-017 grants), `crm.*` (leads, tasks_activities, service_contracts, recurring_billing, service_orders — PHASE-019 grant), `manufacturing.*` (PHASE-018 grant) | `industry.addons` (3), `offline.desktop_app`, `offline.android_app`, `offline.mobile_accounts`, `offline.device_management` |
 | growth (referrals & tips) | `growth.referrals`, `growth.tips` (PHASE-065 grant — ALL plans, the public-plane reading) | — | — |
 | ifrs (advanced compliance I) | — | `ifrs.measurements` (PHASE-066 grant — the measurement family: related parties · grants · HFS/IP · goodwill · impairment · provisions · going concern · ECL) | `ifrs.disclosures` (PHASE-066 grant — the disclosure-pack family, enterprise only) |
+| ifrs (advanced compliance II) | — | — | `ifrs.ownership` + `ifrs.structured-reporting` (PHASE-067 grant — the business/ownership family: combinations · SBP · DB plans · actuarial · hyperinflation · NCI, and the XBRL structured-reporting family; enterprise only) |
 
 ## 3. Industry add-ons (PLACEHOLDER pricing ⚠)
 
@@ -305,6 +306,32 @@ creation blocked).
 > surfaces, both floors stand together. NO public IFRS surface (D-12 — all the
 > family's surfaces ride the authenticated tenant console). Tier placement is
 > mechanism; per-plan prices remain PLACEHOLDER ⚠
+> ([OQ-002](../ASSUMPTIONS_AND_OPEN_QUESTIONS.md)).
+
+> **Feature wiring (PHASE-067, migration `0265_ifrs_ownership_grants.sql` — the data-only
+> grants block, the 0215/0228/0231/0234/0239/0253 pattern).** The IFRS Advanced Compliance II —
+> Business, Ownership & Disclosure family's TWO feature flags join the tiered reading (CR-43
+> — the transaction/ownership family; the phase doc §4's own letter — BOTH enterprise ONLY):
+> migration 0265 §2 grants `ifrs.ownership` (the business/ownership family — the IFRS 3
+> business combinations with the PPA worksheet + the goodwill feed into the 066 register ·
+> the IFRS 2 share-based payments with the vesting recognition riding the 068 interface
+> with the manual fallback · the IAS 19 defined-benefit plans + the versioned actuarial
+> assumptions with the sensitivity disclosure · the IAS 29 designation-gated hyperinflation
+> restatement · the IFRS 10/IFRS 3 non-controlling-interest presentation over the group
+> entities) and `ifrs.structured-reporting` (the XBRL structured-reporting family — the
+> taxonomy mapping layer + the tagged-fact generation + the validation-gated export over
+> the shipped statement engine) to **enterprise ONLY** (the idempotent array_cat guard; ALL
+> underscore segments — the F1/0006 key-shape floor re-pinned at the FIRST authoring, the
+> 0232 correction class never re-hit). The closed-catalog registration at
+> `feature-catalog.ts` rode the SAME increment (the W-73/W-97 lesson). The NINE permission
+> keys (the authorization plane — `ifrs.combinations.manage` · `ifrs.combinations.approve`
+> · `ifrs.sbp.manage` · `ifrs.db-plans.manage` · `ifrs.actuarial.manage` ·
+> `ifrs.hyperinflation.manage` · `ifrs.nci.manage` · `ifrs.xbrl.manage` ·
+> `ifrs.xbrl.export`, matrix §3.43) are SEPARATE from these entitlement flags: the keys
+> gate the console acts, the flags gate the family surfaces, both floors stand together
+> (the SoD split: `ifrs.combinations.approve` rides the owner only). NO public IFRS surface
+> (the D-15 law — all the family's surfaces ride the authenticated tenant console). Tier
+> placement is mechanism; per-plan prices remain PLACEHOLDER ⚠
 > ([OQ-002](../ASSUMPTIONS_AND_OPEN_QUESTIONS.md)).
 
 ### 3.1 Financial Depth Pack (Blueprint v2.0 — PLACEHOLDER pricing ⚠)

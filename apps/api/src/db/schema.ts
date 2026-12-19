@@ -6654,6 +6654,18 @@ export const groupEntities = pgTable(
     groupId: uuid("group_id").notNull(),
     memberTenantId: uuid("member_tenant_id").notNull(),
     ownershipPercent: numeric("ownership_percent", { precision: 7, scale: 4 }).notNull().default("100"),
+    // PHASE-067 (0264 §3; D-10 — the NCI presentation register over the
+    // 034 machinery, the 0250 assets-additive precedent: ADDITIVE columns
+    // on the EXISTING register, all three landing NULL — zero data change
+    // to existing rows; the W-310 register act records them, never a
+    // default; ownership_percent stays the single ownership source per
+    // DR-006):
+    nciPercentage: numeric("nci_percentage", { precision: 7, scale: 4 }),
+    ownershipEvidence: text("ownership_evidence"),
+    ownershipFormalizedAt: timestamp("ownership_formalized_at", {
+      withTimezone: true,
+      mode: "string",
+    }),
     includeFrom: date("include_from"),
     status: text("status").notNull().default("ACTIVE"),
     note: text("note"),
@@ -6664,6 +6676,12 @@ export const groupEntities = pgTable(
     uniqueIndex("uq_group_entities_group_member").on(table.groupId, table.memberTenantId),
     index("ix_group_entities_tenant_group").on(table.tenantId, table.groupId, table.status),
     index("ix_group_entities_member").on(table.memberTenantId, table.status),
+    // PHASE-067 (0264 §3): the NCI presentation probe (the formalized
+    // ownership register walk — the consolidated-statement split's own
+    // anchor; the partial WHERE lives in the migration).
+    index("ix_group_entities_tenant_nci")
+      .on(table.tenantId, table.nciPercentage)
+      .where(sql`${table.nciPercentage} IS NOT NULL`),
   ],
 );
 
@@ -17539,5 +17557,443 @@ export const eclRuns = pgTable(
     uniqueIndex("uq_ecl_runs_id_tenant").on(table.id, table.tenantId),
     uniqueIndex("uq_ecl_runs_tenant_code").on(table.tenantId, table.code),
     index("ix_ecl_runs_tenant_asof_status").on(table.tenantId, table.asOf, table.status),
+  ],
+);
+
+// ---------------------------------------------------------------------------
+// PHASE-067 · IFRS Advanced Compliance II — Business, Ownership &
+// Disclosure (migrations 0260_ifrs_combinations.sql + 0261_ifrs_sbp.sql
+// + 0262_ifrs_db_plans.sql + 0263_ifrs_hyperinflation.sql +
+// 0264_ifrs_xbrl.sql + the 0265 data-only grants block; the master
+// plan's §0b honest inventory — CR-43: the transaction/ownership family;
+// the D-02 tenant-plane law — ALL ELEVEN registers are the tenant's own
+// compliance data, NO platform-plane register this phase): the IFRS 3
+// combination pair, the IFRS 2 SBP pair, the IAS 19 family three, the
+// IAS 29 pair, the L2-18 XBRL pair (the group_entities ownership
+// additive columns ride the 034 register above — the 0264 §3 extension
+// precedent). FOUR ledgers are APPEND-ONLY at the grants floor
+// (ppa_allocations + actuarial_runs + hyperinflation_runs +
+// xbrl_tagged_facts — INSERT + SELECT only, the D-03 fact-ledger law;
+// corrections are reversing movements/new rows, never edits); every
+// tenant-entered fair value / rate / designation carries its source
+// evidence (D-05 — the REQUIRES_VERIFICATION worksheet law, at the
+// schema floor on the ppa/actuarial/index registers); every posting
+// rides the EXISTING posting engine (D-04 — the goldens G-85…G-88
+// landing at the W-314 writer).
+// ---------------------------------------------------------------------------
+
+/** PHASE-067 (0260 §1; D-02/D-05/D-07): the IFRS 3 business-combination
+ * register — the acquirer/acquiree group entities, the acquisition
+ * date, the consideration breakdown with the contingent-consideration
+ * fields (the IFRS 3.32 liability/equity class — the equity class never
+ * remeasured after acquisition), the NCI percentage at acquisition with
+ * the PARTIAL/FULL goodwill-method election, the NOT-NULL source
+ * citation, the SoD approval pair, and the engine-journal +
+ * goodwill-record posting links (the 066 register populated, never
+ * re-shaped). */
+export const businessCombinations = pgTable(
+  "business_combinations",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    code: varchar("code", { length: 40 }).notNull(),
+    acquirerEntityId: uuid("acquirer_entity_id").notNull(),
+    acquireeEntityId: uuid("acquiree_entity_id").notNull(),
+    acquisitionDate: date("acquisition_date").notNull(),
+    description: text("description").notNull(),
+    cashConsideration: numeric("cash_consideration", { precision: 19, scale: 4 })
+      .notNull()
+      .default("0"),
+    equityConsideration: numeric("equity_consideration", { precision: 19, scale: 4 })
+      .notNull()
+      .default("0"),
+    otherConsideration: numeric("other_consideration", { precision: 19, scale: 4 })
+      .notNull()
+      .default("0"),
+    contingentConsiderationFv: numeric("contingent_consideration_fv", {
+      precision: 19,
+      scale: 4,
+    }).notNull().default("0"),
+    contingentClass: varchar("contingent_class", { length: 20 }),
+    contingentEvidence: text("contingent_evidence"),
+    currencyCode: varchar("currency_code", { length: 3 }).notNull(),
+    nciPercentageAtAcquisition: numeric("nci_percentage_at_acquisition", {
+      precision: 5,
+      scale: 2,
+    }),
+    goodwillMethod: varchar("goodwill_method", { length: 20 }),
+    sourceEvidence: text("source_evidence").notNull(),
+    approvedBy: uuid("approved_by"),
+    approvedAt: timestamp("approved_at", { withTimezone: true, mode: "string" }),
+    journalId: uuid("journal_id"),
+    goodwillRecordId: uuid("goodwill_record_id"),
+    status: varchar("status", { length: 20 }).notNull().default("DRAFT"),
+  },
+  (table) => [
+    uniqueIndex("uq_business_combinations_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_business_combinations_tenant_code").on(table.tenantId, table.code),
+    index("ix_business_combinations_tenant_status").on(table.tenantId, table.status),
+    index("ix_business_combinations_tenant_parties").on(
+      table.tenantId,
+      table.acquirerEntityId,
+      table.acquireeEntityId,
+    ),
+  ],
+);
+
+/** PHASE-067 (0260 §2; D-03 — the append-only fact ledger): the PPA
+ * worksheet lines — the identifiable asset/liability at fair value with
+ * its NOT-NULL source evidence (the D-05 worksheet law at the schema
+ * floor, the ecl_rates class); corrections are REVERSAL rows
+ * referencing the negated line + the corrected ORIGINAL — the net
+ * identifiable assets are a SUM over the ledger, never a mutated
+ * column. */
+export const ppaAllocations = pgTable(
+  "ppa_allocations",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    combinationId: uuid("combination_id").notNull(),
+    lineKind: varchar("line_kind", { length: 20 }).notNull().default("ORIGINAL"),
+    reversesLineId: uuid("reverses_line_id"),
+    assetLiabilityType: varchar("asset_liability_type", { length: 20 }).notNull(),
+    description: text("description").notNull(),
+    carryingAmount: numeric("carrying_amount", { precision: 19, scale: 4 })
+      .notNull()
+      .default("0"),
+    fairValue: numeric("fair_value", { precision: 19, scale: 4 }).notNull(),
+    sourceEvidence: text("source_evidence").notNull(),
+  },
+  (table) => [
+    uniqueIndex("uq_ppa_allocations_id_tenant").on(table.id, table.tenantId),
+    index("ix_ppa_allocations_tenant_combination_time").on(
+      table.tenantId,
+      table.combinationId,
+      table.createdAt,
+    ),
+    index("ix_ppa_allocations_tenant_combination_type")
+      .on(table.tenantId, table.combinationId, table.assetLiabilityType)
+      .where(sql`${table.lineKind} = 'ORIGINAL'`),
+  ],
+);
+
+/** PHASE-067 (0261 §1; D-02/D-06): the IFRS 2 plan register — the
+ * settlement class (equity-settled freezes the grant-date fair value;
+ * cash-settled remeasures through the engine), the vesting terms with
+ * the conditions ladder, and the 068-interface note (the recognition
+ * schedule prefers the engine; the manual fallback ships with the same
+ * journals — never a blocker). */
+export const sbpPlans = pgTable(
+  "sbp_plans",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    code: varchar("code", { length: 40 }).notNull(),
+    name: varchar("name", { length: 160 }).notNull(),
+    nameAr: varchar("name_ar", { length: 160 }),
+    description: text("description").notNull(),
+    settlementType: varchar("settlement_type", { length: 30 }).notNull(),
+    vestingMonths: integer("vesting_months").notNull(),
+    vestingConditions: jsonb("vesting_conditions").notNull().default(sql`'[]'::jsonb`),
+    status: varchar("status", { length: 20 }).notNull().default("DRAFT"),
+  },
+  (table) => [
+    uniqueIndex("uq_sbp_plans_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_sbp_plans_tenant_code").on(table.tenantId, table.code),
+    index("ix_sbp_plans_tenant_type_status").on(
+      table.tenantId,
+      table.settlementType,
+      table.status,
+    ),
+  ],
+);
+
+/** PHASE-067 (0261 §2; D-05): the IFRS 2 grant register — the employee
+ * link, the grant date, the units, the grant-date fair value per unit
+ * with its sourced model inputs (no fabricated prices — the worksheet
+ * refuses to post without the citations), the vesting-condition
+ * tracking, and the forfeiture terminal that reverses the remaining
+ * schedule. */
+export const sbpGrants = pgTable(
+  "sbp_grants",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    code: varchar("code", { length: 40 }).notNull(),
+    planId: uuid("plan_id").notNull(),
+    employeeId: uuid("employee_id").notNull(),
+    grantDate: date("grant_date").notNull(),
+    units: numeric("units", { precision: 19, scale: 4 }).notNull(),
+    fairValuePerUnit: numeric("fair_value_per_unit", { precision: 19, scale: 6 }).notNull(),
+    modelInputs: jsonb("model_inputs").notNull().default(sql`'{}'::jsonb`),
+    sourceEvidence: text("source_evidence").notNull(),
+    vestingStartDate: date("vesting_start_date"),
+    vestingEndDate: date("vesting_end_date"),
+    conditionsMet: jsonb("conditions_met").notNull().default(sql`'[]'::jsonb`),
+    status: varchar("status", { length: 20 }).notNull().default("DRAFT"),
+  },
+  (table) => [
+    uniqueIndex("uq_sbp_grants_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_sbp_grants_tenant_code").on(table.tenantId, table.code),
+    index("ix_sbp_grants_tenant_status").on(table.tenantId, table.status),
+    index("ix_sbp_grants_tenant_employee").on(
+      table.tenantId,
+      table.employeeId,
+      table.grantDate,
+    ),
+  ],
+);
+
+/** PHASE-067 (0262 §1; D-02/D-16): the IAS 19 defined-benefit plan
+ * register — the benefit formula per plan (the register computes, it
+ * never advises), the payroll EOS reconciliation consumed READ-ONLY
+ * (the feed, never a duplication). */
+export const dbPlans = pgTable(
+  "db_plans",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    code: varchar("code", { length: 40 }).notNull(),
+    name: varchar("name", { length: 160 }).notNull(),
+    nameAr: varchar("name_ar", { length: 160 }),
+    description: text("description").notNull(),
+    benefitFormula: text("benefit_formula").notNull(),
+    currencyCode: varchar("currency_code", { length: 3 }).notNull(),
+    status: varchar("status", { length: 20 }).notNull().default("DRAFT"),
+  },
+  (table) => [
+    uniqueIndex("uq_db_plans_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_db_plans_tenant_code").on(table.tenantId, table.code),
+    index("ix_db_plans_tenant_status").on(table.tenantId, table.status),
+  ],
+);
+
+/** PHASE-067 (0262 §2; D-05): the versioned actuarial assumption
+ * register — the discount rate, the salary growth, the mortality table
+ * citation, and the turnover rate, EVERY rate with its NOT-NULL source
+ * evidence; ONE active version per plan, superseding versions are new
+ * rows. */
+export const actuarialAssumptions = pgTable(
+  "actuarial_assumptions",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    code: varchar("code", { length: 40 }).notNull(),
+    planId: uuid("plan_id").notNull(),
+    effectiveFrom: date("effective_from").notNull(),
+    discountRate: numeric("discount_rate", { precision: 9, scale: 6 }).notNull(),
+    salaryGrowthRate: numeric("salary_growth_rate", { precision: 9, scale: 6 }).notNull(),
+    mortalityTable: varchar("mortality_table", { length: 160 }).notNull(),
+    turnoverRate: numeric("turnover_rate", { precision: 9, scale: 6 }).notNull(),
+    sourceEvidence: text("source_evidence").notNull(),
+    status: varchar("status", { length: 20 }).notNull().default("ACTIVE"),
+  },
+  (table) => [
+    uniqueIndex("uq_actuarial_assumptions_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_actuarial_assumptions_tenant_code").on(table.tenantId, table.code),
+    uniqueIndex("uq_actuarial_assumptions_plan_active")
+      .on(table.tenantId, table.planId)
+      .where(sql`${table.status} = 'ACTIVE'`),
+    index("ix_actuarial_assumptions_tenant_plan_from").on(
+      table.tenantId,
+      table.planId,
+      table.effectiveFrom,
+    ),
+  ],
+);
+
+/** PHASE-067 (0262 §3; D-03 — the append-only run-history ledger): one
+ * row per bounded valuation run — the consumed assumption version with
+ * its snapshot, the service cost / net interest / remeasurement set,
+ * the ±reasonable-shift sensitivity results, and the COMPLETED ⇔
+ * journal shape (the engine posting link); re-runs are new rows. */
+export const actuarialRuns = pgTable(
+  "actuarial_runs",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    code: varchar("code", { length: 40 }).notNull(),
+    planId: uuid("plan_id").notNull(),
+    assumptionsId: uuid("assumptions_id").notNull(),
+    asOf: date("as_of").notNull(),
+    status: varchar("status", { length: 20 }).notNull().default("DRAFT"),
+    serviceCost: numeric("service_cost", { precision: 19, scale: 4 })
+      .notNull()
+      .default("0"),
+    netInterest: numeric("net_interest", { precision: 19, scale: 4 })
+      .notNull()
+      .default("0"),
+    remeasurement: numeric("remeasurement", { precision: 19, scale: 4 })
+      .notNull()
+      .default("0"),
+    journalId: uuid("journal_id"),
+    assumptionsSnapshot: jsonb("assumptions_snapshot")
+      .notNull()
+      .default(sql`'{}'::jsonb`),
+    sensitivityResults: jsonb("sensitivity_results")
+      .notNull()
+      .default(sql`'[]'::jsonb`),
+  },
+  (table) => [
+    uniqueIndex("uq_actuarial_runs_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_actuarial_runs_tenant_code").on(table.tenantId, table.code),
+    index("ix_actuarial_runs_tenant_plan_asof").on(
+      table.tenantId,
+      table.planId,
+      table.asOf,
+    ),
+  ],
+);
+
+/** PHASE-067 (0263 §1; D-05/D-08): the IAS 29 inflation-index series
+ * register — the per-economy price-index series with the official
+ * designation evidence as a NOT-NULL citation (no series without its
+ * cited designation — no tenant flagged by guesswork) and the
+ * official-statistics source for every observation. */
+export const inflationIndices = pgTable(
+  "inflation_indices",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    code: varchar("code", { length: 40 }).notNull(),
+    name: varchar("name", { length: 160 }).notNull(),
+    nameAr: varchar("name_ar", { length: 160 }),
+    currencyCode: varchar("currency_code", { length: 3 }).notNull(),
+    basis: varchar("basis", { length: 160 }).notNull(),
+    observations: jsonb("observations").notNull().default(sql`'{}'::jsonb`),
+    designationEvidence: text("designation_evidence").notNull(),
+    sourceEvidence: text("source_evidence").notNull(),
+    status: varchar("status", { length: 20 }).notNull().default("DRAFT"),
+  },
+  (table) => [
+    uniqueIndex("uq_inflation_indices_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_inflation_indices_tenant_code").on(table.tenantId, table.code),
+    index("ix_inflation_indices_tenant_currency_status").on(
+      table.tenantId,
+      table.currencyCode,
+      table.status,
+    ),
+  ],
+);
+
+/** PHASE-067 (0263 §2; D-03/D-08 — the append-only restatement run
+ * register): one row per bounded run for a designated group entity —
+ * the index version consumed with its snapshot, the net-monetary-
+ * position exposure + gain/loss (the G-88 posting rides the engine),
+ * the COMPLETED ⇔ journal shape, and the REFUSED row for the D-08
+ * typed refusal (no verified designation — the BR-115 anchor). */
+export const hyperinflationRuns = pgTable(
+  "hyperinflation_runs",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    code: varchar("code", { length: 40 }).notNull(),
+    entityId: uuid("entity_id").notNull(),
+    indexId: uuid("index_id").notNull(),
+    asOf: date("as_of").notNull(),
+    currencyCode: varchar("currency_code", { length: 3 }).notNull(),
+    status: varchar("status", { length: 20 }).notNull().default("DRAFT"),
+    netMonetaryExposure: numeric("net_monetary_exposure", { precision: 19, scale: 4 })
+      .notNull()
+      .default("0"),
+    netMonetaryGainLoss: numeric("net_monetary_gain_loss", { precision: 19, scale: 4 })
+      .notNull()
+      .default("0"),
+    journalId: uuid("journal_id"),
+    restatementSnapshot: jsonb("restatement_snapshot")
+      .notNull()
+      .default(sql`'{}'::jsonb`),
+    results: jsonb("results").notNull().default(sql`'{}'::jsonb`),
+  },
+  (table) => [
+    uniqueIndex("uq_hyperinflation_runs_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_hyperinflation_runs_tenant_code").on(table.tenantId, table.code),
+    index("ix_hyperinflation_runs_tenant_asof").on(
+      table.tenantId,
+      table.asOf,
+      table.status,
+    ),
+    index("ix_hyperinflation_runs_tenant_entity").on(
+      table.tenantId,
+      table.entityId,
+      table.asOf,
+    ),
+  ],
+);
+
+/** PHASE-067 (0264 §1; D-02/D-09): the XBRL taxonomy mapping layer —
+ * the statement line → taxonomy concept register over the shipped
+ * statement engine, ONE mapping per (tenant, statement, line); the
+ * unmapped line is the export's own typed failure. */
+export const xbrlMappings = pgTable(
+  "xbrl_mappings",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    code: varchar("code", { length: 40 }).notNull(),
+    statementKey: varchar("statement_key", { length: 60 }).notNull(),
+    lineKey: varchar("line_key", { length: 120 }).notNull(),
+    taxonomy: varchar("taxonomy", { length: 120 }).notNull(),
+    concept: varchar("concept", { length: 200 }).notNull(),
+    label: varchar("label", { length: 300 }),
+    labelAr: varchar("label_ar", { length: 300 }),
+    status: varchar("status", { length: 20 }).notNull().default("DRAFT"),
+  },
+  (table) => [
+    uniqueIndex("uq_xbrl_mappings_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_xbrl_mappings_tenant_code").on(table.tenantId, table.code),
+    uniqueIndex("uq_xbrl_mappings_tenant_statement_line").on(
+      table.tenantId,
+      table.statementKey,
+      table.lineKey,
+    ),
+    index("ix_xbrl_mappings_tenant_statement_status").on(
+      table.tenantId,
+      table.statementKey,
+      table.status,
+    ),
+  ],
+);
+
+/** PHASE-067 (0264 §2; D-03/D-09 — the append-only tagged-fact run
+ * artifact): one row per generation run — the period + taxonomy, the
+ * generated tagged-fact set, and the validation report listing every
+ * failure; the export gate's own shape: COMPLETED ⇔ zero unmapped +
+ * zero failing (the export blocks on validation failure — the BR-116
+ * anchor, never a silent partial export). */
+export const xbrlTaggedFacts = pgTable(
+  "xbrl_tagged_facts",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    code: varchar("code", { length: 40 }).notNull(),
+    periodId: uuid("period_id").notNull(),
+    statementKey: varchar("statement_key", { length: 60 }).notNull(),
+    taxonomy: varchar("taxonomy", { length: 120 }).notNull(),
+    status: varchar("status", { length: 20 }).notNull().default("DRAFT"),
+    unmappedCount: integer("unmapped_count").notNull().default(0),
+    failedCount: integer("failed_count").notNull().default(0),
+    facts: jsonb("facts").notNull().default(sql`'[]'::jsonb`),
+    validationReport: jsonb("validation_report").notNull().default(sql`'{}'::jsonb`),
+  },
+  (table) => [
+    uniqueIndex("uq_xbrl_tagged_facts_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_xbrl_tagged_facts_tenant_code").on(table.tenantId, table.code),
+    index("ix_xbrl_tagged_facts_tenant_period").on(
+      table.tenantId,
+      table.periodId,
+      table.status,
+    ),
   ],
 );

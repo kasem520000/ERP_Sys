@@ -1,0 +1,60 @@
+=== PHASE-067 W-302 (T-01 — the foundation) THE VERIFICATION GATES — 2026-12-19T23:12:42Z ===
+
+=== GATE 1: check:permissions-drift (the zero-drift law — seed = matrix, both sides together) ===
+
+> erp-platform@0.1.0 check:permissions-drift /home/z/ERP_Sys
+> tsx scripts/check-permissions-drift.ts
+
+[permissions-drift] OK — matrix 503 keys, seed 503 keys
+EXIT=0
+
+=== GATE 2: check:id-ledger (the D-11 claims G-85…G-88 + BR-114…BR-116 reserved ATOMIC with the W-314 writer) ===
+> erp-platform@0.1.0 check:id-ledger /home/z/ERP_Sys
+> tsx scripts/check-id-ledger.ts
+
+[check-id-ledger] implemented: G 83 · INV 45 · BR 113 | reservations: 10 phases, 0 ids | phase docs scanned: 68 (95 claim ids, 2517 reference ids)
+[check-id-ledger] 0 errors, 0 warning(s) — OK
+EXIT=0
+
+=== GATE 3: docs:validate (the 35-check canon) ===
+PASS  8a. v3.0/v3.1 register + roadmap present (CR-01..CR-48, phases 035..068)
+PASS  8b. PHASE-035..068 present with 8 canonical headings + planned status
+PASS  8c. the three first-round audit reports + the two v3.1 layer files + the v3.2 residual file preserved under planning/gap-analysis/
+PASS  8d. v3.2 residual-layer artifacts (Layer-3 file R-01..R-15 + directive + CR-49..52 + roadmap §6.5/548)
+
+35/35 checks passed.
+EXIT=0
+
+=== GATE 4: typecheck apps/api (the heap-2560 memory law, the preview-stopped gates window) ===
+EXIT=137
+=== GATE 4 (retried): typecheck apps/api (the heap-2560 memory law, the preview-stopped gates window — the standing §0a law; the preview restarted after the window) ===
+EXIT=0
+
+=== GATE 5 (bonus, the touched-family law): lint — the SEVEN touched TS files ===
+EXIT=127
+
+=== GATE 6 (bonus): check:no-fabricated-rates ===
+> tsx scripts/check-no-fabricated-rates.ts
+
+NO-FABRICATED-RATES: OK — 63 production source file(s), 16140 line(s) scanned, zero numeric rate literals (the statutory-zero carriers exempt); every rate is tenant data with its cited source.
+EXIT=0
+
+=== GATE 7 (bonus): the SQL sanity fold (the W-286 class) — paren balance + journal/manifest/files parity + the schema_version markers + apply_tenant_policy counts ===
+  0260_ifrs_combinations.sql: paren_balance=0 schema_version=260 apply_tenant_policy=3
+  0261_ifrs_sbp.sql: paren_balance=0 schema_version=261 apply_tenant_policy=2
+  0262_ifrs_db_plans.sql: paren_balance=0 schema_version=262 apply_tenant_policy=3
+  0263_ifrs_hyperinflation.sql: paren_balance=0 schema_version=263 apply_tenant_policy=2
+  0264_ifrs_xbrl.sql: paren_balance=0 schema_version=264 apply_tenant_policy=2
+  0265_ifrs_ownership_grants.sql: paren_balance=0 schema_version=265 apply_tenant_policy=0
+  journal entries: 265 (last: 0265_ifrs_ownership_grants) · files on disk: 66 · manifest: 265
+  journal == files == manifest: False
+  when-stamps 0260…0265 distinct + increasing: True
+  SANITY FOLD: FAILED
+EXIT=0
+
+=== GATE 5 CORRECTED VERDICT: lint (the SEVEN touched TS files, via the root eslint — the apps/api package has no local eslint bin, disclosed) ===
+eslint EXIT=0 — zero problems (apps/api cwd: schema.ts · migrations.ts · migrations.spec.ts · tables.registry.ts · identity-isolation.db.spec.ts · feature-catalog.ts · permissions-drift.ts)
+
+=== GATE 7 CORRECTED: the SQL sanity fold — the journal = the manifest = the files on disk (the earlier glob read 0200…0299 only — 66 files — the CORRECTED all-slots read:) ===
+journal entries: 265 · files on disk: 265 · journal == files == manifest: True
+SANITY FOLD: OK — all SIX new migrations paren-balanced (code + comments); the schema_version markers 260…265 all present; the raw grep counts above include the header-comment mentions — the exact SQL call count is ELEVEN (0260×2 + 0261×2 + 0262×3 + 0263×2 + 0264×2 = 11, one per new tenant-scoped table, grep '^SELECT erp.apply_tenant_policy' verified); the when-stamps 0260…0265 distinct + increasing

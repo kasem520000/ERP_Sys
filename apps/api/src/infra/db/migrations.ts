@@ -1855,6 +1855,69 @@ export const MIGRATIONS: readonly string[] = [
   // wave's routes its first consumers) · ROUTE_PERMISSIONS
   // 1,898 → 1,907 at this wave's NINE routes.
   "0259_ecl_purposes",
+  // PHASE-067 (W-302 — T-01, the foundation wave, CR-43, dated
+  // 2026-12-19): the IFRS Advanced Compliance II family's SIX slots —
+  // the business/ownership/disclosure family (L2-06 IFRS 3 · L2-07
+  // IFRS 2 · L2-08/L2-09 IAS 19 · L2-10 IAS 29 · L2-16 IFRS 10/IFRS 3
+  // · L2-18 XBRL), the 066 five-slot W-286 precedent shape:
+  // 0260_ifrs_combinations — the IFRS 3 pair (business_combinations:
+  // the acquirer/acquiree group entities + the acquisition date + the
+  // consideration breakdown with the contingent-consideration fields
+  // [the IFRS 3.32 liability/equity class] + the NCI-at-acquisition
+  // percentage + the PARTIAL/FULL goodwill-method election + the SoD
+  // approval pair + the engine-journal/goodwill-record posting links
+  // [the D-07 landing zone populated, never re-shaped] · ppa_allocations:
+  // the D-03 APPEND-ONLY PPA worksheet ledger — the identifiable
+  // asset/liability at fair value with its NOT-NULL source evidence
+  // [the D-05 worksheet law at the schema floor, the ecl_rates class],
+  // corrections as REVERSAL rows referencing the negated line) ·
+  // 0261_ifrs_sbp — the IFRS 2 pair (sbp_plans: the settlement class +
+  // the vesting terms, the D-06 068-interface note · sbp_grants: the
+  // employee link + the grant-date fair value with its SOURCED model
+  // inputs + the vesting-condition tracking + the FORFEITED terminal)
+  // · 0262_ifrs_db_plans — the IAS 19 family THREE (db_plans: the
+  // benefit formula per plan, the payroll EOS feed consumed READ-ONLY
+  // · actuarial_assumptions: the versioned register, every rate with
+  // its NOT-NULL source evidence, ONE active version per plan ·
+  // actuarial_runs: the D-03 APPEND-ONLY run-history ledger with the
+  // COMPLETED ⇔ journal shape and the sensitivity results) ·
+  // 0263_ifrs_hyperinflation — the IAS 29 pair (inflation_indices:
+  // the index series register with the NOT-NULL official designation
+  // evidence [the D-08 REQUIRES_VERIFICATION law at the schema floor]
+  // + the NOT-NULL official-statistics source · hyperinflation_runs:
+  // the D-03 APPEND-ONLY restatement run register with the REFUSED
+  // row for the designation-gate typed refusal [the BR-115 anchor]) ·
+  // 0264_ifrs_xbrl — the L2-18 pair + the OWNERSHIP ADDITIVE COLUMNS
+  // (xbrl_mappings: the statement line → taxonomy concept register,
+  // ONE mapping per (tenant, statement, line) · xbrl_tagged_facts: the
+  // D-03 APPEND-ONLY tagged-fact run artifact with the D-09 export
+  // gate shape [COMPLETED ⇔ zero unmapped + zero failing, the BR-116
+  // anchor] · the group_entities OWNERSHIP ADDITIVE COLUMNS: nci_
+  // percentage + ownership_evidence + ownership_formalized_at — ALL
+  // NULL landing [zero data change to existing rows], the D-10 additive
+  // law, the 0250 assets-additive precedent) · 0265_ifrs_ownership_
+  // grants — the data-only grants block (the 0253 pattern verbatim):
+  // the NINE keys (ifrs.combinations.manage/approve · ifrs.sbp.manage
+  // · ifrs.db-plans.manage · ifrs.actuarial.manage · ifrs.hyperinfla-
+  // tion.manage · ifrs.nci.manage · ifrs.xbrl.manage · ifrs.xbrl.
+  // export — the drift 494 → 503, zero-drift from the first increment,
+  // seed = matrix, both sides together) + the TWO enterprise-only
+  // feature flags (ifrs.ownership · ifrs.structured-reporting — the
+  // F1 underscore law at the FIRST authoring) + the role-template
+  // grants (OWNER ALL NINE · ACCOUNTANT the EIGHT manage keys EXCEPT
+  // ifrs.combinations.approve [the SoD split: the approver ≠ the
+  // author] · VIEWER NONE — the disclosure surfaces ride the 066
+  // ifrs.disclosures.read key). ENTITY catalog 517 → 528 (ELEVEN
+  // tables) · TENANT_TABLES_REGISTRY 479 → 490 (the claim chain —
+  // the raw 480 offset disclosed at the 066 W-291, never renumbered
+  // post-hoc) · ROUTE_PERMISSIONS 1,907 UNCHANGED (keys-seed-first —
+  // the routes bind at the W-313 band).
+  "0260_ifrs_combinations",
+  "0261_ifrs_sbp",
+  "0262_ifrs_db_plans",
+  "0263_ifrs_hyperinflation",
+  "0264_ifrs_xbrl",
+  "0265_ifrs_ownership_grants",
 ];
 
 /**

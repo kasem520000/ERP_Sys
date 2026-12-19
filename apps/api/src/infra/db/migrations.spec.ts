@@ -979,7 +979,29 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // §2 direction law). The registers themselves (ecl_rates +
     // ecl_runs) landed at the W-286 foundation's 0252. The pin-site
     // law honored in THIS increment.
-    expect(files.at(-1)?.tag).toBe("0259_ecl_purposes");
+    // PHASE-067 (W-302 — T-01, dated 2026-12-19): re-anchored to THIS
+    // wave's own slot (the chain 259 → 265, the SIX-slot foundation —
+    // and, unlike the 066 W-286 foundation, re-anchored IN the same
+    // increment: this wave's own battery run would have caught the
+    // lag the W-288 first-battery-past-the-foundation catch had to
+    // repair; the latent pin-site-lag class never re-hits): 0260 the
+    // IFRS 3 combination pair (business_combinations + the
+    // append-only ppa_allocations) · 0261 the IFRS 2 SBP pair ·
+    // 0262 the IAS 19 family three (db_plans + actuarial_assumptions
+    // + the append-only actuarial_runs run-history ledger) · 0263
+    // the IAS 29 pair (inflation_indices + the append-only
+    // hyperinflation_runs restatement register) · 0264 the L2-18 XBRL
+    // pair + the group_entities OWNERSHIP ADDITIVE COLUMNS (nci_
+    // percentage + ownership_evidence + ownership_formalized_at —
+    // ALL NULL landing, zero data change to existing rows) · 0265
+    // the data-only grants block (the NINE ifrs keys — the drift
+    // 494 → 503, zero-drift from the first increment — + the TWO
+    // enterprise-only feature flags ifrs.ownership + ifrs.
+    // structured-reporting + the role-template grants: OWNER ALL
+    // NINE · ACCOUNTANT the EIGHT manage keys EXCEPT ifrs.
+    // combinations.approve [the SoD split] · VIEWER NONE). The
+    // pin-site law honored in THIS increment.
+    expect(files.at(-1)?.tag).toBe("0265_ifrs_ownership_grants");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {
