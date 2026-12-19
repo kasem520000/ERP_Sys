@@ -1138,3 +1138,344 @@ export class GoodwillAnnualTestStateError extends DomainError {
     );
   }
 }
+
+// ---------------------------------------------------------------------------
+// PHASE-066 (W-292 — T-07, CR-42, L2-11/IAS 37): the provisions +
+// contingencies family's typed refusals (the register + the BR-110
+// recognition gate + the append-only movements + the disclosure-only
+// contingency register + the D-14 warranty derivation; every failure a
+// typed DomainError, never a string).
+// ---------------------------------------------------------------------------
+
+/**
+ * The provisions register's code-shape floor (0249 §3's varchar(40) + the
+ * uq pair's own tenant-unique reading — the related-party/grants/CGU code
+ * class; 422).
+ */
+export class ProvisionCodeInvalidError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "PROVISION_CODE_INVALID",
+      `The provisions register code is invalid: ${detail} (the shape is ^[A-Z0-9._-]{2,40}$, unique per tenant) / رمز سجل المخصصات غير صالح`,
+      { detail },
+    );
+  }
+}
+
+/** The register's own tenant-unique conflict (the honest conflict typed
+ * at the service, never the 23505 surfaced raw; 409). */
+export class ProvisionCodeConflictError extends DomainError {
+  constructor(code: string) {
+    super(
+      "PROVISION_CODE_CONFLICT",
+      `A provision already carries the code '${code}' in this tenant / يوجد مخصص بهذا الرمز بالفعل`,
+      { code },
+    );
+  }
+}
+
+/**
+ * **THE CLOSED IAS 37 TAXONOMY** guard (0249 §3's CHECK mirrored at the
+ * service BEFORE the insert: warranty/litigation/onerous-contract/
+ * restructuring/other — the standard's own five families; the typed
+ * refusal at the seam, the constraint as the final belt; 422).
+ */
+export class ProvisionTypeInvalidError extends DomainError {
+  constructor(type: string) {
+    super(
+      "PROVISION_TYPE_INVALID",
+      `The provision type '${type}' is not a member of the closed IAS 37 vocabulary (WARRANTY · LITIGATION · ONEROUS_CONTRACT · RESTRUCTURING · OTHER) / نوع المخصص خارج التصنيف المعتمد`,
+      { type },
+    );
+  }
+}
+
+/** The measured-amount floor (a real provision carries a real measured
+ * amount: money at most 4dp, strictly POSITIVE — a zero provision has
+ * no posting leg to stand on; 422). */
+export class ProvisionAmountInvalidError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "PROVISION_AMOUNT_INVALID",
+      `The provision amount is invalid: ${detail} (a positive decimal with at most four decimals — the measured obligation, never a fabricated figure) / مبلغ المخصص غير صالح`,
+      { detail },
+    );
+  }
+}
+
+/** The measurement-basis law (IAS 37's own letter: the amount is a
+ * MEASUREMENT — the basis documents how the entity arrived at it; a
+ * blank basis is the typed refusal, zero writes; 422). */
+export class ProvisionMeasurementBasisRequiredError extends DomainError {
+  constructor(code: string) {
+    super(
+      "PROVISION_MEASUREMENT_BASIS_REQUIRED",
+      `Provision ${code} carries no measurement basis — the amount is a measurement, and the basis documents how it was arrived at (IAS 37's own letter; the typed refusal, zero writes) / يجب توثيق أساس القياس للمخصص`,
+      { code },
+    );
+  }
+}
+
+/** The recognition-checklist shape floor (the trio is a boolean object
+ * — a malformed shape refuses typed, never a silent best-effort parse;
+ * 422). */
+export class ProvisionChecklistInvalidError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "PROVISION_CHECKLIST_INVALID",
+      `The recognition checklist is invalid: ${detail} (the shape is {presentObligation, probableOutflow, reliableEstimate} — each a recorded boolean) / قائمة شروط الاعتراف غير صالحة`,
+      { detail },
+    );
+  }
+}
+
+/**
+ * **THE BR-110 PRESENT-OBLIGATION CHECKLIST GATE** — the recognition
+ * act's own law (IAS 37.14's own trio): the act REFUSES typed unless the
+ * checklist [present obligation / probable outflow / reliable estimate]
+ * is COMPLETE — zero journals, zero writes, the row stays DRAFT (the
+ * provision never lands on the GL unaudited; the phase doc §6.6's own
+ * criterion, the master plan D-09's BR-110 claim; 409).
+ */
+export class ProvisionChecklistIncompleteError extends DomainError {
+  constructor(details: { code: string; missing: string[] }) {
+    super(
+      "PROVISION_CHECKLIST_INCOMPLETE",
+      `The recognition act refuses for ${details.code}: the IAS 37 recognition trio is incomplete (missing: ${details.missing.join(", ")}) — a provision is recognized only when the present obligation, the probable outflow, and the reliable estimate are ALL recorded / قائمة شروط الاعتراف ناقصة — الاعتراف مرفوض`,
+      details,
+    );
+  }
+}
+
+/**
+ * **THE D-05 REQUIRES_VERIFICATION LAW** at the IAS 37 plane: no
+ * provision without its cited source evidence (the legal counsel's
+ * letter, the restructuring plan, the warranty register's own history —
+ * the documented citation of the measured obligation); absent/blank is
+ * the typed refusal, zero writes (422).
+ */
+export class ProvisionEvidenceRequiredError extends DomainError {
+  constructor(code: string) {
+    super(
+      "PROVISION_EVIDENCE_REQUIRED",
+      `Provision ${code} carries no cited source evidence — no fabricated provisions, every measured obligation carries its documented citation (the typed refusal, zero writes) / يجب توثيق الدليل المصدر للمخصص`,
+      { code },
+    );
+  }
+}
+
+/** The register's status ladder guard (DRAFT → ACTIVE → RELEASED |
+ * RETIRED; the terminals are UPDATEs, never deletes — a terminal never
+ * re-enters, the D-03 register law; 409). */
+export class ProvisionStatusInvalidError extends DomainError {
+  constructor(from: string, to: string) {
+    super(
+      "PROVISION_STATUS_INVALID",
+      `A ${from} provision cannot move to ${to} (the ladder: DRAFT → ACTIVE → RELEASED | RETIRED; the terminals never re-enter — the recognized provision's exit is its movements, never a silent status move) / لا يمكن للمخصص بهذه الحالة الانتقال لتلك الحالة`,
+      { from, to },
+    );
+  }
+}
+
+/** The movement plane's state floors (movements ride the RECOGNIZED
+ * register; the RELEASED/RETIRED terminals never re-enter the movement
+ * plane; the REVERSAL requires its reversed row; 409). */
+export class ProvisionMovementStateError extends DomainError {
+  constructor(detail: string, context?: Record<string, unknown>) {
+    super(
+      "PROVISION_MOVEMENT_STATE_INVALID",
+      `The provision movement refuses: ${detail} / رفض حركة المخصص: ${detail}`,
+      context,
+    );
+  }
+}
+
+/**
+ * **THE KIND↔SIGN LAW** (0249 §4's CHECK mirrored at the service BEFORE
+ * the insert): ADDITION carries a POSITIVE amount; USE + RELEASE carry
+ * NEGATIVE amounts (the liability falls); REVERSAL carries the negation
+ * of the reversed row (sign free) — the four row kinds are structurally
+ * disjoint (422).
+ */
+export class ProvisionMovementKindInvalidError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "PROVISION_MOVEMENT_KIND_INVALID",
+      `The provision movement is invalid: ${detail} (ADDITION > 0 · USE < 0 · RELEASE < 0 · REVERSAL the negation of its reversed row — the append-only ledger's own sign law) / حركة المخصص غير صالحة`,
+      { detail },
+    );
+  }
+}
+
+/**
+ * **THE BALANCE FLOOR** — a use/release (or a reversal that restores a
+ * debit) never drives the folded provision balance below zero: a
+ * negative provision is a contradiction (the liability is extinguished
+ * at zero, never over-drawn) — the typed refusal with ZERO writes,
+ * never a silent clamp (409).
+ */
+export class ProvisionBalanceInvalidError extends DomainError {
+  constructor(details: { code: string; balance: string; movement: string }) {
+    super(
+      "PROVISION_BALANCE_INVALID",
+      `The movement refuses for ${details.code}: the folded balance ${details.balance} cannot take the movement ${details.movement} (a provision never goes below zero — the liability is extinguished at zero; move the remainder first, never an over-draw) / لا يمكن لحركة المخصص أن تجعل رصيده سالبًا`,
+      details,
+    );
+  }
+}
+
+/** **THE HONEST COMPLETION LAW** at the RELEASED terminal: the terminal
+ * requires the folded balance EXACTLY zero — an outstanding balance
+ * refuses typed, never a silent truncation (409). */
+export class ProvisionReleaseIncompleteError extends DomainError {
+  constructor(details: { code: string; balance: string }) {
+    super(
+      "PROVISION_RELEASE_INCOMPLETE",
+      `The RELEASED terminal refuses for ${details.code}: the folded balance is ${details.balance}, not zero — post the outstanding movements first (the terminal is the honest completion, never a silent truncation) / لا يمكن إغلاق المخصص قبل تصفية رصيده بالكامل`,
+      details,
+    );
+  }
+}
+
+/** The D-06 schedule's own floors (the release span + the seq band; the
+ * same contract the grants wave's ladder carries; 422). */
+export class ProvisionScheduleInvalidError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "PROVISION_SCHEDULE_INVALID",
+      `The provision release schedule is invalid: ${detail} (the D-06 schedule contract — the same straight-line monthly shape the grants ladder carries) / جدول تحرير المخصص غير صالح`,
+      { detail },
+    );
+  }
+}
+
+/** The provisions id does not resolve on the tenant's own register (A7
+ * parity: unknown and foreign render identically under RLS — no
+ * existence oracle; 404). */
+export class ProvisionNotFoundError extends DomainError {
+  constructor(provisionId: string) {
+    super(
+      "PROVISION_NOT_FOUND",
+      `No provision resolves for '${provisionId}' / لا يوجد مخصص بهذا المعرف`,
+      { provisionId },
+    );
+  }
+}
+
+/** The movement row's honest not-found (the A7 parity class; 404). */
+export class ProvisionMovementNotFoundError extends DomainError {
+  constructor(movementId: string) {
+    super(
+      "PROVISION_MOVEMENT_NOT_FOUND",
+      `No provision movement resolves for '${movementId}' / لا توجد حركة مخصص بهذا المعرف`,
+      { movementId },
+    );
+  }
+}
+
+// -- the contingencies register (the disclosure-only family) ------------------
+
+/** The contingencies register's code-shape floor (0249 §5's own
+ * varchar(40) + the uq pair; 422). */
+export class ContingencyCodeInvalidError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "CONTINGENCY_CODE_INVALID",
+      `The contingencies register code is invalid: ${detail} (the shape is ^[A-Z0-9._-]{2,40}$, unique per tenant) / رمز سجل الأحداث الطارئة غير صالح`,
+      { detail },
+    );
+  }
+}
+
+/** The register's own tenant-unique conflict (409). */
+export class ContingencyCodeConflictError extends DomainError {
+  constructor(code: string) {
+    super(
+      "CONTINGENCY_CODE_CONFLICT",
+      `A contingency already carries the code '${code}' in this tenant / يوجد حدث طارئ بهذا الرمز بالفعل`,
+      { code },
+    );
+  }
+}
+
+/**
+ * **THE POSSIBLE-OUTFLOW LADDER** guard (0249 §5's CHECK mirrored at
+ * the service: REMOTE · POSSIBLE · PROBABLE — IAS 37's own disclosure
+ * ladder; the typed refusal at the seam; 422).
+ */
+export class ContingencyOutflowInvalidError extends DomainError {
+  constructor(possibleOutflow: string) {
+    super(
+      "CONTINGENCY_OUTFLOW_INVALID",
+      `The possible-outflow class '${possibleOutflow}' is not a member of the IAS 37 ladder (REMOTE · POSSIBLE · PROBABLE) / درجة احتمالية التدفق غير صالحة`,
+      { possibleOutflow },
+    );
+  }
+}
+
+/** The nature band (0249 §5's varchar(120) — the obligation's own
+ * nature, never a blank; 422). */
+export class ContingencyNatureInvalidError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "CONTINGENCY_NATURE_INVALID",
+      `The contingency nature is invalid: ${detail} (1…120 characters — the possible obligation's own nature) / طبيعة الحدث الطارئ غير صالحة`,
+      { detail },
+    );
+  }
+}
+
+/** **THE D-05 LAW** at the contingencies plane: no disclosed
+ * contingency without its cited source (the claim's letter, the
+ * counsel's assessment — the documented citation; the typed refusal,
+ * zero writes; 422). */
+export class ContingencyEvidenceRequiredError extends DomainError {
+  constructor(code: string) {
+    super(
+      "CONTINGENCY_EVIDENCE_REQUIRED",
+      `Contingency ${code} carries no cited source evidence — every disclosed possible obligation carries its documented citation / يجب توثيق الدليل المصدر للحدث الطارئ`,
+      { code },
+    );
+  }
+}
+
+/** The contingencies register's status ladder guard (DRAFT → ACTIVE →
+ * RESOLVED | RETIRED; 409). */
+export class ContingencyStatusInvalidError extends DomainError {
+  constructor(from: string, to: string) {
+    super(
+      "CONTINGENCY_STATUS_INVALID",
+      `A ${from} contingency cannot move to ${to} (the ladder: DRAFT → ACTIVE → RESOLVED | RETIRED — the disclosure register's own terminals; a contingency is NEVER recognized, whatever its state) / لا يمكن للحدث الطارئ الانتقال بين هذه الحالات`,
+      { from, to },
+    );
+  }
+}
+
+/** The contingencies id does not resolve on the tenant's own register
+ * (A7 parity; 404). */
+export class ContingencyNotFoundError extends DomainError {
+  constructor(contingencyId: string) {
+    super(
+      "CONTINGENCY_NOT_FOUND",
+      `No contingency resolves for '${contingencyId}' / لا يوجد حدث طارئ بهذا المعرف`,
+      { contingencyId },
+    );
+  }
+}
+
+/**
+ * **THE D-14 WARRANTY-LINK LAW**: a warranty-type provision formalizes
+ * a REAL PHASE-039 warranty registration (the derivation link resolves
+ * on the 039 register at the authoring act — never a dangling link by
+ * construction); a non-warranty provision carries NO link at all (never
+ * a silently-ignored field; 422).
+ */
+export class ProvisionWarrantyLinkInvalidError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "PROVISION_WARRANTY_LINK_INVALID",
+      `The warranty derivation link is invalid: ${detail} (a WARRANTY-type provision formalizes a real 039 warranty registration — the D-14 tie; a non-warranty provision carries no link at all) / رابط الضمان غير صالح`,
+      { detail },
+    );
+  }
+}

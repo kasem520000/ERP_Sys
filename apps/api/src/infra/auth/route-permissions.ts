@@ -11167,6 +11167,162 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/ifrs/goodwill/:id/allocations",
     permission: "ifrs.goodwill.manage",
   },
+  // PHASE-066 (W-292 — T-07, dated 2026-12-19): THE PROVISIONS +
+  // CONTINGENCIES REGISTER — the IAS 37 pair (the keys were seeded at
+  // the W-286 foundation [0253 §1 — keys-seed-first]; this wave's
+  // routes are their first consumers). THE PROVISIONS REGISTER:
+  // POST /api/v1/ifrs/provisions — THE AUTHORING ACT (the closed IAS
+  // 37 taxonomy + the documented measurement basis + the recognition
+  // trio + the D-05 evidence law + the D-14 warranty link; the row
+  // lands DRAFT with ZERO journals behind it) · GET
+  // /api/v1/ifrs/provisions — the register board · GET
+  // /api/v1/ifrs/provisions/:id · PATCH /api/v1/ifrs/provisions/:id —
+  // the DRAFT-only metadata edit (the trio may be COMPLETED here so
+  // the BR-110 gate opens at the recognition act) · POST
+  // /api/v1/ifrs/provisions/:id/recognize — **THE BR-110
+  // PRESENT-OBLIGATION CHECKLIST GATE** (the act REFUSES typed unless
+  // the [present obligation / probable outflow / reliable estimate]
+  // trio is complete — zero journals, the row stays DRAFT; the green
+  // act posts the ADDITION through the engine + lands the first
+  // append-only movement fact + flips DRAFT → ACTIVE in ONE ambient
+  // transaction) · POST /api/v1/ifrs/provisions/:id/movements —
+  // **THE D-03 APPEND-ONLY MOVEMENT ACT** (ADDITION/USE/RELEASE/
+  // REVERSAL — every movement posts through the engine, corrections
+  // are reversing movements never edits, the balance floor never
+  // below zero) · POST /api/v1/ifrs/provisions/:id/release — **THE
+  // D-06 MANUAL SCHEDULE STEP** (computeProvisionReleaseSchedule's
+  // straight-line rows, ONE row at a time through the SAME journal
+  // shape — the documented 068-engine seam) · POST
+  // /api/v1/ifrs/provisions/:id/complete — **THE HONEST COMPLETION
+  // TERMINAL** (the folded balance EXACTLY zero, never a silent
+  // truncation; the terminal posts NOTHING itself) · POST
+  // /api/v1/ifrs/provisions/:id/retire — the DRAFT-only close-out
+  // terminal (a never-recognized provision leaves ZERO journals
+  // behind). THE DISCLOSURE-READ PLANES (the VIEWER template too —
+  // the 0142 §1 viewer law): GET /api/v1/ifrs/provisions/:id/
+  // movements — the movement ledger walk + the folded balance · GET
+  // /api/v1/ifrs/provisions/:id/schedule?releaseMonths= — the D-06
+  // schedule view (the posted/pending rows + the released/remaining
+  // totals, every posted flag derived from the engine's own journals)
+  // · GET /api/v1/ifrs/provisions/warranty-view — **THE D-14 WARRANTY
+  // DERIVATION** (the 039 warranty rows surfaced as the register's
+  // WARRANTY-type read model — derived, NEVER re-posted, the
+  // read-only tie check). THE CONTINGENCIES REGISTER (the
+  // disclosure-only family — possible obligations WITHOUT
+  // recognition): POST /api/v1/ifrs/contingencies — the authoring act
+  // (nature + the possible-outflow ladder + the nullable amount
+  // estimate + the D-05 evidence citation) · PATCH
+  // /api/v1/ifrs/contingencies/:id — the DRAFT-only metadata edit ·
+  // POST /api/v1/ifrs/contingencies/:id/activate — the
+  // disclosure-activation move · POST /api/v1/ifrs/contingencies/:id/
+  // resolve — the RESOLVED terminal · POST /api/v1/ifrs/
+  // contingencies/:id/retire — the DRAFT-only close-out terminal (NO
+  // journal ever rides this register — disclosure-only by
+  // construction). THE KEY SPLIT (the work order's own letter): the
+  // register family (the provisions write plane + the contingencies
+  // write family) rides ifrs.provisions.manage (matrix §3.42: OWNER +
+  // ACCOUNTANT — the D-10 tenant-plane accountant-work law); the
+  // disclosure-read planes (the movements walk, the schedule view, the
+  // warranty derivation, the contingencies board + row) ride
+  // ifrs.disclosures.read (matrix §3.42: VIEWER too); every route of
+  // the family feature-gated on ifrs.measurements (the 0253-seeded
+  // closed-catalog flag — business + enterprise).
+  // ROUTE_PERMISSIONS 1,871 → 1,890 (+19 — this wave's family).
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/provisions",
+    permission: "ifrs.provisions.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/provisions",
+    permission: "ifrs.provisions.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/provisions/warranty-view",
+    permission: "ifrs.disclosures.read",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/provisions/:id",
+    permission: "ifrs.provisions.manage",
+  },
+  {
+    method: "PATCH",
+    path: "/api/v1/ifrs/provisions/:id",
+    permission: "ifrs.provisions.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/provisions/:id/recognize",
+    permission: "ifrs.provisions.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/provisions/:id/movements",
+    permission: "ifrs.provisions.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/provisions/:id/release",
+    permission: "ifrs.provisions.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/provisions/:id/complete",
+    permission: "ifrs.provisions.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/provisions/:id/retire",
+    permission: "ifrs.provisions.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/provisions/:id/movements",
+    permission: "ifrs.disclosures.read",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/provisions/:id/schedule",
+    permission: "ifrs.disclosures.read",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/contingencies",
+    permission: "ifrs.provisions.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/contingencies",
+    permission: "ifrs.disclosures.read",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/contingencies/:id",
+    permission: "ifrs.disclosures.read",
+  },
+  {
+    method: "PATCH",
+    path: "/api/v1/ifrs/contingencies/:id",
+    permission: "ifrs.provisions.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/contingencies/:id/activate",
+    permission: "ifrs.provisions.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/contingencies/:id/resolve",
+    permission: "ifrs.provisions.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/contingencies/:id/retire",
+    permission: "ifrs.provisions.manage",
+  },
 ];
 
 /**

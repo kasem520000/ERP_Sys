@@ -1802,6 +1802,29 @@ export const MIGRATIONS: readonly string[] = [
   // drift 494 UNCHANGED (the key seeded at 0253) ·
   // ROUTE_PERMISSIONS 1,859 → 1,871 at this wave's TWELVE routes.
   "0257_goodwill_annual_test",
+  // PHASE-066 (W-292 — T-07, CR-42, dated 2026-12-19): the provisions
+  // + contingencies family's own slot — THE PURPOSE PAIR (the
+  // 0254/0255/0256 precedent verbatim, data-only): PROVISION_LIABILITY
+  // (2192, the IAS 37 provision liability — the credit leg of every
+  // ADDITION journal + the debit leg of every USE/RELEASE journal +
+  // the reversal-mirror's leg; the 2191 GRANT_DEFERRED_INCOME sibling
+  // under 2100) · PROVISION_EXPENSE (5940, the provision charge — the
+  // debit leg of every ADDITION [IAS 37.53's own letter] + the credit
+  // leg of every USE/RELEASE; the 5930 IMPAIRMENT_LOSS sibling under
+  // 5000; NEVER the 054 CIT provision's own 5970 pair — distinct
+  // purposes, distinct codes). The G-83 addition/use/release shapes
+  // documented at the migration + the service, the JOURNAL_RULES canon
+  // rows land at the W-296 goldens writer. The registers themselves
+  // (provisions + provision_movements + contingencies) landed at the
+  // 0249 foundation — the movements ledger is the D-03 append-only
+  // fact ledger (INSERT + SELECT only, corrections are reversing
+  // movements), the contingencies register is DISCLOSURE-ONLY by
+  // construction (no journal link column exists on it at all — a
+  // possible obligation is never recognized, never posted). ENTITY
+  // catalog 517 UNCHANGED · drift 494 UNCHANGED (the
+  // ifrs.provisions.manage key seeded at 0253) · ROUTE_PERMISSIONS
+  // 1,871 → 1,890 at this wave's NINETEEN routes.
+  "0258_provision_purposes",
 ];
 
 /**

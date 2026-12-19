@@ -41,6 +41,18 @@
  * NO amortization — the register posts NOTHING, the W-290 impairment
  * acts own every goodwill journal).
  *
+ * PHASE-066 (W-292 — T-07, CR-42): THE PROVISIONS + CONTINGENCIES
+ * FAMILY joins — ProvisionsService + the two controller classes of
+ * presentation/provisions.controller.ts (the IAS 37 pair: the
+ * provisions register with **THE BR-110 PRESENT-OBLIGATION CHECKLIST
+ * GATE** + the D-03 append-only movement ledger [every movement
+ * through the standing engine — the D-04 monopoly] + the D-06
+ * manual-fallback time-release schedule + **THE D-14 WARRANTY
+ * DERIVATION** [the 039 warranty rows surfaced as the register's
+ * WARRANTY-type read model, reconciled never re-posted], and the
+ * disclosure-only contingencies register [possible obligations without
+ * recognition — no posting path exists on it anywhere]).
+ *
  * THE IMPORT LAW (the localization module's own precedent): the family
  * now carries THREE module imports — TaxModule, whose exported
  * TaxStatementsService (the 054 TP extract feed, X-13) is the
@@ -74,11 +86,16 @@ import { AssetExtensionsService } from "./application/asset-extensions-service";
 import { CguService } from "./application/cgu-service";
 import { ImpairmentService } from "./application/impairment-service";
 import { GoodwillService } from "./application/goodwill-service";
+import { ProvisionsService } from "./application/provisions-service";
 import { RelatedPartyController } from "./presentation/related-party.controller";
 import { GrantsController } from "./presentation/grants.controller";
 import { AssetExtensionsController } from "./presentation/asset-extensions.controller";
 import { CgusController, ImpairmentTestsController } from "./presentation/impairment.controller";
 import { GoodwillController } from "./presentation/goodwill.controller";
+import {
+  ContingenciesController,
+  ProvisionsController,
+} from "./presentation/provisions.controller";
 
 @Module({
   imports: [AccountingModule, AuditModule, TaxModule, FixedAssetsModule],
@@ -89,6 +106,8 @@ import { GoodwillController } from "./presentation/goodwill.controller";
     CgusController,
     ImpairmentTestsController,
     GoodwillController,
+    ProvisionsController,
+    ContingenciesController,
   ],
   providers: [
     RelatedPartyService,
@@ -97,6 +116,7 @@ import { GoodwillController } from "./presentation/goodwill.controller";
     CguService,
     ImpairmentService,
     GoodwillService,
+    ProvisionsService,
   ],
   exports: [
     RelatedPartyService,
@@ -105,6 +125,7 @@ import { GoodwillController } from "./presentation/goodwill.controller";
     CguService,
     ImpairmentService,
     GoodwillService,
+    ProvisionsService,
   ],
 })
 export class IfrsModule {}

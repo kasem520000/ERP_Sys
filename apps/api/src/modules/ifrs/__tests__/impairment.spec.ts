@@ -1123,7 +1123,7 @@ describe("PHASE-066 W-290 (viii) — the typed refusals + the routes registry", 
     ]);
     // the standing count pin re-anchored in the SAME increment (the
     // jofotara.spec site carries the dated note — 1,845 → 1,859).
-    expect(ROUTE_PERMISSIONS).toHaveLength(1_871); // PHASE-066 (W-291 — T-06, dated 2026-12-19): 1,859 → 1,871 — the goodwill register's twelve routes (the register + the D-15 allocation windows + the annual-test scheduling; the ifrs.goodwill.manage key seeded at 0253, this wave its first consumer — the allocate/retire membership acts ride the 0253-seeded ifrs.impairment.approve per the D-15 law) — re-anchored in the SAME increment that adds the rows.
+    expect(ROUTE_PERMISSIONS).toHaveLength(1_890); // PHASE-066 (W-292 — T-07, dated 2026-12-19): 1,871 → 1,890 — the provisions + contingencies family's nineteen routes (the provisions register with the BR-110 checklist gate + the D-03 append-only movements + the D-06 manual-fallback schedule + the D-14 warranty derivation + the disclosure-only contingencies register; the ifrs.provisions.manage key seeded at 0253, this wave its first consumer — the movements walk, the schedule view, the warranty view + the contingencies board/row ride the 0253-seeded ifrs.disclosures.read) — re-anchored in the SAME increment that adds the rows.
   });
 
   it("the typed status ladder at the listing floor (the closed status vocabulary)", async () => {

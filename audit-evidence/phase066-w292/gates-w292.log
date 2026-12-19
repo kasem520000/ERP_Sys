@@ -1,0 +1,342 @@
+================================================================================
+PHASE-066 W-292 (T-07 — the provisions + contingencies)
+— THE GATES + SPEC EVIDENCE (completed at THIS session)
+================================================================================
+
+SESSION DISCLOSURE (the W-288/W-289/W-290/W-291 authoring-interruption
+precedent class — the FIFTH instance): the wave's FIRST authoring session
+hit its context deadline mid-wave — the working tree was left UNCOMMITTED
+with the wave complete-at-draft (provisions-service.ts 1,793 lines +
+provisions.store.ts + provisions.controller.ts + 0258_provision_purposes.sql
++ provisions.spec.ts + provisions.db.spec.ts + the full wiring set:
+_journal.json + migrations.ts + migrations.spec.ts + route-permissions +
+error.filter + ifrs-errors + ifrs.module + the re-anchored count pins + the
+tenancy pin drafts — 21 files, git-verified, no truncation). THIS
+completion session verified the tree intact, studied the authored code,
+repaired the authoring session's own gaps it found (six catches, every one
+disclosed at §7 below), and proved everything green. THE WAVE'S CORE
+DELIVERABLES (the master plan's W-292 row): THE D-03 APPEND-ONLY MOVEMENT
+FLOOR (provision_movements — INSERT + SELECT only, corrections are
+REVERSING movements never edits, the store exposes no update/delete
+functions by construction) + THE BR-110 PRESENT-OBLIGATION CHECKLIST GATE
+(the recognition act refuses typed unless the IAS 37.14 trio [present
+obligation / probable outflow / reliable estimate] is complete — zero
+journals, the row stays DRAFT) + THE D-06 MANUAL-FALLBACK SCHEDULE
+(computeProvisionReleaseSchedule — the 068 engine's documented contract,
+ONE row at a time through the SAME journal shape, the grants wave's own
+precedent) + THE D-14 WARRANTY DERIVATION (the 039 rows surfaced as the
+register's WARRANTY-type read model through the 039 machinery's own data
+plane — derived, NEVER re-posted, the read-only tie check) + THE
+DISCLOSURE-ONLY CONTINGENCIES REGISTER (no posting path exists on it
+anywhere — a possible obligation is never recognized). All outputs below
+are the LIVE CLI output of THIS session (2026-12-19).
+
+--------------------------------------------------------------------------------
+0. THE PROVISIONS DB SPEC — provisions.db.spec.ts (the acceptance §6.6's
+   own core: movements balance; the warranty formalizes the 039 liability
+   on seeded fixtures; contingencies record without recognition)
+   dedicated tenant 29202920-0292-4292-8292-292029202920 (the W-290…W-291
+   pattern)
+--------------------------------------------------------------------------------
+run: pnpm --filter @erp/api test:db src/__db__/ifrs/provisions.db.spec.ts
+(the vitest filter WITHOUT the -- per the standing recall)
+
+ ✓ src/__db__/ifrs/provisions.db.spec.ts (14 tests) 964ms
+ Test Files  1 passed (1)
+ Tests  14 passed (14)
+
+the fourteen:
+ L1  THE MOVEMENTS BALANCE WALKTHROUGH (the acceptance's own core, five
+     tests): the authoring act (DRAFT, ZERO journals, the honest empty
+     ledger + "0.0000") → THE BR-110-GATED RECOGNITION (the balanced
+     ADDITION on THE ENGINE'S OWN journals — DR PROVISION_EXPENSE 5940 ·
+     CR PROVISION_LIABILITY 2192, the 0258 pair, at 12,000 — the first
+     append-only fact + the fold EXACT) → THE USE (−4,000 → 8,000) →
+     THE RELEASE (−3,500 → 4,500) → THE REVERSAL (the corrected release's
+     COMPUTED negation +3,500 → 8,000; the reversed row's facts stand
+     forever on the never-editing ledger) → THE D-06 SCHEDULE STEP
+     (release_1 at 4,000, the INV-013 release_{seq} key) + THE TOP-UP
+     ADDITION (+500 → 4,500) + THE FINAL USE (−4,500 → THE FOLD EXACTLY
+     "0.0000" — the seven-fact ledger: ADDITION 12,000 · USE −4,000 ·
+     RELEASE −3,500 · REVERSAL +3,500 · RELEASE −4,000 · ADDITION 500 ·
+     USE −4,500) → THE RELEASED TERMINAL (the honest completion, posts
+     NOTHING itself; the terminal never re-enters the movement plane)
+     → THE OVER-DRAW REFUSAL (−1,000.0001 against 1,000 → the typed
+     ProvisionBalanceInvalidError with ZERO journals + ZERO facts — the
+     balance floor never below zero) + the kind↔sign floor (a positive
+     USE refuses typed)
+ L2  THE BR-110 CHECKLIST GATE (two tests): the incomplete trio's
+     recognition REFUSES typed with ZERO journals (the row stays DRAFT)
+     + THE DRAFT-PLANE COMPLETION (the trio completed on the DRAFT row,
+     the gate opens, the recognition lands green 9,000) + the D-05
+     evidence law (no cited source → the typed refusal, zero writes) +
+     the closed-taxonomy floor (PROVISION refuses — the standard's five
+     families only) + the honest not-found (A7)
+ L3  THE D-06 SCHEDULE VIEW (the disclosures plane, on its own dedicated
+     ACTIVE fixture PRV-W292-SCH — the whole-truth pin: recognize 12,000
+     → schedule row 1 −4,000 → two direct USE movements −8,000 → the
+     folded balance "0.0000" while the schedule's remainingTotal is
+     8,000 — the direct movements move the balance too, not just the
+     schedule rows): the posted/pending rows with the engine's own entry
+     nos + the engine-derived totals + the seq-band typed refusal
+ L4  THE WARRANTY FORMALIZATION (D-14 — the 039 liability on seeded
+     fixtures, two tests): the 039 row seeded THROUGH THE 039 MACHINERY
+     ITSELF (WarrantiesService over a real partner + item, ACTIVE + the
+     voided pair) + the register's WARRANTY-type provision linked through
+     the warranty_link (resolves at authoring) + THE NO-RE-POST PROOF
+     (the derivation changes NOTHING — the journal count + the 039
+     population stand) + THE DERIVED POPULATION (every ACTIVE 039 row
+     exactly once; the voided row leaves honestly) + THE READ-ONLY TIE
+     CHECK (allTied, the folded balance 5,000 == the posted movements'
+     fold on the engine's own journals) + the 039 void act moves the row
+     out of the ACTIVE population — the derivation follows honestly,
+     the link still resolves
+ L5  THE CONTINGENCIES REGISTER — WITHOUT RECOGNITION: the whole
+     disclosure lifecycle (create → the DRAFT-only edit with the honest
+     re-assessed estimate 25,000 + POSSIBLE → activate → resolve) posts
+     ZERO journals (the count proof) + THE HONEST NULL estimate + the
+     possible-outflow ladder floor (CERTAIN refuses typed)
+ L6  THE RLS ISOLATION PAIR (A2/A7): the neighbor tenant reads ZERO
+     rows on every surface (the provisions board + the contingencies
+     board + the warranty view) + unknown and foreign ids render
+     identically (the not-found parity)
+ L7  THE TYPED REFUSALS: the code-shape floor + the DRAFT-only retire
+     (an ACTIVE row never silently retires; a never-recognized DRAFT
+     row retires cleanly with ZERO journals behind it) + THE HONEST
+     COMPLETION LAW (an outstanding balance refuses the RELEASED
+     terminal — never a silent truncation)
+
+--------------------------------------------------------------------------------
+1. THE REGRESSION SPECS (each its own embedded-postgres run)
+--------------------------------------------------------------------------------
+--- goodwill.db.spec.ts (the W-291 standing suite) ---
+ ✓ src/__db__/ifrs/goodwill.db.spec.ts (13 tests) 610ms
+ Test Files  1 passed (1)
+ Tests  13 passed (13)
+--- impairment.db.spec.ts (the W-290 standing suite) ---
+ ✓ src/__db__/ifrs/impairment.db.spec.ts (15 tests)
+ Test Files  1 passed (1)
+ Tests  15 passed (15)
+--- grants.db.spec.ts (the W-288 standing suite) ---
+ ✓ src/__db__/ifrs/grants.db.spec.ts (15 tests)
+ Test Files  1 passed (1)
+ Tests  15 passed (15)
+--- related-party.db.spec.ts (the W-287 standing suite) ---
+ ✓ src/__db__/ifrs/related-party.db.spec.ts (10 tests)
+ Test Files  1 passed (1)
+ Tests  10 passed (10)
+--- held-for-sale.db.spec.ts (the W-289 standing suite) ---
+ ✓ src/__db__/ifrs/held-for-sale.db.spec.ts (19 tests)
+ Test Files  1 passed (1)
+ Tests  19 passed (19)
+--- tenancy-provisioning.db.spec.ts (THE PIN REPAIR'S OWN PROOF — the
+    W-289/W-290 lag catch [e] below: the account/purpose pins
+    101/78, the honest chain, live-proven) ---
+ ✓ src/__db__/tenancy-provisioning.db.spec.ts (4 tests)
+ Test Files  1 passed (1)
+ Tests  4 passed (4)
+--- tenancy-http.db.spec.ts (the pin pair's HTTP-journey twin) ---
+ ✓ src/__db__/tenancy-http.db.spec.ts (16 tests)
+ Test Files  1 passed (1)
+ Tests  16 passed (16)
+
+--------------------------------------------------------------------------------
+2. THE UNIT BATTERY (the touched family + the pin twins, the final tree)
+--------------------------------------------------------------------------------
+run: NODE_OPTIONS=--max-old-space-size=2560 pnpm --filter @erp/api test
+     src/modules/ifrs/__tests__/ src/infra/db/migrations.spec.ts
+     src/modules/localization/__tests__/jofotara.spec.ts
+
+ ✓ src/modules/ifrs/__tests__/provisions.spec.ts (33 tests)
+ ✓ src/modules/ifrs/__tests__/grants.spec.ts (40 tests)
+ ✓ src/modules/ifrs/__tests__/impairment.spec.ts (30 tests)
+ ✓ src/modules/ifrs/__tests__/related-party.spec.ts (27 tests)
+ ✓ src/modules/ifrs/__tests__/asset-extensions.spec.ts (26 tests)
+ ✓ src/modules/ifrs/__tests__/goodwill.spec.ts (20 tests)
+ ✓ src/infra/db/migrations.spec.ts (4 tests)
+ ✓ src/modules/localization/__tests__/jofotara.spec.ts (17 tests)
+ Test Files  8 passed (8)
+ Tests  197 passed (197)
+
+(the provisions battery 33: the pure floors [the code shape · THE CLOSED
+IAS 37 TAXONOMY · the amount · THE MEASUREMENT-BASIS LAW · the checklist
+shape + the BR-110 missing fold · THE D-05 EVIDENCE LAW · the kind↔sign
+law · the month-clamping law] + THE D-06 SCHEDULE COMPUTATION [the
+straight-line rows · the Decimal-exact remainder-on-the-last · the
+month-anniversary due dates · the contiguous windows] + the authoring act
+[the DRAFT landing · the evidence refusal · the code conflict · THE D-14
+WARRANTY-LINK LAW] + the recognition act [the incomplete-trio refusal with
+ZERO posts · the ADDITION through the engine seam · the base-currency
+law] + the movement act [the four kinds' journal shapes · THE REVERSAL's
+computed negation + mirror journal + the reversal-of-a-reversal refusal ·
+THE BALANCE FLOOR] + the release ladder [the schedule step's INV-013
+release_1 key · the next-pending derivation · the seq band · the complete
+refusal] + the terminals + THE CONTINGENCIES CRUD [the disclosure-only
+law: the posting seam NEVER called through the whole lifecycle] + THE
+D-14 WARRANTY DERIVATION [the derived population · the tie check: a
+dangling link surfaces, never auto-repaired] + the routes registry [the
+NINETEEN rows + the 1,890 pin])
+
+--------------------------------------------------------------------------------
+3. THE API TYPECHECK (the heap-2560 law)
+--------------------------------------------------------------------------------
+run: NODE_OPTIONS=--max-old-space-size=2560 pnpm --filter @erp/api typecheck
+
+ > @erp/api@0.1.0 typecheck /home/z/ERP_Sys/apps/api
+ > tsc --noEmit -p tsconfig.json
+(no output — EXIT=0)
+
+--------------------------------------------------------------------------------
+4. THE LINT (the nineteen touched TypeScript files)
+--------------------------------------------------------------------------------
+run: npx eslint <the nineteen touched files> (from apps/api)
+(no output — 0 problems, EXIT=0)
+
+--------------------------------------------------------------------------------
+5. THE CLIS
+--------------------------------------------------------------------------------
+--- pnpm check:permissions-drift ---
+[permissions-drift] OK — matrix 494 keys, seed 494 keys
+(494 = 494 UNCHANGED — the ifrs.provisions.manage key was seeded at 0253
+ [keys-seed-first]; this wave's nineteen routes are its first consumers;
+ the movements walk + the schedule view + the warranty view + the
+ contingencies board/row ride the 0253-seeded ifrs.disclosures.read
+ [the VIEWER template too, the 0142 §1 viewer law])
+
+--- pnpm docs:validate ---
+35/35 checks passed.
+(ENTITY_CATALOG 517 UNCHANGED — ZERO table delta this wave: the 0258
+ slot is data-only on chart_of_accounts_template, the registers
+ themselves landed at the 0249 foundation; TENANT_TABLES_REGISTRY
+ UNCHANGED for the same reason; the G-83 canon rows land ATOMIC with
+ the W-296 goldens writer per D-09)
+
+--- pnpm check:id-ledger ---
+[check-id-ledger] implemented: G 79 · INV 45 · BR 108 | reservations: 9
+phases, 9 ids | phase docs scanned: 68 (95 claim ids, 2517 reference ids)
+[check-id-ledger] 0 errors, 0 warning(s) — OK
+(G 79 · INV 45 · BR 108 unchanged — the G-83 + BR-110 claims land ATOMIC
+ with the W-296 goldens writer per D-09)
+
+--- pnpm check:i18n-parity ---
+== i18n key parity: ar=11778 keys, en=11778 keys ==
+ar/en catalogs at 100% key parity; no empty values.
+(11,778 = 11,778 UNCHANGED — the provisions family rides the existing
+ bilingual error catalog shapes; the W-297 web workspace wave owns the
+ ~200-key AR/EN family)
+
+--------------------------------------------------------------------------------
+6. THE MIGRATION (the chain 257 → 258, proven by the DB runs above)
+--------------------------------------------------------------------------------
+every DB run's global-setup applies drizzle-kit migrate from zero — the
+14/14 + 13/13 + 15/15 + 15/15 + 10/10 + 19/19 + 4/4 + 16/16 green runs
+are the live proof that 0258_provision_purposes applies cleanly on real
+PostgreSQL 16: the TWO template markers 2192 PROVISION_LIABILITY (the
+IAS 37 provision liability, the 2191 sibling under 2100) + 5940
+PROVISION_EXPENSE (the IAS 37.53 charge, the 5930 sibling under 5000;
+NEVER the 054 CIT provision's own 5970 pair — distinct purposes, distinct
+codes) + the schema_version 258 marker. The migrations-spec tail-pin
+re-anchored 0257 → 0258 (the 4/4 above):
+
+--- pnpm --filter @erp/api test src/infra/db/migrations.spec.ts ---
+ ✓ src/infra/db/migrations.spec.ts (4 tests)
+ Test Files  1 passed (1)
+ Tests  4 passed (4)
+
+--------------------------------------------------------------------------------
+7. THE CATCHES (every one disclosed, never silently absorbed)
+--------------------------------------------------------------------------------
+[a] THE AUTHORING-SESSION INTERRUPTION (the W-288…W-291 precedent class,
+    the FIFTH instance): the wave's first authoring session hit its
+    context deadline mid-wave, leaving the full 21-file tree uncommitted
+    (git status: 15 modified + 6 untracked, verified intact, no
+    truncation). THIS completion session studied the authored code,
+    found the drafts' own gaps ([b]…[f]), repaired them root-cause,
+    and proved everything green. The catches below are the authoring
+    session's own misses caught at THIS session's windows, never
+    silently absorbed.
+[b] THE DB SPEC'S UNFINISHED VARIABLE (caught at the FIRST typecheck):
+    the L4 warranty fixture's binding was left mid-edit by the
+    authoring session — `activeWarranty` declared but never read
+    (TS6133) while `activeWarranties` was referenced but undefined
+    (TS2552 ×2). Repaired to the plural binding; typecheck re-proven
+    EXIT=0.
+[c] THE MOVE-KEY OPERATION SHAPE (caught live at THIS session's FIRST
+    DB run — the wave's core engine seam): the movement act's INV-013
+    source key rode `move_{movementId}` with the raw uuidv7 — postgres
+    23514 against 0011's ck_journal_entries_operation_shape band
+    ^[a-z_][a-z0-9_]{1,29}$ (hyphens forbidden, 41 chars over; the
+    recognition + release keys were already right: `recognize` ·
+    `release_{seq}`). THE USE/RELEASE/REVERSAL journals never landed
+    — the L1 walkthrough failed at its third test. Repaired to the
+    production-order consume_{seq} house precedent verbatim: the
+    operation is `move_{ordinal}` at the ledger's count+1 (unique
+    because the append-only count only grows — the store gained
+    countProvisionMovements, the sanctioned count probe); the migration
+    header + the service header + the store header + the unit spec's
+    key expectation re-anchored to the ordinal spelling. Re-proven
+    14/14 DB + 33/33 unit.
+[d] THE L3 SCHEDULE-VIEW SEQUENCING (the authored DB spec's own ordering
+    miss, caught at the SECOND DB run): the authored L3 read the
+    schedule view of the walkthrough provision AFTER L1 had driven it to
+    the RELEASED terminal — the service's grants-wave ACTIVE-only floor
+    refused honestly (the service was right; the spec's sequencing was
+    wrong — the wave's own D-06 floor doing exactly its job). The same
+    block also expected the seq-band refusal as
+    ProvisionMovementKindInvalidError while the service (and the unit
+    battery) throw ProvisionScheduleInvalidError. Repaired: L3
+    re-sequenced onto its own dedicated ACTIVE fixture PRV-W292-SCH
+    (recognize 12,000 → schedule row 1 −4,000 → two direct USE movements
+    −8,000 → the folded balance EXACTLY zero with the schedule 1/3
+    posted — the whole-truth pin preserved verbatim: balance "0.0000"
+    ≠ remainingTotal "8000.0000") + the typed refusal re-anchored to
+    ProvisionScheduleInvalidError (+ the missing import). Re-proven
+    14/14.
+[e] THE TENANCY PIN PAIR'S W-289/W-290 LAG (the pin-site-lag class —
+    the W-288 catch [b] / W-170 precedent, caught live at THIS
+    session's tenancy runs): the tenancy pair's account/purpose pins
+    were NEVER re-anchored at W-289 (the 0255 HFS/IP trio 1215 · 4210 ·
+    5920 + HFS_VALUATION_ADJUSTMENT · RENTAL_INCOME ·
+    HFS_WRITE_DOWN_LOSS — that wave's DB window never ran the tenancy
+    pair) and the W-290 re-anchor (94 → 96 / 71 → 73) computed off that
+    stale base without a live tenancy run. This wave's authoring draft
+    caught the W-290 site (its comment even claimed the catch) but the
+    repair arithmetic missed W-289's owed +3 (98/75 — three short:
+    "expected 101 to be 98" at the live run). Repaired to the honest
+    chain 94/71 [W-288's DB-proven base] → 97/74 [W-289, owed] → 99/76
+    [W-290's 0256 pair] → 101/78 [W-292's 0258 pair] across ALL EIGHT
+    pin sites (tenancy-provisioning ×6 + tenancy-http ×2, every comment
+    disclosing the catch at the claim site). Re-proven 4/4 + 16/16.
+[f] THE LINT prefer-const (the authoring session's leftover): the unit
+    battery's movement test declared `let spec` never reassigned.
+    Repaired to const; re-proven EXIT=0.
+
+--------------------------------------------------------------------------------
+8. THE ROUTES (the controller's own count)
+--------------------------------------------------------------------------------
+NINETEEN (19) — THE PROVISIONS REGISTER (12): POST
+/api/v1/ifrs/provisions · GET /api/v1/ifrs/provisions · GET
+/api/v1/ifrs/provisions/warranty-view (ifrs.disclosures.read) · GET
+/api/v1/ifrs/provisions/:id · PATCH /api/v1/ifrs/provisions/:id · POST
+/api/v1/ifrs/provisions/:id/recognize (THE BR-110 GATE) · POST
+/api/v1/ifrs/provisions/:id/movements (THE D-03 APPEND-ONLY ACT) · POST
+/api/v1/ifrs/provisions/:id/release (THE D-06 MANUAL STEP) · POST
+/api/v1/ifrs/provisions/:id/complete (THE HONEST COMPLETION) · POST
+/api/v1/ifrs/provisions/:id/retire · GET
+/api/v1/ifrs/provisions/:id/movements (ifrs.disclosures.read) · GET
+/api/v1/ifrs/provisions/:id/schedule (ifrs.disclosures.read).
+THE CONTINGENCIES REGISTER (7 — the disclosure-only family): POST
+/api/v1/ifrs/contingencies · GET /api/v1/ifrs/contingencies
+(ifrs.disclosures.read) · GET /api/v1/ifrs/contingencies/:id
+(ifrs.disclosures.read) · PATCH /api/v1/ifrs/contingencies/:id · POST
+/api/v1/ifrs/contingencies/:id/activate · POST
+/api/v1/ifrs/contingencies/:id/resolve · POST
+/api/v1/ifrs/contingencies/:id/retire.
+ROUTE_PERMISSIONS 1,871 → 1,890 (+19). ALL SEVEN count pins re-anchored
+in the SAME increment (jofotara + related-party + grants +
+asset-extensions + impairment + goodwill [the standing six] + provisions
+[this wave's own new pin site]), grep-verified: toHaveLength(1_890) ×7,
+ZERO stale 1_871 in code (the W-291 evidence log's historical mention
+excepted — a frozen audit artifact, never a live pin).
+
+NOT production approval — تسليم لا قبول.

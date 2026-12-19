@@ -815,6 +815,30 @@ import {
   GoodwillCodeInvalidError,
   GoodwillNotFoundError,
   GoodwillStatusInvalidError,
+  ProvisionBalanceInvalidError,
+  ProvisionChecklistIncompleteError,
+  ProvisionChecklistInvalidError,
+  ProvisionCodeConflictError,
+  ProvisionCodeInvalidError,
+  ProvisionEvidenceRequiredError,
+  ProvisionMeasurementBasisRequiredError,
+  ProvisionMovementKindInvalidError,
+  ProvisionMovementNotFoundError,
+  ProvisionMovementStateError,
+  ProvisionNotFoundError,
+  ProvisionReleaseIncompleteError,
+  ProvisionScheduleInvalidError,
+  ProvisionStatusInvalidError,
+  ProvisionTypeInvalidError,
+  ProvisionAmountInvalidError,
+  ProvisionWarrantyLinkInvalidError,
+  ContingencyCodeConflictError,
+  ContingencyCodeInvalidError,
+  ContingencyEvidenceRequiredError,
+  ContingencyNatureInvalidError,
+  ContingencyNotFoundError,
+  ContingencyOutflowInvalidError,
+  ContingencyStatusInvalidError,
   HfsAmountInvalidError,
   HfsClockExpiredError,
   HfsCriteriaIncompleteError,
@@ -2570,6 +2594,64 @@ function domainStatus(error: DomainError): number {
     error instanceof GoodwillAmountInvalidError ||
     error instanceof GoodwillAllocationReasonRequiredError ||
     error instanceof GoodwillAnnualTestScheduleInvalidError
+  ) {
+    return HttpStatus.UNPROCESSABLE_ENTITY;
+  }
+  // PHASE-066 (W-292 — T-07, CR-42): the provisions + contingencies
+  // family's conflict family — **THE BR-110 PRESENT-OBLIGATION
+  // CHECKLIST GATE** (the recognition act REFUSES typed unless the
+  // IAS 37 trio [present obligation / probable outflow / reliable
+  // estimate] is complete — zero journals, the row stays DRAFT) + the
+  // register's own tenant-unique conflict + the status ladders (both
+  // registers) + the movement state floors (movements ride the
+  // recognized register; the REVERSAL requires its row) + **THE
+  // BALANCE FLOOR** (a movement never drives the folded balance below
+  // zero — never an over-draw) + **THE HONEST COMPLETION LAW** at the
+  // RELEASED terminal (the folded balance must be EXACTLY zero,
+  // never a silent truncation).
+  if (
+    error instanceof ProvisionCodeConflictError ||
+    error instanceof ProvisionChecklistIncompleteError ||
+    error instanceof ProvisionStatusInvalidError ||
+    error instanceof ProvisionMovementStateError ||
+    error instanceof ProvisionBalanceInvalidError ||
+    error instanceof ProvisionReleaseIncompleteError ||
+    error instanceof ContingencyCodeConflictError ||
+    error instanceof ContingencyStatusInvalidError
+  ) {
+    return HttpStatus.CONFLICT;
+  }
+  // PHASE-066 (W-292 — T-07): the provisions + contingencies family's
+  // honest not-founds (A7 parity — unknown and foreign render
+  // identically under RLS: the provision, the movement, and the
+  // contingency planes).
+  if (
+    error instanceof ProvisionNotFoundError ||
+    error instanceof ProvisionMovementNotFoundError ||
+    error instanceof ContingencyNotFoundError
+  ) {
+    return HttpStatus.NOT_FOUND;
+  }
+  // PHASE-066 (W-292 — T-07): the provisions + contingencies family's
+  // floors (422 — the code shapes, **THE CLOSED IAS 37 TAXONOMY**, the
+  // measured-amount shape, **THE MEASUREMENT-BASIS LAW**, the
+  // checklist shape, **THE D-05 EVIDENCE LAW** at both registers, the
+  // kind↔sign law, the D-06 schedule floors, **THE POSSIBLE-OUTFLOW
+  // LADDER**, the nature band).
+  if (
+    error instanceof ProvisionCodeInvalidError ||
+    error instanceof ProvisionTypeInvalidError ||
+    error instanceof ProvisionAmountInvalidError ||
+    error instanceof ProvisionMeasurementBasisRequiredError ||
+    error instanceof ProvisionChecklistInvalidError ||
+    error instanceof ProvisionEvidenceRequiredError ||
+    error instanceof ProvisionMovementKindInvalidError ||
+    error instanceof ProvisionScheduleInvalidError ||
+    error instanceof ContingencyCodeInvalidError ||
+    error instanceof ContingencyOutflowInvalidError ||
+    error instanceof ContingencyNatureInvalidError ||
+    error instanceof ContingencyEvidenceRequiredError ||
+    error instanceof ProvisionWarrantyLinkInvalidError
   ) {
     return HttpStatus.UNPROCESSABLE_ENTITY;
   }

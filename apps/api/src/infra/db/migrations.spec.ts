@@ -959,7 +959,17 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // — the register posts NOTHING, the W-290 impairment acts own
     // every goodwill journal). The pin-site law honored in THIS
     // increment.
-    expect(files.at(-1)?.tag).toBe("0257_goodwill_annual_test");
+    // PHASE-066 (W-292 — T-07, dated 2026-12-19): re-anchored to THIS
+    // wave's own slot (the chain 257 → 258): 0258 the provisions +
+    // contingencies family's own slot — THE PURPOSE PAIR
+    // PROVISION_LIABILITY 2192 · PROVISION_EXPENSE 5940 (the
+    // 0254/0255/0256 precedent verbatim, data-only — the G-83
+    // addition/use/release journal legs; the registers themselves
+    // [provisions + provision_movements + contingencies] landed at the
+    // 0249 foundation, the movements ledger the D-03 append-only fact
+    // ledger, the contingencies register disclosure-only by
+    // construction). The pin-site law honored in THIS increment.
+    expect(files.at(-1)?.tag).toBe("0258_provision_purposes");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {
