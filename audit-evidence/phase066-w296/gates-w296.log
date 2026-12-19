@@ -1,0 +1,290 @@
+================================================================================
+PHASE-066 W-296 (T-10 — the goldens, D-09)
+— THE GATES + CANON EVIDENCE (completed at THIS session)
+================================================================================
+
+THE WAVE'S CORE DELIVERABLES (the master plan's W-296 row, D-09): THE FOUR
+GOLDENS G-81 (the impairment loss) + G-82 (the capped reversal) + G-83
+(the provision addition/use/release movements) + G-84 (the ECL
+charge/release) land at JOURNAL_RULES §7's canon rows + note 32 — each the
+WORKED EXAMPLE + THE FAILURE PACK per the JOURNAL_RULES discipline, the
+shapes cited VERBATIM from the writer waves' own live DB suites (the W-290
+impairment 15/15 · the W-292 provisions 14/14 · the W-294 ECL 10/10, the
+W-290/W-292/W-294 dedicated tenants — never a re-authored fixture) + THE
+FIVE BRs BR-109 (the impairment reversal cap) + BR-110 (the provision
+recognition gate) + BR-111 (the grant forfeiture flip) + BR-112 (the HFS
+reversal cap) + BR-113 (the ECL worksheet law) land in BUSINESS_RULES the
+SAME increment (the new §"Blueprint v3.1/v3.2 — IFRS Advanced Compliance I
+rules" section, matched to the ACTUAL enforced behavior — every typed
+refusal named from the code's own error family) + THE ID_LEDGER FLIP ATOMIC
+WITH THIS WRITER (the §2 066 row: the claims ALL IMPLEMENTED at W-296, the
+reservation columns discharged; §1's implemented-through cells re-anchored
+honestly; the coordination arithmetic extended). NO INV claimed (INV-046
+stays free — the posting-engine monopoly INV-001 + the no-last-write-wins
+D-03 laws cited, not re-numbered). ZERO new migration slots, ZERO routes,
+ZERO spec files touched — the canon wave over the already-live machinery
+(the G-77 W-194 file-set precedent: JOURNAL_RULES + BUSINESS_RULES +
+ID_LEDGER + the checker's own repair + this envelope).
+
+All outputs below are the LIVE CLI output of THIS session (2026-12-19/20,
+the standing head 9936b6c5 → this wave's tree).
+
+--------------------------------------------------------------------------------
+0. THE CANON SURFACE ITSELF (the wave's own numbers, parsed + grep-verified)
+--------------------------------------------------------------------------------
+JOURNAL_RULES §7: FOUR new rows G-81 · G-82 · G-83 · G-84 (each ending its
+  row at the | PHASE-066 | cell, the checker's own inventory regex parsing
+  all four) + NOTE 32 (the delivered-mechanics note, the note-31 precedent
+  shape) + the Status header re-dated. Every row carries: the source
+  registers + the purpose pair (0256 IMPAIRMENT_LOSS 5930 /
+  ACCUMULATED_IMPAIRMENT 1225 · 0258 PROVISION_EXPENSE 5940 /
+  PROVISION_LIABILITY 2192 · 0259 ECL_EXPENSE 5950 / ECL_ALLOWANCE 1196),
+  the posting act's source key (impairment_test:{id}:post|reverse ·
+  provision:{id}:recognize|move_{n}|release_{seq} · ecl_run:{id}:execute —
+  INV-013 single-use, the D-04 engine monopoly), the golden's own equation,
+  the worked examples with the specs' own figures, and the failure packs
+  (the typed refusals, each ZERO residue).
+BUSINESS_RULES: the new BR-109…BR-113 section (six columns each — the law
+  one sentence · the why · where enforced · tenant DATA · the test pins),
+  every row naming the code's OWN typed refusals (IMPAIRMENT_REVERSAL_CAP_
+  EXCEEDED · PROVISION_CHECKLIST_INCOMPLETE + PROVISION_BALANCE_INVALID ·
+  GRANT_FORFEITURE_FLIPS_RECOGNITION · HFS_REVERSAL_CAP_EXCEEDED +
+  HFS_CLOCK_EXPIRED · ECL_RUN_EVIDENCE_MISSING + ECL_RATE_EVIDENCE_REQUIRED)
+  + the Status header re-dated.
+ID_LEDGER: §2's 066 row flipped (the claims ALL IMPLEMENTED at W-296, dated,
+  the canon rows named, the reservation columns → — — —, the G-80 exclusion
+  restated) + §1's three implemented-through cells re-anchored (G-01…G-79 +
+  G-81…G-84 · INV-001…INV-045 · BR-001…BR-113) + the coordination
+  arithmetic extended (066 81–84 goldens with the G-80 exclusion declared;
+  066 109–113 BRs — contiguous).
+CHECKER PROBE REPAIR (the catch [a] below): scripts/check-id-ledger.ts
+  probe (7) moved to SYNTHETIC FIXTURE STATE (the probes-1/5/8/9c/9d class)
+  — the full self-test now holds ALL PROBES OK against the emptied
+  reservation ladder.
+
+--------------------------------------------------------------------------------
+1. THE ID-LEDGER (the wave's own flip — the CLI's live inventory)
+--------------------------------------------------------------------------------
+run: pnpm check:id-ledger
+
+[check-id-ledger] implemented: G 83 · INV 45 · BR 113 | reservations: 9
+phases, 0 ids | phase docs scanned: 68 (95 claim ids, 2517 reference ids)
+[check-id-ledger] 0 errors, 0 warning(s) — OK
+
+THE HONEST COUNT READING (disclosed, not a catch — the arithmetic): the
+dispatch's "G 84" reads the LEDGER TAIL (the last implemented golden id);
+the CLI prints the INVENTORY SIZE: G-01…G-79 + G-81…G-84 = **G 83** ids —
+the G-80 slot EXCLUDED BY DESIGN (the 063 shift's own record, master plan
+§0b/§8; never assigned, never renumbered). BR 108 → **BR 113** exactly as
+expected; the reservations table goes 9 ids → 0 (the 066 nine discharged
+ATOMIC with this writer; the ladder now holds NO still-reserved id in any
+family — 067/068 claim none, INV-046 free).
+
+run: pnpm check:id-ledger -- --self-test
+(the full self-test — the catch [a] repair's own proof)
+
+[check-id-ledger] self-test (1)…(9d): ALL PROBES OK ✓ (14/14 lines, probe
+(7) green under its synthetic fixture) + the plain summary line re-printed:
+implemented: G 83 · INV 45 · BR 113 | 0 errors, 0 warning(s) — OK
+
+--------------------------------------------------------------------------------
+2. THE DB SUITES (each its own embedded-postgres run — the full W-295 gate
+   set; the wave touches ZERO spec files, so every suite is the UNCHANGED
+   writer-wave surface re-proven on the canon tree; parsed summaries, the
+   W-170 verdict law)
+--------------------------------------------------------------------------------
+--- the ifrs family (the goldens' own pinning suites, all LIVE) ---
+ ✓ src/__db__/ifrs/ecl.db.spec.ts (10 tests) 652ms
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+ ✓ src/__db__/ifrs/going-concern.db.spec.ts (12 tests) 584ms
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+ ✓ src/__db__/ifrs/provisions.db.spec.ts (14 tests) 831ms
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
+ ✓ src/__db__/ifrs/goodwill.db.spec.ts (13 tests) 530ms
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+ ✓ src/__db__/ifrs/impairment.db.spec.ts (15 tests) 781ms
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+ ✓ src/__db__/ifrs/grants.db.spec.ts (15 tests) 667ms
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+ ✓ src/__db__/ifrs/related-party.db.spec.ts (10 tests) 507ms
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+ ✓ src/__db__/ifrs/held-for-sale.db.spec.ts (19 tests) 666ms
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+ ✓ src/__db__/ifrs/disclosure-reports.db.spec.ts (8 tests) 679ms
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+ (G-81/G-82 pinned by impairment L4/L5/L6 — the 7,500 loss journal + the
+  capped 2,500 reversal + the failure packs; G-83 by provisions L1/L2 — the
+  seven-fact walk to zero + the BR-110 gate; G-84 by ecl L1a…L5 — the
+  2,300 charge, the 200 release, the BR-113 refusal, the walk-tie; the
+  W-295 disclosure contracts render both walks with the engine's own
+  entry nos — the canon rows cite these fixtures verbatim)
+--- the 14 count-bumped families (the 169 registry pins, all LIVE) ---
+ ✓ src/__db__/reporting/golden.spec.ts (6 tests) 382ms
+ Test Files  1 passed (1) / Tests  6 passed (6)
+ ✓ src/__db__/reporting/industry-018.spec.ts (11 tests) 831ms
+ Test Files  1 passed (1) / Tests  11 passed (11)
+ ✓ src/__db__/reporting/industry-019.spec.ts (11 tests) 859ms
+ Test Files  1 passed (1) / Tests  11 passed (11)
+ ✓ src/__db__/accounting/depth-reports.db.spec.ts (10 tests) 547ms
+ Test Files  1 passed (1) / Tests  10 passed (10)
+ ✓ src/__db__/ai/activity-report.db.spec.ts (5 tests) 137ms
+ Test Files  1 passed (1) / Tests  5 passed (5)
+ ✓ src/__db__/analytics/reports.db.spec.ts (6 tests) 269ms
+ Test Files  1 passed (1) / Tests  6 passed (6)
+ ✓ src/__db__/api_platform/proof-pack.db.spec.ts (12 tests) 283ms
+ Test Files  1 passed (1) / Tests  12 passed (12)
+ ✓ src/__db__/payments/proof-pack.db.spec.ts (15 tests) 1032ms
+ Test Files  1 passed (1) / Tests  15 passed (15)
+ ✓ src/__db__/cmms/cmms-reports.db.spec.ts (8 tests) 567ms
+ Test Files  1 passed (1) / Tests  8 passed (8)
+ ✓ src/__db__/governance/reports.db.spec.ts (7 tests) 243ms
+ Test Files  1 passed (1) / Tests  7 passed (7)
+ ✓ src/__db__/localization/season-comparison.db.spec.ts (5 tests) 157ms
+ Test Files  1 passed (1) / Tests  5 passed (5)
+ ✓ src/__db__/localization/yemen-worksheets.db.spec.ts (6 tests) 274ms
+ Test Files  1 passed (1) / Tests  6 passed (6)
+ ✓ src/__db__/quality/quality-reviews-hazards.db.spec.ts (8 tests) 329ms
+ Test Files  1 passed (1) / Tests  8 passed (8)
+ ✓ src/__db__/trade/trade-reports.db.spec.ts (7 tests) 245ms
+ Test Files  1 passed (1) / Tests  7 passed (7)
+--- the tenancy pair + the standing neighbors (the honest chain 103/80
+    UNCHANGED — no migration, no template delta, no key this wave) ---
+ ✓ src/__db__/tenancy-provisioning.db.spec.ts (4 tests) 1175ms
+ Test Files  1 passed (1) / Tests  4 passed (4)
+ ✓ src/__db__/tenancy-http.db.spec.ts (16 tests) 3668ms
+ Test Files  1 passed (1) / Tests  16 passed (16)
+ ✓ src/__db__/accounting/closing-checklist.db.spec.ts (9 tests) 853ms
+ Test Files  1 passed (1) / Tests  9 passed (9)
+ ✓ src/__db__/pos/gift-card-liability.db.spec.ts (4 tests) 766ms
+ Test Files  1 passed (1) / Tests  4 passed (4)
+ ✓ src/infra/db/migrations.spec.ts (4 tests) 69ms
+ Test Files  1 passed (1) / Tests  4 passed (4)
+ (the chain tail-pin 0259 stands; the migrations battery re-proven inside
+  the unit battery too)
+
+--------------------------------------------------------------------------------
+3. THE UNIT BATTERY (the touched family + the pin twins — the W-295 set;
+   the wave touches ZERO spec files, the standing 300 re-proven)
+--------------------------------------------------------------------------------
+run: NODE_OPTIONS=--max-old-space-size=2560 pnpm --filter @erp/api test
+     src/modules/ifrs/__tests__/
+     src/modules/reporting/__tests__/reporting-unit.spec.ts
+     src/modules/reporting/__tests__/report-pack-wiring.spec.ts
+     src/modules/consolidation/__tests__/consolidation-contracts.spec.ts
+     src/infra/db/migrations.spec.ts
+     src/modules/localization/__tests__/jofotara.spec.ts
+
+ ✓ src/modules/reporting/__tests__/reporting-unit.spec.ts (42 tests) 84ms
+ ✓ src/infra/db/migrations.spec.ts (4 tests) 51ms
+ ✓ src/modules/ifrs/__tests__/provisions.spec.ts (33 tests) 30ms
+ ✓ src/modules/ifrs/__tests__/grants.spec.ts (40 tests) 24ms
+ ✓ src/modules/ifrs/__tests__/impairment.spec.ts (30 tests) 25ms
+ ✓ src/modules/ifrs/__tests__/ecl.spec.ts (23 tests) 20ms
+ ✓ src/modules/ifrs/__tests__/asset-extensions.spec.ts (26 tests) 18ms
+ ✓ src/modules/ifrs/__tests__/going-concern.spec.ts (27 tests) 18ms
+ ✓ src/modules/ifrs/__tests__/goodwill.spec.ts (20 tests) 17ms
+ ✓ src/modules/ifrs/__tests__/related-party.spec.ts (27 tests) 17ms
+ ✓ src/modules/consolidation/__tests__/consolidation-contracts.spec.ts (6 tests) 16ms
+ ✓ src/modules/localization/__tests__/jofotara.spec.ts (17 tests) 13ms
+ ✓ src/modules/reporting/__tests__/report-pack-wiring.spec.ts (5 tests) 6ms
+ Test Files  13 passed (13)
+      Tests  300 passed (300)
+
+--------------------------------------------------------------------------------
+4. THE API TYPECHECK (the heap-2560 law)
+--------------------------------------------------------------------------------
+run: NODE_OPTIONS=--max-old-space-size=2560 pnpm --filter @erp/api typecheck
+
+ > @erp/api@0.1.0 typecheck /home/z/ERP_Sys/apps/api
+ > tsc --noEmit -p tsconfig.json
+(no output — EXIT=0, zero diagnostics)
+
+--------------------------------------------------------------------------------
+5. THE LINT (the ONE touched TypeScript file — the checker's probe repair)
+--------------------------------------------------------------------------------
+run: npx eslint scripts/check-id-ledger.ts --format stylish (from the root)
+
+(no output — 0 problems, EXIT=0)
+
+--------------------------------------------------------------------------------
+6. THE CLIS (the standing fast set, all LIVE this session)
+--------------------------------------------------------------------------------
+--- pnpm docs:validate ---
+35/35 checks passed.
+(REPORT_CATALOG/ENTITY_CATALOG/TENANT_TABLES_REGISTRY UNCHANGED — the wave
+ adds zero report contracts, zero tables; the canon rows land in
+ JOURNAL_RULES + BUSINESS_RULES + ID_LEDGER, all links resolving)
+
+--- pnpm check:permissions-drift ---
+[permissions-drift] OK — matrix 494 keys, seed 494 keys
+(494 = 494 UNCHANGED — the canon wave adds ZERO keys, ZERO routes)
+
+--- pnpm check:i18n-parity ---
+== i18n key parity: ar=11778 keys, en=11778 keys ==
+ar/en catalogs at 100% key parity; no empty values.
+(11,778 = 11,778 UNCHANGED — the canon rows are English-only doc rows; the
+ W-297 web workspace wave owns the family's AR/EN catalog keys)
+
+--- pnpm check:id-ledger ---
+[check-id-ledger] implemented: G 83 · INV 45 · BR 113 | reservations: 9
+phases, 0 ids | phase docs scanned: 68 (95 claim ids, 2517 reference ids)
+[check-id-ledger] 0 errors, 0 warning(s) — OK
+
+--------------------------------------------------------------------------------
+7. THE ROUTES + THE REGISTRY (UNCHANGED — zero routes, zero contracts)
+--------------------------------------------------------------------------------
+ROUTE_PERMISSIONS 1,907 UNCHANGED (zero routes this wave; the NINE count
+ pins re-proven LIVE inside the unit battery above — the ifrs batteries +
+ jofotara carry them). THE REGISTRY 169 / THE §13 WINDOW 70 UNCHANGED (the
+ wave adds zero contracts; the 169 pins re-proven LIVE across the 14
+ count-bumped families + the reporting-unit/report-pack-wiring/
+ consolidation readers inside the battery). NO migration — the chain
+ 0259 stands; the tenancy pins 103/80 UNCHANGED.
+
+--------------------------------------------------------------------------------
+8. THE CATCHES (every one disclosed, repaired + re-proven in the
+   SAME increment)
+--------------------------------------------------------------------------------
+[a] THE CHECKER'S OWN SELF-TEST PROBE (7) BROKEN AT THE STANDING HEAD
+    (one latent defect, caught LIVE by this wave's first FULL self-test
+    run — the W-238 precedent class, the honest catch the plain scan
+    cannot see): probe (7) (the cross-ref owner-mismatch probe) leaned on
+    the LIVE reservation ladder — its FOURTEENTH move (W-238) pointed it
+    at INV-045, then reserved for PHASE-064. PHASE-064's W-250/W-252
+    delivery flipped INV-045 to IMPLEMENTED (the ledger row's reservation
+    columns discharged), so the probe went QUIET under checkCrossRefs's
+    implemented-skip: it asserted ONE finding where the skip produced
+    ZERO — the exact W-184/W-216/W-238 honest-catch shape. The break was
+    LATENT at the standing head 9936b6c5: the plain `check:id-ledger`
+    (the only form the W-250…W-295 waves ran) never executes the
+    self-test, and the first `-- --self-test` run of this session proved
+    it: «self-test (7) … BROKEN ✗». THIS wave's own flip (the 066 nine
+    → implemented) then empties the still-reserved ladder entirely —
+    ZERO live reservations remain to lean on (067/068 claim none,
+    INV-046 free), so the probe moves for its FIFTEENTH time to
+    SYNTHETIC FIXTURE STATE (the probes-1/5/8/9c/9d class): its own
+    synthetic reservation world (G-961 reserved for PHASE-963, ids no
+    canon will ever reach), never broken by a real phase's delivery
+    again. Repaired in the SAME increment (the fixture-drift comment
+    carries the whole disclosure) and re-proven LIVE: the full self-test
+    ALL PROBES OK ✓ (probe (7) green under its synthetic fixture) + the
+    plain run 0 errors 0 warnings.
+[b] THE G-84 CANON ROW'S RAW-PIPE SHAPE (caught by the pipe-count sanity
+    fold BEFORE the commit, repaired in the same increment): the first
+    draft carried the ecl_runs status ladder as raw `|` characters inside
+    the table cell («DRAFT worksheet snapshot | COMPLETED … | REFUSED …»
+    — 7 pipes against the §7 table's own 5, breaking the markdown row
+    and the checker's row-end regex anchor). Repaired to the house's own
+    `·` separator shape; re-proven: the row parses (the inventory G 83 ·
+    INV 45 · BR 113, 0 errors) + docs:validate 35/35.
+
+NOT production approval — تسليم لا قبول.

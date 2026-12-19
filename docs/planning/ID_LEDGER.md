@@ -13,9 +13,9 @@ duplicates their rows, only counts them for the operator:
 
 | Family | Canon document | Row shape | Implemented through |
 |---|---|---|---|
-| Goldens `G-xx` | [../accounting/JOURNAL_RULES.md](../accounting/JOURNAL_RULES.md) §7 | `\| G-xx \| … \| PHASE-0yy \|` | G-01…G-74 (through PHASE-056 W-103) |
-| Invariants `INV-xxx` | [../accounting/ACCOUNTING_INVARIANTS.md](../accounting/ACCOUNTING_INVARIANTS.md) | `\| INV-xxx \| … \|` | INV-001…INV-042 (through PHASE-058 W-142) |
-| Business rules `BR-xxx` | [../product/BUSINESS_RULES.md](../product/BUSINESS_RULES.md) §"the register" | `\| BR-xxx \| … \|` | BR-001…BR-108 (through PHASE-051) |
+| Goldens `G-xx` | [../accounting/JOURNAL_RULES.md](../accounting/JOURNAL_RULES.md) §7 | `\| G-xx \| … \| PHASE-0yy \|` | G-01…G-79 + G-81…G-84 (through PHASE-066 W-296; the G-80 slot EXCLUDED BY DESIGN — the 063 shift's own record) |
+| Invariants `INV-xxx` | [../accounting/ACCOUNTING_INVARIANTS.md](../accounting/ACCOUNTING_INVARIANTS.md) | `\| INV-xxx \| … \|` | INV-001…INV-045 (through PHASE-064 W-250) |
+| Business rules `BR-xxx` | [../product/BUSINESS_RULES.md](../product/BUSINESS_RULES.md) §"the register" | `\| BR-xxx \| … \|` | BR-001…BR-113 (through PHASE-066 W-296) |
 
 ## 2. Reservations (the coordinated ladder — 2026-11-13)
 
@@ -59,17 +59,20 @@ corrections never move a slot.)*
 | PHASE-062 (UX Excellence & Document Design) | — | — | — | none |
 | PHASE-063 (Gulf & Arabic Differentiators) — **G-79 IMPLEMENTED (W-238, dated 2026-12-15, the murabaha non-interest consistency: every murabaha/tawarruq posting set is interest-free by construction — cost + fixed markup posts to the designated markup-receivable and Islamic-finance-profit accounts, ZERO postings to any interest-bearing purpose, the deferred installment markup recognized ONCE and NEVER re-valued with time; the SoD law creator ≠ poster rides both the permission plane (the 0231-seeded manage/post key pair) and the register floor (the typed ISLAMIC_FINANCE_SOD_REFUSED with zero residue); the canon row binding at the delivery: JOURNAL_RULES G-79 + note 31 + the ACCOUNTING_INVARIANTS cross-reference — the 061 D-20 binding-at-the-delivery precedent, ATOMIC with the T-08 writer; the golden suite `__db__/localization/islamic-finance-g79.db.spec.ts`)** | — | — | — | G-80 |
 | PHASE-064 (AI) — **INV-045 IMPLEMENTED (W-250, dated 2026-12-16, the AI guardrail invariants — the four clauses: (1) no AI subsystem holds posting authority (drafts/suggestions only), (2) human confirmation mandatory under the confirming user's own permissions + audit identity, (3) every call permission-scoped and recorded in `ai_interactions`, (4) every call's cost in `ai_cost_ledgers` with the hard-stop at the tenant cap; behind the clauses the opt-in default-OFF floor; the canon row binding at the delivery: ACCOUNTING_INVARIANTS INV-045 — the 061 D-20/063 G-79 binding-at-the-delivery precedent, ATOMIC with the T-03 settings/cost/audit writer; THE HONEST CATCH repaired at W-252: the W-250 canon row landed WITHOUT this ledger flip and the checker's own reserved-but-implemented law caught it — the 055 W-94 atomic-flip precedent re-applied in the W-252 increment, the id-ledger re-proven 0 errors)** | — | — | — | INV-044 |
-| PHASE-066 (IFRS Advanced Compliance I) — **the master plan's D-09 claims, each ATOMIC with its writer wave (لا كتابة خارجها): the goldens G-81 (the impairment loss posting) + G-82 (the capped reversal) + G-83 (the provision addition/use/release movements) + G-84 (the ECL charge/release) bind at the W-296 writer with their JOURNAL_RULES rows; the BRs BR-109 (the impairment reversal cap) + BR-110 (the provision recognition gate) + BR-111 (the grant forfeiture flip) + BR-112 (the HFS reversal cap) + BR-113 (the ECL worksheet law) land in BUSINESS_RULES the same increment; NO INV claimed (INV-046 stays free — the posting-engine monopoly + the no-last-write-wins laws already cover it, cited not re-numbered)** | G-81…G-84 | — | BR-109…BR-113 | none |
+| PHASE-066 (IFRS Advanced Compliance I) — **the D-09 claims ALL IMPLEMENTED at W-296 (dated 2026-12-19, the goldens canon wave — the four goldens G-81 (the impairment loss posting) + G-82 (the capped reversal) + G-83 (the provision addition/use/release movements) + G-84 (the ECL charge/release) bind at JOURNAL_RULES §7's canon rows + note 32, their worked examples + failure packs pinned live by the writer waves' own DB suites [impairment 15/15 · provisions 14/14 · ecl 10/10, the W-290/W-292/W-294 dedicated tenants]; the BRs BR-109 (the impairment reversal cap) + BR-110 (the provision recognition gate) + BR-111 (the grant forfeiture flip) + BR-112 (the HFS reversal cap) + BR-113 (the ECL worksheet law) land in BUSINESS_RULES the SAME increment — the 051 W-42 canon-rows precedent, brought mid-phase at the writer's own wave per D-09's لا كتابة خارجها; NO INV claimed (INV-046 stays free — the posting-engine monopoly INV-001 + the no-last-write-wins D-03 laws already cover the family, cited not re-numbered); the G-80 slot stays EXCLUDED BY DESIGN — the 063 shift's own record, never assigned, never renumbered)** | — | — | — | none |
 | PHASE-067…068 | — | — | — | none claimed |
 
 **Coordination arithmetic** (the checker re-derives it): goldens — implemented
 ends at G-66 (PHASE-051 delivered 2026-11-26); 049 59–61,
 052 67, 053 68–70, 054 71–72,
-056 73–74, 060 75–76, 061 77–78, 063 79 — contiguous, no overlap. Invariants —
+056 73–74, 060 75–76, 061 77–78, 063 79,
+066 81–84 — contiguous, no overlap; **the G-80 slot EXCLUDED BY DESIGN**
+(the 063 shift's own record — never assigned, never renumbered; the next
+free G is G-85). Invariants —
 implemented ends at INV-036 (PHASE-051 delivered); 049 034,
 052 037, 053 038, 054 039, 055 040, 056 041, 058 042,
 060 043, 061 044, 064 045 — contiguous. Business rules — implemented ends at
-BR-108 (PHASE-051 delivered 2026-11-26); 049 097–100 — contiguous (every phase
+BR-113 (PHASE-066 W-296); 049 097–100, 066 109–113 — contiguous (every phase
 after 043 shifted +1 by the completion round's BR-081, re-coordinated
 2026-11-14).
 

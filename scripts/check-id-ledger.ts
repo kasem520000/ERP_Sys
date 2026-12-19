@@ -950,16 +950,32 @@ function runSelfTest(): boolean {
   // different owner than the reservation's is the finding, whatever the
   // family); the mismatched claimant stays 057 — the W-15 precedent's
   // own letter, repaired at W-238 in the same increment and
-  // re-verified against the tool.
+  // re-verified against the tool.) PHASE-064's 2026-12-16 delivery
+  // (W-250 — INV-045 the AI guardrail invariants; the ledger flip
+  // repaired at W-252) flipped INV-045 to implemented TOO, so the
+  // still-INV-045-leaning fixture went QUIET under the same
+  // implemented-skip — a LATENT break at the standing head (the plain
+  // run never executes the self-test; the W-252 repair re-proved the
+  // plain scan only), caught by PHASE-066 W-296's full self-test run
+  // and disclosed there. PHASE-066's 2026-12-19 delivery (W-296 —
+  // G-81…G-84 + BR-109…BR-113, each ATOMIC with the canon writer per
+  // D-09) flipped the LAST nine reserved ids to implemented — the
+  // ladder now holds NO still-reserved id in ANY family, so the probe
+  // moves for its FIFTEENTH time to SYNTHETIC FIXTURE STATE (the
+  // probes-1/5/8/9c/9d class): its own synthetic reservation world,
+  // with ids no canon will ever reach — never broken by a real
+  // phase's delivery again; repaired at W-296 in the same increment
+  // and re-verified against the tool.
+  const st7Reserved = new Map([["G-961", "PHASE-963"]]);
   const ownerMismatch = checkCrossRefs(
-    [{ inPhase: "PHASE-057", refs: ["INV-045"], ownedBy: "PHASE-057" }],
-    RESERVED_BY,
+    [{ inPhase: "PHASE-961", refs: ["G-961"], ownedBy: "PHASE-961" }],
+    st7Reserved,
   );
   check(
-    "(7) existing id referenced under a different owner — the cross-ref owner mismatch is flagged",
+    "(7) existing id referenced under a different owner — the cross-ref owner mismatch is flagged (synthetic fixture, ledger-independent)",
     ownerMismatch.length === 1 &&
       ownerMismatch[0]!.kind === "cross-ref-owner-mismatch" &&
-      ownerMismatch[0]!.detail.includes("owned by PHASE-064"),
+      ownerMismatch[0]!.detail.includes("owned by PHASE-963"),
   );
 
   // (8) A claim of an IMPLEMENTED id under a different meaning — the
