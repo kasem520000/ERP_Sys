@@ -92,6 +92,17 @@ import { GrowthRevenueQueriesService } from "./growth/growth-revenue-queries";
 // growth module's HealthScoringService — the platform-scope UoW reads —
 // the two growth adoption contracts' own reads).
 import { GrowthAdoptionQueriesService } from "./growth/growth-adoption-queries";
+// PHASE-066 (W-295 — T-09, D-11, dated 2026-12-19): the ifrs disclosure
+// query surface (the FIVE 066 disclosure contracts' own reads — the
+// module's own related-party derivation · the provision walk BESIDE the
+// ECL movement feed · the impairment register walk · the going-concern
+// register walk · the ECL worksheet + run snapshots; the module services
+// injected by the locator, the pipeline-forecast precedent).
+import { IfrsDisclosureQueriesService } from "./ifrs/ifrs-disclosure-queries";
+import { RelatedPartyService } from "../../ifrs/application/related-party-service";
+import { EclService } from "../../ifrs/application/ecl-service";
+import { ImpairmentService } from "../../ifrs/application/impairment-service";
+import { GoingConcernService } from "../../ifrs/application/going-concern-service";
 import { SegmentStatementsService } from "../../accounting/application/segment-statements.service";
 import { ForecastService } from "../../treasury/application/forecast-service";
 import { CashPositionService } from "../../treasury/application/position-service";
@@ -309,6 +320,15 @@ export interface ReportingServices {
    * dependencies — the registry query-service convention, the W-274
    * growth pattern verbatim). */
   growthAdoptionQueries: GrowthAdoptionQueriesService;
+  /** PHASE-066 (W-295 — T-09, D-11, dated 2026-12-19) · the ifrs
+   * disclosure query surface — the FIVE 066 report contracts' own reads
+   * (the W-287 related-party derivation VERBATIM · the tenant-wide
+   * provision_movements walk BESIDE the EclService.movementSchedule
+   * feed — the §2.10 linkage — · the module's own impairment +
+   * going-concern register walks · the module's own ECL worksheet +
+   * run-snapshot reads; the module services injected by the locator,
+   * the pipeline-forecast precedent's own direct-construction graph). */
+  ifrsDisclosureQueries: IfrsDisclosureQueriesService;
   /** PHASE-053 (W-64 — T-15, dated 2026-12-04) · the accounting-depth
    * query surface — the segment statements machinery (the W-55
    * engine the two segment contracts read VERBATIM, zero parallel
@@ -467,6 +487,22 @@ export function reportingServices(): ReportingServices {
       // platform-scope UoW (stateless, zero injected dependencies —
       // the registry convention).
       growthAdoptionQueries: new GrowthAdoptionQueriesService(),
+      // PHASE-066 (W-295 — T-09, D-11, dated 2026-12-19): the ifrs
+      // disclosure surface — the module's own services composed by the
+      // locator (the same direct-construction graph the __db__/ifrs
+      // fixtures build: the related-party derivation over the 054 TP
+      // extract feed + the ECL engine's own worksheet/run/movement
+      // reads + the impairment + going-concern register walks).
+      ifrsDisclosureQueries: (() => {
+        const audit = new AuditService(new DrizzleAuditStore());
+        const posting = new PostingService(audit, new PartnerSubledgerService());
+        return new IfrsDisclosureQueriesService(
+          new RelatedPartyService(audit, new TaxStatementsService()),
+          new EclService(audit, posting),
+          new ImpairmentService(audit, posting),
+          new GoingConcernService(audit),
+        );
+      })(),
       // PHASE-053 (W-64 — T-15, dated 2026-12-04): the depth surfaces —
       // the same direct-construction graph the __db__ fixtures build
       // (the forecast service carries the audit; the position + segment

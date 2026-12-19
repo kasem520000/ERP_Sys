@@ -51,6 +51,7 @@ const CATEGORIES: readonly ReportCategory[] = [
   "governance", // PHASE-058 (W-148 — T-15, D-22, dated 2026-12-09): the governance registers (the DSR register export with the SLA aging · the fraud case queue summary)
   "ai", // PHASE-064 (W-263 — T-15, dated 2026-12-18): the AI family's own registers (the tenant-admin review of the interactions · suggestions · cost over a period — the 058 governance category precedent's own shape)
   "growth", // PHASE-065 (W-274 — T-07, dated 2026-12-18): the growth family's own registers (the MRR/ARR revenue overview with the D-15 reconciliation tie · the churn/cohorts fold — the first PLATFORM-PLANE pair, D-14: the category's rows render on the platform console, never the tenant analytics area; PHASE-065 [W-275 — T-08, dated 2026-12-18]: the adoption pair joins — the feature-adoption fold over the usage_events telemetry register + the W-273 advisory health board read, the same platform plane)
+  "ifrs", // PHASE-066 (W-295 — T-09, D-11, dated 2026-12-19): the IFRS compliance disclosure pack — the FIVE disclosure contracts over the ifrs module's own registers (the related-party disclosure · the provision movements with the ECL lines · the impairment summary · the going-concern assessment · the ECL matrix), ALL tenant-plane (the D-11 letter: the plane marker law — no platform row in the family)
 ];
 
 const SOURCE_MODULES: readonly DataSourceModule[] = [
@@ -89,6 +90,11 @@ const SOURCE_MODULES: readonly DataSourceModule[] = [
   "localization", // PHASE-063 (W-237 — T-07, dated 2026-12-15): the localization registers' own reads (season_packs — the W-236 seasonal register with the budget-template lines + the Gregorian windows · season_demand_profiles — the 043 demand feed's per-(pack,item) uplift register; the surfaces the season-comparison contract reads verbatim with the same-kind LAG comparison folded inside the query)
   "ai", // PHASE-064 (W-263 — T-15, dated 2026-12-18): the ai module's own registers (ai_interactions — the append-only audit ledger of every model call · ai_suggestions — the D-05 staged-suggestions register · ai_cost_ledgers — the append-only cost ledger; the surfaces the activity-report contract reads verbatim with the per-(feature, period) cost folds inside the query)
   "growth", // PHASE-065 (W-274 — T-07, dated 2026-12-18): the growth module's own platform-guarded definer folds (erp.growth_mrr_fold — the MRR/ARR fold over subscription_invoices · erp.growth_churn_cohorts_fold — the churn + cohorts fold over subscriptions × tenants · erp.growth_revenue_reconcile — the D-15 line-by-line reconciliation; the 0243 slots the module's platform plane reads through the platform-scope UoW — the D-04 law; PHASE-065 [W-275 — T-08, dated 2026-12-18]: the module's plane widens over erp.growth_feature_adoption_fold — the 0244 adoption fold over usage_events — + the W-273 health board's own read over customer_health_scores, the same platform-scope class)
+  "ifrs_related_party", // PHASE-066 (W-295 — T-09, D-11, dated 2026-12-19): the ifrs module's related-party surface (related_party_relations — the IAS 24 typed relation graph + the 054 TP extract's per-partner-year folds over the partner-stamped CONTROL lines + the standing partner_balances read model) read verbatim by the ifrs.related-party-disclosure contract through the module's own RelatedPartyService.disclosure derivation — the DATA-SLOT law, zero parallel computation
+  "ifrs_provisions", // PHASE-066 (W-295 — T-09, D-11, dated 2026-12-19): the ifrs module's IAS 37 surface (provisions + the append-only provision_movements fact ledger with the engine's journal links, walked tenant-wide with the register's own briefs) BESIDE the EclService.movementSchedule feed (the COMPLETED ecl_runs' charge/release lines with the engine's own journal entry nos — the §2.10 linkage, never a second provisions ledger) — the ifrs.provision-movements contract's own surfaces
+  "ifrs_impairment", // PHASE-066 (W-295 — T-09, D-11, dated 2026-12-19): the ifrs module's IAS 36 surface (impairment_tests — the append-only result-row ledger read through the module's own ImpairmentService.listTests · the cgus + assets target briefs joined from the registers' own rows) — the ifrs.impairment-summary contract's own surface
+  "ifrs_going_concern", // PHASE-066 (W-295 — T-09, D-11, dated 2026-12-19): the ifrs module's IAS 1 surface (going_concern_assessments — the structured period-close assessment read through the module's own GoingConcernService.listAssessments + the fiscal_periods brief joined from the register's own row) — the ifrs.going-concern contract's own surface
+  "ifrs_ecl", // PHASE-066 (W-295 — T-09, D-11, dated 2026-12-19): the ifrs module's IFRS 9 surface (ecl_rates — the BR-113 evidenced-rate register + ecl_runs — the append-only run ledger with the matrix snapshots, both read through the module's own EclService.previewMatrix/listRuns/movementSchedule reads over the D-13 SQL-side aging fold) — the ifrs.ecl-matrix contract's own surface, never a second aging derivation
 ];
 
 const dataSourceSchema = z.object({
@@ -273,9 +279,46 @@ const MODULE_DATA_PHASE: Readonly<Record<DataSourceModule, number>> = Object.fre
   // silent count drift; the +2 skip past 64 is the plan's own numbering
   // — 064's ai module registered at 63, the growth window widened
   // straight to the phase's own number 65).
+  ifrs_related_party: 66, // PHASE-066 (W-295 — T-09, D-11, dated 2026-12-19):
+  // the ifrs module's related-party surface (related_party_relations —
+  // the IAS 24 typed relation graph + the 054 TP extract's per-partner-
+  // year folds + the standing partner_balances read model) read verbatim by
+  // the ifrs.related-party-disclosure contract through the module's own
+  // RelatedPartyService.disclosure derivation; the module's data phase is
+  // the master plan §0b's own declared data-source-module registration slot
+  // — the window 65 → 70 declared at T-09's wave per the plan's own letter
+  // "the window 65 → 70" (the five ifrs disclosure surfaces register at
+  // their own consecutive slots 66…70, the 060/063/064 widening precedent:
+  // the declared registration phase, never a silent count drift).
+  ifrs_provisions: 67, // PHASE-066 (W-295 — T-09, D-11, dated 2026-12-19): the
+  // ifrs module's IAS 37 surface (provisions + the append-only
+  // provision_movements fact ledger walked tenant-wide BESIDE the
+  // EclService.movementSchedule feed — the §2.10 linkage, never a second
+  // provisions ledger) read verbatim by the ifrs.provision-movements
+  // contract; the second of the five ifrs disclosure registration slots.
+  ifrs_impairment: 68, // PHASE-066 (W-295 — T-09, D-11, dated 2026-12-19): the
+  // ifrs module's IAS 36 surface (impairment_tests — the append-only
+  // result-row ledger read through the module's own ImpairmentService
+  // + the cgus/assets target briefs joined from the registers' own rows)
+  // read verbatim by the ifrs.impairment-summary contract; the third of
+  // the five ifrs disclosure registration slots.
+  ifrs_going_concern: 69, // PHASE-066 (W-295 — T-09, D-11, dated 2026-12-19):
+  // the ifrs module's IAS 1 surface (going_concern_assessments — the
+  // structured period-close assessment read through the module's own
+  // GoingConcernService.listAssessments + the fiscal_periods brief joined
+  // from the register's own row) read verbatim by the ifrs.going-concern
+  // contract; the fourth of the five ifrs disclosure registration slots.
+  ifrs_ecl: 70, // PHASE-066 (W-295 — T-09, D-11, dated 2026-12-19): the ifrs
+  // module's IFRS 9 surface (ecl_rates — the BR-113 evidenced-rate register
+  // + ecl_runs — the append-only run ledger with the matrix snapshots, both
+  // read through the module's own EclService.previewMatrix/listRuns reads
+  // over the D-13 SQL-side aging fold) read verbatim by the ifrs.ecl-matrix
+  // contract; the fifth of the five ifrs disclosure registration slots —
+  // the window's own head 70 per the master plan §0b's own letter "the
+  // window 65 → 70".
 });
 
-const REGISTERED_PHASE_WINDOW = 65; // PHASE-013 window, widened by the
+const REGISTERED_PHASE_WINDOW = 70; // PHASE-013 window, widened by the
 // delivering phases that registered contracts over real query surfaces:
 // 15 (industry reports) + 16 (the POS set) + 17 (distribution) + 18
 // (manufacturing) + 19 (CRM) + 26 (fixed assets) + 27 (notes/installments) +
@@ -341,7 +384,17 @@ const REGISTERED_PHASE_WINDOW = 65; // PHASE-013 window, widened by the
 // letter "the window 63 → 65" and the W-274 row's own number,
 // declared, never silent; the skip past 64 is the plan's own
 // numbering — 064's ai module registered at 63, so the growth window
-// widens straight to the phase's own number 65).
+// widens straight to the phase's own number 65) + 70 (the PHASE-066
+// declaration — the W-295 widening, dated 2026-12-19: the FIVE ifrs
+// disclosure contracts register over the ifrs module's own registers
+// (related_party_relations + the TP extract folds · provisions +
+// provision_movements BESIDE the ECL movement feed · impairment_tests ·
+// going_concern_assessments · ecl_rates + ecl_runs); the five ifrs
+// data-source modules register at their own consecutive slots 66…70 in
+// MODULE_DATA_PHASE the same increment — the master plan §0b's own
+// letter "the window 65 → 70" and the W-295 row's own number, declared,
+// never silent; ALL FIVE contracts tenant-plane per the D-11 plane-marker
+// law, every one riding the 0253-seeded ifrs.disclosures.read key).
 
 /** Financial reports must carry the §11 minimum assertion set (§16 checklist). */
 const FINANCIAL_MINIMUM_ASSERTIONS: Readonly<Record<string, readonly string[]>> = Object.freeze({

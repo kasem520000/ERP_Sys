@@ -313,6 +313,13 @@ export const ALL_KNOWN_PERMISSIONS: ReadonlySet<string> = new Set([
   "platform.quotas",
   "platform.backups",
   "sales.forecasts",
+  // PHASE-066 (W-295 — T-09, D-11, dated 2026-12-19): the ifrs
+  // disclosure pack's key (the same §12 convention — ALL FIVE contracts
+  // ride the 0253-seeded ifrs.disclosures.read key, matrix §3.42: OWNER +
+  // ACCOUNTANT + VIEWER, the D-10 law; NO new key — the sales.rebates
+  // one-key precedent; the W-134 mirror class: this reader's copy extends
+  // in the SAME increment as the contracts).
+  "ifrs.disclosures.read",
 ]);
 
 /** A full-grants RunContext (override permissions for the deny paths). */

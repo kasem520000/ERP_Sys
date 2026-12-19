@@ -1,0 +1,383 @@
+================================================================================
+PHASE-066 W-295 (T-09 — the disclosure contracts, D-11)
+— THE GATES + SPEC EVIDENCE (completed at THIS session)
+================================================================================
+
+SESSION DISCLOSURE: the wave AUTHORED at an earlier session (2026-12-19
+07:13–07:25 UTC — the five contracts + the queries service + the DB spec +
+the registry/catalog/pin wiring) that DIED BEFORE THE GATES RAN. THIS
+session verified the WIP intact (git status vs the dispatch's manifest
+exact; every registry hunk + all 18 count-bump sites read; zero stale
+164/65 live pins), ran the full gate set below, caught ONE class live
+(catch [a] — the known-permission catalog lag at THREE sites), repaired
+it in the SAME increment, and re-proved every affected suite on the final
+tree. THE WAVE'S CORE DELIVERABLES (the master plan's W-295 row, D-11):
+THE FIVE DISCLOSURE CONTRACTS (ifrs.related-party-disclosure — the
+W-287 derivation VERBATIM: the relation graph + the 054 TP extract's
+per-partner-year folds + the standing partner_balances read ·
+ifrs.provision-movements — the tenant-wide append-only walk BESIDE the
+EclService.movementSchedule feed, the §2.10 linkage, never a second
+provisions ledger · ifrs.impairment-summary — the append-only
+result-row ledger's own walk with the target briefs · ifrs.going-concern
+— the assessment register's own walk with the D-16 disclosure-shape law
+· ifrs.ecl-matrix — the BR-113 worksheet + the COMPLETED runs' matrix
+snapshots, every rate's citation riding) + THE REGISTRY 164 → 169 (ALL
+PIN SITES TOGETHER at the wave — 16 live count sites re-anchored across
+the 14 count-bumped DB specs + the three unit readers) + THE §13 WINDOW
+65 → 70 DECLARED (the FIVE ifrs data-source modules registering at
+their own consecutive slots 66…70: ifrs_related_party · ifrs_provisions
+· ifrs_impairment · ifrs_going_concern · ifrs_ecl) + THE BILINGUAL
+RENDERING (every contract bilingual, AR/EN titles + the bilingual
+block-on-fail assertions) + THE PLANE MARKERS (ALL FIVE tenant-plane,
+the D-11 letter: no platform row in the family) — ALL FIVE riding the
+0253-seeded ifrs.disclosures.read key (matrix §3.42: OWNER +
+ACCOUNTANT + VIEWER — the D-10 law; NO new key — the drift 494 = 494
+standing). All outputs below are the LIVE CLI output of THIS session
+(2026-12-19).
+
+--------------------------------------------------------------------------------
+0. THE DISCLOSURE DB SPEC — disclosure-reports.db.spec.ts (the D-11
+   acceptance's own letter), dedicated tenant
+   29502950-0295-4295-8295-295029502950 (the W-287…W-294 precedent —
+   never pollute shared goldens)
+--------------------------------------------------------------------------------
+run: NODE_OPTIONS=--max-old-space-size=2560 pnpm --filter @erp/api test:db
+     src/__db__/ifrs/disclosure-reports.db.spec.ts
+
+ ✓ src/__db__/ifrs/disclosure-reports.db.spec.ts (8 tests) 697ms
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+
+re-run on the FINAL tree after the catch [a] repair (the repair touches
+the boot-validation catalogs, never the spec's own surface):
+
+ ✓ src/__db__/ifrs/disclosure-reports.db.spec.ts (8 tests) 708ms
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+
+the eight (the world built through the REAL services — the demo-of-record
+discipline: the W-287 relation graph + the partner-stamped CONTROL lines
+over the standing engine · one recognized IAS 37 provision with its use
+movement through the W-292 engine · one posted IAS 36 asset test through
+the W-290 engine with its loss journal · the two going-concern
+assessments [a GOING_CONCERN completed + a MATERIAL_UNCERTAINTY with its
+authored draft, the W-293 register] · the three-bucket ECL world with
+its COMPLETED run through the W-294 engine + the post-run unrated 61_90
+invoice — the BR-113 worksheet's own honest missing-evidence arm):
+ S1 THE REGISTRATION — the FIVE contracts validate against the boot
+    rule's known-permission catalog (registry 164 → 169; the window
+    65 → 70 — the five ifrs data-source modules register at 66…70; all
+    five tenant-plane on ifrs.disclosures.read)
+ S2 THE RELATED-PARTY DISCLOSURE — the derivation's own shape: the
+    related counterparty's per-year fold + standing balance + the
+    non-partner KMP relation; the DRAFT-relation partner appears
+    NOWHERE (the scoping law — unapproved facts are not facts)
+ S3 THE PROVISION MOVEMENTS — the append-only walk with the engine's
+    journal entry nos BESIDE the ECL charge line (the §2.10 linkage) +
+    the kind↔sign + walk-tie assertions PASS
+ S4 THE IMPAIRMENT SUMMARY — the posted test's own row (the target
+    brief + the loss 4,000) + the vocabulary + nonnegative assertions
+ S5 THE GOING-CONCERN SUMMARY — both assessments render with the
+    period brief + the D-16 disclosure-shape law PASS
+ S6 THE ECL MATRIX — the BR-113 worksheet (three rated buckets ×
+    their citations) + the honest MISSING_RATE row (the post-run
+    unrated 61_90 exposure) + the run's matrix snapshot group + the
+    standing/delta totals + the citation law PASS
+ S7 THE PERMISSION FLOOR — a session without ifrs.disclosures.read is
+    refused at the run seam (all five ride the one key)
+ S8 THE TENANT-ISOLATION FLOOR — the empty neighbor tenant
+    (29502950-…29ff) renders the honest empty registers on every one of
+    the five contracts (RLS by construction)
+
+--------------------------------------------------------------------------------
+1. THE REGRESSION SPECS (each its own embedded-postgres run — the
+   full ifrs family + the 14 count-bumped families + the tenancy pair
+   + the standing neighbors, the pins moved 164 → 169)
+--------------------------------------------------------------------------------
+--- the ifrs family (the W-287…W-294 standing suites, all LIVE) ---
+ ✓ src/__db__/ifrs/ecl.db.spec.ts (10 tests) 662ms
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+ ✓ src/__db__/ifrs/going-concern.db.spec.ts (12 tests) 582ms
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+ ✓ src/__db__/ifrs/provisions.db.spec.ts (14 tests) 932ms
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
+ ✓ src/__db__/ifrs/goodwill.db.spec.ts (13 tests) 594ms
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+ ✓ src/__db__/ifrs/impairment.db.spec.ts (15 tests) 737ms
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+ ✓ src/__db__/ifrs/grants.db.spec.ts (15 tests) 706ms
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+ ✓ src/__db__/ifrs/related-party.db.spec.ts (10 tests) 530ms
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+ ✓ src/__db__/ifrs/held-for-sale.db.spec.ts (19 tests) 654ms
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+--- the 14 count-bumped families (every live 164-pin site re-anchored
+    164 → 169 with its dated W-295 note, ALL PIN SITES TOGETHER — the
+    W-189/W-292 catch [e] law honored) ---
+ ✓ src/__db__/reporting/golden.spec.ts (6 tests) 386ms
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+ ✓ src/__db__/reporting/industry-018.spec.ts (11 tests) 835ms
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+ ✓ src/__db__/reporting/industry-019.spec.ts (11 tests) 823ms
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+ ✓ src/__db__/accounting/depth-reports.db.spec.ts (10 tests) 527ms
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+ ✓ src/__db__/ai/activity-report.db.spec.ts (5 tests) 128ms
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+ ✓ src/__db__/analytics/reports.db.spec.ts (6 tests) 297ms
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+ ✓ src/__db__/api_platform/proof-pack.db.spec.ts (12 tests) 296ms
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+ ✓ src/__db__/payments/proof-pack.db.spec.ts (15 tests) 985ms
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+ ✓ src/__db__/cmms/cmms-reports.db.spec.ts (8 tests) 539ms
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+ ✓ src/__db__/governance/reports.db.spec.ts (7 tests) 230ms
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+ ✓ src/__db__/localization/season-comparison.db.spec.ts (5 tests) 152ms
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+ ✓ src/__db__/localization/yemen-worksheets.db.spec.ts (6 tests) 257ms
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+ ✓ src/__db__/quality/quality-reviews-hazards.db.spec.ts (8 tests) 324ms
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+ ✓ src/__db__/trade/trade-reports.db.spec.ts (7 tests) 253ms
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+--- the tenancy pair + the standing neighbors (the honest chain
+    103/80 UNCHANGED this wave — no migration, no template delta) ---
+ ✓ src/__db__/tenancy-provisioning.db.spec.ts (4 tests) 1107ms
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+--- tenancy-http.db.spec.ts (the full-app boot twin) — THE LIVE CATCH
+    [a] + THE REPAIRED RE-PROOF: the first run refused at the Nest app
+    boot (ContractValidationError: the registry failed validation — 5
+    contract problems, every one of the FIVE ifrs contracts requiring
+    the unknown permission 'ifrs.disclosures.read' [matrix §12 rule]
+    — the ReportingModule boot catalog lagged the wave; 16 tests
+    SKIPPED, the W-170 verdict parsed RED from the summary despite
+    EXIT=0) → repaired in the SAME increment (the three catalog sites,
+    catch [a] below) → the re-run GREEN:
+ ✓ src/__db__/tenancy-http.db.spec.ts (16 tests) 3734ms
+ Test Files  1 passed (1)
+      Tests  16 passed (16)
+ ✓ src/__db__/accounting/closing-checklist.db.spec.ts (9 tests) 796ms
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+ ✓ src/__db__/pos/gift-card-liability.db.spec.ts (4 tests) 722ms
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+
+--------------------------------------------------------------------------------
+2. THE UNIT BATTERY (the touched family + the pin twins + the three
+   repaired catalog readers, the final tree)
+--------------------------------------------------------------------------------
+run: NODE_OPTIONS=--max-old-space-size=2560 pnpm --filter @erp/api test
+     src/modules/ifrs/__tests__/
+     src/modules/reporting/__tests__/reporting-unit.spec.ts
+     src/modules/reporting/__tests__/report-pack-wiring.spec.ts
+     src/modules/consolidation/__tests__/consolidation-contracts.spec.ts
+     src/infra/db/migrations.spec.ts
+     src/modules/localization/__tests__/jofotara.spec.ts
+
+ ✓ src/modules/reporting/__tests__/reporting-unit.spec.ts (42 tests) 82ms
+ ✓ src/infra/db/migrations.spec.ts (4 tests) 50ms
+ ✓ src/modules/ifrs/__tests__/provisions.spec.ts (33 tests) 27ms
+ ✓ src/modules/ifrs/__tests__/impairment.spec.ts (30 tests) 24ms
+ ✓ src/modules/ifrs/__tests__/grants.spec.ts (40 tests) 24ms
+ ✓ src/modules/ifrs/__tests__/ecl.spec.ts (23 tests) 19ms
+ ✓ src/modules/ifrs/__tests__/asset-extensions.spec.ts (26 tests) 18ms
+ ✓ src/modules/ifrs/__tests__/going-concern.spec.ts (27 tests) 17ms
+ ✓ src/modules/ifrs/__tests__/goodwill.spec.ts (20 tests) 16ms
+ ✓ src/modules/ifrs/__tests__/related-party.spec.ts (27 tests) 16ms
+ ✓ src/modules/localization/__tests__/jofotara.spec.ts (17 tests) 12ms
+ ✓ src/modules/consolidation/__tests__/consolidation-contracts.spec.ts (6 tests) 15ms
+ ✓ src/modules/reporting/__tests__/report-pack-wiring.spec.ts (5 tests) 5ms
+ Test Files  13 passed (13)
+      Tests  300 passed (300)
+
+(the reporting-unit battery 42 includes the registry meta-tests: the
+169-count + the 169-snapshot + the §13 window reader + the registry
+validation against the spec's own KNOWN catalog — the catalog the catch
+[a] repair extends in the SAME increment; the consolidation battery 6
+includes its own 169 registry validation against ITS repaired catalog;
+the report-pack-wiring battery 5 includes the 169 wiring pin; the eight
+ifrs batteries + jofotara carry the NINE ROUTE_PERMISSIONS 1,907 pins —
+all re-proven; the migrations battery 4 = the chain-from-zero pins at
+the 0259 head, UNCHANGED this wave)
+
+--------------------------------------------------------------------------------
+3. THE API TYPECHECK (the heap-2560 law; re-run on the final tree
+   after the catch [a] repair)
+--------------------------------------------------------------------------------
+run: NODE_OPTIONS=--max-old-space-size=2560 pnpm --filter @erp/api typecheck
+
+ > @erp/api@0.1.0 typecheck /home/z/ERP_Sys/apps/api
+ > tsc --noEmit -p tsconfig.json
+(no output — EXIT=0; first run on the authored WIP EXIT=0, the final-tree
+re-run after the repair EXIT=0)
+
+--------------------------------------------------------------------------------
+4. THE LINT (the touched TypeScript files — 30 files: the 24 modified
+   + the 6 new registry/ifrs files)
+--------------------------------------------------------------------------------
+run: npx eslint <the touched files> (from apps/api)
+(no output — 0 problems, EXIT=0; the 24 modified files + the new
+registry/ifrs directory [the 5 contracts + ifrs-disclosure-queries.ts]
+linted in two passes, both clean)
+
+--------------------------------------------------------------------------------
+5. THE CLIS
+--------------------------------------------------------------------------------
+--- pnpm check:permissions-drift ---
+[permissions-drift] OK — matrix 494 keys, seed 494 keys
+(494 = 494 UNCHANGED — the five disclosure contracts ride the
+ 0253-seeded ifrs.disclosures.read key [keys-seed-first, the W-286
+ foundation]; this wave's contracts are the key's FIRST consumers, the
+ ONE consumer class; CONSUMED never re-registered — zero route
+ consumers this wave, the contracts render through the report engine's
+ own permission gate)
+
+--- pnpm docs:validate ---
+35/35 checks passed.
+(REPORT_CATALOG's W-295 rows: the D-11 block + the five table rows +
+ the §13 phase-registry row + the Status header — ALL PIN SITES
+ TOGETHER; ENTITY_CATALOG 515 + TENANT_TABLES_REGISTRY 477 UNCHANGED —
+ zero table delta this wave: the contracts read the standing 0249…0252
+ registers, no new surface)
+
+--- pnpm check:id-ledger ---
+[check-id-ledger] implemented: G 79 · INV 45 · BR 108 | reservations: 9
+phases, 9 ids | phase docs scanned: 68 (95 claim ids, 2517 reference ids)
+[check-id-ledger] 0 errors, 0 warning(s) — OK
+(G 79 · INV 45 · BR 108 unchanged — the G-81…G-84 + BR-109…113 claims
+ land ATOMIC with the W-296 goldens writer per D-09, لا كتابة خارجها)
+
+--- pnpm check:i18n-parity ---
+== i18n key parity: ar=11778 keys, en=11778 keys ==
+ar/en catalogs at 100% key parity; no empty values.
+(11,778 = 11,778 UNCHANGED — the five contracts are bilingual AT THE
+ CONTRACT SHAPE [the bilingual titles + the bilingual block-on-fail
+ assertion texts carried in-code, the kit's own bilingual law]; the
+ W-297 web workspace wave owns the family's AR/EN catalog keys)
+
+--------------------------------------------------------------------------------
+6. THE REGISTRY + THE WINDOW (the wave's own numbers, grep-verified)
+--------------------------------------------------------------------------------
+THE REGISTRY 164 → 169 (+5 ifrs disclosure: ifrs.related-party-
+disclosure · ifrs.provision-movements · ifrs.impairment-summary ·
+ifrs.going-concern · ifrs.ecl-matrix). ALL PIN SITES TOGETHER at the
+wave: 16 live count sites re-anchored across the 14 count-bumped DB
+specs + the reporting-unit reader (3 sites) + report-pack-wiring (1) +
+consolidation-contracts (2) — every one carrying its dated W-295 note
+(the W-189/W-292 catch [e] law). grep-verified: ZERO stale 164 live
+pins anywhere (toEqual/toBe/toHaveLength), the historical 164s are
+frozen dated comments only.
+THE §13 WINDOW 65 → 70 DECLARED (REGISTERED_PHASE_WINDOW = 70): the
+FIVE ifrs data-source modules register at their own consecutive slots
+66…70 (ifrs_related_party 66 · ifrs_provisions 67 · ifrs_impairment
+68 · ifrs_going_concern 69 · ifrs_ecl 70 — MODULE_DATA_PHASE), the
+master plan §0b's own letter "the window 65 → 70" and the W-295 row's
+own number, declared, never silent. The `ifrs` category registers in
+CATEGORIES (the growth precedent's own shape); the five
+DataSourceModule kinds ride the DataSourceDecl schema (module
+registered → contract validates).
+THE PLANE MARKERS: ALL FIVE contracts tenant-plane (plane: "tenant",
+the D-11 letter — no platform row in the family; the D-14 plane marker
+law's own tenant default).
+THE §12 KEY LAW: ALL FIVE on ifrs.disclosures.read (matrix §3.42:
+OWNER + ACCOUNTANT + VIEWER — the D-10 law; NO new key; the
+sales.rebates one-key precedent at its widest: FIVE contracts, ONE
+key). The __db__/reporting/fixtures.ts shared catalog extended in the
+SAME increment (the authoring's own act) — and the three static
+catalog copies extended by the catch [a] repair (below).
+
+--------------------------------------------------------------------------------
+7. THE ROUTES (UNCHANGED — zero routes this wave)
+--------------------------------------------------------------------------------
+ROUTE_PERMISSIONS 1,907 UNCHANGED (the W-294 nine-route extension
+stands; this wave adds ZERO routes — the five contracts render through
+the standing report-engine run seam [POST /reports/runs], the
+ifrs.disclosures.read key consumed at the report contract's own
+permission gate). ALL NINE count pins re-proven LIVE in the unit
+battery (jofotara + related-party + grants + asset-extensions +
+impairment + goodwill + provisions + going-concern + ecl), grep-
+verified: toHaveLength(1_907) ×9, ZERO stale 1_898 live pins.
+
+--------------------------------------------------------------------------------
+8. THE REGISTRY VALIDATION CATALOGS (the catch [a] repair surface —
+   every static known-permission catalog the registry validates
+   against, exhaustive-swept)
+--------------------------------------------------------------------------------
+The registry validates against FOUR static catalogs; the wave's authoring had
+extended ONE (the __db__ shared fixtures — the DB specs' own), the
+catch [a] repair extended the other THREE static copies in the SAME
+increment:
+ - apps/api/src/__db__/reporting/fixtures.ts ALL_KNOWN_PERMISSIONS —
+   extended by the authoring (ifrs.disclosures.read present; every
+   DB-spec registry validation green above)
+ - apps/api/src/modules/reporting/reporting.module.ts
+   KNOWN_PERMISSION_KEYS (THE BOOT RULE — the full-app Nest boot
+   validates the registry at onModuleInit) — extended by the catch [a]
+   repair; re-proven by the tenancy-http full-app boot 16/16
+ - apps/api/src/modules/reporting/__tests__/reporting-unit.spec.ts
+   KNOWN (the registry meta-test's own copy) — extended by the catch
+   [a] repair; re-proven 42/42
+ - apps/api/src/modules/consolidation/__tests__/
+   consolidation-contracts.spec.ts KNOWN_PERMISSIONS (the §10 reader's
+   own copy, the W-146 law at the claim site) — extended by the catch
+   [a] repair; re-proven 6/6
+ (the identity permissions-drift.ts matrix carries the key since the
+  0253 seed — 494 = 494; no fifth copy exists — the exhaustive sweep
+  ran over every ai.audit.view/growth.analytics.view catalog marker,
+  the §12 precedent keys)
+
+--------------------------------------------------------------------------------
+9. THE CATCHES (every one disclosed, repaired + re-proven in the
+   SAME increment)
+--------------------------------------------------------------------------------
+[a] THE KNOWN-PERMISSION CATALOG-LAG CLASS (one class, THREE static
+    catalog sites, caught LIVE by the tenancy-http DB run's full-app
+    boot): the wave's authoring extended the __db__ shared fixtures
+    catalog (ALL_KNOWN_PERMISSIONS) but NOT the three static catalog
+    copies the registry validates against OUTSIDE the __db__ plane —
+    the ReportingModule boot set (KNOWN_PERMISSION_KEYS), the
+    reporting-unit registry meta-test's KNOWN set, and the
+    consolidation-contracts spec's KNOWN_PERMISSIONS. The first
+    tenancy-http run refused at the Nest app boot:
+    «ContractValidationError: report contract registry failed
+    validation: 5 contract problems: report 'ifrs.related-party-
+    disclosure' requires unknown permission 'ifrs.disclosures.read'
+    (matrix §12 rule); … all five contracts …» — 16 tests SKIPPED,
+    the suite RED under the W-170 parsed-verdict law (Test Files 1
+    failed; the standing EXIT=0 pathology never trusted). THE W-189
+    boot-set-lag class + the W-146 reader-travels-with-writer law.
+    Repaired in the SAME increment (the key added to all three
+    catalogs, each with its dated W-295 note) and re-proven LIVE:
+    tenancy-http 16/16 + the unit battery 300/300 (the two repaired
+    spec catalogs green inside it) + typecheck EXIT=0 + lint 0
+    problems + the disclosure DB spec 8/8 re-run on the final tree.
+    The exhaustive catalog sweep (§8 above) verified no fourth copy
+    exists — the class is closed at this wave.
+
+NOT production approval — تسليم لا قبول.

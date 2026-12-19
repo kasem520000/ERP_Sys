@@ -366,6 +366,32 @@ import { growthChurnCohortsContract } from "./growth/churn-cohorts.contract";
 // precedent's platformDriven exemption class).
 import { growthFeatureAdoptionContract } from "./growth/feature-adoption.contract";
 import { growthCustomerHealthContract } from "./growth/customer-health.contract";
+// PHASE-066 (W-295 — T-09, D-11, dated 2026-12-19) · the IFRS
+// compliance disclosure pack (REPORT_CATALOG's PHASE-066 rows; the
+// registry 164 → 169 — ALL PIN SITES TOGETHER at the wave, the W-275
+// pattern; the §13 window 65 → 70 declared in the same increment per
+// the master plan §0b's own letter "the window 65 → 70" — the FIVE
+// ifrs data-source modules register at their own consecutive slots
+// 66…70): the FIVE disclosure contracts over the ifrs module's own
+// registers — the related-party disclosure (the W-287 derivation
+// VERBATIM: the relation graph + the 054 TP extract's per-partner-
+// year folds + the standing partner_balances read) · the provision
+// movements (the tenant-wide provision_movements walk BESIDE the
+// EclService.movementSchedule feed — the §2.10 linkage, never a
+// second provisions ledger) · the impairment summary (the append-
+// only result-row ledger's own walk with the target briefs) · the
+// going-concern assessment (the register's own walk with the period
+// brief + the D-16 disclosure-shape law re-proven) · the ECL matrix
+// (the BR-113 worksheet + the COMPLETED runs' matrix snapshots, every
+// rate's citation riding) — ALL FIVE tenant-plane (the D-11 plane-
+// marker law) and riding the 0253-seeded ifrs.disclosures.read key
+// (matrix §3.42: OWNER + ACCOUNTANT + VIEWER — the D-10 law; NO new
+// key — the drift 494 unchanged).
+import { ifrsRelatedPartyDisclosureContract } from "./ifrs/related-party-disclosure.contract";
+import { ifrsProvisionMovementsContract } from "./ifrs/provision-movements.contract";
+import { ifrsImpairmentSummaryContract } from "./ifrs/impairment-summary.contract";
+import { ifrsGoingConcernContract } from "./ifrs/going-concern.contract";
+import { ifrsEclMatrixContract } from "./ifrs/ecl-matrix.contract";
 
 export const REPORT_CONTRACTS: readonly ReportContract[] = Object.freeze([
   // §1 financial statements
@@ -757,6 +783,17 @@ export const REPORT_CONTRACTS: readonly ReportContract[] = Object.freeze([
   // platform-scope UoW (the D-04 law).
   growthFeatureAdoptionContract,
   growthCustomerHealthContract,
+  // PHASE-066 (W-295 — T-09, dated 2026-12-19): the IFRS compliance
+  // disclosure pack — the FIVE disclosure contracts (the registry
+  // 164 → 169, ALL PIN SITES TOGETHER at the wave; the window 65 → 70
+  // declared — the five ifrs data-source modules register at 66…70):
+  // all tenant-plane, all on ifrs.disclosures.read, every figure the
+  // ifrs module's own registers + derivations (the DATA-SLOT law).
+  ifrsRelatedPartyDisclosureContract,
+  ifrsProvisionMovementsContract,
+  ifrsImpairmentSummaryContract,
+  ifrsGoingConcernContract,
+  ifrsEclMatrixContract,
 ]);
 
 export { validateRegistry, registrySnapshot, searchRegistrySnapshot } from "./runtime";

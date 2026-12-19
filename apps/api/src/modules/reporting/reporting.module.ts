@@ -323,6 +323,16 @@ const KNOWN_PERMISSION_KEYS: ReadonlySet<string> = new Set([
   // boot-set-lag class honored: this copy extends in the SAME increment
   // as the contracts).
   "growth.analytics.view",
+  // PHASE-066 (W-295 — T-09, dated 2026-12-19): the FIVE ifrs disclosure
+  // contracts' key (the same §12 module-register convention — ALL FIVE
+  // contracts ride the 0253-seeded ifrs.disclosures.read key, matrix
+  // §3.42: OWNER + ACCOUNTANT + VIEWER, the D-10 law; NO new key — the
+  // sales.rebates one-key precedent; the W-189 boot-set-lag class
+  // caught LIVE by the tenancy-http DB run's app boot at this wave's
+  // gates — the authoring had extended the __db__ fixtures' shared
+  // catalog but not this boot copy; repaired + re-proven in the SAME
+  // increment).
+  "ifrs.disclosures.read",
 ]);
 
 @Module({
