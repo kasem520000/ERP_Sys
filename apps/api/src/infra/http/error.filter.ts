@@ -804,6 +804,17 @@ import {
   GrantReleaseSeqInvalidError,
   GrantStatusInvalidError,
   GrantVestingInvalidError,
+  GoodwillAccumulatedReadOnlyError,
+  GoodwillAllocationNotFoundError,
+  GoodwillAllocationReasonRequiredError,
+  GoodwillAllocationStateError,
+  GoodwillAmountInvalidError,
+  GoodwillAnnualTestScheduleInvalidError,
+  GoodwillAnnualTestStateError,
+  GoodwillCodeConflictError,
+  GoodwillCodeInvalidError,
+  GoodwillNotFoundError,
+  GoodwillStatusInvalidError,
   HfsAmountInvalidError,
   HfsClockExpiredError,
   HfsCriteriaIncompleteError,
@@ -2514,6 +2525,51 @@ function domainStatus(error: DomainError): number {
     error instanceof ImpairmentChecklistIncompleteError ||
     error instanceof ImpairmentEvidenceRequiredError ||
     error instanceof ImpairmentAmountInvalidError
+  ) {
+    return HttpStatus.UNPROCESSABLE_ENTITY;
+  }
+  // PHASE-066 (W-291 — T-06, CR-42): the goodwill register family's
+  // conflict family — **THE READ-ONLY FOLD REFUSAL** (an act carrying
+  // the accumulated-impairment figure refuses typed with ZERO writes:
+  // the column moves only through the W-290 engine's posted
+  // allocation rungs, never a direct edit, never a fabricated opening
+  // balance) + the code conflict (the register's own tenant-unique
+  // floor) + the status ladder (the DRAFT-only edit; the ACTIVE
+  // terminal never re-enters — the D-03 register law) + the
+  // allocation state floors (only an ACTIVE row moves between units;
+  // only an ACTIVE CGU carries goodwill; the no-op re-allocation; the
+  // window-close absence) + the annual-test state floors (the cadence
+  // rides an ACTIVE row; the pinned-CGU sweep rides an approved unit).
+  if (
+    error instanceof GoodwillCodeConflictError ||
+    error instanceof GoodwillStatusInvalidError ||
+    error instanceof GoodwillAllocationStateError ||
+    error instanceof GoodwillAccumulatedReadOnlyError ||
+    error instanceof GoodwillAnnualTestStateError
+  ) {
+    return HttpStatus.CONFLICT;
+  }
+  // PHASE-066 (W-291 — T-06): the goodwill register family's honest
+  // not-founds (A7 parity — unknown and foreign render identically
+  // under RLS, no existence oracle: the register row and the
+  // allocation window planes).
+  if (
+    error instanceof GoodwillNotFoundError ||
+    error instanceof GoodwillAllocationNotFoundError
+  ) {
+    return HttpStatus.NOT_FOUND;
+  }
+  // PHASE-066 (W-291 — T-06): the goodwill register family's floors
+  // (422 — the code shape, the gross-amount shape, **THE ALLOCATION
+  // RATIONALE LAW** [no membership change without its documented
+  // reason — the D-15 movement-history law], and **THE ANNUAL-TEST
+  // DUE-DATE FLOOR** [a real calendar date — the tenant's own
+  // cadence, never a guessed default]).
+  if (
+    error instanceof GoodwillCodeInvalidError ||
+    error instanceof GoodwillAmountInvalidError ||
+    error instanceof GoodwillAllocationReasonRequiredError ||
+    error instanceof GoodwillAnnualTestScheduleInvalidError
   ) {
     return HttpStatus.UNPROCESSABLE_ENTITY;
   }

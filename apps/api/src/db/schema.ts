@@ -17342,12 +17342,59 @@ export const goodwillRecords = pgTable(
     })
       .notNull()
       .default("0"),
+    /** PHASE-066 (0257 §2; D-07 — the annual-test due-date register):
+     * the tenant's own scheduling act sets the cadence (NULL = not
+     * yet scheduled, the honest unscheduled record — never a default
+     * date); the annual test over zero goodwill completes with the
+     * honest no-balances result; test-only, NO amortization. */
+    nextAnnualTestAt: date("next_annual_test_at"),
     status: varchar("status", { length: 20 }).notNull().default("DRAFT"),
   },
   (table) => [
     uniqueIndex("uq_goodwill_records_id_tenant").on(table.id, table.tenantId),
     uniqueIndex("uq_goodwill_records_tenant_code").on(table.tenantId, table.code),
     index("ix_goodwill_records_tenant_cgu").on(table.tenantId, table.cguId, table.status),
+    index("ix_goodwill_records_tenant_annual_test")
+      .on(table.tenantId, table.nextAnnualTestAt)
+      .where(sql`${table.nextAnnualTestAt} IS NOT NULL`),
+  ],
+);
+
+/** PHASE-066 (0257 §1; D-15 — the append-only allocation history): the
+ * goodwill→CGU allocation ledger (the 0256 cgu_asset_allocations
+ * pattern verbatim) — one row per window (effective_from..effective_to,
+ * NULL to = the current membership) with the REQUIRED documented
+ * rationale on every membership change; the window close is the single
+ * sanctioned UPDATE (effective_to ONCE, the guarded service law), the
+ * identity facts are INSERT-only, NO app-role DELETE; the
+ * reallocation act requires the ifrs.impairment.approve authority at
+ * the W-291 service (a CGU's membership IS its definition — the
+ * goodwill row's unit is the impairment-relevant fact). */
+export const goodwillCguAllocations = pgTable(
+  "goodwill_cgu_allocations",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    goodwillId: uuid("goodwill_id").notNull(),
+    cguId: uuid("cgu_id").notNull(),
+    effectiveFrom: timestamp("effective_from", { withTimezone: true, mode: "string" })
+      .notNull()
+      .defaultNow(),
+    effectiveTo: timestamp("effective_to", { withTimezone: true, mode: "string" }),
+    reason: text("reason").notNull(),
+  },
+  (table) => [
+    uniqueIndex("uq_goodwill_cgu_allocations_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_goodwill_cgu_allocations_open_window")
+      .on(table.tenantId, table.goodwillId)
+      .where(sql`${table.effectiveTo} IS NULL`),
+    index("ix_goodwill_cgu_allocations_tenant_cgu_current").on(table.tenantId, table.cguId),
+    index("ix_goodwill_cgu_allocations_tenant_goodwill").on(
+      table.tenantId,
+      table.goodwillId,
+      table.effectiveFrom,
+    ),
   ],
 );
 

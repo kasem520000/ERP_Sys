@@ -32,6 +32,15 @@
  * the BR-109 capped reversal (the G-82 shape); the goodwill rows are
  * READ/allocated against only — the register itself is W-291's own).
  *
+ * PHASE-066 (W-291 — T-06, CR-42): THE GOODWILL FAMILY joins —
+ * GoodwillService + GoodwillController (the IFRS 3 register: the
+ * empty-capable records with the CGU allocation windows [the D-15
+ * append-only ledger, the 0256 pattern verbatim] + the annual-test
+ * scheduling [the tenant's own cadence + the honest no-balances
+ * sweep] + the read-only tie check with the W-290 machinery; test-only,
+ * NO amortization — the register posts NOTHING, the W-290 impairment
+ * acts own every goodwill journal).
+ *
  * THE IMPORT LAW (the localization module's own precedent): the family
  * now carries THREE module imports — TaxModule, whose exported
  * TaxStatementsService (the 054 TP extract feed, X-13) is the
@@ -64,10 +73,12 @@ import { GrantsService } from "./application/grants-service";
 import { AssetExtensionsService } from "./application/asset-extensions-service";
 import { CguService } from "./application/cgu-service";
 import { ImpairmentService } from "./application/impairment-service";
+import { GoodwillService } from "./application/goodwill-service";
 import { RelatedPartyController } from "./presentation/related-party.controller";
 import { GrantsController } from "./presentation/grants.controller";
 import { AssetExtensionsController } from "./presentation/asset-extensions.controller";
 import { CgusController, ImpairmentTestsController } from "./presentation/impairment.controller";
+import { GoodwillController } from "./presentation/goodwill.controller";
 
 @Module({
   imports: [AccountingModule, AuditModule, TaxModule, FixedAssetsModule],
@@ -77,6 +88,7 @@ import { CgusController, ImpairmentTestsController } from "./presentation/impair
     AssetExtensionsController,
     CgusController,
     ImpairmentTestsController,
+    GoodwillController,
   ],
   providers: [
     RelatedPartyService,
@@ -84,6 +96,7 @@ import { CgusController, ImpairmentTestsController } from "./presentation/impair
     AssetExtensionsService,
     CguService,
     ImpairmentService,
+    GoodwillService,
   ],
   exports: [
     RelatedPartyService,
@@ -91,6 +104,7 @@ import { CgusController, ImpairmentTestsController } from "./presentation/impair
     AssetExtensionsService,
     CguService,
     ImpairmentService,
+    GoodwillService,
   ],
 })
 export class IfrsModule {}

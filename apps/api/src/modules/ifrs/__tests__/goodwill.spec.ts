@@ -1,0 +1,645 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+import { ROUTE_PERMISSIONS } from "../../../infra/auth/route-permissions";
+import {
+  GoodwillService,
+  goodwillAnnualDateFloor,
+  goodwillAmountFloor,
+  goodwillCodeFloor,
+  goodwillReasonFloor,
+} from "../application/goodwill-service";
+import {
+  GoodwillAccumulatedReadOnlyError,
+  GoodwillAllocationReasonRequiredError,
+  GoodwillAllocationStateError,
+  GoodwillAnnualTestScheduleInvalidError,
+  GoodwillAnnualTestStateError,
+  GoodwillCodeConflictError,
+  GoodwillCodeInvalidError,
+  GoodwillNotFoundError,
+  GoodwillStatusInvalidError,
+} from "../domain/ifrs-errors";
+import type {
+  GoodwillAllocationRow,
+  GoodwillRow,
+  InsertGoodwillInput,
+} from "../infrastructure/goodwill.store";
+import type { CguRow } from "../infrastructure/cgu.store";
+
+/**
+ * PHASE-066 (W-291 — T-06, CR-42, L2-05/IFRS 3) ·
+ * `goodwill.spec` — THE GOODWILL REGISTER SERVICE's unit battery (the
+ * unit law: no DB, no Nest container — the impairment.spec precedent:
+ * the store planes + the CGU read faked, the service constructed
+ * direct with the audit mock):
+ *
+ * - (i) the pure floors (the code shape, the gross-amount shape, the
+ *   allocation rationale law, the annual-test due-date calendar
+ *   floor);
+ * - (ii) **THE AUTHORING ACT** (the DRAFT-CGU refusal — the D-15 gate;
+ *   the code conflict; the row lands DRAFT with its FIRST allocation
+ *   window OPEN; **THE READ-ONLY FOLD REFUSAL** — a create act
+ *   carrying the accumulated figure refuses typed with ZERO writes,
+ *   never a fabricated opening balance);
+ * - (iii) **THE STATUS LADDER** (the DRAFT-only metadata edit; the
+ *   activate act's CGU re-validation; the RETIRED terminal; the
+ *   read-only fold refusal on the edit plane);
+ * - (iv) **THE D-15 REALLOCATION ACT** (the ACTIVE-row floor, the
+ *   DRAFT-CGU floor, the no-op refusal, the window close ONCE + the
+ *   pointer move + the successor insert — the append-only window
+ *   model);
+ * - (v) **THE SCHEDULING ACT** (the calendar floor; the ACTIVE-only
+ *   floor);
+ * - (vi) **THE EMPTY-CAPABLE ANNUAL SWEEP (D-07's own proof)** — the
+ *   annual test over zero goodwill COMPLETES with the explicit EMPTY
+ *   result (the register scope + the CGU scope) with the honest zero
+ *   aggregate, never a fabricated balance; the NOT_DUE + DUE states;
+ * - (vii) **THE READ-ONLY TIE CHECK** with the W-290 machinery (the
+ *   register's accumulated vs the engine's posted fold — a divergence
+ *   surfaces, never auto-repaired);
+ * - (viii) THE ROUTES REGISTRY (the twelve rows on the 0253-seeded
+ *   keys, the D-15 membership split) + the standing count pin.
+ */
+
+// The tenant-context seal (the register-scope sweep's audit act carries
+// the ambient tenant's OWN uuid — the trade-expiry-sweep pattern; the
+// unit spec fakes the context, never a DB).
+const tenantContextMock = vi.hoisted(() => ({
+  requireTenantContext: () => ({
+    tenantId: "29100000-0000-4000-8000-0000000000t1",
+  }),
+}));
+vi.mock("../../../infra/db/tenant-context", () => tenantContextMock);
+
+// The mocked goodwill store plane (the impairment.spec shape): every
+// function faked; the service's module-level import binds here.
+vi.mock("../infrastructure/goodwill.store", () => ({
+  insertGoodwill: vi.fn(),
+  findGoodwillByCode: vi.fn(),
+  findGoodwillById: vi.fn(),
+  listGoodwill: vi.fn(),
+  updateGoodwill: vi.fn(),
+  activateGoodwill: vi.fn(),
+  retireGoodwill: vi.fn(),
+  scheduleGoodwillAnnualTest: vi.fn(),
+  moveGoodwillCgu: vi.fn(),
+  insertGoodwillAllocation: vi.fn(),
+  findGoodwillAllocationById: vi.fn(),
+  findCurrentAllocationForGoodwill: vi.fn(),
+  listGoodwillAllocationHistory: vi.fn(),
+  closeGoodwillWindow: vi.fn(),
+}));
+
+// The CGU register read (the D-15 gate's own probe).
+vi.mock("../infrastructure/cgu.store", () => ({
+  findCguById: vi.fn(),
+}));
+
+// The W-290 impairment store's reconciliation probe (the read-only
+// engine fold — consumed never re-implemented).
+vi.mock("../infrastructure/impairment.store", () => ({
+  goodwillEngineAccumulated: vi.fn(),
+}));
+
+import * as store from "../infrastructure/goodwill.store";
+import * as cguStore from "../infrastructure/cgu.store";
+import { goodwillEngineAccumulated } from "../infrastructure/impairment.store";
+
+const insertGoodwillMock = vi.mocked(store.insertGoodwill);
+const findGoodwillByCodeMock = vi.mocked(store.findGoodwillByCode);
+const findGoodwillByIdMock = vi.mocked(store.findGoodwillById);
+const listGoodwillMock = vi.mocked(store.listGoodwill);
+const updateGoodwillMock = vi.mocked(store.updateGoodwill);
+const activateGoodwillMock = vi.mocked(store.activateGoodwill);
+const retireGoodwillMock = vi.mocked(store.retireGoodwill);
+const scheduleMock = vi.mocked(store.scheduleGoodwillAnnualTest);
+const moveGoodwillCguMock = vi.mocked(store.moveGoodwillCgu);
+const insertAllocationMock = vi.mocked(store.insertGoodwillAllocation);
+const closeGoodwillWindowMock = vi.mocked(store.closeGoodwillWindow);
+const cguFindByIdMock = vi.mocked(cguStore.findCguById);
+const engineFoldMock = vi.mocked(goodwillEngineAccumulated);
+
+const ACTOR = "29100000-0000-4000-8000-0000000000aa";
+const APPROVER = "29100000-0000-4000-8000-0000000000bb";
+const CGU_ID = "29100000-0000-4000-8000-0000000000c1";
+const CGU2_ID = "29100000-0000-4000-8000-0000000000c2";
+const GW_ID = "29100000-0000-4000-8000-0000000000g1";
+const WINDOW_ID = "29100000-0000-4000-8000-0000000000w1";
+
+/** The fixture CGU row (the D-15-approved unit — the register's own
+ * landing zone). */
+function cguRow(overrides?: Partial<CguRow>): CguRow {
+  return {
+    id: CGU_ID,
+    code: "W291-CGU-01",
+    name: "The plant cash-generating unit",
+    nameAr: "وحدة توليد النقد",
+    description: null,
+    status: "ACTIVE",
+    approvedBy: APPROVER,
+    approvedAt: "2026-12-19T00:00:00.000Z",
+    createdBy: ACTOR,
+    version: 2,
+    createdAt: "2026-12-18T00:00:00.000Z",
+    updatedAt: "2026-12-19T00:00:00.000Z",
+    ...overrides,
+  };
+}
+
+/** The fixture goodwill row (the register's own projection). */
+function goodwillRow(overrides?: Partial<GoodwillRow>): GoodwillRow {
+  return {
+    id: GW_ID,
+    code: "W291-GW-01",
+    description: "The fixture goodwill row (the tenant's own recorded figure)",
+    cguId: CGU_ID,
+    cguCode: "W291-CGU-01",
+    grossAmount: "3000.0000",
+    accumulatedImpairment: "0.0000",
+    carrying: "3000.0000",
+    nextAnnualTestAt: null,
+    status: "ACTIVE",
+    createdBy: ACTOR,
+    version: 1,
+    createdAt: "2026-12-20T00:00:00.000Z",
+    updatedAt: "2026-12-20T00:00:00.000Z",
+    ...overrides,
+  };
+}
+
+function windowRow(overrides?: Partial<GoodwillAllocationRow>): GoodwillAllocationRow {
+  return {
+    id: WINDOW_ID,
+    goodwillId: GW_ID,
+    goodwillCode: "W291-GW-01",
+    cguId: CGU_ID,
+    cguCode: "W291-CGU-01",
+    effectiveFrom: "2026-12-20T00:00:00.000Z",
+    effectiveTo: null,
+    reason: "the fixture allocation",
+    createdBy: ACTOR,
+    version: 1,
+    createdAt: "2026-12-20T00:00:00.000Z",
+    ...overrides,
+  };
+}
+
+/** The fresh service with the audit mock (the direct-construction
+ * shape — the store planes faked, never re-run). */
+function newService() {
+  const audit = { record: vi.fn() };
+  return { audit, service: new GoodwillService(audit as never) };
+}
+
+/** Wire the D-15-approved CGU (the register's landing zone). */
+function wireActiveCgu(): void {
+  cguFindByIdMock.mockResolvedValue(cguRow());
+}
+
+beforeEach(() => {
+  vi.clearAllMocks();
+  insertGoodwillMock.mockImplementation(async (input: InsertGoodwillInput) =>
+    goodwillRow({
+      ...input,
+      cguCode: "W291-CGU-01",
+      status: "DRAFT",
+    }),
+  );
+  insertAllocationMock.mockResolvedValue(windowRow());
+});
+
+describe("PHASE-066 W-291 (i) — the pure floors", () => {
+  it("the code shape floor trims + validates (the ^[A-Z0-9._-]{2,40}$ class)", () => {
+    expect(goodwillCodeFloor("  W291-GW-01 ")).toBe("W291-GW-01");
+    expect(() => goodwillCodeFloor("w")).toThrow(GoodwillCodeInvalidError);
+    expect(() => goodwillCodeFloor("")).toThrow(GoodwillCodeInvalidError);
+    expect(() => goodwillCodeFloor("TOO_LONG_FOR_THE_REGISTER_CODE_SHAPE_9999")).toThrow(
+      GoodwillCodeInvalidError,
+    );
+  });
+
+  it("the gross-amount floor (the non-negative ≤4dp canonical wire shape)", () => {
+    expect(goodwillAmountFloor("3000.0000")).toBe("3000.0000");
+    expect(goodwillAmountFloor("0")).toBe("0");
+    expect(() => goodwillAmountFloor("-1.0000")).toThrow();
+    expect(() => goodwillAmountFloor("3000.00001")).toThrow();
+  });
+
+  it("THE ALLOCATION RATIONALE LAW — no membership change without its documented reason", () => {
+    expect(goodwillReasonFloor("the board study groups the unit", "GW", "CGU")).toBe(
+      "the board study groups the unit",
+    );
+    expect(() => goodwillReasonFloor("   ", "W291-GW-01", "W291-CGU-01")).toThrow(
+      GoodwillAllocationReasonRequiredError,
+    );
+    expect(() => goodwillReasonFloor(undefined, "W291-GW-01", "W291-CGU-01")).toThrow(
+      GoodwillAllocationReasonRequiredError,
+    );
+  });
+
+  it("THE ANNUAL-TEST CALENDAR FLOOR — a real calendar date, never a best-effort parse", () => {
+    expect(goodwillAnnualDateFloor("2027-06-30")).toBe("2027-06-30");
+    expect(goodwillAnnualDateFloor("2028-02-29")).toBe("2028-02-29");
+    expect(() => goodwillAnnualDateFloor("2027-02-30")).toThrow(
+      GoodwillAnnualTestScheduleInvalidError,
+    );
+    expect(() => goodwillAnnualDateFloor("2027-13-01")).toThrow(
+      GoodwillAnnualTestScheduleInvalidError,
+    );
+    expect(() => goodwillAnnualDateFloor("30/06/2027")).toThrow(
+      GoodwillAnnualTestScheduleInvalidError,
+    );
+  });
+});
+
+describe("PHASE-066 W-291 (ii) — THE AUTHORING ACT (the register's own D-07 law)", () => {
+  it("the row lands DRAFT with its FIRST allocation window OPEN + the REQUIRED rationale on it", async () => {
+    const { service, audit } = newService();
+    wireActiveCgu();
+    findGoodwillByCodeMock.mockResolvedValue(undefined);
+    const row = await service.createGoodwill(
+      {
+        code: "W291-GW-01",
+        description: "the acquired brand synergy (the tenant's own recorded figure)",
+        cguId: CGU_ID,
+        grossAmount: "3000.0000",
+        reason: "the board study BS-2026/12 allocates the brand synergy to the plant unit",
+      },
+      ACTOR,
+    );
+    expect(row.status).toBe("DRAFT");
+    expect(row.accumulatedImpairment).toBe("0.0000");
+    // THE FIRST WINDOW (the initial membership IS a membership change —
+    // its trail rides the append-only ledger).
+    expect(insertGoodwillMock).toHaveBeenCalledWith({
+      code: "W291-GW-01",
+      description: "the acquired brand synergy (the tenant's own recorded figure)",
+      cguId: CGU_ID,
+      grossAmount: "3000.0000",
+      createdBy: ACTOR,
+    });
+    expect(insertAllocationMock).toHaveBeenCalledWith({
+      goodwillId: row.id,
+      cguId: CGU_ID,
+      reason: "the board study BS-2026/12 allocates the brand synergy to the plant unit",
+      createdBy: ACTOR,
+    });
+    expect(audit.record).toHaveBeenCalledWith(
+      expect.objectContaining({ action: "ifrs.goodwill_created", entityId: row.id }),
+    );
+  });
+
+  it("THE READ-ONLY FOLD REFUSAL: a create act carrying the accumulated figure refuses typed with ZERO writes — never a fabricated opening balance", async () => {
+    const { service } = newService();
+    wireActiveCgu();
+    findGoodwillByCodeMock.mockResolvedValue(undefined);
+    await expect(
+      service.createGoodwill(
+        {
+          code: "W291-GW-02",
+          description: "the probe row",
+          cguId: CGU_ID,
+          grossAmount: "1000.0000",
+          reason: "the probe allocation",
+          accumulatedImpairment: "250.0000",
+        },
+        ACTOR,
+      ),
+    ).rejects.toBeInstanceOf(GoodwillAccumulatedReadOnlyError);
+    expect(insertGoodwillMock).not.toHaveBeenCalled();
+    expect(insertAllocationMock).not.toHaveBeenCalled();
+  });
+
+  it("THE D-15 GATE: a DRAFT unit never carries goodwill; the code conflict refuses typed", async () => {
+    const { service } = newService();
+    cguFindByIdMock.mockResolvedValue(cguRow({ status: "DRAFT" }));
+    await expect(
+      service.createGoodwill(
+        {
+          code: "W291-GW-03",
+          description: "the probe row",
+          cguId: CGU_ID,
+          grossAmount: "1000.0000",
+          reason: "the probe allocation",
+        },
+        ACTOR,
+      ),
+    ).rejects.toBeInstanceOf(GoodwillAllocationStateError);
+    cguFindByIdMock.mockResolvedValue(undefined);
+    await expect(
+      service.createGoodwill(
+        {
+          code: "W291-GW-03",
+          description: "the probe row",
+          cguId: CGU_ID,
+          grossAmount: "1000.0000",
+          reason: "the probe allocation",
+        },
+        ACTOR,
+      ),
+    ).rejects.toBeInstanceOf(GoodwillAllocationStateError);
+    expect(insertGoodwillMock).not.toHaveBeenCalled();
+    // the code conflict (the honest conflict typed at the service).
+    wireActiveCgu();
+    findGoodwillByCodeMock.mockResolvedValue(goodwillRow());
+    await expect(
+      service.createGoodwill(
+        {
+          code: "W291-GW-01",
+          description: "the conflicting row",
+          cguId: CGU_ID,
+          grossAmount: "500.0000",
+          reason: "the probe allocation",
+        },
+        ACTOR,
+      ),
+    ).rejects.toBeInstanceOf(GoodwillCodeConflictError);
+  });
+});
+
+describe("PHASE-066 W-291 (iii) — the status ladder (the tested population's own gates)", () => {
+  it("the DRAFT-only metadata edit; an ACTIVE row's facts are frozen; the fold never edits", async () => {
+    const { service } = newService();
+    findGoodwillByIdMock.mockResolvedValue(goodwillRow());
+    await expect(
+      service.updateGoodwill(GW_ID, { description: "an edit on an ACTIVE row" }, ACTOR),
+    ).rejects.toBeInstanceOf(GoodwillStatusInvalidError);
+    expect(updateGoodwillMock).not.toHaveBeenCalled();
+    // THE READ-ONLY FOLD REFUSAL on the edit plane — ZERO writes.
+    findGoodwillByIdMock.mockResolvedValue(goodwillRow({ status: "DRAFT" }));
+    await expect(
+      service.updateGoodwill(
+        GW_ID,
+        { description: "the draft edit", accumulatedImpairment: "100.0000" },
+        ACTOR,
+      ),
+    ).rejects.toBeInstanceOf(GoodwillAccumulatedReadOnlyError);
+    expect(updateGoodwillMock).not.toHaveBeenCalled();
+    // the honest DRAFT edit.
+    updateGoodwillMock.mockResolvedValue(
+      goodwillRow({ status: "DRAFT", description: "the draft edit", version: 2 }),
+    );
+    const updated = await service.updateGoodwill(
+      GW_ID,
+      { description: "the draft edit" },
+      ACTOR,
+    );
+    expect(updated.description).toBe("the draft edit");
+    expect(updateGoodwillMock).toHaveBeenCalledWith(GW_ID, { description: "the draft edit" });
+  });
+
+  it("the activate act re-validates the CURRENT CGU (a retired unit never carries a fresh activation)", async () => {
+    const { service } = newService();
+    findGoodwillByIdMock.mockResolvedValue(goodwillRow({ status: "DRAFT" }));
+    cguFindByIdMock.mockResolvedValue(cguRow({ status: "RETIRED" }));
+    await expect(service.activateGoodwill(GW_ID, ACTOR)).rejects.toBeInstanceOf(
+      GoodwillAllocationStateError,
+    );
+    expect(activateGoodwillMock).not.toHaveBeenCalled();
+    cguFindByIdMock.mockResolvedValue(cguRow());
+    activateGoodwillMock.mockResolvedValue(goodwillRow({ status: "ACTIVE", version: 2 }));
+    const activated = await service.activateGoodwill(GW_ID, ACTOR);
+    expect(activated.status).toBe("ACTIVE");
+    // the DRAFT row is the only activation source (the ladder).
+    findGoodwillByIdMock.mockResolvedValue(goodwillRow({ status: "RETIRED" }));
+    await expect(service.activateGoodwill(GW_ID, ACTOR)).rejects.toBeInstanceOf(
+      GoodwillStatusInvalidError,
+    );
+  });
+
+  it("the RETIRED terminal: only an ACTIVE row retires, and never re-enters", async () => {
+    const { service } = newService();
+    findGoodwillByIdMock.mockResolvedValue(goodwillRow({ status: "DRAFT" }));
+    await expect(service.retireGoodwill(GW_ID, APPROVER)).rejects.toBeInstanceOf(
+      GoodwillStatusInvalidError,
+    );
+    findGoodwillByIdMock.mockResolvedValue(goodwillRow());
+    retireGoodwillMock.mockResolvedValue(goodwillRow({ status: "RETIRED", version: 2 }));
+    const retired = await service.retireGoodwill(GW_ID, APPROVER);
+    expect(retired.status).toBe("RETIRED");
+    // a retired row never re-enters (the second retire refuses typed).
+    findGoodwillByIdMock.mockResolvedValue(retired);
+    await expect(service.retireGoodwill(GW_ID, APPROVER)).rejects.toBeInstanceOf(
+      GoodwillStatusInvalidError,
+    );
+  });
+
+  it("the honest not-found (A7 parity) + the listing vocabulary floor", async () => {
+    const { service } = newService();
+    findGoodwillByIdMock.mockResolvedValue(undefined);
+    await expect(service.getGoodwill(GW_ID)).rejects.toBeInstanceOf(GoodwillNotFoundError);
+    await expect(service.listGoodwill({ status: "POSTED" })).rejects.toBeInstanceOf(
+      GoodwillStatusInvalidError,
+    );
+    expect(listGoodwillMock).not.toHaveBeenCalled();
+  });
+});
+
+describe("PHASE-066 W-291 (iv) — THE D-15 REALLOCATION ACT (the append-only window model)", () => {
+  it("the window close ONCE + the pointer move + the successor insert (one act, one trail)", async () => {
+    const { service, audit } = newService();
+    findGoodwillByIdMock.mockResolvedValue(goodwillRow());
+    cguFindByIdMock.mockResolvedValue(
+      cguRow({ id: CGU2_ID, code: "W291-CGU-02", name: "The logistics unit" }),
+    );
+    const closed = windowRow({
+      cguId: CGU_ID,
+      cguCode: "W291-CGU-01",
+      effectiveTo: "2026-12-21T00:00:00.000Z",
+    });
+    closeGoodwillWindowMock.mockResolvedValue(closed);
+    moveGoodwillCguMock.mockResolvedValue(
+      goodwillRow({ cguId: CGU2_ID, cguCode: "W291-CGU-02", version: 2 }),
+    );
+    insertAllocationMock.mockResolvedValue(
+      windowRow({
+        cguId: CGU2_ID,
+        cguCode: "W291-CGU-02",
+        reason: "the 2026 reorganization moves the brand synergy to the logistics unit",
+      }),
+    );
+    const allocation = await service.allocateGoodwillToCgu(
+      GW_ID,
+      { cguId: CGU2_ID, reason: "the 2026 reorganization moves the brand synergy to the logistics unit" },
+      APPROVER,
+    );
+    expect(closeGoodwillWindowMock).toHaveBeenCalledWith(GW_ID);
+    expect(moveGoodwillCguMock).toHaveBeenCalledWith(GW_ID, CGU2_ID);
+    expect(allocation.cguId).toBe(CGU2_ID);
+    expect(allocation.effectiveTo).toBeNull();
+    expect(audit.record).toHaveBeenCalledWith(
+      expect.objectContaining({ action: "ifrs.goodwill_cgu_allocated" }),
+    );
+  });
+
+  it("the honest floors: the ACTIVE-row floor, the DRAFT-CGU floor, the no-op refusal, the reason law", async () => {
+    const { service } = newService();
+    // a DRAFT row never moves between units.
+    findGoodwillByIdMock.mockResolvedValue(goodwillRow({ status: "DRAFT" }));
+    wireActiveCgu();
+    await expect(
+      service.allocateGoodwillToCgu(GW_ID, { cguId: CGU_ID, reason: "the probe" }, APPROVER),
+    ).rejects.toBeInstanceOf(GoodwillAllocationStateError);
+    // only an ACTIVE unit takes the membership (the D-15 gate).
+    findGoodwillByIdMock.mockResolvedValue(goodwillRow());
+    cguFindByIdMock.mockResolvedValue(cguRow({ id: CGU2_ID, status: "RETIRED" }));
+    await expect(
+      service.allocateGoodwillToCgu(GW_ID, { cguId: CGU2_ID, reason: "the probe" }, APPROVER),
+    ).rejects.toBeInstanceOf(GoodwillAllocationStateError);
+    // the no-op same-CGU re-allocation refuses typed, never a silent re-stamp.
+    cguFindByIdMock.mockResolvedValue(cguRow());
+    await expect(
+      service.allocateGoodwillToCgu(GW_ID, { cguId: CGU_ID, reason: "the no-op probe" }, APPROVER),
+    ).rejects.toBeInstanceOf(GoodwillAllocationStateError);
+    // the reason law.
+    cguFindByIdMock.mockResolvedValue(cguRow({ id: CGU2_ID, code: "W291-CGU-02" }));
+    await expect(
+      service.allocateGoodwillToCgu(GW_ID, { cguId: CGU2_ID, reason: "  " }, APPROVER),
+    ).rejects.toBeInstanceOf(GoodwillAllocationReasonRequiredError);
+    expect(closeGoodwillWindowMock).not.toHaveBeenCalled();
+    expect(moveGoodwillCguMock).not.toHaveBeenCalled();
+    expect(insertAllocationMock).not.toHaveBeenCalled();
+  });
+});
+
+describe("PHASE-066 W-291 (v) — THE SCHEDULING ACT (the tenant sets the cadence)", () => {
+  it("next_annual_test_at lands on the ACTIVE row — the tenant's own cadence, never a default", async () => {
+    const { service, audit } = newService();
+    findGoodwillByIdMock.mockResolvedValue(goodwillRow());
+    scheduleMock.mockResolvedValue(goodwillRow({ nextAnnualTestAt: "2027-06-30", version: 2 }));
+    const scheduled = await service.scheduleAnnualTest(GW_ID, "2027-06-30", ACTOR);
+    expect(scheduled.nextAnnualTestAt).toBe("2027-06-30");
+    expect(scheduleMock).toHaveBeenCalledWith(GW_ID, "2027-06-30");
+    expect(audit.record).toHaveBeenCalledWith(
+      expect.objectContaining({ action: "ifrs.goodwill_annual_test_scheduled" }),
+    );
+  });
+
+  it("the ACTIVE-only floor (a DRAFT row has not entered the tested population; a RETIRED row has left it)", async () => {
+    const { service } = newService();
+    findGoodwillByIdMock.mockResolvedValue(goodwillRow({ status: "DRAFT" }));
+    await expect(service.scheduleAnnualTest(GW_ID, "2027-06-30", ACTOR)).rejects.toBeInstanceOf(
+      GoodwillAnnualTestStateError,
+    );
+    findGoodwillByIdMock.mockResolvedValue(goodwillRow({ status: "RETIRED" }));
+    await expect(service.scheduleAnnualTest(GW_ID, "2027-06-30", ACTOR)).rejects.toBeInstanceOf(
+      GoodwillAnnualTestStateError,
+    );
+    // the calendar floor rides the scheduling act verbatim.
+    findGoodwillByIdMock.mockResolvedValue(goodwillRow());
+    await expect(service.scheduleAnnualTest(GW_ID, "2027-02-30", ACTOR)).rejects.toBeInstanceOf(
+      GoodwillAnnualTestScheduleInvalidError,
+    );
+    expect(scheduleMock).not.toHaveBeenCalled();
+  });
+});
+
+describe("PHASE-066 W-291 (vi) — THE EMPTY-CAPABLE ANNUAL SWEEP (D-07's own proof)", () => {
+  it("THE ANNUAL TEST OVER ZERO GOODWILL COMPLETES WITH THE EXPLICIT EMPTY RESULT — the honest zero aggregate, never a fabricated balance", async () => {
+    const { service, audit } = newService();
+    listGoodwillMock.mockResolvedValue([]);
+    const sweep = await service.runAnnualSweep({}, ACTOR);
+    expect(sweep.outcome).toBe("EMPTY");
+    expect(sweep.scope).toBe("REGISTER");
+    expect(sweep.inScope).toBe(0);
+    expect(sweep.due).toEqual([]);
+    expect(sweep.goodwillCarrying).toBe("0.0000");
+    expect(audit.record).toHaveBeenCalledWith(
+      expect.objectContaining({
+        action: "ifrs.goodwill_annual_sweep_run",
+        after: expect.objectContaining({ outcome: "EMPTY", goodwillCarrying: "0.0000" }),
+      }),
+    );
+  });
+
+  it("THE CGU SCOPE'S OWN EMPTY: a unit carrying zero goodwill completes with the explicit EMPTY result", async () => {
+    const { service } = newService();
+    wireActiveCgu();
+    listGoodwillMock.mockResolvedValue([]);
+    const sweep = await service.runAnnualSweep({ cguId: CGU_ID }, ACTOR);
+    expect(sweep.outcome).toBe("EMPTY");
+    expect(sweep.scope).toBe("CGU");
+    expect(sweep.cguId).toBe(CGU_ID);
+    expect(sweep.cguCode).toBe("W291-CGU-01");
+    expect(sweep.goodwillCarrying).toBe("0.0000");
+    // the D-15 gate: a DRAFT unit's sweep never runs.
+    cguFindByIdMock.mockResolvedValue(cguRow({ status: "DRAFT" }));
+    await expect(service.runAnnualSweep({ cguId: CGU_ID }, ACTOR)).rejects.toBeInstanceOf(
+      GoodwillAllocationStateError,
+    );
+  });
+
+  it("the NOT_DUE + DUE states: the never-scheduled rows carry their honest NULL; the due subset surfaces for the W-290 worksheet acts", async () => {
+    const { service } = newService();
+    // one unscheduled row + one scheduled-future row → NOT_DUE at the
+    // asOf probe.
+    listGoodwillMock.mockResolvedValue([
+      goodwillRow(),
+      goodwillRow({ id: "29100000-0000-4000-8000-0000000000g2", code: "W291-GW-02", nextAnnualTestAt: "2027-06-30" }),
+    ]);
+    const notDue = await service.runAnnualSweep({ asOf: "2027-01-01" }, ACTOR);
+    expect(notDue.outcome).toBe("NOT_DUE");
+    expect(notDue.inScope).toBe(2);
+    expect(notDue.due).toEqual([]);
+    expect(notDue.goodwillCarrying).toBe("6000.0000");
+    // at the later asOf the scheduled row is DUE (the honest overdue
+    // record); the unscheduled row stays honestly NULL-unscheduled.
+    const due = await service.runAnnualSweep({ asOf: "2027-12-31" }, ACTOR);
+    expect(due.outcome).toBe("DUE");
+    expect(due.due).toHaveLength(1);
+    expect(due.due[0]!.code).toBe("W291-GW-02");
+    expect(due.due[0]!.carrying).toBe("3000.0000");
+    // the due view agrees with the sweep's due fold.
+    const dueView = await service.annualTestDue({ asOf: "2027-12-31" });
+    expect(dueView.map((row) => row.code)).toEqual(["W291-GW-02"]);
+    const dueViewNone = await service.annualTestDue({ asOf: "2027-01-01" });
+    expect(dueViewNone).toEqual([]);
+  });
+});
+
+describe("PHASE-066 W-291 (vii) — THE READ-ONLY TIE CHECK (the W-290 machinery reconciliation)", () => {
+  it("the register's accumulated ties the engine's posted fold; a divergence surfaces, never auto-repaired", async () => {
+    const { service } = newService();
+    listGoodwillMock.mockResolvedValue([goodwillRow({ accumulatedImpairment: "1250.0000", carrying: "1750.0000" })]);
+    engineFoldMock.mockResolvedValue("1250.0000");
+    const tied = await service.reconcileImpairmentEngine();
+    expect(tied.allTied).toBe(true);
+    expect(tied.rows[0]).toMatchObject({
+      code: "W291-GW-01",
+      registerAccumulated: "1250.0000",
+      engineAccumulated: "1250.0000",
+      tied: true,
+    });
+    // the divergence surfaces honestly — the check NEVER writes.
+    engineFoldMock.mockResolvedValue("900.0000");
+    const diverged = await service.reconcileImpairmentEngine();
+    expect(diverged.allTied).toBe(false);
+    expect(diverged.rows[0]!.tied).toBe(false);
+    expect(listGoodwillMock).toHaveBeenCalledTimes(2);
+    expect(engineFoldMock).toHaveBeenCalledWith(GW_ID);
+  });
+});
+
+describe("PHASE-066 W-291 (viii) — the routes registry (the D-15 membership split)", () => {
+  it("ROUTE_PERMISSIONS carries the TWELVE goodwill rows on the 0253-seeded keys", () => {
+    const rows = ROUTE_PERMISSIONS.filter((rule) => rule.path.startsWith("/api/v1/ifrs/goodwill"));
+    expect(rows).toHaveLength(12);
+    expect(rows.map((rule) => `${rule.method} ${rule.path} → ${rule.permission}`)).toEqual([
+      "POST /api/v1/ifrs/goodwill → ifrs.goodwill.manage",
+      "GET /api/v1/ifrs/goodwill → ifrs.goodwill.manage",
+      "GET /api/v1/ifrs/goodwill/annual-test/due → ifrs.goodwill.manage",
+      "POST /api/v1/ifrs/goodwill/annual-test/run → ifrs.goodwill.manage",
+      "GET /api/v1/ifrs/goodwill/reconciliation → ifrs.goodwill.manage",
+      "GET /api/v1/ifrs/goodwill/:id → ifrs.goodwill.manage",
+      "PATCH /api/v1/ifrs/goodwill/:id → ifrs.goodwill.manage",
+      "POST /api/v1/ifrs/goodwill/:id/activate → ifrs.goodwill.manage",
+      "POST /api/v1/ifrs/goodwill/:id/retire → ifrs.impairment.approve",
+      "POST /api/v1/ifrs/goodwill/:id/allocate → ifrs.impairment.approve",
+      "POST /api/v1/ifrs/goodwill/:id/annual-test/schedule → ifrs.goodwill.manage",
+      "GET /api/v1/ifrs/goodwill/:id/allocations → ifrs.goodwill.manage",
+    ]);
+    // the standing count pin re-anchored in the SAME increment (the
+    // jofotara.spec site carries the dated note — 1,859 → 1,871).
+    expect(ROUTE_PERMISSIONS).toHaveLength(1_871); // PHASE-066 (W-291 — T-06, dated 2026-12-19): 1,859 → 1,871 — the goodwill register's twelve routes (the register + the D-15 allocation windows + the annual-test scheduling; the ifrs.goodwill.manage key seeded at 0253, this wave its first consumer — the allocate/retire membership acts ride the 0253-seeded ifrs.impairment.approve per the D-15 law) — re-anchored in the SAME increment that adds the rows.
+  });
+});

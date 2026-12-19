@@ -1792,6 +1792,13 @@
       "when": 1797589200000,
       "tag": "0256_ifrs_impairment_purposes",
       "breakpoints": true
+    },
+    {
+      "idx": 257,
+      "version": "7",
+      "when": 1797592800000,
+      "tag": "0257_goodwill_annual_test",
+      "breakpoints": true
     }
   ],
   "version": "7"

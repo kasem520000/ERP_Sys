@@ -347,3 +347,27 @@ export async function adjustGoodwillAccumulated(
   `);
   return (rows.rows as unknown as GoodwillImpairmentRow[])[0];
 }
+
+/**
+ * **THE PER-GOODWILL ENGINE FOLD** (the W-291 reconciliation's own
+ * read-only probe — the D-15 tie class): Σ posted losses − Σ posted
+ * reversals over the COMPLETED tests' goodwill allocation rows for
+ * the register row (each fact row carries its engine journal link —
+ * the fold ties to the engine's posted impairment journals through
+ * those links; the same jsonb fold shape as the per-asset probe
+ * above). "0.0000" when nothing posted. NEVER a write — a divergence
+ * surfaces in the reconciliation read, it is never auto-repaired.
+ */
+export async function goodwillEngineAccumulated(goodwillId: string): Promise<string> {
+  const rows = await tenantTx().execute<{ total: string }>(sql`
+    SELECT COALESCE(SUM(
+        CASE WHEN alloc ->> 'kind' = 'IMPAIRMENT_LOSS'
+             THEN (alloc ->> 'amount')::numeric
+             ELSE -(alloc ->> 'amount')::numeric END), 0)::text AS "total"
+    FROM impairment_tests t
+    CROSS JOIN LATERAL jsonb_array_elements(
+      COALESCE(t.result_rows -> 'allocations', '[]'::jsonb)) alloc
+    WHERE t.status = 'COMPLETED' AND alloc ->> 'goodwillId' = ${goodwillId}
+  `);
+  return (rows.rows as unknown as { total: string }[])[0]!.total;
+}

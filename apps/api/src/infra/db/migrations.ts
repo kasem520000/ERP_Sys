@@ -1779,6 +1779,29 @@ export const MIGRATIONS: readonly string[] = [
   // 477 → 478 · drift 494 UNCHANGED (the keys seeded at 0253) ·
   // ROUTE_PERMISSIONS 1,845 → 1,859 at this wave's FOURTEEN routes.
   "0256_ifrs_impairment_purposes",
+  // PHASE-066 (W-291 — T-06, CR-42, dated 2026-12-19): the goodwill
+  // register's own slot — (1) the D-15 APPEND-ONLY GOODWILL→CGU
+  // ALLOCATION LEDGER goodwill_cgu_allocations (the 0256
+  // cgu_asset_allocations pattern verbatim: one row per window with
+  // the REQUIRED documented rationale + the one-open-window partial
+  // unique index; the window close is the single sanctioned UPDATE
+  // [effective_to ONCE], the identity facts INSERT-only, NO app-role
+  // DELETE; the reallocation act requires the
+  // ifrs.impairment.approve authority at the W-291 service — a CGU's
+  // membership IS its definition) + (2) THE ANNUAL-TEST DUE-DATE
+  // REGISTER goodwill_records.next_annual_test_at (date, NULL = the
+  // cadence not yet set — the tenant's own scheduling act, never a
+  // default; the annual test over zero goodwill completes with the
+  // honest no-balances result — the D-07 sequencing law: the balances
+  // populate only when 067 records business combinations; test-only,
+  // NO amortization — the IFRS 3 law). NO purposes this slot (the
+  // register posts NOTHING — the W-290 impairment acts own every
+  // goodwill journal through the standing engine; the accumulated
+  // impairment column is the read-only fold their postings move).
+  // ENTITY catalog 516 → 517 · TENANT_TABLES_REGISTRY 478 → 479 ·
+  // drift 494 UNCHANGED (the key seeded at 0253) ·
+  // ROUTE_PERMISSIONS 1,859 → 1,871 at this wave's TWELVE routes.
+  "0257_goodwill_annual_test",
 ];
 
 /**

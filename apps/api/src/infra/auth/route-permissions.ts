@@ -11061,6 +11061,112 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/ifrs/impairment-tests/:id/reverse",
     permission: "ifrs.impairment.approve",
   },
+  // PHASE-066 (W-291 — T-06, dated 2026-12-19): THE GOODWILL REGISTER —
+  // the IFRS 3 measurement side (the keys were seeded at the W-286
+  // foundation [0253 §1 — keys-seed-first]; this wave's routes are
+  // their first consumers). THE REGISTER: POST /api/v1/ifrs/goodwill —
+  // THE AUTHORING ACT (the tenant's own recorded row — the 067 landing
+  // zone; the row lands DRAFT with its FIRST allocation window OPEN,
+  // the REQUIRED documented rationale on the initial membership; an
+  // input carrying the accumulated-impairment figure REFUSES typed —
+  // the read-only fold moves only through the W-290 postings, never a
+  // fabricated opening balance) · GET /api/v1/ifrs/goodwill — the
+  // register board (the D-07 empty-capable register: an empty list is
+  // the honest no-balances state) · GET /api/v1/ifrs/goodwill/:id ·
+  // PATCH /api/v1/ifrs/goodwill/:id — the DRAFT-only metadata edit ·
+  // POST /api/v1/ifrs/goodwill/:id/activate — the DRAFT → ACTIVE move
+  // (the row enters the tested population). THE ANNUAL-TEST
+  // SCHEDULING: POST /api/v1/ifrs/goodwill/:id/annual-test/schedule —
+  // **THE SCHEDULING ACT** (the tenant sets the cadence — the due date
+  // is never a default; NULL is the honest unscheduled record) · GET
+  // /api/v1/ifrs/goodwill/annual-test/due — the due-date register view
+  // · POST /api/v1/ifrs/goodwill/annual-test/run — **THE HONEST
+  // NO-BALANCES SWEEP** (D-07's own proof: the annual test over zero
+  // goodwill COMPLETES with the explicit EMPTY result — never a
+  // fabricated balance, never a fabricated measurement; the sweep
+  // posts NOTHING, the DUE rows surface for the tenant's own W-290
+  // worksheet acts) · GET /api/v1/ifrs/goodwill/reconciliation — the
+  // read-only tie check with the W-290 machinery (the register's
+  // accumulated impairment vs the engine's posted impairment journals
+  // on goodwill sources — a divergence surfaces, never auto-repaired).
+  // THE D-15 MEMBERSHIP FAMILY (a membership change IS a definition
+  // change, the W-290 pattern verbatim): POST
+  // /api/v1/ifrs/goodwill/:id/allocate — the reallocation act (the
+  // approve authority + the REQUIRED rationale; the window model
+  // appends — the prior window closes exactly once, the identity facts
+  // never rewritten) · POST /api/v1/ifrs/goodwill/:id/retire — the
+  // terminal (the approve authority — the balance leaves the tested
+  // population) · GET /api/v1/ifrs/goodwill/:id/allocations — the
+  // movement-history walk (the D-15 audit trail). THE KEY SPLIT (the
+  // work order's own letter): the register + the scheduling family
+  // rides ifrs.goodwill.manage (matrix §3.42: OWNER + ACCOUNTANT — the
+  // D-10 tenant-plane accountant-work law); the membership family —
+  // the reallocation + the retirement, every tested-population change
+  // — rides ifrs.impairment.approve (matrix §3.42: OWNER ONLY, the
+  // D-15 membership-change law); every route of the family
+  // feature-gated on ifrs.measurements (the 0253-seeded closed-catalog
+  // flag — business + enterprise).
+  // ROUTE_PERMISSIONS 1,859 → 1,871 (+12 — this wave's family).
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/goodwill",
+    permission: "ifrs.goodwill.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/goodwill",
+    permission: "ifrs.goodwill.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/goodwill/annual-test/due",
+    permission: "ifrs.goodwill.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/goodwill/annual-test/run",
+    permission: "ifrs.goodwill.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/goodwill/reconciliation",
+    permission: "ifrs.goodwill.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/goodwill/:id",
+    permission: "ifrs.goodwill.manage",
+  },
+  {
+    method: "PATCH",
+    path: "/api/v1/ifrs/goodwill/:id",
+    permission: "ifrs.goodwill.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/goodwill/:id/activate",
+    permission: "ifrs.goodwill.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/goodwill/:id/retire",
+    permission: "ifrs.impairment.approve",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/goodwill/:id/allocate",
+    permission: "ifrs.impairment.approve",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/goodwill/:id/annual-test/schedule",
+    permission: "ifrs.goodwill.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/goodwill/:id/allocations",
+    permission: "ifrs.goodwill.manage",
+  },
 ];
 
 /**

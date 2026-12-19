@@ -947,7 +947,19 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // the IAS 36 loss/reversal journal legs; the G-81/G-82 shapes land
     // with this wave's impairment service, the canon rows at W-296).
     // The pin-site law honored in THIS increment.
-    expect(files.at(-1)?.tag).toBe("0256_ifrs_impairment_purposes");
+    // PHASE-066 (W-291 — T-06, dated 2026-12-19): re-anchored to THIS
+    // wave's own slot (the chain 256 → 257): 0257 the goodwill
+    // register's own slot — the D-15 append-only goodwill→CGU
+    // allocation ledger goodwill_cgu_allocations (the 0256 pattern
+    // verbatim, landing with its writer wave) + the annual-test
+    // due-date column goodwill_records.next_annual_test_at (the D-07
+    // empty-capable discipline: the tenant's own scheduling act,
+    // never a default — the annual test over zero goodwill completes
+    // with the honest no-balances result; test-only, NO amortization
+    // — the register posts NOTHING, the W-290 impairment acts own
+    // every goodwill journal). The pin-site law honored in THIS
+    // increment.
+    expect(files.at(-1)?.tag).toBe("0257_goodwill_annual_test");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {

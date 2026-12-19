@@ -980,3 +980,161 @@ export class ImpairmentSodRefusedError extends DomainError {
     );
   }
 }
+
+// ---------------------------------------------------------------------------
+// PHASE-066 (W-291 — T-06, CR-42, L2-05/IFRS 3): the goodwill register's
+// own typed refusals (the register + the annual-test scheduling + the
+// D-15 allocation ledger; the work order's deliverable set — every
+// failure a typed DomainError, never a string).
+// ---------------------------------------------------------------------------
+
+/** The register code's shape floor (0250 §3's varchar(40) + the uq
+ * pair's own tenant-unique reading — the related-party/grants/CGU code
+ * class; 422). */
+export class GoodwillCodeInvalidError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "GOODWILL_CODE_INVALID",
+      `The goodwill register code is invalid: ${detail} (the shape is ^[A-Z0-9._-]{2,40}$, unique per tenant) / رمز سجل الشهرة غير صالح`,
+      { detail },
+    );
+  }
+}
+
+/** The exact-code conflict (the create act's uq pre-check — the honest
+ * conflict typed at the service, never the 23505 surfaced raw; 409). */
+export class GoodwillCodeConflictError extends DomainError {
+  constructor(code: string) {
+    super(
+      "GOODWILL_CODE_CONFLICT",
+      `A goodwill record already exists with the code '${code}' (the register's own tenant-unique floor) / يوجد سجل شهرة بهذا الرمز`,
+      { code },
+    );
+  }
+}
+
+/** The register's status ladder floors (409): the DRAFT-only metadata
+ * edit (an ACTIVE row's facts are frozen — it stands in the tested
+ * population), the DRAFT → ACTIVE activation (re-validated against the
+ * CGU's own current state), the ACTIVE → RETIRED terminal (a retired
+ * row never re-enters — the D-03 register law; corrections are new
+ * rows). */
+export class GoodwillStatusInvalidError extends DomainError {
+  constructor(detail: string, context: Record<string, unknown> = {}) {
+    super(
+      "GOODWILL_STATUS_INVALID",
+      `The goodwill register act refuses: ${detail} / رفض فعل سجل الشهرة: ${detail}`,
+      context,
+    );
+  }
+}
+
+/** The gross-amount input floor (the non-negative ≤4dp canonical wire
+ * shape — never a JS float; 422). */
+export class GoodwillAmountInvalidError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "GOODWILL_AMOUNT_INVALID",
+      `The goodwill amount is invalid: ${detail} / مبلغ الشهرة غير صالح`,
+      { detail },
+    );
+  }
+}
+
+/**
+ * **THE READ-ONLY FOLD REFUSAL** — the register's accumulated
+ * impairment moves ONLY through the W-290 impairment engine's own
+ * postings (the allocation rungs of the posted IAS 36 tests — the work
+ * order's READ/allocate letter): a create or edit act that carries the
+ * accumulated figure REFUSES typed with ZERO writes — never a direct
+ * edit, never a fabricated opening balance (the D-07 law; 409).
+ */
+export class GoodwillAccumulatedReadOnlyError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "GOODWILL_ACCUMULATED_READ_ONLY",
+      `The goodwill accumulated impairment is a read-only fold: ${detail} (it moves only through the posted IAS 36 impairment tests' own allocation rungs — the W-290 engine's postings, never a direct edit; the register never fabricates an opening balance) / مجمع إضمحلال الشهرة للقراءة فقط: لا يتغير إلا بترحيلات اختبارات الإضمحلال`,
+      { detail },
+    );
+  }
+}
+
+/** The allocation rationale floor (0257 §1's own CHECK — the D-15
+ * movement-history mitigation's input law: no membership change
+ * without its documented reason; 422). */
+export class GoodwillAllocationReasonRequiredError extends DomainError {
+  constructor(goodwillCode: string, cguCode: string) {
+    super(
+      "GOODWILL_ALLOCATION_REASON_REQUIRED",
+      `The allocation of goodwill ${goodwillCode} to CGU ${cguCode} carries no documented rationale — every membership change carries its REQUIRED reason (the D-15 movement-history law; 1…2000 characters) / توزيع الشهرة على الوحدة يتطلب سببًا موثقًا`,
+      { goodwillCode, cguCode },
+    );
+  }
+}
+
+/** The allocation ledger's honest state floors (409): only an ACTIVE
+ * (approved) CGU carries goodwill (the D-15 gate — a DRAFT/RETIRED
+ * unit never takes allocations), only an ACTIVE goodwill row moves
+ * between units, the no-op same-CGU re-allocation refuses typed, and
+ * the window-close absence refuses typed. */
+export class GoodwillAllocationStateError extends DomainError {
+  constructor(detail: string, context: Record<string, unknown> = {}) {
+    super(
+      "GOODWILL_ALLOCATION_STATE_INVALID",
+      `The goodwill allocation act refuses: ${detail} / رفض فعل توزيع الشهرة: ${detail}`,
+      context,
+    );
+  }
+}
+
+/** The goodwill id does not resolve on the tenant's own register (A7
+ * parity — unknown and foreign render identically under RLS, no
+ * existence oracle; 404). */
+export class GoodwillNotFoundError extends DomainError {
+  constructor(goodwillId: string) {
+    super(
+      "GOODWILL_NOT_FOUND",
+      `No goodwill record resolves for '${goodwillId}' / لا يوجد سجل شهرة بهذا المعرف`,
+      { goodwillId },
+    );
+  }
+}
+
+/** The allocation window id does not resolve (A7 parity; 404). */
+export class GoodwillAllocationNotFoundError extends DomainError {
+  constructor(allocationId: string) {
+    super(
+      "GOODWILL_ALLOCATION_NOT_FOUND",
+      `No goodwill allocation window resolves for '${allocationId}' / لا يوجد إطار توزيع شهرة بهذا المعرف`,
+      { allocationId },
+    );
+  }
+}
+
+/** The annual-test due date's shape floor (a real calendar date
+ * YYYY-MM-DD — the tenant's own cadence, never a guessed default;
+ * 422). */
+export class GoodwillAnnualTestScheduleInvalidError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "GOODWILL_ANNUAL_TEST_SCHEDULE_INVALID",
+      `The annual-test due date is invalid: ${detail} (the shape is a real calendar date YYYY-MM-DD — the tenant's own cadence, never a default) / تاريخ استحقاق الاختبار السنوي غير صالح`,
+      { detail },
+    );
+  }
+}
+
+/** The annual-test discipline's honest state floors (409): the
+ * scheduling act rides an ACTIVE row (a DRAFT row has not entered the
+ * tested population; a RETIRED row has left it), and the pinned-CGU
+ * sweep rides an ACTIVE (approved) unit (the D-15 gate — the tested
+ * population is the approved units'). */
+export class GoodwillAnnualTestStateError extends DomainError {
+  constructor(detail: string, context: Record<string, unknown> = {}) {
+    super(
+      "GOODWILL_ANNUAL_TEST_STATE_INVALID",
+      `The annual-test act refuses: ${detail} / رفض فعل الاختبار السنوي: ${detail}`,
+      context,
+    );
+  }
+}

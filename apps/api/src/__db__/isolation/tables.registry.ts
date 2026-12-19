@@ -1027,6 +1027,13 @@ export const TENANT_TABLES_REGISTRY: readonly RegisteredTenantTable[] = [
   // S/I/U family, the identity facts INSERT-only, NO app-role
   // DELETE).
   { table: "cgu_asset_allocations" },
+  // PHASE-066 (W-291, migration 0257): the D-15 append-only
+  // goodwill→CGU allocation ledger — one row per goodwill→CGU window
+  // with the one-open-window partial unique index (the 0256 pattern
+  // verbatim); the window close is the single sanctioned UPDATE
+  // (effective_to ONCE — the goodwill_records register's own S/I/U
+  // family, the identity facts INSERT-only, NO app-role DELETE).
+  { table: "goodwill_cgu_allocations" },
 ];
 
 export const TENANT_TABLE_NAMES: readonly string[] = TENANT_TABLES_REGISTRY.map(
