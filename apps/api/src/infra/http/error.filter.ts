@@ -853,6 +853,18 @@ import {
   GoingConcernPeriodInvalidError,
   GoingConcernRiskLinkInvalidError,
   GoingConcernStatusInvalidError,
+  EclRateBucketInvalidError,
+  EclRateLossRateInvalidError,
+  EclRateEvidenceRequiredError,
+  EclRateEffectiveInvalidError,
+  EclRateConflictError,
+  EclRateNotFoundError,
+  EclRunCodeInvalidError,
+  EclRunCodeConflictError,
+  EclRunAsOfInvalidError,
+  EclRunEvidenceMissingError,
+  EclRunNoOpError,
+  EclRunNotFoundError,
   HfsAmountInvalidError,
   HfsClockExpiredError,
   HfsCriteriaIncompleteError,
@@ -2636,6 +2648,21 @@ function domainStatus(error: DomainError): number {
   // period link) + **THE MATERIAL-UNCERTAINTY DRAFT LAW** at the
   // completion gate (409 — a MATERIAL_UNCERTAINTY conclusion carries
   // its bilingual disclosure draft, 0251's CHECK the final belt).
+  // PHASE-066 (W-294 — T-13, CR-42/R-01): the IFRS 9 ECL family's
+  // typed set joins the same import (the W-186 law at its NINTH ifrs
+  // wave): **THE BR-113 RUN REFUSAL** (422 — a bucket carrying aging
+  // exposure without its evidenced rate refuses the post, the REFUSED
+  // row on the append-only run ledger, zero journals) + the honest
+  // not-founds (404 — the rate + the run planes, A7 parity) + the
+  // floors (422 — the closed ar.aging bucket vocabulary [the D-13
+  // DATA-SLOT law], the 0..100 six-decimal loss-rate band, **THE D-05
+  // EVIDENCE LAW at the rate plane**, the effective-date + as-of
+  // floors, the run code shape) + the conflicts (409 — the rate's
+  // tenant+bucket+effective uniqueness, the run's tenant+code
+  // uniqueness [a run row is a fact once written]) + **THE
+  // ZERO-DELTA NO-OP** (422 — the computed allowance equals the
+  // standing allowance: the run posts no journal, the honest refusal
+  // — the HfsRemeasureNoOpError precedent class).
   if (
     error instanceof ProvisionCodeConflictError ||
     error instanceof ProvisionChecklistIncompleteError ||
@@ -2649,7 +2676,9 @@ function domainStatus(error: DomainError): number {
     error instanceof GoingConcernPeriodConflictError ||
     error instanceof GoingConcernStatusInvalidError ||
     error instanceof GoingConcernChecklistIncompleteError ||
-    error instanceof GoingConcernDisclosureDraftRequiredError
+    error instanceof GoingConcernDisclosureDraftRequiredError ||
+    error instanceof EclRateConflictError ||
+    error instanceof EclRunCodeConflictError
   ) {
     return HttpStatus.CONFLICT;
   }
@@ -2661,7 +2690,9 @@ function domainStatus(error: DomainError): number {
     error instanceof ProvisionNotFoundError ||
     error instanceof ProvisionMovementNotFoundError ||
     error instanceof ContingencyNotFoundError ||
-    error instanceof GoingConcernNotFoundError
+    error instanceof GoingConcernNotFoundError ||
+    error instanceof EclRateNotFoundError ||
+    error instanceof EclRunNotFoundError
   ) {
     return HttpStatus.NOT_FOUND;
   }
@@ -2692,7 +2723,15 @@ function domainStatus(error: DomainError): number {
     error instanceof GoingConcernEvidenceInvalidError ||
     error instanceof GoingConcernForecastLinkInvalidError ||
     error instanceof GoingConcernRiskLinkInvalidError ||
-    error instanceof GoingConcernPeriodInvalidError
+    error instanceof GoingConcernPeriodInvalidError ||
+    error instanceof EclRateBucketInvalidError ||
+    error instanceof EclRateLossRateInvalidError ||
+    error instanceof EclRateEvidenceRequiredError ||
+    error instanceof EclRateEffectiveInvalidError ||
+    error instanceof EclRunCodeInvalidError ||
+    error instanceof EclRunAsOfInvalidError ||
+    error instanceof EclRunEvidenceMissingError ||
+    error instanceof EclRunNoOpError
   ) {
     return HttpStatus.UNPROCESSABLE_ENTITY;
   }

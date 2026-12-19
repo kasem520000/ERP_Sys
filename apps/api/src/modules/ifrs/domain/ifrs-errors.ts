@@ -1685,3 +1685,181 @@ export class GoingConcernNotFoundError extends DomainError {
     );
   }
 }
+
+// ---------------------------------------------------------------------------
+// PHASE-066 (W-294 — T-13, CR-42/R-01, dated 2026-12-19) — the IFRS 9 ECL
+// family's typed errors (the plan-own wave, D-00's own disclosure: the
+// provisions + going-concern precedents' shape verbatim — every failure a
+// typed DomainError, never a string):
+//
+// - the closed bucket vocabulary guard (0252 §1's CHECK mirrored at the
+//   service BEFORE the insert — the ar.aging machinery's OWN five
+//   buckets, the D-13 DATA-SLOT law: never a second aging derivation);
+// - the loss-rate band + scale floor (0..100 at most six decimals —
+//   0252 §1's ck_ecl_rates_loss_rate_band);
+// - **THE D-05/BR-113 WORKSHEET LAW at the rate plane** — no rate
+//   without its cited source evidence (the schema's NOT NULL the final
+//   belt, the service floor the seam; the no-fabricated-rates CLI's own
+//   class);
+// - **THE BR-113 RUN REFUSAL** — the run REFUSES to post when a bucket
+//   carrying aging exposure has NO evidenced rate (the typed refusal,
+//   the REFUSED row on the append-only run ledger, ZERO journals);
+// - the run floors (the code shape, the uq conflict, the as-of date,
+//   the zero-delta no-op — the honest refusal, never a zero journal);
+// - the honest not-found (A7 parity — unknown and foreign ids render
+//   identically under RLS).
+// ---------------------------------------------------------------------------
+
+/** The closed bucket vocabulary's guard (0252 §1's CHECK mirrored at
+ * the service: the ar.aging machinery's OWN five buckets VERBATIM —
+ * the D-13 DATA-SLOT law; 422). */
+export class EclRateBucketInvalidError extends DomainError {
+  constructor(bucket: string) {
+    super(
+      "ECL_RATE_BUCKET_INVALID",
+      `The aging bucket '${bucket}' is not a member of the closed ar.aging vocabulary (not_due · 1_30 · 31_60 · 61_90 · 90_plus — the aging machinery's own five, never a second derivation) / عمر الدين ليس من التصنيف المعتمد`,
+      { bucket },
+    );
+  }
+}
+
+/** The loss-rate band + scale floor (0..100 with at most six decimals —
+ * 0252 §1's ck_ecl_rates_loss_rate_band mirrored at the service; a
+ * missed band, a >6dp scale, or a non-numeric shape refuses typed,
+ * never a guessed default; 422). */
+export class EclRateLossRateInvalidError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "ECL_RATE_LOSS_RATE_INVALID",
+      `The loss rate is invalid: ${detail} (the band is 0..100 percent with at most six decimals — a rate outside the band never posts) / معدل الخسارة غير صالح: النطاق من ٠ إلى ١٠٠ بست منازل عشرية على الأكثر`,
+      { detail },
+    );
+  }
+}
+
+/** **THE D-05/BR-113 WORKSHEET LAW at the rate plane** — no rate
+ * without its cited source evidence (the authoring act refuses typed
+ * when the evidence citation is absent or blank; 0252 §1's NOT NULL
+ * the final belt; no fabricated rates, ever; 422). */
+export class EclRateEvidenceRequiredError extends DomainError {
+  constructor(bucket: string) {
+    super(
+      "ECL_RATE_EVIDENCE_REQUIRED",
+      `The evidenced rate for the bucket '${bucket}' requires its source evidence — no rate without its cited source (the BR-113 worksheet law: cite the historical loss study, the register, or the document that evidences the rate) / يتطلب معدل الخسارة دليلًا مصدريًا موثقًا — لا معدل بلا دليل`,
+      { bucket },
+    );
+  }
+}
+
+/** The effective-from date floor (a real ISO calendar date — the
+ * round-trip proof, never a guessed parse; 422). */
+export class EclRateEffectiveInvalidError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "ECL_RATE_EFFECTIVE_INVALID",
+      `The effective-from date is invalid: ${detail} (a real ISO calendar date YYYY-MM-DD — the rate's own effectivity window) / تاريخ السريان غير صالح`,
+      { detail },
+    );
+  }
+}
+
+/** The register's uq (tenant, bucket, effective_from) conflict — a
+ * rate already stands for this bucket at this effective date (the
+ * honest conflict, never a silent overwrite; 409). */
+export class EclRateConflictError extends DomainError {
+  constructor(bucket: string, effectiveFrom: string) {
+    super(
+      "ECL_RATE_CONFLICT",
+      `An evidenced rate already exists for the bucket '${bucket}' effective ${effectiveFrom} (the rate register's own uniqueness — a new effective date carries the revised rate, never an overwrite) / يوجد معدل موثق لهذا العمر بهذا التاريخ`,
+      { bucket, effectiveFrom },
+    );
+  }
+}
+
+/** The register's honest not-found (A7 parity; 404). */
+export class EclRateNotFoundError extends DomainError {
+  constructor(id: string) {
+    super(
+      "ECL_RATE_NOT_FOUND",
+      `The evidenced rate '${id}' does not exist on this tenant's register / المعدل الموثق غير موجود`,
+      { id },
+    );
+  }
+}
+
+/** The run code's shape floor (0252 §2's varchar(40) + the
+ * uq_ecl_runs_tenant_code conflict guard's own spelling class; 422). */
+export class EclRunCodeInvalidError extends DomainError {
+  constructor(code: string) {
+    super(
+      "ECL_RUN_CODE_INVALID",
+      `The ECL run code '${code}' does not match the ^[A-Z0-9._-]{2,40}$ shape / رمز التشغيل لا يطابق الشكل المطلوب`,
+      { code },
+    );
+  }
+}
+
+/** The run register's uq (tenant, code) conflict — a run row is a
+ * fact once written, its code its own forever (the D-03 append-only
+ * law; re-runs are NEW rows with NEW codes; 409). */
+export class EclRunCodeConflictError extends DomainError {
+  constructor(code: string) {
+    super(
+      "ECL_RUN_CODE_CONFLICT",
+      `An ECL run already exists with the code '${code}' (a run row is a fact once written — re-runs are new rows with new codes) / يوجد تشغيل بهذا الرمز بالفعل`,
+      { code },
+    );
+  }
+}
+
+/** The as-of date floor (a real ISO calendar date; 422). */
+export class EclRunAsOfInvalidError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "ECL_RUN_AS_OF_INVALID",
+      `The run's as-of date is invalid: ${detail} (a real ISO calendar date YYYY-MM-DD — the aging folds' own anchor) / تاريخ التشغيل غير صالح`,
+      { detail },
+    );
+  }
+}
+
+/** **THE BR-113 RUN REFUSAL** — the run REFUSES to post without its
+ * evidenced rates: a bucket carrying aging exposure has no effective
+ * evidenced rate at the as-of date (the typed refusal, the REFUSED
+ * row on the append-only run ledger, ZERO journals — the D-05 law at
+ * its strongest: no fabricated rate ever posts; 422). */
+export class EclRunEvidenceMissingError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "ECL_RUN_EVIDENCE_MISSING",
+      `The ECL run refuses to post: ${detail} (the BR-113 worksheet law — every bucket carrying aging exposure must have its evidenced rate; the REFUSED row stands on the run ledger with zero journals) / يرفض التشغيل بدفتر عمل بلا معدلات موثقة`,
+      { detail },
+    );
+  }
+}
+
+/** **THE ZERO-DELTA NO-OP** — the computed allowance equals the
+ * standing allowance exactly (nothing to charge, nothing to release;
+ * the direction law: ONE journal per run, the charge OR the release
+ * — a zero journal is never posted; the honest refusal with zero
+ * writes; 422 — the HfsRemeasureNoOpError precedent class). */
+export class EclRunNoOpError extends DomainError {
+  constructor(total: string, standing: string) {
+    super(
+      "ECL_RUN_NO_OP",
+      `The ECL run computes the allowance ${total} — exactly the standing allowance ${standing} (nothing to charge, nothing to release; the run posts no journal; the matrix snapshot surfaces the fold honestly) / التشغيل يحسب المخصص مساويًا للقائم — لا قيد`,
+      { total, standing },
+    );
+  }
+}
+
+/** The run register's honest not-found (A7 parity; 404). */
+export class EclRunNotFoundError extends DomainError {
+  constructor(id: string) {
+    super(
+      "ECL_RUN_NOT_FOUND",
+      `The ECL run '${id}' does not exist on this tenant's register / التشغيل غير موجود`,
+      { id },
+    );
+  }
+}

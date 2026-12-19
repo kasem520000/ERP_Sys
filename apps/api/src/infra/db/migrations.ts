@@ -1825,6 +1825,36 @@ export const MIGRATIONS: readonly string[] = [
   // ifrs.provisions.manage key seeded at 0253) · ROUTE_PERMISSIONS
   // 1,871 → 1,890 at this wave's NINETEEN routes.
   "0258_provision_purposes",
+  // PHASE-066 (W-294 — T-13, CR-42/R-01, dated 2026-12-19): the ECL
+  // engine's own slot — THE PURPOSE PAIR (the 0258 precedent verbatim,
+  // data-only): ECL_ALLOWANCE (1196, the IFRS 9 expected-credit-loss
+  // allowance — the CONTRA-ASSET standing against the AR control 1130:
+  // the credit leg of every ECL CHARGE journal + the debit leg of every
+  // ECL RELEASE journal; typed ASSET the 1225 ACCUMULATED_IMPAIRMENT
+  // contra-asset precedent, riding the current-assets family 1100 —
+  // IFRS 9.5.2's own presentation: the allowance NETS the receivable,
+  // never a second liability) · ECL_EXPENSE (5950, the expected-credit-
+  // loss charge — the debit leg of every CHARGE [IFRS 9.5.5.15's own
+  // letter: the impairment loss recognized in profit or loss] + the
+  // credit leg of every RELEASE; the 5930 IMPAIRMENT_LOSS · 5940
+  // PROVISION_EXPENSE siblings under 5000; NEVER the 054 CIT
+  // provision's own 5970 pair — distinct purposes, distinct codes).
+  // The G-84 charge/release shapes (ONE journal per run — the 0252 §2
+  // direction law, the charge OR the release, never both) documented at
+  // the migration + the service, the JOURNAL_RULES canon rows land at
+  // the W-296 goldens writer. The registers themselves (ecl_rates +
+  // ecl_runs) landed at the W-286 foundation's 0252 — the runs ledger
+  // is the D-03 append-only fact ledger (INSERT + SELECT only,
+  // re-runs are NEW rows), the rates register the BR-113 worksheet
+  // law (every rate carrying its NOT-NULL source evidence at the
+  // schema floor). The movement is DISCLOSED in the provisions
+  // family's movement schedule (the §2.10 letter — the W-295
+  // ifrs.provision-movements contract's own feed), never a second
+  // provisions ledger, never a re-post. ENTITY catalog 517 UNCHANGED ·
+  // drift 494 UNCHANGED (the ifrs.ecl.manage key seeded at 0253, this
+  // wave's routes its first consumers) · ROUTE_PERMISSIONS
+  // 1,898 → 1,907 at this wave's NINE routes.
+  "0259_ecl_purposes",
 ];
 
 /**

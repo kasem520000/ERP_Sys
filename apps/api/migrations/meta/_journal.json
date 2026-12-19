@@ -1806,6 +1806,13 @@
       "when": 1797596400000,
       "tag": "0258_provision_purposes",
       "breakpoints": true
+    },
+    {
+      "idx": 259,
+      "version": "7",
+      "when": 1797600000000,
+      "tag": "0259_ecl_purposes",
+      "breakpoints": true
     }
   ],
   "version": "7"

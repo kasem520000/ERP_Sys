@@ -11415,6 +11415,93 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/ifrs/going-concern/period/:periodId",
     permission: "ifrs.disclosures.read",
   },
+  // PHASE-066 (W-294 — T-13, dated 2026-12-19): THE ECL ENGINE — the
+  // IFRS 9 family (the plan-own wave, D-00's own disclosure; the keys
+  // were seeded at the W-286 foundation [0253 §1 — keys-seed-first];
+  // this wave's routes are ifrs.ecl.manage's FIRST consumers). THE
+  // EVIDENCED-RATE REGISTER: POST /api/v1/ifrs/ecl/rates — **THE
+  // AUTHORING ACT** (the closed ar.aging bucket vocabulary VERBATIM
+  // [the D-13 DATA-SLOT law — never a second aging derivation] × the
+  // loss-rate band 0..100 at six decimals × **THE D-05/BR-113
+  // EVIDENCE LAW** [no rate without its cited source — the typed
+  // refusal, zero writes] × the effective window [a revised rate is
+  // a NEW effective date, never an overwrite]) · GET
+  // /api/v1/ifrs/ecl/rates — the register board · GET
+  // /api/v1/ifrs/ecl/rates/:id — the evidenced-rate row · PATCH
+  // /api/v1/ifrs/ecl/rates/:id — the register's own edit act (the
+  // D-05 evidence law re-fires at the edit's own moment; the
+  // effective window never edits — a revised window is a NEW row).
+  // THE WORKSHEET + THE RUN LEDGER: GET /api/v1/ifrs/ecl/preview —
+  // **THE BR-113 WORKSHEET READ** (the SQL-side aging fold × the
+  // effective evidenced rates → the per-bucket allowances + the
+  // standing allowance + the projected delta + the missing-evidence
+  // list; a READ, zero journals, zero rows) · POST /api/v1/ifrs/ecl/
+  // runs — **THE RUN ACT (the engine)** (the ar.aging feed [D-13]
+  // × the evidenced rates → the AR ECL allowance; **ONE journal per
+  // run** through the standing engine — the charge OR the release vs
+  // the standing allowance, never both [the G-84 shape]; **the
+  // BR-113 refusal**: a bucket carrying exposure without its
+  // evidenced rate refuses typed with ZERO journals; the zero-delta
+  // no-op refuses typed — a zero journal never posts) · GET
+  // /api/v1/ifrs/ecl/runs — the run board (the append-only ledger's
+  // own listing) · GET /api/v1/ifrs/ecl/runs/:id — the run row (with
+  // the matrix snapshot — the evidenced rate matrix as consumed at
+  // run time, every rate's citation riding the snapshot). THE
+  // PROVISIONS-FAMILY MOVEMENT SCHEDULE FEED: GET
+  // /api/v1/ifrs/ecl/movements — **THE §2.10 DISCLOSURE LINKAGE**
+  // (the ECL charge/release lines with the engine's own journal
+  // entry nos — the W-295 ifrs.provision-movements contract's own
+  // feed; never a second provisions ledger, never a re-post). Every
+  // route rides the family flag ifrs.measurements (the 0253-seeded
+  // closed-catalog flag — business + enterprise) + ifrs.ecl.manage
+  // (matrix §3.42: OWNER + ACCOUNTANT — the D-10 tenant-plane
+  // accountant-work law).
+  // ROUTE_PERMISSIONS 1,898 → 1,907 (+9 — this wave's family).
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/ecl/rates",
+    permission: "ifrs.ecl.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/ecl/rates",
+    permission: "ifrs.ecl.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/ecl/rates/:id",
+    permission: "ifrs.ecl.manage",
+  },
+  {
+    method: "PATCH",
+    path: "/api/v1/ifrs/ecl/rates/:id",
+    permission: "ifrs.ecl.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/ecl/preview",
+    permission: "ifrs.ecl.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/ecl/runs",
+    permission: "ifrs.ecl.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/ecl/runs",
+    permission: "ifrs.ecl.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/ecl/runs/:id",
+    permission: "ifrs.ecl.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/ecl/movements",
+    permission: "ifrs.ecl.manage",
+  },
 ];
 
 /**

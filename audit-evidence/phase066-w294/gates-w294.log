@@ -1,0 +1,324 @@
+================================================================================
+PHASE-066 W-294 (T-13 — the ECL engine, the plan-own wave D-00)
+— THE GATES + SPEC EVIDENCE (completed at THIS session)
+================================================================================
+
+SESSION DISCLOSURE: the wave authored + proven at THIS session in one pass
+(no authoring interruption — the W-288…W-293 precedent class does NOT
+recur). THE WAVE'S CORE DELIVERABLES (the master plan's W-294 row, the
+phase doc §2.10's own acceptance — «the provision matrix computes the
+allowance from the evidenced rates × the aging folds; the run posts
+through the engine as ONE journal; the movement disclosed in the
+provisions schedule»): THE ECL_RATES REGISTER (the ar.aging buckets
+VERBATIM — the D-13 DATA-SLOT law, never a second aging derivation — ×
+the tenant-configured evidenced loss rates, EVERY rate carrying its
+source evidence — the BR-113 worksheet law: no rate without its cited
+source, the typed refusal) + THE ECL_RUNS REGISTER (the periodic run:
+the D-13 SQL-side aging fold × the evidenced rates → the AR ECL
+allowance, ONE engine journal per run — the G-84 charge/release shape,
+the direction law: never both) + THE POSTING through the standing
+PostingService (the D-04 monopoly — source `ecl_run:{id}:execute`,
+INV-013-idempotent, the operation riding the 0011
+ck_journal_entries_operation_shape band) + THE MOVEMENT DISCLOSED IN THE
+PROVISIONS FAMILY'S SCHEDULE (the movementSchedule feed — the W-295
+ifrs.provision-movements contract's own ECL lines, never a second
+provisions ledger) + THE WORKSHEET READ (the BR-113 preview: the fold ×
+the rates + the missing-evidence list, zero journals) + THE API (nine
+routes, ifrs.ecl.manage's first consumers) + THE SPECS. All outputs
+below are the LIVE CLI output of THIS session (2026-12-19).
+
+--------------------------------------------------------------------------------
+0. THE ECL DB SPEC — ecl.db.spec.ts (the §2.10 acceptance's own letter)
+   dedicated tenant 29402940-0294-4294-8294-294029402940 (the
+   W-288…W-293 pattern — never pollute shared goldens)
+--------------------------------------------------------------------------------
+run: NODE_OPTIONS=--max-old-space-size=2560 pnpm --filter @erp/api test:db
+     src/__db__/ifrs/ecl.db.spec.ts
+
+ ✓ src/__db__/ifrs/ecl.db.spec.ts (10 tests) 649ms
+ Test Files  1 passed (1)
+ Tests  10 passed (10)
+
+the ten (the five-bucket AR fixture: five real posted open items
+through the standing engine on the AR control purpose — 100,000 not
+due · 50,000 1-30 · 20,000 31-60 · 8,000 61-90 · 2,000 90+ at
+2026-06-30, each anchored on its own posted sales_invoices register
+row with its due date — the arOpenItemsAsOf machinery's own join):
+ L1a THE BR-113 REFUSAL — the exposed 90_plus bucket without its
+     evidenced rate refuses typed (EclRunEvidenceMissingError) with
+     ZERO journals + ZERO run rows (the D-05 law at its strongest:
+     the refusal is PRE-INSERT — no fabricated rate ever posts, the
+     register stays clean; the 0252 §2 REFUSED status rides the
+     table's own CHECK vocabulary, THIS engine's refusal zero-write
+     by construction, disclosed at the service header)
+ L1b THE AUTHORING + THE WORKSHEET — the missing rate lands with its
+     evidence; the preview surfaces the five-row matrix
+     (500+500+500+400+400 = 2,300 — Decimal-exact) + the standing 0 +
+     the delta 2,300, ZERO journals
+ L1c THE FIRST RUN — ONE journal through the standing engine (the
+     su-side read: DR 5950 ECL_EXPENSE · CR 1196 ECL_ALLOWANCE at
+     2,300 — the G-84 charge shape on the 0259 purpose pair) + the
+     COMPLETED row + the matrix snapshot read-back (every rate's
+     citation riding it — the BR-113 trail)
+ L2  THE RELEASE PATH — the revised effective rates (a NEW
+     effective_from window, never an overwrite) → the second run
+     RELEASES 200 (DR ECL_ALLOWANCE · CR ECL_EXPENSE); ONE journal per
+     run, the charge OR the release, NEVER BOTH; the standing fold
+     follows (2,300 − 200 = 2,100)
+ L3  THE ZERO-DELTA NO-OP — the unchanged matrix refuses typed
+     (EclRunNoOpError): a zero journal never posts
+ L4  THE D-13 AGING-FOLD MATH + THE SINGLE-SOURCE PARITY — the
+     SQL-side fold's per-bucket exposures EXACT vs the expected
+     arithmetic + THE EXISTING ar.aging MACHINERY ITSELF agrees (the
+     ArQueriesService.aging read over the same tenant: notDue
+     100,000 · 1_30 50,000 · 31_60 20,000 · 61_90 8,000 · 90_plus
+     2,000 · baseTotal 180,000) — never a second derivation
+ L5  THE PROVISIONS-FAMILY MOVEMENT SCHEDULE — two lines (ECL_CHARGE
+     2,300 + ECL_RELEASE 200) with the engine's own journal entry nos
+     + the run-ledger's append-only walk
+ L6  THE RATE REGISTER CRUD — the uq (tenant, bucket, effective_from)
+     conflict + the D-05 evidence refusal at the authoring + the edit
+     act re-firing the evidence law + the not-found (A7)
+ L7  THE RUN CODE CONFLICT — a run row is a fact once written, its
+     code its own forever
+ L8  THE RLS ISOLATION PAIR (A2/A7) — the neighbor tenant (TENANT_B)
+     reads ZERO rows on every surface; unknown + foreign ids render
+     identically
+
+--------------------------------------------------------------------------------
+1. THE REGRESSION SPECS (each its own embedded-postgres run — the
+   W-293 touched-family set + the tenancy pair LIVE, the pins moved)
+--------------------------------------------------------------------------------
+--- going-concern.db.spec.ts (the W-293 standing suite) ---
+ ✓ src/__db__/ifrs/going-concern.db.spec.ts (12 tests) 616ms
+ Test Files  1 passed (1)
+ Tests  12 passed (12)
+--- provisions.db.spec.ts (the W-292 standing suite) ---
+ ✓ src/__db__/ifrs/provisions.db.spec.ts (14 tests) 900ms
+ Test Files  1 passed (1)
+ Tests  14 passed (14)
+--- goodwill.db.spec.ts (the W-291 standing suite) ---
+ ✓ src/__db__/ifrs/goodwill.db.spec.ts (13 tests) 585ms
+ Test Files  1 passed (1)
+ Tests  13 passed (13)
+--- impairment.db.spec.ts (the W-290 standing suite) ---
+ ✓ src/__db__/ifrs/impairment.db.spec.ts (15 tests) 762ms
+ Test Files  1 passed (1)
+ Tests  15 passed (15)
+--- grants.db.spec.ts (the W-288 standing suite) ---
+ ✓ src/__db__/ifrs/grants.db.spec.ts (15 tests) 716ms
+ Test Files  1 passed (1)
+ Tests  15 passed (15)
+--- related-party.db.spec.ts (the W-287 standing suite) ---
+ ✓ src/__db__/ifrs/related-party.db.spec.ts (10 tests) 506ms
+ Test Files  1 passed (1)
+ Tests  10 passed (10)
+--- held-for-sale.db.spec.ts (the W-289 standing suite) ---
+ ✓ src/__db__/ifrs/held-for-sale.db.spec.ts (19 tests) 630ms
+ Test Files  1 passed (1)
+ Tests  19 passed (19)
+--- closing-checklist.db.spec.ts (the W-293 reader copy — the close
+    surface itself UNTOUCHED this wave: the CLOSE_PLAN_TEMPLATE keeps
+    its FIFTEEN items, re-proven as the standing neighbor) ---
+ ✓ src/__db__/accounting/closing-checklist.db.spec.ts (9 tests) 808ms
+ Test Files  1 passed (1)
+ Tests  9 passed (9)
+--- gift-card-liability.db.spec.ts (the W-197 mirror class) ---
+ ✓ src/__db__/pos/gift-card-liability.db.spec.ts (4 tests) 759ms
+ Test Files  1 passed (1)
+ Tests  4 passed (4)
+--- tenancy-provisioning.db.spec.ts (THE TENANCY PAIR LIVE — the 0259
+    markers moved the honest chain 101/78 → 103/80; the raw-board +
+    deep-equal count sites caught live + repaired in the SAME
+    increment, catches [b]/[c] below) ---
+ ✓ src/__db__/tenancy-provisioning.db.spec.ts (4 tests) 1048ms
+ Test Files  1 passed (1)
+ Tests  4 passed (4)
+--- tenancy-http.db.spec.ts (the pin pair's HTTP-journey twin, LIVE) ---
+ ✓ src/__db__/tenancy-http.db.spec.ts (16 tests) 3286ms
+ Test Files  1 passed (1)
+ Tests  16 passed (16)
+
+--------------------------------------------------------------------------------
+2. THE UNIT BATTERY (the touched family + the pin twins, the final tree)
+--------------------------------------------------------------------------------
+run: NODE_OPTIONS=--max-old-space-size=2560 pnpm --filter @erp/api test
+     src/modules/ifrs/__tests__/ src/infra/db/migrations.spec.ts
+     src/modules/localization/__tests__/jofotara.spec.ts
+
+ ✓ src/modules/ifrs/__tests__/ecl.spec.ts (23 tests)
+ ✓ src/modules/ifrs/__tests__/provisions.spec.ts (33 tests)
+ ✓ src/modules/ifrs/__tests__/grants.spec.ts (40 tests)
+ ✓ src/modules/ifrs/__tests__/impairment.spec.ts (30 tests)
+ ✓ src/modules/ifrs/__tests__/related-party.spec.ts (27 tests)
+ ✓ src/modules/ifrs/__tests__/asset-extensions.spec.ts (26 tests)
+ ✓ src/modules/ifrs/__tests__/goodwill.spec.ts (20 tests)
+ ✓ src/modules/ifrs/__tests__/going-concern.spec.ts (27 tests)
+ ✓ src/modules/localization/__tests__/jofotara.spec.ts (17 tests)
+ ✓ src/infra/db/migrations.spec.ts (4 tests)
+ Test Files  10 passed (10)
+ Tests  247 passed (247)
+
+(the ecl battery 23 — this wave's own new suite: the pure floors [the
+run code shape · THE D-13 CLOSED ar.aging BUCKET VOCABULARY · the
+0..100 six-decimal loss-rate band · THE D-05/BR-113 EVIDENCE LAW ·
+the effective/as-of date floors] + THE MATRIX COMPUTATION [the
+exposures × the evidenced rates Decimal-exact at 4dp HALF_UP + the
+HALF_UP rounding case + the no-rate-bucket skip] + THE RATE REGISTER
+ACTS [the authoring + the uq conflict + the D-05 refusal + the edit
+with the evidence re-fire + the not-found] + THE WORKSHEET READ [the
+preview with ZERO journals + the missing-evidence list] + THE RUN ACT
+[THE GREEN CHARGE — the G-84 ONE-journal shape + the INV-013
+ecl_run:{id}:execute key riding the 0011 operation band + the matrix
+snapshot · THE RELEASE PATH · THE BR-113 REFUSAL with ZERO journals
+and ZERO rows · THE D-05 BELT — a blank-evidence rate treated as NO
+rate · THE ZERO-DELTA NO-OP · the code conflict] + THE READS [the
+boards + the not-found + THE PROVISIONS-FAMILY MOVEMENT SCHEDULE
+FEED] + the routes registry [the NINE rows on the 0253-seeded
+ifrs.ecl.manage key + the 1,907 pin])
+
+--------------------------------------------------------------------------------
+3. THE API TYPECHECK (the heap-2560 law)
+--------------------------------------------------------------------------------
+run: NODE_OPTIONS=--max-old-space-size=2560 pnpm --filter @erp/api typecheck
+
+ > @erp/api@0.1.0 typecheck /home/z/ERP_Sys/apps/api
+ > tsc --noEmit -p tsconfig.json
+(no output — EXIT=0)
+
+--------------------------------------------------------------------------------
+4. THE LINT (the touched TypeScript files — 21 files)
+--------------------------------------------------------------------------------
+run: npx eslint <the touched files> (from apps/api)
+(no output — 0 problems, EXIT=0)
+
+--------------------------------------------------------------------------------
+5. THE CLIS
+--------------------------------------------------------------------------------
+--- pnpm check:permissions-drift ---
+[permissions-drift] OK — matrix 494 keys, seed 494 keys
+(494 = 494 UNCHANGED — the ifrs.ecl.manage key was seeded at 0253
+ [keys-seed-first, the W-286 foundation]; this wave's NINE routes are
+ its FIRST consumers; every route feature-gated on the 0253-seeded
+ ifrs.measurements closed catalog, CONSUMED never re-registered)
+
+--- pnpm docs:validate ---
+35/35 checks passed.
+(ENTITY_CATALOG 517 UNCHANGED — zero table delta this wave: the
+ ecl_rates + ecl_runs registers landed at the W-286 foundation's
+ 0252; migration 0259 is DATA-ONLY — the chart_of_accounts_template
+ the only touched register, TWO additive markers; TENANT_TABLES_REGISTRY
+ UNCHANGED for the same reason; the G-84 canon rows land ATOMIC with
+ the W-296 goldens writer per D-09)
+
+--- pnpm check:id-ledger ---
+[check-id-ledger] implemented: G 79 · INV 45 · BR 108 | reservations: 9
+phases, 9 ids | phase docs scanned: 68 (95 claim ids, 2517 reference ids)
+[check-id-ledger] 0 errors, 0 warning(s) — OK
+(G 79 · INV 45 · BR 108 unchanged — the G-84 + BR-113 claims land
+ ATOMIC with the W-296 goldens writer per D-09, لا كتابة خارجها)
+
+--- pnpm check:i18n-parity ---
+== i18n key parity: ar=11778 keys, en=11778 keys ==
+ar/en catalogs at 100% key parity; no empty values.
+(11,778 = 11,778 UNCHANGED — the ECL family rides the existing
+ bilingual error catalog shapes [the typed DomainError constructors'
+ own bilingual messages]; the W-297 web workspace wave owns the
+ family's AR/EN keys)
+
+--------------------------------------------------------------------------------
+6. THE MIGRATION (0259 — the chain 258 → 259, data-only, the 0258
+   precedent verbatim; proven by every DB run above)
+--------------------------------------------------------------------------------
+migration 0259_ecl_purposes: THE TWO TEMPLATE MARKERS — 1196
+ECL_ALLOWANCE (the IFRS 9 contra-asset allowance standing against
+the AR control 1130 — typed ASSET the 1225 ACCUMULATED_IMPAIRMENT
+contra-asset precedent, riding the current-assets family 1100; IFRS
+9.5.2's own presentation: the allowance NETS the receivable, never a
+second liability) · 5950 ECL_EXPENSE (the 5930/5940 sibling class
+under 5000; NEVER the 054 CIT provision's own 5970 pair). The G-84
+charge/release journal legs resolve through them (every ECL posting
+purpose-mapped through the engine — the D-04 monopoly). The ECL
+registers themselves (ecl_rates + ecl_runs) landed at the W-286
+foundation's 0252 — the runs ledger the D-03 append-only fact ledger,
+the rates register the BR-113 worksheet law. The migrations-spec
+tail-pin re-anchored 0258 → 0259 (4/4 above); the journal + the
+infra/db/migrations.ts manifest pin extended in the SAME increment.
+
+--------------------------------------------------------------------------------
+7. THE TENANCY PINS (moved +N, re-anchored with LIVE runs)
+--------------------------------------------------------------------------------
+The 0259 markers move the honest chain: 101 accounts / 78 purposes →
+103 accounts / 80 purposes. BOTH tenancy spec sites re-anchored with
+LIVE runs (tenancy-provisioning 4/4 + tenancy-http 16/16 above):
+ - tenancy-provisioning.db.spec.ts: first.accounts.created 101→103 ·
+   first.purposes.created 78→80 · second.accounts.existing 101→103 ·
+   second.purposes.existing 78→80 · the raw board length 101→103 ·
+   the deep-equal counts {101/78}→{103/80} (the raw-board + the
+   deep-equal sites the LIVE run's own catches [b]/[c], repaired in
+   the SAME increment)
+ - tenancy-http.db.spec.ts: diff.accounts.created 101→103 ·
+   diff.purposes.created 78→80
+
+--------------------------------------------------------------------------------
+8. THE ROUTES (the controller's own count)
+--------------------------------------------------------------------------------
+NINE (9) — ALL on ifrs.ecl.manage (the 0253-seeded key's FIRST
+consumers; matrix §3.42: OWNER + ACCOUNTANT, the D-10 tenant-plane
+accountant-work law; every route feature-gated on ifrs.measurements):
+POST /api/v1/ifrs/ecl/rates (THE AUTHORING ACT) · GET
+/api/v1/ifrs/ecl/rates?bucket= · GET /api/v1/ifrs/ecl/rates/:id ·
+PATCH /api/v1/ifrs/ecl/rates/:id (THE EDIT — the evidence law
+re-fires; the effective window never edits) · GET
+/api/v1/ifrs/ecl/preview?asOf= (THE BR-113 WORKSHEET READ) · POST
+/api/v1/ifrs/ecl/runs (THE RUN ACT — the engine) · GET
+/api/v1/ifrs/ecl/runs?status= · GET /api/v1/ifrs/ecl/runs/:id · GET
+/api/v1/ifrs/ecl/movements (THE PROVISIONS-FAMILY MOVEMENT SCHEDULE
+FEED — the §2.10 disclosure linkage).
+ROUTE_PERMISSIONS 1,898 → 1,907 (+9). ALL NINE count pins re-anchored
+in the SAME increment (jofotara + related-party + grants +
+asset-extensions + impairment + goodwill + provisions + going-concern
+[the standing eight] + ecl [this wave's own new pin site]), grep-
+verified: toHaveLength(1_907) ×9, ZERO stale 1_898 live pins (the
+historical mentions — the W-293 dated notes — are frozen comments,
+never live pins).
+
+--------------------------------------------------------------------------------
+9. THE CATCHES (every one disclosed, repaired + re-proven in the
+   SAME increment)
+--------------------------------------------------------------------------------
+[a] THE UNIT-SPEC ASSERTION CLASS (self-caught at the wave's first
+    unit run, three instances of one class): the first draft's
+    toEqual assertions on the engine journal specs compared
+    purpose/direction/amount projections against line objects that
+    also carry the bilingual memo blocks (toEqual is structural) +
+    the run-code-shape floor's over-length fixture was exactly 40
+    characters (inside the 2..40 band — never a refusal) + the
+    date-floor assertions expected the bucket error class where the
+    floors throw their own date error classes. Repaired (the
+    projections mapped + the fixture lengthened to 41 + the error
+    classes corrected) and re-proven: the battery 247/247.
+[b] THE RAW-BOARD PIN SITE (the W-170 pin-site-lag class, caught LIVE
+    by the tenancy-provisioning DB run): the wave's pin-site sweep
+    re-anchored the diff.* sites but MISSED the raw board-length site
+    (`expect(accounts.rows).toHaveLength(101)` — a different
+    assertion shape on the same register); the LIVE run refused
+    (expected 101, got 103), the site re-anchored 101 → 103 with its
+    dated note, re-proven 4/4.
+[c] THE DEEP-EQUAL COUNTS TWIN (the same class, the second site the
+    same LIVE run caught): `toEqual({ accounts: 101, purposes: 78,
+    roles: 8 })` — the object-shaped counts twin of [b]; re-anchored
+    {101/78} → {103/80} with its dated note, re-proven 4/4 (the
+    whole tenancy file then swept site-by-site — no further stale
+    count remains).
+[d] THE NEST INJECTION MISS (caught live by the tenancy-http DB
+    run's app boot): the EclService constructor's first draft
+    declared the AuditService parameter WITHOUT the @Inject decorator
+    — Nest could not resolve the dependency at the HTTP app's boot
+    (UndefinedDependencyException, the worker crashed before a single
+    test ran). Repaired to the provisions-service precedent's own
+    shape (@Inject(AuditService) + @Inject(PostingService)), re-proven
+    at typecheck EXIT=0 + the tenancy-http suite 16/16 + the ECL DB
+    spec 10/10 re-run on the final tree.
+
+NOT production approval — تسليم لا قبول.

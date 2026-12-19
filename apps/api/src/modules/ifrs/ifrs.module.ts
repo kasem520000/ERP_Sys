@@ -65,6 +65,21 @@
  * — no posting path exists on this family anywhere by construction,
  * 0251's own header law).
  *
+ * PHASE-066 (W-294 — T-13, CR-42/R-01 — the plan-own wave, D-00's own
+ * disclosure): THE IFRS 9 ECL FAMILY joins — EclService +
+ * EclController (the IFRS 9 simplified-approach provision matrix: the
+ * evidenced-rate register over the ar.aging buckets VERBATIM [the
+ * D-13 DATA-SLOT law — never a second aging derivation] with **THE
+ * D-05/BR-113 WORKSHEET LAW** [no rate without its cited source; the
+ * run refuses to post without its evidenced rates — the typed
+ * refusal, zero journals] + the periodic runs posting the AR ECL
+ * allowance through the standing engine as **ONE journal per run**
+ * [the G-84 shape — the charge OR the release vs the standing
+ * allowance, never both] + the movement DISCLOSED in the provisions
+ * family's movement schedule feed [the §2.10 letter — the W-295
+ * ifrs.provision-movements contract's own feed, never a second
+ * provisions ledger]).
+ *
  * THE IMPORT LAW (the localization module's own precedent): the family
  * now carries THREE module imports — TaxModule, whose exported
  * TaxStatementsService (the 054 TP extract feed, X-13) is the
@@ -100,6 +115,7 @@ import { ImpairmentService } from "./application/impairment-service";
 import { GoodwillService } from "./application/goodwill-service";
 import { ProvisionsService } from "./application/provisions-service";
 import { GoingConcernService } from "./application/going-concern-service";
+import { EclService } from "./application/ecl-service";
 import { RelatedPartyController } from "./presentation/related-party.controller";
 import { GrantsController } from "./presentation/grants.controller";
 import { AssetExtensionsController } from "./presentation/asset-extensions.controller";
@@ -110,6 +126,7 @@ import {
   ProvisionsController,
 } from "./presentation/provisions.controller";
 import { GoingConcernController } from "./presentation/going-concern.controller";
+import { EclController } from "./presentation/ecl.controller";
 
 @Module({
   imports: [AccountingModule, AuditModule, TaxModule, FixedAssetsModule],
@@ -123,6 +140,7 @@ import { GoingConcernController } from "./presentation/going-concern.controller"
     ProvisionsController,
     ContingenciesController,
     GoingConcernController,
+    EclController,
   ],
   providers: [
     RelatedPartyService,
@@ -133,6 +151,7 @@ import { GoingConcernController } from "./presentation/going-concern.controller"
     GoodwillService,
     ProvisionsService,
     GoingConcernService,
+    EclService,
   ],
   exports: [
     RelatedPartyService,
@@ -143,6 +162,7 @@ import { GoingConcernController } from "./presentation/going-concern.controller"
     GoodwillService,
     ProvisionsService,
     GoingConcernService,
+    EclService,
   ],
 })
 export class IfrsModule {}

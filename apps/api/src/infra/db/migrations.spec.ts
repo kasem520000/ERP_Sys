@@ -969,7 +969,17 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // 0249 foundation, the movements ledger the D-03 append-only fact
     // ledger, the contingencies register disclosure-only by
     // construction). The pin-site law honored in THIS increment.
-    expect(files.at(-1)?.tag).toBe("0258_provision_purposes");
+    // PHASE-066 (W-294 — T-13, dated 2026-12-19): re-anchored to THIS
+    // wave's own slot (the chain 258 → 259): 0259 the ECL engine's own
+    // slot — THE PURPOSE PAIR ECL_ALLOWANCE 1196 (the IFRS 9 contra-
+    // asset allowance standing against the AR control — the 1225
+    // accumulated-impairment contra-asset precedent, riding 1100) ·
+    // ECL_EXPENSE 5950 (the 5930/5940 sibling class under 5000; the
+    // G-84 charge/release journal legs — ONE journal per run, the 0252
+    // §2 direction law). The registers themselves (ecl_rates +
+    // ecl_runs) landed at the W-286 foundation's 0252. The pin-site
+    // law honored in THIS increment.
+    expect(files.at(-1)?.tag).toBe("0259_ecl_purposes");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {
