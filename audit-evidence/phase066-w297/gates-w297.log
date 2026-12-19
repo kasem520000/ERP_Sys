@@ -1,0 +1,280 @@
+================================================================================
+PHASE-066 W-297 (T-11 — the web workspace, D-12)
+— THE GATES + CANON EVIDENCE (completed at THIS session)
+================================================================================
+
+THE WAVE'S CORE DELIVERABLES (the master plan's W-297 row, T-11): THE IFRS
+COMPLIANCE CONSOLE SECTION — the NINETEENTH navigation group (الامتثال المتقدم /
+IFRS compliance, inserted after tax — the producer → consumer adjacency: the
+family reads what the ledgers post and feeds what the reports render) with its
+TEN rows (ifrs.related-parties · ifrs.grants · ifrs.held-for-sale ·
+ifrs.investment-property · ifrs.impairment · ifrs.goodwill · ifrs.provisions ·
+ifrs.going-concern · ifrs.ecl · ifrs.disclosures — the D-12 bind: ONE IFRS
+compliance workspace section, NAV_ITEMS 209 → 219 · NAV_GROUPS 18 → 19, the
+count bound at THIS wave's authoring) + THE TEN WEB BOARDS (the ten
+/ifrs/<section> server shells with the 403/401 lanes + the ten
+ifrs-*-board.tsx client boards — the W-279/W-281 console-board pattern: the
+boards render the W-287…W-295 engines' figures VERBATIM over the EXISTING api
+family routes, ZERO new api routes at this web wave) + THE PIN SITES re-anchored
+in the SAME increment (the contracts navigation-registry 219/19 + the ui
+behavior binding-order 19 + the 14 web nav-rows tests + the nav-icons
+registry-coverage guard pre-verified) + THE AR/EN PARITY (+294 keys ×2 — the
+shared section vocabulary + the TEN boards, 11,778 → 12,072 by both counts) +
+NAVIGATION_MODEL §1.24 (the ten-row table + THE VANISHING LAW + the count block)
++ the Status header re-dated + the §9 LIVE row (the dated ROUTE_PERMISSIONS
+1,907-UNCHANGED note). ZERO migration slots, ZERO api routes, ZERO api spec
+files touched — the web wave over the already-live service machinery.
+
+All outputs below are the LIVE CLI output of THIS session (2026-12-20, the
+standing head cbe9179f → this wave's tree; the preview-stopped gates window
+honored — port 3000 verified DOWN through the window, before the battery and
+after the last gate).
+
+--------------------------------------------------------------------------------
+0. THE DELIVERED SURFACE ITSELF (the wave's own numbers, parsed + verified)
+--------------------------------------------------------------------------------
+packages/contracts/src/navigation.ts: the NINETEENTH group `ifrs` (scroll glyph,
+after tax) + THE TEN NAV_ITEMS rows — the NINE measurement rows on the
+  0253-seeded `ifrs.measurements` flag (business + enterprise — the F1 law) +
+  their 0253-seeded `ifrs.*.manage` keys (matrix §3.42: OWNER + ACCOUNTANT, the
+  D-10 tenant-plane accountant-work law), the disclosure pack row on the
+  ENTERPRISE-only `ifrs.disclosures` flag + the VIEWER-granted
+  `ifrs.disclosures.read` key (the 0142 §1 viewer law).
+apps/web/app/[locale]/ifrs/<section>/page.tsx ×10 + apps/web/components/
+  ifrs-*-board.tsx ×10 (related-parties · grants · held-for-sale ·
+  investment-property · impairment · goodwill · provisions · going-concern ·
+  ecl · disclosure-pack).
+apps/web/i18n/dictionaries.ts +920 lines: 11,778 → 12,072 by both counts
+  (+294 ×2, 100% parity, no empty values — the CLI below).
+apps/web/lib/api-types.ts +275: the ifrs family's typed row/shape contracts.
+THE PIN SITES: navigation-registry.test.ts re-anchored 219 (both pin blocks) ·
+  behavior.test.ts the binding-order pin re-anchored to the NINETEEN groups
+  (`ifrs` after tax, before reports) · the 14 nav-rows tests re-anchored to 219
+  · ifrs-nav-rows 6/6 (the TEN declared rows + the vanishing law + the count) ·
+  ifrs-ecl-board 5/5 + ifrs-related-parties-board 5/5 (representative-only
+  board coverage per the W-281 precedent — the NAV_ITEMS contract is the
+  BINDING data, the boards ride it).
+NAVIGATION_MODEL.md: §1.24 (the ten-row table + THE VANISHING LAW — without
+  `ifrs.measurements` the group vanishes ENTIRELY, never a half family; an
+  entitled session missing one per-surface key drops only that row) + the
+  Status header re-dated 2026-12-20 + the §9 PHASE-066 LIVE row (ROUTE_
+  PERMISSIONS 1,907 UNCHANGED — the web console rides the EXISTING api family
+  routes, ZERO new api routes at this web wave; SESSION_ROUTES 74 /
+  PUBLIC_ROUTES 39 UNCHANGED; AR/EN parity 11,778 → 12,072).
+
+--------------------------------------------------------------------------------
+1. THE WEB BATTERY (the wave's own surface + the re-anchored pin sites —
+   the FULL suite, every file)
+--------------------------------------------------------------------------------
+run: NODE_OPTIONS=--max-old-space-size=2560 pnpm --filter @erp/web test
+
+ ✓ components/__tests__/ifrs-related-parties-board.test.tsx (5 tests) 726ms
+ ✓ components/__tests__/ifrs-ecl-board.test.tsx (5 tests) 457ms
+ ✓ components/__tests__/ifrs-nav-rows.test.tsx (6 tests) 7ms
+ ✓ components/__tests__/nav-icons-registry.test.tsx (2 tests) 3ms
+ (the 14 re-anchored nav-rows tests, all GREEN at 219:)
+ ✓ components/__tests__/tax-nav-rows.test.tsx (21 tests) 5ms
+ ✓ components/__tests__/analytics-nav-rows.test.tsx (12 tests) 5ms
+ ✓ components/__tests__/payments-commerce-nav-rows.test.tsx (5 tests) 5ms
+ ✓ components/__tests__/platform-feedback-nav-rows.test.tsx (4 tests) 4ms
+ ✓ components/__tests__/governance-nav-rows.test.tsx (4 tests) 6ms
+ ✓ components/__tests__/ai-ocr-nav-rows.test.tsx (3 tests) 5ms
+ ✓ components/__tests__/ai-copilot-nav-rows.test.tsx (3 tests) 4ms
+ ✓ components/__tests__/platform-campaigns-nav-rows.test.tsx (3 tests) 4ms
+ ✓ components/__tests__/platform-trust-nav-rows.test.tsx (4 tests) 4ms
+ ✓ components/__tests__/platform-partners-nav-rows.test.tsx (4 tests) 4ms
+ ✓ components/__tests__/platform-referrals-nav-rows.test.tsx (4 tests) 4ms
+ ✓ components/__tests__/islamic-finance-nav-rows.test.tsx (2 tests) 4ms
+ ✓ components/__tests__/jofotara-nav-rows.test.tsx (2 tests) 4ms
+ ✓ components/__tests__/season-packs-nav-rows.test.tsx (2 tests) 4ms
+ Test Files  196 passed (196)
+      Tests  1161 passed (1161)
+   Duration  210.97s (transform 5.66s, setup 0ms, collect 66.27s, tests 52.16s,
+   environment 57.21s, prepare 10.70s)
+
+THE STANDING COUNT READING: 193 files / 1,145 tests (the W-282 closure battery)
+→ 196 files / 1,161 tests — exactly +3 files +16 tests (ifrs-nav-rows 6 +
+ifrs-ecl-board 5 + ifrs-related-parties-board 5, the three new test files of
+this wave; every re-anchored test kept its own count, ZERO skipped).
+
+--------------------------------------------------------------------------------
+2. THE UI + CONTRACTS BATTERIES (the pin twins — the wave's own re-anchors)
+--------------------------------------------------------------------------------
+run: pnpm --filter @erp/ui test
+ ✓ src/utils/__tests__/components.test.tsx (20 tests) 347ms
+ ✓ src/utils/__tests__/behavior.test.ts (22 tests) 21ms
+ ✓ src/tokens/__tests__/tokens.test.ts (6 tests) 6ms
+ Test Files  3 passed (3)
+      Tests  48 passed (48)
+ (behavior.test.ts — the NAVIGATION_MODEL §2 binding-order pins re-anchored to
+  the NINETEEN groups: the ordered id list with `ifrs` after tax, before
+  reports, + the length pin 18 → 19, both GREEN)
+
+run: pnpm --filter @erp/contracts test
+ ✓ src/__tests__/industry-manifests.test.ts (45 tests) 105ms
+ ✓ src/__tests__/navigation-registry.test.ts (17 tests) 13ms
+ ✓ src/__tests__/contracts.test.ts (11 tests) 6ms
+ Test Files  3 passed (3)
+      Tests  73 passed (73)
+ (navigation-registry.test.ts — BOTH count pins re-anchored 209 → 219 +
+  NAV_GROUPS 18 → 19, GREEN; the manifests + contracts specs UNCHANGED)
+
+--------------------------------------------------------------------------------
+3. THE DB SUITES (each its own embedded-postgres run — the full W-295/W-296
+   gate set; the wave touches ZERO api spec files, so every suite is the
+   UNCHANGED writer-wave surface re-proven on the web tree; parsed
+   summaries, the W-170 verdict law)
+--------------------------------------------------------------------------------
+--- the ifrs family (the boards' own engines, all LIVE) ---
+ ✓ src/__db__/ifrs/ecl.db.spec.ts (10 tests) 612ms
+ Test Files  1 passed (1) / Tests  10 passed (10)
+ ✓ src/__db__/ifrs/going-concern.db.spec.ts (12 tests) 606ms
+ Test Files  1 passed (1) / Tests  12 passed (12)
+ ✓ src/__db__/ifrs/provisions.db.spec.ts (14 tests) 857ms
+ Test Files  1 passed (1) / Tests  14 passed (14)
+ ✓ src/__db__/ifrs/goodwill.db.spec.ts (13 tests) 604ms
+ Test Files  1 passed (1) / Tests  13 passed (13)
+ ✓ src/__db__/ifrs/impairment.db.spec.ts (15 tests) 882ms
+ Test Files  1 passed (1) / Tests  15 passed (15)
+ ✓ src/__db__/ifrs/grants.db.spec.ts (15 tests) 724ms
+ Test Files  1 passed (1) / Tests  15 passed (15)
+ ✓ src/__db__/ifrs/related-party.db.spec.ts (10 tests) 514ms
+ Test Files  1 passed (1) / Tests  10 passed (10)
+ ✓ src/__db__/ifrs/held-for-sale.db.spec.ts (19 tests) 659ms
+ Test Files  1 passed (1) / Tests  19 passed (19)
+ ✓ src/__db__/ifrs/disclosure-reports.db.spec.ts (8 tests) 676ms
+ Test Files  1 passed (1) / Tests  8 passed (8)
+--- the 14 count-bumped families (the 169 registry pins, all LIVE) ---
+ ✓ src/__db__/reporting/golden.spec.ts (6 tests) 402ms
+ ✓ src/__db__/reporting/industry-018.spec.ts (11 tests) 798ms
+ ✓ src/__db__/reporting/industry-019.spec.ts (11 tests) 862ms
+ ✓ src/__db__/accounting/depth-reports.db.spec.ts (10 tests) 540ms
+ ✓ src/__db__/ai/activity-report.db.spec.ts (5 tests) 132ms
+ ✓ src/__db__/analytics/reports.db.spec.ts (6 tests) 302ms
+ ✓ src/__db__/api_platform/proof-pack.db.spec.ts (12 tests) 308ms
+ ✓ src/__db__/payments/proof-pack.db.spec.ts (15 tests) 980ms
+ ✓ src/__db__/cmms/cmms-reports.db.spec.ts (8 tests) 565ms
+ ✓ src/__db__/governance/reports.db.spec.ts (7 tests) 244ms
+ ✓ src/__db__/localization/season-comparison.db.spec.ts (5 tests) 146ms
+ ✓ src/__db__/localization/yemen-worksheets.db.spec.ts (6 tests) 271ms
+ ✓ src/__db__/quality/quality-reviews-hazards.db.spec.ts (8 tests) 330ms
+ ✓ src/__db__/trade/trade-reports.db.spec.ts (7 tests) 241ms
+ (each: Test Files 1 passed (1) / Tests N passed (N) — the exact W-296 counts)
+--- the standing neighbors (the honest chain 103/80 UNCHANGED — no
+    migration, no template delta at this web wave) ---
+ ✓ src/__db__/tenancy-provisioning.db.spec.ts (4 tests) 1176ms
+ ✓ src/__db__/tenancy-http.db.spec.ts (16 tests) 3792ms
+ ✓ src/__db__/accounting/closing-checklist.db.spec.ts (9 tests) 984ms
+ ✓ src/__db__/pos/gift-card-liability.db.spec.ts (4 tests) 749ms
+ (each: Test Files 1 passed (1) / Tests N passed (N))
+
+--------------------------------------------------------------------------------
+4. THE API UNIT BATTERY (the standing 300 re-proven — the wave touches ZERO
+   api spec files; heap-2560, the W-295/W-296 set)
+--------------------------------------------------------------------------------
+run: NODE_OPTIONS=--max-old-space-size=2560 pnpm --filter @erp/api test
+     src/modules/ifrs/__tests__/
+     src/modules/reporting/__tests__/reporting-unit.spec.ts
+     src/modules/reporting/__tests__/report-pack-wiring.spec.ts
+     src/modules/consolidation/__tests__/consolidation-contracts.spec.ts
+     src/infra/db/migrations.spec.ts
+     src/modules/localization/__tests__/jofotara.spec.ts
+
+ ✓ src/modules/reporting/__tests__/reporting-unit.spec.ts (42 tests) 83ms
+ ✓ src/infra/db/migrations.spec.ts (4 tests) 50ms
+ ✓ src/modules/ifrs/__tests__/provisions.spec.ts (33 tests) 27ms
+ ✓ src/modules/ifrs/__tests__/grants.spec.ts (40 tests) 24ms
+ ✓ src/modules/ifrs/__tests__/impairment.spec.ts (30 tests) 24ms
+ ✓ src/modules/ifrs/__tests__/ecl.spec.ts (23 tests) 21ms
+ ✓ src/modules/ifrs/__tests__/asset-extensions.spec.ts (26 tests) 19ms
+ ✓ src/modules/ifrs/__tests__/going-concern.spec.ts (27 tests) 19ms
+ ✓ src/modules/ifrs/__tests__/goodwill.spec.ts (20 tests) 18ms
+ ✓ src/modules/ifrs/__tests__/related-party.spec.ts (27 tests) 17ms
+ ✓ src/modules/consolidation/__tests__/consolidation-contracts.spec.ts (6 tests) 16ms
+ ✓ src/modules/localization/__tests__/jofotara.spec.ts (17 tests) 13ms
+ ✓ src/modules/reporting/__tests__/report-pack-wiring.spec.ts (5 tests) 6ms
+ Test Files  13 passed (13)
+      Tests  300 passed (300)
+ (the ROUTE_PERMISSIONS 1,907 NINE count pins carried LIVE by the ifrs
+  batteries + jofotara inside this run — the chain tail-pin 0259 stands)
+
+--------------------------------------------------------------------------------
+5. THE TYPECHECK + LINT (the 065 web-wave pattern — the turbo 8-pkg pair,
+   concurrency 1, the preview stopped)
+--------------------------------------------------------------------------------
+run: NODE_OPTIONS=--max-old-space-size=2560 pnpm typecheck --force --concurrency=1
+
+ > erp-platform@0.1.0 typecheck /home/z/ERP_Sys
+ > turbo run typecheck --force --concurrency=1
+ Tasks:    8 successful, 8 total
+(zero diagnostics across api + web + contracts + ui + desktop + domain-core +
+ sync-core + the root — the heap-2560 law held)
+
+run: NODE_OPTIONS=--max-old-space-size=2560 pnpm lint --force --concurrency=1
+
+ > erp-platform@0.1.0 lint /home/z/ERP_Sys
+ > turbo run lint --force --concurrency=1
+ Tasks:    8 successful, 8 total
+(0 problems across all 8 packages — the ten new boards + the three new specs
+ + the six modified files all clean)
+
+GATES-WINDOW INVOCATION DISCLOSURE (not a product catch — the re-run law):
+the session's FIRST typecheck attempt (`NODE_OPTIONS=--max-old-space-size=2560
+pnpm typecheck`) died EXIT=137 — the root script runs `turbo run typecheck`
+WITHOUT --concurrency, and at default concurrency the 2-CPU/4GB container ran
+multiple heap-2560 tsc instances at once: the api task was OOM-KILLED at 6/8.
+Re-run at the 065 web-wave shape (`--force --concurrency=1`) — 8/8 GREEN, the
+law the W-282 closure log already carries (turbo gates are always
+--concurrency=1 here).
+
+--------------------------------------------------------------------------------
+6. THE CLIS (the standing fast set, all LIVE this session)
+--------------------------------------------------------------------------------
+--- pnpm check:i18n-parity ---
+== i18n key parity: ar=12072 keys, en=12072 keys ==
+ar/en catalogs at 100% key parity; no empty values.
+(11,778 → 12,072 — the +294 ×2 landing EXACTLY as NAVIGATION_MODEL §1.24
+ declares: the shared section vocabulary + the TEN boards; the number in the
+ doc matches reality)
+
+--- pnpm check:permissions-drift ---
+[permissions-drift] OK — matrix 494 keys, seed 494 keys
+(494 = 494 UNCHANGED — the web wave adds ZERO keys; the TEN rows ride the
+ 0253-seeded ifrs.* keys)
+
+--- pnpm docs:validate ---
+35/35 checks passed.
+(35/35 UNCHANGED — NAVIGATION_MODEL grew §1.24 + the Status header + the §9
+ LIVE row but the checker's own set is count-stable; every link resolving)
+
+--- pnpm check:id-ledger ---
+[check-id-ledger] implemented: G 83 · INV 45 · BR 113 | reservations: 9
+phases, 0 ids | phase docs scanned: 68 (95 claim ids, 2517 reference ids)
+[check-id-ledger] 0 errors, 0 warning(s) — OK
+(G 83 · INV 45 · BR 113 UNCHANGED — the web wave claims no id)
+
+--------------------------------------------------------------------------------
+7. THE ROUTES + THE REGISTRY (UNCHANGED — zero api routes, zero contracts)
+--------------------------------------------------------------------------------
+ROUTE_PERMISSIONS 1,907 UNCHANGED (the web console rides the EXISTING api
+family routes — the W-287…W-294 service waves' own rows, ZERO new api routes
+at this web wave; the NINE count pins re-proven LIVE inside the unit battery
+above). SESSION_ROUTES 74 / PUBLIC_ROUTES 39 UNCHANGED. NAV_ITEMS 209 → 219 ·
+NAV_GROUPS 18 → 19 (the D-12 bind, pinned LIVE in the contracts battery + the
+web battery + the ui battery). THE REGISTRY 169 / THE §13 WINDOW 70 UNCHANGED
+(zero contracts — the 169 pins re-proven LIVE across the 14 count-bumped
+families). NO migration — the chain 0259 stands; the tenancy pins 103/80
+UNCHANGED.
+
+--------------------------------------------------------------------------------
+8. THE CATCHES (every one disclosed, repaired + re-proven in the
+   SAME increment)
+--------------------------------------------------------------------------------
+NONE — the authored tree passed every gate at the FIRST clean invocation
+(web battery 196/1161 · ui 48/48 · contracts 73/73 · the 27 DB suites at the
+exact standing counts · the unit battery 300/300 · typecheck 8/8 · lint 8/8 ·
+all four fast CLIs). The ONE disclosure of the window is the typecheck
+invocation note at §5 (the first attempt's default-concurrency OOM kill —
+re-run at the house shape GREEN; no product file touched by it).
+
+NOT production approval — تسليم لا قبول.

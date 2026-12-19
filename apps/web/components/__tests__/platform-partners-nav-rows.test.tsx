@@ -49,6 +49,6 @@ describe("PHASE-065 W-281 — the partner program console's navigation row (NAV_
   });
 
   it("(d) the registry count — NAV_ITEMS 207 → 209 (the growth family's closing pair; THE D-12 BUDGET'S CLOSURE)", () => {
-    expect(NAV_ITEMS).toHaveLength(209);
+    expect(NAV_ITEMS).toHaveLength(219); // PHASE-066 (W-297 — T-11, D-12, dated 2026-12-20): re-anchored 209 → 219 (+10 ifrs — the NINETEENTH group's TEN rows: the IFRS compliance console family [the registers + the tests + the disclosure pack + the ECL board], the D-12 count bound at T-11's own authoring);
   });
 });

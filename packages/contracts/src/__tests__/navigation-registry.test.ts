@@ -115,8 +115,13 @@ describe("PHASE-060 W-188 the navigation registry (T-15 — the OA-04 ⌘K audit
     // (207 → 209: platform.partners + platform.referrals, the settings
     // group; growth.partners.manage + growth.referrals.manage, both on
     // platform.ops_console — THE D-12 BUDGET'S CLOSURE).
-    expect(NAV_ITEMS).toHaveLength(209);
-    expect(NAV_GROUPS).toHaveLength(18);
+    // PHASE-066 (W-297 — T-11, D-12, dated 2026-12-20): the pin extended in
+    // the SAME increment — the IFRS compliance family (209 → 219: TEN rows
+    // under the NINETEENTH group `ifrs` — the registers + the tests + the
+    // disclosure pack + the ECL board; the D-12 bind's own count bound at
+    // this wave's authoring, NAV_GROUPS 18 → 19).
+    expect(NAV_ITEMS).toHaveLength(219);
+    expect(NAV_GROUPS).toHaveLength(19);
     // No duplicate ids, no orphan rows (every item's parentGroup exists).
     const ids = new Set(NAV_ITEMS.map((item) => item.id));
     expect(ids.size).toBe(NAV_ITEMS.length);
@@ -256,8 +261,13 @@ describe("PHASE-061 W-203 the pos navigation group (T-13 — the OA-04 ⌘K audi
     // 207 → 209 — the growth family's closing pair (platform.partners +
     // platform.referrals — THE D-12 BUDGET'S CLOSURE; NAV_GROUPS 18
     // UNCHANGED, both rows ride the settings group).
-    expect(NAV_ITEMS).toHaveLength(209);
-    expect(NAV_GROUPS).toHaveLength(18);
+    // PHASE-066 (W-297 — T-11, D-12, dated 2026-12-20): extended 209 → 219 —
+    // the IFRS compliance family's TEN rows under the NINETEENTH group
+    // `ifrs` (inserted after tax, before reports — the producer → consumer
+    // adjacency; the D-12 bind's own count bound at this wave's authoring,
+    // NAV_GROUPS 18 → 19).
+    expect(NAV_ITEMS).toHaveLength(219);
+    expect(NAV_GROUPS).toHaveLength(19);
     expect(NAV_GROUPS.map((group) => group.id)).toEqual([
       "home",
       "sales",
@@ -269,6 +279,7 @@ describe("PHASE-061 W-203 the pos navigation group (T-13 — the OA-04 ⌘K audi
       "accounting",
       "treasury",
       "tax",
+      "ifrs",
       "reports",
       "analytics",
       "governance",

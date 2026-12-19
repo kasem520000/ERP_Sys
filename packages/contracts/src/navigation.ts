@@ -50,7 +50,13 @@ export type NavGroupId =
   // suggestions review, the settings, the audit surfaces; the plan's own
   // NAV budget: five items at their waves, THIS wave the first — the
   // copilot).
-  | "ai";
+  | "ai"
+  // PHASE-066 (W-297 — T-11, D-12): the IFRS Advanced Compliance family —
+  // the NINETEENTH group (الامتثال المتقدم — the registers + the tests +
+  // the disclosure pack + the ECL board; the plan's own D-12 bind: ONE
+  // IFRS compliance workspace section, the count bound at this wave's
+  // authoring — TEN rows, one per 0253-seeded family surface).
+  | "ifrs";
 
 export type ArchetypeId =
   | "dashboard"
@@ -98,6 +104,7 @@ export const NAV_GROUP_IDS: readonly NavGroupId[] = [
   "governance",
   "pricing",
   "ai",
+  "ifrs",
 ];
 
 export function isArchetypeId(value: string): value is ArchetypeId {
@@ -187,6 +194,18 @@ export const NAV_GROUPS: readonly NavGroup[] = [
   { id: "accounting", label: { ar: "المحاسبة", en: "Accounting" }, icon: "ledger" },
   { id: "treasury", label: { ar: "الخزينة", en: "Treasury" }, icon: "banknote" },
   { id: "tax", label: { ar: "الضرائب والامتثال", en: "Tax & compliance" }, icon: "landmark" },
+  // PHASE-066 (W-297 — T-11, D-12): THE NINETEENTH GROUP — the IFRS
+  // Advanced Compliance family (الامتثال المتقدم — the measurement/
+  // provision registers + the tests + the disclosure pack + the ECL
+  // board). Inserted after tax — the same producer → consumer adjacency
+  // the 054 tax insertion pinned: the IFRS measurement surfaces READ
+  // what the ledgers post (fixed assets, AR aging, journals, the 054 TP
+  // extracts) and FEED what the reports family renders (the five
+  // disclosure contracts ride the standing report engine — the W-295
+  // D-11 family). The `scroll` glyph is an EXISTING NON-DIRECTIONAL
+  // registry icon (the governance.resolutions row's own glyph class),
+  // tested AR+EN like every nav icon.
+  { id: "ifrs", label: { ar: "الامتثال المتقدم", en: "IFRS compliance" }, icon: "scroll" },
   { id: "reports", label: { ar: "التقارير", en: "Reports" }, icon: "bar-chart" },
   {
     id: "analytics",
@@ -3457,6 +3476,143 @@ export const NAV_ITEMS: readonly NavItem[] = [
     branchScoped: false,
     archetype: "list-search",
     order: 50,
+  },
+  // PHASE-066 (W-297 — T-11, D-12, dated 2026-12-20): THE IFRS
+  // COMPLIANCE FAMILY — the NINETEENTH group's TEN rows (the D-12 bind:
+  // ONE IFRS compliance workspace section — the registers + the tests +
+  // the disclosure pack + the ECL board — the count bound at THIS
+  // wave's authoring: NAV_ITEMS 209 → 219 · NAV_GROUPS 18 → 19). Every
+  // row rides the 0253-seeded family keys (matrix §3.42) under its own
+  // feature flag: the NINE measurement surfaces ride `ifrs.measurements`
+  // (business + enterprise — the F1 law) and the disclosure pack rides
+  // `ifrs.disclosures` (enterprise only). The group sits after tax —
+  // the producer → consumer adjacency: the family reads what the
+  // ledgers post and feeds what the reports render.
+  {
+    id: "ifrs.related-parties",
+    parentGroup: "ifrs",
+    label: { ar: "الأطراف ذات العلاقة", en: "Related parties" },
+    icon: "network",
+    route: "/ifrs/related-parties",
+    featureKey: "ifrs.measurements",
+    permission: "ifrs.related-parties.manage",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 10,
+  },
+  {
+    id: "ifrs.grants",
+    parentGroup: "ifrs",
+    label: { ar: "المنح الحكومية", en: "Government grants" },
+    icon: "stamp",
+    route: "/ifrs/grants",
+    featureKey: "ifrs.measurements",
+    permission: "ifrs.grants.manage",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 20,
+  },
+  {
+    id: "ifrs.held-for-sale",
+    parentGroup: "ifrs",
+    label: { ar: "الأصول المحتفظ بها للبيع", en: "Held for sale" },
+    icon: "archive",
+    route: "/ifrs/held-for-sale",
+    featureKey: "ifrs.measurements",
+    permission: "ifrs.held-for-sale.manage",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 30,
+  },
+  {
+    id: "ifrs.investment-property",
+    parentGroup: "ifrs",
+    label: { ar: "العقارات الاستثمارية", en: "Investment property" },
+    icon: "building",
+    route: "/ifrs/investment-property",
+    featureKey: "ifrs.measurements",
+    permission: "ifrs.investment-property.manage",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 40,
+  },
+  {
+    id: "ifrs.impairment",
+    parentGroup: "ifrs",
+    label: { ar: "الإضمحلال ووحدات توليد النقد", en: "Impairment & CGUs" },
+    icon: "flask-conical",
+    route: "/ifrs/impairment",
+    featureKey: "ifrs.measurements",
+    permission: "ifrs.impairment.manage",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 50,
+  },
+  {
+    id: "ifrs.goodwill",
+    parentGroup: "ifrs",
+    label: { ar: "الشهرة", en: "Goodwill" },
+    icon: "pyramid",
+    route: "/ifrs/goodwill",
+    featureKey: "ifrs.measurements",
+    permission: "ifrs.goodwill.manage",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 60,
+  },
+  {
+    id: "ifrs.provisions",
+    parentGroup: "ifrs",
+    label: { ar: "المخصصات والأحداث الطارئة", en: "Provisions & contingencies" },
+    icon: "shield",
+    route: "/ifrs/provisions",
+    featureKey: "ifrs.measurements",
+    permission: "ifrs.provisions.manage",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 70,
+  },
+  {
+    id: "ifrs.going-concern",
+    parentGroup: "ifrs",
+    label: { ar: "افتراض الاستمرارية", en: "Going concern" },
+    icon: "activity",
+    route: "/ifrs/going-concern",
+    featureKey: "ifrs.measurements",
+    permission: "ifrs.going-concern.manage",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 80,
+  },
+  {
+    id: "ifrs.ecl",
+    parentGroup: "ifrs",
+    label: { ar: "الخسائر الائتمانية المتوقعة", en: "Expected credit losses" },
+    icon: "percent",
+    route: "/ifrs/ecl",
+    featureKey: "ifrs.measurements",
+    permission: "ifrs.ecl.manage",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 90,
+  },
+  // The disclosure pack — the FIVE report contracts' rendering surface
+  // (ifrs.related-party-disclosure · ifrs.provision-movements ·
+  // ifrs.impairment-summary · ifrs.going-concern · ifrs.ecl-matrix —
+  // D-11): the ONLY row on the `ifrs.disclosures` ENTERPRISE flag (the
+  // 0253-seeded entitlement; the read rides the VIEWER-template key
+  // ifrs.disclosures.read — the 0142 §1 viewer law).
+  {
+    id: "ifrs.disclosures",
+    parentGroup: "ifrs",
+    label: { ar: "حزمة الإفصاحات", en: "Disclosure pack" },
+    icon: "file-text",
+    route: "/ifrs/disclosures",
+    featureKey: "ifrs.disclosures",
+    permission: "ifrs.disclosures.read",
+    branchScoped: false,
+    archetype: "report",
+    order: 100,
   },
 ];
 

@@ -166,6 +166,10 @@ describe("navigation resolution (NAVIGATION_MODEL §2 — server-only)", () => {
     // (W-252's copilot row, the D-12 NAV budget's first of +5) was never
     // pinned here — the W-252…W-263 waves ran no ui battery (the pin-site
     // lag class, the W-189/W-226/W-244 precedent); 18 groups now.
+    // PHASE-066 (W-297 — T-11, D-12, dated 2026-12-20): the pin extended in
+    // the SAME increment — the NINETEENTH group `ifrs` (the IFRS compliance
+    // family) inserts after tax, before reports (the producer → consumer
+    // adjacency); 19 groups now.
     expect(resolved.groups.map((g) => g.id)).toEqual([
       "home",
       "sales",
@@ -177,6 +181,7 @@ describe("navigation resolution (NAVIGATION_MODEL §2 — server-only)", () => {
       "accounting",
       "treasury",
       "tax",
+      "ifrs",
       "reports",
       "analytics",
       "governance",
@@ -284,7 +289,10 @@ describe("navigation resolution (NAVIGATION_MODEL §2 — server-only)", () => {
     // PHASE-064 (W-264 — T-16, dated 2026-12-17 — the same pin-site catch
     // as the structural test above, repaired in the same increment): the
     // EIGHTEENTH group `ai` joins the binding order; 18 groups now.
-    expect(resolved.groups).toHaveLength(18);
+    // PHASE-066 (W-297 — T-11, D-12, dated 2026-12-20): the NINETEENTH
+    // group `ifrs` (the IFRS compliance family) joins the binding order
+    // after tax; 19 groups now.
+    expect(resolved.groups).toHaveLength(19);
     expect(resolved.groups.map((g) => g.id)).toEqual(NAV_GROUPS.map((g) => g.id));
   });
 });

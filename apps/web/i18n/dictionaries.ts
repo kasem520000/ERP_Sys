@@ -12539,6 +12539,304 @@ export interface Dictionary {
   aiAuditCostRowCurrencyLabel: string;
   aiAuditCostRowPeriodLabel: string;
   aiAuditLoading: string;
+  // PHASE-066 (W-297 — T-11, D-12): the IFRS compliance console family's
+  // labels — the shared section vocabulary + the TEN boards (the
+  // registers + the tests + the disclosure pack + the ECL board), the
+  // plan's ~200-key estimate bound at this wave's authoring.
+  ifrsNoAccess: string;
+  ifrsLoading: string;
+  ifrsEmpty: string;
+  ifrsErrInvalid: string;
+  ifrsErrEvidence: string;
+  ifrsErrSod: string;
+  ifrsErrChecklist: string;
+  ifrsErrCap: string;
+  ifrsErrNoOp: string;
+  ifrsErrConflict: string;
+  ifrsRpConsoleTitle: string;
+  ifrsRpBoardTitle: string;
+  ifrsRpIntro: string;
+  ifrsRpColCode: string;
+  ifrsRpColPartyType: string;
+  ifrsRpColRelatedType: string;
+  ifrsRpColSharePct: string;
+  ifrsRpColDetails: string;
+  ifrsRpColEvidence: string;
+  ifrsRpColStatus: string;
+  ifrsRpActApprove: string;
+  ifrsRpActRetire: string;
+  ifrsRpApproveDone: string;
+  ifrsRpRetireDone: string;
+  ifrsRpCreateTitle: string;
+  ifrsRpCreateCodeLabel: string;
+  ifrsRpCreatePartyTypeLabel: string;
+  ifrsRpCreatePartyRefLabel: string;
+  ifrsRpCreateRelatedTypeLabel: string;
+  ifrsRpCreateRelatedPartyRefLabel: string;
+  ifrsRpCreateDetailsLabel: string;
+  ifrsRpCreateShareLabel: string;
+  ifrsRpCreateEvidenceLabel: string;
+  ifrsRpCreateAct: string;
+  ifrsRpCreateDone: string;
+  ifrsGrantConsoleTitle: string;
+  ifrsGrantBoardTitle: string;
+  ifrsGrantIntro: string;
+  ifrsGrantColCode: string;
+  ifrsGrantColGrantor: string;
+  ifrsGrantColAmount: string;
+  ifrsGrantColMethod: string;
+  ifrsGrantColVesting: string;
+  ifrsGrantColConditionStatus: string;
+  ifrsGrantColForfeiture: string;
+  ifrsGrantColStatus: string;
+  ifrsGrantActRecognize: string;
+  ifrsGrantActForfeit: string;
+  ifrsGrantRecognizeDone: string;
+  ifrsGrantForfeitDone: string;
+  ifrsGrantCreateTitle: string;
+  ifrsGrantCreateCodeLabel: string;
+  ifrsGrantCreateGrantorLabel: string;
+  ifrsGrantCreateDescriptionLabel: string;
+  ifrsGrantCreateCurrencyLabel: string;
+  ifrsGrantCreateAmountLabel: string;
+  ifrsGrantCreateMethodLabel: string;
+  ifrsGrantCreateVestingLabel: string;
+  ifrsGrantCreateEvidenceLabel: string;
+  ifrsGrantCreateAct: string;
+  ifrsGrantCreateDone: string;
+  ifrsGrantErrForfeit: string;
+  ifrsHfsConsoleTitle: string;
+  ifrsHfsBoardTitle: string;
+  ifrsHfsIntro: string;
+  ifrsHfsColCode: string;
+  ifrsHfsColAsset: string;
+  ifrsHfsColCost: string;
+  ifrsHfsColStatus: string;
+  ifrsHfsColCostsToSell: string;
+  ifrsHfsColClassifiedAt: string;
+  ifrsHfsClassifyTitle: string;
+  ifrsHfsCriteriaLabel: string;
+  ifrsHfsRemeasureTitle: string;
+  ifrsHfsRemeasureFairValueLabel: string;
+  ifrsHfsRemeasureCostsLabel: string;
+  ifrsHfsRemeasureAct: string;
+  ifrsHfsRemeasureDone: string;
+  ifrsHfsAssetLabel: string;
+  ifrsHfsCostsLabel: string;
+  ifrsHfsClassifyAct: string;
+  ifrsHfsClassifyDone: string;
+  ifrsHfsErrCriteria: string;
+  ifrsHfsErrClock: string;
+  ifrsIpConsoleTitle: string;
+  ifrsIpBoardTitle: string;
+  ifrsIpIntro: string;
+  ifrsIpColCode: string;
+  ifrsIpColAsset: string;
+  ifrsIpColCost: string;
+  ifrsIpColModel: string;
+  ifrsIpElectTitle: string;
+  ifrsIpAssetLabel: string;
+  ifrsIpModelLabel: string;
+  ifrsIpElectAct: string;
+  ifrsIpElectDone: string;
+  ifrsIpFairValueTitle: string;
+  ifrsIpFairValueDateLabel: string;
+  ifrsIpFairValueGrossLabel: string;
+  ifrsIpFairValueAccumulatedLabel: string;
+  ifrsIpFairValueReasonLabel: string;
+  ifrsIpFairValueLabel: string;
+  ifrsIpFairValueAct: string;
+  ifrsIpFairValueDone: string;
+  ifrsIpErrModel: string;
+  ifrsIpErrFairValue: string;
+  ifrsImpConsoleTitle: string;
+  ifrsImpCguTitle: string;
+  ifrsImpCguIntro: string;
+  ifrsImpCguColCode: string;
+  ifrsImpCguColName: string;
+  ifrsImpCguColStatus: string;
+  ifrsImpCguColApprovedAt: string;
+  ifrsImpCguCreateTitle: string;
+  ifrsImpCguCreateCodeLabel: string;
+  ifrsImpCguCreateNameLabel: string;
+  ifrsImpCguCreateAct: string;
+  ifrsImpCguCreateDone: string;
+  ifrsImpCguActApprove: string;
+  ifrsImpCguApproveDone: string;
+  ifrsImpTestsTitle: string;
+  ifrsImpTestsIntro: string;
+  ifrsImpTestsColCode: string;
+  ifrsImpTestsColTarget: string;
+  ifrsImpTestsColCarrying: string;
+  ifrsImpTestsColRecoverable: string;
+  ifrsImpTestsColLoss: string;
+  ifrsImpTestsColReversal: string;
+  ifrsImpTestsColStatus: string;
+  ifrsImpTestCreateTitle: string;
+  ifrsImpTestCreateCodeLabel: string;
+  ifrsImpTestCreateTypeLabel: string;
+  ifrsImpTestCreateFvEvidenceLabel: string;
+  ifrsImpTestCreateViuRateLabel: string;
+  ifrsImpTestCreateViuCashLabel: string;
+  ifrsImpTestCreateViuEvidenceLabel: string;
+  ifrsImpTestCreateTargetLabel: string;
+  ifrsImpTestCreateCguLabel: string;
+  ifrsImpTestCreateFvlctsLabel: string;
+  ifrsImpTestCreateViuLabel: string;
+  ifrsImpTestCreateAct: string;
+  ifrsImpTestCreateDone: string;
+  ifrsImpTestActPost: string;
+  ifrsImpTestActReverse: string;
+  ifrsImpTestPostDone: string;
+  ifrsImpTestReverseDone: string;
+  ifrsGwConsoleTitle: string;
+  ifrsGwBoardTitle: string;
+  ifrsGwIntro: string;
+  ifrsGwColCode: string;
+  ifrsGwColCgu: string;
+  ifrsGwColGross: string;
+  ifrsGwColAccumulated: string;
+  ifrsGwColCarrying: string;
+  ifrsGwColNextTest: string;
+  ifrsGwColStatus: string;
+  ifrsGwCreateTitle: string;
+  ifrsGwCreateCodeLabel: string;
+  ifrsGwCreateDescriptionLabel: string;
+  ifrsGwCreateReasonLabel: string;
+  ifrsGwCreateCguLabel: string;
+  ifrsGwCreateAmountLabel: string;
+  ifrsGwCreateAct: string;
+  ifrsGwCreateDone: string;
+  ifrsGwDueTitle: string;
+  ifrsGwDueIntro: string;
+  ifrsGwDueColCode: string;
+  ifrsGwDueColCgu: string;
+  ifrsGwDueColDueAt: string;
+  ifrsGwDueColCarrying: string;
+  ifrsGwAnnualRunTitle: string;
+  ifrsGwAnnualRunAct: string;
+  ifrsGwAnnualRunDone: string;
+  ifrsGwErrState: string;
+  ifrsProvConsoleTitle: string;
+  ifrsProvBoardTitle: string;
+  ifrsProvIntro: string;
+  ifrsProvColCode: string;
+  ifrsProvColType: string;
+  ifrsProvColAmount: string;
+  ifrsProvColBasis: string;
+  ifrsProvColStatus: string;
+  ifrsProvCreateTitle: string;
+  ifrsProvCreateCodeLabel: string;
+  ifrsProvCreateDescriptionLabel: string;
+  ifrsProvCreateCurrencyLabel: string;
+  ifrsProvChecklistPresentLabel: string;
+  ifrsProvChecklistOutflowLabel: string;
+  ifrsProvChecklistEstimateLabel: string;
+  ifrsProvCreateTypeLabel: string;
+  ifrsProvCreateAmountLabel: string;
+  ifrsProvCreateBasisLabel: string;
+  ifrsProvCreateEvidenceLabel: string;
+  ifrsProvCreateAct: string;
+  ifrsProvCreateDone: string;
+  ifrsProvActRecognize: string;
+  ifrsProvRecognizeDone: string;
+  ifrsProvMovementsTitle: string;
+  ifrsProvMovementsIntro: string;
+  ifrsProvMovementsColCode: string;
+  ifrsProvMovementsColKind: string;
+  ifrsProvMovementsColAmount: string;
+  ifrsProvMovementsColEntry: string;
+  ifrsProvMovementsColMovedAt: string;
+  ifrsProvMovementsColNote: string;
+  ifrsProvContingenciesTitle: string;
+  ifrsProvContingenciesIntro: string;
+  ifrsProvContColCode: string;
+  ifrsProvContColNature: string;
+  ifrsProvContColOutflow: string;
+  ifrsProvContColEstimate: string;
+  ifrsProvContColStatus: string;
+  ifrsProvContCreateTitle: string;
+  ifrsProvContCreateCodeLabel: string;
+  ifrsProvContCreateNatureLabel: string;
+  ifrsProvContCreateDescriptionLabel: string;
+  ifrsProvContCreateOutflowLabel: string;
+  ifrsProvContCreateEstimateLabel: string;
+  ifrsProvContCreateEvidenceLabel: string;
+  ifrsProvContCreateAct: string;
+  ifrsProvContCreateDone: string;
+  ifrsProvErrBalance: string;
+  ifrsGcConsoleTitle: string;
+  ifrsGcBoardTitle: string;
+  ifrsGcIntro: string;
+  ifrsGcColCode: string;
+  ifrsGcColPeriod: string;
+  ifrsGcColConclusion: string;
+  ifrsGcColStatus: string;
+  ifrsGcCreateTitle: string;
+  ifrsGcCreateCodeLabel: string;
+  ifrsGcCreatePeriodLabel: string;
+  ifrsGcCreateConclusionLabel: string;
+  ifrsGcCreateEvaluationLabel: string;
+  ifrsGcCreateRiskLinkLabel: string;
+  ifrsGcCreateDisclosureLabel: string;
+  ifrsGcCreateAct: string;
+  ifrsGcCreateDone: string;
+  ifrsGcActComplete: string;
+  ifrsGcCompleteDone: string;
+  ifrsGcErrPeriod: string;
+  ifrsGcErrDisclosure: string;
+  ifrsEclConsoleTitle: string;
+  ifrsEclRatesTitle: string;
+  ifrsEclRatesIntro: string;
+  ifrsEclRatesColBucket: string;
+  ifrsEclRatesColLossRate: string;
+  ifrsEclRatesColEvidence: string;
+  ifrsEclRatesColEffective: string;
+  ifrsEclRateCreateTitle: string;
+  ifrsEclRateCreateBucketLabel: string;
+  ifrsEclRateCreateRateLabel: string;
+  ifrsEclRateCreateEvidenceLabel: string;
+  ifrsEclRateCreateEffectiveLabel: string;
+  ifrsEclRateCreateAct: string;
+  ifrsEclRateCreateDone: string;
+  ifrsEclPreviewTitle: string;
+  ifrsEclPreviewIntro: string;
+  ifrsEclPreviewColBucket: string;
+  ifrsEclPreviewColExposure: string;
+  ifrsEclPreviewColRate: string;
+  ifrsEclPreviewColAllowance: string;
+  ifrsEclPreviewTotal: string;
+  ifrsEclPreviewStanding: string;
+  ifrsEclPreviewDelta: string;
+  ifrsEclPreviewMissing: string;
+  ifrsEclRunsTitle: string;
+  ifrsEclRunsColCode: string;
+  ifrsEclRunsColAsOf: string;
+  ifrsEclRunsColAllowance: string;
+  ifrsEclRunsColCharge: string;
+  ifrsEclRunsColRelease: string;
+  ifrsEclRunsColEntry: string;
+  ifrsEclRunsColStatus: string;
+  ifrsEclRunAsOfLabel: string;
+  ifrsEclRunAct: string;
+  ifrsEclRunDone: string;
+  ifrsEclMovementsTitle: string;
+  ifrsEclMovementsColCode: string;
+  ifrsEclMovementsColCharge: string;
+  ifrsEclMovementsColRelease: string;
+  ifrsEclMovementsColEntry: string;
+  ifrsEclMovementsColMovedAt: string;
+  ifrsDiscConsoleTitle: string;
+  ifrsDiscBoardTitle: string;
+  ifrsDiscIntro: string;
+  ifrsDiscColId: string;
+  ifrsDiscColTitle: string;
+  ifrsDiscOpen: string;
+  ifrsDiscRelatedParties: string;
+  ifrsDiscProvisionMovements: string;
+  ifrsDiscImpairmentSummary: string;
+  ifrsDiscGoingConcern: string;
+  ifrsDiscEclMatrix: string;
 }
 
 const ar: Dictionary = {
@@ -24934,6 +25232,317 @@ const ar: Dictionary = {
   aiAuditCostRowCurrencyLabel: "العملة",
   aiAuditCostRowPeriodLabel: "بداية الفترة",
   aiAuditLoading: "جارٍ تحميل السجلات…",
+  // PHASE-066 (W-297 — T-11, D-12): the IFRS compliance console family
+  // (the shared section vocabulary + the TEN boards).
+  ifrsNoAccess:
+    "لا يمكنك الوصول إلى لوحات الامتثال المتقدم — التصاريح غير كافية لهذا المستأجر.",
+  ifrsLoading: "جارٍ التحميل…",
+  ifrsEmpty: "لا صفوف بعد.",
+  ifrsErrInvalid: "مدخل غير صالح — راجع الحقول وأعد المحاولة (لا تتم أي كتابة).",
+  ifrsErrEvidence:
+    "قانون الدليل: كل معدل أو علاقة أو تقدير يستلزم مصدرًا موثقًا — أرفق الدليل ثم أعد المحاولة.",
+  ifrsErrSod: "قانون الفصل: المُعدّ لا يعتمد ما أعدّه — اطلب اعتماد مستخدم آخر.",
+  ifrsErrChecklist: "قائمة التحقق غير مكتملة — أكمل بنود القياس كاملة قبل الترحيل.",
+  ifrsErrCap: "التجاوز محدود بالخفض/الاستهلاك السابق — لا ترحيل فوق السقف.",
+  ifrsErrNoOp: "لا فرق محسوب — لا يُنشأ قيد صفري (الرفض المكتوب).",
+  ifrsErrConflict: "تعارض مع صف قائم (رمز/نافذة) — استخدم رمزًا أو تاريخ سريان جديدًا.",
+  ifrsRpConsoleTitle: "الأطراف ذات العلاقة",
+  ifrsRpBoardTitle: "سجل علاقات الأطراف ذات العلاقة (IAS 24)",
+  ifrsRpIntro:
+    "التصنيف الموثق للعلاقات (ملكية/سيطرة/إدارة رئيسية/عائلة) عبر الجهات والموظفين وكيانات المجموعة؛ كل علاقة تستلزم دليلًا مصدريًا (لا اختلاق)، والاعتماد فصلُ أدوار عن التأليف.",
+  ifrsRpColCode: "الرمز",
+  ifrsRpColPartyType: "نوع الطرف",
+  ifrsRpColRelatedType: "نوع العلاقة",
+  ifrsRpColSharePct: "الحصة %",
+  ifrsRpColDetails: "التفاصيل",
+  ifrsRpColEvidence: "الدليل",
+  ifrsRpColStatus: "الحالة",
+  ifrsRpActApprove: "اعتمد",
+  ifrsRpActRetire: "أحيل للتقاعد",
+  ifrsRpApproveDone: "اعتُمدت العلاقة.",
+  ifrsRpRetireDone: "أُحيلت العلاقة للتقاعد.",
+  ifrsRpCreateTitle: "تسجيل علاقة",
+  ifrsRpCreateCodeLabel: "الرمز (حتى 40 حرفًا)",
+  ifrsRpCreatePartyTypeLabel: "نوع الطرف (PARTNER/EMPLOYEE/GROUP_ENTITY)",
+  ifrsRpCreatePartyRefLabel: "معرّف الطرف (UUID)",
+  ifrsRpCreateRelatedTypeLabel: "نوع العلاقة (OWNERSHIP/CONTROL/KMP/FAMILY)",
+  ifrsRpCreateRelatedPartyRefLabel: "معرّف الطرف ذي العلاقة (UUID — اختياري)",
+  ifrsRpCreateDetailsLabel: "تفاصيل العلاقة (اختياري)",
+  ifrsRpCreateShareLabel: "الحصة % (اختياري — رقم بعشرين)",
+  ifrsRpCreateEvidenceLabel: "الدليل المصدري (إلزامي — قانون D-05)",
+  ifrsRpCreateAct: "سجّل العلاقة",
+  ifrsRpCreateDone: "سُجلت العلاقة (مسودة — بانتظار الاعتماد).",
+  ifrsGrantConsoleTitle: "المنح الحكومية",
+  ifrsGrantBoardTitle: "سجل المنح الحكومية (IAS 20)",
+  ifrsGrantIntro:
+    "أسلوبا الاعتراف (الدخل المؤجل على جدول الاستحقاق أو الخصم من الأصل) مع تتبع الشروط ومخاطر المصادرة؛ المصادرة تقلب الاعتراف بقيد عكسي عبر المحرك.",
+  ifrsGrantColCode: "الرمز",
+  ifrsGrantColGrantor: "المانح",
+  ifrsGrantColAmount: "المبلغ",
+  ifrsGrantColMethod: "أسلوب الاعتراف",
+  ifrsGrantColVesting: "الاستحقاق (شهور)",
+  ifrsGrantColConditionStatus: "حالة الشروط",
+  ifrsGrantColForfeiture: "خطر المصادرة",
+  ifrsGrantColStatus: "الحالة",
+  ifrsGrantActRecognize: "اعترف",
+  ifrsGrantActForfeit: "صادر",
+  ifrsGrantRecognizeDone: "اعتُرف بالمنحة وقُيّد أثرها.",
+  ifrsGrantForfeitDone: "مُصدرت المنحة وقُلِب الاعتراف.",
+  ifrsGrantCreateTitle: "تسجيل منحة",
+  ifrsGrantCreateCodeLabel: "الرمز (حتى 40 حرفًا)",
+  ifrsGrantCreateGrantorLabel: "الجهة المانحة",
+  ifrsGrantCreateDescriptionLabel: "الوصف (حتى 2000 حرف)",
+  ifrsGrantCreateCurrencyLabel: "العملة (3 أحرف — مثل SAR)",
+  ifrsGrantCreateAmountLabel: "المبلغ (رقم عشري)",
+  ifrsGrantCreateMethodLabel: "أسلوب الاعتراف (DEFERRED_INCOME/DEDUCTION_FROM_ASSET)",
+  ifrsGrantCreateVestingLabel: "شهور الاستحقاق (اختياري — للدخل المؤجل)",
+  ifrsGrantCreateEvidenceLabel: "الدليل المصدري (إلزامي)",
+  ifrsGrantCreateAct: "سجّل المنحة",
+  ifrsGrantCreateDone: "سُجلت المنحة (مسودة — بانتظار الاعتراف).",
+  ifrsGrantErrForfeit: "المصادرة تقلب الاعتراف المسجل — لا مصادرة قبل الاعتراف.",
+  ifrsHfsConsoleTitle: "الأصول المحتفظ بها للبيع",
+  ifrsHfsBoardTitle: "سجل الاحتفظ للبيع (IFRS 5)",
+  ifrsHfsIntro:
+    "التصنيف بقائمة الشروط (البيع نشط + خلال سنة) وإعادة القياس بالتكلفة ناقص تكاليف البيع؛ التراجع محدود بالخفض السابق (سقف BR-112) والانقطاع السنوي يرفض مكتوبًا.",
+  ifrsHfsColCode: "الرمز",
+  ifrsHfsColAsset: "الأصل",
+  ifrsHfsColCost: "التكلفة",
+  ifrsHfsColStatus: "حالة البيع",
+  ifrsHfsColCostsToSell: "تكاليف البيع",
+  ifrsHfsColClassifiedAt: "تاريخ التصنيف",
+  ifrsHfsClassifyTitle: "تصنيف أصل للاحتفظ للبيع",
+  ifrsHfsCriteriaLabel: "قائمة شروط IFRS 5 (الأكواد الستة — أكملها كلها)",
+  ifrsHfsRemeasureTitle: "إعادة قياس أصل محتفظ به للبيع",
+  ifrsHfsRemeasureFairValueLabel: "القيمة العادلة (رقم عشري)",
+  ifrsHfsRemeasureCostsLabel: "تكاليف البيع (رقم عشري)",
+  ifrsHfsRemeasureAct: "أعد القياس",
+  ifrsHfsRemeasureDone: "أُعيد قياس الأصل (القيمة العادلة ناقص تكاليف البيع).",
+  ifrsHfsAssetLabel: "معرّف الأصل (UUID)",
+  ifrsHfsCostsLabel: "تكاليف البيع (رقم عشري)",
+  ifrsHfsClassifyAct: "صنّف",
+  ifrsHfsClassifyDone: "صُنّف الأصل للاحتفظ بالبيع.",
+  ifrsHfsErrCriteria: "قائمة شروط IFRS 5 غير مكتملة — أكمل البنود قبل التصنيف.",
+  ifrsHfsErrClock: "انقضت مهلة السنة — لا يعود الأصل للبيع (الرفض المكتوب).",
+  ifrsIpConsoleTitle: "العقارات الاستثمارية",
+  ifrsIpBoardTitle: "سجل العقارات الاستثمارية (IAS 40)",
+  ifrsIpIntro:
+    "اختيار النموذج لكل عقار (القيمة العادلة أو التكلفة) عبر آلية إعادة التقييم القائمة؛ لا إعادة اختيار بعد الأول (الرفض المكتوب) وتحديثات القيمة العادلة للنموذج الفادح فقط.",
+  ifrsIpColCode: "الرمز",
+  ifrsIpColAsset: "الأصل",
+  ifrsIpColCost: "التكلفة",
+  ifrsIpColModel: "النموذج",
+  ifrsIpElectTitle: "اختيار نموذج عقار",
+  ifrsIpAssetLabel: "معرّف الأصل (UUID)",
+  ifrsIpModelLabel: "النموذج (FAIR_VALUE/COST)",
+  ifrsIpElectAct: "اختر النموذج",
+  ifrsIpElectDone: "اختير نموذج العقار.",
+  ifrsIpFairValueTitle: "تحديث القيمة العادلة",
+  ifrsIpFairValueDateLabel: "تاريخ إعادة التقييم (YYYY-MM-DD)",
+  ifrsIpFairValueGrossLabel: "القيمة الإجمالية الجديدة (رقم عشري)",
+  ifrsIpFairValueAccumulatedLabel: "المتراكم الجديد (رقم عشري)",
+  ifrsIpFairValueReasonLabel: "المسوّغ (إلزامي — حتى 500 حرف)",
+  ifrsIpFairValueLabel: "القيمة العادلة الجديدة (رقم عشري)",
+  ifrsIpFairValueAct: "حدّث",
+  ifrsIpFairValueDone: "حُدّثت القيمة العادلة عبر آلية إعادة التقييم.",
+  ifrsIpErrModel: "لا إعادة انتخاب للنموذج — النموذج اختيار أول لا يُعدّل (الرفض المكتوب).",
+  ifrsIpErrFairValue: "تحديث القيمة العادلة متاح لنموذج القيمة العادلة فقط.",
+  ifrsImpConsoleTitle: "الإضمحلال ووحدات توليد النقد",
+  ifrsImpCguTitle: "سجل وحدات توليد النقد (IAS 36)",
+  ifrsImpCguIntro:
+    "تعريف الوحدات وتوزيع الأصول عليها بتاريخ سريان ومسوّغ موثق؛ تعديل التعريف يقع تحت سلطة الاعتماد (فصل الموافق عن المُعد — لا تشويه للإضمحلال).",
+  ifrsImpCguColCode: "الرمز",
+  ifrsImpCguColName: "الاسم",
+  ifrsImpCguColStatus: "الحالة",
+  ifrsImpCguColApprovedAt: "اعتُمد في",
+  ifrsImpCguCreateTitle: "تعريف وحدة",
+  ifrsImpCguCreateCodeLabel: "الرمز (حتى 40 حرفًا)",
+  ifrsImpCguCreateNameLabel: "الاسم",
+  ifrsImpCguCreateAct: "عرّف الوحدة",
+  ifrsImpCguCreateDone: "عُرّفت الوحدة (مسودة — بانتظار الاعتماد).",
+  ifrsImpCguActApprove: "اعتمد التعريف",
+  ifrsImpCguApproveDone: "اعتُمد تعريف الوحدة.",
+  ifrsImpTestsTitle: "اختبارات الإضمحلال",
+  ifrsImpTestsIntro:
+    "ورقة عمل بندًا-بندًا: المؤشرات، المبلغ القابل للاسترداد (الأعلى من صافي البيع والقيمة الاستخدامية)، الخسارة/التراجع؛ الترحيل فصلُ أدوار (IMPAIRMENT_SOD_REFUSED) والتراجع محدود بالسقف.",
+  ifrsImpTestsColCode: "الرمز",
+  ifrsImpTestsColTarget: "الهدف (أصل/وحدة)",
+  ifrsImpTestsColCarrying: "القيمة الدفترية",
+  ifrsImpTestsColRecoverable: "القابل للاسترداد",
+  ifrsImpTestsColLoss: "الخسارة",
+  ifrsImpTestsColReversal: "التراجع",
+  ifrsImpTestsColStatus: "الحالة",
+  ifrsImpTestCreateTitle: "فتح اختبار إضمحلال",
+  ifrsImpTestCreateCodeLabel: "الرمز (حتى 40 حرفًا)",
+  ifrsImpTestCreateTypeLabel: "نوع الاختبار (ASSET/CGU/GOODWILL)",
+  ifrsImpTestCreateFvEvidenceLabel: "دليل صافي قيمة البيع (إلزامي مع المبلغ)",
+  ifrsImpTestCreateViuRateLabel: "معدل الخصم % (رقم عشري)",
+  ifrsImpTestCreateViuCashLabel: "التدفق النقدي للفترة الأولى (رقم عشري)",
+  ifrsImpTestCreateViuEvidenceLabel: "دليل القيمة الاستخدامية (إلزامي مع التدفقات)",
+  ifrsImpTestCreateTargetLabel: "معرّف الأصل (UUID — لاختبار أصل)",
+  ifrsImpTestCreateCguLabel: "معرّف الوحدة (UUID — لاختبار وحدة)",
+  ifrsImpTestCreateFvlctsLabel: "صافي قيمة البيع (اختياري)",
+  ifrsImpTestCreateViuLabel: "القيمة الاستخدامية (اختياري — بمصدر موثق)",
+  ifrsImpTestCreateAct: "افتح الاختبار",
+  ifrsImpTestCreateDone: "فُتح الاختبار (مسودة — ورقة عمل بلا قيد).",
+  ifrsImpTestActPost: "رحّل الخسارة",
+  ifrsImpTestActReverse: "رحّل التراجع",
+  ifrsImpTestPostDone: "رُحّلت خسارة الإضمحلال بقيد المحرك.",
+  ifrsImpTestReverseDone: "رُحّل تراجع الإضمحلال (بحدود السقف).",
+  ifrsGwConsoleTitle: "الشهرة",
+  ifrsGwBoardTitle: "سجل الشهرة (IFRS 3)",
+  ifrsGwIntro:
+    "أرصدة الشهرة الموزعة على وحدات توليد النقد مع الاختبار السنوي المجدول بلا استهلاك؛ السجل قابل للفراغ حتى تسجيل 067 لعمليات الاستحواذ (لا رصيد مفبرك).",
+  ifrsGwColCode: "الرمز",
+  ifrsGwColCgu: "الوحدة",
+  ifrsGwColGross: "الإجمالي",
+  ifrsGwColAccumulated: "الإضمحلال المتراكم",
+  ifrsGwColCarrying: "القائمة",
+  ifrsGwColNextTest: "الاختبار القادم",
+  ifrsGwColStatus: "الحالة",
+  ifrsGwCreateTitle: "تسجيل شهرة",
+  ifrsGwCreateCodeLabel: "الرمز (حتى 40 حرفًا)",
+  ifrsGwCreateDescriptionLabel: "الوصف",
+  ifrsGwCreateReasonLabel: "المسوّغ (إلزامي)",
+  ifrsGwCreateCguLabel: "معرّف الوحدة (UUID)",
+  ifrsGwCreateAmountLabel: "المبلغ الإجمالي (رقم عشري)",
+  ifrsGwCreateAct: "سجّل",
+  ifrsGwCreateDone: "سُجلت الشهرة على الوحدة.",
+  ifrsGwDueTitle: "الاختبارات السنوية المستحقة",
+  ifrsGwDueIntro: "الصفوف التي حلّ موعدها — تشغيل الاختبار يقيّم الحاملة وفقًا للوحدة.",
+  ifrsGwDueColCode: "الرمز",
+  ifrsGwDueColCgu: "الوحدة",
+  ifrsGwDueColDueAt: "الاستحقاق",
+  ifrsGwDueColCarrying: "القائمة",
+  ifrsGwAnnualRunTitle: "تشغيل الاختبار السنوي",
+  ifrsGwAnnualRunAct: "شغّل الاختبار",
+  ifrsGwAnnualRunDone: "شُغّل الاختبار السنوي على الصفوف المستحقة.",
+  ifrsGwErrState: "حالة الصف لا تسمح بهذا الإجراء (الرفض المكتوب).",
+  ifrsProvConsoleTitle: "المخصصات والأحداث الطارئة",
+  ifrsProvBoardTitle: "سجل المخصصات (IAS 37)",
+  ifrsProvIntro:
+    "السجل المصنف (ضمان/تقاضي/عقد خاسر/إعادة هيكلة/غيره) بثلاثية الاعتراف قبل أي قيد، والحركات الملحقة (إضافة/استخدام/تحرير/عكس) بالرصيد مجموعًا لا عمودًا محرفًا؛ ضمان 039 يُعرض اشتقاقًا لا إعادة قيد.",
+  ifrsProvColCode: "الرمز",
+  ifrsProvColType: "النوع",
+  ifrsProvColAmount: "المبلغ",
+  ifrsProvColBasis: "أساس القياس",
+  ifrsProvColStatus: "الحالة",
+  ifrsProvCreateTitle: "تسجيل مخصص",
+  ifrsProvCreateCodeLabel: "الرمز (حتى 40 حرفًا)",
+  ifrsProvCreateDescriptionLabel: "الوصف",
+  ifrsProvCreateCurrencyLabel: "العملة (3 أحرف — مثل SAR)",
+  ifrsProvChecklistPresentLabel: "التزام قائم (ثلاثية الاعتراف)",
+  ifrsProvChecklistOutflowLabel: "تدفق محتمل للخروج",
+  ifrsProvChecklistEstimateLabel: "تقدير موثوق",
+  ifrsProvCreateTypeLabel: "النوع (WARRANTY/LITIGATION/ONEROUS_CONTRACT/RESTRUCTURING/OTHER)",
+  ifrsProvCreateAmountLabel: "المبلغ (رقم عشري)",
+  ifrsProvCreateBasisLabel: "أساس القياس (كيف وُصل إلى المبلغ)",
+  ifrsProvCreateEvidenceLabel: "الدليل المصدري (إلزامي)",
+  ifrsProvCreateAct: "سجّل",
+  ifrsProvCreateDone: "سُجل المخصص (مسودة — بانتظار الاعتراف).",
+  ifrsProvActRecognize: "اعترف",
+  ifrsProvRecognizeDone: "اعتُرف بالمخصص بقيد الإضافة.",
+  ifrsProvMovementsTitle: "حركات المخصصات (السجل الملحق)",
+  ifrsProvMovementsIntro: "إضافة/استخدام/تحرير/عكس بإشاراتها الموقعة وقيد المحرك لكل حركة.",
+  ifrsProvMovementsColCode: "المخصص",
+  ifrsProvMovementsColKind: "النوع",
+  ifrsProvMovementsColAmount: "المبلغ",
+  ifrsProvMovementsColEntry: "القيد",
+  ifrsProvMovementsColMovedAt: "التاريخ",
+  ifrsProvMovementsColNote: "الملاحظة (حتى 200 حرف — اختياري)",
+  ifrsProvContingenciesTitle: "الأحداث الطارئة (إفصاح بلا اعتراف)",
+  ifrsProvContingenciesIntro:
+    "التزامات ممكنة بلا قيد بحكم البناء (لا عمود قيد إطلاقًا) — سلّم الاحتمال مع تقدير قابل للإفراغ بأمانة.",
+  ifrsProvContColCode: "الرمز",
+  ifrsProvContColNature: "الطبيعة",
+  ifrsProvContColOutflow: "تدفق محتمل",
+  ifrsProvContColEstimate: "التقدير",
+  ifrsProvContColStatus: "الحالة",
+  ifrsProvContCreateTitle: "تسجيل حدث طارئ",
+  ifrsProvContCreateCodeLabel: "الرمز (حتى 40 حرفًا)",
+  ifrsProvContCreateNatureLabel: "الطبيعة (حتى 120 حرفًا)",
+  ifrsProvContCreateDescriptionLabel: "الوصف",
+  ifrsProvContCreateOutflowLabel: "الاحتمال (REMOTE/POSSIBLE/PROBABLE)",
+  ifrsProvContCreateEstimateLabel: "التقدير (اختياري — بلا تقدير موثوق اتركه فارغًا)",
+  ifrsProvContCreateEvidenceLabel: "الدليل المصدري (إلزامي)",
+  ifrsProvContCreateAct: "سجّل",
+  ifrsProvContCreateDone: "سُجل الحدث الطارئ (إفصاح بلا اعتراف).",
+  ifrsProvErrBalance: "رصيد المخصص لا يسمح بهذه الحركة — راجع السجل الملحق.",
+  ifrsGcConsoleTitle: "افتراض الاستمرارية",
+  ifrsGcBoardTitle: "تقييم افتراض الاستمرارية (IAS 1)",
+  ifrsGcIntro:
+    "تقييم واحد لكل فترة مالية عند الإقفال: قائمة المؤشرات وتقييم الإدارة بالأدلة (روابط تنبؤ التدفقات 053) وربط سجل المخاطر (058)؛ عدم اليقين الجوهري يستلزم مسودة إفصاح ثنائية قبل الإتمام.",
+  ifrsGcColCode: "الرمز",
+  ifrsGcColPeriod: "الفترة",
+  ifrsGcColConclusion: "الخلاصة",
+  ifrsGcColStatus: "الحالة",
+  ifrsGcCreateTitle: "فتح تقييم",
+  ifrsGcCreateCodeLabel: "الرمز (حتى 40 حرفًا)",
+  ifrsGcCreatePeriodLabel: "معرّف الفترة المحاسبية (UUID)",
+  ifrsGcCreateConclusionLabel: "الخلاصة (GOING_CONCERN/MATERIAL_UNCERTAINTY/…) ",
+  ifrsGcCreateEvaluationLabel: "تقييم الإدارة (النص الموثق — إلزامي)",
+  ifrsGcCreateRiskLinkLabel: "رابط سجل المخاطر (اختياري — صف 058)",
+  ifrsGcCreateDisclosureLabel: "مسودة الإفصاح ثنائية اللغة (إلزامية مع عدم اليقين الجوهري)",
+  ifrsGcCreateAct: "افتح التقييم",
+  ifrsGcCreateDone: "فُتح التقييم (مسودة).",
+  ifrsGcActComplete: "أكمل التقييم",
+  ifrsGcCompleteDone: "أُكمل التقييم وأُغلق على فترته.",
+  ifrsGcErrPeriod: "توجد قيّمة على هذه الفترة بالفعل — تقييم واحد لكل فترة.",
+  ifrsGcErrDisclosure: "عدم اليقين الجوهري يستلزم مسودة إفصاح ثنائية قبل الإتمام.",
+  ifrsEclConsoleTitle: "الخسائر الائتمانية المتوقعة",
+  ifrsEclRatesTitle: "سجل المعدلات الموثقة",
+  ifrsEclRatesIntro:
+    "مصفوفة التقدير: خمس فئات عمر المدينين (فئات ar.aging نفسها — لا اشتقاق ثانٍ) × معدلات خسارة موثقة المصدر؛ لا معدل بلا دليل (قانون BR-113) والتاريخ المعدّل صف جديد لا تعديل.",
+  ifrsEclRatesColBucket: "الفئة",
+  ifrsEclRatesColLossRate: "المعدل %",
+  ifrsEclRatesColEvidence: "الدليل",
+  ifrsEclRatesColEffective: "سارٍ من",
+  ifrsEclRateCreateTitle: "تسجيل معدل موثق",
+  ifrsEclRateCreateBucketLabel: "الفئة (not_due/1_30/31_60/61_90/90_plus)",
+  ifrsEclRateCreateRateLabel: "المعدل % (0..100 بست منازل كحد أقصى)",
+  ifrsEclRateCreateEvidenceLabel: "الدليل المصدري (إلزامي — قانون BR-113)",
+  ifrsEclRateCreateEffectiveLabel: "تاريخ السريان (YYYY-MM-DD)",
+  ifrsEclRateCreateAct: "سجّل المعدل",
+  ifrsEclRateCreateDone: "سُجل المعدل الموثق.",
+  ifrsEclPreviewTitle: "ورقة عمل المصفوفة (قراءة بلا قيد)",
+  ifrsEclPreviewIntro:
+    "طيّ الأعمار في قاعدة البيانات × المعدلات السارية عند التاريخ: تعرض الفئات والتعرض والمخصص المحسوب والفرق المتوقع — بلا أي قيد أو كتابة.",
+  ifrsEclPreviewColBucket: "الفئة",
+  ifrsEclPreviewColExposure: "التعرض",
+  ifrsEclPreviewColRate: "المعدل %",
+  ifrsEclPreviewColAllowance: "المخصص",
+  ifrsEclPreviewTotal: "إجمالي المخصص المتوقع",
+  ifrsEclPreviewStanding: "مخصص القائمة",
+  ifrsEclPreviewDelta: "الفرق المتوقع (شحن/تحرير)",
+  ifrsEclPreviewMissing: "فئات بتعرض بلا معدل موثق — يرفض التشغيل مكتوبًا",
+  ifrsEclRunsTitle: "سجل التشغيلات",
+  ifrsEclRunsColCode: "الرمز",
+  ifrsEclRunsColAsOf: "في تاريخ",
+  ifrsEclRunsColAllowance: "المخصص",
+  ifrsEclRunsColCharge: "شحن",
+  ifrsEclRunsColRelease: "تحرير",
+  ifrsEclRunsColEntry: "القيد",
+  ifrsEclRunsColStatus: "الحالة",
+  ifrsEclRunAsOfLabel: "تاريخ التشغيل (YYYY-MM-DD)",
+  ifrsEclRunAct: "شغّل ECL",
+  ifrsEclRunDone: "اكتمل التشغيل بقيد واحد (الشحن أو التحرير).",
+  ifrsEclMovementsTitle: "جدول حركة مخصص الخسائر",
+  ifrsEclMovementsColCode: "التشغيل",
+  ifrsEclMovementsColCharge: "الشحن",
+  ifrsEclMovementsColRelease: "التحرير",
+  ifrsEclMovementsColEntry: "القيد",
+  ifrsEclMovementsColMovedAt: "التاريخ",
+  ifrsDiscConsoleTitle: "حزمة الإفصاحات",
+  ifrsDiscBoardTitle: "حزمة إفصاحات المعايير المتقدمة",
+  ifrsDiscIntro:
+    "عقود التقارير الخمسة (الأطراف ذات العلاقة · حركات المخصصات · ملخص الإضمحلال · الاستمرارية · مصفوفة الخسائر) تُعرض وتُصدّر عبر مساحة التقارير — كل رقم قراءة من السجلات نفسها لا توليدًا.",
+  ifrsDiscColId: "المعرّف",
+  ifrsDiscColTitle: "التقرير",
+  ifrsDiscOpen: "افتح التقرير",
+  ifrsDiscRelatedParties: "إفصاح الأطراف ذات العلاقة",
+  ifrsDiscProvisionMovements: "جدول حركات المخصصات",
+  ifrsDiscImpairmentSummary: "ملخص الإضمحلال",
+  ifrsDiscGoingConcern: "ملاحظة افتراض الاستمرارية",
+  ifrsDiscEclMatrix: "مصفوفة الخسائر الائتمانية المتوقعة",
 };
 
 const en: Dictionary = {
@@ -37356,6 +37965,317 @@ const en: Dictionary = {
   aiAuditCostRowCurrencyLabel: "Currency",
   aiAuditCostRowPeriodLabel: "Period start",
   aiAuditLoading: "Loading the ledgers…",
+  // PHASE-066 (W-297 — T-11, D-12): the IFRS compliance console family
+  // (the shared section vocabulary + the TEN boards).
+  ifrsNoAccess:
+    "You do not have access to the IFRS compliance boards — insufficient permissions for this tenant.",
+  ifrsLoading: "Loading…",
+  ifrsEmpty: "No rows yet.",
+  ifrsErrInvalid: "Invalid input — review the fields and retry (nothing is written).",
+  ifrsErrEvidence:
+    "The evidence law: every rate, relation, or estimate requires a cited source — attach the evidence and retry.",
+  ifrsErrSod: "The separation law: the author never approves their own work — ask another user to approve.",
+  ifrsErrChecklist: "The checklist is incomplete — complete every measurement item before posting.",
+  ifrsErrCap: "The reversal is capped at the prior write-down — no posting above the cap.",
+  ifrsErrNoOp: "No computed delta — a zero journal never posts (the typed refusal).",
+  ifrsErrConflict: "A clash with an existing row (code/window) — use a new code or effective date.",
+  ifrsRpConsoleTitle: "Related parties",
+  ifrsRpBoardTitle: "Related-party relation register (IAS 24)",
+  ifrsRpIntro:
+    "The evidenced relation taxonomy (ownership/control/key-management-personnel/family) across partners, employees, and group entities; every relation requires a cited source (never fabricated), and approval is separated from authoring.",
+  ifrsRpColCode: "Code",
+  ifrsRpColPartyType: "Party type",
+  ifrsRpColRelatedType: "Relation type",
+  ifrsRpColSharePct: "Share %",
+  ifrsRpColDetails: "Details",
+  ifrsRpColEvidence: "Evidence",
+  ifrsRpColStatus: "Status",
+  ifrsRpActApprove: "Approve",
+  ifrsRpActRetire: "Retire",
+  ifrsRpApproveDone: "The relation is approved.",
+  ifrsRpRetireDone: "The relation is retired.",
+  ifrsRpCreateTitle: "Register a relation",
+  ifrsRpCreateCodeLabel: "Code (up to 40 chars)",
+  ifrsRpCreatePartyTypeLabel: "Party type (PARTNER/EMPLOYEE/GROUP_ENTITY)",
+  ifrsRpCreatePartyRefLabel: "Party id (UUID)",
+  ifrsRpCreateRelatedTypeLabel: "Relation type (OWNERSHIP/CONTROL/KMP/FAMILY)",
+  ifrsRpCreateRelatedPartyRefLabel: "Related party id (UUID — optional)",
+  ifrsRpCreateDetailsLabel: "Relation details (optional)",
+  ifrsRpCreateShareLabel: "Share % (optional — a decimal)",
+  ifrsRpCreateEvidenceLabel: "Source evidence (required — the D-05 law)",
+  ifrsRpCreateAct: "Register the relation",
+  ifrsRpCreateDone: "The relation is registered (DRAFT — awaiting approval).",
+  ifrsGrantConsoleTitle: "Government grants",
+  ifrsGrantBoardTitle: "Government grants register (IAS 20)",
+  ifrsGrantIntro:
+    "Both recognition methods (deferred income over the vesting schedule, or deduction from asset) with condition tracking and forfeiture risk; forfeiture flips the recognition through the engine's reversing entry.",
+  ifrsGrantColCode: "Code",
+  ifrsGrantColGrantor: "Grantor",
+  ifrsGrantColAmount: "Amount",
+  ifrsGrantColMethod: "Method",
+  ifrsGrantColVesting: "Vesting (months)",
+  ifrsGrantColConditionStatus: "Conditions",
+  ifrsGrantColForfeiture: "Forfeiture risk",
+  ifrsGrantColStatus: "Status",
+  ifrsGrantActRecognize: "Recognize",
+  ifrsGrantActForfeit: "Forfeit",
+  ifrsGrantRecognizeDone: "The grant is recognized and posted.",
+  ifrsGrantForfeitDone: "The grant is forfeited and the recognition flipped.",
+  ifrsGrantCreateTitle: "Register a grant",
+  ifrsGrantCreateCodeLabel: "Code (up to 40 chars)",
+  ifrsGrantCreateGrantorLabel: "Grantor",
+  ifrsGrantCreateDescriptionLabel: "Description (up to 2000 chars)",
+  ifrsGrantCreateCurrencyLabel: "Currency (3 letters — e.g. SAR)",
+  ifrsGrantCreateAmountLabel: "Amount (a decimal)",
+  ifrsGrantCreateMethodLabel: "Method (DEFERRED_INCOME/DEDUCTION_FROM_ASSET)",
+  ifrsGrantCreateVestingLabel: "Vesting months (optional — deferred income)",
+  ifrsGrantCreateEvidenceLabel: "Source evidence (required)",
+  ifrsGrantCreateAct: "Register the grant",
+  ifrsGrantCreateDone: "The grant is registered (DRAFT — awaiting recognition).",
+  ifrsGrantErrForfeit: "Forfeiture flips a posted recognition — no forfeiture before recognition.",
+  ifrsHfsConsoleTitle: "Held for sale",
+  ifrsHfsBoardTitle: "Held-for-sale register (IFRS 5)",
+  ifrsHfsIntro:
+    "The criteria checklist (sale active + within a year) and remeasurement at carrying minus costs to sell; reversal is capped at the prior write-down (the BR-112 cap) and the expired clock refuses typed.",
+  ifrsHfsColCode: "Code",
+  ifrsHfsColAsset: "Asset",
+  ifrsHfsColCost: "Cost",
+  ifrsHfsColStatus: "HFS status",
+  ifrsHfsColCostsToSell: "Costs to sell",
+  ifrsHfsColClassifiedAt: "Classified at",
+  ifrsHfsClassifyTitle: "Classify an asset as held for sale",
+  ifrsHfsCriteriaLabel: "The IFRS 5 criteria checklist (the six codes — complete every one)",
+  ifrsHfsRemeasureTitle: "Remeasure a held-for-sale asset",
+  ifrsHfsRemeasureFairValueLabel: "Fair value (a decimal)",
+  ifrsHfsRemeasureCostsLabel: "Costs to sell (a decimal)",
+  ifrsHfsRemeasureAct: "Remeasure",
+  ifrsHfsRemeasureDone: "The asset is remeasured (fair value minus costs to sell).",
+  ifrsHfsAssetLabel: "Asset id (UUID)",
+  ifrsHfsCostsLabel: "Costs to sell (a decimal)",
+  ifrsHfsClassifyAct: "Classify",
+  ifrsHfsClassifyDone: "The asset is classified as held for sale.",
+  ifrsHfsErrCriteria: "The IFRS 5 criteria checklist is incomplete — complete the items before classifying.",
+  ifrsHfsErrClock: "The one-year clock has expired — the asset is no longer held for sale (the typed refusal).",
+  ifrsIpConsoleTitle: "Investment property",
+  ifrsIpBoardTitle: "Investment-property register (IAS 40)",
+  ifrsIpIntro:
+    "The per-property model election (fair value or cost) riding the standing revaluation machinery; no re-election after the first (the typed refusal), and fair-value updates ride the fair-value model only.",
+  ifrsIpColCode: "Code",
+  ifrsIpColAsset: "Asset",
+  ifrsIpColCost: "Cost",
+  ifrsIpColModel: "Model",
+  ifrsIpElectTitle: "Elect a property's model",
+  ifrsIpAssetLabel: "Asset id (UUID)",
+  ifrsIpModelLabel: "Model (FAIR_VALUE/COST)",
+  ifrsIpElectAct: "Elect",
+  ifrsIpElectDone: "The property's model is elected.",
+  ifrsIpFairValueTitle: "Fair-value update",
+  ifrsIpFairValueDateLabel: "Revaluation date (YYYY-MM-DD)",
+  ifrsIpFairValueGrossLabel: "New gross value (a decimal)",
+  ifrsIpFairValueAccumulatedLabel: "New accumulated (a decimal)",
+  ifrsIpFairValueReasonLabel: "Reason (required — up to 500 chars)",
+  ifrsIpFairValueLabel: "New fair value (a decimal)",
+  ifrsIpFairValueAct: "Update",
+  ifrsIpFairValueDone: "The fair value is updated through the revaluation machinery.",
+  ifrsIpErrModel: "No model re-election — the first election is final (the typed refusal).",
+  ifrsIpErrFairValue: "Fair-value updates are allowed on the fair-value model only.",
+  ifrsImpConsoleTitle: "Impairment & CGUs",
+  ifrsImpCguTitle: "Cash-generating-unit register (IAS 36)",
+  ifrsImpCguIntro:
+    "Unit definitions with asset allocation windows and a documented rationale; definition changes ride the approve authority (the approver ≠ the author — arbitrary splits distort impairment).",
+  ifrsImpCguColCode: "Code",
+  ifrsImpCguColName: "Name",
+  ifrsImpCguColStatus: "Status",
+  ifrsImpCguColApprovedAt: "Approved at",
+  ifrsImpCguCreateTitle: "Define a unit",
+  ifrsImpCguCreateCodeLabel: "Code (up to 40 chars)",
+  ifrsImpCguCreateNameLabel: "Name",
+  ifrsImpCguCreateAct: "Define the unit",
+  ifrsImpCguCreateDone: "The unit is defined (DRAFT — awaiting approval).",
+  ifrsImpCguActApprove: "Approve the definition",
+  ifrsImpCguApproveDone: "The unit definition is approved.",
+  ifrsImpTestsTitle: "Impairment tests",
+  ifrsImpTestsIntro:
+    "The item-by-item worksheet: indicators, the recoverable amount (the higher of FVCTS and VIU), loss/reversal; posting is SoD-separated (IMPAIRMENT_SOD_REFUSED) and the reversal is capped.",
+  ifrsImpTestsColCode: "Code",
+  ifrsImpTestsColTarget: "Target (asset/unit)",
+  ifrsImpTestsColCarrying: "Carrying",
+  ifrsImpTestsColRecoverable: "Recoverable",
+  ifrsImpTestsColLoss: "Loss",
+  ifrsImpTestsColReversal: "Reversal",
+  ifrsImpTestsColStatus: "Status",
+  ifrsImpTestCreateTitle: "Open an impairment test",
+  ifrsImpTestCreateCodeLabel: "Code (up to 40 chars)",
+  ifrsImpTestCreateTypeLabel: "Test type (ASSET/CGU/GOODWILL)",
+  ifrsImpTestCreateFvEvidenceLabel: "FVCTS evidence (required with the amount)",
+  ifrsImpTestCreateViuRateLabel: "Discount rate % (a decimal)",
+  ifrsImpTestCreateViuCashLabel: "First-period net cash flow (a decimal)",
+  ifrsImpTestCreateViuEvidenceLabel: "VIU evidence (required with the projections)",
+  ifrsImpTestCreateTargetLabel: "Asset id (UUID — an asset test)",
+  ifrsImpTestCreateCguLabel: "Unit id (UUID — a CGU test)",
+  ifrsImpTestCreateFvlctsLabel: "FVCTS (optional)",
+  ifrsImpTestCreateViuLabel: "VIU (optional — with a cited source)",
+  ifrsImpTestCreateAct: "Open the test",
+  ifrsImpTestCreateDone: "The test is opened (DRAFT — a worksheet, no journal).",
+  ifrsImpTestActPost: "Post the loss",
+  ifrsImpTestActReverse: "Post the reversal",
+  ifrsImpTestPostDone: "The impairment loss is posted through the engine.",
+  ifrsImpTestReverseDone: "The impairment reversal is posted (within the cap).",
+  ifrsGwConsoleTitle: "Goodwill",
+  ifrsGwBoardTitle: "Goodwill register (IFRS 3)",
+  ifrsGwIntro:
+    "Goodwill balances allocated to cash-generating units with scheduled annual testing and no amortization; the register is empty-capable until 067 records business combinations (never a fabricated balance).",
+  ifrsGwColCode: "Code",
+  ifrsGwColCgu: "Unit",
+  ifrsGwColGross: "Gross",
+  ifrsGwColAccumulated: "Accumulated impairment",
+  ifrsGwColCarrying: "Carrying",
+  ifrsGwColNextTest: "Next test",
+  ifrsGwColStatus: "Status",
+  ifrsGwCreateTitle: "Register goodwill",
+  ifrsGwCreateCodeLabel: "Code (up to 40 chars)",
+  ifrsGwCreateDescriptionLabel: "Description",
+  ifrsGwCreateReasonLabel: "Reason (required)",
+  ifrsGwCreateCguLabel: "Unit id (UUID)",
+  ifrsGwCreateAmountLabel: "Gross amount (a decimal)",
+  ifrsGwCreateAct: "Register",
+  ifrsGwCreateDone: "The goodwill is registered on the unit.",
+  ifrsGwDueTitle: "Annual tests due",
+  ifrsGwDueIntro: "The rows whose cadence has arrived — running the test assesses the carrying balance.",
+  ifrsGwDueColCode: "Code",
+  ifrsGwDueColCgu: "Unit",
+  ifrsGwDueColDueAt: "Due at",
+  ifrsGwDueColCarrying: "Carrying",
+  ifrsGwAnnualRunTitle: "Run the annual test",
+  ifrsGwAnnualRunAct: "Run the test",
+  ifrsGwAnnualRunDone: "The annual test ran over the due rows.",
+  ifrsGwErrState: "The row's state does not allow this act (the typed refusal).",
+  ifrsProvConsoleTitle: "Provisions & contingencies",
+  ifrsProvBoardTitle: "Provisions register (IAS 37)",
+  ifrsProvIntro:
+    "The typed register (warranty/litigation/onerous contract/restructuring/other) with the recognition trio before any posting, the append-only movements (addition/use/release/reversal) with the balance as a SUM never a mutated column; the 039 warranty is viewed by derivation, never re-posted.",
+  ifrsProvColCode: "Code",
+  ifrsProvColType: "Type",
+  ifrsProvColAmount: "Amount",
+  ifrsProvColBasis: "Measurement basis",
+  ifrsProvColStatus: "Status",
+  ifrsProvCreateTitle: "Register a provision",
+  ifrsProvCreateCodeLabel: "Code (up to 40 chars)",
+  ifrsProvCreateDescriptionLabel: "Description",
+  ifrsProvCreateCurrencyLabel: "Currency (3 letters — e.g. SAR)",
+  ifrsProvChecklistPresentLabel: "Present obligation (the recognition trio)",
+  ifrsProvChecklistOutflowLabel: "Probable outflow",
+  ifrsProvChecklistEstimateLabel: "Reliable estimate",
+  ifrsProvCreateTypeLabel: "Type (WARRANTY/LITIGATION/ONEROUS_CONTRACT/RESTRUCTURING/OTHER)",
+  ifrsProvCreateAmountLabel: "Amount (a decimal)",
+  ifrsProvCreateBasisLabel: "Measurement basis (how the amount was arrived at)",
+  ifrsProvCreateEvidenceLabel: "Source evidence (required)",
+  ifrsProvCreateAct: "Register",
+  ifrsProvCreateDone: "The provision is registered (DRAFT — awaiting recognition).",
+  ifrsProvActRecognize: "Recognize",
+  ifrsProvRecognizeDone: "The provision is recognized with the addition posting.",
+  ifrsProvMovementsTitle: "Provision movements (the append-only ledger)",
+  ifrsProvMovementsIntro: "Addition/use/release/reversal with their signed amounts and the engine journal per movement.",
+  ifrsProvMovementsColCode: "Provision",
+  ifrsProvMovementsColKind: "Kind",
+  ifrsProvMovementsColAmount: "Amount",
+  ifrsProvMovementsColEntry: "Journal",
+  ifrsProvMovementsColMovedAt: "Date",
+  ifrsProvMovementsColNote: "Note (up to 200 chars — optional)",
+  ifrsProvContingenciesTitle: "Contingencies (disclosure without recognition)",
+  ifrsProvContingenciesIntro:
+    "Possible obligations with no journal column by construction (disclosed, never recognized) — the outflow ladder with the honestly-nullable estimate.",
+  ifrsProvContColCode: "Code",
+  ifrsProvContColNature: "Nature",
+  ifrsProvContColOutflow: "Possible outflow",
+  ifrsProvContColEstimate: "Estimate",
+  ifrsProvContColStatus: "Status",
+  ifrsProvContCreateTitle: "Register a contingency",
+  ifrsProvContCreateCodeLabel: "Code (up to 40 chars)",
+  ifrsProvContCreateNatureLabel: "Nature (up to 120 chars)",
+  ifrsProvContCreateDescriptionLabel: "Description",
+  ifrsProvContCreateOutflowLabel: "Outflow (REMOTE/POSSIBLE/PROBABLE)",
+  ifrsProvContCreateEstimateLabel: "Estimate (optional — leave empty without a reliable estimate)",
+  ifrsProvContCreateEvidenceLabel: "Source evidence (required)",
+  ifrsProvContCreateAct: "Register",
+  ifrsProvContCreateDone: "The contingency is registered (disclosure without recognition).",
+  ifrsProvErrBalance: "The provision's balance does not allow this movement — review the append-only ledger.",
+  ifrsGcConsoleTitle: "Going concern",
+  ifrsGcBoardTitle: "Going-concern assessments (IAS 1)",
+  ifrsGcIntro:
+    "One assessment per fiscal period at close: the indicator checklist, the management evaluation with evidence (the 053 forecast links), and the risk-register link (058); material uncertainty requires a bilingual disclosure draft before completion.",
+  ifrsGcColCode: "Code",
+  ifrsGcColPeriod: "Period",
+  ifrsGcColConclusion: "Conclusion",
+  ifrsGcColStatus: "Status",
+  ifrsGcCreateTitle: "Open an assessment",
+  ifrsGcCreateCodeLabel: "Code (up to 40 chars)",
+  ifrsGcCreatePeriodLabel: "Fiscal period id (UUID)",
+  ifrsGcCreateConclusionLabel: "Conclusion (GOING_CONCERN/MATERIAL_UNCERTAINTY/…)",
+  ifrsGcCreateEvaluationLabel: "Management evaluation (the documented word — required)",
+  ifrsGcCreateRiskLinkLabel: "Risk-register link (optional — a 058 row)",
+  ifrsGcCreateDisclosureLabel: "The bilingual disclosure draft (required with material uncertainty)",
+  ifrsGcCreateAct: "Open the assessment",
+  ifrsGcCreateDone: "The assessment is opened (DRAFT).",
+  ifrsGcActComplete: "Complete the assessment",
+  ifrsGcCompleteDone: "The assessment is completed and closed on its period.",
+  ifrsGcErrPeriod: "An assessment already exists for this period — one per fiscal period.",
+  ifrsGcErrDisclosure: "Material uncertainty requires a bilingual disclosure draft before completion.",
+  ifrsEclConsoleTitle: "Expected credit losses",
+  ifrsEclRatesTitle: "Evidenced rate register",
+  ifrsEclRatesIntro:
+    "The provision matrix: the five ar.aging buckets verbatim (never a second derivation) × evidenced loss rates; no rate without its citation (the BR-113 law) and a revised date is a new row, never an overwrite.",
+  ifrsEclRatesColBucket: "Bucket",
+  ifrsEclRatesColLossRate: "Rate %",
+  ifrsEclRatesColEvidence: "Evidence",
+  ifrsEclRatesColEffective: "Effective from",
+  ifrsEclRateCreateTitle: "Register an evidenced rate",
+  ifrsEclRateCreateBucketLabel: "Bucket (not_due/1_30/31_60/61_90/90_plus)",
+  ifrsEclRateCreateRateLabel: "Rate % (0..100, at most six decimals)",
+  ifrsEclRateCreateEvidenceLabel: "Source evidence (required — the BR-113 law)",
+  ifrsEclRateCreateEffectiveLabel: "Effective from (YYYY-MM-DD)",
+  ifrsEclRateCreateAct: "Register the rate",
+  ifrsEclRateCreateDone: "The evidenced rate is registered.",
+  ifrsEclPreviewTitle: "The matrix worksheet (a read, no journal)",
+  ifrsEclPreviewIntro:
+    "The SQL-side aging fold × the effective rates at the as-of date: the buckets, exposure, computed allowance, and projected delta — zero journals, zero writes.",
+  ifrsEclPreviewColBucket: "Bucket",
+  ifrsEclPreviewColExposure: "Exposure",
+  ifrsEclPreviewColRate: "Rate %",
+  ifrsEclPreviewColAllowance: "Allowance",
+  ifrsEclPreviewTotal: "Projected total allowance",
+  ifrsEclPreviewStanding: "Standing allowance",
+  ifrsEclPreviewDelta: "Projected delta (charge/release)",
+  ifrsEclPreviewMissing: "Buckets with exposure but no evidenced rate — the run refuses typed",
+  ifrsEclRunsTitle: "Run ledger",
+  ifrsEclRunsColCode: "Code",
+  ifrsEclRunsColAsOf: "As of",
+  ifrsEclRunsColAllowance: "Allowance",
+  ifrsEclRunsColCharge: "Charge",
+  ifrsEclRunsColRelease: "Release",
+  ifrsEclRunsColEntry: "Journal",
+  ifrsEclRunsColStatus: "Status",
+  ifrsEclRunAsOfLabel: "Run as-of date (YYYY-MM-DD)",
+  ifrsEclRunAct: "Run ECL",
+  ifrsEclRunDone: "The run completed with its one journal (the charge or the release).",
+  ifrsEclMovementsTitle: "ECL allowance movement schedule",
+  ifrsEclMovementsColCode: "Run",
+  ifrsEclMovementsColCharge: "Charge",
+  ifrsEclMovementsColRelease: "Release",
+  ifrsEclMovementsColEntry: "Journal",
+  ifrsEclMovementsColMovedAt: "Date",
+  ifrsDiscConsoleTitle: "Disclosure pack",
+  ifrsDiscBoardTitle: "The advanced-standards disclosure pack",
+  ifrsDiscIntro:
+    "The five report contracts (related parties · provision movements · impairment summary · going concern · the ECL matrix) render and export through the reports workspace — every figure a read from the registers, never a generated number.",
+  ifrsDiscColId: "Id",
+  ifrsDiscColTitle: "Report",
+  ifrsDiscOpen: "Open the report",
+  ifrsDiscRelatedParties: "Related-party disclosure",
+  ifrsDiscProvisionMovements: "Provision movement schedule",
+  ifrsDiscImpairmentSummary: "Impairment summary",
+  ifrsDiscGoingConcern: "Going-concern note",
+  ifrsDiscEclMatrix: "Expected-credit-loss matrix",
 };
 
 export const dictionaries: Record<Locale, Dictionary> = { ar, en };

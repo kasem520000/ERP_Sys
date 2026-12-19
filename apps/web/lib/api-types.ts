@@ -12322,3 +12322,278 @@ export interface PartnerConsoleStatementInput {
   readonly periodStart: string;
   readonly periodEnd: string;
 }
+
+/**
+ * PHASE-066 (W-297 — T-11, D-12): THE IFRS COMPLIANCE CONSOLE FAMILY'S
+ * WIRE TYPES — the tenant-plane registers + the tests + the disclosure
+ * pack + the ECL board over the W-287…W-295 API surface (all canonical
+ * numeric strings — never a JS float; every status ladder the store
+ * projections' own vocabulary; the boards render these verbatim and the
+ * acts post through bffFetch with the typed refusals localized).
+ */
+
+/** IAS 24 — one related-party relation row (GET /ifrs/related-parties). */
+export interface IfrsRelatedPartyRow {
+  readonly id: string;
+  readonly code: string;
+  readonly partyType: "PARTNER" | "EMPLOYEE" | "GROUP_ENTITY";
+  readonly partyRef: string;
+  readonly relatedType: "OWNERSHIP" | "CONTROL" | "KMP" | "FAMILY";
+  readonly relatedPartyRef: string | null;
+  readonly relationDetails: string | null;
+  readonly sharePct: string | null;
+  readonly evidence: string | null;
+  readonly status: "DRAFT" | "ACTIVE" | "RETIRED";
+  readonly createdBy: string | null;
+  readonly version: number;
+  readonly createdAt: string;
+  readonly updatedAt: string;
+}
+
+/** IAS 20 — one government-grant register row (GET /ifrs/grants). */
+export interface IfrsGrantRow {
+  readonly id: string;
+  readonly code: string;
+  readonly grantor: string;
+  readonly description: string;
+  readonly amount: string;
+  readonly currencyCode: string;
+  readonly recognitionMethod: "DEFERRED_INCOME" | "DEDUCTION_FROM_ASSET";
+  readonly vestingMonths: number | null;
+  readonly conditions: unknown;
+  readonly conditionStatus: "PENDING" | "SATISFIED" | "BREACHED";
+  readonly forfeitureRisk: boolean;
+  readonly sourceEvidence: string | null;
+  readonly status: "DRAFT" | "RECOGNIZED" | "FORFEITED" | "RETIRED";
+  readonly createdBy: string | null;
+  readonly version: number;
+  readonly createdAt: string;
+  readonly updatedAt: string;
+}
+
+/** The IFRS 5 / IAS 40 asset-extension board row (GET /ifrs/assets/*). */
+export interface IfrsAssetExtensionRow {
+  readonly id: string;
+  readonly code: string;
+  readonly name: string;
+  readonly nameAr: string;
+  readonly status: string;
+  readonly cost: string;
+  readonly hfsStatus: "CLASSIFIED" | "WITHDRAWN" | null;
+  readonly hfsCriteria: unknown;
+  readonly hfsCostsToSell: string | null;
+  readonly hfsClassifiedAt: string | null;
+  readonly hfsRemeasuredAt: string | null;
+  readonly isInvestmentProperty: boolean;
+  readonly ipModel: "FAIR_VALUE" | "COST" | null;
+}
+
+/** IAS 36 — one cash-generating-unit register row (GET /ifrs/cgus). */
+export interface IfrsCguRow {
+  readonly id: string;
+  readonly code: string;
+  readonly name: string;
+  readonly nameAr: string | null;
+  readonly description: string | null;
+  readonly status: "DRAFT" | "ACTIVE" | "RETIRED";
+  readonly approvedBy: string | null;
+  readonly approvedAt: string | null;
+  readonly createdBy: string | null;
+  readonly version: number;
+  readonly createdAt: string;
+  readonly updatedAt: string;
+}
+
+/** IAS 36 — one impairment-test row (the append-only result ledger). */
+export interface IfrsImpairmentTestRow {
+  readonly id: string;
+  readonly code: string;
+  readonly testType: string;
+  readonly assetId: string | null;
+  readonly cguId: string | null;
+  readonly indicatorChecklist: unknown;
+  readonly fvlctsAmount: string | null;
+  readonly viuAmount: string | null;
+  readonly recoverableAmount: string | null;
+  readonly carryingAmount: string;
+  readonly impairmentAmount: string;
+  readonly reversalAmount: string;
+  readonly resultRows: unknown;
+  readonly status: "DRAFT" | "IN_PROGRESS" | "COMPLETED";
+  readonly createdBy: string | null;
+  readonly version: number;
+  readonly createdAt: string;
+  readonly updatedAt: string;
+}
+
+/** IFRS 3 — one goodwill register row (GET /ifrs/goodwill). */
+export interface IfrsGoodwillRow {
+  readonly id: string;
+  readonly code: string;
+  readonly description: string;
+  readonly cguId: string;
+  readonly cguCode: string | null;
+  readonly grossAmount: string;
+  readonly accumulatedImpairment: string;
+  readonly carrying: string;
+  readonly nextAnnualTestAt: string | null;
+  readonly status: "DRAFT" | "ACTIVE" | "RETIRED";
+  readonly createdBy: string | null;
+  readonly version: number;
+  readonly createdAt: string;
+  readonly updatedAt: string;
+}
+
+/** IFRS 3 — one annual-test due row (GET /ifrs/goodwill/annual-test/due). */
+export interface IfrsGoodwillDueRow {
+  readonly goodwillId: string;
+  readonly code: string;
+  readonly cguId: string;
+  readonly cguCode: string | null;
+  readonly grossAmount: string;
+  readonly accumulatedImpairment: string;
+  readonly carrying: string;
+  readonly nextAnnualTestAt: string | null;
+}
+
+/** IAS 37 — one provision register row (GET /ifrs/provisions). */
+export interface IfrsProvisionRow {
+  readonly id: string;
+  readonly code: string;
+  readonly type: "WARRANTY" | "LITIGATION" | "ONEROUS_CONTRACT" | "RESTRUCTURING" | "OTHER";
+  readonly description: string;
+  readonly measurementBasis: string;
+  readonly amount: string;
+  readonly currencyCode: string;
+  readonly recognitionChecklist: unknown;
+  readonly sourceEvidence: string | null;
+  readonly warrantyLink: string | null;
+  readonly status: "DRAFT" | "RECOGNIZED" | "COMPLETED" | "RETIRED";
+  readonly createdBy: string | null;
+  readonly version: number;
+  readonly createdAt: string;
+  readonly updatedAt: string;
+}
+
+/** IAS 37 — one append-only provision movement row. */
+export interface IfrsProvisionMovementRow {
+  readonly id: string;
+  readonly provisionId: string;
+  readonly provisionCode: string | null;
+  readonly kind: "ADDITION" | "USE" | "RELEASE" | "REVERSAL";
+  readonly amount: string;
+  readonly journalId: string | null;
+  readonly journalEntryNo: string | null;
+  readonly journalOperation: string | null;
+  readonly journalEntryDate: string | null;
+  readonly note: string | null;
+  readonly movedAt: string;
+  readonly version: number;
+  readonly createdAt: string;
+}
+
+/** IAS 37 — one disclosure-only contingency row (no journal column by
+ * construction — disclosed, never recognized). */
+export interface IfrsContingencyRow {
+  readonly id: string;
+  readonly code: string;
+  readonly nature: string;
+  readonly description: string;
+  readonly possibleOutflow: "REMOTE" | "POSSIBLE" | "PROBABLE";
+  readonly amountEstimate: string | null;
+  readonly currencyCode: string;
+  readonly sourceEvidence: string | null;
+  readonly status: "DRAFT" | "ACTIVE" | "RESOLVED" | "RETIRED";
+  readonly createdBy: string | null;
+  readonly version: number;
+  readonly createdAt: string;
+  readonly updatedAt: string;
+}
+
+/** IAS 1 — one going-concern assessment row (the period-close board). */
+export interface IfrsGoingConcernRow {
+  readonly id: string;
+  readonly code: string;
+  readonly periodId: string;
+  readonly indicatorChecklist: unknown;
+  readonly managementEvaluation: string;
+  readonly evidence: unknown;
+  readonly conclusion: string;
+  readonly disclosureDraft: string | null;
+  readonly riskRegisterLink: string | null;
+  readonly status: "DRAFT" | "COMPLETED" | "RETIRED";
+  readonly createdBy: string | null;
+  readonly version: number;
+  readonly createdAt: string;
+  readonly updatedAt: string;
+}
+
+/** IFRS 9 — one evidenced ECL rate row (GET /ifrs/ecl/rates). */
+export interface IfrsEclRateRow {
+  readonly id: string;
+  readonly bucket: "not_due" | "1_30" | "31_60" | "61_90" | "90_plus";
+  readonly lossRate: string;
+  readonly sourceEvidence: string;
+  readonly effectiveFrom: string;
+  readonly createdBy: string | null;
+  readonly version: number;
+  readonly createdAt: string;
+  readonly updatedAt: string;
+}
+
+/** IFRS 9 — one BR-113 worksheet row (GET /ifrs/ecl/preview). */
+export interface IfrsEclMatrixBucketRow {
+  readonly bucket: "not_due" | "1_30" | "31_60" | "61_90" | "90_plus";
+  readonly exposure: string;
+  readonly lossRate: string;
+  readonly rateEvidence: string;
+  readonly allowance: string;
+}
+
+/** IFRS 9 — the preview payload (the honest worksheet read). */
+export interface IfrsEclPreview {
+  readonly rows: readonly IfrsEclMatrixBucketRow[];
+  readonly missingEvidence: readonly ("not_due" | "1_30" | "31_60" | "61_90" | "90_plus")[];
+  readonly totalAllowance: string;
+  readonly standingAllowance: string;
+  readonly projectedDelta: string;
+}
+
+/** IFRS 9 — one append-only ECL run row (GET /ifrs/ecl/runs). */
+export interface IfrsEclRunRow {
+  readonly id: string;
+  readonly code: string;
+  readonly asOf: string;
+  readonly status: "DRAFT" | "COMPLETED" | "REFUSED";
+  readonly totalAllowance: string;
+  readonly chargeAmount: string;
+  readonly releaseAmount: string;
+  readonly journalId: string | null;
+  readonly journalEntryNo: string | null;
+  readonly journalOperation: string | null;
+  readonly journalEntryDate: string | null;
+  readonly matrixSnapshot: {
+    readonly buckets?: readonly IfrsEclMatrixBucketRow[];
+    readonly standingAllowance?: string;
+    readonly refusedFor?: string;
+  };
+  readonly createdBy: string | null;
+  readonly version: number;
+  readonly createdAt: string;
+  readonly updatedAt: string;
+}
+
+/** IFRS 9 — one §2.10 movement-schedule line (GET /ifrs/ecl/movements —
+ * the provisions-family disclosure feed; one per completed run, with
+ * the engine's own journal entry nos). */
+export interface IfrsEclMovementLine {
+  readonly runId: string;
+  readonly runCode: string;
+  readonly asOf: string;
+  readonly kind: "ECL_CHARGE" | "ECL_RELEASE";
+  readonly amount: string;
+  readonly totalAllowance: string;
+  readonly journalId: string;
+  readonly journalEntryNo: string | null;
+  readonly journalEntryDate: string | null;
+}
