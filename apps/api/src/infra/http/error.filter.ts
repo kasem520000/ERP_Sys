@@ -752,7 +752,18 @@ import {
 // (404), the election/vesting/amount/conditions/evidence/asset-link/
 // currency/release-seq floors (422 — the D-05 evidence refusal + the
 // asset-link law + the base-currency law ride the validation class).
+// PHASE-066 (W-289 — T-04, CR-42): the IFRS 5 + IAS 40 asset-extensions
+// family's typed set joins the same import (the W-186 law at its third
+// ifrs wave): the HFS status ladder (NULL → HELD_FOR_SALE → WITHDRAWN,
+// the WITHDRAWN terminal never re-classifies) + **THE IAS 40.30
+// RE-ELECTION REFUSAL** (409), the A7 not-found at the ifrs asset
+// plane (404), and the floors (422 — **THE IFRS 5 CRITERIA CHECKLIST
+// GATE** [every criterion present AND met], the checklist's closed
+// vocabulary, **THE WITHIN-A-YEAR CLOCK**, the FVLCTS amount floors,
+// **THE D-05 EVIDENCE LAW**, the no-op remeasurement, **THE BR-112
+// REVERSAL CAP**, the IAS 40 model vocabulary, and the FV-model law).
 import {
+  AssetExtensionNotFoundError,
   GrantAmountInvalidError,
   GrantAssetLinkInvalidError,
   GrantAssetLinkRequiredError,
@@ -769,6 +780,17 @@ import {
   GrantReleaseSeqInvalidError,
   GrantStatusInvalidError,
   GrantVestingInvalidError,
+  HfsAmountInvalidError,
+  HfsClockExpiredError,
+  HfsCriteriaIncompleteError,
+  HfsCriteriaInvalidError,
+  HfsEvidenceRequiredError,
+  HfsRemeasureNoOpError,
+  HfsReversalCapExceededError,
+  HfsStatusInvalidError,
+  IpFairValueNotAllowedError,
+  IpModelInvalidError,
+  IpModelReelectionError,
   RelatedPartyCodeConflictError,
   RelatedPartyCodeInvalidError,
   RelatedPartyEvidenceRequiredError,
@@ -2364,6 +2386,48 @@ function domainStatus(error: DomainError): number {
     error instanceof GrantAssetLinkInvalidError ||
     error instanceof GrantCurrencyUnsupportedError ||
     error instanceof GrantReleaseSeqInvalidError
+  ) {
+    return HttpStatus.UNPROCESSABLE_ENTITY;
+  }
+  // PHASE-066 (W-289 — T-04, CR-42): the asset-extensions family's
+  // conflict family — **THE HFS STATUS LADDER** (an unclassified asset
+  // never remeasures; an already-classified asset never re-classifies;
+  // the WITHDRAWN terminal never re-enters — the declassified asset's
+  // exit is the disposal act, its recovery the impairment machinery's)
+  // + **THE IAS 40.30 RE-ELECTION REFUSAL** (the model election is once
+  // per property — the transfer between models is the standard's own
+  // extremely-rare presentation change, never a silent flip).
+  if (
+    error instanceof HfsStatusInvalidError ||
+    error instanceof IpModelReelectionError
+  ) {
+    return HttpStatus.CONFLICT;
+  }
+  // PHASE-066 (W-289 — T-04): the asset-extensions family's honest
+  // not-found (A7 parity — unknown and foreign render identically
+  // under RLS, no existence oracle).
+  if (error instanceof AssetExtensionNotFoundError) {
+    return HttpStatus.NOT_FOUND;
+  }
+  // PHASE-066 (W-289 — T-04): the asset-extensions family's floors
+  // (422 — **THE IFRS 5 CRITERIA CHECKLIST GATE** [the classification
+  // refuses unless every criterion of the closed vocabulary is present
+  // AND met], the checklist's closed vocabulary + the declassification
+  // reason floor, **THE WITHIN-A-YEAR CLOCK**, the FVLCTS amount
+  // floors, **THE D-05 EVIDENCE LAW** — no fair value without its cited
+  // source, the no-op remeasurement, **THE BR-112 REVERSAL CAP** — the
+  // recovery limited to the prior write-down, the IAS 40 model
+  // vocabulary, and the FV-model law).
+  if (
+    error instanceof HfsCriteriaIncompleteError ||
+    error instanceof HfsCriteriaInvalidError ||
+    error instanceof HfsClockExpiredError ||
+    error instanceof HfsAmountInvalidError ||
+    error instanceof HfsEvidenceRequiredError ||
+    error instanceof HfsRemeasureNoOpError ||
+    error instanceof HfsReversalCapExceededError ||
+    error instanceof IpModelInvalidError ||
+    error instanceof IpFairValueNotAllowedError
   ) {
     return HttpStatus.UNPROCESSABLE_ENTITY;
   }

@@ -844,6 +844,62 @@ export function bookPredicate(book: BookClause | undefined): ReturnType<typeof s
 }
 
 /**
+ * PHASE-066 (W-289 — T-04, CR-42, D-08): THE DISCONTINUED-OPERATIONS
+ * SPLIT'S OWN READ — the per-account P&L movement of the
+ * HELD_FOR_SALE-classified disposal groups inside the window: the
+ * posted lines on REVENUE/EXPENSE accounts whose journal entry's source
+ * document is an HFS-classified asset (the asset_hfs IFRS 5
+ * remeasurement write-downs/reversals directly keyed on the asset + the
+ * asset_disposal journals of HFS assets via the disposal document's
+ * asset link). A PRESENTATION read over the 0250 §4 HFS status —
+ * never a new source table, never a write, never a second posting
+ * ledger; the continuing sections subtract exactly these per-account
+ * movements (the income statement's own presentation extension, D-08's
+ * own letter). The HFS postings themselves carry no segment stamps, so
+ * the discontinued plane renders consolidated on every slice (the
+ * standard's own presentation: the discontinued operations section is
+ * the whole-company's disposal result, never a segment fragment).
+ */
+export async function discontinuedOperationsWindow(input: {
+  fromDate: string;
+  toDate: string;
+  asOf: string | null;
+}): Promise<StatementWindowRow[]> {
+  const rows = await tenantTx().execute(sql`
+    SELECT a.id AS "accountId", a.code, a.name, a.name_ar AS "nameAr", a.type,
+           parent.code AS "parentCode",
+           COALESCE(array_agg(DISTINCT p.purpose_key) FILTER (WHERE p.purpose_key IS NOT NULL), '{}') AS "purposeKeys",
+           '0.0000' AS "openingSigned",
+           COALESCE(SUM(CASE WHEN l.direction = 'DEBIT' THEN l.base_amount ELSE -l.base_amount END), 0)::text AS "periodSigned",
+           COALESCE(SUM(CASE WHEN l.direction = 'DEBIT' THEN l.base_amount ELSE 0 END), 0)::text AS "periodDebit",
+           COALESCE(SUM(CASE WHEN l.direction = 'CREDIT' THEN l.base_amount ELSE 0 END), 0)::text AS "periodCredit"
+    FROM journal_lines l
+    JOIN journal_entries e ON e.id = l.journal_entry_id
+    JOIN accounts a ON a.id = l.account_id AND a.is_postable
+    LEFT JOIN accounts parent ON parent.id = a.parent_id
+    LEFT JOIN account_purposes p ON p.account_id = a.id AND p.active_to IS NULL
+    WHERE e.tenant_id = erp.current_tenant_id()
+      AND a.type IN ('REVENUE', 'EXPENSE')
+      AND e.entry_date >= ${input.fromDate} AND e.entry_date <= ${input.toDate}
+      AND (${input.asOf}::timestamptz IS NULL OR e.posted_at <= ${input.asOf}::timestamptz)
+      AND e.status = 'POSTED'
+      AND (
+        (e.source_type = 'asset_hfs' AND EXISTS (
+          SELECT 1 FROM assets hfa WHERE hfa.id = e.source_id
+            AND hfa.tenant_id = e.tenant_id AND hfa.hfs_status = 'HELD_FOR_SALE'))
+        OR (e.source_type = 'asset_disposal' AND EXISTS (
+          SELECT 1 FROM asset_disposals ad
+            JOIN assets da ON da.id = ad.asset_id AND da.tenant_id = ad.tenant_id
+          WHERE ad.id = e.source_id AND ad.tenant_id = e.tenant_id
+            AND da.hfs_status = 'HELD_FOR_SALE'))
+      )
+    GROUP BY a.id, a.code, a.name, a.name_ar, a.type, parent.code
+    ORDER BY a.code
+  `);
+  return rows.rows as unknown as StatementWindowRow[];
+}
+
+/**
  * The trial-balance window feed: per postable account, the signed opening
  * balance (before dateFrom), period movement (dateFrom..dateTo), and period
  * debit/credit flows — all under the asOf posted_at cutoff.

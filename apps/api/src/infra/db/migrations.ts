@@ -1734,6 +1734,26 @@ export const MIGRATIONS: readonly string[] = [
   // catalog 515 UNCHANGED · drift 494 UNCHANGED · ROUTE_PERMISSIONS
   // 1,828 → 1,836 at this wave's routes.
   "0254_gov_grant_purposes",
+  // PHASE-066 (W-289 — T-04, CR-42, dated 2026-12-18): the data-only
+  // HFS/IP purpose trio — HFS_VALUATION_ADJUSTMENT (1215, the IFRS 5
+  // contra-asset carrying the net Σ write-downs − Σ BR-112-capped
+  // reversals; NEVER the category FA/ACCUM accounts, so the RC-10
+  // register↔GL algebra stays intact by construction) ·
+  // HFS_WRITE_DOWN_LOSS (5920, the IFRS 5 remeasurement expense) ·
+  // RENTAL_INCOME (4210, the IAS 40.75(d) disclosure pack's own
+  // derivation source — the posted lines on the mapped account, the
+  // engine's own journals) — the 0254 precedent verbatim
+  // (chart_of_accounts_template the only touched register; the assets
+  // register carries NO account columns by design — the 0250 §4
+  // additive column family is the status/checklist surface, the
+  // posting legs resolve through the purpose family; the IP
+  // fair-value update rides the EXISTING 026 revaluation machinery —
+  // the service CALLS RevaluationService, never a second path). The
+  // HFS write-down/reversal shapes documented at the service header;
+  // the JOURNAL_RULES canon rows land at the W-296 goldens writer.
+  // ENTITY catalog 515 UNCHANGED · drift 494 UNCHANGED ·
+  // ROUTE_PERMISSIONS 1,836 → 1,845 at this wave's NINE routes.
+  "0255_hfs_ip_purposes",
 ];
 
 /**

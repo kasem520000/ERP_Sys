@@ -224,6 +224,13 @@ export interface AssetRow {
   inspectionExpiry: string | null;
   costCenterId: string | null;
   parentAssetId: string | null;
+  /** PHASE-066 (W-289 — T-04; IFRS 5 via the 0250 §4 additive column
+   * family, surfaced read-only at this seam): the held-for-sale status
+   * — HELD_FOR_SALE / WITHDRAWN / NULL (never classified). The IFRS 5
+   * classification's own writers live at the ifrs module's
+   * asset-extensions service; this store only READS it for the
+   * depreciation-cesation floor (IFRS 5.25). */
+  hfsStatus: string | null;
   note: string | null;
   noteAr: string | null;
   disposedAt: string | null;
@@ -256,6 +263,7 @@ export const ASSET_SELECT = sql`
     warranty_expiry AS "warrantyExpiry", insurance_expiry AS "insuranceExpiry",
     license_expiry AS "licenseExpiry", inspection_expiry AS "inspectionExpiry",
     cost_center_id AS "costCenterId", parent_asset_id AS "parentAssetId",
+    hfs_status AS "hfsStatus",
     note, note_ar AS "noteAr", disposed_at AS "disposedAt",
     written_off_at AS "writtenOffAt", created_by AS "createdBy",
     created_at AS "createdAt", updated_at AS "updatedAt", version
@@ -295,7 +303,7 @@ export async function insertAsset(input: {
       ${input.branchId}, ${input.custodianUserId}, ${input.status ?? "ACTIVE"},
       ${input.sourceType ?? null}, ${input.sourceId ?? null},
       ${input.note ?? null}, ${input.noteAr ?? null})
-    RETURNING ${sql.raw("id, code, name, name_ar AS \"nameAr\", category_id AS \"categoryId\", acquisition_date AS \"acquisitionDate\", cost, salvage_value AS \"salvageValue\", opening_accumulated AS \"openingAccumulated\", useful_life_months AS \"usefulLifeMonths\", depreciation_method AS \"depreciationMethod\", total_estimated_units AS \"totalEstimatedUnits\", branch_id AS \"branchId\", custodian_user_id AS \"custodianUserId\", status, source_type AS \"sourceType\", source_id AS \"sourceId\", note, note_ar AS \"noteAr\", disposed_at AS \"disposedAt\", written_off_at AS \"writtenOffAt\", created_by AS \"createdBy\", created_at AS \"createdAt\", updated_at AS \"updatedAt\", version")}
+    RETURNING ${sql.raw("id, code, name, name_ar AS \"nameAr\", category_id AS \"categoryId\", acquisition_date AS \"acquisitionDate\", cost, salvage_value AS \"salvageValue\", opening_accumulated AS \"openingAccumulated\", useful_life_months AS \"usefulLifeMonths\", depreciation_method AS \"depreciationMethod\", total_estimated_units AS \"totalEstimatedUnits\", branch_id AS \"branchId\", custodian_user_id AS \"custodianUserId\", status, source_type AS \"sourceType\", source_id AS \"sourceId\", hfs_status AS \"hfsStatus\", note, note_ar AS \"noteAr\", disposed_at AS \"disposedAt\", written_off_at AS \"writtenOffAt\", created_by AS \"createdBy\", created_at AS \"createdAt\", updated_at AS \"updatedAt\", version")}
   `);
   return (rows.rows as unknown as AssetRow[])[0]!;
 }
@@ -411,7 +419,7 @@ export async function updateAsset(
   if (patch.parentAssetId !== undefined) sets.push(sql`parent_asset_id = ${patch.parentAssetId}`);
   const rows = await tenantTx().execute(sql`
     UPDATE assets SET ${sql.join(sets, sql`, `)} WHERE id = ${id}
-    RETURNING ${sql.raw("id, code, name, name_ar AS \"nameAr\", category_id AS \"categoryId\", acquisition_date AS \"acquisitionDate\", cost, salvage_value AS \"salvageValue\", opening_accumulated AS \"openingAccumulated\", useful_life_months AS \"usefulLifeMonths\", depreciation_method AS \"depreciationMethod\", total_estimated_units AS \"totalEstimatedUnits\", branch_id AS \"branchId\", custodian_user_id AS \"custodianUserId\", status, source_type AS \"sourceType\", source_id AS \"sourceId\", warranty_expiry AS \"warrantyExpiry\", insurance_expiry AS \"insuranceExpiry\", license_expiry AS \"licenseExpiry\", inspection_expiry AS \"inspectionExpiry\", cost_center_id AS \"costCenterId\", parent_asset_id AS \"parentAssetId\", note, note_ar AS \"noteAr\", disposed_at AS \"disposedAt\", written_off_at AS \"writtenOffAt\", created_by AS \"createdBy\", created_at AS \"createdAt\", updated_at AS \"updatedAt\", version")}
+    RETURNING ${sql.raw("id, code, name, name_ar AS \"nameAr\", category_id AS \"categoryId\", acquisition_date AS \"acquisitionDate\", cost, salvage_value AS \"salvageValue\", opening_accumulated AS \"openingAccumulated\", useful_life_months AS \"usefulLifeMonths\", depreciation_method AS \"depreciationMethod\", total_estimated_units AS \"totalEstimatedUnits\", branch_id AS \"branchId\", custodian_user_id AS \"custodianUserId\", status, source_type AS \"sourceType\", source_id AS \"sourceId\", warranty_expiry AS \"warrantyExpiry\", insurance_expiry AS \"insuranceExpiry\", license_expiry AS \"licenseExpiry\", inspection_expiry AS \"inspectionExpiry\", cost_center_id AS \"costCenterId\", parent_asset_id AS \"parentAssetId\", hfs_status AS \"hfsStatus\", note, note_ar AS \"noteAr\", disposed_at AS \"disposedAt\", written_off_at AS \"writtenOffAt\", created_by AS \"createdBy\", created_at AS \"createdAt\", updated_at AS \"updatedAt\", version")}
   `);
   return (rows.rows as unknown as AssetRow[])[0];
 }

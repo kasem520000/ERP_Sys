@@ -534,6 +534,15 @@ describe("PHASE-063 W-240 — (7) the registry rows", () => {
   // the 0253-seeded ifrs.grants.manage key's first route consumers,
   // keys-seed-first) — re-anchored in the SAME increment that adds the
   // rows (the standing discipline).
-  expect(ROUTE_PERMISSIONS).toHaveLength(1_836);
+    // PHASE-066 (W-289 — T-04, dated 2026-12-18): the pin re-anchored
+  // 1,836 → 1,845 — the IFRS family's THIRD route family (the IFRS 5
+  // held-for-sale + IAS 40 investment-property asset extensions: the
+  // HFS board + classify/remeasure/reverse/declassify acts on
+  // ifrs.held-for-sale.manage + the IP board/elect/fair-value acts on
+  // ifrs.investment-property.manage + the IAS 40 disclosure pack read
+  // on ifrs.disclosures.read — the 0253-seeded keys' first route
+  // consumers, keys-seed-first) — re-anchored in the SAME increment
+  // that adds the rows (the standing discipline).
+expect(ROUTE_PERMISSIONS).toHaveLength(1_845);
   });
 });

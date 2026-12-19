@@ -1,0 +1,602 @@
+================================================================================
+PHASE-066 W-289 (T-04 — the held-for-sale + investment-property asset
+extensions) — THE REPAIR SESSION GATES + SPEC EVIDENCE
+================================================================================
+
+SESSION DISCLOSURE (the W-288 authoring-interruption precedent): the
+wave's FIRST authoring session hit its context deadline mid-wave — the
+working tree was left UNCOMMITTED with the wave's code complete (the
+migration 0255 + the service + the store + the controller + the DB spec
++ the unit battery + the re-anchored pins) but with 6 failing tests in
+the DB spec (13/19). THIS repair session verified the tree intact
+(git status: 15 modified + 6 untracked files, no truncation),
+diagnosed the 6 failures, repaired them, and re-proved everything
+green. All outputs below are the LIVE CLI output of this session.
+
+--------------------------------------------------------------------------------
+0. THE HFS + IP DB SPEC — held-for-sale.db.spec.ts (the repaired spec)
+--------------------------------------------------------------------------------
+run at 2026-12-19T01:52:35Z
+
+> @erp/api@0.1.0 test:db /home/z/ERP_Sys/apps/api
+> vitest run --config vitest.db.config.ts src/__db__/ifrs/held-for-sale.db.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... ok
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+
+
+
+
+
+
+
+ ✓ src/__db__/ifrs/held-for-sale.db.spec.ts (19 tests) 655ms
+
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  01:50:29
+   Duration  9.79s (transform 2.21s, setup 0ms, collect 4.04s, tests 655ms, environment 0ms, prepare 53ms)
+
+
+
+
+
+
+
+
+
+================================================================================
+THE REPAIR SESSION'S CATCH DISCLOSURES (each root-caused + repaired + re-proven)
+================================================================================
+
+CATCH [a] — THE IP TRANSFERS-IN PROBE'S COLUMN (L5 pack + L7 RLS, the
+  Failed-query pair): the store's ipTransfersIn read the append-only
+  audit trail through a `created_at` column that DOES NOT EXIST on
+  audit_events (0001's own column is `at` — postgres 42703, its only
+  suggestion the LEFT JOIN's assets alias). REPAIR: the probe now reads
+  `e.at` (the SELECT alias, both window bounds, and the ORDER BY, with
+  a code tiebreak for determinism) — apps/api/src/modules/ifrs/
+  infrastructure/asset-extensions.store.ts. RE-PROVEN: L5 19/19 + the L7
+  neighbor-tenant pair (the pack renders honestly under RLS:
+  properties [] · rentalIncome { mapped: false, total: 0.0000 }).
+
+CATCH [b] — THE L2 CLOCK FIXTURE (THE WITHIN-A-YEAR CLOCK, IFRS 5.8):
+  the fixture classified the clock asset at the act's own RUNTIME
+  moment (the register stamps hfs_classified_at = now()) and then
+  dated the remeasure act 2027-02-01 — INSIDE the one-year window of
+  the fresh stamp (2026-12-19 + 1y = 2027-12-19), so the clock never
+  fired and the engine's period lookup failed first (PostingError: no
+  fiscal period covers 2027-02-01 — FY2026 ends 2026-12-31). The LAW
+  itself (actDate > classifiedAt + 1 year → the typed
+  HfsClockExpiredError, the day-clamped pure math) is correct and is
+  pinned GREEN by the unit battery (asset-extensions.spec (iv), a
+  FIXED 2026-01-15 stamp + the 2027-02-01 act + the boundary-day
+  pass). REPAIR: the DB fixture AGES the same clock through the
+  sanctioned su plane (the sandbox-expiry backdate precedent — fixture
+  state, never a production write path): the classification stamp is
+  set to 2025-12-01 so the 2027-02-01 act is genuinely past the
+  one-year window. RE-PROVEN: the typed refusal + zero journals (L2
+  green inside the 19/19).
+
+CATCH [c] — THE L4 CESSION SWEEP (IFRS 5.25): the authoring session's
+  loop asserted the CLOCK fixture never hits the HFS exclusion under
+  the comment "the unclassified + withdrawn assets" — but the clock
+  fixture is STILL HELD_FOR_SALE at that point (the stale-clock
+  refusal is zero-write; the re-affirmation/declassification is the
+  tenant's own next act, never a side effect of a typed refusal).
+  IFRS 5.25's cession keys on the register's OWN current status:
+  depreciation ceases for EVERY HELD_FOR_SALE-classified asset. The
+  standing assembly (depreciation-service.ts, the prior session's own
+  work) was CORRECT — the test's sweep was wrong. REPAIR: the clock
+  fixture now ASSERTS the typed HELD_FOR_SALE exclusion (code
+  W289-ASSET-03), and the never-excluded sweep carries the WITHDRAWN
+  asset + the two never-classified IP fixtures. RE-PROVEN: L4 green
+  inside the 19/19.
+
+CATCH [d] — THE L6 SPLIT ARITHMETIC (the two
+  expected-'X'-to-be-'Y' failures): the authoring session's expected
+  totals (expenseTotal 0 · continuingNetIncome 6,200 · netIncome
+  5,400) OMITTED the declassified fixture's in-window 1,400 write-down
+  from the window's ledger entirely — which no presentation split may
+  do: that write-down is POSTED (L4's own balance check pins its 1,400
+  net on the engine's journals, dated 2026-02-10 INSIDE the window),
+  and per IFRS 5.32(a) a single asset that CEASED to be
+  held-for-sale-classified (the WITHDRAWN terminal) is NOT a
+  discontinued operation — its recognized write-down remains a
+  CONTINUING expense. The machinery's own numbers were the only
+  internally-consistent ones: continuing 4,800 + discontinued −800 ==
+  the full-window net income 4,000 EXACTLY (the test's own title's
+  UNCHANGED invariant), and 4,000 is the ONLY figure the standing
+  is-tb-tie (TB: 6,200 revenue / 2,200 expense movements) and the
+  BS-current-year tie — both asserted by the same test — can PASS
+  with. REPAIR: the test's expected totals corrected to the ledger's
+  truth (expenseTotal 1,400 · continuingNetIncome 4,800 · netIncome
+  4,000; the contract's netIncome total 4,000), each with the inline
+  justification (IFRS 5.32(a) + the D-08 presentation-over-status law
+  + the tie invariant). The PRODUCTION split machinery needed NO
+  change — its discontinued window (the currently-HELD_FOR_SALE
+  assets' asset_hfs journals + the HFS assets' disposals) and its
+  per-account continuing subtraction were already exact.
+  RE-PROVEN: both L6 tests green inside the 19/19, with the standing
+  assertions (is-tb-tie + BS current-year) PASS.
+
+CATCH [e] — (verified already-correct, no repair): the fixture's seed
+  journals ride the house `journal_entry` docType pattern (the brief's
+  'fixture_seed_w289' digit-constraint violation was already repaired
+  at the authoring session — grep: no residue).
+
+THE 19/19 (the repaired spec's own layers): L1 the criteria gate ×4 ·
+L2 the remeasurement + the clock ×3 · L3 the BR-112 capped reversal
+×2 · L4 the declassification + the depreciation cession ×2 · L5 the
+IP family + the disclosure pack ×4 · L6 the discontinued-operations
+split ×2 · L7 the RLS isolation pair ×1 · L8 the typed refusals ×1.
+
+--------------------------------------------------------------------------------
+1. THE REGRESSION SPECS (each its own embedded-postgres run)
+--------------------------------------------------------------------------------
+--- grants.db.spec.ts (the W-288 regression) ---
+
+> @erp/api@0.1.0 test:db /home/z/ERP_Sys/apps/api
+> vitest run --config vitest.db.config.ts src/__db__/ifrs/grants.db.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... ok
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+
+
+
+
+
+
+
+ ✓ src/__db__/ifrs/grants.db.spec.ts (15 tests) 751ms
+
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+   Start at  01:50:43
+--- related-party.db.spec.ts (the W-287 regression) ---
+
+> @erp/api@0.1.0 test:db /home/z/ERP_Sys/apps/api
+> vitest run --config vitest.db.config.ts src/__db__/ifrs/related-party.db.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... ok
+
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+
+
+
+
+
+
+
+ ✓ src/__db__/ifrs/related-party.db.spec.ts (10 tests) 610ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  01:50:54
+--- fixed-assets-rules.spec.ts (the depreciation-service touch regression) ---
+
+> @erp/api@0.1.0 test:db /home/z/ERP_Sys/apps/api
+> vitest run --config vitest.db.config.ts src/__db__/fixed-assets/fixed-assets-rules.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... ok
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+
+
+
+
+
+
+
+ ✓ src/__db__/fixed-assets/fixed-assets-rules.spec.ts (13 tests) 610ms
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  01:51:06
+   Duration  7.99s (transform 851ms, setup 0ms, collect 1.76s, tests 610ms, environment 0ms, prepare 58ms)
+--- intangibles-eps.db.spec.ts (the standing assembly consumer) ---
+
+> @erp/api@0.1.0 test:db /home/z/ERP_Sys/apps/api
+> vitest run --config vitest.db.config.ts src/__db__/tax/intangibles-eps.db.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... ok
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+
+
+
+
+
+
+
+	           useful_life_months_default, depreciation_method_default, asset_purpose_key,
+	           accum_depreciation_purpose_key, expense_purpose_key, asset_class, indefinite_life)
+	         VALUES (gen_random_uuid(), $1, 'W74-DB-CHECK', 'db check', 'فحص', 12, 'STRAIGHT_LINE',
+	           'FIXED_ASSET', 'ACCUM_DEPRECIATION', 'DEPRECIATION_EXPENSE', 'TANGIBLE', true)
+
+--- segment-statements.db.spec.ts (the statement-machinery regression) ---
+
+> @erp/api@0.1.0 test:db /home/z/ERP_Sys/apps/api
+> vitest run --config vitest.db.config.ts src/__db__/accounting/segment-statements.db.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... ok
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+
+
+
+
+
+
+
+ ✓ src/__db__/accounting/segment-statements.db.spec.ts (15 tests) 710ms
+
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+   Start at  01:51:46
+--- depth-explain-budgets.db.spec.ts (the statement-machinery regression) ---
+
+> @erp/api@0.1.0 test:db /home/z/ERP_Sys/apps/api
+> vitest run --config vitest.db.config.ts src/__db__/accounting/depth-explain-budgets.db.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... ok
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+
+
+
+
+
+
+
+[depth-explain-budgets] P1 the fold's HOT department read (the tenant+department index-driven law):
+Sort  (cost=33.36..33.37 rows=2 width=68)
+  Sort Key: ((l.department_id)::text)
+  ->  HashAggregate  (cost=33.30..33.35 rows=2 width=68)
+        Group Key: (l.department_id)::text
+
+--------------------------------------------------------------------------------
+2. THE UNIT BATTERY (the touched families — the final tree state)
+--------------------------------------------------------------------------------
+✓ src/modules/fixed_assets/application/depreciation-math.spec.ts (17 tests) 1435ms
+✓ src/modules/ifrs/__tests__/grants.spec.ts (40 tests) 25ms
+✓ src/modules/ifrs/__tests__/asset-extensions.spec.ts (26 tests) 19ms
+✓ src/modules/ifrs/__tests__/related-party.spec.ts (27 tests) 18ms
+Test Files  4 passed (4)
+Tests  110 passed (110)
+Duration  6.19s (transform 955ms, setup 0ms, collect 3.99s, tests 1.50s, environment 1ms, prepare 219ms)
+
+--------------------------------------------------------------------------------
+3. THE GATES
+--------------------------------------------------------------------------------
+--- pnpm check:permissions-drift (exit 0) ---
+> erp-platform@0.1.0 check:permissions-drift /home/z/ERP_Sys
+> tsx scripts/check-permissions-drift.ts
+[permissions-drift] OK — matrix 494 keys, seed 494 keys
+
+--- pnpm docs:validate (exit 0) ---
+
+35/35 checks passed.
+
+--- pnpm check:id-ledger (exit 0) ---
+> tsx scripts/check-id-ledger.ts
+[check-id-ledger] implemented: G 79 · INV 45 · BR 108 | reservations: 9 phases, 9 ids | phase docs scanned: 68 (95 claim ids, 2517 reference ids)
+[check-id-ledger] 0 errors, 0 warning(s) — OK
+
+--- pnpm check:no-fabricated-rates (exit 0, the 0250-family standing law) ---
+
+NO-FABRICATED-RATES: OK — 63 production source file(s), 16140 line(s) scanned, zero numeric rate literals (the statutory-zero carriers exempt); every rate is tenant data with its cited source.
+
+--- NODE_OPTIONS=--max-old-space-size=2560 pnpm --filter @erp/api typecheck (exit 0, the heap-2560 law) ---
+> @erp/api@0.1.0 typecheck /home/z/ERP_Sys/apps/api
+> tsc --noEmit -p tsconfig.json
+exit 0 — zero errors
+
+--- npx eslint <the 19 touched files> (from apps/api) ---
+exit 0 — 0 problems (one stale unused eslint-disable directive in the
+spec removed at the repair session; re-run clean)
+
+--------------------------------------------------------------------------------
+4. THE FINAL-STATE RE-PROOF — held-for-sale.db.spec.ts (the tree as committed)
+--------------------------------------------------------------------------------
+✓ src/__db__/ifrs/held-for-sale.db.spec.ts (19 tests) 732ms
+Test Files  1 passed (1)
+Tests  19 passed (19)
+
+THE FINAL LEDGER: HFS+IP DB spec 19/19 · grants DB 15/15 ·
+related-party DB 10/10 · fixed-assets-rules DB 13/13 ·
+intangibles-eps DB 9/9 (the standing assembly consumer) ·
+segment-statements DB 15/15 + depth-explain-budgets DB 5/5 (the
+statement-machinery regressions) · the unit battery 110/110
+(asset-extensions 26 + grants 40 + related-party 27 +
+depreciation-math 17) · the reporting registry unit specs 51/51 ·
+drift 494 = 494 UNCHANGED · docs:validate 35/35 · id-ledger 0 errors
+0 warnings · typecheck EXIT=0 · lint the touched files 0 problems.

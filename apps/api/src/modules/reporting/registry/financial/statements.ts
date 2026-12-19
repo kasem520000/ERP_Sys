@@ -414,7 +414,14 @@ export const incomeStatementContract = defineReport({
     const tbExpense = tb.rows
       .filter((row) => row.type === "EXPENSE")
       .reduce((acc, row) => addExact(acc, subExact(row.periodDebit, row.periodCredit)), "0.0000");
-    const isNetFromLines = subExact(is.totals.netRevenue, addExact(is.totals.cogsTotal, is.totals.expenseTotal));
+    // PHASE-066 (W-289 — D-08): the tie's net-income figure stays over
+    // the WHOLE income statement (continuing + discontinued — the split
+    // never re-measures; the BS current-year result includes the
+    // discontinued operations' P&L exactly as before).
+    const isNetFromLines = addExact(
+      subExact(is.totals.netRevenue, addExact(is.totals.cogsTotal, is.totals.expenseTotal)),
+      is.totals.discontinuedTotal,
+    );
     // Cross-statement: BS current-year line at the same asOf.
     const bs = await statements.balanceSheet({
       asOfDate: params.dateTo!,
@@ -451,6 +458,19 @@ export const incomeStatementContract = defineReport({
     for (const line of is.expenses) {
       pushLine("expenses", line.code, line.name, line.nameAr, line.presented);
     }
+    // PHASE-066 (W-289 — T-04, CR-42, D-08 — the discontinued-operations
+    // presentation split): the HELD_FOR_SALE-classified disposal groups'
+    // P&L lines render in their OWN discontinued-operations section,
+    // separate from the continuing operations — the continuing sections
+    // above are net of exactly these movements (the statement
+    // machinery's own split, `discontinuedOperationsWindow` — a
+    // presentation extension over the 0250 §4 HFS status, never a new
+    // source table); CLEANLY OMITTED when no HFS-classified activity
+    // exists (the pre-W-289 rendering, byte-identical).
+    for (const line of is.discontinued) {
+      pushLine("discontinued", line.code, line.name, line.nameAr, line.presented);
+    }
+    const hasDiscontinued = is.discontinued.length > 0;
     // PHASE-054 (W-74 — R-05/IAS 33, the v3.2/CR-50 addition): THE EPS
     // LINES — computed when the equity share register carries movements
     // on/before the window's end (the statement's OWN net-income figure
@@ -491,7 +511,35 @@ export const incomeStatementContract = defineReport({
         kind: "sum",
       },
     ];
+    // PHASE-066 (W-289 — D-08): the discontinued-operations split's own
+    // totals — appended ONLY when the discontinued section renders (the
+    // clean-omission EPS precedent; net income == continuing +
+    // discontinued EXACTLY, the presentation never re-measures).
+    if (hasDiscontinued) {
+      totals.push(
+        {
+          id: "continuingNetIncome",
+          label: bilingual("صافي دخل الأعمال المستمرة", "Net income from continuing operations"),
+          amount: is.totals.continuingNetIncome,
+          kind: "sum",
+        },
+        {
+          id: "discontinuedOperations",
+          label: bilingual("صافي دخل الأنشطة المتوقفة", "Net income from discontinued operations"),
+          amount: is.totals.discontinuedTotal,
+          kind: "sum",
+        },
+      );
+    }
     const notes: Bilingual[] = [];
+    if (hasDiscontinued) {
+      notes.push(
+        bilingual(
+          `الإفصاح وفق IFRS 5: العمليات المتوقفة — الأصول المصنفة محتفظًا بها للبيع تُعرض نتائجها في قسم مستقل عن الأعمال المستمرة (القيمة ${is.totals.discontinuedTotal} صافي أثر الأنشطة المتوقفة داخل الفترة؛ الأقسام أعلاه صافية منها).`,
+          `IFRS 5 disclosure: discontinued operations — the results of held-for-sale-classified disposal groups render in their own section, separate from continuing operations (${is.totals.discontinuedTotal} is the discontinued operations' net effect inside the window; the sections above are net of it).`,
+        ),
+      );
+    }
     if (eps.computed) {
       totals.push({
         id: "basicEps",
@@ -513,6 +561,15 @@ export const incomeStatementContract = defineReport({
         ),
       );
     }
+    // PHASE-066 (W-289 — D-08): the discontinued lines' own revenue vs
+    // expense presented folds (the tie's full-window sides — the
+    // continuing sections above are net of exactly these amounts).
+    const discRevenuePresented = is.discontinued
+      .filter((line) => line.accountType === "REVENUE")
+      .reduce((acc, line) => addExact(acc, line.presented), "0.0000");
+    const discExpensesPresented = is.discontinued
+      .filter((line) => line.accountType !== "REVENUE")
+      .reduce((acc, line) => addExact(acc, line.presented), "0.0000");
     return {
       columns: [
         col("accountCode", "الرمز", "Code"),
@@ -524,6 +581,13 @@ export const incomeStatementContract = defineReport({
         { key: "revenue-contra", label: bilingual("مطروحات الإيرادات", "Revenue deductions") },
         { key: "cogs", label: bilingual("تكلفة المبيعات", "COGS") },
         { key: "expenses", label: bilingual("المصروفات", "Expenses") },
+        // PHASE-066 (W-289 — D-08): the discontinued-operations section —
+        // appended ONLY when the section carries lines (the clean-omission
+        // law: the statement renders byte-identical to the pre-W-289 shape
+        // when no HFS-classified activity exists).
+        ...(hasDiscontinued
+          ? [{ key: "discontinued", label: bilingual("الأنشطة المتوقفة", "Discontinued operations") }]
+          : []),
       ],
       rows,
       totals,
@@ -531,8 +595,19 @@ export const incomeStatementContract = defineReport({
       assertionResults: [
         isTbTie(
           [
-            { id: "netRevenue", amount: is.totals.netRevenue },
-            { id: "expenses-total", amount: addExact(is.totals.cogsTotal, is.totals.expenseTotal) },
+            // PHASE-066 (W-289 — D-08): the tie stays over the WHOLE
+            // income statement — the continuing sections are net of the
+            // discontinued movements, so the discontinued total rides
+            // the tie's presented side (continuing + discontinued == the
+            // full-window movements the TB side reads).
+            { id: "netRevenue", amount: addExact(is.totals.netRevenue, discRevenuePresented) },
+            {
+              id: "expenses-total",
+              amount: addExact(
+                addExact(is.totals.cogsTotal, is.totals.expenseTotal),
+                discExpensesPresented,
+              ),
+            },
           ],
           [
             { id: "netRevenue", amount: tbRevenue },

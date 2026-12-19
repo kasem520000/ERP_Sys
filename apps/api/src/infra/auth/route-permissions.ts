@@ -10854,6 +10854,95 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/ifrs/grants/:id/schedule",
     permission: "ifrs.disclosures.read",
   },
+  // PHASE-066 (W-289 — T-04, dated 2026-12-18): THE ASSET-EXTENSIONS
+  // REGISTER — the IFRS family's THIRD route family (the keys were
+  // seeded at the W-286 foundation [0253 §1 — keys-seed-first]; this
+  // wave's routes are the ifrs.held-for-sale.manage +
+  // ifrs.investment-property.manage keys' first consumers): GET
+  // /api/v1/ifrs/assets/held-for-sale — THE HFS BOARD (the tenant's
+  // held-for-sale fleet, live + withdrawn history, each row with the
+  // register carrying + the net write-down derived from the engine's
+  // own journals) · POST /api/v1/ifrs/assets/:id/hfs/classify — THE
+  // CLASSIFICATION ACT (the IFRS 5.7–5.8 criteria checklist gate:
+  // every criterion of the closed vocabulary present AND met or the
+  // typed refusal with ZERO writes; the costs-to-sell estimate + the
+  // D-05 evidence law; depreciation ceases at classification, IFRS
+  // 5.25) · POST /api/v1/ifrs/assets/:id/hfs/remeasure — THE LOWER-OF
+  // MEASUREMENT (the evidenced FVLCTS vs the carrying: the WRITE-DOWN
+  // posts through the standing engine, DR HFS_WRITE_DOWN_LOSS · CR
+  // HFS_VALUATION_ADJUSTMENT [the 0255-seeded purpose pair — never the
+  // category FA/ACCUM accounts, so the RC-10 register↔GL algebra stays
+  // intact by construction]) · POST /api/v1/ifrs/assets/:id/hfs/reverse
+  // — THE BR-112 CAPPED REVERSAL (the recovery limited to the prior
+  // write-down; the above-cap recovery REFUSES typed, never a silent
+  // clamp) · POST /api/v1/ifrs/assets/:id/hfs/declassify — the
+  // criteria-failed act (HELD_FOR_SALE → WITHDRAWN, back to
+  // held-and-used; the net write-down stays — the W-290 impairment
+  // family owns the recovery). ALL FIVE on the 0253-seeded
+  // ifrs.held-for-sale.manage key (matrix §3.42: OWNER + ACCOUNTANT
+  // templates). The IP family: GET
+  // /api/v1/ifrs/assets/investment-property — THE IP BOARD (the fleet
+  // with the carrying + the last posted fair-value basis) · POST
+  // /api/v1/ifrs/assets/:id/investment-property/elect — THE PER-PROPERTY
+  // MODEL ELECTION (fair_value/cost, ONCE — a re-election refuses
+  // typed, IAS 40.30's own extremely-rare presentation-change law) ·
+  // POST /api/v1/ifrs/assets/:id/investment-property/fair-value — THE
+  // FV UPDATE RIDING THE 026 REVALUATION MACHINERY (the standing
+  // service's own draft + post in one act — never a second revaluation
+  // path). ALL THREE on the 0253-seeded ifrs.investment-property.manage
+  // key (OWNER + ACCOUNTANT). THE NINTH ROUTE — GET
+  // /api/v1/ifrs/assets/investment-property/disclosure — THE IAS 40
+  // DISCLOSURE DATA (the additions/transfers/rental-income pack the
+  // W-295 contract renders) rides the READ-ONLY
+  // ifrs.disclosures.read key (the VIEWER template too, the 0142 §1
+  // viewer law). Every route of the family feature-gated on
+  // ifrs.measurements (the 0253-seeded closed-catalog flag).
+  // ROUTE_PERMISSIONS 1,836 → 1,845 (+9 — this wave's family).
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/assets/held-for-sale",
+    permission: "ifrs.held-for-sale.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/assets/:id/hfs/classify",
+    permission: "ifrs.held-for-sale.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/assets/:id/hfs/remeasure",
+    permission: "ifrs.held-for-sale.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/assets/:id/hfs/reverse",
+    permission: "ifrs.held-for-sale.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/assets/:id/hfs/declassify",
+    permission: "ifrs.held-for-sale.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/assets/investment-property",
+    permission: "ifrs.investment-property.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/assets/:id/investment-property/elect",
+    permission: "ifrs.investment-property.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/assets/:id/investment-property/fair-value",
+    permission: "ifrs.investment-property.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/assets/investment-property/disclosure",
+    permission: "ifrs.disclosures.read",
+  },
 ];
 
 /**

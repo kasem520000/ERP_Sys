@@ -928,7 +928,15 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // GRANT_DEFERRED_INCOME 2191 + GRANT_INCOME 4940, data-only, the
     // chart_of_accounts_template the only touched register). The
     // pin-site law honored in THIS increment.
-    expect(files.at(-1)?.tag).toBe("0254_gov_grant_purposes");
+    // PHASE-066 (W-289 — T-04, dated 2026-12-18): re-anchored to THIS
+    // wave's own slot (the chain 254 → 255): 0255 the HFS/IP purpose
+    // trio (the 0254 precedent verbatim — HFS_VALUATION_ADJUSTMENT
+    // 1215 + HFS_WRITE_DOWN_LOSS 5920 + RENTAL_INCOME 4210, data-only,
+    // the chart_of_accounts_template the only touched register; the
+    // IFRS 5 write-down/reversal pair + the IAS 40 rental-income
+    // disclosure source land with this wave's asset-extensions
+    // service). The pin-site law honored in THIS increment.
+    expect(files.at(-1)?.tag).toBe("0255_hfs_ip_purposes");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {

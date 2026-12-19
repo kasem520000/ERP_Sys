@@ -207,6 +207,22 @@ export class StatementQueries {
    * discounts = net revenue (purposes declare the deduction, statements
    * never guess by name); COGS as its own section; period movement and a
    * YTD column from the fiscal-year start.
+   *
+   * PHASE-066 (W-289 — T-04, CR-42, D-08 — the discontinued-operations
+   * presentation split): the HELD_FOR_SALE-classified disposal groups'
+   * P&L movement renders in its own DISCONTINUED section, separate from
+   * the CONTINUING operations — the continuing sections subtract
+   * exactly the per-account discontinued movements (the engine's own
+   * journals keyed on the asset_hfs/asset_disposal source documents of
+   * HFS-classified assets — `discontinuedOperationsWindow`, a
+   * presentation read over the 0250 §4 HFS status, never a new source
+   * table). The net-income total is UNCHANGED by the split:
+   * continuingNetIncome + discontinuedTotal == the full-window net
+   * income EXACTLY (a presentation extension, never a re-measurement —
+   * the is-tb-tie and the BS current-year tie keep holding over the
+   * same numbers). With no HFS-classified activity the sections render
+   * byte-identical to the pre-W-289 behavior (the zero-behavior change
+   * law).
    */
   async incomeStatement(
     scope: StatementScope & { fiscalYearStart: string },
@@ -226,13 +242,46 @@ export class StatementQueries {
     });
     const ytdByAccount = new Map(ytdWindow.map((row) => [row.accountId, row]));
 
+    // PHASE-066 (W-289 — D-08): the discontinued-operations window — the
+    // HFS-classified disposal groups' per-account P&L movement inside
+    // the period (consolidated by construction: the HFS postings carry
+    // no segment stamps; the discontinued section is the whole
+    // company's disposal result).
+    const discontinuedWindow = await journal.discontinuedOperationsWindow({
+      fromDate: scope.fromDate,
+      toDate: scope.toDate,
+      asOf: scope.asOf,
+    });
+    const discontinuedByAccount = new Map(discontinuedWindow.map((row) => [row.accountId, row]));
+    // The continuing movement per account = the full window movement −
+    // the discontinued movement (exact decimal arithmetic; absent = the
+    // row is fully continuing, untouched).
+    const continuing = (row: journal.StatementWindowRow): journal.StatementWindowRow => {
+      const disc = discontinuedByAccount.get(row.accountId);
+      if (disc === undefined) {
+        return row;
+      }
+      return {
+        ...row,
+        periodSigned: subExact(row.periodSigned, disc.periodSigned),
+        periodDebit: subExact(row.periodDebit, disc.periodDebit),
+        periodCredit: subExact(row.periodCredit, disc.periodCredit),
+      };
+    };
+
     const revenue = window
       .filter((row) => row.type === "REVENUE")
-      .map((row) => this.isRevenueRow(row, incomeRow(row)));
+      .map((row) => this.isRevenueRow(row, incomeRow(continuing(row))));
     const expenses = window
       .filter((row) => row.type === "EXPENSE" && !row.purposeKeys.includes("COGS"))
-      .map((row) => incomeRow(row));
-    const cogs = window.filter((row) => row.purposeKeys.includes("COGS")).map((row) => incomeRow(row));
+      .map((row) => incomeRow(continuing(row)));
+    const cogs = window
+      .filter((row) => row.purposeKeys.includes("COGS"))
+      .map((row) => incomeRow(continuing(row)));
+    // The discontinued section's own lines (the per-account presented
+    // movements of the HFS-classified disposal groups — the same
+    // normal-side presentation the sections use).
+    const discontinued = discontinuedWindow.map((row) => incomeRow(row));
 
     const grossRevenue = sumOf(revenue.filter((r) => !r.isContra).map((r) => r.presented));
     const contraTotal = sumOf(revenue.filter((r) => r.isContra).map((r) => r.presented));
@@ -240,7 +289,29 @@ export class StatementQueries {
     const cogsTotal = sumOf(cogs.map((r) => r.presented));
     const grossProfit = subExact(netRevenue, cogsTotal);
     const expenseTotal = sumOf(expenses.map((r) => r.presented));
-    const netIncome = subExact(grossProfit, expenseTotal);
+    // The discontinued contribution to net income (the same sign
+    // convention as the sections: revenue adds, COGS/expenses subtract —
+    // folded from the window rows' own type/purpose classification).
+    const discRevenue = sumOf(
+      discontinuedWindow
+        .filter((row) => row.type === "REVENUE")
+        .map((row) => negate(row.periodSigned)),
+    );
+    const discCogs = sumOf(
+      discontinuedWindow
+        .filter((row) => row.type !== "REVENUE" && row.purposeKeys.includes("COGS"))
+        .map((row) => row.periodSigned),
+    );
+    const discExpense = sumOf(
+      discontinuedWindow
+        .filter((row) => row.type !== "REVENUE" && !row.purposeKeys.includes("COGS"))
+        .map((row) => row.periodSigned),
+    );
+    const discontinuedTotal = subExact(subExact(discRevenue, discCogs), discExpense);
+    // THE SPLIT'S OWN INVARIANT (presentation, never re-measurement):
+    // continuing + discontinued == the full-window net income EXACTLY.
+    const continuingNetIncome = subExact(grossProfit, expenseTotal);
+    const netIncome = addExact(continuingNetIncome, discontinuedTotal);
 
     // YTD columns: same presentation rules over the fiscal-year window.
     const ytdRevenue = sumOf(
@@ -271,6 +342,7 @@ export class StatementQueries {
       revenue,
       cogs,
       expenses,
+      discontinued,
       totals: {
         grossRevenue,
         contraTotal,
@@ -280,6 +352,8 @@ export class StatementQueries {
         expenseTotal,
         netIncome,
         ytdNetIncome,
+        discontinuedTotal,
+        continuingNetIncome,
       },
       ytdRevenue,
       ytdNet: ytdNetIncome,
@@ -517,6 +591,11 @@ export interface IncomeLine {
   code: string;
   name: string;
   nameAr: string;
+  /** PHASE-066 (W-289 — T-04, D-08): the account's type (REVENUE /
+   * EXPENSE) — the discontinued-operations tie's own revenue/expense
+   * classification of the discontinued lines (the sections' type
+   * classification carried onto the line). */
+  accountType: string;
   purposeKeys: string[];
   presented: string;
   ytd: string;
@@ -526,6 +605,13 @@ export interface IncomeStatementResult {
   revenue: readonly (IncomeLine & { isContra: boolean })[];
   cogs: readonly IncomeLine[];
   expenses: readonly IncomeLine[];
+  /** PHASE-066 (W-289 — T-04, D-08): the DISCONTINUED-OPERATIONS lines
+   * — the per-account P&L movements of the HELD_FOR_SALE-classified
+   * disposal groups (the HFS write-downs/reversals + the disposals of
+   * HFS assets), presented in their own section separate from the
+   * continuing operations; empty when no HFS-classified activity exists
+   * (the pre-W-289 rendering, byte-identical). */
+  discontinued: readonly IncomeLine[];
   totals: {
     grossRevenue: string;
     contraTotal: string;
@@ -535,6 +621,12 @@ export interface IncomeStatementResult {
     expenseTotal: string;
     netIncome: string;
     ytdNetIncome: string;
+    /** The discontinued section's net-income contribution (revenue −
+     * COGS − expenses over the discontinued lines; 0.0000 when none). */
+    discontinuedTotal: string;
+    /** netRevenue − cogsTotal − expenseTotal (the continuing sections
+     * net of the discontinued movements). */
+    continuingNetIncome: string;
   };
   ytdRevenue: string;
   ytdNet: string;
@@ -605,6 +697,7 @@ function incomeRow(row: journal.StatementWindowRow): IncomeLine {
     code: row.code,
     name: row.name,
     nameAr: row.nameAr,
+    accountType: row.type,
     purposeKeys: row.purposeKeys,
     presented,
     ytd: "0.0000",

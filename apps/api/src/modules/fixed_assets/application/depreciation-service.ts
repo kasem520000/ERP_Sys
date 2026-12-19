@@ -373,7 +373,13 @@ export interface ExcludedAsset {
     // PHASE-054 (W-74, L1-22): the indefinite-life INTANGIBLE class member
     // — NO amortization (impairment-tested only; the 0151 law); the runs
     // skip the class's members, the register's own evidence surface.
-    | "INDEFINITE_LIFE";
+    | "INDEFINITE_LIFE"
+    // PHASE-066 (W-289 — T-04; IFRS 5.25): the HELD_FOR_SALE-classified
+    // member — depreciation CEASES at classification (the asset is
+    // measured at the lower of carrying and fair-value-less-costs-to-
+    // sell on the IFRS 5 plane; the 0250 §4 status is the floor's own
+    // input, the ifrs module's asset-extensions service the writer).
+    | "HELD_FOR_SALE";
   detail?: string;
 }
 
@@ -516,6 +522,22 @@ export class DepreciationService {
         offset,
       });
       for (const asset of page) {
+        // PHASE-066 (W-289 — T-04; IFRS 5.25): a HELD_FOR_SALE-classified
+        // asset NEVER depreciates — the classification's own measurement
+        // plane (the lower of carrying and FVLCTS) replaces the run
+        // machinery for the asset's remaining life in held-for-sale. The
+        // exclusion is typed + listed (never silently skipped); the
+        // declassification back to held-and-used re-admits the asset.
+        if (asset.hfsStatus === "HELD_FOR_SALE") {
+          excluded.push({
+            assetId: asset.id,
+            code: asset.code,
+            reason: "HELD_FOR_SALE",
+            detail:
+              "classified held-for-sale (IFRS 5) — depreciation ceases at classification; the remeasurement machinery owns the measurement",
+          });
+          continue;
+        }
         const monthIndex = monthIndexOf(asset.acquisitionDate, period.startDate);
         if (monthIndex < 0) {
           excluded.push({

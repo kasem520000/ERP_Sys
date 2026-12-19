@@ -1778,6 +1778,13 @@
       "when": 1797582000000,
       "tag": "0254_gov_grant_purposes",
       "breakpoints": true
+    },
+    {
+      "idx": 255,
+      "version": "7",
+      "when": 1797585600000,
+      "tag": "0255_hfs_ip_purposes",
+      "breakpoints": true
     }
   ],
   "version": "7"

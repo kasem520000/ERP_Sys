@@ -26,7 +26,8 @@
  *
  * Later 066 waves (grants W-288, HFS/IP W-289, impairment W-290, …)
  * extend this family file with their own typed errors AT their writer
- * waves — never here pre-built.
+ * waves — never here pre-built. The W-289 asset-extensions set (IFRS 5
+ * + IAS 40) is appended at the file's tail in its own dated section.
  */
 import { DomainError } from "@erp/domain-core";
 
@@ -458,6 +459,246 @@ export class GrantNotFoundError extends DomainError {
       "GRANT_NOT_FOUND",
       `No government grant resolves for '${grantId}' / لا توجد منحة حكومية بهذا المعرف`,
       { grantId },
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// PHASE-066 (W-289 — T-04, CR-42, L2-03/IFRS 5 + L2-04/IAS 40) — THE
+// ASSET-EXTENSIONS FAMILY's typed refusals (the held-for-sale + the
+// investment-property surfaces over the 0250 §4 additive column family;
+// the same module error law — every failure a typed DomainError, never a
+// string). The named refusals:
+//
+// - **THE IFRS 5 CRITERIA CHECKLIST GATE** — the classification act
+//   REFUSES typed unless the standard's own criteria checklist is
+//   complete (every criterion present AND met — the D-05/BR discipline
+//   at the IFRS 5 plane: the framework is the standard's own, the
+//   assertion the tenant's);
+// - the checklist's own shape floor (the closed IFRS 5 vocabulary —
+//   unknown codes refuse typed, never a silent best-effort parse);
+// - the HFS status ladder (NULL → HELD_FOR_SALE → WITHDRAWN; the
+//   WITHDRAWN terminal never re-classifies — corrections are the
+//   disposal/impairment families' own acts, never a silent re-entry);
+// - **THE WITHIN-A-YEAR CLOCK** (IFRS 5.8's own law): a remeasurement
+//   or reversal act on a classification older than one year refuses
+//   typed — the criteria must be re-affirmed (the declassification +
+//   a fresh classification) or the asset declassified;
+// - the FVLCTS floors (the positive fair value, the non-negative costs
+//   to sell — the lower-of measurement's own inputs);
+// - the no-op remeasurement refusal (a remeasurement that moves
+//   nothing posts nothing — the revaluation's own precedent class);
+// - **THE BR-112 REVERSAL CAP** — the reversal is LIMITED TO THE PRIOR
+//   WRITE-DOWN (the net contra-asset balance): an above-cap recovery
+//   REFUSES typed, never a silent clamp;
+// - the IAS 40 model-election vocabulary (fair_value/cost — 0250's
+//   CHECK mirrored at the seam) + **THE RE-ELECTION REFUSAL** (a
+//   second election on an already-elected property refuses typed — the
+//   IAS 40.30 model transfer is the standard's own "extremely rare"
+//   act, never a silent flip);
+// - **THE FV-MODEL LAW** — the fair-value update rides the 026
+//   revaluation machinery on a fair_value-model property ONLY (a
+//   cost-model property's carrying is the depreciation machinery's
+//   own; a non-IP asset is never the election surface);
+// - the honest not-found (A7 parity at the ifrs asset plane).
+// ---------------------------------------------------------------------------
+
+/**
+ * **THE IFRS 5 CRITERIA CHECKLIST GATE** — the classification act
+ * refuses typed unless the standard's own criteria checklist is
+ * COMPLETE (every criterion of the closed vocabulary present AND met
+ * — sale-active + within-a-year, IFRS 5.7–5.8's own criteria; ZERO
+ * writes; 422).
+ */
+export class HfsCriteriaIncompleteError extends DomainError {
+  constructor(details: { assetCode: string; missing: string[]; unmet: string[] }) {
+    super(
+      "HFS_CRITERIA_INCOMPLETE",
+      `The held-for-sale classification of asset ${details.assetCode} refuses: the IFRS 5 criteria checklist is incomplete (missing: [${details.missing.join(", ") || "none"}] · unmet: [${details.unmet.join(", ") || "none"}]) — every criterion of the closed vocabulary must be present AND met before the asset enters held-for-sale (IFRS 5.7–5.8: sale-active + within-a-year) / ترفض تصنيفة الاحتفظ للبيع: قائمة معايير IFRS 5 غير مكتملة`,
+      details,
+    );
+  }
+}
+
+/**
+ * The checklist's own shape floor (the closed IFRS 5 vocabulary: an
+ * items array of {code, met} — unknown codes or a malformed shape
+ * refuse typed, never a silent best-effort parse; 422).
+ */
+export class HfsCriteriaInvalidError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "HFS_CRITERIA_INVALID",
+      `The held-for-sale criteria checklist is invalid: ${detail} (the shape is {items: [{code, met}]} over the closed IFRS 5 vocabulary — AVAILABLE_IMMEDIATELY · COMMITTED_TO_SELL · ACTIVE_BUYER_SEARCH · MARKETED_REASONABLY · EXPECTED_WITHIN_ONE_YEAR · UNLIKELY_PLAN_CHANGE) / قائمة معايير الاحتفظ للبيع غير صالحة`,
+      { detail },
+    );
+  }
+}
+
+/**
+ * The HFS status ladder guard (NULL → HELD_FOR_SALE → WITHDRAWN; the
+ * WITHDRAWN terminal never re-classifies — the declassified asset's exit
+ * is the disposal family's own act, its recovery the W-290 impairment
+ * family's, never a silent re-entry; every illegal move refuses typed,
+ * never a silent no-op; 409).
+ */
+export class HfsStatusInvalidError extends DomainError {
+  constructor(from: string, to: string) {
+    super(
+      "HFS_STATUS_INVALID",
+      `A ${from} asset cannot move to ${to} (the IFRS 5 ladder: unclassified → HELD_FOR_SALE → WITHDRAWN; the declassified asset returns to held-and-used — its exit is the disposal act, its recovery the impairment machinery's, never a silent re-classification) / لا يمكن لأصل بحالة ${from} الانتقال إلى ${to}`,
+      { from, to },
+    );
+  }
+}
+
+/**
+ * **THE WITHIN-A-YEAR CLOCK** (IFRS 5.8's own law): the remeasurement
+ * and reversal acts refuse typed on a classification stamp older than
+ * one year — the sale must complete within a year of classification, so
+ * a stale clock requires the criteria re-affirmation (declassify + a
+ * fresh classification) or the declassification alone; never a silent
+ * rollover (422).
+ */
+export class HfsClockExpiredError extends DomainError {
+  constructor(details: { assetCode: string; classifiedAt: string; actDate: string }) {
+    super(
+      "HFS_CLOCK_EXPIRED",
+      `The held-for-sale clock on asset ${details.assetCode} expired: classified ${details.classifiedAt}, the act dated ${details.actDate} — IFRS 5.8 requires the sale within one year of classification (re-affirm the criteria via declassification + a fresh classification, or declassify back to held-and-used) / انقضت سنة التصنيف للبيع: يجب تأكيد المعايير أو سحب التصنيف`,
+      details,
+    );
+  }
+}
+
+/**
+ * The FVLCTS measurement's own input floors (the fair value a positive
+ * decimal ≤4dp, the costs to sell non-negative — the lower-of
+ * measurement's own inputs; 422).
+ */
+export class HfsAmountInvalidError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "HFS_AMOUNT_INVALID",
+      `The held-for-sale measurement input is invalid: ${detail} (the fair value is a positive decimal with at most four decimals; the costs to sell are non-negative; fair value − costs to sell must not go below zero) / مدخل قياس الاحتفظ للبيع غير صالح`,
+      { detail },
+    );
+  }
+}
+
+/**
+ * **THE D-05 REQUIRES_VERIFICATION REFUSAL** at the IFRS 5 plane: the
+ * fair-value-less-costs-to-sell measurement is a tenant-entered
+ * estimate — the remeasurement and reversal acts refuse typed when the
+ * source-evidence citation is absent or blank (cite the valuation, the
+ * offer, or the broker's letter that documents the fair value; ZERO
+ * writes; 422).
+ */
+export class HfsEvidenceRequiredError extends DomainError {
+  constructor(assetCode: string) {
+    super(
+      "HFS_EVIDENCE_REQUIRED",
+      `The held-for-sale measurement of asset ${assetCode} requires its source evidence — no fair value without its cited source (the REQUIRES_VERIFICATION law: cite the valuation, the offer, or the broker's letter that documents the fair value) / يتطلب قياس الاحتفظ للبيع دليلًا مصدريًا موثقًا — لا قيمة عادلة بلا دليل`,
+      { assetCode },
+    );
+  }
+}
+
+/**
+ * The no-op remeasurement refusal (a remeasurement that moves nothing
+ * posts nothing — the lower-of law holds with no journal to post; the
+ * revaluation's own RevaluationNotPostableError precedent class; 422).
+ */
+export class HfsRemeasureNoOpError extends DomainError {
+  constructor(details: { assetCode: string; carrying: string; fvlcts: string }) {
+    super(
+      "HFS_REMEASURE_NO_OP",
+      `The remeasurement of asset ${details.assetCode} moves nothing: the fair-value-less-costs-to-sell ${details.fvlcts} equals the carrying amount ${details.carrying} (the lower-of law holds with no write-down to post — the recovery direction rides the reverse act, and a no-op act posts no journal) / إعادة القياس لا تحرك شيئًا: لا قيد بلا فرق`,
+      details,
+    );
+  }
+}
+
+/**
+ * **THE BR-112 REVERSAL CAP** — the recovery is LIMITED TO THE PRIOR
+ * WRITE-DOWN (the net contra-asset balance: Σ write-downs − Σ
+ * reversals): an above-cap recovery REFUSES typed, never a silent
+ * clamp (the declassification + the impairment machinery own the
+ * beyond-cap recovery; 422).
+ */
+export class HfsReversalCapExceededError extends DomainError {
+  constructor(details: {
+    assetCode: string;
+    requested: string;
+    cap: string;
+    remainingWriteDown: string;
+  }) {
+    super(
+      "HFS_REVERSAL_CAP_EXCEEDED",
+      `The held-for-sale reversal of asset ${details.assetCode} refuses: the recovery ${details.requested} exceeds the prior write-down (the remaining balance ${details.remainingWriteDown} of the BR-112 cap — the reversal is limited to the prior write-down, never above it; declassify and let the impairment machinery measure any further recovery) / رفض قلب الاحتفظ للبيع: التعافي يتجاوز حدود خفض القيمة السابق`,
+      details,
+    );
+  }
+}
+
+/**
+ * The IAS 40 model-election vocabulary floor (fair_value or cost —
+ * 0250's CHECK mirrored at the service BEFORE the update: the typed
+ * refusal at the seam, the constraint as the final belt; 422).
+ */
+export class IpModelInvalidError extends DomainError {
+  constructor(model: string) {
+    super(
+      "IP_MODEL_INVALID",
+      `The investment-property model '${model}' is not a member of the closed IAS 40 vocabulary (fair_value — the property rides the fair-value updates through the revaluation machinery — or cost — the property carries at cost less accumulated depreciation) / نموذج العقار الاستثماري غير صالح: القيمة العادلة أو التكلفة`,
+      { model },
+    );
+  }
+}
+
+/**
+ * **THE RE-ELECTION REFUSAL** (IAS 40.30's own law — a transfer between
+ * the fair-value and the cost models is the standard's own "extremely
+ * rare" presentation change, never a silent flip): a second election on
+ * an already-elected property refuses typed with ZERO residue (409).
+ */
+export class IpModelReelectionError extends DomainError {
+  constructor(details: { assetCode: string; currentModel: string }) {
+    super(
+      "IP_MODEL_REELECTION_REFUSED",
+      `The investment-property model re-election of asset ${details.assetCode} refuses: the property already carries the ${details.currentModel} model (IAS 40.30 — the transfer between models is the standard's own extremely-rare presentation change, never a silent flip; the correction is a documented presentation change, not this act) / رفض إعادة انتخاب نموذج العقار الاستثماري`,
+      details,
+    );
+  }
+}
+
+/**
+ * **THE FV-MODEL LAW** — the fair-value update rides the 026 revaluation
+ * machinery on a fair_value-model investment property ONLY: a
+ * cost-model property's carrying is the depreciation machinery's own
+ * (the model's own letter), and a non-IP asset is never the election
+ * surface (422).
+ */
+export class IpFairValueNotAllowedError extends DomainError {
+  constructor(details: { assetCode: string; model: string }) {
+    super(
+      "IP_FAIR_VALUE_NOT_ALLOWED",
+      `The fair-value update of asset ${details.assetCode} refuses: the property carries the ${details.model} model (the fair-value update is the fair_value election's own instrument — a cost-model property carries at cost less accumulated depreciation, the standing depreciation machinery's own plane; elect the fair_value model at the election act, never a second revaluation path) / رفض تحديث القيمة العادلة: العقار ليس بنموذج القيمة العادلة`,
+      details,
+    );
+  }
+}
+
+/**
+ * The asset id does not resolve on the tenant's own register (A7
+ * parity: unknown and foreign render identically under RLS — no
+ * existence oracle; 404).
+ */
+export class AssetExtensionNotFoundError extends DomainError {
+  constructor(assetId: string) {
+    super(
+      "ASSET_EXTENSION_NOT_FOUND",
+      `No asset resolves for '${assetId}' on the IFRS asset-extensions plane / لا يوجد أصل بهذا المعرف`,
+      { assetId },
     );
   }
 }

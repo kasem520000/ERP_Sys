@@ -4,44 +4,62 @@
  * related-party relation register's service + the tenant-plane API
  * surface (the typed taxonomy + the D-05 evidence law + the SoD
  * approval floor + THE RP TRANSACTION/BALANCE DERIVATION over the 054
- * TP extract feed). The waves that follow (W-289 the HFS/IP, W-290 the
- * CGU/impairment, W-291 the goodwill, W-292 the provisions, W-293 the
- * going concern, W-294 the ECL) join this module as they ship — each
- * wave's own service + controller registered here at its writer wave.
+ * TP extract feed). The waves that follow (W-290 the CGU/impairment,
+ * W-291 the goodwill, W-292 the provisions, W-293 the going concern,
+ * W-294 the ECL) join this module as they ship — each wave's own
+ * service + controller registered here at its writer wave.
  *
  * PHASE-066 (W-288 — T-03, CR-42): THE GOVERNMENT-GRANTS FAMILY joins —
  * GrantsService + GrantsController (the IAS 20 register, both
  * recognition methods, the D-06 manual-fallback release ladder, the
  * BR-111 forfeiture flip — every posting through the standing engine).
  *
+ * PHASE-066 (W-289 — T-04, CR-42): THE ASSET-EXTENSIONS FAMILY joins —
+ * AssetExtensionsService + AssetExtensionsController (the IFRS 5
+ * held-for-sale criteria checklist + the lower-of remeasurement with
+ * the BR-112 capped reversal + the IAS 40 model election riding the
+ * 026 revaluation machinery + the disclosure pack; the D-08
+ * discontinued-operations split itself lives in the statement engine,
+ * a presentation extension over the HFS status).
+ *
  * THE IMPORT LAW (the localization module's own precedent): the family
- * carries exactly TWO module imports — TaxModule, whose exported
+ * now carries THREE module imports — TaxModule, whose exported
  * TaxStatementsService (the 054 TP extract feed, X-13) is the
  * related-party derivation's ONLY transaction-read seam (imported +
  * injected, never re-implemented — never a second extraction; TaxModule
  * imports accounting/audit/files only, never ifrs, so the graph stays
  * acyclic) + AccountingModule, whose exported PostingService is the
- * grants family's ONLY posting seam (the D-04 monopoly law — every
- * grant journal rides the standing engine, the G-79 suite's own
- * pattern; AccountingModule imports only AuditModule, so the graph
- * stays acyclic). The audit edge is AuditModule (the family's
- * settings-free register writes — the same standing import the
- * localization module carries): AuditModule imports NOTHING itself.
+ * grants + asset-extensions families' ONLY posting seam (the D-04
+ * monopoly law — every grant/IFRS 5 journal rides the standing engine,
+ * the G-79 suite's own pattern; AccountingModule imports only
+ * AuditModule, so the graph stays acyclic) + FixedAssetsModule, whose
+ * exported RevaluationService is the asset-extensions family's ONLY
+ * revaluation seam (the 0250 §4 letter: the IP fair-value update rides
+ * the EXISTING 026 machinery — imported + injected, never
+ * re-implemented, never a second revaluation path; FixedAssetsModule
+ * imports accounting/audit/notifications only, never ifrs, so the
+ * graph stays acyclic — the W-289 documented third import). The audit
+ * edge is AuditModule (the family's settings-free register writes —
+ * the same standing import the localization module carries):
+ * AuditModule imports NOTHING itself.
  */
 import { Module } from "@nestjs/common";
 
 import { AccountingModule } from "../accounting/accounting.module";
 import { AuditModule } from "../audit/audit.module";
 import { TaxModule } from "../tax/tax.module";
+import { FixedAssetsModule } from "../fixed_assets/fixed_assets.module";
 import { RelatedPartyService } from "./application/related-party-service";
 import { GrantsService } from "./application/grants-service";
+import { AssetExtensionsService } from "./application/asset-extensions-service";
 import { RelatedPartyController } from "./presentation/related-party.controller";
 import { GrantsController } from "./presentation/grants.controller";
+import { AssetExtensionsController } from "./presentation/asset-extensions.controller";
 
 @Module({
-  imports: [AccountingModule, AuditModule, TaxModule],
-  controllers: [RelatedPartyController, GrantsController],
-  providers: [RelatedPartyService, GrantsService],
-  exports: [RelatedPartyService, GrantsService],
+  imports: [AccountingModule, AuditModule, TaxModule, FixedAssetsModule],
+  controllers: [RelatedPartyController, GrantsController, AssetExtensionsController],
+  providers: [RelatedPartyService, GrantsService, AssetExtensionsService],
+  exports: [RelatedPartyService, GrantsService, AssetExtensionsService],
 })
 export class IfrsModule {}
