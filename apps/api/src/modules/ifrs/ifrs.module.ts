@@ -22,6 +22,16 @@
  * discontinued-operations split itself lives in the statement engine,
  * a presentation extension over the HFS status).
  *
+ * PHASE-066 (W-290 — T-05, CR-42): THE CGU + IMPAIRMENT FAMILIES join —
+ * CguService + ImpairmentService + the two controller classes of
+ * presentation/impairment.controller.ts (the IAS 36 pair: the CGU
+ * register with the D-15 approval gate + the append-only allocation
+ * ledger, and the impairment-test workflow — the indicator checklist →
+ * the allocation step → the recoverable amount (FVCTS vs VIU, the
+ * higher-of) → the loss posting through the engine (the G-81 shape) →
+ * the BR-109 capped reversal (the G-82 shape); the goodwill rows are
+ * READ/allocated against only — the register itself is W-291's own).
+ *
  * THE IMPORT LAW (the localization module's own precedent): the family
  * now carries THREE module imports — TaxModule, whose exported
  * TaxStatementsService (the 054 TP extract feed, X-13) is the
@@ -29,10 +39,10 @@
  * injected, never re-implemented — never a second extraction; TaxModule
  * imports accounting/audit/files only, never ifrs, so the graph stays
  * acyclic) + AccountingModule, whose exported PostingService is the
- * grants + asset-extensions families' ONLY posting seam (the D-04
- * monopoly law — every grant/IFRS 5 journal rides the standing engine,
- * the G-79 suite's own pattern; AccountingModule imports only
- * AuditModule, so the graph stays acyclic) + FixedAssetsModule, whose
+ * grants + asset-extensions + impairment families' ONLY posting seam
+ * (the D-04 monopoly law — every grant/IFRS 5/IAS 36 journal rides the
+ * standing engine, the G-79 suite's own pattern; AccountingModule
+ * imports only AuditModule, so the graph stays acyclic) + FixedAssetsModule, whose
  * exported RevaluationService is the asset-extensions family's ONLY
  * revaluation seam (the 0250 §4 letter: the IP fair-value update rides
  * the EXISTING 026 machinery — imported + injected, never
@@ -52,14 +62,35 @@ import { FixedAssetsModule } from "../fixed_assets/fixed_assets.module";
 import { RelatedPartyService } from "./application/related-party-service";
 import { GrantsService } from "./application/grants-service";
 import { AssetExtensionsService } from "./application/asset-extensions-service";
+import { CguService } from "./application/cgu-service";
+import { ImpairmentService } from "./application/impairment-service";
 import { RelatedPartyController } from "./presentation/related-party.controller";
 import { GrantsController } from "./presentation/grants.controller";
 import { AssetExtensionsController } from "./presentation/asset-extensions.controller";
+import { CgusController, ImpairmentTestsController } from "./presentation/impairment.controller";
 
 @Module({
   imports: [AccountingModule, AuditModule, TaxModule, FixedAssetsModule],
-  controllers: [RelatedPartyController, GrantsController, AssetExtensionsController],
-  providers: [RelatedPartyService, GrantsService, AssetExtensionsService],
-  exports: [RelatedPartyService, GrantsService, AssetExtensionsService],
+  controllers: [
+    RelatedPartyController,
+    GrantsController,
+    AssetExtensionsController,
+    CgusController,
+    ImpairmentTestsController,
+  ],
+  providers: [
+    RelatedPartyService,
+    GrantsService,
+    AssetExtensionsService,
+    CguService,
+    ImpairmentService,
+  ],
+  exports: [
+    RelatedPartyService,
+    GrantsService,
+    AssetExtensionsService,
+    CguService,
+    ImpairmentService,
+  ],
 })
 export class IfrsModule {}

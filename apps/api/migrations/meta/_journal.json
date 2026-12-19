@@ -1785,6 +1785,13 @@
       "when": 1797585600000,
       "tag": "0255_hfs_ip_purposes",
       "breakpoints": true
+    },
+    {
+      "idx": 256,
+      "version": "7",
+      "when": 1797589200000,
+      "tag": "0256_ifrs_impairment_purposes",
+      "breakpoints": true
     }
   ],
   "version": "7"

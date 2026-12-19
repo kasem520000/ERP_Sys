@@ -10943,6 +10943,124 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/ifrs/assets/investment-property/disclosure",
     permission: "ifrs.disclosures.read",
   },
+  // PHASE-066 (W-290 — T-05, dated 2026-12-19): THE CGU REGISTER + THE
+  // IMPAIRMENT TEST WORKFLOW — the IAS 36 pair (the keys were seeded at
+  // the W-286 foundation [0253 §1 — keys-seed-first]; this wave's
+  // routes are their first consumers). THE CGU REGISTER:
+  // POST /api/v1/ifrs/cgus — THE AUTHORING ACT (the row lands DRAFT
+  // with created_by = the author, the D-15 approval gate's own anchor)
+  // · GET /api/v1/ifrs/cgus — the register board · GET
+  // /api/v1/ifrs/cgus/:id — the definition detail (the row + the
+  // current membership with the per-member test carrying fold — the
+  // test workflow's allocation step reads this view) · PATCH
+  // /api/v1/ifrs/cgus/:id — the DRAFT-only metadata edit (an ACTIVE
+  // row's definition facts are frozen behind the gate) · POST
+  // /api/v1/ifrs/cgus/:id/approve — **THE D-15 APPROVAL GATE** (the
+  // SoD floor: the author never approves what they authored; the
+  // review pair approved_by/approved_at stamps the act; arbitrary CGU
+  // splits distort impairment, the phase doc §7's own mitigation) ·
+  // POST /api/v1/ifrs/cgus/:id/retire — the terminal (a definition
+  // change: the approval authority's own act) · POST
+  // /api/v1/ifrs/cgus/:id/allocate + POST
+  // /api/v1/ifrs/cgus/:id/deallocate — **THE APPEND-ONLY ALLOCATION
+  // LEDGER's acts** (a membership change IS a definition change: the
+  // approve authority + the REQUIRED documented rationale; the window
+  // model appends — the prior window closes exactly once, the
+  // identity facts never rewritten) · GET /api/v1/ifrs/cgus/:id/
+  // allocations — the movement-history walk (the D-15 audit trail).
+  // THE TEST WORKFLOW: POST /api/v1/ifrs/impairment-tests — THE
+  // WORKSHEET ACT (the complete IAS 36.12 indicator checklist + the
+  // target + the evidenced recoverable legs → the DRAFT row; NO
+  // posting — the D-05 worksheet mode) · GET
+  // /api/v1/ifrs/impairment-tests + /:id — the test board + the row ·
+  // POST /api/v1/ifrs/impairment-tests/:id/post — **THE COMPLETION
+  // ACT** (the SoD floor + the loss posting through the engine (the
+  // G-81 shape: DR IMPAIRMENT_LOSS · CR ACCUMULATED_IMPAIRMENT) + the
+  // COMPLETED fact row in ONE transaction — zero partial writes; the
+  // unmapped purposes are the engine's own typed refusal) · POST
+  // /api/v1/ifrs/impairment-tests/:id/reverse — **THE BR-109 CAPPED
+  // REVERSAL** (the fresh re-measurement against the prior posted
+  // test; the G-82 shape; the above-cap recovery refuses typed, never
+  // a silent clamp). THE KEY SPLIT (the work order's own letter):
+  // the AUTHORING family rides ifrs.impairment.manage (matrix §3.42:
+  // OWNER + ACCOUNTANT — the tenant-plane accountant-work law); the
+  // APPROVAL/COMPLETION family — every CGU definition change + every
+  // measurement posting — rides ifrs.impairment.approve (matrix
+  // §3.42: OWNER ONLY, the D-10 SoD split: the approver ≠ the author
+  // class); every route of the family feature-gated on
+  // ifrs.measurements (the 0253-seeded closed-catalog flag — business
+  // + enterprise).
+  // ROUTE_PERMISSIONS 1,845 → 1,859 (+14 — this wave's two families).
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/cgus",
+    permission: "ifrs.impairment.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/cgus",
+    permission: "ifrs.impairment.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/cgus/:id",
+    permission: "ifrs.impairment.manage",
+  },
+  {
+    method: "PATCH",
+    path: "/api/v1/ifrs/cgus/:id",
+    permission: "ifrs.impairment.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/cgus/:id/approve",
+    permission: "ifrs.impairment.approve",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/cgus/:id/retire",
+    permission: "ifrs.impairment.approve",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/cgus/:id/allocate",
+    permission: "ifrs.impairment.approve",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/cgus/:id/deallocate",
+    permission: "ifrs.impairment.approve",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/cgus/:id/allocations",
+    permission: "ifrs.impairment.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/impairment-tests",
+    permission: "ifrs.impairment.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/impairment-tests",
+    permission: "ifrs.impairment.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/impairment-tests/:id",
+    permission: "ifrs.impairment.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/impairment-tests/:id/post",
+    permission: "ifrs.impairment.approve",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/impairment-tests/:id/reverse",
+    permission: "ifrs.impairment.approve",
+  },
 ];
 
 /**

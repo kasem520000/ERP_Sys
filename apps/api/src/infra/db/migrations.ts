@@ -1754,6 +1754,31 @@ export const MIGRATIONS: readonly string[] = [
   // ENTITY catalog 515 UNCHANGED · drift 494 UNCHANGED ·
   // ROUTE_PERMISSIONS 1,836 → 1,845 at this wave's NINE routes.
   "0255_hfs_ip_purposes",
+  // PHASE-066 (W-290 — T-05, CR-42, dated 2026-12-19): the impairment
+  // family's own slot — (1) the D-15 APPEND-ONLY ALLOCATION LEDGER
+  // cgu_asset_allocations (the 0250 §1 header's own promise «the
+  // append-only allocation history its own ledger» landing with its
+  // writer wave: one row per asset→CGU window with the REQUIRED
+  // documented rationale + the one-open-window partial unique index;
+  // the window close is the single sanctioned UPDATE [effective_to
+  // ONCE], the identity facts INSERT-only, NO app-role DELETE) + (2)
+  // THE PURPOSE PAIR — IMPAIRMENT_LOSS (5930, the IAS 36 expense —
+  // the debit leg of every loss journal + the credit leg of every
+  // BR-109-capped reversal; the 5910/5920 siblings) ·
+  // ACCUMULATED_IMPAIRMENT (1225, the impairment contra-asset
+  // carrying the net Σ losses − Σ reversals per asset — the 1220
+  // accumulated-depreciation + 1215 HFS sibling shape; NEVER the
+  // category FA/ACCUM accounts, so the RC-10 register↔GL algebra
+  // stays intact by construction) — the 0254/0255 precedent verbatim
+  // (chart_of_accounts_template + the new ledger table; the
+  // impairment_tests register carries NO account columns by design —
+  // the posting legs resolve through the purpose family; the G-81
+  // loss + G-82 capped-reversal shapes documented at the migration
+  // + the service, the JOURNAL_RULES canon rows land at the W-296
+  // goldens writer). ENTITY catalog 515 → 516 · TENANT_TABLES_REGISTRY
+  // 477 → 478 · drift 494 UNCHANGED (the keys seeded at 0253) ·
+  // ROUTE_PERMISSIONS 1,845 → 1,859 at this wave's FOURTEEN routes.
+  "0256_ifrs_impairment_purposes",
 ];
 
 /**

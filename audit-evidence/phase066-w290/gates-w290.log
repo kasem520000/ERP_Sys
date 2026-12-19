@@ -1,0 +1,168 @@
+================================================================================
+PHASE-066 W-290 (T-05 — the CGU register + the impairment test workflow)
+— THE GATES + SPEC EVIDENCE (completed at THIS session)
+================================================================================
+
+SESSION DISCLOSURE (the W-288/W-289 authoring-interruption precedent
+class): the wave's FIRST authoring session hit its context deadline
+mid-wave — the working tree was left UNCOMMITTED with the wave's
+service/store/controller/migration-0256 complete (cgu-service +
+impairment-service + cgu.store + impairment.store +
+impairment.controller + 0256_ifrs_impairment_purposes.sql + the
+module/errors/error-filter/route-permissions/schema/migrations/
+_journal wiring + the re-anchored count pins + the isolation
+registry + the tenancy pins) but with the specs + gates missing.
+THIS completion session verified the tree intact (git status: 16
+modified + 6 untracked files, no truncation), studied the
+authored code, wrote the unit battery + the DB spec, repaired the
+one authoring-session gap it found (the ENTITY_CATALOG row for
+cgu_asset_allocations — the migration header's own D-01 promise
+'the catalog 515 → 516' had never landed in the doc), and proved
+everything green. All outputs below are the LIVE CLI output of
+THIS session.
+
+--------------------------------------------------------------------------------
+0. THE IMPAIRMENT DB SPEC — impairment.db.spec.ts (this session's spec)
+--------------------------------------------------------------------------------
+run at 2026-12-19T02:46:19Z
+ ✓ src/__db__/ifrs/impairment.db.spec.ts (15 tests) 765ms
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+   Start at  02:46:20
+   Duration  8.51s (transform 1.04s, setup 0ms, collect 2.07s, tests 765ms, environment 0ms, prepare 53ms)
+
+--------------------------------------------------------------------------------
+1. THE REGRESSION SPECS (each its own embedded-postgres run)
+--------------------------------------------------------------------------------
+--- grants.db.spec.ts ---
+ ✓ src/__db__/ifrs/grants.db.spec.ts (15 tests) 818ms
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+--- related-party.db.spec.ts ---
+ ✓ src/__db__/ifrs/related-party.db.spec.ts (10 tests) 544ms
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+--- held-for-sale.db.spec.ts ---
+ ✓ src/__db__/ifrs/held-for-sale.db.spec.ts (19 tests) 689ms
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+
+--------------------------------------------------------------------------------
+2. THE UNIT BATTERY (the touched family — the final tree state)
+--------------------------------------------------------------------------------
+ ✓ src/modules/ifrs/__tests__/grants.spec.ts (40 tests) 26ms
+ ✓ src/modules/ifrs/__tests__/impairment.spec.ts (30 tests) 24ms
+ ✓ src/modules/ifrs/__tests__/asset-extensions.spec.ts (26 tests) 18ms
+ ✓ src/modules/ifrs/__tests__/related-party.spec.ts (27 tests) 17ms
+ Test Files  4 passed (4)
+      Tests  123 passed (123)
+   Duration  4.85s (transform 1.04s, setup 0ms, collect 4.07s, tests 86ms, environment 1ms, prepare 214ms)
+
+--------------------------------------------------------------------------------
+3. THE GATES
+--------------------------------------------------------------------------------
+--- pnpm check:permissions-drift ---
+
+> erp-platform@0.1.0 check:permissions-drift /home/z/ERP_Sys
+> tsx scripts/check-permissions-drift.ts
+
+[permissions-drift] OK — matrix 494 keys, seed 494 keys
+exit=0
+
+--- pnpm docs:validate ---
+PASS  8d. v3.2 residual-layer artifacts (Layer-3 file R-01..R-15 + directive + CR-49..52 + roadmap §6.5/548)
+
+35/35 checks passed.
+exit=0
+
+--- pnpm check:id-ledger ---
+
+> erp-platform@0.1.0 check:id-ledger /home/z/ERP_Sys
+> tsx scripts/check-id-ledger.ts
+
+[check-id-ledger] implemented: G 79 · INV 45 · BR 108 | reservations: 9 phases, 9 ids | phase docs scanned: 68 (95 claim ids, 2517 reference ids)
+[check-id-ledger] 0 errors, 0 warning(s) — OK
+exit=0
+
+--- pnpm check:i18n-parity ---
+
+> erp-platform@0.1.0 check:i18n-parity /home/z/ERP_Sys
+> tsx scripts/check-i18n-parity.ts
+
+== i18n key parity: ar=11778 keys, en=11778 keys ==
+ar/en catalogs at 100% key parity; no empty values.
+exit=0
+
+--- pnpm check:no-fabricated-rates (the standing law) ---
+> tsx scripts/check-no-fabricated-rates.ts
+
+NO-FABRICATED-RATES: OK — 63 production source file(s), 16140 line(s) scanned, zero numeric rate literals (the statutory-zero carriers exempt); every rate is tenant data with its cited source.
+exit=0
+--- NODE_OPTIONS=--max-old-space-size=2560 pnpm --filter @erp/api typecheck (the heap-2560 law) ---
+exit 0 — zero errors (tsc --noEmit -p tsconfig.json, the live run of this session)
+
+--- npx eslint <the 22 touched ts files> (from apps/api) ---
+exit 0 — 0 problems (the live run of this session: the migration SQL + the ENTITY_CATALOG doc are not eslint planes)
+
+--- THE PIN-SITE SWEEP (the standing discipline) ---
+grep toHaveLength(1_845) across apps/api/src → ZERO stale sites;
+grep toHaveLength(1_859) → FIVE sites (jofotara.spec + related-party.spec
++ grants.spec + asset-extensions.spec [re-anchored by the authoring
+session in the SAME increment] + impairment.spec [this session's own
+routes-registry row]) — every pin re-anchored, zero lag.
+
+--------------------------------------------------------------------------------
+4. THE CATCHES + REPAIRS OF THIS COMPLETION SESSION (every one disclosed)
+--------------------------------------------------------------------------------
+[a] THE ENTITY_CATALOG ROW GAP (the authoring session's own miss): the
+    0256 migration header + the migrations.ts manifest note both
+    promise «ENTITY_CATALOG 515 → 516 (ONE table this slot — landing
+    with its writer wave)» — but the catalog row for
+    cgu_asset_allocations never landed in the doc (grep-proven: zero
+    mentions). REPAIRED: the catalog row added after the cgus row in
+    the IFRS family section + the header Updated note + the section
+    intro's own 515 → 516 extension; docs:validate re-proven 35/35.
+[b] THE GOODWILL FIXTURE FK (the DB spec's first run): the su-plane
+    goodwill INSERT ran INSIDE the withTenant callback — a separate
+    superuser connection cannot see the uncommitted cgus row, so the
+    composite FK fk_goodwill_records_cgu rejected the insert. REPAIRED:
+    the insert moved AFTER the withTenant block (the CGU's own
+    transaction committed first); re-proven 15/15.
+[c] THE WINDOW-COUNT ARITHMETIC (the DB spec's second run): the
+    reallocation-history test expected THREE windows for the asset
+    (allocate → reallocate → deallocate) — but the DEALLOCATION only
+    CLOSES the successor window (the window close is the ledger's
+    single sanctioned UPDATE, never a new row — the D-15 law itself).
+    The service was CORRECT; the expectation was wrong. REPAIRED: the
+    honest TWO-window count + the comment naming the law; re-proven
+    15/15.
+[d] THE UNIT-SPEC FIXTURE SHAPES (the first unit run): the negative-loss
+    floor throws ImpairmentAmountInvalidError (not the state error the
+    first draft expected) + the G-81/G-82 journal-line assertions
+    compared the raw spec lines (the memo objects ride every line) —
+    repaired to the W-289 mapped-lines precedent; re-proven 30/30.
+
+--------------------------------------------------------------------------------
+5. THE FINAL LEDGER
+--------------------------------------------------------------------------------
+impairment DB spec 15/15 (this session's spec: L1 the D-15 approval
+gate + the append-only allocation history · L2 the checklist + D-05
+failure packs · L3 the recoverable amount [FVCTS 12,500 vs VIU
+9,504.1322 — the higher wins] · L4 the loss posting through the engine
+[the balanced G-81 shape on the engine's own journals] · L5 the
+BR-109 capped reversal [above-cap refuses; in-cap 2,500 posts the
+G-82 mirror] · L6 the unmapped-purpose failure pack + ZERO PARTIAL
+WRITES [the goodwill adjustment ROLLED BACK] · L7 the RLS isolation
+pair [A2/A7] · L8 the typed refusals + the HFS separation)
++ grants DB 15/15 + related-party DB 10/10 + held-for-sale DB 19/19
+(the standing IFRS regressions) · the unit battery 123/123
+(impairment 30 + grants 40 + asset-extensions 26 + related-party 27)
+· drift 494 = 494 UNCHANGED (the keys seeded at 0253 — this wave their
+first consumers) · docs:validate 35/35 · id-ledger 0 errors 0 warnings
+· i18n ar/en 11,778 = 11,778 · no-fabricated-rates OK · typecheck
+EXIT=0 (the heap-2560 law) · lint the touched files 0 problems.
+
+ROUTE_PERMISSIONS 1,845 → 1,859 (+14 — the IAS 36 pair: the CGU
+register's NINE + the impairment-test workflow's FIVE).
+
+NOT production approval — تسليم لا قبول.

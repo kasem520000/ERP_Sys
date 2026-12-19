@@ -543,6 +543,6 @@ describe("PHASE-063 W-240 — (7) the registry rows", () => {
   // on ifrs.disclosures.read — the 0253-seeded keys' first route
   // consumers, keys-seed-first) — re-anchored in the SAME increment
   // that adds the rows (the standing discipline).
-expect(ROUTE_PERMISSIONS).toHaveLength(1_845);
+expect(ROUTE_PERMISSIONS).toHaveLength(1_859); // PHASE-066 (W-290 — T-05, dated 2026-12-19): 1,845 → 1,859 — the IAS 36 pair's fourteen routes (the CGU register + the impairment-test workflow; the keys seeded at 0253, this wave their first consumers) — re-anchored in the SAME increment that adds the rows.
   });
 });

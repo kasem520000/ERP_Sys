@@ -702,3 +702,281 @@ export class AssetExtensionNotFoundError extends DomainError {
     );
   }
 }
+
+// ---------------------------------------------------------------------------
+// PHASE-066 (W-290 — T-05, CR-42, L2-13/IAS 36) — THE CGU + IMPAIRMENT
+// FAMILY's typed refusals (the work order's deliverable set; the same
+// module error law — every failure a typed DomainError, never a
+// string). The named refusals:
+//
+// - THE CGU REGISTER's floors (the code shape, the code conflict, the
+//   status ladder — the D-15 approval gate is the pair below);
+// - **THE D-15 SoD REFUSAL** (the W-287 related-party pattern at the
+//   CGU plane): the author of a CGU row can never be its approver —
+//   the author creates DRAFT, a DIFFERENT actor holding
+//   ifrs.impairment.approve activates it; the register's own approved_by
+//   ⇔ approved_at review-pair stamps the act;
+// - THE ALLOCATION LEDGER's floors (the rationale floor — no membership
+//   change without its documented reason, the phase doc §7's own
+//   mitigation; the one-open-window law; the definition-change gate:
+//   only an ACTIVE CGU takes allocations);
+// - **THE IAS 36 INDICATOR CHECKLIST GATE** (the closed vocabulary's
+//   shape + completeness floors — every indicator recorded or the
+//   typed refusal, never a best-effort parse);
+// - **THE D-05 REQUIRES_VERIFICATION LAW** at the IAS 36 plane (no
+//   FVCTS without its cited source, no VIU discount rate without its
+//   cited source — the worksheet refuses to post without it, the
+//   no-fabricated-rates CLI's own class);
+// - the recoverable-amount floors (at least one leg, the non-negative
+//   shapes, the VIU projection rows);
+// - the test workflow's honest floors (the target shape law, the
+//   CGU-active + non-empty floors, the double-post guard, the
+//   worksheet/posted ladder, the no-op refusal);
+// - **THE BR-109 CAPPED REVERSAL** — the recovery limited to the
+//   accumulated impairment (the carrying-value-absent-impairment):
+//   the above-cap recovery REFUSES typed, never a silent clamp;
+// - the honest not-founds (A7 parity).
+// ---------------------------------------------------------------------------
+
+/** The CGU register's code shape floor (0250's varchar(40) + the uq
+ * pair's own tenant-unique reading; 422). */
+export class CguCodeInvalidError extends DomainError {
+  constructor(code: string) {
+    super(
+      "CGU_CODE_INVALID",
+      `The CGU code '${code}' does not match the ^[A-Z0-9._-]{2,40}$ shape / رمز وحدة توليد النقد لا يطابق الشكل المطلوب`,
+      { code },
+    );
+  }
+}
+
+/** The create act's explicit code is already taken on the tenant's own
+ * register (the uq floor — the honest conflict; 409). */
+export class CguCodeConflictError extends DomainError {
+  constructor(code: string) {
+    super(
+      "CGU_CODE_CONFLICT",
+      `A cash-generating unit already exists with the code '${code}' / توجد وحدة توليد نقد بهذا الرمز بالفعل`,
+      { code },
+    );
+  }
+}
+
+/** The CGU register's status ladder guard (DRAFT → ACTIVE → RETIRED;
+ * RETIRED is terminal — a retired CGU never re-enters; every illegal
+ * move refuses typed, never a silent no-op; the D-03 register law; 409). */
+export class CguStatusInvalidError extends DomainError {
+  constructor(from: string, to: string) {
+    super(
+      "CGU_STATUS_INVALID",
+      `A ${from} cash-generating unit cannot move to ${to} (the ladder: DRAFT → ACTIVE → RETIRED; a retired unit never re-enters — the definition change is a new CGU, never an edit of the terminal) / لا يمكن لوحدة بحالة ${from} الانتقال إلى ${to}: التقاعد نهائي`,
+      { from, to },
+    );
+  }
+}
+
+/**
+ * **THE D-15 SoD REFUSAL** (the W-287 related-party pattern at the CGU
+ * plane): the author of a CGU row can never be its approver — the
+ * author creates DRAFT, a DIFFERENT actor holding
+ * ifrs.impairment.approve activates it (arbitrary CGU splits distort
+ * impairment, the phase doc §7's own mitigation — the approval gate
+ * carries the separation of duties verbatim; 409).
+ */
+export class CguSodRefusedError extends DomainError {
+  constructor(details: { cguId: string; createdBy: string; actorId: string }) {
+    super(
+      "CGU_SOD_REFUSED",
+      `Cash-generating unit approval refused (separation of duties): CGU ${details.cguId} was authored by ${details.createdBy} — the author never approves what they authored (a different approver holding ifrs.impairment.approve must activate the definition) / رفض اعتماد وحدة توليد النقد (فصل المهام): المُعِدّ لا يعتمد ما أعدّه`,
+      details,
+    );
+  }
+}
+
+/**
+ * THE ALLOCATION RATIONALE FLOOR (the D-15 movement-history
+ * mitigation's own input law): every asset→CGU membership change
+ * carries its documented rationale — absent/blank is the typed refusal,
+ * zero writes (a membership change without its reason is the arbitrary
+ * split the phase doc §7's mitigation exists to prevent; 422).
+ */
+export class CguAllocationReasonRequiredError extends DomainError {
+  constructor(assetCode: string, cguCode: string) {
+    super(
+      "CGU_ALLOCATION_REASON_REQUIRED",
+      `The allocation of asset ${assetCode} to CGU ${cguCode} requires its documented rationale (the movement-history law: every membership change carries its reason — arbitrary CGU splits distort impairment) / يتطلب تخصيص الأصل للوحدة سببًا موثقًا`,
+      { assetCode, cguCode },
+    );
+  }
+}
+
+/**
+ * THE ALLOCATION ACT'S STATE FLOORS: only an ACTIVE (approved) CGU
+ * takes allocations; the HFS asset never enters a CGU (the IFRS 5
+ * plane owns its measurement — the held-and-used population is the
+ * IAS 36 plane's); a disposed asset never joins (INV-023's terminal
+ * states); re-allocating an asset to the CGU it already carries is
+ * the typed no-op refusal (409).
+ */
+export class CguAllocationStateError extends DomainError {
+  constructor(detail: string, context: Record<string, unknown>) {
+    super(
+      "CGU_ALLOCATION_STATE_INVALID",
+      `The allocation act refuses: ${detail} / رفض فعل التخصيص: ${detail}`,
+      context,
+    );
+  }
+}
+
+/** The CGU id does not resolve on the tenant's own register (A7 parity;
+ * 404). */
+export class CguNotFoundError extends DomainError {
+  constructor(cguId: string) {
+    super(
+      "CGU_NOT_FOUND",
+      `No cash-generating unit resolves for '${cguId}' / لا توجد وحدة توليد نقد بهذا المعرف`,
+      { cguId },
+    );
+  }
+}
+
+/** The allocation window id does not resolve (A7 parity; 404). */
+export class CguAllocationNotFoundError extends DomainError {
+  constructor(allocationId: string) {
+    super(
+      "CGU_ALLOCATION_NOT_FOUND",
+      `No CGU allocation window resolves for '${allocationId}' / لا يوجد تخصيص وحدة بهذا المعرف`,
+      { allocationId },
+    );
+  }
+}
+
+/**
+ * **THE IAS 36 INDICATOR CHECKLIST GATE** — the shape floor: the
+ * checklist is {items: [{code, present}]} over the closed IAS 36.12
+ * vocabulary (the standard's own external + internal sources); unknown
+ * codes, duplicates, or a malformed shape refuse typed, never a
+ * best-effort parse (422).
+ */
+export class ImpairmentChecklistInvalidError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "IMPAIRMENT_CHECKLIST_INVALID",
+      `The IAS 36 indicator checklist is invalid: ${detail} (the shape is {items: [{code, present}]} over the closed vocabulary — the standard's own external + internal sources) / قائمة مؤشرات الإضمحلال غير صالحة`,
+      { detail },
+    );
+  }
+}
+
+/**
+ * **THE IAS 36 INDICATOR CHECKLIST GATE** — the completeness floor:
+ * every indicator of the closed vocabulary must be recorded (present
+ * or absent) before the test exists; the missing + unrecorded lists
+ * surface in the refusal (the «no checklist → typed rejection» failure
+ * pack, the phase doc §6.5; 422).
+ */
+export class ImpairmentChecklistIncompleteError extends DomainError {
+  constructor(details: { code: string; missing: string[]; unrecorded: string[] }) {
+    super(
+      "IMPAIRMENT_CHECKLIST_INCOMPLETE",
+      `Impairment test '${details.code}' refuses: the IAS 36 indicator checklist is incomplete — every indicator of the closed vocabulary must be recorded (missing: ${details.missing.join(" · ") || "none"}; unrecorded: ${details.unrecorded.join(" · ") || "none"}) — the framework is the standard's own, the assessment the tenant's / قائمة مؤشرات الإضمحلال غير مكتملة: سجّل كل مؤشر حضورًا أو غيابًا`,
+      details,
+    );
+  }
+}
+
+/**
+ * **THE D-05 REQUIRES_VERIFICATION REFUSAL** at the IAS 36 plane — the
+ * FVCTS leg: no fair-value-less-costs-to-sell without its cited source;
+ * the VIU leg: no discount rate and no cash-flow projection set without
+ * their cited source (the worksheet mode refuses to post without it —
+ * no fabricated rates or assumptions, ever; 422).
+ */
+export class ImpairmentEvidenceRequiredError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "IMPAIRMENT_EVIDENCE_REQUIRED",
+      `The impairment measurement requires its source evidence: ${detail} (the REQUIRES_VERIFICATION law — cite the valuation report, the market data, the board minute, or the forecast document that evidences the figure; the worksheet refuses to post without it) / القياس يتطلب دليلًا مصدريًا موثقًا — لا تقدير بلا دليل`,
+      { detail },
+    );
+  }
+}
+
+/** The recoverable-amount input floors (422): at least one leg, the
+ * non-negative shapes, the VIU projection rows (at least one period,
+ * the signed decimal shapes), the discount-rate band. */
+export class ImpairmentAmountInvalidError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "IMPAIRMENT_AMOUNT_INVALID",
+      `The impairment measurement amount is invalid: ${detail} / مبلغ القياس غير صالح`,
+      { detail },
+    );
+  }
+}
+
+/** The test workflow's honest state floors (409): the target shape law
+ * (exactly one of asset/cgu, matching the test type), the CGU-active +
+ * non-empty floors, the worksheet/posted ladder, the double-post guard,
+ * the reversal's no-impairment-to-recover refusal. */
+export class ImpairmentTestStateError extends DomainError {
+  constructor(detail: string, context: Record<string, unknown>) {
+    super(
+      "IMPAIRMENT_TEST_STATE_INVALID",
+      `The impairment test act refuses: ${detail} / رفض فعل اختبار الإضمحلال: ${detail}`,
+      context,
+    );
+  }
+}
+
+/** The impairment test id does not resolve on the tenant's own register
+ * (A7 parity; 404). */
+export class ImpairmentTestNotFoundError extends DomainError {
+  constructor(testId: string) {
+    super(
+      "IMPAIRMENT_TEST_NOT_FOUND",
+      `No impairment test resolves for '${testId}' / لا يوجد اختبار إضمحلال بهذا المعرف`,
+      { testId },
+    );
+  }
+}
+
+/**
+ * **THE BR-109 CAPPED REVERSAL** — the reversal of an impairment loss
+ * posts ONLY up to the carrying-value-absent-impairment: the
+ * accumulated-impairment balance (Σ posted losses − Σ posted reversals
+ * on the target). An above-cap recovery REFUSES typed, never a silent
+ * clamp (IAS 36.114's own letter — the carrying amount is not
+ * increased above what it would have been had no impairment been
+ * recognized; 409).
+ */
+export class ImpairmentReversalCapExceededError extends DomainError {
+  constructor(details: {
+    target: string;
+    requested: string;
+    cap: string;
+  }) {
+    super(
+      "IMPAIRMENT_REVERSAL_CAP_EXCEEDED",
+      `The impairment reversal of ${details.target} refuses: the requested recovery ${details.requested} exceeds the accumulated-impairment cap ${details.cap} (BR-109 / IAS 36.114 — the reversal never lifts the carrying amount above the carrying-value-absent-impairment; never a silent clamp) / رفض قلب الإضمحلال: المطلوب يتجاوز حد مجمع الإضمحلال`,
+      details,
+    );
+  }
+}
+
+/**
+ * **THE SoD REFUSAL AT THE POSTING ACT** (the D-15 pair's second arm):
+ * the author of the impairment-test worksheet never posts it — the
+ * completion act requires a DIFFERENT actor holding
+ * ifrs.impairment.approve (the measurement posting is the
+ * approval-class act, the work order's own route split; 409).
+ */
+export class ImpairmentSodRefusedError extends DomainError {
+  constructor(details: { testId: string; createdBy: string; actorId: string }) {
+    super(
+      "IMPAIRMENT_SOD_REFUSED",
+      `Impairment test posting refused (separation of duties): test ${details.testId} was authored by ${details.createdBy} — the worksheet's author never posts it (a different approver holding ifrs.impairment.approve completes the measurement) / رفض ترحيل اختبار الإضمحلال (فصل المهام): المُعِدّ لا يرحّل ما أعدّه`,
+      details,
+    );
+  }
+}

@@ -1020,6 +1020,13 @@ export const TENANT_TABLES_REGISTRY: readonly RegisteredTenantTable[] = [
   { table: "going_concern_assessments" },
   { table: "ecl_rates" },
   { table: "ecl_runs" },
+  // PHASE-066 (W-290, migration 0256): the D-15 append-only
+  // allocation ledger — one row per asset→CGU window with the one-
+  // open-window partial unique index; the window close is the single
+  // sanctioned UPDATE (effective_to ONCE — the cgus register's own
+  // S/I/U family, the identity facts INSERT-only, NO app-role
+  // DELETE).
+  { table: "cgu_asset_allocations" },
 ];
 
 export const TENANT_TABLE_NAMES: readonly string[] = TENANT_TABLES_REGISTRY.map(

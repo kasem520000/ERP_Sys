@@ -5992,6 +5992,24 @@ async function seedFixtures(superuser: {
      ON CONFLICT (id) DO NOTHING`,
     [TENANT_A, TENANT_B],
   );
+  await superuser.query(
+    // PHASE-066 (W-290, migration 0256): the D-15 allocation ledger's
+    // own-row pair — one CURRENT window per tenant (the fixture asset
+    // → the fixture CGU, effective_to NULL = the open window).
+    `INSERT INTO cgu_asset_allocations (id, tenant_id, created_by, asset_id,
+        cgu_id, effective_from, effective_to, reason)
+     VALUES
+       ('6600000c-0000-4000-8000-000000000001', $1,
+        'eeeeeeee-0000-4000-8000-000000000001', 'fa1a1a1a-0000-4000-8000-000000000001',
+        '66000006-0000-4000-8000-000000000001', '2026-01-05T00:00:00Z', NULL,
+        'the fixture allocation: the plant unit map 2026/01'),
+       ('6600000c-0000-4000-8000-000000000002', $2,
+        'eeeeeeee-0000-4000-8000-000000000002', 'fa1a1a1a-0000-4000-8000-000000000002',
+        '66000006-0000-4000-8000-000000000002', '2026-01-05T00:00:00Z', NULL,
+        'the fixture allocation: the plant unit map 2026/01')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
 
   // -- seedFixtures end --
 
@@ -6161,6 +6179,10 @@ const OWN_ROW: Record<string, [string, string]> = {
   ecl_runs: [
     "6600000b-0000-4000-8000-000000000001",
     "6600000b-0000-4000-8000-000000000002",
+  ],
+  cgu_asset_allocations: [
+    "6600000c-0000-4000-8000-000000000001",
+    "6600000c-0000-4000-8000-000000000002",
   ],
   // PHASE-059 (W-153, dated 2026-12-09 — same increment as the registry
   // widening, the 056 W-97/057 W-117/058 W-133 lesson honored): the
@@ -7533,6 +7555,14 @@ const MISMATCHED_INSERT: Record<string, string> = {
      VALUES ('6600000b-3000-4000-8000-000000000003', $1,
              'eeeeeeee-0000-4000-8000-000000000002', 'ECL-ATTACK-1',
              '2026-02-28', 'DRAFT', 0, 0, 0, NULL, '{}'::jsonb)`,
+  cgu_asset_allocations: `INSERT INTO cgu_asset_allocations
+     (id, tenant_id, created_by, asset_id, cgu_id, effective_from,
+      effective_to, reason)
+     VALUES ('6600000c-3000-4000-8000-000000000003', $1,
+             'eeeeeeee-0000-4000-8000-000000000002',
+             'fa1a1a1a-0000-4000-8000-000000000002',
+             '66000006-0000-4000-8000-000000000002', '2026-02-01T00:00:00Z',
+             NULL, 'attack allocation')`,
   // PHASE-059 (W-153, dated 2026-12-09 — same increment as the registry
   // widening): the mismatched-tenant attack rows (the 5900000N-3000 id
   // block; the quotas row attacks the strict tenant unique's OWN GUC

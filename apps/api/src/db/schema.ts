@@ -17351,6 +17351,44 @@ export const goodwillRecords = pgTable(
   ],
 );
 
+/** PHASE-066 (0256 §1; D-15 — the append-only allocation history): the
+ * asset→CGU allocation ledger — one row per window (effective_from..
+ * effective_to, NULL to = the current membership) with the REQUIRED
+ * documented rationale on every membership change; the window close is
+ * the single sanctioned UPDATE (effective_to ONCE, the guarded service
+ * law), the identity facts are INSERT-only, NO app-role DELETE; the
+ * one-open-window law is the partial unique index (the current
+ * membership is a function of the asset). The allocation acts require
+ * the ifrs.impairment.approve authority at the W-290 service (a CGU's
+ * membership IS its definition — arbitrary splits distort impairment). */
+export const cguAssetAllocations = pgTable(
+  "cgu_asset_allocations",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    assetId: uuid("asset_id").notNull(),
+    cguId: uuid("cgu_id").notNull(),
+    effectiveFrom: timestamp("effective_from", { withTimezone: true, mode: "string" })
+      .notNull()
+      .defaultNow(),
+    effectiveTo: timestamp("effective_to", { withTimezone: true, mode: "string" }),
+    reason: text("reason").notNull(),
+  },
+  (table) => [
+    uniqueIndex("uq_cgu_asset_allocations_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_cgu_asset_allocations_open_window")
+      .on(table.tenantId, table.assetId)
+      .where(sql`${table.effectiveTo} IS NULL`),
+    index("ix_cgu_asset_allocations_tenant_cgu_current").on(table.tenantId, table.cguId),
+    index("ix_cgu_asset_allocations_tenant_asset").on(
+      table.tenantId,
+      table.assetId,
+      table.effectiveFrom,
+    ),
+  ],
+);
+
 /** PHASE-066 (0251 §1; D-02/D-16): the IAS 1 going-concern assessment
  * at period close — ONE per (tenant, fiscal period): the indicator
  * checklist, the management evaluation with evidence attachments (the

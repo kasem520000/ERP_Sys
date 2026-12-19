@@ -762,8 +762,32 @@ import {
 // vocabulary, **THE WITHIN-A-YEAR CLOCK**, the FVLCTS amount floors,
 // **THE D-05 EVIDENCE LAW**, the no-op remeasurement, **THE BR-112
 // REVERSAL CAP**, the IAS 40 model vocabulary, and the FV-model law).
+// PHASE-066 (W-290 — T-05, CR-42): the IAS 36 CGU + impairment family's
+// typed set joins the same import (the W-186 law at its fourth ifrs
+// wave): **THE D-15 SoD REFUSALS** (the CGU author never approves what
+// they authored; the worksheet's author never posts it — 409) + the
+// CGU status ladder + the allocation state floors + the test workflow's
+// state floors (the target shape law, the double-post guard, the
+// no-impairment-to-recover refusal) + **THE BR-109 CAPPED REVERSAL**
+// (the above-cap recovery refuses typed, never a silent clamp — 409),
+// the A7 not-founds at the CGU/allocation/test planes (404), and the
+// floors (422 — **THE IAS 36 INDICATOR CHECKLIST GATE** [the closed
+// vocabulary's shape + the every-indicator-recorded completeness law],
+// **THE D-05 EVIDENCE LAW** at the FVCTS/VIU legs [no rate or
+// measurement without its cited source — the worksheet mode refuses to
+// post without it], the allocation rationale law, and the
+// recoverable-amount input floors [at least one leg, the shapes, the
+// discount-rate band]).
 import {
   AssetExtensionNotFoundError,
+  CguAllocationNotFoundError,
+  CguAllocationReasonRequiredError,
+  CguAllocationStateError,
+  CguCodeConflictError,
+  CguCodeInvalidError,
+  CguNotFoundError,
+  CguSodRefusedError,
+  CguStatusInvalidError,
   GrantAmountInvalidError,
   GrantAssetLinkInvalidError,
   GrantAssetLinkRequiredError,
@@ -788,6 +812,14 @@ import {
   HfsRemeasureNoOpError,
   HfsReversalCapExceededError,
   HfsStatusInvalidError,
+  ImpairmentAmountInvalidError,
+  ImpairmentChecklistIncompleteError,
+  ImpairmentChecklistInvalidError,
+  ImpairmentEvidenceRequiredError,
+  ImpairmentReversalCapExceededError,
+  ImpairmentSodRefusedError,
+  ImpairmentTestNotFoundError,
+  ImpairmentTestStateError,
   IpFairValueNotAllowedError,
   IpModelInvalidError,
   IpModelReelectionError,
@@ -2428,6 +2460,60 @@ function domainStatus(error: DomainError): number {
     error instanceof HfsReversalCapExceededError ||
     error instanceof IpModelInvalidError ||
     error instanceof IpFairValueNotAllowedError
+  ) {
+    return HttpStatus.UNPROCESSABLE_ENTITY;
+  }
+  // PHASE-066 (W-290 — T-05, CR-42): the IAS 36 CGU + impairment
+  // family's conflict family — **THE D-15 SoD REFUSALS** (the CGU's own
+  // author never approves the definition; the worksheet's own author
+  // never posts the measurement — the separation of duties is a state
+  // conflict with ZERO residue) + the CGU code conflict + the CGU
+  // status ladder (the RETIRED terminal never re-enters — the
+  // definition change is a new CGU) + the allocation state floors (the
+  // DRAFT unit never takes allocations; the HFS asset never joins a
+  // CGU; the one-open-window law) + the test workflow's state floors
+  // (the exactly-one-target shape law, the CGU-active/non-empty
+  // floors, the double-post guard, the no-impairment-to-recover
+  // refusal) + **THE BR-109 CAPPED REVERSAL** (the recovery limited
+  // to the accumulated-impairment balance — the above-cap recovery
+  // refuses typed, never a silent clamp).
+  if (
+    error instanceof CguCodeConflictError ||
+    error instanceof CguStatusInvalidError ||
+    error instanceof CguSodRefusedError ||
+    error instanceof CguAllocationStateError ||
+    error instanceof ImpairmentTestStateError ||
+    error instanceof ImpairmentReversalCapExceededError ||
+    error instanceof ImpairmentSodRefusedError
+  ) {
+    return HttpStatus.CONFLICT;
+  }
+  // PHASE-066 (W-290 — T-05): the IAS 36 family's honest not-founds
+  // (A7 parity — unknown and foreign render identically under RLS, no
+  // existence oracle: the CGU, the allocation window, and the test
+  // planes).
+  if (
+    error instanceof CguNotFoundError ||
+    error instanceof CguAllocationNotFoundError ||
+    error instanceof ImpairmentTestNotFoundError
+  ) {
+    return HttpStatus.NOT_FOUND;
+  }
+  // PHASE-066 (W-290 — T-05): the IAS 36 family's floors (422 — **THE
+  // INDICATOR CHECKLIST GATE** [the closed IAS 36.12 vocabulary's
+  // shape + the every-indicator-recorded completeness law], **THE D-05
+  // EVIDENCE LAW** at the FVCTS/VIU legs [no rate or measurement
+  // without its cited source — the worksheet mode refuses to post
+  // without it], the allocation rationale law, the CGU code shape, and
+  // the recoverable-amount input floors [at least one leg, the
+  // shapes, the discount-rate band, the VIU projection rows]).
+  if (
+    error instanceof CguCodeInvalidError ||
+    error instanceof CguAllocationReasonRequiredError ||
+    error instanceof ImpairmentChecklistInvalidError ||
+    error instanceof ImpairmentChecklistIncompleteError ||
+    error instanceof ImpairmentEvidenceRequiredError ||
+    error instanceof ImpairmentAmountInvalidError
   ) {
     return HttpStatus.UNPROCESSABLE_ENTITY;
   }

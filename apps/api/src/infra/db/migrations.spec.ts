@@ -936,7 +936,18 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // IFRS 5 write-down/reversal pair + the IAS 40 rental-income
     // disclosure source land with this wave's asset-extensions
     // service). The pin-site law honored in THIS increment.
-    expect(files.at(-1)?.tag).toBe("0255_hfs_ip_purposes");
+    // PHASE-066 (W-290 — T-05, dated 2026-12-19): re-anchored to THIS
+    // wave's own slot (the chain 255 → 256): 0256 the impairment
+    // family's own slot — the D-15 append-only allocation ledger
+    // cgu_asset_allocations (the 0250 §1 header's own promised ledger
+    // landing with its writer wave: one row per asset→CGU window, the
+    // one-open-window partial unique index, the window close the
+    // single sanctioned UPDATE) + the purpose pair IMPAIRMENT_LOSS
+    // 5930 · ACCUMULATED_IMPAIRMENT 1225 (the 0254/0255 precedent —
+    // the IAS 36 loss/reversal journal legs; the G-81/G-82 shapes land
+    // with this wave's impairment service, the canon rows at W-296).
+    // The pin-site law honored in THIS increment.
+    expect(files.at(-1)?.tag).toBe("0256_ifrs_impairment_purposes");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {

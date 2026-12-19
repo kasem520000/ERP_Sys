@@ -705,6 +705,6 @@ describe("PHASE-066 W-289 (viii) — the routes registry (the ledger rows)", () 
     ]);
     // the standing count pin re-anchored in the SAME increment (the
     // jofotara.spec site carries the dated note — 1,836 → 1,845).
-    expect(ROUTE_PERMISSIONS).toHaveLength(1_845);
+    expect(ROUTE_PERMISSIONS).toHaveLength(1_859); // PHASE-066 (W-290 — T-05, dated 2026-12-19): 1,845 → 1,859 — the IAS 36 pair's fourteen routes (the CGU register + the impairment-test workflow; the keys seeded at 0253, this wave their first consumers) — re-anchored in the SAME increment that adds the rows.
   });
 });
