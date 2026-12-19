@@ -1,6 +1,6 @@
 # PHASE-067 — IFRS Advanced Compliance II — Business, Ownership & Disclosure
 
-> **Status:** NOT_STARTED — PLANNED (Blueprint v3.1) · **Wave:** 4 / Stage 15 · **Register:** [CR-43](../../planning/COMPLETENESS_REGISTER.md)
+> **Status:** IN_PROGRESS — OPENED 2026-12-19 (W-301, the owner's dispatch received; the PHASE-066 closure verified first: delivered without errors or gaps at the tag head `b59b0aa3` [audit-evidence/phase067-plan/verification-066-closure.log]; the master plan `agent-ctx/PHASE-067-MASTER-PLAN.md` — the wave ledger W-301…W-317) · **Wave:** 4 / Stage 15 · **Register:** [CR-43](../../planning/COMPLETENESS_REGISTER.md)
 > **Evidence base:** [gap-analysis/GAP_ANALYSIS_LAYER2_IFRS_ADVANCED.md](../../planning/gap-analysis/GAP_ANALYSIS_LAYER2_IFRS_ADVANCED.md) (L2-06…L2-10, L2-16, L2-18) · [COMPLETENESS_ROADMAP.md](../../planning/COMPLETENESS_ROADMAP.md) §3/§6.5
 
 ## 1. Phase Overview

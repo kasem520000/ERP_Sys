@@ -1,0 +1,89 @@
+=== PHASE-067 OPEN — the PHASE-066 closure verification (the owner's dispatch clause 1), performed 2026-12-19, HEAD b59b0aa3 ===
+Date: 2026-12-19 22:41:44 UTC · Container: fresh (the /home/z/ERP_Sys clone re-provisioned from the remote; node v24.23.0; pnpm 9.15.9 via the corepack packageManager shim)
+
+=== 1. THE WAVE LEDGER — the SIXTEEN PHASE-066 commits W-285…W-300 (git log --oneline -20; the one-line subjects truncated at 200 CHARS, UTF-8-safe — the full messages live in the git history itself) ===
+b59b0aa3 PHASE-066 W-300 (the closure, step 2 — the program's last step) — THE ARCHIVE + THE TAG (OA-07, FLAT, COMMIT_HASH FIRST, additive-only, byte-verified, EXCLUDING every standing zip): THE ARCHI
+c8a68cb8 PHASE-066 W-299 (the closure, step 1 — the triple flip + the docs canon): THE COMPLETION REPORT + THE TRIPLE FLIP — (1) THE COMPLETION REPORT docs/implementation/phases/reports/PHASE-066-COMP
+cb71b958 PHASE-066 W-298 (T-12 — the full local gates): THE FULL LOCAL GATES AT THE CHAIN-259/517-TABLE HEAD — THE 066 STANDING SET STANDALONE-FIRST (27 suites · 266 tests: the NINE ifrs engines 116 +
+52b0cfeb PHASE-066 W-297 (T-11 — the web workspace): THE IFRS COMPLIANCE CONSOLE SECTION — THE NINETEENTH GROUP (الامتثال المتقدم / IFRS compliance) WITH ITS TEN ROWS (NAV_ITEMS 209 → 219 · NAV_GROUPS
+cbe9179f PHASE-066 W-296 (T-10 — the goldens): THE FOUR MEASUREMENT GOLDENS G-81…G-84 + THE FIVE BRs BR-109…BR-113 — THE CANON ROWS BINDING ATOMIC WITH THEIR WRITER (D-09 — لا كتابة خارجها), THE ID_LE
+9936b6c5 PHASE-066 W-295 (T-09 — the disclosure contracts): THE IFRS COMPLIANCE DISCLOSURE PACK — THE FIVE REPORT CONTRACTS OVER THE MODULE'S OWN REGISTERS (THE REGISTRY 164 → 169, ALL PIN SITES TOGET
+c5a476a4 PHASE-066 W-294 (T-13 — the ECL engine): THE IFRS 9 PROVISION MATRIX — THE EVIDENCED-RATE REGISTER + THE SQL-SIDE AGING FOLD + THE ONE-JOURNAL-PER-RUN ENGINE (THE BR-113 WORKSHEET LAW AT ITS 
+417ad4c4 PHASE-066 W-293 (T-08 — the going concern): THE IAS 1 ASSESSMENT REGISTER — THE PERIOD'S OWN SINGLE MANAGEMENT EVALUATION + THE ZERO-JOURNAL LAW (the conclusion is a disclosure input, NEVER a
+b74bb586 PHASE-066 W-292 (T-07 — the provisions + contingencies): THE IAS 37 REGISTER — THE BALANCE NEVER GOES BELOW ZERO + THE BR-110 TRIO GATE (the phase doc §6.6's own acceptance proven live: the a
+01d1604f PHASE-066 W-291 (T-06 — the goodwill register): THE IFRS 3 REGISTER — THE EMPTY-CAPABLE LAW (D-07's OWN PROOF: THE ANNUAL TEST OVER ZERO GOODWILL COMPLETES WITH THE EXPLICIT EMPTY RESULT, NEV
+f5c47045 PHASE-066 W-290 (T-05 — the CGU register + the impairment test workflow): THE IAS 36 PAIR — THE D-15 APPROVAL GATE + THE APPEND-ONLY ALLOCATION LEDGER + THE IMPAIRMENT TEST (the master plan's
+0ef5f3e3 PHASE-066 W-289 (T-04 — the held-for-sale + investment-property asset extensions): THE IFRS 5 + IAS 40 SURFACES OVER THE 0250 §4 ADDITIVE COLUMN FAMILY + THE D-08 DISCONTINUED-OPERATIONS SPLI
+96286b28 PHASE-066 W-288 (T-03 — the government grants): THE IAS 20 REGISTER — BOTH RECOGNITION METHODS + THE MANUAL-FALLBACK RELEASE LADDER + THE BR-111 FORFEITURE FLIP — (1) MIGRATION 0254_gov_grant
+0a764c3b PHASE-066 W-287 (T-02 — the related-party graph): THE IFRS MODULE OPENS — THE IAS 24 RELATION REGISTER + THE SoD APPROVAL FLOOR + THE RP TRANSACTION/BALANCE DERIVATION OVER THE 054 TP FEED (t
+50613a52 PHASE-066 W-286 (T-01 — the foundation): THE FIVE SLOTS 0249…0253 — THE ELEVEN IFRS TABLES + THE ASSETS ADDITIVE COLUMNS + THE ELEVEN KEYS + THE TWO FLAGS, THE FULL PARITY CHAIN IN ONE INCREM
+48325579 PHASE-066 W-285 (T-00 — the master plan, the plan-first protocol): THE PLAN + THE PHASE-065 CLOSURE VERIFICATION — (1) THE VERIFICATION (§0a, the dispatch's first clause «قم الان بالتحقق من ا
+287c4511 PHASE-065 W-284 (the closure, step 2 — the program's last step) — THE ARCHIVE + THE TAG (OA-07 — FLAT, COMMIT_HASH FIRST, ZIP_DEFLATED per entry, additive-only, byte-verified, EXCLUDING every
+ab159e51 PHASE-065 W-283 (the closure, step 1 — the triple flip + the docs canon): THE COMPLETION REPORT + THE STAGE-15 GATE REVIEW + THE TRIPLE FLIP — (1) THE COMPLETION REPORT docs/implementation/ph
+e1ab910e PHASE-065 W-282 (T-15 — the full local gates): THE FULL LOCAL GATES AT THE 248 HEAD — (1) the standing isolates standalone-first 20/20 (the NINETEEN standing + isolate-pos-explain) + the chai
+53d63142 PHASE-065 W-281 (T-14 — the docs canon + the D-12 nav closure): THE DOCS CANON + THE NAV BUDGET CLOSED — (1) THE NAV BIND CLOSED (D-12): the platform.partners + platform.referrals console row
+--> the SIXTEEN PHASE-066 wave commits W-285 48325579 (T-00 the master plan) -> W-286 50613a52 (T-01 the foundation) -> ... -> W-298 cb71b958 (T-12 the full gates) -> W-299 c8a68cb8 (the closure, step 1) -> W-300 b59b0aa3 (the closure, step 2 — the archive + the tag) ALL PRESENT; HEAD = b59b0aa3103a69e3d192674d84f66cb681096a1f
+
+=== 2. THE TAG = THE HEAD + THE TREE INTEGRITY ===
+$ git rev-list -n1 phase/066
+b59b0aa3103a69e3d192674d84f66cb681096a1f
+$ git rev-parse HEAD
+b59b0aa3103a69e3d192674d84f66cb681096a1f
+$ git status --porcelain | wc -l   (the delivered tree + THIS wave own new evidence dir — the only expected porcelain lines)
+1
+?? audit-evidence/phase067-plan/
+$ timeout 120 git fsck --no-dangling --no-progress
+fsck exit code: 0 (zero output above = clean — no dangling, no corruption)
+--> refs/tags/phase/066 = HEAD = b59b0aa3103a69e3d192674d84f66cb681096a1f; the tree clean apart from this wave own evidence envelope (the W-285 precedent: the plan envelope rides its own commit)
+
+=== 3. THE ARCHIVE VERIFIED ON DISK (OA-07) ===
+$ unzip -l ERP_PLATFORM_PHASE066.zip | head -3
+Archive:  ERP_PLATFORM_PHASE066.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+$ unzip -l ERP_PLATFORM_PHASE066.zip | sed -n "4p"   (the first member — COMMIT_HASH rides first, the OA-07 law)
+       41  1980-01-01 00:00   COMMIT_HASH
+$ unzip -l ERP_PLATFORM_PHASE066.zip | tail -2   (the footer — the member count)
+---------                     -------
+221740907                     9814 files
+$ unzip -l ERP_PLATFORM_PHASE066.zip | wc -l   (header 3 + entries 9,814 + footer 2)
+9819
+$ unzip -p ERP_PLATFORM_PHASE066.zip COMMIT_HASH
+c8a68cb8e2400d38d3d4fb76751c9580c3d96999
+$ unzip -l ERP_PLATFORM_PHASE066.zip | awk "NR>3 && NF>=4" | awk "\$4 ~ /\\/$/" | wc -l   (directory entries — the FLAT proof)
+0
+$ stat -c "%s" ERP_PLATFORM_PHASE066.zip
+45337778
+--> 9,814 members · 45,337,778 bytes · ZERO directory entries (FLAT) · COMMIT_HASH = c8a68cb8e2400d38d3d4fb76751c9580c3d96999 (the W-299 closure head, verified FIRST — the OA-07 law) · the THIRTY-THIRD standing zip (034_FINAL…066) — أرشفة الأرشيف ممنوعة
+
+=== 4. THE COMPLETION REPORT + THE EVIDENCE ENVELOPES ===
+$ wc -l docs/implementation/phases/reports/PHASE-066-COMPLETION.md
+320 docs/implementation/phases/reports/PHASE-066-COMPLETION.md
+$ ls audit-evidence/ | grep -c phase066-
+16
+$ ls *.zip | wc -l   (the standing zips)
+33
+--> the completion report present (320 lines): the wave ledger W-285…W-300 with every commit, the TEN acceptance criteria ALL CLOSED with the mandated walkthroughs grounded in the W-298 e-part logs e27–e35, the honesty record (the W-298 five catches each repaired + re-proven in the same increment), the open-items transfer, the OA-02 sync assessment (row #47), the CR-48 code-evidence checklist, the reviewer attestations — تسليم لا قبول; the id-ledger verified implemented G 83 · INV 45 · BR 113 (the goldens G-81…G-84 + the BRs BR-109…BR-113 landed ATOMIC with the W-296 writer, NO INV claimed [INV-046 free], لا كتابة خارجها); SIXTEEN evidence envelopes phase066-plan + phase066-w286…phase066-w300; the standing zips THIRTY-THREE (034_FINAL…066) all untouched
+
+=== 5. THE TRIPLE FLIP CONFIRMED (the closure record on disk) ===
+$ head -5 docs/handoff/CURRENT_STATE.md | sed -n "5p" | trunc 120
+> **PHASE-066 (2026-12-18…19) — IFRS Advanced Compliance I — Measurements & Provisions — COMPLETE**
+$ sed -n "3p" docs/handoff/CHANGELOG.md | trunc 120
+- 2026-12-19 — **PHASE-066 COMPLETE — IFRS ADVANCED COMPLIANCE I (MEASUREMENTS
+$ rg -n "PHASE-067 next-eligible" docs/handoff/NEXT_ACTION.md | head -2 | trunc 120
+6:> delivered (CR-42); PHASE-067 next-eligible, awaiting the owner's dispatch**
+28:> DISPOSITION: **PHASE-067 next-eligible** — awaiting the owner's dispatch,
+$ sed -n "780p" docs/planning/IMPLEMENTATION_STATUS.md | trunc 120
+| [PHASE-066](../implementation/phases/PHASE-066.md) | IFRS Advanced Compliance I — Measurements & Provisions *(v3.1)* |
+--> CURRENT_STATE.md the 066 COMPLETE header section · CHANGELOG.md the top entry PHASE-066 COMPLETE · NEXT_ACTION.md PHASE-067 next-eligible (the v3.1 disposition, both planes) · IMPLEMENTATION_STATUS.md row 780 PHASE-066 COMPLETE — the triple flip verified; row 781 PHASE-067 NOT_STARTED — PLANNED (the flip to IN_PROGRESS rides THIS W-301 wave)
+
+=== 6. THE LOCAL = REMOTE (git ls-remote origin) ===
+$ git ls-remote origin | grep -E "HEAD|refs/heads/main|phase/066"
+b59b0aa3103a69e3d192674d84f66cb681096a1f	HEAD
+b59b0aa3103a69e3d192674d84f66cb681096a1f	refs/heads/main
+b59b0aa3103a69e3d192674d84f66cb681096a1f	refs/tags/phase/066
+--> refs/heads/main = refs/tags/phase/066 = b59b0aa3103a69e3d192674d84f66cb681096a1f = the local HEAD — the fresh clone carries exactly the delivered state
+
+=== VERDICT ===
+VERDICT: PHASE-066 delivered without errors or gaps; the phase opens on b59b0aa3 = tag phase/066.
+The W-298 full-gates envelope (audit-evidence/phase066-w298/) remains the standing evidence for the DB sweep 7,074 GREEN + the battery 4,333/436 files + typecheck/lint 8/8 + every CLI (not re-run at plan time — the standing law: the full battery rides the phase's own gates waves; the fast CLIs re-run from the W-302 foundation wave onward once the fresh container's node_modules are installed — the pnpm install at this plan wave's tail prepares T-01).
