@@ -1,0 +1,11 @@
+=== PHASE-066 W-299 (the closure — the completion report + the triple flip + the docs canon) CLOSURE GATES — 2026-12-19T11:45:58Z (re-run AFTER every flip; every verdict parsed from the summary lines — the W-170 law; the raw live output preserved in cli-raw-w299.log, every line this session's own CLI output at the flipped tree) ===
+docs:validate — 35/35 checks passed
+check:id-ledger — 0 errors, 0 warnings (implemented G 83 · INV 45 · BR 113 · reservations: 9 phases, 0 ids · phase docs scanned 68 — 95 claim ids, 2,517 reference ids; the G-80 slot excluded by design — the honest count reading: G-01…G-79 + G-81…G-84 = 83 ids)
+check:permissions-drift — OK — matrix 494 keys, seed 494 keys
+check:i18n-parity — ar=12072 keys, en=12072 keys — 100% parity, no empty values
+check:mobile-i18n — ar=371 keys, en=371 keys — 100% parity, no empty values
+check:capabilities-matrix — PASS (rows: PASS 25 · DEFERRED 3 · n/a 19 — the matrix and fixture agree; row #47 the IFRS family n/a online-only — the CR-36 g row, the W-298 registration)
+(no fixes needed — every gate parsed GREEN on its first post-flip run; no checker weakened, no doc touched at this window beyond the closure's own canon)
+THE FLIPS VERIFIED: the phase-doc header COMPLETE — DELIVERED 2026-12-18…19 (W-285…W-298; the id-ledger verified implemented G 83 · INV 45 · BR 113 — the goldens G-81…G-84 + the BRs BR-109…BR-113 ATOMIC with the W-296 writer, NO INV claimed, لا كتابة خارجها) · the IMPLEMENTATION_STATUS row 780 COMPLETE — the v3.1 first third delivered + its header line · NEXT_ACTION → PHASE-067 next-eligible (both planes: agent-ctx + docs/handoff — never auto-started) · CURRENT_STATE + CHANGELOG (the 066 section/entry prepended, append-only honored — the eleven-slot migration tail 0249–0259) · the completion report reports/PHASE-066-COMPLETION.md (#1…#10 ALL CLOSED).
+W-299 CLOSED (the closure, step 1). Next per the wave ledger: W-300 (the closure, step 2 — the archive ERP_PLATFORM_PHASE066.zip [OA-07: FLAT, COMMIT_HASH FIRST, ZIP_DEFLATED per entry, additive-only, byte-verified, EXCLUDING every standing zip — أرشفة الأرشيف ممنوعة] + the tag phase/066) — the W-284 287c4511 template for the archive method.
+NOT production approval — تسليم لا قبول.

@@ -1,4 +1,48 @@
-> **Status:** LIVING DOCUMENT — append-only, newest first · **Updated:** 2026-12-18 (**PHASE-065 COMPLETE — GROWTH PLATFORM & CUSTOMER SUCCESS CLOSED; THE SIXTH AND FINAL WAVE-4 PILLAR DELIVERED (CR-35) — BLUEPRINT v3.0 COMPLETE 31/31** — the newest entry below; the ID_LEDGER verified **implemented G 79 · INV 45 · BR 108** — 065 claimed nothing, no new ids this phase; earlier: PHASE-064 COMPLETE 2026-12-18 (the fifth Wave-4 pillar — CR-34); PHASE-063 COMPLETE 2026-12-15 (the fourth Wave-4 pillar — CR-33); PHASE-062 COMPLETE 2026-12-13…15 (the third Wave-4 pillar — CR-32) · PHASE-061 COMPLETE 2026-12-13 (the second Wave-4 pillar — CR-31) · PHASE-060 COMPLETE 2026-12-12 (the Wave-4 opener — CR-30; the honest gap note recorded there: the 049…058 closure entries were never recorded in this changelog — each phase's canonical record is its completion report) · PHASE-059 COMPLETE 2026-12-11 (the Stage-14 "enterprise" gate — CR-38's four pillars))
+> **Status:** LIVING DOCUMENT — append-only, newest first · **Updated:** 2026-12-19 (**PHASE-066 COMPLETE — IFRS ADVANCED COMPLIANCE I (MEASUREMENTS & PROVISIONS) CLOSED; THE FIRST v3.1 THIRD DELIVERED (CR-42, the scope extended by v3.2/CR-50 with the IFRS 9 ECL engine); PHASE-067 next-eligible** — the newest entry below; the ID_LEDGER verified **implemented G 83 · INV 45 · BR 113** — the goldens G-81…G-84 + the BRs BR-109…BR-113 landed ATOMIC with the W-296 writer, NO INV claimed this phase; earlier: PHASE-065 COMPLETE 2026-12-18 (the sixth and final Wave-4 pillar — CR-35; Blueprint v3.0 complete 31/31); PHASE-064 COMPLETE 2026-12-18 (the fifth Wave-4 pillar — CR-34); PHASE-063 COMPLETE 2026-12-15 (the fourth Wave-4 pillar — CR-33); PHASE-062 COMPLETE 2026-12-13…15 (the third Wave-4 pillar — CR-32) · PHASE-061 COMPLETE 2026-12-13 (the second Wave-4 pillar — CR-31) · PHASE-060 COMPLETE 2026-12-12 (the Wave-4 opener — CR-30; the honest gap note recorded there: the 049…058 closure entries were never recorded in this changelog — each phase's canonical record is its completion report) · PHASE-059 COMPLETE 2026-12-11 (the Stage-14 "enterprise" gate — CR-38's four pillars))
+
+- 2026-12-19 — **PHASE-066 COMPLETE — IFRS ADVANCED COMPLIANCE I (MEASUREMENTS
+  & PROVISIONS) CLOSED; THE FIRST v3.1 THIRD DELIVERED (CR-42 — the
+  estimate/measurement family the second-round audits found entirely absent,
+  the scope extended by v3.2/CR-50 with the IFRS 9 ECL allowance)**
+  (W-285…W-298, every step pushed at its own commit under the standing order
+  «عند الانتهاء من أي خطوة ادفعها إلى المستودع»; the W-299 closure on the
+  W-298 gates head `cb71b958`). **The IFRS measurement family now exists**:
+  the **IAS 24 related-party graph** (the typed taxonomy + the SoD approval
+  floor + the transaction/balance disclosure derivation over the PHASE-054
+  TP extracts — the feed, never a second extraction) · the **IAS 20
+  government grants** (both recognition methods through the standing posting
+  engine + the manual-fallback release ladder + the BR-111 forfeiture flip
+  with the net-zero proof) · the **IFRS 5 held-for-sale fleet** (the
+  six-code criteria checklist + the write-down posting + the BR-112 capped
+  reversal + the D-08 discontinued-operations presentation split) + the **IAS
+  40 investment property** (the model election riding the 026 revaluation
+  machinery) · the **IAS 36 CGU register + impairment workflow** (the D-15
+  approval gate + the append-only allocation ledger + the recoverable amount
+  FVCTS vs VIU + the G-81/G-82 postings with the BR-109 cap) · the **IFRS 3
+  goodwill register** (test-only, NO amortization, empty-capable — the
+  balances arrive with 067) · the **IAS 37 provisions + contingencies** (the
+  BR-110 present-obligation gate + the append-only movements + the 039
+  warranty formalization — reconciled, never re-posted) · the **IAS 1
+  going-concern assessment at close** (the FIFTEEN-item close plan) · the
+  **IFRS 9 ECL engine** (the evidenced-rate register — no rate without its
+  cited source, the schema floor — × the ar.aging folds inside the SQL, ONE
+  journal per run, the movement in the provisions schedule) · the **FIVE
+  disclosure contracts** (the registry 164 → **169**, the window 65 → **70**)
+  · the **TEN-board IFRS compliance console** (the NINETEENTH nav group —
+  NAV_ITEMS 209 → **219**, NAV_GROUPS 18 → **19**) — the eleven-slot
+  migration tail **0249–0259** at the chain **259** (the ELEVEN registers +
+  the TWO D-15 allocation ledgers; the purpose-pair tail 0254/0255/0258/0259
+  data-only — every posting rides the existing engine). The final constants:
+  the drift **494 = 494** (the ELEVEN keys + the TWO flags, zero-drift from
+  the first increment) · ROUTE_PERMISSIONS **1,907** + SESSION_ROUTES 74 +
+  PUBLIC_ROUTES 39 (both unchanged — no public IFRS surface) · i18n
+  **12,072 = 12,072** + mobile **371** (the CR-36 g N/A) · the battery
+  **4,333** / 436 files · the DB sweep grand total **7,074 GREEN** at the
+  final head · implemented **G 83 · INV 45 · BR 113**. The full history in
+  the completion report
+  `docs/implementation/phases/reports/PHASE-066-COMPLETION.md` (the wave
+  ledger with every commit; the per-wave catches each repaired + re-proven in
+  the same increment). NOT production approval — تسليم لا قبول.
 
 - 2026-12-18 — **PHASE-065 COMPLETE — GROWTH PLATFORM & CUSTOMER SUCCESS
   CLOSED; THE SIXTH AND FINAL WAVE-4 PILLAR DELIVERED (CR-35) — BLUEPRINT

@@ -75,9 +75,13 @@ own gate defined in [MASTER_ROADMAP.md](MASTER_ROADMAP.md) §Release gates:
   the owner's release-gate acceptance (the acceptance remains the owner's act —
   تسليم لا قبول). With this, Blueprint v3.0 is complete: all 31 phases (035…065,
   stages 12–15) delivered; the v3.1 phases (066–068) await the owner's dispatch —
-  **the first of them, PHASE-066 (IFRS Advanced Compliance I — CR-42), is in delivery
-  through its final waves (W-298's full local gates GREEN at the 259-head, 2026-12-20;
-  the closure + the completion report + the archive ride W-299/W-300)**.
+  **the first of them, PHASE-066 (IFRS Advanced Compliance I — CR-42), is
+  DELIVERED COMPLETE (W-285…W-298, the W-298 full local gates GREEN at the
+  259-chain/517-catalog head — the DB sweep grand total 7,074 · the battery
+  4,333 · every CLI · the three boundary negatives; the W-299 closure at
+  2026-12-19: the completion report reports/PHASE-066-COMPLETION.md — #1…#10
+  ALL CLOSED — + the triple flip; the archive + the tag `phase/066` ride
+  W-300; PHASE-067 next-eligible, awaiting the owner's dispatch)**.
 
 Every v3.0 phase ships with the CR-36 discipline gates (SQL+Drizzle+catalog parity,
 permission zero-drift, AR/EN parity, docs:validate, RLS attack tests, feature flags,

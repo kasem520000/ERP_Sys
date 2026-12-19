@@ -1,6 +1,6 @@
 # PHASE-066 — IFRS Advanced Compliance I — Measurements & Provisions
 
-> **Status:** NOT_STARTED — PLANNED (Blueprint v3.1, scope extended by v3.2/CR-50) · **Wave:** 3 / Stage 14 · **Register:** [CR-42](../../planning/COMPLETENESS_REGISTER.md)
+> **Status:** COMPLETE — DELIVERED 2026-12-18…19 (W-285…W-298, every step pushed at its own commit — the standing order «عند الانتهاء من أي خطوة ادفعها إلى المستودع» honored; the gates at W-298's head `cb71b958`; the closure W-299; the archive + the tag `phase/066` the W-300 last step — OA-07; the completion report [PHASE-066-COMPLETION](reports/PHASE-066-COMPLETION.md): #1…#10 ALL CLOSED, the id-ledger verified **implemented G 83 · INV 45 · BR 113** — the goldens G-81…G-84 + the BRs BR-109…BR-113 landed ATOMIC with the W-296 writer, NO INV claimed [INV-046 free], لا كتابة خارجها) · **Wave:** 3 / Stage 14 · **Register:** [CR-42](../../planning/COMPLETENESS_REGISTER.md)
 > **Evidence base:** [gap-analysis/GAP_ANALYSIS_LAYER2_IFRS_ADVANCED.md](../../planning/gap-analysis/GAP_ANALYSIS_LAYER2_IFRS_ADVANCED.md) (L2-01…L2-05, L2-11, L2-13, L2-19) · [gap-analysis/GAP_ANALYSIS_LAYER3_RESIDUAL.md](../../planning/gap-analysis/GAP_ANALYSIS_LAYER3_RESIDUAL.md) (R-01 ECL — the v3.2 scope extension) · [COMPLETENESS_ROADMAP.md](../../planning/COMPLETENESS_ROADMAP.md) §3/§6.5
 
 ## 1. Phase Overview

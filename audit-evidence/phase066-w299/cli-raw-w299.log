@@ -1,0 +1,135 @@
+=== PHASE-066 W-299 CLOSURE GATES — THE RAW LIVE OUTPUT (every line this session's own CLI output at the flipped tree, 2026-12-19) ===
+
+--- pnpm run docs:validate ---
+
+> erp-platform@0.1.0 docs:validate /home/z/ERP_Sys
+> python3 scripts/validate_docs.py
+
+PASS  1a. all relative links resolve
+PASS  1b. 13 extracted manifests parse with industry.* ids
+PASS  2. phase refs within 001-065 (v3.0) and canon client labels (desktop=021/android=022)
+PASS  3a. DEF-001 per-type money patterns present (API_CONVENTIONS §7)
+PASS  3b. DEF-001 ADR-0009 corrected (blanket 1,8 regex gone from money line)
+PASS  3c. DEF-004 enums registered (VAT_PLANNED_EINVOICING + FAILED)
+PASS  3d. DEF-007 permission keys follow ownership (sales.receipts / purchasing.payments in matrix)
+PASS  3e. DEF-007 no residual treasury.receipts./treasury.payments. permission keys
+PASS  3f. DEF-006 no residual CASH_BANK purpose key (outside the defect-log descriptions)
+PASS  3g. DEF-006 OPENING_EQUITY purpose registered
+PASS  3h. DEF-008 canonical machine ids in template index
+PASS  3i. DEF-009 validation-report count corrected
+PASS  3j. DEF-010 deferred balance trigger present
+PASS  3k. CD-05 marketing rule present
+PASS  3l. CD-04 login idempotency exclusion present
+PASS  3m. CD-10 status badge binding present
+PASS  3n. CD-03 tafqit present
+PASS  3o. CD-01 effect-matrix gate present
+PASS  3p. CD-11 costing-picking decoupling present
+PASS  3q. AD-17 ADR-0017 present and indexed
+PASS  3r. PHASE-052 BUSINESS_WORKFLOWS present with the engine laws
+PASS  3s. PHASE-055 public-platform canon present (the four docs + INV-040 + the catalogs)
+PASS  4a. authoritative consolidated documents exist
+PASS  4b. ADR set 0001..0021 complete
+PASS  4c. 68 phase documents present (34 baseline + 31 v3.0 + 3 v3.1)
+INFO  total markdown files under docs/: 499
+PASS  4d. EXPANSION_REGISTER present with ED-01..ED-19
+PASS  4e. six v2.0 modules present in FEATURE_CATALOG
+PASS  4f. v2.0 entities present in ENTITY_CATALOG
+PASS  4g. v2.0 decision records + ADR-0018 present and indexed
+PASS  4h. PHASE-026..034 present with 8 canonical headings
+PASS  4i. v2.0 cross-references registered (G-21..32, INV-023..26, BR-041..056, reports, perms, nav)
+PASS  8a. v3.0/v3.1 register + roadmap present (CR-01..CR-48, phases 035..068)
+PASS  8b. PHASE-035..068 present with 8 canonical headings + planned status
+PASS  8c. the three first-round audit reports + the two v3.1 layer files + the v3.2 residual file preserved under planning/gap-analysis/
+PASS  8d. v3.2 residual-layer artifacts (Layer-3 file R-01..R-15 + directive + CR-49..52 + roadmap §6.5/548)
+
+35/35 checks passed.
+
+--- pnpm run check:id-ledger ---
+
+> erp-platform@0.1.0 check:id-ledger /home/z/ERP_Sys
+> tsx scripts/check-id-ledger.ts
+
+[check-id-ledger] implemented: G 83 · INV 45 · BR 113 | reservations: 9 phases, 0 ids | phase docs scanned: 68 (95 claim ids, 2517 reference ids)
+[check-id-ledger] 0 errors, 0 warning(s) — OK
+
+--- pnpm run check:permissions-drift ---
+
+> erp-platform@0.1.0 check:permissions-drift /home/z/ERP_Sys
+> tsx scripts/check-permissions-drift.ts
+
+[permissions-drift] OK — matrix 494 keys, seed 494 keys
+
+--- pnpm run check:i18n-parity ---
+
+> erp-platform@0.1.0 check:i18n-parity /home/z/ERP_Sys
+> tsx scripts/check-i18n-parity.ts
+
+== i18n key parity: ar=12072 keys, en=12072 keys ==
+ar/en catalogs at 100% key parity; no empty values.
+
+--- pnpm run check:mobile-i18n ---
+
+> erp-platform@0.1.0 check:mobile-i18n /home/z/ERP_Sys
+> tsx scripts/check-mobile-i18n-parity.ts
+
+== mobile i18n parity: ar=371 keys, en=371 keys ==
+ar/en mobile catalogs at 100% key parity; no empty values.
+
+--- pnpm run check:capabilities-matrix ---
+
+> erp-platform@0.1.0 check:capabilities-matrix /home/z/ERP_Sys
+> tsx scripts/check-capabilities-matrix.ts
+
+== offline capabilities cross-check: OFFLINE_CAPABILITIES_MATRIX §2 (47 rows, ✓ 11) × SYNC_CAPABILITY_FIXTURE (42 rows: implemented 42, deferred-annotations 0) ==
+#   operation                                                 row status        pos-terminal     desktop          android-field    android-personal 
+#1  POS sale (cash/card at counter)                           PASS              PASS(016)        —                —                —                
+#2  POS return/refund against receipt                         PASS              PASS(016)        —                —                —                
+#3  Cashier shift open/close (float, count)                   PASS              PASS(016)        —                —                —                
+#4  Items / barcodes / prices lookup                          PASS              PASS(016)        PASS(021)        PASS(022)        —                
+#5  Price list view                                           PASS              PASS(016)        PASS(021)        PASS(022)        —                
+#6  Sales invoice draft (back office)                         PASS              —                PASS(020)        PASS(022)        —                
+#7  Quotation draft                                           PASS              —                PASS(021)        PASS(022)        —                
+#8  Receipt — POS cash collection                             PASS              PASS(016)        —                —                —                
+#9  Receipt — field collection (van route)                    PASS              —                —                PASS(022)        —                
+#10 Delivery note                                             PASS              —                PASS(021)        —                —                
+#11 Stock count entry (lines as counted)                      PASS              DEFERRED(022)    PASS(021)        PASS(022)        —                
+#12 Van load / unload confirmation                            PASS              —                —                PASS(022)        —                
+#13 Customer statement view                                   PASS              —                DEFERRED(022)    PASS(022)        PASS(022)        
+#14 Invoice view (issued, own documents)                      PASS              —                DEFERRED(022)    PASS(022)        PASS(022)        
+#15 Journal entry (manual)                                    n/a (online-only) —                online-only      —                —                
+#16 Approval (any document)                                   n/a (online-only) —                online-only      online-only      —                
+#17 Posting (finalization)                                    n/a (online-only) —                online-only      —                —                
+#18 Period close / open / lock                                n/a (online-only) —                online-only      —                —                
+#19 Tax submission (e-invoice clearance/reporting, VAT return)n/a (online-only) —                online-only      —                —                
+#20 Admin actions (users, roles, plans, entitlements)         n/a (online-only) —                online-only      —                —                
+#21 Partner edit — contact fields (phone, email, address)     PASS              —                PASS(020)        PASS(022)        —                
+#22 Partner edit — constrained fields (credit limit, terms, s…n/a (online-only) —                online-only      —                —                
+#23 Partner create (new walk-in / route customer)             PASS              PASS(016)        PASS(021)        PASS(022)        —                
+#24 Item edit / create                                        n/a (online-only) —                online-only      —                —                
+#25 Expense entry (field/back office)                         PASS              —                PASS(021)        PASS(022)        —                
+#26 Stock transfer draft                                      PASS              —                PASS(021)        —                —                
+#27 Credit note (van return from customer)                    PASS              —                —                PASS(022)        —                
+#28 Personal-account online payment                           n/a (online-only) —                —                —                online-only      
+#29 Notifications / message read state                        PASS              —                —                —                PASS(022)        
+#30 Reports / financial statements                            n/a (online-only) —                online-only      online-only      —                
+#31 POS on-account (credit) sale to known customer            PASS              PASS(016)        —                —                —                
+#32 Reprint of an already-POSTED receipt/invoice              PASS              PASS(016)        PASS(021)        —                —                
+#33 Master-data search (items, partners)                      PASS              PASS(016)        PASS(021)        PASS(022)        —                
+#34 Cash transfer / drawer drop                               PASS              —                PASS(021)        —                —                
+#35 Serial/IMEI or batch capture on sale line (where tracked) PASS              PASS(016)        —                PASS(022)        —                
+#36 Tenant settings / numbering policy / CoA changes          n/a (online-only) —                online-only      —                —                
+#37 Budget & variance view                                    DEFERRED(028)     —                DEFERRED(028)    —                —                
+#38 Budget create / approve / activate                        n/a (online-only) —                online-only      —                —                
+#39 Fixed assets (register, depreciation runs, revaluation, d…n/a (online-only) —                online-only      —                —                
+#40 Cheques & notes (create, endorse, deposit, dishonor, disc…n/a (online-only) —                online-only      —                —                
+#41 Installment plan schedule view                            DEFERRED(027)     —                DEFERRED(027)    DEFERRED(027)    —                
+#42 Installment collection (receipt against an installment li…DEFERRED(027)     —                DEFERRED(027)    DEFERRED(027)    —                
+#43 Payroll (employees, structures, runs, loans, EOS)         n/a (online-only) —                online-only      —                —                
+#44 Consolidation (groups, eliminations, runs, consolidated s…n/a (online-only) —                online-only      —                —                
+#45 AI surfaces (copilot, supplier-invoice OCR queue/review, …n/a (online-only) —                online-only      —                —                
+#46 Growth family (referrals, partner program/portal, telemet…n/a (online-only) —                online-only      —                —                
+#47 IFRS Advanced Compliance I family (related parties, gover…n/a (online-only) —                online-only      —                —                
+rows: PASS 25 · DEFERRED 3 · n/a 19 — cells: PASS 42 · DEFERRED 8 (annotated 0 + matrix-derived 8) · online-only 21 · — 117
+capabilities matrix and fixture agree: every implemented claim carries a gate, every ✓ row has a fixture row, every deferral is annotated.
+
+35/35 checks passed.
