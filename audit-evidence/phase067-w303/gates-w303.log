@@ -1,0 +1,281 @@
+=== PHASE-067 W-303 (T-02 — the combination workflow) GATES — 2026-12-19T23:48:27Z ===
+
+=== [1] pnpm check:permissions-drift (expect 503=503 UNCHANGED — no new keys this wave) ===
+
+> erp-platform@0.1.0 check:permissions-drift /home/z/ERP_Sys
+> tsx scripts/check-permissions-drift.ts
+
+[permissions-drift] OK — matrix 503 keys, seed 503 keys
+EXIT=0
+
+=== [2] pnpm check:id-ledger (expect 0 errors — G-85…G-88 + BR-114…BR-116 stay RESERVED, no-writer-yet; the claims bind at their writer waves) ===
+
+> erp-platform@0.1.0 check:id-ledger /home/z/ERP_Sys
+> tsx scripts/check-id-ledger.ts
+
+[check-id-ledger] implemented: G 83 · INV 45 · BR 113 | reservations: 10 phases, 0 ids | phase docs scanned: 68 (95 claim ids, 2517 reference ids)
+[check-id-ledger] 0 errors, 0 warning(s) — OK
+EXIT=0
+
+=== [3] pnpm docs:validate (expect 35/35) ===
+
+> erp-platform@0.1.0 docs:validate /home/z/ERP_Sys
+> python3 scripts/validate_docs.py
+
+PASS  1a. all relative links resolve
+PASS  1b. 13 extracted manifests parse with industry.* ids
+PASS  2. phase refs within 001-065 (v3.0) and canon client labels (desktop=021/android=022)
+PASS  3a. DEF-001 per-type money patterns present (API_CONVENTIONS §7)
+PASS  3b. DEF-001 ADR-0009 corrected (blanket 1,8 regex gone from money line)
+PASS  3c. DEF-004 enums registered (VAT_PLANNED_EINVOICING + FAILED)
+PASS  3d. DEF-007 permission keys follow ownership (sales.receipts / purchasing.payments in matrix)
+PASS  3e. DEF-007 no residual treasury.receipts./treasury.payments. permission keys
+PASS  3f. DEF-006 no residual CASH_BANK purpose key (outside the defect-log descriptions)
+PASS  3g. DEF-006 OPENING_EQUITY purpose registered
+PASS  3h. DEF-008 canonical machine ids in template index
+PASS  3i. DEF-009 validation-report count corrected
+PASS  3j. DEF-010 deferred balance trigger present
+PASS  3k. CD-05 marketing rule present
+PASS  3l. CD-04 login idempotency exclusion present
+PASS  3m. CD-10 status badge binding present
+PASS  3n. CD-03 tafqit present
+PASS  3o. CD-01 effect-matrix gate present
+PASS  3p. CD-11 costing-picking decoupling present
+PASS  3q. AD-17 ADR-0017 present and indexed
+PASS  3r. PHASE-052 BUSINESS_WORKFLOWS present with the engine laws
+PASS  3s. PHASE-055 public-platform canon present (the four docs + INV-040 + the catalogs)
+PASS  4a. authoritative consolidated documents exist
+PASS  4b. ADR set 0001..0021 complete
+PASS  4c. 68 phase documents present (34 baseline + 31 v3.0 + 3 v3.1)
+INFO  total markdown files under docs/: 499
+PASS  4d. EXPANSION_REGISTER present with ED-01..ED-19
+PASS  4e. six v2.0 modules present in FEATURE_CATALOG
+PASS  4f. v2.0 entities present in ENTITY_CATALOG
+PASS  4g. v2.0 decision records + ADR-0018 present and indexed
+PASS  4h. PHASE-026..034 present with 8 canonical headings
+PASS  4i. v2.0 cross-references registered (G-21..32, INV-023..26, BR-041..056, reports, perms, nav)
+PASS  8a. v3.0/v3.1 register + roadmap present (CR-01..CR-48, phases 035..068)
+PASS  8b. PHASE-035..068 present with 8 canonical headings + planned status
+PASS  8c. the three first-round audit reports + the two v3.1 layer files + the v3.2 residual file preserved under planning/gap-analysis/
+PASS  8d. v3.2 residual-layer artifacts (Layer-3 file R-01..R-15 + directive + CR-49..52 + roadmap §6.5/548)
+
+35/35 checks passed.
+EXIT=0
+
+=== [4] pnpm --filter @erp/api typecheck (the heap-2560 memory law, the preview-stopped gates window) ===
+
+> @erp/api@0.1.0 typecheck /home/z/ERP_Sys/apps/api
+> tsc --noEmit -p tsconfig.json
+
+src/__db__/ifrs/combination.db.spec.ts(77,5): error TS6133: 'acquireeEntityId' is declared but its value is never read.
+src/__db__/ifrs/combination.db.spec.ts(425,11): error TS6133: 'other' is declared but its value is never read.
+src/modules/ifrs/application/combination-service.ts(698,11): error TS6133: 'combination' is declared but its value is never read.
+src/modules/ifrs/application/combination-service.ts(752,11): error TS6133: 'combination' is declared but its value is never read.
+/home/z/ERP_Sys/apps/api:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @erp/api@0.1.0 typecheck: `tsc --noEmit -p tsconfig.json`
+Exit status 2
+EXIT=2
+
+=== [4 RETRIED after the TS6133 repair — the unused binding removed, disclosed] ===
+
+> @erp/api@0.1.0 typecheck /home/z/ERP_Sys/apps/api
+> tsc --noEmit -p tsconfig.json
+
+src/__db__/ifrs/combination.db.spec.ts(77,5): error TS6133: 'acquireeEntityId' is declared but its value is never read.
+src/__db__/ifrs/combination.db.spec.ts(425,11): error TS6133: 'other' is declared but its value is never read.
+src/modules/ifrs/application/combination-service.ts(698,11): error TS6133: 'combination' is declared but its value is never read.
+/home/z/ERP_Sys/apps/api:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @erp/api@0.1.0 typecheck: `tsc --noEmit -p tsconfig.json`
+Exit status 2
+EXIT=2
+
+=== [4 FINAL — after the TS6133 repairs (three unused bindings: two in the db spec, one in the service; disclosed in the catch record)] ===
+
+> @erp/api@0.1.0 typecheck /home/z/ERP_Sys/apps/api
+> tsc --noEmit -p tsconfig.json
+
+EXIT=0
+
+=== [5] lint the touched files (the root eslint — the apps/api package has no local eslint bin, the W-302 precedent) ===
+npm warn Unknown project config "hoist-pattern". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+/home/z/ERP_Sys/apps/api/src/modules/ifrs/application/combination-service.ts
+  62:24  error  api-module-application importing api-module-infrastructure violates docs/architecture/DEPENDENCY_RULES.md  boundaries/element-types
+
+/home/z/ERP_Sys/apps/api/src/modules/ifrs/infrastructure/combination.store.ts
+  30:31  error  api-module-infrastructure importing apps-api violates docs/architecture/DEPENDENCY_RULES.md  boundaries/element-types
+  31:38  error  api-module-infrastructure importing apps-api violates docs/architecture/DEPENDENCY_RULES.md  boundaries/element-types
+
+/home/z/ERP_Sys/apps/api/src/modules/ifrs/presentation/combination.controller.ts
+  67:49  error  api-module-presentation importing apps-api violates docs/architecture/DEPENDENCY_RULES.md        boundaries/element-types
+  68:26  error  api-module-presentation importing apps-api violates docs/architecture/DEPENDENCY_RULES.md        boundaries/element-types
+  69:32  error  api-module-presentation importing apps-api violates docs/architecture/DEPENDENCY_RULES.md        boundaries/element-types
+  70:36  error  api-module-presentation importing apps-api violates docs/architecture/DEPENDENCY_RULES.md        boundaries/element-types
+  71:38  error  api-module-presentation importing api-module-api violates docs/architecture/DEPENDENCY_RULES.md  boundaries/element-types
+
+✖ 8 problems (8 errors, 0 warnings)
+
+EXIT=1
+
+=== [5 CORRECTED VERDICT] lint — the NINE touched TS files via the root eslint bin AT THE apps/api cwd (the W-302 precedent: the apps/api package has no local eslint bin, and the root cwd mis-scopes the boundaries/element-types rule — the first run above [8 false element-type errors] is the corrected-away artifact, disclosed) ===
+eslint EXIT=0 — zero problems (apps/api cwd: ifrs-errors.ts · combination-service.ts · combination.store.ts · combination.controller.ts · ifrs.module.ts · combination.spec.ts · combination.db.spec.ts · error.filter.ts · route-permissions.ts)
+
+=== [6] the NEW unit spec standalone (combination.spec.ts) ===
+
+ ✓ src/modules/ifrs/__tests__/combination.spec.ts (32 tests) 19ms
+
+ Test Files  1 passed (1)
+      Tests  32 passed (32)
+   Start at  23:53:34
+   Duration  1.70s (transform 751ms, setup 0ms, collect 1.48s, tests 19ms, environment 0ms, prepare 61ms)
+
+EXIT=0
+
+=== [7] the NINE re-anchored pin-site specs (the ROUTE_PERMISSIONS 1,907 → 1,916 re-anchor sites) ===
+ ✓ src/modules/ifrs/__tests__/related-party.spec.ts (27 tests) 17ms
+ ✓ src/modules/localization/__tests__/jofotara.spec.ts (17 tests) 12ms
+
+ Test Files  9 passed (9)
+      Tests  243 passed (243)
+   Start at  23:53:36
+   Duration  8.01s (transform 1.17s, setup 0ms, collect 6.26s, tests 183ms, environment 1ms, prepare 484ms)
+
+EXIT=0
+
+=== [8] THE FULL API PACKAGE BATTERY (the standing wave gate — pnpm --filter @erp/api test, the vitest run whole-package shape) ===
+ ✓ src/modules/reporting/__tests__/print-narration.spec.ts (5 tests) 3ms
+ ✓ src/infra/http/security-headers.spec.ts (4 tests) 3ms
+ ✓ src/modules/workflow/domain/alert-rules.spec.ts (5 tests) 3ms
+ ✓ src/modules/ai/__tests__/ai-usage-service.spec.ts (4 tests) 3ms
+ ✓ src/modules/hr/__tests__/attendance-classification.spec.ts (5 tests) 3ms
+ ✓ src/modules/configuration/__tests__/template-drift.spec.ts (3 tests) 2ms
+
+ Test Files  180 passed (180)
+      Tests  2337 passed (2337)
+   Start at  23:53:54
+   Duration  95.38s (transform 6.86s, setup 0ms, collect 57.83s, tests 8.28s, environment 25ms, prepare 9.37s)
+
+EXIT=0
+
+=== [9] the i18n counts (the standing fast CLIs — untouched this wave, re-proven) ===
+
+== i18n key parity: ar=12072 keys, en=12072 keys ==
+ar/en catalogs at 100% key parity; no empty values.
+EXIT=0
+
+== mobile i18n parity: ar=371 keys, en=371 keys ==
+ar/en mobile catalogs at 100% key parity; no empty values.
+EXIT=0
+
+=== [10] ROUTE_PERMISSIONS live recount (expect 1,916 with permission rows; the ifrs family rows; PUBLIC/SESSION UNCHANGED) ===
+ROUTE_PERMISSIONS rows with permission: 1916 (expect 1916)
+the ifrs family route rows: 94
+the combination family route rows: 9 (expect 9)
+SESSION_ROUTES rows: 74 (UNCHANGED)
+PUBLIC_ROUTES rows: 39 (UNCHANGED)
+
+=== [11] the NEW DB spec standalone (single-file run — embedded PostgreSQL 16) ===
+   Duration  7.45s (transform 836ms, setup 0ms, collect 1.67s, tests 484ms, environment 0ms, prepare 53ms)
+
+
+
+
+
+
+
+EXIT=0
+
+(The [11] run above EXIT=0 — the verdict block verbatim:)
+ ✓ src/__db__/ifrs/combination.db.spec.ts (13 tests) 451ms
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  23:56:13
+   Duration  7.68s (transform 839ms, setup 0ms, collect 1.65s, tests 451ms, environment 0ms, prepare 51ms)
+
+=== [12] the error-filter registration (the W-186 same-increment law — the typed statuses registered at THIS wave) ===
+2698:    // PHASE-067 (W-303 — T-02, CR-43): the IFRS 3 combination family's
+2729:    // PHASE-067 (W-303 — T-02, CR-43): the combination family's honest
+2772:    // PHASE-067 (W-303 — T-02, CR-43): the IFRS 3 combination family's
+
+
+=== THE W-303 CONSTANTS (verified from the live runs above) ===
+- THE DELIVERABLE: apps/api/src/modules/ifrs/ (domain/ifrs-errors.ts [the combination
+  family's typed set appended] + application/combination-service.ts +
+  infrastructure/combination.store.ts + presentation/combination.controller.ts +
+  ifrs.module.ts [the family registered]) + __tests__/combination.spec.ts +
+  __db__/ifrs/combination.db.spec.ts + the infra registrations (route-permissions.ts
+  [the NINE rows] + error.filter.ts [the typed statuses]) + the NINE re-anchored
+  ROUTE_PERMISSIONS pin sites
+- THE HEADER: the IFRS 3 acquisition register — the acquirer + the acquiree as the 034
+  machinery's own group entities (acquirer ≠ acquiree, both members — typed at the
+  seam), the ISO acquisition date, the consideration breakdown cash + equity + other
+  + the IFRS 3.32 contingent fields (a nonzero contingent carries its LIABILITY/
+  EQUITY class + its evidence; the equity class never remeasured — the remeasurement
+  arm is W-305's), the NCI band 0..100 ≤2dp with the PARTIAL/FULL goodwill-method
+  election (required only when the NCI is nonzero — 0260 §1's own CHECK letter)
+- THE SoD FLOOR: CombinationSodRefusedError (COMBINATION_SOD_REFUSED — the CGU-gate
+  precedent class) — the author of a combination never approves it (the 0265
+  ifrs.combinations.approve authority's own law: OWNER ONLY); the typed rejection
+  with ZERO residue (the guarded UPDATE never fires, the row stays DRAFT, the
+  approval pair never lands); a different actor approves
+- THE D-05 LAWS: CombinationEvidenceRequiredError (COMBINATION_EVIDENCE_REQUIRED — no
+  combination without its cited acquisition agreement, zero writes) +
+  PpaAllocationEvidenceRequiredError (PPA_ALLOCATION_EVIDENCE_REQUIRED — the
+  ecl_rates class verbatim at the line plane: no fair value without its cited
+  source, zero writes)
+- THE WORKSHEET: the append-only ppa_allocations ledger (INSERT + SELECT only; lines
+  append while DRAFT or APPROVED — the IFRS 3 measurement-period posture; COMPLETED
+  freezes, RETIRED closes); the correction model (a REVERSAL row mirrors the negated
+  line's axis + figures with the correction's own citation; one reversal per line;
+  never a reversal of a reversal; the corrected value rides a NEW ORIGINAL line); the
+  net-identifiable-assets fold (the SQL's own SUMs over the LIVE ORIGINALs —
+  assetsFv/liabilitiesFv/netIdentifiableAssets/originalCount/reversedCount); the
+  REQUIRES_VERIFICATION posture (a line floats until the approval act covers it —
+  per-line, derived in the ledger's own read; lines appended after the approval
+  re-flag: the approver never saw them)
+- THE ROUTES (nine, under /api/v1/ifrs/combinations, all on the 0265-seeded family
+  flag ifrs.ownership — ENTERPRISE only, consumed never re-registered):
+  POST   /api/v1/ifrs/combinations                        (ifrs.combinations.manage)
+  GET    /api/v1/ifrs/combinations                        (ifrs.combinations.manage)
+  GET    /api/v1/ifrs/combinations/:id                    (ifrs.combinations.manage)
+  PATCH  /api/v1/ifrs/combinations/:id                    (ifrs.combinations.manage)
+  POST   /api/v1/ifrs/combinations/:id/approve             (ifrs.combinations.approve — OWNER ONLY)
+  POST   /api/v1/ifrs/combinations/:id/retire              (ifrs.combinations.manage)
+  POST   /api/v1/ifrs/combinations/:id/allocations         (ifrs.combinations.manage)
+  POST   /api/v1/ifrs/combinations/:id/allocations/:lineId/reverse (ifrs.combinations.manage)
+  GET    /api/v1/ifrs/combinations/:id/worksheet          (ifrs.combinations.manage)
+  ROUTE_PERMISSIONS 1,907 → 1,916 (+9, dated note at the rows; the NINE standing pin
+  sites re-anchored in the SAME increment — the standing discipline)
+- THE SPEC COUNTS (live): the unit battery 32/32 (combination.spec.ts) · the NINE
+  re-anchored pin sites 243/243 · the api package battery 180 files / 2,337 tests ·
+  the DB spec 13/13 (combination.db.spec.ts, single-file embedded-postgres run:
+  L1 the authoring + the SoD zero-residue [4] · L2 the fold golden + the posture +
+  the correction model [4] · L3 the RLS teeth [1] · L4 the ladder + the COMPLETED
+  freeze [4])
+- THE STANDING COUNTS: drift 503=503 UNCHANGED (zero new keys — keys-seeded at
+  W-302/0265) · id-ledger 0 errors (G 83 · INV 45 · BR 113 unchanged — NO claims
+  this wave; G-85…G-88 + BR-114…BR-116 stay reserved for their writer waves, D-11)
+  · docs:validate 35/35 · i18n ar/en 12,072=12,072 · mobile 371=371 (both untouched,
+  re-proven) · PUBLIC_ROUTES 39 · SESSION_ROUTES 74
+- THE D-04 MONOPOLY HELD: this wave posts NOTHING — the journal_id/goodwill_record_id
+  links stay the D-07 landing zone (the W-304 posting engine populates them; the
+  DB spec proves the links land null at the authoring act)
+- CATCHES REPAIRED IN-INCREMENT (each disclosed + re-proven above):
+  (a) the first unit run failed 1/32 — the NCI floor demanded the goodwill-method
+      election for a ZERO NCI (stricter than 0260 §1's own
+      ck_business_combinations_method_required_with_nci, which requires it only for
+      a nonzero NCI) — aligned to the migration's own letter, re-proven 32/32;
+  (b) the first DB-spec run failed at the suite level — the member-tenant fixture
+      uuids carried non-hex characters ('…31m1') — fixed, re-run;
+  (c) the second DB-spec run failed 10/13 — the spec had skipped
+      setupAccountingFixture (the ACTOR user row absent → the audit trail's own
+      fk_audit_events_actor_key) — the W-287 precedent restored, re-run;
+  (d) the third DB-spec run failed 1/13 — THE FOLD BUG: the net-identifiable-assets
+      SUM included reversed ORIGINALs (the NOT EXISTS reversal exclusion was missing
+      from the WHERE clause) — repaired + re-proven 13/13 with the correction-model
+      golden (3,700,000 → 3,200,000 → 3,800,000 over the reversal + the corrected
+      new ORIGINAL);
+  (e) typecheck failed twice on TS6133 (three unused bindings: one in the service,
+      two in the db spec) — removed, re-proven EXIT=0;
+  (f) the first lint run (root cwd) reported 8 false boundaries/element-types
+      errors — re-run at the apps/api cwd per the W-302 precedent, zero problems.

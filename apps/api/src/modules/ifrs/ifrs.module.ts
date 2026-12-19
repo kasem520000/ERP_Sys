@@ -80,6 +80,22 @@
  * ifrs.provision-movements contract's own feed, never a second
  * provisions ledger]).
  *
+ * PHASE-067 (W-303 — T-02, CR-43): THE IFRS 3 COMBINATION FAMILY
+ * joins — CombinationService + CombinationController (the acquisition
+ * register: the IFRS 3 header with the consideration breakdown +
+ * the contingent-consideration fields [the IFRS 3.32 liability/
+ * equity class — the equity class never remeasured] + **THE PPA
+ * ALLOCATION WORKSHEET** [the append-only ppa_allocations ledger with
+ * the D-05 REQUIRES_VERIFICATION law at the line floor — no fair
+ * value without its cited source, the ecl_rates class verbatim] +
+ * **THE SoD APPROVAL FLOOR** [the author ≠ the approver on the
+ * 0265-seeded ifrs.combinations.approve key — the typed rejection
+ * with ZERO residue] + the net-identifiable-assets fold as the W-304
+ * posting engine's own feed). The family posts NOTHING at this wave
+ * (the D-04 monopoly: the combination entry + the consolidation
+ * entry are the W-304 engine's own acts through the standing
+ * PostingService).
+ *
  * THE IMPORT LAW (the localization module's own precedent): the family
  * now carries THREE module imports — TaxModule, whose exported
  * TaxStatementsService (the 054 TP extract feed, X-13) is the
@@ -116,6 +132,7 @@ import { GoodwillService } from "./application/goodwill-service";
 import { ProvisionsService } from "./application/provisions-service";
 import { GoingConcernService } from "./application/going-concern-service";
 import { EclService } from "./application/ecl-service";
+import { CombinationService } from "./application/combination-service";
 import { RelatedPartyController } from "./presentation/related-party.controller";
 import { GrantsController } from "./presentation/grants.controller";
 import { AssetExtensionsController } from "./presentation/asset-extensions.controller";
@@ -127,6 +144,7 @@ import {
 } from "./presentation/provisions.controller";
 import { GoingConcernController } from "./presentation/going-concern.controller";
 import { EclController } from "./presentation/ecl.controller";
+import { CombinationController } from "./presentation/combination.controller";
 
 @Module({
   imports: [AccountingModule, AuditModule, TaxModule, FixedAssetsModule],
@@ -141,6 +159,7 @@ import { EclController } from "./presentation/ecl.controller";
     ContingenciesController,
     GoingConcernController,
     EclController,
+    CombinationController,
   ],
   providers: [
     RelatedPartyService,
@@ -152,6 +171,7 @@ import { EclController } from "./presentation/ecl.controller";
     ProvisionsService,
     GoingConcernService,
     EclService,
+    CombinationService,
   ],
   exports: [
     RelatedPartyService,

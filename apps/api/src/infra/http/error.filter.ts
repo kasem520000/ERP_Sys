@@ -865,6 +865,22 @@ import {
   EclRunEvidenceMissingError,
   EclRunNoOpError,
   EclRunNotFoundError,
+  CombinationCodeInvalidError,
+  CombinationCodeConflictError,
+  CombinationPartiesInvalidError,
+  CombinationDateInvalidError,
+  CombinationAmountInvalidError,
+  CombinationContingentInvalidError,
+  CombinationNciInvalidError,
+  CombinationEvidenceRequiredError,
+  CombinationSodRefusedError,
+  CombinationStatusInvalidError,
+  CombinationNotFoundError,
+  PpaAllocationInvalidError,
+  PpaAllocationEvidenceRequiredError,
+  PpaAllocationStatusError,
+  PpaReversalInvalidError,
+  PpaAllocationNotFoundError,
   HfsAmountInvalidError,
   HfsClockExpiredError,
   HfsCriteriaIncompleteError,
@@ -2678,7 +2694,24 @@ function domainStatus(error: DomainError): number {
     error instanceof GoingConcernChecklistIncompleteError ||
     error instanceof GoingConcernDisclosureDraftRequiredError ||
     error instanceof EclRateConflictError ||
-    error instanceof EclRunCodeConflictError
+    error instanceof EclRunCodeConflictError ||
+    // PHASE-067 (W-303 — T-02, CR-43): the IFRS 3 combination family's
+    // conflict set (the W-186 same-increment law at the TENTH ifrs
+    // wave) — the register's uq (tenant, code) conflict + **THE SoD
+    // REFUSAL** (the author of a combination never approves it — the
+    // 0265 ifrs.combinations.approve authority's own law: arbitrary
+    // allocations distort goodwill; the typed rejection with ZERO
+    // residue, the row stays DRAFT) + the status ladder (COMPLETED is
+    // the W-304 engine's own flip, RETIRED never re-enters) + the
+    // worksheet's state floor (a COMPLETED combination's worksheet is
+    // FROZEN — posted facts) + the correction model's shape floor (a
+    // REVERSAL references a not-already-reversed ORIGINAL of the same
+    // combination).
+    error instanceof CombinationCodeConflictError ||
+    error instanceof CombinationSodRefusedError ||
+    error instanceof CombinationStatusInvalidError ||
+    error instanceof PpaAllocationStatusError ||
+    error instanceof PpaReversalInvalidError
   ) {
     return HttpStatus.CONFLICT;
   }
@@ -2692,7 +2725,11 @@ function domainStatus(error: DomainError): number {
     error instanceof ContingencyNotFoundError ||
     error instanceof GoingConcernNotFoundError ||
     error instanceof EclRateNotFoundError ||
-    error instanceof EclRunNotFoundError
+    error instanceof EclRunNotFoundError ||
+    // PHASE-067 (W-303 — T-02, CR-43): the combination family's honest
+    // not-founds (A7 parity — the combination + the PPA line planes).
+    error instanceof CombinationNotFoundError ||
+    error instanceof PpaAllocationNotFoundError
   ) {
     return HttpStatus.NOT_FOUND;
   }
@@ -2731,7 +2768,28 @@ function domainStatus(error: DomainError): number {
     error instanceof EclRunCodeInvalidError ||
     error instanceof EclRunAsOfInvalidError ||
     error instanceof EclRunEvidenceMissingError ||
-    error instanceof EclRunNoOpError
+    error instanceof EclRunNoOpError ||
+    // PHASE-067 (W-303 — T-02, CR-43): the IFRS 3 combination family's
+    // input floors (422) — the header's own (the code shape, the
+    // acquirer ≠ acquiree parties law + the group-entity membership,
+    // the ISO acquisition date, the nonnegative ≤4dp consideration
+    // amounts, **THE IFRS 3.32 CONTINGENT SHAPE** [a nonzero contingent
+    // fair value carries its liability/equity class + its evidence],
+    // the NCI band with the PARTIAL/FULL goodwill-method election,
+    // **THE D-05 EVIDENCE LAW at the acquisition plane** [no combination
+    // without its cited agreement]) + the worksheet line's own (the
+    // closed ASSET/LIABILITY vocabulary, the nonnegative ≤4dp amounts,
+    // **THE D-05 WORKSHEET LAW at the line plane** — no fair value
+    // without its cited source, the ecl_rates class verbatim).
+    error instanceof CombinationCodeInvalidError ||
+    error instanceof CombinationPartiesInvalidError ||
+    error instanceof CombinationDateInvalidError ||
+    error instanceof CombinationAmountInvalidError ||
+    error instanceof CombinationContingentInvalidError ||
+    error instanceof CombinationNciInvalidError ||
+    error instanceof CombinationEvidenceRequiredError ||
+    error instanceof PpaAllocationInvalidError ||
+    error instanceof PpaAllocationEvidenceRequiredError
   ) {
     return HttpStatus.UNPROCESSABLE_ENTITY;
   }

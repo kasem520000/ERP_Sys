@@ -1,0 +1,487 @@
+/**
+ * PHASE-067 (W-303 — T-02, CR-43, L2-06/IFRS 3) — the combination store:
+ * the ONLY reader/writer of the 0260 business_combinations register + the
+ * 0260 ppa_allocations append-only worksheet ledger (the stores-before
+ * pattern; every query rides the ambient tenant UoW — RLS preserved by
+ * construction, the related-party.store precedent verbatim).
+ *
+ * THE SANCTIONED READ-ONLY PROBE (the islamic-finance store's cross-module
+ * read law): the parties' existence probe reads the 034 machinery's OWN
+ * group_entities register — the acquirer/acquiree are its members via the
+ * composite (id, tenant_id) FKs; the probe is read-only, never a second
+ * group register.
+ *
+ * THE D-03 REGISTER + LEDGER LAWS at the store floor:
+ * - the combination register carries RETIRED as a terminal UPDATE — this
+ *   store exposes NO delete function by construction; every status move
+ *   is a guarded UPDATE (the WHERE clause is the ladder's own floor);
+ * - the PPA ledger is APPEND-ONLY — INSERT + SELECT only, NO update
+ *   function, NO delete function (the 0260 grants floor: UPDATE/DELETE
+ *   grant-denied outright); corrections are REVERSAL rows referencing
+ *   the negated line, never edits;
+ * - the net identifiable assets are a SUM over the ledger (foldPpaTotals
+ *   — SQL's own SUM over the live ORIGINAL lines), never a mutated
+ *   column.
+ */
+import { sql } from "drizzle-orm";
+
+import { generateUuidV7 } from "@erp/domain-core";
+
+import { type TenantDb } from "../../../infra/db/client";
+import { requireTenantContext } from "../../../infra/db/tenant-context";
+
+function tenantTx(): TenantDb {
+  const context = requireTenantContext();
+  if (context.tx === undefined) {
+    throw new Error("ifrs combination store access requires an ambient tenant scope");
+  }
+  return context.tx;
+}
+
+/** The register's status ladder (0260 §1's CHECK vocabulary; COMPLETED is
+ * the W-304 posting engine's own flip, RETIRED the terminal). */
+export type CombinationStatus = "DRAFT" | "APPROVED" | "COMPLETED" | "RETIRED";
+
+/** The IFRS 3.32 contingent-consideration classification ladder (the
+ * equity class NEVER remeasured after acquisition — the liability class
+ * remeasures at W-305; 0260 §1's CHECK vocabulary). */
+export type ContingentClass = "LIABILITY" | "EQUITY";
+
+/** The goodwill-method election (0260 §1's CHECK vocabulary — PARTIAL is
+ * consistent with the 066 register, D-07/D-10). */
+export type GoodwillMethod = "PARTIAL" | "FULL";
+
+/** The worksheet line's closed type vocabulary (0260 §2's CHECK). */
+export type PpaAllocationType = "ASSET" | "LIABILITY";
+
+/** The worksheet line's kind (0260 §2's CHECK: an ORIGINAL is a fact; a
+ * correction is a REVERSAL row referencing the line it negates). */
+export type PpaLineKind = "ORIGINAL" | "REVERSAL";
+
+/** One combination header row (the register's own projection — every
+ * amount a canonical numeric string, never a JS float). */
+export interface CombinationRow {
+  id: string;
+  code: string;
+  acquirerEntityId: string;
+  acquireeEntityId: string;
+  acquisitionDate: string;
+  description: string;
+  cashConsideration: string;
+  equityConsideration: string;
+  otherConsideration: string;
+  contingentConsiderationFv: string;
+  contingentClass: ContingentClass | null;
+  contingentEvidence: string | null;
+  currencyCode: string;
+  nciPercentageAtAcquisition: string | null;
+  goodwillMethod: GoodwillMethod | null;
+  sourceEvidence: string;
+  approvedBy: string | null;
+  approvedAt: string | null;
+  /** The D-07 posting links (the W-304 engine's own writes — populated,
+   * never re-shaped by this wave). */
+  journalId: string | null;
+  goodwillRecordId: string | null;
+  status: CombinationStatus;
+  createdBy: string | null;
+  version: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+/** The alias-free column fragment (the W-287 lesson: the INSERT/UPDATE
+ * RETURNING clauses carry NO table alias — the SELECTs keep their own
+ * aliases where they need one). */
+const COMBINATION_COLUMNS = sql`id, code,
+  acquirer_entity_id AS "acquirerEntityId", acquiree_entity_id AS "acquireeEntityId",
+  acquisition_date::text AS "acquisitionDate", description,
+  cash_consideration::text AS "cashConsideration",
+  equity_consideration::text AS "equityConsideration",
+  other_consideration::text AS "otherConsideration",
+  contingent_consideration_fv::text AS "contingentConsiderationFv",
+  contingent_class AS "contingentClass", contingent_evidence AS "contingentEvidence",
+  currency_code AS "currencyCode",
+  nci_percentage_at_acquisition::text AS "nciPercentageAtAcquisition",
+  goodwill_method AS "goodwillMethod", source_evidence AS "sourceEvidence",
+  approved_by AS "approvedBy", approved_at::text AS "approvedAt",
+  journal_id AS "journalId", goodwill_record_id AS "goodwillRecordId",
+  status, created_by AS "createdBy", version,
+  created_at::text AS "createdAt", updated_at::text AS "updatedAt"`;
+
+export interface InsertCombinationInput {
+  code: string;
+  acquirerEntityId: string;
+  acquireeEntityId: string;
+  acquisitionDate: string;
+  description: string;
+  cashConsideration: string;
+  equityConsideration: string;
+  otherConsideration: string;
+  contingentConsiderationFv: string;
+  contingentClass: ContingentClass | null;
+  contingentEvidence: string | null;
+  currencyCode: string;
+  nciPercentageAtAcquisition: string | null;
+  goodwillMethod: GoodwillMethod | null;
+  sourceEvidence: string;
+  createdBy: string | null;
+}
+
+/** Inserts the register row as DRAFT under the ambient tenant GUC (the
+ * authoring act's own shape — the SoD approval is a DIFFERENT actor's
+ * act on a DIFFERENT key, never the insert's). */
+export async function insertCombination(
+  input: InsertCombinationInput,
+): Promise<CombinationRow> {
+  const rows = await tenantTx().execute(sql`
+    INSERT INTO business_combinations (
+      id, tenant_id, created_by, code, acquirer_entity_id, acquiree_entity_id,
+      acquisition_date, description, cash_consideration, equity_consideration,
+      other_consideration, contingent_consideration_fv, contingent_class,
+      contingent_evidence, currency_code, nci_percentage_at_acquisition,
+      goodwill_method, source_evidence, status
+    ) VALUES (
+      ${generateUuidV7()}, erp.current_tenant_id(), ${input.createdBy}, ${input.code},
+      ${input.acquirerEntityId}, ${input.acquireeEntityId}, ${input.acquisitionDate},
+      ${input.description}, ${input.cashConsideration}, ${input.equityConsideration},
+      ${input.otherConsideration}, ${input.contingentConsiderationFv}, ${input.contingentClass},
+      ${input.contingentEvidence}, ${input.currencyCode}, ${input.nciPercentageAtAcquisition},
+      ${input.goodwillMethod}, ${input.sourceEvidence}, 'DRAFT'
+    )
+    RETURNING ${COMBINATION_COLUMNS}
+  `);
+  return (rows.rows as unknown as CombinationRow[])[0]!;
+}
+
+/** The exact-code lookup (the create act's uq pre-check — the honest
+ * conflict typed at the service, never the 23505 surfaced raw). */
+export async function findCombinationByCode(
+  code: string,
+): Promise<CombinationRow | undefined> {
+  const rows = await tenantTx().execute(sql`
+    SELECT ${COMBINATION_COLUMNS} FROM business_combinations WHERE code = ${code} LIMIT 1
+  `);
+  return (rows.rows as unknown as CombinationRow[])[0];
+}
+
+export async function findCombinationById(
+  id: string,
+): Promise<CombinationRow | undefined> {
+  const rows = await tenantTx().execute(sql`
+    SELECT ${COMBINATION_COLUMNS} FROM business_combinations WHERE id = ${id} LIMIT 1
+  `);
+  return (rows.rows as unknown as CombinationRow[])[0];
+}
+
+/** The tenant's own combination board (the console listing + the
+ * approval watch list, newest first; the status filter a parameterized
+ * fragment — never a string splice). */
+export async function listCombinations(filter: {
+  status?: CombinationStatus;
+}): Promise<CombinationRow[]> {
+  const whereClause =
+    filter.status === undefined ? sql`` : sql` WHERE status = ${filter.status}`;
+  const rows = await tenantTx().execute(sql`
+    SELECT ${COMBINATION_COLUMNS} FROM business_combinations${whereClause}
+    ORDER BY created_at DESC
+  `);
+  return rows.rows as unknown as CombinationRow[];
+}
+
+export interface UpdateCombinationInput {
+  acquisitionDate?: string;
+  description?: string;
+  cashConsideration?: string;
+  equityConsideration?: string;
+  otherConsideration?: string;
+  contingentConsiderationFv?: string;
+  contingentClass?: ContingentClass | null;
+  contingentEvidence?: string | null;
+  currencyCode?: string;
+  nciPercentageAtAcquisition?: string | null;
+  goodwillMethod?: GoodwillMethod | null;
+  sourceEvidence?: string;
+}
+
+/**
+ * The DRAFT-only header edit (the authoring plane's own shape: an
+ * APPROVED row's facts are frozen — corrections are new combinations;
+ * the guarded WHERE clause holds the ladder). undefined = leave the
+ * column as-is; null = clear it (the explicit-undefined law).
+ */
+export async function updateCombination(
+  id: string,
+  input: UpdateCombinationInput,
+): Promise<CombinationRow | undefined> {
+  const rows = await tenantTx().execute(sql`
+    UPDATE business_combinations SET
+      acquisition_date = ${input.acquisitionDate === undefined ? sql`acquisition_date` : input.acquisitionDate},
+      description = ${input.description === undefined ? sql`description` : input.description},
+      cash_consideration = ${input.cashConsideration === undefined ? sql`cash_consideration` : input.cashConsideration},
+      equity_consideration = ${input.equityConsideration === undefined ? sql`equity_consideration` : input.equityConsideration},
+      other_consideration = ${input.otherConsideration === undefined ? sql`other_consideration` : input.otherConsideration},
+      contingent_consideration_fv = ${input.contingentConsiderationFv === undefined ? sql`contingent_consideration_fv` : input.contingentConsiderationFv},
+      contingent_class = ${input.contingentClass === undefined ? sql`contingent_class` : input.contingentClass},
+      contingent_evidence = ${input.contingentEvidence === undefined ? sql`contingent_evidence` : input.contingentEvidence},
+      currency_code = ${input.currencyCode === undefined ? sql`currency_code` : input.currencyCode},
+      nci_percentage_at_acquisition = ${input.nciPercentageAtAcquisition === undefined ? sql`nci_percentage_at_acquisition` : input.nciPercentageAtAcquisition},
+      goodwill_method = ${input.goodwillMethod === undefined ? sql`goodwill_method` : input.goodwillMethod},
+      source_evidence = ${input.sourceEvidence === undefined ? sql`source_evidence` : input.sourceEvidence},
+      updated_at = now(), version = version + 1
+    WHERE id = ${id} AND status = 'DRAFT'
+    RETURNING ${COMBINATION_COLUMNS}
+  `);
+  return (rows.rows as unknown as CombinationRow[])[0];
+}
+
+/**
+ * THE APPROVAL ACT's guarded move (DRAFT → APPROVED — the SoD service
+ * floor runs BEFORE this statement: the author never reaches it; the
+ * approval pair approved_by ⇔ approved_at lands atomically with the
+ * move [0260 §1's own CHECK]; a concurrent race falls to this WHERE as
+ * the final belt — no row comes back, the typed ladder verdict).
+ */
+export async function approveCombination(
+  id: string,
+  approverId: string,
+): Promise<CombinationRow | undefined> {
+  const rows = await tenantTx().execute(sql`
+    UPDATE business_combinations SET
+      status = 'APPROVED', approved_by = ${approverId}, approved_at = now(),
+      updated_at = now(), version = version + 1
+    WHERE id = ${id} AND status = 'DRAFT'
+    RETURNING ${COMBINATION_COLUMNS}
+  `);
+  return (rows.rows as unknown as CombinationRow[])[0];
+}
+
+/** The terminal move (DRAFT/APPROVED → RETIRED — the D-03 register law:
+ * the terminal is an UPDATE, never a delete; a retired combination
+ * never re-enters the ladder; COMPLETED rows never retire — the posted
+ * facts ride the engine's own class). */
+export async function retireCombination(
+  id: string,
+): Promise<CombinationRow | undefined> {
+  const rows = await tenantTx().execute(sql`
+    UPDATE business_combinations SET
+      status = 'RETIRED', updated_at = now(), version = version + 1
+    WHERE id = ${id} AND status IN ('DRAFT', 'APPROVED')
+    RETURNING ${COMBINATION_COLUMNS}
+  `);
+  return (rows.rows as unknown as CombinationRow[])[0];
+}
+
+// ---------------------------------------------------------------------------
+// THE PARTIES' EXISTENCE PROBE (the sanctioned read-only cross-module
+// read — the 034 machinery's OWN group_entities register; never a second
+// group register, never a platform read).
+// ---------------------------------------------------------------------------
+
+/** True when the id is a group entity of THIS tenant (the acquirer and
+ * the acquiree are the consolidation machinery's own members — the
+ * composite FK's own reading surfaced typed at the service, A7 parity
+ * for the foreign arm). */
+export async function groupEntityExists(entityId: string): Promise<boolean> {
+  const rows = await tenantTx().execute<{ exists: boolean }>(sql`
+    SELECT EXISTS (SELECT 1 FROM group_entities WHERE id = ${entityId}) AS exists
+  `);
+  return (rows.rows as unknown as { exists: boolean }[])[0]!.exists;
+}
+
+// ---------------------------------------------------------------------------
+// THE PPA ALLOCATION WORKSHEET LEDGER (D-03 — APPEND-ONLY: INSERT +
+// SELECT only; corrections are REVERSAL rows, never edits).
+// ---------------------------------------------------------------------------
+
+/** One worksheet line row (the ledger's own projection — every amount a
+ * canonical numeric string, never a JS float). */
+export interface PpaAllocationRow {
+  id: string;
+  combinationId: string;
+  lineKind: PpaLineKind;
+  reversesLineId: string | null;
+  assetLiabilityType: PpaAllocationType;
+  description: string;
+  carryingAmount: string;
+  fairValue: string;
+  sourceEvidence: string;
+  createdBy: string | null;
+  version: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+const PPA_COLUMNS = sql`id, combination_id AS "combinationId",
+  line_kind AS "lineKind", reverses_line_id AS "reversesLineId",
+  asset_liability_type AS "assetLiabilityType", description,
+  carrying_amount::text AS "carryingAmount", fair_value::text AS "fairValue",
+  source_evidence AS "sourceEvidence", created_by AS "createdBy", version,
+  created_at::text AS "createdAt", updated_at::text AS "updatedAt"`;
+
+export interface InsertPpaLineInput {
+  combinationId: string;
+  lineKind: PpaLineKind;
+  reversesLineId: string | null;
+  assetLiabilityType: PpaAllocationType;
+  description: string;
+  carryingAmount: string;
+  fairValue: string;
+  sourceEvidence: string;
+  createdBy: string | null;
+}
+
+/** Appends a worksheet line (an ORIGINAL fact or a REVERSAL correction —
+ * INSERT only, the append-only floor; the ledger's own kind + reversal
+ * shape laws live at the service seam, 0260 §2's CHECKs the final
+ * belt). */
+export async function insertPpaLine(
+  input: InsertPpaLineInput,
+): Promise<PpaAllocationRow> {
+  const rows = await tenantTx().execute(sql`
+    INSERT INTO ppa_allocations (
+      id, tenant_id, created_by, combination_id, line_kind, reverses_line_id,
+      asset_liability_type, description, carrying_amount, fair_value, source_evidence
+    ) VALUES (
+      ${generateUuidV7()}, erp.current_tenant_id(), ${input.createdBy},
+      ${input.combinationId}, ${input.lineKind}, ${input.reversesLineId},
+      ${input.assetLiabilityType}, ${input.description}, ${input.carryingAmount},
+      ${input.fairValue}, ${input.sourceEvidence}
+    )
+    RETURNING ${PPA_COLUMNS}
+  `);
+  return (rows.rows as unknown as PpaAllocationRow[])[0]!;
+}
+
+export async function findPpaLineById(
+  id: string,
+): Promise<PpaAllocationRow | undefined> {
+  const rows = await tenantTx().execute(sql`
+    SELECT ${PPA_COLUMNS} FROM ppa_allocations WHERE id = ${id} LIMIT 1
+  `);
+  return (rows.rows as unknown as PpaAllocationRow[])[0];
+}
+
+/** The combination's own ledger, time-ordered (the worksheet read's own
+ * listing — the correction model's chain reads in creation order). */
+export async function listPpaLines(
+  combinationId: string,
+): Promise<PpaAllocationRow[]> {
+  const rows = await tenantTx().execute(sql`
+    SELECT ${PPA_COLUMNS} FROM ppa_allocations
+    WHERE combination_id = ${combinationId}
+    ORDER BY created_at, id
+  `);
+  return rows.rows as unknown as PpaAllocationRow[];
+}
+
+/**
+ * THE WORKSHEET LISTING (the D-05 REQUIRES_VERIFICATION flag derived in
+ * the ledger's own read — never a JS-side date parse): a line is
+ * flagged when its fair value is not yet covered by an approval act —
+ * the combination carries no approval yet (every line floats while
+ * DRAFT) or the line was appended AFTER the approval (the measurement-
+ * period arm — the approver never saw it). The flag is the worksheet
+ * surface's own posture marker (the payroll statutory REQUIRES_
+ * VERIFICATION vocabulary class); the schema floor keeps the evidence
+ * NOT NULL — the flag never replaces the citation, it surfaces the
+ * unverified remainder.
+ */
+export async function listPpaLinesWithVerification(
+  combinationId: string,
+): Promise<(PpaAllocationRow & { requiresVerification: boolean })[]> {
+  const rows = await tenantTx().execute(sql`
+    SELECT p.id, p.combination_id AS "combinationId", p.line_kind AS "lineKind",
+      p.reverses_line_id AS "reversesLineId", p.asset_liability_type AS "assetLiabilityType",
+      p.description, p.carrying_amount::text AS "carryingAmount",
+      p.fair_value::text AS "fairValue", p.source_evidence AS "sourceEvidence",
+      p.created_by AS "createdBy", p.version,
+      p.created_at::text AS "createdAt", p.updated_at::text AS "updatedAt",
+      (c.approved_at IS NULL OR p.created_at > c.approved_at) AS "requiresVerification"
+    FROM ppa_allocations p
+    JOIN business_combinations c
+      ON c.id = p.combination_id AND c.tenant_id = p.tenant_id
+    WHERE p.combination_id = ${combinationId}
+    ORDER BY p.created_at, p.id
+  `);
+  return rows.rows as unknown as (PpaAllocationRow & { requiresVerification: boolean })[];
+}
+
+/** The reversal-by-target lookup (the never-double-reversal floor's own
+ * probe: a line with an existing REVERSAL row is already negated). */
+export async function findReversalForLine(
+  lineId: string,
+): Promise<PpaAllocationRow | undefined> {
+  const rows = await tenantTx().execute(sql`
+    SELECT ${PPA_COLUMNS} FROM ppa_allocations
+    WHERE reverses_line_id = ${lineId} AND line_kind = 'REVERSAL'
+    LIMIT 1
+  `);
+  return (rows.rows as unknown as PpaAllocationRow[])[0];
+}
+
+/** The net-assets fold's own shape (the SQL's own SUMs — canonical
+ * numeric strings, never a JS float; the BR-114 completeness gate's own
+ * source at W-304). originalCount = the ledger's every ORIGINAL row (a
+ * fact once written); reversedCount = the negated ones; the SUMs ride
+ * the LIVE ORIGINALs (originalCount − reversedCount). */
+export interface PpaTotals {
+  assetsFv: string;
+  liabilitiesFv: string;
+  netIdentifiableAssets: string;
+  originalCount: number;
+  reversedCount: number;
+}
+
+/**
+ * THE NET-IDENTIFIABLE-ASSETS FOLD — a SUM over the ledger, never a
+ * mutated column: the LIVE ORIGINAL lines (a reversed ORIGINAL is
+ * negated by its REVERSAL row — the correction model's own fold),
+ * assets positive / liabilities negative, the SQL's own SUMs at the
+ * table's own 4dp (the OA-06 worksheet probe; the W-304 posting
+ * engine consumes this same fold).
+ */
+export async function foldPpaTotals(combinationId: string): Promise<PpaTotals> {
+  const rows = await tenantTx().execute<{
+    assetsFv: string;
+    liabilitiesFv: string;
+    netIdentifiableAssets: string;
+    originalCount: string;
+    reversedCount: string;
+  }>(sql`
+    SELECT
+      COALESCE(SUM(CASE WHEN a.asset_liability_type = 'ASSET' THEN a.fair_value ELSE 0 END), 0)::text AS "assetsFv",
+      COALESCE(SUM(CASE WHEN a.asset_liability_type = 'LIABILITY' THEN a.fair_value ELSE 0 END), 0)::text AS "liabilitiesFv",
+      COALESCE(SUM(CASE WHEN a.asset_liability_type = 'ASSET' THEN a.fair_value ELSE -a.fair_value END), 0)::text AS "netIdentifiableAssets",
+      (SELECT COUNT(*) FROM ppa_allocations p
+        WHERE p.combination_id = ${combinationId} AND p.line_kind = 'ORIGINAL')::text AS "originalCount",
+      (SELECT COUNT(*) FROM ppa_allocations p
+        WHERE p.combination_id = ${combinationId} AND p.line_kind = 'ORIGINAL'
+          AND EXISTS (
+            SELECT 1 FROM ppa_allocations rv
+            WHERE rv.combination_id = p.combination_id
+              AND rv.line_kind = 'REVERSAL' AND rv.reverses_line_id = p.id
+          ))::text AS "reversedCount"
+    FROM ppa_allocations a
+    WHERE a.combination_id = ${combinationId} AND a.line_kind = 'ORIGINAL'
+      AND NOT EXISTS (
+        SELECT 1 FROM ppa_allocations rv
+        WHERE rv.combination_id = a.combination_id
+          AND rv.line_kind = 'REVERSAL' AND rv.reverses_line_id = a.id
+      )
+  `);
+  const row = (rows.rows as unknown as {
+    assetsFv: string;
+    liabilitiesFv: string;
+    netIdentifiableAssets: string;
+    originalCount: string;
+    reversedCount: string;
+  }[])[0]!;
+  return {
+    assetsFv: row.assetsFv,
+    liabilitiesFv: row.liabilitiesFv,
+    netIdentifiableAssets: row.netIdentifiableAssets,
+    originalCount: Number(row.originalCount),
+    reversedCount: Number(row.reversedCount),
+  };
+}

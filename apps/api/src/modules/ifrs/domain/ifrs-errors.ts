@@ -1863,3 +1863,257 @@ export class EclRunNotFoundError extends DomainError {
     );
   }
 }
+
+// ---------------------------------------------------------------------------
+// PHASE-067 (W-303 — T-02, CR-43, dated 2026-12-19) — THE IFRS 3 BUSINESS-
+// COMBINATION FAMILY's typed errors (the combination header register + the
+// PPA allocation worksheet + the SoD approval floor; the related-party +
+// CGU-gate precedents' shape verbatim — every failure a typed DomainError,
+// never a string):
+//
+// - the header's input floors (the code shape, the acquirer ≠ acquiree
+//   parties law, the ISO acquisition date, the consideration amounts'
+//   nonnegative ≤4dp canonical shape, the IFRS 3.32 contingent shape
+//   [a nonzero contingent fair value carries its liability/equity class
+//   + its evidence], the NCI band 0..100 ≤2dp with the goodwill-method
+//   election required when an NCI is present);
+// - **THE D-05 REQUIRES_VERIFICATION LAW at the acquisition plane** — no
+//   combination without its cited acquisition agreement (the NOT NULL's
+//   service seam; zero writes) and no PPA line without its cited
+//   source (the ecl_rates class verbatim — the strongest form, at the
+//   worksheet's own floor);
+// - **THE SoD REFUSAL** — the author of a combination never approves it
+//   (the 0265 ifrs.combinations.approve authority's own law: arbitrary
+//   allocations distort goodwill, so the approver ≠ the author; the
+//   typed rejection with ZERO residue — the row stays DRAFT, the
+//   guarded UPDATE never fires);
+// - the register's honest floors (the code conflict, the status ladder
+//   — COMPLETED/RETIRED never re-enter, the worksheet freezes at
+//   COMPLETED [posted facts], the not-found — A7 parity).
+// ---------------------------------------------------------------------------
+
+/** The register code's shape floor (0260 §1's varchar(40) + the uq
+ * (tenant, code) pair's own tenant-unique reading — the
+ * RelatedPartyCodeInvalidError class; 422). */
+export class CombinationCodeInvalidError extends DomainError {
+  constructor(code: string) {
+    super(
+      "COMBINATION_CODE_INVALID",
+      `The combination code '${code}' does not match the ^[A-Z0-9._-]{2,40}$ shape / رمز الاندماج لا يطابق الشكل المطلوب`,
+      { code },
+    );
+  }
+}
+
+/** The register's uq (tenant, code) conflict — a combination code is
+ * its own forever (corrections are new combinations; the honest
+ * conflict, never a silent overwrite; 409). */
+export class CombinationCodeConflictError extends DomainError {
+  constructor(code: string) {
+    super(
+      "COMBINATION_CODE_CONFLICT",
+      `A business combination with the code '${code}' already exists on this tenant's register (the acquisition register's own uniqueness — a new code carries the new acquisition, never an overwrite) / يوجد اندماج بهذا الرمز`,
+      { code },
+    );
+  }
+}
+
+/** The parties' floors (0260 §1's own laws mirrored at the service):
+ * the acquirer ≠ the acquiree (ck_business_combinations_distinct_parties)
+ * and both parties are group entities of THIS tenant (the composite FK's
+ * own reading — a foreign/unknown entity renders identically under RLS,
+ * the A7 class; 422). */
+export class CombinationPartiesInvalidError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "COMBINATION_PARTIES_INVALID",
+      `The combination parties are invalid: ${detail} (the acquirer and the acquiree are two DISTINCT group entities of this tenant — the consolidation machinery's own members, never the same entity twice and never a party that is not a member) / طرفا الاندماج غير صالحين: كيانان مختلفان من كيانات المجموعة`,
+      { detail },
+    );
+  }
+}
+
+/** The acquisition date's shape floor (a real ISO calendar date — the
+ * round-trip proof, never a guessed parse; 422). */
+export class CombinationDateInvalidError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "COMBINATION_DATE_INVALID",
+      `The acquisition date is invalid: ${detail} (a real ISO calendar date YYYY-MM-DD — the IFRS 3 acquisition date) / تاريخ الاستحواذ غير صالح`,
+      { detail },
+    );
+  }
+}
+
+/** The consideration amounts' floor (0260 §1's
+ * ck_business_combinations_amounts_nonnegative mirrored at the service:
+ * a canonical decimal string with at most four decimals, never negative
+ * — numeric(19,4), never a JS float; 422). */
+export class CombinationAmountInvalidError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "COMBINATION_AMOUNT_INVALID",
+      `The consideration amount is invalid: ${detail} (a nonnegative amount with at most four decimals — the consideration breakdown cash + equity + other + the contingent fair value; numeric(19,4), never a guessed default) / مبلغ المقابل غير صالح: غير سالب بأربع منازل عشرية على الأكثر`,
+      { detail },
+    );
+  }
+}
+
+/** **THE IFRS 3.32 CONTINGENT SHAPE** (0260 §1's
+ * ck_business_combinations_contingent_shape mirrored at the service): a
+ * nonzero contingent consideration carries its liability/equity
+ * classification + its evidence (the equity class NEVER remeasured
+ * after acquisition; the remeasurement arm is W-305's); 422. */
+export class CombinationContingentInvalidError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "COMBINATION_CONTINGENT_INVALID",
+      `The contingent consideration is invalid: ${detail} (a nonzero contingent fair value carries its IFRS 3.32 class — LIABILITY or EQUITY — and its cited evidence; the equity class is never remeasured after acquisition) / البدل المشروط غير صالح: قيمة غير صفرية تستلزم التصنيف والدليل`,
+      { detail },
+    );
+  }
+}
+
+/** The NCI band + the goodwill-method election floor (0260 §1's
+ * ck_business_combinations_nci_band +
+ * ck_business_combinations_method_required_with_nci mirrored at the
+ * service: 0..100 with at most two decimals, and a present NCI carries
+ * its PARTIAL/FULL goodwill-method election; 422). */
+export class CombinationNciInvalidError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "COMBINATION_NCI_INVALID",
+      `The NCI at acquisition is invalid: ${detail} (the percentage band is 0..100 with at most two decimals, and a present NCI carries its PARTIAL/FULL goodwill-method election — never a guessed method) / نسبة الحصص غير المسيطرة غير صالحة`,
+      { detail },
+    );
+  }
+}
+
+/** **THE D-05 EVIDENCE LAW at the acquisition plane** — no combination
+ * without its cited acquisition agreement (0260 §1's source_evidence
+ * NOT NULL the final belt, the service floor the seam; the
+ * no-fabricated-fair-value law; 422). */
+export class CombinationEvidenceRequiredError extends DomainError {
+  constructor(code: string) {
+    super(
+      "COMBINATION_EVIDENCE_REQUIRED",
+      `The combination '${code}' requires its source evidence — no acquisition without its cited agreement (the D-05 worksheet law: cite the purchase agreement, the SPA, or the board resolution that evidences the acquisition) / يستوجب الاندماج دليلًا مصدريًا موثقًا — لا استحواذ بلا اتفاق موثق`,
+      { code },
+    );
+  }
+}
+
+/** **THE SoD REFUSAL** — the author of a combination can never be its
+ * approver (the 0265 ifrs.combinations.approve authority's own law —
+ * arbitrary allocations distort goodwill, so the approval is a
+ * DIFFERENT person's act; the ISLAMIC_FINANCE_SOD_REFUSED /
+ * CGU_SOD_REFUSED register-floor precedent verbatim: the typed
+ * rejection with ZERO residue, the row stays DRAFT, the guarded
+ * UPDATE never fires; 409). */
+export class CombinationSodRefusedError extends DomainError {
+  constructor(details: { combinationId: string; createdBy: string; actorId: string }) {
+    super(
+      "COMBINATION_SOD_REFUSED",
+      `Business-combination approval refused (separation of duties): combination ${details.combinationId} was authored by ${details.createdBy} — the author never approves what they authored (a different approver holding ifrs.combinations.approve must approve the acquisition) / رفض اعتماد اندماج الأعمال (فصل المهام): المُعِدّ لا يعتمد ما أعدّه`,
+      details,
+    );
+  }
+}
+
+/** The register's status ladder guard (DRAFT → APPROVED → COMPLETED →
+ * RETIRED; COMPLETED is the W-304 posting engine's own flip and RETIRED
+ * is terminal — a retired/completed combination never re-enters the
+ * ladder; the D-03 register law: terminals are UPDATEs, never deletes;
+ * every illegal move refuses typed, never a silent no-op; 409). */
+export class CombinationStatusInvalidError extends DomainError {
+  constructor(from: string, to: string) {
+    super(
+      "COMBINATION_STATUS_INVALID",
+      `The combination status move '${from}' → '${to}' is not on the register's ladder (DRAFT → APPROVED → COMPLETED → RETIRED: the approval is a different approver's act, COMPLETED is the posting engine's own flip, RETIRED never re-enters) / حركة الحالة غير جائزة في سلّم السجل`,
+      { from, to },
+    );
+  }
+}
+
+/** The register's honest not-found (A7 parity — unknown and foreign
+ * ids render identically under RLS; 404). */
+export class CombinationNotFoundError extends DomainError {
+  constructor(id: string) {
+    super(
+      "COMBINATION_NOT_FOUND",
+      `The business combination '${id}' does not exist on this tenant's register / الاندماج غير موجود`,
+      { id },
+    );
+  }
+}
+
+/** The PPA worksheet line's type/amount floors (0260 §2's CHECKs
+ * mirrored at the service: the closed ASSET/LIABILITY vocabulary, the
+ * nonnegative ≤4dp amounts — carrying vs fair value; 422). */
+export class PpaAllocationInvalidError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "PPA_ALLOCATION_INVALID",
+      `The PPA allocation line is invalid: ${detail} (the line is an identifiable ASSET or LIABILITY at a nonnegative fair value with at most four decimals, vs the acquiree's carrying amount — numeric(19,4), never a JS float) / بند التوزيع غير صالح: أصل أو التزام بقيمة عادلة غير سالبة`,
+      { detail },
+    );
+  }
+}
+
+/** **THE D-05 WORKSHEET LAW at the line plane** (the ecl_rates class
+ * verbatim — the strongest form, at the schema floor 0260 §2's
+ * source_evidence NOT NULL): no fair value without its cited source —
+ * absent/blank is the typed refusal, zero writes; no fabricated fair
+ * value ever posts; 422). */
+export class PpaAllocationEvidenceRequiredError extends DomainError {
+  constructor(combinationId: string) {
+    super(
+      "PPA_ALLOCATION_EVIDENCE_REQUIRED",
+      `The PPA allocation line requires its source evidence — no fair value without its cited source (the D-05 REQUIRES_VERIFICATION worksheet law: cite the valuation study, the appraisal, or the agreement schedule that evidences the fair value) / تتطلب قيمة التوزيع العادلة دليلًا مصدريًا موثقًا — لا قيمة بلا دليل`,
+      { combinationId },
+    );
+  }
+}
+
+/** The worksheet's state floor (the D-03 append-only ledger's own
+ * window): lines append while the combination is DRAFT or APPROVED
+ * (the IFRS 3 measurement-period posture); a COMPLETED combination's
+ * worksheet is FROZEN (posted facts — the engine's own journals consumed
+ * the fold; corrections ride the engine's reversal class) and a RETIRED
+ * combination appends nothing; 409). */
+export class PpaAllocationStatusError extends DomainError {
+  constructor(status: string) {
+    super(
+      "PPA_ALLOCATION_STATUS_INVALID",
+      `The combination's worksheet is closed to new lines (status '${status}' — the PPA ledger appends only while DRAFT or APPROVED; a posted combination's worksheet is frozen, its corrections the engine's own reversal class) / جدول التوزيع مغلق أمام البنود الجديدة`,
+      { status },
+    );
+  }
+}
+
+/** The correction model's own shape floor (0260 §2's
+ * ck_ppa_allocations_reversal_shape at the service seam): a REVERSAL
+ * row references an ORIGINAL line of the SAME combination that is not
+ * already reversed — never a reversal of a reversal, never a reversal
+ * across combinations (A7 parity renders a foreign line identically);
+ * 409). */
+export class PpaReversalInvalidError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "PPA_REVERSAL_INVALID",
+      `The PPA correction is invalid: ${detail} (a correction is a REVERSAL row referencing an ORIGINAL line of the same combination that is not already reversed — corrections are reversing movements, never edits) / التصحيح غير صالح: صف عكسي يحيل إلى بند أصلي غير معكوس`,
+      { detail },
+    );
+  }
+}
+
+/** The PPA line's honest not-found (A7 parity; 404). */
+export class PpaAllocationNotFoundError extends DomainError {
+  constructor(id: string) {
+    super(
+      "PPA_ALLOCATION_NOT_FOUND",
+      `The PPA allocation line '${id}' does not exist on this tenant's register / بند التوزيع غير موجود`,
+      { id },
+    );
+  }
+}

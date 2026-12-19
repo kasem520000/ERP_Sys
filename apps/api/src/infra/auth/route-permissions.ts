@@ -11502,6 +11502,92 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/ifrs/ecl/movements",
     permission: "ifrs.ecl.manage",
   },
+
+  // PHASE-067 (W-303 — T-02, CR-43, dated 2026-12-19): THE IFRS 3
+  // COMBINATION FAMILY — the family's first 067 routes (the 0265-seeded
+  // keys' first consumers, keys-seed-first): POST
+  // /api/v1/ifrs/combinations — THE AUTHORING ACT (the IFRS 3 header:
+  // the acquirer + the acquiree group entities, the acquisition date,
+  // the consideration breakdown cash + equity + other + the
+  // contingent-consideration fields per the IFRS 3.32 liability/equity
+  // class; the D-05 source-evidence law; the row lands DRAFT with
+  // created_by = the author — the SoD anchor) · GET
+  // /api/v1/ifrs/combinations — the register board (the console
+  // listing + the approval watch list, the status filter's own
+  // vocabulary floor) · GET /api/v1/ifrs/combinations/:id — the
+  // combination row · PATCH /api/v1/ifrs/combinations/:id — the
+  // DRAFT-only header edit (an approved row's facts are frozen) ·
+  // POST /api/v1/ifrs/combinations/:id/approve — **THE SoD APPROVAL
+  // ACT on the OWNER-ONLY ifrs.combinations.approve key** (the D-12
+  // SoD split: the approver ≠ the author — arbitrary allocations
+  // distort goodwill; the author's own act is the typed rejection
+  // with ZERO residue, the row stays DRAFT) · POST
+  // /api/v1/ifrs/combinations/:id/retire — the terminal (DRAFT/
+  // APPROVED → RETIRED, an UPDATE never a delete — the D-03 register
+  // law) · POST /api/v1/ifrs/combinations/:id/allocations — **THE PPA
+  // WORKSHEET LINE** (the identifiable asset/liability at fair value
+  // with its NOT-NULL source evidence — the D-05 worksheet law at the
+  // line plane; lines append while DRAFT or APPROVED, the IFRS 3
+  // measurement-period posture) · POST
+  // /api/v1/ifrs/combinations/:id/allocations/:lineId/reverse — THE
+  // CORRECTION MODEL (a REVERSAL row referencing the negated line —
+  // never an edit, never a delete; one reversal per line) · GET
+  // /api/v1/ifrs/combinations/:id/worksheet — THE WORKSHEET READ (the
+  // lines + the citations + the net-identifiable-assets fold + the
+  // consideration total + the REQUIRES_VERIFICATION posture — the
+  // W-304 posting engine's own feed). Every route rides the
+  // 0265-seeded family flag ifrs.ownership (the ownership family's
+  // closed-catalog flag — ENTERPRISE only, consumed never
+  // re-registered) + the 0265-seeded keys (matrix §3.43: the
+  // authoring family on ifrs.combinations.manage [OWNER + ACCOUNTANT
+  // — the D-12 tenant-plane accountant-work law]; the approval act on
+  // ifrs.combinations.approve [OWNER ONLY — the SoD split]).
+  // ROUTE_PERMISSIONS 1,907 → 1,916 (+9 — this wave's family).
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/combinations",
+    permission: "ifrs.combinations.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/combinations",
+    permission: "ifrs.combinations.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/combinations/:id",
+    permission: "ifrs.combinations.manage",
+  },
+  {
+    method: "PATCH",
+    path: "/api/v1/ifrs/combinations/:id",
+    permission: "ifrs.combinations.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/combinations/:id/approve",
+    permission: "ifrs.combinations.approve",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/combinations/:id/retire",
+    permission: "ifrs.combinations.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/combinations/:id/allocations",
+    permission: "ifrs.combinations.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/combinations/:id/allocations/:lineId/reverse",
+    permission: "ifrs.combinations.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/combinations/:id/worksheet",
+    permission: "ifrs.combinations.manage",
+  },
 ];
 
 /**
