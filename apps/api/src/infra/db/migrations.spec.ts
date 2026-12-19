@@ -914,7 +914,21 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // only, NO definer write [the generate act's per-tenant
     // withTenantOnTx lane admits the insert by construction], ZERO
     // table grants). The pin-site law honored in THIS increment.
-    expect(files.at(-1)?.tag).toBe("0248_referral_console_register");
+    // PHASE-066 (W-288 — T-03, dated 2026-12-18): re-anchored to THIS
+    // wave's own slot (the chain 248 → 254, covering the W-286 lag —
+    // the foundation wave's five slots 0249…0253 were added without a
+    // battery run [its gates ran the CLIs + typecheck + lint only; the
+    // unit battery rides the touched-family waves], so the tail pin
+    // stayed at 0248 — THE LATENT PIN-SITE LAG caught + repaired at
+    // THIS wave, the first battery run past the foundation): 0249 the
+    // IFRS estimate-family core · 0250 the impairment family · 0251 the
+    // going-concern register · 0252 the ECL pair · 0253 the data-only
+    // grants block · 0254 the government-grant purpose trio (this
+    // wave: the 0207 rebate-pair precedent — GRANT_RECEIVABLE 1185 +
+    // GRANT_DEFERRED_INCOME 2191 + GRANT_INCOME 4940, data-only, the
+    // chart_of_accounts_template the only touched register). The
+    // pin-site law honored in THIS increment.
+    expect(files.at(-1)?.tag).toBe("0254_gov_grant_purposes");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {

@@ -1,0 +1,39 @@
+=== PHASE-066 W-288 (T-03 — the government grants) GATES ===
+Date: 2026-12-19 01:01:07 UTC
+
+=== [1] pnpm check:permissions-drift (expect 494=494 UNCHANGED) ===
+
+[permissions-drift] OK — matrix 494 keys, seed 494 keys
+=== [2] pnpm docs:validate (expect 35/35) ===
+
+35/35 checks passed.
+=== [3] pnpm check:id-ledger (expect 0 errors) ===
+[check-id-ledger] implemented: G 79 · INV 45 · BR 108 | reservations: 9 phases, 9 ids | phase docs scanned: 68 (95 claim ids, 2517 reference ids)
+[check-id-ledger] 0 errors, 0 warning(s) — OK
+=== [4] the api typecheck (heap-2560 memory law) ===
+> tsc --noEmit -p tsconfig.json
+
+TYPECHECK_EXIT=0
+=== [5] the i18n counts (untouched, re-proven) ===
+== i18n key parity: ar=11778 keys, en=11778 keys ==
+ar/en catalogs at 100% key parity; no empty values.
+== mobile i18n parity: ar=371 keys, en=371 keys ==
+ar/en mobile catalogs at 100% key parity; no empty values.
+=== [6] the grants DB spec standalone (the W-287 invocation — filter WITHOUT the --; the standing recall) ===
+ ✓ src/__db__/ifrs/grants.db.spec.ts (15 tests) 755ms
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+   Duration  8.07s (transform 865ms, setup 0ms, collect 1.71s, tests 755ms, environment 0ms, prepare 53ms)
+=== [7] the api-key-lifecycle pin repair (the SEVENTH pin-site-lag instance at this site — the W-286 foundation's ELEVEN keys 483 → 494, caught at THIS wave's first DB window) ===
+ ✓ src/__db__/api_platform/api-key-lifecycle.db.spec.ts (6 tests) 132ms
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+=== [8] the related-party DB spec regression (the W-287 family) ===
+ ✓ src/__db__/ifrs/related-party.db.spec.ts (10 tests) 556ms
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+=== [9] the unit specs (grants + related-party) ===
+ ✓ src/modules/ifrs/__tests__/grants.spec.ts (40 tests) 26ms
+ ✓ src/modules/ifrs/__tests__/related-party.spec.ts (27 tests) 17ms
+ Test Files  2 passed (2)
+      Tests  67 passed (67)

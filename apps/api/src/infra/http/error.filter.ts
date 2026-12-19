@@ -744,7 +744,31 @@ import {
 // register conflicts (409), the A7 not-found (404), the taxonomy/share/
 // evidence floors (422 — the D-05 REQUIRES_VERIFICATION refusal rides
 // the 422 validation class, the no-fabricated-rates CLI's own family).
+// PHASE-066 (W-288 — T-03, CR-42): the IAS 20 government-grants family's
+// typed set joins the same import — the grants' named refusals
+// registered in the filter at THIS wave (the W-186 law): the
+// code-conflict + the status-ladder + **THE BR-111 FORFEITURE-FLIP
+// refusal** + the fully-released schedule (409), the A7 not-found
+// (404), the election/vesting/amount/conditions/evidence/asset-link/
+// currency/release-seq floors (422 — the D-05 evidence refusal + the
+// asset-link law + the base-currency law ride the validation class).
 import {
+  GrantAmountInvalidError,
+  GrantAssetLinkInvalidError,
+  GrantAssetLinkRequiredError,
+  GrantCodeConflictError,
+  GrantCodeInvalidError,
+  GrantConditionsInvalidError,
+  GrantCurrencyUnsupportedError,
+  GrantEvidenceRequiredError,
+  GrantForfeitureFlipsRecognitionError,
+  GrantInputInvalidError,
+  GrantMethodInvalidError,
+  GrantNotFoundError,
+  GrantReleaseCompleteError,
+  GrantReleaseSeqInvalidError,
+  GrantStatusInvalidError,
+  GrantVestingInvalidError,
   RelatedPartyCodeConflictError,
   RelatedPartyCodeInvalidError,
   RelatedPartyEvidenceRequiredError,
@@ -2296,6 +2320,50 @@ function domainStatus(error: DomainError): number {
     error instanceof RelatedPartyRelationTypeError ||
     error instanceof RelatedPartyShareInvalidError ||
     error instanceof RelatedPartyEvidenceRequiredError
+  ) {
+    return HttpStatus.UNPROCESSABLE_ENTITY;
+  }
+  // PHASE-066 (W-288 — T-03, CR-42): the government-grants register's
+  // conflict family — the taken code (the uq register's own state),
+  // the STATUS LADDER's illegal move (the FORFEITED/RETIRED terminals
+  // never re-enter — the D-03 register law), **THE BR-111
+  // FORFEITURE-FLIP REFUSAL** (the flip requires a posted recognition
+  // pattern to reverse — zero residue, never a silent status move),
+  // and the fully-released schedule's honest refusal (the ladder is
+  // complete).
+  if (
+    error instanceof GrantCodeConflictError ||
+    error instanceof GrantStatusInvalidError ||
+    error instanceof GrantForfeitureFlipsRecognitionError ||
+    error instanceof GrantReleaseCompleteError
+  ) {
+    return HttpStatus.CONFLICT;
+  }
+  // PHASE-066 (W-288 — T-03): the grants register's honest not-found
+  // (A7 parity — unknown and foreign render identically under RLS, no
+  // existence oracle).
+  if (error instanceof GrantNotFoundError) {
+    return HttpStatus.NOT_FOUND;
+  }
+  // PHASE-066 (W-288 — T-03): the grants authoring + posting floors
+  // (422 — the code shape, the method-election vocabulary, the
+  // vesting-span law, the positive-amount floor, the conditions jsonb
+  // shape, the generic input floors, **THE D-05 EVIDENCE LAW** — no
+  // grant without its cited source, the asset-link requirement + the
+  // ASSET-type floor, the base-currency law, and the release seq's own
+  // schedule band).
+  if (
+    error instanceof GrantCodeInvalidError ||
+    error instanceof GrantMethodInvalidError ||
+    error instanceof GrantVestingInvalidError ||
+    error instanceof GrantAmountInvalidError ||
+    error instanceof GrantConditionsInvalidError ||
+    error instanceof GrantInputInvalidError ||
+    error instanceof GrantEvidenceRequiredError ||
+    error instanceof GrantAssetLinkRequiredError ||
+    error instanceof GrantAssetLinkInvalidError ||
+    error instanceof GrantCurrencyUnsupportedError ||
+    error instanceof GrantReleaseSeqInvalidError
   ) {
     return HttpStatus.UNPROCESSABLE_ENTITY;
   }

@@ -1771,6 +1771,13 @@
       "when": 1797578400000,
       "tag": "0253_ifrs_grants",
       "breakpoints": true
+    },
+    {
+      "idx": 254,
+      "version": "7",
+      "when": 1797582000000,
+      "tag": "0254_gov_grant_purposes",
+      "breakpoints": true
     }
   ],
   "version": "7"

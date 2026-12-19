@@ -170,3 +170,294 @@ export class RelatedPartyNotFoundError extends DomainError {
     );
   }
 }
+
+// ---------------------------------------------------------------------------
+// PHASE-066 (W-288 — T-03, CR-42, L2-02/IAS 20) — THE GOVERNMENT-GRANT
+// FAMILY's typed refusals (the work order's deliverable set; the same
+// module error law — every failure a typed DomainError, never a
+// string). The named refusals:
+//
+// - the register floors (the code shape, the code conflict, the amount
+//   floor, the conditions jsonb shape);
+// - **THE D-05 REQUIRES_VERIFICATION LAW** — no grant without its cited
+//   source evidence: the typed refusal, zero writes (the grant never
+//   lands DRAFT unaudited — the RelatedPartyEvidenceRequiredError class
+//   at the IAS 20 plane);
+// - the per-grant recognition-method election's vocabulary + the
+//   vesting-span law (DEFERRED_INCOME carries its span; the
+//   DEDUCTION_FROM_ASSET election has NO ladder to vest over);
+// - the DEDUCTION_FROM_ASSET asset link (the netting at the asset's
+//   own carrying account — required, and an ACTIVE postable ASSET-type
+//   leaf, never a liability/revenue/group guess);
+// - the base-currency law at the posting acts (the register's own
+//   currency is the tenant's base — the FX-plane grant amortization is
+//   the 067/068 territory, disclosed);
+// - the release ladder's honest refusals (the seq floor, the
+//   fully-released schedule);
+// - **THE BR-111 FORFEITURE FLIP** — the forfeiture REVERSES the posted
+//   pattern: the flip on a grant with NO posted recognition (a DRAFT
+//   row, or the impossible recognition-journal-missing anomaly) is the
+//   typed refusal — never a silent status move (the forfeiture act
+//   ALWAYS posts the reversal through the engine when it fires green);
+// - the status ladder (DRAFT → ACTIVE → FORFEITED/RETIRED — the
+//   terminals are UPDATEs, never deletes; a terminal never re-enters,
+//   the D-03 register law);
+// - the honest not-found (A7 parity).
+// ---------------------------------------------------------------------------
+
+/**
+ * The grant register's code shape floor (0249's varchar(40) + the
+ * uq_government_grants_tenant_code conflict guard; the
+ * RelatedPartyCodeInvalidError class; 422).
+ */
+export class GrantCodeInvalidError extends DomainError {
+  constructor(code: string) {
+    super(
+      "GRANT_CODE_INVALID",
+      `The grant code '${code}' does not match the ^[A-Z0-9._-]{2,40}$ shape / رمز المنحة لا يطابق الشكل المطلوب`,
+      { code },
+    );
+  }
+}
+
+/** The create act's explicit code is already taken on the tenant's own
+ * register (the uq floor — the honest conflict, never a silent
+ * overwrite; 409). */
+export class GrantCodeConflictError extends DomainError {
+  constructor(code: string) {
+    super(
+      "GRANT_CODE_CONFLICT",
+      `A government grant already exists with the code '${code}' / توجد منحة حكومية بهذا الرمز بالفعل`,
+      { code },
+    );
+  }
+}
+
+/**
+ * THE PER-GRANT RECOGNITION-METHOD ELECTION floor (IAS 20 — the grant
+ * is recognized as deferred income released over the vesting schedule,
+ * or nets against the related asset's carrying value at recognition;
+ * 0249's CHECK mirrored at the service BEFORE the insert; 422). Also
+ * the act-context floor: the DEDUCTION_FROM_ASSET election has NO
+ * deferred-income ladder (the release act's typed refusal).
+ */
+export class GrantMethodInvalidError extends DomainError {
+  constructor(method: string, detail: string) {
+    super(
+      "GRANT_METHOD_INVALID",
+      `The recognition method '${method}' is invalid: ${detail} (the per-grant election is DEFERRED_INCOME — the grant as the deferred-income liability released over the vesting schedule — or DEDUCTION_FROM_ASSET — the grant nets against the related asset's carrying value) / أسلوب الاعتراف غير صالح: الإيراد المؤجل أو الخصم من قيمة الأصل`,
+      { method, detail },
+    );
+  }
+}
+
+/**
+ * THE VESTING-SPAN LAW (the per-grant election's own shape): a
+ * DEFERRED_INCOME grant carries its vesting span (the release ladder
+ * needs the number of months — 1…600, 0249's CHECK mirrored at the
+ * service); a DEDUCTION_FROM_ASSET grant carries NO span (the election
+ * nets at recognition — there is no ladder to vest over, never a
+ * silently-ignored field; 422).
+ */
+export class GrantVestingInvalidError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "GRANT_VESTING_INVALID",
+      `The grant's vesting span is invalid: ${detail} (a DEFERRED_INCOME grant carries vestingMonths 1…600; a DEDUCTION_FROM_ASSET grant carries none — the netting is immediate at recognition) / مدة الاستحقاق غير صالحة: إلزامية للإيراد المؤجل وممنوعة للخصم من الأصل`,
+      { detail },
+    );
+  }
+}
+
+/**
+ * The grant amount's floor (a real instrument carries a real amount —
+ * money at most 4dp, strictly positive: a zero grant has no posting leg
+ * to stand on; the islamicFinanceAmountsFloor class; 422).
+ */
+export class GrantAmountInvalidError extends DomainError {
+  constructor(amount: string) {
+    super(
+      "GRANT_AMOUNT_INVALID",
+      `The grant amount '${amount}' must be a positive decimal with at most four decimals (a grant carries a real amount — the recognition journal needs a leg to stand on) / مبلغ المنحة يجب أن يكون رقمًا عشريًا موجبًا بأربع منازل عشرية على الأكثر`,
+      { amount },
+    );
+  }
+}
+
+/**
+ * The conditions jsonb shape floor (the met/unmet tracking rows: an
+ * items array of {code, description, met} — the condition_status ladder
+ * + the forfeiture_risk flag's own inputs; a malformed shape refuses
+ * typed, never a silent best-effort parse; 422).
+ */
+export class GrantConditionsInvalidError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "GRANT_CONDITIONS_INVALID",
+      `The grant's conditions tracking is invalid: ${detail} (the shape is {items: [{code, description, met}]} — every condition a met/unmet flag) / تتبع شروط المنحة غير صالح: كل شرط بعلم تحقق`,
+      { detail },
+    );
+  }
+}
+
+/**
+ * The register's generic input floors (the grantor's name 1…200 · the
+ * description 1…2000 · the 3-letter ISO-4217 currency code · the real
+ * ISO calendar dates — the islamicFinanceStartDateFloor class; 422).
+ */
+export class GrantInputInvalidError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "GRANT_INPUT_INVALID",
+      `The government grant's input is invalid: ${detail} / مدخل المنحة الحكومية غير صالح`,
+      { detail },
+    );
+  }
+}
+
+/**
+ * **THE D-05 REQUIRES_VERIFICATION REFUSAL** — the grant requires its
+ * source evidence: the authoring act refuses typed when the citation is
+ * absent or blank (no fabricated grant terms — the grantor's own
+ * letters, amounts, and conditions carry a documented citation; the
+ * RelatedPartyEvidenceRequiredError class at the IAS 20 plane; ZERO
+ * writes; 422).
+ */
+export class GrantEvidenceRequiredError extends DomainError {
+  constructor(code: string) {
+    super(
+      "GRANT_EVIDENCE_REQUIRED",
+      `The government grant '${code}' requires its source evidence — no grant without its cited source (the REQUIRES_VERIFICATION law: cite the grant letter, the program register, or the agreement that documents the terms) / تتطلب المنحة الحكومية دليلًا مصدريًا موثقًا — لا منحة بلا دليل`,
+      { code },
+    );
+  }
+}
+
+/**
+ * THE ASSET-LINK REQUIREMENT (the DEDUCTION_FROM_ASSET election's own
+ * law): the netting posts against the RELATED ASSET's carrying account,
+ * so the recognize act requires the link (the assetAccountId input);
+ * absent is the typed refusal — never a guessed default account (422).
+ */
+export class GrantAssetLinkRequiredError extends DomainError {
+  constructor(grantCode: string) {
+    super(
+      "GRANT_ASSET_LINK_REQUIRED",
+      `The DEDUCTION_FROM_ASSET grant '${grantCode}' requires its asset link — the netting posts against the related asset's own carrying account (pass assetAccountId at the recognize act) / تتطلب منحة الخصم من الأصل ربطًا بحساب الأصل المرتبط`,
+      { grantCode },
+    );
+  }
+}
+
+/**
+ * THE ASSET-LINK FLOOR: the linked account must be a REAL, ACTIVE,
+ * postable ASSET-type leaf — the netting reduces an asset's carrying
+ * basis, so a liability/revenue/group account at the link is the typed
+ * refusal (the islamicFinanceAccountsFloor class; 422).
+ */
+export class GrantAssetLinkInvalidError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "GRANT_ASSET_LINK_INVALID",
+      `The grant's asset link is invalid: ${detail} (the linked account must be an ACTIVE, postable, ASSET-type leaf — the netting reduces the asset's carrying basis) / حساب الأصل المرتبط غير صالح: يجب أن يكون أصلًا نشطًا قابلًا للترحيل`,
+      { detail },
+    );
+  }
+}
+
+/**
+ * THE BASE-CURRENCY LAW at the posting acts: the register's own
+ * currency must be the tenant's base currency — the grant journals post
+ * through the engine at the base (the FX-plane grant amortization is
+ * the 067/068 territory, disclosed; never a guessed rate — the D-05
+ * law; 422).
+ */
+export class GrantCurrencyUnsupportedError extends DomainError {
+  constructor(grantCurrency: string, baseCurrency: string) {
+    super(
+      "GRANT_CURRENCY_UNSUPPORTED",
+      `The grant's currency '${grantCurrency}' is not the tenant's base currency '${baseCurrency}' — the grant journals post through the engine at the base (the FX-plane grant amortization is a later phase's own act, never a guessed rate) / عملة المنحة ليست العملة الأساسية للمستأجر — الترحيل بالعملة الأساسية فقط`,
+      { grantCurrency, baseCurrency },
+    );
+  }
+}
+
+/**
+ * The release row's own floor (the manual schedule step's seq input):
+ * an integer within the schedule's own 1…N span — a seq outside the
+ * vesting schedule has no row to release (422).
+ */
+export class GrantReleaseSeqInvalidError extends DomainError {
+  constructor(seq: number, scheduleLength: number) {
+    super(
+      "GRANT_RELEASE_SEQ_INVALID",
+      `The release seq ${String(seq)} is not a row of the vesting schedule (the schedule spans 1…${String(scheduleLength)} monthly rows) / رقم التحرير خارج جدول الاستحقاق`,
+      { seq, scheduleLength },
+    );
+  }
+}
+
+/**
+ * The fully-released schedule's honest refusal: every vesting row has
+ * posted its release — there is no next pending row to release (the
+ * ladder is complete; the recognition is fully consumed; 409).
+ */
+export class GrantReleaseCompleteError extends DomainError {
+  constructor(grantCode: string) {
+    super(
+      "GRANT_RELEASE_COMPLETE",
+      `The grant '${grantCode}' is fully released — every vesting row has posted its release (the deferred-income ladder is complete; the recognition fully consumed) / اكتمل تحرير المنحة على كامل جدول الاستحقاق`,
+      { grantCode },
+    );
+  }
+}
+
+/**
+ * **THE BR-111 FORFEITURE-FLIP REFUSAL** — the forfeiture REVERSES the
+ * posted pattern, so the flip requires one: a grant with NO posted
+ * recognition (a DRAFT row, never recognized) or an ACTIVE grant whose
+ * recognition journal is missing (the impossible anomaly — the
+ * recognize act posts + flips in ONE transaction) refuses typed with
+ * ZERO residue — the forfeiture act never fires silently (when it fires
+ * green it ALWAYS posts the reversal through the engine; 409).
+ */
+export class GrantForfeitureFlipsRecognitionError extends DomainError {
+  constructor(details: { grantId: string; status: string }) {
+    super(
+      "GRANT_FORFEITURE_FLIPS_RECOGNITION",
+      `The forfeiture flip refuses: grant ${details.grantId} (status ${details.status}) carries no posted recognition pattern to reverse — recognize the grant first (the forfeiture act reverses the POSTED pattern through the engine, never a silent status move) / رفض قلب المصادرة: لا يوجد نمط اعتراف مرحّل لعكسه — اعترف بالمنحة أولًا`,
+      details,
+    );
+  }
+}
+
+/**
+ * The register's status ladder guard (DRAFT → ACTIVE → FORFEITED /
+ * RETIRED; the terminals are UPDATEs, never deletes — a terminal never
+ * re-enters, the D-03 register law; every illegal move refuses typed,
+ * never a silent no-op; the RelatedPartyStatusInvalidError class; 409).
+ */
+export class GrantStatusInvalidError extends DomainError {
+  constructor(from: string, to: string) {
+    super(
+      "GRANT_STATUS_INVALID",
+      `A ${from} government grant cannot move to ${to} (the ladder: DRAFT → ACTIVE → FORFEITED | RETIRED; the terminals never re-enter — the recognized grant's undo is the forfeiture reversal, never a silent retire) / لا يمكن لمنحة بحالة ${from} الانتقال إلى ${to}: الحالات النهائية لا رجعة فيها`,
+      { from, to },
+    );
+  }
+}
+
+/**
+ * The grant id does not resolve on the tenant's own register (A7
+ * parity: unknown and foreign render identically under RLS — no
+ * existence oracle; 404).
+ */
+export class GrantNotFoundError extends DomainError {
+  constructor(grantId: string) {
+    super(
+      "GRANT_NOT_FOUND",
+      `No government grant resolves for '${grantId}' / لا توجد منحة حكومية بهذا المعرف`,
+      { grantId },
+    );
+  }
+}

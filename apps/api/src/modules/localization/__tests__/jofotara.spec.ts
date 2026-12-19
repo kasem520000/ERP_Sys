@@ -524,6 +524,16 @@ describe("PHASE-063 W-240 — (7) the registry rows", () => {
   // disclosure derivation read on ifrs.disclosures.read — the 0253-
   // seeded keys' first route consumers, keys-seed-first) — re-anchored
   // in the SAME increment that adds the rows (the standing discipline).
-  expect(ROUTE_PERMISSIONS).toHaveLength(1_828);
+  // PHASE-066 (W-288 — T-03, dated 2026-12-18): the pin re-anchored
+  // 1,828 → 1,836 — the IFRS family's SECOND route family (the IAS 20
+  // government-grants register's seven acts on ifrs.grants.manage
+  // [the authoring + the board + the DRAFT metadata edit + BOTH
+  // recognition methods' recognize act + the D-06 manual-fallback
+  // release step + the BR-111 forfeiture flip + the DRAFT retire
+  // terminal] + the release-schedule view on ifrs.disclosures.read —
+  // the 0253-seeded ifrs.grants.manage key's first route consumers,
+  // keys-seed-first) — re-anchored in the SAME increment that adds the
+  // rows (the standing discipline).
+  expect(ROUTE_PERMISSIONS).toHaveLength(1_836);
   });
 });

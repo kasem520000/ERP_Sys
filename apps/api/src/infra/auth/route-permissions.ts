@@ -10764,6 +10764,96 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/ifrs/related-parties/disclosure",
     permission: "ifrs.disclosures.read",
   },
+  // PHASE-066 (W-288 — T-03, dated 2026-12-18): THE GOVERNMENT-GRANTS
+  // REGISTER — the IFRS family's SECOND route family (the keys were
+  // seeded at the W-286 foundation [0253 §1 — keys-seed-first]; this
+  // wave's routes are the ifrs.grants.manage key's first consumers):
+  // POST /api/v1/ifrs/grants — THE AUTHORING ACT (the per-grant
+  // recognition-method election DEFERRED_INCOME/DEDUCTION_FROM_ASSET +
+  // the vesting-span law [a DEFERRED_INCOME grant carries its span, the
+  // DEDUCTION election carries none — never a silently-ignored field]
+  // + the conditions jsonb met/unmet tracking + the D-05
+  // REQUIRES_VERIFICATION law — no grant without its cited source
+  // evidence, the typed refusal zero writes; the row lands DRAFT) · GET
+  // /api/v1/ifrs/grants — the register board (the
+  // status/recognitionMethod/conditionStatus filters' own vocabulary
+  // floors) · PATCH /api/v1/ifrs/grants/:id — the DRAFT-only metadata
+  // edit (a recognized row's facts are frozen behind its posted
+  // journals) · POST /api/v1/ifrs/grants/:id/recognize — THE
+  // RECOGNITION ACT, BOTH METHODS through the standing posting engine
+  // (the D-04 monopoly law): DEFERRED_INCOME posts the grant as the
+  // deferred-income liability (DR the 0254-seeded GRANT_RECEIVABLE · CR
+  // GRANT_DEFERRED_INCOME), DEDUCTION_FROM_ASSET posts the netting at
+  // the asset link (DR GRANT_RECEIVABLE · CR the tenant-designated
+  // ASSET account — the G-64 explicit-account-at-the-act discipline) ·
+  // POST /api/v1/ifrs/grants/:id/release — THE MANUAL SCHEDULE STEP
+  // (D-06: the deferred-income release ladder, one
+  // computeGrantReleaseSchedule row at a time, DR
+  // GRANT_DEFERRED_INCOME · CR GRANT_INCOME — the SAME journal shape
+  // every row, the documented 068-engine seam that replaces the manual
+  // ladder with zero journal-shape changes; INV-013 single-use per
+  // `government_grant:{id}:release_{seq}`) · POST
+  // /api/v1/ifrs/grants/:id/forfeit — THE BR-111 FORFEITURE FLIP (the
+  // posted pattern REVERSED through the engine — the unreleased
+  // deferred-credit remainder + the released-to-date income clawback
+  // vs the grant receivable at the full amount; the DEDUCTION netting
+  // restored; NEVER a silent status move — a grant with no posted
+  // recognition refuses typed) · POST /api/v1/ifrs/grants/:id/retire —
+  // the DRAFT-only close-out terminal (an UPDATE never a delete — the
+  // D-03 register law; the recognized grant's undo is the forfeiture
+  // reversal, never a silent retire). ALL SEVEN on the 0253-seeded
+  // ifrs.grants.manage key (matrix §3.42: OWNER + ACCOUNTANT
+  // templates — the tenant-plane accountant-work law) + every route of
+  // the family feature-gated on ifrs.measurements (the 0253-seeded
+  // closed-catalog flag). The EIGHTH route — GET
+  // /api/v1/ifrs/grants/:id/schedule — THE RELEASE-SCHEDULE VIEW (the
+  // 068 interface's own read plane: the schedule rows with their
+  // posted/pending flags + the released/remaining totals, every flag
+  // derived from the engine's own journals) rides the READ-ONLY
+  // ifrs.disclosures.read key (matrix §3.42: OWNER + ACCOUNTANT + the
+  // VIEWER template — the 0142 §1 viewer law; the disclosure surface,
+  // never a register act) on the same family flag.
+  // ROUTE_PERMISSIONS 1,828 → 1,836 (+8 — this wave's family).
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/grants",
+    permission: "ifrs.grants.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/grants",
+    permission: "ifrs.grants.manage",
+  },
+  {
+    method: "PATCH",
+    path: "/api/v1/ifrs/grants/:id",
+    permission: "ifrs.grants.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/grants/:id/recognize",
+    permission: "ifrs.grants.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/grants/:id/release",
+    permission: "ifrs.grants.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/grants/:id/forfeit",
+    permission: "ifrs.grants.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/grants/:id/retire",
+    permission: "ifrs.grants.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/grants/:id/schedule",
+    permission: "ifrs.disclosures.read",
+  },
 ];
 
 /**

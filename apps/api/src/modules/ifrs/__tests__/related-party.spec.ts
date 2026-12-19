@@ -548,6 +548,9 @@ describe("PHASE-066 W-287 (viii) — the routes registry (the ledger rows)", () 
     ]);
     // the standing count pin re-anchored in the SAME increment (the
     // jofotara.spec site carries the dated note — 1,822 → 1,828).
-    expect(ROUTE_PERMISSIONS).toHaveLength(1_828);
+    // PHASE-066 (W-288 — T-03, dated 2026-12-18): re-anchored again
+    // 1,828 → 1,836 — the government-grants family's eight rows (the
+    // grants' own spec carries the family's route rows).
+    expect(ROUTE_PERMISSIONS).toHaveLength(1_836);
   });
 });

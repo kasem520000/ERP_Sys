@@ -1716,6 +1716,24 @@ export const MIGRATIONS: readonly string[] = [
   "0251_ifrs_going_concern",
   "0252_ifrs_ecl",
   "0253_ifrs_grants",
+  // PHASE-066 (W-288 — T-03, CR-42, dated 2026-12-18): the
+  // data-only government-grant purpose trio — GRANT_RECEIVABLE (1185,
+  // the recognition debit leg) · GRANT_DEFERRED_INCOME (2191, the IAS
+  // 20 deferred-income liability) · GRANT_INCOME (4940, the monthly
+  // release's credit leg + the BR-111 forfeiture clawback) — the 0207
+  // rebate-pair precedent verbatim (the chart_of_accounts_template is
+  // the only touched register; the grants register carries NO account
+  // columns by design — the per-grant election is a METHOD, never an
+  // account pick, so the posting legs resolve through the purpose
+  // family; the DEDUCTION_FROM_ASSET netting leg rides the tenant's
+  // designated asset account at the act, the G-64 explicit-account
+  // discipline). The DEDUCTION netting + the D-06 manual-fallback
+  // schedule's shapes documented at the grants service; the
+  // JOURNAL_RULES canon rows land at the W-296 goldens writer (D-09 —
+  // the grant shapes carry NO golden number of their own). ENTITY
+  // catalog 515 UNCHANGED · drift 494 UNCHANGED · ROUTE_PERMISSIONS
+  // 1,828 → 1,836 at this wave's routes.
+  "0254_gov_grant_purposes",
 ];
 
 /**
