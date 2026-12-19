@@ -1479,3 +1479,209 @@ export class ProvisionWarrantyLinkInvalidError extends DomainError {
     );
   }
 }
+
+// ---------------------------------------------------------------------------
+// PHASE-066 (W-293 — T-08, CR-42, L2-19/IAS 1, dated 2026-12-19): THE
+// GOING-CONCERN ASSESSMENT family's typed set (the master plan's W-293
+// row; the disclosure-input register — NO posting path exists on this
+// register anywhere by construction [0251's own header law: the
+// conclusion is a disclosure input, never a posting]). The W-287
+// same-increment law: every typed refusal registers in the filter at
+// THIS wave.
+// ---------------------------------------------------------------------------
+
+/** The register code's shape floor (0251's varchar(40) + the uq
+ * pair's own tenant-unique reading — the family's code class; 422). */
+export class GoingConcernCodeInvalidError extends DomainError {
+  constructor(code: string) {
+    super(
+      "GOING_CONCERN_CODE_INVALID",
+      `The assessment code '${code}' does not match the ^[A-Z0-9._-]{2,40}$ shape / رمز تقييم الاستمرارية لا يطابق الشكل المطلوب`,
+      { code },
+    );
+  }
+}
+
+/** The create act's explicit code is already taken on the tenant's own
+ * register (the uq_going_concern_assessments_tenant_code floor — the
+ * honest conflict, never the raw 23505; 409). */
+export class GoingConcernCodeConflictError extends DomainError {
+  constructor(code: string) {
+    super(
+      "GOING_CONCERN_CODE_CONFLICT",
+      `The assessment code '${code}' is already taken on this tenant's going-concern register / رمز تقييم الاستمرارية مستخدم مسبقًا`,
+      { code },
+    );
+  }
+}
+
+/** ONE assessment per (tenant, fiscal period) — the IAS 1 assessment
+ * is the period's own single management evaluation (0251's
+ * uq_going_concern_assessments_tenant_period floor — the honest
+ * conflict typed at the service; 409). */
+export class GoingConcernPeriodConflictError extends DomainError {
+  constructor(periodId: string, code: string) {
+    super(
+      "GOING_CONCERN_PERIOD_CONFLICT",
+      `A going-concern assessment already exists for this fiscal period (${code}) — ONE assessment per period, the management evaluation is the period's own single record / يوجد تقييم استمرارية واحد لكل فترة`,
+      { periodId },
+    );
+  }
+}
+
+/** The assessment's fiscal-period link MUST resolve on the tenant's
+ * own calendar at authoring — never a dangling period by construction
+ * (the D-14 warranty-link law's own class at the IAS 1 plane; 422). */
+export class GoingConcernPeriodInvalidError extends DomainError {
+  constructor(periodId: string) {
+    super(
+      "GOING_CONCERN_PERIOD_INVALID",
+      `The fiscal period '${periodId}' does not resolve on this tenant's fiscal calendar — the assessment rides a real period at close / الفترة المالية غير موجودة في تقويم المستأجر`,
+      { periodId },
+    );
+  }
+}
+
+/** The indicator checklist's shape floor ({items: [{code, present,
+ * note?, riskRegisterId?}]} over the closed IAS 1 vocabulary —
+ * unknown codes, duplicates, or a malformed shape refuse typed, never
+ * a silent best-effort parse; 422). */
+export class GoingConcernChecklistInvalidError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "GOING_CONCERN_CHECKLIST_INVALID",
+      `The going-concern indicator checklist is invalid: ${detail} (the closed IAS 1 vocabulary — every indicator exactly once with its present/absent flag) / قائمة مؤشرات الاستمرارية غير صالحة`,
+      { detail },
+    );
+  }
+}
+
+/** The conclusion ladder floor (0251's CHECK mirrored at the service
+ * BEFORE the write: GOING_CONCERN · MATERIAL_UNCERTAINTY — the
+ * standard's own two-value assessment vocabulary; 422). */
+export class GoingConcernConclusionInvalidError extends DomainError {
+  constructor(conclusion: string) {
+    super(
+      "GOING_CONCERN_CONCLUSION_INVALID",
+      `The conclusion '${conclusion}' is not a member of the closed IAS 1 assessment ladder (GOING_CONCERN · MATERIAL_UNCERTAINTY) / الخلاصة ليست من التصنيف المعتمد`,
+      { conclusion },
+    );
+  }
+}
+
+/** The management evaluation record's own law (the D-05 class at the
+ * IAS 1 plane): the completion act refuses typed when the evaluation
+ * is blank — the assessment is MANAGEMENT'S OWN DOCUMENTED WORD, never
+ * a bare conclusion; zero writes (422). */
+export class GoingConcernEvaluationRequiredError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "GOING_CONCERN_EVALUATION_REQUIRED",
+      `The management evaluation is required: ${detail} (the IAS 1 assessment is management's own documented evaluation — never a bare conclusion, never a fabricated record) / تقييم الإدارة شرط مكتوب موثق`,
+      { detail },
+    );
+  }
+}
+
+/** The evidence attachments' shape floor (the typed sources: every
+ * attachment a member of the closed evidence-kind vocabulary with its
+ * own citation — the D-05 law; the cash-flow-forecast link's shape
+ * rides the 053 link law below; 422). */
+export class GoingConcernEvidenceInvalidError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "GOING_CONCERN_EVIDENCE_INVALID",
+      `The evidence attachment is invalid: ${detail} (the closed source-kind vocabulary — CASH_FLOW_FORECAST · BOARD_MINUTE · MANAGEMENT_REPORT · EXTERNAL_DOCUMENT · OTHER — every attachment carrying its own citation or its 053 forecast link) / المرفق غير صالح`,
+      { detail },
+    );
+  }
+}
+
+/** **THE D-16 CASH-FLOW-FORECAST LINK LAW**: a CASH_FLOW_FORECAST
+ * attachment MUST resolve on the PHASE-053 forecast register at the
+ * act (the typed reference, validated to exist — never a dangling
+ * link by construction; the D-14 warranty-link law's own class at
+ * the IAS 1 plane; 422). */
+export class GoingConcernForecastLinkInvalidError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "GOING_CONCERN_FORECAST_LINK_INVALID",
+      `The cash-flow-forecast link is invalid: ${detail} (the evidence cites a real PHASE-053 forecast document on this tenant's register — the D-16 tie) / رابط التنبؤ بالتدفقات النقدية غير صالح`,
+      { detail },
+    );
+  }
+}
+
+/** **THE D-16 RISK-REGISTER LINK LAW**: the assessment's 058
+ * risk-register references (the assessment-level link + the
+ * per-indicator citations) MUST resolve on the PHASE-058 risk register
+ * at the act (the typed reference, validated to exist — the
+ * assessment result links to the register, never a dangling row;
+ * 422). */
+export class GoingConcernRiskLinkInvalidError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "GOING_CONCERN_RISK_LINK_INVALID",
+      `The risk-register link is invalid: ${detail} (the assessment links real PHASE-058 risk-register rows — the D-16 tie; a dangling reference refuses typed with zero writes) / رابط سجل المخاطر غير صالح`,
+      { detail },
+    );
+  }
+}
+
+/** **THE COMPLETION GATE** (the BR-110 class at the IAS 1 plane): the
+ * completion act refuses typed when the indicator checklist is not
+ * COMPLETE (every indicator of the closed IAS 1 vocabulary recorded
+ * present/absent — the framework is the standard's own, the
+ * assessment the tenant's) — the row stays DRAFT, the assessment
+ * never completes over an unrecorded indicator (409). */
+export class GoingConcernChecklistIncompleteError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "GOING_CONCERN_CHECKLIST_INCOMPLETE",
+      `The assessment refuses to complete: ${detail} (every going-concern indicator recorded present or absent — IAS 1's own framework, the management evaluation's own basis) / لا يكتمل التقييم قبل تسجيل كل المؤشرات`,
+      { detail },
+    );
+  }
+}
+
+/** **THE MATERIAL-UNCERTAINTY DISCLOSURE DRAFT LAW (D-16)**: a
+ * MATERIAL_UNCERTAINTY conclusion carries its disclosure draft — the
+ * drafting surface's own bilingual content, authored by management,
+ * never an auto-generated number (the D-05 law; 0251's
+ * ck_going_concern_assessments_disclosure_shape is the final belt);
+ * 409 at the completion gate. */
+export class GoingConcernDisclosureDraftRequiredError extends DomainError {
+  constructor(code: string) {
+    super(
+      "GOING_CONCERN_DISCLOSURE_DRAFT_REQUIRED",
+      `The assessment ${code} concludes MATERIAL_UNCERTAINTY without its disclosure draft — the material-uncertainty verdict surfaces the bilingual draft in the disclosure pack (management's own authored content, never an auto-generated number) / خلاصة الشك الجوهري تستلزم مسودة الإفصاح`,
+      { code },
+    );
+  }
+}
+
+/** The register's status ladder (DRAFT → COMPLETED; RETIRED the
+ * terminal — the D-03 register law: the terminals are UPDATEs never
+ * deletes, a COMPLETED row never re-enters, the DRAFT-only floors
+ * refuse typed; 409). */
+export class GoingConcernStatusInvalidError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "GOING_CONCERN_STATUS_INVALID",
+      `The going-concern assessment refuses: ${detail} / رفض تقييم الاستمرارية`,
+      { detail },
+    );
+  }
+}
+
+/** The register's honest not-found (A7 parity — unknown and foreign
+ * ids render identically under RLS; 404). */
+export class GoingConcernNotFoundError extends DomainError {
+  constructor(id: string) {
+    super(
+      "GOING_CONCERN_NOT_FOUND",
+      `The going-concern assessment '${id}' does not exist on this tenant's register / تقييم الاستمرارية غير موجود`,
+      { id },
+    );
+  }
+}

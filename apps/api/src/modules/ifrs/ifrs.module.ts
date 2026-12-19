@@ -53,6 +53,18 @@
  * disclosure-only contingencies register [possible obligations without
  * recognition — no posting path exists on it anywhere]).
  *
+ * PHASE-066 (W-293 — T-08, CR-42): THE GOING-CONCERN FAMILY joins —
+ * GoingConcernService + GoingConcernController (the IAS 1 assessment
+ * template at period close: the closed indicator vocabulary + the
+ * management evaluation record + the typed evidence attachments with
+ * **THE D-16 CASH-FLOW-FORECAST LINK** [the 053 register's own
+ * document] + the material-uncertainty bilingual drafting surface +
+ * **THE D-16 RISK-REGISTER LINKAGE** [the 058 rows — the typed
+ * reference, validated to exist] + the completion gate + the close
+ * board probe; the conclusion is a disclosure input, NEVER a posting
+ * — no posting path exists on this family anywhere by construction,
+ * 0251's own header law).
+ *
  * THE IMPORT LAW (the localization module's own precedent): the family
  * now carries THREE module imports — TaxModule, whose exported
  * TaxStatementsService (the 054 TP extract feed, X-13) is the
@@ -87,6 +99,7 @@ import { CguService } from "./application/cgu-service";
 import { ImpairmentService } from "./application/impairment-service";
 import { GoodwillService } from "./application/goodwill-service";
 import { ProvisionsService } from "./application/provisions-service";
+import { GoingConcernService } from "./application/going-concern-service";
 import { RelatedPartyController } from "./presentation/related-party.controller";
 import { GrantsController } from "./presentation/grants.controller";
 import { AssetExtensionsController } from "./presentation/asset-extensions.controller";
@@ -96,6 +109,7 @@ import {
   ContingenciesController,
   ProvisionsController,
 } from "./presentation/provisions.controller";
+import { GoingConcernController } from "./presentation/going-concern.controller";
 
 @Module({
   imports: [AccountingModule, AuditModule, TaxModule, FixedAssetsModule],
@@ -108,6 +122,7 @@ import {
     GoodwillController,
     ProvisionsController,
     ContingenciesController,
+    GoingConcernController,
   ],
   providers: [
     RelatedPartyService,
@@ -117,6 +132,7 @@ import {
     ImpairmentService,
     GoodwillService,
     ProvisionsService,
+    GoingConcernService,
   ],
   exports: [
     RelatedPartyService,
@@ -126,6 +142,7 @@ import {
     ImpairmentService,
     GoodwillService,
     ProvisionsService,
+    GoingConcernService,
   ],
 })
 export class IfrsModule {}

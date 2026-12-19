@@ -46,7 +46,14 @@ the close-plan template (the ten reconciliation kinds + the process
 reviews — three at PHASE-053, FOUR since PHASE-061 W-197: the G-78
 gift-card liability reconciliation review, verified against the
 `pos.gift-card-liability` report's block-on-fail GL-vs-register tie —
-JOURNAL_RULES G-78 + note 30; all blocking), the console overlays the LIVE state
+JOURNAL_RULES G-78 + note 30; **FIVE since PHASE-066 W-293: the IAS 1
+going-concern assessment review** — the period's going-concern
+assessment [indicator checklist + management evaluation + evidence
+incl. the cash-flow-forecast link] completed on the
+`/api/v1/ifrs/going-concern` register, the conclusion feeding the
+statements' basis of preparation; a REVIEW item by construction —
+the actor verifies with evidence or waives with reason, never a
+hidden engine gate; all blocking), the console overlays the LIVE state
 (the same `reconciliation.latestRuns` read the PC-04 lock gate uses —
 zero parallel computation), the VERIFY act stamps a reconciliation
 item ONLY over a green live run (the typed refusals

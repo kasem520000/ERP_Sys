@@ -1,0 +1,658 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+import { ROUTE_PERMISSIONS } from "../../../infra/auth/route-permissions";
+import {
+  GOING_CONCERN_CODE_SHAPE,
+  GOING_CONCERN_CONCLUSIONS,
+  GOING_CONCERN_EVIDENCE_KINDS,
+  GOING_CONCERN_INDICATOR_CODES,
+  GoingConcernService,
+  goingConcernChecklistFloor,
+  goingConcernChecklistGap,
+  goingConcernCodeFloor,
+  goingConcernConclusionFloor,
+  goingConcernEvidenceFloor,
+} from "../application/going-concern-service";
+import {
+  GoingConcernChecklistIncompleteError,
+  GoingConcernChecklistInvalidError,
+  GoingConcernCodeConflictError,
+  GoingConcernCodeInvalidError,
+  GoingConcernConclusionInvalidError,
+  GoingConcernDisclosureDraftRequiredError,
+  GoingConcernEvaluationRequiredError,
+  GoingConcernEvidenceInvalidError,
+  GoingConcernForecastLinkInvalidError,
+  GoingConcernNotFoundError,
+  GoingConcernPeriodConflictError,
+  GoingConcernPeriodInvalidError,
+  GoingConcernRiskLinkInvalidError,
+  GoingConcernStatusInvalidError,
+} from "../domain/ifrs-errors";
+import type {
+  GoingConcernRow,
+  InsertGoingConcernInput,
+} from "../infrastructure/going-concern.store";
+import type { FiscalPeriodRow } from "../../accounting/infrastructure/accounting.store";
+
+/**
+ * PHASE-066 (W-293 — T-08, CR-42, L2-19/IAS 1) ·
+ * `going-concern.spec` — THE GOING-CONCERN ASSESSMENT SERVICE's unit
+ * battery (the unit law: no DB, no Nest container — the goodwill.spec
+ * precedent: the store planes + the 053/058/period probes faked, the
+ * service constructed direct with the audit mock):
+ *
+ * - (i) the pure floors (the code shape · **THE CLOSED IAS 1 INDICATOR
+ *   VOCABULARY** [the financial + operational families] · the
+ *   conclusion ladder · the checklist shape [unknown/duplicate/
+ *   malformed rows + the per-indicator 058 citation shape] · **THE
+ *   COMPLETENESS DERIVATION** [missing + fired] · **THE D-16 EVIDENCE
+ *   LAW** [the typed source vocabulary; the CASH_FLOW_FORECAST link's
+ *   own required shape; the D-05 citation law on every other kind]);
+ * - (ii) **THE AUTHORING ACT** (the DRAFT landing · the period link
+ *   law · the code conflict · **THE ONE-PER-PERIOD FLOOR** · **THE
+ *   D-16 RISK-LINK LAW** [assessment-level + per-indicator citations
+ *   validated to exist] · **THE D-16 FORECAST-LINK LAW** · **THE
+ *   MATERIAL-UNCERTAINTY DRAFT LAW** at the authoring act);
+ * - (iii) **THE DRAFT-PLANE EDIT** (the merge + the link laws re-fired
+ *   at the edit's own moment + the status ladder);
+ * - (iv) **THE COMPLETION GATE** (the checklist completeness refusal ·
+ *   the evaluation law · the evidence law re-resolved at the act · the
+ *   material-uncertainty draft law · the green completion + the
+ *   non-DRAFT refusal);
+ * - (v) THE TERMINALS (the DRAFT-only retire);
+ * - (vi) THE READS (the board's status filter floor · **THE CLOSE
+ *   BOARD PROBE** [NONE/DRAFT/COMPLETED with the fired indicator
+ *   codes] · **THE D-16 DISCLOSURE VIEW**);
+ * - (vii) THE ROUTES REGISTRY (the eight rows on the 0253-seeded
+ *   keys) + the standing count pin.
+ */
+
+const tenantContextMock = vi.hoisted(() => ({
+  requireTenantContext: () => ({
+    tenantId: "29300000-0000-4000-8000-0000000000b1",
+  }),
+}));
+vi.mock("../../../infra/db/tenant-context", () => tenantContextMock);
+
+// The mocked going-concern store plane (the goodwill.spec shape):
+// every function faked; the service's module-level import binds here.
+vi.mock("../infrastructure/going-concern.store", () => ({
+  insertAssessment: vi.fn(),
+  findByCode: vi.fn(),
+  findById: vi.fn(),
+  findByPeriod: vi.fn(),
+  listAssessments: vi.fn(),
+  updateAssessment: vi.fn(),
+  completeAssessment: vi.fn(),
+  retireAssessment: vi.fn(),
+}));
+
+// The fiscal-calendar probe (the period link law's own read).
+vi.mock("../../accounting/infrastructure/accounting.store", () => ({
+  findPeriodById: vi.fn(),
+}));
+
+// The PHASE-058 risk register's own read (the D-16 risk-link probe —
+// consumed never re-implemented).
+vi.mock("../../governance/infrastructure/risk.store", () => ({
+  findEntryById: vi.fn(),
+}));
+
+// The PHASE-053 forecast register's own read (the D-16
+// cash-flow-forecast link probe — consumed never re-implemented).
+vi.mock("../../treasury/infrastructure/forecast.store", () => ({
+  findForecastById: vi.fn(),
+}));
+
+import * as store from "../infrastructure/going-concern.store";
+import { findPeriodById } from "../../accounting/infrastructure/accounting.store";
+import { findEntryById } from "../../governance/infrastructure/risk.store";
+import { findForecastById } from "../../treasury/infrastructure/forecast.store";
+
+const insertAssessmentMock = vi.mocked(store.insertAssessment);
+const findByCodeMock = vi.mocked(store.findByCode);
+const findByIdMock = vi.mocked(store.findById);
+const findByPeriodMock = vi.mocked(store.findByPeriod);
+const listAssessmentsMock = vi.mocked(store.listAssessments);
+const updateAssessmentMock = vi.mocked(store.updateAssessment);
+const completeAssessmentMock = vi.mocked(store.completeAssessment);
+const retireAssessmentMock = vi.mocked(store.retireAssessment);
+const findPeriodByIdMock = vi.mocked(findPeriodById);
+const findRiskEntryByIdMock = vi.mocked(findEntryById);
+const findForecastByIdMock = vi.mocked(findForecastById);
+
+const ACTOR = "29300000-0000-4000-8000-0000000000aa";
+const PERIOD_ID = "29300000-0000-4000-8000-0000000000a4";
+const RISK_ID = "29300000-0000-4000-8000-0000000000a1";
+const RISK2_ID = "29300000-0000-4000-8000-0000000000a2";
+const FORECAST_ID = "29300000-0000-4000-8000-0000000000a3";
+const RISK_UNKNOWN = "29300000-0000-4000-8000-0000000000a9";
+const GC_ID = "29300000-0000-4000-8000-0000000000a5";
+
+/** The fixture fiscal period row (the tenant's own calendar). */
+function periodRow(): FiscalPeriodRow {
+  return {
+    id: PERIOD_ID,
+    tenantId: tenantContextMock.requireTenantContext().tenantId,
+    name: "2026-12",
+    fiscalYearName: "FY2026",
+    startDate: "2026-12-01",
+    endDate: "2026-12-31",
+    status: "OPEN",
+  } as unknown as FiscalPeriodRow;
+}
+
+/** The complete checklist (every indicator recorded — the honest
+ * assessment with two indicators firing, both cited to 058 rows). */
+function completeChecklist() {
+  return {
+    items: [
+      ...GOING_CONCERN_INDICATOR_CODES.filter(
+        (code) => code !== "NET_LIABILITY_POSITION" && code !== "CREDITOR_ARREARS",
+      ).map((code) => ({ code, present: false })),
+      { code: "NET_LIABILITY_POSITION", present: true, note: "the draft TB carries a net liability", riskRegisterId: RISK_ID },
+      { code: "CREDITOR_ARREARS", present: true, note: "the aged payables listing", riskRegisterId: RISK2_ID },
+    ],
+  };
+}
+
+/** The fixture evidence (the D-16 cash-flow-forecast link + the board
+ * minute — the typed sources). */
+function fixtureEvidence(): store.GoingConcernEvidence {
+  return {
+    attachments: [
+      { kind: "CASH_FLOW_FORECAST", forecastId: FORECAST_ID, note: "the 053 forecast document" },
+      { kind: "BOARD_MINUTE", ref: "board minute 2026/41 — the mitigation plan", note: null },
+    ],
+  };
+}
+
+/** The fixture register row (the register's own projection). */
+function assessmentRow(overrides?: Partial<GoingConcernRow>): GoingConcernRow {
+  return {
+    id: GC_ID,
+    code: "W293-GC-01",
+    periodId: PERIOD_ID,
+    indicatorChecklist: completeChecklist(),
+    managementEvaluation:
+      "Management evaluated the indicators, the forecast, and the mitigation plan; the going-concern basis holds with the disclosed uncertainty.",
+    evidence: fixtureEvidence(),
+    conclusion: "GOING_CONCERN",
+    disclosureDraft: null,
+    riskRegisterLink: RISK_ID,
+    status: "DRAFT",
+    createdBy: ACTOR,
+    version: 1,
+    createdAt: "2026-12-19T00:00:00.000Z",
+    updatedAt: "2026-12-19T00:00:00.000Z",
+    ...overrides,
+  };
+}
+
+/** The fresh service with the audit mock (the direct-construction
+ * shape — the store planes faked, never re-run). */
+function newService() {
+  const audit = { record: vi.fn() };
+  return { audit, service: new GoingConcernService(audit as never) };
+}
+
+/** The green-link wire (the period + the 058 rows + the 053 forecast
+ * all resolving — the happy-path ambient world). */
+function wireResolvingWorld(): void {
+  findPeriodByIdMock.mockResolvedValue(periodRow());
+  findRiskEntryByIdMock.mockImplementation(async (id: string) =>
+    id === RISK_ID || id === RISK2_ID ? ({ id, riskNo: `RK-2026-00000${id.slice(-1)}` } as never) : undefined,
+  );
+  findForecastByIdMock.mockImplementation(async (id: string) =>
+    id === FORECAST_ID ? ({ id, name: "the fixture forecast" } as never) : undefined,
+  );
+}
+
+const AUTHOR_INPUT = {
+  code: "W293-GC-01",
+  periodId: PERIOD_ID,
+  conclusion: "GOING_CONCERN",
+  managementEvaluation: "Management evaluated the indicators and the forecast.",
+  indicatorChecklist: completeChecklist(),
+  evidence: fixtureEvidence(),
+  riskRegisterLink: RISK_ID,
+} as const;
+
+beforeEach(() => {
+  vi.clearAllMocks();
+  wireResolvingWorld();
+  insertAssessmentMock.mockImplementation(
+    async (input: InsertGoingConcernInput) => assessmentRow({ ...input }),
+  );
+});
+
+describe("PHASE-066 W-293 (i) — the pure floors", () => {
+  it("the code shape floor trims + validates (the ^[A-Z0-9._-]{2,40}$ class)", () => {
+    expect(GOING_CONCERN_CODE_SHAPE.test("W293-GC-01")).toBe(true);
+    expect(goingConcernCodeFloor("  W293-GC-01 ")).toBe("W293-GC-01");
+    expect(() => goingConcernCodeFloor("w")).toThrow(GoingConcernCodeInvalidError);
+    expect(() => goingConcernCodeFloor("")).toThrow(GoingConcernCodeInvalidError);
+    expect(() => goingConcernCodeFloor("TOO_LONG_FOR_THE_REGISTER_CODE_SHAPE_9999")).toThrow(
+      GoingConcernCodeInvalidError,
+    );
+  });
+
+  it("THE CLOSED IAS 1 INDICATOR VOCABULARY — ten indicators, the financial + the operational families", () => {
+    expect(GOING_CONCERN_INDICATOR_CODES).toHaveLength(10);
+    expect(GOING_CONCERN_INDICATOR_CODES.slice(0, 6)).toEqual([
+      "NET_LIABILITY_POSITION",
+      "NEGATIVE_OPERATING_CASH_FLOWS",
+      "ADVERSE_KEY_FINANCIAL_RATIOS",
+      "SUBSTANTIAL_OPERATING_LOSSES",
+      "CREDITOR_ARREARS",
+      "BORROWING_RENEWAL_DOUBT",
+    ]);
+    expect(GOING_CONCERN_INDICATOR_CODES.slice(6)).toEqual([
+      "INTANGIBLE_RECOVERABILITY_DOUBT",
+      "KEY_MARKET_OR_SUPPLIER_LOSS",
+      "LABOR_OR_SUPPLY_SHORTAGE",
+      "PENDING_LEGAL_PROCEEDINGS",
+    ]);
+  });
+
+  it("the conclusion ladder floor (0251's CHECK mirrored at the seam)", () => {
+    expect(GOING_CONCERN_CONCLUSIONS).toEqual(["GOING_CONCERN", "MATERIAL_UNCERTAINTY"]);
+    expect(goingConcernConclusionFloor("GOING_CONCERN")).toBe("GOING_CONCERN");
+    expect(() => goingConcernConclusionFloor("NOT_GOING_CONCERN")).toThrow(
+      GoingConcernConclusionInvalidError,
+    );
+    expect(() => goingConcernConclusionFloor("MATERIAL_UNCERTAINT")).toThrow(
+      GoingConcernConclusionInvalidError,
+    );
+  });
+
+  it("the checklist floor: unknown codes, duplicates, malformed shapes, and bad 058 citations refuse typed", () => {
+    expect(goingConcernChecklistFloor(null)).toEqual({ items: [] });
+    expect(() => goingConcernChecklistFloor([])).toThrow(GoingConcernChecklistInvalidError);
+    expect(() => goingConcernChecklistFloor({ items: "no" })).toThrow(
+      GoingConcernChecklistInvalidError,
+    );
+    expect(() =>
+      goingConcernChecklistFloor({ items: [{ code: "NOT_AN_IAS1_INDICATOR", present: true }] }),
+    ).toThrow(GoingConcernChecklistInvalidError);
+    expect(() =>
+      goingConcernChecklistFloor({
+        items: [
+          { code: "NET_LIABILITY_POSITION", present: true },
+          { code: "NET_LIABILITY_POSITION", present: false },
+        ],
+      }),
+    ).toThrow(GoingConcernChecklistInvalidError);
+    expect(() =>
+      goingConcernChecklistFloor({ items: [{ code: "NET_LIABILITY_POSITION", present: "yes" }] }),
+    ).toThrow(GoingConcernChecklistInvalidError);
+    expect(() =>
+      goingConcernChecklistFloor({
+        items: [{ code: "NET_LIABILITY_POSITION", present: true, riskRegisterId: "not-a-uuid" }],
+      }),
+    ).toThrow(GoingConcernChecklistInvalidError);
+    expect(() =>
+      goingConcernChecklistFloor({
+        items: [{ code: "NET_LIABILITY_POSITION", present: true, note: "   " }],
+      }),
+    ).toThrow(GoingConcernChecklistInvalidError);
+  });
+
+  it("THE COMPLETENESS DERIVATION — missing + fired (the whole-truth fold over the closed vocabulary)", () => {
+    const gap = goingConcernChecklistGap({ items: completeChecklist().items });
+    expect(gap.complete).toBe(true);
+    expect(gap.missing).toEqual([]);
+    expect(gap.fired).toEqual(["NET_LIABILITY_POSITION", "CREDITOR_ARREARS"]);
+    const partial = goingConcernChecklistGap({ items: [{ code: "CREDITOR_ARREARS", present: true }] });
+    expect(partial.complete).toBe(false);
+    expect(partial.missing).toHaveLength(9);
+    expect(partial.fired).toEqual(["CREDITOR_ARREARS"]);
+  });
+
+  it("THE D-16 EVIDENCE LAW — the typed source vocabulary + the forecast link's own shape + the D-05 citation law", () => {
+    expect(GOING_CONCERN_EVIDENCE_KINDS).toEqual([
+      "CASH_FLOW_FORECAST",
+      "BOARD_MINUTE",
+      "MANAGEMENT_REPORT",
+      "EXTERNAL_DOCUMENT",
+      "OTHER",
+    ]);
+    expect(goingConcernEvidenceFloor(null)).toEqual({ attachments: [] });
+    expect(() => goingConcernEvidenceFloor({ attachments: "no" })).toThrow(
+      GoingConcernEvidenceInvalidError,
+    );
+    expect(() =>
+      goingConcernEvidenceFloor({ attachments: [{ kind: "SPREADSHEET" }] }),
+    ).toThrow(GoingConcernEvidenceInvalidError);
+    expect(() =>
+      goingConcernEvidenceFloor({ attachments: [{ kind: "CASH_FLOW_FORECAST" }] }),
+    ).toThrow(GoingConcernEvidenceInvalidError);
+    expect(() =>
+      goingConcernEvidenceFloor({ attachments: [{ kind: "CASH_FLOW_FORECAST", forecastId: "nope" }] }),
+    ).toThrow(GoingConcernEvidenceInvalidError);
+    expect(() =>
+      goingConcernEvidenceFloor({ attachments: [{ kind: "BOARD_MINUTE" }] }),
+    ).toThrow(GoingConcernEvidenceInvalidError);
+    expect(() =>
+      goingConcernEvidenceFloor({ attachments: [{ kind: "BOARD_MINUTE", ref: "   " }] }),
+    ).toThrow(GoingConcernEvidenceInvalidError);
+    const evidence = goingConcernEvidenceFloor(fixtureEvidence());
+    expect(evidence.attachments).toHaveLength(2);
+  });
+});
+
+describe("PHASE-066 W-293 (ii) — THE AUTHORING ACT", () => {
+  it("the row lands DRAFT with the checklist + the evaluation + the typed evidence + the conclusion", async () => {
+    const { service, audit } = newService();
+    const row = await service.createAssessment(ACTOR, { ...AUTHOR_INPUT });
+    expect(row.status).toBe("DRAFT");
+    expect(insertAssessmentMock).toHaveBeenCalledTimes(1);
+    const insert = insertAssessmentMock.mock.calls[0]![0];
+    expect(insert.code).toBe("W293-GC-01");
+    expect(insert.indicatorChecklist.items).toHaveLength(10);
+    expect(insert.evidence.attachments[0]).toMatchObject({
+      kind: "CASH_FLOW_FORECAST",
+      forecastId: FORECAST_ID,
+    });
+    expect(insert.riskRegisterLink).toBe(RISK_ID);
+    expect(audit.record).toHaveBeenCalledWith(
+      expect.objectContaining({ action: "ifrs.going_concern_assessment_created" }),
+    );
+  });
+
+  it("THE PERIOD LINK LAW — a period that does not resolve on the tenant's calendar refuses typed with ZERO writes", async () => {
+    const { service } = newService();
+    findPeriodByIdMock.mockResolvedValue(undefined);
+    await expect(service.createAssessment(ACTOR, { ...AUTHOR_INPUT })).rejects.toThrow(
+      GoingConcernPeriodInvalidError,
+    );
+    expect(insertAssessmentMock).not.toHaveBeenCalled();
+  });
+
+  it("the code conflict + THE ONE-PER-PERIOD FLOOR (the honest conflicts typed, never the raw 23505)", async () => {
+    const { service } = newService();
+    findByCodeMock.mockResolvedValueOnce(assessmentRow());
+    await expect(service.createAssessment(ACTOR, { ...AUTHOR_INPUT })).rejects.toThrow(
+      GoingConcernCodeConflictError,
+    );
+    findByPeriodMock.mockResolvedValueOnce(assessmentRow({ code: "W293-GC-OTHER" }));
+    await expect(service.createAssessment(ACTOR, { ...AUTHOR_INPUT })).rejects.toThrow(
+      GoingConcernPeriodConflictError,
+    );
+    expect(insertAssessmentMock).not.toHaveBeenCalled();
+  });
+
+  it("THE D-16 RISK-LINK LAW — the assessment-level link + the per-indicator citations must resolve on the 058 register", async () => {
+    const { service } = newService();
+    // the assessment-level link dangles (a uuid that wires no 058 row):
+    await expect(
+      service.createAssessment(ACTOR, { ...AUTHOR_INPUT, riskRegisterLink: RISK_UNKNOWN }),
+    ).rejects.toThrow(GoingConcernRiskLinkInvalidError);
+    // the per-indicator citation dangles (the same unknown row):
+    const danglingCitation = {
+      ...completeChecklist(),
+      items: completeChecklist().items.map((item) =>
+        item.code === "NET_LIABILITY_POSITION" ? { ...item, riskRegisterId: RISK_UNKNOWN } : item,
+      ),
+    };
+    await expect(
+      service.createAssessment(ACTOR, { ...AUTHOR_INPUT, indicatorChecklist: danglingCitation }),
+    ).rejects.toThrow(GoingConcernRiskLinkInvalidError);
+    expect(insertAssessmentMock).not.toHaveBeenCalled();
+    // a resolved link passes (the second 058 row wires the citation):
+    const row = await service.createAssessment(ACTOR, {
+      ...AUTHOR_INPUT,
+      riskRegisterLink: RISK2_ID,
+    });
+    expect(row.status).toBe("DRAFT");
+  });
+
+  it("THE D-16 FORECAST-LINK LAW — a CASH_FLOW_FORECAST attachment must resolve on the 053 register", async () => {
+    const { service } = newService();
+    findForecastByIdMock.mockResolvedValue(undefined);
+    await expect(service.createAssessment(ACTOR, { ...AUTHOR_INPUT })).rejects.toThrow(
+      GoingConcernForecastLinkInvalidError,
+    );
+    expect(insertAssessmentMock).not.toHaveBeenCalled();
+  });
+
+  it("THE MATERIAL-UNCERTAINTY DRAFT LAW at the authoring act (0251's CHECK the final belt)", async () => {
+    const { service } = newService();
+    await expect(
+      service.createAssessment(ACTOR, { ...AUTHOR_INPUT, conclusion: "MATERIAL_UNCERTAINTY" }),
+    ).rejects.toThrow(GoingConcernDisclosureDraftRequiredError);
+    expect(insertAssessmentMock).not.toHaveBeenCalled();
+    const row = await service.createAssessment(ACTOR, {
+      ...AUTHOR_INPUT,
+      conclusion: "MATERIAL_UNCERTAINTY",
+      disclosureDraft: "The group faces a material uncertainty over the renewal of its facilities…",
+    });
+    expect(row.status).toBe("DRAFT");
+  });
+});
+
+describe("PHASE-066 W-293 (iii) — THE DRAFT-PLANE EDIT", () => {
+  it("the edit merges the checklist completion + the evaluation + the evidence (the gate fires at the completion act)", async () => {
+    const { service, audit } = newService();
+    findByIdMock.mockResolvedValueOnce(
+      assessmentRow({ indicatorChecklist: { items: [] }, managementEvaluation: "" }),
+    );
+    updateAssessmentMock.mockResolvedValueOnce(
+      assessmentRow({ managementEvaluation: "the recorded evaluation" }),
+    );
+    const updated = await service.updateAssessment(ACTOR, GC_ID, {
+      indicatorChecklist: completeChecklist(),
+      managementEvaluation: "the recorded evaluation",
+    });
+    expect(updateAssessmentMock).toHaveBeenCalledWith(
+      GC_ID,
+      expect.objectContaining({ managementEvaluation: "the recorded evaluation" }),
+    );
+    expect(updated.managementEvaluation).toBe("the recorded evaluation");
+    expect(audit.record).toHaveBeenCalledWith(
+      expect.objectContaining({ action: "ifrs.going_concern_assessment_updated" }),
+    );
+  });
+
+  it("the edit's own link laws re-fire (a dangling 058/053 link refuses typed with zero writes)", async () => {
+    const { service } = newService();
+    // the 053 forecast link dangles (the standing row's attachment
+    // re-resolved at the edit's own moment):
+    findByIdMock.mockResolvedValueOnce(assessmentRow());
+    findForecastByIdMock.mockResolvedValue(undefined);
+    await expect(service.updateAssessment(ACTOR, GC_ID, { evidence: fixtureEvidence() })).rejects.toThrow(
+      GoingConcernForecastLinkInvalidError,
+    );
+    // the 058 risk link dangles (the standing row's own link
+    // re-resolved — even when the edit carries a new checklist):
+    findByIdMock.mockResolvedValueOnce(assessmentRow());
+    findForecastByIdMock.mockImplementation(async (id: string) =>
+      id === FORECAST_ID ? ({ id, name: "the fixture forecast" } as never) : undefined,
+    );
+    findRiskEntryByIdMock.mockResolvedValue(undefined);
+    await expect(
+      service.updateAssessment(ACTOR, GC_ID, { indicatorChecklist: completeChecklist() }),
+    ).rejects.toThrow(GoingConcernRiskLinkInvalidError);
+    expect(updateAssessmentMock).not.toHaveBeenCalled();
+  });
+
+  it("the status ladder — only a DRAFT template edits", async () => {
+    const { service } = newService();
+    findByIdMock.mockResolvedValueOnce(assessmentRow({ status: "COMPLETED" }));
+    await expect(service.updateAssessment(ACTOR, GC_ID, {})).rejects.toThrow(
+      GoingConcernStatusInvalidError,
+    );
+    expect(updateAssessmentMock).not.toHaveBeenCalled();
+  });
+});
+
+describe("PHASE-066 W-293 (iv) — THE COMPLETION GATE", () => {
+  it("THE CHECKLIST GATE — an incomplete checklist refuses typed with ZERO writes (the row stays DRAFT)", async () => {
+    const { service } = newService();
+    findByIdMock.mockResolvedValueOnce(
+      assessmentRow({
+        indicatorChecklist: { items: [{ code: "CREDITOR_ARREARS", present: true }] },
+      }),
+    );
+    await expect(service.completeAssessment(ACTOR, GC_ID)).rejects.toThrow(
+      GoingConcernChecklistIncompleteError,
+    );
+    expect(completeAssessmentMock).not.toHaveBeenCalled();
+  });
+
+  it("THE D-05 MANAGEMENT-EVALUATION LAW — a blank evaluation refuses typed (never a bare conclusion)", async () => {
+    const { service } = newService();
+    findByIdMock.mockResolvedValueOnce(assessmentRow({ managementEvaluation: "   " }));
+    await expect(service.completeAssessment(ACTOR, GC_ID)).rejects.toThrow(
+      GoingConcernEvaluationRequiredError,
+    );
+    expect(completeAssessmentMock).not.toHaveBeenCalled();
+  });
+
+  it("THE EVIDENCE LAW at the act's own moment — no attachments + the dangling forecast link refuse typed", async () => {
+    const { service } = newService();
+    findByIdMock.mockResolvedValueOnce(
+      assessmentRow({ evidence: { attachments: [] } }),
+    );
+    await expect(service.completeAssessment(ACTOR, GC_ID)).rejects.toThrow(
+      GoingConcernEvidenceInvalidError,
+    );
+    findByIdMock.mockResolvedValueOnce(assessmentRow());
+    findForecastByIdMock.mockResolvedValue(undefined);
+    await expect(service.completeAssessment(ACTOR, GC_ID)).rejects.toThrow(
+      GoingConcernForecastLinkInvalidError,
+    );
+    expect(completeAssessmentMock).not.toHaveBeenCalled();
+  });
+
+  it("THE MATERIAL-UNCERTAINTY DRAFT LAW at the gate (the stored draft is the final belt's mirror)", async () => {
+    const { service } = newService();
+    findByIdMock.mockResolvedValueOnce(
+      assessmentRow({ conclusion: "MATERIAL_UNCERTAINTY", disclosureDraft: null }),
+    );
+    await expect(service.completeAssessment(ACTOR, GC_ID)).rejects.toThrow(
+      GoingConcernDisclosureDraftRequiredError,
+    );
+    expect(completeAssessmentMock).not.toHaveBeenCalled();
+  });
+
+  it("the green completion lands COMPLETED with the audit row (the act posts NOTHING — no posting path exists)", async () => {
+    const { service, audit } = newService();
+    findByIdMock.mockResolvedValueOnce(assessmentRow());
+    completeAssessmentMock.mockResolvedValueOnce(assessmentRow({ status: "COMPLETED" }));
+    const completed = await service.completeAssessment(ACTOR, GC_ID);
+    expect(completed.status).toBe("COMPLETED");
+    expect(completeAssessmentMock).toHaveBeenCalledWith(GC_ID);
+    expect(audit.record).toHaveBeenCalledWith(
+      expect.objectContaining({
+        action: "ifrs.going_concern_assessment_completed",
+        after: expect.objectContaining({ firedIndicators: 2 }),
+      }),
+    );
+  });
+
+  it("the status ladder — only a DRAFT template completes", async () => {
+    const { service } = newService();
+    findByIdMock.mockResolvedValueOnce(assessmentRow({ status: "COMPLETED" }));
+    await expect(service.completeAssessment(ACTOR, GC_ID)).rejects.toThrow(
+      GoingConcernStatusInvalidError,
+    );
+    findByIdMock.mockResolvedValueOnce(assessmentRow({ status: "RETIRED" }));
+    await expect(service.completeAssessment(ACTOR, GC_ID)).rejects.toThrow(
+      GoingConcernStatusInvalidError,
+    );
+  });
+});
+
+describe("PHASE-066 W-293 (v) — the terminals + the honest not-found", () => {
+  it("the DRAFT-only retire (an UPDATE never a delete — the record stands)", async () => {
+    const { service } = newService();
+    findByIdMock.mockResolvedValueOnce(assessmentRow());
+    retireAssessmentMock.mockResolvedValueOnce(assessmentRow({ status: "RETIRED" }));
+    const retired = await service.retireAssessment(ACTOR, GC_ID);
+    expect(retired.status).toBe("RETIRED");
+    findByIdMock.mockResolvedValueOnce(assessmentRow({ status: "COMPLETED" }));
+    await expect(service.retireAssessment(ACTOR, GC_ID)).rejects.toThrow(
+      GoingConcernStatusInvalidError,
+    );
+  });
+
+  it("the honest not-found (A7 parity)", async () => {
+    const { service } = newService();
+    findByIdMock.mockResolvedValue(undefined);
+    await expect(service.getAssessment(GC_ID)).rejects.toThrow(GoingConcernNotFoundError);
+  });
+});
+
+describe("PHASE-066 W-293 (vi) — the reads", () => {
+  it("the board's status filter floor", async () => {
+    const { service } = newService();
+    await service.listAssessments({});
+    expect(listAssessmentsMock).toHaveBeenCalledWith({});
+    await expect(service.listAssessments({ status: "ARCHIVED" })).rejects.toThrow(
+      GoingConcernStatusInvalidError,
+    );
+  });
+
+  it("THE CLOSE BOARD PROBE — NONE/DRAFT/COMPLETED with the fired indicator codes (a READ, never a gate)", async () => {
+    const { service } = newService();
+    findPeriodByIdMock.mockResolvedValue(undefined);
+    await expect(service.periodAssessment(PERIOD_ID)).rejects.toThrow(
+      GoingConcernPeriodInvalidError,
+    );
+    findPeriodByIdMock.mockResolvedValue(periodRow());
+    findByPeriodMock.mockResolvedValueOnce(undefined);
+    const none = await service.periodAssessment(PERIOD_ID);
+    expect(none).toMatchObject({ state: "NONE", assessment: null, firedIndicators: [] });
+    findByPeriodMock.mockResolvedValueOnce(assessmentRow());
+    const draft = await service.periodAssessment(PERIOD_ID);
+    expect(draft.state).toBe("DRAFT");
+    expect(draft.firedIndicators).toEqual([]);
+    findByPeriodMock.mockResolvedValueOnce(assessmentRow({ status: "COMPLETED" }));
+    const completed = await service.periodAssessment(PERIOD_ID);
+    expect(completed.state).toBe("COMPLETED");
+    expect(completed.firedIndicators).toEqual(["NET_LIABILITY_POSITION", "CREDITOR_ARREARS"]);
+  });
+
+  it("THE D-16 DISCLOSURE VIEW — the conclusion + the draft + the fired indicators + the risk citations", async () => {
+    const { service } = newService();
+    findByIdMock.mockResolvedValueOnce(
+      assessmentRow({
+        conclusion: "MATERIAL_UNCERTAINTY",
+        disclosureDraft: "The group faces a material uncertainty over the renewal of its facilities…",
+      }),
+    );
+    const view = await service.disclosureView(GC_ID);
+    expect(view.conclusion).toBe("MATERIAL_UNCERTAINTY");
+    expect(view.disclosureDraft).toContain("material uncertainty");
+    expect(view.firedIndicators).toEqual(["NET_LIABILITY_POSITION", "CREDITOR_ARREARS"]);
+    expect(view.riskCitations).toEqual([
+      { indicator: "NET_LIABILITY_POSITION", riskRegisterId: RISK_ID },
+      { indicator: "CREDITOR_ARREARS", riskRegisterId: RISK2_ID },
+    ]);
+    expect(view.evidence?.attachments[0]).toMatchObject({ kind: "CASH_FLOW_FORECAST" });
+  });
+});
+
+describe("PHASE-066 W-293 (vii) — the routes registry (the assessment/disclosure split)", () => {
+  it("ROUTE_PERMISSIONS carries the EIGHT going-concern rows on the 0253-seeded keys", () => {
+    const rows = ROUTE_PERMISSIONS.filter((rule) =>
+      rule.path.startsWith("/api/v1/ifrs/going-concern"),
+    );
+    expect(rows).toHaveLength(8);
+    expect(rows.map((rule) => `${rule.method} ${rule.path} → ${rule.permission}`)).toEqual([
+      "POST /api/v1/ifrs/going-concern/assessments → ifrs.going-concern.manage",
+      "GET /api/v1/ifrs/going-concern/assessments → ifrs.going-concern.manage",
+      "GET /api/v1/ifrs/going-concern/assessments/:id → ifrs.going-concern.manage",
+      "PATCH /api/v1/ifrs/going-concern/assessments/:id → ifrs.going-concern.manage",
+      "POST /api/v1/ifrs/going-concern/assessments/:id/complete → ifrs.going-concern.manage",
+      "POST /api/v1/ifrs/going-concern/assessments/:id/retire → ifrs.going-concern.manage",
+      "GET /api/v1/ifrs/going-concern/assessments/:id/disclosure → ifrs.disclosures.read",
+      "GET /api/v1/ifrs/going-concern/period/:periodId → ifrs.disclosures.read",
+    ]);
+    // the standing count pin re-anchored in the SAME increment (the
+    // jofotara.spec site carries the dated note — 1,890 → 1,898).
+    expect(ROUTE_PERMISSIONS).toHaveLength(1_898); // PHASE-066 (W-293 — T-08, dated 2026-12-19): 1,890 → 1,898 — the going-concern assessment family's eight routes (the IAS 1 assessment template at period close with the completion gate + the D-16 drafting surface + the risk-register linkage + the close board probe; the ifrs.going-concern.manage key seeded at 0253, this wave its first consumer — the drafting surface + the close probe ride the 0253-seeded ifrs.disclosures.read) — re-anchored in the SAME increment that adds the rows.
+  });
+});

@@ -1,0 +1,301 @@
+================================================================================
+PHASE-066 W-293 (T-08 — the going concern)
+— THE GATES + SPEC EVIDENCE (completed at THIS session)
+================================================================================
+
+SESSION DISCLOSURE (the W-288/W-289/W-290/W-291/W-292 authoring-interruption
+precedent class — the SIXTH instance): the wave's FIRST authoring session
+hit its context deadline mid-wave — the working tree was left UNCOMMITTED
+with the wave complete-at-draft (going-concern-service.ts 829 lines +
+going-concern.store.ts + going-concern.controller.ts + going-concern.spec.ts
++ going-concern.db.spec.ts + the full wiring set: route-permissions +
+error.filter + ifrs-errors + ifrs.module + the CLOSE_PLAN_TEMPLATE's
+going-concern REVIEW item + the re-anchored count pins + the two
+checklist-template reader copies — 20 files, git-verified, no truncation:
+15 modified + 5 untracked). THIS completion session verified the tree
+intact, studied the authored code, provisioned the fresh container's DB
+window (catch [b] below — the ONE catch, environment-class, never a code
+gap: the authored WIP passed every window UNTOUCHED — no code catch at
+typecheck, none at lint, none at the DB runs, none at the unit battery),
+and proved everything green. THE WAVE'S CORE DELIVERABLES (the master
+plan's W-293 row): THE IAS 1 ASSESSMENT TEMPLATE AT PERIOD CLOSE (the
+closed ten-indicator vocabulary — the standard's own financial +
+operational examples, IAS 1.25/1.26 — the framework the standard's, the
+recorded present/absent assessment the tenant's own, the D-05 law) + THE
+MANAGEMENT EVALUATION RECORD (the documented word — never a bare
+conclusion) + THE TYPED EVIDENCE ATTACHMENTS with THE D-16 CASH-FLOW-
+FORECAST LINK (a CASH_FLOW_FORECAST source MUST resolve on the PHASE-053
+forecast register — the typed reference validated to exist, never a
+dangling link) + THE D-16 RISK-REGISTER LINKAGE (the assessment-level
+link + every per-indicator citation MUST resolve on the PHASE-058 risk
+register) + THE MATERIAL-UNCERTAINTY DRAFTING SURFACE (a
+MATERIAL_UNCERTAINTY conclusion carries its bilingual disclosure draft —
+authored content, never an auto-generated number) + THE CLOSE INTEGRATION
+(the CLOSE_PLAN_TEMPLATE's going-concern REVIEW item + the close board
+probe — a READ never a gate, the G-78/W-197 precedent verbatim) + **THE
+DISCLOSURE-INPUT LAW (0251's own header, by construction): NO posting
+path exists on this register anywhere — the conclusion is a disclosure
+input, NEVER a posting; no journal column exists on the register at
+all**. All outputs below are the LIVE CLI output of THIS session
+(2026-12-19).
+
+--------------------------------------------------------------------------------
+0. THE GOING-CONCERN DB SPEC — going-concern.db.spec.ts (the acceptance
+   §6.7's own letter: the assessment completes at close with evidence
+   links and surfaces the material-uncertainty disclosure draft when
+   indicators fire) dedicated tenant 29302930-0293-4293-8293-293029302930
+   (the W-288…W-292 pattern — never pollute shared goldens)
+--------------------------------------------------------------------------------
+run: pnpm --filter @erp/api test:db src/__db__/ifrs/going-concern.db.spec.ts
+(the vitest filter WITHOUT the -- per the standing recall)
+
+ ✓ src/__db__/ifrs/going-concern.db.spec.ts (12 tests) 684ms
+ Test Files  1 passed (1)
+ Tests  12 passed (12)
+
+the twelve:
+ L1  THE COMPLETION WALKTHROUGH (the acceptance's own core, three
+     tests): THE AUTHORING ACT lands DRAFT with ZERO journals (the
+     disclosure-input law: no journal path exists on this register at
+     all) → THE COMPLETION GATE lands COMPLETED with ZERO journals
+     through the whole lifecycle (the count proof — the act posts
+     NOTHING; the terminal a guarded UPDATE) → THE D-16 DRAFTING
+     SURFACE reads back the conclusion + the evaluation + the fired
+     indicators + the citations
+ L2  THE D-16 LINK LAWS (two tests): the 053 forecast link + the 058
+     risk citations (BOTH seeded through their own machinery —
+     RiskService/ForecastService over real rows) resolve at the act +
+     a dangling forecast link + a dangling risk citation refuse typed
+     with ZERO writes
+ L3  THE MATERIAL-UNCERTAINTY PATH (two tests): the
+     MATERIAL_UNCERTAINTY conclusion refuses typed without its
+     bilingual draft (0251's CHECK the final belt, the service floor
+     first) + the green path surfaces the bilingual draft on the
+     drafting surface (the whole-truth read: the fired list surfaces
+     honestly — management's own evaluation, never a gate on the
+     conclusion)
+ L4  THE COMPLETION GATE'S FAILURE PACKS (two tests): the incomplete
+     checklist refuses typed with ZERO writes (the row stays DRAFT) +
+     the blank evaluation + the evidence-less assessment refuse typed
+     (never a bare conclusion — the D-05 law at the IAS 1 plane)
+ L5  THE CLOSE INTEGRATION: the close plan seeded from the template
+     carries the going-concern REVIEW item (the G-78 shape: blocking +
+     bilingual + REVIEW kind — item FIFTEEN, position 15) + the close
+     board probe reads the period's own assessment (NONE/DRAFT/
+     COMPLETED with the fired indicator codes — a READ, never a gate)
+     + the verify act stamps the attestation over the completed
+     assessment's evidence
+ L6  THE RLS ISOLATION PAIR (A2/A7): the neighbor tenant (TENANT_B)
+     reads ZERO rows on every surface; unknown and foreign ids render
+     identically (the not-found parity)
+ L7  THE TYPED REFUSALS: the one-per-period floor (0251's uq pair
+     typed at the service, never the raw 23505) + the code conflict +
+     the honest period not-found + the DRAFT-only floors (the
+     never-completed template retires cleanly; the COMPLETED row
+     never re-enters — an UPDATE never a delete)
+
+--------------------------------------------------------------------------------
+1. THE REGRESSION SPECS (each its own embedded-postgres run)
+--------------------------------------------------------------------------------
+--- closing-checklist.db.spec.ts (the W-293 reader copy — the template
+    grew 14 → 15: the going-concern REVIEW item the fifth process
+    review, position 15, blocking; the one-plan-per-period floor +
+    the console overlay re-proven) ---
+ ✓ src/__db__/accounting/closing-checklist.db.spec.ts (9 tests) 1024ms
+ Test Files  1 passed (1)
+ Tests  9 passed (9)
+--- gift-card-liability.db.spec.ts (the W-297-class reader copy — the
+    G-78 review item now FOURTEENTH of FIFTEEN; the W-197 mirror
+    class extended in the SAME increment) ---
+ ✓ src/__db__/pos/gift-card-liability.db.spec.ts (4 tests) 738ms
+ Test Files  1 passed (1)
+ Tests  4 passed (4)
+--- provisions.db.spec.ts (the W-292 standing suite) ---
+ ✓ src/__db__/ifrs/provisions.db.spec.ts (14 tests) 864ms
+ Test Files  1 passed (1)
+ Tests  14 passed (14)
+--- goodwill.db.spec.ts (the W-291 standing suite) ---
+ ✓ src/__db__/ifrs/goodwill.db.spec.ts (13 tests) 541ms
+ Test Files  1 passed (1)
+ Tests  13 passed (13)
+--- impairment.db.spec.ts (the W-290 standing suite) ---
+ ✓ src/__db__/ifrs/impairment.db.spec.ts (15 tests) 735ms
+ Test Files  1 passed (1)
+ Tests  15 passed (15)
+--- grants.db.spec.ts (the W-288 standing suite) ---
+ ✓ src/__db__/ifrs/grants.db.spec.ts (15 tests) 758ms
+ Test Files  1 passed (1)
+ Tests  15 passed (15)
+--- related-party.db.spec.ts (the W-287 standing suite) ---
+ ✓ src/__db__/ifrs/related-party.db.spec.ts (10 tests) 572ms
+ Test Files  1 passed (1)
+ Tests  10 passed (10)
+--- held-for-sale.db.spec.ts (the W-289 standing suite) ---
+ ✓ src/__db__/ifrs/held-for-sale.db.spec.ts (19 tests) 649ms
+ Test Files  1 passed (1)
+ Tests  19 passed (19)
+--- tenancy-provisioning.db.spec.ts (the W-292 pin pair's own twin —
+    the honest chain 101/78 holds) ---
+ ✓ src/__db__/tenancy-provisioning.db.spec.ts (4 tests) 1134ms
+ Test Files  1 passed (1)
+ Tests  4 passed (4)
+--- tenancy-http.db.spec.ts (the pin pair's HTTP-journey twin) ---
+ ✓ src/__db__/tenancy-http.db.spec.ts (16 tests) 3507ms
+ Test Files  1 passed (1)
+ Tests  16 passed (16)
+
+--------------------------------------------------------------------------------
+2. THE UNIT BATTERY (the touched family + the pin twins, the final tree)
+--------------------------------------------------------------------------------
+run: NODE_OPTIONS=--max-old-space-size=2560 pnpm --filter @erp/api test
+     src/modules/ifrs/__tests__/ src/infra/db/migrations.spec.ts
+     src/modules/localization/__tests__/jofotara.spec.ts
+
+ ✓ src/modules/ifrs/__tests__/provisions.spec.ts (33 tests)
+ ✓ src/modules/ifrs/__tests__/grants.spec.ts (40 tests)
+ ✓ src/modules/ifrs/__tests__/impairment.spec.ts (30 tests)
+ ✓ src/modules/ifrs/__tests__/related-party.spec.ts (27 tests)
+ ✓ src/modules/ifrs/__tests__/asset-extensions.spec.ts (26 tests)
+ ✓ src/modules/ifrs/__tests__/goodwill.spec.ts (20 tests)
+ ✓ src/modules/ifrs/__tests__/going-concern.spec.ts (27 tests)
+ ✓ src/modules/localization/__tests__/jofotara.spec.ts (17 tests)
+ ✓ src/infra/db/migrations.spec.ts (4 tests)
+ Test Files  9 passed (9)
+ Tests  224 passed (224)
+
+(the going-concern battery 27 — this wave's own new suite: the pure
+floors [the code shape · THE CLOSED IAS 1 INDICATOR VOCABULARY — ten
+codes, the financial + operational families · the conclusion ladder ·
+the checklist floor: unknown codes, duplicates, malformed shapes, bad
+058 citations · THE COMPLETENESS DERIVATION — missing + fired · THE
+D-16 EVIDENCE LAW: the typed source vocabulary + the forecast link's
+own shape + the D-05 citation law] + THE AUTHORING ACT [the DRAFT
+landing · THE PERIOD LINK LAW · the code conflict + THE ONE-PER-PERIOD
+FLOOR · THE D-16 RISK-LINK LAW · THE D-16 FORECAST-LINK LAW · THE
+MATERIAL-UNCERTAINTY DRAFT LAW] + THE DRAFT-PLANE EDIT [the merge +
+the link laws re-fire + the status ladder] + THE COMPLETION GATE [the
+checklist gate · THE D-05 MANAGEMENT-EVALUATION LAW · the evidence law
+at the act's own moment · the draft law at the gate · the green
+completion with the audit row — the act posts NOTHING, no posting path
+exists · the status ladder] + the terminals + the honest not-found +
+the reads [the board's status filter · THE CLOSE BOARD PROBE —
+NONE/DRAFT/COMPLETED with the fired indicator codes · THE D-16
+DISCLOSURE VIEW] + the routes registry [the EIGHT rows on the
+0253-seeded keys + the 1,898 pin])
+
+--------------------------------------------------------------------------------
+3. THE API TYPECHECK (the heap-2560 law)
+--------------------------------------------------------------------------------
+run: NODE_OPTIONS=--max-old-space-size=2560 pnpm --filter @erp/api typecheck
+
+ > @erp/api@0.1.0 typecheck /home/z/ERP_Sys/apps/api
+ > tsc --noEmit -p tsconfig.json
+(no output — EXIT=0)
+
+--------------------------------------------------------------------------------
+4. THE LINT (the nineteen touched TypeScript files)
+--------------------------------------------------------------------------------
+run: npx eslint <the nineteen touched files> (from apps/api)
+(no output — 0 problems, EXIT=0)
+
+--------------------------------------------------------------------------------
+5. THE CLIS
+--------------------------------------------------------------------------------
+--- pnpm check:permissions-drift ---
+[permissions-drift] OK — matrix 494 keys, seed 494 keys
+(494 = 494 UNCHANGED — the ifrs.going-concern.manage key was seeded at
+ 0253 [keys-seed-first, the W-286 foundation]; this wave's eight routes
+ are its FIRST consumers; the drafting surface + the close board probe
+ ride the 0253-seeded ifrs.disclosures.read [the VIEWER template too,
+ the 0142 §1 viewer law])
+
+--- pnpm docs:validate ---
+35/35 checks passed.
+(ENTITY_CATALOG 517 UNCHANGED — zero table delta this wave: the
+ going_concern_assessments register landed at the W-286 foundation's
+ 0251; TENANT_TABLES_REGISTRY UNCHANGED for the same reason; the G-83
+ canon rows land ATOMIC with the W-296 goldens writer per D-09)
+
+--- pnpm check:id-ledger ---
+[check-id-ledger] implemented: G 79 · INV 45 · BR 108 | reservations: 9
+phases, 9 ids | phase docs scanned: 68 (95 claim ids, 2517 reference ids)
+[check-id-ledger] 0 errors, 0 warning(s) — OK
+(G 79 · INV 45 · BR 108 unchanged — the G-83 + BR-110 claims land ATOMIC
+ with the W-296 goldens writer per D-09)
+
+--- pnpm check:i18n-parity ---
+== i18n key parity: ar=11778 keys, en=11778 keys ==
+ar/en catalogs at 100% key parity; no empty values.
+(11,778 = 11,778 UNCHANGED — the going-concern family rides the existing
+ bilingual error catalog shapes; the W-297 web workspace wave owns the
+ family's AR/EN keys)
+
+--------------------------------------------------------------------------------
+6. THE MIGRATION (NONE this wave — the chain stays 0258, proven by the
+   DB runs above)
+--------------------------------------------------------------------------------
+NO new migration: the going_concern_assessments register + its uq pair +
+its CHECK belts landed at the W-286 foundation's 0251 (the master plan's
+D-01 envelope — 0251 was reserved for exactly this register). Every DB
+run's global-setup applies drizzle-kit migrate from zero — the 12/12 +
+9/9 + 4/4 + 14/14 + 13/13 + 15/15 + 15/15 + 10/10 + 19/19 + 4/4 + 16/16
+green runs are the live proof that the standing chain (tail 0258) applies
+cleanly on real PostgreSQL 16 with the going-concern family riding it.
+The migrations-spec tail-pin stands at 0258 (the 4/4 above).
+
+--------------------------------------------------------------------------------
+7. THE CATCHES (every one disclosed, never silently absorbed)
+--------------------------------------------------------------------------------
+[a] THE AUTHORING-SESSION INTERRUPTION (the W-288…W-292 precedent class,
+    the SIXTH instance): the wave's first authoring session hit its
+    context deadline mid-wave, leaving the full 20-file tree uncommitted
+    (git status: 15 modified + 5 untracked, verified intact at THIS
+    completion session, no truncation). THIS completion session studied
+    the authored code and proved every window green — the authored WIP
+    itself carried NO code gap (none at typecheck, none at lint, none
+    at the DB runs, none at the unit battery; the pin sites all honest
+    at 1,898 — grep-verified, zero stale 1,890 live pins).
+[b] THE FRESH-CONTAINER PNPM SHIM (the environment-provisioning class —
+    the master plan §0a's own recall: "the fresh container
+    re-provisions embedded-postgres before any DB window — the
+    chromium-class recall"): this container's PATH carried NO `pnpm`
+    binary (only `corepack pnpm` resolved — `which pnpm` empty), and the
+    DB suite's global-setup spawns `pnpm exec drizzle-kit migrate` for
+    the chain, so the session's FIRST going-concern DB run aborted AT
+    THE GLOBAL SETUP ("drizzle-kit migrate failed (exit null)" — the
+    spawn never resolved; embedded-postgres 16.14 itself booted fine,
+    the failure was the migrate child only). Repaired with
+    `corepack enable --install-directory /home/z/.npm-global/bin` — the
+    corepack shim honoring the repo's packageManager pin (`pnpm
+    --version` = 9.15.9 inside the repo, verified). ALL ELEVEN DB
+    windows then ran green — the embedded-postgres boot + the
+    drizzle-migrate chain land automatically per spec run through
+    src/__db__/global-setup.ts (the provisioning entrypoint; no manual
+    db:provision script exists — the global-setup IS the provisioner).
+
+--------------------------------------------------------------------------------
+8. THE ROUTES (the controller's own count)
+--------------------------------------------------------------------------------
+EIGHT (8) — THE ASSESSMENT REGISTER (6, on ifrs.going-concern.manage):
+POST /api/v1/ifrs/going-concern/assessments (THE AUTHORING ACT) · GET
+/api/v1/ifrs/going-concern/assessments?status= · GET
+/api/v1/ifrs/going-concern/assessments/:id · PATCH
+/api/v1/ifrs/going-concern/assessments/:id (THE DRAFT-PLANE EDIT) ·
+POST /api/v1/ifrs/going-concern/assessments/:id/complete (THE COMPLETION
+GATE) · POST /api/v1/ifrs/going-concern/assessments/:id/retire. THE
+DISCLOSURE-READ PLANES (2, on ifrs.disclosures.read — the VIEWER
+template too, the 0142 §1 viewer law): GET
+/api/v1/ifrs/going-concern/assessments/:id/disclosure (THE D-16 DRAFTING
+SURFACE) · GET /api/v1/ifrs/going-concern/period/:periodId (THE CLOSE
+BOARD PROBE). Every route feature-gated on ifrs.measurements (the
+0253-seeded closed catalog, CONSUMED never re-registered).
+ROUTE_PERMISSIONS 1,890 → 1,898 (+8). ALL EIGHT count pins re-anchored
+in the SAME increment (jofotara + related-party + grants +
+asset-extensions + impairment + goodwill + provisions [the standing
+seven] + going-concern [this wave's own new pin site]), grep-verified:
+toHaveLength(1_898) ×8, ZERO stale 1_890 in code (the historical
+mentions — the W-292 dated notes at route-permissions.ts /
+provisions.controller.ts / migrations.ts — are frozen comments, never
+live pins).
+
+NOT production approval — تسليم لا قبول.

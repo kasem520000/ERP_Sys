@@ -464,12 +464,16 @@ describe("PHASE-061 W-197 the gift-card liability (T-05 — G-78)", () => {
     expect(await myCardsBalance()).toBe("100.0000");
 
     // THE CLOSE CHECKLIST ENTRY (the W-197 template row): the plan seeds
-    // FOURTEEN items with the G-78 review item LAST — blocking, REVIEW
-    // kind — and the verify act stamps the attestation evidence.
+    // FIFTEEN items with the G-78 review item FOURTEENTH — blocking,
+    // REVIEW kind — and the verify act stamps the attestation evidence
+    // (PHASE-066 W-293 — T-08, dated 2026-12-19: 14 → 15, the IAS 1
+    // going-concern assessment item the new LAST review — THE CLOSE
+    // INTEGRATION; this reader's copy extended in the SAME increment,
+    // the W-197 mirror class).
     const plan = await withTenant(TENANT_S, () =>
       checklist.createChecklist(S_ACTOR, { periodId: marchPeriodId }),
     );
-    expect(plan.items).toHaveLength(14);
+    expect(plan.items).toHaveLength(15);
     const g78Item = plan.items.find(
       (item) => item.title === "Gift card liability reconciled to outstanding card balances (G-78)",
     );

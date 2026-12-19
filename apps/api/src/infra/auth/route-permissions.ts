@@ -11323,6 +11323,98 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/ifrs/contingencies/:id/retire",
     permission: "ifrs.provisions.manage",
   },
+  // PHASE-066 (W-293 — T-08, dated 2026-12-19): THE GOING-CONCERN
+  // ASSESSMENT REGISTER — the IAS 1 family (the keys were seeded at
+  // the W-286 foundation [0253 §1 — keys-seed-first]; this wave's
+  // routes are their first consumers). THE ASSESSMENT REGISTER: POST
+  // /api/v1/ifrs/going-concern/assessments — **THE AUTHORING ACT**
+  // (the closed IAS 1 indicator vocabulary's checklist + the
+  // management evaluation record + the typed evidence attachments
+  // [**THE D-16 CASH-FLOW-FORECAST LINK — a CASH_FLOW_FORECAST source
+  // MUST resolve on the PHASE-053 register, the typed reference
+  // validated to exist**] + **THE D-16 RISK-REGISTER LINKAGE** [the
+  // assessment-level link + every per-indicator citation MUST resolve
+  // on the PHASE-058 risk register] + the conclusion ladder +
+  // **THE MATERIAL-UNCERTAINTY DRAFT LAW** [a MATERIAL_UNCERTAINTY
+  // conclusion carries its bilingual disclosure draft — 0251's
+  // disclosure-shape CHECK the final belt]; the fiscal-period link
+  // MUST resolve on the tenant's own calendar; ONE assessment per
+  // period — the management evaluation is the period's own single
+  // record; the row lands DRAFT — ZERO journals exist on this
+  // register ever: the conclusion is a disclosure input, never a
+  // posting) · GET /api/v1/ifrs/going-concern/assessments — the
+  // register board · GET /api/v1/ifrs/going-concern/assessments/:id —
+  // the assessment row · PATCH
+  // /api/v1/ifrs/going-concern/assessments/:id — the DRAFT-plane
+  // template edit (the checklist may be completed here so the
+  // completion gate opens) · POST
+  // /api/v1/ifrs/going-concern/assessments/:id/complete — **THE
+  // COMPLETION GATE** (every indicator of the closed vocabulary
+  // recorded present/absent + the management evaluation present + the
+  // evidence law at the act's own moment + the material-uncertainty
+  // draft law; the act posts NOTHING) · POST
+  // /api/v1/ifrs/going-concern/assessments/:id/retire — the
+  // DRAFT-only close-out terminal (an UPDATE never a delete). THE
+  // DISCLOSURE-READ PLANES (the VIEWER template too — the 0142 §1
+  // viewer law): GET
+  // /api/v1/ifrs/going-concern/assessments/:id/disclosure — **THE
+  // D-16 DRAFTING SURFACE** (the conclusion + the bilingual
+  // disclosure draft + the fired indicator codes + the evidence
+  // citations + the risk citations — the W-295 disclosure contract's
+  // own feed; authored content, never an auto-generated number) ·
+  // GET /api/v1/ifrs/going-concern/period/:periodId — **THE CLOSE
+  // BOARD PROBE** (the period's own assessment + its derived state —
+  // 0251's own index comment: the period-close checklist's own
+  // surface, the W-293 close-integration read; a READ, never a gate
+  // by construction — the checklist item's verify-or-waive path is
+  // the actor's own act). THE KEY SPLIT: the assessment family rides
+  // ifrs.going-concern.manage (matrix §3.42: OWNER + ACCOUNTANT —
+  // the D-10 tenant-plane accountant-work law); the disclosure-read
+  // planes (the drafting surface + the close board probe) ride
+  // ifrs.disclosures.read (matrix §3.42: VIEWER too); every route of
+  // the family feature-gated on ifrs.measurements (the 0253-seeded
+  // closed-catalog flag — business + enterprise).
+  // ROUTE_PERMISSIONS 1,890 → 1,898 (+8 — this wave's family).
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/going-concern/assessments",
+    permission: "ifrs.going-concern.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/going-concern/assessments",
+    permission: "ifrs.going-concern.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/going-concern/assessments/:id",
+    permission: "ifrs.going-concern.manage",
+  },
+  {
+    method: "PATCH",
+    path: "/api/v1/ifrs/going-concern/assessments/:id",
+    permission: "ifrs.going-concern.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/going-concern/assessments/:id/complete",
+    permission: "ifrs.going-concern.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/going-concern/assessments/:id/retire",
+    permission: "ifrs.going-concern.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/going-concern/assessments/:id/disclosure",
+    permission: "ifrs.disclosures.read",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/going-concern/period/:periodId",
+    permission: "ifrs.disclosures.read",
+  },
 ];
 
 /**

@@ -96,6 +96,26 @@ const CLOSE_PLAN_TEMPLATE: ReadonlyArray<{
     detail: "Verify the pos.gift-card-liability report's GL-vs-register tie (G-78) before locking the period",
     isBlocking: true,
   },
+  // PHASE-066 (W-293 — T-08, dated 2026-12-19): the IAS 1
+  // going-concern assessment's own close-checklist review item —
+  // THE CLOSE INTEGRATION (the phase doc §2.8's own letter: the
+  // assessment template at period close rides the checklist surface;
+  // 0251's own header reserved this wave). A REVIEW item by the same
+  // honest design as the G-78 row: the going-concern plane (the
+  // /api/v1/ifrs/going-concern register) owns the assessment itself
+  // — the checklist records the actor's verification with its
+  // evidence (the completed assessment's id + its evidence
+  // attachments) or its waived-with-reason path; the assessment
+  // NEVER blocks the close by construction (no hidden engine gate —
+  // management's own act, the D-16 law at the close surface).
+  {
+    itemKind: "REVIEW",
+    title: "Going-concern assessment completed with evidence (IAS 1)",
+    titleAr: "تقييم افتراض الاستمرارية مكتمل بالأدلة (IAS 1)",
+    detail:
+      "Complete the period's going-concern assessment (indicator checklist + management evaluation + evidence incl. the cash-flow forecast link) before locking the period — the conclusion feeds the statements' basis of preparation",
+    isBlocking: true,
+  },
 ];
 
 export interface ClosingChecklistItemView extends ClosingChecklistItemRow {

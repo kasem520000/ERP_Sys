@@ -839,6 +839,20 @@ import {
   ContingencyNotFoundError,
   ContingencyOutflowInvalidError,
   ContingencyStatusInvalidError,
+  GoingConcernChecklistIncompleteError,
+  GoingConcernChecklistInvalidError,
+  GoingConcernCodeConflictError,
+  GoingConcernCodeInvalidError,
+  GoingConcernConclusionInvalidError,
+  GoingConcernDisclosureDraftRequiredError,
+  GoingConcernEvaluationRequiredError,
+  GoingConcernEvidenceInvalidError,
+  GoingConcernForecastLinkInvalidError,
+  GoingConcernNotFoundError,
+  GoingConcernPeriodConflictError,
+  GoingConcernPeriodInvalidError,
+  GoingConcernRiskLinkInvalidError,
+  GoingConcernStatusInvalidError,
   HfsAmountInvalidError,
   HfsClockExpiredError,
   HfsCriteriaIncompleteError,
@@ -2609,6 +2623,19 @@ function domainStatus(error: DomainError): number {
   // zero — never an over-draw) + **THE HONEST COMPLETION LAW** at the
   // RELEASED terminal (the folded balance must be EXACTLY zero,
   // never a silent truncation).
+  // PHASE-066 (W-293 — T-08, CR-42): the going-concern family's typed
+  // set joins the same import (the W-186 law at its seventh ifrs
+  // wave): the completion gate's conflict family (409) — **THE
+  // INDICATOR-CHECKLIST COMPLETENESS GATE** [every indicator of the
+  // closed IAS 1 vocabulary recorded present/absent] + the honest
+  // not-found (404, A7 parity) + the floors (422 — the code shape, the
+  // conclusion ladder, the checklist shape, **THE D-05 MANAGEMENT-
+  // EVALUATION LAW**, **THE D-16 EVIDENCE LAWS** [the typed source
+  // vocabulary + the 053 cash-flow-forecast link + the 058
+  // risk-register citations, every link validated to exist], the
+  // period link) + **THE MATERIAL-UNCERTAINTY DRAFT LAW** at the
+  // completion gate (409 — a MATERIAL_UNCERTAINTY conclusion carries
+  // its bilingual disclosure draft, 0251's CHECK the final belt).
   if (
     error instanceof ProvisionCodeConflictError ||
     error instanceof ProvisionChecklistIncompleteError ||
@@ -2617,7 +2644,12 @@ function domainStatus(error: DomainError): number {
     error instanceof ProvisionBalanceInvalidError ||
     error instanceof ProvisionReleaseIncompleteError ||
     error instanceof ContingencyCodeConflictError ||
-    error instanceof ContingencyStatusInvalidError
+    error instanceof ContingencyStatusInvalidError ||
+    error instanceof GoingConcernCodeConflictError ||
+    error instanceof GoingConcernPeriodConflictError ||
+    error instanceof GoingConcernStatusInvalidError ||
+    error instanceof GoingConcernChecklistIncompleteError ||
+    error instanceof GoingConcernDisclosureDraftRequiredError
   ) {
     return HttpStatus.CONFLICT;
   }
@@ -2628,7 +2660,8 @@ function domainStatus(error: DomainError): number {
   if (
     error instanceof ProvisionNotFoundError ||
     error instanceof ProvisionMovementNotFoundError ||
-    error instanceof ContingencyNotFoundError
+    error instanceof ContingencyNotFoundError ||
+    error instanceof GoingConcernNotFoundError
   ) {
     return HttpStatus.NOT_FOUND;
   }
@@ -2651,7 +2684,15 @@ function domainStatus(error: DomainError): number {
     error instanceof ContingencyOutflowInvalidError ||
     error instanceof ContingencyNatureInvalidError ||
     error instanceof ContingencyEvidenceRequiredError ||
-    error instanceof ProvisionWarrantyLinkInvalidError
+    error instanceof ProvisionWarrantyLinkInvalidError ||
+    error instanceof GoingConcernCodeInvalidError ||
+    error instanceof GoingConcernConclusionInvalidError ||
+    error instanceof GoingConcernChecklistInvalidError ||
+    error instanceof GoingConcernEvaluationRequiredError ||
+    error instanceof GoingConcernEvidenceInvalidError ||
+    error instanceof GoingConcernForecastLinkInvalidError ||
+    error instanceof GoingConcernRiskLinkInvalidError ||
+    error instanceof GoingConcernPeriodInvalidError
   ) {
     return HttpStatus.UNPROCESSABLE_ENTITY;
   }

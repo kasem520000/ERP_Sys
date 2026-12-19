@@ -560,6 +560,6 @@ describe("PHASE-066 W-287 (viii) — the routes registry (the ledger rows)", () 
   // on ifrs.disclosures.read — the 0253-seeded keys' first route
   // consumers, keys-seed-first) — re-anchored in the SAME increment
   // that adds the rows (the standing discipline).
-expect(ROUTE_PERMISSIONS).toHaveLength(1_890); // PHASE-066 (W-292 — T-07, dated 2026-12-19): 1,871 → 1,890 — the provisions + contingencies family's nineteen routes (the provisions register with the BR-110 checklist gate + the D-03 append-only movements + the D-06 manual-fallback schedule + the D-14 warranty derivation + the disclosure-only contingencies register; the ifrs.provisions.manage key seeded at 0253, this wave its first consumer — the movements walk, the schedule view, the warranty view + the contingencies board/row ride the 0253-seeded ifrs.disclosures.read) — re-anchored in the SAME increment that adds the rows.
+expect(ROUTE_PERMISSIONS).toHaveLength(1_898); // PHASE-066 (W-293 — T-08, dated 2026-12-19): 1,890 → 1,898 — the going-concern assessment family's eight routes (the IAS 1 assessment template at period close with the completion gate + the D-16 material-uncertainty drafting surface + the 058 risk-register linkage + the close board probe; the ifrs.going-concern.manage key seeded at 0253, this wave its first consumer — the drafting surface + the close probe ride the 0253-seeded ifrs.disclosures.read) — re-anchored in the SAME increment that adds the rows. The W-292 re-anchor: 1,871 → 1,890 (+19, the provisions + contingencies family).
   });
 });
