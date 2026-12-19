@@ -187,6 +187,20 @@ const SEED_PATHS = [
   // CLI was green 483 = 483 while this copy still read the 477-era
   // union) — the W-134 mirror class, fixed in the same increment.
   join(process.cwd(), "migrations", "0239_growth_grants.sql"),
+  // PHASE-066 (W-286 — T-01, the foundation wave, 2026-12-18): 0253 seeds
+  // the ELEVEN ifrs.* keys (matrix §3.42; 483 → 494) —
+  // ifrs.related-parties.manage · ifrs.grants.manage ·
+  // ifrs.held-for-sale.manage · ifrs.investment-property.manage ·
+  // ifrs.goodwill.manage · ifrs.provisions.manage ·
+  // ifrs.impairment.manage · ifrs.impairment.approve (the SoD split,
+  // OWNER ONLY) · ifrs.going-concern.manage · ifrs.disclosures.read
+  // (also the viewer template — the D-10 law) · ifrs.ecl.manage.
+  // [dated 2026-12-20 — PHASE-066 W-298: this spec's SEED_PATHS mirror
+  // lagged the W-286 CLI extension (the CLI was green 494 = 494 while
+  // this copy still read the 483-era union — the full battery's RED the
+  // catch, the W-226 discipline): the W-134 mirror class, fixed in the
+  // same increment.]
+  join(process.cwd(), "migrations", "0253_ifrs_grants.sql"),
 ] as const;
 
 const matrixMarkdown = readFileSync(MATRIX_PATH, "utf8");

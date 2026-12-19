@@ -1,6 +1,6 @@
 # Offline Capabilities Matrix
 
-> **Status:** STABLE · **Owner:** Offline & API Architecture · **Updated:** 2026-12-18 (PHASE-065 W-281 — row #46 the growth family added: the family ONLINE-ONLY — platform-plane/online by construction (the consoles read cross-tenant definer projections; the public surfaces read published rows), the campaign delivery degrading to the next online session; the CR-36 g sync-surface assessment N/A-recorded [no offline plane — mobile 371 UNCHANGED]) · 2026-12-18 (PHASE-064 W-263 — row #45 the AI family added: all five surfaces ONLINE-ONLY, the CR-36 g sync-surface assessment N/A-recorded [no offline plane — the model calls, the OCR pipeline, and the suggestion review states are server-side by construction])
+> **Status:** STABLE · **Owner:** Offline & API Architecture · **Updated:** 2026-12-20 (PHASE-066 W-298 — row #47 the IFRS Advanced Compliance I family added: the family ONLINE-ONLY — the measurement/provision registers are server-side registers by construction (every posting rides the server-side posting-engine monopoly over the tenant's own ledgers); the disclosure pack reads the registers server-side; the CR-36 g sync-surface assessment N/A-recorded [registers server-side; read feeds additive — the report contracts fold the standing ledgers; offline writes N/A-recorded — no offline plane, mobile 371 UNCHANGED]) · 2026-12-18 (PHASE-065 W-281 — row #46 the growth family added: the family ONLINE-ONLY — platform-plane/online by construction (the consoles read cross-tenant definer projections; the public surfaces read published rows), the campaign delivery degrading to the next online session; the CR-36 g sync-surface assessment N/A-recorded [no offline plane — mobile 371 UNCHANGED]) · 2026-12-18 (PHASE-064 W-263 — row #45 the AI family added: all five surfaces ONLINE-ONLY, the CR-36 g sync-surface assessment N/A-recorded [no offline plane — the model calls, the OCR pipeline, and the suggestion review states are server-side by construction])
 
 The authoritative operation × device-class matrix required by directive §12 and
 [ADR-0012](../architecture/ADR/ADR-0012-offline-sync.md). UI gating, sync scope, and test
@@ -105,6 +105,7 @@ fail closed).
 | 44 | Consolidation (groups, eliminations, runs, consolidated statements) | — | **ONLINE-ONLY** | — | — | n/a | n/a — cross-tenant reads via the audited service only | PHASE-034 |
 | 45 | AI surfaces (copilot, supplier-invoice OCR queue/review, suggestions review, AI settings, AI audit) | — | **ONLINE-ONLY** | — | — | n/a | n/a — every model call is a live provider round-trip audited server-side (ai_interactions + ai_cost_ledgers, INV-045 clauses 3+4); the staged suggestion rows (ai_suggestions) are server-side review states with no offline plane; the quick-form voice capture needs the transcribe API | PHASE-064 |
 | 46 | Growth family (referrals, partner program/portal, telemetry, health, revenue/adoption dashboards, campaigns, tips, trust/legal/changelog, voting, self-serve conversion) | — | **ONLINE-ONLY** | — | — | n/a | n/a — platform-plane/online by construction: the consoles read cross-tenant SECURITY DEFINER projections + the public surfaces read published rows server-side; the referral card + the reward-credit application ride the live billing settle seam (paidVia 'reward_credit'); campaign delivery degrades to the next online session (the inbox/outbox are server-side); no mobile plane — the mobile dictionaries stay 371 | PHASE-065 |
+| 47 | IFRS Advanced Compliance I family (related parties, government grants, held-for-sale, investment property, impairment & CGUs, goodwill, provisions & contingencies, going concern, ECL, the disclosure pack) | — | **ONLINE-ONLY** | — | — | n/a | n/a — registers server-side by construction: every measurement/provision posting rides the server-side posting-engine monopoly over the tenant's own ledgers (the goldens G-81…G-84), the append-only movement/run ledgers + the SoD/ECL-refusal/CGU-approval gates are server acts; the disclosure pack's report contracts fold the standing registers server-side (read feeds additive); offline writes N/A-recorded — no offline plane, the mobile dictionaries stay 371 | PHASE-066 |
 
 † LOCAL-VALID = LOCALLY-VALIDATED-PENDING-SERVER: local pre-validation against pulled
 snapshots (prices, van stock, tax rates) for immediate feedback; the server decision at
@@ -226,6 +227,28 @@ sync is final and may still reject.
   [PHASE-065](../implementation/phases/PHASE-065.md) (CR-36 g); the phase's completion
   report §7 carries the standing record. NO fixture row — nothing offline is
   implemented or deferred for this family (the checker's agreement stands).
+- **#47 (PHASE-066 — the CR-36 g sync-surface assessment, N/A-recorded)**: the IFRS
+  Advanced Compliance I family is ONLINE-ONLY by construction — the
+  measurement/provision REGISTERS ARE SERVER-SIDE (the IAS 24 relation graph · the
+  IAS 20 grants · the IFRS 5/IAS 40 asset extensions · the IAS 36 CGU register + the
+  test workflow · the IFRS 3 goodwill register · the IAS 37 provisions + the
+  append-only movement ledger · the IAS 1 going-concern assessment · the IFRS 9 ECL
+  evidenced-rate register + the run ledger): every posting rides the SERVER-SIDE
+  POSTING-ENGINE MONOPOLY over the tenant's own ledgers (the goldens G-81…G-84 — an
+  offline device must never queue a measurement posting), the append-only floors +
+  the SoD approval gate (`ifrs.impairment.approve`, OWNER ONLY) + the ECL
+  worksheet-refusal law (BR-113) + the CGU-approval gate (D-15) are server acts by
+  construction, and the D-05 REQUIRES_VERIFICATION discipline (every rate/evidence
+  citation) cannot exist on a device; THE READ FEEDS ARE ADDITIVE — the five
+  disclosure report contracts fold the standing registers server-side (the
+  reporting engine's own contracts, REPORT_CATALOG 169), so an offline device never
+  carries an IFRS read plane either; OFFLINE WRITES N/A-RECORDED (never a deferred
+  sync surface — the family has no offline plane at all). The mobile clients stay
+  untouched — the mobile i18n 371 standing. Decision record:
+  [CR-42](../planning/COMPLETENESS_REGISTER.md) +
+  [PHASE-066](../implementation/phases/PHASE-066.md) (CR-36 g); the phase's
+  completion report carries the standing record. NO fixture row — nothing offline
+  is implemented or deferred for this family (the checker's agreement stands).
 
 ## 4. Device-class scope summary (derivable check)
 

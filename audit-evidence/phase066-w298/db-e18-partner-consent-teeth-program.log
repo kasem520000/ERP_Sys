@@ -1,0 +1,103 @@
+
+> @erp/api@0.1.0 test:db /home/z/ERP_Sys/apps/api
+> vitest run --config vitest.db.config.ts src/__db__/growth/partner-program.db.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... 
+ok
+
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-19 10:24:15.213 UTC [32313] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-19 10:24:15.213 UTC [32313] LOG:  listening on IPv6 address "::1", port 40811
+
+2026-12-19 10:24:15.213 UTC [32313] LOG:  listening on IPv4 address "127.0.0.1", port 40811
+
+2026-12-19 10:24:15.214 UTC [32313] LOG:  listening on Unix socket "/tmp/.s.PGSQL.40811"
+
+2026-12-19 10:24:15.215 UTC [32316] LOG:  database system was shut down at 2026-12-19 10:24:15 UTC
+
+2026-12-19 10:24:15.216 UTC [32313] LOG:  database system is ready to accept connections
+
+{"level":30,"time":1797675860917,"service":"erp-api","module":"growth-partners","partner":"01a28dd4-c3b2-7000-926f-5424cf8dd6de","code":"A7FL6F99","msg":"partner account created"}
+{"level":30,"time":1797675860927,"service":"erp-api","module":"growth-partners","partner":"01a28dd4-c3b2-7000-926f-5424cf8dd6de","tenant":"11111111-1111-1111-1111-111111111111","consent":true,"msg":"tenant attributed to partner"}
+{"level":30,"time":1797675860932,"service":"erp-api","module":"growth-partners","partner":"01a28dd4-c3b2-7000-926f-5424cf8dd6de","tenant":"22222222-2222-2222-2222-222222222222","consent":false,"msg":"tenant attributed to partner"}
+{"level":30,"time":1797675860935,"service":"erp-api","module":"growth-partners","partner":"01a28dd4-c3c6-7000-960f-40a842b2d359","code":"9ULMMQ69","msg":"partner account created"}
+{"level":30,"time":1797675860939,"service":"erp-api","module":"growth-partners","partner":"01a28dd4-c3c6-7000-960f-40a842b2d359","tenant":"22222222-2222-2222-2222-222222222222","consent":false,"msg":"tenant attributed to partner"}
+{"level":30,"time":1797675860990,"service":"erp-api","module":"growth-partners","partner":"01a28dd4-c3b2-7000-926f-5424cf8dd6de","period":"2026-12-01..2027-01-10","revenue":"500.0000","commission":"75.0000","msg":"partner commission statement computed (DRAFT)"}
+{"level":30,"time":1797675861003,"service":"erp-api","module":"growth-partners","partner":"01a28dd4-c3b2-7000-926f-5424cf8dd6de","period":"2026-12-01..2027-01-10","revenue":"500.0000","commission":"75.0000","msg":"partner commission statement computed (DRAFT)"}
+{"level":30,"time":1797675861013,"service":"erp-api","module":"growth-partners","partner":"01a28dd4-c3b2-7000-926f-5424cf8dd6de","period":"2026-12-01..2027-01-10","msg":"partner commission statement FINALIZED"}
+{"level":30,"time":1797675861032,"service":"erp-api","module":"growth-partners","partner":"01a28dd4-c3c6-7000-960f-40a842b2d359","period":"2026-12-01..2027-01-10","revenue":"200.0000","commission":"20.0000","msg":"partner commission statement computed (DRAFT)"}
+{"level":30,"time":1797675861039,"service":"erp-api","module":"growth-partners","partner":"01a28dd4-c3c6-7000-960f-40a842b2d359","period":"2025-01-01..2025-01-31","revenue":"0.0000","commission":"0.0000","msg":"partner commission statement computed (DRAFT)"}
+2026-12-19 10:24:21.070 UTC [32410] ERROR:  growth_partner_commission_revenue requires the platform scope (erp.platform_scope_active) — the D-04 platform-aggregate law: a cross-tenant fold never runs outside a platform-scope transaction / يتطلب حساب إيرادات عمولة الشريك نطاق المنصة: لا يجري أي تجميع عبر المستأجرين خارج معاملة نطاق المنصة
+2026-12-19 10:24:21.070 UTC [32410] CONTEXT:  PL/pgSQL function growth_partner_commission_revenue(uuid,date,date) line 8 at RAISE
+2026-12-19 10:24:21.070 UTC [32410] STATEMENT:  SELECT * FROM erp.growth_partner_commission_revenue($1::uuid, $2::date, $3::date)
+
+2026-12-19 10:24:21.077 UTC [32411] ERROR:  growth_partner_commission_revenue requires the platform scope (erp.platform_scope_active) — the D-04 platform-aggregate law: a cross-tenant fold never runs outside a platform-scope transaction / يتطلب حساب إيرادات عمولة الشريك نطاق المنصة: لا يجري أي تجميع عبر المستأجرين خارج معاملة نطاق المنصة
+2026-12-19 10:24:21.077 UTC [32411] CONTEXT:  PL/pgSQL function growth_partner_commission_revenue(uuid,date,date) line 8 at RAISE
+2026-12-19 10:24:21.077 UTC [32411] STATEMENT:  SELECT * FROM erp.growth_partner_commission_revenue($1::uuid, $2::date, $3::date)
+
+ ✓ src/__db__/growth/partner-program.db.spec.ts (17 tests) 235ms
+
+ Test Files  1 passed (1)
+      Tests  17 passed (17)
+   Start at  10:24:14
+   Duration  6.73s (transform 628ms, setup 0ms, collect 1.28s, tests 235ms, environment 0ms, prepare 52ms)
+
+2026-12-19 10:24:21.103 UTC [32313] LOG:  received fast shutdown request
+2026-12-19 10:24:21.103 UTC [32313] LOG:  aborting any active transactions
+
+2026-12-19 10:24:21.105 UTC [32313] LOG:  background worker "logical replication launcher" (PID 32319) exited with exit code 1
+
+2026-12-19 10:24:21.106 UTC [32314] LOG:  shutting down
+2026-12-19 10:24:21.106 UTC [32314] LOG:  checkpoint starting: shutdown immediate
+
+2026-12-19 10:24:21.138 UTC [32314] LOG:  checkpoint complete: wrote 3910 buffers (23.9%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.018 s, sync=0.014 s, total=0.032 s; sync files=4098, longest=0.001 s, average=0.001 s; distance=40459 kB, estimate=40459 kB; lsn=0/3C61878, redo lsn=0/3C61878
+
+2026-12-19 10:24:21.146 UTC [32313] LOG:  database system is shut down
+
+EXIT=0 VERDICT=GREEN(exit=0 summary=0)

@@ -1,0 +1,342 @@
+
+> @erp/api@0.1.0 test:db /home/z/ERP_Sys/apps/api
+> vitest run --config vitest.db.config.ts src/__db__/hr/overtime.spec.ts src/__db__/hr/self-service.spec.ts src/__db__/hr/shifts-roster.spec.ts src/__db__/hr/talent-bridges.db.spec.ts src/__db__/hr/talent-documents-sweep.db.spec.ts src/__db__/hr/talent-explain-budgets.db.spec.ts src/__db__/hr/talent-performance.db.spec.ts src/__db__/hr/talent-recruitment.db.spec.ts src/__db__/hr/talent-rls.db.spec.ts src/__db__/hr/talent-routes.spec.ts src/__db__/hr/talent-training-org.db.spec.ts src/__db__/identity-flows.db.spec.ts src/__db__/identity-http.db.spec.ts src/__db__/import-export.db.spec.ts src/__db__/import-toolkit.db.spec.ts src/__db__/installments/installments-rules.spec.ts src/__db__/installments/overdue-job.spec.ts src/__db__/installments/spoof.spec.ts src/__db__/integrations/connections.db.spec.ts src/__db__/integrations/writeback-push.db.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... 
+ok
+
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-19 10:30:22.588 UTC [7050] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-19 10:30:22.588 UTC [7050] LOG:  listening on IPv6 address "::1", port 36731
+2026-12-19 10:30:22.588 UTC [7050] LOG:  listening on IPv4 address "127.0.0.1", port 36731
+
+2026-12-19 10:30:22.589 UTC [7050] LOG:  listening on Unix socket "/tmp/.s.PGSQL.36731"
+
+2026-12-19 10:30:22.590 UTC [7053] LOG:  database system was shut down at 2026-12-19 10:30:22 UTC
+
+2026-12-19 10:30:22.592 UTC [7050] LOG:  database system is ready to accept connections
+
+{"level":40,"time":1797676230217,"service":"erp-api","module":"identity","user_id":"01a28dda-6363-7000-9848-eea282e0fe18","msg":"temporary lockout engaged (R-01)"}
+{"level":40,"time":1797676230401,"service":"erp-api","module":"identity","email_hash":"405489a6a8e8","msg":"login attempt for unknown email"}
+{"level":40,"time":1797676230743,"service":"erp-api","module":"identity","email_hash":"fe90e9be6563","msg":"login attempt for unknown email"}
+{"level":40,"time":1797676230744,"service":"erp-api","module":"identity","email_hash":"236f1b9d195a","msg":"login attempt for unknown email"}
+{"level":40,"time":1797676230745,"service":"erp-api","module":"identity","email_hash":"0b62835181c6","msg":"login attempt for unknown email"}
+{"level":40,"time":1797676230746,"service":"erp-api","module":"identity","email_hash":"1c3ae17b41ed","msg":"login attempt for unknown email"}
+{"level":40,"time":1797676230747,"service":"erp-api","module":"identity","email_hash":"f794a635dbba","msg":"login attempt for unknown email"}
+{"level":40,"time":1797676230748,"service":"erp-api","module":"identity","email_hash":"a0a18e76e0be","msg":"login attempt for unknown email"}
+{"level":40,"time":1797676230749,"service":"erp-api","module":"identity","email_hash":"6411faf0d2b7","msg":"login attempt for unknown email"}
+{"level":40,"time":1797676230751,"service":"erp-api","module":"identity","email_hash":"3bea867b9b16","msg":"login attempt for unknown email"}
+{"level":40,"time":1797676230751,"service":"erp-api","module":"identity","email_hash":"3b789b5ed688","msg":"login attempt for unknown email"}
+{"level":40,"time":1797676230753,"service":"erp-api","module":"identity","email_hash":"2b71691224f2","msg":"login attempt for unknown email"}
+{"level":30,"time":1797676231937,"service":"erp-api","module":"identity","user_id":"01a28dda-6c6b-7000-b3fc-479863113d22","msg":"password reset consumed; all sessions revoked"}
+ ✓ src/__db__/identity-flows.db.spec.ts (21 tests) 5315ms
+   ✓ login + progressive lockout (R-01, R-02, acceptance 1/2) > argon2id-verified login issues a rotating session and records user.login  383ms
+   ✓ login + progressive lockout (R-01, R-02, acceptance 1/2) > progressive lockout: N failures → temporary lock, never permanent; counters reset on success (R-01)  1077ms
+   ✓ session windows + rotation (M-01, M-02, M-04, M-10) > owner revokes another user's session — dead immediately (M-10)  339ms
+   ✓ session windows + rotation (M-01, M-02, M-04, M-10) > password reset consume revokes every session (M-08 + AUTHENTICATION §4)  314ms
+   ✓ TOTP MFA (M-06, M-07, acceptance 3) > enroll → verify confirms; same-code replay rejected; recovery codes single-use  665ms
+   ✓ invitations (acceptance flow; single-use/expiry/revocation) > issue → accept creates membership + PENDING user path with password; token single-use  338ms
+   ✓ route × role permission checklist (acceptance 5) > every protected route: owner template grants it, viewer template does not (identity/audit plane)  333ms
+{"level":30,"time":1797676248543,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1797676248688,"service":"erp-api","module":"notifications","channel":"fcm","disabled":true,"msg":"fcm channel DISABLED (FCM_CREDENTIALS unset) — pushes are logged + dropped as ok:false"}
+{"level":30,"time":1797676249329,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a28dda-b079-7000-af38-045f1ff8881d","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1797676250691,"service":"erp-api","module":"notifications","template":"registration_welcome","msg":"email delivered"}
+(node:7109) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+stderr | src/__db__/import-toolkit.db.spec.ts > acceptance 6 — BR-066 atomicity (interrupted commit → zero partial state → re-run converges) > a mid-run applier failure rolls everything back; the re-run converges
+[commitAndAwait] the worker rolled back: injected mid-run failure (the atomicity probe)
+
+{"level":30,"time":1797676274960,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ✓ src/__db__/import-toolkit.db.spec.ts (12 tests) 26748ms
+   ✓ acceptance 2 — the seven-kind round-trips (map → dry-run → errors → fix → commit) > COA: dry-run zero-write proof → typed AR+EN errors → fix → commit → accounts verified  1531ms
+   ✓ acceptance 2 — the seven-kind round-trips (map → dry-run → errors → fix → commit) > ACCOUNT_OPENING_BALANCES: balanced-by-nature file check → opening engine post (acceptance 3)  2248ms
+   ✓ acceptance 2 — the seven-kind round-trips (map → dry-run → errors → fix → commit) > FIXED_ASSETS: rows land in the asset register with acquisition fields  1871ms
+   ✓ acceptance 2 — the seven-kind round-trips (map → dry-run → errors → fix → commit) > EMPLOYEES: payroll register rows with bilingual names + bank PII  1860ms
+   ✓ acceptance 2 — the seven-kind round-trips (map → dry-run → errors → fix → commit) > PRICE_LISTS: list-per-code creation + item rows land  2167ms
+   ✓ acceptance 2 — the seven-kind round-trips (map → dry-run → errors → fix → commit) > CONTRACTS: CRM contracts land against the imported partner  1877ms
+   ✓ acceptance 2 — the seven-kind round-trips (map → dry-run → errors → fix → commit) > BUDGETS: the PHASE-028 grid replaces a DRAFT budget whole  1900ms
+   ✓ acceptance 4 — saved mappings reuse (zero re-mapping on the second file) > a mapping created for one COA file applies to a second file of the same shape  3992ms
+   ✓ acceptance 5 — adapter evidence (the documented mappings are the contract) > the QuickBooks trial-balance fixture imports through its documented columns  2159ms
+   ✓ acceptance 5 — adapter evidence (the documented mappings are the contract) > the Odoo chart-of-accounts fixture imports through its documented columns  1846ms
+   ✓ acceptance 6 — BR-066 atomicity (interrupted commit → zero partial state → re-run converges) > a mid-run applier failure rolls everything back; the re-run converges  3992ms
+ ✓ src/__db__/hr/shifts-roster.spec.ts (7 tests) 8843ms
+   ✓ PHASE-045 T-03 — shifts, the roster grid, and the rotation pattern generator > (e) THE DECLARED CEILING 200 × 92 (the joint review round): a full-size rotation run — 200 employees over 92 days = 18,400 cells, 92,000 bind parameters — succeeds under the CHUNKED write (pre-fix the single INSERT broke PostgreSQL's 65,535-parameter protocol limit) and the paginated grid retrieves EVERY cell  8678ms
+{"level":30,"time":1797676284278,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1797676284432,"service":"erp-api","module":"notifications","channel":"fcm","disabled":true,"msg":"fcm channel DISABLED (FCM_CREDENTIALS unset) — pushes are logged + dropped as ok:false"}
+{"level":30,"time":1797676284713,"service":"erp-api","module":"http","correlation_id":"01a28ddb-3a79-7000-a4f1-aa5b6b763308","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":176,"msg":"request completed"}
+{"level":30,"time":1797676284766,"service":"erp-api","module":"http","correlation_id":"01a28ddb-3b3a-7000-b5c6-11da29ce3b14","action":"request","method":"POST","path":"/api/v1/items/import-jobs","status":200,"duration_ms":36,"msg":"request completed"}
+{"level":30,"time":1797676284848,"service":"erp-api","module":"http","correlation_id":"01a28ddb-3b8d-7000-b3b9-04ecba688d4d","action":"request","method":"POST","path":"/api/v1/items/import-jobs","status":200,"duration_ms":35,"msg":"request completed"}
+{"level":30,"time":1797676284928,"service":"erp-api","module":"http","correlation_id":"01a28ddb-3bb3-7000-a99e-78db10130069","action":"request","method":"POST","path":"/api/v1/items/import-jobs/01a28ddb-3b4b-7000-a3e3-8ea6b5f9b18a/commit","status":200,"duration_ms":77,"msg":"request completed"}
+{"level":30,"time":1797676284984,"service":"erp-api","module":"http","correlation_id":"01a28ddb-3c02-7000-a45f-9927fe7a2c4e","action":"request","method":"GET","path":"/api/v1/items/import-jobs/01a28ddb-3b4b-7000-a3e3-8ea6b5f9b18a","status":200,"duration_ms":54,"msg":"request completed"}
+{"level":30,"time":1797676285245,"service":"erp-api","module":"http","correlation_id":"01a28ddb-3d35-7000-a315-593c28033f82","action":"request","method":"GET","path":"/api/v1/items/import-jobs/01a28ddb-3b4b-7000-a3e3-8ea6b5f9b18a","status":200,"duration_ms":8,"msg":"request completed"}
+{"level":30,"time":1797676285507,"service":"erp-api","module":"http","correlation_id":"01a28ddb-3e3a-7000-8829-2cf8ec9cb5f6","action":"request","method":"GET","path":"/api/v1/items/import-jobs/01a28ddb-3b4b-7000-a3e3-8ea6b5f9b18a","status":200,"duration_ms":9,"msg":"request completed"}
+{"level":30,"time":1797676285768,"service":"erp-api","module":"http","correlation_id":"01a28ddb-3f3f-7000-b2de-37f7103042fb","action":"request","method":"GET","path":"/api/v1/items/import-jobs/01a28ddb-3b4b-7000-a3e3-8ea6b5f9b18a","status":200,"duration_ms":9,"msg":"request completed"}
+{"level":30,"time":1797676286027,"service":"erp-api","module":"http","correlation_id":"01a28ddb-4043-7000-ba36-8da56a7fcfea","action":"request","method":"GET","path":"/api/v1/items/import-jobs/01a28ddb-3b4b-7000-a3e3-8ea6b5f9b18a","status":200,"duration_ms":8,"msg":"request completed"}
+{"level":30,"time":1797676286287,"service":"erp-api","module":"http","correlation_id":"01a28ddb-4147-7000-a98b-97d71d25290b","action":"request","method":"GET","path":"/api/v1/items/import-jobs/01a28ddb-3b4b-7000-a3e3-8ea6b5f9b18a","status":200,"duration_ms":8,"msg":"request completed"}
+{"level":30,"time":1797676286434,"service":"erp-api","module":"notifications","template":"login_notification","correlation_id":"01a28ddb-3a79-7000-a4f1-aa5b6b763308","msg":"email delivered"}
+{"level":30,"time":1797676286547,"service":"erp-api","module":"http","correlation_id":"01a28ddb-424b-7000-8c2a-112ab2bbe6fb","action":"request","method":"GET","path":"/api/v1/items/import-jobs/01a28ddb-3b4b-7000-a3e3-8ea6b5f9b18a","status":200,"duration_ms":7,"msg":"request completed"}
+{"level":30,"time":1797676286557,"service":"erp-api","module":"http","correlation_id":"01a28ddb-4255-7000-8fa0-6ed2c93e4114","action":"request","method":"POST","path":"/api/v1/items/import-jobs/01a28ddb-3b4b-7000-a3e3-8ea6b5f9b18a/commit","status":200,"duration_ms":8,"msg":"request completed"}
+{"level":30,"time":1797676286577,"service":"erp-api","module":"http","correlation_id":"01a28ddb-425f-7000-a8e2-093ad97559ca","action":"request","method":"POST","path":"/api/v1/items/import-jobs","status":200,"duration_ms":18,"msg":"request completed"}
+{"level":30,"time":1797676286603,"service":"erp-api","module":"http","correlation_id":"01a28ddb-4279-7000-be29-705cf7b3b23c","action":"request","method":"POST","path":"/api/v1/items/import-jobs","status":422,"duration_ms":18,"msg":"request completed"}
+{"level":30,"time":1797676286645,"service":"erp-api","module":"http","correlation_id":"01a28ddb-429c-7000-be28-a8b7fccef4f5","action":"request","method":"POST","path":"/api/v1/items/import-jobs","status":200,"duration_ms":25,"msg":"request completed"}
+{"level":30,"time":1797676286657,"service":"erp-api","module":"http","correlation_id":"01a28ddb-42b7-7000-bd0e-4b14231a381b","action":"request","method":"POST","path":"/api/v1/items/import-jobs/01a28ddb-42a4-7000-a628-98b3d9ba3330/commit","status":200,"duration_ms":10,"msg":"request completed"}
+{"level":30,"time":1797676286664,"service":"erp-api","module":"http","correlation_id":"01a28ddb-42c2-7000-8d32-e01a1574e587","action":"request","method":"GET","path":"/api/v1/items/import-jobs/01a28ddb-42a4-7000-a628-98b3d9ba3330","status":200,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1797676286923,"service":"erp-api","module":"http","correlation_id":"01a28ddb-43c3-7000-afe1-423fed4a79e0","action":"request","method":"GET","path":"/api/v1/items/import-jobs/01a28ddb-42a4-7000-a628-98b3d9ba3330","status":200,"duration_ms":8,"msg":"request completed"}
+{"level":30,"time":1797676287183,"service":"erp-api","module":"http","correlation_id":"01a28ddb-44c7-7000-8e4c-1cda7d36238e","action":"request","method":"GET","path":"/api/v1/items/import-jobs/01a28ddb-42a4-7000-a628-98b3d9ba3330","status":200,"duration_ms":8,"msg":"request completed"}
+{"level":30,"time":1797676287444,"service":"erp-api","module":"http","correlation_id":"01a28ddb-45ca-7000-9695-e87e3e1e87df","action":"request","method":"GET","path":"/api/v1/items/import-jobs/01a28ddb-42a4-7000-a628-98b3d9ba3330","status":200,"duration_ms":10,"msg":"request completed"}
+{"level":30,"time":1797676287705,"service":"erp-api","module":"http","correlation_id":"01a28ddb-46d0-7000-8c50-b19c97d9c97e","action":"request","method":"GET","path":"/api/v1/items/import-jobs/01a28ddb-42a4-7000-a628-98b3d9ba3330","status":200,"duration_ms":9,"msg":"request completed"}
+{"level":30,"time":1797676287965,"service":"erp-api","module":"http","correlation_id":"01a28ddb-47d4-7000-b9b7-fe4b672e7d36","action":"request","method":"GET","path":"/api/v1/items/import-jobs/01a28ddb-42a4-7000-a628-98b3d9ba3330","status":200,"duration_ms":9,"msg":"request completed"}
+{"level":30,"time":1797676288226,"service":"erp-api","module":"http","correlation_id":"01a28ddb-48d9-7000-a448-a26ab1f97cb7","action":"request","method":"GET","path":"/api/v1/items/import-jobs/01a28ddb-42a4-7000-a628-98b3d9ba3330","status":200,"duration_ms":9,"msg":"request completed"}
+{"level":30,"time":1797676288488,"service":"erp-api","module":"http","correlation_id":"01a28ddb-49dd-7000-a855-48a9cd5564f7","action":"request","method":"GET","path":"/api/v1/items/import-jobs/01a28ddb-42a4-7000-a628-98b3d9ba3330","status":200,"duration_ms":10,"msg":"request completed"}
+{"level":30,"time":1797676288523,"service":"erp-api","module":"http","correlation_id":"01a28ddb-49f8-7000-b417-48abdfe1010e","action":"request","method":"POST","path":"/api/v1/items/export-jobs","status":200,"duration_ms":19,"msg":"request completed"}
+{"level":30,"time":1797676288535,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ✓ src/__db__/import-export.db.spec.ts (4 tests) 4610ms
+   ✓ PHASE-006 import/export engine > dry-run preview: row errors, duplicates, Arabic round-trip — all without writing  1858ms
+   ✓ PHASE-006 import/export engine > XLSX import round-trips Arabic headers and content  1899ms
+{"level":30,"time":1797676289094,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1797676289156,"service":"erp-api","module":"notifications","channel":"fcm","disabled":true,"msg":"fcm channel DISABLED (FCM_CREDENTIALS unset) — pushes are logged + dropped as ok:false"}
+{"level":30,"time":1797676289460,"service":"erp-api","module":"http","correlation_id":"01a28ddb-4d00-7000-b869-b983b75b788f","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":180,"msg":"request completed"}
+{"level":30,"time":1797676289599,"service":"erp-api","module":"http","correlation_id":"01a28ddb-4db6-7000-a4fe-a49d688bbb10","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":401,"duration_ms":137,"msg":"request completed"}
+{"level":40,"time":1797676289602,"service":"erp-api","module":"identity","email_hash":"63bc7e40b1ca","msg":"login attempt for unknown email"}
+{"level":30,"time":1797676289603,"service":"erp-api","module":"http","correlation_id":"01a28ddb-4e41-7000-9cda-19c2c9ddfa82","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":401,"duration_ms":2,"msg":"request completed"}
+{"level":30,"time":1797676289743,"service":"erp-api","module":"http","correlation_id":"01a28ddb-4e45-7000-a622-63b6740cf3ed","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":138,"msg":"request completed"}
+{"level":30,"time":1797676289746,"service":"erp-api","module":"http","correlation_id":"01a28ddb-4ed1-7000-b434-e4e674755e17","action":"request","method":"GET","path":"/api/v1/identity/users","status":401,"duration_ms":1,"msg":"request completed"}
+{"level":30,"time":1797676289763,"service":"erp-api","module":"http","correlation_id":"01a28ddb-4edb-7000-b2bb-6de7003d3874","action":"request","method":"GET","path":"/api/v1/identity/users","status":403,"duration_ms":8,"msg":"request completed"}
+{"level":30,"time":1797676289779,"service":"erp-api","module":"http","correlation_id":"01a28ddb-4eeb-7000-aca8-0e2d5db2bf91","action":"request","method":"GET","path":"/api/v1/identity/users","status":200,"duration_ms":8,"msg":"request completed"}
+{"level":30,"time":1797676289788,"service":"erp-api","module":"http","correlation_id":"01a28ddb-4ef5-7000-b7f2-e4bdb30f49ce","action":"request","method":"GET","path":"/api/v1/identity/sessions/current","status":200,"duration_ms":7,"msg":"request completed"}
+{"level":30,"time":1797676289796,"service":"erp-api","module":"http","correlation_id":"01a28ddb-4efe-7000-8482-98f29e04447d","action":"request","method":"POST","path":"/api/v1/identity/sessions/switch-tenant","status":404,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1797676289805,"service":"erp-api","module":"http","correlation_id":"01a28ddb-4f05-7000-9868-037a8718290e","action":"request","method":"GET","path":"/api/v1/audit/events","status":200,"duration_ms":8,"msg":"request completed"}
+{"level":30,"time":1797676289811,"service":"erp-api","module":"http","correlation_id":"01a28ddb-4f0e-7000-8795-ee0255845247","action":"request","method":"GET","path":"/api/v1/audit/events","status":403,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1797676289816,"service":"erp-api","module":"http","correlation_id":"01a28ddb-4f15-7000-918e-abd708b79de0","action":"request","method":"POST","path":"/api/v1/identity/invitations","status":422,"duration_ms":3,"msg":"request completed"}
+{"level":30,"time":1797676289973,"service":"erp-api","module":"http","correlation_id":"01a28ddb-4f1a-7000-9731-35caf7442259","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":155,"msg":"request completed"}
+{"level":30,"time":1797676289983,"service":"erp-api","module":"http","correlation_id":"01a28ddb-4fb7-7000-b407-60126ac21ecc","action":"request","method":"DELETE","path":"/api/v1/identity/sessions/current","status":200,"duration_ms":8,"msg":"request completed"}
+{"level":30,"time":1797676289986,"service":"erp-api","module":"http","correlation_id":"01a28ddb-4fc0-7000-a195-d1a79f680b25","action":"request","method":"GET","path":"/api/v1/identity/sessions/current","status":401,"duration_ms":2,"msg":"request completed"}
+{"level":30,"time":1797676290009,"service":"erp-api","module":"http","correlation_id":"01a28ddb-4fd1-7000-a94b-4bfe1e6db6f6","action":"request","method":"POST","path":"/api/v1/identity/mfa/totp/enroll","status":200,"duration_ms":8,"msg":"request completed"}
+{"level":30,"time":1797676290020,"service":"erp-api","module":"http","correlation_id":"01a28ddb-4fdb-7000-85a2-22e4f3e46922","action":"request","method":"POST","path":"/api/v1/identity/mfa/totp/verify","status":200,"duration_ms":9,"msg":"request completed"}
+{"level":30,"time":1797676290162,"service":"erp-api","module":"http","correlation_id":"01a28ddb-4fe5-7000-b67c-794266ed2ad2","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":423,"duration_ms":141,"msg":"request completed"}
+{"level":30,"time":1797676290170,"service":"erp-api","module":"http","correlation_id":"01a28ddb-5074-7000-afaf-cb6e16b1246d","action":"request","method":"POST","path":"/api/v1/identity/password-resets","status":200,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1797676290173,"service":"erp-api","module":"identity","email_domain":"exist.test","msg":"reset requested for unknown email"}
+{"level":30,"time":1797676290173,"service":"erp-api","module":"http","correlation_id":"01a28ddb-507b-7000-977d-146f1ff7af47","action":"request","method":"POST","path":"/api/v1/identity/password-resets","status":200,"duration_ms":2,"msg":"request completed"}
+{"level":30,"time":1797676290212,"service":"erp-api","module":"http","correlation_id":"01a28ddb-5089-7000-a6a2-43f881d0c229","action":"request","method":"GET","path":"/api/v1/hr/self/summary","status":200,"duration_ms":27,"msg":"request completed"}
+{"level":30,"time":1797676290232,"service":"erp-api","module":"http","correlation_id":"01a28ddb-50a7-7000-b75d-d14a7e37e094","action":"request","method":"GET","path":"/api/v1/hr/self/summary","status":200,"duration_ms":17,"msg":"request completed"}
+{"level":30,"time":1797676290241,"service":"erp-api","module":"http","correlation_id":"01a28ddb-50b9-7000-adf6-659f709fd23b","action":"request","method":"GET","path":"/api/v1/hr/leave/types","status":200,"duration_ms":8,"msg":"request completed"}
+{"level":30,"time":1797676290254,"service":"erp-api","module":"http","correlation_id":"01a28ddb-50c3-7000-813f-61d3081ccdea","action":"request","method":"POST","path":"/api/v1/hr/shifts","status":201,"duration_ms":11,"msg":"request completed"}
+{"level":30,"time":1797676290264,"service":"erp-api","module":"http","correlation_id":"01a28ddb-50cf-7000-8831-61c8f2e836b5","action":"request","method":"GET","path":"/api/v1/hr/shifts/00000000-0000-4000-8000-0000000005ff","status":404,"duration_ms":9,"msg":"request completed"}
+{"level":30,"time":1797676290267,"service":"erp-api","module":"http","correlation_id":"01a28ddb-50d9-7000-88cb-64fb650304a9","action":"request","method":"GET","path":"/api/v1/hr/self/summary","status":401,"duration_ms":2,"msg":"request completed"}
+{"level":30,"time":1797676290276,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ✓ src/__db__/identity-http.db.spec.ts (14 tests) 1690ms
+   ✓ login surface (public) > issues a session token with the data envelope; wrong password is a uniform 401  327ms
+{"level":30,"time":1797676290961,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1797676291000,"service":"erp-api","module":"notifications","channel":"fcm","disabled":true,"msg":"fcm channel DISABLED (FCM_CREDENTIALS unset) — pushes are logged + dropped as ok:false"}
+{"level":30,"time":1797676291003,"service":"erp-api","module":"notifications","template":"login_notification","correlation_id":"01a28ddb-4d00-7000-b869-b983b75b788f","msg":"email delivered"}
+{"level":30,"time":1797676291256,"service":"erp-api","module":"http","correlation_id":"01a28ddb-541a-7000-8fd8-9e2b05f147e2","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":158,"msg":"request completed"}
+{"level":30,"time":1797676291425,"service":"erp-api","module":"http","correlation_id":"01a28ddb-54bb-7000-8ae7-751fd6213d6a","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":166,"msg":"request completed"}
+{"level":30,"time":1797676291566,"service":"erp-api","module":"http","correlation_id":"01a28ddb-5564-7000-a381-68e6c58ffc72","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":138,"msg":"request completed"}
+{"level":30,"time":1797676291571,"service":"erp-api","module":"http","correlation_id":"01a28ddb-55f1-7000-8b0b-8f71ec6784bd","action":"request","method":"GET","path":"/api/v1/hr/performance/cycles","status":401,"duration_ms":2,"msg":"request completed"}
+{"level":30,"time":1797676291579,"service":"erp-api","module":"http","correlation_id":"01a28ddb-55f4-7000-9221-f427f086e612","action":"request","method":"GET","path":"/api/v1/hr/performance/cycles","status":403,"duration_ms":7,"msg":"request completed"}
+{"level":30,"time":1797676291588,"service":"erp-api","module":"http","correlation_id":"01a28ddb-55fc-7000-9e64-bd6193c75361","action":"request","method":"GET","path":"/api/v1/hr/performance/cycles","status":200,"duration_ms":8,"msg":"request completed"}
+{"level":30,"time":1797676291590,"service":"erp-api","module":"http","correlation_id":"01a28ddb-5605-7000-bff4-bf02d4dd7354","action":"request","method":"GET","path":"/api/v1/hr/recruitment/vacancies","status":401,"duration_ms":1,"msg":"request completed"}
+{"level":30,"time":1797676291598,"service":"erp-api","module":"http","correlation_id":"01a28ddb-5608-7000-89a8-a2d628f82781","action":"request","method":"GET","path":"/api/v1/hr/recruitment/vacancies","status":403,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1797676291605,"service":"erp-api","module":"http","correlation_id":"01a28ddb-560f-7000-9e0e-cc2336b288bc","action":"request","method":"GET","path":"/api/v1/hr/recruitment/vacancies","status":200,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1797676291607,"service":"erp-api","module":"http","correlation_id":"01a28ddb-5616-7000-ba0d-2885fbbdb92e","action":"request","method":"GET","path":"/api/v1/hr/training/programs","status":401,"duration_ms":1,"msg":"request completed"}
+{"level":30,"time":1797676291613,"service":"erp-api","module":"http","correlation_id":"01a28ddb-5618-7000-9fe6-db277883462e","action":"request","method":"GET","path":"/api/v1/hr/training/programs","status":403,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1797676291622,"service":"erp-api","module":"http","correlation_id":"01a28ddb-561e-7000-a4a6-6bc46b119867","action":"request","method":"GET","path":"/api/v1/hr/training/programs","status":200,"duration_ms":8,"msg":"request completed"}
+{"level":30,"time":1797676291624,"service":"erp-api","module":"http","correlation_id":"01a28ddb-5627-7000-a3b2-75c97c9f7c91","action":"request","method":"GET","path":"/api/v1/hr/org/units","status":401,"duration_ms":1,"msg":"request completed"}
+{"level":30,"time":1797676291631,"service":"erp-api","module":"http","correlation_id":"01a28ddb-5629-7000-88e9-b08c01202e9b","action":"request","method":"GET","path":"/api/v1/hr/org/units","status":403,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1797676291638,"service":"erp-api","module":"http","correlation_id":"01a28ddb-5630-7000-a624-47e12bece56d","action":"request","method":"GET","path":"/api/v1/hr/org/units","status":200,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1797676291646,"service":"erp-api","module":"http","correlation_id":"01a28ddb-5637-7000-9cf4-286394325f89","action":"request","method":"GET","path":"/api/v1/hr/org/placement/7b80e712-09b5-4b00-ad99-04b57db96fa2","status":200,"duration_ms":7,"msg":"request completed"}
+{"level":30,"time":1797676291653,"service":"erp-api","module":"http","correlation_id":"01a28ddb-563f-7000-8aab-7b1fccc5af5e","action":"request","method":"GET","path":"/api/v1/hr/org/placement/415c5315-3123-45df-a111-fae8a9333072","status":200,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1797676291662,"service":"erp-api","module":"http","correlation_id":"01a28ddb-5646-7000-8bf6-5a5f0372b6ed","action":"request","method":"GET","path":"/api/v1/hr/performance/reviews/for-employee/415c5315-3123-45df-a111-fae8a9333072","status":200,"duration_ms":8,"msg":"request completed"}
+{"level":30,"time":1797676291669,"service":"erp-api","module":"http","correlation_id":"01a28ddb-564f-7000-9080-e17bd4affe17","action":"request","method":"GET","path":"/api/v1/hr/goals/for-employee/415c5315-3123-45df-a111-fae8a9333072","status":200,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1797676291676,"service":"erp-api","module":"http","correlation_id":"01a28ddb-5656-7000-814b-e3078f3b18c2","action":"request","method":"GET","path":"/api/v1/hr/recruitment/applicants/by-employee/415c5315-3123-45df-a111-fae8a9333072","status":200,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1797676291686,"service":"erp-api","module":"http","correlation_id":"01a28ddb-565e-7000-9b02-ab59c31b57c6","action":"request","method":"POST","path":"/api/v1/hr/recruitment/applicants/01a28ddb-530b-7000-9df1-150ce3cf30a3/hire","status":201,"duration_ms":8,"msg":"request completed"}
+{"level":30,"time":1797676291693,"service":"erp-api","module":"http","correlation_id":"01a28ddb-5667-7000-a9c7-818dc6ab2532","action":"request","method":"GET","path":"/api/v1/hr/recruitment/applicants/by-employee/415c5315-3123-45df-a111-fae8a9333072","status":200,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1797676291701,"service":"erp-api","module":"http","correlation_id":"01a28ddb-566e-7000-a6ba-74cd6c720425","action":"request","method":"GET","path":"/api/v1/hr/recruitment/applicants/by-employee/7b80e712-09b5-4b00-ad99-04b57db96fa2","status":200,"duration_ms":7,"msg":"request completed"}
+{"level":30,"time":1797676291712,"service":"erp-api","module":"http","correlation_id":"01a28ddb-5677-7000-b976-6742ca0d67eb","action":"request","method":"POST","path":"/api/v1/hr/performance/reviews/submit","status":422,"duration_ms":9,"msg":"request completed"}
+{"level":30,"time":1797676291719,"service":"erp-api","module":"http","correlation_id":"01a28ddb-5681-7000-bf2a-d5cd19145e4a","action":"request","method":"POST","path":"/api/v1/hr/performance/cycles/01a28ddb-52ee-7000-be2b-47e6ddea10e6/close","status":409,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1797676291727,"service":"erp-api","module":"http","correlation_id":"01a28ddb-5689-7000-91ec-436342f9aa5f","action":"request","method":"POST","path":"/api/v1/hr/recruitment/applicants/01a28ddb-530b-7000-9df1-150ce3cf30a3/stage","status":422,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1797676291734,"service":"erp-api","module":"http","correlation_id":"01a28ddb-5690-7000-8884-bcf8c71294bf","action":"request","method":"GET","path":"/api/v1/hr/performance/cycles","status":200,"duration_ms":6,"msg":"request completed"}
+{"level":30,"time":1797676291740,"service":"erp-api","module":"http","correlation_id":"01a28ddb-5697-7000-a668-da8d5fc24d20","action":"request","method":"POST","path":"/api/v1/hr/performance/cycles","status":403,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1797676291748,"service":"erp-api","module":"http","correlation_id":"01a28ddb-569d-7000-ba6a-075b25bd9eb5","action":"request","method":"GET","path":"/api/v1/hr/performance/cycles","status":200,"duration_ms":7,"msg":"request completed"}
+{"level":30,"time":1797676291754,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ✓ src/__db__/hr/talent-routes.spec.ts (9 tests) 1433ms
+2026-12-19 10:31:31.957 UTC [7285] ERROR:  new row violates row-level security policy for table "performance_cycles"
+2026-12-19 10:31:31.957 UTC [7285] STATEMENT:  INSERT INTO performance_cycles (id, tenant_id, name, period_start, period_end) VALUES ($1, $2, 'Forged Cycle', '2026-01-01', '2026-12-31')
+
+2026-12-19 10:31:31.964 UTC [7286] ERROR:  new row violates row-level security policy for table "performance_reviews"
+2026-12-19 10:31:31.964 UTC [7286] STATEMENT:  INSERT INTO performance_reviews (id, tenant_id, cycle_id, reviewer_employee_id, reviewee_employee_id, kind) VALUES ($1, $2, $3, $4, $5, 'MANAGER')
+
+2026-12-19 10:31:31.970 UTC [7287] ERROR:  new row violates row-level security policy for table "competencies"
+2026-12-19 10:31:31.970 UTC [7287] STATEMENT:  INSERT INTO competencies (id, tenant_id, code, name) VALUES ($1, $2, 'FORGED', 'Forged')
+
+2026-12-19 10:31:31.976 UTC [7288] ERROR:  new row violates row-level security policy for table "competency_levels"
+2026-12-19 10:31:31.976 UTC [7288] STATEMENT:  INSERT INTO competency_levels (id, tenant_id, level, name, name_ar, descriptor, descriptor_ar) VALUES ($1, $2, 9, 'Forged', 'مزيف', 'Forged', 'مزيف')
+
+2026-12-19 10:31:31.982 UTC [7289] ERROR:  new row violates row-level security policy for table "goals"
+2026-12-19 10:31:31.982 UTC [7289] STATEMENT:  INSERT INTO goals (id, tenant_id, cycle_id, owner_employee_id, title, weight) VALUES ($1, $2, $3, $4, 'Forged Goal', '100.00')
+
+2026-12-19 10:31:31.987 UTC [7290] ERROR:  new row violates row-level security policy for table "vacancies"
+2026-12-19 10:31:31.987 UTC [7290] STATEMENT:  INSERT INTO vacancies (id, tenant_id, code, title, headcount) VALUES ($1, $2, 'FORGED-V', 'Forged', 1)
+
+2026-12-19 10:31:31.993 UTC [7291] ERROR:  new row violates row-level security policy for table "applicants"
+2026-12-19 10:31:31.993 UTC [7291] STATEMENT:  INSERT INTO applicants (id, tenant_id, vacancy_id, full_name) VALUES ($1, $2, $3, 'Forged Applicant')
+
+2026-12-19 10:31:31.999 UTC [7292] ERROR:  new row violates row-level security policy for table "interviews"
+2026-12-19 10:31:31.999 UTC [7292] STATEMENT:  INSERT INTO interviews (id, tenant_id, applicant_id, round, panelist_employee_id, scheduled_start, scheduled_end, mode) VALUES ($1, $2, $3, 1, $4, '2026-08-01 09:00:00+00', '2026-08-01 10:00:00+00', 'ONSITE')
+
+2026-12-19 10:31:32.005 UTC [7293] ERROR:  new row violates row-level security policy for table "training_programs"
+2026-12-19 10:31:32.005 UTC [7293] STATEMENT:  INSERT INTO training_programs (id, tenant_id, code, name, kind) VALUES ($1, $2, 'FORGED-TR', 'Forged', 'COURSE')
+
+2026-12-19 10:31:32.011 UTC [7294] ERROR:  new row violates row-level security policy for table "training_enrollments"
+2026-12-19 10:31:32.011 UTC [7294] STATEMENT:  INSERT INTO training_enrollments (id, tenant_id, program_id, employee_id) VALUES ($1, $2, $3, $4)
+
+2026-12-19 10:31:32.017 UTC [7295] ERROR:  new row violates row-level security policy for table "certifications"
+2026-12-19 10:31:32.017 UTC [7295] STATEMENT:  INSERT INTO certifications (id, tenant_id, employee_id, name, issuer, issue_date) VALUES ($1, $2, $3, 'Forged Cert', 'Forged', '2026-01-01')
+
+2026-12-19 10:31:32.025 UTC [7296] ERROR:  new row violates row-level security policy for table "org_units"
+2026-12-19 10:31:32.025 UTC [7296] STATEMENT:  INSERT INTO org_units (id, tenant_id, code, name, path) VALUES ($1, $2, 'FORGED-OU', 'Forged', '/FORGED')
+
+2026-12-19 10:31:32.031 UTC [7297] ERROR:  new row violates row-level security policy for table "positions"
+2026-12-19 10:31:32.031 UTC [7297] STATEMENT:  INSERT INTO positions (id, tenant_id, code, title) VALUES ($1, $2, 'FORGED-POS', 'Forged')
+
+2026-12-19 10:31:32.038 UTC [7298] ERROR:  new row violates row-level security policy for table "employee_documents"
+2026-12-19 10:31:32.038 UTC [7298] STATEMENT:  INSERT INTO employee_documents (id, tenant_id, employee_id, kind) VALUES ($1, $2, $3, 'IQAMA')
+
+2026-12-19 10:31:32.088 UTC [7305] ERROR:  permission denied for table performance_reviews
+2026-12-19 10:31:32.088 UTC [7305] STATEMENT:  DELETE FROM performance_reviews WHERE id = $1
+
+2026-12-19 10:31:32.515 UTC [7321] ERROR:  insert or update on table "performance_reviews" violates foreign key constraint "fk_performance_reviews_cycle"
+2026-12-19 10:31:32.515 UTC [7321] DETAIL:  Key is not present in table "performance_cycles".
+2026-12-19 10:31:32.515 UTC [7321] STATEMENT:  INSERT INTO performance_reviews (id, tenant_id, cycle_id, reviewer_employee_id, reviewee_employee_id, kind)
+	         VALUES (gen_random_uuid(), erp.current_tenant_id(), $1, $2, $3, 'MANAGER')
+
+ ✓ src/__db__/hr/talent-rls.db.spec.ts (10 tests) 777ms
+   ✓ PHASE-047 W-6 · the talent RLS attack suite (A1–A10 ×14, CR-36e) > A8: THE COMPOSITE-FK LAW — the talent child FKs are (id, tenant_id) composites; the FK-inversion attack is impossible by construction (23503)  341ms
+2026-12-19 10:31:32.877 UTC [7331] WARNING:  there is no transaction in progress
+
+ ✓ src/__db__/hr/talent-performance.db.spec.ts (14 tests) 520ms
+ ✓ src/__db__/installments/overdue-job.spec.ts (4 tests) 785ms
+ ✓ src/__db__/installments/installments-rules.spec.ts (7 tests) 254ms
+2026-12-19 10:31:34.687 UTC [7346] WARNING:  there is no transaction in progress
+
+ ✓ src/__db__/hr/talent-recruitment.db.spec.ts (16 tests) 352ms
+ ✓ src/__db__/hr/self-service.spec.ts (11 tests) 245ms
+ ✓ src/__db__/integrations/connections.db.spec.ts (13 tests) 212ms
+ ✓ src/__db__/hr/talent-bridges.db.spec.ts (13 tests) 191ms
+ ✓ src/__db__/hr/talent-training-org.db.spec.ts (10 tests) 146ms
+ ✓ src/__db__/hr/talent-documents-sweep.db.spec.ts (6 tests) 203ms
+ ✓ src/__db__/integrations/writeback-push.db.spec.ts (5 tests) 216ms
+ ✓ src/__db__/hr/overtime.spec.ts (4 tests) 95ms
+ ✓ src/__db__/installments/spoof.spec.ts (5 tests) 97ms
+[talent-explain-budgets] P1 the pipeline board read:
+Limit  (cost=17.89..17.96 rows=29 width=53)
+  ->  Sort  (cost=17.89..17.96 rows=29 width=53)
+        Sort Key: created_at DESC, full_name
+        ->  Bitmap Heap Scan on applicants  (cost=4.46..17.18 rows=29 width=53)
+              Recheck Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (vacancy_id = '9c759af2-f0f1-4cf5-be87-3584be55c007'::uuid))
+              ->  Bitmap Index Scan on ix_applicants_tenant_vacancy  (cost=0.00..4.45 rows=29 width=0)
+                    Index Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (vacancy_id = '9c759af2-f0f1-4cf5-be87-3584be55c007'::uuid))
+[talent-explain-budgets] P2 the pipeline report fold:
+Sort  (cost=60.28..60.33 rows=20 width=59)
+  Sort Key: v.code
+  ->  HashAggregate  (cost=59.30..59.85 rows=20 width=59)
+        Group Key: v.id
+        ->  Hash Right Join  (cost=21.56..48.80 rows=300 width=53)
+              Hash Cond: (a.vacancy_id = v.id)
+              ->  Bitmap Heap Scan on applicants a  (cost=12.81..38.31 rows=600 width=54)
+                    Recheck Cond: (tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid)
+                    ->  Bitmap Index Scan on ix_applicants_tenant_stage  (cost=0.00..12.66 rows=600 width=0)
+                          Index Cond: (tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid)
+              ->  Hash  (cost=8.50..8.50 rows=20 width=47)
+                    ->  Index Scan using ix_vacancies_tenant_position on vacancies v  (cost=0.15..8.50 rows=20 width=47)
+                          Index Cond: (tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid)
+[talent-explain-budgets] P3 the 360 aggregation fold:
+Bitmap Heap Scan on performance_reviews  (cost=4.32..10.08 rows=3 width=26)
+  Recheck Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (reviewee_employee_id = 'c8f79427-fe4a-4794-88ca-e797f7df57db'::uuid))
+  Filter: ((status = ANY ('{SUBMITTED,CALIBRATED}'::text[])) AND (kind = ANY ('{SELF,PEER,SUBORDINATE}'::text[])))
+  ->  Bitmap Index Scan on ix_performance_reviews_tenant_reviewee  (cost=0.00..4.32 rows=4 width=0)
+        Index Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (reviewee_employee_id = 'c8f79427-fe4a-4794-88ca-e797f7df57db'::uuid))
+[talent-explain-budgets] P4 the cycle review-set read:
+Sort  (cost=24.51..24.66 rows=59 width=40)
+  Sort Key: reviewee_employee_id
+  ->  Bitmap Heap Scan on performance_reviews r  (cost=10.32..22.77 rows=59 width=40)
+        Recheck Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (cycle_id = '90a78b16-b0cf-4323-9ea0-bf464691f51a'::uuid))
+        Filter: ((status = ANY ('{SUBMITTED,CALIBRATED}'::text[])) AND (kind = 'MANAGER'::text))
+        ->  Bitmap Index Scan on ix_performance_reviews_tenant_cycle  (cost=0.00..10.31 rows=215 width=0)
+              Index Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (cycle_id = '90a78b16-b0cf-4323-9ea0-bf464691f51a'::uuid))
+ ✓ src/__db__/hr/talent-explain-budgets.db.spec.ts (5 tests) 73ms
+
+ Test Files  20 passed (20)
+      Tests  190 passed (190)
+   Start at  10:30:21
+   Duration  74.80s (transform 9.29s, setup 0ms, collect 16.28s, tests 52.80s, environment 0ms, prepare 52ms)
+
+2026-12-19 10:31:36.499 UTC [7050] LOG:  received fast shutdown request
+
+2026-12-19 10:31:36.499 UTC [7050] LOG:  aborting any active transactions
+2026-12-19 10:31:36.499 UTC [7368] FATAL:  terminating connection due to administrator command
+2026-12-19 10:31:36.499 UTC [7350] FATAL:  terminating connection due to administrator command
+2026-12-19 10:31:36.500 UTC [7335] FATAL:  terminating connection due to administrator command
+2026-12-19 10:31:36.500 UTC [7349] FATAL:  terminating connection due to administrator command
+2026-12-19 10:31:36.501 UTC [7261] FATAL:  terminating connection due to administrator command
+
+2026-12-19 10:31:36.504 UTC [7050] LOG:  background worker "logical replication launcher" (PID 7056) exited with exit code 1
+2026-12-19 10:31:36.504 UTC [7269] FATAL:  terminating connection due to administrator command
+
+2026-12-19 10:31:36.511 UTC [7051] LOG:  shutting down
+
+2026-12-19 10:31:36.511 UTC [7051] LOG:  checkpoint starting: shutdown immediate
+
+(node:7109) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(node:7109) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-12-19 10:31:36.557 UTC [7051] LOG:  checkpoint complete: wrote 7166 buffers (43.7%); 0 WAL file(s) added, 0 removed, 5 recycled; write=0.033 s, sync=0.014 s, total=0.047 s; sync files=4734, longest=0.001 s, average=0.001 s; distance=82046 kB, estimate=82046 kB; lsn=0/64FE0B0, redo lsn=0/64FE0B0
+
+2026-12-19 10:31:36.569 UTC [7050] LOG:  database system is shut down
+
+EXIT=0 VERDICT=GREEN(exit=0 summary=0)

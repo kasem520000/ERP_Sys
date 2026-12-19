@@ -1,0 +1,246 @@
+=== PHASE-066 W-298 (T-12 — the full local gates) GATES — 2026-12-20 (every verdict parsed from the summary lines, never the exit code alone) ===
+
+=== the delivered surface ===
+THE FULL LOCAL GATES at the 517-catalog head (the chain 259): the 066 standing set
+  standalone-first (27 suites — the NINE ifrs engines + the FOURTEEN count-bumped
+  families + the FOUR tenancy neighbors) · the standing isolates standalone-first (20/20
+  — the NINETEEN standing + isolate-pos-explain) · the chain-from-zero ×2
+  (CHAIN_259_APPLIED — schema_version=259 · journal=259; the 0253 grants proof:
+  permissions_total=494 · eleven_keys=11 · owner=11 · accountant=10 · viewer=1 · sales=0
+  · platform_admin=0; flags: starter=[] · business=[ifrs.measurements] ·
+  enterprise=[ifrs.measurements,ifrs.disclosures]; the THIRTEEN ifrs tables live 13/13;
+  the entity catalog 517 documented tables; check-rls OK — 517 catalog tables) · the
+  full DB sweep — the 83 parts (chunk-smoke + a1–a18 + b1–b3 + c1–c2 + d1–d4 + e1–e26
+  the standing/growth parts + THE NINE 066 ifrs parts e27–e35) — 6,676 tests GREEN ·
+  the unit battery 4,333/4,333 across 8 packages (api 2,305/179 · web 1,161/196 ·
+  mobile 398/28 · desktop 274/16 · contracts 73/3 · ui 48/3 · domain-core 38/6 ·
+  sync-core 36/5) · typecheck 8/8 (forced, --concurrency=1) · lint 8/8 · every CLI:
+  docs 35/35 · id-ledger 0 errors (G 83 · INV 45 · BR 113) · drift 494 = 494 · i18n
+  12,072 = 12,072 · mobile 371 = 371 · depcruise 0 violations (3,628 modules · 26,906
+  dependencies) · deps 11 manifests 0 prod violations · observability 19 alerts / 11
+  dashboards / 37 metrics · desktop-shell PASS · mobile-shell PASS · mobile-tokens
+  130/130 + 50/50 · token-contrast all AA · no-fabricated-rates 0 literals (63
+  files/16,140 lines) · manifests 13/13 · capabilities PASS (rows 25 PASS · 3 DEFERRED
+  · 19 n/a) · ui-catalog 39↔62 parity green · history-secrets 212 commits · 6 slices ·
+  0 raw hits · 16,732 allowlisted · finalize 0 violations · THE THREE BOUNDARY
+  NEGATIVES proven (ESLint exits 1 on the violating fixture · the i18n parity checker
+  fails its drifting fixture · all four UI rules fail their fixtures).
+THE GRAND TOTAL: the DB sweep 7,074 tests (the Phase 0 standing 266 + the Phase 1
+  isolates 132 + the Phase 3 chunks 6,676) + the unit battery 4,333 — 11,407 parsed
+  green tests this wave, plus the two chain-from-zero structural proofs and every CLI.
+
+=== the DB sweep (the strict sequence: Phase 0 standing → Phase 1 isolates → Phase 2 chain ×2 → Phase 3 chunks) ===
+Phase 0 — THE 066 STANDING SET STANDALONE-FIRST (27 suites, this wave's own addition
+  per the master plan's standing-set-first reading): 266 tests GREEN — the NINE ifrs
+  engines 116 (related-party 10 · grants 15 · held-for-sale 19 · impairment 15 ·
+  goodwill 13 · provisions 14 · going-concern 12 · ecl 10 · disclosure-reports 8) · the
+  FOURTEEN count-bumped families 117 (golden 6 · industry-018 11 · industry-019 11 ·
+  depth-reports 10 · activity-report 5 · analytics/reports 6 · api_platform/proof-pack
+  12 · payments/proof-pack 15 · cmms-reports 8 · governance/reports 7 ·
+  season-comparison 5 · yemen-worksheets 6 · quality-reviews-hazards 8 · trade-reports
+  7) · the FOUR tenancy neighbors 33 (tenancy-provisioning 4 · tenancy-http 16 ·
+  closing-checklist 9 · gift-card-liability 4).
+Phase 1 — THE TWENTY ISOLATES standalone (the NINETEEN standing + isolate-pos-explain,
+  the OA-06 EXPLAIN budgets' own isolation law): 20/20 GREEN · 132 tests — ldap-sync 13
+  · store-import 12 · webhook-sweep 11 · workflow-sweep 9 · fcm 8 · carrier-poll 8 ·
+  pos-explain 8 · trade-sweep 6 · alert-eval-sweep 6 · schedule-delivery-sweep 6 ·
+  fraud-eval-sweep 6 · email 5 · bank-feed-fetch 5 · guarantees-sweep 5 ·
+  retention-sweep 7 · cmms-sweep 4 · quality-sweep 4 · kpi-snapshot-sweep 4 · tax-sweep
+  4 · soak 1 (the 11:04 solo re-prove GREEN — THE CATCH [e] below; the count is the
+  green main log's, never the RED first-runs').
+Phase 2 — THE CHAIN-FROM-ZERO ×2 (the verbatim key lines, both runs):
+  [chain-run-1] CHAIN_259_APPLIED — schema_version=259 · journal=259
+  [chain-run-2] CHAIN_259_APPLIED — schema_version=259 · journal=259
+  [chain-run-1] 0253 grants: permissions_total=494 · eleven_keys=11 · owner=11 · accountant=10 · viewer=1 · sales=0 · platform_admin=0
+  [chain-run-2] 0253 grants: permissions_total=494 · eleven_keys=11 · owner=11 · accountant=10 · viewer=1 · sales=0 · platform_admin=0
+  [chain-run-1] flags: starter=[] · business=[ifrs.measurements] · enterprise=[ifrs.measurements,ifrs.disclosures]
+  [chain-run-2] flags: starter=[] · business=[ifrs.measurements] · enterprise=[ifrs.measurements,ifrs.disclosures]
+  [chain-run-1] ifrs tables live: 13/13 (ALL THIRTEEN) · [chain-run-2] ifrs tables live: 13/13
+  [chain-run-1] [check-rls] OK — 517 catalog tables · [chain-run-2] [check-rls] OK — 517 catalog tables
+  (the chain harness re-authored for the 259 head, port base 16085 — the
+  collision-avoidance ladder's next rung after the W-282 base 16075)
+Phase 3 — THE 83 CHUNKED PARTS: 6,676/6,676 GREEN — chunk-smoke 2,910 (the generated
+  A1–A10 tenancy suite + the migrations re-apply; the standing smoke part grew 2,832 →
+  2,910 at the 517-table head — the ELEVEN 066 tables' registry rows) · the 27 a/b/c/d
+  chunks 3,337 (a1 188 · a2 146 · a3 178 · a4 143 · a5 156 · a6 190 · a7 115 · a8 105
+  · a9 140 · a10 171 · a11 167 · a12 178 · a13 204 · a14 157 · a15 172 · a16 140 ·
+  a17 158 · a18 213 · b1 111 · b2 63 · b3 64 · c1 70 · c2 15 · d1 28 · d2 21 · d3 23
+  · d4 21) · the e-parts 429 (e1–e15 the standing 205: e1-pos-retail 60 ·
+  e2-ux-foundation 21 · e3 18 · e4 13 · e5 5 · e6 8 · e7 5 · e8 6 · e9 16 · e10 4 ·
+  e11 9 · e12 4 · e13 4 · e14 20 · e15 12 — + the ELEVEN 065 growth chunks e16–e26
+  108: foundation-isolation 18 · referral-loop 14 · partner-consent-teeth-program 17 ·
+  partner-consent-teeth-portal 10 · telemetry-privacy 7 · health 9 ·
+  analytics-reconciliation-revenue 4 · analytics-reconciliation-adoption 3 · campaigns
+  6 · public-surfaces 12 · conversion 8 — + THE NINE 066 ifrs parts e27–e35 116:
+  related-party 10 · grants 15 · held-for-sale 19 · impairment 15 · goodwill 13 ·
+  provisions 14 · going-concern 12 · ecl 10 · disclosure-reports 8). THE FIRST-RUN RED
+  LIST (4 parts + the isolate-soak: THE CATCHES [a]…[e] below): chunk-smoke chunk-a6
+  chunk-a11 e16-foundation-isolation + isolate-soak — each repaired and/or re-proven
+  and re-run GREEN standalone (the -RED/-RED2 archive pairs + the green main logs;
+  the a11/e16-family repairs landed mid-sweep: e2/e3/e9's foundation readers ran
+  post-fix green in-sweep). THE RECONCILIATION EXACT: 266 (Phase 0) + 132 (Phase 1) +
+  6,676 (Phase 3) = 7,074 tests, every green main log's own parsed summary "Tests N
+  passed (N)" + "EXIT=0 VERDICT=GREEN(exit=0 summary=0)".
+
+=== the unit battery ===
+apps/api — Test Files 179 passed (179) · Tests 2305 passed (2305) GREEN
+apps/web — Test Files 196 passed (196) · Tests 1161 passed (1161) GREEN
+apps/mobile — Test Files 28 passed (28) · Tests 398 passed (398) GREEN
+apps/desktop — Test Files 16 passed (16) · Tests 274 passed (274) GREEN
+packages/contracts — Test Files 3 passed (3) · Tests 73 passed (73) GREEN
+packages/ui — Test Files 3 passed (3) · Tests 48 passed (48) GREEN
+packages/domain-core — Test Files 6 passed (6) · Tests 38 passed (38) GREEN
+packages/sync-core — Test Files 5 passed (5) · Tests 36 passed (36) GREEN
+— 4,333 tests / 436 files, sequential per-package, every summary line parsed GREEN (the
+  api battery's RED first-run preserved as battery-api-RED.log: 1 failed | 2,304 passed
+  — the permissions-drift spec's SEED_PATHS missing the 0253 seed, THE API-BATTERY
+  MIRROR catch below; the repaired full re-run 2,305/2,305).
+
+=== typecheck + lint ===
+turbo run typecheck --concurrency=1 --force — Tasks: 8 successful, 8 total (1m38s)
+turbo run lint --concurrency=1 --force — Tasks: 8 successful, 8 total (1m4s, 0 problems)
+(the typecheck RED first-run preserved as typecheck-8pkgs-RED.log — an invocation
+  artifact, zero source errors: the turbo-law flags --force --concurrency=1 leaked INTO
+  the mobile package's raw tsc invocation [TS5093: '--force' may only be used with
+  '--build' · TS5023: unknown '--concurrency=1']; the 10:58 re-run with the flags at
+  the turbo level: 8/8 — no source repair, the harness invocation corrected.)
+
+=== the standing CLIs + depcruise + history-secrets + the boundary negatives ===
+docs: "35/35 checks passed." (re-proven AFTER this wave's one canon-closure addition —
+  the dated W-298 note on SUBSCRIPTION_AND_ENTITLEMENTS.md, the last verification gap
+  this envelope closed; the re-run's verdict appended to cli-docs.log)
+id-ledger: "[check-id-ledger] implemented: G 83 · INV 45 · BR 113 | reservations: 9
+  phases, 0 ids | phase docs scanned: 68 (95 claim ids, 2517 reference ids)" ·
+  "[check-id-ledger] 0 errors, 0 warning(s) — OK"
+drift: "[permissions-drift] OK — matrix 494 keys, seed 494 keys"
+i18n: "== i18n key parity: ar=12072 keys, en=12072 keys ==" · "ar/en catalogs at 100%
+  key parity; no empty values."
+mobile i18n: "== mobile i18n parity: ar=371 keys, en=371 keys =="
+capabilities: "rows: PASS 25 · DEFERRED 3 · n/a 19 — cells: PASS 42 · DEFERRED 8
+  (annotated 0 + matrix-derived 8) · online-only 21 · — 117" · "capabilities matrix
+  and fixture agree: every implemented claim carries a gate, every ✓ row has a fixture
+  row, every deferral is annotated."
+ui-catalog: "== ui catalog coverage: 39 component exports ↔ 62 catalog rows ==" ·
+  "export↔row parity green."
+depcruise: "✔ no dependency violations found (3628 modules, 26906 dependencies cruised)"
+deps: "check-deps: 11 manifests scanned · 0 prod violations · 0 dev warnings"
+observability: "observability audit: 19 alerts linked / 11 dashboards / 37 metrics
+  conformant / retention documented / redaction fail-closed" ("metric naming: 37
+  literal occurrences (20 distinct names) conformant")
+desktop-shell: "check:desktop-shell: PASS — shell sources structurally valid"
+mobile-shell: "check:mobile-shell: PASS — mobile shell + screen surface structurally
+  valid"
+mobile-tokens: "== mobile token parity: 130/130 ==" · "== mobile token derivations:
+  50/50 =="
+token-contrast: "all §16 pairs pass the AA floor."
+no-fabricated-rates: "NO-FABRICATED-RATES: OK — 63 production source file(s), 16140
+  line(s) scanned, zero numeric rate literals (the statutory-zero carriers exempt);
+  every rate is tenant data with its cited source."
+manifests: "OK — 13 manifest(s) valid against §3; ids unique; versions semver;
+  required_feature_keys non-empty."
+history-secrets: the 6 slices — slice 1/6 scanned 36 commit(s) — 0 raw hit(s), 3176
+  allowlisted · slice 2/6 scanned 36 — 0 raw, 3081 · slice 3/6 scanned 35 — 0 raw,
+  2957 · slice 4/6 scanned 35 — 0 raw, 2850 · slice 5/6 scanned 35 — 0 raw, 2534 ·
+  slice 6/6 scanned 35 — 0 raw, 2134 (= 212 commits · 16,732 allowlisted; the raw
+  hits ride the state file) · the finalize: "check-history-secrets: 212/680 commits across all refs (RESUMED across 212
+  slice-scanned commits, coverage asserted EXACT)" · "0 violation(s) · 16732
+  allowlisted fixture hit(s) across 13 documented allowlist paths" · "authoritative
+  full-history gate = CI gitleaks job (ci.yml); this local substitute documents the
+  pattern set + fixture allowlist."
+THE THREE BOUNDARY NEGATIVES: "PASS: ESLint exited 1 on the violating fixture (expected
+  failure). Boundary enforcement is active (DEPENDENCY_RULES.md §3)." · "NEGATIVE-I18N:
+  parity checker fails its drifting fixture (proof complete)" · "NEGATIVE-UI-RULES: all
+  four rules fail their fixtures (proof complete)"
+
+=== THE CATCHES (each disclosed + repaired and/or re-proven in the same increment) ===
+[a] THE SMOKE-CHUNK COLLECT CRASH — the W-291 missed triple (the W-168/W-170
+    missed-triple class re-caught): chunk-smoke RED at 10:06 — the generated attack
+    suite A1–A10 crashed AT COLLECT ("TypeError: undefined is not iterable" at
+    identity-isolation.db.spec.ts:9649 — OWN_ROW[goodwill_cgu_allocations]! undefined):
+    the 0257 registry row (goodwill_cgu_allocations, the W-291 wave) had landed without
+    its A1–A10 fixture triple, so the suite's matrix collapsed before a single test
+    ran (1 failed file | 2 passed). REPAIR: the triple shipped in
+    identity-isolation.db.spec.ts (the seed pair + the OWN_ROW entry + the
+    mismatched-tenant attack row — the 6600000d id block, the 0256 pattern verbatim).
+    RE-RUN 10:30 GREEN: Test Files 3 passed (3) · Tests 2,910 passed (2,910).
+[b] THE 494 PIN-SITE LAG (chunk-a6, the W-189 all-pin-sites law): identity-flows
+    RED at 10:11 — three failures, all one root cause: the 0253_ifrs_grants seed
+    (W-286) landed the ELEVEN ifrs.* keys (matrix §3.42) 483 → 494 and the D-10
+    viewer pure-read, while this reader copy still pinned the 483-era floor — the
+    seeded-permissions count 494 ≠ 483 · the viewer template 52 ≠ 51 · the checklist
+    expecting the viewer NOT to hold ifrs.disclosures.read while the seed grants it.
+    REPAIR: identity-flows.db.spec.ts re-pinned 494 + viewer 52 + ifrs.disclosures.read
+    added to the viewer checklist set — and, at the same increment (the full sweep
+    surfaced what the per-wave touched-family gates could not), the four foundation
+    readers' seed pins re-pinned 483 → 494 (ai-foundation · localization-foundation ·
+    ux-foundation · growth-foundation — e2/e3/e9 ran post-fix green in-sweep).
+    RE-RUN 10:31 GREEN: Test Files 20 passed (20) · Tests 190 passed (190).
+[c] THE GROWTH READER'S CHAIN-HEAD LAG (e16-foundation-isolation): RED at 10:24 —
+    growth-foundation.db.spec.ts pinned the W-281 chain head 248 (schema_version +
+    journal length + the tail-slot pins) while the live chain is 259 (the ELEVEN 066
+    ifrs slots 0249…0259 appended AFTER the growth block). REPAIR: re-pinned 259 with
+    the THIRTEEN growth slots at their STABLE positions (235–247 — never
+    length-offset again, the append-only chain's own lesson) + the ELEVEN-slot ifrs
+    tail verified by name + the 494 seed pin. RE-RUN 10:31 GREEN: Test Files 1
+    passed (1) · Tests 18 passed (18).
+[d] THE a11 T-04 LOAD INTERFERENCE (chunk-a11): RED at 10:15 — the GA full-load
+    standard-statement tier p95 32,940 ms ≥ the 10,000 ms budget (the 100k-row
+    TB/IS/BS compute) while the sweep box ran its own chunk load; every other T-tier
+    green in the same run. NO SOURCE CHANGE (the spec + harness untouched — the
+    performance-budget flake class, not a regression). RE-RUN 10:33 GREEN: Test Files
+    20 passed (20) · Tests 167 passed (167) — T-01 p95 50ms/500 · T-02 33ms/300 ·
+    T-04 interactive 13ms/2,000 + standard 1,694ms/10,000 · T-05 78ms/3,000 · T-06
+    191ms/1,500 (the budgets' own wide margin the proof).
+[e] THE SOAK DEPTH SPIKE ×2 (isolate-soak, the W-282 CATCH-3 soak-flake precedent
+    re-caught): RED at 10:02 AND RED2 at 10:37 — the pg-boss queue-health sampled
+    max=10 vs the budget 5 (baseline 1 + 4) in both runs, while the sweep box drained
+    its adjacent embedded-PG chunk teardowns; heap flat ~340MB · failed delta 0 · 5xx
+    0 in both runs (the depth spike the sole red token). NO SOURCE CHANGE. RE-PROVE
+    11:04 (the solo serial re-run on the quiet box) GREEN: baseline-depth=1 sampled
+    max=3 last=0 · failed baseline=0 last=0 · heap flat ~340.7MB · error-budget 5xx=0
+    of 449 http reads (745 total ops over 200s) — Tests 1 passed (1).
++ THE API-BATTERY MIRROR (battery-api RED at 10:39, the W-134 mirror class — the
+    same 494 root as [b], disclosed here because its catch rode the battery, not the
+    sweep): permissions-drift.spec.ts's SEED_PATHS stopped at 0239 — the 0253 seed
+    missing meant the unit-side mirror read the 483-era union while the CLI was green
+    494 = 494 ("expected [ifrs.disclosures.read + 10 more] to deeply equal []" — 1
+    failed | 2,304 passed). REPAIR: 0253_ifrs_grants.sql added to SEED_PATHS. RE-RUN
+    10:41 GREEN: the full api battery 2,305/2,305.
+
+=== the disclosures ===
+- THE CHAIN HEAD: the master plan's "(253)" was the plan-time bind (at W-285) — the
+  live journal is the authority at 259, rendered LIVE from
+  apps/api/migrations/meta/_journal.json at sweep start (never a hardcoded stale-number
+  copy — this sweep's own hardening vs the W-282 harness).
+- THE PHASE-0 BASENAME COLLISION (disclosed, no re-run needed — both runs green in the
+  progress record): standing-proof-pack.log holds payments/proof-pack's 15 (the
+  api_platform/proof-pack 12 ran first — preserved in progress-w298.log's own record);
+  standing-reports.log holds governance/reports' 7 (analytics/reports 6 ran first —
+  likewise preserved). All four runs GREEN; the 266 total counts each exactly once.
+- THE MID-SWEEP FIX: the [b]-family repair (the 494 re-pins) landed while the sweep ran
+  — chunk-a6 ran pre-fix (its -RED archive + the green re-run), e2/e3/e9 ran post-fix
+  (green in-sweep), e16's chain-head pins were a separate lag caught at its own part.
+- THE STANDING TOTALS RECONCILIATION (the 065 gates wave → this window): the battery
+  4,091 → 4,333 (+242: api +226 · web +16; files 425 → 436) · the sweep (the W-282
+  comparable: isolates + chunks) 6,614 → 6,808 (+194: the NINE ifrs chunks e27–e35
+  +116 · chunk-smoke +78 at the 517-table head) + THE NEW Phase 0 standing set 266
+  (this wave's own addition) = 7,074 · depcruise 3,554/26,235 → 3,628/26,906 ·
+  id-ledger BR 108 → 113 (G 79 → 83) · drift 483 → 494 · i18n 11,778 → 12,072 (+294
+  ×2 — the W-297 ifrs console strings) · mobile 371 unchanged · history-secrets 211 →
+  212 commits · 16,274 → 16,732 allowlisted · capabilities n/a 18 → 19 · cells
+  online-only 20 → 21 · — 114 → 117.
+- THE CANON DOCS: the six W-298 canon edits (ACCOUNTING_ENGINE_SPECIFICATION +58 ·
+  DATA_DICTIONARY +77 · ENTITY_CATALOG +4 · OFFLINE_CAPABILITIES_MATRIX +25 ·
+  RELEASE_STRATEGY +19 · FEATURE_CATALOG +29) landed with this wave's catch repairs;
+  SUBSCRIPTION_AND_ENTITLEMENTS verified against the 066 facts (the §2 tiered row +
+  the 0253 feature-wiring note, the W-286 registration) and given its dated W-298
+  closure note — the chain-from-zero flags lines quoted verbatim in it; docs:validate
+  re-proven 35/35 after the edit (the re-run note appended to cli-docs.log).
+- THE HONEST GATE-NOTE (standing since W-282, unchanged): on this container class
+  vitest 3.2.7 under the embedded-PG global teardown exits 0 even on failures — every
+  verdict here is the PARSED summary line, never the exit code alone (run-part.sh's
+  own verdict law).
+
+W-298 CLOSED (T-12 — the full local gates). Next per the wave ledger: W-299 (the
+completion report + the Stage-14 gate review) then W-300 (the triple flip + the
+archive). NOT production approval — تسليم لا قبول.

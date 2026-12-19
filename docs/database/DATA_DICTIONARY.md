@@ -1,6 +1,6 @@
 # Data Dictionary — Shared Column Semantics
 
-> **Status:** STABLE · **Owner:** Database Architecture · **Updated:** 2026-11-11 (PHASE-038 — §17 procurement sourcing columns · PHASE-039 — §18 returns & collections vocabulary)
+> **Status:** STABLE · **Owner:** Database Architecture · **Updated:** 2026-12-20 (PHASE-066 W-298 — §21 the IFRS Advanced Compliance I vocabulary: the THIRTEEN tables' relation/provision/grant/impairment/HFS-IP/ECL vocabularies + the 0254–0259 purpose-pair template markers, the tenant's own postings resolving through the purpose family — never a second posting path) · 2026-11-11 (PHASE-038 — §17 procurement sourcing columns · PHASE-039 — §18 returns & collections vocabulary)
 
 The semantic dictionary for **recurring columns and value sets** across all tables. It
 sits between [DATABASE_CONVENTIONS.md](DATABASE_CONVENTIONS.md) (mechanical rules:
@@ -813,3 +813,78 @@ DIGEST, NUDGE, MANUAL, CALENDAR, NOTIFICATION — the producing surface; the
 036/039 handoff rides DUNNING_LETTER + `source_id` (the dunning letter row),
 and every source-linked send is reproducible from its `body_snapshot` (the
 deterministic rendered record).
+
+## 21. IFRS Advanced Compliance I vocabulary (PHASE-066)
+
+The THIRTEEN tables of migrations `0249`–`0252` + `0256`/`0257` (the measurement core,
+the impairment family, going concern, the ECL pair, the two append-only allocation
+windows) share the compliance family's vocabularies; the family's journal legs resolve
+through the purpose-pair template markers of `0254`–`0259` (the 0215/0228 pattern —
+additive rows; existing tenants map once, fail-closed `PURPOSE_NOT_MAPPED` until then;
+never a direct journal INSERT, never a second posting path).
+
+**The related-party taxonomy (`related_party_relations`).** `party_type` ∈ PARTNER,
+EMPLOYEE, GROUP_ENTITY — the three carriers of a relation (the 054 register's own
+entities, never a second partner table); `related_type` ∈ OWNERSHIP, CONTROL, KMP,
+FAMILY — IAS 24's own four relation classes; `status` ∈ DRAFT, ACTIVE, RETIRED with
+the SoD approve/retire ladder (the author never approves their own relation — the
+typed rejection). Every ACTIVE relation carries its `source_evidence` citation (the
+D-05 law at the schema floor).
+
+**The grants recognition election (`government_grants`).** `recognition_method` ∈
+DEFERRED_INCOME, DEDUCTION_FROM_ASSET — IAS 20's two methods, elected per grant and
+immutable after the first posting; `condition_status` ∈ PENDING, MET, BREACHED with
+the forfeiture risk flags; `status` ∈ DRAFT, ACTIVE, FORFEITED, RETIRED (the
+FORFEITED terminal never re-enters — every later act the typed status refusal). The
+BR-111 forfeiture flip posts the method-aware net-zero reversal through the 0254
+purpose trio (1185 GRANT_RECEIVABLE · 2191 GRANT_DEFERRED_INCOME · 4940
+GRANT_INCOME).
+
+**The provision taxonomy + the kind↔sign law (`provisions` / `provision_movements`).**
+`type` ∈ warranty, litigation, onerous_contract, restructuring, other — IAS 37's own
+typed register (the 039 warranty family formalized through the D-14 derivation view,
+reconciled never re-posted); the recognition gate is the checklist trio
+(present-obligation + probable-outflow + reliable-estimate — BR-110). The APPEND-ONLY
+movement ledger's `kind` ∈ ADDITION, USE, RELEASE, REVERSAL with the structural sign
+law: ADDITION strictly positive, USE and RELEASE strictly negative, REVERSAL the
+computed negation of the reversed row (sign free); corrections are reversing
+movements, never edits. The `provisions.status` ∈ DRAFT, ACTIVE, RELEASED, RETIRED —
+the RELEASED terminal requires the balance EXACTLY zero (never a negative provision —
+the over-draw is the typed `PROVISION_BALANCE_INVALID` with ZERO writes). The
+journal legs ride the 0258 purpose pair (2192 PROVISION_LIABILITY · 5940
+PROVISION_EXPENSE).
+
+**The contingencies vocabulary (`contingencies`).** `possible_outflow` ∈ REMOTE,
+POSSIBLE, PROBABLE — IAS 37.28's own three-class vocabulary; the register is
+DISCLOSURE-ONLY BY CONSTRUCTION (no journal link column exists at all — the whole
+lifecycle posts zero journals).
+
+**The impairment shapes (`cgus` / `impairment_tests` / `goodwill_records` + the two
+allocation windows).** `test_type` ∈ ASSET, CGU, GOODWILL with the exactly-one-target
+law (ASSET → the asset ref; CGU/GOODWILL → the CGU ref, never both); `impairment_tests`
+is the APPEND-ONLY fact ledger (a re-test is a new row, never an edit); the indicator
+checklist is the standard's own criteria as jsonb (every indicator recorded or the
+typed `IMPAIRMENT_CHECKLIST_INCOMPLETE`); the allocation windows (`cgu_asset_allocations`,
+`goodwill_cgu_allocations`) are append-only window ledgers with the one-open-window
+law and the REQUIRED documented rationale — the window close is the single sanctioned
+UPDATE, NO app-role DELETE. The journal legs ride the 0256 purpose pair (1225
+ACCUMULATED_IMPAIRMENT · 5930 IMPAIRMENT_LOSS); the BR-109 capped reversal posts the
+G-82 mirror journal limited to Σ the accumulated impairment.
+
+**The held-for-sale + investment-property columns (`assets`).** `hfs_status` ∈
+HELD_FOR_SALE, WITHDRAWN, NULL (never classified) + the `hfs_criteria` checklist
+(sale-active + within-a-year — the six-code checklist); `ip_model` ∈ fair_value,
+cost, NULL (not investment property) — the per-property model election riding the
+026 revaluation machinery. The 0255 purpose trio: 1215 HFS_VALUATION_ADJUSTMENT ·
+4210 RENTAL_INCOME · 5920 HFS_WRITE_DOWN_LOSS (the BR-112 capped reversal).
+
+**The ECL matrix (`ecl_rates` / `ecl_runs`).** `ecl_rates.bucket` ∈ not_due, 1_30,
+31_60, 61_90, 90_plus — the ar.aging `AgingBucket` vocabulary EXACTLY (the D-13
+DATA-SLOT law: the run multiplies the evidenced rates against the standing aging
+folds, never a second aging derivation); every rate carries its NOT-NULL
+`source_evidence` (the BR-113 worksheet law at the schema floor — no fabricated
+rates, ever). The APPEND-ONLY run ledger's `status` ∈ DRAFT, COMPLETED, REFUSED with
+the direction CHECK (the charge OR the release, never both — one engine journal per
+run, the G-84 shape) + the frozen `matrix_snapshot` (every rate's citation as
+consumed). The journal legs ride the 0259 purpose pair (1196 ECL_ALLOWANCE · 5950
+ECL_EXPENSE).

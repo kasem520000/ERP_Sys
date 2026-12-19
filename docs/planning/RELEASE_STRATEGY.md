@@ -54,9 +54,17 @@ own gate defined in [MASTER_ROADMAP.md](MASTER_ROADMAP.md) §Release gates:
   (requires OQ-002 resolution — CR-39).
 - **Stage 13 — Full-ERP Completion (042–051)**: manufacturing routing + MRP, WMS, HR
   core/compliance/growth, projects & contracting, CMMS, QMS, foreign trade.
-- **Stage 14 — Enterprise Platform (052–059)**: workflow engine, accounting depth &
-  treasury, tax compliance (+ ZATCA-2/ETA), public API & webhooks, payments & commerce,
-  BI & analytics, identity & governance, platform operations & trust.
+- **Stage 14 — Enterprise Platform (052–059 + the v3.1 IFRS depth)**: workflow engine,
+  accounting depth & treasury, tax compliance (+ ZATCA-2/ETA), public API & webhooks,
+  payments & commerce, BI & analytics, identity & governance, platform operations &
+  trust. **The v3.1 IFRS depth rider (CR-42 — PHASE-066/068 sit in Wave 3/Stage 14 by
+  the register's own stage mapping)**: PHASE-066 — IFRS Advanced Compliance I
+  (Measurements & Provisions) delivered through its full local gates at W-298
+  (2026-12-20: the chain 259 from zero ×2 · the full DB sweep · the battery ·
+  typecheck/lint · every CLI — the closure wave W-299/W-300 carries the completion
+  report + the triple flip); the IFRS measurement family rides the tiered feature
+  flags `ifrs.measurements` (business + enterprise) + `ifrs.disclosures`
+  (enterprise only).
 - **Stage 15 — Differentiation & Growth (060–065)**: sales/CRM depth, POS & retail
   depth, UX excellence & document design, Gulf & Arabic differentiators, AI copilot
   (opt-in), growth platform. Gate: differentiated — the Arabic/AI/growth advantages
@@ -66,7 +74,10 @@ own gate defined in [MASTER_ROADMAP.md](MASTER_ROADMAP.md) §Release gates:
   the growth platform [065]); the gate verdict "differentiated" is DELIVERED for
   the owner's release-gate acceptance (the acceptance remains the owner's act —
   تسليم لا قبول). With this, Blueprint v3.0 is complete: all 31 phases (035…065,
-  stages 12–15) delivered; the v3.1 phases (066–068) await the owner's dispatch.
+  stages 12–15) delivered; the v3.1 phases (066–068) await the owner's dispatch —
+  **the first of them, PHASE-066 (IFRS Advanced Compliance I — CR-42), is in delivery
+  through its final waves (W-298's full local gates GREEN at the 259-head, 2026-12-20;
+  the closure + the completion report + the archive ride W-299/W-300)**.
 
 Every v3.0 phase ships with the CR-36 discipline gates (SQL+Drizzle+catalog parity,
 permission zero-drift, AR/EN parity, docs:validate, RLS attack tests, feature flags,

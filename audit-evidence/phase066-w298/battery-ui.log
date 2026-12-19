@@ -1,0 +1,16 @@
+
+> @erp/ui@1.0.0 test /home/z/ERP_Sys/packages/ui
+> vitest run
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/packages/ui
+
+ ✓ src/utils/__tests__/components.test.tsx (20 tests) 371ms
+ ✓ src/utils/__tests__/behavior.test.ts (22 tests) 22ms
+ ✓ src/tokens/__tests__/tokens.test.ts (6 tests) 8ms
+
+ Test Files  3 passed (3)
+      Tests  48 passed (48)
+   Start at  10:47:20
+   Duration  2.92s (transform 449ms, setup 0ms, collect 1.08s, tests 401ms, environment 880ms, prepare 169ms)
+

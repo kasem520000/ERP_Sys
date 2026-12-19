@@ -1,0 +1,154 @@
+
+> @erp/api@0.1.0 test:db /home/z/ERP_Sys/apps/api
+> vitest run --config vitest.db.config.ts src/__db__/localization/localization-foundation.db.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... 
+ok
+
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-19 10:21:55.464 UTC [29203] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-19 10:21:55.464 UTC [29203] LOG:  listening on IPv6 address "::1", port 41061
+2026-12-19 10:21:55.464 UTC [29203] LOG:  listening on IPv4 address "127.0.0.1", port 41061
+
+2026-12-19 10:21:55.464 UTC [29203] LOG:  listening on Unix socket "/tmp/.s.PGSQL.41061"
+
+2026-12-19 10:21:55.465 UTC [29206] LOG:  database system was shut down at 2026-12-19 10:21:55 UTC
+
+2026-12-19 10:21:55.467 UTC [29203] LOG:  database system is ready to accept connections
+
+2026-12-19 10:22:00.163 UTC [29306] ERROR:  new row for relation "user_ui_preferences" violates check constraint "ck_user_ui_preferences_calendar_values"
+2026-12-19 10:22:00.163 UTC [29306] DETAIL:  Failing row contains (64000001-0000-4000-8000-000000000066, 11111111-1111-1111-1111-111111111111, 2026-12-19 10:22:00.163285+00, 2026-12-19 10:22:00.163285+00, 1, 64000000-0000-4000-8000-000000000064, system, western, comfortable, null, [], {}, julian).
+2026-12-19 10:22:00.163 UTC [29306] STATEMENT:  INSERT INTO user_ui_preferences (id, tenant_id, user_id, calendar)
+	         VALUES ('64000001-0000-4000-8000-000000000066', $1, $2, 'julian')
+
+2026-12-19 10:22:00.173 UTC [29307] ERROR:  new row for relation "season_packs" violates check constraint "ck_season_packs_kind_values"
+2026-12-19 10:22:00.173 UTC [29307] DETAIL:  Failing row contains (64000002-0000-4000-8000-000000000065, 11111111-1111-1111-1111-111111111111, 2026-12-19 10:22:00.173408+00, 2026-12-19 10:22:00.173408+00, 1, bad kind, null, summer, 2027-06-01, 2027-06-30, {}, {}, draft, null, null).
+2026-12-19 10:22:00.173 UTC [29307] STATEMENT:  INSERT INTO season_packs (id, tenant_id, name, kind, window_start, window_end)
+	         VALUES ('64000002-0000-4000-8000-000000000065', $1, 'bad kind', 'summer', '2027-06-01', '2027-06-30')
+
+2026-12-19 10:22:00.174 UTC [29307] ERROR:  new row for relation "season_packs" violates check constraint "ck_season_packs_window_order"
+2026-12-19 10:22:00.174 UTC [29307] DETAIL:  Failing row contains (64000002-0000-4000-8000-000000000066, 11111111-1111-1111-1111-111111111111, 2026-12-19 10:22:00.174065+00, 2026-12-19 10:22:00.174065+00, 1, bad window, null, eid, 2027-05-10, 2027-05-01, {}, {}, draft, null, null).
+2026-12-19 10:22:00.174 UTC [29307] STATEMENT:  INSERT INTO season_packs (id, tenant_id, name, kind, window_start, window_end)
+	         VALUES ('64000002-0000-4000-8000-000000000066', $1, 'bad window', 'eid', '2027-05-10', '2027-05-01')
+
+2026-12-19 10:22:00.176 UTC [29307] ERROR:  duplicate key value violates unique constraint "uq_season_demand_profiles_pack_item"
+2026-12-19 10:22:00.176 UTC [29307] DETAIL:  Key (tenant_id, pack_id, item_id)=(11111111-1111-1111-1111-111111111111, 64000002-0000-4000-8000-000000000064, 64000c00-0000-4000-8000-000000000001) already exists.
+2026-12-19 10:22:00.176 UTC [29307] STATEMENT:  INSERT INTO season_demand_profiles (id, tenant_id, pack_id, item_id, uplift_pct)
+	         VALUES ('64000003-0000-4000-8000-000000000065', $1,
+	                 '64000002-0000-4000-8000-000000000064', $2, 10.0)
+
+2026-12-19 10:22:00.177 UTC [29307] ERROR:  new row for relation "season_demand_profiles" violates check constraint "ck_season_demand_profiles_uplift"
+2026-12-19 10:22:00.177 UTC [29307] DETAIL:  Failing row contains (64000003-0000-4000-8000-000000000066, 11111111-1111-1111-1111-111111111111, 2026-12-19 10:22:00.177269+00, 2026-12-19 10:22:00.177269+00, 1, 64000002-0000-4000-8000-000000000064, 64000c00-0000-4000-8000-000000000001, -5.0000, null, null, null).
+2026-12-19 10:22:00.177 UTC [29307] STATEMENT:  INSERT INTO season_demand_profiles (id, tenant_id, pack_id, item_id, uplift_pct)
+	         VALUES ('64000003-0000-4000-8000-000000000066', $1,
+	                 '64000002-0000-4000-8000-000000000064', $2, -5.0)
+
+2026-12-19 10:22:00.187 UTC [29308] ERROR:  new row for relation "islamic_finance_products" violates check constraint "ck_islamic_finance_products_accounts_distinct"
+2026-12-19 10:22:00.187 UTC [29308] DETAIL:  Failing row contains (64000004-0000-4000-8000-000000000065, 11111111-1111-1111-1111-111111111111, 2026-12-19 10:22:00.187595+00, 2026-12-19 10:22:00.187595+00, 1, MUR-DUP, dup, null, murabaha, 64000900-0000-4000-8000-000000000001, 64000900-0000-4000-8000-000000000001, 64000900-2000-4000-8000-000000000001, active, null, null).
+2026-12-19 10:22:00.187 UTC [29308] STATEMENT:  INSERT INTO islamic_finance_products (id, tenant_id, code, name, structure,
+	            cost_account_id, markup_receivable_account_id, profit_account_id)
+	         VALUES ('64000004-0000-4000-8000-000000000065', $1, 'MUR-DUP', 'dup', 'murabaha', $2, $2, $3)
+
+2026-12-19 10:22:00.188 UTC [29308] ERROR:  new row for relation "islamic_finance_products" violates check constraint "ck_islamic_finance_products_structure_values"
+2026-12-19 10:22:00.188 UTC [29308] DETAIL:  Failing row contains (64000004-0000-4000-8000-000000000066, 11111111-1111-1111-1111-111111111111, 2026-12-19 10:22:00.188341+00, 2026-12-19 10:22:00.188341+00, 1, MUR-BAD, bad, null, riba, 64000900-0000-4000-8000-000000000001, 64000900-1000-4000-8000-000000000001, 64000900-2000-4000-8000-000000000001, active, null, null).
+2026-12-19 10:22:00.188 UTC [29308] STATEMENT:  INSERT INTO islamic_finance_products (id, tenant_id, code, name, structure,
+	            cost_account_id, markup_receivable_account_id, profit_account_id)
+	         VALUES ('64000004-0000-4000-8000-000000000066', $1, 'MUR-BAD', 'bad', 'riba', $2, $3, $4)
+
+2026-12-19 10:22:00.216 UTC [29309] ERROR:  new row for relation "islamic_finance_contracts" violates check constraint "ck_islamic_finance_contracts_posted_pair"
+2026-12-19 10:22:00.216 UTC [29309] DETAIL:  Failing row contains (64000005-0000-4000-8000-000000000064, 11111111-1111-1111-1111-111111111111, 2026-12-19 10:22:00.210365+00, 2026-12-19 10:22:00.210365+00, 1, IF-PROBE-1, 64000f00-0000-4000-8000-000000000001, 64000004-1000-4000-8000-000000000064, 100000.0000, 5000.0000, 12, 2027-01-01, draft, 64000000-0000-4000-8000-000000000064, null, 2026-12-19 10:22:00.215838+00, null, null).
+2026-12-19 10:22:00.216 UTC [29309] STATEMENT:  UPDATE islamic_finance_contracts SET posted_at = now()
+	          WHERE id = '64000005-0000-4000-8000-000000000064'
+
+2026-12-19 10:22:00.219 UTC [29309] ERROR:  new row for relation "islamic_finance_contracts" violates check constraint "ck_islamic_finance_contracts_amounts"
+2026-12-19 10:22:00.219 UTC [29309] DETAIL:  Failing row contains (64000005-0000-4000-8000-000000000065, 11111111-1111-1111-1111-111111111111, 2026-12-19 10:22:00.219057+00, 2026-12-19 10:22:00.219057+00, 1, IF-PROBE-2, 64000f00-0000-4000-8000-000000000001, 64000004-1000-4000-8000-000000000064, -1.0000, 500.0000, 12, 2027-01-01, draft, null, null, null, null, null).
+2026-12-19 10:22:00.219 UTC [29309] STATEMENT:  INSERT INTO islamic_finance_contracts (id, tenant_id, contract_no, customer_id, product_id,
+	            cost_amount, markup_amount, installment_count, start_date)
+	         VALUES ('64000005-0000-4000-8000-000000000065', $1, 'IF-PROBE-2', $2,
+	                 '64000004-1000-4000-8000-000000000064', -1.0, 500.0, 12, '2027-01-01')
+
+2026-12-19 10:22:00.223 UTC [29309] ERROR:  new row for relation "islamic_finance_installments" violates check constraint "ck_islamic_finance_installments_identity"
+2026-12-19 10:22:00.223 UTC [29309] DETAIL:  Failing row contains (64000006-0000-4000-8000-000000000065, 11111111-1111-1111-1111-111111111111, 2026-12-19 10:22:00.223231+00, 2026-12-19 10:22:00.223231+00, 1, 64000005-0000-4000-8000-000000000064, 1, 2027-03-01, 9000.0000, 8333.3300, 416.6700, scheduled, null, null, null).
+2026-12-19 10:22:00.223 UTC [29309] STATEMENT:  INSERT INTO islamic_finance_installments (id, tenant_id, contract_id, seq_no, due_date,
+	            total_amount, cost_amount, markup_amount)
+	         VALUES ('64000006-0000-4000-8000-000000000065', $1, '64000005-0000-4000-8000-000000000064',
+	                 1, '2027-03-01', 9000.0, 8333.33, 416.67)
+
+2026-12-19 10:22:00.224 UTC [29309] ERROR:  new row for relation "islamic_finance_installments" violates check constraint "ck_islamic_finance_installments_paid_pair"
+2026-12-19 10:22:00.224 UTC [29309] DETAIL:  Failing row contains (64000006-0000-4000-8000-000000000066, 11111111-1111-1111-1111-111111111111, 2026-12-19 10:22:00.223942+00, 2026-12-19 10:22:00.223942+00, 1, 64000005-0000-4000-8000-000000000064, 2, 2027-03-01, 8750.0000, 8333.3300, 416.6700, scheduled, 2027-03-02, null, null).
+2026-12-19 10:22:00.224 UTC [29309] STATEMENT:  INSERT INTO islamic_finance_installments (id, tenant_id, contract_id, seq_no, due_date,
+	            total_amount, cost_amount, markup_amount, paid_on)
+	         VALUES ('64000006-0000-4000-8000-000000000066', $1, '64000005-0000-4000-8000-000000000064',
+	                 2, '2027-03-01', 8750.0, 8333.33, 416.67, '2027-03-02')
+
+2026-12-19 10:22:00.255 UTC [29313] ERROR:  new row violates row-level security policy for table "season_packs"
+2026-12-19 10:22:00.255 UTC [29313] STATEMENT:  INSERT INTO season_packs (id, tenant_id, name, kind, window_start, window_end)
+	         VALUES ('64000007-0000-4000-8000-000000000065', $1, 'injected', 'ramadan', '2027-02-10', '2027-03-11')
+
+ ✓ src/__db__/localization/localization-foundation.db.spec.ts (18 tests) 335ms
+
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  10:21:54
+   Duration  5.83s (transform 92ms, setup 0ms, collect 115ms, tests 335ms, environment 0ms, prepare 55ms)
+
+2026-12-19 10:22:00.438 UTC [29203] LOG:  received fast shutdown request
+2026-12-19 10:22:00.439 UTC [29203] LOG:  aborting any active transactions
+
+2026-12-19 10:22:00.440 UTC [29203] LOG:  background worker "logical replication launcher" (PID 29209) exited with exit code 1
+
+2026-12-19 10:22:00.441 UTC [29204] LOG:  shutting down
+2026-12-19 10:22:00.441 UTC [29204] LOG:  checkpoint starting: shutdown immediate
+
+2026-12-19 10:22:00.473 UTC [29204] LOG:  checkpoint complete: wrote 4070 buffers (24.8%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.019 s, sync=0.014 s, total=0.033 s; sync files=4103, longest=0.001 s, average=0.001 s; distance=41652 kB, estimate=41652 kB; lsn=0/3D8BA00, redo lsn=0/3D8BA00
+
+2026-12-19 10:22:00.482 UTC [29203] LOG:  database system is shut down
+
+EXIT=0 VERDICT=GREEN(exit=0 summary=0)

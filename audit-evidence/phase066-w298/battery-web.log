@@ -1,0 +1,217 @@
+
+> @erp/web@0.1.0 test /home/z/ERP_Sys/apps/web
+> vitest run
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/web
+
+ ✓ components/__tests__/report-workspace.test.tsx (7 tests) 1220ms
+   ✓ PHASE-063 W-232 the report workspace's Hijri-aware period filter > the family flag ON renders the Hijri month filter; applying it maps the month's tabular window onto the EXISTING dateFrom/dateTo params  692ms
+ ✓ components/__tests__/analytics-builder-board.test.tsx (9 tests) 979ms
+ ✓ components/__tests__/islamic-finance-board.test.tsx (8 tests) 1053ms
+   ✓ PHASE-063 W-239 — the islamic finance board (the murabaha/tawarruq surface) > THE SoD ACTION GATING — the post act renders only with the poster key; the CREATOR renders the honest SoD note instead; non-draft renders nothing  310ms
+ ✓ components/__tests__/grid-paste-dialog.test.tsx (6 tests) 932ms
+   ✓ PHASE-062 W-224 the paste dialog's laws > parses the pasted range through the textarea and surfaces the dimensions  307ms
+ ✓ components/__tests__/hr-performance-board.test.tsx (8 tests) 809ms
+ ✓ components/__tests__/print-studio-board.test.tsx (17 tests) 941ms
+ ✓ components/__tests__/analytics-compare-board.test.tsx (5 tests) 827ms
+ ✓ components/__tests__/accounting-closing-console.test.tsx (9 tests) 859ms
+ ✓ components/__tests__/hr-recruitment-board.test.tsx (7 tests) 787ms
+ ✓ components/__tests__/webhooks-console.test.tsx (6 tests) 752ms
+ ✓ components/__tests__/workflow-definitions-board.test.tsx (5 tests) 758ms
+   ✓ PHASE-052 W-48 — the chain editor (the form-first law) > (b) THE ORDERING LAW — the up/down buttons rewrite the array and the update posts the contiguous 1-based ladder in the new order  416ms
+ ✓ components/__tests__/dsr-board.test.tsx (6 tests) 720ms
+ ✓ components/__tests__/ifrs-related-parties-board.test.tsx (5 tests) 734ms
+   ✓ PHASE-066 W-297 — the related-party console board > the evidence floor — the create act refuses without the D-05 citation (the client-side belt)  335ms
+ ✓ components/__tests__/season-pack-form.test.tsx (5 tests) 825ms
+   ✓ PHASE-063 W-236 — the season pack create form (the authoring editor) > THE PAYLOAD LAW — the create act posts the pack's own shape (the template lines + the 7-entry pattern with null day-off slots)  319ms
+ ✓ components/__tests__/ai-ocr-board.test.tsx (6 tests) 704ms
+ ✓ components/__tests__/payment-links-board.test.tsx (7 tests) 661ms
+ ✓ components/__tests__/contract-obligations-board.test.tsx (5 tests) 763ms
+ ✓ components/__tests__/carriers-board.test.tsx (7 tests) 712ms
+ ✓ components/__tests__/hr-org-board.test.tsx (8 tests) 691ms
+ ✓ components/__tests__/season-pack-shift.test.tsx (6 tests) 676ms
+ ✓ components/__tests__/audit-program-board.test.tsx (5 tests) 638ms
+ ✓ components/__tests__/resolutions-board.test.tsx (6 tests) 661ms
+ ✓ components/__tests__/hr-training-board.test.tsx (5 tests) 603ms
+   ✓ PHASE-047 W-5 T-13 — the training board > the completion patch posts the exact shape (status + attendance + completion + result)  320ms
+ ✓ components/__tests__/commerce-channels-board.test.tsx (6 tests) 663ms
+ ✓ components/__tests__/season-packs-board.test.tsx (7 tests) 687ms
+ ✓ components/__tests__/ai-suggestions-board.test.tsx (4 tests) 561ms
+   ✓ PHASE-064 W-263 — the AI suggestions review board (the shared review plane) > THE RESOLVE ACT — the review posts to the SHARED route with the note, then the queue refreshes through the same seam (the review-pair law)  321ms
+ ✓ components/__tests__/consent-board.test.tsx (5 tests) 622ms
+ ✓ components/__tests__/fraud-board.test.tsx (6 tests) 601ms
+ ✓ components/__tests__/retention-board.test.tsx (5 tests) 493ms
+ ✓ components/__tests__/api-keys-board.test.tsx (5 tests) 544ms
+ ✓ components/__tests__/ai-settings-board.test.tsx (4 tests) 599ms
+ ✓ components/__tests__/ldap-configs-board.test.tsx (5 tests) 546ms
+ ✓ components/__tests__/assets-maintenance-board.test.tsx (8 tests) 519ms
+ ✓ components/__tests__/status-console-board.test.tsx (5 tests) 551ms
+ ✓ components/__tests__/season-comparison-report.test.tsx (5 tests) 504ms
+ ✓ components/__tests__/authority-board.test.tsx (5 tests) 496ms
+ ✓ components/__tests__/payment-webhook-console.test.tsx (6 tests) 548ms
+ ✓ components/__tests__/risk-board.test.tsx (5 tests) 561ms
+ ✓ components/__tests__/scim-tokens-board.test.tsx (5 tests) 501ms
+ ✓ components/__tests__/sod-board.test.tsx (5 tests) 501ms
+ ✓ components/__tests__/jobs-console-board.test.tsx (5 tests) 503ms
+ ✓ components/__tests__/signature-board.test.tsx (5 tests) 504ms
+ ✓ components/__tests__/numerals-rendering.test.tsx (10 tests) 501ms
+ ✓ components/__tests__/quality-ncr-board.test.tsx (5 tests) 504ms
+ ✓ components/__tests__/projects-contracting-board.test.tsx (11 tests) 544ms
+ ✓ components/__tests__/ifrs-ecl-board.test.tsx (5 tests) 443ms
+ ✓ components/__tests__/season-pack-profiles.test.tsx (6 tests) 454ms
+ ✓ components/__tests__/sso-configs-board.test.tsx (5 tests) 462ms
+ ✓ components/__tests__/quality-complaints-board.test.tsx (4 tests) 515ms
+ ✓ components/__tests__/trade-customs-board.test.tsx (4 tests) 455ms
+ ✓ components/__tests__/analytics-dashboards-board.test.tsx (5 tests) 428ms
+ ✓ components/__tests__/quality-calibration-board.test.tsx (4 tests) 439ms
+ ✓ components/__tests__/statutory-profiles-board.test.tsx (5 tests) 413ms
+ ✓ components/__tests__/analytics-schedules-board.test.tsx (5 tests) 420ms
+ ✓ components/__tests__/quality-spc-board.test.tsx (4 tests) 402ms
+ ✓ components/__tests__/trade-shipments-board.test.tsx (4 tests) 419ms
+ ✓ components/__tests__/assets-meters-board.test.tsx (5 tests) 421ms
+ ✓ components/__tests__/eosb-board.test.tsx (5 tests) 432ms
+ ✓ components/__tests__/analytics-alerts-board.test.tsx (5 tests) 455ms
+ ✓ components/__tests__/ai-audit-board.test.tsx (4 tests) 360ms
+ ✓ components/__tests__/accounting-intercompany-board.test.tsx (4 tests) 271ms
+ ✓ components/__tests__/assets-transfers-board.test.tsx (5 tests) 358ms
+ ✓ components/__tests__/support-console-board.test.tsx (5 tests) 351ms
+ ✓ components/__tests__/quality-capa-board.test.tsx (4 tests) 348ms
+ ✓ components/__tests__/treasury-vaults-board.test.tsx (4 tests) 380ms
+ ✓ components/__tests__/season-pack-budget.test.tsx (4 tests) 382ms
+ ✓ components/__tests__/trade-certificates-board.test.tsx (4 tests) 344ms
+ ✓ components/__tests__/accounting-netting-board.test.tsx (3 tests) 342ms
+ ✓ components/__tests__/treasury-forecasts-board.test.tsx (4 tests) 340ms
+ ✓ components/__tests__/pos-counter-tafqeet.test.tsx (5 tests) 452ms
+ ✓ components/__tests__/trade-lc-board.test.tsx (4 tests) 338ms
+ ✓ components/__tests__/pos-counter-prayer-hint.test.tsx (4 tests) 324ms
+ ✓ components/__tests__/tax-zatca-dashboard.test.tsx (5 tests) 291ms
+ ✓ components/__tests__/accounting-dimensions-admin.test.tsx (4 tests) 301ms
+ ✓ components/__tests__/support-portal-board.test.tsx (4 tests) 317ms
+ ✓ components/__tests__/quality-coa-board.test.tsx (3 tests) 350ms
+ ✓ components/__tests__/record-plane.test.tsx (10 tests) 305ms
+ ✓ components/__tests__/locale-packs-board.test.tsx (9 tests) 276ms
+ ✓ components/__tests__/projects-wbs-board.test.tsx (7 tests) 291ms
+ ✓ components/__tests__/trade-incoterms-board.test.tsx (4 tests) 272ms
+ ✓ components/__tests__/kb-console-board.test.tsx (5 tests) 287ms
+ ✓ components/__tests__/tax-withholding-board.test.tsx (4 tests) 266ms
+ ✓ components/__tests__/accounting-statements-board.test.tsx (5 tests) 287ms
+ ✓ components/__tests__/atp-promise-point.test.tsx (4 tests) 273ms
+ ✓ components/__tests__/trade-drawbacks-board.test.tsx (4 tests) 316ms
+ ✓ components/__tests__/tax-provisions-board.test.tsx (5 tests) 210ms
+ ✓ components/__tests__/analytics-shares-board.test.tsx (3 tests) 248ms
+ ✓ components/__tests__/workflow-inbox-board.test.tsx (5 tests) 317ms
+ ✓ components/__tests__/projects-fieldservice-board.test.tsx (7 tests) 235ms
+ ✓ components/__tests__/treasury-guarantees-board.test.tsx (3 tests) 255ms
+ ✓ components/__tests__/tax-stamp-board.test.tsx (3 tests) 223ms
+ ✓ components/__tests__/tax-calendar-board.test.tsx (4 tests) 228ms
+ ✓ components/__tests__/purchasing-orders-chain.test.tsx (3 tests) 267ms
+ ✓ components/__tests__/tax-excise-board.test.tsx (3 tests) 220ms
+ ✓ components/__tests__/tax-declarations-board.test.tsx (4 tests) 225ms
+ ✓ components/__tests__/guidance-chrome.test.tsx (5 tests) 205ms
+ ✓ components/__tests__/route-map-board.test.tsx (5 tests) 231ms
+ ✓ components/__tests__/incoterm-selector.test.tsx (5 tests) 206ms
+ ✓ components/__tests__/partner-portal-view.test.tsx (6 tests) 221ms
+ ✓ components/__tests__/tax-equity-board.test.tsx (4 tests) 241ms
+ ✓ components/__tests__/tax-eta-board.test.tsx (4 tests) 210ms
+ ✓ components/__tests__/shell-with-search.test.tsx (7 tests) 187ms
+ ✓ components/__tests__/sandboxes-console-board.test.tsx (4 tests) 208ms
+ ✓ lib/__tests__/form-hooks.test.ts (6 tests) 188ms
+ ✓ components/__tests__/worklist-calendar.test.tsx (11 tests) 191ms
+ ✓ components/__tests__/journal-detail-narration.test.tsx (4 tests) 187ms
+ ✓ components/__tests__/treasury-position-board.test.tsx (3 tests) 184ms
+ ✓ components/__tests__/islamic-finance-contract-card.test.tsx (7 tests) 199ms
+ ✓ components/__tests__/product-tour.test.tsx (5 tests) 148ms
+ ✓ components/__tests__/assets-scan-surface.test.tsx (3 tests) 173ms
+ ✓ components/__tests__/employee-talent-360.test.tsx (7 tests) 129ms
+ ✓ components/__tests__/theme-toggle.test.tsx (5 tests) 151ms
+ ✓ components/__tests__/saved-views-panel.test.tsx (6 tests) 169ms
+ ✓ components/__tests__/accountant-polish-panels.test.tsx (5 tests) 153ms
+ ✓ components/__tests__/tax-audit-file-wizard.test.tsx (3 tests) 162ms
+ ✓ components/__tests__/bulk-actions-bar.test.tsx (7 tests) 148ms
+ ✓ components/__tests__/workflow-timeline.test.tsx (4 tests) 148ms
+ ✓ components/__tests__/voice-assist.test.tsx (4 tests) 150ms
+ ✓ components/__tests__/workflow-act-surface.test.tsx (4 tests) 201ms
+ ✓ components/__tests__/numerals-picker.test.tsx (4 tests) 133ms
+ ✓ components/__tests__/analytics-pivot-table.test.tsx (5 tests) 148ms
+ ✓ components/__tests__/referral-card.test.tsx (7 tests) 132ms
+ ✓ components/__tests__/entity-card.test.tsx (8 tests) 142ms
+ ✓ components/__tests__/calendar-picker.test.tsx (4 tests) 144ms
+ ✓ components/offline/__tests__/offline-components.test.tsx (19 tests) 148ms
+ ✓ components/__tests__/channel-message-log.test.tsx (4 tests) 126ms
+ ✓ components/__tests__/dual-date.test.tsx (9 tests) 95ms
+ ✓ components/__tests__/onboarding-checklist-card.test.tsx (4 tests) 92ms
+ ✓ components/__tests__/help-center-view.test.tsx (7 tests) 118ms
+ ✓ components/__tests__/column-chooser.test.tsx (8 tests) 104ms
+ ✓ components/__tests__/whats-new-view.test.tsx (4 tests) 91ms
+ ✓ components/__tests__/journal-detail-tafqeet.test.tsx (4 tests) 80ms
+ ✓ components/__tests__/system-health-board.test.tsx (4 tests) 88ms
+ ✓ components/__tests__/hijri-calendar-info-panel.test.tsx (5 tests) 79ms
+ ✓ components/__tests__/jofotara-gate-board.test.tsx (4 tests) 68ms
+ ✓ components/__tests__/status-page-board.test.tsx (4 tests) 77ms
+ ✓ components/__tests__/duty-suspended-banner.test.tsx (4 tests) 62ms
+ ✓ components/__tests__/batch-hold-banner.test.tsx (3 tests) 60ms
+ ✓ components/__tests__/prayer-hint-chip.test.tsx (5 tests) 58ms
+ ✓ components/__tests__/last-updated-stamp.test.tsx (4 tests) 49ms
+ ✓ components/__tests__/unified-states-and-keyboard.test.tsx (4 tests) 46ms
+ ✓ lib/shell/__tests__/sync-mirror.test.ts (14 tests) 46ms
+ ✓ i18n/__tests__/pack-render.test.ts (8 tests) 60ms
+ ✓ components/__tests__/realtime-provider.test.tsx (4 tests) 46ms
+ ✓ lib/shell/__tests__/bridge.test.tsx (13 tests) 43ms
+ ✓ lib/shell/__tests__/store-client.test.ts (20 tests) 30ms
+ ✓ lib/__tests__/portal-bff.test.ts (6 tests) 20ms
+ ✓ lib/hardware/__tests__/hardware-service.test.ts (34 tests) 16ms
+ ✓ lib/__tests__/bff-204.test.ts (3 tests) 14ms
+ ✓ lib/hardware/__tests__/escpos-builders.test.ts (44 tests) 12ms
+ ✓ lib/__tests__/assets-print.test.ts (3 tests) 14ms
+ ✓ lib/__tests__/realtime-client.test.ts (8 tests) 15ms
+ ✓ lib/__tests__/trade-certificate-print.test.ts (4 tests) 12ms
+ ✓ lib/__tests__/coa-print.test.ts (3 tests) 11ms
+ ✓ lib/__tests__/hijri-calendar.test.ts (15 tests) 7ms
+ ✓ lib/__tests__/hijri-period.test.ts (12 tests) 7ms
+ ✓ components/__tests__/ifrs-nav-rows.test.tsx (6 tests) 7ms
+ ✓ lib/__tests__/tafqeet.test.ts (10 tests) 7ms
+ ✓ lib/__tests__/prayer-times.test.ts (8 tests) 6ms
+ ✓ components/__tests__/governance-nav-rows.test.tsx (4 tests) 6ms
+ ✓ lib/__tests__/numerals.test.ts (8 tests) 6ms
+ ✓ lib/__tests__/grid-paste.test.ts (16 tests) 6ms
+ ✓ __tests__/local-schema-parity.test.ts (7 tests) 5ms
+ ✓ components/__tests__/analytics-nav-rows.test.tsx (12 tests) 9ms
+ ✓ components/__tests__/tax-nav-rows.test.tsx (21 tests) 5ms
+ ✓ components/__tests__/ai-ocr-nav-rows.test.tsx (3 tests) 4ms
+ ✓ components/__tests__/payments-commerce-nav-rows.test.tsx (5 tests) 4ms
+ ✓ components/__tests__/quality-nav-rows.test.tsx (3 tests) 4ms
+ ✓ components/__tests__/trade-nav-rows.test.tsx (3 tests) 4ms
+ ✓ lib/__tests__/accountant-polish.test.ts (9 tests) 5ms
+ ✓ lib/__tests__/seasons-surface.test.ts (4 tests) 4ms
+ ✓ components/__tests__/treasury-w63-nav-rows.test.tsx (8 tests) 4ms
+ ✓ components/__tests__/platform-trust-nav-rows.test.tsx (4 tests) 4ms
+ ✓ components/__tests__/platform-referrals-nav-rows.test.tsx (4 tests) 4ms
+ ✓ components/__tests__/ai-copilot-nav-rows.test.tsx (3 tests) 4ms
+ ✓ components/__tests__/platform-partners-nav-rows.test.tsx (4 tests) 5ms
+ ✓ lib/__tests__/analytics.test.ts (4 tests) 4ms
+ ✓ components/__tests__/accounting-w63-nav-rows.test.tsx (8 tests) 4ms
+ ✓ components/__tests__/pwa-shell.test.ts (5 tests) 5ms
+ ✓ components/__tests__/api-platform-nav-rows.test.tsx (4 tests) 3ms
+ ✓ components/__tests__/platform-feedback-nav-rows.test.tsx (4 tests) 4ms
+ ✓ components/__tests__/islamic-finance-nav-rows.test.tsx (2 tests) 4ms
+ ✓ components/__tests__/jofotara-nav-rows.test.tsx (2 tests) 4ms
+ ✓ components/__tests__/system-health-nav-rows.test.tsx (3 tests) 3ms
+ ✓ components/__tests__/workflow-nav-rows.test.tsx (4 tests) 4ms
+ ✓ components/__tests__/platform-campaigns-nav-rows.test.tsx (3 tests) 4ms
+ ✓ components/__tests__/season-packs-nav-rows.test.tsx (2 tests) 3ms
+ ✓ components/__tests__/sandboxes-console-nav-rows.test.tsx (3 tests) 3ms
+ ✓ components/__tests__/kb-console-nav-rows.test.tsx (3 tests) 3ms
+ ✓ components/__tests__/jobs-console-nav-rows.test.tsx (3 tests) 3ms
+ ✓ components/__tests__/trust-content-registry.test.tsx (4 tests) 3ms
+ ✓ components/__tests__/support-console-nav-rows.test.tsx (3 tests) 3ms
+ ✓ components/__tests__/accounting-closing-nav-rows.test.tsx (2 tests) 3ms
+ ✓ components/__tests__/platform-growth-nav-rows.test.tsx (3 tests) 3ms
+ ✓ components/__tests__/status-console-nav-rows.test.tsx (3 tests) 3ms
+ ✓ components/__tests__/nav-icons-registry.test.tsx (2 tests) 3ms
+
+ Test Files  196 passed (196)
+      Tests  1161 passed (1161)
+   Start at  10:42:58
+   Duration  213.99s (transform 5.79s, setup 0ms, collect 67.50s, tests 54.42s, environment 57.38s, prepare 10.67s)
+

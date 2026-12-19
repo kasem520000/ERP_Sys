@@ -1,6 +1,6 @@
 # ACCOUNTING_ENGINE_SPECIFICATION — Double-Entry Core, Posting, and Financial Integrity
 
-> **Status:** STABLE · **Owner:** Accounting Architecture · **Updated:** 2026-10-28 (consolidation pass) · 2026-12-04 (PHASE-053 depth pass: INV-038 dimensions · G-68 revaluation · the depth engines' journal laws)
+> **Status:** STABLE · **Owner:** Accounting Architecture · **Updated:** 2026-12-20 (PHASE-066 W-298 — §12 the IFRS measurement postings: the four goldens G-81…G-84's posting shapes over the purpose-pair markers 0254–0259 — the family rides the ONE engine, registers GATE and RECORD, never a second posting path) · 2026-12-04 (PHASE-053 depth pass: INV-038 dimensions · G-68 revaluation · the depth engines' journal laws) · 2026-10-28 (consolidation pass)
 > **Authority:** Consolidates the accounting rules. Normative detail remains in
 > [ACCOUNTING_PRINCIPLES.md](ACCOUNTING_PRINCIPLES.md), [POSTING_ENGINE.md](POSTING_ENGINE.md),
 > [ACCOUNTING_INVARIANTS.md](ACCOUNTING_INVARIANTS.md), [JOURNAL_RULES.md](JOURNAL_RULES.md),
@@ -193,3 +193,59 @@ Opening-balance drafts post against the OPENING period with per-partner/per-item
 first entry); the balancing line targets `OPENING_EQUITY` (purpose added by DEF-006).
 Bulk historical-migration tooling is a PHASE-006 import concern with its own acceptance
 tests; migrated data is never marked POSTED without passing the invariant battery.
+
+## 12. IFRS measurement postings (PHASE-066)
+
+The IFRS Advanced Compliance I family rides the ONE engine — every measurement posts
+through the posting-engine monopoly over the tenant's own ledgers, the journal legs
+resolving through the purpose-pair template markers of `0254`–`0259` (additive rows;
+existing tenants map once — fail-closed `PURPOSE_NOT_MAPPED` until then; never a
+direct journal INSERT, never a second posting path). The four goldens
+([JOURNAL_RULES.md](JOURNAL_RULES.md) §7 G-81…G-84, W-296 ATOMIC with the canon
+writer):
+
+- **G-81 the impairment loss:** the IAS 36 test's computed loss posts as ONE balanced
+  journal on the 0256 purpose pair — DR IMPAIRMENT_LOSS (5930) · CR
+  ACCUMULATED_IMPAIRMENT (1225) — the loss ON THE ASSETS (the allocation ladder:
+  goodwill FIRST, then the assets pro-rata by carrying, Σ = the loss EXACTLY), never
+  on the CGU of the moment, NEVER the category FA/ACCUM accounts (the RC-10
+  register↔GL algebra intact by construction). The worksheet act records the
+  measurement (the indicator checklist + the recoverable amount = the HIGHER of
+  FVCTS and the evidenced VIU + the proposed ladder) with NO journal; the posting act
+  is the approver's (the SoD floor — the worksheet's own author never posts it, the
+  typed `IMPAIRMENT_SOD_REFUSED`); a no-loss measurement completes WITHOUT a journal
+  — the honest no-impairment fact. ZERO PARTIAL WRITES: the journal + the COMPLETED
+  fact row + the goodwill rows' accumulated adjustments land in ONE ambient
+  transaction.
+- **G-82 the capped reversal:** the recovery posts the mirror journal — DR
+  ACCUMULATED_IMPAIRMENT · CR IMPAIRMENT_LOSS — LIMITED TO Σ the accumulated
+  impairment (the carrying-value-absent-impairment, IAS 36.114's own letter); an
+  above-cap recovery REFUSES typed `IMPAIRMENT_REVERSAL_CAP_EXCEEDED` with ZERO
+  residue — never a silent clamp; the reversal fact row is a NEW row on the
+  append-only ledger and a reversal fact never reverses (BR-109).
+- **G-83 the provision movements:** every IAS 37 movement posts its balanced journal
+  on the 0258 purpose pair — the recognition DR PROVISION_EXPENSE (5940) · CR
+  PROVISION_LIABILITY (2192) gated by the BR-110 checklist trio (the incomplete trio
+  the typed `PROVISION_CHECKLIST_INCOMPLETE`, the row stays DRAFT, ZERO journals);
+  the USE/RELEASE the mirror DR PROVISION_LIABILITY · CR PROVISION_EXPENSE; the
+  over-draw the typed `PROVISION_BALANCE_INVALID` with ZERO writes (never a negative
+  provision); the REVERSAL re-posts the reversed row's computed negation. The
+  provision's balance IS the append-only ledger's fold, EXACT at every step (the SUM,
+  never a mutated column); the RELEASED terminal posts NOTHING itself (the completion
+  requires the balance EXACTLY zero).
+- **G-84 the ECL charge/release:** the IFRS 9 run posts ONE journal on the 0259
+  purpose pair — the charge DR ECL_EXPENSE (5950) · CR ECL_ALLOWANCE (1196), or the
+  release the mirror — NEVER both, NEVER zero (the unchanged matrix the typed
+  `ECL_RUN_NO_OP`); the run folds the ar.aging buckets × the evidenced rates inside
+  its own SQL (the D-13 law — never a second aging derivation); the unrated bucket
+  the typed `ECL_RUN_EVIDENCE_MISSING` with ZERO journals and ZERO run rows (BR-113
+  — the worksheet law at its strongest); the standing allowance = the append-only
+  fold Σ charges − Σ releases = the last run's own totalAllowance EXACTLY; the
+  movement is disclosed in the provisions family's schedule (one ECL_CHARGE/
+  ECL_RELEASE line per COMPLETED run — never a second provisions ledger).
+
+The measurement family's registers GATE and RECORD (the D-05 evidence law on every
+rate and measurement input); the disclosure contracts fold the standing registers —
+every figure the registers' own read. The SoD approval key `ifrs.impairment.approve`
+(OWNER ONLY) gates the CGU definitions and the impairment conclusions — the
+approver never the author class.

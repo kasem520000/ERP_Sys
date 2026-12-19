@@ -308,13 +308,21 @@ describe("seeds (acceptance 9)", () => {
     // the 0231 localization_grants seed landed the FIVE localization keys
     // [dated 2026-12-16 — PHASE-064 W-248: the 0234 seed landed the FIVE ai.* keys 472 → 477 — THIS reader copy extends in the SAME increment (the W-134 mirror class).]
     // [dated 2026-12-17 — PHASE-065 W-268: the 0239 seed landed the SIX growth-plane keys (growth.referrals.manage · growth.partners.manage · growth.campaigns.manage · growth.analytics.view · growth.feedback.moderate · platform.trust.manage — platform_admin template only, matrix §3.41) 477 → 483 — the pin extended at the W-270 verification window after the subagent's partial edit was caught mid-flight (the W-189 lag class, disclosed), re-proven in the same increment.]
+    // [dated 2026-12-20 — PHASE-066 W-298: the 0253_ifrs_grants seed (W-286)
+    // landed the ELEVEN ifrs.* keys (matrix §3.42: the IFRS Advanced
+    // Compliance I family — owner ALL ELEVEN · accountant the TEN manage/read
+    // keys with the SoD approve split · ifrs.disclosures.read also the viewer)
+    // 483 → 494 — this reader's copy lagged the 066 ifrs waves, the W-189
+    // all-pin-sites law honored at the gates wave (the full sweep surfaced
+    // what the per-wave touched-family gates could not; chunk-a6's first
+    // run RED, the -fixed re-run the proof).]
     // // 467 → 472 (localization.seasons.manage ·
     // localization.calendar.manage · localization.islamic-finance.manage ·
     // localization.islamic-finance.post · localization.country-packs.manage
     // — the OWNER template all five + the ACCOUNTANT the closing-calendar
     // + SoD-poster pair, matrix §3.39) — THIS reader's copy extends in
     // the SAME increment (the W-134 mirror class honored).
-    expect(result.rows[0]?.n).toBe(483);
+    expect(result.rows[0]?.n).toBe(494);
   });
 
   it("nine system templates with template grants; owner carries identity keys", async () => {
@@ -347,8 +355,11 @@ describe("seeds (acceptance 9)", () => {
     // inventory.tracking.serial_ledger, matrix §3.21) = 49
     // + the 2 PHASE-053 W-52 pure-read keys (0142 seed §1: the viewer
     // template's segments.view + position.view — the read planes the
-    // viewer role already parallels on the statements and balances) = 51.
-    expect(viewer.grants).toBe(51); // view-class + reports read tier + manufacturing reads + WMS reads + the depth read pair
+    // viewer role already parallels on the statements and balances) = 51
+    // + the 1 PHASE-066 W-286 pure-read key (0253 seed §1: the D-10 law —
+    // ifrs.disclosures.read ALSO rides the viewer template, the read-only
+    // disclosure surface, the 0142 viewer law) = 52.
+    expect(viewer.grants).toBe(52); // view-class + reports read tier + manufacturing reads + WMS reads + the depth read pair + the ifrs disclosure read
   });
 });
 
@@ -909,6 +920,12 @@ describe("route × role permission checklist (acceptance 5)", () => {
       // position.view)» — the checklist floor aligned with the seed
       // floor at the W-66 full sweep, the F1 law's own class).
       "treasury.position.view",
+      // PHASE-066 (W-286 — the 0253 seed §1, the D-10 law, re-anchored
+      // at the W-298 gates wave after the chunk-a6 first-run catch): the
+      // viewer-tier ifrs pure-read key — the disclosure-pack surface (the
+      // disclosure-reports family's read routes bind it; the manage keys
+      // stay owner/accountant, the SoD approve key owner-only).
+      "ifrs.disclosures.read",
     ]);
     // PHASE-062 (W-209 — dated 2026-12-15, the W-226 reconciliation): the
     // platform.* namespace gained its FIRST tenant-plane pair — the

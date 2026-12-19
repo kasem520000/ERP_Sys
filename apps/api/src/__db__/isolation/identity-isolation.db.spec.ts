@@ -6010,6 +6010,32 @@ async function seedFixtures(superuser: {
      ON CONFLICT (id) DO NOTHING`,
     [TENANT_A, TENANT_B],
   );
+  await superuser.query(
+    // PHASE-066 (W-298, dated 2026-12-20 — THE W-291 MISSED-TRIPLE
+    // REPAIR, the W-168/W-170 missed-triple class re-caught by THIS
+    // full sweep's smoke chunk: the 0257 registry row had landed at
+    // W-291 without its A1–A10 fixture triple, so the generated suite
+    // crashed at collect (OWN_ROW[goodwill_cgu_allocations]! undefined)
+    // and the smoke chunk's matrix collapsed to 19 tests; the triple
+    // ships HERE, repaired + re-proven in the same increment): the D-15
+    // goodwill allocation ledger's own-row pair — one CURRENT window
+    // per tenant (the fixture goodwill → the fixture CGU, effective_to
+    // NULL = the open window; the 0256 cgu_asset_allocations pattern
+    // verbatim).
+    `INSERT INTO goodwill_cgu_allocations (id, tenant_id, created_by,
+        goodwill_id, cgu_id, effective_from, effective_to, reason)
+     VALUES
+       ('6600000d-0000-4000-8000-000000000001', $1,
+        'eeeeeeee-0000-4000-8000-000000000001', '66000008-0000-4000-8000-000000000001',
+        '66000006-0000-4000-8000-000000000001', '2026-01-05T00:00:00Z', NULL,
+        'the fixture goodwill allocation: the acquired-unit map 2026/01'),
+       ('6600000d-0000-4000-8000-000000000002', $2,
+        'eeeeeeee-0000-4000-8000-000000000002', '66000008-0000-4000-8000-000000000002',
+        '66000006-0000-4000-8000-000000000002', '2026-01-05T00:00:00Z', NULL,
+        'the fixture goodwill allocation: the acquired-unit map 2026/01')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
 
   // -- seedFixtures end --
 
@@ -6183,6 +6209,14 @@ const OWN_ROW: Record<string, [string, string]> = {
   cgu_asset_allocations: [
     "6600000c-0000-4000-8000-000000000001",
     "6600000c-0000-4000-8000-000000000002",
+  ],
+  // PHASE-066 (W-298, dated 2026-12-20 — the W-291 missed-triple
+  // repair, same increment as the seed + the attack arm above): the
+  // D-15 goodwill allocation ledger's own-row pair (the 6600000d id
+  // block, the 0256 pattern verbatim).
+  goodwill_cgu_allocations: [
+    "6600000d-0000-4000-8000-000000000001",
+    "6600000d-0000-4000-8000-000000000002",
   ],
   // PHASE-059 (W-153, dated 2026-12-09 — same increment as the registry
   // widening, the 056 W-97/057 W-117/058 W-133 lesson honored): the
@@ -7563,6 +7597,18 @@ const MISMATCHED_INSERT: Record<string, string> = {
              'fa1a1a1a-0000-4000-8000-000000000002',
              '66000006-0000-4000-8000-000000000002', '2026-02-01T00:00:00Z',
              NULL, 'attack allocation')`,
+  // PHASE-066 (W-298, dated 2026-12-20 — the W-291 missed-triple
+  // repair: the mismatched-tenant attack row (the 0256 pattern
+  // verbatim — the FKs point at the FOREIGN tenant's goodwill + CGU
+  // rows; the RLS WITH CHECK is the 42501, checked before the FKs).
+  goodwill_cgu_allocations: `INSERT INTO goodwill_cgu_allocations
+     (id, tenant_id, created_by, goodwill_id, cgu_id, effective_from,
+      effective_to, reason)
+     VALUES ('6600000d-3000-4000-8000-000000000003', $1,
+             'eeeeeeee-0000-4000-8000-000000000002',
+             '66000008-0000-4000-8000-000000000002',
+             '66000006-0000-4000-8000-000000000002', '2026-02-01T00:00:00Z',
+             NULL, 'attack goodwill allocation')`,
   // PHASE-059 (W-153, dated 2026-12-09 — same increment as the registry
   // widening): the mismatched-tenant attack rows (the 5900000N-3000 id
   // block; the quotas row attacks the strict tenant unique's OWN GUC

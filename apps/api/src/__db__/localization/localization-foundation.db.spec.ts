@@ -472,7 +472,12 @@ describe("PHASE-063 W-230 L6 — the 0231 seeds (the FIVE keys + the flags)", ()
     const { rows } = await su.query<{ n: number }>(
       "SELECT count(*)::int AS n FROM permissions",
     );
-    expect(rows[0]?.n).toBe(483);
+    // [dated 2026-12-20 — PHASE-066 W-298: the 0253_ifrs_grants seed (W-286)
+    // landed the ELEVEN ifrs.* keys (matrix §3.42) 483 → 494 — this
+    // reader's copy lagged the 066 ifrs waves, the W-189 all-pin-sites law
+    // honored at the gates wave (the full sweep surfaced what the per-wave
+    // touched-family gates could not).]
+    expect(rows[0]?.n).toBe(494);
     for (const key of FIVE_KEYS) {
       const found = await su.query<{ key: string }>(
         "SELECT key FROM permissions WHERE key = $1",

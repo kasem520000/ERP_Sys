@@ -1,0 +1,62 @@
+
+> erp-platform@0.1.0 typecheck /home/z/ERP_Sys
+> turbo run typecheck -- --force --concurrency\=1
+
+
+   • turbo 2.11.10
+   • Packages in scope: @erp/api, @erp/config, @erp/contracts, @erp/desktop, @erp/domain-core, @erp/mobile, @erp/sync-core, @erp/ui, @erp/web
+   • Running typecheck in 9 packages
+   • Remote caching disabled
+
+@erp/mobile:typecheck: cache miss, executing dce7645054e8796f
+@erp/api:typecheck: cache miss, executing eb598538222f9b92
+@erp/sync-core:typecheck: cache miss, executing 5cd939ed0bea1eeb
+@erp/ui:typecheck: cache miss, executing 0110a26dc6ad76ee
+@erp/contracts:typecheck: cache miss, executing 80eec7ca820c7521
+@erp/domain-core:typecheck: cache miss, executing 55735afe7f7269eb
+@erp/web:typecheck: cache miss, executing 6b8181662e0ae302
+@erp/desktop:typecheck: cache miss, executing 57cd66bab2d93dd9
+@erp/mobile:typecheck: 
+@erp/mobile:typecheck: > @erp/mobile@0.1.0 typecheck /home/z/ERP_Sys/apps/mobile
+@erp/mobile:typecheck: > tsc --noEmit -p tsconfig.json --force --concurrency\=1
+@erp/mobile:typecheck: 
+@erp/desktop:typecheck: 
+@erp/desktop:typecheck: > @erp/desktop@0.1.0 typecheck /home/z/ERP_Sys/apps/desktop
+@erp/desktop:typecheck: > tsc --noEmit -p tsconfig.json --force --concurrency\=1
+@erp/desktop:typecheck: 
+@erp/api:typecheck: 
+@erp/api:typecheck: > @erp/api@0.1.0 typecheck /home/z/ERP_Sys/apps/api
+@erp/api:typecheck: > tsc --noEmit -p tsconfig.json --force --concurrency\=1
+@erp/api:typecheck: 
+@erp/ui:typecheck: 
+@erp/ui:typecheck: > @erp/ui@1.0.0 typecheck /home/z/ERP_Sys/packages/ui
+@erp/ui:typecheck: > tsc --noEmit -p tsconfig.json --force --concurrency\=1
+@erp/ui:typecheck: 
+@erp/sync-core:typecheck: 
+@erp/sync-core:typecheck: > @erp/sync-core@0.1.0 typecheck /home/z/ERP_Sys/packages/sync-core
+@erp/sync-core:typecheck: > tsc --noEmit -p tsconfig.json --force --concurrency\=1
+@erp/sync-core:typecheck: 
+@erp/contracts:typecheck: 
+@erp/contracts:typecheck: > @erp/contracts@0.1.0 typecheck /home/z/ERP_Sys/packages/contracts
+@erp/contracts:typecheck: > tsc --noEmit -p tsconfig.json --force --concurrency\=1
+@erp/contracts:typecheck: 
+@erp/domain-core:typecheck: 
+@erp/domain-core:typecheck: > @erp/domain-core@0.1.0 typecheck /home/z/ERP_Sys/packages/domain-core
+@erp/domain-core:typecheck: > tsc --noEmit -p tsconfig.json --force --concurrency\=1
+@erp/domain-core:typecheck: 
+@erp/web:typecheck: 
+@erp/web:typecheck: > @erp/web@0.1.0 typecheck /home/z/ERP_Sys/apps/web
+@erp/web:typecheck: > tsc --noEmit -p tsconfig.json --force --concurrency\=1
+@erp/web:typecheck: 
+@erp/mobile:typecheck: error TS5093: Compiler option '--force' may only be used with '--build'.
+@erp/mobile:typecheck: error TS5023: Unknown compiler option '--concurrency=1'.
+@erp/mobile:typecheck:  ELIFECYCLE  Command failed with exit code 1.
+@erp/mobile#typecheck:  ERROR  command (/home/z/ERP_Sys/apps/mobile) /home/z/.npm-global/bin/pnpm run typecheck --force --concurrency=1 exited (1)
+
+ Tasks:    0 successful, 8 total
+Cached:    0 cached, 8 total
+  Time:    2.962s 
+Failed:    @erp/mobile#typecheck
+
+ ERROR  run failed: command  exited (1)
+ ELIFECYCLE  Command failed with exit code 1.
