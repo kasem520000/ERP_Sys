@@ -12597,3 +12597,326 @@ export interface IfrsEclMovementLine {
   readonly journalEntryNo: string | null;
   readonly journalEntryDate: string | null;
 }
+
+// ---------------------------------------------------------------------------
+// PHASE-067 (W-313 — T-12, D-15): the ownership & structured-reporting
+// family's typed row contracts — the SEVEN boards' own read surfaces over
+// the W-303…W-312 API family routes (every amount a canonical numeric
+// string, never a JS float — the boards render the engines' figures
+// VERBATIM and never re-derive a number).
+// ---------------------------------------------------------------------------
+
+/** IFRS 3 — one combination register row (GET /ifrs/combinations — the
+ * posting state rides the row's own status + journal/goodwill links). */
+export interface IfrsCombinationRow {
+  readonly id: string;
+  readonly code: string;
+  readonly acquirerEntityId: string;
+  readonly acquireeEntityId: string;
+  readonly acquisitionDate: string;
+  readonly description: string;
+  readonly cashConsideration: string;
+  readonly equityConsideration: string;
+  readonly otherConsideration: string;
+  readonly contingentConsiderationFv: string;
+  readonly contingentClass: "LIABILITY" | "EQUITY" | null;
+  readonly contingentEvidence: string | null;
+  readonly currencyCode: string;
+  readonly nciPercentageAtAcquisition: string | null;
+  readonly goodwillMethod: "PARTIAL" | "FULL" | null;
+  readonly sourceEvidence: string;
+  readonly approvedBy: string | null;
+  readonly approvedAt: string | null;
+  readonly journalId: string | null;
+  readonly goodwillRecordId: string | null;
+  readonly status: "DRAFT" | "APPROVED" | "COMPLETED" | "RETIRED";
+  readonly createdBy: string | null;
+  readonly version: number;
+  readonly createdAt: string;
+  readonly updatedAt: string;
+}
+
+/** IFRS 3 — one PPA worksheet line (the append-only ledger's own
+ * projection; a REVERSAL row negates the line it references). */
+export interface IfrsPpaLineRow {
+  readonly id: string;
+  readonly combinationId: string;
+  readonly lineKind: "ORIGINAL" | "REVERSAL";
+  readonly reversesLineId: string | null;
+  readonly assetLiabilityType: "ASSET" | "LIABILITY";
+  readonly description: string;
+  readonly carryingAmount: string;
+  readonly fairValue: string;
+  readonly sourceEvidence: string;
+  readonly createdBy: string | null;
+  readonly version: number;
+  readonly createdAt: string;
+  readonly updatedAt: string;
+}
+
+/** IFRS 3 — the worksheet's net-identifiable-assets fold (the SQL's own
+ * SUMs over the LIVE ORIGINAL lines). */
+export interface IfrsPpaTotals {
+  readonly assetsFv: string;
+  readonly liabilitiesFv: string;
+  readonly netIdentifiableAssets: string;
+  readonly originalCount: number;
+  readonly reversedCount: number;
+}
+
+/** IFRS 3 — the worksheet read (GET /ifrs/combinations/:id/worksheet —
+ * the W-304 posting engine's own feed; the BR-114 completeness gate's
+ * source). */
+export interface IfrsCombinationWorksheet {
+  readonly combination: IfrsCombinationRow;
+  readonly lines: readonly (IfrsPpaLineRow & { requiresVerification: boolean })[];
+  readonly totals: IfrsPpaTotals;
+  readonly considerationTotal: string;
+  readonly requiresVerification: boolean;
+}
+
+/** IFRS 2 — one SBP plan board row (the register listing + the grant
+ * counts; the in-flight count is the retire act's own floor). */
+export interface IfrsSbpPlanRow {
+  readonly id: string;
+  readonly code: string;
+  readonly name: string;
+  readonly nameAr: string | null;
+  readonly description: string;
+  readonly settlementType: "EQUITY_SETTLED" | "CASH_SETTLED";
+  readonly vestingMonths: number;
+  readonly vestingConditions: readonly {
+    type: "SERVICE" | "PERFORMANCE" | "MARKET";
+    description: string;
+  }[];
+  readonly status: "DRAFT" | "ACTIVE" | "RETIRED";
+  readonly createdBy: string | null;
+  readonly version: number;
+  readonly createdAt: string;
+  readonly updatedAt: string;
+  readonly grantCount: number;
+  readonly inFlightCount: number;
+}
+
+/** IFRS 2 — one SBP grant board row (the register listing + the plan
+ * join + the posted-slice progress fold — the engine's OWN journals,
+ * never a second ledger). */
+export interface IfrsSbpGrantRow {
+  readonly id: string;
+  readonly code: string;
+  readonly planId: string;
+  readonly employeeId: string;
+  readonly grantDate: string;
+  readonly units: string;
+  readonly fairValuePerUnit: string;
+  readonly modelInputs: readonly { name: string; value: string; evidence: string }[];
+  readonly sourceEvidence: string;
+  readonly vestingStartDate: string | null;
+  readonly vestingEndDate: string | null;
+  readonly conditionsMet: readonly { condition: string; metAt: string }[];
+  readonly status: "DRAFT" | "ACTIVE" | "VESTED" | "FORFEITED" | "RETIRED";
+  readonly createdBy: string | null;
+  readonly version: number;
+  readonly createdAt: string;
+  readonly updatedAt: string;
+  readonly planCode: string;
+  readonly planName: string;
+  readonly settlementType: "EQUITY_SETTLED" | "CASH_SETTLED";
+  readonly planStatus: "DRAFT" | "ACTIVE" | "RETIRED";
+  readonly postedSlices: number;
+  readonly scheduleRows: number;
+}
+
+/** IAS 19 — one DB-plan register row (the benefit formula per plan —
+ * the register computes it never advises). */
+export interface IfrsDbPlanRow {
+  readonly id: string;
+  readonly code: string;
+  readonly name: string;
+  readonly nameAr: string | null;
+  readonly description: string;
+  readonly benefitFormula: string;
+  readonly currencyCode: string;
+  readonly status: "DRAFT" | "ACTIVE" | "CLOSED" | "RETIRED";
+  readonly createdBy: string | null;
+  readonly version: number;
+  readonly createdAt: string;
+  readonly updatedAt: string;
+  readonly runCount: number;
+}
+
+/** IAS 19 — the net-DB-liability position fold (GET
+ * /ifrs/db-plans/plans/:id/position — the engine journals' OWN fold:
+ * the liability carrying + the P&L-recognized components + the
+ * OCI-style remeasurement reserve). */
+export interface IfrsDbPlanPosition {
+  readonly liabilityCarrying: string;
+  readonly serviceRecognized: string;
+  readonly interestRecognized: string;
+  readonly reserveCarrying: string;
+  readonly runCount: number;
+  readonly remeasureCount: number;
+}
+
+/** IAS 19 — one versioned actuarial assumption row (every rate with its
+ * cited source — the D-05 law). */
+export interface IfrsActuarialAssumptionRow {
+  readonly id: string;
+  readonly code: string;
+  readonly planId: string;
+  readonly effectiveFrom: string;
+  readonly discountRate: string;
+  readonly salaryGrowthRate: string;
+  readonly mortalityTable: string;
+  readonly turnoverRate: string;
+  readonly sourceEvidence: string;
+  readonly status: "DRAFT" | "ACTIVE" | "RETIRED";
+  readonly createdBy: string | null;
+  readonly version: number;
+  readonly createdAt: string;
+  readonly updatedAt: string;
+}
+
+/** IAS 19 — one append-only actuarial run row (the computed trio + the
+ * engine journal link + the frozen assumptions snapshot). */
+export interface IfrsActuarialRunRow {
+  readonly id: string;
+  readonly code: string;
+  readonly planId: string;
+  readonly assumptionsId: string;
+  readonly asOf: string;
+  readonly status: "DRAFT" | "COMPLETED" | "REFUSED";
+  readonly serviceCost: string;
+  readonly netInterest: string;
+  readonly remeasurement: string;
+  readonly journalId: string | null;
+  readonly assumptionsSnapshot: Record<string, unknown>;
+  readonly sensitivityResults: unknown;
+  readonly createdBy: string | null;
+  readonly version: number;
+  readonly createdAt: string;
+  readonly updatedAt: string;
+}
+
+/** IAS 29 — one index-series register row (the designation surface —
+ * the observations as the raw period → index-value map). */
+export interface IfrsIndexSeriesRow {
+  readonly id: string;
+  readonly code: string;
+  readonly name: string;
+  readonly nameAr: string | null;
+  readonly currencyCode: string;
+  readonly basis: string;
+  readonly observations: Record<string, string>;
+  readonly designationEvidence: string;
+  readonly sourceEvidence: string;
+  readonly status: "DRAFT" | "ACTIVE" | "RETIRED";
+  readonly createdBy: string | null;
+  readonly version: number;
+  readonly createdAt: string;
+  readonly updatedAt: string;
+}
+
+/** IAS 29 — one restatement run row (the frozen index snapshot + the
+ * persisted restated figures + the net-monetary gain/loss posting). */
+export interface IfrsHyperinflationRunRow {
+  readonly id: string;
+  readonly code: string;
+  readonly entityId: string;
+  readonly indexId: string;
+  readonly asOf: string;
+  readonly currencyCode: string;
+  readonly status: "DRAFT" | "COMPLETED" | "REFUSED";
+  readonly netMonetaryExposure: string;
+  readonly netMonetaryGainLoss: string;
+  readonly journalId: string | null;
+  readonly restatementSnapshot: Record<string, unknown>;
+  readonly results: Record<string, unknown>;
+  readonly createdBy: string | null;
+  readonly version: number;
+  readonly createdAt: string;
+  readonly updatedAt: string;
+}
+
+/** IFRS 10 — one ownership-register row (the 034 machinery's own
+ * group_entities register read through the ownership plane). */
+export interface IfrsNciOwnershipRow {
+  readonly id: string;
+  readonly groupId: string;
+  readonly groupName: string;
+  readonly groupBaseCurrency: string;
+  readonly memberTenantId: string;
+  readonly memberName: string | null;
+  readonly ownershipPercent: string;
+  readonly nciPercentage: string | null;
+  readonly ownershipEvidence: string | null;
+  readonly ownershipFormalizedAt: string | null;
+  readonly includeFrom: string | null;
+  readonly status: string;
+  readonly note: string | null;
+  readonly noteAr: string | null;
+  readonly version: number;
+  readonly createdAt: string;
+  readonly updatedAt: string;
+}
+
+/** IFRS 10 — one partial-goodwill consistency verdict row (the read-only
+ * probe: every COMPLETED PARTIAL-election combination re-derived through
+ * the W-304 pure fold + the 066 register's own gross + the formalized
+ * ownership; the verdicts listed, never fabricated). */
+export interface IfrsNciConsistencyRow {
+  readonly combinationId: string;
+  readonly code: string;
+  readonly acquisitionDate: string;
+  readonly acquireeEntityId: string;
+  readonly arm: "PARTIAL" | "FULL";
+  readonly nciAtAcquisition: string | null;
+  readonly computedGoodwill: string;
+  readonly computedNciShare: string;
+  readonly registerGoodwill: string | null;
+  readonly goodwillVerdict: "CONSISTENT" | "INCONSISTENT" | "NO_GOODWILL_RECORD";
+  readonly acquiree: {
+    readonly ownershipPercent: string | null;
+    readonly nciPercentage: string | null;
+    readonly formalized: boolean;
+  };
+  readonly ownershipVerdict: "CONSISTENT" | "NOT_FORMALIZED" | "INCONSISTENT";
+}
+
+/** XBRL — one taxonomy mapping row (the statement line → taxonomy
+ * concept register). */
+export interface IfrsXbrlMappingRow {
+  readonly id: string;
+  readonly code: string;
+  readonly statementKey: string;
+  readonly lineKey: string;
+  readonly taxonomy: string;
+  readonly concept: string;
+  readonly label: string | null;
+  readonly labelAr: string | null;
+  readonly status: "DRAFT" | "ACTIVE" | "RETIRED";
+  readonly createdBy: string | null;
+  readonly version: number;
+  readonly createdAt: string;
+  readonly updatedAt: string;
+}
+
+/** XBRL — one tagged-fact generation run row (the validation report's
+ * own ledger — COMPLETED ⇔ zero unmapped + zero failing; the export
+ * gate's own shape, D-09/BR-116). */
+export interface IfrsXbrlRunRow {
+  readonly id: string;
+  readonly code: string;
+  readonly periodId: string;
+  readonly statementKey: string;
+  readonly taxonomy: string;
+  readonly status: "DRAFT" | "COMPLETED" | "REFUSED";
+  readonly unmappedCount: number;
+  readonly failedCount: number;
+  readonly facts: Record<string, unknown>[];
+  readonly validationReport: Record<string, unknown>;
+  readonly createdBy: string | null;
+  readonly version: number;
+  readonly createdAt: string;
+  readonly updatedAt: string;
+}

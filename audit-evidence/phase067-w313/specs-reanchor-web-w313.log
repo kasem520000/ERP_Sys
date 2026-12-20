@@ -1,0 +1,27 @@
+=== PHASE-067 W-313 — the SIXTEEN re-anchored web nav specs standalone — 2026-12-20T07:26:35Z ===
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/web
+
+ ✓ components/__tests__/ifrs-nav-rows.test.tsx (6 tests) 15ms
+ ✓ components/__tests__/analytics-nav-rows.test.tsx (12 tests) 5ms
+ ✓ components/__tests__/governance-nav-rows.test.tsx (4 tests) 5ms
+ ✓ components/__tests__/tax-nav-rows.test.tsx (21 tests) 5ms
+ ✓ components/__tests__/payments-commerce-nav-rows.test.tsx (5 tests) 4ms
+ ✓ components/__tests__/ai-ocr-nav-rows.test.tsx (3 tests) 4ms
+ ✓ components/__tests__/platform-referrals-nav-rows.test.tsx (4 tests) 4ms
+ ✓ components/__tests__/platform-feedback-nav-rows.test.tsx (4 tests) 4ms
+ ✓ components/__tests__/ai-copilot-nav-rows.test.tsx (3 tests) 4ms
+ ✓ components/__tests__/platform-trust-nav-rows.test.tsx (4 tests) 4ms
+ ✓ components/__tests__/platform-campaigns-nav-rows.test.tsx (3 tests) 4ms
+ ✓ components/__tests__/platform-partners-nav-rows.test.tsx (4 tests) 4ms
+ ✓ components/__tests__/jofotara-nav-rows.test.tsx (2 tests) 3ms
+ ✓ components/__tests__/season-packs-nav-rows.test.tsx (2 tests) 3ms
+ ✓ components/__tests__/islamic-finance-nav-rows.test.tsx (2 tests) 3ms
+ ✓ components/__tests__/nav-icons-registry.test.tsx (3 tests) 3ms
+
+ Test Files  16 passed (16)
+      Tests  82 passed (82)
+   Start at  07:26:35
+   Duration  9.42s (transform 512ms, setup 0ms, collect 2.27s, tests 74ms, environment 4.40s, prepare 835ms)
+
+EXIT=0

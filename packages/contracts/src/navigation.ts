@@ -56,7 +56,15 @@ export type NavGroupId =
   // the disclosure pack + the ECL board; the plan's own D-12 bind: ONE
   // IFRS compliance workspace section, the count bound at this wave's
   // authoring — TEN rows, one per 0253-seeded family surface).
-  | "ifrs";
+  | "ifrs"
+  // PHASE-067 (W-313 — T-12, D-15): the ownership & structured-reporting
+  // family — the TWENTIETH group (الملكية والتقارير المنظمة — the
+  // combination register + the SBP console + the DB-plan position + the
+  // actuarial board + the hyperinflation runs + the NCI ownership + the
+  // XBRL layer; the plan's own D-15 bind: ONE ownership &
+  // structured-reporting workspace section, the count bound at this
+  // wave's authoring — SEVEN rows, one per 0265-seeded family surface).
+  | "ownership";
 
 export type ArchetypeId =
   | "dashboard"
@@ -105,6 +113,7 @@ export const NAV_GROUP_IDS: readonly NavGroupId[] = [
   "pricing",
   "ai",
   "ifrs",
+  "ownership",
 ];
 
 export function isArchetypeId(value: string): value is ArchetypeId {
@@ -206,6 +215,24 @@ export const NAV_GROUPS: readonly NavGroup[] = [
   // registry icon (the governance.resolutions row's own glyph class),
   // tested AR+EN like every nav icon.
   { id: "ifrs", label: { ar: "الامتثال المتقدم", en: "IFRS compliance" }, icon: "scroll" },
+  // PHASE-067 (W-313 — T-12, D-15): THE TWENTIETH GROUP — the ownership
+  // & structured-reporting family (الملكية والتقارير المنظمة — the
+  // IFRS 3 combination register + the IFRS 2 SBP console + the IAS 19
+  // DB-plan position + the actuarial assumption board + the IAS 29
+  // hyperinflation runs + the IFRS 10 NCI ownership register + the XBRL
+  // structured-reporting layer). Inserted after ifrs — the same
+  // producer → consumer adjacency the 066 insertion pinned: the
+  // ownership family READS what the measurement family posts (the
+  // 066 goodwill register is the combinations' landing zone) and FEEDS
+  // what the reports family renders (the five 067 disclosure contracts
+  // ride the standing report engine — the W-312 pack). The `shapes`
+  // glyph is an EXISTING NON-DIRECTIONAL registry icon, tested AR+EN
+  // like every nav icon.
+  {
+    id: "ownership",
+    label: { ar: "الملكية والتقارير المنظمة", en: "Ownership & structured reporting" },
+    icon: "shapes",
+  },
   { id: "reports", label: { ar: "التقارير", en: "Reports" }, icon: "bar-chart" },
   {
     id: "analytics",
@@ -3613,6 +3640,106 @@ export const NAV_ITEMS: readonly NavItem[] = [
     branchScoped: false,
     archetype: "report",
     order: 100,
+  },
+  // PHASE-067 (W-313 — T-12, D-15, dated 2026-12-20): THE OWNERSHIP &
+  // STRUCTURED-REPORTING FAMILY — the TWENTIETH group's SEVEN rows (the
+  // D-15 bind: ONE ownership & structured-reporting workspace section —
+  // the combination register + the SBP console + the DB-plan position +
+  // the actuarial board + the hyperinflation runs + the NCI ownership +
+  // the XBRL layer — the count bound at THIS wave's authoring:
+  // NAV_ITEMS 219 → 226 · NAV_GROUPS 19 → 20). The SIX ownership rows
+  // ride the 0265-seeded `ifrs.ownership` flag (ENTERPRISE only — the
+  // closed-catalog registration, the F1 law) + their 0265-seeded
+  // `ifrs.*.manage` keys (matrix §3.43: OWNER + ACCOUNTANT — the D-12
+  // tenant-plane accountant-work law); the XBRL row rides the
+  // 0265-seeded `ifrs.structured-reporting` flag (ENTERPRISE only). The
+  // boards render the W-303…W-312 engines' figures VERBATIM over the
+  // EXISTING api family routes (the W-281/W-297 web-console precedent
+  // — the boards never grow their own service lane); the group sits
+  // after ifrs — the producer → consumer adjacency.
+  {
+    id: "ownership.combinations",
+    parentGroup: "ownership",
+    label: { ar: "اندماج الأعمال", en: "Business combinations" },
+    icon: "git-compare-arrows",
+    route: "/ifrs/combinations",
+    featureKey: "ifrs.ownership",
+    permission: "ifrs.combinations.manage",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 10,
+  },
+  {
+    id: "ownership.sbp",
+    parentGroup: "ownership",
+    label: { ar: "المدفوعات على أساس الأسهم", en: "Share-based payments" },
+    icon: "stamp",
+    route: "/ifrs/sbp",
+    featureKey: "ifrs.ownership",
+    permission: "ifrs.sbp.manage",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 20,
+  },
+  {
+    id: "ownership.db-plans",
+    parentGroup: "ownership",
+    label: { ar: "خطط المزايا المحددة", en: "Defined-benefit plans" },
+    icon: "calculator",
+    route: "/ifrs/db-plans",
+    featureKey: "ifrs.ownership",
+    permission: "ifrs.db-plans.manage",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 30,
+  },
+  {
+    id: "ownership.actuarial",
+    parentGroup: "ownership",
+    label: { ar: "الافتراضات الاكتوارية", en: "Actuarial assumptions" },
+    icon: "gauge",
+    route: "/ifrs/actuarial",
+    featureKey: "ifrs.ownership",
+    permission: "ifrs.actuarial.manage",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 40,
+  },
+  {
+    id: "ownership.hyperinflation",
+    parentGroup: "ownership",
+    label: { ar: "التضخم المفرط", en: "Hyperinflation" },
+    icon: "trending-up",
+    route: "/ifrs/hyperinflation",
+    featureKey: "ifrs.ownership",
+    permission: "ifrs.hyperinflation.manage",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 50,
+  },
+  {
+    id: "ownership.nci",
+    parentGroup: "ownership",
+    label: { ar: "الحصص غير المسيطرة", en: "Non-controlling interests" },
+    icon: "pie-chart",
+    route: "/ifrs/nci",
+    featureKey: "ifrs.ownership",
+    permission: "ifrs.nci.manage",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 60,
+  },
+  {
+    id: "ownership.xbrl",
+    parentGroup: "ownership",
+    label: { ar: "التقارير المنظمة (XBRL)", en: "Structured reporting (XBRL)" },
+    icon: "barcode",
+    route: "/ifrs/xbrl",
+    featureKey: "ifrs.structured-reporting",
+    permission: "ifrs.xbrl.manage",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 70,
   },
 ];
 

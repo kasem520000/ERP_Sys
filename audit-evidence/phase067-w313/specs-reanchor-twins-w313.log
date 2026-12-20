@@ -1,0 +1,38 @@
+=== PHASE-067 W-313 — the pin twins standalone (contracts navigation-registry + ui behavior) — 2026-12-20T07:26:52Z ===
+--- pnpm --filter @erp/contracts test (the navigation-registry spec rides the standing 3-file battery) ---
+
+> @erp/contracts@0.1.0 test /home/z/ERP_Sys/packages/contracts
+> vitest run
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/packages/contracts
+
+ ✓ src/__tests__/industry-manifests.test.ts (45 tests) 123ms
+ ✓ src/__tests__/navigation-registry.test.ts (17 tests) 19ms
+ ✓ src/__tests__/contracts.test.ts (11 tests) 6ms
+
+ Test Files  3 passed (3)
+      Tests  73 passed (73)
+   Start at  07:26:53
+   Duration  1.35s (transform 363ms, setup 0ms, collect 625ms, tests 148ms, environment 0ms, prepare 175ms)
+
+EXIT=0
+
+--- pnpm --filter @erp/ui test (the behavior binding-order pin rides the standing 3-file battery) ---
+
+> @erp/ui@1.0.0 test /home/z/ERP_Sys/packages/ui
+> vitest run
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/packages/ui
+
+ ✓ src/utils/__tests__/components.test.tsx (20 tests) 326ms
+ ✓ src/utils/__tests__/behavior.test.ts (22 tests) 20ms
+ ✓ src/tokens/__tests__/tokens.test.ts (6 tests) 5ms
+
+ Test Files  3 passed (3)
+      Tests  48 passed (48)
+   Start at  07:26:55
+   Duration  2.62s (transform 373ms, setup 0ms, collect 959ms, tests 351ms, environment 805ms, prepare 157ms)
+
+EXIT=0

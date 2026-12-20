@@ -1,0 +1,186 @@
+================================================================================
+PHASE-067 W-313 (T-12 — the web workspace, D-15)
+— THE GATES + CANON EVIDENCE (completed at THIS session)
+================================================================================
+
+THE WAVE'S CORE DELIVERABLES (the master plan's W-313 row, T-12): THE
+OWNERSHIP & STRUCTURED-REPORTING CONSOLE SECTION — the TWENTIETH
+navigation group (الملكية والتقارير المنظمة / Ownership & structured
+reporting, inserted after ifrs — the producer → consumer adjacency: the
+family reads what the measurement family posts and feeds what the reports
+render) with its SEVEN rows (ownership.combinations · ownership.sbp ·
+ownership.db-plans · ownership.actuarial · ownership.hyperinflation ·
+ownership.nci · ownership.xbrl — the D-15 bind: ONE ownership &
+structured-reporting workspace section, NAV_ITEMS 219 → 226 · NAV_GROUPS
+19 → 20, the count bound at THIS wave's authoring) + THE SEVEN WEB BOARDS
+(the seven /ifrs/<section> server shells with the 403/401 lanes + the
+seven ifrs-*-board.tsx client boards — the W-279/W-281/W-297 console-board
+pattern: the boards render the W-303…W-312 engines' figures VERBATIM over
+the EXISTING api family routes, ZERO new api routes at this web wave) +
+THE PIN SITES re-anchored in the SAME increment (the contracts
+navigation-registry 226/20 + the ui behavior binding-order 20 + the
+SIXTEEN web nav-rows specs + the nav-icons registry-coverage guard
+EXTENDED TO THE GROUP plane) + THE AR/EN PARITY (+195 keys ×2 — the
+shared section vocabulary + the SEVEN boards, 12,072 → 12,267 by both
+counts) + NAVIGATION_MODEL §1.25 (the seven-row table + THE VANISHING
+LAW + the count block) + the Status header re-dated + the §9 PHASE-067
+LIVE row (the dated ROUTE_PERMISSIONS 1,973-UNCHANGED note). ZERO
+migration slots, ZERO api routes, ZERO api spec files touched — the web
+wave over the already-live service machinery.
+
+THE SESSION HONESTY RECORD: the wave's code was authored ENTIRELY at the
+prior session (verified complete: the seven screens + the seven boards +
+the registry group + NAV_ITEMS 219 → 226 + the 18 pin re-anchors + the
+195 i18n keys + the api-types + the three new tests) — that session TIMED
+OUT before authoring the docs canon and before running ANY gate. THIS
+completion session authored the NAVIGATION_MODEL canon (§1.25 + the
+Status header + the §9 LIVE row), ran the ENTIRE gate set below (all
+eleven arms, every output LIVE from this session), and writes the
+evidence envelope. All outputs are the LIVE CLI output of THIS session
+(2026-12-20, the standing head 9c1f1e30 → this wave's tree; the
+preview-stopped gates window honored — port 3000 verified DOWN before the
+battery).
+
+=== PHASE-067 W-313 (T-12 — the web workspace) GATES — 2026-12-20T07:25:39Z ===
+
+=== [3] pnpm docs:validate (expect 35/35 — AFTER the NAVIGATION_MODEL §1.25 canon: the §1.26→§1.25 numbering disclosure below) ===
+
+> erp-platform@0.1.0 docs:validate /home/z/ERP_Sys
+> python3 scripts/validate_docs.py
+
+PASS  1a. all relative links resolve
+PASS  1b. 13 extracted manifests parse with industry.* ids
+PASS  2. phase refs within 001-065 (v3.0) and canon client labels (desktop=021/android=022)
+PASS  3a. DEF-001 per-type money patterns present (API_CONVENTIONS §7)
+PASS  3b. DEF-001 ADR-0009 corrected (blanket 1,8 regex gone from money line)
+PASS  3c. DEF-004 enums registered (VAT_PLANNED_EINVOICING + FAILED)
+PASS  3d. DEF-007 permission keys follow ownership (sales.receipts / purchasing.payments in matrix)
+PASS  3e. DEF-007 no residual treasury.receipts./treasury.payments. permission keys
+PASS  3f. DEF-006 no residual CASH_BANK purpose key (outside the defect-log descriptions)
+PASS  3g. DEF-006 OPENING_EQUITY purpose registered
+PASS  3h. DEF-008 canonical machine ids in template index
+PASS  3i. DEF-009 validation-report count corrected
+PASS  3j. DEF-010 deferred balance trigger present
+PASS  3k. CD-05 marketing rule present
+PASS  3l. CD-04 login idempotency exclusion present
+PASS  3m. CD-10 status badge binding present
+PASS  3n. CD-03 tafqit present
+PASS  3o. CD-01 effect-matrix gate present
+PASS  3p. CD-11 costing-picking decoupling present
+PASS  3q. AD-17 ADR-0017 present and indexed
+PASS  3r. PHASE-052 BUSINESS_WORKFLOWS present with the engine laws
+PASS  3s. PHASE-055 public-platform canon present (the four docs + INV-040 + the catalogs)
+PASS  4a. authoritative consolidated documents exist
+PASS  4b. ADR set 0001..0021 complete
+PASS  4c. 68 phase documents present (34 baseline + 31 v3.0 + 3 v3.1)
+INFO  total markdown files under docs/: 499
+PASS  4d. EXPANSION_REGISTER present with ED-01..ED-19
+PASS  4e. six v2.0 modules present in FEATURE_CATALOG
+PASS  4f. v2.0 entities present in ENTITY_CATALOG
+PASS  4g. v2.0 decision records + ADR-0018 present and indexed
+PASS  4h. PHASE-026..034 present with 8 canonical headings
+PASS  4i. v2.0 cross-references registered (G-21..32, INV-023..26, BR-041..056, reports, perms, nav)
+PASS  8a. v3.0/v3.1 register + roadmap present (CR-01..CR-48, phases 035..068)
+PASS  8b. PHASE-035..068 present with 8 canonical headings + planned status
+PASS  8c. the three first-round audit reports + the two v3.1 layer files + the v3.2 residual file preserved under planning/gap-analysis/
+PASS  8d. v3.2 residual-layer artifacts (Layer-3 file R-01..R-15 + directive + CR-49..52 + roadmap §6.5/548)
+
+35/35 checks passed.
+EXIT=0
+
+=== [1] pnpm check:permissions-drift (expect 503=503 UNCHANGED — the SEVEN web rows ride the 0265-seeded ifrs.ownership/ifrs.structured-reporting flags + the 0265-seeded ifrs.*.manage keys, NO new key at this web wave) ===
+
+> erp-platform@0.1.0 check:permissions-drift /home/z/ERP_Sys
+> tsx scripts/check-permissions-drift.ts
+
+[permissions-drift] OK — matrix 503 keys, seed 503 keys
+EXIT=0
+
+=== [2] pnpm check:id-ledger (expect 0 errors — the web wave claims no id; G-85…G-88 + BR-114…BR-116 stay RESERVED for the W-314 goldens writer) ===
+
+> erp-platform@0.1.0 check:id-ledger /home/z/ERP_Sys
+> tsx scripts/check-id-ledger.ts
+
+[check-id-ledger] implemented: G 83 · INV 45 · BR 113 | reservations: 10 phases, 0 ids | phase docs scanned: 68 (95 claim ids, 2517 reference ids)
+[check-id-ledger] 0 errors, 0 warning(s) — OK
+EXIT=0
+
+=== [8] the i18n counts (expect the NEW pair 12,267 = 12,267 [+195 ×2 over the 12,072 baseline: the shared section vocabulary + the SEVEN boards] + mobile 371 = 371 UNCHANGED) ===
+
+> erp-platform@0.1.0 check:i18n-parity /home/z/ERP_Sys
+> tsx scripts/check-i18n-parity.ts
+
+== i18n key parity: ar=12267 keys, en=12267 keys ==
+ar/en catalogs at 100% key parity; no empty values.
+EXIT=0
+
+
+> erp-platform@0.1.0 check:mobile-i18n /home/z/ERP_Sys
+> tsx scripts/check-mobile-i18n-parity.ts
+
+== mobile i18n parity: ar=371 keys, en=371 keys ==
+ar/en mobile catalogs at 100% key parity; no empty values.
+EXIT=0
+
+=== [9] the ROUTE_PERMISSIONS live recount (expect 1,973 UNCHANGED — the web screens consume the standing ifrs family routes, ZERO new routes at this web wave; the ifrs family 151 + the W-311 xbrl ten UNCHANGED; SESSION 74 · PUBLIC 39) — 2026-12-20T07:26:04Z ===
+ROUTE_PERMISSIONS rows with permission: 1973 (expect 1973 UNCHANGED — zero routes this web wave)
+the ifrs family route rows: 151 (expect 151 UNCHANGED)
+the xbrl family route rows: 10 (expect 10 UNCHANGED — the W-311 ten)
+SESSION_ROUTES rows: 74 (UNCHANGED)
+PUBLIC_ROUTES rows: 39 (UNCHANGED)
+EXIT=0
+
+=== [7] the NAV registry live recount (expect NAV_ITEMS 219 → 226 · NAV_GROUPS 19 → 20 — the TWENTIETH group ownership after ifrs with its SEVEN rows, the D-15 bind at this wave's authoring) — 2026-12-20T07:26:14Z ===
+NAV_ITEMS: 226 (expect 226 — 219 + the SEVEN ownership rows)
+NAV_GROUPS: 20 (expect 20 — the TWENTIETH group `ownership`)
+the ownership rows: 7 (expect 7) → ownership.combinations · ownership.sbp · ownership.db-plans · ownership.actuarial · ownership.hyperinflation · ownership.nci · ownership.xbrl
+the binding order: ownership after ifrs, before reports → 10 < 11 < 12
+EXIT=0
+
+=== [6a] the THREE new web tests standalone (ownership-nav-rows + ifrs-combinations-board + ifrs-nci-board — the representative-only board coverage per the W-281/W-297 precedent) — 2026-12-20T07:26:23Z ===
+run: cd apps/web && npx vitest run components/__tests__/ownership-nav-rows.test.tsx components/__tests__/ifrs-combinations-board.test.tsx components/__tests__/ifrs-nci-board.test.tsx
+EXIT=0
+
+=== [6b] the SIXTEEN re-anchored web nav specs standalone (the pin re-anchors: the 15 nav-rows families + the nav-icons registry-coverage guard extended to the GROUP plane) — 2026-12-20T07:26:35Z ===
+EXIT=0
+
+=== [6c] the pin twins standalone (packages/contracts navigation-registry + packages/ui behavior — BOTH count pins re-anchored 219 → 226 + the binding order 19 → 20 with ownership after ifrs before reports) — 2026-12-20T07:26:52Z ===
+EXIT=0
+
+=== [4] typecheck ALL workspaces (the 065/066 web-wave shape: turbo 8-pkg, --force --concurrency=1, the heap-2560 memory law — apps/web + packages/contracts + packages/ui all carry this wave's files) — recorded run start 2026-12-20T07:27:04Z ===
+EXIT=0
+
+=== [5] lint (the 065/066 web-wave shape: turbo 8-pkg pair, --force --concurrency=1 — covers every touched file: the SEVEN new boards + the SEVEN pages + the registry + the dictionaries + the api-types + the EIGHTEEN re-anchored specs + the THREE new tests) — recorded run start 2026-12-20T07:28:53Z ===
+EXIT=0
+
+=== [10] THE FULL WEB BATTERY (the W-297 command shape — every file; the wave's own surface + all the re-anchored pin sites; the preview-stopped gates window honored — port 3000 verified DOWN before the battery) — run start 2026-12-20T07:30:08Z ===
+run: NODE_OPTIONS=--max-old-space-size=2560 pnpm --filter @erp/web test
+
+THE WEB BATTERY VERDICT: Test Files 199 passed (199) · Tests 1179 passed (1179) EXIT=0 — battery-web-w313.log
+THE STANDING COUNT READING: 196 files / 1,161 tests (the W-297 web battery) → 199 files / 1,179 tests — exactly +3 files +18 tests (the THREE new test files [ownership-nav-rows 7 + ifrs-combinations-board 5 + ifrs-nci-board 5 = 17] + the nav-icons registry guard's new GROUP-plane arm [2 → 3 tests, the shapes glyph's own lane]); every re-anchored test kept its own count, ZERO skipped.
+
+=== [11] THE API PACKAGE BATTERY quick re-proof (the W-297 precedent's re-proof arm — ZERO api changes this wave: no api file touched, the standing 188/2,534 re-proven on the web tree; heap-2560) — run start 2026-12-20T07:33:41Z ===
+run: NODE_OPTIONS=--max-old-space-size=2560 pnpm --filter @erp/api test
+
+=== [11] VERDICT: the api battery Test Files 188 passed (188) · Tests 2534 passed (2534) EXIT=0 (105.95s) — the W-312 baseline EXACTLY (zero api files touched this wave) — battery-api-w313.log
+
+================================================================================
+THE W-313 GATES VERDICTS (the closing summary) — 2026-12-20T07:35:49Z
+================================================================================
+[1] permissions-drift: 503 = 503 UNCHANGED — EXIT=0 (the SEVEN web rows ride the 0265-seeded flags + keys, NO new key at this web wave)
+[2] id-ledger: 0 errors, 0 warnings — EXIT=0 (G 83 · INV 45 · BR 113 implemented; the web wave claims NO id; G-85…G-88 + BR-114…BR-116 stay RESERVED for the W-314 goldens writer)
+[3] docs:validate: 35/35 — EXIT=0 (AFTER the NAVIGATION_MODEL §1.25 canon: the group-table row 12 + the insertion narrative + §1.25's seven-row table + the Status header re-date + the §9 PHASE-067 LIVE row with the 1,973-UNCHANGED dated note; every link resolving)
+[4] typecheck ALL workspaces (turbo 8-pkg pair, --force --concurrency=1, heap-2560): 8/8 EXIT=0 — zero diagnostics (apps/web + packages/contracts + packages/ui + the rest)
+[5] lint (the same turbo shape — covers every touched file: the SEVEN boards + the SEVEN pages + the registry + the dictionaries + the api-types + the EIGHTEEN re-anchors + the THREE new tests): 8/8 EXIT=0 — zero problems
+[6a] the THREE new web tests standalone: 3 files / 17 tests EXIT=0 (ownership-nav-rows 7 + ifrs-combinations-board 5 + ifrs-nci-board 5) — specs-new-w313.log
+[6b] the SIXTEEN re-anchored web nav specs standalone: 16 files / 82 tests EXIT=0 (the FIFTEEN nav-rows families + the nav-icons registry-coverage guard extended to the GROUP plane [2 → 3 tests]) — specs-reanchor-web-w313.log
+[6c] the pin twins: contracts 3 files / 73 tests EXIT=0 (navigation-registry BOTH count pins re-anchored 219 → 226 + 19 → 20) + ui 3 files / 48 tests EXIT=0 (behavior's binding-order pin re-anchored to the TWENTY groups with ownership after ifrs before reports) — specs-reanchor-twins-w313.log
+[7] NAV recount: NAV_ITEMS 226 · NAV_GROUPS 20 · the ownership SEVEN rows in binding order (ifrs < ownership < reports) — EXIT=0
+[8] i18n: the NEW pair ar=12,267 keys, en=12,267 keys (+195 ×2 over the 12,072 baseline — the shared section vocabulary + the SEVEN boards, 100% parity, no empty values) + mobile ar=371, en=371 UNCHANGED — EXIT=0
+[9] ROUTE_PERMISSIONS: 1,973 with permission UNCHANGED (the web screens consume the standing ifrs family routes — ZERO new routes at this web wave) · the ifrs family 151 UNCHANGED · the W-311 xbrl ten UNCHANGED · SESSION 74 · PUBLIC 39 — EXIT=0
+[10] THE FULL WEB BATTERY: 199 files / 1,179 tests EXIT=0 (202.32s) — the W-297 baseline 196/1,161 + EXACTLY +3 files +18 tests (the THREE new test files' 17 + the icon guard's new GROUP-plane arm) — battery-web-w313.log
+[11] THE API BATTERY quick re-proof: 188 files / 2,534 tests EXIT=0 (105.95s) — the W-312 baseline EXACTLY (zero api files touched; the W-297 precedent's re-proof arm, run to be safe) — battery-api-w313.log
+
+=== THE CATCHES (every one disclosed) — NONE: the authored tree (the prior session's code) passed every gate at the FIRST clean invocation; this session's own additions are the docs canon (NAVIGATION_MODEL §1.25 — the numbering: the W-313 plan brief named the section '§1.26', but the file's canon sequence runs §1.17…§1.24 consecutively, so the 20th-group section lands at §1.25, the next free number — NO §1.25/§1.26 existed anywhere in the docs or the evidence before this wave; disclosed here rather than fabricating a numbering gap) + the two recount scripts + this evidence envelope. The ONE invocation note: the turbo gates run at --force --concurrency=1 per the standing 065/066 web-wave law (the W-297 log's own OOM disclosure — no such kill occurred this session).
+
+NOT production approval — تسليم لا قبول.

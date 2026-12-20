@@ -1,0 +1,15 @@
+=== PHASE-067 W-313 — the THREE new web tests standalone — 2026-12-20T07:26:23Z ===
+run: cd apps/web && npx vitest run components/__tests__/ownership-nav-rows.test.tsx components/__tests__/ifrs-combinations-board.test.tsx components/__tests__/ifrs-nci-board.test.tsx
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/web
+
+ ✓ components/__tests__/ifrs-combinations-board.test.tsx (5 tests) 265ms
+ ✓ components/__tests__/ifrs-nci-board.test.tsx (5 tests) 89ms
+ ✓ components/__tests__/ownership-nav-rows.test.tsx (7 tests) 6ms
+
+ Test Files  3 passed (3)
+      Tests  17 passed (17)
+   Start at  07:26:24
+   Duration  3.72s (transform 1.05s, setup 0ms, collect 2.01s, tests 360ms, environment 797ms, prepare 157ms)
+
+EXIT=0

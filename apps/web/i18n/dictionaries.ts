@@ -12837,6 +12837,209 @@ export interface Dictionary {
   ifrsDiscImpairmentSummary: string;
   ifrsDiscGoingConcern: string;
   ifrsDiscEclMatrix: string;
+  // PHASE-067 (W-313 — T-12, D-15, dated 2026-12-20): the ownership &
+  // structured-reporting console family's labels — the shared section
+  // vocabulary + the SEVEN read-only boards (the combinations register
+  // + the SBP console + the DB-plan position + the actuarial board +
+  // the hyperinflation runs + the NCI ownership + the XBRL layer), the
+  // plan's ~220-key estimate bound at this wave's authoring (the
+  // read-only boards carry no act-completion keys the 066
+  // authoring-boards did).
+  ifrsOwNoAccess: string;
+  ifrsOwColStatus: string;
+  ifrsOwColCurrency: string;
+  ifrsOwColEvidence: string;
+  ifrsOwColJournal: string;
+  ifrsCombConsoleTitle: string;
+  ifrsCombBoardTitle: string;
+  ifrsCombIntro: string;
+  ifrsCombWorksheetTitle: string;
+  ifrsCombWorksheetIntro: string;
+  ifrsCombWorksheetEmpty: string;
+  ifrsCombColCode: string;
+  ifrsCombColDate: string;
+  ifrsCombColConsideration: string;
+  ifrsCombColContingent: string;
+  ifrsCombColMethod: string;
+  ifrsCombColStatus: string;
+  ifrsCombColJournal: string;
+  ifrsCombColGoodwill: string;
+  ifrsCombColSelect: string;
+  ifrsCombWksColKind: string;
+  ifrsCombWksColType: string;
+  ifrsCombWksColDescription: string;
+  ifrsCombWksColCarrying: string;
+  ifrsCombWksColFairValue: string;
+  ifrsCombWksColEvidence: string;
+  ifrsCombHideAct: string;
+  ifrsCombViewAct: string;
+  ifrsCombTotalsAssets: string;
+  ifrsCombTotalsLiabilities: string;
+  ifrsCombTotalsNet: string;
+  ifrsCombTotalsConsideration: string;
+  ifrsCombTotalsLines: string;
+  ifrsCombDetailDescription: string;
+  ifrsCombDetailEvidence: string;
+  ifrsCombDetailApprovedAt: string;
+  ifrsCombDetailNci: string;
+  ifrsCombDetailContingentClass: string;
+  ifrsCombConsiderationCash: string;
+  ifrsCombConsiderationEquity: string;
+  ifrsCombConsiderationOther: string;
+  ifrsCombConsiderationContingent: string;
+  ifrsCombVerificationPending: string;
+  ifrsCombVerificationClear: string;
+  ifrsCombStatusDraft: string;
+  ifrsCombStatusApproved: string;
+  ifrsCombStatusCompleted: string;
+  ifrsCombStatusRetired: string;
+  ifrsCombLineOriginal: string;
+  ifrsCombLineReversal: string;
+  ifrsCombTypeAsset: string;
+  ifrsCombTypeLiability: string;
+  ifrsSbpConsoleTitle: string;
+  ifrsSbpPlansTitle: string;
+  ifrsSbpPlansIntro: string;
+  ifrsSbpGrantsTitle: string;
+  ifrsSbpGrantsIntro: string;
+  ifrsSbpColCode: string;
+  ifrsSbpColName: string;
+  ifrsSbpColSettlement: string;
+  ifrsSbpColVestingMonths: string;
+  ifrsSbpColConditions: string;
+  ifrsSbpColGrantCount: string;
+  ifrsSbpColInFlight: string;
+  ifrsSbpColPlan: string;
+  ifrsSbpColGrantDate: string;
+  ifrsSbpColUnits: string;
+  ifrsSbpColFairValue: string;
+  ifrsSbpColModelInputs: string;
+  ifrsSbpColVestingWindow: string;
+  ifrsSbpColProgress: string;
+  ifrsSbpColConditionsMet: string;
+  ifrsSbpStatusDraft: string;
+  ifrsSbpStatusActive: string;
+  ifrsSbpStatusVested: string;
+  ifrsSbpStatusForfeited: string;
+  ifrsSbpStatusRetired: string;
+  ifrsSbpSettlementEquity: string;
+  ifrsSbpSettlementCash: string;
+  ifrsSbpModelInputsNote: string;
+  ifrsDbConsoleTitle: string;
+  ifrsDbPlansTitle: string;
+  ifrsDbPlansIntro: string;
+  ifrsDbEosFeedNote: string;
+  ifrsDbColCode: string;
+  ifrsDbColName: string;
+  ifrsDbColFormula: string;
+  ifrsDbColRuns: string;
+  ifrsDbColSelect: string;
+  ifrsDbPositionAct: string;
+  ifrsDbPositionTitle: string;
+  ifrsDbPositionIntro: string;
+  ifrsDbPositionLiability: string;
+  ifrsDbPositionService: string;
+  ifrsDbPositionInterest: string;
+  ifrsDbPositionReserve: string;
+  ifrsDbPositionRunCount: string;
+  ifrsDbPositionRemeasureCount: string;
+  ifrsDbPositionNote: string;
+  ifrsDbStatusDraft: string;
+  ifrsDbStatusActive: string;
+  ifrsDbStatusClosed: string;
+  ifrsDbStatusRetired: string;
+  ifrsActConsoleTitle: string;
+  ifrsActPlanLabel: string;
+  ifrsActSelectHint: string;
+  ifrsActAssumptionsTitle: string;
+  ifrsActAssumptionsIntro: string;
+  ifrsActOneActiveNote: string;
+  ifrsActColEffective: string;
+  ifrsActColDiscount: string;
+  ifrsActColSalary: string;
+  ifrsActColMortality: string;
+  ifrsActColTurnover: string;
+  ifrsActRunsTitle: string;
+  ifrsActRunsIntro: string;
+  ifrsActSensitivityNote: string;
+  ifrsActColAsOf: string;
+  ifrsActColServiceCost: string;
+  ifrsActColNetInterest: string;
+  ifrsActColRemeasurement: string;
+  ifrsActStatusDraft: string;
+  ifrsActStatusActive: string;
+  ifrsActStatusRetired: string;
+  ifrsActStatusCompleted: string;
+  ifrsActStatusRefused: string;
+  ifrsHypConsoleTitle: string;
+  ifrsHypIndicesTitle: string;
+  ifrsHypIndicesIntro: string;
+  ifrsHypDesignationNote: string;
+  ifrsHypColBasis: string;
+  ifrsHypColDesignation: string;
+  ifrsHypColLatest: string;
+  ifrsHypRunsTitle: string;
+  ifrsHypRunsIntro: string;
+  ifrsHypEntityLabel: string;
+  ifrsHypEntityInvalid: string;
+  ifrsHypLoadAct: string;
+  ifrsHypColExposure: string;
+  ifrsHypColGainLoss: string;
+  ifrsHypStatusDraft: string;
+  ifrsHypStatusActive: string;
+  ifrsHypStatusRetired: string;
+  ifrsHypStatusCompleted: string;
+  ifrsHypStatusRefused: string;
+  ifrsNciConsoleTitle: string;
+  ifrsNciBoardTitle: string;
+  ifrsNciBoardIntro: string;
+  ifrsNciHonestNullNote: string;
+  ifrsNciColGroup: string;
+  ifrsNciColMember: string;
+  ifrsNciColOwnership: string;
+  ifrsNciColNci: string;
+  ifrsNciColFormalizedAt: string;
+  ifrsNciColIncludeFrom: string;
+  ifrsNciNotFormalized: string;
+  ifrsNciConsistencyTitle: string;
+  ifrsNciConsistencyIntro: string;
+  ifrsNciConsistencyEmpty: string;
+  ifrsNciColArm: string;
+  ifrsNciColNciAtAcquisition: string;
+  ifrsNciColComputedGoodwill: string;
+  ifrsNciColRegisterGoodwill: string;
+  ifrsNciColGoodwillVerdict: string;
+  ifrsNciColOwnershipVerdict: string;
+  ifrsNciVerdictConsistent: string;
+  ifrsNciVerdictInconsistent: string;
+  ifrsNciVerdictNoRecord: string;
+  ifrsNciVerdictNotFormalized: string;
+  ifrsNciArmPartial: string;
+  ifrsNciArmFull: string;
+  ifrsNciSplitNote: string;
+  ifrsXbrlConsoleTitle: string;
+  ifrsXbrlMappingsTitle: string;
+  ifrsXbrlMappingsIntro: string;
+  ifrsXbrlRunsTitle: string;
+  ifrsXbrlRunsIntro: string;
+  ifrsXbrlColStatement: string;
+  ifrsXbrlColLine: string;
+  ifrsXbrlColTaxonomy: string;
+  ifrsXbrlColConcept: string;
+  ifrsXbrlColLabel: string;
+  ifrsXbrlColPeriod: string;
+  ifrsXbrlColUnmapped: string;
+  ifrsXbrlColFailed: string;
+  ifrsXbrlColExportPosture: string;
+  ifrsXbrlExportReady: string;
+  ifrsXbrlExportBlocked: string;
+  ifrsXbrlExportIntro: string;
+  ifrsXbrlExportWizardNote: string;
+  ifrsXbrlStatusDraft: string;
+  ifrsXbrlStatusActive: string;
+  ifrsXbrlStatusRetired: string;
+  ifrsXbrlStatusCompleted: string;
+  ifrsXbrlStatusRefused: string;
 }
 
 const ar: Dictionary = {
@@ -25543,6 +25746,201 @@ const ar: Dictionary = {
   ifrsDiscImpairmentSummary: "ملخص الإضمحلال",
   ifrsDiscGoingConcern: "ملاحظة افتراض الاستمرارية",
   ifrsDiscEclMatrix: "مصفوفة الخسائر الائتمانية المتوقعة",
+  ifrsOwNoAccess: "لا يمكن عرض سطح الملكية والتقارير المنظمة — لا يملك المستخدم الحالي صلاحية هذه العائلة.",
+  ifrsOwColStatus: "الحالة",
+  ifrsOwColCurrency: "العملة",
+  ifrsOwColEvidence: "الدليل",
+  ifrsOwColJournal: "القيد",
+  ifrsCombConsoleTitle: "اندماج الأعمال",
+  ifrsCombBoardTitle: "سجل الاستحواذ (IFRS 3)",
+  ifrsCombIntro: "سجل عمليات الاستحواذ برؤوس محاسبة IFRS 3 مع تفصيل المقابل والبدل المشروط وحالة القيد — قراءة فقط لمخرجات المحرك كما هي.",
+  ifrsCombWorksheetTitle: "جدول توزيع ثمن الشراء",
+  ifrsCombWorksheetIntro: "البنود بمصادرها الموثقة وصافي الأصول المحددة وقاعدة اكتمال التوزيع — القراءة التي يستهلكها محرك القيد.",
+  ifrsCombWorksheetEmpty: "لا بنود توزيع بعد على هذا الاندماج.",
+  ifrsCombColCode: "الرمز",
+  ifrsCombColDate: "تاريخ الاستحواذ",
+  ifrsCombColConsideration: "المقابل النقدي",
+  ifrsCombColContingent: "البدل المشروط",
+  ifrsCombColMethod: "طريقة الشهرة",
+  ifrsCombColStatus: "حالة القيد",
+  ifrsCombColJournal: "قيد الاستحواذ",
+  ifrsCombColGoodwill: "سجل الشهرة",
+  ifrsCombColSelect: "الورقة",
+  ifrsCombWksColKind: "نوع البند",
+  ifrsCombWksColType: "التصنيف",
+  ifrsCombWksColDescription: "الوصف",
+  ifrsCombWksColCarrying: "القيمة الدفترية",
+  ifrsCombWksColFairValue: "القيمة العادلة",
+  ifrsCombWksColEvidence: "مصدر القياس",
+  ifrsCombHideAct: "إخفاء الورقة",
+  ifrsCombViewAct: "عرض الورقة",
+  ifrsCombTotalsAssets: "الأصول بالقيمة العادلة",
+  ifrsCombTotalsLiabilities: "الالتزامات بالقيمة العادلة",
+  ifrsCombTotalsNet: "صافي الأصول المحددة",
+  ifrsCombTotalsConsideration: "إجمالي المقابل",
+  ifrsCombTotalsLines: "البنود الأصلية / المعكوسة",
+  ifrsCombDetailDescription: "الوصف",
+  ifrsCombDetailEvidence: "دليل اتفاقية الاستحواذ",
+  ifrsCombDetailApprovedAt: "تاريخ الاعتماد",
+  ifrsCombDetailNci: "الحصة غير المسيطرة عند الاستحواذ",
+  ifrsCombDetailContingentClass: "تصنيف البدل المشروط",
+  ifrsCombConsiderationCash: "النقدي",
+  ifrsCombConsiderationEquity: "الأسهم",
+  ifrsCombConsiderationOther: "أخرى",
+  ifrsCombConsiderationContingent: "مشروط",
+  ifrsCombVerificationPending: "بانتظار التوثيق — البنود غير الموثقة تُرفض عند فعل القيد (قاعدة الاكتمال).",
+  ifrsCombVerificationClear: "التوزيع موثّق بالكامل — الورقة جاهزة لتغذية محرك القيد.",
+  ifrsCombStatusDraft: "مسودة",
+  ifrsCombStatusApproved: "معتمد",
+  ifrsCombStatusCompleted: "مكتمل القيد",
+  ifrsCombStatusRetired: "محال",
+  ifrsCombLineOriginal: "أصلي",
+  ifrsCombLineReversal: "عكس",
+  ifrsCombTypeAsset: "أصل",
+  ifrsCombTypeLiability: "التزام",
+  ifrsSbpConsoleTitle: "المدفوعات على أساس الأسهم",
+  ifrsSbpPlansTitle: "سجل خطط المنح (IFRS 2)",
+  ifrsSbpPlansIntro: "خطط التسوية بالأسهم أو بالنقد مع شروط الاستحقاق وعدد المنح الجارية — السجل يقرأ فقط ما كتبه المحرك.",
+  ifrsSbpGrantsTitle: "سجل المنح",
+  ifrsSbpGrantsIntro: "كل منحة بقيمتها العادلة عند تاريخ المنح من مدخلات نموذج موثقة، مع نطاق الاستحقاق وتقدم الشرائح المقيدة.",
+  ifrsSbpColCode: "الرمز",
+  ifrsSbpColName: "الاسم",
+  ifrsSbpColSettlement: "نوع التسوية",
+  ifrsSbpColVestingMonths: "أشهر الاستحقاق",
+  ifrsSbpColConditions: "شروط الاستحقاق",
+  ifrsSbpColGrantCount: "المنح",
+  ifrsSbpColInFlight: "قيد التنفيذ",
+  ifrsSbpColPlan: "الخطة",
+  ifrsSbpColGrantDate: "تاريخ المنحة",
+  ifrsSbpColUnits: "الوحدات",
+  ifrsSbpColFairValue: "القيمة العادلة للوحدة",
+  ifrsSbpColModelInputs: "المدخلات الموثقة",
+  ifrsSbpColVestingWindow: "نطاق الاستحقاق",
+  ifrsSbpColProgress: "الشرائح المقيدة",
+  ifrsSbpColConditionsMet: "الشروط المتحققة",
+  ifrsSbpStatusDraft: "مسودة",
+  ifrsSbpStatusActive: "نشط",
+  ifrsSbpStatusVested: "مستحق",
+  ifrsSbpStatusForfeited: "مصادر",
+  ifrsSbpStatusRetired: "محال",
+  ifrsSbpSettlementEquity: "تسوية بالأسهم",
+  ifrsSbpSettlementCash: "تسوية نقدية",
+  ifrsSbpModelInputsNote: "لا قيمة عادلة بلا مصدر — كل منحة تحمل مدخلات نموذج موثقة، والمصادرة تعكس الجدول المتبقي عبر المحرك.",
+  ifrsDbConsoleTitle: "خطط المزايا المحددة",
+  ifrsDbPlansTitle: "سجل الخطط (IAS 19)",
+  ifrsDbPlansIntro: "معادلة المزايا لكل خطة كما كتبها مسجّلها — السجل يحسب ولا ينصح.",
+  ifrsDbEosFeedNote: "مطابقة نهاية الخدمة قراءة فقط — سجلات الرواتب هي التغذية، لا نسخ ولا ازدواج.",
+  ifrsDbColCode: "الرمز",
+  ifrsDbColName: "الاسم",
+  ifrsDbColFormula: "معادلة المزايا",
+  ifrsDbColRuns: "التشغيلات",
+  ifrsDbColSelect: "المركز",
+  ifrsDbPositionAct: "عرض المركز",
+  ifrsDbPositionTitle: "مركز صافي الالتزام (IAS 19)",
+  ifrsDbPositionIntro: "طيّ المحرك نفسه: الالتزام القائم، وتكلفة الخدمات والفائدة الصافية في الأرباح، وإعادة القياس في الاحتياطي.",
+  ifrsDbPositionLiability: "الالتزام القائم",
+  ifrsDbPositionService: "تكلفة الخدمات المقيدة",
+  ifrsDbPositionInterest: "الفائدة الصافية المقيدة",
+  ifrsDbPositionReserve: "احتياطي إعادة القياس",
+  ifrsDbPositionRunCount: "تشغيلات التقييم",
+  ifrsDbPositionRemeasureCount: "إعادات القياس",
+  ifrsDbPositionNote: "المركز طيُّ قيود المحرك نفسها — لا رقم يعاد اشتقاقه على هذا السطح.",
+  ifrsDbStatusDraft: "مسودة",
+  ifrsDbStatusActive: "نشط",
+  ifrsDbStatusClosed: "مغلق",
+  ifrsDbStatusRetired: "محال",
+  ifrsActConsoleTitle: "الافتراضات الاكتوارية",
+  ifrsActPlanLabel: "الخطة",
+  ifrsActSelectHint: "اختر خطة",
+  ifrsActAssumptionsTitle: "سجل الافتراضات المرقّم",
+  ifrsActAssumptionsIntro: "كل معدل بمصدره الموثق: معدل الخصم ونمو الرواتب وجدول الوفيات ومعدل الدوران.",
+  ifrsActOneActiveNote: "نسخة نشطة واحدة لكل خطة — الإحلال يقاعد النشطة ويُفعّل الجديدة ببيان واحد مرتّب.",
+  ifrsActColEffective: "سارٍ من",
+  ifrsActColDiscount: "معدل الخصم",
+  ifrsActColSalary: "نمو الرواتب",
+  ifrsActColMortality: "جدول الوفيات",
+  ifrsActColTurnover: "معدل الدوران",
+  ifrsActRunsTitle: "سجل التشغيلات (إلحاقي فقط)",
+  ifrsActRunsIntro: "الثلاثي المحسوب — تكلفة الخدمات والفائدة الصافية وإعادة القياس — مع رابط قيد المحرك.",
+  ifrsActSensitivityNote: "إفصاح تحليل الحساسية بإزاحات معقولة ± لكل افتراض محفوظ مع كل تشغيل.",
+  ifrsActColAsOf: "بتاريخ",
+  ifrsActColServiceCost: "تكلفة الخدمات",
+  ifrsActColNetInterest: "الفائدة الصافية",
+  ifrsActColRemeasurement: "إعادة القياس",
+  ifrsActStatusDraft: "مسودة",
+  ifrsActStatusActive: "نشط",
+  ifrsActStatusRetired: "مقاعد",
+  ifrsActStatusCompleted: "مكتمل",
+  ifrsActStatusRefused: "مرفوض",
+  ifrsHypConsoleTitle: "التضخم المفرط",
+  ifrsHypIndicesTitle: "سجل متوالية المؤشرات (IAS 29)",
+  ifrsHypIndicesIntro: "الملاحظات مع دليل التصنيف الرسمي الموثق والمصدر الرسمي للإحصاءات — السلسلة تولد غير مصنّفة والتصنيف فعل مستقل.",
+  ifrsHypDesignationNote: "لا تفعيل بلا تصنيف رسمي موثق (D-08/BR-115) — لا يوسم أي كيان بالتخمين.",
+  ifrsHypColBasis: "الأساس",
+  ifrsHypColDesignation: "دليل التصنيف",
+  ifrsHypColLatest: "آخر ملاحظة",
+  ifrsHypRunsTitle: "سجل تشغيلات إعادة العرض",
+  ifrsHypRunsIntro: "كل تشغيل بلقطته المجمدة وأشكاله المعاد عرضها وربح/خسارة المركز النقدي الصافي عبر المحرك.",
+  ifrsHypEntityLabel: "معرف الكيان (من سجل الملكية)",
+  ifrsHypEntityInvalid: "أدخل معرف كيان صالحًا (UUID) من سجل الملكية.",
+  ifrsHypLoadAct: "عرض التشغيلات",
+  ifrsHypColExposure: "التعرض النقدي الصافي",
+  ifrsHypColGainLoss: "ربح/خسارة المركز النقدي",
+  ifrsHypStatusDraft: "مسودة",
+  ifrsHypStatusActive: "نشط",
+  ifrsHypStatusRetired: "محال",
+  ifrsHypStatusCompleted: "مكتمل",
+  ifrsHypStatusRefused: "مرفوض",
+  ifrsNciConsoleTitle: "الحصص غير المسيطرة",
+  ifrsNciBoardTitle: "سجل الملكية (IFRS 10)",
+  ifrsNciBoardIntro: "سجل كيانات المجموعة بنسب الملكية والحصص غير المسيطرة المهيكلة وأدلة الملكية.",
+  ifrsNciHonestNullNote: "الخالي غير المهيكل حالة صادقة تُعرض كما هي — لا نسبة تخمينية ولا تقسيم جزئي.",
+  ifrsNciColGroup: "المجموعة",
+  ifrsNciColMember: "العضو",
+  ifrsNciColOwnership: "نسبة الملكية",
+  ifrsNciColNci: "الحصة غير المسيطرة",
+  ifrsNciColFormalizedAt: "تاريخ الهيكلة",
+  ifrsNciColIncludeFrom: "مشمول من",
+  ifrsNciNotFormalized: "غير مهيكل بعد",
+  ifrsNciConsistencyTitle: "اتساق الشهرة الجزئية",
+  ifrsNciConsistencyIntro: "كل اندماج مكتمل بطريقة الشهرة الجزئية يعاد اشتقاقه بطيّ W-304 ويقارن بسجل الشهرة والملكية المهيكلة — الأحكام تعرض ولا تختلق.",
+  ifrsNciConsistencyEmpty: "لا اندماجات جزئية مكتملة بعد — اللوحة فارغة بصدق.",
+  ifrsNciColArm: "الطرف",
+  ifrsNciColNciAtAcquisition: "الحصة عند الاستحواذ",
+  ifrsNciColComputedGoodwill: "الشهرة المحسوبة",
+  ifrsNciColRegisterGoodwill: "شهرة السجل",
+  ifrsNciColGoodwillVerdict: "حكم الشهرة",
+  ifrsNciColOwnershipVerdict: "حكم الملكية",
+  ifrsNciVerdictConsistent: "مطابق",
+  ifrsNciVerdictInconsistent: "غير مطابق",
+  ifrsNciVerdictNoRecord: "لا سجل شهرة",
+  ifrsNciVerdictNotFormalized: "غير مهيكل",
+  ifrsNciArmPartial: "جزئي",
+  ifrsNciArmFull: "كامل",
+  ifrsNciSplitNote: "نصيب الحصص من الربح والحقوق يُعرض في القوائم المجمعة عبر ماكينة 034 — هذا السطح يقرأ ولا يعيد الحساب.",
+  ifrsXbrlConsoleTitle: "التقارير المنظمة (XBRL)",
+  ifrsXbrlMappingsTitle: "سجل ربط المفاهيم",
+  ifrsXbrlMappingsIntro: "ربط سطور القوائم بمفاهيم التصنيف مع التسميات ثنائية اللغة — التشغيل يستهلك الربط النشط فقط.",
+  ifrsXbrlRunsTitle: "سجل تشغيلات التوسيم والتحقق",
+  ifrsXbrlRunsIntro: "كل تشغيل بعدد الحقائق غير المربوطة والفاشلة — «مكتمل» يعني صفر غير مربوط وصفر فاشل.",
+  ifrsXbrlColStatement: "القائمة",
+  ifrsXbrlColLine: "السطر",
+  ifrsXbrlColTaxonomy: "التصنيف",
+  ifrsXbrlColConcept: "المفهوم",
+  ifrsXbrlColLabel: "التسمية",
+  ifrsXbrlColPeriod: "الفترة",
+  ifrsXbrlColUnmapped: "غير مربوط",
+  ifrsXbrlColFailed: "فاشل",
+  ifrsXbrlColExportPosture: "بوابة التصدير",
+  ifrsXbrlExportReady: "جاهز للتصدير",
+  ifrsXbrlExportBlocked: "محجوب — بيانات فاشلة",
+  ifrsXbrlExportIntro: "التصدير يرفض عند أي حقيقة غير مربوطة أو فاشلة برفض نمطي بلا آثار (D-09/BR-116).",
+  ifrsXbrlExportWizardNote: "التصدير نفسه يسري عبر معالج التصدير (سابقة SAF-T) — لا سطح تصدير ثانٍ هنا.",
+  ifrsXbrlStatusDraft: "مسودة",
+  ifrsXbrlStatusActive: "نشط",
+  ifrsXbrlStatusRetired: "محال",
+  ifrsXbrlStatusCompleted: "مكتمل",
+  ifrsXbrlStatusRefused: "مرفوض",
 };
 
 const en: Dictionary = {
@@ -38276,6 +38674,201 @@ const en: Dictionary = {
   ifrsDiscImpairmentSummary: "Impairment summary",
   ifrsDiscGoingConcern: "Going-concern note",
   ifrsDiscEclMatrix: "Expected-credit-loss matrix",
+  ifrsOwNoAccess: "The ownership & structured-reporting surface cannot be shown — the current user lacks this family's permission.",
+  ifrsOwColStatus: "Status",
+  ifrsOwColCurrency: "Currency",
+  ifrsOwColEvidence: "Evidence",
+  ifrsOwColJournal: "Journal",
+  ifrsCombConsoleTitle: "Business combinations",
+  ifrsCombBoardTitle: "The acquisition register (IFRS 3)",
+  ifrsCombIntro: "The IFRS 3 acquisition register with the consideration breakdown, the contingent consideration and the posting state — a read-only verbatim rendering of the engine's own figures.",
+  ifrsCombWorksheetTitle: "The PPA worksheet",
+  ifrsCombWorksheetIntro: "The lines with their cited sources, the net identifiable assets and the completeness base — the posting engine's own feed.",
+  ifrsCombWorksheetEmpty: "No allocation lines yet on this combination.",
+  ifrsCombColCode: "Code",
+  ifrsCombColDate: "Acquisition date",
+  ifrsCombColConsideration: "Cash consideration",
+  ifrsCombColContingent: "Contingent consideration",
+  ifrsCombColMethod: "Goodwill method",
+  ifrsCombColStatus: "Posting state",
+  ifrsCombColJournal: "Acquisition journal",
+  ifrsCombColGoodwill: "Goodwill register",
+  ifrsCombColSelect: "Worksheet",
+  ifrsCombWksColKind: "Line kind",
+  ifrsCombWksColType: "Axis",
+  ifrsCombWksColDescription: "Description",
+  ifrsCombWksColCarrying: "Carrying amount",
+  ifrsCombWksColFairValue: "Fair value",
+  ifrsCombWksColEvidence: "Measurement source",
+  ifrsCombHideAct: "Hide worksheet",
+  ifrsCombViewAct: "View worksheet",
+  ifrsCombTotalsAssets: "Assets at fair value",
+  ifrsCombTotalsLiabilities: "Liabilities at fair value",
+  ifrsCombTotalsNet: "Net identifiable assets",
+  ifrsCombTotalsConsideration: "Consideration total",
+  ifrsCombTotalsLines: "Original / reversed lines",
+  ifrsCombDetailDescription: "Description",
+  ifrsCombDetailEvidence: "Acquisition-agreement evidence",
+  ifrsCombDetailApprovedAt: "Approved at",
+  ifrsCombDetailNci: "NCI at acquisition",
+  ifrsCombDetailContingentClass: "Contingent class",
+  ifrsCombConsiderationCash: "Cash",
+  ifrsCombConsiderationEquity: "Equity",
+  ifrsCombConsiderationOther: "Other",
+  ifrsCombConsiderationContingent: "Contingent",
+  ifrsCombVerificationPending: "Verification pending — unverified lines refuse the posting act (the completeness base).",
+  ifrsCombVerificationClear: "The allocation is fully verified — the worksheet is ready to feed the posting engine.",
+  ifrsCombStatusDraft: "Draft",
+  ifrsCombStatusApproved: "Approved",
+  ifrsCombStatusCompleted: "Posted",
+  ifrsCombStatusRetired: "Retired",
+  ifrsCombLineOriginal: "Original",
+  ifrsCombLineReversal: "Reversal",
+  ifrsCombTypeAsset: "Asset",
+  ifrsCombTypeLiability: "Liability",
+  ifrsSbpConsoleTitle: "Share-based payments",
+  ifrsSbpPlansTitle: "The grant plans register (IFRS 2)",
+  ifrsSbpPlansIntro: "The equity-settled and cash-settled plans with the vesting terms and the in-flight grant counts — the register reads only what the engine wrote.",
+  ifrsSbpGrantsTitle: "The grants register",
+  ifrsSbpGrantsIntro: "Every grant with its grant-date fair value from sourced model inputs, the vesting window and the posted-slice progress.",
+  ifrsSbpColCode: "Code",
+  ifrsSbpColName: "Name",
+  ifrsSbpColSettlement: "Settlement",
+  ifrsSbpColVestingMonths: "Vesting months",
+  ifrsSbpColConditions: "Vesting conditions",
+  ifrsSbpColGrantCount: "Grants",
+  ifrsSbpColInFlight: "In flight",
+  ifrsSbpColPlan: "Plan",
+  ifrsSbpColGrantDate: "Grant date",
+  ifrsSbpColUnits: "Units",
+  ifrsSbpColFairValue: "Fair value per unit",
+  ifrsSbpColModelInputs: "Sourced inputs",
+  ifrsSbpColVestingWindow: "Vesting window",
+  ifrsSbpColProgress: "Posted slices",
+  ifrsSbpColConditionsMet: "Conditions met",
+  ifrsSbpStatusDraft: "Draft",
+  ifrsSbpStatusActive: "Active",
+  ifrsSbpStatusVested: "Vested",
+  ifrsSbpStatusForfeited: "Forfeited",
+  ifrsSbpStatusRetired: "Retired",
+  ifrsSbpSettlementEquity: "Equity-settled",
+  ifrsSbpSettlementCash: "Cash-settled",
+  ifrsSbpModelInputsNote: "No fair value without its source — every grant carries sourced model inputs, and the forfeiture reverses the remaining schedule through the engine.",
+  ifrsDbConsoleTitle: "Defined-benefit plans",
+  ifrsDbPlansTitle: "The plan register (IAS 19)",
+  ifrsDbPlansIntro: "The benefit formula per plan as its registrar wrote it — the register computes, never advises.",
+  ifrsDbEosFeedNote: "The end-of-service reconciliation is read-only — the payroll registers are the feed, never duplicated.",
+  ifrsDbColCode: "Code",
+  ifrsDbColName: "Name",
+  ifrsDbColFormula: "Benefit formula",
+  ifrsDbColRuns: "Runs",
+  ifrsDbColSelect: "Position",
+  ifrsDbPositionAct: "View position",
+  ifrsDbPositionTitle: "The net-DB-liability position (IAS 19)",
+  ifrsDbPositionIntro: "The engine's own fold: the standing liability, the service cost and net interest in P&L, the remeasurements in the reserve.",
+  ifrsDbPositionLiability: "Liability carrying",
+  ifrsDbPositionService: "Service recognized",
+  ifrsDbPositionInterest: "Interest recognized",
+  ifrsDbPositionReserve: "Remeasurement reserve",
+  ifrsDbPositionRunCount: "Valuation runs",
+  ifrsDbPositionRemeasureCount: "Remeasurements",
+  ifrsDbPositionNote: "The position is the engine journals' own fold — no figure re-derived on this surface.",
+  ifrsDbStatusDraft: "Draft",
+  ifrsDbStatusActive: "Active",
+  ifrsDbStatusClosed: "Closed",
+  ifrsDbStatusRetired: "Retired",
+  ifrsActConsoleTitle: "Actuarial assumptions",
+  ifrsActPlanLabel: "Plan",
+  ifrsActSelectHint: "Select a plan",
+  ifrsActAssumptionsTitle: "The versioned assumption register",
+  ifrsActAssumptionsIntro: "Every rate with its cited source: the discount rate, the salary growth, the mortality table, the turnover.",
+  ifrsActOneActiveNote: "One active version per plan — the supersede retires the active and activates the new in one ordered statement.",
+  ifrsActColEffective: "Effective from",
+  ifrsActColDiscount: "Discount rate",
+  ifrsActColSalary: "Salary growth",
+  ifrsActColMortality: "Mortality table",
+  ifrsActColTurnover: "Turnover",
+  ifrsActRunsTitle: "The run-history ledger (append-only)",
+  ifrsActRunsIntro: "The computed trio — service cost, net interest, remeasurement — with the engine journal link.",
+  ifrsActSensitivityNote: "The ±reasonable-shift sensitivity disclosure is persisted with every run.",
+  ifrsActColAsOf: "As of",
+  ifrsActColServiceCost: "Service cost",
+  ifrsActColNetInterest: "Net interest",
+  ifrsActColRemeasurement: "Remeasurement",
+  ifrsActStatusDraft: "Draft",
+  ifrsActStatusActive: "Active",
+  ifrsActStatusRetired: "Retired",
+  ifrsActStatusCompleted: "Completed",
+  ifrsActStatusRefused: "Refused",
+  ifrsHypConsoleTitle: "Hyperinflation",
+  ifrsHypIndicesTitle: "The index-series register (IAS 29)",
+  ifrsHypIndicesIntro: "The observations with the cited official designation evidence and the official-statistics source — a series is born un-designated and the designation is its own act.",
+  ifrsHypDesignationNote: "No activation without a verified official designation (D-08/BR-115) — no tenant flagged by guesswork.",
+  ifrsHypColBasis: "Basis",
+  ifrsHypColDesignation: "Designation evidence",
+  ifrsHypColLatest: "Latest observation",
+  ifrsHypRunsTitle: "The restatement run ledger",
+  ifrsHypRunsIntro: "Every run with its frozen snapshot, its restated figures and the net-monetary gain/loss through the engine.",
+  ifrsHypEntityLabel: "Entity id (from the ownership register)",
+  ifrsHypEntityInvalid: "Enter a valid entity id (UUID) from the ownership register.",
+  ifrsHypLoadAct: "Load runs",
+  ifrsHypColExposure: "Net monetary exposure",
+  ifrsHypColGainLoss: "Net monetary gain/loss",
+  ifrsHypStatusDraft: "Draft",
+  ifrsHypStatusActive: "Active",
+  ifrsHypStatusRetired: "Retired",
+  ifrsHypStatusCompleted: "Completed",
+  ifrsHypStatusRefused: "Refused",
+  ifrsNciConsoleTitle: "Non-controlling interests",
+  ifrsNciBoardTitle: "The ownership register (IFRS 10)",
+  ifrsNciBoardIntro: "The group entities with their ownership percentages, the formalized NCI and the ownership evidence.",
+  ifrsNciHonestNullNote: "The un-formalized NULL is an honest state rendered as-is — no guessed percentage, no partial split.",
+  ifrsNciColGroup: "Group",
+  ifrsNciColMember: "Member",
+  ifrsNciColOwnership: "Ownership",
+  ifrsNciColNci: "NCI",
+  ifrsNciColFormalizedAt: "Formalized at",
+  ifrsNciColIncludeFrom: "Include from",
+  ifrsNciNotFormalized: "Not formalized yet",
+  ifrsNciConsistencyTitle: "The partial-goodwill consistency probe",
+  ifrsNciConsistencyIntro: "Every completed PARTIAL-election combination re-derived through the W-304 fold and compared against the goodwill register and the formalized ownership — the verdicts are listed, never fabricated.",
+  ifrsNciConsistencyEmpty: "No completed partial-election combinations yet — the board is honestly empty.",
+  ifrsNciColArm: "Arm",
+  ifrsNciColNciAtAcquisition: "NCI at acquisition",
+  ifrsNciColComputedGoodwill: "Computed goodwill",
+  ifrsNciColRegisterGoodwill: "Register goodwill",
+  ifrsNciColGoodwillVerdict: "Goodwill verdict",
+  ifrsNciColOwnershipVerdict: "Ownership verdict",
+  ifrsNciVerdictConsistent: "Consistent",
+  ifrsNciVerdictInconsistent: "Inconsistent",
+  ifrsNciVerdictNoRecord: "No goodwill record",
+  ifrsNciVerdictNotFormalized: "Not formalized",
+  ifrsNciArmPartial: "Partial",
+  ifrsNciArmFull: "Full",
+  ifrsNciSplitNote: "The NCI share of profit and equity renders in the consolidated statements through the 034 machinery — this surface reads, never re-computes.",
+  ifrsXbrlConsoleTitle: "Structured reporting (XBRL)",
+  ifrsXbrlMappingsTitle: "The taxonomy mapping register",
+  ifrsXbrlMappingsIntro: "The statement lines mapped to taxonomy concepts with the bilingual labels — the run consumes only the ACTIVE mappings.",
+  ifrsXbrlRunsTitle: "The tagging & validation run ledger",
+  ifrsXbrlRunsIntro: "Every run with its unmapped and failing fact counts — COMPLETED means zero unmapped and zero failing.",
+  ifrsXbrlColStatement: "Statement",
+  ifrsXbrlColLine: "Line",
+  ifrsXbrlColTaxonomy: "Taxonomy",
+  ifrsXbrlColConcept: "Concept",
+  ifrsXbrlColLabel: "Label",
+  ifrsXbrlColPeriod: "Period",
+  ifrsXbrlColUnmapped: "Unmapped",
+  ifrsXbrlColFailed: "Failing",
+  ifrsXbrlColExportPosture: "Export gate",
+  ifrsXbrlExportReady: "Ready to export",
+  ifrsXbrlExportBlocked: "Blocked — failing facts",
+  ifrsXbrlExportIntro: "The export refuses past any unmapped or failing fact with a typed, zero-residue refusal (D-09/BR-116).",
+  ifrsXbrlExportWizardNote: "The export itself rides the export wizard (the SAF-T precedent) — never a second export surface here.",
+  ifrsXbrlStatusDraft: "Draft",
+  ifrsXbrlStatusActive: "Active",
+  ifrsXbrlStatusRetired: "Retired",
+  ifrsXbrlStatusCompleted: "Completed",
+  ifrsXbrlStatusRefused: "Refused",
 };
 
 export const dictionaries: Record<Locale, Dictionary> = { ar, en };
