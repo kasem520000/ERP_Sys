@@ -1,0 +1,808 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+import {
+  buildG88Lines,
+  computeHyperinflationRestatement,
+  G88_MONETARY_PURPOSES,
+  G88_PURPOSES,
+  HYPERINFLATION_CODE_SHAPE,
+  HYPERINFLATION_RELEASE_OPERATION_PREFIX,
+  hyperinflationCodeFloor,
+  HyperinflationService,
+  hyperinflationReleaseOperation,
+  indexAtObservation,
+  parseIndexObservations,
+  type MonetaryLineInput,
+} from "../application/hyperinflation-service";
+import {
+  HyperinflationEntityNotFoundError,
+  HyperinflationIndexCodeConflictError,
+  HyperinflationIndexCodeInvalidError,
+  HyperinflationIndexCurrencyUnsupportedError,
+  HyperinflationIndexDesignationEvidenceRequiredError,
+  HyperinflationIndexInputInvalidError,
+  HyperinflationIndexNotFoundError,
+  HyperinflationIndexSourceEvidenceRequiredError,
+  HyperinflationIndexStatusInvalidError,
+  HyperinflationNotDesignatedError,
+  HyperinflationRunCodeConflictError,
+  HyperinflationRunCodeInvalidError,
+  HyperinflationRunEvidenceRequiredError,
+  HyperinflationRunInputInvalidError,
+  HyperinflationRunNoOpError,
+  HyperinflationRunNotBoundedError,
+  HyperinflationRunNotFoundError,
+} from "../domain/ifrs-errors";
+import type { IndexSeriesRow, HyperinflationRunRow } from "../infrastructure/hyperinflation.store";
+import { ROUTE_PERMISSIONS } from "../../../infra/auth/route-permissions";
+
+/**
+ * PHASE-067 (W-309 — T-08, CR-43, L2-10/IAS 29) · `hyperinflation.spec` —
+ * THE HYPERINFLATION family's unit battery (the unit law: no DB, no Nest
+ * container — the actuarial/db-plans spec precedent verbatim: the store
+ * plane + the base-currency reader faked, the service constructed direct
+ * with the audit + posting mocks):
+ *
+ * - (i) **THE PURE RESTATEMENT FOLD** — the exact IAS 29 math on frozen
+ *   fixtures (every monetary line restated by the index from its
+ *   transaction date to the reporting date, Decimal-exact at 4dp HALF_UP;
+ *   the net-monetary gain/loss = the historical net − the restated net)
+ *   + **THE BOUNDED-RUN LAW** + the observations parser's own floors +
+ *   **THE G-88 LINE SHAPE** (the LOSS arm DR the net-monetary loss / CR
+ *   the position; the GAIN arm DR the position / CR the gain — both legs
+ *   the SAME |figure|);
+ * - (ii) **THE INDEX-SERIES REGISTER** — the authoring act (lands DRAFT,
+ *   the cited official designation [D-08] + the cited
+ *   official-statistics source [D-05] — the typed refusals on the
+ *   unsourced attempts, zero inserts) + the input floors + the code
+ *   conflict + **THE DESIGNATION ACT** (the one-active-per-currency
+ *   supersede ladder) + the RETIRED terminal + the honest not-founds (A7);
+ * - (iii) **THE BOUNDED RESTATEMENT RUN ACT** — the happy run (the
+ *   designated series consumed + frozen, the fold restated, ONE journal
+ *   per run on the single-use release_{seq} ladder, the append-only run
+ *   row with its persisted inputs + outputs) + **THE VERIFIED-DESIGNATION
+ *   GATE (D-08/BR-115)** — the typed refusal with ZERO residue (zero
+ *   journals, zero run rows) + the honest floors (the D-05 evidence law,
+ *   the code conflict, the no-op, the named-series arm, the single-
+ *   currency law);
+ * - (iv) THE STANDING COUNT PIN (this wave's own site).
+ */
+
+// The mocked store plane (the db-plans.spec shape — the 0263 pair's ONLY
+// door): every function faked; the service's module-level import binds
+// here.
+vi.mock("../infrastructure/hyperinflation.store", () => ({
+  insertIndexSeriesDraft: vi.fn(),
+  findIndexSeriesById: vi.fn(),
+  findIndexSeriesByCode: vi.fn(),
+  listIndexSeries: vi.fn(),
+  findActiveIndexSeriesForCurrency: vi.fn(),
+  supersedeIndexSeries: vi.fn(),
+  retireIndexSeries: vi.fn(),
+  foldMonetaryPosition: vi.fn(),
+  hyperinflationReleaseCount: vi.fn(),
+  insertHyperinflationRun: vi.fn(),
+  findHyperinflationRunByCode: vi.fn(),
+  findHyperinflationRunById: vi.fn(),
+  listHyperinflationRuns: vi.fn(),
+}));
+
+// The entity plane's sanctioned read-only probe (the 034 machinery's OWN
+// group_entities register — the combination.store door, faked for the
+// unit plane).
+vi.mock("../infrastructure/combination.store", () => ({
+  findGroupEntityById: vi.fn(),
+}));
+
+// The base-currency reader (the ambient-tenant probe — faked to the
+// fixture tenant's own base, never a DB boot in the unit plane).
+vi.mock("../../../infra/settings/setting-reader", () => ({
+  ownTenantBaseCurrency: vi.fn().mockResolvedValue("SAR"),
+}));
+
+import * as store from "../infrastructure/hyperinflation.store";
+import { findGroupEntityById } from "../infrastructure/combination.store";
+
+const insertIndexSeriesDraftMock = vi.mocked(store.insertIndexSeriesDraft);
+const findIndexSeriesByIdMock = vi.mocked(store.findIndexSeriesById);
+const findIndexSeriesByCodeMock = vi.mocked(store.findIndexSeriesByCode);
+const listIndexSeriesMock = vi.mocked(store.listIndexSeries);
+const findActiveIndexSeriesForCurrencyMock = vi.mocked(
+  store.findActiveIndexSeriesForCurrency,
+);
+const supersedeIndexSeriesMock = vi.mocked(store.supersedeIndexSeries);
+const retireIndexSeriesMock = vi.mocked(store.retireIndexSeries);
+const foldMonetaryPositionMock = vi.mocked(store.foldMonetaryPosition);
+const hyperinflationReleaseCountMock = vi.mocked(store.hyperinflationReleaseCount);
+const insertHyperinflationRunMock = vi.mocked(store.insertHyperinflationRun);
+const findHyperinflationRunByCodeMock = vi.mocked(store.findHyperinflationRunByCode);
+const findHyperinflationRunByIdMock = vi.mocked(store.findHyperinflationRunById);
+const listHyperinflationRunsMock = vi.mocked(store.listHyperinflationRuns);
+const findGroupEntityByIdMock = vi.mocked(findGroupEntityById);
+
+const ACTOR = "67090000-0000-4000-8000-0000000000aa";
+const ENTITY_ID = "67090000-0000-4000-8000-0000000000e1";
+const INDEX_ID = "67090000-0000-4000-8000-0000000000i1";
+const RUN_ID = "67090000-0000-4000-8000-0000000000r1";
+const JOURNAL_ID = "67090000-0000-4000-8000-0000000000j1";
+
+/** The frozen observed band (the designated series' own observations — a
+ * general price index, 2018=100 restated to the hyperinflationary walk:
+ * 100.00 → 150.00 → 200.00). */
+const OBSERVATIONS: Record<string, string> = {
+  "2026-01-31": "100.00",
+  "2026-06-30": "150.00",
+  "2026-09-30": "200.00",
+};
+
+/** The frozen index-series register row (the ACTIVE designated series). */
+function indexRow(overrides?: Partial<IndexSeriesRow>): IndexSeriesRow {
+  return {
+    id: INDEX_ID,
+    code: "IDX-SAR-01",
+    name: "the general price index — the SAR economy",
+    nameAr: "المؤشر العام للأسعار",
+    currencyCode: "SAR",
+    basis: "CPI, general index, 2018=100 (the official statistics office)",
+    observations: OBSERVATIONS,
+    designationEvidence:
+      "the official gazette notice 2026/17 — the economy designated hyperinflationary by the official body",
+    sourceEvidence: "the official statistics office — the CPI series 2026-01 … 2026-09",
+    status: "ACTIVE",
+    createdBy: ACTOR,
+    version: 2,
+    createdAt: "2026-12-19T00:00:00.000Z",
+    updatedAt: "2026-12-19T00:00:00.000Z",
+    ...overrides,
+  };
+}
+
+/** The frozen append-only run row (the ledger's own head). */
+function runRow(overrides?: Partial<HyperinflationRunRow>): HyperinflationRunRow {
+  return {
+    id: RUN_ID,
+    code: "HYPER-RUN-01",
+    entityId: ENTITY_ID,
+    indexId: INDEX_ID,
+    asOf: "2026-09-30",
+    currencyCode: "SAR",
+    status: "COMPLETED",
+    netMonetaryExposure: "90000.0000",
+    netMonetaryGainLoss: "-56666.6667",
+    journalId: JOURNAL_ID,
+    restatementSnapshot: {},
+    results: {},
+    createdBy: ACTOR,
+    version: 1,
+    createdAt: "2026-12-20T00:00:00.000Z",
+    updatedAt: "2026-12-20T00:00:00.000Z",
+    ...overrides,
+  };
+}
+
+/** The frozen historical-cost monetary lines (the fold's own fixture —
+ * the engine's OWN journals at the G-88 monetary purposes). */
+const MONETARY_LINES: MonetaryLineInput[] = [
+  // cash acquired before the first observation's successor — the index
+  // standing at its transaction: 100.00
+  { entryDate: "2026-02-15", kind: "MONETARY_ASSET", direction: "DEBIT", amount: "100000.0000" },
+  // a bank inflow between the 150.00 and the 200.00 observations
+  { entryDate: "2026-07-10", kind: "MONETARY_ASSET", direction: "DEBIT", amount: "50000.0000" },
+  // a monetary liability (payables) standing since the early walk
+  { entryDate: "2026-03-20", kind: "MONETARY_LIABILITY", direction: "CREDIT", amount: "60000.0000" },
+];
+
+/** The fresh hyperinflation service with the audit + posting mocks (the
+ * db-plans harness shape — the run act rides the posting seam). */
+function newHarness() {
+  const audit = { record: vi.fn() };
+  const post = vi.fn().mockResolvedValue({ journalEntryId: JOURNAL_ID, entryNo: "JE-0001" });
+  return {
+    audit,
+    post,
+    service: new HyperinflationService(audit as never, { post } as never),
+  };
+}
+
+/** The green run path (the store + entity + designation probes faked to
+ * the happy fixture — the W-308 greenRunPath precedent). */
+function greenRunPath(harness: ReturnType<typeof newHarness>) {
+  findGroupEntityByIdMock.mockResolvedValue({
+    id: ENTITY_ID,
+    groupId: "67090000-0000-4000-8000-0000000000g1",
+    memberTenantId: "67090000-0000-4000-8000-0000000000m1",
+    ownershipPercent: "100.0000",
+    status: "ACTIVE",
+  });
+  findHyperinflationRunByCodeMock.mockResolvedValue(undefined);
+  findActiveIndexSeriesForCurrencyMock.mockResolvedValue(indexRow());
+  foldMonetaryPositionMock.mockResolvedValue(
+    MONETARY_LINES.map((line) => ({ ...line })),
+  );
+  hyperinflationReleaseCountMock.mockResolvedValue(0);
+  insertHyperinflationRunMock.mockResolvedValue(runRow());
+  return harness;
+}
+
+beforeEach(() => {
+  vi.clearAllMocks();
+});
+
+// -- (i) the pure restatement fold --------------------------------------------
+
+describe("PHASE-067 W-309 (i) — THE PURE RESTATEMENT FOLD (the exact IAS 29 math on frozen fixtures)", () => {
+  it("every monetary line restated by the index from its transaction date to the reporting date — the net-monetary LOSS on the net monetary assets", () => {
+    const observations = parseIndexObservations(OBSERVATIONS);
+    // the observation walk's own lookup: the latest observation at or
+    // before the date (the index level standing at the transaction)
+    expect(observations).toEqual([
+      { date: "2026-01-31", value: "100.00" },
+      { date: "2026-06-30", value: "150.00" },
+      { date: "2026-09-30", value: "200.00" },
+    ]);
+    expect(indexAtObservation(observations, "2026-02-15")!.value).toBe("100.00");
+    expect(indexAtObservation(observations, "2026-07-10")!.value).toBe("150.00");
+    const computation = computeHyperinflationRestatement({
+      code: "HYPER-RUN-01",
+      asOf: "2026-09-30",
+      observations,
+      lines: MONETARY_LINES,
+    });
+    // THE HISTORICAL NET MONETARY POSITION: 100,000 + 50,000 − 60,000
+    expect(computation.historicalNetMonetaryPosition).toBe("90000.0000");
+    // THE RESTATED NET: 100,000×200/100 + 50,000×200/150 − 60,000×200/100
+    //   = 200,000 + 66,666.6667 − 120,000 (Decimal-exact at 4dp HALF_UP)
+    expect(computation.restatedNetMonetaryPosition).toBe("146666.6667");
+    // **THE NET-MONETARY GAIN/LOSS** = the historical − the restated:
+    // 90,000 − 146,666.6667 = −56,666.6667 → a LOSS (the net monetary
+    // assets' purchasing power lost)
+    expect(computation.netMonetaryGainLoss).toBe("-56666.6667");
+    expect(computation.direction).toBe("LOSS");
+    expect(computation.indexAtReportingDate).toBe("200.00");
+    expect(computation.lineCount).toBe(3);
+    // the per-line restatement (the run's own reproducible outputs)
+    expect(computation.lines[0]).toMatchObject({
+      entryDate: "2026-02-15",
+      kind: "MONETARY_ASSET",
+      indexAtTransaction: "100.00",
+      historicalSigned: "100000.0000",
+      restatedSigned: "200000.0000",
+    });
+    expect(computation.lines[1]).toMatchObject({
+      indexAtTransaction: "150.00",
+      historicalSigned: "50000.0000",
+      restatedSigned: "66666.6667",
+    });
+    expect(computation.lines[2]).toMatchObject({
+      kind: "MONETARY_LIABILITY",
+      indexAtTransaction: "100.00",
+      historicalSigned: "-60000.0000",
+      restatedSigned: "-120000.0000",
+    });
+  });
+
+  it("the GAIN arm — the net monetary liabilities' purchasing-power erosion (holding payables through the inflation walk)", () => {
+    const computation = computeHyperinflationRestatement({
+      code: "HYPER-RUN-GAIN",
+      asOf: "2026-09-30",
+      observations: parseIndexObservations(OBSERVATIONS),
+      lines: [
+        { entryDate: "2026-02-01", kind: "MONETARY_LIABILITY", direction: "CREDIT", amount: "80000.0000" },
+      ],
+    });
+    expect(computation.historicalNetMonetaryPosition).toBe("-80000.0000");
+    expect(computation.restatedNetMonetaryPosition).toBe("-160000.0000");
+    // the historical − the restated: −80,000 − (−160,000) = +80,000 → GAIN
+    expect(computation.netMonetaryGainLoss).toBe("80000.0000");
+    expect(computation.direction).toBe("GAIN");
+  });
+
+  it("THE BOUNDED-RUN LAW — a reporting date beyond the series' observed band is the typed refusal (never an extrapolated index value)", () => {
+    expect(() =>
+      computeHyperinflationRestatement({
+        code: "HYPER-RUN-UNBOUNDED",
+        asOf: "2026-12-31",
+        observations: parseIndexObservations(OBSERVATIONS),
+        lines: MONETARY_LINES,
+      }),
+    ).toThrow(HyperinflationRunNotBoundedError);
+    // a monetary line BEFORE the series' earliest observation — the
+    // transaction predates the observed band
+    expect(() =>
+      computeHyperinflationRestatement({
+        code: "HYPER-RUN-PRE-BAND",
+        asOf: "2026-09-30",
+        observations: parseIndexObservations(OBSERVATIONS),
+        lines: [
+          { entryDate: "2025-12-31", kind: "MONETARY_ASSET", direction: "DEBIT", amount: "1000.0000" },
+        ],
+      }),
+    ).toThrow(HyperinflationRunNotBoundedError);
+    // fewer than two observations — not a series' own observed band
+    expect(() =>
+      computeHyperinflationRestatement({
+        code: "HYPER-RUN-THIN",
+        asOf: "2026-09-30",
+        observations: [{ date: "2026-09-30", value: "200.00" }],
+        lines: [],
+      }),
+    ).toThrow(HyperinflationRunInputInvalidError);
+  });
+
+  it("the no-op posture — every line at the reporting date's own index level (the ratio 1) is the honest NONE", () => {
+    const computation = computeHyperinflationRestatement({
+      code: "HYPER-RUN-NOOP",
+      asOf: "2026-09-30",
+      observations: parseIndexObservations(OBSERVATIONS),
+      lines: [
+        { entryDate: "2026-09-30", kind: "MONETARY_ASSET", direction: "DEBIT", amount: "100.0000" },
+      ],
+    });
+    expect(computation.direction).toBe("NONE");
+    expect(computation.netMonetaryGainLoss).toBe("0.0000");
+    expect(computation.restatedNetMonetaryPosition).toBe("100.0000");
+  });
+
+  it("THE G-88 LINE SHAPE — the LOSS arm DR the net-monetary loss / CR the position; the GAIN arm DR the position / CR the gain (both legs the SAME |figure|, Σ DR == Σ CR)", () => {
+    const loss = buildG88Lines(
+      { id: ENTITY_ID },
+      computeHyperinflationRestatement({
+        code: "HYPER-RUN-01",
+        asOf: "2026-09-30",
+        observations: parseIndexObservations(OBSERVATIONS),
+        lines: MONETARY_LINES,
+      }),
+    );
+    expect(loss.map((line) => `${line.direction} ${line.purpose} ${line.amount}`)).toEqual([
+      "DEBIT HYPERINFLATION_NET_MONETARY_LOSS 56666.6667",
+      "CREDIT HYPERINFLATION_MONETARY_POSITION 56666.6667",
+    ]);
+    const gain = buildG88Lines(
+      { id: ENTITY_ID },
+      computeHyperinflationRestatement({
+        code: "HYPER-RUN-GAIN",
+        asOf: "2026-09-30",
+        observations: parseIndexObservations(OBSERVATIONS),
+        lines: [
+          { entryDate: "2026-02-01", kind: "MONETARY_LIABILITY", direction: "CREDIT", amount: "80000.0000" },
+        ],
+      }),
+    );
+    expect(gain.map((line) => `${line.direction} ${line.purpose} ${line.amount}`)).toEqual([
+      "DEBIT HYPERINFLATION_MONETARY_POSITION 80000.0000",
+      "CREDIT HYPERINFLATION_NET_MONETARY_GAIN 80000.0000",
+    ]);
+  });
+
+  it("the observations parser's own floors (the series' observed band — never a fabricated level)", () => {
+    expect(() => parseIndexObservations({})).toThrow(HyperinflationIndexInputInvalidError);
+    expect(() => parseIndexObservations({ "2026-01-31": "100.00" })).toThrow(
+      HyperinflationIndexInputInvalidError,
+    );
+    // a duplicate period (one index value per period)
+    expect(() =>
+      parseIndexObservations({
+        "2026-01-31": "100.00",
+        "2026-01-31 ": "110.00",
+      }),
+    ).toThrow(HyperinflationIndexInputInvalidError);
+    // a non-positive / malformed level
+    expect(() =>
+      parseIndexObservations({ "2026-01-31": "0", "2026-06-30": "100.00" }),
+    ).toThrow(HyperinflationIndexInputInvalidError);
+    expect(() =>
+      parseIndexObservations({ "2026-01-31": "-100.00", "2026-06-30": "100.00" }),
+    ).toThrow(HyperinflationIndexInputInvalidError);
+    // a non-ISO period
+    expect(() =>
+      parseIndexObservations({ "2026-1-31": "100.00", "2026-06-30": "150.00" }),
+    ).toThrow(HyperinflationIndexInputInvalidError);
+    // the walk sorts strictly by date regardless of the map's own order
+    expect(
+      parseIndexObservations({
+        "2026-09-30": "200.00",
+        "2026-01-31": "100.00",
+        "2026-06-30": "150.00",
+      }).map((o) => o.value),
+    ).toEqual(["100.00", "150.00", "200.00"]);
+  });
+});
+
+// -- (ii) the index-series register (D-05/D-08 — the designation surface) ------
+
+describe("PHASE-067 W-309 (ii) — THE INDEX-SERIES REGISTER (the versioned designation surface)", () => {
+  const AUTHORING = {
+    code: "IDX-SAR-01",
+    name: "the general price index — the SAR economy",
+    nameAr: "المؤشر العام للأسعار",
+    currencyCode: "SAR",
+    basis: "CPI, general index, 2018=100 (the official statistics office)",
+    observations: OBSERVATIONS,
+    designationEvidence: "the official gazette notice 2026/17",
+    sourceEvidence: "the official statistics office — the CPI series 2026",
+  };
+
+  function greenAuthoringPath() {
+    findIndexSeriesByCodeMock.mockResolvedValue(undefined);
+    insertIndexSeriesDraftMock.mockResolvedValue(indexRow({ status: "DRAFT", version: 1 }));
+  }
+
+  it("THE AUTHORING ACT lands DRAFT with the parsed + strictly-ordered observed band", async () => {
+    greenAuthoringPath();
+    const service = new HyperinflationService({ record: vi.fn() } as never, {} as never);
+    const series = await service.createIndexSeries(AUTHORING, ACTOR);
+    expect(series.status).toBe("DRAFT");
+    expect(insertIndexSeriesDraftMock).toHaveBeenCalledTimes(1);
+    const call = vi.mocked(insertIndexSeriesDraftMock).mock.calls[0]![0];
+    expect(call.observations).toEqual(OBSERVATIONS);
+    expect(call.designationEvidence).toBe("the official gazette notice 2026/17");
+    expect(call.sourceEvidence).toBe("the official statistics office — the CPI series 2026");
+  });
+
+  it("THE D-08 DESIGNATION LAW — a series without its cited official designation refuses typed with ZERO inserts", async () => {
+    greenAuthoringPath();
+    const service = new HyperinflationService({ record: vi.fn() } as never, {} as never);
+    await expect(
+      service.createIndexSeries({ ...AUTHORING, designationEvidence: "   " }, ACTOR),
+    ).rejects.toBeInstanceOf(HyperinflationIndexDesignationEvidenceRequiredError);
+    expect(insertIndexSeriesDraftMock).not.toHaveBeenCalled();
+  });
+
+  it("THE D-05 SOURCE LAW — a series without its cited official-statistics source refuses typed with ZERO inserts", async () => {
+    greenAuthoringPath();
+    const service = new HyperinflationService({ record: vi.fn() } as never, {} as never);
+    await expect(
+      service.createIndexSeries({ ...AUTHORING, sourceEvidence: "   " }, ACTOR),
+    ).rejects.toBeInstanceOf(HyperinflationIndexSourceEvidenceRequiredError);
+    expect(insertIndexSeriesDraftMock).not.toHaveBeenCalled();
+  });
+
+  it("the input floors + the code conflict (the uq pair's own reading — zero inserts)", async () => {
+    greenAuthoringPath();
+    const service = new HyperinflationService({ record: vi.fn() } as never, {} as never);
+    await expect(
+      service.createIndexSeries({ ...AUTHORING, code: "bad code!" }, ACTOR),
+    ).rejects.toBeInstanceOf(HyperinflationIndexCodeInvalidError);
+    await expect(
+      service.createIndexSeries({ ...AUTHORING, currencyCode: "DOLLAR" }, ACTOR),
+    ).rejects.toBeInstanceOf(HyperinflationIndexInputInvalidError);
+    await expect(
+      service.createIndexSeries({ ...AUTHORING, basis: "  " }, ACTOR),
+    ).rejects.toBeInstanceOf(HyperinflationIndexInputInvalidError);
+    await expect(
+      service.createIndexSeries(
+        { ...AUTHORING, observations: { "2026-01-31": "100.00" } },
+        ACTOR,
+      ),
+    ).rejects.toBeInstanceOf(HyperinflationIndexInputInvalidError);
+    expect(insertIndexSeriesDraftMock).not.toHaveBeenCalled();
+    findIndexSeriesByCodeMock.mockResolvedValue(indexRow());
+    await expect(service.createIndexSeries(AUTHORING, ACTOR)).rejects.toBeInstanceOf(
+      HyperinflationIndexCodeConflictError,
+    );
+    expect(insertIndexSeriesDraftMock).not.toHaveBeenCalled();
+  });
+
+  it("THE DESIGNATION ACT — the one-active-per-currency supersede ladder (the DRAFT activates; the honest status floors)", async () => {
+    const service = new HyperinflationService({ record: vi.fn() } as never, {} as never);
+    findIndexSeriesByIdMock.mockResolvedValue(indexRow({ status: "DRAFT", version: 1 }));
+    findActiveIndexSeriesForCurrencyMock.mockResolvedValue(undefined);
+    supersedeIndexSeriesMock.mockResolvedValue(indexRow());
+    const activated = await service.activateIndexSeries(INDEX_ID, ACTOR);
+    expect(activated.status).toBe("ACTIVE");
+    expect(supersedeIndexSeriesMock).toHaveBeenCalledWith(INDEX_ID, "SAR");
+    // the honest status floor — an ACTIVE series never re-designates
+    findIndexSeriesByIdMock.mockResolvedValue(indexRow());
+    await expect(service.activateIndexSeries(INDEX_ID, ACTOR)).rejects.toBeInstanceOf(
+      HyperinflationIndexStatusInvalidError,
+    );
+    // the honest not-found (A7)
+    findIndexSeriesByIdMock.mockResolvedValue(undefined);
+    await expect(service.activateIndexSeries(INDEX_ID, ACTOR)).rejects.toBeInstanceOf(
+      HyperinflationIndexNotFoundError,
+    );
+    // the concurrent belt — the row moved under the act
+    findIndexSeriesByIdMock.mockResolvedValue(indexRow({ status: "DRAFT", version: 1 }));
+    supersedeIndexSeriesMock.mockResolvedValue(undefined);
+    await expect(service.activateIndexSeries(INDEX_ID, ACTOR)).rejects.toBeInstanceOf(
+      HyperinflationIndexStatusInvalidError,
+    );
+  });
+
+  it("THE RETIRED TERMINAL — an UPDATE never a delete; the never-re-enter law", async () => {
+    const service = new HyperinflationService({ record: vi.fn() } as never, {} as never);
+    findIndexSeriesByIdMock.mockResolvedValue(indexRow({ status: "DRAFT", version: 1 }));
+    retireIndexSeriesMock.mockResolvedValue(indexRow({ status: "RETIRED", version: 2 }));
+    const retired = await service.retireIndexSeries(INDEX_ID, ACTOR);
+    expect(retired.status).toBe("RETIRED");
+    expect(retireIndexSeriesMock).toHaveBeenCalledWith(INDEX_ID);
+    // a RETIRED series never re-enters
+    findIndexSeriesByIdMock.mockResolvedValue(indexRow({ status: "RETIRED" }));
+    await expect(service.retireIndexSeries(INDEX_ID, ACTOR)).rejects.toBeInstanceOf(
+      HyperinflationIndexStatusInvalidError,
+    );
+    findIndexSeriesByIdMock.mockResolvedValue(undefined);
+    await expect(service.retireIndexSeries(INDEX_ID, ACTOR)).rejects.toBeInstanceOf(
+      HyperinflationIndexNotFoundError,
+    );
+  });
+
+  it("the boards + the single reads (A7: unknown renders as the honest not-found)", async () => {
+    const service = new HyperinflationService({ record: vi.fn() } as never, {} as never);
+    listIndexSeriesMock.mockResolvedValue([indexRow()]);
+    expect(await service.indexBoard()).toHaveLength(1);
+    findIndexSeriesByIdMock.mockResolvedValue(indexRow());
+    expect((await service.indexSeries(INDEX_ID)).code).toBe("IDX-SAR-01");
+    findIndexSeriesByIdMock.mockResolvedValue(undefined);
+    await expect(service.indexSeries(INDEX_ID)).rejects.toBeInstanceOf(
+      HyperinflationIndexNotFoundError,
+    );
+    listHyperinflationRunsMock.mockResolvedValue([runRow()]);
+    expect(await service.runBoard(ENTITY_ID)).toHaveLength(1);
+    findHyperinflationRunByIdMock.mockResolvedValue(runRow());
+    expect((await service.run(RUN_ID)).code).toBe("HYPER-RUN-01");
+    findHyperinflationRunByIdMock.mockResolvedValue(undefined);
+    await expect(service.run(RUN_ID)).rejects.toBeInstanceOf(HyperinflationRunNotFoundError);
+  });
+});
+
+// -- (iii) the bounded restatement run act (the G-88 engine) --------------------
+
+describe("PHASE-067 W-309 (iii) — THE BOUNDED RESTATEMENT RUN ACT (the designation gate + the G-88 posting)", () => {
+  it("the happy run — the designated series consumed + frozen, the fold restated, ONE journal per run on the single-use release_{seq} ladder, the append-only run row with its persisted inputs + outputs", async () => {
+    const harness = greenRunPath(newHarness());
+    const result = await harness.service.runRestatement(
+      ENTITY_ID,
+      {
+        code: "HYPER-RUN-01",
+        asOf: "2026-09-30",
+        evidence: "the 2026-09 restatement analysis (the monetary-position classification memo)",
+      },
+      ACTOR,
+    );
+    // the pure computation surfaced to the caller
+    expect(result.computation.netMonetaryGainLoss).toBe("-56666.6667");
+    expect(result.computation.direction).toBe("LOSS");
+    expect(result.journalEntryId).toBe(JOURNAL_ID);
+    // **THE G-88 JOURNAL — the single-use source key + the line shape**
+    expect(harness.post).toHaveBeenCalledTimes(1);
+    const spec = harness.post.mock.calls[0]![0];
+    expect(spec.source).toEqual({
+      docType: "hyperinflation",
+      docId: ENTITY_ID,
+      operation: "release_1",
+    });
+    expect(spec.entryDate).toBe("2026-09-30");
+    expect(spec.currency).toBe("SAR");
+    expect(
+      spec.lines.map((line: { direction: string; purpose: string; amount: string }) =>
+        `${line.direction} ${line.purpose} ${line.amount}`,
+      ),
+    ).toEqual([
+      "DEBIT HYPERINFLATION_NET_MONETARY_LOSS 56666.6667",
+      "CREDIT HYPERINFLATION_MONETARY_POSITION 56666.6667",
+    ]);
+    // **THE APPEND-ONLY RUN ROW** — the frozen inputs + the persisted outputs
+    expect(insertHyperinflationRunMock).toHaveBeenCalledTimes(1);
+    const call = vi.mocked(insertHyperinflationRunMock).mock.calls[0]![0];
+    expect(call).toMatchObject({
+      code: "HYPER-RUN-01",
+      entityId: ENTITY_ID,
+      indexId: INDEX_ID,
+      asOf: "2026-09-30",
+      currencyCode: "SAR",
+      netMonetaryExposure: "90000.0000",
+      netMonetaryGainLoss: "-56666.6667",
+      journalId: JOURNAL_ID,
+    });
+    expect(call.restatementSnapshot).toMatchObject({
+      indexCode: "IDX-SAR-01",
+      currencyCode: "SAR",
+      designationEvidence: indexRow().designationEvidence,
+      sourceEvidence: indexRow().sourceEvidence,
+      observations: OBSERVATIONS,
+      asOf: "2026-09-30",
+    });
+    expect(call.results).toMatchObject({
+      direction: "LOSS",
+      indexAtReportingDate: "200.00",
+      historicalNetMonetaryPosition: "90000.0000",
+      restatedNetMonetaryPosition: "146666.6667",
+      netMonetaryGainLoss: "-56666.6667",
+      lineCount: 3,
+    });
+    // the run row returned COMPLETED with its engine journal link
+    expect(result.run.status).toBe("COMPLETED");
+    expect(result.run.journalId).toBe(JOURNAL_ID);
+    expect(harness.audit.record).toHaveBeenCalledTimes(1);
+  });
+
+  it("the second run rides the NEXT rung of the release_{seq} ladder (re-runs are NEW rows, never edits)", async () => {
+    const harness = greenRunPath(newHarness());
+    hyperinflationReleaseCountMock.mockResolvedValue(1);
+    findHyperinflationRunByCodeMock.mockResolvedValue(undefined);
+    await harness.service.runRestatement(
+      ENTITY_ID,
+      {
+        code: "HYPER-RUN-02",
+        asOf: "2026-09-30",
+        evidence: "the 2026-09 restatement analysis (the second run)",
+      },
+      ACTOR,
+    );
+    const spec = harness.post.mock.calls[0]![0];
+    expect(spec.source.operation).toBe("release_2");
+    expect(vi.mocked(insertHyperinflationRunMock).mock.calls[0]![0].code).toBe("HYPER-RUN-02");
+  });
+
+  it("**THE VERIFIED-DESIGNATION GATE (D-08/BR-115)** — no ACTIVE series for the base currency is the typed refusal with ZERO residue", async () => {
+    const harness = greenRunPath(newHarness());
+    findActiveIndexSeriesForCurrencyMock.mockResolvedValue(undefined);
+    await expect(
+      harness.service.runRestatement(
+        ENTITY_ID,
+        {
+          code: "HYPER-RUN-GATE",
+          asOf: "2026-09-30",
+          evidence: "the 2026-09 restatement analysis",
+        },
+        ACTOR,
+      ),
+    ).rejects.toBeInstanceOf(HyperinflationNotDesignatedError);
+    expect(harness.post).not.toHaveBeenCalled();
+    expect(insertHyperinflationRunMock).not.toHaveBeenCalled();
+  });
+
+  it("the named-series arm — a DRAFT series named by id is the designation-gate refusal; a foreign-currency series is the single-currency refusal", async () => {
+    const harness = greenRunPath(newHarness());
+    findIndexSeriesByIdMock.mockResolvedValue(indexRow({ status: "DRAFT", version: 1 }));
+    await expect(
+      harness.service.runRestatement(
+        ENTITY_ID,
+        {
+          code: "HYPER-RUN-DRAFT-IDX",
+          asOf: "2026-09-30",
+          evidence: "the 2026-09 restatement analysis",
+          indexId: INDEX_ID,
+        },
+        ACTOR,
+      ),
+    ).rejects.toBeInstanceOf(HyperinflationNotDesignatedError);
+    findIndexSeriesByIdMock.mockResolvedValue(indexRow({ currencyCode: "USD" }));
+    await expect(
+      harness.service.runRestatement(
+        ENTITY_ID,
+        {
+          code: "HYPER-RUN-USD-IDX",
+          asOf: "2026-09-30",
+          evidence: "the 2026-09 restatement analysis",
+          indexId: INDEX_ID,
+        },
+        ACTOR,
+      ),
+    ).rejects.toBeInstanceOf(HyperinflationIndexCurrencyUnsupportedError);
+    findIndexSeriesByIdMock.mockResolvedValue(undefined);
+    await expect(
+      harness.service.runRestatement(
+        ENTITY_ID,
+        {
+          code: "HYPER-RUN-GHOST-IDX",
+          asOf: "2026-09-30",
+          evidence: "the 2026-09 restatement analysis",
+          indexId: INDEX_ID,
+        },
+        ACTOR,
+      ),
+    ).rejects.toBeInstanceOf(HyperinflationIndexNotFoundError);
+    expect(harness.post).not.toHaveBeenCalled();
+    expect(insertHyperinflationRunMock).not.toHaveBeenCalled();
+  });
+
+  it("the entity plane + the run's honest floors — the not-found, the D-05 evidence law, the code shapes, the code conflict, the no-op (each ZERO residue)", async () => {
+    const harness = greenRunPath(newHarness());
+    // the entity plane — the 034 machinery's own register
+    findGroupEntityByIdMock.mockResolvedValue(undefined);
+    await expect(
+      harness.service.runRestatement(
+        ENTITY_ID,
+        { code: "HYPER-RUN-01", asOf: "2026-09-30", evidence: "the restatement analysis" },
+        ACTOR,
+      ),
+    ).rejects.toBeInstanceOf(HyperinflationEntityNotFoundError);
+    findGroupEntityByIdMock.mockResolvedValue({
+      id: ENTITY_ID,
+      groupId: "g",
+      memberTenantId: "m",
+      ownershipPercent: "100.0000",
+      status: "ACTIVE",
+    });
+    // THE D-05 EVIDENCE LAW
+    await expect(
+      harness.service.runRestatement(
+        ENTITY_ID,
+        { code: "HYPER-RUN-01", asOf: "2026-09-30", evidence: "  " },
+        ACTOR,
+      ),
+    ).rejects.toBeInstanceOf(HyperinflationRunEvidenceRequiredError);
+    // the code shapes + the honest code conflict
+    await expect(
+      harness.service.runRestatement(
+        ENTITY_ID,
+        { code: "bad code!", asOf: "2026-09-30", evidence: "the restatement analysis" },
+        ACTOR,
+      ),
+    ).rejects.toBeInstanceOf(HyperinflationRunCodeInvalidError);
+    await expect(
+      harness.service.runRestatement(
+        ENTITY_ID,
+        { code: "HYPER-RUN-01", asOf: "2026-9-30", evidence: "the restatement analysis" },
+        ACTOR,
+      ),
+    ).rejects.toBeInstanceOf(HyperinflationRunInputInvalidError);
+    findHyperinflationRunByCodeMock.mockResolvedValue(runRow());
+    await expect(
+      harness.service.runRestatement(
+        ENTITY_ID,
+        { code: "HYPER-RUN-01", asOf: "2026-09-30", evidence: "the restatement analysis" },
+        ACTOR,
+      ),
+    ).rejects.toBeInstanceOf(HyperinflationRunCodeConflictError);
+    // THE NO-OP — a zero-gain/loss run never posts
+    findHyperinflationRunByCodeMock.mockResolvedValue(undefined);
+    foldMonetaryPositionMock.mockResolvedValue([
+      { entryDate: "2026-09-30", kind: "MONETARY_ASSET", direction: "DEBIT", amount: "100.0000" },
+    ]);
+    await expect(
+      harness.service.runRestatement(
+        ENTITY_ID,
+        { code: "HYPER-RUN-NOOP", asOf: "2026-09-30", evidence: "the restatement analysis" },
+        ACTOR,
+      ),
+    ).rejects.toBeInstanceOf(HyperinflationRunNoOpError);
+    expect(harness.post).not.toHaveBeenCalled();
+    expect(insertHyperinflationRunMock).not.toHaveBeenCalled();
+  });
+
+  it("THE BOUNDED-RUN LAW at the run act — a fold line before the series' observed band refuses typed with ZERO residue", async () => {
+    const harness = greenRunPath(newHarness());
+    foldMonetaryPositionMock.mockResolvedValue([
+      { entryDate: "2025-12-31", kind: "MONETARY_ASSET", direction: "DEBIT", amount: "1000.0000" },
+    ]);
+    await expect(
+      harness.service.runRestatement(
+        ENTITY_ID,
+        { code: "HYPER-RUN-PRE", asOf: "2026-09-30", evidence: "the restatement analysis" },
+        ACTOR,
+      ),
+    ).rejects.toBeInstanceOf(HyperinflationRunNotBoundedError);
+    expect(harness.post).not.toHaveBeenCalled();
+    expect(insertHyperinflationRunMock).not.toHaveBeenCalled();
+  });
+});
+
+// -- (iv) the standing count pin ------------------------------------------------
+
+describe("PHASE-067 W-309 (iv) — THE STANDING COUNT PIN", () => {
+  it("the standing count pin (this wave's own site)", () => {
+    expect(ROUTE_PERMISSIONS).toHaveLength(1_957); // PHASE-067 (W-309 — T-08, dated 2026-12-20): 1,949 → 1,957 — the hyperinflation family's eight routes (the index-series register's five [THE AUTHORING ACT — the cited official designation D-08 + the cited official-statistics source D-05 · THE INDEX BOARD · the single series read · THE DESIGNATION ACT — the one-active-per-currency supersede ladder · the RETIRED terminal] + THE BOUNDED RESTATEMENT RUN ACT + THE APPEND-ONLY RUN-HISTORY BOARD + the single run read on ifrs.hyperinflation.manage + the family flag ifrs.ownership) — re-anchored in the SAME increment that adds the rows
+    // the pure floors' vocabulary pins
+    expect(HYPERINFLATION_CODE_SHAPE.test("IDX-SAR-01")).toBe(true);
+    expect(hyperinflationCodeFloor(" IDX-SAR-01 ")).toBe("IDX-SAR-01");
+    expect(hyperinflationCodeFloor("HYPER-RUN-01", "run")).toBe("HYPER-RUN-01");
+    expect(() => hyperinflationCodeFloor("bad code!")).toThrow(HyperinflationIndexCodeInvalidError);
+    expect(() => hyperinflationCodeFloor("bad code!", "run")).toThrow(
+      HyperinflationRunCodeInvalidError,
+    );
+    expect(hyperinflationReleaseOperation(1)).toBe("release_1");
+    expect(HYPERINFLATION_RELEASE_OPERATION_PREFIX).toBe("release_");
+    expect(G88_PURPOSES).toEqual({
+      netMonetaryLoss: "HYPERINFLATION_NET_MONETARY_LOSS",
+      netMonetaryGain: "HYPERINFLATION_NET_MONETARY_GAIN",
+      monetaryPosition: "HYPERINFLATION_MONETARY_POSITION",
+    });
+    expect(G88_MONETARY_PURPOSES).toEqual({
+      monetaryAsset: "HYPERINFLATION_MONETARY_ASSET",
+      monetaryLiability: "HYPERINFLATION_MONETARY_LIABILITY",
+    });
+  });
+});

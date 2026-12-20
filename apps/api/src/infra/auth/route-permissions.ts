@@ -11905,6 +11905,86 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/ifrs/actuarial/runs/:runId",
     permission: "ifrs.actuarial.manage",
   },
+  // PHASE-067 (W-309 — T-08, CR-43, dated 2026-12-20): **THE
+  // HYPERINFLATION FAMILY** (IAS 29 — L2-10): the 0263 pair's own writer
+  // wave over the index-series register + the bounded restatement run
+  // mode (the actuarial/db-plans controller precedents): POST /api/v1/
+  // ifrs/hyperinflation/indices — **THE AUTHORING ACT** (the per-economy
+  // price-index series: the observations map with its own observed band
+  // + the cited OFFICIAL designation of the hyperinflationary economy
+  // [D-08 — IAS 29's own precondition, no tenant flagged by guesswork]
+  // + the cited official-statistics source [D-05]; lands DRAFT) · GET
+  // /api/v1/ifrs/hyperinflation/indices + /indices/:id — **THE INDEX
+  // BOARD** + the single series read (the superseded series stay
+  // visible with their RETIRED terminals, never deleted) · POST
+  // /api/v1/ifrs/hyperinflation/indices/:id/activate — **THE
+  // DESIGNATION ACT** (the one-active-per-currency supersede ladder:
+  // the currency's ACTIVE series RETIRES as an UPDATE, never a delete,
+  // and this DRAFT activates — the ACTIVE series IS the economy's
+  // verified designation, the restatement run's own precondition) ·
+  // POST /api/v1/ifrs/hyperinflation/indices/:id/retire — the RETIRED
+  // terminal (an UPDATE, never a delete) · POST /api/v1/ifrs/
+  // hyperinflation/entities/:entityId/runs — **THE BOUNDED RESTATEMENT
+  // RUN ACT** (**THE DESIGNATION GATE — D-08/BR-115**: a run on an
+  // entity whose functional-currency economy carries NO verified
+  // designation is the typed refusal with ZERO residue; the
+  // historical-cost monetary items folded READ-ONLY from the engine's
+  // OWN journals, restated by the index from transaction date to
+  // reporting date — the exact IAS 29 math; the net-monetary gain/loss
+  // posted through the engine [the G-88 shape, ONE journal per run on
+  // the single-use release_{seq} ladder]; the append-only run row with
+  // the frozen series snapshot + the persisted restated figures) · GET
+  // /api/v1/ifrs/hyperinflation/entities/:entityId/runs — **THE
+  // APPEND-ONLY RUN-HISTORY BOARD** (D-03 — a run row is a fact,
+  // re-runs are NEW rows; the board NEVER writes) · GET /api/v1/ifrs/
+  // hyperinflation/runs/:runId — the single run read (the persisted
+  // restated figures' own source). On the 0265-seeded
+  // ifrs.hyperinflation.manage key (matrix §3.43 — OWNER + ACCOUNTANT,
+  // the D-12 tenant-plane accountant-work law; the matrix binds the
+  // index register + the designation gate + the restatement run mode +
+  // the net-monetary posting to this key) + the family flag
+  // ifrs.ownership. ROUTE_PERMISSIONS 1,949 → 1,957 (+8 — this wave's
+  // family; the standing pin sites re-anchored in the SAME increment).
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/hyperinflation/indices",
+    permission: "ifrs.hyperinflation.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/hyperinflation/indices",
+    permission: "ifrs.hyperinflation.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/hyperinflation/indices/:id",
+    permission: "ifrs.hyperinflation.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/hyperinflation/indices/:id/activate",
+    permission: "ifrs.hyperinflation.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/hyperinflation/indices/:id/retire",
+    permission: "ifrs.hyperinflation.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/hyperinflation/entities/:entityId/runs",
+    permission: "ifrs.hyperinflation.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/hyperinflation/entities/:entityId/runs",
+    permission: "ifrs.hyperinflation.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/hyperinflation/runs/:runId",
+    permission: "ifrs.hyperinflation.manage",
+  },
 ];
 
 /**

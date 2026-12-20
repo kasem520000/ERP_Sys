@@ -942,6 +942,23 @@ import {
   ActuarialRunNotFoundError,
   ActuarialSensitivityInputInvalidError,
   ActuarialSensitivityEvidenceRequiredError,
+  HyperinflationIndexCodeConflictError,
+  HyperinflationIndexStatusInvalidError,
+  HyperinflationNotDesignatedError,
+  HyperinflationRunCodeConflictError,
+  HyperinflationIndexNotFoundError,
+  HyperinflationEntityNotFoundError,
+  HyperinflationRunNotFoundError,
+  HyperinflationIndexCodeInvalidError,
+  HyperinflationIndexInputInvalidError,
+  HyperinflationIndexDesignationEvidenceRequiredError,
+  HyperinflationIndexSourceEvidenceRequiredError,
+  HyperinflationIndexCurrencyUnsupportedError,
+  HyperinflationRunCodeInvalidError,
+  HyperinflationRunInputInvalidError,
+  HyperinflationRunEvidenceRequiredError,
+  HyperinflationRunNotBoundedError,
+  HyperinflationRunNoOpError,
   HfsAmountInvalidError,
   HfsClockExpiredError,
   HfsCriteriaIncompleteError,
@@ -2830,7 +2847,20 @@ function domainStatus(error: DomainError): number {
     // strictly later effective_from — the version walk stays time-ordered).
     error instanceof ActuarialAssumptionCodeConflictError ||
     error instanceof ActuarialAssumptionStatusInvalidError ||
-    error instanceof ActuarialAssumptionVersionOrderError
+    error instanceof ActuarialAssumptionVersionOrderError ||
+    // PHASE-067 (W-309 — T-08): the hyperinflation family's conflict set
+    // — the two registers' code conflicts (the series + the append-only
+    // run ledger's re-runs-are-NEW-rows law) + the index register's
+    // honest one-active-per-currency ladder (a RETIRED series never
+    // re-enters) + **THE DESIGNATION GATE (D-08/BR-115)** — a
+    // restatement run on an entity whose functional-currency economy
+    // carries NO verified designation (no ACTIVE index series) is the
+    // typed state refusal (the DbPlanAssumptionsMissing class — no
+    // journal, no run row, ZERO residue; never a guesswork flag).
+    error instanceof HyperinflationIndexCodeConflictError ||
+    error instanceof HyperinflationRunCodeConflictError ||
+    error instanceof HyperinflationIndexStatusInvalidError ||
+    error instanceof HyperinflationNotDesignatedError
   ) {
     return HttpStatus.CONFLICT;
   }
@@ -2863,7 +2893,16 @@ function domainStatus(error: DomainError): number {
     // append-only run-history board's own row; foreign/unknown render
     // identically under RLS).
     error instanceof ActuarialAssumptionNotFoundError ||
-    error instanceof ActuarialRunNotFoundError
+    error instanceof ActuarialRunNotFoundError ||
+    // PHASE-067 (W-309 — T-08): the hyperinflation family's honest
+    // not-founds (A7 parity — the index-series register's own row +
+    // the entity plane [the 034 machinery's OWN group_entities
+    // register, the sanctioned read-only probe] + the append-only
+    // run-history board's own row; foreign/unknown render identically
+    // under RLS).
+    error instanceof HyperinflationIndexNotFoundError ||
+    error instanceof HyperinflationEntityNotFoundError ||
+    error instanceof HyperinflationRunNotFoundError
   ) {
     return HttpStatus.NOT_FOUND;
   }
@@ -3004,7 +3043,34 @@ function domainStatus(error: DomainError): number {
     error instanceof ActuarialAssumptionInputInvalidError ||
     error instanceof ActuarialAssumptionEvidenceRequiredError ||
     error instanceof ActuarialSensitivityInputInvalidError ||
-    error instanceof ActuarialSensitivityEvidenceRequiredError
+    error instanceof ActuarialSensitivityEvidenceRequiredError ||
+    // PHASE-067 (W-309 — T-08): the hyperinflation family's floors (422)
+    // — the index-series register's own (the code shape, the name/basis
+    // band, the 3-letter currency shape, the observations map's own
+    // law [≥2 strictly time-ordered ISO observations each a positive
+    // canonical index level]) + **THE D-08 DESIGNATION LAW at the
+    // register plane** (no series without its cited official designation
+    // of the hyperinflationary economy — IAS 29's own precondition, no
+    // tenant flagged by guesswork) + **THE D-05 SOURCE LAW at the
+    // register plane** (no observations without their cited
+    // official-statistics source) + the run's own (the code shape, the
+    // ISO as-of date) + **THE D-05 EVIDENCE LAW at the run plane** (the
+    // cited restatement analysis) + **THE BOUNDED-RUN LAW** (every
+    // monetary line's transaction date AND the reporting date within
+    // the consumed series' observed band — never an extrapolated index
+    // value) + **THE SINGLE-CURRENCY LAW** (the designated series is
+    // the base currency's own — never a guessed rate) + the
+    // zero-gain/loss no-op refusal (a zero journal never posts).
+    error instanceof HyperinflationIndexCodeInvalidError ||
+    error instanceof HyperinflationIndexInputInvalidError ||
+    error instanceof HyperinflationIndexDesignationEvidenceRequiredError ||
+    error instanceof HyperinflationIndexSourceEvidenceRequiredError ||
+    error instanceof HyperinflationIndexCurrencyUnsupportedError ||
+    error instanceof HyperinflationRunCodeInvalidError ||
+    error instanceof HyperinflationRunInputInvalidError ||
+    error instanceof HyperinflationRunEvidenceRequiredError ||
+    error instanceof HyperinflationRunNotBoundedError ||
+    error instanceof HyperinflationRunNoOpError
   ) {
     return HttpStatus.UNPROCESSABLE_ENTITY;
   }

@@ -3070,3 +3070,260 @@ export class ActuarialSensitivityEvidenceRequiredError extends DomainError {
     );
   }
 }
+
+// ---------------------------------------------------------------------------
+// PHASE-067 (W-309 — T-08, CR-43, L2-10/IAS 29) — THE HYPERINFLATION FAMILY's
+// typed errors (the W-307/W-308 sections' own class, appended at this writer
+// wave — the master plan's W-309 row: the index series register + **THE
+// VERIFIED-DESIGNATION GATE (D-08/BR-115)** + the restatement run mode + the
+// net-monetary-position gain/loss posting [the G-88 shape]):
+// - the index-series register's own floors (the code shape, the
+//   3-letter currency shape, the name/basis band, the observation map's
+//   own law: ≥2 strictly time-ordered ISO observations each a positive
+//   canonical index value, the code conflict);
+// - **THE D-08 DESIGNATION LAW at the register plane** — no series without
+//   its cited OFFICIAL designation of the hyperinflationary economy (the
+//   NOT-NULL designation_evidence's own service floor — no tenant flagged
+//   by guesswork, IAS 29's own precondition);
+// - **THE D-05 SOURCE LAW at the register plane** — no observations
+//   without their cited official-statistics source (the migration's own
+//   letter — the ecl_rates/BR-113 class verbatim);
+// - **THE DESIGNATION GATE at the run plane (D-08/BR-115)** — a
+//   restatement run on an entity whose functional-currency economy
+//   carries NO verified designation (no ACTIVE index series) REFUSES
+//   typed with ZERO residue (the DbPlanAssumptionsMissing class — the
+//   state refusal; the typed refusal named in the master plan's own
+//   W-309 row);
+// - the bounded-run law (the run's dates must sit within the index
+//   series' observed band — the migration's own "bounded runs" letter);
+// - the run's own floors (the code shape, the ISO as-of date, **THE D-05
+//   EVIDENCE LAW at the run plane**, the single-currency law, the
+//   zero-gain/loss no-op refusal — a zero journal never posts) + the
+//   run-history board's honest not-found (A7 parity).
+// ---------------------------------------------------------------------------
+
+/** The index-series register's code shape floor (0263 §1's varchar(40) +
+ * the uq pair's own tenant-unique reading — the RelatedPartyCodeShape
+ * class; 422). */
+export class HyperinflationIndexCodeInvalidError extends DomainError {
+  constructor(code: string) {
+    super(
+      "HYPERINFLATION_INDEX_CODE_INVALID",
+      `The inflation-index code '${code}' does not match the ^[A-Z0-9._-]{2,40}$ shape / رمز سلسلة مؤشر التضخم لا يطابق الشكل المطلوب`,
+      { code },
+    );
+  }
+}
+
+/** The authoring act's explicit code is already taken on the tenant's own
+ * index-series register (the uq floor — the honest conflict; 409). */
+export class HyperinflationIndexCodeConflictError extends DomainError {
+  constructor(code: string) {
+    super(
+      "HYPERINFLATION_INDEX_CODE_CONFLICT",
+      `An inflation-index series already exists with the code '${code}' / يوجد سلسلة مؤشرات بهذا الرمز`,
+      { code },
+    );
+  }
+}
+
+/** The index-series register's own input floor (the name/basis band, the
+ * 3-letter currency shape, the observation map's own law: ≥2 strictly
+ * time-ordered ISO observations each a positive canonical index value;
+ * 422). */
+export class HyperinflationIndexInputInvalidError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "HYPERINFLATION_INDEX_INPUT_INVALID",
+      `The inflation-index series is invalid: ${detail} / سلسلة مؤشر التضخم غير صالحة`,
+      { detail },
+    );
+  }
+}
+
+/** **THE D-08 DESIGNATION LAW at the register plane** — no series without
+ * its cited OFFICIAL designation of the hyperinflationary economy (IAS
+ * 29's own precondition: the economy is designated hyperinflationary by
+ * its own official body — the NOT-NULL designation_evidence's own service
+ * floor; no tenant flagged by guesswork, ever; 422). */
+export class HyperinflationIndexDesignationEvidenceRequiredError extends DomainError {
+  constructor() {
+    super(
+      "HYPERINFLATION_INDEX_DESIGNATION_EVIDENCE_REQUIRED",
+      `The inflation-index series requires its official designation evidence — IAS 29's own precondition (cite the official body's designation of the economy as hyperinflationary; no tenant is flagged by guesswork) / يشترط دليل التصنيف الرسمي للاقتصاد التضخمي — لا تصنيف بالتخمين`,
+      {},
+    );
+  }
+}
+
+/** **THE D-05 SOURCE LAW at the register plane** — no observations
+ * without their cited official-statistics source (the migration's own
+ * letter — the ecl_rates/BR-113 class verbatim: no fabricated index
+ * values, ever; 422). */
+export class HyperinflationIndexSourceEvidenceRequiredError extends DomainError {
+  constructor() {
+    super(
+      "HYPERINFLATION_INDEX_SOURCE_EVIDENCE_REQUIRED",
+      `The inflation-index series requires its official-statistics source evidence — every observation carries its cited source (the D-05 law: no fabricated index values, ever) / يشترط دليل المصدر الإحصائي الرسمي لكل قيمة في السلسلة`,
+      {},
+    );
+  }
+}
+
+/** The index-series register's honest not-found (A7 parity: unknown and
+ * foreign render identically under RLS; 404). */
+export class HyperinflationIndexNotFoundError extends DomainError {
+  constructor(indexId: string) {
+    super(
+      "HYPERINFLATION_INDEX_NOT_FOUND",
+      `No inflation-index series resolves for '${indexId}' / لا توجد سلسلة مؤشرات بهذا المعرف`,
+      { indexId },
+    );
+  }
+}
+
+/** The index-series register's honest status ladder (DRAFT → ACTIVE via
+ * the designation act → RETIRED, the terminals UPDATEs never deletes;
+ * 409). */
+export class HyperinflationIndexStatusInvalidError extends DomainError {
+  constructor(status: string, expected: string) {
+    super(
+      "HYPERINFLATION_INDEX_STATUS_INVALID",
+      `The inflation-index series is '${status}' — the act requires ${expected} (the register's ladder: DRAFT → ACTIVE via the designation act → RETIRED, the terminals are UPDATEs never deletes; ONE active series per currency) / حالة السلسلة لا تسمح بهذا الإجراء — سلسلة نشطة واحدة لكل عملة`,
+      { status, expected },
+    );
+  }
+}
+
+/** The entity plane's honest not-found (the 034 machinery's OWN
+ * group_entities register — the sanctioned read-only probe; A7 parity:
+ * unknown and foreign render identically under RLS; 404). */
+export class HyperinflationEntityNotFoundError extends DomainError {
+  constructor(entityId: string) {
+    super(
+      "HYPERINFLATION_ENTITY_NOT_FOUND",
+      `No group entity resolves for '${entityId}' (the restatement run's designated entity — the 034 machinery's own register) / لا يوجد كيان مجموعة بهذا المعرف`,
+      { entityId },
+    );
+  }
+}
+
+/** **THE DESIGNATION GATE (D-08/BR-115)** — the restatement mode REFUSES
+ * typed unless the entity's functional-currency economy carries a
+ * VERIFIED OFFICIAL designation (an ACTIVE index series with its cited
+ * designation evidence — REQUIRES_VERIFICATION, no tenant flagged by
+ * guesswork; the master plan's own letter + the spec §2.5's own
+ * precondition; the DbPlanAssumptionsMissing state class; 409). */
+export class HyperinflationNotDesignatedError extends DomainError {
+  constructor(details: { entityId: string; currencyCode: string }) {
+    super(
+      "HYPERINFLATION_NOT_DESIGNATED",
+      `The restatement mode refuses for the entity '${details.entityId}' — its functional-currency economy '${details.currencyCode}' carries NO verified official designation of hyperinflation (no ACTIVE index series with its cited designation evidence — IAS 29's own precondition; the typed refusal, never a guesswork flag) / يُرفض وضع إعادة العرض: لا تصنيف رسمي موثق لاقتصاد عملة الكيان — لا تضخم مفرط بالتخمين`,
+      details,
+    );
+  }
+}
+
+/** The restatement run's code shape floor (0263 §2's varchar(40) + the uq
+ * pair's own tenant-unique reading; 422). */
+export class HyperinflationRunCodeInvalidError extends DomainError {
+  constructor(code: string) {
+    super(
+      "HYPERINFLATION_RUN_CODE_INVALID",
+      `The hyperinflation run code '${code}' does not match the ^[A-Z0-9._-]{2,40}$ shape / رمز تشغيل إعادة العرض لا يطابق الشكل المطلوب`,
+      { code },
+    );
+  }
+}
+
+/** The run register's honest code conflict (the append-only ledger —
+ * re-runs are NEW rows under NEW codes; 409). */
+export class HyperinflationRunCodeConflictError extends DomainError {
+  constructor(code: string) {
+    super(
+      "HYPERINFLATION_RUN_CODE_CONFLICT",
+      `A hyperinflation run already exists with the code '${code}' (the run ledger is append-only — re-runs are NEW rows under new codes) / يوجد تشغيل إعادة عرض بهذا الرمز — التشغيلات صفوف جديدة`,
+      { code },
+    );
+  }
+}
+
+/** The restatement run's own input floor (the ISO as-of date + the
+ * resolved-series seam's honest shapes; 422). */
+export class HyperinflationRunInputInvalidError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "HYPERINFLATION_RUN_INPUT_INVALID",
+      `The hyperinflation restatement run is invalid: ${detail} / مدخلات تشغيل إعادة العرض غير صالحة`,
+      { detail },
+    );
+  }
+}
+
+/** **THE D-05 EVIDENCE LAW at the run plane** — no run without its cited
+ * restatement analysis (the monetary-position classification + the
+ * consumed series are the run's own sourced figures; 422). */
+export class HyperinflationRunEvidenceRequiredError extends DomainError {
+  constructor(entityId: string) {
+    super(
+      "HYPERINFLATION_RUN_EVIDENCE_REQUIRED",
+      `The restatement run requires its source evidence — cite the restatement analysis (the D-05 law: the monetary-position classification is the run's own sourced figure, never a fabricated number) / يشترط دليل المصدر لتحليل إعادة العرض والمركز النقدي`,
+      { entityId },
+    );
+  }
+}
+
+/** **THE BOUNDED-RUN LAW** — the run's dates must sit within the index
+ * series' own observed band (every monetary line's transaction date AND
+ * the reporting date covered by the frozen series' observations — the
+ * migration's own "bounded runs" letter; a run outside the observed band
+ * is the typed refusal, never an extrapolated index value; 422). */
+export class HyperinflationRunNotBoundedError extends DomainError {
+  constructor(details: { code: string; asOf: string; earliest: string; latest: string }) {
+    super(
+      "HYPERINFLATION_RUN_NOT_BOUNDED",
+      `The restatement run '${details.code}' is not bounded by the index series' observed band (${details.earliest} … ${details.latest}) — every monetary line's transaction date and the reporting date '${details.asOf}' must sit within the series' own observations (never an extrapolated index value) / يجب أن يقع تاريخ التشغيل وكل بند نقدي داخل نطاق السلسلة الملاحظ — لا استقراء`,
+      details,
+    );
+  }
+}
+
+/** **THE SINGLE-CURRENCY LAW** — the G-88 journal posts through the
+ * engine at the tenant's base; the resolved series must be the base
+ * currency's own (never a guessed rate — the grants/DB-plan class;
+ * 422). */
+export class HyperinflationIndexCurrencyUnsupportedError extends DomainError {
+  constructor(currencyCode: string, baseCurrency: string) {
+    super(
+      "HYPERINFLATION_INDEX_CURRENCY_UNSUPPORTED",
+      `The index series' currency '${currencyCode}' is not the tenant's base '${baseCurrency}' (the G-88 journal posts through the engine at the base — never a guessed rate) / عملة السلسلة ليست عملة المستأجر الأساسية`,
+      { currencyCode, baseCurrency },
+    );
+  }
+}
+
+/** The restatement run's zero-gain/loss no-op refusal (the restated net
+ * monetary position equals the historical — nothing to post, a zero
+ * journal never posts; the DbRunNoOpError class verbatim; 422). */
+export class HyperinflationRunNoOpError extends DomainError {
+  constructor(details: { entityRef: string; asOf: string }) {
+    super(
+      "HYPERINFLATION_RUN_NO_OP",
+      `The restatement run of the entity '${details.entityRef}' as at ${details.asOf} is a no-op (the restated net monetary position equals the historical — no gain or loss on the net monetary position, a zero journal never posts) / لا فرق بين المركز النقدي المعاد عرضه والتاريخي — لا يُقيَّد قيد صفري`,
+      details,
+    );
+  }
+}
+
+/** The run-history board's honest not-found (A7 parity: the append-only
+ * ledger's own row — unknown and foreign render identically under RLS;
+ * re-runs are new rows, never edits; 404). */
+export class HyperinflationRunNotFoundError extends DomainError {
+  constructor(runId: string) {
+    super(
+      "HYPERINFLATION_RUN_NOT_FOUND",
+      `No hyperinflation restatement run resolves for '${runId}' (the run ledger is append-only — re-runs are new rows) / لا يوجد تشغيل إعادة عرض بهذا المعرف`,
+      { runId },
+    );
+  }
+}

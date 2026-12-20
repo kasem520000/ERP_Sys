@@ -1,0 +1,17 @@
+=== [6] the NEW unit spec standalone (hyperinflation.spec.ts) — recorded run 2026-12-20T03:07:09Z (the RED-first evidence: the pin test first ran against the PRE-WAVE 1,949-row registry — 5 failed | 15 passed, then the eight rows landed and the recorded 20/20 went green) ===
+
+ ✓ src/modules/ifrs/__tests__/hyperinflation.spec.ts (20 tests) 18ms
+
+ Test Files  1 passed (1)
+      Tests  20 passed (20)
+   Start at  03:07:09
+   Duration  1.86s (transform 805ms, setup 0ms, collect 1.64s, tests 18ms, environment 0ms, prepare 61ms)
+
+
+=== [7] the re-anchored pin-site specs (the ROUTE_PERMISSIONS 1,949 → 1,957 re-anchor sites) — recorded run 2026-12-20T03:07:11Z ===
+
+ Test Files  14 passed (14)
+      Tests  386 passed (386)
+   Start at  03:07:12
+   Duration  13.28s (transform 1.49s, setup 0ms, collect 10.55s, tests 293ms, environment 2ms, prepare 755ms)
+

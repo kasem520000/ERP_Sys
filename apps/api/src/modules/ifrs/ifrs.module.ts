@@ -176,6 +176,33 @@
  * assumption register is a measurement-input register, never a posting
  * plane; the G-87 journals stay the W-307 run act's own).
  *
+ * PHASE-067 (W-309 — T-08, CR-43, L2-10/IAS 29): THE HYPERINFLATION
+ * FAMILY joins — HyperinflationService + HyperinflationController
+ * (the 0263 pair's own writer wave: **THE INDEX SERIES REGISTER**
+ * [the per-economy price-index series — the observations map with its
+ * own observed band, the NOT-NULL official designation evidence
+ * (D-08 — IAS 29's own precondition, no tenant flagged by guesswork)
+ * + the official-statistics source (D-05); DRAFT → the DESIGNATION
+ * ACT → RETIRED, the terminals UPDATEs never deletes, ONE active
+ * series per currency (the service floor the law's own belt — 0263
+ * §1 ships no partial unique index, disclosed)] + **THE VERIFIED-
+ * DESIGNATION GATE (D-08/BR-115)** [a restatement run on an entity
+ * whose functional-currency economy carries NO verified designation
+ * is the typed refusal with ZERO residue] + **THE BOUNDED RESTATEMENT
+ * RUN MODE** [the historical-cost statements' monetary items folded
+ * READ-ONLY from the engine's OWN journals at the G-88 monetary
+ * purposes — the hyperinflation source's own journals excluded, a
+ * restatement never feeds itself — restated by the index from each
+ * line's transaction date to the reporting date, the exact IAS 29
+ * math Decimal-exact at 4dp; every line's transaction date AND the
+ * reporting date within the consumed series' observed band] + **THE
+ * NET-MONETARY-POSITION GAIN/LOSS POSTING (the G-88 shape)** [ONE
+ * journal per run through the standing PostingService on the
+ * single-use release_{seq} ladder: the LOSS arm DR the net-monetary
+ * loss / CR the net monetary position; the GAIN arm DR the position /
+ * CR the gain] + the append-only run row with the frozen series
+ * snapshot + the persisted restated figures [every run reproducible]).
+ *
  * THE IMPORT LAW (the localization module's own precedent): the family
  * now carries THREE module imports — TaxModule, whose exported
  * TaxStatementsService (the 054 TP extract feed, X-13) is the
@@ -218,6 +245,7 @@ import { ContingentConsiderationService } from "./application/contingent-conside
 import { SbpService } from "./application/sbp-service";
 import { DbPlansService } from "./application/db-plans-service";
 import { ActuarialService } from "./application/actuarial-service";
+import { HyperinflationService } from "./application/hyperinflation-service";
 import { RelatedPartyController } from "./presentation/related-party.controller";
 import { GrantsController } from "./presentation/grants.controller";
 import { AssetExtensionsController } from "./presentation/asset-extensions.controller";
@@ -234,6 +262,7 @@ import { ContingentConsiderationController } from "./presentation/contingent-con
 import { SbpController } from "./presentation/sbp.controller";
 import { DbPlansController } from "./presentation/db-plans.controller";
 import { ActuarialController } from "./presentation/actuarial.controller";
+import { HyperinflationController } from "./presentation/hyperinflation.controller";
 
 @Module({
   imports: [AccountingModule, AuditModule, TaxModule, FixedAssetsModule],
@@ -253,6 +282,7 @@ import { ActuarialController } from "./presentation/actuarial.controller";
     SbpController,
     DbPlansController,
     ActuarialController,
+    HyperinflationController,
   ],
   providers: [
     RelatedPartyService,
@@ -270,6 +300,7 @@ import { ActuarialController } from "./presentation/actuarial.controller";
     SbpService,
     DbPlansService,
     ActuarialService,
+    HyperinflationService,
   ],
   exports: [
     RelatedPartyService,
