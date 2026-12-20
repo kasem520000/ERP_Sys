@@ -193,3 +193,102 @@ describe("INV-026 · the consolidated TB balance (FINANCIAL_REPORT_RULES §3)", 
     expect(check.credit).toBe("50.0000");
   });
 });
+
+// PHASE-067 (W-310 — T-09, CR-43, L2-16/IFRS 10/IFRS 3): **THE INV-026
+// EXTENSION — THE OWNERSHIP SPLIT** (the master plan's W-310 row + the
+// phase doc §7's own letter: the reconciliation tests against INV-026
+// extend with the ownership split): the same consolidated = Σ members −
+// eliminations fold now carries the NCI presentation — per member, NCI
+// share = (1 − ownership%) × the member's contribution fold, the parent
+// share at 4dp HALF_UP + the NCI leg the EXACT complement; the split
+// reconciles back to the machinery's own consolidated fold (Σ parent
+// shares + Σ NCI shares + the eliminations' group-plane effect == the
+// consolidated totals — never a second fold, ADDITIVE-ONLY
+// presentation, D-10).
+
+describe("PHASE-067 W-310 · THE INV-026 EXTENSION — the ownership split over the consolidated fold", () => {
+  const SUB = "tenant-sub";
+  const USD = "tenant-usd";
+  const extracts: MemberExtractLine[] = [
+    member(SUB, "1111", "ASSET", "2000.0000", "0.0000", "CASH"),
+    member(SUB, "4100", "REVENUE", "0.0000", "2000.0000", "SALES_REVENUE"),
+    member(USD, "1111", "ASSET", "3750.0000", "0.0000", "CASH"),
+    member(USD, "4100", "REVENUE", "0.0000", "3750.0000", "SALES_REVENUE"),
+  ];
+  const eliminations: EliminationEffectLine[] = [
+    elimination(RUN, "4100", "REVENUE", "300.0000", "0.0000"),
+    elimination(RUN, "1111", "ASSET", "0.0000", "300.0000"),
+  ];
+  const consolidated = computeConsolidatedLines(extracts, eliminations);
+
+  it("the consolidated fold still reconciles line-by-line (INV-026 PASS) with the ownership split riding it", async () => {
+    const { computeNciSplit } = await import("../../ifrs/application/nci-service");
+    const inv026 = assertInv026({ runId: RUN, consolidated, members: extracts, eliminations });
+    expect(inv026.status).toBe("PASS");
+
+    const split = computeNciSplit({
+      members: [
+        { memberTenantId: SUB, memberName: null, ownershipPercent: "80.0000", nciPercentage: "20.0000" },
+        { memberTenantId: USD, memberName: null, ownershipPercent: "100.0000", nciPercentage: null },
+      ],
+      memberExtracts: extracts,
+      eliminations,
+      consolidated,
+    });
+    // THE WORKED EXAMPLE: the subsidiary at 80% — its profit contribution
+    // 2,000 splits 1,600 parent / 400 NCI; its equity (net assets) the
+    // same; the un-formalized member presents wholly at the parent share.
+    const sub = split.members.find((row) => row.memberTenantId === SUB)!;
+    expect(sub.profitContribution).toBe("2000.0000");
+    expect(sub.parentShareOfProfit).toBe("1600.0000");
+    expect(sub.nciShareOfProfit).toBe("400.0000");
+    expect(sub.equityContribution).toBe("2000.0000");
+    expect(sub.parentShareOfEquity).toBe("1600.0000");
+    expect(sub.nciShareOfEquity).toBe("400.0000");
+    const usd = split.members.find((row) => row.memberTenantId === USD)!;
+    expect(usd.formalized).toBe(false);
+    expect(usd.nciShareOfProfit).toBe("0.0000");
+  });
+
+  it("the split reconciles back to the machinery's own fold (Σ parent + Σ NCI + the eliminations effect == the consolidated totals)", async () => {
+    const { computeNciSplit } = await import("../../ifrs/application/nci-service");
+    const split = computeNciSplit({
+      members: [
+        { memberTenantId: SUB, memberName: null, ownershipPercent: "80.0000", nciPercentage: "20.0000" },
+        { memberTenantId: USD, memberName: null, ownershipPercent: "100.0000", nciPercentage: null },
+      ],
+      memberExtracts: extracts,
+      eliminations,
+      consolidated,
+    });
+    expect(split.eliminations.profitEffect).toBe("-300.0000");
+    expect(split.totals.consolidatedProfit).toBe("5450.0000");
+    expect(split.totals.parentShareOfProfit).toBe("5350.0000");
+    expect(split.totals.nciShareOfProfit).toBe("400.0000");
+    expect(split.totals.consolidatedEquity).toBe("5450.0000");
+    expect(split.reconciliation.profitStatus).toBe("PASS");
+    expect(split.reconciliation.equityStatus).toBe("PASS");
+    // parent + NCI + eliminations == the consolidated fold's own profit.
+    expect(split.reconciliation.profitLeft).toBe("5450.0000");
+    expect(split.reconciliation.profitRight).toBe("5450.0000");
+  });
+
+  it("a tampered consolidated fold is the honest FAIL on the split reconciliation (never a silent drift)", async () => {
+    const { computeNciSplit } = await import("../../ifrs/application/nci-service");
+    const tampered = consolidated.map((line) =>
+      line.accountCode === "1111"
+        ? { ...line, amounts: { ...line.amounts, debit: "999999.0000" } }
+        : line,
+    );
+    const split = computeNciSplit({
+      members: [
+        { memberTenantId: SUB, memberName: null, ownershipPercent: "80.0000", nciPercentage: "20.0000" },
+        { memberTenantId: USD, memberName: null, ownershipPercent: "100.0000", nciPercentage: null },
+      ],
+      memberExtracts: extracts,
+      eliminations,
+      consolidated: tampered,
+    });
+    expect(split.reconciliation.equityStatus).toBe("FAIL");
+  });
+});

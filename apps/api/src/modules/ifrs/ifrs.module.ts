@@ -203,6 +203,29 @@
  * CR the gain] + the append-only run row with the frozen series
  * snapshot + the persisted restated figures [every run reproducible]).
  *
+ * PHASE-067 (W-310 — T-09, CR-43, L2-16/IFRS 10/IFRS 3): THE NCI
+ * FAMILY joins — NciService + NciController (the ownership register's
+ * own writer wave over the 0264 §3 group_entities ADDITIVE COLUMNS,
+ * D-10: **THE OWNERSHIP FORMALIZATION ACT** [EXACTLY the three columns
+ * — nci_percentage + the D-05 ownership_evidence citation +
+ * ownership_formalized_at; NULL stays the honest not-yet-formalized
+ * state, never a fabricated zero; **THE DR-006 COMPLEMENT LAW** —
+ * ownership_percent stays the 034 machinery's own single ownership
+ * source, the NCI its exact complement] + **THE PARTIAL-GOODWILL
+ * CONSISTENCY GATE** [the acquiree of a COMPLETED PARTIAL-arm
+ * combination never formalizes a drifted NCI — the 066 register's
+ * partial goodwill sits at the acquisition-time ownership split] +
+ * **THE NCI SHARE OF PROFIT AND EQUITY** [the consolidated statements'
+ * ownership split computed READ-ONLY over the 034 machinery's OWN
+ * folds — the latest COMPLETED run's immutable snapshot; per member
+ * the parent share at 4dp HALF_UP + the NCI leg the exact complement;
+ * the eliminations ride the group plane as their own row;
+ * ADDITIVE-ONLY presentation, never a second fold] + **THE
+ * PARTIAL-GOODWILL CONSISTENCY BOARD** [the read-only probe over the
+ * 0260 register's COMPLETED PARTIAL elections + the 066 register's
+ * own gross + the formalized ownership — the verdicts listed, never
+ * fabricated]).
+ *
  * THE IMPORT LAW (the localization module's own precedent): the family
  * now carries THREE module imports — TaxModule, whose exported
  * TaxStatementsService (the 054 TP extract feed, X-13) is the
@@ -246,6 +269,7 @@ import { SbpService } from "./application/sbp-service";
 import { DbPlansService } from "./application/db-plans-service";
 import { ActuarialService } from "./application/actuarial-service";
 import { HyperinflationService } from "./application/hyperinflation-service";
+import { NciService } from "./application/nci-service";
 import { RelatedPartyController } from "./presentation/related-party.controller";
 import { GrantsController } from "./presentation/grants.controller";
 import { AssetExtensionsController } from "./presentation/asset-extensions.controller";
@@ -263,6 +287,7 @@ import { SbpController } from "./presentation/sbp.controller";
 import { DbPlansController } from "./presentation/db-plans.controller";
 import { ActuarialController } from "./presentation/actuarial.controller";
 import { HyperinflationController } from "./presentation/hyperinflation.controller";
+import { NciController } from "./presentation/nci.controller";
 
 @Module({
   imports: [AccountingModule, AuditModule, TaxModule, FixedAssetsModule],
@@ -283,6 +308,7 @@ import { HyperinflationController } from "./presentation/hyperinflation.controll
     DbPlansController,
     ActuarialController,
     HyperinflationController,
+    NciController,
   ],
   providers: [
     RelatedPartyService,
@@ -301,6 +327,7 @@ import { HyperinflationController } from "./presentation/hyperinflation.controll
     DbPlansService,
     ActuarialService,
     HyperinflationService,
+    NciService,
   ],
   exports: [
     RelatedPartyService,

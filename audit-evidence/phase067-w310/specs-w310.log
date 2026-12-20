@@ -1,0 +1,18 @@
+=== PHASE-067 W-310 specs — the new unit spec + the re-anchored pins + the INV-026 extensions — 2026-12-20T03:56:12Z ===
+
+--- [6a] the new unit spec standalone: nci.spec (18 tests) ---
+ ✓ src/modules/ifrs/__tests__/nci.spec.ts (18 tests) 19ms
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Duration  2.04s (transform 897ms, setup 0ms, collect 1.81s, tests 19ms, environment 0ms, prepare 65ms)
+EXIT=0
+
+--- [6b] the re-anchored pin-site families (the whole ifrs unit battery + jofotara) ---
+ Test Files  17 passed (17)
+      Tests  450 passed (450)
+EXIT=0
+
+--- [6c] THE INV-026 UNIT EXTENSION (consolidation-math — the ownership split over the consolidated fold) ---
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+EXIT=0

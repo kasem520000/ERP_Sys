@@ -959,6 +959,14 @@ import {
   HyperinflationRunEvidenceRequiredError,
   HyperinflationRunNotBoundedError,
   HyperinflationRunNoOpError,
+  NciConsolidationRunNotFoundError,
+  NciGoodwillInconsistentError,
+  NciGroupEntityNotFoundError,
+  NciGroupEntityStatusInvalidError,
+  NciOwnershipComplementError,
+  NciOwnershipEvidenceRequiredError,
+  NciOwnershipInputInvalidError,
+  NciOwnershipNotFormalizedError,
   HfsAmountInvalidError,
   HfsClockExpiredError,
   HfsCriteriaIncompleteError,
@@ -2860,7 +2868,17 @@ function domainStatus(error: DomainError): number {
     error instanceof HyperinflationIndexCodeConflictError ||
     error instanceof HyperinflationRunCodeConflictError ||
     error instanceof HyperinflationIndexStatusInvalidError ||
-    error instanceof HyperinflationNotDesignatedError
+    error instanceof HyperinflationNotDesignatedError ||
+    // PHASE-067 (W-310 — T-09): the NCI family's conflict set — the
+    // ownership register's own status floor (the 034 machinery's
+    // membership ladder: only an ACTIVE member formalizes ownership)
+    // + **THE PARTIAL-GOODWILL CONSISTENCY GATE (D-07/D-10)** — the
+    // acquiree of a COMPLETED PARTIAL-arm combination cannot
+    // formalize a drifted NCI (the 066 register's partial goodwill
+    // sits at the acquisition-time ownership split; the typed refusal
+    // with ZERO residue — no column moves).
+    error instanceof NciGroupEntityStatusInvalidError ||
+    error instanceof NciGoodwillInconsistentError
   ) {
     return HttpStatus.CONFLICT;
   }
@@ -2902,7 +2920,15 @@ function domainStatus(error: DomainError): number {
     // under RLS).
     error instanceof HyperinflationIndexNotFoundError ||
     error instanceof HyperinflationEntityNotFoundError ||
-    error instanceof HyperinflationRunNotFoundError
+    error instanceof HyperinflationRunNotFoundError ||
+    // PHASE-067 (W-310 — T-09): the NCI family's honest not-founds
+    // (A7 parity — the 034 machinery's OWN group_entities register
+    // plane [the ownership register's own row] + the 034 snapshot
+    // plane [no COMPLETED run for the group + period means no fold
+    // to split — the presentation reads snapshots, never live member
+    // books]; foreign/unknown render identically under RLS).
+    error instanceof NciGroupEntityNotFoundError ||
+    error instanceof NciConsolidationRunNotFoundError
   ) {
     return HttpStatus.NOT_FOUND;
   }
@@ -3070,7 +3096,25 @@ function domainStatus(error: DomainError): number {
     error instanceof HyperinflationRunInputInvalidError ||
     error instanceof HyperinflationRunEvidenceRequiredError ||
     error instanceof HyperinflationRunNotBoundedError ||
-    error instanceof HyperinflationRunNoOpError
+    error instanceof HyperinflationRunNoOpError ||
+    // PHASE-067 (W-310 — T-09): the NCI family's floors (422) — the
+    // ownership formalization act's own (the canonical percentage
+    // shape + the strictly-between-0-and-100 band [a 0% NCI is no
+    // formalization at all — the honest NULL is the register's own
+    // state; a 100% NCI is not a group member] + the ISO
+    // formalization date) + **THE D-05 OWNERSHIP EVIDENCE LAW** (no
+    // formalized NCI without its cited ownership evidence — the
+    // shareholders'/register agreement, never a percentage by
+    // guesswork) + **THE DR-006 COMPLEMENT LAW** (the NCI is the
+    // register's own ownership's exact complement — the register
+    // formalizes the presentation, it never re-states the ownership
+    // fact) + the revoke act's honest no-op (nothing formalized to
+    // revoke — the NULL state is the honest posture, never a
+    // fabricated zero).
+    error instanceof NciOwnershipInputInvalidError ||
+    error instanceof NciOwnershipEvidenceRequiredError ||
+    error instanceof NciOwnershipComplementError ||
+    error instanceof NciOwnershipNotFormalizedError
   ) {
     return HttpStatus.UNPROCESSABLE_ENTITY;
   }

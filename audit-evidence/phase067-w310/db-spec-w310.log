@@ -1,0 +1,14 @@
+=== PHASE-067 W-310 DB spec — the embedded PG16 run — 2026-12-20T03:56:40Z ===
+
+--- [7a] the new DB spec standalone: nci.db.spec (7 tests) ---
+ ✓ src/__db__/ifrs/nci.db.spec.ts (7 tests) 540ms
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Duration  8.34s (transform 883ms, setup 0ms, collect 1.75s, tests 540ms, environment 0ms, prepare 50ms)
+EXIT=0
+
+--- [7b] THE INV-026 DB EXTENSION (the standing reconciliation suite extended with the ownership split) ---
+ ✓ src/__db__/consolidation/inv-026-reconciliation.spec.ts (6 tests) 1038ms
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+EXIT=0

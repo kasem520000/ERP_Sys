@@ -3327,3 +3327,142 @@ export class HyperinflationRunNotFoundError extends DomainError {
     );
   }
 }
+
+// ---------------------------------------------------------------------------
+// PHASE-067 (W-310 — T-09, CR-43, L2-16/IFRS 10/IFRS 3) — THE NCI FAMILY
+// (the ownership register over the 0264 §3 group_entities ADDITIVE
+// COLUMNS, D-10): the ownership formalization act's own floors (the
+// percentage band + **the D-05 OWNERSHIP EVIDENCE LAW** + **the DR-006
+// COMPLEMENT LAW** — ownership_percent stays the single ownership
+// source, the NCI is its exact complement) + **THE PARTIAL-GOODWILL
+// CONSISTENCY GATE** (the acquiree of a COMPLETED PARTIAL-arm
+// combination cannot formalize a drifted NCI — the 066-anchored
+// acquisition fact) + the revoke no-op + the honest not-founds (the
+// group-entity register plane + the 034 snapshot plane, A7 parity).
+// ---------------------------------------------------------------------------
+
+/** The ownership formalization act's own input floor (the NCI
+ * percentage's canonical shape + the 0..100 band — strictly BETWEEN 0
+ * and 100: a 0% NCI is no formalization at all, a 100% NCI is not a
+ * group member; 422). */
+export class NciOwnershipInputInvalidError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "NCI_OWNERSHIP_INPUT_INVALID",
+      `The ownership formalization is invalid: ${detail} / إدخال توثيق الملكية غير صالح`,
+      { detail },
+    );
+  }
+}
+
+/** **THE D-05 OWNERSHIP EVIDENCE LAW** — no formalized NCI without its
+ * cited ownership evidence (the shareholders'/register agreement, the
+ * share register extract, the SPA schedule — the 0264 §3 NOT-NULL
+ * ownership_evidence's own service floor; no ownership formalized by
+ * guesswork, ever; 422). */
+export class NciOwnershipEvidenceRequiredError extends DomainError {
+  constructor() {
+    super(
+      "NCI_OWNERSHIP_EVIDENCE_REQUIRED",
+      `The ownership formalization requires its source evidence — cite the ownership agreement / the share register extract (the D-05 law: the ownership register never formalizes an unsourced percentage) / يشترط دليل مصدر توثيق الملكية — لا توثيق لنسبة بلا مستند`,
+      {},
+    );
+  }
+}
+
+/** The ownership register's honest not-found (A7 parity: the 034
+ * machinery's OWN group_entities register, the sanctioned read-only
+ * probe — unknown and foreign render identically under RLS; 404). */
+export class NciGroupEntityNotFoundError extends DomainError {
+  constructor(entityId: string) {
+    super(
+      "NCI_GROUP_ENTITY_NOT_FOUND",
+      `No group entity resolves for '${entityId}' / لا يوجد كيان مجموعي بهذا المعرف`,
+      { entityId },
+    );
+  }
+}
+
+/** The ownership register's status floor (the 034 machinery's own
+ * membership ladder: only an ACTIVE member formalizes ownership — a
+ * retired membership never carries an NCI presentation; 409). */
+export class NciGroupEntityStatusInvalidError extends DomainError {
+  constructor(details: { entityId: string; status: string }) {
+    super(
+      "NCI_GROUP_ENTITY_STATUS_INVALID",
+      `The group entity '${details.entityId}' is ${details.status} — only an ACTIVE membership formalizes ownership / لا يوثَّق الملكية إلا لعضوية فعّالة في المجموعة`,
+      details,
+    );
+  }
+}
+
+/** **THE DR-006 COMPLEMENT LAW** — ownership_percent stays the single
+ * ownership source (the 0041 comment's own scope); the formalized NCI
+ * percentage must be its EXACT complement (nci + ownership_percent ==
+ * 100 at the register's own 4dp): the NCI register FORMALIZES the
+ * ownership presentation, it never re-states a different ownership
+ * fact; 422). */
+export class NciOwnershipComplementError extends DomainError {
+  constructor(details: {
+    entityId: string;
+    ownershipPercent: string;
+    nciPercentage: string;
+  }) {
+    super(
+      "NCI_OWNERSHIP_COMPLEMENT",
+      `The NCI percentage '${details.nciPercentage}' is not the exact complement of the register's ownership '${details.ownershipPercent}' (nci + ownership == 100 — the ownership register formalizes the presentation, it never re-states the ownership fact) / نسبة الحصص غير المسيطرة يجب أن تكمل نسبة الملكية إلى ١٠٠ بالضبط`,
+      details,
+    );
+  }
+}
+
+/** **THE PARTIAL-GOODWILL CONSISTENCY GATE** — the acquiree of a
+ * COMPLETED PARTIAL-arm combination (the goodwill sitting in the 066
+ * register at the parent's share) cannot formalize a DRIFTED NCI: the
+ * formalized ownership must reconcile with the combination's own
+ * acquisition-time NCI (the 066-anchored fact) + the group_entities
+ * ownership — a read-only probe refusing typed with ZERO residue (the
+ * W-304 landing zone's own consistency law, D-07/D-10; 409). */
+export class NciGoodwillInconsistentError extends DomainError {
+  constructor(details: {
+    entityId: string;
+    combinationId: string;
+    combinationCode: string;
+    nciAtAcquisition: string;
+    nciPercentage: string;
+  }) {
+    super(
+      "NCI_GOODWILL_INCONSISTENT",
+      `The ownership formalization for '${details.entityId}' is inconsistent with the PARTIAL-goodwill combination '${details.combinationCode}' (its NCI at acquisition '${details.nciAtAcquisition}' ≠ the formalized '${details.nciPercentage}' — the partial goodwill sits in the 066 register at the acquisition-time ownership split; the register never drifts from it) / تعارض توثيق الملكية مع دمج الشهرة الجزئية — السجل يوثّق ما أرسته عملية الدمج`,
+      details,
+    );
+  }
+}
+
+/** The revoke act's honest no-op (nothing formalized to revoke — the
+ * NULL state is the register's own honest not-yet-formalized posture,
+ * never a fabricated zero; 422). */
+export class NciOwnershipNotFormalizedError extends DomainError {
+  constructor(entityId: string) {
+    super(
+      "NCI_OWNERSHIP_NOT_FORMALIZED",
+      `The group entity '${entityId}' carries no formalized ownership to revoke (NULL is the honest not-yet-formalized state — nothing to revoke, never a fabricated zero) / لا ملكية موثقة لهذا الكيان — الحالة الفارغة هي الأمانة نفسها`,
+      { entityId },
+    );
+  }
+}
+
+/** The NCI split presentation's honest not-found (the 034 machinery's
+ * own verdict — no COMPLETED consolidation run for the group + period
+ * means no fold to split; the presentation reads snapshots, never live
+ * member books; the standing RUN_NOT_COMPLETE class's NCI presentation
+ * spelling, cited never re-invented; 404). */
+export class NciConsolidationRunNotFoundError extends DomainError {
+  constructor(details: { groupId: string; fiscalPeriodId: string }) {
+    super(
+      "NCI_CONSOLIDATION_RUN_NOT_FOUND",
+      `No COMPLETED consolidation run resolves for the group '${details.groupId}' at the period '${details.fiscalPeriodId}' (the NCI split reads the 034 machinery's own completed snapshots — never live member books) / لا يوجد تشغيل توحيد مكتمل لهذه المجموعة والفترة`,
+      details,
+    );
+  }
+}

@@ -11985,6 +11985,73 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/ifrs/hyperinflation/runs/:runId",
     permission: "ifrs.hyperinflation.manage",
   },
+  // PHASE-067 (W-310 — T-09, CR-43, dated 2026-12-20): **THE NCI
+  // FAMILY** (IFRS 10/IFRS 3 — L2-16): the ownership register's own
+  // writer wave over the 0264 §3 group_entities ADDITIVE COLUMNS (D-10
+  // — the hyperinflation/actuarial controller precedents): POST
+  // /api/v1/ifrs/nci/group-entities/:id/formalize — **THE OWNERSHIP
+  // FORMALIZATION ACT** (EXACTLY the three additive columns: the NCI
+  // percentage + the D-05 ownership evidence citation + the
+  // formalization date; **THE DR-006 COMPLEMENT LAW** — the NCI is the
+  // register's own ownership's exact complement, ownership_percent
+  // stays the 034 machinery's single ownership source; **THE
+  // PARTIAL-GOODWILL CONSISTENCY GATE** — the acquiree of a COMPLETED
+  // PARTIAL-arm combination never formalizes a drifted NCI, the 066
+  // register's partial goodwill sits at the acquisition-time split)
+  // · POST /api/v1/ifrs/nci/group-entities/:id/revoke — the honest
+  // return to the not-yet-formalized NULL state (never a fabricated
+  // zero) · GET /api/v1/ifrs/nci/group-entities + /group-entities/:id
+  // — **THE OWNERSHIP BOARD** + the single row read (the 034
+  // machinery's OWN group register read through the ownership plane;
+  // the board NEVER writes) · GET /api/v1/ifrs/nci/groups/:groupId/
+  // periods/:fiscalPeriodId/consolidated-split — **THE NCI SHARE OF
+  // PROFIT AND EQUITY** (the consolidated statements' ownership split
+  // computed READ-ONLY over the 034 machinery's OWN folds — the
+  // latest COMPLETED run's immutable snapshot; per member the parent
+  // share at 4dp HALF_UP + the NCI leg the exact complement; the
+  // eliminations ride the group plane as their own row;
+  // ADDITIVE-ONLY presentation) · GET /api/v1/ifrs/nci/
+  // goodwill-consistency — **THE PARTIAL-GOODWILL CONSISTENCY BOARD**
+  // (the read-only probe: every COMPLETED PARTIAL-election combination
+  // re-derived through the W-304 pure fold + the 066 register's own
+  // gross + the formalized ownership — the verdicts listed, never
+  // fabricated). On the 0265-seeded ifrs.nci.manage key (matrix §3.43
+  // — OWNER + ACCOUNTANT, the D-12 tenant-plane accountant-work law;
+  // the matrix binds the ownership register + the NCI split
+  // presentation + the partial-goodwill consistency probe to this key)
+  // + the family flag ifrs.ownership. ROUTE_PERMISSIONS 1,957 → 1,963
+  // (+6 — this wave's family; the standing pin sites re-anchored in
+  // the SAME increment).
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/nci/group-entities/:id/formalize",
+    permission: "ifrs.nci.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/nci/group-entities/:id/revoke",
+    permission: "ifrs.nci.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/nci/group-entities",
+    permission: "ifrs.nci.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/nci/group-entities/:id",
+    permission: "ifrs.nci.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/nci/groups/:groupId/periods/:fiscalPeriodId/consolidated-split",
+    permission: "ifrs.nci.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/nci/goodwill-consistency",
+    permission: "ifrs.nci.manage",
+  },
 ];
 
 /**

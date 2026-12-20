@@ -174,3 +174,108 @@ async function memberGlFingerprint(su: import("pg").Client): Promise<string> {
   );
   return JSON.stringify(result.rows);
 }
+
+// PHASE-067 (W-310 — T-09, CR-43, L2-16/IFRS 10/IFRS 3): **THE INV-026
+// EXTENSION — THE OWNERSHIP SPLIT** (the master plan's W-310 row: the
+// reconciliation tests extend with the ownership split; ADDITIVE test
+// extension only — the standing scenarios above untouched): the SAR
+// member's 80% ownership formalized through the W-310 ownership
+// register (the 0264 §3 additive columns — the D-05 evidence citation +
+// the DR-006 complement law), then the NCI share of profit and equity
+// presented over the completed run's OWN fold (the presentation reads
+// the machinery's immutable snapshot — never a second fold) and
+// reconciled back to it (Σ parent shares + Σ NCI shares + the
+// eliminations' group-plane effect == the consolidated fold's own
+// totals).
+
+describe("PHASE-067 W-310 · THE INV-026 EXTENSION — the ownership split over the completed run (the NCI presentation)", () => {
+  it("the SAR member at 80% splits 1,600 parent / 400 NCI on both profit and equity; the split reconciles to the run's own fold", async () => {
+    const { NciService } = await import("../../modules/ifrs/application/nci-service");
+    const { AuditService } = await import("../../modules/audit/api/audit");
+    const { DrizzleAuditStore } = await import("../../modules/audit/infrastructure/drizzle-audit.store");
+    const { findGroupMember } = await import(
+      "../../modules/consolidation/infrastructure/consolidation.store"
+    );
+    const nci = new NciService(new AuditService(new DrizzleAuditStore()));
+    const sarMember = await withTenant(OWNER_TENANT, () =>
+      findGroupMember(group.groupId, MEMBER_SAR),
+    );
+    expect(sarMember?.ownershipPercent).toBe("80.0000");
+
+    // THE OWNERSHIP FORMALIZATION ACT (the 0264 §3 additive columns —
+    // the honest NULLs before, the formalized NCI after).
+    const formalized = await withTenant(OWNER_TENANT, () =>
+      nci.formalizeOwnership(
+        sarMember!.id,
+        {
+          nciPercentage: "20",
+          ownershipEvidence:
+            "the shareholders' agreement §7 + the share register extract 2026-06-30 (the fixture ownership formalization)",
+        },
+        ACTOR,
+      ),
+    );
+    expect(formalized.nciPercentage).toBe("20.0000");
+    expect(formalized.ownershipEvidence).toContain("shareholders' agreement");
+    expect(formalized.ownershipFormalizedAt).not.toBeNull();
+
+    const run = await createAndExecuteRun();
+    expect(run.status).toBe("COMPLETED");
+    const presentation = await withTenant(OWNER_TENANT, () =>
+      nci.consolidatedSplit(group.groupId, periodId),
+    );
+    expect(presentation.runId).toBe(run.id);
+    expect(presentation.inv026.status).toBe("PASS");
+
+    // THE WORKED EXAMPLE: the SAR member's own extract (DR cash 2,000 /
+    // CR sales 2,000 SAR) splits 80/20 — parent 1,600 / NCI 400 on BOTH
+    // the profit and the equity (net-asset) contributions.
+    const sar = presentation.split.members.find(
+      (row) => row.memberTenantId === MEMBER_SAR,
+    )!;
+    expect(sar.formalized).toBe(true);
+    expect(sar.ownershipPercent).toBe("80.0000");
+    expect(sar.nciPercentage).toBe("20.0000");
+    expect(sar.profitContribution).toBe("2000.0000");
+    expect(sar.parentShareOfProfit).toBe("1600.0000");
+    expect(sar.nciShareOfProfit).toBe("400.0000");
+    expect(sar.equityContribution).toBe("2000.0000");
+    expect(sar.parentShareOfEquity).toBe("1600.0000");
+    expect(sar.nciShareOfEquity).toBe("400.0000");
+
+    // the un-formalized members present wholly at the parent share (the
+    // honest posture — never a fabricated split).
+    const usd = presentation.split.members.find(
+      (row) => row.memberTenantId === MEMBER_USD,
+    )!;
+    expect(usd.formalized).toBe(false);
+    expect(usd.nciShareOfProfit).toBe("0.0000");
+    expect(usd.nciShareOfEquity).toBe("0.0000");
+
+    // THE INV-026 EXTENSION RECONCILIATION: the split reconciles back
+    // to the completed run's OWN consolidated fold.
+    expect(presentation.split.reconciliation.profitStatus).toBe("PASS");
+    expect(presentation.split.reconciliation.equityStatus).toBe("PASS");
+    expect(presentation.split.totals.nciShareOfProfit).toBe("400.0000");
+    expect(presentation.split.totals.nciShareOfEquity).toBe("400.0000");
+    expect(presentation.split.reconciliation.profitLeft).toBe(
+      presentation.split.totals.consolidatedProfit,
+    );
+    expect(presentation.split.reconciliation.equityLeft).toBe(
+      presentation.split.totals.consolidatedEquity,
+    );
+    // THE IDENTITY (the reconciliation's own both sides, restated over
+    // the totals — Σ parent shares + Σ NCI shares + the eliminations'
+    // group-plane effect == the consolidated fold's own totals; every
+    // figure the presentation's own, never a re-derivation).
+    expect(presentation.split.reconciliation.profitLeft).toBe(
+      presentation.split.totals.consolidatedProfit,
+    );
+    expect(presentation.split.reconciliation.equityLeft).toBe(
+      presentation.split.totals.consolidatedEquity,
+    );
+    expect(presentation.split.totals.parentShareOfProfit).not.toBe(
+      presentation.split.totals.consolidatedProfit,
+    );
+  });
+});

@@ -1,0 +1,71 @@
+=== PHASE-067 W-310 (T-09 — the NCI register) GATES — 2026-12-20T03:55:53Z ===
+
+=== [1] pnpm check:permissions-drift (expect 503=503 UNCHANGED — no new keys this wave; the routes ride the 0265-seeded ifrs.nci.manage) ===
+
+> erp-platform@0.1.0 check:permissions-drift /home/z/ERP_Sys
+> tsx scripts/check-permissions-drift.ts
+
+[permissions-drift] OK — matrix 503 keys, seed 503 keys
+EXIT=0
+
+=== [2] pnpm check:id-ledger (expect 0 errors — G-85…G-88 + BR-114…BR-116 stay RESERVED, the claims bind ATOMIC with the W-314 goldens writer) ===
+
+> erp-platform@0.1.0 check:id-ledger /home/z/ERP_Sys
+> tsx scripts/check-id-ledger.ts
+
+[check-id-ledger] implemented: G 83 · INV 45 · BR 113 | reservations: 10 phases, 0 ids | phase docs scanned: 68 (95 claim ids, 2517 reference ids)
+[check-id-ledger] 0 errors, 0 warning(s) — OK
+EXIT=0
+
+=== [3] pnpm docs:validate (expect 35/35) ===
+PASS  4h. PHASE-026..034 present with 8 canonical headings
+PASS  4i. v2.0 cross-references registered (G-21..32, INV-023..26, BR-041..056, reports, perms, nav)
+PASS  8a. v3.0/v3.1 register + roadmap present (CR-01..CR-48, phases 035..068)
+PASS  8b. PHASE-035..068 present with 8 canonical headings + planned status
+PASS  8c. the three first-round audit reports + the two v3.1 layer files + the v3.2 residual file preserved under planning/gap-analysis/
+PASS  8d. v3.2 residual-layer artifacts (Layer-3 file R-01..R-15 + directive + CR-49..52 + roadmap §6.5/548)
+
+35/35 checks passed.
+EXIT=0
+
+=== [9] the i18n counts (the standing fast CLIs — untouched this wave, re-proven) ===
+
+> erp-platform@0.1.0 check:i18n-parity /home/z/ERP_Sys
+> tsx scripts/check-i18n-parity.ts
+
+== i18n key parity: ar=12072 keys, en=12072 keys ==
+ar/en catalogs at 100% key parity; no empty values.
+EXIT=0
+
+> erp-platform@0.1.0 check:mobile-i18n /home/z/ERP_Sys
+> tsx scripts/check-mobile-i18n-parity.ts
+
+== mobile i18n parity: ar=371 keys, en=371 keys ==
+ar/en mobile catalogs at 100% key parity; no empty values.
+EXIT=0
+
+=== [10] ROUTE_PERMISSIONS live recount (expect 1,963 with permission rows; the NCI family rows; PUBLIC/SESSION UNCHANGED) — 2026-12-20T03:56:03Z ===
+npm warn Unknown project config "hoist-pattern". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+ROUTE_PERMISSIONS rows with permission: 1963 (expect 1963)
+the ifrs family route rows: 141
+the nci family route rows: 6 (expect 6)
+SESSION_ROUTES rows: 74 (UNCHANGED)
+PUBLIC_ROUTES rows: 39 (UNCHANGED)
+EXIT=0
+
+=== [12] the error-filter registration (the W-186 same-increment law — the typed statuses registered at THIS wave) ===
+2872:    // PHASE-067 (W-310 — T-09): the NCI family's conflict set — the
+2924:    // PHASE-067 (W-310 — T-09): the NCI family's honest not-founds
+3100:    // PHASE-067 (W-310 — T-09): the NCI family's floors (422) — the
+EXIT=0 (the three dated W-310 registration blocks — the 409 conflict set incl. THE PARTIAL-GOODWILL CONSISTENCY GATE [D-07/D-10] + the registers' status floor + the 404 not-founds incl. the group-entity + 034 snapshot planes + the 422 floors incl. THE D-05 OWNERSHIP EVIDENCE LAW + THE DR-006 COMPLEMENT LAW + the band floors + the revoke no-op)
+
+=== [4] typecheck apps/api (the heap-2560 memory law) — recorded run 2026-12-20T03:57:13Z ===
+typecheck EXIT=0
+
+=== [5] lint the TWENTY-SIX touched TS files at the apps/api cwd (the W-302…W-309 precedent: the root eslint v9.39.5 flat config, invoked from the apps/api cwd via npx) — recorded run 2026-12-20T03:58:10Z ===
+eslint EXIT=0 — zero problems on the TWENTY-SIX touched TS files (the seven W-310 files + the two INV-026 extension suites + the fifteen re-anchored pin-site specs + the two standing infra registrations)
+
+=== [8] THE FULL API PACKAGE BATTERY (the standing wave gate — NODE_OPTIONS=--max-old-space-size=2560 timeout 570 pnpm test, the vitest run whole-package shape, apps/api cwd) — recorded run 2026-12-20T04:02:09Z (the full output lives in battery-api-w310.log; W-309: 186 files / 2,494 tests — +1 file/+21 tests: the new nci unit spec +18 and the consolidation-math ownership-split describe +3; the two __db__ suites — the nci DB spec 7/7 and the INV-026 DB extension 6/6 — ride the separate embedded-PG16 harness of db-spec-w310.log, the standing house shape) ===
+ Test Files  187 passed (187)
+      Tests  2515 passed (2515)
+EXIT=0

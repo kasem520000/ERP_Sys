@@ -1,0 +1,838 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+import {
+  computeConsolidatedLines,
+  type EliminationEffectLine,
+  type MemberExtractLine,
+} from "../../consolidation/application/consolidation-math";
+import {
+  computeNciSplit,
+  NCI_EVIDENCE_MAX_LENGTH,
+  NCI_PERCENTAGE_SHAPE,
+  nciEvidenceFloor,
+  NciService,
+  nciPercentageFloor,
+} from "../application/nci-service";
+import {
+  NciConsolidationRunNotFoundError,
+  NciGoodwillInconsistentError,
+  NciGroupEntityNotFoundError,
+  NciGroupEntityStatusInvalidError,
+  NciOwnershipComplementError,
+  NciOwnershipEvidenceRequiredError,
+  NciOwnershipInputInvalidError,
+  NciOwnershipNotFormalizedError,
+} from "../domain/ifrs-errors";
+import type { NciOwnershipRow, PartialCombinationRef } from "../infrastructure/nci.store";
+import { ROUTE_PERMISSIONS } from "../../../infra/auth/route-permissions";
+
+/**
+ * PHASE-067 (W-310 — T-09, CR-43, L2-16/IFRS 10/IFRS 3) · `nci.spec` —
+ * THE NCI family's unit battery (the unit law: no DB, no Nest container
+ * — the hyperinflation/actuarial spec precedent verbatim: the store
+ * plane faked, the service constructed direct with the audit mock):
+ *
+ * - (i) **THE PURE NCI SPLIT MATH** — the exact IFRS 10 presentation
+ *   arithmetic on frozen fixtures (the 80/20 worked example; the
+ *   complement law on the rounding case; the honest not-formalized
+ *   posture; the loss arm; the eliminations riding the group plane;
+ *   **THE INV-026 EXTENSION** — the ownership split reconciling back
+ *   to the machinery's own consolidated fold, and the FAIL posture on
+ *   a tampered fold);
+ * - (ii) **THE OWNERSHIP REGISTER** — the formalization act (the three
+ *   0264 §3 additive columns; **THE D-05 OWNERSHIP EVIDENCE LAW** +
+ *   the band/shape floors + **THE DR-006 COMPLEMENT LAW** + **THE
+ *   PARTIAL-GOODWILL CONSISTENCY GATE** — each the typed refusal with
+ *   ZERO writes) + the revoke act (the honest NULLs + the no-op
+ *   refusal) + the honest not-found/status floors;
+ * - (iii) **THE SPLIT PRESENTATION + THE GOODWILL BOARD** — the
+ *   presentation act over the 034 machinery's OWN snapshot (the
+ *   figures + the reconciliation) + its honest not-found + the
+ *   partial-goodwill consistency verdicts over the W-304 fold;
+ * - (iv) THE STANDING COUNT PIN (this wave's own site).
+ */
+
+// The mocked store plane (the hyperinflation.spec shape — the 0264 §3
+// columns' ONLY door + the read-only probes): every function faked;
+// the service's module-level import binds here.
+vi.mock("../infrastructure/nci.store", () => ({
+  listOwnershipBoard: vi.fn(),
+  findOwnershipRow: vi.fn(),
+  formalizeGroupEntityOwnership: vi.fn(),
+  revokeGroupEntityOwnership: vi.fn(),
+  findLatestCompletedSnapshot: vi.fn(),
+  listCompletedPartialCombinations: vi.fn(),
+  listCompletedPartialCombinationsForAcquiree: vi.fn(),
+}));
+
+// The W-304 fold's own probes (the goodwill board's read-only sources).
+vi.mock("../infrastructure/combination.store", () => ({
+  foldPpaTotals: vi.fn(),
+  findGroupEntityById: vi.fn(),
+}));
+
+vi.mock("../infrastructure/goodwill.store", () => ({
+  findGoodwillById: vi.fn(),
+}));
+
+import * as store from "../infrastructure/nci.store";
+import { foldPpaTotals } from "../infrastructure/combination.store";
+import { findGoodwillById } from "../infrastructure/goodwill.store";
+
+const listOwnershipBoardMock = vi.mocked(store.listOwnershipBoard);
+const findOwnershipRowMock = vi.mocked(store.findOwnershipRow);
+const formalizeGroupEntityOwnershipMock = vi.mocked(store.formalizeGroupEntityOwnership);
+const revokeGroupEntityOwnershipMock = vi.mocked(store.revokeGroupEntityOwnership);
+const findLatestCompletedSnapshotMock = vi.mocked(store.findLatestCompletedSnapshot);
+const listCompletedPartialCombinationsMock = vi.mocked(store.listCompletedPartialCombinations);
+const listCompletedPartialCombinationsForAcquireeMock = vi.mocked(
+  store.listCompletedPartialCombinationsForAcquiree,
+);
+const foldPpaTotalsMock = vi.mocked(foldPpaTotals);
+const findGoodwillByIdMock = vi.mocked(findGoodwillById);
+
+const ACTOR = "67100000-0000-4000-8000-0000000000aa";
+const ENTITY_ID = "67100000-0000-4000-8000-0000000000e1";
+const GROUP_ID = "67100000-0000-4000-8000-0000000000g1";
+const MEMBER_TENANT = "67100000-0000-4000-8000-0000000000m1";
+const OTHER_MEMBER = "67100000-0000-4000-8000-0000000000m2";
+const PERIOD_ID = "67100000-0000-4000-8000-0000000000p1";
+const RUN_ID = "67100000-0000-4000-8000-0000000000r1";
+const COMBINATION_ID = "67100000-0000-4000-8000-0000000000c1";
+const GOODWILL_ID = "67100000-0000-4000-8000-0000000000w1";
+
+const EVIDENCE =
+  "the shareholders' agreement §7 + the share register extract 2026-06-30 (the official registrar)";
+
+/** The frozen ownership-register row (the 034 machinery's own member
+ * row read through the ownership plane — the honest NULLs the register
+ * is born with). */
+function ownershipRow(overrides?: Partial<NciOwnershipRow>): NciOwnershipRow {
+  return {
+    id: ENTITY_ID,
+    groupId: GROUP_ID,
+    groupName: "Gulf Trading Group",
+    groupBaseCurrency: "SAR",
+    memberTenantId: MEMBER_TENANT,
+    memberName: "Group Member B (SAR)",
+    ownershipPercent: "80.0000",
+    nciPercentage: null,
+    ownershipEvidence: null,
+    ownershipFormalizedAt: null,
+    includeFrom: "2026-01-01",
+    status: "ACTIVE",
+    note: null,
+    noteAr: null,
+    version: 1,
+    createdAt: "2026-12-19T00:00:00.000Z",
+    updatedAt: "2026-12-19T00:00:00.000Z",
+    ...overrides,
+  };
+}
+
+/** The frozen SAR-member extract (its own translated statement in the
+ * consolidated fold — DR cash 2,000 / CR sales 2,000). */
+const SAR_EXTRACTS: MemberExtractLine[] = [
+  {
+    memberTenantId: MEMBER_TENANT,
+    accountCode: "1111",
+    accountType: "ASSET",
+    purposeKey: "CASH",
+    amounts: { debit: "2000.0000", credit: "0.0000" },
+  },
+  {
+    memberTenantId: MEMBER_TENANT,
+    accountCode: "4100",
+    accountType: "REVENUE",
+    purposeKey: "SALES_REVENUE",
+    amounts: { debit: "0.0000", credit: "2000.0000" },
+  },
+];
+
+/** The frozen USD-member extract (the translated statement — 1,000 USD
+ * cash at 3.75 → 3,750 SAR in the group currency). */
+const USD_EXTRACTS: MemberExtractLine[] = [
+  {
+    memberTenantId: OTHER_MEMBER,
+    accountCode: "1111",
+    accountType: "ASSET",
+    purposeKey: "CASH",
+    amounts: { debit: "3750.0000", credit: "0.0000" },
+  },
+  {
+    memberTenantId: OTHER_MEMBER,
+    accountCode: "4100",
+    accountType: "REVENUE",
+    purposeKey: "SALES_REVENUE",
+    amounts: { debit: "0.0000", credit: "3750.0000" },
+  },
+];
+
+/** The frozen elimination set (the P&L-bearing unrealized intercompany
+ * profit: DR the intercompany sales 300 / CR the cash-position asset
+ * 300 — the parent's consolidation books). */
+const ELIMINATIONS: EliminationEffectLine[] = [
+  {
+    eliminationId: "67100000-0000-4000-8000-0000000000x1",
+    eliminationNo: "EL-0001",
+    accountCode: "4100",
+    purposeKey: null,
+    amounts: { debit: "300.0000", credit: "0.0000" },
+  },
+  {
+    eliminationId: "67100000-0000-4000-8000-0000000000x1",
+    eliminationNo: "EL-0001",
+    accountCode: "1111",
+    purposeKey: null,
+    amounts: { debit: "0.0000", credit: "300.0000" },
+  },
+];
+
+/** The fresh NCI service with the audit mock. */
+function newHarness() {
+  const audit = { record: vi.fn() };
+  return { audit, service: new NciService(audit as never) };
+}
+
+beforeEach(() => {
+  vi.clearAllMocks();
+});
+
+// -- (i) the pure NCI split math ----------------------------------------------
+
+describe("PHASE-067 W-310 (i) — THE PURE NCI SPLIT MATH (the exact IFRS 10 presentation arithmetic)", () => {
+  it("THE 80/20 WORKED EXAMPLE — the formalized NCI splits the member's profit and equity contributions exactly", () => {
+    const consolidated = computeConsolidatedLines(SAR_EXTRACTS, []);
+    const result = computeNciSplit({
+      members: [
+        {
+          memberTenantId: MEMBER_TENANT,
+          memberName: "Group Member B (SAR)",
+          ownershipPercent: "80.0000",
+          nciPercentage: "20.0000",
+        },
+      ],
+      memberExtracts: SAR_EXTRACTS,
+      eliminations: [],
+      consolidated,
+    });
+    const member = result.members[0]!;
+    expect(member.profitContribution).toBe("2000.0000");
+    expect(member.equityContribution).toBe("2000.0000");
+    expect(member.parentShareOfProfit).toBe("1600.0000");
+    expect(member.nciShareOfProfit).toBe("400.0000");
+    expect(member.parentShareOfEquity).toBe("1600.0000");
+    expect(member.nciShareOfEquity).toBe("400.0000");
+    expect(member.formalized).toBe(true);
+    expect(result.totals.consolidatedProfit).toBe("2000.0000");
+    expect(result.totals.nciShareOfProfit).toBe("400.0000");
+    expect(result.totals.parentShareOfProfit).toBe("1600.0000");
+    expect(result.reconciliation.profitStatus).toBe("PASS");
+    expect(result.reconciliation.equityStatus).toBe("PASS");
+  });
+
+  it("THE COMPLEMENT LAW on the rounding case — the parent share rounds at 4dp HALF_UP, the NCI leg takes the EXACT complement (parent + NCI == the contribution, never a rounding residual)", () => {
+    const extracts: MemberExtractLine[] = [
+      {
+        memberTenantId: MEMBER_TENANT,
+        accountCode: "4100",
+        accountType: "REVENUE",
+        purposeKey: "SALES_REVENUE",
+        amounts: { debit: "0.0000", credit: "1000.0001" },
+      },
+    ];
+    const result = computeNciSplit({
+      members: [
+        {
+          memberTenantId: MEMBER_TENANT,
+          memberName: null,
+          ownershipPercent: "33.3333",
+          nciPercentage: "66.6667",
+        },
+      ],
+      memberExtracts: extracts,
+      eliminations: [],
+      consolidated: computeConsolidatedLines(extracts, []),
+    });
+    const member = result.members[0]!;
+    expect(member.profitContribution).toBe("1000.0001");
+    expect(member.parentShareOfProfit).toBe("333.3330");
+    expect(member.nciShareOfProfit).toBe("666.6671");
+    // parent + NCI == the contribution EXACTLY (the W-304 house ladder law).
+    expect(
+      Number(member.parentShareOfProfit) + Number(member.nciShareOfProfit),
+    ).toBeCloseTo(Number(member.profitContribution), 10);
+    expect(member.nciShareOfEquity).toBe("0.0000");
+  });
+
+  it("THE HONEST NOT-FORMALIZED POSTURE — a member without a formalized NCI presents wholly at the parent's share (never a fabricated split)", () => {
+    const result = computeNciSplit({
+      members: [
+        {
+          memberTenantId: MEMBER_TENANT,
+          memberName: null,
+          ownershipPercent: "100.0000",
+          nciPercentage: null,
+        },
+      ],
+      memberExtracts: SAR_EXTRACTS,
+      eliminations: [],
+      consolidated: computeConsolidatedLines(SAR_EXTRACTS, []),
+    });
+    const member = result.members[0]!;
+    expect(member.formalized).toBe(false);
+    expect(member.nciShareOfProfit).toBe("0.0000");
+    expect(member.nciShareOfEquity).toBe("0.0000");
+    expect(member.parentShareOfProfit).toBe("2000.0000");
+    expect(member.parentShareOfEquity).toBe("2000.0000");
+  });
+
+  it("THE LOSS ARM — the NCI share of a loss-making member is signed (the complement law holds on the negative contribution)", () => {
+    const extracts: MemberExtractLine[] = [
+      {
+        memberTenantId: MEMBER_TENANT,
+        accountCode: "4100",
+        accountType: "REVENUE",
+        purposeKey: "SALES_REVENUE",
+        amounts: { debit: "0.0000", credit: "1000.0000" },
+      },
+      {
+        memberTenantId: MEMBER_TENANT,
+        accountCode: "5100",
+        accountType: "EXPENSE",
+        purposeKey: "COGS",
+        amounts: { debit: "1500.0000", credit: "0.0000" },
+      },
+    ];
+    const result = computeNciSplit({
+      members: [
+        {
+          memberTenantId: MEMBER_TENANT,
+          memberName: null,
+          ownershipPercent: "80.0000",
+          nciPercentage: "20.0000",
+        },
+      ],
+      memberExtracts: extracts,
+      eliminations: [],
+      consolidated: computeConsolidatedLines(extracts, []),
+    });
+    const member = result.members[0]!;
+    expect(member.profitContribution).toBe("-500.0000");
+    expect(member.parentShareOfProfit).toBe("-400.0000");
+    expect(member.nciShareOfProfit).toBe("-100.0000");
+  });
+
+  it("THE ELIMINATIONS RIDE THE GROUP PLANE — the balanced G-32 intercompany elimination nets to zero on both measures; the P&L-bearing elimination carries its own signed effect", () => {
+    const balanced: EliminationEffectLine[] = [
+      {
+        eliminationId: "67100000-0000-4000-8000-0000000000x2",
+        eliminationNo: "EL-0002",
+        accountCode: "2130",
+        purposeKey: null,
+        amounts: { debit: "500.0000", credit: "0.0000" },
+      },
+      {
+        eliminationId: "67100000-0000-4000-8000-0000000000x2",
+        eliminationNo: "EL-0002",
+        accountCode: "1130",
+        purposeKey: null,
+        amounts: { debit: "0.0000", credit: "500.0000" },
+      },
+    ];
+    const extracts: MemberExtractLine[] = [
+      {
+        memberTenantId: MEMBER_TENANT,
+        accountCode: "2130",
+        accountType: "LIABILITY",
+        purposeKey: "AP_CONTROL",
+        amounts: { debit: "0.0000", credit: "500.0000" },
+      },
+      {
+        memberTenantId: OTHER_MEMBER,
+        accountCode: "1130",
+        accountType: "ASSET",
+        purposeKey: "AR_CONTROL",
+        amounts: { debit: "500.0000", credit: "0.0000" },
+      },
+    ];
+    const result = computeNciSplit({
+      members: [
+        { memberTenantId: MEMBER_TENANT, memberName: null, ownershipPercent: "100.0000", nciPercentage: null },
+        { memberTenantId: OTHER_MEMBER, memberName: null, ownershipPercent: "100.0000", nciPercentage: null },
+      ],
+      memberExtracts: extracts,
+      eliminations: balanced,
+      consolidated: computeConsolidatedLines(extracts, balanced),
+    });
+    expect(result.eliminations.profitEffect).toBe("0.0000");
+    expect(result.eliminations.netAssetEffect).toBe("0.0000");
+
+    const pnlResult = computeNciSplit({
+      members: [
+        { memberTenantId: MEMBER_TENANT, memberName: null, ownershipPercent: "80.0000", nciPercentage: "20.0000" },
+      ],
+      memberExtracts: SAR_EXTRACTS,
+      eliminations: ELIMINATIONS,
+      consolidated: computeConsolidatedLines(SAR_EXTRACTS, ELIMINATIONS),
+    });
+    expect(pnlResult.eliminations.profitEffect).toBe("-300.0000");
+    expect(pnlResult.eliminations.netAssetEffect).toBe("-300.0000");
+  });
+
+  it("**THE INV-026 EXTENSION** — the ownership split reconciles back to the machinery's own consolidated fold (Σ parent + Σ NCI + the eliminations effect == the consolidated totals)", () => {
+    const extracts = [...SAR_EXTRACTS, ...USD_EXTRACTS];
+    const consolidated = computeConsolidatedLines(extracts, ELIMINATIONS);
+    const result = computeNciSplit({
+      members: [
+        { memberTenantId: MEMBER_TENANT, memberName: "Group Member B (SAR)", ownershipPercent: "80.0000", nciPercentage: "20.0000" },
+        { memberTenantId: OTHER_MEMBER, memberName: "Group Member A (USD)", ownershipPercent: "100.0000", nciPercentage: null },
+      ],
+      memberExtracts: extracts,
+      eliminations: ELIMINATIONS,
+      consolidated,
+    });
+    // the consolidated fold's own profit: 2,000 + 3,750 − 300 = 5,450.
+    expect(result.totals.consolidatedProfit).toBe("5450.0000");
+    expect(result.totals.parentShareOfProfit).toBe("5350.0000");
+    expect(result.totals.nciShareOfProfit).toBe("400.0000");
+    expect(result.totals.consolidatedEquity).toBe("5450.0000");
+    expect(result.totals.parentShareOfEquity).toBe("5350.0000");
+    expect(result.totals.nciShareOfEquity).toBe("400.0000");
+    expect(result.reconciliation.profitStatus).toBe("PASS");
+    expect(result.reconciliation.equityStatus).toBe("PASS");
+    expect(result.reconciliation.profitLeft).toBe("5450.0000");
+    expect(result.reconciliation.profitRight).toBe("5450.0000");
+  });
+
+  it("THE FAIL POSTURE — a tampered consolidated fold is the honest FAIL (the split never silently drifts)", () => {
+    const extracts = [...SAR_EXTRACTS, ...USD_EXTRACTS];
+    const consolidated = computeConsolidatedLines(extracts, ELIMINATIONS);
+    const tampered = consolidated.map((line) =>
+      line.accountCode === "1111"
+        ? { ...line, amounts: { ...line.amounts, debit: "999999.0000" } }
+        : line,
+    );
+    const result = computeNciSplit({
+      members: [
+        { memberTenantId: MEMBER_TENANT, memberName: null, ownershipPercent: "80.0000", nciPercentage: "20.0000" },
+        { memberTenantId: OTHER_MEMBER, memberName: null, ownershipPercent: "100.0000", nciPercentage: null },
+      ],
+      memberExtracts: extracts,
+      eliminations: ELIMINATIONS,
+      consolidated: tampered,
+    });
+    expect(result.reconciliation.profitStatus).toBe("PASS");
+    expect(result.reconciliation.equityStatus).toBe("FAIL");
+  });
+});
+
+// -- (ii) the ownership register ------------------------------------------------
+
+describe("PHASE-067 W-310 (ii) — THE OWNERSHIP REGISTER (the 0264 §3 additive columns)", () => {
+  it("THE FORMALIZATION ACT writes EXACTLY the three additive columns (the D-05 evidence carried with the percentage) + the audit trail", async () => {
+    const harness = newHarness();
+    findOwnershipRowMock.mockResolvedValue(ownershipRow());
+    formalizeGroupEntityOwnershipMock.mockResolvedValue(
+      ownershipRow({
+        nciPercentage: "20.0000",
+        ownershipEvidence: EVIDENCE,
+        ownershipFormalizedAt: "2026-07-01",
+        version: 2,
+      }),
+    );
+    listCompletedPartialCombinationsForAcquireeMock.mockResolvedValue([]);
+
+    const row = await harness.service.formalizeOwnership(
+      ENTITY_ID,
+      { nciPercentage: "20", ownershipEvidence: EVIDENCE, ownershipFormalizedAt: "2026-07-01" },
+      ACTOR,
+    );
+
+    expect(row.nciPercentage).toBe("20.0000");
+    expect(row.ownershipEvidence).toBe(EVIDENCE);
+    expect(row.ownershipFormalizedAt).toContain("2026-07-01");
+    expect(formalizeGroupEntityOwnershipMock).toHaveBeenCalledTimes(1);
+    expect(formalizeGroupEntityOwnershipMock.mock.calls[0]![0]).toBe(ENTITY_ID);
+    const write = formalizeGroupEntityOwnershipMock.mock.calls[0]![1]!;
+    expect(write.nciPercentage).toBe("20");
+    expect(write.ownershipEvidence).toBe(EVIDENCE);
+    expect(write.ownershipFormalizedAt).toBe("2026-07-01");
+    expect(harness.audit.record).toHaveBeenCalledTimes(1);
+    expect(harness.audit.record.mock.calls[0]![0]).toMatchObject({
+      action: "ifrs.nci_ownership_formalized",
+      entityId: ENTITY_ID,
+    });
+  });
+
+  it("**THE D-05 OWNERSHIP EVIDENCE LAW** — no formalized NCI without its cited ownership evidence (the typed refusal, ZERO writes)", async () => {
+    const harness = newHarness();
+    findOwnershipRowMock.mockResolvedValue(ownershipRow());
+    await expect(
+      harness.service.formalizeOwnership(
+        ENTITY_ID,
+        { nciPercentage: "20", ownershipEvidence: "   " },
+        ACTOR,
+      ),
+    ).rejects.toBeInstanceOf(NciOwnershipEvidenceRequiredError);
+    expect(formalizeGroupEntityOwnershipMock).not.toHaveBeenCalled();
+    expect(harness.audit.record).not.toHaveBeenCalled();
+  });
+
+  it("the band + shape + date floors (strictly between 0 and 100; the canonical percentage; the real ISO date — each the typed refusal with ZERO writes)", async () => {
+    const harness = newHarness();
+    findOwnershipRowMock.mockResolvedValue(ownershipRow());
+    for (const bad of ["0", "0.0000", "100", "100.0000", "150", "-5", "abc", "12.34567", "20,5"]) {
+      await expect(
+        harness.service.formalizeOwnership(
+          ENTITY_ID,
+          { nciPercentage: bad, ownershipEvidence: EVIDENCE },
+          ACTOR,
+        ),
+      ).rejects.toBeInstanceOf(NciOwnershipInputInvalidError);
+    }
+    await expect(
+      harness.service.formalizeOwnership(
+        ENTITY_ID,
+        { nciPercentage: "20", ownershipEvidence: EVIDENCE, ownershipFormalizedAt: "2026-13-01" },
+        ACTOR,
+      ),
+    ).rejects.toBeInstanceOf(NciOwnershipInputInvalidError);
+    await expect(
+      harness.service.formalizeOwnership(
+        ENTITY_ID,
+        { nciPercentage: "20", ownershipEvidence: "x".repeat(NCI_EVIDENCE_MAX_LENGTH + 1) },
+        ACTOR,
+      ),
+    ).rejects.toBeInstanceOf(NciOwnershipInputInvalidError);
+    expect(formalizeGroupEntityOwnershipMock).not.toHaveBeenCalled();
+    expect(NCI_PERCENTAGE_SHAPE.test("66.6667")).toBe(true);
+    expect(nciPercentageFloor(" 20 ")).toBe("20");
+    expect(nciEvidenceFloor(`  ${EVIDENCE}  `)).toBe(EVIDENCE);
+  });
+
+  it("**THE DR-006 COMPLEMENT LAW** — ownership_percent stays the single ownership source; a non-complement NCI is the typed refusal with ZERO writes", async () => {
+    const harness = newHarness();
+    findOwnershipRowMock.mockResolvedValue(ownershipRow({ ownershipPercent: "80.0000" }));
+    await expect(
+      harness.service.formalizeOwnership(
+        ENTITY_ID,
+        { nciPercentage: "25", ownershipEvidence: EVIDENCE },
+        ACTOR,
+      ),
+    ).rejects.toMatchObject({
+      code: "NCI_OWNERSHIP_COMPLEMENT",
+    });
+    expect(NciOwnershipComplementError).toBeDefined();
+    expect(formalizeGroupEntityOwnershipMock).not.toHaveBeenCalled();
+
+    // the honest pass: the exact complement reaches the write.
+    listCompletedPartialCombinationsForAcquireeMock.mockResolvedValue([]);
+    formalizeGroupEntityOwnershipMock.mockResolvedValue(
+      ownershipRow({ nciPercentage: "20.0000", ownershipEvidence: EVIDENCE, version: 2 }),
+    );
+    await expect(
+      harness.service.formalizeOwnership(
+        ENTITY_ID,
+        { nciPercentage: "20.0000", ownershipEvidence: EVIDENCE },
+        ACTOR,
+      ),
+    ).resolves.toMatchObject({ nciPercentage: "20.0000" });
+    expect(formalizeGroupEntityOwnershipMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("**THE PARTIAL-GOODWILL CONSISTENCY GATE** — the acquiree of a COMPLETED PARTIAL-arm combination never formalizes a drifted NCI (the 066-anchored fact; the typed refusal with ZERO residue)", async () => {
+    const harness = newHarness();
+    const partialCombination: PartialCombinationRef = {
+      id: COMBINATION_ID,
+      code: "BC-W310-01",
+      acquirerEntityId: "67100000-0000-4000-8000-0000000000e0",
+      acquireeEntityId: ENTITY_ID,
+      acquisitionDate: "2026-07-01",
+      cashConsideration: "8000000.0000",
+      equityConsideration: "2000000.0000",
+      otherConsideration: "0.0000",
+      contingentConsiderationFv: "500000.0000",
+      nciPercentageAtAcquisition: "20.0000",
+      goodwillMethod: "PARTIAL",
+      goodwillRecordId: GOODWILL_ID,
+      status: "COMPLETED",
+    };
+    findOwnershipRowMock.mockResolvedValue(
+      ownershipRow({ ownershipPercent: "75.0000" }),
+    );
+    listCompletedPartialCombinationsForAcquireeMock.mockResolvedValue([partialCombination]);
+
+    await expect(
+      harness.service.formalizeOwnership(
+        ENTITY_ID,
+        { nciPercentage: "25", ownershipEvidence: EVIDENCE },
+        ACTOR,
+      ),
+    ).rejects.toMatchObject({
+      code: "NCI_GOODWILL_INCONSISTENT",
+      details: { combinationCode: "BC-W310-01", nciAtAcquisition: "20.0000", nciPercentage: "25" },
+    });
+    expect(NciGoodwillInconsistentError).toBeDefined();
+    expect(formalizeGroupEntityOwnershipMock).not.toHaveBeenCalled();
+    expect(harness.audit.record).not.toHaveBeenCalled();
+
+    // the matching NCI (the 066-anchored acquisition-time split) passes.
+    findOwnershipRowMock.mockResolvedValue(ownershipRow({ ownershipPercent: "80.0000" }));
+    formalizeGroupEntityOwnershipMock.mockResolvedValue(
+      ownershipRow({ nciPercentage: "20.0000", ownershipEvidence: EVIDENCE, version: 2 }),
+    );
+    await expect(
+      harness.service.formalizeOwnership(
+        ENTITY_ID,
+        { nciPercentage: "20", ownershipEvidence: EVIDENCE },
+        ACTOR,
+      ),
+    ).resolves.toMatchObject({ nciPercentage: "20.0000" });
+
+    // a zero-NCI-at-acquisition combination ran the FULL arm — the gate
+    // never fabricates a PARTIAL constraint.
+    listCompletedPartialCombinationsForAcquireeMock.mockResolvedValue([
+      { ...partialCombination, nciPercentageAtAcquisition: null },
+    ]);
+    await expect(
+      harness.service.formalizeOwnership(
+        ENTITY_ID,
+        { nciPercentage: "20", ownershipEvidence: EVIDENCE },
+        ACTOR,
+      ),
+    ).resolves.toMatchObject({ nciPercentage: "20.0000" });
+  });
+
+  it("THE REVOKE ACT — the honest return to the not-yet-formalized NULLs (the three columns; the audit trail); the no-op refusal when nothing is formalized", async () => {
+    const harness = newHarness();
+    findOwnershipRowMock.mockResolvedValue(
+      ownershipRow({ nciPercentage: "20.0000", ownershipEvidence: EVIDENCE, version: 2 }),
+    );
+    revokeGroupEntityOwnershipMock.mockResolvedValue(ownershipRow({ version: 3 }));
+
+    const row = await harness.service.revokeOwnership(ENTITY_ID, ACTOR);
+    expect(row.nciPercentage).toBeNull();
+    expect(row.ownershipEvidence).toBeNull();
+    expect(row.ownershipFormalizedAt).toBeNull();
+    expect(revokeGroupEntityOwnershipMock).toHaveBeenCalledTimes(1);
+    expect(harness.audit.record).toHaveBeenCalledTimes(1);
+    expect(harness.audit.record.mock.calls[0]![0]).toMatchObject({
+      action: "ifrs.nci_ownership_revoked",
+    });
+
+    findOwnershipRowMock.mockResolvedValue(ownershipRow());
+    await expect(harness.service.revokeOwnership(ENTITY_ID, ACTOR)).rejects.toMatchObject({
+      code: "NCI_OWNERSHIP_NOT_FORMALIZED",
+    });
+    expect(NciOwnershipNotFormalizedError).toBeDefined();
+  });
+
+  it("the honest floors — the unknown entity the typed not-found; the non-ACTIVE membership the status floor (both ZERO writes)", async () => {
+    const harness = newHarness();
+    findOwnershipRowMock.mockResolvedValue(undefined);
+    await expect(
+      harness.service.formalizeOwnership(
+        ENTITY_ID,
+        { nciPercentage: "20", ownershipEvidence: EVIDENCE },
+        ACTOR,
+      ),
+    ).rejects.toMatchObject({ code: "NCI_GROUP_ENTITY_NOT_FOUND" });
+    await expect(harness.service.revokeOwnership(ENTITY_ID, ACTOR)).rejects.toMatchObject({
+      code: "NCI_GROUP_ENTITY_NOT_FOUND",
+    });
+    await expect(harness.service.ownershipRow(ENTITY_ID)).rejects.toBeInstanceOf(
+      NciGroupEntityNotFoundError,
+    );
+
+    findOwnershipRowMock.mockResolvedValue(ownershipRow({ status: "RETIRED" }));
+    await expect(
+      harness.service.formalizeOwnership(
+        ENTITY_ID,
+        { nciPercentage: "20", ownershipEvidence: EVIDENCE },
+        ACTOR,
+      ),
+    ).rejects.toMatchObject({
+      code: "NCI_GROUP_ENTITY_STATUS_INVALID",
+      details: { status: "RETIRED" },
+    });
+    expect(NciGroupEntityStatusInvalidError).toBeDefined();
+    expect(formalizeGroupEntityOwnershipMock).not.toHaveBeenCalled();
+    expect(revokeGroupEntityOwnershipMock).not.toHaveBeenCalled();
+  });
+});
+
+// -- (iii) the split presentation + the goodwill board ---------------------------
+
+describe("PHASE-067 W-310 (iii) — THE SPLIT PRESENTATION + THE PARTIAL-GOODWILL BOARD", () => {
+  it("THE PRESENTATION ACT — the split computed READ-ONLY over the 034 machinery's OWN snapshot (the figures + the reconciliation carried with the machinery's meta)", async () => {
+    const harness = newHarness();
+    const extracts = [...SAR_EXTRACTS, ...USD_EXTRACTS];
+    findLatestCompletedSnapshotMock.mockResolvedValue({
+      id: RUN_ID,
+      groupId: GROUP_ID,
+      fiscalPeriodId: PERIOD_ID,
+      status: "COMPLETED",
+      completedAt: "2026-12-01T00:00:00.000Z",
+      snapshot: {
+        runId: RUN_ID,
+        groupId: GROUP_ID,
+        fiscalPeriodId: PERIOD_ID,
+        periodEndDate: "2026-11-30",
+        group: { name: "Gulf Trading Group", nameAr: "مجموعة الخليج التجارية", baseCurrency: "SAR" },
+        members: [
+          { memberTenantId: MEMBER_TENANT, memberName: "Group Member B (SAR)", ownershipPercent: "80.0000" },
+          { memberTenantId: OTHER_MEMBER, memberName: "Group Member A (USD)", ownershipPercent: "100.0000" },
+        ],
+        memberExtracts: extracts,
+        eliminations: ELIMINATIONS,
+        consolidated: computeConsolidatedLines(extracts, ELIMINATIONS),
+        inv026: { status: "PASS" },
+      },
+    });
+    listOwnershipBoardMock.mockResolvedValue([
+      ownershipRow({ nciPercentage: "20.0000", ownershipEvidence: EVIDENCE, version: 2 }),
+      ownershipRow({
+        id: "67100000-0000-4000-8000-0000000000e2",
+        memberTenantId: OTHER_MEMBER,
+        memberName: "Group Member A (USD)",
+        ownershipPercent: "100.0000",
+        includeFrom: null,
+      }),
+    ]);
+
+    const presentation = await harness.service.consolidatedSplit(GROUP_ID, PERIOD_ID);
+    expect(presentation.runId).toBe(RUN_ID);
+    expect(presentation.groupName).toBe("Gulf Trading Group");
+    expect(presentation.baseCurrency).toBe("SAR");
+    expect(presentation.periodEndDate).toBe("2026-11-30");
+    expect(presentation.inv026.status).toBe("PASS");
+    expect(presentation.split.totals.consolidatedProfit).toBe("5450.0000");
+    expect(presentation.split.totals.nciShareOfProfit).toBe("400.0000");
+    expect(presentation.split.totals.parentShareOfProfit).toBe("5350.0000");
+    const sar = presentation.split.members.find(
+      (member) => member.memberTenantId === MEMBER_TENANT,
+    )!;
+    expect(sar.formalized).toBe(true);
+    expect(sar.nciShareOfProfit).toBe("400.0000");
+    expect(sar.nciShareOfEquity).toBe("400.0000");
+    const usd = presentation.split.members.find(
+      (member) => member.memberTenantId === OTHER_MEMBER,
+    )!;
+    expect(usd.formalized).toBe(false);
+    expect(usd.nciShareOfProfit).toBe("0.0000");
+    expect(presentation.split.reconciliation.profitStatus).toBe("PASS");
+    expect(presentation.split.reconciliation.equityStatus).toBe("PASS");
+    expect(findLatestCompletedSnapshotMock).toHaveBeenCalledWith(GROUP_ID, PERIOD_ID);
+  });
+
+  it("THE PRESENTATION'S HONEST NOT-FOUND — no COMPLETED run for the group + period is the typed refusal (the split reads snapshots, never live member books)", async () => {
+    const harness = newHarness();
+    findLatestCompletedSnapshotMock.mockResolvedValue(undefined);
+    await expect(harness.service.consolidatedSplit(GROUP_ID, PERIOD_ID)).rejects.toMatchObject({
+      code: "NCI_CONSOLIDATION_RUN_NOT_FOUND",
+    });
+    expect(NciConsolidationRunNotFoundError).toBeDefined();
+  });
+
+  it("THE PARTIAL-GOODWILL CONSISTENCY BOARD — the verdicts over the W-304 pure fold + the 066 register + the formalized ownership (never fabricated)", async () => {
+    const harness = newHarness();
+    listCompletedPartialCombinationsMock.mockResolvedValue([
+      {
+        id: COMBINATION_ID,
+        code: "BC-W310-01",
+        acquirerEntityId: "67100000-0000-4000-8000-0000000000e0",
+        acquireeEntityId: ENTITY_ID,
+        acquisitionDate: "2026-07-01",
+        cashConsideration: "8000000.0000",
+        equityConsideration: "2000000.0000",
+        otherConsideration: "0.0000",
+        contingentConsiderationFv: "500000.0000",
+        nciPercentageAtAcquisition: "20.0000",
+        goodwillMethod: "PARTIAL",
+        goodwillRecordId: GOODWILL_ID,
+        status: "COMPLETED",
+      },
+      {
+        id: "67100000-0000-4000-8000-0000000000c2",
+        code: "BC-W310-02",
+        acquirerEntityId: "67100000-0000-4000-8000-0000000000e0",
+        acquireeEntityId: "67100000-0000-4000-8000-0000000000e3",
+        acquisitionDate: "2026-08-01",
+        cashConsideration: "500000.0000",
+        equityConsideration: "0.0000",
+        otherConsideration: "0.0000",
+        contingentConsiderationFv: "0.0000",
+        nciPercentageAtAcquisition: "20.0000",
+        goodwillMethod: "PARTIAL",
+        goodwillRecordId: null,
+        status: "COMPLETED",
+      },
+    ]);
+    foldPpaTotalsMock.mockImplementation(async (combinationId: string) =>
+      combinationId === COMBINATION_ID
+        ? {
+            assetsFv: "4700000.0000",
+            liabilitiesFv: "1000000.0000",
+            netIdentifiableAssets: "3700000.0000",
+            originalCount: 3,
+            reversedCount: 0,
+          }
+        : {
+            assetsFv: "2000000.0000",
+            liabilitiesFv: "1000000.0000",
+            netIdentifiableAssets: "1000000.0000",
+            originalCount: 2,
+            reversedCount: 0,
+          },
+    );
+    findGoodwillByIdMock.mockResolvedValue({ grossAmount: "7540000.0000" } as never);
+    findOwnershipRowMock.mockImplementation(async (entityId: string) =>
+      entityId === ENTITY_ID
+        ? ownershipRow({ nciPercentage: "20.0000", ownershipEvidence: EVIDENCE, version: 2 })
+        : undefined,
+    );
+
+    const board = await harness.service.goodwillConsistencyBoard();
+    expect(board).toHaveLength(2);
+
+    // the consistent row: the W-304 PARTIAL fold recomputes goodwill
+    // 10,500,000 − (3,700,000 × 80%) = 7,540,000 — the 066 register's
+    // own gross — and the acquiree's formalized NCI matches.
+    const consistent = board[0]!;
+    expect(consistent.arm).toBe("PARTIAL");
+    expect(consistent.computedGoodwill).toBe("7540000.0000");
+    expect(consistent.computedNciShare).toBe("740000.0000");
+    expect(consistent.registerGoodwill).toBe("7540000.0000");
+    expect(consistent.goodwillVerdict).toBe("CONSISTENT");
+    expect(consistent.ownershipVerdict).toBe("CONSISTENT");
+    expect(consistent.acquiree.formalized).toBe(true);
+
+    // the bargain arm: NO goodwill record (a bargain purchase creates
+    // none — the verdict never fabricates a reconciliation).
+    const bargain = board[1]!;
+    expect(bargain.computedGoodwill).toBe("0.0000");
+    expect(bargain.computedNciShare).toBe("200000.0000");
+    expect(bargain.goodwillVerdict).toBe("NO_GOODWILL_RECORD");
+    expect(bargain.ownershipVerdict).toBe("NOT_FORMALIZED");
+
+    // the drifted verdicts: a register gross that disagrees with the
+    // W-304 fold + a formalized NCI that drifts from the acquisition
+    // fact (both listed, never fabricated).
+    findGoodwillByIdMock.mockResolvedValue({ grossAmount: "9999999.0000" } as never);
+    findOwnershipRowMock.mockImplementation(async () =>
+      ownershipRow({ ownershipPercent: "75.0000", nciPercentage: "25.0000", version: 2 }),
+    );
+    const drifted = await harness.service.goodwillConsistencyBoard();
+    expect(drifted[0]!.goodwillVerdict).toBe("INCONSISTENT");
+    expect(drifted[0]!.ownershipVerdict).toBe("INCONSISTENT");
+  });
+});
+
+// -- (iv) the standing count pin --------------------------------------------------
+
+describe("PHASE-067 W-310 (iv) — THE STANDING COUNT PIN", () => {
+  it("ROUTE_PERMISSIONS 1,963 (this wave's band)", () => {
+    expect(ROUTE_PERMISSIONS).toHaveLength(1_963); // PHASE-067 (W-310 — T-09, dated 2026-12-20): 1,957 → 1,963 — the NCI family's six routes (THE OWNERSHIP FORMALIZATION ACT [the three 0264 §3 additive columns: the NCI percentage + the D-05 ownership evidence citation + the formalization date; the DR-006 complement law + the partial-goodwill consistency gate] + THE REVOKE ACT [the honest NULLs] + THE OWNERSHIP BOARD + the single row read + THE NCI SHARE OF PROFIT AND EQUITY [the consolidated split over the 034 machinery's own folds, additive-only] + THE PARTIAL-GOODWILL CONSISTENCY BOARD on ifrs.nci.manage + the family flag ifrs.ownership) — re-anchored in the SAME increment that adds the rows // PHASE-067 (W-309 — T-08, dated 2026-12-20): 1,949 → 1,957 — the hyperinflation family's eight routes (the index-series register's five [THE AUTHORING ACT — the cited official designation D-08 + the cited official-statistics source D-05 · THE INDEX BOARD · the single series read · THE DESIGNATION ACT — the one-active-per-currency supersede ladder · the RETIRED terminal] + THE BOUNDED RESTATEMENT RUN ACT [the D-08/BR-115 designation gate + the G-88 net-monetary gain/loss posting through the engine] + THE APPEND-ONLY RUN-HISTORY BOARD + the single run read on ifrs.hyperinflation.manage + the family flag ifrs.ownership) — re-anchored in the SAME increment that adds the rows
+  });
+});
