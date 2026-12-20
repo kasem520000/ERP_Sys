@@ -392,6 +392,14 @@ import { ifrsProvisionMovementsContract } from "./ifrs/provision-movements.contr
 import { ifrsImpairmentSummaryContract } from "./ifrs/impairment-summary.contract";
 import { ifrsGoingConcernContract } from "./ifrs/going-concern.contract";
 import { ifrsEclMatrixContract } from "./ifrs/ecl-matrix.contract";
+// PHASE-067 (W-312 — T-11, D-14, dated 2026-12-20): the FIVE ownership
+// disclosure contracts — the 067 registers' own read surfaces (the
+// W-295 disclosure-pack pattern verbatim).
+import { ifrsCombinationNoteContract } from "./ifrs/combination-note.contract";
+import { ifrsSbpExpenseContract } from "./ifrs/sbp-expense.contract";
+import { ifrsDbPlanPositionContract } from "./ifrs/db-plan-position.contract";
+import { ifrsNciStatementContract } from "./ifrs/nci-statement.contract";
+import { ifrsXbrlValidationContract } from "./ifrs/xbrl-validation.contract";
 
 export const REPORT_CONTRACTS: readonly ReportContract[] = Object.freeze([
   // §1 financial statements
@@ -794,6 +802,18 @@ export const REPORT_CONTRACTS: readonly ReportContract[] = Object.freeze([
   ifrsImpairmentSummaryContract,
   ifrsGoingConcernContract,
   ifrsEclMatrixContract,
+  // PHASE-067 (W-312 — T-11, D-14, dated 2026-12-20): the IFRS-ownership
+  // disclosure pack — the FIVE 067 report contracts over the module's
+  // own registers (the registry 169 → 174, ALL PIN SITES TOGETHER at the
+  // wave; the window 70 → 75 declared — the five 067 ifrs data-source
+  // modules register at 71…75): all tenant-plane, all on
+  // ifrs.disclosures.read (NO new key), every figure the ifrs module's
+  // own registers + services (the DATA-SLOT law).
+  ifrsCombinationNoteContract,
+  ifrsSbpExpenseContract,
+  ifrsDbPlanPositionContract,
+  ifrsNciStatementContract,
+  ifrsXbrlValidationContract,
 ]);
 
 export { validateRegistry, registrySnapshot, searchRegistrySnapshot } from "./runtime";

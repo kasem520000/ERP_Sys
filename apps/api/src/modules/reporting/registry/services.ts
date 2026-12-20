@@ -103,6 +103,24 @@ import { RelatedPartyService } from "../../ifrs/application/related-party-servic
 import { EclService } from "../../ifrs/application/ecl-service";
 import { ImpairmentService } from "../../ifrs/application/impairment-service";
 import { GoingConcernService } from "../../ifrs/application/going-concern-service";
+// PHASE-067 (W-312 — T-11, D-14, dated 2026-12-20): the ownership
+// disclosure query surface (the FIVE 067 report contracts' own reads —
+// the module's own combination/PPA/contingent + goodwill registers ·
+// the SBP plans/grants schedules · the DB-plan positions + the
+// versioned actuarial assumptions · the NCI ownership/consistency/
+// split reads · the XBRL run ledger; the module services injected by
+// the locator, the W-295 disclosure precedent's own shape).
+import { IfrsOwnershipDisclosureQueriesService } from "./ifrs/ownership-disclosure-queries";
+import { CombinationService } from "../../ifrs/application/combination-service";
+import { ContingentConsiderationService } from "../../ifrs/application/contingent-consideration-service";
+import { GoodwillService } from "../../ifrs/application/goodwill-service";
+import { SbpService } from "../../ifrs/application/sbp-service";
+import { DbPlansService } from "../../ifrs/application/db-plans-service";
+import { ActuarialService } from "../../ifrs/application/actuarial-service";
+import { NciService } from "../../ifrs/application/nci-service";
+import { XbrlService } from "../../ifrs/application/xbrl-service";
+import { FilesService } from "../../files/application/files.service";
+import { S3FilesStore } from "../../files/infrastructure/s3-files.store";
 import { SegmentStatementsService } from "../../accounting/application/segment-statements.service";
 import { ForecastService } from "../../treasury/application/forecast-service";
 import { CashPositionService } from "../../treasury/application/position-service";
@@ -329,6 +347,18 @@ export interface ReportingServices {
    * run-snapshot reads; the module services injected by the locator,
    * the pipeline-forecast precedent's own direct-construction graph). */
   ifrsDisclosureQueries: IfrsDisclosureQueriesService;
+  /** PHASE-067 (W-312 — T-11, D-14, dated 2026-12-20) · the ownership
+   * disclosure query surface — the FIVE 067 report contracts' own reads
+   * (the W-303/W-304/W-305 combination + PPA + contingent registers
+   * walked with the 066 goodwill landing + the consolidation entry's
+   * own journal · the W-306 SBP grants board with the schedule's own
+   * recognized/remaining split · the W-307/W-308 DB-plan positions with
+   * the versioned ACTIVE assumptions + the read-only payroll EOS feed ·
+   * the W-310 NCI ownership register + the partial-goodwill consistency
+   * probe + the 034 presentation split · the W-311 XBRL run ledger with
+   * the export postures; the module services injected by the locator,
+   * the W-295 disclosure precedent's own direct-construction graph). */
+  ifrsOwnershipDisclosureQueries: IfrsOwnershipDisclosureQueriesService;
   /** PHASE-053 (W-64 — T-15, dated 2026-12-04) · the accounting-depth
    * query surface — the segment statements machinery (the W-55
    * engine the two segment contracts read VERBATIM, zero parallel
@@ -501,6 +531,27 @@ export function reportingServices(): ReportingServices {
           new EclService(audit, posting),
           new ImpairmentService(audit, posting),
           new GoingConcernService(audit),
+        );
+      })(),
+      // PHASE-067 (W-312 — T-11, D-14, dated 2026-12-20): the ownership
+      // disclosure surface — the module's own services composed by the
+      // locator (the same direct-construction graph the __db__/ifrs
+      // fixtures build: the combination + contingent + goodwill + SBP +
+      // DB-plan + actuarial + NCI readers over the standing engine, the
+      // XBRL service over the files module's own store — the export act
+      // never rides the disclosure reads, the runBoard walk only).
+      ifrsOwnershipDisclosureQueries: (() => {
+        const audit = new AuditService(new DrizzleAuditStore());
+        const posting = new PostingService(audit, new PartnerSubledgerService());
+        return new IfrsOwnershipDisclosureQueriesService(
+          new CombinationService(audit),
+          new ContingentConsiderationService(audit, posting),
+          new GoodwillService(audit),
+          new SbpService(audit, posting),
+          new DbPlansService(audit, posting),
+          new ActuarialService(audit),
+          new NciService(audit),
+          new XbrlService(audit, new FilesService(new S3FilesStore())),
         );
       })(),
       // PHASE-053 (W-64 — T-15, dated 2026-12-04): the depth surfaces —

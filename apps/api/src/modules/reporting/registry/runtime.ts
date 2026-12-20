@@ -95,6 +95,11 @@ const SOURCE_MODULES: readonly DataSourceModule[] = [
   "ifrs_impairment", // PHASE-066 (W-295 — T-09, D-11, dated 2026-12-19): the ifrs module's IAS 36 surface (impairment_tests — the append-only result-row ledger read through the module's own ImpairmentService.listTests · the cgus + assets target briefs joined from the registers' own rows) — the ifrs.impairment-summary contract's own surface
   "ifrs_going_concern", // PHASE-066 (W-295 — T-09, D-11, dated 2026-12-19): the ifrs module's IAS 1 surface (going_concern_assessments — the structured period-close assessment read through the module's own GoingConcernService.listAssessments + the fiscal_periods brief joined from the register's own row) — the ifrs.going-concern contract's own surface
   "ifrs_ecl", // PHASE-066 (W-295 — T-09, D-11, dated 2026-12-19): the ifrs module's IFRS 9 surface (ecl_rates — the BR-113 evidenced-rate register + ecl_runs — the append-only run ledger with the matrix snapshots, both read through the module's own EclService.previewMatrix/listRuns/movementSchedule reads over the D-13 SQL-side aging fold) — the ifrs.ecl-matrix contract's own surface, never a second aging derivation
+  "ifrs_combinations", // PHASE-067 (W-312 — T-11, D-14, dated 2026-12-20): the ifrs module's IFRS 3 surface (business_combinations — the header register with the consideration breakdown + ppa_allocations — the W-304 posting engine's own fold + the 0260 contingent fields with the IFRS 3.32 class + the 066 goodwill register's gross landing + the consolidation entry's own journal entry) read verbatim by the ifrs.combination-note contract through the module's own CombinationService.worksheet + ContingentConsiderationService + GoodwillService reads — the DATA-SLOT law, zero parallel computation
+  "ifrs_sbp", // PHASE-067 (W-312 — T-11, D-14, dated 2026-12-20): the ifrs module's IFRS 2 surface (sbp_plans + sbp_grants with the engine's OWN journal links — the grants board with the posted-slice progress fold + the per-grant schedule's recognized/remaining split + the cash-settled liability fold) read verbatim by the ifrs.sbp.expense contract through the module's own SbpService.listGrants/grantSchedule reads — the DATA-SLOT law, zero parallel computation
+  "ifrs_db_plans", // PHASE-067 (W-312 — T-11, D-14, dated 2026-12-20): the ifrs module's IAS 19 surface (db_plans + actuarial_assumptions — the versioned sourced register's own ACTIVE read + actuarial_runs — the append-only run history + the read-only payroll EOS feed [D-16 — the feed, never a duplication]) read verbatim by the ifrs.db-plan-position contract through the module's own DbPlansService.planPosition + ActuarialService.activeAssumption reads — the DATA-SLOT law, zero parallel computation
+  "ifrs_nci", // PHASE-067 (W-312 — T-11, D-14, dated 2026-12-20): the ifrs module's IFRS 10 surface (group_entities — the 0264 §3 additive ownership columns over the 034 machinery's own membership, the honest NULLs rendering + the W-304 partial-goodwill consistency probe over the 066 register + the 034 snapshot presentation split) read verbatim by the ifrs.nci.statement contract through the module's own NciService.ownershipBoard/goodwillConsistencyBoard/consolidatedSplit reads — the DATA-SLOT law, zero parallel computation
+  "ifrs_xbrl", // PHASE-067 (W-312 — T-11, D-14, dated 2026-12-20): the ifrs module's XBRL surface (xbrl_mappings — the statement line → taxonomy concept register + xbrl_tagged_facts_runs — the append-only run ledger with the frozen validation reports and the 0264 §2 export-gate status) read verbatim by the ifrs.xbrl.validation contract through the module's own XbrlService.runBoard read — the DATA-SLOT law, zero parallel computation
 ];
 
 const dataSourceSchema = z.object({
@@ -109,12 +114,28 @@ const dataSourceSchema = z.object({
  * REPORT_CATALOG §1) or snake_case (the industry catalog keys the template
  * manifests pin verbatim — `retail.imei_register`, industries/reports
  * §Catalog; PHASE-015). One separator style per segment run; the domain
- * and subject shapes are otherwise identical.
+ * and subject shapes are otherwise identical. PHASE-067 (W-312 — T-11,
+ * D-14, dated 2026-12-20): the one-dot law WIDENS to the optional dotted
+ * middle segment — '<domain>.<sub>.<subject>', at most two dots — because
+ * the master plan §2 W-312 row's own report-key letters name
+ * `ifrs.sbp.expense` · `ifrs.nci.statement` · `ifrs.xbrl.validation`
+ * (the dotted sub-domain subject, the standard's own name preserved;
+ * hyphenating it would blur IFRS 2/IFRS 10/XBRL's own terms). The
+ * DECLARED widening at the wave, never a silent drift — the 169 standing
+ * one-dot keys unchanged; the catch itself came from the [6a] re-anchor
+ * meta-tests' boot validation refusing the three two-dot ids before any
+ * spec-side run, fixed at the law itself (the W-189 all-pin-sites law
+ * held: every authored pin, catalog row, and DB-spec assertion keeps the
+ * master plan's own letters verbatim).
  */
-const REPORT_KEY_PATTERN = /^[a-z0-9]+([_-][a-z0-9]+)*\.[a-z0-9]+([_-][a-z0-9]+)*$/;
+const REPORT_KEY_PATTERN =
+  /^[a-z0-9]+([_-][a-z0-9]+)*(\.[a-z0-9]+([_-][a-z0-9]+)*){1,2}$/;
 
 const contractShapeSchema = z.object({
-  id: z.string().regex(REPORT_KEY_PATTERN, "kebab- or snake-case '<domain>.<subject>'"),
+  id: z.string().regex(
+    REPORT_KEY_PATTERN,
+    "kebab- or snake-case '<domain>.<subject>' (optional dotted '<domain>.<sub>.<subject>')",
+  ),
   version: z.number().int().min(1),
   title: bilingualSchema,
   category: z.enum(CATEGORIES as [ReportCategory, ...ReportCategory[]]),
@@ -316,9 +337,48 @@ const MODULE_DATA_PHASE: Readonly<Record<DataSourceModule, number>> = Object.fre
   // contract; the fifth of the five ifrs disclosure registration slots —
   // the window's own head 70 per the master plan §0b's own letter "the
   // window 65 → 70".
+  ifrs_combinations: 71, // PHASE-067 (W-312 — T-11, D-14, dated 2026-12-20):
+  // the ifrs module's IFRS 3 surface (business_combinations headers + the
+  // ppa_allocations fold + the 0260 contingent fields + the 066 goodwill
+  // register's gross landing + the consolidation entry's own journal)
+  // read verbatim by the ifrs.combination-note contract through the
+  // module's own CombinationService.worksheet/ContingentConsiderationService/
+  // GoodwillService reads; the first of the five 067 ownership disclosure
+  // registration slots — the window 70 → 75 declared at T-11's wave per
+  // the master plan §0b's own letter "the window 70 → 75" (the 060/063/
+  // 064/065/066 widening precedent: the declared registration phase,
+  // never a silent count drift).
+  ifrs_sbp: 72, // PHASE-067 (W-312 — T-11, D-14, dated 2026-12-20): the
+  // ifrs module's IFRS 2 surface (sbp_plans + sbp_grants with the engine's
+  // OWN journal links — the grants board + the per-grant schedule's
+  // recognized/remaining split + the cash-settled liability fold) read
+  // verbatim by the ifrs.sbp.expense contract; the second of the five
+  // 067 ownership disclosure registration slots.
+  ifrs_db_plans: 73, // PHASE-067 (W-312 — T-11, D-14, dated 2026-12-20): the
+  // ifrs module's IAS 19 surface (db_plans + the versioned actuarial
+  // assumptions register's own ACTIVE read + the append-only run history
+  // + the read-only payroll EOS feed [D-16]) read verbatim by the
+  // ifrs.db-plan-position contract through the module's own
+  // DbPlansService.planPosition computation; the third of the five 067
+  // ownership disclosure registration slots.
+  ifrs_nci: 74, // PHASE-067 (W-312 — T-11, D-14, dated 2026-12-20): the
+  // ifrs module's IFRS 10 surface (group_entities — the 0264 §3 additive
+  // ownership columns over the 034 machinery's own membership + the
+  // W-304 partial-goodwill consistency probe over the 066 register + the
+  // 034 snapshot presentation split) read verbatim by the ifrs.nci.statement
+  // contract through the module's own NciService reads; the fourth of the
+  // five 067 ownership disclosure registration slots.
+  ifrs_xbrl: 75, // PHASE-067 (W-312 — T-11, D-14, dated 2026-12-20): the
+  // ifrs module's XBRL surface (xbrl_mappings — the statement line →
+  // taxonomy concept register + xbrl_tagged_facts_runs — the append-only
+  // run ledger with the frozen validation reports and the 0264 §2
+  // export-gate status) read verbatim by the ifrs.xbrl.validation contract
+  // through the module's own XbrlService.runBoard read; the fifth of the
+  // five 067 ownership disclosure registration slots — the window's own
+  // head 75 per the master plan §0b's own letter "the window 70 → 75".
 });
 
-const REGISTERED_PHASE_WINDOW = 70; // PHASE-013 window, widened by the
+const REGISTERED_PHASE_WINDOW = 75; // PHASE-013 window, widened by the
 // delivering phases that registered contracts over real query surfaces:
 // 15 (industry reports) + 16 (the POS set) + 17 (distribution) + 18
 // (manufacturing) + 19 (CRM) + 26 (fixed assets) + 27 (notes/installments) +
@@ -394,7 +454,23 @@ const REGISTERED_PHASE_WINDOW = 70; // PHASE-013 window, widened by the
 // MODULE_DATA_PHASE the same increment — the master plan §0b's own
 // letter "the window 65 → 70" and the W-295 row's own number, declared,
 // never silent; ALL FIVE contracts tenant-plane per the D-11 plane-marker
-// law, every one riding the 0253-seeded ifrs.disclosures.read key).
+// law, every one riding the 0253-seeded ifrs.disclosures.read key) + 75
+// (the PHASE-067 declaration — the W-312 widening, dated 2026-12-20: the
+// FIVE 067 ownership disclosure contracts register over the ifrs module's
+// own 0260…0264 registers (business_combinations + ppa_allocations + the
+// contingent fields + the 066 goodwill register's gross landing · sbp_plans
+// + sbp_grants with the engine's OWN journal links · db_plans + the
+// versioned actuarial assumptions register + the append-only run history +
+// the read-only payroll EOS feed · group_entities — the 0264 §3 additive
+// ownership columns + the W-304 partial-goodwill consistency probe + the
+// 034 snapshot presentation split · xbrl_mappings + the append-only
+// xbrl_tagged_facts_runs ledger with the frozen validation reports); the
+// five 067 ifrs data-source modules register at their own consecutive
+// slots 71…75 in MODULE_DATA_PHASE the same increment — the master plan
+// §0b's own letter "the window 70 → 75" and the W-312 row's own number,
+// declared, never silent; ALL FIVE contracts tenant-plane per the D-14
+// plane-marker law, every one riding the 0253-seeded ifrs.disclosures.read
+// key — NO new key).
 
 /** Financial reports must carry the §11 minimum assertion set (§16 checklist). */
 const FINANCIAL_MINIMUM_ASSERTIONS: Readonly<Record<string, readonly string[]>> = Object.freeze({

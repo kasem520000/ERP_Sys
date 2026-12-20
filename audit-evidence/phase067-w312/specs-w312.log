@@ -1,0 +1,290 @@
+=== PHASE-067 W-312 specs — the EIGHTEEN re-anchored pin sites — 2026-12-20T06:22:09Z ===
+
+--- [6a] the THREE unit-plane re-anchor specs standalone (consolidation-contracts + report-pack-wiring + reporting-unit — the 169 → 174 / 70 → 75 pin re-anchors; these also ride the [8] battery) ---
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+ ❯ src/modules/reporting/__tests__/reporting-unit.spec.ts (42 tests | 1 failed) 97ms
+   × registry meta-tests (boot validation, §2) > the 146 frozen contracts validate against the known-permission catalog 20ms
+     → expected false to be true // Object.is equality
+   ✓ registry meta-tests (boot validation, §2) > snapshot exposes id + permission for navigation and includes the trial balance 1ms
+   ✓ registry meta-tests (boot validation, §2) > a malformed contract (no dataSources) fails validation 1ms
+   ✓ registry meta-tests (boot validation, §2) > a duplicate report id fails validation with the duplicate named 0ms
+   ✓ registry meta-tests (boot validation, §2) > an unknown required permission fails validation 0ms
+   ✓ registry meta-tests (boot validation, §2) > a financial contract missing a §11 minimum assertion fails with the id named 0ms
+   ✓ report cache (§6) > paramsHash is deterministic regardless of key order (nested too) 1ms
+   ✓ report cache (§6) > cacheKey separates tenants for identical report params 0ms
+   ✓ report cache (§6) > entries expire after their TTL (as-of semantics use the declared TTL) 2ms
+   ✓ report cache (§6) > 'current' semantics cap the TTL at 60 s regardless of the declared TTL 1ms
+   ✓ report cache (§6) > cacheTtlSeconds 0 means no caching 0ms
+   ✓ report cache (§6) > ledger events drop exactly the affected tenant's entries 0ms
+   ✓ report cache (§6) > invalidateTenantEntries returns the dropped count 1ms
+   ✓ scope intersection (§5) > tenant-wide grants scope down to the requested branches without narrowing 0ms
+   ✓ scope intersection (§5) > a branch-scoped user requesting all branches is intersected down to the grants 0ms
+   ✓ scope intersection (§5) > a request beyond the grants is narrowed to the intersection 0ms
+   ✓ scope intersection (§5) > assertContractPermission denies without the grant and passes with it 1ms
+   ✓ assertion engine (§1 — exact-decimal, tolerance 0) > assertExact passes on exact equality and carries the compared values 0ms
+   ✓ assertion engine (§1 — exact-decimal, tolerance 0) > assertExact fails on any drift with the compared values persisted 0ms
+   ✓ assertion engine (§1 — exact-decimal, tolerance 0) > assertionStatus aggregates: one FAIL makes the run FAIL 0ms
+   ✓ assertion engine (§1 — exact-decimal, tolerance 0) > tb assertions compare the declared totals with the stable ids 1ms
+   ✓ assertion engine (§1 — exact-decimal, tolerance 0) > glEntryBalance passes on an empty unbalanced set and names the offenders otherwise 0ms
+   ✓ assertion engine (§1 — exact-decimal, tolerance 0) > bsCurrentYearOnce composes closing + YTD and compares to the presented line 0ms
+   ✓ assertion engine (§1 — exact-decimal, tolerance 0) > isTbTie / cfCashTie / ledgerTie keep their §11 identities 0ms
+   ✓ tafqit fixtures (PRINTING_AND_EXPORT §2) > SAR zero renders the canonical zero phrase 0ms
+   ✓ tafqit fixtures (PRINTING_AND_EXPORT §2) > SAR 12,500 — the documented example — reads ألفاً وخمسمائة مع المفرد 0ms
+   ✓ tafqit fixtures (PRINTING_AND_EXPORT §2) > SAR 2,000.50 — dual thousands, 11–99 minor takes the singular هللة 0ms
+   ✓ tafqit fixtures (PRINTING_AND_EXPORT §2) > KWD 1.234 — 3-dp minor unit, noun-first singular major, singular فلس after 234 0ms
+   ✓ tafqit fixtures (PRINTING_AND_EXPORT §2) > BHD 2.500 — the dual major form, hundreds-singular minor 0ms
+   ✓ tafqit fixtures (PRINTING_AND_EXPORT §2) > OMR 10.250 — 3–10 takes the plural major, 250 takes the singular minor 0ms
+   ✓ tafqit fixtures (PRINTING_AND_EXPORT §2) > SAR 15 — 11–99 keeps the accusative singular the original engine got right 0ms
+   ✓ tafqit fixtures (PRINTING_AND_EXPORT §2) > SAR 3.05 — plural major and plural minor for the 3–10 band 0ms
+   ✓ tafqit fixtures (PRINTING_AND_EXPORT §2) > negative amounts carry the سالب prefix with the same agreement 0ms
+   ✓ tafqit fixtures (PRINTING_AND_EXPORT §2) > USD 100.25 in English 0ms
+   ✓ tafqit fixtures (PRINTING_AND_EXPORT §2) > EUR 3.07 in English 0ms
+   ✓ tafqit fixtures (PRINTING_AND_EXPORT §2) > USD zero in English 0ms
+   ✓ CSV export contract (§5) > renders UTF-8 BOM + locale header + RFC4180 quoting + CRLF + assertion footer 0ms
+   ✓ CSV export contract (§5) > the header row follows the run locale 0ms
+   ✓ XLSX export contract (§4) > locale ar → RTL sheet view, no formulas, single Report sheet 50ms
+   ✓ XLSX export contract (§4) > locale en → LTR sheet view 14ms
+   ✓ render pool + footer furniture (§3) > the semaphore bounds concurrency at max and releases waiters in order 0ms
+   ✓ render pool + footer furniture (§3) > the Chromium footer template carries the page-number placeholders per locale 0ms
+ ❯ src/modules/consolidation/__tests__/consolidation-contracts.spec.ts (6 tests | 1 failed) 39ms
+   × PHASE-034 · the consolidation report contracts (REPORT_CATALOG §10) > the 86-contract registry validates against the known-permission catalog 35ms
+     → expected [ …(3) ] to deeply equal []
+   ✓ PHASE-034 · the consolidation report contracts (REPORT_CATALOG §10) > the four §10 keys are registered verbatim with consolidation.reports.view 1ms
+   ✓ PHASE-034 · the consolidation report contracts (REPORT_CATALOG §10) > every consolidated statement asserts INV-026 block-on-fail + the group-view label 1ms
+   ✓ PHASE-034 · the consolidation report contracts (REPORT_CATALOG §10) > statements read snapshots — the consolidation module is the declared source 1ms
+   ✓ PHASE-034 · the consolidation report contracts (REPORT_CATALOG §10) > the eliminations-log drills ONLY into the parent's books (journal route) 0ms
+   ✓ PHASE-034 · the consolidation report contracts (REPORT_CATALOG §10) > exports: statements PDF·XLSX·CSV per the catalog rows; the log XLSX·CSV 0ms
+ ✓ src/modules/reporting/__tests__/report-pack-wiring.spec.ts (5 tests) 11ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/modules/consolidation/__tests__/consolidation-contracts.spec.ts > PHASE-034 · the consolidation report contracts (REPORT_CATALOG §10) > the 86-contract registry validates against the known-permission catalog
+AssertionError: expected [ …(3) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "report contract ifrs.sbp.expense failed validation: id: kebab- or snake-case '<domain>.<subject>'",
++   "report contract ifrs.nci.statement failed validation: id: kebab- or snake-case '<domain>.<subject>'",
++   "report contract ifrs.xbrl.validation failed validation: id: kebab- or snake-case '<domain>.<subject>'",
++ ]
+
+ ❯ src/modules/consolidation/__tests__/consolidation-contracts.spec.ts:261:27
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/modules/reporting/__tests__/reporting-unit.spec.ts > registry meta-tests (boot validation, §2) > the 146 frozen contracts validate against the known-permission catalog
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/modules/reporting/__tests__/reporting-unit.spec.ts:318:23
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 1 passed (3)
+      Tests  2 failed | 51 passed (53)
+   Start at  06:22:09
+   Duration  9.16s (transform 3.03s, setup 0ms, collect 8.45s, tests 147ms, environment 0ms, prepare 156ms)
+
+EXIT=1
+
+--- [6a] THE CATCH + THE FIX + THE RE-RUN: the first [6a] run FAILED — the registry boot validation refused THREE of the FIVE new contract ids (ifrs.sbp.expense · ifrs.nci.statement · ifrs.xbrl.validation) against the standing one-dot REPORT_KEY_PATTERN (PHASE-015's '<domain>.<subject>' law) — the master plan §2 W-312 row's own letters name the dotted keys, so the minimal fix widened the LAW at its two homes (runtime.ts REPORT_KEY_PATTERN — the optional dotted middle segment, at most two dots, dated comment — + the REPORT_CATALOG §1 Naming law line), keeping every authored pin/catalog row/DB-spec assertion verbatim; the re-run below is the verdict ---
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+ ✓ src/modules/reporting/__tests__/reporting-unit.spec.ts (42 tests) 89ms
+ ✓ src/modules/consolidation/__tests__/consolidation-contracts.spec.ts (6 tests) 19ms
+ ✓ src/modules/reporting/__tests__/report-pack-wiring.spec.ts (5 tests) 5ms
+
+ Test Files  3 passed (3)
+      Tests  53 passed (53)
+   Start at  06:24:39
+   Duration  9.67s (transform 3.39s, setup 0ms, collect 8.92s, tests 114ms, environment 0ms, prepare 172ms)
+
+EXIT=0
+
+--- [6b] the FIFTEEN __db__ re-anchor pin-site specs standalone on the embedded PG16 harness (the vitest.db.config.ts singleFork shape — one PG boot, sequential; the 169 → 174 / 70 → 75 re-anchors; these also ride the standing DB suite, NOT the [8] unit battery — the W-311 house split) ---
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... ok
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-20 06:25:04.427 UTC [7677] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-20 06:25:04.427 UTC [7677] LOG:  listening on IPv6 address "::1", port 45925
+2026-12-20 06:25:04.427 UTC [7677] LOG:  listening on IPv4 address "127.0.0.1", port 45925
+
+2026-12-20 06:25:04.427 UTC [7677] LOG:  listening on Unix socket "/tmp/.s.PGSQL.45925"
+
+2026-12-20 06:25:04.428 UTC [7680] LOG:  database system was shut down at 2026-12-20 06:25:04 UTC
+
+2026-12-20 06:25:04.430 UTC [7677] LOG:  database system is ready to accept connections
+
+(node:7841) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/__db__/reporting/industry-018.spec.ts (11 tests) 832ms
+2026-12-20 06:25:16.970 UTC [7884] ERROR:  new row violates row-level security policy for table "payment_links"
+2026-12-20 06:25:16.970 UTC [7884] STATEMENT:  INSERT INTO payment_links (id, tenant_id, link_no, invoice_id, provider_id, provider_ref, url, link_token, amount, currency_code, status, expires_at)
+	        VALUES ($1, $2, 'PL-9999-999999', $3, 'sandbox', 'forged-ref', 'https://forged.test/x', $4, 1.0000, 'SAR', 'ISSUED', now() + interval '30 days')
+
+2026-12-20 06:25:16.981 UTC [7885] ERROR:  new row violates row-level security policy for table "payment_provider_events"
+2026-12-20 06:25:16.981 UTC [7885] STATEMENT:  INSERT INTO payment_provider_events (id, tenant_id, provider_id, provider_event_id, link_id, event_type, payload, signature_valid, status)
+	        VALUES ($1, $2, 'sandbox', 'evt_forged_pp_1', $3, 'payment.paid', '{}', true, 'RECEIVED')
+
+2026-12-20 06:25:16.991 UTC [7886] ERROR:  new row violates row-level security policy for table "commerce_channel_connections"
+2026-12-20 06:25:16.991 UTC [7886] STATEMENT:  INSERT INTO commerce_channel_connections (id, tenant_id, connection_no, platform, store_name, store_url, access_token_ciphertext, access_token_iv, access_token_tag, status)
+	        VALUES ($1, $2, 'CC-9999-999999', 'salla', 'Forged Store', NULL, 'forgedcipher', 'forgediv00', 'forgedtag0', 'CONNECTED')
+
+2026-12-20 06:25:16.997 UTC [7887] ERROR:  new row violates row-level security policy for table "store_order_staging"
+2026-12-20 06:25:16.997 UTC [7887] STATEMENT:  INSERT INTO store_order_staging (id, tenant_id, connection_id, channel_order_id, order_date, currency_code, total_amount, raw, match_status, idempotency_key)
+	        VALUES ($1, $2, $3, 'PP-FORGED-1', now(), 'SAR', 1.0000, '{}', 'PENDING', 'forged-key')
+
+2026-12-20 06:25:17.004 UTC [7888] ERROR:  new row violates row-level security policy for table "carrier_shipments"
+2026-12-20 06:25:17.004 UTC [7888] STATEMENT:  INSERT INTO carrier_shipments (id, tenant_id, shipment_no, carrier, invoice_id, rate_quote, rate_amount, rate_currency, service_name, weight_grams, status)
+	        VALUES ($1, $2, 'CS-9999-999999', 'dhl', $3, '{}', 1.0000, 'SAR', 'FORGED', 100, 'QUOTED')
+
+2026-12-20 06:25:17.010 UTC [7889] ERROR:  new row violates row-level security policy for table "carrier_shipment_events"
+2026-12-20 06:25:17.010 UTC [7889] STATEMENT:  INSERT INTO carrier_shipment_events (id, tenant_id, shipment_id, milestone, milestone_description, occurred_at, raw)
+	        VALUES ($1, $2, $3, 'forged.milestone', 'forged', now(), '{}')
+
+2026-12-20 06:25:17.015 UTC [7890] ERROR:  new row violates row-level security policy for table "bank_feed_imports"
+2026-12-20 06:25:17.015 UTC [7890] STATEMENT:  INSERT INTO bank_feed_imports (id, tenant_id, import_no, source, cash_account_id, period_start, period_end, file_name, file_hash, format, line_count, status)
+	        VALUES ($1, $2, 'BF-9999-999999', 'agg.forged', $3, '2026-06-01', '2026-06-30', 'forged.csv', $4, 'csv', 0, 'FETCHING')
+
+2026-12-20 06:25:17.045 UTC [7894] ERROR:  permission denied for table payment_links
+2026-12-20 06:25:17.045 UTC [7894] STATEMENT:  DELETE FROM payment_links WHERE id = $1
+
+2026-12-20 06:25:17.051 UTC [7895] ERROR:  permission denied for table payment_provider_events
+2026-12-20 06:25:17.051 UTC [7895] STATEMENT:  DELETE FROM payment_provider_events WHERE tenant_id = $1
+
+2026-12-20 06:25:17.058 UTC [7896] ERROR:  permission denied for table commerce_channel_connections
+2026-12-20 06:25:17.058 UTC [7896] STATEMENT:  DELETE FROM commerce_channel_connections WHERE id = $1
+
+2026-12-20 06:25:17.064 UTC [7897] ERROR:  permission denied for table carrier_shipments
+2026-12-20 06:25:17.064 UTC [7897] STATEMENT:  DELETE FROM carrier_shipments WHERE id = $1
+
+2026-12-20 06:25:17.070 UTC [7898] ERROR:  permission denied for table carrier_shipment_events
+2026-12-20 06:25:17.070 UTC [7898] STATEMENT:  DELETE FROM carrier_shipment_events WHERE id = $1
+
+2026-12-20 06:25:17.076 UTC [7899] ERROR:  permission denied for table store_order_staging
+2026-12-20 06:25:17.076 UTC [7899] STATEMENT:  DELETE FROM store_order_staging WHERE id = $1
+
+2026-12-20 06:25:17.082 UTC [7900] ERROR:  permission denied for table bank_feed_imports
+2026-12-20 06:25:17.082 UTC [7900] STATEMENT:  DELETE FROM bank_feed_imports WHERE id = $1
+
+ ✓ src/__db__/payments/proof-pack.db.spec.ts (15 tests) 798ms
+ ✓ src/__db__/reporting/industry-019.spec.ts (11 tests) 631ms
+ ✓ src/__db__/ifrs/disclosure-reports.db.spec.ts (8 tests) 739ms
+ ✓ src/__db__/governance/reports.db.spec.ts (7 tests) 265ms
+ ✓ src/__db__/localization/yemen-worksheets.db.spec.ts (6 tests) 123ms
+ ✓ src/__db__/cmms/cmms-reports.db.spec.ts (8 tests) 338ms
+ ✓ src/__db__/quality/quality-reviews-hazards.db.spec.ts (8 tests) 192ms
+2026-12-20 06:25:20.339 UTC [8014] ERROR:  new row violates row-level security policy for table "api_keys"
+2026-12-20 06:25:20.339 UTC [8014] STATEMENT:  INSERT INTO api_keys (id, tenant_id, key_no, key_prefix, key_hash, name, scopes, rate_limit_tier, status) VALUES ($1, $2, 'K-999', 'erp_live_x', 'hash', 'forged', '{}', 'BUSINESS', 'ACTIVE')
+
+2026-12-20 06:25:20.345 UTC [8015] ERROR:  new row violates row-level security policy for table "api_ip_allowlists"
+2026-12-20 06:25:20.345 UTC [8015] STATEMENT:  INSERT INTO api_ip_allowlists (id, tenant_id, api_key_id, ip_address) VALUES ($1, $2, $3, '203.0.113.9')
+
+2026-12-20 06:25:20.351 UTC [8016] ERROR:  new row violates row-level security policy for table "api_usage_counters"
+2026-12-20 06:25:20.351 UTC [8016] STATEMENT:  INSERT INTO api_usage_counters (id, tenant_id, api_key_id, window_start, window_seconds, call_count) VALUES ($1, $2, $3, now(), 60, 1)
+
+2026-12-20 06:25:20.357 UTC [8017] ERROR:  new row violates row-level security policy for table "webhook_endpoints"
+2026-12-20 06:25:20.357 UTC [8017] STATEMENT:  INSERT INTO webhook_endpoints (id, tenant_id, endpoint_no, url, event_types, secret_ciphertext, secret_iv, secret_tag, status) VALUES ($1, $2, 'WH-999', 'https://forged.test/x', '{}', 'c', 'i', 't', 'ACTIVE')
+
+2026-12-20 06:25:20.363 UTC [8018] ERROR:  new row violates row-level security policy for table "webhook_deliveries"
+2026-12-20 06:25:20.363 UTC [8018] STATEMENT:  INSERT INTO webhook_deliveries (id, tenant_id, endpoint_id, seq, event_type, entity_type, entity_id, payload, attempts, status) VALUES ($1, $2, $3, 1, 'partner.updated', 'partner', $4, '{}', 0, 'PENDING')
+
+2026-12-20 06:25:20.388 UTC [8022] ERROR:  permission denied for table webhook_deliveries
+2026-12-20 06:25:20.388 UTC [8022] STATEMENT:  DELETE FROM webhook_deliveries WHERE id = $1
+
+2026-12-20 06:25:20.394 UTC [8023] ERROR:  permission denied for table api_keys
+2026-12-20 06:25:20.394 UTC [8023] STATEMENT:  DELETE FROM api_keys WHERE id = $1
+
+ ✓ src/__db__/api_platform/proof-pack.db.spec.ts (12 tests) 200ms
+ ✓ src/__db__/accounting/depth-reports.db.spec.ts (10 tests) 296ms
+ ✓ src/__db__/ai/activity-report.db.spec.ts (5 tests) 48ms
+ ✓ src/__db__/trade/trade-reports.db.spec.ts (7 tests) 116ms
+ ✓ src/__db__/localization/season-comparison.db.spec.ts (5 tests) 67ms
+ ✓ src/__db__/analytics/reports.db.spec.ts (6 tests) 170ms
+ ✓ src/__db__/reporting/golden.spec.ts (6 tests) 251ms
+
+ Test Files  15 passed (15)
+      Tests  125 passed (125)
+   Start at  06:25:03
+   Duration  18.54s (transform 4.08s, setup 0ms, collect 7.39s, tests 5.06s, environment 0ms, prepare 52ms)
+
+2026-12-20 06:25:22.181 UTC [7677] LOG:  received fast shutdown request
+
+2026-12-20 06:25:22.181 UTC [7677] LOG:  aborting any active transactions
+2026-12-20 06:25:22.182 UTC [8035] FATAL:  terminating connection due to administrator command
+2026-12-20 06:25:22.182 UTC [8044] FATAL:  terminating connection due to administrator command
+2026-12-20 06:25:22.182 UTC [8034] FATAL:  terminating connection due to administrator command
+2026-12-20 06:25:22.183 UTC [8032] FATAL:  terminating connection due to administrator command
+
+2026-12-20 06:25:22.184 UTC [8031] FATAL:  terminating connection due to administrator command
+2026-12-20 06:25:22.187 UTC [7677] LOG:  background worker "logical replication launcher" (PID 7683) exited with exit code 1
+
+2026-12-20 06:25:22.189 UTC [7678] LOG:  shutting down
+
+2026-12-20 06:25:22.189 UTC [7678] LOG:  checkpoint starting: shutdown immediate
+
+(node:7841) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(node:7841) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-12-20 06:25:22.228 UTC [7678] LOG:  checkpoint complete: wrote 5370 buffers (32.8%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.027 s, sync=0.012 s, total=0.040 s; sync files=4193, longest=0.001 s, average=0.001 s; distance=43945 kB, estimate=43945 kB; lsn=0/3FC8E80, redo lsn=0/3FC8E80
+
+2026-12-20 06:25:22.237 UTC [7677] LOG:  database system is shut down
+
+EXIT=0

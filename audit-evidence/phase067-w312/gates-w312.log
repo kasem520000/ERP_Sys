@@ -1,0 +1,137 @@
+=== PHASE-067 W-312 (T-11 — the disclosure contracts) GATES — 2026-12-20T06:20:40Z ===
+
+=== [1] pnpm check:permissions-drift (expect 503=503 UNCHANGED — the FIVE 067 ownership disclosure contracts ride the 0253-seeded ifrs.disclosures.read, NO new key — ten contracts on the ONE key) ===
+
+> erp-platform@0.1.0 check:permissions-drift /home/z/ERP_Sys
+> tsx scripts/check-permissions-drift.ts
+
+[permissions-drift] OK — matrix 503 keys, seed 503 keys
+EXIT=0
+
+=== [2] pnpm check:id-ledger (expect 0 errors — G-85…G-88 + BR-114…BR-116 stay RESERVED, the claims bind ATOMIC with the W-314 goldens writer) ===
+
+> erp-platform@0.1.0 check:id-ledger /home/z/ERP_Sys
+> tsx scripts/check-id-ledger.ts
+
+[check-id-ledger] implemented: G 83 · INV 45 · BR 113 | reservations: 10 phases, 0 ids | phase docs scanned: 68 (95 claim ids, 2517 reference ids)
+[check-id-ledger] 0 errors, 0 warning(s) — OK
+EXIT=0
+
+=== [3] pnpm docs:validate (expect 35/35) ===
+
+> erp-platform@0.1.0 docs:validate /home/z/ERP_Sys
+> python3 scripts/validate_docs.py
+
+PASS  1a. all relative links resolve
+PASS  1b. 13 extracted manifests parse with industry.* ids
+PASS  2. phase refs within 001-065 (v3.0) and canon client labels (desktop=021/android=022)
+PASS  3a. DEF-001 per-type money patterns present (API_CONVENTIONS §7)
+PASS  3b. DEF-001 ADR-0009 corrected (blanket 1,8 regex gone from money line)
+PASS  3c. DEF-004 enums registered (VAT_PLANNED_EINVOICING + FAILED)
+PASS  3d. DEF-007 permission keys follow ownership (sales.receipts / purchasing.payments in matrix)
+PASS  3e. DEF-007 no residual treasury.receipts./treasury.payments. permission keys
+PASS  3f. DEF-006 no residual CASH_BANK purpose key (outside the defect-log descriptions)
+PASS  3g. DEF-006 OPENING_EQUITY purpose registered
+PASS  3h. DEF-008 canonical machine ids in template index
+PASS  3i. DEF-009 validation-report count corrected
+PASS  3j. DEF-010 deferred balance trigger present
+PASS  3k. CD-05 marketing rule present
+PASS  3l. CD-04 login idempotency exclusion present
+PASS  3m. CD-10 status badge binding present
+PASS  3n. CD-03 tafqit present
+PASS  3o. CD-01 effect-matrix gate present
+PASS  3p. CD-11 costing-picking decoupling present
+PASS  3q. AD-17 ADR-0017 present and indexed
+PASS  3r. PHASE-052 BUSINESS_WORKFLOWS present with the engine laws
+PASS  3s. PHASE-055 public-platform canon present (the four docs + INV-040 + the catalogs)
+PASS  4a. authoritative consolidated documents exist
+PASS  4b. ADR set 0001..0021 complete
+PASS  4c. 68 phase documents present (34 baseline + 31 v3.0 + 3 v3.1)
+INFO  total markdown files under docs/: 499
+PASS  4d. EXPANSION_REGISTER present with ED-01..ED-19
+PASS  4e. six v2.0 modules present in FEATURE_CATALOG
+PASS  4f. v2.0 entities present in ENTITY_CATALOG
+PASS  4g. v2.0 decision records + ADR-0018 present and indexed
+PASS  4h. PHASE-026..034 present with 8 canonical headings
+PASS  4i. v2.0 cross-references registered (G-21..32, INV-023..26, BR-041..056, reports, perms, nav)
+PASS  8a. v3.0/v3.1 register + roadmap present (CR-01..CR-48, phases 035..068)
+PASS  8b. PHASE-035..068 present with 8 canonical headings + planned status
+PASS  8c. the three first-round audit reports + the two v3.1 layer files + the v3.2 residual file preserved under planning/gap-analysis/
+PASS  8d. v3.2 residual-layer artifacts (Layer-3 file R-01..R-15 + directive + CR-49..52 + roadmap §6.5/548)
+
+35/35 checks passed.
+EXIT=0
+
+=== [4] typecheck apps/api (the heap-2560 memory law) — recorded run 2026-12-20T06:20:49Z ===
+
+> @erp/api@0.1.0 typecheck /home/z/ERP_Sys/apps/api
+> tsc --noEmit -p tsconfig.json
+
+EXIT=0
+
+=== [5] lint the TWENTY-NINE touched TS files at the apps/api cwd (the W-302…W-311 precedent: the root eslint v9 flat config, invoked from the apps/api cwd via npx) — recorded run 2026-12-20T06:21:56Z ===
+EXIT=0
+eslint EXIT=0 — the TWENTY-NINE touched TS files (the seven W-312 new files [the five contracts + the queries service + the DB spec] + the four standing registry/contract registrations + the EIGHTEEN re-anchored pin-site specs [the fifteen __db__ families + the three unit families])
+
+=== [9] the i18n counts (the standing fast CLIs — untouched this wave, re-proven; the FIVE contracts render via the standing bilingual machinery [bilingualSchema literals + the tafqit/export kits], so the plane should be UNCHANGED — the REAL pair recorded below) ===
+
+> erp-platform@0.1.0 check:i18n-parity /home/z/ERP_Sys
+> tsx scripts/check-i18n-parity.ts
+
+== i18n key parity: ar=12072 keys, en=12072 keys ==
+ar/en catalogs at 100% key parity; no empty values.
+EXIT=0
+
+> erp-platform@0.1.0 check:mobile-i18n /home/z/ERP_Sys
+> tsx scripts/check-mobile-i18n-parity.ts
+
+== mobile i18n parity: ar=371 keys, en=371 keys ==
+ar/en mobile catalogs at 100% key parity; no empty values.
+EXIT=0
+
+=== [10] ROUTE_PERMISSIONS live recount (expect 1,973 UNCHANGED — ZERO routes this wave; the FIVE contracts render through the standing run seam on ifrs.disclosures.read; the ifrs family 151 + the W-311 XBRL ten UNCHANGED; PUBLIC/SESSION UNCHANGED) — 2026-12-20T06:25:18Z ===
+npm warn Unknown project config "hoist-pattern". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+ROUTE_PERMISSIONS rows with permission: 1973 (expect 1973 UNCHANGED — zero routes this wave)
+the ifrs family route rows: 151 (expect 151 UNCHANGED)
+the xbrl family route rows: 10 (expect 10 UNCHANGED — the W-311 ten)
+SESSION_ROUTES rows: 74 (UNCHANGED)
+PUBLIC_ROUTES rows: 39 (UNCHANGED)
+EXIT=0
+
+=== [11] the error-filter registration (the W-186 same-increment law — typed statuses registered at THIS wave) — 2026-12-20T06:25:31Z ===
+--- the W-312 new files' own throw surface (the ONLY throws: the ambient-tenant programming guards, the W-295 ifrs-disclosure-queries precedent's identical shape — NOT typed domain errors, so NOTHING registers at the filter; the five contracts are pure read/render surfaces over the module's own typed-error-throwing services [CombinationNotFound and friends already registered at their W-303…W-311 writer waves]) ---
+apps/api/src/modules/reporting/registry/ifrs/ownership-disclosure-queries.ts:289:      throw new Error("ifrs ownership disclosure queries require an ambient tenant scope");
+grep EXIT=0
+--- the standing precedent: the W-295 disclosure family's ambient guard (the identical shape the W-312 queries service mirrors) ---
+201:      throw new Error("ifrs disclosure queries require an ambient tenant scope");
+--- the error filter's standing ifrs registrations (the writer waves' typed families — W-312 adds ZERO new blocks; grep for the W-312 marker returns nothing, the honest verdict) ---
+grep EXIT=1 (1 = no W-312 block: no new typed error family, nothing to register)
+
+=== [3]/[4]/[5] RE-RUN after the [7] spec-side + [6a] law fixes (the final-state law — docs/typecheck/lint re-proven on the post-fix tree) — 2026-12-20T06:38:05Z ===
+--- docs:validate re-run (the REPORT_CATALOG §1 Naming law line amended at the [6a] fix) ---
+PASS  8d. v3.2 residual-layer artifacts (Layer-3 file R-01..R-15 + directive + CR-49..52 + roadmap §6.5/548)
+
+35/35 checks passed.
+EXIT=0
+--- typecheck re-run (runtime.ts REPORT_KEY_PATTERN widening) — 2026-12-20T06:38:12Z ---
+
+> @erp/api@0.1.0 typecheck /home/z/ERP_Sys/apps/api
+> tsc --noEmit -p tsconfig.json
+
+typecheck EXIT=0
+--- eslint re-run (the TWENTY-NINE touched TS files + runtime.ts already among them, final state) ---
+eslint EXIT=0
+
+=== THE W-312 GATES VERDICTS (the closing summary) — 2026-12-20T06:43:54Z ===
+[1] permissions-drift: 503 = 503 UNCHANGED — EXIT=0 (the FIVE contracts ride the 0253-seeded ifrs.disclosures.read, NO new key)
+[2] id-ledger: 0 errors, 0 warnings — EXIT=0 (G 83 · INV 45 · BR 113 implemented; G-85…G-88 + BR-114…BR-116 stay RESERVED for the W-314 goldens writer)
+[3] docs:validate: 35/35 — EXIT=0 (re-proven after the §1 Naming-law amendment: 35/35)
+[4] typecheck apps/api (heap-2560): EXIT=0 (re-proven on the post-fix tree after the REPORT_KEY_PATTERN widening)
+[5] lint the TWENTY-NINE touched TS files (root eslint v9 flat, apps/api cwd via npx): EXIT=0 — zero problems (re-proven on the post-fix tree)
+[6a] the THREE unit-plane re-anchor specs standalone: 3 files / 53 tests EXIT=0 — AFTER THE ONE PRODUCTION-SIDE CATCH OF THE SESSION: the first run refused THREE of the FIVE new contract ids (ifrs.sbp.expense · ifrs.nci.statement · ifrs.xbrl.validation) against the standing ONE-DOT REPORT_KEY_PATTERN (PHASE-015's '<domain>.<subject>' law); the master plan §2 W-312 row's own letters name the dotted keys, so the minimal fix widened the LAW at its two homes — runtime.ts (the optional dotted middle segment '<domain>.<sub>.<subject>', at most two dots, dated comment) + the REPORT_CATALOG §1 Naming law line — keeping every authored pin/catalog row/DB-spec assertion verbatim
+[6b] the FIFTEEN __db__ re-anchor specs standalone on the embedded PG16 harness: 15 files / 125 tests EXIT=0 (the 169 → 174 / 70 → 75 re-anchors; run start 06:25:03 — post-pattern-fix, verified)
+[7] the new DB spec standalone on the embedded PG16 harness: ownership-disclosure-reports.db.spec 1 file / 8 tests EXIT=0 — FOUR honest catch rounds before green (db-spec-w312.log): (1) the fixture under-mapped the January IS — the statement window's HAVING law presents the ownership engines' expense account 5900 as an honest 0.0000 third line → the third mapping added + S6 frozen counts re-anchored 2/2 → 3/3; (2) S2 acquireeName → the tenants-RLS honest NULL re-anchored; (3) S3 the D-06 conditions-tracking act added to the fixture through the REAL engine act + the non-rendered 'complete' column dropped; (4) S3/S4 the W-306/W-308 shipped stores' bare-'0' COALESCE zero shapes re-anchored ('0', never '0.0000') — ALL spec-side, ZERO production-code changes
+[9] i18n: ar=12,072 keys, en=12,072 keys — UNCHANGED (the contracts render via the standing bilingual machinery) + mobile ar=371, en=371 UNCHANGED — EXIT=0
+[10] ROUTE_PERMISSIONS: 1,973 with permission UNCHANGED (zero routes this wave) · the ifrs family 151 UNCHANGED · the W-311 xbrl ten UNCHANGED · SESSION 74 · PUBLIC 39 — EXIT=0
+[11] error-filter: NO new typed error family — the W-312 files' only throw is the ambient-tenant programming guard (the W-295 precedent's identical shape); the five contracts are pure read/render surfaces over the writer waves' already-registered typed errors — nothing to register
+[8] THE FULL API PACKAGE BATTERY: 188 files / 2,534 tests EXIT=0 — the W-311 baseline EXACTLY (zero battery files added: the new DB spec rides the DB harness; the pin re-anchors are standing files) — after ONE ENVIRONMENT catch honestly disclosed: the first run failed on the standing tax/zatca-qr-decode.spec (the sandbox reset had wiped the repo-pinned Playwright 1248 headless-shell binary from the cache; repaired via 'pnpm exec playwright install chromium-headless-shell', ZERO code changes) — battery-api-w312.log
