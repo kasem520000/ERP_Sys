@@ -892,6 +892,33 @@ import {
   ContingentConsiderationDateInvalidError,
   ContingentConsiderationEvidenceRequiredError,
   ContingentConsiderationNoOpError,
+  SbpPlanCodeInvalidError,
+  SbpPlanCodeConflictError,
+  SbpPlanInputInvalidError,
+  SbpSettlementInvalidError,
+  SbpVestingConditionsInvalidError,
+  SbpPlanNotFoundError,
+  SbpPlanStatusInvalidError,
+  SbpPlanRetiresInFlightError,
+  SbpGrantCodeInvalidError,
+  SbpGrantCodeConflictError,
+  SbpGrantInputInvalidError,
+  SbpModelInputInvalidError,
+  SbpGrantEvidenceRequiredError,
+  SbpEmployeeNotFoundError,
+  SbpGrantNotFoundError,
+  SbpGrantStatusInvalidError,
+  SbpForfeitureFlipsRecognitionError,
+  SbpScheduleCompleteError,
+  SbpScheduleSeqInvalidError,
+  SbpConditionUnknownError,
+  SbpConditionAlreadyMetError,
+  SbpVestingIncompleteError,
+  SbpEquitySettledRemeasureError,
+  SbpRemeasurementAmountInvalidError,
+  SbpRemeasurementDateInvalidError,
+  SbpRemeasurementEvidenceRequiredError,
+  SbpRemeasurementNoOpError,
   HfsAmountInvalidError,
   HfsClockExpiredError,
   HfsCriteriaIncompleteError,
@@ -2739,7 +2766,27 @@ function domainStatus(error: DomainError): number {
     // + the honest absent-instrument refusal (a zero acquisition-date
     // fair value carries no instrument to remeasure).
     error instanceof ContingentConsiderationEquityClassError ||
-    error instanceof ContingentConsiderationAbsentError
+    error instanceof ContingentConsiderationAbsentError ||
+    // PHASE-067 (W-306 — T-05): the share-based-payments family's
+    // conflict set — the two registers' code conflicts + the honest
+    // status ladders (the plan's DRAFT → ACTIVE → RETIRED; the grant's
+    // DRAFT → ACTIVE → VESTED/FORFEITED vesting state machine) + the
+    // retire-act in-flight floor + **THE FORFEITURE LAW** (the DRAFT
+    // arm refuses — nothing posted to reverse) + the schedule-complete
+    // refusal + the already-met condition floor + the VESTED flip's
+    // completeness floors + **THE IFRS 2.13 LAW** (an equity-settled
+    // grant is NEVER remeasured after the grant date — the typed
+    // refusal with ZERO residue, the W-305 equity-class shape).
+    error instanceof SbpPlanCodeConflictError ||
+    error instanceof SbpGrantCodeConflictError ||
+    error instanceof SbpPlanStatusInvalidError ||
+    error instanceof SbpPlanRetiresInFlightError ||
+    error instanceof SbpGrantStatusInvalidError ||
+    error instanceof SbpForfeitureFlipsRecognitionError ||
+    error instanceof SbpScheduleCompleteError ||
+    error instanceof SbpConditionAlreadyMetError ||
+    error instanceof SbpVestingIncompleteError ||
+    error instanceof SbpEquitySettledRemeasureError
   ) {
     return HttpStatus.CONFLICT;
   }
@@ -2757,7 +2804,13 @@ function domainStatus(error: DomainError): number {
     // PHASE-067 (W-303 — T-02, CR-43): the combination family's honest
     // not-founds (A7 parity — the combination + the PPA line planes).
     error instanceof CombinationNotFoundError ||
-    error instanceof PpaAllocationNotFoundError
+    error instanceof PpaAllocationNotFoundError ||
+    // PHASE-067 (W-306 — T-05): the share-based-payments family's honest
+    // not-founds (A7 parity — the plan + the grant + the employee-link
+    // planes [the payroll register's own row, the read-only probe]).
+    error instanceof SbpPlanNotFoundError ||
+    error instanceof SbpGrantNotFoundError ||
+    error instanceof SbpEmployeeNotFoundError
   ) {
     return HttpStatus.NOT_FOUND;
   }
@@ -2838,7 +2891,32 @@ function domainStatus(error: DomainError): number {
     error instanceof ContingentConsiderationAmountInvalidError ||
     error instanceof ContingentConsiderationDateInvalidError ||
     error instanceof ContingentConsiderationEvidenceRequiredError ||
-    error instanceof ContingentConsiderationNoOpError
+    error instanceof ContingentConsiderationNoOpError ||
+    // PHASE-067 (W-306 — T-05): the share-based-payments family's floors
+    // (422) — the plan's own (the code shape, the name/description/
+    // vesting-months band, the closed settlement vocabulary, the
+    // conditions-ladder shape) + the grant's own (the code shape, the
+    // ISO grant date, the positive units, the non-negative fair value
+    // per unit) + **THE D-05 MODEL-INPUTS LAW at the grant plane** (every
+    // valuation input carries its name, its value, and its cited
+    // evidence — no fabricated prices ever post) + **THE D-05 EVIDENCE
+    // LAW at the remeasurement plane** + the schedule-seq floor + the
+    // unknown-condition floor + the cash-settled remeasurement's amount/
+    // date shapes + the zero-delta no-op refusal.
+    error instanceof SbpPlanCodeInvalidError ||
+    error instanceof SbpPlanInputInvalidError ||
+    error instanceof SbpSettlementInvalidError ||
+    error instanceof SbpVestingConditionsInvalidError ||
+    error instanceof SbpGrantCodeInvalidError ||
+    error instanceof SbpGrantInputInvalidError ||
+    error instanceof SbpModelInputInvalidError ||
+    error instanceof SbpGrantEvidenceRequiredError ||
+    error instanceof SbpScheduleSeqInvalidError ||
+    error instanceof SbpConditionUnknownError ||
+    error instanceof SbpRemeasurementAmountInvalidError ||
+    error instanceof SbpRemeasurementDateInvalidError ||
+    error instanceof SbpRemeasurementEvidenceRequiredError ||
+    error instanceof SbpRemeasurementNoOpError
   ) {
     return HttpStatus.UNPROCESSABLE_ENTITY;
   }

@@ -1,0 +1,229 @@
+=== PHASE-067 W-306 (T-05 — the SBP plans/grants) GATES — 2026-12-20T01:28:18Z ===
+
+> erp-platform@0.1.0 check:permissions-drift /home/z/ERP_Sys
+> tsx scripts/check-permissions-drift.ts
+
+[permissions-drift] OK — matrix 503 keys, seed 503 keys
+EXIT=0
+
+=== [1] pnpm check:permissions-drift (expect 503=503 UNCHANGED — no new keys this wave; the routes ride the 0265-seeded ifrs.sbp.manage) ===
+
+> erp-platform@0.1.0 check:permissions-drift /home/z/ERP_Sys
+> tsx scripts/check-permissions-drift.ts
+
+[permissions-drift] OK — matrix 503 keys, seed 503 keys
+EXIT=0
+
+=== [2] pnpm check:id-ledger (expect 0 errors — G-85…G-88 + BR-114…BR-116 stay RESERVED, the claims bind ATOMIC with the W-314 goldens writer) ===
+
+> erp-platform@0.1.0 check:id-ledger /home/z/ERP_Sys
+> tsx scripts/check-id-ledger.ts
+
+[check-id-ledger] implemented: G 83 · INV 45 · BR 113 | reservations: 10 phases, 0 ids | phase docs scanned: 68 (95 claim ids, 2517 reference ids)
+[check-id-ledger] 0 errors, 0 warning(s) — OK
+EXIT=0
+
+=== [3] pnpm docs:validate (expect 35/35) ===
+PASS  8d. v3.2 residual-layer artifacts (Layer-3 file R-01..R-15 + directive + CR-49..52 + roadmap §6.5/548)
+
+35/35 checks passed.
+EXIT=0
+
+=== [4] typecheck apps/api (the heap-2560 memory law) — recorded run 2026-12-20T01:28:29Z ===
+typecheck EXIT=0 (NODE_OPTIONS=--max-old-space-size=2560 pnpm exec tsc --noEmit -p tsconfig.json at the apps/api cwd)
+
+=== [5] lint the NINE touched TS files via the root eslint bin AT the apps/api cwd (the W-302…W-305 precedent: the apps/api package carries no local eslint config — eslint v9.39.5 flat config) ===
+eslint EXIT=0 — zero problems (apps/api cwd: ifrs-errors.ts · sbp.store.ts · sbp-service.ts · sbp.controller.ts · ifrs.module.ts · sbp.spec.ts · sbp.db.spec.ts · error.filter.ts · route-permissions.ts) [recorded 2026-12-20T01:29Z]
+
+
+=== [9] the i18n counts (the standing fast CLIs — untouched this wave, re-proven) ===
+
+> erp-platform@0.1.0 check:i18n-parity /home/z/ERP_Sys
+> tsx scripts/check-i18n-parity.ts
+
+== i18n key parity: ar=12072 keys, en=12072 keys ==
+ar/en catalogs at 100% key parity; no empty values.
+EXIT=0
+
+
+> erp-platform@0.1.0 check:mobile-i18n /home/z/ERP_Sys
+> tsx scripts/check-mobile-i18n-parity.ts
+
+== mobile i18n parity: ar=371 keys, en=371 keys ==
+ar/en mobile catalogs at 100% key parity; no empty values.
+EXIT=0
+
+=== [10] ROUTE_PERMISSIONS live recount (expect 1,934 with permission rows; the ifrs family rows; the SBP family rows; PUBLIC/SESSION UNCHANGED) — 2026-12-20T01:29Z ===
+ROUTE_PERMISSIONS rows with permission: 1934 (expect 1934)
+the ifrs family route rows: 112
+the sbp family route rows: 14 (expect 14)
+SESSION_ROUTES rows: 74 (UNCHANGED)
+PUBLIC_ROUTES rows: 39 (UNCHANGED)
+EXIT=0
+
+=== [12] the error-filter registration (the W-186 same-increment law — the typed statuses registered at THIS wave) ===
+2770:    // PHASE-067 (W-306 — T-05): the share-based-payments family's
+2808:    // PHASE-067 (W-306 — T-05): the share-based-payments family's honest
+2895:    // PHASE-067 (W-306 — T-05): the share-based-payments family's floors
+EXIT=0 (the three dated W-306 registration blocks — the 409 conflict set incl. THE IFRS 2.13 LAW + the 404 not-founds + the 422 floors incl. THE D-05 MODEL-INPUTS LAW)
+
+=== [6] the NEW unit spec standalone (sbp.spec.ts) — recorded run 2026-12-20T01:30:15Z (the full output lives in specs-w306.log) ===
+ ✓ src/modules/ifrs/__tests__/sbp.spec.ts (41 tests)
+
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+EXIT=0
+
+=== [7] the re-anchored pin-site specs (the ROUTE_PERMISSIONS 1,920 → 1,934 re-anchor sites) — recorded run 2026-12-20T01:30:15Z (the full output lives in specs-w306.log) ===
+ ✓ provisions 33 · grants 40 · impairment 30 · going-concern 27 · ecl 23 · combination 32 · goodwill 20 · asset-extensions 26 · related-party 27 · contingent-consideration 28 · jofotara 17
+
+ Test Files  11 passed (11)
+      Tests  303 passed (303)
+EXIT=0
+
+=== [11] the NEW DB spec standalone (single-file run — embedded PostgreSQL 16; NODE_OPTIONS=--max-old-space-size=2560 pnpm exec vitest run --config vitest.db.config.ts src/__db__/ifrs/sbp.db.spec.ts at the apps/api cwd) — recorded run 2026-12-20T01:30Z (the full output lives in db-spec-w306.log) ===
+ ✓ src/__db__/ifrs/sbp.db.spec.ts (13 tests)
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+EXIT=0
+
+=== [8] THE FULL API PACKAGE BATTERY (the standing wave gate — NODE_OPTIONS=--max-old-space-size=2560 pnpm --filter @erp/api test, the vitest run whole-package shape, apps/api cwd) — recorded run 2026-12-20T01:27Z (the full output lives in battery-api-w306.log; W-305: 182 files / 2,391 tests — +1 file/+41 tests, the new unit spec) ===
+ Test Files  183 passed (183)
+      Tests  2432 passed (2432)
+EXIT=0
+
+=== THE W-306 CONSTANTS (verified from the live runs above) ===
+- THE DELIVERABLE: apps/api/src/modules/ifrs/ (application/sbp-service.ts
+  [THE SERVICE — the plans/grants registers + THE D-06 MANUAL-FALLBACK
+  VESTING LADDER + THE FORFEITURE LAW + THE CASH-SETTLED REMEASUREMENT +
+  THE IFRS 2.13 EQUITY REFUSAL] + infrastructure/sbp.store.ts [THE 0261
+  pair's ONLY reader/writer + the sanctioned read-only probes: the
+  employee link over the payroll register's OWN row + the posted-slice
+  probe + the cash-settled liability fold over the engine's OWN
+  journals] + domain/ifrs-errors.ts [+386: the TWENTY-EIGHT typed errors
+  incl. THE IFRS 2.13 SbpEquitySettledRemeasureError + THE D-05
+  SbpModelInputInvalidError/SbpGrantEvidenceRequiredError/
+  SbpRemeasurementEvidenceRequiredError + the vesting state machine's
+  floors] + presentation/sbp.controller.ts [+415: the FOURTEEN routes] +
+  ifrs.module.ts [+13]) + __tests__/sbp.spec.ts (41 tests) +
+  __db__/ifrs/sbp.db.spec.ts (13 tests) + the infra registrations
+  (infra/http/error.filter.ts [+62: the 409 conflict set incl. THE IFRS
+  2.13 LAW + the 404 not-founds + the 422 floors incl. THE D-05
+  MODEL-INPUTS LAW] + infra/auth/route-permissions.ts [+112: the
+  FOURTEEN rows, 1,920 → 1,934]) + the ELEVEN re-anchored pin-site
+  files + this wave's own twelfth site in the new spec
+- THE PLAN REGISTER: the settlement class (EQUITY_SETTLED freezes the
+  grant-date fair value [IFRS 2.13]; CASH_SETTLED remeasures through the
+  engine each period) + the vesting period (1…600 months) + the
+  conditions ladder (SERVICE rides the period; PERFORMANCE/MARKET ride
+  the grant's conditions_met tracking); the D-03 register law (the
+  terminals are UPDATEs, never deletes; the in-flight floor — a plan
+  never strands live grants on a RETIRED register).
+- THE GRANT REGISTER + THE D-05 WORKSHEET LAW: the grant-date fair value
+  per unit from SOURCE-EVIDENCED model inputs — every valuation input
+  carries {name, value, evidence}; an un-evidenced/un-shaped input is
+  the typed refusal with ZERO writes (L6: zero rows on the register);
+  the grant's own NOT-NULL source evidence + the employee link (the
+  payroll register's OWN row — the read-only probe, D-16) + the vesting
+  window (grant date + the plan's months, day-clamped).
+- THE D-06 SEAM: computeSbpVestingSchedule — the pure straight-line
+  monthly computation (the computeGrantReleaseSchedule law verbatim:
+  the remainder on the LAST row, Σ rows = the grant's fair value
+  EXACTLY; the day-clamped monthly vesting dates); the manual recognize
+  ladder steps the rows ONE at a time through the standing engine (the
+  source key sbp_grant:{id}:recognize_{seq}, INV-013 single-use per
+  row); the 068 schedule engine, when it lands, drives the SAME rows
+  through the SAME seam with ZERO journal-shape changes — never a
+  blocker (the documented schedule contract).
+- THE G-86 VESTING-SLICE LINE SHAPE (asserted on the engine's OWN
+  journals, L1): DR SBP_EXPENSE (5900) / CR SBP_EQUITY_RESERVE (3100)
+  — the equity-settled class — both legs the SAME slice amount 31,250,
+  Σ DR == Σ CR EXACTLY (the 125,000 grant = 10,000 units × 12.500000
+  over 4 monthly slices); the cash-settled class CRs SBP_LIABILITY
+  (2130) instead (L4). The first slice flips the grant DRAFT → ACTIVE
+  in the SAME ambient transaction (the grants recognize precedent).
+- THE VESTING-CONDITION TRACKING + THE STATE MACHINE: the conditions_met
+  append-only ladder (the typed refusals: the unknown condition, the
+  already-met) + the VESTED terminal (the COMPLETE schedule + EVERY
+  condition met — the SERVICE condition satisfied by the completed
+  vesting period; L2: the recorded EBITDA fact + the 4/4 slices → the
+  VESTED flip, NO journal at the act).
+- THE FORFEITURE LAW (L3 — the reversal of the remaining schedule):
+  ONE reversal journal through the standing engine (DR the equity
+  reserve / CR the expense at the UNVESTED posted slice's amount —
+  slice 2 posted EARLY before its vesting date 2026-05-01, reversed
+  31,250) + the VESTED slice NEVER reversed (slice 1 posted at its own
+  vesting date 2026-04-01 — ZERO residue, its journal INTACT; the net
+  SBP expense over the grant = the vested slice alone 31,250) + the
+  remaining unposted rows closed (further recognize calls refuse
+  typed); the DRAFT arm refuses (SbpForfeitureFlipsRecognitionError —
+  the close-out is the retire act).
+- THE CASH-SETTLED REMEASUREMENT (L4 — the W-305 ladder verbatim): the
+  liability fold over the engine's OWN journals (the SBP_LIABILITY
+  purpose leg, AS-OF the entry date — 10,000 + 2,000 − 3,000 = 9,000)
+  + the remeasure_{seq} single-use ladder (the INCREASE arm DR
+  SBP_REMEASUREMENT_PNL (4900) / CR the liability; the DECREASE arm
+  the reverse) + **THE IFRS 2.13 EQUITY REFUSAL** (L5: the
+  equity-settled grant NEVER remeasured after the grant date — the
+  typed refusal with ZERO residue, firing BEFORE the input floors [the
+  status floor precedes both, the W-305 ordering precedent]) + the D-05
+  evidence law + the no-op refusal (L7).
+- THE API: FOURTEEN routes on the 0265-seeded ifrs.sbp.manage (OWNER +
+  ACCOUNTANT, matrix §3.43 — the D-12 tenant-plane accountant-work
+  law; NO SoD approval floor — the fair-value discipline is the D-05
+  evidence law at the issuance + remeasurement planes) + the family flag
+  ifrs.ownership; ROUTE_PERMISSIONS 1,920 → 1,934 (+14, the dated note
+  at the rows; the ELEVEN standing pin sites re-anchored in the SAME
+  increment + this wave's own twelfth site in the new spec); the
+  error-filter registration (409 the IFRS 2.13 law + the forfeit/state
+  floors + the code conflicts; 404 the plan/grant/employee planes; 422
+  the D-05 model-inputs law + the issuance + remeasurement floors).
+- THE SPEC COUNTS (live): the unit battery 41/41 (sbp.spec.ts — the
+  pure schedule [the straight-line split + the remainder law + the
+  day-clamped vesting dates + the D-06 contract vocabulary] · the G-86
+  line shape ×3 · THE EVIDENCE PACKS ×4 · the issuance floors ×6 · THE
+  MANUAL LADDER ×4 · the conditions tracking ×3 · the vesting act ×2 ·
+  THE FORFEITURE LAW ×4 · the cash remeasurement ×4 · the surface
+  reads ×5 · the pin) · the re-anchored pin sites 11 files/303 tests ·
+  the api package battery 183 files / 2,432 tests (W-305: 182/2,391 —
+  +1 file/+41 tests) · THE DB SPEC 13/13 (sbp.db.spec.ts, single-file
+  embedded-postgres run: L1 the equity family [the G-86 line shape on
+  the engine's OWN journals + the schedule view + the boards] · L2 the
+  VESTED flip · L3 the forfeiture law [the vested slice INTACT + the
+  unvested reversal + the closed rows] · L4 the cash-settled family
+  [the liability slice + the remeasure_2 ladder + the fold] · L5 the
+  IFRS 2.13 equity refusal + the terminal refusals · L6 the D-05
+  evidence packs [zero rows + zero journals] · L7 the floors · L8 the
+  RLS teeth [the neighbor: zero rows on every surface, the foreign id
+  the honest not-found, zero sbp journals]).
+- THE STANDING COUNTS: drift 503 = 503 UNCHANGED (zero new keys — the
+  routes ride the 0265-seeded ifrs.sbp.manage) · id-ledger 0 errors
+  (G 83 · INV 45 · BR 113 unchanged — NO claims this wave;
+  G-85…G-88 + BR-114…BR-116 stay reserved for the W-314 goldens writer,
+  D-11 لا كتابة خارجها) · docs:validate 35/35 · i18n ar/en 12,072 =
+  12,072 + mobile 371 = 371 (both untouched, re-proven) · PUBLIC_ROUTES
+  39 · SESSION_ROUTES 74 · typecheck EXIT=0 (heap-2560) · lint EXIT=0
+  at the apps/api cwd (the NINE touched files, zero problems) · NO new
+  migrations · NO catalog/registry/drift changes · NO ID_LEDGER/
+  BUSINESS_RULES writes.
+- HONESTY RECORD: (a) the route band was first authored as +15/1,935 —
+  the live recount caught the honest number (+14/1,934: the plan
+  register's FIVE routes + the grant register's NINE), and the dated
+  note + ALL ELEVEN pin sites + the new spec's own site were corrected
+  to the live figure in the SAME increment (never a fabricated count);
+  (b) the unit spec's first run caught THREE real defects — a
+  hand-fabricated remainder figure in the schedule test (333.36/333.38
+  — the Decimal-exact truth is 333.3667/333.3666), a missing posting
+  mock in the first-slice test, and a stale board mock in the
+  not-found pack — all fixed BEFORE the recorded 41/41 run; (c) the
+  first DB-spec run caught ONE real mismatch — the schedule-complete
+  test picked the VESTED fixture grant (the status floor fires before
+  the schedule-complete computation on a terminal grant, the W-305
+  ordering precedent) — re-bound to the ACTIVE fixture with its
+  remaining rows posted, 13/13 at the recorded run; (d) the schedule
+  view's SERVICE-condition posture was corrected in the SAME increment
+  (met only when the vesting period COMPLETES — never an always-true
+  flag), asserted in both specs.
+
+NOT production approval — تسليم لا قبول.

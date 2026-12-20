@@ -2318,3 +2318,389 @@ export class ContingentConsiderationNoOpError extends DomainError {
     );
   }
 }
+
+// ---------------------------------------------------------------------------
+// PHASE-067 (W-306 — T-05, CR-43, L2-07/IFRS 2) — THE SHARE-BASED-PAYMENTS
+// family's typed errors (the 0261 sbp_plans/sbp_grants registers' own
+// writer wave — the plans/grants + the vesting ladder + the forfeiture
+// reversal + the cash-settled remeasurement):
+//
+// - **THE D-05 MODEL-INPUTS LAW at the grant plane** — no grant-date fair
+//   value without its sourced model inputs: every valuation input
+//   (the share price, the volatility, the expected life…) carries its
+//   cited evidence; an un-evidenced input is the typed refusal with
+//   ZERO writes (no fabricated prices, ever — the PPA worksheet's
+//   line-floor class + the grant's own source-evidence floor);
+// - **THE IFRS 2.13 LAW** — an equity-settled grant is NEVER remeasured
+//   after the grant date (the grant-date fair value is final; only the
+//   cash-settled class remeasures through P&L per period): the
+//   attempted remeasurement is the typed refusal with ZERO residue —
+//   the W-305 ContingentConsiderationEquityClassError's own shape;
+// - the vesting state machine's honest floors (the status ladder — a
+//   VESTED grant never forfeits, a FORFEITED grant never re-enters;
+//   the schedule-complete refusal; the unknown/already-met conditions);
+// - the forfeiture law (the DRAFT arm refuses — nothing posted to
+//   reverse; the vested slices NEVER reverse);
+// - the cash-settled remeasurement floors (the canonical amount + the
+//   ISO measurement date + **THE D-05 EVIDENCE LAW at the remeasurement
+//   plane** + the zero-delta no-op — the W-305 contingent class verbatim).
+// ---------------------------------------------------------------------------
+
+/** The plan register's code shape floor (the uq pair's own tenant-unique
+ * reading — the RelatedPartyCodeShape class; 422). */
+export class SbpPlanCodeInvalidError extends DomainError {
+  constructor(code: string) {
+    super(
+      "SBP_PLAN_CODE_INVALID",
+      `The SBP plan code '${code}' does not match the ^[A-Z0-9._-]{2,40}$ shape / رمز خطة المدفوعات على أساس الأسهم لا يطابق الشكل المطلوب`,
+      { code },
+    );
+  }
+}
+
+/** The create act's explicit code is already taken on the tenant's own
+ * plan register (the uq floor — the honest conflict, never a silent
+ * overwrite; 409). */
+export class SbpPlanCodeConflictError extends DomainError {
+  constructor(code: string) {
+    super(
+      "SBP_PLAN_CODE_CONFLICT",
+      `A share-based-payment plan already exists with the code '${code}' / توجد خطة مدفوعات على أساس الأسهم بهذا الرمز بالفعل`,
+      { code },
+    );
+  }
+}
+
+/** The plan authoring act's own input floor (the name/description/
+ * vesting-months band + the settlement-class vocabulary is its own typed
+ * error below; 422). */
+export class SbpPlanInputInvalidError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "SBP_PLAN_INPUT_INVALID",
+      `The SBP plan input is invalid: ${detail} / مدخلات خطة المدفوعات على أساس الأسهم غير صالحة`,
+      { detail },
+    );
+  }
+}
+
+/** The settlement-class guard (0261 §1's CHECK vocabulary mirrored at the
+ * service BEFORE the insert — the typed refusal at the seam, the
+ * constraint as the final belt: the journal discipline is decided by the
+ * class — the equity class freezes the grant-date fair value, the cash
+ * class remeasures through the engine; 422). */
+export class SbpSettlementInvalidError extends DomainError {
+  constructor(settlementType: string) {
+    super(
+      "SBP_SETTLEMENT_TYPE_INVALID",
+      `The settlement type '${settlementType}' is not a member of the closed IFRS 2 vocabulary (EQUITY_SETTLED · CASH_SETTLED — the class decides the journal discipline: the equity class freezes the grant-date fair value, the cash class remeasures each period through the engine) / أسلوب التسوية ليس من التصنيف المعتمد وفق المعيار الدولي ٢`,
+      { settlementType },
+    );
+  }
+}
+
+/** The vesting-conditions ladder floor (0261 §1's jsonb — a non-empty
+ * array of typed conditions {SERVICE · PERFORMANCE · MARKET} each with
+ * its own non-blank description; the service condition rides the
+ * vesting period, the performance/market conditions ride the grant's
+ * conditions_met tracking; 422). */
+export class SbpVestingConditionsInvalidError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "SBP_VESTING_CONDITIONS_INVALID",
+      `The vesting-conditions ladder is invalid: ${detail} (a non-empty array of typed conditions — SERVICE · PERFORMANCE · MARKET — each with its own non-blank description; the service condition rides the vesting period, the performance/market conditions ride the grant's conditions_met tracking) / شروط الاستحقاق غير صالحة: قائمة غير فارغة من الشروط المصنفة مع وصف واضح لكل شرط`,
+      { detail },
+    );
+  }
+}
+
+/** The plan register's honest not-found (A7 parity: unknown and foreign
+ * render identically under RLS; 404). */
+export class SbpPlanNotFoundError extends DomainError {
+  constructor(planId: string) {
+    super(
+      "SBP_PLAN_NOT_FOUND",
+      `No share-based-payment plan resolves for '${planId}' / لا توجد خطة مدفوعات على أساس الأسهم بهذا المعرف`,
+      { planId },
+    );
+  }
+}
+
+/** The plan register's status ladder (DRAFT → ACTIVE → RETIRED — the
+ * terminal UPDATE, never a delete; the honest refusal names the act;
+ * 409). */
+export class SbpPlanStatusInvalidError extends DomainError {
+  constructor(status: string, expected: string) {
+    super(
+      "SBP_PLAN_STATUS_INVALID",
+      `The SBP plan is '${status}' — the act requires ${expected} (the register's status ladder: DRAFT → ACTIVE → RETIRED, the terminals are UPDATEs never deletes) / حالة الخطة لا تسمح بهذا الإجراء`,
+      { status, expected },
+    );
+  }
+}
+
+/** The retire act's in-flight floor — a plan with grants still
+ * DRAFT/ACTIVE never retires (the register would strand live grants on
+ * a retired plan — the typed refusal with ZERO residue; 409). */
+export class SbpPlanRetiresInFlightError extends DomainError {
+  constructor(details: { planId: string; inFlight: number }) {
+    super(
+      "SBP_PLAN_RETIRES_IN_FLIGHT_GRANTS",
+      `The SBP plan still carries ${String(details.inFlight)} in-flight grant(s) (DRAFT/ACTIVE) — retire or forfeit them first (a retired plan never strands live grants) / لا يمكن إيقاف الخطة وتبقى عليها منح قيد الاستحقاق`,
+      details,
+    );
+  }
+}
+
+/** The grant register's code shape floor (0261 §2's varchar(40) + the
+ * uq pair's own tenant-unique reading; 422). */
+export class SbpGrantCodeInvalidError extends DomainError {
+  constructor(code: string) {
+    super(
+      "SBP_GRANT_CODE_INVALID",
+      `The SBP grant code '${code}' does not match the ^[A-Z0-9._-]{2,40}$ shape / رمز المنحة لا يطابق الشكل المطلوب`,
+      { code },
+    );
+  }
+}
+
+/** The create act's explicit code is already taken on the tenant's own
+ * grant register (the uq floor; 409). */
+export class SbpGrantCodeConflictError extends DomainError {
+  constructor(code: string) {
+    super(
+      "SBP_GRANT_CODE_CONFLICT",
+      `A share-based-payment grant already exists with the code '${code}' / توجد منحة بهذا الرمز بالفعل`,
+      { code },
+    );
+  }
+}
+
+/** The grant issuance act's own input floor (the ISO grant date, the
+ * positive units, the non-negative fair value per unit — the canonical
+ * shapes at 4dp/6dp, never a JS float; 422). */
+export class SbpGrantInputInvalidError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "SBP_GRANT_INPUT_INVALID",
+      `The SBP grant input is invalid: ${detail} / مدخلات المنحة غير صالحة`,
+      { detail },
+    );
+  }
+}
+
+/** **THE D-05 MODEL-INPUTS LAW at the grant plane** — the grant-date
+ * fair value's model inputs are the sourced worksheet: every input
+ * carries its own name, its value, and its cited evidence; an
+ * un-shaped/un-sourced input set is the typed refusal with ZERO writes
+ * (no fabricated prices, ever — the PPA worksheet's line-floor class);
+ * 422). */
+export class SbpModelInputInvalidError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "SBP_MODEL_INPUT_INVALID",
+      `The grant-date fair value's model inputs are invalid: ${detail} (the D-05 worksheet law: a non-empty array of {name, value, evidence} — every valuation input carries its cited source; no fabricated prices ever post) / مدخلات التقييم غير صالحة: كل مدخل يحتاج اسمًا وقيمة ودليلًا موثقًا`,
+      { detail },
+    );
+  }
+}
+
+/** **THE D-05 EVIDENCE LAW at the grant plane** — no grant without its
+ * cited source (the grant's own act — the board resolution, the
+ * employment agreement, the valuation report; the typed refusal, zero
+ * writes); 422). */
+export class SbpGrantEvidenceRequiredError extends DomainError {
+  constructor(planCode: string) {
+    super(
+      "SBP_GRANT_EVIDENCE_REQUIRED",
+      `The share-based-payment grant on the plan '${planCode}' requires its source evidence — no grant without its cited source (the D-05 law: cite the board resolution, the employment agreement, or the valuation report that evidences the grant) / تتطلب المنحة دليلًا مصدريًا موثقًا — لا منحة بلا دليل`,
+      { planCode },
+    );
+  }
+}
+
+/** The employee link's honest not-found (the 029/046 payroll register's
+ * own row — the cross-module read-only probe; A7 parity: unknown and
+ * foreign ids render identically under RLS; 404). */
+export class SbpEmployeeNotFoundError extends DomainError {
+  constructor(employeeId: string) {
+    super(
+      "SBP_EMPLOYEE_NOT_FOUND",
+      `No employee resolves for '${employeeId}' (the grant's employee link — the payroll register's own row, read-only) / لا يوجد موظف بهذا المعرف`,
+      { employeeId },
+    );
+  }
+}
+
+/** The grant register's honest not-found (A7 parity; 404). */
+export class SbpGrantNotFoundError extends DomainError {
+  constructor(grantId: string) {
+    super(
+      "SBP_GRANT_NOT_FOUND",
+      `No share-based-payment grant resolves for '${grantId}' / لا توجد منحة بهذا المعرف`,
+      { grantId },
+    );
+  }
+}
+
+/** The grant's vesting state machine (DRAFT → ACTIVE → VESTED/FORFEITED
+ * — the per-grant unvested → vested/forfeited machine across the
+ * schedule; the honest refusal names the act; 409). */
+export class SbpGrantStatusInvalidError extends DomainError {
+  constructor(status: string, expected: string) {
+    super(
+      "SBP_GRANT_STATUS_INVALID",
+      `The SBP grant is '${status}' — the act requires ${expected} (the vesting state machine: DRAFT → ACTIVE → VESTED/FORFEITED, the terminals are UPDATEs never deletes; the vested slices never reverse) / حالة المنحة لا تسمح بهذا الإجراء`,
+      { status, expected },
+    );
+  }
+}
+
+/** **THE FORFEITURE LAW's DRAFT floor** — the forfeiture reverses the
+ * posted pattern; a grant with NO posted vesting slice refuses typed
+ * with ZERO residue (the DRAFT close-out is the retire act, never a
+ * forfeiture); 409). */
+export class SbpForfeitureFlipsRecognitionError extends DomainError {
+  constructor(details: { grantId: string; status: string }) {
+    super(
+      "SBP_FORFEITURE_FLIPS_RECOGNITION",
+      `The SBP grant's forfeiture reverses the posted pattern — a '${details.status}' grant carries no posted vesting slice to reverse (the DRAFT close-out is the retire act; the green flip ALWAYS posts the reversal of the unvested posted slices, the vested slices NEVER reverse) / المصادرة تعكس النمط المرحّل — لا مصادرة قبل الاعتراف`,
+      details,
+    );
+  }
+}
+
+/** The recognition ladder's own completion refusal — every schedule row
+ * is posted (the manual ladder is complete; the zero-residue typed
+ * refusal, never a second journal on a posted seq); 409). */
+export class SbpScheduleCompleteError extends DomainError {
+  constructor(code: string, rows: number) {
+    super(
+      "SBP_SCHEDULE_COMPLETE",
+      `The SBP grant '${code}' has posted all ${String(rows)} vesting-slice row(s) — the recognition schedule is complete (the ladder is closed; the vesting act or the forfeiture act are the next moves) / اكتمل جدول الاعتراف — كل الدفعات مرحّلة`,
+      { code, rows },
+    );
+  }
+}
+
+/** The explicit seq's own floor (the manual ladder's row index — an
+ * integer 1…N over the grant's own schedule; 422). */
+export class SbpScheduleSeqInvalidError extends DomainError {
+  constructor(seq: number, rows: number) {
+    super(
+      "SBP_SCHEDULE_SEQ_INVALID",
+      `The vesting-slice seq ${String(seq)} is not an integer 1…${String(rows)} (the grant's own schedule rows) / رقم الدفعة خارج نطاق الجدول`,
+      { seq, rows },
+    );
+  }
+}
+
+/** The vesting-condition tracking's unknown-condition floor (the
+ * recorded condition must sit on the PLAN's own conditions ladder —
+ * never a free-text condition; 422). */
+export class SbpConditionUnknownError extends DomainError {
+  constructor(details: { condition: string; planCode: string }) {
+    super(
+      "SBP_CONDITION_UNKNOWN",
+      `The condition '${details.condition}' is not on the plan '${details.planCode}' vesting-conditions ladder (the tracking records the plan's own conditions — SERVICE · PERFORMANCE · MARKET — never a free-text condition) / الشرط ليس من شروط الخطة المعتمدة`,
+      details,
+    );
+  }
+}
+
+/** The vesting-condition tracking's already-met floor (a condition met
+ * is a fact once recorded — the append-only discipline; 409). */
+export class SbpConditionAlreadyMetError extends DomainError {
+  constructor(details: { condition: string; metAt: string }) {
+    super(
+      "SBP_CONDITION_ALREADY_MET",
+      `The condition '${details.condition}' is already met (recorded ${details.metAt} — the conditions_met tracking is append-only) / الشرط مسجل مستوفى بالفعل`,
+      details,
+    );
+  }
+}
+
+/** The VESTED flip's own floors — the vesting act requires the COMPLETE
+ * schedule (every row posted) + EVERY plan condition met (the SERVICE
+ * condition is satisfied by the completed vesting period; the
+ * performance/market conditions are recorded facts); 409). */
+export class SbpVestingIncompleteError extends DomainError {
+  constructor(details: { code: string; posted: number; rows: number; unmet: string[] }) {
+    super(
+      "SBP_VESTING_INCOMPLETE",
+      `The SBP grant '${details.code}' is not yet vested: ${String(details.posted)}/${String(details.rows)} vesting-slice row(s) posted${details.unmet.length === 0 ? "" : `; the unmet condition(s): ${details.unmet.join(" · ")}`} (the SERVICE condition is satisfied by the completed vesting period; the performance/market conditions are recorded facts) / المنحة لم تكتمل شروط استحقاقها بعد`,
+      details,
+    );
+  }
+}
+
+/** **THE IFRS 2.13 LAW** — an equity-settled grant is NEVER remeasured
+ * after the grant date (the grant-date fair value is final; the
+ * subsequent settlement stays in equity): the attempted remeasurement
+ * is the typed refusal with ZERO residue — no journal, no run, the
+ * carrying untouched; only the CASH-settled class remeasures through
+ * P&L per period (the W-305 ContingentConsiderationEquityClassError's
+ * own shape); 409). */
+export class SbpEquitySettledRemeasureError extends DomainError {
+  constructor(details: { grantId: string; code: string }) {
+    super(
+      "SBP_EQUITY_SETTLED_REMEASURE",
+      `The SBP grant '${details.code}' is EQUITY_SETTLED — an equity-settled grant is NEVER remeasured after the grant date (IFRS 2.13: the grant-date fair value is final, its settlement stays in equity; only the cash-settled class remeasures through profit or loss each period) / المنحة المسواة بأسهم لا تُعاد قياسها بعد تاريخ المنح — القيمة العادلة بتاريخ المنح نهائية وفق المعيار الدولي ٢`,
+      details,
+    );
+  }
+}
+
+/** The cash-settled remeasurement's canonical amount floor (a
+ * non-negative amount at most four decimals — the liability's new fair
+ * value at the measurement date, numeric(19,4), never a JS float; 422). */
+export class SbpRemeasurementAmountInvalidError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "SBP_REMEASUREMENT_AMOUNT_INVALID",
+      `The cash-settled remeasurement's new fair value is invalid: ${detail} (a nonnegative amount with at most four decimals — the liability's new fair value at the measurement date) / القيمة العادلة الجديدة غير صالحة: غير سالبة بأربع منازل عشرية على الأكثر`,
+      { detail },
+    );
+  }
+}
+
+/** The cash-settled remeasurement's ISO date floor (a real calendar date
+ * — the remeasurement's own reporting date, the journal's entry date;
+ * 422). */
+export class SbpRemeasurementDateInvalidError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "SBP_REMEASUREMENT_DATE_INVALID",
+      `The cash-settled remeasurement's measurement date is invalid: ${detail} (a real ISO calendar date YYYY-MM-DD — the remeasurement's own reporting date) / تاريخ القياس غير صالح`,
+      { detail },
+    );
+  }
+}
+
+/** **THE D-05 EVIDENCE LAW at the remeasurement plane** — no new fair
+ * value without its cited source (cite the revaluation study or the
+ * agreement amendment that evidences the remeasured liability; the
+ * typed refusal, zero journals — the W-305 contingent class verbatim);
+ * 422). */
+export class SbpRemeasurementEvidenceRequiredError extends DomainError {
+  constructor(grantId: string) {
+    super(
+      "SBP_REMEASUREMENT_EVIDENCE_REQUIRED",
+      `The cash-settled remeasurement requires its source evidence — no new fair value without its cited source (the D-05 law: cite the revaluation study or the agreement amendment that evidences the remeasured liability) / تتطلب إعادة القياس دليلًا مصدريًا موثقًا — لا قيمة جديدة بلا دليل`,
+      { grantId },
+    );
+  }
+}
+
+/** The cash-settled remeasurement's zero-delta no-op refusal (the new
+ * fair value equals the current liability carrying — a zero journal
+ * never posts; the EclRunNoOpError class verbatim); 422). */
+export class SbpRemeasurementNoOpError extends DomainError {
+  constructor(code: string, carrying: string) {
+    super(
+      "SBP_REMEASUREMENT_NO_OP",
+      `The cash-settled remeasurement of the grant '${code}' is a no-op (the new fair value equals the current liability carrying ${carrying} — nothing to remeasure, a zero journal never posts) / لا تغيير في القيمة العادلة — لا يُقيَّد قيد صفري`,
+      { code, carrying },
+    );
+  }
+}

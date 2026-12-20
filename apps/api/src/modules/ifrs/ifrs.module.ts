@@ -123,6 +123,18 @@
  * rides the 034 machinery's OWN store (the sanctioned additive write,
  * never a second register).
  *
+ * PHASE-067 (W-306 — T-05): THE SHARE-BASED-PAYMENTS FAMILY joins —
+ * SbpService + SbpController (the 0261 pair's own writer wave: the
+ * plans register [the settlement class — equity-settled freezes the
+ * grant-date fair value, IFRS 2.13; cash-settled remeasures through
+ * the engine] + the grants register [**THE D-05 MODEL-INPUTS LAW** —
+ * the grant-date fair value from sourced model inputs, never a
+ * fabricated price] + the vesting-condition tracking + **THE D-06
+ * MANUAL-FALLBACK VESTING LADDER** [the 068 schedule interface — the
+ * SAME journals both paths; the G-86 vesting-slice line shape] + the
+ * forfeiture reversal of the remaining schedule [the vested slices
+ * NEVER reverse] + the cash-settled remeasurement discipline).
+ *
  * THE IMPORT LAW (the localization module's own precedent): the family
  * now carries THREE module imports — TaxModule, whose exported
  * TaxStatementsService (the 054 TP extract feed, X-13) is the
@@ -162,6 +174,7 @@ import { EclService } from "./application/ecl-service";
 import { CombinationService } from "./application/combination-service";
 import { CombinationPostingService } from "./application/combination-posting-service";
 import { ContingentConsiderationService } from "./application/contingent-consideration-service";
+import { SbpService } from "./application/sbp-service";
 import { RelatedPartyController } from "./presentation/related-party.controller";
 import { GrantsController } from "./presentation/grants.controller";
 import { AssetExtensionsController } from "./presentation/asset-extensions.controller";
@@ -175,6 +188,7 @@ import { GoingConcernController } from "./presentation/going-concern.controller"
 import { EclController } from "./presentation/ecl.controller";
 import { CombinationController } from "./presentation/combination.controller";
 import { ContingentConsiderationController } from "./presentation/contingent-consideration.controller";
+import { SbpController } from "./presentation/sbp.controller";
 
 @Module({
   imports: [AccountingModule, AuditModule, TaxModule, FixedAssetsModule],
@@ -191,6 +205,7 @@ import { ContingentConsiderationController } from "./presentation/contingent-con
     EclController,
     CombinationController,
     ContingentConsiderationController,
+    SbpController,
   ],
   providers: [
     RelatedPartyService,
@@ -205,6 +220,7 @@ import { ContingentConsiderationController } from "./presentation/contingent-con
     CombinationService,
     CombinationPostingService,
     ContingentConsiderationService,
+    SbpService,
   ],
   exports: [
     RelatedPartyService,

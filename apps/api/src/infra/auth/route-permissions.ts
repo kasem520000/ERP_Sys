@@ -11655,6 +11655,118 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/ifrs/contingent-consideration/:combinationId/remeasure",
     permission: "ifrs.combinations.manage",
   },
+  // PHASE-067 (W-306 — T-05, CR-43, dated 2026-12-20): **THE SBP
+  // PLANS/GRANTS FAMILY** — the 0261 pair's own writer wave (the
+  // grants.controller register + ladder precedent): POST
+  // /api/v1/ifrs/sbp/plans — **THE PLAN AUTHORING ACT** (the settlement
+  // class [EQUITY_SETTLED freezes the grant-date fair value, IFRS
+  // 2.13; CASH_SETTLED remeasures through the engine] + the vesting
+  // period + the conditions ladder; lands DRAFT) · GET /api/v1/ifrs/sbp/
+  // plans + GET /api/v1/ifrs/sbp/plans/:id — the plans board + the
+  // plan read (the grant counts) · POST /api/v1/ifrs/sbp/plans/:id/
+  // activate + /retire — the register ladder (the in-flight floor: a
+  // plan never strands live grants) · POST /api/v1/ifrs/sbp/grants —
+  // **THE GRANT ISSUANCE ACT** (**THE D-05 MODEL-INPUTS LAW**: the
+  // grant-date fair value from sourced model inputs, never a
+  // fabricated price) · GET /api/v1/ifrs/sbp/grants — the grants
+  // board (the posted-slice progress fold over the engine's OWN
+  // journals) · GET /api/v1/ifrs/sbp/grants/:id/schedule — **THE
+  // SCHEDULE VIEW** (the D-06 contract's own rows + the conditions
+  // tracking + the cash-settled liability fold) · POST
+  // /api/v1/ifrs/sbp/grants/:id/recognize — **THE D-06
+  // MANUAL-FALLBACK VESTING LADDER STEP** (**THE G-86 LINE SHAPE**: DR
+  // SBP_EXPENSE / CR SBP_EQUITY_RESERVE [equity-settled] · CR
+  // SBP_LIABILITY [cash-settled]; the single-use recognize_{seq} key;
+  // the 068 engine drives the SAME rows through the SAME seam — the
+  // same journals both paths) · POST /api/v1/ifrs/sbp/grants/:id/
+  // conditions/met — the vesting-condition tracking (append-only) ·
+  // POST /api/v1/ifrs/sbp/grants/:id/vest — **THE VESTING ACT** (the
+  // ACTIVE → VESTED terminal: the complete schedule + every condition
+  // met) · POST /api/v1/ifrs/sbp/grants/:id/forfeit — **THE FORFEITURE
+  // ACT** (the reversal of the remaining schedule — the unvested
+  // posted slices reverse through the engine, the VESTED slices NEVER
+  // reverse, zero residue) · POST /api/v1/ifrs/sbp/grants/:id/
+  // remeasure — **THE CASH-SETTLED REMEASUREMENT ACT** (the liability
+  // through P&L, the remeasure_{seq} ladder; **THE IFRS 2.13 LAW** —
+  // the equity-settled class NEVER remeasured after the grant date,
+  // the typed refusal with ZERO residue) · POST /api/v1/ifrs/sbp/
+  // grants/:id/retire — the DRAFT-only close-out. On the 0265-seeded
+  // ifrs.sbp.manage key (matrix §3.43 — OWNER + ACCOUNTANT, the D-12
+  // tenant-plane accountant-work law; the SBP family carries NO SoD
+  // approval floor — the fair-value discipline is the D-05 evidence
+  // law at the issuance and remeasurement planes) + the family flag
+  // ifrs.ownership. ROUTE_PERMISSIONS 1,920 → 1,934 (+14 — this wave's
+  // family; the standing pin sites re-anchored in the SAME increment).
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/sbp/plans",
+    permission: "ifrs.sbp.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/sbp/plans",
+    permission: "ifrs.sbp.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/sbp/plans/:id",
+    permission: "ifrs.sbp.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/sbp/plans/:id/activate",
+    permission: "ifrs.sbp.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/sbp/plans/:id/retire",
+    permission: "ifrs.sbp.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/sbp/grants",
+    permission: "ifrs.sbp.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/sbp/grants",
+    permission: "ifrs.sbp.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/sbp/grants/:id/schedule",
+    permission: "ifrs.sbp.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/sbp/grants/:id/recognize",
+    permission: "ifrs.sbp.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/sbp/grants/:id/conditions/met",
+    permission: "ifrs.sbp.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/sbp/grants/:id/vest",
+    permission: "ifrs.sbp.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/sbp/grants/:id/forfeit",
+    permission: "ifrs.sbp.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/sbp/grants/:id/remeasure",
+    permission: "ifrs.sbp.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/sbp/grants/:id/retire",
+    permission: "ifrs.sbp.manage",
+  },
 ];
 
 /**
