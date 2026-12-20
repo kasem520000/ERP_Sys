@@ -226,8 +226,27 @@
  * own gross + the formalized ownership — the verdicts listed, never
  * fabricated]).
  *
+ * PHASE-067 (W-311 — T-10, CR-43, L2-18): THE XBRL FAMILY joins —
+ * XbrlService + XbrlController (the structured-reporting layer's own
+ * writer wave over the 0264 §1/§2 pair: **THE TAXONOMY MAPPING
+ * REGISTER** [the statement line → taxonomy concept authoring with
+ * **THE ONE-CONCEPT-PER-STATEMENT-LINE LAW** — the duplicate refuses
+ * typed; the DRAFT-only content correction + the guarded ACTIVE gate
+ * + the RETIRED terminal as an UPDATE] + **THE TAGGED-FACT GENERATION
+ * over the SHIPPED STATEMENT ENGINE** [the reporting registry's own
+ * contract run read-only over the fiscal period's own window — never
+ * a second fold, never a write; the unmapped lines RECORDED as
+ * unmapped — they never block generation, they block the EXPORT] +
+ * **THE VALIDATION REPORT** [the fact count + the unmapped list + the
+ * failing facts with their typed reasons — the append-only run row's
+ * own evidence: COMPLETED ⇔ zero unmapped + zero failing, the 0264 §2
+ * CHECK's own shape] + **THE EXPORT ACT (D-09/BR-116)** [the export
+ * wizard's own pipeline — the 054 SAF-T precedent; refuses typed with
+ * the report's own counts when ANY unmapped/failing fact sits in
+ * scope, ZERO residue]).
+ *
  * THE IMPORT LAW (the localization module's own precedent): the family
- * now carries THREE module imports — TaxModule, whose exported
+ * now carries FOUR module imports — TaxModule, whose exported
  * TaxStatementsService (the 054 TP extract feed, X-13) is the
  * related-party derivation's ONLY transaction-read seam (imported +
  * injected, never re-implemented — never a second extraction; TaxModule
@@ -242,7 +261,13 @@
  * the EXISTING 026 machinery — imported + injected, never
  * re-implemented, never a second revaluation path; FixedAssetsModule
  * imports accounting/audit/notifications only, never ifrs, so the
- * graph stays acyclic — the W-289 documented third import). The audit
+ * graph stays acyclic — the W-289 documented third import) +
+ * FilesModule, whose exported FilesService is the XBRL export act's
+ * ONLY file-face seam (the 054 SAF-T export wizard's own pipeline
+ * verbatim: writeObject under the tenant prefix + the short-lived
+ * signed URL + the sha256 — imported + injected, never re-implemented;
+ * FilesModule imports neither ifrs nor reporting, so the graph stays
+ * acyclic — the W-311 documented fourth import). The audit
  * edge is AuditModule (the family's settings-free register writes —
  * the same standing import the localization module carries):
  * AuditModule imports NOTHING itself.
@@ -253,6 +278,7 @@ import { AccountingModule } from "../accounting/accounting.module";
 import { AuditModule } from "../audit/audit.module";
 import { TaxModule } from "../tax/tax.module";
 import { FixedAssetsModule } from "../fixed_assets/fixed_assets.module";
+import { FilesModule } from "../files/files.module";
 import { RelatedPartyService } from "./application/related-party-service";
 import { GrantsService } from "./application/grants-service";
 import { AssetExtensionsService } from "./application/asset-extensions-service";
@@ -270,6 +296,7 @@ import { DbPlansService } from "./application/db-plans-service";
 import { ActuarialService } from "./application/actuarial-service";
 import { HyperinflationService } from "./application/hyperinflation-service";
 import { NciService } from "./application/nci-service";
+import { XbrlService } from "./application/xbrl-service";
 import { RelatedPartyController } from "./presentation/related-party.controller";
 import { GrantsController } from "./presentation/grants.controller";
 import { AssetExtensionsController } from "./presentation/asset-extensions.controller";
@@ -288,9 +315,10 @@ import { DbPlansController } from "./presentation/db-plans.controller";
 import { ActuarialController } from "./presentation/actuarial.controller";
 import { HyperinflationController } from "./presentation/hyperinflation.controller";
 import { NciController } from "./presentation/nci.controller";
+import { XbrlController } from "./presentation/xbrl.controller";
 
 @Module({
-  imports: [AccountingModule, AuditModule, TaxModule, FixedAssetsModule],
+  imports: [AccountingModule, AuditModule, TaxModule, FixedAssetsModule, FilesModule],
   controllers: [
     RelatedPartyController,
     GrantsController,
@@ -309,6 +337,7 @@ import { NciController } from "./presentation/nci.controller";
     ActuarialController,
     HyperinflationController,
     NciController,
+    XbrlController,
   ],
   providers: [
     RelatedPartyService,
@@ -328,6 +357,7 @@ import { NciController } from "./presentation/nci.controller";
     ActuarialService,
     HyperinflationService,
     NciService,
+    XbrlService,
   ],
   exports: [
     RelatedPartyService,

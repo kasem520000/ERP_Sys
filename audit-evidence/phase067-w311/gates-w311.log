@@ -1,0 +1,126 @@
+=== PHASE-067 W-311 (T-10 — the XBRL layer) GATES — 2026-12-20T04:41:24Z ===
+
+=== [1] pnpm check:permissions-drift (expect 503=503 UNCHANGED — the 10 XBRL rows ride the 0265-seeded ifrs.xbrl.manage + ifrs.xbrl.export) ===
+
+> erp-platform@0.1.0 check:permissions-drift /home/z/ERP_Sys
+> tsx scripts/check-permissions-drift.ts
+
+[permissions-drift] OK — matrix 503 keys, seed 503 keys
+EXIT=0
+
+=== [2] pnpm check:id-ledger (expect 0 errors — G-85…G-88 + BR-114…BR-116 stay RESERVED, the claims bind ATOMIC with the W-314 goldens writer) ===
+
+> erp-platform@0.1.0 check:id-ledger /home/z/ERP_Sys
+> tsx scripts/check-id-ledger.ts
+
+[check-id-ledger] implemented: G 83 · INV 45 · BR 113 | reservations: 10 phases, 0 ids | phase docs scanned: 68 (95 claim ids, 2517 reference ids)
+[check-id-ledger] 0 errors, 0 warning(s) — OK
+EXIT=0
+
+=== [3] pnpm docs:validate (expect 35/35) ===
+
+> erp-platform@0.1.0 docs:validate /home/z/ERP_Sys
+> python3 scripts/validate_docs.py
+
+PASS  1a. all relative links resolve
+PASS  1b. 13 extracted manifests parse with industry.* ids
+PASS  2. phase refs within 001-065 (v3.0) and canon client labels (desktop=021/android=022)
+PASS  3a. DEF-001 per-type money patterns present (API_CONVENTIONS §7)
+PASS  3b. DEF-001 ADR-0009 corrected (blanket 1,8 regex gone from money line)
+PASS  3c. DEF-004 enums registered (VAT_PLANNED_EINVOICING + FAILED)
+PASS  3d. DEF-007 permission keys follow ownership (sales.receipts / purchasing.payments in matrix)
+PASS  3e. DEF-007 no residual treasury.receipts./treasury.payments. permission keys
+PASS  3f. DEF-006 no residual CASH_BANK purpose key (outside the defect-log descriptions)
+PASS  3g. DEF-006 OPENING_EQUITY purpose registered
+PASS  3h. DEF-008 canonical machine ids in template index
+PASS  3i. DEF-009 validation-report count corrected
+PASS  3j. DEF-010 deferred balance trigger present
+PASS  3k. CD-05 marketing rule present
+PASS  3l. CD-04 login idempotency exclusion present
+PASS  3m. CD-10 status badge binding present
+PASS  3n. CD-03 tafqit present
+PASS  3o. CD-01 effect-matrix gate present
+PASS  3p. CD-11 costing-picking decoupling present
+PASS  3q. AD-17 ADR-0017 present and indexed
+PASS  3r. PHASE-052 BUSINESS_WORKFLOWS present with the engine laws
+PASS  3s. PHASE-055 public-platform canon present (the four docs + INV-040 + the catalogs)
+PASS  4a. authoritative consolidated documents exist
+PASS  4b. ADR set 0001..0021 complete
+PASS  4c. 68 phase documents present (34 baseline + 31 v3.0 + 3 v3.1)
+INFO  total markdown files under docs/: 499
+PASS  4d. EXPANSION_REGISTER present with ED-01..ED-19
+PASS  4e. six v2.0 modules present in FEATURE_CATALOG
+PASS  4f. v2.0 entities present in ENTITY_CATALOG
+PASS  4g. v2.0 decision records + ADR-0018 present and indexed
+PASS  4h. PHASE-026..034 present with 8 canonical headings
+PASS  4i. v2.0 cross-references registered (G-21..32, INV-023..26, BR-041..056, reports, perms, nav)
+PASS  8a. v3.0/v3.1 register + roadmap present (CR-01..CR-48, phases 035..068)
+PASS  8b. PHASE-035..068 present with 8 canonical headings + planned status
+PASS  8c. the three first-round audit reports + the two v3.1 layer files + the v3.2 residual file preserved under planning/gap-analysis/
+PASS  8d. v3.2 residual-layer artifacts (Layer-3 file R-01..R-15 + directive + CR-49..52 + roadmap §6.5/548)
+
+35/35 checks passed.
+EXIT=0
+
+=== [4] typecheck apps/api (the heap-2560 memory law) — recorded run 2026-12-20T04:41:41Z ===
+
+> @erp/api@0.1.0 typecheck /home/z/ERP_Sys/apps/api
+> tsc --noEmit -p tsconfig.json
+
+EXIT=0
+
+=== [5] lint the TWENTY-FIVE touched TS files at the apps/api cwd (the W-302…W-310 precedent: the root eslint v9.39.5 flat config, invoked from the apps/api cwd via npx) — recorded run 2026-12-20T04:42:50Z ===
+EXIT=0
+eslint EXIT=0 — zero problems on the TWENTY-FIVE touched TS files (the five W-311 new files + the four standing infra/module registrations + the SIXTEEN re-anchored pin-site specs [the fifteen ifrs families + jofotara])
+
+=== [6a] the new unit spec standalone: xbrl.spec — recorded run 2026-12-20T04:43:08Z ===
+--- [6a] recorded: xbrl.spec 1 file / 19 tests EXIT=0 ---
+
+=== [6b] the re-anchored pin-site families (the whole ifrs unit battery + jofotara — the SIXTEEN re-anchored pin sites: the fifteen ifrs families [incl. the W-310 nci family, now standing] + jofotara, all riding the 1,973 band; the run's 18 files = the 16 re-anchors + the new xbrl spec + the untouched combination-posting family riding the same battery) — recorded run 2026-12-20T04:43:23Z ===
+--- [6b] recorded: the whole ifrs unit battery + jofotara — 18 files / 469 tests EXIT=0 (spec log: specs-w311.log) ---
+
+
+=== [7a] the new DB spec standalone on the embedded PG16 harness (xbrl.db.spec — L1–L4 incl. the RLS teeth; the DB suite rides vitest.db.config.ts, NOT the battery) — recorded run 2026-12-20T05:01:27Z ===
+--- [7a] recorded: xbrl.db.spec 1 file / 7 tests EXIT=0 (summary lines verified — the singleFork DB harness can mask a failure behind EXIT=0, the verdict reads the summary: Test Files 1 passed (1) / Tests 7 passed (7)) ---
+--- [7a] HONESTY NOTE (the closure session's THREE spec-side catches, each minimal-fix → re-run → disclosed; ZERO production-code changes — all three fixes live in the SPEC's own fixture/assertion lines): (1) first run failed in beforeAll — 'the January REGULAR period is missing': the spec read the January anchor through the su() superuser probe INSIDE the still-open withTenant UoW transaction, so the probe's own connection could not see the uncommitted fiscal_periods rows; fixed by resolving the anchor AFTER the withTenant commit (the W-310 nci.db.spec probe-after-commit precedent). (2) second run failed 4/7 — the L2-1 foreign-period probe used the NON-uuid string '31100000-…-00000000ppp', so PostgreSQL's uuid parser refused the SELECT before the store's typed not-found path (raw drizzle Failed query instead of XbrlPeriodNotFoundError); fixed by re-anchoring the probe to the valid uuid '31100000-0000-4000-8000-0000000000f1' (the A7 law probes an unknown id, never a malformed one). (3) third run failed 4/7 — the L2-1 tagged-fact assertion and the L3-2 instance-document Fact assertion expected concept 'ifrs-full:Revenue' while the ACTIVE mapping authored at L1 carries 'ifrs-full:RevenueFromContractsWithCustomers' (the service propagates the mapping's own concept verbatim — correct behavior); the assertions re-anchored to the mapping's own concept. The fourth run passed 7/7 (db-spec-w311.log). Also disclosed: the first invocation attempt used 'pnpm test:db -- <path>' whose literal '--' made vitest ignore the file filter and start the WHOLE DB suite (killed at the harness timeout, no verdict, zero code impact) — the W-310 shape 'npx vitest run --config vitest.db.config.ts <file>' is the correct invocation. ---
+
+=== [9] the i18n counts (the standing fast CLIs — untouched this wave, re-proven) ===
+
+> erp-platform@0.1.0 check:i18n-parity /home/z/ERP_Sys
+> tsx scripts/check-i18n-parity.ts
+
+== i18n key parity: ar=12072 keys, en=12072 keys ==
+ar/en catalogs at 100% key parity; no empty values.
+EXIT=0
+
+> erp-platform@0.1.0 check:mobile-i18n /home/z/ERP_Sys
+> tsx scripts/check-mobile-i18n-parity.ts
+
+== mobile i18n parity: ar=371 keys, en=371 keys ==
+ar/en mobile catalogs at 100% key parity; no empty values.
+EXIT=0
+
+=== [10] ROUTE_PERMISSIONS live recount (expect 1,973 with permission rows; the XBRL family rows; PUBLIC/SESSION UNCHANGED) — 2026-12-20T05:01:54Z ===
+npm warn Unknown project config "hoist-pattern". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+ROUTE_PERMISSIONS rows with permission: 1973 (expect 1973)
+the ifrs family route rows: 151
+the xbrl family route rows: 10 (expect 10)
+SESSION_ROUTES rows: 74 (UNCHANGED)
+PUBLIC_ROUTES rows: 39 (UNCHANGED)
+EXIT=0
+
+=== [12→11] the error-filter registration (the W-186 same-increment law — the typed statuses registered at THIS wave) ===
+2892:    // PHASE-067 (W-311 — T-10): the XBRL family's conflict set —
+2957:    // PHASE-067 (W-311 — T-10): the XBRL family's honest not-founds
+3151:    // PHASE-067 (W-311 — T-10): the XBRL family's floors (422) — the
+EXIT=0
+EXIT=0 (the three dated W-311 registration blocks — the 409 conflict set [the code conflict + the one-concept-per-statement-line law + the DRAFT-only correction + the ACTIVE gate + the RETIRED terminal + the taxonomy-mismatch floors] + the registers' status floors + the 404 honest not-founds [the mapping + the period + the run planes] + the 422 floors [the closed-statement-set input law + the D-09/BR-116 export-block set with the zero-residue refusal] — the family's TEN typed classes)
+
+=== [4]/[5] RE-RUN after the [7a] spec-side fixes (the final-state law — typecheck + lint re-proven on the post-fix tree) — 2026-12-20T05:02:13Z ===
+typecheck EXIT=0
+eslint EXIT=0 (zero problems — the TWENTY-FIVE touched TS files, final state)
+
+=== [8] THE FULL API PACKAGE BATTERY (the standing wave gate — NODE_OPTIONS=--max-old-space-size=2560 timeout 570 pnpm test, the vitest run whole-package shape, apps/api cwd) — recorded run 2026-12-20T05:05:19Z (the full output lives in battery-api-w311.log; W-310: 187 files / 2,515 tests — +1 file/+19 tests: the new xbrl unit spec; the DB suite — the xbrl DB spec 7/7 — rides the separate embedded-PG16 harness of db-spec-w311.log, the standing house shape) ===
+ Test Files  188 passed (188)
+      Tests  2534 passed (2534)
+EXIT=0

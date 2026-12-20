@@ -3466,3 +3466,158 @@ export class NciConsolidationRunNotFoundError extends DomainError {
     );
   }
 }
+
+// ---------------------------------------------------------------------------
+// PHASE-067 (W-311 — T-10, CR-43, L2-18 — dated 2026-12-20): THE XBRL
+// FAMILY'S OWN TYPED ERRORS — the taxonomy mapping register + the
+// tagged-fact generation + the validation report + **THE D-09/BR-116
+// EXPORT LAW** (the unmapped/failing fact blocks the export — the
+// typed refusal carrying the report's own counts, ZERO residue). The
+// hyperinflation family's own classes verbatim as the pattern.
+// ---------------------------------------------------------------------------
+
+/** The mapping + run register code's shape floor (the 0264 §1/§2
+ * varchar(40) columns + the two uq_tenant_code guards; the house
+ * ^[A-Z0-9._-]{2,40}$ shape — the RelatedPartyCodeInvalidError class
+ * verbatim; 422). */
+export class XbrlCodeInvalidError extends DomainError {
+  constructor(code: string) {
+    super(
+      "XBRL_CODE_INVALID",
+      `The XBRL register code '${code}' does not match the ^[A-Z0-9._-]{2,40}$ shape / رمز سجل XBRL لا يطابق الشكل المطلوب`,
+      { code },
+    );
+  }
+}
+
+/** The create act's explicit code is already taken on the tenant's own
+ * register (the uq_xbrl_mappings_tenant_code /
+ * uq_xbrl_tagged_facts_tenant_code floors — the honest conflict, never
+ * a silent overwrite; 409). */
+export class XbrlCodeConflictError extends DomainError {
+  constructor(code: string) {
+    super(
+      "XBRL_CODE_CONFLICT",
+      `An XBRL register row already exists with the code '${code}' / يوجد صف بهذا الرمز بالفعل`,
+      { code },
+    );
+  }
+}
+
+/** **THE ONE-CONCEPT-PER-STATEMENT-LINE LAW** (0264 §1's own
+ * uq_xbrl_mappings_tenant_statement_line — ONE mapping per (tenant,
+ * statement, line): the duplicate authoring act refuses typed, never a
+ * silent second concept on the same line; 409). */
+export class XbrlMappingLineConflictError extends DomainError {
+  constructor(details: { statementKey: string; lineKey: string }) {
+    super(
+      "XBRL_MAPPING_LINE_CONFLICT",
+      `The statement line '${details.statementKey}' / '${details.lineKey}' already carries its one taxonomy mapping (ONE concept per statement line — the register's own law; retire or correct the existing mapping, never a second row) / بند القائمة مربوط بمفهوم واحد بالفعل — لا ربط ثانٍ لنفس البند`,
+      details,
+    );
+  }
+}
+
+/** The authoring input floors (the statement key outside the closed
+ * XBRL statement set · the line key's shape band · the taxonomy +
+ * concept shapes · the bilingual label bands — the 0264 §1 columns'
+ * own service floors; 422). */
+export class XbrlMappingInputInvalidError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "XBRL_MAPPING_INPUT_INVALID",
+      `The XBRL taxonomy mapping input is invalid: ${detail} / مدخلات ربط XBRL غير صالحة`,
+      { detail },
+    );
+  }
+}
+
+/** The register's honest not-found (A7 parity: unknown and foreign
+ * render identically under RLS; 404). */
+export class XbrlMappingNotFoundError extends DomainError {
+  constructor(id: string) {
+    super(
+      "XBRL_MAPPING_NOT_FOUND",
+      `The XBRL taxonomy mapping '${id}' does not resolve on this tenant / لا يوجد ربط XBRL بهذا المعرف`,
+      { id },
+    );
+  }
+}
+
+/** The mapping register's status ladder floor (a DRAFT activates · a
+ * DRAFT/ACTIVE retires to the terminal · a RETIRED row never re-enters
+ * — the terminals are UPDATEs never deletes; 409). */
+export class XbrlMappingStatusInvalidError extends DomainError {
+  constructor(details: { id: string; status: string }) {
+    super(
+      "XBRL_MAPPING_STATUS_INVALID",
+      `The XBRL mapping '${details.id}' sits at status '${details.status}' — the register's own ladder refuses this act / حالة الربط لا تسمح بهذا الإجراء`,
+      details,
+    );
+  }
+}
+
+/** The fiscal period plane's honest not-found (the tagging run's own
+ * anchor — the 0264 §2 composite FK party; A7 parity; 404). */
+export class XbrlPeriodNotFoundError extends DomainError {
+  constructor(periodId: string) {
+    super(
+      "XBRL_PERIOD_NOT_FOUND",
+      `The fiscal period '${periodId}' does not resolve on this tenant / لا توجد فترة مالية بهذا المعرف`,
+      { periodId },
+    );
+  }
+}
+
+/** The append-only tagged-fact run ledger's honest not-found (A7
+ * parity — the run-history board's own row; 404). */
+export class XbrlRunNotFoundError extends DomainError {
+  constructor(id: string) {
+    super(
+      "XBRL_RUN_NOT_FOUND",
+      `The XBRL tagged-fact run '${id}' does not resolve on this tenant / لا يوجد تشغيل موسمة بهذا المعرف`,
+      { id },
+    );
+  }
+}
+
+/** The generation act's honest param refusal (the statement engine's
+ * own params window — the zod seam's typed verdict at the tagging run;
+ * 422). */
+export class XbrlRunParamsInvalidError extends DomainError {
+  constructor(details: { statementKey: string; issues: string[] }) {
+    super(
+      "XBRL_RUN_PARAMS_INVALID",
+      `The statement engine refused the tagging run's window for '${details.statementKey}': ${details.issues.join("; ")} / رفض محرك القوائم نافذة التشغيل`,
+      details,
+    );
+  }
+}
+
+/** **THE D-09/BR-116 EXPORT LAW** — the XBRL export act REFUSES with
+ * typed errors when ANY unmapped/failing fact sits in its scope (the
+ * validation report's own counts ride the refusal — every in-scope
+ * statement must carry a COMPLETED run: zero unmapped + zero failing,
+ * the 0264 §2 CHECK's own shape; never a silent partial export; ZERO
+ * residue — no file, no audit row; 409). */
+export class XbrlExportBlockedError extends DomainError {
+  constructor(details: {
+    periodId: string;
+    totalUnmapped: number;
+    totalFailed: number;
+    statements: ReadonlyArray<{
+      statementKey: string;
+      taxonomy: string;
+      runCode: string;
+      status: string;
+      unmappedCount: number;
+      failedCount: number;
+    }>;
+  }) {
+    super(
+      "XBRL_EXPORT_BLOCKED",
+      `The XBRL export is blocked (D-09/BR-116): ${details.totalUnmapped} unmapped + ${details.totalFailed} failing fact(s) across ${details.statements.length} in-scope statement run(s) — every statement must carry a COMPLETED tagged-fact run (zero unmapped + zero failing) before the export; the export never ships a partial instance / التصدير محجوب: توجد حقائق غير مربوطة أو فاشلة — لا تصدير جزئي`,
+      details,
+    );
+  }
+}

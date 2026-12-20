@@ -967,6 +967,16 @@ import {
   NciOwnershipEvidenceRequiredError,
   NciOwnershipInputInvalidError,
   NciOwnershipNotFormalizedError,
+  XbrlCodeConflictError,
+  XbrlCodeInvalidError,
+  XbrlExportBlockedError,
+  XbrlMappingInputInvalidError,
+  XbrlMappingLineConflictError,
+  XbrlMappingNotFoundError,
+  XbrlMappingStatusInvalidError,
+  XbrlPeriodNotFoundError,
+  XbrlRunNotFoundError,
+  XbrlRunParamsInvalidError,
   HfsAmountInvalidError,
   HfsClockExpiredError,
   HfsCriteriaIncompleteError,
@@ -2878,7 +2888,22 @@ function domainStatus(error: DomainError): number {
     // sits at the acquisition-time ownership split; the typed refusal
     // with ZERO residue — no column moves).
     error instanceof NciGroupEntityStatusInvalidError ||
-    error instanceof NciGoodwillInconsistentError
+    error instanceof NciGoodwillInconsistentError ||
+    // PHASE-067 (W-311 — T-10): the XBRL family's conflict set —
+    // the mapping + run registers' code conflicts (the honest uq
+    // floors) + **THE ONE-CONCEPT-PER-STATEMENT-LINE LAW** (0264 §1's
+    // own uq_xbrl_mappings_tenant_statement_line — the duplicate
+    // authoring act refuses typed, never a silent second concept on
+    // the same line) + the mapping register's status ladder floor (the
+    // DRAFT-only correction · the guarded ACTIVE gate · the RETIRED
+    // terminal) + **THE D-09/BR-116 EXPORT LAW** — the export refuses
+    // typed with the report's own counts when ANY unmapped/failing
+    // fact sits in its scope (ZERO residue — no file, no audit row;
+    // never a silent partial export).
+    error instanceof XbrlCodeConflictError ||
+    error instanceof XbrlMappingLineConflictError ||
+    error instanceof XbrlMappingStatusInvalidError ||
+    error instanceof XbrlExportBlockedError
   ) {
     return HttpStatus.CONFLICT;
   }
@@ -2928,7 +2953,15 @@ function domainStatus(error: DomainError): number {
     // to split — the presentation reads snapshots, never live member
     // books]; foreign/unknown render identically under RLS).
     error instanceof NciGroupEntityNotFoundError ||
-    error instanceof NciConsolidationRunNotFoundError
+    error instanceof NciConsolidationRunNotFoundError ||
+    // PHASE-067 (W-311 — T-10): the XBRL family's honest not-founds
+    // (A7 parity — the taxonomy mapping register's own row + the
+    // fiscal period plane [the tagging run's own anchor, the 0264 §2
+    // composite FK party] + the append-only tagged-fact run ledger's
+    // own row; foreign/unknown render identically under RLS).
+    error instanceof XbrlMappingNotFoundError ||
+    error instanceof XbrlPeriodNotFoundError ||
+    error instanceof XbrlRunNotFoundError
   ) {
     return HttpStatus.NOT_FOUND;
   }
@@ -3114,7 +3147,17 @@ function domainStatus(error: DomainError): number {
     error instanceof NciOwnershipInputInvalidError ||
     error instanceof NciOwnershipEvidenceRequiredError ||
     error instanceof NciOwnershipComplementError ||
-    error instanceof NciOwnershipNotFormalizedError
+    error instanceof NciOwnershipNotFormalizedError ||
+    // PHASE-067 (W-311 — T-10): the XBRL family's floors (422) — the
+    // register code shape (the ^[A-Z0-9._-]{2,40}$ house shape) + the
+    // authoring input floors (the closed XBRL statement set · the
+    // line key band · the taxonomy/concept shapes · the bilingual label
+    // bands — the 0264 §1 columns' own service floors) + the statement
+    // engine's own params refusal at the tagging run (the zod seam's
+    // typed verdict).
+    error instanceof XbrlCodeInvalidError ||
+    error instanceof XbrlMappingInputInvalidError ||
+    error instanceof XbrlRunParamsInvalidError
   ) {
     return HttpStatus.UNPROCESSABLE_ENTITY;
   }

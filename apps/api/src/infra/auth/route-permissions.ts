@@ -12052,6 +12052,91 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/ifrs/nci/goodwill-consistency",
     permission: "ifrs.nci.manage",
   },
+  // PHASE-067 (W-311 — T-10, CR-43, dated 2026-12-20): **THE XBRL
+  // FAMILY** (L2-18 — the structured-reporting layer over the shipped
+  // statement engine): POST /api/v1/ifrs/xbrl/mappings — **THE
+  // AUTHORING ACT** (the statement line → taxonomy concept mapping over
+  // the 0264 §1 columns; **THE ONE-CONCEPT-PER-STATEMENT-LINE LAW** —
+  // the duplicate refuses typed; lands DRAFT) · GET
+  // /api/v1/ifrs/xbrl/mappings + /mappings/:id — **THE MAPPING BOARD**
+  // (the coverage board by statement + status — the unmapped-line
+  // watch's own register side) + the single row read · PATCH
+  // /api/v1/ifrs/xbrl/mappings/:id — the DRAFT-only content correction
+  // (the same row's honest correction path) · POST
+  // /api/v1/ifrs/xbrl/mappings/:id/activate — **THE ACTIVE GATE** (the
+  // tagging run consumes only ACTIVE mappings) · POST
+  // /api/v1/ifrs/xbrl/mappings/:id/retire — **THE RETIRED TERMINAL**
+  // (an UPDATE, never a delete) · POST /api/v1/ifrs/xbrl/statements/
+  // :statementKey/periods/:periodId/tagging-runs — **THE TAGGED-FACT
+  // GENERATION RUN** (the shipped statement engine run READ-ONLY over
+  // the fiscal period's own window → the tagged facts + the validation
+  // report frozen into the append-only run row: COMPLETED ⇔ zero
+  // unmapped + zero failing; the unmapped lines are RECORDED, they
+  // never block generation — they block the EXPORT) · GET
+  // /api/v1/ifrs/xbrl/tagging-runs + /tagging-runs/:id — **THE
+  // RUN-HISTORY BOARD** + the single run read with its validation report
+  // · POST /api/v1/ifrs/xbrl/periods/:periodId/exports — **THE EXPORT
+  // ACT** (the export wizard's own pipeline, the 054 SAF-T precedent:
+  // the file + the signed URL + the sha256 + the audited issuance;
+  // **THE D-09/BR-116 EXPORT LAW** — refuses typed with the report's own
+  // counts when ANY unmapped/failing fact sits in scope, ZERO residue).
+  // The nine manage rows on the 0265-seeded ifrs.xbrl.manage key
+  // (matrix §3.43: OWNER + ACCOUNTANT — the D-12 tenant-plane
+  // accountant-work law); the export row alone on the 0265-seeded
+  // ifrs.xbrl.export key (the least surface that can produce the
+  // artifact); every route family-gated on ifrs.structured-reporting
+  // (ENTERPRISE). ROUTE_PERMISSIONS 1,963 → 1,973 (+10 — this wave's
+  // family; the standing pin sites re-anchored in the SAME increment).
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/xbrl/mappings",
+    permission: "ifrs.xbrl.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/xbrl/mappings",
+    permission: "ifrs.xbrl.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/xbrl/mappings/:id",
+    permission: "ifrs.xbrl.manage",
+  },
+  {
+    method: "PATCH",
+    path: "/api/v1/ifrs/xbrl/mappings/:id",
+    permission: "ifrs.xbrl.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/xbrl/mappings/:id/activate",
+    permission: "ifrs.xbrl.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/xbrl/mappings/:id/retire",
+    permission: "ifrs.xbrl.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/xbrl/statements/:statementKey/periods/:periodId/tagging-runs",
+    permission: "ifrs.xbrl.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/xbrl/tagging-runs",
+    permission: "ifrs.xbrl.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/xbrl/tagging-runs/:id",
+    permission: "ifrs.xbrl.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/xbrl/periods/:periodId/exports",
+    permission: "ifrs.xbrl.export",
+  },
 ];
 
 /**
