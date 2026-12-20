@@ -1,0 +1,276 @@
+================================================================================
+SESSION DISCLOSURE (the W-290 authoring-interruption precedent class): the
+wave's FIRST session wrote the FULL W-304 set (the engine + the unit spec +
+the DB spec + the seven modified files + the re-anchored pin sites — verified
+complete: typecheck EXIT=0 · lint EXIT=0 at the apps/api cwd [after the v8-flag
+correction at §5 below, disclosed] · the unit spec 26/26 · the pin-site
+re-anchor 11 files/301 tests · the fast gates [1]…[5] below all green) but hit
+its context deadline MID-BATTERY: battery-api-w304.log carries its run
+as-landed (the verdict block reads 181 files/2,363 tests EXIT=0, but the
+session died before recording a wave verdict — the run is treated as
+TRUNCATED-for-gates-purposes and is preserved verbatim in the file above the
+COMPLETION SESSION RE-RUN divider). THIS completion session re-ran the FULL
+battery to its own RECORDED verdict ([8] below — 181/2,363 EXIT=0; the two runs
+AGREE), ran the NEVER-RUN DB spec standalone ([11] below — 13/13 EXIT=0 at the
+FIRST invocation, zero failures, ZERO code changes needed), and ran the
+remaining fast gates ([9] i18n · [10] ROUTE_PERMISSIONS 1,917 · [12] the
+error-filter registration). Sections [1]…[7] below are the FIRST session's
+own recorded verdicts preserved VERBATIM with their original run timestamps;
+sections [8]…[12] are THIS completion session's own live runs. No product
+file was touched by this session — ZERO code fixes.
+================================================================================
+
+=== PHASE-067 W-304 (T-03 — the combination posting engine) GATES — 2026-12-20T00:26:41Z ===
+
+=== [1] pnpm check:permissions-drift (expect 503=503 UNCHANGED — no new keys this wave) ===
+
+
+> erp-platform@0.1.0 check:permissions-drift /home/z/ERP_Sys
+> tsx scripts/check-permissions-drift.ts
+
+[permissions-drift] OK — matrix 503 keys, seed 503 keys
+EXIT=0
+
+=== [2] pnpm check:id-ledger (expect 0 errors — G-85…G-88 + BR-114…BR-116 stay RESERVED, no-writer-yet; the claims bind ATOMIC with the W-314 goldens writer) ===
+
+
+> erp-platform@0.1.0 check:id-ledger /home/z/ERP_Sys
+> tsx scripts/check-id-ledger.ts
+
+[check-id-ledger] implemented: G 83 · INV 45 · BR 113 | reservations: 10 phases, 0 ids | phase docs scanned: 68 (95 claim ids, 2517 reference ids)
+[check-id-ledger] 0 errors, 0 warning(s) — OK
+EXIT=0
+
+=== [3] pnpm docs:validate (expect 35/35) ===
+
+
+> erp-platform@0.1.0 docs:validate /home/z/ERP_Sys
+> python3 scripts/validate_docs.py
+
+PASS  1a. all relative links resolve
+PASS  1b. 13 extracted manifests parse with industry.* ids
+PASS  2. phase refs within 001-065 (v3.0) and canon client labels (desktop=021/android=022)
+PASS  3a. DEF-001 per-type money patterns present (API_CONVENTIONS §7)
+PASS  3b. DEF-001 ADR-0009 corrected (blanket 1,8 regex gone from money line)
+PASS  3c. DEF-004 enums registered (VAT_PLANNED_EINVOICING + FAILED)
+PASS  3d. DEF-007 permission keys follow ownership (sales.receipts / purchasing.payments in matrix)
+PASS  3e. DEF-007 no residual treasury.receipts./treasury.payments. permission keys
+PASS  3f. DEF-006 no residual CASH_BANK purpose key (outside the defect-log descriptions)
+PASS  3g. DEF-006 OPENING_EQUITY purpose registered
+PASS  3h. DEF-008 canonical machine ids in template index
+PASS  3i. DEF-009 validation-report count corrected
+PASS  3j. DEF-010 deferred balance trigger present
+PASS  3k. CD-05 marketing rule present
+PASS  3l. CD-04 login idempotency exclusion present
+PASS  3m. CD-10 status badge binding present
+PASS  3n. CD-03 tafqit present
+PASS  3o. CD-01 effect-matrix gate present
+PASS  3p. CD-11 costing-picking decoupling present
+PASS  3q. AD-17 ADR-0017 present and indexed
+PASS  3r. PHASE-052 BUSINESS_WORKFLOWS present with the engine laws
+PASS  3s. PHASE-055 public-platform canon present (the four docs + INV-040 + the catalogs)
+PASS  4a. authoritative consolidated documents exist
+PASS  4b. ADR set 0001..0021 complete
+PASS  4c. 68 phase documents present (34 baseline + 31 v3.0 + 3 v3.1)
+INFO  total markdown files under docs/: 499
+PASS  4d. EXPANSION_REGISTER present with ED-01..ED-19
+PASS  4e. six v2.0 modules present in FEATURE_CATALOG
+PASS  4f. v2.0 entities present in ENTITY_CATALOG
+PASS  4g. v2.0 decision records + ADR-0018 present and indexed
+PASS  4h. PHASE-026..034 present with 8 canonical headings
+PASS  4i. v2.0 cross-references registered (G-21..32, INV-023..26, BR-041..056, reports, perms, nav)
+PASS  8a. v3.0/v3.1 register + roadmap present (CR-01..CR-48, phases 035..068)
+PASS  8b. PHASE-035..068 present with 8 canonical headings + planned status
+PASS  8c. the three first-round audit reports + the two v3.1 layer files + the v3.2 residual file preserved under planning/gap-analysis/
+PASS  8d. v3.2 residual-layer artifacts (Layer-3 file R-01..R-15 + directive + CR-49..52 + roadmap §6.5/548)
+
+35/35 checks passed.
+EXIT=0
+
+=== [4] typecheck apps/api (the heap-2560 memory law) ===
+
+EXIT=0
+
+=== [5] lint the touched TS files (the root eslint at the apps/api cwd — the W-302/W-303 precedent: the apps/api package has no local eslint bin) ===
+Invalid option '--eslintrc' - perhaps you meant '--ext'?
+You're using eslint.config.js, some command line flags are no longer available. Please see https://eslint.org/docs/latest/use/command-line-interface for details.
+EXIT=2
+
+=== [5 CORRECTED VERDICT] lint — the TEN touched TS files via the root eslint bin AT the apps/api cwd (the W-302/W-303 precedent: the apps/api package carries no local eslint config — the first attempt above [--no-eslintrc, a v8 flag against the v9 flat config] is the corrected-away artifact, disclosed) ===
+eslint EXIT=0 — zero problems (apps/api cwd: ifrs-errors.ts · combination-posting-service.ts · combination.store.ts · combination.controller.ts · ifrs.module.ts · combination-posting.spec.ts · combination.spec.ts · combination-posting.db.spec.ts · error.filter.ts · route-permissions.ts) [eslint v9.39.5, the root flat config resolved + --print-config verified]
+
+=== [6] the NEW unit spec standalone (combination-posting.spec.ts) — the first session's recorded run, 2026-12-20T00:28:08Z (verbatim; the full block lives in specs-w304.log) ===
+
+ ✓ src/modules/ifrs/__tests__/combination-posting.spec.ts (26 tests) 18ms
+
+ Test Files  1 passed (1)
+      Tests  26 passed (26)
+   Start at  00:28:08
+   Duration  1.66s (transform 697ms, setup 0ms, collect 1.45s, tests 18ms, environment 0ms, prepare 57ms)
+
+EXIT=0
+
+=== [7] the re-anchored pin-site specs (the ROUTE_PERMISSIONS 1,916 → 1,917 re-anchor sites + the new posting spec itself) — the first session's recorded run, 2026-12-20T00:28:10Z (verbatim; the full block lives in specs-w304.log) ===
+ ✓ src/modules/ifrs/__tests__/provisions.spec.ts (33 tests) 24ms
+ ✓ src/modules/ifrs/__tests__/grants.spec.ts (40 tests) 24ms
+ ✓ src/modules/ifrs/__tests__/impairment.spec.ts (30 tests) 24ms
+ ✓ src/modules/ifrs/__tests__/going-concern.spec.ts (27 tests) 22ms
+ ✓ src/modules/ifrs/__tests__/ecl.spec.ts (23 tests) 20ms
+ ✓ src/modules/ifrs/__tests__/combination.spec.ts (32 tests) 20ms
+ ✓ src/modules/ifrs/__tests__/goodwill.spec.ts (20 tests) 19ms
+ ✓ src/modules/ifrs/__tests__/asset-extensions.spec.ts (26 tests) 19ms
+ ✓ src/modules/ifrs/__tests__/combination-posting.spec.ts (26 tests) 18ms
+ ✓ src/modules/ifrs/__tests__/related-party.spec.ts (27 tests) 17ms
+ ✓ src/modules/localization/__tests__/jofotara.spec.ts (17 tests) 12ms
+
+ Test Files  11 passed (11)
+      Tests  301 passed (301)
+   Start at  00:28:10
+   Duration  9.66s (transform 1.23s, setup 0ms, collect 7.58s, tests 224ms, environment 1ms, prepare 578ms)
+
+EXIT=0
+
+=== [8] THE FULL API PACKAGE BATTERY (the standing wave gate — NODE_OPTIONS=--max-old-space-size=2560 pnpm --filter @erp/api test, the vitest run whole-package shape, apps/api cwd) — THIS completion session's RECORDED re-run, 2026-12-20T00:33:59Z (the first session's timed-out run is preserved as-landed in battery-api-w304.log above the COMPLETION SESSION RE-RUN divider; the full output of THIS run follows it in the same file — the two runs AGREE at 181/2,363) ===
+ ✓ src/modules/reporting/__tests__/print-narration.spec.ts (5 tests) 4ms
+ ✓ src/infra/http/security-headers.spec.ts (4 tests) 3ms
+ ✓ src/modules/ai/__tests__/ai-usage-service.spec.ts (4 tests) 3ms
+ ✓ src/modules/hr/__tests__/attendance-classification.spec.ts (5 tests) 3ms
+ ✓ src/modules/configuration/__tests__/template-drift.spec.ts (3 tests) 2ms
+
+ Test Files  181 passed (181)
+      Tests  2363 passed (2363)
+   Start at  00:34:00
+   Duration  95.98s (transform 6.58s, setup 0ms, collect 58.46s, tests 8.02s, environment 25ms, prepare 9.34s)
+
+EXIT=0
+
+=== [9] the i18n counts (the standing fast CLIs — untouched this wave, re-proven by THIS completion session, 2026-12-20T00:37Z) ===
+
+== i18n key parity: ar=12072 keys, en=12072 keys ==
+ar/en catalogs at 100% key parity; no empty values.
+EXIT=0
+
+== mobile i18n parity: ar=371 keys, en=371 keys ==
+ar/en mobile catalogs at 100% key parity; no empty values.
+EXIT=0
+
+=== [10] ROUTE_PERMISSIONS live recount (expect 1,917 with permission rows; the ifrs family rows; PUBLIC/SESSION UNCHANGED) — THIS completion session, 2026-12-20T00:37Z ===
+ROUTE_PERMISSIONS rows with permission: 1917 (expect 1917)
+the ifrs family route rows: 95
+the combination family route rows: 10 (expect 10)
+SESSION_ROUTES rows: 74 (UNCHANGED)
+PUBLIC_ROUTES rows: 39 (UNCHANGED)
+
+=== [11] the NEW DB spec standalone (single-file run — embedded PostgreSQL 16; NODE_OPTIONS=--max-old-space-size=2560 pnpm --filter @erp/api test:db src/__db__/ifrs/combination-posting.db.spec.ts) — THIS completion session's FIRST-AND-ONLY run, 2026-12-20T00:35:43Z (the first session NEVER ran it — it was the wave's remaining never-run gate; the full output lives in db-spec-w304.log) ===
+ ✓ src/__db__/ifrs/combination-posting.db.spec.ts (13 tests) 699ms
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  00:35:43
+   Duration  7.81s (transform 832ms, setup 0ms, collect 1.64s, tests 699ms, environment 0ms, prepare 51ms)
+
+EXIT=0
+
+=== [12] the error-filter registration (the W-186 same-increment law — the typed statuses registered at THIS wave) ===
+2720:    // PHASE-067 (W-304 — T-03): the combination posting engine's
+2807:    // PHASE-067 (W-304 — T-03): the combination posting engine's floors
+
+
+=== THE W-304 CONSTANTS (verified from the live runs above) ===
+- THE DELIVERABLE: apps/api/src/modules/ifrs/ (application/combination-posting-service.ts
+  [THE ENGINE — 731 lines] + infrastructure/combination.store.ts [+78: the
+  guarded completeCombination UPDATE + the consolidation-side reads] +
+  domain/ifrs-errors.ts [+98: the five typed errors incl. THE BR-114
+  PpaAllocationIncompleteError + THE IDEMPOTENCE CombinationAlreadyPostedError
+  + CombinationConsolidationStateError + CombinationPostingInputError +
+  CombinationCurrencyUnsupportedError] + presentation/combination.controller.ts
+  [+62: POST /api/v1/ifrs/combinations/:id/post] + ifrs.module.ts [+26]) +
+  __tests__/combination-posting.spec.ts (26 tests) +
+  __db__/ifrs/combination-posting.db.spec.ts (13 tests) + the infra
+  registrations (infra/http/error.filter.ts [+29: the 409 conflict set + the
+  422 floors] + infra/auth/route-permissions.ts [+25: the ONE row,
+  1,916 → 1,917]) + the ELEVEN re-anchored pin-site/related specs (10
+  pin-site files + combination.spec.ts's own +10 lines)
+- THE ENGINE ACT: postCombination — the APPROVED → COMPLETED flip: the
+  net-identifiable-assets fold (the SAME foldPpaTotals the worksheet read
+  rides, never a second derivation) vs the consideration (cash + equity +
+  other + the contingent at acquisition-date FV) → ONE journal per run
+  through the STANDING PostingService (the D-04 monopoly held; source
+  business_combination:{id}:post, INV-013 single-use — the G-85 line shape)
+- THE THREE ARMS: THE FULL ARM (goodwill = consideration − net identifiable
+  assets, the whole difference) · THE PARTIAL ARM (the NCI % on the header
+  RESPECTED: goodwill = consideration − [net identifiable assets × the
+  acquirer's share], the NCI leg the EXACT complement at the NCI_EQUITY
+  purpose, the last row absorbing the rounding remainder) · THE BARGAIN ARM
+  (the negative difference — IFRS 3.34: the BARGAIN_PURCHASE_GAIN P&L line,
+  never a negative goodwill; the PARTIAL BARGAIN arm measured on the
+  acquirer-share basis) — the G-85 purpose set asserted (every leg its own
+  purpose, Σ DR == Σ CR EXACTLY, fail-closed PURPOSE_NOT_MAPPED until the
+  tenant maps each)
+- THE GOODWILL LANDING (D-07): the difference lands via the standing
+  GoodwillService into the 066 goodwill_records register — gross 6,800,000
+  with accumulated 0 (NEVER a fabricated opening balance), the D-15 initial
+  allocation window to the acquiring CGU (the missing CGU refuses typed) ·
+  THE CONSOLIDATION ENTRY (D-10, INV-026 respected — additive, the standing
+  consolidation logic UNTOUCHED): the acquisition-time INVESTMENT_EQUITY
+  elimination document as a DRAFT row in the 034 machinery's OWN
+  elimination_entries register through insertElimination (the sanctioned
+  additive write; the parties as the member pair; every line on the
+  machinery's own CONSOLIDATION_ADJUSTMENT purpose) with the preconditions
+  typed-refused (the parties share ONE ACTIVE group + an OPEN bookkeeping
+  period covering the acquisition date)
+- THE BR-114 COMPLETENESS REFUSAL (×3 trigger paths, all zero-residue): the
+  empty worksheet ledger (no live lines at all) · the all-reversed worksheet
+  (every ORIGINAL negated) · ANY live line still REQUIRES_VERIFICATION (a
+  fair value the approver never saw) — plus the defensive fold-count arm ·
+  THE IDEMPOTENCE LAW: a COMPLETED combination never re-posts
+  (CombinationAlreadyPostedError naming the standing journal link; the
+  guarded UPDATE WHERE status = 'APPROVED' the concurrent belt) · THE
+  ZERO-PARTIAL-WRITES: a mid-act failure (the superseded purpose mapping)
+  rolls the WHOLE act back — ONE ambient transaction
+- THE API: POST /api/v1/ifrs/combinations/:id/post on the 0265-seeded
+  ifrs.combinations.manage key (OWNER + ACCOUNTANT — the SoD approval floor
+  already separated the author from the approver at W-303) + the family flag
+  ifrs.ownership (ENTERPRISE only); ROUTE_PERMISSIONS 1,916 → 1,917 (+1, the
+  dated note at the rows; the standing pin sites re-anchored in the SAME
+  increment); the error-filter registration (409 the idempotence + the
+  consolidation-state set; 422 the BR-114 + the input floors + the
+  base-currency law)
+- THE SPEC COUNTS (live): the unit battery 26/26 (combination-posting.spec.ts
+  — the pure fold [the full/partial/bargain/partial-bargain/zero arms] · the
+  G-85 line shape · the status floors + the idempotence · the BR-114 pack ×4 ·
+  the base-currency law · the consolidation preconditions ×3 · the happy path
+  ×3) · the re-anchored pin sites 11 files/301 tests · the api package
+  battery 181 files / 2,363 tests (W-303: 180/2,337 — +1 file/+26 tests, the
+  new unit spec) · THE DB SPEC 13/13 (combination-posting.db.spec.ts,
+  single-file embedded-postgres run: L1 the full arm [the posting + the D-07
+  goodwill landing + the D-10 elimination document + the COMPLETED flip with
+  both links + the worksheet freeze] [4] · L2 the partial arm [the NCI
+  complement law EXACT — goodwill 7,540,000 + the NCI_EQUITY leg 740,000]
+  [1] · L3 the bargain arm [the BARGAIN_PURCHASE_GAIN P&L line, NO goodwill
+  record] [1] · L4 the BR-114 refusal pack [the REQUIRES_VERIFICATION arm +
+  the all-reversed arm] [2] · L5 the idempotence refusal [1] · L6 the failure
+  pack — ZERO PARTIAL WRITES [1] · L7 the status floors [the DRAFT refusal +
+  the consolidation preconditions on the planted no-period arm] [2] · L8 the
+  RLS teeth [the neighbor tenant: zero rows on every surface, the foreign id
+  the honest not-found] [1])
+- THE STANDING COUNTS: drift 503 = 503 UNCHANGED (zero new keys — the route
+  rides the 0265-seeded ifrs.combinations.manage) · id-ledger 0 errors
+  (G 83 · INV 45 · BR 113 unchanged — NO claims this wave; G-85…G-88 +
+  BR-114…BR-116 stay reserved for the W-314 goldens writer, D-11 لا كتابة
+  خارجها) · docs:validate 35/35 · i18n ar/en 12,072 = 12,072 + mobile 371 = 371
+  (both untouched, re-proven) · PUBLIC_ROUTES 39 · SESSION_ROUTES 74 ·
+  typecheck EXIT=0 (heap-2560) · lint EXIT=0 at the apps/api cwd (the TEN
+  touched files, zero problems)
+- CATCHES (each disclosed + re-proven above):
+  (a) the first session's lint attempt used --no-eslintrc — a v8 flag against
+      the v9 flat config — EXIT=2; re-run without it at the apps/api cwd per
+      the W-302/W-303 precedent, EXIT=0 zero problems;
+  (b) the first session's context deadline hit MID-BATTERY — its battery log
+      is preserved as-landed (181/2,363 EXIT=0 as-landed, never accepted into
+      a wave verdict); THIS completion session re-ran the FULL battery to a
+      recorded verdict: 181/2,363 EXIT=0 — the two runs AGREE;
+  (c) the DB spec — the wave's never-run gate — passed at its FIRST
+      invocation by THIS session: 13/13, zero failures, ZERO code fixes.
+
+NOT production approval — تسليم لا قبول.

@@ -11588,6 +11588,31 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/ifrs/combinations/:id/worksheet",
     permission: "ifrs.combinations.manage",
   },
+  // PHASE-067 (W-304 — T-03, CR-43, dated 2026-12-20): **THE COMBINATION
+  // POSTING ENGINE ACT** — POST /api/v1/ifrs/combinations/:id/post (the
+  // APPROVED → COMPLETED flip: ONE acquisition journal through the
+  // standing engine [the G-85 shape — the consideration vs the net
+  // identifiable assets → the goodwill into the 066 goodwill_records
+  // register, D-07 / the bargain-purchase gain P&L line; the PARTIAL arm
+  // respects the header's NCI %] + the acquisition-time consolidation
+  // entry into the 034 machinery's own elimination register [D-10
+  // additive, INV-026 respected — a DRAFT INVESTMENT_EQUITY document
+  // the machinery's own flow takes] + **THE BR-114 COMPLETENESS
+  // REFUSAL** [PPA_ALLOCATION_INCOMPLETE, typed, ZERO residue over an
+  // incomplete allocation] + the idempotence law [a COMPLETED
+  // combination never re-posts — the typed refusal naming the standing
+  // journal link]). On the 0265-seeded ifrs.combinations.manage key
+  // (matrix §3.43 — OWNER + ACCOUNTANT, the D-12 tenant-plane
+  // accountant-work law: the SoD approval floor already separated the
+  // author from the approver at the W-303 approval act) + the family
+  // flag ifrs.ownership. ROUTE_PERMISSIONS 1,916 → 1,917 (+1 — this
+  // wave's route; the NINE standing pin sites re-anchored in the SAME
+  // increment).
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/combinations/:id/post",
+    permission: "ifrs.combinations.manage",
+  },
 ];
 
 /**

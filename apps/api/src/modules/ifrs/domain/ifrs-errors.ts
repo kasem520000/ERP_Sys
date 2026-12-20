@@ -2117,3 +2117,101 @@ export class PpaAllocationNotFoundError extends DomainError {
     );
   }
 }
+
+// ---------------------------------------------------------------------------
+// PHASE-067 (W-304 — T-03, CR-43, L2-06/IFRS 3) — THE COMBINATION POSTING
+// ENGINE's typed errors (the 0260 §1 header's own promise landing with its
+// writer wave):
+//
+// - **THE BR-114 COMPLETENESS GATE** — the combination journal balances
+//   only against a COMPLETE allocation: no live worksheet lines (the
+//   originalCount − reversedCount fold mismatch — every ORIGINAL negated,
+//   or the ledger empty) or any live ORIGINAL line still floating on the
+//   D-05 REQUIRES_VERIFICATION posture (a fair value the approver never
+//   saw) REFUSES the posting typed with ZERO residue — no partial
+//   combinations, no goodwill from an incomplete allocation;
+// - **THE IDEMPOTENCE REFUSAL** — a COMPLETED combination never
+//   re-posts: the re-post attempt is the typed refusal naming the
+//   standing journal link (ZERO residue — the 066 engine idempotence
+//   laws, the one-journal-per-run class);
+// - the posting act's input floors (the acquiring CGU the D-07 goodwill
+//   landing requires, the derived goodwill-code shape);
+// - the base-currency law (a non-base acquisition currency refuses
+//   typed — never a guessed exchange rate; the grants-wave class);
+// - the consolidation-entry preconditions (the parties share ONE
+//   consolidation group, the acquisition date sits in an OPEN
+//   bookkeeping period — the 034 machinery's own register shape).
+// ---------------------------------------------------------------------------
+
+/** **THE BR-114 COMPLETENESS REFUSAL** — the PPA fold is incomplete: the
+ * combination journal balances only against a COMPLETE allocation (no
+ * live ORIGINAL lines — the originalCount − reversedCount mismatch — or
+ * any live line still REQUIRES_VERIFICATION: the approver never saw its
+ * fair value); the typed refusal with ZERO residue — no journal, no
+ * goodwill record, no consolidation entry, the row stays APPROVED; 422). */
+export class PpaAllocationIncompleteError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "PPA_ALLOCATION_INCOMPLETE",
+      `The purchase-price allocation is incomplete: ${detail} (the combination journal balances only against a COMPLETE allocation — every fair value approved, at least one live line; no partial combinations) / توزيع ثمن الشراء غير مكتمل: لا يُقيَّد الدمج إلا على توزيع مكتمل معتمد بالكامل`,
+      { detail },
+    );
+  }
+}
+
+/** **THE IDEMPOTENCE REFUSAL** — a COMPLETED combination never re-posts:
+ * the posting act is once-per-combination (the INV-013 single-use source
+ * key + the status ladder's own belt); the typed refusal names the
+ * standing journal link, ZERO residue; 409). */
+export class CombinationAlreadyPostedError extends DomainError {
+  constructor(code: string, journalId: string | null) {
+    super(
+      "COMBINATION_ALREADY_POSTED",
+      `The combination '${code}' is already COMPLETED${journalId === null ? "" : ` — its acquisition journal is '${journalId}'`} (a combination posts exactly once; the measurement-period corrections ride a new combination) / تم إقفال الدمج بقيد واحد لا يتكرر`,
+      { code, journalId },
+    );
+  }
+}
+
+/** The posting act's own input floor (the acquiring CGU the D-07 goodwill
+ * landing requires on the goodwill arm, the derived goodwill-code shape
+ * when the caller supplies none); 422. */
+export class CombinationPostingInputError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "COMBINATION_POSTING_INPUT_INVALID",
+      `The combination posting act's input is invalid: ${detail} / مدخلات ترحيل الدمج غير صالحة`,
+      { detail },
+    );
+  }
+}
+
+/** **THE BASE-CURRENCY LAW** (the grants-wave class verbatim): the
+ * acquisition journal posts at the tenant's base currency — a
+ * combination denominated in another currency refuses typed (never a
+ * guessed exchange rate; the FX translation rides the 034 machinery's
+ * own dated-rate substrate); 422). */
+export class CombinationCurrencyUnsupportedError extends DomainError {
+  constructor(currencyCode: string, baseCurrency: string) {
+    super(
+      "COMBINATION_CURRENCY_UNSUPPORTED",
+      `The acquisition currency '${currencyCode}' is not the tenant's base currency '${baseCurrency}' (the combination journal posts at base — restate the consideration in base or ride the consolidation machinery's dated rates; never a guessed rate) / عملة الاستحواذ ليست العملة الأساسية للمستأجر`,
+      { currencyCode, baseCurrency },
+    );
+  }
+}
+
+/** The consolidation-entry preconditions (the 034 machinery's own
+ * register shape, D-10 additive): the acquirer and the acquiree must
+ * share ONE ACTIVE consolidation group (the acquisition-time entry pairs
+ * them) and the acquisition date must sit in an OPEN bookkeeping period
+ * (the entry's own fiscal anchor); 409. */
+export class CombinationConsolidationStateError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "COMBINATION_CONSOLIDATION_STATE_INVALID",
+      `The acquisition-time consolidation entry cannot land: ${detail} (the parties must share one ACTIVE consolidation group and the acquisition date must sit in an OPEN period — the 034 machinery's own register shape) / لا يمكن إقفال قيد التوحيد: يجب وحدة المجموعة وفتح الفترة المحاسبية`,
+      { detail },
+    );
+  }
+}

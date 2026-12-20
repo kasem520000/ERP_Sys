@@ -881,6 +881,11 @@ import {
   PpaAllocationStatusError,
   PpaReversalInvalidError,
   PpaAllocationNotFoundError,
+  PpaAllocationIncompleteError,
+  CombinationAlreadyPostedError,
+  CombinationPostingInputError,
+  CombinationCurrencyUnsupportedError,
+  CombinationConsolidationStateError,
   HfsAmountInvalidError,
   HfsClockExpiredError,
   HfsCriteriaIncompleteError,
@@ -2711,7 +2716,16 @@ function domainStatus(error: DomainError): number {
     error instanceof CombinationSodRefusedError ||
     error instanceof CombinationStatusInvalidError ||
     error instanceof PpaAllocationStatusError ||
-    error instanceof PpaReversalInvalidError
+    error instanceof PpaReversalInvalidError ||
+    // PHASE-067 (W-304 — T-03): the combination posting engine's
+    // conflict set — **THE IDEMPOTENCE REFUSAL** (a COMPLETED
+    // combination never re-posts — the typed refusal naming the
+    // standing journal link, the 066 engine idempotence class) + the
+    // consolidation-entry preconditions (the 034 machinery's own
+    // register shape: the parties share ONE ACTIVE group, the
+    // acquisition date sits in an OPEN period).
+    error instanceof CombinationAlreadyPostedError ||
+    error instanceof CombinationConsolidationStateError
   ) {
     return HttpStatus.CONFLICT;
   }
@@ -2789,7 +2803,18 @@ function domainStatus(error: DomainError): number {
     error instanceof CombinationNciInvalidError ||
     error instanceof CombinationEvidenceRequiredError ||
     error instanceof PpaAllocationInvalidError ||
-    error instanceof PpaAllocationEvidenceRequiredError
+    error instanceof PpaAllocationEvidenceRequiredError ||
+    // PHASE-067 (W-304 — T-03): the combination posting engine's floors
+    // (422) — **THE BR-114 COMPLETENESS REFUSAL** (the journal balances
+    // only against a COMPLETE allocation — no live lines / the fold
+    // count mismatch / any live line still REQUIRES_VERIFICATION; zero
+    // residue) + the posting act's own input floors (the acquiring CGU
+    // the D-07 goodwill landing requires, the goodwill-code shape) +
+    // **THE BASE-CURRENCY LAW** (a non-base acquisition currency
+    // refuses typed — never a guessed rate, the grants-wave class).
+    error instanceof PpaAllocationIncompleteError ||
+    error instanceof CombinationPostingInputError ||
+    error instanceof CombinationCurrencyUnsupportedError
   ) {
     return HttpStatus.UNPROCESSABLE_ENTITY;
   }

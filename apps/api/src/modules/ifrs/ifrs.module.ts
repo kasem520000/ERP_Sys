@@ -91,10 +91,26 @@
  * **THE SoD APPROVAL FLOOR** [the author ≠ the approver on the
  * 0265-seeded ifrs.combinations.approve key — the typed rejection
  * with ZERO residue] + the net-identifiable-assets fold as the W-304
- * posting engine's own feed). The family posts NOTHING at this wave
- * (the D-04 monopoly: the combination entry + the consolidation
- * entry are the W-304 engine's own acts through the standing
- * PostingService).
+ * posting engine's own feed).
+ *
+ * PHASE-067 (W-304 — T-03): THE COMBINATION POSTING ENGINE joins —
+ * CombinationPostingService (registered at the SAME controller: the
+ * APPROVED → COMPLETED flip — ONE acquisition journal through the
+ * standing PostingService [the G-85 shape: the consideration vs the
+ * net identifiable assets → the goodwill into the 066 goodwill_records
+ * register D-07 / the bargain-purchase gain P&L line; the PARTIAL arm
+ * respects the header's NCI %] + the acquisition-time consolidation
+ * entry into the 034 machinery's own elimination register [D-10
+ * additive, INV-026 respected — a DRAFT INVESTMENT_EQUITY document
+ * the machinery's own flow takes] + **THE BR-114 COMPLETENESS
+ * REFUSAL** [PPA_ALLOCATION_INCOMPLETE, ZERO residue] + the
+ * idempotence law [a COMPLETED combination never re-posts]). The
+ * engine's only posting seam is the standing PostingService (the D-04
+ * monopoly, injected); its goodwill landing rides the register's OWN
+ * GoodwillService (the D-07 landing zone — the floors + the D-15
+ * allocation window verbatim, never re-shaped); its elimination write
+ * rides the 034 machinery's OWN store (the sanctioned additive write,
+ * never a second register).
  *
  * THE IMPORT LAW (the localization module's own precedent): the family
  * now carries THREE module imports — TaxModule, whose exported
@@ -133,6 +149,7 @@ import { ProvisionsService } from "./application/provisions-service";
 import { GoingConcernService } from "./application/going-concern-service";
 import { EclService } from "./application/ecl-service";
 import { CombinationService } from "./application/combination-service";
+import { CombinationPostingService } from "./application/combination-posting-service";
 import { RelatedPartyController } from "./presentation/related-party.controller";
 import { GrantsController } from "./presentation/grants.controller";
 import { AssetExtensionsController } from "./presentation/asset-extensions.controller";
@@ -172,6 +189,7 @@ import { CombinationController } from "./presentation/combination.controller";
     GoingConcernService,
     EclService,
     CombinationService,
+    CombinationPostingService,
   ],
   exports: [
     RelatedPartyService,

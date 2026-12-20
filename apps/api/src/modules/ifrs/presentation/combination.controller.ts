@@ -32,6 +32,17 @@
  *   (the lines + the citations + the net-identifiable-assets fold + the
  *   consideration total + the REQUIRES_VERIFICATION posture — the
  *   W-304 posting engine's own feed)
+ * - POST   /api/v1/ifrs/combinations/:id/post — **THE POSTING ENGINE
+ *   ACT** (W-304 — the APPROVED → COMPLETED flip: the G-85 acquisition
+ *   journal through the standing engine + the goodwill into the 066
+ *   register [D-07] + the acquisition-time consolidation entry into
+ *   the 034 machinery [D-10 additive] + **THE BR-114 COMPLETENESS
+ *   REFUSAL** — the typed PPA_ALLOCATION_INCOMPLETE with ZERO residue
+ *   over an incomplete allocation; the idempotence law: a COMPLETED
+ *   combination never re-posts); on ifrs.combinations.manage — the
+ *   D-12 tenant-plane accountant-work law, the SoD approval floor
+ *   already separated the author from the approver at the approval
+ *   act)
  *
  * THE GATES: every route rides the 0265-seeded family flag
  * ifrs.ownership (the ownership family's closed-catalog flag —
@@ -44,9 +55,10 @@
  * ≠ the author). Foreign/unknown ids are 404-shaped (A7 — RLS makes
  * them indistinguishable).
  *
- * ROUTE_PERMISSIONS 1,907 → 1,916 (+9 — this wave's family, the
+ * ROUTE_PERMISSIONS 1,907 → 1,916 (+9 — W-303's family, the
  * referral-console route-registration precedent verbatim; the standing
- * count pin re-anchored in the SAME increment).
+ * count pin re-anchored in the SAME increment) · 1,916 → 1,917 (+1 —
+ * the W-304 posting act, the dated note at the row).
  */
 import {
   Body,
@@ -70,6 +82,7 @@ import { RequireFeature } from "../../../infra/auth/require-feature.decorator";
 import { RequirePermissions } from "../../../infra/auth/require-permissions.decorator";
 import { UnauthenticatedError } from "../../identity/api/identity";
 import { CombinationService } from "../application/combination-service";
+import { CombinationPostingService } from "../application/combination-posting-service";
 
 /** The 0265-seeded family keys (matrix §3.43; CONSUMED never
  * re-registered — the drift 503 stays). */
@@ -151,11 +164,23 @@ const reverseAllocationSchema = z.object({
   description: TEXT,
 });
 
+/** The posting act's own wire shape (W-304): the acquiring CGU the
+ * D-07 goodwill landing requires + the optional goodwill code (the
+ * derived default GW-{combination code} when the caller supplies none —
+ * the service floor holds the real validation, never a guessed
+ * default). */
+const postCombinationSchema = z.object({
+  cguId: UUID.nullable().optional(),
+  goodwillCode: CODE.nullable().optional(),
+});
+
 @Controller("api/v1/ifrs/combinations")
 export class CombinationController {
   constructor(
     @Inject(CombinationService)
     private readonly combinations: CombinationService,
+    @Inject(CombinationPostingService)
+    private readonly postingEngine: CombinationPostingService,
   ) {}
 
   /** THE AUTHORING ACT — the IFRS 3 header lands DRAFT with created_by
@@ -312,5 +337,38 @@ export class CombinationController {
   @RequirePermissions(IFRS_COMBINATIONS_MANAGE_KEY)
   async worksheet(@Param("id") id: unknown) {
     return envelope(await this.combinations.worksheet(UUID.parse(id)));
+  }
+
+  /** **THE POSTING ENGINE ACT** (W-304 — T-03): the APPROVED →
+   * COMPLETED flip — ONE acquisition journal through the standing
+   * engine (the G-85 shape) + the goodwill into the 066 register (D-07)
+   * + the acquisition-time consolidation entry into the 034 machinery
+   * (D-10 additive) · **THE BR-114 COMPLETENESS REFUSAL** — the typed
+   * PPA_ALLOCATION_INCOMPLETE with ZERO residue over an incomplete
+   * allocation · the idempotence law — a COMPLETED combination never
+   * re-posts. On ifrs.combinations.manage (the D-12 tenant-plane
+   * accountant-work law: the SoD approval floor already separated the
+   * author from the approver at the W-303 approval act). */
+  @Post(":id/post")
+  @HttpCode(HttpStatus.OK)
+  @RequireFeature(IFRS_OWNERSHIP_FEATURE_FLAG)
+  @RequirePermissions(IFRS_COMBINATIONS_MANAGE_KEY)
+  async post(
+    @Req() request: Request,
+    @Param("id") id: unknown,
+    @Body() body: unknown,
+  ) {
+    const identity = requireTenantIdentity(request);
+    const input = postCombinationSchema.parse(body ?? {});
+    return envelope(
+      await this.postingEngine.postCombination(
+        UUID.parse(id),
+        {
+          cguId: input.cguId ?? null,
+          goodwillCode: input.goodwillCode ?? null,
+        },
+        identity.userId,
+      ),
+    );
   }
 }

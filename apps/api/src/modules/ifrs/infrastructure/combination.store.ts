@@ -272,6 +272,33 @@ export async function retireCombination(
   return (rows.rows as unknown as CombinationRow[])[0];
 }
 
+/**
+ * **THE W-304 POSTING ENGINE'S OWN FLIP** (APPROVED → COMPLETED — the
+ * ladder's engine move): the guarded UPDATE lands the engine's journal
+ * + goodwill-record links atomically with the status (the D-07 landing
+ * zone populated, never re-shaped); the WHERE clause holds the ladder
+ * (only an APPROVED row completes — a concurrent move falls to this
+ * guard as the final belt, no row comes back, the caller surfaces the
+ * honest ladder verdict); COMPLETED rows never re-enter (the engine's
+ * idempotence law — the re-post refusal is the SERVICE's own typed
+ * floor BEFORE this statement ever fires).
+ */
+export async function completeCombination(
+  id: string,
+  journalId: string,
+  goodwillRecordId: string | null,
+): Promise<CombinationRow | undefined> {
+  const rows = await tenantTx().execute(sql`
+    UPDATE business_combinations SET
+      status = 'COMPLETED', journal_id = ${journalId},
+      goodwill_record_id = ${goodwillRecordId},
+      updated_at = now(), version = version + 1
+    WHERE id = ${id} AND status = 'APPROVED'
+    RETURNING ${COMBINATION_COLUMNS}
+  `);
+  return (rows.rows as unknown as CombinationRow[])[0];
+}
+
 // ---------------------------------------------------------------------------
 // THE PARTIES' EXISTENCE PROBE (the sanctioned read-only cross-module
 // read — the 034 machinery's OWN group_entities register; never a second
@@ -287,6 +314,57 @@ export async function groupEntityExists(entityId: string): Promise<boolean> {
     SELECT EXISTS (SELECT 1 FROM group_entities WHERE id = ${entityId}) AS exists
   `);
   return (rows.rows as unknown as { exists: boolean }[])[0]!.exists;
+}
+
+/** The W-304 posting engine's parties' probe: one group-entity row (the
+ * 034 machinery's own membership shape — the group + the member tenant +
+ * the status), read-only, for the acquisition-time consolidation entry's
+ * own derivation (the sanctioned cross-module read law, the same class
+ * as groupEntityExists above — never a second group register). */
+export interface GroupEntityRef {
+  id: string;
+  groupId: string;
+  memberTenantId: string;
+  ownershipPercent: string;
+  status: string;
+}
+
+export async function findGroupEntityById(
+  entityId: string,
+): Promise<GroupEntityRef | undefined> {
+  const rows = await tenantTx().execute(sql`
+    SELECT id, group_id AS "groupId", member_tenant_id AS "memberTenantId",
+      ownership_percent::text AS "ownershipPercent", status
+    FROM group_entities WHERE id = ${entityId} LIMIT 1
+  `);
+  return (rows.rows as unknown as GroupEntityRef[])[0];
+}
+
+/** The W-304 posting engine's fiscal anchor: the tenant's OPEN REGULAR
+ * fiscal period covering a date (the acquisition-time consolidation
+ * entry's own fiscal_period_id — the 034 machinery's register shape
+ * requires it; the read-only probe over the standing periods register,
+ * REGULAR wins per the engine's own period-resolution law). */
+export interface OpenPeriodRef {
+  id: string;
+  name: string;
+  startDate: string;
+  endDate: string;
+  status: string;
+}
+
+export async function findOpenPeriodByDate(
+  onDate: string,
+): Promise<OpenPeriodRef | undefined> {
+  const rows = await tenantTx().execute(sql`
+    SELECT id, name, start_date::text AS "startDate", end_date::text AS "endDate", status
+    FROM fiscal_periods
+    WHERE start_date <= ${onDate}::date AND end_date >= ${onDate}::date
+      AND kind = 'REGULAR' AND status = 'OPEN'
+    ORDER BY start_date DESC
+    LIMIT 1
+  `);
+  return (rows.rows as unknown as OpenPeriodRef[])[0];
 }
 
 // ---------------------------------------------------------------------------

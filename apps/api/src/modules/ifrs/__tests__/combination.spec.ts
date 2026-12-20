@@ -700,11 +700,11 @@ describe("PHASE-067 W-303 (vi) — THE PPA WORKSHEET (the D-05 worksheet plane +
 });
 
 describe("PHASE-067 W-303 (vii) — the routes registry (the ledger rows)", () => {
-  it("ROUTE_PERMISSIONS carries the nine combination rows on the 0265-seeded keys", () => {
+  it("ROUTE_PERMISSIONS carries the ten combination rows on the 0265-seeded keys (nine at W-303 + the W-304 posting act)", () => {
     const rows = ROUTE_PERMISSIONS.filter((rule) =>
       rule.path.startsWith("/api/v1/ifrs/combinations"),
     );
-    expect(rows).toHaveLength(9);
+    expect(rows).toHaveLength(10);
     expect(rows.map((rule) => `${rule.method} ${rule.path} → ${rule.permission}`)).toEqual([
       "POST /api/v1/ifrs/combinations → ifrs.combinations.manage",
       "GET /api/v1/ifrs/combinations → ifrs.combinations.manage",
@@ -715,9 +715,11 @@ describe("PHASE-067 W-303 (vii) — the routes registry (the ledger rows)", () =
       "POST /api/v1/ifrs/combinations/:id/allocations → ifrs.combinations.manage",
       "POST /api/v1/ifrs/combinations/:id/allocations/:lineId/reverse → ifrs.combinations.manage",
       "GET /api/v1/ifrs/combinations/:id/worksheet → ifrs.combinations.manage",
+      "POST /api/v1/ifrs/combinations/:id/post → ifrs.combinations.manage",
     ]);
     // the standing count pin re-anchored in the SAME increment (the
-    // nine pin sites carry the dated note — 1,907 → 1,916).
-    expect(ROUTE_PERMISSIONS).toHaveLength(1_916); // PHASE-067 (W-303 — T-02, dated 2026-12-19): 1,907 → 1,916 — the IFRS 3 combination family's nine routes (the acquisition register authoring/board/row/patch/retire + the PPA worksheet line + the correction reversal + the worksheet read on ifrs.combinations.manage; THE SoD APPROVAL ACT on the OWNER-ONLY ifrs.combinations.approve — the 0265-seeded keys' first consumers) — re-anchored in the SAME increment that adds the rows
+    // ten pin sites carry the dated notes — 1,907 → 1,916 at W-303,
+    // 1,916 → 1,917 at W-304).
+    expect(ROUTE_PERMISSIONS).toHaveLength(1_917); // PHASE-067 (W-304 — T-03, dated 2026-12-20): 1,916 → 1,917 — the combination posting-engine act (POST /api/v1/ifrs/combinations/:id/post on ifrs.combinations.manage — the G-85 acquisition journal through the standing engine + the D-07 goodwill landing into the 066 register + the D-10 acquisition-time consolidation entry into the 034 machinery + the BR-114 completeness refusal + the idempotence law) — re-anchored in the SAME increment that adds the row // PHASE-067 (W-303 — T-02, dated 2026-12-19): 1,907 → 1,916 — the IFRS 3 combination family's nine routes (the acquisition register authoring/board/row/patch/retire + the PPA worksheet line + the correction reversal + the worksheet read on ifrs.combinations.manage; THE SoD APPROVAL ACT on the OWNER-ONLY ifrs.combinations.approve — the 0265-seeded keys' first consumers) — re-anchored in the SAME increment that adds the rows
   });
 });

@@ -1,0 +1,39 @@
+=== PHASE-067 W-304 — the NEW specs standalone + the re-anchored pin sites — 2026-12-20T00:28:08Z ===
+
+=== [6] the NEW unit spec standalone (combination-posting.spec.ts) ===
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+ ✓ src/modules/ifrs/__tests__/combination-posting.spec.ts (26 tests) 18ms
+
+ Test Files  1 passed (1)
+      Tests  26 passed (26)
+   Start at  00:28:08
+   Duration  1.66s (transform 697ms, setup 0ms, collect 1.45s, tests 18ms, environment 0ms, prepare 57ms)
+
+EXIT=0
+
+=== [7] the TEN re-anchored pin-site specs (the ROUTE_PERMISSIONS 1,916 → 1,917 re-anchor sites) ===
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+ ✓ src/modules/ifrs/__tests__/provisions.spec.ts (33 tests) 27ms
+ ✓ src/modules/ifrs/__tests__/grants.spec.ts (40 tests) 24ms
+ ✓ src/modules/ifrs/__tests__/impairment.spec.ts (30 tests) 24ms
+ ✓ src/modules/ifrs/__tests__/going-concern.spec.ts (27 tests) 22ms
+ ✓ src/modules/ifrs/__tests__/ecl.spec.ts (23 tests) 20ms
+ ✓ src/modules/ifrs/__tests__/combination.spec.ts (32 tests) 20ms
+ ✓ src/modules/ifrs/__tests__/goodwill.spec.ts (20 tests) 19ms
+ ✓ src/modules/ifrs/__tests__/asset-extensions.spec.ts (26 tests) 19ms
+ ✓ src/modules/ifrs/__tests__/combination-posting.spec.ts (26 tests) 18ms
+ ✓ src/modules/ifrs/__tests__/related-party.spec.ts (27 tests) 17ms
+ ✓ src/modules/localization/__tests__/jofotara.spec.ts (17 tests) 12ms
+
+ Test Files  11 passed (11)
+      Tests  301 passed (301)
+   Start at  00:28:10
+   Duration  9.66s (transform 1.23s, setup 0ms, collect 7.58s, tests 224ms, environment 1ms, prepare 578ms)
+
+EXIT=0
