@@ -886,6 +886,12 @@ import {
   CombinationPostingInputError,
   CombinationCurrencyUnsupportedError,
   CombinationConsolidationStateError,
+  ContingentConsiderationEquityClassError,
+  ContingentConsiderationAbsentError,
+  ContingentConsiderationAmountInvalidError,
+  ContingentConsiderationDateInvalidError,
+  ContingentConsiderationEvidenceRequiredError,
+  ContingentConsiderationNoOpError,
   HfsAmountInvalidError,
   HfsClockExpiredError,
   HfsCriteriaIncompleteError,
@@ -2725,7 +2731,15 @@ function domainStatus(error: DomainError): number {
     // register shape: the parties share ONE ACTIVE group, the
     // acquisition date sits in an OPEN period).
     error instanceof CombinationAlreadyPostedError ||
-    error instanceof CombinationConsolidationStateError
+    error instanceof CombinationConsolidationStateError ||
+    // PHASE-067 (W-305 — T-04): the contingent consideration's conflict
+    // set — **THE IFRS 3.32 LAW** (an equity-classified contingent
+    // consideration is NEVER remeasured after acquisition — the
+    // attempted remeasurement is the typed refusal with ZERO residue)
+    // + the honest absent-instrument refusal (a zero acquisition-date
+    // fair value carries no instrument to remeasure).
+    error instanceof ContingentConsiderationEquityClassError ||
+    error instanceof ContingentConsiderationAbsentError
   ) {
     return HttpStatus.CONFLICT;
   }
@@ -2814,7 +2828,17 @@ function domainStatus(error: DomainError): number {
     // refuses typed — never a guessed rate, the grants-wave class).
     error instanceof PpaAllocationIncompleteError ||
     error instanceof CombinationPostingInputError ||
-    error instanceof CombinationCurrencyUnsupportedError
+    error instanceof CombinationCurrencyUnsupportedError ||
+    // PHASE-067 (W-305 — T-04): the contingent consideration's floors
+    // (422) — the new fair value's canonical amount shape + the ISO
+    // measurement-date shape + **THE D-05 EVIDENCE LAW at the
+    // remeasurement plane** (no new fair value without its cited
+    // source) + the zero-delta no-op refusal (a zero journal never
+    // posts — the EclRunNoOpError class).
+    error instanceof ContingentConsiderationAmountInvalidError ||
+    error instanceof ContingentConsiderationDateInvalidError ||
+    error instanceof ContingentConsiderationEvidenceRequiredError ||
+    error instanceof ContingentConsiderationNoOpError
   ) {
     return HttpStatus.UNPROCESSABLE_ENTITY;
   }

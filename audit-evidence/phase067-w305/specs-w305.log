@@ -1,0 +1,29 @@
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+ ✓ src/modules/ifrs/__tests__/contingent-consideration.spec.ts (28 tests) 16ms
+
+ Test Files  1 passed (1)
+      Tests  28 passed (28)
+   Start at  00:59:24
+   Duration  2.04s (transform 870ms, setup 0ms, collect 1.81s, tests 16ms, environment 0ms, prepare 64ms)
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+ ✓ src/modules/ifrs/__tests__/provisions.spec.ts (33 tests) 30ms
+ ✓ src/modules/ifrs/__tests__/impairment.spec.ts (30 tests) 46ms
+ ✓ src/modules/ifrs/__tests__/grants.spec.ts (40 tests) 26ms
+ ✓ src/modules/ifrs/__tests__/ecl.spec.ts (23 tests) 20ms
+ ✓ src/modules/ifrs/__tests__/asset-extensions.spec.ts (26 tests) 19ms
+ ✓ src/modules/ifrs/__tests__/combination.spec.ts (32 tests) 25ms
+ ✓ src/modules/ifrs/__tests__/goodwill.spec.ts (20 tests) 19ms
+ ✓ src/modules/ifrs/__tests__/going-concern.spec.ts (27 tests) 17ms
+ ✓ src/modules/ifrs/__tests__/related-party.spec.ts (27 tests) 18ms
+ ✓ src/modules/localization/__tests__/jofotara.spec.ts (17 tests) 12ms
+
+ Test Files  10 passed (10)
+      Tests  275 passed (275)
+   Start at  00:59:31
+   Duration  9.15s (transform 1.33s, setup 0ms, collect 7.14s, tests 233ms, environment 1ms, prepare 533ms)
+

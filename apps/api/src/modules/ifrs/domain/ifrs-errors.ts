@@ -2215,3 +2215,106 @@ export class CombinationConsolidationStateError extends DomainError {
     );
   }
 }
+
+// ---------------------------------------------------------------------------
+// PHASE-067 (W-305 — T-04, CR-43, L2-06/IFRS 3) — THE CONTINGENT
+// CONSIDERATION's typed errors (the 0260 §1 contingent fields' own writer
+// wave — the IFRS 3.32 instrument-class law):
+//
+// - **THE IFRS 3.32 LAW** — an equity-classified contingent consideration
+//   is NEVER remeasured after acquisition: the acquisition-date
+//   classification is FINAL (its subsequent settlement stays in equity,
+//   never a P&L remeasurement); the attempted remeasurement is the typed
+//   refusal with ZERO residue;
+// - the liability-class remeasurement floors: **THE D-05 EVIDENCE LAW at
+//   the remeasurement plane** (no new fair value without its cited
+//   source — the same law as the PPA worksheet's line floor), the
+//   canonical amount + ISO measurement-date shapes, the honest
+//   absent-instrument refusal, and the zero-delta no-op refusal (a zero
+//   journal never posts — the EclRunNoOpError class).
+// ---------------------------------------------------------------------------
+
+/** **THE IFRS 3.32 LAW** — the equity-classified contingent consideration is
+ * NEVER remeasured after acquisition (the classification at the
+ * acquisition date is final: an equity-class instrument's subsequent
+ * settlement stays in equity — the P&L remeasurement class is the
+ * LIABILITY arm ONLY); the attempted remeasurement refuses typed with
+ * ZERO residue — no journal, no run, the carrying fold untouched; 409). */
+export class ContingentConsiderationEquityClassError extends DomainError {
+  constructor(details: { combinationId: string; code: string }) {
+    super(
+      "CONTINGENT_CONSIDERATION_EQUITY_CLASS",
+      `The contingent consideration of the combination '${details.code}' is classified EQUITY at the acquisition date — an equity-classified contingent consideration is NEVER remeasured after acquisition (IFRS 3.32: the acquisition-date classification is final, its settlement stays in equity; only the liability class remeasures through profit or loss) / البدل المشروط المصنف أداة حقوق ملكية لا يُعاد قياسه بعد الاستحواذ — التصنيف بتاريخ الاستحواذ نهائي`,
+      details,
+    );
+  }
+}
+
+/** The honest absent-instrument refusal — the combination carries no
+ * contingent consideration (the acquisition-date fair value is zero, so
+ * the 0260 §1 shape law holds class + evidence NULL): there is no
+ * instrument to remeasure; 409). */
+export class ContingentConsiderationAbsentError extends DomainError {
+  constructor(code: string) {
+    super(
+      "CONTINGENT_CONSIDERATION_ABSENT",
+      `The combination '${code}' carries no contingent consideration (the acquisition-date fair value is zero — there is no instrument to remeasure) / لا يوجد بدل مشروط على هذا الاندماج`,
+      { code },
+    );
+  }
+}
+
+/** The new fair value's shape floor (the canonical money shape at the
+ * remeasurement plane — nonnegative, at most four decimals, never a JS
+ * float; numeric(19,4), never a guessed default); 422). */
+export class ContingentConsiderationAmountInvalidError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "CONTINGENT_CONSIDERATION_AMOUNT_INVALID",
+      `The contingent-consideration fair value is invalid: ${detail} (a nonnegative amount with at most four decimals — the instrument's new fair value at the measurement date, numeric(19,4)) / القيمة العادلة الجديدة غير صالحة: غير سالبة بأربع منازل عشرية على الأكثر`,
+      { detail },
+    );
+  }
+}
+
+/** The measurement date's shape floor (a real ISO calendar date — the
+ * round-trip proof, never a guessed parse; the remeasurement journal's
+ * own entry date); 422). */
+export class ContingentConsiderationDateInvalidError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "CONTINGENT_CONSIDERATION_DATE_INVALID",
+      `The contingent-consideration measurement date is invalid: ${detail} (a real ISO calendar date YYYY-MM-DD — the remeasurement's own reporting date, the journal's entry date) / تاريخ القياس غير صالح`,
+      { detail },
+    );
+  }
+}
+
+/** **THE D-05 EVIDENCE LAW at the remeasurement plane** — no new fair
+ * value without its cited source (the same law as the PPA worksheet's
+ * line floor: cite the valuation study, the earn-out schedule, or the
+ * agreement amendment that evidences the remeasured fair value; the
+ * typed refusal, zero journals — no fabricated fair value ever posts);
+ * 422). */
+export class ContingentConsiderationEvidenceRequiredError extends DomainError {
+  constructor(combinationId: string) {
+    super(
+      "CONTINGENT_CONSIDERATION_EVIDENCE_REQUIRED",
+      `The contingent-consideration remeasurement requires its source evidence — no new fair value without its cited source (the D-05 law: cite the valuation study, the earn-out schedule, or the agreement amendment that evidences the remeasured fair value) / تتطلب إعادة القياس دليلًا مصدريًا موثقًا — لا قيمة جديدة بلا دليل`,
+      { combinationId },
+    );
+  }
+}
+
+/** The zero-delta no-op refusal (the EclRunNoOpError class verbatim — the
+ * new fair value equals the current carrying: nothing to remeasure, a
+ * zero journal never posts; the typed refusal with ZERO residue); 422). */
+export class ContingentConsiderationNoOpError extends DomainError {
+  constructor(code: string, carrying: string) {
+    super(
+      "CONTINGENT_CONSIDERATION_NO_OP",
+      `The contingent-consideration remeasurement of the combination '${code}' is a no-op (the new fair value equals the current carrying ${carrying} — nothing to remeasure, a zero journal never posts) / لا تغيير في القيمة العادلة — لا يُقيَّد قيد صفري`,
+      { code, carrying },
+    );
+  }
+}

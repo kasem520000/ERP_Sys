@@ -1,0 +1,171 @@
+=== PHASE-067 W-305 (T-04 — the contingent consideration) GATES — 2026-12-20T00:58:10Z ===
+
+=== [1] pnpm check:permissions-drift (expect 503=503 UNCHANGED — no new keys this wave) ===
+
+> erp-platform@0.1.0 check:permissions-drift /home/z/ERP_Sys
+> tsx scripts/check-permissions-drift.ts
+
+[permissions-drift] OK — matrix 503 keys, seed 503 keys
+EXIT=0
+
+=== [2] pnpm check:id-ledger (expect 0 errors — G-85…G-88 + BR-114…BR-116 stay RESERVED, the claims bind ATOMIC with the W-314 goldens writer) ===
+
+> erp-platform@0.1.0 check:id-ledger /home/z/ERP_Sys
+> tsx scripts/check-id-ledger.ts
+
+[check-id-ledger] implemented: G 83 · INV 45 · BR 113 | reservations: 10 phases, 0 ids | phase docs scanned: 68 (95 claim ids, 2517 reference ids)
+[check-id-ledger] 0 errors, 0 warning(s) — OK
+EXIT=0
+
+=== [3] pnpm docs:validate (expect 35/35) ===
+PASS  8c. the three first-round audit reports + the two v3.1 layer files + the v3.2 residual file preserved under planning/gap-analysis/
+PASS  8d. v3.2 residual-layer artifacts (Layer-3 file R-01..R-15 + directive + CR-49..52 + roadmap §6.5/548)
+
+35/35 checks passed.
+EXIT=0
+
+=== [4] typecheck apps/api (the heap-2560 memory law) ===
+EXIT=0 (recorded above: NODE_OPTIONS=--max-old-space-size=2560 pnpm exec tsc --noEmit -p tsconfig.json at the apps/api cwd, 2026-12-20T00:58Z)
+
+=== [5] lint the NINE touched TS files via the root eslint bin AT the apps/api cwd (the W-302…W-304 precedent: the apps/api package carries no local eslint config — eslint v9.39.5 flat config) ===
+eslint EXIT=0 — zero problems (apps/api cwd: ifrs-errors.ts · combination.store.ts · contingent-consideration-service.ts · contingent-consideration.controller.ts · ifrs.module.ts · contingent-consideration.spec.ts · contingent-consideration.db.spec.ts · error.filter.ts · route-permissions.ts) [recorded 2026-12-20T00:59Z]
+
+=== [9] the i18n counts (the standing fast CLIs — untouched this wave, re-proven) ===
+
+== i18n key parity: ar=12072 keys, en=12072 keys ==
+ar/en catalogs at 100% key parity; no empty values.
+EXIT=0
+
+
+== mobile i18n parity: ar=371 keys, en=371 keys ==
+ar/en mobile catalogs at 100% key parity; no empty values.
+EXIT=0
+
+=== [10] ROUTE_PERMISSIONS live recount (expect 1,920 with permission rows; the ifrs family rows; the contingent-consideration family rows; PUBLIC/SESSION UNCHANGED) — 2026-12-20T01:00Z ===
+ROUTE_PERMISSIONS rows with permission: 1920 (expect 1920)
+the ifrs family route rows: 98
+the contingent-consideration family route rows: 3 (expect 3)
+the combination family route rows: 10 (expect 10)
+SESSION_ROUTES rows: 74 (UNCHANGED)
+PUBLIC_ROUTES rows: 39 (UNCHANGED)
+
+=== [12] the error-filter registration (the W-186 same-increment law — the typed statuses registered at THIS wave) ===
+2735:    // PHASE-067 (W-305 — T-04): the contingent consideration's conflict
+2832:    // PHASE-067 (W-305 — T-04): the contingent consideration's floors
+EXIT=0
+
+=== [6] the NEW unit spec standalone (contingent-consideration.spec.ts) — recorded run, 2026-12-20T00:59:24Z (the full output lives in specs-w305.log) ===
+ ✓ src/modules/ifrs/__tests__/contingent-consideration.spec.ts (28 tests)
+
+ Test Files  1 passed (1)
+      Tests  28 passed (28)
+EXIT=0
+
+=== [7] the re-anchored pin-site specs (the ROUTE_PERMISSIONS 1,917 → 1,920 re-anchor sites) — recorded run, 2026-12-20T00:59:31Z (the full output lives in specs-w305.log) ===
+ ✓ provisions 33 · grants 40 · impairment 30 · going-concern 27 · ecl 23 · combination 32 · goodwill 20 · asset-extensions 26 · related-party 27 · jofotara 17
+
+ Test Files  10 passed (10)
+      Tests  275 passed (275)
+EXIT=0
+
+=== [8] THE FULL API PACKAGE BATTERY (the standing wave gate — NODE_OPTIONS=--max-old-space-size=2560 pnpm --filter @erp/api test, the vitest run whole-package shape, apps/api cwd) — recorded run, 2026-12-20T01:00Z (the full output lives in battery-api-w305.log; W-304: 181 files / 2,363 tests — +1 file/+28 tests, the new unit spec) ===
+ Test Files  182 passed (182)
+      Tests  2391 passed (2391)
+EXIT=0
+
+=== [11] the NEW DB spec standalone (single-file run — embedded PostgreSQL 16; NODE_OPTIONS=--max-old-space-size=2560 pnpm --filter @erp/api test:db src/__db__/ifrs/contingent-consideration.db.spec.ts) — recorded run, 2026-12-20T00:59Z (the full output lives in db-spec-w305.log) ===
+ ✓ src/__db__/ifrs/contingent-consideration.db.spec.ts (10 tests)
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+EXIT=0
+
+=== THE W-305 CONSTANTS (verified from the live runs above) ===
+- THE DELIVERABLE: apps/api/src/modules/ifrs/ (application/
+  contingent-consideration-service.ts [THE SERVICE —
+  the register surface + THE REMEASUREMENT LAW] + infrastructure/
+  combination.store.ts [+178: the board + the carrying fold + the runs
+  ledger — the sanctioned read-only probes over the engine's OWN journals]
+  + domain/ifrs-errors.ts [+131: the SIX typed errors incl. THE IFRS 3.32
+  ContingentConsiderationEquityClassError + the D-05
+  ContingentConsiderationEvidenceRequiredError + Absent + Amount + Date +
+  NoOp] + presentation/contingent-consideration.controller.ts [+172: the
+  THREE routes] + ifrs.module.ts [+18]) +
+  __tests__/contingent-consideration.spec.ts (28 tests) +
+  __db__/ifrs/contingent-consideration.db.spec.ts (10 tests) + the infra
+  registrations (infra/http/error.filter.ts [+22: the 409 conflict set +
+  the 422 floors] + infra/auth/route-permissions.ts [+43: the THREE rows,
+  1,917 → 1,920]) + the TEN re-anchored pin-site files
+- THE REGISTER SURFACE: the board (every nonzero acquisition-date
+  contingent fair value with its IFRS 3.32 class + its cited evidence +
+  the carrying fold + the runs count + the REQUIRES_VERIFICATION posture —
+  the PPA worksheet's own pattern) + the instrument read (the fold + the
+  runs ledger over the engine's OWN journals); the initial recognition
+  rides the W-303 header fields (the 0260 §1 contingent shape law) and
+  posts with the W-304 G-85 acquisition entry (CR CONTINGENT_CONSIDERATION
+  at the acquisition-date fair value — asserted in L1)
+- THE REMEASUREMENT LAW: the liability-class instrument remeasured through
+  P&L via the STANDING PostingService (the D-04 monopoly; ONE journal per
+  run; the source key contingent_consideration:{id}:remeasure_{seq} — the
+  grants release_{seq} house ladder, INV-013 single-use per run, the next
+  seq = the standing runs + 1, a concurrent double-run falling to the
+  unique index as the final belt); the equity class NEVER remeasured — the
+  typed ContingentConsiderationEquityClassError firing BEFORE the input
+  floors, ZERO residue (L4: no journal, no run, the carrying untouched);
+  the carrying fold = the acquisition-date FV + Σ the posted movements
+  (the SQL's own fold, the liability leg identified by the account carrying
+  the CONTINGENT_CONSIDERATION purpose mapping AS OF each entry's date —
+  the account_purposes effective-dated register)
+- THE REMEASUREMENT LINE SHAPE (asserted on the engine's OWN journals):
+  the INCREASE arm DR CONTINGENT_REMEASUREMENT_PNL / CR
+  CONTINGENT_CONSIDERATION (the loss charged) · the DECREASE arm DR the
+  liability / CR the P&L (the gain credited) — both legs the SAME |delta|,
+  Σ DR == Σ CR EXACTLY (L2: 500,000 → 650,000 [DR 5900 150,000 / CR 2120
+  150,000] · L3: 650,000 → 600,000 [DR 2120 50,000 / CR 5900 50,000])
+- THE API: the board GET /api/v1/ifrs/contingent-consideration · the
+  instrument GET /api/v1/ifrs/contingent-consideration/:combinationId ·
+  THE ACT POST /api/v1/ifrs/contingent-consideration/:combinationId/
+  remeasure — all on the 0265-seeded ifrs.combinations.manage (OWNER +
+  ACCOUNTANT, matrix §3.43) + the family flag ifrs.ownership;
+  ROUTE_PERMISSIONS 1,917 → 1,920 (+3, the dated note at the rows; the
+  TEN standing pin sites re-anchored in the SAME increment + this wave's
+  own eleventh site in the new spec); the error-filter registration (409
+  the IFRS 3.32 law + the absent instrument; 422 the amount/date floors +
+  the D-05 evidence law + the no-op)
+- THE SPEC COUNTS (live): the unit battery 28/28 (contingent-
+  consideration.spec.ts — the pure fold [increase/decrease/unchanged/
+  full-release] · the line shape · THE EQUITY-REFUSAL PACK ×2 · THE
+  EVIDENCE-REQUIRED PACK ×2 · the floors ×8 · the no-op · the happy path ·
+  the second run · the surface reads ×5 · the pin) · the re-anchored pin
+  sites 10 files/275 tests · the api package battery 182 files / 2,391
+  tests (W-304: 181/2,363 — +1 file/+28 tests) · THE DB SPEC 10/10
+  (contingent-consideration.db.spec.ts, single-file embedded-postgres run:
+  L1 the initial recognition [the G-85 contingent leg + the surface] · L2
+  the happy remeasurement [the balanced journal + the fold + the runs
+  ledger] · L3 the second run [the remeasure_{seq} ladder, the DECREASE
+  arm] · L4 the equity-refusal pack [ZERO residue] · L5 the evidence-
+  required pack · L6 the floors [the COMPLETED precondition + the floating
+  DRAFT posture + the absent instrument + the no-op] · L7 the RLS teeth
+  [the neighbor: zero rows on every surface, the foreign id the honest
+  not-found, zero contingent journals])
+- THE STANDING COUNTS: drift 503 = 503 UNCHANGED (zero new keys — the
+  routes ride the 0265-seeded ifrs.combinations.manage) · id-ledger 0
+  errors (G 83 · INV 45 · BR 113 unchanged — NO claims this wave;
+  G-85…G-88 + BR-114…BR-116 stay reserved for the W-314 goldens writer,
+  D-11 لا كتابة خارجها) · docs:validate 35/35 · i18n ar/en 12,072 = 12,072
+  + mobile 371 = 371 (both untouched, re-proven) · PUBLIC_ROUTES 39 ·
+  SESSION_ROUTES 74 · typecheck EXIT=0 (heap-2560) · lint EXIT=0 at the
+  apps/api cwd (the NINE touched files, zero problems) · NO new migrations
+  · NO catalog/registry/drift changes · NO ID_LEDGER/BUSINESS_RULES writes
+- HONESTY RECORD: (a) the DB spec passed at its FIRST recorded invocation
+  (10/10, zero failures, ZERO code changes needed); (b) the unit spec's
+  first run caught ONE real defect — the date floor accepted the
+  impossible calendar date 2026-02-30 (JS Date auto-rolls, not NaN) —
+  fixed to the real-calendar round-trip proof (the combination-service
+  floor's own law) BEFORE the recorded 28/28 run; (c) the source-key
+  shape is the house release_{seq} ladder (the contract's
+  `contingent_consideration`/`remeasure` base + the grants' sequence
+  pattern for the repeated IFRS 3.58 discipline — remeasure until
+  settled), disclosed at the service header + this record.
+
+NOT production approval — تسليم لا قبول.

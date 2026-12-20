@@ -563,3 +563,163 @@ export async function foldPpaTotals(combinationId: string): Promise<PpaTotals> {
     reversedCount: Number(row.reversedCount),
   };
 }
+
+// ---------------------------------------------------------------------------
+// PHASE-067 (W-305 — T-04, CR-43, L2-06/IFRS 3) — THE CONTINGENT-
+// CONSIDERATION SURFACE (the 0260 §1 contingent fields' own register read
+// + the remeasurement-runs ledger). THE SANCTIONED READ-ONLY CROSS-MODULE
+// PROBES (the grants.store precedent verbatim): the carrying fold + the
+// runs read the posting engine's OWN journals keyed on the remeasurement
+// source keys (source_type 'contingent_consideration' × the operation
+// ladder 'remeasure_{seq}'), never a second posting ledger, never a
+// write. The liability leg of each remeasurement journal is identified
+// by the account carrying the CONTINGENT_CONSIDERATION purpose mapping
+// AS OF the entry's own date (the account_purposes effective-dated
+// register — robust to a tenant remapping the purpose mid-life).
+// ---------------------------------------------------------------------------
+
+/** One row of the contingent-consideration register board (the surface
+ * over the 0260 §1 contingent fields — the initial recognition at the
+ * acquisition-date fair value + the IFRS 3.32 class + the cited evidence
+ * + the carrying fold + the runs count + the REQUIRES_VERIFICATION
+ * posture [the PPA worksheet's own pattern: the fair value floats while
+ * the combination carries no approval act — the approver never saw it]). */
+export interface ContingentConsiderationBoardRow {
+  combinationId: string;
+  code: string;
+  acquisitionDate: string;
+  status: CombinationStatus;
+  contingentClass: ContingentClass;
+  currencyCode: string;
+  acquisitionDateFv: string;
+  contingentEvidence: string | null;
+  /** The instrument's current carrying = the acquisition-date fair value
+   * + Σ the posted remeasurement movements (the SQL's own fold over the
+   * engine's OWN journals — never a mutated column). */
+  currentCarrying: string;
+  runCount: number;
+  requiresVerification: boolean;
+}
+
+/** The remeasurement journal's LIABILITY-LEG IDENTIFIER (the AS-OF purpose
+ * probe — the account carrying the CONTINGENT_CONSIDERATION purpose
+ * mapping whose effective window covers the entry's own date). */
+const CONTINGENT_LIABILITY_LEG = sql`EXISTS (
+  SELECT 1 FROM account_purposes ap
+  WHERE ap.tenant_id = e.tenant_id AND ap.account_id = l.account_id
+    AND ap.purpose_key = 'CONTINGENT_CONSIDERATION'
+    AND ap.active_from <= e.entry_date
+    AND (ap.active_to IS NULL OR ap.active_to >= e.entry_date)
+)`;
+
+/** The signed liability-movement fold over the engine's OWN remeasurement
+ * journals (CR the liability leg = the fair value up, DR = down; the
+ * same fold every surface reads — never a second derivation). */
+const CONTINGENT_MOVEMENT_FOLD = sql`COALESCE((
+  SELECT SUM(CASE WHEN l.direction = 'CREDIT' THEN l.amount ELSE -l.amount END)
+  FROM journal_entries e
+  JOIN journal_lines l ON l.journal_entry_id = e.id AND l.tenant_id = e.tenant_id
+  WHERE e.tenant_id = erp.current_tenant_id()
+    AND e.source_type = 'contingent_consideration' AND e.source_id = c.id
+    AND e.operation LIKE 'remeasure_%'
+    AND ${CONTINGENT_LIABILITY_LEG}
+), 0)`;
+
+/** The remeasurement-runs count (the operation ladder's own height — the
+ * next run's seq is this + 1, the grants release_{seq} pattern). */
+const CONTINGENT_RUN_COUNT = sql`(SELECT COUNT(*)::int FROM journal_entries e
+  WHERE e.tenant_id = erp.current_tenant_id()
+    AND e.source_type = 'contingent_consideration' AND e.source_id = c.id
+    AND e.operation LIKE 'remeasure_%')`;
+
+/** THE REGISTER BOARD — every contingent consideration on the tenant's
+ * own combinations (the nonzero acquisition-date fair values), newest
+ * acquisition first, with the class + the evidence + the carrying fold
+ * + the REQUIRES_VERIFICATION posture (the D-05 worksheet pattern at
+ * the contingent plane: an unapproved combination's fair value floats —
+ * the approver never saw it). */
+export async function listContingentConsiderationBoard(): Promise<
+  ContingentConsiderationBoardRow[]
+> {
+  const rows = await tenantTx().execute(sql`
+    SELECT c.id AS "combinationId", c.code,
+      c.acquisition_date::text AS "acquisitionDate", c.status,
+      c.contingent_class AS "contingentClass", c.currency_code AS "currencyCode",
+      c.contingent_consideration_fv::text AS "acquisitionDateFv",
+      c.contingent_evidence AS "contingentEvidence",
+      (c.contingent_consideration_fv + ${CONTINGENT_MOVEMENT_FOLD})::text AS "currentCarrying",
+      ${CONTINGENT_RUN_COUNT} AS "runCount",
+      (c.approved_at IS NULL) AS "requiresVerification"
+    FROM business_combinations c
+    WHERE c.contingent_consideration_fv > 0
+    ORDER BY c.acquisition_date DESC, c.code
+  `);
+  return rows.rows as unknown as ContingentConsiderationBoardRow[];
+}
+
+/** The carrying fold's own shape (the remeasurement act's own source —
+ * the SQL's own fold, never a JS float). */
+export interface ContingentCarryingFold {
+  acquisitionDateFv: string;
+  currentCarrying: string;
+  runCount: number;
+}
+
+/** THE CARRYING FOLD — the acquisition-date fair value + Σ the posted
+ * remeasurement movements (the SQL's own fold over the engine's OWN
+ * journals; the caller resolves the combination's existence first —
+ * this fold never fabricates a row). */
+export async function foldContingentCarrying(
+  combinationId: string,
+): Promise<ContingentCarryingFold> {
+  const rows = await tenantTx().execute<{
+    acquisitionDateFv: string;
+    currentCarrying: string;
+    runCount: number;
+  }>(sql`
+    SELECT c.contingent_consideration_fv::text AS "acquisitionDateFv",
+      (c.contingent_consideration_fv + ${CONTINGENT_MOVEMENT_FOLD})::text AS "currentCarrying",
+      ${CONTINGENT_RUN_COUNT} AS "runCount"
+    FROM business_combinations c
+    WHERE c.id = ${combinationId}
+  `);
+  return (rows.rows as unknown as ContingentCarryingFold[])[0]!;
+}
+
+/** One remeasurement-run row (the engine's OWN journal — the run ledger's
+ * projection; the movement is the signed liability leg, the description
+ * the run's own bilingual narrative carrying the cited evidence). */
+export interface ContingentRemeasurementRunRow {
+  entryId: string;
+  entryNo: string | null;
+  entryDate: string;
+  /** The run's own operation (the remeasure_{seq} ladder — the INV-013
+   * single-use key's own operation component). */
+  operation: string;
+  /** The signed liability movement (+ = the fair value up, − = down) —
+   * the SQL's own fold, canonical at 4dp. */
+  movement: string;
+  description: string | null;
+}
+
+/** THE RUNS LEDGER — the combination's own remeasurement journals in run
+ * order (the engine's OWN journals keyed on the source keys, read-only;
+ * the append-only history the surface discloses). */
+export async function listContingentRemeasurementRuns(
+  combinationId: string,
+): Promise<ContingentRemeasurementRunRow[]> {
+  const rows = await tenantTx().execute(sql`
+    SELECT e.id AS "entryId", e.entry_no AS "entryNo", e.entry_date::text AS "entryDate",
+      e.operation, e.description,
+      COALESCE(SUM(CASE WHEN l.direction = 'CREDIT' THEN l.amount ELSE -l.amount END), 0)::text AS "movement"
+    FROM journal_entries e
+    LEFT JOIN journal_lines l ON l.journal_entry_id = e.id AND l.tenant_id = e.tenant_id
+      AND ${CONTINGENT_LIABILITY_LEG}
+    WHERE e.tenant_id = erp.current_tenant_id()
+      AND e.source_type = 'contingent_consideration' AND e.source_id = ${combinationId}
+      AND e.operation LIKE 'remeasure_%'
+    GROUP BY e.id, e.entry_no, e.entry_date, e.operation, e.description
+    ORDER BY e.created_at, e.id
+  `);
+  return rows.rows as unknown as ContingentRemeasurementRunRow[];
+}

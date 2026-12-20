@@ -93,6 +93,17 @@
  * with ZERO residue] + the net-identifiable-assets fold as the W-304
  * posting engine's own feed).
  *
+ * PHASE-067 (W-305 — T-04): THE CONTINGENT CONSIDERATION joins —
+ * ContingentConsiderationService + ContingentConsiderationController
+ * (the 0260 §1 contingent fields' own writer wave: the register surface
+ * [the initial recognition at the acquisition-date fair value,
+ * source-evidenced D-05 + the IFRS 3.32 liability/equity class + the
+ * REQUIRES_VERIFICATION posture] + **THE REMEASUREMENT LAW** [the
+ * liability-class instrument remeasured through P&L via the standing
+ * engine — ONE journal per run, the remeasure_{seq} ladder; the
+ * equity-class instrument NEVER remeasured — the typed refusal with
+ * ZERO residue]).
+ *
  * PHASE-067 (W-304 — T-03): THE COMBINATION POSTING ENGINE joins —
  * CombinationPostingService (registered at the SAME controller: the
  * APPROVED → COMPLETED flip — ONE acquisition journal through the
@@ -150,6 +161,7 @@ import { GoingConcernService } from "./application/going-concern-service";
 import { EclService } from "./application/ecl-service";
 import { CombinationService } from "./application/combination-service";
 import { CombinationPostingService } from "./application/combination-posting-service";
+import { ContingentConsiderationService } from "./application/contingent-consideration-service";
 import { RelatedPartyController } from "./presentation/related-party.controller";
 import { GrantsController } from "./presentation/grants.controller";
 import { AssetExtensionsController } from "./presentation/asset-extensions.controller";
@@ -162,6 +174,7 @@ import {
 import { GoingConcernController } from "./presentation/going-concern.controller";
 import { EclController } from "./presentation/ecl.controller";
 import { CombinationController } from "./presentation/combination.controller";
+import { ContingentConsiderationController } from "./presentation/contingent-consideration.controller";
 
 @Module({
   imports: [AccountingModule, AuditModule, TaxModule, FixedAssetsModule],
@@ -177,6 +190,7 @@ import { CombinationController } from "./presentation/combination.controller";
     GoingConcernController,
     EclController,
     CombinationController,
+    ContingentConsiderationController,
   ],
   providers: [
     RelatedPartyService,
@@ -190,6 +204,7 @@ import { CombinationController } from "./presentation/combination.controller";
     EclService,
     CombinationService,
     CombinationPostingService,
+    ContingentConsiderationService,
   ],
   exports: [
     RelatedPartyService,
