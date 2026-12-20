@@ -11767,6 +11767,75 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/ifrs/sbp/grants/:id/retire",
     permission: "ifrs.sbp.manage",
   },
+  // PHASE-067 (W-307 — T-06, CR-43, dated 2026-12-20): **THE DB-PLANS
+  // FAMILY** — the 0262 trio's own writer wave (the sbp.controller
+  // register + ladder precedent): POST /api/v1/ifrs/db-plans/plans —
+  // **THE PLAN AUTHORING ACT** (the benefit formula per plan — the
+  // register computes, it never advises; the presentation currency;
+  // lands DRAFT) · GET /api/v1/ifrs/db-plans/plans +
+  // GET /api/v1/ifrs/db-plans/plans/:id — the plans board + the plan
+  // read (the run counts) · POST /api/v1/ifrs/db-plans/plans/:id/
+  // activate + /close + /retire — the register's wind-down ladder
+  // (DRAFT → ACTIVE → CLOSED → RETIRED, the terminals are UPDATEs never
+  // deletes; the valuation runs compute only on the ACTIVE register) ·
+  // POST /api/v1/ifrs/db-plans/plans/:id/runs — **THE VALUATION RUN ACT**
+  // (**THE NET-DB-LIABILITY COMPUTATION + THE G-87 SHAPE**: the service
+  // cost + the net interest → P&L [ONE journal per run on the
+  // single-use run_{seq} ladder — DR the service/interest expense legs /
+  // CR the DB liability]; **the remeasurements → THE EQUITY RESERVE,
+  // NEVER P&L** [the OCI-style reserve account, the IAS 19 law, on the
+  // remeasure_{seq} ladder]; the append-only run row with the frozen
+  // assumptions snapshot; the D-05 evidence law — every run cites its
+  // actuarial valuation report) · GET /api/v1/ifrs/db-plans/plans/:id/
+  // position — **THE POSITION VIEW** (the net-DB-liability fold over the
+  // engine's OWN journals + **THE READ-ONLY PAYROLL EOS RECONCILIATION**
+  // — D-16: the 029/046 feed, never a duplication). On the 0265-seeded
+  // ifrs.db-plans.manage key (matrix §3.43 — OWNER + ACCOUNTANT, the
+  // D-12 tenant-plane accountant-work law; the family carries NO SoD
+  // approval floor — the valuation discipline is the D-05 evidence law
+  // at the run plane) + the family flag ifrs.ownership. ROUTE_PERMISSIONS
+  // 1,934 → 1,942 (+8 — this wave's family; the standing pin sites
+  // re-anchored in the SAME increment).
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/db-plans/plans",
+    permission: "ifrs.db-plans.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/db-plans/plans",
+    permission: "ifrs.db-plans.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/db-plans/plans/:id",
+    permission: "ifrs.db-plans.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/db-plans/plans/:id/activate",
+    permission: "ifrs.db-plans.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/db-plans/plans/:id/close",
+    permission: "ifrs.db-plans.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/db-plans/plans/:id/retire",
+    permission: "ifrs.db-plans.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/db-plans/plans/:id/runs",
+    permission: "ifrs.db-plans.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/db-plans/plans/:id/position",
+    permission: "ifrs.db-plans.manage",
+  },
 ];
 
 /**

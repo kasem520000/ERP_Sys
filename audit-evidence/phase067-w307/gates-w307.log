@@ -1,0 +1,305 @@
+=== PHASE-067 W-307 (T-06 — the DB plans) GATES — 2026-12-20T01:54:28Z ===
+
+=== [1] pnpm check:permissions-drift (expect 503=503 UNCHANGED — no new keys this wave; the routes ride the 0265-seeded ifrs.db-plans.manage) ===
+
+> erp-platform@0.1.0 check:permissions-drift /home/z/ERP_Sys
+> tsx scripts/check-permissions-drift.ts
+
+[permissions-drift] OK — matrix 503 keys, seed 503 keys
+EXIT=0
+
+=== [2] pnpm check:id-ledger (expect 0 errors — G-85…G-88 + BR-114…BR-116 stay RESERVED, the claims bind ATOMIC with the W-314 goldens writer) ===
+
+> erp-platform@0.1.0 check:id-ledger /home/z/ERP_Sys
+> tsx scripts/check-id-ledger.ts
+
+[check-id-ledger] implemented: G 83 · INV 45 · BR 113 | reservations: 10 phases, 0 ids | phase docs scanned: 68 (95 claim ids, 2517 reference ids)
+[check-id-ledger] 0 errors, 0 warning(s) — OK
+EXIT=0
+
+=== [3] pnpm docs:validate (expect 35/35) ===
+
+> erp-platform@0.1.0 docs:validate /home/z/ERP_Sys
+> python3 scripts/validate_docs.py
+
+PASS  1a. all relative links resolve
+PASS  1b. 13 extracted manifests parse with industry.* ids
+PASS  2. phase refs within 001-065 (v3.0) and canon client labels (desktop=021/android=022)
+PASS  3a. DEF-001 per-type money patterns present (API_CONVENTIONS §7)
+PASS  3b. DEF-001 ADR-0009 corrected (blanket 1,8 regex gone from money line)
+PASS  3c. DEF-004 enums registered (VAT_PLANNED_EINVOICING + FAILED)
+PASS  3d. DEF-007 permission keys follow ownership (sales.receipts / purchasing.payments in matrix)
+PASS  3e. DEF-007 no residual treasury.receipts./treasury.payments. permission keys
+PASS  3f. DEF-006 no residual CASH_BANK purpose key (outside the defect-log descriptions)
+PASS  3g. DEF-006 OPENING_EQUITY purpose registered
+PASS  3h. DEF-008 canonical machine ids in template index
+PASS  3i. DEF-009 validation-report count corrected
+PASS  3j. DEF-010 deferred balance trigger present
+PASS  3k. CD-05 marketing rule present
+PASS  3l. CD-04 login idempotency exclusion present
+PASS  3m. CD-10 status badge binding present
+PASS  3n. CD-03 tafqit present
+PASS  3o. CD-01 effect-matrix gate present
+PASS  3p. CD-11 costing-picking decoupling present
+PASS  3q. AD-17 ADR-0017 present and indexed
+PASS  3r. PHASE-052 BUSINESS_WORKFLOWS present with the engine laws
+PASS  3s. PHASE-055 public-platform canon present (the four docs + INV-040 + the catalogs)
+PASS  4a. authoritative consolidated documents exist
+PASS  4b. ADR set 0001..0021 complete
+PASS  4c. 68 phase documents present (34 baseline + 31 v3.0 + 3 v3.1)
+INFO  total markdown files under docs/: 499
+PASS  4d. EXPANSION_REGISTER present with ED-01..ED-19
+PASS  4e. six v2.0 modules present in FEATURE_CATALOG
+PASS  4f. v2.0 entities present in ENTITY_CATALOG
+PASS  4g. v2.0 decision records + ADR-0018 present and indexed
+PASS  4h. PHASE-026..034 present with 8 canonical headings
+PASS  4i. v2.0 cross-references registered (G-21..32, INV-023..26, BR-041..056, reports, perms, nav)
+PASS  8a. v3.0/v3.1 register + roadmap present (CR-01..CR-48, phases 035..068)
+PASS  8b. PHASE-035..068 present with 8 canonical headings + planned status
+PASS  8c. the three first-round audit reports + the two v3.1 layer files + the v3.2 residual file preserved under planning/gap-analysis/
+PASS  8d. v3.2 residual-layer artifacts (Layer-3 file R-01..R-15 + directive + CR-49..52 + roadmap §6.5/548)
+
+35/35 checks passed.
+EXIT=0
+
+=== [9] the i18n counts (the standing fast CLIs — untouched this wave, re-proven) ===
+
+> erp-platform@0.1.0 check:i18n-parity /home/z/ERP_Sys
+> tsx scripts/check-i18n-parity.ts
+
+== i18n key parity: ar=12072 keys, en=12072 keys ==
+ar/en catalogs at 100% key parity; no empty values.
+EXIT=0
+
+
+> erp-platform@0.1.0 check:mobile-i18n /home/z/ERP_Sys
+> tsx scripts/check-mobile-i18n-parity.ts
+
+== mobile i18n parity: ar=371 keys, en=371 keys ==
+ar/en mobile catalogs at 100% key parity; no empty values.
+EXIT=0
+
+=== [10] ROUTE_PERMISSIONS live recount (expect 1,942 with permission rows; the ifrs family rows; the db-plans family rows; PUBLIC/SESSION UNCHANGED) — 2026-12-20T01:54:43Z ===
+node:internal/modules/cjs/loader:1576
+  const err = new Error(message);
+              ^
+
+Error: Cannot find module './apps/api/src/infra/auth/route-permissions'
+Require stack:
+- /tmp/w307-recount.ts
+    at node:internal/modules/cjs/loader:1576:15
+    at nextResolveSimple (/home/z/ERP_Sys/node_modules/.pnpm/tsx@4.23.15/node_modules/tsx/dist/register-B1c7OH6V.cjs:23:1010)
+    at /home/z/ERP_Sys/node_modules/.pnpm/tsx@4.23.15/node_modules/tsx/dist/register-B1c7OH6V.cjs:22:4512
+    at /home/z/ERP_Sys/node_modules/.pnpm/tsx@4.23.15/node_modules/tsx/dist/register-B1c7OH6V.cjs:22:2830
+    at resolveTsPaths (/home/z/ERP_Sys/node_modules/.pnpm/tsx@4.23.15/node_modules/tsx/dist/register-B1c7OH6V.cjs:23:762)
+    at /home/z/ERP_Sys/node_modules/.pnpm/tsx@4.23.15/node_modules/tsx/dist/register-B1c7OH6V.cjs:23:1203
+    at j._resolveFilename (file:///home/z/ERP_Sys/node_modules/.pnpm/tsx@4.23.15/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:18825)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)
+    at defaultResolve (node:internal/modules/cjs/loader:1199:20) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [ '/tmp/w307-recount.ts' ]
+}
+
+Node.js v24.23.0
+EXIT=1
+
+=== [10] ROUTE_PERMISSIONS live recount (expect 1,942 with permission rows; the ifrs family rows; the db-plans family rows; PUBLIC/SESSION UNCHANGED) — 2026-12-20T01:54:51Z ===
+ROUTE_PERMISSIONS rows with permission: 1942 (expect 1942)
+the ifrs family route rows: 120
+the db-plans family route rows: 8 (expect 8)
+SESSION_ROUTES rows: 74 (UNCHANGED)
+PUBLIC_ROUTES rows: 39 (UNCHANGED)
+EXIT=0
+
+=== [12] the error-filter registration (the W-186 same-increment law — the typed statuses registered at THIS wave) ===
+2803:    // PHASE-067 (W-307 — T-06): the defined-benefit family's conflict
+2839:    // PHASE-067 (W-307 — T-06): the defined-benefit family's honest
+2948:    // PHASE-067 (W-307 — T-06): the defined-benefit family's floors
+EXIT=0 (the three dated W-307 registration blocks — the 409 conflict set incl. THE ASSUMPTION-REGISTER SEAM + the 404 not-found + the 422 floors incl. THE D-05 EVIDENCE LAW + THE SINGLE-CURRENCY LAW)
+
+=== [4] typecheck apps/api (the heap-2560 memory law) — recorded run 2026-12-20T01:55:02Z ===
+typecheck EXIT=0 (NODE_OPTIONS=--max-old-space-size=2560 pnpm exec tsc --noEmit -p tsconfig.json at the apps/api cwd)
+
+=== [5] lint the NINE touched TS files via the root eslint bin AT the apps/api cwd (the W-302…W-306 precedent: the apps/api package carries no local eslint config — eslint v9.39.5 flat config) ===
+eslint EXIT=0 — zero problems (apps/api cwd: ifrs-errors.ts · db-plans.store.ts · db-plans-service.ts · db-plans.controller.ts · ifrs.module.ts · db-plans.spec.ts · db-plans.db.spec.ts · error.filter.ts · route-permissions.ts) [recorded 2026-12-20T01:56Z]
+(re-verified standalone before this recording: the nine touched files, zero output, zero problems — the v9.39.5 flat-config shape; the typecheck section [4] above re-ran clean at 2026-12-20T01:55Z: zero errors, the heap-2560 memory law)
+=== [6] the NEW unit spec standalone (db-plans.spec.ts) — recorded run 2026-12-20T01:57:08Z (the full output lives in specs-w307.log) ===
+
+ Test Files  1 passed (1)
+      Tests  23 passed (23)
+   Start at  01:57:09
+   Duration  1.88s (transform 807ms, setup 0ms, collect 1.67s, tests 18ms, environment 0ms, prepare 59ms)
+
+EXIT=0
+
+=== [7] the re-anchored pin-site specs (the ROUTE_PERMISSIONS 1,934 → 1,942 re-anchor sites) — recorded run 2026-12-20T01:57:11Z (the full output lives in specs-w307.log) ===
+
+ Test Files  12 passed (12)
+      Tests  344 passed (344)
+   Start at  01:57:12
+   Duration  11.18s (transform 1.38s, setup 0ms, collect 8.84s, tests 236ms, environment 2ms, prepare 627ms)
+
+EXIT=0
+=== [11] the NEW DB spec standalone (single-file run — embedded PostgreSQL 16; NODE_OPTIONS=--max-old-space-size=2560 pnpm exec vitest run --config vitest.db.config.ts src/__db__/ifrs/db-plans.db.spec.ts at the apps/api cwd) — recorded run 2026-12-20T01:57:46Z (the full output lives in db-spec-w307.log) ===
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+EXIT=0
+
+=== [8] THE FULL API PACKAGE BATTERY (the standing wave gate — NODE_OPTIONS=--max-old-space-size=2560 pnpm --filter @erp/api test, the vitest run whole-package shape, apps/api cwd) — recorded run 2026-12-20T02:00Z (the full output lives in battery-api-w307.log; W-306: 183 files / 2,432 tests — +1 file/+23 tests, the new unit spec) ===
+ Test Files  184 passed (184)
+      Tests  2455 passed (2455)
+EXIT=0
+
+=== THE W-307 CONSTANTS (verified from the live runs above) ===
+- THE DELIVERABLE: apps/api/src/modules/ifrs/ (application/db-plans-service.ts
+  [THE SERVICE — the plan register + THE NET-DB-LIABILITY COMPUTATION (the
+  G-87 split law: the service cost + the net interest in P&L, the
+  remeasurements in THE EQUITY RESERVE) + THE POSITION VIEW with the
+  read-only payroll EOS reconciliation] + infrastructure/db-plans.store.ts
+  [the 0262 trio's ONLY reader/writer + the sanctioned read-only probes:
+  the ACTIVE-assumption consumption (the W-308 seam) + the journal folds
+  over the engine's OWN journals + THE PAYROLL EOS FEED over the 029/046
+  eosb_calculations register's latest row per employee — the D-16 feed,
+  never a duplication] + domain/ifrs-errors.ts [+198: the THIRTEEN typed
+  errors incl. THE D-05 DbRunEvidenceRequiredError + THE W-308 SEAM
+  DbPlanAssumptionsMissingError + THE SINGLE-CURRENCY
+  DbPlanCurrencyUnsupportedError + the wind-down ladder's
+  DbPlanStatusInvalidError] + presentation/db-plans.controller.ts [+211:
+  the EIGHT routes] + ifrs.module.ts [+22]) + __tests__/db-plans.spec.ts
+  (23 tests) + __db__/ifrs/db-plans.db.spec.ts (8 tests) + the infra
+  registrations (infra/http/error.filter.ts [+54: the 409 conflict set
+  incl. THE ASSUMPTION-REGISTER SEAM + the 404 not-found + the 422 floors
+  incl. THE D-05 EVIDENCE LAW + THE SINGLE-CURRENCY LAW] +
+  infra/auth/route-permissions.ts [+69: the EIGHT rows, 1,934 → 1,942]) +
+  the TWELVE re-anchored pin-site files + this wave's own thirteenth site
+  in the new spec
+- THE PLAN REGISTER: the benefit formula per plan (the register computes,
+  it never advises — the spec §2's own out-of-scope letter) + the
+  presentation currency (the 3-letter ISO shape floor) + the D-03
+  wind-down ladder DRAFT → ACTIVE → CLOSED → RETIRED (the terminals are
+  UPDATEs never deletes; the valuation runs compute only on the ACTIVE
+  register; an ACTIVE plan CLOSES before it retires — L6: the ACTIVE
+  retire refusal → the close → the retire; the never-activated DRAFT
+  retires directly).
+- THE COMPUTATION SPLIT LAW (IAS 19, the G-87 shape — asserted on the
+  engine's OWN journals by account code, L1…L3): THE SERVICE+INTEREST
+  JOURNAL (ONE per run, the single-use db_plan:{id}:run_{seq} key — the
+  grants release_{seq} house ladder): DR DB_SERVICE_EXPENSE (5900) the
+  service cost + DR DB_NET_INTEREST_EXPENSE (5240) the net interest /
+  CR DB_LIABILITY (2130) the total — the net interest is THE ENGINE'S
+  OWN computation (the consumed discount rate × the opening liability
+  from the engine's OWN journal fold, Decimal-exact at 4dp HALF_UP) ·
+  THE REMEASUREMENT JOURNAL (the single-use …:remeasure_{seq} key): the
+  LOSS arm DR DB_REMEASUREMENT_RESERVE (3100) / CR the liability · the
+  GAIN arm DR the liability / CR the reserve — **THE ACTUARIAL
+  GAINS/LOSSES LAND IN THE EQUITY RESERVE, NEVER P&L** (the OCI-style
+  reserve account discipline, the IAS 19 law). Σ DR == Σ CR EXACTLY on
+  every journal (L1: 100,000/100,000; L2: 250,000/250,000 across the
+  three journals); the closing invariant holds EXACTLY: opening +
+  service + interest + remeasurement == the measured closing DBO (the
+  liability fold == the actuary's measured 300,000 after the three runs,
+  L3/L4).
+- THE WORKED EXAMPLE (the dedicated tenant TENANT_W307): the 5%
+  discount-rate assumption consumed read-only (the frozen snapshot on
+  every run row) — run 1 (opening 0): the service-only P&L journal
+  100,000 (DR 5900 / CR 2130) · run 2 (opening 100,000): the P&L journal
+  (DR 5900 120,000 + DR 5240 5,000 / CR 2130 125,000) + the remeasure_1
+  LOSS journal (DR 3100 25,000 / CR 2130 25,000) · run 3 (opening
+  250,000): the P&L journal (DR 5900 60,000 + DR 5240 12,500 / CR 2130
+  72,500) + the remeasure_2 GAIN journal (DR 2130 22,500 / CR 3100
+  22,500) — the reserve fold nets the arms to the honest DEBIT balance
+  −2,500 (the accumulated net loss, the equity convention CR − DR).
+- THE READ-ONLY PAYROLL EOS RECONCILIATION (D-16 — the feed, never a
+  duplication, L4): the position view presents the 029/046
+  eosb_calculations register's LATEST row per employee (the 046
+  computation evidence — the sanctioned fixture path via the payroll
+  store's own insertEmployee/insertEosbCalculation) ALONGSIDE the plan's
+  journal-fold position: employeeCount 2 · entitlementTotal 190,500 (the
+  member's PERIOD_TRUE_UP 150,000 supersedes its TERMINATION 135,000 —
+  the DISTINCT ON fold) · provisionTotal 150,000 · the honest
+  reconciliation delta 109,500 (300,000 − 190,500 — never a forced
+  equality, the two-sided view the auditor explains); the payroll rows
+  UNCHANGED by the view (the read-only law asserted); the neighbor
+  tenant's own feed reads zero (L7).
+- THE W-308 SEAM (disclosed): the versioned assumption register's
+  AUTHORING act + the ±reasonable-shift sensitivity disclosure land at
+  the W-308 writer (ifrs.actuarial.manage); THIS wave's computation
+  consumes the register READ-ONLY (findActiveActuarialAssumption + the
+  frozen assumptions_snapshot per run) and refuses typed when the plan
+  carries no ACTIVE version yet (DbPlanAssumptionsMissingError — never a
+  guessed rate); the store's plain row-writer is the 0262 trio's only
+  door (the W-308 service's own floor + the spec fixtures), never called
+  by this wave's service.
+- THE APPEND-ONLY RUN LEDGER (D-03): every run lands ONE actuarial_runs
+  row (COMPLETED ⇔ the engine journal link, the 0262 §3 CHECK holding by
+  construction; the computed trio + the frozen assumptions snapshot +
+  sensitivity_results [] — the ±shift disclosure is W-308's plane); the
+  run code is the tenant's own uq-per-tenant input (the honest conflict,
+  re-runs are NEW rows).
+- THE API: EIGHT routes on the 0265-seeded ifrs.db-plans.manage (OWNER +
+  ACCOUNTANT, matrix §3.43 — the D-12 tenant-plane accountant-work law;
+  NO SoD approval floor — the valuation discipline is the D-05 evidence
+  law at the run plane: every run cites its actuarial valuation report)
+  + the family flag ifrs.ownership: the plan register's six
+  (authoring/board/read/activate/close/retire) + THE VALUATION RUN ACT +
+  THE POSITION VIEW (the read-only payroll EOS reconciliation); the
+  run-history BOARD surface stays W-308's (the matrix binds "the
+  append-only run history" to ifrs.actuarial.manage); ROUTE_PERMISSIONS
+  1,934 → 1,942 (+8, the dated note at the rows; the TWELVE standing pin
+  sites re-anchored in the SAME increment + this wave's own thirteenth
+  site in the new spec); the error-filter registration (409 the code
+  conflicts + the wind-down ladder + THE ASSUMPTION-REGISTER SEAM · 404
+  the plan plane · 422 the D-05 evidence law + the input/currency
+  floors + the no-op).
+- THE SPEC COUNTS (live): the unit battery 23/23 (db-plans.spec.ts — the
+  pure computation [the net interest + the remeasurement residual + the
+  closing invariant + the fractional-rate Decimal-exactness + the rate
+  floor] · the G-87 line shape ×4 [the three-leg P&L + the service-only
+  arm + the LOSS/GAIN reserve arms + the vocabulary pin] · the D-05
+  evidence pack ×2 · the plan register floors ×3 · the valuation run act
+  ×6 · the position view ×2 · the pin) · the re-anchored pin sites 12
+  files/344 tests · the api package battery 184 files / 2,455 tests
+  (W-306: 183/2,432 — +1 file/+23 tests) · THE DB SPEC 8/8
+  (db-plans.db.spec.ts, single-file embedded-postgres run: L1 the first
+  run [the register + the G-87 service+interest journal on the engine's
+  OWN journals + the COMPLETED run row with the frozen snapshot] · L2
+  both arms + the opening fold + Σ DR == Σ CR · L3 the gain arm + the
+  reserve net + the latest-run head · L4 the position view + the
+  read-only payroll EOS reconciliation [the DISTINCT ON latest-per-
+  employee fold + the unchanged-rows law] · L5 the D-05 evidence pack
+  [zero journals + zero rows] · L6 the floors [the DRAFT-plan run + the
+  W-308 seam + the single-currency law + the no-op + the code conflict +
+  the wind-down ladder] · L7 the RLS teeth [the neighbor: zero rows on
+  every surface, the foreign id the honest not-found, zero db_plan
+  journals, the neighbor's own feed zero]).
+- THE STANDING COUNTS: drift 503 = 503 UNCHANGED (zero new keys — the
+  routes ride the 0265-seeded ifrs.db-plans.manage) · id-ledger 0 errors
+  (G 83 · INV 45 · BR 113 unchanged — NO claims this wave;
+  G-85…G-88 + BR-114…BR-116 stay reserved for the W-314 goldens writer,
+  D-11 لا كتابة خارجها) · docs:validate 35/35 · i18n ar/en 12,072 =
+  12,072 + mobile 371 = 371 (both untouched, re-proven) · PUBLIC_ROUTES
+  39 · SESSION_ROUTES 74 · typecheck EXIT=0 (heap-2560) · lint EXIT=0
+  at the apps/api cwd (the NINE touched files, zero problems) · NO new
+  migrations · NO catalog/registry/drift changes · NO ID_LEDGER/
+  BUSINESS_RULES writes.
+- HONESTY RECORD: (a) the unit spec's first run caught a hand-fabricated
+  residual figure (1,141.7765 vs the Decimal-exact truth 1,140.9765 —
+  the W-306 (b) class verbatim) + an Arabic-substring mismatch (المزايا
+  is not a substring of للمزايا) + a missing board mock in the
+  not-found pack — all fixed BEFORE the recorded 23/23 run; (b) the first
+  DB-spec run caught THREE real defects — the journal-line assertion's
+  ORDER BY needed the v7 id tiebreak (two same-instant entries
+  interleaved under the created_at tie), a hand-fabricated Σ figure
+  (350,000 vs the honest 250,000), and the reserve fold's sign
+  convention (the loss arm DEBITS the reserve — the equity convention
+  CR − DR carries the accumulated net loss as the honest DEBIT balance
+  −2,500, never a fabricated positive) — all re-derived from the live
+  runs, never asserted from the plan; (c) the gates-log recording itself
+  was caught mis-sequencing a cd (the shell's persistent cwd — the
+  typecheck/lint sections re-run standalone with the clean exits
+  recorded in the log); (d) the ROUTE band was first authored as the
+  live count held it: +8/1,942 verified by the recount BEFORE the
+  commit (the W-306 (a) lesson applied).
+
+NOT production approval — تسليم لا قبول.

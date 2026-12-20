@@ -2704,3 +2704,201 @@ export class SbpRemeasurementNoOpError extends DomainError {
     );
   }
 }
+
+// ---------------------------------------------------------------------------
+// PHASE-067 (W-307 — T-06, CR-43, L2-08/IAS 19) — THE DB-PLANS FAMILY's
+// typed errors (the W-306 section's own class, appended at this writer
+// wave):
+// - the plan register's own floors (the code shape, the input band, the
+//   3-letter presentation-currency shape, the code conflict, the status
+//   wind-down ladder DRAFT → ACTIVE → CLOSED → RETIRED — the terminals
+//   are UPDATEs, never deletes, the D-03 register law);
+// - **THE SINGLE-CURRENCY LAW at the run plane** — the plan's
+//   presentation currency must be the tenant's base currency (the G-87
+//   journals post through the engine at base; never a guessed FX rate —
+//   the grants-wave class);
+// - the valuation run's own floors (the run code, the ISO as-of date,
+//   the canonical service-cost/closing-DBO amounts, the code conflict);
+// - **THE D-05 EVIDENCE LAW at the valuation plane** — no run without
+//   its cited valuation report (the actuary's sourced figures, never a
+//   fabricated number);
+// - **THE ASSUMPTION-REGISTER SEAM** (the W-307/W-308 division): a run
+//   on a plan with no ACTIVE assumption version yet is the typed refusal
+//   (the versioned register's authoring act lands at the W-308 writer —
+//   the honest seam state, never a guessed rate);
+// - the zero-movement no-op refusal (a zero journal never posts — the
+//   EclRunNoOpError class verbatim).
+// ---------------------------------------------------------------------------
+
+/** The plan register's code shape floor (0262 §1's varchar(40) + the uq
+ * pair's own tenant-unique reading — the RelatedPartyCodeShape class;
+ * 422). */
+export class DbPlanCodeInvalidError extends DomainError {
+  constructor(code: string) {
+    super(
+      "DB_PLAN_CODE_INVALID",
+      `The DB plan code '${code}' does not match the ^[A-Z0-9._-]{2,40}$ shape / رمز خطة المزايا المحددة لا يطابق الشكل المطلوب`,
+      { code },
+    );
+  }
+}
+
+/** The plan authoring act's explicit code is already taken on the
+ * tenant's own plan register (the uq floor — the honest conflict, never
+ * a silent overwrite; 409). */
+export class DbPlanCodeConflictError extends DomainError {
+  constructor(code: string) {
+    super(
+      "DB_PLAN_CODE_CONFLICT",
+      `A defined-benefit plan already exists with the code '${code}' / توجد خطة مزايا محددة بهذا الرمز بالفعل`,
+      { code },
+    );
+  }
+}
+
+/** The plan authoring act's own input floor (the name/description/
+ * benefit-formula band — the register computes the formula, it never
+ * advises; 422). */
+export class DbPlanInputInvalidError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "DB_PLAN_INPUT_INVALID",
+      `The DB plan input is invalid: ${detail} / مدخلات خطة المزايا المحددة غير صالحة`,
+      { detail },
+    );
+  }
+}
+
+/** The plan's presentation-currency shape floor (0262 §1's varchar(3) —
+ * a 3-letter ISO code, never a free-text currency; 422). */
+export class DbPlanCurrencyInvalidError extends DomainError {
+  constructor(currencyCode: string) {
+    super(
+      "DB_PLAN_CURRENCY_INVALID",
+      `The DB plan's presentation currency '${currencyCode}' is not a 3-letter ISO currency code / عملة الخطة ليست رمز عملة من ثلاثة أحرف`,
+      { currencyCode },
+    );
+  }
+}
+
+/** The plan register's honest not-found (A7 parity: unknown and foreign
+ * render identically under RLS; 404). */
+export class DbPlanNotFoundError extends DomainError {
+  constructor(planId: string) {
+    super(
+      "DB_PLAN_NOT_FOUND",
+      `No defined-benefit plan resolves for '${planId}' / لا توجد خطة مزايا محددة بهذا المعرف`,
+      { planId },
+    );
+  }
+}
+
+/** The plan register's wind-down ladder (DRAFT → ACTIVE → CLOSED →
+ * RETIRED — the terminals are UPDATEs, never deletes; the honest
+ * refusal names the act's required state: the valuation runs compute
+ * only on the ACTIVE register, an ACTIVE plan closes before it retires;
+ * 409). */
+export class DbPlanStatusInvalidError extends DomainError {
+  constructor(status: string, expected: string) {
+    super(
+      "DB_PLAN_STATUS_INVALID",
+      `The DB plan is '${status}' — the act requires ${expected} (the register's wind-down ladder: DRAFT → ACTIVE → CLOSED → RETIRED, the terminals are UPDATEs never deletes) / حالة الخطة لا تسمح بهذا الإجراء`,
+      { status, expected },
+    );
+  }
+}
+
+/** **THE SINGLE-CURRENCY LAW at the run plane** — the plan's
+ * presentation currency must be the tenant's base currency (the G-87
+ * journals post through the engine at base; the FX-plane DB-liability
+ * restatement is a later phase's own act, never a guessed rate — the
+ * grants-wave class verbatim; 422). */
+export class DbPlanCurrencyUnsupportedError extends DomainError {
+  constructor(planCurrency: string, baseCurrency: string) {
+    super(
+      "DB_PLAN_CURRENCY_UNSUPPORTED",
+      `The DB plan's presentation currency '${planCurrency}' is not the tenant's base currency '${baseCurrency}' — the G-87 journals post through the engine at base (the FX-plane DB-liability restatement is a later phase's own act, never a guessed rate) / عملة الخطة ليست العملة الأساسية للمستأجر — ترحيل مراكز المزايا بالعملة الأساسية فقط`,
+      { planCurrency, baseCurrency },
+    );
+  }
+}
+
+/** The valuation run's code shape floor (0262 §3's varchar(40) + the uq
+ * pair's own tenant-unique reading; 422). */
+export class DbRunCodeInvalidError extends DomainError {
+  constructor(code: string) {
+    super(
+      "DB_RUN_CODE_INVALID",
+      `The valuation run code '${code}' does not match the ^[A-Z0-9._-]{2,40}$ shape / رمز تشغيل التقييم لا يطابق الشكل المطلوب`,
+      { code },
+    );
+  }
+}
+
+/** The valuation run's explicit code is already taken on the tenant's
+ * own run-history ledger (the uq floor; 409). */
+export class DbRunCodeConflictError extends DomainError {
+  constructor(code: string) {
+    super(
+      "DB_RUN_CODE_CONFLICT",
+      `A valuation run already exists with the code '${code}' (the run history is append-only — re-runs are new rows under a new code) / يوجد تشغيل تقييم بهذا الرمز بالفعل — سجل التشغيلات ملحق فقط`,
+      { code },
+    );
+  }
+}
+
+/** The valuation run's own input floor (the ISO as-of date + the
+ * canonical nonnegative service-cost/closing-DBO amounts — 0262 §3's
+ * numeric(19,4), never a JS float; 422). */
+export class DbRunInputInvalidError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "DB_RUN_INPUT_INVALID",
+      `The DB valuation run input is invalid: ${detail} / مدخلات تشغيل التقييم غير صالحة`,
+      { detail },
+    );
+  }
+}
+
+/** **THE D-05 EVIDENCE LAW at the valuation plane** — no valuation run
+ * without its cited source (cite the actuary's valuation report that
+ * evidences the service cost and the measured closing DBO; the typed
+ * refusal, zero journals — the PPA/SBP worksheet class); 422). */
+export class DbRunEvidenceRequiredError extends DomainError {
+  constructor(planId: string) {
+    super(
+      "DB_RUN_EVIDENCE_REQUIRED",
+      `The DB valuation run requires its source evidence — no run without its cited actuarial valuation report (the D-05 law: the service cost and the closing DBO are the actuary's sourced figures, never fabricated numbers) / يتطلب تشغيل التقييم دليلًا مصدريًا موثقًا — تقرير التقييم الاكتواري`,
+      { planId },
+    );
+  }
+}
+
+/** **THE ASSUMPTION-REGISTER SEAM** (the W-307/W-308 division): the
+ * plan carries no ACTIVE actuarial-assumption version yet — the
+ * versioned register's authoring act lands at the W-308 writer
+ * (ifrs.actuarial.manage); this wave's computation consumes the register
+ * read-only and refuses typed rather than guessing a rate (the honest
+ * seam state; 409). */
+export class DbPlanAssumptionsMissingError extends DomainError {
+  constructor(details: { planId: string; planCode: string }) {
+    super(
+      "DB_PLAN_ASSUMPTIONS_MISSING",
+      `The DB plan '${details.planCode}' carries no ACTIVE actuarial-assumption version yet — author the discount-rate/salary-growth/mortality/turnover set first (the versioned assumption register's authoring act; never a guessed rate) / لا توجد نسخة افتراضات اكتوارية نشطة للخطة — أسجل الافتراضات أولًا ولا تخمين أبدًا`,
+      details,
+    );
+  }
+}
+
+/** The valuation run's zero-movement no-op refusal (the service cost +
+ * the net interest + the remeasurement all zero — a zero journal never
+ * posts; the EclRunNoOpError class verbatim); 422). */
+export class DbRunNoOpError extends DomainError {
+  constructor(planCode: string) {
+    super(
+      "DB_RUN_NO_OP",
+      `The DB valuation run of the plan '${planCode}' is a no-op (the service cost, the net interest, and the remeasurement are all zero — nothing to post, a zero journal never posts) / لا حركة في التقييم — لا يُقيَّد قيد صفري`,
+      { planCode },
+    );
+  }
+}

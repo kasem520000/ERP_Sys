@@ -1,0 +1,862 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+import {
+  buildDbPlanPnlLines,
+  buildDbPlanRemeasurementLines,
+  computeDbPlanRun,
+  dbCodeFloor,
+  DB_CODE_SHAPE,
+  DB_REMEASURE_OPERATION_PREFIX,
+  DB_RUN_OPERATION_PREFIX,
+  DB_SOURCE_TYPE,
+  DbPlansService,
+  dbPlanRemeasureOperation,
+  dbPlanRunOperation,
+  G87_PURPOSES,
+} from "../application/db-plans-service";
+import {
+  DbPlanAssumptionsMissingError,
+  DbPlanCodeConflictError,
+  DbPlanCodeInvalidError,
+  DbPlanCurrencyInvalidError,
+  DbPlanCurrencyUnsupportedError,
+  DbPlanInputInvalidError,
+  DbPlanNotFoundError,
+  DbPlanStatusInvalidError,
+  DbRunCodeConflictError,
+  DbRunCodeInvalidError,
+  DbRunEvidenceRequiredError,
+  DbRunInputInvalidError,
+  DbRunNoOpError,
+} from "../domain/ifrs-errors";
+import type { ActuarialAssumptionRow, DbPlanRow } from "../infrastructure/db-plans.store";
+import { ROUTE_PERMISSIONS } from "../../../infra/auth/route-permissions";
+
+/**
+ * PHASE-067 (W-307 — T-06, CR-43, L2-08/IAS 19) · `db-plans.spec` — THE
+ * DEFINED-BENEFIT family's unit battery (the unit law: no DB, no Nest
+ * container — the sbp.spec precedent verbatim: the store plane + the
+ * base-currency reader faked, the service constructed direct with the
+ * audit + posting mocks):
+ *
+ * - (i) **THE PURE NET-DB-LIABILITY COMPUTATION** — the IAS 19 split law
+ *   (the net interest = the discount rate × the opening liability,
+ *   Decimal-exact; the remeasurement = the balancing actuarial gain/loss;
+ *   the closing invariant: opening + service + interest + remeasurement
+ *   == the measured closing DBO EXACTLY);
+ * - (ii) **THE G-87 LINE SHAPE** — the service+interest journal (DR the
+ *   service expense + DR the net-interest expense / CR the DB liability;
+ *   Σ DR == Σ CR EXACTLY) + the remeasurement journal (DR/CREDIT **THE
+ *   EQUITY RESERVE** — the OCI-style reserve, NEVER P&L);
+ * - (iii) **THE D-05 EVIDENCE PACK** — no valuation run without its
+ *   cited actuarial valuation report (the typed refusal, zero journals);
+ * - (iv) THE PLAN REGISTER FLOORS — the benefit formula per plan (the
+ *   register computes, it never advises), the presentation currency, the
+ *   code conflicts, the wind-down ladder's honest refusals;
+ * - (v) **THE VALUATION RUN ACT** — the happy ladder (the single-use
+ *   run_{seq}/remeasure_{seq} keys through the standing engine + the
+ *   append-only run row with the frozen assumptions snapshot + the
+ *   missing-assumptions seam refusal + the single-currency law + the
+ *   no-op + the status floors + the code conflicts);
+ * - (vi) **THE POSITION VIEW + THE READ-ONLY PAYROLL EOS
+ *   RECONCILIATION** (D-16 — the feed, never a duplication: the folds
+ *   over the engine's OWN journals + the payroll register's OWN feed
+ *   totals + the reconciliation delta);
+ * - (vii) THE STANDING COUNT PIN (this wave's own site).
+ */
+
+// The mocked store plane (the sbp.spec shape): every function faked; the
+// service's module-level import binds here.
+vi.mock("../infrastructure/db-plans.store", () => ({
+  insertDbPlan: vi.fn(),
+  findDbPlanById: vi.fn(),
+  findDbPlanByCode: vi.fn(),
+  listDbPlans: vi.fn(),
+  markDbPlanActive: vi.fn(),
+  markDbPlanClosed: vi.fn(),
+  markDbPlanRetired: vi.fn(),
+  findActiveActuarialAssumption: vi.fn(),
+  insertActuarialAssumption: vi.fn(),
+  insertActuarialRun: vi.fn(),
+  findActuarialRunByCode: vi.fn(),
+  findLatestActuarialRun: vi.fn(),
+  foldDbPlanPosition: vi.fn(),
+  foldPayrollEosFeed: vi.fn(),
+}));
+
+// The base-currency reader (the ambient-tenant probe — faked to the
+// fixture tenant's own base, never a DB boot in the unit plane).
+vi.mock("../../../infra/settings/setting-reader", () => ({
+  ownTenantBaseCurrency: vi.fn().mockResolvedValue("SAR"),
+}));
+
+import * as store from "../infrastructure/db-plans.store";
+
+const findDbPlanByIdMock = vi.mocked(store.findDbPlanById);
+const findDbPlanByCodeMock = vi.mocked(store.findDbPlanByCode);
+const listDbPlansMock = vi.mocked(store.listDbPlans);
+const markDbPlanActiveMock = vi.mocked(store.markDbPlanActive);
+const markDbPlanClosedMock = vi.mocked(store.markDbPlanClosed);
+const markDbPlanRetiredMock = vi.mocked(store.markDbPlanRetired);
+const findActiveActuarialAssumptionMock = vi.mocked(store.findActiveActuarialAssumption);
+const insertDbPlanMock = vi.mocked(store.insertDbPlan);
+const insertActuarialRunMock = vi.mocked(store.insertActuarialRun);
+const findActuarialRunByCodeMock = vi.mocked(store.findActuarialRunByCode);
+const findLatestActuarialRunMock = vi.mocked(store.findLatestActuarialRun);
+const foldDbPlanPositionMock = vi.mocked(store.foldDbPlanPosition);
+const foldPayrollEosFeedMock = vi.mocked(store.foldPayrollEosFeed);
+
+const ACTOR = "67070000-0000-4000-8000-0000000000aa";
+const PLAN_ID = "67070000-0000-4000-8000-0000000000p1";
+const RUN_ID = "67070000-0000-4000-8000-0000000000r1";
+const ASM_ID = "67070000-0000-4000-8000-0000000000a1";
+const JOURNAL_ID = "67070000-0000-4000-8000-0000000000j1";
+
+/** The frozen plan fixture (the SAR DB plan; the benefit formula per
+ * plan — the register computes, it never advises). */
+function planRow(overrides?: Partial<DbPlanRow>): DbPlanRow {
+  return {
+    id: PLAN_ID,
+    code: "DB-PLAN-01",
+    name: "the end-of-service defined-benefit plan",
+    nameAr: "خطة نهاية الخدمة ذات المنافع المحددة",
+    description: "the fixture plan over the payroll EOS benefit base",
+    benefitFormula: "one month of final salary per year of service",
+    currencyCode: "SAR",
+    status: "ACTIVE",
+    createdBy: ACTOR,
+    version: 2,
+    createdAt: "2026-12-19T00:00:00.000Z",
+    updatedAt: "2026-12-19T00:00:00.000Z",
+    ...overrides,
+  };
+}
+
+/** The frozen assumption fixture (the ACTIVE version — the W-307
+ * computation consumes it READ-ONLY; the versioned register's authoring
+ * act lands at W-308). */
+function assumptionRow(overrides?: Partial<ActuarialAssumptionRow>): ActuarialAssumptionRow {
+  return {
+    id: ASM_ID,
+    code: "DB-ASM-01",
+    planId: PLAN_ID,
+    effectiveFrom: "2026-01-01",
+    discountRate: "0.050000",
+    salaryGrowthRate: "0.040000",
+    mortalityTable: "the Society of Actuaries 2012 table — KSA",
+    turnoverRate: "0.080000",
+    sourceEvidence: "the actuarial valuation report 2026-01",
+    status: "ACTIVE",
+    createdBy: ACTOR,
+    version: 1,
+    createdAt: "2026-12-19T00:00:00.000Z",
+    updatedAt: "2026-12-19T00:00:00.000Z",
+    ...overrides,
+  };
+}
+
+/** The fresh service with the audit + posting mocks (the
+ * direct-construction shape). */
+function newService() {
+  const audit = { record: vi.fn() };
+  const post = vi.fn();
+  return {
+    audit,
+    post,
+    service: new DbPlansService(audit as never, { post } as never),
+  };
+}
+
+/** The standing green-path mock posture: the ACTIVE SAR plan + the
+ * ACTIVE assumption + the zero opening fold. */
+function greenPath(harness: ReturnType<typeof newService>) {
+  findDbPlanByIdMock.mockResolvedValue(planRow());
+  findActiveActuarialAssumptionMock.mockResolvedValue(assumptionRow());
+  foldDbPlanPositionMock.mockResolvedValue({
+    liabilityCarrying: "0.0000",
+    serviceRecognized: "0.0000",
+    interestRecognized: "0.0000",
+    reserveCarrying: "0.0000",
+    runCount: 0,
+    remeasureCount: 0,
+  });
+  findActuarialRunByCodeMock.mockResolvedValue(undefined);
+  insertActuarialRunMock.mockResolvedValue({
+    id: RUN_ID,
+    code: "DB-RUN-01",
+    planId: PLAN_ID,
+    assumptionsId: ASM_ID,
+    asOf: "2026-06-30",
+    status: "COMPLETED",
+    serviceCost: "100000.0000",
+    netInterest: "0.0000",
+    remeasurement: "0.0000",
+    journalId: JOURNAL_ID,
+    assumptionsSnapshot: {},
+    sensitivityResults: [],
+    createdBy: ACTOR,
+    version: 1,
+    createdAt: "2026-12-19T00:00:00.000Z",
+    updatedAt: "2026-12-19T00:00:00.000Z",
+  });
+  harness.post.mockResolvedValue({ journalEntryId: JOURNAL_ID, entryNo: "JE-2026-000401" });
+}
+
+const CREATE_INPUT = {
+  code: "DB-PLAN-01",
+  name: "the end-of-service defined-benefit plan",
+  nameAr: "خطة نهاية الخدمة ذات المنافع المحددة",
+  description: "the fixture plan over the payroll EOS benefit base",
+  benefitFormula: "one month of final salary per year of service",
+  currencyCode: "SAR",
+};
+
+/** The frozen first-run input (the opening zero — the plan's first
+ * valuation: the service cost 100,000 measured over the payroll EOS
+ * feed, the closing DBO 100,000 — no remeasurement yet). */
+const RUN_INPUT = {
+  code: "DB-RUN-01",
+  asOf: "2026-06-30",
+  serviceCost: "100000.0000",
+  closingDbO: "100000.0000",
+  evidence: "the actuarial valuation report 2026-06 (the actuary's measured figures)",
+};
+
+beforeEach(() => {
+  vi.clearAllMocks();
+});
+
+describe("PHASE-067 W-307 (i) — THE PURE NET-DB-LIABILITY COMPUTATION (the IAS 19 split law)", () => {
+  it("the net interest — the discount rate × the opening net DB liability, Decimal-exact at 4dp", () => {
+    const up = computeDbPlanRun({
+      openingDbLiability: "100000.0000",
+      discountRate: "0.050000",
+      serviceCost: "120000.0000",
+      closingDbO: "250000.0000",
+    });
+    expect(up.netInterest).toBe("5000.0000");
+    expect(up.pnlTotal).toBe("125000.0000");
+    // the remeasurement residual — a LOSS (the liability grew beyond the
+    // P&L components): 250,000 − 100,000 − 120,000 − 5,000
+    expect(up.remeasurement).toBe("25000.0000");
+    expect(up.remeasurementDirection).toBe("LOSS");
+  });
+
+  it("the GAIN arm — a closing DBO below the P&L-explained position credits the remeasurement", () => {
+    const down = computeDbPlanRun({
+      openingDbLiability: "250000.0000",
+      discountRate: "0.050000",
+      serviceCost: "60000.0000",
+      closingDbO: "300000.0000",
+    });
+    // the interest 12,500; the residual 300,000 − 250,000 − 60,000 − 12,500
+    expect(down.netInterest).toBe("12500.0000");
+    expect(down.remeasurement).toBe("-22500.0000");
+    expect(down.remeasurementDirection).toBe("GAIN");
+  });
+
+  it("the NONE arm + THE CLOSING INVARIANT — opening + service + interest + remeasurement == the measured closing DBO EXACTLY", () => {
+    const flat = computeDbPlanRun({
+      openingDbLiability: "100000.0000",
+      discountRate: "0.050000",
+      serviceCost: "100000.0000",
+      closingDbO: "100000.0000",
+    });
+    expect(flat.netInterest).toBe("5000.0000");
+    // 100,000 − 100,000 − 100,000 − 5,000 → the gain arm
+    expect(flat.remeasurement).toBe("-105000.0000");
+    const none = computeDbPlanRun({
+      openingDbLiability: "0.0000",
+      discountRate: "0.050000",
+      serviceCost: "100000.0000",
+      closingDbO: "100000.0000",
+    });
+    expect(none.netInterest).toBe("0.0000");
+    expect(none.remeasurement).toBe("0.0000");
+    expect(none.remeasurementDirection).toBe("NONE");
+    for (const run of [flat, none]) {
+      expect(
+        Number(run.openingDbLiability) +
+          Number(run.serviceCost) +
+          Number(run.netInterest) +
+          Number(run.remeasurement),
+      ).toBeCloseTo(Number(run.closingDbO), 6);
+    }
+  });
+
+  it("the fractional-rate Decimal-exactness — a 6dp rate over an odd base, never a JS float", () => {
+    const odd = computeDbPlanRun({
+      openingDbLiability: "123456.7890",
+      discountRate: "0.043750",
+      serviceCost: "1.0000",
+      closingDbO: "130000.0000",
+    });
+    // 123,456.7890 × 0.043750 = 5,401.234513… → 5,401.2345 (HALF_UP at 4dp)
+    // → the residual 130,000 − 123,456.7890 − 1 − 5,401.2345 = 1,140.9765
+    expect(odd.netInterest).toBe("5401.2345");
+    expect(odd.remeasurement).toBe("1140.9765");
+    expect(odd.remeasurementDirection).toBe("LOSS");
+  });
+
+  it("the rate floor refuses a malformed discount rate typed", () => {
+    expect(() =>
+      computeDbPlanRun({
+        openingDbLiability: "1.0000",
+        discountRate: "abc",
+        serviceCost: "1.0000",
+        closingDbO: "2.0000",
+      }),
+    ).toThrow(DbRunInputInvalidError);
+  });
+});
+
+describe("PHASE-067 W-307 (ii) — THE G-87 LINE SHAPE (the P&L journal + the remeasurement journal)", () => {
+  it("THE SERVICE+INTEREST JOURNAL — DR the service expense + DR the net-interest expense / CR the DB liability (Σ DR == Σ CR EXACTLY)", () => {
+    const computation = computeDbPlanRun({
+      openingDbLiability: "100000.0000",
+      discountRate: "0.050000",
+      serviceCost: "120000.0000",
+      closingDbO: "250000.0000",
+    });
+    const lines = buildDbPlanPnlLines({ code: "DB-PLAN-01" }, computation);
+    expect(lines).toHaveLength(3);
+    expect(lines[0]).toMatchObject({
+      purpose: "DB_SERVICE_EXPENSE",
+      direction: "DEBIT",
+      amount: "120000.0000",
+    });
+    expect(lines[1]).toMatchObject({
+      purpose: "DB_NET_INTEREST_EXPENSE",
+      direction: "DEBIT",
+      amount: "5000.0000",
+    });
+    expect(lines[2]).toMatchObject({
+      purpose: "DB_LIABILITY",
+      direction: "CREDIT",
+      amount: "125000.0000",
+    });
+    const debits = lines
+      .filter((line) => line.direction === "DEBIT")
+      .reduce((sum, line) => sum + Number(line.amount), 0);
+    const credits = lines
+      .filter((line) => line.direction === "CREDIT")
+      .reduce((sum, line) => sum + Number(line.amount), 0);
+    expect(debits).toBe(125_000);
+    expect(credits).toBe(125_000);
+    // bilingual memos on every leg
+    expect(lines[0]!.memo?.en).toContain("DB-PLAN-01");
+    expect(lines[0]!.memo?.ar).toContain("تكلفة الخدمة");
+    expect(lines[2]!.memo?.ar).toContain("التزام");
+  });
+
+  it("THE SERVICE-ONLY ARM — a zero net interest never posts a zero leg (the two-line shape)", () => {
+    const computation = computeDbPlanRun({
+      openingDbLiability: "0.0000",
+      discountRate: "0.050000",
+      serviceCost: "100000.0000",
+      closingDbO: "100000.0000",
+    });
+    const lines = buildDbPlanPnlLines({ code: "DB-PLAN-01" }, computation);
+    expect(lines).toHaveLength(2);
+    expect(lines[0]).toMatchObject({
+      purpose: "DB_SERVICE_EXPENSE",
+      direction: "DEBIT",
+      amount: "100000.0000",
+    });
+    expect(lines[1]).toMatchObject({
+      purpose: "DB_LIABILITY",
+      direction: "CREDIT",
+      amount: "100000.0000",
+    });
+  });
+
+  it("THE REMEASUREMENT JOURNAL — the LOSS arm DRs THE EQUITY RESERVE / CRs the liability; the GAIN arm the reverse (NEVER P&L)", () => {
+    const loss = buildDbPlanRemeasurementLines(
+      { code: "DB-PLAN-01" },
+      computeDbPlanRun({
+        openingDbLiability: "100000.0000",
+        discountRate: "0.050000",
+        serviceCost: "120000.0000",
+        closingDbO: "250000.0000",
+      }),
+    );
+    expect(loss).toHaveLength(2);
+    expect(loss[0]).toMatchObject({
+      purpose: "DB_REMEASUREMENT_RESERVE",
+      direction: "DEBIT",
+      amount: "25000.0000",
+    });
+    expect(loss[1]).toMatchObject({
+      purpose: "DB_LIABILITY",
+      direction: "CREDIT",
+      amount: "25000.0000",
+    });
+    const gain = buildDbPlanRemeasurementLines(
+      { code: "DB-PLAN-01" },
+      computeDbPlanRun({
+        openingDbLiability: "250000.0000",
+        discountRate: "0.050000",
+        serviceCost: "60000.0000",
+        closingDbO: "300000.0000",
+      }),
+    );
+    expect(gain).toHaveLength(2);
+    expect(gain[0]).toMatchObject({
+      purpose: "DB_LIABILITY",
+      direction: "DEBIT",
+      amount: "22500.0000",
+    });
+    expect(gain[1]).toMatchObject({
+      purpose: "DB_REMEASUREMENT_RESERVE",
+      direction: "CREDIT",
+      amount: "22500.0000",
+    });
+    // **THE IAS 19 LAW**: neither remeasurement leg ever carries a P&L
+    // expense purpose — the actuarial gains/losses land in the equity
+    // reserve, never in profit or loss.
+    for (const line of [...loss, ...gain]) {
+      expect(line.purpose).not.toBe(G87_PURPOSES.dbServiceExpense);
+      expect(line.purpose).not.toBe(G87_PURPOSES.dbNetInterestExpense);
+    }
+  });
+
+  it("THE VOCABULARY PIN — the G-87 purposes + the single-use source keys (the release_{seq} house ladder)", () => {
+    expect(G87_PURPOSES).toEqual({
+      dbServiceExpense: "DB_SERVICE_EXPENSE",
+      dbNetInterestExpense: "DB_NET_INTEREST_EXPENSE",
+      dbLiability: "DB_LIABILITY",
+      dbRemeasurementReserve: "DB_REMEASUREMENT_RESERVE",
+    });
+    expect(DB_SOURCE_TYPE).toBe("db_plan");
+    expect(dbPlanRunOperation(1)).toBe("run_1");
+    expect(DB_RUN_OPERATION_PREFIX).toBe("run_");
+    expect(dbPlanRemeasureOperation(2)).toBe("remeasure_2");
+    expect(DB_REMEASURE_OPERATION_PREFIX).toBe("remeasure_");
+    expect(DB_CODE_SHAPE.test("DB-PLAN-01")).toBe(true);
+    expect(dbCodeFloor(" DB-PLAN-01 ", "plan")).toBe("DB-PLAN-01");
+    expect(() => dbCodeFloor("bad code!", "run")).toThrow(DbRunCodeInvalidError);
+  });
+});
+
+describe("PHASE-067 W-307 (iii) — THE D-05 EVIDENCE PACK (no run without its cited valuation report)", () => {
+  it("a valuation run without its cited source refuses typed — ZERO journals, ZERO run rows", async () => {
+    const harness = newService();
+    greenPath(harness);
+    await expect(
+      harness.service.runValuation(
+        PLAN_ID,
+        { ...RUN_INPUT, evidence: "   " },
+        ACTOR,
+      ),
+    ).rejects.toBeInstanceOf(DbRunEvidenceRequiredError);
+    expect(harness.post).not.toHaveBeenCalled();
+    expect(insertActuarialRunMock).not.toHaveBeenCalled();
+  });
+
+  it("the amount floors refuse the malformed service cost / closing DBO / as-of date typed", async () => {
+    const harness = newService();
+    greenPath(harness);
+    await expect(
+      harness.service.runValuation(
+        PLAN_ID,
+        { ...RUN_INPUT, serviceCost: "-1.0000" },
+        ACTOR,
+      ),
+    ).rejects.toBeInstanceOf(DbRunInputInvalidError);
+    await expect(
+      harness.service.runValuation(
+        PLAN_ID,
+        { ...RUN_INPUT, closingDbO: "1,000.00" },
+        ACTOR,
+      ),
+    ).rejects.toBeInstanceOf(DbRunInputInvalidError);
+    await expect(
+      harness.service.runValuation(PLAN_ID, { ...RUN_INPUT, asOf: "2026-02-30" }, ACTOR),
+    ).rejects.toBeInstanceOf(DbRunInputInvalidError);
+    expect(harness.post).not.toHaveBeenCalled();
+  });
+});
+
+describe("PHASE-067 W-307 (iv) — THE PLAN REGISTER FLOORS (the benefit formula per plan)", () => {
+  it("the authoring act lands DRAFT with the benefit formula + the presentation currency", async () => {
+    const harness = newService();
+    findDbPlanByCodeMock.mockResolvedValue(undefined);
+    insertDbPlanMock.mockResolvedValue(planRow({ status: "DRAFT", version: 1 }));
+    const plan = await harness.service.createPlan(CREATE_INPUT, ACTOR);
+    expect(plan.status).toBe("DRAFT");
+    expect(insertDbPlanMock).toHaveBeenCalledWith(
+      expect.objectContaining({
+        code: "DB-PLAN-01",
+        benefitFormula: "one month of final salary per year of service",
+        currencyCode: "SAR",
+      }),
+    );
+  });
+
+  it("the input floors — the code shape, the blank formula, the bad currency, the conflict", async () => {
+    const harness = newService();
+    await expect(
+      harness.service.createPlan({ ...CREATE_INPUT, code: "bad code!" }, ACTOR),
+    ).rejects.toBeInstanceOf(DbPlanCodeInvalidError);
+    await expect(
+      harness.service.createPlan({ ...CREATE_INPUT, benefitFormula: "   " }, ACTOR),
+    ).rejects.toBeInstanceOf(DbPlanInputInvalidError);
+    await expect(
+      harness.service.createPlan({ ...CREATE_INPUT, name: "" }, ACTOR),
+    ).rejects.toBeInstanceOf(DbPlanInputInvalidError);
+    await expect(
+      harness.service.createPlan({ ...CREATE_INPUT, currencyCode: "DOLLAR" }, ACTOR),
+    ).rejects.toBeInstanceOf(DbPlanCurrencyInvalidError);
+    findDbPlanByCodeMock.mockResolvedValue(planRow());
+    await expect(harness.service.createPlan(CREATE_INPUT, ACTOR)).rejects.toBeInstanceOf(
+      DbPlanCodeConflictError,
+    );
+  });
+
+  it("the honest not-found + the wind-down ladder's refusals (the terminals are UPDATEs, never deletes)", async () => {
+    const harness = newService();
+    findDbPlanByIdMock.mockResolvedValue(undefined);
+    listDbPlansMock.mockResolvedValue([]);
+    await expect(harness.service.plan(PLAN_ID)).rejects.toBeInstanceOf(DbPlanNotFoundError);
+    await expect(harness.service.activatePlan(PLAN_ID, ACTOR)).rejects.toBeInstanceOf(
+      DbPlanNotFoundError,
+    );
+    // the ACTIVE plan: activate refuses, retire refuses (close first)
+    findDbPlanByIdMock.mockResolvedValue(planRow());
+    await expect(harness.service.activatePlan(PLAN_ID, ACTOR)).rejects.toBeInstanceOf(
+      DbPlanStatusInvalidError,
+    );
+    await expect(harness.service.retirePlan(PLAN_ID, ACTOR)).rejects.toBeInstanceOf(
+      DbPlanStatusInvalidError,
+    );
+    // the DRAFT plan: close refuses (activate first)
+    findDbPlanByIdMock.mockResolvedValue(planRow({ status: "DRAFT" }));
+    await expect(harness.service.closePlan(PLAN_ID, ACTOR)).rejects.toBeInstanceOf(
+      DbPlanStatusInvalidError,
+    );
+    // the honest terminal ladder: the guarded DRAFT → ACTIVE → CLOSED →
+    // RETIRED UPDATEs + the board read
+    findDbPlanByIdMock.mockResolvedValue(planRow({ status: "DRAFT" }));
+    markDbPlanActiveMock.mockResolvedValue(planRow());
+    const active = await harness.service.activatePlan(PLAN_ID, ACTOR);
+    expect(markDbPlanActiveMock).toHaveBeenCalledWith(PLAN_ID);
+    expect(active.status).toBe("ACTIVE");
+    findDbPlanByIdMock.mockResolvedValue(planRow());
+    markDbPlanClosedMock.mockResolvedValue(planRow({ status: "CLOSED" }));
+    const closed = await harness.service.closePlan(PLAN_ID, ACTOR);
+    expect(markDbPlanClosedMock).toHaveBeenCalledWith(PLAN_ID);
+    expect(closed.status).toBe("CLOSED");
+    findDbPlanByIdMock.mockResolvedValue(planRow({ status: "CLOSED" }));
+    markDbPlanRetiredMock.mockResolvedValue(planRow({ status: "RETIRED" }));
+    const retired = await harness.service.retirePlan(PLAN_ID, ACTOR);
+    expect(retired.status).toBe("RETIRED");
+    listDbPlansMock.mockResolvedValue([{ ...planRow(), runCount: 2 }]);
+    const board = await harness.service.listPlans();
+    expect(board[0]!.runCount).toBe(2);
+  });
+});
+
+describe("PHASE-067 W-307 (v) — THE VALUATION RUN ACT (the net-DB-liability computation)", () => {
+  it("the happy first run — THE G-87 P&L JOURNAL through the standing engine (the single-use run_1 key) + the append-only run row with the frozen snapshot", async () => {
+    const harness = newService();
+    greenPath(harness);
+    const result = await harness.service.runValuation(PLAN_ID, RUN_INPUT, ACTOR);
+    // THE SERVICE+INTEREST JOURNAL — one journal per run, the source key
+    // db_plan:{id}:run_1 (the release_{seq} house ladder, INV-013
+    // single-use)
+    expect(harness.post).toHaveBeenCalledTimes(1);
+    const spec = harness.post.mock.calls[0]![0] as never as {
+      source: { docType: string; docId: string; operation: string };
+      entryDate: string;
+      currency: string;
+      lines: { purpose: string; direction: string; amount: string }[];
+    };
+    expect(spec.source).toEqual({
+      docType: "db_plan",
+      docId: PLAN_ID,
+      operation: "run_1",
+    });
+    expect(spec.entryDate).toBe("2026-06-30");
+    expect(spec.currency).toBe("SAR");
+    expect(spec.lines).toHaveLength(2);
+    expect(spec.lines[0]).toMatchObject({
+      purpose: "DB_SERVICE_EXPENSE",
+      direction: "DEBIT",
+      amount: "100000.0000",
+    });
+    expect(spec.lines[1]).toMatchObject({
+      purpose: "DB_LIABILITY",
+      direction: "CREDIT",
+      amount: "100000.0000",
+    });
+    // THE APPEND-ONLY RUN ROW — the COMPLETED status + the frozen
+    // assumptions snapshot (the consumed ACTIVE version, read-only)
+    expect(insertActuarialRunMock).toHaveBeenCalledWith(
+      expect.objectContaining({
+        code: "DB-RUN-01",
+        planId: PLAN_ID,
+        assumptionsId: ASM_ID,
+        asOf: "2026-06-30",
+        serviceCost: "100000.0000",
+        netInterest: "0.0000",
+        remeasurement: "0.0000",
+        journalId: JOURNAL_ID,
+        assumptionsSnapshot: expect.objectContaining({
+          assumptionsCode: "DB-ASM-01",
+          discountRate: "0.050000",
+          mortalityTable: "the Society of Actuaries 2012 table — KSA",
+        }),
+      }),
+    );
+    expect(result.run.status).toBe("COMPLETED");
+    expect(result.pnlJournalEntryId).toBe(JOURNAL_ID);
+    expect(result.remeasureJournalEntryId).toBeNull();
+    expect(harness.audit.record).toHaveBeenCalledWith(
+      expect.objectContaining({ action: "ifrs.db_plan_run_completed" }),
+    );
+  });
+
+  it("the second run — the opening from the ENGINE'S OWN JOURNALS + BOTH G-87 journals (the run_2 + remeasure_2 single-use keys)", async () => {
+    const harness = newService();
+    greenPath(harness);
+    // the first run moved the liability to 100,000 — the second run's
+    // opening is the engine's OWN journal fold (never a second
+    // derivation)
+    foldDbPlanPositionMock.mockResolvedValue({
+      liabilityCarrying: "100000.0000",
+      serviceRecognized: "100000.0000",
+      interestRecognized: "0.0000",
+      reserveCarrying: "0.0000",
+      runCount: 1,
+      remeasureCount: 0,
+    });
+    const result = await harness.service.runValuation(
+      PLAN_ID,
+      {
+        code: "DB-RUN-02",
+        asOf: "2026-12-31",
+        serviceCost: "120000.0000",
+        closingDbO: "250000.0000",
+        evidence: "the actuarial valuation report 2026-12",
+      },
+      ACTOR,
+    );
+    // BOTH G-87 journals post — the P&L arm (run_2) + the equity-reserve
+    // arm (remeasure_1 — this plan's first remeasurement)
+    expect(harness.post).toHaveBeenCalledTimes(2);
+    const pnlSpec = harness.post.mock.calls[0]![0] as never as {
+      source: { operation: string };
+      lines: { purpose: string; direction: string; amount: string }[];
+    };
+    expect(pnlSpec.source.operation).toBe("run_2");
+    expect(pnlSpec.lines).toHaveLength(3);
+    expect(pnlSpec.lines[2]).toMatchObject({
+      purpose: "DB_LIABILITY",
+      direction: "CREDIT",
+      amount: "125000.0000",
+    });
+    const reserveSpec = harness.post.mock.calls[1]![0] as never as {
+      source: { operation: string };
+      lines: { purpose: string; direction: string; amount: string }[];
+    };
+    expect(reserveSpec.source.operation).toBe("remeasure_1");
+    expect(reserveSpec.lines[0]).toMatchObject({
+      purpose: "DB_REMEASUREMENT_RESERVE",
+      direction: "DEBIT",
+      amount: "25000.0000",
+    });
+    expect(reserveSpec.lines[1]).toMatchObject({
+      purpose: "DB_LIABILITY",
+      direction: "CREDIT",
+      amount: "25000.0000",
+    });
+    expect(result.computation).toMatchObject({
+      openingDbLiability: "100000.0000",
+      netInterest: "5000.0000",
+      remeasurement: "25000.0000",
+      remeasurementDirection: "LOSS",
+    });
+    expect(result.pnlJournalEntryId).toBe(JOURNAL_ID);
+    expect(result.remeasureJournalEntryId).toBe(JOURNAL_ID);
+  });
+
+  it("THE ASSUMPTION-REGISTER SEAM — a plan with no ACTIVE assumption version refuses typed (never a guessed rate; the authoring act lands at W-308)", async () => {
+    const harness = newService();
+    greenPath(harness);
+    findActiveActuarialAssumptionMock.mockResolvedValue(undefined);
+    await expect(harness.service.runValuation(PLAN_ID, RUN_INPUT, ACTOR)).rejects.toBeInstanceOf(
+      DbPlanAssumptionsMissingError,
+    );
+    expect(harness.post).not.toHaveBeenCalled();
+    expect(insertActuarialRunMock).not.toHaveBeenCalled();
+  });
+
+  it("THE SINGLE-CURRENCY LAW — a plan presented in a non-base currency refuses typed (never a guessed rate)", async () => {
+    const harness = newService();
+    greenPath(harness);
+    findDbPlanByIdMock.mockResolvedValue(planRow({ currencyCode: "USD" }));
+    await expect(harness.service.runValuation(PLAN_ID, RUN_INPUT, ACTOR)).rejects.toBeInstanceOf(
+      DbPlanCurrencyUnsupportedError,
+    );
+    expect(harness.post).not.toHaveBeenCalled();
+  });
+
+  it("THE NO-OP REFUSAL — a zero-movement run never posts (a zero journal never posts)", async () => {
+    const harness = newService();
+    greenPath(harness);
+    await expect(
+      harness.service.runValuation(
+        PLAN_ID,
+        { ...RUN_INPUT, serviceCost: "0.0000", closingDbO: "0.0000" },
+        ACTOR,
+      ),
+    ).rejects.toBeInstanceOf(DbRunNoOpError);
+    expect(harness.post).not.toHaveBeenCalled();
+    expect(insertActuarialRunMock).not.toHaveBeenCalled();
+  });
+
+  it("THE STATUS FLOORS — a DRAFT/CLOSED/RETIRED plan never runs + the run-code conflict + the honest not-found", async () => {
+    const harness = newService();
+    greenPath(harness);
+    findDbPlanByIdMock.mockResolvedValue(planRow({ status: "DRAFT" }));
+    await expect(harness.service.runValuation(PLAN_ID, RUN_INPUT, ACTOR)).rejects.toBeInstanceOf(
+      DbPlanStatusInvalidError,
+    );
+    findDbPlanByIdMock.mockResolvedValue(planRow({ status: "CLOSED" }));
+    await expect(harness.service.runValuation(PLAN_ID, RUN_INPUT, ACTOR)).rejects.toBeInstanceOf(
+      DbPlanStatusInvalidError,
+    );
+    findDbPlanByIdMock.mockResolvedValue(planRow({ status: "RETIRED" }));
+    await expect(harness.service.runValuation(PLAN_ID, RUN_INPUT, ACTOR)).rejects.toBeInstanceOf(
+      DbPlanStatusInvalidError,
+    );
+    findDbPlanByIdMock.mockResolvedValue(undefined);
+    await expect(harness.service.runValuation(PLAN_ID, RUN_INPUT, ACTOR)).rejects.toBeInstanceOf(
+      DbPlanNotFoundError,
+    );
+    // the run-code conflict (the append-only ledger's own uq floor)
+    findDbPlanByIdMock.mockResolvedValue(planRow());
+    findActuarialRunByCodeMock.mockResolvedValue({
+      id: RUN_ID,
+      code: "DB-RUN-01",
+      planId: PLAN_ID,
+      assumptionsId: ASM_ID,
+      asOf: "2026-06-30",
+      status: "COMPLETED",
+      serviceCost: "0.0000",
+      netInterest: "0.0000",
+      remeasurement: "0.0000",
+      journalId: JOURNAL_ID,
+      assumptionsSnapshot: {},
+      sensitivityResults: [],
+      createdBy: ACTOR,
+      version: 1,
+      createdAt: "2026-12-19T00:00:00.000Z",
+      updatedAt: "2026-12-19T00:00:00.000Z",
+    });
+    await expect(harness.service.runValuation(PLAN_ID, RUN_INPUT, ACTOR)).rejects.toBeInstanceOf(
+      DbRunCodeConflictError,
+    );
+    expect(harness.post).not.toHaveBeenCalled();
+  });
+});
+
+describe("PHASE-067 W-307 (vi) — THE POSITION VIEW + THE READ-ONLY PAYROLL EOS RECONCILIATION (D-16)", () => {
+  it("the folds over the engine's OWN journals + the payroll EOS feed's OWN totals + the reconciliation delta", async () => {
+    const harness = newService();
+    findDbPlanByIdMock.mockResolvedValue(planRow());
+    foldDbPlanPositionMock.mockResolvedValue({
+      liabilityCarrying: "250000.0000",
+      serviceRecognized: "220000.0000",
+      interestRecognized: "5000.0000",
+      reserveCarrying: "25000.0000",
+      runCount: 2,
+      remeasureCount: 1,
+    });
+    findLatestActuarialRunMock.mockResolvedValue({
+      id: RUN_ID,
+      code: "DB-RUN-02",
+      planId: PLAN_ID,
+      assumptionsId: ASM_ID,
+      asOf: "2026-12-31",
+      status: "COMPLETED",
+      serviceCost: "120000.0000",
+      netInterest: "5000.0000",
+      remeasurement: "25000.0000",
+      journalId: JOURNAL_ID,
+      assumptionsSnapshot: {},
+      sensitivityResults: [],
+      createdBy: ACTOR,
+      version: 1,
+      createdAt: "2026-12-19T00:00:00.000Z",
+      updatedAt: "2026-12-19T00:00:00.000Z",
+    });
+    // **THE READ-ONLY PAYROLL EOS FEED** (the 029/046 registers' OWN
+    // data — the feed, never a duplication: the eosb_calculations
+    // register's latest row per employee)
+    foldPayrollEosFeedMock.mockResolvedValue({
+      employeeCount: 2,
+      entitlementTotal: "175500.0000",
+      provisionTotal: "130000.0000",
+    });
+    const view = await harness.service.planPosition(PLAN_ID);
+    expect(view).toMatchObject({
+      planCode: "DB-PLAN-01",
+      benefitFormula: "one month of final salary per year of service",
+      netDbLiability: "250000.0000",
+      serviceRecognized: "220000.0000",
+      interestRecognized: "5000.0000",
+      remeasurementReserve: "25000.0000",
+      runCount: 2,
+      latestRun: {
+        code: "DB-RUN-02",
+        asOf: "2026-12-31",
+        serviceCost: "120000.0000",
+        netInterest: "5000.0000",
+        remeasurement: "25000.0000",
+      },
+      payrollEosFeed: {
+        employeeCount: 2,
+        entitlementTotal: "175500.0000",
+        provisionTotal: "130000.0000",
+      },
+      // the honest two-sided delta (never a forced equality)
+      reconciliationDelta: "74500.0000",
+    });
+    // the probe NEVER writes (the read-only fold is the only payroll
+    // touch — the D-16 feed law)
+    expect(foldPayrollEosFeedMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("the honest not-found on the position view + the zero-feed arm", async () => {
+    const harness = newService();
+    findDbPlanByIdMock.mockResolvedValue(undefined);
+    await expect(harness.service.planPosition(PLAN_ID)).rejects.toBeInstanceOf(DbPlanNotFoundError);
+    findDbPlanByIdMock.mockResolvedValue(planRow());
+    foldDbPlanPositionMock.mockResolvedValue({
+      liabilityCarrying: "0.0000",
+      serviceRecognized: "0.0000",
+      interestRecognized: "0.0000",
+      reserveCarrying: "0.0000",
+      runCount: 0,
+      remeasureCount: 0,
+    });
+    findLatestActuarialRunMock.mockResolvedValue(undefined);
+    foldPayrollEosFeedMock.mockResolvedValue({
+      employeeCount: 0,
+      entitlementTotal: "0",
+      provisionTotal: "0",
+    });
+    const view = await harness.service.planPosition(PLAN_ID);
+    expect(view.netDbLiability).toBe("0.0000");
+    expect(view.latestRun).toBeNull();
+    expect(view.payrollEosFeed.employeeCount).toBe(0);
+    expect(view.reconciliationDelta).toBe("0.0000");
+  });
+});
+
+describe("PHASE-067 W-307 (vii) — THE STANDING COUNT PIN", () => {
+  it("the standing count pin (this wave's own site)", () => {
+    expect(ROUTE_PERMISSIONS).toHaveLength(1_942); // PHASE-067 (W-307 — T-06, dated 2026-12-20): 1,934 → 1,942 — the DB-plans family's eight routes (the plan register's six [authoring/board/read/activate/close/retire] + THE VALUATION RUN ACT [the net-DB-liability computation — the G-87 shape: the service cost + the net interest in P&L through the standing engine, the remeasurements in THE EQUITY RESERVE never P&L] + THE POSITION VIEW [the read-only payroll EOS reconciliation, D-16 — the feed, never a duplication] on ifrs.db-plans.manage + the family flag ifrs.ownership) — re-anchored in the SAME increment that adds the rows
+  });
+});

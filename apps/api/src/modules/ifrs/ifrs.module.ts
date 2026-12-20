@@ -135,6 +135,24 @@
  * forfeiture reversal of the remaining schedule [the vested slices
  * NEVER reverse] + the cash-settled remeasurement discipline).
  *
+ * PHASE-067 (W-307 — T-06): THE DEFINED-BENEFIT FAMILY joins —
+ * DbPlansService + DbPlansController (the 0262 trio's own writer wave:
+ * the plan register [the benefit formula per plan — the register
+ * computes, it never advises; the D-03 wind-down ladder DRAFT → ACTIVE →
+ * CLOSED → RETIRED, the terminals are UPDATEs never deletes] + **THE
+ * NET-DB-LIABILITY COMPUTATION** [the G-87 shape: the service cost +
+ * the net interest in P&L through the standing engine — ONE journal per
+ * run on the single-use run_{seq} ladder; **the remeasurements in THE
+ * EQUITY RESERVE, never P&L** — the OCI-style reserve account, the
+ * IAS 19 law, on the remeasure_{seq} ladder] + the append-only run row
+ * with the frozen assumptions snapshot [D-03] + **THE READ-ONLY
+ * PAYROLL EOS RECONCILIATION** [D-16 — the 029/046 feed, never a
+ * duplication: the position view presents the payroll register's OWN
+ * eosb_calculations totals alongside the plan's journal-fold position,
+ * read-only]). The versioned assumption register's AUTHORING act lands
+ * at the W-308 writer (ifrs.actuarial.manage) — this wave's computation
+ * consumes it read-only.
+ *
  * THE IMPORT LAW (the localization module's own precedent): the family
  * now carries THREE module imports — TaxModule, whose exported
  * TaxStatementsService (the 054 TP extract feed, X-13) is the
@@ -175,6 +193,7 @@ import { CombinationService } from "./application/combination-service";
 import { CombinationPostingService } from "./application/combination-posting-service";
 import { ContingentConsiderationService } from "./application/contingent-consideration-service";
 import { SbpService } from "./application/sbp-service";
+import { DbPlansService } from "./application/db-plans-service";
 import { RelatedPartyController } from "./presentation/related-party.controller";
 import { GrantsController } from "./presentation/grants.controller";
 import { AssetExtensionsController } from "./presentation/asset-extensions.controller";
@@ -189,6 +208,7 @@ import { EclController } from "./presentation/ecl.controller";
 import { CombinationController } from "./presentation/combination.controller";
 import { ContingentConsiderationController } from "./presentation/contingent-consideration.controller";
 import { SbpController } from "./presentation/sbp.controller";
+import { DbPlansController } from "./presentation/db-plans.controller";
 
 @Module({
   imports: [AccountingModule, AuditModule, TaxModule, FixedAssetsModule],
@@ -206,6 +226,7 @@ import { SbpController } from "./presentation/sbp.controller";
     CombinationController,
     ContingentConsiderationController,
     SbpController,
+    DbPlansController,
   ],
   providers: [
     RelatedPartyService,
@@ -221,6 +242,7 @@ import { SbpController } from "./presentation/sbp.controller";
     CombinationPostingService,
     ContingentConsiderationService,
     SbpService,
+    DbPlansService,
   ],
   exports: [
     RelatedPartyService,

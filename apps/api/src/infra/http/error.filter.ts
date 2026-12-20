@@ -919,6 +919,19 @@ import {
   SbpRemeasurementDateInvalidError,
   SbpRemeasurementEvidenceRequiredError,
   SbpRemeasurementNoOpError,
+  DbPlanCodeInvalidError,
+  DbPlanCodeConflictError,
+  DbPlanInputInvalidError,
+  DbPlanCurrencyInvalidError,
+  DbPlanCurrencyUnsupportedError,
+  DbPlanNotFoundError,
+  DbPlanStatusInvalidError,
+  DbRunCodeInvalidError,
+  DbRunCodeConflictError,
+  DbRunInputInvalidError,
+  DbRunEvidenceRequiredError,
+  DbPlanAssumptionsMissingError,
+  DbRunNoOpError,
   HfsAmountInvalidError,
   HfsClockExpiredError,
   HfsCriteriaIncompleteError,
@@ -2786,7 +2799,19 @@ function domainStatus(error: DomainError): number {
     error instanceof SbpScheduleCompleteError ||
     error instanceof SbpConditionAlreadyMetError ||
     error instanceof SbpVestingIncompleteError ||
-    error instanceof SbpEquitySettledRemeasureError
+    error instanceof SbpEquitySettledRemeasureError ||
+    // PHASE-067 (W-307 — T-06): the defined-benefit family's conflict
+    // set — the plan register's honest wind-down ladder (DRAFT → ACTIVE
+    // → CLOSED → RETIRED; the valuation runs compute only on the ACTIVE
+    // register, an ACTIVE plan closes before it retires) + the two
+    // registers' code conflicts + **THE ASSUMPTION-REGISTER SEAM** (a
+    // run on a plan with no ACTIVE assumption version yet refuses
+    // typed — the versioned register's authoring act lands at the
+    // W-308 writer, never a guessed rate).
+    error instanceof DbPlanCodeConflictError ||
+    error instanceof DbRunCodeConflictError ||
+    error instanceof DbPlanStatusInvalidError ||
+    error instanceof DbPlanAssumptionsMissingError
   ) {
     return HttpStatus.CONFLICT;
   }
@@ -2810,7 +2835,10 @@ function domainStatus(error: DomainError): number {
     // planes [the payroll register's own row, the read-only probe]).
     error instanceof SbpPlanNotFoundError ||
     error instanceof SbpGrantNotFoundError ||
-    error instanceof SbpEmployeeNotFoundError
+    error instanceof SbpEmployeeNotFoundError ||
+    // PHASE-067 (W-307 — T-06): the defined-benefit family's honest
+    // not-founds (A7 parity — the plan register's own plane).
+    error instanceof DbPlanNotFoundError
   ) {
     return HttpStatus.NOT_FOUND;
   }
@@ -2916,7 +2944,27 @@ function domainStatus(error: DomainError): number {
     error instanceof SbpRemeasurementAmountInvalidError ||
     error instanceof SbpRemeasurementDateInvalidError ||
     error instanceof SbpRemeasurementEvidenceRequiredError ||
-    error instanceof SbpRemeasurementNoOpError
+    error instanceof SbpRemeasurementNoOpError ||
+    // PHASE-067 (W-307 — T-06): the defined-benefit family's floors
+    // (422) — the plan's own (the code shape, the name/description/
+    // benefit-formula band, the 3-letter presentation-currency shape)
+    // + the valuation run's own (the code shape, the ISO as-of date,
+    // the canonical nonnegative service-cost/closing-DBO amounts) +
+    // **THE D-05 EVIDENCE LAW at the valuation plane** (no run without
+    // its cited actuarial valuation report — the service cost and the
+    // closing DBO are the actuary's sourced figures, never fabricated
+    // numbers) + **THE SINGLE-CURRENCY LAW** (the G-87 journals post
+    // through the engine at the tenant's base — never a guessed rate,
+    // the grants-wave class) + the zero-movement no-op refusal (a zero
+    // journal never posts).
+    error instanceof DbPlanCodeInvalidError ||
+    error instanceof DbPlanInputInvalidError ||
+    error instanceof DbPlanCurrencyInvalidError ||
+    error instanceof DbPlanCurrencyUnsupportedError ||
+    error instanceof DbRunCodeInvalidError ||
+    error instanceof DbRunInputInvalidError ||
+    error instanceof DbRunEvidenceRequiredError ||
+    error instanceof DbRunNoOpError
   ) {
     return HttpStatus.UNPROCESSABLE_ENTITY;
   }
