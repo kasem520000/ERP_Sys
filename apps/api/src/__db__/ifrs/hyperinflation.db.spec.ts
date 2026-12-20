@@ -614,4 +614,51 @@ describe("PHASE-067 W-309 L6 — THE RLS TEETH (A2/A7)", () => {
     expect(await hyperinflationJournalCount(TENANT_B)).toBe(0);
     expect(await runRowCount(TENANT_B)).toBe(0);
   });
+
+  it("THE W-314 EXTENSION — THE DESIGNATION GATE UNDER A DIFFERENT TENANT (BR-115's RLS teeth): the neighbor's OWN entity, no ACTIVE series of its own, is refused the same typed gate — the foreign tenant's ACTIVE series never designates another tenant's economy", async () => {
+    // THE NEIGHBOR'S OWN GROUP ENTITY — planted on TENANT_B's own plane
+    // (the 034 machinery's member shape; WITHOUT any series of its own:
+    // TENANT_B's base currency is YER, the W309 ACTIVE series is SAR and
+    // invisible under RLS in any case).
+    const neighborEntityId = await withTenant(TENANT_B, async () => {
+      const { insertGroup, insertGroupMember } = await import(
+        "../../modules/consolidation/infrastructure/consolidation.store"
+      );
+      const group = await insertGroup({
+        name: "Tenant B Group (the gate fixture)",
+        nameAr: "مجموعة المستأجر ب",
+        baseCurrency: "YER",
+        fxTranslationMethod: "CLOSING_RATE",
+        createdBy: null,
+      });
+      const entity = await insertGroupMember({
+        groupId: group.id,
+        memberTenantId: TENANT_B,
+        ownershipPercent: "100.0000",
+        createdBy: null,
+      });
+      return entity.id;
+    });
+    const journalsBefore = await hyperinflationJournalCount(TENANT_B);
+    const runsBefore = await runRowCount(TENANT_B);
+    // THE CROSS-TENANT ATTEMPT — the neighbor's OWN entity, the W309
+    // series ACTIVE on the other tenant: the D-08 gate refuses typed
+    // (never a leak, never a guesswork flag).
+    await expect(
+      withTenant(TENANT_B, () =>
+        hyperinflation.runRestatement(
+          neighborEntityId,
+          {
+            code: "HYPER-RUN-NEIGHBOR-GATE",
+            asOf: "2026-09-30",
+            evidence: "the neighbor's own restatement attempt (the gate fixture)",
+          },
+          ACTOR,
+        ),
+      ),
+    ).rejects.toBeInstanceOf(HyperinflationNotDesignatedError);
+    // ZERO residue on the neighbor — no journal, no run row
+    expect(await hyperinflationJournalCount(TENANT_B)).toBe(journalsBefore);
+    expect(await runRowCount(TENANT_B)).toBe(runsBefore);
+  });
 });

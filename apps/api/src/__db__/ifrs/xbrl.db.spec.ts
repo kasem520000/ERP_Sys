@@ -515,4 +515,29 @@ describe("PHASE-067 W-311 L4 — THE RLS TEETH (A2/A7 — the neighbor tenant re
     expect(Number.parseInt(mappingCount.rows[0]!.count, 10)).toBeGreaterThanOrEqual(2);
     expect(Number.parseInt(runCount.rows[0]!.count, 10)).toBeGreaterThanOrEqual(3);
   });
+
+  it("THE W-314 EXTENSION — THE EXPORT BLOCK UNDER RLS (BR-116's teeth): the neighbor tenant's export attempt on the FOREIGN period is the honest not-found — never an instance document, never a partial leak", async () => {
+    const objectsBefore = await exportObjectCount();
+    const auditBefore = await xbrlAuditCount("ifrs.xbrl_exported");
+    // The foreign period id (the W311 January period) under the
+    // neighbor's own UoW: invisible under RLS — the honest not-found,
+    // the same typed class the unknown-id arm receives (A7 parity).
+    await expect(
+      withTenant(TENANT_B, () =>
+        xbrl.exportStatements(januaryPeriodId, ["financial.income-statement"], ACTOR),
+      ),
+    ).rejects.toBeInstanceOf(XbrlPeriodNotFoundError);
+    // ZERO residue on either tenant — no file object, no audit row (the
+    // export never reached the block let alone the pipeline)
+    expect(await exportObjectCount()).toBe(objectsBefore);
+    expect(await xbrlAuditCount("ifrs.xbrl_exported")).toBe(auditBefore);
+    const neighborStore = new S3FilesStore();
+    expect(await neighborStore.listPrefix(`${TENANT_B}/exports/`)).toHaveLength(0);
+    // and the neighbor's own registers stay empty (the standing L4
+    // board law re-proven beside the export arm)
+    await withTenant(TENANT_B, async () => {
+      const runs = await xbrl.runBoard();
+      expect(runs).toHaveLength(0);
+    });
+  });
 });

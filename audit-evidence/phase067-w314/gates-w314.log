@@ -1,0 +1,161 @@
+================================================================================
+PHASE-067 W-314 (T-13 — the goldens + the BRs, D-11)
+— THE GATES + CANON EVIDENCE (completed at THIS session)
+================================================================================
+
+THE WAVE'S CORE DELIVERABLES (the master plan's W-314 row, T-13): THE FOUR
+OWNERSHIP GOLDENS G-85 (the IFRS 3 combination entry) + G-86 (the SBP
+vesting slice) + G-87 (the DB service/interest + remeasurement) + G-88
+(the hyperinflation restatement) — each the worked example + the failure
+pack per the JOURNAL_RULES discipline, the canon rows landing ATOMIC with
+this writer over the already-live W-303…W-311 machinery (the W-296
+four-goldens precedent verbatim) + THE ID_LEDGER D-11 FLIP (G-85…G-88 +
+BR-114…BR-116 RESERVED → implemented, the canon rows binding with their
+writer — لا كتابة خارجها) + THE THREE BR ROWS BR-114…BR-116 in
+BUSINESS_RULES (the six-column shape, every typed refusal named from the
+code's own error family) + THE RLS A1–A10 FAMILY TEETH EXTENSION (the
+designation gate under a different tenant + the XBRL export block under
+RLS — the two attack cases the 067 laws needed, ADDED to the standing
+suites; the standing A1–A10 registry-driven sweep untouched). ZERO
+migrations, ZERO api service/route/permission changes — the canon wave
+over the standing writer surfaces (the writer waves' own fixtures cited
+verbatim; if a golden exposes a defect it gets fixed minimally — none
+did: every fixture number in the canon rows reads the writer waves' own
+live suites).
+
+THE SESSION HONESTY RECORD: this session authored EVERYTHING in this
+wave (the four canon rows + note 33 + the BR section + the ledger flip +
+the two RLS teeth arms + this evidence envelope); every output below is
+the LIVE CLI output of THIS session (2026-12-20, the standing head
+0862fe7a → this wave's tree; the preview-stopped gates window honored —
+port 3000 verified DOWN before the battery).
+
+=== PHASE-067 W-314 (T-13) GATES — every number the live CLI output ===
+
+=== [1] pnpm check:id-ledger (the D-11 flip's own proof — expect 0 errors with the NEW counts G 87 · INV 45 · BR 116) ===
+
+> erp-platform@0.1.0 check:id-ledger /home/z/ERP_Sys
+> tsx scripts/check-id-ledger.ts
+
+[check-id-ledger] implemented: G 87 · INV 45 · BR 116 | reservations: 11 phases, 0 ids | phase docs scanned: 68 (95 claim ids, 2517 reference ids)
+[check-id-ledger] 0 errors, 0 warning(s) — OK
+EXIT=0
+
+THE COUNT READING: implemented G 87 = G-01…G-79 + G-81…G-88 (the G-80
+slot EXCLUDED BY DESIGN — the 063 shift's own record) · INV 45 UNCHANGED
+(NO INV claimed, INV-046 stays free) · BR 116 = BR-001…BR-116. THE
+RESERVATIONS-LINE DELTA (10 → 11 phases, both readings 0 ids,
+disclosed): the W-313 head read "10 phases" because the standing 067
+row's FIRST CELL carried the "W-303…W-311" span — the checker's
+combined-row skip heuristic (the "PHASE-065…068 none" class) skipped the
+row's reservation parse entirely; this wave's flipped row carries no …
+in its first cell, so the 067 row now parses into the ladder like the
+066 row before it — 11 phases, 0 reserved ids in BOTH readings (the
+discharged G-85…G-88 + BR-114…BR-116 reservation columns read "—").
+
+=== [1b] pnpm check:id-ledger -- --self-test (the FULL self-test — the W-296 law: the plain scan never executes the self-test) ===
+
+ALL 15 PROBES OK ✓ (1) conflicting claim · (2) legitimate reference ·
+(3) range extraction (every separator) · (4) invalid ranges diagnosed ·
+(5)/(5b)/(5c) the multi-line claim/reference folds · (6) the
+reservation-overlap diagnosis · (7) cross-ref owner mismatch · (8) the
+stale-claim finding · (9)/(9b) the REAL 043 posting-canon paragraph ·
+(9c)/(9d) the REAL 045/046 shapes — 0 errors 0 warnings, EXIT=0
+(the full probe list: id-ledger-w314.log)
+
+=== [2] pnpm docs:validate (expect 35/35 — the four canon rows + note 33 + the BR section + the ledger flip, every link resolving) ===
+
+35/35 checks passed.
+EXIT=0
+
+=== [3] pnpm check:permissions-drift (expect 503 = 503 UNCHANGED — zero keys this canon wave) ===
+
+[permissions-drift] OK — matrix 503 keys, seed 503 keys
+EXIT=0
+
+=== [4] the i18n counts (expect 12,267 = 12,267 UNCHANGED + mobile 371 = 371 — the canon rows are English-only doc rows; the AR/EN family keys landed at W-313) ===
+
+== i18n key parity: ar=12267 keys, en=12267 keys ==
+ar/en catalogs at 100% key parity; no empty values.
+EXIT=0
+
+== mobile i18n parity: ar=371 keys, en=371 keys ==
+ar/en mobile catalogs at 100% key parity; no empty values.
+EXIT=0
+
+=== [5] the ROUTE_PERMISSIONS live recount (expect 1,973 UNCHANGED — the canon wave touches ZERO route files; the ifrs family 151 + the W-311 xbrl ten UNCHANGED; SESSION 74 · PUBLIC 39) ===
+
+ROUTE_PERMISSIONS rows with permission: 1973 (expect 1973 UNCHANGED — zero routes this canon wave)
+the ifrs family route rows: 151 (expect 151 UNCHANGED)
+the xbrl family route rows: 10 (expect 10 UNCHANGED — the W-311 ten)
+SESSION_ROUTES rows: 74 (UNCHANGED)
+PUBLIC_ROUTES rows: 39 (UNCHANGED)
+EXIT=0
+(route-permissions-recount.ts + route-permissions-recount-w314.log)
+
+=== [6] typecheck apps/api (the heap-2560 memory law, the preview-stopped gates window) ===
+
+> @erp/api@0.1.0 typecheck /home/z/ERP_Sys
+> tsc --noEmit -p tsconfig.json
+EXIT=0 — zero diagnostics (typecheck-w314.log)
+
+=== [7] lint (the TWO touched TypeScript files — the RLS teeth arms in the two extended DB specs; the root eslint v9.39.5 flat config via npx at the apps/api cwd, the W-302…W-313 precedent) ===
+
+npx eslint src/__db__/ifrs/hyperinflation.db.spec.ts src/__db__/ifrs/xbrl.db.spec.ts
+EXIT=0 — zero problems (lint-w314.log)
+
+=== [8] THE NEW/EXTENDED GOLDEN + RLS SPECS STANDALONE (the DB plane, each its own embedded-postgres run — the W-310 'npx vitest run --config vitest.db.config.ts <file>' shape; the verdict reads the summary lines, never the exit code alone) ===
+
+[8a] hyperinflation.db.spec (G-88's own suite + THE W-314 CROSS-TENANT
+DESIGNATION-GATE ARM): Test Files 1 passed (1) · Tests 9 passed (9) —
+8 standing + 1 the W-314 extension (the neighbor tenant's OWN entity,
+no ACTIVE series of its own, refused the same typed
+HYPERINFLATION_NOT_DESIGNATED gate with ZERO residue — the foreign
+tenant's ACTIVE series never designates another tenant's economy;
+db-spec-hyperinflation-w314.log)
+
+[8b] xbrl.db.spec (BR-116's own suite + THE W-314 EXPORT-BLOCK-UNDER-RLS
+ARM): Test Files 1 passed (1) · Tests 8 passed (8) — 7 standing + 1 the
+W-314 extension (the neighbor tenant's export attempt on the FOREIGN
+period the honest XbrlPeriodNotFoundError — never an instance document,
+zero file objects, zero audit rows, zero neighbor register rows;
+db-spec-xbrl-w314.log)
+
+[8c] THE GOLDEN TRIO re-proven on the canon tree (the worked examples'
+own pinning suites, every fixture number cited by the canon rows read
+from these live runs): combination-posting 13/13 + sbp 13/13 +
+db-plans 8/8 — Test Files 3 passed (3) · Tests 34 passed (34) EXIT=0
+(db-spec-goldens-w314.log)
+
+=== [9] THE FULL api BATTERY (the standing unit battery — the baseline 188/2,534; the RLS teeth additions ride the DB plane [8a]/[8b], so the unit battery's file/test counts are UNCHANGED — the real number, disclosed) ===
+
+NODE_OPTIONS=--max-old-space-size=2560 pnpm --filter @erp/api test
+Test Files 188 passed (188) · Tests 2534 passed (2534)
+Duration 105.76s · EXIT=0 (battery-api-w314.log)
+THE HONEST READING: this canon wave mirrors the W-296 file-set precedent
+(the canon docs + the ledger + the envelope — the golden content cites
+the writer waves' own live suites verbatim rather than adding new unit
+specs); the ONLY test additions are the two DB-plane RLS arms at [8a]+
+[8b], both proven standalone in their own embedded-postgres runs —
+hence the unit battery reads 188/2,534 EXACTLY (UNCHANGED), never a
+fabricated delta.
+
+================================================================================
+THE W-314 GATES VERDICTS (the closing summary)
+================================================================================
+[1] id-ledger: 0 errors, 0 warnings — EXIT=0 — implemented **G 87 · INV 45 · BR 116** (the D-11 flip's own proof: G 83 → 87 [+4: G-85…G-88] · BR 113 → 116 [+3: BR-114…BR-116] · INV 45 UNCHANGED) · reservations 11 phases / 0 ids (the 10 → 11 delta disclosed above — the flipped row now parses into the ladder; the 067 reservation columns discharged to "—")
+[1b] the FULL self-test: ALL 15 PROBES OK ✓ — 0 errors 0 warnings (the W-296 law honored: the self-test rides the gate, never the plain scan's silence)
+[2] docs:validate: 35/35 — EXIT=0 (the four canon rows + note 33 + the Status header re-dates + the BR-114…116 section + the ledger flip; every link resolving)
+[3] permissions-drift: 503 = 503 UNCHANGED — EXIT=0 (zero keys this canon wave)
+[4] i18n: ar=12,267 = en=12,267 UNCHANGED + mobile ar=371 = en=371 UNCHANGED — EXIT=0 (the canon rows are English-only doc rows)
+[5] ROUTE_PERMISSIONS: 1,973 with permission UNCHANGED · the ifrs family 151 UNCHANGED · the W-311 xbrl ten UNCHANGED · SESSION 74 · PUBLIC 39 — EXIT=0
+[6] typecheck apps/api: EXIT=0 — zero diagnostics (heap-2560)
+[7] lint (the two touched TS files): EXIT=0 — zero problems
+[8a] hyperinflation.db.spec standalone: 9/9 EXIT=0 (the W-314 cross-tenant designation-gate arm green)
+[8b] xbrl.db.spec standalone: 8/8 EXIT=0 (the W-314 export-block-under-RLS arm green)
+[8c] the golden trio standalone: combination-posting 13/13 + sbp 13/13 + db-plans 8/8 = 3 files / 34 tests EXIT=0 (the canon rows' fixture numbers read from these live runs)
+[9] THE FULL api battery: 188 files / 2,534 tests EXIT=0 (105.76s) — the standing baseline EXACTLY (the wave's test additions ride the DB plane, disclosed)
+
+=== THE CATCHES (every one disclosed) — NONE: the canon tree passed every gate at its FIRST clean invocation. The two honest disclosures carried above: (a) the reservations-line phase-count delta (10 → 11) — the checker's combined-row skip heuristic had been skipping the standing 067 row's first cell (its "W-303…W-311" span); the flipped row parses cleanly into the ladder now, 0 reserved ids in BOTH readings; (b) the unit battery's UNCHANGED 188/2,534 — the wave's test additions are the two DB-plane RLS arms, proven standalone, never a fabricated unit-battery delta. The pipe-count sanity fold on the four new canon rows (the W-296 catch-[b] discipline): 5 pipes each, verified before the checker run.
+
+NOT production approval — تسليم لا قبول.
