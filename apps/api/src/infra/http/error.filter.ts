@@ -932,6 +932,16 @@ import {
   DbRunEvidenceRequiredError,
   DbPlanAssumptionsMissingError,
   DbRunNoOpError,
+  ActuarialAssumptionCodeConflictError,
+  ActuarialAssumptionStatusInvalidError,
+  ActuarialAssumptionVersionOrderError,
+  ActuarialAssumptionCodeInvalidError,
+  ActuarialAssumptionInputInvalidError,
+  ActuarialAssumptionEvidenceRequiredError,
+  ActuarialAssumptionNotFoundError,
+  ActuarialRunNotFoundError,
+  ActuarialSensitivityInputInvalidError,
+  ActuarialSensitivityEvidenceRequiredError,
   HfsAmountInvalidError,
   HfsClockExpiredError,
   HfsCriteriaIncompleteError,
@@ -2811,7 +2821,16 @@ function domainStatus(error: DomainError): number {
     error instanceof DbPlanCodeConflictError ||
     error instanceof DbRunCodeConflictError ||
     error instanceof DbPlanStatusInvalidError ||
-    error instanceof DbPlanAssumptionsMissingError
+    error instanceof DbPlanAssumptionsMissingError ||
+    // PHASE-067 (W-308 — T-07): the actuarial-assumptions family's conflict
+    // set — **THE ONE-ACTIVE SUPERSEDE LADDER** (the versioned register's
+    // honest refusals: a RETIRED version never re-enters, the supersede
+    // act requires DRAFT) + the code conflict (versions are NEW rows) +
+    // **THE SUPERSEDE ORDER LAW** (a superseding version carries a
+    // strictly later effective_from — the version walk stays time-ordered).
+    error instanceof ActuarialAssumptionCodeConflictError ||
+    error instanceof ActuarialAssumptionStatusInvalidError ||
+    error instanceof ActuarialAssumptionVersionOrderError
   ) {
     return HttpStatus.CONFLICT;
   }
@@ -2838,7 +2857,13 @@ function domainStatus(error: DomainError): number {
     error instanceof SbpEmployeeNotFoundError ||
     // PHASE-067 (W-307 — T-06): the defined-benefit family's honest
     // not-founds (A7 parity — the plan register's own plane).
-    error instanceof DbPlanNotFoundError
+    error instanceof DbPlanNotFoundError ||
+    // PHASE-067 (W-308 — T-07): the actuarial-assumptions family's honest
+    // not-founds (A7 parity — the versioned register's own row + the
+    // append-only run-history board's own row; foreign/unknown render
+    // identically under RLS).
+    error instanceof ActuarialAssumptionNotFoundError ||
+    error instanceof ActuarialRunNotFoundError
   ) {
     return HttpStatus.NOT_FOUND;
   }
@@ -2964,7 +2989,22 @@ function domainStatus(error: DomainError): number {
     error instanceof DbRunCodeInvalidError ||
     error instanceof DbRunInputInvalidError ||
     error instanceof DbRunEvidenceRequiredError ||
-    error instanceof DbRunNoOpError
+    error instanceof DbRunNoOpError ||
+    // PHASE-067 (W-308 — T-07): the actuarial-assumptions family's floors
+    // (422) — the versioned register's own (the code shape, the canonical
+    // rate shapes + the 0262 §2's 0…100 band, the mortality-table citation
+    // band, the ISO effective-from date) + **THE D-05 SOURCED-RATE LAW at
+    // the assumption plane** (every rate carries its cited source — no
+    // fabricated rates, ever) + **THE ±SENSITIVITY DISCLOSURE FLOORS** (the
+    // arm vocabulary, the canonical shapes, the symmetric ±pair law, the
+    // direction-consistency law) + **THE D-05 EVIDENCE LAW at the
+    // sensitivity plane** (the measured DBO under each shift is the
+    // actuary's sourced figure).
+    error instanceof ActuarialAssumptionCodeInvalidError ||
+    error instanceof ActuarialAssumptionInputInvalidError ||
+    error instanceof ActuarialAssumptionEvidenceRequiredError ||
+    error instanceof ActuarialSensitivityInputInvalidError ||
+    error instanceof ActuarialSensitivityEvidenceRequiredError
   ) {
     return HttpStatus.UNPROCESSABLE_ENTITY;
   }

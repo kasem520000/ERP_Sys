@@ -153,6 +153,29 @@
  * at the W-308 writer (ifrs.actuarial.manage) — this wave's computation
  * consumes it read-only.
  *
+ * PHASE-067 (W-308 — T-07, CR-43, L2-09/IAS 19): THE ACTUARIAL-ASSUMPTIONS
+ * FAMILY joins — ActuarialService + ActuarialController (the 0262
+ * trio's own writer wave over the assumption register + the run-history
+ * board: **THE VERSIONED SOURCED REGISTER** [the discount rate · the
+ * salary growth · the mortality-table citation · the turnover — every
+ * rate SOURCED, D-05; lands DRAFT, the ONE-ACTIVE law reached only
+ * through the guarded supersede act — the currently-ACTIVE version
+ * RETIRES as an UPDATE, never a delete, and the DRAFT activates on the
+ * same ambient transaction, the 0262 §2 partial unique index the law's
+ * own final belt; a superseding version carries a strictly later
+ * effective_from] + **THE APPEND-ONLY RUN-HISTORY BOARD** [D-03 — the
+ * read plane over actuarial_runs + the persisted sensitivity_results
+ * column; the service NEVER mutates history] + **THE ±REASONABLE-SHIFT
+ * SENSITIVITY DISCLOSURE** [the pure fold `computeActuarialSensitivity`,
+ * every shift recomputed into a full plan-position estimate VIA THE
+ * W-307 COMPUTATION SURFACE — `computeDbPlanRun` injected as the recompute
+ * seam, consumed READ-ONLY the way the position view consumes the payroll
+ * feed, never re-implemented; the write rides the valuation run act's
+ * INSERT at the fact's own birth — the ledger is INSERT + SELECT only].
+ * The actuarial family carries NO posting seam of its own (the
+ * assumption register is a measurement-input register, never a posting
+ * plane; the G-87 journals stay the W-307 run act's own).
+ *
  * THE IMPORT LAW (the localization module's own precedent): the family
  * now carries THREE module imports — TaxModule, whose exported
  * TaxStatementsService (the 054 TP extract feed, X-13) is the
@@ -194,6 +217,7 @@ import { CombinationPostingService } from "./application/combination-posting-ser
 import { ContingentConsiderationService } from "./application/contingent-consideration-service";
 import { SbpService } from "./application/sbp-service";
 import { DbPlansService } from "./application/db-plans-service";
+import { ActuarialService } from "./application/actuarial-service";
 import { RelatedPartyController } from "./presentation/related-party.controller";
 import { GrantsController } from "./presentation/grants.controller";
 import { AssetExtensionsController } from "./presentation/asset-extensions.controller";
@@ -209,6 +233,7 @@ import { CombinationController } from "./presentation/combination.controller";
 import { ContingentConsiderationController } from "./presentation/contingent-consideration.controller";
 import { SbpController } from "./presentation/sbp.controller";
 import { DbPlansController } from "./presentation/db-plans.controller";
+import { ActuarialController } from "./presentation/actuarial.controller";
 
 @Module({
   imports: [AccountingModule, AuditModule, TaxModule, FixedAssetsModule],
@@ -227,6 +252,7 @@ import { DbPlansController } from "./presentation/db-plans.controller";
     ContingentConsiderationController,
     SbpController,
     DbPlansController,
+    ActuarialController,
   ],
   providers: [
     RelatedPartyService,
@@ -243,6 +269,7 @@ import { DbPlansController } from "./presentation/db-plans.controller";
     ContingentConsiderationService,
     SbpService,
     DbPlansService,
+    ActuarialService,
   ],
   exports: [
     RelatedPartyService,

@@ -11836,6 +11836,75 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/ifrs/db-plans/plans/:id/position",
     permission: "ifrs.db-plans.manage",
   },
+  // PHASE-067 (W-308 — T-07, CR-43, dated 2026-12-20): **THE
+  // ACTUARIAL-ASSUMPTIONS FAMILY** — the 0262 trio's own writer wave over
+  // the assumption register + the run-history board (the db-plans
+  // controller's own register + ladder precedent): POST /api/v1/ifrs/
+  // actuarial/plans/:planId/assumptions — **THE AUTHORING ACT** (the
+  // discount rate · the salary growth · the mortality-table citation ·
+  // the turnover — every rate SOURCED, D-05; lands DRAFT) · GET
+  // /api/v1/ifrs/actuarial/plans/:planId/assumptions + /assumptions/active
+  // — **THE VERSION-WALK BOARD** (the plan's assumption history,
+  // time-ordered — the superseded versions stay visible with their
+  // RETIRED terminals, never deleted) + the ACTIVE version read · POST
+  // /api/v1/ifrs/actuarial/assumptions/:id/activate — **THE ONE-ACTIVE
+  // SUPERSEDE ACT** (the currently-ACTIVE version RETIRES as an UPDATE,
+  // never a delete, and the DRAFT activates on the same ambient
+  // transaction — ONE active version per plan, the 0262 §2 partial
+  // unique index the law's own final belt; a superseding version
+  // carries a strictly later effective_from) · POST /api/v1/ifrs/
+  // actuarial/assumptions/:id/retire — the RETIRED terminal (an UPDATE,
+  // never a delete) · GET /api/v1/ifrs/actuarial/plans/:planId/runs —
+  // **THE APPEND-ONLY RUN-HISTORY BOARD** (D-03 — a run row is a fact,
+  // re-runs are NEW rows; the frozen snapshot + the persisted
+  // ±sensitivity disclosure on every row; the board NEVER writes) · GET
+  // /api/v1/ifrs/actuarial/runs/:runId — the single run read (the
+  // persisted ±sensitivity disclosure's own source). On the
+  // 0265-seeded ifrs.actuarial.manage key (matrix §3.43 — OWNER +
+  // ACCOUNTANT, the D-12 tenant-plane accountant-work law; the matrix
+  // binds the versioned register + the append-only run history + the
+  // ±sensitivity disclosure to this key) + the family flag ifrs.ownership.
+  // The ±sensitivity WRITE itself rides the W-307 valuation run act's own
+  // route (POST /api/v1/ifrs/db-plans/plans/:id/runs — its input gains the
+  // optional actuary's ±shift block; the disclosure computed via the W-307
+  // computation surface + persisted with the run row at the fact's own
+  // birth). ROUTE_PERMISSIONS 1,942 → 1,949 (+7 — this wave's family; the
+  // standing pin sites re-anchored in the SAME increment).
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/actuarial/plans/:planId/assumptions",
+    permission: "ifrs.actuarial.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/actuarial/plans/:planId/assumptions",
+    permission: "ifrs.actuarial.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/actuarial/plans/:planId/assumptions/active",
+    permission: "ifrs.actuarial.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/actuarial/assumptions/:id/activate",
+    permission: "ifrs.actuarial.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/ifrs/actuarial/assumptions/:id/retire",
+    permission: "ifrs.actuarial.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/actuarial/plans/:planId/runs",
+    permission: "ifrs.actuarial.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/ifrs/actuarial/runs/:runId",
+    permission: "ifrs.actuarial.manage",
+  },
 ];
 
 /**

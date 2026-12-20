@@ -5,17 +5,21 @@
  * query rides the ambient tenant UoW — RLS preserved by construction, the
  * sbp.store precedent verbatim).
  *
- * THE WAVE SEAM (the master plan's W-307/W-308 division, disclosed): this
- * wave's service carries the plan register + THE NET-DB-LIABILITY
- * COMPUTATION (the run act — the G-87 journals + the append-only run rows).
- * The assumption register's AUTHORING/VERSIONING act (the superseding-
- * versions ladder, the RETIRED terminal) + the ±reasonable-shift
- * sensitivity plane land at the W-308 writer (ifrs.actuarial.manage) —
- * THIS store owns the row-level access plane for ALL THREE tables (the
- * 0262 trio's only door), and the W-307 service consumes the assumption
- * register READ-ONLY (findActiveActuarialAssumption — the run's own
- * snapshot source); the plain row-writer here is the W-308 service's own
- * floor, never called by this wave's service.
+ * THE WAVE SEAM (the master plan's W-307/W-308 division, disclosed): the
+ * W-307 service carries the plan register + THE NET-DB-LIABILITY
+ * COMPUTATION (the run act — the G-87 journals + the append-only run rows);
+ * the assumption register's AUTHORING/VERSIONING act (the superseding-
+ * versions ladder, the RETIRED terminal) + the run-history board + the
+ * ±reasonable-shift sensitivity plane land at the W-308 writer
+ * (ifrs.actuarial.manage — ActuarialService). THIS store owns the
+ * row-level access plane for ALL THREE tables (the 0262 trio's only
+ * door): the W-307 service consumes the assumption register READ-ONLY
+ * (findActiveActuarialAssumption — the run's own snapshot source), and
+ * the W-308 service authors it (the DRAFT row-writer + the guarded
+ * supersede act + the RETIRED terminal + the board reads below). The
+ * ±sensitivity write itself rides THE RUN INSERT (insertActuarialRun —
+ * the append-only ledger is INSERT + SELECT only, so the disclosure is
+ * written exactly once, at the fact's own birth).
  *
  * THE SANCTIONED READ-ONLY PROBES (the grants.store law verbatim):
  * - **THE D-16 PAYROLL EOS FEED** (the 029/046 registers' OWN data — the
@@ -108,7 +112,9 @@ export interface ActuarialAssumptionRow {
 
 /** One actuarial_runs row (the append-only run-history ledger's own
  * projection — the computed service cost / net interest / remeasurement
- * trio + the engine journal link + the frozen assumptions snapshot). */
+ * trio + the engine journal link + the frozen assumptions snapshot +
+ * the persisted ±sensitivity disclosure [W-308's own write — `[]` until
+ * the run act carries the actuary's shifted table]). */
 export interface ActuarialRunRow {
   id: string;
   code: string;
@@ -121,7 +127,10 @@ export interface ActuarialRunRow {
   remeasurement: string;
   journalId: string | null;
   assumptionsSnapshot: Record<string, unknown>;
-  sensitivityResults: unknown[];
+  /** The ±reasonable-shift sensitivity disclosure as persisted at run
+   * time (the disclosure's own source — 0262 §3's own letter; `[]` for a
+   * run without the actuary's shifted table). */
+  sensitivityResults: unknown;
   createdBy: string | null;
   version: number;
   createdAt: string;
@@ -231,7 +240,15 @@ export async function markDbPlanRetired(id: string): Promise<DbPlanRow | undefin
   return (rows.rows as unknown as DbPlanRow[])[0];
 }
 
-// -- the assumption register's read-only consumption plane (the W-308 seam) ----
+// -- the assumption register's authoring plane (the W-308 writer) ----------
+// PHASE-067 (W-308 — T-07, CR-43, L2-09/IAS 19): the versioned authoring
+// act lands HERE — the DRAFT row-writer, the one-active SUPERSEDE act
+// (two ordered statements on the SAME ambient tenant transaction: the
+// currently-ACTIVE version RETIRES, then the DRAFT activates — the
+// 0262 §2 partial unique index `uq_actuarial_assumptions_plan_active` is
+// the law's own final belt), the RETIRED terminal (an UPDATE, never a
+// delete — the D-03 register law), the version-walk board, and the
+// run-history board reads (the append-only ledger's read plane).
 
 /** The alias-free column fragment. */
 const ASSUMPTION_COLUMNS = sql`id, code, plan_id AS "planId",
@@ -270,9 +287,10 @@ export interface InsertActuarialAssumptionInput {
 }
 
 /** The assumption register's plain row-writer (the 0262 trio's only door —
- * the W-308 authoring act's own floor + the spec fixtures; NEVER called
- * by this wave's service: the W-307 plane consumes the register
- * read-only, the D-16 feed law's own class). */
+ * the spec fixtures' sanctioned path: lands ACTIVE directly, the W-307
+ * DB-spec fixture class; NEVER called by the W-308 service — its authoring
+ * act lands DRAFT and reaches ACTIVE only through the guarded supersede
+ * act below). */
 export async function insertActuarialAssumption(
   input: InsertActuarialAssumptionInput,
 ): Promise<ActuarialAssumptionRow> {
@@ -287,6 +305,108 @@ export async function insertActuarialAssumption(
     RETURNING ${ASSUMPTION_COLUMNS}
   `);
   return (rows.rows as unknown as ActuarialAssumptionRow[])[0]!;
+}
+
+/** The authoring act's own input shape (the same columns — the DRAFT
+ * row-writer's own spelling, the W-307 plain row-writer's sibling). */
+export type InsertActuarialAssumptionDraftInput = InsertActuarialAssumptionInput;
+
+/** **THE AUTHORING ACT'S ROW-WRITER (W-308)** — the superseding version
+ * lands DRAFT (never ACTIVE directly: the one-active law is reached only
+ * through the guarded supersede act; a DRAFT row never touches the
+ * partial unique index by construction). */
+export async function insertActuarialAssumptionDraft(
+  input: InsertActuarialAssumptionDraftInput,
+): Promise<ActuarialAssumptionRow> {
+  const rows = await tenantTx().execute(sql`
+    INSERT INTO actuarial_assumptions (id, tenant_id, code, plan_id, effective_from,
+      discount_rate, salary_growth_rate, mortality_table, turnover_rate,
+      source_evidence, status, created_by)
+    VALUES (${generateUuidV7()}, erp.current_tenant_id(), ${input.code}, ${input.planId},
+      ${input.effectiveFrom}, ${input.discountRate}, ${input.salaryGrowthRate},
+      ${input.mortalityTable}, ${input.turnoverRate}, ${input.sourceEvidence},
+      'DRAFT', ${input.createdBy})
+    RETURNING ${ASSUMPTION_COLUMNS}
+  `);
+  return (rows.rows as unknown as ActuarialAssumptionRow[])[0]!;
+}
+
+export async function findActuarialAssumptionById(
+  id: string,
+): Promise<ActuarialAssumptionRow | undefined> {
+  const rows = await tenantTx().execute(sql`
+    SELECT ${ASSUMPTION_COLUMNS} FROM actuarial_assumptions WHERE id = ${id} LIMIT 1
+  `);
+  return (rows.rows as unknown as ActuarialAssumptionRow[])[0];
+}
+
+/** The exact-code lookup (the authoring act's uq pre-check — the honest
+ * conflict typed at the service, never the 23505 surfaced raw). */
+export async function findActuarialAssumptionByCode(
+  code: string,
+): Promise<ActuarialAssumptionRow | undefined> {
+  const rows = await tenantTx().execute(sql`
+    SELECT ${ASSUMPTION_COLUMNS} FROM actuarial_assumptions WHERE code = ${code} LIMIT 1
+  `);
+  return (rows.rows as unknown as ActuarialAssumptionRow[])[0];
+}
+
+/** **THE VERSION WALK** — the plan's assumption history, time-ordered (the
+ * disclosure's own axis; 0262 §2's own probe). */
+export async function listActuarialAssumptions(
+  planId: string,
+): Promise<ActuarialAssumptionRow[]> {
+  const rows = await tenantTx().execute(sql`
+    SELECT ${ASSUMPTION_COLUMNS} FROM actuarial_assumptions
+    WHERE plan_id = ${planId}
+    ORDER BY effective_from, created_at, id
+  `);
+  return rows.rows as unknown as ActuarialAssumptionRow[];
+}
+
+/** **THE ONE-ACTIVE SUPERSEDE ACT (W-308)** — TWO ordered statements on
+ * the SAME ambient tenant transaction: (1) the plan's currently-ACTIVE
+ * version RETIRES (an UPDATE, never a delete — the terminal is the
+ * superseded version's own honest close-out), (2) the DRAFT row
+ * activates (the guarded flip). The 0262 §2 partial unique index
+ * `uq_actuarial_assumptions_plan_active` is the law's own final belt —
+ * statement (1) frees the singleton BEFORE statement (2) claims it, so
+ * the one-active law holds by construction; a truly concurrent
+ * double-activation falls to the index as the honest 23505. */
+export async function supersedeActuarialAssumption(
+  id: string,
+  planId: string,
+): Promise<ActuarialAssumptionRow | undefined> {
+  const tx = tenantTx();
+  await tx.execute(sql`
+    UPDATE actuarial_assumptions
+    SET status = 'RETIRED', updated_at = now(), version = version + 1
+    WHERE tenant_id = erp.current_tenant_id() AND plan_id = ${planId}
+      AND status = 'ACTIVE' AND id <> ${id}
+  `);
+  const rows = await tx.execute(sql`
+    UPDATE actuarial_assumptions
+    SET status = 'ACTIVE', updated_at = now(), version = version + 1
+    WHERE tenant_id = erp.current_tenant_id() AND id = ${id} AND status = 'DRAFT'
+    RETURNING ${ASSUMPTION_COLUMNS}
+  `);
+  return (rows.rows as unknown as ActuarialAssumptionRow[])[0];
+}
+
+/** The guarded RETIRED terminal (an UPDATE, never a delete — the honest
+ * close-out of a DRAFT that never activated or the ACTIVE version being
+ * withdrawn; the service holds the ladder first). */
+export async function retireActuarialAssumption(
+  id: string,
+): Promise<ActuarialAssumptionRow | undefined> {
+  const rows = await tenantTx().execute(sql`
+    UPDATE actuarial_assumptions
+    SET status = 'RETIRED', updated_at = now(), version = version + 1
+    WHERE tenant_id = erp.current_tenant_id() AND id = ${id}
+      AND status IN ('DRAFT', 'ACTIVE')
+    RETURNING ${ASSUMPTION_COLUMNS}
+  `);
+  return (rows.rows as unknown as ActuarialAssumptionRow[])[0];
 }
 
 // -- the append-only run-history ledger (D-03) --------------------------------
@@ -310,12 +430,19 @@ export interface InsertActuarialRunInput {
   remeasurement: string;
   journalId: string | null;
   assumptionsSnapshot: Record<string, unknown>;
+  /** **THE ±SENSITIVITY WRITE (W-308's own plane)** — the computed
+   * disclosure as persisted with the run row at run time; `undefined` →
+   * the honest `[]` (a run without the actuary's shifted table). */
+  sensitivityResults?: unknown;
   createdBy: string | null;
 }
 
 /** THE APPEND-ONLY RUN INSERT (D-03 — a run row is a fact; re-runs are NEW
  * rows, never edits; lands COMPLETED with its engine journal link — the
- * 0262 §3 COMPLETED ⇔ journal shape CHECK holds by construction). */
+ * 0262 §3 COMPLETED ⇔ journal shape CHECK holds by construction). The
+ * ±sensitivity disclosure rides THE SAME single INSERT (the ledger is
+ * INSERT + SELECT only — the disclosure is written exactly once, at the
+ * fact's own birth, never edited afterwards). */
 export async function insertActuarialRun(input: InsertActuarialRunInput): Promise<ActuarialRunRow> {
   const rows = await tenantTx().execute(sql`
     INSERT INTO actuarial_runs (id, tenant_id, code, plan_id, assumptions_id, as_of,
@@ -324,7 +451,8 @@ export async function insertActuarialRun(input: InsertActuarialRunInput): Promis
     VALUES (${generateUuidV7()}, erp.current_tenant_id(), ${input.code}, ${input.planId},
       ${input.assumptionsId}, ${input.asOf}, 'COMPLETED', ${input.serviceCost},
       ${input.netInterest}, ${input.remeasurement}, ${input.journalId},
-      ${JSON.stringify(input.assumptionsSnapshot)}::jsonb, '[]'::jsonb, ${input.createdBy})
+      ${JSON.stringify(input.assumptionsSnapshot)}::jsonb,
+      ${JSON.stringify(input.sensitivityResults ?? [])}::jsonb, ${input.createdBy})
     RETURNING ${RUN_COLUMNS}
   `);
   return (rows.rows as unknown as ActuarialRunRow[])[0]!;
@@ -345,6 +473,32 @@ export async function findLatestActuarialRun(planId: string): Promise<ActuarialR
     WHERE plan_id = ${planId}
     ORDER BY as_of DESC, created_at DESC
     LIMIT 1
+  `);
+  return (rows.rows as unknown as ActuarialRunRow[])[0];
+}
+
+// -- the run-history board's read plane (the W-308 writer, D-03) -------------
+
+/** **THE RUN-HISTORY BOARD** — the plan's append-only ledger, read
+ * chronologically (every status, the frozen snapshot + the persisted
+ * ±sensitivity disclosure on every row; a run row is a fact, re-runs are
+ * NEW rows — this plane NEVER writes, by construction). */
+export async function listActuarialRuns(planId: string): Promise<ActuarialRunRow[]> {
+  const rows = await tenantTx().execute(sql`
+    SELECT ${RUN_COLUMNS} FROM actuarial_runs
+    WHERE plan_id = ${planId}
+    ORDER BY as_of, created_at, id
+  `);
+  return rows.rows as unknown as ActuarialRunRow[];
+}
+
+/** The single run read (the run-history board's own row — the persisted
+ * ±sensitivity disclosure's own source). */
+export async function findActuarialRunById(
+  id: string,
+): Promise<ActuarialRunRow | undefined> {
+  const rows = await tenantTx().execute(sql`
+    SELECT ${RUN_COLUMNS} FROM actuarial_runs WHERE id = ${id} LIMIT 1
   `);
   return (rows.rows as unknown as ActuarialRunRow[])[0];
 }

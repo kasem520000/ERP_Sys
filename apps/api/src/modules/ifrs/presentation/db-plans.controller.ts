@@ -23,7 +23,10 @@
  *   [the OCI-style reserve account — DR the reserve on the loss arm / CR
  *   it on the gain arm, the single-use remeasure_{seq} ladder]; the
  *   append-only run row with the frozen assumptions snapshot; the D-05
- *   evidence law — every run cites its actuarial valuation report)
+ *   evidence law — every run cites its actuarial valuation report;
+ *   PHASE-067 [W-308 — T-07]: the OPTIONAL ±sensitivity block — the
+ *   disclosure computed via the W-307 computation surface + persisted
+ *   with the run row at the fact's own birth)
  * - GET  /api/v1/ifrs/db-plans/plans/:id/position — **THE POSITION VIEW**
  *   (the net-DB-liability fold over the engine's OWN journals + **THE
  *   READ-ONLY PAYROLL EOS RECONCILIATION** — D-16: the 029/046 feed,
@@ -94,10 +97,24 @@ const createDbPlanSchema = z.object({
   currencyCode: z.string().min(3).max(3),
 });
 
+/** The ±sensitivity arm's loose wire form (the W-308 pure fold holds the
+ * real validation — the kind × direction vocabulary, the canonical shapes,
+ * the symmetric ±pair law). */
+const SENSITIVITY_ARM = z.object({
+  kind: z.enum(["DISCOUNT_RATE", "SALARY_GROWTH", "MORTALITY", "TURNOVER"]),
+  direction: z.enum(["UP", "DOWN"]),
+  shiftedValue: z.string().min(1).max(160),
+  measuredDbO: AMOUNT,
+});
+
 /** The valuation run act's wire shape (the loose form — the service
  * floor holds the real validation incl. **THE D-05 EVIDENCE LAW**: the
  * actuary's sourced service cost + measured closing DBO, every run
- * citing its valuation report). */
+ * citing its valuation report). PHASE-067 (W-308 — T-07): the run act
+ * gains the OPTIONAL ±sensitivity block (the actuary's shifted table —
+ * every shift carrying the measured closing DBO under the shifted
+ * assumption; the disclosure is computed via the W-307 computation
+ * surface + persisted with the run row at the fact's own birth). */
 const runDbPlanValuationSchema = z.object({
   code: z.string().min(1).max(40),
   asOf: ISO_DATE,
@@ -105,6 +122,16 @@ const runDbPlanValuationSchema = z.object({
   closingDbO: AMOUNT,
   /** THE D-05 LAW: the run's own valuation-report citation is required. */
   evidence: z.string().min(1).max(2_000),
+  /** **THE ±SENSITIVITY DISCLOSURE (W-308's own plane)** — optional; the
+   * actuary's cited ±shift basis + the D-05 sensitivity-table citation
+   * carry the measured-DBO table. */
+  sensitivity: z
+    .object({
+      basis: z.string().min(1).max(2_000),
+      evidence: z.string().min(1).max(2_000),
+      arms: z.array(SENSITIVITY_ARM).min(2).max(8),
+    })
+    .optional(),
 });
 
 @Controller("api/v1/ifrs/db-plans")

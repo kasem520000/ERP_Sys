@@ -2902,3 +2902,171 @@ export class DbRunNoOpError extends DomainError {
     );
   }
 }
+
+// ---------------------------------------------------------------------------
+// PHASE-067 (W-308 — T-07, CR-43, L2-09/IAS 19) — THE ACTUARIAL-ASSUMPTIONS
+// FAMILY's typed errors (the W-307 section's own class, appended at this
+// writer wave — the master plan's W-308 row: the versioned register + the
+// run-history board + the ±reasonable-shift sensitivity disclosure):
+// - the versioned register's own floors (the code shape, the canonical
+//   rate shapes + the 0262 §2's 0…100 band, the mortality-table citation
+//   band, the ISO effective-from date, the code conflict);
+// - **THE D-05 SOURCED-RATE LAW at the assumption plane** — no version
+//   without its cited source (EVERY rate — the discount rate, the salary
+//   growth, the mortality table, the turnover — carries its evidence; the
+//   ecl_rates/BR-113 class verbatim: no fabricated rates, ever);
+// - **THE ONE-ACTIVE SUPERSEDE LADDER** — the DRAFT → ACTIVE flip via the
+//   superseding act (a superseding version is a NEW row with a strictly
+//   later effective_from; the prior ACTIVE version RETIRES as an UPDATE,
+//   never a delete) + the RETIRED terminal's honest refusals;
+// - the run-history board's honest not-found (A7 parity: unknown and
+//   foreign render identically under RLS);
+// - **THE ±SENSITIVITY DISCLOSURE FLOORS** — the arm vocabulary (the four
+//   assumption kinds × the UP/DOWN directions), the canonical shapes, the
+//   symmetric ±pair law (every assumption present carries BOTH its
+//   directions — a lone direction is an incomplete disclosure), the
+//   direction-consistency law (an UP shift is numerically above the
+//   baseline) + **THE D-05 EVIDENCE LAW at the sensitivity plane** (the
+//   measured DBO under each shift is the actuary's sourced figure, never
+//   a fabricated number).
+// ---------------------------------------------------------------------------
+
+/** The assumption register's code shape floor (0262 §2's varchar(40) + the
+ * uq pair's own tenant-unique reading — the RelatedPartyCodeShape class;
+ * 422). */
+export class ActuarialAssumptionCodeInvalidError extends DomainError {
+  constructor(code: string) {
+    super(
+      "ACTUARIAL_ASSUMPTION_CODE_INVALID",
+      `The actuarial-assumption code '${code}' does not match the ^[A-Z0-9._-]{2,40}$ shape / رمز الافتراضات الاكتوارية لا يطابق الشكل المطلوب`,
+      { code },
+    );
+  }
+}
+
+/** The authoring act's explicit code is already taken on the tenant's own
+ * assumption register (the uq floor — the honest conflict; versions are
+ * NEW rows: the superseding version lands under a new code; 409). */
+export class ActuarialAssumptionCodeConflictError extends DomainError {
+  constructor(code: string) {
+    super(
+      "ACTUARIAL_ASSUMPTION_CODE_CONFLICT",
+      `An actuarial-assumption version already exists with the code '${code}' (versions are NEW rows — author the superseding version under a new code) / يوجد إصدار افتراضات بهذا الرمز — الإصدارات صفوف جديدة برمز جديد`,
+      { code },
+    );
+  }
+}
+
+/** The authoring act's own input floor (the canonical rate shapes + the
+ * 0262 §2's 0…100 band · the mortality-table citation band · the ISO
+ * effective-from date; 422). */
+export class ActuarialAssumptionInputInvalidError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "ACTUARIAL_ASSUMPTION_INPUT_INVALID",
+      `The actuarial-assumption input is invalid: ${detail} / مدخلات الافتراضات الاكتوارية غير صالحة`,
+      { detail },
+    );
+  }
+}
+
+/** **THE D-05 SOURCED-RATE LAW at the assumption plane** — no version
+ * without its cited source: every rate (the discount rate, the salary
+ * growth, the mortality table citation, the turnover) carries its
+ * evidence reference (the migration's own letter — the ecl_rates/BR-113
+ * class verbatim; no fabricated rates, ever); 422). */
+export class ActuarialAssumptionEvidenceRequiredError extends DomainError {
+  constructor(planId: string) {
+    super(
+      "ACTUARIAL_ASSUMPTION_EVIDENCE_REQUIRED",
+      `The actuarial-assumption version requires its source evidence — every rate (the discount rate, the salary growth, the mortality table, the turnover) carries its cited source (the D-05 law: no fabricated rates, ever) / كل معدل اكتواري بدليل مصدره الموثق — لا معدل بلا دليل`,
+      { planId },
+    );
+  }
+}
+
+/** The assumption register's honest not-found (A7 parity: unknown and
+ * foreign render identically under RLS; 404). */
+export class ActuarialAssumptionNotFoundError extends DomainError {
+  constructor(assumptionId: string) {
+    super(
+      "ACTUARIAL_ASSUMPTION_NOT_FOUND",
+      `No actuarial-assumption version resolves for '${assumptionId}' / لا يوجد إصدار افتراضات اكتوارية بهذا المعرف`,
+      { assumptionId },
+    );
+  }
+}
+
+/** The versioned ladder's honest refusal (DRAFT → ACTIVE via the
+ * superseding act → RETIRED — the terminals are UPDATEs, never deletes;
+ * the honest refusal names the act's required state; 409). */
+export class ActuarialAssumptionStatusInvalidError extends DomainError {
+  constructor(status: string, expected: string) {
+    super(
+      "ACTUARIAL_ASSUMPTION_STATUS_INVALID",
+      `The actuarial-assumption version is '${status}' — the act requires ${expected} (the versioned ladder: DRAFT → ACTIVE via the superseding act → RETIRED, the terminals are UPDATEs never deletes; ONE active version per plan) / حالة الإصدار لا تسمح بهذا الإجراء — إصدار واحد نشط لكل خطة`,
+      { status, expected },
+    );
+  }
+}
+
+/** **THE SUPERSEDE ORDER LAW** — a superseding version is a NEW row with a
+ * strictly later effective_from than the ACTIVE version it supersedes
+ * (the migration's own letter; the honest version walk stays
+ * time-ordered; 409). */
+export class ActuarialAssumptionVersionOrderError extends DomainError {
+  constructor(details: {
+    code: string;
+    effectiveFrom: string;
+    activeFrom: string;
+    activeCode: string;
+  }) {
+    super(
+      "ACTUARIAL_ASSUMPTION_VERSION_ORDER",
+      `The superseding version '${details.code}' carries the effective-from '${details.effectiveFrom}' — not strictly later than the ACTIVE version's '${details.activeFrom}' (a superseding version is a NEW row with a later effective_from; the version walk stays time-ordered) / تاريخ سريان الإصدار المُحلِل يجب أن يكون أحدث من الإصدار النشط`,
+      details,
+    );
+  }
+}
+
+/** The run-history board's honest not-found (A7 parity: the append-only
+ * ledger's own row — unknown and foreign render identically under RLS;
+ * re-runs are new rows, never edits; 404). */
+export class ActuarialRunNotFoundError extends DomainError {
+  constructor(runId: string) {
+    super(
+      "ACTUARIAL_RUN_NOT_FOUND",
+      `No actuarial valuation run resolves for '${runId}' (the run history is append-only — re-runs are new rows) / لا يوجد تشغيل تقييم اكتواري بهذا المعرف`,
+      { runId },
+    );
+  }
+}
+
+/** **THE ±SENSITIVITY DISCLOSURE FLOORS** — the arm vocabulary (the four
+ * assumption kinds × the UP/DOWN directions), the canonical shapes, the
+ * symmetric ±pair law (every assumption present carries BOTH its
+ * directions), the direction-consistency law (an UP shift is numerically
+ * above the consumed baseline); 422). */
+export class ActuarialSensitivityInputInvalidError extends DomainError {
+  constructor(detail: string) {
+    super(
+      "ACTUARIAL_SENSITIVITY_INPUT_INVALID",
+      `The actuarial sensitivity disclosure is invalid: ${detail} / إفصاح تحليل الحساسية الاكتوارية غير صالح`,
+      { detail },
+    );
+  }
+}
+
+/** **THE D-05 EVIDENCE LAW at the sensitivity plane** — no ±shift
+ * disclosure without its cited source (cite the actuary's
+ * valuation-report sensitivity table: the measured DBO under each shift
+ * is the actuary's sourced figure, never a fabricated number); 422). */
+export class ActuarialSensitivityEvidenceRequiredError extends DomainError {
+  constructor(planId: string) {
+    super(
+      "ACTUARIAL_SENSITIVITY_EVIDENCE_REQUIRED",
+      `The sensitivity disclosure requires its source evidence — cite the actuary's valuation-report sensitivity table (the D-05 law: the measured DBO under each shift is the actuary's sourced figure, never a fabricated number) / يتطلب إفصاح الحساسية دليلًا موثقًا — جدول الحساسية في تقرير التقييم`,
+      { planId },
+    );
+  }
+}

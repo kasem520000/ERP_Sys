@@ -48,6 +48,19 @@
  *   write, never a second EOS register) + the reconciliation delta the
  *   auditor explains — the honest two-sided view, never a forced
  *   equality.
+ *
+ * PHASE-067 (W-308 — T-07, CR-43, L2-09/IAS 19) — **THE ±SENSITIVITY
+ * WRITE JOINS THE RUN ACT** (this wave owns it): the valuation run's
+ * input gains the OPTIONAL actuary's ±shift block (every shift carrying
+ * the MEASURED closing DBO under the shifted assumption — the D-05
+ * sourced figure); the run act computes the disclosure through the
+ * W-308-owned pure fold `computeActuarialSensitivity` — **reusing THE
+ * W-307 COMPUTATION SURFACE ITSELF** (`computeDbPlanRun`, injected as
+ * the recompute seam — consumed READ-ONLY the way the position view
+ * consumes the payroll feed, never re-implemented) — and persists it
+ * with the run row at the fact's own birth (the append-only ledger is
+ * INSERT + SELECT only: the disclosure is written exactly once, never
+ * edited afterwards; a run without the block keeps the honest `[]`).
  */
 import { Inject, Injectable } from "@nestjs/common";
 
@@ -73,6 +86,11 @@ import {
   DbRunNoOpError,
 } from "../domain/ifrs-errors";
 import * as store from "../infrastructure/db-plans.store";
+import {
+  computeActuarialSensitivity,
+  type ActuarialSensitivityDisclosure,
+  type ActuarialSensitivityInput,
+} from "./actuarial-service";
 
 // -- the pure validation floors (exported for the unit battery) ---------------
 
@@ -394,6 +412,11 @@ export interface RunDbPlanValuationInput {
   closingDbO: string;
   /** **THE D-05 EVIDENCE LAW** — the cited actuarial valuation report. */
   evidence: string;
+  /** **THE ±SENSITIVITY DISCLOSURE (W-308's own plane)** — the OPTIONAL
+   * actuary's ±shift block (every shift carrying the measured closing
+   * DBO under the shifted assumption — the D-05 sourced figure); absent →
+   * the honest `[]` (a run without the actuary's shifted table). */
+  sensitivity?: ActuarialSensitivityInput;
 }
 
 /** The valuation run act's own result (the run + the computation + the
@@ -700,6 +723,32 @@ export class DbPlansService {
     }
     const pnlPosts = new Decimal(computation.pnlTotal).greaterThan(0);
     const reservePosts = computation.remeasurementDirection !== "NONE";
+    // **THE ±SENSITIVITY COMPUTATION (W-308's own write)** — the optional
+    // actuary's ±shift block recomputed through the W-308 pure fold, which
+    // reuses THE W-307 COMPUTATION SURFACE ITSELF (`computeDbPlanRun`
+    // injected as the recompute seam — consumed READ-ONLY, never
+    // re-implemented); computed BEFORE any posting so a malformed block is
+    // the typed refusal with ZERO residue (zero journals, zero run rows).
+    let sensitivityResults: ActuarialSensitivityDisclosure | undefined;
+    if (input.sensitivity !== undefined) {
+      sensitivityResults = computeActuarialSensitivity({
+        planId,
+        baseline: {
+          discountRate: assumption.discountRate,
+          salaryGrowthRate: assumption.salaryGrowthRate,
+          mortalityTable: assumption.mortalityTable,
+          turnoverRate: assumption.turnoverRate,
+          sourceEvidence: assumption.sourceEvidence,
+          openingDbLiability: computation.openingDbLiability,
+          serviceCost: computation.serviceCost,
+          netInterest: computation.netInterest,
+          remeasurement: computation.remeasurement,
+          closingDbO: computation.closingDbO,
+        },
+        sensitivity: input.sensitivity,
+        recompute: computeDbPlanRun,
+      });
+    }
     let pnlJournalEntryId: string | null = null;
     let pnlEntryNo: string | null = null;
     let remeasureJournalEntryId: string | null = null;
@@ -778,6 +827,7 @@ export class DbPlansService {
         sourceEvidence: assumption.sourceEvidence,
         status: assumption.status,
       },
+      sensitivityResults,
       createdBy: actorId,
     });
     await this.audit.record({
@@ -798,6 +848,7 @@ export class DbPlansService {
         assumptionsCode: assumption.code,
         pnlJournalEntryId,
         remeasureJournalEntryId,
+        sensitivityArms: sensitivityResults === undefined ? 0 : sensitivityResults.arms.length,
       },
     });
     return {

@@ -1,0 +1,88 @@
+=== PHASE-067 W-308 (T-07 — the actuarial assumptions) GATES — 2026-12-20T02:27:34Z ===
+
+=== [1] pnpm check:permissions-drift (expect 503=503 UNCHANGED — no new keys this wave; the routes ride the 0265-seeded ifrs.actuarial.manage) ===
+
+> erp-platform@0.1.0 check:permissions-drift /home/z/ERP_Sys
+> tsx scripts/check-permissions-drift.ts
+
+[permissions-drift] OK — matrix 503 keys, seed 503 keys
+EXIT=0
+
+=== [2] pnpm check:id-ledger (expect 0 errors — G-85…G-88 + BR-114…BR-116 stay RESERVED, the claims bind ATOMIC with the W-314 goldens writer) ===
+
+> erp-platform@0.1.0 check:id-ledger /home/z/ERP_Sys
+> tsx scripts/check-id-ledger.ts
+
+[check-id-ledger] implemented: G 83 · INV 45 · BR 113 | reservations: 10 phases, 0 ids | phase docs scanned: 68 (95 claim ids, 2517 reference ids)
+[check-id-ledger] 0 errors, 0 warning(s) — OK
+EXIT=0
+
+=== [3] pnpm docs:validate (expect 35/35) ===
+PASS  8a. v3.0/v3.1 register + roadmap present (CR-01..CR-48, phases 035..068)
+PASS  8b. PHASE-035..068 present with 8 canonical headings + planned status
+PASS  8c. the three first-round audit reports + the two v3.1 layer files + the v3.2 residual file preserved under planning/gap-analysis/
+PASS  8d. v3.2 residual-layer artifacts (Layer-3 file R-01..R-15 + directive + CR-49..52 + roadmap §6.5/548)
+
+35/35 checks passed.
+EXIT=0
+
+=== [9] the i18n counts (the standing fast CLIs — untouched this wave, re-proven) ===
+> erp-platform@0.1.0 check:i18n-parity /home/z/ERP_Sys
+> tsx scripts/check-i18n-parity.ts
+== i18n key parity: ar=12072 keys, en=12072 keys ==
+ar/en catalogs at 100% key parity; no empty values.
+EXIT=0
+> erp-platform@0.1.0 check:mobile-i18n /home/z/ERP_Sys
+> tsx scripts/check-mobile-i18n-parity.ts
+== mobile i18n parity: ar=371 keys, en=371 keys ==
+ar/en mobile catalogs at 100% key parity; no empty values.
+EXIT=0
+
+=== [10] ROUTE_PERMISSIONS live recount (expect 1,949 with permission rows; the actuarial family rows; PUBLIC/SESSION UNCHANGED) — 2026-12-20T02:27:42Z ===
+ROUTE_PERMISSIONS rows with permission: 1949 (expect 1949)
+the ifrs family route rows: 127
+the actuarial family route rows: 7 (expect 7)
+SESSION_ROUTES rows: 74 (UNCHANGED)
+PUBLIC_ROUTES rows: 39 (UNCHANGED)
+EXIT=0
+
+=== [12] the error-filter registration (the W-186 same-increment law — the typed statuses registered at THIS wave) ===
+2825:    // PHASE-067 (W-308 — T-07): the actuarial-assumptions family's conflict
+2861:    // PHASE-067 (W-308 — T-07): the actuarial-assumptions family's honest
+2993:    // PHASE-067 (W-308 — T-07): the actuarial-assumptions family's floors
+EXIT=0 (the three dated W-308 registration blocks — the 409 conflict set incl. THE ONE-ACTIVE SUPERSEDE LADDER + THE SUPERSEDE ORDER LAW + the 404 not-founds incl. the run-history board plane + the 422 floors incl. THE D-05 SOURCED-RATE LAW + THE ±SENSITIVITY DISCLOSURE FLOORS)
+
+=== [6] the NEW unit spec standalone (actuarial.spec.ts) — recorded run 2026-12-20T02:27:51Z (the full output lives in specs-w308.log; the RED-first evidence: the pin test first ran against the PRE-WAVE 1,942-row registry — 1 failed | 18 passed, the dated note's own band — then the seven rows landed and the recorded 19/19 went green) ===
+
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  02:27:52
+   Duration  1.78s (transform 783ms, setup 0ms, collect 1.56s, tests 19ms, environment 0ms, prepare 58ms)
+
+EXIT=0
+
+=== [7] the re-anchored pin-site specs (the ROUTE_PERMISSIONS 1,942 → 1,949 re-anchor sites) — recorded run 2026-12-20T02:27:54Z ===
+
+ Test Files  15 passed (15)
+      Tests  412 passed (412)
+   Start at  02:27:54
+   Duration  13.95s (transform 1.59s, setup 0ms, collect 11.12s, tests 297ms, environment 2ms, prepare 778ms)
+
+EXIT=0
+
+=== [11] the NEW DB spec standalone (single-file run — embedded PostgreSQL 16; NODE_OPTIONS=--max-old-space-size=2560 pnpm exec vitest run --config vitest.db.config.ts src/__db__/ifrs/actuarial.db.spec.ts at the apps/api cwd) — recorded run 2026-12-20T02:28:15Z (the full output lives in db-spec-w308.log) ===
+ ✓ src/__db__/ifrs/actuarial.db.spec.ts (14 tests) 604ms
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
+EXIT=0
+
+=== [8] THE FULL API PACKAGE BATTERY (the standing wave gate — NODE_OPTIONS=--max-old-space-size=2560 pnpm --filter @erp/api test, the vitest run whole-package shape, apps/api cwd) — recorded run 2026-12-20T02:30:27Z (the full output lives in battery-api-w308.log; W-307: 184 files / 2,455 tests — +1 file/+19 tests, the new unit spec) ===
+ Test Files  185 passed (185)
+      Tests  2474 passed (2474)
+EXIT=0
+
+=== [4] typecheck apps/api (the heap-2560 memory law) — recorded run 2026-12-20T02:30:27Z ===
+typecheck EXIT=0
+
+=== [5] lint the ELEVEN touched TS files at the apps/api cwd (the W-302…W-307 precedent: the apps/api package carries no local eslint bin — the root eslint v9.39.5 flat config, invoked from the apps/api cwd via npx) — recorded run 2026-12-20T02:31:19Z ===
+eslint EXIT=0 — zero problems on the ELEVEN touched TS files

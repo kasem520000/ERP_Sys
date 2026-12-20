@@ -1,0 +1,23 @@
+=== PHASE-067 W-308 (T-07) — the NEW unit spec standalone (actuarial.spec.ts) + the re-anchored pin-site specs — recorded 2026-12-20T02:31:27Z ===
+
+--- the NEW unit spec (19 tests) ---
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+ ✓ src/modules/ifrs/__tests__/actuarial.spec.ts (19 tests) 19ms
+
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  02:31:27
+   Duration  1.87s (transform 833ms, setup 0ms, collect 1.65s, tests 19ms, environment 0ms, prepare 60ms)
+
+
+--- the re-anchored pin-site specs (the 12 ifrs specs + jofotara + the new actuarial site = 15 files) ---
+ ✓ src/modules/ifrs/__tests__/contingent-consideration.spec.ts (28 tests) 15ms
+ ✓ src/modules/localization/__tests__/jofotara.spec.ts (17 tests) 12ms
+
+ Test Files  15 passed (15)
+      Tests  412 passed (412)
+   Start at  02:31:30
+   Duration  14.35s (transform 1.61s, setup 0ms, collect 11.40s, tests 309ms, environment 2ms, prepare 790ms)
+
