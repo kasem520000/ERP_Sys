@@ -1,0 +1,12 @@
+BUILD: 10465 tracked files at 02b59ac4 - the THIRTY-FOUR standing zips = 10431 members + THE COMMIT_HASH FILE FIRST (02b59ac46fb1d666869063c09409fe44236ce1e4) = 10432 entries
+SHAPE OK: 10432 entries - 48,105,036 bytes (48.1 MB) - FLAT (0 directory entries) - ZIP_DEFLATED 10432/10432 per explicit ZipInfo entry - no zip comment - COMMIT_HASH FIRST == 02b59ac46fb1d666869063c09409fe44236ce1e4 (42 bytes, 1980-01-01 00:00:00) - member order == git ls-tree order - every timestamp 1980-01-01
+BYTE-VERIFICATION: 10431/10431 ALL BYTE-IDENTICAL (single pass, every member's extracted bytes vs its blob read in order through one git cat-file --batch chunked stream; COMMIT_HASH == the closure head + newline, verified first)
+UNZIP -T: No errors detected in compressed data of /home/z/ERP_Sys/ERP_PLATFORM_PHASE068.zip. (last line) | preceding: testing: turbo.json               OK
+UNZIP -L HEAD: Length      Date    Time    Name ; ---------  ---------- -----   ---- ; 41  1980-01-01 00:00   COMMIT_HASH
+UNZIP -L TAIL: ---------                     ------- || 233369030                     10432 files
+UNZIP -P COMMIT_HASH: == 02b59ac4 (the closure head, verified)
+CROSS-ARCHIVE vs 067: 10154 common (excl COMMIT_HASH) - 10031 identical + 123 differing - 277 new - 0 retired
+THE GIT WINDOW 1c970de7..02b59ac4: M 123 == the differing EXACTLY - A 278 (277 non-zip == the new; 1 the standing zip itself (ERP_PLATFORM_PHASE067.zip), excluded by the law) - D 0 == the retired (the W-284 retired-member class disclosed EMPTY)
+THE STANDING ZIPS UNTOUCHED: 34/34 IDENTICAL (every zip's on-disk bytes == its blob at the closure head 02b59ac4, byte-for-byte; every zip's blob at 02b59ac4 == its state at the 067 archive commit f9002eef == the phase/067 tag target; the 33 shared standing zips (034_FINAL...066) byte-identical against the 067 content head 1c970de7 - no archive-in-archive, no re-compression; ERP_PLATFORM_PHASE067.zip itself - now the THIRTY-FOURTH standing zip - on-disk == the file at 02b59ac4, verified byte-for-byte)
+THE THIRTY-FIFTH STANDING ZIP: ERP_PLATFORM_PHASE068.zip itself lands at this W-333 commit (never inside itself)
+ALL VERIFICATIONS GREEN
