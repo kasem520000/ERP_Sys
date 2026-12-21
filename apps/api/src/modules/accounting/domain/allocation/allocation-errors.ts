@@ -102,3 +102,41 @@ export class AmendmentAffectsPostedPeriodError extends DomainError {
     );
   }
 }
+
+// -- PHASE-068 (W-322 — T-04, CR-44) — the recognition surface's own
+//    typed floors (the five-step authoring's step-1 contract hook + the
+//    D-15 048 output-method consistency):
+
+/** **THE STEP-1 CONTRACT FLOOR** — the IFRS-15 five-step authoring
+ * binds to a REAL service contract (the source-document link is the
+ * step-1 hook): an unknown/foreign contract id is the 404-shaped typed
+ * refusal (A7 parity — the recognition never authors over a contract
+ * this tenant cannot see). */
+export class RecognitionContractNotFoundError extends DomainError {
+  constructor(contractId: string) {
+    super(
+      "RECOGNITION_CONTRACT_NOT_FOUND",
+      `No service contract ${contractId} exists in this tenant — the five-step recognition authoring binds to a real contract (step 1) / لا يوجد عقد خدمة بهذا المعرف: يرتبط الاعتراف بخطة الخطوات الخمس بعقد حقيقي`,
+      { contractId },
+    );
+  }
+}
+
+/** **THE D-15 048 OUTPUT-METHOD CONSISTENCY REFUSAL** — a PHASE-048
+ * progress certificate whose measured output disagrees with the
+ * schedule's own recognized-to-date (Σ the posted slices through the
+ * certificate's period) is the typed refusal naming BOTH figures: the
+ * auditor reconciles, the recognition NEVER auto-adjusts itself (a
+ * correction is a reversal movement, never an edit — the D-03 ledger
+ * law). Parallel-safe by construction: without a certificate the
+ * schedule's own ratably/weighted grid stands (the operational
+ * default). */
+export class ProgressCertificateMismatchError extends DomainError {
+  constructor(detail: string, details?: Readonly<Record<string, unknown>>) {
+    super(
+      "PROGRESS_CERTIFICATE_MISMATCH",
+      `The progress certificate does not reconcile with the recognition schedule: ${detail} (L2-15's output-method consistency — the recognition never auto-adjusts; a correction is a reversal movement) / شهادة التقدم لا تتطابق مع جدول الاعتراف: التصحيح بحركة عكسية وليس تعديلاً`,
+      details ?? { detail },
+    );
+  }
+}

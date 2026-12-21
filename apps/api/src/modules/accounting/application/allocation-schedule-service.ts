@@ -235,11 +235,13 @@ export class AllocationScheduleService {
   }
 
   /** The schedule board / list query (the status + source-document
-   * filters ride the register's own vocabulary). */
+   * filters ride the register's own vocabulary; the additive kind
+   * filter [W-322] scans the recognition board's own plane). */
   async list(input: {
     status?: string;
     sourceDocType?: string;
     sourceDocId?: string;
+    scheduleKind?: string;
     limit?: number;
   }): Promise<store.AllocationScheduleRow[]> {
     if (
@@ -248,6 +250,18 @@ export class AllocationScheduleService {
     ) {
       throw new ScheduleInputInvalidError(
         `the status filter must be one of DRAFT / ACTIVE / COMPLETED / RETIRED — received ${input.status}`,
+      );
+    }
+    // PHASE-068 (W-322 — T-04, CR-44): the additive kind filter (the
+    // recognition board's own scan plane) — floored against the
+    // register's six-kind ladder, absent = the standing behavior.
+    if (
+      input.scheduleKind !== undefined &&
+      !(ALLOCATION_SCHEDULE_KINDS as readonly string[]).includes(input.scheduleKind)
+    ) {
+      throw new ScheduleInputInvalidError(
+        `the scheduleKind filter must be one of ${ALLOCATION_SCHEDULE_KINDS.join(" / ")} — received ${input.scheduleKind}`,
+        { scheduleKind: input.scheduleKind },
       );
     }
     return store.listSchedules(input);

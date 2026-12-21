@@ -12258,6 +12258,64 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/accounting/deferred-balances",
     permission: "accounting.allocation.read",
   },
+
+  // PHASE-068 (W-322 — T-04, CR-44, dated 2026-12-21): REVENUE
+  // RECOGNITION — the IFRS-15 five-step operational layer's three
+  // routes over the standing W-320 engine (the master plan's W-322
+  // row: «the performance-obligation model + the recognition schedules
+  // [over time / milestones / deliverables] + the IFRS-15 five-step
+  // alignment hooks [the operational layer]»; the model binds OVER the
+  // 0267 registers — the contract = the source-document link · the
+  // obligations = the obligation-labeled grid lines · the transaction
+  // price = the amount · the allocation = the line weights · the
+  // recognition = the period-run): POST
+  // /api/v1/accounting/revenue-recognition — **THE FIVE-STEP AUTHORING
+  // ACT** (one REVENUE_RECOGNITION schedule per act over a REAL service
+  // contract [step 1 — the source link floored real, the 404-shaped
+  // typed refusal] · step 2 the obligations as the obligation-labeled
+  // grid lines [the over-time window itself as the single obligation on
+  // the RATABLY rule — one over-time obligation per schedule, sibling
+  // obligations author sibling schedules] · step 3 the transaction
+  // price [the register's amount] · step 4 the allocation — the
+  // weights, price × weight ÷ Σweights per obligation, the residue law,
+  // Σ the slices = the price EXACTLY the completeness law, the typed
+  // SCHEDULE_GRID_INCOMPLETE refusal otherwise] · step 5 the
+  // recognition — the standing period-run posts DR the
+  // contract-asset/unearned clearing position / CR revenue per slice
+  // through the standing PostingService [D-04 — the act computes and
+  // never posts; the base-currency law refuses a foreign-currency
+  // price at authoring]) · GET /api/v1/accounting/revenue-recognition —
+  // **THE RECOGNITION BOARD** (the REVENUE_RECOGNITION register rows +
+  // the per-schedule step-5 fold — the recognized-to-date vs the
+  // remaining, the W-320 tie re-proven per row; the W-330 web board's
+  // own data plane) · GET /api/v1/accounting/revenue-recognition/:id —
+  // **THE FIVE-STEP READ** (the IFRS-15 alignment view + the D-15 048
+  // progress-certificate reconciliation hook: the optional
+  // progressPeriodKey + progressMeasured query pair reconciled against
+  // the schedule's own recognized-to-date — the L2-15 output-method
+  // consistency, a tie renders the reconciled view, a disagreement the
+  // typed PROGRESS_CERTIFICATE_MISMATCH refusal; parallel-safe, never
+  // a blocker). Every route rides the 0270-seeded family flag
+  // accounting.accrual_engine + the standing keys: the authoring on
+  // accounting.schedules.manage · the reads on
+  // accounting.allocation.read. ROUTE_PERMISSIONS 1,983 → 1,986 (+3 —
+  // this wave's family; the standing pin sites re-anchored in the SAME
+  // increment).
+  {
+    method: "POST",
+    path: "/api/v1/accounting/revenue-recognition",
+    permission: "accounting.schedules.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/accounting/revenue-recognition",
+    permission: "accounting.allocation.read",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/accounting/revenue-recognition/:id",
+    permission: "accounting.allocation.read",
+  },
 ];
 
 /**

@@ -37,6 +37,13 @@ import { AllocationPeriodRunService } from "./application/allocation-period-run-
 // contracts' own data plane — a pure fold over the W-320 register,
 // never a mutated column).
 import { DeferredBalancesService } from "./application/deferred-balances-service";
+// PHASE-068 (W-322 — T-04, CR-44): the revenue-recognition service —
+// the IFRS-15 five-step operational layer over the standing engine
+// (the performance-obligation model + the recognition authoring + the
+// five-step read + the board + the D-15 048 interface hook; it computes
+// and never posts — the W-320 PeriodRunService stays the recognition
+// entry's only posting path, D-04).
+import { RevenueRecognitionService } from "./application/revenue-recognition-service";
 import { AccountingController } from "./presentation/accounting.controller";
 import { JournalsController } from "./presentation/journals.controller";
 import { GlController } from "./presentation/gl.controller";
@@ -87,6 +94,7 @@ import { BUDGET_AVAILABILITY_PORT } from "./application/budget-availability-port
     AllocationAmendmentService,
     AllocationPeriodRunService,
     DeferredBalancesService,
+    RevenueRecognitionService,
   ],
   exports: [
     CoaService,
@@ -112,6 +120,7 @@ import { BUDGET_AVAILABILITY_PORT } from "./application/budget-availability-port
     AllocationAmendmentService,
     AllocationPeriodRunService,
     DeferredBalancesService,
+    RevenueRecognitionService,
   ],
 })
 export class AccountingModule {}

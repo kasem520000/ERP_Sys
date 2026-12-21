@@ -134,6 +134,10 @@ export async function listSchedules(input: {
   status?: string;
   sourceDocType?: string;
   sourceDocId?: string;
+  /** PHASE-068 (W-322 — T-04, CR-44): the additive kind filter — the
+   * recognition board's own scan plane (REVENUE_RECOGNITION rows only);
+   * absent, the standing board behavior is UNCHANGED. */
+  scheduleKind?: string;
   limit?: number;
 }): Promise<AllocationScheduleRow[]> {
   const rows = await tenantTx().execute(sql`
@@ -141,6 +145,7 @@ export async function listSchedules(input: {
     WHERE (${input.status ?? null}::varchar IS NULL OR status = ${input.status ?? null})
       AND (${input.sourceDocType ?? null}::varchar IS NULL OR source_doc_type = ${input.sourceDocType ?? null})
       AND (${input.sourceDocId ?? null}::uuid IS NULL OR source_doc_id = ${input.sourceDocId ?? null})
+      AND (${input.scheduleKind ?? null}::varchar IS NULL OR schedule_kind = ${input.scheduleKind ?? null})
     ORDER BY start_date, code
     LIMIT ${input.limit ?? 200}
   `);

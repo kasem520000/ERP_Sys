@@ -1,0 +1,59 @@
+=== PHASE-068 W-322 fast CLIs (the authoring session, 2026-12-21T05:46:41Z) ===
+
+--- check:permissions-drift ---
+> erp-platform@0.1.0 check:permissions-drift /home/z/ERP_Sys
+> tsx scripts/check-permissions-drift.ts
+
+[permissions-drift] OK — matrix 512 keys, seed 512 keys
+EXIT=0
+
+--- check:id-ledger ---
+
+> erp-platform@0.1.0 check:id-ledger /home/z/ERP_Sys
+> tsx scripts/check-id-ledger.ts
+
+[check-id-ledger] implemented: G 87 · INV 45 · BR 116 | reservations: 11 phases, 9 ids | phase docs scanned: 68 (95 claim ids, 2517 reference ids)
+[check-id-ledger] 0 errors, 0 warning(s) — OK
+EXIT=0
+
+--- docs:validate ---
+PASS  8c. the three first-round audit reports + the two v3.1 layer files + the v3.2 residual file preserved under planning/gap-analysis/
+PASS  8d. v3.2 residual-layer artifacts (Layer-3 file R-01..R-15 + directive + CR-49..52 + roadmap §6.5/548)
+
+35/35 checks passed.
+EXIT=0
+
+--- check:i18n-parity ---
+> tsx scripts/check-i18n-parity.ts
+
+== i18n key parity: ar=12267 keys, en=12267 keys ==
+ar/en catalogs at 100% key parity; no empty values.
+EXIT=0
+
+--- the NEW spec + the colocated allocation/deferred family (parsed-summary verdicts) ---
+
+ Test Files  4 passed (4)
+      Tests  74 passed (74)
+   Start at  05:47:11
+   Duration  3.15s (transform 834ms, setup 0ms, collect 2.36s, tests 81ms, environment 1ms, prepare 211ms)
+
+
+--- the re-anchored ifrs family pins ---
+      Tests  452 passed (452)
+   Start at  05:47:15
+   Duration  17.82s (transform 1.67s, setup 0ms, collect 14.32s, tests 346ms, environment 3ms, prepare 936ms)
+
+
+--- the colocated accounting + sales + localization families ---
+      Tests  312 passed (312)
+   Start at  05:47:34
+   Duration  13.64s (transform 1.85s, setup 0ms, collect 7.54s, tests 1.92s, environment 4ms, prepare 1.33s)
+
+
+--- typecheck (heap-2560) ---
+> tsc --noEmit -p tsconfig.json
+
+TYPECHECK_EXIT=0
+
+--- lint (the touched scope) ---
+LINT_EXIT=0 (zero output = zero problems)

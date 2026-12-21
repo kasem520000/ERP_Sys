@@ -32,6 +32,27 @@
  *   PENDING lines due in the period post exactly once; the concurrent
  *   double-fire is the graceful skip — the billing-run pattern)
  *
+ * PHASE-068 (W-322 — T-04, CR-44) — THE REVENUE-RECOGNITION FAMILY
+ * (the IFRS-15 five-step operational layer's three routes over the
+ * standing engine):
+ *
+ * - POST   /api/v1/accounting/revenue-recognition — **THE FIVE-STEP
+ *   AUTHORING ACT** (one REVENUE_RECOGNITION schedule per act over a
+ *   real service contract: step 1 the contract link · step 2 the
+ *   obligation-labeled grid lines [the over-time window itself on the
+ *   ratably rule] · step 3 the transaction price · step 4 the weights
+ *   — Σ the slices = the price EXACTLY · step 5 the standing period-run
+ *   posts DR the contract position / CR revenue per slice — the act
+ *   computes and never posts, D-04)
+ * - GET    /api/v1/accounting/revenue-recognition — **THE RECOGNITION
+ *   BOARD** (the REVENUE_RECOGNITION register rows + the per-schedule
+ *   step-5 fold — recognized-to-date vs remaining, the tie re-proven
+ *   per row)
+ * - GET    /api/v1/accounting/revenue-recognition/:id — **THE
+ *   FIVE-STEP READ** (the IFRS-15 alignment view + the D-15 048
+ *   progress-certificate reconciliation hook — the output-method
+ *   consistency, parallel-safe)
+ *
  * THE GATES: every route rides the 0270-seeded family flag
  * accounting.accrual_engine (the accrual/deferral family's closed-
  * catalog flag — business + enterprise, consumed never re-registered)
@@ -44,7 +65,9 @@
  *
  * ROUTE_PERMISSIONS 1,973 → 1,982 (+9 — this wave's family, the dated
  * note at the rows; the standing count pin re-anchored in the SAME
- * increment).
+ * increment) → 1,983 (W-321) → 1,986 (W-322 — the recognition
+ * family's three routes, the dated note at the rows; the standing
+ * count pin re-anchored in the SAME increment).
  */
 import {
   Body,
@@ -72,6 +95,11 @@ import { AllocationPeriodRunService } from "../application/allocation-period-run
 // PHASE-068 (W-321 — T-03, CR-44): the deferred-revenue liability
 // balances read service (the §2.2 balance report's own data plane).
 import { DeferredBalancesService } from "../application/deferred-balances-service";
+// PHASE-068 (W-322 — T-04, CR-44): the revenue-recognition service —
+// the IFRS-15 five-step operational layer over the standing engine
+// (the performance-obligation model + the recognition authoring + the
+// five-step read + the D-15 048 interface hook).
+import { RevenueRecognitionService } from "../application/revenue-recognition-service";
 
 /** The 0270-seeded family keys (matrix §3.44; CONSUMED never
  * re-registered — the drift 512 stays). */
@@ -153,6 +181,34 @@ const amendScheduleSchema = z.object({
 const runPeriodSchema = z.object({ periodKey: PERIOD_KEY });
 const runScheduleSchema = z.object({ periodKey: PERIOD_KEY });
 
+// PHASE-068 (W-322 — T-04, CR-44): the five-step authoring body — the
+// contract (step 1) + the obligations (step 2) + the transaction price
+// (step 3) + the weights (step 4) + the recognition pattern + the
+// posting account pair (the step-5 entry's own routing).
+const recognitionObligationSchema = z.object({
+  label: z.string().min(1).max(200),
+  labelAr: z.string().min(1).max(200).nullable().optional(),
+  weight: z.string().min(1).max(24).optional(),
+  dueDate: ISO_DATE.optional(),
+});
+const authorRecognitionSchema = z.object({
+  code: CODE,
+  name: z.string().min(1).max(160),
+  nameAr: z.string().min(1).max(160).nullable().optional(),
+  description: z.string().min(1),
+  contractId: UUID,
+  rule: z.enum(["RATABLY_OVER_PERIODS", "BY_MILESTONES", "BY_DELIVERABLES"]),
+  transactionPrice: AMOUNT,
+  obligations: z.array(recognitionObligationSchema),
+  startDate: ISO_DATE,
+  endDate: ISO_DATE,
+  currencyCode: z.string().length(3),
+  contractAssetAccountId: UUID,
+  revenueAccountId: UUID.optional(),
+  revenuePurpose: z.enum(["SERVICE_REVENUE", "SALES_REVENUE"]).optional(),
+});
+const PROGRESS_MEASURED = z.string().regex(/^\d{1}(\.\d{1,6})?$/, "a canonical decimal progress in [0, 1]");
+
 @Controller("api/v1/accounting")
 export class AllocationController {
   constructor(
@@ -167,6 +223,11 @@ export class AllocationController {
     // column).
     @Inject(DeferredBalancesService)
     private readonly deferredBalanceService: DeferredBalancesService,
+    // PHASE-068 (W-322 — T-04): the IFRS-15 five-step layer's own
+    // service (the authoring + the five-step read + the board over the
+    // standing engine — never a second authoring or posting path).
+    @Inject(RevenueRecognitionService)
+    private readonly recognition: RevenueRecognitionService,
   ) {}
 
   /** **THE AUTHORING ACT** — the register row + the generated period
@@ -335,5 +396,87 @@ export class AllocationController {
         ...(parsedLimit === undefined ? {} : { limit: parsedLimit }),
       }),
     );
+  }
+
+  // -- PHASE-068 (W-322 — T-04, CR-44): THE REVENUE-RECOGNITION FAMILY -
+  //    the IFRS-15 five-step operational layer's three routes over the
+  //    standing engine.
+
+  /** **THE FIVE-STEP AUTHORING ACT** — one REVENUE_RECOGNITION schedule
+   * per act over a real service contract: step 1 the contract (the
+   * source link, floored REAL) · step 2 the obligations (the
+   * obligation-labeled grid lines; the over-time window itself on the
+   * ratably rule) · step 3 the transaction price (the amount) · step 4
+   * the allocation (the weights — Σ the slices = the price EXACTLY,
+   * the completeness law) · step 5 the recognition (the standing
+   * period-run posts DR the contract position / CR revenue per slice,
+   * D-04 — this act computes and never posts). */
+  @Post("revenue-recognition")
+  @HttpCode(HttpStatus.CREATED)
+  @RequireFeature(ACCOUNTING_ACCRUAL_ENGINE_FLAG)
+  @RequirePermissions(ACCOUNTING_SCHEDULES_MANAGE_KEY)
+  async authorRecognition(@Req() request: Request, @Body() body: unknown) {
+    const identity = requireTenantIdentity(request);
+    const input = authorRecognitionSchema.parse(body);
+    return envelope(
+      await this.recognition.author(identity.userId, {
+        ...input,
+        nameAr: input.nameAr ?? null,
+        ...(input.revenueAccountId === undefined ? {} : { revenueAccountId: input.revenueAccountId }),
+      }),
+    );
+  }
+
+  /** **THE RECOGNITION BOARD** — the REVENUE_RECOGNITION register rows
+   * (the status + contract filters) + the per-schedule step-5 fold
+   * (the recognized-to-date vs the remaining, the tie re-proven per
+   * row) — the W-330 web board's own data plane. */
+  @Get("revenue-recognition")
+  @HttpCode(HttpStatus.OK)
+  @RequireFeature(ACCOUNTING_ACCRUAL_ENGINE_FLAG)
+  @RequirePermissions(ACCOUNTING_ALLOCATION_READ_KEY)
+  async recognitionBoard(
+    @Query("status") status?: string,
+    @Query("contractId") contractId?: string,
+    @Query("limit") limit?: string,
+  ) {
+    const parsedLimit = z.coerce.number().int().min(1).max(200).optional().parse(limit);
+    return envelope(
+      await this.recognition.board({
+        ...(status === undefined || status === "" ? {} : { status }),
+        ...(contractId === undefined || contractId === ""
+          ? {}
+          : { contractId: UUID.parse(contractId) }),
+        ...(parsedLimit === undefined ? {} : { limit: parsedLimit }),
+      }),
+    );
+  }
+
+  /** **THE FIVE-STEP READ** — the IFRS-15 alignment view (the contract ·
+   * the obligations · the transaction price · the allocation tie · the
+   * recognition fold) + the D-15 048 interface hook: the optional
+   * `progressPeriodKey` + `progressMeasured` query pair carries a
+   * PHASE-048 progress-certificate measurement, reconciled against the
+   * schedule's own recognized-to-date (the output-method consistency —
+   * a tie renders the reconciled view, a disagreement the typed
+   * refusal; absent, the schedule's own grid stands — parallel-safe,
+   * never a blocker). */
+  @Get("revenue-recognition/:id")
+  @HttpCode(HttpStatus.OK)
+  @RequireFeature(ACCOUNTING_ACCRUAL_ENGINE_FLAG)
+  @RequirePermissions(ACCOUNTING_ALLOCATION_READ_KEY)
+  async recognitionFiveStep(
+    @Param("id") id: unknown,
+    @Query("progressPeriodKey") progressPeriodKey?: string,
+    @Query("progressMeasured") progressMeasured?: string,
+  ) {
+    const certificate =
+      progressPeriodKey === undefined && progressMeasured === undefined
+        ? undefined
+        : {
+            periodKey: PERIOD_KEY.parse(progressPeriodKey),
+            measuredProgress: PROGRESS_MEASURED.parse(progressMeasured),
+          };
+    return envelope(await this.recognition.fiveStep(UUID.parse(id), certificate));
   }
 }
