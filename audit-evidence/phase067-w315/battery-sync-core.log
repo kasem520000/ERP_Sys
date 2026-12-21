@@ -1,0 +1,18 @@
+
+> @erp/sync-core@0.1.0 test /home/z/ERP_Sys/packages/sync-core
+> vitest run
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/packages/sync-core
+
+ ✓ __tests__/recovery-pruning.test.ts (9 tests) 79ms
+ ✓ __tests__/cycle.test.ts (6 tests) 20ms
+ ✓ __tests__/chaos-slice.test.ts (8 tests) 23ms
+ ✓ __tests__/watermark-tombstone.test.ts (6 tests) 11ms
+ ✓ __tests__/retry.test.ts (7 tests) 13ms
+
+ Test Files  5 passed (5)
+      Tests  36 passed (36)
+   Start at  23:09:37
+   Duration  2.33s (transform 441ms, setup 0ms, collect 1.31s, tests 147ms, environment 1ms, prepare 288ms)
+

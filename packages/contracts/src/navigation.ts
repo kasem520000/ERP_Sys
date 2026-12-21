@@ -3652,7 +3652,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
   // closed-catalog registration, the F1 law) + their 0265-seeded
   // `ifrs.*.manage` keys (matrix §3.43: OWNER + ACCOUNTANT — the D-12
   // tenant-plane accountant-work law); the XBRL row rides the
-  // 0265-seeded `ifrs.structured-reporting` flag (ENTERPRISE only). The
+  // 0265-seeded `ifrs.structured_reporting` flag (ENTERPRISE only). The
   // boards render the W-303…W-312 engines' figures VERBATIM over the
   // EXISTING api family routes (the W-281/W-297 web-console precedent
   // — the boards never grow their own service lane); the group sits
@@ -3735,7 +3735,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
     label: { ar: "التقارير المنظمة (XBRL)", en: "Structured reporting (XBRL)" },
     icon: "barcode",
     route: "/ifrs/xbrl",
-    featureKey: "ifrs.structured-reporting",
+    featureKey: "ifrs.structured_reporting",
     permission: "ifrs.xbrl.manage",
     branchScoped: false,
     archetype: "list-search",

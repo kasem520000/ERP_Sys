@@ -1,0 +1,19 @@
+
+> erp-platform@0.1.0 lint:depcruise /home/z/ERP_Sys
+> dependency-cruiser apps packages --config .dependency-cruiser.cjs
+
+
+  error no-circular: apps/api/src/modules/reporting/registry/ifrs/ownership-disclosure-queries.ts → 
+      apps/api/src/modules/ifrs/application/xbrl-service.ts →
+      apps/api/src/modules/reporting/registry/financial/statements.ts →
+      apps/api/src/modules/reporting/registry/services.ts →
+
+      apps/api/src/modules/reporting/registry/ifrs/ownership-disclosure-queries.ts
+  error no-circular: apps/api/src/modules/ifrs/application/xbrl-service.ts → 
+      apps/api/src/modules/reporting/registry/financial/statements.ts →
+      apps/api/src/modules/reporting/registry/services.ts →
+      apps/api/src/modules/ifrs/application/xbrl-service.ts
+
+x 2 dependency violations (2 errors, 0 warnings). 3693 modules, 27527 dependencies cruised.
+
+ ELIFECYCLE  Command failed with exit code 2.

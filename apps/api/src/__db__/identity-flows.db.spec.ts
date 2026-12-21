@@ -322,7 +322,15 @@ describe("seeds (acceptance 9)", () => {
     // — the OWNER template all five + the ACCOUNTANT the closing-calendar
     // + SoD-poster pair, matrix §3.39) — THIS reader's copy extends in
     // the SAME increment (the W-134 mirror class honored).
-    expect(result.rows[0]?.n).toBe(494);
+    // [dated 2026-12-20 — PHASE-067 W-315: the 0265_ifrs_ownership_grants
+    // seed (W-302) landed the NINE ifrs-ownership keys (matrix §3.43: the
+    // IFRS Advanced Compliance II family — owner ALL NINE · accountant the
+    // EIGHT manage keys with the SoD combinations-approve split · viewer
+    // NONE — the disclosure surfaces ride the 066 ifrs.disclosures.read
+    // key) 494 → 503 — this reader's copy lagged the 067 waves, the W-189
+    // all-pin-sites law honored at the gates wave (the full sweep surfaced
+    // what the per-wave touched-family gates could not).]
+    expect(result.rows[0]?.n).toBe(503);
   });
 
   it("nine system templates with template grants; owner carries identity keys", async () => {

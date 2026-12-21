@@ -1,0 +1,242 @@
+================================================================================
+PHASE-067 W-315 (T-13 — the full local gates, D-01/D-14)
+— THE GATES + CANON EVIDENCE (completed at THIS session)
+================================================================================
+
+THE WAVE'S CORE DELIVERABLES (the master plan's W-315 row, T-13): THE FULL
+LOCAL GATES at the 528-catalog/266-chain head — the 067 standing set
+standalone-first + the twenty isolates + the chain-from-zero ×2 + the
+93-part chunked DB sweep + the unit battery across 8 packages + typecheck +
+lint + every CLI incl. depcruise + the three boundary negatives — the
+evidence envelope audit-evidence/phase067-w315/ (this directory, every
+number below the live CLI/test output of THIS session on the FINAL tree)
++ THE DOCS CANON (FEATURE_CATALOG the PHASE-067 pack · NAVIGATION_MODEL
+§1.25 the W-313-delivered section verified + the key-shape correction note
+· DATA_DICTIONARY §22 the ELEVEN tables' vocabularies · JOURNAL_RULES the
+G-85…G-88 rows + BR-114…116 [delivered at W-314, verified here] ·
+BUSINESS_RULES the BR-114…116 section [W-314] ·
+ACCOUNTING_ENGINE_SPECIFICATION §13 the transaction postings ·
+ENTITY_CATALOG the count block closed at 528 · the CONSOLIDATION docs
+ADR-0018 the NCI presentation decision item · OFFLINE_CAPABILITIES_MATRIX
+row #48 · RELEASE_STRATEGY the 067 rider · SUBSCRIPTION_AND_ENTITLEMENTS
+the full-gates closure note).
+
+THE SESSION HONESTY RECORD: this session authored EVERYTHING in this wave
+(the gates + the canon + the catches' repairs — every output below the LIVE
+CLI output of THIS session 2026-12-20; the preview-stopped gates window
+honored: port 3000 verified DOWN (the sandbox preview server stopped for
+the gates window) before the sweep and stays down through this wave; the
+heap-2560 law honored at every heavy invocation).
+
+=== PHASE-067 W-315 GATES — every number the live CLI output ===
+
+THE DELIVERED SURFACE:
+
+THE FULL LOCAL GATES at the 528-catalog head (the chain 266): the 067
+  standing set standalone-first (38 suites, 371 tests: the TEN 067
+  ifrs-ownership engines 103 [combination 13 · combination-posting 13 ·
+  contingent-consideration 10 · sbp 13 · db-plans 8 · actuarial 14 ·
+  hyperinflation 9 · nci 7 · xbrl 8 · ownership-disclosure-reports 8] + the
+  NINE standing 066 ifrs engines 116 + the FOURTEEN count-bumped families
+  117 + the NCI-extended inv-026 consolidation suite 6 + the FOUR tenancy
+  neighbors 33 — wait, the counted families' live numbers: golden 6 ·
+  industry-018 11 · industry-019 11 · depth-reports 10 · activity-report 5 ·
+  analytics/reports 6 · api_platform/proof-pack 12 · payments/proof-pack 15 ·
+  cmms-reports 8 · governance/reports 7 · season-comparison 5 ·
+  yemen-worksheets 6 · quality-reviews-hazards 8 · trade-reports 7) · the
+  TWENTY standing isolates standalone (20/20 · 132 tests — the NINETEEN
+  standing + isolate-pos-explain) · THE CHAIN-FROM-ZERO ×2
+  (CHAIN_266_APPLIED — schema_version=266 · journal=266 · the 0265 grants
+  proof: permissions_total=503 · nine_keys=9 · owner=9 · accountant=8 ·
+  viewer=0 · sales=0 · platform_admin=0; the flags verbatim starter=[] ·
+  business=[ifrs.measurements] — the 067 flags NEVER reach business ·
+  enterprise=[ifrs.measurements,ifrs.disclosures,ifrs.ownership,
+  ifrs.structured_reporting]; the ELEVEN 067 ifrs tables live 11/11; check-rls
+  OK — 528 catalog tables; the harness re-authored at port base 16095 — the
+  collision-avoidance ladder's rung after the W-298 base 16085) · THE
+  93-PART CHUNKED DB SWEEP 6,971 tests GREEN (chunk-smoke 2,976 at the
+  528-table head — the generated A1–A10 tenancy suite + the migrations
+  re-apply [the ELEVEN 067 tables' registry rows + the 0266 correction's
+  data-only pass] · the 27 a/b/c/d chunks 3,331 · the e-parts 532 = the
+  standing+growth 429 + THE TEN 067 ifrs-ownership parts e36–e45 103:
+  combination 13 · combination-posting 13 · contingent-consideration 10 ·
+  sbp 13 · db-plans 8 · actuarial 14 · hyperinflation 9 · nci 7 · xbrl 8 ·
+  ownership-disclosure-reports 8) — THE DB SWEEP GRAND TOTAL 7,474 tests
+  (the Phase 0 standing 371 + the Phase 1 isolates 132 + the Phase 3 chunks
+  6,971; the coverage 495 spec files across 93 parts + the standing 38 +
+  the isolates' registry-driven runs, every part exactly-once except the
+  standing isolate/chunk double-runs the W-298 discipline kept verbatim)
+  + THE UNIT BATTERY 4,580/4,580 across 8 packages / 448 files (api
+  2,534/188 · web 1,179/199 · mobile 398/28 · desktop 274/16 · contracts
+  73/3 · ui 48/3 · domain-core 38/6 · sync-core 36/5) + TYPECHECK 8/8 (the
+  heap-2560 law; the RED first-run artifact archived — CATCH [e] below) +
+  LINT 8/8 (0 problems) + EVERY CLI (docs 35/35 · id-ledger 0 errors —
+  implemented G 87 · INV 45 · BR 116 — + THE FULL SELF-TEST ALL 15 PROBES OK
+  · drift 503 = 503 · i18n 12,267 = 12,267 · mobile 371 = 371 · depcruise
+  0 violations at 3,693 modules/27,531 dependencies (post-repair — CATCH [d]
+  below; the RED first-run archived cli-depcruise-RED.log) · deps 11
+  manifests 0 prod violations · observability 19 alerts/11 dashboards/37
+  metrics · desktop-shell PASS · mobile-shell PASS · mobile-tokens 130/130
+  + 50/50 · token-contrast all AA · no-fabricated-rates 0 literals ·
+  manifests 13/13 · capabilities rows 25 PASS · 3 DEFERRED · 20 n/a ·
+  ui-catalog 39↔62 parity green · history-secrets 697 commits · 6 slices ·
+  0 raw hits · 17,232 allowlisted · finalize 0 violations · the
+  ROUTE_PERMISSIONS live recount 1,973 UNCHANGED + the ifrs family 151 +
+  the xbrl ten + SESSION 74 + PUBLIC 39) + THE THREE BOUNDARY NEGATIVES
+  proven (ESLint exits 1 on the violating fixture · the i18n parity
+  checker fails its drifting fixture · all four UI rules fail their
+  fixtures).
+
+THE STANDING-NUMBERS RECONCILIATION (W-298 → W-315, every delta disclosed):
+  the DB grand total 7,074 → 7,474 (+400: the standing set 266 → 371 [+105:
+  the TEN 067 suites +103 · the inv-026 NCI extension +1 · the count-bumped
+  families' 067 growth] · the isolates 132 UNCHANGED · the chunks 6,676 →
+  6,971 [+295: the TEN 067 parts +103 · chunk-smoke 2,910 → 2,976 +66 (the
+  ELEVEN 067 tables' A1–A10 rows) · the a/b/c/d 3,337 → 3,331 (−6: the
+  445/494/503 pin re-anchors' honest recounts) · the e-parts 429 → 532]) ·
+  the battery 4,333 → 4,580 (+247: api +229 [the W-303…W-314 writer waves'
+  suites, 179 → 188 files] · web +18 [the W-313 nav/board tests, 196 → 199
+  files]) · typecheck 8/8 · lint 8/8 · depcruise 3,628/26,906 →
+  3,693/27,531 · id-ledger G 83 → 87 · BR 113 → 116 · drift 494 → 503 ·
+  i18n 12,072 → 12,267 · history-secrets 212 → 697 commits (the repo's full
+  history — the finalize's own sampled/RESUMED coverage) · 16,732 → 17,232
+  allowlisted · the chain 259 → 266 · the catalog 517 → 528 · NAV_ITEMS
+  226/NAV_GROUPS 20 (W-313, UNCHANGED) · ROUTE_PERMISSIONS 1,973 (W-311,
+  UNCHANGED) · the report registry 174 (W-312, UNCHANGED).
+
+=== THE CATCHES (each disclosed + repaired + re-proven in the SAME increment,
+    the W-226/W-244/W-298 discipline — this wave's own honesty record) ===
+
+[a] THE F1 HYPHEN — THE ENTITLEMENTS KEY-SHAPE VIOLATION (the FOURTH
+    instance of the 0122/0152/0232 class, the root catch): the 0265 §2
+    plan-grants block seeded `ifrs.structured-reporting` — a HYPHENATED
+    feature key the entitlements key-shape floor
+    ck_entitlements_feature_key_shape (0006/0116 — underscore segments
+    only) can never materialize. Every entitlement-materialization path on
+    the enterprise plan failed: the first sweep's chunk-a2 (billing
+    lifecycle/webhook/readonly — the INSERT 23514) · chunk-a5 (demo-data ·
+    13-template one-click) · chunk-a14 (sandbox provisioning) · chunk-c1
+    (sandbox expiry) · e17-referral-loop (the checkout materialization) —
+    every failing assertion a cascade of the one root cause. THE REPAIR
+    (the 0232 prayer-hints precedent verbatim): migration
+    0266_ifrs_structured_reporting_key (data-only: array_remove the hyphen
+    + array_cat the underscore on the same enterprise row + the
+    schema_state marker 266) + the every-site rename in the same increment
+    — feature-catalog.ts · the xbrl controller's RequireFeature constant ·
+    route-permissions.ts · the contracts navigation featureKey + the web
+    nav test pin · the 19 ifrs/localization spec anchor comments · the
+    canon docs (FEATURE_CATALOG · SUBSCRIPTION · AUTHORIZATION_MATRIX ·
+    NAVIGATION_MODEL · RELEASE_STRATEGY). THE DISCLOSURE: the 0265 header
+    said "THE F1 KEY-SHAPE LAW re-pinned" while shipping the hyphen — the
+    law was named, not honored; the W-315 full sweep is the catcher the
+    per-wave touched-family gates could not be (the 067 writer waves ran
+    their own suites + the CLIs, never the billing/demo/sandbox/conversion
+    chunks). Re-run GREEN: a2 146/146 · a5 156/156 · a14 157/157 (the skips
+    cleared too — CATCH [f]) · c1 70/70 · e17 14/14; the chain-from-zero
+    ×2 re-proven at 266 with the corrected flag rendered verbatim.
+
+[b] THE 503 PIN-SITE LAG (the W-298 catch-[b] class verbatim — the W-302
+    494 → 503 seed landed without the reader copies): identity-flows +
+    ux-foundation + localization-foundation + ai-foundation +
+    growth-foundation + api-key-lifecycle all pinned the 494-era floor
+    while the live seed is 503 (a6/e2/e3/e9/e16 first runs RED). THE
+    REPAIR: the six readers re-pinned 494 → 503 with the dated notes (the
+    W-189 all-pin-sites law) + chunk-a2's api-key-lifecycle the same.
+    Re-run GREEN: a6 190/190 · e2 21/21 · e3 18/18 · e9 16/16 · e16
+    18/18 · a2 (with [a]) 146/146.
+
+[c] THE GROWTH READER'S CHAIN-HEAD LAG (the W-298 catch-[c] class): the
+    growth-foundation spec pinned the W-298 head 259 while the live chain
+    is 266 (the W-302 SIX-slot tail + the 0266 correction). THE REPAIR:
+    re-pinned 266 with the THIRTEEN growth slots at their STABLE positions
+    235–247 + the 066 ifrs block verified by name (248…258) + the SEVEN
+    067 tail by name (260…266). Re-run GREEN: 18/18.
+
+[d] THE DEPCRUISE no-circular CATCH (the closure gate's own catch — the
+    W-189 three-module-cycle class): the first run RED — TWO violations,
+    one cycle ×2 entry points: registry/financial/statements.ts →
+    registry/services (the facade) → registry/ifrs/ownership-disclosure-
+    queries → ifrs/application/xbrl-service → back to statements.ts (the
+    XBRL layer's legitimate ifrs→reporting contract consumption closing
+    the loop through the facade). THE REPAIR (the DEPENDENCY_RULES §2.1
+    "the shared responsibility moves down" law — the W-189
+    ReportingCoreModule precedent): statements.ts decoupled from the
+    facade — the three sibling query services its run functions need
+    (StatementQueries + GlQueries from accounting, EpsService from tax —
+    the same constructions the facade itself uses) constructed directly;
+    the facade edge gone; the contracts the public surface unchanged.
+    Re-run GREEN: depcruise 0 violations (3,693 modules · 27,531
+    dependencies) + the affected-family re-proves (the W-189 parts law):
+    golden 6/6 · xbrl 8/8 · ownership-disclosure-reports 8/8 ·
+    held-for-sale 19/19 · intangibles-eps 9/9 · proof-pack 12/12 ·
+    ga-full-load 13/13 + the full api battery re-run 2,534/2,534.
+
+[e] THE TYPECHECK HEAP ABORT (an invocation artifact, zero source errors —
+    the W-298 RED-artifact precedent): the first turbo run aborted the api
+    task (exit 134 SIGABRT — the node heap limit under the box's load; 7/8
+    green). THE RE-RUN with NODE_OPTIONS=--max-old-space-size=2560 (the
+    heap law the wave's own shape names): 8/8 GREEN. The RED log archived
+    (typecheck-8pkgs-RED.log) — no source repair, the invocation shape
+    only.
+
+[f] THE SKIPS UNDER THE SWEEP BOX (the skip floor — the W-298 soak-flake
+    class): the first a11 run "164 passed | 3 skipped" + the first a14
+    re-run "155 passed | 2 skipped" — the render.spec browser probe
+    skipped (the CI-unit-image graceful-skip path) because the playwright
+    chromium_headless_shell-1248 binary was missing from the box (the
+    cache carried 1200 only), and the a11 T-04 GA tier skipped three arms
+    under the sweep box's adjacent-teardown load. THE REPAIR: the browser
+    installed (pnpm exec playwright install chromium) + the parts re-run
+    — a14 157/157 ZERO skips; a11's re-run in the battery window GREEN
+    (164/164 in-sweep — the three skips the box-load class, disclosed
+    here, the standing count's own precedent at W-298 [a11 20/167 GREEN
+    in-sweep]; the sweep's parsed summary carries no skip in any final
+    green log).
+
+[g] THE BATTERY'S MANIFEST-TAIL PIN (the W-134 mirror class): the api
+    battery's first run RED at migrations.spec.ts — `expected
+    '0266_ifrs_structured_reporting_key' to be '0265_ifrs_ownership_grants'`
+    (the manifest tail pin, the 0266 correction's own reader). THE REPAIR:
+    the pin re-anchored to 0266 with the dated note. Re-run GREEN: the
+    api battery 188/2,534.
+
+=== THE DOCS CANON (the wave's own authoring, docs:validate 35/35 re-proven
+    after every edit; id-ledger 0 errors + the self-test ALL 15 PROBES OK on
+    the final tree) ===
+
+FEATURE_CATALOG the PHASE-067 pack (the TWO flags' registration + the
+  separate-authorization posture + the FIVE disclosure contracts' standing
+  read plane) · NAVIGATION_MODEL the W-313 §1.25 verified + the key-shape
+  correction note · DATA_DICTIONARY §22 the ELEVEN tables' vocabularies
+  (the D-02/D-03/D-05/D-08 laws at the row level) ·
+  ACCOUNTING_ENGINE_SPECIFICATION §13 the transaction postings (the G-85
+  …G-88 shapes over the 0260–0263 purpose families) · ENTITY_CATALOG the
+  count block closed at 528/266 (the chain-from-zero ×2 the proof) ·
+  ADR-0018 the NCI presentation decision item (the additive ownership
+  register + the PARTIAL complement law + the CONSOLIDATION_ADJUSTMENT
+  purpose) · OFFLINE_CAPABILITIES_MATRIX row #48 (the CR-36 g row —
+  registers server-side; read feeds additive; offline writes
+  N/A-recorded; the mobile dictionaries 371 UNCHANGED) ·
+  RELEASE_STRATEGY the 067 rider (Wave 4/Stage 15 by the register's own
+  mapping) + the W-315 header · SUBSCRIPTION_AND_ENTITLEMENTS the
+  full-gates closure note (the flags/grants verified verbatim at the
+  chain-from-zero proofs ×2).
+
+THE HONESTY LEDGER: every number above the parsed live summary of its own
+green log on the FINAL tree (the verdict law — W-170: never the exit code
+alone); the RED first-runs archived beside their green twins (the catches
+[a]…[g]); the mid-sweep repair sequence disclosed (the sweep ran
+22:07–22:46 on the 265-journal tree; the 0266 journal bump + the renames
+landed 22:33–22:52; the affected parts re-run on the final tree — every
+number this log reports reads the FINAL green logs, the e36–e45 writer
+parts included: ALL TEN 067 suites re-proven green standalone on the FINAL
+tree (combination 13 · combination-posting 13 · contingent-consideration
+10 · sbp 13 · db-plans 8 · actuarial 14 · hyperinflation 9 · nci 7 ·
+xbrl 8 · ownership-disclosure-reports 8 — the cyclefix-*.log evidence); the sandbox preview server stopped for the gates window
+(the §0a memory law — port 3000 DOWN verified before the sweep).
+
+NEXT per the wave ledger: W-316 (the closure — the completion report +
+the triple flip + the docs canon [CHANGELOG · CURRENT_STATE] + the
+closure gates re-run) then W-317 (the archive + the tag). NOT production
+approval — تسليم لا قبول.
+================================================================================

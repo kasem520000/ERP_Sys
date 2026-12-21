@@ -19,12 +19,14 @@ import {
  * FOUNDATION's structural + isolation + seeds + budgets spec (the
  * W-248 ai-foundation precedent's shape; the master plan's §0b honest
  * inventory): the ELEVEN registers + the 0239 data-only grants block,
- * proven at the migrated head (schema_version 259 — the W-298 pin, the
- * ELEVEN 066 ifrs slots 0249…0259 appended after the growth block).
+ * proven at the migrated head (schema_version 266 — the W-315 pin, the
+ * ELEVEN 066 ifrs slots 0249…0259 + the SEVEN 067 slots 0260…0266
+ * appended after the growth block).
  *
- * - L0 the chain: schema_version 259 (the W-269/W-270/W-271/W-274/
- *   W-275/W-276/W-278/W-279/W-281/W-298 pins) · the journal's THIRTEEN growth
- *   entries (236…248) + the ELEVEN 066 ifrs entries (249…259) · the
+ * - L0 the chain: schema_version 266 (the W-269/W-270/W-271/W-274/
+ *   W-275/W-276/W-278/W-279/W-281/W-298/W-315 pins) · the journal's THIRTEEN
+ *   growth entries (236…248) + the ELEVEN 066 ifrs entries (249…259) + the
+ *   SEVEN 067 entries (260…266) · the
  *   manifest tail parity (the manifest↔journal↔files
  *   law);
  * - L1 the structural floor: the FOUR tenant-scoped registers carry
@@ -270,16 +272,27 @@ describe("PHASE-065 W-268 L0 — the chain + the manifest parity", () => {
   // ELEVEN; this reader's copy lagged the 066 waves, the W-189
   // all-pin-sites law honored at the gates wave (e16's first run RED, the
   // -fixed re-run the proof).
-  it("schema_version 259; erp.schema_version() equals the manifest length; the growth slots sit at the stable positions with the 066 ifrs tail after", async () => {
+  //
+  // PHASE-067 (W-315 — the gates wave, dated 2026-12-20): the chain pins
+  // moved 259 → 266 — the SEVEN 067 slots appended AFTER the 066 ifrs
+  // block (0260_ifrs_combinations … 0265_ifrs_ownership_grants: the
+  // W-302 foundation SIX + 0266_ifrs_structured_reporting_key — the
+  // W-315 key-shape correction, data-only). The growth block stays at the
+  // STABLE positions 235…247, the 066 ifrs block at 248…258, the 067
+  // tail the last SEVEN; this reader's copy lagged the 067 waves (the
+  // W-302 chain bump never re-pinned it), the W-189 all-pin-sites law
+  // honored at the gates wave (e16's first run RED, the -fixed re-run
+  // the proof).
+  it("schema_version 266; erp.schema_version() equals the manifest length; the growth slots sit at the stable positions with the 066+067 ifrs tail after", async () => {
     const su = await superuserClient();
     const state = await su.query<{ v: string }>(
       "SELECT erp.schema_version()::text AS v",
     );
-    expect(Number(state.rows[0]?.v)).toBe(259);
-    // The manifest carries exactly 259 tags — the applied chain is the
+    expect(Number(state.rows[0]?.v)).toBe(266);
+    // The manifest carries exactly 266 tags — the applied chain is the
     // manifest, byte for byte (the manifest↔files parity the migrations
     // spec proves exhaustively; the tail pin here is the growth bind).
-    expect(MIGRATIONS.length).toBe(259);
+    expect(MIGRATIONS.length).toBe(266);
     // The THIRTEEN growth slots at their STABLE positions (235…247):
     expect(MIGRATIONS[235]).toBe("0236_growth_channel");
     expect(MIGRATIONS[236]).toBe("0237_growth_telemetry");
@@ -306,15 +319,24 @@ describe("PHASE-065 W-268 L0 — the chain + the manifest parity", () => {
     expect(MIGRATIONS[256]).toBe("0257_goodwill_annual_test");
     expect(MIGRATIONS[257]).toBe("0258_provision_purposes");
     expect(MIGRATIONS[258]).toBe("0259_ecl_purposes");
+    // The SEVEN 067 ifrs-ownership slots — the chain's current tail
+    // (W-302's SIX + the W-315 0266 key-shape correction):
+    expect(MIGRATIONS[259]).toBe("0260_ifrs_combinations");
+    expect(MIGRATIONS[260]).toBe("0261_ifrs_sbp");
+    expect(MIGRATIONS[261]).toBe("0262_ifrs_db_plans");
+    expect(MIGRATIONS[262]).toBe("0263_ifrs_hyperinflation");
+    expect(MIGRATIONS[263]).toBe("0264_ifrs_xbrl");
+    expect(MIGRATIONS[264]).toBe("0265_ifrs_ownership_grants");
+    expect(MIGRATIONS[265]).toBe("0266_ifrs_structured_reporting_key");
     await su.end();
   });
 
-  it("the journal carries 259 entries — the THIRTEEN growth (idx 236…248) + the ELEVEN 066 ifrs tail (249…259, breakpoints true, version 7)", () => {
+  it("the journal carries 266 entries — the THIRTEEN growth (idx 236…248) + the ELEVEN 066 ifrs (249…259) + the SEVEN 067 tail (260…266, breakpoints true, version 7)", () => {
     const journal = JSON.parse(
       readFileSync(join(process.cwd(), "migrations", "meta", "_journal.json"), "utf8"),
     ) as { entries: { idx: number; tag: string; breakpoints: boolean; version: string }[] };
     const byIdx = new Map(journal.entries.map((entry) => [entry.idx, entry]));
-    expect(journal.entries).toHaveLength(259);
+    expect(journal.entries).toHaveLength(266);
     expect(byIdx.get(236)?.tag).toBe("0236_growth_channel");
     expect(byIdx.get(237)?.tag).toBe("0237_growth_telemetry");
     expect(byIdx.get(238)?.tag).toBe("0238_growth_feedback");
@@ -705,7 +727,11 @@ describe("PHASE-065 W-268 L6 — the 0239 seeds (the zero-drift floor)", () => {
     // reader's copy lagged the 066 ifrs waves, the W-189 all-pin-sites law
     // honored at the gates wave (the full sweep surfaced what the per-wave
     // touched-family gates could not).]
-    expect(rows[0]?.n).toBe(494);
+        // [dated 2026-12-20 — PHASE-067 W-315: the 0265_ifrs_ownership_grants
+    // seed (W-302) landed the NINE ifrs-ownership keys (matrix §3.43)
+    // 494 → 503 — this reader's copy lagged the 067 waves, the W-189
+    // all-pin-sites law honored at the gates wave.]
+    expect(rows[0]?.n).toBe(503);
     for (const key of SIX_KEYS) {
       const found = await su.query<{ key: string }>(
         "SELECT key FROM permissions WHERE key = $1",

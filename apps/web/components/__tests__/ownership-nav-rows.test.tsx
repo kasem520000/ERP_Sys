@@ -11,7 +11,7 @@ import { describe, expect, it } from "vitest";
  * - THE SEVEN DECLARED ROWS: every row carries its route under the
  *   TWENTIETH group `ownership`, its 0265-seeded permission key, and
  *   its feature flag (the SIX ownership rows on `ifrs.ownership`, the
- *   XBRL row on `ifrs.structured-reporting` — both ENTERPRISE-only
+ *   XBRL row on `ifrs.structured_reporting` — both ENTERPRISE-only
  *   entitlements, the closed catalog).
  * - THE GROUP: NAV_GROUPS 19 → 20 (the TWENTIETH group, after ifrs —
  *   the producer → consumer adjacency: the family reads what the
@@ -95,7 +95,7 @@ describe("PHASE-067 W-313 — the ownership & structured-reporting console secti
     }
   });
 
-  it("(b) the SIX ownership rows ride ifrs.ownership (the ENTERPRISE-only closed-catalog flag); the XBRL row rides ifrs.structured-reporting", () => {
+  it("(b) the SIX ownership rows ride ifrs.ownership (the ENTERPRISE-only closed-catalog flag); the XBRL row rides ifrs.structured_reporting", () => {
     const ownershipRows = NAV_ITEMS.filter(
       (item) => item.parentGroup === "ownership" && item.id !== "ownership.xbrl",
     );
@@ -104,7 +104,7 @@ describe("PHASE-067 W-313 — the ownership & structured-reporting console secti
       expect(row.featureKey).toBe("ifrs.ownership");
     }
     const xbrl = NAV_ITEMS.find((item) => item.id === "ownership.xbrl");
-    expect(xbrl!.featureKey).toBe("ifrs.structured-reporting");
+    expect(xbrl!.featureKey).toBe("ifrs.structured_reporting");
     expect(xbrl!.permission).toBe("ifrs.xbrl.manage");
     expect(xbrl!.archetype).toBe("list-search");
   });
@@ -129,7 +129,7 @@ describe("PHASE-067 W-313 — the ownership & structured-reporting console secti
 
     // An entitled + permissioned session: all SEVEN render in order.
     const entitled = resolveNavigation(NAV_ITEMS, {
-      featureKeys: new Set(["ifrs.ownership", "ifrs.structured-reporting"]),
+      featureKeys: new Set(["ifrs.ownership", "ifrs.structured_reporting"]),
       permissions: new Set(OWNERSHIP_PERMISSIONS),
     });
     const group = entitled.groups.find((g) => g.id === "ownership");
@@ -139,7 +139,7 @@ describe("PHASE-067 W-313 — the ownership & structured-reporting console secti
     // An entitled session WITHOUT the nci key: the nci row drops
     // alone, its six sisters stand (the per-key floor).
     const partial = resolveNavigation(NAV_ITEMS, {
-      featureKeys: new Set(["ifrs.ownership", "ifrs.structured-reporting"]),
+      featureKeys: new Set(["ifrs.ownership", "ifrs.structured_reporting"]),
       permissions: new Set([...OWNERSHIP_PERMISSIONS].filter((key) => key !== "ifrs.nci.manage")),
     });
     const partialGroup = partial.groups.find((g) => g.id === "ownership");

@@ -1902,9 +1902,10 @@ export const MIGRATIONS: readonly string[] = [
   // tion.manage · ifrs.nci.manage · ifrs.xbrl.manage · ifrs.xbrl.
   // export — the drift 494 → 503, zero-drift from the first increment,
   // seed = matrix, both sides together) + the TWO enterprise-only
-  // feature flags (ifrs.ownership · ifrs.structured-reporting — the
-  // F1 underscore law at the FIRST authoring) + the role-template
-  // grants (OWNER ALL NINE · ACCOUNTANT the EIGHT manage keys EXCEPT
+  // feature flags (ifrs.ownership · ifrs.structured-reporting —
+  // the hyphen CORRECTED to structured_reporting at 0266, the F1
+  // entitlements key-shape law) + the role-template grants (OWNER
+  // ALL NINE · ACCOUNTANT the EIGHT manage keys EXCEPT
   // ifrs.combinations.approve [the SoD split: the approver ≠ the
   // author] · VIEWER NONE — the disclosure surfaces ride the 066
   // ifrs.disclosures.read key). ENTITY catalog 517 → 528 (ELEVEN
@@ -1918,6 +1919,14 @@ export const MIGRATIONS: readonly string[] = [
   "0263_ifrs_hyperinflation",
   "0264_ifrs_xbrl",
   "0265_ifrs_ownership_grants",
+  // 0266_ifrs_structured_reporting_key — the W-315 full-sweep key-shape
+  // correction (data-only, the 0232 prayer-hints precedent verbatim — the
+  // FOURTH F1 instance: the 0265 'ifrs.structured-reporting' hyphen
+  // refused by ck_entitlements_feature_key_shape; renamed to
+  // structured_reporting on the same enterprise row; drift 503 UNCHANGED
+  // — a feature flag, never a permission key; ENTITY catalog 528
+  // UNCHANGED — zero tables).
+  "0266_ifrs_structured_reporting_key",
 ];
 
 /**

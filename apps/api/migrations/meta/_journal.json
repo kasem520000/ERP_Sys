@@ -1855,6 +1855,13 @@
       "when": 1797621600000,
       "tag": "0265_ifrs_ownership_grants",
       "breakpoints": true
+    },
+    {
+      "idx": 266,
+      "version": "7",
+      "when": 1797621601000,
+      "tag": "0266_ifrs_structured_reporting_key",
+      "breakpoints": true
     }
   ],
   "version": "7"

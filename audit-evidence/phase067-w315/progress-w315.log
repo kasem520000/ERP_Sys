@@ -1,0 +1,224 @@
+[22:07:43] W-315 sweep start — the 528-catalog head (the chain 265, the TEN 067 ifrs-ownership parts folded in: e36–e45)
+[22:07:43] PHASE 0 — the 067 standing set standalone-first (the TEN 067 ifrs-ownership engines + the NINE standing 066 ifrs engines + the FOURTEEN count-bumped families + the NCI-extended inv-026 consolidation suite + the FOUR tenancy neighbors)
+[22:07:53]   standing-combination GREEN:  Tests 13 passed (13)
+[22:08:04]   standing-combination-posting GREEN:  Tests 13 passed (13)
+[22:08:14]   standing-contingent-consideration GREEN:  Tests 10 passed (10)
+[22:08:25]   standing-sbp GREEN:  Tests 13 passed (13)
+[22:08:35]   standing-db-plans GREEN:  Tests 8 passed (8)
+[22:08:45]   standing-actuarial GREEN:  Tests 14 passed (14)
+[22:08:55]   standing-hyperinflation GREEN:  Tests 9 passed (9)
+[22:09:06]   standing-nci GREEN:  Tests 7 passed (7)
+[22:09:19]   standing-xbrl GREEN:  Tests 8 passed (8)
+[22:09:33]   standing-ownership-disclosure-reports GREEN:  Tests 8 passed (8)
+[22:09:43]   standing-related-party GREEN:  Tests 10 passed (10)
+[22:09:54]   standing-grants GREEN:  Tests 15 passed (15)
+[22:10:07]   standing-held-for-sale GREEN:  Tests 19 passed (19)
+[22:10:17]   standing-impairment GREEN:  Tests 15 passed (15)
+[22:10:28]   standing-goodwill GREEN:  Tests 13 passed (13)
+[22:10:38]   standing-provisions GREEN:  Tests 14 passed (14)
+[22:10:48]   standing-going-concern GREEN:  Tests 12 passed (12)
+[22:10:59]   standing-ecl GREEN:  Tests 10 passed (10)
+[22:11:13]   standing-disclosure-reports GREEN:  Tests 8 passed (8)
+[22:11:26]   standing-golden.spec.ts GREEN:  Tests 6 passed (6)
+[22:11:41]   standing-industry-018.spec.ts GREEN:  Tests 11 passed (11)
+[22:11:55]   standing-industry-019.spec.ts GREEN:  Tests 11 passed (11)
+[22:12:09]   standing-depth-reports GREEN:  Tests 10 passed (10)
+[22:12:23]   standing-activity-report GREEN:  Tests 5 passed (5)
+[22:12:38]   standing-reports GREEN:  Tests 6 passed (6)
+[22:12:52]   standing-proof-pack GREEN:  Tests 12 passed (12)
+[22:13:07]   standing-proof-pack GREEN:  Tests 15 passed (15)
+[22:13:21]   standing-cmms-reports GREEN:  Tests 8 passed (8)
+[22:13:35]   standing-reports GREEN:  Tests 7 passed (7)
+[22:13:49]   standing-season-comparison GREEN:  Tests 5 passed (5)
+[22:14:03]   standing-yemen-worksheets GREEN:  Tests 6 passed (6)
+[22:14:17]   standing-quality-reviews-hazards GREEN:  Tests 8 passed (8)
+[22:14:31]   standing-trade-reports GREEN:  Tests 7 passed (7)
+[22:14:41]   standing-inv-026-reconciliation.spec.ts GREEN:  Tests 6 passed (6)
+[22:14:52]   standing-tenancy-provisioning GREEN:  Tests 4 passed (4)
+[22:15:20]   standing-tenancy-http GREEN:  Tests 16 passed (16)
+[22:15:31]   standing-closing-checklist GREEN:  Tests 9 passed (9)
+[22:15:45]   standing-gift-card-liability GREEN:  Tests 4 passed (4)
+[22:15:45] PHASE 1 — the pre-isolation mandate (the NINETEEN standing isolates + isolate-pos-explain, standalone)
+[22:19:45]   isolate-soak GREEN:  Tests 1 passed (1)
+[22:20:11]   isolate-fcm GREEN:  Tests 8 passed (8)
+[22:20:27]   isolate-email GREEN:  Tests 5 passed (5)
+[22:20:37]   isolate-cmms-sweep GREEN:  Tests 4 passed (4)
+[22:20:47]   isolate-quality-sweep GREEN:  Tests 4 passed (4)
+[22:20:58]   isolate-trade-sweep GREEN:  Tests 6 passed (6)
+[22:21:07]   isolate-workflow-sweep GREEN:  Tests 9 passed (9)
+[22:21:17]   isolate-guarantees-sweep GREEN:  Tests 5 passed (5)
+[22:21:27]   isolate-tax-sweep GREEN:  Tests 4 passed (4)
+[22:21:53]   isolate-webhook-sweep GREEN:  Tests 11 passed (11)
+[22:22:04]   isolate-store-import GREEN:  Tests 12 passed (12)
+[22:22:15]   isolate-carrier-poll GREEN:  Tests 8 passed (8)
+[22:22:25]   isolate-bank-feed-fetch GREEN:  Tests 5 passed (5)
+[22:22:35]   isolate-schedule-delivery-sweep GREEN:  Tests 6 passed (6)
+[22:22:46]   isolate-alert-eval-sweep GREEN:  Tests 6 passed (6)
+[22:22:56]   isolate-kpi-snapshot-sweep GREEN:  Tests 4 passed (4)
+[22:23:05]   isolate-retention-sweep GREEN:  Tests 7 passed (7)
+[22:23:15]   isolate-ldap-sync GREEN:  Tests 13 passed (13)
+[22:23:24]   isolate-fraud-eval-sweep GREEN:  Tests 6 passed (6)
+[22:23:33]   isolate-pos-explain GREEN:  Tests 8 passed (8)
+[22:23:33] PHASE 2 — the chain-from-zero proofs (the chain 265 from zero, twice)
+[22:23:41]   chain-from-zero-1 GREEN: CHAIN_265_APPLIED — schema_version=265 · journal=265
+[22:23:48]   chain-from-zero-2 GREEN: CHAIN_265_APPLIED — schema_version=265 · journal=265
+[22:23:48] PHASE 3 — the chunked DB sweep (smoke + a1–a18 + b1–b3 + c1–c2 + d1–d4 + e1-pos-retail + e2-ux-foundation + e3–e8 the 063 localization parts + e9–e15 the 064 AI parts + e16–e26 the 065 growth parts + e27–e35 the 066 ifrs parts + e36–e45 the 067 ifrs-ownership parts)
+[22:24:19]   chunk-smoke GREEN:  Tests 2976 passed (2976)
+[22:24:52]   chunk-a1 GREEN:  Tests 188 passed (188)
+[22:25:35]   chunk-a2 FAILED
+[22:25:55]   chunk-a3 GREEN:  Tests 178 passed (178)
+[22:26:40]   chunk-a4 GREEN:  Tests 144 passed (144)
+[22:27:24]   chunk-a5 FAILED
+[22:28:42]   chunk-a6 FAILED
+[22:29:17]   chunk-a7 GREEN:  Tests 115 passed (115)
+[22:29:36]   chunk-a8 GREEN:  Tests 105 passed (105)
+[22:30:15]   chunk-a9 GREEN:  Tests 140 passed (140)
+[22:30:57]   chunk-a10 GREEN:  Tests 171 passed (171)
+[22:32:30]   chunk-a11 GREEN:  Tests 164 passed | 3 skipped (167)
+[22:32:53]   chunk-a12 GREEN:  Tests 176 passed | 2 skipped (178)
+[22:33:17]   chunk-a13 GREEN:  Tests 204 passed (204)
+[22:33:57]   chunk-a14 FAILED
+[22:34:39]   chunk-a15 GREEN:  Tests 172 passed (172)
+[22:34:59]   chunk-a16 GREEN:  Tests 140 passed (140)
+[22:35:36]   chunk-a17 GREEN:  Tests 156 passed | 2 skipped (158)
+[22:35:55]   chunk-a18 GREEN:  Tests 213 passed (213)
+[22:36:13]   chunk-b1 GREEN:  Tests 111 passed (111)
+[22:36:29]   chunk-b2 GREEN:  Tests 63 passed (63)
+[22:36:41]   chunk-b3 GREEN:  Tests 64 passed (64)
+[22:37:14]   chunk-c1 FAILED
+[22:37:40]   chunk-c2 GREEN:  Tests 15 passed (15)
+[22:37:51]   chunk-d1 GREEN:  Tests 28 passed (28)
+[22:38:02]   chunk-d2 GREEN:  Tests 21 passed (21)
+[22:38:15]   chunk-d3 GREEN:  Tests 23 passed (23)
+[22:38:27]   chunk-d4 GREEN:  Tests 21 passed (21)
+[22:38:44]   e1-pos-retail GREEN:  Tests 60 passed (60)
+[22:38:52]   e2-ux-foundation FAILED
+[22:39:00]   e3-localization-foundation FAILED
+[22:39:10]   e4-season-packs GREEN:  Tests 13 passed (13)
+[22:39:23]   e5-season-comparison GREEN:  Tests 5 passed (5)
+[22:39:33]   e6-islamic-finance GREEN:  Tests 8 passed (8)
+[22:39:42]   e7-islamic-finance-g79 GREEN:  Tests 5 passed (5)
+[22:39:56]   e8-yemen-worksheets GREEN:  Tests 6 passed (6)
+[22:40:04]   e9-ai-foundation FAILED
+[22:40:13]   e10-ai-guardrails GREEN:  Tests 4 passed (4)
+[22:40:25]   e11-ai-copilot GREEN:  Tests 9 passed (9)
+[22:40:35]   e12-ai-ocr GREEN:  Tests 4 passed (4)
+[22:40:45]   e13-ai-intake GREEN:  Tests 4 passed (4)
+[22:40:56]   e14-ai-suggesters GREEN:  Tests 20 passed (20)
+[22:41:10]   e15-ai-assists-report GREEN:  Tests 12 passed (12)
+[22:41:18]   e16-foundation-isolation FAILED
+[22:41:29]   e17-referral-loop FAILED
+[22:41:38]   e18-partner-consent-teeth-program GREEN:  Tests 17 passed (17)
+[22:42:03]   e19-partner-consent-teeth-portal GREEN:  Tests 10 passed (10)
+[22:42:12]   e20-telemetry-privacy GREEN:  Tests 7 passed (7)
+[22:42:21]   e21-health GREEN:  Tests 9 passed (9)
+[22:42:34]   e22-analytics-reconciliation-revenue GREEN:  Tests 4 passed (4)
+[22:42:48]   e23-analytics-reconciliation-adoption GREEN:  Tests 3 passed (3)
+[22:42:57]   e24-campaigns GREEN:  Tests 6 passed (6)
+[22:43:07]   e25-public-surfaces GREEN:  Tests 12 passed (12)
+[22:43:17]   e26-conversion GREEN:  Tests 8 passed (8)
+[22:43:28]   e27-related-party GREEN:  Tests 10 passed (10)
+[22:43:38]   e28-grants GREEN:  Tests 15 passed (15)
+[22:43:52]   e29-held-for-sale GREEN:  Tests 19 passed (19)
+[22:44:03]   e30-impairment GREEN:  Tests 15 passed (15)
+[22:44:13]   e31-goodwill GREEN:  Tests 13 passed (13)
+[22:44:24]   e32-provisions GREEN:  Tests 14 passed (14)
+[22:44:34]   e33-going-concern GREEN:  Tests 12 passed (12)
+[22:44:44]   e34-ecl GREEN:  Tests 10 passed (10)
+[22:44:59]   e35-disclosure-reports GREEN:  Tests 8 passed (8)
+[22:45:09]   e36-combination GREEN:  Tests 13 passed (13)
+[22:45:19]   e37-combination-posting GREEN:  Tests 13 passed (13)
+[22:45:29]   e38-contingent-consideration GREEN:  Tests 10 passed (10)
+[22:45:40]   e39-sbp GREEN:  Tests 13 passed (13)
+[22:45:50]   e40-db-plans GREEN:  Tests 8 passed (8)
+[22:46:00]   e41-actuarial GREEN:  Tests 14 passed (14)
+[22:46:10]   e42-hyperinflation GREEN:  Tests 9 passed (9)
+[22:46:21]   e43-nci GREEN:  Tests 7 passed (7)
+[22:46:34]   e44-xbrl GREEN:  Tests 8 passed (8)
+[22:46:48]   e45-ownership-disclosure-reports GREEN:  Tests 8 passed (8)
+[22:46:48] PHASE 3 failed parts: chunk-a2 chunk-a5 chunk-a6 chunk-a14 chunk-c1 e2-ux-foundation e3-localization-foundation e9-ai-foundation e16-foundation-isolation e17-referral-loop
+[22:46:48] W-298 sweep COMPLETE (phases 0–3) — the unit/CLI battery + typecheck + lint stand in the wave's parts 4–6 (NOT this script's scope)
+[REPAIR RE-RUNS — post-0266, the W-315 catches repaired]
+=== chain-from-zero ×2 re-run (the 266 head + the corrected flag) ===
+  chain-from-zero-1 GREEN: CHAIN_266_APPLIED — schema_version=266 · journal=266
+  chain-from-zero-2 GREEN: CHAIN_266_APPLIED — schema_version=266 · journal=266
+=== the affected parts re-run (a2 a5 a6 a14 c1 e2 e3 e9 e16 e17) ===
+  chunk-a2 STILL FAILED
+  chunk-a5 GREEN:       Tests  156 passed (156)
+  chunk-a6 GREEN:       Tests  190 passed (190)
+  chunk-a14 GREEN:       Tests  155 passed | 2 skipped (157)
+  chunk-c1 GREEN:       Tests  70 passed (70)
+  e2-ux-foundation GREEN:       Tests  21 passed (21)
+  e3-localization-foundation GREEN:       Tests  18 passed (18)
+  e9-ai-foundation GREEN:       Tests  16 passed (16)
+  e16-foundation-isolation GREEN:       Tests  18 passed (18)
+  e17-referral-loop GREEN:       Tests  14 passed (14)
+=== the a2/a14 second re-run (the readonly-sweep fixture + the api-key pin + chromium-1248) ===
+  chunk-a2 GREEN:       Tests  146 passed (146)
+  chunk-a14 GREEN:       Tests  157 passed (157)
+[23:03:21] PART 4 — the unit battery (8 packages, serial)
+[23:05:11]   battery-api FAILED (exit=1 summary=1)
+[23:08:51]   battery-web GREEN:  Test Files 199 passed (199) ·  Tests 1179 passed (1179)
+[23:09:22]   battery-mobile GREEN:  Test Files 28 passed (28) ·  Tests 398 passed (398)
+[23:09:28]   battery-desktop GREEN:  Test Files 16 passed (16) ·  Tests 274 passed (274)
+[23:09:30]   battery-contracts GREEN:  Test Files 3 passed (3) ·  Tests 73 passed (73)
+[23:09:34]   battery-ui GREEN:  Test Files 3 passed (3) ·  Tests 48 passed (48)
+[23:09:36]   battery-domain-core GREEN:  Test Files 6 passed (6) ·  Tests 38 passed (38)
+[23:09:39]   battery-sync-core GREEN:  Test Files 5 passed (5) ·  Tests 36 passed (36)
+[23:09:39] PART 4 COMPLETE — the battery (8 packages)
+[23:17:47]   battery-api GREEN (the post-pin-fix re-run):  Test Files  188 passed (188) ·       Tests  2534 passed (2534)
+[23:19:08] PART 5 — typecheck 8/8 + lint 8/8 (turbo --concurrency=1 --force, the preview-stopped gates window)
+--- typecheck ---
+typecheck FAILED
+--- lint ---
+lint EXIT=0
+ Tasks:    7 successful, 8 total
+ Tasks:    8 successful, 8 total
+--- typecheck re-run (NODE_OPTIONS=--max-old-space-size=2560, the heap law) ---
+typecheck EXIT=0
+ Tasks:    8 successful, 8 total
+[23:27:30] PART 6 — the standing CLIs + the three boundary negatives
+[23:27:31]   cli-docs GREEN — 35/35: 
+[23:27:32]   cli-id-ledger GREEN — 0 errors + self-test: [check-id-ledger] implemented: G 87 · INV 45 · BR 116 | reservations: 11 phases, 0 ids | phase docs scanned: 68 (95 claim ids, 2517 reference ids)
+[23:27:33]   cli-id-ledger-selftest GREEN
+[23:27:33]   cli-drift GREEN — 503 = 503: 
+[23:27:34]   cli-i18n GREEN — 12,267 = 12,267: == i18n key parity: ar=12267 keys, en=12267 keys ==
+[23:27:35]   cli-mobile-i18n GREEN — 371 = 371: == mobile i18n parity: ar=371 keys, en=371 keys ==
+[23:27:50]   cli-depcruise FAILED — 0 violations
+[23:27:50]   cli-deps GREEN — 0 prod violations: 
+[23:27:51]   cli-observability GREEN — 19/11/37: redaction: fail-closed serializer present (REDACT_PATHS + pino redact censor)
+[23:27:52]   cli-desktop-shell GREEN — PASS: check:desktop-shell: PASS — shell sources structurally valid
+[23:27:53]   cli-mobile-shell GREEN — PASS: check:mobile-shell: PASS — mobile shell + screen surface structurally valid
+[23:27:53]   cli-mobile-tokens GREEN — 130/130 + 50/50: == mobile token derivations: 50/50 ==
+[23:27:54]   cli-token-contrast GREEN — all AA: 
+[23:27:54]   cli-no-fabricated-rates GREEN — 0 literals: 
+[23:27:55]   cli-manifests GREEN — 13/13: 
+[23:27:56]   cli-capabilities GREEN — rows PASS: rows: PASS 25 · DEFERRED 3 · n/a 20 — cells: PASS 42 · DEFERRED 8 (annotated 0 + matrix-derived 8) · online-only 22 · — 120
+[23:27:56]   cli-ui-catalog GREEN — 39↔62 parity: == ui catalog coverage: 39 component exports ↔ 62 catalog rows ==
+[23:27:56]   cli-history-secrets — the 6-slice scan + the finalize
+[23:45:20]   cli-history-secrets-finalize GREEN: check-history-secrets: sampled (last 200 + 21 tag anchors) — 213/697 commits across all refs (RESUMED across 213 slice-scanned commits, coverage asserted EXACT) check-history-secrets: 0 violation(s) · 17232 allowlisted fixture hit(s) across 13 documented allowlist paths 
+[23:45:21]   route-permissions-recount GREEN: the xbrl family route rows: 10 (expect 10 UNCHANGED — the W-311 ten) SESSION_ROUTES rows: 74 (UNCHANGED) 
+[23:45:21] PART 6b — the three boundary negatives (each must correctly REJECT its fixture)
+[23:45:22]   boundary-negative-test GREEN (the checker rejects its violating fixture)
+[23:45:23]   boundary-negative-i18n GREEN (the i18n parity checker fails its drifting fixture)
+[23:45:26]   boundary-negative-ui GREEN (all four UI rules fail their fixtures)
+[23:45:26] PART 6 COMPLETE — the standing CLIs + the boundary negatives
+=== the cycle-cut affected-family re-runs (the statements decoupling — the W-189 parts law) ===
+  cyclefix-golden GREEN:  Tests 6 passed (6)
+  cyclefix-xbrl GREEN:  Tests 8 passed (8)
+  cyclefix-ownership-disclosure-reports GREEN:  Tests 8 passed (8)
+  cyclefix-held-for-sale GREEN:  Tests 19 passed (19)
+  cyclefix-intangibles-eps GREEN:  Tests 9 passed (9)
+  cyclefix-proof-pack GREEN:  Tests 12 passed (12)
+  cyclefix-ga-full-load GREEN:  Tests 13 passed (13)
+  battery-api re-run (the post-cut plane):  Test Files 188 passed · Tests 2534 passed
+=== the final-tree writer-spec re-proves (the post-rename/post-cut tree — the TEN 067 suites each green exactly-once on the FINAL tree) ===
+  cyclefix-combination GREEN:  Tests 13 passed (13)
+  cyclefix-combination-posting GREEN:  Tests 13 passed (13)
+  cyclefix-contingent-consideration GREEN:  Tests 10 passed (10)
+  cyclefix-sbp GREEN:  Tests 13 passed (13)
+  cyclefix-db-plans GREEN:  Tests 8 passed (8)
+  cyclefix-actuarial GREEN:  Tests 14 passed (14)
+  cyclefix-hyperinflation GREEN:  Tests 9 passed (9)
+  cyclefix-nci GREEN:  Tests 7 passed (7)
+  (xbrl 8/8 + ownership-disclosure-reports 8/8 above — the TEN together)

@@ -421,7 +421,11 @@ describe("PHASE-062 W-209 U7 — the 0228 seeds (the EIGHT keys + the FOUR flags
     // reader's copy lagged the 066 ifrs waves, the W-189 all-pin-sites law
     // honored at the gates wave (the full sweep surfaced what the per-wave
     // touched-family gates could not).]
-    expect(rows[0]?.n).toBe(494);
+        // [dated 2026-12-20 — PHASE-067 W-315: the 0265_ifrs_ownership_grants
+    // seed (W-302) landed the NINE ifrs-ownership keys (matrix §3.43)
+    // 494 → 503 — this reader's copy lagged the 067 waves, the W-189
+    // all-pin-sites law honored at the gates wave.]
+    expect(rows[0]?.n).toBe(503);
     for (const key of EIGHT_KEYS) {
       const found = await su.query<{ key: string }>(
         "SELECT key FROM permissions WHERE key = $1",

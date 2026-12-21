@@ -1,0 +1,5 @@
+
+> erp-platform@0.1.0 check:deps /home/z/ERP_Sys
+> tsx scripts/check-deps.ts
+
+check-deps: 11 manifests scanned · 0 prod violations · 0 dev warnings

@@ -41,6 +41,18 @@ contracts), not computed opinions floating beside the books.
    `consolidation_groups`, `group_entities`, `elimination_entries`, `consolidation_runs`
    ([../../database/ENTITY_CATALOG.md](../../database/ENTITY_CATALOG.md),
    [../../EXPANSION_REGISTER.md](../../EXPANSION_REGISTER.md) §C).
+7. **Non-controlling-interest presentation is additive over this machinery (PHASE-067,
+   CR-43 / IFRS 10·IFRS 3, L2-16).** The `group_entities` OWNERSHIP EXTENSION —
+   `nci_percentage` + `ownership_evidence` + `ownership_formalized_at`, ALL NULL landing
+   (the additive-only ALTER, the 0250 assets precedent; CHECK 0 < p ≤ 1 when set) — carries
+   the per-member ownership register; the NCI share of profit and equity renders in the
+   consolidated statements as a presentation split over the SAME Σ members − eliminations
+   fold (INV-026 cited, never re-numbered), and the PARTIAL goodwill election at
+   acquisition computes the acquirer's share with the NCI complement on its own
+   `NCI_EQUITY` leg (the complement law) — the goodwill itself stays in the PHASE-066
+   `goodwill_records` register (D-07), never a second goodwill register; the IFRS 3
+   acquisition-time elimination entry rides the `CONSOLIDATION_ADJUSTMENT` purpose — the
+   034 `INVESTMENT_EQUITY` kind's ONLY legal purpose, extended never replaced (D-10).
 
 ## Alternatives considered
 

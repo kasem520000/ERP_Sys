@@ -34,7 +34,7 @@
  *   residue)
  *
  * THE GATES: every route rides the 0265-seeded family flag
- * ifrs.structured-reporting (the structured-reporting family's
+ * ifrs.structured_reporting (the structured-reporting family's
  * closed-catalog flag — ENTERPRISE, consumed never re-registered) + the
  * 0265-seeded keys ifrs.xbrl.manage (the mapping + the generation +
  * the boards) and ifrs.xbrl.export (the export act alone — the least
@@ -70,7 +70,10 @@ import { XbrlService } from "../application/xbrl-service";
 
 /** The 0265-seeded family keys (CONSUMED never re-registered — the
  * drift 503 stays). */
-export const IFRS_STRUCTURED_REPORTING_FEATURE_FLAG = "ifrs.structured-reporting";
+export const IFRS_STRUCTURED_REPORTING_FEATURE_FLAG = "ifrs.structured_reporting";
+// (the 0266 key-shape correction — the 0265 hyphen renamed at the W-315
+// full sweep, the FOURTH F1 instance [the 0232 precedent]: the entitlements
+// key-shape floor admits underscore segments only)
 export const IFRS_XBRL_MANAGE_KEY = "ifrs.xbrl.manage";
 export const IFRS_XBRL_EXPORT_KEY = "ifrs.xbrl.export";
 

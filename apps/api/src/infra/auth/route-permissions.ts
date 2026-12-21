@@ -12084,7 +12084,7 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
   // (matrix §3.43: OWNER + ACCOUNTANT — the D-12 tenant-plane
   // accountant-work law); the export row alone on the 0265-seeded
   // ifrs.xbrl.export key (the least surface that can produce the
-  // artifact); every route family-gated on ifrs.structured-reporting
+  // artifact); every route family-gated on ifrs.structured_reporting
   // (ENTERPRISE). ROUTE_PERMISSIONS 1,963 → 1,973 (+10 — this wave's
   // family; the standing pin sites re-anchored in the SAME increment).
   {

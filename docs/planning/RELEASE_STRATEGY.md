@@ -1,6 +1,6 @@
 # Release Strategy
 
-> **Status:** STABLE · **Owner:** Platform Architecture · **Updated:** 2026-11-10 (Blueprint v3.0 wave tiers)
+> **Status:** STABLE · **Owner:** Platform Architecture · **Updated:** 2026-12-20 (PHASE-067 W-315 — the v3.1 IFRS depth rider extended: PHASE-067 [CR-43, Wave 4/Stage 15 by the register's own stage mapping] delivered through its full local gates at the 265-chain/528-catalog head — the W-316/W-317 closure carries the completion report + the triple flip + the archive `ERP_PLATFORM_PHASE067.zip` + the tag `phase/067`; the ownership family rides the tiered feature flags `ifrs.ownership` + `ifrs.structured_reporting`, both enterprise-only — the phase doc §4's own letter) · 2026-11-10 (Blueprint v3.0 wave tiers)
 
 ## Release tiers and definitions
 

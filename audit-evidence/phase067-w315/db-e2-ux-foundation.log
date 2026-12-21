@@ -1,0 +1,151 @@
+
+> @erp/api@0.1.0 test:db /home/z/ERP_Sys/apps/api
+> vitest run --config vitest.db.config.ts src/__db__/ux/ux-foundation.db.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... 
+ok
+
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-20 22:53:29.678 UTC [4864] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-20 22:53:29.678 UTC [4864] LOG:  listening on IPv6 address "::1", port 41665
+2026-12-20 22:53:29.678 UTC [4864] LOG:  listening on IPv4 address "127.0.0.1", port 41665
+
+2026-12-20 22:53:29.678 UTC [4864] LOG:  listening on Unix socket "/tmp/.s.PGSQL.41665"
+
+2026-12-20 22:53:29.680 UTC [4867] LOG:  database system was shut down at 2026-12-20 22:53:29 UTC
+
+2026-12-20 22:53:29.681 UTC [4864] LOG:  database system is ready to accept connections
+
+2026-12-20 22:53:35.249 UTC [4947] ERROR:  new row for relation "notifications" violates check constraint "ck_notifications_category_values"
+2026-12-20 22:53:35.249 UTC [4947] DETAIL:  Failing row contains (62000001-0000-4000-8000-000000000063, 11111111-1111-1111-1111-111111111111, 2026-12-20 22:53:35.248909+00, 2026-12-20 22:53:35.248909+00, 1, 62000000-0000-4000-8000-000000000062, bogus, info, {"ar": "تجربة", "en": "probe"}, {}, null, null, null, null, null, null, null).
+2026-12-20 22:53:35.249 UTC [4947] STATEMENT:  INSERT INTO notifications (id, tenant_id, user_id, category, severity, title, body)
+	         VALUES ('62000001-0000-4000-8000-000000000063', $1, $2, 'bogus', 'info',
+	                 '{"ar":"تجربة","en":"probe"}'::jsonb, '{}'::jsonb)
+
+2026-12-20 22:53:35.250 UTC [4947] ERROR:  new row for relation "notification_prefs" violates check constraint "ck_notification_prefs_category_values"
+2026-12-20 22:53:35.250 UTC [4947] DETAIL:  Failing row contains (62000002-0000-4000-8000-000000000063, 11111111-1111-1111-1111-111111111111, 2026-12-20 22:53:35.250332+00, 2026-12-20 22:53:35.250332+00, 1, 62000000-0000-4000-8000-000000000062, bogus, t, t).
+2026-12-20 22:53:35.250 UTC [4947] STATEMENT:  INSERT INTO notification_prefs (id, tenant_id, user_id, category)
+	         VALUES ('62000002-0000-4000-8000-000000000063', $1, $2, 'bogus')
+
+2026-12-20 22:53:35.261 UTC [4948] ERROR:  new row for relation "user_ui_preferences" violates check constraint "ck_user_ui_preferences_theme_values"
+2026-12-20 22:53:35.261 UTC [4948] DETAIL:  Failing row contains (62000003-0000-4000-8000-000000000063, 11111111-1111-1111-1111-111111111111, 2026-12-20 22:53:35.260927+00, 2026-12-20 22:53:35.260927+00, 1, 62000000-0000-4000-8000-000000000062, neon, western, comfortable, null, [], {}, dual).
+2026-12-20 22:53:35.261 UTC [4948] STATEMENT:  INSERT INTO user_ui_preferences (id, tenant_id, user_id, theme)
+	         VALUES ('62000003-0000-4000-8000-000000000063', $1, $2, 'neon')
+
+2026-12-20 22:53:35.261 UTC [4948] ERROR:  duplicate key value violates unique constraint "uq_user_ui_preferences_user"
+2026-12-20 22:53:35.261 UTC [4948] DETAIL:  Key (user_id)=(62000000-0000-4000-8000-000000000062) already exists.
+2026-12-20 22:53:35.261 UTC [4948] STATEMENT:  INSERT INTO user_ui_preferences (id, tenant_id, user_id)
+	         VALUES ('62000003-0000-4000-8000-000000000064', $1, $2)
+
+2026-12-20 22:53:35.270 UTC [4949] ERROR:  new row for relation "bulk_operations" violates check constraint "ck_bulk_operations_progress_floor"
+2026-12-20 22:53:35.270 UTC [4949] DETAIL:  Failing row contains (62000004-0000-4000-8000-000000000063, 11111111-1111-1111-1111-111111111111, 2026-12-20 22:53:35.270715+00, 2026-12-20 22:53:35.270715+00, 1, 62000000-0000-4000-8000-000000000062, sales.invoices.approve, sales.invoices, [], {}, pending, 6, 5, [], null, null, null, null).
+2026-12-20 22:53:35.270 UTC [4949] STATEMENT:  INSERT INTO bulk_operations (id, tenant_id, created_by, op, surface_key, target_ids,
+	           progress_done, progress_total)
+	         VALUES ('62000004-0000-4000-8000-000000000063', $1, $2, 'sales.invoices.approve',
+	           'sales.invoices', '[]'::jsonb, 6, 5)
+
+2026-12-20 22:53:35.271 UTC [4949] ERROR:  new row for relation "bulk_operations" violates check constraint "ck_bulk_operations_finished_shape"
+2026-12-20 22:53:35.271 UTC [4949] DETAIL:  Failing row contains (62000004-0000-4000-8000-000000000064, 11111111-1111-1111-1111-111111111111, 2026-12-20 22:53:35.271377+00, 2026-12-20 22:53:35.271377+00, 1, 62000000-0000-4000-8000-000000000062, sales.invoices.approve, sales.invoices, [], {}, pending, 0, 0, [], null, null, null, 2026-12-20 22:53:35.271377+00).
+2026-12-20 22:53:35.271 UTC [4949] STATEMENT:  INSERT INTO bulk_operations (id, tenant_id, created_by, op, surface_key, target_ids, status, finished_at)
+	         VALUES ('62000004-0000-4000-8000-000000000064', $1, $2, 'sales.invoices.approve',
+	           'sales.invoices', '[]'::jsonb, 'pending', now())
+
+2026-12-20 22:53:35.294 UTC [4950] ERROR:  new row for relation "print_events" violates check constraint "ck_print_events_reprint_reason"
+2026-12-20 22:53:35.294 UTC [4950] DETAIL:  Failing row contains (62000005-0000-4000-8000-000000000062, 11111111-1111-1111-1111-111111111111, 2026-12-20 22:53:35.293452+00, 2026-12-20 22:53:35.293452+00, 1, 62000000-0000-4000-8000-000000000062, REPRINT, invoice, 11111111-1111-1111-1111-111111111111, null, null, {}).
+2026-12-20 22:53:35.294 UTC [4950] STATEMENT:  INSERT INTO print_events (id, tenant_id, printed_by, kind, document_type, document_id)
+	         VALUES ('62000005-0000-4000-8000-000000000062', $1, $2, 'REPRINT', 'invoice', $3)
+
+2026-12-20 22:53:35.305 UTC [4951] ERROR:  duplicate key value violates unique constraint "uq_document_drafts_key"
+2026-12-20 22:53:35.305 UTC [4951] DETAIL:  Key (tenant_id, user_id, surface_key, entity_id)=(11111111-1111-1111-1111-111111111111, 62000000-0000-4000-8000-000000000062, sales.invoices.new, null) already exists.
+2026-12-20 22:53:35.305 UTC [4951] STATEMENT:  INSERT INTO document_drafts (id, tenant_id, user_id, surface_key, entity_id, payload)
+	         VALUES ('62000006-0000-4000-8000-000000000063', $1, $2, 'sales.invoices.new', NULL, '{}'::jsonb)
+
+2026-12-20 22:53:35.312 UTC [4952] ERROR:  new row for relation "onboarding_checklist_states" violates check constraint "ck_onboarding_item_shape"
+2026-12-20 22:53:35.312 UTC [4952] DETAIL:  Failing row contains (62000007-0000-4000-8000-000000000062, 11111111-1111-1111-1111-111111111111, 2026-12-20 22:53:35.311908+00, 2026-12-20 22:53:35.311908+00, 1, 62000000-0000-4000-8000-000000000062, t, null, f, null, f, null, null).
+2026-12-20 22:53:35.312 UTC [4952] STATEMENT:  INSERT INTO onboarding_checklist_states (id, tenant_id, user_id, item_created)
+	         VALUES ('62000007-0000-4000-8000-000000000062', $1, $2, true)
+
+2026-12-20 22:53:35.313 UTC [4952] ERROR:  new row for relation "onboarding_checklist_states" violates check constraint "ck_onboarding_completed_shape"
+2026-12-20 22:53:35.313 UTC [4952] DETAIL:  Failing row contains (62000007-0000-4000-8000-000000000063, 11111111-1111-1111-1111-111111111111, 2026-12-20 22:53:35.313213+00, 2026-12-20 22:53:35.313213+00, 1, 62000000-0000-4000-8000-000000000062, f, null, f, null, f, null, 2026-12-20 22:53:35.313213+00).
+2026-12-20 22:53:35.313 UTC [4952] STATEMENT:  INSERT INTO onboarding_checklist_states (id, tenant_id, user_id, completed_at)
+	         VALUES ('62000007-0000-4000-8000-000000000063', $1, $2, now())
+
+2026-12-20 22:53:35.320 UTC [4953] ERROR:  new row for relation "changelog_entries" violates check constraint "ck_changelog_entries_published_shape"
+2026-12-20 22:53:35.320 UTC [4953] DETAIL:  Failing row contains (62000008-0000-4000-8000-000000000062, 11111111-1111-1111-1111-111111111111, 2026-12-20 22:53:35.319441+00, 2026-12-20 22:53:35.319441+00, 1, null, 1.0.0, {"ar": "إصدار", "en": "Release"}, {}, null, t, null).
+2026-12-20 22:53:35.320 UTC [4953] STATEMENT:  INSERT INTO changelog_entries (id, tenant_id, entry_version, title, is_published)
+	         VALUES ('62000008-0000-4000-8000-000000000062', $1, '1.0.0',
+	           '{"ar":"إصدار","en":"Release"}'::jsonb, true)
+
+2026-12-20 22:53:35.321 UTC [4953] ERROR:  new row for relation "problem_reports" violates check constraint "ck_problem_reports_resolved_shape"
+2026-12-20 22:53:35.321 UTC [4953] DETAIL:  Failing row contains (62000009-0000-4000-8000-000000000062, 11111111-1111-1111-1111-111111111111, 2026-12-20 22:53:35.320774+00, 2026-12-20 22:53:35.320774+00, 1, 62000000-0000-4000-8000-000000000062, /sales/invoices, null, {}, button stuck, null, RESOLVED, null, null).
+2026-12-20 22:53:35.321 UTC [4953] STATEMENT:  INSERT INTO problem_reports (id, tenant_id, user_id, screen_route, description, status)
+	         VALUES ('62000009-0000-4000-8000-000000000062', $1, $2, '/sales/invoices', 'button stuck', 'RESOLVED')
+
+2026-12-20 22:53:35.350 UTC [4957] ERROR:  new row violates row-level security policy for table "record_comments"
+2026-12-20 22:53:35.350 UTC [4957] STATEMENT:  INSERT INTO record_comments (id, tenant_id, created_by, record_type, record_id, body)
+	         VALUES ('6200000a-0000-4000-8000-000000000063', $1, $2, 'sales_invoice', $3, 'injected')
+
+ ✓ src/__db__/ux/ux-foundation.db.spec.ts (21 tests) 330ms
+
+ Test Files  1 passed (1)
+      Tests  21 passed (21)
+   Start at  22:53:28
+   Duration  7.01s (transform 95ms, setup 0ms, collect 110ms, tests 330ms, environment 0ms, prepare 53ms)
+
+2026-12-20 22:53:35.521 UTC [4864] LOG:  received fast shutdown request
+2026-12-20 22:53:35.521 UTC [4864] LOG:  aborting any active transactions
+2026-12-20 22:53:35.523 UTC [4864] LOG:  background worker "logical replication launcher" (PID 4870) exited with exit code 1
+2026-12-20 22:53:35.523 UTC [4865] LOG:  shutting down
+2026-12-20 22:53:35.523 UTC [4865] LOG:  checkpoint starting: shutdown immediate
+
+2026-12-20 22:53:35.555 UTC [4865] LOG:  checkpoint complete: wrote 4193 buffers (25.6%); 0 WAL file(s) added, 0 removed, 3 recycled; write=0.018 s, sync=0.013 s, total=0.032 s; sync files=4187, longest=0.001 s, average=0.001 s; distance=44177 kB, estimate=44177 kB; lsn=0/4002F40, redo lsn=0/4002F40
+
+2026-12-20 22:53:35.563 UTC [4864] LOG:  database system is shut down
+
+EXIT=0 VERDICT=GREEN(exit=0 summary=0)

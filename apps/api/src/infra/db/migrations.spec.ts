@@ -999,9 +999,13 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // enterprise-only feature flags ifrs.ownership + ifrs.
     // structured-reporting + the role-template grants: OWNER ALL
     // NINE · ACCOUNTANT the EIGHT manage keys EXCEPT ifrs.
-    // combinations.approve [the SoD split] · VIEWER NONE). The
-    // pin-site law honored in THIS increment.
-    expect(files.at(-1)?.tag).toBe("0265_ifrs_ownership_grants");
+    // combinations.approve [the SoD split] · VIEWER NONE) · 0266 the
+    // W-315 key-shape correction (data-only: the 0265 'ifrs.
+    // structured-reporting' hyphen renamed structured_reporting on
+    // the same enterprise row — the entitlements key-shape floor, the
+    // FOURTH F1 instance, the 0232 precedent; the NINE permission
+    // keys UNCHANGED). The pin-site law honored in THIS increment.
+    expect(files.at(-1)?.tag).toBe("0266_ifrs_structured_reporting_key");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {

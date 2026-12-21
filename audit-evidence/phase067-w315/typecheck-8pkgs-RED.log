@@ -1,0 +1,81 @@
+
+Attention:
+Turborepo now collects completely anonymous telemetry regarding usage.
+This information is used to shape the Turborepo roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://turborepo.dev/docs/telemetry
+
+
+   • turbo 2.11.10
+   • Packages in scope: @erp/api, @erp/config, @erp/contracts, @erp/desktop, @erp/domain-core, @erp/mobile, @erp/sync-core, @erp/ui, @erp/web
+   • Running typecheck in 9 packages
+   • Remote caching disabled
+
+@erp/contracts:typecheck: cache bypass, force executing 64efd34dfc045022
+@erp/contracts:typecheck: 
+@erp/contracts:typecheck: > @erp/contracts@0.1.0 typecheck /home/z/ERP_Sys/packages/contracts
+@erp/contracts:typecheck: > tsc --noEmit -p tsconfig.json
+@erp/contracts:typecheck: 
+@erp/mobile:typecheck: cache bypass, force executing 266f090975f3d287
+@erp/mobile:typecheck: 
+@erp/mobile:typecheck: > @erp/mobile@0.1.0 typecheck /home/z/ERP_Sys/apps/mobile
+@erp/mobile:typecheck: > tsc --noEmit -p tsconfig.json
+@erp/mobile:typecheck: 
+@erp/domain-core:typecheck: cache bypass, force executing 7e38c9a998546bb3
+@erp/domain-core:typecheck: 
+@erp/domain-core:typecheck: > @erp/domain-core@0.1.0 typecheck /home/z/ERP_Sys/packages/domain-core
+@erp/domain-core:typecheck: > tsc --noEmit -p tsconfig.json
+@erp/domain-core:typecheck: 
+@erp/web:typecheck: cache bypass, force executing 5ca3e6b2cba49818
+@erp/web:typecheck: 
+@erp/web:typecheck: > @erp/web@0.1.0 typecheck /home/z/ERP_Sys/apps/web
+@erp/web:typecheck: > tsc --noEmit -p tsconfig.json
+@erp/web:typecheck: 
+@erp/desktop:typecheck: cache bypass, force executing e1bef8be22ae0ca7
+@erp/desktop:typecheck: 
+@erp/desktop:typecheck: > @erp/desktop@0.1.0 typecheck /home/z/ERP_Sys/apps/desktop
+@erp/desktop:typecheck: > tsc --noEmit -p tsconfig.json
+@erp/desktop:typecheck: 
+@erp/ui:typecheck: cache bypass, force executing 9ec2a80ddfdcc6b7
+@erp/ui:typecheck: 
+@erp/ui:typecheck: > @erp/ui@1.0.0 typecheck /home/z/ERP_Sys/packages/ui
+@erp/ui:typecheck: > tsc --noEmit -p tsconfig.json
+@erp/ui:typecheck: 
+@erp/sync-core:typecheck: cache bypass, force executing 1756ae9557dd146c
+@erp/sync-core:typecheck: 
+@erp/sync-core:typecheck: > @erp/sync-core@0.1.0 typecheck /home/z/ERP_Sys/packages/sync-core
+@erp/sync-core:typecheck: > tsc --noEmit -p tsconfig.json
+@erp/sync-core:typecheck: 
+@erp/api:typecheck: cache bypass, force executing 690486145d49aa0c
+@erp/api:typecheck: 
+@erp/api:typecheck: > @erp/api@0.1.0 typecheck /home/z/ERP_Sys/apps/api
+@erp/api:typecheck: > tsc --noEmit -p tsconfig.json
+@erp/api:typecheck: 
+@erp/api:typecheck: 
+@erp/api:typecheck: <--- Last few GCs --->
+@erp/api:typecheck: 
+@erp/api:typecheck: [20979:0x7cca000]    61000 ms: Scavenge 2007.4 (2024.0) -> 2000.9 (2024.7) MB, pooled: 0 MB, 2.06 / 0.00 ms  (average mu = 0.354, current mu = 0.366) allocation failure; 
+@erp/api:typecheck: [20979:0x7cca000]    62932 ms: Mark-Compact (reduce) 2012.7 (2029.2) -> 2002.5 (2012.5) MB, pooled: 0 MB, 69.07 / 0.00 ms  (+ 1767.0 ms in 184 steps since start of marking, biggest step 39.4 ms, walltime since start of marking 1932 ms) (average mu = 0.317
+@erp/api:typecheck: FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory
+@erp/api:typecheck: ----- Native stack trace -----
+@erp/api:typecheck: 
+@erp/api:typecheck:  1: 0x9389d0  [node]
+@erp/api:typecheck:  2: 0x75c676 node::OOMErrorHandler(char const*, v8::OOMDetails const&) [node]
+@erp/api:typecheck:  3: 0xc96bb0  [node]
+@erp/api:typecheck:  4: 0xc96c9f  [node]
+@erp/api:typecheck:  5: 0xf3aeb5  [node]
+@erp/api:typecheck:  6: 0xf3aee2  [node]
+@erp/api:typecheck:  7: 0xf3b1d2  [node]
+@erp/api:typecheck:  8: 0xf4b6ca  [node]
+@erp/api:typecheck:  9: 0xf4fa70  [node]
+@erp/api:typecheck: 10: 0x19ee761  [node]
+@erp/api:typecheck: Aborted
+@erp/api:typecheck:  ELIFECYCLE  Command failed with exit code 134.
+@erp/api#typecheck:  ERROR  command (/home/z/ERP_Sys/apps/api) /home/z/.local/bin/pnpm run typecheck exited (134)
+
+ Tasks:    7 successful, 8 total
+Cached:    0 cached, 8 total
+  Time:    1m58.579s 
+Failed:    @erp/api#typecheck
+
+ ERROR  run failed: command  exited (134)

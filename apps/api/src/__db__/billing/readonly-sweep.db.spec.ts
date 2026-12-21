@@ -228,12 +228,20 @@ beforeAll(async () => {
   // entitlements — an entitled-but-lapsed tenant, the sweep's subject.
   // PHASE-015 T6 adds `industry.template_switching` to that set (the
   // business plan grants the engine but not the switching add-on).
+  // PHASE-067 W-315 adds the TWO ownership-family flags to the same set:
+  // `ifrs.ownership` + `ifrs.structured_reporting` are ENTERPRISE-only (the
+  // phase doc §4's own letter — the 067 routes' feature guard would fire
+  // before the READ-ONLY interceptor otherwise, caught by this wave's
+  // full sweep: the 38-route first-run RED, the fixture extension the
+  // same entitled-but-lapsed mechanism this block documents).
   {
     const suEntitlements = await superuserClient();
     for (const featureKey of [
       "inventory.reservations",
       "items.composite_products",
       "industry.template_switching",
+      "ifrs.ownership",
+      "ifrs.structured_reporting",
     ]) {
       await suEntitlements.query(
         `INSERT INTO entitlements (id, tenant_id, feature_key, source, expires_at)

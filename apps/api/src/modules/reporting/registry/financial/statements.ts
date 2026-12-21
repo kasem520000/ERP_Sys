@@ -26,7 +26,32 @@ import {
   moneyCol,
   source,
 } from "../kit";
-import { reportingServices } from "../services";
+// PHASE-067 W-315 (the depcruise no-circular closure gate — the
+// DEPENDENCY_RULES §2.1 "moves down" law, the W-189 ReportingCoreModule
+// precedent): this file previously imported the registry facade
+// (`../services`) for its run functions' sibling queries — a cycle root
+// once the 067 XBRL layer (ifrs/application/xbrl-service.ts, a legitimate
+// ifrs→reporting consumer of these three statement contracts) landed: the
+// facade pulls every registry query family incl. the ownership disclosure
+// queries which import the ifrs services, closing the loop
+// statements → facade → ownership-queries → xbrl-service → statements.
+// The shared responsibility moves DOWN: the three sibling query services
+// the runs need (StatementQueries + GlQueries from accounting, EpsService
+// from tax — all lower-layer application services, the same construction
+// the facade itself uses) are constructed here directly. The facade edge
+// is gone; the contracts stay the public surface.
+import { StatementQueries } from "../../../accounting/application/statement-queries";
+import { GlQueries } from "../../../accounting/application/gl-queries";
+import { EpsService } from "../../../tax/application/eps-service";
+import { AuditService } from "../../../audit/api/audit";
+import { DrizzleAuditStore } from "../../../audit/infrastructure/drizzle-audit.store";
+
+const statementQueries = new StatementQueries();
+const glQueries = new GlQueries();
+const epsQueries = new EpsService(
+  new AuditService(new DrizzleAuditStore()),
+  new StatementQueries(),
+);
 
 /**
  * PHASE-013 T8 · the financial statement contracts (REPORT_CATALOG §1):
@@ -124,7 +149,7 @@ export const trialBalanceContract = defineReport({
     ),
   ],
   run: async (_ctx, params): Promise<ReportContent> => {
-    const { statements } = reportingServices();
+    const statements = statementQueries;
     const tb = await statements.trialBalance({
       fromDate: params.dateFrom!,
       toDate: params.dateTo!,
@@ -280,7 +305,7 @@ export const generalLedgerContract = defineReport({
     ),
   ],
   run: async (_ctx, params): Promise<ReportContent> => {
-    const { statements } = reportingServices();
+    const statements = statementQueries;
     const ledger = await statements.generalLedger({
       accountId: params.accountId!,
       fromDate: params.dateFrom!,
@@ -389,7 +414,7 @@ export const incomeStatementContract = defineReport({
     ),
   ],
   run: async (_ctx, params): Promise<ReportContent> => {
-    const { statements } = reportingServices();
+    const statements = statementQueries;
     const fiscalYearStart = statements.fiscalYearStartOf(params.dateTo!);
     const is = await statements.incomeStatement({
       fromDate: params.dateFrom!,
@@ -481,7 +506,7 @@ export const incomeStatementContract = defineReport({
     // figure). The diluted layer is CLEANLY OMITTED on the delivered
     // tree (the PHASE-067 instruments interface — the note carries the
     // omission, never a guessed layer).
-    const eps = await reportingServices().eps.epsForStatement(
+    const eps = await epsQueries.epsForStatement(
       { dateFrom: params.dateFrom!, dateTo: params.dateTo! },
       is.totals.netIncome,
     );
@@ -672,7 +697,7 @@ export const balanceSheetContract = defineReport({
     ),
   ],
   run: async (_ctx, params): Promise<ReportContent> => {
-    const { statements } = reportingServices();
+    const statements = statementQueries;
     const fiscalYearStart = statements.fiscalYearStartOf(params.asOfDate!);
     const bs = await statements.balanceSheet(
       {
@@ -821,7 +846,7 @@ export const cashFlowContract = defineReport({
     ),
   ],
   run: async (_ctx, params): Promise<ReportContent> => {
-    const { statements } = reportingServices();
+    const statements = statementQueries;
     const fiscalYearStart = statements.fiscalYearStartOf(params.dateTo!);
     const cf = await statements.cashFlow({
       fromDate: params.dateFrom!,
@@ -958,7 +983,7 @@ export const journalRegisterContract = defineReport({
     ),
   ],
   run: async (_ctx, params): Promise<ReportContent> => {
-    const { gl, statements } = reportingServices();
+    const gl = glQueries, statements = statementQueries;
     const register = await gl.journalRegister({
       fromDate: params.dateFrom,
       toDate: params.dateTo,

@@ -241,14 +241,16 @@ export const FEATURE_DEPS: Readonly<Record<string, readonly string[]>> = Object.
   // letter): ifrs.ownership is the business/ownership family (the
   // IFRS 3 combinations · the IFRS 2 SBP · the IAS 19 DB plans +
   // actuarial · the IAS 29 hyperinflation · the IFRS 10/IFRS 3 NCI
-  // presentation — 0265 §2) · ifrs.structured-reporting is the XBRL
+  // presentation — 0265 §2) · ifrs.structured_reporting is the XBRL
   // structured-reporting family (the taxonomy mapping + the
-  // tagged-fact validation/export surface — 0265 §2). The
+  // tagged-fact validation/export surface — 0265 §2, the 0266
+  // key-shape correction: the 0265 hyphen renamed at the W-315 full
+  // sweep — the FOURTH F1 instance, the 0232 precedent). The
   // permissions themselves ride the NINE ifrs.* keys (0265 §1 —
   // hyphens the standing permission convention; the F1 law binds
   // these FEATURE keys only).
   "ifrs.ownership": [],
-  "ifrs.structured-reporting": [],
+  "ifrs.structured_reporting": [],
   // purchasing
   "purchasing.requests": ["items.item_master"],
   "purchasing.orders": ["purchasing.requests", "partners.directory"],

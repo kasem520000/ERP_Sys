@@ -1,0 +1,93 @@
+
+> @erp/api@0.1.0 test:db /home/z/ERP_Sys/apps/api
+> vitest run --config vitest.db.config.ts src/__db__/tenancy-provisioning.db.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... 
+ok
+
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-20 22:14:43.127 UTC [10973] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-20 22:14:43.128 UTC [10973] LOG:  listening on IPv6 address "::1", port 39585
+2026-12-20 22:14:43.128 UTC [10973] LOG:  listening on IPv4 address "127.0.0.1", port 39585
+
+2026-12-20 22:14:43.128 UTC [10973] LOG:  listening on Unix socket "/tmp/.s.PGSQL.39585"
+
+2026-12-20 22:14:43.129 UTC [10976] LOG:  database system was shut down at 2026-12-20 22:14:43 UTC
+
+2026-12-20 22:14:43.131 UTC [10973] LOG:  database system is ready to accept connections
+
+{"level":30,"time":1797804891312,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a29585-9c28-7000-9864-fd78dbbc6741","country":"SA","msg":"tenant registered via public flow"}
+{"level":30,"time":1797804891658,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a29585-9d8c-7000-9739-39c8af01ba43","country":"YE","msg":"tenant registered via public flow"}
+{"level":30,"time":1797804891992,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a29585-9ee8-7000-8065-d2a1b8dc0310","country":"SA","msg":"tenant registered via public flow"}
+ ✓ src/__db__/tenancy-provisioning.db.spec.ts (4 tests) 1211ms
+   ✓ public registration (acceptance 1) > creates tenant + owner + membership + trial subscription + entitlements + audit, atomically  399ms
+   ✓ public registration (acceptance 1) > duplicate owner email → 409 shape and zero partial state  314ms
+   ✓ provisionWorkspace (acceptance 2) > instantiates CoA (64 accounts, 41 markers) + 8 system roles + defaults — idempotently  488ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  22:14:42
+   Duration  10.17s (transform 1.16s, setup 0ms, collect 2.33s, tests 1.21s, environment 0ms, prepare 55ms)
+
+2026-12-20 22:14:52.203 UTC [10973] LOG:  received fast shutdown request
+2026-12-20 22:14:52.203 UTC [10973] LOG:  aborting any active transactions
+2026-12-20 22:14:52.203 UTC [11088] FATAL:  terminating connection due to administrator command
+2026-12-20 22:14:52.203 UTC [11068] FATAL:  terminating connection due to administrator command
+2026-12-20 22:14:52.206 UTC [10973] LOG:  background worker "logical replication launcher" (PID 10979) exited with exit code 1
+2026-12-20 22:14:52.208 UTC [10974] LOG:  shutting down
+2026-12-20 22:14:52.208 UTC [10974] LOG:  checkpoint starting: shutdown immediate
+
+(node:11047) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:11047) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-12-20 22:14:52.246 UTC [10974] LOG:  checkpoint complete: wrote 4090 buffers (25.0%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.024 s, sync=0.014 s, total=0.038 s; sync files=4187, longest=0.001 s, average=0.001 s; distance=42563 kB, estimate=42563 kB; lsn=0/3E6F828, redo lsn=0/3E6F828
+
+2026-12-20 22:14:52.255 UTC [10973] LOG:  database system is shut down
+
+EXIT=0 VERDICT=GREEN
