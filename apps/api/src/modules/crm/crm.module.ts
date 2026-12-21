@@ -21,6 +21,10 @@ import { BillingRunService } from "./application/billing-run-service";
 // never re-implemented — the fences §8 law).
 import { UsageService } from "./application/usage-service";
 import { EscalationService } from "./application/escalation-service";
+// PHASE-068 (W-328 — T-10, CR-44): the IFRS-15 contract-balance
+// derivation engine (the recognized-vs-billed fold + the append-only
+// computation stamps + the RPO disclosure + the D-15 048 hook).
+import { ContractBalancesService } from "./application/contract-balances-service";
 import { DeferralService } from "./application/deferral-service";
 import { ServiceOrderService } from "./application/service-order-service";
 import { ServiceOrderPosting } from "./application/service-order-posting";
@@ -69,6 +73,10 @@ import { CreditScoringService } from "./application/credit-scoring-service";
 // placement precedent: the family lives in the CRM module it extends,
 // the routes ride the SALES prefix).
 import { SubscriptionDepthController } from "./presentation/subscription-depth.controller";
+// PHASE-068 (W-328 — T-10, CR-44): the IFRS-15 contract-balance routes
+// (the derivation run + the board + the history walk + the RPO
+// disclosure — the sales prefix on the 0270-seeded keys).
+import { ContractBalancesController } from "./presentation/contract-balances.controller";
 import { registerCreditScoringSweepJob } from "./infrastructure/credit-scoring-sweep.job";
 import * as store from "./infrastructure/crm.store";
 
@@ -172,6 +180,13 @@ export interface CrmContractBillingRunJobPayload {
     // ingestion + the unrated queue board + the escalation authoring +
     // the renewal-with-repricing (the RENEWED copy flow extended).
     SubscriptionDepthController,
+    // PHASE-068 (W-328 — T-10): the IFRS-15 contract-balance routes —
+    // the derivation run + the balance register board + the history
+    // walk + the RPO disclosure read (the W-322 recognition surfaces +
+    // the crm billed folds consumed read-only; the W-327 placement
+    // precedent: the family lives in the CRM module, the routes ride
+    // the sales prefix).
+    ContractBalancesController,
   ],
   providers: [
     LeadService,
@@ -211,6 +226,12 @@ export interface CrmContractBillingRunJobPayload {
     // engine (the authoring + the future-only tail re-price).
     UsageService,
     EscalationService,
+    // PHASE-068 (W-328 — T-10, CR-44): the IFRS-15 contract-balance
+    // derivation engine — the recognized-vs-billed fold + the
+    // append-only computation stamps (D-03) + the RPO disclosure fold
+    // + the D-15 048 certificate hook (the W-322 surfaces consumed
+    // read-only, never re-implemented).
+    ContractBalancesService,
   ],
   exports: [LeadService, TaskService, ActivityService, ContractService, TimeEntryService, BillingRunService, WbsService, ProjectActualsService, ProjectBudgetService, EvmService, ChangeOrderService, Ias23Service, SubcontractService, RetentionService, ProgressBillingService],
 })

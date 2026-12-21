@@ -102,15 +102,21 @@ export async function insertSchedule(input: {
   creditAccountId: string;
   createdBy: string | null;
 }): Promise<AllocationScheduleRow> {
+  // THE W-328 DB-SPEC CATCH, REPAIRED IN-INCREMENT: the insert named
+  // `updated_by` — a column the 0267 register DOES NOT CARRY (its
+  // standard columns are created_at/updated_at/version + created_by
+  // only). The latent shape was never exercised against real
+  // PostgreSQL before W-328's DB spec (every W-320…W-327 spec mocks
+  // the store plane); the authoring act's first real-PG run caught it.
   const rows = await tenantTx().execute(sql`
     INSERT INTO allocation_schedules (id, tenant_id, code, name, name_ar, description,
       source_doc_type, source_doc_id, schedule_kind, rule, amount, start_date, end_date,
-      currency_code, debit_account_id, credit_account_id, status, created_by, updated_by)
+      currency_code, debit_account_id, credit_account_id, status, created_by)
     VALUES (${generateUuidV7()}, erp.current_tenant_id(), ${input.code}, ${input.name},
       ${input.nameAr}, ${input.description}, ${input.sourceDocType}, ${input.sourceDocId},
       ${input.scheduleKind}, ${input.rule}, ${input.amount}, ${input.startDate}, ${input.endDate},
       ${input.currencyCode}, ${input.debitAccountId}, ${input.creditAccountId},
-      'DRAFT', ${input.createdBy}, ${input.createdBy})
+      'DRAFT', ${input.createdBy})
     RETURNING ${SCHEDULE_COLUMNS}
   `);
   return (rows.rows as unknown as AllocationScheduleRow[])[0]!;

@@ -12709,6 +12709,81 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/sales/contracts/:id/renew-with-repricing",
     permission: "sales.subscriptions.manage",
   },
+  // PHASE-068 (W-328 — T-10, CR-44, dated 2026-12-21): THE CONTRACT
+  // BALANCES (the master plan's W-328 row: «the recognized-vs-billed
+  // derivation [the contract asset recognized > billed · the contract
+  // liability billed > recognized over the schedules, with the
+  // computation stamps] + the RPO disclosure [transaction price
+  // allocated to unsatisfied obligations with expected timing] + the
+  // 048 interface contract documented [D-15] + the API + the specs»;
+  // the L2-14/L2-17 IFRS-15 presentation family): POST /api/v1/sales/
+  // contract-balance-runs — **THE DERIVATION RUN** (the bounded
+  // per-tenant computation at an as-of date: per contract, recognized =
+  // Σ the obligation schedules' POSTED slices through the as-of period
+  // [the W-322 REVENUE_RECOGNITION grids + the W-321 DEFERRED_REVENUE
+  // release grids on the contract's POSTED invoice lines — the L2-17
+  // liability class's direct substrate] · billed = Σ the contract's
+  // POSTED invoices' net through the as-of date [the crm cluster's own
+  // billed fold, consumed read-only, never re-derived] · the
+  // classification: CONTRACT_ASSET when recognized > billed [L2-14,
+  // satisfied-but-unbilled] · CONTRACT_LIABILITY when billed >
+  // recognized [L2-17, billed-but-unsatisfied] · the zero case
+  // [recognized = billed] stamps NOTHING — the nil position disclosed
+  // honestly by its absence; THE APPEND-ONLY COMPUTATION STAMPS [D-03]:
+  // a new stamped row per run, a re-computation for the same
+  // (contract, as-of) a FRESH stamp — the register IS the history, the
+  // reads idempotent per (contract, as-of) with the latest stamp
+  // deterministically winning; the run bounded at 500 contracts with
+  // the full universe count disclosed] + the D-15 048 progress
+  // certificates honored through the W-322 exported
+  // `reconcileProgressCertificate` hook — the output-method consistency
+  // [L2-15's alignment rule from the 048 side]: a tie renders the
+  // honored certificate into the stamp's computation jsonb, a
+  // disagreement the typed PROGRESS_CERTIFICATE_MISMATCH refusal naming
+  // BOTH figures, fail-closed, zero stamps) · GET /api/v1/sales/
+  // contract-balances — **THE BALANCE REGISTER BOARD** (the latest
+  // stamp per contract — at the requested as-of the historical
+  // position, else the latest computed; the contract-asset/liability
+  // console walk) · GET /api/v1/sales/contract-balances/:contractId —
+  // **THE DERIVATION HISTORY WALK** (one contract's stamps, as_of and
+  // computed_at ordered — the register's own audit trail; A7-shaped
+  // not-found for a contract with no stamps) · GET /api/v1/sales/
+  // rpo-disclosure — **THE RPO DISCLOSURE READ** (the transaction price
+  // allocated to UNSATISFIED obligations with the expected timing —
+  // the pending grid's own remaining ladder; the sales.rpo-disclosure
+  // report contract's + the W-330 web board's own data plane). Every
+  // route rides the 0270-seeded family flag accounting.accrual_engine
+  // (the accrual/deferral family's closed-catalog flag — the derivation
+  // consumes that family's allocation registers) + the 0270-seeded keys
+  // split by the surface's own plane (matrix §3.44): the reads on
+  // sales.contract-balances.read — the 0270-seeded disclosure
+  // pure-read key's FIRST consumers [OWNER + ACCOUNTANT + VIEWER] ·
+  // the run on accounting.schedules.post (the family's runs plane —
+  // the W-320 period-run + the W-324 accrue/reversal runs' own key,
+  // the W-324 run-route precedent). The keys are CONSUMED, never
+  // re-registered — the drift 512 stays. ROUTE_PERMISSIONS 2,020 →
+  // 2,024 (+4 — this wave's family band; the standing pin sites
+  // re-anchored in the SAME increment).
+  {
+    method: "POST",
+    path: "/api/v1/sales/contract-balance-runs",
+    permission: "accounting.schedules.post",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/sales/contract-balances",
+    permission: "sales.contract-balances.read",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/sales/contract-balances/:contractId",
+    permission: "sales.contract-balances.read",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/sales/rpo-disclosure",
+    permission: "sales.contract-balances.read",
+  },
 ];
 
 /**
