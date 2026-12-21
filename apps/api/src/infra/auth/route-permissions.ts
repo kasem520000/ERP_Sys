@@ -12137,6 +12137,102 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/ifrs/xbrl/periods/:periodId/exports",
     permission: "ifrs.xbrl.export",
   },
+
+  // PHASE-068 (W-320 — T-02, CR-44, dated 2026-12-21): THE
+  // ALLOCATION-SCHEDULE ENGINE — the family's first 068 routes (the
+  // 0270-seeded keys' first consumers, keys-seed-first): POST
+  // /api/v1/accounting/allocation-schedules — **THE AUTHORING ACT**
+  // (the register row + the generated period grid land DRAFT +
+  // PENDING in one transaction: the source-document link + the
+  // six-kind ladder + the rule RATABLY_OVER_PERIODS / BY_MILESTONES /
+  // BY_DELIVERABLES / STRAIGHT_LINE_UNITS + **THE COMPLETENESS LAW**
+  // — Σ the grid must equal the amount EXACTLY, the typed
+  // SCHEDULE_GRID_INCOMPLETE refusal otherwise) · GET
+  // /api/v1/accounting/allocation-schedules — **THE SCHEDULE BOARD**
+  // (the console listing + the close checklist's own register walk,
+  // the status + source-document filters riding the register's own
+  // vocabulary) · GET /api/v1/accounting/allocation-schedules/:id —
+  // the register row + its period grid (the lines) · GET
+  // /api/v1/accounting/allocation-schedules/:id/progress — the folded
+  // released-vs-remaining read (the balance reports' own feed) · POST
+  // /api/v1/accounting/allocation-schedules/:id/activate — **THE
+  // DRAFT → ACTIVE GATE** (the period-run's scan plane; the live grid
+  // re-proven complete at the gate) · POST
+  // /api/v1/accounting/allocation-schedules/:id/retire — **THE
+  // RETIRED TERMINAL** (an UPDATE never a delete, D-03) · POST
+  // /api/v1/accounting/allocation-schedules/:id/amend — **THE
+  // FUTURE-ONLY AMENDMENT (BR-118/D-05)**: the effective period must
+  // sit strictly after the posted-through cursor — the posted grid is
+  // immutable history, the unposted tail alone re-grids (the
+  // PENDING-only guarded UPDATE never matches a posted row), and the
+  // amendment posts NOTHING itself · POST
+  // /api/v1/accounting/allocation-schedules/:id/run — **THE
+  // PER-SCHEDULE PERIOD ACT** (the release slice posts through the
+  // standing PostingService, D-04 — DR the register's debit account /
+  // CR its credit account per schedule_kind, never a direct journal
+  // INSERT; **the replayed period is the typed
+  // SCHEDULE_PERIOD_ALREADY_POSTED rejection, BR-117/D-06**) · POST
+  // /api/v1/accounting/allocation-runs — **THE PERIOD-RUN TRIGGER**
+  // (the tenant + period sweep: every ACTIVE schedule's PENDING
+  // lines due in the period post exactly once; the concurrent
+  // double-fire the graceful skip — the contract billing-run
+  // SAVEPOINT pattern; the engine is the D-14 066/067 schedule
+  // interface's writer side — the SBP vesting / grants / provisions
+  // manual fallbacks swap in additively later). Every route rides the
+  // 0270-seeded family flag accounting.accrual_engine (business +
+  // enterprise, consumed never re-registered) + the 0270-seeded keys
+  // split by the surface's own plane (matrix §3.44): the authoring
+  // family on accounting.schedules.manage (create/activate/retire/
+  // amend) · the runs on accounting.schedules.post (the per-schedule
+  // act + the sweep) · the reads on accounting.allocation.read (the
+  // board/row/grid/progress). ROUTE_PERMISSIONS 1,973 → 1,982 (+9 —
+  // this wave's family; the standing pin sites re-anchored in the
+  // SAME increment).
+  {
+    method: "POST",
+    path: "/api/v1/accounting/allocation-schedules",
+    permission: "accounting.schedules.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/accounting/allocation-schedules",
+    permission: "accounting.allocation.read",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/accounting/allocation-schedules/:id",
+    permission: "accounting.allocation.read",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/accounting/allocation-schedules/:id/progress",
+    permission: "accounting.allocation.read",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/accounting/allocation-schedules/:id/activate",
+    permission: "accounting.schedules.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/accounting/allocation-schedules/:id/retire",
+    permission: "accounting.schedules.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/accounting/allocation-schedules/:id/amend",
+    permission: "accounting.schedules.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/accounting/allocation-schedules/:id/run",
+    permission: "accounting.schedules.post",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/accounting/allocation-runs",
+    permission: "accounting.schedules.post",
+  },
 ];
 
 /**

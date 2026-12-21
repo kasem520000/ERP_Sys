@@ -1,0 +1,113 @@
+=== PHASE-068 W-320 (T-02 — the allocation-schedule engine) GATES — 2026-12-21T04:46:15Z ===
+
+=== [1] THE NEW SPECS — vitest run src/modules/accounting/__tests__/allocation* (the touched family) ===
+
+ Test Files  1 passed (1)
+      Tests  31 passed (31)
+   Start at  04:46:16
+   Duration  1.22s (transform 481ms, setup 0ms, collect 988ms, tests 25ms, environment 0ms, prepare 63ms)
+
+EXIT=0
+
+=== [1b] THE ACCOUNTING MODULE'S EXISTING DOMAIN SPECS (the colocated family — nothing broken) ===
+ Test Files  7 passed (7)
+      Tests  86 passed (86)
+   Start at  04:46:18
+   Duration  1.88s (transform 231ms, setup 0ms, collect 502ms, tests 176ms, environment 1ms, prepare 392ms)
+
+EXIT=0
+
+=== [2] THE RE-ANCHORED PIN SITES — jofotara.spec.ts targeted (the standing count proof: 1,982) ===
+ Test Files  1 passed (1)
+      Tests  17 passed (17)
+   Start at  04:46:21
+   Duration  730ms (transform 370ms, setup 0ms, collect 516ms, tests 15ms, environment 0ms, prepare 62ms)
+
+EXIT=0
+
+=== [2b] THE SEVENTEEN RE-ANCHORED PIN SITES — the ifrs family battery (17 files, 452 tests) ===
+ Test Files  17 passed (17)
+      Tests  452 passed (452)
+   Start at  04:46:22
+   Duration  17.69s (transform 1.74s, setup 0ms, collect 14.17s, tests 371ms, environment 2ms, prepare 940ms)
+
+EXIT=0
+
+=== [3] pnpm --filter api typecheck (NODE_OPTIONS=--max-old-space-size=2560 — expect clean) ===
+> @erp/api@0.1.0 typecheck /home/z/ERP_Sys/apps/api
+> tsc --noEmit -p tsconfig.json
+
+EXIT=0
+
+=== [4] LINT — the touched files at the apps/api cwd (the W-302 precedent — zero problems) ===
+EXIT=0
+
+=== [5] pnpm check:permissions-drift (expect 512=512 — the 0270-seeded keys consumed, never re-registered) ===
+
+[permissions-drift] OK — matrix 512 keys, seed 512 keys
+EXIT=0
+
+=== [6] pnpm check:id-ledger (expect 0 errors — implemented G 87 · INV 45 · BR 116; the G-89…G-93 + BR-117…BR-120 claims bind at W-329) ===
+[check-id-ledger] implemented: G 87 · INV 45 · BR 116 | reservations: 11 phases, 9 ids | phase docs scanned: 68 (95 claim ids, 2517 reference ids)
+[check-id-ledger] 0 errors, 0 warning(s) — OK
+EXIT=0
+
+=== [7] pnpm docs:validate (expect 35/35) ===
+
+35/35 checks passed.
+EXIT=0
+
+=== [8] pnpm check:i18n-parity (expect 12,267 = 12,267 — no web keys this wave) ===
+
+== i18n key parity: ar=12267 keys, en=12267 keys ==
+ar/en catalogs at 100% key parity; no empty values.
+EXIT=0
+
+=== [9] ROUTE_PERMISSIONS COUNT PROOF (the live count — every pin site green at 1,982) ===
+  - ROUTE_PERMISSIONS 1,973 → 1,982 (+9 — this wave's family; the dated note at the rows)
+  - the standing pin sites re-anchored: 17 files (the sixteen ifrs family specs + jofotara) —
+    ALL re-anchored to 1_982 in the SAME increment, with the dated note prepended
+    (the W-311 → W-320 standing discipline); + THIS wave's own allocation-schedule.spec.ts
+    carries the eighteenth pin. Proof: [2] 17/17 jofotara tests + [2b] 17 files / 452 tests
+    + [1] the new spec's own pin — all green at 1,982.
+
+=== [10] THE HONESTY RECORD (each catch disclosed + repaired + re-proven in the same increment) ===
+  [a] THE FIRST SPEC RUN FAILED 7/31 — **THE BR-118 GATE'S COMPARISON WAS INVERTED**: the
+      amendment's past-period guard rejected effective periods AFTER the posted history
+      (`line.periodKey <= effectivePeriod`) instead of at/inside it — the classic
+      gate-sign bug, caught by the amendment re-grid test before any green; fixed to
+      `line.periodKey >= input.effectivePeriod` (an effective period that REACHES a
+      posted period is the typed refusal), re-proven 31/31 through the past-period
+      rejection pack + the re-grid golden.
+  [b] FIXTURE-SIDE EXPECTATION ERRORS (the engine math correct, the spec's own numbers
+      wrong): the units-grid expected values (9,000 × 100/900 = 1,000, not 1,800); the
+      activation fixture seeded an ACTIVE row for a DRAFT-gate test; the per-schedule
+      act's mock didn't flip the line POSTED on the re-read; the amendment mock returned
+      one periodKey for both tail lines; the re-grid residue expectation (9,666.6667 ÷ 2
+      HALF_UP → 4,833.3334 first, the residue on the LAST row 4,833.3333). All repaired
+      + re-proven.
+  [c] THE ZERO-SLICE FLOOR'S FIRST DRAFT covered only the non-last quotients — the
+      0.0002-over-3 case (a stranded zero LAST slice) passed silently; the floor now
+      refuses ANY zero slice at 4dp (a zero row can never post a journal) — re-proven
+      by both arms (0.0002 and 0.0001 over 3).
+  [d] TYPECHECK caught four shapes at the first run: the readonly-array locals'
+      .push (the run result accumulators), noUncheckedIndexedAccess on
+      shares[index], the due-scan raw row's undefined-vs-null, and
+      PostingResult.entryNo's nullability riding through the result types — all
+      fixed, EXIT=0 zero errors.
+  [e] THE CONTROLLER DOC COMMENT'S FIRST DRAFT said "+8 / 1,981" — recounted the
+      rows: NINE routes (create · board · row · progress · activate · retire · amend ·
+      the per-schedule run · the period-run trigger) — the note corrected to
+      +9 / 1,982 BEFORE any pin site was written; every pin anchored at 1,982.
+
+=== [11] THE VERDICT (the W-170 law — parsed from the live outputs above) ===
+  - THE NEW SPECS: 1 file, 31 tests PASSED (allocation-schedule.spec.ts).
+  - THE COLOCATED ACCOUNTING DOMAIN FAMILY: 7 files, 86 tests PASSED (nothing broken).
+  - THE RE-ANCHORED PIN SITES: jofotara 17/17 + the ifrs family 17 files, 452 tests
+    PASSED — every standing pin green at 1,982.
+  - TYPECHECK: EXIT=0 zero errors (tsc --noEmit, the heap-2560 memory law).
+  - LINT: the eleven touched files at the apps/api cwd — zero problems (EXIT=0).
+  - CLIs: drift OK 512 = 512 · id-ledger 0 errors 0 warnings (implemented G 87 ·
+    INV 45 · BR 116 UNCHANGED — the G-89…G-93 + BR-117…BR-120 claims bind at W-329,
+    D-08) · docs 35/35 · i18n ar/en 12,267 = 12,267.
+  - SESSION_ROUTES 74 + PUBLIC_ROUTES 39: UNCHANGED (no public accrual surface).

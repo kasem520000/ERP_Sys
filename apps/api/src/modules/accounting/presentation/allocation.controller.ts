@@ -1,0 +1,295 @@
+/**
+ * PHASE-068 (W-320 — T-02, CR-44) — THE ALLOCATION-SCHEDULE ENGINE'S
+ * ROUTES (the W-303 combination-controller pattern verbatim — the
+ * family's first 068 route family over the 0267 registers):
+ *
+ * - POST   /api/v1/accounting/allocation-schedules — **THE AUTHORING
+ *   ACT** (the register row + the generated period grid land DRAFT +
+ *   PENDING in one transaction; the completeness law Σ grid = amount
+ *   EXACTLY — the typed refusal otherwise)
+ * - GET    /api/v1/accounting/allocation-schedules?status=&sourceDocType=
+ *   &sourceDocId= — **THE SCHEDULE BOARD** (the console listing + the
+ *   close checklist's own register walk)
+ * - GET    /api/v1/accounting/allocation-schedules/:id — the register
+ *   row + its period grid (the lines)
+ * - GET    /api/v1/accounting/allocation-schedules/:id/progress — the
+ *   folded released-vs-remaining read (the balance reports' own feed)
+ * - POST   /api/v1/accounting/allocation-schedules/:id/activate — THE
+ *   DRAFT → ACTIVE gate (the period-run's scan plane)
+ * - POST   /api/v1/accounting/allocation-schedules/:id/retire — THE
+ *   RETIRED TERMINAL (an UPDATE never a delete, D-03)
+ * - POST   /api/v1/accounting/allocation-schedules/:id/amend — **THE
+ *   FUTURE-ONLY AMENDMENT** (BR-118/D-05: the effective period must sit
+ *   strictly after the posted-through cursor — the posted grid is
+ *   immutable history; the unposted tail re-grids, the amendment posts
+ *   nothing itself)
+ * - POST   /api/v1/accounting/allocation-schedules/:id/run — **THE
+ *   PER-SCHEDULE PERIOD ACT** (the slice posts through the standing
+ *   engine, D-04; the replayed period is the typed
+ *   SCHEDULE_PERIOD_ALREADY_POSTED rejection, BR-117)
+ * - POST   /api/v1/accounting/allocation-runs — **THE PERIOD-RUN
+ *   TRIGGER** (the tenant + period sweep: every ACTIVE schedule's
+ *   PENDING lines due in the period post exactly once; the concurrent
+ *   double-fire is the graceful skip — the billing-run pattern)
+ *
+ * THE GATES: every route rides the 0270-seeded family flag
+ * accounting.accrual_engine (the accrual/deferral family's closed-
+ * catalog flag — business + enterprise, consumed never re-registered)
+ * + the 0270-seeded keys split by the surface's own plane (matrix
+ * §3.44): the authoring family (create/activate/retire/amend) on
+ * accounting.schedules.manage · the runs (the per-schedule act + the
+ * sweep) on accounting.schedules.post · the reads (the board/row/grid/
+ * progress) on accounting.allocation.read. Foreign/unknown ids are
+ * 404-shaped (A7 — RLS makes them indistinguishable).
+ *
+ * ROUTE_PERMISSIONS 1,973 → 1,982 (+9 — this wave's family, the dated
+ * note at the rows; the standing count pin re-anchored in the SAME
+ * increment).
+ */
+import {
+  Body,
+  Controller,
+  Get,
+  HttpCode,
+  HttpStatus,
+  Inject,
+  Param,
+  Post,
+  Query,
+  Req,
+} from "@nestjs/common";
+import type { Request } from "express";
+import { z } from "zod";
+
+import { identityOf, type SessionContext } from "../../../infra/context/session-context";
+import { envelope } from "../../../infra/http/envelope";
+import { RequireFeature } from "../../../infra/auth/require-feature.decorator";
+import { RequirePermissions } from "../../../infra/auth/require-permissions.decorator";
+import { UnauthenticatedError } from "../../identity/api/identity";
+import { AllocationScheduleService } from "../application/allocation-schedule-service";
+import { AllocationAmendmentService } from "../application/allocation-amendment-service";
+import { AllocationPeriodRunService } from "../application/allocation-period-run-service";
+
+/** The 0270-seeded family keys (matrix §3.44; CONSUMED never
+ * re-registered — the drift 512 stays). */
+export const ACCOUNTING_SCHEDULES_MANAGE_KEY = "accounting.schedules.manage";
+export const ACCOUNTING_SCHEDULES_POST_KEY = "accounting.schedules.post";
+export const ACCOUNTING_ALLOCATION_READ_KEY = "accounting.allocation.read";
+/** The 0270-seeded accrual-family flag (the closed catalog — business +
+ * enterprise). */
+export const ACCOUNTING_ACCRUAL_ENGINE_FLAG = "accounting.accrual_engine";
+
+function requireTenantIdentity(request: Request): SessionContext & { activeTenantId: string } {
+  const identity = identityOf(request);
+  if (identity === undefined || identity.activeTenantId === null) {
+    throw new UnauthenticatedError();
+  }
+  return identity as SessionContext & { activeTenantId: string };
+}
+
+const UUID = z.string().uuid();
+const CODE = z.string().min(2).max(40);
+const AMOUNT = z.string().min(1).max(24);
+const ISO_DATE = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "an ISO date (YYYY-MM-DD)");
+const PERIOD_KEY = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, "a monthly period key (YYYY-MM)");
+
+const lineSchema = z.object({
+  label: z.string().min(1).max(200),
+  labelAr: z.string().min(1).max(200).nullable().optional(),
+  weight: z.string().min(1).max(24).optional(),
+  units: z.string().min(1).max(24).optional(),
+  dueDate: ISO_DATE,
+});
+
+const createScheduleSchema = z.object({
+  code: CODE,
+  name: z.string().min(1).max(160),
+  nameAr: z.string().min(1).max(160).nullable().optional(),
+  description: z.string().min(1),
+  sourceDocType: z.enum([
+    "SALES_INVOICE_LINE",
+    "SUPPLIER_INVOICE_LINE",
+    "SBP_GRANT",
+    "GOVERNMENT_GRANT",
+    "PROVISION",
+    "SERVICE_CONTRACT",
+  ]),
+  sourceDocId: UUID,
+  scheduleKind: z.enum([
+    "DEFERRED_REVENUE",
+    "REVENUE_RECOGNITION",
+    "PREPAID_EXPENSE",
+    "SBP_VESTING",
+    "GRANT_TIME_RELEASE",
+    "PROVISION_TIME_RELEASE",
+  ]),
+  rule: z.enum([
+    "RATABLY_OVER_PERIODS",
+    "BY_MILESTONES",
+    "BY_DELIVERABLES",
+    "STRAIGHT_LINE_UNITS",
+  ]),
+  amount: AMOUNT,
+  startDate: ISO_DATE,
+  endDate: ISO_DATE,
+  currencyCode: z.string().length(3),
+  debitAccountId: UUID,
+  creditAccountId: UUID,
+  lines: z.array(lineSchema).optional(),
+});
+
+const amendScheduleSchema = z.object({
+  effectivePeriod: PERIOD_KEY,
+  amount: AMOUNT.optional(),
+  rule: z
+    .enum(["RATABLY_OVER_PERIODS", "BY_MILESTONES", "BY_DELIVERABLES", "STRAIGHT_LINE_UNITS"])
+    .optional(),
+  lines: z.array(lineSchema).optional(),
+});
+
+const runPeriodSchema = z.object({ periodKey: PERIOD_KEY });
+const runScheduleSchema = z.object({ periodKey: PERIOD_KEY });
+
+@Controller("api/v1/accounting")
+export class AllocationController {
+  constructor(
+    @Inject(AllocationScheduleService)
+    private readonly schedules: AllocationScheduleService,
+    @Inject(AllocationAmendmentService)
+    private readonly amendments: AllocationAmendmentService,
+    @Inject(AllocationPeriodRunService)
+    private readonly runs: AllocationPeriodRunService,
+  ) {}
+
+  /** **THE AUTHORING ACT** — the register row + the generated period
+   * grid (the completeness law at the floor). */
+  @Post("allocation-schedules")
+  @HttpCode(HttpStatus.CREATED)
+  @RequireFeature(ACCOUNTING_ACCRUAL_ENGINE_FLAG)
+  @RequirePermissions(ACCOUNTING_SCHEDULES_MANAGE_KEY)
+  async create(@Req() request: Request, @Body() body: unknown) {
+    const identity = requireTenantIdentity(request);
+    const input = createScheduleSchema.parse(body);
+    return envelope(
+      await this.schedules.create(identity.userId, {
+        ...input,
+        nameAr: input.nameAr ?? null,
+        lines: input.lines ?? [],
+      }),
+    );
+  }
+
+  /** **THE SCHEDULE BOARD** (the status + source-document filters ride
+   * the register's own vocabulary). */
+  @Get("allocation-schedules")
+  @HttpCode(HttpStatus.OK)
+  @RequireFeature(ACCOUNTING_ACCRUAL_ENGINE_FLAG)
+  @RequirePermissions(ACCOUNTING_ALLOCATION_READ_KEY)
+  async list(
+    @Query("status") status?: string,
+    @Query("sourceDocType") sourceDocType?: string,
+    @Query("sourceDocId") sourceDocId?: string,
+    @Query("limit") limit?: string,
+  ) {
+    const parsedLimit = z.coerce.number().int().min(1).max(200).optional().parse(limit);
+    return envelope(
+      await this.schedules.list({
+        ...(status === undefined || status === "" ? {} : { status }),
+        ...(sourceDocType === undefined || sourceDocType === "" ? {} : { sourceDocType }),
+        ...(sourceDocId === undefined || sourceDocId === "" ? {} : { sourceDocId }),
+        ...(parsedLimit === undefined ? {} : { limit: parsedLimit }),
+      }),
+    );
+  }
+
+  /** The register row + its period grid (A7: unknown and foreign ids
+   * render identically under RLS). */
+  @Get("allocation-schedules/:id")
+  @HttpCode(HttpStatus.OK)
+  @RequireFeature(ACCOUNTING_ACCRUAL_ENGINE_FLAG)
+  @RequirePermissions(ACCOUNTING_ALLOCATION_READ_KEY)
+  async get(@Param("id") id: unknown) {
+    return envelope(await this.schedules.get(UUID.parse(id)));
+  }
+
+  /** The folded released-vs-remaining read (the balance reports' + the
+   * close checklist's own feed — never a mutated column). */
+  @Get("allocation-schedules/:id/progress")
+  @HttpCode(HttpStatus.OK)
+  @RequireFeature(ACCOUNTING_ACCRUAL_ENGINE_FLAG)
+  @RequirePermissions(ACCOUNTING_ALLOCATION_READ_KEY)
+  async progress(@Param("id") id: unknown) {
+    return envelope(await this.schedules.progress(UUID.parse(id)));
+  }
+
+  /** THE DRAFT → ACTIVE GATE (the period-run's scan plane; the
+   * completeness law re-proven over the LIVE grid). */
+  @Post("allocation-schedules/:id/activate")
+  @HttpCode(HttpStatus.OK)
+  @RequireFeature(ACCOUNTING_ACCRUAL_ENGINE_FLAG)
+  @RequirePermissions(ACCOUNTING_SCHEDULES_MANAGE_KEY)
+  async activate(@Req() request: Request, @Param("id") id: unknown) {
+    const identity = requireTenantIdentity(request);
+    return envelope(await this.schedules.activate(identity.userId, UUID.parse(id)));
+  }
+
+  /** THE RETIRED TERMINAL (an UPDATE never a delete, D-03). */
+  @Post("allocation-schedules/:id/retire")
+  @HttpCode(HttpStatus.OK)
+  @RequireFeature(ACCOUNTING_ACCRUAL_ENGINE_FLAG)
+  @RequirePermissions(ACCOUNTING_SCHEDULES_MANAGE_KEY)
+  async retire(@Req() request: Request, @Param("id") id: unknown) {
+    const identity = requireTenantIdentity(request);
+    return envelope(await this.schedules.retire(identity.userId, UUID.parse(id)));
+  }
+
+  /** **THE FUTURE-ONLY AMENDMENT (BR-118/D-05)** — the unposted tail
+   * re-grids from the effective period; the posted grid is immutable
+   * history; the amendment posts nothing itself. */
+  @Post("allocation-schedules/:id/amend")
+  @HttpCode(HttpStatus.OK)
+  @RequireFeature(ACCOUNTING_ACCRUAL_ENGINE_FLAG)
+  @RequirePermissions(ACCOUNTING_SCHEDULES_MANAGE_KEY)
+  async amend(@Req() request: Request, @Param("id") id: unknown, @Body() body: unknown) {
+    const identity = requireTenantIdentity(request);
+    const input = amendScheduleSchema.parse(body);
+    return envelope(
+      await this.amendments.amend(identity.userId, UUID.parse(id), {
+        effectivePeriod: input.effectivePeriod,
+        ...(input.amount === undefined ? {} : { amount: input.amount }),
+        ...(input.rule === undefined ? {} : { rule: input.rule }),
+        ...(input.lines === undefined ? {} : { lines: input.lines }),
+      }),
+    );
+  }
+
+  /** **THE PER-SCHEDULE PERIOD ACT** — the slice posts through the
+   * standing engine (D-04); the replayed period is the BR-117 typed
+   * rejection. */
+  @Post("allocation-schedules/:id/run")
+  @HttpCode(HttpStatus.OK)
+  @RequireFeature(ACCOUNTING_ACCRUAL_ENGINE_FLAG)
+  @RequirePermissions(ACCOUNTING_SCHEDULES_POST_KEY)
+  async runSchedule(@Req() request: Request, @Param("id") id: unknown, @Body() body: unknown) {
+    const identity = requireTenantIdentity(request);
+    const input = runScheduleSchema.parse(body ?? {});
+    return envelope(
+      await this.runs.runSchedulePeriod(identity.userId, UUID.parse(id), input.periodKey),
+    );
+  }
+
+  /** **THE PERIOD-RUN TRIGGER** — the tenant + period sweep (each due
+   * slice posts exactly once; the concurrent double-fire the graceful
+   * skip — the billing-run pattern). */
+  @Post("allocation-runs")
+  @HttpCode(HttpStatus.OK)
+  @RequireFeature(ACCOUNTING_ACCRUAL_ENGINE_FLAG)
+  @RequirePermissions(ACCOUNTING_SCHEDULES_POST_KEY)
+  async runPeriod(@Req() request: Request, @Body() body: unknown) {
+    const identity = requireTenantIdentity(request);
+    const input = runPeriodSchema.parse(body ?? {});
+    return envelope(
+      await this.runs.runPeriod({ periodKey: input.periodKey, actorId: identity.userId }),
+    );
+  }
+}

@@ -25,9 +25,17 @@ import { DualBookService } from "./application/dual-book.service";
 // (the persisted close plan driving the standing period machinery + the
 // A-04 orchestration read).
 import { ClosingChecklistService } from "./application/closing-checklist-service";
+// PHASE-068 (W-320 — T-02, CR-44): the allocation-schedule engine — the
+// register + the period-grid generation + the future-only amendments
+// + the period-run job (the D-14 066/067 schedule interface's writer
+// side; every posting rides the standing PostingService, D-04).
+import { AllocationScheduleService } from "./application/allocation-schedule-service";
+import { AllocationAmendmentService } from "./application/allocation-amendment-service";
+import { AllocationPeriodRunService } from "./application/allocation-period-run-service";
 import { AccountingController } from "./presentation/accounting.controller";
 import { JournalsController } from "./presentation/journals.controller";
 import { GlController } from "./presentation/gl.controller";
+import { AllocationController } from "./presentation/allocation.controller";
 import { PARTNER_SUBLEDGER_PORT } from "./application/partner-subledger-port";
 import { BUDGET_AVAILABILITY_PORT } from "./application/budget-availability-port";
 
@@ -43,7 +51,7 @@ import { BUDGET_AVAILABILITY_PORT } from "./application/budget-availability-port
  */
 @Module({
   imports: [AuditModule],
-  controllers: [AccountingController, JournalsController, GlController],
+  controllers: [AccountingController, JournalsController, GlController, AllocationController],
   providers: [
     { provide: PARTNER_SUBLEDGER_PORT, useClass: PartnerSubledgerService },
     // PHASE-053 (W-53 — T-03, A-11): the budget-availability seam — the
@@ -70,6 +78,9 @@ import { BUDGET_AVAILABILITY_PORT } from "./application/budget-availability-port
     IcTradeService,
     DualBookService,
     ClosingChecklistService,
+    AllocationScheduleService,
+    AllocationAmendmentService,
+    AllocationPeriodRunService,
   ],
   exports: [
     CoaService,
@@ -91,6 +102,9 @@ import { BUDGET_AVAILABILITY_PORT } from "./application/budget-availability-port
     IcTradeService,
     DualBookService,
     ClosingChecklistService,
+    AllocationScheduleService,
+    AllocationAmendmentService,
+    AllocationPeriodRunService,
   ],
 })
 export class AccountingModule {}

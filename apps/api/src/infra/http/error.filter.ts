@@ -675,6 +675,19 @@ import {
   ProjectNotFoundError,
   RecurringJournalNotFoundError,
 } from "../../modules/accounting/domain/accounting-errors";
+// PHASE-068 (W-320 — T-02, CR-44): the allocation-schedule engine's typed
+// taxonomy — the register's authoring + ladder + exactly-once + amendment
+// floors (the BR-117/BR-118 anchors; the error-filter registration the
+// W-186 same-increment law).
+import {
+  AmendmentAffectsPostedPeriodError,
+  ScheduleCodeConflictError,
+  ScheduleGridIncompleteError,
+  ScheduleInputInvalidError,
+  ScheduleNotFoundError,
+  SchedulePeriodAlreadyPostedError,
+  ScheduleStatusInvalidError,
+} from "../../modules/accounting/domain/allocation/allocation-errors";
 import {
   PurchasingDocumentStateError,
   PurchaseRequestNotFoundError,
@@ -1727,7 +1740,10 @@ function domainStatus(error: DomainError): number {
     error instanceof GlAccountNotFoundError ||
     // PHASE-019 (T44): the projects dimension's controller surface — PATCH
     // by id is a resource lookup (the module's 404 shape, A7 parity).
-    error instanceof ProjectNotFoundError
+    error instanceof ProjectNotFoundError ||
+    // PHASE-068 (W-320 — T-02): the allocation-schedule register — the same
+    // A7 parity class (unknown and foreign ids indistinguishable).
+    error instanceof ScheduleNotFoundError
   ) {
     return HttpStatus.NOT_FOUND;
   }
@@ -2213,6 +2229,30 @@ function domainStatus(error: DomainError): number {
     error instanceof ClosingItemStateError
   ) {
     return HttpStatus.CONFLICT;
+  }
+  // PHASE-068 (W-320 — T-02, CR-44): the allocation-schedule engine's
+  // conflict family (409) — the register's uq (tenant, code) conflict +
+  // the DRAFT/ACTIVE/COMPLETED/RETIRED ladder (RETIRED an UPDATE never a
+  // delete, D-03) + **THE BR-117 EXACTLY-ONCE REPLAY REJECTION** (the
+  // (schedule, period) pair posts exactly once — the replayed period run
+  // the typed refusal naming the standing journal) + **THE BR-118
+  // AMENDMENT-PAST-PERIOD REJECTION** (the effective period must sit
+  // strictly after the posted-through cursor — the posted grid is
+  // immutable history, D-05).
+  if (
+    error instanceof ScheduleCodeConflictError ||
+    error instanceof ScheduleStatusInvalidError ||
+    error instanceof SchedulePeriodAlreadyPostedError ||
+    error instanceof AmendmentAffectsPostedPeriodError
+  ) {
+    return HttpStatus.CONFLICT;
+  }
+  // PHASE-068 (W-320 — T-02): the engine's input floors (422) — the
+  // authoring shape + **THE COMPLETENESS LAW** (Σ the period grid must
+  // equal the schedule amount EXACTLY — the typed refusal otherwise,
+  // at authoring AND at every amendment re-grid).
+  if (error instanceof ScheduleInputInvalidError || error instanceof ScheduleGridIncompleteError) {
+    return HttpStatus.UNPROCESSABLE_ENTITY;
   }
   if (
     error instanceof StaleVersionError ||
