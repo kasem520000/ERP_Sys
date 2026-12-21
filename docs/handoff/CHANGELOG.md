@@ -1,4 +1,72 @@
-> **Status:** LIVING DOCUMENT — append-only, newest first · **Updated:** 2026-12-20 (**PHASE-067 COMPLETE — IFRS ADVANCED COMPLIANCE II (BUSINESS, OWNERSHIP & DISCLOSURE) CLOSED; THE SECOND v3.1 THIRD DELIVERED (CR-43); PHASE-068 next-eligible — the v3.1 LAST phase** — the newest entry below; the ID_LEDGER verified **implemented G 87 · INV 45 · BR 116** — the goldens G-85…G-88 + the BRs BR-114…BR-116 landed ATOMIC with the W-314 writer, NO INV claimed this phase (INV-046 free; INV-026 cited never re-numbered); earlier: PHASE-066 COMPLETE 2026-12-19 (the first v3.1 third — CR-42, the scope extended by v3.2/CR-50 with the IFRS 9 ECL engine); PHASE-065 COMPLETE 2026-12-18 (the sixth and final Wave-4 pillar — CR-35; Blueprint v3.0 complete 31/31); PHASE-064 COMPLETE 2026-12-18 (the fifth Wave-4 pillar — CR-34); PHASE-063 COMPLETE 2026-12-15 (the fourth Wave-4 pillar — CR-33); PHASE-062 COMPLETE 2026-12-13…15 (the third Wave-4 pillar — CR-32) · PHASE-061 COMPLETE 2026-12-13 (the second Wave-4 pillar — CR-31) · PHASE-060 COMPLETE 2026-12-12 (the Wave-4 opener — CR-30; the honest gap note recorded there: the 049…058 closure entries were never recorded in this changelog — each phase's canonical record is its completion report) · PHASE-059 COMPLETE 2026-12-11 (the Stage-14 "enterprise" gate — CR-38's four pillars))
+> **Status:** LIVING DOCUMENT — append-only, newest first · **Updated:** 2026-12-21 (**PHASE-068 COMPLETE — ACCRUAL ENGINE, REVENUE RECOGNITION & RECURRING COMMERCE CLOSED; THE v3.1 THIRD AND LAST DELIVERED (CR-44) — THE v3.1 PROGRAM COMPLETE: 066 + 067 + 068 all delivered, the roadmap's 34 phases ALL COMPLETE; no next-eligible phase — the owner's next direction awaited, never auto-started** — the newest entry below; the ID_LEDGER verified **implemented G 92 · INV 45 · BR 120** — the goldens G-89…G-93 + the BRs BR-117…BR-120 landed ATOMIC with the W-329 writer, NO INV claimed this phase (INV-046 free); earlier: PHASE-067 COMPLETE 2026-12-20 (the second v3.1 third — CR-43); PHASE-066 COMPLETE 2026-12-19 (the first v3.1 third — CR-42, the scope extended by v3.2/CR-50 with the IFRS 9 ECL engine); PHASE-065 COMPLETE 2026-12-18 (the sixth and final Wave-4 pillar — CR-35; Blueprint v3.0 complete 31/31); PHASE-064 COMPLETE 2026-12-18 (the fifth Wave-4 pillar — CR-34); PHASE-063 COMPLETE 2026-12-15 (the fourth Wave-4 pillar — CR-33); PHASE-062 COMPLETE 2026-12-13…15 (the third Wave-4 pillar — CR-32) · PHASE-061 COMPLETE 2026-12-13 (the second Wave-4 pillar — CR-31) · PHASE-060 COMPLETE 2026-12-12 (the Wave-4 opener — CR-30; the honest gap note recorded there: the 049…058 closure entries were never recorded in this changelog — each phase's canonical record is its completion report) · PHASE-059 COMPLETE 2026-12-11 (the Stage-14 "enterprise" gate — CR-38's four pillars))
+
+- 2026-12-21 — **PHASE-068 COMPLETE — ACCRUAL ENGINE, REVENUE RECOGNITION
+  & RECURRING COMMERCE CLOSED; THE v3.1 THIRD AND LAST DELIVERED (CR-44 —
+  the accrual/deferral + recurring-commerce family the second-round audits
+  found missing; with its delivery THE v3.1 PROGRAM COMPLETE: 066 + 067 +
+  068 all delivered, the roadmap's 34 phases ALL COMPLETE)**
+  (W-318…W-331, every step pushed at its own commit under the standing order
+  «عند الانتهاء من أي خطوة ادفعها إلى المستودع»; the W-332 closure on the
+  W-331 gates head `737f969f`). **The accrual/recurring family now exists**:
+  the **allocation-schedule engine** (the ONE multi-consumer register with
+  the six-kind ladder — DEFERRED_REVENUE / REVENUE_RECOGNITION /
+  PREPAID_EXPENSE / SBP_VESTING / GRANT_TIME_RELEASE / PROVISION_TIME_RELEASE,
+  the D-14 066/067 interfaces' writer side — + the four rules
+  RATABLY_OVER_PERIODS / BY_MILESTONES / BY_DELIVERABLES /
+  STRAIGHT_LINE_UNITS + the future-only amendments [posted history never
+  rewritten] + the exactly-once period-run) · the **deferred revenue** (the
+  invoice-line deferral flag routing the billed amount to the liability at
+  posting + the release journals through the standing engine + the liability
+  balances fold) · the **revenue recognition** (the IFRS-15 five-step
+  operational layer BOUND OVER the standing register — no new table, no
+  second authoring path, no second posting path) · the **prepaid expenses**
+  (the supplier-invoice-line prepaid flag routing to the prepaid-asset
+  account + the amortization slices DR expense / CR prepaid over the
+  coverage grid) · the **accrual auto-reversal** (the recurring_journals
+  extension — accrue at close through the standing DRAFT machinery + the
+  approval path riding the existing machinery + the exact-mirror reversal on
+  the first day of the next period + the close-checklist SIXTEENTH review
+  item) · the **recurring invoice templates** (the generic register + the
+  idempotent generation runs — the contract_invoices precedent generalized,
+  the concurrent double-fire a graceful skip) · the **customer standing
+  orders** (the blanket_orders release discipline mirrored — the
+  max-commitment caps + the over-release typed rejection + the
+  retry-not-skip failure law) · the **subscription depth** (the metered-usage
+  rating floor — rated only against priced plan lines, unrated queues never
+  guesses + the escalation clauses [migration 0271, the chain 270 → 271] +
+  the renewal repricing extending the RENEWED contract-copy flow) · the
+  **IFRS-15 contract balances** (the recognized-vs-billed derivation with the
+  append-only computation stamps + the RPO disclosure fold + the 048
+  progress-certificate interface honored fail-closed — a tie renders the
+  certificate, a disagreement the typed mismatch refusal; ROUTE_PERMISSIONS
+  2,020 → 2,024). The goldens + the BRs: G-89…G-93 + BR-117…BR-120 ATOMIC
+  with the W-329 writer (implemented **G 92 · INV 45 · BR 120**; NO INV
+  claimed — INV-046 free — لا كتابة خارجها). The web workspace: the
+  TWENTY-FIRST nav group (NAV_ITEMS 226 → **233** · the groups 20 → **21**;
+  i18n 12,267 → **12,446**; the THREE 068 report contracts — the registry
+  174 → **177**, the window 75 → **78**). The gates (W-331 at the two heads
+  `9613ca12` + `737f969f`): the chain **271** from zero ×2 + the DB sweep
+  grand total **7,261 GREEN** (the effective 111/111 — the four REDs: three
+  lag classes repaired at the claim sites + re-proven, one soak flake
+  discharged per the W-298 protocol) + the battery **4,772/460 files** +
+  typecheck 8/8 (the api at the house heap-4096 shape, disclosed) + lint 8/8
+  + every CLI + the three boundary negatives + THE SEVEN CATCHES each
+  repaired + re-proven in the same increment (the chromium class · the
+  DI-metadata transform root fix + the three unmasked latent
+  full-AppModule-boot bugs · the pin-lag sites · the soak flake discharged ·
+  the W-330 web TS2339 · the heap-4096 shape · the battery PATH false-start).
+  The final constants: the drift **512 = 512** · ROUTE_PERMISSIONS **2,024**
+  + SESSION_ROUTES 74 + PUBLIC_ROUTES 39 (both unchanged — no public accrual
+  surface) · NAV_ITEMS **233** (the groups **21**) · the report registry
+  **177** (the window 78) · i18n **12,446 = 12,446** + mobile **371** (the
+  CR-36 g N/A) · the battery **4,772** · the DB sweep **7,261 GREEN** ·
+  implemented **G 92 · INV 45 · BR 120**. The full history in the completion
+  report `docs/implementation/phases/reports/PHASE-068-COMPLETION.md` (the
+  wave ledger with every commit; the per-wave catches each repaired +
+  re-proven in the same increment). The handoff: **THE v3.1 PROGRAM
+  COMPLETE** — no next-eligible phase; the owner's next direction awaited,
+  never auto-started; the allocation-schedule engine the substrate any
+  future phase consumes. NOT production approval — تسليم لا قبول.
 
 - 2026-12-20 — **PHASE-067 COMPLETE — IFRS ADVANCED COMPLIANCE II (BUSINESS,
   OWNERSHIP & DISCLOSURE) CLOSED; THE SECOND v3.1 THIRD DELIVERED (CR-43 — the

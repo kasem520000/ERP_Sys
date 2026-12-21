@@ -1,6 +1,73 @@
 # Current State
 
-> **Status:** LIVING DOCUMENT — updated at every phase completion · **Updated:** 2026-12-20 (**PHASE-067 — IFRS Advanced Compliance II (Business, Ownership & Disclosure) delivered; the second v3.1 third closed (CR-43) — PHASE-068 next-eligible (the v3.1 LAST phase), awaiting the owner's dispatch, never auto-started** — the 067 section below; the ID_LEDGER verified: implemented **G 87 · INV 45 · BR 116** — the goldens G-85…G-88 + the BRs BR-114…BR-116 landed ATOMIC with the W-314 writer, NO INV claimed this phase (INV-046 free; INV-026 cited never re-numbered); earlier: PHASE-066 delivered 2026-12-18…19 (the first v3.1 third — CR-42, the scope extended by v3.2/CR-50) — the 066 section below; the ID_LEDGER verified: implemented **G 83 · INV 45 · BR 113** — the goldens G-81…G-84 + the BRs BR-109…BR-113 landed ATOMIC with the W-296 writer, NO INV claimed this phase; earlier: PHASE-065 delivered 2026-12-18 (the sixth and final Wave-4 pillar — CR-35; Blueprint v3.0 complete 31/31) — the 065 section below; the ID_LEDGER verified: implemented **G 79 · INV 45 · BR 108** — 065 claimed nothing, no new ids; earlier: PHASE-064 delivered 2026-12-18 (the fifth Wave-4 pillar — CR-34) — the 064 section below; the ID_LEDGER verified: implemented **G 79 · INV 45 · BR 108** — INV-045 (the AI guardrail invariants) landed ATOMIC with its W-250 writer; earlier: PHASE-063 delivered 2026-12-15 (the fourth Wave-4 pillar — CR-33) — the 063 section below; the ID_LEDGER verified: implemented **G 79 · INV 44 · BR 108** — G-79 (the murabaha non-interest consistency) landed ATOMIC with its W-238 writer, INV-045 stays 064's; earlier: PHASE-062 delivered 2026-12-13…15 (the third Wave-4 pillar — CR-32) · PHASE-061 delivered 2026-12-13 (the second Wave-4 pillar — CR-31) · PHASE-060 delivered 2026-12-12 (the Wave-4 opener — CR-30) · PHASE-059 delivered 2026-12-11 (the Stage-14 gate closed — CR-38's four pillars); the honest gap note carried: the 039…058 sections were never recorded here (the doc-drift the 059 master plan §0b named) — each phase's canonical record is its completion report under docs/implementation/phases/reports/; the section backfill rides the owner's dispatch; earliest recorded: PHASE-038 delivered 2026-11-10)
+> **Status:** LIVING DOCUMENT — updated at every phase completion · **Updated:** 2026-12-21 (**PHASE-068 — Accrual Engine, Revenue Recognition & Recurring Commerce delivered; THE v3.1 PROGRAM COMPLETE (CR-44): 066 + 067 + 068 all delivered, the roadmap's 34 phases ALL COMPLETE — no next-eligible phase, the owner's next direction awaited, never auto-started** — the 068 section below; the ID_LEDGER verified: implemented **G 92 · INV 45 · BR 120** — the goldens G-89…G-93 + the BRs BR-117…BR-120 landed ATOMIC with the W-329 writer, NO INV claimed this phase (INV-046 free); earlier: PHASE-067 delivered 2026-12-19…20 (the second v3.1 third — CR-43) — the 067 section below; the ID_LEDGER verified: implemented **G 87 · INV 45 · BR 116** — the goldens G-85…G-88 + the BRs BR-114…BR-116 landed ATOMIC with the W-314 writer, NO INV claimed this phase (INV-046 free; INV-026 cited never re-numbered); earlier: PHASE-066 delivered 2026-12-18…19 (the first v3.1 third — CR-42, the scope extended by v3.2/CR-50) — the 066 section below; the ID_LEDGER verified: implemented **G 83 · INV 45 · BR 113** — the goldens G-81…G-84 + the BRs BR-109…BR-113 landed ATOMIC with the W-296 writer, NO INV claimed this phase; earlier: PHASE-065 delivered 2026-12-18 (the sixth and final Wave-4 pillar — CR-35; Blueprint v3.0 complete 31/31) — the 065 section below; the ID_LEDGER verified: implemented **G 79 · INV 45 · BR 108** — 065 claimed nothing, no new ids; earlier: PHASE-064 delivered 2026-12-18 (the fifth Wave-4 pillar — CR-34) — the 064 section below; the ID_LEDGER verified: implemented **G 79 · INV 45 · BR 108** — INV-045 (the AI guardrail invariants) landed ATOMIC with its W-250 writer; earlier: PHASE-063 delivered 2026-12-15 (the fourth Wave-4 pillar — CR-33) — the 063 section below; the ID_LEDGER verified: implemented **G 79 · INV 44 · BR 108** — G-79 (the murabaha non-interest consistency) landed ATOMIC with its W-238 writer, INV-045 stays 064's; earlier: PHASE-062 delivered 2026-12-13…15 (the third Wave-4 pillar — CR-32) · PHASE-061 delivered 2026-12-13 (the second Wave-4 pillar — CR-31) · PHASE-060 delivered 2026-12-12 (the Wave-4 opener — CR-30) · PHASE-059 delivered 2026-12-11 (the Stage-14 gate closed — CR-38's four pillars); the honest gap note carried: the 039…058 sections were never recorded here (the doc-drift the 059 master plan §0b named) — each phase's canonical record is its completion report under docs/implementation/phases/reports/; the section backfill rides the owner's dispatch; earliest recorded: PHASE-038 delivered 2026-11-10)
+
+> **PHASE-068 (2026-12-21) — Accrual Engine, Revenue Recognition & Recurring
+> Commerce — COMPLETE — THE v3.1 PROGRAM COMPLETE** (Blueprint v3.1 wave 3 /
+> CR-44 — the v3.1 third and last, the accrual/deferral + recurring-commerce
+> family the second-round audits found missing; with its delivery the v3.1
+> program 066 + 067 + 068 closes and the roadmap's 34 phases stand ALL
+> COMPLETE): migrations **0267–0271** (schema_version **271** — the SEVEN
+> RLS-monopolized 068 registers [allocation_schedules + lines ·
+> recurring_invoice_templates + runs · standing_orders ·
+> subscription_usage_events · contract_balances] + the recurring_journals
+> AUTO-REVERSAL ADDITIVE COLUMNS + the invoice-line deferral/prepaid flags [all
+> landing NONE/false/NULL — zero reshape] + the 0270 data-only grants block
+> [the NINE keys + the THREE underscore-clean business+enterprise flags —
+> the drift 503 → **512**, zero-drift from the first increment] + the 0271
+> service-contract escalation columns — the catalog 528 → **535**,
+> TENANT_TABLES_REGISTRY 490 → **497**). **The delivered engines**: the
+> **allocation-schedule engine** (the ONE multi-consumer register with the
+> six-kind ladder — the 066/067 interfaces' writer side — + the four rules
+> + the future-only amendments + the exactly-once period-run) · the
+> **deferred revenue** (the deferral flag routing + the release journals
+> through the standing engine + the liability balances fold) · the **revenue
+> recognition** (the IFRS-15 five-step operational layer over the standing
+> register — no new table, no second authoring/posting path) · the **prepaid
+> expenses** (the prepaid flag + the amortization slices DR expense / CR
+> prepaid over the coverage grid) · the **accrual auto-reversal** (the
+> exact-mirror pair — accrue at close through the standing DRAFT machinery +
+> the approval path riding the existing machinery + the reversal on the
+> first day of the next period + the close-checklist SIXTEENTH review item) ·
+> the **recurring invoice templates** (the idempotent generation runs — the
+> contract_invoices precedent generalized) · the **standing orders** (the
+> blanket_orders release discipline mirrored — the commitment caps + the
+> over-release typed rejection + the retry-not-skip failure law) · the
+> **subscription depth** (the metered rating floor — rated only against
+> priced plan lines, unrated queues never guesses + the escalation clauses +
+> the renewal repricing) · the **contract balances** (the recognized-vs-
+> billed derivation with the append-only computation stamps + the RPO
+> disclosure fold + the 048 progress-certificate interface honored
+> fail-closed — ROUTE_PERMISSIONS 2,020 → **2,024**). **The goldens + the
+> BRs**: G-89…G-93 + BR-117…BR-120 ATOMIC with the W-329 writer (implemented
+> **G 92 · INV 45 · BR 120**; NO INV claimed — INV-046 free — لا كتابة
+> خارجها). **The web workspace**: the TWENTY-FIRST nav group (NAV_ITEMS
+> 226 → **233** · the groups 20 → **21**; i18n 12,267 → **12,446**; the THREE
+> 068 report contracts — the registry 174 → **177**, the window 75 →
+> **78**; mobile 371 UNCHANGED — the CR-36 g N/A-recorded row #49). **The
+> gates** (W-331 at the heads `9613ca12` + `737f969f`): the chain **271**
+> from zero ×2 + the DB sweep grand total **7,261 GREEN** (the effective
+> 111/111 — the four REDs: three lag classes repaired at the claim sites +
+> re-proven, one soak flake discharged per the W-298 protocol) + the battery
+> **4,772/460 files** + typecheck 8/8 (the api at the house heap-4096 shape,
+> disclosed — the instructed 2560 aborted rc=134, re-proven rc=0 at 4096) +
+> lint 8/8 + every CLI + the three boundary negatives + THE SEVEN CATCHES
+> each repaired + re-proven in the same increment (the chromium class · the
+> DI-metadata transform root fix + the three unmasked latent
+> full-AppModule-boot bugs · the pin-lag sites · the soak flake discharged ·
+> the W-330 web TS2339 · the heap-4096 shape · the battery PATH false-start).
+> **The standing constants at the close**: the chain **271** · the catalog
+> **535** · the drift **512 = 512** · ROUTE_PERMISSIONS **2,024** +
+> SESSION_ROUTES **74** + PUBLIC_ROUTES **39** · NAV_ITEMS **233 / 21
+> groups** · the report registry **177** (the window 78) · i18n **12,446 =
+> 12,446** + mobile **371** · the battery **4,772** · the DB sweep **7,261
+> GREEN** · the ID_LEDGER **G 92 · INV 45 · BR 120** · **35 standing zips
+> after W-333** (the THIRTY-FOUR standing + PHASE-068's own riding the W-333
+> last step). The full record:
+> [PHASE-068-COMPLETION.md](../implementation/phases/reports/PHASE-068-COMPLETION.md).
+> **THE v3.1 PROGRAM COMPLETE** — no next-eligible phase; the owner's next
+> direction awaited, never auto-started. NOT production approval — تسليم لا
+> قبول.
 
 > **PHASE-067 (2026-12-19…20) — IFRS Advanced Compliance II — Business,
 > Ownership & Disclosure — COMPLETE** (Blueprint v3.1 wave 4 / CR-43 — the

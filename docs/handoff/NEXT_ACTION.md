@@ -1,7 +1,49 @@
 # Next Action
 
 > **Status:** LIVING DOCUMENT — updated at every phase completion ·
-> **Updated:** 2026-12-20 (**PHASE-067 (IFRS Advanced Compliance II — Business,
+> **Updated:** 2026-12-21 (**PHASE-068 (Accrual Engine, Revenue Recognition &
+> Recurring Commerce) COMPLETE — DELIVERED 2026-12-21 — THE v3.1 PROGRAM
+> COMPLETE (CR-44): 066 + 067 + 068 all delivered, the roadmap's 34 phases ALL
+> COMPLETE; no next-eligible phase — awaiting the owner's next direction,
+> never auto-started** (W-318…W-331, every step pushed at its own commit under
+> the standing order «عند الانتهاء من أي خطوة ادفعها إلى المستودع»; the W-332
+> closure: the completion report (the ten criteria ALL CLOSED) + the triple
+> flip (this header → THE v3.1 PROGRAM COMPLETE — both planes) + the docs
+> canon; the archive `ERP_PLATFORM_PHASE068.zip` + the tag `phase/068` the
+> W-333 last step; the W-331 full local gates at the **535-catalog head** —
+> the TEN 068 standing writer-suite batteries 213 GREEN standalone-first +
+> the standing isolates 20/20 · 132 + the **271-chain from zero twice**
+> (both CHAIN_271_APPLIED with the 0270 grants proof at drift 512 — the NINE
+> keys/owner 9/accountant 9/sales 4/viewer 2 + the THREE family flags
+> business+enterprise + the SEVEN 068 tables verified live 7/7) + the
+> 109-part DB sweep **7,261 GREEN**, the effective 111/111 (the four REDs —
+> three lag classes + the soak flake — repaired at the claim sites + re-proven
+> 146/146 · 190/190 · 60/60 + the flake discharged per the W-298 protocol)
+> + the battery **4,772** (460 files, 8 packages) + typecheck 8/8 (the api at
+> the house heap-4096 shape, disclosed — the instructed 2560 aborted rc=134
+> V8 heap-limit SIGABRT, re-proven rc=0 at 4096) + lint 8/8 + every CLI incl.
+> depcruise 0 violations/3,771 modules + history-secrets 0 violations ·
+> 17,671 allowlisted + the three boundary negatives' teeth proven + **the
+> W-331 seven catches each repaired + re-proven in the same increment**
+> (THE CHROMIUM CLASS — chromium_headless_shell-1248 provisioned · THE
+> DI-METADATA TRANSFORM ROOT FIX + THE THREE UNMASKED LATENT
+> FULL-AppModule-boot bugs — the unresolvable inbox CONSTRUCTED, the
+> import-type-elided token a value import, the W-330 reporting boot-set lag
+> the W-189 class's FOURTH occurrence · THE PIN-LAG SITES — the seven spec
+> files + the gift-card close-checklist 15 → 16 · THE SOAK FLAKE DISCHARGED ·
+> THE WEB TS2339 — the W-330 wave's own typecheck gap, caught by this
+> sweep's first 8/8 · THE HEAP-4096 SHAPE · THE BATTERY PATH FALSE-START);
+> **the ID_LEDGER verified: implemented G 92 · INV 45 · BR 120 — the goldens
+> G-89…G-93 + the BRs BR-117…BR-120 landed ATOMIC with the W-329 writer, NO
+> INV claimed (INV-046 free), لا كتابة خارجها**; the final constants: the
+> chain **271** · the catalog **535** · the drift **512 = 512** ·
+> ROUTE_PERMISSIONS **2,024** + SESSION 74 + PUBLIC 39 · NAV_ITEMS **233**
+> (the groups **21**) · the report registry **177** (the window 78) · i18n
+> **12,446 = 12,446** + mobile **371** standing · the battery **4,772** ·
+> the DB sweep **7,261 GREEN**; THE v3.1 DISPOSITION: **THE PROGRAM
+> COMPLETE** — no next-eligible phase, the owner's next direction awaited,
+> never auto-started; earlier: the PHASE-067 closure 2026-12-19…20 (the
+> archive + the tag `phase/067` at `f9002eef`)) · 2026-12-20 (**PHASE-067 (IFRS Advanced Compliance II — Business,
 > Ownership & Disclosure) COMPLETE — DELIVERED 2026-12-19…20 — the v3.1 second
 > third delivered (CR-43); PHASE-068 next-eligible, awaiting the owner's dispatch**
 > (W-301…W-315, every step pushed at its own commit under the standing order
@@ -129,68 +171,63 @@
 
 ## PHASE-067 (IFRS Advanced Compliance II — Business, Ownership & Disclosure) — COMPLETE — DELIVERED 2026-12-19…20 (W-301…W-315, every step pushed at its own commit under the standing order «عند الانتهاء من أي خطوة ادفعها إلى المستودع»; the completion report `docs/implementation/phases/reports/PHASE-067-COMPLETION.md` — the nine criteria ALL CLOSED, the id-ledger verified implemented **G 87 · INV 45 · BR 116** [the goldens G-85…G-88 + the BRs BR-114…BR-116 landed ATOMIC with the W-314 writer; NO INV claimed — INV-046 free, INV-026 cited never re-numbered, لا كتابة خارجها]; the W-315 full local gates: the chain 266 from zero ×2 + the DB sweep grand total 7,474 GREEN + the battery 4,580/448 files + typecheck/lint 8/8 + every CLI; the archive `ERP_PLATFORM_PHASE067.zip` + the tag `phase/067` the W-317 last step)
 
-**PHASE-068 (Accrual Engine, Revenue Recognition & Recurring Commerce)
-— the v3.1 disposition: next-eligible, the owner's dispatch awaited** (never
-auto-started; the spec exists — `docs/implementation/phases/PHASE-068.md`,
-CR-44, Wave 3 / Stage 14: the allocation-schedule engine [deferred revenue
-L1-01 · revenue recognition L1-02 · prepaid amortization L1-03 · monthly
-accruals with auto-reversal L1-05 — extending the shipped `recurring_journals`]
-· the recurring-generation engine [recurring invoices L1-04 · customer
-standing orders L1-15 · subscription depth L1-16 — extending the shipped
-service-contract cluster] · the IFRS-15 contract balances [L2-14 contract
-assets · L2-17 contract liabilities/RPO]), each step pushed at its own commit
-under the owner's standing orders («عند الانتهاء من أي خطوة ادفعها إلى
-المستودع» · «تسليم لا قبول»):
+## PHASE-068 (Accrual Engine, Revenue Recognition & Recurring Commerce) — COMPLETE — DELIVERED 2026-12-21 (W-318…W-331, every step pushed at its own commit under the standing order «عند الانتهاء من أي خطوة ادفعها إلى المستودع»; the completion report `docs/implementation/phases/reports/PHASE-068-COMPLETION.md` — the ten criteria ALL CLOSED, the id-ledger verified implemented **G 92 · INV 45 · BR 120** [the goldens G-89…G-93 + the BRs BR-117…BR-120 landed ATOMIC with the W-329 writer; NO INV claimed — INV-046 free, لا كتابة خارجها]; the W-331 full local gates: the chain 271 from zero ×2 + the DB sweep grand total 7,261 GREEN + the battery 4,772/460 files + typecheck/lint 8/8 + every CLI + the three boundary negatives + the seven catches each repaired + re-proven in the same increment; the archive `ERP_PLATFORM_PHASE068.zip` + the tag `phase/068` the W-333 last step)
 
-1. **The master-plan-first protocol** on the PHASE-067 closure head (the tag
-   `phase/067`): the fresh-container protocol honored — the local = remote
-   verification, the archive verified on disk (FLAT, COMMIT_HASH first,
-   byte-verified), the standing fast gates re-run at the delivered head, the
-   re-provisioned embedded-postgres before any DB window (the chromium-class
-   recall — the W-315 [f] re-proof), the pnpm-on-PATH corepack shim at the
-   pin 9.15.9 (the W-293 re-proof, re-honored at W-315's fresh container);
-2. **The 067 landing zones** (the completion report §5's own handoff): the
-   schedule-contract interface is the documented seam — the SBP vesting
-   recognition (and every 067 service-period schedule) swaps the MANUAL
-   fallback for the 068 engine without journal-shape changes (D-06 — the
-   same-journal fallback suites the proof); the XBRL surface is the
-   structured-reporting substrate any future regulator-filing adapters build
-   on (the 054/063 adapter patterns — the file exports ride the wizard; the
-   submission adapters stay out of scope per the spec §2's own letter);
-3. **The carried open items** (the 065 post-program backlog + the 066/067
-   transfers): the live-provider configuration (the owner's own operational
-   act) + the Tafqeet native-reviewer sign-off + the JoFotara GATE's
-   owner-driven live path + the hardware acks/TestFlight + the hosted-load
-   obligations + the SOC 2/ISO 27001 readiness-matrix generator + the OQ-002
-   pricing decision (the PLACEHOLDER floors — the plans.price_amount tables
-   never mutated) · the optional DF-40/DF-42 marketing-website follow-ups
-   (noted in the backlog, never committed);
-4. **The standing recalls**: the parsed-summary verdict floor (the W-170 law
-   — the W-295 EXIT=0 pathology caught live) · the `--concurrency=1` +
-   heap-2560 + preview-stopped gates window (the W-297/W-315 first-attempt
-   OOM the law's own proof) · the chromium-headless-shell provisioning (the
-   W-315 [f] catch — the version-pinned binary, re-verified before any
-   render/export window) · THE F1 KEY-SHAPE LAW (the W-315 [a] catch — the
-   fourth instance: the entitlements floor admits underscore segments ONLY;
-   every feature-flag authoring names the law AND ships the underscore
-   shape).
+**THE v3.1 PROGRAM COMPLETE — the disposition after PHASE-068's delivery**
+(the v3.1 program 066 + 067 + 068 CLOSES: the IFRS depth pair + the accrual
+engine, the third and last of the v3.1 phases; **the roadmap's 34 phases ALL
+COMPLETE** — the stages 12–15 closed at 065, the v3.1 thirds on top): **no
+next-eligible phase exists — awaiting the owner's next direction, never
+auto-started**. Whatever comes next — a v3.2 program, an audit-remediation
+pass, a production-readiness program, or any other direction — is the
+owner's own dispatch:
 
-The closed phase's master plan: `agent-ctx/PHASE-067-MASTER-PLAN.md`
-(W-301 — the wave ledger T-00…T-13 + the settled readings + the honest
-inventory + the fences §8 — the goldens G-85…G-88 + the BRs BR-114…BR-116
-each ATOMIC with its writer); the completion report:
-`docs/implementation/phases/reports/PHASE-067-COMPLETION.md` (the wave
-ledger W-301…W-317 with every commit, the nine criteria ALL CLOSED, the
-honesty record — the W-315 seven catches each repaired + re-proven in the
-same increment, the open-items transfer, the OA-02 sync-surface assessment
-[the ownership family server-side/online by construction — the CR-36 g
-N/A-recorded, row #48], the mandatory code-evidence checklist).
+1. **The substrate the program leaves behind** (the completion report §5's
+   own handoff): the allocation-schedule engine (the `allocation_schedules`
+   register with the six-kind ladder DEFERRED_REVENUE / REVENUE_RECOGNITION
+   / PREPAID_EXPENSE / SBP_VESTING / GRANT_TIME_RELEASE /
+   PROVISION_TIME_RELEASE) is the documented seam any future phase consumes
+   — the SBP vesting recognition + the 066 grant/provision time-release
+   interfaces' writer side now live, the MANUAL fallbacks swappable without
+   journal-shape changes (D-06/D-14 — the same-journal fallback suites the
+   proof); the recurring-generation engine (templates + standing orders +
+   the subscription depth) emits the standard overdue/notification events the
+   039 dunning ladder and the comms hub already consume; the
+   contract-balance derivation surfaces the IFRS-15 presentation figures
+   directly over the schedules (L2-14/L2-17 closed; the 048
+   progress-certificate interface documented + honored, parallel-safe);
+2. **The carried open items — UNCHANGED by the closure** (the 065
+   post-program backlog + the 066/067 transfers, each the owner's own act):
+   the live-provider configuration (the owner's own operational act) + the
+   Tafqeet native-reviewer sign-off (PENDING — the legal line stays gated on
+   the sign-off record) + the JoFotara GATE's owner-driven live path + the
+   hardware acks/TestFlight + the hosted-load obligations + the SOC 2/ISO
+   27001 readiness-matrix generator + the OQ-002 pricing decision (the
+   PLACEHOLDER floors — the plans.price_amount tables never mutated) · the
+   optional DF-40/DF-42 marketing-website follow-ups (noted in the backlog,
+   never committed);
+3. **The standing recalls** (the environmental laws, carried): the
+   parsed-summary verdict floor (the W-170 law) · the `--concurrency=1` +
+   preview-stopped gates window (the heap-4096 house shape at the 068 head,
+   disclosed with the full trail) · the chromium-headless-shell provisioning
+   on fresh containers (the version-pinned binary before any render/export
+   window) · THE F1 KEY-SHAPE LAW (the entitlements floor admits underscore
+   segments only — the 068 family shipped the underscore shape from the
+   first increment, the W-315 [a] lesson held) · THE DI-METADATA TRANSFORM
+   FIX standing across the three vitest configs (the W-331 [2] root repair —
+   `apps/api/vitest.decorator-metadata.ts`, zero new deps).
 
-**Then: PHASE-068 (the Accrual Engine, Revenue Recognition & Recurring
-Commerce) is next-eligible — awaiting the owner's dispatch, never
-auto-started; with its delivery the v3.1 program closes (066 + 067 + 068 —
-the IFRS depth pair + the accrual engine, the third and last of the v3.1
-phases)** — NOT production approval — تسليم لا قبول.
+The closed phase's master plan: `agent-ctx/PHASE-068-MASTER-PLAN.md` (the
+wave ledger W-318…W-333 with every commit; the settled readings D-00…D-15;
+the honest inventory §0b; the fences §8 — all held); the completion report:
+`docs/implementation/phases/reports/PHASE-068-COMPLETION.md` (the wave
+ledger with every commit, the ten criteria ALL CLOSED, the honesty record —
+the W-331 seven catches each repaired + re-proven in the same increment, the
+wave-level catch records, the standing fences held, the handoff §5).
+
+**THE v3.1 PROGRAM COMPLETE — no next-eligible phase; the owner's next
+direction awaited, never auto-started** — NOT production approval —
+تسليم لا قبول.
 
 ## Post-PHASE-063 context for the next author (2026-12-15)
 
