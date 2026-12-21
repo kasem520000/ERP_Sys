@@ -1,0 +1,8 @@
+BUILD: 10187 tracked files at 1c970de7 − the THIRTY-THREE standing zips = 10154 members + THE COMMIT_HASH FILE FIRST (1c970de7b07257bea00c07c43e82fb2f88c7a1c7) = 10155 entries
+SHAPE OK: 10155 entries · 46,741,338 bytes · FLAT · DEFLATED · unzip -t clean · COMMIT_HASH first == 1c970de7
+BYTE-VERIFICATION: 10154/10154 ALL BYTE-IDENTICAL (single pass, every member's extracted bytes vs its blob)
+CROSS-ARCHIVE vs 066: 9813 common — 9718 identical + 95 differing · 341 new · 0 retired
+THE GIT WINDOW c8a68cb8..1c970de7: M 95 == the differing EXACTLY · A 342 (341 non-zip == the new; 1 the standing zip itself, excluded by the law) · D 0 == the retired
+THE STANDING ZIPS UNTOUCHED: 33/33 IDENTICAL (every zip's blob at the closure head == its state at the 066 archive (b59b0aa3, the 066 archive commit) — no archive-in-archive, no re-compression)
+THE THIRTY-FOURTH STANDING ZIP: ERP_PLATFORM_PHASE067.zip itself lands at this W-317 commit (never inside itself)
+ALL VERIFICATIONS GREEN
