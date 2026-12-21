@@ -1,0 +1,9 @@
+=== api typecheck @ heap-4096 (the W-330 house shape — the 2560 leg aborted rc=134) ===
+15:00:38
+
+> @erp/api@0.1.0 typecheck /home/z/ERP_Sys/apps/api
+> tsc --noEmit -p tsconfig.json
+
+[tc-api-4096] rc=0
+15:01:23
+=== API-TC-4096 DONE ===

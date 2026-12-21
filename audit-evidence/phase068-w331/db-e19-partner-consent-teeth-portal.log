@@ -1,0 +1,116 @@
+
+> @erp/api@0.1.0 test:db /home/z/ERP_Sys/apps/api
+> vitest run --config vitest.db.config.ts src/__db__/growth/partner-portal.db.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... 
+ok
+
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-21 14:20:36.431 UTC [31297] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-21 14:20:36.431 UTC [31297] LOG:  listening on IPv6 address "::1", port 46287
+2026-12-21 14:20:36.431 UTC [31297] LOG:  listening on IPv4 address "127.0.0.1", port 46287
+
+2026-12-21 14:20:36.431 UTC [31297] LOG:  listening on Unix socket "/tmp/.s.PGSQL.46287"
+
+2026-12-21 14:20:36.433 UTC [31300] LOG:  database system was shut down at 2026-12-21 14:20:36 UTC
+
+2026-12-21 14:20:36.435 UTC [31297] LOG:  database system is ready to accept connections
+
+{"level":30,"time":1797862869226,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1797862869283,"service":"erp-api","module":"growth-partners","partner":"01a298fa-4920-7000-b399-426747e59fb7","code":"KHDKSX6L","msg":"partner account created"}
+{"level":30,"time":1797862869291,"service":"erp-api","module":"growth-partners","partner":"01a298fa-4920-7000-b399-426747e59fb7","tenant":"11111111-1111-1111-1111-111111111111","consent":true,"msg":"tenant attributed to partner"}
+{"level":30,"time":1797862869295,"service":"erp-api","module":"growth-partners","partner":"01a298fa-4920-7000-b399-426747e59fb7","tenant":"22222222-2222-2222-2222-222222222222","consent":false,"msg":"tenant attributed to partner"}
+{"level":30,"time":1797862869301,"service":"erp-api","module":"growth-partners","partner":"01a298fa-4920-7000-b399-426747e59fb7","from":"ACTIVE","to":"ACTIVE","brand":true,"msg":"partner account updated"}
+{"level":30,"time":1797862869304,"service":"erp-api","module":"growth-partners","partner":"01a298fa-4937-7000-bc9e-383a56793eae","code":"JR2A5EUA","msg":"partner account created"}
+{"level":30,"time":1797862869309,"service":"erp-api","module":"growth-partners","partner":"01a298fa-4937-7000-bc9e-383a56793eae","tenant":"33333333-3333-4333-8333-333333333331","consent":false,"msg":"tenant attributed to partner"}
+{"level":30,"time":1797862869313,"service":"erp-api","module":"growth-partners","partner":"01a298fa-4937-7000-bc9e-383a56793eae","from":"ACTIVE","to":"ACTIVE","brand":true,"msg":"partner account updated"}
+{"level":30,"time":1797862869315,"service":"erp-api","module":"growth-partners","partner":"01a298fa-4943-7000-b43b-c40a7b989272","code":"MWXA72VU","msg":"partner account created"}
+{"level":30,"time":1797862869325,"service":"erp-api","module":"growth-partners","partner":"01a298fa-4920-7000-b399-426747e59fb7","period":"2026-12-01..2027-01-10","revenue":"300.0000","commission":"37.5000","msg":"partner commission statement computed (DRAFT)"}
+{"level":30,"time":1797862869327,"service":"erp-api","module":"growth-partner-portal","partner":"01a298fa-4920-7000-b399-426747e59fb7","msg":"partner portal login"}
+{"level":30,"time":1797862869329,"service":"erp-api","module":"growth-partner-portal","partner":"01a298fa-4943-7000-b43b-c40a7b989272","msg":"partner portal login"}
+{"level":30,"time":1797862869604,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1797862869779,"service":"erp-api","module":"notifications","channel":"fcm","disabled":true,"msg":"fcm channel DISABLED (FCM_CREDENTIALS unset) — pushes are logged + dropped as ok:false"}
+{"level":30,"time":1797862870279,"service":"erp-api","module":"http","correlation_id":"01a298fa-4cfb-7000-a620-79bc43c4ff55","action":"request","method":"GET","path":"/api/v1/partner/me","status":200,"duration_ms":12,"msg":"request completed"}
+{"level":30,"time":1797862870304,"service":"erp-api","module":"http","correlation_id":"01a298fa-4d17-7000-9dbc-a717caf76523","action":"request","method":"POST","path":"/api/v1/partner/login","status":401,"duration_ms":9,"msg":"request completed"}
+{"level":30,"time":1797862870310,"service":"erp-api","module":"http","correlation_id":"01a298fa-4d24-7000-96a1-fcce5f1986fb","action":"request","method":"POST","path":"/api/v1/partner/login","status":422,"duration_ms":2,"msg":"request completed"}
+{"level":30,"time":1797862870313,"service":"erp-api","module":"http","correlation_id":"01a298fa-4d28-7000-b1a8-3959d289c7f7","action":"request","method":"GET","path":"/api/v1/partner/me","status":401,"duration_ms":1,"msg":"request completed"}
+{"level":30,"time":1797862870329,"service":"erp-api","module":"http","correlation_id":"01a298fa-4d2d-7000-958c-f636ef453f11","action":"request","method":"GET","path":"/api/v1/partner/tenants","status":200,"duration_ms":12,"msg":"request completed"}
+{"level":30,"time":1797862870337,"service":"erp-api","module":"http","correlation_id":"01a298fa-4d3c-7000-8f1e-bdf491019b36","action":"request","method":"GET","path":"/api/v1/partner/statements","status":200,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1797862870341,"service":"erp-api","module":"http","correlation_id":"01a298fa-4d43-7000-87e9-e714cd2ef25f","action":"request","method":"GET","path":"/api/v1/partner/me","status":200,"duration_ms":2,"msg":"request completed"}
+{"level":30,"time":1797862870346,"service":"erp-api","module":"growth-partners","partner":"01a298fa-4943-7000-b43b-c40a7b989272","from":"ACTIVE","to":"SUSPENDED","brand":false,"msg":"partner account updated"}
+{"level":30,"time":1797862870350,"service":"erp-api","module":"http","correlation_id":"01a298fa-4d4b-7000-9f55-27d9139958df","action":"request","method":"GET","path":"/api/v1/partner/me","status":401,"duration_ms":3,"msg":"request completed"}
+{"level":30,"time":1797862870355,"service":"erp-api","module":"http","correlation_id":"01a298fa-4d50-7000-8d6f-484e850d919b","action":"request","method":"POST","path":"/api/v1/partner/login","status":401,"duration_ms":3,"msg":"request completed"}
+{"level":30,"time":1797862870359,"service":"erp-api","module":"http","correlation_id":"01a298fa-4d56-7000-b7d8-f1f241f6a8ae","action":"request","method":"GET","path":"/api/v1/tenancy/subscriptions","status":401,"duration_ms":1,"msg":"request completed"}
+{"level":30,"time":1797862870387,"service":"erp-api","module":"http","correlation_id":"01a298fa-4d58-7000-9149-c142c9a34a1a","action":"request","method":"GET","path":"/api/v1/ux/branding/public?tenant=Tenant%20A%20(test)","status":200,"duration_ms":27,"msg":"request completed"}
+{"level":30,"time":1797862870402,"service":"erp-api","module":"http","correlation_id":"01a298fa-4d75-7000-be94-f0a9a5becf9f","action":"request","method":"GET","path":"/api/v1/ux/branding/public?tenant=Tenant%20B%20(test)","status":200,"duration_ms":13,"msg":"request completed"}
+{"level":30,"time":1797862870406,"service":"erp-api","module":"http","correlation_id":"01a298fa-4d83-7000-b320-e7e2b14b219e","action":"request","method":"GET","path":"/api/v1/ux/branding/public?tenant=W-271%20Starter%20Tenant","status":200,"duration_ms":3,"msg":"request completed"}
+{"level":30,"time":1797862870409,"service":"erp-api","module":"http","correlation_id":"01a298fa-4d87-7000-973c-1dc6bd3868a8","action":"request","method":"GET","path":"/api/v1/ux/branding/public?tenant=No%20Such%20Tenant%20W271","status":200,"duration_ms":2,"msg":"request completed"}
+{"level":30,"time":1797862870420,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ✓ src/__db__/growth/partner-portal.db.spec.ts (10 tests) 1252ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  14:20:35
+   Duration  35.07s (transform 19.12s, setup 0ms, collect 27.29s, tests 1.25s, environment 0ms, prepare 52ms)
+
+2026-12-21 14:21:10.452 UTC [31297] LOG:  received fast shutdown request
+
+2026-12-21 14:21:10.452 UTC [31297] LOG:  aborting any active transactions
+
+2026-12-21 14:21:10.454 UTC [31297] LOG:  background worker "logical replication launcher" (PID 31303) exited with exit code 1
+
+2026-12-21 14:21:10.455 UTC [31298] LOG:  shutting down
+
+2026-12-21 14:21:10.455 UTC [31298] LOG:  checkpoint starting: shutdown immediate
+
+2026-12-21 14:21:10.492 UTC [31298] LOG:  checkpoint complete: wrote 4395 buffers (26.8%); 0 WAL file(s) added, 0 removed, 3 recycled; write=0.022 s, sync=0.016 s, total=0.038 s; sync files=4820, longest=0.001 s, average=0.001 s; distance=46812 kB, estimate=46812 kB; lsn=0/4295A20, redo lsn=0/4295A20
+
+2026-12-21 14:21:10.502 UTC [31297] LOG:  database system is shut down
+
+EXIT=0 VERDICT=GREEN(exit=0 summary=0)

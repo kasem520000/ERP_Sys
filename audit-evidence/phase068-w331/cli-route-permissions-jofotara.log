@@ -1,0 +1,10 @@
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+ ✓ src/modules/localization/__tests__/jofotara.spec.ts (17 tests) 18ms
+
+ Test Files  1 passed (1)
+      Tests  17 passed (17)
+   Start at  15:29:13
+   Duration  1.29s (transform 763ms, setup 0ms, collect 1.05s, tests 18ms, environment 0ms, prepare 59ms)
+

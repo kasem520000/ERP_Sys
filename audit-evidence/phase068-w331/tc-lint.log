@@ -1,0 +1,149 @@
+=== TYPECHECK 8/8 ===
+--- typecheck api ---
+Aborted
+/home/z/ERP_Sys/apps/api:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @erp/api@0.1.0 typecheck: `tsc --noEmit -p tsconfig.json`
+Exit status 134
+[tc-api] rc=134
+--- typecheck web ---
+  Property 'amortizedTotal' does not exist on type 'DeferredScheduleBalance'.
+/home/z/ERP_Sys/apps/web:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @erp/web@0.1.0 typecheck: `tsc --noEmit -p tsconfig.json`
+Exit status 2
+[tc-web] rc=2
+--- typecheck mobile ---
+
+> @erp/mobile@0.1.0 typecheck /home/z/ERP_Sys/apps/mobile
+> tsc --noEmit -p tsconfig.json
+
+[tc-mobile] rc=0
+--- typecheck desktop ---
+
+> @erp/desktop@0.1.0 typecheck /home/z/ERP_Sys/apps/desktop
+> tsc --noEmit -p tsconfig.json
+
+[tc-desktop] rc=0
+--- typecheck contracts ---
+
+> @erp/contracts@0.1.0 typecheck /home/z/ERP_Sys/packages/contracts
+> tsc --noEmit -p tsconfig.json
+
+[tc-contracts] rc=0
+--- typecheck ui ---
+
+> @erp/ui@1.0.0 typecheck /home/z/ERP_Sys/packages/ui
+> tsc --noEmit -p tsconfig.json
+
+[tc-ui] rc=0
+--- typecheck domain-core ---
+
+> @erp/domain-core@0.1.0 typecheck /home/z/ERP_Sys/packages/domain-core
+> tsc --noEmit -p tsconfig.json
+
+[tc-domain-core] rc=0
+--- typecheck sync-core ---
+
+> @erp/sync-core@0.1.0 typecheck /home/z/ERP_Sys/packages/sync-core
+> tsc --noEmit -p tsconfig.json
+
+[tc-sync-core] rc=0
+=== LINT 8/8 ===
+--- lint api ---
+
+> @erp/api@0.1.0 lint /home/z/ERP_Sys/apps/api
+> eslint .
+
+[lint-api] rc=0
+--- lint web ---
+
+> @erp/web@0.1.0 lint /home/z/ERP_Sys/apps/web
+> eslint .
+
+[lint-web] rc=0
+--- lint mobile ---
+
+> @erp/mobile@0.1.0 lint /home/z/ERP_Sys/apps/mobile
+> eslint .
+
+[lint-mobile] rc=0
+--- lint desktop ---
+
+> @erp/desktop@0.1.0 lint /home/z/ERP_Sys/apps/desktop
+> eslint .
+
+[lint-desktop] rc=0
+--- lint contracts ---
+
+> @erp/contracts@0.1.0 lint /home/z/ERP_Sys/packages/contracts
+> eslint .
+
+[lint-contracts] rc=0
+--- lint ui ---
+
+> @erp/ui@1.0.0 lint /home/z/ERP_Sys/packages/ui
+> eslint .
+
+[lint-ui] rc=0
+--- lint domain-core ---
+
+> @erp/domain-core@0.1.0 lint /home/z/ERP_Sys/packages/domain-core
+> eslint .
+
+[lint-domain-core] rc=0
+--- lint sync-core ---
+
+> @erp/sync-core@0.1.0 lint /home/z/ERP_Sys/packages/sync-core
+> eslint .
+
+[lint-sync-core] rc=0
+=== TC-LINT COMPLETE ===
+────────────────────────────────────────────────────────────────────
+[TASK 22 VERDICT — parsed 2026-12-21 ~15:05 UTC — HEAD 9613ca12]
+
+TYPECHECK — 7/8 GREEN, 1 RED (the api leg re-proven at the house shape):
+  [tc-api]        rc=134 ABORTED under the instructed heap-2560 — V8's own
+                  heap-limit SIGABRT (NOT the OS OOM-killer; 128+6), tsc RSS
+                  was 2.64Gi and climbing at +45s. The 2560 ceiling is
+                  INSUFFICIENT for the api tsc at HEAD — the house law is
+                  heap-4096 (W-330's own gates-w330.log L469: "the heap-2560
+                  container class disclosed, W-331 re-runs the house shape";
+                  env-repairs.log L236: "tsc's own typecheck run needs the
+                  house heap-4096 shape"). RE-RUN at heap-4096 (log:
+                  tc-api-4096.log): rc=0 GREEN in 45s (15:00:38→15:01:23 UTC,
+                  preview still down). API TYPECHECK VERDICT: GREEN (at 4096).
+  [tc-web]        rc=2 RED — 2 × TS2339 at components/accrual-balances-board.tsx:93
+                  (the ONLY web errors; full re-run captured below):
+                  · Property 'releasedTotal' does not exist on type
+                    'DeferredScheduleBalance | PrepaidScheduleBalance'
+                    (exists ONLY on DeferredScheduleBalance, api-types.ts:13047)
+                  · Property 'amortizedTotal' does not exist on type
+                    'DeferredScheduleBalance | PrepaidScheduleBalance'
+                    (exists ONLY on PrepaidScheduleBalance, api-types.ts:13098)
+                  ROOT CAUSE (working tree CLEAN for apps/web + packages — the
+                  error is AT HEAD): ScheduleRows' shared row face
+                  `releasedFace === "released" ? row.releasedTotal : row.amortizedTotal`
+                  reads BOTH members' family-specific fields off the UNION —
+                  the face↔row correlation (L239 deferred/released ·
+                  L299 prepaid/amortized) is runtime-true at both call sites
+                  but NOT encoded in the types. INTRODUCED by c0316d17
+                  (W-330, T-12, 2026-12-21 12:34:02 UTC) and NEVER CAUGHT
+                  THERE: W-330's heavy-gate slot [9a] ran the API typecheck
+                  ONLY (gates-w330.log) — the web typecheck was never invoked
+                  at its own wave. THIS W-331 full-sweep window is the first
+                  8/8 typecheck since, and it caught the latent RED. The
+                  minimal behavior-preserving fix (for the repair agent):
+                  narrow by the field's own presence —
+                  `"releasedTotal" in row ? row.releasedTotal : row.amortizedTotal`
+                  (the `in` operator narrows the union; identical output at
+                  both call sites) — or a generic ScheduleRows<Face>. NOT
+                  fixed in this window (Task 22's lane: the gates + the
+                  honest record; NO COMMIT, NO PUSH).
+  [tc-mobile] [tc-desktop] [tc-contracts] [tc-ui] [tc-domain-core] [tc-sync-core]
+                  rc=0 GREEN (all under heap-2560 — sufficient for the
+                  non-api packages).
+
+LINT — 8/8 GREEN, ZERO problems: api · web · mobile · desktop · contracts ·
+  ui · domain-core · sync-core all rc=0 (`eslint .` per package, no output).
+
+=== TC-LINT COMPLETE === (the loop's own marker, above)
+────────────────────────────────────────────────────────────────────

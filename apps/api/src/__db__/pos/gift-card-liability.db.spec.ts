@@ -464,16 +464,26 @@ describe("PHASE-061 W-197 the gift-card liability (T-05 — G-78)", () => {
     expect(await myCardsBalance()).toBe("100.0000");
 
     // THE CLOSE CHECKLIST ENTRY (the W-197 template row): the plan seeds
-    // FIFTEEN items with the G-78 review item FOURTEENTH — blocking,
+    // SIXTEEN items with the G-78 review item FOURTEENTH — blocking,
     // REVIEW kind — and the verify act stamps the attestation evidence
     // (PHASE-066 W-293 — T-08, dated 2026-12-19: 14 → 15, the IAS 1
     // going-concern assessment item the new LAST review — THE CLOSE
     // INTEGRATION; this reader's copy extended in the SAME increment,
     // the W-197 mirror class).
+    // [dated 2026-12-21 — PHASE-068 W-331: the W-324 T-06 close
+    // integration landed the monthly-accrual auto-reversal REVIEW item —
+    // the SIXTEENTH, the new LAST review (the master plan's §2.9 «what
+    // released, what remains, what reverses tomorrow» — the
+    // /api/v1/accounting/accruals/close-checklist section read feeds its
+    // evidence; BR-119; the G-78 item stays FOURTEENTH) — 15 → 16; this
+    // reader's copy lagged the 068 waves (the W-324 window's gates never
+    // ran this spec), caught by the W-331 full sweep (e1-pos-retail),
+    // fixed at the claim site with the dated note — the W-197/W-293
+    // mirror class re-caught at the gates wave. Never a silent edit.]
     const plan = await withTenant(TENANT_S, () =>
       checklist.createChecklist(S_ACTOR, { periodId: marchPeriodId }),
     );
-    expect(plan.items).toHaveLength(15);
+    expect(plan.items).toHaveLength(16);
     const g78Item = plan.items.find(
       (item) => item.title === "Gift card liability reconciled to outstanding card balances (G-78)",
     );

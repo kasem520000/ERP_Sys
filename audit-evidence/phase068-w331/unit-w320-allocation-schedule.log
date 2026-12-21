@@ -1,0 +1,32 @@
+[lane: unit] pnpm test src/modules/accounting/__tests__/allocation-schedule.spec.ts 
+
+> @erp/api@0.1.0 test /home/z/ERP_Sys/apps/api
+> vitest run src/modules/accounting/__tests__/allocation-schedule.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+ ✓ src/modules/accounting/__tests__/allocation-schedule.spec.ts (31 tests) 24ms
+
+ Test Files  1 passed (1)
+      Tests  31 passed (31)
+   Start at  13:41:05
+   Duration  2.13s (transform 1.31s, setup 0ms, collect 1.88s, tests 24ms, environment 0ms, prepare 70ms)
+
+EXIT=0 VERDICT=GREEN(exit=0 summary=0)
+[lane: unit] pnpm test src/modules/accounting/__tests__/allocation-schedule.spec.ts 
+
+> @erp/api@0.1.0 test /home/z/ERP_Sys/apps/api
+> vitest run src/modules/accounting/__tests__/allocation-schedule.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+ ✓ src/modules/accounting/__tests__/allocation-schedule.spec.ts (31 tests) 23ms
+
+ Test Files  1 passed (1)
+      Tests  31 passed (31)
+   Start at  13:47:39
+   Duration  2.06s (transform 1.29s, setup 0ms, collect 1.81s, tests 23ms, environment 0ms, prepare 59ms)
+
+EXIT=0 VERDICT=GREEN(exit=0 summary=0)

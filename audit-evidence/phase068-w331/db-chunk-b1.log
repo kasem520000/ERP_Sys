@@ -1,0 +1,523 @@
+
+> @erp/api@0.1.0 test:db /home/z/ERP_Sys/apps/api
+> vitest run --config vitest.db.config.ts src/__db__/workflow/workflow-bridge.db.spec.ts src/__db__/workflow/workflow-deeplink-tasks.db.spec.ts src/__db__/workflow/workflow-delegation-escalation.db.spec.ts src/__db__/workflow/workflow-engine.db.spec.ts src/__db__/workflow/workflow-explain-budgets.db.spec.ts src/__db__/workflow/workflow-goldens.db.spec.ts src/__db__/workflow/workflow-reports.db.spec.ts src/__db__/workflow/workflow-rls.db.spec.ts src/__db__/workflow/workflow-schema.db.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... 
+ok
+
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-21 14:13:28.796 UTC [25780] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-21 14:13:28.796 UTC [25780] LOG:  listening on IPv6 address "::1", port 46713
+2026-12-21 14:13:28.796 UTC [25780] LOG:  listening on IPv4 address "127.0.0.1", port 46713
+
+2026-12-21 14:13:28.796 UTC [25780] LOG:  listening on Unix socket "/tmp/.s.PGSQL.46713"
+
+2026-12-21 14:13:28.798 UTC [25783] LOG:  database system was shut down at 2026-12-21 14:13:28 UTC
+
+2026-12-21 14:13:28.799 UTC [25780] LOG:  database system is ready to accept connections
+
+ ✓ src/__db__/workflow/workflow-engine.db.spec.ts (15 tests) 1145ms
+2026-12-21 14:13:37.902 UTC [25948] ERROR:  new row for relation "workflow_definitions" violates check constraint "ck_workflow_definitions_trigger_entity"
+2026-12-21 14:13:37.902 UTC [25948] DETAIL:  Failing row contains (1539a6b2-94ce-4bcf-b497-666281d1d17b, 8f8f8f8f-8f8f-8f8f-8f8f-8f8f8f8f8f8f, 2026-12-21 14:13:37.902513+00, 2026-12-21 14:13:37.902513+00, 1, 8f8f8f8f-0000-4000-8000-0000000008f1, null, WF-BAD-ENTITY, تعريف, sales_invoice, PENDING_APPROVAL, t, {"all": []}, null).
+2026-12-21 14:13:37.902 UTC [25948] STATEMENT:  INSERT INTO workflow_definitions
+	       (id, tenant_id, name, name_ar, trigger_entity, trigger_event, active, conditions,
+	        origin_policy_id, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, $6, $7::jsonb, $8, $9)
+
+2026-12-21 14:13:37.904 UTC [25948] ERROR:  new row for relation "workflow_definitions" violates check constraint "ck_workflow_definitions_trigger_event"
+2026-12-21 14:13:37.904 UTC [25948] DETAIL:  Failing row contains (db227181-b53f-40a9-ba3d-3053f5c7229c, 8f8f8f8f-8f8f-8f8f-8f8f-8f8f8f8f8f8f, 2026-12-21 14:13:37.903903+00, 2026-12-21 14:13:37.903903+00, 1, 8f8f8f8f-0000-4000-8000-0000000008f1, null, WF-BAD-EVENT, تعريف, purchase_order, APPROVED, t, {"all": []}, null).
+2026-12-21 14:13:37.904 UTC [25948] STATEMENT:  INSERT INTO workflow_definitions
+	       (id, tenant_id, name, name_ar, trigger_entity, trigger_event, active, conditions,
+	        origin_policy_id, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, $6, $7::jsonb, $8, $9)
+
+2026-12-21 14:13:37.905 UTC [25948] ERROR:  new row for relation "workflow_definitions" violates check constraint "ck_workflow_definitions_name_shape"
+2026-12-21 14:13:37.905 UTC [25948] DETAIL:  Failing row contains (320c3c1f-448b-4293-bcbd-c34f49c7b9af, 8f8f8f8f-8f8f-8f8f-8f8f-8f8f8f8f8f8f, 2026-12-21 14:13:37.905211+00, 2026-12-21 14:13:37.905211+00, 1, 8f8f8f8f-0000-4000-8000-0000000008f1, null, WF-NAME-BAD
+	SECOND-LINE, تعريف, purchase_order, PENDING_APPROVAL, t, {"all": []}, null).
+2026-12-21 14:13:37.905 UTC [25948] STATEMENT:  INSERT INTO workflow_definitions
+	       (id, tenant_id, name, name_ar, trigger_entity, trigger_event, active, conditions,
+	        origin_policy_id, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, $6, $7::jsonb, $8, $9)
+
+2026-12-21 14:13:37.906 UTC [25948] ERROR:  duplicate key value violates unique constraint "uq_workflow_definitions_tenant_name"
+2026-12-21 14:13:37.906 UTC [25948] DETAIL:  Key (tenant_id, name)=(8f8f8f8f-8f8f-8f8f-8f8f-8f8f8f8f8f8f, WF-NAME-1) already exists.
+2026-12-21 14:13:37.906 UTC [25948] STATEMENT:  INSERT INTO workflow_definitions
+	       (id, tenant_id, name, name_ar, trigger_entity, trigger_event, active, conditions,
+	        origin_policy_id, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, $6, $7::jsonb, $8, $9)
+
+2026-12-21 14:13:37.907 UTC [25948] ERROR:  new row for relation "workflow_definitions" violates check constraint "ck_workflow_definitions_conditions_shape"
+2026-12-21 14:13:37.907 UTC [25948] DETAIL:  Failing row contains (ec42fd75-c4ef-4b29-866b-ab82577f6828, 8f8f8f8f-8f8f-8f8f-8f8f-8f8f8f8f8f8f, 2026-12-21 14:13:37.906978+00, 2026-12-21 14:13:37.906978+00, 1, 8f8f8f8f-0000-4000-8000-0000000008f1, null, WF-BAD-COND, تعريف, purchase_order, PENDING_APPROVAL, t, ["not", "an", "object"], null).
+2026-12-21 14:13:37.907 UTC [25948] STATEMENT:  INSERT INTO workflow_definitions
+	       (id, tenant_id, name, name_ar, trigger_entity, trigger_event, active, conditions,
+	        origin_policy_id, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, $6, $7::jsonb, $8, $9)
+
+2026-12-21 14:13:37.907 UTC [25948] ERROR:  new row for relation "workflow_definitions" violates check constraint "ck_workflow_definitions_conditions_shape"
+2026-12-21 14:13:37.907 UTC [25948] DETAIL:  Failing row contains (350e07e1-fc19-41d1-be51-1672b4befcbe, 8f8f8f8f-8f8f-8f8f-8f8f-8f8f8f8f8f8f, 2026-12-21 14:13:37.907664+00, 2026-12-21 14:13:37.907664+00, 1, 8f8f8f8f-0000-4000-8000-0000000008f1, null, WF-BAD-COND-2, تعريف, purchase_order, PENDING_APPROVAL, t, "all", null).
+2026-12-21 14:13:37.907 UTC [25948] STATEMENT:  INSERT INTO workflow_definitions
+	       (id, tenant_id, name, name_ar, trigger_entity, trigger_event, active, conditions,
+	        origin_policy_id, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, $6, $7::jsonb, $8, $9)
+
+2026-12-21 14:13:37.930 UTC [25948] ERROR:  new row for relation "workflow_steps" violates check constraint "ck_workflow_steps_type"
+2026-12-21 14:13:37.930 UTC [25948] DETAIL:  Failing row contains (9b970c43-c1da-47e9-be8f-76a3095fa479, 8f8f8f8f-8f8f-8f8f-8f8f-8f8f8f8f8f8f, 2026-12-21 14:13:37.930386+00, 2026-12-21 14:13:37.930386+00, 1, 8f8f8f8f-0000-4000-8000-0000000008f1, null, c1b2fd0f-0df7-4f18-b254-be1befd7d1df, 1, CUSTOM_ACTION, ROLE, owner, {"all": []}, null, S-CUSTOM, خطوة).
+2026-12-21 14:13:37.930 UTC [25948] STATEMENT:  INSERT INTO workflow_steps
+	       (id, tenant_id, definition_id, step_order, step_type, assignee_rule, assignee_value,
+	        conditions, sla_hours, name, name_ar, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, $6, $7::jsonb, $8, $9, $10, $11)
+
+2026-12-21 14:13:37.939 UTC [25948] ERROR:  new row for relation "workflow_steps" violates check constraint "ck_workflow_steps_assignee_rule"
+2026-12-21 14:13:37.939 UTC [25948] DETAIL:  Failing row contains (851a14d4-2177-45e0-9b76-c6f40c297d12, 8f8f8f8f-8f8f-8f8f-8f8f-8f8f8f8f8f8f, 2026-12-21 14:13:37.939264+00, 2026-12-21 14:13:37.939264+00, 1, 8f8f8f8f-0000-4000-8000-0000000008f1, null, 229aa3b7-5b74-4d18-a181-f78982ea3672, 1, APPROVAL, TEAM, owner, {"all": []}, null, S-TEAM, خطوة).
+2026-12-21 14:13:37.939 UTC [25948] STATEMENT:  INSERT INTO workflow_steps
+	       (id, tenant_id, definition_id, step_order, step_type, assignee_rule, assignee_value,
+	        conditions, sla_hours, name, name_ar, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, $6, $7::jsonb, $8, $9, $10, $11)
+
+2026-12-21 14:13:37.949 UTC [25948] ERROR:  new row for relation "workflow_steps" violates check constraint "ck_workflow_steps_order"
+2026-12-21 14:13:37.949 UTC [25948] DETAIL:  Failing row contains (299722df-53d7-46cb-8c87-81e05aaf0d6b, 8f8f8f8f-8f8f-8f8f-8f8f-8f8f8f8f8f8f, 2026-12-21 14:13:37.949197+00, 2026-12-21 14:13:37.949197+00, 1, 8f8f8f8f-0000-4000-8000-0000000008f1, null, 335a2d10-5c54-4fd8-943a-9080c2ba10a7, 0, APPROVAL, ROLE, owner, {"all": []}, null, S-ZERO, خطوة).
+2026-12-21 14:13:37.949 UTC [25948] STATEMENT:  INSERT INTO workflow_steps
+	       (id, tenant_id, definition_id, step_order, step_type, assignee_rule, assignee_value,
+	        conditions, sla_hours, name, name_ar, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, $6, $7::jsonb, $8, $9, $10, $11)
+
+2026-12-21 14:13:37.958 UTC [25948] ERROR:  new row for relation "workflow_steps" violates check constraint "ck_workflow_steps_sla_hours"
+2026-12-21 14:13:37.958 UTC [25948] DETAIL:  Failing row contains (da3cc459-c8f9-416d-94d1-892156896f1c, 8f8f8f8f-8f8f-8f8f-8f8f-8f8f8f8f8f8f, 2026-12-21 14:13:37.958053+00, 2026-12-21 14:13:37.958053+00, 1, 8f8f8f8f-0000-4000-8000-0000000008f1, null, 92e3c8f1-d499-4b56-bdd6-64b250194398, 1, APPROVAL, ROLE, owner, {"all": []}, 0, S-SLA-0, خطوة).
+2026-12-21 14:13:37.958 UTC [25948] STATEMENT:  INSERT INTO workflow_steps
+	       (id, tenant_id, definition_id, step_order, step_type, assignee_rule, assignee_value,
+	        conditions, sla_hours, name, name_ar, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, $6, $7::jsonb, $8, $9, $10, $11)
+
+2026-12-21 14:13:37.974 UTC [25948] ERROR:  duplicate key value violates unique constraint "uq_workflow_steps_tenant_definition_order"
+2026-12-21 14:13:37.974 UTC [25948] DETAIL:  Key (tenant_id, definition_id, step_order)=(8f8f8f8f-8f8f-8f8f-8f8f-8f8f8f8f8f8f, 32cdae0e-7edf-4ed5-81a5-d7ff804f75de, 1) already exists.
+2026-12-21 14:13:37.974 UTC [25948] STATEMENT:  INSERT INTO workflow_steps
+	       (id, tenant_id, definition_id, step_order, step_type, assignee_rule, assignee_value,
+	        conditions, sla_hours, name, name_ar, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, $6, $7::jsonb, $8, $9, $10, $11)
+
+2026-12-21 14:13:37.978 UTC [25948] ERROR:  insert or update on table "workflow_steps" violates foreign key constraint "fk_workflow_steps_definition"
+2026-12-21 14:13:37.978 UTC [25948] DETAIL:  Key (definition_id, tenant_id)=(894c809a-2026-4e60-a9db-4fa410a21d42, 8f8f8f8f-8f8f-8f8f-8f8f-8f8f8f8f8f8f) is not present in table "workflow_definitions".
+2026-12-21 14:13:37.978 UTC [25948] STATEMENT:  INSERT INTO workflow_steps
+	       (id, tenant_id, definition_id, step_order, step_type, assignee_rule, assignee_value,
+	        conditions, sla_hours, name, name_ar, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, $6, $7::jsonb, $8, $9, $10, $11)
+
+2026-12-21 14:13:37.995 UTC [25948] ERROR:  new row for relation "workflow_steps" violates check constraint "ck_workflow_steps_assignee_value_shape"
+2026-12-21 14:13:37.995 UTC [25948] DETAIL:  Failing row contains (5695f959-8055-4975-9f82-4d723ba75574, 8f8f8f8f-8f8f-8f8f-8f8f-8f8f8f8f8f8f, 2026-12-21 14:13:37.994926+00, 2026-12-21 14:13:37.994926+00, 1, 8f8f8f8f-0000-4000-8000-0000000008f1, null, 44a7a443-01f4-4263-afb7-13df84ead0fe, 1, APPROVAL, ROLE, owner'; DROP TABLE users; --, {"all": []}, null, S-BAD-VAL, خطوة).
+2026-12-21 14:13:37.995 UTC [25948] STATEMENT:  INSERT INTO workflow_steps
+	       (id, tenant_id, definition_id, step_order, step_type, assignee_rule, assignee_value,
+	        conditions, sla_hours, name, name_ar, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, $6, $7::jsonb, $8, $9, $10, $11)
+
+2026-12-21 14:13:38.034 UTC [25948] ERROR:  new row for relation "workflow_instances" violates check constraint "ck_workflow_instances_pointer_shape"
+2026-12-21 14:13:38.034 UTC [25948] DETAIL:  Failing row contains (1f639b38-72dc-42fd-a2f4-6ddcc310513c, 8f8f8f8f-8f8f-8f8f-8f8f-8f8f8f8f8f8f, 2026-12-21 14:13:38.034492+00, 2026-12-21 14:13:38.034492+00, 1, 8f8f8f8f-0000-4000-8000-0000000008f1, null, 0e3ab44c-5bfd-4813-aa9f-2fc76deb7050, purchase_order, fb7c6529-c3a0-4e40-8cbf-f2ced14b2d72, {"steps": []}, 1, PENDING, null).
+2026-12-21 14:13:38.034 UTC [25948] STATEMENT:  INSERT INTO workflow_instances
+	       (id, tenant_id, definition_id, trigger_entity, trigger_entity_id, definition_snapshot,
+	        current_step_order, status, completed_at, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, $3, $4::uuid, $5::jsonb, $6, $7, $8, $9)
+
+2026-12-21 14:13:38.044 UTC [25948] ERROR:  new row for relation "workflow_instances" violates check constraint "ck_workflow_instances_trigger_entity"
+2026-12-21 14:13:38.044 UTC [25948] DETAIL:  Failing row contains (ac511f33-23f1-4b66-8a86-f87cb6ba4ec0, 8f8f8f8f-8f8f-8f8f-8f8f-8f8f8f8f8f8f, 2026-12-21 14:13:38.043964+00, 2026-12-21 14:13:38.043964+00, 1, 8f8f8f8f-0000-4000-8000-0000000008f1, null, ed2ca4f7-a53d-485c-bba6-72c5c5869d00, goods_receipt, 11ef1748-53e7-45a8-9649-4433bea085be, {"steps": []}, 1, ACTIVE, null).
+2026-12-21 14:13:38.044 UTC [25948] STATEMENT:  INSERT INTO workflow_instances
+	       (id, tenant_id, definition_id, trigger_entity, trigger_entity_id, definition_snapshot,
+	        current_step_order, status, completed_at, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, $3, $4::uuid, $5::jsonb, $6, $7, $8, $9)
+
+2026-12-21 14:13:38.053 UTC [25948] ERROR:  new row for relation "workflow_instances" violates check constraint "ck_workflow_instances_pointer_shape"
+2026-12-21 14:13:38.053 UTC [25948] DETAIL:  Failing row contains (c21061b5-e6a6-4753-8814-4386bd798654, 8f8f8f8f-8f8f-8f8f-8f8f-8f8f8f8f8f8f, 2026-12-21 14:13:38.05343+00, 2026-12-21 14:13:38.05343+00, 1, 8f8f8f8f-0000-4000-8000-0000000008f1, null, f41c1268-5cc8-44da-8b3a-6b143d79e3dd, purchase_order, ef66e381-3af3-4ca6-a219-8cd17b23dfc5, {"steps": []}, null, ACTIVE, null).
+2026-12-21 14:13:38.053 UTC [25948] STATEMENT:  INSERT INTO workflow_instances
+	       (id, tenant_id, definition_id, trigger_entity, trigger_entity_id, definition_snapshot,
+	        current_step_order, status, completed_at, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, $3, $4::uuid, $5::jsonb, $6, $7, $8, $9)
+
+2026-12-21 14:13:38.062 UTC [25948] ERROR:  new row for relation "workflow_instances" violates check constraint "ck_workflow_instances_pointer_shape"
+2026-12-21 14:13:38.062 UTC [25948] DETAIL:  Failing row contains (cf987949-596c-4191-8293-1a6577387efa, 8f8f8f8f-8f8f-8f8f-8f8f-8f8f8f8f8f8f, 2026-12-21 14:13:38.06264+00, 2026-12-21 14:13:38.06264+00, 1, 8f8f8f8f-0000-4000-8000-0000000008f1, null, 5c526f45-7ed0-4f55-8c85-608541f1f7ce, purchase_order, 1b8a4a27-03b7-4191-bc12-5327af6ac026, {"steps": []}, 2, COMPLETED, 2026-11-27 12:00:00+00).
+2026-12-21 14:13:38.062 UTC [25948] STATEMENT:  INSERT INTO workflow_instances
+	       (id, tenant_id, definition_id, trigger_entity, trigger_entity_id, definition_snapshot,
+	        current_step_order, status, completed_at, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, $3, $4::uuid, $5::jsonb, $6, $7, $8, $9)
+
+2026-12-21 14:13:38.072 UTC [25948] ERROR:  new row for relation "workflow_instances" violates check constraint "ck_workflow_instances_terminal_shape"
+2026-12-21 14:13:38.072 UTC [25948] DETAIL:  Failing row contains (18e1a698-7a20-45b2-94a3-0fdda160ad94, 8f8f8f8f-8f8f-8f8f-8f8f-8f8f8f8f8f8f, 2026-12-21 14:13:38.072375+00, 2026-12-21 14:13:38.072375+00, 1, 8f8f8f8f-0000-4000-8000-0000000008f1, null, 929ce98c-a5f0-49fe-b5e6-4e9dc84e0146, purchase_order, b3802cc8-74e5-400e-9cf1-9d595d09e7c5, {"steps": []}, null, COMPLETED, null).
+2026-12-21 14:13:38.072 UTC [25948] STATEMENT:  INSERT INTO workflow_instances
+	       (id, tenant_id, definition_id, trigger_entity, trigger_entity_id, definition_snapshot,
+	        current_step_order, status, completed_at, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, $3, $4::uuid, $5::jsonb, $6, $7, $8, $9)
+
+2026-12-21 14:13:38.081 UTC [25948] ERROR:  new row for relation "workflow_instances" violates check constraint "ck_workflow_instances_terminal_shape"
+2026-12-21 14:13:38.081 UTC [25948] DETAIL:  Failing row contains (025e6257-b740-4d12-b0fb-7d20102d7639, 8f8f8f8f-8f8f-8f8f-8f8f-8f8f8f8f8f8f, 2026-12-21 14:13:38.081771+00, 2026-12-21 14:13:38.081771+00, 1, 8f8f8f8f-0000-4000-8000-0000000008f1, null, ba273720-b757-4cb7-a2b7-bdacc4b080c6, purchase_order, f1e093e6-a768-4568-9b26-c76cfb4194f1, {"steps": []}, 1, ACTIVE, 2026-11-27 12:00:00+00).
+2026-12-21 14:13:38.081 UTC [25948] STATEMENT:  INSERT INTO workflow_instances
+	       (id, tenant_id, definition_id, trigger_entity, trigger_entity_id, definition_snapshot,
+	        current_step_order, status, completed_at, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, $3, $4::uuid, $5::jsonb, $6, $7, $8, $9)
+
+2026-12-21 14:13:38.091 UTC [25948] ERROR:  new row for relation "workflow_instances" violates check constraint "ck_workflow_instances_snapshot_shape"
+2026-12-21 14:13:38.091 UTC [25948] DETAIL:  Failing row contains (a47b4acd-c462-4fc0-a887-fc9365601c64, 8f8f8f8f-8f8f-8f8f-8f8f-8f8f8f8f8f8f, 2026-12-21 14:13:38.091205+00, 2026-12-21 14:13:38.091205+00, 1, 8f8f8f8f-0000-4000-8000-0000000008f1, null, a81b077d-8f2f-46b7-bc4f-3785b2db93a9, purchase_order, 945ea79e-7225-478b-a828-3b4d47a38da2, ["not", "an", "object"], 1, ACTIVE, null).
+2026-12-21 14:13:38.091 UTC [25948] STATEMENT:  INSERT INTO workflow_instances
+	       (id, tenant_id, definition_id, trigger_entity, trigger_entity_id, definition_snapshot,
+	        current_step_order, status, completed_at, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, $3, $4::uuid, $5::jsonb, $6, $7, $8, $9)
+
+2026-12-21 14:13:38.101 UTC [25948] ERROR:  duplicate key value violates unique constraint "uq_workflow_instances_live_doc"
+2026-12-21 14:13:38.101 UTC [25948] DETAIL:  Key (tenant_id, trigger_entity, trigger_entity_id)=(8f8f8f8f-8f8f-8f8f-8f8f-8f8f8f8f8f8f, purchase_order, 7c1e3ccd-c60d-4470-a59e-3c065fee50b3) already exists.
+2026-12-21 14:13:38.101 UTC [25948] STATEMENT:  INSERT INTO workflow_instances
+	       (id, tenant_id, definition_id, trigger_entity, trigger_entity_id, definition_snapshot,
+	        current_step_order, status, completed_at, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, $3, $4::uuid, $5::jsonb, $6, $7, $8, $9)
+
+2026-12-21 14:13:38.112 UTC [25948] ERROR:  insert or update on table "workflow_instances" violates foreign key constraint "fk_workflow_instances_definition"
+2026-12-21 14:13:38.112 UTC [25948] DETAIL:  Key (definition_id, tenant_id)=(79621a94-74ef-4794-9d20-5adb6e4b10ab, 8f8f8f8f-8f8f-8f8f-8f8f-8f8f8f8f8f8f) is not present in table "workflow_definitions".
+2026-12-21 14:13:38.112 UTC [25948] STATEMENT:  INSERT INTO workflow_instances
+	       (id, tenant_id, definition_id, trigger_entity, trigger_entity_id, definition_snapshot,
+	        current_step_order, status, completed_at, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, $3, $4::uuid, $5::jsonb, $6, $7, $8, $9)
+
+2026-12-21 14:13:38.238 UTC [25948] ERROR:  new row for relation "workflow_step_instances" violates check constraint "ck_workflow_step_instances_act_shape"
+2026-12-21 14:13:38.238 UTC [25948] DETAIL:  Failing row contains (8c13603f-8afe-4856-9905-b1fc48a73bc6, 8f8f8f8f-8f8f-8f8f-8f8f-8f8f8f8f8f8f, 2026-12-21 14:13:38.238194+00, 2026-12-21 14:13:38.238194+00, 1, 8f8f8f8f-0000-4000-8000-0000000008f1, null, 13a389a2-03c1-4b2e-83ce-1b8f9d75de24, 1, APPROVAL, 8f8f8f8f-0000-4000-8000-0000000001a1, PENDING, null, 2026-11-27 09:00:00+00, null, null, null).
+2026-12-21 14:13:38.238 UTC [25948] STATEMENT:  INSERT INTO workflow_step_instances
+	       (id, tenant_id, instance_id, step_order, step_type, assignee_user_id, status,
+	        delegated_to, acted_at, acted_by, comment, due_at, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, $6, $7::uuid, $8, $9::uuid, $10, $11, $12)
+
+2026-12-21 14:13:38.258 UTC [25948] ERROR:  new row for relation "workflow_step_instances" violates check constraint "ck_workflow_step_instances_act_shape"
+2026-12-21 14:13:38.258 UTC [25948] DETAIL:  Failing row contains (e3b9ec5f-d446-4032-b6eb-36fc33ec81b1, 8f8f8f8f-8f8f-8f8f-8f8f-8f8f8f8f8f8f, 2026-12-21 14:13:38.257997+00, 2026-12-21 14:13:38.257997+00, 1, 8f8f8f8f-0000-4000-8000-0000000008f1, null, 88f91470-b28d-44b3-a9c9-2804ee0207ae, 1, APPROVAL, 8f8f8f8f-0000-4000-8000-0000000001a1, PENDING, null, null, 8f8f8f8f-0000-4000-8000-0000000001a1, null, null).
+2026-12-21 14:13:38.258 UTC [25948] STATEMENT:  INSERT INTO workflow_step_instances
+	       (id, tenant_id, instance_id, step_order, step_type, assignee_user_id, status,
+	        delegated_to, acted_at, acted_by, comment, due_at, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, $6, $7::uuid, $8, $9::uuid, $10, $11, $12)
+
+2026-12-21 14:13:38.276 UTC [25948] ERROR:  new row for relation "workflow_step_instances" violates check constraint "ck_workflow_step_instances_act_shape"
+2026-12-21 14:13:38.276 UTC [25948] DETAIL:  Failing row contains (19de7beb-0db0-46e8-b7e9-307df1504a6c, 8f8f8f8f-8f8f-8f8f-8f8f-8f8f8f8f8f8f, 2026-12-21 14:13:38.276132+00, 2026-12-21 14:13:38.276132+00, 1, 8f8f8f8f-0000-4000-8000-0000000008f1, null, 2751f2f1-2385-4a32-9a13-d14ecdb24efd, 1, APPROVAL, 8f8f8f8f-0000-4000-8000-0000000001a1, PENDING, 8f8f8f8f-0000-4000-8000-0000000001a2, null, null, null, null).
+2026-12-21 14:13:38.276 UTC [25948] STATEMENT:  INSERT INTO workflow_step_instances
+	       (id, tenant_id, instance_id, step_order, step_type, assignee_user_id, status,
+	        delegated_to, acted_at, acted_by, comment, due_at, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, $6, $7::uuid, $8, $9::uuid, $10, $11, $12)
+
+2026-12-21 14:13:38.295 UTC [25948] ERROR:  new row for relation "workflow_step_instances" violates check constraint "ck_workflow_step_instances_act_shape"
+2026-12-21 14:13:38.295 UTC [25948] DETAIL:  Failing row contains (5996262d-36ff-4fc0-975b-52ffb18bd8f8, 8f8f8f8f-8f8f-8f8f-8f8f-8f8f8f8f8f8f, 2026-12-21 14:13:38.294823+00, 2026-12-21 14:13:38.294823+00, 1, 8f8f8f8f-0000-4000-8000-0000000008f1, null, 7cfc9cce-3bf4-45b1-a44d-a13787ec5771, 1, APPROVAL, 8f8f8f8f-0000-4000-8000-0000000001a1, DELEGATED, null, null, null, null, null).
+2026-12-21 14:13:38.295 UTC [25948] STATEMENT:  INSERT INTO workflow_step_instances
+	       (id, tenant_id, instance_id, step_order, step_type, assignee_user_id, status,
+	        delegated_to, acted_at, acted_by, comment, due_at, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, $6, $7::uuid, $8, $9::uuid, $10, $11, $12)
+
+2026-12-21 14:13:38.314 UTC [25948] ERROR:  new row for relation "workflow_step_instances" violates check constraint "ck_workflow_step_instances_act_shape"
+2026-12-21 14:13:38.314 UTC [25948] DETAIL:  Failing row contains (e08a6639-987b-4332-aa18-50b53562f9f3, 8f8f8f8f-8f8f-8f8f-8f8f-8f8f8f8f8f8f, 2026-12-21 14:13:38.31398+00, 2026-12-21 14:13:38.31398+00, 1, 8f8f8f8f-0000-4000-8000-0000000008f1, null, b5610c06-40bc-4564-95ba-5e9da3bc54a1, 1, APPROVAL, 8f8f8f8f-0000-4000-8000-0000000001a1, DELEGATED, 8f8f8f8f-0000-4000-8000-0000000001a2, 2026-11-27 09:00:00+00, 8f8f8f8f-0000-4000-8000-0000000001a2, null, null).
+2026-12-21 14:13:38.314 UTC [25948] STATEMENT:  INSERT INTO workflow_step_instances
+	       (id, tenant_id, instance_id, step_order, step_type, assignee_user_id, status,
+	        delegated_to, acted_at, acted_by, comment, due_at, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, $6, $7::uuid, $8, $9::uuid, $10, $11, $12)
+
+2026-12-21 14:13:38.332 UTC [25948] ERROR:  new row for relation "workflow_step_instances" violates check constraint "ck_workflow_step_instances_act_shape"
+2026-12-21 14:13:38.332 UTC [25948] DETAIL:  Failing row contains (bffc3872-5cbc-49c6-b3af-5db1b2728e8d, 8f8f8f8f-8f8f-8f8f-8f8f-8f8f8f8f8f8f, 2026-12-21 14:13:38.331971+00, 2026-12-21 14:13:38.331971+00, 1, 8f8f8f8f-0000-4000-8000-0000000008f1, null, 1d6b76a6-a87a-4d28-b0ee-0684be84e48b, 1, APPROVAL, 8f8f8f8f-0000-4000-8000-0000000001a1, APPROVED, null, 2026-11-27 09:00:00+00, null, null, null).
+2026-12-21 14:13:38.332 UTC [25948] STATEMENT:  INSERT INTO workflow_step_instances
+	       (id, tenant_id, instance_id, step_order, step_type, assignee_user_id, status,
+	        delegated_to, acted_at, acted_by, comment, due_at, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, $6, $7::uuid, $8, $9::uuid, $10, $11, $12)
+
+2026-12-21 14:13:38.350 UTC [25948] ERROR:  new row for relation "workflow_step_instances" violates check constraint "ck_workflow_step_instances_act_shape"
+2026-12-21 14:13:38.350 UTC [25948] DETAIL:  Failing row contains (5414b02a-656d-40ec-ab37-734ee030f788, 8f8f8f8f-8f8f-8f8f-8f8f-8f8f8f8f8f8f, 2026-12-21 14:13:38.350144+00, 2026-12-21 14:13:38.350144+00, 1, 8f8f8f8f-0000-4000-8000-0000000008f1, null, dd5fda37-4a1c-457a-8723-577703790d4e, 1, APPROVAL, 8f8f8f8f-0000-4000-8000-0000000001a1, REJECTED, null, null, 8f8f8f8f-0000-4000-8000-0000000001a1, null, null).
+2026-12-21 14:13:38.350 UTC [25948] STATEMENT:  INSERT INTO workflow_step_instances
+	       (id, tenant_id, instance_id, step_order, step_type, assignee_user_id, status,
+	        delegated_to, acted_at, acted_by, comment, due_at, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, $6, $7::uuid, $8, $9::uuid, $10, $11, $12)
+
+2026-12-21 14:13:38.368 UTC [25948] ERROR:  new row for relation "workflow_step_instances" violates check constraint "ck_workflow_step_instances_act_shape"
+2026-12-21 14:13:38.368 UTC [25948] DETAIL:  Failing row contains (c4b21684-b2ae-4ad6-ba8d-bd9ce772e14c, 8f8f8f8f-8f8f-8f8f-8f8f-8f8f8f8f8f8f, 2026-12-21 14:13:38.368705+00, 2026-12-21 14:13:38.368705+00, 1, 8f8f8f8f-0000-4000-8000-0000000008f1, null, 9a513a09-d873-4513-a211-3cf39988d22a, 1, APPROVAL, 8f8f8f8f-0000-4000-8000-0000000001a1, SKIPPED, null, 2026-11-27 09:00:00+00, 8f8f8f8f-0000-4000-8000-0000000001a1, null, null).
+2026-12-21 14:13:38.368 UTC [25948] STATEMENT:  INSERT INTO workflow_step_instances
+	       (id, tenant_id, instance_id, step_order, step_type, assignee_user_id, status,
+	        delegated_to, acted_at, acted_by, comment, due_at, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, $6, $7::uuid, $8, $9::uuid, $10, $11, $12)
+
+2026-12-21 14:13:38.386 UTC [25948] ERROR:  new row for relation "workflow_step_instances" violates check constraint "ck_workflow_step_instances_act_shape"
+2026-12-21 14:13:38.386 UTC [25948] DETAIL:  Failing row contains (c188e79f-9905-4c20-9b48-e0eaf391a62e, 8f8f8f8f-8f8f-8f8f-8f8f-8f8f8f8f8f8f, 2026-12-21 14:13:38.386417+00, 2026-12-21 14:13:38.386417+00, 1, 8f8f8f8f-0000-4000-8000-0000000008f1, null, 1e4367e1-903a-47c2-a606-e58c95d4667e, 1, APPROVAL, 8f8f8f8f-0000-4000-8000-0000000001a1, SKIPPED, 8f8f8f8f-0000-4000-8000-0000000001a2, 2026-11-27 09:00:00+00, null, null, null).
+2026-12-21 14:13:38.386 UTC [25948] STATEMENT:  INSERT INTO workflow_step_instances
+	       (id, tenant_id, instance_id, step_order, step_type, assignee_user_id, status,
+	        delegated_to, acted_at, acted_by, comment, due_at, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, $6, $7::uuid, $8, $9::uuid, $10, $11, $12)
+
+2026-12-21 14:13:38.404 UTC [25948] ERROR:  new row for relation "workflow_step_instances" violates check constraint "ck_workflow_step_instances_act_shape"
+2026-12-21 14:13:38.404 UTC [25948] DETAIL:  Failing row contains (7f637662-fe38-439a-8c84-9cdc7279ca4c, 8f8f8f8f-8f8f-8f8f-8f8f-8f8f8f8f8f8f, 2026-12-21 14:13:38.404458+00, 2026-12-21 14:13:38.404458+00, 1, 8f8f8f8f-0000-4000-8000-0000000008f1, null, d99c37b9-9418-48a6-a7a0-fc1fab6b7f58, 1, APPROVAL, 8f8f8f8f-0000-4000-8000-0000000001a1, SKIPPED, null, null, null, null, null).
+2026-12-21 14:13:38.404 UTC [25948] STATEMENT:  INSERT INTO workflow_step_instances
+	       (id, tenant_id, instance_id, step_order, step_type, assignee_user_id, status,
+	        delegated_to, acted_at, acted_by, comment, due_at, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, $6, $7::uuid, $8, $9::uuid, $10, $11, $12)
+
+2026-12-21 14:13:38.422 UTC [25948] ERROR:  new row for relation "workflow_step_instances" violates check constraint "ck_workflow_step_instances_act_shape"
+2026-12-21 14:13:38.422 UTC [25948] DETAIL:  Failing row contains (9c3f7bbb-a50a-4c6f-b250-7c1d55234247, 8f8f8f8f-8f8f-8f8f-8f8f-8f8f8f8f8f8f, 2026-12-21 14:13:38.422216+00, 2026-12-21 14:13:38.422216+00, 1, 8f8f8f8f-0000-4000-8000-0000000008f1, null, 69ea7f36-ec4e-474b-9e8c-7ec0ded2a796, 1, APPROVAL, 8f8f8f8f-0000-4000-8000-0000000001a1, DONE, null, null, null, null, null).
+2026-12-21 14:13:38.422 UTC [25948] STATEMENT:  INSERT INTO workflow_step_instances
+	       (id, tenant_id, instance_id, step_order, step_type, assignee_user_id, status,
+	        delegated_to, acted_at, acted_by, comment, due_at, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, $6, $7::uuid, $8, $9::uuid, $10, $11, $12)
+
+2026-12-21 14:13:38.440 UTC [25948] ERROR:  new row for relation "workflow_step_instances" violates check constraint "ck_workflow_step_instances_type"
+2026-12-21 14:13:38.440 UTC [25948] DETAIL:  Failing row contains (4a8c364f-4fbe-4770-9352-83eaa88629f1, 8f8f8f8f-8f8f-8f8f-8f8f-8f8f8f8f8f8f, 2026-12-21 14:13:38.44054+00, 2026-12-21 14:13:38.44054+00, 1, 8f8f8f8f-0000-4000-8000-0000000008f1, null, d0c565c6-a49c-448e-8b8e-3a93b0fa52f9, 1, ESCALATION, 8f8f8f8f-0000-4000-8000-0000000001a1, PENDING, null, null, null, null, null).
+2026-12-21 14:13:38.440 UTC [25948] STATEMENT:  INSERT INTO workflow_step_instances
+	       (id, tenant_id, instance_id, step_order, step_type, assignee_user_id, status,
+	        delegated_to, acted_at, acted_by, comment, due_at, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, $6, $7::uuid, $8, $9::uuid, $10, $11, $12)
+
+2026-12-21 14:13:38.459 UTC [25948] ERROR:  duplicate key value violates unique constraint "uq_workflow_step_instances_tenant_instance_order"
+2026-12-21 14:13:38.459 UTC [25948] DETAIL:  Key (tenant_id, instance_id, step_order)=(8f8f8f8f-8f8f-8f8f-8f8f-8f8f8f8f8f8f, 246598f4-38ec-4cab-a141-76d62845bc75, 1) already exists.
+2026-12-21 14:13:38.459 UTC [25948] STATEMENT:  INSERT INTO workflow_step_instances
+	       (id, tenant_id, instance_id, step_order, step_type, assignee_user_id, status,
+	        delegated_to, acted_at, acted_by, comment, due_at, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, $6, $7::uuid, $8, $9::uuid, $10, $11, $12)
+
+2026-12-21 14:13:38.459 UTC [25948] ERROR:  insert or update on table "workflow_step_instances" violates foreign key constraint "fk_workflow_step_instances_instance"
+2026-12-21 14:13:38.459 UTC [25948] DETAIL:  Key (instance_id, tenant_id)=(8f8f8f8f-0000-4000-8000-0000000000ff, 8f8f8f8f-8f8f-8f8f-8f8f-8f8f8f8f8f8f) is not present in table "workflow_instances".
+2026-12-21 14:13:38.459 UTC [25948] STATEMENT:  INSERT INTO workflow_step_instances
+	       (id, tenant_id, instance_id, step_order, step_type, assignee_user_id, status,
+	        delegated_to, acted_at, acted_by, comment, due_at, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, $6, $7::uuid, $8, $9::uuid, $10, $11, $12)
+
+2026-12-21 14:13:38.462 UTC [25948] ERROR:  new row for relation "delegations" violates check constraint "ck_delegations_no_self"
+2026-12-21 14:13:38.462 UTC [25948] DETAIL:  Failing row contains (48ca970a-6b50-4991-861a-c05d24134972, 8f8f8f8f-8f8f-8f8f-8f8f-8f8f8f8f8f8f, 2026-12-21 14:13:38.462207+00, 2026-12-21 14:13:38.462207+00, 1, 8f8f8f8f-0000-4000-8000-0000000008f1, null, 8f8f8f8f-0000-4000-8000-0000000001a1, 8f8f8f8f-0000-4000-8000-0000000001a1, ALL, null, 2026-11-27 08:00:00+00, 2026-11-28 08:00:00+00, null, null).
+2026-12-21 14:13:38.462 UTC [25948] STATEMENT:  INSERT INTO delegations
+	       (id, tenant_id, from_user_id, to_user_id, scope_kind, scope_value, starts_at, ends_at,
+	        note, created_by)
+	     VALUES (gen_random_uuid(), $1, $2::uuid, $3::uuid, $4, $5, $6, $7, $8, $9)
+
+2026-12-21 14:13:38.462 UTC [25948] ERROR:  new row for relation "delegations" violates check constraint "ck_delegations_scope_shape"
+2026-12-21 14:13:38.462 UTC [25948] DETAIL:  Failing row contains (137c4ea3-0930-4d22-80e4-b3cc4f577777, 8f8f8f8f-8f8f-8f8f-8f8f-8f8f8f8f8f8f, 2026-12-21 14:13:38.462822+00, 2026-12-21 14:13:38.462822+00, 1, 8f8f8f8f-0000-4000-8000-0000000008f1, null, 8f8f8f8f-0000-4000-8000-0000000001a1, 8f8f8f8f-0000-4000-8000-0000000001a2, ALL, purchasing, 2026-11-27 08:00:00+00, 2026-11-28 08:00:00+00, null, null).
+2026-12-21 14:13:38.462 UTC [25948] STATEMENT:  INSERT INTO delegations
+	       (id, tenant_id, from_user_id, to_user_id, scope_kind, scope_value, starts_at, ends_at,
+	        note, created_by)
+	     VALUES (gen_random_uuid(), $1, $2::uuid, $3::uuid, $4, $5, $6, $7, $8, $9)
+
+2026-12-21 14:13:38.463 UTC [25948] ERROR:  new row for relation "delegations" violates check constraint "ck_delegations_scope_shape"
+2026-12-21 14:13:38.463 UTC [25948] DETAIL:  Failing row contains (29b2932e-c162-46f7-8712-40dcc7a11804, 8f8f8f8f-8f8f-8f8f-8f8f-8f8f8f8f8f8f, 2026-12-21 14:13:38.46326+00, 2026-12-21 14:13:38.46326+00, 1, 8f8f8f8f-0000-4000-8000-0000000008f1, null, 8f8f8f8f-0000-4000-8000-0000000001a1, 8f8f8f8f-0000-4000-8000-0000000001a2, MODULE, null, 2026-11-27 08:00:00+00, 2026-11-28 08:00:00+00, null, null).
+2026-12-21 14:13:38.463 UTC [25948] STATEMENT:  INSERT INTO delegations
+	       (id, tenant_id, from_user_id, to_user_id, scope_kind, scope_value, starts_at, ends_at,
+	        note, created_by)
+	     VALUES (gen_random_uuid(), $1, $2::uuid, $3::uuid, $4, $5, $6, $7, $8, $9)
+
+2026-12-21 14:13:38.463 UTC [25948] ERROR:  new row for relation "delegations" violates check constraint "ck_delegations_scope_kind"
+2026-12-21 14:13:38.463 UTC [25948] DETAIL:  Failing row contains (66b5813f-3b9c-4a04-9058-35bb5026de83, 8f8f8f8f-8f8f-8f8f-8f8f-8f8f8f8f8f8f, 2026-12-21 14:13:38.463765+00, 2026-12-21 14:13:38.463765+00, 1, 8f8f8f8f-0000-4000-8000-0000000008f1, null, 8f8f8f8f-0000-4000-8000-0000000001a1, 8f8f8f8f-0000-4000-8000-0000000001a2, DEPARTMENT, null, 2026-11-27 08:00:00+00, 2026-11-28 08:00:00+00, null, null).
+2026-12-21 14:13:38.463 UTC [25948] STATEMENT:  INSERT INTO delegations
+	       (id, tenant_id, from_user_id, to_user_id, scope_kind, scope_value, starts_at, ends_at,
+	        note, created_by)
+	     VALUES (gen_random_uuid(), $1, $2::uuid, $3::uuid, $4, $5, $6, $7, $8, $9)
+
+2026-12-21 14:13:38.464 UTC [25948] ERROR:  new row for relation "delegations" violates check constraint "ck_delegations_window"
+2026-12-21 14:13:38.464 UTC [25948] DETAIL:  Failing row contains (4f786572-c1e7-4c70-ad19-c8ad2e7968ff, 8f8f8f8f-8f8f-8f8f-8f8f-8f8f8f8f8f8f, 2026-12-21 14:13:38.464407+00, 2026-12-21 14:13:38.464407+00, 1, 8f8f8f8f-0000-4000-8000-0000000008f1, null, 8f8f8f8f-0000-4000-8000-0000000001a1, 8f8f8f8f-0000-4000-8000-0000000001a2, ALL, null, 2026-11-28 08:00:00+00, 2026-11-27 08:00:00+00, null, null).
+2026-12-21 14:13:38.464 UTC [25948] STATEMENT:  INSERT INTO delegations
+	       (id, tenant_id, from_user_id, to_user_id, scope_kind, scope_value, starts_at, ends_at,
+	        note, created_by)
+	     VALUES (gen_random_uuid(), $1, $2::uuid, $3::uuid, $4, $5, $6, $7, $8, $9)
+
+2026-12-21 14:13:38.464 UTC [25948] ERROR:  new row for relation "delegations" violates check constraint "ck_delegations_window"
+2026-12-21 14:13:38.464 UTC [25948] DETAIL:  Failing row contains (229a230d-adbb-45c5-a77e-83a7a9ab2454, 8f8f8f8f-8f8f-8f8f-8f8f-8f8f8f8f8f8f, 2026-12-21 14:13:38.46484+00, 2026-12-21 14:13:38.46484+00, 1, 8f8f8f8f-0000-4000-8000-0000000008f1, null, 8f8f8f8f-0000-4000-8000-0000000001a1, 8f8f8f8f-0000-4000-8000-0000000001a2, ALL, null, 2026-11-27 08:00:00+00, 2026-11-27 08:00:00+00, null, null).
+2026-12-21 14:13:38.464 UTC [25948] STATEMENT:  INSERT INTO delegations
+	       (id, tenant_id, from_user_id, to_user_id, scope_kind, scope_value, starts_at, ends_at,
+	        note, created_by)
+	     VALUES (gen_random_uuid(), $1, $2::uuid, $3::uuid, $4, $5, $6, $7, $8, $9)
+
+2026-12-21 14:13:38.518 UTC [25948] ERROR:  new row for relation "escalation_events" violates check constraint "ck_escalation_events_kind"
+2026-12-21 14:13:38.518 UTC [25948] DETAIL:  Failing row contains (7ff9acbb-0e2a-46a6-961d-c3ff497dd12e, 8f8f8f8f-8f8f-8f8f-8f8f-8f8f8f8f8f8f, 2026-12-21 14:13:38.517996+00, 2026-12-21 14:13:38.517996+00, 1, 8f8f8f8f-0000-4000-8000-0000000008f1, null, d229dbe6-85e9-4f87-ad36-cacc732789c2, ESCALATE, 2026-11-27, {}, null).
+2026-12-21 14:13:38.518 UTC [25948] STATEMENT:  INSERT INTO escalation_events
+	       (id, tenant_id, step_instance_id, kind, due_date, payload, note, created_by)
+	     VALUES (gen_random_uuid(), $1, $2::uuid, $3, $4::date, $5::jsonb, $6, $7)
+
+2026-12-21 14:13:38.544 UTC [25948] ERROR:  duplicate key value violates unique constraint "uq_escalation_events_dedupe"
+2026-12-21 14:13:38.544 UTC [25948] DETAIL:  Key (tenant_id, step_instance_id, kind, due_date)=(8f8f8f8f-8f8f-8f8f-8f8f-8f8f8f8f8f8f, e61cbd83-0c00-4d13-ab3b-fdc275c44972, REMINDER, 2026-11-27) already exists.
+2026-12-21 14:13:38.544 UTC [25948] STATEMENT:  INSERT INTO escalation_events
+	       (id, tenant_id, step_instance_id, kind, due_date, payload, note, created_by)
+	     VALUES (gen_random_uuid(), $1, $2::uuid, $3, $4::date, $5::jsonb, $6, $7)
+
+2026-12-21 14:13:38.571 UTC [25948] ERROR:  new row for relation "escalation_events" violates check constraint "ck_escalation_events_payload_shape"
+2026-12-21 14:13:38.571 UTC [25948] DETAIL:  Failing row contains (ab9292d6-a317-4db6-92b0-a38a42e3ed61, 8f8f8f8f-8f8f-8f8f-8f8f-8f8f8f8f8f8f, 2026-12-21 14:13:38.571565+00, 2026-12-21 14:13:38.571565+00, 1, 8f8f8f8f-0000-4000-8000-0000000008f1, null, 0ea9ed5d-a8e7-44ed-a2b5-eae2033c3ed3, REMINDER, 2026-11-27, ["not", "an", "object"], null).
+2026-12-21 14:13:38.571 UTC [25948] STATEMENT:  INSERT INTO escalation_events
+	       (id, tenant_id, step_instance_id, kind, due_date, payload, note, created_by)
+	     VALUES (gen_random_uuid(), $1, $2::uuid, $3, $4::date, $5::jsonb, $6, $7)
+
+2026-12-21 14:13:38.572 UTC [25948] ERROR:  insert or update on table "escalation_events" violates foreign key constraint "fk_escalation_events_step_instance"
+2026-12-21 14:13:38.572 UTC [25948] DETAIL:  Key (step_instance_id, tenant_id)=(8f8f8f8f-0000-4000-8000-0000000000fe, 8f8f8f8f-8f8f-8f8f-8f8f-8f8f8f8f8f8f) is not present in table "workflow_step_instances".
+2026-12-21 14:13:38.572 UTC [25948] STATEMENT:  INSERT INTO escalation_events
+	       (id, tenant_id, step_instance_id, kind, due_date, payload, note, created_by)
+	     VALUES (gen_random_uuid(), $1, $2::uuid, $3, $4::date, $5::jsonb, $6, $7)
+
+2026-12-21 14:13:38.573 UTC [25948] ERROR:  insert or update on table "workflow_definitions" violates foreign key constraint "fk_workflow_definitions_origin_policy"
+2026-12-21 14:13:38.573 UTC [25948] DETAIL:  Key (origin_policy_id, tenant_id)=(8f8f8f8f-0000-4000-8000-0000000000fd, 8f8f8f8f-8f8f-8f8f-8f8f-8f8f8f8f8f8f) is not present in table "approval_policies".
+2026-12-21 14:13:38.573 UTC [25948] STATEMENT:  INSERT INTO workflow_definitions
+	       (id, tenant_id, name, name_ar, trigger_entity, trigger_event, active, conditions,
+	        origin_policy_id, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, $6, $7::jsonb, $8, $9)
+
+ ✓ src/__db__/workflow/workflow-schema.db.spec.ts (41 tests) 696ms
+ ✓ src/__db__/workflow/workflow-deeplink-tasks.db.spec.ts (17 tests) 771ms
+2026-12-21 14:13:39.949 UTC [26090] ERROR:  new row violates row-level security policy for table "workflow_definitions"
+2026-12-21 14:13:39.949 UTC [26090] STATEMENT:  INSERT INTO workflow_definitions
+	           (id, tenant_id, name, name_ar, trigger_entity, trigger_event, active, conditions, created_by)
+	         VALUES (gen_random_uuid(), $1, 'WFR-FORGE', 'تزوير', 'manual_journal', 'PENDING_APPROVAL',
+	                 true, '{"all":[]}'::jsonb, $2)
+
+2026-12-21 14:13:39.956 UTC [26091] ERROR:  new row violates row-level security policy for table "workflow_steps"
+2026-12-21 14:13:39.956 UTC [26091] STATEMENT:  INSERT INTO workflow_steps
+	           (id, tenant_id, definition_id, step_order, step_type, assignee_rule, assignee_value,
+	            conditions, sla_hours, name, name_ar, created_by)
+	         VALUES (gen_random_uuid(), $1, $2, 2, 'APPROVAL', 'ROLE', 'owner', '{"all":[]}'::jsonb, NULL,
+	                 'Forged step', 'خطوة مزيفة', $3)
+
+2026-12-21 14:13:39.963 UTC [26092] ERROR:  new row violates row-level security policy for table "workflow_instances"
+2026-12-21 14:13:39.963 UTC [26092] STATEMENT:  INSERT INTO workflow_instances
+	           (id, tenant_id, definition_id, trigger_entity, trigger_entity_id, definition_snapshot,
+	            current_step_order, status, created_by)
+	         VALUES (gen_random_uuid(), $1, $2, 'manual_journal', gen_random_uuid(), '{}'::jsonb, 1,
+	                 'ACTIVE', $3)
+
+2026-12-21 14:13:39.971 UTC [26093] ERROR:  new row violates row-level security policy for table "workflow_step_instances"
+2026-12-21 14:13:39.971 UTC [26093] STATEMENT:  INSERT INTO workflow_step_instances
+	           (id, tenant_id, instance_id, step_order, step_type, assignee_user_id, status, created_by)
+	         VALUES (gen_random_uuid(), $1, $2, 2, 'APPROVAL', $3, 'PENDING', $4)
+
+2026-12-21 14:13:39.978 UTC [26094] ERROR:  new row violates row-level security policy for table "delegations"
+2026-12-21 14:13:39.978 UTC [26094] STATEMENT:  INSERT INTO delegations
+	           (id, tenant_id, from_user_id, to_user_id, scope_kind, scope_value, starts_at, ends_at,
+	            created_by)
+	         VALUES (gen_random_uuid(), $1, $2, $3, 'ALL', NULL, now() - interval '1 hour',
+	                 now() + interval '1 hour', $2)
+
+2026-12-21 14:13:39.985 UTC [26095] ERROR:  new row violates row-level security policy for table "escalation_events"
+2026-12-21 14:13:39.985 UTC [26095] STATEMENT:  INSERT INTO escalation_events
+	           (id, tenant_id, step_instance_id, kind, due_date, payload, created_by)
+	         VALUES (gen_random_uuid(), $1, $2, 'NOTIFY', current_date, '{}'::jsonb, $3)
+
+2026-12-21 14:13:40.013 UTC [26098] ERROR:  permission denied for table workflow_definitions
+2026-12-21 14:13:40.013 UTC [26098] STATEMENT:  WITH deleted AS (DELETE FROM workflow_definitions WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-21 14:13:40.020 UTC [26099] ERROR:  permission denied for table workflow_steps
+2026-12-21 14:13:40.020 UTC [26099] STATEMENT:  WITH deleted AS (DELETE FROM workflow_steps WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-21 14:13:40.027 UTC [26100] ERROR:  permission denied for table workflow_instances
+2026-12-21 14:13:40.027 UTC [26100] STATEMENT:  WITH deleted AS (DELETE FROM workflow_instances WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-21 14:13:40.035 UTC [26101] ERROR:  permission denied for table workflow_step_instances
+2026-12-21 14:13:40.035 UTC [26101] STATEMENT:  WITH deleted AS (DELETE FROM workflow_step_instances WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-21 14:13:40.042 UTC [26102] ERROR:  permission denied for table delegations
+2026-12-21 14:13:40.042 UTC [26102] STATEMENT:  WITH deleted AS (DELETE FROM delegations WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-21 14:13:40.049 UTC [26103] ERROR:  permission denied for table escalation_events
+2026-12-21 14:13:40.049 UTC [26103] STATEMENT:  WITH deleted AS (DELETE FROM escalation_events WHERE tenant_id = $1 RETURNING 1)
+	           SELECT count(*)::int AS n FROM deleted
+
+2026-12-21 14:13:40.091 UTC [26106] ERROR:  insert or update on table "workflow_step_instances" violates foreign key constraint "fk_workflow_step_instances_instance"
+2026-12-21 14:13:40.091 UTC [26106] DETAIL:  Key (instance_id, tenant_id)=(01a298f3-6d8a-7000-a2e6-524177291bab, a6a6a6a6-a6a6-a6a6-a6a6-a6a6a6a6a60d) is not present in table "workflow_instances".
+2026-12-21 14:13:40.091 UTC [26106] STATEMENT:  INSERT INTO workflow_step_instances
+	           (id, tenant_id, instance_id, step_order, step_type, assignee_user_id, status, created_by)
+	         VALUES (gen_random_uuid(), $1, $2, 2, 'APPROVAL', $3, 'PENDING', $3)
+
+ ✓ src/__db__/workflow/workflow-rls.db.spec.ts (10 tests) 297ms
+ ✓ src/__db__/workflow/workflow-goldens.db.spec.ts (3 tests) 294ms
+ ✓ src/__db__/workflow/workflow-delegation-escalation.db.spec.ts (8 tests) 296ms
+ ✓ src/__db__/workflow/workflow-bridge.db.spec.ts (7 tests) 563ms
+[workflow-explain-budgets] P1 the instances' entity lookup (the tenant+doc index-driven law):
+Limit  (cost=0.15..8.17 rows=1 width=614)
+  ->  Index Scan using uq_workflow_instances_live_doc on workflow_instances  (cost=0.15..8.17 rows=1 width=614)
+        Index Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (trigger_entity = 'manual_journal'::text) AND (trigger_entity_id = 'e505662a-2d53-4146-9e80-48df8b76f5fd'::uuid))
+[workflow-explain-budgets] P2 the inbox's assignee lookup (the tenant+assignee+status index-driven law):
+Limit  (cost=26.99..26.99 rows=2 width=168)
+  ->  Sort  (cost=26.99..26.99 rows=2 width=168)
+        Sort Key: si.due_at, wi.created_at, si.step_order
+        ->  Hash Join  (cost=12.98..26.98 rows=2 width=168)
+              Hash Cond: ((wi.id = si.instance_id) AND (wi.current_step_order = si.step_order))
+              ->  Bitmap Heap Scan on workflow_instances wi  (cost=4.39..18.17 rows=31 width=75)
+                    Recheck Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (status = 'ACTIVE'::text))
+                    ->  Bitmap Index Scan on uq_workflow_instances_live_doc  (cost=0.00..4.38 rows=31 width=0)
+                          Index Cond: (tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid)
+              ->  Hash  (cost=8.53..8.53 rows=4 width=76)
+                    ->  Bitmap Heap Scan on workflow_step_instances si  (cost=4.21..8.53 rows=4 width=76)
+                          Recheck Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (assignee_user_id = 'a5a5a5a5-0000-4000-8000-00000000a502'::uuid) AND (status = 'PENDING'::text))
+                          Filter: (step_type = 'APPROVAL'::text)
+                          ->  Bitmap Index Scan on ix_workflow_step_instances_tenant_assignee  (cost=0.00..4.20 rows=4 width=0)
+                                Index Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (assignee_user_id = 'a5a5a5a5-0000-4000-8000-00000000a502'::uuid) AND (status = 'PENDING'::text))
+[workflow-explain-budgets] P3 the SLA sweep's breach scan (the partial due index-driven law):
+Limit  (cost=17.20..17.21 rows=1 width=695)
+  ->  Sort  (cost=17.20..17.21 rows=1 width=695)
+        Sort Key: si.due_at, si.id
+        ->  Nested Loop  (cost=0.30..17.19 rows=1 width=695)
+              ->  Index Scan using ix_workflow_step_instances_tenant_due on workflow_step_instances si  (cost=0.15..8.50 rows=1 width=84)
+                    Index Cond: ((tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid) AND (due_at IS NOT NULL) AND (due_at < now()))
+              ->  Index Scan using pk_workflow_instances on workflow_instances wi  (cost=0.14..8.18 rows=1 width=595)
+                    Index Cond: (id = si.instance_id)
+                    Filter: ((status = 'ACTIVE'::text) AND (tenant_id = (NULLIF(current_setting('erp.tenant_id'::text, true), ''::text))::uuid))
+ ✓ src/__db__/workflow/workflow-explain-budgets.db.spec.ts (4 tests) 745ms
+ ✓ src/__db__/workflow/workflow-reports.db.spec.ts (6 tests) 200ms
+
+ Test Files  9 passed (9)
+      Tests  111 passed (111)
+   Start at  14:13:27
+   Duration  21.41s (transform 7.53s, setup 0ms, collect 10.37s, tests 5.01s, environment 0ms, prepare 56ms)
+
+2026-12-21 14:13:49.133 UTC [25780] LOG:  received fast shutdown request
+
+2026-12-21 14:13:49.133 UTC [25780] LOG:  aborting any active transactions
+2026-12-21 14:13:49.133 UTC [26236] FATAL:  terminating connection due to administrator command
+2026-12-21 14:13:49.133 UTC [26229] FATAL:  terminating connection due to administrator command
+2026-12-21 14:13:49.134 UTC [25948] FATAL:  terminating connection due to administrator command
+
+2026-12-21 14:13:49.137 UTC [25865] FATAL:  terminating connection due to administrator command
+2026-12-21 14:13:49.137 UTC [25780] LOG:  background worker "logical replication launcher" (PID 25786) exited with exit code 1
+
+2026-12-21 14:13:49.140 UTC [25781] LOG:  shutting down
+2026-12-21 14:13:49.140 UTC [25781] LOG:  checkpoint starting: shutdown immediate
+
+(node:25839) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:25839) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-12-21 14:13:49.180 UTC [25781] LOG:  checkpoint complete: wrote 4348 buffers (26.5%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.026 s, sync=0.014 s, total=0.041 s; sync files=4248, longest=0.001 s, average=0.001 s; distance=43304 kB, estimate=43304 kB; lsn=0/3F28960, redo lsn=0/3F28960
+
+2026-12-21 14:13:49.189 UTC [25780] LOG:  database system is shut down
+
+EXIT=0 VERDICT=GREEN(exit=0 summary=0)

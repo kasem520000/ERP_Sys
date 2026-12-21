@@ -1,0 +1,196 @@
+════════════════════════════════════════════════════════════════════
+W-331 LAG-REPAIR LOG (Task 20 — the W-315 [b]/[c] lag-class repairs + monitoring)
+Opened: 2026-12-21 · HEAD 9613ca12 · sweep PID 8328 (bash sweep-w331.sh)
+Scope: PART 1 the already-ran RED sites (chunk-a2 + chunk-a6, re-prove rides
+the post-sweep step) · PART 2 the not-yet-run lag survey (remaining ~70 parts)
+· PART 3 the monitoring loop (sleep-120) + the post-sweep steps if complete.
+NO COMMIT, NO PUSH. Editing spec files only — no DB run launched.
+════════════════════════════════════════════════════════════════════
+[pre] sweep position at repair start: chunk-a9 GREEN (14:06:26) — Phase 3, 42/109
+       parts logged; REDs so far: isolate-soak (the W-298 flake class — SOLO
+       re-prove AFTER the sweep) + chunk-a2 (1 fail: api-key-lifecycle :266
+       503→512) + chunk-a6 (3 fails: identity-flows :333 503→512 · :370 viewer
+       52→54 · :986 the viewer read-key rule).
+[pre] the 0270 grants block confirmed (apps/api/migrations/0270_accrual_recurring_grants.sql
+       §1 + AUTHORIZATION_MATRIX.md §3.44, dated 2026-12-21): the NINE keys —
+       accounting.schedules.manage/post · accounting.accruals.manage ·
+       sales.recurring.manage · sales.standing-orders.manage ·
+       sales.subscriptions.manage · sales.usage.manage ·
+       sales.contract-balances.read · accounting.allocation.read.
+       Catalog 503 → 512. ROLE GRANTS: OWNER ALL NINE (+9) · ACCOUNTANT ALL
+       NINE (+9) · SALES the FOUR sales.* manage keys (+4) · VIEWER the TWO
+       read keys (+2: accounting.allocation.read + sales.contract-balances.read,
+       the 066 ifrs.disclosures.read precedent class) · others NONE.
+       Chain 266 → 271 (the 0267…0270 tail + the W-327 0271 escalation slot).
+────────────────────────────────────────────────────────────────────
+PART 1 — THE ALREADY-RAN RED SITES (fixed 2026-12-21, ~14:0x UTC)
+────────────────────────────────────────────────────────────────────
+[fix 1] apps/api/src/__db__/api_platform/api-key-lifecycle.db.spec.ts:266
+  503 → 512 + the dated W-331 note (the 067 W-315 [b] format, newest-first):
+  «[dated 2026-12-21 — PHASE-068 W-331: the 0270_accrual_recurring_grants seed
+  (the W-319 foundation) landed the NINE 068 keys (accounting.schedules.manage/
+  post · accounting.accruals.manage · sales.recurring.manage ·
+  sales.standing-orders.manage · sales.subscriptions.manage · sales.usage.manage ·
+  sales.contract-balances.read · accounting.allocation.read — the accrual
+  engine, revenue recognition & recurring-commerce family, matrix §3.44)
+  503 → 512 — this reader's copy lagged the 068 waves (their per-wave gates ran
+  the writer suites + the CLIs, never chunk-a2), caught by the W-331 full sweep,
+  fixed at the claim site with the dated note — the W-157/W-170/W-205/W-226/
+  W-288/W-315 pin-site-lag class, this site's own prior precedent, its ninth
+  instance. Never a silent edit.]» (the W-315 note chain below it unchanged).
+[fix 2] apps/api/src/__db__/identity-flows.db.spec.ts:341 (was :333)
+  503 → 512 + the dated W-331 block note (the W-315 same-file format):
+  «[dated 2026-12-21 — PHASE-068 W-331: the 0270_accrual_recurring_grants seed
+  (W-319) landed the NINE 068 keys (matrix §3.44: … owner ALL NINE · accountant
+  ALL NINE · sales the FOUR sales.* manage keys · viewer the TWO read keys)
+  503 → 512 — this reader's copy lagged the 068 waves, the W-189 all-pin-sites
+  law honored at the gates wave …]».
+[fix 3] apps/api/src/__db__/identity-flows.db.spec.ts:387 (was :370)
+  viewer 52 → 54 + the count-walk comment extended (= 54, the TWO 068 read keys:
+  accounting.allocation.read + sales.contract-balances.read, the 066
+  ifrs.disclosures.read viewer precedent class) + the dated W-331 note inline.
+[fix 4] apps/api/src/__db__/identity-flows.db.spec.ts:954-965 (the :986 rule site)
+  the allTenantRolesKeys set (the viewer-tier checklist floor) extended with
+  accounting.allocation.read + sales.contract-balances.read + the dated
+  W-319/W-331 note — the FLIP: the ROUTE_PERMISSIONS loop at :999 now asserts
+  viewer DOES hold both keys (viewerAllowed=true, the 066 ifrs.disclosures.read
+  precedent at :948 verbatim). Verified: route-permissions.ts binds the two
+  read keys on their 068 read routes (16 registry mentions) so the loop's
+  owner-must-hold branch also holds (owner ALL NINE per 0270 §1).
+────────────────────────────────────────────────────────────────────
+PART 2 — THE NOT-YET-RUN LAG SURVEY (fixed 2026-12-21 BEFORE their parts ran)
+────────────────────────────────────────────────────────────────────
+Survey scope: the 243 spec files of the remaining parts (chunk-a13…a18 + b1-b3 +
+c1-c2 + d1-d4 + e1-pos-retail + e2 + e3…e51 — parts.json mapped; the sweep was
+at chunk-a12/a13 while surveying). Surveyed classes: toBe(503)/toHaveLength(503)
+· toBe(52) viewer copies · toBe(266)/CHAIN_266/schema_version 266/toHaveLength(266)
+· ROUTE_PERMISSIONS count pins (1973/1983/1986) · entity-catalog pins ·
+"NINE keys"-count assertions · other-role grants-count pins (owner/accountant/sales
+9/9/4). Results — FOUR lag files found, ALL FIXED pre-run:
+
+[fix 5] apps/api/src/__db__/ux/ux-foundation.db.spec.ts:436 (was :428 — part e2)
+  the permissions count 503 → 512 + the dated W-331 block note (the W-315
+  same-file format): «[dated 2026-12-21 — PHASE-068 W-331: the
+  0270_accrual_recurring_grants seed (W-319) landed the NINE 068 keys (matrix
+  §3.44: … owner ALL NINE · accountant ALL NINE · sales the FOUR sales.* manage
+  keys · viewer the TWO read keys) 503 → 512 — this reader's copy lagged the
+  068 waves, the W-189 all-pin-sites law honored at the gates wave …]».
+[fix 6] apps/api/src/__db__/localization/localization-foundation.db.spec.ts:492
+  (was :484 — part e3): SAME class + SAME note shape, 503 → 512.
+[fix 7] apps/api/src/__db__/ai/ai-foundation.db.spec.ts:332 (part e9)
+  503 → 512 + the dated W-331 INLINE note (this file's single-line W-315
+  format, newest-first) — the W-315/W-298 notes below unchanged.
+[fix 8] apps/api/src/__db__/growth/growth-foundation.db.spec.ts (part e16 —
+  THE GROWTH-FOUNDATION CHAIN RE-PIN, 266 → 271, per the 0271 migration):
+  - :22-25 the header doc pin: schema_version 266 → 271 + "the FIVE 068
+    accrual/recurring slots 0267…0271 appended after the growth block".
+  - :27-31 the L0 chain line: 266 → 271 + W-331 added to the pins list + the
+    FIVE 068 journal entries (267…271).
+  - :288-298 the dated W-331 gates-wave note (the W-315 259→266 precedent's
+    shape, verbatim): «PHASE-068 (W-331 — the gates wave, dated 2026-12-21):
+    the chain pins moved 266 → 271 — the FIVE 068 accrual/recurring slots
+    appended AFTER the 067 ifrs block (0267_allocation_engine ·
+    0268_recurring_commerce · 0269_usage_balances · 0270_accrual_recurring_grants
+    — the W-319 foundation four — + 0271_subscription_escalation, the W-327
+    escalation slot) … this reader's copy lagged the 068 waves (the W-319 chain
+    bump never re-pinned it), the W-189 all-pin-sites law honored at the gates
+    wave (e16's first run RED, the -fixed re-run the proof).»
+  - :299 the test name re-pinned: "schema_version 271 … 066+067+068 tail after".
+  - :304 erp.schema_version() toBe(266) → toBe(271).
+  - :308 MIGRATIONS.length toBe(266) → toBe(271) (the manifest carries 271 tags).
+  - :335-351 the tail block: the 067 slots' "current tail" claim corrected +
+    the FIVE 068 tail slot pins ADDED (MIGRATIONS[266]…[270] = 0267…0271 —
+    verified against migrations/meta/_journal.json + infra/db/migrations.ts:
+    271 entries, MIGRATIONS[266]="0267_allocation_engine" …
+    MIGRATIONS[270]="0271_subscription_escalation").
+  - :355 the journal test name re-pinned (266 → 271 entries + the FIVE 068
+    tail 267…271) · :360 toHaveLength(266) → toHaveLength(271).
+  - :763 (was :734) the permissions count 503 → 512 + the dated W-331 block note.
+SURVEY NEGATIVES (verified, nothing to fix): NO other viewer-52 copies in any
+remaining spec · NO ROUTE_PERMISSIONS count pins (1973/1983/1986) in any
+remaining spec · NO entity-catalog count pins · NO owner/accountant/sales
+grants-count pins on the old role counts (the referral-loop toBe(1) sites are
+per-user reward-credit grants; the toBe(150) sites are money amounts; the
+tenancy 103 CoA-account pins unaffected — 0267…0271 add ZERO tables/accounts,
+only the 0270 data-only grants) · migrations.spec.ts (unit-side, not a sweep
+part) carries no hardcoded chain/count pins (its 0266/0270 mentions are the
+migration-file comment quotes + the generic per-file schema_version upsert
+regex).
+All five edited spec files syntax-parse clean (ts.createSourceFile — no DB run).
+────────────────────────────────────────────────────────────────────
+PART 3 — MONITORING + THE NEW-RED CATCH (e1-pos-retail)
+────────────────────────────────────────────────────────────────────
+[monitor 14:15-14:17 UTC] sweep alive (PID 8328). Position moved a10…a18 → b1-b3
+  → c1-c2 → d1-d4 ALL GREEN (no new REDs) → e1-pos-retail FAILED (14:17:08).
+[NEW RED — named + failure lines, from db-e1-pos-retail.log:]
+  FAIL src/__db__/pos/gift-card-liability.db.spec.ts > PHASE-061 W-197 … > T16:
+  THE G-78 PERIOD-CLOSE GOLDEN …
+  AssertionError: expected [ … ] to have a length of 15 but got 16
+  ❯ src/__db__/pos/gift-card-liability.db.spec.ts:476:24
+  THE NEW LAG CLASS (not one of my four surveyed files — a DIFFERENT reader of
+  the 068 drift): the W-324 T-06 close integration landed the monthly-accrual
+  auto-reversal REVIEW item — the SIXTEENTH close-checklist review item
+  (closing-checklist.db.spec.ts:183 already carries the 15 → 16 pin + the
+  W-324 dated note; this POS reader's copy was never in the W-324 window's
+  gates). FIXED in-place (the file rides the post-sweep re-prove list):
+[fix 9] apps/api/src/__db__/pos/gift-card-liability.db.spec.ts:486 (was :476)
+  plan.items toHaveLength(15) → toHaveLength(16) + the dated W-331 note: the
+  W-324 T-06 monthly-accrual auto-reversal REVIEW item — the SIXTEENTH, the
+  new LAST review (the master plan's §2.9 «what released, what remains, what
+  reverses tomorrow»; BR-119; the G-78 item stays FOURTEENTH) — 15 → 16; the
+  lag class: the W-197/W-293 mirror class re-caught at the gates wave. The
+  g78Item position pin (toBe(14)) UNCHANGED — verified the new item is the
+  LAST (position 16) per closing-checklist.db.spec.ts:201-203.
+  → e1-pos-retail JOINS the post-sweep re-prove list (with isolate-soak +
+  chunk-a2 + chunk-a6).
+[monitor proof the pre-run fixes held] e2-ux-foundation GREEN (21/21 — fix 5's
+  512 pin) · e3-localization-foundation GREEN (18/18 — fix 6) — the two
+  foundation readers that would have RED'd on the OLD 503 pins.
+────────────────────────────────────────────────────────────────────
+SWEEP COMPLETE — 14:27:51 UTC (PID 8328 exited cleanly)
+────────────────────────────────────────────────────────────────────
+Final progress tail: e44…e51 all GREEN (e51-accrual-family-rls GREEN: 7/7 at
+14:27:51) → «PHASE 3 failed parts: chunk-a2 chunk-a6 e1-pos-retail» →
+«W-331 sweep COMPLETE (phases 0–3)».
+FINAL TALLY: 107/111 parts GREEN · 4 RED parts, ALL the repaired lag class:
+  - isolate-soak (Phase 1 — the W-298 flake class, the SOLO re-prove below)
+  - chunk-a2 (fix 1 — api-key-lifecycle :266)
+  - chunk-a6 (fixes 2-4 — identity-flows :333/:370/:986)
+  - e1-pos-retail (fix 9 — gift-card-liability :476, the W-324 close-checklist
+    item 15 → 16 lag — caught live by this monitor + fixed mid-sweep)
+NO OTHER NEW REDs. The five pre-run fixes all held live (e2 GREEN · e3 GREEN ·
+e9 GREEN · e16 GREEN — the four foundation readers re-pinned pre-run; e1's
+fix rides this post-sweep re-prove).
+POST-SWEEP STEPS now running (DB runs authorized — the driver is gone):
+  (a) the soak log backup · (b) the isolate-soak SOLO re-prove → soak-reprove.log
+  (c) the repaired chunks re-prove: chunk-a2 + chunk-a6 (+ e1-pos-retail).
+────────────────────────────────────────────────────────────────────
+POST-SWEEP RE-PROVES (Task 21, 2026-12-21 · 14:39–14:43 UTC · DB lane
+free, sequential, run-part.sh parsed verdicts) — ALL FOUR GREEN
+────────────────────────────────────────────────────────────────────
+[re-prove 1] isolate-soak (attempt 3, launched 14:35:12 by the prior agent,
+  completed 14:39:21 under this agent) → EXIT=0 VERDICT=GREEN(exit=0
+  summary=0) · Test Files 1/1 · Tests 1/1 · duration 249.12s. The SAME
+  t=61s sample that RED'd at depth 8 (sweep) and 10 (solo re-prove) now
+  reads depth=4 < budget 5 · all other samples depth 0 · failed=0 · 5xx=0 ·
+  heap flat (424.9 → 426.2MB). The W-298 discharge triple verbatim
+  (W-298: 10 → 7 → 3 · W-331: 8 → 10 → 4). The flake class DISCHARGED —
+  full record in soak-reprove.log. NO spec change.
+[re-prove 2] chunk-a2 (14:39–14:41) → EXIT=0 VERDICT=GREEN(exit=0
+  summary=0) · Test Files 20/20 · Tests 146/146. Fix 1 held: the
+  api-key-lifecycle permissions count 503 → 512 pin.
+[re-prove 3] chunk-a6 (14:41–14:42) → EXIT=0 VERDICT=GREEN(exit=0
+  summary=0) · Test Files 20/20 · Tests 190/190. Fixes 2–4 held: the
+  identity-flows 512 catalog pin + the viewer 52 → 54 walk + the
+  :986-rule-site read-key flip (viewer DOES hold both 068 read keys).
+[re-prove 4] e1-pos-retail (14:42–14:43) → EXIT=0 VERDICT=GREEN(exit=0
+  summary=0) · Test Files 9/9 · Tests 60/60. Fix 9 held: the
+  gift-card-liability close-checklist 15 → 16 pin (the W-324 T-06
+  monthly-accrual auto-reversal review item).
+════════════════════════════════════════════════════════════════════
+FINAL SWEEP VERDICT: 111/111 parts GREEN (107 sweep GREEN + the four
+re-proved REDs all GREEN). ZERO outstanding W-331 DB-lane catches — the
+four REDs were 1 flake (discharged per the W-298 protocol) + 3 lag
+classes (all repaired at the claim sites with dated notes, all re-proven
+GREEN through the parsed-verdict law). The DB lane is CLOSED at W-331.
+════════════════════════════════════════════════════════════════════

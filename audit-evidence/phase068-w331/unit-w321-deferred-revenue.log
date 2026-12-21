@@ -1,0 +1,17 @@
+[lane: unit] pnpm test src/modules/accounting/__tests__/deferred-revenue.spec.ts src/modules/sales/__tests__/deferral-routing.spec.ts 
+
+> @erp/api@0.1.0 test /home/z/ERP_Sys/apps/api
+> vitest run src/modules/accounting/__tests__/deferred-revenue.spec.ts src/modules/sales/__tests__/deferral-routing.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+ ✓ src/modules/sales/__tests__/deferral-routing.spec.ts (16 tests) 22ms
+ ✓ src/modules/accounting/__tests__/deferred-revenue.spec.ts (6 tests) 10ms
+
+ Test Files  2 passed (2)
+      Tests  22 passed (22)
+   Start at  13:47:43
+   Duration  3.15s (transform 1.91s, setup 0ms, collect 2.73s, tests 32ms, environment 0ms, prepare 114ms)
+
+EXIT=0 VERDICT=GREEN(exit=0 summary=0)

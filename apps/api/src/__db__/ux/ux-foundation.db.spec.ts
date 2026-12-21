@@ -425,7 +425,15 @@ describe("PHASE-062 W-209 U7 — the 0228 seeds (the EIGHT keys + the FOUR flags
     // seed (W-302) landed the NINE ifrs-ownership keys (matrix §3.43)
     // 494 → 503 — this reader's copy lagged the 067 waves, the W-189
     // all-pin-sites law honored at the gates wave.]
-    expect(rows[0]?.n).toBe(503);
+    // [dated 2026-12-21 — PHASE-068 W-331: the 0270_accrual_recurring_grants
+    // seed (W-319) landed the NINE 068 keys (matrix §3.44: the accrual
+    // engine, revenue recognition & recurring-commerce family — owner ALL
+    // NINE · accountant ALL NINE · sales the FOUR sales.* manage keys ·
+    // viewer the TWO read keys) 503 → 512 — this reader's copy lagged the
+    // 068 waves, the W-189 all-pin-sites law honored at the gates wave (the
+    // full sweep surfaced what the per-wave touched-family gates could
+    // not).]
+    expect(rows[0]?.n).toBe(512);
     for (const key of EIGHT_KEYS) {
       const found = await su.query<{ key: string }>(
         "SELECT key FROM permissions WHERE key = $1",

@@ -1,0 +1,103 @@
+=== STAGE 2b — W-331 the canon wording repair + the full sweep launch — 2026-12-21T13:47–14:00Z — HEAD 9613ca12 ===
+
+=== PART 1 — THE CANON WORDING REPAIR (the stage-2a flagged nit) ===
+File: docs/accounting/JOURNAL_RULES.md — the G-91 golden's Source cell (row 167, the ID_LEDGER
+family table). The nit: the canon named `accrual_period_key` + `reversal_scheduled_for` as "pair
+columns" — they are RUNTIME-COMPUTED values, NOT stored columns.
+
+The provenance verified before the edit (the repair grounds):
+- apps/api/migrations/0267_allocation_engine.sql lines 259–265: the recurring_journals extension
+  adds EXACTLY FOUR columns — `reversal_mode` + `accrual_kind` + `accrual_journal_id` +
+  `reversal_journal_id` (the DATA_DICTIONARY §23 "recurring_journals 4-col extension"). NO
+  accrual_period_key / reversal_scheduled_for columns exist.
+- apps/api/src/modules/accounting/application/accrual-service.ts: `accrualPeriodKey` is computed
+  by `periodKeyOf(pair.entryDate)` and `reversalScheduledFor` by `nextPeriodFirstDay(…)` — both
+  derived at runtime per generated pair, carried on the run's verdict/result shapes.
+
+THE EDIT (minimal, the row's format kept — one clause re-worded):
+  BEFORE: "…EXPENSE_ACCRUAL/REVENUE_ACCRUAL/OTHER, the `accrual_period_key` +
+    `reversal_scheduled_for` pair columns, the `accrual_journal_id` + `reversal_journal_id`
+    pair stamps on the template row)…"
+  AFTER:  "…EXPENSE_ACCRUAL/REVENUE_ACCRUAL/OTHER, the `accrual_period_key` +
+    `reversal_scheduled_for` pair bound at runtime (the generated pair's period key + the
+    reversal's scheduled-for date — computed, never stored columns), the `accrual_journal_id` +
+    `reversal_journal_id` pair stamps on the template row)…"
+
+Validation: `pnpm docs:validate` → 35/35 checks passed (the live count — unchanged through the
+edit). NO COMMIT, NO PUSH (the repair rides the W-331 commit with the rest of the canon).
+
+=== PART 2 — THE FULL SWEEP LAUNCH (background · sequential · one lane) ===
+
+THE PRE-LAUNCH READ of audit-evidence/phase068-w331/sweep-w331.sh (contract confirmed):
+(a) SEQUENTIAL — YES: one `for part in …` loop per phase, each part a single
+    `bash run-part.sh "$part"` awaited before the next (the shared-state-file law: never two DB
+    runs concurrently; verified live in the process tree — exactly one run-part.sh + its vitest
+    child at any moment).
+(b) PER-PART LOGS + STATE FILE — YES: run-part.sh writes `unit-$PART.log` (unit/mixed lane) or
+    `db-$PART.log` (DB lane) into this envelope; the driver advances the STATE/CURSOR FILE
+    `audit-evidence/phase068-w331/progress-w331.log` (the `log()` helper, UTC `[HH:MM:SS]`
+    stamps, `tee -a` append) — one line per part with its parsed-summary verdict. The nohup
+    mirror `sweep-run.log` carries the same stream.
+(c) RESUME IF INTERRUPTED — NO SKIP: neither the driver nor run-part.sh carries skip-completed
+    logic; an interrupted sweep re-launched re-runs from PHASE 0 (every verdict re-derived
+    fresh, progress-w331.log APPENDING the new run's lines over the old — it is a progress
+    ledger, not a resume cursor). Do NOT relaunch casually; see the monitor plan below.
+
+THE MEMORY CHECK (pre-launch): 3.9Gi total · 627Mi used · 3.3Gi available · swap 0B. Stray
+processes: NONE (no vitest, no postgres, no sweep from earlier runs — nothing killed).
+
+THE LAUNCH (2026-12-21T13:47:39Z, from the envelope dir, repo-root contract satisfied — the
+driver itself cd's to /home/z/ERP_Sys at every phase):
+  cd /home/z/ERP_Sys/audit-evidence/phase068-w331 && nohup bash sweep-w331.sh > sweep-run.log 2>&1 &
+  DRIVER PID: 8328 (`bash sweep-w331.sh`, parented by init — the nohup detach held; the launch
+  shell's compound subshell was 8325, the driver itself 8328 — 8328 is THE handle). The driver
+  contract matched the description exactly; nothing structurally off.
+
+THE FIRST PARTS + VERDICTS (progress-w331.log, verbatim):
+  13:47:39 W-331 sweep start — the 535-catalog head (the chain 271 — read LIVE from
+           _journal.json: 271 entries, the expected head)
+  PHASE 0 — all TEN 068 standing batteries GREEN in 101s (13:47:39 → 13:49:20):
+    w320-allocation-schedule 31/31 · w321-deferred-revenue 22/22 · w322-revenue-recognition
+    21/21 · w323-prepaid-expense 25/25 · w324-accrual-auto-reversal 18/18 (the mixed lane: its
+    db lane's 3/3 + unit 18/18 in unit-w324-…log) · w325-recurring-invoices 17/17 ·
+    w326-standing-orders 20/20 · w327-subscription-depth 14/14 · w328-contract-balances 17/17 ·
+    w329-accrual-goldens 15/15 (db lane: db-w329-…log)
+  PHASE 1 — the TWENTY isolates: isolate-soak **FAILED** at 13:53:31 (see below), every other
+    isolate GREEN at the observed checkpoint: fcm 8/8 · email 5/5 · cmms 4/4 · quality 4/4 ·
+    trade 6/6 · workflow 9/9 · guarantees 5/5 · tax 4/4 · webhook 11/11 · store-import 12/12 ·
+    carrier-poll 8/8 · bank-feed-fetch 5/5 · (… the tail advancing at the 13:56:50 checkpoint).
+
+THE ONE RED SO FAR — isolate-soak (recorded honestly, NOT triaged here):
+  db-isolate-soak.log: Test Files 1 failed (1) · Tests 1 failed (1) · Duration 250.43s ·
+  `EXIT=0 VERDICT=RED(exit=0 summary=1)` — the W-170 exit-code pathology (vitest exits 0 with
+  a failed test under the DB config teardown) caught exactly as the verdict law is built to
+  catch it. The failure: src/__db__/performance/soak-shaped.db.spec.ts:315 —
+  `expect(maxDepth).toBeLessThanOrEqual(baselineDepth + 4)` → "expected 8 to be less than or
+  equal to 5" (the steady-window queue-depth budget). NOTE: at the W-315 sweep (the 067
+  precedent) isolate-soak was GREEN 1/1 — this is either a tree regression or a timing-noise
+  flake of the perf-budget; the triage belongs to the later gates agents. The driver correctly
+  logged FAILED and CONTINUED (the isolates' verdicts are per-part; Phase 3 collects its failed
+  parts into the closing FAILED_PARTS line). DO NOT re-run isolate-soak while the sweep lives
+  (the shared-state law).
+
+THE PACE + THE EXPECTED DURATION:
+- Observed: Phase 0 = 10 parts / 101s; DB-lane isolates ≈ 11–40s each (soak the 250s outlier).
+- The W-315 precedent (the identical-scope phases 0–3, 93 parts): 22:07:43 → 22:46:48 =
+  39 minutes (progress-w315.log).
+- W-331 = 109 parts (the 16 more: +10 standing batteries ≈101s + the SIX 068 e-parts e46–e51).
+  EXPECTED TOTAL: ≈45–75 minutes from launch (i.e., a ~14:30–15:00Z completion window; the
+  chunk phase's a-chunks at ~20 files each are the variance).
+
+THE MONITOR PLAN (the later agents):
+- The state file IS progress-w331.log — check position with
+  `tail -5 audit-evidence/phase068-w331/progress-w331.log` (phase headers + one verdict line
+  per part; the sweep is DONE when "W-331 sweep COMPLETE (phases 0–3)" lands).
+- The driver must NOT be double-launched: liveness check `ps -p 8328` (or
+  `ps aux | grep sweep-w331 | grep -v grep`) — if it answers, the sweep is live; wait for the
+  COMPLETE line. Only after the process is GONE and no COMPLETE line landed may a relaunch be
+  considered (it restarts from Phase 0 — no resume).
+- Never run any vitest/DB battery of your own while PID 8328 answers (the shared-state law).
+
+=== STAGE 2b COMPLETE — the G-91 canon repaired (docs:validate 35/35) + the full sweep live at
+    PID 8328, Phase 0 10/10 GREEN, Phase 1 advancing (one honest RED at isolate-soak, triage
+    later), NO COMMIT, NO PUSH. NOT production approval — تسليم لا قبول. ===

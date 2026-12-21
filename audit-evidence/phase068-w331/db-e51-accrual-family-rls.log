@@ -1,0 +1,229 @@
+
+> @erp/api@0.1.0 test:db /home/z/ERP_Sys/apps/api
+> vitest run --config vitest.db.config.ts src/__db__/isolation/accrual-family-rls.db.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... 
+ok
+
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-21 14:27:45.399 UTC [4776] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-21 14:27:45.399 UTC [4776] LOG:  listening on IPv6 address "::1", port 38361
+2026-12-21 14:27:45.399 UTC [4776] LOG:  listening on IPv4 address "127.0.0.1", port 38361
+
+2026-12-21 14:27:45.399 UTC [4776] LOG:  listening on Unix socket "/tmp/.s.PGSQL.38361"
+
+2026-12-21 14:27:45.400 UTC [4779] LOG:  database system was shut down at 2026-12-21 14:27:45 UTC
+
+2026-12-21 14:27:45.402 UTC [4776] LOG:  database system is ready to accept connections
+
+2026-12-21 14:27:51.131 UTC [4861] ERROR:  new row violates row-level security policy for table "allocation_schedules"
+2026-12-21 14:27:51.131 UTC [4861] STATEMENT:  INSERT INTO allocation_schedules
+	       (id, tenant_id, code, name, name_ar, description, source_doc_type, source_doc_id,
+	        schedule_kind, rule, amount, start_date, end_date, currency_code,
+	        debit_account_id, credit_account_id, status)
+	     VALUES (gen_random_uuid(), $1, $2, 'The cross-tenant arm schedule', 'جدول العزل العابر',
+	             'the W-329 RLS fixture', 'SERVICE_CONTRACT', $3, 'DEFERRED_REVENUE',
+	             'RATABLY_OVER_PERIODS', 12000, '2026-01-01', '2026-12-31', 'SAR', $4, $5, 'ACTIVE')
+	     RETURNING id
+
+2026-12-21 14:27:51.141 UTC [4862] ERROR:  insert or update on table "allocation_schedules" violates foreign key constraint "fk_allocation_schedules_debit"
+2026-12-21 14:27:51.141 UTC [4862] DETAIL:  Key is not present in table "accounts".
+2026-12-21 14:27:51.141 UTC [4862] STATEMENT:  INSERT INTO allocation_schedules
+	       (id, tenant_id, code, name, name_ar, description, source_doc_type, source_doc_id,
+	        schedule_kind, rule, amount, start_date, end_date, currency_code,
+	        debit_account_id, credit_account_id, status)
+	     VALUES (gen_random_uuid(), $1, $2, 'The cross-tenant arm schedule', 'جدول العزل العابر',
+	             'the W-329 RLS fixture', 'SERVICE_CONTRACT', $3, 'DEFERRED_REVENUE',
+	             'RATABLY_OVER_PERIODS', 12000, '2026-01-01', '2026-12-31', 'SAR', $4, $5, 'ACTIVE')
+	     RETURNING id
+
+2026-12-21 14:27:51.157 UTC [4864] ERROR:  permission denied for table allocation_schedules
+2026-12-21 14:27:51.157 UTC [4864] STATEMENT:  DELETE FROM allocation_schedules WHERE id = $1
+
+2026-12-21 14:27:51.196 UTC [4869] ERROR:  insert or update on table "sales_invoice_lines" violates foreign key constraint "fk_sales_invoice_lines_deferral_schedule"
+2026-12-21 14:27:51.196 UTC [4869] DETAIL:  Key is not present in table "allocation_schedules".
+2026-12-21 14:27:51.196 UTC [4869] STATEMENT:  UPDATE sales_invoice_lines SET is_deferred = true, deferral_schedule_id = $1
+	                WHERE id = $2
+
+2026-12-21 14:27:51.225 UTC [4873] ERROR:  new row violates row-level security policy for table "allocation_schedule_lines"
+2026-12-21 14:27:51.225 UTC [4873] STATEMENT:  INSERT INTO allocation_schedule_lines
+	       (id, tenant_id, schedule_id, period_key, period_start, period_end, sequence, amount, status)
+	     VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, 1, 1000, 'PENDING')
+	     RETURNING id
+
+2026-12-21 14:27:51.234 UTC [4874] ERROR:  insert or update on table "allocation_schedule_lines" violates foreign key constraint "fk_allocation_schedule_lines_schedule"
+2026-12-21 14:27:51.234 UTC [4874] DETAIL:  Key is not present in table "allocation_schedules".
+2026-12-21 14:27:51.234 UTC [4874] STATEMENT:  INSERT INTO allocation_schedule_lines
+	       (id, tenant_id, schedule_id, period_key, period_start, period_end, sequence, amount, status)
+	     VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, 1, 1000, 'PENDING')
+	     RETURNING id
+
+2026-12-21 14:27:51.250 UTC [4876] ERROR:  permission denied for table allocation_schedule_lines
+2026-12-21 14:27:51.250 UTC [4876] STATEMENT:  DELETE FROM allocation_schedule_lines WHERE id = $1
+
+2026-12-21 14:27:51.312 UTC [4882] ERROR:  new row violates row-level security policy for table "recurring_invoice_templates"
+2026-12-21 14:27:51.312 UTC [4882] STATEMENT:  INSERT INTO recurring_invoice_templates
+	       (id, tenant_id, code, name, name_ar, customer_id, cycle, start_date, next_run_date,
+	        lines, currency_code, status)
+	     VALUES (gen_random_uuid(), $1, $2, 'The cross-tenant arm template', 'قالب العزل العابر',
+	             $3, 'MONTHLY', '2026-01-01', '2026-04-01', '[]'::jsonb, 'SAR', 'ACTIVE')
+	     RETURNING id
+
+2026-12-21 14:27:51.322 UTC [4883] ERROR:  insert or update on table "recurring_invoice_templates" violates foreign key constraint "fk_recurring_invoice_templates_customer"
+2026-12-21 14:27:51.322 UTC [4883] DETAIL:  Key is not present in table "partners".
+2026-12-21 14:27:51.322 UTC [4883] STATEMENT:  INSERT INTO recurring_invoice_templates
+	       (id, tenant_id, code, name, name_ar, customer_id, cycle, start_date, next_run_date,
+	        lines, currency_code, status)
+	     VALUES (gen_random_uuid(), $1, $2, 'The cross-tenant arm template', 'قالب العزل العابر',
+	             $3, 'MONTHLY', '2026-01-01', '2026-04-01', '[]'::jsonb, 'SAR', 'ACTIVE')
+	     RETURNING id
+
+2026-12-21 14:27:51.338 UTC [4885] ERROR:  permission denied for table recurring_invoice_templates
+2026-12-21 14:27:51.338 UTC [4885] STATEMENT:  DELETE FROM recurring_invoice_templates WHERE id = $1
+
+2026-12-21 14:27:51.395 UTC [4893] ERROR:  new row violates row-level security policy for table "recurring_invoice_runs"
+2026-12-21 14:27:51.395 UTC [4893] STATEMENT:  INSERT INTO recurring_invoice_runs (id, tenant_id, template_id, period_key, outcome)
+	     VALUES (gen_random_uuid(), $1, $2, $3, 'SKIPPED')
+	     RETURNING id
+
+2026-12-21 14:27:51.404 UTC [4894] ERROR:  insert or update on table "recurring_invoice_runs" violates foreign key constraint "fk_recurring_invoice_runs_template"
+2026-12-21 14:27:51.404 UTC [4894] DETAIL:  Key is not present in table "recurring_invoice_templates".
+2026-12-21 14:27:51.404 UTC [4894] STATEMENT:  INSERT INTO recurring_invoice_runs (id, tenant_id, template_id, period_key, outcome)
+	     VALUES (gen_random_uuid(), $1, $2, $3, 'SKIPPED')
+	     RETURNING id
+
+2026-12-21 14:27:51.411 UTC [4895] ERROR:  permission denied for table recurring_invoice_runs
+2026-12-21 14:27:51.411 UTC [4895] STATEMENT:  UPDATE recurring_invoice_runs SET updated_at = now() WHERE id = $1
+
+2026-12-21 14:27:51.418 UTC [4896] ERROR:  permission denied for table recurring_invoice_runs
+2026-12-21 14:27:51.418 UTC [4896] STATEMENT:  DELETE FROM recurring_invoice_runs WHERE id = $1
+
+2026-12-21 14:27:51.460 UTC [4902] ERROR:  new row violates row-level security policy for table "standing_orders"
+2026-12-21 14:27:51.460 UTC [4902] STATEMENT:  INSERT INTO standing_orders
+	       (id, tenant_id, standing_no, customer_id, title, title_ar, cycle, valid_from, valid_to,
+	        next_release_date, max_commitment_amount, released_amount, price_locked, lines,
+	        currency_code, status)
+	     VALUES (gen_random_uuid(), $1, $2, $3, 'The cross-tenant arm order', 'أمر العزل العابر',
+	             'MONTHLY', '2026-01-01', '2026-12-31', '2026-04-01', 50000, 0, true,
+	             '[]'::jsonb, 'SAR', 'ACTIVE')
+	     RETURNING id
+
+2026-12-21 14:27:51.470 UTC [4903] ERROR:  insert or update on table "standing_orders" violates foreign key constraint "fk_standing_orders_customer"
+2026-12-21 14:27:51.470 UTC [4903] DETAIL:  Key is not present in table "partners".
+2026-12-21 14:27:51.470 UTC [4903] STATEMENT:  INSERT INTO standing_orders
+	       (id, tenant_id, standing_no, customer_id, title, title_ar, cycle, valid_from, valid_to,
+	        next_release_date, max_commitment_amount, released_amount, price_locked, lines,
+	        currency_code, status)
+	     VALUES (gen_random_uuid(), $1, $2, $3, 'The cross-tenant arm order', 'أمر العزل العابر',
+	             'MONTHLY', '2026-01-01', '2026-12-31', '2026-04-01', 50000, 0, true,
+	             '[]'::jsonb, 'SAR', 'ACTIVE')
+	     RETURNING id
+
+2026-12-21 14:27:51.484 UTC [4905] ERROR:  permission denied for table standing_orders
+2026-12-21 14:27:51.484 UTC [4905] STATEMENT:  DELETE FROM standing_orders WHERE id = $1
+
+2026-12-21 14:27:51.526 UTC [4911] ERROR:  new row violates row-level security policy for table "subscription_usage_events"
+2026-12-21 14:27:51.526 UTC [4911] STATEMENT:  INSERT INTO subscription_usage_events
+	       (id, tenant_id, contract_id, fee_item_id, occurred_at, quantity, unit, rated_status)
+	     VALUES (gen_random_uuid(), $1, $2, $3, '2026-03-15T10:00:00Z', 40, 'HOUR', 'UNRATED')
+	     RETURNING id
+
+2026-12-21 14:27:51.535 UTC [4912] ERROR:  insert or update on table "subscription_usage_events" violates foreign key constraint "fk_subscription_usage_events_contract"
+2026-12-21 14:27:51.535 UTC [4912] DETAIL:  Key is not present in table "service_contracts".
+2026-12-21 14:27:51.535 UTC [4912] STATEMENT:  INSERT INTO subscription_usage_events
+	       (id, tenant_id, contract_id, fee_item_id, occurred_at, quantity, unit, rated_status)
+	     VALUES (gen_random_uuid(), $1, $2, $3, '2026-03-15T10:00:00Z', 40, 'HOUR', 'UNRATED')
+	     RETURNING id
+
+2026-12-21 14:27:51.548 UTC [4914] ERROR:  permission denied for table subscription_usage_events
+2026-12-21 14:27:51.548 UTC [4914] STATEMENT:  DELETE FROM subscription_usage_events WHERE id = $1
+
+2026-12-21 14:27:51.589 UTC [4920] ERROR:  new row violates row-level security policy for table "contract_balances"
+2026-12-21 14:27:51.589 UTC [4920] STATEMENT:  INSERT INTO contract_balances
+	       (id, tenant_id, code, contract_id, obligation_schedule_id, balance_kind, as_of,
+	        period_key, recognized_amount, billed_amount, balance_amount, currency_code, computation)
+	     VALUES (gen_random_uuid(), $1, $2, $3, $4, 'CONTRACT_LIABILITY', '2026-01-31', '2026-01',
+	             0, 100, 100, 'SAR', '{}'::jsonb)
+	     RETURNING id
+
+2026-12-21 14:27:51.598 UTC [4921] ERROR:  insert or update on table "contract_balances" violates foreign key constraint "fk_contract_balances_contract"
+2026-12-21 14:27:51.598 UTC [4921] DETAIL:  Key is not present in table "service_contracts".
+2026-12-21 14:27:51.598 UTC [4921] STATEMENT:  INSERT INTO contract_balances
+	       (id, tenant_id, code, contract_id, obligation_schedule_id, balance_kind, as_of,
+	        period_key, recognized_amount, billed_amount, balance_amount, currency_code, computation)
+	     VALUES (gen_random_uuid(), $1, $2, $3, $4, 'CONTRACT_LIABILITY', '2026-01-31', '2026-01',
+	             0, 100, 100, 'SAR', '{}'::jsonb)
+	     RETURNING id
+
+2026-12-21 14:27:51.605 UTC [4922] ERROR:  permission denied for table contract_balances
+2026-12-21 14:27:51.605 UTC [4922] STATEMENT:  UPDATE contract_balances SET updated_at = now() WHERE id = $1
+
+2026-12-21 14:27:51.622 UTC [4923] ERROR:  permission denied for table contract_balances
+2026-12-21 14:27:51.622 UTC [4923] STATEMENT:  DELETE FROM contract_balances WHERE id = $1
+
+ ✓ src/__db__/isolation/accrual-family-rls.db.spec.ts (7 tests) 627ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  14:27:44
+   Duration  7.30s (transform 228ms, setup 0ms, collect 134ms, tests 627ms, environment 0ms, prepare 52ms)
+
+2026-12-21 14:27:51.662 UTC [4776] LOG:  received fast shutdown request
+2026-12-21 14:27:51.662 UTC [4776] LOG:  aborting any active transactions
+2026-12-21 14:27:51.663 UTC [4776] LOG:  background worker "logical replication launcher" (PID 4782) exited with exit code 1
+
+2026-12-21 14:27:51.664 UTC [4777] LOG:  shutting down
+
+2026-12-21 14:27:51.664 UTC [4777] LOG:  checkpoint starting: shutdown immediate
+
+2026-12-21 14:27:51.699 UTC [4777] LOG:  checkpoint complete: wrote 4141 buffers (25.3%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.020 s, sync=0.014 s, total=0.035 s; sync files=4233, longest=0.001 s, average=0.001 s; distance=41849 kB, estimate=41849 kB; lsn=0/3DBCE28, redo lsn=0/3DBCE28
+
+2026-12-21 14:27:51.708 UTC [4776] LOG:  database system is shut down
+
+EXIT=0 VERDICT=GREEN(exit=0 summary=0)

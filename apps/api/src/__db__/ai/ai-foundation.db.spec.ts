@@ -329,7 +329,7 @@ describe("PHASE-064 W-248 L6 — the 0234 seeds (the FIVE keys + the THREE flags
     const { rows } = await su.query<{ n: number }>(
       "SELECT count(*)::int AS n FROM permissions",
     );
-    expect(rows[0]?.n).toBe(503); // [dated 2026-12-20 — PHASE-067 W-315: the 0265_ifrs_ownership_grants seed (W-302) landed the NINE ifrs-ownership keys (matrix §3.43) 494 → 503 — this reader's copy lagged the 067 waves, the W-189 all-pin-sites law honored at the gates wave (the full sweep surfaced what the per-wave touched-family gates could not); the 494 before it was the W-298 re-anchor of the 0253 066 ifrs seed's 483 → 494]
+    expect(rows[0]?.n).toBe(512); // [dated 2026-12-21 — PHASE-068 W-331: the 0270_accrual_recurring_grants seed (W-319) landed the NINE 068 keys (matrix §3.44: the accrual engine, revenue recognition & recurring-commerce family — owner ALL NINE · accountant ALL NINE · sales the FOUR sales.* manage keys · viewer the TWO read keys) 503 → 512 — this reader's copy lagged the 068 waves, the W-189 all-pin-sites law honored at the gates wave (the full sweep surfaced what the per-wave touched-family gates could not)] // [dated 2026-12-20 — PHASE-067 W-315: the 0265_ifrs_ownership_grants seed (W-302) landed the NINE ifrs-ownership keys (matrix §3.43) 494 → 503 — this reader's copy lagged the 067 waves, the W-189 all-pin-sites law honored at the gates wave (the full sweep surfaced what the per-wave touched-family gates could not); the 494 before it was the W-298 re-anchor of the 0253 066 ifrs seed's 483 → 494]
     for (const key of FIVE_KEYS) {
       const found = await su.query<{ key: string }>(
         "SELECT key FROM permissions WHERE key = $1",

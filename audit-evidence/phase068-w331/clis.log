@@ -1,0 +1,295 @@
+================================================================================
+PHASE-068 — W-331 (TASK 23) — THE FULL LOCAL GATES, PART 2: THE WEB TS2339
+REPAIR + EVERY CLI + THE BOUNDARY NEGATIVES + THE PREVIEW RESTART
+================================================================================
+HEAD: 9613ca12 (NO COMMIT, NO PUSH this window — Task 23 is repairs + proofs
+only; the envelope README + the catch ledger + the commit belong to the final
+agent). Box: the gates window (the preview localhost:3000 DOWN by design —
+Task 22's battery ran with it stopped; restarted at [N] below). PATH:
+$HOME/.local/bin prepended. Every verdict below is PARSED from the tool's own
+summary lines (the W-170 law — never the exit code alone); every raw capture
+kept in this envelope's sibling logs where a command's full output mattered.
+
+=== [1] THE WEB TS2339 REPAIR (the W-330 catch, repaired in-increment) ========
+
+THE CATCH (Task 22's tc-lint.log, the 7/8 typecheck): 2 × TS2339 at
+apps/web/components/accrual-balances-board.tsx:93 —
+`releasedFace === "released" ? row.releasedTotal : row.amortizedTotal`
+read BOTH members' family-specific fields off the
+`DeferredScheduleBalance | PrepaidScheduleBalance` union
+(row.releasedTotal exists ONLY on DeferredScheduleBalance · row.amortizedTotal
+exists ONLY on PrepaidScheduleBalance). INTRODUCED by c0316d17 (W-330 T-12)
+and never caught there (W-330's heavy-gate slot [9a] ran the API typecheck
+only — the web typecheck was never invoked at its own wave).
+
+THE FACE↔ROW CORRELATION, VERIFIED AT BOTH CALL SITES BEFORE THE EDIT:
+- Deferred call site (was L235-246): schedules = group.schedules where group
+  is DeferredCustomerBalance → EVERY row is DeferredScheduleBalance → every
+  row HAS releasedTotal; face was "released" → rendered row.releasedTotal.
+- Prepaid call site (was L295-306): schedules = group.schedules where group
+  is PrepaidSupplierBalance → EVERY row is PrepaidScheduleBalance → NO row
+  has releasedTotal, every row has amortizedTotal; face was "amortized" →
+  rendered row.amortizedTotal.
+⟹ the property-presence narrowing ("releasedTotal" in row) selects EXACTLY
+what the face selected at BOTH call sites — behavior-preserving.
+
+THE REPAIR (apps/web/components/accrual-balances-board.tsx, behavior-
+preserving, the in-narrowing of the W-330 root-cause note verbatim):
+  BEFORE (L93):  {releasedFace === "released" ? row.releasedTotal : row.amortizedTotal}
+  AFTER  (L92):  {"releasedTotal" in row ? row.releasedTotal : row.amortizedTotal}
+PLUS the now-dead `releasedFace` prop removed (the destructure L40, the type
+L51, and BOTH call-site passes L239/L299) — REQUIRED for green, not cosmetic:
+base tsconfig runs noUnusedParameters/noUnusedLocals and an unused destructured
+prop is TS6133 (probed at /tmp/ts6133-probe before the decision: an unused
+destructured binding → "error TS6133: 'b' is declared but its value is never
+read", EXIT=2 — the minimal ternary swap alone would trade 2 × TS2339 for
+1 × TS6133). The prop was read ONLY at the repaired line (grep: L40 · L51 ·
+L93 · L239 · L299), so its removal changes ZERO rendered output; the doc
+comment (L33-36) updated to name the narrowing law. Full git diff captured
+below in the section footer.
+diff --git a/apps/web/components/accrual-balances-board.tsx b/apps/web/components/accrual-balances-board.tsx
+index 38daa90c..79de5af8 100644
+--- a/apps/web/components/accrual-balances-board.tsx
++++ b/apps/web/components/accrual-balances-board.tsx
+@@ -32,12 +32,12 @@ import { ErrorNotice, InfoNotice } from "./notices";
+ 
+ /** One group's schedule-row face — the shared column set the deferred
+  * and prepaid folds share (the released/amortized face differs by
+- * family, carried as a parameter). */
++ * family — narrowed per row by the family's own field, the union's own
++ * law rather than a caller-carried discriminator). */
+ function ScheduleRows({
+   locale,
+   d,
+   schedules,
+-  releasedFace,
+   releasedLabel,
+   selectedId,
+   onSelect,
+@@ -48,7 +48,6 @@ function ScheduleRows({
+   locale: Locale;
+   d: ReturnType<typeof getDictionary>;
+   schedules: readonly (DeferredScheduleBalance | PrepaidScheduleBalance)[];
+-  releasedFace: "released" | "amortized";
+   releasedLabel: string;
+   selectedId: string;
+   onSelect: (id: string) => void;
+@@ -90,7 +89,7 @@ function ScheduleRows({
+                   {row.amount}
+                 </td>
+                 <td dir="ltr" className="px-2 py-1 tabular-nums">
+-                  {releasedFace === "released" ? row.releasedTotal : row.amortizedTotal}
++                  {"releasedTotal" in row ? row.releasedTotal : row.amortizedTotal}
+                 </td>
+                 <td dir="ltr" className="px-2 py-1 tabular-nums font-medium">
+                   {row.remainingTotal}
+@@ -236,7 +235,6 @@ export function AccrualBalancesBoard({ locale }: { locale: Locale }): JSX.Elemen
+                   locale={locale}
+                   d={d}
+                   schedules={group.schedules}
+-                  releasedFace="released"
+                   releasedLabel={d.acrBalColReleased}
+                   selectedId={selectedDeferred}
+                   onSelect={setSelectedDeferred}
+@@ -296,7 +294,6 @@ export function AccrualBalancesBoard({ locale }: { locale: Locale }): JSX.Elemen
+                   locale={locale}
+                   d={d}
+                   schedules={group.schedules}
+-                  releasedFace="amortized"
+                   releasedLabel={d.acrBalColAmortized}
+                   selectedId={selectedPrepaid}
+                   onSelect={setSelectedPrepaid}
+
+
+THE RE-PROOFS (the repaired tree, all parsed + raw-captured):
+[1a] WEB TYPECHECK — `cd apps/web && NODE_OPTIONS=--max-old-space-size=2560
+     pnpm typecheck` (tsc --noEmit -p tsconfig.json) → EXIT=0, zero
+     diagnostics, ~heap-2560 SUFFICIENT (no OOM, no 4096 escalation
+     needed). THE 2 × TS2339 ARE GONE — the web leg of the 7/8 is now
+     GREEN at the repaired tree (the 8/8 typecheck restored: the other
+     7 packages were already green at Task 22, api re-proven at
+     heap-4096). Raw: /tmp/tc-web-w331.log (empty of errors).
+[1b] THE BOARD'S ACCRUAL SPEC (the only accrual-named test in
+     apps/web/components/__tests__/: accrual-nav-rows.test.tsx — the
+     D-12 registry pin; `ls | grep -i accrual` → exactly ONE file) —
+     `pnpm vitest run components/__tests__/accrual-nav-rows.test.tsx`
+     → Test Files 1 passed (1) · Tests 7 passed (7) · EXIT=0. HONEST
+     DISCLOSURE: the board COMPONENT itself (accrual-balances-board.tsx)
+     has NO dedicated unit spec — no test file imports it (grep over
+     apps/web for AccrualBalancesBoard/acrBal/deferred-balances → only
+     the page + the component itself); its W-330 proof-plane is the
+     nav-registry pin above + the typecheck (now green) + the e2e
+     playwright probes at the heavier gates. Nothing was authored here
+     (no scope creep in a repair window).
+[1c] LINT THE REPAIRED FILE — `pnpm exec eslint
+     components/accrual-balances-board.tsx` → EXIT=0, zero problems.
+[1d] FULL WEB LINT at the repaired tree — `pnpm --filter @erp/web lint`
+     (eslint .) → EXIT=0, zero problems (the 8/8 lint leg re-proven at
+     the web package).
+
+VERDICT [1]: GREEN — the W-330 web catch repaired in-increment
+(behavior-preserving; verified identical output at both call sites) and
+re-proven: typecheck + the accrual spec + lint all green.
+
+=== [2] docs:validate =========================================================
+`pnpm docs:validate` → "35/35 checks passed." · EXIT=0. Raw: cli-docs.log.
+
+=== [3] check:id-ledger + the self-test ========================================
+`pnpm check:id-ledger` → "implemented: G 92 · INV 45 · BR 120 | reservations:
+11 phases, 0 ids | phase docs scanned: 68 (95 claim ids, 2517 reference ids)"
+· "0 errors, 0 warning(s) — OK" · EXIT=0. The self-test (the W-315 shape,
+the documented invocation): `pnpm check:id-ledger -- --self-test` → probes
+9 · 9b · 9c · 9d ALL "OK ✓" (the stale-claim rejection + the note/reference
+distinction + the synthetic 045/046 fixtures: mutated claims rejected,
+references never flagged) + the final live re-scan OK · EXIT=0. Raw:
+cli-id-ledger.log · cli-id-ledger-selftest.log.
+
+=== [4] check:permissions-drift ================================================
+`pnpm check:permissions-drift` → "[permissions-drift] OK — matrix 512 keys,
+seed 512 keys" · EXIT=0 (512 = 512 — the 0270 catalog head; W-315's 503 was
+the pre-068 number, the task's own 512 expectation met). Raw: cli-drift.log.
+
+=== [5] check:i18n-parity + check:mobile-i18n ==================================
+`pnpm check:i18n-parity` → "== i18n key parity: ar=12446 keys, en=12446 keys =="
+· "ar/en catalogs at 100% key parity; no empty values." · EXIT=0 (12,446 =
+12,446 — the W-330 head, the repair touches no dictionary). Raw: cli-i18n.log.
+`pnpm check:mobile-i18n` → "== mobile i18n parity: ar=371 keys, en=371 keys =="
+· 100% parity, no empty values · EXIT=0. Raw: cli-mobile-i18n.log.
+
+=== [6] check:rls ==============================================================
+The CLI needs a LIVE migrated DB (MIGRATE_DATABASE_URL — the migrate/bootstrap
+role connection; a bare `pnpm check:rls` on this box refuses with
+"MIGRATE_DATABASE_URL is required", exit 1 — the standing local-gate
+invocation since W-0/W-39 is the SCRATCH-PROOF shape, the W-319/W-327
+precedent). THE HONEST ADAPTATION (scratch-rls-w331.mjs, this envelope — the
+W-39 pattern at the collision-ladder's next port rung 16135): initdb a
+scratch embedded PG16 → apply the FULL chain live (`pnpm exec drizzle-kit
+migrate` in apps/api — CHAIN_271_APPLIED, the journal count rendered live,
+never hardcoded) → run THE ROOT PACKAGE SCRIPT `pnpm run check:rls` with
+MIGRATE_DATABASE_URL pointed at the scratch → clean stop. VERDICT:
+"[check-rls] OK — 535 catalog tables" · EXIT=0 — the 535-catalog head, the
+same number Task 22's chain-from-zero ×2 proved at this exact HEAD (both
+runs' logs: "[check-rls] exit=0 :: [check-rls] OK — 535 catalog tables").
+Raw: cli-rls-scratch.log + scratch-rls-w331.mjs.
+
+=== [7] lint:depcruise =========================================================
+`pnpm lint:depcruise` → "✔ no dependency violations found (3771 modules,
+28126 dependencies cruised)" · EXIT=0 — the no-circular closure gate GREEN
+(3,771 modules — the ~3,693+ expectation exceeded, the 068 accrual/recurring
+family's own growth). Raw: cli-depcruise.log.
+
+=== [8] check:history-secrets ==================================================
+The W-298/W-315 resumable shape (the sandbox's 600s per-invocation cap vs
+the ~20-minute sequential scan): SIX slices + the finalize against
+history-secrets.state.jsonl. THE HONEST DEVIATION + RECOVERY, recorded: the
+first 6-slice loop was killed by the 600s invocation cap MID-SLICE-4 (slices
+1-3 complete = 108 rows + 26 of slice 4's 35) — the state was a clean
+contiguous duplicate-free prefix (verified: 134 rows, 0 dupes, contiguous
+through sample-index 133 of the 213-commit sample), so it was TRUNCATED to
+the last COMPLETE slice boundary (exactly 108 rows = slices 1-3) and slices
+4-6 re-run individually — the coverage assertion at the finalize proves the
+final state EXACT either way. FINALIZE VERDICT: "0 violation(s) · 17671
+allowlisted fixture hit(s) across 13 documented allowlist paths" · "sampled
+(last 200 + 22 tag anchors) — 213/714 commits across all refs (RESUMED
+across 213 slice-scanned commits, coverage asserted EXACT)" · EXIT=0.
+Raw: cli-history-secrets-slices.log · cli-history-secrets-finalize.log ·
+history-secrets.state.jsonl.
+
+=== [9] THE THREE BOUNDARY NEGATIVES (each must FAIL its fixture) =============
+[9a] `pnpm boundary:negative-test` → the fixture's apps-web→apps-api import
+caught: "ESLint exited 1 on the violating fixture (expected failure).
+Boundary enforcement is active (DEPENDENCY_RULES.md §3)." · EXIT=0 (the
+meta-test's own pass = the checker's correct REJECTION). Raw:
+boundary-negative-test.log.
+[9b] `pnpm boundary:negative-ui-test` → "NEGATIVE-UI-RULES: all four rules
+fail their fixtures (proof complete)" · EXIT=0. Raw: boundary-negative-ui.log.
+[9c] `pnpm boundary:negative-i18n-test` → "NEGATIVE-I18N: parity checker
+fails its drifting fixture (proof complete)" · EXIT=0. Raw:
+boundary-negative-i18n.log.
+
+=== [10] THE ROUTE_PERMISSIONS PIN (the 2,024 pin) =============================
+`cd apps/api && pnpm vitest run
+src/modules/localization/__tests__/jofotara.spec.ts` → Test Files 1 passed
+(1) · Tests 17 passed (17) · EXIT=0 — the spec's own registry assertion
+`expect(ROUTE_PERMISSIONS).toHaveLength(2_024)` (spec line 546, the W-328
+re-anchor: 2,020 → 2,024) PROVEN GREEN, plus the verbose run's full 17-row
+walk (the GATE discipline · the no-network law · the three jofotara rows).
+Raw: cli-route-permissions-jofotara.log.
+
+=== [11]–[20] THE OTHER STANDING CLIs (the 067 W-315 list, every one re-run) ==
+[11] `pnpm check:deps` → "11 manifests scanned · 0 prod violations · 0 dev
+     warnings" · EXIT=0. Raw: cli-deps.log.
+[12] `pnpm check:observability` → "observability audit: 19 alerts linked /
+     11 dashboards / 37 metrics conformant / retention documented / redaction
+     fail-closed" · EXIT=0. Raw: cli-observability.log.
+[13] `pnpm check:desktop-shell` → "PASS — shell sources structurally valid"
+     (the honest note: the Rust crate compiles only in the desktop-release CI)
+     · EXIT=0. Raw: cli-desktop-shell.log.
+[14] `pnpm check:mobile-shell` → "PASS — mobile shell + screen surface
+     structurally valid" (same class of honest note, the mobile-release CI)
+     · EXIT=0. Raw: cli-mobile-shell.log.
+[15] `pnpm check:mobile-tokens` → "== mobile token parity: 130/130 ==" +
+     "== mobile token derivations: 50/50 ==" · "canonical ⊆ mobile on every
+     token family; RN adaptations derive from the canonical values." · EXIT=0.
+     Raw: cli-mobile-tokens.log.
+[16] `pnpm check:token-contrast` → "all §16 pairs pass the AA floor." (the
+     gray-400 placeholder on white 2.54:1 ok — exempt, inactive) · EXIT=0.
+     Raw: cli-token-contrast.log.
+[17] `pnpm check:no-fabricated-rates` → "NO-FABRICATED-RATES: OK — 63
+     production source file(s), 16150 line(s) scanned, zero numeric rate
+     literals (the statutory-zero carriers exempt)" · EXIT=0. Raw:
+     cli-no-fabricated-rates.log.
+[18] `pnpm validate:manifests` → "OK — 13 manifest(s) valid against §3; ids
+     unique; versions semver; required_feature_keys non-empty." · EXIT=0.
+     Raw: cli-manifests.log.
+[19] `pnpm check:capabilities-matrix` → "rows: PASS 25 · DEFERRED 3 · n/a
+     21 — cells: PASS 42 · DEFERRED 8 (annotated 0 + matrix-derived 8) ·
+     online-only 23 · — 123" · "capabilities matrix and fixture agree: every
+     implemented claim carries a gate, every ✓ row has a fixture row, every
+     deferral is annotated." · EXIT=0. Raw: cli-capabilities.log.
+[20] `pnpm check:ui-catalog` → "== ui catalog coverage: 39 component exports
+     ↔ 62 catalog rows ==" · "export↔row parity green." · EXIT=0. Raw:
+     cli-ui-catalog.log.
+
+THE CLI LEDGER VERDICT: 20/20 GREEN — the two task-prescribed numbers that
+moved since W-315 (drift 503→512, i18n 12,267→12,446) are the 068 family's
+own documented growth, both at their task-expected values; every other CLI
+at its standing number. ZERO RED, ZERO structural deviations — the ONE
+process deviation (the history-secrets 600s-cap slice-4 interruption) is
+recorded at [8] with its exact-boundary recovery + the finalize's own
+coverage assertion as the proof the final state is EXACT.
+
+=== [N] THE PREVIEW RESTARTED (Task 24 — the wave's closing act, 2026-12-21
+~15:46–16:02 UTC) =============================================================
+THE FACTS: the preview (localhost:3000) had been DOWN since ~04:10 UTC (the
+earlier restart crashed — `bun install` had never completed on the fresh
+container, so dev.sh's `bun run dev` died at clsx/Turbopack module
+resolution). Restored per the recorded procedure, run to completion:
+  `bun install` (827 packages, bun 1.3.14) → `bun run db:push`
+  (prisma 6.19.2 · rc=0 · Prisma Client generated) → `bun run dev` on :3000
+  (Next.js 16.1.3 Turbopack — Ready in ~0.65s · GET / 200).
+THE HEALTH CHECK: `curl -s -o /dev/null -w "%{http_code}"
+http://localhost:3000` → **200** (verified repeatedly across the guard
+window).
+THE DISCLOSED WORKAROUNDS (this container's quirks — both required to keep
+the preview standing; the full live record in
+/home/z/my-project/.zscripts/preview-supervisor.log):
+  · THE NODE_MODULES DELETER: this container deletes
+    /home/z/my-project/node_modules every ~60–90s (observed live ×6+; the
+    ERP_Sys/node_modules tree untouched — the deletion targets the sandbox
+    project dir only; a hidden in-project store is deleted too). The
+    standing mitigation: the dependencies live at
+    /home/z/.preview-store/node_modules (outside the deleter's reach) with
+    my-project/node_modules a SYMLINK, guarded by a supervisor loop
+    (.zscripts/preview-supervisor.sh — recreates the link if deleted,
+    reinstalls only if the store itself is ever lost, clears wedged
+    next-server instances holding :3000, restarts dev if the health check
+    fails).
+  · `turbopack.root: "/home/z"` added to next.config.ts — Next.js 16's own
+    recommended fix (Turbopack rejects a symlinked node_modules pointing
+    outside the workspace root; the widened root keeps the store
+    resolvable and eliminates the fatal root-inference crash class). The
+    @prisma/engines postinstall re-run once under the store layout (rc=0)
+    + db:push re-proven rc=0.
+VERDICT [N]: GREEN — the preview restored at :3000 → 200, standing under
+the supervisor's guard.

@@ -1,0 +1,17 @@
+[lane: unit] pnpm test src/modules/crm/__tests__/subscription-depth.spec.ts 
+
+> @erp/api@0.1.0 test /home/z/ERP_Sys/apps/api
+> vitest run src/modules/crm/__tests__/subscription-depth.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+ ✓ src/modules/crm/__tests__/subscription-depth.spec.ts (14 tests) 421ms
+   ✓ PHASE-068 W-327 (iv) — the route registration + the standing count pin > the subscription-depth family's SIX routes ride the 0270-seeded keys (consumed, never re-registered) + the family flag  400ms
+
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
+   Start at  13:48:45
+   Duration  4.34s (transform 2.81s, setup 0ms, collect 3.70s, tests 421ms, environment 0ms, prepare 62ms)
+
+EXIT=0 VERDICT=GREEN(exit=0 summary=0)

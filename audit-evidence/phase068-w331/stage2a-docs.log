@@ -1,0 +1,125 @@
+=== STAGE 2a — W-331 docs canon + sweep prep — 2026-12-21T13:28:06Z — HEAD 9613ca12 ===
+
+=== PART 1 — THE DOCS CANON — verification pass (grep at HEAD 9613ca12) ===
+[1] FEATURE_CATALOG.md        — ALREADY DONE (W-319 d1fd4795: the §"PHASE-068 pack" at L1097-1122 — the THREE flags'
+    registration + the separate-authorization posture + the surfaces table rows accounting.accrual_engine ·
+    sales.recurring_billing · sales.subscriptions_depth + the CR-36 g forward note; the header Updated note at L3).
+    The 067 pattern carried its pack at its own full-gates wave; the 068 pack landed WITH the foundation (W-319).
+    → VERIFY ONLY, no edit.
+[2] DATA_DICTIONARY.md        — MISSING §23 (last section is §22 the 067 vocabulary; grep for allocation_schedules /
+    recurring_invoice_templates / standing_orders / subscription_usage_events / contract_balances = ZERO hits).
+    → AUTHOR §23 (the schedule/recurrence vocabularies, the §22 format).
+[3] ACCOUNTING_ENGINE_SPECIFICATION.md — MISSING the 068 postings section (grep G-89…G-93 = ZERO hits; last is §13
+    the 067 IFRS transaction postings). → AUTHOR §14 (the five goldens' posting shapes, the §13 format).
+[4] PERIOD_CLOSING.md (docs/accounting/PERIOD_CLOSING.md — the real path) — MISSING the accrual close-checklist
+    section (grep accrual = ZERO hits; §2a ends at the FIVE review items, the 066 going-concern the last).
+    → AUTHOR the §2b accrual section (the W-324 integration).
+[5] ENTITY_CATALOG.md         — the count block VERIFIED at 535 (the §"accrual & recurring commerce (PHASE-068)"
+    section at L1152-1169: 528 → 535 table rows — CORRECT, 0271 added ZERO tables); BUT the 0271 escalation
+    columns are NOT catalogued (grep escalation on the service_contracts row at L232 = ZERO hits — the W-327
+    commit's "the additive-columns note rides the existing catalog row" never landed) + the section header
+    parenthetical says schema_version 270 (lags the live 271 head).
+    → REPAIR: the dated 0271 additive note on the service_contracts row + the section header.
+[6] OFFLINE_CAPABILITIES_MATRIX.md (docs/offline/) — rows end at #48 (the 067 precedent); row #49 MISSING.
+    → AUTHOR row #49 (the CR-36 g N/A-recorded row).
+[7] RELEASE_STRATEGY.md (docs/planning/) — grep 068 = only the "phases (066–068) await the owner's dispatch" line;
+    the 067 rider pattern (the header Updated note) carries no 068 rider. → AUTHOR the 068 rider + the W-331 header.
+[8] SUBSCRIPTION_AND_ENTITLEMENTS.md — ALREADY DONE (W-319: the header wiring note + the §2 tiered row at L66
+    "accrual & recurring commerce | accounting.accrual_engine + sales.recurring_billing + sales.subscriptions_depth
+    (PHASE-068 grant …)" + the feature-wiring note at L338). → VERIFY ONLY, no edit.
+
+=== PART 1 — THE EDITS (authored at HEAD 9613ca12 + this wave's working tree) ===
+[A] DATA_DICTIONARY.md §23 "Schedule & recurrence vocabulary (PHASE-068)" AUTHORED (the §22 format: the
+    intro paragraph [D-02/D-03/D-04/D-06/D-07 floors] + the 15-row vocabulary table — allocation_schedules
+    [source_doc link/six kinds/rules/posted_through/ladder] · allocation_schedule_lines [period grid/partial
+    unique/amount-weight-units/PENDING-POSTED-REVERSED] · the cycle/lines payload · recurring_invoice_runs
+    [the idempotent run ledger] · standing_orders [the caps/price_locked] · subscription_usage_events [the
+    rating floor] · contract_balances [the append-only derivation] · recurring_journals 4-col extension ·
+    the invoice-line deferral flags · the 0271 escalation columns) + the header Updated note.
+[B] ACCOUNTING_ENGINE_SPECIFICATION.md §14 "Accrual & recurring-commerce postings (PHASE-068)" AUTHORED
+    (the §13 format: the intro [the purpose mappings + the INV-013 source keys] + the 5-row family table —
+    G-89 deferred revenue · G-90 prepaid · G-91 the pair · G-92 recognition · G-93 the derivation stamps
+    [posts NOTHING] + the closing discipline paragraph) + the header Updated note.
+[C] PERIOD_CLOSING.md §2b "The accrual auto-reversal section (PHASE-068 W-324 — BR-119/G-91)" AUTHORED
+    (the new REVIEW item — the SIXTH process review — + the section read: what released/what remains/what
+    reverses tomorrow, the BLOCKED orphan, the overdue catch-up; the pinned batteries cited) + the header note.
+[D] ENTITY_CATALOG.md REPAIRED: the 0271 SERVICE-CONTRACT ESCALATION-CLAUSE ADDITIVE COLUMNS paragraph
+    appended to the 068 section's additive-notes block (the W-327 disclosure note that had ridden only the
+    migration head + the commit — now catalogued) + the section header's dated 0271 note (schema_version 270
+    → the [dated W-327 … 271] bracket, the count stays 535) + the header Updated note (the count block closed
+    at 535/271).
+[E] OFFLINE_CAPABILITIES_MATRIX.md row #49 AUTHORED (the CR-36 g N/A-recorded row — the 067 row #48
+    precedent verbatim: ONLINE-ONLY · registers server-side · the goldens G-89…G-93 + BR-117…BR-120 ·
+    read feeds additive · offline writes N/A-recorded · mobile 371 UNCHANGED) + the header Updated note
+    (with the 067 header-lag repaired in the same increment, disclosed).
+[F] RELEASE_STRATEGY.md the 068 rider AUTHORED (the 067 W-315 header-rider precedent: PHASE-068 [CR-44,
+    Wave 4/Stage 15] at the 271-chain/535-catalog head, the W-332/W-333 closure + THE PROGRAM COMPLETE
+    disposition + the three business+enterprise flags).
+
+=== PART 1 — THE VALIDATION ===
+$ pnpm docs:validate 2>&1 | tail -3
+PASS  8b. PHASE-035..068 present with 8 canonical headings + planned status
+PASS  8c. the three first-round audit reports + the two v3.1 layer files + the v3.2 residual file preserved under planning/gap-analysis/
+PASS  8d. v3.2 residual-layer artifacts (Layer-3 file R-01..R-15 + directive + CR-49..52 + roadmap §6.5/548)
+35/35 checks passed.
+→ docs:validate GREEN at 35/35 (the live count — unchanged through every edit).
+
+=== PART 2 — THE SWEEP ADAPTATION (the W-315 infra → the W-331 infra) ===
+THE 067 INFRA READ COMPLETE: run-part.sh (the W-170 verdict law — parsed summary NEVER the exit
+    code; the skip floor; EVID the only 067 diff) · parts.json (93 keys: chunk-smoke [the CHAIN part —
+    identity-isolation A1–A10 + platform-isolation + migrations.db.spec re-apply] + 18 a-chunks + 3 b +
+    2 c + 4 d + the 20 isolates + e1–e45) · sweep-w315.sh (the four phases; the shared-state-file law;
+    the chain head rendered LIVE from _journal.json; the port-base rung 16095) · chain-from-zero-w315.mjs
+    (port 16095; the 0265 grants proof; journal 266; the live-derived 528 catalog count).
+
+THE W-331 FILES AUTHORED under audit-evidence/phase068-w331/:
+[A] run-part.sh — the W-315 runner + EVID → phase068-w331 + THE ONE STRUCTURAL EXTENSION (the
+    lane-aware invocation — disclosed): db-lane files (src/__db__/**) via `pnpm test:db` VERBATIM
+    (the 99 DB-lane parts, log db-$PART.log, the 067 law); unit-lane files via `pnpm test`
+    (the 068 writer batteries under src/modules/** — the DB config's include filter would silently
+    skip them); mixed parts = two sequential invocations into ONE log ([lane: db]/[lane: unit] markers,
+    log unit-$PART.log); the combined-log verdict; the new "No test files found" floor (summary=3).
+[B] parts.json — 109 keys = 93 retained VERBATIM (verified: every file live; the union covers
+    495/501) + THE TEN 068 standing parts (w320-allocation-schedule · w321-deferred-revenue ·
+    w322-revenue-recognition · w323-prepaid-expense · w324-accrual-auto-reversal ·
+    w325-recurring-invoices · w326-standing-orders · w327-subscription-depth ·
+    w328-contract-balances · w329-accrual-goldens — one per writer wave W-320…W-329, the wave's own
+    battery: unit spec(s) + the DB twin where one exists) + THE SIX 068 e-PARTS (e46-accrual-auto-
+    reversal 3/3 · e47-recurring-invoices 3/3 · e48-standing-orders 3/3 · e49-contract-balances 4/4 ·
+    e50-accrual-goldens 8/8 · e51-accrual-family-rls 7/7 — one per 068-authored DB spec file, the
+    git enumeration f9002eef..9613ca12 returning exactly the six; the full-AppModule trio
+    crm/contracts+crm/billing+crm/deferral standing in chunk-a4, no new e-part) — THE COVERAGE
+    CLOSES 501/501 live src/__db__ spec files exactly-once.
+[C] sweep-w331.sh — the driver: envelope/progress → phase068-w331; the chain head 266 → LIVE 271
+    (the journal read at sweep start: 271 entries — 0267…0270 + the 0271 escalation slot; the CHAIN
+    part chunk-smoke's migrations.db.spec manifest pin verified at 0271, no re-anchoring needed);
+    the port base rung 16095 → 16125 (the ladder: … W-298 16085 · W-302/W-315 16095 · W-319 16105 ·
+    W-327 16115 · W-331 16125); PHASE 0 re-authored (the TEN 068 writer-suite PARTS via run-part.sh
+    — the 068 batteries are unit specs the inline test:db loop of 067 could not run); PHASE 1 the
+    TWENTY isolates VERBATIM (diffed identical); PHASE 2 the chain ×2 via chain-from-zero-w331.mjs;
+    PHASE 3 the 93 retained + e46–e51 (99 chunk-list parts); everything else verbatim (the strict
+    sequence, the shared-state-file law, the verdict law).
+[D] chain-from-zero-w331.mjs — the W-327 harness (the live 271 head's own proof) re-based: port
+    16115 → 16125, data-dir erp-w331-chain, the header; the verification block VERBATIM (271 ·
+    the 0271 escalation columns 7/7 + 5 CHECKs + the index · the 0270 grants 512/9/9/9/4/2/0 ·
+    the THREE flags starter=[]/business=3/enterprise=3 · the SEVEN 068 tables 7/7 · the
+    live-derived 535 catalog · check-rls).
+[E] sweep-adaptation.md — THE DISCLOSED DIFF (the full document: every part's provenance, the
+    counts, the chain head, the port base, the lane-aware extension, the driver/harness diffs,
+    the smoke record).
+
+=== PART 2 — THE SMOKE (three runner paths, every verdict the parsed summary) ===
+$ bash audit-evidence/phase068-w331/run-part.sh w320-allocation-schedule   (the first standalone part — unit lane)
+  → unit-w320-allocation-schedule.log: Test Files 1 passed (1) · Tests 31 passed (31) ·
+    EXIT=0 VERDICT=GREEN(exit=0 summary=0)
+$ bash audit-evidence/phase068-w331/run-part.sh e50-accrual-goldens         (the DB lane — the 067-verbatim path, embedded PG16)
+  → db-e50-accrual-goldens.log: Test Files 1 passed (1) · Tests 8 passed (8) ·
+    EXIT=0 VERDICT=GREEN(exit=0 summary=0)
+$ bash audit-evidence/phase068-w331/run-part.sh w324-accrual-auto-reversal (the MIXED lane — both invocations, one log)
+  → unit-w324-accrual-auto-reversal.log: [lane: db] Tests 3 passed (3) + [lane: unit] Tests
+    18 passed (18) · EXIT=0 VERDICT=GREEN(exit=0 summary=0)
+THE FULL SWEEP NOT RUN — the next agents run the parts in batches (the stage-2 sequence).
+
+=== STAGE 2a COMPLETE — the docs canon + the sweep prep delivered; docs:validate 35/35 GREEN ·
+    the sweep infrastructure authored + smoked on all three runner paths · NO COMMIT, NO PUSH
+    (the gates agents run after this stage). NOT production approval — تسليم لا قبول. ===

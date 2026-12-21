@@ -1,0 +1,844 @@
+
+> @erp/api@0.1.0 test:db /home/z/ERP_Sys/apps/api
+> vitest run --config vitest.db.config.ts src/__db__/trade/trade-lc.db.spec.ts src/__db__/trade/trade-reports.db.spec.ts src/__db__/trade/trade-rls.db.spec.ts src/__db__/trade/trade-schema.db.spec.ts src/__db__/trade/trade-tracking.db.spec.ts src/__db__/trade/trade-transport.db.spec.ts src/__db__/treasury/bank-rec.spec.ts src/__db__/treasury/banking-columns.db.spec.ts src/__db__/treasury/cards.db.spec.ts src/__db__/treasury/custody.db.spec.ts src/__db__/treasury/depth-registers-schema.db.spec.ts src/__db__/treasury/forecasts.db.spec.ts src/__db__/treasury/golden.spec.ts src/__db__/treasury/invariants.spec.ts src/__db__/treasury/parsers.spec.ts src/__db__/treasury/spend-registers.db.spec.ts src/__db__/treasury/spoof.spec.ts src/__db__/treasury/transfers-clearing.db.spec.ts src/__db__/treasury/treasury-rules.spec.ts src/__db__/treasury/vaults.db.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... 
+ok
+
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-21 14:13:03.841 UTC [25428] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+2026-12-21 14:13:03.841 UTC [25428] LOG:  listening on IPv6 address "::1", port 34661
+2026-12-21 14:13:03.841 UTC [25428] LOG:  listening on IPv4 address "127.0.0.1", port 34661
+
+2026-12-21 14:13:03.842 UTC [25428] LOG:  listening on Unix socket "/tmp/.s.PGSQL.34661"
+
+2026-12-21 14:13:03.843 UTC [25431] LOG:  database system was shut down at 2026-12-21 14:13:03 UTC
+
+2026-12-21 14:13:03.844 UTC [25428] LOG:  database system is ready to accept connections
+
+2026-12-21 14:13:14.073 UTC [25541] ERROR:  new row violates row-level security policy for table "letters_of_credit"
+2026-12-21 14:13:14.073 UTC [25541] STATEMENT:  INSERT INTO letters_of_credit (id, tenant_id, lc_no, currency, amount, margin_amount,
+	                                        issuing_bank, beneficiary_name, applicant_name, expiry_date, status)
+	         VALUES (gen_random_uuid(), $1, 'LC-FORGE-RLS2', 'USD', 1000, 0, 'Forged Bank',
+	                 'Forged Beneficiary', 'Forged Applicant', '2027-12-31', 'DRAFT')
+
+2026-12-21 14:13:14.080 UTC [25542] ERROR:  new row violates row-level security policy for table "lc_amendments"
+2026-12-21 14:13:14.080 UTC [25542] STATEMENT:  INSERT INTO lc_amendments (id, tenant_id, lc_id, amendment_no, change_type, value_from, value_to)
+	         VALUES (gen_random_uuid(), $1, $2, 1, 'VALUE', 3000, 3600)
+
+2026-12-21 14:13:14.087 UTC [25543] ERROR:  new row violates row-level security policy for table "lc_documents"
+2026-12-21 14:13:14.087 UTC [25543] STATEMENT:  INSERT INTO lc_documents (id, tenant_id, lc_id, doc_type, presented)
+	         VALUES (gen_random_uuid(), $1, $2, 'COMMERCIAL INVOICE', false)
+
+2026-12-21 14:13:14.093 UTC [25544] ERROR:  new row violates row-level security policy for table "documentary_collections"
+2026-12-21 14:13:14.093 UTC [25544] STATEMENT:  INSERT INTO documentary_collections (id, tenant_id, collection_no, terms_type, amount,
+	                                              currency, documents, status)
+	         VALUES (gen_random_uuid(), $1, 'COLL-FORGE-RLS2', 'D/P', 500, 'USD', '[]'::jsonb, 'OPEN')
+
+2026-12-21 14:13:14.100 UTC [25545] ERROR:  new row violates row-level security policy for table "incoterms"
+2026-12-21 14:13:14.100 UTC [25545] STATEMENT:  INSERT INTO incoterms (id, tenant_id, code, name, name_ar, carriage_by_seller,
+	                                insurance_by_seller, export_clearance_by_seller,
+	                                import_clearance_by_seller, import_duty_by_seller)
+	         VALUES (gen_random_uuid(), $1, 'FGX', 'Forged term', 'شرط مزيف', false, false, true, false, false)
+
+2026-12-21 14:13:14.106 UTC [25546] ERROR:  new row violates row-level security policy for table "bills_of_lading"
+2026-12-21 14:13:14.106 UTC [25546] STATEMENT:  INSERT INTO bills_of_lading (id, tenant_id, bl_no, doc_type, carrier_name, shipment_status)
+	         VALUES (gen_random_uuid(), $1, 'BL-FORGE-RLS2', 'SEA', 'Forged Carrier', 'BOOKED')
+
+2026-12-21 14:13:14.113 UTC [25547] ERROR:  new row violates row-level security policy for table "packing_lists"
+2026-12-21 14:13:14.113 UTC [25547] STATEMENT:  INSERT INTO packing_lists (id, tenant_id, pl_no, bill_of_lading_id, lines, shipment_status)
+	         VALUES (gen_random_uuid(), $1, 'PL-FORGE-RLS2', $2, '[]'::jsonb, 'BOOKED')
+
+2026-12-21 14:13:14.119 UTC [25548] ERROR:  new row violates row-level security policy for table "certificates_of_origin"
+2026-12-21 14:13:14.119 UTC [25548] STATEMENT:  INSERT INTO certificates_of_origin (id, tenant_id, certificate_no, cert_type,
+	                                             bill_of_lading_id, snapshot, issued_at)
+	         VALUES (gen_random_uuid(), $1, 'CERT-FORGE-RLS2', 'ORIGIN', $2, '{}'::jsonb, now())
+
+2026-12-21 14:13:14.126 UTC [25549] ERROR:  new row violates row-level security policy for table "customs_declarations"
+2026-12-21 14:13:14.126 UTC [25549] STATEMENT:  INSERT INTO customs_declarations (id, tenant_id, declaration_no, declaration_type,
+	                                           customs_office, status, currency)
+	         VALUES (gen_random_uuid(), $1, 'DEC-FORGE-RLS2', 'IMPORT', 'Jeddah Customs', 'DRAFT', 'SAR')
+
+2026-12-21 14:13:14.132 UTC [25550] ERROR:  new row violates row-level security policy for table "customs_declaration_lines"
+2026-12-21 14:13:14.132 UTC [25550] STATEMENT:  INSERT INTO customs_declaration_lines (id, tenant_id, declaration_id, line_no, hs_code,
+	                                                customs_value, duty_rate, duty_amount, import_vat)
+	         VALUES (gen_random_uuid(), $1, $2, 1, '8471', 100, 0.05, 5, 0)
+
+2026-12-21 14:13:14.139 UTC [25551] ERROR:  new row violates row-level security policy for table "hs_code_registry"
+2026-12-21 14:13:14.139 UTC [25551] STATEMENT:  INSERT INTO hs_code_registry (id, tenant_id, hs_code, name, name_ar)
+	         VALUES (gen_random_uuid(), $1, '99', 'Forged HS', 'صنف مزيف')
+
+2026-12-21 14:13:14.147 UTC [25552] ERROR:  new row violates row-level security policy for table "bonded_warehouse_moves"
+2026-12-21 14:13:14.147 UTC [25552] STATEMENT:  INSERT INTO bonded_warehouse_moves (id, tenant_id, move_no, move_kind, to_warehouse_id,
+	                                             lines, status)
+	         VALUES (gen_random_uuid(), $1, 'BND-FORGE-RLS2', 'IN_BOND', $2,
+	                 '[{"itemId":"00000000-0000-4000-8000-000000000000","qty":"1"}]'::jsonb, 'DRAFT')
+
+2026-12-21 14:13:14.153 UTC [25553] ERROR:  new row violates row-level security policy for table "duty_drawback_claims"
+2026-12-21 14:13:14.153 UTC [25553] STATEMENT:  INSERT INTO duty_drawback_claims (id, tenant_id, claim_no, export_declaration_id,
+	                                           claimed_amount, currency, status)
+	         VALUES (gen_random_uuid(), $1, 'DBK-FORGE-RLS2', $2, 100, 'SAR', 'DRAFT')
+
+2026-12-21 14:13:14.160 UTC [25554] ERROR:  new row violates row-level security policy for table "shipment_tracking_events"
+2026-12-21 14:13:14.160 UTC [25554] STATEMENT:  INSERT INTO shipment_tracking_events (id, tenant_id, bill_of_lading_id, milestone, event_at)
+	         VALUES (gen_random_uuid(), $1, $2, 'DEPARTED', now())
+
+2026-12-21 14:13:14.211 UTC [25557] ERROR:  permission denied for table letters_of_credit
+2026-12-21 14:13:14.211 UTC [25557] STATEMENT:  WITH deleted AS (DELETE FROM letters_of_credit WHERE tenant_id = $1 RETURNING 1)
+	             SELECT count(*)::int AS n FROM deleted
+
+2026-12-21 14:13:14.219 UTC [25558] ERROR:  permission denied for table lc_amendments
+2026-12-21 14:13:14.219 UTC [25558] STATEMENT:  WITH deleted AS (DELETE FROM lc_amendments WHERE tenant_id = $1 RETURNING 1)
+	             SELECT count(*)::int AS n FROM deleted
+
+2026-12-21 14:13:14.226 UTC [25559] ERROR:  permission denied for table lc_documents
+2026-12-21 14:13:14.226 UTC [25559] STATEMENT:  WITH deleted AS (DELETE FROM lc_documents WHERE tenant_id = $1 RETURNING 1)
+	             SELECT count(*)::int AS n FROM deleted
+
+2026-12-21 14:13:14.233 UTC [25560] ERROR:  permission denied for table documentary_collections
+2026-12-21 14:13:14.233 UTC [25560] STATEMENT:  WITH deleted AS (DELETE FROM documentary_collections WHERE tenant_id = $1 RETURNING 1)
+	             SELECT count(*)::int AS n FROM deleted
+
+2026-12-21 14:13:14.242 UTC [25561] ERROR:  permission denied for table bills_of_lading
+2026-12-21 14:13:14.242 UTC [25561] STATEMENT:  WITH deleted AS (DELETE FROM bills_of_lading WHERE tenant_id = $1 RETURNING 1)
+	             SELECT count(*)::int AS n FROM deleted
+
+2026-12-21 14:13:14.248 UTC [25562] ERROR:  permission denied for table packing_lists
+2026-12-21 14:13:14.248 UTC [25562] STATEMENT:  WITH deleted AS (DELETE FROM packing_lists WHERE tenant_id = $1 RETURNING 1)
+	             SELECT count(*)::int AS n FROM deleted
+
+2026-12-21 14:13:14.255 UTC [25563] ERROR:  permission denied for table certificates_of_origin
+2026-12-21 14:13:14.255 UTC [25563] STATEMENT:  WITH deleted AS (DELETE FROM certificates_of_origin WHERE tenant_id = $1 RETURNING 1)
+	             SELECT count(*)::int AS n FROM deleted
+
+2026-12-21 14:13:14.262 UTC [25564] ERROR:  permission denied for table customs_declarations
+2026-12-21 14:13:14.262 UTC [25564] STATEMENT:  WITH deleted AS (DELETE FROM customs_declarations WHERE tenant_id = $1 RETURNING 1)
+	             SELECT count(*)::int AS n FROM deleted
+
+2026-12-21 14:13:14.269 UTC [25565] ERROR:  permission denied for table customs_declaration_lines
+2026-12-21 14:13:14.269 UTC [25565] STATEMENT:  WITH deleted AS (DELETE FROM customs_declaration_lines WHERE tenant_id = $1 RETURNING 1)
+	             SELECT count(*)::int AS n FROM deleted
+
+2026-12-21 14:13:14.278 UTC [25566] ERROR:  permission denied for table bonded_warehouse_moves
+2026-12-21 14:13:14.278 UTC [25566] STATEMENT:  WITH deleted AS (DELETE FROM bonded_warehouse_moves WHERE tenant_id = $1 RETURNING 1)
+	             SELECT count(*)::int AS n FROM deleted
+
+2026-12-21 14:13:14.285 UTC [25567] ERROR:  permission denied for table duty_drawback_claims
+2026-12-21 14:13:14.285 UTC [25567] STATEMENT:  WITH deleted AS (DELETE FROM duty_drawback_claims WHERE tenant_id = $1 RETURNING 1)
+	             SELECT count(*)::int AS n FROM deleted
+
+2026-12-21 14:13:14.292 UTC [25568] ERROR:  permission denied for table shipment_tracking_events
+2026-12-21 14:13:14.292 UTC [25568] STATEMENT:  WITH deleted AS (DELETE FROM shipment_tracking_events WHERE tenant_id = $1 RETURNING 1)
+	             SELECT count(*)::int AS n FROM deleted
+
+2026-12-21 14:13:14.342 UTC [25571] ERROR:  insert or update on table "customs_declaration_lines" violates foreign key constraint "fk_customs_declaration_lines_declaration"
+2026-12-21 14:13:14.342 UTC [25571] DETAIL:  Key (declaration_id, tenant_id)=(01a298f3-0795-7000-8b70-7a7bddeeb7d0, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7e) is not present in table "customs_declarations".
+2026-12-21 14:13:14.342 UTC [25571] STATEMENT:  INSERT INTO customs_declaration_lines (id, tenant_id, declaration_id, line_no, hs_code,
+	                                                customs_value, duty_rate, duty_amount, import_vat)
+	         VALUES (gen_random_uuid(), $1, $2, 1, '8471', 100, 0.05, 5, 0)
+
+ ✓ src/__db__/trade/trade-rls.db.spec.ts (10 tests) 939ms
+2026-12-21 14:13:14.464 UTC [25573] ERROR:  new row for relation "letters_of_credit" violates check constraint "ck_letters_of_credit_status"
+2026-12-21 14:13:14.464 UTC [25573] DETAIL:  Failing row contains (eb0bc329-2afd-4395-8dd4-0dcc3631e352, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 2026-12-21 14:13:14.464126+00, 2026-12-21 14:13:14.464126+00, 1, 7c7c7c7c-0000-4000-8000-0000000007c1, null, LC-BAD-STATUS, null, USD, 50000.0000, 5000.0000, Bank Fixture, Overseas Seller SARL, TR Trading Co, 2026-11-01 09:00:00+00, 2027-06-30, LIVE, null, null, null, null, null).
+2026-12-21 14:13:14.464 UTC [25573] STATEMENT:  INSERT INTO letters_of_credit
+	       (id, tenant_id, lc_no, purchase_order_id, currency, amount, margin_amount, issuing_bank,
+	        beneficiary_name, applicant_name, issued_at, expiry_date, status,
+	        margin_journal_entry_id, settled_at, retirement_journal_entry_id, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, NULL, $3, $4, $5, $6, $7, $8,
+	        '2026-11-01T09:00:00Z', $9, $10, $11, $12, $13, $14)
+
+2026-12-21 14:13:14.468 UTC [25573] ERROR:  new row for relation "letters_of_credit" violates check constraint "ck_letters_of_credit_amounts"
+2026-12-21 14:13:14.468 UTC [25573] DETAIL:  Failing row contains (cb60f28f-9e10-4462-aeb8-842a6aa6b41b, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 2026-12-21 14:13:14.467689+00, 2026-12-21 14:13:14.467689+00, 1, 7c7c7c7c-0000-4000-8000-0000000007c1, null, LC-BAD-AMT, null, USD, 0.0000, 5000.0000, Bank Fixture, Overseas Seller SARL, TR Trading Co, 2026-11-01 09:00:00+00, 2027-06-30, DRAFT, null, null, null, null, null).
+2026-12-21 14:13:14.468 UTC [25573] STATEMENT:  INSERT INTO letters_of_credit
+	       (id, tenant_id, lc_no, purchase_order_id, currency, amount, margin_amount, issuing_bank,
+	        beneficiary_name, applicant_name, issued_at, expiry_date, status,
+	        margin_journal_entry_id, settled_at, retirement_journal_entry_id, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, NULL, $3, $4, $5, $6, $7, $8,
+	        '2026-11-01T09:00:00Z', $9, $10, $11, $12, $13, $14)
+
+2026-12-21 14:13:14.470 UTC [25573] ERROR:  new row for relation "letters_of_credit" violates check constraint "ck_letters_of_credit_amounts"
+2026-12-21 14:13:14.470 UTC [25573] DETAIL:  Failing row contains (660dd06b-9f44-4fd7-96d5-5336201840d0, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 2026-12-21 14:13:14.469609+00, 2026-12-21 14:13:14.469609+00, 1, 7c7c7c7c-0000-4000-8000-0000000007c1, null, LC-BAD-MARGIN, null, USD, 50000.0000, -1.0000, Bank Fixture, Overseas Seller SARL, TR Trading Co, 2026-11-01 09:00:00+00, 2027-06-30, DRAFT, null, null, null, null, null).
+2026-12-21 14:13:14.470 UTC [25573] STATEMENT:  INSERT INTO letters_of_credit
+	       (id, tenant_id, lc_no, purchase_order_id, currency, amount, margin_amount, issuing_bank,
+	        beneficiary_name, applicant_name, issued_at, expiry_date, status,
+	        margin_journal_entry_id, settled_at, retirement_journal_entry_id, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, NULL, $3, $4, $5, $6, $7, $8,
+	        '2026-11-01T09:00:00Z', $9, $10, $11, $12, $13, $14)
+
+2026-12-21 14:13:14.473 UTC [25573] ERROR:  new row for relation "letters_of_credit" violates check constraint "ck_letters_of_credit_validity"
+2026-12-21 14:13:14.473 UTC [25573] DETAIL:  Failing row contains (e03cd780-6e08-4950-a4b2-1c8d4f159c41, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 2026-12-21 14:13:14.472819+00, 2026-12-21 14:13:14.472819+00, 1, 7c7c7c7c-0000-4000-8000-0000000007c1, null, LC-BAD-VAL, null, USD, 50000.0000, 5000.0000, Bank Fixture, Overseas Seller SARL, TR Trading Co, 2026-11-01 09:00:00+00, 2026-10-01, DRAFT, null, null, null, null, null).
+2026-12-21 14:13:14.473 UTC [25573] STATEMENT:  INSERT INTO letters_of_credit
+	       (id, tenant_id, lc_no, purchase_order_id, currency, amount, margin_amount, issuing_bank,
+	        beneficiary_name, applicant_name, issued_at, expiry_date, status,
+	        margin_journal_entry_id, settled_at, retirement_journal_entry_id, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, NULL, $3, $4, $5, $6, $7, $8,
+	        '2026-11-01T09:00:00Z', $9, $10, $11, $12, $13, $14)
+
+2026-12-21 14:13:14.474 UTC [25573] ERROR:  new row for relation "letters_of_credit" violates check constraint "ck_letters_of_credit_margin_shape"
+2026-12-21 14:13:14.474 UTC [25573] DETAIL:  Failing row contains (eec1db66-5a50-40f7-b5e3-a8b2e340a793, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 2026-12-21 14:13:14.473885+00, 2026-12-21 14:13:14.473885+00, 1, 7c7c7c7c-0000-4000-8000-0000000007c1, null, LC-MARGIN-DRAFT, null, USD, 50000.0000, 5000.0000, Bank Fixture, Overseas Seller SARL, TR Trading Co, 2026-11-01 09:00:00+00, 2027-06-30, DRAFT, 00000000-0000-0000-0000-0000000000dd, null, null, null, null).
+2026-12-21 14:13:14.474 UTC [25573] STATEMENT:  INSERT INTO letters_of_credit
+	       (id, tenant_id, lc_no, purchase_order_id, currency, amount, margin_amount, issuing_bank,
+	        beneficiary_name, applicant_name, issued_at, expiry_date, status,
+	        margin_journal_entry_id, settled_at, retirement_journal_entry_id, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, NULL, $3, $4, $5, $6, $7, $8,
+	        '2026-11-01T09:00:00Z', $9, $10, $11, $12, $13, $14)
+
+2026-12-21 14:13:14.475 UTC [25573] ERROR:  new row for relation "letters_of_credit" violates check constraint "ck_letters_of_credit_margin_shape"
+2026-12-21 14:13:14.475 UTC [25573] DETAIL:  Failing row contains (b834b38e-305a-441e-ae52-87a16b677254, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 2026-12-21 14:13:14.474942+00, 2026-12-21 14:13:14.474942+00, 1, 7c7c7c7c-0000-4000-8000-0000000007c1, null, LC-MARGIN-CXL, null, USD, 50000.0000, 5000.0000, Bank Fixture, Overseas Seller SARL, TR Trading Co, 2026-11-01 09:00:00+00, 2027-06-30, CANCELLED, 00000000-0000-0000-0000-0000000000dd, null, null, null, null).
+2026-12-21 14:13:14.475 UTC [25573] STATEMENT:  INSERT INTO letters_of_credit
+	       (id, tenant_id, lc_no, purchase_order_id, currency, amount, margin_amount, issuing_bank,
+	        beneficiary_name, applicant_name, issued_at, expiry_date, status,
+	        margin_journal_entry_id, settled_at, retirement_journal_entry_id, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, NULL, $3, $4, $5, $6, $7, $8,
+	        '2026-11-01T09:00:00Z', $9, $10, $11, $12, $13, $14)
+
+2026-12-21 14:13:14.476 UTC [25573] ERROR:  new row for relation "letters_of_credit" violates check constraint "ck_letters_of_credit_margin_shape"
+2026-12-21 14:13:14.476 UTC [25573] DETAIL:  Failing row contains (8969b728-2226-476d-9e9a-aa38a76752f8, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 2026-12-21 14:13:14.476376+00, 2026-12-21 14:13:14.476376+00, 1, 7c7c7c7c-0000-4000-8000-0000000007c1, null, LC-MARGIN-ZERO, null, USD, 50000.0000, 0.0000, Bank Fixture, Overseas Seller SARL, TR Trading Co, 2026-11-01 09:00:00+00, 2027-06-30, ISSUED, 00000000-0000-0000-0000-0000000000dd, null, null, null, null).
+2026-12-21 14:13:14.476 UTC [25573] STATEMENT:  INSERT INTO letters_of_credit
+	       (id, tenant_id, lc_no, purchase_order_id, currency, amount, margin_amount, issuing_bank,
+	        beneficiary_name, applicant_name, issued_at, expiry_date, status,
+	        margin_journal_entry_id, settled_at, retirement_journal_entry_id, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, NULL, $3, $4, $5, $6, $7, $8,
+	        '2026-11-01T09:00:00Z', $9, $10, $11, $12, $13, $14)
+
+2026-12-21 14:13:14.478 UTC [25573] ERROR:  new row for relation "letters_of_credit" violates check constraint "ck_letters_of_credit_retirement_shape"
+2026-12-21 14:13:14.478 UTC [25573] DETAIL:  Failing row contains (0ac728ea-65a1-47ec-8ed6-81ce5c3d86fa, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 2026-12-21 14:13:14.477872+00, 2026-12-21 14:13:14.477872+00, 1, 7c7c7c7c-0000-4000-8000-0000000007c1, null, LC-RET-NOSTAMP, null, USD, 50000.0000, 5000.0000, Bank Fixture, Overseas Seller SARL, TR Trading Co, 2026-11-01 09:00:00+00, 2027-06-30, RETIRED, null, null, 00000000-0000-0000-0000-0000000000dd, null, null).
+2026-12-21 14:13:14.478 UTC [25573] STATEMENT:  INSERT INTO letters_of_credit
+	       (id, tenant_id, lc_no, purchase_order_id, currency, amount, margin_amount, issuing_bank,
+	        beneficiary_name, applicant_name, issued_at, expiry_date, status,
+	        margin_journal_entry_id, settled_at, retirement_journal_entry_id, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, NULL, $3, $4, $5, $6, $7, $8,
+	        '2026-11-01T09:00:00Z', $9, $10, $11, $12, $13, $14)
+
+2026-12-21 14:13:14.478 UTC [25573] ERROR:  new row for relation "letters_of_credit" violates check constraint "ck_letters_of_credit_retirement_shape"
+2026-12-21 14:13:14.478 UTC [25573] DETAIL:  Failing row contains (07bf82f6-674c-4886-be66-a12fd420649e, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 2026-12-21 14:13:14.478752+00, 2026-12-21 14:13:14.478752+00, 1, 7c7c7c7c-0000-4000-8000-0000000007c1, null, LC-RET-NOENTRY, null, USD, 50000.0000, 5000.0000, Bank Fixture, Overseas Seller SARL, TR Trading Co, 2026-11-01 09:00:00+00, 2027-06-30, RETIRED, null, 2026-11-20 10:00:00+00, null, null, null).
+2026-12-21 14:13:14.478 UTC [25573] STATEMENT:  INSERT INTO letters_of_credit
+	       (id, tenant_id, lc_no, purchase_order_id, currency, amount, margin_amount, issuing_bank,
+	        beneficiary_name, applicant_name, issued_at, expiry_date, status,
+	        margin_journal_entry_id, settled_at, retirement_journal_entry_id, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, NULL, $3, $4, $5, $6, $7, $8,
+	        '2026-11-01T09:00:00Z', $9, $10, $11, $12, $13, $14)
+
+2026-12-21 14:13:14.479 UTC [25573] ERROR:  new row for relation "letters_of_credit" violates check constraint "ck_letters_of_credit_retirement_shape"
+2026-12-21 14:13:14.479 UTC [25573] DETAIL:  Failing row contains (d830eda9-f033-4b5f-a195-08bbc9ea8a09, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 2026-12-21 14:13:14.479496+00, 2026-12-21 14:13:14.479496+00, 1, 7c7c7c7c-0000-4000-8000-0000000007c1, null, LC-LIVE-STAMP, null, USD, 50000.0000, 5000.0000, Bank Fixture, Overseas Seller SARL, TR Trading Co, 2026-11-01 09:00:00+00, 2027-06-30, ISSUED, null, 2026-11-20 10:00:00+00, null, null, null).
+2026-12-21 14:13:14.479 UTC [25573] STATEMENT:  INSERT INTO letters_of_credit
+	       (id, tenant_id, lc_no, purchase_order_id, currency, amount, margin_amount, issuing_bank,
+	        beneficiary_name, applicant_name, issued_at, expiry_date, status,
+	        margin_journal_entry_id, settled_at, retirement_journal_entry_id, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, NULL, $3, $4, $5, $6, $7, $8,
+	        '2026-11-01T09:00:00Z', $9, $10, $11, $12, $13, $14)
+
+2026-12-21 14:13:14.481 UTC [25573] ERROR:  new row for relation "letters_of_credit" violates check constraint "ck_letters_of_credit_retirement_shape"
+2026-12-21 14:13:14.481 UTC [25573] DETAIL:  Failing row contains (49962b6f-6010-482f-88e3-f2b36c338510, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 2026-12-21 14:13:14.481014+00, 2026-12-21 14:13:14.481014+00, 1, 7c7c7c7c-0000-4000-8000-0000000007c1, null, LC-LIVE-ENTRY, null, USD, 50000.0000, 5000.0000, Bank Fixture, Overseas Seller SARL, TR Trading Co, 2026-11-01 09:00:00+00, 2027-06-30, EXPIRED, null, null, 00000000-0000-0000-0000-0000000000dd, null, null).
+2026-12-21 14:13:14.481 UTC [25573] STATEMENT:  INSERT INTO letters_of_credit
+	       (id, tenant_id, lc_no, purchase_order_id, currency, amount, margin_amount, issuing_bank,
+	        beneficiary_name, applicant_name, issued_at, expiry_date, status,
+	        margin_journal_entry_id, settled_at, retirement_journal_entry_id, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, NULL, $3, $4, $5, $6, $7, $8,
+	        '2026-11-01T09:00:00Z', $9, $10, $11, $12, $13, $14)
+
+2026-12-21 14:13:14.482 UTC [25573] ERROR:  insert or update on table "letters_of_credit" violates foreign key constraint "fk_letters_of_credit_margin_journal"
+2026-12-21 14:13:14.482 UTC [25573] DETAIL:  Key (margin_journal_entry_id, tenant_id)=(00000000-0000-0000-0000-0000000000ee, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c) is not present in table "journal_entries".
+2026-12-21 14:13:14.482 UTC [25573] STATEMENT:  INSERT INTO letters_of_credit
+	       (id, tenant_id, lc_no, purchase_order_id, currency, amount, margin_amount, issuing_bank,
+	        beneficiary_name, applicant_name, issued_at, expiry_date, status,
+	        margin_journal_entry_id, settled_at, retirement_journal_entry_id, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, NULL, $3, $4, $5, $6, $7, $8,
+	        '2026-11-01T09:00:00Z', $9, $10, $11, $12, $13, $14)
+
+2026-12-21 14:13:14.483 UTC [25573] ERROR:  duplicate key value violates unique constraint "uq_letters_of_credit_tenant_no"
+2026-12-21 14:13:14.483 UTC [25573] DETAIL:  Key (tenant_id, lc_no)=(7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, LC-UQ-1) already exists.
+2026-12-21 14:13:14.483 UTC [25573] STATEMENT:  INSERT INTO letters_of_credit
+	       (id, tenant_id, lc_no, purchase_order_id, currency, amount, margin_amount, issuing_bank,
+	        beneficiary_name, applicant_name, issued_at, expiry_date, status,
+	        margin_journal_entry_id, settled_at, retirement_journal_entry_id, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, NULL, $3, $4, $5, $6, $7, $8,
+	        '2026-11-01T09:00:00Z', $9, $10, $11, $12, $13, $14)
+
+2026-12-21 14:13:14.504 UTC [25573] ERROR:  new row for relation "lc_amendments" violates check constraint "ck_lc_amendments_typed_value"
+2026-12-21 14:13:14.504 UTC [25573] DETAIL:  Failing row contains (f9d85708-cee4-4afe-867c-b923fef4d6b4, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 2026-12-21 14:13:14.5039+00, 2026-12-21 14:13:14.5039+00, 1, 7c7c7c7c-0000-4000-8000-0000000007c1, null, 69d11aa8-2fae-47e1-851f-f2798db172cb, 1, VALUE, 50000.0000, null, null, null, null, null, 2026-12-21 14:13:14.5039+00, null, null).
+2026-12-21 14:13:14.504 UTC [25573] STATEMENT:  INSERT INTO lc_amendments
+	       (id, tenant_id, lc_id, amendment_no, change_type, value_from, value_to,
+	        expiry_from, expiry_to, documents_note, summary, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
+
+2026-12-21 14:13:14.504 UTC [25573] ERROR:  new row for relation "lc_amendments" violates check constraint "ck_lc_amendments_typed_value"
+2026-12-21 14:13:14.504 UTC [25573] DETAIL:  Failing row contains (226732cb-7b42-4cc2-a60b-776da8aa3f34, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 2026-12-21 14:13:14.504593+00, 2026-12-21 14:13:14.504593+00, 1, 7c7c7c7c-0000-4000-8000-0000000007c1, null, 69d11aa8-2fae-47e1-851f-f2798db172cb, 1, OTHER, 1.0000, 2.0000, null, null, null, x, 2026-12-21 14:13:14.504593+00, null, null).
+2026-12-21 14:13:14.504 UTC [25573] STATEMENT:  INSERT INTO lc_amendments
+	       (id, tenant_id, lc_id, amendment_no, change_type, value_from, value_to,
+	        expiry_from, expiry_to, documents_note, summary, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
+
+2026-12-21 14:13:14.513 UTC [25573] ERROR:  new row for relation "lc_amendments" violates check constraint "ck_lc_amendments_typed_validity"
+2026-12-21 14:13:14.513 UTC [25573] DETAIL:  Failing row contains (4f86e621-1262-4888-9763-5bd888b38102, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 2026-12-21 14:13:14.513145+00, 2026-12-21 14:13:14.513145+00, 1, 7c7c7c7c-0000-4000-8000-0000000007c1, null, c3f89922-0b3d-45cf-b397-7ad171ab853d, 1, VALIDITY, null, null, null, 2027-09-30, null, null, 2026-12-21 14:13:14.513145+00, null, null).
+2026-12-21 14:13:14.513 UTC [25573] STATEMENT:  INSERT INTO lc_amendments
+	       (id, tenant_id, lc_id, amendment_no, change_type, value_from, value_to,
+	        expiry_from, expiry_to, documents_note, summary, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
+
+2026-12-21 14:13:14.514 UTC [25573] ERROR:  new row for relation "lc_amendments" violates check constraint "ck_lc_amendments_typed_documents"
+2026-12-21 14:13:14.514 UTC [25573] DETAIL:  Failing row contains (963cf69e-bffa-421b-90b6-db3474678531, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 2026-12-21 14:13:14.513904+00, 2026-12-21 14:13:14.513904+00, 1, 7c7c7c7c-0000-4000-8000-0000000007c1, null, c3f89922-0b3d-45cf-b397-7ad171ab853d, 1, DOCUMENTS, null, null, null, null, null, null, 2026-12-21 14:13:14.513904+00, null, null).
+2026-12-21 14:13:14.514 UTC [25573] STATEMENT:  INSERT INTO lc_amendments
+	       (id, tenant_id, lc_id, amendment_no, change_type, value_from, value_to,
+	        expiry_from, expiry_to, documents_note, summary, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
+
+2026-12-21 14:13:14.514 UTC [25573] ERROR:  new row for relation "lc_amendments" violates check constraint "ck_lc_amendments_other_summary"
+2026-12-21 14:13:14.514 UTC [25573] DETAIL:  Failing row contains (e82f5899-b49f-4fd5-bbef-f60c40681b4b, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 2026-12-21 14:13:14.514496+00, 2026-12-21 14:13:14.514496+00, 1, 7c7c7c7c-0000-4000-8000-0000000007c1, null, c3f89922-0b3d-45cf-b397-7ad171ab853d, 1, OTHER, null, null, null, null, null, null, 2026-12-21 14:13:14.514496+00, null, null).
+2026-12-21 14:13:14.514 UTC [25573] STATEMENT:  INSERT INTO lc_amendments
+	       (id, tenant_id, lc_id, amendment_no, change_type, value_from, value_to,
+	        expiry_from, expiry_to, documents_note, summary, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
+
+2026-12-21 14:13:14.524 UTC [25573] ERROR:  duplicate key value violates unique constraint "uq_lc_amendments_tenant_lc_no"
+2026-12-21 14:13:14.524 UTC [25573] DETAIL:  Key (tenant_id, lc_id, amendment_no)=(7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 2c3fbc73-1551-444d-b900-4f6dece3ff1a, 7) already exists.
+2026-12-21 14:13:14.524 UTC [25573] STATEMENT:  INSERT INTO lc_amendments
+	       (id, tenant_id, lc_id, amendment_no, change_type, value_from, value_to,
+	        expiry_from, expiry_to, documents_note, summary, created_by)
+	     VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
+
+2026-12-21 14:13:14.543 UTC [25573] ERROR:  new row for relation "lc_documents" violates check constraint "ck_lc_documents_presented_shape"
+2026-12-21 14:13:14.543 UTC [25573] DETAIL:  Failing row contains (e6ccd2bc-f8ab-46c7-86af-369d1579526a, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 2026-12-21 14:13:14.543403+00, 2026-12-21 14:13:14.543403+00, 1, null, null, ea073c13-2e56-4b2f-981a-9685c5db04a5, INVOICE, t, null, f, null, null, null, null).
+2026-12-21 14:13:14.543 UTC [25573] STATEMENT:  INSERT INTO lc_documents (id, tenant_id, lc_id, doc_type, presented)
+	           VALUES (gen_random_uuid(), $1, $2, 'INVOICE', true)
+
+2026-12-21 14:13:14.545 UTC [25573] ERROR:  new row for relation "lc_documents" violates check constraint "ck_lc_documents_presented_shape"
+2026-12-21 14:13:14.545 UTC [25573] DETAIL:  Failing row contains (01618d72-980e-4a64-ae9e-b70942834350, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 2026-12-21 14:13:14.545116+00, 2026-12-21 14:13:14.545116+00, 1, null, null, ea073c13-2e56-4b2f-981a-9685c5db04a5, INVOICE, f, 2026-11-10 09:00:00+00, f, null, null, null, null).
+2026-12-21 14:13:14.545 UTC [25573] STATEMENT:  INSERT INTO lc_documents (id, tenant_id, lc_id, doc_type, presented, presented_at)
+	           VALUES (gen_random_uuid(), $1, $2, 'INVOICE', false, '2026-11-10T09:00:00Z')
+
+2026-12-21 14:13:14.554 UTC [25573] ERROR:  new row for relation "lc_documents" violates check constraint "ck_lc_documents_verified_shape"
+2026-12-21 14:13:14.554 UTC [25573] DETAIL:  Failing row contains (24b9dc76-38ae-4355-895a-276ea082d11a, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 2026-12-21 14:13:14.554222+00, 2026-12-21 14:13:14.554222+00, 1, null, null, 710d9963-7e02-4253-8ea8-462c4856409d, INVOICE, f, null, t, null, null, null, null).
+2026-12-21 14:13:14.554 UTC [25573] STATEMENT:  INSERT INTO lc_documents (id, tenant_id, lc_id, doc_type, verified)
+	           VALUES (gen_random_uuid(), $1, $2, 'INVOICE', true)
+
+2026-12-21 14:13:14.554 UTC [25573] ERROR:  new row for relation "lc_documents" violates check constraint "ck_lc_documents_verified_shape"
+2026-12-21 14:13:14.554 UTC [25573] DETAIL:  Failing row contains (3d413ac3-5ab2-4690-a92f-dc3751c96d74, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 2026-12-21 14:13:14.554875+00, 2026-12-21 14:13:14.554875+00, 1, null, null, 710d9963-7e02-4253-8ea8-462c4856409d, INVOICE, t, 2026-11-10 09:00:00+00, t, null, null, null, null).
+2026-12-21 14:13:14.554 UTC [25573] STATEMENT:  INSERT INTO lc_documents (id, tenant_id, lc_id, doc_type, presented, presented_at,
+	             verified)
+	           VALUES (gen_random_uuid(), $1, $2, 'INVOICE', true, '2026-11-10T09:00:00Z', true)
+
+2026-12-21 14:13:14.564 UTC [25573] ERROR:  duplicate key value violates unique constraint "uq_lc_documents_tenant_lc_type"
+2026-12-21 14:13:14.564 UTC [25573] DETAIL:  Key (tenant_id, lc_id, doc_type)=(7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, e520265e-9db9-431a-8aba-9f6b5a17aab8, CERTIFICATE_OF_ORIGIN) already exists.
+2026-12-21 14:13:14.564 UTC [25573] STATEMENT:  INSERT INTO lc_documents (id, tenant_id, lc_id, doc_type)
+	           VALUES (gen_random_uuid(), $1, $2, 'CERTIFICATE_OF_ORIGIN')
+
+2026-12-21 14:13:14.565 UTC [25573] ERROR:  new row for relation "documentary_collections" violates check constraint "ck_documentary_collections_usance"
+2026-12-21 14:13:14.565 UTC [25573] DETAIL:  Failing row contains (e55a4ab3-be7a-4060-957d-65b0299c1478, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 2026-12-21 14:13:14.564947+00, 2026-12-21 14:13:14.564947+00, 1, null, null, COL-DA-NODUE, null, D/A, 8000.0000, USD, null, [], OPEN, null, null, null, null, null, null, null).
+2026-12-21 14:13:14.565 UTC [25573] STATEMENT:  INSERT INTO documentary_collections (id, tenant_id, collection_no, terms_type, amount, currency)
+	           VALUES (gen_random_uuid(), $1, 'COL-DA-NODUE', 'D/A', 8000, 'USD')
+
+2026-12-21 14:13:14.565 UTC [25573] ERROR:  new row for relation "documentary_collections" violates check constraint "ck_documentary_collections_terms"
+2026-12-21 14:13:14.565 UTC [25573] DETAIL:  Failing row contains (98031b4d-ef22-427a-8a33-8d2ab727e78f, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 2026-12-21 14:13:14.565478+00, 2026-12-21 14:13:14.565478+00, 1, null, null, COL-BAD-TERMS, null, D/X, 8000.0000, USD, null, [], OPEN, null, null, null, null, null, null, null).
+2026-12-21 14:13:14.565 UTC [25573] STATEMENT:  INSERT INTO documentary_collections (id, tenant_id, collection_no, terms_type, amount, currency)
+	           VALUES (gen_random_uuid(), $1, 'COL-BAD-TERMS', 'D/X', 8000, 'USD')
+
+2026-12-21 14:13:14.566 UTC [25573] ERROR:  new row for relation "documentary_collections" violates check constraint "ck_documentary_collections_presented_shape"
+2026-12-21 14:13:14.566 UTC [25573] DETAIL:  Failing row contains (3a17080e-574c-4d86-841b-4f9485953bca, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 2026-12-21 14:13:14.566031+00, 2026-12-21 14:13:14.566031+00, 1, null, null, COL-LAD-1, null, D/P, 100.0000, SAR, null, [], PRESENTED, null, null, null, null, null, null, null).
+2026-12-21 14:13:14.566 UTC [25573] STATEMENT:  INSERT INTO documentary_collections (id, tenant_id, collection_no, terms_type, amount, currency, status)
+	           VALUES (gen_random_uuid(), $1, 'COL-LAD-1', 'D/P', 100, 'SAR', 'PRESENTED')
+
+2026-12-21 14:13:14.566 UTC [25573] ERROR:  new row for relation "documentary_collections" violates check constraint "ck_documentary_collections_presented_shape"
+2026-12-21 14:13:14.566 UTC [25573] DETAIL:  Failing row contains (ad8e1580-2a71-4525-9a54-cff4716afc4e, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 2026-12-21 14:13:14.566496+00, 2026-12-21 14:13:14.566496+00, 1, null, null, COL-LAD-2, null, D/P, 100.0000, SAR, null, [], OPEN, 2026-11-10 09:00:00+00, null, null, null, null, null, null).
+2026-12-21 14:13:14.566 UTC [25573] STATEMENT:  INSERT INTO documentary_collections (id, tenant_id, collection_no, terms_type, amount, currency,
+	             status, presented_at)
+	           VALUES (gen_random_uuid(), $1, 'COL-LAD-2', 'D/P', 100, 'SAR', 'OPEN', '2026-11-10T09:00:00Z')
+
+2026-12-21 14:13:14.566 UTC [25573] ERROR:  new row for relation "documentary_collections" violates check constraint "ck_documentary_collections_paid_shape"
+2026-12-21 14:13:14.566 UTC [25573] DETAIL:  Failing row contains (354ada14-9110-4f4a-8878-5b10abc116a1, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 2026-12-21 14:13:14.566895+00, 2026-12-21 14:13:14.566895+00, 1, null, null, COL-LAD-3, null, D/P, 100.0000, SAR, null, [], ACCEPTED, 2026-11-10 09:00:00+00, 2026-11-11 09:00:00+00, 2026-11-12 09:00:00+00, null, null, null, null).
+2026-12-21 14:13:14.566 UTC [25573] STATEMENT:  INSERT INTO documentary_collections (id, tenant_id, collection_no, terms_type, amount, currency,
+	             status, presented_at, accepted_at, paid_at)
+	           VALUES (gen_random_uuid(), $1, 'COL-LAD-3', 'D/P', 100, 'SAR', 'ACCEPTED',
+	             '2026-11-10T09:00:00Z', '2026-11-11T09:00:00Z', '2026-11-12T09:00:00Z')
+
+2026-12-21 14:13:14.567 UTC [25573] ERROR:  new row for relation "documentary_collections" violates check constraint "ck_documentary_collections_settlement_pair"
+2026-12-21 14:13:14.567 UTC [25573] DETAIL:  Failing row contains (47d963f8-6bd8-4e13-bc1d-a573e753dd81, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 2026-12-21 14:13:14.567657+00, 2026-12-21 14:13:14.567657+00, 1, null, null, COL-SET-1, null, D/P, 100.0000, SAR, null, [], OPEN, null, null, null, 2026-11-12 09:00:00+00, null, null, null).
+2026-12-21 14:13:14.567 UTC [25573] STATEMENT:  INSERT INTO documentary_collections (id, tenant_id, collection_no, terms_type, amount, currency,
+	             settled_at)
+	           VALUES (gen_random_uuid(), $1, 'COL-SET-1', 'D/P', 100, 'SAR', '2026-11-12T09:00:00Z')
+
+2026-12-21 14:13:14.568 UTC [25573] ERROR:  new row for relation "documentary_collections" violates check constraint "ck_documentary_collections_amount"
+2026-12-21 14:13:14.568 UTC [25573] DETAIL:  Failing row contains (4fcdb888-60ac-417b-ac59-08c53b8a519e, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 2026-12-21 14:13:14.568266+00, 2026-12-21 14:13:14.568266+00, 1, null, null, COL-AMT-0, null, D/P, 0.0000, SAR, null, [], OPEN, null, null, null, null, null, null, null).
+2026-12-21 14:13:14.568 UTC [25573] STATEMENT:  INSERT INTO documentary_collections (id, tenant_id, collection_no, terms_type, amount, currency)
+	           VALUES (gen_random_uuid(), $1, 'COL-AMT-0', 'D/P', 0, 'SAR')
+
+2026-12-21 14:13:14.568 UTC [25573] ERROR:  new row for relation "documentary_collections" violates check constraint "ck_documentary_collections_documents_shape"
+2026-12-21 14:13:14.568 UTC [25573] DETAIL:  Failing row contains (7a0e90dc-30ba-4a22-9bfb-f6e53ced4483, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 2026-12-21 14:13:14.568756+00, 2026-12-21 14:13:14.568756+00, 1, null, null, COL-DOCS, null, D/P, 100.0000, SAR, null, "not-an-array", OPEN, null, null, null, null, null, null, null).
+2026-12-21 14:13:14.568 UTC [25573] STATEMENT:  INSERT INTO documentary_collections (id, tenant_id, collection_no, terms_type, amount, currency, documents)
+	           VALUES (gen_random_uuid(), $1, 'COL-DOCS', 'D/P', 100, 'SAR', '"not-an-array"'::jsonb)
+
+2026-12-21 14:13:14.579 UTC [25573] ERROR:  new row for relation "incoterms" violates check constraint "ck_incoterms_code"
+2026-12-21 14:13:14.579 UTC [25573] DETAIL:  Failing row contains (00e7df9a-7711-4b29-ac1e-1df0b319cd15, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 2026-12-21 14:13:14.579892+00, 2026-12-21 14:13:14.579892+00, 1, null, null, bad code!, X, س, t, t, t, t, t, t, null, null).
+2026-12-21 14:13:14.579 UTC [25573] STATEMENT:  INSERT INTO incoterms (id, tenant_id, code, name, name_ar, carriage_by_seller,
+	             insurance_by_seller, export_clearance_by_seller, import_clearance_by_seller, import_duty_by_seller)
+	           VALUES (gen_random_uuid(), $1, 'bad code!', 'X', 'س', true, true, true, true, true)
+
+2026-12-21 14:13:14.580 UTC [25573] ERROR:  duplicate key value violates unique constraint "uq_incoterms_tenant_code"
+2026-12-21 14:13:14.580 UTC [25573] DETAIL:  Key (tenant_id, code)=(7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, CIF) already exists.
+2026-12-21 14:13:14.580 UTC [25573] STATEMENT:  INSERT INTO incoterms (id, tenant_id, code, name, name_ar, carriage_by_seller,
+	             insurance_by_seller, export_clearance_by_seller, import_clearance_by_seller, import_duty_by_seller)
+	           VALUES (gen_random_uuid(), $1, 'CIF', 'Duplicate', 'مكرر', true, true, true, true, true)
+
+2026-12-21 14:13:14.581 UTC [25573] ERROR:  new row for relation "bills_of_lading" violates check constraint "ck_bills_of_lading_doc_type"
+2026-12-21 14:13:14.581 UTC [25573] DETAIL:  Failing row contains (aec4f797-1a4f-4cb0-9fbc-ad743bb22774, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 2026-12-21 14:13:14.581192+00, 2026-12-21 14:13:14.581192+00, 1, null, null, BL-BAD-TYPE, PIPE, Carrier, null, null, null, null, null, BOOKED, 2026-12-21 14:13:14.581192+00, null, null).
+2026-12-21 14:13:14.581 UTC [25573] STATEMENT:  INSERT INTO bills_of_lading (id, tenant_id, bl_no, doc_type, carrier_name)
+	           VALUES (gen_random_uuid(), $1, 'BL-BAD-TYPE', 'PIPE', 'Carrier')
+
+2026-12-21 14:13:14.581 UTC [25573] ERROR:  new row for relation "bills_of_lading" violates check constraint "ck_bills_of_lading_shipment_status"
+2026-12-21 14:13:14.581 UTC [25573] DETAIL:  Failing row contains (6b6f179a-d04b-48d7-8e04-23b6330d662f, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 2026-12-21 14:13:14.58176+00, 2026-12-21 14:13:14.58176+00, 1, null, null, BL-BAD-MILE, SEA, Carrier, null, null, null, null, null, LOST, 2026-12-21 14:13:14.58176+00, null, null).
+2026-12-21 14:13:14.581 UTC [25573] STATEMENT:  INSERT INTO bills_of_lading (id, tenant_id, bl_no, doc_type, carrier_name, shipment_status)
+	           VALUES (gen_random_uuid(), $1, 'BL-BAD-MILE', 'SEA', 'Carrier', 'LOST')
+
+2026-12-21 14:13:14.582 UTC [25573] ERROR:  new row for relation "bills_of_lading" violates check constraint "ck_bills_of_lading_container_refs_shape"
+2026-12-21 14:13:14.582 UTC [25573] DETAIL:  Failing row contains (70578f05-963e-48e0-9335-2cce6bf8e2c4, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 2026-12-21 14:13:14.58213+00, 2026-12-21 14:13:14.58213+00, 1, null, null, BL-BAD-REFS, SEA, Carrier, null, null, "MSKU123", null, null, BOOKED, 2026-12-21 14:13:14.58213+00, null, null).
+2026-12-21 14:13:14.582 UTC [25573] STATEMENT:  INSERT INTO bills_of_lading (id, tenant_id, bl_no, doc_type, carrier_name, container_refs)
+	           VALUES (gen_random_uuid(), $1, 'BL-BAD-REFS', 'SEA', 'Carrier', '"MSKU123"'::jsonb)
+
+2026-12-21 14:13:14.582 UTC [25573] ERROR:  new row for relation "packing_lists" violates check constraint "ck_packing_lists_lines_shape"
+2026-12-21 14:13:14.582 UTC [25573] DETAIL:  Failing row contains (0a8f5a85-4d87-4374-ba0a-6351b4909034, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 2026-12-21 14:13:14.582669+00, 2026-12-21 14:13:14.582669+00, 1, null, null, PL-BAD-LINES, null, null, "not-an-array", BOOKED, 2026-12-21 14:13:14.582669+00, null, null).
+2026-12-21 14:13:14.582 UTC [25573] STATEMENT:  INSERT INTO packing_lists (id, tenant_id, pl_no, lines)
+	           VALUES (gen_random_uuid(), $1, 'PL-BAD-LINES', '"not-an-array"'::jsonb)
+
+2026-12-21 14:13:14.583 UTC [25573] ERROR:  new row for relation "certificates_of_origin" violates check constraint "ck_certificates_of_origin_snapshot_shape"
+2026-12-21 14:13:14.583 UTC [25573] DETAIL:  Failing row contains (0b3fc587-8b8a-4e3e-97f7-c68dad571f57, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 2026-12-21 14:13:14.583179+00, 2026-12-21 14:13:14.583179+00, 1, null, null, CRT-BAD-SNAP, ORIGIN, null, [{"not": "an object"}], 2026-12-21 14:13:14.583179+00, null, null, null, null).
+2026-12-21 14:13:14.583 UTC [25573] STATEMENT:  INSERT INTO certificates_of_origin (id, tenant_id, certificate_no, cert_type, snapshot)
+	           VALUES (gen_random_uuid(), $1, 'CRT-BAD-SNAP', 'ORIGIN', '[{"not":"an object"}]'::jsonb)
+
+2026-12-21 14:13:14.583 UTC [25573] ERROR:  new row for relation "certificates_of_origin" violates check constraint "ck_certificates_of_origin_type"
+2026-12-21 14:13:14.583 UTC [25573] DETAIL:  Failing row contains (0f04fd72-b763-4a94-9614-945dfa864207, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 2026-12-21 14:13:14.583566+00, 2026-12-21 14:13:14.583566+00, 1, null, null, CRT-BAD-TYPE, ANALYSIS, null, {}, 2026-12-21 14:13:14.583566+00, null, null, null, null).
+2026-12-21 14:13:14.583 UTC [25573] STATEMENT:  INSERT INTO certificates_of_origin (id, tenant_id, certificate_no, cert_type, snapshot)
+	           VALUES (gen_random_uuid(), $1, 'CRT-BAD-TYPE', 'ANALYSIS', '{}'::jsonb)
+
+2026-12-21 14:13:14.600 UTC [25584] ERROR:  new row for relation "customs_declarations" violates check constraint "ck_customs_declarations_type"
+2026-12-21 14:13:14.600 UTC [25584] DETAIL:  Failing row contains (2324114b-e218-4d85-9dae-9c1984efc0cf, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 2026-12-21 14:13:14.599464+00, 2026-12-21 14:13:14.599464+00, 1, 7c7c7c7c-0000-4000-8000-0000000007c1, null, DEC-DECL-BAD-TYPE, RE_EXPORT, Jeddah Customs, DRAFT, null, null, null, null, null, null, BOOKED, SAR, null, null, null, null).
+2026-12-21 14:13:14.600 UTC [25584] STATEMENT:  INSERT INTO customs_declarations
+	       (id, tenant_id, declaration_no, declaration_type, customs_office, status, currency,
+	        created_by)
+	     VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, $6, $7)
+	     RETURNING id
+
+2026-12-21 14:13:14.605 UTC [25585] ERROR:  new row for relation "customs_declarations" violates check constraint "ck_customs_declarations_status"
+2026-12-21 14:13:14.605 UTC [25585] DETAIL:  Failing row contains (7081f374-8f51-4ea1-bd61-16d510c58cd2, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 2026-12-21 14:13:14.604809+00, 2026-12-21 14:13:14.604809+00, 1, 7c7c7c7c-0000-4000-8000-0000000007c1, null, DEC-DECL-BAD-STATUS, IMPORT, Jeddah Customs, LodGED, null, null, null, null, null, null, BOOKED, SAR, null, null, null, null).
+2026-12-21 14:13:14.605 UTC [25585] STATEMENT:  INSERT INTO customs_declarations
+	       (id, tenant_id, declaration_no, declaration_type, customs_office, status, currency,
+	        created_by)
+	     VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, $6, $7)
+	     RETURNING id
+
+2026-12-21 14:13:14.606 UTC [25573] ERROR:  new row for relation "customs_declarations" violates check constraint "ck_customs_declarations_completed_shape"
+2026-12-21 14:13:14.606 UTC [25573] DETAIL:  Failing row contains (fdd927fc-4fc6-4eba-8694-9ef2f7cc1897, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 2026-12-21 14:13:14.606274+00, 2026-12-21 14:13:14.606274+00, 1, null, null, DECL-COMP-NOST, IMPORT, Jeddah Customs, COMPLETED, 2026-11-10 08:00:00+00, 2026-11-10 12:00:00+00, null, null, null, null, BOOKED, SAR, null, null, null, null).
+2026-12-21 14:13:14.606 UTC [25573] STATEMENT:  INSERT INTO customs_declarations (id, tenant_id, declaration_no, declaration_type,
+	             customs_office, status, submitted_at, accepted_at, currency)
+	           VALUES (gen_random_uuid(), $1, 'DECL-COMP-NOST', 'IMPORT', 'Jeddah Customs', 'COMPLETED',
+	             '2026-11-10T08:00:00Z', '2026-11-10T12:00:00Z', 'SAR')
+
+2026-12-21 14:13:14.607 UTC [25573] ERROR:  new row for relation "customs_declarations" violates check constraint "ck_customs_declarations_completed_shape"
+2026-12-21 14:13:14.607 UTC [25573] DETAIL:  Failing row contains (2ccc9f2e-8050-4f2f-af70-090f7d24b719, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 2026-12-21 14:13:14.606937+00, 2026-12-21 14:13:14.606937+00, 1, null, null, DECL-DRAFT-STAMP, IMPORT, Jeddah, DRAFT, null, null, 2026-11-11 10:00:00+00, null, null, null, BOOKED, SAR, null, null, null, null).
+2026-12-21 14:13:14.607 UTC [25573] STATEMENT:  INSERT INTO customs_declarations (id, tenant_id, declaration_no, declaration_type,
+	             customs_office, status, completed_at, currency)
+	           VALUES (gen_random_uuid(), $1, 'DECL-DRAFT-STAMP', 'IMPORT', 'Jeddah', 'DRAFT',
+	             '2026-11-11T10:00:00Z', 'SAR')
+
+2026-12-21 14:13:14.607 UTC [25573] ERROR:  new row for relation "customs_declarations" violates check constraint "ck_customs_declarations_accepted_shape"
+2026-12-21 14:13:14.607 UTC [25573] DETAIL:  Failing row contains (c4275101-af71-404e-8f3a-b1d1d3ab8947, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 2026-12-21 14:13:14.607429+00, 2026-12-21 14:13:14.607429+00, 1, null, null, DECL-SUB-ACC, IMPORT, Jeddah, SUBMITTED, null, 2026-11-10 12:00:00+00, null, null, null, null, BOOKED, SAR, null, null, null, null).
+2026-12-21 14:13:14.607 UTC [25573] STATEMENT:  INSERT INTO customs_declarations (id, tenant_id, declaration_no, declaration_type,
+	             customs_office, status, accepted_at, currency)
+	           VALUES (gen_random_uuid(), $1, 'DECL-SUB-ACC', 'IMPORT', 'Jeddah', 'SUBMITTED',
+	             '2026-11-10T12:00:00Z', 'SAR')
+
+2026-12-21 14:13:14.617 UTC [25573] ERROR:  new row for relation "customs_declaration_lines" violates check constraint "ck_customs_declaration_lines_hs_code"
+2026-12-21 14:13:14.617 UTC [25573] DETAIL:  Failing row contains (4815986b-7282-4fed-9b12-0a2d1633acd0, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 2026-12-21 14:13:14.616854+00, 2026-12-21 14:13:14.616854+00, 1, null, null, c4641845-ccba-4396-863a-ca883642c254, 1, AB12, null, null, null, null, null, 100.0000, 0.000000, 0.0000, 0.0000, null, null).
+2026-12-21 14:13:14.617 UTC [25573] STATEMENT:  INSERT INTO customs_declaration_lines (id, tenant_id, declaration_id, line_no, hs_code, customs_value)
+	           VALUES (gen_random_uuid(), $1, $2, 1, 'AB12', 100)
+
+2026-12-21 14:13:14.617 UTC [25573] ERROR:  new row for relation "customs_declaration_lines" violates check constraint "ck_customs_declaration_lines_line_no"
+2026-12-21 14:13:14.617 UTC [25573] DETAIL:  Failing row contains (010763e4-296e-46cf-89a3-2aedb3a47ba7, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 2026-12-21 14:13:14.617599+00, 2026-12-21 14:13:14.617599+00, 1, null, null, c4641845-ccba-4396-863a-ca883642c254, 0, 8471, null, null, null, null, null, 100.0000, 0.000000, 0.0000, 0.0000, null, null).
+2026-12-21 14:13:14.617 UTC [25573] STATEMENT:  INSERT INTO customs_declaration_lines (id, tenant_id, declaration_id, line_no, hs_code, customs_value)
+	           VALUES (gen_random_uuid(), $1, $2, 0, '8471', 100)
+
+2026-12-21 14:13:14.618 UTC [25573] ERROR:  new row for relation "customs_declaration_lines" violates check constraint "ck_customs_declaration_lines_amounts"
+2026-12-21 14:13:14.618 UTC [25573] DETAIL:  Failing row contains (7cfb3df8-dafa-4e47-a217-359483ef21b8, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 2026-12-21 14:13:14.618144+00, 2026-12-21 14:13:14.618144+00, 1, null, null, c4641845-ccba-4396-863a-ca883642c254, 1, 8471, null, null, null, null, null, -100.0000, 0.000000, 0.0000, 0.0000, null, null).
+2026-12-21 14:13:14.618 UTC [25573] STATEMENT:  INSERT INTO customs_declaration_lines (id, tenant_id, declaration_id, line_no, hs_code, customs_value, duty_rate)
+	           VALUES (gen_random_uuid(), $1, $2, 1, '8471', -100, 0)
+
+2026-12-21 14:13:14.619 UTC [25573] ERROR:  insert or update on table "customs_declaration_lines" violates foreign key constraint "fk_customs_declaration_lines_item"
+2026-12-21 14:13:14.619 UTC [25573] DETAIL:  Key (item_id, tenant_id)=(11111111-1111-1111-1111-111111111111, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c) is not present in table "items".
+2026-12-21 14:13:14.619 UTC [25573] STATEMENT:  INSERT INTO customs_declaration_lines (id, tenant_id, declaration_id, line_no, hs_code, item_id, customs_value)
+	           VALUES (gen_random_uuid(), $1, $2, 1, '8471', $3, 100)
+
+2026-12-21 14:13:14.628 UTC [25573] ERROR:  duplicate key value violates unique constraint "uq_customs_declaration_lines_tenant_decl_line"
+2026-12-21 14:13:14.628 UTC [25573] DETAIL:  Key (tenant_id, declaration_id, line_no)=(7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, e814748e-7f9d-427b-a842-be1e389b2388, 5) already exists.
+2026-12-21 14:13:14.628 UTC [25573] STATEMENT:  INSERT INTO customs_declaration_lines (id, tenant_id, declaration_id, line_no, hs_code, customs_value)
+	           VALUES (gen_random_uuid(), $1, $2, 5, '8471', 100)
+2026-12-21 14:13:14.629 UTC [25573] ERROR:  new row for relation "hs_code_registry" violates check constraint "ck_hs_code_registry_code"
+2026-12-21 14:13:14.629 UTC [25573] DETAIL:  Failing row contains (bfa45078-f4bd-4579-b687-f8f97a7a0dfe, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 2026-12-21 14:13:14.629415+00, 2026-12-21 14:13:14.629415+00, 1, null, null, 8A, Bad, سيء, null, null, t).
+2026-12-21 14:13:14.629 UTC [25573] STATEMENT:  INSERT INTO hs_code_registry (id, tenant_id, hs_code, name, name_ar)
+	           VALUES (gen_random_uuid(), $1, '8A', 'Bad', 'سيء')
+
+2026-12-21 14:13:14.631 UTC [25573] ERROR:  duplicate key value violates unique constraint "uq_hs_code_registry_tenant_code"
+2026-12-21 14:13:14.631 UTC [25573] DETAIL:  Key (tenant_id, hs_code)=(7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 90) already exists.
+2026-12-21 14:13:14.631 UTC [25573] STATEMENT:  INSERT INTO hs_code_registry (id, tenant_id, hs_code, name, name_ar)
+	           VALUES (gen_random_uuid(), $1, '90', 'Duplicate', 'مكرر')
+
+2026-12-21 14:13:14.634 UTC [25573] ERROR:  new row for relation "bonded_warehouse_moves" violates check constraint "ck_bonded_warehouse_moves_in_bond_no_duty"
+2026-12-21 14:13:14.634 UTC [25573] DETAIL:  Failing row contains (6af3b24f-e881-407a-a3e8-2738aacacc61, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 2026-12-21 14:13:14.634699+00, 2026-12-21 14:13:14.634699+00, 1, null, null, BND-INDUTY-1, IN_BOND, 9cdcec43-6bda-4075-8606-9a2298e1ac4c, 539ff33f-8884-4f46-bc57-c5cfb2317a87, null, [], DRAFT, null, 500.0000, null, null, null, null).
+2026-12-21 14:13:14.634 UTC [25573] STATEMENT:  INSERT INTO bonded_warehouse_moves (id, tenant_id, move_no, move_kind, from_warehouse_id,
+	             to_warehouse_id, duty_amount, status)
+	           VALUES (gen_random_uuid(), $1, 'BND-INDUTY-1', 'IN_BOND', $2, $3, 500, 'DRAFT')
+
+2026-12-21 14:13:14.635 UTC [25573] ERROR:  new row for relation "bonded_warehouse_moves" violates check constraint "ck_bonded_warehouse_moves_in_bond_no_duty"
+2026-12-21 14:13:14.635 UTC [25573] DETAIL:  Failing row contains (5916e505-f566-48d5-82f9-9d42bd58eee8, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 2026-12-21 14:13:14.63535+00, 2026-12-21 14:13:14.63535+00, 1, null, null, BND-INSTAMP-1, IN_BOND, 9cdcec43-6bda-4075-8606-9a2298e1ac4c, 539ff33f-8884-4f46-bc57-c5cfb2317a87, null, [], DRAFT, null, null, 2026-11-20 10:00:00+00, null, null, null).
+2026-12-21 14:13:14.635 UTC [25573] STATEMENT:  INSERT INTO bonded_warehouse_moves (id, tenant_id, move_no, move_kind, from_warehouse_id,
+	             to_warehouse_id, release_recognized_at, status)
+	           VALUES (gen_random_uuid(), $1, 'BND-INSTAMP-1', 'IN_BOND', $2, $3,
+	             '2026-11-20T10:00:00Z', 'DRAFT')
+
+2026-12-21 14:13:14.644 UTC [25573] ERROR:  new row for relation "bonded_warehouse_moves" violates check constraint "ck_bonded_warehouse_moves_release_shape"
+2026-12-21 14:13:14.644 UTC [25573] DETAIL:  Failing row contains (524b96cf-c64a-416c-8e74-fbd87edb23c5, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 2026-12-21 14:13:14.64459+00, 2026-12-21 14:13:14.64459+00, 1, null, null, BND-REL-NOJ, RELEASE, null, null, 10b4c557-1b3c-4e26-ad18-7187b0383406, [], DRAFT, null, 500.0000, 2026-11-20 10:00:00+00, null, null, null).
+2026-12-21 14:13:14.644 UTC [25573] STATEMENT:  INSERT INTO bonded_warehouse_moves (id, tenant_id, move_no, move_kind, declaration_id,
+	             duty_amount, release_recognized_at, status)
+	           VALUES (gen_random_uuid(), $1, 'BND-REL-NOJ', 'RELEASE', $2, 500,
+	             '2026-11-20T10:00:00Z', 'DRAFT')
+
+2026-12-21 14:13:14.645 UTC [25573] ERROR:  new row for relation "bonded_warehouse_moves" violates check constraint "ck_bonded_warehouse_moves_release_shape"
+2026-12-21 14:13:14.645 UTC [25573] DETAIL:  Failing row contains (64908555-5741-4278-a86f-9467c21dd0d3, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 2026-12-21 14:13:14.645297+00, 2026-12-21 14:13:14.645297+00, 1, null, null, BND-REL-NODUTY, RELEASE, null, null, 10b4c557-1b3c-4e26-ad18-7187b0383406, [], DRAFT, null, null, 2026-11-20 10:00:00+00, 00000000-0000-0000-0000-0000000000dd, null, null).
+2026-12-21 14:13:14.645 UTC [25573] STATEMENT:  INSERT INTO bonded_warehouse_moves (id, tenant_id, move_no, move_kind, declaration_id,
+	             release_recognized_at, release_journal_entry_id, status)
+	           VALUES (gen_random_uuid(), $1, 'BND-REL-NODUTY', 'RELEASE', $2,
+	             '2026-11-20T10:00:00Z', $3, 'DRAFT')
+
+2026-12-21 14:13:14.646 UTC [25573] ERROR:  new row for relation "bonded_warehouse_moves" violates check constraint "ck_bonded_warehouse_moves_release_shape"
+2026-12-21 14:13:14.646 UTC [25573] DETAIL:  Failing row contains (11e82d09-bf43-4bf7-af0d-1e3e4de91d65, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 2026-12-21 14:13:14.645906+00, 2026-12-21 14:13:14.645906+00, 1, null, null, BND-REL-NODECL, RELEASE, null, null, null, [], DRAFT, null, 500.0000, 2026-11-20 10:00:00+00, 00000000-0000-0000-0000-0000000000dd, null, null).
+2026-12-21 14:13:14.646 UTC [25573] STATEMENT:  INSERT INTO bonded_warehouse_moves (id, tenant_id, move_no, move_kind, duty_amount,
+	             release_recognized_at, release_journal_entry_id, status)
+	           VALUES (gen_random_uuid(), $1, 'BND-REL-NODECL', 'RELEASE', 500,
+	             '2026-11-20T10:00:00Z', $2, 'DRAFT')
+
+2026-12-21 14:13:14.655 UTC [25573] ERROR:  insert or update on table "bonded_warehouse_moves" violates foreign key constraint "fk_bonded_warehouse_moves_release_journal"
+2026-12-21 14:13:14.655 UTC [25573] DETAIL:  Key (release_journal_entry_id, tenant_id)=(00000000-0000-0000-0000-0000000000dd, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c) is not present in table "journal_entries".
+2026-12-21 14:13:14.655 UTC [25573] STATEMENT:  INSERT INTO bonded_warehouse_moves (id, tenant_id, move_no, move_kind, declaration_id,
+	             duty_amount, release_recognized_at, release_journal_entry_id, status)
+	           VALUES (gen_random_uuid(), $1, 'BND-REL-FK-1', 'RELEASE', $2, 500,
+	             '2026-11-20T10:00:00Z', $3, 'DRAFT')
+
+2026-12-21 14:13:14.655 UTC [25573] ERROR:  new row for relation "bonded_warehouse_moves" violates check constraint "ck_bonded_warehouse_moves_executed_shape"
+2026-12-21 14:13:14.655 UTC [25573] DETAIL:  Failing row contains (6dce2fb3-5835-4ea1-919f-e1e0733cd0d7, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 2026-12-21 14:13:14.655742+00, 2026-12-21 14:13:14.655742+00, 1, null, null, BND-EXEC-1, IN_BOND, 9cdcec43-6bda-4075-8606-9a2298e1ac4c, 539ff33f-8884-4f46-bc57-c5cfb2317a87, null, [], EXECUTED, null, null, null, null, null, null).
+2026-12-21 14:13:14.655 UTC [25573] STATEMENT:  INSERT INTO bonded_warehouse_moves (id, tenant_id, move_no, move_kind, from_warehouse_id,
+	             to_warehouse_id, status)
+	           VALUES (gen_random_uuid(), $1, 'BND-EXEC-1', 'IN_BOND', $2, $3, 'EXECUTED')
+
+2026-12-21 14:13:14.656 UTC [25573] ERROR:  new row for relation "bonded_warehouse_moves" violates check constraint "ck_bonded_warehouse_moves_executed_shape"
+2026-12-21 14:13:14.656 UTC [25573] DETAIL:  Failing row contains (5051313d-4ff0-4fad-a709-5724b7ab00fc, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 2026-12-21 14:13:14.656313+00, 2026-12-21 14:13:14.656313+00, 1, null, null, BND-EXEC-2, IN_BOND, 9cdcec43-6bda-4075-8606-9a2298e1ac4c, 539ff33f-8884-4f46-bc57-c5cfb2317a87, null, [], DRAFT, 2026-11-20 10:00:00+00, null, null, null, null, null).
+2026-12-21 14:13:14.656 UTC [25573] STATEMENT:  INSERT INTO bonded_warehouse_moves (id, tenant_id, move_no, move_kind, from_warehouse_id,
+	             to_warehouse_id, status, executed_at)
+	           VALUES (gen_random_uuid(), $1, 'BND-EXEC-2', 'IN_BOND', $2, $3, 'DRAFT',
+	             '2026-11-20T10:00:00Z')
+
+2026-12-21 14:13:14.657 UTC [25573] ERROR:  new row for relation "duty_drawback_claims" violates check constraint "ck_duty_drawback_claims_evidence"
+2026-12-21 14:13:14.657 UTC [25573] DETAIL:  Failing row contains (58348ac0-6d6f-40ae-aded-fd4b0d346f7a, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 2026-12-21 14:13:14.65689+00, 2026-12-21 14:13:14.65689+00, 1, null, null, DRB-NOEV-1, null, null, 1500.0000, SAR, SUBMITTED, null, null, null, null).
+2026-12-21 14:13:14.657 UTC [25573] STATEMENT:  INSERT INTO duty_drawback_claims (id, tenant_id, claim_no, claimed_amount, currency, status)
+	           VALUES (gen_random_uuid(), $1, 'DRB-NOEV-1', 1500, 'SAR', 'SUBMITTED')
+
+2026-12-21 14:13:14.666 UTC [25573] ERROR:  new row for relation "duty_drawback_claims" violates check constraint "ck_duty_drawback_claims_amount"
+2026-12-21 14:13:14.666 UTC [25573] DETAIL:  Failing row contains (8d3cd409-03d5-4155-b7bd-f098107f0384, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 2026-12-21 14:13:14.666071+00, 2026-12-21 14:13:14.666071+00, 1, null, null, DRB-AMT-0, null, null, 0.0000, SAR, DRAFT, null, null, null, null).
+2026-12-21 14:13:14.666 UTC [25573] STATEMENT:  INSERT INTO duty_drawback_claims (id, tenant_id, claim_no, claimed_amount, currency, status)
+	           VALUES (gen_random_uuid(), $1, 'DRB-AMT-0', 0, 'SAR', 'DRAFT')
+
+2026-12-21 14:13:14.666 UTC [25573] ERROR:  new row for relation "duty_drawback_claims" violates check constraint "ck_duty_drawback_claims_submitted_shape"
+2026-12-21 14:13:14.666 UTC [25573] DETAIL:  Failing row contains (8520eb77-fc6e-45b9-b48b-da7cf17637db, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 2026-12-21 14:13:14.666656+00, 2026-12-21 14:13:14.666656+00, 1, null, null, DRB-DRAFT-ST, null, null, 100.0000, SAR, DRAFT, 2026-11-20 10:00:00+00, null, null, null).
+2026-12-21 14:13:14.666 UTC [25573] STATEMENT:  INSERT INTO duty_drawback_claims (id, tenant_id, claim_no, claimed_amount, currency, status, submitted_at)
+	           VALUES (gen_random_uuid(), $1, 'DRB-DRAFT-ST', 100, 'SAR', 'DRAFT', '2026-11-20T10:00:00Z')
+
+2026-12-21 14:13:14.667 UTC [25573] ERROR:  new row for relation "duty_drawback_claims" violates check constraint "ck_duty_drawback_claims_decided_shape"
+2026-12-21 14:13:14.667 UTC [25573] DETAIL:  Failing row contains (dd4016c8-e332-465a-9d8e-6d276c6b823b, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 2026-12-21 14:13:14.66728+00, 2026-12-21 14:13:14.66728+00, 1, null, null, DRB-DEC-DRAFT, null, null, 100.0000, SAR, DRAFT, null, 2026-11-20 10:00:00+00, null, null).
+2026-12-21 14:13:14.667 UTC [25573] STATEMENT:  INSERT INTO duty_drawback_claims (id, tenant_id, claim_no, claimed_amount, currency, status, decided_at)
+	           VALUES (gen_random_uuid(), $1, 'DRB-DEC-DRAFT', 100, 'SAR', 'DRAFT', '2026-11-20T10:00:00Z')
+
+2026-12-21 14:13:14.684 UTC [25573] ERROR:  new row for relation "shipment_tracking_events" violates check constraint "ck_shipment_tracking_events_milestone"
+2026-12-21 14:13:14.684 UTC [25573] DETAIL:  Failing row contains (9e78224f-29d2-4807-b0b4-2c7c8e6724c2, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c, 2026-12-21 14:13:14.684385+00, 2026-12-21 14:13:14.684385+00, 1, null, null, 26879c7f-b7e0-4d75-8c7c-eed61af1e59c, null, DELAYED, 2026-11-24 08:00:00+00, null, null, null, null).
+2026-12-21 14:13:14.684 UTC [25573] STATEMENT:  INSERT INTO shipment_tracking_events (id, tenant_id, bill_of_lading_id, milestone, event_at)
+	           VALUES (gen_random_uuid(), $1, $2, 'DELAYED', '2026-11-24T08:00:00Z')
+
+2026-12-21 14:13:14.685 UTC [25573] ERROR:  insert or update on table "shipment_tracking_events" violates foreign key constraint "fk_shipment_tracking_events_bl"
+2026-12-21 14:13:14.685 UTC [25573] DETAIL:  Key (bill_of_lading_id, tenant_id)=(11111111-1111-1111-1111-111111111111, 7c7c7c7c-7c7c-7c7c-7c7c-7c7c7c7c7c7c) is not present in table "bills_of_lading".
+2026-12-21 14:13:14.685 UTC [25573] STATEMENT:  INSERT INTO shipment_tracking_events (id, tenant_id, bill_of_lading_id, milestone, event_at)
+	           VALUES (gen_random_uuid(), $1, $2, 'BOOKED', '2026-11-24T08:00:00Z')
+
+ ✓ src/__db__/trade/trade-schema.db.spec.ts (41 tests) 267ms
+ ✓ src/__db__/treasury/golden.spec.ts (14 tests) 865ms
+ ✓ src/__db__/trade/trade-lc.db.spec.ts (10 tests) 410ms
+ ✓ src/__db__/treasury/spend-registers.db.spec.ts (14 tests) 414ms
+(node:25487) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/__db__/treasury/forecasts.db.spec.ts (8 tests) 310ms
+2026-12-21 14:13:18.092 UTC [25610] ERROR:  new row for relation "bank_guarantees" violates check constraint "ck_bank_guarantees_kind"
+2026-12-21 14:13:18.092 UTC [25610] DETAIL:  Failing row contains (d015499a-15e7-4283-a332-f4b9fbc602b8, 54545454-5454-4454-8454-545454545454, 2026-12-21 14:13:18.092526+00, 2026-12-21 14:13:18.092526+00, 1, 54545454-0000-4000-8000-000000000071, null, BG-0002, MYSTERY, Beneficiary, Bank, 2026-01-01, 2027-01-01, SAR, 1.00000000, 100000.0000, 10000.0000, ACTIVE, null, null, null).
+2026-12-21 14:13:18.092 UTC [25610] STATEMENT:  INSERT INTO bank_guarantees
+	         (id, tenant_id, guarantee_no, kind, beneficiary, issuer_bank, issue_date, expiry_date,
+	          currency_code, amount, margin_amount, status, created_by)
+	       VALUES (gen_random_uuid(), $1, $2, $3, 'Beneficiary', 'Bank', '2026-01-01', $4, 'SAR', $5, $6, $7, $8)
+
+2026-12-21 14:13:18.093 UTC [25610] ERROR:  new row for relation "bank_guarantees" violates check constraint "ck_bank_guarantees_window"
+2026-12-21 14:13:18.093 UTC [25610] DETAIL:  Failing row contains (2f6a311f-a8b3-476b-a8a9-a1254ee0d26e, 54545454-5454-4454-8454-545454545454, 2026-12-21 14:13:18.093299+00, 2026-12-21 14:13:18.093299+00, 1, 54545454-0000-4000-8000-000000000071, null, BG-0003, PERFORMANCE, Beneficiary, Bank, 2026-01-01, 2025-12-31, SAR, 1.00000000, 100000.0000, 10000.0000, ACTIVE, null, null, null).
+2026-12-21 14:13:18.093 UTC [25610] STATEMENT:  INSERT INTO bank_guarantees
+	         (id, tenant_id, guarantee_no, kind, beneficiary, issuer_bank, issue_date, expiry_date,
+	          currency_code, amount, margin_amount, status, created_by)
+	       VALUES (gen_random_uuid(), $1, $2, $3, 'Beneficiary', 'Bank', '2026-01-01', $4, 'SAR', $5, $6, $7, $8)
+
+2026-12-21 14:13:18.093 UTC [25610] ERROR:  new row for relation "bank_guarantees" violates check constraint "ck_bank_guarantees_released_shape"
+2026-12-21 14:13:18.093 UTC [25610] DETAIL:  Failing row contains (e18cb7b8-afac-44e4-ae18-b2e0d479a902, 54545454-5454-4454-8454-545454545454, 2026-12-21 14:13:18.093783+00, 2026-12-21 14:13:18.093783+00, 1, 54545454-0000-4000-8000-000000000071, null, BG-0004, BID, B, Bank, 2026-01-01, 2027-01-01, SAR, 1.00000000, 50000.0000, 0.0000, ACTIVE, 2026-12-21 14:13:18.093783+00, null, null).
+2026-12-21 14:13:18.093 UTC [25610] STATEMENT:  INSERT INTO bank_guarantees
+	             (id, tenant_id, guarantee_no, kind, beneficiary, issuer_bank, issue_date, expiry_date,
+	              currency_code, amount, status, released_at, created_by)
+	           VALUES (gen_random_uuid(), $1, 'BG-0004', 'BID', 'B', 'Bank', '2026-01-01', '2027-01-01',
+	                   'SAR', '50000.0000', 'ACTIVE', now(), $2)
+
+2026-12-21 14:13:18.094 UTC [25610] ERROR:  new row for relation "bank_guarantees" violates check constraint "ck_bank_guarantees_amounts"
+2026-12-21 14:13:18.094 UTC [25610] DETAIL:  Failing row contains (b6d412ff-a1ef-48a1-b382-1ab302006ffb, 54545454-5454-4454-8454-545454545454, 2026-12-21 14:13:18.094266+00, 2026-12-21 14:13:18.094266+00, 1, 54545454-0000-4000-8000-000000000071, null, BG-0005, PERFORMANCE, Beneficiary, Bank, 2026-01-01, 2027-01-01, SAR, 1.00000000, 100000.0000, -1.0000, ACTIVE, null, null, null).
+2026-12-21 14:13:18.094 UTC [25610] STATEMENT:  INSERT INTO bank_guarantees
+	         (id, tenant_id, guarantee_no, kind, beneficiary, issuer_bank, issue_date, expiry_date,
+	          currency_code, amount, margin_amount, status, created_by)
+	       VALUES (gen_random_uuid(), $1, $2, $3, 'Beneficiary', 'Bank', '2026-01-01', $4, 'SAR', $5, $6, $7, $8)
+
+2026-12-21 14:13:18.096 UTC [25610] ERROR:  new row for relation "vault_registers" violates check constraint "ck_vault_registers_status"
+2026-12-21 14:13:18.096 UTC [25610] DETAIL:  Failing row contains (0974f751-fead-4562-a32a-515b4c6a629f, 54545454-5454-4454-8454-545454545454, 2026-12-21 14:13:18.096005+00, 2026-12-21 14:13:18.096005+00, 1, null, null, V-002, x, س, null, null, WELDED, null).
+2026-12-21 14:13:18.096 UTC [25610] STATEMENT:  INSERT INTO vault_registers (id, tenant_id, code, name, name_ar, status)
+	           VALUES (gen_random_uuid(), $1, 'V-002', 'x', 'س', 'WELDED')
+
+2026-12-21 14:13:18.097 UTC [25610] ERROR:  new row for relation "vault_transactions" violates check constraint "ck_vault_transactions_direction"
+2026-12-21 14:13:18.097 UTC [25610] DETAIL:  Failing row contains (a53a340b-7aec-4b16-9e99-aa8574eae510, 54545454-5454-4454-8454-545454545454, 2026-12-21 14:13:18.097533+00, 2026-12-21 14:13:18.097533+00, 1, 54545454-0000-4000-8000-000000000071, 619e2cca-5dc3-4d4a-bac0-a9c89d55b8f5, SIDEWAYS, 1.0000, SAR, 1.00000000, 1.0000, 2026-12-01, custody_document, 11111111-1111-4111-8111-111111111111, null, null).
+2026-12-21 14:13:18.097 UTC [25610] STATEMENT:  INSERT INTO vault_transactions
+	           (id, tenant_id, vault_id, direction, amount, currency_code, base_amount, value_date,
+	            source_type, source_id, created_by)
+	         VALUES (gen_random_uuid(), $1, $2, $3, $4, 'SAR', $4, '2026-12-01', 'custody_document', $5, $6)
+
+2026-12-21 14:13:18.097 UTC [25610] ERROR:  new row for relation "vault_transactions" violates check constraint "ck_vault_transactions_amount"
+2026-12-21 14:13:18.097 UTC [25610] DETAIL:  Failing row contains (478deb92-3c26-46b0-ae9e-192a6a028154, 54545454-5454-4454-8454-545454545454, 2026-12-21 14:13:18.097872+00, 2026-12-21 14:13:18.097872+00, 1, 54545454-0000-4000-8000-000000000071, 619e2cca-5dc3-4d4a-bac0-a9c89d55b8f5, OUT, 0.0000, SAR, 1.00000000, 0.0000, 2026-12-01, custody_document, 11111111-1111-4111-8111-111111111112, null, null).
+2026-12-21 14:13:18.097 UTC [25610] STATEMENT:  INSERT INTO vault_transactions
+	           (id, tenant_id, vault_id, direction, amount, currency_code, base_amount, value_date,
+	            source_type, source_id, created_by)
+	         VALUES (gen_random_uuid(), $1, $2, $3, $4, 'SAR', $4, '2026-12-01', 'custody_document', $5, $6)
+
+2026-12-21 14:13:18.098 UTC [25610] ERROR:  duplicate key value violates unique constraint "uq_vault_transactions_source_side"
+2026-12-21 14:13:18.098 UTC [25610] DETAIL:  Key (tenant_id, source_type, source_id, vault_id, direction)=(54545454-5454-4454-8454-545454545454, custody_document, 12345678-1234-4123-8123-1234567890bc, 619e2cca-5dc3-4d4a-bac0-a9c89d55b8f5, IN) already exists.
+2026-12-21 14:13:18.098 UTC [25610] STATEMENT:  INSERT INTO vault_transactions
+	           (id, tenant_id, vault_id, direction, amount, currency_code, base_amount, value_date,
+	            source_type, source_id, created_by)
+	         VALUES (gen_random_uuid(), $1, $2, $3, $4, 'SAR', $4, '2026-12-01', 'custody_document', $5, $6)
+
+2026-12-21 14:13:18.099 UTC [25610] ERROR:  new row for relation "custody_documents" violates check constraint "ck_custody_documents_kind"
+2026-12-21 14:13:18.099 UTC [25610] DETAIL:  Failing row contains (b4ad6d86-f8f2-47d4-a098-080bd3459a90, 54545454-5454-4454-8454-545454545454, 2026-12-21 14:13:18.09973+00, 2026-12-21 14:13:18.09973+00, 1, 54545454-0000-4000-8000-000000000071, null, CUST-0002, 41625861-d042-4dcb-8df9-d27516c53567, PETTY, 2026-12-01, SAR, 1.00000000, 1000.0000, 0.0000, OPEN, null, null, null).
+2026-12-21 14:13:18.099 UTC [25610] STATEMENT:  INSERT INTO custody_documents
+	         (id, tenant_id, doc_no, employee_id, custody_kind, issued_date, currency_code, amount,
+	          settled_amount, status, journal_entry_id, created_by)
+	       VALUES (gen_random_uuid(), $1, $2, $3, $4, '2026-12-01', 'SAR', $5, $6, $7, NULL, $8)
+
+2026-12-21 14:13:18.100 UTC [25610] ERROR:  new row for relation "custody_documents" violates check constraint "ck_custody_documents_settled_ceiling"
+2026-12-21 14:13:18.100 UTC [25610] DETAIL:  Failing row contains (d8afd039-77ec-4c82-a8f4-1887836cbbac, 54545454-5454-4454-8454-545454545454, 2026-12-21 14:13:18.10026+00, 2026-12-21 14:13:18.10026+00, 1, 54545454-0000-4000-8000-000000000071, null, CUST-0003, 41625861-d042-4dcb-8df9-d27516c53567, CUSTODY, 2026-12-01, SAR, 1.00000000, 1000.0000, 1000.0001, OPEN, null, null, null).
+2026-12-21 14:13:18.100 UTC [25610] STATEMENT:  INSERT INTO custody_documents
+	         (id, tenant_id, doc_no, employee_id, custody_kind, issued_date, currency_code, amount,
+	          settled_amount, status, journal_entry_id, created_by)
+	       VALUES (gen_random_uuid(), $1, $2, $3, $4, '2026-12-01', 'SAR', $5, $6, $7, NULL, $8)
+
+2026-12-21 14:13:18.100 UTC [25610] ERROR:  new row for relation "custody_documents" violates check constraint "ck_custody_documents_settled_shape"
+2026-12-21 14:13:18.100 UTC [25610] DETAIL:  Failing row contains (b7f712b3-1cba-473e-a173-62b2b067304f, 54545454-5454-4454-8454-545454545454, 2026-12-21 14:13:18.100737+00, 2026-12-21 14:13:18.100737+00, 1, 54545454-0000-4000-8000-000000000071, null, CUST-0004, 41625861-d042-4dcb-8df9-d27516c53567, CUSTODY, 2026-12-01, SAR, 1.00000000, 1000.0000, 500.0000, SETTLED, null, null, null).
+2026-12-21 14:13:18.100 UTC [25610] STATEMENT:  INSERT INTO custody_documents
+	         (id, tenant_id, doc_no, employee_id, custody_kind, issued_date, currency_code, amount,
+	          settled_amount, status, journal_entry_id, created_by)
+	       VALUES (gen_random_uuid(), $1, $2, $3, $4, '2026-12-01', 'SAR', $5, $6, $7, NULL, $8)
+
+2026-12-21 14:13:18.101 UTC [25610] ERROR:  new row for relation "cash_flow_forecasts" violates check constraint "ck_cash_flow_forecasts_horizon"
+2026-12-21 14:13:18.101 UTC [25610] DETAIL:  Failing row contains (4c1f8638-a157-415f-8ea2-9417b03f4f90, 54545454-5454-4454-8454-545454545454, 2026-12-21 14:13:18.101339+00, 2026-12-21 14:13:18.101339+00, 1, 54545454-0000-4000-8000-000000000071, null, Inverted, null, 2026-12-31, 2026-12-01, SAR, DRAFT, null).
+2026-12-21 14:13:18.101 UTC [25610] STATEMENT:  INSERT INTO cash_flow_forecasts (id, tenant_id, name, as_of, horizon_end, base_currency, created_by)
+	           VALUES (gen_random_uuid(), $1, 'Inverted', '2026-12-31', '2026-12-01', 'SAR', $2)
+
+2026-12-21 14:13:18.103 UTC [25610] ERROR:  new row for relation "cash_flow_forecast_lines" violates check constraint "ck_cash_flow_forecast_lines_source_kind"
+2026-12-21 14:13:18.103 UTC [25610] DETAIL:  Failing row contains (25df2731-3c2d-4779-81af-55223d50562e, 54545454-5454-4454-8454-545454545454, 2026-12-21 14:13:18.103014+00, 2026-12-21 14:13:18.103014+00, 1, 4dbc702b-8451-404b-9cd1-f5851b3c6643, 2027-01-15, WHAT_IF, null, INFLOW, 1.0000, SAR, 1.00000000, 1.0000, null).
+2026-12-21 14:13:18.103 UTC [25610] STATEMENT:  INSERT INTO cash_flow_forecast_lines
+	           (id, tenant_id, forecast_id, bucket_date, source_kind, direction, amount, currency_code, base_amount)
+	         VALUES (gen_random_uuid(), $1, $2, '2027-01-15', $3, $4, $5, 'SAR', $5)
+
+2026-12-21 14:13:18.103 UTC [25610] ERROR:  new row for relation "cash_flow_forecast_lines" violates check constraint "ck_cash_flow_forecast_lines_direction"
+2026-12-21 14:13:18.103 UTC [25610] DETAIL:  Failing row contains (11816843-b8d1-48f5-97ce-c917df4b5cee, 54545454-5454-4454-8454-545454545454, 2026-12-21 14:13:18.103484+00, 2026-12-21 14:13:18.103484+00, 1, 4dbc702b-8451-404b-9cd1-f5851b3c6643, 2027-01-15, BUDGET, null, SIDEWAYS, 1.0000, SAR, 1.00000000, 1.0000, null).
+2026-12-21 14:13:18.103 UTC [25610] STATEMENT:  INSERT INTO cash_flow_forecast_lines
+	           (id, tenant_id, forecast_id, bucket_date, source_kind, direction, amount, currency_code, base_amount)
+	         VALUES (gen_random_uuid(), $1, $2, '2027-01-15', $3, $4, $5, 'SAR', $5)
+
+2026-12-21 14:13:18.103 UTC [25610] ERROR:  new row for relation "cash_flow_forecast_lines" violates check constraint "ck_cash_flow_forecast_lines_amount"
+2026-12-21 14:13:18.103 UTC [25610] DETAIL:  Failing row contains (fa5a504e-30fe-4719-8953-5035bed35aa0, 54545454-5454-4454-8454-545454545454, 2026-12-21 14:13:18.103821+00, 2026-12-21 14:13:18.103821+00, 1, 4dbc702b-8451-404b-9cd1-f5851b3c6643, 2027-01-15, BUDGET, null, OUTFLOW, 0.0000, SAR, 1.00000000, 0.0000, null).
+2026-12-21 14:13:18.103 UTC [25610] STATEMENT:  INSERT INTO cash_flow_forecast_lines
+	           (id, tenant_id, forecast_id, bucket_date, source_kind, direction, amount, currency_code, base_amount)
+	         VALUES (gen_random_uuid(), $1, $2, '2027-01-15', $3, $4, $5, 'SAR', $5)
+
+2026-12-21 14:13:18.104 UTC [25610] ERROR:  new row for relation "cash_accounts" violates check constraint "ck_cash_accounts_iban_shape"
+2026-12-21 14:13:18.104 UTC [25610] DETAIL:  Failing row contains (f2dc079d-ba3e-4e6b-9747-1bf548f003fd, 54545454-5454-4454-8454-545454545454, 2026-12-21 14:13:18.090319+00, 2026-12-21 14:13:18.090319+00, 1, 54545454-0000-4000-8000-000000000071, Card clearing account, null, BANK, 440c776c-50ee-4b05-b611-4e32989dee12, null, SAR, ACTIVE, 2026-12-21 14:13:18.090319+00, null, null, null, 123, null, null, null, null).
+2026-12-21 14:13:18.104 UTC [25610] STATEMENT:  UPDATE cash_accounts SET iban = '123' WHERE tenant_id = $1
+
+2026-12-21 14:13:18.105 UTC [25610] ERROR:  new row for relation "cash_accounts" violates check constraint "ck_cash_accounts_swift_shape"
+2026-12-21 14:13:18.105 UTC [25610] DETAIL:  Failing row contains (f2dc079d-ba3e-4e6b-9747-1bf548f003fd, 54545454-5454-4454-8454-545454545454, 2026-12-21 14:13:18.090319+00, 2026-12-21 14:13:18.090319+00, 1, 54545454-0000-4000-8000-000000000071, Card clearing account, null, BANK, 440c776c-50ee-4b05-b611-4e32989dee12, null, SAR, ACTIVE, 2026-12-21 14:13:18.090319+00, null, null, null, SA0380000000608010167519, NCB, null, null, null).
+2026-12-21 14:13:18.105 UTC [25610] STATEMENT:  UPDATE cash_accounts SET swift = 'NCB' WHERE tenant_id = $1
+
+2026-12-21 14:13:18.108 UTC [25610] ERROR:  new row for relation "split_payment_allocments" violates check constraint "ck_split_payment_allocments_tender"
+2026-12-21 14:13:18.108 UTC [25610] DETAIL:  Failing row contains (aadc3629-b995-4a1d-891b-2891878b6595, 54545454-5454-4454-8454-545454545454, 2026-12-21 14:13:18.108601+00, 2026-12-21 14:13:18.108601+00, 1, 54545454-0000-4000-8000-000000000071, receipt, 22222222-2222-4222-8222-222222222222, CRYPTO, f2dc079d-ba3e-4e6b-9747-1bf548f003fd, 100.0000, SAR, 1.00000000, 100.0000, batch-1, null).
+2026-12-21 14:13:18.108 UTC [25610] STATEMENT:  INSERT INTO split_payment_allocments
+	         (id, tenant_id, source_type, source_id, tender, cash_account_id, amount, currency_code,
+	          base_amount, reference, created_by)
+	       VALUES (gen_random_uuid(), $1, 'receipt', $2, $3, $4, '100.0000', 'SAR', '100.0000', 'batch-1', $5)
+
+2026-12-21 14:13:18.109 UTC [25610] ERROR:  duplicate key value violates unique constraint "uq_split_payment_allocments_doc_tender_account"
+2026-12-21 14:13:18.109 UTC [25610] DETAIL:  Key (tenant_id, source_type, source_id, tender, cash_account_id)=(54545454-5454-4454-8454-545454545454, receipt, 22222222-2222-4222-8222-222222222221, CARD, f2dc079d-ba3e-4e6b-9747-1bf548f003fd) already exists.
+2026-12-21 14:13:18.109 UTC [25610] STATEMENT:  INSERT INTO split_payment_allocments
+	         (id, tenant_id, source_type, source_id, tender, cash_account_id, amount, currency_code,
+	          base_amount, reference, created_by)
+	       VALUES (gen_random_uuid(), $1, 'receipt', $2, $3, $4, '100.0000', 'SAR', '100.0000', 'batch-1', $5)
+
+2026-12-21 14:13:18.112 UTC [25610] ERROR:  new row for relation "travel_requests" violates check constraint "ck_travel_requests_window"
+2026-12-21 14:13:18.112 UTC [25610] DETAIL:  Failing row contains (13305ed7-10ce-46fd-bb66-e1d6f34fbe0e, 54545454-5454-4454-8454-545454545454, 2026-12-21 14:13:18.112488+00, 2026-12-21 14:13:18.112488+00, 1, 54545454-0000-4000-8000-000000000071, null, TR-0002, 41625861-d042-4dcb-8df9-d27516c53567, Riyadh, null, Client visit, 2027-01-10, 2027-01-05, null, null, DRAFT, null, null, null).
+2026-12-21 14:13:18.112 UTC [25610] STATEMENT:  INSERT INTO travel_requests
+	         (id, tenant_id, request_no, employee_id, destination, purpose, departure_date, return_date,
+	          estimated_amount, estimated_currency, status, created_by)
+	       VALUES (gen_random_uuid(), $1, $2, $3, 'Riyadh', 'Client visit', '2027-01-10', $4, $5, $6, 'DRAFT', $7)
+
+2026-12-21 14:13:18.113 UTC [25610] ERROR:  new row for relation "travel_requests" violates check constraint "ck_travel_requests_estimate_shape"
+2026-12-21 14:13:18.113 UTC [25610] DETAIL:  Failing row contains (3f5dac1b-60c6-4114-8923-e45ca458f3d7, 54545454-5454-4454-8454-545454545454, 2026-12-21 14:13:18.113377+00, 2026-12-21 14:13:18.113377+00, 1, 54545454-0000-4000-8000-000000000071, null, TR-0003, 41625861-d042-4dcb-8df9-d27516c53567, Riyadh, null, Client visit, 2027-01-10, 2027-01-15, 1000.0000, null, DRAFT, null, null, null).
+2026-12-21 14:13:18.113 UTC [25610] STATEMENT:  INSERT INTO travel_requests
+	         (id, tenant_id, request_no, employee_id, destination, purpose, departure_date, return_date,
+	          estimated_amount, estimated_currency, status, created_by)
+	       VALUES (gen_random_uuid(), $1, $2, $3, 'Riyadh', 'Client visit', '2027-01-10', $4, $5, $6, 'DRAFT', $7)
+
+2026-12-21 14:13:18.114 UTC [25610] ERROR:  duplicate key value violates unique constraint "uq_per_diem_policies_tenant_axis"
+2026-12-21 14:13:18.114 UTC [25610] DETAIL:  Key (tenant_id, destination_country, grade, effective_from)=(54545454-5454-4454-8454-545454545454, AE, MANAGER, 2026-01-01) already exists.
+2026-12-21 14:13:18.114 UTC [25610] STATEMENT:  INSERT INTO per_diem_policies
+	             (id, tenant_id, destination_country, grade, daily_rate, currency_code, effective_from,
+	              source_document, created_by)
+	           VALUES (gen_random_uuid(), $1, 'AE', 'MANAGER', '600.0000', 'AED', '2026-01-01', 'Dup', $2)
+
+2026-12-21 14:13:18.115 UTC [25610] ERROR:  new row for relation "per_diem_policies" violates check constraint "ck_per_diem_policies_rate"
+2026-12-21 14:13:18.115 UTC [25610] DETAIL:  Failing row contains (6312e5d8-a70d-406f-8935-6f64a36d2534, 54545454-5454-4454-8454-545454545454, 2026-12-21 14:13:18.115128+00, 2026-12-21 14:13:18.115128+00, 1, 54545454-0000-4000-8000-000000000071, null, BH, STAFF, 0.0000, BHD, 2026-01-01, null, No, null).
+2026-12-21 14:13:18.115 UTC [25610] STATEMENT:  INSERT INTO per_diem_policies
+	             (id, tenant_id, destination_country, grade, daily_rate, currency_code, effective_from,
+	              source_document, created_by)
+	           VALUES (gen_random_uuid(), $1, 'BH', 'STAFF', '0.0000', 'BHD', '2026-01-01', 'No', $2)
+
+2026-12-21 14:13:18.116 UTC [25610] ERROR:  duplicate key value violates unique constraint "uq_mileage_rates_tenant_date_default"
+2026-12-21 14:13:18.116 UTC [25610] DETAIL:  Key (tenant_id, effective_from)=(54545454-5454-4454-8454-545454545454, 2026-01-01) already exists.
+2026-12-21 14:13:18.116 UTC [25610] STATEMENT:  INSERT INTO mileage_rates (id, tenant_id, rate_per_km, currency_code, effective_from, source_document, created_by)
+	           VALUES (gen_random_uuid(), $1, '2.0000', 'SAR', '2026-01-01', 'Dup', $2)
+
+2026-12-21 14:13:18.118 UTC [25610] ERROR:  new row for relation "corporate_cards" violates check constraint "ck_corporate_cards_masked_shape"
+2026-12-21 14:13:18.118 UTC [25610] DETAIL:  Failing row contains (4cf1afed-189a-4c89-9003-dacc99fdf262, 54545454-5454-4454-8454-545454545454, 2026-12-21 14:13:18.117873+00, 2026-12-21 14:13:18.117873+00, 1, 54545454-0000-4000-8000-000000000071, null, 4111111111111111, 41625861-d042-4dcb-8df9-d27516c53567, Bank, 50000.0000, SAR, null, f2dc079d-ba3e-4e6b-9747-1bf548f003fd, ACTIVE, null).
+2026-12-21 14:13:18.118 UTC [25610] STATEMENT:  INSERT INTO corporate_cards
+	             (id, tenant_id, card_no_masked, holder_employee_id, issuer_bank, limit_amount,
+	              currency_code, cash_account_id, created_by)
+	           VALUES (gen_random_uuid(), $1, '4111111111111111', $2, 'Bank', '50000.0000', 'SAR', $3, $4)
+
+2026-12-21 14:13:18.118 UTC [25610] ERROR:  new row for relation "corporate_cards" violates check constraint "ck_corporate_cards_limit"
+2026-12-21 14:13:18.118 UTC [25610] DETAIL:  Failing row contains (8f7e8828-843a-4088-882d-8ecce7848cc9, 54545454-5454-4454-8454-545454545454, 2026-12-21 14:13:18.118438+00, 2026-12-21 14:13:18.118438+00, 1, 54545454-0000-4000-8000-000000000071, null, ****5678, 41625861-d042-4dcb-8df9-d27516c53567, Bank, 0.0000, SAR, null, f2dc079d-ba3e-4e6b-9747-1bf548f003fd, ACTIVE, null).
+2026-12-21 14:13:18.118 UTC [25610] STATEMENT:  INSERT INTO corporate_cards
+	             (id, tenant_id, card_no_masked, holder_employee_id, issuer_bank, limit_amount,
+	              currency_code, cash_account_id, created_by)
+	           VALUES (gen_random_uuid(), $1, '****5678', $2, 'Bank', '0.0000', 'SAR', $3, $4)
+
+ ✓ src/__db__/treasury/depth-registers-schema.db.spec.ts (29 tests) 53ms
+2026-12-21 14:13:18.451 UTC [25619] ERROR:  permission denied for table cash_movements
+2026-12-21 14:13:18.451 UTC [25619] STATEMENT:  UPDATE cash_movements SET amount = 999 WHERE id = $1
+
+2026-12-21 14:13:18.452 UTC [25619] ERROR:  permission denied for table cash_movements
+2026-12-21 14:13:18.452 UTC [25619] STATEMENT:  DELETE FROM cash_movements WHERE id = $1
+
+2026-12-21 14:13:18.459 UTC [25620] ERROR:  cash_movements are append-only (INV-019): UPDATE on row 01a298f3-19a0-7000-85f3-ac7c429beb14 is forbidden
+2026-12-21 14:13:18.459 UTC [25620] CONTEXT:  PL/pgSQL function erp.cash_movements_guard() line 6 at RAISE
+2026-12-21 14:13:18.459 UTC [25620] STATEMENT:  UPDATE cash_movements SET amount = 999 WHERE id = $1
+
+ ✓ src/__db__/treasury/invariants.spec.ts (7 tests) 310ms
+ ✓ src/__db__/trade/trade-reports.db.spec.ts (7 tests) 133ms
+ ✓ src/__db__/treasury/custody.db.spec.ts (9 tests) 361ms
+ ✓ src/__db__/treasury/treasury-rules.spec.ts (7 tests) 254ms
+ ✓ src/__db__/treasury/cards.db.spec.ts (6 tests) 212ms
+ ✓ src/__db__/trade/trade-tracking.db.spec.ts (9 tests) 183ms
+ ✓ src/__db__/treasury/bank-rec.spec.ts (11 tests) 204ms
+ ✓ src/__db__/trade/trade-transport.db.spec.ts (6 tests) 53ms
+ ✓ src/__db__/treasury/transfers-clearing.db.spec.ts (4 tests) 229ms
+ ✓ src/__db__/treasury/vaults.db.spec.ts (6 tests) 233ms
+ ✓ src/__db__/treasury/banking-columns.db.spec.ts (3 tests) 185ms
+ ✓ src/__db__/treasury/parsers.spec.ts (7 tests) 59ms
+ ✓ src/__db__/treasury/spoof.spec.ts (5 tests) 59ms
+
+ Test Files  20 passed (20)
+      Tests  213 passed (213)
+   Start at  14:13:02
+   Duration  23.84s (transform 7.85s, setup 0ms, collect 11.09s, tests 5.73s, environment 0ms, prepare 58ms)
+
+2026-12-21 14:13:26.523 UTC [25428] LOG:  received fast shutdown request
+
+2026-12-21 14:13:26.523 UTC [25428] LOG:  aborting any active transactions
+2026-12-21 14:13:26.523 UTC [25671] FATAL:  terminating connection due to administrator command
+2026-12-21 14:13:26.524 UTC [25664] FATAL:  terminating connection due to administrator command
+2026-12-21 14:13:26.524 UTC [25605] FATAL:  terminating connection due to administrator command
+2026-12-21 14:13:26.525 UTC [25657] FATAL:  terminating connection due to administrator command
+2026-12-21 14:13:26.526 UTC [25573] FATAL:  terminating connection due to administrator command
+2026-12-21 14:13:26.527 UTC [25610] FATAL:  terminating connection due to administrator command
+2026-12-21 14:13:26.529 UTC [25608] FATAL:  terminating connection due to administrator command
+2026-12-21 14:13:26.530 UTC [25584] FATAL:  terminating connection due to administrator command
+2026-12-21 14:13:26.531 UTC [25524] FATAL:  terminating connection due to administrator command
+2026-12-21 14:13:26.533 UTC [25585] FATAL:  terminating connection due to administrator command
+2026-12-21 14:13:26.534 UTC [25662] FATAL:  terminating connection due to administrator command
+2026-12-21 14:13:26.535 UTC [25643] FATAL:  terminating connection due to administrator command
+2026-12-21 14:13:26.537 UTC [25428] LOG:  background worker "logical replication launcher" (PID 25434) exited with exit code 1
+
+2026-12-21 14:13:26.539 UTC [25594] FATAL:  terminating connection due to administrator command
+
+2026-12-21 14:13:26.544 UTC [25429] LOG:  shutting down
+2026-12-21 14:13:26.544 UTC [25429] LOG:  checkpoint starting: shutdown immediate
+
+(node:25487) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(node:25487) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-12-21 14:13:26.587 UTC [25429] LOG:  checkpoint complete: wrote 4893 buffers (29.9%); 0 WAL file(s) added, 0 removed, 3 recycled; write=0.030 s, sync=0.014 s, total=0.044 s; sync files=4244, longest=0.001 s, average=0.001 s; distance=44380 kB, estimate=44380 kB; lsn=0/4035B28, redo lsn=0/4035B28
+
+2026-12-21 14:13:26.597 UTC [25428] LOG:  database system is shut down
+
+EXIT=0 VERDICT=GREEN(exit=0 summary=0)

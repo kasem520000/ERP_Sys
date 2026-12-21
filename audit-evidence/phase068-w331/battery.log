@@ -1,0 +1,164 @@
+════════════════════════════════════════════════════════════════════
+W-331 (T-13) THE FULL UNIT BATTERY — SEQUENTIAL PER-PACKAGE (the W-315
+standing law: foreground-only battery, one package at a time — the
+parallel turbo run crashes the worker IPC on the 2-CPU container class).
+Opened: 2026-12-21 · HEAD 9613ca12 · DB lane CLOSED (111/111 parts GREEN
+— see lag-repairs.log + soak-reprove.log for the four re-proves).
+Scope: the 8 workspace test packages — api web mobile desktop contracts
+ui domain-core sync-core (packages/config has NO test script — excluded,
+the W-315 battery's own list). ~4,700 tests / ~460 files expected.
+NO COMMIT, NO PUSH.
+════════════════════════════════════════════════════════════════════
+=== api ===
+[pkg-start] 2026-12-21 14:43:52 UTC
+bash: line 1: pnpm: command not found
+[pkg-done] api rc=127
+=== web ===
+[pkg-start] 2026-12-21 14:43:52 UTC
+bash: line 1: pnpm: command not found
+[pkg-done] web rc=127
+=== mobile ===
+[pkg-start] 2026-12-21 14:43:52 UTC
+bash: line 1: pnpm: command not found
+[pkg-done] mobile rc=127
+=== desktop ===
+[pkg-start] 2026-12-21 14:43:52 UTC
+bash: line 1: pnpm: command not found
+[pkg-done] desktop rc=127
+=== contracts ===
+[pkg-start] 2026-12-21 14:43:52 UTC
+bash: line 1: pnpm: command not found
+[pkg-done] contracts rc=127
+=== ui ===
+[pkg-start] 2026-12-21 14:43:52 UTC
+bash: line 1: pnpm: command not found
+[pkg-done] ui rc=127
+=== domain-core ===
+[pkg-start] 2026-12-21 14:43:52 UTC
+bash: line 1: pnpm: command not found
+[pkg-done] domain-core rc=127
+=== sync-core ===
+[pkg-start] 2026-12-21 14:43:52 UTC
+bash: line 1: pnpm: command not found
+[pkg-done] sync-core rc=127
+=== BATTERY COMPLETE ===
+[done] 2026-12-21 14:43:52 UTC
+────────────────────────────────────────────────────────────────────
+[FALSE START — the honest record, 14:43:52 UTC] Launch attempt 1 (PID 7129)
+died in ~1s: every package rc=127 `bash: pnpm: command not found` — the
+nohup'd `bash -c` child did NOT inherit the parent session's exported
+PATH (~/.local/bin holds pnpm on this box), so every `pnpm --filter`
+resolved to nothing. ZERO tests ran; nothing was measured. NOT a test
+verdict of any kind. The relaunch (attempt 2) hardens the child: the PATH
+export moved INSIDE the nohup'd script itself.
+────────────────────────────────────────────────────────────────────
+=== api ===
+[pkg-start] 2026-12-21 14:45:53 UTC
+
+ Test Files  199 passed (199)
+      Tests  2719 passed (2719)
+   Start at  14:45:54
+   Duration  136.24s (transform 16.74s, setup 0ms, collect 89.95s, tests 11.15s, environment 30ms, prepare 10.97s)
+
+[pkg-done] api rc=0
+=== web ===
+[pkg-start] 2026-12-21 14:48:10 UTC
+────────────────────────────────────────────────────────────────────
+[LAUNCH FACTS — recorded by Task 21 agent at ~14:49 UTC]
+· attempt 2 (THE live one): loop bash PID 7195 · launched 14:45:53 UTC
+  (api pkg-start) · PATH hardened inside the child (the attempt-1 lesson).
+· PKG 1 — api: rc=0 GREEN — Test Files 199/199 · Tests 2719/2719 ·
+  duration 136.24s (collect 89.95s + tests 11.15s). The largest package.
+· Pace: ~2.5 min wall for the 2,719-test api package; the remaining seven
+  (~2,000 tests combined, web 1,186 + contracts + mobile + desktop + ui +
+  domain-core + sync-core) projected ~1–2 min each sequential → full
+  battery ETA ≈ 14:56–15:00 UTC. Memory law held: 1.1Gi used of 3.9Gi at
+  the api peak (single vitest at a time), 2.9Gi available.
+· TYPECHECK/LINT NOT STARTED (the memory law — nothing else runs beside
+  the battery). The next agents: verify "=== BATTERY COMPLETE ===" +
+  every [pkg-done] rc=0, then the W-331 tail gates.
+────────────────────────────────────────────────────────────────────
+
+ Test Files  200 passed (200)
+      Tests  1186 passed (1186)
+   Start at  14:48:11
+   Duration  223.30s (transform 6.41s, setup 0ms, collect 71.75s, tests 56.16s, environment 58.94s, prepare 11.06s)
+
+[pkg-done] web rc=0
+=== mobile ===
+[pkg-start] 2026-12-21 14:51:55 UTC
+
+ Test Files  28 passed (28)
+      Tests  398 passed (398)
+   Start at  14:51:55
+   Duration  30.02s (transform 1.15s, setup 475ms, collect 15.41s, tests 9.48s, environment 4ms, prepare 1.48s)
+
+[pkg-done] mobile rc=0
+=== desktop ===
+[pkg-start] 2026-12-21 14:52:26 UTC
+
+ Test Files  16 passed (16)
+      Tests  274 passed (274)
+   Start at  14:52:26
+   Duration  5.94s (transform 804ms, setup 0ms, collect 2.76s, tests 517ms, environment 2ms, prepare 891ms)
+
+[pkg-done] desktop rc=0
+=== contracts ===
+[pkg-start] 2026-12-21 14:52:32 UTC
+
+ Test Files  3 passed (3)
+      Tests  73 passed (73)
+   Start at  14:52:33
+   Duration  1.31s (transform 309ms, setup 0ms, collect 611ms, tests 124ms, environment 0ms, prepare 178ms)
+
+[pkg-done] contracts rc=0
+=== ui ===
+[pkg-start] 2026-12-21 14:52:34 UTC
+
+ Test Files  3 passed (3)
+      Tests  48 passed (48)
+   Start at  14:52:35
+   Duration  2.89s (transform 445ms, setup 0ms, collect 1.08s, tests 396ms, environment 840ms, prepare 180ms)
+
+[pkg-done] ui rc=0
+=== domain-core ===
+[pkg-start] 2026-12-21 14:52:38 UTC
+
+ Test Files  6 passed (6)
+      Tests  38 passed (38)
+   Start at  14:52:39
+   Duration  1.45s (transform 143ms, setup 0ms, collect 320ms, tests 134ms, environment 1ms, prepare 331ms)
+
+[pkg-done] domain-core rc=0
+=== sync-core ===
+[pkg-start] 2026-12-21 14:52:41 UTC
+
+ Test Files  5 passed (5)
+      Tests  36 passed (36)
+   Start at  14:52:41
+   Duration  2.22s (transform 407ms, setup 0ms, collect 1.24s, tests 147ms, environment 1ms, prepare 275ms)
+
+[pkg-done] sync-core rc=0
+=== BATTERY COMPLETE ===
+[done] 2026-12-21 14:52:44 UTC
+────────────────────────────────────────────────────────────────────
+[FINAL VERDICT — verified by Task 22 agent at 2026-12-21 ~15:0x UTC]
+BATTERY 8/8 GREEN — attempt 2 (PID 7195, 14:45:53→14:52:44 UTC, 6m51s
+wall) — every [pkg-done] rc=0, zero failures, zero skips reported:
+
+  api          rc=0   199 files   2,719 tests  (136.24s)
+  web          rc=0   200 files   1,186 tests  (223.30s)
+  mobile       rc=0    28 files     398 tests  ( 30.02s)
+  desktop      rc=0    16 files     274 tests  (  5.94s)
+  contracts    rc=0     3 files      73 tests  (  1.31s)
+  ui           rc=0     3 files      48 tests  (  2.89s)
+  domain-core  rc=0     6 files      38 tests  (  1.45s)
+  sync-core    rc=0     5 files      36 tests  (  2.22s)
+  ──────────────────────────────────────────────────────
+  TOTAL          8/8   460 files   4,772 tests  (~460/~4,700 expected — ON TARGET)
+
+The DB lane already CLOSED 111/111; the unit battery now 8/8 → the full
+local-test picture is GREEN at HEAD 9613ca12. NO COMMIT, NO PUSH (standing
+W-331 law). Next window: the preview-stopped typecheck+lint gates
+(tc-lint.log) — the heap-2560 law.
+────────────────────────────────────────────────────────────────────

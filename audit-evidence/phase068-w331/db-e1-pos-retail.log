@@ -1,0 +1,111 @@
+
+> @erp/api@0.1.0 test:db /home/z/ERP_Sys/apps/api
+> vitest run --config vitest.db.config.ts src/__db__/pos/gift-cards.db.spec.ts src/__db__/pos/gift-card-liability.db.spec.ts src/__db__/pos/e-receipts.db.spec.ts src/__db__/pos/pos-ext-api.db.spec.ts src/__db__/pos/hardware-profiles.db.spec.ts src/__db__/pos/scale-parse.db.spec.ts src/__db__/pos/offline-policy.db.spec.ts src/__db__/pos/loyalty-core.db.spec.ts src/__db__/pos/loyalty-sweep-tiers.db.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-21 14:42:48.847 UTC [6952] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-21 14:42:48.847 UTC [6952] LOG:  listening on IPv6 address "::1", port 46733
+2026-12-21 14:42:48.847 UTC [6952] LOG:  listening on IPv4 address "127.0.0.1", port 46733
+
+2026-12-21 14:42:48.847 UTC [6952] LOG:  listening on Unix socket "/tmp/.s.PGSQL.46733"
+
+2026-12-21 14:42:48.849 UTC [6955] LOG:  database system was shut down at 2026-12-21 14:42:48 UTC
+
+2026-12-21 14:42:48.850 UTC [6952] LOG:  database system is ready to accept connections
+
+ ✓ src/__db__/pos/gift-card-liability.db.spec.ts (4 tests) 1049ms
+   ✓ PHASE-061 W-197 the gift-card liability (T-05 — G-78) > T14: THE EXPIRY SWEEP + THE BREAKAGE JOURNAL — the loaded card burns + flips + posts the breakage pair; the zero-balance card flips ALONE; the notice lands deduped; the seal records the pass  458ms
+ ✓ src/__db__/pos/offline-policy.db.spec.ts (7 tests) 410ms
+2026-12-21 14:43:07.162 UTC [7038] ERROR:  new row for relation "gift_cards" violates check constraint "ck_gift_cards_balance_floor"
+2026-12-21 14:43:07.162 UTC [7038] DETAIL:  Failing row contains (01a2990e-63c9-7000-af4c-56fde4585a82, 88888888-8888-8888-8888-888888888888, 2026-12-21 14:43:06.824817+00, 2026-12-21 14:43:06.948103+00, 3, cccccccc-0000-4000-8000-0000000000c1, GC-W196-A, Season card, بطاقة الموسم, 100.0000, -1.0000, SAR, null, ACTIVE, 2026-12-21 14:43:06.824817+00, cccccccc-0000-4000-8000-0000000000c1, 01a2990e-63b8-7000-bbdc-591bc982c423, null, null).
+2026-12-21 14:43:07.162 UTC [7038] STATEMENT:  UPDATE gift_cards SET balance = '-1' WHERE id = $1
+
+2026-12-21 14:43:07.163 UTC [7038] ERROR:  new row for relation "gift_card_transactions" violates check constraint "ck_gift_card_transactions_balance_floor"
+2026-12-21 14:43:07.163 UTC [7038] DETAIL:  Failing row contains (01a2990e-5d37-7000-aec7-bc3afb1e3fa8, 88888888-8888-8888-8888-888888888888, 2026-12-21 14:43:05.138594+00, 2026-12-21 14:43:05.138594+00, 1, cccccccc-0000-4000-8000-0000000000c1, 01a2990e-5d35-7000-a796-d9e54d6ef0f3, ISSUE, 100.0000, -1.0000, ADMIN, null, null, null, null, null, null).
+2026-12-21 14:43:07.163 UTC [7038] STATEMENT:  UPDATE gift_card_transactions SET balance_after = '-1' WHERE id = (
+	           SELECT id FROM gift_card_transactions WHERE tenant_id = $1 LIMIT 1
+	         )
+
+ ✓ src/__db__/pos/gift-cards.db.spec.ts (7 tests) 364ms
+ ✓ src/__db__/pos/e-receipts.db.spec.ts (6 tests) 333ms
+ ✓ src/__db__/pos/pos-ext-api.db.spec.ts (9 tests) 324ms
+ ✓ src/__db__/pos/loyalty-sweep-tiers.db.spec.ts (6 tests) 204ms
+ ✓ src/__db__/pos/loyalty-core.db.spec.ts (8 tests) 119ms
+ ✓ src/__db__/pos/hardware-profiles.db.spec.ts (7 tests) 35ms
+ ✓ src/__db__/pos/scale-parse.db.spec.ts (6 tests) 24ms
+
+ Test Files  9 passed (9)
+      Tests  60 passed (60)
+   Start at  14:42:47
+   Duration  20.69s (transform 8.26s, setup 0ms, collect 11.23s, tests 2.86s, environment 0ms, prepare 60ms)
+
+2026-12-21 14:43:08.483 UTC [6952] LOG:  received fast shutdown request
+
+2026-12-21 14:43:08.483 UTC [6952] LOG:  aborting any active transactions
+2026-12-21 14:43:08.483 UTC [7042] FATAL:  terminating connection due to administrator command
+2026-12-21 14:43:08.483 UTC [7032] FATAL:  terminating connection due to administrator command
+2026-12-21 14:43:08.484 UTC [7041] FATAL:  terminating connection due to administrator command
+2026-12-21 14:43:08.485 UTC [7040] FATAL:  terminating connection due to administrator command
+2026-12-21 14:43:08.486 UTC [7039] FATAL:  terminating connection due to administrator command
+2026-12-21 14:43:08.487 UTC [7038] FATAL:  terminating connection due to administrator command
+
+2026-12-21 14:43:08.487 UTC [7043] FATAL:  terminating connection due to administrator command
+2026-12-21 14:43:08.488 UTC [7035] FATAL:  terminating connection due to administrator command
+
+2026-12-21 14:43:08.490 UTC [7034] FATAL:  terminating connection due to administrator command
+2026-12-21 14:43:08.491 UTC [6952] LOG:  background worker "logical replication launcher" (PID 6958) exited with exit code 1
+2026-12-21 14:43:08.491 UTC [7033] FATAL:  terminating connection due to administrator command
+2026-12-21 14:43:08.494 UTC [6953] LOG:  shutting down
+2026-12-21 14:43:08.494 UTC [6953] LOG:  checkpoint starting: shutdown immediate
+
+(node:7011) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:7011) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-12-21 14:43:08.535 UTC [6953] LOG:  checkpoint complete: wrote 4610 buffers (28.1%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.027 s, sync=0.013 s, total=0.041 s; sync files=4242, longest=0.001 s, average=0.001 s; distance=43073 kB, estimate=43073 kB; lsn=0/3EEEDD8, redo lsn=0/3EEEDD8
+
+2026-12-21 14:43:08.544 UTC [6952] LOG:  database system is shut down
+
+EXIT=0 VERDICT=GREEN(exit=0 summary=0)

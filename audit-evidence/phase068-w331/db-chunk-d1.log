@@ -1,0 +1,95 @@
+
+> @erp/api@0.1.0 test:db /home/z/ERP_Sys/apps/api
+> vitest run --config vitest.db.config.ts src/__db__/crm/pipeline.db.spec.ts src/__db__/crm/campaigns.db.spec.ts src/__db__/crm/forecasting.db.spec.ts src/__db__/crm/crm-depth-explain-budgets.db.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... 
+ok
+
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-21 14:15:50.635 UTC [27175] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-21 14:15:50.635 UTC [27175] LOG:  listening on IPv6 address "::1", port 45133
+2026-12-21 14:15:50.635 UTC [27175] LOG:  listening on IPv4 address "127.0.0.1", port 45133
+
+2026-12-21 14:15:50.636 UTC [27175] LOG:  listening on Unix socket "/tmp/.s.PGSQL.45133"
+
+2026-12-21 14:15:50.637 UTC [27178] LOG:  database system was shut down at 2026-12-21 14:15:50 UTC
+
+2026-12-21 14:15:50.639 UTC [27175] LOG:  database system is ready to accept connections
+
+ ✓ src/__db__/crm/crm-depth-explain-budgets.db.spec.ts (14 tests) 1413ms
+ ✓ src/__db__/crm/forecasting.db.spec.ts (4 tests) 502ms
+2026-12-21 14:16:01.368 UTC [27285] ERROR:  duplicate key value violates unique constraint "uq_campaign_members_campaign_target"
+2026-12-21 14:16:01.368 UTC [27285] STATEMENT:  
+	    INSERT INTO campaign_members (id, tenant_id, campaign_id, member_type, lead_id,
+	                                  partner_id, note)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3,
+	            $4, $5, $6)
+	  
+
+ ✓ src/__db__/crm/campaigns.db.spec.ts (4 tests) 245ms
+ ✓ src/__db__/crm/pipeline.db.spec.ts (6 tests) 86ms
+
+ Test Files  4 passed (4)
+      Tests  28 passed (28)
+   Start at  14:15:49
+   Duration  11.92s (transform 2.22s, setup 0ms, collect 3.00s, tests 2.25s, environment 0ms, prepare 56ms)
+
+2026-12-21 14:16:01.524 UTC [27175] LOG:  received fast shutdown request
+2026-12-21 14:16:01.524 UTC [27175] LOG:  aborting any active transactions
+2026-12-21 14:16:01.525 UTC [27175] LOG:  background worker "logical replication launcher" (PID 27181) exited with exit code 1
+
+2026-12-21 14:16:01.527 UTC [27176] LOG:  shutting down
+
+2026-12-21 14:16:01.527 UTC [27176] LOG:  checkpoint starting: shutdown immediate
+
+2026-12-21 14:16:01.568 UTC [27176] LOG:  checkpoint complete: wrote 6181 buffers (37.7%); 0 WAL file(s) added, 0 removed, 4 recycled; write=0.027 s, sync=0.014 s, total=0.042 s; sync files=4256, longest=0.001 s, average=0.001 s; distance=71024 kB, estimate=71024 kB; lsn=0/5A3A8B8, redo lsn=0/5A3A8B8
+
+2026-12-21 14:16:01.579 UTC [27175] LOG:  database system is shut down
+
+EXIT=0 VERDICT=GREEN(exit=0 summary=0)

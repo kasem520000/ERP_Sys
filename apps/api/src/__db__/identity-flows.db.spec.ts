@@ -330,7 +330,15 @@ describe("seeds (acceptance 9)", () => {
     // key) 494 → 503 — this reader's copy lagged the 067 waves, the W-189
     // all-pin-sites law honored at the gates wave (the full sweep surfaced
     // what the per-wave touched-family gates could not).]
-    expect(result.rows[0]?.n).toBe(503);
+    // [dated 2026-12-21 — PHASE-068 W-331: the 0270_accrual_recurring_grants
+    // seed (W-319) landed the NINE 068 keys (matrix §3.44: the accrual
+    // engine, revenue recognition & recurring-commerce family — owner ALL
+    // NINE · accountant ALL NINE · sales the FOUR sales.* manage keys ·
+    // viewer the TWO read keys) 503 → 512 — this reader's copy lagged the
+    // 068 waves, the W-189 all-pin-sites law honored at the gates wave
+    // (the full sweep surfaced what the per-wave touched-family gates
+    // could not).]
+    expect(result.rows[0]?.n).toBe(512);
   });
 
   it("nine system templates with template grants; owner carries identity keys", async () => {
@@ -367,7 +375,16 @@ describe("seeds (acceptance 9)", () => {
     // + the 1 PHASE-066 W-286 pure-read key (0253 seed §1: the D-10 law —
     // ifrs.disclosures.read ALSO rides the viewer template, the read-only
     // disclosure surface, the 0142 viewer law) = 52.
-    expect(viewer.grants).toBe(52); // view-class + reports read tier + manufacturing reads + WMS reads + the depth read pair + the ifrs disclosure read
+    // + the 2 PHASE-068 W-319 pure-read keys (0270 seed §1, matrix §3.44:
+    // accounting.allocation.read + sales.contract-balances.read ALSO
+    // ride the viewer template — the read-only allocation/contract-
+    // balances disclosure plane, the 066 ifrs.disclosures.read viewer
+    // precedent class) = 54. [dated 2026-12-21 — PHASE-068 W-331: the
+    // 0270_accrual_recurring_grants seed landed the viewer's TWO 068 read
+    // keys 52 → 54 — this reader's copy lagged the 068 waves, the W-189
+    // all-pin-sites law honored at the gates wave (the full sweep surfaced
+    // what the per-wave touched-family gates could not).]
+    expect(viewer.grants).toBe(54); // view-class + reports read tier + manufacturing reads + WMS reads + the depth read pair + the ifrs disclosure read + the 068 allocation/contract-balances read pair
   });
 });
 
@@ -934,6 +951,18 @@ describe("route × role permission checklist (acceptance 5)", () => {
       // disclosure-reports family's read routes bind it; the manage keys
       // stay owner/accountant, the SoD approve key owner-only).
       "ifrs.disclosures.read",
+      // PHASE-068 (W-319 — the 0270 seed §1, matrix §3.44, re-anchored
+      // at the W-331 gates wave after the chunk-a6 first-run catch — the
+      // 066 ifrs.disclosures.read precedent class, verbatim): the
+      // viewer-tier 068 pure-read pair — the allocation board's + the
+      // IFRS-15 contract-balances' read plane (the schedules register +
+      // the period grid + the deferred/prepaid balance reports + the
+      // contract-asset/liability register + the RPO disclosure read
+      // routes bind them; the manage keys stay owner/accountant/sales,
+      // NO SoD approve key this family — the posting rides the standing
+      // accounting keys, D-04).
+      "accounting.allocation.read",
+      "sales.contract-balances.read",
     ]);
     // PHASE-062 (W-209 — dated 2026-12-15, the W-226 reconciliation): the
     // platform.* namespace gained its FIRST tenant-plane pair — the

@@ -1,6 +1,6 @@
 # Period Closing
 
-> **Status:** STABLE · **Owner:** Accounting Domain Architecture · **Updated:** 2026-11-07
+> **Status:** STABLE · **Owner:** Accounting Domain Architecture · **Updated:** 2026-12-21 (PHASE-068 W-331 — §2b the accrual auto-reversal section: the W-324 close-checklist integration — the new REVIEW item «Monthly accruals generated and the auto-reversal pairs verified (BR-119)» [the SIXTH process review] + the section read `GET /api/v1/accounting/accruals/close-checklist` — what released / what remains / what reverses tomorrow, the BLOCKED orphan listing, the overdue catch-up) · 2026-11-07
 
 Fiscal calendar, period states, close checklist, and year-end procedures.
 
@@ -69,6 +69,34 @@ consolidation group's members (MEMBER_CLOSE → PARENT_ELIMINATIONS →
 PARENT_CLOSE, the readiness chips + the open G-70 vouchers named — an
 advisory read with an audit row per cross-tenant read, ZERO
 cross-tenant writes by construction).
+
+### 2b. The accrual auto-reversal section (PHASE-068 W-324 — BR-119/G-91)
+
+**The new REVIEW item** on the standing close plan — SIX process reviews
+since PHASE-068 W-324: «Monthly accruals generated and the auto-reversal
+pairs verified (BR-119)» — the actor's own verification with evidence, the
+standing REVIEW shape (the engine NEVER hides a close-blocking gate): the
+close-run sweep (`POST /api/v1/accounting/accrual-runs` — every ACTIVE
+`AT_CLOSE` template due in the period) generates the accrual DRAFTs through
+the STANDING recurring-journal machinery, each DRAFT riding the EXISTING
+approval path (submit → approve → post — the SoD law creator ≠ poster),
+and the period-start reversal run posts the EXACT MIRROR on the first day of
+the next period (both legs exactly once, the pair netting ZERO).
+
+**The section read** (`GET /api/v1/accounting/accruals/close-checklist` —
+rendered on the W-330 console's accrual board): what released, what
+remains, and what reverses tomorrow over the same registers the checklist
+item verifies — the pending templates (ACTIVE `AT_CLOSE`, the current
+period due) · the generated accruals (DRAFT · awaiting approval · posted,
+the pair stamps per leg) · the reversals scheduled for the next period's
+first day + the through-history scan's overdue catch-up (the missed pairs
+kept caught, never stranded), the honest full history. A still-DRAFT
+accrual whose reversal has come due is listed BLOCKED (the orphan — the
+typed `ACCRUAL_REVERSAL_ORPHANED` refusal; the reversal NEVER posts without
+its posted accrual). The pinned batteries:
+`__db__/accounting/closing-checklist.db.spec` (the standing checklist
+battery the new REVIEW item rides) + `__db__/accounting/accrual-auto-reversal.db.spec`
+(the pair at the real floor over PostgreSQL 16).
 
 ## 3. Year-end close
 

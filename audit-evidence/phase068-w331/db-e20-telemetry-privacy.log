@@ -1,0 +1,90 @@
+
+> @erp/api@0.1.0 test:db /home/z/ERP_Sys/apps/api
+> vitest run --config vitest.db.config.ts src/__db__/growth/telemetry.db.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+
+creating directory /tmp/erp-api-testdb ... 
+ok
+
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-21 14:21:12.654 UTC [31488] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-21 14:21:12.654 UTC [31488] LOG:  listening on IPv6 address "::1", port 37163
+2026-12-21 14:21:12.654 UTC [31488] LOG:  listening on IPv4 address "127.0.0.1", port 37163
+
+2026-12-21 14:21:12.654 UTC [31488] LOG:  listening on Unix socket "/tmp/.s.PGSQL.37163"
+
+2026-12-21 14:21:12.656 UTC [31491] LOG:  database system was shut down at 2026-12-21 14:21:12 UTC
+
+2026-12-21 14:21:12.657 UTC [31488] LOG:  database system is ready to accept connections
+
+{"level":30,"time":1797862880462,"service":"erp-api","module":"growth-telemetry","tenant_id":"22222222-2222-2222-2222-222222222222","actor":"66300000-0100-4000-8000-000000000001","opt_out":true,"msg":"telemetry opt-out set"}
+2026-12-21 14:21:20.518 UTC [31579] ERROR:  new row for relation "usage_events" violates check constraint "ck_usage_events_vocabulary"
+2026-12-21 14:21:20.518 UTC [31579] DETAIL:  Failing row contains (66300000-0401-4000-8000-000000000001, 11111111-1111-1111-1111-111111111111, 2026-12-21 14:21:20.51746+00, 2026-12-21 14:21:20.51746+00, 1, page.viewed, sales, null, null, null, null, 2026-12-21 14:21:20.51746+00).
+2026-12-21 14:21:20.518 UTC [31579] STATEMENT:  INSERT INTO usage_events (id, tenant_id, event_key, module)
+	         VALUES ($1, $2, 'page.viewed', 'sales')
+
+{"level":30,"time":1797862880526,"service":"erp-api","module":"growth-telemetry","tenant_id":"22222222-2222-2222-2222-222222222222","actor":"66300000-0100-4000-8000-000000000001","opt_out":false,"msg":"telemetry opt-out set"}
+ ✓ src/__db__/growth/telemetry.db.spec.ts (7 tests) 155ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  14:21:11
+   Duration  8.90s (transform 1.49s, setup 0ms, collect 2.13s, tests 155ms, environment 0ms, prepare 60ms)
+
+2026-12-21 14:21:20.548 UTC [31488] LOG:  received fast shutdown request
+2026-12-21 14:21:20.548 UTC [31488] LOG:  aborting any active transactions
+
+2026-12-21 14:21:20.550 UTC [31488] LOG:  background worker "logical replication launcher" (PID 31494) exited with exit code 1
+2026-12-21 14:21:20.551 UTC [31489] LOG:  shutting down
+2026-12-21 14:21:20.551 UTC [31489] LOG:  checkpoint starting: shutdown immediate
+
+2026-12-21 14:21:20.583 UTC [31489] LOG:  checkpoint complete: wrote 4008 buffers (24.5%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.018 s, sync=0.014 s, total=0.032 s; sync files=4233, longest=0.001 s, average=0.001 s; distance=41804 kB, estimate=41804 kB; lsn=0/3DB1C28, redo lsn=0/3DB1C28
+
+2026-12-21 14:21:20.592 UTC [31488] LOG:  database system is shut down
+
+EXIT=0 VERDICT=GREEN(exit=0 summary=0)

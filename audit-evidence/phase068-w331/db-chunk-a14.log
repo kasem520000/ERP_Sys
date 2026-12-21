@@ -1,0 +1,438 @@
+
+> @erp/api@0.1.0 test:db /home/z/ERP_Sys/apps/api
+> vitest run --config vitest.db.config.ts src/__db__/reporting/render.spec.ts src/__db__/reporting/runs.spec.ts src/__db__/reporting/talent-reports.spec.ts src/__db__/reporting/wms-reports.spec.ts src/__db__/rls-attacks.db.spec.ts src/__db__/sales/commerce.spec.ts src/__db__/sales/commissions.spec.ts src/__db__/sales/composites-golden.spec.ts src/__db__/sales/dunning.db.spec.ts src/__db__/sales/golden.spec.ts src/__db__/sales/healthcare-claim-lifecycle.spec.ts src/__db__/sales/job-card-posting.spec.ts src/__db__/sales/job-cards.spec.ts src/__db__/sales/operations.spec.ts src/__db__/sales/returns.db.spec.ts src/__db__/sandbox-isolation.db.spec.ts src/__db__/secrets-rotation.db.spec.ts src/__db__/support-review-rls-canary.db.spec.ts src/__db__/sync/chaos-matrix.spec.ts src/__db__/sync/chaos-submissions.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... 
+ok
+
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-21 14:10:09.824 UTC [23376] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-21 14:10:09.825 UTC [23376] LOG:  listening on IPv6 address "::1", port 46231
+
+2026-12-21 14:10:09.825 UTC [23376] LOG:  listening on IPv4 address "127.0.0.1", port 46231
+
+2026-12-21 14:10:09.825 UTC [23376] LOG:  listening on Unix socket "/tmp/.s.PGSQL.46231"
+
+2026-12-21 14:10:09.826 UTC [23379] LOG:  database system was shut down at 2026-12-21 14:10:09 UTC
+
+2026-12-21 14:10:09.828 UTC [23376] LOG:  database system is ready to accept connections
+
+stdout | src/__db__/sync/chaos-matrix.spec.ts > PHASE-020 chaos matrix C-01…C-16 (SYNC_TESTS §2; MASTER-PLAN §14) > C-01 duplicate batches: pos_sale ×4 deliveries → one ledger effect set, byte-equal replays, duplicate:true
+[C-01] seed=3073
+
+stdout | src/__db__/sync/chaos-matrix.spec.ts > PHASE-020 chaos matrix C-01…C-16 (SYNC_TESTS §2; MASTER-PLAN §14) > C-02 reorder: the dependent batch arrives first → VALIDATION_ERROR referencing the missing dependency, no orphans; resubmit after the predecessor lands
+[C-02] seed=3074
+
+stdout | src/__db__/sync/chaos-matrix.spec.ts > PHASE-020 chaos matrix C-01…C-16 (SYNC_TESTS §2; MASTER-PLAN §14) > C-03 partial batch: 5 commands, #3 PERIOD_LOCKED → 1,2,4,5 committed, #3 typed reject, zero residue
+[C-03] seed=3075
+
+stdout | src/__db__/sync/chaos-matrix.spec.ts > PHASE-020 chaos matrix C-01…C-16 (SYNC_TESTS §2; MASTER-PLAN §14) > C-04 crash post-commit pre-ack: the response is dropped, the re-push replays the original result — no second journal
+[C-04] seed=3076
+
+stdout | src/__db__/sync/chaos-matrix.spec.ts > PHASE-020 chaos matrix C-01…C-16 (SYNC_TESTS §2; MASTER-PLAN §14) > C-05 flap mid-pull: a fetched page is discarded → cursor not advanced; the re-pull serves the same page; the full drain equals the oracle
+[C-05] seed=3077
+
+stdout | src/__db__/sync/chaos-matrix.spec.ts > PHASE-020 chaos matrix C-01…C-16 (SYNC_TESTS §2; MASTER-PLAN §14) > C-06 revoke mid-queue: pull throws DEVICE_REVOKED, push per-item DEVICE_REVOKED, zero ledger, reconciliation lists the device
+[C-06] seed=3078
+
+stdout | src/__db__/sync/chaos-matrix.spec.ts > PHASE-020 chaos matrix C-01…C-16 (SYNC_TESTS §2; MASTER-PLAN §14) > C-07 clock skew ±48h: client timestamps advisory, server-authoritative ledger dates, same-second dedupe by id
+[C-07] seed=3079
+
+stdout | src/__db__/sync/chaos-matrix.spec.ts > PHASE-020 chaos matrix C-01…C-16 (SYNC_TESTS §2; MASTER-PLAN §14) > C-08 stale contract: per-item CONTRACT_VERSION_UNSUPPORTED, nothing executed/inbox; the sync-core store goes readOnly
+[C-08] seed=3080
+
+stdout | src/__db__/sync/chaos-matrix.spec.ts > PHASE-020 chaos matrix C-01…C-16 (SYNC_TESTS §2; MASTER-PLAN §14) > C-09 20 queued sales, 2 engineered rejects → 18 official numbers, typed rejects with user actions, PENDING_SYNC never posted
+[C-09] seed=3081
+
+stdout | src/__db__/sync/chaos-matrix.spec.ts > PHASE-020 chaos matrix C-01…C-16 (SYNC_TESTS §2; MASTER-PLAN §14) > C-09 20 queued sales, 2 engineered rejects → 18 official numbers, typed rejects with user actions, PENDING_SYNC never posted
+[C-09] engineered rejects: #16 (stock) #12 (inactive item)
+
+stdout | src/__db__/sync/chaos-matrix.spec.ts > PHASE-020 chaos matrix C-01…C-16 (SYNC_TESTS §2; MASTER-PLAN §14) > C-09b PRICE_CHANGED: a pos_sale pushed with a stale unit price (base 100, pushed 90, consistent tenders) rejects PRICE_CHANGED with details {itemId, resolved, provided} — zero residue (BR-003 gate now on the POS path)
+[C-09b] seed=3227
+
+stdout | src/__db__/sync/chaos-matrix.spec.ts > PHASE-020 chaos matrix C-01…C-16 (SYNC_TESTS §2; MASTER-PLAN §14) > C-10 two devices edit the same draft → non-owner FORBIDDEN, owner-stale STALE_VERSION, owner-current ACCEPTED (one resolution path)
+[C-10] seed=3082
+
+stdout | src/__db__/sync/chaos-matrix.spec.ts > PHASE-020 chaos matrix C-01…C-16 (SYNC_TESTS §2; MASTER-PLAN §14) > C-11 tombstone: soft-deleted item pulls op:DELETE + payload:null, stale pushes reject, unknown-row tombstones no-op
+[C-11] seed=3083
+
+stdout | src/__db__/sync/chaos-matrix.spec.ts > PHASE-020 chaos matrix C-01…C-16 (SYNC_TESTS §2; MASTER-PLAN §14) > C-11b: a pos_sale referencing a soft-deleted (tombstoned) item rejects ITEM_INACTIVE with resubmittable:false and action CANCEL_WITH_REASON (deactivated master data vocabulary)
+[C-11b] seed=3099
+
+stdout | src/__db__/sync/chaos-matrix.spec.ts > PHASE-020 chaos matrix C-01…C-16 (SYNC_TESTS §2; MASTER-PLAN §14) > C-12 cursor beyond the feed head → resync directive (fresh 0-cursor, zero changes); the client honors it; ledger untouched
+[C-12] seed=3084
+
+stdout | src/__db__/sync/chaos-matrix.spec.ts > PHASE-020 chaos matrix C-01…C-16 (SYNC_TESTS §2; MASTER-PLAN §14) > C-13 cross-tenant references: foreign ids reject with the SAME error shape as unknown ids, zero effects
+[C-13] seed=3085
+
+stdout | src/__db__/sync/chaos-matrix.spec.ts > PHASE-020 chaos matrix C-01…C-16 (SYNC_TESTS §2; MASTER-PLAN §14) > C-14 suspension mid-session: pushes TENANT_SUSPENDED per-item; restore → resume from cursor, no duplicates (inbox replay)
+[C-14] seed=3086
+
+stdout | src/__db__/sync/chaos-matrix.spec.ts > PHASE-020 chaos matrix C-01…C-16 (SYNC_TESTS §2; MASTER-PLAN §14) > C-15 tampered payloads: negative qty + price tamper → typed rejects, no partial ledger (INV-013/018)
+[C-15] seed=3087
+
+stdout | src/__db__/sync/chaos-matrix.spec.ts > PHASE-020 chaos matrix C-01…C-16 (SYNC_TESTS §2; MASTER-PLAN §14) > C-16 storage-full at capture: loud typed failure, queue persists, drains after recovery (C-09 semantics)
+[C-16] seed=3088
+
+ ✓ src/__db__/sync/chaos-matrix.spec.ts (19 tests) 3092ms
+   ✓ PHASE-020 chaos matrix C-01…C-16 (SYNC_TESTS §2; MASTER-PLAN §14) > C-01 duplicate batches: pos_sale ×4 deliveries → one ledger effect set, byte-equal replays, duplicate:true  547ms
+   ✓ PHASE-020 chaos matrix C-01…C-16 (SYNC_TESTS §2; MASTER-PLAN §14) > C-09 20 queued sales, 2 engineered rejects → 18 official numbers, typed rejects with user actions, PENDING_SYNC never posted  829ms
+{"level":30,"time":1797862227624,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a298f0-7e4f-7000-9e48-aaec50036605","country":"SA","msg":"tenant registered via public flow"}
+ ✓ src/__db__/sales/healthcare-claim-lifecycle.spec.ts (10 tests) 1045ms
+2026-12-21 14:10:30.617 UTC [23516] ERROR:  permission denied for table sales_reallocations
+2026-12-21 14:10:30.617 UTC [23516] STATEMENT:  UPDATE sales_reallocations SET reason = 'tamper' WHERE id = $1
+
+ ✓ src/__db__/sales/operations.spec.ts (17 tests) 4293ms
+   ✓ RC-01/RC-03 — AR subledger = AR_CONTROL exact, drift detected > RC-01: 20 randomized AR operations reconcile exactly (OK run)  908ms
+   ✓ CC-03 / INV-021 — 50 parallel posts → 50 unique official numbers > consumes 50 distinct contiguous SAL numbers with no gaps or collisions  2325ms
+2026-12-21 14:10:33.335 UTC [23496] ERROR:  new row for relation "dunning_policies" violates check constraint "ck_dunning_policies_late_fee_shape"
+2026-12-21 14:10:33.335 UTC [23496] STATEMENT:  insert into "dunning_policies" ("id", "created_at", "updated_at", "version", "created_by", "tenant_id", "name", "name_ar", "status", "partner_tier_ids", "is_default", "steps", "late_fee_mode", "late_fee_rate_pct", "late_fee_grace_days", "late_fee_max_amount", "late_fee_source", "note", "note_ar") values ($1, default, default, default, $2, erp.current_tenant_id(), $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15)
+
+ ✓ src/__db__/sales/dunning.db.spec.ts (8 tests) 456ms
+2026-12-21 14:10:34.379 UTC [23496] ERROR:  duplicate key value violates unique constraint "uq_journal_entries_tenant_source_op"
+2026-12-21 14:10:34.379 UTC [23496] STATEMENT:  
+	    INSERT INTO journal_entries (id, tenant_id, entry_no, entry_date, fiscal_period_id, currency_code,
+	                                 exchange_rate, status, source_type, source_id, operation,
+	                                 reversal_of_id, description, description_ar, post_reason, posted_by, book)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3,
+	            $4, $5, $6, 'POSTED',
+	            $7, $8, $9, $10,
+	            $11, $12,
+	            $13, $14, $15)
+	    RETURNING id, entry_no AS "entryNo", entry_date AS "entryDate",
+	  fiscal_period_id AS "fiscalPeriodId", currency_code AS "currencyCode", exchange_rate AS "exchangeRate",
+	  status, source_type AS "sourceType", source_id AS "sourceId", operation,
+	  reversal_of_id AS "reversalOfId", reversed_by_id AS "reversedById",
+	  description, description_ar AS "descriptionAr", post_reason AS "postReason",
+	  posted_at AS "postedAt", posted_by AS "postedBy"
+	  
+
+ ✓ src/__db__/sales/golden.spec.ts (10 tests) 834ms
+ ✓ src/__db__/reporting/talent-reports.spec.ts (12 tests) 119ms
+ ✓ src/__db__/sales/job-card-posting.spec.ts (5 tests) 518ms
+ ✓ src/__db__/sales/returns.db.spec.ts (5 tests) 710ms
+ ✓ src/__db__/sales/commissions.spec.ts (11 tests) 431ms
+ ✓ src/__db__/sales/job-cards.spec.ts (5 tests) 136ms
+2026-12-21 14:10:38.473 UTC [23566] FATAL:  password authentication failed for user "erp_app"
+2026-12-21 14:10:38.473 UTC [23566] DETAIL:  Password does not match for user "erp_app".
+	Connection matched file "/tmp/erp-api-testdb/pg_hba.conf" line 115: "host    all             all             127.0.0.1/32            password"
+
+stdout | src/__db__/secrets-rotation.db.spec.ts
+[secrets-rotation-drill] timings (ms): {"s01-db-app-credentials":33,"s03-identity-envelope":2,"s11-webhook-signer":1,"s10-certificate-rotation":203}
+
+ ✓ src/__db__/secrets-rotation.db.spec.ts (5 tests) 240ms
+ ✓ src/__db__/reporting/wms-reports.spec.ts (9 tests) 310ms
+{"level":30,"time":1797862253138,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1797862253327,"service":"erp-api","module":"notifications","channel":"fcm","disabled":true,"msg":"fcm channel DISABLED (FCM_CREDENTIALS unset) — pushes are logged + dropped as ok:false"}
+{"level":30,"time":1797862254039,"service":"erp-api","module":"tenancy-registration","tenant_id":"01a298f0-e57c-7000-a808-7fc6b679b664","country":"SA","msg":"tenant registered via public flow"}
+2026-12-21 14:10:54.760 UTC [23530] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:10:54.760 UTC [23530] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:10:54.760 UTC [23530] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862254761,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f0-e8a7-7000-9679-06ab38ffb2ae,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:10:54.822 UTC [23530] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:10:54.822 UTC [23530] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:10:54.822 UTC [23530] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862254823,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f0-e8e6-7000-bb89-b04386f4c198,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:10:54.834 UTC [23530] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:10:54.834 UTC [23530] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:10:54.834 UTC [23530] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862254834,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f0-e8f1-7000-9edf-354df9fd77b8,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:10:54.866 UTC [23530] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:10:54.866 UTC [23530] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:10:54.866 UTC [23530] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862254867,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f0-e912-7000-8e54-eb3837d7c6e6,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:10:54.875 UTC [23530] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:10:54.875 UTC [23530] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:10:54.875 UTC [23530] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862254876,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f0-e91b-7000-8b16-e7ecc731dccd,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:10:54.928 UTC [23530] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:10:54.928 UTC [23530] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:10:54.928 UTC [23530] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862254929,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f0-e950-7000-a036-95d72f6e7de9,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:10:54.939 UTC [23530] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:10:54.939 UTC [23530] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:10:54.939 UTC [23530] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862254939,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f0-e95a-7000-977f-c198b97095d4,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:10:54.979 UTC [23530] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:10:54.979 UTC [23530] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:10:54.979 UTC [23530] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862254980,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f0-e983-7000-a83e-4c52a9772c98,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:10:54.988 UTC [23530] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:10:54.988 UTC [23530] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:10:54.988 UTC [23530] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862254988,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f0-e98c-7000-83e7-4d3426028c86,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:10:55.030 UTC [23530] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:10:55.030 UTC [23530] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:10:55.030 UTC [23530] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862255031,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f0-e9b6-7000-8fac-629568de990f,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:10:55.041 UTC [23530] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:10:55.041 UTC [23530] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:10:55.041 UTC [23530] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862255041,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f0-e9c1-7000-a495-e1d11cb575b0,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:10:55.073 UTC [23530] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:10:55.073 UTC [23530] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:10:55.073 UTC [23530] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862255075,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f0-e9e1-7000-bf13-32169f74f90c,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:10:55.086 UTC [23530] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:10:55.086 UTC [23530] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:10:55.086 UTC [23530] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862255086,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f0-e9ee-7000-9df7-c3f3dbf135b7,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:10:55.121 UTC [23530] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:10:55.121 UTC [23530] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:10:55.121 UTC [23530] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862255121,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f0-ea11-7000-abe4-29ffecc454c8,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:10:55.137 UTC [23530] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:10:55.137 UTC [23530] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:10:55.137 UTC [23530] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862255138,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f0-ea21-7001-aed4-8aca6efa5a34,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:10:55.180 UTC [23530] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:10:55.180 UTC [23530] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:10:55.180 UTC [23530] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862255181,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f0-ea4c-7000-9061-3360d6ca1680,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+{"level":30,"time":1797862255330,"service":"erp-api","module":"notifications","template":"registration_welcome","msg":"email delivered"}
+{"level":30,"time":1797862255595,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ✓ src/__db__/sandbox-isolation.db.spec.ts (7 tests) 2796ms
+   ✓ acceptance 9 — sandbox provisioning & isolation (OA-05) > provisions a time-boxed, quota-capped SANDBOX tenant with the full demo seed  1024ms
+(node:23453) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-21 14:10:55.955 UTC [23591] ERROR:  division by zero
+2026-12-21 14:10:55.955 UTC [23591] STATEMENT:  SELECT 1/0
+
+2026-12-21 14:10:55.955 UTC [23591] ERROR:  current transaction is aborted, commands ignored until end of transaction block
+2026-12-21 14:10:55.955 UTC [23591] STATEMENT:  
+	    UPDATE report_runs SET
+	      status = 'FAILED',
+	      stage = 'failed',
+	      -- PHASE-013 fix (T-TESTS): a pre-execution failure (FORBIDDEN_AT_RUN)
+	      -- hits a QUEUED row whose started_at is still NULL; the
+	      -- ck_report_runs_finished_requires_started check then rejected the
+	      -- finished_at write, so the typed error never surfaced. Start the
+	      -- attempt at the failure moment when nothing ran before it.
+	      started_at = COALESCE(started_at, now()),
+	      finished_at = now(),
+	      duration_ms = $1,
+	      error_code = $2,
+	      error_detail = $3::jsonb,
+	      artifacts = NULL
+	    WHERE id = $4
+	  
+
+2026-12-21 14:10:55.973 UTC [23591] ERROR:  division by zero
+2026-12-21 14:10:55.973 UTC [23591] STATEMENT:  SELECT 1/0
+
+2026-12-21 14:10:55.973 UTC [23591] ERROR:  current transaction is aborted, commands ignored until end of transaction block
+2026-12-21 14:10:55.973 UTC [23591] STATEMENT:  
+	    UPDATE report_runs SET
+	      status = 'FAILED',
+	      stage = 'failed',
+	      -- PHASE-013 fix (T-TESTS): a pre-execution failure (FORBIDDEN_AT_RUN)
+	      -- hits a QUEUED row whose started_at is still NULL; the
+	      -- ck_report_runs_finished_requires_started check then rejected the
+	      -- finished_at write, so the typed error never surfaced. Start the
+	      -- attempt at the failure moment when nothing ran before it.
+	      started_at = COALESCE(started_at, now()),
+	      finished_at = now(),
+	      duration_ms = $1,
+	      error_code = $2,
+	      error_detail = $3::jsonb,
+	      artifacts = NULL
+	    WHERE id = $4
+	  
+
+ ✓ src/__db__/reporting/runs.spec.ts (7 tests) 332ms
+ ✓ src/__db__/sync/chaos-submissions.spec.ts (5 tests) 637ms
+ ✓ src/__db__/sales/composites-golden.spec.ts (4 tests) 322ms
+2026-12-21 14:10:57.098 UTC [23614] ERROR:  new row violates row-level security policy for table "audit_events"
+2026-12-21 14:10:57.098 UTC [23614] STATEMENT:  INSERT INTO audit_events (id, tenant_id, action, entity_type, entity_id)
+	         VALUES ('aaaaaaaa-3333-4333-8333-333333333333', $1, 'forged.created', 'x', $1)
+
+2026-12-21 14:10:57.113 UTC [23616] ERROR:  permission denied for table audit_events
+2026-12-21 14:10:57.113 UTC [23616] STATEMENT:  DELETE FROM audit_events WHERE id = $1
+
+2026-12-21 14:10:57.145 UTC [23618] ERROR:  permission denied for table audit_events
+2026-12-21 14:10:57.145 UTC [23618] STATEMENT:  UPDATE audit_events SET action = 'hacked' WHERE id = $1
+
+2026-12-21 14:10:57.147 UTC [23618] ERROR:  permission denied for table audit_events
+2026-12-21 14:10:57.147 UTC [23618] STATEMENT:  DELETE FROM audit_events WHERE id = $1
+
+2026-12-21 14:10:57.155 UTC [23619] ERROR:  audit_events are append-only (INV-003 substrate): UPDATE prohibited
+2026-12-21 14:10:57.155 UTC [23619] CONTEXT:  PL/pgSQL function erp.audit_events_guard() line 6 at RAISE
+2026-12-21 14:10:57.155 UTC [23619] STATEMENT:  UPDATE audit_events SET action = 'hacked' WHERE id = $1
+
+2026-12-21 14:10:57.155 UTC [23619] ERROR:  audit_events are append-only (INV-003 substrate): DELETE prohibited
+2026-12-21 14:10:57.155 UTC [23619] CONTEXT:  PL/pgSQL function erp.audit_events_guard() line 6 at RAISE
+2026-12-21 14:10:57.155 UTC [23619] STATEMENT:  DELETE FROM audit_events WHERE id = $1
+
+2026-12-21 14:10:57.178 UTC [23621] ERROR:  insert or update on table "_infra_probe_child" violates foreign key constraint "fk__infra_probe_tenant"
+2026-12-21 14:10:57.178 UTC [23621] DETAIL:  Key (probe_id, tenant_id)=(bbbbbbbb-1111-4111-8111-111111111111, 22222222-2222-2222-2222-222222222222) is not present in table "_infra_probe".
+2026-12-21 14:10:57.178 UTC [23621] STATEMENT:  INSERT INTO _infra_probe_child (id, probe_id, tenant_id)
+	         VALUES ('cccccccc-2222-4222-8222-222222222222', $1, $2)
+
+ ✓ src/__db__/rls-attacks.db.spec.ts (9 tests) 122ms
+ ✓ src/__db__/support-review-rls-canary.db.spec.ts (2 tests) 204ms
+ ✓ src/__db__/sales/commerce.spec.ts (5 tests) 32ms
+ ✓ src/__db__/reporting/render.spec.ts (2 tests) 856ms
+
+ Test Files  20 passed (20)
+      Tests  157 passed (157)
+   Start at  14:10:08
+   Duration  49.64s (transform 18.62s, setup 0ms, collect 25.48s, tests 17.48s, environment 0ms, prepare 54ms)
+
+2026-12-21 14:10:58.381 UTC [23376] LOG:  received fast shutdown request
+
+2026-12-21 14:10:58.381 UTC [23376] LOG:  aborting any active transactions
+2026-12-21 14:10:58.381 UTC [23628] FATAL:  terminating connection due to administrator command
+2026-12-21 14:10:58.383 UTC [23488] FATAL:  terminating connection due to administrator command
+2026-12-21 14:10:58.385 UTC [23376] LOG:  background worker "logical replication launcher" (PID 23382) exited with exit code 1
+2026-12-21 14:10:58.385 UTC [23377] LOG:  shutting down
+2026-12-21 14:10:58.385 UTC [23377] LOG:  checkpoint starting: shutdown immediate
+
+(node:23453) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(node:23453) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-12-21 14:10:58.444 UTC [23377] LOG:  checkpoint complete: wrote 5925 buffers (36.2%); 0 WAL file(s) added, 0 removed, 3 recycled; write=0.042 s, sync=0.016 s, total=0.059 s; sync files=4856, longest=0.001 s, average=0.001 s; distance=54725 kB, estimate=54725 kB; lsn=0/4A4FE48, redo lsn=0/4A4FE48
+
+2026-12-21 14:10:58.455 UTC [23376] LOG:  database system is shut down
+
+EXIT=0 VERDICT=GREEN(exit=0 summary=0)

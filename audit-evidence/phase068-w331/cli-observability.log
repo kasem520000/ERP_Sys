@@ -1,0 +1,10 @@
+
+> erp-platform@0.1.0 check:observability /home/z/ERP_Sys
+> tsx scripts/check-observability.ts
+
+alert catalog: 19/19 rows fully linked + section-verified
+dashboards inventory: 11 rows, all Introduced phases ≤ 025
+metric naming: 37 literal occurrences (20 distinct names) conformant
+retention: documented (30 d hot / 1 y cold, sink configuration); env knobs present: none — documentation-only, the pipeline item
+redaction: fail-closed serializer present (REDACT_PATHS + pino redact censor)
+observability audit: 19 alerts linked / 11 dashboards / 37 metrics conformant / retention documented / redaction fail-closed

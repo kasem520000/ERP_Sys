@@ -32,12 +32,12 @@ import { ErrorNotice, InfoNotice } from "./notices";
 
 /** One group's schedule-row face — the shared column set the deferred
  * and prepaid folds share (the released/amortized face differs by
- * family, carried as a parameter). */
+ * family — narrowed per row by the family's own field, the union's own
+ * law rather than a caller-carried discriminator). */
 function ScheduleRows({
   locale,
   d,
   schedules,
-  releasedFace,
   releasedLabel,
   selectedId,
   onSelect,
@@ -48,7 +48,6 @@ function ScheduleRows({
   locale: Locale;
   d: ReturnType<typeof getDictionary>;
   schedules: readonly (DeferredScheduleBalance | PrepaidScheduleBalance)[];
-  releasedFace: "released" | "amortized";
   releasedLabel: string;
   selectedId: string;
   onSelect: (id: string) => void;
@@ -90,7 +89,7 @@ function ScheduleRows({
                   {row.amount}
                 </td>
                 <td dir="ltr" className="px-2 py-1 tabular-nums">
-                  {releasedFace === "released" ? row.releasedTotal : row.amortizedTotal}
+                  {"releasedTotal" in row ? row.releasedTotal : row.amortizedTotal}
                 </td>
                 <td dir="ltr" className="px-2 py-1 tabular-nums font-medium">
                   {row.remainingTotal}
@@ -236,7 +235,6 @@ export function AccrualBalancesBoard({ locale }: { locale: Locale }): JSX.Elemen
                   locale={locale}
                   d={d}
                   schedules={group.schedules}
-                  releasedFace="released"
                   releasedLabel={d.acrBalColReleased}
                   selectedId={selectedDeferred}
                   onSelect={setSelectedDeferred}
@@ -296,7 +294,6 @@ export function AccrualBalancesBoard({ locale }: { locale: Locale }): JSX.Elemen
                   locale={locale}
                   d={d}
                   schedules={group.schedules}
-                  releasedFace="amortized"
                   releasedLabel={d.acrBalColAmortized}
                   selectedId={selectedPrepaid}
                   onSelect={setSelectedPrepaid}

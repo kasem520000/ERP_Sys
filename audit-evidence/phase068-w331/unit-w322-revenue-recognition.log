@@ -1,0 +1,16 @@
+[lane: unit] pnpm test src/modules/accounting/__tests__/revenue-recognition.spec.ts 
+
+> @erp/api@0.1.0 test /home/z/ERP_Sys/apps/api
+> vitest run src/modules/accounting/__tests__/revenue-recognition.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+ ✓ src/modules/accounting/__tests__/revenue-recognition.spec.ts (21 tests) 27ms
+
+ Test Files  1 passed (1)
+      Tests  21 passed (21)
+   Start at  13:47:47
+   Duration  2.04s (transform 1.21s, setup 0ms, collect 1.76s, tests 27ms, environment 0ms, prepare 72ms)
+
+EXIT=0 VERDICT=GREEN(exit=0 summary=0)

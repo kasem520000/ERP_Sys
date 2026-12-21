@@ -1,0 +1,1188 @@
+
+> @erp/api@0.1.0 test:db /home/z/ERP_Sys/apps/api
+> vitest run --config vitest.db.config.ts src/__db__/platform-ops/archival-jobs.db.spec.ts src/__db__/platform-ops/backup-restore-drill.db.spec.ts src/__db__/platform-ops/export-bundle-reconstruction.db.spec.ts src/__db__/platform-ops/finops-allocation.db.spec.ts src/__db__/platform-ops/jobs-console.db.spec.ts src/__db__/platform-ops/quota-engine.db.spec.ts src/__db__/platform-ops/sandbox-expiry.db.spec.ts src/__db__/platform-ops/tenant-ip-allowlist.db.spec.ts src/__db__/platform-ops/auto-drill-sweep.db.spec.ts src/__db__/platform-ops/ops-explain-budgets.db.spec.ts src/__db__/secrets-rotation.db.spec.ts src/__db__/infra/cache-parity.db.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... 
+ok
+
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-21 14:14:25.722 UTC [26732] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-21 14:14:25.722 UTC [26732] LOG:  listening on IPv6 address "::1", port 45807
+2026-12-21 14:14:25.722 UTC [26732] LOG:  listening on IPv4 address "127.0.0.1", port 45807
+
+2026-12-21 14:14:25.723 UTC [26732] LOG:  listening on Unix socket "/tmp/.s.PGSQL.45807"
+
+2026-12-21 14:14:25.724 UTC [26735] LOG:  database system was shut down at 2026-12-21 14:14:25 UTC
+
+2026-12-21 14:14:25.726 UTC [26732] LOG:  database system is ready to accept connections
+
+{"level":30,"time":1797862473779,"service":"erp-api","module":"platform-backups","action":"backup-completed","jobNo":"BK-2026-000001","rows":28,"exportMs":17,"msg":"per-tenant snapshot sealed"}
+{"level":30,"time":1797862473967,"service":"erp-api","module":"platform-backups","action":"drill-record","jobNo":"BK-2026-000002","drillTenantId":"01a298f4-404b-7000-8dce-fe4378ecfb41","rows":28,"restoreMs":51,"verifyMs":96,"totalMs":156,"canonicalSha256":"4000584df935b356996bf24bc8a917c92fdd94ae59c5c636a0063a136e677dd7","sumsParity":true,"msg":"RESTORE DRILL RECORD — restore/verify timings end-to-end with row/sum parity"}
+stdout | src/__db__/platform-ops/backup-restore-drill.db.spec.ts > PHASE-059 W-154 — THE BACKUP/RESTORE SERVICE (H-19 — the recorded drill) > B4 — THE RECORDED DRILL: restore into the fresh sandbox target, verify, record the timings + the zero drift
+=== RESTORE DRILL RECORD (PHASE-059 W-154 — H-19) ===
+source job:              BK-2026-000001
+drill job:              BK-2026-000002
+drill target tenant:    01a298f4-404b-7000-8dce-fe4378ecfb41 (DRILL-BK-2026-000001, SANDBOX, 7-day expiry)
+rows restored:           28
+export phase (source):  17ms
+restore phase:          51ms
+verify phase:            96ms
+end-to-end wall:        156ms
+drift (rows):           0 (0 = faithful)
+canonical digest:       4000584df935b356996bf24bc8a917c92fdd94ae59c5c636a0063a136e677dd7
+sums parity:            true
+verdict:                DRILL PASSED — row/sum parity reconciled
+=========================================================
+
+{"level":50,"time":1797862474022,"service":"erp-api","module":"platform-backups","action":"drill-failed","drillJobId":"01a298f4-4104-7000-b64f-dfc97f7b7f11","err":{"type":"BackupTargetNotFreshError","message":"restore target '01a298f4-4103-7000-b0e0-92aa4fcf6299' already holds catalog data (partners=1) — a restore requires a fresh target","code":"platform_ops/backup-target-not-fresh","name":"BackupTargetNotFreshError"},"msg":"recorded restore drill failed"}
+{"level":30,"time":1797862474057,"service":"erp-api","module":"platform-backups","action":"backup-completed","jobNo":"BK-2026-000005","rows":4,"exportMs":1,"msg":"per-tenant snapshot sealed"}
+{"level":30,"time":1797862474093,"service":"erp-api","module":"platform-backups","action":"drill-record","jobNo":"BK-2026-000006","drillTenantId":"01a298f4-4152-7000-8fff-c949f2554acc","rows":4,"restoreMs":7,"verifyMs":5,"totalMs":20,"canonicalSha256":"9184604f6397ed360d707dd27492d5bfc9d8a4fab66d49452098c25482fdf04f","sumsParity":true,"msg":"RESTORE DRILL RECORD — restore/verify timings end-to-end with row/sum parity"}
+ ✓ src/__db__/platform-ops/backup-restore-drill.db.spec.ts (7 tests) 463ms
+{"level":30,"time":1797862474224,"service":"erp-api","module":"platform-backups","action":"backup-completed","jobNo":"BK-2026-000001","rows":28,"exportMs":6,"msg":"per-tenant snapshot sealed"}
+{"level":30,"time":1797862474234,"service":"erp-api","module":"platform-backups","action":"auto-drill-launched","tenantId":"01a298f4-3fb2-7000-a0a9-0806ac65d4c5","jobNo":"BK-2026-000007","drillTenantId":"01a298f4-41f6-7000-9c94-c792722b7419","msg":"auto-DR verification drill launched"}
+{"level":30,"time":1797862474242,"service":"erp-api","module":"platform-backups","action":"auto-drill-launched","tenantId":"01a298f4-41c1-7000-ad4b-33ae6a706a29","jobNo":"BK-2026-000002","drillTenantId":"01a298f4-4200-7000-94c3-a7158c2454c8","msg":"auto-DR verification drill launched"}
+{"level":30,"time":1797862474332,"service":"erp-api","module":"platform-backups","action":"drill-record","jobNo":"BK-2026-000002","drillTenantId":"01a298f4-4200-7000-94c3-a7158c2454c8","rows":28,"restoreMs":27,"verifyMs":48,"totalMs":83,"canonicalSha256":"c358efff9a9a57bdd28f8c0014fe4178444b35229b995078e3ac9ec4a93627f6","sumsParity":true,"msg":"RESTORE DRILL RECORD — restore/verify timings end-to-end with row/sum parity"}
+stdout | src/__db__/platform-ops/auto-drill-sweep.db.spec.ts > PHASE-059 W-156 — THE AUTO-DR VERIFICATION DRILLS (PL-16 — the scheduled sweep + the drift alerting) > A1 — THE SCHEDULED SWEEP: the latest COMPLETED snapshot drills through the SAME machinery, quiet on success
+=== AUTO-DR DRILL RECORD (PHASE-059 W-156 — PL-16) ===
+tenant:                   01a298f4-41c1-7000-ad4b-33ae6a706a29
+source backup:            BK-2026-000001
+auto drill job:           BK-2026-000002 (created_by NULL, auto=true)
+drill target tenant:      01a298f4-4200-7000-94c3-a7158c2454c8 (SANDBOX)
+rows restored:            28
+restore phase:            27ms
+verify phase:             48ms
+end-to-end wall:          83ms
+drift (rows):             0 (0 = faithful)
+window (days):            7
+verdict:                  SCHEDULED DRILL PASSED — quiet (no alert)
+==========================================================
+
+{"level":30,"time":1797862474382,"service":"erp-api","module":"platform-backups","action":"backup-completed","jobNo":"BK-2026-000001","rows":28,"exportMs":5,"msg":"per-tenant snapshot sealed"}
+{"level":30,"time":1797862474421,"service":"erp-api","module":"platform-backups","action":"auto-drill-launched","tenantId":"01a298f4-41d4-7000-b15d-01a37d860b75","jobNo":"BK-2026-000002","drillTenantId":"01a298f4-42b2-7000-8e42-74cb840cbc0a","msg":"auto-DR verification drill launched"}
+{"level":50,"time":1797862474501,"service":"erp-api","module":"platform-backups","action":"drill-failed","drillJobId":"01a298f4-42b3-7000-857c-232aa0cf9401","err":{"type":"BackupDriftError","message":"restore drift detected: row delta 0, source canonical 8ff2f735ae03177b521f55225dda909c0e6478c860e58364653001039ffcc29b, target canonical 08dbdf86da3e0b35f10d0daf899bfc23c38bf367621df49423961c53e218d268","code":"platform_ops/backup-drift","name":"BackupDriftError"},"msg":"recorded restore drill failed"}
+stdout | src/__db__/platform-ops/auto-drill-sweep.db.spec.ts > PHASE-059 W-156 — THE AUTO-DR VERIFICATION DRILLS (PL-16 — the scheduled sweep + the drift alerting) > A3 — THE DRIFT ALERT: a tampered artifact (the S4 class) fails the drill on the DIGEST arm and alerts CRITICAL under the 'platform' category
+=== AUTO-DRIFT ALERT RECORD (PHASE-059 W-156 — the S4 tamper class) ===
+tenant:                   01a298f4-41d4-7000-b15d-01a37d860b75
+auto drill job:           BK-2026-000002 — FAILED (drift)
+drift (rows):             0 (the digest arm's own catch)
+expected digest:          8ff2f735ae03177b521f55225dda909c0e6478c860e58364653001039ffcc29b
+recorded digest:          08dbdf86da3e0b35f10d0daf899bfc23c38bf367621df49423961c53e218d268
+alert:                    category=platform severity=critical
+dedupe key:               auto-drill-drift-BK-2026-000002
+=================================================================
+
+{"level":30,"time":1797862474527,"service":"erp-api","module":"platform-backups","action":"backup-completed","jobNo":"BK-2026-000001","rows":0,"exportMs":5,"msg":"per-tenant snapshot sealed"}
+{"level":40,"time":1797862474538,"service":"erp-api","module":"files","action":"delete-objects","count":1,"msg":"storage objects deleted (purge)"}
+{"level":30,"time":1797862474554,"service":"erp-api","module":"platform-backups","action":"auto-drill-launched","tenantId":"01a298f4-41db-7000-a9a6-f4b303a48490","jobNo":"BK-2026-000002","drillTenantId":"01a298f4-4338-7000-897f-9718890899cb","msg":"auto-DR verification drill launched"}
+{"level":50,"time":1797862474568,"service":"erp-api","module":"platform-backups","action":"drill-failed","drillJobId":"01a298f4-4338-7001-8dd6-ba1eaac9105f","err":{"type":"NoSuchKey","message":"The specified key does not exist.","$fault":"client","$metadata":{"httpStatusCode":404,"attempts":1,"totalRetryDelay":0},"name":"NoSuchKey","Code":"NoSuchKey","Key":"01a298f4-41db-7000-a9a6-f4b303a48490/backup_snapshot/01a298f4-4319-7000-9a4a-ab7ee10cf65f/BK-2026-000001.snapshot.json"},"msg":"recorded restore drill failed"}
+{"level":30,"time":1797862474671,"service":"erp-api","module":"platform-backups","action":"drill-record","jobNo":"BK-2026-000003","drillTenantId":"01a298f4-4351-7000-a991-d0a2bccb898c","rows":28,"restoreMs":34,"verifyMs":47,"totalMs":88,"canonicalSha256":"c358efff9a9a57bdd28f8c0014fe4178444b35229b995078e3ac9ec4a93627f6","sumsParity":true,"msg":"RESTORE DRILL RECORD — restore/verify timings end-to-end with row/sum parity"}
+ ✓ src/__db__/platform-ops/auto-drill-sweep.db.spec.ts (6 tests) 511ms
+{"level":30,"time":1797862475024,"service":"erp-api","module":"platform-exports","action":"export-completed","jobNo":"EXP-2026-000001","rows":29,"format":"BOTH","msg":"the portability bundle sealed"}
+{"level":30,"time":1797862475130,"service":"erp-api","module":"platform-exports","action":"reconstruction-record","targetTenantId":"01a298f4-4530-7000-b208-c7b0134cab0d","rows":29,"restoreMs":49,"verifyMs":21,"canonicalSha256":"5ac8f4730e7ce1786071213ffad786f2c9fc311523e53dd6b3297d036d75d288","sumsParity":true,"driftRowCount":0,"msg":"EXPORT RECONSTRUCTION RECORD — the fresh-tenant rebuild reconciled"}
+stdout | src/__db__/platform-ops/export-bundle-reconstruction.db.spec.ts > PHASE-059 W-155 — THE EXPORT BUNDLE + THE RECONSTRUCTION (TB-32) > X3 — THE RECONSTRUCTION DRILL (TB-32): a FRESH tenant rebuilt from the bundle, reconciled against the register's own evidence
+=== EXPORT RECONSTRUCTION RECORD (PHASE-059 W-155 — TB-32) ===
+source job:              EXP-2026-000001 (BOTH)
+rebuilt tenant:         01a298f4-4530-7000-b208-c7b0134cab0d (fresh, from the bundle's machine rows)
+rows rebuilt:            29
+entity-counts parity:    21 classes reconciled against the register's own evidence
+canonical digest:        5ac8f4730e7ce1786071213ffad786f2c9fc311523e53dd6b3297d036d75d288 (== the bundle's own)
+sums parity:             true (credit_limit 15000.2500 · journal 1357.8000)
+verdict:                 RECONSTRUCTION PASSED — TB-32 closed on evidence
+=========================================================
+
+{"level":30,"time":1797862475315,"service":"erp-api","module":"platform-exports","action":"export-completed","jobNo":"EXP-2026-000004","rows":29,"format":"CSV","msg":"the portability bundle sealed"}
+ ✓ src/__db__/platform-ops/export-bundle-reconstruction.db.spec.ts (5 tests) 540ms
+{"level":30,"time":1797862476888,"service":"erp-api","module":"platform-finops","action":"finops-ingested","source":"aws-2026-11","lines":5,"inserted":5,"skipped":0,"msg":"the billing export ingested"}
+{"level":30,"time":1797862476895,"service":"erp-api","module":"platform-finops","action":"finops-ingested","source":"aws-2026-11","lines":2,"inserted":0,"skipped":2,"msg":"the billing export ingested"}
+{"level":30,"time":1797862476898,"service":"erp-api","module":"platform-finops","action":"finops-ingested","source":"aws-2026-11-r1","lines":2,"inserted":2,"skipped":0,"msg":"the billing export ingested"}
+ ✓ src/__db__/platform-ops/finops-allocation.db.spec.ts (7 tests) 166ms
+ ✓ src/__db__/platform-ops/ops-explain-budgets.db.spec.ts (9 tests) 471ms
+{"level":30,"time":1797862501408,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1797862501588,"service":"erp-api","module":"notifications","channel":"fcm","disabled":true,"msg":"fcm channel DISABLED (FCM_CREDENTIALS unset) — pushes are logged + dropped as ok:false"}
+{"level":30,"time":1797862502235,"service":"erp-api","module":"http","correlation_id":"01a298f4-aeaa-7000-b44f-252dab0d4940","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":177,"msg":"request completed"}
+{"level":30,"time":1797862502392,"service":"erp-api","module":"http","correlation_id":"01a298f4-af63-7000-9d6e-942d7886de77","action":"request","method":"POST","path":"/api/v1/identity/sessions","status":200,"duration_ms":149,"msg":"request completed"}
+{"level":30,"time":1797862502409,"service":"erp-api","module":"http","correlation_id":"01a298f4-affb-7000-9b13-d64d4164701a","action":"request","method":"GET","path":"/api/v1/tenancy/ip-allowlist","status":200,"duration_ms":14,"msg":"request completed"}
+{"level":30,"time":1797862502425,"service":"erp-api","module":"http","correlation_id":"01a298f4-b00b-7000-8af7-138f281537ef","action":"request","method":"PUT","path":"/api/v1/tenancy/ip-allowlist","status":200,"duration_ms":14,"msg":"request completed"}
+{"level":30,"time":1797862502431,"service":"erp-api","module":"http","correlation_id":"01a298f4-b01c-7000-adbd-81df033bf6a2","action":"request","method":"PUT","path":"/api/v1/tenancy/ip-allowlist","status":403,"duration_ms":3,"msg":"request completed"}
+{"level":30,"time":1797862502462,"service":"erp-api","module":"http","correlation_id":"01a298f4-b021-7000-8f09-bd1b204ec94b","action":"request","method":"PUT","path":"/api/v1/tenancy/ip-allowlist","status":422,"duration_ms":29,"msg":"request completed"}
+{"level":30,"time":1797862502471,"service":"erp-api","module":"http","correlation_id":"01a298f4-b040-7000-89a8-f0e06fc51de3","action":"request","method":"PUT","path":"/api/v1/tenancy/ip-allowlist","status":422,"duration_ms":7,"msg":"request completed"}
+{"level":30,"time":1797862502480,"service":"erp-api","module":"http","correlation_id":"01a298f4-b049-7000-b5c7-06a03d954818","action":"request","method":"PUT","path":"/api/v1/tenancy/ip-allowlist","status":422,"duration_ms":7,"msg":"request completed"}
+{"level":30,"time":1797862502488,"service":"erp-api","module":"http","correlation_id":"01a298f4-b051-7000-9895-9e82c3d54be8","action":"request","method":"GET","path":"/api/v1/tenancy/ip-allowlist","status":200,"duration_ms":7,"msg":"request completed"}
+{"level":30,"time":1797862502498,"service":"erp-api","module":"http","correlation_id":"01a298f4-b05a-7000-af0d-1a048783111d","action":"request","method":"GET","path":"/api/v1/tenancy/profile","status":200,"duration_ms":8,"msg":"request completed"}
+{"level":30,"time":1797862502502,"service":"erp-api","module":"http","correlation_id":"01a298f4-b063-7000-9ae4-cb52c28fd022","action":"request","method":"GET","path":"/api/v1/tenancy/profile","status":403,"duration_ms":3,"msg":"request completed"}
+{"level":30,"time":1797862502505,"service":"erp-api","module":"http","correlation_id":"01a298f4-b068-7000-88ad-7017a146f4b9","action":"request","method":"GET","path":"/api/v1/public/plans","status":200,"duration_ms":1,"msg":"request completed"}
+{"level":30,"time":1797862502517,"service":"erp-api","module":"http","correlation_id":"01a298f4-b06a-7000-a530-6d485d3ad0da","action":"request","method":"GET","path":"/api/v1/tenancy/profile","status":401,"duration_ms":10,"msg":"request completed"}
+{"level":30,"time":1797862502525,"service":"erp-api","module":"http","correlation_id":"01a298f4-b076-7000-af88-4fece948d0f7","action":"request","method":"GET","path":"/api/v1/tenancy/profile","status":200,"duration_ms":7,"msg":"request completed"}
+{"level":30,"time":1797862502537,"service":"erp-api","module":"http","correlation_id":"01a298f4-b07f-7000-baf7-f7c58877ec50","action":"request","method":"PUT","path":"/api/v1/tenancy/ip-allowlist","status":200,"duration_ms":10,"msg":"request completed"}
+{"level":30,"time":1797862502549,"service":"erp-api","module":"http","correlation_id":"01a298f4-b08c-7000-b56f-cae35fdcecf9","action":"request","method":"PUT","path":"/api/v1/tenancy/ip-allowlist","status":200,"duration_ms":9,"msg":"request completed"}
+{"level":30,"time":1797862502555,"service":"erp-api","module":"http","correlation_id":"01a298f4-b096-7000-9920-5e9209ad08aa","action":"request","method":"GET","path":"/api/v1/tenancy/profile","status":200,"duration_ms":5,"msg":"request completed"}
+{"level":30,"time":1797862502567,"service":"erp-api","module":"http","correlation_id":"01a298f4-b09d-7000-b7a5-5bef1e5da23f","action":"request","method":"PUT","path":"/api/v1/tenancy/ip-allowlist","status":200,"duration_ms":10,"msg":"request completed"}
+2026-12-21 14:15:02.576 UTC [26833] ERROR:  new row for relation "tenant_ip_allowlists" violates check constraint "ck_tenant_ip_allowlists_ipv4_shape"
+2026-12-21 14:15:02.576 UTC [26833] DETAIL:  Failing row contains (01a298f4-b0af-7000-89cb-eaa043beb8dc, 01a298f4-aa34-7000-84cd-46f776e1327f, 2026-12-21 14:15:02.575817+00, 2026-12-21 14:15:02.575817+00, 1, null, null, 10.0.0.0/8, null, null).
+2026-12-21 14:15:02.576 UTC [26833] STATEMENT:  INSERT INTO tenant_ip_allowlists (id, tenant_id, ip_address)
+	         VALUES ($1, $2, '10.0.0.0/8')
+
+2026-12-21 14:15:02.577 UTC [26833] ERROR:  duplicate key value violates unique constraint "uq_tenant_ip_allowlists_tenant_ip"
+2026-12-21 14:15:02.577 UTC [26833] DETAIL:  Key (tenant_id, ip_address)=(01a298f4-aa34-7000-84cd-46f776e1327f, 192.0.2.44) already exists.
+2026-12-21 14:15:02.577 UTC [26833] STATEMENT:  INSERT INTO tenant_ip_allowlists (id, tenant_id, ip_address)
+	         VALUES ($1, $2, $3)
+
+{"level":30,"time":1797862502733,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ✓ src/__db__/platform-ops/tenant-ip-allowlist.db.spec.ts (6 tests) 1997ms
+ ✓ src/__db__/platform-ops/quota-engine.db.spec.ts (7 tests) 195ms
+2026-12-21 14:15:03.072 UTC [26844] FATAL:  password authentication failed for user "erp_app"
+2026-12-21 14:15:03.072 UTC [26844] DETAIL:  Password does not match for user "erp_app".
+	Connection matched file "/tmp/erp-api-testdb/pg_hba.conf" line 115: "host    all             all             127.0.0.1/32            password"
+
+stdout | src/__db__/secrets-rotation.db.spec.ts
+[secrets-rotation-drill] timings (ms): {"s01-db-app-credentials":32,"s03-identity-envelope":2,"s11-webhook-signer":1,"s10-certificate-rotation":204}
+
+ ✓ src/__db__/secrets-rotation.db.spec.ts (5 tests) 242ms
+{"level":30,"time":1797862503370,"service":"erp-api","module":"platform-archival","action":"archival-completed","jobNo":"ARC-2026-000001","rows":3,"msg":"the cold bundle sealed"}
+ ✓ src/__db__/platform-ops/archival-jobs.db.spec.ts (5 tests) 77ms
+{"level":30,"time":1797862503599,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1797862503647,"service":"erp-api","module":"notifications","channel":"fcm","disabled":true,"msg":"fcm channel DISABLED (FCM_CREDENTIALS unset) — pushes are logged + dropped as ok:false"}
+{"level":30,"time":1797862503652,"service":"erp-api","module":"notifications","template":"login_notification","correlation_id":"01a298f4-aeaa-7000-b44f-252dab0d4940","msg":"email delivered"}
+2026-12-21 14:15:04.509 UTC [26847] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:04.509 UTC [26847] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:04.509 UTC [26847] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862504510,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-b83a-7000-ae41-51c25f8ebdb9,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:15:04.515 UTC [26854] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:04.515 UTC [26854] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:04.515 UTC [26854] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862504516,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-b83f-7000-a067-4de94e31d96f,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:15:04.590 UTC [26854] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:04.590 UTC [26854] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:04.590 UTC [26854] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+2026-12-21 14:15:04.590 UTC [26847] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:04.590 UTC [26847] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:04.590 UTC [26847] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862504591,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-b88e-7000-afcb-eca72fc62684,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+{"level":40,"time":1797862504591,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-b88e-7001-a803-492494b02927,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:15:04.605 UTC [26847] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:04.605 UTC [26847] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:04.605 UTC [26847] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+2026-12-21 14:15:04.606 UTC [26854] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:04.606 UTC [26854] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:04.606 UTC [26854] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862504606,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-b89d-7000-98a5-6744ea030fc0,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+{"level":40,"time":1797862504606,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-b89d-7001-84d8-1a3a04cd517c,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:15:04.645 UTC [26854] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:04.645 UTC [26854] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:04.645 UTC [26854] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+2026-12-21 14:15:04.645 UTC [26847] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:04.645 UTC [26847] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:04.645 UTC [26847] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862504645,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-b8c4-7000-a525-dd5e0fdb79a3,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+{"level":40,"time":1797862504645,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-b8c4-7001-affa-7e35ff761830,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:15:04.656 UTC [26847] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:04.656 UTC [26847] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:04.656 UTC [26847] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+2026-12-21 14:15:04.656 UTC [26854] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:04.656 UTC [26854] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:04.656 UTC [26854] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862504657,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-b8d0-7000-bc6e-c233f7e69fc1,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+{"level":40,"time":1797862504657,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-b8d0-7001-a36c-f06db2d3f79d,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:15:04.692 UTC [26854] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:04.692 UTC [26854] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:04.692 UTC [26854] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+2026-12-21 14:15:04.692 UTC [26847] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:04.692 UTC [26847] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:04.692 UTC [26847] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862504692,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-b8f3-7000-aff8-12f8fddf00c2,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+{"level":40,"time":1797862504692,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-b8f3-7001-8565-9ec0762bd94f,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:15:04.703 UTC [26847] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:04.703 UTC [26847] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:04.703 UTC [26847] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+2026-12-21 14:15:04.703 UTC [26854] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:04.703 UTC [26854] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:04.703 UTC [26854] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862504704,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-b8ff-7001-8b71-133b5a4aab7e,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+{"level":40,"time":1797862504704,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-b8ff-7000-aef6-9d08beb18cc6,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:15:04.749 UTC [26847] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:04.749 UTC [26847] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:04.749 UTC [26847] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+2026-12-21 14:15:04.749 UTC [26854] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:04.749 UTC [26854] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:04.749 UTC [26854] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862504749,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-b92c-7000-b6e1-aa4fb71c9e6d,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+{"level":40,"time":1797862504749,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-b92c-7001-a910-e7554b73167e,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:15:04.761 UTC [26854] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:04.761 UTC [26854] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:04.761 UTC [26854] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+2026-12-21 14:15:04.761 UTC [26847] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:04.761 UTC [26847] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:04.761 UTC [26847] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862504761,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-b939-7001-8690-4b2d220a4490,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+{"level":40,"time":1797862504762,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-b939-7000-9634-c018a031e998,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:15:04.794 UTC [26854] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:04.794 UTC [26854] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:04.794 UTC [26854] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+2026-12-21 14:15:04.794 UTC [26847] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:04.794 UTC [26847] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:04.794 UTC [26847] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862504795,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-b95a-7000-99b5-02390eaea8bf,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+{"level":40,"time":1797862504795,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-b95a-7001-bca3-423eb03f1301,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:15:04.820 UTC [26847] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:04.820 UTC [26847] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:04.820 UTC [26847] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+2026-12-21 14:15:04.820 UTC [26854] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:04.820 UTC [26854] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:04.820 UTC [26854] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862504820,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-b973-7000-9bd2-357e594b79f1,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+{"level":40,"time":1797862504820,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-b973-7001-b044-f58de1a00b2e,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:15:04.860 UTC [26854] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:04.860 UTC [26854] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:04.860 UTC [26854] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+2026-12-21 14:15:04.860 UTC [26847] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:04.860 UTC [26847] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:04.860 UTC [26847] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862504861,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-b99c-7000-9877-b05d0402225a,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+{"level":40,"time":1797862504861,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-b99c-7001-8ecd-173207e0eee2,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:15:04.871 UTC [26847] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:04.871 UTC [26847] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:04.871 UTC [26847] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+2026-12-21 14:15:04.871 UTC [26854] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:04.871 UTC [26854] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:04.871 UTC [26854] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862504872,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-b9a7-7000-9cfe-267a222c0b84,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+{"level":40,"time":1797862504872,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-b9a7-7001-972f-86a709c95a47,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:15:04.895 UTC [26854] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:04.895 UTC [26854] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:04.895 UTC [26854] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+2026-12-21 14:15:04.895 UTC [26847] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:04.895 UTC [26847] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:04.895 UTC [26847] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862504896,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-b9bf-7000-b67b-67595fa78a29,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+{"level":40,"time":1797862504896,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-b9bf-7001-8b40-d659f401f581,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:15:04.923 UTC [26847] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:04.923 UTC [26847] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:04.923 UTC [26847] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+2026-12-21 14:15:04.923 UTC [26854] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:04.923 UTC [26854] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:04.923 UTC [26854] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862504923,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-b9da-7001-a497-c854f33506bf,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+{"level":40,"time":1797862504923,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-b9da-7002-9f7c-af1717f2cf1b,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:15:04.942 UTC [26854] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:04.942 UTC [26854] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:04.942 UTC [26854] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+2026-12-21 14:15:04.943 UTC [26847] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:04.943 UTC [26847] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:04.943 UTC [26847] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862504943,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-b9ee-7000-bb8b-ab3d9d316bc2,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+{"level":40,"time":1797862504943,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-b9ee-7001-b8c1-b77ac701bb2f,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+{"level":40,"time":1797862504978,"service":"erp-api","module":"tenancy-lifecycle","tenant_id":"01a298f4-b64b-7000-98f3-52bfb054b9cb","killed_sessions":0,"msg":"tenant suspended"}
+{"level":40,"time":1797862505538,"service":"erp-api","module":"platform-sandbox-expiry","tenant_id":"01a298f4-b64b-7000-98f3-52bfb054b9cb","rows":1694,"storage_objects":0,"msg":"sandbox demo data purged (the offboarding substrate)"}
+{"level":30,"time":1797862505538,"service":"erp-api","module":"platform-sandbox-expiry","checked":1,"suspended":1,"notified":1,"demoDataPurged":1,"cleanupSkipped":0,"failed":0,"action":"sandbox-expiry-sweep","msg":"sandbox expiry sweep complete"}
+{"level":30,"time":1797862505649,"service":"erp-api","module":"notifications","template":"login_notification","correlation_id":"01a298f4-af63-7000-9d6e-942d7886de77","msg":"email delivered"}
+2026-12-21 14:15:06.081 UTC [26847] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:06.081 UTC [26847] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:06.081 UTC [26847] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+2026-12-21 14:15:06.081 UTC [26854] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:06.081 UTC [26854] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:06.081 UTC [26854] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862506082,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-be61-7000-bfd0-2a363030fb99,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+{"level":40,"time":1797862506082,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-be61-7001-a067-92168fff407a,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:15:06.155 UTC [26854] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:06.155 UTC [26854] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:06.155 UTC [26854] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+2026-12-21 14:15:06.155 UTC [26847] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:06.155 UTC [26847] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:06.155 UTC [26847] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862506155,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-beaa-7000-af1f-9b850da878c9,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+{"level":40,"time":1797862506155,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-beab-7000-ba58-ffc4d58372ed,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:15:06.165 UTC [26847] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:06.165 UTC [26847] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:06.165 UTC [26847] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+2026-12-21 14:15:06.165 UTC [26854] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:06.165 UTC [26854] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:06.165 UTC [26854] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862506166,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-beb5-7001-b710-2e623b71b9a3,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+{"level":40,"time":1797862506166,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-beb5-7000-becd-bd307c57fa6f,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:15:06.229 UTC [26847] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:06.229 UTC [26847] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:06.229 UTC [26847] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+2026-12-21 14:15:06.229 UTC [26854] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:06.229 UTC [26854] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:06.229 UTC [26854] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862506230,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-bef5-7000-b467-7730f4a61197,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+{"level":40,"time":1797862506230,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-bef5-7001-ad0e-ba9e1149bf23,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:15:06.240 UTC [26854] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:06.240 UTC [26854] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:06.240 UTC [26854] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+2026-12-21 14:15:06.241 UTC [26847] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:06.241 UTC [26847] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:06.241 UTC [26847] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862506242,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-bf00-7001-8f71-5d236ce61f66,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+{"level":40,"time":1797862506242,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-bf00-7000-a93e-9c62cff276d3,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:15:06.273 UTC [26854] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:06.273 UTC [26854] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:06.273 UTC [26854] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+2026-12-21 14:15:06.274 UTC [26847] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:06.274 UTC [26847] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:06.274 UTC [26847] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862506274,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-bf21-7000-afd7-2c7a64d3eb37,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+{"level":40,"time":1797862506274,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-bf21-7001-8a42-305ebb912115,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:15:06.284 UTC [26847] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:06.284 UTC [26847] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:06.284 UTC [26847] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+2026-12-21 14:15:06.284 UTC [26854] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:06.284 UTC [26854] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:06.284 UTC [26854] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862506284,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-bf2b-7000-a5b6-23719828ad20,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+{"level":40,"time":1797862506285,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-bf2c-7000-a607-eb1196eff0ee,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:15:06.330 UTC [26854] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:06.330 UTC [26854] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:06.330 UTC [26854] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+2026-12-21 14:15:06.331 UTC [26847] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:06.331 UTC [26847] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:06.331 UTC [26847] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862506331,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-bf5a-7000-a1e0-af475a0e625b,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+{"level":40,"time":1797862506332,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-bf5b-7000-a762-26d34baa9642,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:15:06.343 UTC [26847] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:06.343 UTC [26847] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:06.343 UTC [26847] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+2026-12-21 14:15:06.343 UTC [26854] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:06.343 UTC [26854] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:06.343 UTC [26854] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862506343,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-bf66-7000-acd3-57272d86c391,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+{"level":40,"time":1797862506344,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-bf67-7000-91e4-388b79af68c3,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:15:06.381 UTC [26854] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:06.381 UTC [26854] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:06.381 UTC [26854] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+2026-12-21 14:15:06.381 UTC [26847] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:06.381 UTC [26847] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:06.381 UTC [26847] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862506381,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-bf8d-7000-beb5-807f2b505f2e,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+{"level":40,"time":1797862506382,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-bf8d-7001-955b-06bbc2bf9d5b,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:15:06.393 UTC [26847] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:06.393 UTC [26847] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:06.393 UTC [26847] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+2026-12-21 14:15:06.393 UTC [26854] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:06.393 UTC [26854] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:06.393 UTC [26854] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862506393,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-bf97-7000-9257-413236c0a4a1,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+{"level":40,"time":1797862506394,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-bf98-7000-b9b1-6e223a50a8f0,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:15:06.432 UTC [26854] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:06.432 UTC [26854] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:06.432 UTC [26854] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+2026-12-21 14:15:06.432 UTC [26847] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:06.432 UTC [26847] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:06.432 UTC [26847] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862506432,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-bfbf-7000-ba2c-fa8ef3d78435,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+{"level":40,"time":1797862506432,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-bfc0-7000-9ed1-b8fa940a6b51,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:15:06.442 UTC [26847] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:06.442 UTC [26847] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:06.442 UTC [26847] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+2026-12-21 14:15:06.442 UTC [26854] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:06.442 UTC [26854] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:06.442 UTC [26854] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862506442,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-bfc9-7000-b68a-ab9905b4fa4a,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+{"level":40,"time":1797862506443,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-bfc9-7001-9895-d11eeca6d9a0,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:15:06.464 UTC [26854] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:06.464 UTC [26854] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:06.464 UTC [26854] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+2026-12-21 14:15:06.464 UTC [26847] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:06.464 UTC [26847] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:06.464 UTC [26847] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862506464,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-bfdf-7001-b280-13deacd95b2e,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+{"level":40,"time":1797862506465,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-bfdf-7002-b494-55c61418955c,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:15:06.480 UTC [26847] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:06.480 UTC [26847] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:06.480 UTC [26847] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+2026-12-21 14:15:06.480 UTC [26854] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:06.480 UTC [26854] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:06.480 UTC [26854] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862506481,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-bff0-7000-b176-82c15a35672c,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+{"level":40,"time":1797862506481,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-bff0-7001-ad34-0f8bac74148d,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:15:06.502 UTC [26854] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:06.502 UTC [26854] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:06.502 UTC [26854] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+2026-12-21 14:15:06.502 UTC [26847] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:06.502 UTC [26847] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:06.502 UTC [26847] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862506502,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-c005-7001-b49c-bec0f744ec12,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+{"level":40,"time":1797862506502,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-c005-7002-8ba3-af0cbaffe63e,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+{"level":40,"time":1797862506546,"service":"erp-api","module":"tenancy-lifecycle","tenant_id":"01a298f4-bcec-7000-80ed-a5840ea910b0","killed_sessions":0,"msg":"tenant suspended"}
+{"level":40,"time":1797862506548,"service":"erp-api","module":"platform-sandbox-expiry","tenant_id":"01a298f4-bcec-7000-80ed-a5840ea910b0","msg":"sandbox demo-data cleanup skipped: MIGRATE_DATABASE_URL is not configured"}
+{"level":30,"time":1797862506548,"service":"erp-api","module":"platform-sandbox-expiry","checked":1,"suspended":1,"notified":1,"demoDataPurged":0,"cleanupSkipped":1,"failed":0,"action":"sandbox-expiry-sweep","msg":"sandbox expiry sweep complete"}
+2026-12-21 14:15:07.271 UTC [26847] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:07.271 UTC [26847] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:07.271 UTC [26847] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+2026-12-21 14:15:07.271 UTC [26854] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:07.271 UTC [26854] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:07.271 UTC [26854] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862507272,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-c307-7000-9436-ce2ab946f6ac,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+{"level":40,"time":1797862507272,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-c307-7001-bf92-cb929d7bf24f,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:15:07.365 UTC [26854] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:07.365 UTC [26854] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:07.365 UTC [26854] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+2026-12-21 14:15:07.365 UTC [26847] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:07.365 UTC [26847] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:07.365 UTC [26847] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862507365,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-c364-7000-8a6f-77026f8501ea,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+{"level":40,"time":1797862507366,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-c365-7000-ae36-ff0bfcdfe6b9,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:15:07.376 UTC [26847] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:07.376 UTC [26847] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:07.376 UTC [26847] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+2026-12-21 14:15:07.376 UTC [26854] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:07.376 UTC [26854] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:07.376 UTC [26854] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862507376,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-c36f-7000-add8-8fe64c47d8f4,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+{"level":40,"time":1797862507377,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-c370-7000-bf3a-d9554eefea2a,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:15:07.408 UTC [26854] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:07.408 UTC [26854] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:07.408 UTC [26854] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+2026-12-21 14:15:07.408 UTC [26847] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:07.408 UTC [26847] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:07.408 UTC [26847] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862507408,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-c38f-7000-9850-a1391c9f3d9c,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+{"level":40,"time":1797862507409,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-c38f-7001-9261-80c0c75ef989,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:15:07.422 UTC [26847] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:07.422 UTC [26847] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:07.422 UTC [26847] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+2026-12-21 14:15:07.422 UTC [26854] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:07.422 UTC [26854] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:07.422 UTC [26854] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862507423,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-c39e-7000-b558-cba2e0c4e796,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+{"level":40,"time":1797862507423,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-c39e-7001-b0dd-196585545237,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:15:07.464 UTC [26847] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:07.464 UTC [26847] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:07.464 UTC [26847] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+2026-12-21 14:15:07.464 UTC [26854] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:07.464 UTC [26854] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:07.464 UTC [26854] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862507465,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-c3c7-7001-a7c9-e0a385811bed,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+{"level":40,"time":1797862507465,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-c3c7-7000-b87b-51603e869184,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:15:07.492 UTC [26854] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:07.492 UTC [26854] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:07.492 UTC [26854] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+2026-12-21 14:15:07.493 UTC [26847] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:07.493 UTC [26847] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:07.493 UTC [26847] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862507493,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-c3e4-7000-8d94-1645d3ce53dc,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+{"level":40,"time":1797862507494,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-c3e4-7002-9123-2c5aedc08e7f,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:15:07.580 UTC [26847] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:07.580 UTC [26847] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:07.580 UTC [26847] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+2026-12-21 14:15:07.581 UTC [26854] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:07.581 UTC [26854] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:07.581 UTC [26854] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862507581,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-c43c-7000-a41d-bd82e6c85181,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+{"level":40,"time":1797862507581,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-c43c-7001-9020-284ddf38e577,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:15:07.629 UTC [26854] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:07.629 UTC [26854] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:07.629 UTC [26854] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+2026-12-21 14:15:07.630 UTC [26847] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:07.630 UTC [26847] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:07.630 UTC [26847] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862507631,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-c46d-7000-aec8-eacd1e3341bb,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+{"level":40,"time":1797862507631,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-c46e-7000-b32a-44cb906c8c54,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:15:07.682 UTC [26854] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:07.682 UTC [26854] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:07.682 UTC [26854] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862507683,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-c4a2-7000-852a-7a271d560ca3,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:15:07.685 UTC [26847] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:07.685 UTC [26847] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:07.685 UTC [26847] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862507686,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-c4a4-7000-839b-fc5d609ea836,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:15:07.703 UTC [26854] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:07.703 UTC [26854] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:07.703 UTC [26854] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862507703,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-c4b6-7000-a367-97b43ec43601,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:15:07.705 UTC [26847] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:07.705 UTC [26847] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:07.705 UTC [26847] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862507705,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-c4b8-7000-8739-5059e837f538,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:15:07.750 UTC [26847] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:07.750 UTC [26847] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:07.750 UTC [26847] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+2026-12-21 14:15:07.750 UTC [26854] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:07.750 UTC [26854] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:07.750 UTC [26854] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862507750,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-c4e5-7000-8232-e91a58f5bfd4,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+{"level":40,"time":1797862507751,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-c4e6-7000-b9cb-d38bb2faae91,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:15:07.760 UTC [26854] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:07.760 UTC [26854] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:07.760 UTC [26854] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+2026-12-21 14:15:07.760 UTC [26847] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:07.760 UTC [26847] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:07.760 UTC [26847] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862507760,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-c4ef-7000-8fc0-7daf27ca4ac9,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+{"level":40,"time":1797862507760,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-c4ef-7001-a5b7-2a271a5786af,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:15:07.778 UTC [26847] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:07.778 UTC [26847] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:07.778 UTC [26847] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+2026-12-21 14:15:07.778 UTC [26854] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:07.778 UTC [26854] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:07.778 UTC [26854] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862507778,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-c502-7000-9ee4-71aff589a557,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+{"level":40,"time":1797862507779,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-c502-7001-8e19-5f47a976bb16,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:15:07.793 UTC [26854] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:07.793 UTC [26854] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:07.793 UTC [26854] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+2026-12-21 14:15:07.794 UTC [26847] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:07.794 UTC [26847] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:07.794 UTC [26847] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862507794,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-c511-7001-af3b-db1d8734f56b,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+{"level":40,"time":1797862507794,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-c511-7002-a184-ecc5ee7c1ecb,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+2026-12-21 14:15:07.825 UTC [26847] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:07.825 UTC [26847] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:07.825 UTC [26847] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+2026-12-21 14:15:07.825 UTC [26854] ERROR:  insert or update on table "usage_counters" violates foreign key constraint "usage_counters_tenant_id_fkey"
+2026-12-21 14:15:07.825 UTC [26854] DETAIL:  Key is not present in table "tenants".
+2026-12-21 14:15:07.825 UTC [26854] STATEMENT:  
+	    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)
+	    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)
+	    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE
+	      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1
+	  
+
+{"level":40,"time":1797862507826,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-c531-7001-8357-2f9ecde9a033,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+{"level":40,"time":1797862507826,"service":"erp-api","module":"billing-usage","err":"Error: Failed query: \n    INSERT INTO usage_counters (id, tenant_id, counter_key, period, value)\n    VALUES ($1, erp.current_tenant_id(), $2, $3, $4)\n    ON CONFLICT (tenant_id, counter_key, period) DO UPDATE\n      SET value = EXCLUDED.value, updated_at = now(), version = usage_counters.version + 1\n  \nparams: 01a298f4-c531-7002-a65e-d74aaab50bc0,documents_per_month,2026-12,1","msg":"document counter bump failed (repair rides the daily pass)"}
+{"level":30,"time":1797862507867,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ✓ src/__db__/platform-ops/sandbox-expiry.db.spec.ts (5 tests) 4428ms
+   ✓ PHASE-059 W-161 — the sandbox auto-expiry sweep (D-09's three acts) > E1 — an expired sandbox: the rule-6 suspend + the platform notice + the demo-data cleanup through the substrate  1689ms
+   ✓ PHASE-059 W-161 — the sandbox auto-expiry sweep (D-09's three acts) > E3 — THE HONEST DEGRADATION: no MIGRATE_DATABASE_URL → the suspend + the notice stand, the data waits  1008ms
+   ✓ PHASE-059 W-161 — the sandbox auto-expiry sweep (D-09's three acts) > E5 — THE 040 FENCE: an un-expired sandbox stays ACTIVE with its demo data intact  1287ms
+{"level":30,"time":1797862507980,"service":"erp-api","module":"jobs","action":"boss-started","msg":"pg-boss queue client started"}
+{"level":30,"time":1797862511095,"service":"erp-api","module":"jobs","action":"boss-stopped","msg":"pg-boss queue client stopped"}
+ ✓ src/__db__/platform-ops/jobs-console.db.spec.ts (5 tests) 3136ms
+ ✓ src/__db__/infra/cache-parity.db.spec.ts (3 tests) 71ms
+
+ Test Files  12 passed (12)
+      Tests  70 passed (70)
+   Start at  14:14:24
+   Duration  46.55s (transform 19.23s, setup 0ms, collect 27.60s, tests 12.30s, environment 0ms, prepare 53ms)
+
+2026-12-21 14:15:11.226 UTC [26732] LOG:  received fast shutdown request
+
+2026-12-21 14:15:11.226 UTC [26732] LOG:  aborting any active transactions
+2026-12-21 14:15:11.226 UTC [26873] FATAL:  terminating connection due to administrator command
+2026-12-21 14:15:11.227 UTC [26871] FATAL:  terminating connection due to administrator command
+2026-12-21 14:15:11.227 UTC [26732] LOG:  background worker "logical replication launcher" (PID 26738) exited with exit code 1
+
+(node:26791) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:26791) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-12-21 14:15:11.238 UTC [26874] FATAL:  terminating connection due to administrator command
+2026-12-21 14:15:11.240 UTC [26733] LOG:  shutting down
+2026-12-21 14:15:11.240 UTC [26733] LOG:  checkpoint starting: shutdown immediate
+
+2026-12-21 14:15:11.287 UTC [26733] LOG:  checkpoint complete: wrote 6336 buffers (38.7%); 0 WAL file(s) added, 0 removed, 4 recycled; write=0.030 s, sync=0.017 s, total=0.047 s; sync files=4884, longest=0.001 s, average=0.001 s; distance=67409 kB, estimate=67409 kB; lsn=0/56B2D00, redo lsn=0/56B2D00
+
+2026-12-21 14:15:11.300 UTC [26732] LOG:  database system is shut down
+
+EXIT=0 VERDICT=GREEN(exit=0 summary=0)
