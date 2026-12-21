@@ -216,6 +216,23 @@ const SEED_PATHS = [
   // the 494-era union — the W-134 mirror class, fixed in the same
   // increment, never a latent lag.]
   join(process.cwd(), "migrations", "0265_ifrs_ownership_grants.sql"),
+  // PHASE-068 (W-319 — T-01, the foundation wave, dated 2026-12-21):
+  // 0270 seeds the NINE accrual & recurring-commerce keys (matrix
+  // §3.44; 503 → 512) — accounting.schedules.manage ·
+  // accounting.schedules.post · accounting.accruals.manage ·
+  // sales.recurring.manage · sales.standing-orders.manage ·
+  // sales.subscriptions.manage · sales.usage.manage ·
+  // sales.contract-balances.read · accounting.allocation.read. Role
+  // grants: the owner template holds ALL NINE; the accountant ALL
+  // NINE (no SoD key this family — the posting rides the standing
+  // accounting keys); the sales template the FOUR sales.* manage
+  // keys (the matrix sales.commissions.manage namespace precedent);
+  // the viewer template the TWO read keys (the 066
+  // ifrs.disclosures.read precedent class). The SAME-increment copy
+  // extension (the W-134 mirror class carried by construction: the
+  // CLI's copy and this spec's copy extend in the same change, never
+  // a re-learned lesson).
+  join(process.cwd(), "migrations", "0270_accrual_recurring_grants.sql"),
 ] as const;
 
 const matrixMarkdown = readFileSync(MATRIX_PATH, "utf8");

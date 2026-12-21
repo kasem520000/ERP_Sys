@@ -1005,7 +1005,33 @@ describe("migration manifest (MIGRATION_STRATEGY §1)", () => {
     // the same enterprise row — the entitlements key-shape floor, the
     // FOURTH F1 instance, the 0232 precedent; the NINE permission
     // keys UNCHANGED). The pin-site law honored in THIS increment.
-    expect(files.at(-1)?.tag).toBe("0266_ifrs_structured_reporting_key");
+    // PHASE-068 (W-319 — T-01, dated 2026-12-21): re-anchored to THIS
+    // wave's own slot (the chain 266 → 270, the FOUR-slot foundation —
+    // the same-increment law held, the W-302 class): 0267 the
+    // allocation family (allocation_schedules + allocation_schedule_
+    // lines + the recurring_journals AUTO-REVERSAL ADDITIVE COLUMNS +
+    // the invoice-line deferral flags on BOTH the sales side
+    // [is_deferred + deferral_schedule_id] and the supplier side
+    // [is_prepaid + prepaid_schedule_id]) · 0268 the
+    // recurring-commerce family (recurring_invoice_templates +
+    // recurring_invoice_runs [the append-only idempotent run ledger]
+    // + standing_orders [the blanket_orders discipline mirrored, NO
+    // eighth release-register]) · 0269 the usage/balance family
+    // (subscription_usage_events [the honest naming deviation: the
+    // plan's "usage_events" is already the 065 growth telemetry
+    // register (0237 §2) — the seven-table D-02 count UNCHANGED] +
+    // contract_balances) · 0270 the data-only grants block (the NINE
+    // keys — the drift 503 → 512, zero-drift from the first
+    // increment — + the THREE underscore-clean feature flags
+    // accounting.accrual_engine + sales.recurring_billing +
+    // sales.subscriptions_depth, ALL business + enterprise, the F1
+    // law named AND the underscore shape shipped at the FIRST
+    // authoring, the 0266 lesson + the role-template grants: OWNER
+    // ALL NINE · ACCOUNTANT ALL NINE [no SoD key this family — the
+    // posting rides the standing accounting keys] · SALES the FOUR
+    // sales.* manage keys · VIEWER the TWO read keys). The pin-site
+    // law honored in THIS increment.
+    expect(files.at(-1)?.tag).toBe("0270_accrual_recurring_grants");
   });
 
   it("journal entries mirror the manifest order (drizzle-kit manifest)", () => {

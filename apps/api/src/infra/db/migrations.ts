@@ -1927,6 +1927,52 @@ export const MIGRATIONS: readonly string[] = [
   // — a feature flag, never a permission key; ENTITY catalog 528
   // UNCHANGED — zero tables).
   "0266_ifrs_structured_reporting_key",
+  // PHASE-068 (W-319 — T-01, the foundation wave, dated 2026-12-21): the
+  // FOUR-slot 068 tail (CR-44 — the accrual engine, revenue recognition
+  // & recurring commerce; the master plan's D-01 envelope, the 067
+  // six-slot precedent): 0267 the allocation family (allocation_
+  // schedules [the multi-consumer register: DEFERRED_REVENUE /
+  // REVENUE_RECOGNITION / PREPAID_EXPENSE / SBP_VESTING /
+  // GRANT_TIME_RELEASE / PROVISION_TIME_RELEASE — the D-14 066/067
+  // interface's writer side] + allocation_schedule_lines [the period
+  // grid with the partial-unique exactly-once guard + the
+  // posted-shape CHECKs] + THE RECURRING_JOURNALS AUTO-REVERSAL
+  // ADDITIVE COLUMNS [reversal_mode NONE/AT_CLOSE + accrual_kind +
+  // the accrual/reversal journal pair links — all existing rows land
+  // NONE, zero data change] + THE INVOICE-LINE DEFERRAL FLAGS
+  // [sales_invoice_lines is_deferred + deferral_schedule_id ·
+  // supplier_invoice_lines is_prepaid + prepaid_schedule_id — the
+  // additive family, all landing false/NULL]) · 0268 the
+  // recurring-commerce family (recurring_invoice_templates +
+  // recurring_invoice_runs [the append-only idempotent run ledger] +
+  // standing_orders [the blanket_orders discipline mirrored on the
+  // customer side, NO eighth release-register — the fences §8 law])
+  // · 0269 the usage/balance family (subscription_usage_events [the
+  // HONEST NAMING DEVIATION, disclosed: the plan's "usage_events" is
+  // already the 065 growth telemetry register (0237 §2) — the
+  // subscription metering register is subscription_usage_events,
+  // the seven-table D-02 count UNCHANGED] + contract_balances [the
+  // append-only IFRS-15 derived register]) · 0270 the data-only
+  // grants block (the NINE keys accounting.schedules.manage/post ·
+  // accounting.accruals.manage · sales.recurring.manage ·
+  // sales.standing-orders.manage · sales.subscriptions.manage ·
+  // sales.usage.manage · sales.contract-balances.read ·
+  // accounting.allocation.read — the drift 503 → 512, zero-drift
+  // from the first increment, seed = matrix, both sides together)
+  // + the THREE underscore-clean feature flags
+  // (accounting.accrual_engine · sales.recurring_billing ·
+  // sales.subscriptions_depth — ALL business + enterprise, the F1
+  // law named AND the underscore shape shipped at the FIRST
+  // authoring, the 0266 lesson) + the role-template grants (OWNER
+  // ALL NINE · ACCOUNTANT ALL NINE [no SoD key this family] · SALES
+  // the FOUR sales.* manage keys · VIEWER the TWO read keys).
+  // ENTITY catalog 528 → 535 (SEVEN tables) · TENANT_TABLES_
+  // REGISTRY 490 → 497 (the claim chain) · ROUTE_PERMISSIONS 1,973
+  // UNCHANGED (keys-seed-first — the routes bind at the W-330 band).
+  "0267_allocation_engine",
+  "0268_recurring_commerce",
+  "0269_usage_balances",
+  "0270_accrual_recurring_grants",
 ];
 
 /**

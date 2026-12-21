@@ -129,6 +129,26 @@ const NO_UPDATE_GRANT = new Set([
   "actuarial_runs",
   "hyperinflation_runs",
   "xbrl_tagged_facts",
+  // PHASE-068 (W-319, migrations 0268/0269 — the 065/066/067
+  // growth-ledger append-only precedent class carried): the accrual
+  // & recurring-commerce family's TWO append-only fact ledgers —
+  // the recurring-generation run ledger (D-03/D-06: one run row
+  // per (template, period) EVER, GENERATED/SKIPPED/FAILED at birth;
+  // re-runs are NEW rows for NEW periods, never edits) + the
+  // IFRS-15 contract-balance derived register (D-03/D-15: one
+  // computation row per (contract, as_of), landed COMPLETE at
+  // birth with its computation stamp; re-computations are NEW rows
+  // for NEW as_of dates) — INSERT + SELECT only (any UPDATE is
+  // grant-denied outright). The five family registers
+  // (allocation_schedules + allocation_schedule_lines +
+  // recurring_invoice_templates + standing_orders +
+  // subscription_usage_events) carry S/I/U — their PAUSED/RETIRED/
+  // CLOSED/POSTED terminals are sanctioned UPDATEs (the
+  // contract_billing_schedule grid class; the posted-slice
+  // immutability rides the engine law + the schema-floor
+  // posted-shape CHECKs, disclosed at 0267 §2).
+  "recurring_invoice_runs",
+  "contract_balances",
   // PHASE-058 (W-133, migration 0185): the append-only signature evidence
   // ledger — INSERT + SELECT only, the 055 webhook-deliveries class
   // verbatim (any UPDATE is grant-denied outright).
@@ -6289,6 +6309,145 @@ async function seedFixtures(superuser: {
     [TENANT_A, TENANT_B],
   );
 
+  // PHASE-068 (W-319, dated 2026-12-21 — same increment as the registry
+  // widening, the missed-triple lesson honored FROM THE FIRST increment):
+  // the accrual engine & recurring-commerce family's SEVEN tenant-scoped
+  // tables' fixture rows (the 6800000N id block — CR-44, the D-02
+  // tenant-plane law): the allocation pair (the multi-consumer schedule
+  // register over the fixture accounts + the PENDING period-grid line) +
+  // the recurring-commerce family three (the generic invoice template
+  // over the fixture customer + the SKIPPED run row + the standing
+  // order with its zero released accumulator) + the usage/balance pair
+  // (the UNRATED metered usage event over the 0027 fixture contract +
+  // the contract-liability derived row). The recurring_journals
+  // auto-reversal additive columns land their honest neutrals on the
+  // existing c5c5c5c5 rows (reversal_mode NONE — asserted in the A1
+  // walk, never a fixture change).
+  await superuser.query(
+    `INSERT INTO allocation_schedules (id, tenant_id, created_by, code, name,
+        name_ar, description, source_doc_type, source_doc_id, schedule_kind,
+        rule, amount, start_date, end_date, currency_code, debit_account_id,
+        credit_account_id, status)
+     VALUES
+       ('68000001-0000-4000-8000-000000000001', $1,
+        'eeeeeeee-0000-4000-8000-000000000001', 'AS-001',
+        'Fixture deferred schedule', 'جدول مؤجل', 'the fixture schedule',
+        'SALES_INVOICE_LINE', '78787878-0000-4000-8000-000000000001',
+        'DEFERRED_REVENUE', 'RATABLY_OVER_PERIODS', 12000,
+        '2026-01-01', '2026-12-31', 'SAR',
+        'b0b0b0b0-1000-4000-8000-000000000001',
+        '63000007-0000-4000-8000-000000000001', 'DRAFT'),
+       ('68000001-0000-4000-8000-000000000002', $2,
+        'eeeeeeee-0000-4000-8000-000000000002', 'AS-001',
+        'Fixture deferred schedule', 'جدول مؤجل', 'the fixture schedule',
+        'SALES_INVOICE_LINE', '78787878-0000-4000-8000-000000000002',
+        'DEFERRED_REVENUE', 'RATABLY_OVER_PERIODS', 12000,
+        '2026-01-01', '2026-12-31', 'SAR',
+        'b0b0b0b0-1000-4000-8000-000000000002',
+        '63000007-0000-4000-8000-000000000002', 'DRAFT')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO allocation_schedule_lines (id, tenant_id, created_by,
+        schedule_id, period_key, period_start, period_end, sequence, amount,
+        status)
+     VALUES
+       ('68000002-0000-4000-8000-000000000001', $1,
+        'eeeeeeee-0000-4000-8000-000000000001',
+        '68000001-0000-4000-8000-000000000001', '2026-03',
+        '2026-03-01', '2026-03-31', 1, 1000, 'PENDING'),
+       ('68000002-0000-4000-8000-000000000002', $2,
+        'eeeeeeee-0000-4000-8000-000000000002',
+        '68000001-0000-4000-8000-000000000002', '2026-03',
+        '2026-03-01', '2026-03-31', 1, 1000, 'PENDING')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO recurring_invoice_templates (id, tenant_id, created_by, code,
+        name, name_ar, customer_id, cycle, start_date, next_run_date, lines,
+        currency_code, status)
+     VALUES
+       ('68000003-0000-4000-8000-000000000001', $1,
+        'eeeeeeee-0000-4000-8000-000000000001', 'RIT-001',
+        'Fixture monthly invoice', 'فاتورة شهرية',
+        'b5b5b5b5-0000-4000-8000-000000000001', 'MONTHLY', '2026-01-01',
+        '2026-04-01', '[]'::jsonb, 'SAR', 'ACTIVE'),
+       ('68000003-0000-4000-8000-000000000002', $2,
+        'eeeeeeee-0000-4000-8000-000000000002', 'RIT-001',
+        'Fixture monthly invoice', 'فاتورة شهرية',
+        'b5b5b5b5-0000-4000-8000-000000000002', 'MONTHLY', '2026-01-01',
+        '2026-04-01', '[]'::jsonb, 'SAR', 'ACTIVE')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO recurring_invoice_runs (id, tenant_id, created_by,
+        template_id, period_key, outcome)
+     VALUES
+       ('68000004-0000-4000-8000-000000000001', $1,
+        'eeeeeeee-0000-4000-8000-000000000001',
+        '68000003-0000-4000-8000-000000000001', '2026-03', 'SKIPPED'),
+       ('68000004-0000-4000-8000-000000000002', $2,
+        'eeeeeeee-0000-4000-8000-000000000002',
+        '68000003-0000-4000-8000-000000000002', '2026-03', 'SKIPPED')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO standing_orders (id, tenant_id, created_by, standing_no,
+        customer_id, title, title_ar, cycle, valid_from, valid_to,
+        next_release_date, max_commitment_amount, released_amount, price_locked,
+        lines, currency_code, status)
+     VALUES
+       ('68000005-0000-4000-8000-000000000001', $1,
+        'eeeeeeee-0000-4000-8000-000000000001', 'SO-001',
+        'b5b5b5b5-0000-4000-8000-000000000001', 'Fixture standing order',
+        'أمر دائم', 'MONTHLY', '2026-01-01', '2026-12-31',
+        '2026-04-01', 50000, 0, true, '[]'::jsonb, 'SAR', 'ACTIVE'),
+       ('68000005-0000-4000-8000-000000000002', $2,
+        'eeeeeeee-0000-4000-8000-000000000002', 'SO-001',
+        'b5b5b5b5-0000-4000-8000-000000000002', 'Fixture standing order',
+        'أمر دائم', 'MONTHLY', '2026-01-01', '2026-12-31',
+        '2026-04-01', 50000, 0, true, '[]'::jsonb, 'SAR', 'ACTIVE')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO subscription_usage_events (id, tenant_id, created_by,
+        contract_id, fee_item_id, occurred_at, quantity, unit, rated_status)
+     VALUES
+       ('68000006-0000-4000-8000-000000000001', $1,
+        'eeeeeeee-0000-4000-8000-000000000001',
+        '94949494-0000-4000-8000-000000000001',
+        'babababa-0000-4000-8000-000000000001', '2026-03-15T10:00:00Z',
+        40, 'HOUR', 'UNRATED'),
+       ('68000006-0000-4000-8000-000000000002', $2,
+        'eeeeeeee-0000-4000-8000-000000000002',
+        '94949494-0000-4000-8000-000000000002',
+        'babababa-0000-4000-8000-000000000002', '2026-03-15T10:00:00Z',
+        40, 'HOUR', 'UNRATED')
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+  await superuser.query(
+    `INSERT INTO contract_balances (id, tenant_id, created_by, code,
+        contract_id, balance_kind, as_of, period_key, recognized_amount,
+        billed_amount, balance_amount, currency_code, computation)
+     VALUES
+       ('68000007-0000-4000-8000-000000000001', $1,
+        'eeeeeeee-0000-4000-8000-000000000001', 'CB-001',
+        '94949494-0000-4000-8000-000000000001', 'CONTRACT_LIABILITY',
+        '2026-01-31', '2026-01', 0, 100, 100, 'SAR', '{}'::jsonb),
+       ('68000007-0000-4000-8000-000000000002', $2,
+        'eeeeeeee-0000-4000-8000-000000000002', 'CB-001',
+        '94949494-0000-4000-8000-000000000002', 'CONTRACT_LIABILITY',
+        '2026-01-31', '2026-01', 0, 100, 100, 'SAR', '{}'::jsonb)
+     ON CONFLICT (id) DO NOTHING`,
+    [TENANT_A, TENANT_B],
+  );
+
   // -- seedFixtures end --
 
 }
@@ -6509,6 +6668,37 @@ const OWN_ROW: Record<string, [string, string]> = {
   xbrl_tagged_facts: [
     "6700000b-0000-4000-8000-000000000001",
     "6700000b-0000-4000-8000-000000000002",
+  ],
+  // PHASE-068 (W-319, dated 2026-12-21 — same increment as the registry
+  // widening): the accrual engine & recurring-commerce family's SEVEN
+  // tenant-scoped tables' own-row pair (the 6800000N id block).
+  allocation_schedules: [
+    "68000001-0000-4000-8000-000000000001",
+    "68000001-0000-4000-8000-000000000002",
+  ],
+  allocation_schedule_lines: [
+    "68000002-0000-4000-8000-000000000001",
+    "68000002-0000-4000-8000-000000000002",
+  ],
+  recurring_invoice_templates: [
+    "68000003-0000-4000-8000-000000000001",
+    "68000003-0000-4000-8000-000000000002",
+  ],
+  recurring_invoice_runs: [
+    "68000004-0000-4000-8000-000000000001",
+    "68000004-0000-4000-8000-000000000002",
+  ],
+  standing_orders: [
+    "68000005-0000-4000-8000-000000000001",
+    "68000005-0000-4000-8000-000000000002",
+  ],
+  subscription_usage_events: [
+    "68000006-0000-4000-8000-000000000001",
+    "68000006-0000-4000-8000-000000000002",
+  ],
+  contract_balances: [
+    "68000007-0000-4000-8000-000000000001",
+    "68000007-0000-4000-8000-000000000002",
   ],
   // PHASE-066 (W-298, dated 2026-12-20 — the W-291 missed-triple
   // repair, same increment as the seed + the attack arm above): the
@@ -8004,6 +8194,72 @@ const MISMATCHED_INSERT: Record<string, string> = {
              'eeeeeeee-0000-4000-8000-000000000002', 'XBF-ATTACK-1',
              'c2c2c2c2-0000-4000-8000-000000000002', 'INCOME_STATEMENT',
              'ifrs-full-2026', 'DRAFT', 0, 0, '[]'::jsonb, '{}'::jsonb)`,
+  // PHASE-068 (W-319, dated 2026-12-21 — same increment as the registry
+  // widening): the accrual engine & recurring-commerce family's SEVEN
+  // mismatched-tenant attack rows (the 6800000N-3000 id block; the FK
+  // refs point at TENANT B's own fixtures — the b0b0b0b0 accounts, the
+  // b5b5b5b5 customer, the babababa fee item, the 0027 fixture
+  // contract, the 068 family fixtures — so the composite FKs resolve
+  // and the RLS mismatch is the actual 42501, the 058 W-133/067 W-302
+  // pattern carried; the fresh codes/period keys keep the uniques
+  // clear so the denial is never the unique).
+  allocation_schedules: `INSERT INTO allocation_schedules
+     (id, tenant_id, created_by, code, name, description, source_doc_type,
+      source_doc_id, schedule_kind, rule, amount, start_date, end_date,
+      currency_code, debit_account_id, credit_account_id, status)
+     VALUES ('68000001-3000-4000-8000-000000000003', $1,
+             'eeeeeeee-0000-4000-8000-000000000002', 'AS-ATTACK',
+             'injected schedule', 'injected schedule', 'SALES_INVOICE_LINE',
+             '78787878-0000-4000-8000-000000000002', 'PREPAID_EXPENSE',
+             'STRAIGHT_LINE_UNITS', 600, '2026-02-01', '2026-07-31', 'SAR',
+             'b0b0b0b0-1000-4000-8000-000000000002',
+             '63000007-0000-4000-8000-000000000002', 'DRAFT')`,
+  allocation_schedule_lines: `INSERT INTO allocation_schedule_lines
+     (id, tenant_id, created_by, schedule_id, period_key, period_start,
+      period_end, sequence, amount, status)
+     VALUES ('68000002-3000-4000-8000-000000000003', $1,
+             'eeeeeeee-0000-4000-8000-000000000002',
+             '68000001-0000-4000-8000-000000000002', '2026-05',
+             '2026-05-01', '2026-05-31', 2, 100, 'PENDING')`,
+  recurring_invoice_templates: `INSERT INTO recurring_invoice_templates
+     (id, tenant_id, created_by, code, name, customer_id, cycle, start_date,
+      next_run_date, lines, currency_code, status)
+     VALUES ('68000003-3000-4000-8000-000000000003', $1,
+             'eeeeeeee-0000-4000-8000-000000000002', 'RIT-X',
+             'attack template', 'b5b5b5b5-0000-4000-8000-000000000002',
+             'WEEKLY', '2026-02-01', '2026-03-01', '[]'::jsonb, 'SAR',
+             'ACTIVE')`,
+  recurring_invoice_runs: `INSERT INTO recurring_invoice_runs
+     (id, tenant_id, created_by, template_id, period_key, outcome)
+     VALUES ('68000004-3000-4000-8000-000000000003', $1,
+             'eeeeeeee-0000-4000-8000-000000000002',
+             '68000003-0000-4000-8000-000000000002', '2026-04', 'SKIPPED')`,
+  standing_orders: `INSERT INTO standing_orders
+     (id, tenant_id, created_by, standing_no, customer_id, title, cycle,
+      valid_from, valid_to, next_release_date, max_commitment_amount,
+      released_amount, price_locked, lines, currency_code, status)
+     VALUES ('68000005-3000-4000-8000-000000000003', $1,
+             'eeeeeeee-0000-4000-8000-000000000002', 'SO-ATTACK',
+             'b5b5b5b5-0000-4000-8000-000000000002', 'injected standing order',
+             'WEEKLY', '2026-02-01', '2026-12-31', '2026-03-01', 9000, 0,
+             false, '[]'::jsonb, 'SAR', 'ACTIVE')`,
+  subscription_usage_events: `INSERT INTO subscription_usage_events
+     (id, tenant_id, created_by, contract_id, fee_item_id, occurred_at,
+      quantity, unit, rated_status)
+     VALUES ('68000006-3000-4000-8000-000000000003', $1,
+             'eeeeeeee-0000-4000-8000-000000000002',
+             '94949494-0000-4000-8000-000000000002',
+             'babababa-0000-4000-8000-000000000002', '2026-04-02T09:00:00Z',
+             7, 'HOUR', 'UNRATED')`,
+  contract_balances: `INSERT INTO contract_balances
+     (id, tenant_id, created_by, code, contract_id, obligation_schedule_id,
+      balance_kind, as_of, period_key, recognized_amount, billed_amount,
+      balance_amount, currency_code, computation)
+     VALUES ('68000007-3000-4000-8000-000000000003', $1,
+             'eeeeeeee-0000-4000-8000-000000000002', 'CB-ATTACK',
+             '94949494-0000-4000-8000-000000000002',
+             '68000001-0000-4000-8000-000000000002', 'CONTRACT_ASSET',
+             '2026-02-28', '2026-02', 150, 100, 50, 'SAR', '{}'::jsonb)`,
   // PHASE-059 (W-153, dated 2026-12-09 — same increment as the registry
   // widening): the mismatched-tenant attack rows (the 5900000N-3000 id
   // block; the quotas row attacks the strict tenant unique's OWN GUC

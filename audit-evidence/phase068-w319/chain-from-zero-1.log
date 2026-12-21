@@ -1,0 +1,74 @@
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-w319-chain-1 ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-w319-chain-1 -l logfile start
+
+
+2026-12-21 04:14:42.069 UTC [14856] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-21 04:14:42.069 UTC [14856] LOG:  listening on IPv6 address "::1", port 16106
+2026-12-21 04:14:42.069 UTC [14856] LOG:  listening on IPv4 address "127.0.0.1", port 16106
+
+2026-12-21 04:14:42.069 UTC [14856] LOG:  listening on Unix socket "/tmp/.s.PGSQL.16106"
+
+2026-12-21 04:14:42.070 UTC [14859] LOG:  database system was shut down at 2026-12-21 04:14:42 UTC
+
+2026-12-21 04:14:42.072 UTC [14856] LOG:  database system is ready to accept connections
+
+[chain-run-1] CHAIN_270_APPLIED — schema_version=270 · journal=270
+[chain-run-1] 0270 grants: permissions_total=512 · nine_keys=9 · owner=9 · accountant=9 · sales=4 · viewer=2 · platform_admin=0
+[chain-run-1] flags: starter=[] · business=[accounting.accrual_engine,sales.recurring_billing,sales.subscriptions_depth] · enterprise=[accounting.accrual_engine,sales.recurring_billing,sales.subscriptions_depth]
+[chain-run-1] 068 tables live: 7/7 (ALL SEVEN)
+[chain-run-1] additive columns: recurring_journals 4/4 · sales_invoice_lines 2/2 · supplier_invoice_lines 2/2
+[chain-run-1] entity catalog: 535 documented tables (the live ENTITY_CATALOG.md row count — check-rls's own source)
+[chain-run-1] [check-rls] exit=0 :: > tsx scripts/check-rls.ts | [check-rls] OK — 535 catalog tables
+2026-12-21 04:14:47.541 UTC [14856] LOG:  received fast shutdown request
+
+2026-12-21 04:14:47.542 UTC [14856] LOG:  aborting any active transactions
+
+2026-12-21 04:14:47.543 UTC [14856] LOG:  background worker "logical replication launcher" (PID 14862) exited with exit code 1
+
+2026-12-21 04:14:47.544 UTC [14857] LOG:  shutting down
+
+2026-12-21 04:14:47.544 UTC [14857] LOG:  checkpoint starting: shutdown immediate
+
+2026-12-21 04:14:47.577 UTC [14857] LOG:  checkpoint complete: wrote 3971 buffers (24.2%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.019 s, sync=0.015 s, total=0.033 s; sync files=4232, longest=0.001 s, average=0.001 s; distance=41840 kB, estimate=41840 kB; lsn=0/3DBAAD8, redo lsn=0/3DBAAD8
+
+2026-12-21 04:14:47.585 UTC [14856] LOG:  database system is shut down
+
+[chain-run-1] SCRATCH_STOPPED exit=0

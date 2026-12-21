@@ -1074,6 +1074,39 @@ export const TENANT_TABLES_REGISTRY: readonly RegisteredTenantTable[] = [
   { table: "hyperinflation_runs" },
   { table: "xbrl_mappings" },
   { table: "xbrl_tagged_facts" },
+  // PHASE-068 (W-319 — migrations 0267/0268/0269, the
+  // same-increment law carried): the accrual engine, revenue
+  // recognition & recurring-commerce family's SEVEN tenant-scoped
+  // tables (CR-44 — the D-02 tenant-plane law: ALL SEVEN are the
+  // tenant's own accounting/commerce data; NO platform-plane
+  // register this phase): the allocation pair (the multi-consumer
+  // schedule register + the period grid with the partial-unique
+  // exactly-once guard) + the recurring-commerce family three (the
+  // generic invoice templates + the append-only idempotent run
+  // ledger + the customer standing orders — the blanket_orders
+  // discipline mirrored, the generated sales orders ARE the
+  // releases, no eighth register) + the usage/balance pair (the
+  // subscription metered usage + the append-only IFRS-15 derived
+  // register). The recurring_journals AUTO-REVERSAL ADDITIVE COLUMNS
+  // (reversal_mode + accrual_kind + the accrual/reversal journal
+  // pair links) + the invoice-line deferral flags (sales side
+  // is_deferred + deferral_schedule_id · supplier side is_prepaid +
+  // prepaid_schedule_id) ride the EXISTING registers above, never
+  // new registry members (the 0250/0264 assets-additive precedent).
+  // NO app-role DELETE on any of the seven (the TWO append-only
+  // fact ledgers — recurring_invoice_runs + contract_balances — are
+  // INSERT + SELECT only, the actuarial_runs/xbrl_tagged_facts
+  // class; the five registers carry PAUSED/RETIRED/CLOSED/COMPLETED
+  // terminals as UPDATEs, never deletes). The A5 arm asserts the
+  // grant-denial shape on all seven; the A4 UPDATE-denial arm
+  // carries the two append-only ledgers in the NO_UPDATE_GRANT set.
+  { table: "allocation_schedules" },
+  { table: "allocation_schedule_lines" },
+  { table: "recurring_invoice_templates" },
+  { table: "recurring_invoice_runs" },
+  { table: "standing_orders" },
+  { table: "subscription_usage_events" },
+  { table: "contract_balances" },
 ];
 
 export const TENANT_TABLE_NAMES: readonly string[] = TENANT_TABLES_REGISTRY.map(

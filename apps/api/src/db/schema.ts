@@ -1261,6 +1261,17 @@ export const recurringJournals = pgTable(
     nextRunDate: date("next_run_date").notNull(),
     lastRunAt: timestamp("last_run_at", { withTimezone: true, mode: "string" }),
     status: text("status").notNull().default("ACTIVE"),
+    // PHASE-068 (W-319, migration 0267 §3; D-06 — the auto-reversal
+    // additive columns on the 0010 register, the frozen-substrate law:
+    // never a reshape, zero data change — every existing row lands
+    // reversal_mode NONE): the accrue-at-close/reverse-first-day-next-
+    // period pair rides these columns; the reversal link implies its
+    // accrual link (the paired-once law at the schema floor — the SQL
+    // CHECKs own the shapes).
+    reversalMode: varchar("reversal_mode", { length: 20 }).notNull().default("NONE"),
+    accrualKind: varchar("accrual_kind", { length: 40 }),
+    accrualJournalId: uuid("accrual_journal_id"),
+    reversalJournalId: uuid("reversal_journal_id"),
   },
   (table) => [
     index("ix_recurring_journals_tenant_due").on(table.tenantId, table.status, table.nextRunDate),
@@ -3154,6 +3165,13 @@ export const supplierInvoiceLines = pgTable(
       .notNull()
       .default("0"),
     note: text("note"),
+    // PHASE-068 (W-319, migration 0267 §4; D-01/D-02 — the prepaid
+    // flags, additive on the existing line register (the same family
+    // as the sales-side deferral pair): every existing row lands
+    // false/NULL, zero data change; the W-323 prepaid amortization
+    // consumes the pair).
+    isPrepaid: boolean("is_prepaid").notNull().default(false),
+    prepaidScheduleId: uuid("prepaid_schedule_id"),
   },
   (table) => [
     uniqueIndex("uq_supplier_invoice_lines_id_tenant").on(table.id, table.tenantId),
@@ -3893,6 +3911,13 @@ export const salesInvoiceLines = pgTable(
     // still issue stock and post COGS; the reason rides the line.
     focReasonCode: text("foc_reason_code"),
     note: text("note"),
+    // PHASE-068 (W-319, migration 0267 §4; D-01/D-02 — the deferral
+    // flags, additive on the existing line register: every existing
+    // row lands false/NULL, zero data change; the W-321 deferred
+    // routing consumes the pair — a link without the flag is refused
+    // at the SQL floor).
+    isDeferred: boolean("is_deferred").notNull().default(false),
+    deferralScheduleId: uuid("deferral_schedule_id"),
   },
   (table) => [
     uniqueIndex("uq_sales_invoice_lines_id_tenant").on(table.id, table.tenantId),
@@ -17994,6 +18019,312 @@ export const xbrlTaggedFacts = pgTable(
       table.tenantId,
       table.periodId,
       table.status,
+    ),
+  ],
+);
+
+// ---------------------------------------------------------------------------
+// PHASE-068 · Accrual Engine, Revenue Recognition & Recurring Commerce
+// (migrations 0267_allocation_engine.sql + 0268_recurring_commerce.sql +
+// 0269_usage_balances.sql + the 0270 data-only grants block; the master
+// plan's §0b honest inventory — CR-44: the D-02 tenant-plane law — ALL
+// SEVEN registers are the tenant's own accounting/commerce data, NO
+// platform-plane register this phase): the periodic-allocation pair (the
+// multi-consumer schedule register + the period grid with the
+// partial-unique exactly-once guard), the recurring-commerce family (the
+// generic invoice templates + the append-only idempotent run ledger + the
+// customer standing orders — the blanket_orders discipline mirrored, NO
+// eighth release-register), and the usage/balance pair (the metered
+// subscription usage + the append-only IFRS-15 derived register). TWO
+// ledgers are APPEND-ONLY at the grants floor (recurring_invoice_runs +
+// contract_balances — INSERT + SELECT only, the D-03 fact-ledger law;
+// rows land in their final state at birth, re-runs/re-computations are
+// NEW rows, never edits); NO app-role DELETE on any of the seven (the
+// registers carry PAUSED/RETIRED/CLOSED terminals as UPDATEs, never
+// deletes); the recurring_journals auto-reversal columns + the
+// invoice-line deferral flags ride their own registers above (the
+// additive law — zero data change to existing rows). The subscription
+// metering register is subscription_usage_events — the plan's own
+// "usage_events" name is already the 065 growth telemetry register
+// (0237 §2, its own structural privacy law), the honest naming
+// deviation disclosed at 0269. Every posting rides the EXISTING
+// posting engine (D-04 — the goldens G-89…G-93 landing at the W-329
+// writer).
+// ---------------------------------------------------------------------------
+
+/** PHASE-068 (0267 §1; D-02/D-04/D-14): the multi-consumer
+ * periodic-allocation register — deferred revenue, revenue recognition,
+ * prepaid expense, SBP vesting, the grants/provisions time-release (the
+ * 066/067 interfaces' writer side — their manual fallbacks remain); the
+ * posting account pair is the engine's own routing, never a direct
+ * journal INSERT. */
+export const allocationSchedules = pgTable(
+  "allocation_schedules",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    code: varchar("code", { length: 40 }).notNull(),
+    name: varchar("name", { length: 160 }).notNull(),
+    nameAr: varchar("name_ar", { length: 160 }),
+    description: text("description").notNull(),
+    sourceDocType: varchar("source_doc_type", { length: 40 }).notNull(),
+    sourceDocId: uuid("source_doc_id").notNull(),
+    scheduleKind: varchar("schedule_kind", { length: 30 }).notNull(),
+    rule: varchar("rule", { length: 30 }).notNull(),
+    amount: numeric("amount", { precision: 19, scale: 4 }).notNull(),
+    startDate: date("start_date").notNull(),
+    endDate: date("end_date").notNull(),
+    currencyCode: varchar("currency_code", { length: 3 }).notNull(),
+    debitAccountId: uuid("debit_account_id").notNull(),
+    creditAccountId: uuid("credit_account_id").notNull(),
+    postedThrough: varchar("posted_through", { length: 10 }),
+    status: varchar("status", { length: 20 }).notNull().default("DRAFT"),
+  },
+  (table) => [
+    uniqueIndex("uq_allocation_schedules_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_allocation_schedules_tenant_code").on(table.tenantId, table.code),
+    index("ix_allocation_schedules_tenant_status").on(
+      table.tenantId,
+      table.status,
+      table.startDate,
+    ),
+    index("ix_allocation_schedules_tenant_source").on(
+      table.tenantId,
+      table.sourceDocType,
+      table.sourceDocId,
+    ),
+  ],
+);
+
+/** PHASE-068 (0267 §2; D-03/D-05/D-06): the allocation period grid — one
+ * row per (schedule, period) EVER (the partial unique: the replayed run
+ * the typed rejection, the concurrent double-fire the graceful skip);
+ * the POSTED slices are immutable facts (corrections are reversal
+ * movements, never edits), the PENDING tail the future-only amendment
+ * surface. */
+export const allocationScheduleLines = pgTable(
+  "allocation_schedule_lines",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    scheduleId: uuid("schedule_id").notNull(),
+    periodKey: varchar("period_key", { length: 10 }),
+    periodStart: date("period_start"),
+    periodEnd: date("period_end"),
+    sequence: integer("sequence").notNull(),
+    amount: numeric("amount", { precision: 19, scale: 4 }),
+    weight: numeric("weight", { precision: 9, scale: 6 }),
+    units: numeric("units", { precision: 19, scale: 6 }),
+    label: varchar("label", { length: 200 }),
+    labelAr: varchar("label_ar", { length: 200 }),
+    status: varchar("status", { length: 20 }).notNull().default("PENDING"),
+    journalId: uuid("journal_id"),
+    reversalJournalId: uuid("reversal_journal_id"),
+    postedAt: timestamp("posted_at", { withTimezone: true, mode: "string" }),
+  },
+  (table) => [
+    uniqueIndex("uq_allocation_schedule_lines_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_allocation_schedule_lines_tenant_period")
+      .on(table.tenantId, table.scheduleId, table.periodKey)
+      .where(sql`${table.periodKey} IS NOT NULL`),
+    index("ix_allocation_schedule_lines_tenant_due").on(
+      table.tenantId,
+      table.scheduleId,
+      table.status,
+      table.periodKey,
+    ),
+  ],
+);
+
+/** PHASE-068 (0268 §1; D-02): the generic recurring sales-invoice
+ * template register — customer, cycle, validity, the lines payload, the
+ * due cursor; NOT tied to a service contract (the contract-bound
+ * recurring billing stays the shipped contract_invoices machinery). */
+export const recurringInvoiceTemplates = pgTable(
+  "recurring_invoice_templates",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    code: varchar("code", { length: 40 }).notNull(),
+    name: varchar("name", { length: 160 }).notNull(),
+    nameAr: varchar("name_ar", { length: 160 }),
+    customerId: uuid("customer_id").notNull(),
+    cycle: varchar("cycle", { length: 20 }).notNull(),
+    startDate: date("start_date").notNull(),
+    endDate: date("end_date"),
+    nextRunDate: date("next_run_date").notNull(),
+    lastRunAt: timestamp("last_run_at", { withTimezone: true, mode: "string" }),
+    lines: jsonb("lines").notNull().default(sql`'[]'::jsonb`),
+    currencyCode: varchar("currency_code", { length: 3 }).notNull(),
+    status: varchar("status", { length: 20 }).notNull().default("DRAFT"),
+  },
+  (table) => [
+    uniqueIndex("uq_recurring_invoice_templates_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_recurring_invoice_templates_tenant_code").on(table.tenantId, table.code),
+    index("ix_recurring_invoice_templates_tenant_due").on(
+      table.tenantId,
+      table.status,
+      table.nextRunDate,
+    ),
+    index("ix_recurring_invoice_templates_tenant_customer").on(table.tenantId, table.customerId),
+  ],
+);
+
+/** PHASE-068 (0268 §2; D-03/D-06 — the append-only idempotent run
+ * ledger): one row per (template, period) EVER — the concurrent
+ * double-fire violates the partial unique ⇒ the graceful skip (the
+ * contract_invoices precedent generalized); GENERATED/SKIPPED/FAILED at
+ * birth; INSERT + SELECT only. */
+export const recurringInvoiceRuns = pgTable(
+  "recurring_invoice_runs",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    templateId: uuid("template_id").notNull(),
+    periodKey: varchar("period_key", { length: 10 }).notNull(),
+    invoiceId: uuid("invoice_id"),
+    outcome: varchar("outcome", { length: 20 }).notNull(),
+    ranAt: timestamp("ran_at", { withTimezone: true, mode: "string" }).notNull().defaultNow(),
+    error: text("error"),
+  },
+  (table) => [
+    uniqueIndex("uq_recurring_invoice_runs_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_recurring_invoice_runs_tenant_period").on(
+      table.tenantId,
+      table.templateId,
+      table.periodKey,
+    ),
+    index("ix_recurring_invoice_runs_tenant_template").on(
+      table.tenantId,
+      table.templateId,
+      table.ranAt,
+    ),
+  ],
+);
+
+/** PHASE-068 (0268 §3; D-02): the customer standing-order register — the
+ * supplier-side blanket_orders release discipline mirrored: the order
+ * template, the cycle, the validity window, the max-commitment cap + the
+ * released accumulator + the per-period release stamps (the over-release
+ * a typed rejection at the writer, never a silent cap); the generated
+ * sales orders ARE the releases — no second register. */
+export const standingOrders = pgTable(
+  "standing_orders",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    standingNo: varchar("standing_no", { length: 40 }).notNull(),
+    customerId: uuid("customer_id").notNull(),
+    title: varchar("title", { length: 160 }).notNull(),
+    titleAr: varchar("title_ar", { length: 160 }),
+    cycle: varchar("cycle", { length: 20 }).notNull(),
+    validFrom: date("valid_from").notNull(),
+    validTo: date("valid_to").notNull(),
+    nextReleaseDate: date("next_release_date").notNull(),
+    lastReleasePeriodKey: varchar("last_release_period_key", { length: 10 }),
+    maxCommitmentAmount: numeric("max_commitment_amount", {
+      precision: 19,
+      scale: 4,
+    }).notNull(),
+    releasedAmount: numeric("released_amount", { precision: 19, scale: 4 })
+      .notNull()
+      .default("0"),
+    priceLocked: boolean("price_locked").notNull().default(false),
+    lines: jsonb("lines").notNull().default(sql`'[]'::jsonb`),
+    currencyCode: varchar("currency_code", { length: 3 }).notNull(),
+    status: varchar("status", { length: 20 }).notNull().default("DRAFT"),
+  },
+  (table) => [
+    uniqueIndex("uq_standing_orders_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_standing_orders_tenant_no").on(table.tenantId, table.standingNo),
+    index("ix_standing_orders_tenant_status").on(
+      table.tenantId,
+      table.status,
+      table.nextReleaseDate,
+    ),
+    index("ix_standing_orders_tenant_customer").on(table.tenantId, table.customerId),
+  ],
+);
+
+/** PHASE-068 (0269 §1; D-02/D-07): the subscription metered-usage
+ * register — the service contract + the fee item (the metered service),
+ * the quantity/unit, and the UNRATED/RATED ladder (rating only against
+ * a priced plan line — unrated events queue, never a guess; once rated,
+ * never re-rated). Named subscription_usage_events because usage_events
+ * is already the 065 growth telemetry register (0237 §2). */
+export const subscriptionUsageEvents = pgTable(
+  "subscription_usage_events",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    contractId: uuid("contract_id").notNull(),
+    feeItemId: uuid("fee_item_id").notNull(),
+    occurredAt: timestamp("occurred_at", { withTimezone: true, mode: "string" }).notNull(),
+    quantity: numeric("quantity", { precision: 19, scale: 6 }).notNull(),
+    unit: varchar("unit", { length: 20 }).notNull(),
+    ratedStatus: varchar("rated_status", { length: 20 }).notNull().default("UNRATED"),
+    ratedInvoiceLineId: uuid("rated_invoice_line_id"),
+    ratedAt: timestamp("rated_at", { withTimezone: true, mode: "string" }),
+  },
+  (table) => [
+    uniqueIndex("uq_subscription_usage_events_id_tenant").on(table.id, table.tenantId),
+    index("ix_subscription_usage_events_tenant_contract_time").on(
+      table.tenantId,
+      table.contractId,
+      table.occurredAt,
+    ),
+    index("ix_subscription_usage_events_tenant_unrated")
+      .on(table.tenantId, table.contractId, table.occurredAt)
+      .where(sql`${table.ratedStatus} = 'UNRATED'`),
+  ],
+);
+
+/** PHASE-068 (0269 §2; D-03/D-15 — the append-only IFRS-15 derived
+ * register): one row per (contract, as_of) computation — the
+ * recognized-vs-billed pair with the classification shape floors (the
+ * contract asset recognized > billed · the contract liability billed >
+ * recognized), the computation stamp; the 048 progress-certificate
+ * input contract documented. */
+export const contractBalances = pgTable(
+  "contract_balances",
+  {
+    ...standardColumns,
+    tenantId: uuid("tenant_id").notNull(),
+    createdBy: uuid("created_by"),
+    code: varchar("code", { length: 40 }).notNull(),
+    contractId: uuid("contract_id").notNull(),
+    obligationScheduleId: uuid("obligation_schedule_id"),
+    balanceKind: varchar("balance_kind", { length: 30 }).notNull(),
+    asOf: date("as_of").notNull(),
+    periodKey: varchar("period_key", { length: 10 }),
+    recognizedAmount: numeric("recognized_amount", { precision: 19, scale: 4 })
+      .notNull()
+      .default("0"),
+    billedAmount: numeric("billed_amount", { precision: 19, scale: 4 })
+      .notNull()
+      .default("0"),
+    balanceAmount: numeric("balance_amount", { precision: 19, scale: 4 })
+      .notNull()
+      .default("0"),
+    currencyCode: varchar("currency_code", { length: 3 }).notNull(),
+    computedAt: timestamp("computed_at", { withTimezone: true, mode: "string" })
+      .notNull()
+      .defaultNow(),
+    computation: jsonb("computation").notNull().default(sql`'{}'::jsonb`),
+  },
+  (table) => [
+    uniqueIndex("uq_contract_balances_id_tenant").on(table.id, table.tenantId),
+    uniqueIndex("uq_contract_balances_tenant_code").on(table.tenantId, table.code),
+    index("ix_contract_balances_tenant_contract_asof").on(
+      table.tenantId,
+      table.contractId,
+      table.asOf,
     ),
   ],
 );

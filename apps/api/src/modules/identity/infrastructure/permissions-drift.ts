@@ -383,6 +383,22 @@ const PERMISSION_SEED_MIGRATIONS: readonly string[] = [
   // NONE (the disclosure surfaces ride the 066 ifrs.disclosures.read
   // key + the five report contracts).
   "apps/api/migrations/0265_ifrs_ownership_grants.sql",
+  // PHASE-068 (W-319 — T-01, the foundation wave, dated 2026-12-21):
+  // 0270 seeds the NINE accrual & recurring-commerce keys (matrix
+  // §3.44; 503 → 512) — accounting.schedules.manage ·
+  // accounting.schedules.post · accounting.accruals.manage ·
+  // sales.recurring.manage · sales.standing-orders.manage ·
+  // sales.subscriptions.manage · sales.usage.manage ·
+  // sales.contract-balances.read · accounting.allocation.read (the
+  // 0215/0228/0231/0234/0239/0253/0265 grants-block shape,
+  // keys-seed-first; the routes bind at the W-330 band). Role
+  // grants: the owner template holds ALL NINE; the accountant ALL
+  // NINE (no SoD key this family — the posting rides the standing
+  // accounting keys); the sales template the FOUR sales.* manage
+  // keys (the matrix sales.commissions.manage namespace precedent);
+  // the viewer template the TWO read keys (the 066
+  // ifrs.disclosures.read precedent class).
+  "apps/api/migrations/0270_accrual_recurring_grants.sql",
 ];
 
 export async function main(): Promise<void> {

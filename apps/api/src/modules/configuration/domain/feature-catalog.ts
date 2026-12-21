@@ -251,6 +251,30 @@ export const FEATURE_DEPS: Readonly<Record<string, readonly string[]>> = Object.
   // these FEATURE keys only).
   "ifrs.ownership": [],
   "ifrs.structured_reporting": [],
+  // PHASE-068 (W-319 — T-01, the foundation wave, dated 2026-12-21):
+  // the accrual engine, revenue recognition & recurring-commerce
+  // family (CR-44): THREE family flags, ALL underscore-segment keys
+  // (the F1/0006 key-shape floor — the 0232/0266 correction class
+  // pinned at the FIRST authoring, never a re-learned lesson: the
+  // phase doc §4's own hyphenated spellings [accrual-engine ·
+  // recurring-billing · subscriptions-depth] are the authored-plan
+  // artifact the F1 law corrects, never shipped), ALL business +
+  // enterprise (the tier-4 precedent, STARTER the declared neutral
+  // zero): accounting.accrual_engine is the accrual/deferral engine
+  // family (the multi-consumer allocation schedules + the deferred
+  // revenue + the recognition + the prepaid amortization + the
+  // accrual auto-reversal — 0270 §2) · sales.recurring_billing is
+  // the recurring document-generation family (the generic invoice
+  // templates + the idempotent run ledger + the customer standing
+  // orders — 0270 §2) · sales.subscriptions_depth is the
+  // subscription billing-depth family (the metered usage + the
+  // escalation clauses + the renewal repricing — 0270 §2). The
+  // permissions themselves ride the NINE accounting.*/sales.* keys
+  // (0270 §1 — hyphens the standing permission convention; the F1
+  // law binds these FEATURE keys only).
+  "accounting.accrual_engine": [],
+  "sales.recurring_billing": [],
+  "sales.subscriptions_depth": [],
   // purchasing
   "purchasing.requests": ["items.item_master"],
   "purchasing.orders": ["purchasing.requests", "partners.directory"],

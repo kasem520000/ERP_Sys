@@ -1862,6 +1862,34 @@
       "when": 1797621601000,
       "tag": "0266_ifrs_structured_reporting_key",
       "breakpoints": true
+    },
+    {
+      "idx": 267,
+      "version": "7",
+      "when": 1797625200000,
+      "tag": "0267_allocation_engine",
+      "breakpoints": true
+    },
+    {
+      "idx": 268,
+      "version": "7",
+      "when": 1797628800000,
+      "tag": "0268_recurring_commerce",
+      "breakpoints": true
+    },
+    {
+      "idx": 269,
+      "version": "7",
+      "when": 1797632400000,
+      "tag": "0269_usage_balances",
+      "breakpoints": true
+    },
+    {
+      "idx": 270,
+      "version": "7",
+      "when": 1797636000000,
+      "tag": "0270_accrual_recurring_grants",
+      "breakpoints": true
     }
   ],
   "version": "7"
