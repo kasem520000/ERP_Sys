@@ -1,0 +1,237 @@
+=== PHASE-068 W-326 (T-08 — CUSTOMER STANDING ORDERS) GATES — 2026-12-21T08:16:31Z ===
+
+=== [1] THE NEW UNIT SPEC — vitest run (the customer standing-order engine battery) ===
+$ cd apps/api && pnpm vitest run src/modules/sales/__tests__/standing-orders.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+ ✓ src/modules/sales/__tests__/standing-orders.spec.ts (20 tests) 1067ms
+   ✓ PHASE-068 W-326 (iv) — the route registration + the standing count pin > the standing-order family's TEN routes ride the 0270-seeded key sales.standing-orders.manage (consumed, never re-registered) + the family flag  1044ms
+
+ Test Files  1 passed (1)
+      Tests  20 passed (20)
+   Start at  08:15:27
+   Duration  2.21s (transform 974ms, setup 0ms, collect 942ms, tests 1.07s, environment 0ms, prepare 62ms)
+
+EXIT=0
+
+=== [2] THE NEW DB SPEC — vitest run --config vitest.db.config.ts (the embedded-PG battery: the release discipline + the exactly-once law at the real floor) ===
+$ cd apps/api && pnpm vitest run --config vitest.db.config.ts src/__db__/sales/standing-orders.db.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... 
+ok
+
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-21 08:15:31.795 UTC [13562] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-21 08:15:31.795 UTC [13562] LOG:  listening on IPv6 address "::1", port 39947
+2026-12-21 08:15:31.795 UTC [13562] LOG:  listening on IPv4 address "127.0.0.1", port 39947
+
+2026-12-21 08:15:31.796 UTC [13562] LOG:  listening on Unix socket "/tmp/.s.PGSQL.39947"
+
+2026-12-21 08:15:31.797 UTC [13565] LOG:  database system was shut down at 2026-12-21 08:15:31 UTC
+
+2026-12-21 08:15:31.798 UTC [13562] LOG:  database system is ready to accept connections
+
+ ✓ src/__db__/sales/standing-orders.db.spec.ts (3 tests) 2076ms
+   ✓ PHASE-068 W-326 — the customer standing-order engine over real PostgreSQL > THE FLOW — standing order → release run → the sales order through the STANDARD authoring path (the DRAFT + the SOR- at the chain's own issue) + the accumulator + the cursor + the catch-up sweep  1586ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  08:15:30
+   Duration  11.25s (transform 2.22s, setup 0ms, collect 2.53s, tests 2.08s, environment 0ms, prepare 53ms)
+
+2026-12-21 08:15:41.973 UTC [13562] LOG:  received fast shutdown request
+2026-12-21 08:15:41.973 UTC [13562] LOG:  aborting any active transactions
+2026-12-21 08:15:41.973 UTC [13645] FATAL:  terminating connection due to administrator command
+2026-12-21 08:15:41.974 UTC [13644] FATAL:  terminating connection due to administrator command
+
+2026-12-21 08:15:41.974 UTC [13643] FATAL:  terminating connection due to administrator command
+
+2026-12-21 08:15:41.976 UTC [13562] LOG:  background worker "logical replication launcher" (PID 13568) exited with exit code 1
+
+2026-12-21 08:15:41.979 UTC [13563] LOG:  shutting down
+2026-12-21 08:15:41.979 UTC [13563] LOG:  checkpoint starting: shutdown immediate
+
+(node:13621) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:13621) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-12-21 08:15:42.019 UTC [13563] LOG:  checkpoint complete: wrote 4317 buffers (26.3%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.028 s, sync=0.013 s, total=0.041 s; sync files=4235, longest=0.001 s, average=0.001 s; distance=42023 kB, estimate=42023 kB; lsn=0/3DE8520, redo lsn=0/3DE8520
+
+2026-12-21 08:15:42.028 UTC [13562] LOG:  database system is shut down
+
+EXIT=0
+
+=== [3] THE COLOCATED FAMILY — the sales family sweep (all 7 sales specs incl. the new battery + the re-anchored recurring-invoices/deferral-routing pins) + prepaid-routing + jofotara ===
+$ cd apps/api && pnpm vitest run src/modules/sales/__tests__ src/modules/purchasing/__tests__/prepaid-routing.spec.ts src/modules/localization/__tests__/jofotara.spec.ts
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+ ✓ src/modules/sales/__tests__/standing-orders.spec.ts (20 tests) 1048ms
+   ✓ PHASE-068 W-326 (iv) — the route registration + the standing count pin > the standing-order family's TEN routes ride the 0270-seeded key sales.standing-orders.manage (consumed, never re-registered) + the family flag  1022ms
+ ✓ src/modules/sales/__tests__/recurring-invoices.spec.ts (17 tests) 523ms
+   ✓ PHASE-068 W-325 (iv) — the route registration + the standing count pin > the recurring-invoice family's TEN routes ride the 0270-seeded key sales.recurring.manage (consumed, never re-registered) + the family flag  503ms
+ ✓ src/modules/purchasing/__tests__/prepaid-routing.spec.ts (19 tests) 29ms
+ ✓ src/modules/sales/__tests__/deferral-routing.spec.ts (16 tests) 22ms
+ ✓ src/modules/localization/__tests__/jofotara.spec.ts (17 tests) 15ms
+ ✓ src/modules/sales/__tests__/dunning-ladder.spec.ts (15 tests) 6ms
+ ✓ src/modules/sales/__tests__/portal-session.spec.ts (6 tests) 4ms
+ ✓ src/modules/sales/__tests__/rma-bounding.spec.ts (7 tests) 4ms
+
+ Test Files  8 passed (8)
+      Tests  117 passed (117)
+   Start at  08:15:42
+   Duration  8.34s (transform 1.77s, setup 0ms, collect 5.21s, tests 1.65s, environment 1ms, prepare 457ms)
+
+EXIT=0
+
+=== [4] THE ACCOUNTING PIN FAMILY — the 5 re-anchored accounting specs at 2,014 ===
+$ cd apps/api && pnpm vitest run src/modules/accounting/__tests__
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+ ✓ src/modules/accounting/__tests__/allocation-schedule.spec.ts (31 tests) 25ms
+ ✓ src/modules/accounting/__tests__/revenue-recognition.spec.ts (21 tests) 25ms
+ ✓ src/modules/accounting/__tests__/accrual-auto-reversal.spec.ts (18 tests) 18ms
+ ✓ src/modules/accounting/__tests__/deferred-revenue.spec.ts (6 tests) 9ms
+ ✓ src/modules/accounting/__tests__/prepaid-expense.spec.ts (6 tests) 9ms
+
+ Test Files  5 passed (5)
+      Tests  82 passed (82)
+   Start at  08:15:51
+   Duration  4.00s (transform 1.07s, setup 0ms, collect 3.03s, tests 87ms, environment 1ms, prepare 282ms)
+
+EXIT=0
+
+=== [5] THE IFRS PIN FAMILY — all 17 ifrs specs re-anchored at 2,014 ===
+$ cd apps/api && pnpm vitest run src/modules/ifrs/__tests__
+
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+ ✓ src/modules/ifrs/__tests__/provisions.spec.ts (33 tests) 30ms
+ ✓ src/modules/ifrs/__tests__/sbp.spec.ts (41 tests) 36ms
+ ✓ src/modules/ifrs/__tests__/grants.spec.ts (40 tests) 27ms
+ ✓ src/modules/ifrs/__tests__/impairment.spec.ts (30 tests) 25ms
+ ✓ src/modules/ifrs/__tests__/ecl.spec.ts (23 tests) 21ms
+ ✓ src/modules/ifrs/__tests__/combination.spec.ts (32 tests) 19ms
+ ✓ src/modules/ifrs/__tests__/going-concern.spec.ts (27 tests) 19ms
+ ✓ src/modules/ifrs/__tests__/combination-posting.spec.ts (26 tests) 18ms
+ ✓ src/modules/ifrs/__tests__/actuarial.spec.ts (19 tests) 23ms
+ ✓ src/modules/ifrs/__tests__/db-plans.spec.ts (23 tests) 19ms
+ ✓ src/modules/ifrs/__tests__/asset-extensions.spec.ts (26 tests) 20ms
+ ✓ src/modules/ifrs/__tests__/goodwill.spec.ts (20 tests) 18ms
+ ✓ src/modules/ifrs/__tests__/nci.spec.ts (18 tests) 18ms
+ ✓ src/modules/ifrs/__tests__/related-party.spec.ts (27 tests) 18ms
+ ✓ src/modules/ifrs/__tests__/hyperinflation.spec.ts (20 tests) 17ms
+ ✓ src/modules/ifrs/__tests__/xbrl.spec.ts (19 tests) 16ms
+ ✓ src/modules/ifrs/__tests__/contingent-consideration.spec.ts (28 tests) 15ms
+
+ Test Files  17 passed (17)
+      Tests  452 passed (452)
+   Start at  08:15:56
+   Duration  17.50s (transform 1.80s, setup 0ms, collect 14.08s, tests 357ms, environment 2ms, prepare 920ms)
+
+EXIT=0
+
+=== [6] THE TYPECHECK — NODE_OPTIONS=--max-old-space-size=2560 pnpm typecheck (EXIT=0 expected, the heap-2560 memory law) ===
+$ cd apps/api && NODE_OPTIONS=--max-old-space-size=2560 pnpm typecheck
+
+> @erp/api@0.1.0 typecheck /home/z/ERP_Sys/apps/api
+> tsc --noEmit -p tsconfig.json
+
+EXIT=0 (the FIRST run caught one unused declaration [TS6133] — the never-asserted standingIsoDateFloor import in the new unit spec, removed + re-proven EXIT=0 + 20/20; the repair disclosure in the README)
+
+=== [6r] THE TYPECHECK — RE-RUN AFTER THE TS6133 REPAIR ===
+
+> @erp/api@0.1.0 typecheck /home/z/ERP_Sys/apps/api
+> tsc --noEmit -p tsconfig.json
+
+EXIT=0
+
+=== [7] LINT — ALL 34 touched apps/api files (the W-325 precedent: the two domain files + the store + the service + the controller + the module + the two specs + the error filter + the route permissions + the 25 re-anchored pin files) ===
+$ cd apps/api && pnpm exec eslint src/infra/auth/route-permissions.ts src/infra/http/error.filter.ts src/modules/accounting/__tests__ src/modules/ifrs/__tests__ src/modules/localization/__tests__/jofotara.spec.ts src/modules/purchasing/__tests__/prepaid-routing.spec.ts src/modules/sales/__tests__ src/modules/sales/sales.module.ts src/__db__/sales/standing-orders.db.spec.ts src/modules/sales/application/standing-order-service.ts src/modules/sales/domain/standing-order src/modules/sales/infrastructure/standing-order.store.ts src/modules/sales/presentation/standing-orders.controller.ts
+
+EXIT=0 (zero problems — eslint 9.39.5, clean output; first-run green, no repairs)
+
+=== [8] THE FAST CLIS — permissions-drift · id-ledger · docs:validate · i18n-parity (repo root) ===
+$ pnpm check:permissions-drift && pnpm check:id-ledger && pnpm docs:validate && pnpm check:i18n-parity
+
+> erp-platform@0.1.0 check:permissions-drift /home/z/ERP_Sys
+> tsx scripts/check-permissions-drift.ts
+
+[permissions-drift] OK — matrix 512 keys, seed 512 keys
+EXIT=0
+
+> erp-platform@0.1.0 check:id-ledger /home/z/ERP_Sys
+> tsx scripts/check-id-ledger.ts
+
+[check-id-ledger] implemented: G 87 · INV 45 · BR 116 | reservations: 11 phases, 9 ids | phase docs scanned: 68 (95 claim ids, 2517 reference ids)
+[check-id-ledger] 0 errors, 0 warning(s) — OK
+EXIT=0
+
+> erp-platform@0.1.0 docs:validate /home/z/ERP_Sys
+> python3 scripts/validate_docs.py
+
+35/35 checks passed.
+EXIT=0
+
+> erp-platform@0.1.0 check:i18n-parity /home/z/ERP_Sys
+> tsx scripts/check-i18n-parity.ts
+
+== i18n key parity: ar=12267 keys, en=12267 keys ==
+ar/en catalogs at 100% key parity; no empty values.
+EXIT=0
+
+=== [9] THE STANDING PIN SITES — 26 files at toHaveLength(2_014) (the 25 re-anchored + this wave's own spec), ZERO stragglers at 2_004 ===
+$ rg -c "toHaveLength\\(2_014" apps/api/src | wc -l → 26 · rg -c "toHaveLength\\(2_004" apps/api/src | wc -l → 0
+
+=== END OF GATES — the parsed verdicts in the README (the one TS6133 repair disclosed + re-proven) ===

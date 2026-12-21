@@ -712,6 +712,23 @@ import {
   RecurringTemplateNotFoundError,
   RecurringTemplateStatusInvalidError,
 } from "../../modules/sales/domain/recurring-invoice/recurring-invoice-errors";
+// PHASE-068 (W-326 — T-08, CR-44): the customer standing-order register's
+// typed taxonomy — the `blanket_orders` family's own mirror: the
+// authoring/act floors (422) + the A7 not-found (404) + the ladder guard
+// + the validity-window expiry + **THE OVER-RELEASE REJECTION** (409 —
+// the commitment-cap state's own conflict class; the blanket sibling
+// falls to the 422 default [no explicit row], the grants'
+// GrantReleaseCompleteError 409 precedent is the house class this
+// mirror registers — disclosed). The per-period idempotency law
+// surfaces as the graceful SKIPPED on the register's own cursor,
+// never a typed replay rejection.
+import {
+  StandingOrderInputInvalidError,
+  StandingOrderNotFoundError,
+  StandingOrderOverReleaseError,
+  StandingOrderStatusInvalidError,
+  StandingOrderWindowExpiredError,
+} from "../../modules/sales/domain/standing-order/standing-order-errors";
 import {
   PurchasingDocumentStateError,
   PurchaseRequestNotFoundError,
@@ -1773,7 +1790,10 @@ function domainStatus(error: DomainError): number {
     error instanceof AccrualTemplateNotFoundError ||
     // PHASE-068 (W-325 — T-07): the recurring sales-invoice template
     // register (the 0268 walk) — the same A7 parity class.
-    error instanceof RecurringTemplateNotFoundError
+    error instanceof RecurringTemplateNotFoundError ||
+    // PHASE-068 (W-326 — T-08): the customer standing-order register (the
+    // 0268 §3 walk) — the same A7 parity class.
+    error instanceof StandingOrderNotFoundError
   ) {
     return HttpStatus.NOT_FOUND;
   }
@@ -2299,6 +2319,21 @@ function domainStatus(error: DomainError): number {
   if (error instanceof RecurringTemplateStatusInvalidError) {
     return HttpStatus.CONFLICT;
   }
+  // PHASE-068 (W-326 — T-08, CR-44): the customer standing-order
+  // register's conflict family (409) — the `blanket_orders` release
+  // discipline's own mirror: **THE OVER-RELEASE REJECTION** (the
+  // commitment-cap state — the cap never silently truncates an order;
+  // the typed refusal carries the remaining headroom) + the
+  // DRAFT/ACTIVE/PAUSED/CLOSED/RETIRED ladder guard + the
+  // validity-window expiry (the blanket expiry mirror — the expired
+  // order never generates).
+  if (
+    error instanceof StandingOrderOverReleaseError ||
+    error instanceof StandingOrderStatusInvalidError ||
+    error instanceof StandingOrderWindowExpiredError
+  ) {
+    return HttpStatus.CONFLICT;
+  }
   // PHASE-068 (W-320 — T-02): the engine's input floors (422) — the
   // authoring shape + **THE COMPLETENESS LAW** (Σ the period grid must
   // equal the schedule amount EXACTLY — the typed refusal otherwise,
@@ -2319,6 +2354,14 @@ function domainStatus(error: DomainError): number {
   // validity/lines payload) + the run-act preconditions (the asOf
   // shape, the branch floor, the not-due windows).
   if (error instanceof RecurringTemplateInputInvalidError) {
+    return HttpStatus.UNPROCESSABLE_ENTITY;
+  }
+  // PHASE-068 (W-326 — T-08): the customer standing-order engine's
+  // input floors (422) — the authoring shape (the title/cycle/validity
+  // window/max-commitment cap/price-lock/lines payload) + the
+  // release-act preconditions (the asOf shape, the branch/warehouse
+  // floors, the board filters).
+  if (error instanceof StandingOrderInputInvalidError) {
     return HttpStatus.UNPROCESSABLE_ENTITY;
   }
   if (

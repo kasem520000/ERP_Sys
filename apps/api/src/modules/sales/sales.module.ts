@@ -51,6 +51,12 @@ import { PortalService } from "./application/portal-service";
 // generated invoices ride the STANDING SalesInvoiceService below —
 // never a forked authoring path).
 import { RecurringInvoiceService } from "./application/recurring-invoice-service";
+// PHASE-068 (W-326 — T-08, CR-44): the customer standing-order engine —
+// the register + the per-period releases (the `blanket_orders` release
+// discipline mirrored over the 0268 §3 register; the generated orders
+// ride the STANDING SalesOrderService below — never a forked authoring
+// path).
+import { StandingOrderService } from "./application/standing-order-service";
 import { PlatformOpsModule } from "../platform_ops/platform_ops.module";
 import { SalesController, PartnerCreditCheckController } from "./presentation/sales.controller";
 import { JobCardsController } from "./presentation/job-cards.controller";
@@ -71,6 +77,10 @@ import { CustomerPortalController } from "./presentation/customer-portal.control
 // controller (the W-324 accrual-controller pattern — the register +
 // the ladder + the generation runs + the runs board).
 import { RecurringInvoicesController } from "./presentation/recurring-invoices.controller";
+// PHASE-068 (W-326 — T-08): the standing-order family's own controller
+// (the W-325 recurring-controller pattern — the register + the ladder +
+// the single-order release run + the tenant sweep).
+import { StandingOrdersController } from "./presentation/standing-orders.controller";
 import { registerWarrantyExpiryJob } from "./infrastructure/warranty-expiry.job";
 import { registerDunningSweepJob } from "./infrastructure/dunning-sweep.job";
 import { registerRebateAccrualCloseJob } from "./infrastructure/rebate-accrual.job";
@@ -191,6 +201,12 @@ import { getBoss } from "../../infra/jobs/boss";
     // 0270-seeded sales.recurring.manage key + the family flag
     // sales.recurring_billing.
     RecurringInvoicesController,
+    // PHASE-068 (W-326 — T-08): the standing-order family's routes (the
+    // register authoring/board/read + the ladder [activate/pause/
+    // resume/close/retire] + the single-order release run + the tenant
+    // sweep) on the 0270-seeded sales.standing-orders.manage key + the
+    // family flag sales.recurring_billing.
+    StandingOrdersController,
   ],
   providers: [
     QuotationService,
@@ -265,6 +281,10 @@ import { getBoss } from "../../infra/jobs/boss";
     // standing SalesInvoiceService consumed, never re-implemented).
     PortalService,
     RecurringInvoiceService,
+    // PHASE-068 (W-326 — T-08): the customer standing-order engine (the
+    // register + the per-period releases with the commitment caps —
+    // the standing SalesOrderService consumed, never re-implemented).
+    StandingOrderService,
   ],
   exports: [
     QuotationService,

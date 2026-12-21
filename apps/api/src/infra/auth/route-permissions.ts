@@ -12528,6 +12528,113 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/sales/recurring-invoice-runs",
     permission: "sales.recurring.manage",
   },
+
+  // PHASE-068 (W-326 — T-08, CR-44, dated 2026-12-21): THE CUSTOMER
+  // STANDING ORDERS (the master plan's W-326 row: «the standing-order
+  // register generating sales orders per period with the release
+  // discipline mirroring `blanket_orders` (max-commitment caps,
+  // over-release typed rejection) + idempotent per period key + the
+  // API + the specs»; the 0268 §3 register's own writer wave — the
+  // supplier-side blanket_orders release discipline MIRRORED, never
+  // re-invented): POST /api/v1/sales/standing-orders — **THE AUTHORING
+  // ACT** (the register lands DRAFT: customer + the order template
+  // lines [the same line shape the order authoring consumes] + cycle
+  // [DAILY/WEEKLY/MONTHLY/QUARTERLY/YEARLY] + the validity window +
+  // **the max-commitment cap** + price_locked + currency; the
+  // next-release cursor through the house clipped-calendar law [the
+  // W-325 recurring-cycle domain REUSED, never duplicated]; the
+  // standing number STO- through the numbering reserve — the blanket
+  // BLK- mirror) · GET /api/v1/sales/standing-orders — **THE REGISTER
+  // BOARD** (the commitment-cap console walk: the status + customer
+  // filters) · GET /api/v1/sales/standing-orders/:id — **THE
+  // STANDING-ORDER READ** (the register row + the commitment
+  // arithmetic fold: the released + the remaining headroom) · POST
+  // …/:id/activate — **THE DRAFT → ACTIVE GATE** (the sweep's scan
+  // plane) · POST …/:id/pause — **THE PAUSE (the suspend act)**
+  // (stops FUTURE releases, never the released commitment) · POST
+  // …/:id/resume — the missed periods catch up on the next sweep ·
+  // POST …/:id/close — **THE CLOSED TERMINAL (the expire act)** (the
+  // blanket close mirror — only an ACTIVE order closes; an UPDATE
+  // never a delete, D-03) · POST …/:id/retire — **THE RETIRED
+  // TERMINAL** (an UPDATE never a delete, D-03) · POST
+  // /api/v1/sales/standing-orders/:id/release — **THE SINGLE-ORDER
+  // RELEASE RUN** (the order's due periods fired THROUGH THE STANDARD
+  // ORDER AUTHORING SERVICE — SalesOrderService.create, a DRAFT that
+  // then follows the normal submit/approve/issue chain [the official
+  // SOR- number mints at issue, BR-029]; the replay's standing cursor
+  // the graceful SKIPPED verdict naming the released commitment —
+  // never a duplicate order; the over-release the TYPED rejection
+  // with the remaining headroom — the cap never silently truncates an
+  // order) · POST /api/v1/sales/standing-order-releases — **THE
+  // TENANT SWEEP** (every ACTIVE standing order due at asOf: the
+  // catch-up loop fires every missed period in order, each exactly
+  // once — the (standing order, period_key) idempotency via the
+  // register's OWN cursor binding [last_release_period_key + the
+  // GUARDED RELEASE CLAIM — the blanket releaseBlanketCommitment
+  // race-floor mirror: the conditional UPDATE advances the
+  // released_amount accumulator + the cursor + the period stamp in
+  // ONE statement, guarded by the expected cursor, the period-key
+  // distinctness, and the remaining commitment]; the concurrent
+  // double-fire the loser's graceful skip [its draft discarded by the
+  // per-period SAVEPOINT, zero residue]; one order's over-release
+  // refusal never aborts the sweep — the headroom lands on that
+  // order's verdict board). Every route rides the 0270-seeded family
+  // flag sales.recurring_billing + the 0270-seeded family key
+  // sales.standing-orders.manage (the sales namespace's own
+  // convention: the register's reads and acts ride the family key —
+  // matrix §3.44; the keys CONSUMED, never re-registered, the drift
+  // 512 stays). ROUTE_PERMISSIONS 2,004 → 2,014 (+10 — the standing
+  // pin sites re-anchored in the SAME increment).
+  {
+    method: "POST",
+    path: "/api/v1/sales/standing-orders",
+    permission: "sales.standing-orders.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/sales/standing-orders",
+    permission: "sales.standing-orders.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/sales/standing-orders/:id",
+    permission: "sales.standing-orders.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/sales/standing-orders/:id/activate",
+    permission: "sales.standing-orders.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/sales/standing-orders/:id/pause",
+    permission: "sales.standing-orders.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/sales/standing-orders/:id/resume",
+    permission: "sales.standing-orders.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/sales/standing-orders/:id/close",
+    permission: "sales.standing-orders.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/sales/standing-orders/:id/retire",
+    permission: "sales.standing-orders.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/sales/standing-orders/:id/release",
+    permission: "sales.standing-orders.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/sales/standing-order-releases",
+    permission: "sales.standing-orders.manage",
+  },
 ];
 
 /**
