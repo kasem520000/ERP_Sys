@@ -1,4 +1,63 @@
-> **Status:** LIVING DOCUMENT — append-only, newest first · **Updated:** 2026-12-19 (**PHASE-066 COMPLETE — IFRS ADVANCED COMPLIANCE I (MEASUREMENTS & PROVISIONS) CLOSED; THE FIRST v3.1 THIRD DELIVERED (CR-42, the scope extended by v3.2/CR-50 with the IFRS 9 ECL engine); PHASE-067 next-eligible** — the newest entry below; the ID_LEDGER verified **implemented G 83 · INV 45 · BR 113** — the goldens G-81…G-84 + the BRs BR-109…BR-113 landed ATOMIC with the W-296 writer, NO INV claimed this phase; earlier: PHASE-065 COMPLETE 2026-12-18 (the sixth and final Wave-4 pillar — CR-35; Blueprint v3.0 complete 31/31); PHASE-064 COMPLETE 2026-12-18 (the fifth Wave-4 pillar — CR-34); PHASE-063 COMPLETE 2026-12-15 (the fourth Wave-4 pillar — CR-33); PHASE-062 COMPLETE 2026-12-13…15 (the third Wave-4 pillar — CR-32) · PHASE-061 COMPLETE 2026-12-13 (the second Wave-4 pillar — CR-31) · PHASE-060 COMPLETE 2026-12-12 (the Wave-4 opener — CR-30; the honest gap note recorded there: the 049…058 closure entries were never recorded in this changelog — each phase's canonical record is its completion report) · PHASE-059 COMPLETE 2026-12-11 (the Stage-14 "enterprise" gate — CR-38's four pillars))
+> **Status:** LIVING DOCUMENT — append-only, newest first · **Updated:** 2026-12-20 (**PHASE-067 COMPLETE — IFRS ADVANCED COMPLIANCE II (BUSINESS, OWNERSHIP & DISCLOSURE) CLOSED; THE SECOND v3.1 THIRD DELIVERED (CR-43); PHASE-068 next-eligible — the v3.1 LAST phase** — the newest entry below; the ID_LEDGER verified **implemented G 87 · INV 45 · BR 116** — the goldens G-85…G-88 + the BRs BR-114…BR-116 landed ATOMIC with the W-314 writer, NO INV claimed this phase (INV-046 free; INV-026 cited never re-numbered); earlier: PHASE-066 COMPLETE 2026-12-19 (the first v3.1 third — CR-42, the scope extended by v3.2/CR-50 with the IFRS 9 ECL engine); PHASE-065 COMPLETE 2026-12-18 (the sixth and final Wave-4 pillar — CR-35; Blueprint v3.0 complete 31/31); PHASE-064 COMPLETE 2026-12-18 (the fifth Wave-4 pillar — CR-34); PHASE-063 COMPLETE 2026-12-15 (the fourth Wave-4 pillar — CR-33); PHASE-062 COMPLETE 2026-12-13…15 (the third Wave-4 pillar — CR-32) · PHASE-061 COMPLETE 2026-12-13 (the second Wave-4 pillar — CR-31) · PHASE-060 COMPLETE 2026-12-12 (the Wave-4 opener — CR-30; the honest gap note recorded there: the 049…058 closure entries were never recorded in this changelog — each phase's canonical record is its completion report) · PHASE-059 COMPLETE 2026-12-11 (the Stage-14 "enterprise" gate — CR-38's four pillars))
+
+- 2026-12-20 — **PHASE-067 COMPLETE — IFRS ADVANCED COMPLIANCE II (BUSINESS,
+  OWNERSHIP & DISCLOSURE) CLOSED; THE SECOND v3.1 THIRD DELIVERED (CR-43 — the
+  transaction/ownership family the second-round audits found entirely absent)**
+  (W-301…W-315, every step pushed at its own commit under the standing order
+  «عند الانتهاء من أي خطوة ادفعها إلى المستودع»; the W-316 closure on the
+  W-315 gates head `70b71729`). **The IFRS ownership family now exists**:
+  the **IFRS 3 business combinations** (the acquisition register with the
+  SoD approval floor on the OWNER-only ifrs.combinations.approve + the
+  append-only PPA worksheet with the D-05 source-evidence law on every fair
+  value + the G-85 posting engine — the net-identifiable-assets fold → the
+  goodwill landing in the 066 register [D-07 — never a fabricated balance] /
+  the bargain-purchase gain [IFRS 3.34] + the acquisition-time consolidation
+  entry into the 034 machinery [D-10 additive] + the BR-114
+  complete-allocation gate — no partial combinations) · the **contingent
+  consideration** (the acquisition-date fair value + the IFRS 3.32
+  equity-class-never-remeasured law) · the **IFRS 2 share-based payments**
+  (the equity-settled + cash-settled plans with the sourced grant-date fair
+  value + the vesting-condition tracking over the 068 interface with the
+  MANUAL fallback [D-06] + the forfeiture reversal of ONLY the posted
+  unvested slices + the cash-settled remeasurement — THE EQUITY CLASS NEVER
+  REMEASURES, IFRS 2.13 — the G-86 shape) · the **IAS 19 defined-benefit
+  family** (the plan register + the net-DB-liability computation — the
+  service cost + the net interest in P&L, the remeasurements in the equity
+  reserve [the G-87 shape] + the versioned sourced actuarial assumptions +
+  the ±shift sensitivity disclosure + the D-16 read-only payroll EOS
+  reconciliation — the feed, never a duplication) · the **IAS 29
+  hyperinflation mode** (the designation-gated index series register [D-08 —
+  the NOT-NULL official designation evidence; BR-115: no tenant flagged by
+  guesswork, the gate tenant-scoped under RLS] + the bounded historical-cost
+  restatement runs + the net-monetary gain/loss posting — the G-88 shape) ·
+  the **IFRS 10/IFRS 3 NCI presentation** (the additive ownership register
+  over the group_entities columns + the NCI share of profit and equity in
+  the consolidated statements + the partial-goodwill consistency with the
+  066 register — the INV-026 reconciliation reuse, cited never re-numbered) ·
+  the **L2-18 XBRL layer** (the taxonomy mapping register + the tagged-fact
+  generation over the shipped statement engine + the validation report + the
+  BR-116 export block through the 054 export-wizard surface — never a silent
+  partial instance). The disclosure pack: the FIVE report contracts
+  (ifrs.combination-note · ifrs.db-plan-position · ifrs.sbp.expense ·
+  ifrs.nci.statement · ifrs.xbrl.validation — the registry 169 → 174, the
+  window 70 → 75, all on the STANDING ifrs.disclosures.read key). The web
+  workspace: the TWENTIETH nav group (NAV_ITEMS 219 → 226 · the groups 19 →
+  20; i18n 12,072 → 12,267). The gates: the chain **266** from zero ×2 + the
+  DB sweep grand total **7,474 GREEN** + the battery **4,580/448** +
+  typecheck/lint 8/8 + every CLI + the three boundary negatives + THE SEVEN
+  CATCHES each repaired + re-proven in the same increment — **the F1 hyphen
+  root catch the 0266 key-shape correction (the FOURTH instance of the 0232
+  class: the entitlements floor admits underscore segments only)** + the 503
+  pin-site lag + the growth chain-pin lag + THE DEPCRUISE no-circular catch
+  (the W-189 class — statements.ts decoupled from the registry facade per
+  DEPENDENCY_RULES §2.1) + the typecheck heap artifact + the skips floor +
+  the battery manifest-tail pin. The id-ledger: implemented **G 87 · INV 45 ·
+  BR 116** (the goldens G-85…G-88 + the BRs BR-114…BR-116 ATOMIC with the
+  W-314 writer; NO INV claimed — INV-046 free; INV-026 cited never
+  re-numbered — لا كتابة خارجها). The handoff: PHASE-068 (the Accrual
+  Engine) next-eligible — the v3.1 LAST phase; the schedule-contract seam
+  documented at the completion report §5. NOT production approval — تسليم لا
+  قبول.
 
 - 2026-12-19 — **PHASE-066 COMPLETE — IFRS ADVANCED COMPLIANCE I (MEASUREMENTS
   & PROVISIONS) CLOSED; THE FIRST v3.1 THIRD DELIVERED (CR-42 — the

@@ -1,6 +1,49 @@
 # Current State
 
-> **Status:** LIVING DOCUMENT — updated at every phase completion · **Updated:** 2026-12-19 (**PHASE-066 — IFRS Advanced Compliance I (Measurements & Provisions) delivered; the first v3.1 third closed (CR-42, the scope extended by v3.2/CR-50) — PHASE-067 next-eligible, awaiting the owner's dispatch, never auto-started** — the 066 section below; the ID_LEDGER verified: implemented **G 83 · INV 45 · BR 113** — the goldens G-81…G-84 + the BRs BR-109…BR-113 landed ATOMIC with the W-296 writer, NO INV claimed this phase; earlier: PHASE-065 delivered 2026-12-18 (the sixth and final Wave-4 pillar — CR-35; Blueprint v3.0 complete 31/31) — the 065 section below; the ID_LEDGER verified: implemented **G 79 · INV 45 · BR 108** — 065 claimed nothing, no new ids; earlier: PHASE-064 delivered 2026-12-18 (the fifth Wave-4 pillar — CR-34) — the 064 section below; the ID_LEDGER verified: implemented **G 79 · INV 45 · BR 108** — INV-045 (the AI guardrail invariants) landed ATOMIC with its W-250 writer; earlier: PHASE-063 delivered 2026-12-15 (the fourth Wave-4 pillar — CR-33) — the 063 section below; the ID_LEDGER verified: implemented **G 79 · INV 44 · BR 108** — G-79 (the murabaha non-interest consistency) landed ATOMIC with its W-238 writer, INV-045 stays 064's; earlier: PHASE-062 delivered 2026-12-13…15 (the third Wave-4 pillar — CR-32) · PHASE-061 delivered 2026-12-13 (the second Wave-4 pillar — CR-31) · PHASE-060 delivered 2026-12-12 (the Wave-4 opener — CR-30) · PHASE-059 delivered 2026-12-11 (the Stage-14 gate closed — CR-38's four pillars); the honest gap note carried: the 039…058 sections were never recorded here (the doc-drift the 059 master plan §0b named) — each phase's canonical record is its completion report under docs/implementation/phases/reports/; the section backfill rides the owner's dispatch; earliest recorded: PHASE-038 delivered 2026-11-10)
+> **Status:** LIVING DOCUMENT — updated at every phase completion · **Updated:** 2026-12-20 (**PHASE-067 — IFRS Advanced Compliance II (Business, Ownership & Disclosure) delivered; the second v3.1 third closed (CR-43) — PHASE-068 next-eligible (the v3.1 LAST phase), awaiting the owner's dispatch, never auto-started** — the 067 section below; the ID_LEDGER verified: implemented **G 87 · INV 45 · BR 116** — the goldens G-85…G-88 + the BRs BR-114…BR-116 landed ATOMIC with the W-314 writer, NO INV claimed this phase (INV-046 free; INV-026 cited never re-numbered); earlier: PHASE-066 delivered 2026-12-18…19 (the first v3.1 third — CR-42, the scope extended by v3.2/CR-50) — the 066 section below; the ID_LEDGER verified: implemented **G 83 · INV 45 · BR 113** — the goldens G-81…G-84 + the BRs BR-109…BR-113 landed ATOMIC with the W-296 writer, NO INV claimed this phase; earlier: PHASE-065 delivered 2026-12-18 (the sixth and final Wave-4 pillar — CR-35; Blueprint v3.0 complete 31/31) — the 065 section below; the ID_LEDGER verified: implemented **G 79 · INV 45 · BR 108** — 065 claimed nothing, no new ids; earlier: PHASE-064 delivered 2026-12-18 (the fifth Wave-4 pillar — CR-34) — the 064 section below; the ID_LEDGER verified: implemented **G 79 · INV 45 · BR 108** — INV-045 (the AI guardrail invariants) landed ATOMIC with its W-250 writer; earlier: PHASE-063 delivered 2026-12-15 (the fourth Wave-4 pillar — CR-33) — the 063 section below; the ID_LEDGER verified: implemented **G 79 · INV 44 · BR 108** — G-79 (the murabaha non-interest consistency) landed ATOMIC with its W-238 writer, INV-045 stays 064's; earlier: PHASE-062 delivered 2026-12-13…15 (the third Wave-4 pillar — CR-32) · PHASE-061 delivered 2026-12-13 (the second Wave-4 pillar — CR-31) · PHASE-060 delivered 2026-12-12 (the Wave-4 opener — CR-30) · PHASE-059 delivered 2026-12-11 (the Stage-14 gate closed — CR-38's four pillars); the honest gap note carried: the 039…058 sections were never recorded here (the doc-drift the 059 master plan §0b named) — each phase's canonical record is its completion report under docs/implementation/phases/reports/; the section backfill rides the owner's dispatch; earliest recorded: PHASE-038 delivered 2026-11-10)
+
+> **PHASE-067 (2026-12-19…20) — IFRS Advanced Compliance II — Business,
+> Ownership & Disclosure — COMPLETE** (Blueprint v3.1 wave 4 / CR-43 — the
+> second v3.1 third, the transaction/ownership family the second-round audits
+> found entirely absent): migrations **0260–0266** (schema_version **266** —
+> the ELEVEN RLS-monopolized ifrs-ownership registers [the IFRS 3 combination
+> pair · the IFRS 2 SBP pair · the IAS 19 family three · the IAS 29 pair ·
+> the L2-18 XBRL pair] + the group_entities OWNERSHIP ADDITIVE COLUMNS [D-10 —
+> all NULL landing] + the 0265 data-only grants block [the NINE keys + the
+> TWO enterprise-only flags — the drift 494 → 503, zero-drift from the first
+> increment] + the 0266 key-shape correction [the F1 fourth instance, data-only]
+> — the catalog 517 → **528**, TENANT_TABLES_REGISTRY 479 → 490). **The
+> delivered engines**: the IFRS 3 combination workflow + posting engine (the
+> G-85 golden — the PPA fold → the goodwill landing in the 066 register [D-07]
+> / the bargain gain [IFRS 3.34] + the D-10 consolidation entry + the BR-114
+> gate) · the contingent consideration (the IFRS 3.32 equity-class law) · the
+> IFRS 2 SBP family (the G-86 vesting slices + the forfeiture law + the
+> cash-settled remeasurement; THE EQUITY CLASS NEVER REMEASURES — IFRS 2.13) ·
+> the IAS 19 DB family (the G-87 service/interest + the equity-reserve
+> remeasurements + the D-16 read-only payroll reconciliation + the actuarial
+> sensitivity) · the IAS 29 hyperinflation mode (the D-08/BR-115 designation
+> gate + the G-88 restatement + the net-monetary posting) · the NCI
+> presentation (the additive ownership register + the consolidated split +
+> the partial-goodwill consistency) · the XBRL layer (the taxonomy mapping +
+> the tagged facts + the BR-116 export block through the 054 wizard). **The
+> disclosure pack**: the FIVE report contracts (the registry 169 → **174**, the
+> window 70 → **75**). **The web workspace**: the TWENTIETH nav group
+> (NAV_ITEMS 219 → **226** · the groups 19 → **20**; i18n 12,072 →
+> **12,267**; mobile 371 UNCHANGED — the CR-36 g N/A-recorded row #48). **The
+> goldens + the BRs**: G-85…G-88 + BR-114…BR-116 ATOMIC with the W-314 writer
+> (implemented **G 87 · INV 45 · BR 116**; NO INV claimed — INV-046 free;
+> INV-026 cited never re-numbered). **The gates** (W-315 at the head
+> `70b71729`): the chain **266** from zero ×2 + the DB sweep grand total
+> **7,474 GREEN** (the standing 38 suites 371 + the twenty isolates 132 + the
+> 93-part chunks 6,971 incl. the TEN 067 parts e36–e45) + the battery
+> **4,580/448 files** + typecheck 8/8 (the heap-2560 law) + lint 8/8 + every
+> CLI + the three boundary negatives + THE SEVEN CATCHES each repaired +
+> re-proven in the same increment (the F1 hyphen root catch — the 0266
+> correction; the 503 pin-site lag; the growth chain-pin lag; the depcruise
+> no-circular catch — the statements.ts facade decoupling per
+> DEPENDENCY_RULES §2.1; the typecheck heap artifact; the skips floor; the
+> battery manifest-tail pin). The full record:
+> [PHASE-067-COMPLETION.md](../implementation/phases/reports/PHASE-067-COMPLETION.md).
 
 > **PHASE-066 (2026-12-18…19) — IFRS Advanced Compliance I — Measurements & Provisions — COMPLETE**
 > (Blueprint v3.1 wave 3 / CR-42 — the first v3.1 third, the

@@ -1,0 +1,11 @@
+=== PHASE-067 W-316 closure gates (the triple-flip tree — every fast CLI re-run after the flips) ===
+--- [1] docs:validate (expect 35/35 — the completion report + the triple flip + the canon) ---
+35/35 checks passed.
+--- [2] check:id-ledger + the self-test (expect 0 errors — G 87 · INV 45 · BR 116 UNCHANGED) ---
+[check-id-ledger] 0 errors, 0 warning(s) — OK
+[check-id-ledger] 0 errors, 0 warning(s) — OK
+--- [3] check:permissions-drift (expect 503 = 503) ---
+[permissions-drift] OK — matrix 503 keys, seed 503 keys
+--- [4] the i18n counts (expect 12,267 = 12,267 + mobile 371 = 371) ---
+ar/en catalogs at 100% key parity; no empty values.
+ar/en mobile catalogs at 100% key parity; no empty values.
