@@ -141,6 +141,45 @@ const invoiceLineSchema = z.object({
   taxCodeId: UUID.nullable().optional(),
   vatRecoverable: z.boolean().nullable().optional(),
   note: z.string().min(1).max(300).nullable().optional(),
+  /** PHASE-068 (W-323 — T-05, migration 0267 §4): THE PREPAID AUTHORING
+   * — a flagged line's net amount routes to the PREPAID-ASSET account
+   * at posting (never the expense account) and links its own
+   * amortization schedule authored in the same create act. The terms
+   * ride the line (the schedule is their persistence — the schema
+   * carries no terms columns); the service floors the flag-without-
+   * terms shape, the ACCOUNT-line-without-GRN shape, the
+   * accrual-family entitlement, and the base-currency law. Older
+   * clients ignore both — absent = an ordinary expense line, exactly
+   * as before. */
+  isPrepaid: z.boolean().optional(),
+  prepaid: z
+    .object({
+      rule: z.enum([
+        "RATABLY_OVER_PERIODS",
+        "BY_MILESTONES",
+        "BY_DELIVERABLES",
+        "STRAIGHT_LINE_UNITS",
+      ]),
+      startDate: DATE,
+      endDate: DATE,
+      /** The prepaid-asset account — the position the invoice debits
+       * and each amortization slice credits (bound explicitly: the
+       * house chart carries no PREPAID purpose — the W-322
+       * caller-binds-the-position shape). */
+      prepaidAccountId: UUID,
+      lines: z
+        .array(
+          z.object({
+            label: z.string().min(1).max(200),
+            labelAr: z.string().min(1).max(200).nullable().optional(),
+            weight: z.string().min(1).max(24).optional(),
+            units: z.string().min(1).max(24).optional(),
+            dueDate: DATE,
+          }),
+        )
+        .optional(),
+    })
+    .optional(),
 });
 
 const createInvoiceSchema = z.object({
@@ -581,6 +620,10 @@ export class PurchasingController {
         taxCodeId: line.taxCodeId ?? null,
         vatRecoverable: line.vatRecoverable ?? null,
         note: line.note ?? null,
+        // PHASE-068 (W-323 — T-05): the prepaid flag + terms ride the
+        // line authoring (absent = an ordinary expense line).
+        isPrepaid: line.isPrepaid ?? false,
+        prepaid: line.prepaid,
       })),
     });
     return envelope(created);

@@ -9,6 +9,13 @@ import { BudgetingModule } from "../budgeting/budgeting.module";
 import { PurchaseRequestService, PurchaseOrderService } from "./application/orders";
 import { GoodsReceiptService } from "./application/goods-receipts";
 import { SupplierInvoiceService } from "./application/supplier-invoices";
+// PHASE-068 (W-323 — T-05, CR-44): the prepaid-expense routing seam —
+// the supplier-invoice-line prepaid flag's authoring + the post-time
+// routing (DR prepaid-asset) + the amortization-plane activation, over
+// the standing allocation engine (AllocationScheduleService from the
+// imported AccountingModule — no cycle: accounting never imports
+// purchasing).
+import { SupplierPrepaidRoutingService } from "./application/prepaid-routing";
 import { DebitNoteService } from "./application/debit-notes";
 import { ReallocationService } from "./application/reallocations";
 import { ApQueriesService } from "./application/ap-queries";
@@ -74,6 +81,12 @@ import { PortalController } from "./presentation/portal.controller";
     PurchaseOrderService,
     GoodsReceiptService,
     SupplierInvoiceService,
+    // PHASE-068 (W-323 — T-05): the prepaid routing seam (the
+    // SupplierInvoiceService's optional constructor arm — the module DI
+    // wires it; the manual-construction specs keep their shape with
+    // the seam unwired, and a prepaid line there is the typed
+    // construction refusal).
+    SupplierPrepaidRoutingService,
     DebitNoteService,
     ReallocationService,
     ApQueriesService,

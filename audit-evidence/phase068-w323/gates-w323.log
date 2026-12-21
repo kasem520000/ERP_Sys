@@ -1,0 +1,138 @@
+=== PHASE-068 W-323 (T-05 — PREPAID EXPENSES) GATES — 2026-12-21T06:18:04Z ===
+
+=== [1] THE NEW SPECS — vitest run (the W-323 battery: the purchasing-side routing battery + the accounting-side coverage balances battery) ===
+ ✓ src/modules/purchasing/__tests__/prepaid-routing.spec.ts (19 tests) 31ms
+ ✓ src/modules/accounting/__tests__/prepaid-expense.spec.ts (6 tests) 10ms
+
+ Test Files  2 passed (2)
+      Tests  25 passed (25)
+   Start at  06:18:05
+   Duration  1.60s (transform 554ms, setup 0ms, collect 1.16s, tests 40ms, environment 0ms, prepare 124ms)
+
+
+=== [1b] THE COLOCATED FAMILIES — the purchasing + sales module unit families (nothing broken) ===
+ ✓ src/modules/sales/__tests__/deferral-routing.spec.ts (16 tests) 23ms
+ ✓ src/modules/purchasing/__tests__/sourcing-math.spec.ts (16 tests) 7ms
+ ✓ src/modules/sales/__tests__/dunning-ladder.spec.ts (15 tests) 6ms
+ ✓ src/modules/sales/__tests__/portal-session.spec.ts (6 tests) 5ms
+ ✓ src/modules/sales/__tests__/rma-bounding.spec.ts (7 tests) 3ms
+
+ Test Files  6 passed (6)
+      Tests  79 passed (79)
+   Start at  06:18:07
+   Duration  5.43s (transform 1.45s, setup 0ms, collect 4.27s, tests 75ms, environment 1ms, prepare 337ms)
+
+
+=== [1c] THE COLOCATED ACCOUNTING FAMILY (the full module unit battery) ===
+
+ ✓ src/modules/accounting/domain/property.spec.ts (5 tests) 116ms
+ ✓ src/modules/accounting/__tests__/revenue-recognition.spec.ts (21 tests) 27ms
+ ✓ src/modules/accounting/__tests__/allocation-schedule.spec.ts (31 tests) 33ms
+ ✓ src/modules/accounting/domain/posting-engine/posting-engine.spec.ts (30 tests) 16ms
+ ✓ src/modules/accounting/domain/cost-center-closure.spec.ts (7 tests) 14ms
+ ✓ src/modules/accounting/__tests__/prepaid-expense.spec.ts (6 tests) 14ms
+ ✓ src/modules/accounting/__tests__/deferred-revenue.spec.ts (6 tests) 10ms
+ ✓ src/modules/accounting/domain/netting-math.spec.ts (12 tests) 6ms
+ ✓ src/modules/accounting/domain/fx-revaluation-math.spec.ts (12 tests) 6ms
+ ✓ src/modules/accounting/domain/dimension-completeness.spec.ts (13 tests) 5ms
+ ✓ src/modules/accounting/domain/intercompany-pairing.spec.ts (7 tests) 3ms
+
+ Test Files  11 passed (11)
+      Tests  150 passed (150)
+   Start at  06:18:13
+   Duration  4.32s (transform 735ms, setup 0ms, collect 2.19s, tests 251ms, environment 2ms, prepare 625ms)
+
+
+=== [2] THE RE-ANCHORED PIN SITES — the ifrs family battery + jofotara (the standing count proof: 1,987) ===
+ Test Files  18 passed (18)
+      Tests  469 passed (469)
+
+=== [3] pnpm --filter api typecheck (NODE_OPTIONS=--max-old-space-size=2560 — expect clean) ===
+> tsc --noEmit -p tsconfig.json
+
+EXIT=0 (zero errors)
+
+=== [4] LINT — the twelve touched family files at the apps/api cwd (the W-302/W-321 precedent — zero problems) ===
+EXIT=0 (zero problems)
+
+=== [5] pnpm check:permissions-drift (expect 512 = 512 — the 0270-seeded keys consumed, never re-registered) ===
+[permissions-drift] OK — matrix 512 keys, seed 512 keys
+
+=== [6] pnpm check:id-ledger (expect 0 errors — implemented G 87 · INV 45 · BR 116; the G-90 prepaid-amortization-slice claim binds at W-329, D-08) ===
+[check-id-ledger] implemented: G 87 · INV 45 · BR 116 | reservations: 11 phases, 9 ids | phase docs scanned: 68 (95 claim ids, 2517 reference ids)
+[check-id-ledger] 0 errors, 0 warning(s) — OK
+
+=== [7] pnpm docs:validate (expect 35/35) ===
+35/35 checks passed.
+
+=== [8] pnpm check:i18n-parity (expect 12,267 = 12,267 — no web keys this wave; the board rides W-330) ===
+== i18n key parity: ar=12267 keys, en=12267 keys ==
+ar/en catalogs at 100% key parity; no empty values.
+
+
+=== [9] THE FULL UNIT BATTERY — the extra diligence sweep (pnpm --filter api test) ===
+ Test Files  1 failed | 193 passed (194)
+      Tests  2630 passed | 3 skipped (2633)
+ THE ONE FAILURE IS ENVIRONMENTAL + PRE-EXISTING (the W-321 disclosure carried forward,
+ proven LIVE at the then-clean HEAD dd80b060 by the W-321 git-stash re-run):
+ src/modules/tax/__tests__/zatca-qr-decode.spec.ts — playwright's pinned
+ chromium_headless_shell-1248 binary is absent in this container (the cache carries 1200 —
+ a package/browser pin drift, the chromium-1248 recall class; the spec fails at
+ browserType.launch before any test runs, 3 skipped). The file is untouched by W-323;
+ every other unit file (193 files / 2,630 tests) is GREEN, including the whole purchasing
+ + accounting + sales + ifrs families. The standing full-battery + DB-sweep evidence
+ remains the W-331 full-gates wave's own plane.
+
+=== [10] ROUTE_PERMISSIONS COUNT PROOF (the live count — every pin site green at 1,987) ===
+  - ROUTE_PERMISSIONS 1,986 → 1,987 (+1 — GET /api/v1/accounting/prepaid-balances on
+    accounting.allocation.read + the family flag accounting.accrual_engine; the dated
+    note at the row).
+  - the standing pin sites re-anchored: 21 files (the sixteen ifrs family specs +
+    jofotara + the W-320 allocation-schedule.spec + the W-321 deferred-revenue.spec +
+    the W-322 revenue-recognition.spec + the W-321 deferral-routing.spec) — ALL
+    re-anchored to 1_987 in the SAME increment, the dated note prepended (the
+    W-311 → W-320 standing discipline); + THIS wave's own two specs
+    (prepaid-routing.spec.ts + prepaid-expense.spec.ts) carry the twenty-second +
+    twenty-third pins. Proof: [2] the ifrs family + jofotara 18 files / 469 tests +
+    [1c] the accounting family 11 files / 150 tests (allocation-schedule +
+    deferred-revenue + revenue-recognition among them) + [1b] the deferral-routing
+    spec 16/16 — all green at 1,987.
+  - SESSION_ROUTES 74 + PUBLIC_ROUTES 39: UNCHANGED (no public accrual surface).
+
+=== [11] THE HONESTY RECORD (each catch disclosed + repaired + re-proven in the same increment) ===
+  [a] TYPECHECK's first run caught TWO shapes in the new code (all repaired, EXIT=0):
+      the spec's unused `stampScheduleProgressMock` binding (TS6133 — removed); the
+      authoring act's `terms: line.prepaid` cross-loop narrowing (TS2322 — the
+      validation pass floors the terms' presence; the family's own non-null
+      narrowing [line.accountId's own convention] applied).
+  [b] THE ACCOUNTING SPEC'S FIRST SEED DID NOT TIE (12,000 over a 3-slice grid — the
+      completeness law refused the fold, exactly as designed): the fixture re-seeded
+      to the honest 3,000-over-Jan–Mar window (1,000 POSTED + 2,000 PENDING = 3,000
+      EXACTLY) — the second run green. THE FOLD'S OWN TIE PROVED ITSELF: the first
+      failure WAS the typed ScheduleGridIncompleteError refusing the wrong fixture,
+      never a fabricated balance.
+  [c] THE ROOT-ESLINT SURFACE: the ROOT eslint config (element-types boundary rules)
+      fires ~20 PRE-EXISTING errors on the touched purchasing files (standing imports —
+      envelope/identity/etc.) — PROVEN pre-existing at the clean parent HEAD 46cf6cf6
+      by a git-stash re-run (the same errors, zero W-323 lines involved); the
+      W-302/W-321 lint gate shape is the apps/api cwd invocation — [4] EXIT=0 zero
+      problems on ALL twelve touched files.
+  [d] NO CATCHES IN THE ENGINE MATH: the release-shape arm (DR expense / CR
+      prepaid-asset through the standing W-320 engine) + the posting integration +
+      the linkage + the coverage fold ties all passed on their first runs.
+
+=== [12] THE VERDICT (the W-170 law — parsed from the live outputs above) ===
+  - THE NEW SPECS: 2 files, 25 tests PASSED (prepaid-routing.spec.ts 19 ·
+    prepaid-expense.spec.ts 6).
+  - THE COLOCATED FAMILIES: purchasing + sales 6 files 79 tests + accounting 11 files
+    150 tests PASSED.
+  - THE RE-ANCHORED PIN SITES: the ifrs family + jofotara 18 files 469 tests PASSED —
+    every standing pin green at 1,987.
+  - TYPECHECK: EXIT=0 zero errors (tsc --noEmit, the heap-2560 memory law).
+  - LINT: the twelve touched files at the apps/api cwd — zero problems (EXIT=0).
+  - CLIs: drift OK 512 = 512 · id-ledger 0 errors 0 warnings (implemented G 87 ·
+    INV 45 · BR 116 UNCHANGED — the G-90 prepaid-amortization-slice claim binds at
+    W-329, D-08) · docs 35/35 · i18n ar/en 12,267 = 12,267.
+  - THE FULL UNIT BATTERY: 193/194 files green (2,630 passed) — the ONE failure the
+    pre-existing environmental playwright pin drift (proven at the clean HEAD by the
+    W-321 wave's own stash re-run).

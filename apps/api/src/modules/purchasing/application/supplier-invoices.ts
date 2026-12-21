@@ -1,5 +1,5 @@
 import { Inject, Injectable } from "@nestjs/common";
-import { Decimal } from "@erp/domain-core";
+import { Decimal, generateUuidV7 } from "@erp/domain-core";
 
 import { AuditService } from "../../audit/api/audit";
 import { NumberingService } from "../../accounting/application/numbering-service";
@@ -23,6 +23,17 @@ import {
 import { requireSupplier } from "./orders";
 import { MatchingService, type MatchDispositionInput } from "./matching";
 import { resolveInputTaxLines, type PurchasingTaxLine } from "./tax-lines";
+// PHASE-068 (W-323 — T-05, CR-44): the prepaid-expense routing seam —
+// the supplier-invoice-line prepaid flag's authoring (the linked
+// PREPAID_EXPENSE schedule through the standing allocation engine) +
+// the post-time routing (the prepaid-asset debit leg) + the
+// amortization-plane activation (D-04: every journal still rides the
+// standing PostingService below — this seam computes and links, it
+// never posts).
+import {
+  SupplierPrepaidRoutingService,
+  type InvoiceLinePrepaidTerms,
+} from "./prepaid-routing";
 
 /**
  * Supplier-invoice service (PHASE-011 T5/T6; golden G-08; BR-011; INV-012):
@@ -60,6 +71,14 @@ export interface InvoiceLineInput {
   taxCodeId: string | null;
   vatRecoverable: boolean | null;
   note: string | null;
+  /** PHASE-068 (W-323 — T-05, migration 0267 §4): THE PREPAID FLAG — the
+   * line's net amount routes to the PREPAID-ASSET account at posting
+   * (never the expense account) and links its own amortization
+   * schedule. The terms ride the same authoring act (`prepaid`); the
+   * schedule is their persistence (one register row per prepaid line,
+   * authored at create + stamped as `prepaid_schedule_id`). */
+  isPrepaid?: boolean;
+  prepaid?: InvoiceLinePrepaidTerms;
 }
 
 @Injectable()
@@ -74,7 +93,26 @@ export class SupplierInvoiceService {
     // deduction rides this posting's own seam (the posting adapter's
     // WHT extension + the certificate per deduction).
     private readonly withholding: WithholdingService,
+    // PHASE-068 (W-323 — T-05): the prepaid-expense routing seam —
+    // OPTIONAL the zatca/deferral precedent (the ~40 manual
+    // constructions keep their shape); a prepaid line against an
+    // unwired seam is the typed construction refusal, never a silent
+    // expense posting.
+    @Inject(SupplierPrepaidRoutingService) private readonly prepaidRouting?: SupplierPrepaidRoutingService,
   ) {}
+
+  /** PHASE-068 (W-323 — T-05): the prepaid-expense routing seam's own
+   * guard — a prepaid line against an unwired seam is the typed
+   * construction refusal (the manual-construction specs never pass
+   * prepaid lines, so the floor never fires there). */
+  private requirePrepaidRouting(): SupplierPrepaidRoutingService {
+    if (this.prepaidRouting === undefined) {
+      throw new InvoiceLineTargetInvalidError(
+        "the prepaid-expense routing seam is not wired on this service construction — a prepaid line cannot post (the allocation engine link is required, migration 0267 §4)",
+      );
+    }
+    return this.prepaidRouting;
+  }
 
   async list(filter: { status?: string; supplierId?: string; limit: number }) {
     return store.listSupplierInvoices(filter);
@@ -113,6 +151,11 @@ export class SupplierInvoiceService {
     if (input.lines.length === 0) throw new EmptyDocumentError("supplier invoice");
     const supplier = await requireSupplier(input.supplierId);
     const base = await ownTenantBaseCurrency();
+    // PHASE-068 (W-323 — T-05): the prepaid scheduling needs the
+    // invoice's own id ahead of the insert (the schedules' names cite
+    // it) — a pre-generated uuidv7, the same shape the store mints
+    // itself.
+    const invoiceId = generateUuidV7();
     if (input.currencyCode !== base && (input.exchangeRate === null || Number(input.exchangeRate) <= 0)) {
       throw new InvoiceLineTargetInvalidError(
         `invoice in ${input.currencyCode} requires a positive exchange rate (base ${base})`,
@@ -153,7 +196,10 @@ export class SupplierInvoiceService {
         if (poLines[0] !== undefined) poLineBound.set(grn.poLineId, poLines[0].qty);
       }
     }
+    let validatedLineNo = 0;
     for (const line of input.lines) {
+      validatedLineNo += 1;
+      const lineNo = validatedLineNo;
       if (line.grnLineId !== null) {
         const grn = grnLineById.get(line.grnLineId);
         if (grn === undefined) {
@@ -195,6 +241,37 @@ export class SupplierInvoiceService {
       }
       if (!PRICE_RE.test(line.unitPrice) || new Decimal(line.unitPrice).lt(0)) {
         throw new InvoiceLineTargetInvalidError(`invoice line unit price must be non-negative: ${line.unitPrice}`);
+      }
+      // PHASE-068 (W-323 — T-05, CR-44): **THE PREPAID LINE FLOORS**
+      // (all typed, fail-closed, ahead of every write — zero residue):
+      // the flag without terms refuses (the terms ARE the schedule);
+      // a prepaid line is an ACCOUNT line without a GRN link (a stock
+      // line rides the inventory revalue + the GRNI-clear journal — a
+      // different shape entirely; a prepaid expense is a coverage-type
+      // account line: insurance, rent, a service period paid in
+      // advance); the terms bind the prepaid-asset account explicitly
+      // (the W-322 caller-binds-the-position law).
+      if (line.isPrepaid === true) {
+        if (line.prepaid === undefined) {
+          throw new InvoiceLineTargetInvalidError(
+            `line ${String(lineNo)} is flagged prepaid but carries no prepaid terms — the rule + the coverage window + the prepaid-asset account are authored with the flag (the schedule is the terms' own persistence, migration 0267 §4)`,
+          );
+        }
+        if (line.itemId !== null) {
+          throw new InvoiceLineTargetInvalidError(
+            `line ${String(lineNo)} is flagged prepaid but targets an item — a prepaid expense is an ACCOUNT line (the coverage-type account it amortizes into); a stock line rides the inventory revalue + the GRNI-clear journal, a different shape entirely`,
+          );
+        }
+        if (line.grnLineId !== null) {
+          throw new InvoiceLineTargetInvalidError(
+            `line ${String(lineNo)} is flagged prepaid but clears a GRN line — a prepaid expense never clears a stock receipt (the coverage-type account line's own shape, migration 0267 §4)`,
+          );
+        }
+        if (line.prepaid.prepaidAccountId === undefined || line.prepaid.prepaidAccountId === null || line.prepaid.prepaidAccountId.trim().length === 0) {
+          throw new InvoiceLineTargetInvalidError(
+            `line ${String(lineNo)}'s prepaid terms carry no prepaid-asset account — the position account is bound explicitly at authoring (the house chart carries no PREPAID purpose; never a guessed fallback near money)`,
+          );
+        }
       }
     }
 
@@ -246,6 +323,40 @@ export class SupplierInvoiceService {
       const stockRevalue = line.itemId !== null ? net : "0.0000";
       totalNet = totalNet.plus(new Decimal(net));
       totalTax = totalTax.plus(new Decimal(taxAmount));
+      // PHASE-068 (W-323 — T-05, CR-44): **THE PREPAID AUTHORING** — a
+      // flagged line schedules its own amortization grid at create: the
+      // linked PREPAID_EXPENSE allocation schedule is authored through
+      // the standing engine (amount = THE LINE'S NET, rule + coverage
+      // window from the line's prepaid terms, the posting account pair =
+      // the line's own expense account → the terms' prepaid-asset
+      // account) and the 0267 §4 pair (is_prepaid + prepaid_schedule_id)
+      // is stamped in the SAME write — the schedule IS the terms'
+      // persistence (the schema carries no terms columns; one register
+      // row per prepaid line, DRAFT until the invoice posts — a DRAFT
+      // invoice carries no asset yet, so its schedule never amortizes
+      // early).
+      let prepaidLineId: string | null = null;
+      let prepaidScheduleId: string | null = null;
+      if (line.isPrepaid === true) {
+        const routing = this.requirePrepaidRouting();
+        prepaidLineId = generateUuidV7();
+        // the terms' presence was floored in the validation pass above
+        // (the flag never travels alone) — the family's own
+        // non-null narrowing (line.accountId's own convention).
+        const prepaidTerms = line.prepaid!;
+        const authored = await routing.authorForLine({
+          actorId: input.actorId,
+          invoiceId,
+          lineId: prepaidLineId,
+          lineNo,
+          expenseAccountId: line.accountId!,
+          netAmount: net,
+          currencyCode: input.currencyCode,
+          baseCurrency: base,
+          terms: prepaidTerms,
+        });
+        prepaidScheduleId = authored.scheduleId;
+      }
       storeLines.push({
         grnLineId: line.grnLineId,
         poLineId: grn?.poLineId ?? null,
@@ -263,6 +374,9 @@ export class SupplierInvoiceService {
         grniClearedValue: grniCleared,
         stockRevalueValue: stockRevalue,
         note: line.note,
+        ...(line.isPrepaid === true
+          ? { id: prepaidLineId!, isPrepaid: true, prepaidScheduleId }
+          : {}),
       });
     }
 
@@ -299,6 +413,9 @@ export class SupplierInvoiceService {
     }
 
     const created = await store.insertSupplierInvoice({
+      // PHASE-068 (W-323 — T-05): the pre-generated id (the prepaid
+      // schedules' names cite it).
+      id: invoiceId,
       branchId: input.branchId,
       supplierId: input.supplierId,
       invoiceNo: input.invoiceNo,
@@ -456,6 +573,15 @@ export class SupplierInvoiceService {
         }
       }
 
+      // PHASE-068 (W-323 — T-05, CR-44): **THE PREPAID ROUTING** — a
+      // flagged line's net amount NEVER reaches the expense/inventory
+      // revalue legs (it lands on the PREPAID-ASSET debit legs below;
+      // the amortization journals are the standing allocation engine's
+      // own act). The tax-stamp integrity check above still binds the
+      // prepaid line (its VAT legs post as usual — the payable is
+      // unchanged, only the expense debit defers into the asset).
+      if (line.isPrepaid) continue;
+
       if (line.itemId !== null) {
         // Stock line: DR INVENTORY (revalue to invoiced net).
         const grn = line.grnLineId !== null ? grnLines.find((g) => g.id === line.grnLineId) : undefined;
@@ -524,6 +650,29 @@ export class SupplierInvoiceService {
         amount,
         memo: { en: `Supplier invoice ${invoice.invoiceNo} — cost/value`, ar: `فاتورة مورد ${invoice.invoiceNo} — التكلفة/القيمة` },
       });
+    }
+    // PHASE-068 (W-323 — T-05, CR-44): **THE PREPAID-ASSET LEGS** — Σ
+    // the flagged lines' net amounts lands in ONE aggregate DEBIT per
+    // prepaid-asset account (the terms' own position — the J-PRE shape:
+    // settlement-plain, neither partner nor project rides it; two
+    // flagged lines binding the same asset account aggregate into ONE
+    // leg, the revalue fold's own shape). The account resolution rides
+    // each line's LINKED SCHEDULE's credit side (the register's own
+    // routing — never a second account column). The G-08 balance holds
+    // by construction: the AP credit covers totalGross; the revalue +
+    // prepaid + VAT debits partition the same total. The amortization
+    // journals are NOT posted here — they are the standing allocation
+    // engine's period-run act (W-320, BR-117); the linked schedules
+    // activate below in this same UoW.
+    const prepaidLines = lines.filter((line) => line.isPrepaid);
+    if (prepaidLines.length > 0) {
+      journalLines.push(
+        ...await this.requirePrepaidRouting().prepaidAssetLegs({
+          invoiceNo: invoice.invoiceNo,
+          invoiceId: id,
+          lines: prepaidLines,
+        }),
+      );
     }
     journalLines.push(...vatLines);
     // PHASE-054 (W-70 — T-05, X-03/G-72, D-08): THE RULE-MATCHED WHT
@@ -605,6 +754,18 @@ export class SupplierInvoiceService {
     if (result.idempotentReplay) {
       const current = await this.find(id);
       return { invoice: current, journalEntryId: result.journalEntryId, internalNo: current.internalNo, idempotentReplay: true };
+    }
+
+    // PHASE-068 (W-323 — T-05, CR-44): **THE AMORTIZATION PLANE OPENS**
+    // — the prepaid asset has landed in the journal above; the linked
+    // PREPAID_EXPENSE schedules activate (DRAFT → ACTIVE — the
+    // period-run's scan plane) in this same UoW. The typed refusals are
+    // the honest floors: a prepaid line without its stamped link
+    // (0267 §4's own shape law) and a terminal linked schedule (an
+    // unamortizable asset never lands) each refuse the whole post,
+    // rolling the journal back with them — never a stranded debit.
+    if (prepaidLines.length > 0) {
+      await this.requirePrepaidRouting().activateLinkedSchedules(actorId, prepaidLines);
     }
 
     // INV-012 document summaries — same transaction (INPUT side).

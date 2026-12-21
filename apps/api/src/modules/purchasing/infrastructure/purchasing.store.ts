@@ -595,9 +595,18 @@ export interface SupplierInvoiceLineRow {
   grniClearedValue: string;
   stockRevalueValue: string;
   note: string | null;
+  // PHASE-068 (W-323 — T-05, migration 0267 §4): the prepaid pair — the
+  // flag + the linked PREPAID_EXPENSE schedule (the posting path's
+  // routing probe + the coverage balances scan's own join key).
+  isPrepaid: boolean;
+  prepaidScheduleId: string | null;
 }
 
 export async function insertSupplierInvoice(input: {
+  /** PHASE-068 (W-323 — T-05): the pre-generated invoice id (the
+   * prepaid schedules' names cite it; absent = the store mints its
+   * own, the standing shape). */
+  id?: string;
   branchId: string;
   supplierId: string;
   invoiceNo: string;
@@ -615,6 +624,17 @@ export async function insertSupplierInvoice(input: {
   taxSummary: Record<string, unknown> | null;
   duplicateWarning: Record<string, unknown> | null;
   lines: readonly {
+    /** PHASE-068 (W-323 — T-05, migration 0267 §4): the prepaid pair —
+     * the pre-generated line id when the authoring flow scheduled the
+     * line's prepaid amortization (the schedule's
+     * SUPPLIER_INVOICE_LINE source link binds to it), the flag, and
+     * the linked PREPAID_EXPENSE schedule stamped in the same write
+     * (the 0267 composite FK + the
+     * ck_supplier_invoice_lines_prepaid_shape law: a link implies the
+     * flag). */
+    id?: string;
+    isPrepaid?: boolean;
+    prepaidScheduleId?: string | null;
     grnLineId: string | null;
     poLineId: string | null;
     itemId: string | null;
@@ -634,7 +654,7 @@ export async function insertSupplierInvoice(input: {
   }[];
 }): Promise<SupplierInvoiceRow> {
   const tx = tenantTx();
-  const id = generateUuidV7();
+  const id = input.id ?? generateUuidV7();
   await tx.execute(sql`
     INSERT INTO supplier_invoices (id, tenant_id, branch_id, supplier_id, invoice_no, invoice_date,
                                    due_date, currency_code, exchange_rate, po_id, total_net, total_tax,
@@ -652,12 +672,14 @@ export async function insertSupplierInvoice(input: {
       INSERT INTO supplier_invoice_lines (id, tenant_id, invoice_id, line_no, grn_line_id, po_line_id,
                                           item_id, account_id, description, description_ar, qty, unit_price,
                                           tax_code_id, vat_recoverable, net_amount, tax_amount, tax_snapshot,
-                                          grni_cleared_value, stock_revalue_value, note)
-      VALUES (${generateUuidV7()}, erp.current_tenant_id(), ${id}, ${lineNo}, ${line.grnLineId},
+                                          grni_cleared_value, stock_revalue_value, note,
+                                          is_prepaid, prepaid_schedule_id)
+      VALUES (${line.id ?? generateUuidV7()}, erp.current_tenant_id(), ${id}, ${lineNo}, ${line.grnLineId},
               ${line.poLineId}, ${line.itemId}, ${line.accountId}, ${line.description}, ${line.descriptionAr},
               ${line.qty}, ${line.unitPrice}, ${line.taxCodeId}, ${line.vatRecoverable}, ${line.netAmount},
               ${line.taxAmount}, ${JSON.stringify(line.taxSnapshot)}::jsonb, ${line.grniClearedValue},
-              ${line.stockRevalueValue}, ${line.note})
+              ${line.stockRevalueValue}, ${line.note},
+              ${line.isPrepaid ?? false}, ${line.prepaidScheduleId ?? null})
     `);
   }
   return findSupplierInvoiceById(id) as Promise<SupplierInvoiceRow>;
@@ -710,7 +732,8 @@ export async function listSupplierInvoiceLines(invoiceId: string): Promise<Suppl
            tax_code_id AS "taxCodeId", vat_recoverable AS "vatRecoverable",
            net_amount::text AS "netAmount", tax_amount::text AS "taxAmount",
            tax_snapshot AS "taxSnapshot", grni_cleared_value::text AS "grniClearedValue",
-           stock_revalue_value::text AS "stockRevalueValue", note
+           stock_revalue_value::text AS "stockRevalueValue", note,
+           is_prepaid AS "isPrepaid", prepaid_schedule_id AS "prepaidScheduleId"
     FROM supplier_invoice_lines WHERE invoice_id = ${invoiceId} ORDER BY line_no
   `);
   return rows.rows as unknown as SupplierInvoiceLineRow[];

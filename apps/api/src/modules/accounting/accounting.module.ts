@@ -37,6 +37,12 @@ import { AllocationPeriodRunService } from "./application/allocation-period-run-
 // contracts' own data plane — a pure fold over the W-320 register,
 // never a mutated column).
 import { DeferredBalancesService } from "./application/deferred-balances-service";
+// PHASE-068 (W-323 — T-05, CR-44): the prepaid-expense coverage
+// balances read service (the coverage balance report's + the
+// W-330/W-331 contracts' own data plane — the deferred twin's
+// supplier-side mirror, a pure fold over the W-320 register, never a
+// mutated column).
+import { PrepaidBalancesService } from "./application/prepaid-balances-service";
 // PHASE-068 (W-322 — T-04, CR-44): the revenue-recognition service —
 // the IFRS-15 five-step operational layer over the standing engine
 // (the performance-obligation model + the recognition authoring + the
@@ -94,6 +100,9 @@ import { BUDGET_AVAILABILITY_PORT } from "./application/budget-availability-port
     AllocationAmendmentService,
     AllocationPeriodRunService,
     DeferredBalancesService,
+    // PHASE-068 (W-323 — T-05): the coverage balances fold (the prepaid
+    // read — the deferred twin's supplier-side mirror).
+    PrepaidBalancesService,
     RevenueRecognitionService,
   ],
   exports: [
@@ -120,6 +129,9 @@ import { BUDGET_AVAILABILITY_PORT } from "./application/budget-availability-port
     AllocationAmendmentService,
     AllocationPeriodRunService,
     DeferredBalancesService,
+    // PHASE-068 (W-323 — T-05): the coverage balances fold (the prepaid
+    // read — the deferred twin's supplier-side mirror).
+    PrepaidBalancesService,
     RevenueRecognitionService,
   ],
 })

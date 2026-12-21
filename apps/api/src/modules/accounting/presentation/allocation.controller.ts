@@ -53,6 +53,22 @@
  *   progress-certificate reconciliation hook — the output-method
  *   consistency, parallel-safe)
  *
+ * PHASE-068 (W-323 — T-05, CR-44) — THE PREPAID-EXPENSE FAMILY (the
+ * W-321 deferred twin's supplier-side mirror over the standing
+ * engine):
+ *
+ * - GET    /api/v1/accounting/prepaid-balances — **THE COVERAGE
+ *   BALANCES READ** (the per-supplier coverage fold: the prepaid
+ *   balance Σ scheduled − Σ amortized · the amortized-to-date · the
+ *   remaining grid — what amortizes when; the §6.4 acceptance's own
+ *   «the coverage balance report tying to the schedule grid» — the
+ *   W-330 web board's + the W-331
+ *   accounting.deferred-prepaid-balances report contract's own data
+ *   plane); the prepaid AUTHORING rides the standing supplier-invoice
+ *   line fields (POST /api/v1/purchasing/supplier-invoices —
+ *   `lines[].isPrepaid` + `lines[].prepaid`), no new authoring route;
+ *   the amortization slices are the W-320 period-run's own act.
+ *
  * THE GATES: every route rides the 0270-seeded family flag
  * accounting.accrual_engine (the accrual/deferral family's closed-
  * catalog flag — business + enterprise, consumed never re-registered)
@@ -67,7 +83,9 @@
  * note at the rows; the standing count pin re-anchored in the SAME
  * increment) → 1,983 (W-321) → 1,986 (W-322 — the recognition
  * family's three routes, the dated note at the rows; the standing
- * count pin re-anchored in the SAME increment).
+ * count pin re-anchored in the SAME increment) → 1,987 (W-323 — the
+ * prepaid coverage balances read, the dated note at the row; the
+ * standing count pin re-anchored in the SAME increment).
  */
 import {
   Body,
@@ -95,6 +113,10 @@ import { AllocationPeriodRunService } from "../application/allocation-period-run
 // PHASE-068 (W-321 — T-03, CR-44): the deferred-revenue liability
 // balances read service (the §2.2 balance report's own data plane).
 import { DeferredBalancesService } from "../application/deferred-balances-service";
+// PHASE-068 (W-323 — T-05, CR-44): the prepaid-expense coverage
+// balances read service (the coverage balance report's own data plane
+// — the deferred twin's supplier-side mirror).
+import { PrepaidBalancesService } from "../application/prepaid-balances-service";
 // PHASE-068 (W-322 — T-04, CR-44): the revenue-recognition service —
 // the IFRS-15 five-step operational layer over the standing engine
 // (the performance-obligation model + the recognition authoring + the
@@ -223,6 +245,11 @@ export class AllocationController {
     // column).
     @Inject(DeferredBalancesService)
     private readonly deferredBalanceService: DeferredBalancesService,
+    // PHASE-068 (W-323 — T-05): the coverage balances fold's own read
+    // service (a pure fold over the W-320 register — never a mutated
+    // column; the deferred twin's supplier-side mirror).
+    @Inject(PrepaidBalancesService)
+    private readonly prepaidBalanceService: PrepaidBalancesService,
     // PHASE-068 (W-322 — T-04): the IFRS-15 five-step layer's own
     // service (the authoring + the five-step read + the board over the
     // standing engine — never a second authoring or posting path).
@@ -393,6 +420,42 @@ export class AllocationController {
         ...(contractId === undefined || contractId === ""
           ? {}
           : { contractId: UUID.parse(contractId) }),
+        ...(parsedLimit === undefined ? {} : { limit: parsedLimit }),
+      }),
+    );
+  }
+
+  /** PHASE-068 (W-323 — T-05, CR-44): **THE COVERAGE BALANCES READ** —
+   * the prepaid-expense coverage balance report's own data plane: the
+   * per-supplier fold (the prepaid balance Σ scheduled − Σ amortized ·
+   * the amortized-to-date · the remaining grid — what amortizes when)
+   * over the POSTED prepaid supplier-invoice lines' linked
+   * PREPAID_EXPENSE schedules (each row carrying its own coverage
+   * window). The tie Σ amortized + Σ remaining = the schedule amount
+   * EXACTLY is re-proven per schedule at the read (the W-320
+   * completeness law; an anomaly is the typed integrity refusal, never
+   * a fabricated balance). The W-330 web board + the W-331
+   * accounting.deferred-prepaid-balances report contract consume this
+   * same projection. The prepaid authoring rides the standing
+   * supplier-invoice line fields (the W-321 precedent — no new
+   * authoring route); the amortization slices are the W-320
+   * period-run's own act. ROUTE_PERMISSIONS 1,986 → 1,987 (this wave's
+   * one route, the dated note at the row; the standing count pin
+   * re-anchored in the SAME increment). */
+  @Get("prepaid-balances")
+  @HttpCode(HttpStatus.OK)
+  @RequireFeature(ACCOUNTING_ACCRUAL_ENGINE_FLAG)
+  @RequirePermissions(ACCOUNTING_ALLOCATION_READ_KEY)
+  async prepaidBalances(
+    @Query("supplierId") supplierId?: string,
+    @Query("limit") limit?: string,
+  ) {
+    const parsedLimit = z.coerce.number().int().min(1).max(500).optional().parse(limit);
+    return envelope(
+      await this.prepaidBalanceService.balances({
+        ...(supplierId === undefined || supplierId === ""
+          ? {}
+          : { supplierId: UUID.parse(supplierId) }),
         ...(parsedLimit === undefined ? {} : { limit: parsedLimit }),
       }),
     );

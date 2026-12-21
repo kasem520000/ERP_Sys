@@ -12316,6 +12316,39 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/accounting/revenue-recognition/:id",
     permission: "accounting.allocation.read",
   },
+
+  // PHASE-068 (W-323 — T-05, CR-44, dated 2026-12-21): PREPAID EXPENSES
+  // — the supplier-side mirror of the W-321 deferred-revenue family
+  // (this wave's ONE new route; the prepaid AUTHORING rides the
+  // standing supplier-invoice line fields on POST
+  // /api/v1/purchasing/supplier-invoices — `lines[].isPrepaid` +
+  // `lines[].prepaid: { rule, startDate, endDate, prepaidAccountId,
+  // lines? }` — no new authoring route, the W-321 precedent's natural
+  // existing surface): GET /api/v1/accounting/prepaid-balances —
+  // **THE PER-SUPPLIER COVERAGE BALANCE FOLD** (the prepaid balance Σ
+  // scheduled − Σ amortized · the amortized-to-date · the remaining
+  // grid — what amortizes when, each schedule row carrying its own
+  // coverage window; the §6.4 acceptance's own «the coverage balance
+  // report tying to the schedule grid» + the W-330 web board's + the
+  // W-331 accounting.deferred-prepaid-balances report contract's own
+  // data plane) over the POSTED prepaid supplier-invoice lines' linked
+  // PREPAID_EXPENSE schedules (migration 0267 §4's own pair), the tie
+  // Σ amortized + Σ remaining = the schedule amount EXACTLY re-proven
+  // per schedule at the read (the W-320 completeness law — an anomaly
+  // is the typed integrity refusal, never a fabricated balance) ·
+  // ?supplierId= the scan filter · ?limit= the groups cap. The posting
+  // routing itself (a prepaid line's net DR the PREPAID-ASSET account
+  // through the standing engine at supplier-invoice post, never the
+  // expense account) + the amortization slices (per period DR expense /
+  // CR prepaid-asset through the W-320 period-run) carry no route of
+  // their own — D-04, the engine's own act. ROUTE_PERMISSIONS 1,986 →
+  // 1,987 (+1 — the standing pin sites re-anchored in the SAME
+  // increment).
+  {
+    method: "GET",
+    path: "/api/v1/accounting/prepaid-balances",
+    permission: "accounting.allocation.read",
+  },
 ];
 
 /**
