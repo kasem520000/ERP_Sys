@@ -12920,3 +12920,425 @@ export interface IfrsXbrlRunRow {
   readonly createdAt: string;
   readonly updatedAt: string;
 }
+
+// ---------------------------------------------------------------------------
+// PHASE-068 (W-330 — T-12, D-12): the accrual & recurring-commerce family's
+// typed row contracts — the SEVEN boards' own read surfaces over the
+// W-320…W-328 API family routes (every amount a canonical numeric string,
+// never a JS float — the boards render the engines' figures VERBATIM and
+// never re-derive a number).
+// ---------------------------------------------------------------------------
+
+/** W-320 — one allocation-schedule register row (GET
+ * /accounting/allocation-schedules — the period grid's own register). */
+export interface AllocationScheduleRow {
+  readonly id: string;
+  readonly code: string;
+  readonly name: string;
+  readonly nameAr: string | null;
+  readonly description: string;
+  readonly sourceDocType: string;
+  readonly sourceDocId: string;
+  readonly scheduleKind: string;
+  readonly rule: string;
+  readonly amount: string;
+  readonly startDate: string;
+  readonly endDate: string;
+  readonly currencyCode: string;
+  readonly debitAccountId: string;
+  readonly creditAccountId: string;
+  readonly postedThrough: string | null;
+  readonly status: "DRAFT" | "ACTIVE" | "COMPLETED" | "RETIRED";
+  readonly createdAt: string;
+  readonly updatedAt: string;
+  readonly version: number;
+}
+
+/** W-320 — one period-grid line (GET /accounting/allocation-schedules/:id —
+ * the append-only slice register; POSTED slices are immutable facts). */
+export interface AllocationScheduleLineRow {
+  readonly id: string;
+  readonly scheduleId: string;
+  readonly periodKey: string;
+  readonly periodStart: string;
+  readonly periodEnd: string;
+  readonly sequence: number;
+  readonly amount: string | null;
+  readonly weight: string | null;
+  readonly units: string | null;
+  readonly label: string | null;
+  readonly labelAr: string | null;
+  readonly status: string;
+  readonly journalId: string | null;
+  readonly reversalJournalId: string | null;
+  readonly postedAt: string | null;
+}
+
+/** W-320 — the schedule read (the register row + its own period grid). */
+export interface AllocationScheduleRead {
+  readonly schedule: AllocationScheduleRow;
+  readonly lines: readonly AllocationScheduleLineRow[];
+}
+
+/** W-320 — the released-vs-remaining progress fold (GET
+ * /accounting/allocation-schedules/:id/progress — the balance reports'
+ * and the close checklist's own feed). */
+export interface AllocationProgress {
+  readonly schedule: AllocationScheduleRow;
+  readonly postedTotal: string;
+  readonly pendingTotal: string;
+  readonly postedCount: number;
+  readonly pendingCount: number;
+}
+
+/** W-320 — the period-run act's own result (POST /accounting/allocation-runs
+ * — each due slice posts exactly once; the replay is the BR-117 typed
+ * rejection; the concurrent double-fire the graceful skip). */
+export interface AllocationPeriodRunResult {
+  readonly periodKey: string;
+  readonly schedulesScanned: number;
+  readonly posted: readonly {
+    readonly scheduleId: string;
+    readonly scheduleCode: string;
+    readonly lineId: string;
+    readonly periodKey: string;
+    readonly amount: string;
+    readonly journalEntryId: string;
+    readonly entryNo: string | null;
+  }[];
+  readonly skippedDuplicate: readonly {
+    readonly scheduleId: string;
+    readonly scheduleCode: string;
+    readonly lineId: string;
+    readonly periodKey: string;
+  }[];
+  readonly zeroSlices: readonly {
+    readonly scheduleId: string;
+    readonly scheduleCode: string;
+    readonly lineId: string;
+    readonly periodKey: string;
+    readonly amount: string;
+  }[];
+  readonly errors: readonly {
+    readonly scheduleId: string;
+    readonly scheduleCode: string;
+    readonly lineId: string;
+    readonly periodKey: string;
+    readonly reason: string;
+  }[];
+}
+
+/** W-321 — one remaining grid slice of one deferred schedule. */
+export interface DeferredRemainingSlice {
+  readonly periodKey: string;
+  readonly periodStart: string;
+  readonly periodEnd: string;
+  readonly amount: string;
+}
+
+/** W-321 — one linked deferred schedule's own balance row. */
+export interface DeferredScheduleBalance {
+  readonly scheduleId: string;
+  readonly code: string;
+  readonly name: string;
+  readonly status: string;
+  readonly rule: string;
+  readonly amount: string;
+  readonly releasedTotal: string;
+  readonly remainingTotal: string;
+  readonly currencyCode: string;
+  readonly startDate: string;
+  readonly endDate: string;
+  readonly postedThrough: string | null;
+  readonly invoiceId: string;
+  readonly invoiceNo: string | null;
+  readonly lineNo: number;
+  readonly nextPeriodKey: string | null;
+  readonly remainingGrid: readonly DeferredRemainingSlice[];
+}
+
+/** W-321 — one customer/contract group's deferred balance row. */
+export interface DeferredCustomerBalance {
+  readonly customerId: string;
+  readonly customerName: string | null;
+  readonly customerNameAr: string | null;
+  readonly contractId: string | null;
+  readonly scheduleCount: number;
+  readonly deferredTotal: string;
+  readonly releasedTotal: string;
+  readonly remainingTotal: string;
+  readonly schedules: readonly DeferredScheduleBalance[];
+}
+
+/** W-321 — the whole liability balance report (GET
+ * /accounting/deferred-balances — the §2.2 deferred-revenue balance
+ * report's own data plane). */
+export interface DeferredBalancesReport {
+  readonly totals: { readonly deferredTotal: string; readonly releasedTotal: string; readonly remainingTotal: string };
+  readonly groups: readonly DeferredCustomerBalance[];
+}
+
+/** W-323 — one remaining grid slice of one prepaid schedule. */
+export interface PrepaidRemainingSlice {
+  readonly periodKey: string;
+  readonly periodStart: string;
+  readonly periodEnd: string;
+  readonly amount: string;
+}
+
+/** W-323 — one linked prepaid schedule's own balance row (its coverage
+ * window rides the register's own startDate/endDate). */
+export interface PrepaidScheduleBalance {
+  readonly scheduleId: string;
+  readonly code: string;
+  readonly name: string;
+  readonly status: string;
+  readonly rule: string;
+  readonly amount: string;
+  readonly amortizedTotal: string;
+  readonly remainingTotal: string;
+  readonly currencyCode: string;
+  readonly startDate: string;
+  readonly endDate: string;
+  readonly postedThrough: string | null;
+  readonly invoiceId: string;
+  readonly invoiceNo: string | null;
+  readonly lineNo: number;
+  readonly nextPeriodKey: string | null;
+  readonly remainingGrid: readonly PrepaidRemainingSlice[];
+}
+
+/** W-323 — one supplier group's prepaid balance row. */
+export interface PrepaidSupplierBalance {
+  readonly supplierId: string;
+  readonly supplierName: string | null;
+  readonly supplierNameAr: string | null;
+  readonly scheduleCount: number;
+  readonly prepaidTotal: string;
+  readonly amortizedTotal: string;
+  readonly remainingTotal: string;
+  readonly schedules: readonly PrepaidScheduleBalance[];
+}
+
+/** W-323 — the whole coverage balance report (GET
+ * /accounting/prepaid-balances — the prepaid-expense coverage balance
+ * report's own data plane). */
+export interface PrepaidBalancesReport {
+  readonly totals: { readonly prepaidTotal: string; readonly amortizedTotal: string; readonly remainingTotal: string };
+  readonly groups: readonly PrepaidSupplierBalance[];
+}
+
+/** W-324 — one accrual-template register row (GET /accounting/accruals —
+ * the standing recurring_journals row carrying the auto-reversal pair
+ * columns). */
+export interface AccrualTemplateRow {
+  readonly id: string;
+  readonly name: string;
+  readonly template: unknown;
+  readonly schedule: string;
+  readonly startDate: string;
+  readonly endDate: string | null;
+  readonly nextRunDate: string;
+  readonly lastRunAt: string | null;
+  readonly status: "ACTIVE" | "PAUSED";
+  readonly reversalMode: string;
+  readonly accrualKind: "EXPENSE_ACCRUAL" | "REVENUE_ACCRUAL" | "OTHER" | null;
+  readonly accrualJournalId: string | null;
+  readonly reversalJournalId: string | null;
+}
+
+/** W-324 — the close-checklist accrual section (GET
+ * /accounting/accruals/close-checklist — §2.9's «what released, what
+ * remains, what reverses tomorrow» fold). */
+export interface AccrualChecklistSection {
+  readonly periodKey: string;
+  readonly nextPeriodKey: string;
+  readonly reversalDate: string;
+  readonly pendingTemplates: readonly {
+    readonly templateId: string;
+    readonly name: string;
+    readonly accrualKind: string | null;
+    readonly nextRunDate: string;
+  }[];
+  readonly generated: readonly {
+    readonly templateId: string;
+    readonly name: string;
+    readonly accrualKind: string | null;
+    readonly draftId: string;
+    readonly entryDate: string;
+    readonly draftStatus: string;
+    readonly postedJournalId: string | null;
+    readonly amount: string | null;
+    readonly reversalScheduledFor: string;
+  }[];
+  readonly reversalsTomorrow: readonly {
+    readonly templateId: string;
+    readonly name: string;
+    readonly accrualKind: string | null;
+    readonly accrualPeriodKey: string;
+    readonly draftId: string;
+    readonly accrualJournalId: string | null;
+    readonly reversalDate: string;
+    readonly amount: string | null;
+  }[];
+  readonly reversalsOverdue: readonly {
+    readonly templateId: string;
+    readonly name: string;
+    readonly accrualKind: string | null;
+    readonly accrualPeriodKey: string;
+    readonly draftId: string;
+    readonly accrualJournalId: string | null;
+    readonly reversalDate: string;
+    readonly amount: string | null;
+  }[];
+  readonly totals: {
+    readonly templates: number;
+    readonly pending: number;
+    readonly generated: number;
+    readonly awaitingApproval: number;
+    readonly posted: number;
+    readonly reversalsTomorrow: number;
+    readonly reversalsOverdue: number;
+  };
+}
+
+/** W-325 — one recurring-invoice template register row (GET
+ * /sales/recurring-invoices — the generic template register). */
+export interface RecurringTemplateRow {
+  readonly id: string;
+  readonly code: string;
+  readonly name: string;
+  readonly nameAr: string | null;
+  readonly customerId: string;
+  readonly cycle: string;
+  readonly startDate: string;
+  readonly endDate: string | null;
+  readonly nextRunDate: string;
+  readonly lastRunAt: string | null;
+  readonly lines: unknown;
+  readonly currencyCode: string;
+  readonly status: "DRAFT" | "ACTIVE" | "PAUSED" | "RETIRED";
+}
+
+/** W-325 — one append-only run-ledger record (GET
+ * /sales/recurring-invoice-runs — the period's permanent fact; the
+ * GENERATED row carries the invoice link, the FAILED row the typed
+ * error). */
+export interface RecurringRunRow {
+  readonly id: string;
+  readonly templateId: string;
+  readonly periodKey: string;
+  readonly invoiceId: string | null;
+  readonly outcome: "GENERATED" | "SKIPPED" | "FAILED" | "LOCKED";
+  readonly ranAt: string;
+  readonly error: string | null;
+}
+
+/** W-326 — one customer standing-order register row (GET
+ * /sales/standing-orders — the commitment-cap console's own walk). */
+export interface StandingOrderRow {
+  readonly id: string;
+  readonly standingNo: string;
+  readonly customerId: string;
+  readonly title: string;
+  readonly titleAr: string | null;
+  readonly cycle: string;
+  readonly validFrom: string;
+  readonly validTo: string;
+  readonly nextReleaseDate: string;
+  readonly lastReleasePeriodKey: string | null;
+  readonly maxCommitmentAmount: string;
+  readonly releasedAmount: string;
+  readonly priceLocked: boolean;
+  readonly lines: unknown;
+  readonly currencyCode: string;
+  readonly status: "DRAFT" | "ACTIVE" | "PAUSED" | "CLOSED" | "RETIRED";
+}
+
+/** W-327 — one metered-usage register row (the event itself — no price
+ * ever rides the event; the rating happens ONLY against a priced plan
+ * line, D-07/BR-120). */
+export interface UsageEventRow {
+  readonly id: string;
+  readonly createdAt: string;
+  readonly updatedAt: string;
+  readonly createdBy: string | null;
+  readonly contractId: string;
+  readonly feeItemId: string;
+  readonly occurredAt: string;
+  readonly quantity: string;
+  readonly unit: string;
+  readonly ratedStatus: string;
+  readonly ratedInvoiceLineId: string | null;
+  readonly ratedAt: string | null;
+}
+
+/** W-327 — one usage board row (the register row + its honest queue
+ * reason — the unrated queue's own taxonomy, never a guessed rate). */
+export interface UsageEventBoardRow {
+  readonly event: UsageEventRow;
+  readonly queueReason: {
+    readonly code:
+      | "AWAITING_BILLING_RUN"
+      | "UNPRICED_PLAN_LINE"
+      | "NO_PLAN_LINE"
+      | "PLAN_LINE_INVOICED"
+      | "CONTRACT_NOT_BILLING";
+    readonly message: string;
+  } | null;
+}
+
+/** W-328 — one contract-balance stamp row (GET /sales/contract-balances —
+ * the latest stamp per contract; the derivation register IS the audit). */
+export interface ContractBalanceBoardRow {
+  readonly id: string;
+  readonly createdAt: string;
+  readonly code: string;
+  readonly contractId: string;
+  readonly obligationScheduleId: string | null;
+  readonly balanceKind: "CONTRACT_ASSET" | "CONTRACT_LIABILITY";
+  readonly asOf: string;
+  readonly periodKey: string | null;
+  readonly recognizedAmount: string;
+  readonly billedAmount: string;
+  readonly balanceAmount: string;
+  readonly currencyCode: string;
+  readonly computedAt: string;
+  readonly computation: Record<string, unknown>;
+  readonly contractNo: string | null;
+  readonly contractTitle: string;
+}
+
+/** W-328 — one unsatisfied obligation's RPO disclosure row (the
+ * expected-timing ladder — the pending grid's own due dates). */
+export interface RpoObligationRow {
+  readonly scheduleId: string;
+  readonly scheduleCode: string;
+  readonly scheduleKind: string;
+  readonly rule: string;
+  readonly obligationShape: "OBLIGATION" | "OVER_TIME_WINDOW";
+  readonly label: string;
+  readonly labelAr: string | null;
+  readonly remainingAmount: string;
+  /** The expected timing — the remaining periods in order (the pending
+   * grid's own due dates; an overdue unsatisfied slice keeps its past
+   * period honestly). */
+  readonly expectedTiming: readonly { readonly periodKey: string; readonly periodEnd: string; readonly amount: string; }[];
+}
+
+/** W-328 — one contract's RPO disclosure row (GET /sales/rpo-disclosure —
+ * the transaction price allocated to unsatisfied obligations). */
+export interface RpoContractDisclosureRow {
+  readonly contractId: string;
+  readonly currencyCode: string;
+  readonly rpoTotal: string;
+  readonly obligations: readonly RpoObligationRow[];
+  readonly contractNo: string | null;
+  readonly contractTitle: string;
+}
+
+/** W-328 — the whole RPO disclosure read. */
+export interface RpoDisclosureReport {
+  readonly contracts: readonly RpoContractDisclosureRow[];
+  readonly totals: { readonly rpoTotal: string; readonly contractsCount: number };
+}

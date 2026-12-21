@@ -1,0 +1,489 @@
+================================================================================
+PHASE-068 W-330 (T-12 — THE WEB WORKSPACE, D-12/D-11)
+— THE DOCS CANON + THE LIGHT GATES + THE EVIDENCE ENVELOPE (completed at THIS session)
+================================================================================
+
+THE WAVE'S CORE DELIVERABLES (the master plan's W-330 row, T-12): THE ACCRUAL &
+RECURRING-COMMERCE CONSOLE SECTION — the TWENTY-FIRST navigation group
+(الاستحقاق والتجارة المتكررة / Accrual & recurring commerce, inserted after
+ownership — the producer → consumer adjacency: the family reads what the
+W-320…W-328 engines post and feeds what the reports render) with its SEVEN rows
+(accrual.schedules · accrual.balances · accrual.templates · accrual.recurring ·
+accrual.standing-orders · accrual.subscriptions · accrual.contract-balances —
+the D-12 bind: ONE accrual & recurring-commerce workspace section, NAV_ITEMS
+226 → 233 · NAV_GROUPS 20 → 21, the count bound at THIS wave's authoring) +
+THE SEVEN WEB BOARDS (the seven /accrual/<section> server shells with the
+403/401 lanes + the seven accrual-*-board.tsx client boards — the
+W-281/W-297/W-313 console-board pattern: the boards render the W-320…W-328
+engines' figures VERBATIM over the EXISTING api family routes, ZERO new api
+routes at this web wave) + THE THREE 068 REPORT CONTRACTS wired into the
+reporting registry (accounting.deferred-prepaid-balances ·
+sales.recurring-billing-register · sales.rpo-disclosure — the registry
+174 → 177, the window 75 → 78, the three data-source modules at slots 76…78) +
+THE AR/EN PLANE (+179 keys ×2, 12,267 → 12,446 by both counts).
+
+THE SESSION HONESTY RECORD: the wave's code was authored ENTIRELY at the prior
+session (verified complete on receipt: the seven screens + the seven boards +
+the registry group with its seven rows + the 179 i18n keys + the api-types +
+the nav-rows pin re-anchors (SIXTEEN re-anchored families + the NEW accrual family = 17 spec files; twenty spec files in total reference the 233 count — all verified green in the 200-file battery) + the three report
+contracts wired into the registry + the pin readers re-anchored at 177) —
+that session TIMED OUT before authoring the docs canon and before running ANY
+gate. THIS completion session authored the docs canon (NAVIGATION_MODEL §1.26
++ the REPORT_CATALOG 068 section + the count blocks), ran the light gate set
+below (every output LIVE from this session — 2026-12-21, the standing head
+d46d9432 → this wave's uncommitted tree), and writes the evidence envelope.
+DOES NOT COMMIT (the owner's next agent owns the commit + typecheck/lint/DB
+specs). All outputs below are the LIVE CLI output of THIS session.
+
+=== PHASE-068 W-330 (T-12 — the web workspace) LIGHT GATES — 2026-12-21T12:14:13Z ===
+
+
+=== [1] THE CONTRACTS PACKAGE — pnpm --filter @erp/contracts test (the navigation-registry pin at 233/21 + the family's own suite) ===
+
+ Test Files  3 passed (3)
+      Tests  73 passed (73)
+   Start at  12:14:27
+   Duration  1.23s (transform 327ms, setup 0ms, collect 592ms, tests 101ms, environment 0ms, prepare 169ms)
+
+EXIT=0
+
+VERDICT [1]: GREEN — contracts 3 files / 73 tests EXIT=0 (the navigation-registry both count pins 233/21 — the W-313 baseline 73/73 held, every re-anchored pin kept its own count).
+
+=== [1b] THE PIN EVIDENCE — the navigation-registry count pins parsed live (233 items / 21 groups) ===
+ Test Files  1 passed (1)
+      Tests  17 passed (17)
+   Start at  12:14:33
+   Duration  379ms (transform 160ms, setup 0ms, collect 178ms, tests 13ms, environment 0ms, prepare 60ms)
+
+
+=== [2] THE WEB TESTS (the light set — the FULL web battery: the nav-rows family set (SEVENTEEN specs ride the 233 pin across twenty files) + the accrual boards + the dictionaries) — pnpm --filter web test ===
+ ✓ components/__tests__/kb-console-nav-rows.test.tsx (3 tests) 3ms
+ ✓ components/__tests__/accounting-closing-nav-rows.test.tsx (2 tests) 3ms
+
+ Test Files  200 passed (200)
+      Tests  1186 passed (1186)
+   Start at  12:14:39
+   Duration  223.24s (transform 5.97s, setup 0ms, collect 71.30s, tests 56.05s, environment 59.24s, prepare 11.12s)
+
+EXIT=0
+
+VERDICT [2]: GREEN — the web battery 200 files / 1,186 tests EXIT=0 (223.24s). The W-313 baseline 199/1,179 + EXACTLY +1 file +7 tests (the accrual-nav-rows family spec — the SEVEN rows' own registry pins), every re-anchored nav-rows family kept its own count, ZERO skipped. The board tests + the dictionaries tests ride the same battery (the nav-icons registry-coverage guard held on BOTH planes — the hourglass group glyph's own lane).
+
+=== [2b] THE NEW FAMILY STANDALONE — the accrual nav-rows spec (the SEVEN rows' registry pins) ===
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  12:18:30
+   Duration  997ms (transform 300ms, setup 0ms, collect 437ms, tests 7ms, environment 304ms, prepare 66ms)
+
+EXIT=0
+
+VERDICT [2b]: GREEN — accrual-nav-rows 1 file / 7 tests EXIT=0 (the SEVEN declared rows + the count block 226 → 233 / 20 → 21 + THE VANISHING LAW + both label sides).
+
+=== [3] pnpm check:i18n-parity (expect 12,446 = 12,446 — +179 keys ×2, 100% parity) ===
+
+== i18n key parity: ar=12446 keys, en=12446 keys ==
+ar/en catalogs at 100% key parity; no empty values.
+EXIT=0
+
+=== [3b] pnpm check:mobile-i18n (expect 371 UNCHANGED) ===
+== mobile i18n parity: ar=371 keys, en=371 keys ==
+ar/en mobile catalogs at 100% key parity; no empty values.
+EXIT=0
+
+VERDICT [3]: GREEN — i18n parity 12,446 = 12,446, 100% parity, no empty values (the 068 move 12,267 → 12,446, +179 keys ×2 — the shared section vocabulary + the SEVEN boards).
+VERDICT [3b]: GREEN — mobile 371 = 371 UNCHANGED (the accrual consoles are tenant desktop-plane surfaces — no mobile tabs, no mobile rows).
+
+=== [4] pnpm check:permissions-drift (expect 512 = 512 — the 0270-seeded keys consumed, never re-registered) ===
+
+[permissions-drift] OK — matrix 512 keys, seed 512 keys
+EXIT=0
+
+=== [4b] pnpm check:id-ledger (expect 0 errors at G 92 · INV 45 · BR 120) ===
+[check-id-ledger] implemented: G 92 · INV 45 · BR 120 | reservations: 11 phases, 0 ids | phase docs scanned: 68 (95 claim ids, 2517 reference ids)
+[check-id-ledger] 0 errors, 0 warning(s) — OK
+EXIT=0
+
+VERDICT [4]: GREEN — permissions drift 512 = 512 (the seven rows ride the 0270-seeded keys + the family flags — NO new key at this web wave).
+VERDICT [4b]: GREEN — id-ledger 0 errors, 0 warnings at G 92 · INV 45 · BR 120 (the web wave claims NO id — the W-313 precedent's own arm).
+
+=== [5] THE ROUTE_PERMISSIONS PIN (unchanged) — the jofotara spec at apps/api (expect the 2,024 recount green) ===
+      Tests  17 passed (17)
+   Start at  12:18:50
+   Duration  879ms (transform 389ms, setup 0ms, collect 653ms, tests 14ms, environment 0ms, prepare 67ms)
+
+EXIT=0
+
+VERDICT [5]: GREEN — the jofotara ROUTE_PERMISSIONS pin 1 file / 17 tests EXIT=0; the registry pin at the spec's line 546: expect(ROUTE_PERMISSIONS).toHaveLength(2_024) — the standing 068 head 2,024 (the W-328 re-pin 2,020 → 2,024; this web wave adds ZERO routes — the seven screens consume the standing accrual family routes, the recount UNCHANGED and green).
+
+=== [6] pnpm docs:validate (expect 35/35 — AFTER the NAVIGATION_MODEL §1.26 + REPORT_CATALOG 068 canon edits) ===
+PASS  8c. the three first-round audit reports + the two v3.1 layer files + the v3.2 residual file preserved under planning/gap-analysis/
+PASS  8d. v3.2 residual-layer artifacts (Layer-3 file R-01..R-15 + directive + CR-49..52 + roadmap §6.5/548)
+
+35/35 checks passed.
+EXIT=0
+
+VERDICT [6]: GREEN — docs:validate 35/35 EXIT=0 AFTER the canon edits (NAVIGATION_MODEL §1.26 + the §1 table row 13 + the Status header + the §9 PHASE-068 LIVE row + the §2 reader-copy repair; REPORT_CATALOG the 068 section + the header + the §13 PHASE-068 row).
+
+=== [6b] THE PIN TWIN — pnpm --filter @erp/ui test (the behavior binding-order pin at the TWENTY-ONE groups —  after ownership, before reports) ===
+ Test Files  3 passed (3)
+      Tests  48 passed (48)
+   Start at  12:19:25
+   Duration  2.95s (transform 455ms, setup 0ms, collect 1.10s, tests 398ms, environment 872ms, prepare 181ms)
+
+EXIT=0
+
+VERDICT [6b]: GREEN — the ui pin twin 3 files / 48 tests EXIT=0 (the behavior binding-order pin re-anchored at the TWENTY-ONE groups: the new `accrual` group after ownership, before reports — the structural-proof test re-anchored with it). [Log-line note: the shell ate the backticked word "accrual" in the [6b] header line above — the pin itself is the group id `accrual`, proven green in the suite.]
+
+=== [7] THE REPORT-REGISTRY PIN CONSISTENCY CHECK (174 → 177 EVERYWHERE — the W-189 all-pin-sites law) ===
+
+Sweep method: rg over every 17x count pin across apps/api + packages + apps/web —
+EVERY live pin site reads 177 (zero stale 174s; the historical "169 → 174"
+annotations inside the W-312 comment records remain as dated history, never
+re-written — the append-only reader-copy law). Verified sites:
+
+  [a] apps/api/src/modules/reporting/__tests__/report-pack-wiring.spec.ts:46
+      expect(REPORT_CONTRACTS).toHaveLength(177)
+  [b] apps/api/src/modules/reporting/__tests__/reporting-unit.spec.ts:320
+      expect(result.count).toBe(177)
+  [c] apps/api/src/modules/consolidation/__tests__/consolidation-contracts.spec.ts:262
+      expect(result.count).toBe(177)
+  [d] the DB-spec pin readers (the sixteen re-anchored at the W-330 authoring):
+      accounting/depth-reports.db.spec.ts:392 · analytics/reports.db.spec.ts:200 ·
+      api_platform/proof-pack.db.spec.ts:223 · governance/reports.db.spec.ts:294
+      payments/proof-pack.db.spec.ts:575 · ifrs/ownership-disclosure-reports.db.spec.ts:619
+      ifrs/disclosure-reports.db.spec.ts:555 · ai/activity-report.db.spec.ts:300
+      localization/yemen-worksheets.db.spec.ts:282 · localization/season-comparison.db.spec.ts:214
+      reporting/golden.spec.ts:139 + :141 (the ids Set too) ·
+      reporting/industry-018.spec.ts:1109 · reporting/industry-019.spec.ts:967
+      quality/quality-reviews-hazards.db.spec.ts:359 · cmms/cmms-reports.db.spec.ts:521
+      trade/trade-reports.db.spec.ts:351
+  [e] the window pin: apps/api/src/modules/reporting/registry/runtime.ts:418
+      const REGISTERED_PHASE_WINDOW = 78 (the window 75 → 78 — the W-330 widening;
+      the three 068 modules at slots 76…78: accounting_accrual 76 · sales_recurring 77
+      contract_balances 78 — the MODULE_DATA_PHASE map entries verified)
+  [f] the registry itself: apps/api/src/modules/reporting/registry/index.ts — the
+      THREE contracts imported + appended to REPORT_CONTRACTS in the same increment
+      (accountingDeferredPrepaidBalancesContract · salesRecurringBillingRegisterContract
+      salesRpoDisclosureContract — the live count re-proven by gates [1b]/[2b]'s
+      green pins + the contracts suite).
+
+PIN CONSISTENCY VERDICT: CONSISTENT AT 177/78 — no stale 174/75 live pin found
+anywhere in the tree (rg 'toHaveLength\(174\)|toBe\(174\)' over apps/api/src,
+packages, apps/web: zero hits).
+
+=== [8] THE DOCS CANON (authored at THIS session — the wave's own deliverable) ===
+
+  docs/ui/NAVIGATION_MODEL.md (5 edits, all mirroring the §1.25/W-313 pattern):
+    (a) the Status header re-dated 2026-12-21 (PHASE-068 W-330 — §1.26 the accrual
+        & recurring-commerce console section: NAV_ITEMS 226 → 233 · NAV_GROUPS
+        20 → 21, the TWENTY-FIRST group, the D-12 bind's own SEVEN rows, the
+        count bound at T-12's authoring);
+    (b) the §1 group table: row 13 inserted (الاستحقاق والتجارة المتكررة / Accrual
+        & recurring commerce, the hourglass glyph, the SEVEN surfaces, module
+        accounting, sales) — the rows below renumbered 14–21;
+    (c) the insertion narrative paragraph (position 13, after ownership — the
+        producer → consumer adjacency: the family READS what the W-320…W-328
+        engines post and FEEDS what the reports render, the W-330 pack);
+    (d) §1.26 THE ACCRUAL & RECURRING-COMMERCE SECTION — the seven-row table
+        (every id/label/featureKey/permission/archetype/route/order, the board
+        briefs, the glyph lanes) + THE VANISHING LAW (each family's own flag its
+        own lane — never a partial render) + THE AR/EN PARITY block (12,267 →
+        12,446, +179 ×2, mobile 371 UNCHANGED);
+    (e) the §9 PHASE-068 LIVE row (the dated ROUTE_PERMISSIONS 2,024-UNCHANGED
+        note — zero new api routes at this web wave; SESSION 74 · PUBLIC 39
+        UNCHANGED; the both-planes icon guard note);
+    (f) THE READER-COPY REPAIR (disclosed): the §2 NavItem type comment still
+        read "one of the 13 groups above" — a PRE-EXISTING lag (stuck since the
+        14-group era; the W-313 canon left it) — caught by this session's count
+        sweep and repaired to "one of the 21 groups" in the same increment.
+
+  docs/reporting/REPORT_CATALOG.md (3 edits, the W-312/W-295 pattern):
+    (a) the Status header re-dated 2026-12-21 (PHASE-068 W-330 — the accrual &
+        recurring-commerce report pack: the three contracts; registry 174 → 177
+        the window 75 → 78 DECLARED; the three modules at slots 76…78; ALL PIN
+        SITES TOGETHER; tenant-plane; the 0270-seeded key reuse; drift 512;
+        ROUTE_PERMISSIONS 2,024 unchanged);
+    (b) the new "### Accrual & recurring-commerce reports (tenant-plane —
+        PHASE-068)" section (after the 067 ownership section, before §10) — the
+        D-11 block quote (bilingual + tenant-plane markers) + the THREE contract
+        rows (accounting.deferred-prepaid-balances · sales.recurring-billing-
+        register · sales.rpo-disclosure, each with its module/service/tables
+        provenance, its block-on-fail law, its 0270-seeded key, PHASE-068);
+    (c) the §13 phase matrix PHASE-068 row (the registry 174 → 177 + the window
+        75 → 78 + the slots 76…78 + the key reuse + the D-11 plane marker).
+
+  NOT touched by design (the phase-closure canon, owned by the 068 closure
+  wave): docs/handoff/CHANGELOG.md + docs/planning/IMPLEMENTATION_STATUS.md +
+  the completion reports — they carry the 067-era FINAL constants (NAV 226 ·
+  the registry 174/the window 75) as dated history; the live pins are the
+  code + the two catalogs above (verified [7]).
+
+=== [9] PENDING SLOTS — THE NEXT AGENT'S GATES (owned by the W-330 completion/commit agent — NOT run at this session per the wave's instruction) ===
+
+PENDING [9a] api typecheck (NODE_OPTIONS=--max-old-space-size=2560, turbo 8-pkg
+pair --force --concurrency=1 — the standing 065/066/067 web-wave law) — the
+wave's touched files: navigation.ts + the seven boards + the seven pages +
+the registry accrual dir + dictionaries.ts + api-types.ts + the pin readers.
+PENDING [9b] lint (the same shape — the touched-family files, zero problems).
+PENDING [9c] the SIXTEEN report-family DB specs (the re-anchored 177 pin
+readers listed at [7d] — golden · industry-018 · industry-019 · trade ·
+cmms · quality · governance · payments · api_platform · analytics ·
+accounting/depth · ai · ifrs ×2 · localization ×2 + the W-330 authoring's own
+accrual contract coverage wherever it landed).
+PENDING [9d] the THREE reporting unit specs (report-pack-wiring ·
+reporting-unit · consolidation-contracts — the 177 count pins + the new
+accrual contract assertions).
+PENDING [9e] the commit itself (DOES NOT COMMIT — this session leaves the
+tree uncommitted per the wave's instruction; the next agent owns the commit
++ the push under the standing order «عند الانتهاء من أي خطوة ادفعها إلى المستودع»).
+
+=== THE LIGHT-GATE SUMMARY (all GREEN at this session) ===
+
+[1]  contracts suite                 3 files /  73 tests  EXIT=0  GREEN
+[1b] navigation-registry standalone  1 file  /  17 tests  EXIT=0  GREEN (233/21)
+[2]  web battery (the light set)   200 files / 1,186 tests  EXIT=0  GREEN (223.24s)
+[2b] accrual-nav-rows standalone     1 file  /   7 tests  EXIT=0  GREEN
+[3]  i18n parity                    12,446 = 12,446, 100% parity        GREEN
+[3b] mobile i18n                       371 =    371, 100% parity        GREEN
+[4]  permissions drift                 512 =    512                     GREEN
+[4b] id-ledger                        0 errors, 0 warnings (G 92 · INV 45 · BR 120) GREEN
+[5]  ROUTE_PERMISSIONS pin (jofotara)  1 file / 17 tests, the 2,024 pin  GREEN
+[6]  docs:validate                   35/35 AFTER the canon edits        GREEN
+[6b] ui pin twin (binding order 21)   3 files / 48 tests  EXIT=0        GREEN
+[7]  registry pin consistency        177/78 everywhere, zero stale 174  GREEN
+[8]  docs canon authored             NAVIGATION_MODEL §1.26 + REPORT_CATALOG 068  DONE
+[9a-9e] api typecheck · lint · the 16 report-family DB specs · the 3 reporting
+        unit specs · the commit — PENDING (the next agent's)
+
+NO RED GATE at this session; the one repair made: the pre-existing §2
+reader-copy group-count lag (13 → 21) disclosed at [8f]. NOT production
+approval — تسليم لا قبول.
+
+=== [6c] docs:validate RE-RUN (final confirmation — the tree's final docs state, after every session edit) ===
+
+35/35 checks passed.
+EXIT=0
+
+VERDICT [6c]: GREEN — docs:validate 35/35 EXIT=0 re-proven at the tree's final docs state (the canon + every session edit closed).
+
+SESSION FOOTPRINT (git status): M docs/reporting/REPORT_CATALOG.md · M docs/ui/NAVIGATION_MODEL.md · ?? audit-evidence/phase068-w330/ — ZERO product-code files touched by this session; the tree stays UNCOMMITTED (the next agent owns the commit).
+
+================================================================================
+PHASE-068 W-330 — THE HEAVY GATES [9a]…[9e] — THE COMPLETION/COMMIT SESSION
+(completed at THIS session — 2026-12-21, the standing head d46d9432 → this wave's
+tree; the light gates [1]…[8] above were NOT re-run per the wave's instruction;
+every output below is the LIVE CLI output of THIS session)
+================================================================================
+
+NUMBERING NOTE: the pending block at [9] above ordered the slots "[9c] the 16
+DB specs · [9d] the 3 unit specs"; the completion instruction binds [9c] to the
+THREE reporting unit specs and [9d] to the SIXTEEN report-family DB specs —
+this session follows the completion instruction's binding (both slots run
+either way; the labels travel with the verdicts below).
+
+=== [9a] THE API TYPECHECK — NODE_OPTIONS=--max-old-space-size=4096 (the disclosed container shape) ===
+
+FIRST RUN (2026-12-21T12:22:40Z) — RED, the payload's own authoring bug:
+
+  > tsc --noEmit -p tsconfig.json
+  src/modules/reporting/application/contract.ts(91,3): error TS1109: Expression expected.
+   ELIFECYCLE  Command failed with exit code 2.
+  EXIT=2
+
+  ROOT CAUSE (caught at THIS gate): the W-330 authoring appended the THREE 068
+  DataSourceModule members AFTER the `;` that still terminated the union at
+  `| "ifrs_xbrl";` (contract.ts line 82) — the new `| "accounting_accrual"`
+  line sat OUTSIDE any declaration (a syntax error in every parser; the light
+  gates never compiled the api package, so only this heavy gate caught it).
+
+  THE REPAIR (one character, minimal): dropped the stray `;` after
+  `| "ifrs_xbrl"` so the union continues through the three 068 members and
+  terminates at `| "contract_balances";` as authored. ZERO semantic change —
+  the three members + their comments land exactly as the authoring session
+  wrote them.
+
+RE-RUN (2026-12-21T12:23:33Z):
+
+  > @erp/api@0.1.0 typecheck /home/z/ERP_Sys/apps/api
+  > tsc --noEmit -p tsconfig.json
+  EXIT=0
+
+RE-CONFIRMED at the tree's FINAL state (after every [9c]/[9d] repair below —
+tsconfig includes src/**/*.ts, so the repaired specs + the fixture are inside
+this same pass):
+
+  > tsc --noEmit -p tsconfig.json
+  EXIT=0
+
+VERDICT [9a]: GREEN — the api typecheck EXIT=0 at the heap-4096 shape, re-proven
+at the final tree. CONTAINER-CLASS NOTE (the disclosed deviation, unchanged
+from W-329): the house heap-2560 shape SIGABRTs in THIS container (proven at
+W-329) — the 4096 shape is the disclosed stand-in; W-331 re-runs the house
+shape preview-stopped per its own remit.
+
+=== [9b] THE LINT — THE TOUCHED FILES, ESLINT PER PACKAGE (the house invocations) ===
+
+apps/api (the 7 touched files — the 4 accrual registry files: accrual-queries.ts
++ deferred-prepaid-balances.contract.ts + recurring-billing-register.contract.ts
++ rpo-disclosure.contract.ts · registry/index.ts · registry/runtime.ts ·
+application/contract.ts):
+  pnpm eslint <the 7 files> → no output · EXIT=0
+
+apps/web (the 8 touched files — the SEVEN boards + the accrual-nav-rows test):
+  pnpm eslint components/accrual-{balances,contract-balances,recurring,schedules,standing-orders,subscriptions,templates}-board.tsx components/__tests__/accrual-nav-rows.test.tsx
+  → no output · EXIT=0
+
+packages/contracts (the touched navigation):
+  pnpm eslint src/navigation.ts → no output · EXIT=0
+
+THE REPAIR-ROUND FILES (the [9c]/[9d] repairs made by THIS session — linted
+in the same increment): reporting-unit.spec.ts · consolidation-contracts.spec.ts
+· src/__db__/reporting/fixtures.ts → no output · EXIT=0
+
+VERDICT [9b]: GREEN — the touched files across all three packages: ZERO
+problems, ZERO warnings, EXIT=0; NO repair round needed at this gate itself.
+
+=== [9c] THE THREE REPORTING UNIT SPECS — the 177 pins (the completion instruction's numbering) ===
+
+FIRST RUN — RED, 2 failed | 51 passed (53):
+
+  Test Files  2 failed | 1 passed (3)
+       Tests  2 failed | 51 passed (53)
+  EXIT=1
+
+  FAIL src/modules/consolidation/__tests__/consolidation-contracts.spec.ts >
+    "the 86-contract registry validates against the known-permission catalog"
+    AssertionError: expected [ …(3) ] to deeply equal []
+      + "report 'accounting.deferred-prepaid-balances' requires unknown permission 'accounting.allocation.read' (matrix §12 rule)",
+      + "report 'sales.recurring-billing-register' requires unknown permission 'sales.recurring.manage' (matrix §12 rule)",
+      + "report 'sales.rpo-disclosure' requires unknown permission 'sales.contract-balances.read' (matrix §12 rule)",
+  FAIL src/modules/reporting/__tests__/reporting-unit.spec.ts >
+    "the 146 frozen contracts validate against the known-permission catalog"
+    AssertionError: expected false to be true
+
+  ROOT CAUSE (the W-295 catalog-lag class, NOT a contract bug): the THREE 068
+  contracts correctly ride the 0270-seeded family keys (accounting.allocation.read
+  · sales.recurring.manage · sales.contract-balances.read — seeded at
+  0270_accrual_recurring_grants.sql, matrix §3.44, live in ROUTE_PERMISSIONS,
+  drift 512=512 green at [4]) — but the authoring session re-pinned the COUNT
+  pins (174 → 177) and did NOT extend the two specs' inline KNOWN_PERMISSIONS
+  reader copies with the three keys. The specs' own W-295/W-146 precedent
+  ("this reader copy travels with the writer") prescribes the repair.
+
+  THE REPAIR: extended BOTH KNOWN_PERMISSIONS sets (reporting-unit.spec.ts +
+  consolidation-contracts.spec.ts) with the three keys + the dated house-style
+  comment (the W-146/W-295 law at the claim site) — the exact precedent the
+  W-295 boot-set catch [a] set.
+
+RE-RUN:
+
+  ✓ src/modules/consolidation/__tests__/consolidation-contracts.spec.ts (6 tests) 17ms
+  ✓ src/modules/reporting/__tests__/reporting-unit.spec.ts (42 tests)
+  ✓ src/modules/reporting/__tests__/report-pack-wiring.spec.ts (5 tests) 6ms
+
+  Test Files  3 passed (3)
+       Tests  53 passed (53)
+  EXIT=0
+
+VERDICT [9c]: GREEN — the three reporting unit specs 3 files / 53 tests EXIT=0
+(the 177 pins at reporting-unit:320 + consolidation-contracts:262 +
+report-pack-wiring:46 + the new accrual contract assertions all green).
+
+=== [9d] THE SIXTEEN REPORT-FAMILY DB SPECS — the re-pinned 177 readers, 4 batches of 4 (vitest.db.config.ts — the embedded PostgreSQL 16 boot per batch) ===
+
+BATCH 1 (accounting/depth-reports · analytics/reports · api_platform/proof-pack · governance/reports) — FIRST RUN GREEN:
+  ✓ src/__db__/accounting/depth-reports.db.spec.ts (10 tests) 594ms
+  ✓ src/__db__/governance/reports.db.spec.ts (7 tests) 156ms
+  ✓ src/__db__/api_platform/proof-pack.db.spec.ts (12 tests) 259ms
+  ✓ src/__db__/analytics/reports.db.spec.ts (6 tests) 239ms
+  Test Files  4 passed (4) · Tests  35 passed (35) · EXIT=0
+
+BATCH 2 (payments/proof-pack · ifrs/ownership-disclosure-reports · ifrs/disclosure-reports · ai/activity-report) — FIRST RUN RED, 3 failed | 33 passed (36):
+  FAIL the three S1 "the registry … validates against the boot rule's known-permission catalog" arms (ifrs/ownership-disclosure:617 · ifrs/disclosure:553 · ai/activity-report:298) — AssertionError: expected false to be true
+
+  ROOT CAUSE (the SAME catalog-lag class as [9c], ONE shared site): the three
+  specs import ALL_KNOWN_PERMISSIONS from the SHARED fixture
+  src/__db__/reporting/fixtures.ts — the W-330 authoring re-pinned the count
+  readers but did not extend the shared catalog. ONE repair fixes every
+  importer.
+
+  THE REPAIR: extended the shared ALL_KNOWN_PERMISSIONS fixture with the same
+  THREE 0270-seeded keys + the dated house-style comment (the W-146/W-295 law;
+  this shared reader copy travels with the writer).
+
+  RE-RUN GREEN:
+  ✓ src/__db__/ifrs/ownership-disclosure-reports.db.spec.ts (8 tests) 776ms
+  ✓ src/__db__/ifrs/disclosure-reports.db.spec.ts (8 tests) 594ms
+  ✓ src/__db__/ai/activity-report.db.spec.ts (5 tests) 95ms
+  ✓ src/__db__/payments/proof-pack.db.spec.ts (15 tests) 886ms
+  Test Files  4 passed (4) · Tests  36 passed (36) · EXIT=0
+
+BATCH 3 (localization/yemen-worksheets · localization/season-comparison · reporting/golden · reporting/industry-018) — FIRST RUN GREEN:
+  ✓ src/__db__/reporting/industry-018.spec.ts (11 tests) 863ms
+  ✓ src/__db__/localization/yemen-worksheets.db.spec.ts (6 tests) 187ms
+  ✓ src/__db__/localization/season-comparison.db.spec.ts (5 tests) 79ms
+  ✓ src/__db__/reporting/golden.spec.ts (6 tests) 270ms
+  Test Files  4 passed (4) · Tests  28 passed (28) · EXIT=0
+
+BATCH 4 (reporting/industry-019 · quality/quality-reviews-hazards · cmms/cmms-reports · trade/trade-reports) — FIRST RUN GREEN:
+  ✓ src/__db__/reporting/industry-019.spec.ts (11 tests) 957ms
+  ✓ src/__db__/cmms/cmms-reports.db.spec.ts (8 tests) 445ms
+  ✓ src/__db__/quality/quality-reviews-hazards.db.spec.ts (8 tests) 217ms
+  ✓ src/__db__/trade/trade-reports.db.spec.ts (7 tests) 142ms
+  Test Files  4 passed (4) · Tests  34 passed (34) · EXIT=0
+
+VERDICT [9d]: GREEN — the sixteen report-family DB specs: 16 files / 133 tests
+ALL PASSING (batch 1: 4/35 · batch 2: 4/36 after the one shared-fixture repair ·
+batch 3: 4/28 · batch 4: 4/34), every 177 pin reader green. THE KNOWN
+APP-MODULE-BOOT CRASH CLASS DID NOT FIRE: ZERO of the sixteen crashed at
+AppModule boot (no DI-metadata pipeline event at this family — the pre-existing
+class remains W-331's to fix; nothing to disclose at this gate beyond the
+class's non-appearance).
+
+=== [9e] THE COMMIT + PUSH (per the pending block's fifth slot) ===
+
+PERFORMED at THIS session — the full payload (the code + the docs canon + this
+envelope) committed at the ambient identity and pushed to origin main under the
+standing order «عند الانتهاء من أي خطوة ادفعها إلى المستودع». The commit hash
+lives in THIS session's completion report (this log is inside the commit; the
+tree must stay clean).
+
+================================================================================
+THE FINAL STATE — gates-w330.log at the commit
+================================================================================
+
+[1]  contracts suite                 3 files /  73 tests  EXIT=0  GREEN (light session)
+[1b] navigation-registry standalone  1 file  /  17 tests  EXIT=0  GREEN (233/21) (light session)
+[2]  web battery                    200 files / 1,186 tests EXIT=0  GREEN (223.24s) (light session)
+[2b] accrual-nav-rows standalone     1 file  /   7 tests  EXIT=0  GREEN (light session)
+[3]  i18n parity                    12,446 = 12,446, 100% parity        GREEN (light session)
+[3b] mobile i18n                       371 =    371, 100% parity        GREEN (light session)
+[4]  permissions drift                 512 =    512                     GREEN (light session)
+[4b] id-ledger                        0 errors, 0 warnings              GREEN (light session)
+[5]  ROUTE_PERMISSIONS pin (jofotara)  1 file / 17 tests, the 2,024 pin  GREEN (light session)
+[6]  docs:validate                   35/35 AFTER the canon edits        GREEN (light session)
+[6b] ui pin twin (binding order 21)   3 files / 48 tests  EXIT=0        GREEN (light session)
+[7]  registry pin consistency        177/78 everywhere, zero stale 174  GREEN (light session)
+[8]  docs canon authored             NAVIGATION_MODEL §1.26 + REPORT_CATALOG 068  DONE (light session)
+[6c] docs:validate re-run            35/35 at the light session's final state  GREEN (light session)
+[9a] api typecheck (heap-4096)      tsc --noEmit EXIT=0                 GREEN (THIS session — 1 repair: the stray union-terminator `;` at contract.ts:82; re-proven at the final tree; the heap-2560 container class disclosed, W-331 re-runs the house shape)
+[9b] lint touched (api 7 + web 8 + contracts 1 + the 3 repair files)   GREEN (THIS session — zero problems, no repair round)
+[9c] the 3 reporting unit specs     3 files / 53 tests EXIT=0           GREEN (THIS session — 1 repair: the two inline KNOWN_PERMISSIONS reader copies extended with the three 0270-seeded keys, the W-295 catalog-lag class)
+[9d] the 16 report-family DB specs  16 files / 133 tests, 4 batches     GREEN (THIS session — 1 repair: the SHARED ALL_KNOWN_PERMISSIONS fixture at src/__db__/reporting/fixtures.ts extended in the same class; ZERO AppModule-boot crashes — the known DI class did NOT fire)
+[9e] the commit + push              PERFORMED at THIS session           GREEN
+
+REPAIR LEDGER (the completion session — every repair caught by THIS session's
+own gates, every one the minimal claim-site fix, every one linted + typechecked
+green at the final tree):
+  (r1) [9a] contract.ts:82 — dropped the stray `;` that terminated the
+       DataSourceModule union before the three 068 members (TS1109).
+  (r2) [9c] reporting-unit.spec.ts + consolidation-contracts.spec.ts — the two
+       inline KNOWN_PERMISSIONS reader copies extended with
+       accounting.allocation.read · sales.recurring.manage ·
+       sales.contract-balances.read (the W-146/W-295 reader-travels-with-writer
+       law).
+  (r3) [9d] src/__db__/reporting/fixtures.ts — the shared ALL_KNOWN_PERMISSIONS
+       catalog extended with the same three keys (the same law at the shared
+       site; one fix, every importer healed).
+
+NO OTHER RED. NOT production approval — تسليم لا قبول.

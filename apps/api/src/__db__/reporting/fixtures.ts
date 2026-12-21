@@ -320,6 +320,18 @@ export const ALL_KNOWN_PERMISSIONS: ReadonlySet<string> = new Set([
   // one-key precedent; the W-134 mirror class: this reader's copy extends
   // in the SAME increment as the contracts).
   "ifrs.disclosures.read",
+  // PHASE-068 (W-330 — T-12, dated 2026-12-21): the THREE accrual &
+  // recurring-commerce contracts' keys (the same §12 convention — the
+  // contracts ride the 0270-seeded family keys the accrual boards + the
+  // family routes ride, matrix §3.44: accounting.allocation.read ·
+  // sales.recurring.manage · sales.contract-balances.read; NO new key at
+  // this web wave; the W-146/W-295 law at the claim site: this shared
+  // reader copy travels with the writer — the catalog lag caught by the
+  // W-330 completion gate [9d] batch run and repaired in the SAME
+  // increment).
+  "accounting.allocation.read",
+  "sales.recurring.manage",
+  "sales.contract-balances.read",
 ]);
 
 /** A full-grants RunContext (override permissions for the deny paths). */

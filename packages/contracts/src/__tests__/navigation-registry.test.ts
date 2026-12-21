@@ -127,8 +127,16 @@ describe("PHASE-060 W-188 the navigation registry (T-15 — the OA-04 ⌘K audit
     // actuarial board + the hyperinflation runs + the NCI ownership + the
     // XBRL layer; the D-15 bind's own count bound at this wave's authoring,
     // NAV_GROUPS 19 → 20).
-    expect(NAV_ITEMS).toHaveLength(226);
-    expect(NAV_GROUPS).toHaveLength(20);
+    // PHASE-068 (W-330 — T-12, D-12, dated 2026-12-21): the pin extended in
+    // the SAME increment — the accrual & recurring-commerce family
+    // (226 → 233: SEVEN rows under the TWENTY-FIRST group `accrual` — the
+    // allocation-schedule workspace + the deferred/prepaid balances +
+    // the accrual templates & the close checklist + the recurring invoice
+    // templates & runs + the customer standing orders + the subscriptions
+    // & usage board + the contract balances/RPO; the D-12 bind's own
+    // count bound at this wave's authoring, NAV_GROUPS 20 → 21).
+    expect(NAV_ITEMS).toHaveLength(233);
+    expect(NAV_GROUPS).toHaveLength(21);
     // No duplicate ids, no orphan rows (every item's parentGroup exists).
     const ids = new Set(NAV_ITEMS.map((item) => item.id));
     expect(ids.size).toBe(NAV_ITEMS.length);
@@ -279,8 +287,15 @@ describe("PHASE-061 W-203 the pos navigation group (T-13 — the OA-04 ⌘K audi
     // same producer → consumer adjacency: the family reads what the
     // measurement family posts and feeds what the reports render; the D-15
     // bind's own count bound at this wave's authoring, NAV_GROUPS 19 → 20).
-    expect(NAV_ITEMS).toHaveLength(226);
-    expect(NAV_GROUPS).toHaveLength(20);
+    // PHASE-068 (W-330 — T-12, D-12, dated 2026-12-21): extended 226 → 233 —
+    // the accrual & recurring-commerce family's SEVEN rows under the
+    // TWENTY-FIRST group `accrual` (inserted after ownership, before
+    // reports — the same producer → consumer adjacency: the family reads
+    // what the W-320…W-328 engines post and feeds what the reports render;
+    // the D-12 bind's own count bound at this wave's authoring,
+    // NAV_GROUPS 20 → 21).
+    expect(NAV_ITEMS).toHaveLength(233);
+    expect(NAV_GROUPS).toHaveLength(21);
     expect(NAV_GROUPS.map((group) => group.id)).toEqual([
       "home",
       "sales",
@@ -294,6 +309,7 @@ describe("PHASE-061 W-203 the pos navigation group (T-13 — the OA-04 ⌘K audi
       "tax",
       "ifrs",
       "ownership",
+      "accrual",
       "reports",
       "analytics",
       "governance",

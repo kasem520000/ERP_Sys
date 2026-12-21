@@ -131,15 +131,21 @@ describe("PHASE-066 W-297 — the IFRS compliance console section's navigation r
   });
 
   it("(c) the NINETEENTH group sits after tax (the producer → consumer adjacency: the family reads what the ledgers post and feeds what the reports render)", () => {
-    expect(NAV_GROUPS).toHaveLength(20);
+    expect(NAV_GROUPS).toHaveLength(21); // PHASE-068 (W-330 — T-12, D-12, dated 2026-12-21): +accrual (21 groups — the TWENTY-FIRST, the accrual & recurring-commerce family, inserted after ownership)
     const ids = NAV_GROUPS.map((group) => group.id);
     expect(ids.indexOf("ifrs")).toBe(ids.indexOf("tax") + 1);
     // PHASE-067 (W-313 — T-12, D-15, dated 2026-12-20): the TWENTIETH group
     // `ownership` (the ownership & structured-reporting family) inserts
     // after ifrs, before reports — the ifrs group keeps its after-tax
     // seat, its before-reports neighbor is now `ownership`.
+    // PHASE-068 (W-330 — T-12, D-12, dated 2026-12-21): the TWENTY-FIRST
+    // group `accrual` (the accrual & recurring-commerce family) inserts
+    // after ownership, before reports — the ifrs group keeps its
+    // after-tax seat, its before-reports neighbor chain is now
+    // `ownership` then `accrual`.
     expect(ids.indexOf("ownership")).toBe(ids.indexOf("ifrs") + 1);
-    expect(ids.indexOf("reports")).toBe(ids.indexOf("ownership") + 1);
+    expect(ids.indexOf("accrual")).toBe(ids.indexOf("ownership") + 1);
+    expect(ids.indexOf("reports")).toBe(ids.indexOf("accrual") + 1);
   });
 
   it("(d) the vanishing law — without the ifrs.measurements entitlement the group vanishes ENTIRELY (never a half family); a session with the entitlement but without a per-surface key drops only that row", () => {
@@ -182,7 +188,7 @@ describe("PHASE-066 W-297 — the IFRS compliance console section's navigation r
   });
 
   it("(f) the registry count — NAV_ITEMS 209 → 219 (+10 ifrs — the NINETEENTH group's TEN rows: the registers + the tests + the disclosure pack + the ECL board; THE D-12 BIND AT THIS WAVE'S AUTHORING)", () => {
-    expect(NAV_ITEMS).toHaveLength(226); // PHASE-067 (W-313 — T-12, D-15, dated 2026-12-20): the TWENTIETH group `ownership` (the ownership & structured-reporting family, inserted after ifrs) joins the registry — the count pin re-anchored in the SAME increment
+    expect(NAV_ITEMS).toHaveLength(233); // PHASE-068 (W-330 — T-12, D-12, dated 2026-12-21): the TWENTY-FIRST group `accrual` (the accrual & recurring-commerce family, inserted after ownership) joins the registry — the count pin re-anchored in the SAME increment // PHASE-067 (W-313 — T-12, D-15, dated 2026-12-20): the TWENTIETH group `ownership` (the ownership & structured-reporting family, inserted after ifrs) joins the registry — the count pin re-anchored in the SAME increment
     expect(NAV_ITEMS.filter((item) => item.parentGroup === "ifrs")).toHaveLength(10);
   });
 });

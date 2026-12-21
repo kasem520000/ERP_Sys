@@ -400,6 +400,14 @@ import { ifrsSbpExpenseContract } from "./ifrs/sbp-expense.contract";
 import { ifrsDbPlanPositionContract } from "./ifrs/db-plan-position.contract";
 import { ifrsNciStatementContract } from "./ifrs/nci-statement.contract";
 import { ifrsXbrlValidationContract } from "./ifrs/xbrl-validation.contract";
+// PHASE-068 (W-330 — T-12, D-11, dated 2026-12-21): the THREE accrual &
+// recurring-commerce contracts over the W-320…W-328 engines' own
+// registers (the registry 174 → 177; the window 75 → 78 declared — the
+// three 068 data-source modules register at their own consecutive
+// slots 76…78).
+import { accountingDeferredPrepaidBalancesContract } from "./accrual/deferred-prepaid-balances.contract";
+import { salesRecurringBillingRegisterContract } from "./accrual/recurring-billing-register.contract";
+import { salesRpoDisclosureContract } from "./accrual/rpo-disclosure.contract";
 
 export const REPORT_CONTRACTS: readonly ReportContract[] = Object.freeze([
   // §1 financial statements
@@ -814,6 +822,17 @@ export const REPORT_CONTRACTS: readonly ReportContract[] = Object.freeze([
   ifrsDbPlanPositionContract,
   ifrsNciStatementContract,
   ifrsXbrlValidationContract,
+  // PHASE-068 (W-330 — T-12, D-11, dated 2026-12-21): the accrual &
+  // recurring-commerce pack — the THREE 068 report contracts over the
+  // W-320…W-328 engines' own registers and folds (the registry
+  // 174 → 177, ALL PIN SITES TOGETHER at the wave; the window 75 → 78
+  // declared — the three 068 data-source modules register at their own
+  // consecutive slots 76…78): all tenant-plane, every one on its own
+  // family's 0270-seeded read key (NO new key), every figure the
+  // engines' own folds (the DATA-SLOT law).
+  accountingDeferredPrepaidBalancesContract,
+  salesRecurringBillingRegisterContract,
+  salesRpoDisclosureContract,
 ]);
 
 export { validateRegistry, registrySnapshot, searchRegistrySnapshot } from "./runtime";

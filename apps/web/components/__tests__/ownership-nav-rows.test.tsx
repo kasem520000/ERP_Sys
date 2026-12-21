@@ -110,10 +110,15 @@ describe("PHASE-067 W-313 — the ownership & structured-reporting console secti
   });
 
   it("(c) the TWENTIETH group sits after ifrs (the producer → consumer adjacency: the family reads what the measurement family posts and feeds what the reports render)", () => {
-    expect(NAV_GROUPS).toHaveLength(20);
+    expect(NAV_GROUPS).toHaveLength(21); // PHASE-068 (W-330 — T-12, D-12, dated 2026-12-21): +accrual (21 groups — the TWENTY-FIRST, the accrual & recurring-commerce family, inserted after ownership)
     const ids = NAV_GROUPS.map((group) => group.id);
     expect(ids.indexOf("ownership")).toBe(ids.indexOf("ifrs") + 1);
-    expect(ids.indexOf("reports")).toBe(ids.indexOf("ownership") + 1);
+    // PHASE-068 (W-330 — T-12, D-12, dated 2026-12-21): the TWENTY-FIRST
+    // group `accrual` inserts after ownership, before reports — the
+    // ownership group keeps its after-ifrs seat, its before-reports
+    // neighbor is now `accrual`.
+    expect(ids.indexOf("accrual")).toBe(ids.indexOf("ownership") + 1);
+    expect(ids.indexOf("reports")).toBe(ids.indexOf("accrual") + 1);
   });
 
   it("(d) the vanishing law — without the ifrs.ownership entitlement the SIX rows vanish ENTIRELY from the group (never a half family); a session with the entitlement but without a per-surface key drops only that row", () => {
@@ -157,7 +162,7 @@ describe("PHASE-067 W-313 — the ownership & structured-reporting console secti
   });
 
   it("(f) the registry count — NAV_ITEMS 219 → 226 (+7 ownership — the TWENTIETH group's SEVEN rows: the combination register + the SBP console + the DB-plan position + the actuarial board + the hyperinflation runs + the NCI ownership + the XBRL layer; THE D-15 BIND AT THIS WAVE'S AUTHORING)", () => {
-    expect(NAV_ITEMS).toHaveLength(226);
+    expect(NAV_ITEMS).toHaveLength(233); // PHASE-068 (W-330 — T-12, D-12, dated 2026-12-21): re-anchored 226 → 233 (+7 accrual — the TWENTY-FIRST group `accrual`, the D-12 bind at that wave's authoring)
     expect(NAV_ITEMS.filter((item) => item.parentGroup === "ownership")).toHaveLength(7);
   });
 

@@ -13040,6 +13040,194 @@ export interface Dictionary {
   ifrsXbrlStatusRetired: string;
   ifrsXbrlStatusCompleted: string;
   ifrsXbrlStatusRefused: string;
+  // PHASE-068 (W-330 — T-12, D-12, dated 2026-12-21): the accrual &
+  // recurring-commerce console family's labels — the shared section
+  // vocabulary + the SEVEN boards (the allocation-schedule workspace +
+  // the deferred/prepaid balances + the accrual templates + the
+  // close-checklist section + the recurring templates + the runs board +
+  // the standing orders + the usage/subscription board + the contract
+  // balances + the RPO), the plan's ~230-key estimate bound at this
+  // wave's authoring (the read-only boards carry no authoring acts
+  // beyond the schedule workspace's own period-run act).
+  acrNoAccess: string;
+  acrLoading: string;
+  acrEmpty: string;
+  acrColCode: string;
+  acrColName: string;
+  acrColStatus: string;
+  acrColCurrency: string;
+  acrColPeriod: string;
+  acrColAmount: string;
+  acrColRule: string;
+  acrColPostedThrough: string;
+  acrColSelect: string;
+  acrViewAct: string;
+  acrHideAct: string;
+  acrStatusDraft: string;
+  acrStatusActive: string;
+  acrStatusCompleted: string;
+  acrStatusRetired: string;
+  acrStatusPaused: string;
+  acrSchConsoleTitle: string;
+  acrSchBoardTitle: string;
+  acrSchIntro: string;
+  acrSchColKind: string;
+  acrSchColSource: string;
+  acrSchColWindow: string;
+  acrSchGridTitle: string;
+  acrSchGridIntro: string;
+  acrSchGridColWindow: string;
+  acrSchGridColLabel: string;
+  acrSchGridColStatus: string;
+  acrSchGridColJournal: string;
+  acrSchGridImmutableNote: string;
+  acrSchProgressPosted: string;
+  acrSchProgressPending: string;
+  acrSchProgressPostedCount: string;
+  acrSchProgressPendingCount: string;
+  acrSchRunTitle: string;
+  acrSchRunIntro: string;
+  acrSchRunPeriodLabel: string;
+  acrSchRunPeriodInvalid: string;
+  acrSchRunAct: string;
+  acrSchRunResultIntro: string;
+  acrSchRunScanned: string;
+  acrSchRunPosted: string;
+  acrSchRunSkipped: string;
+  acrSchRunZero: string;
+  acrSchRunErrors: string;
+  acrSchRunEntryNo: string;
+  acrBalConsoleTitle: string;
+  acrBalDeferredTitle: string;
+  acrBalDeferredIntro: string;
+  acrBalPrepaidTitle: string;
+  acrBalPrepaidIntro: string;
+  acrBalColInvoice: string;
+  acrBalColReleased: string;
+  acrBalColAmortized: string;
+  acrBalColRemaining: string;
+  acrBalColSchedules: string;
+  acrBalRemainingGridTitle: string;
+  acrBalTotalsDeferred: string;
+  acrBalTotalsReleased: string;
+  acrBalTotalsRemaining: string;
+  acrBalTotalsPrepaid: string;
+  acrBalTotalsAmortized: string;
+  acrBalTieNote: string;
+  acrBalStampNote: string;
+  acrTmplConsoleTitle: string;
+  acrTmplBoardTitle: string;
+  acrTmplBoardIntro: string;
+  acrTmplColName: string;
+  acrTmplColKind: string;
+  acrTmplColNextRun: string;
+  acrTmplColLastRun: string;
+  acrTmplColAccrualJournal: string;
+  acrTmplColReversalJournal: string;
+  acrTmplKindExpense: string;
+  acrTmplKindRevenue: string;
+  acrTmplKindOther: string;
+  acrTmplStatusPaused: string;
+  acrTmplChecklistTitle: string;
+  acrTmplChecklistIntro: string;
+  acrTmplChecklistPeriodLabel: string;
+  acrTmplChecklistPeriodInvalid: string;
+  acrTmplChecklistLoadAct: string;
+  acrTmplPendingTitle: string;
+  acrTmplGeneratedTitle: string;
+  acrTmplGeneratedColEntryDate: string;
+  acrTmplGeneratedColDraftStatus: string;
+  acrTmplGeneratedColReversalFor: string;
+  acrTmplReversalsTitle: string;
+  acrTmplReversalsColPeriod: string;
+  acrTmplReversalsColDate: string;
+  acrTmplOverdueBadge: string;
+  acrTmplTotalsTemplates: string;
+  acrTmplTotalsPending: string;
+  acrTmplTotalsGenerated: string;
+  acrTmplTotalsAwaiting: string;
+  acrTmplTotalsPosted: string;
+  acrTmplTotalsTomorrow: string;
+  acrTmplTotalsOverdue: string;
+  acrTmplPairNote: string;
+  acrRecConsoleTitle: string;
+  acrRecTemplatesTitle: string;
+  acrRecTemplatesIntro: string;
+  acrRecColCustomer: string;
+  acrRecColCycle: string;
+  acrRecColNextRun: string;
+  acrRecColLastRun: string;
+  acrRecRunsTitle: string;
+  acrRecRunsIntro: string;
+  acrRecRunColTemplate: string;
+  acrRecRunColOutcome: string;
+  acrRecRunColInvoice: string;
+  acrRecRunColRanAt: string;
+  acrRecRunColError: string;
+  acrRecOutcomeGenerated: string;
+  acrRecOutcomeSkipped: string;
+  acrRecOutcomeFailed: string;
+  acrRecOutcomeLocked: string;
+  acrRecIdempotencyNote: string;
+  acrSoConsoleTitle: string;
+  acrSoBoardTitle: string;
+  acrSoBoardIntro: string;
+  acrSoColStandingNo: string;
+  acrSoColCycle: string;
+  acrSoColNextRelease: string;
+  acrSoColLastRelease: string;
+  acrSoColMaxCommitment: string;
+  acrSoColReleased: string;
+  acrSoColPriceLocked: string;
+  acrSoPriceLocked: string;
+  acrSoPriceFloating: string;
+  acrSoStatusClosed: string;
+  acrSoCapNote: string;
+  acrUseConsoleTitle: string;
+  acrUseBoardTitle: string;
+  acrUseBoardIntro: string;
+  acrUseColOccurredAt: string;
+  acrUseColContract: string;
+  acrUseColFeeItem: string;
+  acrUseColQty: string;
+  acrUseColUnit: string;
+  acrUseColRatedStatus: string;
+  acrUseColRatedAt: string;
+  acrUseColQueueReason: string;
+  acrUseRated: string;
+  acrUseUnrated: string;
+  acrUseQueueAwaiting: string;
+  acrUseQueueUnpriced: string;
+  acrUseQueueNoPlan: string;
+  acrUseQueueInvoiced: string;
+  acrUseQueueNotBilling: string;
+  acrUseFloorNote: string;
+  acrCbConsoleTitle: string;
+  acrCbBoardTitle: string;
+  acrCbBoardIntro: string;
+  acrCbColCode: string;
+  acrCbColContract: string;
+  acrCbColKind: string;
+  acrCbColAsOf: string;
+  acrCbColRecognized: string;
+  acrCbColBilled: string;
+  acrCbColBalance: string;
+  acrCbColComputedAt: string;
+  acrCbKindAsset: string;
+  acrCbKindLiability: string;
+  acrCbStampNote: string;
+  acrCbRpoTitle: string;
+  acrCbRpoIntro: string;
+  acrCbRpoColSchedule: string;
+  acrCbRpoColObligation: string;
+  acrCbRpoColShape: string;
+  acrCbRpoColRemaining: string;
+  acrCbRpoColTiming: string;
+  acrCbRpoTotalsRpo: string;
+  acrCbRpoTotalsContracts: string;
+  acrCbShapeObligation: string;
+  acrCbShapeWindow: string;
+  acrCbRpoNote: string;
 }
 
 const ar: Dictionary = {
@@ -25941,6 +26129,186 @@ const ar: Dictionary = {
   ifrsXbrlStatusRetired: "محال",
   ifrsXbrlStatusCompleted: "مكتمل",
   ifrsXbrlStatusRefused: "مرفوض",
+  // PHASE-068 (W-330 — T-12, D-12, dated 2026-12-21): الاستحقاق والتجارة المتكررة — القواميس العربية.
+  acrNoAccess: "لا يمكن عرض سطح الاستحقاق والتجارة المتكررة — لا يملك المستخدم الحالي صلاحية هذه العائلة.",
+  acrLoading: "جارٍ التحميل…",
+  acrEmpty: "لا سجلات بعد — اللوحة فارغة بصدق.",
+  acrColCode: "الرمز",
+  acrColName: "الاسم",
+  acrColStatus: "الحالة",
+  acrColCurrency: "العملة",
+  acrColPeriod: "الفترة",
+  acrColAmount: "المبلغ",
+  acrColRule: "القاعدة",
+  acrColPostedThrough: "مرحّل حتى",
+  acrColSelect: "اختيار",
+  acrViewAct: "عرض",
+  acrHideAct: "إخفاء",
+  acrStatusDraft: "مسودة",
+  acrStatusActive: "نشط",
+  acrStatusCompleted: "مكتمل",
+  acrStatusRetired: "محال",
+  acrStatusPaused: "موقوف مؤقتًا",
+  acrSchConsoleTitle: "جداول التخصيص",
+  acrSchBoardTitle: "سجل جداول التخصيص",
+  acrSchIntro: "سجل محرك التخصيص نفسه — القاعدة والنافذة وحالة الترحيل لكل جدول؛ كل رقم من قراءة المحرك مباشرة ولا يعاد اشتقاقه أبدًا.",
+  acrSchColKind: "النوع",
+  acrSchColSource: "المستند المصدر",
+  acrSchColWindow: "النافذة",
+  acrSchGridTitle: "الشبكة الزمنية للجدول",
+  acrSchGridIntro: "أسطر الشبكة الإضافية فقط — القِطع المرحّلة حقائق ثابتة، والتعديل يعيد تشكيل الذيل غير المرحّل فقط (BR-118).",
+  acrSchGridColWindow: "من — إلى",
+  acrSchGridColLabel: "التسمية",
+  acrSchGridColStatus: "حالة السطر",
+  acrSchGridColJournal: "القيد",
+  acrSchGridImmutableNote: "القِطع المرحّلة أسطر ثابتة في السجل — لا حذف ولا تعديل، والتصحيح حركة عكسية أبدًا (D-03).",
+  acrSchProgressPosted: "المنصرف حتى تاريخه",
+  acrSchProgressPending: "المتبقي",
+  acrSchProgressPostedCount: "عدد القِطع المرحّلة",
+  acrSchProgressPendingCount: "عدد القِطع المتبقية",
+  acrSchRunTitle: "تشغيل الفترة",
+  acrSchRunIntro: "مسح المستأجر والفترة عبر المحرك القائم — كل قِطعة مستحقة تُرحَّل مرة واحدة بالضبط؛ وإعادة التشغيل رفض نمطي (BR-117)، والتشغيل المتزامن تجاوز رشيق.",
+  acrSchRunPeriodLabel: "مفتاح الفترة (YYYY-MM)",
+  acrSchRunPeriodInvalid: "مفتاح الفترة يجب أن يكون بالشكل الشهري YYYY-MM.",
+  acrSchRunAct: "تشغيل",
+  acrSchRunResultIntro: "نتيجة التشغيل كما أعادها المحرك:",
+  acrSchRunScanned: "الجداول الممسوحة",
+  acrSchRunPosted: "قِطع مرحّلة",
+  acrSchRunSkipped: "تجاوزات رشيقة",
+  acrSchRunZero: "قِطع صفرية",
+  acrSchRunErrors: "أخطاء",
+  acrSchRunEntryNo: "رقم القيد",
+  acrBalConsoleTitle: "الأرصدة المؤجلة والمدفوعة مقدمًا",
+  acrBalDeferredTitle: "أرصدة الإيرادات المؤجلة",
+  acrBalDeferredIntro: "تقرير أرصدة الالتزام نفسه — لكل مجموعة عملاء/عقد: المجمَّع والمنصرف والمتبقي مع شبكة ما يُستحق متى.",
+  acrBalPrepaidTitle: "أرصدة المصروفات المدفوعة مقدمًا",
+  acrBalPrepaidIntro: "تقرير أرصدة التغطية نفسه — لكل مورد: المجمَّع والمستهلك والمتبقي مع نافذة التغطية ونافذة السداد.",
+  acrBalColInvoice: "الفاتورة",
+  acrBalColReleased: "المنصرف",
+  acrBalColAmortized: "المستهلك",
+  acrBalColRemaining: "المتبقي",
+  acrBalColSchedules: "الجداول",
+  acrBalRemainingGridTitle: "شبكة ما يتبقى — متى يُستحق",
+  acrBalTotalsDeferred: "إجمالي المؤجل",
+  acrBalTotalsReleased: "إجمالي المنصرف",
+  acrBalTotalsRemaining: "إجمالي المتبقي",
+  acrBalTotalsPrepaid: "إجمالي المدفوع مقدمًا",
+  acrBalTotalsAmortized: "إجمالي المستهلك",
+  acrBalTieNote: "قانون الربط: المنصرف + المتبقي = مبلغ الجدول بالضبط — يُعاد إثباته في كل قراءة، والشذوذ رفض نمطي لا رقم مختلق.",
+  acrBalStampNote: "كل سطر رصيد طية المحرك نفسها من السجلات المرحّلة — لا عمود مخزّن ولا رقم يعاد اشتقاقه هنا.",
+  acrTmplConsoleTitle: "قوالب الاستحقاق وقائمة الإقفال",
+  acrTmplBoardTitle: "سجل قوالب الاستحقاق",
+  acrTmplBoardIntro: "قوالب AT_CLOSE القائمة على recurring_journals — كل قالب بحالة زوجه: قيد الاستحقاق وقيد العكس.",
+  acrTmplColName: "الاسم",
+  acrTmplColKind: "صنف الاستحقاق",
+  acrTmplColNextRun: "التنفيذ القادم",
+  acrTmplColLastRun: "التنفيذ الأخير",
+  acrTmplColAccrualJournal: "قيد الاستحقاق",
+  acrTmplColReversalJournal: "قيد العكس",
+  acrTmplKindExpense: "استحقاق مصروف",
+  acrTmplKindRevenue: "استحقاق إيراد",
+  acrTmplKindOther: "أخرى",
+  acrTmplStatusPaused: "موقوف مؤقتًا",
+  acrTmplChecklistTitle: "قسم الإقفال الدوري",
+  acrTmplChecklistIntro: "«ما استُحق، وما تبقى، وما يُعكس غدًا» — قسم قائمة الإقفال نفسه عند مفتاح الفترة.",
+  acrTmplChecklistPeriodLabel: "مفتاح الفترة (YYYY-MM)",
+  acrTmplChecklistPeriodInvalid: "مفتاح الفترة يجب أن يكون بالشكل الشهري YYYY-MM.",
+  acrTmplChecklistLoadAct: "تحميل القسم",
+  acrTmplPendingTitle: "القوالب المستحقة",
+  acrTmplGeneratedTitle: "الاستحقاقات المولدة",
+  acrTmplGeneratedColEntryDate: "تاريخ القيد",
+  acrTmplGeneratedColDraftStatus: "حالة المسودة",
+  acrTmplGeneratedColReversalFor: "العكس المجدول",
+  acrTmplReversalsTitle: "الانعكاسات — غدًا والمتأخرة",
+  acrTmplReversalsColPeriod: "فترة الاستحقاق",
+  acrTmplReversalsColDate: "تاريخ العكس",
+  acrTmplOverdueBadge: "متأخر",
+  acrTmplTotalsTemplates: "القوالب",
+  acrTmplTotalsPending: "المستحقة",
+  acrTmplTotalsGenerated: "المولدة",
+  acrTmplTotalsAwaiting: "بانتظار الاعتماد",
+  acrTmplTotalsPosted: "المرحّلة",
+  acrTmplTotalsTomorrow: "انعكاسات الغد",
+  acrTmplTotalsOverdue: "انعكاسات متأخرة",
+  acrTmplPairNote: "الزوج يُرحَّل مرة واحدة بالضبط لكل ساق (BR-119) — والعكس لا يُرحَّل أبدًا بدون استحقاقه المرحّل.",
+  acrRecConsoleTitle: "الفواتير المتكررة",
+  acrRecTemplatesTitle: "سجل قوالب الفواتير المتكررة",
+  acrRecTemplatesIntro: "القوالب العامة لفواتير البيع — العميل والسطور والدورة والصلاحية، غير مرتبطة بعقد خدمة.",
+  acrRecColCustomer: "العميل",
+  acrRecColCycle: "الدورة",
+  acrRecColNextRun: "التنفيذ القادم",
+  acrRecColLastRun: "التنفيذ الأخير",
+  acrRecRunsTitle: "سجل التشغيلات",
+  acrRecRunsIntro: "السجل الإضافي فقط — كل تشغيل حقيقة دائمة للفترة: النتيجة ورابط الفاتورة والخطأ النمطي.",
+  acrRecRunColTemplate: "القالب",
+  acrRecRunColOutcome: "النتيجة",
+  acrRecRunColInvoice: "الفاتورة",
+  acrRecRunColRanAt: "وقت التنفيذ",
+  acrRecRunColError: "الخطأ",
+  acrRecOutcomeGenerated: "مولّدة",
+  acrRecOutcomeSkipped: "متجاوزة",
+  acrRecOutcomeFailed: "فاشلة",
+  acrRecOutcomeLocked: "مقفلة",
+  acrRecIdempotencyNote: "التوليد عناية مرة واحدة لكل مفتاح فترة (نمط contract_invoices) — التشغيل المتزامن تجاوز رشيق والفاتورة تبقى واحدة.",
+  acrSoConsoleTitle: "الأوامر الدائمة للعملاء",
+  acrSoBoardTitle: "سجل الأوامر الدائمة",
+  acrSoBoardIntro: "الأوامر الدائمة تُولّد أوامر البيع لكل فترة عبر انضباط الإفراج نفسه في blanket_orders — سقف الالتزام الأقصى والإفراج الزائد رفض نمطي.",
+  acrSoColStandingNo: "رقم الأمر",
+  acrSoColCycle: "الدورة",
+  acrSoColNextRelease: "الإفراج القادم",
+  acrSoColLastRelease: "آخر إفراج",
+  acrSoColMaxCommitment: "سقف الالتزام",
+  acrSoColReleased: "المُفرَج",
+  acrSoColPriceLocked: "وضع السعر",
+  acrSoPriceLocked: "مثبّت",
+  acrSoPriceFloating: "عائم",
+  acrSoStatusClosed: "مغلق",
+  acrSoCapNote: "الإفراج عناية مرة واحدة لكل مفتاح فترة، والإفراج فوق السقف رفض نمطي — الأرقام من السجل نفسه.",
+  acrUseConsoleTitle: "الاشتراكات والاستخدام",
+  acrUseBoardTitle: "سجل أحداث الاستخدام المقيس",
+  acrUseBoardIntro: "الأحداث المقيسة بزوج الكمية/الوحدة — لا سعر يسكن الحدث أبدًا؛ التسعير فقط عند سطر خطة مسعّر (D-07/BR-120).",
+  acrUseColOccurredAt: "وقت الحدث",
+  acrUseColContract: "العقد",
+  acrUseColFeeItem: "البند المقيس",
+  acrUseColQty: "الكمية",
+  acrUseColUnit: "الوحدة",
+  acrUseColRatedStatus: "حالة التسعير",
+  acrUseColRatedAt: "وقت التسعير",
+  acrUseColQueueReason: "سبب الانتظار",
+  acrUseRated: "مسعّر",
+  acrUseUnrated: "غير مسعّر",
+  acrUseQueueAwaiting: "بانتظار تشغيل الفوترة",
+  acrUseQueueUnpriced: "سطر خطة غير مسعّر",
+  acrUseQueueNoPlan: "لا سطر خطة",
+  acrUseQueueInvoiced: "سطر الخطة فوتر سابقًا",
+  acrUseQueueNotBilling: "العقد لا يفوتر",
+  acrUseFloorNote: "الحدث غير المسعّر ينتظر بصدق — لا معدل مختلق أبدًا (قانون أرضية التسعير D-07/BR-120).",
+  acrCbConsoleTitle: "أرصدة العقود والالتزامات المتبقية",
+  acrCbBoardTitle: "سجل أختام أرصدة العقود",
+  acrCbBoardIntro: "أحدث ختم لكل عقد — المعترف به مقابل المفوتر مع التصنيف: أصل عقد عند المعترف > المفوتر، والتزام عقد عند المفوتر > المعترف.",
+  acrCbColCode: "رمز الختم",
+  acrCbColContract: "العقد",
+  acrCbColKind: "الصنف",
+  acrCbColAsOf: "حتى تاريخ",
+  acrCbColRecognized: "المعترف به",
+  acrCbColBilled: "المفوتر",
+  acrCbColBalance: "الرصيد",
+  acrCbColComputedAt: "وقت الحساب",
+  acrCbKindAsset: "أصل عقد",
+  acrCbKindLiability: "التزام عقد",
+  acrCbStampNote: "الأختام إضافية فقط — إعادة الحساب ختم جديد لا تعديل، والسجل نفسه هو التدقيق (D-03).",
+  acrCbRpoTitle: "إفصاح الالتزامات المتبقية (RPO)",
+  acrCbRpoIntro: "سعر الصفقة المخصص للالتزامات غير المنجزة مع التوقيت المتوقع — سلالم الشبكة المعلقة نفسها.",
+  acrCbRpoColSchedule: "الجدول",
+  acrCbRpoColObligation: "الالتزام",
+  acrCbRpoColShape: "الشكل",
+  acrCbRpoColRemaining: "المتبقي",
+  acrCbRpoColTiming: "التوقيت",
+  acrCbRpoTotalsRpo: "إجمالي الالتزامات المتبقية",
+  acrCbRpoTotalsContracts: "عدد العقود",
+  acrCbShapeObligation: "التزام مسمّى",
+  acrCbShapeWindow: "نافذة زمنية",
+  acrCbRpoNote: "القِطع المتأخرة غير المنجزة تحتفظ بفترتها الماضية بصدق — لا مستقبل مختلق.",
 };
 
 const en: Dictionary = {
@@ -38869,6 +39237,186 @@ const en: Dictionary = {
   ifrsXbrlStatusRetired: "Retired",
   ifrsXbrlStatusCompleted: "Completed",
   ifrsXbrlStatusRefused: "Refused",
+  // PHASE-068 (W-330 — T-12, D-12, dated 2026-12-21): the accrual & recurring-commerce family — the EN plane.
+  acrNoAccess: "The accrual & recurring-commerce surface cannot be shown — the current user lacks this family's permission.",
+  acrLoading: "Loading…",
+  acrEmpty: "No rows yet — the board is honestly empty.",
+  acrColCode: "Code",
+  acrColName: "Name",
+  acrColStatus: "Status",
+  acrColCurrency: "Currency",
+  acrColPeriod: "Period",
+  acrColAmount: "Amount",
+  acrColRule: "Rule",
+  acrColPostedThrough: "Posted through",
+  acrColSelect: "Select",
+  acrViewAct: "View",
+  acrHideAct: "Hide",
+  acrStatusDraft: "Draft",
+  acrStatusActive: "Active",
+  acrStatusCompleted: "Completed",
+  acrStatusRetired: "Retired",
+  acrStatusPaused: "Paused",
+  acrSchConsoleTitle: "Allocation schedules",
+  acrSchBoardTitle: "The allocation-schedule register",
+  acrSchIntro: "The allocation engine's own register — each schedule's rule, window, and posting state; every figure the engine's own read, never re-derived.",
+  acrSchColKind: "Kind",
+  acrSchColSource: "Source document",
+  acrSchColWindow: "Window",
+  acrSchGridTitle: "The schedule's period grid",
+  acrSchGridIntro: "The append-only grid lines — posted slices are immutable facts; an amendment re-grids only the unposted tail (BR-118).",
+  acrSchGridColWindow: "From — to",
+  acrSchGridColLabel: "Label",
+  acrSchGridColStatus: "Line status",
+  acrSchGridColJournal: "Journal",
+  acrSchGridImmutableNote: "Posted slices are immutable register lines — never edited or deleted; a correction is always a reversal movement (D-03).",
+  acrSchProgressPosted: "Released to date",
+  acrSchProgressPending: "Remaining",
+  acrSchProgressPostedCount: "Posted slices",
+  acrSchProgressPendingCount: "Pending slices",
+  acrSchRunTitle: "The period run",
+  acrSchRunIntro: "The tenant + period sweep through the standing engine — every due slice posts exactly once; a replay is the typed BR-117 rejection, a concurrent double-fire the graceful skip.",
+  acrSchRunPeriodLabel: "Period key (YYYY-MM)",
+  acrSchRunPeriodInvalid: "The period key must be the monthly shape YYYY-MM.",
+  acrSchRunAct: "Run",
+  acrSchRunResultIntro: "The run's own result, verbatim:",
+  acrSchRunScanned: "Schedules scanned",
+  acrSchRunPosted: "Slices posted",
+  acrSchRunSkipped: "Graceful skips",
+  acrSchRunZero: "Zero slices",
+  acrSchRunErrors: "Errors",
+  acrSchRunEntryNo: "Entry no",
+  acrBalConsoleTitle: "Deferred & prepaid balances",
+  acrBalDeferredTitle: "Deferred-revenue balances",
+  acrBalDeferredIntro: "The liability balance report's own fold — per customer/contract group: the scheduled, released, and remaining with the what-releases-when grid.",
+  acrBalPrepaidTitle: "Prepaid-expense balances",
+  acrBalPrepaidIntro: "The coverage balance report's own fold — per supplier: the scheduled, amortized, and remaining with the coverage window.",
+  acrBalColInvoice: "Invoice",
+  acrBalColReleased: "Released",
+  acrBalColAmortized: "Amortized",
+  acrBalColRemaining: "Remaining",
+  acrBalColSchedules: "Schedules",
+  acrBalRemainingGridTitle: "The remaining grid — when it releases",
+  acrBalTotalsDeferred: "Deferred total",
+  acrBalTotalsReleased: "Released total",
+  acrBalTotalsRemaining: "Remaining total",
+  acrBalTotalsPrepaid: "Prepaid total",
+  acrBalTotalsAmortized: "Amortized total",
+  acrBalTieNote: "The tie law: released + remaining = the schedule amount EXACTLY — re-proven at every read; an anomaly is the typed refusal, never a fabricated balance.",
+  acrBalStampNote: "Every balance row is the engine's own fold over the posted registers — no stored column, no re-derived number here.",
+  acrTmplConsoleTitle: "Accrual templates & close checklist",
+  acrTmplBoardTitle: "The accrual-template register",
+  acrTmplBoardIntro: "The standing AT_CLOSE templates on recurring_journals — each row with its pair state: the accrual journal and the reversal journal.",
+  acrTmplColName: "Name",
+  acrTmplColKind: "Accrual kind",
+  acrTmplColNextRun: "Next run",
+  acrTmplColLastRun: "Last run",
+  acrTmplColAccrualJournal: "Accrual journal",
+  acrTmplColReversalJournal: "Reversal journal",
+  acrTmplKindExpense: "Expense accrual",
+  acrTmplKindRevenue: "Revenue accrual",
+  acrTmplKindOther: "Other",
+  acrTmplStatusPaused: "Paused",
+  acrTmplChecklistTitle: "The period-close checklist section",
+  acrTmplChecklistIntro: "«What accrued, what remains, what reverses tomorrow» — the close-checklist's own section fold at the period key.",
+  acrTmplChecklistPeriodLabel: "Period key (YYYY-MM)",
+  acrTmplChecklistPeriodInvalid: "The period key must be the monthly shape YYYY-MM.",
+  acrTmplChecklistLoadAct: "Load the section",
+  acrTmplPendingTitle: "The pending templates",
+  acrTmplGeneratedTitle: "The generated accruals",
+  acrTmplGeneratedColEntryDate: "Entry date",
+  acrTmplGeneratedColDraftStatus: "Draft status",
+  acrTmplGeneratedColReversalFor: "Reversal scheduled",
+  acrTmplReversalsTitle: "The reversals — tomorrow + overdue",
+  acrTmplReversalsColPeriod: "Accrual period",
+  acrTmplReversalsColDate: "Reversal date",
+  acrTmplOverdueBadge: "overdue",
+  acrTmplTotalsTemplates: "Templates",
+  acrTmplTotalsPending: "Pending",
+  acrTmplTotalsGenerated: "Generated",
+  acrTmplTotalsAwaiting: "Awaiting approval",
+  acrTmplTotalsPosted: "Posted",
+  acrTmplTotalsTomorrow: "Reversals tomorrow",
+  acrTmplTotalsOverdue: "Reversals overdue",
+  acrTmplPairNote: "The pair posts exactly once per leg (BR-119) — the reversal NEVER posts without its posted accrual.",
+  acrRecConsoleTitle: "Recurring invoices",
+  acrRecTemplatesTitle: "The recurring-invoice template register",
+  acrRecTemplatesIntro: "The generic sales-invoice templates — customer, lines, cycle, validity — not tied to a service contract.",
+  acrRecColCustomer: "Customer",
+  acrRecColCycle: "Cycle",
+  acrRecColNextRun: "Next run",
+  acrRecColLastRun: "Last run",
+  acrRecRunsTitle: "The runs ledger",
+  acrRecRunsIntro: "The append-only run ledger — each run a period's permanent fact: the outcome, the invoice link, the typed error.",
+  acrRecRunColTemplate: "Template",
+  acrRecRunColOutcome: "Outcome",
+  acrRecRunColInvoice: "Invoice",
+  acrRecRunColRanAt: "Ran at",
+  acrRecRunColError: "Error",
+  acrRecOutcomeGenerated: "Generated",
+  acrRecOutcomeSkipped: "Skipped",
+  acrRecOutcomeFailed: "Failed",
+  acrRecOutcomeLocked: "Locked",
+  acrRecIdempotencyNote: "The generation is idempotent per period key (the contract_invoices pattern) — a concurrent double-fire is the graceful skip and the invoice stays one.",
+  acrSoConsoleTitle: "Customer standing orders",
+  acrSoBoardTitle: "The standing-order register",
+  acrSoBoardIntro: "The standing orders generate sales orders per period through the same blanket_orders release discipline — the max-commitment cap with the over-release typed rejection.",
+  acrSoColStandingNo: "Order no",
+  acrSoColCycle: "Cycle",
+  acrSoColNextRelease: "Next release",
+  acrSoColLastRelease: "Last release",
+  acrSoColMaxCommitment: "Max commitment",
+  acrSoColReleased: "Released",
+  acrSoColPriceLocked: "Price posture",
+  acrSoPriceLocked: "Locked",
+  acrSoPriceFloating: "Floating",
+  acrSoStatusClosed: "Closed",
+  acrSoCapNote: "The release is idempotent per period key and the over-cap release the typed rejection — the figures the register's own.",
+  acrUseConsoleTitle: "Subscriptions & usage",
+  acrUseBoardTitle: "The metered-usage register",
+  acrUseBoardIntro: "The metered events with their quantity/unit pair — no price ever rides the event; the rating happens only against a priced plan line (D-07/BR-120).",
+  acrUseColOccurredAt: "Occurred at",
+  acrUseColContract: "Contract",
+  acrUseColFeeItem: "Fee item",
+  acrUseColQty: "Quantity",
+  acrUseColUnit: "Unit",
+  acrUseColRatedStatus: "Rated status",
+  acrUseColRatedAt: "Rated at",
+  acrUseColQueueReason: "Queue reason",
+  acrUseRated: "Rated",
+  acrUseUnrated: "Unrated",
+  acrUseQueueAwaiting: "Awaiting the billing run",
+  acrUseQueueUnpriced: "Unpriced plan line",
+  acrUseQueueNoPlan: "No plan line",
+  acrUseQueueInvoiced: "Plan line already invoiced",
+  acrUseQueueNotBilling: "Contract not billing",
+  acrUseFloorNote: "The unrated event queues honestly — never a guessed rate (the D-07/BR-120 rating floor).",
+  acrCbConsoleTitle: "Contract balances & RPO",
+  acrCbBoardTitle: "The contract-balance stamp register",
+  acrCbBoardIntro: "The latest stamp per contract — the recognized-vs-billed derivation with the classification: the contract asset when recognized > billed, the contract liability when billed > recognized.",
+  acrCbColCode: "Stamp code",
+  acrCbColContract: "Contract",
+  acrCbColKind: "Kind",
+  acrCbColAsOf: "As of",
+  acrCbColRecognized: "Recognized",
+  acrCbColBilled: "Billed",
+  acrCbColBalance: "Balance",
+  acrCbColComputedAt: "Computed at",
+  acrCbKindAsset: "Contract asset",
+  acrCbKindLiability: "Contract liability",
+  acrCbStampNote: "The stamps are append-only — a re-computation appends a fresh stamp, never an edit; the register IS the audit (D-03).",
+  acrCbRpoTitle: "The remaining-performance-obligation (RPO) disclosure",
+  acrCbRpoIntro: "The transaction price allocated to unsatisfied obligations with the expected timing — the pending grids' own ladders.",
+  acrCbRpoColSchedule: "Schedule",
+  acrCbRpoColObligation: "Obligation",
+  acrCbRpoColShape: "Shape",
+  acrCbRpoColRemaining: "Remaining",
+  acrCbRpoColTiming: "Timing",
+  acrCbRpoTotalsRpo: "RPO total",
+  acrCbRpoTotalsContracts: "Contracts count",
+  acrCbShapeObligation: "Named obligation",
+  acrCbShapeWindow: "Over-time window",
+  acrCbRpoNote: "An overdue unsatisfied slice keeps its past period honestly — never a fabricated future.",
 };
 
 export const dictionaries: Record<Locale, Dictionary> = { ar, en };

@@ -100,6 +100,14 @@ const SOURCE_MODULES: readonly DataSourceModule[] = [
   "ifrs_db_plans", // PHASE-067 (W-312 — T-11, D-14, dated 2026-12-20): the ifrs module's IAS 19 surface (db_plans + actuarial_assumptions — the versioned sourced register's own ACTIVE read + actuarial_runs — the append-only run history + the read-only payroll EOS feed [D-16 — the feed, never a duplication]) read verbatim by the ifrs.db-plan-position contract through the module's own DbPlansService.planPosition + ActuarialService.activeAssumption reads — the DATA-SLOT law, zero parallel computation
   "ifrs_nci", // PHASE-067 (W-312 — T-11, D-14, dated 2026-12-20): the ifrs module's IFRS 10 surface (group_entities — the 0264 §3 additive ownership columns over the 034 machinery's own membership, the honest NULLs rendering + the W-304 partial-goodwill consistency probe over the 066 register + the 034 snapshot presentation split) read verbatim by the ifrs.nci.statement contract through the module's own NciService.ownershipBoard/goodwillConsistencyBoard/consolidatedSplit reads — the DATA-SLOT law, zero parallel computation
   "ifrs_xbrl", // PHASE-067 (W-312 — T-11, D-14, dated 2026-12-20): the ifrs module's XBRL surface (xbrl_mappings — the statement line → taxonomy concept register + xbrl_tagged_facts_runs — the append-only run ledger with the frozen validation reports and the 0264 §2 export-gate status) read verbatim by the ifrs.xbrl.validation contract through the module's own XbrlService.runBoard read — the DATA-SLOT law, zero parallel computation
+  // PHASE-068 (W-330 — T-12, D-11, dated 2026-12-21): the accrual &
+  // recurring-commerce family's three data-source modules — the window
+  // 75 → 78 declared per the master plan §1 D-11's own number "the
+  // window 75 → 78", the modules registering at their own consecutive
+  // slots 76…78 (ALL PIN SITES TOGETHER at the wave — the W-189 law).
+  "accounting_accrual", // PHASE-068 (W-330 — T-12, D-11, dated 2026-12-21): the accounting module's accrual surface (allocation_schedules + allocation_schedule_lines — the W-320/W-321/W-323 engines' own registers and the linked deferred/prepaid invoice lines) read verbatim by the accounting.deferred-prepaid-balances contract through the stateless balance folds — the first of the three 068 registration slots (76).
+  "sales_recurring", // PHASE-068 (W-330 — T-12, D-11, dated 2026-12-21): the sales module's recurring-commerce surface (recurring_invoice_templates + recurring_invoice_runs — the W-325 engine's own register and append-only runs ledger) read verbatim by the sales.recurring-billing-register contract through the store's own listTemplates/listRuns reads — the second of the three 068 registration slots (77).
+  "contract_balances", // PHASE-068 (W-330 — T-12, D-11, dated 2026-12-21): the contract-balances derivation surface (the obligation grids over allocation_schedules + allocation_schedule_lines + service_contracts + contract_balances — the W-328 stamps register) read verbatim by the sales.rpo-disclosure contract through the module's own rpo fold — the third of the three 068 registration slots (78); the window's own head 78 per the master plan §1 D-11's own letter "the window 75 → 78".
 ];
 
 const dataSourceSchema = z.object({
@@ -376,9 +384,38 @@ const MODULE_DATA_PHASE: Readonly<Record<DataSourceModule, number>> = Object.fre
   // through the module's own XbrlService.runBoard read; the fifth of the
   // five 067 ownership disclosure registration slots — the window's own
   // head 75 per the master plan §0b's own letter "the window 70 → 75".
+  accounting_accrual: 76, // PHASE-068 (W-330 — T-12, D-11, dated 2026-12-21):
+  // the accounting module's accrual surface (allocation_schedules +
+  // allocation_schedule_lines — the W-320/W-321/W-323 engines' own
+  // registers and balance folds over the linked deferred/prepaid invoice
+  // lines) read verbatim by the accounting.deferred-prepaid-balances
+  // contract through the stateless DeferredBalancesService +
+  // PrepaidBalancesService folds; the first of the three 068 accrual
+  // registration slots.
+  sales_recurring: 77, // PHASE-068 (W-330 — T-12, D-11, dated 2026-12-21):
+  // the sales module's recurring-commerce surface (recurring_invoice_templates
+  // + recurring_invoice_runs — the W-325 engine's own register and the
+  // append-only runs ledger) read verbatim by the
+  // sales.recurring-billing-register contract through the store's own
+  // listTemplates/listRuns reads; the second of the three 068 accrual
+  // registration slots.
+  contract_balances: 78, // PHASE-068 (W-330 — T-12, D-11, dated 2026-12-21):
+  // the contract-balances derivation surface (the obligation grids over
+  // allocation_schedules + allocation_schedule_lines + service_contracts +
+  // contract_balances — the W-328 stamps register) read verbatim by the
+  // sales.rpo-disclosure contract through the module's own
+  // ContractBalancesService.rpo fold; the third of the three 068 accrual
+  // registration slots — the window's own head 78 per the master plan §1
+  // D-11's own letter "the window 75 → 78".
 });
 
-const REGISTERED_PHASE_WINDOW = 75; // PHASE-013 window, widened by the
+// PHASE-068 (W-330 — T-12, D-11, dated 2026-12-21): the window 75 → 78 —
+// the THREE 068 accrual & recurring-commerce contracts register over the
+// W-320…W-328 engines' own query surfaces (the accrual balance folds ·
+// the recurring-billing register · the contract-balances/RPO derivation),
+// the modules registering at their own consecutive slots 76…78 —
+// declared, never silent (the W-312 widening precedent verbatim).
+const REGISTERED_PHASE_WINDOW = 78; // PHASE-013 window, widened by the
 // delivering phases that registered contracts over real query surfaces:
 // 15 (industry reports) + 16 (the POS set) + 17 (distribution) + 18
 // (manufacturing) + 19 (CRM) + 26 (fixed assets) + 27 (notes/installments) +

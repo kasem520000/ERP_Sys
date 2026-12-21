@@ -64,7 +64,17 @@ export type NavGroupId =
   // XBRL layer; the plan's own D-15 bind: ONE ownership &
   // structured-reporting workspace section, the count bound at this
   // wave's authoring — SEVEN rows, one per 0265-seeded family surface).
-  | "ownership";
+  | "ownership"
+  // PHASE-068 (W-330 — T-12, D-12): the accrual & recurring-commerce
+  // family — the TWENTY-FIRST group (الاستحقاق والتجارة المتكررة — the
+  // allocation-schedule workspace + the deferred/prepaid balances +
+  // the accrual templates & the close checklist + the recurring
+  // invoice templates & runs + the customer standing orders + the
+  // subscriptions & usage board + the contract balances/RPO; the
+  // plan's own D-12 bind: ONE accrual & recurring-commerce workspace
+  // section, the count bound at this wave's authoring — SEVEN rows,
+  // one per 0267…0270-seeded family surface).
+  | "accrual";
 
 export type ArchetypeId =
   | "dashboard"
@@ -114,6 +124,7 @@ export const NAV_GROUP_IDS: readonly NavGroupId[] = [
   "ai",
   "ifrs",
   "ownership",
+  "accrual",
 ];
 
 export function isArchetypeId(value: string): value is ArchetypeId {
@@ -232,6 +243,25 @@ export const NAV_GROUPS: readonly NavGroup[] = [
     id: "ownership",
     label: { ar: "الملكية والتقارير المنظمة", en: "Ownership & structured reporting" },
     icon: "shapes",
+  },
+  // PHASE-068 (W-330 — T-12, D-12): THE TWENTY-FIRST GROUP — the accrual
+  // & recurring-commerce family (الاستحقاق والتجارة المتكررة — the
+  // allocation-schedule workspace + the deferred/prepaid balances + the
+  // accrual templates & the close checklist + the recurring invoice
+  // templates & runs + the customer standing orders + the subscriptions
+  // & usage board + the contract balances/RPO). Inserted after ownership
+  // — the same producer → consumer adjacency the 066/067 insertions
+  // pinned: the accrual family READS what the operating modules post
+  // (sales invoices, supplier invoices, service contracts — the
+  // W-320…W-328 engines' own registers) and FEEDS what the reports
+  // family renders (the three 068 report contracts ride the standing
+  // report engine — the W-330 pack). The `hourglass` glyph is an
+  // EXISTING NON-DIRECTIONAL registry icon, tested AR+EN like every
+  // nav icon.
+  {
+    id: "accrual",
+    label: { ar: "الاستحقاق والتجارة المتكررة", en: "Accrual & recurring commerce" },
+    icon: "hourglass",
   },
   { id: "reports", label: { ar: "التقارير", en: "Reports" }, icon: "bar-chart" },
   {
@@ -3739,6 +3769,113 @@ export const NAV_ITEMS: readonly NavItem[] = [
     permission: "ifrs.xbrl.manage",
     branchScoped: false,
     archetype: "list-search",
+    order: 70,
+  },
+  // PHASE-068 (W-330 — T-12, D-12, dated 2026-12-21): THE ACCRUAL &
+  // RECURRING-COMMERCE FAMILY — the TWENTY-FIRST group's SEVEN rows
+  // (the D-12 bind: ONE accrual & recurring-commerce workspace section
+  // — the allocation-schedule workspace + the deferred/prepaid balances
+  // + the accrual templates & the close checklist + the recurring
+  // invoice templates & runs + the customer standing orders + the
+  // subscriptions & usage board + the contract balances/RPO — the
+  // count bound at THIS wave's authoring: NAV_ITEMS 226 → 233 ·
+  // NAV_GROUPS 20 → 21). The FOUR accounting-family rows (the
+  // schedules + the balances + the accrual templates + the contract
+  // balances) ride the 0270-seeded `accounting.accrual_engine` flag
+  // (BUSINESS+ENTERPRISE — the closed-catalog registration, the F1 law)
+  // on their 0270-seeded read keys; the recurring pair rides the
+  // `sales.recurring_billing` flag + its manage keys; the
+  // subscriptions row rides the `sales.subscriptions_depth` flag + the
+  // `sales.usage.manage` key. The boards render the W-320…W-328
+  // engines' figures VERBATIM over the EXISTING api family routes (the
+  // W-281/W-297/W-313 web-console precedent — the boards never grow
+  // their own service lane); the group sits after ownership — the
+  // producer → consumer adjacency.
+  {
+    id: "accrual.schedules",
+    parentGroup: "accrual",
+    label: { ar: "جداول التخصيص", en: "Allocation schedules" },
+    icon: "calendar-clock",
+    route: "/accrual/schedules",
+    featureKey: "accounting.accrual_engine",
+    permission: "accounting.allocation.read",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 10,
+  },
+  {
+    id: "accrual.balances",
+    parentGroup: "accrual",
+    label: { ar: "الأرصدة المؤجلة والمدفوعة مقدمًا", en: "Deferred & prepaid balances" },
+    icon: "wallet-cards",
+    route: "/accrual/balances",
+    featureKey: "accounting.accrual_engine",
+    permission: "accounting.allocation.read",
+    branchScoped: false,
+    archetype: "report",
+    order: 20,
+  },
+  {
+    id: "accrual.templates",
+    parentGroup: "accrual",
+    label: { ar: "قوالب الاستحقاق وقائمة الإقفال", en: "Accrual templates & close checklist" },
+    icon: "clipboard-check",
+    route: "/accrual/templates",
+    featureKey: "accounting.accrual_engine",
+    permission: "accounting.allocation.read",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 30,
+  },
+  {
+    id: "accrual.recurring",
+    parentGroup: "accrual",
+    label: { ar: "الفواتير المتكررة", en: "Recurring invoices" },
+    icon: "calendar-days",
+    route: "/accrual/recurring",
+    featureKey: "sales.recurring_billing",
+    permission: "sales.recurring.manage",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 40,
+  },
+  {
+    id: "accrual.standing-orders",
+    parentGroup: "accrual",
+    label: { ar: "الأوامر الدائمة للعملاء", en: "Customer standing orders" },
+    icon: "list-ordered",
+    route: "/accrual/standing-orders",
+    featureKey: "sales.recurring_billing",
+    permission: "sales.standing-orders.manage",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 50,
+  },
+  {
+    id: "accrual.subscriptions",
+    parentGroup: "accrual",
+    label: { ar: "الاشتراكات والاستخدام", en: "Subscriptions & usage" },
+    icon: "activity",
+    route: "/accrual/subscriptions",
+    featureKey: "sales.subscriptions_depth",
+    permission: "sales.usage.manage",
+    branchScoped: false,
+    archetype: "list-search",
+    order: 60,
+  },
+  {
+    id: "accrual.contract-balances",
+    parentGroup: "accrual",
+    label: {
+      ar: "أرصدة العقود والالتزامات المتبقية",
+      en: "Contract balances & RPO",
+    },
+    icon: "scale",
+    route: "/accrual/contract-balances",
+    featureKey: "accounting.accrual_engine",
+    permission: "sales.contract-balances.read",
+    branchScoped: false,
+    archetype: "report",
     order: 70,
   },
 ];
