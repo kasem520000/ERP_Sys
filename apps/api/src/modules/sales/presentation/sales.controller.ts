@@ -198,6 +198,38 @@ const invoiceLineSchema = z.object({
   batchId: UUID.nullable().optional(),
   serialIds: z.array(UUID).nullable().optional(),
   note: z.string().min(1).max(300).nullable().optional(),
+  /** PHASE-068 (W-321 — T-03, migration 0267 §4): THE DEFERRAL AUTHORING —
+   * a flagged line's billed amount routes to the DEFERRED_REVENUE
+   * liability at posting (never the revenue account) and links its own
+   * release schedule authored in the same create act. The terms ride
+   * the line (the schedule is their persistence — the schema carries
+   * no terms columns); the service floors the flag-without-terms shape
+   * and the accrual-family entitlement. Older clients ignore both —
+   * absent = an ordinary revenue line, exactly as before. */
+  isDeferred: z.boolean().optional(),
+  deferral: z
+    .object({
+      rule: z.enum([
+        "RATABLY_OVER_PERIODS",
+        "BY_MILESTONES",
+        "BY_DELIVERABLES",
+        "STRAIGHT_LINE_UNITS",
+      ]),
+      startDate: DATE,
+      endDate: DATE,
+      lines: z
+        .array(
+          z.object({
+            label: z.string().min(1).max(200),
+            labelAr: z.string().min(1).max(200).nullable().optional(),
+            weight: z.string().min(1).max(24).optional(),
+            units: z.string().min(1).max(24).optional(),
+            dueDate: DATE,
+          }),
+        )
+        .optional(),
+    })
+    .optional(),
 });
 
 const createInvoiceSchema = z.object({
@@ -738,6 +770,10 @@ export class SalesController {
         batchId: line.batchId ?? null,
         serialIds: line.serialIds ?? null,
         note: line.note ?? null,
+        // PHASE-068 (W-321 — T-03): the deferral flag + terms ride the
+        // line authoring (absent = an ordinary revenue line).
+        isDeferred: line.isDeferred ?? false,
+        deferral: line.deferral,
       })),
     });
     if (validated !== undefined) {

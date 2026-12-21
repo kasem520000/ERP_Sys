@@ -12233,6 +12233,31 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/accounting/allocation-runs",
     permission: "accounting.schedules.post",
   },
+
+  // PHASE-068 (W-321 — T-03, CR-44, dated 2026-12-21): DEFERRED
+  // REVENUE — the liability balances read (this wave's ONE new route;
+  // the deferral authoring rides the standing invoice-line fields on
+  // POST /api/v1/sales/sales-invoices — `lines[].isDeferred` +
+  // `lines[].deferral` — no new authoring route, the natural existing
+  // surface): GET /api/v1/accounting/deferred-balances — **THE
+  // PER-CUSTOMER/CONTRACT LIABILITY BALANCE FOLD** (the deferred
+  // balance Σ scheduled − Σ released · the released-to-date · the
+  // remaining grid — what releases when; the §2.2 liability balance
+  // report's + the W-330 web board's + the W-331
+  // accounting.deferred-prepaid-balances report contract's own data
+  // plane) over the POSTED deferred invoice lines' linked
+  // DEFERRED_REVENUE schedules (migration 0267 §4's own pair), the tie
+  // Σ released + Σ remaining = the schedule amount EXACTLY re-proven
+  // per schedule at the read (the W-320 completeness law — an anomaly
+  // is the typed integrity refusal, never a fabricated balance) ·
+  // ?customerId= + ?contractId= the scan filters · ?limit= the groups
+  // cap. ROUTE_PERMISSIONS 1,982 → 1,983 (+1 — the standing pin sites
+  // re-anchored in the SAME increment).
+  {
+    method: "GET",
+    path: "/api/v1/accounting/deferred-balances",
+    permission: "accounting.allocation.read",
+  },
 ];
 
 /**

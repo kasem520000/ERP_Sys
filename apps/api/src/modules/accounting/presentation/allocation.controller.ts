@@ -69,6 +69,9 @@ import { UnauthenticatedError } from "../../identity/api/identity";
 import { AllocationScheduleService } from "../application/allocation-schedule-service";
 import { AllocationAmendmentService } from "../application/allocation-amendment-service";
 import { AllocationPeriodRunService } from "../application/allocation-period-run-service";
+// PHASE-068 (W-321 — T-03, CR-44): the deferred-revenue liability
+// balances read service (the §2.2 balance report's own data plane).
+import { DeferredBalancesService } from "../application/deferred-balances-service";
 
 /** The 0270-seeded family keys (matrix §3.44; CONSUMED never
  * re-registered — the drift 512 stays). */
@@ -159,6 +162,11 @@ export class AllocationController {
     private readonly amendments: AllocationAmendmentService,
     @Inject(AllocationPeriodRunService)
     private readonly runs: AllocationPeriodRunService,
+    // PHASE-068 (W-321 — T-03): the liability balances fold's own read
+    // service (a pure fold over the W-320 register — never a mutated
+    // column).
+    @Inject(DeferredBalancesService)
+    private readonly deferredBalanceService: DeferredBalancesService,
   ) {}
 
   /** **THE AUTHORING ACT** — the register row + the generated period
@@ -290,6 +298,42 @@ export class AllocationController {
     const input = runPeriodSchema.parse(body ?? {});
     return envelope(
       await this.runs.runPeriod({ periodKey: input.periodKey, actorId: identity.userId }),
+    );
+  }
+
+  /** PHASE-068 (W-321 — T-03, CR-44): **THE LIABILITY BALANCES READ** —
+   * the §2.2 deferred-revenue balance report's own data plane: the
+   * per-customer/contract fold (the deferred balance Σ scheduled −
+   * Σ released · the released-to-date · the remaining grid — what
+   * releases when) over the POSTED deferred invoice lines' linked
+   * DEFERRED_REVENUE schedules. The tie Σ released + Σ remaining =
+   * the schedule amount EXACTLY is re-proven per schedule at the read
+   * (the W-320 completeness law; an anomaly is the typed integrity
+   * refusal, never a fabricated balance). The W-330 web board + the
+   * W-331 `accounting.deferred-prepaid-balances` report contract
+   * consume this same projection. ROUTE_PERMISSIONS 1,982 → 1,983
+   * (this wave's one route, the dated note at the row; the standing
+   * count pin re-anchored in the SAME increment). */
+  @Get("deferred-balances")
+  @HttpCode(HttpStatus.OK)
+  @RequireFeature(ACCOUNTING_ACCRUAL_ENGINE_FLAG)
+  @RequirePermissions(ACCOUNTING_ALLOCATION_READ_KEY)
+  async deferredBalances(
+    @Query("customerId") customerId?: string,
+    @Query("contractId") contractId?: string,
+    @Query("limit") limit?: string,
+  ) {
+    const parsedLimit = z.coerce.number().int().min(1).max(500).optional().parse(limit);
+    return envelope(
+      await this.deferredBalanceService.balances({
+        ...(customerId === undefined || customerId === ""
+          ? {}
+          : { customerId: UUID.parse(customerId) }),
+        ...(contractId === undefined || contractId === ""
+          ? {}
+          : { contractId: UUID.parse(contractId) }),
+        ...(parsedLimit === undefined ? {} : { limit: parsedLimit }),
+      }),
     );
   }
 }

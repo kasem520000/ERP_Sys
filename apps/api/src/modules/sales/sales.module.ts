@@ -9,6 +9,13 @@ import { QuotationService } from "./application/quotations";
 import { SalesOrderService } from "./application/orders";
 import { DeliveryNoteService } from "./application/deliveries";
 import { SalesInvoiceService } from "./application/invoices";
+// PHASE-068 (W-321 — T-03, CR-44): the deferred-revenue routing seam —
+// the invoice-line deferral flag's authoring + the post-time routing
+// (CR deferred-liability) + the release-plane activation, over the
+// standing allocation engine (AllocationScheduleService from the
+// imported AccountingModule — no cycle: accounting never imports
+// sales).
+import { SalesDeferralRoutingService } from "./application/deferral-routing";
 import { CreditNoteService } from "./application/credit-notes";
 import { ReturnsService } from "./application/rma";
 import { WarrantiesService } from "./application/warranties";
@@ -174,6 +181,12 @@ import { getBoss } from "../../infra/jobs/boss";
     SalesOrderService,
     DeliveryNoteService,
     SalesInvoiceService,
+    // PHASE-068 (W-321 — T-03): the deferral routing seam (the
+    // SalesInvoiceService's optional constructor arm — the AppModule DI
+    // wires it; the ~40 manual-construction specs keep their shape with
+    // the seam unwired, and a deferred line there is the typed
+    // construction refusal).
+    SalesDeferralRoutingService,
     CreditNoteService,
     // PHASE-039 (0055): the customer RMA workflow (G-35/G-36/G-37 at
     // completion) + the managed-warranty register with its expiry sweep.

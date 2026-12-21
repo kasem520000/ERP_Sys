@@ -1,0 +1,123 @@
+=== PHASE-068 W-321 (T-03 — DEFERRED REVENUE) GATES — 2026-12-21T05:20:00Z ===
+
+=== [1] THE NEW SPECS — vitest run (the W-321 battery: the sales-side routing battery + the accounting-side balances battery) ===
+ ✓ src/modules/sales/__tests__/deferral-routing.spec.ts (16 tests)
+ ✓ src/modules/accounting/__tests__/deferred-revenue.spec.ts (6 tests)
+
+ Test Files  2 passed (2)
+      Tests  22 passed (22)
+
+EXIT=0
+
+=== [1b] THE COLOCATED FAMILY — the sales module's unit specs + the accounting module's unit family (nothing broken) ===
+ ✓ src/modules/accounting/__tests__/allocation-schedule.spec.ts (31 tests)
+ ✓ src/modules/sales/__tests__/deferral-routing.spec.ts (16 tests)
+ ✓ src/modules/accounting/__tests__/deferred-revenue.spec.ts (6 tests)
+ ✓ src/modules/sales/__tests__/dunning-ladder.spec.ts (15 tests)
+ ✓ src/modules/sales/__tests__/portal-session.spec.ts (6 tests)
+ ✓ src/modules/sales/__tests__/rma-bounding.spec.ts (7 tests)
+
+ Test Files  6 passed (6)
+      Tests  81 passed (81)
+
+EXIT=0
+
+=== [1c] THE COLOCATED ACCOUNTING DOMAIN FAMILY (the full module unit battery — property · cost-center-closure · allocation-schedule · posting-engine · deferred-revenue · netting-math · fx-revaluation-math · intercompany-pairing · dimension-completeness) ===
+ Test Files  9 passed (9)
+ Tests  123 passed (123)
+
+EXIT=0
+
+=== [2] THE RE-ANCHORED PIN SITES — jofotara.spec.ts targeted (the standing count proof: 1,983) ===
+ ✓ src/modules/localization/__tests__/jofotara.spec.ts (17 tests)
+ Test Files  1 passed (1)
+EXIT=0
+
+=== [2b] THE RE-ANCHORED PIN SITES — the ifrs family battery (17 files) + jofotara ===
+ Test Files  18 passed (18)
+ Tests  469 passed (469)
+EXIT=0
+
+=== [3] pnpm --filter api typecheck (NODE_OPTIONS=--max-old-space-size=2560 — expect clean) ===
+> @erp/api@0.1.0 typecheck /home/z/ERP_Sys/apps/api
+> tsc --noEmit -p tsconfig.json
+
+EXIT=0 (zero errors)
+
+=== [4] LINT — the touched files at the apps/api cwd (the W-302 precedent — zero problems) ===
+the twelve touched family files (the five sales + the four accounting + route-permissions + the two new specs):
+EXIT=0
+the re-anchored spec directories (ifrs __tests__ + accounting __tests__ + jofotara):
+EXIT=0
+
+=== [5] pnpm check:permissions-drift (expect 512 = 512 — the 0270-seeded keys consumed, never re-registered) ===
+[permissions-drift] OK — matrix 512 keys, seed 512 keys
+EXIT=0
+
+=== [6] pnpm check:id-ledger (expect 0 errors — implemented G 87 · INV 45 · BR 116; the G-89…G-93 + BR-117…BR-120 claims bind at W-329) ===
+[check-id-ledger] implemented: G 87 · INV 45 · BR 116 | reservations: 11 phases, 9 ids | phase docs scanned: 68 (95 claim ids, 2517 reference ids)
+[check-id-ledger] 0 errors, 0 warning(s) — OK
+EXIT=0
+
+=== [7] pnpm docs:validate (expect 35/35) ===
+35/35 checks passed.
+EXIT=0
+
+=== [8] pnpm check:i18n-parity (expect 12,267 = 12,267 — no web keys this wave; the board rides W-330) ===
+== i18n key parity: ar=12267 keys, en=12267 keys ==
+ar/en catalogs at 100% key parity; no empty values.
+EXIT=0
+
+=== [9] THE FULL UNIT BATTERY — the extra diligence sweep (pnpm --filter api test) ===
+ Test Files  1 failed | 190 passed (191)
+      Tests  2584 passed | 3 skipped (2587)
+ THE ONE FAILURE IS ENVIRONMENTAL + PRE-EXISTING (proven LIVE at the clean HEAD dd80b060 by a
+ git-stash re-run): src/modules/tax/__tests__/zatca-qr-decode.spec.ts — playwright's pinned
+ chromium_headless_shell-1248 binary is absent in this container (the cache carries 1200 —
+ a package/browser pin drift; the spec fails at browserType.launch before any test runs,
+ 3 skipped). The file is untouched by W-321; every other unit file (190 files / 2,584
+ tests) is GREEN, including the whole sales + accounting + ifrs families. The standing
+ full-battery + DB-sweep evidence remains the W-331 full-gates wave's own plane.
+
+=== [10] ROUTE_PERMISSIONS COUNT PROOF (the live count — every pin site green at 1,983) ===
+  - ROUTE_PERMISSIONS 1,982 → 1,983 (+1 — GET /api/v1/accounting/deferred-balances on
+    accounting.allocation.read + the family flag accounting.accrual_engine; the dated
+    note at the row).
+  - the standing pin sites re-anchored: 18 files (the sixteen ifrs family specs +
+    jofotara + the W-320 allocation-schedule.spec) — ALL re-anchored to 1_983 in the SAME
+    increment, the dated note prepended (the W-311 → W-320 standing discipline); + THIS
+    wave's own two specs (deferral-routing.spec.ts + deferred-revenue.spec.ts) carry the
+    nineteenth + twentieth pins. Proof: [2] jofotara 17/17 + [2b] 18 files / 469 tests
+    + [1]/[1b] the new specs' own pins — all green at 1,983.
+  - SESSION_ROUTES 74 + PUBLIC_ROUTES 39: UNCHANGED (no public accrual surface).
+
+=== [11] THE HONESTY RECORD (each catch disclosed + repaired + re-proven in the same increment) ===
+  [a] TYPECHECK's first run caught SEVEN shapes in the new code (all repaired, EXIT=0):
+      the controller's constructor property + route method NAME CLASH on
+      `deferredBalances` (TS2300 duplicate identifier — the injected service renamed to
+      `deferredBalanceService`); the spec fixtures' type honesty (the CustomerRow /
+      CreditCheckResult / EntitlementRow / ItemRow minimal shapes replaced the loose
+      partials — posture "allow" not "credit", decision "ALLOW", the full 9-field
+      customer + 20-field item + 5-field entitlement rows); the balances filter's
+      `contractId: null` (the read's filter is a present-only shape — the test re-shape
+      to the two single-filter calls).
+  [b] THE FULL-BATTERY SWEEP surfaced ONE environmental failure (zatca-qr-decode —
+      the playwright browser pin drift in this container) — PROVEN pre-existing at the
+      clean HEAD dd80b060 via a git-stash re-run (the same launch failure, zero W-321
+      files involved); disclosed at [9], never papered over.
+  [c] NO CATCHES IN THE ENGINE MATH: the new specs (22 tests) passed on the FIRST run —
+      the posting integration, the linkage, the floors, and the balances fold (the tie
+      Σ released + Σ remaining = the amount EXACTLY) all green at the first attempt.
+
+=== [12] THE VERDICT (the W-170 law — parsed from the live outputs above) ===
+  - THE NEW SPECS: 2 files, 22 tests PASSED (deferral-routing.spec.ts 16 · deferred-revenue.spec.ts 6).
+  - THE COLOCATED FAMILIES: sales 4 files 44 tests + accounting 9 files 123 tests PASSED.
+  - THE RE-ANCHORED PIN SITES: jofotara 17/17 + the ifrs family 18 files 469 tests
+    PASSED — every standing pin green at 1,983.
+  - TYPECHECK: EXIT=0 zero errors (tsc --noEmit, the heap-2560 memory law).
+  - LINT: the touched scope at the apps/api cwd — zero problems (EXIT=0).
+  - CLIs: drift OK 512 = 512 · id-ledger 0 errors 0 warnings (implemented G 87 ·
+    INV 45 · BR 116 UNCHANGED — the G-89 + BR-117…BR-120 claims bind at W-329, D-08)
+    · docs 35/35 · i18n ar/en 12,267 = 12,267.
+  - THE FULL UNIT BATTERY: 190/191 files green (2,584 passed) — the ONE failure the
+    pre-existing environmental playwright pin drift (proven at the clean HEAD).

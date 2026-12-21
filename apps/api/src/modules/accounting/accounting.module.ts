@@ -32,6 +32,11 @@ import { ClosingChecklistService } from "./application/closing-checklist-service
 import { AllocationScheduleService } from "./application/allocation-schedule-service";
 import { AllocationAmendmentService } from "./application/allocation-amendment-service";
 import { AllocationPeriodRunService } from "./application/allocation-period-run-service";
+// PHASE-068 (W-321 — T-03, CR-44): the deferred-revenue liability
+// balances read service (the §2.2 balance report's + the W-330/W-331
+// contracts' own data plane — a pure fold over the W-320 register,
+// never a mutated column).
+import { DeferredBalancesService } from "./application/deferred-balances-service";
 import { AccountingController } from "./presentation/accounting.controller";
 import { JournalsController } from "./presentation/journals.controller";
 import { GlController } from "./presentation/gl.controller";
@@ -81,6 +86,7 @@ import { BUDGET_AVAILABILITY_PORT } from "./application/budget-availability-port
     AllocationScheduleService,
     AllocationAmendmentService,
     AllocationPeriodRunService,
+    DeferredBalancesService,
   ],
   exports: [
     CoaService,
@@ -105,6 +111,7 @@ import { BUDGET_AVAILABILITY_PORT } from "./application/budget-availability-port
     AllocationScheduleService,
     AllocationAmendmentService,
     AllocationPeriodRunService,
+    DeferredBalancesService,
   ],
 })
 export class AccountingModule {}

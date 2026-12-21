@@ -973,6 +973,16 @@ export async function insertSalesInvoice(input: {
     /** PHASE-017 (0025): BR-008 zero-price FOC lines carry their reason. */
     focReasonCode?: string | null;
     note: string | null;
+    /** PHASE-068 (W-321 — T-03, migration 0267 §4): the deferral pair —
+     * the pre-generated line id when the authoring flow scheduled the
+     * line's deferral (the schedule's SALES_INVOICE_LINE source link
+     * binds to it), the flag, and the linked DEFERRED_REVENUE schedule
+     * stamped in the same write (the 0267 composite FK + the
+     * ck_sales_invoice_lines_deferral_shape law: a link implies the
+     * flag). */
+    id?: string;
+    isDeferred?: boolean;
+    deferralScheduleId?: string | null;
   }[];
 }): Promise<SalesInvoiceRow> {
   const tx = tenantTx();
@@ -1006,13 +1016,15 @@ export async function insertSalesInvoice(input: {
       INSERT INTO sales_invoice_lines (id, tenant_id, invoice_id, line_no, item_id, account_id,
                                        delivery_line_id, description, description_ar, qty, unit_price,
                                        discount_amount, tax_code_id, net_amount, tax_amount, tax_snapshot,
-                                       batch_id, serial_ids, foc_reason_code, note)
-      VALUES (${generateUuidV7()}, erp.current_tenant_id(), ${id}, ${lineNo}, ${line.itemId},
+                                       batch_id, serial_ids, foc_reason_code, note,
+                                       is_deferred, deferral_schedule_id)
+      VALUES (${line.id ?? generateUuidV7()}, erp.current_tenant_id(), ${id}, ${lineNo}, ${line.itemId},
               ${line.accountId}, ${line.deliveryLineId}, ${line.description}, ${line.descriptionAr},
               ${line.qty}, ${line.unitPrice}, ${line.discountAmount}, ${line.taxCodeId}, ${line.netAmount},
               ${line.taxAmount}, ${JSON.stringify(line.taxSnapshot)}::jsonb, ${line.batchId},
               ${line.serialIds === null ? null : JSON.stringify(line.serialIds)}::jsonb,
-              ${line.focReasonCode ?? null}, ${line.note})
+              ${line.focReasonCode ?? null}, ${line.note},
+              ${line.isDeferred ?? false}, ${line.deferralScheduleId ?? null})
     `);
   }
   return findSalesInvoiceById(id) as Promise<SalesInvoiceRow>;
@@ -1134,6 +1146,11 @@ export interface SalesInvoiceLineRow {
   issueValue: string | null;
   focReasonCode: string | null;
   note: string | null;
+  // PHASE-068 (W-321 — T-03, migration 0267 §4): the deferral pair — the
+  // flag + the linked DEFERRED_REVENUE schedule (the posting path's
+  // routing probe + the liability balances scan's own join key).
+  isDeferred: boolean;
+  deferralScheduleId: string | null;
 }
 
 export async function listSalesInvoiceLines(invoiceId: string): Promise<SalesInvoiceLineRow[]> {
@@ -1144,7 +1161,8 @@ export async function listSalesInvoiceLines(invoiceId: string): Promise<SalesInv
            tax_code_id AS "taxCodeId", net_amount::text AS "netAmount", tax_amount::text AS "taxAmount",
            tax_snapshot AS "taxSnapshot", batch_id AS "batchId", serial_ids AS "serialIds",
            issue_unit_cost::text AS "issueUnitCost", issue_value::text AS "issueValue",
-           foc_reason_code AS "focReasonCode", note
+           foc_reason_code AS "focReasonCode", note,
+           is_deferred AS "isDeferred", deferral_schedule_id AS "deferralScheduleId"
     FROM sales_invoice_lines WHERE invoice_id = ${invoiceId} ORDER BY line_no
   `);
   return rows.rows as unknown as SalesInvoiceLineRow[];
@@ -1163,7 +1181,9 @@ export async function findSalesInvoiceLineById(
            tax_code_id AS "taxCodeId", net_amount::text AS "netAmount", tax_amount::text AS "taxAmount",
            tax_snapshot AS "taxSnapshot", batch_id AS "batchId", serial_ids AS "serialIds",
            issue_unit_cost::text AS "issueUnitCost", issue_value::text AS "issueValue",
-           foc_reason_code AS "focReasonCode", note, invoice_id AS "invoiceId"
+           foc_reason_code AS "focReasonCode", note,
+           is_deferred AS "isDeferred", deferral_schedule_id AS "deferralScheduleId",
+           invoice_id AS "invoiceId"
     FROM sales_invoice_lines WHERE id = ${lineId} LIMIT 1
   `);
   return (rows.rows as unknown as (SalesInvoiceLineRow & { invoiceId: string })[])[0];

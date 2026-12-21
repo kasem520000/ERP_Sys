@@ -1,5 +1,5 @@
 import { Inject, Injectable } from "@nestjs/common";
-import { Decimal } from "@erp/domain-core";
+import { Decimal, generateUuidV7 } from "@erp/domain-core";
 
 import { AuditService } from "../../audit/api/audit";
 import { NumberingService } from "../../accounting/application/numbering-service";
@@ -36,6 +36,17 @@ import { resolveOutputTaxLines, type SalesTaxLine } from "./tax-lines";
 import { salesLineNetAmount, PRICE_RE } from "./pricing";
 import { enforceAtApproval, runCreditCheck } from "./credit-limits";
 import { assertClaimRefCapture, normalizeClaimRef } from "./invoice-claim-ref";
+// PHASE-068 (W-321 — T-03, CR-44): the deferred-revenue routing seam —
+// the invoice-line deferral flag's authoring (the linked
+// DEFERRED_REVENUE schedule through the standing allocation engine) +
+// the post-time routing (the deferred-liability credit leg) + the
+// release-plane activation (D-04: every journal still rides the
+// standing PostingService below — this seam computes and links, it
+// never posts).
+import {
+  SalesDeferralRoutingService,
+  type InvoiceLineDeferralTerms,
+} from "./deferral-routing";
 
 /**
  * Sales-invoice service (PHASE-012 T5/T6; POSTING_ENGINE §4/§5; goldens
@@ -82,6 +93,14 @@ export interface InvoiceLineInput {
   /** PHASE-017 (0025): BR-008 zero-price FOC lines carry their reason code
    * (persisted to sales_invoice_lines.foc_reason_code); null otherwise. */
   focReasonCode?: string | null;
+  /** PHASE-068 (W-321 — T-03, migration 0267 §4): THE DEFERRAL FLAG — the
+   * line's billed amount routes to the DEFERRED_REVENUE liability at
+   * posting (never the revenue account) and links its own release
+   * schedule. The terms ride the same authoring act (`deferral`); the
+   * schedule is their persistence (one register row per deferred line,
+   * authored at create + stamped as `deferral_schedule_id`). */
+  isDeferred?: boolean;
+  deferral?: InvoiceLineDeferralTerms;
   note: string | null;
 }
 
@@ -133,7 +152,25 @@ export class SalesInvoiceService {
     // shape (the zatcaService() fallback covers unwired instances;
     // stamping is opt-in per device anyway).
     @Inject(ZatcaPhase1Service) private readonly zatca?: ZatcaPhase1Service,
+    // PHASE-068 (W-321 — T-03): the deferred-revenue routing seam —
+    // OPTIONAL the zatca precedent (the ~40 manual constructions keep
+    // their shape); a deferred line against an unwired seam is the
+    // typed construction refusal, never a silent revenue posting.
+    @Inject(SalesDeferralRoutingService) private readonly deferralRouting?: SalesDeferralRoutingService,
   ) {}
+
+  /** PHASE-068 (W-321): the deferred-revenue routing seam's own guard —
+   * a deferred line against an unwired seam is the typed construction
+   * refusal (the manual-construction specs never pass deferral lines,
+   * so the floor never fires there). */
+  private requireDeferralRouting(): SalesDeferralRoutingService {
+    if (this.deferralRouting === undefined) {
+      throw new InvoiceLineInvalidError(
+        "the deferred-revenue routing seam is not wired on this service construction — a deferred line cannot post (the allocation engine link is required, migration 0267 §4)",
+      );
+    }
+    return this.deferralRouting;
+  }
 
   /** PHASE-037: the ZATCA surface, tolerant of unwired DI. */
   private zatcaService(): ZatcaPhase1Service {
@@ -207,7 +244,11 @@ export class SalesInvoiceService {
    * - `invoiceDate` re-dates to TODAY (a copy dated in the past is a
    *   fabricated document date — the copy is a new act on today);
    * - the source is NEVER touched (no posted-row mutation — the copy
-   *   composes a new DRAFT only; the source's status stays its own).
+   *   composes a new DRAFT only; the source's status stays its own);
+   * - PHASE-068 (W-321 — T-03): the per-line deferral flag + terms DROP
+   *   (a linked DEFERRED_REVENUE schedule is one-shot per line — the
+   *   copy's lines re-author their own deferral terms through the same
+   *   create seam, never a silent re-linked release grid).
    */
   async duplicate(id: string, actorId: string | null): Promise<store.SalesInvoiceRow> {
     const source = await this.findWithLines(id);
@@ -328,6 +369,11 @@ export class SalesInvoiceService {
     if (input.lines.length === 0) throw new EmptyDocumentError("sales invoice");
     const customer = await requireCustomer(input.customerId);
     const base = await ownTenantBaseCurrency();
+    // PHASE-068 (W-321 — T-03): the deferral scheduling needs the
+    // invoice's own id ahead of the insert (the schedules' names cite
+    // it; a POS client id keeps its offline-dedupe meaning verbatim) —
+    // a pre-generated uuidv7, the same shape the store mints itself.
+    const invoiceId = input.pos?.clientId ?? generateUuidV7();
     // PHASE-031 T4 — the claim-ref capture (policy-gated, validated BEFORE
     // the insert so every failure path leaves zero residue): the payer
     // selection + the normalized claim reference against the resolved
@@ -519,6 +565,42 @@ export class SalesInvoiceService {
       const tax = taxByLine.get(lineNo);
       const taxAmount = tax?.resolved.taxAmount ?? "0.0000";
 
+      // PHASE-068 (W-321 — T-03, CR-44): **THE DEFERRAL AUTHORING** — a
+      // flagged line schedules its own release grid at create: the
+      // linked DEFERRED_REVENUE allocation schedule is authored through
+      // the standing engine (amount = THE LINE'S NET, rule + window from
+      // the line's deferral terms, the posting account pair = the
+      // deferred liability → the line's natural revenue account) and the
+      // 0267 §4 pair (is_deferred + deferral_schedule_id) is stamped in
+      // the SAME write — the schedule IS the terms' persistence (the
+      // schema carries no terms columns; one register row per deferred
+      // line, DRAFT until the invoice posts — a DRAFT invoice owes no
+      // liability yet, so its schedule never releases early).
+      let deferredLineId: string | null = null;
+      let deferralScheduleId: string | null = null;
+      if (line.isDeferred === true) {
+        if (line.deferral === undefined) {
+          throw new InvoiceLineInvalidError(
+            `line ${String(lineNo)} is flagged deferred but carries no deferral terms — the rule + the window are authored with the flag (the schedule is the terms' own persistence, migration 0267 §4)`,
+          );
+        }
+        const routing = this.requireDeferralRouting();
+        deferredLineId = generateUuidV7();
+        const authored = await routing.authorForLine({
+          actorId: input.actorId,
+          invoiceId,
+          lineId: deferredLineId,
+          lineNo,
+          itemId: line.itemId,
+          accountId: line.accountId,
+          netAmount: net,
+          currencyCode: input.currencyCode,
+          baseCurrency: base,
+          terms: line.deferral,
+        });
+        deferralScheduleId = authored.scheduleId;
+      }
+
       // Flow A: the delivery-line bound (invoiced ≤ delivered).
       let issueUnitCost: string | null = null;
       let issueValue: string | null = null;
@@ -579,6 +661,9 @@ export class SalesInvoiceService {
         serialIds,
         focReasonCode: line.focReasonCode ?? null,
         note: line.note,
+        ...(line.isDeferred === true
+          ? { id: deferredLineId!, isDeferred: true, deferralScheduleId }
+          : {}),
       });
     }
 
@@ -614,6 +699,9 @@ export class SalesInvoiceService {
           });
 
     const created = await store.insertSalesInvoice({
+      // PHASE-068 (W-321): the pre-generated id (the deferral schedules'
+      // names cite it; POS client ids keep their dedupe meaning).
+      id: invoiceId,
       branchId: input.branchId,
       customerId: input.customerId,
       salesRepId: input.salesRepId,
@@ -651,7 +739,6 @@ export class SalesInvoiceService {
       ...(input.pos === undefined
         ? {}
         : {
-            id: input.pos.clientId,
             channel: "POS" as const,
             posTerminalId: input.pos.terminalId,
             orderType: input.pos.orderType,
@@ -1035,6 +1122,11 @@ export class SalesInvoiceService {
     const itemsStore = await import("../../items/infrastructure/items.store");
     const revenueByPurpose = new Map<"SALES_REVENUE" | "SERVICE_REVENUE", Decimal>();
     for (const line of lines) {
+      // PHASE-068 (W-321 — T-03): **THE DEFERRAL ROUTING** — a flagged
+      // line's net amount NEVER reaches the revenue legs (it lands on
+      // the DEFERRED_REVENUE liability leg below; the release journals
+      // are the standing allocation engine's own act).
+      if (line.isDeferred) continue;
       if (line.itemId === null) continue;
       const item = await itemsStore.findItemById(line.itemId);
       const purposeKey: "SALES_REVENUE" | "SERVICE_REVENUE" =
@@ -1062,6 +1154,10 @@ export class SalesInvoiceService {
     // Revenue: account lines → their account (unchanged).
     const revenueByAccount = new Map<string, string>();
     for (const line of lines) {
+      // PHASE-068 (W-321 — T-03): the deferral routing — a flagged
+      // account line's net amount leaves the revenue legs entirely
+      // (the DEFERRED_REVENUE liability leg below carries it).
+      if (line.isDeferred) continue;
       if (line.itemId !== null) continue;
       revenueByAccount.set(
         line.accountId!,
@@ -1232,6 +1328,31 @@ export class SalesInvoiceService {
         },
       });
     }
+    // PHASE-068 (W-321 — T-03, CR-44): **THE DEFERRED-LIABILITY LEG** —
+    // Σ the flagged lines' net amounts lands in ONE aggregate credit on
+    // the DEFERRED_REVENUE purpose (the standing liability — the J-DEF
+    // shape: neither partner nor project rides the deferred leg),
+    // resolved fail-closed by the engine's own account-resolution stage
+    // (PURPOSE_NOT_MAPPED, the same floor as every purpose leg here).
+    // The G-01/G-02 balance holds by construction: the AR/cash debit
+    // covers totalGross; the revenue + deferred + VAT credits partition
+    // the same total. The release journals are NOT posted here — they
+    // are the standing allocation engine's period-run act (W-320,
+    // BR-117); the linked schedules activate below in this same UoW.
+    const deferredLines = lines.filter((line) => line.isDeferred);
+    if (deferredLines.length > 0) {
+      const deferredNetTotal = deferredLines
+        .reduce((sum, line) => sum.plus(new Decimal(line.netAmount)), new Decimal(0))
+        .toDecimalPlaces(4, Decimal.ROUND_HALF_UP)
+        .toFixed(4);
+      journalLines.push(
+        this.requireDeferralRouting().deferredCreditLeg({
+          invoiceNo: invoice.invoiceNo,
+          invoiceId: id,
+          amount: deferredNetTotal,
+        }),
+      );
+    }
     journalLines.push(...vatLines);
 
     const effectiveRate =
@@ -1257,6 +1378,18 @@ export class SalesInvoiceService {
         invoiceNo: current.invoiceNo,
         idempotentReplay: true,
       };
+    }
+
+    // PHASE-068 (W-321 — T-03, CR-44): **THE RELEASE PLANE OPENS** — the
+    // deferred liability has landed in the journal above; the linked
+    // DEFERRED_REVENUE schedules activate (DRAFT → ACTIVE — the
+    // period-run's scan plane) in this same UoW. The typed refusals are
+    // the honest floors: a deferred line without its stamped link
+    // (0267 §4's own shape law) and a terminal linked schedule (an
+    // unreleaseable liability never lands) each refuse the whole post,
+    // rolling the journal back with them — never a stranded credit.
+    if (deferredLines.length > 0) {
+      await this.requireDeferralRouting().activateLinkedSchedules(actorId, deferredLines);
     }
 
     // (5) INV-012 document summaries — same transaction (OUTPUT side).
