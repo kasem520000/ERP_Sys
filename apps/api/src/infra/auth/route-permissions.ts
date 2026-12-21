@@ -12431,6 +12431,103 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/accounting/accrual-reversal-runs",
     permission: "accounting.schedules.post",
   },
+
+  // PHASE-068 (W-325 — T-07, CR-44, dated 2026-12-21): THE GENERIC
+  // RECURRING SALES-INVOICE TEMPLATES (the master plan's W-325 row:
+  // «the generic recurring sales-invoice templates (customer, lines,
+  // cycle, validity — not tied to a service contract) + the generation
+  // runs idempotent per period key (the `contract_invoices` precedent
+  // generalized; concurrent double-fire a graceful skip) + the API +
+  // the specs»; the 0268 §1/§2 registers' own writer wave — the second
+  // engine, recurring DOCUMENT generation): POST
+  // /api/v1/sales/recurring-invoices — **THE AUTHORING ACT** (the
+  // register lands DRAFT: customer + lines payload [the same line
+  // shape the invoice authoring consumes, minus the one-shot links]
+  // + cycle [DAILY/WEEKLY/MONTHLY/QUARTERLY/YEARLY] + validity +
+  // currency; the next_run cursor through the house clipped-calendar
+  // law) · GET /api/v1/sales/recurring-invoices — **THE REGISTER
+  // BOARD** (the status + customer filters) · GET
+  // /api/v1/sales/recurring-invoices/:id — the template read + its own
+  // run history · POST /api/v1/sales/recurring-invoices/:id/activate —
+  // **THE DRAFT → ACTIVE GATE** (the sweep's scan plane) · POST
+  // …/:id/pause — **THE PAUSE** (stops FUTURE generations, never the
+  // standing ledger) · POST …/:id/resume — the missed periods catch up
+  // on the next sweep · POST …/:id/retire — **THE RETIRED TERMINAL**
+  // (an UPDATE never a delete, D-03) · POST
+  // /api/v1/sales/recurring-invoices/:id/run — **THE SINGLE-TEMPLATE
+  // RUN** (the template's due periods fired THROUGH THE STANDARD
+  // AUTHORING SERVICE — SalesInvoiceService.create, a DRAFT that then
+  // follows the normal posting/approval chain, the engine monopoly
+  // untouched; the replay's standing rows surface as the graceful
+  // SKIPPED verdicts naming their invoices — never a duplicate
+  // document) · POST /api/v1/sales/recurring-invoice-runs — **THE
+  // TENANT SWEEP** (every ACTIVE template due at asOf: the catch-up
+  // loop fires every missed period in order, each exactly once — the
+  // (template, period_key) idempotency via the runs-table partial
+  // unique `uq_recurring_invoice_runs_tenant_period` [one row per
+  // (template, period) EVER — the `contract_invoices` precedent
+  // generalized]; the concurrent double-fire the constraint violation
+  // → the graceful skip; FAILED runs record the typed error + the
+  // cursor advances — the next period the clean retry) · GET
+  // /api/v1/sales/recurring-invoice-runs — **THE RUNS BOARD** (the
+  // append-only ledger walk — the generation history + the failure
+  // watch). Every route rides the 0270-seeded family flag
+  // sales.recurring_billing + the 0270-seeded family key
+  // sales.recurring.manage (the sales namespace's own convention: the
+  // register's reads and acts ride the family key; the keys CONSUMED,
+  // never re-registered — the drift 512 stays). ROUTE_PERMISSIONS
+  // 1,994 → 2,004 (+10 — the standing pin sites re-anchored in the
+  // SAME increment).
+  {
+    method: "POST",
+    path: "/api/v1/sales/recurring-invoices",
+    permission: "sales.recurring.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/sales/recurring-invoices",
+    permission: "sales.recurring.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/sales/recurring-invoices/:id",
+    permission: "sales.recurring.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/sales/recurring-invoices/:id/activate",
+    permission: "sales.recurring.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/sales/recurring-invoices/:id/pause",
+    permission: "sales.recurring.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/sales/recurring-invoices/:id/resume",
+    permission: "sales.recurring.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/sales/recurring-invoices/:id/retire",
+    permission: "sales.recurring.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/sales/recurring-invoices/:id/run",
+    permission: "sales.recurring.manage",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/sales/recurring-invoice-runs",
+    permission: "sales.recurring.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/sales/recurring-invoice-runs",
+    permission: "sales.recurring.manage",
+  },
 ];
 
 /**

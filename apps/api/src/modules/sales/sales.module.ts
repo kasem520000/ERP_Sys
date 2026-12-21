@@ -45,6 +45,12 @@ import { DropShipService } from "./application/drop-ship-service";
 // imports sales — no cycle; SupportService is the exported consumer
 // surface the dispute rides, never a second ticket plane).
 import { PortalService } from "./application/portal-service";
+// PHASE-068 (W-325 — T-07, CR-44): the generic recurring sales-invoice
+// engine — the register + the generation runs (the `contract_invoices`
+// idempotency precedent generalized over the 0268 registers; the
+// generated invoices ride the STANDING SalesInvoiceService below —
+// never a forked authoring path).
+import { RecurringInvoiceService } from "./application/recurring-invoice-service";
 import { PlatformOpsModule } from "../platform_ops/platform_ops.module";
 import { SalesController, PartnerCreditCheckController } from "./presentation/sales.controller";
 import { JobCardsController } from "./presentation/job-cards.controller";
@@ -61,6 +67,10 @@ import { SalesChannelsController } from "./presentation/sales-channels.controlle
 import { DropShipController } from "./presentation/drop-ship.controller";
 import { PortalAccountsController } from "./presentation/portal-accounts.controller";
 import { CustomerPortalController } from "./presentation/customer-portal.controller";
+// PHASE-068 (W-325 — T-07): the recurring-invoice family's own
+// controller (the W-324 accrual-controller pattern — the register +
+// the ladder + the generation runs + the runs board).
+import { RecurringInvoicesController } from "./presentation/recurring-invoices.controller";
 import { registerWarrantyExpiryJob } from "./infrastructure/warranty-expiry.job";
 import { registerDunningSweepJob } from "./infrastructure/dunning-sweep.job";
 import { registerRebateAccrualCloseJob } from "./infrastructure/rebate-accrual.job";
@@ -175,6 +185,12 @@ import { getBoss } from "../../infra/jobs/boss";
     // never the session registry).
     PortalAccountsController,
     CustomerPortalController,
+    // PHASE-068 (W-325 — T-07): the recurring-invoice family's routes
+    // (the register authoring/board/read + the ladder + the
+    // single-template run + the tenant sweep + the runs board) on the
+    // 0270-seeded sales.recurring.manage key + the family flag
+    // sales.recurring_billing.
+    RecurringInvoicesController,
   ],
   providers: [
     QuotationService,
@@ -244,7 +260,11 @@ import { getBoss } from "../../infra/jobs/boss";
     // EXISTING AR/sales/056 reads, partner-scoped by construction), and
     // the dispute arm (the per-account budget + the honeypot + the typed
     // routing onto the 059 support pipeline).
+    // PHASE-068 (W-325 — T-07): the generic recurring sales-invoice
+    // engine (the register + the idempotent generation runs — the
+    // standing SalesInvoiceService consumed, never re-implemented).
     PortalService,
+    RecurringInvoiceService,
   ],
   exports: [
     QuotationService,
@@ -262,6 +282,10 @@ import { getBoss } from "../../infra/jobs/boss";
     PosSaleService,
     JobCardService,
     JobCardPosting,
+    // PHASE-068 (W-325 — T-07): the recurring-invoice engine's export
+    // (the CRM billing-run service consumes it the way it consumes
+    // SalesInvoiceService — the standing cross-module seam).
+    RecurringInvoiceService,
   ],
 })
 export class SalesModule implements OnModuleInit {

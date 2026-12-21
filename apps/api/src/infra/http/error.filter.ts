@@ -702,6 +702,16 @@ import {
   AccrualTemplateNotFoundError,
   AccrualTemplateStatusInvalidError,
 } from "../../modules/accounting/domain/accrual/accrual-errors";
+// PHASE-068 (W-325 — T-07, CR-44): the generic recurring sales-invoice
+// register's typed taxonomy — the authoring/act floors (422) + the A7
+// not-found + the status-ladder guard (409). The exactly-once law
+// surfaces as the graceful SKIPPED on the runs ledger, never a typed
+// replay rejection (the `contract_invoices` precedent generalized).
+import {
+  RecurringTemplateInputInvalidError,
+  RecurringTemplateNotFoundError,
+  RecurringTemplateStatusInvalidError,
+} from "../../modules/sales/domain/recurring-invoice/recurring-invoice-errors";
 import {
   PurchasingDocumentStateError,
   PurchaseRequestNotFoundError,
@@ -1760,7 +1770,10 @@ function domainStatus(error: DomainError): number {
     error instanceof ScheduleNotFoundError ||
     // PHASE-068 (W-324 — T-06): the accrual-template register (the standing
     // recurring_journals walk) — the same A7 parity class.
-    error instanceof AccrualTemplateNotFoundError
+    error instanceof AccrualTemplateNotFoundError ||
+    // PHASE-068 (W-325 — T-07): the recurring sales-invoice template
+    // register (the 0268 walk) — the same A7 parity class.
+    error instanceof RecurringTemplateNotFoundError
   ) {
     return HttpStatus.NOT_FOUND;
   }
@@ -2278,6 +2291,14 @@ function domainStatus(error: DomainError): number {
   ) {
     return HttpStatus.CONFLICT;
   }
+  // PHASE-068 (W-325 — T-07, CR-44): the recurring sales-invoice
+  // register's conflict family (409) — the DRAFT/ACTIVE/PAUSED/RETIRED
+  // ladder guard (the terminals are UPDATEs never deletes; the sweep
+  // scans ACTIVE templates — pause stops FUTURE generations, never
+  // the standing ledger).
+  if (error instanceof RecurringTemplateStatusInvalidError) {
+    return HttpStatus.CONFLICT;
+  }
   // PHASE-068 (W-320 — T-02): the engine's input floors (422) — the
   // authoring shape + **THE COMPLETENESS LAW** (Σ the period grid must
   // equal the schedule amount EXACTLY — the typed refusal otherwise,
@@ -2291,6 +2312,13 @@ function domainStatus(error: DomainError): number {
   // floor) + the run-act preconditions (the due window + the period
   // gate + the nothing-to-reverse floor).
   if (error instanceof AccrualTemplateInputInvalidError) {
+    return HttpStatus.UNPROCESSABLE_ENTITY;
+  }
+  // PHASE-068 (W-325 — T-07): the recurring sales-invoice engine's
+  // input floors (422) — the authoring shape (the code/name/cycle/
+  // validity/lines payload) + the run-act preconditions (the asOf
+  // shape, the branch floor, the not-due windows).
+  if (error instanceof RecurringTemplateInputInvalidError) {
     return HttpStatus.UNPROCESSABLE_ENTITY;
   }
   if (

@@ -1,0 +1,395 @@
+=== PHASE-068 W-325 (T-07 — RECURRING INVOICE TEMPLATES + GENERATION RUNS) GATES — 2026-12-21T07:39:56Z ===
+
+=== [1] THE NEW UNIT SPEC — vitest run (the recurring invoice templates + generation runs battery) ===
+$ cd apps/api && pnpm vitest run src/modules/sales/__tests__/recurring-invoices.spec.ts
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+ ✓ src/modules/sales/__tests__/recurring-invoices.spec.ts (17 tests) 1016ms
+   ✓ PHASE-068 W-325 (iv) — the route registration + the standing count pin > the recurring-invoice family's TEN routes ride the 0270-seeded key sales.recurring.manage (consumed, never re-registered) + the family flag  996ms
+
+ Test Files  1 passed (1)
+      Tests  17 passed (17)
+   Start at  07:39:56
+   Duration  2.31s (transform 1.01s, setup 0ms, collect 1.05s, tests 1.02s, environment 0ms, prepare 78ms)
+
+EXIT=0
+
+=== [2] THE NEW DB SPEC — vitest run --config vitest.db.config.ts (the embedded-PG battery: the idempotency law at the real floor) ===
+$ cd apps/api && pnpm vitest run --config vitest.db.config.ts src/__db__/sales/recurring-invoices.db.spec.ts
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... ok
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-21 07:40:05.610 UTC [7940] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-21 07:40:05.610 UTC [7940] LOG:  listening on IPv6 address "::1", port 33919
+2026-12-21 07:40:05.610 UTC [7940] LOG:  listening on IPv4 address "127.0.0.1", port 33919
+
+2026-12-21 07:40:05.610 UTC [7940] LOG:  listening on Unix socket "/tmp/.s.PGSQL.33919"
+
+2026-12-21 07:40:05.612 UTC [7943] LOG:  database system was shut down at 2026-12-21 07:40:05 UTC
+
+2026-12-21 07:40:05.613 UTC [7940] LOG:  database system is ready to accept connections
+
+2026-12-21 07:40:14.230 UTC [8023] ERROR:  duplicate key value violates unique constraint "uq_recurring_invoice_runs_tenant_period"
+2026-12-21 07:40:14.230 UTC [8023] DETAIL:  Key (tenant_id, template_id, period_key)=(88888888-8888-8888-8888-888888888888, 01a2978b-3bf8-7000-9119-17bb01961352, 2026-02) already exists.
+2026-12-21 07:40:14.230 UTC [8023] STATEMENT:  INSERT INTO recurring_invoice_runs (id, tenant_id, created_by, template_id, period_key,
+	                                              invoice_id, outcome, error)
+	         VALUES (gen_random_uuid(), $1, NULL, $2, '2026-02', NULL, 'FAILED', 'the concurrent double-fire probe')
+
+ ✓ src/__db__/sales/recurring-invoices.db.spec.ts (3 tests) 600ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  07:40:04
+   Duration  9.67s (transform 1.29s, setup 0ms, collect 2.53s, tests 600ms, environment 0ms, prepare 75ms)
+
+2026-12-21 07:40:14.309 UTC [7940] LOG:  received fast shutdown request
+2026-12-21 07:40:14.309 UTC [7940] LOG:  aborting any active transactions
+2026-12-21 07:40:14.309 UTC [8023] FATAL:  terminating connection due to administrator command
+2026-12-21 07:40:14.311 UTC [8022] FATAL:  terminating connection due to administrator command
+
+2026-12-21 07:40:14.312 UTC [8021] FATAL:  terminating connection due to administrator command
+2026-12-21 07:40:14.313 UTC [7940] LOG:  background worker "logical replication launcher" (PID 7946) exited with exit code 1
+
+2026-12-21 07:40:14.316 UTC [7941] LOG:  shutting down
+2026-12-21 07:40:14.316 UTC [7941] LOG:  checkpoint starting: shutdown immediate
+
+(node:7999) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:7999) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-12-21 07:40:14.355 UTC [7941] LOG:  checkpoint complete: wrote 4359 buffers (26.6%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.026 s, sync=0.013 s, total=0.040 s; sync files=4236, longest=0.001 s, average=0.001 s; distance=42034 kB, estimate=42034 kB; lsn=0/3DEB2D0, redo lsn=0/3DEB2D0
+
+2026-12-21 07:40:14.366 UTC [7940] LOG:  database system is shut down
+
+EXIT=0
+
+=== [3] THE COLOCATED FAMILY — the modified pin specs (the 5 accounting specs + prepaid-routing + deferral-routing + jofotara) + the sales family sweep (all 5 sales specs incl. the touched deferral-routing + the new battery) ===
+$ cd apps/api && pnpm vitest run src/modules/accounting/__tests__ src/modules/purchasing/__tests__/prepaid-routing.spec.ts src/modules/localization/__tests__/jofotara.spec.ts src/modules/sales/__tests__
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+ ✓ src/modules/sales/__tests__/recurring-invoices.spec.ts (17 tests) 1030ms
+   ✓ PHASE-068 W-325 (iv) — the route registration + the standing count pin > the recurring-invoice family's TEN routes ride the 0270-seeded key sales.recurring.manage (consumed, never re-registered) + the family flag  1011ms
+ ✓ src/modules/accounting/__tests__/allocation-schedule.spec.ts (31 tests) 23ms
+ ✓ src/modules/accounting/__tests__/revenue-recognition.spec.ts (21 tests) 25ms
+ ✓ src/modules/purchasing/__tests__/prepaid-routing.spec.ts (19 tests) 31ms
+ ✓ src/modules/sales/__tests__/deferral-routing.spec.ts (16 tests) 22ms
+ ✓ src/modules/accounting/__tests__/accrual-auto-reversal.spec.ts (18 tests) 18ms
+ ✓ src/modules/localization/__tests__/jofotara.spec.ts (17 tests) 15ms
+ ✓ src/modules/accounting/__tests__/prepaid-expense.spec.ts (6 tests) 10ms
+ ✓ src/modules/accounting/__tests__/deferred-revenue.spec.ts (6 tests) 10ms
+ ✓ src/modules/sales/__tests__/dunning-ladder.spec.ts (15 tests) 7ms
+ ✓ src/modules/sales/__tests__/rma-bounding.spec.ts (7 tests) 3ms
+ ✓ src/modules/sales/__tests__/portal-session.spec.ts (6 tests) 5ms
+
+ Test Files  12 passed (12)
+      Tests  179 passed (179)
+   Start at  07:40:26
+   Duration  10.00s (transform 1.85s, setup 0ms, collect 6.65s, tests 1.20s, environment 2ms, prepare 665ms)
+
+EXIT=0
+
+=== [4] THE IFRS PIN FAMILY — all 16 ifrs specs re-anchored at 2,004 ===
+$ cd apps/api && pnpm vitest run src/modules/ifrs/__tests__
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+ ✓ src/modules/ifrs/__tests__/provisions.spec.ts (33 tests) 31ms
+ ✓ src/modules/ifrs/__tests__/grants.spec.ts (40 tests) 27ms
+ ✓ src/modules/ifrs/__tests__/sbp.spec.ts (41 tests) 25ms
+ ✓ src/modules/ifrs/__tests__/impairment.spec.ts (30 tests) 27ms
+ ✓ src/modules/ifrs/__tests__/ecl.spec.ts (23 tests) 21ms
+ ✓ src/modules/ifrs/__tests__/combination.spec.ts (32 tests) 20ms
+ ✓ src/modules/ifrs/__tests__/db-plans.spec.ts (23 tests) 19ms
+ ✓ src/modules/ifrs/__tests__/asset-extensions.spec.ts (26 tests) 21ms
+ ✓ src/modules/ifrs/__tests__/actuarial.spec.ts (19 tests) 20ms
+ ✓ src/modules/ifrs/__tests__/going-concern.spec.ts (27 tests) 20ms
+ ✓ src/modules/ifrs/__tests__/combination-posting.spec.ts (26 tests) 20ms
+ ✓ src/modules/ifrs/__tests__/goodwill.spec.ts (20 tests) 19ms
+ ✓ src/modules/ifrs/__tests__/hyperinflation.spec.ts (20 tests) 19ms
+ ✓ src/modules/ifrs/__tests__/nci.spec.ts (18 tests) 17ms
+ ✓ src/modules/ifrs/__tests__/related-party.spec.ts (27 tests) 18ms
+ ✓ src/modules/ifrs/__tests__/xbrl.spec.ts (19 tests) 16ms
+ ✓ src/modules/ifrs/__tests__/contingent-consideration.spec.ts (28 tests) 15ms
+
+ Test Files  17 passed (17)
+      Tests  452 passed (452)
+   Start at  07:40:42
+   Duration  17.64s (transform 1.70s, setup 0ms, collect 14.23s, tests 353ms, environment 2ms, prepare 930ms)
+
+EXIT=0
+
+=== [5] THE TYPECHECK — NODE_OPTIONS=--max-old-space-size=2560 pnpm typecheck (EXIT=0 expected, the heap-2560 memory law) ===
+$ cd apps/api && NODE_OPTIONS=--max-old-space-size=2560 pnpm typecheck
+
+> @erp/api@0.1.0 typecheck /home/z/ERP_Sys/apps/api
+> tsc --noEmit -p tsconfig.json
+
+src/modules/sales/__tests__/recurring-invoices.spec.ts(121,7): error TS6133: 'RUN_2' is declared but its value is never read.
+src/modules/sales/application/recurring-invoice-service.ts(84,7): error TS6133: 'DATE_RE' is declared but its value is never read.
+ ELIFECYCLE  Command failed with exit code 2.
+EXIT=2
+
+=== [5r] THE TYPECHECK — RE-RUN AFTER THE TWO TS6133 REPAIRS (the two unused declarations removed — the repair disclosure in the README) ===
+
+> @erp/api@0.1.0 typecheck /home/z/ERP_Sys/apps/api
+> tsc --noEmit -p tsconfig.json
+
+EXIT=0
+
+=== [1r] THE NEW UNIT SPEC — RE-RUN AFTER THE TS6133 REPAIR (the unused RUN_2 constant removed from the spec's fixture block) ===
+$ cd apps/api && pnpm vitest run src/modules/sales/__tests__/recurring-invoices.spec.ts
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+ ✓ src/modules/sales/__tests__/recurring-invoices.spec.ts (17 tests) 1019ms
+   ✓ PHASE-068 W-325 (iv) — the route registration + the standing count pin > the recurring-invoice family's TEN routes ride the 0270-seeded key sales.recurring.manage (consumed, never re-registered) + the family flag  1001ms
+
+ Test Files  1 passed (1)
+      Tests  17 passed (17)
+   Start at  07:43:48
+   Duration  2.16s (transform 957ms, setup 0ms, collect 934ms, tests 1.02s, environment 0ms, prepare 61ms)
+
+EXIT=0
+
+=== [6] LINT — ALL 34 touched apps/api files at the apps/api cwd (the W-302/W-319/W-324 precedent) ===
+$ cd apps/api && pnpm exec eslint <the 34 touched files>
+
+/home/z/ERP_Sys/apps/api/src/modules/sales/domain/recurring-invoice/recurring-cycle.ts
+  105:9   error  'Math.round' is restricted from being used. Floating-point rounding is forbidden: use @erp/domain-core decimal helpers (ADR-0009 half-up)  no-restricted-properties
+  129:26  error  'Math.floor' is restricted from being used. Floating-point rounding is forbidden: use @erp/domain-core decimal helpers (ADR-0009)          no-restricted-properties
+
+✖ 2 problems (2 errors, 0 warnings)
+
+EXIT=1
+
+=== [1r-b] THE NEW UNIT SPEC — RE-RUN AFTER THE ADR-0009 LINT REPAIR (the Math.round/Math.floor calls replaced by the house floorDiv integer-division law — the W-224/umm-alqura precedent; the week/quarter period-key math re-proven identical) ===
+$ cd apps/api && pnpm vitest run src/modules/sales/__tests__/recurring-invoices.spec.ts
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+ ✓ src/modules/sales/__tests__/recurring-invoices.spec.ts (17 tests) 1013ms
+   ✓ PHASE-068 W-325 (iv) — the route registration + the standing count pin > the recurring-invoice family's TEN routes ride the 0270-seeded key sales.recurring.manage (consumed, never re-registered) + the family flag  995ms
+
+ Test Files  1 passed (1)
+      Tests  17 passed (17)
+   Start at  07:44:56
+   Duration  2.18s (transform 996ms, setup 0ms, collect 950ms, tests 1.01s, environment 0ms, prepare 63ms)
+
+EXIT=0
+
+=== [6r] LINT — RE-RUN AFTER THE ADR-0009 REPAIR (the floorDiv integer-division law replaces the restricted Math.round/Math.floor) ===
+$ cd apps/api && pnpm exec eslint <the 34 touched files>
+EXIT=0 (zero problems — eslint 9.39.5, clean output)
+
+=== [5r-b] THE TYPECHECK — RE-RUN AFTER THE ADR-0009 REPAIR (the recurring-cycle.ts edit: the floorDiv helper + the WEEK_MS constant) ===
+
+> @erp/api@0.1.0 typecheck /home/z/ERP_Sys/apps/api
+> tsc --noEmit -p tsconfig.json
+
+EXIT=0
+
+=== [7] THE FAST CLIS — permissions-drift · id-ledger · docs:validate · i18n-parity (repo root) ===
+$ pnpm check:permissions-drift && pnpm check:id-ledger && pnpm docs:validate && pnpm check:i18n-parity
+
+> erp-platform@0.1.0 check:permissions-drift /home/z/ERP_Sys
+> tsx scripts/check-permissions-drift.ts
+
+[permissions-drift] OK — matrix 512 keys, seed 512 keys
+EXIT=0
+
+> erp-platform@0.1.0 check:id-ledger /home/z/ERP_Sys
+> tsx scripts/check-id-ledger.ts
+
+[check-id-ledger] implemented: G 87 · INV 45 · BR 116 | reservations: 11 phases, 9 ids | phase docs scanned: 68 (95 claim ids, 2517 reference ids)
+[check-id-ledger] 0 errors, 0 warning(s) — OK
+EXIT=0
+
+> erp-platform@0.1.0 docs:validate /home/z/ERP_Sys
+> python3 scripts/validate_docs.py
+
+PASS  1a. all relative links resolve
+PASS  1b. 13 extracted manifests parse with industry.* ids
+PASS  2. phase refs within 001-065 (v3.0) and canon client labels (desktop=021/android=022)
+PASS  3a. DEF-001 per-type money patterns present (API_CONVENTIONS §7)
+PASS  3b. DEF-001 ADR-0009 corrected (blanket 1,8 regex gone from money line)
+PASS  3c. DEF-004 enums registered (VAT_PLANNED_EINVOICING + FAILED)
+PASS  3d. DEF-007 permission keys follow ownership (sales.receipts / purchasing.payments in matrix)
+PASS  3e. DEF-007 no residual treasury.receipts./treasury.payments. permission keys
+PASS  3f. DEF-006 no residual CASH_BANK purpose key (outside the defect-log descriptions)
+PASS  3g. DEF-006 OPENING_EQUITY purpose registered
+PASS  3h. DEF-008 canonical machine ids in template index
+PASS  3i. DEF-009 validation-report count corrected
+PASS  3j. DEF-010 deferred balance trigger present
+PASS  3k. CD-05 marketing rule present
+PASS  3l. CD-04 login idempotency exclusion present
+PASS  3m. CD-10 status badge binding present
+PASS  3n. CD-03 tafqit present
+PASS  3o. CD-01 effect-matrix gate present
+PASS  3p. CD-11 costing-picking decoupling present
+PASS  3q. AD-17 ADR-0017 present and indexed
+PASS  3r. PHASE-052 BUSINESS_WORKFLOWS present with the engine laws
+PASS  3s. PHASE-055 public-platform canon present (the four docs + INV-040 + the catalogs)
+PASS  4a. authoritative consolidated documents exist
+PASS  4b. ADR set 0001..0021 complete
+PASS  4c. 68 phase documents present (34 baseline + 31 v3.0 + 3 v3.1)
+INFO  total markdown files under docs/: 500
+PASS  4d. EXPANSION_REGISTER present with ED-01..ED-19
+PASS  4e. six v2.0 modules present in FEATURE_CATALOG
+PASS  4f. v2.0 entities present in ENTITY_CATALOG
+PASS  4g. v2.0 decision records + ADR-0018 present and indexed
+PASS  4h. PHASE-026..034 present with 8 canonical headings
+PASS  4i. v2.0 cross-references registered (G-21..32, INV-023..26, BR-041..056, reports, perms, nav)
+PASS  8a. v3.0/v3.1 register + roadmap present (CR-01..CR-48, phases 035..068)
+PASS  8b. PHASE-035..068 present with 8 canonical headings + planned status
+PASS  8c. the three first-round audit reports + the two v3.1 layer files + the v3.2 residual file preserved under planning/gap-analysis/
+PASS  8d. v3.2 residual-layer artifacts (Layer-3 file R-01..R-15 + directive + CR-49..52 + roadmap §6.5/548)
+
+35/35 checks passed.
+EXIT=0
+
+> erp-platform@0.1.0 check:i18n-parity /home/z/ERP_Sys
+> tsx scripts/check-i18n-parity.ts
+
+== i18n key parity: ar=12267 keys, en=12267 keys ==
+ar/en catalogs at 100% key parity; no empty values.
+EXIT=0
+
+=== [2r] THE NEW DB SPEC — RE-RUN AT THE FINAL TREE STATE (the floorDiv repair in recurring-cycle.ts touched the service's own period-key math — the idempotency law re-proven at the real floor) ===
+$ cd apps/api && pnpm vitest run --config vitest.db.config.ts src/__db__/sales/recurring-invoices.db.spec.ts
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... ok
+creating subdirectories ... 
+ok
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-21 07:46:50.032 UTC [9663] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-21 07:46:50.032 UTC [9663] LOG:  listening on IPv6 address "::1", port 42645
+2026-12-21 07:46:50.032 UTC [9663] LOG:  listening on IPv4 address "127.0.0.1", port 42645
+
+2026-12-21 07:46:50.032 UTC [9663] LOG:  listening on Unix socket "/tmp/.s.PGSQL.42645"
+
+2026-12-21 07:46:50.033 UTC [9666] LOG:  database system was shut down at 2026-12-21 07:46:50 UTC
+
+2026-12-21 07:46:50.035 UTC [9663] LOG:  database system is ready to accept connections
+
+2026-12-21 07:46:57.832 UTC [9746] ERROR:  duplicate key value violates unique constraint "uq_recurring_invoice_runs_tenant_period"
+2026-12-21 07:46:57.832 UTC [9746] DETAIL:  Key (tenant_id, template_id, period_key)=(88888888-8888-8888-8888-888888888888, 01a29791-6483-7000-9dc2-9b08a653492c, 2026-02) already exists.
+2026-12-21 07:46:57.832 UTC [9746] STATEMENT:  INSERT INTO recurring_invoice_runs (id, tenant_id, created_by, template_id, period_key,
+	                                              invoice_id, outcome, error)
+	         VALUES (gen_random_uuid(), $1, NULL, $2, '2026-02', NULL, 'FAILED', 'the concurrent double-fire probe')
+
+ ✓ src/__db__/sales/recurring-invoices.db.spec.ts (3 tests) 567ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  07:46:49
+   Duration  8.68s (transform 1.48s, setup 0ms, collect 2.70s, tests 567ms, environment 0ms, prepare 53ms)
+
+2026-12-21 07:46:57.917 UTC [9663] LOG:  received fast shutdown request
+2026-12-21 07:46:57.917 UTC [9663] LOG:  aborting any active transactions
+2026-12-21 07:46:57.917 UTC [9746] FATAL:  terminating connection due to administrator command
+2026-12-21 07:46:57.917 UTC [9745] FATAL:  terminating connection due to administrator command
+2026-12-21 07:46:57.920 UTC [9663] LOG:  background worker "logical replication launcher" (PID 9669) exited with exit code 1
+
+2026-12-21 07:46:57.921 UTC [9744] FATAL:  terminating connection due to administrator command
+
+2026-12-21 07:46:57.928 UTC [9664] LOG:  shutting down
+
+2026-12-21 07:46:57.928 UTC [9664] LOG:  checkpoint starting: shutdown immediate
+
+(node:9722) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:9722) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-12-21 07:46:57.963 UTC [9664] LOG:  checkpoint complete: wrote 4359 buffers (26.6%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.022 s, sync=0.013 s, total=0.035 s; sync files=4236, longest=0.001 s, average=0.001 s; distance=42034 kB, estimate=42034 kB; lsn=0/3DEB2D8, redo lsn=0/3DEB2D8
+
+2026-12-21 07:46:57.973 UTC [9663] LOG:  database system is shut down
+
+EXIT=0
+
+=== END OF GATES — all parsed verdicts in the README (the repairs [a] TS6133 ×2 + [b] ADR-0009 ×2 disclosed + re-proven) ===
