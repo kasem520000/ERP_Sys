@@ -1,0 +1,287 @@
+=== W-331 STAGE 1 (Task 16a): ENVIRONMENTAL REPAIRS — 2026-12-21 12:35:31 UTC ===
+HEAD=c0316d17
+
+============================================================
+[A] THE CHROMIUM-1248 PROVISIONING (zatca-qr-decode)
+============================================================
+[A.1] The failing spec: apps/api/src/modules/tax/__tests__/zatca-qr-decode.spec.ts
+      Launch call: chromium.launch({ headless: true }) — playwright 1.64.1
+      (pinned at apps/api/package.json:59 "playwright": "^1.64.1";
+       pnpm-lock resolves playwright@1.64.1 → browser pin chromium_headless_shell-1248).
+[A.2] Cache state BEFORE (~/.cache/ms-playwright): chromium-1200,
+      chromium_headless_shell-1200, ffmpeg-1011 — the 1248 pin ABSENT
+      (the container-purge law: the fresh container carries the older 1200).
+[A.3] REPRO (RED, verbatim):
+      Error: browserType.launch: Executable doesn't exist at
+      /home/z/.cache/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux64/chrome-headless-shell
+      → Test Files 1 failed (1) · Tests 3 skipped (3) — fails in beforeAll
+        at spec line 28:28, before any test runs.
+[A.4] PROVISION: cd apps/api && pnpm exec playwright install chromium-headless-shell
+      → chromium_headless_shell-1248 downloaded to ~/.cache/ms-playwright
+        (ffmpeg-1013 came along; cache now: chromium-1200, chromium_headless_shell-1200,
+         chromium_headless_shell-1248, ffmpeg-1011, ffmpeg-1013).
+[A.5] VERIFY (GREEN, parsed verdict):
+      ✓ src/modules/tax/__tests__/zatca-qr-decode.spec.ts (3 tests) 1319ms
+      Test Files 1 passed (1) · Tests 3 passed (3)
+[A] CLOSED — the 1248 pin re-provisioned, matching the spec's
+    chromium.launch({ headless: true }) call verbatim (the W-315 [f] precedent).
+
+============================================================
+[B] THE DI-METADATA APPMODULE-BOOT FIX (full-AppModule DB-spec crash)
+============================================================
+[B.1] REPRO (verbatim, cd apps/api; pnpm vitest run --config
+      vitest.db.config.ts src/__db__/crm/contracts.spec.ts):
+      [Nest] ERROR [ExceptionHandler] UndefinedDependencyException [Error]:
+      Nest can't resolve dependencies of the SupplierInvoiceService
+      (AuditService, ?, +, +, +, +, SupplierPrepaidRoutingService). Please
+      make sure that the argument at index [1] is available in the current
+      module.
+      → worker death ERR_IPC_CHANNEL_CLOSED, EXIT=1 (the W-327 disclosure's
+        identical crash, re-proven live here at HEAD c0316d17).
+[B.2] ROOT-CAUSE INVESTIGATION (probe specs run under BOTH configs):
+      PROBE supplier.SupplierInvoiceService / posting.PostingService /
+      contract.ContractService → design:paramtypes = undefined under BOTH
+      vitest.config.ts AND vitest.db.config.ts — the metadata is absent for
+      EVERY class in BOTH pipelines (the unit suite only passes because no
+      unit spec boots the full AppModule; its constructions are manual and
+      its DI sites carry explicit @Inject — the W-226 house law).
+      WHY: the vitest 3.2.7 → vite 7.3.7 TS transform NEVER passes
+      emitDecoratorMetadata to esbuild — TWO code-level facts, verified in
+      the installed dist source:
+      (1) vite 7.3.7 transformWithEsbuild builds tsconfigRaw from a
+          whitelist ("meaningfulFields") that carries experimentalDecorators
+          but NOT emitDecoratorMetadata — esbuild (0.28.2) DOES emit
+          design:paramtypes when told (verified by direct transform calls),
+          vite just never tells it;
+      (2) vitest 3.2.7's own config layer (cli-api dist, the "vitest" +
+          "vitest:project" plugins) REBUILDS the esbuild option keeping
+          only `target` — any user esbuild/tsconfigRaw option set in the
+          config is discarded at BOTH rebuild sites (verified empirically:
+          a config plugin that lands tsconfigRaw into the final resolved
+          config STILL produced metadata-less transforms; the only value
+          preserved verbatim is `esbuild: false`).
+      The services on the AppModule graph that still carry PLAIN-type
+      constructor params (SupplierInvoiceService indices 1-5 — posting,
+      numbering, resolver, matching, withholding — the PHASE-011 legacy
+      shape, all its specs construct it manually) then die at DI
+      resolution inside NestFactory.create(AppModule) — the crm DB specs'
+      beforeAll boots the FULL AppModule (the HTTP smoke section), so the
+      whole file dies before any test runs.
+      THE OLD-CONTAINER MYSTERY (disclosed): the W-226/W-298/W-315 sweeps
+      ran these SAME specs (same vitest 3.2.7 + vite 7.3.7 + plain-param
+      services) GREEN on the pre-purge container — the metadata must have
+      been provided there by some container-local state not recoverable
+      now (no committed config, no patch, no env var in any sweep script);
+      the fresh container (this one, the standing container-purge law)
+      runs the deterministic no-metadata behavior described above. The fix
+      below makes the pipeline correct BY CONSTRUCTION regardless.
+[B.3] THE FIX — the pipeline-level repair, three files:
+      apps/api/vitest.decorator-metadata.ts (NEW): a shared vite plugin —
+      TypeScript's own transpileModule (typescript ^5.9.3, already the
+      package's devDependency — ZERO new deps, no lockfile change) as the
+      TS transform, with the tsconfig's exact decorator semantics
+      (experimentalDecorators + emitDecoratorMetadata +
+      useDefineForClassFields:false, module ESNext/target ES2022 for the
+      ESM dev pipeline) — the SAME metadata tsc compiles into the
+      production artifact (main.ts/AppModule boot fine under the built
+      dist; the test pipeline now matches it).
+      vitest.config.ts / vitest.db.config.ts / vitest.db-min.config.ts:
+      `esbuild: false` (the one option vitest preserves verbatim) +
+      `plugins: [decoratorMetadataTransform()]` — vite:esbuild is replaced
+      by the metadata-carrying TS transform at the pipeline level. NOT a
+      per-spec workaround, NOT a deletion, NOT a skip.
+
+============================================================
+[B.4] VERIFY RUN 1 (Task 16b, 2026-12-21 13:07 UTC) — the fix's own
+      targets: FIRST RUN RED (a DIFFERENT, DEEPER crash class — the
+      metadata now FLOWS), repaired in the same increment, re-proven GREEN.
+============================================================
+[B.4.1] The command: cd apps/api && pnpm vitest run --config
+      vitest.db.config.ts src/__db__/crm/contracts.spec.ts
+      src/__db__/crm/billing.spec.ts src/__db__/crm/deferral.spec.ts
+      FIRST RUN (verbatim verdict): EXIT=1, worker death
+      ERR_IPC_CHANNEL_CLOSED — [Nest] ERROR [ExceptionHandler]
+      UnknownDependenciesException [Error]: Nest can't resolve
+      dependencies of the TaxCalendarService (AuditService, ?). Please
+      make sure that the argument InboxService at index [1] is available
+      in the TaxModule module. → EXIT=1, WALL=34s.
+      THE READING (the fix WORKS — the crash CHANGED CLASS): the
+      pre-fix crash was UndefinedDependencyException on SupplierInvoiceService
+      with `?` placeholders (metadata absent → Nest's @Inject overlay
+      sparse-filled holes); the post-fix crash NAMES the class at the
+      failing index — design:paramtypes now carries real class
+      references, SupplierInvoiceService RESOLVED (boot proceeded past
+      it), and the boot now dies at a GENUINE latent app-code DI gap:
+      TaxCalendarService (PHASE-054 W-71, 2026-12-03) declares a
+      plain-type `inbox: InboxService` constructor param, but TaxModule
+      imports [AccountingModule, AuditModule, FilesModule] ONLY
+      (DEPENDENCY_RULES §2) — InboxService lives in NotificationsModule
+      and was NEVER resolvable. The production tsconfig carries
+      emitDecoratorMetadata:true (apps/api/tsconfig.json:7) — the
+      production dist has had the SAME unbootable AppModule since W-71;
+      the full-AppModule DB specs (the only detector) have been
+      dead-at-DI since the W-327-era crash, masking it. The audit
+      (scan-plain-di-params.js — every constructor param without @Inject
+      across src/modules, 417 params): the tax-module siblings ALL
+      construct InboxService MANUALLY (submissions/registry-service.ts:41
+      `private readonly inbox = new InboxService();` — the module's own
+      precedent, InboxService being stateless).
+[B.4.2] REPAIR 1 (the TaxCalendarService wiring): the inbox CONSTRUCTED,
+      not injected — the registry-service sibling precedent verbatim:
+      `private readonly inbox = new InboxService();` replacing the
+      plain constructor param (constructor keeps only
+      @Inject(AuditService)); the spec's manual construction call
+      narrowed to match (tax-calendar.db.spec.ts:92). Dated note at both
+      sites.
+[B.4.3] RE-PROBE: STILL RED — the boot proceeded FURTHER and surfaced the
+      NEXT latent gap (the CardsService class): UnknownDependenciesException
+      on CardsService (treasury) — index [1] "appears to be undefined at
+      runtime": cards-service.ts imports ExpenseService with
+      `import type` — a type-only import is ERASED at emit, so
+      design:paramtypes[1] = undefined even with emitDecoratorMetadata
+      (the classic elided-import signature). The treasury module DOES
+      provide ExpenseService — the wiring exists; only the import kind
+      was wrong. Audit finding: of the 28 import-type-plain-param sites,
+      ALL other A-class candidates are useFactory/useValue/manual
+      contexts Nest never DI-resolves (analytics services, workflow
+      services, sync handlers, the PushChannelService factory) —
+      cards-service is the ONLY provider-registered one.
+[B.4.4] REPAIR 2 (the CardsService import): `import type { ExpenseService }`
+      → a VALUE import (the tax-provision-service precedent — plain param
+      + value import + module-provided class resolves by class token).
+      One keyword; dated note at the site.
+[B.4.5] RE-PROBE 2: the DI boot now FULLY SUCCEEDS (the whole AppModule
+      instantiates; the first failure moved past DI into the init hooks) —
+      surfacing a THIRD, DI-independent latent bug: ReportingModule
+      onModuleInit throws ContractValidationError "report contract
+      registry failed validation: 3 contract problems: report
+      'accounting.deferred-prepaid-balances' requires unknown permission
+      'accounting.allocation.read' (matrix §12 rule); report
+      'sales.recurring-billing-register' requires unknown permission
+      'sales.recurring.manage' (matrix §12 rule); report
+      'sales.rpo-disclosure' requires unknown permission
+      'sales.contract-balances.read' (matrix §12 rule)".
+      THE ROOT CAUSE (the W-189 boot-set-lag class, the FOURTH
+      occurrence in the ledger): the W-330 commit (c0316d17 — the
+      current HEAD) added the three 068 report contracts but did NOT
+      extend the boot-validation copy KNOWN_PERMISSION_KEYS in
+      reporting.module.ts. All three keys ARE real, live matrix keys
+      (route-permissions.ts: accounting.allocation.read ×12 routes ·
+      sales.recurring.manage ×11 · sales.contract-balances.read ×4 —
+      and the unit-side known-set copies already carry them; only the
+      boot copy lagged). Every prior occurrence (W-111, W-179/185,
+      W-295) was repaired the same way: extend the boot copy in the
+      same increment. NOTE THE MASKING: at W-330 no full-AppModule boot
+      could reach this init hook — they all died earlier at the DI
+      crash — so the lag was invisible at its own gates.
+[B.4.6] REPAIR 3 (the reporting boot set): the three keys added to
+      KNOWN_PERMISSION_KEYS with the dated PHASE-068 note (the W-295
+      precedent verbatim). NO new keys — the matrix already carries all
+      three.
+[B.4.7] FINAL RUN 1 (verbatim, the fix's own targets — GREEN):
+      ✓ src/__db__/crm/contracts.spec.ts (20 tests) 25970ms
+      ✓ src/__db__/crm/billing.spec.ts (12 tests) 1782ms
+      ✓ src/__db__/crm/deferral.spec.ts (7 tests) 1032ms
+      Test Files  3 passed (3) · Tests 39 passed (39) — EXIT=0, WALL=40s
+      (the pre-fix crash itself took 34s without completing one test).
+
+============================================================
+[B.5] VERIFY 2 — the no-regression DB checks (verbatim, GREEN):
+      ✓ src/__db__/accounting/accrual-goldens.db.spec.ts (8 tests) 789ms
+      ✓ src/__db__/isolation/accrual-family-rls.db.spec.ts (7 tests) 564ms
+      Test Files  2 passed (2) · Tests 15 passed (15)
+      → the goldens 8/8 + the RLS 7/7 (expected 7/7 + 8/8) — EXIT=0, WALL=13s.
+
+============================================================
+[B.6] VERIFY 3 — the unit-pipeline no-regression (the unit config also
+      changed; verbatim, GREEN):
+      ✓ src/modules/accounting/__tests__/allocation-schedule.spec.ts (31 tests) 27ms
+      ✓ src/modules/localization/__tests__/jofotara.spec.ts (17 tests) 15ms
+      ✓ src/modules/sales/__tests__/recurring-invoices.spec.ts (17 tests) 1692ms
+      Test Files  3 passed (3) · Tests 65 passed (65)
+      → 31 + 17 + 17 (expected 31/17/17) — EXIT=0, WALL=6s.
+
+============================================================
+[B.7] VERIFY 4 — the db-min config: N/A for a natural suite. `grep -rn
+      "db-min" apps/api/package.json package.json turbo.json` → ZERO
+      matches; a full-repo search (node_modules/audit-evidence excluded)
+      also finds ZERO references — vitest.db-min.config.ts has NO
+      standalone script and no caller anywhere (it is the PHASE-034-era
+      diagnostic config: the same __db__ include but the stub-setup
+      instead of the real PG boot — the repair author's own
+      config-plumbing probe). The root test:db wiring: package.json →
+      `turbo run test:db` → apps/api `vitest run --config
+      vitest.db.config.ts` (the FULL config, not db-min). SMOKE
+      (config loads + the plugin wires in under the db-min path):
+      `pnpm vitest run --config vitest.db-min.config.ts --passWithNoTests`
+      + a no-match filter → EXIT=0, the config accepted, the plugin
+      loaded clean. The transform's own behavior is proven by [B.4.7]
+      (the db config) + [B.6] (the unit config) — the same plugin
+      instance both times.
+
+============================================================
+[B.8] THE TIMING NOTE (the esbuild:false trade-off — the measured A/B):
+      The transform's per-file cost, measured on the 65-test unit trio
+      through both pipelines (the temp pre-fix-shape config vs the
+      repaired config, both runs twice): esbuild ~4.21s (4210ms/4205ms)
+      vs transpileModule ~6.0s (6031ms/5945ms) — ≈ +1.8s per micro-run
+      (≈1.4× on a transform-dominated run; ~2s of each is vitest
+      startup). At the DB-suite scale the dominant costs are the
+      embedded-PG boot + the full-AppModule boot + the migrations —
+      the three-spec run 1 finished in 40s vs the pre-fix CRASH at 34s
+      (the crash completed nothing). NO >2× degradation observed
+      anywhere in this verification; disclosure only — the sweep runs
+      sequentially regardless, and the typecheck note below is the same
+      class. KNOWN and unchanged: tsc's own typecheck run needs the
+      house heap-4096 shape (NODE_OPTIONS=--max-old-space-size=4096 →
+      EXIT=0; the default 2GB heap OOMs — the pre-existing W-330
+      "heap-4096 typecheck shape" disclosure, NOT a regression of
+      this fix: re-proven EXIT=0 at 4096).
+
+============================================================
+[B.9] THE REPAIRED-FILES RE-PROOFS (the honest no-regression on the
+      files this verification had to touch — all GREEN, verbatim):
+      ✓ src/__db__/tax/tax-calendar.db.spec.ts (4 tests) 581ms
+      ✓ src/__db__/treasury/cards.db.spec.ts (6 tests) 263ms
+      → Test Files 2 passed (2) · Tests 10 passed (10), EXIT=0
+      ✓ src/modules/reporting/__tests__/reporting-unit.spec.ts (42 tests) 89ms
+      ✓ src/modules/reporting/__tests__/report-pack-wiring.spec.ts (5 tests) 7ms
+      → Test Files 2 passed (2) · Tests 47 passed (47), EXIT=0
+      eslint on ALL touched files (the 4 sources + the 3 configs + the
+      plugin): EXIT=0, zero findings.
+
+============================================================
+[B] FINAL VERDICT — CLOSED GREEN. The DI-metadata transform fix is
+    CORRECT and COMPLETE as a pipeline repair (the post-fix crash class
+    proved the metadata now flows: real class tokens in every
+    design:paramtypes). Its verification surfaced THREE latent
+    full-AppModule-boot bugs — none caused BY the fix, all PRE-EXISTING
+    at HEAD c0316d17 and equally present in the production dist's
+    compiled output (the production tsconfig emits the same metadata):
+    (1) TaxCalendarService's unresolvable InboxService DI param (W-71
+    authoring), (2) CardsService's import-type-elided ExpenseService
+    token (the metadata-undefined class), (3) the W-330 reporting
+    boot-set lag (the W-189 class, fourth occurrence) — each repaired
+    minimally in the same increment (the module's own precedents
+    followed), each re-proven, and the fix's own targets now GREEN:
+    the three previously-crashing full-AppModule specs 39/39 + the RLS
+    7/7 + the goldens 8/8 + the unit families 31/17/17 + the repaired
+    families 4/6/42/5 — all through the repaired pipeline.
+
+=== STATE SUMMARY (Task 16b close, 2026-12-21 13:25 UTC) ===
+HEAD=c0316d17 (pre-commit; the stage-1b commit follows immediately)
+Working tree (10 paths): the stage-1 repair set + the stage-1b verification
+repairs — apps/api/vitest.decorator-metadata.ts (NEW plugin) · vitest.config.ts
++ vitest.db.config.ts + vitest.db-min.config.ts (esbuild:false + the plugin) ·
+src/modules/tax/application/tax-calendar-service.ts + its spec (the inbox
+CONSTRUCTED — the registry-service precedent) ·
+src/modules/treasury/application/cards-service.ts (the value import) ·
+src/modules/reporting/reporting.module.ts (the 3 boot-set keys — the W-189
+class repair) · audit-evidence/phase068-w331/ (this log + the
+scan-plain-di-params.js audit script).
+[A] chromium_headless_shell-1248 — CLOSED GREEN (the zatca-qr-decode 3/3).
+[B] the DI-metadata transform — CLOSED GREEN (this section; 3 follow-on
+    latent boot bugs repaired in the same increment, all disclosed).
+NEXT: the commit + push (all verifications green), then stage 2 (the
+sequential sweep over the DB + unit batteries — the timing disclosure
+[B.8] rides along). NOT production approval — تسليم لا قبول.

@@ -3,7 +3,6 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { ACTOR, setupAccountingFixture, su, withTenant } from "../accounting/fixtures";
 import { AuditService } from "../../modules/audit/api/audit";
 import { DrizzleAuditStore } from "../../modules/audit/infrastructure/drizzle-audit.store";
-import { InboxService } from "../../modules/notifications/application/inbox-service";
 import { TaxCalendarService } from "../../modules/tax/application/tax-calendar-service";
 
 /**
@@ -89,7 +88,9 @@ beforeAll(async () => {
   novemberPeriodId = rows.rows[0]!.id;
   decemberPeriodId = decemberRows.rows[0]!.id;
   const audit = new AuditService(new DrizzleAuditStore());
-  calendar = new TaxCalendarService(audit, new InboxService());
+  // PHASE-068 (W-331): the service constructs its own (stateless) inbox —
+  // the registry-service precedent; the constructor takes only the audit.
+  calendar = new TaxCalendarService(audit);
 });
 
 afterAll(async () => {

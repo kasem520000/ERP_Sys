@@ -333,6 +333,23 @@ const KNOWN_PERMISSION_KEYS: ReadonlySet<string> = new Set([
   // catalog but not this boot copy; repaired + re-proven in the SAME
   // increment).
   "ifrs.disclosures.read",
+  // PHASE-068 (W-331 — stage 1, dated 2026-12-21; the W-189 boot-set-lag
+  // class AGAIN, caught by the DI-metadata repair's own verification): the
+  // THREE 068/W-330 accrual-family contracts (accounting.deferred-
+  // prepaid-balances · sales.recurring-billing-register · sales.rpo-
+  // disclosure) ride the existing seeded keys — accounting.allocation.read
+  // (the /accounting/allocation reads) · sales.recurring.manage (the
+  // /sales/recurring-invoices family) · sales.contract-balances.read (the
+  // /sales/contract-balances reads) — but W-330 added the contracts
+  // WITHOUT extending this boot copy (every full-AppModule boot had been
+  // dying at the W-327 DI crash BEFORE this init hook could fire, so the
+  // lag stayed masked; the DI-metadata transform's verification is the
+  // first boot to reach this validation since W-330). NO new keys — the
+  // matrix already carries all three; repaired + re-proven in the SAME
+  // increment, the W-295 precedent verbatim.
+  "accounting.allocation.read",
+  "sales.recurring.manage",
+  "sales.contract-balances.read",
 ]);
 
 @Module({

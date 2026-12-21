@@ -4,7 +4,12 @@ import { ownTenantBaseCurrency } from "../../../infra/settings/setting-reader";
 import { AuditService } from "../../audit/api/audit";
 import * as treasuryStore from "../infrastructure/treasury.store";
 import * as store from "../infrastructure/spend.store";
-import type { ExpenseService } from "./expense-service";
+// PHASE-068 (W-331 — dated 2026-12-21, the DI-metadata environmental
+// repair's follow-on): a VALUE import, not `import type` — the restored
+// design:paramtypes needs the runtime class reference; a type-only import
+// erases it and the metadata emits undefined (the boot crash the crm DB
+// specs surfaced). ExpenseService is a treasury-module provider.
+import { ExpenseService } from "./expense-service";
 import {
   CorporateCardInputInvalidError,
   CorporateCardNotFoundError,

@@ -65,9 +65,19 @@ const LADDER: readonly {
 
 @Injectable()
 export class TaxCalendarService {
+  // PHASE-068 (W-331 — dated 2026-12-21, the DI-metadata environmental
+  // repair's follow-on): the inbox is CONSTRUCTED, not injected — the
+  // module's own sibling precedent (submissions/registry-service — TaxModule
+  // deliberately imports accounting/audit/files ONLY, DEPENDENCY_RULES §2,
+  // so InboxService was never resolvable here; the plain-type constructor
+  // param was a latent DI break surfaced by the restored
+  // design:paramtypes — the production dist carries the same metadata and
+  // would refuse the boot identically). InboxService is stateless (the
+  // ambient tenant context carries the store handle).
+  private readonly inbox = new InboxService();
+
   constructor(
     @Inject(AuditService) private readonly audit: AuditService,
-    private readonly inbox: InboxService,
   ) {}
 
   async listDefinitions(): Promise<store.TaxCalendarRow[]> {
