@@ -1,0 +1,110 @@
+=== PHASE-068 OPEN — the PHASE-067 closure verification (the owner's dispatch clause 1), performed 2026-12-21, HEAD f9002eef ===
+Date: 2026-12-21 03:39 UTC · Container: fresh (the /home/z/ERP_Sys clone re-provisioned from the remote; node v24.23.0; pnpm 9.15.9 via the corepack packageManager shim at ~/.local/bin, PATH-exported in ~/.bashrc; `pnpm install --frozen-lockfile` COMPLETED at this plan wave — Done in 24.4s using pnpm v9.15.9 — so the fast CLIs run BELOW, the W-301 honest deviation NOT repeated)
+
+=== 1. THE WAVE LEDGER — the SEVENTEEN PHASE-067 commits W-301…W-317 (git log --oneline -17; the one-line subjects truncated at 190 CHARS, UTF-8-safe — the full messages live in the git history itself) ===
+f9002eef PHASE-067 W-317 (the closure, step 2 — the program's last step) — THE ARCHIVE + THE TAG (OA-07, FLAT, COMMIT_HASH FIRST, additive-only, byte-verified, EXCLUDING every standing zip)
+1c970de7 PHASE-067 W-316 (the closure, step 1 — the triple flip + the docs canon): THE COMPLETION REPORT + THE TRIPLE FLIP — (1) THE COMPLETION REPORT docs/implementation/phases/reports/PHASE-067-COM
+70b71729 PHASE-067 W-315 (T-13 — the full local gates): THE FULL LOCAL GATES AT THE CHAIN-266/528-TABLE HEAD — THE 067 STANDING SET STANDALONE-FIRST (38 suites · 371 tests) + THE TWENTY STANDING ISOL
+b98f26ad PHASE-067 W-314 (T-13 — the goldens + the BRs): THE FOUR OWNERSHIP GOLDENS G-85…G-88 + THE THREE BRs BR-114…BR-116 — THE CANON ROWS BINDING ATOMIC WITH THEIR WRITER (D-11 — لا كتابة خارجها)
+0862fe7a PHASE-067 W-313 (T-12 — the web workspace): THE OWNERSHIP & STRUCTURED-REPORTING CONSOLE SECTION — THE TWENTIETH GROUP (NAV_ITEMS 219 → 226 · NAV_GROUPS 19 → 20)
+9c1f1e30 PHASE-067 W-312 (T-11 — the disclosure contracts): THE IFRS-OWNERSHIP DISCLOSURE PACK — THE FIVE REPORT CONTRACTS (THE REGISTRY 169 → 174, THE WINDOW 70 → 75)
+01974ebd PHASE-067 W-311 (T-10 — the XBRL layer): THE TAXONOMY MAPPING + THE TAGGED-FACT GENERATION + THE VALIDATION REPORT + THE EXPORT BLOCKED ON FAILING FACTS (D-09/BR-116)
+e07f4898 PHASE-067 W-310 (T-09 — the NCI register): THE OWNERSHIP REGISTER OVER THE GROUP_ENTITIES ADDITIVE COLUMNS (D-10) + THE NCI SHARE OF PROFIT AND EQUITY
+8f31dfaf PHASE-067 W-309 (T-08 — the hyperinflation mode): THE INDEX SERIES REGISTER + THE VERIFIED-DESIGNATION GATE (D-08/BR-115) + THE NET-MONETARY GAIN/LOSS POSTING
+fd36464f PHASE-067 W-308 (T-07 — the actuarial assumptions): THE VERSIONED SOURCED REGISTER (D-05) + THE APPEND-ONLY RUN HISTORY (D-03) + THE ±SENSITIVITY DISCLOSURE
+3ae30033 PHASE-067 W-307 (T-06 — the DB plans): THE BENEFIT-FORMULA REGISTER + THE NET-DB-LIABILITY COMPUTATION (the G-87 service/interest/remeasurement shapes)
+b2de65b6 PHASE-067 W-306 (T-05 — the SBP plans/grants): THE EQUITY + CASH-SETTLED FAMILIES + THE VESTING LADDER OVER THE 068 SEAM WITH THE MANUAL FALLBACK (D-06)
+7ed0af20 PHASE-067 W-305 (T-04 — the contingent consideration): THE ACQUISITION-DATE FAIR VALUE + THE IFRS 3.32 EQUITY-CLASS-NEVER-REMEASURED LAW
+7e5bfc7a PHASE-067 W-304 (T-03 — the combination posting engine): THE NET-IDENTIFIABLE-ASSETS FOLD → THE GOODWILL/BARGAIN LANDING (D-07) + THE CONSOLIDATION ENTRY (D-10/INV-026) + THE BR-114 GATE
+6ad144be PHASE-067 W-303 (T-02 — the combination workflow): THE IFRS 3 HEADER + THE PPA WORKSHEET + THE SoD APPROVAL FLOOR
+84bf8c43 PHASE-067 W-302 (T-01 — the foundation): THE SIX SLOTS 0260…0265 — THE ELEVEN IFRS-OWNERSHIP TABLES + THE GROUP_ENTITIES ADDITIVE COLUMNS + THE NINE KEYS + THE TWO FLAGS
+98dd12e1 PHASE-067 W-301 (T-00 — the master plan, the plan-first protocol): THE PLAN + THE PHASE-066 CLOSURE VERIFICATION
+--> the SEVENTEEN PHASE-067 wave commits W-301 98dd12e1 (T-00 the master plan) -> W-302 84bf8c43 (T-01 the foundation) -> W-303 6ad144be (the combination workflow) -> W-304 7e5bfc7a (the combination posting engine) -> W-305 7ed0af20 (the contingent consideration) -> W-306 b2de65b6 (the SBP plans/grants) -> W-307 3ae30033 (the DB plans) -> W-308 fd36464f (the actuarial assumptions) -> W-309 8f31dfaf (the hyperinflation mode) -> W-310 e07f4898 (the NCI register) -> W-311 01974ebd (the XBRL layer) -> W-312 9c1f1e30 (the disclosure contracts) -> W-313 0862fe7a (the web workspace) -> W-314 b98f26ad (the goldens + the BRs) -> W-315 70b71729 (the full local gates) -> W-316 1c970de7 (the closure, step 1) -> W-317 f9002eef (the closure, step 2 — the archive + the tag) ALL PRESENT; HEAD = f9002eef056355c8f5db005214559e17faa93eb0
+
+=== 2. THE TAG = THE HEAD + THE TREE INTEGRITY ===
+$ git ls-remote origin main refs/tags/phase/067
+f9002eef056355c8f5db005214559e17faa93eb0	refs/heads/main
+649ae6ff212b0d378ac432193816c802685ebe14	refs/tags/phase/067   (the annotated tag object; its peeled commit below)
+$ git rev-parse main refs/tags/phase/067^{}
+f9002eef056355c8f5db005214559e17faa93eb0
+f9002eef056355c8f5db005214559e17faa93eb0
+$ git status --short   (the delivered tree — this wave own new evidence dir is git-ignored nowhere; at capture time the only porcelain lines are this wave's own files, the expected W-301-precedent class)
+$ git fsck --no-dangling
+fsck exit code: 0 (zero output above = clean — no dangling, no corruption)
+--> refs/heads/main = the peeled refs/tags/phase/067 = f9002eef056355c8f5db005214559e17faa93eb0 = the local HEAD; fsck clean; the tree clean apart from this wave's own evidence envelope (the W-301 precedent: the plan envelope rides its own commit)
+
+=== 3. THE ARCHIVE VERIFIED ON DISK (OA-07 — python3 zipfile, the W-317 builder's own verification tool) ===
+$ python3 - <<'EOF'
+import zipfile, os
+p = "ERP_PLATFORM_PHASE067.zip"
+size = os.path.getsize(p)
+z = zipfile.ZipFile(p)
+names = z.namelist()
+first = names[0]
+first_content = z.read(first).decode()
+dir_entries = [n for n in names if n.endswith('/')]
+print(f"file_size={size}")
+print(f"total_members={len(names)}")
+print(f"first_member={first}")
+print(f"first_member_content={first_content!r}")
+print(f"directory_entries={len(dir_entries)}")
+methods = set(i.compress_type for i in z.infolist())
+print(f"compress_types={sorted(methods)}")
+print(f"zip_comment={z.comment!r}")
+EOF
+file_size=46741338
+total_members=10155
+first_member=COMMIT_HASH
+first_member_content='1c970de7b07257bea00c07c43e82fb2f88c7a1c7\n'
+directory_entries=0
+compress_types=[8]
+zip_comment=b''
+--> 10,155 members · 46,741,338 bytes (46.7 MB) · the FIRST member COMMIT_HASH = 1c970de7b07257bea00c07c43e82fb2f88c7a1c7 (the W-316 closure head, verified FIRST — the OA-07 law) · ZERO directory entries (FLAT) · every member compress_type=8 (ZIP_DEFLATED per explicit ZipInfo entry) · no zip comment · the THIRTY-FOURTH standing zip (034_FINAL…067) — أرشفة الأرشيف ممنوعة
+
+=== 4. THE COMPLETION REPORT + THE EVIDENCE ENVELOPES + THE ID_LEDGER ===
+$ wc -l docs/implementation/phases/reports/PHASE-067-COMPLETION.md
+140 docs/implementation/phases/reports/PHASE-067-COMPLETION.md
+$ ls audit-evidence/ | grep -c phase067-
+17
+$ ls *.zip | wc -l
+34
+$ grep -n "PHASE-068" docs/planning/ID_LEDGER.md
+64:| PHASE-068 | — | — | — | none claimed |
+--> the completion report present (140 lines): the cumulative wave ledger W-301…W-317 with every commit, the NINE acceptance criteria ALL CLOSED with every mandated walkthrough grounded in the W-315 e-part logs e36–e45, the honesty record (the seven catches each repaired + re-proven in the same increment), the handoff §5; the ID_LEDGER's PHASE-068 row still reads "none claimed" — the claims bind at their writer waves (D-08: G-89…G-93 + BR-117…BR-120, NO INV, لا كتابة خارجها); SEVENTEEN evidence envelopes phase067-plan + phase067-w302…phase067-w317; the standing zips THIRTY-FOUR (034_FINAL…067) all untouched
+
+=== 5. THE TRIPLE FLIP CONFIRMED (the closure record on disk) ===
+$ head -5 docs/handoff/CURRENT_STATE.md | sed -n "5p"
+> **PHASE-067 (2026-12-19…20) — IFRS Advanced Compliance II — Business,
+$ sed -n "3p" docs/handoff/CHANGELOG.md
+- 2026-12-20 — **PHASE-067 COMPLETE — IFRS ADVANCED COMPLIANCE II (BUSINESS
+$ grep -c "PHASE-068 next-eligible" docs/handoff/NEXT_ACTION.md
+2
+$ sed -n "781,782p" docs/planning/IMPLEMENTATION_STATUS.md
+| [PHASE-067](…) | … COMPLETE — DELIVERED 2026-12-19…20 (W-301…W-315 …) |
+| [PHASE-068](../implementation/phases/PHASE-068.md) | Accrual Engine, Revenue Recognition & Recurring Commerce *(v3.1)* | 3 / 14 | 053 | NOT_STARTED — PLANNED |
+--> CURRENT_STATE.md the 067 COMPLETE header section · CHANGELOG.md the top entry PHASE-067 COMPLETE · NEXT_ACTION.md PHASE-068 next-eligible (the v3.1 disposition, both planes) · IMPLEMENTATION_STATUS.md row 781 PHASE-067 COMPLETE — the triple flip verified; row 782 PHASE-068 NOT_STARTED — PLANNED (the flip to IN_PROGRESS rides THIS W-318 wave, the owner's own dispatch)
+
+=== 6. THE FAST GATES AT THE DELIVERED HEAD (the W-301 precedent's honest deviation CLOSED this time — pnpm install completed at this wave, so the fast CLIs ran live) ===
+$ pnpm docs:validate  (tail)
+35/35 checks passed.
+EXIT=0
+$ pnpm check:id-ledger  (tail)
+[check-id-ledger] implemented: G 87 · INV 45 · BR 116 | reservations: 11 phases, 0 ids | phase docs scanned: 68 (95 claim ids, 2517 reference ids)
+[check-id-ledger] 0 errors, 0 warning(s) — OK
+EXIT=0
+$ pnpm check:permissions-drift  (tail)
+[permissions-drift] OK — matrix 503 keys, seed 503 keys
+EXIT=0
+$ pnpm check:i18n-parity  (tail)
+== i18n key parity: ar=12267 keys, en=12267 keys ==
+ar/en catalogs at 100% key parity; no empty values.
+EXIT=0
+$ pnpm check:mobile-i18n  (tail)
+== mobile i18n parity: ar=371 keys, en=371 keys ==
+ar/en mobile catalogs at 100% key parity; no empty values.
+EXIT=0
+--> ALL FIVE FAST GATES GREEN at the delivered head f9002eef — docs:validate 35/35 · id-ledger 0 errors (G 87 · INV 45 · BR 116) · drift 503 = 503 · i18n 12,267 = 12,267 · mobile 371 = 371 (the W-315 full-gates envelope audit-evidence/phase067-w315/ remains the standing evidence for the DB sweep 7,474 GREEN + the battery 4,580/448 files + typecheck/lint 8/8 + every CLI — not re-run at plan time, the standing law: the full battery rides the phase's own gates waves)
+
+=== VERDICT ===
+VERDICT: PHASE-067 delivered without errors or gaps; the phase opens on f9002eef = the tag phase/067.
+PHASE-068 (CR-44 — the Accrual Engine, Revenue Recognition & Recurring Commerce, the LAST v3.1 phase) starts at this W-318 wave: the master plan agent-ctx/PHASE-068-MASTER-PLAN.md + the wave ledger W-318…W-333 + the flips (the IMPLEMENTATION_STATUS 068 row → IN_PROGRESS · the phase-doc header → IN_PROGRESS — the owner's dispatch received, never auto-started).

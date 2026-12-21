@@ -1,6 +1,6 @@
 # PHASE-068 — Accrual Engine, Revenue Recognition & Recurring Commerce
 
-> **Status:** NOT_STARTED — PLANNED (Blueprint v3.1) · **Wave:** 3 / Stage 14 · **Register:** [CR-44](../../planning/COMPLETENESS_REGISTER.md)
+> **Status:** IN_PROGRESS — OPENED 2026-12-21 (W-318, the owner's dispatch received; the PHASE-067 closure verified first: delivered without errors or gaps at the tag head `f9002eef` [audit-evidence/phase068-plan/verification-067-closure.log]; the master plan `agent-ctx/PHASE-068-MASTER-PLAN.md` — the wave ledger W-318…W-333) · **Wave:** 3 / Stage 14 · **Register:** [CR-44](../../planning/COMPLETENESS_REGISTER.md)
 > **Evidence base:** [gap-analysis/GAP_ANALYSIS_LAYER1_23_GAPS.md](../../planning/gap-analysis/GAP_ANALYSIS_LAYER1_23_GAPS.md) (L1-01…L1-05 residuals, L1-15, L1-16) · [gap-analysis/GAP_ANALYSIS_LAYER2_IFRS_ADVANCED.md](../../planning/gap-analysis/GAP_ANALYSIS_LAYER2_IFRS_ADVANCED.md) (L2-14, L2-17) · [COMPLETENESS_ROADMAP.md](../../planning/COMPLETENESS_ROADMAP.md) §3/§6.5
 
 ## 1. Phase Overview
