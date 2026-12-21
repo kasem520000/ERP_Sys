@@ -85,7 +85,10 @@
  * family's three routes, the dated note at the rows; the standing
  * count pin re-anchored in the SAME increment) → 1,987 (W-323 — the
  * prepaid coverage balances read, the dated note at the row; the
- * standing count pin re-anchored in the SAME increment).
+ * standing count pin re-anchored in the SAME increment) → 1,994
+ * (W-324 — the accrual auto-reversal family's seven routes, the dated
+ * note at the rows in route-permissions.ts; the standing count pin
+ * re-anchored in the SAME increment).
  */
 import {
   Body,

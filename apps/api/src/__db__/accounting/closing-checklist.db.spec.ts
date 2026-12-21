@@ -175,12 +175,12 @@ beforeAll(async () => {
 });
 
 describe("PP-09 — the checklist drives the close", () => {
-  it("the create act seeds the template (ten reconciliation kinds + five process reviews — the W-197 G-78 gift-card item the fourth + the W-293 going-concern assessment item the fifth, all blocking); the console read overlays the LIVE state; the one-plan-per-period floor refuses a second plan", async () => {
+  it("the create act seeds the template (ten reconciliation kinds + six process reviews — the W-197 G-78 gift-card item the fourth + the W-293 going-concern assessment item the fifth + the W-324 monthly-accrual auto-reversal item the sixth, all blocking); the console read overlays the LIVE state; the one-plan-per-period floor refuses a second plan", async () => {
     const created = await withTenant(TENANT_W62, async () =>
       service.createChecklist(ACTOR, { periodId: w62Jan }),
     );
     expect(created.checklist.status).toBe("OPEN");
-    expect(created.items).toHaveLength(15); // PHASE-066 (W-293 — T-08, dated 2026-12-19): 14 → 15 (+1 REVIEW — the IAS 1 going-concern assessment item, THE CLOSE INTEGRATION [the phase doc §2.8; 0251's own header reserved this wave]; this reader's copy extended in the SAME increment, the W-197 mirror class). PHASE-061 (W-197 — T-05, dated 2026-12-13): 13 → 14 (+1 REVIEW — the G-78 gift-card liability reconciliation item; JOURNAL_RULES G-78 + note 30).
+    expect(created.items).toHaveLength(16); // PHASE-068 (W-324 — T-06, dated 2026-12-21): 15 → 16 (+1 REVIEW — the monthly-accrual auto-reversal review item, THE CLOSE INTEGRATION [the master plan's §2.9 «what released, what remains, what reverses tomorrow» — the /api/v1/accounting/accruals/close-checklist section read feeds its evidence; BR-119]; this reader's copy extended in the SAME increment, the W-293 mirror class). PHASE-066 (W-293 — T-08, dated 2026-12-19): 14 → 15 (+1 REVIEW — the IAS 1 going-concern assessment item, THE CLOSE INTEGRATION [the phase doc §2.8; 0251's own header reserved this wave]; this reader's copy extended in the SAME increment, the W-197 mirror class). PHASE-061 (W-197 — T-05, dated 2026-12-13): 13 → 14 (+1 REVIEW — the G-78 gift-card liability reconciliation item; JOURNAL_RULES G-78 + note 30).
     const reconItems = created.items.filter((item) => item.itemKind === "RECONCILIATION");
     expect(reconItems).toHaveLength(10);
     expect(reconItems.map((item) => item.reconKind)).toEqual([
@@ -199,8 +199,8 @@ describe("PP-09 — the checklist drives the close", () => {
     expect(created.items.every((item) => item.status === "PENDING")).toBe(true);
     // The positions are dense and ordered.
     expect(created.items.map((item) => item.position)).toEqual(
-      Array.from({ length: 15 }, (_, index) => index + 1),
-    ); // PHASE-066 (W-293 — T-08): 14 → 15 (the going-concern item the fifth review, position 15). PHASE-061 (W-197 — T-05, dated 2026-12-13): 13 → 14 (+1 REVIEW — the G-78 gift-card liability reconciliation item; JOURNAL_RULES G-78 + note 30; this reader's copy extended in the SAME increment, the W-134 mirror class)
+      Array.from({ length: 16 }, (_, index) => index + 1),
+    ); // PHASE-068 (W-324 — T-06): 15 → 16 (the accrual auto-reversal item the sixth review, position 16). PHASE-066 (W-293 — T-08): 14 → 15 (the going-concern item the fifth review, position 15). PHASE-061 (W-197 — T-05, dated 2026-12-13): 13 → 14 (+1 REVIEW — the G-78 gift-card liability reconciliation item; JOURNAL_RULES G-78 + note 30; this reader's copy extended in the SAME increment, the W-134 mirror class)
 
     // The console read: the persisted plan + the LIVE overlay (no runs
     // yet — every reconciliation item renders NOT_RUN).

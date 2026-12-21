@@ -50,10 +50,23 @@ import { PrepaidBalancesService } from "./application/prepaid-balances-service";
 // and never posts — the W-320 PeriodRunService stays the recognition
 // entry's only posting path, D-04).
 import { RevenueRecognitionService } from "./application/revenue-recognition-service";
+// PHASE-068 (W-324 — T-06, CR-44): the accrual auto-reversal engine —
+// the recurring_journals machinery extended with the auto-reversal
+// pair (accrue at close, reverse first day of the next period,
+// BR-119/D-06): the accrual DRAFT through the standing recurring
+// machinery + the approval path from DRAFT riding the standing
+// lifecycle + the mirror reversal through the standing engine (D-04)
+// + the close-checklist section fold.
+import { AccrualService } from "./application/accrual-service";
 import { AccountingController } from "./presentation/accounting.controller";
 import { JournalsController } from "./presentation/journals.controller";
 import { GlController } from "./presentation/gl.controller";
 import { AllocationController } from "./presentation/allocation.controller";
+// PHASE-068 (W-324 — T-06): the accrual family's own controller (the
+// W-320 allocation-controller pattern — the recurring_journals surface
+// extended with the auto-reversal pair + the runs + the close-checklist
+// section read).
+import { AccrualController } from "./presentation/accrual.controller";
 import { PARTNER_SUBLEDGER_PORT } from "./application/partner-subledger-port";
 import { BUDGET_AVAILABILITY_PORT } from "./application/budget-availability-port";
 
@@ -69,7 +82,7 @@ import { BUDGET_AVAILABILITY_PORT } from "./application/budget-availability-port
  */
 @Module({
   imports: [AuditModule],
-  controllers: [AccountingController, JournalsController, GlController, AllocationController],
+  controllers: [AccountingController, JournalsController, GlController, AllocationController, AccrualController],
   providers: [
     { provide: PARTNER_SUBLEDGER_PORT, useClass: PartnerSubledgerService },
     // PHASE-053 (W-53 — T-03, A-11): the budget-availability seam — the
@@ -104,6 +117,10 @@ import { BUDGET_AVAILABILITY_PORT } from "./application/budget-availability-port
     // read — the deferred twin's supplier-side mirror).
     PrepaidBalancesService,
     RevenueRecognitionService,
+    // PHASE-068 (W-324 — T-06): the accrual auto-reversal engine (the
+    // recurring machinery extended with the pair — the standing
+    // JournalService + PostingService consumed, never re-implemented).
+    AccrualService,
   ],
   exports: [
     CoaService,
@@ -133,6 +150,9 @@ import { BUDGET_AVAILABILITY_PORT } from "./application/budget-availability-port
     // read — the deferred twin's supplier-side mirror).
     PrepaidBalancesService,
     RevenueRecognitionService,
+    // PHASE-068 (W-324 — T-06): the accrual auto-reversal engine (the
+    // recurring machinery extended with the pair).
+    AccrualService,
   ],
 })
 export class AccountingModule {}

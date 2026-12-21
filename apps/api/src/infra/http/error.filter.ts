@@ -688,6 +688,20 @@ import {
   SchedulePeriodAlreadyPostedError,
   ScheduleStatusInvalidError,
 } from "../../modules/accounting/domain/allocation/allocation-errors";
+// PHASE-068 (W-324 — T-06, CR-44): the accrual auto-reversal engine's
+// typed taxonomy — **THE BR-119 PAIR LAW** (the accrual leg's
+// exactly-once replay + the reversal leg's exactly-once replay + the
+// orphan floor: the reversal NEVER posts without its posted accrual)
+// + the authoring floors (the error-filter registration the W-186
+// same-increment law).
+import {
+  AccrualPeriodAlreadyGeneratedError,
+  AccrualReversalAlreadyPostedError,
+  AccrualReversalOrphanedError,
+  AccrualTemplateInputInvalidError,
+  AccrualTemplateNotFoundError,
+  AccrualTemplateStatusInvalidError,
+} from "../../modules/accounting/domain/accrual/accrual-errors";
 import {
   PurchasingDocumentStateError,
   PurchaseRequestNotFoundError,
@@ -1743,7 +1757,10 @@ function domainStatus(error: DomainError): number {
     error instanceof ProjectNotFoundError ||
     // PHASE-068 (W-320 — T-02): the allocation-schedule register — the same
     // A7 parity class (unknown and foreign ids indistinguishable).
-    error instanceof ScheduleNotFoundError
+    error instanceof ScheduleNotFoundError ||
+    // PHASE-068 (W-324 — T-06): the accrual-template register (the standing
+    // recurring_journals walk) — the same A7 parity class.
+    error instanceof AccrualTemplateNotFoundError
   ) {
     return HttpStatus.NOT_FOUND;
   }
@@ -2247,11 +2264,33 @@ function domainStatus(error: DomainError): number {
   ) {
     return HttpStatus.CONFLICT;
   }
+  // PHASE-068 (W-324 — T-06, CR-44): the accrual auto-reversal engine's
+  // conflict family (409) — **THE BR-119 PAIR LAW** (the accrual leg's
+  // (template, period) exactly-once replay rejection + the reversal
+  // leg's exactly-once replay rejection naming the standing journal +
+  // THE ORPHAN FLOOR — the reversal NEVER posts without its posted
+  // accrual) + the register's ACTIVE/PAUSED ladder guard.
+  if (
+    error instanceof AccrualTemplateStatusInvalidError ||
+    error instanceof AccrualPeriodAlreadyGeneratedError ||
+    error instanceof AccrualReversalAlreadyPostedError ||
+    error instanceof AccrualReversalOrphanedError
+  ) {
+    return HttpStatus.CONFLICT;
+  }
   // PHASE-068 (W-320 — T-02): the engine's input floors (422) — the
   // authoring shape + **THE COMPLETENESS LAW** (Σ the period grid must
   // equal the schedule amount EXACTLY — the typed refusal otherwise,
   // at authoring AND at every amendment re-grid).
   if (error instanceof ScheduleInputInvalidError || error instanceof ScheduleGridIncompleteError) {
+    return HttpStatus.UNPROCESSABLE_ENTITY;
+  }
+  // PHASE-068 (W-324 — T-06): the accrual engine's input floors (422) —
+  // the authoring shape (the MONTHLY cadence + the accrual-kind
+  // taxonomy + the balanced template lines — the mirror law's own
+  // floor) + the run-act preconditions (the due window + the period
+  // gate + the nothing-to-reverse floor).
+  if (error instanceof AccrualTemplateInputInvalidError) {
     return HttpStatus.UNPROCESSABLE_ENTITY;
   }
   if (

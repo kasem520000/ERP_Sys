@@ -116,6 +116,29 @@ const CLOSE_PLAN_TEMPLATE: ReadonlyArray<{
       "Complete the period's going-concern assessment (indicator checklist + management evaluation + evidence incl. the cash-flow forecast link) before locking the period — the conclusion feeds the statements' basis of preparation",
     isBlocking: true,
   },
+  // PHASE-068 (W-324 — T-06, dated 2026-12-21): THE MONTHLY-ACCRUAL
+  // AUTO-REVERSAL REVIEW ITEM — the accrual/deferral close section's
+  // own checklist arm (the master plan's §2.9 close integration: «what
+  // released, what remains, what reverses tomorrow»). A REVIEW item by
+  // the same honest design as the standing rows: the accrual engine
+  // owns the generation + the pair discipline (the accrue-at-close
+  // DRAFT → the standing approval path → the first-day-next-period
+  // mirror reversal, BR-119); the checklist records the actor's
+  // verification with its evidence (the
+  // /api/v1/accounting/accruals/close-checklist section read — the
+  // pending templates · the generated accruals [DRAFT · awaiting
+  // approval · posted] · the reversals scheduled for tomorrow's
+  // period) or its waived-with-reason path. The accrual section NEVER
+  // blocks the close by a hidden engine gate — the blocking law rides
+  // the actor's own verification, exactly the standing REVIEW shape.
+  {
+    itemKind: "REVIEW",
+    title: "Monthly accruals generated and the auto-reversal pairs verified (BR-119)",
+    titleAr: "الاستحقاقات الشهرية مولّدة وأزواج العكس التلقائي مدققة (BR-119)",
+    detail:
+      "Run the period's accrual close (the accrue-at-close DRAFTs through the recurring machinery) + review the auto-reversal section (the pending templates · the generated accruals awaiting approval · the reversals scheduled for the first day of the next period) before locking the period",
+    isBlocking: true,
+  },
 ];
 
 export interface ClosingChecklistItemView extends ClosingChecklistItemRow {

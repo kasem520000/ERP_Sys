@@ -12349,6 +12349,88 @@ export const ROUTE_PERMISSIONS: readonly RoutePermissionRule[] = [
     path: "/api/v1/accounting/prepaid-balances",
     permission: "accounting.allocation.read",
   },
+
+  // PHASE-068 (W-324 — T-06, CR-44, dated 2026-12-21): ACCRUAL
+  // AUTO-REVERSAL — the recurring_journals machinery extended with the
+  // auto-reversal pair (the master plan's W-324 row: «accrue at close,
+  // reverse first day of the next period, D-06/BR-119» + the
+  // period-close checklist integration + the approval path from DRAFT
+  // [the existing approval machinery] + the API + the specs»; the
+  // 0267 §3 additive columns' own writer wave): POST
+  // /api/v1/accounting/accruals — **THE ACCRUAL-TEMPLATE AUTHORING
+  // ACT** (a standing recurring_journals row carrying the pair columns
+  // — reversal_mode AT_CLOSE + accrual_kind + the MONTHLY cadence +
+  // the balanced template lines [Σ DR = Σ CR, the mirror law's own
+  // floor]) · GET /api/v1/accounting/accruals — **THE ACCRUAL REGISTER
+  // BOARD** (the AT_CLOSE template walk + the pair state) · GET
+  // /api/v1/accounting/accruals/close-checklist — **THE CLOSE-CHECKLIST
+  // SECTION READ** (§2.9's «what released, what remains, what reverses
+  // tomorrow» fold: the pending templates · the generated accruals
+  // [DRAFT · awaiting approval · posted] · the reversals scheduled for
+  // tomorrow's period + the overdue catch-up) · POST
+  // /api/v1/accounting/accruals/:id/generate — **THE PER-TEMPLATE
+  // ACCRUE-AT-CLOSE ACT** (the accrual DRAFT through the standing
+  // recurring machinery — it then rides the EXISTING approval path
+  // from DRAFT, the standing submit → approve → post lifecycle, never
+  // re-implemented; the replay the typed BR-119 rejection) · POST
+  // /api/v1/accounting/accrual-runs — **THE CLOSE-RUN SWEEP** (the
+  // tenant + period: every ACTIVE AT_CLOSE template due in the period
+  // generates its accrual DRAFT exactly once — the [template, period]
+  // idempotence scan + the next-run claim; the concurrent double-fire
+  // the graceful skip, the contract_invoices pattern on the standing
+  // register) · POST /api/v1/accounting/accruals/:id/reverse — **THE
+  // PER-TEMPLATE PERIOD-START REVERSAL ACT** (the exact mirror of the
+  // prior-period accrual — debits ↔ credits, Σ DR = Σ CR — posted at
+  // the first day of the run period through the standing engine
+  // [D-04]; the replay + the orphan the typed BR-119 rejections) · POST
+  // /api/v1/accounting/accrual-reversal-runs — **THE PERIOD-START
+  // REVERSAL RUN** (every owed reversal posts exactly once paired with
+  // its POSTED accrual — the engine's INV-013 source key
+  // `recurring_journal:{template}:reverse_{period}` is the leg's own
+  // exactly-once record; the missed pairs stay caught by the
+  // through-history scan, never stranded; the fresh orphans listed
+  // blocked). Every route rides the 0270-seeded family flag
+  // accounting.accrual_engine: the authoring on
+  // accounting.accruals.manage · the runs on accounting.schedules.post
+  // · the reads on accounting.allocation.read (matrix §3.44; the
+  // 0270-seeded keys CONSUMED, never re-registered — the drift 512
+  // stays). ROUTE_PERMISSIONS 1,987 → 1,994 (+7 — the standing pin
+  // sites re-anchored in the SAME increment).
+  {
+    method: "POST",
+    path: "/api/v1/accounting/accruals",
+    permission: "accounting.accruals.manage",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/accounting/accruals",
+    permission: "accounting.allocation.read",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/accounting/accruals/close-checklist",
+    permission: "accounting.allocation.read",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/accounting/accruals/:id/generate",
+    permission: "accounting.schedules.post",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/accounting/accrual-runs",
+    permission: "accounting.schedules.post",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/accounting/accruals/:id/reverse",
+    permission: "accounting.schedules.post",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/accounting/accrual-reversal-runs",
+    permission: "accounting.schedules.post",
+  },
 ];
 
 /**

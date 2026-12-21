@@ -1,0 +1,434 @@
+=== PHASE-068 W-324 (T-06 — ACCRUAL AUTO-REVERSAL) GATES — 2026-12-21T06:57:22Z ===
+
+=== [1] THE NEW UNIT SPEC — vitest run (the accrual auto-reversal pair battery) ===
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+ ✓ src/modules/accounting/__tests__/accrual-auto-reversal.spec.ts (18 tests) 19ms
+
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  06:57:22
+   Duration  1.89s (transform 869ms, setup 0ms, collect 1.66s, tests 19ms, environment 0ms, prepare 64ms)
+
+
+=== [2] THE NEW DB SPEC — vitest run --config vitest.db.config.ts (the embedded-PG battery: the pair law at the real floor) ===
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... ok
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-21 06:57:36.671 UTC [29501] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-21 06:57:36.672 UTC [29501] LOG:  listening on IPv6 address "::1", port 40691
+2026-12-21 06:57:36.672 UTC [29501] LOG:  listening on IPv4 address "127.0.0.1", port 40691
+
+2026-12-21 06:57:36.672 UTC [29501] LOG:  listening on Unix socket "/tmp/.s.PGSQL.40691"
+
+2026-12-21 06:57:36.673 UTC [29504] LOG:  database system was shut down at 2026-12-21 06:57:36 UTC
+
+2026-12-21 06:57:36.675 UTC [29501] LOG:  database system is ready to accept connections
+
+ ❯ src/__db__/accounting/accrual-auto-reversal.db.spec.ts (3 tests | 2 failed) 578ms
+   × PHASE-068 W-324 — the accrual auto-reversal pair (BR-119) over real PostgreSQL > THE PAIR — accrue at close → the standing approval path → posted → the first-day-next-period mirror posts exactly once (the exact mirror, Σ DR = Σ CR, the pair stamp) 69ms
+     → expected 'reverse_202601' to be 'reverse:2026-01' // Object.is equality
+   × PHASE-068 W-324 — the accrual auto-reversal pair (BR-119) over real PostgreSQL > THE REPLAYS (BR-119) — both legs exactly once: the replayed close run skips, the replayed reversal run finds nothing due, the per-template acts refuse typed 6ms
+     → expected [] to have a length of 1 but got +0
+   ✓ PHASE-068 W-324 — the accrual auto-reversal pair (BR-119) over real PostgreSQL > THE ORPHAN + THE CLOSE-CHECKLIST SECTION — the reversal never posts without its posted accrual; the section renders over the seeded fixtures (what released, what remains, what reverses tomorrow) 44ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__db__/accounting/accrual-auto-reversal.db.spec.ts > PHASE-068 W-324 — the accrual auto-reversal pair (BR-119) over real PostgreSQL > THE PAIR — accrue at close → the standing approval path → posted → the first-day-next-period mirror posts exactly once (the exact mirror, Σ DR = Σ CR, the pair stamp)
+AssertionError: expected 'reverse_202601' to be 'reverse:2026-01' // Object.is equality
+
+Expected: "reverse:2026-01"
+Received: "reverse_202601"
+
+ ❯ src/__db__/accounting/accrual-auto-reversal.db.spec.ts:183:36
+    181|     expect(mirror.entry.reversalOfId).toBe(accrualJournalId);
+    182|     expect(mirror.entry.sourceType).toBe("recurring_journal");
+    183|     expect(mirror.entry.operation).toBe("reverse:2026-01");
+       |                                    ^
+    184|     const accrualLines = await withTenant(TENANT_W324, async () =>
+    185|       journalStore.listLines(accrualJournalId),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/__db__/accounting/accrual-auto-reversal.db.spec.ts > PHASE-068 W-324 — the accrual auto-reversal pair (BR-119) over real PostgreSQL > THE REPLAYS (BR-119) — both legs exactly once: the replayed close run skips, the replayed reversal run finds nothing due, the per-template acts refuse typed
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ src/__db__/accounting/accrual-auto-reversal.db.spec.ts:217:42
+    215|     );
+    216|     expect(closeReplay.generated).toEqual([]);
+    217|     expect(closeReplay.skippedDuplicate).toHaveLength(1);
+       |                                          ^
+    218|     expect(closeReplay.skippedDuplicate[0]!.draftId).not.toBeNull();
+    219| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  06:57:35
+   Duration  8.40s (transform 873ms, setup 0ms, collect 1.74s, tests 578ms, environment 0ms, prepare 58ms)
+
+2026-12-21 06:57:44.255 UTC [29501] LOG:  received fast shutdown request
+2026-12-21 06:57:44.255 UTC [29501] LOG:  aborting any active transactions
+2026-12-21 06:57:44.255 UTC [29584] FATAL:  terminating connection due to administrator command
+2026-12-21 06:57:44.255 UTC [29585] FATAL:  terminating connection due to administrator command
+2026-12-21 06:57:44.257 UTC [29501] LOG:  background worker "logical replication launcher" (PID 29507) exited with exit code 1
+2026-12-21 06:57:44.257 UTC [29583] FATAL:  terminating connection due to administrator command
+
+2026-12-21 06:57:44.260 UTC [29502] LOG:  shutting down
+2026-12-21 06:57:44.260 UTC [29502] LOG:  checkpoint starting: shutdown immediate
+
+(node:29560) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:29560) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-12-21 06:57:44.300 UTC [29502] LOG:  checkpoint complete: wrote 4126 buffers (25.2%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.027 s, sync=0.013 s, total=0.040 s; sync files=4234, longest=0.001 s, average=0.001 s; distance=42055 kB, estimate=42055 kB; lsn=0/3DF0520, redo lsn=0/3DF0520
+
+2026-12-21 06:57:44.309 UTC [29501] LOG:  database system is shut down
+
+
+=== [2r] THE NEW DB SPEC — RE-RUN AFTER THE TWO FIRST-RUN REPAIRS (the operation-shape spec assertion aligned to the 0011 CHECK band + the close-run scan's already-generated arm — the repair disclosure in the README) ===
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... ok
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-21 06:59:39.775 UTC [29754] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-21 06:59:39.775 UTC [29754] LOG:  listening on IPv6 address "::1", port 36193
+2026-12-21 06:59:39.775 UTC [29754] LOG:  listening on IPv4 address "127.0.0.1", port 36193
+
+2026-12-21 06:59:39.776 UTC [29754] LOG:  listening on Unix socket "/tmp/.s.PGSQL.36193"
+
+2026-12-21 06:59:39.777 UTC [29757] LOG:  database system was shut down at 2026-12-21 06:59:39 UTC
+
+2026-12-21 06:59:39.778 UTC [29754] LOG:  database system is ready to accept connections
+
+ ✓ src/__db__/accounting/accrual-auto-reversal.db.spec.ts (3 tests) 610ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  06:59:38
+   Duration  8.74s (transform 908ms, setup 0ms, collect 1.80s, tests 610ms, environment 0ms, prepare 56ms)
+
+2026-12-21 06:59:47.537 UTC [29754] LOG:  received fast shutdown request
+2026-12-21 06:59:47.537 UTC [29754] LOG:  aborting any active transactions
+2026-12-21 06:59:47.537 UTC [29837] FATAL:  terminating connection due to administrator command
+2026-12-21 06:59:47.537 UTC [29838] FATAL:  terminating connection due to administrator command
+2026-12-21 06:59:47.539 UTC [29754] LOG:  background worker "logical replication launcher" (PID 29760) exited with exit code 1
+
+2026-12-21 06:59:47.541 UTC [29836] FATAL:  terminating connection due to administrator command
+
+2026-12-21 06:59:47.545 UTC [29755] LOG:  shutting down
+2026-12-21 06:59:47.545 UTC [29755] LOG:  checkpoint starting: shutdown immediate
+
+(node:29813) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:29813) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-12-21 06:59:47.583 UTC [29755] LOG:  checkpoint complete: wrote 4126 buffers (25.2%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.024 s, sync=0.014 s, total=0.038 s; sync files=4234, longest=0.001 s, average=0.001 s; distance=42056 kB, estimate=42056 kB; lsn=0/3DF0978, redo lsn=0/3DF0978
+
+2026-12-21 06:59:47.592 UTC [29754] LOG:  database system is shut down
+
+
+=== [3] THE COLOCATED ACCOUNTING FAMILY — the full module unit battery (the touched specs incl. the four re-anchored pin sites + the new pair battery) ===
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+ ✓ src/modules/accounting/domain/property.spec.ts (5 tests) 91ms
+ ✓ src/modules/accounting/__tests__/revenue-recognition.spec.ts (21 tests) 31ms
+ ✓ src/modules/accounting/__tests__/allocation-schedule.spec.ts (31 tests) 27ms
+ ✓ src/modules/accounting/__tests__/accrual-auto-reversal.spec.ts (18 tests) 18ms
+ ✓ src/modules/accounting/domain/posting-engine/posting-engine.spec.ts (30 tests) 17ms
+ ✓ src/modules/accounting/domain/cost-center-closure.spec.ts (7 tests) 14ms
+ ✓ src/modules/accounting/__tests__/deferred-revenue.spec.ts (6 tests) 10ms
+ ✓ src/modules/accounting/__tests__/prepaid-expense.spec.ts (6 tests) 10ms
+ ✓ src/modules/accounting/domain/netting-math.spec.ts (12 tests) 6ms
+ ✓ src/modules/accounting/domain/fx-revaluation-math.spec.ts (12 tests) 6ms
+ ✓ src/modules/accounting/domain/dimension-completeness.spec.ts (13 tests) 5ms
+ ✓ src/modules/accounting/domain/intercompany-pairing.spec.ts (7 tests) 3ms
+
+ Test Files  12 passed (12)
+      Tests  168 passed (168)
+   Start at  07:00:02
+   Duration  5.69s (transform 1.13s, setup 0ms, collect 3.37s, tests 237ms, environment 2ms, prepare 660ms)
+
+
+=== [3b] THE MODIFIED DB SPEC — closing-checklist.db.spec.ts (the new REVIEW item rides the checklist battery) ===
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+The files belonging to this database system will be owned by user "z".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/erp-api-testdb ... ok
+creating subdirectories ... 
+ok
+
+selecting dynamic shared memory implementation ... 
+posix
+selecting default max_connections ... 
+100
+selecting default shared_buffers ... 
+128MB
+selecting default time zone ... 
+Etc/UTC
+creating configuration files ... 
+ok
+running bootstrap script ... 
+ok
+
+performing post-bootstrap initialization ... 
+ok
+syncing data to disk ... 
+ok
+
+Success. You can now start the database server using:
+
+    '/home/z/ERP_Sys/node_modules/.pnpm/@embedded-postgres+linux-x64@16.14.0-beta.17/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/erp-api-testdb -l logfile start
+
+
+2026-12-21 07:00:15.236 UTC [30235] LOG:  starting PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2026-12-21 07:00:15.236 UTC [30235] LOG:  listening on IPv6 address "::1", port 43923
+
+2026-12-21 07:00:15.236 UTC [30235] LOG:  listening on IPv4 address "127.0.0.1", port 43923
+
+2026-12-21 07:00:15.236 UTC [30235] LOG:  listening on Unix socket "/tmp/.s.PGSQL.43923"
+
+2026-12-21 07:00:15.238 UTC [30238] LOG:  database system was shut down at 2026-12-21 07:00:15 UTC
+
+2026-12-21 07:00:15.239 UTC [30235] LOG:  database system is ready to accept connections
+
+ ✓ src/__db__/accounting/closing-checklist.db.spec.ts (9 tests) 904ms
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  07:00:14
+   Duration  9.17s (transform 837ms, setup 0ms, collect 1.75s, tests 904ms, environment 0ms, prepare 55ms)
+
+2026-12-21 07:00:23.586 UTC [30235] LOG:  received fast shutdown request
+2026-12-21 07:00:23.586 UTC [30235] LOG:  aborting any active transactions
+2026-12-21 07:00:23.586 UTC [30318] FATAL:  terminating connection due to administrator command
+
+2026-12-21 07:00:23.588 UTC [30316] FATAL:  terminating connection due to administrator command
+2026-12-21 07:00:23.589 UTC [30235] LOG:  background worker "logical replication launcher" (PID 30241) exited with exit code 1
+2026-12-21 07:00:23.589 UTC [30317] FATAL:  terminating connection due to administrator command
+
+2026-12-21 07:00:23.592 UTC [30236] LOG:  shutting down
+2026-12-21 07:00:23.592 UTC [30236] LOG:  checkpoint starting: shutdown immediate
+
+(node:30294) DeprecationWarning: Client.activeQuery is deprecated and will be removed in pg@9.0
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:30294) DeprecationWarning: Client.queryQueue is deprecated and will be removed in pg@9.0.
+2026-12-21 07:00:23.645 UTC [30236] LOG:  checkpoint complete: wrote 4128 buffers (25.2%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.039 s, sync=0.014 s, total=0.054 s; sync files=4236, longest=0.001 s, average=0.001 s; distance=42434 kB, estimate=42434 kB; lsn=0/3E4F150, redo lsn=0/3E4F150
+
+2026-12-21 07:00:23.654 UTC [30235] LOG:  database system is shut down
+
+
+=== [4] THE PIN SITES — jofotara + the ifrs family + the two routing specs (every re-anchored pin outside the accounting battery: 19 files at 1,994) ===
+
+ RUN  v3.2.7 /home/z/ERP_Sys/apps/api
+
+ ✓ src/modules/purchasing/__tests__/prepaid-routing.spec.ts (19 tests) 33ms
+ ✓ src/modules/ifrs/__tests__/provisions.spec.ts (33 tests) 31ms
+ ✓ src/modules/ifrs/__tests__/sbp.spec.ts (41 tests) 27ms
+ ✓ src/modules/ifrs/__tests__/grants.spec.ts (40 tests) 26ms
+ ✓ src/modules/ifrs/__tests__/impairment.spec.ts (30 tests) 25ms
+ ✓ src/modules/sales/__tests__/deferral-routing.spec.ts (16 tests) 22ms
+ ✓ src/modules/ifrs/__tests__/ecl.spec.ts (23 tests) 22ms
+ ✓ src/modules/ifrs/__tests__/goodwill.spec.ts (20 tests) 19ms
+ ✓ src/modules/ifrs/__tests__/combination.spec.ts (32 tests) 20ms
+ ✓ src/modules/ifrs/__tests__/asset-extensions.spec.ts (26 tests) 20ms
+ ✓ src/modules/ifrs/__tests__/going-concern.spec.ts (27 tests) 20ms
+ ✓ src/modules/ifrs/__tests__/actuarial.spec.ts (19 tests) 20ms
+ ✓ src/modules/ifrs/__tests__/db-plans.spec.ts (23 tests) 20ms
+ ✓ src/modules/ifrs/__tests__/related-party.spec.ts (27 tests) 18ms
+ ✓ src/modules/ifrs/__tests__/hyperinflation.spec.ts (20 tests) 18ms
+ ✓ src/modules/ifrs/__tests__/nci.spec.ts (18 tests) 17ms
+ ✓ src/modules/ifrs/__tests__/contingent-consideration.spec.ts (28 tests) 15ms
+ ✓ src/modules/ifrs/__tests__/xbrl.spec.ts (19 tests) 15ms
+ ✓ src/modules/localization/__tests__/jofotara.spec.ts (17 tests) 15ms
+
+ Test Files  19 passed (19)
+      Tests  478 passed (478)
+   Start at  07:00:30
+   Duration  18.93s (transform 2.21s, setup 0ms, collect 15.05s, tests 403ms, environment 3ms, prepare 1.06s)
+
+
+=== [5] THE TYPECHECK — NODE_OPTIONS=--max-old-space-size=2560 pnpm typecheck (EXIT=0 expected) ===
+
+> @erp/api@0.1.0 typecheck /home/z/ERP_Sys/apps/api
+> tsc --noEmit -p tsconfig.json
+
+
+=== [6] LINT — ALL 35 touched apps/api files at the apps/api cwd (the W-302/W-319/W-321 precedent) ===
+$ pnpm exec eslint <the 35 touched apps/api files from git status>
+EXIT=0 (zero problems — eslint 9.39.5, clean output)
+
+=== [7] THE FAST CLIS — permissions-drift · id-ledger · docs:validate · i18n-parity (repo root) ===
+
+> erp-platform@0.1.0 check:permissions-drift /home/z/ERP_Sys
+> tsx scripts/check-permissions-drift.ts
+
+[permissions-drift] OK — matrix 512 keys, seed 512 keys
+
+> erp-platform@0.1.0 check:id-ledger /home/z/ERP_Sys
+> tsx scripts/check-id-ledger.ts
+
+[check-id-ledger] implemented: G 87 · INV 45 · BR 116 | reservations: 11 phases, 9 ids | phase docs scanned: 68 (95 claim ids, 2517 reference ids)
+[check-id-ledger] 0 errors, 0 warning(s) — OK
+
+> erp-platform@0.1.0 docs:validate /home/z/ERP_Sys
+> python3 scripts/validate_docs.py
+
+PASS  1a. all relative links resolve
+PASS  1b. 13 extracted manifests parse with industry.* ids
+PASS  2. phase refs within 001-065 (v3.0) and canon client labels (desktop=021/android=022)
+PASS  3a. DEF-001 per-type money patterns present (API_CONVENTIONS §7)
+PASS  3b. DEF-001 ADR-0009 corrected (blanket 1,8 regex gone from money line)
+PASS  3c. DEF-004 enums registered (VAT_PLANNED_EINVOICING + FAILED)
+PASS  3d. DEF-007 permission keys follow ownership (sales.receipts / purchasing.payments in matrix)
+PASS  3e. DEF-007 no residual treasury.receipts./treasury.payments. permission keys
+PASS  3f. DEF-006 no residual CASH_BANK purpose key (outside the defect-log descriptions)
+PASS  3g. DEF-006 OPENING_EQUITY purpose registered
+PASS  3h. DEF-008 canonical machine ids in template index
+PASS  3i. DEF-009 validation-report count corrected
+PASS  3j. DEF-010 deferred balance trigger present
+PASS  3k. CD-05 marketing rule present
+PASS  3l. CD-04 login idempotency exclusion present
+PASS  3m. CD-10 status badge binding present
+PASS  3n. CD-03 tafqit present
+PASS  3o. CD-01 effect-matrix gate present
+PASS  3p. CD-11 costing-picking decoupling present
+PASS  3q. AD-17 ADR-0017 present and indexed
+PASS  3r. PHASE-052 BUSINESS_WORKFLOWS present with the engine laws
+PASS  3s. PHASE-055 public-platform canon present (the four docs + INV-040 + the catalogs)
+PASS  4a. authoritative consolidated documents exist
+PASS  4b. ADR set 0001..0021 complete
+PASS  4c. 68 phase documents present (34 baseline + 31 v3.0 + 3 v3.1)
+INFO  total markdown files under docs/: 500
+PASS  4d. EXPANSION_REGISTER present with ED-01..ED-19
+PASS  4e. six v2.0 modules present in FEATURE_CATALOG
+PASS  4f. v2.0 entities present in ENTITY_CATALOG
+PASS  4g. v2.0 decision records + ADR-0018 present and indexed
+PASS  4h. PHASE-026..034 present with 8 canonical headings
+PASS  4i. v2.0 cross-references registered (G-21..32, INV-023..26, BR-041..056, reports, perms, nav)
+PASS  8a. v3.0/v3.1 register + roadmap present (CR-01..CR-48, phases 035..068)
+PASS  8b. PHASE-035..068 present with 8 canonical headings + planned status
+PASS  8c. the three first-round audit reports + the two v3.1 layer files + the v3.2 residual file preserved under planning/gap-analysis/
+PASS  8d. v3.2 residual-layer artifacts (Layer-3 file R-01..R-15 + directive + CR-49..52 + roadmap §6.5/548)
+
+35/35 checks passed.
+
+> erp-platform@0.1.0 check:i18n-parity /home/z/ERP_Sys
+> tsx scripts/check-i18n-parity.ts
+
+== i18n key parity: ar=12267 keys, en=12267 keys ==
+ar/en catalogs at 100% key parity; no empty values.
